@@ -321,6 +321,11 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                 [supply_rate(by_row.get((port, DRIVER)), design.ports.get(port))
                  for port, _item in supplies])
     recipes = {}
+    # a furnace reads no recipe while it waits between crafts (get_recipe() is nil), so one that
+    # waits at both reads of a window would drop out of its recipe's line and its rows; the
+    # layout states its recipe (planner pass 34; unrun: no game was started for this)
+    stated_recipe = [str(layout.entities[k].attr("recipe") or "").split("@")[0] or None
+                     if k in layout.entities else None for k in machines]
 
     def move(dt):
         allow, sallow = bank.accrue(dt)
@@ -383,8 +388,8 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         fill.append((held1 - held0, sum(gave[:len(supplies)])))
         made = {}
         per = []                                  # each machine's (cycles, sets, recipe)
-        for b, a in zip(before, after):
-            rec = a[1] or b[1]
+        for j, (b, a) in enumerate(zip(before, after)):
+            rec = a[1] or b[1] or (stated_recipe[j] if j < len(stated_recipe) else None)
             if not rec:
                 per.append(None)
                 continue

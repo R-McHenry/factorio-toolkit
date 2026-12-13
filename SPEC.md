@@ -639,7 +639,13 @@ commands on the live game (K17).
 
 - **K24.** The ratio calculator answers, for an item and a rate, the machines and raw inputs it
   takes, with every machine at full speed (A2). A build script may call it to fill a parameter
-  (M11).
+  (M11). The rate planner answers, for a design as built and its ask table, what each machine
+  connection carries in steady state when the output ends take their asks and everything
+  upstream backs up to them, as Lua mode measures it (O7): its planned rate, its nominal rate
+  (A2 without `duty=`), and the `duty=` that asks it. A design that cannot make an ask is
+  reported short by design, by how much, with its bottleneck. A net's draw is shared over its
+  drivers in proportion to what each can give. What it cannot plan is listed with the reason.
+
 
 ## 16. Covers
 

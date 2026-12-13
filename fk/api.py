@@ -47,6 +47,7 @@ from .facts.catalog import Catalog                         # the game's data: Ca
 from .terrain import Terrain, load as read_terrain          # Z3: one call gives the contents
 from .terrain import save as _tsave
 from .ratio import ratio as _ratio, Ratio, RatioRow
+from .rate_plan import rate_plan as _rate_plan, RatePlan, RateRow, MachineRun
 from .oracle.oracle import Oracle, measure
 from .force import force, Force, NoForce                    # F2: the build states its force
 from .force import stated as force_stated
@@ -122,6 +123,7 @@ patch = _step("patch")(_patch)                              # B14
 write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
 picture = _step("picture", save=False)(_picture)      # V7, V9
 ratio = _step("ratio")(_ratio)                              # K24
+rate_plan = _step("rate_plan")(_rate_plan)                  # K24: the rates a built design runs at
 
 # -- checks as calls (B10, Q11) --------------------------------------------------------------
 

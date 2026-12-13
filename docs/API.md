@@ -146,6 +146,14 @@ ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=
 
 The machines and raw inputs ``rate`` items per second of ``item`` takes.
 
+### `rate_plan`
+
+```python
+rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) -> RatePlan
+```
+
+The planned rate of every machine connection of ``design`` in steady state, its outputs taken at their asks (K24, O7). ``table``: the design's ask table (default ``asks(design)``); ``outputs``: {sink port: rate} in place of the table's figures (to plan a design at the rate it makes rather than the rate it asks); ``layout``: the entities (default the design's).
+
 ## Checks as calls (B10, Q11)
 
 ### `check_power`
@@ -1013,6 +1021,54 @@ RatioRow(item: 'str', recipe: 'str', machine: 'str', count: 'float', rate: 'floa
 | `rate` | `float` |  |
 | `also` | `tuple` | `()` |
 
+### `RatePlan`
+
+RatePlan(design: 'str' = '', rows: 'tuple' = (), machines: 'tuple' = (), recipes: 'tuple' = (), short: 'tuple' = (), bottleneck: 'tuple' = (), not_planned: 'tuple' = (), duty_words: 'tuple' = (), settled: 'bool' = True, *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `design` | `str` | `''` |
+| `rows` | `tuple` | `()` |
+| `machines` | `tuple` | `()` |
+| `recipes` | `tuple` | `()` |
+| `short` | `tuple` | `()` |
+| `bottleneck` | `tuple` | `()` |
+| `not_planned` | `tuple` | `()` |
+| `duty_words` | `tuple` | `()` |
+| `settled` | `bool` | `True` |
+
+### `RateRow`
+
+One connection's planned rate, items per second. ``kind``: ``machine``, ``end`` (an end of the world or a chest no net fills or empties) or ``chest`` (one items pass through). ``nominal`` is the machine's full-speed rate of the row's items (A2, without ``duty=``); for an end its ask-table figure. ``duty`` = planned / nominal for a machine row (None for an end). ``written_duty``: the ``duty=`` the source wrote, if any. ``note``: what was handled.
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `port` | `str` |  |
+| `role` | `str` |  |
+| `items` | `tuple` |  |
+| `kind` | `str` |  |
+| `machine` | `str` |  |
+| `recipe` | `str` |  |
+| `planned` | `float` |  |
+| `nominal` | `float` |  |
+| `duty` | `float | None` | `None` |
+| `written_duty` | `float | None` | `None` |
+| `note` | `str` | `''` |
+
+### `MachineRun`
+
+One machine: its run fraction ``u`` of nominal speed and what limits it.
+
+| field | type | default |
+|---|---|---|
+| `key` | `str` |  |
+| `recipe` | `str` |  |
+| `u` | `float` |  |
+| `limit` | `str` |  |
+
 ### `Oracle`
 
 A private game for one test. A context manager: the game is started on entry and destroyed on exit (O1).
@@ -1382,4 +1438,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`

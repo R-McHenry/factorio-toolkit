@@ -7,10 +7,12 @@ function, and prints what it returned. Nothing is computed here.
     fk seeds LAYOUT NET                                                               S5
     fk picture LAYOUT [--box X0,Y0,X1,Y1] [--zoom N] [--terrain FILE] [--empty]       V1
     fk ratio ITEM RATE                                                                K24
+    fk rates SOURCE [--output PORT=RATE]                                              K24
     fk terrain read AREA -o FILE                                                      Z2
     fk read AREA | fk inspect AREA | fk walk AREA NET | fk census AREA | fk stock AREA   X1, X2
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
-    fk paste LAYOUT [@X,Y[,R]] | fk place NAME X,Y [DIR] | fk remove ... | fk decon ...   X10-X12, K17
+    fk paste LAYOUT [@X,Y[,R]] [ghosts] [--force]                                     X10, K17
+    fk place NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
     fk turn | recipe | request | wire | cut | upgrade | research | game LUA           X13, X14
     fk carry ITEM COUNT in|out @X,Y [--name E] [--inventory NAME] [--slot N]          X18
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
@@ -284,6 +286,22 @@ def cmd_ratio(args) -> int:
                   modules=mods or None, recipes=_pairs(o.recipe, "--recipe") or None,
                   raw=tuple(o.raw), mining_productivity=o.mining_productivity)
     return _print(r)
+
+
+def cmd_rates(args) -> int:
+    from . import api
+    p = _parser("rates", "What each machine connection of a design as built carries in steady "
+                "state when its outputs take their asks, and the duty= to write (K24).")
+    p.add_argument("source")
+    p.add_argument("--output", action="append", default=[], metavar="PORT=RATE",
+                   help="an output end's rate in place of its ask")
+    p.add_argument("--research", help="the force's research (F2): none, all, or NAME,NAME,...")
+    o = p.parse_args(args)
+    if o.research:
+        api.force(research=o.research)
+    design = api.elaborate(o.source)
+    outs = {k: float(v) for k, v in _pairs(o.output, "--output").items()}
+    return _print(api.rate_plan(design, api.asks(design), outputs=outs or None))
 
 
 def cmd_terrain(args) -> int:
@@ -637,6 +655,7 @@ _WRITES = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wi
            "upgrade", "research", "carry", "game", "speed", "warn")
 
 COMMANDS = {"build": cmd_build, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
+            "rates": cmd_rates,
             "terrain": cmd_terrain, "compare": cmd_compare, "sim": cmd_sim, "oracle": cmd_oracle,
             "corpus": cmd_corpus, "check": cmd_check}
 COMMANDS.update({w: (lambda a, w=w: cmd_view(w, a)) for w in _VIEWS})
