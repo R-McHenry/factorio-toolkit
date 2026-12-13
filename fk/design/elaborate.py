@@ -9,16 +9,20 @@ What it does, in order:
    Every parameter and expression is reported with its value (M12, ``Design.values``).
 2. **Instances** (M5-M7, G8-G10): kinds are resolved (a ``kind`` line fills parameters), each
    instance gets its path (M3), its node (G21) and its area (M13, G25). A ``Stack`` is expanded
-   with ``fk.design.stack`` (M21), a ``Literal`` read by ``fk.design.literal`` (M27).
+   with ``fk.design.stack`` (M21), a ``Literal`` read by ``fk.design.literal`` (M27). An
+   instance's kind may be a parameter's word (M37), read as a kind in the file the word is
+   written in, as a Stack's ``cell=`` is.
 3. **Ports** (M16-M20): each module's ports become ``Port`` values in the instance's node. A
    port that stands on a machine takes its items and its ask from the Literal's entity (M20,
-   A2).
+   A2). A port written at an entity's fluid box (``@m.fluid2``, M39) takes its edge from the
+   game's data for the entity's place and turn, and its fluid from the recipe.
 4. **Nets** (M23-M25, M14): each net's connections are resolved to port paths. A reference that
    reaches past a port into a module is reported with the line to write (M14, M4). Nets that
    meet at a port are joined (``Net.joined``).
 5. **Power** (M19, M26): ``fk.design.power`` gives each power port its net id.
 6. **Circuits** (Y1-Y8): signals are claimed (``fk.circuits.signals``), wires resolved to
-   connectors (``fk.circuits.wires``), settings put on the Literal's entities (M28, R4).
+   connectors (``fk.circuits.wires``), settings put on the Literal's entities (M28, R4); a
+   ``modules`` setting is written as the game's ``items`` requests (M38).
 7. **Seeds and words** (S4, S5): ``seed`` lines become ``Design.seeds``; ``unroute`` and
    ``hold`` are recorded on the design.
 8. **Free data** (M30) is gathered by path and given no meaning.
@@ -50,6 +54,16 @@ def _num(v):
     if isinstance(v, Fraction):
         return int(v) if v.denominator == 1 else float(v)
     return v
+
+
+class _Named(str):
+    """A word as written, with the file it was written in (``file``). Where it names a kind (an
+    instance's ``$param`` kind, M37; a Stack's ``cell=``, M21) it is read as a kind in that file
+    first. It is a plain ``str`` in every other use; an Instance keeps it as a plain ``str``."""
+
+
+def _plain(v):
+    return str(v) if isinstance(v, _Named) else v
 
 
 def _ranges(ks) -> str:
@@ -96,6 +110,8 @@ class _Elab:
         self.stacks = {}                # stack path -> n
         self.blank = set()              # ports written with no items
         self.ways = []                  # (port, role, net scope, line, file): G15, checked last
+        self.idle_boxes = {}            # port path -> why: a fluid box its recipe leaves unused (M39)
+        self.named_by = {}              # instance path -> (param, module): its kind by parameter (M37)
 
     # -- findings and values -----------------------------------------------------------------
 
@@ -103,9 +119,10 @@ class _Elab:
         self.findings.append(Finding(code, where, msg, line=line or None, file=file,
                                      step="elaborate", advice=advice, warning=warning))
 
-    def value(self, v, env, where="", line=0):
+    def value(self, v, env, where="", line=0, file=None):
         """A written value under ``env``: an Expr, a Rate, a word or text with ``$name`` in it, a
-        nest of those. Returns the plain value, or ``X.Unset``."""
+        nest of those. Returns the plain value, or ``X.Unset``. A bare word given ``file`` (where
+        it was written) comes back as a ``_Named``, so it can be read as a kind there (M37)."""
         if isinstance(v, S.Expr):
             if v.tree[0] == "param":                    # a bare $name: any kind of value
                 got = env.get(v.tree[1], X.Unset((v.tree[1],)))
@@ -117,7 +134,9 @@ class _Elab:
                 self.values.append(X.Value(where, v.text, got, line or v.line))     # M12
             return got
         if isinstance(v, S.Word):
-            return v.text
+            return v.text if file is None else self._named(v.text, file)
+        if isinstance(v, S.Repeat):                     # only inside a list (M38): see below
+            return X.Unset(())
         if isinstance(v, S.Raw):
             return self.value(v.value, env)
         if isinstance(v, S.Data):
@@ -135,7 +154,16 @@ class _Elab:
                 return env[whole.group(1)]
             return _PARAM.sub(lambda m: str(env[m.group(1)]), v)
         if isinstance(v, (list, tuple)):
-            out = [self.value(x, env) for x in v]
+            out = []
+            for x in v:
+                if isinstance(x, S.Repeat):             # M38: NAME * N is N copies of NAME
+                    n = self.repeat_count(x, env, where, line)
+                    if isinstance(n, X.Unset):
+                        out.append(n)
+                    else:
+                        out.extend([x.word.text] * n)
+                else:
+                    out.append(self.value(x, env))
             bad = [p for x in out if isinstance(x, X.Unset) for p in x.params]
             return X.Unset(tuple(bad)) if bad else type(v)(out)
         if isinstance(v, dict):
@@ -143,6 +171,30 @@ class _Elab:
             bad = [p for x in out.values() if isinstance(x, X.Unset) for p in x.params]
             return X.Unset(tuple(bad)) if bad else out
         return v
+
+    @staticmethod
+    def _named(text, file):
+        w = _Named(text)
+        w.file = file
+        return w
+
+    def repeat_count(self, rep, env, where, line):
+        """The count of ``NAME * N`` in a list (M38): a whole number of 0 or more, or Unset."""
+        try:
+            got = X.whole(rep.count, {k: x for k, x in env.items()
+                                      if isinstance(x, (int, float, Fraction, X.Unset))},
+                          f"the count of {rep}")
+        except ValueError as err:                       # M10: never rounded
+            self.find("fraction", where or rep.word.text, str(err), line)
+            return X.Unset(())
+        if isinstance(got, X.Unset):
+            return got
+        if got < 0:
+            self.find("repeat", where or rep.word.text, f"{rep}: a count is 0 or more", line)
+            return X.Unset(())
+        if X.params_of(rep.count) and where:
+            self.values.append(X.Value(f"{where} count", rep.count.text, got, line))   # M12
+        return got
 
     def whole(self, e, env, what, where, line, file):
         """A whole number where one is expected (M10, G23): an int, or None with a finding."""
@@ -163,6 +215,8 @@ class _Elab:
 
     def unset(self, where, what, text, got, line, file):
         """M11: a value that depends on a parameter with no value is reported, never picked."""
+        if not got.params:              # already reported where it was found (a bad count, M38)
+            return
         self.find("unset-param", where, f"{what} {text} depends on "
                   f"{', '.join('$' + p for p in got.params)}, which has no value", line, file,
                   advice="give it a default, an argument, or a value from the build script")
@@ -208,10 +262,13 @@ class _Elab:
     def net_path(path, name):
         return f"{path}/{name}" if path else name
 
-    def resolve_kind(self, kind, args, scope):
+    def resolve_kind(self, kind, args, scope, origin=None):
         """Follow ``kind`` lines to a core kind or a module (M7): the instance's own arguments
-        override the kind's. Returns ("Stack" | "Literal" | "module", file, module, args)."""
+        override the kind's. Returns ("Stack" | "Literal" | "module", file, module, args).
+        ``origin``, a dict, is filled with the file each argument was written in (M37)."""
         merged = dict(args)
+        if origin is not None:
+            origin.update({k: scope.file for k in merged})
         seen = set()
         file = scope.file
         while True:
@@ -224,10 +281,32 @@ class _Elab:
                 seen.add(kind)
                 kfile, kd = scope.kinds[kind]
                 for k, v in kd.args:
+                    if k not in merged and origin is not None:
+                        origin[k] = kfile
                     merged.setdefault(k, v)
                 kind, scope, file = kd.kind, self.source.scopes[kfile], kfile
                 continue
             return None, file, None, merged
+
+    def named_kind(self, word, args, scope, origin=None):
+        """A kind named by a word value (M37, M21): read in the file the word was written in,
+        then in ``scope``'s file. Returns what :meth:`resolve_kind` returns."""
+        scopes = []
+        f = getattr(word, "file", None)
+        if f in self.source.scopes:
+            scopes.append(self.source.scopes[f])
+        if scope not in scopes:
+            scopes.append(scope)
+        got = None
+        for sc in scopes:
+            o = {} if origin is not None else None
+            got = self.resolve_kind(str(word), args, sc, o)
+            if got[0] is not None:
+                if origin is not None:
+                    origin.update(o)
+                    origin.update({k: scope.file for k in args})
+                return got
+        return got
 
     def instance(self, st: S.Inst, scope, file, path, node, env):
         cpath = self.child_path(path, st.name)
@@ -236,18 +315,40 @@ class _Elab:
         rot = 0 if st.at.rot is None else self.whole(st.at.rot, env, "rot", cpath, st.line, file)
         if x is None or y is None or rot is None:
             return                                              # M11: left out
-        base, kfile, mod, args = self.resolve_kind(st.kind, st.args, scope)
+        origin = {}
+        via = None
+        if st.kind.startswith("$"):                             # M37: a kind by parameter
+            pname = st.kind[1:]
+            word = env.get(pname, X.Unset((pname,)))
+            if isinstance(word, X.Unset):
+                self.values.append(X.Value(f"{cpath} kind", st.kind, word, st.line))   # M12
+                self.unset(cpath, "kind", st.kind, word, st.line, file)
+                return
+            self.values.append(X.Value(f"{cpath} kind", st.kind, _plain(word), st.line))
+            if not isinstance(word, str):
+                self.find("no-kind", cpath, f"{st.kind} is {word!r}, not the name of a module, a "
+                          "kind, a Stack or a Literal", st.line, file,
+                          advice=f"give ${pname} a module's name: <{pname}=ModuleName>")
+                return
+            via = (pname, str(word))
+            base, kfile, mod, args = self.named_kind(word, st.args, scope, origin)
+        else:
+            base, kfile, mod, args = self.resolve_kind(st.kind, st.args, scope, origin)
         if base is None:
-            self.find("no-kind", cpath, f"{st.kind} is not a module, a kind, a Stack or a Literal "
-                      "in this file", st.line, file,
-                      advice=f'import {st.kind} from "<file>.fk"; the library has machines.fk, '
-                      "rows.fk, bus.fk and switch.fk; the core has Stack and Literal only")   # M6
+            what = st.kind if via is None else f"{st.kind} is {via[1]}, which"
+            where_ = "in this file" if via is None or getattr(word, "file", file) == file else \
+                f"in {os.path.basename(word.file)} (where the word is written) or in this file"
+            self.find("no-kind", cpath, f"{what} is not a module, a kind, a Stack or a Literal "
+                      f"{where_}", st.line, file,
+                      advice=f'import {via[1] if via else st.kind} from "<file>.fk"; the library '
+                      "has machines.fk, rows.fk, bus.fk and switch.fk; the core has Stack and "
+                      "Literal only")                                                  # M6
             return
         if st.data is not None:
             self.data[cpath] = self.value(st.data, env)
         vals = {}
         for k, v in args.items():
-            got = self.value(v, env, f"{cpath} {k}", st.line)
+            got = self.value(v, env, f"{cpath} {k}", st.line, file=origin.get(k, file))
             if isinstance(got, X.Unset):
                 self.unset(cpath, k, getattr(v, "text", str(v)), got, st.line, file)
             vals[k] = got
@@ -258,6 +359,8 @@ class _Elab:
         elif base == "Stack":
             self.stack(st, cpath, path, child, at, vals, self.source.scopes[kfile], kfile)
         else:
+            if via is not None:
+                self.named_by[cpath] = via
             self.module_instance(st.name, mod, kfile, cpath, path, child, at, vals, st.line)
 
     def module_instance(self, name, mod, mfile, cpath, parent, child, at, vals, line):
@@ -266,20 +369,24 @@ class _Elab:
             if p.name in vals:
                 env[p.name] = vals[p.name]
             elif p.has_default:
-                env[p.name] = self.value(p.default, env, f"{cpath} {p.name}", p.line)
+                env[p.name] = self.value(p.default, env, f"{cpath} {p.name}", p.line, file=mfile)
             else:
                 env[p.name] = X.Unset((p.name,))
                 self.find("unset-param", cpath, f"parameter {p.name} of {mod.name} has no default "
                           "and no value", line, mfile,
                           advice=f"{name} = {mod.name}<{p.name}=...>")              # M11
-            self.values.append(X.Value(f"{cpath} ${p.name}", "", env[p.name], line))     # M12
+            self.values.append(X.Value(f"{cpath} ${p.name}", "", _plain(env[p.name]), line))     # M12
         declared = {p.name for p in mod.params}
+        via = self.named_by.get(cpath)
         for k in vals:
             if k not in declared:
-                self.find("no-param", cpath, f"{mod.name} has no parameter {k}", line, mfile)
+                named = f" (the module ${via[0]} names)" if via else ""         # M37
+                self.find("no-param", cpath, f"{mod.name}{named} has no parameter {k}", line, mfile,
+                          advice=f"{mod.name}'s parameters: "
+                          + (", ".join(p.name for p in mod.params) or "none") if via else "")
         area = self.area(mod.area, env, child, cpath, mfile)
         self.instances[cpath] = M.Instance(
-            cpath, M.MODULE, mod.name, tuple(sorted((k, v) for k, v in env.items()
+            cpath, M.MODULE, mod.name, tuple(sorted((k, _plain(v)) for k, v in env.items()
                                                     if not isinstance(v, X.Unset))),
             parent or None, at, area, line, mfile,
             data=Frozen(self.data.get(cpath, {})), buffer=bool(mod.buffer))          # M32
@@ -329,7 +436,8 @@ class _Elab:
         rows, found = litmod.read(lpath, params, child, self.cat)
         self.findings.extend(found)
         self.instances[cpath] = M.Instance(
-            cpath, M.LITERAL, name, tuple(sorted(params.items(), key=lambda kv: kv[0])),
+            cpath, M.LITERAL, name, tuple(sorted(((k, _plain(v)) for k, v in params.items()),
+                                                 key=lambda kv: kv[0])),
             parent or None, at, None, st.line, file,
             data=Frozen(self.data.get(cpath, {})))
         names = self.names.setdefault(parent, {})
@@ -349,7 +457,7 @@ class _Elab:
         n = vals.get("n")
         if isinstance(n, X.Unset) or isinstance(cell, X.Unset):
             return
-        base, mfile, mod, kargs = self.resolve_kind(str(cell), (), scope)
+        base, mfile, mod, kargs = self.named_kind(cell, (), scope)          # M21, M37
         if base != "module" or not isinstance(n, int) or isinstance(n, bool) or n < 0:
             self.find("stack", cpath, "a Stack takes cell=<a module> and n=<a count>",
                       st.line, file, advice=f"{st.name} = Stack<cell=Module, n=4> @(x, y)")
@@ -403,7 +511,7 @@ class _Elab:
             self.find("unset-param", where, "the port's items depend on a parameter with no "
                       "value", st.line, file)
             return
-        if not any(items):
+        if not any(items) and not (st.at is not None and st.at.fluid is not None):
             self.blank.add(pp)
         rate = None
         if st.rate is not None:
@@ -423,7 +531,14 @@ class _Elab:
             self.ports[pp] = M.Port(pp, st.kind, entity=key, connector=st.connector, **kw)
             return
         at = st.at
-        if st.kind == M.EDGE:
+        if st.kind == M.EDGE and at.fluid is not None:          # M39: at an entity's fluid box
+            got = self.fluid_box(st, path, node, file, where, items)
+            if got is None:
+                return
+            edge, side, items = got
+            kw["items"] = items
+            port = M.Port(pp, M.EDGE, edge=edge, side=side, lane=None, **kw)
+        elif st.kind == M.EDGE:
             edge = None
             if at.cell is not None:
                 cx = self.whole(at.cell[0], env, "port cell", where, st.line, file)
@@ -447,6 +562,91 @@ class _Elab:
             port = M.Port(pp, M.CELL, cells=node.cells(cells), **kw)
         self.ports[pp] = port
 
+    def fluid_box(self, st, path, node, file, where, items):
+        """``@ENTITY.fluidN`` (M39) -> (the edge, its side, the items): the pipe connection of the entity's
+        fluid box N, as the game numbers its boxes, read from the game's data for the entity's
+        cell and turn in the module, so it turns with the module like any edge (G9). With no
+        items written, the port carries the fluid the entity's recipe puts in the box (M20). A box
+        with more than one connection, or none, or an entity with no such box, is a finding that
+        gives the edges to write (M4). None when there is no edge."""
+        ent, n = st.at.fluid
+        key = self.names.get(path, {}).get(ent)
+        if key is None:
+            self.find("no-entity", where, f"{ent} names no entity of this module's Literal",
+                      st.line, file)
+            return None
+        e = self.entities[key]
+        piece = e.piece.in_(node)                               # G21: in the module's cells
+        cell, d = piece.xy(node), piece.dir(node)
+        try:
+            conns = self.cat.box_connections(e.name, n, cell, d)
+        except KeyError:
+            boxes = self.cat.fluid_boxes(e.name)
+            have = ", ".join(f"fluid{b['index']} ({b.get('production')})" for b in boxes)
+            self.find("fluid-box", where, f"{e.name} has no fluid box {n}"
+                      + (f": its boxes are {have}" if have else ": it has no fluid boxes"),
+                      st.line, file, advice=f"port {st.name}: {st.way} @{ent}.fluid1"
+                      if boxes else f"port {st.name}: {st.way} ITEMS @(x, y, side)")
+            return None
+        if len(conns) != 1:
+            lines = "   or   ".join(f"@({t[0]}, {t[1]}, {sd})" for t, sd in conns)
+            self.find("fluid-box", where, f"fluid box {n} of {e.name} has {len(conns)} pipe "
+                      "connections: a port is one edge (M16), so name it by its edge", st.line,
+                      file, advice=lines or f"port {st.name}: {st.way} ITEMS @(x, y, side)")
+            return None
+        (tx, ty), side = conns[0]
+        if not any(items):
+            fluid = self.cat.box_fluid(e.name, n, e.attr("recipe"), e.attr("resource"))
+            if fluid is None:
+                self.idle_boxes[f"{path}.{st.name}"] = (
+                    f"fluid box {n} of {e.name} holds no fluid"
+                    + (f" for {e.attr('recipe')}" if e.attr("recipe") else ""))
+            else:
+                items = ((fluid,),)
+        return node.edge(tx, ty, side), side, items
+
+    def modules_request(self, key, got, line, both=False):
+        """``set ENTITY: modules = [NAME, ...]`` (M38) -> the game's ``items`` field: one request
+        for each module (by name and quality, in the order they first come), each slot of the
+        list a stack of the entity's module inventory, in order. None, with a finding, when the
+        list cannot be written: a name that is no module, more modules than the entity has slots,
+        an entity with no module inventory, ``items`` set on it as well."""
+        from ..facts import facts as factmod, quality as qmod
+        e = self.entities[key]
+        names = [got] if isinstance(got, str) else list(got) if isinstance(got, (list, tuple)) \
+            else None
+        if names is None or not all(isinstance(n, str) for n in names):
+            self.find("modules", key, f"modules is a list of module names, got {got!r}", line,
+                      advice="set m: modules = [productivity-module-2 * 4]")
+            return None
+        if both:
+            self.find("modules", key, "modules writes the entity's items: set one or the "
+                      "other (M38)", line, advice="set m: modules = [...]   (and no items)")
+            return None
+        known = factmod.load().get("modules") or {}
+        bad = [n for n in names if qmod.split(n)[0] not in known]
+        if bad:
+            self.find("modules", key, f"{', '.join(dict.fromkeys(bad))} "
+                      f"{'is no module' if len(set(bad)) == 1 else 'are no modules'}", line,
+                      advice="set m: modules = [speed-module-2 * 2]")
+            return None
+        inv = self.cat.module_inventory(e.name) if names else 0
+        slots = int((factmod.load()["entities"].get(qmod.split(e.name)[0]) or {})
+                    .get("module_slots") or 0)
+        if names and (inv is None or not slots):
+            self.find("modules", key, f"{e.name} has no module slots", line)
+            return None
+        if len(names) > slots:
+            self.find("modules", key, f"{len(names)} modules for {e.name}'s {slots} slots", line,
+                      advice=f"at most {slots}: [{qmod.split(names[0])[0]} * {slots}]")
+            return None
+        groups = {}
+        for k, n in enumerate(names):
+            groups.setdefault(qmod.split(n), []).append(k)
+        return [{"id": {"name": b, **({} if q == qmod.NORMAL else {"quality": q})},
+                 "items": {"in_inventory": [{"inventory": inv, "stack": k} for k in ks]}}
+                for (b, q), ks in groups.items()]
+
     def on_machines(self, layout):
         """A port that stands on a machine takes its items and its ask from it (M20, A2). Run
         once every entity stands, since beacons anywhere in the design count. Nets then take
@@ -465,7 +665,7 @@ class _Elab:
             if key is not None:
                 rates = nominal.machine_rates(layout, self.entities[key], self.cat)
                 sign = -1 if port.way == "in" else 1
-                if not items:
+                if not items and pp not in self.idle_boxes:
                     items = (tuple(sorted(i for i, r in rates.items() if r * sign > 0))
                              # a burner on mixed fuel takes its fuels as written (N12, N13)
                              + (nominal.fuel_items(self.entities[key], self.cat)
@@ -531,6 +731,14 @@ class _Elab:
             pp = f"{b}.{ref.port}"
             if pp in self.ports:
                 out.append(pp)
+            elif b in self.named_by:                            # M37: say which module it is
+                pname, mname = self.named_by[b]
+                have = sorted(p.name for p in self.ports.values()
+                              if p.instance == b and p.kind in (M.EDGE, M.CELL))
+                self.find("no-port", pp, f"{mname}, the module ${pname} names here, has no port "
+                          f"{ref.port}", line, file,
+                          advice=f"its ports: {', '.join(have) or 'none'}; or give ${pname} a "
+                          f"module with a port {ref.port}")
             else:
                 self.find("no-port", pp, "no such port", line, file)
         return out
@@ -553,6 +761,9 @@ class _Elab:
                         self.find("port-kind", pp, f"a {port.kind} port is not a connection of a "
                                   "net", st.line, file)
                         continue
+                    if pp in self.idle_boxes:                   # M39
+                        self.find("fluid-box", pp, f"{self.idle_boxes[pp]}: write the fluid on "
+                                  "the port, or leave it out of every net", st.line, file)
                     self.ways.append((pp, role, path, st.line, file))
                     conns.append(M.Connection(pp, role, tuple(i for lane in port.items for i in lane),
                                               rate, c.intermittent,
@@ -827,13 +1038,14 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
         if p.name in given:
             env[p.name] = given.pop(p.name)
         elif p.has_default:
-            env[p.name] = el.value(p.default, env, f"${p.name}", p.line)
+            env[p.name] = el.value(p.default, env, f"${p.name}", p.line,
+                                   file=src.top)
         else:
             env[p.name] = X.Unset((p.name,))
             el.find("unset-param", f"${p.name}", "the parameter has no default and the build "
                     "script gave no value", p.line, src.top,
                     advice=f'elaborate(source, params={{"{p.name}": ...}})')
-        el.values.append(X.Value(f"${p.name}", "", env[p.name], p.line))            # M12
+        el.values.append(X.Value(f"${p.name}", "", _plain(env[p.name]), p.line))            # M12
     for k in given:
         el.find("no-param", f"${k}", "the file declares no such parameter", 0, src.top)
     if src.files[src.top].data is not None:
@@ -881,6 +1093,13 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
             if isinstance(got, X.Unset):
                 el.unset(key, fld, str(val), got, st.line, "")
                 continue
+            if fld == "modules":                                # M38: the game's item requests
+                both = "items" in changes or el.entities[key].attr("items") is not None \
+                    or any(f == "items" for f, _v in st.fields)
+                got = el.modules_request(key, got, st.line, both)
+                if got is None:
+                    continue
+                fld = "items"
             changes[fld] = setmod.text_of(got)
             settings.append(M.Setting(key, fld, got, st.line))
         el.entities[key] = el.entities[key].with_attrs(**changes)             # R4

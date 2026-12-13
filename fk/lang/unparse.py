@@ -30,6 +30,8 @@ def _raw_text(v) -> str:
         return "{" + ", ".join(f"{k}: {_raw_text(x)}" for k, x in v.items()) + "}"
     if isinstance(v, list):
         return "[" + ", ".join(_raw_text(x) for x in v) + "]"
+    if isinstance(v, S.Repeat):
+        return f"{v.word.text} * {v.count.text}"             # M38
     return value_text(v)
 
 
@@ -103,6 +105,8 @@ def _item(i) -> str:
 
 
 def _portat(a: S.PortAt) -> str:
+    if a.fluid is not None:
+        return f"@{a.fluid[0]}.fluid{a.fluid[1]}"           # M39
     if a.box is not None:
         return f"@cells box {_cell(a.box[0])} {_cell(a.box[1])}"
     if a.cells is not None:

@@ -113,7 +113,8 @@ player, in source or in the build script (G8); no step chooses a position for a 
 - **G13.** An edge is named from the cell of the thing that owns it: a port from the module's
   inside cell and the side facing out, a belt's end from the belt's own cell. There is one name
   to write.
-- **G14.** A pinned port is written as its edge, `@(x, y, side)`. A lane, where one is named, is
+- **G14.** A pinned port is written as its edge, `@(x, y, side)`, or as the fluid box it stands
+  at, `@m.fluid2` (M39). A lane, where one is named, is
   written on the side: `@(x, y, wL)`. An unpinned port names only its side: `@w`, `@wL`.
 - **G15.** Direction comes from the thing's own words, never from the edge's name: a port's `in`
   or `out`, a belt's facing, an inserter's pick-up and drop.
@@ -766,11 +767,32 @@ poles, roboports and beacons.
   Literal's origin (G19). Its entities are the player's (S3). A Literal has no ports and is
   never a connection.
 - **M28.** `set ENTITY: field = value` sets a game field of a named entity of the module's
-  Literal. The value may be a parameter or an expression.
+  Literal, or its modules (M38). The value may be a parameter or an expression.
 - **M36.** A Literal's other parameters are put into its file where it writes `$name`.
   `$name.underground`, `$name.splitter` and `$name.belt` put in the entity of that type that
   runs at the belt speed of the entity `$name` names, read from the game's data. Where the game
   has none at that speed, or more than one, it is an error that names the entity.
+- **M37.** An instance's kind may be a parameter: `u = $machine<recipe=$recipe> @(6, 1, rot 3)`.
+  The parameter holds a word, the name of a module, a kind, `Stack` or `Literal`; a word that
+  names a kind, here or as a Stack's `cell=` (M21), is read in the file where the word is
+  written. The instance is what the named kind written by name would be. Its parameters and
+  ports are checked for each value when the design is elaborated: an argument the named module
+  does not declare, or a port a net names that it does not have, is reported with the module's
+  name and the parameter that named it. The word is one of its parent's parameters, and so in
+  the parent's content key.
+- **M38.** `set ENTITY: modules = [NAME, ...]` gives an entity of the module's Literal its
+  modules in slot order. The toolkit writes them as the game's item requests into the entity's
+  module inventory, one slot each; a name that is no module, or more modules than the entity
+  has slots, is an error. In any list, `NAME * N` stands for N copies of NAME, N a whole number
+  that may be an expression (M9, M10): `modules = [speed-module-2 * 2, productivity-module-2 * 2]`.
+- **M39.** An edge port may stand at a fluid box of an entity of the module's Literal:
+  `port fin: in @m.fluid2` is the pipe connection of fluid box 2 of the entity `m`, the boxes
+  numbered as the game numbers the entity's prototype boxes. Its cell and side are read from
+  the game's data for the entity's place and turn, so the port turns with the module (G9) like
+  any edge port. Written with no items, it carries the fluid the entity's recipe puts in that
+  box; a box the recipe leaves empty carries nothing, and naming its port in a net is an error.
+  A box with more than one pipe connection, an entity without the box, or a name that is no
+  entity of the Literal is an error that names the edges to write instead (M4).
 
 **The library and free data**
 

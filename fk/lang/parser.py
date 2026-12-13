@@ -68,7 +68,8 @@ _FILE_WORDS = ("import", "kind", "module", "param")
 _KEYWORDS = _STATEMENT_WORDS + _FILE_WORDS + ("box", "shape")
 _FORMS = {
     "inst": "name = Kind<param=value, ...> @(x, y, rot r)",
-    "port": "port name: in|out ITEMS @side [rate=RATE]   |   port name: wire|power ENTITY.CONNECTOR",
+    "port": "port name: in|out ITEMS @side [rate=RATE]   |   port name: in|out @ENTITY.fluidN   |   "
+            "port name: wire|power ENTITY.CONNECTOR",
     "net": "net name [reach belt|reach lane|balance belt|balance lane|any] [hold] [limited \"TEXT\"]: "
            "a.out [rate=RATE] -> b.in [rate=RATE] [intermittent]",
     "power": "power name: sw.right -> labfield.power",
@@ -258,7 +259,18 @@ class _Parser:
             self.next()
             out = []
             while not self.accept("]"):
-                out.append(self.raw())
+                tok = self.peek()
+                v = self.raw()
+                if self.at("*"):
+                    # M38: NAME * N in a list is N copies of the word; only a bare word repeats
+                    # (a number or $name times N is arithmetic, and raw() has read it whole)
+                    if not isinstance(v, syntax.Word):
+                        self.err(self.peek(), f"only a name repeats in a list: {self.got(tok)} * N "
+                                 "is not a list entry (M38)", "[speed-module-2 * 2, "
+                                 "productivity-module-2 * 2]")
+                    self.next()
+                    v = syntax.Repeat(v, self.cell_expr("a repeat count"))
+                out.append(v)
                 if not self.accept(",") and not self.at("]"):
                     self.err(self.peek(), f"expected ',' or ']', got {self.got()}")
             return out
@@ -373,7 +385,9 @@ class _Parser:
                 self.err(self.peek(), f"expected ',' or '>' in the parameters, got {self.got()}")
         return tuple(out)
 
-    def kind_name(self) -> Tok:
+    def kind_name(self, param_ok=False) -> Tok:
+        if param_ok and self.peek().kind == "param":
+            return self.next()                  # M37: the kind a parameter names, at elaboration
         tok = self.word("a kind (Stack, Literal, a module or a kind)")
         # a name that is no module, kind, Stack or Literal in scope is refused by elaboration
         # (M6), which knows what the file imports; the old core's names are library modules now
@@ -382,7 +396,7 @@ class _Parser:
     def inst(self) -> syntax.Inst:
         name = self.name("an instance")
         self.expect("=")
-        kind = self.kind_name()
+        kind = self.kind_name(param_ok=True)
         args = self.args()
         if not self.at("@"):
             self.err(self.peek() if self.same_line() else name,
@@ -541,11 +555,26 @@ class _Parser:
             side, lane = self.side(self.next())
             self.expect(")")
             return syntax.PortAt(side, lane, (x, y))
+        if t.kind == "word" and self.at(".", 1):
+            return self.fluid_at(name, way)
         if t.kind == "word":
             side, lane = self.side(self.next())
             return syntax.PortAt(side, lane)
         self.err(t, f"expected a side, '(' or `cells` after '@', got {self.got()}",
                  f"port {name}: {way} @w")
+
+    def fluid_at(self, name, way) -> syntax.PortAt:
+        """``@ENTITY.fluidN`` (M39): the pipe connection of fluid box N of an entity of the
+        module's Literal, numbered as the game numbers the entity's boxes."""
+        ent = self.next()
+        self.expect(".")
+        c = self.peek()
+        m = re.fullmatch(r"fluid([1-9][0-9]*)", c.text) if c.kind == "word" else None
+        if not m:
+            self.err(c, f"a port at an entity names one of its fluid boxes, fluid1, fluid2, ..., "
+                     f"got {self.got(c)} (M39)", f"port {name}: {way} @{ent.text}.fluid1")
+        self.next()
+        return syntax.PortAt(fluid=(ent.text, int(m.group(1))))
 
     def conn(self) -> syntax.Conn:
         ref = self.ref()
@@ -831,6 +860,10 @@ class _Parser:
         line = self.expect("kind").line
         name = self.name("a kind")
         self.expect("=", "'='", f"kind {name.text} = Kind<...>")
+        if self.peek().kind == "param":
+            self.err(self.peek(), f"kind {name.text} = {self.peek().text}: a kind line names a kind, "
+                     "not a parameter (M7); a parameter names an instance's kind (M37)",
+                     f"name = {self.peek().text}<...> @(x, y)")
         k = self.kind_name()
         return syntax.KindDef(name.text, k.text, self.args(), line)
 

@@ -267,6 +267,58 @@ class Catalog:
             out = split
         return out
 
+    def box_connections(self, name, index, cell, d=None) -> list:
+        """The pipe connections of fluid box ``index`` (1-based, the game's own numbering of the
+        prototype's boxes, ``fluidbox_prototypes``) of an entity at origin ``cell`` facing ``d``:
+        [(tile, side)], ``side`` one of n e s w, in the cells ``cell`` is in (M39). Raises
+        ``KeyError`` when the entity has no such box. The numbering does not depend on a recipe:
+        a recipe that joins two boxes into one live box (a chemical plant's two inputs on
+        battery) leaves each its own number."""
+        row = (self._fluid.get("entities") or {}).get(_quality.base(name))
+        protos = {b["index"]: b for b in (row or {}).get("boxes") or ()}
+        if index not in protos:
+            raise KeyError(index)
+        d = int(d or 0) % 16
+        k = d // 4 if d % 4 == 0 else 0
+        gx, gy = self.centre_of(name, cell, d)          # the game's offsets: the boundary (G7)
+        out = []
+        for c in protos[index]["connections"]:
+            if c["type"] != "normal":
+                continue
+            ax, ay = c["at"][k]
+            tile = _boundary.cell_of(float(gx) + ax, float(gy) + ay)
+            facing = (int(c["dir"]) + d) % 16 if d % 4 == 0 else int(c["dir"])
+            out.append((tile, "nesw"[facing // 4]))
+        return out
+
+    def box_fluid(self, name, index, recipe=None, resource=None):
+        """The fluid the game puts in fluid box ``index`` (the prototype's numbering, as
+        :meth:`box_connections`) of ``name`` with ``recipe``: the live box that holds it, else the
+        box's own filter; None when the recipe leaves the box unused or nothing says (M39)."""
+        row = (self._fluid.get("entities") or {}).get(_quality.base(name))
+        if not row:
+            return None
+        live = self._recipe_boxes(name, row, recipe)
+        if row.get("boxes_need_fluid_resource"):
+            need = _facts.required_fluid(resource)
+            return need[0] if need else None
+        if live is not None:
+            for fluid, members in live:
+                if any(int(bi) == int(index) for bi, _ci in members):
+                    return fluid
+            return None
+        for b in row["boxes"]:
+            if b["index"] == index:
+                return b.get("filter")
+        return None
+
+    def module_inventory(self, name):
+        """The game's inventory that holds an entity's modules (``defines.inventory``):
+        ``crafter_modules`` 4 for an assembling machine, a furnace or a rocket silo,
+        ``beacon_modules`` 1, ``mining_drill_modules`` 2, ``lab_modules`` 3; None for a kind with no
+        module slots (M38). 4 and 1 are what the corpus's blueprints, read from the game, hold."""
+        return MODULE_INVENTORY.get(self.kind(name))
+
     def water_tiles(self, name, x, y, direction=None) -> set:  # scan: router form
         """The tiles that must be water for an offshore pump at (x, y) facing ``direction`` (its
         ``tile_buildability_rules``, read from the game); empty for anything else."""
@@ -616,6 +668,10 @@ class Catalog:
 
 
 #: M36: the words a Literal file may write after ``$name.`` and the entity type each names
+#: the game's ``defines.inventory`` that holds an entity's modules, by entity type (M38)
+MODULE_INVENTORY = {"assembling-machine": 4, "furnace": 4, "rocket-silo": 4, "beacon": 1,
+                    "mining-drill": 2, "lab": 3}
+
 TIER_MATES = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 
 

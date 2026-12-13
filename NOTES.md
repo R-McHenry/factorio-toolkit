@@ -39,6 +39,7 @@ Decisions:
 - `9f4040e` s: a shape is stored as its cells; an ordered upgrade moves the record's row at the call; W1 treats the oracle's and viewer's games as private.
 - `f20466a` s (Rory cleared this gap: "Both your language gaps look okay to be fixed without input from me"): M36, new: a Literal file may write `$belt.underground`, `$belt.splitter`, `$belt.belt` for the entity of that type at the same belt speed, from the game's data; quality kept; none or several at that speed is an error. M36 also states Literal `$name` filling for the first time. Chosen over a parameter expression because M9 forbids catalog calls in expressions.
 - Settled by Rory (answer 8): the router lays unfiltered hands from a mixed belt; filtering is the player's by circuit; the filtered-pick design is not built. [Rory's answers, 2026-12-13 morning]
+- `HEAD-P17` s (Rory: "yes" to proposals 17-19): M37 an instance's kind may be a parameter (`u = $machine<...>`), the word read in the file where it is written (now also for Stack `cell=`); M38 `set m: modules = [NAME * N, ...]` and `NAME * N` in any list; M39 a port at a machine's fluid box (`port fin: in @m.fluid2`, prototype numbering, fluid from the recipe); G14 and M28 amended. Library ChemPlant and Refinery lost their `fluid_*` parameters. To check: module inventory numbers for lab and mining drill came from memory, not the game; beacons laid by the beacon cover carry modules in tags, not the game's items, so they stand empty in a game. [last language section]
 
 ## Shape
 
@@ -1665,3 +1666,71 @@ Still open: 90 or 95%; the oracle's ore and free ingredients (proposal 14); four
    the ask is no bar at any percentage; routed against Lua mode admits; an end where Lua mode
    makes nothing is not admitted; each entry says what makes it a test of the router (overseer's
    reading).
+
+## Language proposals 17-19 in code: a kind by parameter, module lists, a port at a fluid box (2026-12-13)
+
+Rory said "yes" to 17-19 (answers, 6). Spec text is proposed to the overseer with ids M37, M38,
+M39 (not in SPEC.md yet); the code and tests name those ids.
+
+- **M37, a kind by parameter.** `u = $machine<recipe=$recipe> @(6, 1, rot 3)`. The value is a
+  word, as a Stack's `cell=` already is (M21): no new value kind. A word that names a kind is read
+  in the file where the word is written, then in the file of the line using it
+  (`_Elab.named_kind`, `_Named`, a `str` that remembers its file). The same rule now holds for
+  `cell=`, which before was read only in the Stack line's file (a word written on the Stack line,
+  as in every entry, reads the same). The named kind may be a module, a kind, Stack or Literal.
+  Checked per value: an argument the module lacks is `no-param` "X (the module $machine names) has
+  no parameter p" with its parameters; a port a net names that it lacks is `no-port` "X, the module
+  $machine names here, has no port p" with its ports; no value is M11's `unset-param`; a value
+  naming no kind is `no-kind` "$machine is W". M12 reports `PATH kind $machine = X`. Content key:
+  the word is a plain `str` among the parent's parameters; the instance's `of` is the module
+  named. `kind K = $m<...>` is refused (M7: a kind line names a kind). Rejected: a typed
+  module-reference value (`machine=@FluidAsm`): a second spelling beside `cell=`; reading the word
+  only in the module's own file: a library cell could not take a player's machine; reading up
+  the chain of instances: not lexical, a name would depend on who instantiates.
+- **M38, module lists.** `set m: modules = [productivity-module-2 * 4]`: the entity's modules in
+  slot order, written as the game's `items` requests into its module inventory
+  (`_Elab.modules_request`; `Catalog.module_inventory`, `catalog.MODULE_INVENTORY`: crafter 4,
+  beacon 1 as the corpus's game blueprints hold; mining drill 2, lab 3 from `defines.inventory`,
+  not measured). One request per module name and quality, in first-appearance order. Errors
+  (`modules`): a name that is no module, more than the entity's `module_slots`, an entity with no
+  module inventory, `items` set as well. `[]` writes `items=[]`, as the long form did. In any list
+  `NAME * N` is N copies (`syntax.Repeat`, parsed in `raw()`, expanded in `_Elab.value`); only a
+  bare word repeats (`[$n * 2]` stays arithmetic); N is a whole-number expression, 0 allowed,
+  negative or fractional a finding (M10). The general list repeat alone could not do it: the
+  game's request numbers each slot (`stack: 0..3`), so `[x] * 4` cannot write it, and M9's
+  expressions are numbers. Rejected: `[x] * 4` list arithmetic (needs list values and joining in
+  M9); `4 of x` (a new word, where `*` already reads "times"); a short form of `items` itself
+  (fuel and robot requests go to other inventories). Not translated: a `modules=` attribute
+  written on a Literal file's entity line stays the toolkit's own attribute.
+- **M39, a port at a fluid box.** `port fin: in @m.fluid2`: the pipe connection of fluid box 2 of
+  the Literal's entity `m`, numbered as the game numbers the prototype's boxes (recipe-independent:
+  battery joins boxes 1 and 2 into one live box and each keeps its number). Cell and side come
+  from `Catalog.box_connections` (through the boundary, G7) for the entity's cell and turn in the
+  module, so it is the same `Port` a hand-written `@(x, y, side)` gives (checked at every turn
+  for the chemical plant, refinery and pumpjack). No items written: the fluid the recipe puts in
+  the box (`Catalog.box_fluid`), so it is not a blank port; a box the recipe leaves unused carries
+  nothing, and naming it in a net is `fluid-box`. A box of more than one connection (steam
+  engine, boiler water, storage tank, pump) or no such box is `fluid-box` giving the
+  `@(x, y, side)` lines. Built with no change to fk\router or fk\judge. Rejected: naming by fluid
+  (on a merged box two connections hold it; the corpus picks one, rfchain's BatCell the east,
+  efbay's m1 the west); live box numbers (they move with the recipe); a connection selector for
+  many-connection boxes (no entry needs it yet).
+- **Library.** `ChemPlant` and `Refinery` name their pipe ports by box and lose their fluid
+  parameters (items from the recipe; an unused box carries nothing instead of a copy of the first
+  fluid). An instance that still passes `fluid_in1` gets `no-param`. `Pumpjack` names its box and
+  keeps `fluid` (the field's, not a recipe's). Entities identical in a probe of every library
+  module (scratch `lang21\probe`); edges identical; the five ports of unused boxes now carry
+  nothing.
+- **Corpus, not applied** (corpus\ is being re-measured): rewrites in scratch `lang21\outall`,
+  per-entry diffs in `lang21\edits`. 18 on all 20 beaconed entries, 19 on the 11 with FluidChem
+  or FluidAsm, 17 on chain-rfchain and bay-rfbay (EECell + BatCell -> one FluidCell with
+  `machine=FluidAsm|FluidChem`): every entity identical. Where FluidChem chose its inlet with
+  `fx` (efbay, ldsbay, pmbay, pubay, puchain) it gets `fin1` and `fin2` and the cell names the one
+  it used: the used ports and the nets are the old ones renamed, the other inlet is in no net.
+  Instance parameters change, so content keys change. The cell Literal's own pipe (`fx`, `fy` of
+  fluid_cell.ent) is still placed by hand: it is the player's entity.
+- **Found, not fixed.** A beacon laid by the beacon cover carries a `modules` attribute
+  (`covers.beacons`), which the blueprint codec puts in the tags, not in the game's `items`
+  (`layout.blueprint.entity_json`): in a game such a beacon stands empty.
+- Tests: tests\test_lang_p17_kind_param.py, tests\test_lang_p18_modules.py,
+  tests\test_lang_p19_fluid_box.py.

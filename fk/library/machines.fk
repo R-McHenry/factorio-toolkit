@@ -4,7 +4,8 @@
 # about that origin (G11, G25). Ports are on the machine's own cells, so each takes its items
 # and its rate from the machine's recipe, modules and beacons (M17, M20): an inserter outside
 # the box takes from `take` and drops into `feed`; where the ports below name fluids, pipes
-# meet the machine's fluid connections, which are the game's (fk/facts/data/fluidboxes.json).
+# meet the machine's fluid connections, named by the game's fluid boxes (`@m.fluid1`, M39: the
+# cell and side follow from the game's data, fk/facts/data/fluidboxes.json).
 # Turn a machine with `rot`: its ports turn with it (G9).
 #
 # Parameters of every crafter: entity (the game's name; the box fits that footprint), recipe
@@ -32,34 +33,33 @@ module Furnace<entity = stone-furnace, recipe, fuel = []> box (-1, -1) (0, 0) {
   port take: out @cells box (-1, -1) (0, 0)
 }
 
-# A chemical plant (3x3) with its four pipe connections, the game's: two inputs on the north
-# edge at x=-1 and x=1 (fluid_in1, fluid_in2), two outputs on the south (fluid_out1,
-# fluid_out2). Parameters: the fluids on them. A box the recipe does not use is left
-# alone: give it the same fluid as the other and leave its port out of every net.
-# `feed` and `take` are the cell ports for the recipe's solid ingredients and products.
-module ChemPlant<entity = chemical-plant, recipe, fluid_in1, fluid_in2 = $fluid_in1,
-                 fluid_out1, fluid_out2 = $fluid_out1> box (-1, -1) (1, 1) {
+# A chemical plant (3x3) with its four pipe connections, each named by the game's fluid box
+# (M39): two inputs on the north edge at x=-1 and x=1 (boxes 1 and 2), two outputs on the south
+# (boxes 3 and 4). Each pipe port carries the fluid the recipe puts in its box; a box the recipe
+# leaves unused carries nothing: leave its port out of every net. A recipe with one input fluid
+# fills both input boxes as one (either port meets it). `feed` and `take` are the cell ports for
+# the recipe's solid ingredients and products.
+module ChemPlant<entity = chemical-plant, recipe> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
-  port in1: in $fluid_in1 @(-1, -1, n)
-  port in2: in $fluid_in2 @(1, -1, n)
-  port out1: out $fluid_out1 @(-1, 1, s)
-  port out2: out $fluid_out2 @(1, 1, s)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
 }
 
-# An oil refinery (5x5) with its five pipe connections: inputs on the south edge at x=-1 and
-# x=1 (in1, in2), outputs on the north edge at x=-2, 0, 2 (out1, out2, out3). basic-oil-
-# processing uses in2 and out3 only; the game numbers the boxes, and a recipe that uses fewer
-# boxes leaves the rest, which are then copies of the first.
-module Refinery<entity = oil-refinery, recipe, fluid_in1, fluid_in2 = $fluid_in1,
-                fluid_out1, fluid_out2 = $fluid_out1, fluid_out3 = $fluid_out1> box (-2, -2) (2, 2) {
+# An oil refinery (5x5) with its five pipe connections, named by the game's fluid boxes (M39):
+# inputs on the south edge at x=-1 and x=1 (boxes 1 and 2: in1, in2), outputs on the north edge
+# at x=-2, 0, 2 (boxes 3, 4, 5: out1, out2, out3). Each carries the fluid the recipe puts in its
+# box: basic-oil-processing uses in2 and out3 only, and the others carry nothing.
+module Refinery<entity = oil-refinery, recipe> box (-2, -2) (2, 2) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  port in1: in $fluid_in1 @(-1, 2, s)
-  port in2: in $fluid_in2 @(1, 2, s)
-  port out1: out $fluid_out1 @(-2, -2, n)
-  port out2: out $fluid_out2 @(0, -2, n)
-  port out3: out $fluid_out3 @(2, -2, n)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+  port out3: out @m.fluid5
 }
 
 # A lab (3x3): `feed` takes every science pack it is given. What a lab uses depends on the
@@ -90,10 +90,11 @@ module BurnerDrill<entity = burner-mining-drill, item, fuel = []> box (-1, -1) (
   port out: out $item @cells box (-1, -1) (0, 0)
 }
 
-# A pumpjack (3x3), its pipe connection at the north edge of its north-east cell (the game's).
+# A pumpjack (3x3), its pipe connection at the north edge of its north-east cell: the game's
+# fluid box 1 (M39). What it pumps is the oil field's, so `fluid` is written.
 module Pumpjack<entity = pumpjack, fluid = crude-oil> box (-1, -1) (1, 1) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
-  port out: out $fluid @(1, -1, n)
+  port out: out $fluid @m.fluid1
 }
 
 # A chest: iron-chest, steel-chest, wooden-chest, or a logistic chest (passive-provider-chest,

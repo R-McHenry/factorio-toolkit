@@ -10,7 +10,8 @@ The grammar (the parser's docstring has it in full)::
                                                                                           # M13, M32
     area     := 'box' '(' e ',' e ')' '(' e ',' e ')' | 'shape' ('(' e ',' e ')')+   # G25, M13
     stmt     := inst | port | net | power | signal | wire | set | seed | unroute | data
-    inst     := name '=' Kind ('<' args '>')? '@' '(' e ',' e (',' 'rot' e)? ')' data?     # M5
+    inst     := name '=' (Kind | '$' name) ('<' args '>')? '@' '(' e ',' e (',' 'rot' e)? ')' data?
+                                                                         # M5; a kind by parameter, M37
     port     := 'port' name ':' ('in' | 'out') items? portat ('rate' '=' rate)? data?     # M16, M17, M20
     items    := lane ('|' lane)?     lane := item (',' item)*                             # N7
     item     := word | '$' name | set                                                     # M35
@@ -19,6 +20,7 @@ The grammar (the parser's docstring has it in full)::
               | 'port' name ':' 'power' entity '.' connector                              # M19
     portat   := '@' side lane? | '@' '(' e ',' e ',' side lane? ')'                       # G14 edge port
               | '@' 'cells' ('(' e ',' e ')')+ | '@' 'cells' 'box' '(' e ',' e ')' '(' e ',' e ')'   # M17
+              | '@' entity '.' 'fluid' N                                                 # M39 a fluid box
     net      := 'net' name word* ':' conns '->' conns data?                               # M23, M24
     word     := reach | 'hold' | 'limited' STRING?                                        # N3, S5, N8
     conn     := ref ('rate' '=' rate)? 'intermittent'? ('duty' '=' e)?                    # A5, A6, M25, A2
@@ -29,6 +31,7 @@ The grammar (the parser's docstring has it in full)::
     seed     := 'seed' net ':' entity-line                                                # S4
     unroute  := 'unroute' net                                                             # S4
     data     := 'data' '{' key '=' value (',' key '=' value)* '}'                         # M30
+    list     := '[' (value ('*' e)? (',' value ('*' e)?)*)? ']'   # a word '*' N: N copies (M38)
     ref      := name index? ('/' name index?)* ('.' name)?        index := '[' (int | '*') ']'   # M3, M22
     rate     := e '/' ('s' | 'min' | 'h') | '(' e ')' '/' unit | '0'                      # M10
     e        := number | '$' name | e op e | '(' e ')' | fn '(' e (',' e)* ')'            # M9
@@ -40,7 +43,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-__all__ = ["Expr", "Rate", "Word", "Raw", "Ref", "Area", "Place", "Data", "Import", "KindDef", "Param", "Inst",
+__all__ = ["Expr", "Rate", "Word", "Raw", "Repeat", "Ref", "Area", "Place", "Data", "Import", "KindDef", "Param", "Inst",
            "PortAt", "Port", "Conn", "Net", "PowerNet", "Signal", "WireEnd", "Wire", "Set",
            "Seed", "Unroute", "Module", "File", "REACH_MODES", "NET_WORDS", "CORE_KINDS"]
 
@@ -89,6 +92,17 @@ class Raw:
 
     def __hash__(self):
         return hash(repr(self.value))
+
+
+@dataclass(frozen=True)
+class Repeat:
+    """``NAME * N`` inside a list (M38): N copies of the word NAME, N a whole number that may be
+    an expression over parameters (M9, M10). Only a bare word repeats: ``$n * 2`` is a number."""
+    word: Word
+    count: Expr
+
+    def __str__(self):
+        return f"{self.word.text} * {self.count.text}"
 
 
 @dataclass(frozen=True)
@@ -158,7 +172,8 @@ class Param:
 
 @dataclass(frozen=True)
 class Inst:
-    """``name = Kind<args> @(x, y, rot r)`` (M5)."""
+    """``name = Kind<args> @(x, y, rot r)`` (M5). ``kind`` is ``$name`` where a parameter names
+    the kind (M37)."""
     name: str
     kind: str
     args: tuple
@@ -171,14 +186,17 @@ class Inst:
 class PortAt:
     """Where a port stands (G13, G14, M16, M17).
 
-    An edge port: ``side`` and maybe ``lane``, pinned when ``cell`` is given. A cell port:
-    ``cells`` (a list of cells) or ``box`` (two cells).
+    An edge port: ``side`` and maybe ``lane``, pinned when ``cell`` is given, or pinned at a fluid
+    box of an entity of the module's Literal when ``fluid`` is given (M39: ``@m.fluid2`` is
+    ``("m", 2)``; the cell and side follow from the entity). A cell port: ``cells`` (a list of
+    cells) or ``box`` (two cells).
     """
     side: str | None = None
     lane: str | None = None        # "L" | "R"
     cell: tuple | None = None      # (Expr, Expr)
     cells: tuple | None = None     # ((Expr, Expr), ...)
     box: tuple | None = None       # ((Expr, Expr), (Expr, Expr))
+    fluid: tuple | None = None     # (entity, box number): M39
 
 
 @dataclass(frozen=True)
