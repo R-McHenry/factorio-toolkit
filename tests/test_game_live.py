@@ -199,6 +199,50 @@ rcon.print('ok')""")
         row = rec.at((60, 5), "fast-transport-belt")
         self.assertEqual((row.key, row.by), ("~iron/u1", "tu"))
 
+    # -- a cover beacon pasted (Q1, M38, X10) --------------------------------------------
+    def beacon_keys(self, rd):
+        return [k for k, e in rd.layout.entities.items() if e.name == "beacon"]
+
+    def test_Q1_M38_a_free_pasted_cover_beacon_holds_its_modules(self):
+        from fk.game import write as gwrite
+        lay, cov = beaconed("cb", self.cat)
+        self.assertEqual(len(cov.layout.entities), 1)
+        ch = gwrite.paste(self.game, lay, (100, 40, 0), name="cb", catalog=self.cat)
+        self.assertEqual([f for f in ch.findings if not f.warning], [])
+        rd = self.read((90, 30, 115, 50))
+        keys = self.beacon_keys(rd)
+        self.assertEqual(len(keys), 1)
+        s = rd.seen[keys[0]]
+        self.assertEqual(s.state, "standing")
+        mods = [(h[1], h[2]) for h in s.holds if h[1] == "speed-module"]
+        self.assertEqual(sum(c for _n, c in mods), 2, s.holds)
+
+    def test_Q1_M38_a_ghost_pasted_cover_beacon_carries_the_item_requests(self):
+        from fk.asks import nominal
+        from fk.game import write as gwrite
+        lay, _cov = beaconed("cg", self.cat)
+        gwrite.paste(self.game, lay, (140, 40, 0), name="cg", ghosts=True, catalog=self.cat)
+        rd = self.read((130, 30, 155, 50))
+        keys = self.beacon_keys(rd)
+        self.assertEqual(len(keys), 1)
+        self.assertEqual(rd.seen[keys[0]].state, "ghost")
+        e = rd.layout.entities[keys[0]]
+        self.assertEqual(nominal._modules(e), ["speed-module", "speed-module"], e.attrs)
+        import json
+        slots = sorted((at["inventory"], at["stack"]) for req in json.loads(e.attr("items"))
+                       for at in req["items"]["in_inventory"])
+        self.assertEqual(slots, [(1, 0), (1, 1)])
+
+
+def beaconed(name, cat):
+    """An assembling machine 2 with one beacon laid by the beacon cover, holding two speed
+    modules (the cover's ``items``, M38)."""
+    from fk.covers import cover_beacons
+    gear = (("recipe", "iron-gear-wheel"),)
+    base = layout(name, ("s/m", "assembling-machine-2", 0, 0, None, gear))
+    cov = cover_beacons(base, {"s/m": 1}, modules=("speed-module", "speed-module"), catalog=cat)
+    return base.with_entities(add=cov.layout.entities.values()), cov
+
 
 if __name__ == "__main__":
     unittest.main()

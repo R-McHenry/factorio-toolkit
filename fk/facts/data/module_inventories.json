@@ -1,0 +1,128 @@
+{
+ "version": "2.1.27",
+ "source": "read from the game over RCON in a private planner game (tools/read_module_inventories.py): each entity prototype with module_inventory_size > 0 created on a surface; inventory is get_module_inventory().index (defines.inventory), slots its length; blueprint_inventory is items[].items.in_inventory[].inventory of a blueprint of the entity holding one module",
+ "types": {
+  "assembling-machine": 4,
+  "beacon": 1,
+  "furnace": 4,
+  "lab": 3,
+  "mining-drill": 2,
+  "rocket-silo": 4
+ },
+ "entities": {
+  "assembling-machine-2": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 2,
+   "blueprint_inventory": 4
+  },
+  "assembling-machine-3": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 4,
+   "blueprint_inventory": 4
+  },
+  "beacon": {
+   "type": "beacon",
+   "inventory": 1,
+   "slots": 2,
+   "blueprint_inventory": 1
+  },
+  "big-mining-drill": {
+   "type": "mining-drill",
+   "inventory": 2,
+   "slots": 4,
+   "blueprint_inventory": 2
+  },
+  "biochamber": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 4,
+   "blueprint_inventory": 4
+  },
+  "biolab": {
+   "type": "lab",
+   "inventory": 3,
+   "slots": 4,
+   "blueprint_inventory": 3
+  },
+  "centrifuge": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 2,
+   "blueprint_inventory": 4
+  },
+  "chemical-plant": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 3,
+   "blueprint_inventory": 4
+  },
+  "crusher": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 2,
+   "blueprint_inventory": 4
+  },
+  "cryogenic-plant": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 8,
+   "blueprint_inventory": 4
+  },
+  "electric-furnace": {
+   "type": "furnace",
+   "inventory": 4,
+   "slots": 2,
+   "blueprint_inventory": 4
+  },
+  "electric-mining-drill": {
+   "type": "mining-drill",
+   "inventory": 2,
+   "slots": 3,
+   "blueprint_inventory": 2
+  },
+  "electromagnetic-plant": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 5,
+   "blueprint_inventory": 4
+  },
+  "foundry": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 4,
+   "blueprint_inventory": 4
+  },
+  "lab": {
+   "type": "lab",
+   "inventory": 3,
+   "slots": 2,
+   "blueprint_inventory": 3
+  },
+  "oil-refinery": {
+   "type": "assembling-machine",
+   "inventory": 4,
+   "slots": 3,
+   "blueprint_inventory": 4
+  },
+  "pumpjack": {
+   "type": "mining-drill",
+   "inventory": 2,
+   "slots": 2,
+   "blueprint_inventory": 2
+  },
+  "recycler": {
+   "type": "furnace",
+   "inventory": 4,
+   "slots": 4,
+   "blueprint_inventory": 4
+  },
+  "rocket-silo": {
+   "type": "rocket-silo",
+   "inventory": 4,
+   "slots": 4,
+   "blueprint_inventory": 4
+  }
+ }
+}

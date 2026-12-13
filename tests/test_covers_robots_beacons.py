@@ -4,6 +4,7 @@ A roboport (4x4) at origin (0, 0) has its centre at the corner between its four 
 logistic square reaches 25 cells each way and its construction square 55. A beacon (3x3) at
 origin (0, 0) covers cells -1..1 and affects cells -4..4.
 """
+import json
 import unittest
 
 from fk.covers import cover_robots, check_robots, cover_beacons, check_beacons
@@ -317,7 +318,8 @@ class Beacons(unittest.TestCase):
         lay = self.row(1)
         cov = cover_beacons(lay, {"m/0": 1}, modules=("speed-module", "speed-module"),
                             catalog=CAT)
-        self.assertTrue(all(e.attr("modules") == "speed-module,speed-module"
+        want = CAT.module_requests("beacon", ["speed-module", "speed-module"])
+        self.assertTrue(all(json.loads(e.attr("items")) == want
                             for e in cov.layout.entities.values()))
 
     def test_Q1_misuse_of_beacon_cover(self):

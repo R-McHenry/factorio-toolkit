@@ -640,12 +640,7 @@ class _Elab:
             self.find("modules", key, f"{len(names)} modules for {e.name}'s {slots} slots", line,
                       advice=f"at most {slots}: [{qmod.split(names[0])[0]} * {slots}]")
             return None
-        groups = {}
-        for k, n in enumerate(names):
-            groups.setdefault(qmod.split(n), []).append(k)
-        return [{"id": {"name": b, **({} if q == qmod.NORMAL else {"quality": q})},
-                 "items": {"in_inventory": [{"inventory": inv, "stack": k} for k in ks]}}
-                for (b, q), ks in groups.items()]
+        return self.cat.module_requests(e.name, names)   # the one writer of module requests
 
     def on_machines(self, layout):
         """A port that stands on a machine takes its items and its ask from it (M20, A2). Run

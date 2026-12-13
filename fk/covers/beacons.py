@@ -6,13 +6,15 @@ Beacons have no connection rule (Q8).
 How a cover is made: beacons are laid one at a time, each on the free spot (not a cell to stay
 off, not a cell of an entity) whose effect area holds most of the machines still short of their
 count, the ones nearest those machines' centroid first among equals; a beacon counts for every
-machine it reaches, those past their count too. A beacon carries ``modules`` (names, joined by
-commas) when the call names them.
+machine it reaches, those past their count too. A beacon carries the modules the call names as
+the game's item requests into its module inventory (an ``items`` attribute, written by
+``Catalog.module_requests`` as M38's ``modules =`` writes them), so a pasted beacon is filled.
 """
 from __future__ import annotations
 
 import math
 
+from ..facts import quality as qmod
 from ..facts import rates as _rates
 from ..facts.catalog import Catalog
 from ..geom import reach as R
@@ -57,6 +59,27 @@ def _reach_map(layout, cat, wants, beacons, boxes, idx):
     return got
 
 
+def _module_attrs(cat, beacon, modules) -> dict:
+    """The beacon's ``items`` attribute for ``modules`` (names in slot order, or one text of
+    names joined by commas): the game's item requests (M38), {} for none."""
+    from ..circuits.settings import text_of
+    from ..facts import facts as factmod
+    if isinstance(modules, str):
+        modules = [w for w in modules.replace("|", ",").split(",") if w.strip()]
+    names = [str(n).strip() for n in modules or ()]
+    if not names:
+        return {}
+    known = factmod.load().get("modules") or {}
+    bad = [n for n in names if qmod.split(n)[0] not in known]
+    if bad:
+        raise Misuse(f"cover beacons: {', '.join(dict.fromkeys(bad))} is no module")
+    try:
+        return {"items": text_of(cat.module_requests(beacon, names))}
+    except ValueError as exc:
+        raise Misuse(f"cover beacons: {exc}") from None
+    # TEST: Q1 M38 a cover beacon's items are the requests modules = [...] writes for it
+
+
 def cover_beacons(layout, wants, *, beacon="beacon", modules=(), standing=(),
                   keep_off=frozenset(), name="beacons", catalog=None) -> Cover:
     """Lay beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing``
@@ -64,6 +87,7 @@ def cover_beacons(layout, wants, *, beacon="beacon", modules=(), standing=(),
     cat = catalog or Catalog.load()
     if not A.is_beacon(cat, beacon):
         raise Misuse(f"cover beacons: {beacon} is not a beacon")
+    attrs = _module_attrs(cat, beacon, modules)
     ents = layout.entities
     standing = tuple(standing)
     for k in standing:
@@ -124,7 +148,6 @@ def cover_beacons(layout, wants, *, beacon="beacon", modules=(), standing=(),
         if len(new) == n:
             break
 
-    attrs = {"modules": ",".join(modules)} if modules else {}
     mine = [layout.entity(k, beacon, o[0], o[1], None, attrs) for k, o in new]
     cover_layout = Layout(name=name, node=layout.node, entities={e.key: e for e in mine},
                           covers=(name,))

@@ -313,11 +313,44 @@ class Catalog:
         return None
 
     def module_inventory(self, name):
-        """The game's inventory that holds an entity's modules (``defines.inventory``):
-        ``crafter_modules`` 4 for an assembling machine, a furnace or a rocket silo,
-        ``beacon_modules`` 1, ``mining_drill_modules`` 2, ``lab_modules`` 3; None for a kind with no
-        module slots (M38). 4 and 1 are what the corpus's blueprints, read from the game, hold."""
-        return MODULE_INVENTORY.get(self.kind(name))
+        """The game's inventory that holds an entity's modules (``defines.inventory``, the number
+        a blueprint's ``items[].items.in_inventory[].inventory`` names): ``crafter_modules`` 4 for
+        an assembling machine, a furnace or a rocket silo, ``beacon_modules`` 1,
+        ``mining_drill_modules`` 2, ``lab_modules`` 3; None for an entity with no module slots
+        (``assembling-machine-1`` too, though its type has them) (M38). Read from the game: ``data/module_inventories.json``
+        (``tools/read_module_inventories.py``)."""
+        base = _quality.base(name)
+        row = module_inventories()["entities"].get(base)
+        return int(row["inventory"]) if row is not None else None
+
+    def module_slots(self, name) -> int:
+        """How many modules an entity holds (its module inventory's size, read from the game;
+        0 for none)."""
+        row = module_inventories()["entities"].get(_quality.base(name))
+        return int(row["slots"]) if row is not None else 0
+
+    def module_requests(self, name, modules) -> list:
+        """The game's ``items`` field that puts ``modules`` (names, quality as ``name@quality``,
+        in slot order) into an entity of ``name``'s module inventory (M38): one request per
+        module name and quality, in the order they first come, each slot a stack of the
+        inventory. ``[]`` for no modules. ``ValueError`` for an entity with no module slots or
+        more modules than it has slots; the caller checks that each name is a module. The one
+        place module requests are written (the language's ``modules =`` and the beacon cover)."""
+        names = list(modules)
+        if not names:
+            return []
+        inv, slots = self.module_inventory(name), self.module_slots(name)
+        if inv is None or not slots:
+            raise ValueError(f"{name} has no module slots")
+        if len(names) > slots:
+            raise ValueError(f"{len(names)} modules for {name}'s {slots} slots")
+        groups = {}
+        for k, n in enumerate(names):
+            groups.setdefault(_quality.split(n), []).append(k)
+        return [{"id": {"name": b, **({} if q == _quality.NORMAL else {"quality": q})},
+                 "items": {"in_inventory": [{"inventory": inv, "stack": k} for k in ks]}}
+                for (b, q), ks in groups.items()]
+        # TEST: M38 module_requests matches the blueprint the game writes for a moduled entity
 
     def water_tiles(self, name, x, y, direction=None) -> set:  # scan: router form
         """The tiles that must be water for an offshore pump at (x, y) facing ``direction`` (its
@@ -668,9 +701,25 @@ class Catalog:
 
 
 #: M36: the words a Literal file may write after ``$name.`` and the entity type each names
-#: the game's ``defines.inventory`` that holds an entity's modules, by entity type (M38)
-MODULE_INVENTORY = {"assembling-machine": 4, "furnace": 4, "rocket-silo": 4, "beacon": 1,
-                    "mining-drill": 2, "lab": 3}
+#: where the module inventories read from the game are kept (M38)
+MODULE_INVENTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
+                                     "module_inventories.json")
+_MODINV = {}
+
+
+def module_inventories() -> dict:
+    """``data/module_inventories.json``: {"types": {entity type: inventory}, "entities": {name:
+    {"type", "inventory", "slots", "blueprint_inventory"}}}, read from the game by
+    ``tools/read_module_inventories.py``."""
+    if "doc" not in _MODINV:
+        with open(MODULE_INVENTORY_PATH, encoding="utf-8") as fh:
+            _MODINV["doc"] = json.load(fh)
+    return _MODINV["doc"]
+
+
+#: the game's ``defines.inventory`` that holds an entity's modules, by entity type (M38), as
+#: read from the game (``data/module_inventories.json``)
+MODULE_INVENTORY = dict(module_inventories()["types"])
 
 TIER_MATES = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 
