@@ -881,3 +881,56 @@ call made for him, good to build on and easy to take back out.
 - C2: a consumer end with a Lua-mode figure and no oracle row is not met (`outside-oracle-tolerance`).
 - C4: `corpus.entry.save` keeps `#` lines, each before the line it stood before.
 - K15: parser says `place takes an entity name and a cell` (X12); `paste` takes the layout file.
+
+## Build area decisions (B6, B10, B14, B18, B21, J5, U1)
+
+- **B6/B20/B18 stop between nets.** `api.route`, `route_unit` and `route_net` add the run's
+  `stop_requested` as the router's `stop=` inside the step (so it is in no key); a `stop=` the
+  script gives is asked as well. `stop_requested` is in `fk.api.__all__`. A stopped router
+  returns an unfinished `Routed`, which is not saved (U5); the next step raises `Stopped`.
+- **B10/J5 script findings in the verdict.** `Run.close` adds the script's own findings with a
+  `cls` (step == "script") to the verdict's counts, whether or not the script judged. The
+  toolkit's own are counted by the judge, so they are not added twice.
+- **B14/B15.** `patch` loads the supported game's catalog when `catalog=` is None.
+- **B21 what the run holds.** B20 says the closing judge judges "the last step's result as
+  saved", so the run holds only store keys (`Run.refs`: role -> key of the saved design, ask
+  table, routes, layout-bearing result) and reads them back from the store at the end
+  (`Run.saved`). `Run.seen` and `Run.last` are gone; `Run.results` holds (step name, path
+  written), not results. A result that was not saved (an unfinished step, a non-step value) is
+  not judged at the end.
+- **U1/U2.** `Instance.file` is marked `key: False` (where a line was written is no content).
+  The elaborate step is keyed on `read` (a digest of every .fk/.ent file beside the source and
+  in the library) and not on the source path (the path travels in a field that is in no key).
+  A saved Design found for the same content at another path carries the first path in its
+  `files` and findings; the spec accepts this (U1 keys on content, not on a path).
+- **B18.** `fk.api` now lists `Catalog` (`Catalog.load()`); reading a layout is `read_layout`.
+  test_U3 was corrected: it used two identical sources at two paths and expected two
+  elaborations, which U1 forbids; the two sources now differ in content.
+
+## Oracle lane feeds and Lua mode under research all (oracle pass 5)
+
+- O2 lane feed in line: a driver end that takes one lane (`in a | b`, or a port with `lane`) was
+  a belt on the outside cell side-loaded by a loader and chest standing beside it (4 cells to the
+  side), so two lane-fed ports one cell apart could not both stand in (balancer-4x4: ".i1.L:
+  could not stand its lane feed: blocked"). Now (`standin.end_plan`, `lua_stand_lane`) it is the
+  belt and a steel chest straight behind it (left lane's chest 1 cell out, right's 2), and the
+  oracle scenario's `on_tick` (the one handler besides on_init, in scenario code; RCON only puts
+  the feed in `storage.fk_lanes`) moves one item a tick from the chest onto that transport line
+  (1 = left looking downstream) when it has room, several items of a lane in turn. A loader's
+  belt stack is 1 (turbo-loader `loader_max_belt_stack_size` 1), so the feed stacks nothing
+  either. One item a tick covers a turbo lane (30/s). Every stand-in now lies on its port's axis.
+  balancer-4x4 routed (round 1, research none): 15.000/s at each of .o0-.o3, Lua mode 15 each.
+  Linked belts were rejected: `linked-belt` runs at yellow speed (belt_speed 0.03125).
+- O6 Lua mode under research all made nothing on bay-redbay and chain-grnchain: a machine the
+  move stops (`disabled_by_script`, output over two crafts) was only started again by a move that
+  found output on it; the design's own inserters (hand 4 / bulk 12 under all) emptied stopped
+  gear makers between moves, so they stayed stopped with empty outputs and the factory starved
+  behind them. Now every machine the move stopped and no move saw this time (nothing over) runs
+  again (`storage.fkm.off`). Under all: bay-redbay out_a/out_b 8.328/8.328 (none 8.322/8.322),
+  chain-grnchain .grn 7.344 (none 7.322); unchanged: mod-engmod all 1.211/1.261, none
+  1.211/1.244; bay and chain under none as before.
+- O6 offline: `lua_mode.plan` (what moves where: groups to the move's indexed sinks, supplies,
+  sources and destinations; free crafters, labs, drills), `sink_cap`, `supply_rate`, `Bank` (the
+  meter and its BANK_S bank) and `result_rows` (the rows from the counted means) are split out of
+  `_run`, behaviour unchanged; tests in tests\test_oracle_lua_moves.py and
+  tests\test_oracle_standin.py.

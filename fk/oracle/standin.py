@@ -11,7 +11,11 @@ A *stand-in* is what the oracle puts where the design meets the world:
 
 - at a belt end: a steel chest and a loader (the loader's belt half next to the belt, its
   container half on the chest), so the chest can be counted, topped up and drained;
-- at a belt end that takes one lane: a belt on the outside cell and a loader side-loading it;
+- at a belt end that takes one lane: a belt on the outside cell and a steel chest straight
+  behind it, in line; the scenario's lane feed (its ``on_tick``) moves the chest's items onto
+  that lane as a loader would. It needs no cell beside the port, so ports one cell apart each
+  get one; a pair port's two lanes share the belt, the left lane's chest one cell out, the
+  right's two;
 - at a pipe end: a pipe and a storage tank joined to it, the fluid segment being the store.
 """
 from __future__ import annotations
@@ -610,9 +614,12 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
 """
 
 
-def lua_stand_lane(catalog, belt: Unit, chest: Unit, loader: Unit, ltype: str) -> str:
-    """A lane's feed: the port's belt (made once), a steel chest and a loader side-loading the
-    belt; prints ``ok`` or why not."""
+def lua_stand_lane(catalog, belt: Unit, chest: Unit, line: int, items) -> str:
+    """A lane's feed: the port's belt (made once, the fastest the game has), a steel chest in
+    line behind it, and the feed registered for the scenario's ``on_tick`` (``storage.fk_lanes``):
+    the chest's ``items`` go onto transport line ``line`` (1 the left lane looking downstream, 2
+    the right) as fast as it has room. Prints ``ok`` or why not."""
+    # TEST: O2 two lane-fed ports one cell apart each stand their feed, and each lane gets only its items
     return f"""
 local s, f = game.get_surface({lua_q(SURFACE)}), {lua_q(FORCE)}
 {_TOP}
@@ -621,12 +628,12 @@ if not b then
   b = s.create_entity{{name = bn, position = {pos(catalog, belt)}, force = f,
                       direction = defines.direction.{DEFINES[belt.d]}}}
 end
+if not b then rcon.print('no room for the belt') return end
 local c = s.create_entity{{name = 'steel-chest', position = {pos(catalog, chest)}, force = f}}
-local l = c and s.create_entity{{name = ln, position = {pos(catalog, loader)}, force = f,
-                                direction = defines.direction.{DEFINES[loader.d]}, type = '{ltype}'}}
-if not (b and c and l) then rcon.print('blocked') return end
-l.update_connections()
-rcon.print(l.loader_container == c and 'ok' or 'loose')
+if not c then rcon.print('no room for the chest') return end
+storage.fk_lanes = storage.fk_lanes or {{}}
+table.insert(storage.fk_lanes, {{belt = b, line = {int(line)}, chest = c, items = {lua_items(items)}, k = 0}})
+rcon.print('ok')
 """
 
 
@@ -657,11 +664,13 @@ def end_plan(catalog, cell, side, role, lane=None, belt="transport-belt") -> dic
     """The stand-in at the edge (``cell``, ``side``) of a layout, the side facing out (G13).
 
     ``role``: ``driver`` (items come in over the edge) or ``consumer`` (items go out over it).
-    ``lane`` ``L`` or ``R`` (a driver only): the items go on that lane alone, by a loader
-    side-loading a belt on the outside cell. -> {``tiles``: every cell the stand-in covers,
-    ``chest``: its Unit, ``loader``: its Unit, ``ltype``, ``belt``: a Unit or None, ``d``: the
-    flow's direction}. The outside cell and the two after it must be free; the lane's side
-    cells too."""
+    ``lane`` ``L`` or ``R`` (a driver only): the items go on that lane alone: a belt on the
+    outside cell and a chest in line behind it (the left lane's one cell further out, the
+    right's two), fed by the scenario's lane feed. -> {``tiles``: every cell the stand-in covers,
+    ``chest``: its Unit, ``loader``: its Unit or None, ``ltype``, ``belt``: a Unit or None,
+    ``line``: the transport line a lane feed fills, ``d``: the flow's direction}. Every cell the
+    stand-in needs lies straight out from the port: the outside cell and the two after it."""
+    # TEST: O2 end_plan's tiles lie on the port's own axis for every role and lane
     out = side_step(side)
     a = _add(cell, out)
     if role == "consumer" or lane is None:
@@ -670,12 +679,9 @@ def end_plan(catalog, cell, side, role, lane=None, belt="transport-belt") -> dic
         loader = Unit("loader", origin_on(catalog, "loader", d, (a, b)), d)
         return {"tiles": (a, b, c), "chest": Unit("steel-chest", c), "loader": loader,
                 "ltype": "input" if role == "consumer" else "output", "belt": None, "d": d}
-    flow = (-out[0], -out[1])
-    d = _dir_of(flow)
-    lat = LEFT[flow] if lane == "L" else (-LEFT[flow][0], -LEFT[flow][1])
-    ld = _dir_of((-lat[0], -lat[1]))                  # the loader faces the belt
-    b, c = _add(a, lat), _add(a, lat, 2)
-    chest = _add(a, lat, 3)
-    loader = Unit("loader", origin_on(catalog, "loader", ld, (b, c)), ld)
-    return {"tiles": (a, b, c, chest), "chest": Unit("steel-chest", chest), "loader": loader,
-            "ltype": "output", "belt": Unit(belt, a, d), "d": ld}
+    if lane not in ("L", "R"):
+        raise ValueError(f"lane {lane!r}: L or R")
+    d = _dir_of((-out[0], -out[1]))
+    chest = _add(a, out, 1 if lane == "L" else 2)
+    return {"tiles": (a, chest), "chest": Unit("steel-chest", chest), "loader": None,
+            "ltype": None, "belt": Unit(belt, a, d), "line": 1 if lane == "L" else 2, "d": d}

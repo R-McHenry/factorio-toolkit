@@ -21,8 +21,9 @@ edge in the design's system; the oracle finds what stands there in the placed la
   recipes, and its ingredients are topped up when no net feeds it, its output emptied when no net
   takes it.
 - an **edge port** with nothing built on the cell just outside it (a loose end of the world): a
-  stand-in on that cell: a steel chest and a loader on it (one lane: a belt and a loader
-  side-loading it; a pipe port: a pipe and a storage tank). The chest is the counted store.
+  stand-in on that cell: a steel chest and a loader on it (one lane: a belt and a chest in line
+  behind it, the scenario's lane feed moving the chest's items onto that lane; a pipe port: a
+  pipe and a storage tank). The chest is the counted store.
 - any other port cannot be supplied or sunk: its row comes back unmeasured, with a finding.
 
 **Supply** of a driver is topped up freely, or metered at the rate written for the connection.
@@ -729,7 +730,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
 
     # -- stand-ins --------------------------------------------------------------------------------
     def _stand_end(self, p, c):
-        """The steel chest and loader (or the lane's belt, chest and loader) of an end. -> the
+        """The steel chest and loader (or the lane's belt and in-line chest) of an end. -> the
         chest's Unit."""
         cat = self.catalog
         plan = c.plan
@@ -744,11 +745,12 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                                   f"(container {parts[2]}, chest {parts[0]})")
             c.stand = f"{parts[1]} + steel-chest"
         else:
-            got = self._send(S.lua_stand_lane(cat, plan["belt"], plan["chest"], plan["loader"],
-                                              plan["ltype"]))
+            items = list(c.supply_items or c.items)
+            got = self._send(S.lua_stand_lane(cat, plan["belt"], plan["chest"], plan["line"],
+                                              items))
             if got != "ok":
                 raise OracleError(f"{c.name}: could not stand its lane feed: {got}")
-            c.stand = "loader + steel-chest, side-loading the port's belt"
+            c.stand = f"steel-chest in line, fed onto the {'left' if plan['line'] == 1 else 'right'} lane"
         p.repower = True
         return plan["chest"]
 

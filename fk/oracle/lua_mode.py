@@ -286,25 +286,14 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         t = things[key]
         return S.ref(cat, S.Unit(t.name, t.cell, t.d))
 
-    sinks, supplies, rows_lua = [], [], []
-    for g in grps:
-        si = []
-        for port in g.sink:
-            sinks.append((port, g.item))
-            si.append(len(sinks))
-        su = []
-        for port in g.supply:
-            supplies.append((port, g.item))
-            su.append(len(supplies))
-        src = [k for k in g.src if k in things]
-        dst = [k for k in g.dst if k in things]
-        rows_lua.append("{" + f"{S.lua_q(g.item)},{1 if g.fluid else 0},"
-                        f"{{{','.join(ref(k) for k in src)}}},"
-                        f"{{{','.join(ref(k) for k in dst)}}},{{{','.join(map(str, su))}}},"
-                        f"{{{','.join(map(str, si))}}}" + "}")
-    machines = [k for k, t in things.items() if cat.kind(t.name) in MACHINE_TYPES]
-    drills = sorted({k for g in grps for k in g.src
-                     if k in things and cat.kind(things[k].name) == DRILL})
+    pl = plan(grps, {k: cat.kind(t.name) for k, t in things.items()})
+    sinks, supplies, machines, drills = pl.sinks, pl.supplies, pl.machines, pl.drills
+    routed, taken, free, labs, packs = pl.routed, pl.taken, pl.free, pl.labs, pl.packs
+    rows_lua = ["{" + f"{S.lua_q(item)},{1 if fluid else 0},"
+                f"{{{','.join(ref(k) for k in src)}}},"
+                f"{{{','.join(ref(k) for k in dst)}}},{{{','.join(map(str, su))}}},"
+                f"{{{','.join(map(str, si))}}}" + "}"
+                for item, fluid, src, dst, su, si in pl.rows]
     for i in range(0, max(len(rows_lua), 1), 60):
         got = o._send(_LUA_SETUP.replace("__ROWS__", ",".join(rows_lua[i:i + 60]))
                       .replace("__FIRST__", "1" if i == 0 else "0")
@@ -318,20 +307,6 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                       .replace("__SURFACE__", S.SURFACE))
         if got != "ok":
             raise OracleError(f"{design.name}: the Lua mode's machines: {got}")
-    # a machine the script feeds gets the rest of its recipe freely, and its products that no
-    # net takes are emptied: they are outside the design, as in the oracle (O2)
-    routed, taken = {}, {}
-    for g in grps:
-        for k in g.dst:
-            routed.setdefault(k, set()).add(g.item)
-        for k in g.src:
-            taken.setdefault(k, set()).add(g.item)
-    free = [k for k in sorted(routed) if k in things and cat.kind(things[k].name) in CRAFTERS]
-    # a lab has no recipe: it consumes while research runs, so one is started that takes what
-    # its routes bring; its row is the force's consumption of those packs, shared by the labs
-    labs = {k: routed[k] for k in sorted(routed)
-            if k in things and cat.kind(things[k].name) == "lab"}
-    packs = sorted({i for v in labs.values() for i in v})
     idle = labs and not o.research_for(packs)
     got = o._send(_LUA_FREE.replace("__ROWS__", ",".join(
         "{" + f"{ref(k)},{S.lua_items(sorted(routed[k]))},{S.lua_items(sorted(taken.get(k, ())))}"
@@ -343,32 +318,13 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
     if got != "ok":
         raise OracleError(f"{design.name}: the Lua mode's drills: {got}")
 
-    def ask(port):
-        r = by_row.get((port, CONSUMER))
-        return 0.0 if r is None or r.intermittent or not r.figure else float(r.figure)
-
-    # a sink with no figure, or an intermittent one, takes nothing
-    caps = [ask(port) for port, _item in sinks]
-    allow = [0.0] * len(sinks)
-
-    def written(port):
-        """A driver's written rate (O2: supplied at its written rate, else freely): -1 is free."""
-        r = by_row.get((port, DRIVER))
-        pd = design.ports.get(port)
-        if r is not None and r.figure and (r.source == WRITTEN or (
-                r.source == PORT and pd is not None and pd.rate_written)):
-            return float(r.figure)
-        return -1.0
-    scaps = [written(port) for port, _item in supplies]
-    sallow = [0.0 if c >= 0 else -1.0 for c in scaps]
+    bank = Bank([sink_cap(by_row.get((port, CONSUMER))) for port, _item in sinks],
+                [supply_rate(by_row.get((port, DRIVER)), design.ports.get(port))
+                 for port, _item in supplies])
     recipes = {}
 
     def move(dt):
-        for i, c in enumerate(caps):
-            allow[i] = min(allow[i], max(2.0, c * BANK_S)) + c * dt / 60.0
-        for i, c in enumerate(scaps):
-            if c >= 0:
-                sallow[i] = min(sallow[i], max(2.0, c * BANK_S)) + c * dt / 60.0
+        allow, sallow = bank.accrue(dt)
         al = ",".join(repr(a) for a in allow)
         sl = ",".join(repr(a) for a in sallow)
         got = json.loads(o._send(_LUA_MOVE.replace("__ALLOW__", al).replace("__SALLOW__", sl)
@@ -376,12 +332,8 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                                  .replace("__EVERY__", str(int(every)))
                                  .replace("__FEW__", str(FEW)).replace("__CHEST__", str(CHEST))))
         took = _list(got.get("sink"), len(sinks))
-        for i, n in enumerate(took):
-            allow[i] -= n
         gave = _list(got.get("supply"), len(supplies))
-        for i, n in enumerate(gave):
-            if sallow[i] >= 0:
-                sallow[i] -= n
+        bank.spend(took, gave)
         return took, gave + _list(got.get("drill"), len(drills))
 
     def consumed():
@@ -471,15 +423,148 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         if o.tick() - t0 + ticks > limit:
             break
     took, gave, made, per = _mean(wins[-k:])
-    secs = ticks / 60.0
-    machine_at = {key: i for i, key in enumerate(machines)}
+    jrows, unmoved = result_rows(table, lambda port: _kind(design, layout, cat, port), pl,
+                                 took, gave, per, recipes, ticks / 60.0, left)
+    lines = [o.force_line(), f"lua mode: {len(grps)} groups, {len(wins)} windows of {ticks} ticks, "
+             + ("settled" if settled else "not settled")]
+    for rec in sorted(made):
+        d = made[rec]
+        lines.append(f"  {rec}: {d['ran']} of {d['machines']} machines made "
+                     + ", ".join(f"{it} {v:.3f}/s" for it, v in sorted(d["products"].items())))
+    for jr in jrows:
+        lines.append(f"  {jr.net} {jr.port} ({jr.role}): asked {jr.asked:g}, "
+                     f"got {'-' if jr.got is None else format(jr.got, '.4g')}")
+    for port, why in unmoved:
+        lines.append(f"  not moved: {port}: {why}")
+    findings = tuple(Finding("unmoved", port, f"{port}: the script cannot move items for it: {why}")
+                     for port, why in unmoved)
+    if idle:
+        findings += (Finding("lab-idle", ",".join(packs), "no technology left to research takes "
+                             f"{', '.join(packs)}: the labs stand still", warning=True),)
+    return Measurement(findings=findings, lines=tuple(lines), rows=tuple(jrows),
+                       ticks=ticks * min(k, len(wins)), game_version=o.version,
+                       unmoved=tuple(unmoved))
+
+
+# -- what moves where, and what it reads as (no game: tests\test_oracle_lua_moves.py) ------------
+@dataclass
+class Plan:
+    """What the script moves, decided from the groups before the game runs.
+
+    ``sinks`` and ``supplies``: ``(port, item)`` in the order the move's arrays count them (a
+    port in two groups is two entries); ``rows``: per group ``(item, fluid, src keys, dst keys,
+    supply indexes, sink indexes)``, the keys those that stand in the game, the indexes 1-based
+    into ``supplies`` and ``sinks``: a source's items go to the group's destinations, what they
+    do not take to its sinks. ``machines``: every crafting machine and lab that stands (the
+    read's order); ``drills``: the groups' sources that are mining drills. ``routed`` /
+    ``taken``: per entity key the items its nets bring / take. ``free``: the crafters a net
+    feeds (they get the rest of their recipe freely, their untaken products emptied); ``labs``:
+    the labs a net feeds, with their packs; ``packs``: every pack the labs are fed."""
+    sinks: list
+    supplies: list
+    rows: list
+    machines: list
+    drills: list
+    routed: dict
+    taken: dict
+    free: list
+    labs: dict
+    packs: list
+
+
+def plan(grps, kinds) -> Plan:
+    """The ``Plan`` of the groups ``grps`` over the entities that stand: ``kinds`` maps each
+    entity key that stands in the game to its prototype's kind (in the placement's order)."""
+    # TEST: O6 a group's sources give to its destinations and its sinks, indexed in order
+    sinks, supplies, rows = [], [], []
+    for g in grps:
+        si = []
+        for port in g.sink:
+            sinks.append((port, g.item))
+            si.append(len(sinks))
+        su = []
+        for port in g.supply:
+            supplies.append((port, g.item))
+            su.append(len(supplies))
+        rows.append((g.item, bool(g.fluid), [k for k in g.src if k in kinds],
+                     [k for k in g.dst if k in kinds], su, si))
+    machines = [k for k, kind in kinds.items() if kind in MACHINE_TYPES]
+    drills = sorted({k for g in grps for k in g.src if kinds.get(k) == DRILL})
+    # a machine the script feeds gets the rest of its recipe freely, and its products that no
+    # net takes are emptied: they are outside the design, as in the oracle (O2)
+    routed, taken = {}, {}
+    for g in grps:
+        for k in g.dst:
+            routed.setdefault(k, set()).add(g.item)
+        for k in g.src:
+            taken.setdefault(k, set()).add(g.item)
+    free = [k for k in sorted(routed) if kinds.get(k) in CRAFTERS]
+    # a lab has no recipe: it consumes while research runs, so one is started that takes what
+    # its routes bring; its row is the force's consumption of those packs, shared by the labs
+    labs = {k: routed[k] for k in sorted(routed) if kinds.get(k) == "lab"}
+    packs = sorted({i for v in labs.values() for i in v})
+    return Plan(sinks, supplies, rows, machines, drills, routed, taken, free, labs, packs)
+
+
+def sink_cap(row) -> float:
+    """What a sink takes a second: its row's figure; one with no figure, or an intermittent one,
+    takes nothing."""
+    return 0.0 if row is None or row.intermittent or not row.figure else float(row.figure)
+
+
+def supply_rate(row, pd) -> float:
+    """A driver's written rate (O2: supplied at its written rate, else freely): -1 is free."""
+    if row is not None and row.figure and (row.source == WRITTEN or (
+            row.source == PORT and pd is not None and pd.rate_written)):
+        return float(row.figure)
+    return -1.0
+
+
+class Bank:
+    """The metering of the sinks' caps and the metered supplies' rates between moves (O2, O6).
+
+    Each move, ``accrue(dt)`` adds ``dt`` ticks of each rate to its allowance, what was left
+    unused kept up to ``BANK_S`` seconds of it (at least two items), and gives the allowances the
+    move may spend (a free supply's is -1); ``spend`` takes off what the move took and gave."""
+
+    def __init__(self, caps, scaps):
+        self.caps = list(caps)
+        self.scaps = list(scaps)
+        self.allow = [0.0] * len(self.caps)
+        self.sallow = [0.0 if c >= 0 else -1.0 for c in self.scaps]
+
+    def accrue(self, dt):
+        for i, c in enumerate(self.caps):
+            self.allow[i] = min(self.allow[i], max(2.0, c * BANK_S)) + c * dt / 60.0
+        for i, c in enumerate(self.scaps):
+            if c >= 0:
+                self.sallow[i] = min(self.sallow[i], max(2.0, c * BANK_S)) + c * dt / 60.0
+        return self.allow, self.sallow
+
+    def spend(self, took, gave):
+        for i, n in enumerate(took):
+            self.allow[i] -= n
+        for i, n in enumerate(gave):
+            if self.sallow[i] >= 0:
+                self.sallow[i] -= n
+
+
+def result_rows(table, kind_of, pl, took, gave, per, recipes, secs, left=()):
+    """The measurement's rows (O5's shape) from the counted means: ``took`` per sink, ``gave``
+    per supply then drill then lab, ``per`` per machine ``(cycles, sets, recipe)`` or None,
+    ``recipes`` {recipe: {ingredients, products}}, over windows of ``secs``. ``kind_of(port)`` is
+    ``_end_of``'s ``(kind, key, why)``. -> (rows, unmoved): a row the script moved nothing for
+    is listed with why (O7), after ``left``."""
+    # TEST: O7 a row with no figure is listed once, an internal or joining port never
+    sinks, supplies, drills, labs = pl.sinks, pl.supplies, pl.drills, pl.labs
+    machine_at = {key: i for i, key in enumerate(pl.machines)}
     jrows, unmoved = [], list(left)
     sink_at = {port: i for i, (port, _item) in enumerate(sinks)}
     supply_at = {port: i for i, (port, _item) in enumerate(supplies)}
     drill_at = {key: len(supplies) + i for i, key in enumerate(drills)}
     lab_at = {key: len(supplies) + len(drills) + i for i, key in enumerate(labs)}
     for r in table.rows:
-        kind, key, why = _kind(design, layout, cat, r.port)
+        kind, key, why = kind_of(r.port)
         if r.intermittent:
             jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, None, True, True, True))
             continue
@@ -508,25 +593,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         met = (got_ > 0) if not r.figure else config.met(r.figure, got_)
         jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, got_, bool(met), got_ > 0,
                               False))
-    lines = [o.force_line(), f"lua mode: {len(grps)} groups, {len(wins)} windows of {ticks} ticks, "
-             + ("settled" if settled else "not settled")]
-    for rec in sorted(made):
-        d = made[rec]
-        lines.append(f"  {rec}: {d['ran']} of {d['machines']} machines made "
-                     + ", ".join(f"{it} {v:.3f}/s" for it, v in sorted(d["products"].items())))
-    for jr in jrows:
-        lines.append(f"  {jr.net} {jr.port} ({jr.role}): asked {jr.asked:g}, "
-                     f"got {'-' if jr.got is None else format(jr.got, '.4g')}")
-    for port, why in unmoved:
-        lines.append(f"  not moved: {port}: {why}")
-    findings = tuple(Finding("unmoved", port, f"{port}: the script cannot move items for it: {why}")
-                     for port, why in unmoved)
-    if idle:
-        findings += (Finding("lab-idle", ",".join(packs), "no technology left to research takes "
-                             f"{', '.join(packs)}: the labs stand still", warning=True),)
-    return Measurement(findings=findings, lines=tuple(lines), rows=tuple(jrows),
-                       ticks=ticks * min(k, len(wins)), game_version=o.version,
-                       unmoved=tuple(unmoved))
+    return jrows, unmoved
 
 
 def _kind(design, layout, cat, port):
@@ -1015,7 +1082,21 @@ for _, g in pairs(storage.fkm.groups) do
     end
   end
 end
-for u, e in pairs(seen) do e.disabled_by_script = over[u] or false end
+-- a machine stands still while its output is over; one the script stopped whose output went
+-- down by other means (the design's own inserters took it: a bigger hand under more research
+-- empties it between moves) has nothing over and runs again, though no move saw it this time
+storage.fkm.off = storage.fkm.off or {}
+local off = storage.fkm.off
+for u, e in pairs(seen) do
+  e.disabled_by_script = over[u] or false
+  off[u] = over[u] and e or nil
+end
+for u, e in pairs(off) do
+  if not seen[u] then
+    if e.valid then e.disabled_by_script = false end
+    off[u] = nil
+  end
+end
 local drill = {}
 for _, i in pairs(storage.fkm.drills or {}) do drill[i] = mined[i] or 0 end
 rcon.print(helpers.table_to_json({sink = sunk, supply = gave, drill = drill}))
