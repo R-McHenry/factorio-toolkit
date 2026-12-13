@@ -1,0 +1,19 @@
+# the carriers of one low density structure assembler, 11 wide and 4 tall, the machine turned
+# (its north side faces west), as the old routed layout laid them: copper (both lanes) up the west
+# belt x=3, steel | plastic up the belt x=9, the structures up the belt x=10, which flows north like
+# the others, by a long-handed inserter over the x=9 belt. An inserter faces the side it picks from.
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,3 N
+$belt 9,2 N
+$belt 9,1 N
+$belt 9,0 N
+$belt 10,3 N
+$belt 10,2 N
+$belt 10,1 N
+$belt 10,0 N
+feed_cu: bulk-inserter 4,2 W
+feed_sp: bulk-inserter 8,2 E
+out: long-handed-inserter 8,0 W

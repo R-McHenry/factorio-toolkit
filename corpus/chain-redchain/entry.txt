@@ -1,0 +1,17 @@
+# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted.
+# Routes complete at none of the four rounds: "net cup: short: , asked 32.2 can carry 29.6 together;
+# unresolved [net cup]" (the plates' joined net at the science lines' pair ports, tested together).
+# The twelve gear makers ask their full speed (A2), 14.02/s of iron each on s1 and 10.79/s on s2,
+# three to a line on one iron lane, far above what the pack makers draw; bay-redbay hides the same
+# ask under a rate taken from Lua mode (g.feed rate=2.3/s), which is not carried here (no measured
+# rate is written onto a port). Every other net routes complete. Lua mode: .red 8.328/s (12 of 12
+# pack makers). The last round's layout in the routed oracle: .red 7.967/s (share 95.7%, steady
+# after 6 windows); ends judge/oracle: fe_in 9.678/9.678, cu_in 6.000/6.000. The prototype: oracle
+# red 8.333/s (its stored layout; no round recorded).
+# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus chain-redchain` on the code as it then
+# stood): not complete at any round, least share 96%.
+source design.fk
+research all
+game 2.1.27
+digest 6dd8b7d618080aff
+own .red 8.3278

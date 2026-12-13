@@ -1,0 +1,14 @@
+# the carriers of one module assembler, 11 wide and 4 tall, as the old core laid them in the old
+# bay's routed layout: green | red circuits (a lane each) up the west belt x=3, the modules up the
+# belt x=10 (north, to the line's far end) by a long-handed inserter. An inserter faces the side it
+# picks from.
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 10,3 N
+$belt 10,2 N
+$belt 10,1 N
+$belt 10,0 N
+feed: inserter 4,2 W
+out: long-handed-inserter 8,0 W

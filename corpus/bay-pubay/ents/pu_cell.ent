@@ -1,0 +1,21 @@
+# the carriers of one processing unit assembler, 11 wide and 4 tall, the machine turned (its north
+# side faces west), as the old routed layout laid them: sulfuric acid up the pipe x=3 and into the
+# machine by the pipe at (4, 1); green circuits (both lanes) up the belt x=9; red circuits | units
+# up the belt x=10, which flows north like the others: a long-handed inserter takes the red
+# circuits off it and another puts the units back on. An inserter faces the side it picks from.
+pipe 3,3
+pipe 3,2
+pipe 3,1
+pipe 3,0
+pipe 4,1
+$belt 9,3 N
+$belt 9,2 N
+$belt 9,1 N
+$belt 9,0 N
+$belt 10,3 N
+$belt 10,2 N
+$belt 10,1 N
+$belt 10,0 N
+feed_g: fast-inserter 8,1 E
+feed_r: long-handed-inserter 8,2 E
+out: long-handed-inserter 8,0 W

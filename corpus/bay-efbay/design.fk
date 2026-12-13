@@ -1,0 +1,194 @@
+# The electric furnace bay (brought from the prototype's bay-efbay): electric furnaces from iron
+# ore, copper ore, stone, coal and petroleum gas, as two chains one above the other. A chain smelts
+# iron, steel (two lines), stone brick and copper, makes green circuits, plastic (a pair of chemical
+# plants) and red circuits, and ends in one electric furnace maker. Lines run north from their
+# heads, side by side west to east: iron for steel (x 0, nine furnaces), steel (x 10 and 20, six
+# each), brick (x 30), copper for the green circuits (x 40), iron (x 50), green circuits (x 60),
+# copper for the cable (x 70), three red circuit cells (x 80) with the plastic pair under them, and
+# the furnace maker (x 91), whose furnaces leave north. Every machine carries productivity modules
+# (none where the recipe takes none) and a beacon of speed modules stands beside it. A line is a
+# Stack growing north from its head (cell 0): its inputs go up its west belts, its product comes
+# back down the east belt and leaves by cell 0. Carriers as the old core laid them in this bay
+# (bulk inserters; the plastic cell's belt winds as the old core laid it).
+#
+# The bay's ends are its ten edge ports: coal, copper ore, iron ore and stone in on the west edge
+# (one of each for each chain), petroleum gas in on the east edge, the furnaces out on the east
+# edge. They carry no written rate: the old design's figures (out 0.73/s and the plan's inputs
+# for it) were lowered to what the old oracle measured on its round-4 layout, so each end asks
+# what the machines take and make at full speed (A2, A6) and the drivers are supplied freely.
+# The bay's area is the old bay's box, 112 x 128.
+
+box (0, 0) (111, 127)
+
+# A beacon of two speed modules.
+module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+  c = Literal<file="ents/beacon.ent"> @(0, 0)
+  set b: items = $speed
+}
+
+# One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
+# feeds it ends at `feed`, each with its own inserter.
+module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+# A chemical plant with three productivity modules and a fluid input: an input connection on its
+# north side, the east end (fx = 1) or the west end (fx = -1); plastic joins both inputs into one
+# box, so either serves.
+module FluidChem<recipe, fluid, fx = 1, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port fin: in $fluid @($fx, -1, n)
+}
+
+# One electric furnace of a line, 10 wide and 3 tall: ore (or iron for steel, stone for brick) on
+# both lanes up the west belt, plates down the east one.
+module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
+  c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
+  b = Beacon @(1, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  port ore_in: in $ore | $ore @(3, 2, s)
+  port ore_out: out $ore | $ore @(3, 0, n)
+  port pl_in: in $plate @(9, 0, n)
+  port pl_out: out $plate @(9, 2, s)
+  net o: ore_in -> ore_out, f.feed
+  net p: pl_in, f.take -> pl_out
+}
+
+# A green circuit cell, 10 wide and 7 tall: copper | iron up the west belt, the cable maker (north)
+# hands its cable to the circuit maker (south), whose circuits come down the east belt.
+module GreenCell<belt = express-transport-belt> box (0, 0) (9, 6) {
+  c = Literal<file="ents/pair_cell.ent", belt=$belt> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  n = Crafter<recipe=copper-cable> @(6, 1)
+  s = Crafter<recipe=electronic-circuit> @(6, 5)
+  port in_in: in copper-plate | iron-plate @(3, 6, s)
+  port in_out: out copper-plate | iron-plate @(3, 0, n)
+  port g_in: in electronic-circuit @(9, 0, n)
+  port g_out: out electronic-circuit @(9, 6, s)
+  net a: in_in -> in_out, n.feed, s.feed
+  net k: n.take -> s.feed
+  net o: g_in, s.take -> g_out
+}
+
+# A red circuit cell, 11 wide and 11 tall: green | plastic up the west belt to the two circuit
+# makers, copper up the belt at x=9 to the cable maker between them, which hands to both; the red
+# circuits down the belt at x=10.
+module RedCell<belt = express-transport-belt> box (0, 0) (10, 10) {
+  c = Literal<file="ents/red_cell.ent", belt=$belt> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  b3 = Beacon @(1, 7)
+  r1 = Crafter<recipe=advanced-circuit> @(6, 1)
+  k = Crafter<recipe=copper-cable> @(6, 5)
+  r2 = Crafter<recipe=advanced-circuit> @(6, 9)
+  port gp_in: in electronic-circuit | plastic-bar @(3, 10, s)
+  port gp_out: out electronic-circuit | plastic-bar @(3, 0, n)
+  port cu_in: in copper-plate | copper-plate @(9, 10, s)
+  port cu_out: out copper-plate | copper-plate @(9, 0, n)
+  port r_in: in advanced-circuit @(10, 0, n)
+  port r_out: out advanced-circuit @(10, 10, s)
+  net g: gp_in -> gp_out, r1.feed, r2.feed
+  net c: cu_in -> cu_out, k.feed
+  net h: k.take -> r1.feed, r2.feed
+  net r: r_in, r1.take, r2.take -> r_out
+}
+
+# A plastic cell, 11 wide and 8 tall: two chemical plants on petroleum gas (up the west pipe) and
+# coal (up the belt at x=9), the plastic out by the belt at x=10. Every port is on the south edge.
+# The north plant takes its gas at the west end of its north side, the south one at the east end.
+module PlasCell<belt = express-transport-belt> box (0, 0) (10, 7) {
+  c = Literal<file="ents/plas_cell.ent", belt=$belt> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 5)
+  m1 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas, fx=-1> @(6, 1, rot 3)
+  m2 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 5, rot 3)
+  port gas_in: in petroleum-gas @(3, 7, s)
+  port coal_in: in coal @(9, 7, s)
+  port p_out: out plastic-bar @(10, 7, s)
+  net g: gas_in -> m1.fin, m2.fin
+  net k: coal_in -> m1.feed, m2.feed
+  net p: m1.take, m2.take -> p_out
+}
+
+# The electric furnace maker, 11 wide and 4 tall, turned: steel | brick up the west belt, red
+# circuits up the belt at x=9, the furnaces out north on the belt at x=10. The recipe takes no
+# productivity, so the machine holds no modules.
+module EFCell<belt = express-transport-belt> box (0, 0) (10, 3) {
+  c = Literal<file="ents/ef_cell.ent", belt=$belt> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=electric-furnace, mods=[]> @(6, 1, rot 3)
+  port sb_in: in steel-plate | stone-brick @(3, 3, s)
+  port r_in: in advanced-circuit @(9, 3, s)
+  port f_out: out electric-furnace @(10, 0, n)
+  net x: sb_in -> u.feed
+  net r: r_in -> u.feed
+  net o: u.take -> f_out
+}
+
+# One chain: half the bay. Every Stack grows north from its head (cell 0, the south end).
+module EFChain box (0, 0) (101, 51) {
+  fes = Stack<cell=FurnCell, n=9, plate=iron-plate, ore=iron-ore, along=ore_out> @(0, 31)
+  sa = Stack<cell=FurnCell, n=6, plate=steel-plate, ore=iron-plate, along=ore_out> @(10, 31)
+  sb = Stack<cell=FurnCell, n=6, plate=steel-plate, ore=iron-plate, along=ore_out> @(20, 31)
+  br = Stack<cell=FurnCell, n=2, plate=stone-brick, ore=stone, along=ore_out> @(30, 31)
+  cua = Stack<cell=FurnCell, n=2, plate=copper-plate, ore=copper-ore, along=ore_out> @(40, 31)
+  fea = Stack<cell=FurnCell, n=2, plate=iron-plate, ore=iron-ore, along=ore_out> @(50, 31)
+  ga = Stack<cell=GreenCell, n=1, along=in_out> @(60, 27)
+  cur = Stack<cell=FurnCell, n=2, plate=copper-plate, ore=copper-ore, along=ore_out> @(70, 31)
+  red = Stack<cell=RedCell, n=3, along=gp_out> @(80, 23)
+  efb = EFCell @(91, 30)
+  p1 = PlasCell @(80, 37)
+  port fe_in: in iron-ore | iron-ore @(3, 51, s)
+  port stone_in: in stone | stone @(33, 51, s)
+  port cu_in: in copper-ore | copper-ore @(43, 51, s)
+  port gas_in: in petroleum-gas @(83, 51, s)
+  port coal_in: in coal @(89, 51, s)
+  port ef: out electric-furnace @(101, 0, n)
+  net fe: fe_in -> fes[0].ore_in, fea[0].ore_in
+  net fs: fes[0].pl_out -> sa[0].ore_in, sb[0].ore_in
+  net stone: stone_in -> br[0].ore_in
+  net cu: cu_in -> cua[0].ore_in, cur[0].ore_in
+  net cu1: cua[0].pl_out -> ga[0].in_in
+  net fe1: fea[0].pl_out -> ga[0].in_in
+  net gas: gas_in -> p1.gas_in
+  net coal_: coal_in -> p1.coal_in
+  net green1: ga[0].g_out -> red[0].gp_in
+  net plastic: p1.p_out -> red[0].gp_in
+  net cu5: cur[0].pl_out -> red[0].cu_in
+  net redc: red[0].r_out -> efb.r_in
+  net steel: sa[0].pl_out, sb[0].pl_out -> efb.sb_in
+  net brick: br[0].pl_out -> efb.sb_in
+  net out: efb.f_out -> ef
+}
+
+port s0n: in coal @(0, 4, w)
+port s0s: in coal @(0, 68, w)
+port s1n: in copper-ore @(0, 6, w)
+port s1s: in copper-ore @(0, 70, w)
+port s2n: in iron-ore @(0, 8, w)
+port s2s: in iron-ore @(0, 72, w)
+port s3n: in stone @(0, 10, w)
+port s3s: in stone @(0, 74, w)
+port f_gas_in: in petroleum-gas @(111, 96, e)
+port out: out electric-furnace @(111, 40, e)
+
+c1 = EFChain @(4, 1)
+c2 = EFChain @(4, 65)
+
+net s0n_: s0n -> c1.coal_in
+net s0s_: s0s -> c2.coal_in
+net s1n_: s1n -> c1.cu_in
+net s1s_: s1s -> c2.cu_in
+net s2n_: s2n -> c1.fe_in
+net s2s_: s2s -> c2.fe_in
+net s3n_: s3n -> c1.stone_in
+net s3s_: s3s -> c2.stone_in
+net f_gas_in_: f_gas_in -> c1.gas_in, c2.gas_in
+net out_: c1.ef, c2.ef -> out

@@ -1,0 +1,19 @@
+# the carriers of a rail line's rail assembler, 11 wide and 4 tall, as the old core laid them:
+# stone | steel (a lane each) up the west belt x=3; the sticks up the belt x=9, which dives under the
+# rail belt at (9, 1); the rails dropped onto the belt at (9, 1), which turns onto the belt x=10
+# running south. An inserter faces the side it picks from.
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,3 N
+express-underground-belt 9,2 N ug=in
+express-underground-belt 9,0 N ug=out
+$belt 9,1 E
+$belt 10,0 S
+$belt 10,1 S
+$belt 10,2 S
+$belt 10,3 S
+feed: bulk-inserter 4,2 W
+feed2: bulk-inserter 8,2 E
+out: bulk-inserter 8,1 W

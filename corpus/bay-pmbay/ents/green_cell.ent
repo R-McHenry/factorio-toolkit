@@ -1,0 +1,24 @@
+# the carriers of a green circuit cell, 10 wide and 7 tall, as the old core laid them in the old
+# bay's routed layout (its first cell): copper | iron (a lane each) up the west belt x=3 by fast
+# inserters, the circuits down the east belt x=9 by two fast inserters. The cable maker (rows 0..2)
+# hands its cable to the circuit maker (rows 4..6) by the bulk inserter between them. An inserter
+# faces the side it picks from.
+$belt 3,6 N
+$belt 3,5 N
+$belt 3,4 N
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,0 S
+$belt 9,1 S
+$belt 9,2 S
+$belt 9,3 S
+$belt 9,4 S
+$belt 9,5 S
+$belt 9,6 S
+feed_n: fast-inserter 4,2 W
+feed_s: fast-inserter 4,6 W
+hand: bulk-inserter 5,3 N
+out: fast-inserter 8,4 W
+out2: fast-inserter 8,5 W

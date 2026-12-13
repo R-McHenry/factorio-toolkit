@@ -1,0 +1,24 @@
+# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted.
+# Two reasons. (1) Short by design: Lua mode makes 4.378 units/s against out's 4.5/s (97%; 20 of
+# 20 red circuit makers, 6.578/s, 16 of 16 green circuit makers, 76.233/s): the bay's earlier chain
+# starves its last processing unit cells of green circuits (the old chain's own note: 2.24 units/s
+# a chain, which is why chain-puchain's chain has a fourth green cell a line). The ask is not
+# lowered to the measurement (no rate taken from a measurement is written onto a port). (2) Routes
+# complete at none of the four rounds, on the processing unit lines alone (every other net routes):
+# the lines' east belt carries red circuits in on its left lane and units out on its right, and the
+# toolkit cannot judge or route that belt ("partly-connected out_: c1/pu/0/u.take -> c2/pu/0/u.feed:
+# no carrier joins them", 569 pairs; "~out_:L|out_:R/b10's right lane holds advanced-circuit, which
+# out_:R does not carry"), as in chain-puchain; repro: corpus17 scratch repro_pair_feed_take. The
+# red circuits left on the left lane run on to the out port in this design (the old design kept
+# them out with a filter inserter into a chest). Ends judge / Lua mode: s0n, s0s 2.480 / 1.928,
+# 2.217; s1n, s1s 28.559 / 28.561; s2n, s2s 12.364 / 7.844, 9.006; s3n, s3s 30.345 / 27.183,
+# 27.700; f_acid_in 18.145 / 16.444; f_gas_in 99.208 / 82.889; out 0 (no route) / 4.378. Routed
+# oracle on the last round's layout: 0 at every end (the units have no way out). The prototype:
+# complete at round 3, oracle 4.5/s.
+# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-pubay` on the code as it then
+# stood): not complete at any round, least share 0% (the PU line's out net unrouted, as above).
+source design.fk
+research all
+game 2.1.27
+digest 27a359d75b6c43a1
+own .out 4.3778

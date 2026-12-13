@@ -1,0 +1,23 @@
+# Status 2026-12-13 (corpus pass 17, new entry), force research all (the old corpus's force): NOT
+# ADMITTED, short by design (C4). Routes complete at round 4. out asks 0.95/s (no rate is written: the
+# two furnace makers' full speed, A2, A6); the design makes 0.733/s in Lua mode (12 of 12 red circuit
+# makers, 3.622/s, where the furnace makers at full speed take 4.75/s), so the ask is not made and
+# part 12 is not met. Not corrected by decision: the old design's 0.73/s was itself what the old
+# oracle measured, and no rate taken from a measurement is written; the other way open is the
+# design's (more red circuit cells), left to the owner. routed oracle 0.722/s, 98.5% of the own
+# figure, steady after 11 windows. Ends judge / Lua mode / oracle: s0n, s0s 3.946 / 1.144 / 1.200,
+# s1n, s1s 6.633 / 4.683 / 5.406, s2n, s2s 18.539 / 15.450 / 15.800, s3n, s3s 6.500 / 6.511 / 6.517,
+# f_gas_in 157.8 / 45.8 / 47.6/s (the drivers carry no rate: the judge's figure is what the route
+# can carry at full speed, the oracle supplies them freely; the C5 gaps listed at the ends follow from
+# the unrated drivers and the short-by-design out, not a judge fault). The plastic cells' carriers are
+# the old core's (a bulk and two long-handed take inserters): with mod-redmod's plastic cell (two
+# long-handed takes) the takes are short, 4.337 of 4.656/s, and no round is complete. The prototype:
+# complete at round 4 (baseline round 3), oracle out 0.73/s (its ask, lowered to that measurement).
+# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-efbay` on the code as it then
+# stood): complete at round 4, least share 98%, short by design as above; judge faults at every end (the ends carry no rate).
+source design.fk
+research all
+round 4
+game 2.1.27
+digest c2711767eae9b451
+own .out 0.7333

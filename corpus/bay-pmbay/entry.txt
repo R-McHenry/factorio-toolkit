@@ -1,0 +1,18 @@
+# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted,
+# short by design (C4), by a hair. Routes complete at round 4 (with the cells the old core laid in
+# the old bay; chain-pmchain, whose plastic cells have two long-handed takes, is short at every round), and
+# the routed oracle meets Lua mode, but Lua mode makes 1.494/s at out (10 of 10 module makers)
+# against the old bay's ask of 1.51/s (98.97%, under the ask tolerance). Left uncorrected (no rate
+# taken from a measurement is written onto a port). out: judge 1.51/s, routed oracle 1.517/s (share
+# 101.5%; steady after 13 windows). Ends judge/oracle: s0n, s0s 2.580/2.578, s1n, s1s 12.976/12.978,
+# s2n, s2s 7.102/7.100; f_gas_in 103.198/96.889 (a C5 gap at a fluid driver: the plastic plants draw
+# less gas than the full-speed ask; Lua mode 94.56). The prototype: complete at round 2, oracle out
+# 1.512/s, Lua mode 1.511/s.
+# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-pmbay` on the code as it then
+# stood): complete at round 4, least share 101%, short by design as above; judge fault at f_gas_in only.
+source design.fk
+research all
+round 4
+game 2.1.27
+digest b8a5f2d467c7fcea
+own .out 1.4944

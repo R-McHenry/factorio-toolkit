@@ -1,0 +1,32 @@
+# the carriers of one red science cell, 10 wide and 11 tall: iron | copper up the west belt x=3,
+# packs down the east belt x=9; a gear maker (middle) hands its gears to the two pack makers
+# by inserters between them. An inserter faces the side it picks from.
+$belt 3,10 N
+$belt 3,9 N
+$belt 3,8 N
+$belt 3,7 N
+$belt 3,6 N
+$belt 3,5 N
+$belt 3,4 N
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,0 S
+$belt 9,1 S
+$belt 9,2 S
+$belt 9,3 S
+$belt 9,4 S
+$belt 9,5 S
+$belt 9,6 S
+$belt 9,7 S
+$belt 9,8 S
+$belt 9,9 S
+$belt 9,10 S
+fe_g: bulk-inserter 4,6 W
+cu_p1: bulk-inserter 4,2 W
+cu_p2: bulk-inserter 4,10 W
+gear_p1: bulk-inserter 5,3 S
+gear_p2: bulk-inserter 5,7 N
+out_p1: bulk-inserter 8,0 W
+out_p2: bulk-inserter 8,8 W

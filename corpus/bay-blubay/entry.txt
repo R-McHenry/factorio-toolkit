@@ -1,0 +1,21 @@
+# Status 2026-12-13 (corpus pass 17, brought in), force research all (the old corpus's force): not
+# admitted, SHORT BY DESIGN (C4): out_a / out_b ask 3.1985/s each (the old design's figure: what its
+# 24 pack makers make at full speed by the prototype's rate model), Lua mode makes 3.156/s each (24 of
+# 24 pack makers, 6.311/s). Not corrected: no rate taken from a measurement is written onto a port
+# (the C4 corrections stop); the design or its ask is the owner's to correct. The route itself is
+# good: complete at round 4, routed oracle 3.156 / 3.156/s (shares 100%, 100%), steady after 28
+# windows of 3600 ticks. Ends judge/oracle: s0n, s0s 2.644/2.644, s1n 9.929/9.744, s1s
+# 9.929/9.933, s2n, s2s 19.495/19.500, h_sulfur 2.579/2.578, f_gas_in 105.772/97.111 (a C5 gap at a
+# fluid driver end: the plastic plants draw less gas than the ask at full speed; Lua mode 97.44).
+# The green and plastic cells carry the old chain's own inserters (as chain-bluchain). The
+# prototype: complete at round 3, oracle out_a / out_b 3.144 / 3.156/s, Lua mode 3.128/s.
+# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-blubay` on the code as it then
+# stood): complete at round 4, least share 100%, short by design as above; judge fault at f_gas_in only.
+source design.fk
+research all
+round 4
+game 2.1.27
+digest e228b6e2823584ba
+own .out_a 3.1556
+own .out_b 3.1556
+reason 2026-12-13 | brought in, not admitted | brought from the prototype's bay-blubay, rewritten as fk source; complete at round 4 and the routed oracle meets Lua mode, but Lua mode makes 3.156 of the 3.1985/s asked at each end (short by design, C4; left uncorrected)

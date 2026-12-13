@@ -1,0 +1,45 @@
+# the carriers of one red circuit cell, 11 wide and 11 tall, as the old core laid them in this bay
+# (bulk inserters): green circuits | plastic (a lane each) up the west belt x=3 to the two circuit
+# makers (rows 0..2 and 8..10), copper up the belt x=9 to the cable maker between them (rows 4..6),
+# which hands cable to both; the circuits down the belt x=10 by long-handed inserters over the x=9
+# belt. An inserter faces the side it picks from.
+$belt 3,10 N
+$belt 3,9 N
+$belt 3,8 N
+$belt 3,7 N
+$belt 3,6 N
+$belt 3,5 N
+$belt 3,4 N
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,10 N
+$belt 9,9 N
+$belt 9,8 N
+$belt 9,7 N
+$belt 9,6 N
+$belt 9,5 N
+$belt 9,4 N
+$belt 9,3 N
+$belt 9,2 N
+$belt 9,1 N
+$belt 9,0 N
+$belt 10,0 S
+$belt 10,1 S
+$belt 10,2 S
+$belt 10,3 S
+$belt 10,4 S
+$belt 10,5 S
+$belt 10,6 S
+$belt 10,7 S
+$belt 10,8 S
+$belt 10,9 S
+$belt 10,10 S
+feed_n: bulk-inserter 4,2 W
+feed_s: bulk-inserter 4,10 W
+feed_c: bulk-inserter 8,6 E
+hand_n: bulk-inserter 5,3 S
+hand_s: bulk-inserter 5,7 N
+out_n: long-handed-inserter 8,0 W
+out_s: long-handed-inserter 8,8 W

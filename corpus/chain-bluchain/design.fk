@@ -1,0 +1,259 @@
+# The blue science chain (brought from the prototype's chain-bluchain): half of a blue science bay
+# (bay-blubay is two of these), 2.99 chemical packs/s from copper and iron ore, petroleum gas, coal
+# and sulfur. Three parts side by side west to east: red circuits from ore (RedMod, mod-redmod's
+# design as a module), two lines of six blue pack makers, and engines from iron ore (EngMod,
+# mod-engmod's design as a module). Every machine carries productivity modules (none where the
+# recipe takes none) and a beacon of speed modules stands beside it. A line is a Stack growing
+# north from its head (cell 0): inputs go up its west belts, the product comes back down the east
+# belt and leaves by cell 0. The ends are the six edge ports on the south edge at the rates the old
+# chain gave them, one row south of the chain's own: the design's area is the old chain's box and
+# that row.
+#
+# Asks at full speed: EngMod's gear and pipe makers carry no written rate (mod-engmod writes
+# rates taken from Lua mode on them; they are not carried here).
+
+box (0, 0) (169, 60)
+
+# A beacon of two speed modules.
+module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+  c = Literal<file="ents/beacon.ent"> @(0, 0)
+  set b: items = $speed
+}
+
+# One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
+# feeds it ends at `feed`, each with its own inserter.
+module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+# A chemical plant with three productivity modules and a fluid input: its second input
+# connection, the east end of its north side (plastic joins both inputs into one box).
+module FluidChem<recipe, fluid, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port fin: in $fluid @(1, -1, n)
+}
+
+# One electric furnace of a line, 10 wide and 3 tall: ore (or iron for steel) on both lanes up the
+# west belt, plates down the east one.
+module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
+  c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
+  b = Beacon @(1, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  port ore_in: in $ore | $ore @(3, 2, s)
+  port ore_out: out $ore | $ore @(3, 0, n)
+  port pl_in: in $plate @(9, 0, n)
+  port pl_out: out $plate @(9, 2, s)
+  net o: ore_in -> ore_out, f.feed
+  net p: pl_in, f.take -> pl_out
+}
+
+# A green circuit cell, 10 wide and 7 tall: copper | iron up the west belt, the cable maker (north)
+# hands its cable to the circuit maker (south), whose circuits come down the east belt. Its
+# carriers are the old chain's (fast inserters feed it; mod-redmod's pair cell has bulk ones).
+module GreenCell<belt = express-transport-belt> box (0, 0) (9, 6) {
+  c = Literal<file="ents/green_cell.ent", belt=$belt> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  n = Crafter<recipe=copper-cable> @(6, 1)
+  s = Crafter<recipe=electronic-circuit> @(6, 5)
+  port in_in: in copper-plate | iron-plate @(3, 6, s)
+  port in_out: out copper-plate | iron-plate @(3, 0, n)
+  port g_in: in electronic-circuit @(9, 0, n)
+  port g_out: out electronic-circuit @(9, 6, s)
+  net a: in_in -> in_out, n.feed, s.feed
+  net k: n.take -> s.feed
+  net o: g_in, s.take -> g_out
+}
+
+# A red circuit cell, 11 wide and 11 tall: green | plastic up the west belt to the two circuit
+# makers, copper up the belt at x=9 to the cable maker between them, which hands to both; the red
+# circuits down the belt at x=10.
+module RedCell<belt = express-transport-belt> box (0, 0) (10, 10) {
+  c = Literal<file="ents/red_cell.ent", belt=$belt> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  b3 = Beacon @(1, 7)
+  r1 = Crafter<recipe=advanced-circuit> @(6, 1)
+  k = Crafter<recipe=copper-cable> @(6, 5)
+  r2 = Crafter<recipe=advanced-circuit> @(6, 9)
+  port gp_in: in electronic-circuit | plastic-bar @(3, 10, s)
+  port gp_out: out electronic-circuit | plastic-bar @(3, 0, n)
+  port cu_in: in copper-plate | copper-plate @(9, 10, s)
+  port cu_out: out copper-plate | copper-plate @(9, 0, n)
+  port r_in: in advanced-circuit @(10, 0, n)
+  port r_out: out advanced-circuit @(10, 10, s)
+  net g: gp_in -> gp_out, r1.feed, r2.feed
+  net c: cu_in -> cu_out, k.feed
+  net h: k.take -> r1.feed, r2.feed
+  net r: r_in, r1.take, r2.take -> r_out
+}
+
+# A plastic cell, 11 wide and 8 tall: two chemical plants on petroleum gas (up the west pipe) and
+# coal (up the belt at x=9), the plastic out on the south edge at x=10. Every port is on the south
+# edge. Its carriers are the old chain's: the north plant's plastic leaves by a fast inserter, the
+# south plant's by two long-handed ones (mod-redmod's plastic cell has one long-handed each).
+module PlasCell<belt = express-transport-belt, ug = express-underground-belt> box (0, 0) (10, 7) {
+  c = Literal<file="ents/plas_cell.ent", belt=$belt, ug=$ug> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 5)
+  m1 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 1, rot 3)
+  m2 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 5, rot 3)
+  port gas_in: in petroleum-gas @(3, 7, s)
+  port coal_in: in coal | coal @(9, 7, s)
+  port p_out: out plastic-bar @(10, 7, s)
+  net g: gas_in -> m1.fin, m2.fin
+  net k: coal_in -> m1.feed, m2.feed
+  net p: m1.take, m2.take -> p_out
+}
+
+# The plastic pair: two plastic cells side by side, gas and coal shared, a plastic belt out of each.
+module PlasPair box (0, 0) (23, 12) {
+  p1 = PlasCell @(0, 0)
+  p2 = PlasCell @(12, 0)
+  port gas_in: in petroleum-gas @(3, 12, s)
+  port coal_in: in coal @(9, 12, s)
+  port plastic_a: out plastic-bar @(11, 0, n)
+  port plastic_b: out plastic-bar @(23, 0, n)
+  net gas: gas_in -> p1.gas_in, p2.gas_in
+  net coal_: coal_in -> p1.coal_in, p2.coal_in
+  net pa: p1.p_out -> plastic_a
+  net pb: p2.p_out -> plastic_b
+}
+
+# One assembler with one input belt, 11 wide and 4 tall, turned: the input (both lanes) up the
+# west belt, the product down the belt at x=10. `ents` is its carriers' file (the pipe maker has
+# two output inserters), `feeder` its input inserter. No rate is written: the maker asks its full
+# speed (A2).
+module Asm1Cell<recipe, a, out, mods, feeder, ents = "ents/asm1_cell.ent", belt = express-transport-belt> box (0, 0) (10, 3) {
+  c = Literal<file=$ents, belt=$belt, feeder=$feeder> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=$recipe, mods=$mods> @(6, 1, rot 3)
+  port ab_in: in $a | $a @(3, 3, s)
+  port ab_out: out $a | $a @(3, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
+  net x: ab_in -> ab_out, u.feed
+  net o: o_in, u.take -> o_out
+}
+
+# One assembler with three inputs, 11 wide and 4 tall, turned: two items up the west belt (lanes
+# a | b), the third (both lanes) up the belt at x=9, the product down the belt at x=10 by a
+# long-handed inserter over the x=9 belt. Engines, and the blue packs.
+module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) (10, 3) {
+  k = Literal<file="ents/asm3_cell.ent", belt=$belt> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=$recipe> @(6, 1, rot 3)
+  port ab_in: in $a | $b @(3, 3, s)
+  port ab_out: out $a | $b @(3, 0, n)
+  port c_in: in $c | $c @(9, 3, s)
+  port c_out: out $c | $c @(9, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
+  net x: ab_in -> ab_out, u.feed
+  net z: c_in -> c_out, u.feed
+  net o: o_in, u.take -> o_out
+}
+
+# Red circuits from ore, sealed (mod-redmod's design as a module): lines north from their heads
+# on row 33, copper for the green circuits (x 0), iron (x 10), green circuits (x 20), copper for
+# the cable (x 30 and 40), two lines of red circuit cells (x 50, three cells, and x 62, two); the
+# plastic pair under the copper lines. The red circuits leave on the east edge, a belt a line.
+module RedMod box (0, 0) (73, 55) {
+  cua = Stack<cell=FurnCell, n=5, plate=copper-plate, ore=copper-ore, along=ore_out> @(0, 31)
+  fea = Stack<cell=FurnCell, n=4, plate=iron-plate, ore=iron-ore, along=ore_out> @(10, 31)
+  ga = Stack<cell=GreenCell, n=2, along=in_out> @(20, 27)
+  cu2 = Stack<cell=FurnCell, n=3, plate=copper-plate, ore=copper-ore, along=ore_out> @(30, 31)
+  cur = Stack<cell=FurnCell, n=3, plate=copper-plate, ore=copper-ore, along=ore_out> @(40, 31)
+  red = Stack<cell=RedCell, n=3, along=gp_out> @(50, 23)
+  red2 = Stack<cell=RedCell, n=2, along=gp_out> @(62, 23)
+  pl = PlasPair @(26, 42)
+  port cu_in: in copper-ore | copper-ore @(3, 55, s)
+  port fe_in: in iron-ore | iron-ore @(13, 55, s)
+  port gas_in: in petroleum-gas @(29, 55, s)
+  port coal_in: in coal @(35, 55, s)
+  port r_a: out advanced-circuit @(73, 40, e)
+  port r_b: out advanced-circuit @(73, 36, e)
+  net cu: cu_in -> cua[0].ore_in, cu2[0].ore_in, cur[0].ore_in
+  net fe: fe_in -> fea[0].ore_in
+  net cu1: cua[0].pl_out -> ga[0].in_in
+  net fe1: fea[0].pl_out -> ga[0].in_in
+  net gas: gas_in -> pl.gas_in
+  net coal_: coal_in -> pl.coal_in
+  net green: ga[0].g_out -> red[0].gp_in, red2[0].gp_in
+  net plastic: pl.plastic_a, pl.plastic_b -> red[0].gp_in, red2[0].gp_in
+  net cu5: cu2[0].pl_out, cur[0].pl_out -> red[0].cu_in, red2[0].cu_in
+  net ra: red[0].r_out -> r_a
+  net rb: red2[0].r_out -> r_b
+}
+
+# Engines from iron ore, sealed (mod-engmod's design as a module): lines north from their heads
+# on row 34, engines (x 0, four makers, and x 11, five), pipes (x 22), gears (x 33), steel (x 44),
+# iron for steel (x 54) and iron (x 64). The engines leave on the south edge's west end.
+module EngMod box (0, 0) (73, 39) {
+  e2 = Stack<cell=Asm3Cell, n=4, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit, along=ab_out> @(0, 31)
+  e1 = Stack<cell=Asm3Cell, n=5, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit, along=ab_out> @(11, 31)
+  pipe = Stack<cell=Asm1Cell, n=1, recipe=pipe, a=iron-plate, out=pipe, mods=[], feeder=fast-inserter, ents="ents/asm1_cell2.ent", along=ab_out> @(22, 31)
+  gear = Stack<cell=Asm1Cell, n=1, recipe=iron-gear-wheel, a=iron-plate, out=iron-gear-wheel, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], feeder=fast-inserter, along=ab_out> @(33, 31)
+  st = Stack<cell=FurnCell, n=9, plate=steel-plate, ore=iron-plate, along=ore_out> @(44, 32)
+  fes = Stack<cell=FurnCell, n=8, plate=iron-plate, ore=iron-ore, along=ore_out> @(54, 32)
+  fe = Stack<cell=FurnCell, n=5, plate=iron-plate, ore=iron-ore, along=ore_out> @(64, 32)
+  port fe_in: in iron-ore | iron-ore @(57, 39, s)
+  port eng_b: out engine-unit @(10, 39, s)
+  port eng_a: out engine-unit @(21, 39, s)
+  net fe_: fe_in -> fes[0].ore_in, fe[0].ore_in
+  net fs: fes[0].pl_out -> st[0].ore_in
+  net fep: fe[0].pl_out -> gear[0].ab_in, pipe[0].ab_in
+  net steel: st[0].pl_out -> e1[0].ab_in, e2[0].ab_in
+  net gears: gear[0].o_out -> e1[0].ab_in, e2[0].ab_in
+  net pipes: pipe[0].o_out -> e1[0].c_in, e2[0].c_in
+  net ea: e1[0].o_out -> eng_a
+  net eb: e2[0].o_out -> eng_b
+}
+
+# One chain of the blue science bay, 170 wide and 60 tall: RedMod west, two lines of six blue pack
+# makers in the middle (x 74 and 85; engines | red circuits up the west belt, sulfur up the x=9
+# belt, packs down x=10), EngMod east. Each module's two outputs feed one line each.
+module BluChain box (0, 0) (169, 59) {
+  rm = RedMod @(0, 0)
+  b1 = Stack<cell=Asm3Cell, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack, along=ab_out> @(74, 32)
+  b2 = Stack<cell=Asm3Cell, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack, along=ab_out> @(85, 32)
+  em = EngMod @(96, 14)
+  port cu_in: in copper-ore | copper-ore @(3, 59, s)
+  port fe_in: in iron-ore | iron-ore @(13, 59, s)
+  port gas_in: in petroleum-gas @(29, 59, s)
+  port coal_in: in coal @(35, 59, s)
+  port blu: out chemical-science-pack @(78, 59, s)
+  port sulfur_in: in sulfur | sulfur @(100, 59, s)
+  net cu_: cu_in -> rm.cu_in
+  net fe_: fe_in -> rm.fe_in, em.fe_in
+  net gas: gas_in -> rm.gas_in
+  net coal_: coal_in -> rm.coal_in
+  net r1: rm.r_b -> b1[0].ab_in
+  net r2: rm.r_a -> b2[0].ab_in
+  net e1: em.eng_b -> b1[0].ab_in
+  net e2: em.eng_a -> b2[0].ab_in
+  net sul: sulfur_in -> b1[0].c_in, b2[0].c_in
+  net out: b1[0].o_out, b2[0].o_out -> blu
+}
+
+port cu_in: in copper-ore | copper-ore @(3, 60, s) rate=9.2819/s
+port fe_in: in iron-ore | iron-ore @(13, 60, s) rate=18.2245/s
+port gas_in: in petroleum-gas @(29, 60, s) rate=49.4387/s
+port coal_in: in coal @(35, 60, s) rate=2.4719/s
+port blu: out chemical-science-pack @(78, 60, s) rate=2.99/s
+port sulfur_in: in sulfur | sulfur @(100, 60, s) rate=1.2056/s
+
+c = BluChain @(0, 0)
+
+net cu_: cu_in -> c.cu_in
+net fe_: fe_in -> c.fe_in
+net gas_: gas_in -> c.gas_in
+net coal__: coal_in -> c.coal_in
+net sul_: sulfur_in -> c.sulfur_in
+net out_: c.blu -> blu

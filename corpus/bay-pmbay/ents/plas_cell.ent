@@ -1,0 +1,34 @@
+# the carriers of one plastic cell, 11 wide and 8 tall, as the old core laid them in the old bay's
+# routed layout: two chemical plants (rows 0..2 and 4..6, turned: their north side faces west);
+# petroleum gas up the pipe x=3 and into the plants by the pipes at (4, 2) (the north plant's south
+# input) and (4, 4) (the south plant's north input); coal up the belt x=9, under the plastic belt
+# from (9, 6) to (9, 1), taken at both underground ends; the north plant's plastic out by a fast
+# inserter onto x=9 (rows 2..5, then east), the south plant's by two long-handed inserters onto
+# x=10, which winds into the belt x=10 running south from row 5. An inserter faces the side it
+# picks from.
+pipe 3,7
+pipe 3,6
+pipe 3,5
+pipe 3,4
+pipe 3,3
+pipe 3,2
+pipe 4,2
+pipe 4,4
+$belt 9,7 N
+$ug 9,6 N ug=in
+$ug 9,1 N ug=out
+coal_n: inserter 8,1 E
+coal_s: inserter 8,6 E
+$belt 9,2 S
+$belt 9,3 S
+$belt 9,4 S
+$belt 9,5 E
+$belt 10,4 N
+$belt 10,3 N
+$belt 10,2 W
+$belt 10,5 S
+$belt 10,6 S
+$belt 10,7 S
+out_n: fast-inserter 8,2 W
+out_s: long-handed-inserter 8,4 W
+out_s2: long-handed-inserter 8,5 W
