@@ -1,5 +1,7 @@
 -- A picture's ground on the viewer's surface "fkview": empty, generated, and open ground over
 -- __AREA__ (fkview.viewer.picture fills the __NAMES__; the terrain is laid next, then the build).
+-- The viewer's paste is always forced (X10), by decision: its surface is its own, with no ground
+-- until this asks for it.
 local s = game.surfaces["fkview"]
 if not s then
   s = game.create_surface("fkview", {default_enable_all_autoplace_controls = false,

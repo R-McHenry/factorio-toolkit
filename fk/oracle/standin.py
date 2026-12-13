@@ -551,7 +551,8 @@ rcon.print(helpers.table_to_json(out))
 def lua_generate(box) -> str:
     """Generate (and chart for the force) exactly the chunks under ``box`` (first and last cells)
     and no others, so a paste in a lab region generates nothing outside it; prints how many of
-    them are generated."""
+    them are generated. The oracle's paste is always a forced one (X10), by decision: its world
+    is its own lab surface with no ground until asked, and nothing of a player's stands there."""
     cx0, cy0, cx1, cy1 = box[0] // 32, box[1] // 32, box[2] // 32, box[3] // 32
     return f"""
 local s = game.get_surface({lua_q(SURFACE)})

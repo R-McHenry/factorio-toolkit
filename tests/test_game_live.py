@@ -71,7 +71,8 @@ class LiveTest(unittest.TestCase):
     def test_X10_X1_X7_a_pasted_layout_reads_back_and_compares_equal(self):
         from fk.game import compare as gcompare, record as grec, write as gwrite
         lay = three()
-        ch = gwrite.paste(self.game, lay, (0, 0, 0), name="three", catalog=self.cat)
+        ch = gwrite.paste(self.game, lay, (0, 0, 0), name="three", forced=True,
+                          catalog=self.cat)
         self.assertEqual([f for f in ch.findings if not f.warning], [])
         rd = self.read((-1, -2, 5, 2))
         self.assertEqual(self.names_at(rd), [((0, 0), "wooden-chest"), ((1, 0), "inserter"),
@@ -86,7 +87,7 @@ class LiveTest(unittest.TestCase):
     def test_X18_robots_carry_coal_into_a_furnace(self):
         from fk.game import write as gwrite
         gwrite.paste(self.game, layout("f", ("s/f", "stone-furnace", 21, 1, None, ())),
-                     (0, 0, 0), name="f", catalog=self.cat)
+                     (0, 0, 0), name="f", forced=True, catalog=self.cat)
         gwrite.lua(self.game, """
 local s, f = game.get_surface('lab'), game.forces['lab']
 local r = s.create_entity{name = 'roboport', position = {30, 10}, force = f}
@@ -108,7 +109,7 @@ rcon.print('ok')""")
     def test_X11_X17_remove_an_area_takes_it_away_and_out_of_the_record(self):
         from fk.game import record as grec, write as gwrite
         gwrite.paste(self.game, layout("c", ("s/c", "iron-chest", 0, 0, None, ())), (40, 0, 0),
-                     name="c", catalog=self.cat)
+                     name="c", forced=True, catalog=self.cat)
         self.assertEqual(self.names_at(self.read((40, 0, 40, 0))), [((40, 0), "iron-chest")])
         ch = gwrite.remove(self.game, area=(40, 0, 40, 0), catalog=self.cat)
         self.assertEqual(ch.removed, (((40, 0), "iron-chest"),))
@@ -130,7 +131,7 @@ rcon.print('ok')""")
         save(layout("one", ("s/c", "wooden-chest", 0, 0, None, ())),
              os.path.join(self.folder, "one.fkp"), self.cat)
         start = self.game.tick()
-        rec = pplay.play("[at +10s, p: paste one.fkp @60,0]\n[when built p, warn built]",
+        rec = pplay.play("[at +10s, p: paste one.fkp @60,0 force]\n[when built p, warn built]",
                          self.game, base_dir=self.folder)
         p = [r for r in rec.actions if r.name == "p"][0]
         self.assertEqual(p.done, start + 600)
@@ -144,7 +145,7 @@ rcon.print('ok')""")
         from fk.game import write as gwrite
         a = layout("ta", ("~iron/b1", "transport-belt", 50, 5, 4, ()))
         b = layout("tb", ("~iron/b1", "transport-belt", 50, 5, 8, ()))
-        gwrite.paste(self.game, a, (0, 0, 0), name="ta", catalog=self.cat)
+        gwrite.paste(self.game, a, (0, 0, 0), name="ta", forced=True, catalog=self.cat)
         ch = gwrite.paste(self.game, b, (0, 0, 0), name="tb", ghosts=True, catalog=self.cat)
         self.assertEqual(ch.ordered, (((50, 5), "transport-belt"),))
         rd = self.read((49, 4, 51, 6))
@@ -173,7 +174,7 @@ rcon.print('ok')""")
              os.path.join(self.folder, "m0.fkp"), self.cat)
         save(layout("m1", ("s/m", "assembling-machine-2", 0, 0, None, gear)),
              os.path.join(self.folder, "m1.fkp"), self.cat)
-        rec = pplay.play("[ a: paste m0.fkp @70,10\n  b: paste m1.fkp @70,10 ghosts\n"
+        rec = pplay.play("[ a: paste m0.fkp @70,10 force\n  b: paste m1.fkp @70,10 ghosts\n"
                          "  when built:b\n  d: decon --dropped m1.fkp @70,10 ]",
                          self.game, base_dir=self.folder)
         rows = {r.name: r for r in rec.actions if r.name}
@@ -191,7 +192,7 @@ rcon.print('ok')""")
         from fk.game import record as grec
         from fk.game import write as gwrite
         gwrite.paste(self.game, layout("tu", ("~iron/u1", "transport-belt", 60, 5, 4, ())),
-                     (0, 0, 0), name="tu", catalog=self.cat)
+                     (0, 0, 0), name="tu", forced=True, catalog=self.cat)
         ch = gwrite.upgrade(self.game, (60, 5), "transport-belt", "fast-transport-belt")
         self.assertEqual(ch.findings, ())
         rec = grec.load(self.folder)
@@ -207,7 +208,8 @@ rcon.print('ok')""")
         from fk.game import write as gwrite
         lay, cov = beaconed("cb", self.cat)
         self.assertEqual(len(cov.layout.entities), 1)
-        ch = gwrite.paste(self.game, lay, (100, 40, 0), name="cb", catalog=self.cat)
+        ch = gwrite.paste(self.game, lay, (100, 40, 0), name="cb", forced=True,
+                          catalog=self.cat)
         self.assertEqual([f for f in ch.findings if not f.warning], [])
         rd = self.read((90, 30, 115, 50))
         keys = self.beacon_keys(rd)
@@ -221,7 +223,8 @@ rcon.print('ok')""")
         from fk.asks import nominal
         from fk.game import write as gwrite
         lay, _cov = beaconed("cg", self.cat)
-        gwrite.paste(self.game, lay, (140, 40, 0), name="cg", ghosts=True, catalog=self.cat)
+        gwrite.paste(self.game, lay, (140, 40, 0), name="cg", ghosts=True, forced=True,
+                     catalog=self.cat)
         rd = self.read((130, 30, 155, 50))
         keys = self.beacon_keys(rd)
         self.assertEqual(len(keys), 1)

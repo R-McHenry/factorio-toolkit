@@ -101,7 +101,7 @@ Lay beacons. ``wants`` is {machine key: number of beacons asked for it}. ``stand
 ### `lay_wires`
 
 ```python
-lay_wires(design, layout, *, pole='small-electric-pole', keep_off=frozenset(), ride=False, span=None, catalog=None) -> Wired
+lay_wires(design, layout, *, pole='small-electric-pole', keep_off=frozenset(), ride=False, span=None, ride_off=None, catalog=None) -> Wired
 ```
 
 Lay every wire of the design onto a layout.

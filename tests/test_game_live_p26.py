@@ -95,7 +95,9 @@ class LiveForms(unittest.TestCase):
 
     def paste(self, lay, name, ghosts=False):
         from fk.game import write as gwrite
-        ch = gwrite.paste(self.game, lay, (0, 0, 0), name=name, ghosts=ghosts, catalog=self.cat)
+        # forced (X10): the lab surface has no ground until a paste asks for it
+        ch = gwrite.paste(self.game, lay, (0, 0, 0), name=name, ghosts=ghosts, forced=True,
+                          catalog=self.cat)
         self.assertEqual([f for f in ch.findings if not f.warning], [], name)
         return ch
 
@@ -244,9 +246,10 @@ rcon.print(helpers.table_to_json(out))""")
                              sorted((n, inv, i) for i, n in enumerate(want)), m)
 
     def test_X10_R2_a_ghost_paste_onto_ungenerated_ground_lays_its_ghosts(self):
-        """X10, R2: a ghost paste of an assembler onto ground the game has not generated (row
-        5000) lays its ghost: the paste asks the game for the chunks under it, as a free paste
-        does (fix pass 28; before, it laid nothing and said nothing). The result names no fault."""
+        """X10, R2: a forced ghost paste of an assembler onto ground the game has not generated
+        (row 5000) lays its ghost: the paste asks the game for the chunks under it, as a free
+        paste does (fix pass 28; before, it laid nothing and said nothing). The result names no
+        fault. Not forced, see tests/test_game_live_p35.py."""
         des = self.design("x10-silent", 'module A box (-1, -1) (1, 1) {\n'
                           '  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, '
                           'recipe=iron-gear-wheel> @(0, 0)\n}\nx = A @(0, 5000)\n')
@@ -255,7 +258,7 @@ rcon.print(helpers.table_to_json(out))""")
                             ".is_chunk_generated({0, 156})))").strip()
         self.assertEqual(gen, "false", "the ground at row 5000 must start ungenerated")
         ch = gwrite.paste(self.game, des.layout, (0, 0, 0), name="x10s", ghosts=True,
-                          catalog=self.cat)
+                          forced=True, catalog=self.cat)
         got = self.lua_json("local out = {} for _, e in pairs(game.get_surface('lab')"
                             ".find_entities_filtered{area = {{-3, 4997}, {3, 5003}}}) do "
                             "out[#out + 1] = {e.type, e.ghost_name or e.name} end "

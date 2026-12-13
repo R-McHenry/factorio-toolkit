@@ -470,11 +470,16 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     if w == "paste":
         from ..layout import load
         x, y = at()
-        # `ghosts` after the place: robots build it (X10); without it the planner builds at once
+        # `ghosts` after the place: robots build it (X10); without it the planner builds at once.
+        # `force` (`--force` as a command): a forced paste, the game asked for the ground (X10)
         return gwrite.paste(game, load(path(args[0])), (x, y, 0), name=a.name or "",
-                            ghosts=True if "ghosts" in args[1:] else None)
+                            ghosts=True if "ghosts" in args[1:] else None,
+                            forced=bool({"force", "--force"} & set(args[1:])))
     if w == "place":
-        return gwrite.place(game, args[0], at(1), int(args[2]) if len(args) > 2 else 0)
+        pa = [v for v in args if v not in ("force", "--force")]     # `force` as for a paste
+        return gwrite.place(game, pa[0], _cell(pa[1]) if len(pa) > 1 and pa[1].startswith("@")
+                            else (0, 0), int(pa[2]) if len(pa) > 2 else 0,
+                            forced=len(pa) < len(args))
     if w == "remove":
         if args[0] == "--dropped":
             # what the record has laid that this layout (pasted at @X,Y) no longer holds (X11):

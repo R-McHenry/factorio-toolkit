@@ -91,6 +91,7 @@ Decisions:
 - (Rory, docket card 0007, 12-13) the judge grades a driver on its alone test, not charged with the net's shortfall: "Stands; write it into A4". Written into A4.
 - `b91e513` s, on Rory's "rate planner ... should match [Lua mode]": K24 extended; `rate_plan(design, table)` and `fk rates SOURCE` give each machine connection's steady rate with the outputs at their asks, its full-speed rate and the `duty=` to write, the bottleneck when short, and what is not planned (pipe ports Lua mode cannot move, intermittent connections, labs, several-product machines). Offline against the stored Lua-mode figures: 438 of 521 within 2%. Of the 83 misses: 59 are ONE GAP where Lua mode is right - the force's recipe-productivity research (steel, plastic, LDS, processing unit, rocket fuel, rocket part, +10% a level) is not in A2's nominal rates, so the planner, the asks and the judge all under-count those recipes by 8-9% (up to 19% compounded in bay-ldsbay); 13 are Lua mode's reading (an idle furnace dropped out of its recipe line; fixed in lua_mode, unrun); 6 are splits between like drivers (totals agree); 5 are 2.0-2.7% and likely still filling. Only sushi-red had machine-connection figures stored (4 of 4 exact): the measured pass must store every row. Loose ends (Lua makes under 99% of the ask): bay-blubay, bay-efbay, bay-grnbay, bay-pmbay, bay-pubay, bay-purbay, chain-pmchain. Sharing rule where the spec is silent: a net's draw over its drivers in proportion to what each can give. Table: `tools\measurements\planner\compare.md`. [Planner pass 34]
 - (Rory, directly, 12-13, on the recipe-productivity gap and the pass started for it) "this does not seem that productive, the corpus is meant to help development not slow things down and there is not major risks carried in its accuracy". Pass 36 stopped and reverted. The gap stays a known fact, not work: with research "all" the toolkit's machine rates under-count the recipes with productivity research by 8-9% (see Planner pass 34). Rule taken from it (this session's reading): corpus and oracle accuracy work is done only where it unblocks development; a known, bounded inaccuracy is noted and left.
+- `HEAD-F35` s, on Rory's card 0003 answer ("that should be the force paste option, with the force paste off I expect it should fail in some way") and card 0004 ("Both as built"): X10, X12, X13, K15 amended. A paste or a direct placement generates ground only when written with `force` (plan word `force`, command flag `--force`, Python keyword `forced=` because `force` already means the game's force there). Without it a paste onto ungenerated ground lays nothing, generates nothing, and carries an error finding `paste-ungenerated` naming the chunks; a place is `place-refused`. Cliffs cleared and water landfilled under a paste stay as built, reported, not tied to force. The oracle's and the viewer's own worlds always generate their ground; the story needs no `force` (its setup generates first); a plan pasting onto fresh lab ground must now write `force`. [Force paste, pass 35]
 
 ## Shape
 
@@ -2886,3 +2887,48 @@ poles standing are exactly the cover's 4). Scratch:
 - **Open:** research productivity in nominal rates (A2 says modules and beacons; the game adds
   the force's recipe productivity). `research.json` holds no recipe-productivity effects yet: a
   game read would add them.
+
+## Force paste, pass 35 (2026-12-13; cards 0003 and 0004)
+
+- **The keyword** is `forced=` on `fk.game.write.paste` and `fk.game.write.place` (default
+  False), not `force=`: the module already uses `force` for the game's force (`game.force`, the
+  Lua `FORCE`), and `paste(..., force=True)` would read as "which force pastes". The plan word is
+  `force` (`paste FILE @X,Y [ghosts] [force]`, `place NAME @X,Y [DIR] [force]`); the command takes
+  `--force` too (`fk paste LAYOUT @X,Y --force`, `fk place NAME X,Y --force`), both read by
+  `fk.planner.play.perform`. `compare.to_game(..., forced=)` passes it on. The Lua gets
+  `local FORCED = true|false`.
+- **Not forced, a paste fails as a paste the game refuses whole does** (`paste-failed`): the
+  call is logged, nothing is laid, the record is untouched, and the `Changed` carries one error
+  finding (not a warning, so B10's verdict counts it and `fk paste` exits 1):
+  `paste-ungenerated` at the paste's name, "N chunks under the paste are not generated: chunk
+  CX,CY (tiles X0,Y0 to X1,Y1), ...; nothing laid, nothing generated; a forced paste (force)
+  would generate them" (the first 8 chunks, then "and K more"). `paste.lua` counts the chunks
+  under the area first and replies `{held, ungenerated, chunks}` before it imports the blueprint
+  or asks for any chunk, and clears a staged blueprint (`storage.fk_bp`) as it goes. Forced, it
+  generates exactly those chunks as before and still reports chunks not generated after
+  (`paste-ungenerated` beside what was laid, as before).
+- **Not forced, a place on ungenerated ground** (the origin's chunk) is `place-refused` with
+  "the ground there is not generated (chunk CX,CY); a forced place would generate it", nothing
+  laid, nothing generated. Forced, `place.lua` generates that chunk on any game (before: only
+  where things are free, and unasked).
+- **Callers, by decision.** The oracle (`fk\oracle\standin.py lua_generate`) and the picture viewer
+  (`fk\picture\viewer\lua\ground.lua`) do not go through `write.paste`: each pastes into a world of
+  its own with its own Lua that generates the ground first, so each is a forced paste always; a
+  comment says so, no code changed. The corpus runner goes through the oracle. A build script
+  writes no game (B2, B3), so the build's paste is the plan/command word: `force` there, default
+  off. The story (`story\build.py`, `story\plan.txt`) is unchanged: its plan runs `setup.lua`
+  first in the same `[ ]`, which generates chunks -3..4 by -2..1 (tiles -96..159 by -64..63), and
+  every layout of story\out lies inside (all together -53,-31 .. 107,43), so its pastes need no
+  force; `demo-mining\mine.plan` likewise (`ore.lua` generates round 0,0 first). The planner's
+  lab surface is never pre-generated, so a plan pasting onto fresh lab ground must write `force`.
+- **Tests changed**: the live tests that paste onto fresh lab ground now pass `forced=True` or
+  the plan word `force` (test_game_live.py, test_game_live_p26.py's `paste` helper and its X10
+  ghost test, test_game_live_p33.py); test_game_live_p30.py generates its own ground and is
+  unchanged. New: tests\test_game_p35_force.py (offline) and tests\test_game_live_p35.py (live,
+  ~90 s: free paste, ghost paste and a place each held without force, chunk still not generated,
+  nothing standing; laid with it).
+- **Card 0004** ("Both as built"): clearing cliffs and laying landfill under a paste are NOT tied
+  to `forced` (a free paste clears and fills with a warning, a ghost paste orders out and lays
+  landfill ghosts; direct placement refuses with `place-refused`). Pass 30's behaviour went into
+  SPEC as X10's "what a paste reports" sentence, X12's refusal with the reason and X13's refused
+  quarter turn; Z1/Z6 cliff and pump sentences were not added (another card).

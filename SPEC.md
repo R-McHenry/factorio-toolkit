@@ -609,7 +609,8 @@ commands on the live game (K17).
 - **K14.** A plan has no stages. It is actions and the conditions they wait on (K1, K2). A
   sequence is a `[ ]` block, and it is one action among the others.
 - **K15.** A `paste` takes a layout a build wrote (a `place` is X12's call: one entity by name
-  at a cell). Which instances a layout holds is
+  at a cell); either written with `force` asks the game for the ground under it (X10). Which
+  instances a layout holds is
   the build script's choice (M3), and a script may write any number of layouts from one routed
   design.
 - **K16.** An action may be given a name. A condition may wait on a named action: on its being
@@ -882,7 +883,14 @@ poles, roboports and beacons.
 - **X10.** A paste is the only write of a layout. It lays what the layout has and removes only
   what stands on those cells. On a game where building is free a paste builds at once, and
   carries out itself the upgrades the game would otherwise only mark. Written with `ghosts`
-  it lays ghosts, for the game's robots to build. A paste asks the game for any ground under it that the game has not generated, so a paste with `ghosts` lays its ghosts there too; ground still not generated after is reported (R2).
+  it lays ghosts, for the game's robots to build. A paste lays what the game would lay for a
+  player's paste and reports the rest (R2): each piece the game lays no ghost for, and why, is
+  not laid; a cliff under the paste is cleared (destroyed where building is free, else ordered
+  out) and water under it landfilled (laid where building is free, else landfill ghosts), and
+  each is reported with its cells. Written with `force` a paste asks the game for any ground
+  under it that the game has not generated, so a paste with `ghosts` lays its ghosts there too;
+  ground still not generated after is reported (R2). Without `force` a paste onto ground the game
+  has not generated lays nothing, generates nothing and says so.
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
   layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
   `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to
@@ -890,9 +898,14 @@ poles, roboports and beacons.
   group (an upgrade) is not dropped: the paste swaps it. A paste removes nothing for being
   absent from the layout.
 - **X12.** Direct placement is a call: an entity by name at a cell, for what a blueprint does
-  not lay.
+  not lay. It places only what the game lets a player place there; a place the game refuses a
+  player (a cliff, water, an entity in the way, no resource under a drill, a pump off the shore,
+  ground not generated) lays nothing and is reported with the reason (R2). Written with `force`
+  it asks the game for the ground under it first, as a paste does (X10).
 - **X13.** Each free action of the game is a named call: turning an entity, setting a recipe or
-  a request, adding or cutting a wire, ordering an upgrade, queueing research.
+  a request, adding or cutting a wire, ordering an upgrade, queueing research. An action the game
+  would not do for a player, such as a quarter turn of an entity that is not square, is refused
+  and reported with the reason (R2).
 - **X14.** Generic Lua is a call, for actions no named call covers.
 - **X15.** No write registers a handler or a command. Every game call takes seconds at most.
 - **X16.** Every write returns what it changed, as data, and is logged with its call and its

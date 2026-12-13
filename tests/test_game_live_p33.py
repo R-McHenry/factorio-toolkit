@@ -95,7 +95,7 @@ class LiveRide(unittest.TestCase):
         self.assertEqual([k for k in lay.entities if k.startswith("=")], [])
         rows = [w for w in lay.wires if w.net == "sig"]
         self.assertTrue(any(w.a.startswith("+") and w.b.startswith("+") for w in rows), rows)
-        ch = gwrite.paste(self.game, lay, AT, name="ride", catalog=self.cat)
+        ch = gwrite.paste(self.game, lay, AT, name="ride", forced=True, catalog=self.cat)
         self.assertEqual([f.text() for f in ch.findings if not f.warning], [])
         self.game.run_to(self.game.tick() + 5)
         x, y = AT[0] + 24, AT[1]

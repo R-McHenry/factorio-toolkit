@@ -232,7 +232,7 @@ def _wires_to_cut(layout, reading, catalog) -> tuple:
 
 
 def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = None,
-          catalog=None) -> Changed:
+          forced: bool = False, catalog=None) -> Changed:
     """The only write of a layout (X10). It lays what the layout has and removes only what
     stands on those cells; it removes nothing for being absent from the layout (X11).
 
@@ -241,6 +241,14 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     action for a plan (K16) and is what the record says laid each entity. ``ghosts``: None lays
     ghosts unless the game is free; True lays ghosts always; False builds at once (a free game
     only).
+
+    ``forced`` is a player's forced paste (the plan and command word ``force``; not the game's
+    force, ``game.force``): the game is asked for any ground under the paste it has not
+    generated. Not forced (the default), a paste whose area holds a chunk the game has not
+    generated lays nothing and generates nothing: its ``Changed`` lays nothing and carries the
+    error finding ``paste-ungenerated`` naming the chunks (X10, R2), as a paste the game
+    refuses whole (``paste-failed``) does. Clearing cliffs and laying landfill under a paste
+    are not tied to it (they are done and said either way, X10).
     """
     from ..layout import blueprint
     catalog = _catalog(catalog)
@@ -259,6 +267,7 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     x0, y0, x1, y1 = game_area(box)
     vars_ = _vars(game)
     vars_["FREE"] = "true" if now_free else "false"
+    vars_["FORCED"] = "true" if forced else "false"
     expr = _stage(game, bp)
     try:
         code = _compact(link.lua_text("paste", **vars_, BP=expr, AX=ax, AY=ay, X0=x0, Y0=y0,
@@ -267,13 +276,31 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     finally:
         if expr == "storage.fk_bp":
             game.lua("storage.fk_bp = nil rcon.print('cleared')")
+    if res.get("held"):
+        # X10, R2: not forced, a paste onto ground the game has not generated lays nothing and
+        # generates nothing; it fails as a paste the game refuses whole does (an error finding,
+        # nothing laid, the call logged)
+        chunks = [tuple(c) for c in res.get("chunks") or ()]
+        where = ", ".join(f"{cx},{cy} (tiles {cx * 32},{cy * 32} to {cx * 32 + 31},"
+                          f"{cy * 32 + 31})" for cx, cy in chunks[:8])
+        n = int(res.get("ungenerated") or len(chunks))
+        more = f" and {n - 8} more" if n > 8 else ""
+        return _finish(game, "paste", {"name": by, "at": list(at), "entities": 0,
+                                       "forced": False}, by=by,
+                       findings=(Finding("paste-ungenerated", by,
+                                         f"{n} chunk{'s' if n != 1 else ''} under the paste "
+                                         f"{'are' if n != 1 else 'is'} not generated: chunk "
+                                         f"{where}{more}; nothing laid, nothing generated; a "
+                                         "forced paste (force) would generate them",
+                                         step="paste"),),
+                       lines=(f"paste {by}: not laid, {n} chunks under it not generated",))
     findings, lines = [], [f"paste {by}: {res.get('built', 0)} ghosts built over {len(laid)} entities"]
     if res.get("err"):
         findings.append(Finding("paste-failed", by, str(res["err"]), step="paste"))
         laid = ()
     if res.get("ungenerated"):
-        # R2, X10: the game lays nothing on ground it has not generated; the paste asks for the
-        # chunks under its area, and says so where some are still not there
+        # R2, X10: the game lays nothing on ground it has not generated; a forced paste asks for
+        # the chunks under its area, and says so where some are still not there
         findings.append(Finding("paste-ungenerated", by,
                                 f"{res['ungenerated']} chunks under the paste are not generated: "
                                 "the game laid nothing there", step="paste"))
@@ -317,7 +344,8 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         removed, ordered = marked, ()
     else:
         removed, ordered = (), marked
-    return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid)}, by=by,
+    return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid),
+                                   "forced": bool(forced)}, by=by,
                    laid=laid, removed=removed, ordered=ordered, upgrading=upgrading, wires=wires,
                    changed=changed, findings=findings, lines=lines)
 
@@ -499,11 +527,14 @@ def _poles_in_reach(game, name, cell, catalog):
 
 
 def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout=None,
-          at=(0, 0, 0)) -> Changed:
+          at=(0, 0, 0), forced: bool = False) -> Changed:
     """Direct placement (X12): an entity by name at a cell, for what a blueprint does not lay.
     A pole placed this way joins nothing by itself: the write lists the poles in reach and joins
     those the layout's wires name (Y14); ``layout`` (pasted at ``at``) is where those wires are
-    read. ``attrs`` takes ``recipe``, ``quality`` and ``ug``; any other attribute is reported."""
+    read. ``attrs`` takes ``recipe``, ``quality`` and ``ug``; any other attribute is reported.
+    A place the game refuses a player is ``place-refused`` naming why, nothing laid (R2).
+    ``forced`` (as for a paste, X10) asks the game for the ground under it first; not forced, a
+    place on ground the game has not generated is refused so and generates nothing."""
     catalog = _catalog(catalog)
     attrs = dict(attrs or {})
     size = catalog.size(name)
@@ -519,9 +550,14 @@ def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout
         else:
             unset.append(k)
     code = link.lua_text("place", **_vars(game), NAME=link.q(name), GX=gx, GY=gy, D=int(d or 0),
-                         EXTRA="\n".join(extra))
+                         FORCED="true" if forced else "false", EXTRA="\n".join(extra))
     res = _json(game.lua(code), "place")
     findings, lines = [], []
+    if res.get("ungenerated") and not res.get("err"):
+        # X10, X12: not forced, a place on ground the game has not generated generates nothing
+        res["err"] = ("the game refuses it to a player: the ground there is not generated (chunk "
+                      f"{math.floor(gx / 32)},{math.floor(gy / 32)}); a forced place would "
+                      "generate it")
     if res.get("refused") and not res.get("err"):
         why = _why(game, [{"n": name, "x": gx, "y": gy, "d": int(d or 0)}])
         res["err"] = "the game refuses it to a player: " + (why[0] if why else "refused")
@@ -567,7 +603,8 @@ def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout
                 wires.append(("copper", (tuple(cell), name), (c, n)))
         got = _edit(game, ops)
         findings += _refusals("wire", ops, got)
-    return _finish(game, "place", {"name": name, "cell": list(cell), "d": d, "attrs": attrs},
+    return _finish(game, "place", {"name": name, "cell": list(cell), "d": d, "attrs": attrs,
+                                   "forced": bool(forced)},
                    laid=laid, wires=wires, findings=findings, lines=lines)
 
 

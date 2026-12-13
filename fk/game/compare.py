@@ -499,9 +499,11 @@ def to_source(diff: Diff, reading, source_path: str, *, origin=(0, 0, 0)):
     return tuple(changed)
 
 
-def to_game(diff: Diff, game, layout, *, at=(0, 0, 0), catalog=None, **kw):
+def to_game(diff: Diff, game, layout, *, at=(0, 0, 0), catalog=None, forced: bool = False,
+            **kw):
     """Resolve a difference the layout's way: the layout's side written into the game (X8), by
-    the calls of ``fk.game.write``. Returns the ``Changed`` of each call made."""
+    the calls of ``fk.game.write``. Returns the ``Changed`` of each call made. ``forced`` is the
+    paste's (X10): off, an entity on ground the game has not generated is not laid and said."""
     from . import write
     catalog = _catalog(catalog)
     want = _match.placed(layout, at)
@@ -517,7 +519,7 @@ def to_game(diff: Diff, game, layout, *, at=(0, 0, 0), catalog=None, **kw):
         if one is None:
             raise Misuse(f"the layout has no {diff.name} at {diff.cell[0]},{diff.cell[1]}")
         out.append(write.paste(game, one, (0, 0, 0), name=f"resolve {diff.name}",
-                               ghosts=not game.free, catalog=catalog))
+                               ghosts=not game.free, forced=forced, catalog=catalog))
     for field, lay_end, game_end in (f for f in diff.fields if f[0].startswith("wire:")):
         colour = field.split(":", 1)[1]
         here = (diff.cell, diff.name)

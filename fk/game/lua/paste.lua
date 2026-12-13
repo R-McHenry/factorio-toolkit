@@ -5,27 +5,34 @@
 -- marked = [{n, x, y, d}], upgrading = [{n, x, y, d, to}], filled, ungenerated, err, and (R2)
 -- refused = [{n, x, y, d}]: pieces the game laid no ghost for (as for a player) and not standing,
 -- unbuilt (ghosts a free paste could not build), cliffs = [{x, y, o}] ordered out (destroyed
--- where free), landfill = [{n, x, y}] tile ghosts (laid where free)}. The blueprint string
--- may stand in storage for the length of this one command (a long string travels in pieces) and
--- is cleared before it ends (X15).
+-- where free), landfill = [{n, x, y}] tile ghosts (laid where free)}. Not forced, a paste over any
+-- chunk the game has not generated lays nothing and generates nothing: it replies {ungenerated,
+-- chunks = [[cx, cy], ...], held = true} at once. The blueprint string may stand in storage for
+-- the length of this one command (a long string travels in pieces) and is cleared before it ends
+-- (X15).
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 local FREE = @FREE@
+local FORCED = @FORCED@
 local res = {built = 0, revived = 0, failed = 0, filled = 0, marked = {}, refused = {},
   unbuilt = {}, cliffs = {}, landfill = {}}
 local function say() rcon.print(helpers.table_to_json(res)) end
-if not s or not f then res.err = 'no surface or force' say() return end
--- a paste builds only on generated ground (ghosts too), and a new lab surface has none: generate
--- exactly the chunks under the area. A chunk still not generated after is counted (R2)
-local asked = false
+if not s or not f then res.err = 'no surface or force' storage.fk_bp = nil say() return end
+-- a paste builds only on generated ground (ghosts too), and a new lab surface has none. Forced, it
+-- generates exactly the chunks under the area, and a chunk still not generated after is counted
+-- (R2); not forced, it lays nothing where any chunk under it is not generated (X10)
+local missing = {}
 for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
   for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
-    if not s.is_chunk_generated({cx, cy}) then
-      s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0)
-      asked = true
-    end
+    if not s.is_chunk_generated({cx, cy}) then missing[#missing + 1] = {cx, cy} end
   end
 end
-if asked then s.force_generate_chunk_requests() end
+if #missing > 0 and not FORCED then
+  storage.fk_bp = nil
+  res.ungenerated, res.chunks, res.held = #missing, missing, true
+  say() return
+end
+for _, c in ipairs(missing) do s.request_to_generate_chunks({c[1] * 32 + 16, c[2] * 32 + 16}, 0) end
+if #missing > 0 then s.force_generate_chunk_requests() end
 res.ungenerated = 0
 for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
   for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
