@@ -32,7 +32,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from . import centres as fkpmod
+from . import rows as fkpmod
 
 __all__ = ["TIERS", "FAMILY", "tier_of"]
 

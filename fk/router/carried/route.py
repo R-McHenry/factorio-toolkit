@@ -105,11 +105,11 @@ from fk.facts import catalog as catalogmod
 from . import compiled as compiledmod
 from . import connect as connectmod
 from fk.facts import facts as factsmod
-from . import centres as fkpmod
+from . import rows as fkpmod
 from . import hull as hullmod
 from . import steiner as steinermod
 from .expand import attach_points, port_edges, record_misfit
-from .centres import claim_shape_of, frame_of, frame_shape_of
+from .rows import claim_shape_of, frame_of, frame_shape_of
 from .steiner import Grid
 from .routesettings import RouteCtx
 from . import unitroute
@@ -498,7 +498,7 @@ def _drop_tile(cat, e):
     recycler), or None (none, a pumpjack, or an undirected one)."""
     if not cat.has_entity(e.name) or _heading(e) is None:
         return None
-    return cat.drop_cell(e.name, fkpmod.cell_of(cat, e), _heading(e) * 4)
+    return cat.drop_cell(e.name, e.cell, _heading(e) * 4)
 
 
 class _Drop(tuple):
@@ -2236,7 +2236,7 @@ def _seed_blocker(cat, job, seed, route):
 
 def _cell_text(cat, e):
     """``e``'s origin cell as text, ``X,Y``: what a failure line prints for a piece."""
-    x, y = fkpmod.cell_of(cat, e)
+    x, y = e.cell
     return f"{x},{y}"
 
 
@@ -6535,7 +6535,7 @@ def _region_ground(flat, js, regions):
     footprint and those ends, and a wall ``_REGION_WALL`` thick round the box so no tunnel
     leaves it. The net's own ends are never kept off."""
     import fnmatch
-    from .centres import Frame
+    from .rows import Frame
     if not regions:
         return lambda net, ends=None: frozenset()
     tiles_of = {}

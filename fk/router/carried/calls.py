@@ -2,8 +2,8 @@
 the prototype, carried with the plumbing they need (see this package's ``__init__`` for the
 forms of everything below).
 
-The router holds game centres (``centres.Layout``); a build holds cells (``fkp.Layout``).
-``_in`` / ``centres.leave`` are the one way across, and these functions are where a layout goes in
+The router holds its own rows, by origin cell, with half-open boxes (``rows.Layout``); a build
+holds ``fkp.Layout``. ``_in`` / ``rows.leave`` are the one way across, and these functions are where a layout goes in
 and comes out. ``route``'s keywords are ``route.route_layout``'s, with its meaning, and three
 more that this module adds: ``buildable`` (what the force can build now, a plain set of names:
 the stand-in ``avail`` reads it), ``stop`` (a callable polled between nets; true raises
@@ -15,7 +15,7 @@ from __future__ import annotations
 import dataclasses
 
 from . import avail as availmod
-from . import centres
+from . import rows as rowsmod
 from . import fkp
 from . import route as routemod
 from .elaborate import Check
@@ -36,12 +36,12 @@ class Stopped(Exception):
 def _rows_in(cat, ents):
     """Entities of any record in the factory's frame (the committed layout's, a net file's, a
     seed's) -> the router's rows, each read in its own node."""
-    return [centres.entity_in(cat, e, e.node) for e in ents]
+    return [rowsmod.entity_in(cat, e, e.node) for e in ents]
 
 
 def _rows_out(cat, rows, node):
     """The router's rows -> entities in ``node``."""
-    return [centres.entity_out(cat, e, node) for e in rows]
+    return [rowsmod.entity_out(cat, e, node) for e in rows]
 
 
 def _nets_in(cat, table):
@@ -51,7 +51,7 @@ def _nets_in(cat, table):
 
 def _box_in(box):
     """A box (its first and last cells) -> the router's, its last column and row left out."""
-    return centres.box_in(box)
+    return rowsmod.box_in(box)
 
 
 def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000, blocked=(),
@@ -66,16 +66,16 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     ``kept``, ``patched``, ``again``, ``memo``, ``compiled``, ``passthrough``,
     ``levels``, ``sizing``, ``lines``). Every keyword is ``route_layout``'s, with its meaning.
 
-    **The router's door.** The router holds game centres; this call is where a build's layout
+    **The router's door.** The router holds its own rows; this call is where a build's layout
     goes in and comes out:
 
-    - in: ``layout`` (``centres.enter``); ``patch``, ``seeds`` and ``kept_seeds`` ({net:
+    - in: ``layout`` (``rows.enter``); ``patch``, ``seeds`` and ``kept_seeds`` ({net:
       entities}, each entity read in its own node); ``bounds`` (a box, its first and last
       cells); what ``on_reach`` answers (entities).
-    - out: ``Routed.layout``, a layout in ``layout``'s node (``centres.leave``); the carriers
+    - out: ``Routed.layout``, a layout in ``layout``'s node (``rows.leave``); the carriers
       ``on_net`` is told, entities in that node.
       ``regions`` ([(mode, Frame, label, patterns)], each frame the cell side's;
-      ``centres.regions_in``).
+      ``rows.regions_in``).
     - the same on both sides: ``blocked`` and ``standing`` (tiles), ``Routed.pressure`` (tiles in a unit's own frame), and everything that
       holds no place (``routed``, ``failed``, ``kept``, ``patched``, ``again``,
       ``memo``, ``compiled``, ``passthrough``, ``levels``, ``sizing``, ``rides``, ``left``,
@@ -151,7 +151,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
                 on_reach=asked if (on_reach is not None or stop is not None) else None,
                 seeds=None if seeds is None else _nets_in(cat, seeds), retry=retry,
                 pipe=pipe, store=store, keep=keep,
-                stale=stale, regions=centres.regions_in(regions), pinned_hand=pinned_hand,
+                stale=stale, regions=rowsmod.regions_in(regions), pinned_hand=pinned_hand,
                 hand_size=hand_size, costs=costs,
                 standing=standing, manual=manual, net_settings=net_settings, asks=asks,
                 only=only,
@@ -159,7 +159,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
                 hands_allow=hands_allow, units=units)
     finally:
         routemod.PROGRESS, routemod.PROGRESS_EVERY = was
-    res.layout = centres.leave(res.layout, cat, node)
+    res.layout = rowsmod.leave(res.layout, cat, node)
     return res
 
 

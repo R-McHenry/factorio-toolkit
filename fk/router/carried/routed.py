@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
-from . import centres as fkpmod
+from . import rows as fkpmod
 from . import lanes as lanesmod
 from . import rates as ratesmod
 from . import throughput as tp

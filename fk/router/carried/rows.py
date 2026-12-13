@@ -1,21 +1,19 @@
-"""fkcore.centres: the router's side of the layout record, and the one way across.
+"""The router's rows: the layout record as the carried router holds it, in whole cells.
 
-The router and the judge code it calls (``ROUTER_SIDE``) hold an entity by its game centre and a
-box with its last column and row left out, as they did before cells. They keep that behind this
-module: a layout is turned into theirs with :func:`enter` on the way in and back with
-:func:`leave` on the way out, and nothing else converts.
+An entity is a row :class:`Entity` (key, name, origin cell, direction, attrs), the cell the cell
+side's ``Piece`` gives in the layout's node (G11). A box the router holds (a claim, a search box,
+a layout's extent, a :class:`Frame`'s boxes) leaves its last column and row out (half-open, the
+kernel's form too); :func:`box_in` and :func:`box_out` convert one, :func:`frame_in` and
+:func:`frame_out` a frame. :func:`enter` turns a cell layout (``fkp.Layout``) into the router's
+on the way in and :func:`leave` turns it back: a copy of the rows and the claims' boxes.
 
-A router-side module imports this in place of ``fkp`` (``from . import centres as fkpmod``): the
-names are ``fkp``'s, with ``Entity``, ``Layout``, ``tiles_of`` and ``extent`` the centre forms.
-The two records don't mix: a cell ``fkp.Entity`` has no ``x``, and a centre ``Entity`` has no
-``piece``, so one handed to the wrong side fails where it is read.
+A router-side module imports this in place of ``fkp`` (``from . import rows as fkpmod``): the
+names are ``fkp``'s, with ``Entity``, ``Layout``, ``tiles_of`` and ``extent`` the router's forms.
+The two records don't mix: a cell ``fkp.Entity`` has no ``cell``, and a row has no ``piece``.
 
-Frames cross the same way. The cell side's ``frame.Frame`` and every box it gives are closed
-(first and last cells, SPEC G3). The router's :class:`Frame` is a view of one whose boxes leave
-the last column and row out: :func:`frame_in` and :func:`frame_out` convert a frame,
-:func:`box_in` and :func:`box_out` a box, and :func:`frame_of`, :func:`frame_shape_of` and
-:func:`claim_shape_of` are ``expand``'s readers of a placed instance's frame, answered in the
-router's form.
+The router ordered and measured by game centres before it held cells; where an order or a
+distance still depends on that, :func:`centre_key` (and :func:`centre_tile`, :func:`turned`)
+works the old centre out of the cell, so every old order stays (U4). Nothing else reads a centre.
 """
 from __future__ import annotations
 
@@ -26,13 +24,6 @@ from . import fkp as _fkp
 from fk.geom import frame as _frame
 from .fkp import *
 from .fkp import FkpError, InvariantError, CARRIER_TYPES, LANE_TYPES, RAILS, COLOURS, DIRS, rails_share, Cover, Plot, PortRec, Mark, WireNet, Wire
-from fk.geom.transform import Transform as _Transform
-
-#: the modules that hold centres: the router (zone 3) and the judge code it calls
-ROUTER_SIDE = ("route", "lanesearch", "steiner", "unitroute", "fluid_route", "ribbons", "lanejob",
-               "lanenative", "connect", "lanes", "routed", "arms", "pairs", "handopts", "hands",
-               "tiers", "hull", "m2m", "flowcut", "maxflow")
-
 
 @dataclass
 class Entity:
@@ -53,76 +44,6 @@ class Entity:
 
 
 @dataclass
-class Inst:
-    """A placed instance as the router reads one: ``(x, y)`` is the first cell of its turned
-    frame (the corner the compile keys are written by), ``rot`` its turn. ``origin`` is the cell
-    side's record of the same placement (``fkp.Inst``: where its own cell (0, 0) stands), kept
-    so the way back needs no size. The corner of a turned instance comes from its frame's size,
-    which :func:`enter` reads from the ``Flat``; entered without one, the corner is worked out
-    when the router first asks for a frame of the layout with its ``Flat`` (:func:`frame_of`,
-    :func:`frame_shape_of`, :func:`claim_shape_of`), and reading it before that is an error."""
-    path: str
-    kind: str
-    params: dict
-    rot: int
-    sig: str
-    origin: tuple
-    corner: tuple | None = None
-    framed: bool = False          # the corner was worked out from the instance's area
-
-    def _corner(self):
-        if self.corner is None:
-            raise _fkp.Mismatch(f"{self.path}: a turned instance's corner needs its frame; "
-                                "centres.enter(lay, cat, flat) reads it")
-        return self.corner
-
-    @property
-    def x(self):
-        return self._corner()[0]
-
-    @property
-    def y(self):
-        return self._corner()[1]
-
-    def transform(self) -> _Transform:
-        """Its own cells -> the layout's (``fkp.Inst.transform``)."""
-        return _Transform(self.origin[0], self.origin[1], self.rot)
-
-
-def inst_in(rec, own=None) -> Inst:
-    """A cell-side instance record -> the router's. ``own``: its area, a box about its origin
-    in its own cells, which its corner (the first cell of the placed area) is worked out from;
-    without it an unturned instance's corner is taken to be its origin (an area from its origin)
-    until :func:`frame_of` and its kin read the ``Flat``."""
-    rot = int(rec.rot) % 4
-    if own is not None:
-        return Inst(rec.path, rec.kind, rec.params, rec.rot, rec.sig, (rec.x, rec.y),
-                    rec.transform().box(tuple(own))[:2], True)
-    corner = (rec.x, rec.y) if not rot else None
-    return Inst(rec.path, rec.kind, rec.params, rec.rot, rec.sig, (rec.x, rec.y), corner)
-
-
-def inst_out(rec: Inst):
-    """The router's instance record -> the cell side's."""
-    return _fkp.Inst(rec.path, rec.kind, rec.params, rec.origin[0], rec.origin[1], rec.rot,
-                     rec.sig)
-
-
-def _insts_in(lay, cat, flat):
-    from . import expand
-    out = {}
-    for path, rec in lay.insts.items():
-        own = None
-        if flat is not None and path in flat.insts:
-            try:
-                own = expand.own_box(flat, path, cat)
-            except Exception:                 # noqa: BLE001 - a frame the layout can't know
-                own = None
-        out[path] = inst_in(rec, own)
-    return out
-
-
-@dataclass
 class Claim:
     """A claimed box, its last column and row left out."""
     name: str
@@ -136,7 +57,7 @@ class Claim:
 
 @dataclass(eq=False)
 class Layout(_fkp.Layout):
-    """A layout whose entities are centre :class:`Entity` rows."""
+    """A layout whose entities are router :class:`Entity` rows."""
 
     def extent(self):
         """(x0, y0, x1, y1): tiles x0..x1-1 and y0..y1-1, the frame's box with its last column
@@ -148,8 +69,8 @@ class Layout(_fkp.Layout):
 
     def _own(self, e):
         if not isinstance(e, Entity):
-            raise _fkp.Mismatch(f"{getattr(e, 'key', e)!r}: the router's side takes centre "
-                                "entities; centres.enter converts a layout")
+            raise _fkp.Mismatch(f"{getattr(e, 'key', e)!r}: the router's side takes its own "
+                                "rows; rows.enter converts a layout")
         return e
 
     def __eq__(self, other):
@@ -164,7 +85,7 @@ class Layout(_fkp.Layout):
     __hash__ = None
 
     def entity(self, *a, **k):
-        raise TypeError("a centre layout's rows are centres.Entity(key, name, x, y, dir, attrs)")
+        raise TypeError("a router layout's rows are rows.Entity(key, name, cell, dir, attrs)")
 
     put = xy = dir = cells = rows = entity
 
@@ -173,16 +94,11 @@ def tiles_of(cat, e: Entity):
     return cat.cells(e.name, e.cell, e.dir if e.dir is not None else 0)
 
 
-# -- cells beside centres (the router rework: readers move to these, then the storage flips) -------
+# -- rows, and the old centre where an order depends on it ----------------------------------------
 
 def at(cat, key, name, cell, d=None, attrs=None) -> Entity:
     """A row at its origin ``cell``."""
     return Entity(key, name, (int(cell[0]), int(cell[1])), d, {} if attrs is None else attrs)
-
-
-def cell_of(cat, e) -> tuple:
-    """A row's origin cell (G11)."""
-    return e.cell
 
 
 _CENTRE = {}
@@ -246,20 +162,18 @@ def entity_out(cat, e: Entity, node):
 
 
 def _plain(v):
-    """A centre as the router's rows hold it: a whole number as an int."""
+    """An old centre as the router's rows held it: a whole number as an int."""
     return int(v) if v == int(v) else v
 
 
 def enter(lay, cat, flat=None) -> Layout:
-    """A cell layout -> the router's: every entity by its centre, every claim half-open, every
-    instance by the corner of its turned frame (:class:`Inst`; ``flat``, the layout's
-    elaborated design, gives a turned instance's frame). The frame, ports and the other records
-    are the same numbers on both sides."""
+    """A cell layout -> the router's: every entity a row at its origin cell, every claim
+    half-open. The instances, the frame, the ports and the other records are the cell side's own
+    (``flat`` is no longer read)."""
     if isinstance(lay, Layout):
-        raise _fkp.Mismatch(f"{lay.name}: already a centre layout")
+        raise _fkp.Mismatch(f"{lay.name}: already a router layout")
     out = Layout(lay.level, lay.name, node=lay.node)
     _carry(lay, out)
-    out.insts = _insts_in(lay, cat, flat)
     out.claims = {k: Claim(c.name, c.x0, c.y0, c.x1 + 1, c.y1 + 1, c.until, c.reason)
                   for k, c in lay.claims.items()}
     out.entities = {k: entity_in(cat, e, lay.node) for k, e in lay.entities.items()}
@@ -269,11 +183,10 @@ def enter(lay, cat, flat=None) -> Layout:
 def leave(lay: Layout, cat, node=None):
     """The router's layout -> a cell layout in ``node`` (default: the node it came in with)."""
     if not isinstance(lay, Layout):
-        raise _fkp.Mismatch(f"{getattr(lay, 'name', lay)!r}: not a centre layout")
+        raise _fkp.Mismatch(f"{getattr(lay, 'name', lay)!r}: not a router layout")
     node = lay.node if node is None else node
     out = _fkp.Layout(lay.level, lay.name, node=node)
     _carry(lay, out)
-    out.insts = {k: inst_out(r) if isinstance(r, Inst) else r for k, r in lay.insts.items()}
     out.claims = {k: _fkp.Claim(c.name, c.x0, c.y0, c.x1 - 1, c.y1 - 1, c.until, c.reason)
                   for k, c in lay.claims.items()}
     out.entities = {k: entity_out(cat, e, node) for k, e in lay.entities.items()}
@@ -314,7 +227,7 @@ class Frame:
     def __init__(self, f):
         if not isinstance(f, _frame.Frame):
             raise _fkp.Mismatch(f"{f!r}: the router's frame is a view of a frame.Frame; "
-                                "centres.frame_in converts one")
+                                "rows.frame_in converts one")
         self._f = f
 
     # construction, in the router's numbers
@@ -378,7 +291,7 @@ class Frame:
         return hash(self._f)
 
     def __repr__(self):
-        return f"centres.{self._f!r}"
+        return f"rows.{self._f!r}"
 
     def __str__(self):
         return str(self._f)
@@ -404,7 +317,7 @@ class Frame:
     def _other(self, other):
         if not isinstance(other, Frame):
             raise _fkp.Mismatch(f"{other!r}: a cell-side frame met the router's; "
-                                "centres.frame_in converts one")
+                                "rows.frame_in converts one")
         return other._f
 
     def overlap(self, other):
@@ -454,39 +367,19 @@ def regions_in(regions):
     return None if regions is None else [(mode, frame_in(f), *rest) for mode, f, *rest in regions]
 
 
-def _corners(flat, lay, cat):
-    """The corner of every instance of the router's ``lay`` not yet worked out from its area (a
-    layout entered without its ``Flat``), from its area in ``flat``. Once per layout."""
-    if lay.__dict__.get("_cornered") is flat:
-        return
-    from . import expand
-    for path, rec in lay.insts.items():
-        if isinstance(rec, Inst) and not rec.framed and path in flat.insts:
-            try:
-                own = expand.own_box(flat, path, cat)
-            except Exception:                 # noqa: BLE001 - a frame the layout can't know
-                own = None
-            if own is not None:
-                rec.corner, rec.framed = rec.transform().box(tuple(own))[:2], True
-    lay.__dict__["_cornered"] = flat
-
-
 def frame_shape_of(flat, lay, path, cat):
     """``expand.frame_shape_of`` for the router: the frame of a placed instance."""
     from . import expand
-    _corners(flat, lay, cat)
     return Frame(expand.frame_shape_of(flat, lay, path, cat))
 
 
 def claim_shape_of(flat, lay, path, cat):
     """``expand.claim_shape_of`` for the router: the frame a placed sealed module claims."""
     from . import expand
-    _corners(flat, lay, cat)
     return Frame(expand.claim_shape_of(flat, lay, path, cat))
 
 
 def frame_of(flat, lay, path, cat):
     """``expand.frame_of`` for the router: (x0, y0, x1, y1), the last column and row left out."""
     from . import expand
-    _corners(flat, lay, cat)
     return box_in(expand.frame_of(flat, lay, path, cat))

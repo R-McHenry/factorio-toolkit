@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import os
 
-from . import centres as fkpmod
+from . import rows as fkpmod
 from .. import timing
 
 __all__ = ["SIZES", "template", "route"]

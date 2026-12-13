@@ -53,7 +53,7 @@ import math
 from collections import deque
 
 from . import connect as connectmod
-from . import centres as fkpmod
+from . import rows as fkpmod
 from fk.facts.catalog import FluidBox, PipeConn
 
 __all__ = ["route", "reserved", "why_not", "PIPE", "PTG"]
@@ -112,7 +112,7 @@ def _nbrs(t):
 
 # -- endpoints ------------------------------------------------------------------------------------
 def _boxes(cat, e):
-    return cat.fluid_boxes(e.name, fkpmod.cell_of(cat, e), e.dir, e.attrs.get("recipe"),
+    return cat.fluid_boxes(e.name, e.cell, e.dir, e.attrs.get("recipe"),
                            resource=e.attrs.get("resource"))
 
 
@@ -271,7 +271,7 @@ def reserved(flat, lay, cat, net):
         out |= {c.target for c in b.conns if c.type == "normal"}
         e = lay.entities.get(key)
         if e is not None:
-            out |= cat.water_cells(e.name, fkpmod.cell_of(cat, e), e.dir)
+            out |= cat.water_cells(e.name, e.cell, e.dir)
     return sorted(out)
 
 
@@ -408,7 +408,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
             if e.name == PTG or cat.kind(e.name) == "pipe-to-ground":
                 w.ends[_axis(e.dir or 0)] |= tiles
             continue
-        w.occ |= cat.water_cells(e.name, fkpmod.cell_of(cat, e), e.dir)
+        w.occ |= cat.water_cells(e.name, e.cell, e.dir)
         for b in _boxes(cat, e):
             for c in b.conns:
                 if c.type != "normal":
@@ -839,7 +839,7 @@ class Pass:
     def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
                  region_of=None, pipe=None, standing=None):
         from . import route as routemod
-        from .centres import frame_shape_of
+        from .rows import frame_shape_of
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
         # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
         self.region_of = region_of if getattr(region_of, "on", False) else None

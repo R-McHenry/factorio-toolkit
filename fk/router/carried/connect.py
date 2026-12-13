@@ -92,7 +92,7 @@ from fk.facts import arms as armsmod
 from fk.facts.catalog import FluidBox
 from .elaborate import Check
 from .fkp import CARRIER_TYPES, map_nets, net_names, rails_share
-from . import centres as fkpmod
+from . import rows as fkpmod
 # 2.1.30: every use here is a sort key: the remembered tuple, not a fresh list per call (route's
 # standing nets sorted ~1.7M keys building graphs on the 20261030-2352 world)
 from .fkp import _natural_key as natural_key
@@ -444,7 +444,7 @@ def _add_node(g, e, cat):
         return
     d = int(e.dir or 0) % 16
     try:
-        cell = fkpmod.cell_of(cat, e)
+        cell = e.cell
         tiles = tuple(sorted(getattr(e, "tiles", None) or cat.cells(e.name, cell, d)))
     except ValueError as exc:
         g.problems.append(f"{e.key}: {exc}")

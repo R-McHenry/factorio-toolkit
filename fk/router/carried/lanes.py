@@ -50,7 +50,7 @@ from dataclasses import dataclass, field
 from fk.facts import arms as armsmod
 from fk.geom import cells as _cells
 from . import connect as connectmod
-from . import centres as fkpmod
+from . import rows as fkpmod
 from fk.physics import lanephys as phys
 
 __all__ = ["Node", "Edge", "LaneGraph", "build", "lane_rate", "inserter_rate", "ROTATION",

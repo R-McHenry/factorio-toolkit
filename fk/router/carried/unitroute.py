@@ -123,7 +123,7 @@ over the unit's jobs.
 """
 from __future__ import annotations
 
-from . import centres as fkpmod
+from . import rows as fkpmod
 
 __all__ = ["NEG_ROUNDS", "NEG_PRES", "NEG_GROW", "NEG_HIST", "UnitState", "holds", "Soft",
            "unblocked", "negotiate", "clashes", "settle", "tighten", "ordered", "swap", "fits",

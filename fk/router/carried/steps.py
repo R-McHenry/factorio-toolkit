@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass, field
 from fk.geom import cells
-from . import centres
+from . import rows as rowsmod
 from . import connect
 from . import expand
 from . import fkp
@@ -150,9 +150,9 @@ def check_tier(mode, allow):
 
 
 def _in(lay, cat, flat=None):
-    """A layout as the router's side holds it (``centres.enter``); None stays None. ``flat``:
+    """A layout as the router's side holds it (``rows.enter``); None stays None. ``flat``:
     the layout's design, which gives the router the corner of a turned instance's frame."""
-    return None if lay is None else centres.enter(lay, cat, flat)
+    return None if lay is None else rowsmod.enter(lay, cat, flat)
 
 
 def lane_graph(layout, cat, *, hand=1, bulk_hand=1):
@@ -430,7 +430,7 @@ def need_of(table):
 
 
 def _connection_nodes(flat, lay, cat, lg, table):
-    """Behind the router's door: ``lay`` is the router's layout (``centres.Layout``), as the
+    """Behind the router's door: ``lay`` is the router's layout (``rows.Layout``), as the
     judge here and ``routed._port_nodes`` hold it.
 
     {(net, connection, role, item): [lane-graph node]} where each row of the table meets the
@@ -447,7 +447,7 @@ def _connection_nodes(flat, lay, cat, lg, table):
         flat._port_edges = edges
     at = {}
     for e in lay.entities.values():
-        at.setdefault(centres.centre_tile(cat, e), e.key)
+        at.setdefault(rowsmod.centre_tile(cat, e), e.key)
     carried = routedmod.lane_nets(lay, lg) if edges else None
     crossing = {}
     for r in table.rows:
