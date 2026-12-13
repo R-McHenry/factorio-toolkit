@@ -243,3 +243,8 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   or an unpinned port is `unmoved` (O7). The game is `factorio=` or `FK_FACTORIO`.
 - The anchor formula is written twice (`fk/oracle/standin.py`, `fk/picture/picture.py`); it
   belongs once in `fk/geom/boundary.py` (G7).
+- A row cell holds its machine as an instance of the machine module and writes its inner nets
+  (`net a: a_in -> a_out, m.feed`), so the belt along a Stack is one joined net with every
+  machine's ask on it (J7, M21). The cell's Literal holds only belts and inserters. Judged with
+  no router run, a Stack of three AsmCell gives no leak and a true lane shortfall (3/s asked of
+  one inserter per machine).

@@ -17,12 +17,25 @@ Before the router searches, this module sorts every net into one of:
 The toolkit never moves, changes or removes a player's piece (S3). A patched piece is seeded
 (S7). A seeded piece on a shared belt is fixed for both nets (H4). A change to a host sends its
 riders through this sort again (H2).
+
+**Groups.** The router lays one route for the connections that meet at ports, whatever modules
+they cross (J7). ``groups`` makes those wholes for one unit's worth of nets: the nets written in
+one unit (a module the script chose to route as one, M15, or the top level), joined where they
+share a port; a port two nets of the group meet at is a place on a belt, not an end; a port a
+net of another unit meets is an end of both. A group is named by the joined net's path (the
+judge's name for it, J7) or, when the joined net is cut by a unit's boundary, by the path of
+its first net. The route's owner is ``~<group name>``.
 """
 from __future__ import annotations
 
+import fnmatch
 from dataclasses import dataclass
 
-__all__ = ["Plan", "plan", "standing_layout", "apply_seeds", "discard", "hold_route", "unhold_route", "seed_pieces",
+from ..design.model import CELL, DRIVER, EDGE
+from ..layout.record import (Entity, Layout, PLAYER, key_owner, net_owner, owner_kind)
+
+__all__ = ["Plan", "Group", "plan", "groups", "unit_of", "net_names_of", "standing_layout",
+           "apply_seeds", "discard", "hold_route", "unhold_route", "seed_pieces",
            "SKIP", "DISCARD", "HELD", "KEEP", "GROW", "SEEDED", "FRESH"]
 
 SKIP, DISCARD, HELD, KEEP, GROW, SEEDED, FRESH = ("skip", "discard", "held", "keep", "grow",
@@ -35,22 +48,237 @@ class Plan:
     layout: object                  # the standing layout with seeds laid and discards removed
     nets: tuple                     # ((net path, one of the words above, reason), ...)
 
+    def word(self, net: str) -> str | None:
+        for n, w, _why in self.nets:
+            if n == net:
+                return w
+        return None
+
+    def of(self, *words) -> tuple:
+        return tuple(n for n, w, _why in self.nets if w in words)
+
+
+@dataclass(frozen=True)
+class Group:
+    """The nets of one unit joined at their ports (see the module docstring).
+
+    ``parts`` are the paths of the nets joined into it; ``conns`` its ends, each a
+    ``fk.judge.flat.FlatConn`` (a port resolved to cells or an edge in the layout's system, with
+    its figure from the ask table)."""
+    name: str
+    unit: str
+    parts: tuple
+    conns: tuple
+    reach: str | None = None
+    hold: bool = False
+    fluid: bool = False
+    limited: bool = False
+    scope: str = ""                 # the shallowest scope among its parts
+    total: float = 0.0
+    supply: float | None = None
+    need: float | None = None
+
+
+# -- units and groups -----------------------------------------------------------------------------
+
+def unit_of(scope: str, units) -> str:
+    """The unit a net written in ``scope`` is routed in: the deepest of ``units`` that holds the
+    scope; "" (the top level) when none does (M15)."""
+    best = ""
+    for u in units:
+        if u and (scope == u or scope.startswith(u + "/")) and len(u) > len(best):
+            best = u
+    return best
+
+
+def net_names_of(design, units=()) -> dict:
+    """{net path: the name of the group it is in}. The same names ``groups`` gives."""
+    out = {}
+    for g in groups(design, None, None, units):
+        for p in g.parts:
+            out[p] = g.name
+    return out
+
+
+def groups(design, layout, table, units=()) -> tuple:
+    """Every group of the design, by name (see the module docstring). ``layout`` and ``table``
+    resolve the ends (cells, edges, figures); None for either gives groups with no ends worked
+    out, which is enough for naming."""
+    from ..judge import flat as fl
+    node = layout.node if layout is not None and layout.node is not None else design.root
+    units = tuple(units or ())
+    nets = [design.nets[p] for p in sorted(design.nets)]
+    unit = {n.path: unit_of(n.scope, units) for n in nets}
+    parent = {n.path: n.path for n in nets}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    seen: dict = {}
+    for n in nets:
+        for c in n.connections:
+            for o in seen.setdefault(c.port, []):
+                if unit[o] == unit[n.path]:
+                    parent[find(o)] = find(n.path)
+            seen[c.port].append(n.path)
+    members: dict = {}
+    for n in nets:
+        members.setdefault(find(n.path), []).append(n)
+    # names: the joined net's path where the joined net is whole in one group, else the first
+    # net's path (the shallowest unit's group keeps the joined name)
+    wanted: dict = {}
+    for root, ms in members.items():
+        j = ms[0].joined or ms[0].path
+        wanted.setdefault(j, []).append((min(unit[m.path].count("/") + (1 if unit[m.path] else 0)
+                                             for m in ms), root))
+    names: dict = {}
+    for j, rows in wanted.items():
+        rows.sort()
+        for k, (_depth, root) in enumerate(rows):
+            names[root] = j if k == 0 else members[root][0].path
+    out = []
+    for root in sorted(members, key=lambda r: names[r]):
+        ms = members[root]
+        name = names[root]
+        uses: dict = {}
+        for m in ms:
+            for c in m.connections:
+                uses[c.port] = uses.get(c.port, 0) + 1
+        conns = []
+        for m in ms:
+            for c in m.connections:
+                if uses[c.port] > 1:
+                    continue                         # a place on a belt, not an end
+                conns.append(_conn(design, table, node, name, m, c, fl))
+        asks = [table.net(m.path) for m in ms] if table is not None else []
+        asks = [a for a in asks if a is not None]
+        total = max((float(a.total) for a in asks), default=sum(
+            c.figure for c in conns if c.role != DRIVER and not c.intermittent))
+        sup = None if not asks or any(a.supply is None for a in asks) \
+            else max(a.supply for a in asks)
+        nee = None if not asks or any(a.need is None for a in asks) \
+            else max(a.need for a in asks)
+        out.append(Group(
+            name=name, unit=unit[ms[0].path], parts=tuple(sorted(m.path for m in ms)),
+            conns=tuple(conns), reach=next((m.reach for m in ms if m.reach), None),
+            hold=any(m.hold for m in ms), fluid=any(m.fluid for m in ms),
+            limited=any(m.limited for m in ms),
+            scope=min((m.scope for m in ms), key=lambda s: (s.count("/"), s)),
+            total=total, supply=sup, need=nee))
+    return tuple(out)
+
+
+def _conn(design, table, node, name, m, c, fl):
+    """One connection resolved as the judge's flat design resolves it (J7)."""
+    port = design.ports.get(c.port)
+    row = table.of(m.path, c.port) if table is not None else None
+    if row is None and table is not None and name != m.path:
+        row = table.of(name, c.port)
+    cells, edge = (), None
+    if port is not None and port.kind in (EDGE, CELL):
+        v = design.resolved(c.port)
+        if v is not None:
+            v = v.in_(node)
+            if port.kind == EDGE:
+                edge = v.at(node)
+            else:
+                cells = tuple(sorted(v.cells(node)))
+    items = fl._flat_items(c.items or (row.items if row else ()) or (port.items if port else ()))
+    return fl.FlatConn(
+        net=name, port=c.port, role=c.role, items=items, cells=cells, edge=edge,
+        lane=fl.lane_of(port.lane) if port else None, way=port.way if port else None,
+        figure=float(row.figure) if row is not None else float(c.rate or 0.0),
+        intermittent=bool(c.intermittent or (row is not None and row.intermittent)),
+        machine=port.machine if port else None, fluid=bool(m.fluid or (port.fluid if port else False)),
+        inner=bool(port is not None and port.instance == m.scope and m.scope != ""),
+        part=m.path, source=row.source if row is not None else "")
+
+
+# -- the layout a route step starts from ----------------------------------------------------------
 
 def standing_layout(design, committed=None):
     """The layout a route step starts from (S2, U1): the design's own entities as they are now,
     with the routes that stand in the committed layout (a ``Layout``, a ``.fkp`` path, or None
     for nothing standing). A route piece of a net the design no longer has is left out; a
     player's entity is taken from the design, never from the committed file (S3)."""
-    # STUB: design.layout + the ~net entities (and their host attrs) of the committed layout
-    # whose net is in design.nets
-    raise NotImplementedError
+    base = design.layout
+    if committed is None:
+        return base
+    if isinstance(committed, str):
+        from ..layout import text
+        committed = text.load(committed)
+    valid = set(design.nets) | {n.joined for n in design.nets.values() if n.joined}
+    valid |= set(net_names_of(design))
+    node = base.node
+    add = []
+    for k, e in sorted(committed.entities.items()):
+        if owner_kind(e.owner) != "net" or k in base.entities:
+            continue
+        if not all(n in valid for n in _owner_nets(e.owner)):
+            continue
+        piece = e.piece if e.piece.node is node else e.piece.in_(node)
+        add.append(Entity(k, e.name, piece, e.attrs))
+    if not add:
+        return base
+    nets = tuple(sorted(set(base.nets) | {n for e in add for n in _owner_nets(e.owner)}))
+    return base.with_entities(add=add)._replace(nets=nets)
 
 
-def apply_seeds(layout, design):
-    """The layout with every seed of the design standing as the player's piece (S4)."""
-    # STUB: an Entity ~net/seedN own=player for each design.seeds row; a seed that collides with
-    # an entity is a finding (J3: a seed in the way is design-bound)
-    raise NotImplementedError
+def _owner_nets(owner: str) -> list:
+    return [x for x in owner[1:].replace("+", "|").split("|") if x]
+
+
+def apply_seeds(layout, design, catalog=None, names=None):
+    """The layout with every seed of the design standing as the player's piece (S4), and the
+    findings: a seed that collides with an entity is design-bound (J3, "a seed in the way").
+    ``names`` maps a net path to its group's name (``net_names_of``); without it the joined
+    net's path."""
+    from ..report import Finding, DESIGN_BOUND
+    if names is None:
+        names = {p: (n.joined or p) for p, n in design.nets.items()}
+    add, found = [], []
+    taken = {}
+    if catalog is not None:
+        for e in layout.entities.values():
+            for c in layout.cells(catalog, e):
+                taken.setdefault(c, e)
+    count: dict = {}
+    for s in design.seeds:
+        net = names.get(s.net, s.net)
+        owner = net_owner(net)
+        piece = s.piece if s.piece.node is layout.node else s.piece.in_(layout.node)
+        attrs = dict(s.attrs)
+        attrs.update(net=net, own=PLAYER, seed="1")
+        probe = Entity("", s.name, piece, ())
+        xy, d = layout.xy(probe), layout.dir(probe)
+        dup = [e for e in layout.route_of(net)
+               if e.name == s.name and layout.xy(e) == xy and layout.dir(e) == d
+               and e.attr("seed")]
+        if dup:
+            continue
+        k = count.get(net, 0)
+        key = f"{owner}/s{k}"
+        while key in layout.entities:
+            k += 1
+            key = f"{owner}/s{k}"
+        count[net] = k + 1
+        e = layout.entity(key, s.name, xy[0], xy[1], d, attrs)
+        if catalog is not None:
+            for c in layout.cells(catalog, e):
+                other = taken.get(c)
+                if other is not None and other.owner != owner:
+                    found.append(Finding(
+                        "seed-in-the-way", net,
+                        f"the seed {s.name} at {c[0]},{c[1]} stands where {other.key} stands",
+                        s.line or None, step="route", cls=DESIGN_BOUND,
+                        advice="move the seed or the entity"))
+                taken[c] = e
+        add.append(e)
+    nets = tuple(sorted(set(layout.nets) | {e.owner[1:] for e in add}))
+    return layout.with_entities(add=add)._replace(nets=nets), tuple(found)
 
 
 def discard(layout, net: str):
@@ -77,11 +305,27 @@ def seed_pieces(layout, keys):
                                      for k in keys])
 
 
-def plan(design, layout, table, options, judge_net) -> Plan:
+# -- the sort -------------------------------------------------------------------------------------
+
+def _matches(name: str, parts, patterns) -> bool:
+    return any(fnmatch.fnmatchcase(n, p) for p in patterns for n in (name, *parts))
+
+
+def _satisfied(judged, net: str):
+    """Does the judge say the standing route of ``net`` connects, leaks nothing and meets the
+    net's asks (S2)? None when the judge has nothing on it."""
+    for jn in getattr(judged, "nets", ()):
+        if jn.net == net:
+            return bool(jn.routed and jn.connected and not jn.leaks and jn.met)
+    return None
+
+
+def plan(design, layout, table, options, judge_net, units=(), catalog=None) -> Plan:
     """Sort every net of the design (see the module docstring). ``judge_net`` is the judge's
-    call for one net: a standing route is kept only when the judge says it connects, leaks
-    nothing and meets the net's current asks (S2)."""
-    # STUB
+    call for one net, ``judge_net(name) -> Judged``: a standing route is kept only when the judge
+    says it connects, leaks nothing and meets the net's current asks (S2). None, or a judge that
+    cannot answer (``NotImplementedError``), sends every standing route to be grown: the router
+    judges what it grows as it judges what it lays."""
     # TEST: S2 a route that no longer satisfies its net is grown or laid again
     # TEST: S3 no call of the toolkit moves, changes or removes an entity with own=player
     # TEST: S5 a held route is completed only when it does not connect
@@ -90,4 +334,74 @@ def plan(design, layout, table, options, judge_net) -> Plan:
     # TEST: H2 a change to a host sends its riders to be judged again
     # TEST: H4 a seeded piece on a shared belt is fixed for both nets
     # TEST: U1 the plan depends on the standing layout only through its content
-    raise NotImplementedError
+    gs = groups(design, layout, table, units)
+    names = {p: g.name for g in gs for p in g.parts}
+    lay, _found = apply_seeds(layout, design, catalog, names)
+    unrouted = set(design.unroute)
+    out, judged_cache = {}, {}
+    for g in gs:
+        n = g.name
+        if _matches(n, g.parts, options.skip):
+            out[n] = (SKIP, "left alone by the script (S6)")
+            continue
+        if options.only is not None and not _matches(n, g.parts, options.only):
+            out[n] = (SKIP, "not asked for in this call")
+            continue
+        if unrouted & set(g.parts) or n in unrouted:
+            lay = discard(lay, n)
+            has_player = bool(lay.route_of(n))
+            out[n] = (SEEDED if has_player else FRESH, "unroute: the toolkit's pieces discarded (S4)")
+            continue
+        route = lay.route_of(n)
+        player = [e for e in route if e.owned_by == PLAYER]
+        mine = [e for e in route if e.owned_by != PLAYER]
+        if g.hold:
+            if mine:
+                lay = hold_route(lay, n)
+            route = lay.route_of(n)
+            if not route:
+                out[n] = (FRESH, "hold with nothing standing: laid, then the player's")
+                continue
+            ok = _judge(judge_net, n, judged_cache)
+            out[n] = (HELD, "held (S5)") if ok else (SEEDED, "held route does not connect (S5)")
+            continue
+        if not route:
+            out[n] = (FRESH, "nothing stands")
+            continue
+        if player and not mine and _all_seeds(player):
+            ok = _judge(judge_net, n, judged_cache)
+            out[n] = (KEEP, "the seeds satisfy the net (S4)") if ok else \
+                (SEEDED, "the player's pieces stand; the route is completed around them (S4)")
+            continue
+        ok = _judge(judge_net, n, judged_cache)
+        if ok:
+            out[n] = (KEEP, "the standing route still satisfies the net (S2)")
+        else:
+            out[n] = (GROW, "the standing route no longer satisfies the net (S2)"
+                      if ok is False else "the standing route is not judged: grown (S2)")
+    # H2: a rider whose host is not kept goes through the sort again
+    for g in gs:
+        w, _why = out[g.name]
+        if w not in (KEEP, HELD):
+            continue
+        for e in lay.route_of(g.name):
+            host = e.attr("host")
+            if host and out.get(host, (KEEP,))[0] not in (KEEP, HELD, SKIP):
+                out[g.name] = (GROW, f"its host {host} changed (H2)")
+                break
+    return Plan(layout=lay, nets=tuple((g.name, *out[g.name]) for g in gs))
+
+
+def _all_seeds(pieces) -> bool:
+    return all(e.attr("seed") for e in pieces)
+
+
+def _judge(judge_net, net, cache):
+    if judge_net is None:
+        return None
+    if net not in cache:
+        try:
+            cache[net] = _satisfied(judge_net(net), net)
+        except NotImplementedError:
+            cache[net] = None
+    return cache[net]
