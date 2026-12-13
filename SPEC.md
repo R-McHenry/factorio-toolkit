@@ -1023,9 +1023,10 @@ worked out by the player: in the build script, as ordinary Python over the terra
 reading the file directly. This is meant: such decisions are programming a player does well, and
 the toolkit does not hold them.
 
-- **Z1.** A terrain file is data about the ground of a game over a box of cells: the cells
-  that block building (water and other tiles), the resource cells with their amounts, cliffs,
-  trees and rocks, nests, and the cells not yet generated. Every position in it is a cell.
+- **Z1.** A terrain file is data about the ground of a game over a box of cells: the cells that
+  block building (water and other tiles), the resource cells with their amounts, cliffs, trees
+  and rocks, nests, and the cells not yet generated. Every position in it is a cell. A cliff is
+  the cells it covers, as measured from the game for each cliff kind and orientation.
 - **Z2.** A terrain file is generated from a game's map by a call: an area in, a terrain file
   out. The call changes nothing in the game and generates no chunk. A script can read a game's
   ground as terrain and write it as a terrain file, by calls of the API.
@@ -1035,3 +1036,9 @@ the toolkit does not hold them.
   one. Turning terrain into cells to stay off is the script's own code.
 - **Z5.** The router and the covers take a set of cells to stay off, as an option (B19). They
   lay nothing on those cells.
+- **Z6.** The toolkit answers from measured facts where the game lets a piece stand on such
+  ground, by calls of the API: no piece may stand with its footprint on a cell a cliff covers
+  (the toolkit holds this for every kind, though the game lets some kinds graze one); an
+  underground's span may cross a cliff; an offshore pump stands on land with the cells ahead of
+  it water. These are facts about cliffs and shores only: other ground, such as lava, has rules
+  of its own.
