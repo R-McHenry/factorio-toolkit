@@ -17,7 +17,7 @@ from ..layout import key_owner
 from .match import placed
 from .swaps import upgrades_in_place
 
-__all__ = ["Row", "Record", "load", "save", "update", "dropped", "FILE"]
+__all__ = ["Row", "Record", "load", "save", "update", "renamed", "dropped", "FILE"]
 
 FILE = "record.jsonl"
 
@@ -99,6 +99,19 @@ def update(record: Record, changed) -> Record:
         rows[(cell, name)] = Row(cell, name, key, _net(key),
                                  getattr(changed, "by", "") or changed.call, changed.tick)
     return Record(tuple(rows.values()))
+
+
+def renamed(record: Record, cell, old: str, new: str, tick: int) -> Record:
+    """The record after an upgrade of ``old`` on ``cell`` to ``new`` was ordered (X13, X17):
+    the row keeps its key, its net and the paste that laid it, and goes under the new name, as
+    a paste that marks an upgrade takes the old row over (``update``). No row, no change."""
+    cell = tuple(cell)
+    r = record.at(cell, old)
+    if r is None or old == new:
+        return record
+    rows = [x for x in record.rows if (x.cell, x.name) not in ((cell, old), (cell, new))]
+    rows.append(Row(cell, new, r.key, r.net, r.by, tick))
+    return Record(tuple(rows))
 
 
 def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None) -> tuple:

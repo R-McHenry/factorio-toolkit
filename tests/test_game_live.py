@@ -185,6 +185,20 @@ rcon.print('ok')""")
                          [((70, 10), "assembling-machine-2")])
         self.assertEqual(rec.undone, ())
 
+    def test_X13_X17_an_ordered_upgrade_moves_the_record_row_to_the_new_name(self):
+        """write.upgrade on a pasted belt: the game takes the order and the record's row goes
+        under the new name with its key."""
+        from fk.game import record as grec
+        from fk.game import write as gwrite
+        gwrite.paste(self.game, layout("tu", ("~iron/u1", "transport-belt", 60, 5, 4, ())),
+                     (0, 0, 0), name="tu", catalog=self.cat)
+        ch = gwrite.upgrade(self.game, (60, 5), "transport-belt", "fast-transport-belt")
+        self.assertEqual(ch.findings, ())
+        rec = grec.load(self.folder)
+        self.assertIsNone(rec.at((60, 5), "transport-belt"))
+        row = rec.at((60, 5), "fast-transport-belt")
+        self.assertEqual((row.key, row.by), ("~iron/u1", "tu"))
+
 
 if __name__ == "__main__":
     unittest.main()

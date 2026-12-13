@@ -2,7 +2,7 @@
 
     fkp 3 <name>                                        the first line
     area box <x0>,<y0>,<x1>,<y1> | area cells <x>,<y> ... the design's own area, when stated
-    inst <path> <kind> origin <x>,<y> rot <r> [box <x0>,<y0>,<x1>,<y1> | shape <x>,<y> ...]
+    inst <path> <kind> origin <x>,<y> rot <r> [box <x0>,<y0>,<x1>,<y1> | cells <x>,<y> ...]
     net <path>
     cover <name>
     w <net> red|green|copper <key>[.<connector>] <key>[.<connector>]
@@ -20,7 +20,9 @@ quotes, and a line is read the shell way, so a quoted ``#`` is data, not a comme
 A box is its first and last cells; a shape is every cell it holds.
 
 ``inst`` carries its module's area in the instance's own cells about its origin (G25): a box
-(first and last cells) or a shape (the polygon's vertices).
+(first and last cells) or a shape, written as every cell it holds (``cells``, sorted), the same
+form as the layout's own ``area cells``. ``InstRec.area`` holds a shape the same way: its cells,
+never its vertices. (An older ``shape x,y ...`` of vertices is still read, as its cells.)
 
 A ``w`` line's net is the wire net's path for a red or green wire, and the power net id as text
 for a copper wire (Y13). An end may name a connector: ``key.in`` / ``key.out`` (a combinator's
@@ -164,20 +166,25 @@ def _kv(tokens, where) -> dict:
 
 # -- areas -----------------------------------------------------------------------------------------
 
+def _is_box(area) -> bool:
+    return len(area) == 4 and all(not isinstance(v, (tuple, list)) for v in area)
+
+
 def area_text(area) -> str:
-    """An ``InstRec.area`` as its words: ``box x0,y0,x1,y1`` or ``shape x,y x,y ...``; empty for
-    None."""
+    """An ``InstRec.area`` as its words: ``box x0,y0,x1,y1`` or ``cells x,y x,y ...`` (every
+    cell of the shape, sorted); empty for None."""
     if area is None:
         return ""
     area = tuple(area)
-    if len(area) == 4 and all(not isinstance(v, (tuple, list)) for v in area):
+    if _is_box(area):
         return "box " + _cells.area_text(area)
-    return "shape " + " ".join(f"{_cells.whole(x, 'a vertex')},{_cells.whole(y, 'a vertex')}"
-                               for x, y in area)
+    return "cells " + " ".join(f"{_cells.whole(x, 'a cell')},{_cells.whole(y, 'a cell')}"
+                               for x, y in sorted(set(map(tuple, area))))
 
 
 def area_parse(tokens, where):
-    """The words after ``box`` / ``shape`` -> an area (a box tuple, or a tuple of vertices)."""
+    """The words after ``box`` / ``cells`` -> an area: a box tuple, or the shape's cells as a
+    sorted tuple. (``shape x,y ...``, a polygon's vertices, is read too and becomes its cells.)"""
     if not tokens:
         return None
     if tokens[0] == "box":
@@ -187,13 +194,18 @@ def area_parse(tokens, where):
             return _cells.area(tokens[1])
         except ValueError as exc:
             raise FkpError(where, str(exc)) from None
+    if tokens[0] == "cells":
+        cells = tuple(sorted({_pair(t, where) for t in tokens[1:]}))
+        if not cells:
+            raise FkpError(where, "cells <x>,<y> ...: a shape holds a cell")
+        return cells
     if tokens[0] == "shape":
         verts = tuple(_pair(t, where) for t in tokens[1:])
         why = _frame.shape_problem(verts) if len(verts) >= 3 else "a shape has three vertices"
         if why:
             raise FkpError(where, f"shape: {why}")
-        return verts
-    raise FkpError(where, f"expected box or shape, got {tokens[0]!r}")
+        return tuple(sorted(_frame.Frame.from_polygon(verts).tiles()))
+    raise FkpError(where, f"expected box or cells, got {tokens[0]!r}")
 
 
 def top_area_text(layout) -> str:
@@ -226,9 +238,9 @@ def area_frame(area):
     if area is None:
         return None
     area = tuple(area)
-    if len(area) == 4 and all(not isinstance(v, (tuple, list)) for v in area):
+    if _is_box(area):
         return _frame.Frame.from_box(*area)
-    return _frame.Frame.from_polygon(area)
+    return _frame.Frame.from_tiles(area)
 
 
 # -- reading ---------------------------------------------------------------------------------------
@@ -270,7 +282,7 @@ def loads(text: str, name: str = "", path: str = "<fkp>") -> Layout:
             elif word == "inst":
                 if len(t) < 7 or t[3] != "origin" or t[5] != "rot":
                     raise FkpError(where, "inst <path> <kind> origin x,y rot r "
-                                          "[box x0,y0,x1,y1 | shape x,y x,y ...]")
+                                          "[box x0,y0,x1,y1 | cells x,y x,y ...]")
                 x, y = _pair(t[4], where)
                 rec = InstRec(t[1], t[2], x, y, _int(t[6], where) % 4,
                               area_parse(t[7:], where))

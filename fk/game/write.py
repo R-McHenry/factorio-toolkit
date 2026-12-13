@@ -518,9 +518,16 @@ def cut_wire(game, a, b, colour: str) -> Changed:
 
 
 def upgrade(game, cell, name: str, to: str) -> Changed:
-    """Order an upgrade (X13)."""
-    return _one(game, "upgrade", "upgrade", cell, name, "name", to,
-                {"cell": list(cell), "name": name, "to": to}, to=to)
+    """Order an upgrade (X13). The record's row of the entity, when it has one, goes under the
+    new name at once (X17), as a paste that marks an upgrade does."""
+    ch = _one(game, "upgrade", "upgrade", cell, name, "name", to,
+              {"cell": list(cell), "name": name, "to": to}, to=to)
+    if ch.changed:
+        rec = _record.load(game.folder)
+        new = _record.renamed(rec, cell, name, to, ch.tick)
+        if new is not rec:
+            _record.save(new, game.folder)
+    return ch
 
 
 def carry(game, cell, item: str, count: int, way: str = "in", *, name: str | None = None,

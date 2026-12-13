@@ -99,7 +99,9 @@ class InstRec:
     x: int
     y: int
     rot: int = 0
-    area: object = None             # a box tuple, a tuple of shape vertices, or None
+    # a box tuple (x0, y0, x1, y1), a shape as the sorted tuple of every (x, y) cell it holds
+    # (never its vertices: elaborate writes cells and the reader reads cells), or None
+    area: object = None
 
 
 @dataclass(frozen=True)

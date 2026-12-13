@@ -164,10 +164,10 @@ class Text(unittest.TestCase):
         """L3 G25: an instance's area, a box or a shape about its origin, is written and read back."""
         t = ("fkp 3 x\n"
              "inst a module origin 5,5 rot 1 box -2,-1,3,4\n"
-             "inst b module origin 0,9 rot 0 shape 0,0 4,0 0,4\n")
+             "inst b module origin 0,9 rot 0 cells 0,0 0,1 1,0\n")
         L = loads(t)
         self.assertEqual(L.insts["a"].area, (-2, -1, 3, 4))
-        self.assertEqual(L.insts["b"].area, ((0, 0), (4, 0), (0, 4)))
+        self.assertEqual(L.insts["b"].area, ((0, 0), (0, 1), (1, 0)))   # a shape is its cells
         self.assertEqual(dumps(L), t)
 
     def test_G18_an_entity_line_reads_and_writes_back(self):

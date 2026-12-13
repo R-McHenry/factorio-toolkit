@@ -670,15 +670,18 @@
   },
   "fusion-reactor": {
    "type": "fusion-reactor",
-   "energy_source": "burner",
+   "energy_source": "electric",
    "energy_w": 10000000,
+   "drain_w": 0,
+   "priority": "primary-input",
    "burner": true,
    "fuel_categories": [
     "fusion"
    ],
    "effectivity": 1,
    "neighbour_bonus": 1,
-   "fluid_per_s": 3.9999998
+   "fluid_per_s": 3.9999998,
+   "note": "both sources (2.1.27, read on the project planner server 2026-12-13): the electric one is primary-input, drain 0, get_max_energy_usage 10 MW; the burner takes fusion fuel"
   },
   "gate": {
    "type": "gate"
