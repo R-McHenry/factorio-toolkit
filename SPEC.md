@@ -306,13 +306,12 @@ Rails are not covered.
 
 ## 8. Sharing a belt
 
-- **H1.** One net riding on another net's belt never changes what either is owed. Host and
-  rider each still meet their own asks. Where a net starts on a belt whose other lane carries
-  another net's items that go no further (what a line's consumers left over), the router stops
-  that lane where the net starts, by a piece that passes one lane (F1), so those items stay
-  where their own net ends. A net on one lane that ends at several belt ends, each shared with
-  a different net on the other lane, is laid after those nets and side-loads onto its own lane
-  of each.
+- **H1.** One net riding on another net's belt never changes what either is owed. Host and rider
+  each still meet their own asks. Where a net starts on a belt whose other lane carries another
+  net's items that go no further (what a line's consumers left over), the router stops that lane
+  where the net starts, by a piece that passes one lane (F1), so those items stay where their
+  own net ends. A net on one lane may end at several belt ends, each shared with a different net
+  on the other lane; each still meets its own asks there.
 - **H2.** A rider records its host. When the router lays a host's route again, a rider whose
   pieces stood on the host's keeps them where the judge, reading the new layout, still finds
   them meeting its asks, and is laid again only where they do not. The judge reads only the
