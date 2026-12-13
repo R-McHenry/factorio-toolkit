@@ -20,7 +20,8 @@ from . import timing
 from .problem import Carried
 from .answer import _owner_nets, from_carried
 from .lanes import _patched
-from .crossing import _busy_again, _call, _laid_again, _met, _riders_kept, to_carried
+from .again import _busy_again, _laid_again, _met, _riders_kept
+from .crossing import _call, to_carried
 
 
 #: the name of the temporary node a unit is searched in (G26)
