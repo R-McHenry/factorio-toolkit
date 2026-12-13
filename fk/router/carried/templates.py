@@ -7,12 +7,3 @@ from __future__ import annotations
 #: A net of only these has no route; it is connected when its machines touch.
 CONTACT = frozenset({"heat"})
 
-
-#: the core kinds that are one machine each, placed where written: the router lays their belts,
-#: pipes and inserters, and every net of the machine gets a role of its own (2.1: one list for
-#: ``expand`` and ``elaborate``; a kind resolves to one of these or not)
-SINGLE = ("Machine", "Entity", "Chest", "Pumpjack", "OffshorePump", "Pole", "Boiler",
-          "SteamEngine", "InfinityPipe", "Lab", "Reactor", "HeatExchanger", "SteamTurbine",
-          "Constant", "Roboport", "Decider", "Arithmetic", "Pump")
-
-

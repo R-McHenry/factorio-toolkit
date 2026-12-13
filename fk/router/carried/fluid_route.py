@@ -839,7 +839,6 @@ class Pass:
     def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
                  region_of=None, pipe=None, standing=None):
         from . import route as routemod
-        from .rows import frame_shape_of
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
         # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
         self.region_of = region_of if getattr(region_of, "on", False) else None
@@ -850,17 +849,9 @@ class Pass:
         for name, job in (jobs if jobs is not None else routemod.jobs(flat, lay, cat)).items():
             if not job.fluid:
                 keep |= set(job.ends())
-        # 2.0.62 (the opus run's Oil module: "every connection tile of its box is taken"): every
-        # frame was blocked for every net, a sealed module's own included, so no pipe could stand
-        # inside a module. Now, as for belts (route.net_frames), a net inside a sealed module
-        # routes in that module's frame and keeps off every other frame. 2.0.75: two sealed
-        # frames that overlap share the tiles they both cover, as for belts
+        # no frame is blocked: every instance is a Literal of its machines, which block only
+        # what they lay, as for belts (route.net_frames)
         self.frames, self.tiles_of = {}, {}
-        for path, rec in lay.insts.items():
-            if rec.kind != "Literal" and path in flat.insts:
-                shape = frame_shape_of(flat, lay, path, cat)      # 41-hull: a polygon's tiles
-                self.frames[path] = shape.box
-                self.tiles_of[path] = shape.tiles()
         self.sealed = set(getattr(flat, "sealed", ()) or ())
         fluid_all = sorted(routemod.fluid_nets(flat, cat))
         self.edges = port_edges(flat, lay, cat)

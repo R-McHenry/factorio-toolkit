@@ -107,7 +107,7 @@ from fk.facts import facts as factsmod
 from . import rows as fkpmod
 from . import hull as hullmod
 from . import steiner as steinermod
-from .expand import attach_points, port_edges, record_misfit
+from .expand import port_edges, record_misfit
 from .rows import claim_shape_of, frame_shape_of
 from .steiner import Grid
 from .routesettings import RouteCtx
@@ -403,7 +403,8 @@ def _fluid_plugin():
 
 
 def jobs(flat, lay, cat, *, ctx=None) -> dict:
-    """{net: NetJob} from every placed instance's attach points (a fluid net: flagged only).
+    """{net: NetJob} from the ends of every net, each a named machine of a Literal (a fluid net:
+    flagged only).
     ``ctx``: the route's settings (``route_ctx``); none: the defaults (a caller outside a
     build)."""
     ctx = ctx if ctx is not None else RouteCtx()
@@ -417,53 +418,8 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
         else:
             out[name] = NetJob(name, fluid=True, skip=plugin.why_not(flat, lay, cat, name),
                                reserved=plugin.reserved(flat, lay, cat, name))
-    for path, rec in sorted(lay.insts.items()):
-        if rec.kind == "Literal" or path not in flat.insts \
-                or getattr(flat.insts[path], "kind", None) == "Literal":
-            continue                    # a Literal's ends are _literal_ends' (by either's kind)
-        fi = flat.insts[path]
-        if getattr(fi, "module", None) is not None and fi.box is None:
-            continue                    # 5.0.24: an older layout's record of a module unsized now
-        for role, side, net, (x, y, d) in attach_points(flat, lay, path, cat):
-            if net is None or net in fluids:
-                continue
-            job = out.setdefault(net, NetJob(net))
-            mine = job.anchors.setdefault(f"{path}.{role}", [])
-            if d is None:
-                for key in flat.insts[path].machines:
-                    if key not in lay.entities:          # an older layout, before the machine
-                        continue
-                    ts = fkpmod.tiles_of(cat, lay.entities[key])
-                    rect = (min(t[0] for t in ts), min(t[1] for t in ts),
-                            max(t[0] for t in ts) + 1, max(t[1] for t in ts) + 1)
-                    (job.sources if side == "out" else job.taps).append((key, rect))
-                    if side == "out":
-                        job.drv.append(((key, rect), path))
-                    mine.append((side, key, rect))
-                job.owners.append(f"{path}.{role}")
-                continue
-            h = _H[int(d)]
-            tile = (math.floor(x), math.floor(y))
-            if side == "out":
-                job.starts.append(((tile[0] + _DX[h], tile[1] + _DY[h]), h))
-                job.drv.append((job.starts[-1], path))
-                mine.append((side, job.starts[-1]))
-                pkey = f"{path}/{role.rstrip('!')}"
-                lane = _paired_port_lane(flat, pkey, net) or _shared_port_lane(flat, pkey)
-                if lane:
-                    job.start_lane[job.starts[-1]] = lane
-            else:
-                job.goals.append(((tile[0] - _DX[h], tile[1] - _DY[h]), h))
-                mine.append((side, job.goals[-1]))
-                pkey = f"{path}/{role.rstrip('!')}"
-                lane = _paired_port_lane(flat, pkey, net)
-                if not lane:
-                    lane = _shared_port_lane(flat, pkey)
-                    if lane:
-                        job.goal_lane_soft[job.goals[-1]] = _pair_of_port(flat, pkey)
-                if lane:
-                    job.goal_lane[job.goals[-1]] = lane
-            job.owners.append(f"{path}.{role}")
+    # every instance an end belongs to is a Literal of its machines: its ends are named machines
+    # (``_literal_ends``)
     _literal_ends(flat, lay, cat, out, fluids)
     _drill_drops(lay, cat, out)
     for net, job in out.items():
@@ -570,45 +526,6 @@ def _literal_ends(flat, lay, cat, out, fluids):
                     if owner not in job.owners:
                         job.owners.append(owner)
 
-
-def _paired_port_lane(flat, key, net):
-    """5.0.2 (Rory 12-08: "put nets where they go"): the lane a net that ends at port ``key``
-    must arrive on (or, starting there, the one lane that is its own), "L" or "R", where the
-    port is paired (``in A | B``) and every item of the
-    net is declared on that lane alone; else None (a port of one item on both lanes, a net of
-    both lanes' items, or a pair: its ends ask lanes of their own)."""
-    port = flat.ports.get(key)
-    fn = flat.nets.get(net)
-    if port is None or port.right is None or fn is None or "|" in net or not fn.items:
-        return None
-    items = set(fn.items)
-    left, right = set(port.items), set(port.right)
-    if items <= left and not items & right:
-        return "L"
-    if items <= right and not items & left:
-        return "R"
-    return None
-
-
-def _pair_of_port(flat, key):
-    """The lane pair (``A|B``) one of whose nets starts at in-port ``key``, or None."""
-    for pk, (a, b) in (getattr(flat, "pairs", None) or {}).items():
-        if any(n in flat.nets and any(e == key for e, _i in flat.nets[n].drivers)
-               for n in (a, b)):
-            return pk
-    return None
-
-
-def _shared_port_lane(flat, key):
-    """exp10 (the gears along IronStart's plate trunk): the lane of an in-port of one item whose
-    net inside is one net of a lane pair, "L" or "R": the lane the source declares (``@s5R``)
-    or, with none, the lane the pair gives that net. The items come in on that lane alone, so the
-    pair's other net may take the other lane of the belt from the port on (its makers drop onto
-    it); the net outside arrives on that lane (``NetJob.goal_lane``). Taken as the item on
-    both lanes, the other net could share no belt of it and was laid a loop of its own. None
-    for any other port (``lanes.shared_port_lane``; the judge's trace seeds it so)."""
-    from . import lanes as lanesmod
-    return lanesmod.shared_port_lane(flat, key)
 
 
 def _belt_end(flat, lay, cat, out, fluids, path, name, key):

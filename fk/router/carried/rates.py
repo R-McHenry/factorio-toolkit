@@ -146,17 +146,10 @@ def _pools(flat):
         groups.setdefault(find(ni), []).append(ni)
     out = {}
     for members in groups.values():
-        buses = sorted(n for n, _i in members if _is_bus(flat, n))
-        name = buses[0] if buses else min(n for n, _i in members)
+        name = min(n for n, _i in members)
         for ni in members:
             out[ni] = (name, ni[1])
     return out
-
-
-def _is_bus(flat, net):
-    """A Bus's own net (it is named as the instance)."""
-    inst = flat.insts.get(net)
-    return inst is not None and inst.kind == "Bus"
 
 
 def _buffer_view(flat):
@@ -266,8 +259,6 @@ def _lines(flat, pools, ends):
     for pk, nis in members.items():
         item = pk[1]
         names = {n for n, _i in nis}
-        if any(_is_bus(flat, n) for n in names):
-            continue
         edges, is_chain = [], False
         for key, m in flat.machines.items():
             if not m.extra.get("port") or key not in flat.ports:
@@ -630,8 +621,6 @@ def solve(flat, passes=50000, tol=1e-12, share="appetite", unbounded=()) -> Mode
             pk = pools.get(ni, ni)
             if pk == ni:
                 nets[ni] = stats[ni]
-            elif _is_bus(flat, name):          # a bus another bus's pool took in: the pool's
-                nets[ni] = NetItem(**dict(vars(stats[pk]), net=name))
             else:
                 nets[ni] = _absorbed(flat, ni, stats[pk], ends[pk], util, feeds, outs,
                                      sink_share, potential, name in unbounded, machines)
@@ -823,9 +812,7 @@ def _asserts(model):
     for a, scope in flat.asserts:
         node, keys = flat.resolve_ref(a.ref, scope)
         net_name = "/".join(p for p in (scope, ".".join(a.ref.parts)) if p)
-        if node is not None and node.kind == "Bus":
-            value = model.inst_rate(node.path)
-        elif keys and all(k in flat.ports for k in keys):
+        if keys and all(k in flat.ports for k in keys):
             value = _port_rate(model, keys)        # a sealed module, or one of its ports (2.1)
         elif keys:
             item = primary(flat, keys)

@@ -667,26 +667,6 @@ def endpoints(flat, surface=None, factory=None):
                  ([(pre + k, i) for k, i in n.drivers], [(pre + k, i) for k, i in n.consumers]))
                   for name, n in flat.nets.items()})
     table.modes = _modes(flat, pre, netpre)
-    # A bus's mouth has no entity of its own: the bus's own belt under the mouth is its carrier.
-    # Swap the machine key for the carrier key, so the net reaches it and a crossing there is a
-    # joint (a consumer of the net the items leave, a driver of the one they enter), not a LEAK.
-    # A sealed module's port is a node of the graph itself (2.0.48, ``_port_joints``).
-    alias = {}
-    for path, inst in getattr(flat, "insts", {}).items():
-        if inst.kind != "Bus":
-            continue
-        for key in inst.machines:
-            m = flat.machines.get(key)
-            if m is None or not m.extra.get("mouth"):
-                continue
-            name = m.extra.get("at") or ""
-            if name.startswith("in") and name[2:].isdigit():
-                alias[key] = f"{path}/b{int(name[2:])}_0"
-    if alias:
-        for name, ends in table.items():
-            drivers, consumers = ends
-            table[name] = type(ends)(([(alias.get(k, k), i) for k, i in drivers],
-                                      [(alias.get(k, k), i) for k, i in consumers]))
     return table
 
 
