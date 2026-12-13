@@ -1,0 +1,60 @@
+# merge.fk: the merge, a module with an origin and ports and nothing else: no area, no cells, no
+# entities (M13: a module may state an area; these state none). It is where nets become one net:
+# each net written to one of its `in` ports meets its one inner net `m`, and so does the net
+# written to its `out` port, so by J7 they are one joined net. Each part keeps its own asks (A5;
+# P1 passes the figures across the ports: the output is supplied what came in, the inputs need
+# what goes out), and the judge names an input that falls short by its own driver.
+#
+# Its ports kiss: an `in` port and an `out` port stand on the same edge, one facing in and one
+# facing out (G16: the east edge of cell (0, 0) is the west edge of cell (1, 0)). Laid east, a
+# belt of the input stands on (0, 0) and runs east across the edge into the output's belt on
+# (1, 0); nothing of the merge stands between them, and the router lays nothing for it (G14,
+# J7: a driver and a consumer on one edge, crossing it the same way, are a place on a belt).
+# Turn it with `rot` to lay it another way: `rot 1` runs south, `rot 3` north.
+#
+# `Merge` is the lane merge: two one-lane inputs, a lane each of one edge, into one whole belt on
+# that edge. `Merge0xN` takes N whole belts on N edges in a line (cells (1, 0) to (1, N-1), west
+# edges) and gives one net on the same N edges, a bus N belts wide. The bus is unbalanced: belt k
+# carries what input k brought. A balancer is the player's to place after it. Squeezing N belts
+# into fewer is not a merge (it has area: splitters or side-loads). A merge of another width is a
+# copy of `Merge0x4` with its lines changed.
+#
+#   mg = Merge<item=iron-plate> @(5, 3)
+#   net x: a -> mg.left
+#   net y: b -> mg.right
+#   net z: mg.out -> o
+module Merge<item> {
+  port left, right: in $item | $item @(1, 0, w)
+  port out: out $item @(0, 0, e)
+  net m: left, right -> out
+}
+
+module Merge0x2<item> {
+  port i0: in $item @(1, 0, w)
+  port i1: in $item @(1, 1, w)
+  port o0: out $item @(0, 0, e)
+  port o1: out $item @(0, 1, e)
+  net m: i0, i1 -> o0, o1
+}
+
+module Merge0x3<item> {
+  port i0: in $item @(1, 0, w)
+  port i1: in $item @(1, 1, w)
+  port i2: in $item @(1, 2, w)
+  port o0: out $item @(0, 0, e)
+  port o1: out $item @(0, 1, e)
+  port o2: out $item @(0, 2, e)
+  net m: i0, i1, i2 -> o0, o1, o2
+}
+
+module Merge0x4<item> {
+  port i0: in $item @(1, 0, w)
+  port i1: in $item @(1, 1, w)
+  port i2: in $item @(1, 2, w)
+  port i3: in $item @(1, 3, w)
+  port o0: out $item @(0, 0, e)
+  port o1: out $item @(0, 1, e)
+  port o2: out $item @(0, 2, e)
+  port o3: out $item @(0, 3, e)
+  net m: i0, i1, i2, i3 -> o0, o1, o2, o3
+}

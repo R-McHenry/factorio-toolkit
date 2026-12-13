@@ -9,6 +9,8 @@ Before the router searches, this module sorts every net into one of:
 - **held**: ``hold``; the whole route is the player's and is completed only when it does not
   connect (S5);
 - **keep**: the toolkit's route, judged against the net as it is now, still satisfies it (S2);
+- **carried**: no route of the toolkit's stands and the layout carries the net as it stands (the
+  player's pieces, the seeds, or nothing at all where its ports kiss): nothing is laid (S2);
 - **grow**: it no longer satisfies the net, or the net gained a connection (N6): the route is
   completed around what stands, or laid again when that fails (S2);
 - **seeded**: the player's pieces stand and the toolkit completes the route around them (S4);
@@ -38,7 +40,7 @@ from ..layout.record import (Entity, Layout, PLAYER, key_owner, net_owner, owner
 
 __all__ = ["Plan", "Group", "plan", "groups", "unit_of", "net_names_of", "standing_layout",
            "apply_seeds", "discard", "hold_route", "unhold_route", "seed_pieces",
-           "SKIP", "DISCARD", "HELD", "KEEP", "GROW", "SEEDED", "FRESH"]
+           "SKIP", "DISCARD", "HELD", "KEEP", "GROW", "SEEDED", "FRESH", "CARRIED"]
 
 #: the plan's reason for a net the player's own entities join short of its ask: the router adds
 #: what it can, and where it can add nothing the player's pieces stand as the route (S3)
@@ -46,6 +48,11 @@ PLAYER_SHORT = "the player's own entities join the net short of its ask (S3)"
 
 SKIP, DISCARD, HELD, KEEP, GROW, SEEDED, FRESH = ("skip", "discard", "held", "keep", "grow",
                                                   "seeded", "fresh")
+#: S2: a net with no route of the toolkit's that the layout carries as it stands: nothing is laid
+CARRIED = "carried"
+#: the route record's words for it
+CARRIED_WHY = ("carried as it stands, nothing laid: every driver reaches a consumer and the "
+               "judge finds the net complete")
 
 
 @dataclass(frozen=True)
@@ -84,6 +91,7 @@ class Group:
     supply: float | None = None
     need: float | None = None
     sushi: bool = False             # N7: one mixed belt, its rates not worked out (N10)
+    kissed: tuple = ()              # the ports of its ends that kiss (G14, J7), left out of conns
 
 
 # -- units and groups -----------------------------------------------------------------------------
@@ -171,6 +179,12 @@ def groups(design, layout, table, units=()) -> tuple:
                     continue
                 shared[c.port] = len(conns)
                 conns.append(fc)
+        # J7 G14: a driver and a consumer kissing on one edge are a place on a belt (as the
+        # judge's flat design reads them)
+        kiss = fl.kissing(conns)
+        kissed = tuple(sorted(conns[k].port for k in kiss))
+        if kiss:
+            conns = [c for k, c in enumerate(conns) if k not in kiss]
         asks = [table.net(m.path) for m in ms] if table is not None else []
         asks = [a for a in asks if a is not None]
         total = max((float(a.total) for a in asks), default=sum(
@@ -185,7 +199,7 @@ def groups(design, layout, table, units=()) -> tuple:
             hold=any(m.hold for m in ms), fluid=any(m.fluid for m in ms),
             limited=any(m.limited for m in ms),
             scope=min((m.scope for m in ms), key=lambda s: (s.count("/"), s)),
-            total=total, supply=sup, need=nee, sushi=any(m.sushi for m in ms)))
+            total=total, supply=sup, need=nee, sushi=any(m.sushi for m in ms), kissed=kissed))
     return tuple(out)
 
 
@@ -263,7 +277,7 @@ def apply_seeds(layout, design, catalog=None, names=None):
     from ..report import Finding, DESIGN_BOUND
     if names is None:
         names = {p: (n.joined or p) for p, n in design.nets.items()}
-    add, found = [], []
+    add, found, gone = [], [], set()
     taken = {}
     if catalog is not None:
         for e in layout.entities.values():
@@ -290,6 +304,20 @@ def apply_seeds(layout, design, catalog=None, names=None):
             key = f"{owner}/s{k}"
         count[net] = k + 1
         e = layout.entity(key, s.name, xy[0], xy[1], d, attrs)
+        # S7 S3: a seed where a piece the toolkit laid for the same net stands takes that piece
+        # over (seeding a standing piece seeds it); the toolkit's piece goes, the seed stands
+        # TEST: S4 S7 tests/test_router_p39_already_routed.py seeding every standing piece of a
+        #       route leaves one piece on each cell, the player's
+        mine = layout.cells(catalog, e) if catalog is not None else [xy]
+        for t in layout.route_of(net):
+            if t.owned_by == PLAYER or t.owner != owner or t.key in gone:
+                continue
+            cells = layout.cells(catalog, t) if catalog is not None else [layout.xy(t)]
+            if set(cells) & set(mine):
+                gone.add(t.key)
+                for c in cells:
+                    if taken.get(c) is t:
+                        del taken[c]
         if catalog is not None:
             for c in layout.cells(catalog, e):
                 other = taken.get(c)
@@ -302,7 +330,7 @@ def apply_seeds(layout, design, catalog=None, names=None):
                 taken[c] = e
         add.append(e)
     nets = tuple(sorted(set(layout.nets) | {e.owner[1:] for e in add}))
-    return layout.with_entities(add=add)._replace(nets=nets), tuple(found)
+    return layout.with_entities(add=add, remove=sorted(gone))._replace(nets=nets), tuple(found)
 
 
 def discard(layout, net: str):
@@ -344,13 +372,25 @@ def _satisfied(judged, net: str):
     return None
 
 
-def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit=None) -> Plan:
+def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit=None,
+         judge_for=None) -> Plan:
     """Sort every net of the design (see the module docstring). ``judge_net`` is the judge's
     call for one net, ``judge_net(name) -> Judged``: a standing route is kept only when the judge
-    says it connects, leaks nothing and meets the net's current asks (S2). ``unit`` limits the sort
-    to the nets written in that unit (the others are not in the plan). None, or a judge that
+    says it connects, leaks nothing and meets the net's current asks (S2). ``judge_for``, where
+    given, makes that call for a layout (``judge_for(layout) -> judge_net``) and is used in its
+    place on the layout the plan sorts: the standing layout with the seeds laid, so a net the
+    player's seeds or held pieces carry is read as they carry it (S4, S5). ``unit`` limits the
+    sort to the nets written in that unit (the others are not in the plan). None, or a judge that
     cannot answer (``NotImplementedError``), sends every standing route to be grown: the router
-    judges what it grows as it judges what it lays."""
+    judges what it grows as it judges what it lays.
+
+    **Carried as it stands** (S2): before anything is laid for a net with no route of the
+    toolkit's standing, the judge reads it on that layout: first by the loosest reach (every
+    driver reaches some consumer and every consumer is reached by some driver: each input lane
+    joined to an output lane), then as it grades the net (its own reach, no leak, its asks met).
+    Where both hold the net is ``CARRIED``: nothing is laid for it, its route record says so,
+    and it is never searched (so never failed for want of a way, nor refused on width). The
+    player's pieces, the seeds or nothing at all (ports that kiss, G14) may carry it."""
     # TEST: S2 a route that no longer satisfies its net is grown or laid again
     # TEST: S3 no call of the toolkit moves, changes or removes an entity with own=player
     # TEST: S5 a held route is completed only when it does not connect
@@ -363,6 +403,8 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
     names = {p: g.name for g in every for p in g.parts}
     gs = [g for g in every if unit is None or g.unit == unit]
     lay, _found = apply_seeds(layout, design, catalog, names)
+    if judge_for is not None:
+        judge_net = judge_for(lay)
     unrouted = set(design.unroute)
     out, judged_cache = {}, {}
     for g in gs:
@@ -393,23 +435,38 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
                 else:
                     out[n] = (FRESH, "hold with nothing standing: laid, then the player's")
                 continue
+            # S5 S2: the held route read as it stands, the player's seeds with it
+            # TEST: S5 tests/test_router_p39_already_routed.py a held route the seeds join to new
+            #       drivers, complete as it stands, is held with nothing laid
             ok = _judge(judge_net, n, judged_cache)
-            out[n] = (HELD, "held (S5)") if ok else (SEEDED, "held route does not connect (S5)")
+            out[n] = (HELD, f"held (S5): {CARRIED_WHY}") if ok else \
+                (SEEDED, "held route does not connect (S5)")
             continue
         if not route:
-            # a connection the player's own entities (a Literal's inserters and belts) already
-            # carry at its ask is met and gets nothing more (S3, N1)
+            # S2 S3: a net the player's own entities (a Literal's inserters and belts) carry, or
+            # nothing at all (its ports kiss, G14), is carried as it stands: nothing is laid
             # TEST: S3 N1 a net the player's own inserter carries at its ask gets no route piece
-            if _judge(judge_net, n, judged_cache):
-                out[n] = (KEEP, "the player's own entities carry the net at its ask (S3)")
+            if g.kissed and not g.conns:
+                # J7 G14: every end kisses another (a group cut at a unit's boundary too, which
+                # the judge, reading the whole net, has no row for): the crossing carries it
+                out[n] = (CARRIED, CARRIED_WHY.replace(
+                    "every driver reaches a consumer and the judge finds the net complete",
+                    "its ends kiss, each driver handing its items across the edge its consumer "
+                    "takes them from") + " (S2, G14)")
+            elif _carried(judge_net, n, judged_cache):
+                out[n] = (CARRIED, CARRIED_WHY + " (S2)")
             elif _judge_connects(judge_net, n, judged_cache):
                 out[n] = (FRESH, PLAYER_SHORT)
             else:
                 out[n] = (FRESH, "nothing stands")
             continue
         if player and not mine and _all_seeds(player):
-            ok = _judge(judge_net, n, judged_cache)
-            out[n] = (KEEP, "the seeds satisfy the net (S4)") if ok else \
+            # S4 S2: the seeds alone, read as they stand
+            # TEST: S4 tests/test_router_p39_already_routed.py every piece of a net seeded:
+            #       carried, nothing laid, never refused on width
+            ok = _carried(judge_net, n, judged_cache)
+            out[n] = (CARRIED, CARRIED_WHY.replace("stands,", "stands by the player's seeds,")
+                      + " (S2, S4)") if ok else \
                 (SEEDED, "the player's pieces stand; the route is completed around them (S4)")
             continue
         ok = _judge(judge_net, n, judged_cache)
@@ -422,14 +479,34 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
     # pieces still stand is the router's placement question, ``again._riders_kept``)
     for g in gs:
         w, _why = out[g.name]
-        if w not in (KEEP, HELD):
+        if w not in (KEEP, HELD, CARRIED):
             continue
         for e in lay.route_of(g.name):
             host = e.attr("host")
-            if host and out.get(host, (KEEP,))[0] not in (KEEP, HELD, SKIP):
+            if host and out.get(host, (KEEP,))[0] not in (KEEP, HELD, SKIP, CARRIED):
                 out[g.name] = (GROW, f"its pieces stand on {host}'s, which is laid again (H2)")
                 break
     return Plan(layout=lay, nets=tuple((g.name, *out[g.name]) for g in gs))
+
+
+def _carried(judge_net, net, cache):
+    """Is ``net`` carried as it stands (S2, the module's ``plan``)? Joined at the loosest reach
+    (every driver reaches some consumer, every consumer is reached by some driver), then met as
+    the judge grades it. Where the judge's call has no such reading (``judge_net.carried``), its
+    met reading alone."""
+    carried = getattr(judge_net, "carried", None)
+    if carried is None:
+        return _judge(judge_net, net, cache)
+    k = ("carried", net)
+    if k not in cache:
+        try:
+            loose, met = carried(net)
+        except NotImplementedError:
+            loose, met = None, None
+        cache[k] = None if loose is None else bool(loose and met)
+        if loose:
+            cache[("met", net)] = met
+    return cache[k]
 
 
 def _all_seeds(pieces) -> bool:

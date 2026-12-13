@@ -283,8 +283,10 @@ Rails are not covered.
   connection's port resolved to the cells, the edge or the lane it stands on. Nets that meet at
   a port are one net. A port named in one role by several nets from one side is one end of
   them. The two lanes of an edge are two ports, so nets on different lanes never meet there,
-  and nets that end at one cell port never meet there (M17). Module boundaries change nothing
-  it finds.
+  and nets that end at one cell port never meet there (M17). A driver and a consumer of one net
+  on one edge, the driver's items crossing it the way the consumer takes them, kiss: the
+  crossing joins them with nothing standing, and they are a place on a belt, not two ends.
+  Module boundaries change nothing it finds.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
 
 ## 7. What stands
@@ -292,6 +294,12 @@ Rails are not covered.
 - **S1.** Every route piece has exactly one owner: the toolkit or the player.
 - **S2.** The toolkit's routes are judged on every build against the net as it is now,
   including its current ask. A route that no longer satisfies its net is grown or laid again.
+  Before anything is laid for a net, the router asks the judge whether the layout as it stands
+  carries it (the player's pieces, the seeds, a held route, or nothing at all where its ports
+  kiss): first by the loosest reach, every driver reaching some consumer and every consumer
+  reached by some driver, then as the judge grades the net. A net so carried gets nothing laid,
+  is recorded as routed with no new piece, and is never failed for want of a way nor refused on
+  its width.
 - **S3.** The player's pieces are never moved, changed or removed by the toolkit. If a net
   falls short because of them, that is judged and reported.
 - **S4.** The player has two words, each available in source and as a script call with the same
@@ -302,7 +310,8 @@ Rails are not covered.
   held route is checked like seeds are: the toolkit completes it only when it does not
   connect. `fk seeds` prints a route as `seed` lines for the source.
 - **S6.** A player who wants a net left entirely alone skips it in the build script.
-- **S7.** Patching a piece the toolkit laid seeds that piece.
+- **S7.** Patching a piece the toolkit laid seeds that piece. So does a seed written where a
+  piece the toolkit laid for the same net stands: the seed stands in its place.
 
 ## 8. Sharing a belt
 
@@ -455,6 +464,10 @@ Rails are not covered.
     chest, is owed the net's supply, and a source with no rate supplies the net's need.
   - A port where two nets meet passes figures through: to the net on one side it supplies
     what the net on its other side supplies, and needs what that net needs.
+  - So at a merge (a module whose one net names its `in` ports and its `out` port), the nets
+    written to it and the net out of it are one net (J7); each keeps its figures at its own
+    connections (A5), the net out of it is supplied what the nets in supply, and a connection
+    short of its figure is named with the net it is written in.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
   kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks in the
   build script, for a build, a module or a net.
@@ -765,7 +778,9 @@ poles, roboports and beacons.
 **Modules**
 
 - **M13.** A module is a named design with parameters, ports and statements. It may state its
-  area as a `box` or a `shape` about its origin (G3). A box's cells may be expressions.
+  area as a `box` or a `shape` about its origin (G3). A box's cells may be expressions. A module
+  that states no area and stands nothing has an origin and ports only, each named from a cell
+  about its origin as any port is (the library's merge).
 - **M14.** Nothing outside a module reaches inside it except through a port: no net, no wire and
   no power net. This holds whether or not the module states an area.
 - **M15.** Which modules are routed and stored as one is the build script's choice.
@@ -776,6 +791,8 @@ poles, roboports and beacons.
   crosses it. A port that names a lane is that lane of the belt; one that names none is the
   whole belt. A net names a pair port by one of its lanes (`ab.l`, `ab.r`); a net naming a pair
   port whole is an error.
+  A module's `in` port and `out` port may stand on one edge, one facing in and one facing out
+  (the west edge of a cell is the east edge of the cell to its west, G16): they kiss.
 - **M17.** A cell port is the filled rectangle of a module's cells, a machine's own cells where
   it stands on one; a single cell is one. An inserter outside the module takes from one of
   those cells or drops into one. The router lays that inserter as it lays any route piece (N2).

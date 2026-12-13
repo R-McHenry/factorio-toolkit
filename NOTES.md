@@ -103,6 +103,7 @@ Decisions:
 - `5826d57` s, router pass 38: the four entries pass 37 exposed route complete at round 4 again with no leak (chain-puchain, bay-pubay, chain-purchain, bay-purbay); the other 29 unchanged at every round; the judge untouched. PROPOSAL, two sentences appended to H1 with the code: (a) where a net starts on a belt whose other lane carries another net's items that go no further, the router stops that lane where the net starts, by a piece that passes one lane (laid: the start tile becomes a lone underground exit fed from its side); (b) a net on one lane that ends at several belt ends, each shared with a different net on the other lane, is laid after those nets and side-loads onto its own lane of each (through the host/rider machinery). Measured in the game, agreeing with F1 (no judge change): a side-load into a lone or paired underground exit passes one lane only, the other backs up (`tools\measurements\lanes\ugside\`). With ground off (round 1) the stop cannot be laid: the net reads "limited by setting". Found, not fixed: a lane stop is only read where the net starts on a belt of the player's; pin jobs given hosts fall back to a whole belt. [Router pass 38]
 - (Rory, docket card 0015, 12-13) a lane net with a different partner at each end: "Stands; H1 says the outcome"; "The example pics look really good so if they are not following that order it should be fine, not sure where that ordering came from probably was not important." The H1 sentence written with pass 38 described an order the layout does not follow (in chain-purchain the stone is on its lane upstream and the steel side-loads); replaced by the sentence he approved: "A net on one lane may end at several belt ends, each shared with a different net on the other lane; each still meets its own asks there." No code change. The lane stop is card 0014, open.
 - (Rory, docket card 0014, 12-13) the lane stop: "Rule and lone exit stand"; "One small note is that if two constructs like this ever meet and form a connected underground, it will flip one of them and cause it to break, so these shapes have a constraint that two of them cant exist back to back." H1's sentence stands. QUEUED for the next router pass (after pass 39, which holds the router now): a lone underground exit laid as a lane stop must have no other unpaired underground end of its tier in line within reach (the game would pair them and flip one); the router keeps such ends apart and a check reports a layout that has them. No corpus layout is known to hit it; no measurement planned unless the check finds a case.
+- `HEAD-M39` s, the merge module, "already routed, lay nothing" and the bus test design (Rory's side-chat design of 12-13). PROPOSALS with the code, sentences added to M13, M16, J7, P1 (new bullet), S2, S7. Built: `fk\library\merge.fk` (`Merge<item>`: two lanes in, one belt out on one edge; `Merge0x2/3/4`: n belts in, the same n belts out), no box, no cells; an `in` and an `out` port on one edge "kiss" (general, in the judge's flat form and the router's groups: kissing ends are a place on a belt, not ends; a net whose ends all kiss is complete with nothing laid). Before laying anything for a net the router asks the judge whether the layout carries it (loosest reach first, then the net's own grade): then nothing is laid and the record says "carried as it stands". Corpus candidates `bus-4-hand` (complete at round 1, the router lays only the four tap legs, 24 belts, nothing on the player's balancer or taps) and `bus-4-routed` (complete at round 3 only, 128 pieces, short at rounds 2 and 4): neither measured. The 33 entries and the story unchanged. NOT AS HIS BOUNDARY READING: nets that meet at a module port are still one joined net (J7), so the inputs, the merge and the bus are one net for the judge and the router: the judge names which input is short (with its part's name) but leaks and the verdict are the joined net's, and a line added later changes that net. Separate verdicts per input need J7 changed for every module port (regroups every corpus design with cells or balancers): handed to him as a question. Prior faults: (i) a held route with the player's merge seeds now passes; (ii) seeding every trunk piece is no longer refused on width but the seeded search still fails without the merge prior (it sends drivers to the seed's nearest way in). Found, not fixed: a part cut from a joined net is sized by the whole net's total (bus-4-hand round 3, balancer-4x4 rounds 3-4); S5's wording against what the plan does for a held route short of its asks. [Merge module, already routed, bus test: pass 39]
 
 ## Shape
 
@@ -3237,3 +3238,113 @@ on every entry alike, the laptop under other load; times are reported only.)
 - Hosted pins (`kind == "pin"` with hosts) do not work: their lane variants fall back to a whole
   belt; shared-end nets go as plain nets with `goal_lane` instead.
 - A run used `git status` once (read only) by mistake.
+
+## Merge module, already routed, bus test: pass 39 (2026-12-13)
+
+**The merge module** (`fk/library/merge.fk`). `Merge<item>`: `port left, right: in $item | $item
+@(1, 0, w)`, `port out: out $item @(0, 0, e)`, `net m: left, right -> out`. `Merge0x2/0x3/0x4<item>`:
+`port iK: in $item @(1, K, w)`, `port oK: out $item @(0, K, e)`, `net m: i0.. -> o0..`. No box, no
+Literal, no cells (M13 already let a module state no area; elaboration needed no change: the
+instance's `area` is None). Kissing is read as the owner put it: "flipped from how it would be in
+a 2x2 where they face away" - the in port named from (1,0) facing w, the out port from (0,0) facing
+e, the one edge between them (G16). Laid east, the input's belt stands on (0,0), the output's on
+(1,0). Turned by `rot` like any instance (`rot 3` runs north).
+- How it reads: J7 (spec and code: `join_nets` by port path, unchanged) joins every net written to
+  a merge port with the merge's `m`, so inputs, `m` and output are ONE joined net for the judge and
+  the router. Each part keeps its own ask rows (A5), P1 passes figures across (the output is
+  supplied what came in: `z` driver `mg.out` 15/s from 7.5 + 7.5). The judge names a short input by
+  its driver port and now also by its part: `short .b: net x (its part y) asked 10/s, the route can
+  carry 7.5/s there` (`judge.calls._grade`). Leaks and the verdict are the joined net's.
+- The case found: the brief read the inputs and `m` as separate nets after pass 37 ("nets no
+  longer fuse by accident"). They are not: pass 37 made two LANES two ports; nets that meet at one
+  port are still joined (J7). A per-input verdict would need J7 changed (a net ending at a module
+  port not joined with the module's inside), which regroups every corpus design with a module port
+  (balancers, cells). Not done; the joined reading matches the owner's words ("input two nets and
+  output one net", "just like any other module with a belt port").
+
+**Ports on one edge, in general** (G14, J7): `judge.flat.crossing`/`kissing`. An edge connection
+crosses its edge from inside to out (an `out` port) or from out to inside (an `in` port), whichever
+side the net is written on. Every driver and consumer of one joined net crossing one edge the same
+way kiss when the drivers' lanes equal the consumers' (L+R into whole, whole into whole, L into L);
+they are left out of the flat net's connections (`FlatNet.kissed` names them) and of the router's
+groups (`Group.kissed`), and `ends._split` drops kissing ends within each part (a design's input
+port on a module's input edge; the merges' ports on the cut). A net all of whose ends kiss: no
+connections, complete, `can carry` = its total. Elaboration, `join_nets`, asks: no change.
+
+**Already routed, lay nothing** (S2; `router/standing.plan`, `readings.net_carried`,
+`judge.calls.net_carried`, `calls._judge_for(...).carried`).
+- The plan's judge now reads the layout it sorts: the standing layout WITH the seeds laid
+  (`plan(..., judge_for=)`, `route_unit` passes it). Before, it read the layout without the seeds,
+  which was the story's first prior fault.
+- The test, exactly, for a net with no toolkit piece standing (nothing, the player's pieces, or
+  seeds only): (1) loose: the judge's `reach.connected` with reach `any` on the layout as it stands
+  (every driver reaches some consumer, every consumer is reached by some driver; computed only where
+  the net's own reach fails, or for sushi); (2) if loose, `net_met`'s grade (own reach, no leak,
+  asks met). Both -> plan word `carried`, `RouteRec` state ROUTED, keys = the standing pieces, reason
+  "carried as it stands, nothing laid: every driver reaches a consumer and the judge finds the net
+  complete (S2)" ("... stands by the player's seeds ..." for seeds; "its ends kiss ..." for a group
+  whose ends all kiss, which needs no judge: a unit-cut group has no judge row). Never searched.
+  A held route complete as it stands: HELD, "held (S5): carried as it stands, nothing laid ...".
+  Toolkit routes still met keep KEEP/"kept" (S2). `JudgeNet.loose` carries the loose reading.
+- S7: a seed where a piece the toolkit laid for the same net stands (overlapping cells) takes the
+  piece over (`apply_seeds` removes the toolkit's piece). The story's second fault came from both
+  standing (GROW with patch and seeds, then laid again FRESH -> widebal's width refusal).
+- `_route_seeded` piece by piece: a driver start or consumer goal whose tile is a seed tile is
+  joined as it stands, no piece laid for it.
+- Tried and taken back: laying a net again (`unit.lay_again`, `again._busy_again`) as SEEDED where
+  player's pieces stand made `test_holds_h` H4 leak; FRESH kept.
+
+**The story's two prior faults** (scratch `faults\`): r2 case A (hold + the player's MERGE seeds)
+now `route iron: held (held (S5): carried as it stands, nothing laid ...)`, judged complete 46.2/s
+for 35. r3 (every trunk piece seeded, two drivers added) is no longer refused on width: it is
+SEEDED and searched, and fails "through your seed: no way from its drivers into the seed at 0,1":
+the second line's drivers go to the seed's nearest way in, the trunk's head where the first line
+stands - the same search failure as r2 case B (hold alone). With the player's merge seeds it is
+case A. (A try sending them to other ways in routed but joined the trunk mid-way: judged not
+connected; taken back.)
+
+**The bus test design** (`corpus/bus-4-hand`, `corpus/bus-4-routed`): Bus4 module, flows north,
+box (0,0)-(5,21); input pair ports `iKa, iKb` at (K+1,21,s); 4 `Merge` + `Merge0x4` on the edge
+between rows 21 and 20 (rot 3); Rory's 4x4 balancer at (1,6)-(4,20); taps: splitters on belts 0 and
+3 at row 4 (out at (0,3,w), (5,3,e)), belts 1 and 2 at row 1 (out at (0,0,w), (5,0,e)); bus net
+`balance belt`. Top: 8 one-lane input ports ON the bus's input edges (kissing), 7.5/7.5, 7.5/7.5,
+5/5, 2.5/2.5 (belts of 15, 15, 10, 5); outputs 12, 11, 10, 12/s at the box's west and east edges.
+One joined net `c0`. (A) hand: the bus's Literal holds belts, balancer and splitters; `_split`
+cuts c0 at the player's belts, the source legs kiss, the inside is carried, the router lays the 4
+tap legs (24 belts). Complete r1, r2, r4; r3 short (below). (B) routed: no Literal; the router lays
+the whole wide net (gathered belts, its own 4-belt balancer, taps): complete first at r3, 128
+pieces; r1 limited by setting, r2 "nowhere to start from", r4 "its two lanes come in paired, and no
+belt runs on from there". Both: `net c0: complete, can carry 45/s, 45/s asked`. Not measured; each
+entry has source, research, round, game, digest, reason, no layout/own/scores.
+
+**Corpus, offline, every round** (p38 after1 -> p39 after1): all 33 the same first complete round,
+every round's verdict and piece count the same. Changed texts only: "kept (the player's own
+entities carry ...)" / "kept (the seeds satisfy ...)" route reasons now "routed (carried as it
+stands ...)"; short findings of a joined net's other parts say "(its part X)". The story: every
+layout byte-identical, same verdicts; `route.txt` and the log differ in those reasons.
+
+**Decisions the owner has not seen.**
+- The merge's kissing geometry: in port at (1,0,w), out port at (0,0,e) (the NOTES sketch had both
+  at (0,0,w), which crosses one edge two ways).
+- The merge joins its nets by J7; no per-input verdict (above).
+- Kissing ends are a place on a belt in the flat design and the groups (J7 sentence added); lanes
+  must match exactly to kiss.
+- Carried nets are recorded ROUTED (was KEPT for the player's-own-entities and seeds-only cases).
+- The loose test is the first gate; a net loose-joined but failing its own reach or asks is routed
+  as before (not left alone).
+- A seed over a toolkit piece of its net takes it over (S7 sentence added).
+- The judge's short finding names the part ("its part y").
+- SPEC sentences added (D3): M13 (a module of an origin and ports only), M16 (an in and an out port
+  on one edge kiss), J7 (kissing ends are a place on a belt), P1 (at a merge ...), S2 (the router
+  asks the judge before laying; carried nets get nothing laid, recorded routed, never failed or
+  refused on width), S7 (the seed take-over). No new ids: 257 placed, 0 stubs.
+
+**Found, not fixed.**
+- A part of a group cut by `_split` is sized by the whole joined net's total: bus-4-hand r3 "net
+  c0:p3 width 6 (3 belts): 1 drivers and 1 consumers are placed; each belt needs one of each" (a
+  12/s leg), balancer-4x4 / balancer-4x4-rory r3/r4 the same. Fixing it changes their verdicts.
+- r3 / r2 case B: the seeded search sends drivers to the seed's nearest way in, reach-blind.
+- S5 says a held route is completed only when it does not connect; the plan completes one that
+  connects but is short of its asks (unchanged).
+- Kissing ports of two DIFFERENT nets (no net joining them) are not joined: each is an end as before.
+- One read-only `git diff --stat` was run by mistake (against the rule of no git commands).

@@ -1,0 +1,13 @@
+# Status 2026-12-13 (pass 39, added): a candidate, NOT MEASURED. No game was started in this pass,
+# so the entry has no own figures, no scores and no layout (an entry not yet scored has none, C2);
+# `game` names the game it is to be measured on. Routed and judged offline at the corpus rounds:
+# complete first at round 1 (the router lays only the four tap legs, 24 belts; nothing on the
+# player's merges' edges, balancer or taps); round 2 and 4 complete, round 3 short (a tap leg cut
+# from the joined net is sized by the whole net's total, NOTES pass 39, found not fixed).
+# Its pair is bus-4-routed: the same nets with the balancer and taps left to the router.
+source design.fk
+research none
+round 1
+game 2.1.27
+digest 12628c1a6533d802
+reason 2026-12-13 | entry added, pass 39 | the owner's bus test design built by hand: a 4-belt bus with 8 one-lane inputs, the zero-area merge, Rory's 4x4 balancer and taps, the player's own; to be measured when the corpus is next measured

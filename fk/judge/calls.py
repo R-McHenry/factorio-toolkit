@@ -30,7 +30,7 @@ from . import shortfall as shortmod
 from .ends import Ends, find_ends, sushi_ends
 from .table import Judged, JudgeNet, JudgeRow, verdict_of
 
-__all__ = ["judge", "judge_unit", "judge_net", "net_met", "ends"]
+__all__ = ["judge", "judge_unit", "judge_net", "net_met", "net_carried", "ends"]
 
 
 def _catalog(catalog):
@@ -130,6 +130,36 @@ def net_met(design, layout, table, net: str, *, catalog=None):
     return bool(jn.routed and jn.connected and not jn.leaks and jn.met)
 
 
+def net_carried(design, layout, table, net: str, *, catalog=None):
+    """Is ``net`` carried as it stands on ``layout`` (S2)? ``(loose, met)``: ``loose``, every
+    driver reaches some consumer and every consumer is reached by some driver (N3 ``any``, the
+    loosest reach: each input lane joined to an output lane); ``met``, ``net_met``'s answer (its
+    own reach, no leak, its asks met), read only where ``loose`` holds (False otherwise). (None,
+    None) when the design has no net of that name. One flattening, carrier graph and lane graph
+    for both."""
+    # TEST: S2 tests/test_router_p39_already_routed.py the router lays nothing for a net carried
+    #       as it stands, at each reach mode
+    cat = _catalog(catalog)
+    flat = flatmod.flatten(design, layout, table, None)
+    fns = [fn for fn in flat.nets if fn.net == net]
+    if not fns:
+        return None, None
+    fn = fns[0]
+    g = carriersmod.graph(flat.layout, cat)
+    lg = lanesmod.build(g, cat, flat)
+    ok, _missing = reachmod.connected(lg, fn)
+    loose = ok
+    if not ok or fn.sushi:
+        loose = reachmod.connected(lg, dataclasses.replace(fn, reach="any", sushi=False))[0]
+    if not loose:
+        return False, False
+    leakmap = leaksmod.leaks(lg, flat)
+    long_runs = carriersmod.long_pipes(g, cat)
+    _rows, jn, _fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), None, None,
+                            long_runs, quick=True)
+    return True, bool(jn.routed and jn.connected and not jn.leaks and jn.met)
+
+
 def ends(design, layout, table=None, *, catalog=None) -> Ends:
     """Find every end and report it (E1)."""
     cat = _catalog(catalog)
@@ -182,6 +212,11 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     pieces = _route_pieces(flat, fn)
     solid = [c for c in fn.connections]
     ok, missing = reachmod.connected(lg, fn)
+    # S2: the loosest reach (N3 ``any``), the router's first test of a net carried as it stands;
+    # a net joined by its own reach is joined by it (every pair), a sushi net is read again
+    loose = ok
+    if not ok or fn.sushi:
+        loose = reachmod.connected(lg, dataclasses.replace(fn, reach="any", sushi=False))[0]
     drivers = [c for c in solid if c.role != CONSUMER]
     consumers = [c for c in solid if c.role == CONSUMER]
     pairs = bool(drivers and consumers)
@@ -223,7 +258,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
             # met whatever its rows say; nothing else is graded
             jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
                           asked=fn.total, got=flows.total, met=False, reason=reason,
-                          sushi=fn.sushi, limit=fn.limit)
+                          sushi=fn.sushi, limit=fn.limit, loose=loose)
             return [], jn, findings
     rows = []
     # what the net's consumers draw at most: the steady ones together, or one intermittent one
@@ -259,6 +294,9 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
                              intermittent=c.intermittent))
     got = flows.total
     asked = fn.total
+    if not solid and fn.kissed:
+        # J7 G14: every end kisses another: the crossing carries what the two sides give
+        got = asked
     net_met = all(r.met for r in rows) and (asked <= 0 or fn.sushi or config.met(asked, got))
     if not pairs and not rows:
         net_met = True
@@ -300,8 +338,13 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
             why = (f" with the net drawing (alone {r.alone:.4g}/s): the net's route carries "
                    f"{got:.4g}/s of the {asked:.4g}/s asked, shared first come along the belt"
                    + (f", at capacity at {where}" if where else ""))
+        # A5 J7: a connection of a joined net is named with the net it was written in (the input
+        # of a merge that falls short is named by its own net)
+        # TEST: J7 tests/test_merge_p39_merge.py the short input of a merge is named with its net
+        part = next((c.part for c in solid if c.port == r.port), "")
+        part = f" (its part {part})" if part and part != fn.net and len(fn.parts) > 1 else ""
         findings.append(Finding(
-            "short", r.port, f"net {fn.net} asked {r.asked:.4g}/s, the route can carry "
+            "short", r.port, f"net {fn.net}{part} asked {r.asked:.4g}/s, the route can carry "
             f"{(r.got or 0.0):.4g}/s there" + why, step="judge", cls=cls))
     if len([c for c in consumers if not c.intermittent]) > 1 and not fn.sushi:
         for c in consumers:
@@ -316,7 +359,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
                   asked=asked, got=got, met=net_met, cls=cls, bound=bound,
                   reason=reason or ("; ".join(f"{d}->{c}: {w}" for d, c, w in missing[:2])),
-                  where=where, sushi=fn.sushi, limit=fn.limit)
+                  where=where, sushi=fn.sushi, limit=fn.limit, loose=loose)
     if together_short:
         jn = dataclasses.replace(jn, shared=together_short)
         findings.append(Finding(

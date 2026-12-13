@@ -1,0 +1,14 @@
+# Status 2026-12-13 (pass 39, added): a candidate, NOT MEASURED. No game was started in this pass,
+# so the entry has no own figures, no scores and no layout (an entry not yet scored has none, C2);
+# `game` names the game it is to be measured on. Routed and judged offline at the corpus rounds:
+# short at rounds 1 and 2 (no width effort: round 1 limited by setting, round 2 "nowhere to start
+# from"), complete first at round 3
+# (the router gathers the eight lanes into belts, lays a balancer of its own and deals them to the
+# four outputs, 128 pieces), short at round 4 (fast belts: the pair job finds no way on).
+# Its pair is bus-4-hand: the same nets with the balancer and taps the player's own.
+source design.fk
+research none
+round 3
+game 2.1.27
+digest 19110936a703a887
+reason 2026-12-13 | entry added, pass 39 | the owner's bus test design left to the router: the same nets as bus-4-hand with the bus's balancer and taps the router's; to be measured when the corpus is next measured

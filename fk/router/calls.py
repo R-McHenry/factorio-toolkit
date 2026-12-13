@@ -71,7 +71,7 @@ def _judge_for(design, layout, table, catalog, whole=False):
     with ``only``: the same flattening, carriers and lanes, each net graded alone) without the
     flattening, the carrier graph and the lane graph made again for every net (a 46-net bay:
     18 s of readings)."""
-    from .readings import judge_net as judged, net_met
+    from .readings import judge_net as judged, net_carried, net_met
     from .standing import _satisfied
     held = []
 
@@ -91,7 +91,20 @@ def _judge_for(design, layout, table, catalog, whole=False):
         if held:
             return _satisfied(held[0], name)
         return net_met(design, layout, table, name, catalog=catalog)
+
+    def carried(name):
+        """S2: is the net carried as it stands? ``(loose, met)``: joined at the loosest reach
+        (each input lane reaching an output lane), then met as the judge grades it
+        (``readings.net_carried``); a whole reading made answers both."""
+        if whole:
+            judge_net(name)
+            jn = next((x for x in held[0].nets if x.net == name), None)
+            if jn is None:
+                return None, None
+            return jn.loose, bool(jn.loose and _satisfied(held[0], name))
+        return net_carried(design, layout, table, name, catalog=catalog)
     judge_net.met = met
+    judge_net.carried = carried
     return judge_net
 
 
@@ -113,9 +126,9 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     with timing.span("plan (standing routes judged)"):
         # every net of the design is sorted when there are no units and nothing is left out
         whole = not units and not options.skip and options.only is None
-        plan = st.plan(design, layout, table, options,
-                       _judge_for(design, layout, table, catalog, whole), units, catalog,
-                       unit=unit)
+        # the judge reads the layout the plan sorts: the standing one with the seeds laid (S4)
+        plan = st.plan(design, layout, table, options, None, units, catalog, unit=unit,
+                       judge_for=lambda lay: _judge_for(design, lay, table, catalog, whole))
     mine = {g.name: g for g in st.groups(design, plan.layout, table, units) if g.unit == unit}
     if _only is not None:
         mine = {n: g for n, g in mine.items() if n in _only}
@@ -127,6 +140,10 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
             recs.append(RouteRec(n, SKIPPED, unit, reason=why))
         elif w == st.KEEP:
             recs.append(RouteRec(n, KEPT, unit, keys=_keys(plan.layout, n), reason=why))
+        elif w == st.CARRIED:
+            # S2: carried as it stands: routed, with no piece of the toolkit's laid
+            # TEST: S2 tests/test_router_p39_already_routed.py its record is routed, no new piece
+            recs.append(RouteRec(n, ROUTED, unit, keys=_keys(plan.layout, n), reason=why))
         elif w == st.HELD:
             recs.append(RouteRec(n, HELD, unit, keys=_keys(plan.layout, n), reason=why))
     layout_out, rows, urec, finished = plan.layout, (), None, True

@@ -881,6 +881,7 @@ One net's grade on the three things (J1).
 | `sushi` | `bool` | `False` |
 | `limit` | `str | None` | `None` |
 | `shared` | `tuple` | `()` |
+| `loose` | `bool` | `False` |
 
 ### `Verdict`
 

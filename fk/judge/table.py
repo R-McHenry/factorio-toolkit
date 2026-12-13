@@ -61,6 +61,10 @@ class JudgeNet:
     sushi: bool = False             # N10: owes joining only; its rates are not judged
     limit: str | None = None        # N8: its `limited` text
     shared: tuple = ()              # (text, ...): who shares a together short no connection shows
+    #: joined at the loosest reach (N3 ``any``): every driver reaches some consumer and every
+    #: consumer is reached by some driver, on the layout as it stands (the router's first test of
+    #: a net already carried, S2)
+    loose: bool = False
 
 
 @dataclass(frozen=True)

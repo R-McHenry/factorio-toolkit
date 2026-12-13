@@ -1,0 +1,83 @@
+# A 4-belt bus built by hand (pass 39; the owner's bus test design): eight one-lane inputs, two to
+# a belt, merged by the library's zero-area merges into one net four belts wide, then a 4-to-4
+# balancer and four taps along the bus. Built twice, the same nets: here the balancer and the taps
+# are the player's own entities (the bus's Literal); in bus-4-routed they are the router's.
+#
+# The bus flows north. Its input row (y=21 in the bus) takes the design's eight input ports on the
+# bus's own input edges: each design port and the bus port it feeds stand on one edge, crossing it
+# the same way, so nothing is laid between them (they kiss, G14, J7). Above the merges' edge Rory's
+# 4-to-4 balancer (the one of balancer-4x4-rory, 4 wide and 15 tall) puts a quarter of every belt
+# on every belt; then each belt is tapped once by a splitter, belts 0 and 3 first (out to the west
+# and east edges), belts 1 and 2 two rows on, where the outer belts have stopped. The router lays
+# only the four tap legs, from each tap port to its output port.
+#
+# The inputs bring uneven rates (belts of 15, 15, 10 and 5/s, 50/s in all) and the outputs ask
+# 12, 11, 10 and 12/s: o3 taps belt 3, whose own inputs bring 5/s, so it is met only through the
+# balancer. Every part of the bus is one joined net (J7: the merges join the inputs, the bus's net
+# and the tap nets meet at ports), written `balance belt` on the bus's net: each input comes to
+# every output in one share (an eighth: a quarter of every belt, half of it at each tap), which the
+# judge's connection test reads through the player's balancer.
+
+import Merge, Merge0x4 from "merge.fk"
+
+box (0, 0) (17, 21)
+
+module Bus4<item> box (0, 0) (5, 21) {
+  c = Literal<file="ents/bus4.ent"> @(0, 0)
+  port i0a, i0b: in $item | $item @(1, 21, s)
+  port i1a, i1b: in $item | $item @(2, 21, s)
+  port i2a, i2b: in $item | $item @(3, 21, s)
+  port i3a, i3b: in $item | $item @(4, 21, s)
+  port t0: out $item @(0, 3, w)
+  port t1: out $item @(0, 0, w)
+  port t2: out $item @(5, 0, e)
+  port t3: out $item @(5, 3, e)
+  # a lane merge for each belt (two one-lane inputs into the whole belt), then the 0x4 merge
+  # making the four belts one net; all on the one edge between rows 21 and 20, laid north
+  m0 = Merge<item=$item> @(1, 21, rot 3)
+  m1 = Merge<item=$item> @(2, 21, rot 3)
+  m2 = Merge<item=$item> @(3, 21, rot 3)
+  m3 = Merge<item=$item> @(4, 21, rot 3)
+  wide = Merge0x4<item=$item> @(1, 21, rot 3)
+  net a0: i0a -> m0.left
+  net b0: i0b -> m0.right
+  net a1: i1a -> m1.left
+  net b1: i1b -> m1.right
+  net a2: i2a -> m2.left
+  net b2: i2b -> m2.right
+  net a3: i3a -> m3.left
+  net b3: i3b -> m3.right
+  net w0: m0.out -> wide.i0
+  net w1: m1.out -> wide.i1
+  net w2: m2.out -> wide.i2
+  net w3: m3.out -> wide.i3
+  net bus balance belt: wide.o0, wide.o1, wide.o2, wide.o3 -> t0, t1, t2, t3
+}
+
+port s0a: in iron-plate @(7, 21, sL) rate=7.5/s
+port s0b: in iron-plate @(7, 21, sR) rate=7.5/s
+port s1a: in iron-plate @(8, 21, sL) rate=7.5/s
+port s1b: in iron-plate @(8, 21, sR) rate=7.5/s
+port s2a: in iron-plate @(9, 21, sL) rate=5/s
+port s2b: in iron-plate @(9, 21, sR) rate=5/s
+port s3a: in iron-plate @(10, 21, sL) rate=2.5/s
+port s3b: in iron-plate @(10, 21, sR) rate=2.5/s
+port o0: out iron-plate @(0, 3, w) rate=12/s
+port o1: out iron-plate @(0, 0, w) rate=11/s
+port o2: out iron-plate @(17, 0, e) rate=10/s
+port o3: out iron-plate @(17, 3, e) rate=12/s
+
+bus = Bus4<item=iron-plate> @(6, 0)
+
+net f0a: s0a -> bus.i0a
+net f0b: s0b -> bus.i0b
+net f1a: s1a -> bus.i1a
+net f1b: s1b -> bus.i1b
+net f2a: s2a -> bus.i2a
+net f2b: s2b -> bus.i2b
+net f3a: s3a -> bus.i3a
+net f3b: s3b -> bus.i3b
+net c0: bus.t0 -> o0
+net c1: bus.t1 -> o1
+net c2: bus.t2 -> o2
+net c3: bus.t3 -> o3

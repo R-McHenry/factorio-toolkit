@@ -88,3 +88,33 @@ def net_met(design, layout, table, net, catalog=None):
     while len(_JUDGED) > _JUDGED_MAX:
         _JUDGED.pop(next(iter(_JUDGED)))
     return ok
+
+
+def net_carried(design, layout, table, net, catalog=None):
+    """Is ``net`` carried as it stands on ``layout`` (S2)? ``(loose, met)``, the judge's
+    ``net_carried``: joined at the loosest reach (each input lane reaching an output lane: every
+    driver reaches some consumer, every consumer is reached by some driver), then met as the judge
+    grades the net (its own reach, no leak, its asks). Made once for one content as
+    ``net_met``'s readings are; a full reading of the same content already made answers it."""
+    # TEST: S2 tests/test_router_p39_already_routed.py the router's carried test is the judge's
+    from ..judge import calls as judgecalls
+    sig = (id(design), id(table), id(catalog), net, _force.stated(), _layout_sig(layout))
+    full = _JUDGED.get(sig)
+    if full is not None and full[0] is design and full[1] is table and full[2] is catalog:
+        timing.count("judge readings reused")
+        jn = next((x for x in getattr(full[3], "nets", ()) if x.net == net), None)
+        if jn is None:
+            return None, None
+        return jn.loose, bool(jn.loose and st._satisfied(full[3], net))
+    key = ("carried",) + sig
+    got = _JUDGED.get(key)
+    if got is not None and got[0] is design and got[1] is table and got[2] is catalog:
+        timing.count("judge readings reused")
+        _JUDGED[key] = _JUDGED.pop(key)
+        return got[3]
+    with timing.span("judge carried readings made"):
+        res = judgecalls.net_carried(design, layout, table, net, catalog=catalog)
+    _JUDGED[key] = (design, table, catalog, res, layout.node)
+    while len(_JUDGED) > _JUDGED_MAX:
+        _JUDGED.pop(next(iter(_JUDGED)))
+    return res

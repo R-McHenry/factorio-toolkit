@@ -2377,8 +2377,12 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
             # a way in or out on one of the net's own machines (a seed belt pointing straight
             # into the chest it feeds): no piece is laid from a machine's tile
             return failing(f"the seed's way at {t[0]},{t[1]} is on a machine of the net")
-    into = share(ins, job.starts, sources)              # per way in: (starts, sources)
-    out_of = share(outs, job.goals, taps)               # per way out: (goals, taps)
+    # fk (S2, S4): an end the seed already stands on (a driver's belt end that is a seed tile, a
+    # consumer's belt end that is one) is joined as it stands: no piece is laid for it
+    starts = [s for s in job.starts if tuple(s[0]) not in on]
+    goals = [g for g in job.goals if tuple(g[0]) not in on]
+    into = share(ins, starts, sources)                  # per way in: (starts, sources)
+    out_of = share(outs, goals, taps)                   # per way out: (goals, taps)
     laid, words = list(seed), [f"your seed, {len(seed)} carriers"]
     for k, (starts, sources) in enumerate(into):
         if not starts and not sources:

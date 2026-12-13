@@ -186,21 +186,33 @@ def _split(design, table, layout, g, graph, cellsets):
         ms = comps[root]
         paths = {n.path for n in ms}
         own = [c for c in g.conns if c.part in paths]
-        conns = list(own)
-        belts = []                              # (role, belt key) of the cut ports, as this side sees them
-        hands = []                              # the inside's ends at the player's belts (below)
-        inside = True
+        cuts = []                               # (FlatConn, belt entity, outside?) at each cut port
         for p, ent in cut.items():
             for n, c in at[p]:
                 if n.path in paths:
                     port = design.ports[p]
                     fc = st._conn(design, table, node, g.name, n, c, fl)
-                    if n.scope != port.instance:
-                        inside = False
-                        conns.append(dataclasses.replace(fc, inner=False))
-                    else:
-                        hands.append((fc, ent))
-                    belts.append((c.role, ent.key))
+                    cuts.append((fc, ent, n.scope != port.instance))
+        # J7 G14: ends of the part that kiss on one edge (a merge's ports, a design's input on a
+        # module's input) are carried by the crossing alone
+        kiss = fl.kissing(own + [fc for fc, _e, _o in cuts])
+        if kiss:
+            n_own = len(own)
+            own = [c for k, c in enumerate(own) if k not in kiss]
+            cuts = [x for k, x in enumerate(cuts) if k + n_own not in kiss]
+            if not own and not cuts:
+                continue                        # nothing but the crossing: carried
+        conns = list(own)
+        belts = []                              # (role, belt key) of the cut ports, as this side sees them
+        hands = []                              # the inside's ends at the player's belts (below)
+        inside = True
+        for fc, ent, outside in cuts:
+            if outside:
+                inside = False
+                conns.append(dataclasses.replace(fc, inner=False))
+            else:
+                hands.append((fc, ent))
+            belts.append((fc.role, ent.key))
         carried = _carried_fluid if g.fluid else _carried
         if belts and carried(graph, layout, cellsets, own, belts):
             continue                            # the player's belts carry it whole

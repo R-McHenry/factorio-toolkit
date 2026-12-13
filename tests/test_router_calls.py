@@ -362,7 +362,7 @@ net n: a.take rate=0.5/s -> b.fill rate=0.5/s, c.fill rate=0.2/s
         before = {(n, xy) for n, xy, _ in pieces(self.first.layout)}
         self.assertTrue(before <= {(n, xy) for n, xy, _ in pieces(r.layout)})
 
-    def test_S3_N1_a_net_the_players_own_entities_carry_is_kept_with_nothing_laid(self):
+    def test_S3_N1_S2_a_net_the_players_own_entities_carry_is_routed_with_nothing_laid(self):
         src = '''
 module Fed box (0, 0) (2, 0) {
   a = Src<item=iron-plate> @(0, 0)
@@ -377,7 +377,9 @@ net n{words}: f.out rate=0.5/s -> f.in rate=0.5/s
         files = {"h.ent": "inserter 0,0 W\n"}
         d = design(src.replace("{words}", ""), files=files)
         r = route(d)
-        self.assertEqual(r.of("n").state, KEPT)
+        # S2 (pass 39): carried as it stands: routed, nothing laid, and the record says so
+        self.assertEqual(r.of("n").state, ROUTED)
+        self.assertIn("carried as it stands, nothing laid", r.of("n").reason)
         self.assertFalse(r.layout.route_of("n"))
         self.assertTrue(judge(d, r.layout).verdict.complete)
         # S5: a hold net the player's entities join is HELD

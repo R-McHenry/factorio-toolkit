@@ -3,7 +3,9 @@
 Every entity and every route piece of a layout, with each connection's port resolved to the
 cells or the edge it stands on, in the layout's own system. Module boundaries change nothing the
 judge finds: nets that meet at a port are one net here (``Net.joined``), and a port in the
-middle of a joined net is a place on a belt, not an end.
+middle of a joined net is a place on a belt, not an end. So are two ports that kiss: a driver
+and a consumer of one net on one edge, the driver's items crossing it the way the consumer
+takes them (``kissing``; a merge's ports, a module's out port on another's in port).
 
 A connection stands on:
 
@@ -23,7 +25,8 @@ from dataclasses import dataclass
 from ..design.model import CELL, CONSUMER, DRIVER, EDGE
 from ..geom import cells as _cells
 
-__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of", "meeting_ports"]
+__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of", "meeting_ports",
+           "crossing", "kissing"]
 
 
 @dataclass(frozen=True)
@@ -60,6 +63,7 @@ class FlatNet:
     scope: str = ""                 # the shallowest scope among its parts
     sushi: bool = False             # N7: owes joining only (N10)
     limit: str | None = None        # N8: the text of its `limited`, shown where it is reported
+    kissed: tuple = ()              # the ports of its ends that kiss (G14, J7), left out above
 
 
 @dataclass(frozen=True)
@@ -117,6 +121,46 @@ def meeting_ports(design, members) -> set:
             inner = bool(port is not None and port.instance == m.scope)
             rows.setdefault(c.port, []).append((c.role, inner))
     return {p for p, rs in rows.items() if len(rs) > 1 and len(set(rs)) > 1}
+
+
+def crossing(conn):
+    """The way items cross an edge connection: ``(from cell, to cell)``, or None for a cell port
+    or an edge not yet chosen. An ``out`` port hands items across its edge from its inside cell,
+    an ``in`` port takes them across from the cell outside (G13, G15), whichever side the net is
+    written on."""
+    if conn.edge is None or conn.way not in ("in", "out"):
+        return None
+    inside = tuple(conn.edge[0])
+    out = across(conn.edge)
+    return (inside, out) if conn.way == "out" else (out, inside)
+
+
+def _lanes(conn):
+    return {conn.lane} if conn.lane else {"L", "R"}
+
+
+def kissing(conns) -> set:
+    """The indices of ``conns`` (one net's) that kiss (G14, J7): a driver and a consumer on one
+    edge, the driver's items crossing it the way the consumer takes them, are joined by that
+    crossing alone, with nothing standing between them: a place on a belt, not two ends. Every
+    driver and consumer crossing one edge one way kiss when the drivers' lanes are the
+    consumers' (a lane each into a whole belt; a whole belt into a whole belt; a lane into the
+    same lane); where they are not, they stay ends and are judged as they stand."""
+    # TEST: J7 G14 tests/test_merge_p39_kiss.py an in and an out port on one edge route with no piece
+    by = {}
+    for k, c in enumerate(conns):
+        x = crossing(c)
+        if x is not None:
+            by.setdefault(x, []).append(k)
+    out = set()
+    for ks in by.values():
+        d = [conns[k] for k in ks if conns[k].role == DRIVER]
+        c = [conns[k] for k in ks if conns[k].role == CONSUMER]
+        if not d or not c:
+            continue
+        if set().union(*map(_lanes, d)) == set().union(*map(_lanes, c)):
+            out |= set(ks)
+    return out
 
 
 def _in_unit(path, unit):
@@ -195,6 +239,11 @@ def flatten(design, layout, table, unit: str | None = None, edges=None) -> Flat:
                     continue
                 shared[c.port] = len(conns)
                 conns.append(conn)
+        # J7 G14: a driver and a consumer kissing on one edge are a place on a belt
+        kiss = kissing(conns)
+        kissed = tuple(sorted(conns[k].port for k in kiss))
+        if kiss:
+            conns = [c for k, c in enumerate(conns) if k not in kiss]
         total = _total(table, members, conns)
         asks = [table.net(m.path) for m in members] if table is not None else []
         asks = [a for a in asks if a is not None]
@@ -212,7 +261,8 @@ def flatten(design, layout, table, unit: str | None = None, edges=None) -> Flat:
             supply=supply, need=need,
             sushi=any(getattr(m, "sushi", False) for m in members),
             limit=next((m.limit for m in members if getattr(m, "limit", None) is not None), None),
-            scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s))))
+            scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s)),
+            kissed=kissed))
     return Flat(layout, tuple(nets), unit or "")
 
 
