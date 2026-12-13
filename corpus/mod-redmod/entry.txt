@@ -1,12 +1,15 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted (as in judge pass 16). coal_in and gas_in: the plastic plants draw less than their
-# full-speed asks (2.98 of 3.17, 59.8 of 63.3/s), the judge grading a capacity at full speed (A2);
-# listed as judge faults at driver ends.
+# Admitted as in oracle pass 19, the same layout. coal_in and gas_in: the plastic plants draw less
+# than their full-speed asks (A2), listed as judge faults at driver ends. Source rewritten in the
+# language forms (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38);
+# FluidChem/FluidAsm pipe ports at the machine's fluid box (`@m.fluid1`/`@m.fluid2`), their `fluid`
+# parameters gone (M39); PlasCell without `ug`, plas_cell.ent writing `$belt.underground` (M36).
+# Elaborated before and after: the same entities, ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 110 nets (11 at the top level); box 4070 cells
 # (the design's stated area), 73% of them free before routing, the route laid 242 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus mod-redmod` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus mod-redmod` and the figures driver), force
 # research all: complete at round 4; steady after 24 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): coal_in 3.166: 3.166 / 2.900 / 2.978;
 # cu_in 11.889: 11.889 / 11.889 / 11.889; fe_in 5.380: 5.380 / 5.378 / 5.489; gas_in 63.324: 63.324
@@ -20,9 +23,10 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest a160e7eb59e3398b
+digest f03471ee8e350a1c
 own .r_a 2.5222
 own .r_b 2.0889
 reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell (fast + two long takes, coal under the plastic belt), green cell fast feeds | the rewritten cells were the 4.337/s shortfall; the old layout's cells route
 reason 2026-12-13 | admitted at round 4; own .r_b 2.0944 to 2.0889 | Lua mode today under the entry's force
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.7%)
+reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

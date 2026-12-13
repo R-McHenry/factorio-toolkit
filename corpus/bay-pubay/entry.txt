@@ -1,21 +1,23 @@
-# Status 2026-12-13 (oracle pass 19), force research all: NOT ADMITTED on round 4's layout (no round
+# Status 2026-12-13 (corpus pass 22), force research all: NOT ADMITTED on round 4's layout (no round
 # complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
 # at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
 # design are reported, not conditions.
-# Not admitted: the routed game gives 0 at out against Lua mode's 4.378/s (Lua mode's 97% of the
-# 4.5/s ask is no bar now), so the route measures nothing. Cause as in corpus pass 17: the
-# processing unit lines' east belt carries red circuits in on its left lane and units out on its
-# right, and the toolkit cannot judge or route that belt ('not-connected out_: lanes:
-# ~out_:L|out_:R/b10's right lane holds advanced-circuit, which out_:R does not carry'); every
-# driver backs up to 0. Repro: corpus17 scratch repro_pair_feed_take. No round complete; round 4's
-# layout measured. The prototype: complete at round 3, oracle 4.5/s. These figures PREDATE the
-# lane-pair fix another worker is making in fk\router and fk\judge (not landed when measured); this
-# entry's verdict depends on it.
+# Not admitted: the routed game gives 0 at out against Lua mode's 4.378/s. Re-measured on the code
+# after the lane-pair work (router pass 18), which did not change it: the processing unit lines'
+# east belt carries red circuits in on its left lane and units out on its right, and the router
+# refuses it ('not-connected out_: its route would put items on another net's lane: c1/pu/7/c/13
+# puts on the right lane of c1/pu/7/c/13, which carries advanced-circuit'); every driver backs up to
+# 0. No round complete; round 4's layout measured. The prototype: complete at round 3, oracle 4.5/s.
+# Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
+# modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
+# (`@m.fluid1`/`@m.fluid2`), their `fluid` and `fx` parameters gone (M39); the plastic cell's net
+# names the inlet each plant used (m1.fin1, m2.fin2), the other is in no net. Elaborated before and
+# after: the same entities, ports and nets (ports renamed where said).
 # A test of the router: complete at no round today (round 4's layout measured); 649 nets (11 at the
 # top level); box 16650 cells (the design's stated area), 70% of them free before routing, the route
-# laid 1486 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-pubay` and the figures driver), force research
-# all: NOT COMPLETE at any round; steady after 16 windows of 3600 ticks.
+# laid 1653 cells.
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-pubay` and the figures driver), force research
+# all: NOT COMPLETE at any round; steady after 20 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): f_acid_in 18.145: 18.145 / 16.444 /
 # 0.000; f_gas_in 99.208: 99.208 / 82.889 / 0.000; out 4.500: 0.000 / 4.378 / -; s0n 2.480: 2.480 /
 # 1.928 / 0.000; s0s 2.480: 2.480 / 2.217 / 0.000; s1n 28.559: 28.559 / 28.561 / 0.000; s1s 28.559:
@@ -31,5 +33,6 @@
 source design.fk
 research all
 game 2.1.27
-digest 27a359d75b6c43a1
+digest c52115409c173ea3
 own .out 4.3778
+reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

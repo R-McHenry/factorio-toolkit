@@ -1,11 +1,15 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted under the owner's rule (Lua mode 0.739 of the 0.75/s ask, 98.5%, was refused as short by
-# design under A7's 99%; the route gives 0.750, 101.5% of Lua mode). Complete at round 4.
+# Admitted as in oracle pass 19, the same layout (Lua mode 0.739 of the 0.75/s ask, reported only).
+# Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
+# modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
+# (`@m.fluid1`/`@m.fluid2`), their `fluid` parameters gone (M39); PlasCell without `ug`,
+# plas_cell.ent writing `$belt.underground` (M36). Elaborated before and after: the same entities,
+# ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 122 nets (12 at the top level); box 4704 cells
 # (the design's stated area), 74% of them free before routing, the route laid 290 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-pmchain` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus chain-pmchain` and the figures driver), force
 # research all: complete at round 4; steady after 9 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): coal_in 2.563: 2.563 / 2.378 / 2.561;
 # cu_in 12.890: 12.890 / 12.889 / 12.889; fe_in 7.055: 7.055 / 7.039 / 7.072; gas_in 51.258: 51.258
@@ -18,9 +22,10 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest 5b16f18e6339c0fb
+digest a5087565bb5c7605
 own .pm 0.7389
 reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell, green cell fast feeds, module belt north | the rewritten cells were the 4.337/s shortfall, and the module belt ran against its ports
 reason 2026-12-13 | round 4 recorded, not admitted | complete at round 4; Lua mode makes 0.7389 of the 0.75/s ask (short by design, C4)
 reason 2026-12-13 | own figures re-measured in Lua mode (oracle pass 19) | the own figure is the design's in Lua mode today under the entry's force (C2); .pm 0.75 to 0.7389
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 101.5%)
+reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

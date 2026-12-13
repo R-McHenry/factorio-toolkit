@@ -1,14 +1,14 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 2. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 2. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted (as in oracle pass 15). acid_in reads its 23.237/s meter (was 25.44: the stand-in tank's
-# drawdown, fixed in oracle pass 19). The first figures run of this pass (about 05:30, the router
-# and judge mid-change under another worker's uncommitted lane-pair work) found no complete round;
-# `fk corpus` an hour later and the figures run after it found the round below, and the layout
-# stored is that run's.
+# Admitted as in oracle pass 19, the same layout; acid_in reads its 23.237/s meter. Source rewritten
+# in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p`
+# (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box (`@m.fluid1`/`@m.fluid2`), their
+# `fluid` parameters gone (M39); EECell and BatCell one FluidCell whose machine is a parameter
+# (M37). Elaborated before and after: the same entities, ports and nets (ports renamed where said).
 # A test of the router: first complete at round 2; 156 nets (5 at the top level); box 6450 cells
 # (the design's stated area), 83% of them free before routing, the route laid 546 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-rfchain` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus chain-rfchain` and the figures driver), force
 # research all: complete at round 2; steady after 27 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): acid_in 23.237: 23.237 / 23.239 / 22.961;
 # cu_in 3.792: 3.792 / 3.789 / 3.789; fe_in 9.262: 9.262 / 9.033 / 9.256; frames 0.850: 0.850 /
@@ -21,10 +21,11 @@ layout layout.fkp
 research all
 round 2
 game 2.1.27
-digest ad3ae060604c85ec
+digest c3f656b1faa49943
 own .frames 0.85
 reason 2026-12-13 | admitted at round 2 | measured by fk corpus as it stands once the oracle's fluid residue and not-steady faults were fixed (oracle pass 15): frames 0.856 of its own 0.85/s
 reason 2026-12-13 | round 2 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.7%)
 reason 2026-12-13 | round None to 2 | complete first at round 2 today
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.7%)
+reason 2026-12-13 | design rewritten in the language forms (M37, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

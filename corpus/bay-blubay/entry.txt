@@ -1,16 +1,17 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted under the owner's rule. Short by design (out_a / out_b ask 3.1985/s, Lua mode 3.156/s) is
-# reported only. The f_gas_in figure is what the plastic plants draw of their full-speed ask: since
-# oracle pass 19 a metered fluid driver reads what its meter put in and its stand-in keeps no store,
-# so a gap there is the judge grading a capacity at full speed (A2). The first figures run of this
-# pass (about 05:30, the router and judge mid-change under another worker's uncommitted lane-pair
-# work) found no complete round; `fk corpus` an hour later and the figures run after it found the
-# round below, and the layout stored is that run's.
+# Admitted as in oracle pass 19, the same layout. Short by design (out_a / out_b ask 3.1985/s, Lua
+# mode 3.156/s) is reported only. f_gas_in reads what the plastic plants draw of their full-speed
+# ask (the metered driver, oracle pass 19): the gap there is the judge grading a capacity at full
+# speed (A2). Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]`
+# with `set X: modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
+# (`@m.fluid1`/`@m.fluid2`), their `fluid` parameters gone (M39); PlasCell without `ug`,
+# plas_cell.ent writing `$belt.underground` (M36). Elaborated before and after: the same entities,
+# ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 666 nets (10 at the top level); box 22860 cells
 # (the design's stated area), 79% of them free before routing, the route laid 1881 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-blubay` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-blubay` and the figures driver), force
 # research all: complete at round 4; steady after 45 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 105.772: 105.772 / 97.444 /
 # 97.260; h_sulfur 2.579: 2.579 / 2.544 / 2.578; out_a 3.198: 3.198 / 3.156 / 3.200; out_b 3.198:
@@ -26,7 +27,7 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest e228b6e2823584ba
+digest 051add9cd913e69f
 own .out_a 3.1556
 own .out_b 3.1556
 reason 2026-12-13 | brought in, not admitted | brought from the prototype's bay-blubay, rewritten as fk source; complete at round 4 and the routed oracle meets Lua mode, but Lua mode makes 3.156 of the 3.1985/s asked at each end (short by design, C4; left uncorrected)
@@ -34,3 +35,4 @@ reason 2026-12-13 | round 4 to None | no round is complete today (the router and
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
 reason 2026-12-13 | round None to 4 | complete first at round 4 today
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.9%)
+reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

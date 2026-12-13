@@ -1,14 +1,13 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted: complete at round 4 today (no round was complete in corpus pass 17: the stick and rail
-# hands short at full speed, the rails side-loaded onto a full lane; routed 51%, NOT STEADY then);
-# routed out_a / out_b 1.767 / 1.778 against Lua mode 1.767/s (100%), steady after 9 windows. These
-# figures PREDATE the lane-pair fix another worker is making in fk\router and fk\judge (not landed
-# when measured); this entry's verdict depends on it.
+# Admitted as in oracle pass 19, the same layout, on the code after the lane-pair work: complete at
+# round 4, routed out_a / out_b 1.767 / 1.778 against Lua mode 1.767/s. Source rewritten in the
+# language forms (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38).
+# Elaborated before and after: the same entities, ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 390 nets (8 at the top level); box 13144 cells
 # (the design's stated area), 82% of them free before routing, the route laid 967 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-purbay` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-purbay` and the figures driver), force
 # research all: complete at round 4; steady after 9 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): h_electric_furnace 0.960: 0.960 / 0.956 /
 # 0.961; h_productivity_module 0.960: 0.960 / 0.956 / 0.961; out_a 1.785: 1.785 / 1.767 / 1.767;
@@ -22,8 +21,9 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest 9556a0db0fbd06d1
+digest ac4b7e721972e58b
 own .out_a 1.7667
 own .out_b 1.7667
 reason 2026-12-13 | round None to 4 | complete first at round 4 today
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
+reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

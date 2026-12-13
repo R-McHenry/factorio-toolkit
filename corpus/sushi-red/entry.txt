@@ -1,10 +1,10 @@
-# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 1. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 1. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
 # Admitted as before under the PROVISIONAL sushi rule (joining only, NOTES.md 'Sushi admission').
 # A test of the router: first complete at round 1; 2 nets (2 at the top level); box 182 cells (the
 # design's stated area), 88% of them free before routing, the route laid 26 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus sushi-red` and the figures driver), force research
+# Measured 2026-12-13 (corpus pass 22; `fk corpus sushi-red` and the figures driver), force research
 # none: complete at round 1; steady after 6 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): red 0.300: 0.300 / 0.300 / 0.300; a1.feed
 # 0.000: - / 0.300 / 0.300; a1.take 0.150: 0.150 / 0.150 / 0.150; a2.feed 0.000: - / 0.300 / 0.300;

@@ -1,12 +1,16 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted under the owner's rule (Lua mode 1.494 of the 1.51/s ask, 98.97%, was refused as short by
-# design under A7's 99%). Complete at round 4. f_gas_in now reads 103.04 of its 103.2/s meter
-# (oracle pass 19: the meter, not the tank's drawdown).
+# Admitted as in oracle pass 19, the same layout (Lua mode 1.494 of the 1.51/s ask, reported only).
+# Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
+# modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
+# (`@m.fluid1`/`@m.fluid2`), their `fluid` and `fx` parameters gone (M39); the plastic cell's net
+# names the inlet each plant used (m1.fin1, m2.fin2), the other is in no net; PlasCell without `ug`,
+# plas_cell.ent writing `$belt.underground` (M36). Elaborated before and after: the same entities,
+# ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 252 nets (8 at the top level); box 10998 cells
 # (the design's stated area), 78% of them free before routing, the route laid 940 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-pmbay` and the figures driver), force research
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-pmbay` and the figures driver), force research
 # all: complete at round 4; steady after 26 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 103.198: 103.198 / 94.556 /
 # 103.037; out 1.510: 1.510 / 1.494 / 1.511; s0n 2.580: 2.580 / 2.356 / 2.583; s0s 2.580: 2.580 /
@@ -20,6 +24,7 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest b8a5f2d467c7fcea
+digest 1a5866ca37c94a3b
 own .out 1.4944
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 101.1%)
+reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

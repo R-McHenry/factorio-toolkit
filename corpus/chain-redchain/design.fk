@@ -14,16 +14,16 @@
 box (0, 0) (53, 43)
 
 # A beacon of two speed modules.
-module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+module Beacon<speed = [speed-module-2 * 2]> box (-1, -1) (1, 1) {
   c = Literal<file="ents/beacon.ent"> @(0, 0)
-  set b: items = $speed
+  set b: modules = $speed
 }
 
 # One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
 # feeds it ends at `feed`, each with its own inserter.
-module Crafter<entity, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> box (-1, -1) (1, 1) {
+module Crafter<entity, recipe, mods = [productivity-module-2 * 2]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
 }
@@ -45,7 +45,7 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
 # One red science cell, 10 wide and 11 tall: a gear maker between two pack makers. Iron plates
 # on the west belt's left lane, copper on its right; packs down the east belt. One net carries
 # the belt to all three makers: each machine's `feed` takes only its own recipe's items from it.
-module SciCell<belt = express-transport-belt, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (0, 0) (9, 10) {
+module SciCell<belt = express-transport-belt, mods = [productivity-module-2 * 4]> box (0, 0) (9, 10) {
   c = Literal<file="ents/sci_cell.ent", belt=$belt> @(0, 0)
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 5)

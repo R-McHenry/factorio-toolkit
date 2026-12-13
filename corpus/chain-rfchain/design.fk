@@ -12,38 +12,38 @@
 box (0, 0) (149, 52)
 
 # A beacon of two speed modules.
-module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+module Beacon<speed = [speed-module-2 * 2]> box (-1, -1) (1, 1) {
   c = Literal<file="ents/beacon.ent"> @(0, 0)
-  set b: items = $speed
+  set b: modules = $speed
 }
 
 # One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
 # feeds it ends at `feed`, each with its own inserter.
-module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+module Crafter<entity = assembling-machine-3, recipe, mods = [productivity-module-2 * 4]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
 }
 
 # An assembler with a fluid input: the game's input pipe connection is the middle of its north
 # side (assembling-machine-3, fk/facts/data/fluidboxes.json).
-module FluidAsm<recipe, fluid, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+module FluidAsm<recipe, mods = [productivity-module-2 * 4]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=assembling-machine-3, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
-  port fin: in $fluid @(0, -1, n)
+  port fin: in @m.fluid1
 }
 
 # A chemical plant with three productivity modules: its second input connection, the east end
 # of its north side (the battery recipe joins both inputs into one box).
-module FluidChem<recipe, fluid, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}]}}]> box (-1, -1) (1, 1) {
+module FluidChem<recipe, mods = [productivity-module-2 * 3]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
-  port fin: in $fluid @(1, -1, n)
+  port fin: in @m.fluid2
 }
 
 # One electric furnace of a line, 10 wide and 3 tall: ore (or iron for steel) on both lanes up the
@@ -51,7 +51,7 @@ module FluidChem<recipe, fluid, mods = [{id: {name: "productivity-module-2"}, it
 module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
-  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[productivity-module-2 * 2]> @(6, 1)
   port ore_in: in $ore | $ore @(3, 2, s)
   port ore_out: out $ore | $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
@@ -97,36 +97,20 @@ module EngCell<belt = express-transport-belt> box (0, 0) (10, 10) {
   net o: e_in, eng.take -> e_out
 }
 
-# An electric engine cell, 11 wide and 4 tall, turned: lubricant up the west pipe, engines |
-# circuits up the belt at x=9, the electric engines down the belt at x=10. The pipe at (4, 1)
-# meets the assembler's input connection once turned (its north side faces west).
-module EECell<belt = express-transport-belt> box (0, 0) (10, 3) {
-  c = Literal<file="ents/fluid_cell.ent", belt=$belt, fx=4, fy=1> @(0, 0)
+# A fluid cell, 11 wide and 4 tall, turned: the fluid up the west pipe, two items (a lane each) up
+# the belt at x=9, the product down the belt at x=10. `machine` is the machine module (FluidAsm,
+# FluidChem: a module with a pipe port `fin` and the cell ports `feed` and `take`); the pipe at
+# (fx, fy) meets its input once turned (its north side faces west).
+module FluidCell<machine, recipe, fluid, a, b, out, fx, fy, belt = express-transport-belt> box (0, 0) (10, 3) {
+  c = Literal<file="ents/fluid_cell.ent", belt=$belt, fx=$fx, fy=$fy> @(0, 0)
   bc = Beacon @(1, 1)
-  u = FluidAsm<recipe=electric-engine-unit, fluid=lubricant> @(6, 1, rot 3)
-  port f_in: in lubricant @(3, 3, s)
-  port f_out: out lubricant @(3, 0, n)
-  port ab_in: in engine-unit | electronic-circuit @(9, 3, s)
-  port ab_out: out engine-unit | electronic-circuit @(9, 0, n)
-  port o_in: in electric-engine-unit @(10, 0, n)
-  port o_out: out electric-engine-unit @(10, 3, s)
-  net f: f_in -> f_out, u.fin
-  net x: ab_in -> ab_out, u.feed
-  net o: o_in, u.take -> o_out
-}
-
-# A battery cell, 11 wide and 4 tall: as the electric engine cell with a chemical plant on acid,
-# iron | copper up the belt at x=9; the pipe at (4, 0) meets the plant's input once turned.
-module BatCell<belt = express-transport-belt> box (0, 0) (10, 3) {
-  c = Literal<file="ents/fluid_cell.ent", belt=$belt, fx=4, fy=0> @(0, 0)
-  bc = Beacon @(1, 1)
-  u = FluidChem<recipe=battery, fluid=sulfuric-acid> @(6, 1, rot 3)
-  port f_in: in sulfuric-acid @(3, 3, s)
-  port f_out: out sulfuric-acid @(3, 0, n)
-  port ab_in: in iron-plate | copper-plate @(9, 3, s)
-  port ab_out: out iron-plate | copper-plate @(9, 0, n)
-  port o_in: in battery @(10, 0, n)
-  port o_out: out battery @(10, 3, s)
+  u = $machine<recipe=$recipe> @(6, 1, rot 3)
+  port f_in: in $fluid @(3, 3, s)
+  port f_out: out $fluid @(3, 0, n)
+  port ab_in: in $a | $b @(9, 3, s)
+  port ab_out: out $a | $b @(9, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
   net f: f_in -> f_out, u.fin
   net x: ab_in -> ab_out, u.feed
   net o: o_in, u.take -> o_out
@@ -162,8 +146,8 @@ module RFChain box (0, 0) (149, 51) {
   sa = Stack<cell=FurnCell, n=2, plate=steel-plate, ore=iron-plate, along=ore_out> @(80, 31)
   sb = Stack<cell=FurnCell, n=3, plate=steel-plate, ore=iron-plate, along=ore_out> @(90, 31)
   eng = Stack<cell=EngCell, n=2, along=in_out> @(100, 23)
-  ee = Stack<cell=EECell, n=3, along=ab_out> @(111, 30)
-  bat = Stack<cell=BatCell, n=4, along=ab_out> @(122, 30)
+  ee = Stack<cell=FluidCell, n=3, machine=FluidAsm, recipe=electric-engine-unit, fluid=lubricant, a=engine-unit, b=electronic-circuit, out=electric-engine-unit, fx=4, fy=1, along=ab_out> @(111, 30)
+  bat = Stack<cell=FluidCell, n=4, machine=FluidChem, recipe=battery, fluid=sulfuric-acid, a=iron-plate, b=copper-plate, out=battery, fx=4, fy=0, along=ab_out> @(122, 30)
   fr = Stack<cell=FrameCell, n=6, along=ab_out> @(137, 30)
   port cu_in: in copper-ore | copper-ore @(3, 51, s)
   port fe_in: in iron-ore | iron-ore @(13, 51, s)

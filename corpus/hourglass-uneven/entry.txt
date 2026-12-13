@@ -1,17 +1,16 @@
-# Status 2026-12-13 (oracle pass 19), force research none: NOT ADMITTED at round 1. Part 12 as the
+# Status 2026-12-13 (corpus pass 22), force research none: NOT ADMITTED at round 1. Part 12 as the
 # owner answered it (2026-12-13): the routed game against Lua mode at every consumer end, within
 # 95%, on a settled measurement; the judge's verdict and short by design are reported, not
 # conditions.
-# Not admitted: routed c6.fill 1.0 of Lua mode's 1.15/s (87%), c7.fill 1.1, and p0.take gives 2.2 of
-# its 2.4/s. Judge pass 16 admitted it at round 1 with p0 laid twice (a second hand onto its own
-# belt) under the fitted busy-lane rule; the judge now uses the plain bound (min of the hand's rate
-# and the lane's room; router pass 18, another worker), calls round 1 complete with p0 at 2.4/s, and
-# the router lays p0 once: the game drops 2.2/s (the busy-lane drop the fit had modelled). Measured
-# twice today, on the judge as of 06:15 and the router as of 06:38: the same. A judge fault at
-# p0.take and c6.fill (C5).
+# Not admitted, as in oracle pass 19 and on the router and judge after router pass 18 (fitted lane
+# rules out): round 1 is complete with p0 laid once, and the game gives c6.fill 1.0 of Lua mode's
+# 1.15/s (87%), c7.fill 1.1, p0.take 2.2 of its 2.4/s. The judge's plain busy-lane bound (min of the
+# hand's rate and the lane's room) grades p0 at 2.4/s where the game drops 2.2/s: a judge fault at
+# p0.take and c6.fill (C5). Judge pass 16 had admitted it with p0 laid twice under the fitted
+# busy-lane rule, now gone.
 # A test of the router: first complete at round 1; 1 nets (1 at the top level); box 315 cells (the
 # routed layout's bounds), 95% of them free before routing, the route laid 62 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-uneven` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus hourglass-uneven` and the figures driver), force
 # research none: complete at round 1; steady after 6 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 1.150: 1.150 / 1.150 / 1.150;
 # c1.fill 1.150: 1.150 / 1.150 / 1.150; c2.fill 1.150: 1.150 / 1.150 / 1.150; c3.fill 1.150: 1.150 /

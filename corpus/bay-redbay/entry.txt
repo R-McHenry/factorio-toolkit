@@ -1,17 +1,16 @@
-# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED on round 4's layout (no round
+# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED on round 4's layout (no round
 # complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
 # at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
 # design are reported, not conditions.
-# Admitted with full-speed asks restored: the measured g.feed rate=2.3/s on the twelve gear makers
-# is taken out (the owner, 2026-12-13: an end rate may come from a measurement, an interior one may
-# not), so each asks its nominal 14.02/s (10.79 on s2) again. No round is complete (the gear makers'
-# feeds 'can carry' about 2.6/s at hand 1, the furnace takes of the short copper and iron nets 0/s);
-# measured on round 4's layout: out_a / out_b 7.994 / 7.994 of Lua mode's 8.322/s (96.1%). With the
-# rate (oracle pass 15) it was complete at round 4 with the same 96%.
+# Admitted as in oracle pass 19, the same layout, with full-speed asks (no interior rate). No round
+# is complete (the gear makers' feeds ask 14.02/s at hand 1); measured on round 4's layout: out_a /
+# out_b 7.994 / 7.994 of Lua mode's 8.322/s (96.1%). Source rewritten in the language forms (corpus
+# pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38). Elaborated before and
+# after: the same entities, ports and nets (ports renamed where said).
 # A test of the router: complete at no round today (round 4's layout measured); 184 nets (6 at the
 # top level); box 7750 cells (the routed layout's bounds), 76% of them free before routing, the
 # route laid 439 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-redbay` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-redbay` and the figures driver), force
 # research none: NOT COMPLETE at any round; steady after 6 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): out_a 8.333: 8.333 / 8.322 / 7.994; out_b
 # 8.333: 8.333 / 8.322 / 7.994; s0n 6.000: 6.000 / 6.000 / 6.000; s0s 6.000: 6.000 / 6.000 / 6.000;
@@ -24,7 +23,7 @@ source design.fk
 layout layout.fkp
 research none
 game 2.1.27
-digest acaf391fd08391d8
+digest 3e35a35a1532858b
 own .out_a 8.3222
 own .out_b 8.3222
 reason 2026-12-12 | the products leave by each Stack's cell 0 ([0].pl_out, [0].r_out), not [-1] | every Stack grows north from its head, so [-1].pl_out was a mated port and the head's open end was named by no net
@@ -36,3 +35,4 @@ reason 2026-12-13 | round 4 to None | no round is complete today (the router and
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 96.1%)
 reason 2026-12-13 | g.feed rate=2.3/s taken out of SciCell's net a, full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided
 reason 2026-12-13 | g.feed rate=2.3/s taken out of SciCell's net a, full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided
+reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

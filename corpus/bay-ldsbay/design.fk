@@ -15,29 +15,30 @@
 box (0, 0) (131, 127)
 
 # A beacon of two speed modules.
-module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+module Beacon<speed = [speed-module-2 * 2]> box (-1, -1) (1, 1) {
   c = Literal<file="ents/beacon.ent"> @(0, 0)
-  set b: items = $speed
+  set b: modules = $speed
 }
 
 # One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
 # feeds it ends at `feed`, each with its own inserter.
-module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+module Crafter<entity = assembling-machine-3, recipe, mods = [productivity-module-2 * 4]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
 }
 
 # A chemical plant with three productivity modules and a fluid input: one of the two input
-# connections of its north side, the east end (fx = 1) or the west end (fx = -1); plastic joins
+# connections of its north side, the east end (`fin2`) or the west end (`fin1`); plastic joins
 # both inputs into one box, so either serves.
-module FluidChem<recipe, fluid, fx = 1, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}]}}]> box (-1, -1) (1, 1) {
+module FluidChem<recipe, mods = [productivity-module-2 * 3]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
-  port fin: in $fluid @($fx, -1, n)
+  port fin1: in @m.fluid1
+  port fin2: in @m.fluid2
 }
 
 # One electric furnace of a line, 10 wide and 3 tall: ore on both lanes up the west belt, plates
@@ -45,7 +46,7 @@ module FluidChem<recipe, fluid, fx = 1, mods = [{id: {name: "productivity-module
 module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
-  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[productivity-module-2 * 2]> @(6, 1)
   port ore_in: in $ore | $ore @(3, 2, s)
   port ore_out: out $ore | $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
@@ -61,12 +62,12 @@ module PlasCell<belt = express-transport-belt> box (0, 0) (10, 7) {
   c = Literal<file="ents/plas_cell.ent", belt=$belt> @(0, 0)
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 5)
-  m1 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas, fx=-1> @(6, 1, rot 3)
-  m2 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 5, rot 3)
+  m1 = FluidChem<recipe=plastic-bar> @(6, 1, rot 3)
+  m2 = FluidChem<recipe=plastic-bar> @(6, 5, rot 3)
   port gas_in: in petroleum-gas @(3, 7, s)
   port coal_in: in coal @(9, 7, s)
   port p_out: out plastic-bar @(10, 7, s)
-  net g: gas_in -> m1.fin, m2.fin
+  net g: gas_in -> m1.fin1, m2.fin2
   net k: coal_in -> m1.feed, m2.feed
   net p: m1.take, m2.take -> p_out
 }

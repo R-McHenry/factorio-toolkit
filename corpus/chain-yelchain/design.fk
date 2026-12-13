@@ -8,16 +8,16 @@
 box (0, 0) (23, 44)
 
 # A beacon of two speed modules.
-module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+module Beacon<speed = [speed-module-2 * 2]> box (-1, -1) (1, 1) {
   c = Literal<file="ents/beacon.ent"> @(0, 0)
-  set b: items = $speed
+  set b: modules = $speed
 }
 
 # One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
 # feeds it ends at `feed`, each with its own inserter.
-module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+module Crafter<entity = assembling-machine-3, recipe, mods = [productivity-module-2 * 4]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
 }

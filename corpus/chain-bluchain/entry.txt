@@ -1,13 +1,16 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted (as in corpus pass 17). coal_in and gas_in: the plastic plants draw less than their
-# full-speed asks (2.27 of 2.47, 45.4 of 49.4/s); with oracle pass 19's honest meter these are the
-# design's draw, the judge grading a capacity at full speed (A2), listed as judge faults at driver
-# ends.
+# Admitted as in oracle pass 19, the same layout (the route the router of pass 18 lays). coal_in and
+# gas_in: the plastic plants draw less than their full-speed asks, the judge grading a capacity at
+# full speed (A2), listed as judge faults at driver ends. Source rewritten in the language forms
+# (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38);
+# FluidChem/FluidAsm pipe ports at the machine's fluid box (`@m.fluid1`/`@m.fluid2`), their `fluid`
+# parameters gone (M39); PlasCell without `ug`, plas_cell.ent writing `$belt.underground` (M36).
+# Elaborated before and after: the same entities, ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 334 nets (6 at the top level); box 10200 cells
 # (the design's stated area), 76% of them free before routing, the route laid 701 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-bluchain` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus chain-bluchain` and the figures driver), force
 # research all: complete at round 4; steady after 35 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): blu 2.990: 2.990 / 3.000 / 2.994; coal_in
 # 2.472: 2.472 / 2.289 / 2.272; cu_in 9.282: 9.282 / 9.283 / 9.278; fe_in 18.224: 18.224 / 17.539 /
@@ -21,7 +24,8 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest 1996f3650a08e685
+digest 43f85058dcc3aa6a
 own .blu 3
 reason 2026-12-13 | admitted at round 4 | brought from the prototype's chain-bluchain, rewritten as fk source; measured by corpus17 drive.py: blu 2.989 of its own 3.000/s, steady
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.8%)
+reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

@@ -45,6 +45,7 @@ Decisions:
 - `7f9ccb8` s: the story: which smelter belts turn red is decided in build.py; smaller stocks; the iron net is no longer `any`; earlier poles go into the covers as plain input with their wires.
 - `305271a` s, from Rory's answers 4 and 8: F1's three fitted rows replaced by the plain bound (a drop onto a busy lane delivers at most the lesser of its rate and the lane's room; pick-ups are first come first served); the fitted formulas are out of the judge and router, their game measurements kept in `tools\measurements\lanes\`. N8: the router lays unfiltered hands from a sushi net, filtering is the player's by circuit; no router filtering built.
 - `305271a` s, PROPOSALS, code runs ahead, not in SPEC (router pass 18): (a) N3: in a net of several items every driver reaches every consumer of an item it gives; (b) A4/P1: a net of several items asks of its connections together no more than the sum over its items of the lesser of supply and need; (c) A5: a module's own edge port owed nothing, joined by no outer net, supplies only on the lanes its net's hands fill (better: nothing, needs fk\asks); (d) J7: a port named by several nets is where they meet only where it drives one and consumes another, otherwise it is one end of them all; (e) language, not built: join nets at a pair port lane by lane (would route chain-purchain's stone apart from its steel). Router calls: two one-lane same-item lines over a lane's capacity are laid as a pair; tier sized on the fullest lane; H4 host grows from its seeds (the rider then gets its own belt). [Router and judge against the corpus pass 17 faults]
+- `HEAD-C22` s: corpus entries rewritten to M36-M39 (20 entries; elaboration identical), all 33 re-measured on today's code: 30 admitted; not admitted chain-puchain, bay-pubay (routed 0, a belt with input on one lane and output on the other is refused), hourglass-uneven (87%). `docs\TEST-MAP.md` is now generated from the current suite by `tools\test_map.py` (the old file mapped the prototype's tests); promises no test names: D1 D3 G1 R5 T1 B1 B2 B14 V1-V9 M15 Y15 Y16 Z1-Z4. [Corpus pass 22]
 
 ## Shape
 
@@ -1978,3 +1979,42 @@ M39 (not in SPEC.md yet); the code and tests name those ids.
   `_lines_lane_need`, and lanes chosen otherwise), mod-redmod, hourglass-uneven (p0's second hand
   gone with the fitted busy-lane rule). Every admitted entry still routes complete at its
   recorded round on its admitted source; the other 16 lay the same pieces.
+
+## Corpus pass 22: the language forms in the corpus, all 33 re-measured, the test map generated (2026-12-13)
+
+- **Forms applied (M36-M39), mechanically.** M38 (`[NAME * N]` lists, `set X: modules = $p`) on
+  the 20 beaconed entries; M39 (FluidChem/FluidAsm ports at `@m.fluid1`/`@m.fluid2`, `fluid` and
+  `fx` gone) on the 11 with those modules; M37 (EECell + BatCell -> one FluidCell with
+  `machine=FluidAsm|FluidChem`) on chain-rfchain and bay-rfbay; M36 (PlasCell without `ug`,
+  plas_cell.ent writing `$belt.underground`) on chain-bluchain, bay-blubay, bay-pmbay, mod-redmod,
+  chain-pmchain. The lang21 edit diffs were re-applied to the current files with `patch` (all
+  clean; the current designs, bay-redbay's and mod-engmod's lost interior rates included, kept
+  their own text) and cross-checked against lang21's rewrite scripts run on the current text: the
+  same result. Elaborated before and after (scratch corp22 `dump.py`, `strict.py`): all 33 with
+  identical entities, nets identical after the port renames, ports identical apart from the
+  renamed names, no new port in a net, findings identical; instance parameters differ. Renames:
+  where FluidChem chose its inlet with `fx` (efbay, ldsbay, pmbay, pubay, puchain) the plastic
+  cell's net names `m1.fin1`, `m2.fin2`, the other inlet in no net. Nothing was left undone.
+  Decided here: the FluidChem comment "(fx = 1) ... (fx = -1)" in those five reads "(`fin2`) ...
+  (`fin1`)".
+- **Re-measured, all 33** (game 2.1.27; the figures driver, scratch corp22 `drive.py`, then
+  `apply.py`/`update.py` storing by the owner's rule, then `fk corpus NAME --root C:\fk\corpus`
+  for each against the stored own figures; three at a time). 30 of 33 meet part 12, the same 30
+  as oracle pass 19; not admitted: chain-puchain and bay-pubay (routed 0: the PU lines' lane pair,
+  red circuits in on one lane and units out on the other, still refused after the lane-pair
+  work, "its route would put items on another net's lane"), hourglass-uneven (routed 87% at
+  c6.fill on round 1; the judge's plain busy-lane bound grades p0.take 2.4/s, the game 2.2).
+  Every routed layout but one equals the stored one byte for byte, so oracle pass 19 had already
+  stored what today's router lays; bay-efbay is complete at round 4 again (no round in pass 19)
+  and its round-4 layout is stored (98.5% of Lua mode). No own figure changed. The `fk corpus`
+  line agrees with the driver's admission for every entry. Each entry's status comment is
+  rewritten (no "predate the lane-pair fix" left outside the reason history); the 20 rewritten
+  designs carry a reason for the new digest.
+- **docs\TEST-MAP.md is now generated** (`tools\test_map.py`, `--check`;
+  tests\test_test_map.py, D2). It maps the suite as it stands, not the prototype's tests: the old
+  hand-made map of the prototype's 3666 tests is replaced (a copy in scratch corp22
+  `TEST-MAP.prev.md`). Decided here: a test's ids are the `_`-separated words of its name that
+  are SPEC ids plus the ids its own docstring names (`promises.mentions`, ranges included); a
+  module docstring's ids are listed per file but do not count as a test of them. Read with `ast`,
+  nothing imported. Today: 84 files, 1466 tests, 253 promises, 229 named by a test; no test names
+  D1 D3 G1 R5 T1 B1 B2 B14 V1-V9 M15 Y15 Y16 Z1-Z4.

@@ -1,19 +1,20 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED on round 4's layout (no round
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED on round 4's layout (no round
 # complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
 # at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
 # design are reported, not conditions.
-# Admitted: the routed game gives out 3.389 of Lua mode's 3.400/s (99.7%); in corpus pass 17 it gave
-# 3.211 (94.4%: CuA's and CuB's plates side-loaded onto one lane of LDS-A's copper belt, which the
-# judge read as 27.8/s and the game carried at about 15.9/s). Today's router lays that join
-# otherwise; no round is complete today (complete at round 4 in corpus pass 17; today the furnace
-# takes of the short iron nets, e.g. c1/fea/0/f.take, 'can carry 0/s'); measured on round 4's
-# layout. f_gas_in reads its 116.184/s meter (the plastic plants at full speed; Lua mode 100.1).
-# These figures PREDATE the lane-pair fix another worker is making in fk\router and fk\judge (not
-# landed when measured); this entry's verdict depends on it.
+# Admitted as in oracle pass 19, the same layout, on the code after the lane-pair work: out 3.389 of
+# Lua mode's 3.400/s (99.7%). No round is complete (furnace takes of the short iron nets, e.g.
+# c1/fea/0/f.take, 'can carry 0/s'); measured on round 4's layout. f_gas_in reads its 116.184/s
+# meter (the plastic plants at full speed; Lua mode 100.1). Source rewritten in the language forms
+# (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38);
+# FluidChem/FluidAsm pipe ports at the machine's fluid box (`@m.fluid1`/`@m.fluid2`), their `fluid`
+# and `fx` parameters gone (M39); the plastic cell's net names the inlet each plant used (m1.fin1,
+# m2.fin2), the other is in no net. Elaborated before and after: the same entities, ports and nets
+# (ports renamed where said).
 # A test of the router: complete at no round today (round 4's layout measured); 634 nets (10 at the
 # top level); box 15576 cells (the design's stated area), 73% of them free before routing, the route
 # laid 1357 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-ldsbay` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-ldsbay` and the figures driver), force
 # research all: NOT COMPLETE at any round; steady after 10 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 116.184: 116.184 / 100.111 /
 # 116.184; out 3.400: 3.400 / 3.400 / 3.389; s0n 2.905: 2.905 / 2.533 / 2.906; s0s 2.905: 2.905 /
@@ -28,7 +29,8 @@ source design.fk
 layout layout.fkp
 research all
 game 2.1.27
-digest 200d858c028ac17b
+digest d6c85f0fd087778d
 own .out 3.4
 reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.7%)
+reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

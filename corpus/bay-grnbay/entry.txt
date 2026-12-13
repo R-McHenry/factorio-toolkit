@@ -1,14 +1,13 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted under the owner's rule: Lua mode makes 7.350/s of the 7.5125/s ask (97.8%, reported only)
-# and the route matches Lua mode. The first figures run of this pass (about 05:30, the router and
-# judge mid-change under another worker's uncommitted lane-pair work) found no complete round; `fk
-# corpus` an hour later and the figures run after it found the round below, and the layout stored is
-# that run's.
+# Admitted as in oracle pass 19, the same layout: Lua mode makes 7.350/s of the 7.5125/s ask (97.8%,
+# reported only) and the route matches Lua mode. Source rewritten in the language forms (corpus pass
+# 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38). Elaborated before and after:
+# the same entities, ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 336 nets (6 at the top level); box 12648 cells
 # (the design's stated area), 80% of them free before routing, the route laid 679 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-grnbay` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-grnbay` and the figures driver), force
 # research all: complete at round 4; steady after 12 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): out_a 7.512: 7.512 / 7.350 / 7.361; out_b
 # 7.512: 7.512 / 7.350 / 7.378; s0n 5.277: 5.277 / 5.278 / 5.278; s0s 5.277: 5.277 / 5.278 / 5.278;
@@ -21,10 +20,11 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest 5a7ed9351ce707ff
+digest d15f64ede7a45034
 own .out_a 7.35
 own .out_b 7.35
 reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.5%)
 reason 2026-12-13 | round None to 4 | complete first at round 4 today
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.2%)
+reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

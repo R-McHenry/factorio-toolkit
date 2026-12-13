@@ -15,8 +15,8 @@ pipe 3,0
 pipe 4,0
 pipe 4,4
 $belt 9,7 N
-$ug 9,6 N ug=in
-$ug 9,1 N ug=out
+$belt.underground 9,6 N ug=in
+$belt.underground 9,1 N ug=out
 coal_n: inserter 8,1 E
 coal_s: inserter 8,6 E
 $belt 9,2 S

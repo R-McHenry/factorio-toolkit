@@ -1,10 +1,10 @@
-# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as before (corpus pass 14).
+# Admitted as before.
 # A test of the router: first complete at round 4; 1 nets (1 at the top level); box 1512 cells (the
 # routed layout's bounds), 96% of them free before routing, the route laid 435 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-32to32` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus hourglass-32to32` and the figures driver), force
 # research none: complete at round 4; steady after 6 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 2.000: 2.000 / 2.000 / 2.000;
 # c1.fill 2.000: 2.000 / 2.000 / 2.000; c10.fill 2.000: 2.000 / 2.000 / 2.000; c11.fill 2.000: 2.000

@@ -1,10 +1,12 @@
-# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as before (corpus pass 14).
+# Admitted as before, the same layout. Source rewritten in the language forms (corpus pass 22):
+# module lists as `[NAME * N]` with `set X: modules = $p` (M38). Elaborated before and after: the
+# same entities, ports and nets (ports renamed where said).
 # A test of the router: first complete at round 4; 169 nets (5 at the top level); box 3960 cells
 # (the design's stated area), 77% of them free before routing, the route laid 427 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-yelbay` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-yelbay` and the figures driver), force
 # research all: complete at round 4; steady after 6 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): b_rf_in 3.462: 3.462 / 3.461 / 3.461;
 # h_lds 10.386: 10.386 / 10.383 / 10.383; h_pu 6.924: 6.924 / 6.928 / 6.922; out_a 6.439: 6.439 /
@@ -17,8 +19,9 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest dc5fa86e3be9a1ad
+digest 380826bedc610aa0
 own .out_a 6.4667
 own .out_b 6.4333
 reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 97.9%)
+reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

@@ -1825,19 +1825,19 @@ e ~c1/cu5/b11 transport-belt 91,36 net=c1/cu5
 e ~c1/cu5/b12 transport-belt 91,35 E net=c1/cu5
 e ~c1/cu5/b13 transport-belt 92,35 E net=c1/cu5
 e ~c1/cu5/b14 transport-belt 93,35 net=c1/cu5
-e ~c1/fs/b0 fast-transport-belt 13,35 E net=c1/fs
-e ~c1/fs/b1 fast-transport-belt 14,35 E net=c1/fs
-e ~c1/fs/b2 fast-transport-belt 15,35 E net=c1/fs
-e ~c1/fs/b3 fast-transport-belt 17,35 net=c1/fs
-e ~c1/fs/b4 fast-transport-belt 17,36 E net=c1/fs
-e ~c1/fs/b5 fast-transport-belt 18,36 net=c1/fs
-e ~c1/fs/b6 fast-transport-belt 18,35 E net=c1/fs
-e ~c1/fs/b7 fast-transport-belt 19,35 E net=c1/fs
-e ~c1/fs/b8 fast-transport-belt 20,35 E net=c1/fs
-e ~c1/fs/b9 fast-transport-belt 27,35 net=c1/fs
-e ~c1/fs/s0 fast-splitter 16,36 E net=c1/fs
-e ~c1/fs/u0 fast-underground-belt 21,35 E net=c1/fs ug=in
-e ~c1/fs/u1 fast-underground-belt 26,35 E net=c1/fs ug=out
+e ~c1/fs/b0 express-transport-belt 13,35 E net=c1/fs
+e ~c1/fs/b1 express-transport-belt 14,35 E net=c1/fs
+e ~c1/fs/b2 express-transport-belt 15,35 E net=c1/fs
+e ~c1/fs/b3 express-transport-belt 17,35 net=c1/fs
+e ~c1/fs/b4 express-transport-belt 17,36 E net=c1/fs
+e ~c1/fs/b5 express-transport-belt 18,36 net=c1/fs
+e ~c1/fs/b6 express-transport-belt 18,35 E net=c1/fs
+e ~c1/fs/b7 express-transport-belt 19,35 E net=c1/fs
+e ~c1/fs/b8 express-transport-belt 20,35 E net=c1/fs
+e ~c1/fs/b9 express-transport-belt 27,35 net=c1/fs
+e ~c1/fs/s0 express-splitter 16,36 E net=c1/fs
+e ~c1/fs/u0 express-underground-belt 21,35 E net=c1/fs ug=in
+e ~c1/fs/u1 express-underground-belt 26,35 E net=c1/fs ug=out
 e ~c1/green1|c1/p1/p/b0 fast-transport-belt 87,35 net=c1/green1|c1/p1/p
 e ~c1/green1|c1/p1/p/lb0 fast-transport-belt 73,35 E net=c1/green1
 e ~c1/green1|c1/p1/p/lb1 fast-transport-belt 74,35 E net=c1/green1
@@ -1965,19 +1965,19 @@ e ~c2/cu5/b11 transport-belt 91,100 net=c2/cu5
 e ~c2/cu5/b12 transport-belt 91,99 E net=c2/cu5
 e ~c2/cu5/b13 transport-belt 92,99 E net=c2/cu5
 e ~c2/cu5/b14 transport-belt 93,99 net=c2/cu5
-e ~c2/fs/b0 fast-transport-belt 13,99 E net=c2/fs
-e ~c2/fs/b1 fast-transport-belt 14,99 E net=c2/fs
-e ~c2/fs/b2 fast-transport-belt 15,99 E net=c2/fs
-e ~c2/fs/b3 fast-transport-belt 17,99 net=c2/fs
-e ~c2/fs/b4 fast-transport-belt 17,100 E net=c2/fs
-e ~c2/fs/b5 fast-transport-belt 18,100 net=c2/fs
-e ~c2/fs/b6 fast-transport-belt 18,99 E net=c2/fs
-e ~c2/fs/b7 fast-transport-belt 19,99 E net=c2/fs
-e ~c2/fs/b8 fast-transport-belt 20,99 E net=c2/fs
-e ~c2/fs/b9 fast-transport-belt 27,99 net=c2/fs
-e ~c2/fs/s0 fast-splitter 16,100 E net=c2/fs
-e ~c2/fs/u0 fast-underground-belt 21,99 E net=c2/fs ug=in
-e ~c2/fs/u1 fast-underground-belt 26,99 E net=c2/fs ug=out
+e ~c2/fs/b0 express-transport-belt 13,99 E net=c2/fs
+e ~c2/fs/b1 express-transport-belt 14,99 E net=c2/fs
+e ~c2/fs/b2 express-transport-belt 15,99 E net=c2/fs
+e ~c2/fs/b3 express-transport-belt 17,99 net=c2/fs
+e ~c2/fs/b4 express-transport-belt 17,100 E net=c2/fs
+e ~c2/fs/b5 express-transport-belt 18,100 net=c2/fs
+e ~c2/fs/b6 express-transport-belt 18,99 E net=c2/fs
+e ~c2/fs/b7 express-transport-belt 19,99 E net=c2/fs
+e ~c2/fs/b8 express-transport-belt 20,99 E net=c2/fs
+e ~c2/fs/b9 express-transport-belt 27,99 net=c2/fs
+e ~c2/fs/s0 express-splitter 16,100 E net=c2/fs
+e ~c2/fs/u0 express-underground-belt 21,99 E net=c2/fs ug=in
+e ~c2/fs/u1 express-underground-belt 26,99 E net=c2/fs ug=out
 e ~c2/green1|c2/p1/p/b0 fast-transport-belt 87,99 net=c2/green1|c2/p1/p
 e ~c2/green1|c2/p1/p/lb0 fast-transport-belt 73,99 E net=c2/green1
 e ~c2/green1|c2/p1/p/lb1 fast-transport-belt 74,99 E net=c2/green1

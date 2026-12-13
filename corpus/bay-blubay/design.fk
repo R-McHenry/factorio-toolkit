@@ -16,28 +16,28 @@
 box (0, 0) (179, 127)
 
 # A beacon of two speed modules.
-module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+module Beacon<speed = [speed-module-2 * 2]> box (-1, -1) (1, 1) {
   c = Literal<file="ents/beacon.ent"> @(0, 0)
-  set b: items = $speed
+  set b: modules = $speed
 }
 
 # One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
 # feeds it ends at `feed`, each with its own inserter.
-module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+module Crafter<entity = assembling-machine-3, recipe, mods = [productivity-module-2 * 4]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
 }
 
 # A chemical plant with three productivity modules and a fluid input: its second input
 # connection, the east end of its north side (plastic joins both inputs into one box).
-module FluidChem<recipe, fluid, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}]}}]> box (-1, -1) (1, 1) {
+module FluidChem<recipe, mods = [productivity-module-2 * 3]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
-  set m: items = $mods
+  set m: modules = $mods
   port feed: in @cells box (-1, -1) (1, 1)
   port take: out @cells box (-1, -1) (1, 1)
-  port fin: in $fluid @(1, -1, n)
+  port fin: in @m.fluid2
 }
 
 # One electric furnace of a line, 10 wide and 3 tall: ore (or iron for steel) on both lanes up the
@@ -45,7 +45,7 @@ module FluidChem<recipe, fluid, mods = [{id: {name: "productivity-module-2"}, it
 module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
-  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[productivity-module-2 * 2]> @(6, 1)
   port ore_in: in $ore | $ore @(3, 2, s)
   port ore_out: out $ore | $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
@@ -99,12 +99,12 @@ module RedCell<belt = express-transport-belt> box (0, 0) (10, 10) {
 # coal (up the belt at x=9), the plastic out on the south edge at x=10. Every port is on the south
 # edge. Its carriers are the old chain's: the north plant's plastic leaves by a fast inserter, the
 # south plant's by two long-handed ones (mod-redmod's plastic cell has one long-handed each).
-module PlasCell<belt = express-transport-belt, ug = express-underground-belt> box (0, 0) (10, 7) {
-  c = Literal<file="ents/plas_cell.ent", belt=$belt, ug=$ug> @(0, 0)
+module PlasCell<belt = express-transport-belt> box (0, 0) (10, 7) {
+  c = Literal<file="ents/plas_cell.ent", belt=$belt> @(0, 0)
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 5)
-  m1 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 1, rot 3)
-  m2 = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 5, rot 3)
+  m1 = FluidChem<recipe=plastic-bar> @(6, 1, rot 3)
+  m2 = FluidChem<recipe=plastic-bar> @(6, 5, rot 3)
   port gas_in: in petroleum-gas @(3, 7, s)
   port coal_in: in coal | coal @(9, 7, s)
   port p_out: out plastic-bar @(10, 7, s)
@@ -200,7 +200,7 @@ module EngMod box (0, 0) (73, 39) {
   e2 = Stack<cell=Asm3Cell, n=4, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit, along=ab_out> @(0, 31)
   e1 = Stack<cell=Asm3Cell, n=5, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit, along=ab_out> @(11, 31)
   pipe = Stack<cell=Asm1Cell, n=1, recipe=pipe, a=iron-plate, out=pipe, mods=[], feeder=fast-inserter, ents="ents/asm1_cell2.ent", along=ab_out> @(22, 31)
-  gear = Stack<cell=Asm1Cell, n=1, recipe=iron-gear-wheel, a=iron-plate, out=iron-gear-wheel, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], feeder=fast-inserter, along=ab_out> @(33, 31)
+  gear = Stack<cell=Asm1Cell, n=1, recipe=iron-gear-wheel, a=iron-plate, out=iron-gear-wheel, mods=[productivity-module-2 * 4], feeder=fast-inserter, along=ab_out> @(33, 31)
   st = Stack<cell=FurnCell, n=9, plate=steel-plate, ore=iron-plate, along=ore_out> @(44, 32)
   fes = Stack<cell=FurnCell, n=8, plate=iron-plate, ore=iron-ore, along=ore_out> @(54, 32)
   fe = Stack<cell=FurnCell, n=5, plate=iron-plate, ore=iron-ore, along=ore_out> @(64, 32)

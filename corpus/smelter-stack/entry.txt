@@ -1,15 +1,12 @@
-# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 2. Part 12 as the owner
+# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 2. Part 12 as the owner
 # answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
 # settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted. The slow coal fill no longer stops the measure early (oracle pass 19: machines idle for
-# want of a driver's item hold the measurement while that item's stock still moves); steady after 19
-# windows, box1 7.178 against Lua mode's 7.272. ore3.take judge 2.5 / oracle 2.294 is the
-# full-speed-ask case (judge pass 16): the ore net asks the furnaces' nominal 7.5/s while box1 caps
-# them at 7.2/s. Re-run on the judge with the plain busy-lane bound (router pass 18): round 2, the
-# same figures.
+# Admitted as in oracle pass 19 (the same layout, round 2). ore3.take judge 2.5 / oracle 2.294 is
+# the full-speed-ask case: the ore net asks the furnaces' nominal 7.5/s while box1 caps them at
+# 7.2/s.
 # A test of the router: first complete at round 2; 72 nets (3 at the top level); box 574 cells (the
 # routed layout's bounds), 61% of them free before routing, the route laid 77 cells.
-# Measured 2026-12-13 (oracle pass 19; `fk corpus smelter-stack` and the figures driver), force
+# Measured 2026-12-13 (corpus pass 22; `fk corpus smelter-stack` and the figures driver), force
 # research none: complete at round 2; steady after 19 windows of 3600 ticks.
 # Ends, asked: judge / Lua mode / routed oracle (items/s): box1.fill 7.200: 7.200 / 7.272 / 7.178;
 # coal1.take 0.540: 0.540 / 0.539 / 0.539; ore1.take 2.500: 2.500 / 2.494 / 2.500; ore2.take 2.500:
