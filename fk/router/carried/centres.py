@@ -174,6 +174,33 @@ def tiles_of(cat, e: Entity):
     return cat.tiles(e.name, float(e.x), float(e.y), e.dir if e.dir is not None else 0)
 
 
+# -- cells beside centres (the router rework: readers move to these, then the storage flips) -------
+
+def at(cat, key, name, cell, d=None, attrs=None) -> Entity:
+    """A row made from its origin ``cell`` (the centre worked out from it, as the old rows held
+    one: a whole number as an int)."""
+    x, y = cat.centre_of(name, cell, d)
+    return Entity(key, name, _plain(x), _plain(y), d, {} if attrs is None else attrs)
+
+
+def cell_of(cat, e) -> tuple:
+    """A row's origin cell (G11)."""
+    return cat.origin_of(e.name, e.x, e.y, e.dir)
+
+
+def centre_key(cat, e) -> tuple:
+    """The (x, y) the router's rows held before cells: its game centre. Kept only where the old
+    code sorted, keyed or measured by it, so every old order stays (U4)."""
+    return (e.x, e.y)
+
+
+def centre_tile(cat, e) -> tuple:
+    """The cell under a row's centre (``floor`` of :func:`centre_key`): its origin for an odd
+    size, the cell east or south of the middle line for an even one, whichever way it faces."""
+    import math
+    return (math.floor(e.x), math.floor(e.y))
+
+
 def extent(lay, margin=0):
     """A layout's frame, its last column and row left out, grown by ``margin`` on the sides the
     frame reaches behind the origin and on the east and south."""
