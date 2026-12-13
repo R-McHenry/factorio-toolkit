@@ -197,7 +197,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         findings.append(Finding("unrouted", fn.net, f"no route: {reason}", step="judge", cls=cls,
                                 advice=bound))
     if not ok:
-        reached = any(True for _ in missing) and len(missing) < max(1, len(drivers) * len(consumers))
+        reached = len(missing) < max(1, len(drivers) * len(consumers))
         what = "; ".join(f"{d} -> {c}: {w}" for d, c, w in missing[:4])
         more = len(missing) - 4
         if more > 0:
@@ -250,7 +250,7 @@ def _line(jn, rows) -> str:
                if not short else ""))
     if jn.cls:
         bits.append(f"{jn.cls}" + (f" ({jn.bound})" if jn.bound else "")
-                    + (f" at {jn.where}" if jn.where else ""))
+                    + (f" [{jn.where}]" if jn.where else ""))
     if not bits:
         return head + f"complete, {jn.got:.3g}/s of {jn.asked:.3g}/s"
     return head + "; ".join(bits)

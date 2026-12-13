@@ -344,7 +344,10 @@ def usable(lg, net) -> set:
 def reach(lg, start, ok=None) -> set:
     """Every lane node items from ``start`` (nodes) can come to: along every edge, each lane as
     the physics says; a machine takes items in and passes none on (unless it is the start).
-    ``ok(node id)`` limits what may be entered."""
+    ``ok`` (a set of node ids or a function of one) limits what may be entered."""
+    if ok is not None and not callable(ok):
+        allowed = ok
+        ok = allowed.__contains__
     seen, todo = set(), deque()
     for s in start:
         if s in lg.nodes:

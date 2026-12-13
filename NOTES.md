@@ -145,3 +145,13 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   (Q4). Beacon modules are the attribute `modules="a,b"`.
 - Ties break by distance from the centroid of what is still unserved, then y, then x; the last
   two are not rotation-invariant (G26, marked with TEST lines).
+
+### Nominal rates (A2, M20)
+- A machine's modules are read from the entity attribute `modules` (`a|b|c`), else the
+  blueprint-form `items`; `recipe`, `quality`, `fuel`, `resource` (drills: the ground is data,
+  Z1), `yield` or `rate` (wells, offshore pumps) are the other attributes read.
+- Beacons: each gives its distribution effectivity times its modules' effects; the sum is times
+  1/sqrt(n) for n beacons in reach. The profile is a formula in `fk/asks/nominal.py`, not a
+  measured fact yet (F2). Speed floors at 0.2; productivity caps at the recipe's maximum.
+- A lab, a drill with no `resource`, a well with no `yield`, an offshore pump with no `rate`
+  give no rates: the port's ask is then by policy or written.

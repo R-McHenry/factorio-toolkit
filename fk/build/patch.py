@@ -57,8 +57,15 @@ def patch(layout, design, name: str, *, module: str, cell, expect: str, set=None
 
 
 def _type(e, catalog):
-    # STUB: the catalog's entity type of e.name
-    return None
+    """The catalog's entity type of ``e.name`` (a patch may expect a type, B14); None when the
+    catalog does not know the name."""
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    try:
+        return catalog.entity(e.name).get("type")
+    except KeyError:
+        return None
 
 
 def _miss(name):

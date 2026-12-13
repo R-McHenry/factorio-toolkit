@@ -332,10 +332,9 @@ def connected(lane_graph, flat_net) -> tuple:
                      mode, level, ok)
         by_key_d = {k: p for p, k in dk.items()}
         by_key_c = {k: p for p, k in ck.items()}
-        if mode == "reach" or True:
-            for d, c in res["none"]:
-                missing.append((by_key_d.get(d, d), by_key_c.get(c, c),
-                                f"{mode} {level}: its items reach no feed of the consumer"))
+        for d, c in res["none"]:
+            missing.append((by_key_d.get(d, d), by_key_c.get(c, c),
+                            f"{mode} {level}: its items reach no feed of the consumer"))
         for d, c, belt, side in res["one_lane"]:
             missing.append((by_key_d.get(d, d), by_key_c.get(c, c),
                             f"{mode} lane: only the {side} lane of {belt} gets its items"))
