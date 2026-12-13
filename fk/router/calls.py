@@ -71,7 +71,7 @@ def _judge_for(design, layout, table, catalog, whole=False):
     with ``only``: the same flattening, carriers and lanes, each net graded alone) without the
     flattening, the carrier graph and the lane graph made again for every net (a 46-net bay:
     18 s of readings)."""
-    from .crossing import judge_net as judged, net_met
+    from .readings import judge_net as judged, net_met
     from .standing import _satisfied
     held = []
 
@@ -107,7 +107,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     # TEST: U1 a unit taken from the store is identical to routing it fresh
     # TEST: U3 a change re-routes only the units whose inputs changed
     from ..build import content
-    from . import crossing
+    from . import tiers as tiersmod, unit as unitmod
     catalog = _catalog(catalog)
     units = tuple(units)
     with timing.span("plan (standing routes judged)"):
@@ -135,8 +135,8 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         # the key covers what the search reads: the asks, the options, the standing pieces and
         # the ground (U2)
         with timing.span("prepare (to_carried, key)"):
-            prep = crossing.prepare(design, plan.layout, table, unit, searched, records, options,
-                                    catalog, plan, units)
+            prep = unitmod.prepare(design, plan.layout, table, unit, searched, records, options,
+                                   catalog, plan, units)
         key = prep.key
     else:
         key = content.key("route_unit", unit, plan, tuple(records))
@@ -144,7 +144,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     if got is not None:
         layout_out, rows, urec = _unpack(got, plan.layout, catalog)
     elif searched:
-        layout_out, rows, urec, found, finished = crossing.route_unit(
+        layout_out, rows, urec, found, finished = unitmod.route_unit(
             design, plan.layout, table, unit, searched, records, options, stop=stop,
             progress=progress, catalog=catalog, plan=plan, units=units, prepared=prep)
         # a net the player's own entities join short of its ask, where the router could add
@@ -176,7 +176,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     recs += list(rows)
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
     with timing.span("retier (final)"):
-        layout_out = crossing.retier(layout_out, list(mine.values()), options, catalog, served,
+        layout_out = tiersmod.retier(layout_out, list(mine.values()), options, catalog, served,
                                      design)
     # B8: every net of the unit says what became of it, a kept, held or skipped one too
     for r in sorted(recs, key=lambda r: r.net):
