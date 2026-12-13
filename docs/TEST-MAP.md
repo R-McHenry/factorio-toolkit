@@ -698,3 +698,36 @@ All of these are old-language source or old-form records. None was copied this r
 | Recorded readings | `out\lab-lanes.json`, `out\lab-lanes-oracle.json`, `out\onto-belt-oracle.json`, `out\laptop-server\recipeboxes-*.json`, `out\vision-check\` are written by the tools and are not in the folder | | |
 | Already in `C:\fk` | `C:\fk\corpus\` (`bay-redbay`, `hourglass-8to8`, `smelter-stack`, each `entry.txt` + `design.fk` + layout), `C:\fk\story\` (iron story: `iron.fk`, `cells.fk`, `build.py`, `play.py`, `plan.txt`, `ground.py`) | the new corpus runner `fk\corpus` | NOTES.md: the story is the project's one main test case |
 | Game program | `C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe` 2.1.27 | all game checks and the oracle | the checks' docstrings name 2.0.77 |
+
+## 7. Second batch: the planner and the game side
+
+Brought in for parts 15 and 18, the oracle and the corpus. Rewritten against the new interfaces or written fresh (class C) where the old tests drove the old forms: `test_sim.py`'s timing tests (A) became scheduler tests driven look by look; `test_apply`, `test_paste`, `test_own`, `test_placements`, `test_cleanpaste`, `test_settings*`, `test_probe`, `test_look`, `test_walk`, `test_stock` (C) became fake-link tests of `fk.game`; `test_corpus.py` (C) became admit/entry/rounds tests on scripted figures. Nothing needs a game except `test_game_live.py`.
+
+Helpers (no tests): `tests\_fake_link.py` (`FakeGame`: a `fk.game.game.Game` over a fake RCON that keeps every Lua text and answers each call from a reply scripted by its Lua file; read dumps in `lua/read.lua`'s shape), `tests\_fake_planner.py` (`FakePlanner`: the same, free like the planner, with `run_to`, `speed`, save states and the sample Lua answered from functions of the tick), `tests\_oracle_fakes.py` (designs, ask rows, judge rows, measurements, `WindowOracle` with scripted windows).
+
+| File | Tests | xfail | Promises named |
+|---|---|---|---|
+| `tests\test_planner_play.py` | 102 | 1 | K1 K2 K3 K4 K6 K7 K8 K9 K11 K12 K14 K16 K17 K18 K19 K20 K21 K22 X10 X11 X12 X14 X15 X17 X18 |
+| `tests\test_planner_record.py` | 51 | 1 | K5 K6 K10 K11 K12 K13 K17 K19 K20 K22 K23 X17 |
+| `tests\test_game_read.py` | 14 | 0 | X1 X2 X3 X15 G7 |
+| `tests\test_game_views.py` | 17 | 0 | X2 X3 X4 X5 X6 X17 G17 L2 |
+| `tests\test_game_compare.py` | 29 | 1 | X1 X7 X8 X9 K21 Y17 L4 M20 G17 |
+| `tests\test_game_record.py` | 10 | 0 | X11 X17 L2 G17 |
+| `tests\test_game_write.py` | 47 | 0 | X10 X11 X12 X13 X14 X15 X16 X17 X18 K17 Y14 |
+| `tests\test_oracle_report.py` | 39 | 0 | O1 O2 O3 O4 O5 O7 C7 F2 |
+| `tests\test_corpus_admit.py` | 33 | 1 | C1 C2 C3 C4 C5 C6 C7 O7 |
+| `tests\test_corpus_entry.py` | 18 | 1 | C2 C3 C4 C6 F2 |
+| `tests\test_game_live.py` | 7 | 0 | K6 K10 K11 K12 K13 K16 K18 X1 X7 X10 X11 X17 X18 (skipped unless `FK_FACTORIO` and `FK_LIVE=1`; about 6 s) |
+| **all** | **367** | **5** | |
+
+The 5 xfails, as defects:
+
+| Promise | What is wrong | Where |
+|---|---|---|
+| X11 | `remove --dropped LAYOUT` (and `decon --dropped`) with no `--of` takes every record row the layout does not hold, also what pastes of other layouts laid: `perform` clears the layout's name, so `record.dropped` scopes to every row | `fk/planner/play.py:perform` (`remove`/`decon` branches), `fk/game/record.py:dropped` |
+| K17 | the plan actions `speed` and `warn` are no command (neither `fk WORD` nor `fk sim WORD`) | `fk/cli.py` (`COMMANDS`, `cmd_sim`) |
+| X7 K21 | the plan's `compare` action never passes the game folder's record, so a game-only row cannot say whether the toolkit laid it (`recorded` is None) | `fk/planner/play.py:perform` (`compare`); `fk/cli.py:cmd_compare` has the same omission |
+| C2 | a consumer with a Lua-mode figure the oracle gave no row for is never checked, so the design is admitted | `fk/corpus/admit.py:admit` |
+| C4 | `corpus/smelter-stack/design.fk` changed after its entry's digest, with no reason written in the entry (data, not code) | `corpus/smelter-stack/entry.txt` |
+
+Still without a test of their own (named only in part, or not at all): O6 (Lua mode's moves run inside `lua_mode._run` against a game); O1, O2, O4 beyond what runs offline (teardown leaves nothing, supply and sinks at rate, same result twice need a game); K10's "never touches the live game" (only the planner's own folder and refusals are checked); K15 (`place` takes an entity name in `perform`, while K15 and the plan parser's message say it takes a layout); C3 as a process (only that results name the game version).

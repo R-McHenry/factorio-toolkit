@@ -1,0 +1,143 @@
+"""A real game: the planner started in a private folder under ``C:\\fk\\.game`` (K10), written,
+read and compared through the same calls as any game (K13, X1, X7, X10, X11, X17, X18), time moved
+by the play (K11), save states (K12) and a short play (K6, K16, K18).
+
+Skipped unless env ``FK_FACTORIO`` names the game's executable and ``FK_LIVE=1``. One server for
+the module, stopped in ``tearDownClass`` (and by ``start`` itself when it fails); about 15 s.
+"""
+import os
+import shutil
+import tempfile
+import time
+import unittest
+
+EXE = os.environ.get("FK_FACTORIO")
+LIVE = os.environ.get("FK_LIVE") == "1" and bool(EXE) and os.path.exists(EXE or "")
+
+
+def layout(name, *rows):
+    from fk.geom import Node
+    from fk.layout import InstRec, Layout
+    lay = Layout(name=name, node=Node(name), insts={"s": InstRec("s", "S", 0, 0)})
+    return lay.with_entities(add=[lay.entity(*r) for r in rows])
+
+
+def three(name="three"):
+    """A chest, an inserter facing east into a stone furnace (origin: its higher x, y cell)."""
+    return layout(name, ("s/c", "wooden-chest", 0, 0, None, ()),
+                  ("s/i", "inserter", 1, 0, 4, ()),
+                  ("s/f", "stone-furnace", 3, 0, None, ()))
+
+
+@unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
+class LiveTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from fk.facts.catalog import Catalog
+        from fk.game.server import game_root
+        from fk.planner import game as pgame
+        cls.cat = Catalog.load()
+        os.makedirs(game_root(), exist_ok=True)
+        cls.folder = tempfile.mkdtemp(prefix="test-live-", dir=game_root())
+        cls.game = pgame.start(cls.folder, factorio=EXE)       # stops what it started on failure
+
+    @classmethod
+    def tearDownClass(cls):
+        from fk.planner import game as pgame
+        try:
+            cls.game.stop()
+        finally:
+            gone = pgame.running(cls.folder) is None
+            for _ in range(20 if gone else 0):      # the game's files close a moment after
+                shutil.rmtree(cls.folder, ignore_errors=True)
+                if not os.path.exists(cls.folder):
+                    break
+                time.sleep(0.25)
+            assert gone, f"the planner of {cls.folder} still runs"
+
+    def read(self, box):
+        from fk.game import read as gread
+        return gread.read(self.game, box, catalog=self.cat)
+
+    def names_at(self, reading):
+        lay = reading.layout
+        return sorted((tuple(lay.xy(e)), e.name) for e in lay.entities.values())
+
+    def test_K10_K13_the_planner_is_a_free_lab_game(self):
+        self.assertTrue(self.game.free)
+        self.assertEqual(self.game.lua("rcon.print(game.forces['lab'] and game.get_surface('lab') "
+                                       "and 'yes' or 'no')").strip(), "yes")
+
+    def test_X10_X1_X7_a_pasted_layout_reads_back_and_compares_equal(self):
+        from fk.game import compare as gcompare, record as grec, write as gwrite
+        lay = three()
+        ch = gwrite.paste(self.game, lay, (0, 0, 0), name="three", catalog=self.cat)
+        self.assertEqual([f for f in ch.findings if not f.warning], [])
+        rd = self.read((-1, -2, 5, 2))
+        self.assertEqual(self.names_at(rd), [((0, 0), "wooden-chest"), ((1, 0), "inserter"),
+                                             ((3, 0), "stone-furnace")])
+        self.assertTrue(all(s.state == "standing" for s in rd.seen.values()))
+        c = gcompare.compare(rd, lay, catalog=self.cat)
+        self.assertEqual((c.game_only, c.layout_only, c.differs), ((), (), ()), c.lines)
+        rec = grec.load(self.game.folder)
+        self.assertEqual({r.by for r in rec.rows if r.cell[0] <= 3 and r.cell[1] == 0},
+                         {"three"})
+
+    def test_X18_robots_carry_coal_into_a_furnace(self):
+        from fk.game import write as gwrite
+        gwrite.paste(self.game, layout("f", ("s/f", "stone-furnace", 21, 1, None, ())),
+                     (0, 0, 0), name="f", catalog=self.cat)
+        gwrite.lua(self.game, """
+local s, f = game.get_surface('lab'), game.forces['lab']
+local r = s.create_entity{name = 'roboport', position = {30, 10}, force = f}
+s.create_entity{name = 'electric-energy-interface', position = {34, 10}, force = f}
+s.create_entity{name = 'medium-electric-pole', position = {32, 12}, force = f}
+local c = s.create_entity{name = 'storage-chest', position = {28, 12}, force = f}
+r.insert{name = 'construction-robot', count = 10}
+c.insert{name = 'coal', count = 50}
+rcon.print('ok')""")
+        ch = gwrite.carry(self.game, (21, 1), "coal", 5, "in")
+        row = ch.changed[0]
+        self.assertEqual((row[1], row[2], row[4]), ("stone-furnace", "carry in", ("coal", 5)))
+        self.assertEqual(row[3][0], 5)                              # asked
+        self.game.run_to(self.game.tick() + 1800)
+        rd = self.read((20, 0, 21, 1))
+        holds = [h for s in rd.seen.values() for h in s.holds]
+        self.assertIn(("fuel", "coal", 5), holds)
+
+    def test_X11_X17_remove_an_area_takes_it_away_and_out_of_the_record(self):
+        from fk.game import record as grec, write as gwrite
+        gwrite.paste(self.game, layout("c", ("s/c", "iron-chest", 0, 0, None, ())), (40, 0, 0),
+                     name="c", catalog=self.cat)
+        self.assertEqual(self.names_at(self.read((40, 0, 40, 0))), [((40, 0), "iron-chest")])
+        ch = gwrite.remove(self.game, area=(40, 0, 40, 0), catalog=self.cat)
+        self.assertEqual(ch.removed, (((40, 0), "iron-chest"),))
+        self.assertEqual(self.names_at(self.read((40, 0, 40, 0))), [])
+        self.assertIsNone(grec.load(self.game.folder).at((40, 0), "iron-chest"))
+
+    def test_K11_time_moves_only_by_run_to_and_by_the_ticks_asked(self):
+        t = self.game.tick()
+        self.assertEqual(self.game.tick(), t)                       # it stands still
+        self.assertEqual(self.game.run_to(t + 120), t + 120)
+
+    def test_K12_a_save_state_is_named_and_listed(self):
+        self.game.save("live-test")
+        self.assertIn("live-test", self.game.saves())
+
+    def test_K6_K16_K18_a_short_play(self):
+        from fk.layout import save
+        from fk.planner import play as pplay
+        save(layout("one", ("s/c", "wooden-chest", 0, 0, None, ())),
+             os.path.join(self.folder, "one.fkp"), self.cat)
+        start = self.game.tick()
+        rec = pplay.play("[at +10s, p: paste one.fkp @60,0]\n[when built p, warn built]",
+                         self.game, base_dir=self.folder)
+        p = [r for r in rec.actions if r.name == "p"][0]
+        self.assertEqual(p.done, start + 600)
+        self.assertIsNotNone(p.built)
+        self.assertEqual(rec.undone, ())
+        self.assertEqual(rec.intervals[-1].tick, rec.ended)
+
+
+if __name__ == "__main__":
+    unittest.main()
