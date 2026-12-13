@@ -296,7 +296,9 @@ Rails are not covered.
 - **U1.** Reuse is invisible. A result taken from a store is identical to the result of
   computing it fresh now. A fresh build is one with empty stores and the same inputs. The
   committed layout, with the routes that stand in it, is one of those inputs (S2). Any
-  difference between a normal build and a fresh build is a bug.
+  difference between a normal build and a fresh build is a bug. A saved elaboration is keyed
+  on the content of every file it read (the source, what it imports, its entity lists), not
+  on a path.
 - **U2.** A step's result depends only on the data passed into it. Stores key on the content
   of that data.
 - **U3.** A change re-runs only the steps and units whose inputs changed.
@@ -411,6 +413,8 @@ Rails are not covered.
   - There is no fixed split between consumers or between drivers.
   - So a consumer with no need of its own that is alone on its net, such as an end-of-line
     chest, is owed the net's supply, and a source with no rate supplies the net's need.
+  - A port where two nets meet passes figures through: to the net on one side it supplies
+    what the net on its other side supplies, and needs what that net needs.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
   kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks in the
   build script, for a build, a module or a net.
@@ -800,10 +804,13 @@ poles, roboports and beacons.
 **Writing**
 
 - **X10.** A paste is the only write of a layout. It lays what the layout has and removes only
-  what stands on those cells.
+  what stands on those cells. On a game where building is free a paste builds at once, and
+  carries out itself the upgrades the game would otherwise only mark. Written with `ghosts`
+  it lays ghosts, for the game's robots to build.
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
-  layout" list, or everything the record has that the layout dropped. A paste removes nothing
-  for being absent from the layout.
+  layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
+  `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to
+  carry to storage. A paste removes nothing for being absent from the layout.
 - **X12.** Direct placement is a call: an entity by name at a cell, for what a blueprint does
   not lay.
 - **X13.** Each free action of the game is a named call: turning an entity, setting a recipe or

@@ -766,3 +766,33 @@ Spec proposals (game pass 4):
 - K24: `ratio` reads the crafters once a call (it called `facts.crafts` ~50,000 times, each
   reading the facts through `learned.path`: 0.28 s, now 0.006 s), and says `no-productivity`
   once for a machine, naming the modules it left out.
+
+## Answers to the proposals (2026-12-13, overnight; Rory reviews in the morning)
+
+Relayed by the overseer. "Rory" marks his own earlier words; "overseer" marks a provisional
+call made for him, good to build on and easy to take back out.
+
+- 1 to 4 (already in SPEC): stand (overseer).
+- 5, 6, 13, 7, 8, 9: accepted and written into SPEC.md as text added to X10 (`ghosts`, free
+  game upgrades), X11 (`--dropped`, `remove` at once and `decon` by robots), P1 (a port where
+  nets meet passes figures through) and U1 (a saved elaboration is keyed on what it read)
+  (overseer). `--of PREFIX` stays out of the spec, in the story.
+- 10 (covers keeping an earlier build's poles): stays in the story script; left for Rory.
+- 11 (a file's `param` inside its modules): no change (overseer).
+- 14 (the oracle's stand-in ground and free ingredients): kept, no more work; left for Rory
+  whether it is a promise. Rory: the oracle having no ore "should be fine generally, the use
+  case can get analyzed manually".
+- 15 (Lua mode and the player's own inserters): not the default, no more work this round
+  (overseer). Rory on Lua mode: "the lua mode should move items and reach the same equilibrium
+  as any other logistic connection".
+- 16 (the force's research): the build script states it; a build that does not stops with an
+  error listing the options (`none`, `all`, named technologies). Rory's standing pattern
+  (research is among "belt tiers, hand kinds, research, stock"). `fk.config.HANDS` loses its
+  silent default. The design does not state a force (overseer). NOT YET IN CODE.
+- bay-redbay's interior net short at nominal 14/s: not a judge defect. Rory: "the ask should
+  probably be full speed, and we admit that a factory topology like that doesn't allow the
+  oracle to measure the quantity matching the judge". For the corpus this is C4.
+- The judge not carrying an upstream shortfall downstream: left as it is; for Rory (overseer).
+- Open Stack port warnings: one line for each Stack and port name with a count (overseer).
+- `Design.files` outside the content key: stands (overseer). A Stack with no `along=` taking
+  the direction most pairs give: stands, flagged for Rory (overseer).
