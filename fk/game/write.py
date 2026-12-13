@@ -285,7 +285,7 @@ def _entity_ops(entities):
 
 
 def remove(game, *, area=None, entities=None, comparison=None, dropped_from=None, at=(0, 0, 0),
-           catalog=None) -> Changed:
+           of=None, catalog=None) -> Changed:
     """Removal (X11): by ``area``, by a list of ``entities`` ((cell, name) rows), by a
     ``comparison``'s "not in the layout" list, or everything the record has that the layout
     ``dropped_from`` no longer holds (pasted at ``at``). Exactly one is given. Entities are
@@ -301,7 +301,7 @@ def remove(game, *, area=None, entities=None, comparison=None, dropped_from=None
     if comparison is not None:
         entities = [(d.cell, d.name) for d in comparison.game_only]
     elif dropped_from is not None:
-        rows = _record.dropped(_record.load(game.folder), dropped_from, at)
+        rows = _record.dropped(_record.load(game.folder), dropped_from, at, of)
         entities = [(r.cell, r.name) for r in rows]
     return _remove_run(game, "remove", ops=_entity_ops(entities), area=None, order=False,
                        catalog=catalog)

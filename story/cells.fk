@@ -17,8 +17,8 @@ module DrillPair<item = iron-ore> box (-1, -3) (2, 3) {
 # to the collector, so the north line loads its north lane and the south line its south lane.
 # The collector runs west to east. A Stack of columns grows along c_in, upstream, so the ore
 # leaves by cell 0 wherever the field has grown to.
-module DrillColumn<drills = 2, item = iron-ore> {
-  c = Literal<file="ents/collector.ent"> @(0, 0)
+module DrillColumn<drills = 2, item = iron-ore, belt = transport-belt> {
+  c = Literal<file="ents/collector.ent", belt=$belt> @(0, 0)
   up = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 1 - 4 * $drills, rot 1)
   down = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 4 * $drills - 1, rot 3)
   port c_in: in $item @(-3, 0, w)
@@ -31,8 +31,8 @@ module DrillColumn<drills = 2, item = iron-ore> {
 # furnace's inserter drops on the nearer plate belt, in the second a long-handed one reaches
 # over it to the farther, so each plate belt is loaded on both lanes. A Stack of these grows
 # along n_out (with the ore), and the plates leave by cell 0.
-module SmeltQuad<ore = iron-ore, plate = iron-plate> box (0, -6) (5, 7) {
-  c = Literal<file="ents/smelt_quad.ent"> @(0, 0)
+module SmeltQuad<ore = iron-ore, plate = iron-plate, belt = transport-belt> box (0, -6) (5, 7) {
+  c = Literal<file="ents/smelt_quad.ent", belt=$belt> @(0, 0)
   n1 = Furnace<recipe=$plate> @(1, -3)
   n2 = Furnace<recipe=$plate> @(4, -3)
   s1 = Furnace<recipe=$plate> @(1, 4)
@@ -61,18 +61,30 @@ module Furnace<recipe> box (-1, -1) (1, 1) {
 # A mall maker: an assembler whose product goes to a provider chest north of it. Its iron comes
 # by the `iron` port, on the machine's own cells: the router lays the inserter and the belt.
 # `boost` is the machine's module requests as the blueprint has them (an empty list for none).
-module Maker<entity = assembling-machine-1, recipe, boost> box (-1, -3) (1, 1) {
+# `keep` is how many stacks the chest holds before the maker stops: iron it does not take then
+# passes on down the belt to the makers after it.
+module Maker<entity = assembling-machine-1, recipe, boost, keep = 2> box (-1, -3) (1, 1) {
   c = Literal<file="ents/maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port iron: in @cells box (-1, -1) (1, 1)
   set m: items = $boost
+  set store: bar = $keep
 }
 
 # A maker that also takes what robots bring: a requester chest and its inserter beside the
 # provider chest. `want1` and `want2` are what the chest asks for.
-module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost> box (-1, -3) (1, 1) {
+module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, keep = 4> box (-1, -3) (1, 1) {
   c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port iron: in @cells box (-1, -1) (1, 1)
   set m: items = $boost
+  set store: bar = $keep
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: 100}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: 100}]}]}
+}
+
+# A maker fed by robots alone: no iron comes to it by belt (copper cable; red belts, made of
+# yellow belts and gears). `Stack<cell=RoboCraft, n=$red, ...>` stands it or not.
+module RoboCraft<entity = assembling-machine-1, recipe, want1, want2 = $want1, keep = 4> box (-1, -3) (1, 1) {
+  c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set store: bar = $keep
   set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: 100}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: 100}]}]}
 }
 
@@ -91,7 +103,7 @@ module Booster<plug = speed-module> box (-1, -1) (1, 1) {
 
 # Free power and the robots: an electric energy interface, and a roboport that asks for its
 # robots (a free game fills the request when the layout is pasted).
-module Free box (0, 0) (6, 3) {
+module Free box (0, 0) (7, 3) {
   c = Literal<file="ents/free.ent"> @(0, 0)
-  set port: items = [{id: {name: logistic-robot}, items: {in_inventory: [{inventory: 1, stack: 0, count: 50}]}}]
+  set port: items = [{id: {name: logistic-robot}, items: {in_inventory: [{inventory: 1, stack: 0, count: 50}]}}, {id: {name: construction-robot}, items: {in_inventory: [{inventory: 1, stack: 1, count: 50}]}}]
 }

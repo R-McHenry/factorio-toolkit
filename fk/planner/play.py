@@ -447,7 +447,9 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     if w == "paste":
         from ..layout import load
         x, y = at()
-        return gwrite.paste(game, load(path(args[0])), (x, y, 0), name=a.name or "")
+        # `ghosts` after the place: robots build it (X10); without it the planner builds at once
+        return gwrite.paste(game, load(path(args[0])), (x, y, 0), name=a.name or "",
+                            ghosts=True if "ghosts" in args[1:] else None)
     if w == "place":
         return gwrite.place(game, args[0], at(1), int(args[2]) if len(args) > 2 else 0)
     if w == "remove":
@@ -458,8 +460,10 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
             from ..layout import load
             x, y = at(2)
             lay = load(path(args[1]))
+            # `--of PREFIX`: only what pastes named PREFIX... laid (one track of a plan)
+            of = args[args.index("--of") + 1] if "--of" in args else None
             return gwrite.remove(game, dropped_from=dataclasses.replace(lay, name=""),
-                                 at=(x, y, 0))
+                                 at=(x, y, 0), of=of)
         return gwrite.remove(game, area=_area(args[0]))
     if w == "decon":
         return gwrite.decon(game, area=_area(args[0]))

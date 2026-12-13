@@ -10,14 +10,6 @@ Each step is a function from documented data to documented data (B8); a step nev
 
 ## The steps (B8)
 
-### `elaborate`
-
-```python
-elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design
-```
-
-Source -> ``Design``.
-
 ### `asks`
 
 ```python
@@ -1086,6 +1078,16 @@ A value of type `str`: `'limited-by-setting'`.
 ### `UNRESOLVED`
 
 A value of type `str`: `'unresolved'`.
+
+## Other
+
+### `elaborate`
+
+```python
+elaborate(source, params=None, **kw)
+```
+
+``fk.design.elaborate.elaborate`` as a step.
 
 ## Everything, in one list
 

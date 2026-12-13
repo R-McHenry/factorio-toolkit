@@ -386,8 +386,9 @@ field/mate0.1            consumer field/1.c_in                       16.000/s po
 field/mate0.1            driver   field/2.c_out                      16.000/s policy
 field/mate0.1            total    16.000/s
 iron                     consumer belt.iron                           4.500/s port
-iron                     consumer burner.iron                         1.875/s port
 iron                     consumer chip.iron                           2.500/s port
+iron                     consumer drill.iron                         10.000/s port
+iron                     consumer fast.iron                           8.000/s port
 iron                     consumer gear1.iron                          5.000/s port
 iron                     consumer gear2.iron                          5.000/s port
 iron                     consumer gear3.iron                          5.000/s port
@@ -395,10 +396,9 @@ iron                     consumer gear4.iron                          5.000/s po
 iron                     consumer gear5.iron                          5.000/s port
 iron                     consumer gear6.iron                          5.000/s port
 iron                     consumer hand.iron                           4.500/s port
-iron                     consumer pipe.iron                           6.000/s port
+iron                     consumer long.iron                           2.500/s port
 iron                     driver   smelter/0.a_out                    22.500/s policy
 iron                     driver   smelter/0.b_out                    22.500/s policy
-iron                     consumer stick.iron                          6.000/s port
 iron                     total    45.000/s
 ore                      driver   field/0.c_out                      45.000/s policy
 ore                      consumer smelter/0.n_in                     22.500/s policy

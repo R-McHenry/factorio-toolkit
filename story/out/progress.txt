@@ -39,3 +39,632 @@ write_layout: 0 findings, 0.0s
 stage s4: verdict: complete
 stage s4: iron asked 45.00/s of 45/s
 verdict: complete
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 1.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage a: verdict: complete
+stage a: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 1.8s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage b: verdict: complete
+stage b: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 2.7s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage c: verdict: complete
+stage c: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 3.0s
+cover_power: 0 findings, 0.1s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage r: verdict: complete
+stage r: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 3.2s
+cover_power: 0 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage d: verdict: complete
+stage d: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 4.4s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 4.6s
+cover_power: 0 findings, 0.1s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage e: verdict: complete
+stage e: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.5s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 7.2s
+cover_power: 0 findings, 0.1s
+checks: 7 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage f: verdict: complete
+stage f: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 16.3s
+judge: 2 findings, 2.4s
+cover_robots: 0 findings, 9.6s
+cover_power: 0 findings, 0.1s
+checks: 7 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage g: verdict: complete
+stage g: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.6s
+judge: 5 findings, 3.0s
+cover_robots: 0 findings, 10.1s
+cover_power: 1 findings, 0.1s
+checks: 8 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage h: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+stage h: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 1.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage a: verdict: complete
+stage a: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage b: verdict: complete
+stage b: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage c: verdict: complete
+stage c: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage r: verdict: complete
+stage r: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage d: verdict: complete
+stage d: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.3s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage e: verdict: complete
+stage e: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 7.3s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage f: verdict: complete
+stage f: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 9.6s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage g: verdict: complete
+stage g: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 5 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 10.6s
+cover_power: 1 findings, 0.1s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage h: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+stage h: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage a: verdict: complete
+stage a: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage b: verdict: complete
+stage b: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage c: verdict: complete
+stage c: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage r: verdict: complete
+stage r: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage d: verdict: complete
+stage d: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage e: verdict: complete
+stage e: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 2 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage f: verdict: complete
+stage f: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 2 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage g: verdict: complete
+stage g: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.2s
+judge: 5 findings, 3.2s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 10.7s
+cover_power: 1 findings, 0.1s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage h: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+stage h: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage a: verdict: complete
+stage a: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage b: verdict: complete
+stage b: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage c: verdict: complete
+stage c: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage r: verdict: complete
+stage r: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage d: verdict: complete
+stage d: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage e: verdict: complete
+stage e: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage f: verdict: complete
+stage f: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.9s
+cover_power: 0 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage g: verdict: complete
+stage g: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 5 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 1 findings, 0.0s
+checks: 6 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage h: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+stage h: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s (saved)
+cover_power: 0 findings, 0.0s (saved)
+checks: 0 findings, 0.0s (saved)
+write_layout: 0 findings, 0.0s
+stage a: verdict: complete
+stage a: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage b: verdict: complete
+stage b: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage c: verdict: complete
+stage c: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage r: verdict: complete
+stage r: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage d: verdict: complete
+stage d: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage e: verdict: complete
+stage e: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage f: verdict: complete
+stage f: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.7s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage g: verdict: complete
+stage g: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 5 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 1 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage h: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+stage h: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage a: verdict: complete
+stage a: ore 2.00/s, iron 2.50/s of 45/s
+verdict: complete
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 0.0s (saved)
+judge: 2 findings, 0.0s (saved)
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 4.0s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.3s
+judge: 2 findings, 1.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 16.4s
+judge: 2 findings, 2.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.9s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.6s
+judge: 2 findings, 3.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.1s
+judge: 5 findings, 3.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 1 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)

@@ -198,6 +198,14 @@ def merge(base, other):
             try:
                 piece = e.piece.in_(dst)
             except ValueError:
+                src = e.piece.node
+                # a step's result read back from the store holds its own copy of the node: the
+                # same system when it is a root of the same name
+                if getattr(src, "parent", None) is None and getattr(dst, "parent", None) is None \
+                        and src.path == dst.path:
+                    q = e.piece
+                    ents[k] = Entity(k, e.name, type(q)(q._x, q._y, q._d, dst), e.attrs)
+                    continue
                 raise Misuse(f"merge: {k} is in {e.piece.node.path}, not {dst.path}: "
                              "paste the layout instead") from None
         else:

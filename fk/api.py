@@ -48,7 +48,33 @@ from .oracle.oracle import Measurement
 
 # -- the steps (B8) --------------------------------------------------------------------------
 
-elaborate = _step("elaborate")(_elaborate)             # source -> Design
+def _read_by(source) -> str:
+    """A digest of what an elaboration of ``source`` may read: every .fk and .ent file beside
+    it and in the library. The step's saved result is keyed on it (U1), so an edit to an
+    imported file or an entity list is seen."""
+    import hashlib
+    import os
+    if not isinstance(source, str):
+        return ""
+    h = hashlib.sha256()
+    lib = os.path.join(os.path.dirname(os.path.abspath(__file__)), "library")
+    for root in (os.path.dirname(os.path.abspath(source)), lib):
+        for d, _dirs, files in sorted(os.walk(root)):
+            for f in sorted(files):
+                if f.endswith((".fk", ".ent")):
+                    with open(os.path.join(d, f), "rb") as fh:
+                        h.update(f.encode() + b"\0" + fh.read())
+    return h.hexdigest()
+
+
+@_step("elaborate")
+def _elaborate_keyed(source, params=None, *, read="", **kw):
+    return _elaborate(source, params, **kw)
+
+
+def elaborate(source, params=None, **kw):                  # source -> Design
+    """``fk.design.elaborate.elaborate`` as a step."""
+    return _elaborate_keyed(source, params, read=_read_by(source), **kw)
 asks = _step("asks")(_asks.asks)                            # Design -> AskTable (A3)
 route = _step("route")(_router.route)                       # -> Routed (B9: a whole build)
 route_unit = _step("route_unit")(_router.route_unit)        # B9: one unit
