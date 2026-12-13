@@ -261,7 +261,8 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     vars_["FREE"] = "true" if now_free else "false"
     expr = _stage(game, bp)
     try:
-        code = link.lua_text("paste", **vars_, BP=expr, AX=ax, AY=ay, X0=x0, Y0=y0, X1=x1, Y1=y1)
+        code = _compact(link.lua_text("paste", **vars_, BP=expr, AX=ax, AY=ay, X0=x0, Y0=y0,
+                                      X1=x1, Y1=y1))
         res = _json(game.lua(code), "paste")
     finally:
         if expr == "storage.fk_bp":
@@ -276,7 +277,10 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         findings.append(Finding("paste-ungenerated", by,
                                 f"{res['ungenerated']} chunks under the paste are not generated: "
                                 "the game laid nothing there", step="paste"))
-    if res.get("failed"):
+    refused = _refused_rows(game, catalog, res, by, now_free, findings, lines)
+    if refused:
+        laid = tuple(r for r in laid if (r[0], r[1]) not in refused)
+    if res.get("failed") and not res.get("unbuilt"):
         findings.append(Finding("revive-failed", by,
                                 f"{res['failed']} ghosts would not stand (something in the way "
                                 "the paste cannot clear)", step="paste", warning=True))
@@ -316,6 +320,67 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid)}, by=by,
                    laid=laid, removed=removed, ordered=ordered, upgrading=upgrading, wires=wires,
                    changed=changed, findings=findings, lines=lines)
+
+
+def _compact(code: str) -> str:
+    """A Lua file as one command: its first line (the comment that names it) and the rest with
+    comments stripped and lines joined, as the console takes it (``link.lua_one_line``)."""
+    head, _, rest = code.partition("\n")
+    return head + "\n" + link.lua_one_line(rest)
+
+
+def _why(game, rows) -> list:
+    """R2: why the game refuses each of ``rows`` ({n, x, y, d}, game positions) to a player,
+    one line each (``lua/why.lua``; it changes nothing)."""
+    if not rows:
+        return []
+    out = []
+    for i in range(0, len(rows), 40):
+        part = [{k: r.get(k) for k in ("n", "x", "y", "d")} for r in rows[i:i + 40]]
+        code = link.lua_text("why", SURFACE=link.q(game.surface), ROWS=link.q(json.dumps(part)))
+        got = _json(game.lua(code), "why")
+        out += list(got) if isinstance(got, list) else [""] * len(part)
+    return out
+
+
+def _refused_rows(game, catalog, res, by, free, findings, lines) -> set:
+    """R2, X10: what the game would not lay for a player, named. Each piece the game laid no
+    ghost for and that does not stand there already (``refused``), and each ghost a free paste
+    could not build (``unbuilt``), is a finding naming the piece, its cell and why; it is not
+    in ``laid``. A cliff under a ghost (ordered out; destroyed where things are free) and water
+    under one (a landfill ghost; laid where things are free) are warnings naming the cells: the
+    game does both for a player's superforced paste, with cliff explosives and landfill, and the
+    paste says so rather than doing it silently. Returns the (cell, name) not laid."""
+    out = set()
+    for key, code in (("refused", "paste-refused"), ("unbuilt", "paste-unbuilt")):
+        rows = list(res.get(key) or ())
+        for row, w in zip(rows, _why(game, rows)):
+            row["why"] = w
+        for row in rows:
+            cell = _cell_of_row(catalog, row)
+            where = f"{cell[0]},{cell[1]}" if cell else f"{row.get('x')},{row.get('y')}"
+            if cell is not None:
+                out.add((tuple(cell), row["n"]))
+            verb = "lays no ghost for it" if key == "refused" else "would not build it"
+            findings.append(Finding(code, where, f"{row['n']} of paste {by}: the game {verb} "
+                                    f"there ({row.get('why') or 'refused'}); not laid",
+                                    step="paste"))
+    if out:
+        lines.append(f"paste {by}: {len(out)} pieces the game refuses a player, not laid")
+    cliffs = res.get("cliffs") or ()
+    if cliffs:
+        at = ", ".join(f"{c['o']} at {c['x']:g},{c['y']:g}" for c in cliffs)
+        done = ("destroyed (a player clears a cliff only with cliff explosives)" if free else
+                "ordered out: robots clear it only with cliff explosives")
+        findings.append(Finding("paste-cliff", by, f"{len(cliffs)} cliffs under the paste "
+                                f"{done}: {at}", step="paste", warning=True))
+    fill = res.get("landfill") or ()
+    if fill:
+        cells = " ".join(f"{math.floor(t['x'])},{math.floor(t['y'])}" for t in fill)
+        done = "laid" if free else "laid as ghosts, for robots with landfill"
+        findings.append(Finding("paste-landfill", by, f"{len(fill)} cells of water under the "
+                                f"paste: landfill {done}: {cells}", step="paste", warning=True))
+    return out
 
 
 # -- removal ---------------------------------------------------------------------------------------
@@ -457,8 +522,14 @@ def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout
                          EXTRA="\n".join(extra))
     res = _json(game.lua(code), "place")
     findings, lines = [], []
+    if res.get("refused") and not res.get("err"):
+        why = _why(game, [{"n": name, "x": gx, "y": gy, "d": int(d or 0)}])
+        res["err"] = "the game refuses it to a player: " + (why[0] if why else "refused")
     if not res.get("ok"):
-        findings.append(Finding("place-failed", f"{cell[0]},{cell[1]}",
+        # R2: the game's check for a player's hand refused it (or the game built nothing)
+        # TEST: X12 R2 tests/test_game_live_p30.py (a place one tile off a valid one is refused)
+        findings.append(Finding("place-refused" if res.get("refused") else "place-failed",
+                                f"{cell[0]},{cell[1]}",
                                 f"{name}: {res.get('err') or 'not placed'}", step="place"))
     for k in unset:
         findings.append(Finding("place-attr", f"{cell[0]},{cell[1]}",

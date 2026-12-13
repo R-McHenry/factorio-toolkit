@@ -247,6 +247,40 @@ def write_terrain(terrain, path):                           # -> path (Z3)
     return _tsave(terrain, path)
 
 
+def cliff_blocks(name, cell, cliffs, d=0):                  # -> bool (Z1, Z4)
+    """Whether an entity ``name`` with its origin at ``cell`` facing ``d`` has a footprint cell
+    among ``cliffs`` (a terrain's cliff cells): measured in the game, every kind is refused
+    wherever that holds, but poles, inserters, lamps and machines whose box sits inside their
+    footprint fit where a cliff only grazes a cell (``fk.facts.cliff_blocks.covered_rule``).
+    A fact for the script's own decision (Z4): the toolkit concludes nothing from it."""
+    from .facts import cliff_blocks as _cb
+    return _cb.blocks(name, cell, cliffs, d)
+
+
+def underground_crosses(name, a, b, cliffs):                # -> bool (Z1, Z4)
+    """Whether an underground ``name`` (belt tier or pipe-to-ground) with ends at cells ``a``
+    and ``b`` stands and pairs over ground whose cliff cells are ``cliffs``: measured, a cliff
+    never refuses the span, so both ends off the cliff cells and within the tier's reach (ends
+    5 apart for yellow, 7 red, 9 blue, 11 green, 10 pipe-to-ground)."""
+    from .facts import cliff_blocks as _cb
+    return _cb.span_crosses(name, a, b, cliffs)
+
+
+def pump_places(ground, *, box=None):                       # -> [(cell, d)] (Z1, Z4)
+    """Every (cell, direction) where the game lets a player build an offshore pump, from
+    ``ground``: a ``Terrain`` (its water tiles; land is every other cell of its box that blocks
+    nothing) or a set of water cells. Measured: a pump stands on land with water on the six
+    cells ahead of it (``fk.facts.pumps``). ``box`` (x0, y0, x1, y1) limits the cells tried."""
+    from .facts import pumps as _pumps
+    if hasattr(ground, "blocked"):
+        water = _pumps.water_cells(ground)
+        x0, y0, x1, y1 = ground.box
+        land = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)} \
+            - set(ground.blocking()) - set(ground.cliffs) - set(ground.ungenerated)
+        return _pumps.places(water, land=land, box=box or ground.box)
+    return _pumps.places(ground, box=box)
+
+
 # -- the oracle (O1-O7) ----------------------------------------------------------------------
 
 # Oracle, measure, lua_mode: imported above

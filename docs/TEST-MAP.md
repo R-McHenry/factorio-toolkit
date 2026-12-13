@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 112 |
-| Tests | 1660 |
+| Test files | 114 |
+| Tests | 1682 |
 | Of them xfail | 0 |
 | Tests naming no id | 5 |
 | Promises in SPEC.md | 253 |
@@ -21,15 +21,15 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | Part | Promises | Named by a test | Not named | Tests naming one |
 |---|---|---|---|---|
 | Preamble | 3 | 1 | 2 | 2 |
-| 2. Geometry | 26 | 26 | 0 | 125 |
-| 3. Who decides what | 7 | 6 | 1 | 13 |
+| 2. Geometry | 26 | 26 | 0 | 126 |
+| 3. Who decides what | 7 | 6 | 1 | 19 |
 | 4. Nets | 14 | 14 | 0 | 96 |
 | 5. Asks | 9 | 9 | 0 | 63 |
 | 6. Judging and the verdict | 8 | 8 | 0 | 73 |
 | 7. What stands | 7 | 7 | 0 | 44 |
 | 8. Sharing a belt | 4 | 4 | 0 | 42 |
 | 9. Reuse | 6 | 6 | 0 | 41 |
-| 10. The build script | 28 | 27 | 1 | 191 |
+| 10. The build script | 28 | 27 | 1 | 192 |
 | 11. Default policies | 2 | 2 | 0 | 37 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 8 | 8 | 0 | 166 |
@@ -37,9 +37,9 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 15. The planner and its plans | 24 | 24 | 0 | 219 |
 | 16. Covers | 12 | 12 | 0 | 95 |
 | 17. The language | 39 | 39 | 0 | 255 |
-| 18. Working with a game | 18 | 18 | 0 | 167 |
+| 18. Working with a game | 18 | 18 | 0 | 173 |
 | 19. Circuits | 17 | 17 | 0 | 67 |
-| 20. Terrain | 5 | 5 | 0 | 31 |
+| 20. Terrain | 5 | 5 | 0 | 47 |
 
 ## By promise
 
@@ -57,7 +57,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| G1 | 19 | test_build_p26_promises.py (1), test_game_live_p26.py (1), test_game_live_p29.py (1), test_picture_p26.py (1), test_promises_g1_whole_cells.py (11), test_router_p26_balance_lane.py (1), test_terrain_p26.py (2), test_terrain_p29_cliffs.py (1) |
+| G1 | 20 | test_build_p26_promises.py (1), test_facts_p30_cliffs_pumps.py (1), test_game_live_p26.py (1), test_game_live_p29.py (1), test_picture_p26.py (1), test_promises_g1_whole_cells.py (11), test_router_p26_balance_lane.py (1), test_terrain_p26.py (2), test_terrain_p29_cliffs.py (1) |
 | G2 | 1 | test_geom.py (1) |
 | G3 | 5 | test_design_elaborate.py (1), test_geom.py (3), test_promises_g1_whole_cells.py (1) |
 | G4 | 3 | test_design_elaborate.py (1), test_geom.py (2) |
@@ -89,7 +89,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Promise | Tests | Files |
 |---|---|---|
 | R1 | 1 | test_design_elaborate.py (1) |
-| R2 | 2 | test_game_live_p26.py (1), test_router_calls.py (1) |
+| R2 | 8 | test_facts_p30_cliffs_pumps.py (3), test_game_live_p26.py (1), test_game_live_p30.py (3), test_router_calls.py (1) |
 | R3 | 1 | test_design_elaborate.py (1) |
 | R4 | 1 | test_design_elaborate.py (1) |
 | R5 | - | - |
@@ -195,7 +195,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B15 | 5 | test_build_context.py (2), test_build_p26_promises.py (1), test_build_p29_patch_targets.py (2) |
 | B16 | 11 | test_build_p29_patch_targets.py (1), test_design_elaborate.py (1), test_design_power_search_edit.py (8), test_picture_p26.py (1) |
 | B17 | 10 | test_build_p29_patch_targets.py (1), test_build_store.py (9) |
-| B18 | 13 | test_build_api.py (10), test_planner_upgrade.py (1), test_terrain_p29_cliffs.py (2) |
+| B18 | 14 | test_build_api.py (10), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_terrain_p29_cliffs.py (2) |
 | B19 | 5 | test_build_store.py (2), test_design_power_search_edit.py (2), test_router_calls.py (1) |
 | B20 | 9 | test_build_api.py (2), test_build_context.py (4), test_build_p29_patch_targets.py (1), test_build_store.py (1), test_design_p29_seeds_add_net.py (1) |
 | B21 | 7 | test_build_api.py (1), test_build_context.py (6) |
@@ -356,10 +356,10 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | X7 | 21 | test_cli_compare.py (1), test_game_compare.py (19), test_game_live.py (1) |
 | X8 | 5 | test_game_compare.py (5) |
 | X9 | 5 | test_game_compare.py (5) |
-| X10 | 20 | test_game_live.py (2), test_game_live_p26.py (1), test_game_write.py (11), test_planner_play.py (1), test_planner_upgrade.py (5) |
+| X10 | 23 | test_facts_p30_cliffs_pumps.py (2), test_game_live.py (2), test_game_live_p26.py (1), test_game_live_p30.py (1), test_game_write.py (11), test_planner_play.py (1), test_planner_upgrade.py (5) |
 | X11 | 27 | test_game_live.py (2), test_game_record.py (4), test_game_write.py (10), test_planner_play.py (7), test_planner_upgrade.py (4) |
-| X12 | 6 | test_game_write.py (5), test_planner_play.py (1) |
-| X13 | 10 | test_game_live.py (1), test_game_upgrade_record.py (2), test_game_write.py (7) |
+| X12 | 8 | test_facts_p30_cliffs_pumps.py (1), test_game_live_p30.py (1), test_game_write.py (5), test_planner_play.py (1) |
+| X13 | 11 | test_game_live.py (1), test_game_live_p30.py (1), test_game_upgrade_record.py (2), test_game_write.py (7) |
 | X14 | 3 | test_game_write.py (1), test_planner_play.py (2) |
 | X15 | 7 | test_circuits_p26.py (2), test_game_read.py (1), test_game_read_ghost.py (1), test_game_write.py (2), test_planner_play.py (1) |
 | X16 | 5 | test_game_write.py (4), test_w1.py (1) |
@@ -392,10 +392,10 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| Z1 | 11 | test_game_live_p26.py (1), test_game_live_p29.py (2), test_terrain_p26.py (4), test_terrain_p29_cliffs.py (4) |
+| Z1 | 27 | test_facts_p30_cliffs_pumps.py (12), test_game_live_p26.py (1), test_game_live_p29.py (2), test_game_live_p30.py (4), test_terrain_p26.py (4), test_terrain_p29_cliffs.py (4) |
 | Z2 | 10 | test_game_live_p26.py (1), test_game_live_p29.py (1), test_terrain_p26.py (5), test_terrain_p29_cliffs.py (3) |
-| Z3 | 2 | test_terrain_p26.py (2) |
-| Z4 | 5 | test_terrain_p26.py (5) |
+| Z3 | 3 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (2) |
+| Z4 | 6 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (5) |
 | Z5 | 7 | test_covers_power.py (2), test_covers_robots_beacons.py (3), test_router_calls.py (1), test_terrain_p26.py (1) |
 
 ## Promises no test names
@@ -434,12 +434,14 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_design_stack.py | 23 | 0 | G9 J7 M3 M21 M22 | M21 M22 |
 | test_facts.py | 25 | 0 | C3 F2 G6 N5 Q9 | C3 F2 G6 N5 Q9 |
 | test_facts_module_inventory.py | 5 | 0 | M38 | M38 |
+| test_facts_p30_cliffs_pumps.py | 15 | 0 | B18 G1 R2 X10 X12 Z1 Z3 Z4 | R2 X10 X12 |
 | test_filtered_pick.py | 3 | 0 | A2 F1 J1 M34 N9 N10 N13 | F1 J1 J8 M34 N8 N9 N10 N13 |
 | test_force.py | 6 | 0 | C5 F2 | C5 F2 |
 | test_game_compare.py | 29 | 0 | G17 K21 L4 M20 X1 X7 X8 X9 Y17 | X7 X8 X9 |
 | test_game_live.py | 12 | 0 | K6 K10 K11 K12 K13 K16 K18 M38 Q1 X1 X7 X10 X11 X13 X17 X18 | K6 K10 K11 K12 K13 K16 K18 X1 X7 X10 X11 X17 X18 |
 | test_game_live_p26.py | 11 | 0 | G1 G9 K11 M36 M38 M39 R2 X10 Y13 Y15 Y16 Z1 Z2 | M36 M38 M39 Y15 Y16 |
 | test_game_live_p29.py | 2 | 0 | G1 Z1 Z2 | G1 Z1 Z2 |
+| test_game_live_p30.py | 7 | 0 | R2 X10 X12 X13 Z1 | R2 X10 X12 X13 Z1 |
 | test_game_read.py | 14 | 0 | G7 X1 X2 X3 X15 | G7 X1 X2 |
 | test_game_read_ghost.py | 9 | 0 | X1 X15 | X1 X2 X4 |
 | test_game_record.py | 10 | 0 | G17 L2 X11 X17 | X11 X17 |

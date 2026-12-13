@@ -1,0 +1,391 @@
+{
+ "check_disagreements": 0,
+ "checked_on": 4700,
+ "entity": "offshore-pump",
+ "fit_disagreements": 0,
+ "fitted_on": 29636,
+ "land_tested": "lab-dark-1",
+ "prototype_rules": [
+  {
+   "area": [
+    -0.3984375,
+    -0.3984375,
+    0.3984375,
+    0.3984375
+   ],
+   "colliding": [
+    "water_tile"
+   ],
+   "remove_on_collision": true,
+   "required": [
+    "ground_tile"
+   ]
+  },
+  {
+   "area": [
+    -1,
+    -2,
+    1,
+    -1
+   ],
+   "colliding": {},
+   "remove_on_collision": false,
+   "required": [
+    "water_tile"
+   ]
+  }
+ ],
+ "rule": {
+  "0": {
+   "land": [
+    [
+     0,
+     0
+    ]
+   ],
+   "water": [
+    [
+     -1,
+     -2
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     -1
+    ]
+   ]
+  },
+  "12": {
+   "land": [
+    [
+     0,
+     0
+    ]
+   ],
+   "water": [
+    [
+     -2,
+     -1
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -2,
+     1
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     -1,
+     1
+    ]
+   ]
+  },
+  "4": {
+   "land": [
+    [
+     0,
+     0
+    ]
+   ],
+   "water": [
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     -1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "8": {
+   "land": [
+    [
+     0,
+     0
+    ]
+   ],
+   "water": [
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ },
+ "size": [
+  1,
+  1
+ ],
+ "source": "read from the game over RCON in a private planner game (tools/read_pump_rule.py): water shapes laid with set_tiles on the lab surface, every cell and direction round them tried with can_place_entity and build_check_type manual; the rule fitted per direction (cells relative to the pump's cell that must be water, that must be land), then checked on random shores it was not fitted on",
+ "tiles": {
+  "ammoniacal-ocean": {
+   "allowed_on_shore": 42,
+   "fluid": "ammoniacal-solution",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "ammoniacal-ocean-2": {
+   "allowed_on_shore": 42,
+   "fluid": "ammoniacal-solution",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "brash-ice": {
+   "allowed_on_shore": 42,
+   "fluid": "ammoniacal-solution",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "deepwater": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "deepwater-green": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "empty-space": {
+   "fluid": null,
+   "ground": true,
+   "water": true
+  },
+  "gleba-deep-lake": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "lab-dark-1": {
+   "fluid": null,
+   "ground": true,
+   "water": false
+  },
+  "lab-dark-2": {
+   "fluid": null,
+   "ground": true,
+   "water": false
+  },
+  "lab-white": {
+   "fluid": null,
+   "ground": true,
+   "water": false
+  },
+  "lava": {
+   "allowed_on_shore": 42,
+   "fluid": "lava",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "lava-hot": {
+   "allowed_on_shore": 42,
+   "fluid": "lava",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "oil-ocean-deep": {
+   "allowed_on_shore": 42,
+   "fluid": "heavy-oil",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "oil-ocean-deep-2": {
+   "allowed_on_shore": 42,
+   "fluid": "heavy-oil",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "oil-ocean-shallow": {
+   "allowed_on_shore": 42,
+   "fluid": "heavy-oil",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "oil-ocean-shallow-2": {
+   "allowed_on_shore": 42,
+   "fluid": "heavy-oil",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "out-of-map": {
+   "fluid": null,
+   "ground": true,
+   "water": true
+  },
+  "water": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "water-green": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "water-mud": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "water-shallow": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "water-wube": {
+   "allowed_on_shore": 42,
+   "fluid": null,
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-blue-slime": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-dead-skin": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-green-slime": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-jellynut": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-light-dead-skin": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-light-green-slime": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-pink-tentacle": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-red-tentacle": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  },
+  "wetland-yumako": {
+   "allowed_on_shore": 42,
+   "fluid": "water",
+   "ground": false,
+   "rule_disagrees": 0,
+   "water": true
+  }
+ },
+ "version": "2.1.27"
+}

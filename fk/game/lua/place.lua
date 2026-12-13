@@ -1,6 +1,9 @@
 -- Direct placement (X12): one entity by name at a game position, built where things are free and
--- a ghost otherwise. Replies JSON {ok, err}. Nothing is wired: a pole joins nothing by itself
--- here (Y14).
+-- a ghost otherwise. Replies JSON {ok, err, refused}. Nothing is wired: a pole joins nothing by
+-- itself here (Y14). The game's check for a player's hand comes first (build check `manual`, or
+-- `manual_ghost` for a ghost): `create_entity` alone builds anything anywhere (on a cliff, on
+-- water, over another entity, a drill with no ore, a pump off the shore), so a place the game
+-- would refuse a player is refused (R2; the caller asks why).
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 if not s or not f then rcon.print('no surface or force') return end
 local FREE = @FREE@
@@ -12,6 +15,18 @@ if FREE then
     s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0)
     s.force_generate_chunk_requests()
   end
+end
+local B = defines.build_check_type
+local check = {name = spec.name, position = spec.position, direction = spec.direction, force = f,
+  build_check_type = B.manual}
+if not FREE then
+  check = {name = 'entity-ghost', inner_name = spec.name, position = spec.position,
+    direction = spec.direction, force = f, build_check_type = B.manual_ghost}
+end
+local okc, can = pcall(s.can_place_entity, check)
+if okc and not can then
+  rcon.print(helpers.table_to_json{ok = false, refused = true})
+  return
 end
 if not FREE then
   spec.inner_name = spec.name

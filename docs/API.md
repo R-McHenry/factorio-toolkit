@@ -1263,6 +1263,14 @@ attach_planner(folder, *, factorio=None)
 
 A handle on the planner of ``folder`` that is already running (``fk sim start``).
 
+### `cliff_blocks`
+
+```python
+cliff_blocks(name, cell, cliffs, d=0)
+```
+
+Whether an entity ``name`` with its origin at ``cell`` facing ``d`` has a footprint cell among ``cliffs`` (a terrain's cliff cells): measured in the game, every kind is refused wherever that holds, but poles, inserters, lamps and machines whose box sits inside their footprint fit where a cliff only grazes a cell (``fk.facts.cliff_blocks.covered_rule``). A fact for the script's own decision (Z4): the toolkit concludes nothing from it.
+
 ### `compare_plays`
 
 ```python
@@ -1298,6 +1306,14 @@ play(plan, game, *, record=None, resume=True, echo=None, base_dir='.', folder=No
 ```
 
 Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir`` is where the plan's file names are read from; ``folder``: the game folder (default the game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600, one game minute). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9).
+
+### `pump_places`
+
+```python
+pump_places(ground, *, box=None)
+```
+
+Every (cell, direction) where the game lets a player build an offshore pump, from ``ground``: a ``Terrain`` (its water tiles; land is every other cell of its box that blocks nothing) or a set of water cells. Measured: a pump stands on land with water on the six cells ahead of it (``fk.facts.pumps``). ``box`` (x0, y0, x1, y1) limits the cells tried.
 
 ### `read_plan`
 
@@ -1339,6 +1355,14 @@ terrain_from_game(game, area, *, surface=None)
 
 Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes. It changes nothing in the game and generates no chunk; a cliff is the cells it covers (Z1). Not a build step: a build script reads no game (B2), so a script of its own keeps the ground in a file (``write_terrain``) and the build reads that (``read_terrain``).
 
+### `underground_crosses`
+
+```python
+underground_crosses(name, a, b, cliffs)
+```
+
+Whether an underground ``name`` (belt tier or pipe-to-ground) with ends at cells ``a`` and ``b`` stands and pairs over ground whose cliff cells are ``cliffs``: measured, a cliff never refuses the span, so both ends off the cliff cells and within the tier's reach (ends 5 apart for yellow, 7 red, 9 blue, 11 green, 10 pipe-to-ground).
+
 ### `write_terrain`
 
 ```python
@@ -1349,4 +1373,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `unhold`, `unroute`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_switches`, `pump_places`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`

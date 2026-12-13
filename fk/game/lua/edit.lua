@@ -13,8 +13,16 @@ for i, o in ipairs(helpers.json_to_table(@OPS@)) do
   if o.op == 'turn' then
     if e then
       old = e.direction
-      pcall(function() e.direction = o.d end)
-      r = (e.valid and e.direction == o.d) and 'ok' or 'refused'
+      -- a quarter turn of an entity that is not square (a pump, a combinator, a boiler) set by
+      -- script stays at its position, so its footprint straddles the tile grid: a player's
+      -- rotate turns it half a turn only. Refused (R2), the entity left as it was
+      local pr = ghost and e.ghost_prototype or e.prototype
+      if pr.tile_width ~= pr.tile_height and (o.d - e.direction) % 8 ~= 0 then
+        r = 'off-grid'
+      else
+        pcall(function() e.direction = o.d end)
+        r = (e.valid and e.direction == o.d) and 'ok' or 'refused'
+      end
     end
   elseif o.op == 'recipe' then
     if e and ghost then r = 'ghost'

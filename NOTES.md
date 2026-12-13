@@ -57,6 +57,7 @@ Decisions:
 - (queued, Rory's side chat, 12-13, settles the reading above) "yes yello belts items that are used as intermediates to get upgraded to reds should also not be carried by robots. and also lets refuse tier 3 belts and use red or yellow belts only. It might be nice to drop in replace first with the limit to red, and then have a stage where a few belt tiles get taken up and the north ore spine lane changes from one red lane to gain an extra lane next to it". So the story's next pass: the sink takes gears and yellow belts by belt, nothing by robot; no express anywhere (the `express-ore` patch and the depot's tier 3 go); the north ore spine is upgraded in place yellow to red, then a later stage takes up a few belt tiles and it gains a second belt (the story's one deliberate taking-down, `decon --dropped`).
 - (queued, Rory direct, 12-13) the spine-widening stage: "the widening stage probably should end up taking up like a handful of belts I expect, to make room for either splitters, or clear a tile of space for the new belt". So the measure of that stage is a handful of pieces taken up, not a route laid again; more than that is a finding against the router's growth of a standing route.
 - (Rory direct, 12-13; corrects the line above) "it is not a requirement for the router to be following a previous solution that it found on a *different* routing job. Basically the user should be helping out the router in cases like this by looking at what it lays and providing it priors that get it to create a new layout that has few alterations in order to build more easily". So: a changed net laid again is NOT a router fault (story gap 1 is withdrawn as a fault). What the toolkit owes is that the player's priors work: seeds, holds and kept pieces must be accepted and honoured (story gaps 2 and 3 stay faults: a held route with the player's seeds fails the route step though the judge says complete; seeding every standing piece is refused on width), and what was taken up and laid is reported so the player can see what to prior next. In the story, the widening stage's "handful of belts" is reached by the build script's seeds, not expected of the router unaided.
+- `HEAD-P30` s, game facts pass 30 (Rory's cliffs and pumps note), PROPOSALS with code ahead, sentences in the section (Z1, new Z6, X10, X12, X13): measured from the game: every buildable kind is refused where its footprint touches a cliff's covered cell (exact for belts, undergrounds, pipes, chests; slightly strict for larger kinds); an underground's span is never refused by a cliff (yellow reach 5 crosses 142 of 146 lines); an offshore pump stands on land with the six cells ahead of it water; ordinary cliffs snap to a 4-cell grid. API: `cliff_blocks`, `underground_crosses`, `pump_places`. Our Lua placed what a player could not (direct placement used bare create_entity: belt on a cliff, chest on water, drill on no ore, pump off the shore): now refused with `place-refused` and why; a paste reports pieces the game laid no ghost for, cliffs it cleared and water it landfilled; a quarter turn of a non-square entity is refused. Found, not fixed: the oracle's stand-ins place with no check; the picture viewer draws every cliff cell as a west-east cliff (cliffs up to 2 cells off, overlapping) - likely what "looked a little funny". The story's 7x7 margin is not needed. [Game facts pass 30]
 
 ## Shape
 
@@ -2480,3 +2481,82 @@ FK_FACTORIO + FK_LIVE=1, 5 s).
   `power_check` unfiltered): 9 builds complete in 1m52s, no power finding; the second line's ore
   route is laid elsewhere, so the 6 targets of `express-ore line2/0` (fixed cells) miss.
 - Left (router, frozen): gaps 1-3 (a merge into a standing route), 6 (tier floor).
+
+## Game facts pass 30: what a cliff blocks, where a pump stands, our Lua against a player's check (2026-12-13)
+
+Read in private planner games (2.1.27, `.game\cliffblocks-*`, `.game\pumprule-*`, one at a time,
+each RCON call under a second). Scratch repros:
+`C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\facts30\` (`repro.py place`,
+`repro.py paste`, `repro_turn.py`, `story_check.py`). Tests: tests\test_facts_p30_cliffs_pumps.py,
+tests\test_game_live_p30.py (live, FK_FACTORIO + FK_LIVE=1, about 20 s).
+
+- **The player's check** is `can_place_entity{..., build_check_type = defines.build_check_type.
+  manual}` (`manual_ghost` for a ghost). The default check is `ghost_revive` (collisions only:
+  it allows a drill with no ore and a pump on land); `script` allows everything; `create_entity`
+  builds anything anywhere (on a cliff, on water, over another entity, a drill with no ore, a
+  pump on land), and so does `create_entity{name = 'entity-ghost'}`. `revive` checks collisions
+  only. `build_blueprint` superforced is a player's superforced paste: no ghost for a drill with
+  no ore or a pump off the shore; a ghost over a cliff (the cliff ordered out) and a landfill
+  tile ghost under a piece on water.
+- **Z1 what a cliff refuses** (`tools\read_cliff_blocks.py`, `fk\facts\data\cliff_blocks.json`,
+  `fk.facts.cliff_blocks`): 40 kinds, every origin round each of the 20 orientations, refused with
+  the cliff and allowed without. Every kind collides (each mask shares a layer with the cliff's;
+  pipe-to-ground has no `object` layer and still collides by `item`/`meltable`/`water_tile`);
+  kinds differ only by box. Gap 29's covered cells are never too few (every refusal touches a
+  covered cell) for every kind but rails (the game moves them onto their grid: the measured
+  table is kept, the covered-cell rule does not hold for them, 89 refusals off it). Exact for
+  belts, undergrounds, splitters, pipes, chests, walls, combinators, pumps, drills, tanks, solar
+  panels, accumulators, boilers, steam engines (box within 0.15 of the footprint's edge); strict
+  for poles, inserters, lamps, furnaces, assemblers, chemical plants, centrifuges, beacons, labs,
+  radars, roboports, refineries (36 placements over the 20 orientations where the game allows
+  them with a covered footprint cell), pipe-to-ground 72, arithmetic combinator 112.
+  cliff-fulgora, -gleba, -vulcanus refuse exactly as cliff (`same_as`); crater-cliff not measured
+  here (it does not snap).
+- **Z1 underground spans**: every row and column through every orientation, each tier: a span is
+  never refused; ends free and within reach pair (all 2,154 tries as expected). Reach (ends
+  apart): yellow 5, red 7, blue 9, green 11, pipe-to-ground 10. A nauvis cliff covers at most 5
+  cells in a line: yellow crosses 142 of 146 lines (not along a north-to-south cliff's length),
+  the rest all. The story's west-to-east runs cover 3 rows: yellow crosses with ends 4 apart; the
+  7x7 margin puts its ends 8 apart (blue or green only).
+- **Cliff grid**: every cliff prototype but crater-cliff stands at `floor(q / 4) * 4 + (2, 2.5)`
+  whatever position `create_entity` is given (7,105 made each); crater-cliff stands where made.
+  So no script can put a cliff off its grid; story\setup.lua's cliffs asked at y = 14 stand at
+  14.5 (-14 at -13.5).
+- **Z1 the pump rule** (`tools\read_pump_rule.py`, `fk\facts\data\pump_rule.json`,
+  `fk.facts.pumps`): an offshore pump (one cell in 2.1) stands on a land cell (`ground_tile`, not
+  `water_tile`) with the six cells ahead water (facing north at x, y: x-1..x+1 by y-1, y-2). Fitted
+  on 29,636 placements (shores, corners, inlets, ponds 1..5 by 1..3, blobs), checked on 4,700 of
+  other blobs, no disagreement; the prototype's `tile_buildability_rules` say the same. Every
+  `water_tile` tile counts as water (shallow, mud, wetland, lava, oil, ammonia: 26 tiles).
+- **API** (decided here, B18; a build script needs them for Z4 decisions): `cliff_blocks(name,
+  cell, cliffs, d=0)`, `underground_crosses(name, a, b, cliffs)`, `pump_places(ground, box=)`
+  (a Terrain or a set of water cells). Facts, no conclusion drawn by the toolkit.
+- **X12/R2 direct placement** (fixed, `fk\game\lua\place.lua`): the player's check first; a
+  refusal is `place-refused` naming why (`fk\game\lua\why.lua`: a cliff, water, an entity in the
+  way, no resource under a drill, a pump off the shore, ground not generated), nothing laid.
+  Before, all seven repro cases (belt on a cliff cell, chest on water, drill on no ore, pump one
+  tile back from the shore, pump in a one-tile pond, belt on a chest, ghost belt on a cliff cell)
+  were built.
+- **X10/R2 the paste** (fixed, `paste.lua`, `write._refused_rows`): a piece the game laid no ghost
+  for and that does not stand there already (nor is marked to become it) is `paste-refused` with
+  why and is left out of `laid` and the record (before: in `laid`, no finding, free and ghost);
+  a ghost a free paste cannot revive is `paste-unbuilt` by name (was a count); a cliff under a
+  ghost is `paste-cliff` (warning; destroyed where free, before silently and not in `removed`);
+  water under a ghost is `paste-landfill` (warning; laid where free, before silently). Decided:
+  cliff and landfill stay done (a player's superforced paste with cliff explosives and landfill
+  does both), but said. The paste Lua is sent compacted (`write._compact`: its first comment
+  line, then one line) to stay inside one command's size (X15); the reasons are a second call.
+- **X13/R2 turn** (fixed, `edit.lua`): a quarter turn of an entity that is not square (pump,
+  combinator, boiler) set by script keeps its position, so its footprint straddles the tile grid;
+  a player's rotate turns those half a turn. Refused: `turn-off-grid`.
+- **Found, not ours to fix**: `fk\oracle\standin.py` stand-ins (`lua_stand_chest_loader`,
+  `lua_stand_lane`, `LUA_FLUID_STAND`'s pipe) `create_entity` with no check, so their "no room"
+  branches never fire and a stand-in may overlap a laid entity; the energy interface at
+  (-200.5, -200.5) is a 2x2 off its grid (harmless, far off). Loaders and energy interfaces are
+  not player-buildable at all: the oracle's world by design. `fk\picture\viewer\viewer.py
+  _terrain` draws each terrain cliff cell as a west-to-east cliff at the cell's centre: the game
+  snaps each to its grid, so a picture shows cliffs up to 2 cells off and all one way (since gap
+  29, one per covered cell, overlapping). story\setup.lua: cliffs on grid (snapped), ore on lab
+  ground; its runs have open ends (no end orientation), which the map generator never makes.
+- **Story** (offline, `story_check.py`): no layout of story\out stands on a covered cell, no drill
+  off ore; the 7x7 margin keeps 651 cells for 242 covered.
