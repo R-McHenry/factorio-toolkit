@@ -57,6 +57,23 @@ if FREE then
     end
   end
   local a = {{@X0@, @Y0@}, {@X1@, @Y1@}}
+  -- what the paste only ordered upgraded (a faster belt, assembling-machine-2 over -1 ...): there
+  -- are no robots to do it, so each is replaced at once by the game's own fast replace, which
+  -- keeps what it holds and its settings
+  res.upgraded = 0
+  for _, e in pairs(s.find_entities_filtered{area = a, to_be_upgraded = true}) do
+    if e.valid then
+      local t, q = e.get_upgrade_target()
+      if t then
+        local spec = {name = t.name, position = e.position, direction = e.direction, force = e.force,
+          quality = q or e.quality, fast_replace = true, spill = false, raise_built = false}
+        if e.type == 'underground-belt' then spec.type = e.belt_to_ground_type end
+        if e.type == 'loader' or e.type == 'loader-1x1' then spec.type = e.loader_type end
+        local ok, ne = pcall(function() return s.create_entity(spec) end)
+        if ok and ne then res.upgraded = res.upgraded + 1 else res.failed = res.failed + 1 end
+      end
+    end
+  end
   for _, p in pairs(s.find_entities_filtered{area = a, type = 'item-request-proxy'}) do
     local e = p.valid and p.proxy_target
     if e and e.valid then

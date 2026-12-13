@@ -309,3 +309,17 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
 - The drill pair is one cell longer than its drills so the power cover has a free cell; packed
   3 apart, a second column left 28 drills unserved.
 
+- First play in a game (2.1.27, private headless server under `C:\fk\.game`): the plan ran to
+  its stop at tick 23400 (6m30s of game time, about 30 s real). What the game showed against
+  the judge, iron-plate per second in steady state: s1 4.97 of 5.0 asked, s2 11.2 of 15.0, s3
+  22.45 of 26.6, s4 41.1 of 45.0; the 44.55/s that ends the play is reached on the rise after
+  the s4 paste (peak 44.9), while the mall's chests fill. The mall is the only consumer of iron.
+- X10: in a free game a paste over another tier of the same footprint only marked an upgrade;
+  the paste now carries the upgrade out itself (fast-replace, contents kept).
+- X11, K: `remove --dropped LAYOUT @X,Y` is a plan action: it removes what the record says was
+  laid and the layout no longer holds. The story needs it after each later paste: stage 2's old
+  route belts turned stage 3's corners into side-loads (19.3/s instead of 22.45/s).
+- Open: at s3 the two plate belts merge into one fast belt west of x=-2; two belts run only at
+  s4. One route inserter of s4 (`~iron/i18`, cell -17,-5) is in no pole's supply area.
+- Open: compare of a reading against a layout reports attributes the game never gives back
+  (drill `resource`, empty `items`, furnace `recipe`, roboport requests).

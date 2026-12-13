@@ -7,6 +7,9 @@
 #
 #   fk sim story/plan.txt          plays it on the planner (K10)
 #
+# A paste removes nothing for being absent (X11), so after each later stage what the stage
+# before laid and this one dropped (old route belts) is removed by its own line.
+#
 # setup.lua makes the ground the story stands on: lab tiles, no cliffs, the iron ore of
 # ground.txt under the drill field.
 from start
@@ -16,10 +19,13 @@ end 8h
   s1: paste out/s1.fkp @0,0
   when built:s1 and flow iron-plate >= 4.5/s
   s2: paste out/s2.fkp @0,0
+  remove --dropped out/s2.fkp @0,0
   when built:s2 and flow iron-plate >= 14.5/s
   s3: paste out/s3.fkp @0,0
+  remove --dropped out/s3.fkp @0,0
   when built:s3 and flow iron-plate >= 29.5/s
   s4: paste out/s4.fkp @0,0
+  remove --dropped out/s4.fkp @0,0
   when built:s4 and flow iron-plate >= 44.55/s
   stop "45/s of iron leaves the smelter on two red belts"
 ]

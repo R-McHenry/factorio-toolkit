@@ -451,6 +451,15 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     if w == "place":
         return gwrite.place(game, args[0], at(1), int(args[2]) if len(args) > 2 else 0)
     if w == "remove":
+        if args[0] == "--dropped":
+            # what the record has laid that this layout (pasted at @X,Y) no longer holds (X11):
+            # the pieces of an earlier stage the new one leaves out
+            import dataclasses
+            from ..layout import load
+            x, y = at(2)
+            lay = load(path(args[1]))
+            return gwrite.remove(game, dropped_from=dataclasses.replace(lay, name=""),
+                                 at=(x, y, 0))
         return gwrite.remove(game, area=_area(args[0]))
     if w == "decon":
         return gwrite.decon(game, area=_area(args[0]))
