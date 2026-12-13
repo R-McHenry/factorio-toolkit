@@ -2,6 +2,39 @@
 
 Calls made where the spec is silent, each with the promise it serves. Facts, newest last.
 
+## For Rory, unread
+
+Every spec sentence and every decision made since 2026-12-12 night that Rory has not seen, one
+line each with its commit, newest last. "o" = the overseer's call, "s" = this session's or a
+worker's. Detail for each is in the section named in brackets.
+
+Spec sentences written (code ran ahead):
+- `20e1cf3` o: proposals 5-9 and 13 into X10 (ghosts, free-game upgrades), X11 (`--dropped`), P1 (pass-through), U1 (keyed on files read). [Answers to the proposals]
+- `7d854cc` s: F2, B5, O2, C3: the force is stated by the build script; a design states none. [The force: in code]
+- `b4181fe` o: K15: paste takes a layout; `place NAME @X,Y` is X12's call.
+- `fb87e6f` s: C5: the judge is compared with the game at a design's ends only. F1: the busy-lane row, (r^-4 + f^-4)^(-1/4), a fit over 72 game cases. [judge pass 11]
+- `41f8d84` s: Q4 power sources are cover targets; X11 an in-place upgrade is not dropped; K16 a paste that marks upgrades is built when they are done; K19 the record interval is a parameter. [fix pass story8]
+- `6310961` s: O4 a measurement counts when the ends agree over three windows and the layout's stock has settled, and says when it did not; C2 no admission on an unsettled measurement. [oracle pass 15]
+
+Decisions:
+- `04cc277` s: `Design.files` is outside the content key; a Stack with no `along=` takes the majority direction.
+- `7d854cc` s: sushi details not confirmed: bare `all` covers every quality; range `all@rare..legendary`; `limited` needs its text on a sushi net; a mid-belt consumer need not be a buffer; a net with no stated lanes is one lane; an edge-port consumer is a belt end; `all` excludes fluids; any wire port satisfies M33; an N10 failure is classed unresolved. [Sushi nets, buffers, set names]
+- `e5626ff` s: `--dropped` scopes by same-named pastes plus pastes standing on cells the layout holds.
+- `fded899` s: bay-redbay and mod-engmod carry rates written from Lua-mode measurements (C4); o later: possibly the bending Rory warned of; no more are added (`044443f`), these two list their ports in entry.txt.
+- `7dd3c5d` s: the run context holds store keys only (B21); a content key holds no paths (U1); a script's own classed finding makes the verdict short (B10).
+- `3c88924` s: a written rate is the figure, never cut to supply (A5, A6); "shut in" needs both rings; a chest takes any item for leaks. [fix pass 9]
+- `fb87e6f` s: busy-lane exponent 4, chosen because it gives hourglass-uneven's driver 2.18 against the game's 2.2.
+- `27592aa` o: sushi admission is joining only; the oracle feeds each sushi driver one of each item a second; part 12 not edited. Language proposals 17-19 (module kind as a parameter, short module lists, fluid port by fluid box) written, not built. [Third corpus batch]
+- `c8697d9` s: sushi-red drives from requester chests; fluid entries left unbent; hourglass-24to24 c0 asks 2/s again.
+- `46ed58c` s: the router is held to the area of the module a net is written in; a merged fluid box is one box (judge changed to agree). [router pass 10]
+- `c2f8074` o: N3 unchanged: a wide net under the default reach owes interconnected belts.
+- `3c3f5f5` s: `.fkp` gains an `area` line and covers are held to the box (I1); sushi jam threshold is half the trickle (`sushi-jam` / `sushi-full`); a lane-pair port asks each net its own lane's items. [pass orc12]
+- `0637782` s: `reach` and `balance` nets get a balancer too; width rounds up to 2, 4 or 8; more than 8 belts or no room is short, unresolved; 12 places tried. [router pass 13]
+- `09f7a42` s: the story: force all research; fast inserters and express ore belts free from the depot; makers stop on logistic stock limits; the sink gated on circuit and yellow-belt stock; `--of` kept. Proposals: a plan condition on logistic stock; balancing between a net's drivers; stage routes seeded from the last stage as one call. [story/STORY.md]
+- `cadbd32` s: admission also needs the judge to say complete; own figures refreshed to today's Lua mode; an unadmitted entry records the round it routes at. [corpus pass 14]
+- `41f8d84` s: no finding for a network with consumers and no source; a swap in place is judged by fast-replace group, box and kind (downgrades too); planner names in the api.
+- `6310961` s: oracle bound 120 windows, stock test 3 windows / 4% / 30 items; `not-steady` is an error; each item of a lane pair is graded on its own lane; the router's lane-pair tier adds the largest driver's share once more; smelter-stack withdrawn (94% at round 4). [oracle pass 15]
+
 ## Shape
 
 - **One package, `fk`.** Its sub-packages follow the order data moves through a build
