@@ -55,7 +55,7 @@ from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
 from . import standing as st
 from . import timing
 from ..judge import flat as flatmod
-from .problem import Carried, Stopped, _FNet, _Flat, _Inst, _Machine
+from .problem import Call, Machine, NetSpec, Owner, Problem, pose
 from .ground import (_MARGIN, _area_cells, _choose_edge, _leaf_area_cells, _scope_cells,
                      _unit_cells)
 from .ground import pose as _pose_ground
@@ -76,185 +76,12 @@ from .lanes import (_belt_end_loads, _driver_lanes, _lane_apart, _lane_group, _l
 from .lanes import pose as _pose_lanes
 from .tiers import _TIER_PREFIX, _lane_cap_of, _lane_need, _tiers, _top_rate, retier
 
-__all__ = ["to_carried", "from_carried", "settings_of", "Carried", "Stopped"]
-
-
-# -- the way in -----------------------------------------------------------------------------------
-
-def _fkp_entity(fkp, e, node):
-    piece = e.piece if e.piece.node is node else e.piece.in_(node)
-    return fkp.Entity(e.key, e.name, piece, dict(e.attrs))
-
-
-def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seeds_in=None,
-               fresh=(), keep=(), boost=None) -> Carried:
-    """The carried router's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
-    the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
-    were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
-    the layout to the router's ``patch`` and ``seeds`` (S2, S4). ``boost``: {driver port: factor}
-    the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
-    a drop onto a busy lane delivers less than the hand's rate, F1)."""
-    from .carried import fkp, routesettings
-    node = layout.node
-    cat = catalog
-    flat = _Flat(layout.name or design.name or "fk")
-    ents = {}
-    for k, e in layout.entities.items():
-        ents[k] = _fkp_entity(fkp, e, node)
-
-    # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
-    patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
-    names = {g.name for g in gs}
-    for g in gs:
-        word = plan.word(g.name) if plan is not None else st.FRESH
-        route = layout.route_of(g.name)
-        mine = [e for e in route if e.owned_by != "player"]
-        player = [e for e in route if e.owned_by == "player"]
-        lanes0 = _lane_group(design, g)[0]
-        if lanes0 is not None:
-            # a lane pair (F1) under the standing rules (S2, N6): one sorted GROW goes to the
-            # carried router as a patch of its pair net ``<g>:L|<g>:R``, the pieces called by the
-            # carried names; a fresh one is laid whole. A piece of the player's stays as ground
-            if word == st.GROW and mine:
-                pair, back = _pair_names(design, g, lanes0)
-                patch[pair] = [_pair_entity(fkp, ents[e.key], back) for e in mine
-                               if e.key in ents]
-                out_stale[pair] = ("the judge says the standing route falls short of what the "
-                                   "net asks now (S2)")
-            for e in mine:
-                ents.pop(e.key, None)
-            continue
-        if word in (st.GROW,) and mine:
-            # S3, S4, H4: a net with seeds of the player's grows from its seeds (the carried
-            # router's seeded search, its own pieces laid again around them); patched from its own
-            # pieces alone, it was laid again beside the seeds, which then carried nothing
-            patch[g.name] = [ents[e.key] for e in mine if e.key in ents]
-            # the judge says the route falls short of its asks (S2): the router grows it over
-            # what stands even where it finds the route whole by its own reading
-            out_stale[g.name] = ("the judge says the standing route falls short of what the "
-                                 "net asks now (S2)")
-        elif word in (st.FRESH, st.GROW, st.SEEDED, st.DISCARD):
-            pass
-        if word == st.GROW and mine and player and g.name in patch and any(
-                "|" in str(e.attr("net") or "") or "+" in str(e.attr("net") or "")
-                for e in player):
-            # S3, S4, H4: seeds on a shared belt (another net rides them) are part of the
-            # committed route that is grown: they go with the toolkit's pieces in the patch and
-            # are kept whole (the carried router's ``kept_seeds``). Handed over as seeds beside a
-            # patch, the patch grew from the toolkit's pieces alone and laid the host again one
-            # row over, the seeds left idle. (Plain seeds keep the seeded search: S7's gap
-            # upstream of a patched belt is filled there, and the patch's growth detoured.)
-            own = [_own_seed(fkp, ents[e.key], g.name) for e in player]
-            patch[g.name] = patch[g.name] + own
-            kept[g.name] = own
-            originals[g.name] = list(player)
-        elif word in (st.SEEDED, st.GROW, st.HELD) and player:
-            seeds[g.name] = [_own_seed(fkp, ents[e.key], g.name) for e in player]
-            originals[g.name] = list(player)
-        for e in route:
-            ents.pop(e.key, None)
-        if word == st.FRESH or word == st.DISCARD:
-            for e in mine:
-                ents.pop(e.key, None)
-    for net, rows in (seeds_in or {}).items():
-        seeds.setdefault(net, []).extend(rows)
-
-    lay = fkp.Layout("factory", layout.name or "fk", node=node)
-    insts = {}
-    for path, rec in layout.insts.items():
-        insts[path] = fkp.Inst(path, "Literal", {}, rec.x, rec.y, int(rec.rot) % 4, "")
-    lay.insts = insts
-    lay.entities = ents
-
-    figures = {}
-    out = Carried(flat=flat, layout=lay, cat=cat, asks=None, bounds=(0, 0, 0, 0),
-                  blocked=frozenset(), net_settings={}, limit=int(options.work or 60000),
-                  ug="yellow", costs={}, hands_allow=None, seeds=seeds, patch=patch,
-                  keep=tuple(keep), node=node, source=layout, groups={}, fresh=tuple(fresh),
-                  originals=originals, stale=out_stale, kept_seeds=kept)
-
-    # ends -> machines -------------------------------------------------------------------------
-    stand = {}
-    cellsets = {}
-    for e in layout.entities.values():
-        for c in layout.cells(cat, e):
-            cellsets.setdefault(c, e)
-    anchors = {}
-    for g in gs:
-        pts = []
-        for c in g.conns:
-            if c.cells:
-                pts.append(c.cells[0])
-            elif c.edge is not None:
-                (x, y), side = c.edge
-                dx, dy = C.side_step(side)
-                pts.append((x + dx, y + dy))
-        anchors[g.name] = pts
-    from ..judge import carriers as carriersmod
-    # S4 S5: a net's own seeds (a held route that does not connect, the player's seed pieces)
-    # go to the router as its seeds, the route grown through them: they are no player's belt
-    # an end is moved onto (``_reduce``), which would leave the net with ends on pieces the
-    # carried layout no longer holds
-    seeded = {e.key for rows in seeds.values() for e in rows}
-    base_graph = carriersmod.graph(layout.with_entities(
-        remove=[k for k, e in layout.entities.items()
-                if owner_kind(e.owner) == "net" and (e.owned_by != "player" or k in seeded)]),
-        cat)
-    flat.__dict__.update(_graph=base_graph, _cellsets=cellsets, _anchors=anchors)
-    rows = []                       # (name, role, key, item, rate, conn) for the sizing table
-    taken_by_edges = set()
-    work = []
-    for g0 in sorted(gs, key=lambda g: g.name):
-        # a group the player's own belts carry through (a module's hand-laid belts) is routed
-        # as its parts outside them, each to the player's belt at the port (N1, S3)
-        parts = _split(design, table, layout, g0, base_graph, cellsets)
-        if len(parts) > 1 or parts[0][1] is not g0:
-            patch.pop(g0.name, None)
-            out_stale.pop(g0.name, None)
-        for base, g in parts:
-            work.append((base, g0, g))
-    for base, g0, g in work:
-        if base != g0.name:
-            out.parts[base] = g0.name
-        problems, chosen, is_joined, ends, belt_ends, carrier_ends = _pose_ends(
-            design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, taken_by_edges,
-            stand, options)
-        _pose_lanes(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends,
-                    carrier_ends, problems, chosen, is_joined, seeds, patch, out_stale, base_graph,
-                    rows, boost)
-    for m in flat.machines.values():
-        drives = any(k == m.key for fn in flat.nets.values() for k, _i in fn.drivers)
-        takes = any(k == m.key for fn in flat.nets.values() for k, _i in fn.consumers)
-        if drives and not takes:
-            m.source, m.makes = True, {}
-        elif takes and not drives:
-            m.sink, m.needs = True, {}
-        if m.takes is None and m.recipe and cat.has_recipe(m.recipe):
-            # what a hand puts into it: its recipe's items (``World.takes`` adds what the game
-            # lets a hand put in beyond them, ``Catalog.hand_takes``). Unset, every machine
-            # took anything, so another net's item on a host's lane read as picked into any
-            # consumer beside it and no host was ever usable (H1, H3)
-            # TEST: H1 H3 tests/test_router_p26_h3_sharing.py (the copper net rides the gears)
-            m.takes = frozenset(i["name"] for i in cat.recipe(m.recipe).get("ingredients") or ()
-                                if i.get("type") != "fluid")
-    out.stand_ins = frozenset(stand)
-    # a lane group's patch that the ends did not make a pair is laid whole (F1, S2)
-    for k in [k for k in patch if "|" in k and k not in flat.pairs]:
-        patch.pop(k)
-        out_stale.pop(k, None)
-    out.asks = _ask_table(flat, rows, out.groups)
-
-    # the ground ---------------------------------------------------------------------------------
-    _pose_ground(design, options, node, cat, lay, flat, stand, out)
-
-    # settings -----------------------------------------------------------------------------------
-    _pose_settings(options, cat, out)
-    return out
+__all__ = ["from_carried", "settings_of", "Call"]
 
 
 # -- the calls ------------------------------------------------------------------------------------
 
-def _call(car: Carried, options, stop, progress):
+def _call(car: Call, options, stop, progress):
     """Run the carried router. Returns (carried Routed or None, {net: carriers landed},
     stopped?)."""
     from .carried import calls

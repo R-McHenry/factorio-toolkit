@@ -18,7 +18,7 @@ from ..design.model import CELL, DRIVER, EDGE
 from ..geom import cells as C
 from ..layout.record import key_owner, owner_kind
 from . import standing as st
-from .problem import _Inst, _Machine
+from .problem import Machine, Owner
 from .ground import _choose_edge, _leaf_area_cells, _scope_cells
 
 
@@ -430,7 +430,7 @@ def _carrier_end(flat, lay, layout, c: _Carrier):
     rot = _owner_rot(layout, owner) if owner in layout.insts else 0
     m = flat.machines.get(ent.key)
     if m is None:
-        m = _Machine(ent.key, owner, ent.name)
+        m = Machine(ent.key, owner, ent.name)
         m.extra["belt_end"] = True
         m.extra["lit_port"] = C.SIDES[(c.e_head - rot) % 4]
         flat.machines[ent.key] = m
@@ -548,7 +548,7 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
     _need_inst(flat, lay, layout, owner, at=(px, py))
     m = flat.machines.get(key)
     if m is None:
-        m = _Machine(key, owner, lay.entities[key].name)
+        m = Machine(key, owner, lay.entities[key].name)
         m.extra["pipe_end" if fluid else "belt_end"] = True
         m.extra["lit_port"] = letter
         flat.machines[key] = m
@@ -639,7 +639,7 @@ def _pipe_end(flat, lay, layout, pipe, h, g):
     _need_inst(flat, lay, layout, owner, at=layout.xy(pipe))
     m = flat.machines.get(key)
     if m is None:
-        m = _Machine(key, owner, pipe.name)
+        m = Machine(key, owner, pipe.name)
         m.extra["pipe_end"] = True
         m.extra["lit_port"] = C.SIDES[(h - rot) % 4]
         flat.machines[key] = m
@@ -675,7 +675,7 @@ def _machine_end(flat, lay, layout, ent):
     _need_inst(flat, lay, layout, owner)
     m = flat.machines.get(ent.key)
     if m is None:
-        m = _Machine(ent.key, owner, ent.name, ent.attr("recipe"))
+        m = Machine(ent.key, owner, ent.name, ent.attr("recipe"))
         flat.machines[ent.key] = m
         flat.insts[owner].machines.append(ent.key)
         flat.literal_names.setdefault(owner, {})[ent.key.rsplit("/", 1)[-1]] = ent.key
@@ -699,7 +699,7 @@ def _need_inst(flat, lay, layout, owner, at=None):
     if rec is not None and isinstance(rec.area, tuple) and len(rec.area) == 4 \
             and all(isinstance(v, int) for v in rec.area):
         box = tuple(rec.area)
-    flat.insts[owner] = _Inst(owner, box)
+    flat.insts[owner] = Owner(owner, box)
     if owner not in lay.insts:
         x, y = (rec.x, rec.y) if rec is not None else (at or (0, 0))
         lay.insts[owner] = fkp.Inst(owner, "Literal", {}, x, y,
@@ -742,7 +742,7 @@ def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, t
     """The ends of group ``g`` (a part of a cut group, ``_split``) as machines of ``flat``:
     (problems, chosen edges, joined by the player's pieces?, ends [(conn, machine key, items)],
     ids of the ends that are a belt passing the items on, ids of those that are the player's
-    belts an end was moved onto). (``crossing.to_carried``'s ends loop, as it was.)"""
+    belts an end was moved onto). (``problem.pose``'s ends loop.)"""
     problems, chosen = [], []
     reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
                                  _port_cells(design, gs, layout.node))

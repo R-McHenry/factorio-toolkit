@@ -18,7 +18,8 @@ from . import timing
 from .readings import judge_net, net_met
 from .tiers import retier
 from .answer import from_carried
-from .crossing import _call, to_carried
+from .crossing import _call
+from .problem import pose
 
 
 def _riders_kept(design, layout, table, catalog, plan, new, recs, found):
@@ -152,8 +153,7 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
             layout=base, nets=tuple((n, st.FRESH if n == net else w, why)
                                     for n, w, why in plan.nets))
         with timing.span("busy_again: search again"):
-            car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units,
-                              boost=boost)
+            car2 = pose(design, base, table, options, catalog, gs2, plan2, boost=boost)
             res2, landed2, stop2 = _call(car2, options, stop, progress)
         if stop2:
             stopped = True

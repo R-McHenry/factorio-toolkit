@@ -38,9 +38,9 @@ def _hands_allow(options, scope_nets):
 
 
 def pose(options, cat, out):
-    """The settings of call ``out`` (``Carried``) for its groups: each net's settings, the hand
+    """The settings of call ``out`` (``Call``) for its groups: each net's settings, the hand
     kinds allowed, the underground tier, the nets that may not go underground, the costs (P2, H3,
-    N2). (``crossing.to_carried``'s settings block, as it was.)"""
+    N2). (``problem.pose``'s settings block.)"""
     scopes = [(g.name, g.scope) for g in out.groups.values()]
     base = settings_of(options, "", "")
     ns = {"": base}

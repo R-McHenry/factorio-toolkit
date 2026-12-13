@@ -13,7 +13,7 @@ import math
 from ..design.model import DRIVER
 from ..layout.record import owner_kind
 from ..judge import flat as flatmod
-from .problem import _FNet
+from .problem import NetSpec
 from .ends import _Carrier, _flat, _reach, _reduce
 
 
@@ -344,7 +344,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
     """Group ``g``'s ends (``ends.pose``) put on the nets of ``flat``: one net, a lane pair, two
     one-lane nets or a net joined lane by lane, with their items, drivers and consumers, widths,
     held lanes, figures and the sizing table's ``rows``; a group that cannot be posed is failed
-    on ``out`` (``crossing.to_carried``'s lane, width and pair block, as it was: a ``return``
+    on ``out`` (``problem.pose``'s lane, width and pair block, as it was: a ``return``
     where it went on to the next group)."""
     # the lanes the ports of the net state (F1, M20): `in a | b` puts a on the left lane and
     # b on the right all the way, so the net is laid as a lane pair (the carried `A|B`)
@@ -379,7 +379,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
         patch.pop(g.name, None)
         out_stale.pop(g.name, None)
     names = {"L": f"{g.name}:L", "R": f"{g.name}:R"} if paired else {}
-    fns = {ln: _FNet(names[ln]) for ln in names} if paired else {None: _FNet(base)}
+    fns = {ln: NetSpec(names[ln]) for ln in names} if paired else {None: NetSpec(base)}
     for fn in fns.values():
         fn.scope, fn.hold = g.scope, g.hold
         _reach(fn, g.reach)

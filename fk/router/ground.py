@@ -95,9 +95,9 @@ def _choose_edge(design, layout, cat, conn, anchor, taken, cellsets=None):
 
 
 def pose(design, options, node, cat, lay, flat, stand, out):
-    """The ground of call ``out`` (``Carried``): the cells blocked (Z5, M14), the layout's box
+    """The ground of call ``out`` (``Call``): the cells blocked (Z5, M14), the layout's box
     and the search's bounds, and the cells outside the nets' scopes inside the bounds blocked
-    but where an end stands (I1, M13). (``crossing.to_carried``'s ground block, as it was.)"""
+    but where an end stands (I1, M13). (``problem.pose``'s ground block.)"""
     blocked = set(options.keep_off) | _leaf_area_cells(design, node)
     out.blocked = frozenset(blocked)
     box = None

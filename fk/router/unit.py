@@ -17,11 +17,12 @@ from ..layout.record import Entity, InstRec, owner_kind
 from .result import FAILED, GROWN, KEPT
 from . import standing as st
 from . import timing
-from .problem import Carried
+from .problem import Call
 from .answer import _owner_nets, from_carried
 from .lanes import _patched
 from .again import _busy_again, _laid_again, _met, _riders_kept
-from .crossing import _call, to_carried
+from .crossing import _call
+from .problem import pose
 
 
 #: the name of the temporary node a unit is searched in (G26)
@@ -34,7 +35,7 @@ class Prepared:
     in, and ``key``, the content key of everything the search reads. A call with the same key
     gives the same routes."""
     key: str
-    car: Carried
+    car: Call
     layout: object                  # the layout in the search's frame
     plan: object
     options: object                 # the options in that frame
@@ -139,7 +140,7 @@ def prepare(design, layout, table, unit: str, nets, records, options, catalog=No
         options = dataclasses.replace(
             options, keep_off=frozenset(t.cell(*c) for c in options.keep_off))
     gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
-    car = to_carried(design, layout, table, options, catalog, gs, plan, units)
+    car = pose(design, layout, table, options, catalog, gs, plan)
     key = _carried_key(car, plan, unit, nets, records)
     return Prepared(key, car, layout, plan, options, sub, back)
 
@@ -224,7 +225,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         base = new.with_entities(remove=[e.key for n in names for e in new.route_of(n)
                                          if e.owned_by != "player"])
         with timing.span("grow: lay again (search)"):
-            car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units)
+            car2 = pose(design, base, table, options, catalog, gs2, plan2)
             res2, landed2, stopped = _call(car2, options, stop, progress)
             lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, stopped)
         recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
