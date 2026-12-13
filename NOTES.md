@@ -2976,3 +2976,64 @@ poles standing are exactly the cover's 4). Scratch:
   `unit`'s and `again`'s (they import `crossing.to_carried` / `_call`, so a re-import would be a
   cycle). Tests that reached `crossing._x` read the new module (the patched names too:
   `tiers._lane_group`, `lanes._belt_end_loads`).
+
+## Router rework D (the forms and the crossing go; names; 2026-12-13)
+
+- **The check, from scratch trees.** `check.sh OUT --tree DIR` runs `DIR/fk` whole, so a tree cut
+  from `HEAD` carries every non-router change made since the baseline (978da76): its story then
+  differs in the elaborate findings and `checks.txt` (3 files and the log) while the corpus is
+  33 the same. A tree for `--tree` is the baseline's `fk` with `fk/router` laid over it
+  (`scratchpad\rework\d\mk.sh`). The kernel off: the same tree without `fkroute.pyd` (the search
+  runs its Python twins), on the 11 small entries A used (`mknat.sh`).
+- **D1** `problem.py` holds the problem form under plain names: `Problem` (was `_Flat`),
+  `Machine` (`_Machine`), `NetSpec` (`_FNet`), `Owner` (`_Inst`), `Call` (`Carried`), and
+  `pose(design, layout, table, options, catalog, gs, plan, boost=None)` (was
+  `crossing.to_carried`; its never-passed `units`, `seeds_in`, `fresh`, `keep` went; `Call.keep`
+  and `Call.fresh` stay `()`, they are in the content key). `crossing.Stopped` went (never raised).
+- **D2** the search is handed rows, not a cell layout: `pose` reads each entity once in the
+  layout's node into a `rows.Entity` (cell, dir, `dict(attrs)`: the layout's values, as before),
+  the stand-ins are rows (`rows.at`), `_own_seed`/`_pair_entity` copy rows
+  (`dataclasses.replace`), `ground.pose` reads `e.cell`/`e.dir`, `unit._carried_key` reads the
+  rows' plain values (the key is the same). `_fkp_entity` and `rows.enter` went; the search
+  still gets copies of its own (`rows.copied`, `row_copy`), as `enter` gave it, so nothing it
+  changes reaches the call. The answer still comes back as cells (`rows.leave`).
+- **D3** `answer.read` (was `from_carried`); the timing spans are `answer.read` and
+  `prepare (pose, key)`.
+- **D4** `unit._call` calls `route.route_layout` itself (was `crossing._call` ->
+  `carried/calls.route`; `calls.py` went). `route_layout` takes only what it is given (bounds,
+  limit, blocked, patch, ug, on_net, on_reach, seeds, keep, stale, hand_size, costs,
+  net_settings, asks, kept_seeds, hands_allow). `on_reach` stays: with a stop request it is the
+  poll before each net (B6). Then, equal by construction (no sealed module, no store, no memo,
+  no regions, no `only`/`units`/`skip`/`manual`/`first`, every instance a Literal with no
+  module), and each piece listed DEAD in A's coverage (`a\cov.funcs.txt`) or only its early
+  return run: `_route_layout`'s sealed-unit loop body (keys, twins, store, fluid units, feeds,
+  settle_hull), the memo/retry passes, the store and hull records, `unit_parts`, `_store_*`,
+  `_twin_routes`, `_region_ground`/`_region_part` (now `_no_region`), `net_frames` (frames and
+  the whole box), `route.jobs`' attach-point loop (K3: a Literal's ends are the only case),
+  `expand.fragment_of`/`attach_points`/`_module_edges` (`port_edges` is `{}`),
+  `fragments.py`'s template kinds (it keeps `FragmentError` and the directions), `rates`' and
+  `connect`'s Bus branches, `fluid_route.Pass`'s non-Literal frames, `templates.SINGLE`, and
+  the functions nothing named afterwards (`steps`' old door, `rows.enter/entity_in/frame_in/
+  frame_out/regions_in/from_centre`, `hull`'s file reads, `compiled`'s old lines).
+  `Machine.kind`, `Owner.kind` and the `fkp.Inst` kind are still written "Literal"; nothing reads
+  them. `_UnitTurn` stays (the negotiation's `pressure` record reads it). The kernel off
+  matches on the 11 small entries after D4.
+- **D5** `crossing.py` is gone; nothing imports it.
+- **N1** not done: the search's lane-pair names cannot be the layout's without changing the
+  keys of a clash (`~g:L/b0`, `~g:R/b0` -> `~g/b0`, `~g/b0r`); `answer._renamed` says so as the
+  pair-key rule.
+- **N2** `fk/router/carried` is `fk/router/search` (`git mv`); `tools/native_build.py` puts the
+  kernel there; `tools/promises.py` skips `search` as it skipped `carried` (`*.pyd` in
+  `.gitignore` already covers it). **N3** `search/__init__.py` is a short map of what the search
+  reads and gives.
+- **Old names -> new homes.** `crossing.to_carried` -> `problem.pose`; `crossing._Flat/_Machine/
+  _FNet/_Inst/Carried` -> `problem.Problem/Machine/NetSpec/Owner/Call`; `crossing.from_carried`
+  -> `answer.read`; `crossing._call` + `carried.calls.route` -> `unit._call`;
+  `crossing._fkp_entity` -> `problem._row`; the rest of `crossing.<fn>` as "Router rework B"
+  lists (problem, ground, settings, readings, answer, ends, tiers, lanes, unit, again);
+  `carried.<module>` -> `search.<module>`; `carried.calls` gone.
+- **Seen and kept** (byte identity): `Routed.pressure` is still made for the one unit ""
+  (`compiled.module_name`, `_UnitTurn`); `seal_checks` and `port_checks` run
+  on a flat with no sealed module; `route_ctx` keeps its `hand`/`pinned_hand`/`pipe`/`standing`
+  keywords at None; `_unit(net, sealed)` is always "".
+- **Size.** `fk/router` top level 3,734 -> 3,722 lines (crossing gone, problem/unit grown); the search 26,646 -> 23,141 lines (carried -> search).
