@@ -18,7 +18,8 @@ from .result import FAILED, GROWN, KEPT
 from . import standing as st
 from . import timing
 from .problem import Call
-from .answer import _owner_nets, from_carried
+from . import answer
+from .answer import _owner_nets
 from .lanes import _patched
 from .again import _busy_again, _laid_again, _met, _riders_kept
 from .crossing import _call
@@ -214,8 +215,8 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
     gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
     with timing.span("kernel: first search"):
         res, landed, stopped = _call(car, options, stop, progress)
-    with timing.span("from_carried"):
-        new, recs, found = from_carried(car, res, landed, unit, plan, stopped)
+    with timing.span("answer.read"):
+        new, recs, found = answer.read(car, res, landed, unit, plan, stopped)
     def lay_again(new, names, recs, found, stopped):
         """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
         theirs put in place of the first search's, and whether the search was stopped."""
@@ -227,7 +228,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         with timing.span("grow: lay again (search)"):
             car2 = pose(design, base, table, options, catalog, gs2, plan2)
             res2, landed2, stopped = _call(car2, options, stop, progress)
-            lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, stopped)
+            lay2, recs2, found2 = answer.read(car2, res2, landed2, unit, plan2, stopped)
         recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
         found = tuple(f for f in found if f.where not in names) + found2
         return lay2, recs, found, stopped

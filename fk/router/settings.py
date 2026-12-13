@@ -53,7 +53,7 @@ def pose(options, cat, out):
     tiers = [t for n, s in scopes for t in options.effort.of(n, s).tier]
     out.ug = next((t for t in ("turbo", "blue", "red") if t in tiers), "yellow")
     # going underground is off (P2) for a net whose effort does not ask for it. The search is
-    # priced off tunnels, and `from_carried` takes a route that still tunnels as not found: the
+    # priced off tunnels, and `answer.read` takes a route that still tunnels as not found: the
     # carried search has no way to refuse a tunnel outright
     out.no_ground = frozenset(n for n, s in scopes if not options.effort.of(n, s).ground)
     if out.no_ground:

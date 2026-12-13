@@ -652,7 +652,7 @@ def _own_seed(e, net):
     """A seed of net ``net`` as the carried router reads it (S3, S4, H4): a shared belt names its
     lanes ``rider|host``, which the carried router takes for a lane pair's own belt, not the
     net's, and lays the net again beside its seeds. Handed over named by the net alone, the
-    route grows from them; the player's piece comes back as it stood (``from_carried``)."""
+    route grows from them; the player's piece comes back as it stood (``answer.read``)."""
     # TEST: H4 S3 tests/test_router_pass18_h4_seeds.py
     v = e.attrs.get("net")
     if not isinstance(v, str) or ("|" not in v and "+" not in v):

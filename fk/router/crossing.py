@@ -63,7 +63,7 @@ from .settings import _hands_allow, settings_of
 from .settings import pose as _pose_settings
 from .readings import _JUDGED, _JUDGED_MAX, _attr_word, _layout_sig, judge_net, net_met
 from .answer import (_HAND, _PRICE, _lane_alias, _owner_nets, _part_renamed, _project_entity,
-                     _renamed, from_carried)
+                     _renamed)
 from .ends import (_BELT, _BELT_KINDS, _EDGE_CARRIERS, _FEED, _PIPE, _PIPES, _Carrier,
                    _ask_table, _belts_of, _carried, _carried_fluid, _carrier_end, _closure,
                    _end, _flat, _hand_missing, _line_end, _machine_end, _need_inst,
@@ -76,7 +76,7 @@ from .lanes import (_belt_end_loads, _driver_lanes, _lane_apart, _lane_group, _l
 from .lanes import pose as _pose_lanes
 from .tiers import _TIER_PREFIX, _lane_cap_of, _lane_need, _tiers, _top_rate, retier
 
-__all__ = ["from_carried", "settings_of", "Call"]
+__all__ = ["settings_of", "Call"]
 
 
 # -- the calls ------------------------------------------------------------------------------------

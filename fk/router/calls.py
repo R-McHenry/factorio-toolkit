@@ -134,7 +134,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     if searched:
         # the key covers what the search reads: the asks, the options, the standing pieces and
         # the ground (U2)
-        with timing.span("prepare (to_carried, key)"):
+        with timing.span("prepare (pose, key)"):
             prep = unitmod.prepare(design, plan.layout, table, unit, searched, records, options,
                                    catalog, plan, units)
         key = prep.key

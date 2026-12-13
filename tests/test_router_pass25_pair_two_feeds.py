@@ -14,7 +14,7 @@ green-circuit lines its other belt. Three faults kept it at 0 in the game:
   sum (34.6/s) was read as what each brings, more than an express lane (22.5/s): joined onto one
   lane, the green net carried half its ask (``_driver_lanes`` now takes the least of the two);
 - two pieces of the lane pair numbered alike on its two lanes took one key when both lanes were
-  called by the group's name (``from_carried``): the head's last two belts were lost.
+  called by the group's name (``answer.read``): the head's last two belts were lost.
 
 bay-pubay (two such lines, their tails joined to one port) needed also that the leftover red
 circuits riding the tails' left lanes are no foreign item at the units' end (``flat.leftovers``,

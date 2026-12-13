@@ -17,7 +17,7 @@ from . import standing as st
 from . import timing
 from .readings import judge_net, net_met
 from .tiers import retier
-from .answer import from_carried
+from . import answer
 from .crossing import _call
 from .problem import pose
 
@@ -158,7 +158,7 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
         if stop2:
             stopped = True
             break
-        lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, False)
+        lay2, recs2, found2 = answer.read(car2, res2, landed2, unit, plan2, False)
         rec2 = next((x for x in recs2 if x.net == net), None)
         if rec2 is None or rec2.state == FAILED:
             continue

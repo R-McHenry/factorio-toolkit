@@ -27,8 +27,8 @@ def _project_entity(e, node):
     return Entity(e.key, e.name, piece, tuple(sorted((k, str(v)) for k, v in e.attrs.items())))
 
 
-def from_carried(car: Call, res, landed, unit: str, plan=None, stopped=False):
-    """The carried router's result -> (new layout, RouteRec rows, findings).
+def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
+    """The search's answer to call ``car`` -> (new layout, RouteRec rows, findings).
 
     ``res`` is the carried ``Routed`` (None when the call was stopped before it returned, then
     ``landed`` {net: carriers} holds the nets told to ``on_net``); the carriers become project
