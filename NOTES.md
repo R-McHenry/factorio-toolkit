@@ -1660,3 +1660,8 @@ Still open: 90 or 95%; the oracle's ore and free ingredients (proposal 14); four
    consumer without a player's hand; an unfiltered hand on a sushi net is no leak (J8, N10).
    The filtered-pick design section below is not built. (An earlier reading, that the player
    writes the hand itself, was the overseer's over-read and is withdrawn.)
+9. What a corpus entry is for: "Really in order for a design in the corpus to test the router it
+   doesn't matter what percentage it gets as long as it's not zero or too easy". Lua mode against
+   the ask is no bar at any percentage; routed against Lua mode admits; an end where Lua mode
+   makes nothing is not admitted; each entry says what makes it a test of the router (overseer's
+   reading).
