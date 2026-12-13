@@ -122,15 +122,18 @@ def _apply_modules(machine, recipe, speed, mods, findings):
     rrow = _facts.load()["recipes"].get(recipe) or {}
     rallowed = set(rrow.get("effects") or ())
     want = mods * slots if len(mods) == 1 else mods[:slots]
-    put = []
+    put, refused = [], []
     for m in want:
         if _quality.module_effects(m).get("productivity", 0) > 0 and not (
                 "productivity" in allowed and "productivity" in rallowed):
-            findings.append(Finding("no-productivity", recipe, f"{recipe} in a {machine} takes "
-                                    f"no productivity, so it gets no {_quality.base(m)}",
-                                    warning=True))
+            if _quality.base(m) not in refused:
+                refused.append(_quality.base(m))
             continue
         put.append(m)
+    if refused:                                     # once for the machine, not once a slot
+        findings.append(Finding("no-productivity", recipe, f"{recipe} in a {machine} takes "
+                                f"no productivity, so it gets no {', '.join(refused)}",
+                                warning=True))
     effects = [_quality.module_effects(m) for m in put]
     sp = max(0.2, 1 + sum(e.get("speed", 0.0) for e in effects))
     prod = sum(e.get("productivity", 0.0) for e in effects)
@@ -169,14 +172,19 @@ def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, 
         if not cat.has_recipe(r) or x not in _net(*cat.recipe_rates(r, 1.0))[1]:
             raise Misuse(f"recipe {r} does not make {x}")
 
+    # the crafters, read once a call: what facts.crafts reads for each (name, recipe) pair
+    crafters = [(n, frozenset(r["crafting_categories"]))
+                for n, r in _facts.load()["entities"].items()
+                if r.get("crafting_categories") and cat.has_entity(n)]
+
     def machine_for(rec):
         name, category = rec["name"], rec.get("category")
         if name in machines:
             return machines[name]
         if category in machines:
             return machines[category]
-        cands = [n for n in _facts.load()["entities"]
-                 if _facts.crafts(n, name, category) and cat.has_entity(n)]
+        want = set(_facts.recipe_categories(name)) | ({category} if category else set())
+        cands = [n for n, cats in crafters if want & cats]
         if not cands:
             return None
         for p in PREFER:

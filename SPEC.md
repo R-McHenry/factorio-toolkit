@@ -190,6 +190,25 @@ Rails are not covered.
   join without one is reported as design-bound, "needs a pump".
 - **N6.** A player can add a driver or a consumer to a net that already stands. A bus is a net a
   player builds this way: a net with inputs and outputs, to which inputs and outputs are added.
+- **N7.** A sushi net is a net with more than one item on a lane. It is written by listing the
+  items with commas on its connections (`in gear, plate`). Items split by `|` are one lane each
+  and are not sushi.
+- **N8.** A sushi net carries `limited "TEXT"`. The text says what limits what goes onto the
+  net; it is shown wherever the net is reported. The toolkit lays no limit and checks none. A
+  sushi net without the word is a finding that names the net and says its belt will fill.
+- **N9.** Every end of a sushi net's belt is a port of a buffer (M32) that takes every item of
+  the net. An end that is not is a finding naming the items with nowhere to go.
+- **N10.** A sushi net owes joining only: each driver of an item reaches each consumer of that
+  item, and every item reaches the end. Its rates are not asked or judged, and the verdict says
+  so for that net. The carriers needed for the sum of its rates are not worked out.
+- **N11.** A loop is a sushi net whose end buffer has an out port that drives the same net. The
+  judge traces no flow through a buffer, so a loop is judged as any net from the buffer's out
+  port to its in port.
+- **N12.** A set name stands for several items wherever items are listed: `all` is every item,
+  `fuel` is every fuel (`fuel CATEGORY` for one fuel category), and either may carry quality
+  levels (`all@rare`). It is shorthand for writing the items out.
+- **N13.** A connection takes or gives an item when its list holds the item by name or by a set
+  name that covers it. Joining (N10) and the end rule (N9) are read that way.
 - **E1.** The toolkit can find every end and report it.
 
 ## 5. Asks
@@ -244,6 +263,7 @@ Rails are not covered.
 - **J7.** The judge is handed the flat design: every entity and every route piece, with each
   connection's port resolved to the cells or the edge it stands on. Module boundaries change
   nothing it finds.
+- **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
 
 ## 7. What stands
 
@@ -735,6 +755,17 @@ poles, roboports and beacons.
 - **M31.** The language assumes poles, roboports and beacons are laid by the build's cover tools
   (part 16). The power cover takes the power net ids as input, lays one network for each id, and
   joins no poles of different ids.
+
+**Buffers and item names**
+
+- **M32.** `module NAME buffer { ... }` is a buffer: a module at whose ports the flow is cut. It
+  may hold anything a module holds, machines included.
+- **M33.** A buffer has a wire port that reads what it holds. A buffer without one is an error.
+- **M34.** Outside a buffer, what goes in at its ports is taken as a sink and what comes out as
+  a supply; no ask passes through it. Inside, a buffer is judged as any module, with its in
+  ports as supply. A player typically writes `intermittent` on its ports.
+- **M35.** An item at another quality is another item. `iron-plate` is the normal plate,
+  `iron-plate@rare` the rare one.
 
 ## 18. Working with a game
 

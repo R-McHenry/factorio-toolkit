@@ -19,6 +19,7 @@ joins two of its ends) is reported once and nothing of it is laid, poles include
 """
 from __future__ import annotations
 
+import dataclasses
 import heapq
 import math
 from dataclasses import dataclass
@@ -33,6 +34,9 @@ from ..report import Finding, Misuse, Result
 
 __all__ = ["Wired", "lay_wires"]
 
+#: connector words that name an entity's one circuit connector (a power switch's, a lamp's):
+#: the layout's ``w`` row writes no word for it (M18, Y9)
+_SOLE = ("circuit",)
 HOP_PAD = 8                     # cells beyond the box round two ends a hop pole may stand in
 _CAP = 300000                   # nodes one chain search may settle
 
@@ -98,6 +102,8 @@ def _lay_one(net, layout, cat, pole, psize, spots):
     why it was not laid. ``spots`` takes the poles only when the whole wire is laid (Y10)."""
     ends, seen = [], set()
     for e in net.drivers + net.readers:
+        if e.connector in _SOLE:                             # the entity's one circuit connector
+            e = dataclasses.replace(e, connector="")
         k = (e.entity, e.connector)
         if k not in seen:
             seen.add(k)

@@ -21,7 +21,11 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   already written to part 2. A coordinate system is `transform.Node`.
 - **G7's one function** is `fk/geom/boundary.py` (`cell_of`, `to_game`, `from_game`). The
   arithmetic still sits in `cells.py` (`cell_of`, `centre_of`, `origin_of`) because the carried
-  router imports it from there; the move into `boundary.py` is still to do.
+  router imports it from there. Outside `fk.geom` and the game-facing modules (game, blueprint,
+  oracle, picture, carried router, terrain.read) nothing calls it; `fk.facts` (the catalog's
+  `centre_of`/`origin_of`, fluid boxes, drop tile; `railtiles.tiles`) goes through
+  `boundary.py`, because the facts it reads are the game's measurements in game positions and
+  reading them into cells is reading from a game (G7; test `test_G7_only_game_facing_...`).
 
 ## Language (part 17)
 
@@ -71,8 +75,10 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
 
 - `fk/facts/data` is the prototype's data without `packs/seablock` (C3: the supported game is
   Factorio 2.1).
-- `fk.facts.rates.pump_rate` is a stub: no data file carries a pump speed (F2 says it must come
-  from the game's data).
+- `fk.facts.rates.pump_rate` gives a pump's `pumping_speed` x 60 per second, from the catalog row
+  when it carries one, else the game's table `PUMPING_SPEED` (20/tick for `pump` and
+  `offshore-pump`, read from the game: 1200/s); a name that is no pump raises
+  `NotImplementedError`, read as no rate of its own (F2, Q9).
 - `arms.of`, `pack.name`, `learned.path` no longer read the working directory or a game
   snapshot unless given one.
 
@@ -158,8 +164,9 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
 
 ### Judge (part 5)
 - A pipe run spanning more than 320 cells is "needs a pump" (N5). `PIPE_EXTENT` sits in
-  `fk/judge/carriers.py`; no facts file carries it yet (F2). No fluid flow figure exists
-  (`facts.rates.pump_rate` is a stub): a fluid net is judged on connection, leaks and long runs.
+  `fk/judge/carriers.py`; no facts file carries it yet (F2). A fluid net through a
+  `pump` entity is capped at `facts.rates.pump_rate` (Q9, below); otherwise it is judged on
+  connection, leaks and long runs.
 - A joined net's total is the largest of its parts' totals (J7, A4).
 - An edge port seen from outside ends at the cell across the edge; from inside, the inside cell.
 - A connection with figure 0 is owed joining only and counts as met (A6, A9). A driver with
@@ -367,6 +374,18 @@ The first three are already written into SPEC.md (commit 4548f6e) and come out a
     `fuel`; `SmeltCell` passes its own `fuel`. Any design with a burner wants it.
     Decided by Rory since: no default (a burner with no `fuel` stops and lists the fuels it
     takes). One fuel only; a list is the underspecified item below. Loading fuel by hand is X18.
+
+16. **F2/C5, the force's research is stated once** (code holds `fk.config.HANDS`, default
+    (1, 1), the oracle's `research=none`; `config.hands_of("all")` = (4, 12)). The judge
+    (`judge.lanes.build`, `facts.rates.inserter_rate`) and the router (`hand_size=` to the carried
+    router) read it; the oracle takes `research=`. Today a build that wants another force sets
+    `fk.config.HANDS = fk.config.hands_of("all")` and passes `research="all"` to `measure` and
+    `lua_mode` itself. Proposal: the build script (not the design) states the force once,
+    `force research=all` or `hands=4,12`, and every step reads it. A second design wants it:
+    every corpus entry with bulk inserters in its cells (bay-redbay, chain-grnchain, mod-engmod)
+    flips from short to met on it, and any design meant for a mid-game base assumes research.
+    Whether the design itself may state the force it is built for (a cell drawn for hand 12)
+    is the open half.
 
 Not proposals, story-only and kept in the story: splitting a layout into track parts, the
 duplicated boundary poles, the depot check, the chest caps.
@@ -616,3 +635,134 @@ Spec proposals (game pass 4):
     it reads that limit in Lua mode. Any design with player-written inserters wants it; it
     needs a way to know which of the player's belts carries which item (the cell's nets from
     its edge ports to the belt the hand reaches) before it can be the default.
+
+## Router pass 6: what the player already carries, cut groups, wide nets, judge C5 (router6)
+
+- S3/N1: a net with no route piece that the judge finds connected and met on the player's own
+  entities is KEPT with nothing laid (`standing.plan`); a `hold` net the player's entities join
+  is HELD (S5). One the player joins short of its ask is sent FRESH with `standing.PLAYER_SHORT`;
+  where the router can add nothing it is KEPT (the player's pieces stand, the judge reports the
+  shortfall) instead of unrouted (`router.calls.route_unit`). repro player_inserter.fk: the extra
+  fast-inserter is gone.
+- F1/S3: several machines fed from one player belt make one carrier end whose items are all of
+  theirs (`crossing._reduce`); before, a lane pair saw only the first machine's item and failed
+  "no consumer end of the net could be placed" (scicell_fed.fk, bay-redbay `cup`).
+- N1/S3/J7: a joined group is cut where a module's own net meets a net outside it at an edge port
+  whose inside cell holds the player's belt, when the player's belts carry every inside part
+  whole (`crossing._split`, `_carried`): the outside parts are routed each to the player's belt
+  at the port; the inside parts get nothing. Parts after the first are carried nets
+  `<group>:p<k>`, their pieces keyed `~<group>/p<k>.<piece>` (`_part_renamed`). A cut group is
+  laid whole (no patch). The judge still judges the joined net through the player's belts.
+  balancer-4x4 routes at round 1.
+- N2/P2: the carried router's `_flow`/`_driver_rate` (route.py) read the net's stated rates when
+  a source's `makes` (or a sink's `needs`) is empty, as the crossing leaves them; before, every
+  net from chests had flow 0, so no net was ever made wide (both lanes) and the hourglasses laid
+  every hand onto one lane. Carried edit: `route.py` `_flow`, `_driver_rate`. The hourglasses
+  route at round 1.
+- C5: a net its route cannot carry whole is graded first come first served (`judge.flow
+  ._first_come`): consumers in the order items reach them (fewest lane-graph steps from a
+  driver), each given what the route still carries once those before it have theirs; drivers
+  likewise from the farthest upstream. Before, each connection's "together" was its marginal
+  share of the max flow, 0 for every one of many consumers on one full lane. 16to4: judge
+  2.2,2.2,2.2,0.9 = game. row.fk consumers 9,9,4.5 against the game's 9,9,4.23.
+- F2/C5: an inserter picking from a moving belt is 0.075 of a turn quicker
+  (`facts.rates._BELT_PICKUP_TURN`, measured: basic belt to chest 0.917/s, belt to assembler
+  0.933/s, fast belt to chest 2.717/s; chest to chest 0.857 and 2.5). The judge passes
+  `from_belt`; the carried router's own rates do not have it (sizes hands a little high).
+- F2/C5: `fk.config.HANDS` (proposal 16) is the force's hands for judge, router and oracle.
+- M22: a Stack cell's port named only by the cell's own inner net is unmated (warning); before,
+  the inner net's mention hid every open end. Designs now get warnings for their Stacks' open
+  ends (the first cell's upstream ports, the last cell's downstream ports).
+- M1: a top-level instance named like its file (`mine = Mine` in mine.fk) elaborates: nodes are
+  found from the root's own name (`elaborate`).
+- Found, open (C5): the judge grades each net alone, so a machine starved upstream still reads
+  its full figure downstream: mod-engmod judge eng_a 1.21 against the game's 0.70 (default
+  force), gear feed 2.71 against 2.01. A pass that caps a machine's outputs by the share of its
+  inputs carried would close it; it changes which nets read short.
+- Found, open (A2/P1): a machine's input figure is its nominal speed even where its output net
+  needs far less (bay-redbay's gear makers: `g.feed` 14.02/s of iron, `g.take` 1.30/s of gears);
+  no inserter at hand 1 carries it, so the entry cannot be complete under the default force.
+- Found, not mine (O2), likely: the oracle tops up a crafting machine's ingredients when the route ends
+  at an edge port and the player's inserter feeds the machine (meas.fk: the belt never moved).
+
+## Sushi nets, buffers, set names (N7-N13, M32-M35, J8: Rory's text, in SPEC.md; code not yet)
+
+- Replaces "Underspecified: a consumer that takes any of several items": a burner on mixed
+  fuel is a consumer writing `fuel` on a sushi net, and a sushi net owes joining only (N10),
+  so no rate question arises. Rates on sushi nets stay deferred (Rory: "it might be excessive
+  to have rates on sushi nets and not just connectivity so we can defer the actual rate
+  calculations").
+- Rory's reasoning: `limited` is the player's statement that a limit exists; "the judge can't
+  check limits, judge should not judge circuits in general"; the text is free because "the
+  limiting mechanism could be anything". A loop is "a sushi net [that ends] in a buffer module
+  that has an output that feeds back into the sushi net, and the limit should be reading from
+  that buffer" (hence M33). "The sushi sinks basically are buffers that take some or all of
+  the sushi items. At the belt end there will need to be a buffer/sink that takes all the
+  items in the sushi net." A buffer may hold machines "since that would enable the sushi net
+  to feed a building directly". Set names are "just names for mapping to multiple items
+  without listing them all out".
+- Four details from the overseer, NOT confirmed by Rory: bare `all` covers every quality and
+  `all@normal` is normal only; several quality levels are a range, `all@rare..legendary`;
+  `limited` requires its text on a sushi net (a bare `limited` there is an error) and stays
+  optional on a net with one item per lane; a mid-belt consumer need not be a buffer, only
+  the belt's ends must be.
+- M35 (quality in an item name) is what fk\facts\quality.py already does.
+- The set name for every item is `all` (Rory: "yea the name all would be better"); `any` stays
+  only as a net's reach word (N3).
+- The prototype had `limited "..."` and `module NAME buffer` in prototype\fkcore\lang.py: a
+  place to look, not a form to copy.
+- Corpus after router6 (default force, hands 1): hourglass 16to4, 4to16, 8to8, wall complete at
+  round 1, every consumer 100% in the oracle; uneven complete at round 1, c6 1.0/1.15 (87%): p0's
+  one fast inserter drops 2.2 of 2.4/s onto the far end of a lane already carrying the others'
+  plates (smelter-stack ore3 likewise 2.27 of 2.5): an inserter dropping onto a busy lane is
+  slower than the judge's rate (open, C5). balancer-4x4 routes complete at round 1; the oracle
+  stops on `.i1.L: could not stand its lane feed: blocked` (two lane-fed root ports one cell
+  apart; oracle side). bay-redbay, chain-grnchain, mod-engmod route with nothing unrouted or
+  leaking from round 2 and are short on the cells' own hands; with `HANDS = hands_of("all")`
+  bay-redbay and chain-grnchain are complete at round 4 and measure (research all) out_a/out_b
+  8.333/8.333 and .grn 7.317; mod-engmod is left 1 unresolved (gear take 4.34 of 4.57).
+
+## Decisions of the first test round (defects fixed against the suite)
+
+- G23: `fk.geom.cells.whole(v, what)` is the one check that a cell, step, box or turn is a
+  whole number; a fraction raises ValueError and is never rounded. `Frame` (from_box,
+  from_tiles, from_runs, moved, turned, contains, grow, shrink), `Layout.at` and the layout
+  writer's `inst` and `shape` words use it. The three geom files copied from the prototype
+  (`cells.py`, `frame.py`, `transform.py`) and `physics/lanephys.py` had the prototype's
+  read-only file bit; it was cleared on `cells.py` and `frame.py` to edit them.
+- L3, I1: an attribute value holding a line break is an invariant break (`malformed`): an
+  entity is written on one line, and the single-quoted word cannot hold one.
+- M4, M10: a bare word after `/` in an expression (`2/day`) is refused with both lines to
+  write: `2/s, 2/min or 2/h` and `$day if it is a parameter`.
+- M28, Y8: a float in a `set` value or a `data` value is written as plain decimal digits with a
+  point (`0.00001`, never `1e-05`), which the tokenizer reads back.
+- M21: with no `along=`, the step most mating pairs give is the Stack's and the pairs giving
+  its opposite mate backwards; only an even split (one pair each way) asks for `along=`.
+- M30: where a module and its instance both carry `data`, `Design.data[path]` holds both, the
+  instance's value kept where both give a key; `Instance.data` stays the instance's own.
+- M30, U2, U3: `Design.files` (the source sha256s) is provenance, left out of the content key
+  and of equality (NOKEY): the design's content is its fields, so an edit that changes none
+  (data, a comment) re-runs no step. A source edit that changes a field still changes the key.
+- B16: `Misuse(msg, advice=...)` carries the line to write instead and shows it after the
+  message.
+- Y11: `asks(not_flowing=...)` takes net paths, port paths (what `edit.not_flowing` returns)
+  and entity keys.
+- Y4, M18: from outside, `p.src` (read as entity `p`, connector `src`) is the child `p`'s wire
+  port `src`; the end takes the connector the port names.
+- Y9, M18: the connector word `circuit` (the library PowerSwitch's wire port) names an entity's
+  one circuit connector; the `w` row writes no word for it.
+- K16: `flow ITEM OP RATE` reads what was made over the last full game minute (3600 ticks).
+  Where no look stands exactly a minute back, the looks either side bound what the minute
+  made (least: since the oldest look at or after its start; most: since the newest look at or
+  before it), and the test holds only when it holds for every rate between the bounds; the
+  reported figure is the least. Under a minute of looks it is nan and holds under nothing.
+- B12: `edit.add_instance` elaborates `name = kind<params> @at` on its own, inside wrapper
+  modules that stand where the parent's chain stands, and sets the result into a copy of the
+  design (its node tree cloned, so the design given and other candidates keep theirs; B13,
+  B19). The kind is looked up in `source=` when given, else the parent's module file while it
+  is on disk, then the library. Its default power port joins the parent's power net (M19).
+  The design does not keep its `Source` (elaborate's return would be the place); until it
+  does, a kind defined only in a source file no longer on disk needs `source=`.
+- K24: `ratio` reads the crafters once a call (it called `facts.crafts` ~50,000 times, each
+  reading the facts through `learned.path`: 0.28 s, now 0.006 s), and says `no-productivity`
+  once for a machine, naming the modules it left out.

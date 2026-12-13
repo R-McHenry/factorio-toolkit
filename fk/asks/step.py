@@ -56,7 +56,8 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
     def stated(np, c):
         """A connection's own figure where one is stated: (True, figure) or (False, None)."""
         port = design.ports.get(c.port)
-        if np in idle or (port is not None and port.machine in idle):           # Y11
+        # Y11: idle holds net paths and port paths (edit.not_flowing); an entity key is taken too
+        if np in idle or c.port in idle or (port is not None and port.machine in idle):
             return True, 0.0
         if c.rate is not None:                                                  # A5
             return True, float(c.rate)

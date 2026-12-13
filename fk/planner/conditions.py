@@ -7,11 +7,13 @@ Each test keeps what the game read at its last look, for the line a statement ne
 (K9).
 
     made ITEM [OP N]      what the force has made of ITEM (N defaults to >= 1)
-    flow ITEM OP RATE     how fast it is making ITEM now: what it made in the last 60 game
-                          seconds over that time, RATE as ``45/s``, ``2700/min``, ``162000/h``
-                          (a bare number is per second); before 60 s of looks exist, over what
-                          there is since the play's start, and it does not hold with no earlier
-                          look
+    flow ITEM OP RATE     how fast it is making ITEM: what it made over the last full game
+                          minute (3600 ticks), per second, RATE as ``45/s``, ``2700/min``,
+                          ``162000/h`` (a bare number is per second). With under a minute of
+                          looks it is unknown and holds under no comparison. Where no look
+                          stands exactly a minute back, the looks either side of that tick
+                          bound what was made in the minute, and the test holds only when it
+                          holds for every rate between the bounds
     used ITEM [OP N]      what it has used
     have ITEM [OP N]      made less used
     stands NAME [OP N]    entities of NAME standing
@@ -242,15 +244,35 @@ def _count(d, name):
     return float((d or {}).get(name, 0) or 0)
 
 
-def _flow(look: Look, name: str) -> float:
-    """Items per second made over a window of at least FLOW_TICKS ending at this look: from the
-    newest earlier look at or before now - FLOW_TICKS. With no look that far back (less than a
-    full minute of history) the value is unknown (nan) and the test does not hold."""
-    far = [(t, m) for t, m in look.earlier if t <= look.tick - FLOW_TICKS]
-    if not far:
-        return float("nan")
-    t, m = max(far, key=lambda e: e[0])
-    return (_count(look.made, name) - _count(m, name)) / ((look.tick - t) / 60.0)
+def _flow(look: Look, name: str) -> tuple:
+    """(least, most) items per second made over the last full game minute, the FLOW_TICKS
+    ending at this look (K16). What was made since the newest look at or before the minute's
+    start is the most the minute can hold; what was made since the oldest look at or after it
+    (this look itself when there is none) is the least. A look exactly at the start makes the
+    two one figure. With no look a minute back (under a minute of history) both are nan."""
+    start = look.tick - FLOW_TICKS
+    now = _count(look.made, name)
+    before = [(t, m) for t, m in look.earlier if t <= start]
+    if not before:
+        return float("nan"), float("nan")
+    after = [(t, m) for t, m in look.earlier if start <= t <= look.tick]
+    most = now - _count(max(before, key=lambda e: e[0])[1], name)
+    least = now - _count(min(after, key=lambda e: e[0])[1], name) if after else 0.0
+    secs = FLOW_TICKS / 60.0
+    return least / secs, most / secs
+
+
+def _flow_holds(lo: float, hi: float, op: str, rate: float) -> bool:
+    """Whether ``flow OP rate`` holds for every rate in [lo, hi] (K16)."""
+    if lo != lo or hi != hi:                                     # nan: under a minute of looks
+        return False
+    if op in (">=", ">"):
+        return _cmp(lo, op, rate)
+    if op in ("<=", "<"):
+        return _cmp(hi, op, rate)
+    if op == "==":
+        return lo == hi == rate
+    return not lo <= rate <= hi                                  # !=
 
 
 def _read(test: Test, look: Look) -> float:
@@ -264,7 +286,7 @@ def _read(test: Test, look: Look) -> float:
     if kind == "stands":
         return _count(look.stands, name)
     if kind == "flow":
-        return _flow(look, name)
+        return _flow(look, name)[0]
     if kind == "ghosts":
         return sum(float(v) for v in look.ghosts.values()) if not name \
             else _count(look.ghosts, name)
@@ -292,8 +314,14 @@ def holds(cond: Cond, look: Look) -> tuple:
     def go(t):
         if t[0] == "test":
             test = t[1]
-            v = _read(test, look)
-            ok = v == v and _cmp(v, test.op, test.value)       # nan: under a minute of history
+            if test.subject.startswith("flow "):
+                # K16: the least the last minute made is what is reported; the test holds
+                # only for every rate the looks allow
+                lo, hi = _flow(look, test.subject.partition(" ")[2])
+                v, ok = lo, _flow_holds(lo, hi, test.op, test.value)
+            else:
+                v = _read(test, look)
+                ok = v == v and _cmp(v, test.op, test.value)
             seen.append((test.text(), v, ok))
             return ok
         a, b = go(t[1]), go(t[2])

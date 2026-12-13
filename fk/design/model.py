@@ -216,7 +216,10 @@ class Design(Result):
     unroute: tuple = ()             # net paths
     layout: object = None           # fk.layout.Layout
     values: tuple = ()              # (fk.lang.expr.Value, ...)
-    files: tuple = ()               # ((path, sha), ...): the source it was read from (U2)
+    #: ((path, sha), ...): the source it was read from. Provenance, in no content key: the
+    #: design's content is its fields, so an edit that changes no field (data, a comment)
+    #: re-runs no step (U2, U3, M30; NOTES)
+    files: tuple = field(default=(), metadata=NOKEY, compare=False)
     area: object = None             # the top level's own area (M13), in the root; None: unstated
     #: path -> the free data written there ("" is the file's own; M30); in no content key
     data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)

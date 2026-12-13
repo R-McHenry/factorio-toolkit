@@ -205,8 +205,6 @@ class Wires(unittest.TestCase):
         self.assertEqual(sorted(x.where for x in f), ["p", "q"])
         self.assertIn("Y4", f[0].msg)
 
-    @xfail("Y4: a wire end naming a child's wire port (p.src, q.ctl) is refused as wire-end; "
-           "fk/circuits/wires.py:_end looks up the port '.p' and never 'p.src'")
     def test_Y4_M18_a_wire_reaches_into_a_module_through_its_wire_port(self):
         """Y4 M18: a wire written to another module's wire port ends on the connector the port names."""
         d = DESIGNS["ports"]
@@ -389,8 +387,6 @@ class LayWires(unittest.TestCase):
                         catalog=CAT)
         self.assertIn(cu, out.layout.wires)
 
-    @xfail("Y9: the library's PowerSwitch names its wire port `sw.circuit`, and lay_wires refuses "
-           "'circuit' as a connector word (fk/circuits/lay.py:_lay_one checks layout.text._PORTS)")
     def test_Y9_a_wire_to_the_library_switch_connector_is_laid(self):
         """Y9 M18: a wire to the connector the library's PowerSwitch names for its wire port is laid."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("sw/sw", "power-switch", 4, 0))

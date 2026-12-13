@@ -34,7 +34,7 @@ __all__ = ["DIR_STEPS", "QUARTER", "N", "E", "S", "W", "SIDES", "turn", "quarter
            "box_cells", "box_size", "in_box", "union", "area", "area_text", "half_open",
            "from_half_open", "north_box", "footprint", "cell_of",
            "centre2", "centre_of", "origin_of", "other_name", "same_edge", "turn_edge",
-           "edge_between"]
+           "edge_between", "whole"]
 
 
 # -- turns ---------------------------------------------------------------------------------------
@@ -90,6 +90,20 @@ def box(ax, ay, bx, by):
 
 
 AREA = "X0,Y0,X1,Y1, its first and last cells (X1 >= X0 and Y1 >= Y0)"
+
+
+def whole(v, what="a cell"):
+    """``v`` as an int where a cell, a step, a box or a direction is expected (G23): a whole
+    number of any type comes back as an int; a fraction raises ValueError, never rounded."""
+    if type(v) is int:
+        return v
+    try:
+        i = int(v)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(f"{what}: {v!r} is not a whole number (G23)") from None
+    if i != v:
+        raise ValueError(f"{what}: {v!r} is a fraction, which is never rounded (G23)")
+    return i
 
 
 def _whole(text):

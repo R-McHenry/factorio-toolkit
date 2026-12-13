@@ -200,8 +200,6 @@ class Edits(unittest.TestCase):
         self.assertNotIn("extra", d.nets)
         self.assertNotIn("extra", d.layout.nets)
 
-    @xfail("B16: add_net on a standing net path raises TypeError, not Misuse "
-           "(fk.design.edit.add_net passes advice= to Misuse, which takes none)")
     def test_B16_adding_a_net_that_stands_is_a_misuse(self):
         """B16: adding a net at a path that already stands is a misuse of the call."""
         with self.assertRaises(Misuse):
@@ -230,8 +228,6 @@ class Edits(unittest.TestCase):
         with self.assertRaises(Misuse):
             edit.add_connection(design(), "gears", "k.fill", M.CONSUMER)
 
-    @xfail("B16: add_connection to a net that does not stand raises TypeError, not Misuse "
-           "(fk.design.edit._net passes advice= to Misuse, which takes none)")
     def test_B16_adding_to_a_net_that_does_not_stand_is_a_misuse(self):
         """B16: adding a connection to a net that is not in the design is a misuse."""
         with self.assertRaises(Misuse):
@@ -286,8 +282,6 @@ class Edits(unittest.TestCase):
         self.assertTrue(all(r.figure == 0 for r in t.rows_of("gears")))
         self.assertGreater(asks(d, catalog=cat()).of("gears", "a.take").figure, 0)
 
-    @xfail("Y11: a machine marked not flowing still asks its rate: edit.not_flowing returns "
-           "port paths but fk.asks.step.asks compares them with port.machine (entity keys)")
     def test_Y11_machine_marked_not_flowing_asks_nothing(self):
         """Y11: a machine the script marks as not flowing gives its ports no figure."""
         d = design()
@@ -300,6 +294,80 @@ class Edits(unittest.TestCase):
         with self.assertRaises(Misuse):
             edit.not_flowing(design(), machines=["k"])
         self.assertEqual(edit.not_flowing(design(), machines=["a"]), frozenset({"a.feed", "a.take"}))
+
+
+class AddInstance(unittest.TestCase):
+    """B12, B13, B16, B19, M19: a script stands a new instance in a design."""
+
+    LINE = "b = Assembler<recipe=iron-gear-wheel> @(14, 10, rot 1)\n"
+
+    @staticmethod
+    def ents(d, prefix):
+        return {k: (e.name, e.piece.xy(d.root), e.piece.dir(d.root), e.attrs)
+                for k, e in d.layout.entities.items() if k == prefix or k.startswith(prefix + "/")}
+
+    def test_B12_added_instance_is_what_the_line_elaborates_to(self):
+        """B12: add_instance gives the instance, ports and entities the same line in source gives."""
+        from fk.build.content import key
+        added = edit.add_instance(design(), "b", "Assembler", {"recipe": "iron-gear-wheel"},
+                                  at=(14, 10, 1))
+        line = build(SRC + self.LINE)
+        new = sorted(p for p in added.instances if p not in design().instances)
+        self.assertEqual(new, sorted(p for p in line.instances if p not in design().instances))
+        import dataclasses
+        for p in new:                       # where it was written is the call's, not a line's
+            self.assertEqual(key(dataclasses.replace(added.instances[p], line=0, file="")),
+                             key(dataclasses.replace(line.instances[p], line=0, file="")), p)
+        for p in ("b.feed", "b.take", "b.power"):
+            self.assertEqual(key(dataclasses.replace(added.ports[p], line=0)),
+                             key(dataclasses.replace(line.ports[p], line=0)), p)
+        self.assertEqual(self.ents(added, "b"), self.ents(line, "b"))
+        self.assertEqual(added.layout.insts["b"], line.layout.insts["b"])
+        self.assertEqual(added.power["b.power"], added.power[".power"])          # M19
+
+    def test_B12_N6_an_added_instance_joins_a_net_by_the_next_call(self):
+        """B12: the added machine's ports are joined by add_net and have their asks."""
+        added = edit.add_instance(design(), "b", "Assembler", {"recipe": "iron-gear-wheel"},
+                                  at=(14, 10))
+        d = edit.add_net(added, "more", ["b.take"], ["k.fill"])
+        self.assertGreater(asks(d, catalog=cat()).of("more", "b.take").figure, 0)
+
+    def test_B12_M19_an_instance_inside_a_module_stands_in_its_cells_and_power(self):
+        """B12 M19: added inside a module instance, it stands in the parent's cells and power net."""
+        d = edit.add_instance(design(), "c2", "Chest", at=(1, 0), parent="lab")
+        self.assertIn("lab/c2", d.instances)
+        self.assertEqual(d.instances["lab/c2"].parent, "lab")
+        self.assertEqual([xy for _n, xy, _d, _a in self.ents(d, "lab/c2").values()], [(41, 40)])
+        self.assertEqual(d.power["lab/c2.power"], d.power["lab.power"])
+        self.assertNotEqual(d.power["lab/c2.power"], d.power[".power"])
+        self.assertIn("lab/c2.power", next(p for p in d.power_nets if p.id == d.power["lab.power"]).ports)
+
+    def test_B19_B13_the_design_given_is_unchanged_and_candidates_stand_apart(self):
+        """B19 B13: the design given is unchanged; two candidates of one name are separate values."""
+        d = design()
+        before = (set(d.instances), set(d.ports), set(d.layout.entities), set(d.root.children))
+        one = edit.add_instance(d, "b", "Chest", at=(14, 10))
+        two = edit.add_instance(d, "b", "Assembler", {"recipe": "iron-gear-wheel"}, at=(16, 12))
+        self.assertEqual((set(d.instances), set(d.ports), set(d.layout.entities),
+                          set(d.root.children)), before)
+        self.assertEqual(one.instances["b"].of, "Chest")
+        self.assertEqual(two.instances["b"].of, "Assembler")
+        self.assertEqual(one.node("b").to_world().x, 14)
+        self.assertEqual(two.node("b").to_world().x, 16)
+        self.assertEqual(one.layout.entities["a/m/m"].piece.xy(one.root), (10, 10))
+
+    def test_B16_wrong_calls_are_misuses(self):
+        """B16 G23: a standing path, a parent that is no module instance, a fraction, an unknown kind."""
+        d = design()
+        for kw in (dict(name="a", kind="Chest", at=(0, 0)),
+                   dict(name="z", kind="NoSuchKind", at=(0, 0)),
+                   dict(name="z", kind="Chest", at=(0.5, 0)),
+                   dict(name="z", kind="Chest", at=(0, 0), parent="nowhere"),
+                   dict(name="z", kind="Chest", at=(0, 0), parent="s/m"),
+                   dict(name="not a name", kind="Chest", at=(0, 0))):
+            with self.subTest(**{k: str(v) for k, v in kw.items()}):
+                with self.assertRaises(Misuse):
+                    edit.add_instance(d, **kw)
 
 
 class LiteralFiles(unittest.TestCase):

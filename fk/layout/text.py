@@ -168,7 +168,8 @@ def area_text(area) -> str:
     area = tuple(area)
     if len(area) == 4 and all(not isinstance(v, (tuple, list)) for v in area):
         return "box " + _cells.area_text(area)
-    return "shape " + " ".join(f"{int(x)},{int(y)}" for x, y in area)
+    return "shape " + " ".join(f"{_cells.whole(x, 'a vertex')},{_cells.whole(y, 'a vertex')}"
+                               for x, y in area)
 
 
 def area_parse(tokens, where):
@@ -296,8 +297,9 @@ def record_lines(layout: Layout) -> list:
     out = [" ".join(["fkp", "3"] + ([_quote(layout.name)] if layout.name else []))]
     for path in sorted(layout.insts, key=natural_key):
         r = layout.insts[path]
-        line = ["inst", _quote(r.path), _quote(r.kind), "origin", f"{int(r.x)},{int(r.y)}",
-                "rot", str(int(r.rot) % 4)]
+        line = ["inst", _quote(r.path), _quote(r.kind), "origin",
+                f"{_cells.whole(r.x, 'an origin')},{_cells.whole(r.y, 'an origin')}",
+                "rot", str(_cells.whole(r.rot, 'a turn') % 4)]          # G23: never rounded
         a = area_text(r.area)
         out.append(" ".join(line + ([a] if a else [])))
     for n in sorted(set(layout.nets), key=natural_key):

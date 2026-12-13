@@ -6,8 +6,10 @@ Anything a script changes is the player's (S1): a net it adds has ``owner="scrip
 from __future__ import annotations
 
 import dataclasses
+import os
+import re
 
-from ..report import Misuse, Frozen
+from ..report import Finding, Misuse, Frozen
 from . import model as M
 
 __all__ = ["add_instance", "add_net", "add_connection", "alter", "seed", "unroute", "hold",
@@ -36,11 +38,234 @@ def _conn(design, port, role, rate=None, intermittent=False):
     return M.Connection(port, role, tuple(i for lane in p.items for i in lane), rate, intermittent)
 
 
-def add_instance(design, name, kind, params=None, *, at, parent="", catalog=None):
-    """A new instance in a design (B12)."""
-    # STUB: elaborate one instance of a module (or a Literal) into a standing design: needs the
-    # design's Source kept on it, and elaborate's module pass run at one path
-    raise NotImplementedError
+_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def add_instance(design, name, kind, params=None, *, at, parent="", catalog=None, source=None):
+    """A new instance in a design (B12): ``name = kind<params> @at`` written inside ``parent``
+    (an instance path; "" is the top level), as the line would elaborate there. Returns a new
+    design; the one given is unchanged (B19).
+
+    ``kind`` is a module or a kind by name, or ``Stack`` or ``Literal``. It is looked up in
+    ``source`` when given (a ``.fk`` path or a ``Source``: its top file's scope), else in the
+    file the parent's module is written in (the design's top file for the top level) while that
+    file is still on disk, and then in the library (M29). ``params`` maps parameter names to
+    values (numbers, words, lists); ``at`` is ``(x, y)`` or ``(x, y, rot)`` in the parent's own
+    cells. The new instance's power port joins the parent's power net (M19).
+
+    The instance is elaborated at its path on its own and set into the design: its ports, nets,
+    entities, wires, settings, data and findings come with it. Nothing outside it changes; a
+    net that joins it to the rest is the script's next call (``add_net``, ``add_connection``).
+    A path that stands, a parent that is no module instance, a fraction in ``at`` (G23) or a
+    kind that is not found is a misuse (B16).
+    """
+    # TEST: B12 an added instance has the ports, entities and nets elaboration gives the line
+    # TEST: B19 the design given is unchanged by add_instance, and two candidates of one name
+    #       can stand side by side
+    import copy
+    from ..geom import cells as C
+    from ..lang.parser import parse
+    from ..lang.tokens import FkSyntaxError
+    from ..lang.unparse import value_text
+    from . import source as srcmod
+    from .elaborate import elaborate
+
+    path = f"{parent}/{name}" if parent else name
+    if not isinstance(name, str) or not _NAME.fullmatch(name):
+        raise Misuse(f"add_instance: {name!r} is not an instance name", advice="a name is a word")
+    if path in design.instances:
+        raise Misuse(f"add_instance: an instance {path!r} already stands",
+                     advice="alter changes it; choose another name for a new one")
+    chain = []
+    if parent:
+        if parent not in design.instances:
+            raise Misuse(f"add_instance: no instance {parent!r} to stand it in")
+        segs = parent.split("/")
+        for k in range(len(segs)):
+            p = "/".join(segs[:k + 1])
+            inst = design.instances.get(p)
+            if inst is None or inst.kind != M.MODULE or not _NAME.fullmatch(segs[k]):
+                raise Misuse(f"add_instance: {p!r} is not a module instance; a new instance "
+                             "stands at the top level or inside a module instance")
+            chain.append((segs[k], inst))
+    try:
+        at = tuple(at)
+        if len(at) not in (2, 3):
+            raise ValueError(at)
+        x, y = C.whole(at[0], "x"), C.whole(at[1], "y")
+        rot = C.whole(at[2], "rot") % 4 if len(at) == 3 else 0
+    except (TypeError, ValueError) as err:
+        raise Misuse(f"add_instance: at is (x, y) or (x, y, rot) in whole cells: {err}") from None
+
+    # -- the scope the kind is looked up in --------------------------------------------------
+    files, scopes, modules, kinds = {}, {}, {}, {}
+
+    def take(src, scope_file):
+        files.update(src.files)
+        scopes.update(src.scopes)
+        sc = src.scopes.get(scope_file) or src.scopes[src.top]
+        for k, v in sc.modules.items():
+            modules.setdefault(k, v)
+        for k, v in sc.kinds.items():
+            kinds.setdefault(k, v)
+
+    if source is not None:
+        src = source if isinstance(source, srcmod.Source) else srcmod.load(source)
+        take(src, src.top)
+    else:
+        where = chain[-1][1].file if chain else _top_file(design)
+        if where and os.path.exists(where):
+            try:
+                take(srcmod.load(where), os.path.abspath(where))
+            except FkSyntaxError:
+                pass
+    for lib in _library():
+        files.update(lib.files)
+        scopes.update(lib.scopes)
+        f = lib.files[lib.top]
+        for m in f.modules:
+            modules.setdefault(m.name, (lib.top, m))
+        for k in f.kinds:
+            kinds.setdefault(k.name, (lib.top, k))
+    if kind not in modules and kind not in kinds and kind not in ("Stack", "Literal"):
+        raise Misuse(f"add_instance: {kind!r} is not a module or a kind in scope",
+                     advice="pass source= the file that holds it; in scope: "
+                            + ", ".join(sorted(set(modules) | set(kinds))))
+
+    # -- the line, inside wrappers that stand where the parent's chain stands -----------------
+    def at_text(px, py, pr):
+        return f"@({px}, {py}" + (f", rot {pr})" if pr else ")")
+    args = ""
+    if params:
+        args = "<" + ", ".join(k if v is True else f"{k}={value_text(v)}"
+                               for k, v in params.items()) + ">"
+    line = f"{name} = {kind}{args} {at_text(x, y, rot)}"
+    wraps = [f"_fk_add_{k}" for k in range(len(chain))]
+    text = []
+    for k, (seg, inst) in enumerate(chain):
+        body = line if k == len(chain) - 1 else \
+            f"{chain[k + 1][0]} = {wraps[k + 1]} {at_text(chain[k + 1][1].at.x, chain[k + 1][1].at.y, chain[k + 1][1].at.rot)}"
+        text.append(f"module {wraps[k]} {{\n  {body}\n}}\n")
+    text.append((f"{chain[0][0]} = {wraps[0]} {at_text(chain[0][1].at.x, chain[0][1].at.y, chain[0][1].at.rot)}"
+                 if chain else line) + "\n")
+    fake = os.path.join(os.path.dirname(_top_file(design) or "") or os.getcwd(), "_fk_add.fk")
+    try:
+        sf = parse("".join(text), fake)
+    except FkSyntaxError as err:
+        raise Misuse(f"add_instance: {line!r} does not parse: {err}") from None
+    for m in sf.modules:
+        modules[m.name] = (fake, m)
+    files[fake] = sf
+    scopes[fake] = srcmod.Scope(fake, modules, kinds)
+    alone = elaborate(srcmod.Source(fake, files, scopes, ()), catalog=catalog)
+
+    # -- set it into a copy of the design ------------------------------------------------------
+    def mine(p):
+        return p == path or p.startswith(path + "/") or p.startswith(path + ".")
+
+    memo = {}
+    _clone_tree(design.root, None, memo)
+    d = copy.deepcopy(design, memo)                 # the design given keeps its own nodes (B19)
+    s_root = alone.root
+    memo2 = {id(s_root): d.root}
+    for k in range(len(chain)):
+        sub = "/".join(seg for seg, _ in chain[:k + 1])
+        memo2[id(s_root.find(f"{s_root.name}/{sub}"))] = d.root.find(f"{d.root.name}/{sub}")
+    s_node = s_root.find(f"{s_root.name}/{path}")
+    pw = f"{parent}.power" if parent else ".power"
+    new_ports = {p: v for p, v in alone.ports.items() if mine(p)}
+    parts = (s_node,
+             {p: v for p, v in alone.instances.items() if mine(p)},
+             new_ports,
+             {p: v for p, v in alone.nets.items() if mine(p)},
+             {k: v for k, v in alone.layout.entities.items() if mine(k)},
+             {p: v for p, v in alone.layout.insts.items() if mine(p)},
+             {p: v for p, v in alone.wires.items() if mine(p)},
+             tuple(s for s in alone.settings if mine(s.entity)),
+             tuple(s for s in alone.seeds if mine(s.net)),
+             tuple(s for s in alone.values if mine(s.where.split(" ")[0])))
+    (node, insts, ports, nets, ents, recs, wires, settings, seeds, values) = \
+        copy.deepcopy(parts, memo2)
+    host = d.root.find(f"{d.root.name}/{parent}") if parent else d.root
+    host.children[name] = node
+    node._dirty()
+
+    # power (M19, M26): the parent's net is the design's; any net of the instance's own is new
+    ids = {pn.id for pn in d.power_nets} | set(d.power.values())
+    fresh = max(ids, default=-1) + 1
+    remap = {}
+    if alone.power.get(pw) is not None and d.power.get(pw) is not None:
+        remap[alone.power[pw]] = d.power[pw]
+    power = dict(d.power)
+    for p in sorted(new_ports):
+        sid = alone.power.get(p)
+        if sid is None:
+            continue
+        if sid not in remap:
+            remap[sid], fresh = fresh, fresh + 1
+        power[p] = remap[sid]
+    power_nets = []
+    for pn in d.power_nets:
+        more = tuple(p for p in sorted(new_ports) if power.get(p) == pn.id and p not in pn.ports)
+        power_nets.append(dataclasses.replace(pn, ports=pn.ports + more) if more else pn)
+    for pn in alone.power_nets:
+        nid = remap.get(pn.id)
+        if nid is not None and nid not in ids:
+            power_nets.append(dataclasses.replace(
+                pn, id=nid, ports=tuple(p for p in pn.ports if mine(p))))
+
+    signals = dict(d.signals)
+    found = list(f for f in alone.findings if mine(f.where.split(":")[0]))
+    for n, s in alone.signals.items():
+        if n not in signals:
+            signals[n] = s
+        elif signals[n].game != s.game:
+            found.append(Finding("signal", path, f"signal {n} is {signals[n].game} in the design "
+                                 f"and came to {s.game} in {path}'s settings", step="edit",
+                                 warning=True))
+    data = dict(d.data)
+    data.update({p: v for p, v in alone.data.items() if mine(p)})
+    all_nets = {**d.nets, **nets}
+    layout = dataclasses.replace(d.layout, entities={**d.layout.entities, **ents},
+                                 insts={**d.layout.insts, **recs},
+                                 nets=tuple(sorted(set(d.layout.nets) | set(nets))))
+    return _with(d, instances={**d.instances, **insts}, ports={**d.ports, **ports},
+                 nets=all_nets, power=power, power_nets=tuple(power_nets), signals=signals,
+                 wires={**d.wires, **wires}, settings=d.settings + settings,
+                 seeds=d.seeds + seeds, values=d.values + values, layout=layout, data=data,
+                 findings=d.findings + tuple(found),
+                 lines=d.lines + (f"add_instance {path}: {line}",))
+
+
+def _top_file(design):
+    """The design's top file among its sources (the one named as the design), or None."""
+    for p, _sha in design.files:
+        if os.path.splitext(os.path.basename(p))[0] == design.name:
+            return p
+    return None
+
+
+_LIB = []
+
+
+def _library():
+    """Every library file, loaded (M29): where a kind not in the design's scope is looked up."""
+    if not _LIB:
+        from . import source as srcmod
+        d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library")
+        _LIB.extend(srcmod.load(os.path.join(d, f)) for f in sorted(os.listdir(d))
+                    if f.endswith(".fk"))
+    return _LIB
+
+
+def _clone_tree(node, parent, memo):
+    """A copy of a node and every node below it, each recorded in ``memo`` (old id -> copy)."""
+    from ..geom import Node
+    new = Node(node.name, parent, node.local)
+    memo[id(node)] = new
+    for c in node.children.values():
+        _clone_tree(c, new, memo)
+    return new
 
 
 def add_net(design, name, drivers, consumers, *, reach=None, scope=""):

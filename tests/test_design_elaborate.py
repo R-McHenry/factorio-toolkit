@@ -527,7 +527,6 @@ net x: h.o -> c.fill rate=1/s DATA4
         m = build(self.src(("DATA1",)))
         self.assertEqual(dict(m.data["h"]), {"colour": "red"})
 
-    @xfail("M30: Design.data loses an instance's data block when its module carries one too")
     def test_M30_instance_data_kept_beside_its_modules_data(self):
         """M30: an instance's data reaches the script at its path even when its module also carries data."""
         d = build(self.src(("DATA1", "DATA3")))
@@ -550,8 +549,6 @@ net x: h.o -> c.fill rate=1/s DATA4
             self.assertEqual(key(getattr(a, field)), key(getattr(b, field)), field)
         self.assertEqual(key(asks(a, catalog=cat())), key(asks(b, catalog=cat())))
 
-    @xfail("M30: Design.files (the source sha256s) is in the design's content key, so a "
-           "data-only edit changes it")
     def test_M30_designs_differing_only_in_data_have_one_content_key(self):
         """M30: two designs that differ only in data have the same content key."""
         from fk.build.content import key

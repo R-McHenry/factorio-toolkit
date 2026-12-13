@@ -149,8 +149,6 @@ s = Stack<cell=D, n=3> @(0, 0)
         self.assertIn((("s/2.b_out", M.DRIVER), ("s/1.b_in", M.CONSUMER)), nets)
         self.assertFalse(found(d, "stack"))
 
-    @xfail("M21: a Stack whose pairs run two one way and one against them is refused "
-           "without along= (stack.step_of) instead of mating the one pair backwards")
     def test_M21_lone_counterflow_pair_mates_backwards_without_along(self):
         """M21: the step follows from the mating; one pair running against the others mates backwards with no along=."""
         d = build('''

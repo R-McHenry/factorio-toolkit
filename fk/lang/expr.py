@@ -157,6 +157,16 @@ def parse_expr(tokens, pos: int = 0):
     def mul():
         a = unary()
         while peek().kind == "op" and peek().text in ("*", "/") and not is_unit_slash():
+            if peek().text == "/" and peek(1).kind == "word" and not (
+                    peek(2).kind == "op" and peek(2).text == "("):
+                # a bare word after '/' is a unit the rate does not have (M10), or a parameter
+                # written without its '$' (M4): the advice gives both lines
+                u = peek(1)
+                lhs = text_of_tree(a)
+                lhs = lhs if a[0] in ("num", "param", "call") else f"({lhs})"
+                fail(tokens, u, f"{u.text!r} is not a unit of a rate: a rate is written per "
+                     + ", ".join(UNITS),
+                     f"{lhs}/s, {lhs}/min or {lhs}/h; ${u.text} if it is a parameter")
             op = next_().text
             a = (op, a, unary())
         return a

@@ -181,8 +181,6 @@ class FlowTest(unittest.TestCase):
         steady = made_every_10s(lambda s: 45 if s >= 60 else 0, 7200)
         self.assertTrue(holds("flow iron-plate >= 45/s", steady))
 
-    @xfail("K16: flow divides by the span back to the newest look a minute or more old, so with "
-           "no look near a minute back it counts what was made before the last game minute")
     def test_K16_flow_never_counts_production_older_than_the_last_minute(self):
         """Made at 45/s for nine minutes and nothing in the last one: flow >= 40/s does not hold."""
         look = C.Look(tick=36000, made={"iron-plate": 45 * 540},

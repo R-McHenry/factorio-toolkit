@@ -28,6 +28,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from ..geom import Node, Piece
+from ..geom import cells as _cells
 
 __all__ = ["TOOLKIT", "PLAYER", "Entity", "InstRec", "WireRec", "Layout", "key_owner",
            "owner_kind", "net_owner", "cover_owner"]
@@ -147,7 +148,7 @@ class Layout:
                 for c in self.cells(catalog, e):
                     idx.setdefault(c, e)
             object.__setattr__(self, "_index", idx)      # a cache of this value, not a field
-        return idx.get((int(cell[0]), int(cell[1])))
+        return idx.get((_cells.whole(cell[0]), _cells.whole(cell[1])))     # G23: never rounded
 
     def box(self, catalog):
         """The box holding every entity's cells (V5); None for an empty layout."""

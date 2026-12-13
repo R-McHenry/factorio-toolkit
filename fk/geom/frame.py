@@ -20,6 +20,8 @@ from __future__ import annotations
 from bisect import bisect_right
 from fractions import Fraction
 
+from .cells import whole as _w
+
 __all__ = ["Frame", "ShapeError", "shape_problem", "SIDES"]
 
 SIDES = ("n", "e", "s", "w")
@@ -33,7 +35,7 @@ class ShapeError(ValueError):
 def _merge(runs):
     """Sorted (x0, x1) runs, first and last columns, no two overlapping or side by side, from
     any list of them."""
-    runs = sorted((int(a), int(b)) for a, b in runs if b >= a)
+    runs = sorted((_w(a), _w(b)) for a, b in runs if b >= a)
     out = []
     for a, b in runs:
         if out and a <= out[-1][1] + 1:
@@ -123,7 +125,7 @@ class Frame:
         for y, runs in rows.items():
             m = _merge(runs)
             if m:
-                clean[int(y)] = m
+                clean[_w(y)] = m
         self.rows = clean
         if clean:
             ys = sorted(clean)
@@ -140,13 +142,14 @@ class Frame:
     def from_box(cls, x0, y0, x1, y1):
         """The frame of the box whose first cell is (x0, y0) and last cell (x1, y1); empty when
         the last lies before the first."""
+        x0, y0, x1, y1 = _w(x0, "a box"), _w(y0, "a box"), _w(x1, "a box"), _w(y1, "a box")
         if x1 < x0 or y1 < y0:
             return cls({})
         f = cls.__new__(cls)
-        run = ((int(x0), int(x1)),)
-        f.rows = {y: run for y in range(int(y0), int(y1) + 1)}
-        f.box = (int(x0), int(y0), int(x1), int(y1))
-        f._area = (int(x1) - int(x0) + 1) * (int(y1) - int(y0) + 1)
+        run = ((x0, x1),)
+        f.rows = {y: run for y in range(y0, y1 + 1)}
+        f.box = (x0, y0, x1, y1)
+        f._area = (x1 - x0 + 1) * (y1 - y0 + 1)
         f._hash = None
         f._claim = None
         return f
@@ -157,7 +160,7 @@ class Frame:
         in the store and the compile key, ``frame_of``, ``rows_text``) gets the claim; the
         cells are the hull's. ``is_box`` is False unless the cells fill it. ``moved`` keeps
         the claim; a transform that rebuilds the rows drops it."""
-        box = tuple(int(v) for v in box)
+        box = tuple(_w(v, "a box") for v in box)
         if self.box is not None and not (box[0] <= self.box[0] and box[1] <= self.box[1]
                                          and self.box[2] <= box[2] and self.box[3] <= box[3]):
             raise ValueError(f"box {box} does not hold the frame's {self.box}")
@@ -172,7 +175,7 @@ class Frame:
         part T writes one)."""
         rows = {}
         for y, x0, x1 in runs:
-            rows.setdefault(int(y), []).append((int(x0), int(x1)))
+            rows.setdefault(_w(y), []).append((_w(x0), _w(x1)))
         return cls(rows)
 
     @classmethod
@@ -180,7 +183,8 @@ class Frame:
         """From any iterable of (x, y) cells (an achieved hull)."""
         rows = {}
         for x, y in tiles:
-            rows.setdefault(int(y), []).append((int(x), int(x)))
+            x = _w(x)
+            rows.setdefault(_w(y), []).append((x, x))
         return cls(rows)
 
     @classmethod
@@ -273,10 +277,10 @@ class Frame:
 
     # -- queries ----------------------------------------------------------------------------
     def contains(self, x, y):
-        runs = self.rows.get(int(y))
+        runs = self.rows.get(_w(y))
         if not runs:
             return False
-        x = int(x)
+        x = _w(x)
         i = bisect_right(runs, (x, float("inf"))) - 1
         return i >= 0 and runs[i][0] <= x <= runs[i][1]
 
@@ -368,7 +372,7 @@ class Frame:
 
     # -- transforms -------------------------------------------------------------------------
     def moved(self, dx, dy):
-        dx, dy = int(dx), int(dy)
+        dx, dy = _w(dx, "a step"), _w(dy, "a step")
         if not dx and not dy:
             return self
         f = Frame({y + dy: tuple((a + dx, b + dx) for a, b in runs)
@@ -381,7 +385,7 @@ class Frame:
     def turned(self, rot):
         """The frame turned ``rot`` quarter turns clockwise about cell (0, 0), which stays put
         (SPEC G9): a cell (x, y) lands on (-y, x) for one turn."""
-        rot = int(rot) % 4
+        rot = _w(rot, "a turn") % 4
         if not rot or self.box is None:
             return self
         rows = {}
@@ -444,7 +448,7 @@ class Frame:
     def shrink(self, n):
         """The cells whose whole ``n``-cell square neighbourhood is in the frame (``grow``'s
         inverse on a solid shape); ``n`` 0 is the frame itself."""
-        n = int(n)
+        n = _w(n, "a step")
         if n <= 0 or self.box is None:
             return self
         x0, y0, x1, y1 = self.box
@@ -463,7 +467,7 @@ class Frame:
     def grow(self, n):
         """The frame grown by ``n`` cells on every side (a square neighbourhood); ``n`` 0 is the
         frame itself."""
-        n = int(n)
+        n = _w(n, "a step")
         if n <= 0 or self.box is None:
             return self
         rows = {}

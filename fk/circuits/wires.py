@@ -34,6 +34,13 @@ def _end(scope, end, ports, names, found, line):
         p = ports.get(pp)
         if p is not None and p.kind == WIRE:
             return WireEnd(p.entity, end.connector or p.connector or "", via=pp)
+    # ``p.src`` reads as entity ``p``, connector ``src``: from outside it is the child ``p``'s
+    # wire port ``src``, and the connector is the one that port names (Y4, M18)
+    if end.connector and ref.port is None:
+        pp = "/".join(([scope] if scope else []) + parts) + "." + end.connector
+        p = ports.get(pp)
+        if p is not None and p.kind == WIRE:
+            return WireEnd(p.entity, p.connector or "", via=pp)
     where = f"{scope}:{label}" if scope else label
     found.append(Finding("wire-end", where, "a wire end is a connector of a named entity of "
                          "this module's Literal, or a wire port (Y4)", line=line or None,

@@ -63,7 +63,8 @@ def step_of(pairs, node, along: str | None = None) -> tuple:
 
     ``along`` names the port the Stack grows across: cell k+1 stands across that port's edge of
     cell k. Naming an ``in`` port grows the Stack upstream, so the end that items leave by stays
-    where it is as cells are added. With no ``along`` every pair must give one step.
+    where it is as cells are added. With no ``along`` the step most pairs give is the Stack's,
+    and the pairs giving its opposite mate backwards; an even split asks for ``along``.
     """
     steps = []
     for o, i in pairs:
@@ -85,11 +86,19 @@ def step_of(pairs, node, along: str | None = None) -> tuple:
                               "mating ports are " + ", ".join(sorted(
                                   p.name for pair in pairs for p in pair))]
     else:
+        # The step follows from the mating (M21): where every pair gives one step or its
+        # opposite, the step most pairs give is the Stack's and the others mate backwards. Only
+        # an even split leaves the way the Stack grows unsaid, and along= says it.
         base = steps[0]
         if len(set(steps)) > 1:
-            return None, [], ["the mating pairs give different steps between cells: "
-                              + ", ".join(f"{o.name}->{i.name} {s}" for (o, i), s in zip(pairs, steps))
-                              + "; write along=<port> to say which port the Stack grows across"]
+            opp = (-base[0], -base[1])
+            if set(steps) == {base, opp} and steps.count(base) != steps.count(opp):
+                base = max((base, opp), key=steps.count)
+            else:
+                return None, [], ["the mating pairs give different steps between cells: "
+                                  + ", ".join(f"{o.name}->{i.name} {s}"
+                                              for (o, i), s in zip(pairs, steps))
+                                  + "; write along=<port> to say which port the Stack grows across"]
     if base == (0, 0):
         return None, [], ["the mating gives a step of (0, 0)"]
     forward = []

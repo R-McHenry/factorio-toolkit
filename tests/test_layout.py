@@ -93,8 +93,6 @@ class Record(unittest.TestCase):
         self.assertIsNone(L.at(CAT, (5, 0)))
         self.assertEqual(L.box(CAT), (-1, -1, 8, 8))
 
-    @xfail("G23: Layout.at rounds a fractional cell with int() and answers the entity there "
-           "(fk/layout/record.py:Layout.at)")
     def test_G23_looking_up_a_fractional_cell_raises(self):
         """G23: a fraction given where a cell is expected is an error, never rounded."""
         with self.assertRaises(ValueError):
@@ -306,9 +304,6 @@ class Invariants(unittest.TestCase):
         stray = Entity("a/1", "wooden-chest", Node("other").piece(0, 0))
         self.assertRefused(L._replace(entities={"a/1": stray}), "a/1", "not the layout's")
 
-    @xfail("L3 I1: an attribute value holding a newline passes the invariants and is written "
-           "single-quoted across two lines, which loads refuses (fk/layout/text.py:_quote, "
-           "fk/layout/invariants.py:invariants)")
     def test_L3_I1_what_the_writer_writes_loads_back(self):
         """L3 I1: the writer either refuses a value it cannot write on one line or the text loads."""
         L = lay(("a/1", "wooden-chest", 0, 0, None, {"note": "two\nlines"}),
@@ -319,8 +314,6 @@ class Invariants(unittest.TestCase):
             return
         self.assertEqual(dumps(loads(t)), t)
 
-    @xfail("G23: an instance row's fractional origin is written through int() and rounded "
-           "(fk/layout/text.py:record_lines); no invariant refuses it")
     def test_G23_a_fraction_in_an_instance_row_is_refused(self):
         """G23: a fraction where a cell is expected is an error; the writer never rounds it."""
         L = lay(insts=(InstRec("a", "module", 0.5, 0),))

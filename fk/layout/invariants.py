@@ -16,7 +16,8 @@ itself. The invariants are:
   ``~net`` owns; an entity of an instance is the player's and is held to the form of its
   ``net`` attribute only when it has one;
 - a line that does not parse: an entity that has no text form (a key with no owner, an attribute
-  name that cannot be written, a piece in another system, an unknown entity name).
+  name that cannot be written, an attribute value holding a line break, a piece in another
+  system, an unknown entity name).
 
 Each is a ``Finding`` with code ``malformed`` and the entity's key (or the row) in ``where``.
 """
@@ -39,6 +40,8 @@ LANE_KINDS = ("transport-belt", "underground-belt", "splitter", "loader")
 
 _ATTR_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]*")
 _SPACE = re.compile(r"\s")
+#: what ends a line of text (str.splitlines): no value written on one line may hold one
+_BREAK = re.compile("[\n\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029]")
 
 
 class InvariantError(Broken):
@@ -115,9 +118,12 @@ def invariants(layout, catalog) -> tuple:
             out.append(_bad(key, "a key's local part is empty"))
         if _SPACE.search(key) or not e.name or _SPACE.search(e.name):
             out.append(_bad(key, "the key and the name of an entity are one word each"))
-        for k, _v in e.attrs:
+        for k, v in e.attrs:
             if not _ATTR_NAME.fullmatch(k):
                 out.append(_bad(key, f"attribute {k!r} cannot be written"))
+            elif _BREAK.search(str(v)):                                         # L3, I1
+                out.append(_bad(key, f"attribute {k}'s value holds a line break: an entity "
+                                     "is written on one line"))
         if e.piece.node is not node:
             out.append(_bad(key, f"its piece is in {e.piece.node.path}, not the layout's "
                                  f"{getattr(node, 'path', node)}"))

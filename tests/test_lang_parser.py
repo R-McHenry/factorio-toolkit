@@ -240,8 +240,6 @@ class Refusals(unittest.TestCase):
         e = refused(self, "a = Foo @(0, 0) b = Foo @(1, 1)\n")
         self.assertIn("after the end of the statement", e.msg)
 
-    @xfail("M4 M10: a rate with an unknown unit (2/day) is advised `$day if it is a parameter`, "
-           "not a rate with /s, /min or /h")
     def test_M4_M10_a_rate_with_an_unknown_unit_names_the_units(self):
         """M4, M10: `rate=2/day` is refused with the line to write: a unit of s, min or h."""
         e = refused(self, "net n: a.o -> b.i rate=2/day\n")
@@ -715,8 +713,6 @@ class Unparse(unittest.TestCase):
                 self.assertNotIn("\n", line)
                 self.assertEqual(unlined(one(line + "\n")), unlined(s))
 
-    @xfail("M28 Y8: a small or large float inside a set list or object (0.00001) unparses as "
-           "1e-05, which the tokenizer does not read")
     def test_M28_Y8_round_trip_of_a_small_number_inside_a_set_value(self):
         """M28, Y8: a number inside a `set` list comes back from its canonical text."""
         a = parse("set a: z = [0.00001]\n")

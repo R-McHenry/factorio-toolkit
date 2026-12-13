@@ -185,10 +185,10 @@ The rows of ``data`` that match every filter given.
 ### `add_instance`
 
 ```python
-add_instance(design, name, kind, params=None, *, at, parent='', catalog=None)
+add_instance(design, name, kind, params=None, *, at, parent='', catalog=None, source=None)
 ```
 
-A new instance in a design (B12).
+A new instance in a design (B12): ``name = kind<params> @at`` written inside ``parent`` (an instance path; "" is the top level), as the line would elaborate there. Returns a new design; the one given is unchanged (B19).
 
 ### `add_net`
 
@@ -397,6 +397,10 @@ One thing a step found, as data.
 ### `Misuse`
 
 A call used wrongly: an option it does not have, a path that names nothing (B16).
+
+```python
+Misuse(msg: str = '', *args, advice: str = '')
+```
 
 ### `Broken`
 
@@ -1066,18 +1070,18 @@ One call gives a terrain file's contents as documented data (Z3).
 ### `measure`
 
 ```python
-measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 20, terrain=None) -> Measurement
+measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 20, terrain=None, research='none') -> Measurement
 ```
 
-The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``).
+The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``); ``research`` the force's (``Oracle``). The first line names the force.
 
 ### `lua_mode`
 
 ```python
-lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None) -> Measurement
+lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None, research='none', hands=False) -> Measurement
 ```
 
-Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.place``).
+Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the force's (``Oracle``); the first line names the force. ``hands`` (a trial, off by default: O6 says the script moves into the consumer itself): a machine the player's own inserters feed or empty is fed onto what they pick from and emptied from where they drop, so only routes are replaced; which belt of a machine's several gets which item is not known, so an item may land on the wrong one.
 
 ## Constants
 

@@ -52,8 +52,19 @@ def value_text(v) -> str:
     if isinstance(v, str):
         return '"' + v + '"'
     if isinstance(v, float):
-        return repr(v)
+        return _float_text(v)
     return str(v)
+
+
+def _float_text(v: float) -> str:
+    """A float as the tokenizer reads it back (M28, Y8): plain decimal digits, never an exponent,
+    and always a point, so it reads back as the same float and not as a whole number."""
+    import math
+    from decimal import Decimal
+    if not math.isfinite(v):
+        return repr(v)
+    t = format(Decimal(repr(v)), "f")
+    return t if "." in t else t + ".0"
 
 
 def _cell(c) -> str:

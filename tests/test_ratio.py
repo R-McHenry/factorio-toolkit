@@ -116,6 +116,17 @@ class OptionsTest(unittest.TestCase):
                   modules="productivity-module-3")
         self.assertAlmostEqual(row(r, "iron-chest").count, 1 / (1.25 / 0.5))
         self.assertIn("no-productivity", {f.code for f in r.findings})
+        # once for the machine, not once for each of its four slots
+        self.assertEqual([f.where for f in r.findings if f.code == "no-productivity"],
+                         ["iron-chest"])
+
+    def test_K24_a_call_reads_the_facts_once_not_once_a_machine_and_recipe(self):
+        """The machine for each recipe is found from the crafters read once a call (well under 0.1 s)."""
+        import time
+        ratio("processing-unit", 1.0)
+        t = time.perf_counter()
+        ratio("processing-unit", 1.0)
+        self.assertLess(time.perf_counter() - t, 0.1)
 
     def test_K24_a_machine_that_takes_no_fluid_is_replaced(self):
         """Concrete asked of an assembler 1 is planned on an assembler 2, with a finding."""

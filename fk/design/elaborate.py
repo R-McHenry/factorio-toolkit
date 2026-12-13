@@ -154,7 +154,10 @@ class _Elab:
         """Elaborate one module body at ``path`` ("" is the top level)."""
         scope = self.source.scopes[file]
         if mod.data is not None:
-            self.data[path] = self.value(mod.data, env)
+            # M30: the module's data and the instance's are both handed over at the path; where
+            # both give a key the instance's value is kept (NOTES). Instance.data stays its own.
+            mine = self.data.get(path) or {}
+            self.data[path] = {**dict(self.value(mod.data, env) or {}), **dict(mine)}
         body = list(mod.body)
         for st in body:                                         # pass 2: instances
             if isinstance(st, S.Inst):
@@ -608,11 +611,16 @@ class _Elab:
 
     def unmated(self):
         """M22: a Stack cell's port that neither mates nor is named by a net is a warning."""
-        used = {c.port for net in self.nets.values() for c in net.connections}
+        # TEST: M22 a cell's open port named only by the cell's own inner net is a warning
+        def used(pp, cell):
+            # a net written inside the cell itself does not tie the port to anything outside it
+            return any(c.port == pp for net in self.nets.values()
+                       if not (net.scope == cell or net.scope.startswith(cell + "/"))
+                       for c in net.connections)
         for sp in self.stacks:
             for pp, port in self.ports.items():
                 if port.instance.startswith(sp + "/") and port.instance.count("/") == sp.count("/") + 1 \
-                        and port.kind in (M.EDGE, M.CELL) and pp not in used:
+                        and port.kind in (M.EDGE, M.CELL) and not used(pp, port.instance):
                     self.find("unmated", pp, "the port neither mates nor is named by a net",
                               port.line, warning=True)
 
@@ -714,7 +722,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     from ..layout.text import parse_entity_line
     seeds = []
     for scope, st in el.seeds:
-        node = el.root if not scope else el.root.find(scope)
+        node = el.root if not scope else el.root.find(f"{el.root.name}/{scope}")
         try:
             _, e = parse_entity_line(st.entity, node)
         except ValueError as err:
@@ -725,7 +733,8 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
 
     insts = {}
     for path, inst in el.instances.items():
-        t = el.root.find(path).to_world()
+        # the root's own name first: an instance named like the file is a child, not the root
+        t = el.root.find(f"{el.root.name}/{path}").to_world()
         a = inst.area
         if a is not None:
             a = a.tuple(a.node) if hasattr(a, "tuple") else tuple(sorted(a.cells(a.node)))

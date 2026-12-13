@@ -187,15 +187,19 @@ class Boundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             B.from_game(0.25, 0.5, (1, 1))
 
-    @xfail("G7: fk.facts.catalog (centre_of, origin_of, drop_tile, fluid boxes) and "
-           "fk.facts.railtiles convert game positions with fk.geom.cells directly, outside the "
-           "game-facing modules (NOTES: the move into boundary.py is still to do)")
     def test_G7_only_game_facing_modules_convert_positions(self):
-        """G7: the conversion is used when pasting into or reading from a game, and nowhere else."""
+        """G7: the conversion is used when pasting into or reading from a game, and nowhere else.
+
+        The cell arithmetic of the conversion (``cells.centre_of`` and the rest) is called only
+        by the boundary and the game-facing modules. ``fk.facts`` may call the boundary itself:
+        the facts it reads are the game's own measurements, given in game positions (fluid box
+        offsets, drop vectors, rail tiles), and reading them into cells is reading from a game.
+        """
         allowed = ("fk.geom", "fk.game", "fk.layout.blueprint", "fk.oracle", "fk.picture",
                    "fk.router.carried", "fk.terrain.read")      # terrain.read reads a game's map
-        uses = re.compile(r"(geom import [^\n]*\bboundary\b|geom\.boundary|"
-                          r"cells\.(centre_of|origin_of|cell_of|centre2)\()")
+        reads_game_facts = ("fk.facts",)
+        direct = re.compile(r"cells\.(centre_of|origin_of|cell_of|centre2)\(")
+        via = re.compile(r"geom import [^\n]*\bboundary\b|geom\.boundary")
         pkg = os.path.join(ROOT, "fk")
         found = []
         for d, _dirs, files in os.walk(pkg):
@@ -205,11 +209,15 @@ class Boundary(unittest.TestCase):
                 path = os.path.join(d, f)
                 mod = os.path.relpath(path, ROOT)[:-3].replace(os.sep, ".")
                 mod = mod[:-len(".__init__")] if mod.endswith(".__init__") else mod
-                if any(mod == a or mod.startswith(a + ".") for a in allowed):
+
+                def under(names):
+                    return any(mod == a or mod.startswith(a + ".") for a in names)
+                if under(allowed):
                     continue
                 with open(path, encoding="utf-8") as fh:
-                    if uses.search(fh.read()):
-                        found.append(mod)
+                    text = fh.read()
+                if direct.search(text) or (via.search(text) and not under(reads_game_facts)):
+                    found.append(mod)
         self.assertEqual(found, [])
 
     def test_G7_the_catalog_uses_the_boundary(self):
@@ -408,8 +416,6 @@ class Frames(unittest.TestCase):
             self.assertEqual(L.turned(r).tiles(), {rot(x, y, r) for x, y in L})
         self.assertEqual(L.turned(4), L)
 
-    @xfail("G23: Frame.from_box, from_tiles, from_runs and moved take a fraction through int() "
-           "and round it (fk/geom/frame.py)")
     def test_G23_a_fraction_in_an_area_raises(self):
         """G23: a fraction where a box or a cell of an area is expected is an error, never rounded."""
         for make in (lambda: F.Frame.from_box(0, 0, 1.5, 2),

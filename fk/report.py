@@ -18,7 +18,18 @@ UNRESOLVED = "unresolved"
 
 
 class Misuse(ValueError):
-    """A call used wrongly: an option it does not have, a path that names nothing (B16)."""
+    """A call used wrongly: an option it does not have, a path that names nothing (B16).
+
+    ``advice`` is the line to write instead, where there is one; it is kept on the exception and
+    shown after the message."""
+
+    def __init__(self, msg: str = "", *args, advice: str = ""):
+        super().__init__(msg, *args)
+        self.advice = advice
+
+    def __str__(self) -> str:
+        base = super().__str__()
+        return f"{base} ({self.advice})" if self.advice else base
 
 
 class Broken(RuntimeError):
