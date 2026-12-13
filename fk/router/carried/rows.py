@@ -3,10 +3,9 @@
 An entity is a row :class:`Entity` (key, name, origin cell, direction, attrs), the cell the cell
 side's ``Piece`` gives in the layout's node (G11). A box the router holds (a claim, a search box,
 a layout's extent, a :class:`Frame`'s boxes) leaves its last column and row out (half-open, the
-kernel's form too); :func:`box_in` and :func:`box_out` convert one, :func:`frame_in` and
-:func:`frame_out` a frame. :func:`enter` turns a cell layout (``fkp.Layout``) into the router's
-on the way in and :func:`leave` turns it back: a copy of the rows and the claims' boxes. A layout
-posed in rows already (``fk.router.problem.pose``) goes in as :func:`copied`.
+kernel's form too); :func:`box_in` and :func:`box_out` convert one. A layout is posed in rows
+(``fk.router.problem.pose``) and goes into a search as :func:`copied`; :func:`leave` turns the
+search's answer into a cell layout (``fkp.Layout``): a copy of the rows and the claims' boxes.
 
 A router-side module imports this in place of ``fkp`` (``from . import rows as fkpmod``): the
 names are ``fkp``'s, with ``Entity``, ``Layout``, ``tiles_of`` and ``extent`` the router's forms.
@@ -71,7 +70,7 @@ class Layout(_fkp.Layout):
     def _own(self, e):
         if not isinstance(e, Entity):
             raise _fkp.Mismatch(f"{getattr(e, 'key', e)!r}: the router's side takes its own "
-                                "rows; rows.enter converts a layout")
+                                "rows; fk.router.problem.pose poses a layout in them")
         return e
 
     def __eq__(self, other):
@@ -133,10 +132,6 @@ def turned(cat, e, d, attrs=None) -> Entity:
                   dict(e.attrs) if attrs is None else attrs)
 
 
-def from_centre(cat, key, name, x, y, d=None, attrs=None) -> Entity:
-    """A row from a game centre (the compile store's form, which holds centres)."""
-    return Entity(key, name, cat.origin_of(name, x, y, d), d, {} if attrs is None else attrs)
-
 
 def extent(lay, margin=0):
     """A layout's frame, its last column and row left out, grown by ``margin`` on the sides the
@@ -151,11 +146,6 @@ def extent(lay, margin=0):
 
 # -- the way across --------------------------------------------------------------------------------
 
-def entity_in(cat, e, node) -> Entity:
-    """A cell entity, read as ``node``'s -> the router's row."""
-    x, y = e.piece.xy(node)
-    return Entity(e.key, e.name, (x, y), e.piece.dir(node), dict(e.attrs))
-
 
 def entity_out(cat, e: Entity, node):
     """A router's row -> the cell entity in ``node``."""
@@ -166,19 +156,6 @@ def _plain(v):
     """An old centre as the router's rows held it: a whole number as an int."""
     return int(v) if v == int(v) else v
 
-
-def enter(lay, cat, flat=None) -> Layout:
-    """A cell layout -> the router's: every entity a row at its origin cell, every claim
-    half-open. The instances, the frame, the ports and the other records are the cell side's own
-    (``flat`` is no longer read)."""
-    if isinstance(lay, Layout):
-        raise _fkp.Mismatch(f"{lay.name}: already a router layout")
-    out = Layout(lay.level, lay.name, node=lay.node)
-    _carry(lay, out)
-    out.claims = {k: Claim(c.name, c.x0, c.y0, c.x1 + 1, c.y1 + 1, c.until, c.reason)
-                  for k, c in lay.claims.items()}
-    out.entities = {k: entity_in(cat, e, lay.node) for k, e in lay.entities.items()}
-    return out
 
 
 def copied(lay: Layout) -> Layout:
@@ -239,14 +216,14 @@ def _runs_out(runs):
 class Frame:
     """A frame as the router reads one: the cells of a ``frame.Frame``, with every box (``box``
     and each box a method takes) and every run leaving its last column out, and a box its last
-    row. :func:`frame_in` makes one and :func:`frame_out` gives the cell side's back."""
+    row; ``Frame(f)`` makes one of a ``frame.Frame``."""
 
     __slots__ = ("_f",)
 
     def __init__(self, f):
         if not isinstance(f, _frame.Frame):
             raise _fkp.Mismatch(f"{f!r}: the router's frame is a view of a frame.Frame; "
-                                "rows.frame_in converts one")
+                                "Frame(f) makes one")
         self._f = f
 
     # construction, in the router's numbers
@@ -336,7 +313,7 @@ class Frame:
     def _other(self, other):
         if not isinstance(other, Frame):
             raise _fkp.Mismatch(f"{other!r}: a cell-side frame met the router's; "
-                                "rows.frame_in converts one")
+                                "Frame(f) makes one")
         return other._f
 
     def overlap(self, other):
@@ -366,24 +343,6 @@ class Frame:
     def shrink(self, n):
         return Frame(self._f.shrink(n))
 
-
-def frame_in(f):
-    """A cell-side frame -> the router's view of it; None stays None."""
-    return None if f is None else Frame(f)
-
-
-def frame_out(f):
-    """The router's frame -> the cell side's; None stays None."""
-    if f is None:
-        return None
-    if not isinstance(f, Frame):
-        raise _fkp.Mismatch(f"{f!r}: not the router's frame")
-    return f._f
-
-
-def regions_in(regions):
-    """``route``'s ``regions`` [(mode, frame, label, patterns)] with each frame the router's."""
-    return None if regions is None else [(mode, frame_in(f), *rest) for mode, f, *rest in regions]
 
 
 def frame_shape_of(flat, lay, path, cat):

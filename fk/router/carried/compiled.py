@@ -49,8 +49,7 @@ import json
 import os
 import re
 
-__all__ = ["ROUTER", "router_key", "Store", "store_dir", "module_name", "old_material",
-           "old_lines"]
+__all__ = ["ROUTER", "Store", "store_dir", "module_name"]
 
 #: the router generation a stored unit was laid by: a change to what the router lays for the
 #: same inside raises it, and every stored unit is laid again once (3.1: one store, one version;
@@ -175,13 +174,6 @@ __all__ = ["ROUTER", "router_key", "Store", "store_dir", "module_name", "old_mat
 ROUTER = "5.2.1"
 
 
-def router_key():
-    """What a stored unit is laid by: ``ROUTER`` and the toolkit's code (``stepstore.code_key``),
-    so a change to the router lays every stored unit again once whether or not ROUTER was
-    raised: a warm build lays what a cold one does (SPEC U1)."""
-    from . import stepstore
-    return f"{ROUTER}+{stepstore.code_key()[:12]}"
-
 
 def store_dir(out):
     """The store under a game folder's ``out``."""
@@ -233,34 +225,5 @@ def current(out, module):
             return fh.read().strip() or None
     except OSError:
         return None
-
-
-def old_material(out):
-    """(entries of the 2.1.31 router store, entries of the 3.0 design store) under ``out``:
-    neither is read."""
-    flat = 0
-    try:
-        flat = sum(1 for f in os.listdir(store_dir(out)) if f.endswith(".json"))
-    except OSError:
-        pass
-    old = 0
-    root = os.path.join(out, "design", "modules")
-    for _here, _dirs, files in os.walk(root):
-        old += sum(1 for f in files if f.endswith(".fkp"))
-    return flat, old
-
-
-def old_lines(out):
-    """One line when an old store lies under ``out``, else none."""
-    flat, old = old_material(out)
-    if not flat and not old:
-        return []
-    parts = []
-    if flat:
-        parts.append(f"{flat} of the 2.1 router store (out/compiled/*.json)")
-    if old:
-        parts.append(f"{old} of the 3.0 design store (out/design/modules)")
-    return [f"compiled  old entries not read, reference only: {' and '.join(parts)}; the 3.1 "
-            f"store is out/compiled/<module>/<key>.json (router {ROUTER})"]
 
 

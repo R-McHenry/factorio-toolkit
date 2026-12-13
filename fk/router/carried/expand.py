@@ -704,11 +704,6 @@ def _own_frame(flat, path, cat, frames):
     return tuple(frag.box)
 
 
-def own_box(flat, path, cat):
-    """(x0, y0, x1, y1): a placed instance's own area about its origin, the box the layout
-    tools turn it in; None when it has none (``_own_frame``)."""
-    return _own_frame(flat, path, cat, flat.__dict__.setdefault("_own_frames", {}))
-
 
 def _clean(v):
     return int(v) if float(v).is_integer() else v

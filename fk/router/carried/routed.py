@@ -130,22 +130,6 @@ def port_flows(flat, model):
     return val
 
 
-def lane_nets(lay, lg):
-    """{node id: (net, ...)} of every connector the layout gives a net: a belt's lane the nets
-    its ``net=`` puts there (``A|B``: A the left lane), both lanes for a V1 ``net=A``; an
-    inserter every net it names."""
-    out = {}
-    for nid in lg.nodes:
-        e = lay.entities.get(nid[0])
-        net = e.attrs.get("net") if e is not None else None
-        if not net:
-            continue
-        lanes = fkpmod.net_lanes(net)
-        nets = lanes[nid[1]] if lanes is not None and nid[1] in lanes else fkpmod.net_names(net)
-        if nets:
-            out[nid] = tuple(nets)
-    return out
-
 
 _OVERFLOW = ("provider", "storage", "buffer")
 

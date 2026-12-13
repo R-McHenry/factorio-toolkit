@@ -97,7 +97,6 @@ import math
 import os
 import re
 import time
-from fnmatch import fnmatchcase
 from dataclasses import dataclass, field, replace as _replace
 
 from fk.facts import arms as armsmod
@@ -109,7 +108,7 @@ from . import rows as fkpmod
 from . import hull as hullmod
 from . import steiner as steinermod
 from .expand import attach_points, port_edges, record_misfit
-from .rows import claim_shape_of, frame_of, frame_shape_of
+from .rows import claim_shape_of, frame_shape_of
 from .steiner import Grid
 from .routesettings import RouteCtx
 from . import unitroute
@@ -371,11 +370,6 @@ class _Dressing:
     def swap(carriers, new_of):
         """``carriers`` with the ones of ``new_of`` {key: carrier} in place."""
         return [new_of.get(e.key, e) for e in carriers]
-
-
-#: PLAN-ORGANIC D5: the seconds one level (the top, or one sealed unit) may search before the
-#: build's `level` line calls it `flat`; elaborate.LEVEL_NETS is the count on paper
-LEVEL_SECONDS = 60.0
 
 
 class _Bounded(Grid):
@@ -1235,24 +1229,6 @@ def _far_now(opts, rates, ask):
     return ask is not None and any(
         o.count == 1 and _REACH.get(o.hands[0][0], 1) == 2
         and ask <= rates.get(o.hands[0][0], 0.0) + 1e-9 for o in opts)
-
-
-def _options_part(cat, net, key, side, rect, *, ctx):
-    """What the compile-store key says of one machine end's hands (``unit_parts``): its option
-    list, or None where the end takes one hand whatever it is (no flow known, or every option
-    one hand of the same types as with none: such a unit keys as before). The flow itself is
-    named only where the search reads it past the options: no set meets it (every hand that
-    fits is laid, and the report gives the flow), or a machine puts out more than a lane
-    carries (its drops are spread by their share of it, ``Put.share``). Two units whose flows
-    differ and whose options are the same are laid the same, and stay twins."""
-    opts, rates, _prices, flow = _end_options(cat, net, key, side, rect, ctx=ctx)
-    if flow is None or (opts and all(o.count == 1 for o in opts)
-                        and {n for o in opts for n, _c in o.hands} == set(rates)):
-        # (target 3) one hand whatever it is: named only where a long hand is priced at once
-        far = _far_now(opts, rates, flow)
-        return (side, "far") if far else None
-    read = not opts or (side == "out" and flow > _lane_cap(cat) + 1e-9)
-    return (side, [o.hands for o in opts], round(flow, 6) if read else None)
 
 
 #: 3.9.5: the hand the design pinned for this route (``route_layout(pinned_hand=)``), or None:
@@ -4181,23 +4157,9 @@ def _unit(net, sealed):
     return best
 
 
-def _renamed(net, src, dst):
-    """``net`` (a net of unit ``src``, or a lane pair of them) as the same net of unit ``dst``;
-    ``dst`` "" gives the name relative to ``src``. None when a part is outside ``src``."""
-    out = []
-    for part in re.split(r"([|+])", net):
-        if part in ("|", "+", ""):
-            out.append(part)
-        elif part.startswith(src + "/"):
-            out.append((dst + "/" if dst else "") + part[len(src) + 1:])
-        else:
-            return None
-    return "".join(out)
-
-
 class _UnitTurn:
-    """A sealed unit's frame-relative terms (2.1.32): plain, or, for a unit turned 180 degrees
-    (``half``), the terms of its unturned frame, so a turned twin keys and stores alike."""
+    """A unit's frame-relative terms (2.1.32): plain, or, for a unit turned 180 degrees
+    (``half``), the terms of its unturned frame (the negotiation's record, ``Routed.pressure``)."""
 
     def __init__(self, frame, rot):
         self.x0, self.y0, x1, y1 = frame[0], frame[1], frame[2], frame[3]
@@ -4208,285 +4170,6 @@ class _UnitTurn:
     def tile(self, t):
         x, y = t[0] - self.x0, t[1] - self.y0
         return (self.w - 1 - x, self.h - 1 - y) if self.half else (x, y)
-
-
-def key_of_parts(parts):
-    """The key of ``unit_parts``' list: the sha of its values in order."""
-    return hashlib.sha1(repr([v for _n, v in parts]).encode("utf-8")).hexdigest()[:20]
-
-
-def part_shas(parts):
-    """{part name: a short sha of its value} for ``unit_parts``' list: the store keeps them with
-    an entry, so the next build can say which part of a unit changed (``parts_differ``). A net's
-    part is split into what it holds (``net x/items``, ``net x/starts``, ...)."""
-    out = {}
-    for name, v in parts:
-        if name.startswith("net ") and isinstance(v, tuple) and len(v) == len(_NET_PART_NAMES):
-            for sub, w in zip(_NET_PART_NAMES, v):
-                out[f"{name}/{sub}"] = hashlib.sha1(repr(w).encode("utf-8")).hexdigest()[:12]
-        else:
-            out[name] = hashlib.sha1(repr(v).encode("utf-8")).hexdigest()[:12]
-    return out
-
-
-def parts_differ(mine, theirs):
-    """The part names whose shas differ between two ``part_shas`` (a name only one has counts)."""
-    return sorted(n for n in set(mine) | set(theirs) if mine.get(n) != theirs.get(n))
-
-
-#: what a net's part of ``unit_parts`` holds, in order (``part_shas`` names them)
-_NET_PART_NAMES = ("name", "items", "starts", "goals", "taps", "sources", "reserved",
-                   "skip", "fluid", "straight", "wide", "pin", "parts", "seed")
-
-
-def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=(), seeds=None,
-               settings=(), *, ctx):
-    """The compile key of sealed unit ``u`` (3.1, the one key of the compile store,
-    ``fkcore.compiled``): a sha over everything its own nets ``mine`` are laid to, relative to
-    its frame -- ``compiled.ROUTER``, the frame's size, the instances placed in it (the module's
-    source and parameters, as they elaborate), every entity standing in it (machines, Literals,
-    its children's routes, a held route), the keys of the sealed units inside it
-    (``child_keys``: [(relative path, key)]), the catalog's version and the footprint of every entity name in
-    the frame, the terrain in it, the router's ``settings`` (hand, ribbon tiers, pipe), and each
-    net's ends, items, lanes and seed (``seeds``: {net: carriers}). Two units with one key are
-    laid the same. -> [(part name, value)], the key's parts in order (``key_of_parts`` hashes
-    them; ``part_shas`` names each for the reader), or None when a net's name is not the unit's
-    own."""
-    x0, y0, x1, y1, _tiles = sealed[u]
-    rec = lay.insts.get(u)
-    rel = {n: _renamed(n, u, "") for n in mine}
-    if rec is None or any(r is None for r in rel.values()):
-        return None
-
-    def key_of(k):
-        return k[len(u) + 1:] if k.startswith(u + "/") else "^" + k
-
-    tf = _UnitTurn(sealed[u], rec.rot)
-    tile, rect = tf.tile, tf.rect
-
-    # 2.1.32: a unit turned 180 degrees is keyed in its unturned frame (a `>` bay's chains are
-    # its unturned twin's, turned): its routes are stored unturned (``_store_save``)
-    parts = [("router", compiledmod.router_key()), ("width", x1 - x0), ("height", y1 - y0),
-             ("kind", rec.kind), ("rot", 0 if tf.half else rec.rot),
-             ("children", sorted(child_keys, key=repr)), ("settings", repr(settings))]
-    if len(_tiles) != (x1 - x0) * (y1 - y0):
-        # 41-hull: a polygon frame keys by its tiles too (relative to its box, as the unit's
-        # frame is); a box adds nothing, so every rectangle keys as before
-        parts.append(("frame", sorted(tile(t) for t in _tiles)))
-    kids = []
-    for p, r in lay.insts.items():
-        if not p.startswith(u + "/"):
-            continue
-        if tf.half:
-            inst = flat.insts.get(p)
-            try:
-                if r.kind == "Literal" and inst is not None and inst.literal is not None:
-                    b = r.transform().box(tuple(inst.literal[1]))
-                    box = (b[0], b[1], b[2] + 1, b[3] + 1)
-                else:
-                    box = frame_of(flat, lay, p, cat)
-                fx0, fy0, _fx1, _fy1 = tf.rect(box)
-            except Exception:                 # noqa: BLE001 (a child with no frame: no key)
-                return None
-            kids.append((p[len(u) + 1:], r.kind, sorted(r.params.items()), fx0, fy0,
-                         (r.rot + 2) % 4))
-        else:
-            kids.append((p[len(u) + 1:], r.kind, sorted(r.params.items()), r.x - x0, r.y - y0,
-                         r.rot))
-    parts.append(("instances", sorted(kids)))
-    # 2.1.35: a rail or signal another module owns (a shared lane's ramp, the planned signals)
-    # is left out of the key: it differs from twin to twin at the frame's edge, and ``_fits``
-    # still rejects a moved route that would stand on it
-    # 3.1.4: the unit's own nets' carriers are not in its key: a unit whose routes stand keys
-    # as a fresh twin of it does (the key is what the routes are laid to, not the routes)
-    own = set(mine)
-    standing = sorted((e.name,) + tf.point(*fkpmod.centre_key(cat, e))
-                      + (tf.d16(e.dir) if e.dir is not None else -1,)
-                      for e in _near(ground, x0, y0, x1, y1)
-                      for x, y in (fkpmod.centre_tile(cat, e),)
-                      if x0 <= x < x1 and y0 <= y < y1
-                      and not ("rail" in e.name and not e.key.startswith(u + "/"))
-                      and not _own_carrier(e, own))
-    parts.append(("standing", standing))
-    # 3.1: the catalog facts the routes are laid against: its version and each name's footprint
-    facts = [getattr(cat, "version", None)]
-    for name in sorted({s[0] for s in standing}):
-        try:
-            facts.append((name, cat.size(name)))
-        except Exception:                 # noqa: BLE001 (a name the catalog has no row for)
-            facts.append((name, None))
-    parts.append(("catalog", facts))
-    if terrain:
-        parts.append(("terrain", sorted(tile((x, y)) for x in range(x0, x1)
-                                        for y in range(y0, y1) if (x, y) in terrain)))
-    for n in sorted(mine, key=lambda m: rel[m]):
-        j = js[n]
-        items = sorted(i for m in fkpmod.net_names(n) if m in flat.nets for i in flat.nets[m].items)
-        parts.append((f"net {rel[n]}", (rel[n], items,
-                      sorted((tile(t), tf.h4(h)) for t, h in j.starts),
-                      sorted((tile(t), tf.h4(h)) for t, h in j.goals),
-                      sorted((key_of(k), rect(r)) for k, r in j.taps),
-                      sorted((key_of(k), rect(r)) for k, r in j.sources),
-                      sorted(tile(t) for t in j.reserved),
-                      j.skip, j.fluid, j.straight, j.wide, j.pin,
-                      len(j.parts),
-                      # 3.1: a seed (fk seed) is an input of the net: it is in the key
-                      sorted((key_of(e.key), e.name) + tf.point(*fkpmod.centre_key(cat, e)) + (tf.d16(e.dir)
-                                                                              if e.dir is not None
-                                                                              else -1,)
-                             for e in (seeds or {}).get(n, ())))))
-    # 3.9.5: how many inserters each machine-to-machine link is laid with is an input of the
-    # routes. Only a link of more than one is named; one whose links grow (or shrink) is laid
-    # again
-    sizing, options = [], []
-    for n in sorted(mine, key=lambda m: rel[m]):
-        j = js[n]
-        links = sorted((key_of(s), key_of(t), _link_k(n, s, t, ctx=ctx)) for s, _r in j.sources
-                       for t, _r2 in j.taps if _link_k(n, s, t, ctx=ctx) > 1)
-        if links:
-            sizing.append((rel[n], links))
-        # 5.0 step 2.3: the lane search lays a machine end's hands from its option list, which
-        # comes of its flow (20/s and 30/s lay 8 and 11 hands). Only an end of more than one
-        # hand is named. (The finish, W16: the old engines' count per machine, capped at six,
-        # is no part of the key any more.)
-        ends = sorted((key_of(k),) + part for side, row in (("in", j.taps), ("out", j.sources))
-                      for k, r in row
-                      for part in [_options_part(cat, n, k, side, r, ctx=ctx)] if part is not None)
-        if ends:
-            options.append((rel[n], ends))
-    if sizing:
-        parts.append(("sizing", sizing))
-    if options:
-        parts.append(("hand options", options))
-    # the finish's target 2: a through belt kept apart from its cell's drops is laid by what
-    # comes in by it (``lanejob.thru_of``); named only where it is, so every other unit keys
-    # as before
-    from . import lanejob
-    through = [(rel[n], round(t, 6)) for n in sorted(mine, key=lambda m: rel[m])
-               for t in [lanejob.thru_of(cat, js[n], ctx)] if t]
-    if through:
-        parts.append(("through", through))
-    # 5.0 step 2.3: the options stage's settings are an input of every hand laid; the defaults
-    # are not named, so a unit routed under them keys as before. Step 7: they are the
-    # settings that reach the unit (``RouteCtx.key_part``)
-    scoped = ctx.key_part(u)
-    if scoped:
-        parts.append(("settings", scoped))
-    # review (store and keys): the asks of the unit's machines (``_asks_part``, the ask
-    # table as ``_table_model`` shapes it), which the parts above leave out where an end
-    # takes one hand: two units asked differently are laid differently
-    asks = _asks_part(u, ctx=ctx, cat=cat)
-    if asks:
-        parts.append(("asks", asks))
-    # the review of 5.0, empirical[6]: what the unit's machines take above their asks orders
-    # the taps on a net (``lanesearch._first_ends``), and is read from the whole design
-    pre = u + "/"
-    more = tuple(sorted((k[len(pre):], _renamed(n, u, "") or n,
-                         "inf" if v == INF_RATE else round(v, 3))
-                        for (n, k), v in (getattr(ctx, "over", None) or {}).items()
-                        if k.startswith(pre)))
-    if more:
-        parts.append(("takes more", more))
-    return parts
-
-
-def _asks_part(u, *, ctx, cat=None):
-    """What the compile key says of the rate model's asks (``RouteCtx.model``) of unit ``u``:
-    the utilisation of each machine in it (a machine is asked its need or make at it) and
-    the share of each sink in it, to 3 places.
-    What the model sends through the unit's ports is left out: it is decided outside the unit,
-    and twins fed unevenly by one outer net stay twins. () with no model."""
-    model = ctx.model
-    if model is None:
-        return ()
-    pre = u + "/"
-    util = tuple(sorted((k[len(pre):], round(v, 3)) for k, v in model.util.items()
-                        if k.startswith(pre)))
-    sinks = tuple(sorted((k[len(pre):], _renamed(n, u, "") or n, i, round(v, 3))
-                         for (k, n, i), v in (model.sink_share or {}).items()
-                         if k.startswith(pre)))
-    # the ask table's figure through each of the unit's own ports, in lanes of the slowest
-    # belt (a stack's cells pass one belt through each other: the cell at the foot is asked
-    # every cell's flow on it and the one at the head its own, and the cell whose lane is
-    # asked more than it carries is laid differently from its twin at the head). Counted in
-    # lanes, so twins fed unevenly by one outer net stay twins while one lane carries each
-    flows = getattr(model, "_port_flows", None)
-    through = idle = ()
-    if flows is not None and getattr(model, "_rows", None) is not None:
-        cap = getattr(ctx, "lane_cap", None) or 7.5
-        through = tuple(sorted(
-            (k[len(pre):], i, math.ceil(v / cap - 1e-9))
-            for (k, i), v in flows[1].items()
-            if k.startswith(pre) and "/" not in k[len(pre):] and v and v < INF_RATE
-            and v > cap * (1 + 1e-9) and not (cat is not None and cat.is_fluid(i))))
-        # 12-12 (SPEC U1): a port the table owes nothing (idle: nothing outside takes from it
-        # or feeds it) is laid differently from one owed a rate, however small: ribbon-bus's
-        # last SmeltColumn, its ore_out idle, laid its ore net with a belt and a hand where
-        # its twins branch a splitter to the port, and took their routes as a twin. Named
-        # only where a unit has one, so every other unit keys as before
-        idle = tuple(sorted(
-            (k[len(pre):], i) for (k, i), v in flows[1].items()
-            if k.startswith(pre) and "/" not in k[len(pre):] and not v
-            and not (cat is not None and cat.is_fluid(i))))
-    if idle:
-        return (util, sinks, through, idle)
-    if through:
-        return (util, sinks, through)
-    return (util, sinks) if util or sinks else ()
-
-
-def _twin_routes(cat, lay, sealed, own_all, routes_of, src, dst):
-    """Unit ``src``'s routes (``routes_of``) as unit ``dst``'s, moved to its frame (turned when
-    the two stand turned apart, 2.1.32); None when ``src``'s are not all there."""
-    routes = routes_of(src)
-    if routes is None:
-        return None
-    if lay.insts[src].rot % 4 == lay.insts[dst].rot % 4:
-        return _moved_routes(routes, own_all[src], src, sealed[src], dst, sealed[dst])
-    rel = _unit_rel(cat, routes, src, sealed[src], lay.insts[src].rot)
-    return None if rel is None else _unit_abs(cat, rel, dst, sealed[dst], lay.insts[dst].rot)
-
-
-def _own_carrier(e, own):
-    """``e`` is a carrier of one of the nets ``own`` (its owner is ``~net``; a lane pair's
-    ``~a|b`` counts for the pair and for either member)."""
-    o = e.owner
-    if not o.startswith("~"):
-        return False
-    o = o[1:]
-    return o in own or any(m in own for m in fkpmod.net_names(o))
-
-
-def _moved_entity(e, net, new_net, dx, dy, src, dst):
-    """Carrier ``e`` of ``net`` (unit ``src``'s) as the same carrier of ``new_net`` (unit
-    ``dst``'s), moved by (dx, dy); None when its key or its ``net=`` is not the unit's own. The
-    ``net=`` is renamed as written: an inserter of a lane pair says ``a+b``, its belts ``a|b``."""
-    head = f"~{net}"
-    if not e.key.startswith(head):
-        return None
-    attrs = dict(e.attrs)
-    if "net" in attrs:
-        attrs["net"] = _renamed(attrs["net"], src, dst)
-        if attrs["net"] is None:
-            return None
-    return fkpmod.Entity(f"~{new_net}{e.key[len(head):]}", e.name, (e.cell[0] + dx, e.cell[1] + dy),
-                         e.dir, attrs)
-
-
-def _moved_routes(added, nets, src, src_frame, dst, dst_frame):
-    """The routes unit ``src`` laid this build (``added``, its ``nets``), moved to unit ``dst``'s
-    frame and renamed to its nets: -> {net: carriers}, or None when one is missing."""
-    dx, dy = dst_frame[0] - src_frame[0], dst_frame[1] - src_frame[1]
-    out = {}
-    for n in nets:
-        new = _renamed(n, src, dst)
-        if n not in added or new is None:
-            return None
-        ents = [_moved_entity(e, n, new, dx, dy, src, dst) for e in added[n]]
-        if any(e is None for e in ents):
-            return None
-        out[new] = ents
-    return out
 
 
 class _Buckets:
@@ -4515,191 +4198,31 @@ class _Buckets:
             yield from ents
 
 
-def _near(ground, x0, y0, x1, y1):
-    """The entities of ``ground`` (a list, or ``_Buckets``) that may lie in the box."""
-    return ground.near(x0, y0, x1, y1) if isinstance(ground, _Buckets) else ground
-
-
-def _fits(cat, got, ground, frame, blocked, terrain):
-    """True when the moved routes ``got`` ({net: carriers}) stand in ``frame`` on free tiles: no
-    entity of ``ground`` there, no terrain, no blocked frame."""
-    x0, y0, x1, y1, _tiles = frame
-    occ = set()
-    for e in _near(ground, x0 - 3, y0 - 3, x1 + 3, y1 + 3):
-        x, y = fkpmod.centre_tile(cat, e)
-        if x0 - 3 <= x < x1 + 3 and y0 - 3 <= y < y1 + 3:
-            occ |= fkpmod.tiles_of(cat, e)
-    for ents in got.values():
-        for e in ents:
-            for t in fkpmod.tiles_of(cat, e):
-                if not (x0 <= t[0] < x1 and y0 <= t[1] < y1) or t in occ or t in terrain \
-                        or t in blocked:
-                    return False
-    return True
-
-
-def _prefixed(rel, u):
-    """A net name relative to unit ``u`` (``x|y``, ``x+y``) as ``u``'s own (``u/x|u/y``)."""
-    return re.sub(r"(^|[|+])", lambda m: m.group(1) + u + "/", rel)
-
-
-def _unit_rel(cat, routes, u, frame, rot=0):
-    """Sealed unit ``u``'s routes ({net: carriers}) in its own terms: its nets' names relative to
-    it, the carriers relative to its frame (unturned, ``_UnitTurn``): the compiled store's form.
-    -> {rel net: [[tag, name, x, y, dir, attrs, own net]]}, or None when one is not its own."""
-    tf = _UnitTurn(frame, rot)
-    nets = {}
-    for n, ents in routes.items():
-        rel = _renamed(n, u, "")
-        head = f"~{n}"
-        if rel is None or any(not e.key.startswith(head) for e in ents):
-            return None
-        own = [_renamed(e.attrs["net"], u, "") if "net" in e.attrs else "" for e in ents]
-        if any(o is None for o in own):
-            return None
-        nets[rel] = [[e.key[len(head):], e.name, *tf.point(*fkpmod.centre_key(cat, e)), tf.d16(e.dir),
-                      {k: v for k, v in e.attrs.items() if k != "net"}, o]
-                     for e, o in zip(ents, own)]
-    return nets
-
-
-def _unit_abs(cat, nets, u, frame, rot=0):
-    """``_unit_rel``'s inverse: the routes of unit ``u`` in its frame, turned as it is."""
-    tf = _UnitTurn(frame, rot)
-    out = {}
-    for rel, ents in nets.items():
-        net = _prefixed(rel, u)
-        got = []
-        for tag, name, x, y, d, attrs, own in ents:
-            attrs = dict(attrs)
-            if own:
-                attrs["net"] = _prefixed(own, u)
-            ax, ay = tf.point_abs(x, y)
-            got.append(fkpmod.from_centre(cat, f"~{net}{tag}", name, ax, ay, tf.d16(d), attrs))
-        out[net] = got
-    return out
-
-
-def _store_differs(store, module, ckey, parts):
-    """How unit ``module``'s key ``ckey`` (its ``part_shas``) differs from the store's last
-    entry of the module (``current``): -> (that entry's key, [part names]), or None when the
-    module has no entry with parts, or the current one is this key."""
-    if hasattr(store, "current"):
-        cur = store.current(module)
-    else:
-        out = getattr(store, "out", None)
-        cur = compiledmod.current(out, module) if out else None
-    if not cur or cur == ckey:
-        return None
-    theirs = (store.inputs(module, cur) or {}).get("parts") if hasattr(store, "inputs") else None
-    if not theirs:
-        return None
-    return cur, parts_differ(parts or {}, theirs)
-
-
-def _store_save(cat, store, ckey, module, u, frame, routes, rot=0, inputs=None):
-    """Write sealed unit ``u``'s routes ({net: carriers}) to the compile store
-    (``compiled.Store``), relative to its frame (unturned), under ``module`` and its key. -> 1
-    when written, 0 when the key was there already or the store can't be written."""
-    nets = _unit_rel(cat, routes, u, frame, rot)
-    if nets is None:
-        return 0
-    return store.save(module, ckey, u, nets, inputs)
-
-
-def _store_load(cat, store, ckey, module, u, frame, rot=0):
-    """Sealed unit ``u``'s routes from the compile store under ``module`` and ``ckey``, moved to
-    its frame: -> {net: carriers}, or None when the store has none it may take."""
-    nets = store.load(module, ckey)
-    if nets is None:
-        return None
-    return _unit_abs(cat, nets, u, frame, rot)
-
-
-def _module_of(flat, lay, u):
-    """The module name sealed unit ``u`` is an instance of (the store's folder)."""
-    inst = flat.insts.get(u)
-    if inst is not None and (inst.module or inst.kind):
-        return compiledmod.module_name(inst.module or inst.kind)
-    return compiledmod.module_name(lay.insts[u].kind)
-
-
 def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=None, ug=None,
                  on_net=None, on_reach=None, seeds=None, keep=(), stale=None, hand_size=None,
                  costs=None, net_settings=None, asks=None, kept_seeds=None,
                  hands_allow=None) -> Routed:
-    """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
-    fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
-    design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
-    each link's inserters are counted in it; False when ``hand`` is only the lowest rung of
-    ``--hand any`` (``hands`` raises it), so they are counted in the best rung; None (a caller
-    that doesn't say): pinned when ``hand`` is given and is not the fast inserter. ``hand_size``
-    (3.9.6): the force's (hand, bulk hand) the links are counted at; default (1, 1). ``ug``: the fastest belt tier a
-    ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
-    as it, and lays each tunnel with the slowest tier that reaches it (2.1 ribbon tunnels).
-    (The finish, W14: ``m2m`` is gone. A net whose flow is above what its belt carries is laid
-    as wide as its own line's ``width N`` says.)
+    """Route every net of ``flat`` that has no carriers in ``lay`` yet (``_route_layout``) under
+    the settings of this call (one ``routesettings.RouteCtx``, ``route_ctx``; no module global is
+    set, so nothing is put back on return). ``fk.router.unit`` calls it with a posed problem
+    (``fk.router.problem.Call``):
 
-    3.0, the build script's routing policy: ``group_budget`` (FLUID_BUDGET: the seconds a
-    failed fluid net's passes in other orders get; the finish, W10: the belts have no group
-    try any more, a unit's belt nets negotiate, ``fkcore.unitroute``), ``first``: net names or patterns
-    (``fnmatch``, ``mall/*``) laid first, in that order; ``skip``: nets or patterns the router
-    leaves to the player (reported ``manual``; a failure only where carriers of the player's
-    stand for it and the judge finds them at fault), ``manual``: the nets a net file leaves to
-    the player the same way (``status: manual``). ``memo``: the last build's
-    ``Routed.memo``; a net in it whose ends and ground are as they were then is not searched again
-    (it fails with its last reason), unless ``again`` (names or patterns) names it.
+    - ``bounds`` (x0, y0, x1, y1, the last column and row left out) limits the search;
+      ``blocked``: ground no carrier may use; ``limit``: the work each search may do (U5).
+    - ``patch``: {net: its committed carriers} grown, kept or laid again (``_standing``, S2);
+      ``stale``: {net: why} of those the judge says fall short; ``keep``: the nets of ``patch``
+      never laid again whole; ``seeds``: {net: the player's pieces it grows through} (S4);
+      ``kept_seeds``: {net: the player's pieces in its patch, kept whole} (S4, H4).
+    - ``on_net(net, status, carriers, why, seconds)`` is told each net the moment it lands;
+      ``on_reach(net, which, k, n)`` is asked as the router reaches a net (the stop poll, B6).
+    - ``ug``: the fastest belt tier a ribbon's tunnels may have (default yellow); ``hand_size``:
+      the force's (hand, bulk hand) the links are counted at (default (1, 1)); ``costs``: {belt,
+      turn, ug, split, ...: price} over ``steiner.COSTS`` (``parse_costs``); ``net_settings``:
+      {"" | module path | net: ``routesettings.NetSettings``} over the defaults; ``asks`` (A3):
+      the ask table the nets are sized to; ``hands_allow``: the kinds a carry hand may be.
 
-    3.0, the design database on disk (``fkcore.design``): ``on_net(net, status, carriers, why,
-    seconds)`` is told each net the moment it lands (routed or unrouted), so a build that stops
-    leaves what it finished; ``on_reach(net, which, k, n)`` is asked as the router reaches a net,
-    and may answer carriers to take as they stand (a net the player held while the build ran).
-    ``seeds``: {net: carriers the player pinned} (``fk seed``), each such net laid through its
-    seed (``_route_seeded``). ``retry`` (``route --retry-failed``): a net that failed last build is
-    searched again when its ground ``changed`` (the default), ``always``, or ``never`` (until
-    ``again`` names it or the player unroutes it). ``pipe``: (pipe, pipe-to-ground) the fluid
-    nets are laid with (``fluid_route.material``; default the iron ones). ``store`` (a folder,
-    or None): the compiled sealed modules (PLAN-3.0 §4), read and written (``_route_layout``).
-    ``keep`` (67-router-keep R4, ``route --keep standing``): the nets of ``patch`` whose committed
-    route is kept or patched, never laid again whole: one the patch can't mend stands as it is and
-    its net fails (``_standing``), as ``fk hold`` holds a net. ``stale``: {net: why} of the routes
-    in ``patch`` the caller knows no longer serve (a port moved): judged faulty whatever the
-    connect judge says of them. ``regions`` (PLAN-FOOTPRINT, ``route --avoid/--within``):
-    [(mode "avoid" | "within", Frame in the factory frame, label, net patterns or ())]: the
-    nets outside sealed modules a region names keep off its tiles (avoid) or stand only on
-    them (within; ``_region_ground``). ``costs`` (4.0.17, ``route --cost``): {belt, turn, ug,
-    split: price} the search weighs routes by for this call (``parse_costs``; ``PRICE_KEYS``),
-    over ``steiner.COSTS``; a net or module searched at other prices than its memo or store
-    entry is searched again (``price_part``). ``standing`` (4.0.33, ``terrain.frame_fluid``):
-    (tiles, pipe-to-ground ends) of the standing fluid carriers that are no entity of ``lay``
-    (they are tiles of ``blocked``): the fluid nets lay no pipe where it would join one
-    (``RouteCtx.standing_pipes``). ``net_settings`` (5.0 step 7): {"" | module path | net:
-    ``routesettings.NetSettings``}, the settings of the build, a module or a net over the
-    defaults (``RouteCtx.settings_of``); None: the ones ``flat``'s source writes
-    (``settingwords.resolve``).
-
-    ``asks`` (SPEC A3): the factory's ask table (``steps.asks``' result) the nets are sized to;
-    None: made here from ``flat`` (the same function, so the same table). ``only`` (SPEC B9):
-    None, every net with no carriers in ``lay`` is routed; ``("net", names or patterns)`` or
-    ``("unit", path)`` ("" the nets outside every sealed module): only those are, and every
-    other net with no carriers is left as it is (``Routed.left``, a ``left`` line, no
-    failure). ``route_unit`` and ``route_net`` are this call with ``only`` set.
-
-    ``units`` (SPEC B9, U2): {sealed unit path: its row of ``Routed.compiled``} for the units
-    whose routes stand in ``lay`` because an earlier call laid them (a script that routes unit
-    by unit hands each call the ``compiled`` of the calls before). A unit routed in this call
-    keys over its children's ``key``, and its nets keep out of each child's ``hull`` (runs in
-    the child's own frame) in place of its claim, as a whole build does once the child has
-    landed. The router cannot tell these routes from a held route by the layout alone, so the
-    caller says; None: every unit not routed here is read as its claim and keyed by nothing.
-
-    The settings of the call are one ``routesettings.RouteCtx`` (``route_ctx``), made here and handed
-    down to every search; no module global is set, so nothing is put back on return."""
-    # the keywords of the prototype's call that the router is never given, at their defaults
-    margin, retries, hand, group_budget, first, skip, memo, again = 4, None, None, None, (), (), \
-        None, ()
-    retry, pipe, store, regions, pinned_hand, standing, manual, only, units = "changed", None, \
-        None, [], None, None, (), None, None
+    A build that leaves a net failed with the hands as carriers is laid again without them
+    (``carry=off``), and the one with fewer failed nets stays."""
     over = parse_costs(costs)
     if net_settings is None:
         # W15: the settings the source writes (a net's accept words, the `settings` lines); a
@@ -4707,17 +4230,12 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
         # as ``flow`` does)
         from . import settingwords as wordsmod
         net_settings = wordsmod.resolve(flat)
-    policy = dict(group_budget=group_budget, first=tuple(first or ()),
-                  skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
-                  on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
-                  keep=frozenset(keep or ()), stale=dict(stale or {}),
-                  regions=tuple(regions or ()), manual=tuple(manual or ()), asks=asks,
-                  only=only, kept_seeds=dict(kept_seeds or {}), units=dict(units or {}))
-    ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
-                    costs=over, net_settings=net_settings, pipe=pipe, standing=standing,
+    policy = dict(on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}),
+                  keep=frozenset(keep or ()), stale=dict(stale or {}), asks=asks,
+                  kept_seeds=dict(kept_seeds or {}))
+    ctx = route_ctx(cat, hand_size=hand_size, ug=ug, costs=over, net_settings=net_settings,
                     hands_allow=hands_allow)
-    res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
-                        store=store, **policy, ctx=ctx)
+    res = _route_layout(flat, lay, cat, bounds, limit, blocked, patch, **policy, ctx=ctx)
     if res.failed and steinermod.carry_on(ctx.lane_costs) and \
             ctx.settings_of(None).ground.mode != "off":
         # 5.2.1: a build that leaves a net failed with the hands as carriers is laid again
@@ -4728,13 +4246,10 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
         # failed gear); a unit's nets negotiate, so the build is laid again whole. Not with
         # the ground choice off: there each net is searched alone, and the lane search
         # already searches a net its hands leave unreached again without them
-        off = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
+        off = route_ctx(cat, hand_size=hand_size, ug=ug,
                         costs=dict(over, carry=None, long_carry=None),
-                        net_settings=net_settings, pipe=pipe, standing=standing,
-                        hands_allow=hands_allow)
-        policy["memo"] = dict(policy["memo"])
-        alt = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
-                            store=store, **policy, ctx=off)
+                        net_settings=net_settings, hands_allow=hands_allow)
+        alt = _route_layout(flat, lay, cat, bounds, limit, blocked, patch, **policy, ctx=off)
         if len(alt.failed) < len(res.failed):
             alt.lines = list(alt.lines) + [
                 f"route     laid without the hands as carriers (carry=off): {len(res.failed)} "
@@ -4870,45 +4385,30 @@ def ug_open(k):
     return float(k["ug"]) < int(k["max_ug"]) * float(k["belt"])
 
 
-def _named(net, patterns):
-    """True when ``net`` matches one of ``patterns`` (names or ``fnmatch`` patterns)."""
-    return any(net == p or fnmatchcase(net, p) for p in patterns)
-
-
-def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
-                  blocked=(), patch=None, group_budget=None, first=(),
-                  skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
-                  seeds=None, retry="changed", store=None, keep=frozenset(),
-                  stale=None, regions=(), manual=(), asks=None, only=None, kept_seeds=None,
-                  units=None,
-                  *, ctx) -> Routed:
+def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, on_net=None,
+                  on_reach=None, seeds=None, keep=frozenset(), stale=None, asks=None,
+                  kept_seeds=None, *, ctx) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     5.0 (PLAN-ROUTER step 6, one contract): a net whose carriers are in ``lay`` already (a held
-    or manual net file's, a route outside ``route --area``) is not searched, and it is judged
-    as a route laid this run is (``_judge``: it joins its placed ends, leaks into no other net,
-    its underground ends pair, it has no turn where the source says ``straight``). One at fault
-    fails with the judge's reason, its carriers standing as they are; a leak between it and a
-    committed route (``patch``) is its fault, and the committed route stands. ``manual``: the
-    nets whose net file leaves them to the player (``status: manual``, with carriers or none
-    yet), reported as the ones ``skip`` names are and never searched.
+    route, a player's) is not searched, and it is judged as a route laid this run is (``_judge``:
+    it joins its placed ends, leaks into no other net, its underground ends pair, it has no turn
+    where the source says ``straight``). One at fault fails with the judge's reason, its carriers
+    standing as they are; a leak between it and a committed route (``patch``) is its fault, and
+    the committed route stands.
 
-    The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
-    innermost first, then the rest. A unit's ribbons and seeded nets are laid first; its other
-    nets are negotiated (``fkcore.unitroute``; the ``ground`` setting "off": not), and each
-    negotiated route is laid when its net comes up, if it still fits. A sealed
-    module routed whole is compiled: a twin of it later in the build, or in a later build
-    through ``store`` (a folder), takes its routes moved to the twin's frame.
+    Every net is of one compile unit (the router is given no sealed module): its ribbons and
+    seeded nets are laid first; its other nets are negotiated (``unitroute``; the ``ground``
+    setting "off": not), and each negotiated route is laid when its net comes up, if it still
+    fits. The fluid nets go to one pass after the belts.
 
-    ``bounds`` (x0, y0, x1, y1) limits the search; default: the factory frame plus ``margin``
-    tiles east and south (the frame starts at 0, 0). ``blocked``: ground no carrier may use,
-    in the factory frame (terrain: water, cliffs). ``patch``: {net: its committed carriers} for
-    nets none of whose ends moved (``route --only stale``): each stands as it is, is patched,
-    or is routed again (``_standing``), before the nets with nothing laid are routed.
+    ``bounds`` (x0, y0, x1, y1, the last column and row left out) limits the search.
+    ``blocked``: ground no carrier may use (terrain: water, cliffs; the cells to keep off).
+    ``patch``: {net: its committed carriers}: each stands as it is, is patched, or is routed
+    again (``_standing``), before the nets with nothing laid are routed.
 
     3.0: each net is laid once, in order, and keeps what it laid; a net that fails gets one
-    promoting search of its own. ``retries`` is not used any more
-    (kept for callers)."""
+    promoting search of its own."""
     # the design's sizing and the force's inserter vectors: set once, before any search (the
     # context is this build's own, made by ``route_layout``)
     ctx.arms = armsmod.of()
@@ -4939,7 +4439,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         job.even = any(getattr(flat.nets.get(m), "mode", None) == "balance"
                        for m in fkpmod.net_names(name) or [name])
     terrain = frozenset(tuple(t) for t in blocked)
-    region_of = _region_ground(flat, js, regions)
+    region_of = _no_region
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
     patch = {n: ents for n, ents in (patch or {}).items() if n in js and n not in have}
     todo = [n for n in js if n not in have and n not in patch and js[n].skip is None
@@ -4949,45 +4449,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # claim. out/frames.json is written afterwards as a record and not read
     hres = hullmod.bind(flat)
     hres.built = {}
-    # SPEC B9: the hulls of the units an earlier call laid (``units``), as this call would have
-    # settled them had it laid them
-    from fk.geom.frame import Frame as _CellFrame
-    laid_units = dict(units or {})       # (``units`` is the walk's list from here on)
-    for path, row in laid_units.items():
-        if row and row.get("hull") and path in flat.insts:
-            hres.built[path] = _CellFrame.from_runs(tuple(r) for r in row["hull"])
+    # no frame is a boundary: the router is given no sealed module (an instance blocks only
+    # what it lays, which stands in ``lay`` as entities), so every net is of the one unit ""
     frames = set()
-    owned = {}                                   # instance path -> its frame's tiles
-    owned_rect = {}                              # instance path -> its frame (x0, y0, x1, y1)
-    owned_shape = {}                             # 41-hull: path -> its Frame when not a box
-    sealed = {}                                  # module path -> its frame, for a sealed module
-    for path, rec in lay.insts.items():
-        if rec.kind in ("Literal", "Bus") or path not in flat.insts:
-            continue
-        if path not in flat.sealed:
-            # 5.0 (Rory 12-06, "the blocking on template frame"): only a sealed module's frame
-            # is a boundary (the designer's, crossed at ports). A template, a machine or an
-            # unsealed module blocks only what it lays, which stands in ``lay`` as entities:
-            # its frame's free tiles are ground for any net of the enclosing frame
-            continue
-        # 41-hull (H4): the keep-out is the frame's tiles, a polygon's included; what lies in
-        # the box outside a polygon is the parent's ground
-        shape = frame_shape_of(flat, lay, path, cat)
-        x0, y0, x1, y1 = shape.box
-        mine = shape.tiles()
-        frames |= mine
-        owned[path] = mine
-        owned_rect[path] = (x0, y0, x1, y1)
-        if not shape.is_box:
-            owned_shape[path] = shape
-        if path in flat.sealed:
-            # 43-hull (H5): the unit's own frame (its key, its store coordinates, its nets'
-            # search box) is what it claims, its territory or its declaration; the hull above
-            # is what every other net keeps out of
-            sealed[path] = (x0, y0, x1, y1, claim_shape_of(flat, lay, path, cat).tiles())
+    sealed = {}
     # the top level's frame-relative terms (``_UnitTurn``): its box's last cell plus one, from 0
     w, h = (lay.box[2] + 1, lay.box[3] + 1) if lay.box else (0, 0)
-    box = bounds or fkpmod.extent(lay, margin) or (0, 0, margin, margin)   # 5.1: any quadrant
+    box = bounds
     # the joint carriers a route may hand over into: a sealed module's port belts and a bus's load and
     # mouth stubs (2.0.36, PLAN-MODULES phase 3)
     joints = set()
@@ -5009,109 +4477,25 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     abut = {n for n in todo if _abuts(js[n])}
     todo = [n for n in todo if n not in abut]
 
-    frames_of_unit = {}
-    rect_at = {}                     # 2.1.33: 64-tile bucket -> the instance frames over it
-    for path, (a0, b0, a1, b1) in owned_rect.items():
-        for bx in range(int(a0) // 64, int(a1 - 1) // 64 + 1):
-            for by in range(int(b0) // 64, int(b1 - 1) // 64 + 1):
-                rect_at.setdefault((bx, by), []).append(path)
-
     def net_frames(net):
-        """The blocked frames for ``net`` and its box: a net inside a sealed module routes in that
-        module's frame (bounded by the innermost one); every other net keeps every frame blocked,
-        so a crossing can only be a port (PLAN-MODULES phase 3). Only the frames of the modules
-        the net is inside are free: a template's frame or a sealed child's inside them stays
-        blocked, as it is for a net outside (2.0.40: the child's frame was freed with its
-        parent's, and a parent net ran straight across a sealed child).
-
-        Two sealed frames that overlap (neither inside the other) share the tiles they both
-        cover (2.0.75): a net of either may use them, and what the other has laid there is in
-        its way as an entity; the rest of the other's frame, and every template frame in it,
-        stays blocked."""
-        parts = net.split("/")[:-1]
-        inside = []
-        for i in range(1, len(parts) + 1):
-            pre = "/".join(parts[:i])
-            if pre in sealed:
-                inside.append(pre)
-        if not inside:
-            return frames, box
-        inner = inside[-1]
-        # 2.1.32: the same for every net of one innermost module (worked out again for each net,
-        # 12 s of a 3-band megabase grid's route)
-        if inner in frames_of_unit:
-            return frames_of_unit[inner]
-        x0, y0, x1, y1, mine = sealed[inner]
-        # 2.1.32: only the tiles inside the module's own box (the net routes in it, and its grid
-        # blocks all else), frame by frame as rectangles: every frame's tiles for every module
-        # was most of a megabase grid's route setup
-        blocked = set()
-        near = {p for bx in range(int(x0) // 64, int(x1 - 1) // 64 + 1)
-                for by in range(int(y0) // 64, int(y1 - 1) // 64 + 1)
-                for p in rect_at.get((bx, by), ())}
-        for path in sorted(near):
-            a0, b0, a1, b1 = owned_rect[path]
-            if path in inside:
-                continue
-            if path in sealed and not path.startswith(inner + "/") \
-                    and not inner.startswith(path + "/"):
-                continue                              # a foreign sealed frame: the overlap is shared
-            c0, d0, c1, d1 = max(a0, x0), max(b0, y0), min(a1, x1), min(b1, y1)
-            if c0 < c1 and d0 < d1:
-                if path in owned_shape:               # 41-hull: a polygon blocks its tiles only
-                    blocked |= owned_shape[path].clip((c0, d0, c1, d1)).tiles()
-                else:
-                    blocked |= {(x, y) for x in range(c0, c1) for y in range(d0, d1)}
-        frames_of_unit[inner] = frozenset(blocked), (x0, y0, x1, y1)
-        return frames_of_unit[inner]
+        """The blocked frames for ``net`` and its box: every net keeps every frame blocked (no
+        frame is a sealed module's, so none is inside one)."""
+        return frames, box
     base = lay.copy()
     standing, patched, again, held = [], {}, {}, {}
     if patch:
         standing, patched, again, held = _standing(flat, base, cat, js, patch, frames, box, limit,
-                                                   terrain, set(), net_frames, hold=retry != "always",
+                                                   terrain, set(), net_frames, hold=True,
                                                    keep_all=keep, stale=stale,
                                                    planted=frozenset(have),
                                                    seeded=kept_seeds, ctx=ctx)
         todo += [n for n in again if js[n].skip is None and not js[n].fluid]
-    # 5.0 step 6: a net left to the player (route --skip, or its net file says manual) whose
-    # carriers are on the layout is manual still, not kept: laid as they are and judged
-    by_file = frozenset(manual)
-    yours = {n for n in js if n in have and (_named(n, skip) or n in by_file)}
-    kept = sorted(n for n in js if (n in have and n not in yours) or n in standing)
-    # 3.0: the nets the build script leaves to the player (route --skip)
-    manual = sorted({n for n in todo if _named(n, skip) or n in by_file} | yours)
-    todo = [n for n in todo if n not in manual]
-    # SPEC B9: a call for one unit or one net (``only``) leaves every other net with nothing
-    # laid as it is: not searched, not failed. A unit with a net left is not compiled (its
-    # key and its store entry are the whole unit's)
-    left = set()
-    if only is not None:
-        how_only, which = only
-        if how_only == "unit":
-            def asked(n):
-                return _unit(n, sealed) == which
-        else:
-            which = (which,) if isinstance(which, str) else tuple(which)
-
-            def asked(n):
-                return _named(n, which) or any(_named(m, which) for m in fkpmod.net_names(n))
-        left = {n for n in js if n not in have and n not in abut and js[n].skip is None
-                and n not in manual and not asked(n)}
-        todo = [n for n in todo if n not in left]
-    partial = {_unit(n, sealed) for n in left}
-    # 3.1.4: a sealed unit's fluid nets are laid with the unit, in its frame, as its belts are
-    # (PLAN-3.0 §4's "not done": every fluid net went to one whole-world pass after the belts,
-    # keyed and stored by no unit, so a module of pipes never compiled and the pass took the
-    # build's minutes); the fluid nets outside every sealed module still go to the pass after
-    fluid_units = {}
+    kept = sorted(n for n in js if n in have or n in standing)
+    # the fluid nets go to the pass after the belts
     direct_fluid = set()             # the fluid pass-throughs whose boxes join directly
     fluid_abut = _fluid_plugin()
     for n in sorted(js, key=fkpmod.natural_key):
-        if js[n].fluid and n not in have and n not in kept and js[n].skip is None \
-                and n not in left:
-            if _named(n, skip) or n in by_file:
-                manual.append(n)              # the build script leaves it (route --skip)
-                continue
+        if js[n].fluid and n not in have and n not in kept and js[n].skip is None:
             # 3.1.5: two fluid ports that meet on one edge (a Stack's cells) lay nothing, as two
             # belt ports do (``_abuts``): a pass-through, not a net of its unit to lay. Until now
             # each such net put its unit through the store and the fluid judge every build
@@ -5127,17 +4511,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 abut.add(n)
                 direct_fluid.add(n)
                 continue
-            u = _unit(n, sealed)
-            if u:
-                fluid_units.setdefault(u, []).append(n)
-    manual.sort()
     todo.sort(key=lambda n: (-len(js[n].ends()), n))
     # 2.1: ribbons (a net each, a bundle, a wide net) are routed as one, first: they need the
     # widest ways. A ribbon is routed whole only when every net of it is laid this run.
     from . import ribbons as ribmod
     seeds = seeds or {}
     pending = set(todo) | {n for n in js if n not in have and n not in patch and n not in abut
-                           and not js[n].fluid and n not in left}
+                           and not js[n].fluid}
     # SPEC S4: a seeded net is grown from its seed (``_route_seeded``, a wide net too), never
     # laid whole as a ribbon over it
     pending -= {n for n in pending if seeds.get(n)}
@@ -5145,31 +4525,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     ribs = {k: r for k, r in ribs.items() if any(n in todo for n in r.nets)}
     rib_of = {n: k for k, r in ribs.items() for n in r.nets}
     rib_seen = {}
-    # the finish, W10: the belts' group try is gone (a unit's nets negotiate); what is left of
-    # ``group_budget`` is the fluid pass's seconds for a failed net's other orders
-    budget = FLUID_BUDGET if group_budget is None else float(group_budget)
-    memo = {} if retry == "always" else (memo or {})
-
-    def ranked(keys):
-        """3.0: the build script's order (route --first): the nets it names, in its order, then
-        the rest as before."""
-        if not first:
-            return list(keys)
-
-        def rank(key):
-            names = ribs[key].nets if key in ribs else [key]
-            return next((i for i, p in enumerate(first) if any(_named(m, (p,)) for m in names)),
-                        len(first))
-        return sorted(keys, key=rank)
-
-    def same(net, key):
-        """Its last failure stands: ``--retry-failed never``, or its ground is as it was."""
-        return retry == "never" or memo[net].get("key") == key
-
-    def unrouted(key, failed):
-        if key in ribs:
-            return any(n in failed for n in ribs[key].nets)
-        return key in failed
+    # the finish, W10: the belts' group try is gone (a unit's nets negotiate); the fluid pass's
+    # seconds for a failed net's other orders
+    budget = FLUID_BUDGET
 
     def avoid(net):
         """The footprints ``route --avoid/--within`` give ``net`` (a net, or a ribbon's key;
@@ -5213,13 +4571,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     proposed, strangers = {}, []
 
     # -- 3.0: each net once, in order, keeping what it lays -----------------------------------------
-    def unsearched(net, why):
-        why = why.split("; not searched again:")[0]          # the net file's why has it already
-        when = ("the route step's retry_failed=\"never\"" if retry == "never"
-                else "it failed on this same ground last build")
-        return f"{why}; not searched again: {when} (route(again=[{net!r}]) tries it)"
-    fresh = tuple(fresh) + tuple(seeds)     # a seeded net is searched, whatever it did last
-    remembered, last_key, known = {}, {}, {}
+    last_key, known = {}, {}
 
     def landed(net, took):
         """Tell ``on_net`` how ``net`` (or each net of a ribbon) landed."""
@@ -5708,35 +5060,15 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         nets in its way in new orders on a clock, is gone: the nets of a unit negotiate for
         the ground before any is laid). -> passes (1 or 2)."""
         nonlocal ents
-        # a net that failed last build, on ground as it stands now, is not searched again; one
-        # whose ground differs waits for the end of the pass, where its last search was
-        later = []
-        for k, net in enumerate(order + [None]):
-            if net is None:
-                for j, net in enumerate(later):
-                    if same(net, key_of(net, ents)):
-                        failed[net] = memo[net]["why"]
-                        remembered[net] = memo[net]
-                    else:
-                        t0 = time.monotonic()
-                        ents = lay_net(net, ents, j, later, "pass 1, the nets that failed last build")
-                        landed(net, time.monotonic() - t0)
-                break
+        for k, net in enumerate(order):
             if net in done:
-                continue
-            if memo.get(net) and net not in ribs and not _named(net, fresh):
-                if same(net, key_of(net, ents)):
-                    failed[net] = memo[net]["why"]
-                    remembered[net] = memo[net]
-                else:
-                    later.append(net)
                 continue
             t0 = time.monotonic()
             ents = lay_net(net, ents, k, order, "pass 1")
             landed(net, time.monotonic() - t0)
         # 2.0.78: last, a net still unrouted may promote other nets' belts (its own search only)
         passes = 1
-        left = [n for n in order if n in failed and n not in ribs and n not in remembered]
+        left = [n for n in order if n in failed and n not in ribs]
         for k, net in enumerate(left):
             passes = 2
             t0 = time.monotonic()
@@ -5746,89 +5078,25 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 last_key[net] = key_of(net, ents)      # the ground of its last search
         return passes
 
-    # PLAN-3.0 §4 (sealed modules compile once): each sealed module is a compile unit. Its own
-    # nets (those whose innermost sealed module it is) are laid on their own, the innermost
-    # units first, then the nets outside every sealed module; a unit's failed net never rips up
-    # another unit's routes. A unit whose twin (the same module, the same ground in its frame)
-    # routed earlier in this build, or in an earlier build (``store``), takes the twin's routes
-    # moved to its frame, and the judge (``_repair``) checks them as any route.
+    # the router is given no sealed module, so every net is of the one compile unit "" (a unit
+    # is the set of nets written in a module, M15): its ribbons and seeded nets are laid first,
+    # then its other nets negotiate
     unit_keys = {}
     for key in list(ribs) + [n for n in todo if n not in rib_of]:
         unit_keys.setdefault(_unit(ribs[key].nets[0] if key in ribs else key, sealed),
                              []).append(key)
     nets_of = {u: [m for k in keys for m in (dict.fromkeys(ribs[k].nets) if k in ribs else [k])]
                for u, keys in unit_keys.items()}          # the belt nets laid this run
-    # 3.1.4: every sealed unit with a net of its own is a compile unit, whether its nets are laid
-    # this run or stand (kept, patched): its key covers all of them (its own carriers left out
-    # of the ground, so a unit that stands keys as a fresh twin does), and the store gets the
-    # unit whole. Until now a unit was keyed only when a belt net of it was stale, over those
-    # nets alone: the entries were pieces of a unit (one FurnColX3 under three keys with 3, 2
-    # and 1 nets), a twin rarely matched one, and a unit whose routes stood was never written
-    # again after the store was lost.
-    own_all = {u: [] for u in nets_of if u}
-    for n in sorted(js, key=fkpmod.natural_key):
-        if js[n].skip is not None or n in have or n in manual or n in abut or n in left:
-            continue
-        u = _unit(n, sealed)
-        if u:
-            own_all.setdefault(u, []).append(n)
-    for u, keys in nets_of.items():
-        if u:
-            own_all[u] = list(dict.fromkeys(keys + [n for n in own_all[u] if n not in keys]))
     standing_of = {}                 # net -> its carriers as they stand (kept, patched, held)
     for e in base.entities.values():
         if e.owner.startswith("~"):
             standing_of.setdefault(e.owner[1:], []).append(e)
     def unit_rank(u):
         return (-(u.count("/") + 1) if u else 1, u)
-    units = sorted(set(unit_keys) | set(own_all), key=unit_rank)
+    units = sorted(set(unit_keys), key=unit_rank)
     gidx = _Buckets(cat, ents)            # 2.1.33: the ground by place, for the per-unit reads
     order, passes = [], 1
-    # 3.1: the one compile store (fkcore.compiled); a path names the game folder's
-    if isinstance(store, str):
-        store = compiledmod.Store(store)
-    from . import fluid_route as fluidmod
-    settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(ctx.pipe)) \
-        + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ()) \
-        + ((("hand size",) + tuple(ctx.hand_size),) if tuple(ctx.hand_size) != (1, 1) else ()) \
-        + ((("pinned", ctx.pinned),) if ctx.pinned else ())
-    # (review, store and keys: the force's hand sizes and the pinned hand are what a hand is
-    # counted at; the defaults are not named)
-    twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
-    # SPEC B9: the keys of the units an earlier call laid; a unit keyed in this call overwrites
-    keys_of.update({p: row["key"] for p, row in laid_units.items()
-                    if row and row.get("key") and p in sealed})
     pressure = {}                # R2: unit -> the negotiation's history (the units that negotiated)
-    fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes
-    fluid_done = []              # the fluid nets laid with their units (not in the pass after)
-
-    def routes_of(u):
-        """Unit ``u``'s own routes as they are now ({net: carriers}): laid this run, or standing;
-        None when one is missing (failed, held)."""
-        out = {}
-        for n in own_all[u]:
-            if n in added:
-                out[n] = added[n]
-            elif n in standing_of and n not in failed:
-                out[n] = standing_of[n]
-            else:
-                return None
-        return out
-
-    def near_ground(u):
-        """What stands in and just around unit ``u``'s frame now."""
-        x0, y0, x1, y1, _t = sealed[u]
-        return [e for e in gidx.near(x0 - 3, y0 - 3, x1 + 3, y1 + 3)
-                for x, y in (fkpmod.centre_tile(cat, e),)
-                if x0 - 3 <= x < x1 + 3 and y0 - 3 <= y < y1 + 3]
-
-    def fluid_pass():
-        nonlocal fpass
-        if fpass is None:
-            fpass = fluidmod.Pass(flat, base, cat, terrain, box, limit, jobs=js,
-                                  region_of=region_of, pipe=ctx.pipe,
-                                  standing=ctx.standing_pipes)
-        return fpass
 
     def fluid_key(net, ents):
         """The ground a unit's fluid net is searched on (its frame), as one hash."""
@@ -5838,244 +5106,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                            (limit, budget) + ((stand,) if stand else ())
                            + _search_part(net, ctx=ctx), whole=True, ctx=ctx)
 
-    def fluid_unit(u, order):
-        """3.1.4: lay unit ``u``'s fluid nets in its frame, on the ground as it stands (its belts
-        included): once each, a failed one remembered with the ground it failed on."""
-        nonlocal ents
-        todo_f = []
-        for net in order:
-            if memo.get(net) and not _named(net, fresh) and same(net, fluid_key(net, ents)):
-                failed[net] = memo[net]["why"]
-                remembered[net] = memo[net]
-                landed(net, 0.0)
-            else:
-                todo_f.append(net)
-        if not todo_f:
-            return
-        t0 = time.monotonic()
-        f_added, f_how, f_failed = fluid_pass().lay(todo_f, near_ground(u), budget=budget,
-                                                   which=f"fluid, {u}, pass")
-        took = time.monotonic() - t0
-        for net in todo_f:
-            if net in f_added:
-                added[net], how[net] = f_added[net], f_how[net]
-                failed.pop(net, None)
-                ents = ents + f_added[net]
-                gidx.extend(f_added[net])
-                fluid_done.append(net)
-            else:
-                failed[net] = f_failed.get(net, "no pipe route")
-                last_key[net] = fluid_key(net, ents)
-            landed(net, took)
-
-    # 53-lanetrace: the items a sealed unit's out-ports put on their belts, traced once the unit
-    # is laid (its in-ports at their declared lanes: what feeds them is laid later), so a pair
-    # that starts at one is judged by what rides on it even while that belt is lifted
-    feed_at, unit_feed = {}, {}
-    if any(j.parts or j.wide or j.pin or j.goal_lane for j in js.values()):
-        try:
-            pe_all = port_edges(flat, lay, cat)
-        except Exception:                       # a frame that can't place its ports: no feeds
-            pe_all = {}
-        for pkey, pe in pe_all.items():
-            port = flat.ports.get(pkey)
-            if port is not None and not pe.fluid and port.dir == "out":
-                feed_at[tuple(pe.inside)] = pkey.rsplit("/", 1)[0]
-
-    def feeds_of(v):
-        """{inside tile: {"L": items, "R": items}} of unit ``v``'s out-ports, traced on its frame."""
-        if v in unit_feed:
-            return unit_feed[v]
-        from . import lanes as lanesmod
-        x0, y0, x1, y1, _t = sealed[v]
-        near = [e for e in gidx.near(x0, y0, x1, y1)
-                for x, y in (fkpmod.centre_tile(cat, e),) if x0 <= x < x1 and y0 <= y < y1]
-        lg = lanesmod.build(near, cat)
-        g = lg.graph
-        makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
-                 if m.makes and not m.extra.get("port") and k in g.nodes}
-        seeds, outs = [], []
-        for pkey, pe in pe_all.items():
-            port = flat.ports.get(pkey)
-            if port is None or pe.fluid or pkey.rsplit("/", 1)[0] != v:
-                continue
-            node = g.at.get(tuple(pe.inside))
-            if node is None:
-                continue
-            if port.dir == "in":
-                left = list(port.items)
-                right = list(port.right) if port.right else left
-                seeds += [((node, "L"), left), ((node, "R"), right)]
-            else:
-                outs.append((tuple(pe.inside), node))
-        items_of = {n: tuple(net.items) for n, net in flat.nets.items()}
-        got = lanesmod.contents(lg, cat, makes=makes, seeds=seeds,
-                                filters=lanesmod.filters_of(near, items_of))
-        unit_feed[v] = {t: {ln: frozenset(got.get((node, ln), ())) for ln in ("L", "R")}
-                        for t, node in outs}
-        return unit_feed[v]
-
-    def mark_feeds(u, keys):
-        """Give the pairs among ``keys`` the feeds of the sealed units they start at."""
-        for k in keys:
-            j = js.get(k)
-            if j is None or not (j.parts or j.wide or j.pin or j.goal_lane):
-                continue
-            for part in j.parts or (j,):
-                for t, h in part.starts:
-                    back = (int(t[0]) - _DX[h], int(t[1]) - _DY[h])
-                    v = feed_at.get(back)
-                    if v is not None and v != u and v in sealed:
-                        part.feeds[back] = feeds_of(v).get(back, {})
-
-    def settle_hull(u):
-        """SPEC U1: unit ``u`` has landed: its hull is what stands of it now
-        (``hull.laid_hull``), and the nets after it (its parent's) keep out of that, not of its
-        claim. A unit with a failed net keeps its claim."""
-        if not u or u not in sealed or u not in owned \
-                or any(n in failed for n in own_all.get(u, ())):
-            return
-        own = hullmod.laid_hull(flat, lay, cat, u, ents, sealed)
-        if own is None or not own:
-            return
-        hres.built[u] = own
-        if u in cinfo:
-            cinfo[u]["hull"] = [list(r) for r in own.runs()]   # its own frame (``units``)
-        shape = frame_shape_of(flat, lay, u, cat)
-        old, mine = owned[u], shape.tiles()
-        owned[u] = mine
-        owned_rect[u] = shape.box
-        if shape.is_box:
-            owned_shape.pop(u, None)
-        else:
-            owned_shape[u] = shape
-        frames.update(mine)
-        for t in old - mine:
-            bx, by = t[0] // 64, t[1] // 64
-            if not any(t in owned[p] for p in rect_at.get((bx, by), ()) if p != u):
-                frames.discard(t)
-        frames_of_unit.clear()
-
     levels = {}                                      # PLAN-ORGANIC D5: unit -> what it searched
     for u in units:
-        mine = list(nets_of.get(u, ()))              # the belt nets laid this run
-        fl = fluid_units.get(u, [])                  # the fluid nets laid this run
-        lay_now = mine + fl
-        allmine = own_all.get(u, lay_now) if u else lay_now
-        ckey = None
-        if u:
-            child_keys = [(c[len(u) + 1:], k) for c, k in keys_of.items()
-                          if c.startswith(u + "/")]
-            kparts = None if u in partial else \
-                unit_parts(flat, lay, cat, js, u, sealed, allmine, gidx, terrain,
-                           child_keys, seeds, settings, ctx=ctx)
-            rpart = _region_part(region_of, allmine, sealed[u], lay.insts[u].rot) \
-                if kparts is not None else []
-            if kparts is not None and any(js[n].fluid for n in allmine):
-                # SPEC U1: a unit's pipes are searched in its frame, but what stands past the
-                # frame's edge decides where they may go: no pipe beside another net's pipe,
-                # and a pipe-to-ground pairs with the first one facing it on its line. Until
-                # now that was no part of the key, and a twin took routes a search of its own
-                # would not have laid (plastic-cell: line/2 laid as line/1, 12 pipes where its
-                # own search lays 9). The fluid carriers that touch the frame from outside,
-                # and the pipe-to-ground ends within reach on a line through it, are in the key.
-                # The carriers of the units routed after it are left out: they were not there
-                # when it was routed, and a unit whose routes stand keys as a fresh one does
-                fx0, fy0, fx1, fy1, _t = sealed[u]
-                tf_u = _UnitTurn(sealed[u], lay.insts[u].rot)
-                ring = []
-                for e in gidx.near(fx0 - 11, fy0 - 11, fx1 + 11, fy1 + 11):
-                    ex, ey = fkpmod.centre_tile(cat, e)
-                    if fx0 <= ex < fx1 and fy0 <= ey < fy1 or not e.owner.startswith("~") \
-                            or cat.kind(e.name) not in fluidmod._CARRIERS \
-                            or unit_rank(_unit(e.owner[1:], sealed)) > unit_rank(u):
-                        continue
-                    inx, iny = fx0 <= ex < fx1, fy0 <= ey < fy1
-                    if cat.kind(e.name) == "pipe-to-ground":
-                        near = (inx and fy0 - 11 <= ey < fy1 + 11) \
-                            or (iny and fx0 - 11 <= ex < fx1 + 11)
-                    else:
-                        near = fx0 - 1 <= ex < fx1 + 1 and fy0 - 1 <= ey < fy1 + 1 \
-                            and (inx or iny)
-                    if near:
-                        ring.append((e.name,) + tf_u.point(*fkpmod.centre_key(cat, e))
-                                    + (tf_u.d16(e.dir) if e.dir is not None else -1,))
-                if ring:
-                    kparts = kparts + [("fluid ring", sorted(ring))]
-            if rpart:
-                kparts = kparts + [("regions", rpart)]   # PLAN-FOOTPRINT wave 2
-            ckey = None if kparts is None else key_of_parts(kparts)
-            keys_of[u] = ckey
-            cinfo[u] = {"module": _module_of(flat, lay, u), "key": ckey, "nets": list(allmine),
-                        "laid": list(lay_now), "from": None, "stored": 0, "refused": [],
-                        "parts": part_shas(kparts) if kparts is not None else {},
-                        "differs": None}
-        if ckey is not None and lay_now:
-            got, src = None, None
-            twin_u = twins.get(ckey)
-            # a twin routed this build first (its routes are the store's), then the store, then
-            # a twin that stands (3.1.4: its routes may have been re-handed or patched since,
-            # and the store's entry is the canonical one; one holding an entity the force
-            # can't build is refused as the store refuses it)
-            twin_first = twin_u is not None and cinfo[twin_u]["from"] != "standing"
-            if twin_first:
-                got, src = _twin_routes(cat, lay, sealed, own_all, routes_of, twin_u, u), twin_u
-            if got is None and store:
-                got = _store_load(cat, store, ckey, cinfo[u]["module"], u, sealed[u],
-                                  lay.insts[u].rot)
-                src = "the compiled store" if got is not None else None
-                cinfo[u]["refused"] = store.refused.get((cinfo[u]["module"], ckey), [])
-                if got is None:
-                    # 3.1.5: a miss says which part of the key differs from the module's last
-                    # entry (``current``), so a build that routes a unit again says why
-                    cinfo[u]["differs"] = _store_differs(store, cinfo[u]["module"], ckey,
-                                                         cinfo[u]["parts"])
-            if got is None and twin_u is not None and not twin_first:
-                got, src = _twin_routes(cat, lay, sealed, own_all, routes_of, twin_u, u), twin_u
-                locked = getattr(store, "locked", None) if store else None
-                if got is not None and locked is not None \
-                        and any(locked(e.name) for ents_ in got.values() for e in ents_):
-                    got, src = None, None
-            # the whole unit is stored; what stands of it stands, the rest is laid from there
-            take = {n: got[n] for n in lay_now} if got is not None and set(got) == set(allmine) \
-                else None
-            if take is not None and _fits(cat, take, gidx, sealed[u], net_frames(lay_now[0])[0],
-                                          terrain):
-                ok = True
-                if fl:
-                    # a moved pipe route is judged as any (the belts' judge is _repair, after)
-                    ground = near_ground(u) + [e for n in lay_now for e in take[n]]
-                    for n in fl:
-                        keys_n = {e.key for e in take[n]}
-                        others = [e for e in ground if e.key not in keys_n]
-                        if fluid_pass().judge(n, take[n], others) is not None:
-                            ok = False
-                            break
-                if ok:
-                    for net in lay_now:
-                        added[net] = take[net]
-                        how[net] = f"laid as {src} laid it (compiled once)"
-                        failed.pop(net, None)
-                        ents = ents + take[net]
-                        gidx.extend(take[net])
-                        if net in fl:
-                            fpass.adopt(net, take[net])
-                            fluid_done.append(net)
-                    order += mine
-                    reused[u] = src
-                    cinfo[u]["from"] = "store" if src == "the compiled store" else f"twin {src}"
-                    for net in lay_now:
-                        landed(net, 0.0)
-                    settle_hull(u)
-                    continue
-        if ckey is not None and not lay_now:
-            # 3.1.4: nothing of it is laid this run: its routes stand, and it is compiled as it
-            # stands (a twin takes them; a build after the store was lost writes it again)
-            twins.setdefault(ckey, u)
-            compiled[u] = ckey
-            cinfo[u]["from"] = "standing"
-            settle_hull(u)
-            continue
+        lay_now = list(nets_of.get(u, ()))           # the belt nets laid this run
         t_level = time.monotonic()
         ring_cache.clear()
         link_cache.clear()
@@ -6087,9 +5120,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         keys = unit_keys.get(u, [])
         keys = [n for n in keys if n not in ribs and stuck(n)] + \
             [n for n in keys if n in ribs or not stuck(n)]
-        keys = _feed_order(js, ranked(keys))   # 53-lanetrace
-        if feed_at:
-            mark_feeds(u, keys)
+        keys = _feed_order(js, list(keys))   # 53-lanetrace
         # the unit's ribbons and seeded nets first, on hard ground; then its other nets
         # negotiate for the ground that is left (the ``ground`` setting; "off": each net once, in
         # order, on what the nets before it left), and each negotiated route is laid when its
@@ -6099,10 +5130,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         asking[:] = [m for n in keys for m in
                      (ribs[n].nets if n in ribs else fkpmod.net_names(n))]
         lay_lead(lead)
-        plain = [n for n in keys[len(lead):] if not (memo.get(n) and not _named(n, fresh))
-                 and ctx.settings_of(n).ground.mode != "off"] \
+        plain = [n for n in keys[len(lead):] if ctx.settings_of(n).ground.mode != "off"] \
             if ctx.settings_of(u or None).ground.mode != "off" else []
-        swaps_before = len(swaps)
         if plain:
             state = negotiate_unit(plain, list(ents))
             proposed.update({n: (laid, state.how.get(n, ""), state.rides.get(n))
@@ -6119,15 +5148,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     keys.remove(n)
                     keys.insert(max(after), n)
             hist, pres, rounds = state.record()
-            if u:
-                tf = _UnitTurn(sealed[u], lay.insts[u].rot)
-                fw, fh = tf.w, tf.h
-            else:
-                tf = _UnitTurn((0, 0, w, h), 0)
-                fw, fh = w, h
+            tf = _UnitTurn((0, 0, w, h), 0)
+            fw, fh = w, h
             pressure[u] = {
-                "module": cinfo[u]["module"] if u else compiledmod.module_name(flat.name),
-                "key": ckey, "frame": [fw, fh], "rounds": rounds, "pres": pres,
+                "module": compiledmod.module_name(flat.name),
+                "key": None, "frame": [fw, fh], "rounds": rounds, "pres": pres,
                 "tiles": sorted([*tf.tile(t), round(v, 3)] for t, v in hist.items()
                                 if 0 <= tf.tile(t)[0] < fw and 0 <= tf.tile(t)[1] < fh)}
         u_order, u_passes = keys, route_once(keys, u, set(lead))
@@ -6136,15 +5161,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         gidx = _Buckets(cat, ents)
         order += [m for n in u_order for m in (dict.fromkeys(ribs[n].nets) if n in ribs else [n])]
         passes = max(passes, u_passes)
-        if fl:
-            fluid_unit(u, fl)            # 3.1.4: the unit's pipes, on its belts
         levels[u] = {"nets": list(lay_now), "took": time.monotonic() - t_level}
-        if ckey is not None and not any(n in failed for n in lay_now) \
-                and len(swaps) == swaps_before:
-            twins.setdefault(ckey, u)
-            compiled[u] = ckey
-            cinfo[u]["from"] = "routed"
-        settle_hull(u)
     added, failed, how, rib_lines = dict(added), dict(failed), dict(how), dict(rlines)
     new = base.copy()
     for gone, _new, _text in swaps:
@@ -6157,14 +5174,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     for net in todo:
         for e in added.get(net, ()):
             new.add(e)
-    for net in fluid_done:
-        for e in added.get(net, ()):
-            new.add(e)
     _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain, swaps,
             (ribs, rib_of, rib_lines, net_frames, joints), riders, region_of, seeds=seeds,
             ctx=ctx)
     for net in sorted(failed):
-        if net in rib_of or net in remembered or js[net].fluid:
+        if net in rib_of or js[net].fluid:
             continue          # a ribbon's net is never tried alone (it would be a loose belt)
         fnet, bnet = net_frames(net)       # its unit's frame, as _repair searched it
         guard = _guarded(cat, js[net], list(new.entities.values()), fnet, js, bnet, limit,
@@ -6177,9 +5191,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if net in failed and (fluid_key(net, final) if js[net].fluid
                               else key_of(net, final)) == key:
             known[net] = {"key": key, "why": failed[net]}
-    for net, was in remembered.items():
-        known[net] = was
-        failed[net] = unsearched(net, was["why"])
     failed.update(held)
     # 5.0 step 6: the routes that were on the layout before this step (held, manual, outside
     # route --area) get the judge a route laid this run gets, on the layout as it is now. They
@@ -6195,18 +5206,14 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 count[e.owner[1:]] = count.get(e.owner[1:], 0) + 1
         for net, (why, _tiles) in _judge(flat, new, cat, stand, js).items():
             planted[net] = why
-            if net not in manual:
-                failed[net] = (f"{why}; its {count.get(net, 0)} carriers were laid before this "
-                               "route step (a held net, or one outside route(area=...)) and "
-                               "stand as they are: nothing of it was searched")
-            else:
-                failed[net] = (f"{why}; its {count.get(net, 0)} carriers are yours (a manual "
-                               "net) and stand as they are")
+            failed[net] = (f"{why}; its {count.get(net, 0)} carriers were laid before this "
+                           "route step (a held net, or one outside route(area=...)) and "
+                           "stand as they are: nothing of it was searched")
         kept = [n for n in kept if n not in planted]
     # the fluid nets outside every sealed unit (3.1.4: a unit's own are laid with the unit)
     fluid_todo = sorted(n for n in js if js[n].fluid and n not in have and n not in kept
-                        and js[n].skip is None and n not in manual and n not in abut
-                        and n not in added and n not in failed and n not in left)
+                        and js[n].skip is None and n not in abut
+                        and n not in added and n not in failed)
 
     # a fluid net is searched in the whole box: its key is the ground as the fluid router finds it
     # (the fluid nets it lays this run are not in it), one hash for all of them
@@ -6219,11 +5226,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                      + ((sorted(region_of(net)),) if region_of(net) else ())
                                      ).encode()).hexdigest()
               for net in fluid_todo}
-    for net in list(fluid_todo):
-        if memo.get(net) and not _named(net, fresh) and same(net, f_keys[net]):
-            known[net] = memo[net]
-            failed[net] = unsearched(net, memo[net]["why"])
-            fluid_todo.remove(net)
     plugin = _fluid_plugin() if fluid_todo else None
     if plugin is not None:
         f_added, f_how, f_failed = plugin.route(flat, new, cat, fluid_todo, terrain, box, limit,
@@ -6263,16 +5265,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             lines.append(f"patched   {net}: {patched[net]}")
         elif job.skip:
             lines.append(f"skipped   {net}: {job.skip}")
-        elif net in left:
-            lines.append(f"left      {net}: not asked of this call (route_unit, route_net)")
-        elif net in manual:
-            who = ("the build script leaves it to you (route(skip=...))" if _named(net, skip)
-                   else "its net file leaves it to you (status: manual)")
-            if net in planted:
-                who += f"; FAILED: {failed[net]}"
-            elif net in have:
-                who += "; your carriers stand and join its connections"
-            lines.append(f"manual    {net}: {who}")
         elif net in added and job.fluid:
             lines.append(f"routed    {net}: {how[net]}")
         elif net in added:
@@ -6285,43 +5277,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     for key in sorted(rib_lines, key=fkpmod.natural_key):
         if all(n in added for n in ribs[key].nets):
             lines.append(rib_lines[key])
-    sealed_units = [u for u in units if u]
-    if sealed_units:
-        # 43-hull (H5): every sealed unit's achieved hull (its entities and carriers, the 1-tile
-        # closure, its gap, clipped to the frame it was routed in) into out/frames.json beside
-        # the design; the parent's next layout and build keep out of it instead of the claim
-        hull_lines = hullmod.record(flat, lay, cat, new, sealed, compiled, own_all, failed, store,
-                                    cinfo)
-        stored = 0
-        for u, ckey in compiled.items():
-            # 3.1.4: the unit whole, its routes laid this run and those that stand
-            routes = routes_of(u) if store else None
-            if routes is not None and not any(n in failed for n in own_all[u]):
-                x0, y0, x1, y1, _t = sealed[u]
-                inputs = {"frame": [x1 - x0, y1 - y0],
-                          "parts": cinfo[u].get("parts") or {},
-                          "nets": [_renamed(n, u, "") for n in own_all[u]],
-                          "children": sorted((c[len(u) + 1:], k) for c, k in keys_of.items()
-                                             if c.startswith(u + "/")),
-                          "seeded": sorted(_renamed(n, u, "") for n in own_all[u]
-                                           if seeds.get(n)),
-                          "settings": repr(settings)}
-                cinfo[u]["stored"] = _store_save(cat,
-                    store, ckey, cinfo[u]["module"], u, sealed[u],
-                    {n: [new.entities.get(e.key, e) for e in routes[n]] for n in own_all[u]},
-                    lay.insts[u].rot, inputs)
-                stored += cinfo[u]["stored"]
-        twin = sum(1 for s in reused.values() if s != "the compiled store")
-        lines.append(f"compile   {len(sealed_units)} sealed module{'s' if len(sealed_units) != 1 else ''}"
-                     f", each routed on its own in its frame "
-                     f"({sum(len(own_all.get(u, ())) for u in sealed_units)} nets): "
-                     f"{twin} laid as a twin "
-                     "laid this build, "
-                     f"{len(reused) - twin} from the compiled store"
-                     + (f", {stored} stored" if store else ""))
-        if store and store.out:
-            lines += store.old() if hasattr(store, "old") else compiledmod.old_lines(store.out)
-        lines += hull_lines
     lines += seal_checks(flat, new, cat)
     lines += port_checks(flat, new, cat)
     lines += _filter_loads(flat, new, cat)
@@ -6351,8 +5306,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             lines.append(f"shared    {net}: {key} carries it too (one hand, "
                          f"{unitroute.route_net_of(key) or 'the layout'}'s)")
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
-                  known, cinfo, sorted(through), pressure, levels, rides=rides,
-                  left=sorted(left, key=fkpmod.natural_key))
+                  known, {}, sorted(through), pressure, levels, rides=rides, left=[])
 
 
 def seal_checks(flat, lay, cat):
@@ -6523,74 +5477,10 @@ def _abuts(job):
 
 
 #: the wall round a ``within`` region: wider than the longest underground jumps
-_REGION_WALL = 11
-
-
-def _region_ground(flat, js, regions):
-    """PLAN-FOOTPRINT: -> region_of(net, ends=None), the tiles the ``route --avoid/--within``
-    footprints (and the design's ``keep-out`` / ``within`` lines) keep ``net`` off. ``regions``
-    [(mode, Frame in the factory frame, label, patterns)]: a pattern list (``--for``) names the
-    nets; none, every net. Wave 2: a net inside a sealed module is given one too (its unit's
-    compile key holds it, ``_region_part``), and a fluid net (``ends``: its connection tiles, a
-    pipe job having no belt ends). ``avoid``: the footprint's tiles. ``within``: the footprint's
-    box (with the net's ends grown by 2, room for a hand and the belt beside it) minus the
-    footprint and those ends, and a wall ``_REGION_WALL`` thick round the box so no tunnel
-    leaves it. The net's own ends are never kept off."""
-    import fnmatch
-    from .rows import Frame
-    if not regions:
-        return lambda net, ends=None: frozenset()
-    tiles_of = {}
-    memo = {}
-
-    def region_of(net, ends=None):
-        mkey = (net, None if ends is None else frozenset(map(tuple, ends)))
-        got = memo.get(mkey)
-        if got is not None:
-            return got
-        out = set()
-        job = js.get(net)
-        if ends is not None or job is not None:
-            ends = {tuple(t) for t in (ends if ends is not None else job.ends())}
-            for i, (mode, f, _label, pats) in enumerate(regions):
-                if pats and not any(fnmatch.fnmatchcase(net, p) for p in pats):
-                    continue
-                if mode == "avoid":
-                    if i not in tiles_of:
-                        tiles_of[i] = frozenset(f)
-                    out |= tiles_of[i] - ends
-                    continue
-                ok = f | Frame.from_tiles(ends).grow(2) if ends else f
-                if ok.box is None:
-                    continue
-                x0, y0, x1, y1 = ok.box
-                w = _REGION_WALL
-                inner = Frame.from_box(x0, y0, x1, y1)
-                out |= (inner - ok).tiles()
-                out |= (Frame.from_box(x0 - w, y0 - w, x1 + w, y1 + w) - inner).tiles()
-                out -= ends
-        memo[mkey] = got = frozenset(out)
-        return got
-    region_of.on = True
-    return region_of
-
-
-def _region_part(region_of, nets, frame, rot):
-    """PLAN-FOOTPRINT wave 2: the part of a sealed unit's compile key the regions of its nets
-    make: [(net's own name, sorted tiles relative to the unit's frame, in the frame)], or [] when
-    none has one (so a unit without regions keys as before). Its routes never leave its frame,
-    so the tiles outside it change nothing."""
-    if not getattr(region_of, "on", False):
-        return []
-    x0, y0, x1, y1 = frame[:4]
-    tile = _UnitTurn(frame, rot).tile
-    out = []
-    for net in sorted(nets):
-        r = region_of(net)
-        if r:
-            out.append((net.rsplit("/", 1)[-1], sorted(tile(t) for t in r
-                                                     if x0 <= t[0] < x1 and y0 <= t[1] < y1)))
-    return out
+def _no_region(net, ends=None):
+    """The tiles a footprint keeps ``net`` off (``region_of``): none, the router is given no
+    footprint (the design's keep-off cells are blocked ground, Z5)."""
+    return frozenset()
 
 
 def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain,

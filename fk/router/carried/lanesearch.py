@@ -5670,18 +5670,6 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
 AUG_TRIES = 6
 
 
-class Cut:
-    """Where a net that carries less than it is asked could take one more run, on one lane
-    (the finish, W14; from the judge: ``fkcore.m2m.Measure``). ``up`` {(carrier id, lane)}: the
-    lanes upstream of what binds (items wait there); ``down``: the lanes downstream of it with
-    room that reach a consumer short; ``side``: the lanes a side-load may fill (downstream, room
-    at their head); ``fed``: the lanes anything feeds; ``spare``: the driver machines with
-    items left; ``want``: the consumer machines that take more."""
-
-    def __init__(self, up=(), down=(), side=(), fed=(), spare=(), want=()):
-        self.up, self.down, self.side = frozenset(up), frozenset(down), frozenset(side)
-        self.fed, self.spare, self.want = frozenset(fed), frozenset(spare), frozenset(want)
-
 
 def route(grid, job, hosts=(), costs=None, limit=60000, orders=None):
     """Route ``job`` on ``grid`` (a steiner Grid: the ground; the hosts' tiles blocked in it or
