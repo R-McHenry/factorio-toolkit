@@ -310,14 +310,18 @@ def as_module(reading, name: str, *, literal_file: str | None = None, catalog=No
             back_open = back_open and any(
                 not inside((c[0] - sx, c[1] - sy)) for c in lay.cells(catalog, e))
             x, y = lay.xy(e)
-            items = ", ".join(net.items) if net.items else "iron-plate"
+            items = ", ".join(net.items)        # empty: the reading found no items on this net
             for way, open_, side in (("out", front_open, _side_of(d)),
                                      ("in", back_open, _side_of((d + 8) % 16))):
                 if open_ and (k, way) not in used:
                     used.add((k, way))
                     n += 1
-                    lines.append(f"  port p{n}: {way} {items} @({x}, {y}, {side})"
-                                 f"  # {net.path}")
+                    if items:
+                        lines.append(f"  port p{n}: {way} {items} @({x}, {y}, {side})"
+                                     f"  # {net.path}")
+                    else:       # M20: a port states its items; none are known, so none are invented
+                        lines.append(f"  # port p{n}: {way} <items unknown> @({x}, {y}, {side})"
+                                     f"  # {net.path}: no items found; state them to use it")
     lines.append("}")
     return "\n".join(lines) + "\n"
 

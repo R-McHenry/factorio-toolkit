@@ -240,13 +240,13 @@ def _count(d, name):
 
 
 def _flow(look: Look, name: str) -> float:
-    """Items per second made over the last FLOW_TICKS before this look: from the latest earlier
-    look at least that far back, else from the earliest there is; nan with no earlier look."""
-    before = [(t, m) for t, m in look.earlier if t < look.tick]
-    if not before:
+    """Items per second made over a window of at least FLOW_TICKS ending at this look: from the
+    newest earlier look at or before now - FLOW_TICKS. With no look that far back (less than a
+    full minute of history) the value is unknown (nan) and the test does not hold."""
+    far = [(t, m) for t, m in look.earlier if t <= look.tick - FLOW_TICKS]
+    if not far:
         return float("nan")
-    far = [e for e in before if e[0] <= look.tick - FLOW_TICKS]
-    t, m = max(far, key=lambda e: e[0]) if far else min(before, key=lambda e: e[0])
+    t, m = max(far, key=lambda e: e[0])
     return (_count(look.made, name) - _count(m, name)) / ((look.tick - t) / 60.0)
 
 
@@ -290,7 +290,7 @@ def holds(cond: Cond, look: Look) -> tuple:
         if t[0] == "test":
             test = t[1]
             v = _read(test, look)
-            ok = v == v and _cmp(v, test.op, test.value)       # nan: no earlier look
+            ok = v == v and _cmp(v, test.op, test.value)       # nan: under a minute of history
             seen.append((test.text(), v, ok))
             return ok
         a, b = go(t[1]), go(t[2])
@@ -301,5 +301,6 @@ def holds(cond: Cond, look: Look) -> tuple:
 
 # TEST: K16 a condition waits on a named action being done, or on its paste being built
 # TEST: K3 flow holds when what was made over the last 60 s, per second, meets the comparison
-# TEST: K3 flow before 60 s of looks measures over the play's start, and does not hold with none
+# TEST: K3 flow with under 60 s of earlier looks is unknown (nan, "no earlier look") and does not hold
+# TEST: K3 flow rising only in a 10 s burst does not hold; a full minute at the rate holds
 # TEST: K20 a test on an item no list names counts it
