@@ -118,6 +118,27 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         layout_out, rows, urec, found, finished = crossing.route_unit(
             design, plan.layout, table, unit, searched, records, options, stop=stop,
             progress=progress, catalog=catalog, plan=plan, units=units, prepared=prep)
+        # a net the player's own entities join short of its ask, where the router could add
+        # nothing: the player's pieces stand as its route and the judge reports the shortfall
+        # (S3); it is no unrouted net
+        # TEST: S3 a net joined by the player's inserter that no hand can be added to is KEPT,
+        #       judged short, never unrouted
+        short = {n for n, w, why in plan.nets if why == st.PLAYER_SHORT}
+        if short:
+            fixed = []
+            for r in rows:
+                if r.net in short and r.state in (FAILED, UNFINISHED) and finished:
+                    fixed.append(RouteRec(r.net, KEPT, unit, reason=(
+                        "the player's own entities join the net; the router could add nothing "
+                        f"({r.reason})")))
+                else:
+                    fixed.append(r)
+            rows = tuple(fixed)
+            gone = {r.net for r in rows if r.state == KEPT and r.net in short}
+            layout_out = layout_out.with_entities(remove=[
+                e.key for n in gone for e in layout_out.route_of(n) if e.owned_by != "player"])
+            found = tuple(f for f in found if not (f.where in gone and f.code in (
+                "unrouted", "unfinished")))
         findings += list(found)
         if store is not None and finished:
             store.put("route", key, _pack(layout_out, plan.layout, rows, urec))

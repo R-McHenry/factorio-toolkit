@@ -3,7 +3,7 @@ orientation (curved-rail-b 2x2, curved-rail-a 2x4, a diagonal straight 2x2), so 
 laid belts on tiles a curve takes, the game refused the curve, and a station column lost its
 turn onto the lane. Measured on the lab (2.1.24): each piece in each direction, every tile
 within 6 of it a transport belt cannot be placed on. Elevated rails take no ground tile."""
-from fk.geom import cells
+from fk.geom import boundary     # the game's positions meet cells only there (G7)
 
 #: 2.1.32: the tiles a rail piece takes, measured on 2.1.24 (a belt can't stand on them),
 #: by its direction (16-way, as the game stores it), relative to the floor of its centre
@@ -68,5 +68,5 @@ def cells_at(name, cell, direction):
 
 def tiles(name, x, y, direction):
     """The tiles ``name`` at game position (x, y) facing ``direction`` takes, or None for a piece
-    not measured: the router's form, from the cell under the position (``cells.cell_of``)."""
-    return cells_at(name, cells.cell_of(x, y), direction)
+    not measured: the router's form, from the cell under the position (``boundary.cell_of``, G7)."""
+    return cells_at(name, boundary.cell_of(x, y), direction)

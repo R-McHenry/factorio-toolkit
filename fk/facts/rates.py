@@ -44,11 +44,22 @@ def _belt_speed(cat, onto_belt):
     return _SLOWEST_SPEED
 
 
-def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5):
+#: Picking from a moving belt: the hand meets the items this share of a turn early, measured in
+#: the oracle (2.1.27, hand 1): basic inserter belt to chest 0.917/s and belt to assembler
+#: 0.933/s against 0.857 chest to chest; fast inserter belt to chest 2.717/s against 2.5.
+_BELT_PICKUP_TURN = 0.075
+
+
+def inserter_rate(name, hand=None, bulk_hand=None, onto_belt=False, cat=None, turn=0.5,
+                  from_belt=False):
     """Items/s an inserter moves: one hand per swing. ``onto_belt``: the drop is onto a moving
     belt, of this name (True: the slowest belt). ``hand``: non-bulk hand size (1 + the force's
-    inserter bonus), ``bulk_hand``: the bulk one; a stack inserter adds its own 4. ``turn``: the
-    share of a full turn from pickup to drop. None for an inserter of unknown rotation speed."""
+    inserter bonus), ``bulk_hand``: the bulk one, both by default ``fk.config.HANDS``; a stack inserter adds its own 4. ``turn``: the
+    share of a full turn from pickup to drop. ``from_belt``: it picks from a moving belt.
+    None for an inserter of unknown rotation speed."""
+    from .. import config
+    hand = config.HANDS[0] if hand is None else hand          # the force's hands (F2, C5)
+    bulk_hand = config.HANDS[1] if bulk_hand is None else bulk_hand
     cat = _cat(cat)
     row = cat.entity(name) if cat.has_entity(name) else {}
     rot = row.get("rotation_speed", ROTATION.get(name))
@@ -58,6 +69,9 @@ def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5
     own = int(row.get("stack_size_bonus", _OWN_HAND.get(name, 0)) or 0)
     n = (bulk_hand if bulk else hand) + own
     swing = max(2, 2 * math.floor(turn / rot + 1e-9))
+    if from_belt:
+        # TEST: F2 C5 a basic inserter from a moving belt moves 0.93/s, a fast one 2.7/s
+        swing = max(2.0, swing - _BELT_PICKUP_TURN / rot)
     if onto_belt:
         swing += max(0, n - 2) * _ITEM_TILES / _belt_speed(cat, onto_belt)
     return 60.0 / swing * n

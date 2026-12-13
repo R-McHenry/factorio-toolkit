@@ -36,6 +36,7 @@ import os
 from collections import namedtuple
 
 from fk.geom import cells as _cells
+from fk.geom import boundary as _boundary     # the game's positions meet cells only there (G7)
 from . import facts as _facts
 from . import quality as _quality
 from . import learned as _learned
@@ -242,7 +243,7 @@ class Catalog:
                 prods.add(b["production"])
                 c = b["connections"][ci - 1]
                 ax, ay = c["at"][k]
-                tile = _cells.cell_of(float(x) + ax, float(y) + ay)
+                tile = _boundary.cell_of(float(x) + ax, float(y) + ay)
                 facing = (int(c["dir"]) + d) % 16 if d % 4 == 0 else int(c["dir"])
                 step = _STEP[facing]
                 target = None if c["type"] != "normal" else (tile[0] + step[0], tile[1] + step[1])
@@ -444,7 +445,7 @@ class Catalog:
         boundary (G7), with the prototype's size."""
         if self.is_rail(name):
             return float(cell[0]), float(cell[1])
-        return _cells.centre_of(cell, self.size(name), self._facing(name, d))
+        return _boundary.to_game(cell, self.size(name), self._facing(name, d))
 
     def origin_of(self, name, gx, gy, d=None) -> tuple:
         """The origin cell of an entity of ``name`` at game position (gx, gy) facing ``d``: the
@@ -454,7 +455,7 @@ class Catalog:
                 raise ValueError(f"position ({gx}, {gy}) is not a {name}'s: a rail stands on "
                                  "whole positions")
             return int(gx), int(gy)
-        return _cells.origin_of(gx, gy, self.size(name), self._facing(name, d))
+        return _boundary.from_game(gx, gy, self.size(name), self._facing(name, d))
 
     def drop_cell(self, name, cell, d=None):
         """The cell an entity at origin ``cell`` facing ``d`` puts its output down on itself (a
@@ -477,7 +478,7 @@ class Catalog:
         vx, vy = v
         for _ in range(d // 4):
             vx, vy = -vy, vx                                       # a quarter turn clockwise
-        return _cells.cell_of(float(x) + vx, float(y) + vy)
+        return _boundary.cell_of(float(x) + vx, float(y) + vy)
 
     def tiles(self, name, x, y, direction=None) -> set[tuple[int, int]]:
         """Tiles occupied by an entity of `name` centred at (x, y).

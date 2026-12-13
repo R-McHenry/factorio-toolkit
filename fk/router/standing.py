@@ -38,6 +38,10 @@ __all__ = ["Plan", "Group", "plan", "groups", "unit_of", "net_names_of", "standi
            "apply_seeds", "discard", "hold_route", "unhold_route", "seed_pieces",
            "SKIP", "DISCARD", "HELD", "KEEP", "GROW", "SEEDED", "FRESH"]
 
+#: the plan's reason for a net the player's own entities join short of its ask: the router adds
+#: what it can, and where it can add nothing the player's pieces stand as the route (S3)
+PLAYER_SHORT = "the player's own entities join the net short of its ask (S3)"
+
 SKIP, DISCARD, HELD, KEEP, GROW, SEEDED, FRESH = ("skip", "discard", "held", "keep", "grow",
                                                   "seeded", "fresh")
 
@@ -371,13 +375,26 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
                 lay = hold_route(lay, n)
             route = lay.route_of(n)
             if not route:
-                out[n] = (FRESH, "hold with nothing standing: laid, then the player's")
+                # the player's own entities may already carry it: then hold lays nothing (S5)
+                # TEST: S5 a held net the player's entities already join gets no route piece
+                if _judge_connects(judge_net, n, judged_cache):
+                    out[n] = (HELD, "held: the player's own entities carry the net (S5)")
+                else:
+                    out[n] = (FRESH, "hold with nothing standing: laid, then the player's")
                 continue
             ok = _judge(judge_net, n, judged_cache)
             out[n] = (HELD, "held (S5)") if ok else (SEEDED, "held route does not connect (S5)")
             continue
         if not route:
-            out[n] = (FRESH, "nothing stands")
+            # a connection the player's own entities (a Literal's inserters and belts) already
+            # carry at its ask is met and gets nothing more (S3, N1)
+            # TEST: S3 N1 a net the player's own inserter carries at its ask gets no route piece
+            if _judge(judge_net, n, judged_cache):
+                out[n] = (KEEP, "the player's own entities carry the net at its ask (S3)")
+            elif _judge_connects(judge_net, n, judged_cache):
+                out[n] = (FRESH, PLAYER_SHORT)
+            else:
+                out[n] = (FRESH, "nothing stands")
             continue
         if player and not mine and _all_seeds(player):
             ok = _judge(judge_net, n, judged_cache)
@@ -407,12 +424,26 @@ def _all_seeds(pieces) -> bool:
     return all(e.attr("seed") for e in pieces)
 
 
-def _judge(judge_net, net, cache):
+def _judged(judge_net, net, cache):
+    """The judge's row for ``net`` (cached), or None."""
     if judge_net is None:
         return None
     if net not in cache:
         try:
-            cache[net] = _satisfied(judge_net(net), net)
+            j = judge_net(net)
+            cache[net] = next((jn for jn in getattr(j, "nets", ()) if jn.net == net), None)
         except NotImplementedError:
             cache[net] = None
     return cache[net]
+
+
+def _judge_connects(judge_net, net, cache):
+    """Does the judge say ``net`` connects with nothing leaking, whatever its asks (S5)?"""
+    jn = _judged(judge_net, net, cache)
+    return None if jn is None else bool(jn.routed and jn.connected and not jn.leaks)
+
+
+def _judge(judge_net, net, cache):
+    """Does the judge say ``net`` connects, leaks nothing and meets its asks (S2)?"""
+    jn = _judged(judge_net, net, cache)
+    return None if jn is None else bool(jn.routed and jn.connected and not jn.leaks and jn.met)

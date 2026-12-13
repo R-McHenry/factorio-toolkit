@@ -44,6 +44,7 @@ import dataclasses
 import math
 from dataclasses import dataclass, field
 
+from .. import config
 from ..design.model import CELL, DRIVER, EDGE
 from ..geom import cells as C
 from ..geom import Transform
@@ -159,6 +160,7 @@ class Carried:
     no_ground: frozenset = frozenset()  # nets whose effort does not allow going underground (P2)
     joined: set = field(default_factory=set)        # nets the player's own pieces already join
     lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}}
+    parts: dict = field(default_factory=dict)       # {carried net of a cut group: the group} (_split)
 
 
 # -- settings -------------------------------------------------------------------------------------
@@ -361,7 +363,19 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                 if owner_kind(e.owner) == "net" and e.owned_by != "player"]), cat)
     rows = []                       # (name, role, key, item, rate, conn) for the sizing table
     taken_by_edges = set()
-    for g in sorted(gs, key=lambda g: g.name):
+    work = []
+    for g0 in sorted(gs, key=lambda g: g.name):
+        # a group the player's own belts carry through (a module's hand-laid belts) is routed
+        # as its parts outside them, each to the player's belt at the port (N1, S3)
+        parts = _split(design, table, layout, g0, base_graph, cellsets)
+        if len(parts) > 1 or parts[0][1] is not g0:
+            patch.pop(g0.name, None)
+            out_stale.pop(g0.name, None)
+        for base, g in parts:
+            work.append((base, g0, g))
+    for base, g0, g in work:
+        if base != g0.name:
+            out.parts[base] = g0.name
         problems, chosen = [], []
         reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
                                      _port_cells(design, gs, layout.node))
@@ -385,12 +399,12 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         item_lane = {i: ln for ln in ("L", "R") for i in lanes[ln]} if lanes else {}
         used = {item_lane[i] for _c, _k, its in ends for i in its if i in item_lane}
         paired = bool(lanes) and len(used) == 2 and all(
-            i in item_lane for _c, _k, its in ends for i in its)
+            i in item_lane for _c, _k, its in ends for i in its) and base == g0.name
         if problems:
             out.failed[g.name] = "; ".join(problems)
             continue
         names = {"L": f"{g.name}:L", "R": f"{g.name}:R"} if paired else {}
-        fns = {ln: _FNet(names[ln]) for ln in names} if paired else {None: _FNet(g.name)}
+        fns = {ln: _FNet(names[ln]) for ln in names} if paired else {None: _FNet(base)}
         for fn in fns.values():
             fn.scope, fn.hold = g.scope, g.hold
             _reach(fn, g.reach)
@@ -453,12 +467,12 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
             pair = f"{names['L']}|{names['R']}"
             flat.pairs[pair] = (names["L"], names["R"])
             flat.lane_of.update({names["L"]: pair, names["R"]: pair})
-            out.lane_names[g.name] = {names["L"]: lane_names["L"], names["R"]: lane_names["R"],
-                                      pair: g.name}
+            out.lane_names.setdefault(g.name, {}).update(
+                {names["L"]: lane_names["L"], names["R"]: lane_names["R"], pair: g.name})
         for fn in fns.values():
             flat.nets[fn.name] = fn
-        out.groups[g.name] = g
-        out.chosen[g.name] = tuple(chosen)
+        out.groups[g0.name] = g0
+        out.chosen[g0.name] = out.chosen.get(g0.name, ()) + tuple(chosen)
     for m in flat.machines.values():
         drives = any(k == m.key for fn in flat.nets.values() for k, _i in fn.drivers)
         takes = any(k == m.key for fn in flat.nets.values() for k, _i in fn.consumers)
@@ -657,6 +671,143 @@ def _port_cells(design, gs, node):
     return out
 
 
+_BELT_KINDS = ("transport-belt", "underground-belt", "splitter")
+
+
+def _split(design, table, layout, g, graph, cellsets):
+    """A group cut where it passes through the player's own belts (N1, S3, J7): [(carried net
+    name, sub-group)], or [(g.name, g)] when it is not cut.
+
+    A port two nets of the group meet at, where a module's own net (written inside the port's
+    module) meets a net outside it and the player's belt stands on the port's inside cell, is a
+    place the player's belts carry the net through (a hand-laid balancer, a cell's own belt).
+    There the group is cut: the nets outside are routed to that belt (an end each side), the
+    nets inside are left to the player's belts. The cut is made only when every part inside is
+    carried whole by the player's belts: each of its consumers' belts is reached from a belt
+    where items come in, and each driver's belt reaches a belt where they leave. The first
+    component keeps the group's name; the others are ``<group>:p<k>``."""
+    # TEST: N1 S3 a hand-laid balancer between the design's ends: the router lays only the belts
+    #       from each end to the balancer's ports, and the net flows through its belts
+    from ..judge import flat as fl
+    nets = [design.nets[p] for p in g.parts if p in design.nets]
+    if len(nets) < 2:
+        return [(g.name, g)]
+    node = layout.node
+    at = {}
+    for n in nets:
+        for c in n.connections:
+            at.setdefault(c.port, []).append((n, c))
+    cut = {}                                    # port -> the belt entity on its inside cell
+    for p, rows in at.items():
+        if len(rows) < 2:
+            continue
+        port = design.ports.get(p)
+        if port is None or port.kind != EDGE or port.edge is None:
+            continue
+        inner = [n for n, _c in rows if n.scope == port.instance]
+        outer = [n for n, _c in rows if n.scope != port.instance]
+        if not inner or not outer:
+            continue
+        try:
+            (x, y), _side = port.edge.in_(node).at(node)
+        except Exception:                       # noqa: BLE001 - an edge in no node of the tree
+            continue
+        ent = cellsets.get((x, y))
+        if ent is None or owner_kind(ent.owner) != "instance" or ent.key not in graph.nodes:
+            continue
+        if not any(ent.name.endswith(k) for k in ("transport-belt", "underground-belt")):
+            continue                            # the carried form meets a one-cell carrier only
+        cut[p] = ent
+    if not cut:
+        return [(g.name, g)]
+    parent = {n.path: n.path for n in nets}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for p, rows in at.items():
+        if len(rows) < 2:
+            continue
+        port = design.ports.get(p)
+        if p in cut:
+            for side in (True, False):
+                ms = [n for n, _c in rows if (n.scope == port.instance) == side]
+                for m in ms[1:]:
+                    parent[find(m.path)] = find(ms[0].path)
+        else:
+            for n, _c in rows[1:]:
+                parent[find(n.path)] = find(rows[0][0].path)
+    comps = {}
+    for n in nets:
+        comps.setdefault(find(n.path), []).append(n)
+    # each component's ends: the group's own ends of its nets, and an end at each cut port's belt
+    out = []
+    carried_inside = True
+    for root in sorted(comps, key=lambda r: min(n.path for n in comps[r])):
+        ms = comps[root]
+        paths = {n.path for n in ms}
+        own = [c for c in g.conns if c.part in paths]
+        conns = list(own)
+        belts = []                              # (role, belt key) of the cut ports, as this side sees them
+        inside = True
+        for p, ent in cut.items():
+            for n, c in at[p]:
+                if n.path in paths:
+                    port = design.ports[p]
+                    if n.scope != port.instance:
+                        inside = False
+                        fc = st._conn(design, table, node, g.name, n, c, fl)
+                        conns.append(dataclasses.replace(fc, inner=False))
+                    belts.append((c.role, ent.key))
+        if belts and _carried(graph, layout, cellsets, own, belts):
+            continue                            # the player's belts carry it whole
+        if inside:
+            carried_inside = False
+            continue
+        out.append((ms, tuple(conns)))
+    if not carried_inside or not out:
+        return [(g.name, g)]
+    res = []
+    for k, (ms, conns) in enumerate(out):
+        name = g.name if k == 0 else f"{g.name}:p{k}"
+        res.append((name, dataclasses.replace(g, parts=tuple(sorted(n.path for n in ms)),
+                                              conns=conns)))
+    return res
+
+
+def _carried(graph, layout, cellsets, conns, belts):
+    """Do the player's belts carry a part of a group whole: every consumer of it reached from a
+    belt where items come in, every driver's belt reaching one where they leave? ``belts`` are
+    (role, key) of its cut ports (role as the part's own net reads the port)."""
+    come = {k for r, k in belts if r == DRIVER}
+    leave = {k for r, k in belts if r != DRIVER}
+    reach = _closure(graph, come, True) if come else set()
+    for c in conns:
+        if c.edge is not None:
+            if c.figure <= 0:
+                continue                        # an open end owed joining only
+            return False
+        ent = layout.entities.get(c.machine) if c.machine else None
+        if ent is None:
+            ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
+        if ent is None:
+            return False
+        mine = _belts_of(graph, ent.key, c.role == DRIVER)
+        if not mine:
+            return False
+        if c.role == DRIVER:
+            if not (_closure(graph, mine, True) & leave):
+                return False
+        elif not (mine & reach):
+            return False
+    for k in leave:
+        if k not in reach:
+            return False
+    return True
+
+
 def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
     """The ends of a group the router has to serve (A3, S3). A cell-port end whose machine the
     player's own inserters already feed (or empty) is replaced by the head of the belts that
@@ -714,6 +865,13 @@ def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
             ends = own or [k for k in ends if not line(k) & theirs] or ends
         key = ends[0]
         if key in seen_end:
+            # several machines fed from one belt of the player's: one end that carries every
+            # item they take (a lane pair needs a consumer on each lane, F1)
+            k0 = next(i for i, x in enumerate(out) if isinstance(x, _Carrier)
+                      and x.entity.key == key and x.conn.role == c.role)
+            x = out[k0]
+            items = tuple(dict.fromkeys(tuple(x.items) + tuple(c.items)))
+            out[k0] = dataclasses.replace(x, items=items)
             continue
         seen_end.add(key)
         node = graph.nodes[key]
@@ -1000,12 +1158,12 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
             if k in car.stand_ins or k in car.layout.entities:
                 continue
             if owner_kind(key_owner(k)) == "net":
-                e = _renamed(e, names)
+                e = _renamed(_part_renamed(e, car.parts), names)
                 new_rows[e.key] = e
     else:
         for net, rows in landed.items():
             for e in rows:
-                e = _renamed(e, names)
+                e = _renamed(_part_renamed(e, car.parts), names)
                 new_rows[e.key] = e
     # a net that may not go underground (P2) and whose route does: no route is found for it
     failed_here = {}
@@ -1035,6 +1193,8 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
         entities.setdefault(e.key, e)
         for n in _owner_nets(e.owner):
             by_net.setdefault(n, []).append(e.key)
+    group_of = {c: g for g, m in car.lane_names.items() for c in m}
+    group_of.update(car.parts)
     rides = {group_of.get(n, n): [group_of.get(h, h) for h in hs]
              for n, hs in (getattr(res, "rides", {}) or {}).items()}
     riders = {}
@@ -1054,7 +1214,6 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
     layout = src.with_entities(add=entities.values(), remove=drop)
     layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
 
-    group_of = {c: g for g, m in car.lane_names.items() for c in m}
     failed = {group_of.get(n, n): w for n, w in
               (getattr(res, "failed", {}) or {}).items()} if res is not None else {}
     failed.update(car.failed)
@@ -1115,6 +1274,21 @@ def _lane_alias(car) -> dict:
             and "|" not in c}
 
 
+def _part_renamed(e, parts):
+    """A carried entity of a cut group's part ``<group>:p<k>`` keyed and named by the group:
+    ``~<group>:p1/b0`` -> ``~<group>/p1.b0`` (``_split``)."""
+    if not parts:
+        return e
+    owner, _, rest = e.key.partition("/")
+    c = owner[1:]
+    if c not in parts:
+        return e
+    g = parts[c]
+    tag = c[len(g) + 1:]
+    attrs = {k: (g if k == "net" and v == c else v) for k, v in e.attrs.items()}
+    return type(e)(f"~{g}/{tag}.{rest}", e.name, e.piece, attrs)
+
+
 def _renamed(e, names):
     """A carried entity with the lane nets in its key and attributes called by the layout's names."""
     if not names:
@@ -1154,7 +1328,7 @@ def _call(car: Carried, options, stop, progress):
             stale=car.stale or None,
             keep=car.keep, ug=car.ug, costs=car.costs or None, net_settings=car.net_settings,
             asks=car.asks, hands_allow=car.hands_allow, on_net=on_net, stop=stop,
-            progress=progress)
+            progress=progress, hand_size=tuple(config.HANDS))
     except calls.Stopped:
         return None, landed, True
     return res, landed, False

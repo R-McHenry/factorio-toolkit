@@ -166,8 +166,13 @@ def _turn_of(n):
     return armsmod.turn(*v) if v else 0.5
 
 
-def build(carrier_graph, catalog, flat=None, hand=1, bulk_hand=1) -> LaneGraph:
-    """The lane graph of a carrier graph."""
+def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneGraph:
+    """The lane graph of a carrier graph. ``hand``, ``bulk_hand``: the force's hand sizes, by
+    default ``fk.config.HANDS`` (the one setting the router and the oracle read too)."""
+    # TEST: F2 C5 the judge's inserter rates follow fk.config.HANDS
+    from .. import config
+    hand = config.HANDS[0] if hand is None else hand
+    bulk_hand = config.HANDS[1] if bulk_hand is None else bulk_hand
     # TEST: F1 each row of the lane table, as a small layout judged
     g = carrier_graph
     lg = LaneGraph(graph=g, problems=list(g.problems), catalog=catalog, flat=flat)
@@ -188,8 +193,10 @@ def build(carrier_graph, catalog, flat=None, hand=1, bulk_hand=1) -> LaneGraph:
             belts[key] = n
         elif n.kind == "inserter":
             onto = drops_onto(g, key, catalog)
+            off = any(via == "pickup" and g.nodes[b].kind in _BELTS
+                      for b, via in g.pred.get(key, ()))
             rate = rates.inserter_rate(n.name, hand, bulk_hand, onto_belt=onto, cat=catalog,
-                                       turn=_turn_of(n))
+                                       turn=_turn_of(n), from_belt=off)
             if rate is None:
                 lg.problems.append(f"{key}: {n.name} has no known rotation speed")
                 rate = INF

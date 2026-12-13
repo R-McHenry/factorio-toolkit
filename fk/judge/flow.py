@@ -218,6 +218,66 @@ def _together(lg, ok, ends, reserved, drop=None):
     return solve(lg, ok, src, snk, reserved)
 
 
+def _hops(lg, ok, start, forward):
+    """{node: fewest edges from any of ``start``} over the nodes ``ok``, along the flow
+    (``forward``) or against it."""
+    dist, todo = {}, deque()
+    for n in start:
+        if n in lg.nodes:
+            dist[n] = 0
+            todo.append(n)
+    while todo:
+        v = todo.popleft()
+        edges = lg.out.get(v, ()) if forward else lg.inn.get(v, ())
+        for e in edges:
+            w = e.dst if forward else e.src
+            if w in dist or (w not in ok and w not in lg.nodes):
+                continue
+            if w not in ok:
+                continue
+            dist[w] = dist[v] + 1
+            todo.append(w)
+    return dist
+
+
+def _first_come(lg, ok, ends, reserved) -> dict:
+    """{port: rate} of a net its route cannot carry whole: the consumers taken in the order
+    items reach them (fewest steps from a driver first), each given what the route still carries
+    to it once the ones before it have theirs; the drivers likewise from the one farthest
+    upstream, into every consumer at its figure."""
+    # TEST: C5 one lane asked more than it carries: the consumers nearest the drivers get their
+    #       figures, the last ones what is left, as the game measures
+    live = [(c, n) for c, n in ends if not c.intermittent and c.figure > 0]
+    drv = [(c, n) for c, n in live if c.role == DRIVER]
+    con = [(c, n) for c, n in live if c.role == CONSUMER]
+    out = {}
+    ok2 = set(ok) | {x for _c, n in live for x in n}
+    down = _hops(lg, ok2, [x for _c, n in drv for x in n], True)
+    up = _hops(lg, ok2, [x for _c, n in con for x in n], False)
+    src_all = [(n, _wanted(c.figure)) for c, n in ends
+               if c.role == DRIVER and not c.intermittent]
+    snk_all = [(n, c.figure) for c, n in con]
+
+    def pos(dist, nodes):
+        return min((dist[x] for x in nodes if x in dist), default=10 ** 9)
+    order = sorted(con, key=lambda cn: (pos(down, cn[1]), cn[0].port))
+    before = 0.0
+    for k in range(len(order)):
+        v = solve(lg, ok, src_all, [(n, c.figure) for c, n in order[:k + 1]], reserved).value
+        c = order[k][0]
+        out[c.port] = max(0.0, min(c.figure, v - before))
+        before = max(before, v)
+    order = sorted(drv, key=lambda cn: (-pos(up, cn[1]), cn[0].port))
+    before = 0.0
+    for k in range(len(order)):
+        v = solve(lg, ok, [(n, _wanted(c.figure)) for c, n in order[:k + 1]], snk_all,
+                  reserved).value
+        c = order[k][0]
+        out[c.port] = max(0.0, min(c.figure, v - before))
+        before = max(before, v)
+    return out
+
+
 def together(lg, flat_net, shared=()) -> dict:
     """{port: rate} with every connection capped at its figure (A4)."""
     return net_flow(lg, flat_net, shared).together
@@ -248,9 +308,11 @@ def net_flow(lg, flat_net, shared=()) -> NetFlow:
             together_[c.port] = None
         elif full:
             together_[c.port] = min(c.figure, fl.value)
-        else:
-            rest = _together(lg, ok, ends, reserved, drop=c)
-            together_[c.port] = max(0.0, min(c.figure, all_.value - rest.value))
+    if not full:
+        # a route that cannot carry the whole net delivers what it carries first come first
+        # served along the belt (C5, measured: the consumers nearest the drivers are filled,
+        # the last ones get what is left; the drivers nearest the consumers wait)
+        together_.update(_first_come(lg, ok, ends, reserved))
     if not full:
         for c, _n in ends:
             if c.port not in cuts and together_.get(c.port) is not None \

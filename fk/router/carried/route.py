@@ -1931,11 +1931,17 @@ def _flow(flat, fn):
     take where that is less. A sink without a rate (a chest) takes what one fast inserter hands
     it: a mall's products into one chest are one inserter's worth, whatever the makers make."""
     from .lanes import inserter_rate
-    made = sum(flat.machines[k].makes.get(i, 0.0) for k, i in fn.drivers)
+    # fk: the crossing hands a source's and a sink's figures over as the net's stated rates (a
+    # source's ``makes`` and a sink's ``needs`` are emptied); they are the ask table's (A3)
+    stated = getattr(fn, "stated", None) or {}
+    made = sum(flat.machines[k].makes.get(i, 0.0) or stated.get(("driver", k, i), 0.0)
+               for k, i in fn.drivers)
     taken, sinks = 0.0, set()
     for k, i in fn.consumers:
         m = flat.machines[k]
-        if i in m.needs:
+        if stated.get(("consumer", k, i)) and i not in m.needs:
+            taken += stated[("consumer", k, i)]
+        elif i in m.needs:
             taken += m.needs[i]
         elif m.drain is not None:
             taken += m.drain
@@ -1953,7 +1959,11 @@ def _driver_rate(flat, fn, entry, path):
     items = set(fn.items)
     if isinstance(entry[0], str):                         # a machine driver: (key, rect)
         m = flat.machines.get(entry[0])
-        return sum(r for i, r in (m.makes.items() if m else ()) if i in items)
+        got = sum(r for i, r in (m.makes.items() if m else ()) if i in items)
+        if not got:                                       # fk: a source's figure (see _flow)
+            stated = getattr(fn, "stated", None) or {}
+            got = sum(stated.get(("driver", entry[0], i), 0.0) for i in items)
+        return got
     keys = flat.insts[path].machines if path in flat.insts else ()
     total = sum(r for k in keys if k in flat.machines
                 for i, r in flat.machines[k].makes.items() if i in items)
