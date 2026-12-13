@@ -355,6 +355,16 @@ The first three are already written into SPEC.md (commit 4548f6e) and come out a
    `.fk` files and entity lists, not the path alone. Plain correctness.
 10. **Q3, covers of a later build keep the earlier build's poles and roboports** (story
     script only, with `standing=`). Whether the toolkit should offer this as one call is open.
+11. **M8, a file's `param` is visible in the file's modules** (code does not do it; SPEC is
+    silent: "a module or a file may declare parameters"). Today `$belt` inside a module body is
+    unset unless passed as a module parameter, and says so by name (M11). A design with one
+    setting used by several modules would want it; the cost is that a module is no longer a
+    function of its own parameters (M13, M14). Not changed.
+12. **A2/M20, a burner machine asks for its fuel** (code, SPEC silent). The entity's `fuel`
+    attribute names the fuel; `nominal.machine_rates` already takes energy use over fuel value
+    for it, so a port on the machine that lists no items (the library's `feed`) lists the fuel
+    with the recipe's ingredients, at that rate. Library `Furnace` and `BurnerDrill` take
+    `fuel` (default coal); `SmeltCell` passes its own `fuel`. Any design with a burner wants it.
 
 Not proposals, story-only and kept in the story: splitting a layout into track parts, the
 duplicated boundary poles, the depot check, the chest caps.
@@ -398,3 +408,20 @@ duplicated boundary poles, the depot check, the chest caps.
   route that still tunnels is a failed net (limited by setting). The carried kernel has no switch.
 - Step results are saved with the caller's nodes as names (`build.store.nodes_of`), so a result
   read back stands in the caller's node (fixes "merge: is in gears, not gears").
+
+## Loaded layouts, sink needs, fuel, --out (design pass 3)
+
+- B3/L2: a layout read from a file stands in a node of its own. `ops.stand_in(design, layout)`
+  moves it into the design's root (the file's origin is the design's origin); the step wrapper
+  (`build.context._adopted`) does it for every step given a design and a layout, and
+  `read_layout(path, design=D)` does it at load. `merge` keeps its same-root re-seat.
+- P1/A9: a net whose consumers all have an unknown need (the chain ends at a sink with no
+  rate, e.g. `net plates: row[-1].p_out -> box.fill`) has an unknown need (None), not 0; the
+  consumers then take what is supplied, as the end net already does. Before, every take and
+  mated belt of the Stack got 0.000/s whichever way the belt flowed. A written `rate=` on the
+  sink always worked, in both directions.
+- A2/M20: fuel, see proposal 12 above. Open: the blueprint does not load fuel into the
+  burner's inventory; `fuel` rides as a tag. An electric furnace given `fuel` ignores it.
+- B5/B6: the default build writes into `fk build --out` (`api.out_dir(default)` gives a
+  script the running build's folder).
+- M8: file-level `param` in a module body stays unset (proposal 11).

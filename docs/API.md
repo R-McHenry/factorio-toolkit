@@ -317,8 +317,10 @@ A layout turned ``rot`` quarter turns clockwise about its origin (G26), in a nod
 ### `read_layout`
 
 ```python
-read_layout(path: str) -> Layout
+read_layout(path: str, design=None) -> Layout
 ```
+
+A ``.fkp`` file -> a ``Layout``. With ``design`` the layout stands in the design's root (its origin is the design's origin), so every step that takes (design, layout) reads it.
 
 ### `power_ids`
 
@@ -1013,6 +1015,14 @@ finding(code: str, where: str, msg: str, **kw) -> Finding
 
 A script's own finding (B10): it appears in the same report and verdict as the toolkit's.
 
+### `out_dir`
+
+```python
+out_dir(default: str | None = None) -> str | None
+```
+
+The folder the running build keeps its files in (``fk build --out``, B6), or ``default`` when the script runs without a run context. A script writes its layouts there.
+
 ### `stop_on`
 
 ```python
@@ -1048,7 +1058,7 @@ One call gives a terrain file's contents as documented data (Z3).
 ### `measure`
 
 ```python
-measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None) -> Measurement
+measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 10) -> Measurement
 ```
 
 The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing.
@@ -1091,4 +1101,4 @@ elaborate(source, params=None, **kw)
 
 ## Everything, in one list
 
-`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `paste_into`, `patch`, `picture`, `power_ids`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `turned`, `unhold`, `unroute`, `write_layout`
+`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `paste_into`, `patch`, `picture`, `power_ids`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `turned`, `unhold`, `unroute`, `write_layout`

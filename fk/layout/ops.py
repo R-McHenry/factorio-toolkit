@@ -111,6 +111,20 @@ def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = ""):
                     "paste")
 
 
+def stand_in(design, layout):
+    """``layout`` standing in ``design``'s own coordinate system, so a step that takes both
+    (judge, checks, covers, standing_layout) can read it. A layout read from a file stands in a
+    node of its own; its cells are the design's (the file's origin is the design's origin), so
+    its records move over unchanged. A layout already in the design's hierarchy, or one with no
+    node, is returned as it is."""
+    root = getattr(design, "root", design)
+    node = getattr(layout, "node", None)
+    if node is None or root is None or node.root is root.root:
+        return layout
+    from .record import Layout
+    return paste(Layout(name=layout.name, node=root), layout, 0, 0)
+
+
 def turned(layout, rot: int):
     """A layout turned ``rot`` quarter turns clockwise about its origin (G26), in a node of its
     own. Entities' cells turn and their directions add; an instance's origin turns and its turn
@@ -214,6 +228,7 @@ def merge(base, other):
     return _add_all(base, ents, other.insts, other.nets, other.covers, other.wires, "merge")
 
 
+# TEST: B3 judge, checks, covers and standing_layout accept a layout read from a file (stand_in)
 # TEST: G17 paste puts the layout's cell (0, 0) on (x, y) and turns it about that cell
 # TEST: G18 pasting turns every entity record's cell and adds to its direction
 # TEST: G26 turned(build(d), r) == build(d at rot r) for r in 1, 2, 3

@@ -29,6 +29,7 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
     # TEST: A5 the two sides of a module crossing keep their own figures
     # TEST: A6 every connection has a row; an intermittent one is outside the total
     # TEST: A8 a unit judged alone and in place is graded against the same rows
+    # TEST: P1 a Stack whose product leaves by its last cell: every take and mate has a figure
     # TEST: A9 the report names the consumer and advises rate=
     from ..report import Finding
     from .table import AskRow, AskNet, PORT, POLICY
@@ -84,11 +85,15 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         return total
 
     def need(np, seen=()):
-        """What a net's consumers need of it; one with no need of its own adds nothing."""
+        """What a net's consumers need of it. A consumer with no need of its own beside others
+        adds nothing; where no consumer of the net has a need (the chain ends at a sink with no
+        rate), the need is unknown (None) and the net's consumers take what is supplied (A9)."""
         if ("n", np) in memo:
             return memo["n", np]
-        total = sum(need_of(np, c, seen + (np,)) or 0.0
-                    for c in design.nets[np].consumers() if not c.intermittent)
+        got = [need_of(np, c, seen + (np,))
+               for c in design.nets[np].consumers() if not c.intermittent]
+        known = [g for g in got if g is not None]
+        total = sum(known) if known or not got else None
         memo["n", np] = total
         return total
 
@@ -114,7 +119,9 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         downs = [m for m in as_driver.get(c.port, ()) if m != np and m not in seen]
         if not downs:
             return None
-        return sum(need(m, seen) for m in downs)
+        got = [need(m, seen) for m in downs]
+        known = [g for g in got if g is not None]
+        return sum(known) if known else None
 
     for path in sorted(design.nets):
         net = design.nets[path]

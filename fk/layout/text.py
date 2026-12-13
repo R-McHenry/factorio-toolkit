@@ -335,9 +335,15 @@ def dumps(layout: Layout, catalog=None) -> str:
     return "\n".join(lines) + "\n"
 
 
-def load(path: str) -> Layout:
+def load(path: str, design=None) -> Layout:
+    """A ``.fkp`` file -> a ``Layout``. With ``design`` the layout stands in the design's root
+    (its origin is the design's origin), so every step that takes (design, layout) reads it."""
     with open(path, encoding="utf-8") as f:
-        return loads(f.read(), path=path)
+        got = loads(f.read(), path=path)
+    if design is not None:
+        from .ops import stand_in
+        got = stand_in(design, got)
+    return got
 
 
 def save(layout: Layout, path: str, catalog) -> str:

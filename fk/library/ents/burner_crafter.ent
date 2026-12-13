@@ -1,0 +1,2 @@
+# one burner crafter at the origin: $entity, $recipe and $fuel come from the Literal (machines.fk)
+m: $entity 0,0 recipe=$recipe fuel=$fuel

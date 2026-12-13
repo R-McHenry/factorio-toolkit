@@ -1,0 +1,2 @@
+# one burner machine at the origin, facing north: $entity and $fuel come from the Literal (machines.fk)
+m: $entity 0,0 fuel=$fuel

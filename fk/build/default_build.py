@@ -11,7 +11,8 @@ from fk.api import *  # noqa: F401,F403 - the steps
 
 
 def build(source, out=None):
-    out = out or os.path.join(os.path.dirname(os.path.abspath(source)), "out")
+    # --out of `fk build` when there is one, else `out` beside the source
+    out = out or out_dir(os.path.join(os.path.dirname(os.path.abspath(source)), "out"))
     name = os.path.splitext(os.path.basename(source))[0]
     committed = os.path.join(out, name + ".fkp")
 

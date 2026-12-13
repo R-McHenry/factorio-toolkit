@@ -146,12 +146,34 @@ def finding(code: str, where: str, msg: str, **kw) -> Finding:
     return f
 
 
+def out_dir(default: str | None = None) -> str | None:
+    """The folder the running build keeps its files in (``fk build --out``, B6), or ``default``
+    when the script runs without a run context. A script writes its layouts there."""
+    run = _current.get()
+    return run.out if run is not None else default
+
+
+def _adopted(args, kwargs):
+    """A layout read from a file stands in a node of its own. Where a step is given a design,
+    every layout beside it that is not in the design's hierarchy is stood in the design's root
+    (``ops.stand_in``), so judge, checks, covers and the rest all take a loaded layout."""
+    from ..design.model import Design
+    from ..layout.record import Layout
+    design = next((a for a in (*args, *kwargs.values()) if isinstance(a, Design)), None)
+    if design is None or not any(isinstance(a, Layout) for a in (*args, *kwargs.values())):
+        return args, kwargs
+    from ..layout.ops import stand_in
+    fix = lambda a: stand_in(design, a) if isinstance(a, Layout) else a
+    return tuple(fix(a) for a in args), {k: fix(v) for k, v in kwargs.items()}
+
+
 def step(name: str, *, save: bool = True, judged: bool = False):
     """Wrap a step function for the run context. ``save=False`` for steps that are reports
     (pictures, V9) or that write files."""
     def wrap(fn):
         @functools.wraps(fn)
         def call(*args, **kwargs):
+            args, kwargs = _adopted(args, kwargs)
             run = current()
             if run is None:
                 return fn(*args, **kwargs)                      # B21
