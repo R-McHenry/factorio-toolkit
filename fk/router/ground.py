@@ -92,3 +92,39 @@ def _choose_edge(design, layout, cat, conn, anchor, taken, cellsets=None):
         if best is None or d < best[0]:
             best = (d, c)
     return None if best is None else (best[1], side)
+
+
+def pose(design, options, node, cat, lay, flat, stand, out):
+    """The ground of call ``out`` (``Carried``): the cells blocked (Z5, M14), the layout's box
+    and the search's bounds, and the cells outside the nets' scopes inside the bounds blocked
+    but where an end stands (I1, M13). (``crossing.to_carried``'s ground block, as it was.)"""
+    blocked = set(options.keep_off) | _leaf_area_cells(design, node)
+    out.blocked = frozenset(blocked)
+    box = None
+    for e in lay.entities.values():
+        b = cat.box(e.name, e.piece.xy(node), e.piece.dir(node))
+        box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]),
+                                     max(box[2], b[2]), max(box[3], b[3]))
+    pts = [p for g in out.groups.values() for c in g.conns for p in (
+        [c.cells[0]] if c.cells else ([c.edge[0]] if c.edge else []))]
+    for x, y in pts:
+        box = (x, y, x, y) if box is None else (min(box[0], x), min(box[1], y),
+                                                max(box[2], x), max(box[3], y))
+    box = box or (0, 0, 0, 0)
+    lay.box = tuple(box)
+    out.bounds = (box[0] - _MARGIN, box[1] - _MARGIN, box[2] + _MARGIN, box[3] + _MARGIN)
+    # I1, M13, M14: a route piece is owned by its net, and a net stands in the module it is
+    # written in: no piece is laid outside the stated area of that module (the design's own box
+    # for a net of the top level). The cells past it inside the search's bounds are ground, all
+    # but the cells an end of the call stands on (a stand-in across an edge port of the box)
+    allowed = _scope_cells(design, [g.scope for g in out.groups.values()], node)
+    if allowed is not None:
+        ends_at = set()
+        for e in lay.entities.values():
+            if e.key in stand or e.key in flat.machines:
+                ends_at |= set(C.box_cells(cat.box(e.name, e.piece.xy(node), e.piece.dir(node))))
+        x0, y0, x1, y1 = out.bounds
+        outside = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
+                   if (x, y) not in allowed and (x, y) not in ends_at}
+        out.blocked = frozenset(set(out.blocked) | outside)
+

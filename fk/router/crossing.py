@@ -58,7 +58,9 @@ from ..judge import flat as flatmod
 from .problem import Carried, Stopped, _FNet, _Flat, _Inst, _Machine
 from .ground import (_MARGIN, _area_cells, _choose_edge, _leaf_area_cells, _scope_cells,
                      _unit_cells)
+from .ground import pose as _pose_ground
 from .settings import _hands_allow, settings_of
+from .settings import pose as _pose_settings
 from .readings import _JUDGED, _JUDGED_MAX, _attr_word, _layout_sig, judge_net, net_met
 from .answer import (_HAND, _PRICE, _lane_alias, _owner_nets, _part_renamed, _project_entity,
                      _renamed, from_carried)
@@ -243,59 +245,10 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     out.asks = _ask_table(flat, rows, out.groups)
 
     # the ground ---------------------------------------------------------------------------------
-    blocked = set(options.keep_off) | _leaf_area_cells(design, node)
-    out.blocked = frozenset(blocked)
-    box = None
-    for e in lay.entities.values():
-        b = cat.box(e.name, e.piece.xy(node), e.piece.dir(node))
-        box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]),
-                                     max(box[2], b[2]), max(box[3], b[3]))
-    pts = [p for g in out.groups.values() for c in g.conns for p in (
-        [c.cells[0]] if c.cells else ([c.edge[0]] if c.edge else []))]
-    for x, y in pts:
-        box = (x, y, x, y) if box is None else (min(box[0], x), min(box[1], y),
-                                                max(box[2], x), max(box[3], y))
-    box = box or (0, 0, 0, 0)
-    lay.box = tuple(box)
-    out.bounds = (box[0] - _MARGIN, box[1] - _MARGIN, box[2] + _MARGIN, box[3] + _MARGIN)
-    # I1, M13, M14: a route piece is owned by its net, and a net stands in the module it is
-    # written in: no piece is laid outside the stated area of that module (the design's own box
-    # for a net of the top level). The cells past it inside the search's bounds are ground, all
-    # but the cells an end of the call stands on (a stand-in across an edge port of the box)
-    allowed = _scope_cells(design, [g.scope for g in out.groups.values()], node)
-    if allowed is not None:
-        ends_at = set()
-        for e in lay.entities.values():
-            if e.key in stand or e.key in flat.machines:
-                ends_at |= set(C.box_cells(cat.box(e.name, e.piece.xy(node), e.piece.dir(node))))
-        x0, y0, x1, y1 = out.bounds
-        outside = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
-                   if (x, y) not in allowed and (x, y) not in ends_at}
-        out.blocked = frozenset(set(out.blocked) | outside)
+    _pose_ground(design, options, node, cat, lay, flat, stand, out)
 
     # settings -----------------------------------------------------------------------------------
-    scopes = [(g.name, g.scope) for g in out.groups.values()]
-    base = settings_of(options, "", "")
-    ns = {"": base}
-    for net, scope in scopes:
-        s = settings_of(options, net, scope)
-        if s != base:
-            ns[net] = s
-    out.net_settings = ns
-    out.hands_allow = _hands_allow(options, scopes)
-    tiers = [t for n, s in scopes for t in options.effort.of(n, s).tier]
-    out.ug = next((t for t in ("turbo", "blue", "red") if t in tiers), "yellow")
-    # going underground is off (P2) for a net whose effort does not ask for it. The search is
-    # priced off tunnels, and `from_carried` takes a route that still tunnels as not found: the
-    # carried search has no way to refuse a tunnel outright
-    out.no_ground = frozenset(n for n, s in scopes if not options.effort.of(n, s).ground)
-    if out.no_ground:
-        out.costs = {"ug": 1000.0}
-    # an inserter moving a net along (a carry hand) passes what one inserter passes (N2)
-    hand = max(cat.inserter_throughput(n) for n in ("fast-inserter", "inserter")
-               if cat.has_entity(n))
-    if any(g.total > hand for g in out.groups.values()):
-        out.costs = dict(out.costs, carry=None, long_carry=None)
+    _pose_settings(options, cat, out)
     return out
 
 
