@@ -863,6 +863,7 @@ One net's grade on the three things (J1).
 | `where` | `str` | `''` |
 | `sushi` | `bool` | `False` |
 | `limit` | `str | None` | `None` |
+| `shared` | `tuple` | `()` |
 
 ### `Verdict`
 
@@ -1044,6 +1045,7 @@ Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeR
 | `unmoved` | `tuple` | `()` |
 | `arrived` | `tuple` | `()` |
 | `jams` | `tuple` | `()` |
+| `steady` | `bool | None` | `None` |
 
 ### `Plan`
 
@@ -1203,10 +1205,10 @@ One call gives a terrain file's contents as documented data (Z3).
 ### `measure`
 
 ```python
-measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 20, terrain=None, research=None) -> Measurement
+measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 120, terrain=None, research=None) -> Measurement
 ```
 
-The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``); ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line names the force.
+The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``place``); ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line names the force.
 
 ### `force`
 
@@ -1227,10 +1229,10 @@ The force the build stated, or None.
 ### `lua_mode`
 
 ```python
-lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None, research=None, hands=False) -> Measurement
+lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None, research=None) -> Measurement
 ```
 
-Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the force's (``Oracle``; None: the force the build stated, F2); the first line names the force. ``hands`` (a trial, off by default: O6 says the script moves into the consumer itself): a machine the player's own inserters feed or empty is fed onto what they pick from and emptied from where they drop, so only routes are replaced; which belt of a machine's several gets which item is not known, so an item may land on the wrong one.
+Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the force's (``Oracle``; None: the force the build stated, F2); the first line names the force. The script moves items into and out of each machine itself, past every inserter, the player's included: the separation is between the machines that process and the connectors, and inserters are always the router's (the owner, 2026-12-13).
 
 ## Constants
 
