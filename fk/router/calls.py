@@ -118,6 +118,8 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     else:
         urec = UnitRec(unit, key[:16], hull=(), nets=())
     recs += list(rows)
+    served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
+    layout_out = crossing.retier(layout_out, list(mine.values()), options, catalog, served)
     for r in rows:
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))
     before_routes = tuple(r for r in (_before.routes if _before else ())

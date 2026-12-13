@@ -9,6 +9,16 @@ local FREE = @FREE@
 local res = {built = 0, revived = 0, failed = 0, filled = 0, marked = {}}
 local function say() rcon.print(helpers.table_to_json(res)) end
 if not s or not f then res.err = 'no surface or force' say() return end
+if FREE then
+  -- a paste builds only on generated ground, and a new lab surface has none: generate exactly
+  -- the chunks under the area (a few chunks: well under a second)
+  for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
+    for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
+      if not s.is_chunk_generated({cx, cy}) then s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
+    end
+  end
+  s.force_generate_chunk_requests()
+end
 local inv = game.create_inventory(1)
 inv.insert{name = 'blueprint'}
 local stack = inv[1]

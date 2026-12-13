@@ -20,6 +20,9 @@ from .table import AskTable
 __all__ = ["asks"]
 
 
+from ..design.model import DRIVER
+
+
 def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> AskTable:
     """The ask table of a design."""
     # TEST: A1 a figure is a capacity requirement: it does not change with what else is routed
@@ -41,26 +44,91 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
             rates[key] = nominal.machine_rates(design.layout, design.layout.entities[key], catalog)
         return rates[key]
     rows, nets, found, lines = [], [], [], []
+    # Where nets meet at a port (J7), the port passes on what stands behind it: as a driver of
+    # one net it has the supply of the net it is a consumer of, and as a consumer the need of
+    # the net it drives. So a net that only joins module boundaries still has P1's figures.
+    as_driver, as_consumer = {}, {}
+    for np, n in design.nets.items():
+        for c in n.connections:
+            (as_driver if c.role == DRIVER else as_consumer).setdefault(c.port, []).append(np)
+
+    def stated(np, c):
+        """A connection's own figure where one is stated: (True, figure) or (False, None)."""
+        port = design.ports.get(c.port)
+        if np in idle or (port is not None and port.machine in idle):           # Y11
+            return True, 0.0
+        if c.rate is not None:                                                  # A5
+            return True, float(c.rate)
+        duty = c.duty if c.duty is not None else 1.0
+        if port is not None and port.machine and not port.rate_written:         # M20, A2
+            r = machine(port.machine)       # the machine's rate of what this connection carries
+            return True, sum(abs(r.get(i.split("@")[0], 0.0)) for i in c.items) * duty
+        if port is not None and port.rate is not None:                          # A5
+            return True, float(port.rate) * duty
+        return False, None
+
+    memo = {}
+
+    def supply(np, seen=()):
+        """What a net's drivers can put into it: a sum, or None where a source has no rate."""
+        if ("s", np) in memo:
+            return memo["s", np]
+        total = 0.0
+        for c in design.nets[np].drivers():
+            v = out_of(np, c, seen + (np,))
+            if v is None:
+                total = None
+                break
+            total += v
+        memo["s", np] = total
+        return total
+
+    def need(np, seen=()):
+        """What a net's consumers need of it; one with no need of its own adds nothing."""
+        if ("n", np) in memo:
+            return memo["n", np]
+        total = sum(need_of(np, c, seen + (np,)) or 0.0
+                    for c in design.nets[np].consumers() if not c.intermittent)
+        memo["n", np] = total
+        return total
+
+    def out_of(np, c, seen=()):
+        ok, v = stated(np, c)
+        if ok:
+            return v
+        ups = [m for m in as_consumer.get(c.port, ()) if m != np and m not in seen]
+        if not ups:
+            # a module's own edge port that nothing outside feeds brings nothing in; a port on
+            # an entity (a chest) or an end of the design itself is a source with no rate (P1)
+            port = design.ports.get(c.port)
+            inner = port is not None and port.kind == "edge" and port.instance and \
+                design.nets[np].scope == port.instance
+            return 0.0 if inner else None
+        got = [supply(m, seen) for m in ups]
+        return None if any(g is None for g in got) else sum(got)
+
+    def need_of(np, c, seen=()):
+        ok, v = stated(np, c)
+        if ok:
+            return v
+        downs = [m for m in as_driver.get(c.port, ()) if m != np and m not in seen]
+        if not downs:
+            return None
+        return sum(need(m, seen) for m in downs)
+
     for path in sorted(design.nets):
         net = design.nets[path]
         own, from_port = {}, set()
         for c in net.connections:
-            port = design.ports.get(c.port)
-            if path in idle or (port is not None and port.machine in idle):   # Y11
-                own[c.port] = 0.0
-            elif c.rate is not None:                                            # A5
-                own[c.port] = float(c.rate)
-            elif port is not None and port.machine and not port.rate_written:   # M20, A2
-                # the machine's rate of what this connection carries on this net
-                r = machine(port.machine)
-                own[c.port] = sum(abs(r.get(i.split("@")[0], 0.0)) for i in c.items) \
-                    * (c.duty if c.duty is not None else 1.0)
-                from_port.add(c.port)
-            elif port is not None and port.rate is not None:                    # A5
-                own[c.port] = float(port.rate) * (c.duty if c.duty is not None else 1.0)
-                from_port.add(c.port)
+            ok, v = stated(path, c)
+            if ok:
+                own[c.port] = v
+                port = design.ports.get(c.port)
+                if c.rate is None and path not in idle and not (port and port.machine in idle):
+                    from_port.add(c.port)
             else:
-                own[c.port] = None
+                own[c.port] = out_of(path, c, (path,)) if c.role == DRIVER \
+                    else need_of(path, c, (path,))
         got = policy(net, own)
         nets.append(AskNet(path, float(got["total"]), got["supply"], got["need"]))
         for c in sorted(net.connections, key=lambda c: c.port):

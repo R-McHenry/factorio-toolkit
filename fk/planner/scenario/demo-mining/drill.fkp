@@ -1,0 +1,5 @@
+fkp 3 drill
+e d electric-mining-drill 2,2 E
+e c wooden-chest 4,2
+e p small-electric-pole 4,1
+e power electric-energy-interface 6,1

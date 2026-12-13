@@ -76,6 +76,7 @@ class _Elab:
         self.data = {}                  # path -> mapping
         self.stacks = {}                # stack path -> n
         self.blank = set()              # ports written with no items
+        self.ways = []                  # (port, role, net scope, line, file): G15, checked last
 
     # -- findings and values -----------------------------------------------------------------
 
@@ -327,24 +328,29 @@ class _Elab:
         if isinstance(n, X.Unset) or isinstance(cell, X.Unset):
             return
         base, mfile, mod, kargs = self.resolve_kind(str(cell), (), scope)
-        if base != "module" or not isinstance(n, int) or n < 1:
-            self.find("stack", cpath, "a Stack takes cell=<a module> and n=<a count of 1 or more>",
+        if base != "module" or not isinstance(n, int) or isinstance(n, bool) or n < 0:
+            self.find("stack", cpath, "a Stack takes cell=<a module> and n=<a count>",
                       st.line, file, advice=f"{st.name} = Stack<cell=Module, n=4> @(x, y)")
             return
-        cell_vals = {k: v for k, v in vals.items() if k not in ("cell", "n")}
+        cell_vals = {k: v for k, v in vals.items() if k not in ("cell", "n", "along")}
+        along = vals.get("along")
         for k, v in kargs.items():
             cell_vals.setdefault(k, self.value(v, {}))
         self.instances[cpath] = M.Instance(
             cpath, M.STACK, mod.name, (("n", n),), parent or None, at, None, st.line, file,
             data=Frozen(self.data.get(cpath, {})))
         self.stacks[cpath] = n
+        if n == 0:                      # a Stack of none: it stands, and holds nothing (M21)
+            return
         # cell 0 first: the step to the next cell follows from its mating ports (M21)
         c0 = child.child("0", 0, 0, 0)
         self.module_instance("0", mod, mfile, f"{cpath}/0", cpath, c0, Transform(), cell_vals,
                              st.line)
         ports0 = [p for p in self.ports.values() if p.instance == f"{cpath}/0"]
         pairs, found = stackmod.mating(ports0, c0)
-        step, found2 = stackmod.step_of(pairs, c0)
+        step, forward, found2 = stackmod.step_of(pairs, c0, along if isinstance(along, str) else None)
+        if n == 1:                      # one cell needs no step, so no mating either
+            return
         for msg in found + found2:
             self.find("stack", cpath, msg, st.line, file)
         if step is None:
@@ -356,8 +362,9 @@ class _Elab:
                                  Transform(k * dx, k * dy, 0), cell_vals, st.line)
         for i, (out, inn) in enumerate(pairs):                  # one net for each mated pair
             for k in range(n - 1):
-                a = f"{cpath}/{k}.{out.name}"
-                b = f"{cpath}/{k + 1}.{inn.name}"
+                # forward: cell k's out meets cell k+1's in; backward: cell k+1's out, cell k's in
+                a = f"{cpath}/{k if forward[i] else k + 1}.{out.name}"
+                b = f"{cpath}/{k + 1 if forward[i] else k}.{inn.name}"
                 items = tuple(i for lane in out.items for i in lane)
                 np = f"{cpath}/mate{i}.{k}"
                 self.nets[np] = M.Net(np, cpath, (M.Connection(a, M.DRIVER, items, line=st.line),
@@ -521,12 +528,7 @@ class _Elab:
                         self.find("port-kind", pp, f"a {port.kind} port is not a connection of a "
                                   "net", st.line, file)
                         continue
-                    own = port.instance == path
-                    want = ("in" if role == M.DRIVER else "out") if own else \
-                           ("out" if role == M.DRIVER else "in")
-                    if port.way and port.way != want:           # G15
-                        self.find("direction", pp, f"{pp} is an {port.way} port, written here as "
-                                  f"a {role}", st.line, file, warning=True)
+                    self.ways.append((pp, role, path, st.line, file))
                     conns.append(M.Connection(pp, role, tuple(i for lane in port.items for i in lane),
                                               rate, c.intermittent,
                                               None if duty is None else float(duty), st.line))
@@ -557,6 +559,19 @@ class _Elab:
                     parent[drop] = keep
         for n in list(self.nets):
             self.nets[n] = dataclasses.replace(self.nets[n], joined=top(n))
+
+    def directions(self):
+        """G15: a port's own word against the role it is written in. Seen from inside its
+        module, a boundary port turns round (its ``in`` drives the nets inside); a port that
+        stands on a machine of the module's own Literal does not: it is the machine's."""
+        for pp, role, scope, line, file in self.ways:
+            port = self.ports[pp]
+            inside = port.instance == scope and port.machine is None
+            want = ("in" if role == M.DRIVER else "out") if inside else \
+                   ("out" if role == M.DRIVER else "in")
+            if port.way and port.way != want:
+                self.find("direction", pp, f"{pp} is an {port.way} port, written here as "
+                          f"a {role}", line, file, warning=True)
 
     def narrow(self):
         """What a connection carries on its net (N1). A port written with no items takes them
@@ -649,6 +664,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     if ".power" not in el.ports:
         el.ports[".power"] = M.Port(".power", M.POWER, "", "power")               # M19
     el.on_machines(Layout(name=name, node=el.root, entities=dict(el.entities)))
+    el.directions()
     el.join()
     el.narrow()
     el.unmated()

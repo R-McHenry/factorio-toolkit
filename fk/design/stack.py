@@ -22,31 +22,49 @@ def mating(ports, node) -> tuple:
     """The mating pairs of a cell module's ports: ``([(out port, in port), ...], [messages])``.
 
     Two pinned edge ports mate when one is ``out`` and the other ``in``, they carry the same
-    items, and they stand on opposite sides (the out port's side faces the in port's).
+    items, and they stand on opposite sides. Where several ``in`` ports could take an ``out``
+    port, the one straight across (the step moves along the side's own direction only) is its
+    mate.
     """
     edge = [p for p in ports if p.kind == "edge" and p.edge is not None]
     outs = sorted((p for p in edge if p.way == "out"), key=lambda p: p.name)
     ins = sorted((p for p in edge if p.way == "in"), key=lambda p: p.name)
     pairs, used = [], set()
     for o in outs:
-        (_, oside) = o.edge.at(node)
+        (ox, oy), oside = o.edge.at(node)
+        sx, sy = C.side_step(oside)
+        cands = []
         for i in ins:
             if i.path in used:
                 continue
-            (_, iside) = i.edge.at(node)
+            (ix, iy), iside = i.edge.at(node)
             if iside == C.turn_side(oside, 2) and i.items == o.items:
-                pairs.append((o, i))
-                used.add(i.path)
-                break
+                dx, dy = ox + sx - ix, oy + sy - iy
+                across = dx * sy - dy * sx          # 0 when the step is along the side's normal
+                cands.append((across != 0, abs(across), i.name, i))
+        if cands:
+            i = min(cands)[3]
+            pairs.append((o, i))
+            used.add(i.path)
     msgs = [] if pairs else ["the cell module has no mating pair of ports (an out and an in "
                              "edge port with the same items on opposite sides): the step "
                              "between cells is unknown (M21)"]
     return pairs, msgs
 
 
-def step_of(pairs, node) -> tuple:
-    """The step from one cell to the next, ``((dx, dy) or None, [messages])``, in the Stack's own
-    cells. Every pair must give the same step."""
+def step_of(pairs, node, along: str | None = None) -> tuple:
+    """The step from one cell to the next: ``((dx, dy) or None, [forward, ...], [messages])``,
+    in the Stack's own cells.
+
+    A pair's own step is the move that puts the next cell's ``in`` port on this cell's ``out``
+    port. Every pair must give the same step, or its exact opposite: a pair whose step is the
+    opposite mates backwards (cell k+1's ``out`` meets cell k's ``in``), as a belt that runs
+    against the others does. ``forward`` says, for each pair, which way it mates.
+
+    ``along`` names the port the Stack grows across: cell k+1 stands across that port's edge of
+    cell k. Naming an ``in`` port grows the Stack upstream, so the end that items leave by stays
+    where it is as cells are added. With no ``along`` every pair must give one step.
+    """
     steps = []
     for o, i in pairs:
         (ox, oy), oside = o.edge.at(node)
@@ -54,13 +72,36 @@ def step_of(pairs, node) -> tuple:
         sx, sy = C.side_step(oside)
         steps.append((ox + sx - ix, oy + sy - iy))     # next cell's in edge on this cell's out edge
     if not steps:
-        return None, []
-    if len(set(steps)) > 1:
-        return None, ["the mating pairs give different steps between cells: "
-                      + ", ".join(f"{o.name}->{i.name} {s}" for (o, i), s in zip(pairs, steps))]
-    if steps[0] == (0, 0):
-        return None, ["the mating gives a step of (0, 0)"]
-    return steps[0], []
+        return None, [], []
+    base = None
+    if along is not None:
+        for (o, i), s in zip(pairs, steps):
+            if o.name == along:
+                base = s
+            elif i.name == along:
+                base = (-s[0], -s[1])
+        if base is None:
+            return None, [], [f"along={along}: no mating port of the cell has that name; the "
+                              "mating ports are " + ", ".join(sorted(
+                                  p.name for pair in pairs for p in pair))]
+    else:
+        base = steps[0]
+        if len(set(steps)) > 1:
+            return None, [], ["the mating pairs give different steps between cells: "
+                              + ", ".join(f"{o.name}->{i.name} {s}" for (o, i), s in zip(pairs, steps))
+                              + "; write along=<port> to say which port the Stack grows across"]
+    if base == (0, 0):
+        return None, [], ["the mating gives a step of (0, 0)"]
+    forward = []
+    for (o, i), s in zip(pairs, steps):
+        if s == base:
+            forward.append(True)
+        elif s == (-base[0], -base[1]):
+            forward.append(False)
+        else:
+            return None, [], [f"the pair {o.name}->{i.name} gives the step {s}, neither {base} "
+                              "nor its opposite"]
+    return base, forward, []
 
 
 def index(ref_index, n: int) -> tuple:
@@ -74,4 +115,5 @@ def index(ref_index, n: int) -> tuple:
 
 # TEST: M21 the step between cells follows from the mating and from nothing else
 # TEST: M21 a Stack turned by rot r grows from its origin, turned
+# TEST: M21 along=<an in port> grows upstream; a pair that runs against the others mates backwards
 # TEST: M22 s[k].p, s[-1].p and s[*].p; an unmated, unnamed port is a warning

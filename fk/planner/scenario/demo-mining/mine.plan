@@ -1,0 +1,5 @@
+[ game --file ore.lua
+  a: paste drill.fkp @0,0
+  when built:a and flow iron-ore >= 0.4/s
+  at +2m
+  stop "ok" ]

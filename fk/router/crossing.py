@@ -379,9 +379,9 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                                   + " end of the net could be placed")
             continue
         eff = options.effort.of(g.name, g.scope)
-        lane_rate = cat.belt_throughput("transport-belt") / 2.0
-        if eff.width and g.total > lane_rate:
-            fn.width = max(2, int(math.ceil(g.total / lane_rate - 1e-9)))
+        lane_rate = _top_rate(cat, eff) / 2.0
+        if eff.width and g.total > lane_rate * 2:
+            fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)))
         if eff.lanes:
             lanes = {c.lane for c in g.conns if c.lane}
             fn.lane = lanes.pop() if len(lanes) == 1 else None
@@ -429,7 +429,57 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     out.ug = next((t for t in ("turbo", "blue", "red") if t in tiers), "yellow")
     if not all(options.effort.of(n, s).ground for n, s in scopes) and scopes:
         out.costs = {"ug": 1000.0}
+    # an inserter moving a net along (a carry hand) passes what one inserter passes (N2)
+    hand = max(cat.inserter_throughput(n) for n in ("fast-inserter", "inserter")
+               if cat.has_entity(n))
+    if any(g.total > hand for g in out.groups.values()):
+        out.costs = dict(out.costs, carry=None, long_carry=None)
     return out
+
+
+# -- belt tiers (P2) ------------------------------------------------------------------------------
+
+_TIER_PREFIX = ("", "fast-", "express-", "turbo-")
+
+
+def _tiers(cat, eff):
+    """The belts the effort allows, slowest first: the lowest and every ``Effort.tier`` name."""
+    names = ["transport-belt"] + [t for t in eff.tier if t != "transport-belt"]
+    return sorted(set(names), key=lambda n: cat.belt_throughput(n))
+
+
+def _top_rate(cat, eff):
+    return max(cat.belt_throughput(n) for n in _tiers(cat, eff))
+
+
+def retier(layout, groups, options, cat, nets):
+    """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
+    the slowest allowed tier that carries what the net asks of one belt (P2: tiers beyond the
+    lowest only when the effort names them; S3: the player's pieces are never changed)."""
+    swaps = []
+    for g in groups:
+        if g.name not in nets:
+            continue
+        eff = options.effort.of(g.name, g.scope)
+        if not eff.tier:
+            continue
+        top = _top_rate(cat, eff)
+        belts = max(1, int(math.ceil(g.total / top - 1e-9))) if eff.width else 1
+        need = g.total / belts
+        tiers = _tiers(cat, eff)
+        pick = next((n for n in tiers if cat.belt_throughput(n) >= need - 1e-9), tiers[-1])
+        pre = pick[:-len("transport-belt")]
+        for e in layout.route_of(g.name):
+            if e.owned_by == "player":
+                continue
+            kind = next((k for k in ("underground-belt", "splitter", "transport-belt")
+                         if e.name.endswith(k)), None)
+            if kind is None:
+                continue
+            name = pre + kind
+            if name != e.name and cat.has_entity(name):
+                swaps.append(Entity(e.key, name, e.piece, e.attrs))
+    return layout.with_entities(add=swaps) if swaps else layout
 
 
 # -- ends the player's own pieces already serve ---------------------------------------------------
@@ -457,7 +507,9 @@ def _belts_of(g, key, drivers):
         return out
     if drivers:
         for ins, via in g.succ.get(key, ()):
-            if via == "pickup":
+            if via == "mine" and g.nodes[ins].carrier:          # a drill drops on a belt itself
+                out.add(ins)
+            elif via == "pickup":
                 out |= {b for b, v in g.succ.get(ins, ()) if v == "drop" and g.nodes[b].carrier}
     else:
         for ins, via in g.pred.get(key, ()):
@@ -846,8 +898,8 @@ def route_unit(design, layout, table, unit: str, nets, records, options, stop=No
     res, landed, stopped = _call(car, options, stop, progress)
     new, recs, found = from_carried(car, res, landed, unit, plan, stopped)
     # a net grown around what stood that failed is laid again from nothing (S2)
-    again = [r.net for r in recs if r.state == FAILED and plan is not None
-             and plan.word(r.net) == st.GROW and r.net in car.patch]
+    again = [r.net for r in recs if plan is not None and plan.word(r.net) == st.GROW
+             and ((r.state == FAILED and r.net in car.patch) or r.state == KEPT)]
     if again and not stopped:
         plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in again else w, why)
                                                for n, w, why in plan.nets))

@@ -1,0 +1,41 @@
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.7s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage s1: verdict: complete
+stage s1: iron asked 5.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.2s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage s2: verdict: complete
+stage s2: iron asked 15.00/s of 45/s
+elaborate: 0 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 10.1s
+judge: 2 findings, 2.5s
+cover_robots: 0 findings, 0.2s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage s3: verdict: complete
+stage s3: iron asked 26.62/s of 45/s
+elaborate: 0 findings, 1.0s
+asks: 2 findings, 0.4s
+route: 0 findings, 30.9s
+judge: 2 findings, 4.7s
+cover_robots: 0 findings, 0.1s
+cover_power: 1 findings, 0.1s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+stage s4: verdict: complete
+stage s4: iron asked 45.00/s of 45/s
+verdict: complete

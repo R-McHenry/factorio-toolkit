@@ -1,0 +1,18 @@
+:48: no-rate smelter/1.n_out: a consumer of smelter/1/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/1.n_out)
+:49: no-rate smelter/1.s_out: a consumer of smelter/1/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/1.s_out)
+no-rate smelter/1.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+no-rate smelter/1.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+:48: no-rate smelter/5.n_out: a consumer of smelter/5/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/5.n_out)
+:49: no-rate smelter/5.s_out: a consumer of smelter/5/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/5.s_out)
+no-rate smelter/5.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+no-rate smelter/5.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+:48: no-rate smelter/11.n_out: a consumer of smelter/11/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/11.n_out)
+:49: no-rate smelter/11.s_out: a consumer of smelter/11/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/11.s_out)
+no-rate smelter/11.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+no-rate smelter/11.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+:48: no-rate smelter/17.n_out: a consumer of smelter/17/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/17.n_out)
+:49: no-rate smelter/17.s_out: a consumer of smelter/17/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/17.s_out)
+no-rate smelter/17.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+no-rate smelter/17.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+unserved ~iron/i18: not in the supply area of a pole of power net 0
+unserved ~iron/i18: not in the supply area of a pole

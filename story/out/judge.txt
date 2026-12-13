@@ -1,0 +1,3 @@
+net iron: complete, 55.4/s of 45/s
+net ore: complete, 45/s of 45/s
+verdict: complete

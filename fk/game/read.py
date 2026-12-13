@@ -122,11 +122,34 @@ def _wires(rows, at_pos) -> tuple:
         ea = ka + ("." + ca[1] if ca[1] else "")
         eb = kb + ("." + cb[1] if cb[1] else "")
         a, b = sorted((ea, eb), key=natural_key)
-        out.add(WireRec(str(net) if (ca[0] == "copper" and net is not None) else "", ca[0], a, b))
+        out.add(WireRec(str(net) if (ca[0] == "copper" and net not in (None, False)) else "", ca[0], a, b))
     return tuple(sorted(out, key=lambda w: (w.colour, natural_key(w.a), natural_key(w.b))))
 
 
 # -- attributes: the blueprint's fields as the layout's attrs ---------------------------------------
+
+#: control behaviour fields the game lists for a machine nobody set a behaviour on (measured on
+#: 2.1.27): a field at its default says nothing, so a reading leaves it out
+_CB_DEFAULT = {
+    "circuit_condition": {"comparator": "<", "constant": 1},
+    "circuit_enabled": False,
+    "circuit_read_hand_contents": False,
+    "circuit_contents_read_mode": 0,
+    "stack_control_input_signal": {"type": "virtual", "name": "signal-S"},
+}
+
+
+def _plain(bp: dict) -> dict:
+    """The blueprint fields of a row without a control behaviour that is all defaults."""
+    cb = bp.get("control_behavior")
+    if not isinstance(cb, dict):
+        return bp
+    rest = {k: v for k, v in cb.items() if _CB_DEFAULT.get(k, object()) != v}
+    out = {k: v for k, v in bp.items() if k != "control_behavior"}
+    if rest:
+        out["control_behavior"] = rest
+    return out
+
 
 def attrs_of(items, catalog) -> list:
     """The layout attrs of each ``(row, cell, d)``: the blueprint fields of its row, through
@@ -134,7 +157,7 @@ def attrs_of(items, catalog) -> list:
     codec reads (recipe, quality, ``ug``, the rest as ``config`` JSON)."""
     ents = []
     for i, (row, cell, d) in enumerate(items, 1):
-        e = dict(row.get("bp") or {})
+        e = dict(_plain(row.get("bp") or {}))
         e.update(entity_number=i, name=row["n"],
                  position={"x": row["x"], "y": row["y"]})
         if d:

@@ -1,0 +1,4 @@
+# an assembler at the origin; its product goes north-east to a provider chest
+m: $entity 0,0 recipe=$recipe
+take: inserter 1,-2 S
+store: passive-provider-chest 1,-3

@@ -6,6 +6,13 @@ if not s or not f then rcon.print('no surface or force') return end
 local FREE = @FREE@
 local spec = {name = @NAME@, position = {@GX@, @GY@}, direction = @D@, force = f, raise_built = false}
 @EXTRA@
+if FREE then
+  local cx, cy = math.floor(@GX@ / 32), math.floor(@GY@ / 32)
+  if not s.is_chunk_generated({cx, cy}) then
+    s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0)
+    s.force_generate_chunk_requests()
+  end
+end
 if not FREE then
   spec.inner_name = spec.name
   spec.name = 'entity-ghost'

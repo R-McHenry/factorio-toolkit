@@ -6,3 +6,6 @@ __pycache__/
 prototype/
 *.pyd
 native/fkroute/target/
+
+# private game servers of the planner
+.game/

@@ -1,0 +1,8 @@
+# the collector under one drill column: seven express belts running east
+express-transport-belt -3,0 E
+express-transport-belt -2,0 E
+express-transport-belt -1,0 E
+express-transport-belt 0,0 E
+express-transport-belt 1,0 E
+express-transport-belt 2,0 E
+express-transport-belt 3,0 E

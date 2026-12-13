@@ -1,0 +1,55 @@
+# The story: an iron factory that grows, and a mall it drives.
+#
+# Free on the lab surface: copper, stone, electricity, robots, a beacon and modules, and the
+# machines themselves. Belted: iron. Drills mine ore in columns (`cols` columns of `drills`
+# pairs on each side of the collector), the smelter turns it to plates (`quads` cells of four
+# furnaces), and the plates drive every machine of the mall. There is one iron net.
+#
+# The build script (build.py) gives the parameters for each stage of the growth; the plan
+# (plan.txt) pastes the stages in a game. The story ends with 45/s of iron, 1.5 red belts,
+# leaving the smelter on its two red belts.
+import DrillColumn, SmeltQuad, Maker, RobotMaker, Supply, Booster, Free from "cells.fk"
+
+param cols = 1
+param drills = 2
+param quads = 2
+param maker = assembling-machine-1
+param beacons = 0
+param boost = []
+param none = []
+
+# The ore field: the collector runs south to the smelter; columns are added to the north.
+field = Stack<cell=DrillColumn, n=$cols, drills=$drills, along=c_in> @(-5, -14, rot 1)
+
+# The smelter: ore enters at its west end and it grows east; plates leave by the west end.
+smelter = Stack<cell=SmeltQuad, n=$quads, along=n_out> @(0, 0)
+
+# The mall: two rows of makers facing a corridor (y = 0 and 1) the iron comes down.
+gear1 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none> @(-12, -3)
+gear2 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none> @(-16, -3)
+gear3 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none> @(-20, -3)
+pipe = Maker<entity=$maker, recipe=pipe, boost=$boost> @(-24, -3)
+beacon = Stack<cell=Booster, n=$beacons> @(-28, -3)
+stick = Maker<entity=$maker, recipe=iron-stick, boost=$boost> @(-32, -3)
+cable = RobotMaker<entity=$maker, recipe=copper-cable, want1=copper-plate, boost=$none> @(-36, -3)
+
+gear4 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none> @(-12, 4, rot 2)
+gear5 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none> @(-16, 4, rot 2)
+gear6 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none> @(-20, 4, rot 2)
+belt = RobotMaker<entity=$maker, recipe=transport-belt, want1=iron-gear-wheel, boost=$boost> @(-24, 4, rot 2)
+hand = RobotMaker<entity=$maker, recipe=inserter, want1=iron-gear-wheel, want2=electronic-circuit, boost=$boost> @(-28, 4, rot 2)
+burner = RobotMaker<entity=$maker, recipe=burner-mining-drill, want1=iron-gear-wheel, want2=stone-furnace, boost=$none> @(-32, 4, rot 2)
+chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, boost=$none> @(-36, 4, rot 2)
+oven = RobotMaker<entity=$maker, recipe=stone-furnace, want1=stone, boost=$none> @(-40, 4, rot 2)
+
+# What is free.
+copper = Supply<item=copper-plate> @(-40, 12)
+stone = Supply<item=stone> @(-35, 12)
+free = Free @(-30, 11)
+
+# Ore: from the field's collector to the smelter's two ore belts.
+net ore any: field[0].c_out -> smelter[0].n_in, smelter[0].s_in
+
+# Iron: the one iron net. The smelter's two plate belts drive every machine of the mall.
+net iron any: smelter[0].a_out, smelter[0].b_out -> gear1.iron, gear2.iron, gear3.iron, pipe.iron, stick.iron,
+  gear4.iron, gear5.iron, gear6.iron, belt.iron, hand.iron, burner.iron, chip.iron

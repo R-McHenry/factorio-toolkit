@@ -21,6 +21,15 @@ local invname = {}
 for k, v in pairs(defines.inventory) do invname[v] = k end
 local connname = {}
 for k, v in pairs(defines.wire_connector_id) do connname[v] = k end
+-- a pole's copper connector and a power switch's left one are one id (2.1): the owner says which
+local function cname(id, owner)
+  local n = connname[id]
+  if n == 'power_switch_left_copper' or n == 'pole_copper' then
+    local t = owner.type == 'entity-ghost' and owner.ghost_type or owner.type
+    return t == 'power-switch' and 'power_switch_left_copper' or 'pole_copper'
+  end
+  return n or id
+end
 
 local function pkey(n, x, y) return string.format('%s@%.2f,%.2f', n, x, y) end
 local function itemname(x)
@@ -108,15 +117,15 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
           local o = w.target.owner
           if w.origin == defines.wire_origin.player and o.valid then
             local on = o.type == 'entity-ghost' and o.ghost_name or o.name
-            local a = {n, e.position.x, e.position.y, connname[id] or id}
-            local b = {on, o.position.x, o.position.y, connname[w.target.wire_connector_id] or w.target.wire_connector_id}
+            local a = {n, e.position.x, e.position.y, cname(id, e)}
+            local b = {on, o.position.x, o.position.y, cname(w.target.wire_connector_id, o)}
             local ka, kb = table.concat(a, '|'), table.concat(b, '|')
             local wk = ka < kb and (ka .. '#' .. kb) or (kb .. '#' .. ka)
             if not wseen[wk] then
               wseen[wk] = true
               local nid = nil
-              if connname[id] == 'pole_copper' and e.electric_network_id then nid = e.electric_network_id end
-              wires[#wires + 1] = {a[1], a[2], a[3], a[4], b[1], b[2], b[3], b[4], nid}
+              if cname(id, e) == 'pole_copper' and e.electric_network_id then nid = e.electric_network_id end
+              wires[#wires + 1] = {a[1], a[2], a[3], a[4], b[1], b[2], b[3], b[4], nid or false}
             end
           end
         end

@@ -96,6 +96,7 @@ class Play:
         self._actions: list = []        # ActionRow, in the order they acted
         self._by_row: dict = {}         # id(State) -> index in _actions
         self._views: list = []
+        self._made: list = []           # [(tick, {item: made})] for flow tests, last 60 s (K3)
         self.root = self._build(plan.body, (), None, 0)
 
     # -- the tree ---------------------------------------------------------------------------
@@ -223,10 +224,36 @@ class Play:
                 k = self._by_row.get(id(s))
                 if k is not None:
                     self._actions[k] = dataclasses.replace(self._actions[k], built=now)
+        earlier = self._history(look, now)
         done = frozenset(n for n, s in self.names.items() if s.done is not None)
         built = frozenset(n for n, s in self.names.items()
                           if s.kind == "action" and s.built is not None)
-        return dataclasses.replace(look, tick=now, done=done, built=built)
+        return dataclasses.replace(look, tick=now, done=done, built=built, earlier=earlier)
+
+    def _flow_items(self) -> frozenset:
+        """The items the plan's flow conditions name."""
+        out = set()
+        for s in self._leaves():
+            cond = getattr(s.item, "cond", None)
+            if cond is not None:
+                out.update(t.subject.partition(" ")[2] for t in C.tests_of(cond)
+                           if t.subject.startswith("flow "))
+        return frozenset(out)
+
+    def _history(self, look: C.Look, now: int) -> tuple:
+        """The earlier looks' made counts a flow reads; this look is kept for the next ones. Kept:
+        every look in the last 60 s and the latest one before that."""
+        items = self._flow_items()
+        if not items:
+            return ()
+        earlier = tuple(e for e in self._made if e[0] < now)
+        self._made = list(earlier) + [(now, {i: look.made.get(i, 0) for i in items})]
+        cut = now - C.FLOW_TICKS
+        old = [e for e in self._made if e[0] <= cut]
+        if len(old) > 1:
+            last = max(old, key=lambda e: e[0])
+            self._made = [e for e in self._made if e[0] > cut or e is last]
+        return earlier
 
     def pending_built(self) -> frozenset:
         """The (cell, name) pairs of what actions laid that is not known to be built yet: a
@@ -329,6 +356,8 @@ class Play:
                         "fired": s.fired, "next_at": s.next_at, "built": s.built,
                         "laid": None if s.laid is None else sorted(
                             [list(c), n] for c, n in s.laid)})
+        if out and self._made:      # the made counts a flow reads ride on the first entry (K8)
+            out[0]["made"] = [[t, m] for t, m in self._made]
         return out
 
     def restore(self, snap, actions=(), views=()):
@@ -349,6 +378,7 @@ class Play:
                     by[t.place] = t
                     if t.name:
                         self.names[t.name] = t
+        self._made = [(int(t), dict(m)) for e in snap for t, m in e.get("made", ())]
         self._actions = list(actions)
         self._views = list(views)
         self._by_row = {}
@@ -378,8 +408,12 @@ def undone_lines(play_: Play) -> tuple:
                                "its condition was never read: " + C.cond_text(s.item.cond)))
         else:
             tick, tests = s.last_look
-            failed = [f"{t} ({v:g})" for t, v, ok in tests if not ok]
-            held = [f"{t} ({v:g})" for t, v, ok in tests if ok]
+            def shown(t, v):
+                if t.startswith("flow "):       # the measured rate (K9)
+                    return f"{t}: {v:.1f}/s" if v == v else f"{t}: no earlier look"
+                return f"{t} ({v:g})"
+            failed = [shown(t, v) for t, v, ok in tests if not ok]
+            held = [shown(t, v) for t, v, ok in tests if ok]
             out.append(head + f"at {hm(tick)} it waited on: {', '.join(failed)}"
                        + (f"; held: {', '.join(held)}" if held else ""))
     return tuple(out)

@@ -7,6 +7,11 @@ Each test keeps what the game read at its last look, for the line a statement ne
 (K9).
 
     made ITEM [OP N]      what the force has made of ITEM (N defaults to >= 1)
+    flow ITEM OP RATE     how fast it is making ITEM now: what it made in the last 60 game
+                          seconds over that time, RATE as ``45/s``, ``2700/min``, ``162000/h``
+                          (a bare number is per second); before 60 s of looks exist, over what
+                          there is since the play's start, and it does not hold with no earlier
+                          look
     used ITEM [OP N]      what it has used
     have ITEM [OP N]      made less used
     stands NAME [OP N]    entities of NAME standing
@@ -29,7 +34,11 @@ __all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of
 
 _OPS = (">=", "<=", "==", "!=", ">", "<")
 _SPLIT = re.compile(r"(>=|<=|==|!=|>|<|=)")
-_KINDS = ("made", "used", "have", "stands", "ghosts", "research", "done", "built", "time")
+_KINDS = ("made", "used", "have", "stands", "ghosts", "research", "done", "built", "time",
+          "flow")
+
+#: the window a flow is measured over: 60 game seconds
+FLOW_TICKS = 3600
 
 
 @dataclass(frozen=True)
@@ -44,6 +53,8 @@ class Look:
     done: frozenset = frozenset()                   # named actions that have acted
     built: frozenset = frozenset()                  # named actions whose paste is built
     ghost_cells: frozenset = frozenset()            # {(cell, name)} of ghosts, for "built"
+    earlier: tuple = ()                             # ((tick, {item: made}), ...) of looks before
+                                                    # this one, for "flow"; the play keeps it
 
 
 @dataclass(frozen=True)
@@ -56,6 +67,8 @@ class Test:
     def text(self) -> str:
         if self.subject.split(" ")[0] in ("research", "done", "built"):
             return self.subject
+        if self.subject.startswith("flow "):
+            return f"{self.subject} {self.op} {self.value:.10g}/s"
         return f"{self.subject} {self.op} {self.value:g}"
 
 
@@ -93,6 +106,18 @@ def _number(word):
         return float(ticks_of(word))
     except ValueError:
         raise ValueError(f"{word!r}: a number, or a time like 8h or 90m") from None
+
+
+_RATE = re.compile(r"([0-9]*\.?[0-9]+(?:e[-+]?[0-9]+)?)(?:/(s|sec|m|min|h|hr))?", re.I)
+_PER = {None: 1.0, "s": 1.0, "sec": 1.0, "m": 60.0, "min": 60.0, "h": 3600.0, "hr": 3600.0}
+
+
+def _rate(word):
+    """``45/s``, ``2700/min``, ``162000/h`` or a bare number -> items per second."""
+    m = _RATE.fullmatch(word or "")
+    if not m:
+        raise ValueError(f"{word!r}: a rate like 45/s, 2700/min or 162000/h")
+    return float(m.group(1)) / _PER[(m.group(2) or "").lower() or None]
 
 
 def parse_cond(tokens, pos: int = 0):
@@ -152,7 +177,7 @@ def parse_cond(tokens, pos: int = 0):
                 raise ValueError(f"{kind} takes a name")
             return Test(f"{kind} {name}", "==", 1)
         name = None
-        if kind in ("made", "used", "have", "stands"):
+        if kind in ("made", "used", "have", "stands", "flow"):
             name = take()
             if name is None or name in ("and", "or", "(", ")") or name in _OPS:
                 raise ValueError(f"{kind} takes an item or entity name")
@@ -165,7 +190,9 @@ def parse_cond(tokens, pos: int = 0):
             w = take()
             if w is None:
                 raise ValueError(f"{subject} {op} takes a number")
-            return Test(subject, op, _number(w))
+            return Test(subject, op, _rate(w) if kind == "flow" else _number(w))
+        if kind == "flow":
+            raise ValueError("flow takes a comparison: flow iron-plate >= 45/s")
         if kind in ("ghosts", "time"):
             if kind == "time" and peek() not in (None, "and", "or", ")"):
                 return Test(subject, ">=", _number(take()))
@@ -212,6 +239,17 @@ def _count(d, name):
     return float((d or {}).get(name, 0) or 0)
 
 
+def _flow(look: Look, name: str) -> float:
+    """Items per second made over the last FLOW_TICKS before this look: from the latest earlier
+    look at least that far back, else from the earliest there is; nan with no earlier look."""
+    before = [(t, m) for t, m in look.earlier if t < look.tick]
+    if not before:
+        return float("nan")
+    far = [e for e in before if e[0] <= look.tick - FLOW_TICKS]
+    t, m = max(far, key=lambda e: e[0]) if far else min(before, key=lambda e: e[0])
+    return (_count(look.made, name) - _count(m, name)) / ((look.tick - t) / 60.0)
+
+
 def _read(test: Test, look: Look) -> float:
     kind, _, name = test.subject.partition(" ")
     if kind == "made":
@@ -222,6 +260,8 @@ def _read(test: Test, look: Look) -> float:
         return _count(look.made, name) - _count(look.used, name)
     if kind == "stands":
         return _count(look.stands, name)
+    if kind == "flow":
+        return _flow(look, name)
     if kind == "ghosts":
         return sum(float(v) for v in look.ghosts.values()) if not name \
             else _count(look.ghosts, name)
@@ -250,7 +290,7 @@ def holds(cond: Cond, look: Look) -> tuple:
         if t[0] == "test":
             test = t[1]
             v = _read(test, look)
-            ok = _cmp(v, test.op, test.value)
+            ok = v == v and _cmp(v, test.op, test.value)       # nan: no earlier look
             seen.append((test.text(), v, ok))
             return ok
         a, b = go(t[1]), go(t[2])
@@ -260,4 +300,6 @@ def holds(cond: Cond, look: Look) -> tuple:
 
 
 # TEST: K16 a condition waits on a named action being done, or on its paste being built
+# TEST: K3 flow holds when what was made over the last 60 s, per second, meets the comparison
+# TEST: K3 flow before 60 s of looks measures over the play's start, and does not hold with none
 # TEST: K20 a test on an item no list names counts it

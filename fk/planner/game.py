@@ -25,11 +25,14 @@ from ..game import link
 from ..game.game import Game
 from ..report import Misuse
 
-__all__ = ["PlannerGame", "start", "attach", "MAX_SPEED"]
+__all__ = ["PlannerGame", "start", "attach", "default_factorio", "MAX_SPEED"]
 
 #: the planner's speed when it starts: as fast as the machine allows
 MAX_SPEED = 1000
 BOOT_S = 90
+STEAM_EXE = r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe"
+#: the planner's own scenario, in ``fk/planner/scenario``
+SCENARIO = "fk-planner"
 #: the game's own mods, on or off in a mod list, never in a mods folder
 BUILT_IN = ("base", "elevated-rails", "quality", "space-age")
 _NO_WINDOW = 0x08000000
@@ -47,7 +50,7 @@ def _alive(pid) -> bool:
     if os.name == "nt":
         r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True,
                            text=True, creationflags=_NO_WINDOW)
-        return str(pid) in r.stdout
+        return str(pid) in r.stdout.split()[:] or any(str(pid) == t for line in r.stdout.splitlines() for t in line.split())
     try:
         os.kill(int(pid), 0)
         return True
@@ -61,7 +64,7 @@ class PlannerGame(Game):
     #: a paste or place on the planner builds at once, at no cost, when asked (K13)
     free = True
 
-    def __init__(self, rcon, folder: str, surface: str = "nauvis", force: str = "player", *,
+    def __init__(self, rcon, folder: str, surface: str = "lab", force: str = "lab", *,
                  root: str | None = None, exe: str | None = None):
         super().__init__(rcon, folder, surface, force)
         self.root = root or os.path.join(folder, "planner")
@@ -123,11 +126,12 @@ class PlannerGame(Game):
     def version(self) -> str:
         return self.lua("rcon.print(helpers.game_version or game.active_mods['base'])").strip()
 
-    def _boot(self, name: str):
-        """The server from save state ``name``, paused, at full speed."""
+    def _boot(self, name: str, scenario: str | None = None):
+        """The server from save state ``name`` (or, with ``scenario``, from that scenario of
+        ``write/scenarios``), paused, at full speed."""
         if not self.exe or not os.path.exists(self.exe):
             raise Misuse(f"no Factorio at {self.exe!r}: give factorio= or set FK_FACTORIO")
-        if not os.path.exists(self.save_path(name)):
+        if not scenario and not os.path.exists(self.save_path(name)):
             raise Misuse(f"no save state {name} in {self.saves_dir}")
         port, rcon_port = _free_port(socket.SOCK_DGRAM), _free_port()
         with open(os.path.join(self.root, "rcon.pw"), encoding="utf-8") as f:
@@ -135,7 +139,8 @@ class PlannerGame(Game):
         args = [self.exe, "--config", os.path.join(self.root, "config.ini"), "--port", str(port),
                 "--rcon-bind", f"127.0.0.1:{rcon_port}", "--rcon-password", pw,
                 "--server-settings", os.path.join(self.root, "server-settings.json"),
-                "--start-server", self.save_path(name)]
+                *(("--start-server-load-scenario", scenario) if scenario
+                  else ("--start-server", self.save_path(name)))]
         log = open(os.path.join(self.root, "server.log"), "w", encoding="utf-8")
         kw = {"creationflags": _NO_WINDOW} if os.name == "nt" else {}
         self.proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
@@ -150,7 +155,8 @@ class PlannerGame(Game):
                 raise link.LinkError(f"the server exited ({self.proc.returncode}): "
                                      f"{os.path.join(self.root, 'server.log')}")
             try:
-                self.rcon = link.connect("127.0.0.1", rcon_port, pw)
+                self.rcon = link.connect("127.0.0.1", rcon_port, pw,
+                                         script_output=self.script_output)
                 got = self.lua("game.tick_paused = true game.speed = "
                                f"{MAX_SPEED} rcon.print(game.tick)").strip()
                 if got.isdigit():
@@ -288,13 +294,23 @@ def _files(root: str, write: str, run_folder: str):
             json.dump({"mods": [{"name": n, "enabled": True} for n in BUILT_IN]}, f)
 
 
+def default_factorio() -> str | None:
+    """The game's executable: env ``FK_FACTORIO``, else the Steam install where it stands."""
+    exe = os.environ.get("FK_FACTORIO")
+    if exe:
+        return exe
+    return STEAM_EXE if os.path.exists(STEAM_EXE) else None
+
+
 def start(folder: str, *, map_file: str | None = None, factorio=None,
-          surface: str = "nauvis", force: str = "player") -> PlannerGame:
+          surface: str = "lab", force: str = "lab") -> PlannerGame:
     """Start the planner from the run's own map at its first tick (K10): a headless server in
     ``<folder>/planner`` on local ports, with time stopped. ``map_file`` is the run's map (a save
-    zip), default ``<folder>/map.zip``; ``factorio`` the executable, default env
-    ``FK_FACTORIO``."""
-    exe = factorio or os.environ.get("FK_FACTORIO")
+    zip), default ``<folder>/map.zip``; where the run has none the planner's own scenario
+    (``fk/planner/scenario/fk-planner``: a ``lab`` surface on a ``lab`` force) is started and
+    saved as the first state. ``factorio`` is the executable, default env ``FK_FACTORIO`` or the
+    Steam install."""
+    exe = factorio or default_factorio()
     root = os.path.join(os.path.abspath(folder), "planner")
     write = os.path.join(root, "write")
     os.makedirs(root, exist_ok=True)
@@ -306,24 +322,39 @@ def start(folder: str, *, map_file: str | None = None, factorio=None,
     _files(root, write, os.path.abspath(folder))
     src = map_file or os.path.join(folder, "map.zip")
     if not os.path.exists(g.save_path("start")):
-        if not os.path.exists(src):
-            raise Misuse(f"no map for the planner: {src} (map_file= names the run's map)")
-        shutil.copyfile(src, g.save_path("start"))
+        if os.path.exists(src):
+            shutil.copyfile(src, g.save_path("start"))
+        elif map_file:
+            raise Misuse(f"no map for the planner: {src}")
+        else:
+            # no map of the run's own: the planner's scenario, kept as the first save state
+            dst = os.path.join(write, "scenarios", SCENARIO)
+            shutil.rmtree(dst, ignore_errors=True)
+            shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         "scenario", SCENARIO), dst)
+            g._boot("start", scenario=SCENARIO)
+            try:
+                g.save("start")
+            except Exception:
+                g.stop()
+                raise
+            return g
     g._boot("start")
     return g
 
 
-def attach(folder: str, *, factorio=None, surface: str = "nauvis",
-           force: str = "player") -> PlannerGame:
+def attach(folder: str, *, factorio=None, surface: str = "lab",
+           force: str = "lab") -> PlannerGame:
     """A handle on the planner of ``folder`` that is already running."""
     root = os.path.join(os.path.abspath(folder), "planner")
     g = PlannerGame(None, os.path.abspath(folder), surface, force, root=root,
-                    exe=factorio or os.environ.get("FK_FACTORIO"))
+                    exe=factorio or default_factorio())
     st = g._state()
     if st is None:
         raise Misuse(f"the planner of {folder} is not running (start it)")
     with open(os.path.join(root, "rcon.pw"), encoding="utf-8") as f:
-        g.rcon = link.connect("127.0.0.1", st["rcon_port"], f.read().strip())
+        g.rcon = link.connect("127.0.0.1", st["rcon_port"], f.read().strip(),
+                              script_output=g.script_output)
     g.save_name = st.get("save", "start")
     return g
 
