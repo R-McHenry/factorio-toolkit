@@ -38,7 +38,7 @@ Decisions:
 - `56988d6` s: the eleven remaining prototype designs carry no measured rate (bay-efbay's old end rates dropped); four are unadmitted because Lua mode makes less than the full-speed ask; chain-redchain is all research while bay-redbay is none. New language gaps: an underground of the belt's tier; a filtered pick off a mixed belt without a buffer. [corpus pass 17 in the entries]
 - `9f4040e` s: a shape is stored as its cells; an ordered upgrade moves the record's row at the call; W1 treats the oracle's and viewer's games as private.
 - `f20466a` s (Rory cleared this gap: "Both your language gaps look okay to be fixed without input from me"): M36, new: a Literal file may write `$belt.underground`, `$belt.splitter`, `$belt.belt` for the entity of that type at the same belt speed, from the game's data; quality kept; none or several at that speed is an error. M36 also states Literal `$name` filling for the first time. Chosen over a parameter expression because M9 forbids catalog calls in expressions.
-- not built yet s: the filtered pick is designed with no new language word: a consumer takes only its connection's items, on any mixed belt; the router filters its hand, the judge treats an unfiltered pick as a leak; N9 holds for belt ends only. Proposed N14 and clauses for J1 and F1 go into SPEC.md when the router and judge do it. [Filtered pick off a mixed belt: design]
+- REVERSED by Rory (answer 8 below): the filtered pick is not the router's; the player writes the filtered inserter. [Rory's answers, 2026-12-13 morning]
 
 ## Shape
 
@@ -1653,3 +1653,10 @@ marked `xfail` and fail today for the reasons above):
    takes building input and pole location output": standing poles are buildings in the cover's
    input; proposal 10 comes out.
 Still open: 90 or 95%; the oracle's ore and free ingredients (proposal 14); four sushi details.
+8. Filtered pick (later the same morning): "Inserters being filtered to pull from sushi nets is
+   something the user should have to program. Its not something we can provide a general
+   solution to in the toolkit". The build half of the filtered-pick design is reversed: the
+   router lays no hand that picks from a belt carrying more than the consumer takes and sets no
+   filter; the player writes that inserter with its filter; a consumer there with no hand of the
+   player's is a finding. Covers burners on `fuel` sushi and sushi-red's assemblers too
+   (overseer's reading). N14 will say this.
