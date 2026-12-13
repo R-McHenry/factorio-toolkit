@@ -836,37 +836,34 @@ e ~cu1|fe1/rb3 fast-transport-belt 22,35 E net=fe1
 e ~cu1|fe1/rb4 fast-transport-belt 23,35 net=fe1
 e ~cu1|fe1/rb5 fast-transport-belt 19,34 E net=fe1
 e ~cu1|fe1/z0 fast-transport-belt 20,33 S net=fe1
-e ~cu5/b0 transport-belt 49,34 S net=cu5
-e ~cu5/b1 transport-belt 49,35 E net=cu5
-e ~cu5/b2 transport-belt 50,35 E net=cu5
-e ~cu5/b3 transport-belt 51,35 E net=cu5
-e ~cu5/b4 transport-belt 59,35 net=cu5
-e ~cu5/b5 transport-belt 59,34 net=cu5
-e ~cu5/b6 transport-belt 65,36 E net=cu5
-e ~cu5/b7 transport-belt 66,36 E net=cu5
-e ~cu5/b8 transport-belt 67,36 E net=cu5
-e ~cu5/b9 transport-belt 68,36 E net=cu5
-e ~cu5/b10 transport-belt 69,36 E net=cu5
-e ~cu5/b11 transport-belt 70,36 E net=cu5
-e ~cu5/b12 transport-belt 71,36 net=cu5
-e ~cu5/b13 transport-belt 71,35 net=cu5
-e ~cu5/b14 transport-belt 71,34 net=cu5
-e ~cu5/b15 transport-belt 39,34 S net=cu5
-e ~cu5/b16 transport-belt 39,35 E net=cu5
-e ~cu5/b17 transport-belt 40,35 E net=cu5
-e ~cu5/b18 transport-belt 41,35 E net=cu5
-e ~cu5/b19 transport-belt 42,35 E net=cu5
-e ~cu5/b20 transport-belt 43,35 E net=cu5
-e ~cu5/b21 transport-belt 44,35 E net=cu5
-e ~cu5/b22 transport-belt 45,35 E net=cu5
-e ~cu5/b23 transport-belt 46,35 E net=cu5
-e ~cu5/b24 transport-belt 47,35 E net=cu5
-e ~cu5/b25 transport-belt 48,35 E net=cu5
-e ~cu5/s0 splitter 58,36 E net=cu5
-e ~cu5/u0 underground-belt 52,35 E net=cu5 ug=in
-e ~cu5/u1 underground-belt 57,35 E net=cu5 ug=out
-e ~cu5/u2 underground-belt 59,36 E net=cu5 ug=in
-e ~cu5/u3 underground-belt 64,36 E net=cu5 ug=out
+e ~cu5|cu5/b0 transport-belt 49,35 E net=cu5|cu5
+e ~cu5|cu5/b1 transport-belt 50,35 E net=cu5|cu5
+e ~cu5|cu5/b2 transport-belt 51,35 E net=cu5|cu5
+e ~cu5|cu5/b3 transport-belt 59,35 net=cu5|cu5
+e ~cu5|cu5/b4 transport-belt 59,34 net=cu5|cu5
+e ~cu5|cu5/b5 transport-belt 65,36 E net=cu5|cu5
+e ~cu5|cu5/b6 transport-belt 66,36 E net=cu5|cu5
+e ~cu5|cu5/b7 transport-belt 67,36 E net=cu5|cu5
+e ~cu5|cu5/b8 transport-belt 68,36 E net=cu5|cu5
+e ~cu5|cu5/b9 transport-belt 69,36 E net=cu5|cu5
+e ~cu5|cu5/b10 transport-belt 70,36 E net=cu5|cu5
+e ~cu5|cu5/b11 transport-belt 71,36 net=cu5|cu5
+e ~cu5|cu5/b12 transport-belt 71,35 net=cu5|cu5
+e ~cu5|cu5/b13 transport-belt 71,34 net=cu5|cu5
+e ~cu5|cu5/lb0 transport-belt 49,34 S net=cu5
+e ~cu5|cu5/rb0 transport-belt 48,34 S net=cu5
+e ~cu5|cu5/rb1 transport-belt 39,34 E net=cu5
+e ~cu5|cu5/rb2 transport-belt 40,34 E net=cu5
+e ~cu5|cu5/rb3 transport-belt 41,34 E net=cu5
+e ~cu5|cu5/ru0 underground-belt 42,34 E net=cu5 ug=in
+e ~cu5|cu5/ru1 underground-belt 47,34 E net=cu5 ug=out
+e ~cu5|cu5/s0 splitter 58,36 E net=cu5|cu5
+e ~cu5|cu5/u0 underground-belt 52,35 E net=cu5|cu5 ug=in
+e ~cu5|cu5/u1 underground-belt 57,35 E net=cu5|cu5 ug=out
+e ~cu5|cu5/u2 underground-belt 59,36 E net=cu5|cu5 ug=in
+e ~cu5|cu5/u3 underground-belt 64,36 E net=cu5|cu5 ug=out
+e ~cu5|cu5/z0 transport-belt 48,35 E net=cu5|cu5
+e ~cu5|cu5/z1 transport-belt 48,33 S net=cu5
 e ~cu/b0 transport-belt 3,55 net=cu
 e ~cu/b1 transport-belt 3,54 net=cu
 e ~cu/b2 transport-belt 3,53 net=cu
@@ -902,14 +899,20 @@ e ~cu/b31 transport-belt 26,35 S net=cu
 e ~cu/b32 transport-belt 26,36 E net=cu
 e ~cu/b33 transport-belt 27,36 E net=cu
 e ~cu/b34 transport-belt 35,36 E net=cu
-e ~cu/b35 transport-belt 36,36 net=cu
-e ~cu/b36 transport-belt 36,35 net=cu
-e ~cu/b37 transport-belt 36,34 E net=cu
-e ~cu/b38 transport-belt 43,34 net=cu
-e ~cu/b39 transport-belt 35,35 net=cu
-e ~cu/b40 transport-belt 35,34 W net=cu
-e ~cu/b41 transport-belt 34,34 W net=cu
-e ~cu/b42 transport-belt 33,34 net=cu
+e ~cu/b35 transport-belt 36,36 E net=cu
+e ~cu/b36 transport-belt 37,36 E net=cu
+e ~cu/b37 transport-belt 38,36 E net=cu
+e ~cu/b38 transport-belt 39,36 E net=cu
+e ~cu/b39 transport-belt 40,36 E net=cu
+e ~cu/b40 transport-belt 41,36 E net=cu
+e ~cu/b41 transport-belt 42,36 E net=cu
+e ~cu/b42 transport-belt 43,36 net=cu
+e ~cu/b43 transport-belt 43,35 net=cu
+e ~cu/b44 transport-belt 43,34 net=cu
+e ~cu/b45 transport-belt 35,35 net=cu
+e ~cu/b46 transport-belt 35,34 W net=cu
+e ~cu/b47 transport-belt 34,34 W net=cu
+e ~cu/b48 transport-belt 33,34 net=cu
 e ~cu/s0 splitter 4,36 net=cu
 e ~cu/s1 splitter 34,36 E net=cu
 e ~cu/u0 underground-belt 12,35 E net=cu ug=in
@@ -918,8 +921,6 @@ e ~cu/u2 underground-belt 19,35 E net=cu ug=in
 e ~cu/u3 underground-belt 24,35 E net=cu ug=out
 e ~cu/u4 underground-belt 28,36 E net=cu ug=in
 e ~cu/u5 underground-belt 33,36 E net=cu ug=out
-e ~cu/u6 underground-belt 37,34 E net=cu ug=in
-e ~cu/u7 underground-belt 42,34 E net=cu ug=out
 e ~fe/b0 transport-belt 13,55 net=fe
 e ~fe/b1 transport-belt 13,54 net=fe
 e ~fe/b2 transport-belt 13,53 net=fe

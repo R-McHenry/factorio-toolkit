@@ -1,6 +1,21 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 1.
-# Each of the 8 consumers: judge 0.8/s, Lua mode 0.8/s, routed oracle 0.8/s (share 100%). No judge
-# fault at the ends (C5). Unchanged against the figures before.
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 1. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14).
+# A test of the router: first complete at round 1; 1 nets (1 at the top level); box 315 cells (the
+# routed layout's bounds), 95% of them free before routing, the route laid 57 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-8to8` and the figures driver), force
+# research none: complete at round 1; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 0.800: 0.800 / 0.800 / 0.800;
+# c1.fill 0.800: 0.800 / 0.800 / 0.800; c2.fill 0.800: 0.800 / 0.800 / 0.800; c3.fill 0.800: 0.800 /
+# 0.800 / 0.800; c4.fill 0.800: 0.800 / 0.800 / 0.800; c5.fill 0.800: 0.800 / 0.800 / 0.800; c6.fill
+# 0.800: 0.800 / 0.800 / 0.800; c7.fill 0.800: 0.800 / 0.800 / 0.800; p0.take 0.800: 0.800 / 0.800 /
+# 0.800; p1.take 0.800: 0.800 / 0.800 / 0.800; p2.take 0.800: 0.800 / 0.800 / 0.800; p3.take 0.800:
+# 0.800 / 0.800 / 0.800; p4.take 0.800: 0.800 / 0.800 / 0.800; p5.take 0.800: 0.800 / 0.800 / 0.800;
+# p6.take 0.800: 0.800 / 0.800 / 0.800; p7.take 0.800: 0.800 / 0.800 / 0.800.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: hourglass-8to8: complete at round 1, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 research none
@@ -15,3 +30,4 @@ own c4.fill 0.8
 own c5.fill 0.8
 own c6.fill 0.8
 own c7.fill 0.8
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

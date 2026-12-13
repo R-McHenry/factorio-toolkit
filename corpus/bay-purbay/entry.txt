@@ -1,24 +1,29 @@
-# Status 2026-12-13 (corpus pass 17, new entry), force research all (the old corpus's force): NOT
-# ADMITTED. Routes complete at none of the four rounds:
-# - the stick and rail makers' own hands are short at full speed (A2): "short c1/stick/u.take: net
-#   c1/sticks asked 9.3/s, the route can carry 7.5/s", each rail maker's take 9.5 of 7.5/s and its
-#   stick feed (the long hand over the rail belt, the bay's own cell) 4.75 of 2.75/s. Uncorrected by
-#   decision: asks stay at full speed and no rate taken from a measurement is written;
-# - at round 4 the router lays each chain's rails net on yellow belts with r2's rails side-loaded onto
-#   the lane r1's already fill: "short c1/r2/rail/u.take: net c1/rails asked 9.5/s, the route can
-#   carry 0/s", pack makers p/2 and p/3 fed 0.30 and 0/s (a toolkit finding: corpus17 scratch
-#   repro_rails_lane).
-# out_a / out_b: judge 1.785/s each (the asks, the old design's full speed), Lua mode 1.767/s each (the
-# own figures; 98.95% of the ask, so also short by design by the ask tolerance's last 0.05%), routed
-# oracle (round 4) 0.907/s each, 51%, NOT STEADY after 120 windows. Other ends judge / Lua mode /
-# oracle: s0n, s0s 31.289 / 29.150 / 14.706, s1n, s1s 7.200 / 7.261 / 3.660, h_electric_furnace,
-# h_productivity_module 0.960 / 0.956 / 0.487 and 0.490/s. The prototype: complete at no round in its
-# baseline (its stored round-4 layout judged complete), oracle out_a / out_b 1.783 / 1.789/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-purbay` on the code as it then
-# stood): not complete at any round, least share 51%, NOT STEADY.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted: complete at round 4 today (no round was complete in corpus pass 17: the stick and rail
+# hands short at full speed, the rails side-loaded onto a full lane; routed 51%, NOT STEADY then);
+# routed out_a / out_b 1.767 / 1.778 against Lua mode 1.767/s (100%), steady after 9 windows. These
+# figures PREDATE the lane-pair fix another worker is making in fk\router and fk\judge (not landed
+# when measured); this entry's verdict depends on it.
+# A test of the router: first complete at round 4; 390 nets (8 at the top level); box 13144 cells
+# (the design's stated area), 82% of them free before routing, the route laid 967 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-purbay` and the figures driver), force
+# research all: complete at round 4; steady after 9 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): h_electric_furnace 0.960: 0.960 / 0.956 /
+# 0.961; h_productivity_module 0.960: 0.960 / 0.956 / 0.961; out_a 1.785: 1.785 / 1.767 / 1.767;
+# out_b 1.785: 1.785 / 1.767 / 1.778; s0n 31.289: 31.289 / 29.150 / 30.033; s0s 31.289: 31.289 /
+# 29.150 / 30.033; s1n 7.200: 7.200 / 7.261 / 7.239; s1s 7.200: 7.200 / 7.261 / 7.239.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: bay-purbay: complete at round 4, least share 100%, meets part 12.
 source design.fk
+layout layout.fkp
 research all
+round 4
 game 2.1.27
 digest 9556a0db0fbd06d1
 own .out_a 1.7667
 own .out_b 1.7667
+reason 2026-12-13 | round None to 4 | complete first at round 4 today
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

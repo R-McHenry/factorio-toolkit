@@ -1,17 +1,30 @@
-# Status 2026-12-13 (judge pass 16), force research none: ADMITTED at round 1.
-# The router's own hands now take the busy-lane rule (fk/router/crossing `_busy_again`): p0's one
-# fast hand onto the lane p1-p3 load (4.8/s) carries 2.18 of its 2.4/s, so the net is laid again
-# with p0's end sized for 2.4/2.18 of its figure, and p0 gets a second hand (a fast inserter north
-# of its chest onto a belt of its own, and a long hand onto the trunk). Judge complete; oracle every
-# consumer 1.15/s against Lua mode's 1.15/s (shares 100%), every driver at its rate (p0 2.4/s),
-# steady after 6 windows; no C5 gap at the ends.
-# The old round-1 layout (one hand at p0), measured for the judge's shortfall rule: c5 1.15, c6 1.0,
-# c7 1.1/s. A consumer whose lane carries items on to another takes what comes by while its hand
-# is ready (fk/facts/rates from_moving_lane; judge now c5 1.117, c6 1.041, c7 1.070/s, all within
-# 5%); first come first served said 1.15, 1.15, 0.93. Not the full-speed-ask case: a judge fault,
-# fixed.
+# Status 2026-12-13 (oracle pass 19), force research none: NOT ADMITTED at round 1. Part 12 as the
+# owner answered it (2026-12-13): the routed game against Lua mode at every consumer end, within
+# 95%, on a settled measurement; the judge's verdict and short by design are reported, not
+# conditions.
+# Not admitted: routed c6.fill 1.0 of Lua mode's 1.15/s (87%), c7.fill 1.1, and p0.take gives 2.2 of
+# its 2.4/s. Judge pass 16 admitted it at round 1 with p0 laid twice (a second hand onto its own
+# belt) under the fitted busy-lane rule; the judge now uses the plain bound (min of the hand's rate
+# and the lane's room; router pass 18, another worker), calls round 1 complete with p0 at 2.4/s, and
+# the router lays p0 once: the game drops 2.2/s (the busy-lane drop the fit had modelled). Measured
+# twice today, on the judge as of 06:15 and the router as of 06:38: the same. A judge fault at
+# p0.take and c6.fill (C5).
+# A test of the router: first complete at round 1; 1 nets (1 at the top level); box 315 cells (the
+# routed layout's bounds), 95% of them free before routing, the route laid 62 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-uneven` and the figures driver), force
+# research none: complete at round 1; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 1.150: 1.150 / 1.150 / 1.150;
+# c1.fill 1.150: 1.150 / 1.150 / 1.150; c2.fill 1.150: 1.150 / 1.150 / 1.150; c3.fill 1.150: 1.150 /
+# 1.150 / 1.150; c4.fill 1.150: 1.150 / 1.150 / 1.150; c5.fill 1.150: 1.150 / 1.150 / 1.150; c6.fill
+# 1.150: 1.150 / 1.150 / 1.000; c7.fill 1.150: 1.150 / 1.150 / 1.100; p0.take 2.400: 2.400 / 2.400 /
+# 2.200; p1.take 2.000: 2.000 / 2.000 / 2.000; p2.take 1.600: 1.600 / 1.600 / 1.600; p3.take 1.200:
+# 1.200 / 1.200 / 1.200; p4.take 0.800: 0.800 / 0.800 / 0.800; p5.take 0.400: 0.400 / 0.400 / 0.400;
+# p6.take 0.400: 0.400 / 0.400 / 0.400; p7.take 0.400: 0.400 / 0.400 / 0.400.
+# Least share 87.0% (consumer ends against Lua mode).
+# Judge faults at ends (C5, 5%): p0.take judge 2.400, oracle 2.200; c6.fill judge 1.150, oracle
+# 1.000.
+# `fk corpus` line: hourglass-uneven: complete at round 1, least share 87%, does not meet part 12.
 source design.fk
-layout layout.fkp
 research none
 round 1
 game 2.1.27
@@ -25,3 +38,4 @@ own c5.fill 1.15
 own c6.fill 1.15
 own c7.fill 1.15
 reason 2026-12-13 | admitted at round 1 | the router's hands take the busy-lane rule: p0 gets a second hand; the game meets every consumer (100%)
+reason 2026-12-13 | layout withdrawn: not admitted | routed 87% of Lua mode at c6.fill on today's round-1 layout (the router and judge in change)

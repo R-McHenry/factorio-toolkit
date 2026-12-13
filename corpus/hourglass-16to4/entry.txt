@@ -1,6 +1,23 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 1.
-# Each of the 4 consumers: judge 2.2/s, Lua mode 2.2/s, routed oracle 2.2/s (share 100%); each of
-# the 16 drivers 0.55/s. No judge fault at the ends (C5). Unchanged against the figures before.
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 1. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14).
+# A test of the router: first complete at round 1; 1 nets (1 at the top level); box 651 cells (the
+# routed layout's bounds), 97% of them free before routing, the route laid 77 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-16to4` and the figures driver), force
+# research none: complete at round 1; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 2.200: 2.200 / 2.200 / 2.200;
+# c1.fill 2.200: 2.200 / 2.200 / 2.200; c2.fill 2.200: 2.200 / 2.200 / 2.200; c3.fill 2.200: 2.200 /
+# 2.200 / 2.200; p0.take 0.550: 0.550 / 0.550 / 0.550; p1.take 0.550: 0.550 / 0.550 / 0.550;
+# p10.take 0.550: 0.550 / 0.550 / 0.550; p11.take 0.550: 0.550 / 0.550 / 0.550; p12.take 0.550:
+# 0.550 / 0.550 / 0.550; p13.take 0.550: 0.550 / 0.550 / 0.550; p14.take 0.550: 0.550 / 0.550 /
+# 0.550; p15.take 0.550: 0.550 / 0.550 / 0.550; p2.take 0.550: 0.550 / 0.550 / 0.550; p3.take 0.550:
+# 0.550 / 0.550 / 0.550; p4.take 0.550: 0.550 / 0.550 / 0.550; p5.take 0.550: 0.550 / 0.550 / 0.550;
+# p6.take 0.550: 0.550 / 0.550 / 0.550; p7.take 0.550: 0.550 / 0.550 / 0.550; p8.take 0.550: 0.550 /
+# 0.550 / 0.550; p9.take 0.550: 0.550 / 0.550 / 0.550.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: hourglass-16to4: complete at round 1, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 research none
@@ -11,3 +28,4 @@ own c0.fill 2.2
 own c1.fill 2.2
 own c2.fill 2.2
 own c3.fill 2.2
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

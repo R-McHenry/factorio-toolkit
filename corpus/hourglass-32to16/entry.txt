@@ -1,8 +1,34 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 3
-# (the wide net gathered into a measured balancer and dealt from it). Each of the 16 consumers:
-# judge 4/s, Lua mode 4/s, routed oracle 3.983 to 4.006/s (least share 99.6%); each of the 32
-# drivers 2/s. No judge fault at the ends (C5). Before: no round. The prototype: no round (64/s on
-# one trunk).
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 3. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14).
+# A test of the router: first complete at round 3; 1 nets (1 at the top level); box 1885 cells (the
+# routed layout's bounds), 97% of them free before routing, the route laid 751 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-32to16` and the figures driver), force
+# research none: complete at round 3; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 4.000: 4.000 / 4.000 / 4.000;
+# c1.fill 4.000: 4.000 / 4.000 / 4.000; c10.fill 4.000: 4.000 / 4.000 / 4.000; c11.fill 4.000: 4.000
+# / 4.000 / 4.000; c12.fill 4.000: 4.000 / 4.000 / 4.000; c13.fill 4.000: 4.000 / 4.000 / 4.000;
+# c14.fill 4.000: 4.000 / 4.000 / 4.000; c15.fill 4.000: 4.000 / 4.000 / 4.000; c2.fill 4.000: 4.000
+# / 4.000 / 3.994; c3.fill 4.000: 4.000 / 4.000 / 4.000; c4.fill 4.000: 4.000 / 4.000 / 4.000;
+# c5.fill 4.000: 4.000 / 4.000 / 4.000; c6.fill 4.000: 4.000 / 4.000 / 4.000; c7.fill 4.000: 4.000 /
+# 4.000 / 4.006; c8.fill 4.000: 4.000 / 4.000 / 4.000; c9.fill 4.000: 4.000 / 4.000 / 4.000; p0.take
+# 2.000: 2.000 / 2.000 / 2.000; p1.take 2.000: 2.000 / 2.000 / 2.000; p10.take 2.000: 2.000 / 2.000
+# / 2.000; p11.take 2.000: 2.000 / 2.000 / 2.000; p12.take 2.000: 2.000 / 2.000 / 2.000; p13.take
+# 2.000: 2.000 / 2.000 / 2.000; p14.take 2.000: 2.000 / 2.000 / 2.000; p15.take 2.000: 2.000 / 2.000
+# / 2.000; p16.take 2.000: 2.000 / 2.000 / 2.000; p17.take 2.000: 2.000 / 2.000 / 2.000; p18.take
+# 2.000: 2.000 / 2.000 / 2.000; p19.take 2.000: 2.000 / 2.000 / 2.000; p2.take 2.000: 2.000 / 2.000
+# / 2.000; p20.take 2.000: 2.000 / 2.000 / 2.000; p21.take 2.000: 2.000 / 2.000 / 2.000; p22.take
+# 2.000: 2.000 / 2.000 / 2.000; p23.take 2.000: 2.000 / 2.000 / 2.000; p24.take 2.000: 2.000 / 2.000
+# / 2.000; p25.take 2.000: 2.000 / 2.000 / 2.000; p26.take 2.000: 2.000 / 2.000 / 2.000; p27.take
+# 2.000: 2.000 / 2.000 / 2.000; p28.take 2.000: 2.000 / 2.000 / 2.000; p29.take 2.000: 2.000 / 2.000
+# / 2.000; p3.take 2.000: 2.000 / 2.000 / 2.000; p30.take 2.000: 2.000 / 2.000 / 2.000; p31.take
+# 2.000: 2.000 / 2.000 / 2.000; p4.take 2.000: 2.000 / 2.000 / 2.000; p5.take 2.000: 2.000 / 2.000 /
+# 2.000; p6.take 2.000: 2.000 / 2.000 / 2.000; p7.take 2.000: 2.000 / 2.000 / 2.000; p8.take 2.000:
+# 2.000 / 2.000 / 2.000; p9.take 2.000: 2.000 / 2.000 / 2.000.
+# Least share 99.9% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: hourglass-32to16: complete at round 3, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 research none
@@ -25,3 +51,4 @@ own c6.fill 4
 own c7.fill 4
 own c8.fill 4
 own c9.fill 4
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.9%)

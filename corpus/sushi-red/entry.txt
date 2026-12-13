@@ -1,10 +1,19 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted under the PROVISIONAL sushi rule
-# (NOTES "Sushi admission (corpus pass 14)"; C1/C2/N10, not seen by Rory). Routes complete at round 1
-# (the mix as one belt from the two chests past both assemblers' hands to a hand into the Buffer).
-# The mix (sushi): the oracle gives each chest 1/s of its item (its stated trickle); copper plates
-# and gears both arrive at a1.feed, a2.feed and end.fill; no sushi-jam. The packs: .red judge 0.3/s,
-# Lua mode 0.3/s (2 of 2 machines), routed oracle 0.300/s (share 100%); a1.take, a2.take 0.15/s
-# each. No judge fault at the ends (C5). The mix's connections are not compared with Lua mode.
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 1. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before under the PROVISIONAL sushi rule (joining only, NOTES.md 'Sushi admission').
+# A test of the router: first complete at round 1; 2 nets (2 at the top level); box 182 cells (the
+# design's stated area), 88% of them free before routing, the route laid 26 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus sushi-red` and the figures driver), force research
+# none: complete at round 1; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): red 0.300: 0.300 / 0.300 / 0.300; a1.feed
+# 0.000: - / 0.300 / 0.300; a1.take 0.150: 0.150 / 0.150 / 0.150; a2.feed 0.000: - / 0.300 / 0.300;
+# a2.take 0.150: 0.150 / 0.150 / 0.150; cu.take 0.000: - / 0.300 / 1.000; end.fill 0.000: - / 0.000
+# / 1.400; gear.take 0.000: - / 0.300 / 1.000.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# Sushi: joined (provisional rule).
+# `fk corpus` line: sushi-red: complete at round 1, least share 100%, sushi joined, meets part 12.
 source design.fk
 layout layout.fkp
 research none
@@ -13,3 +22,4 @@ game 2.1.27
 digest 99818e08fde764a0
 own .red 0.3
 reason 2026-12-13 | own figures for the mix's consumers a1.feed, a2.feed, end.fill dropped; .red kept | a sushi net is admitted on joining and its connections are not compared with Lua mode (provisional rule, NOTES corpus pass 14)
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

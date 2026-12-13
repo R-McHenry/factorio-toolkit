@@ -1,17 +1,28 @@
-# Status 2026-12-13 (corpus pass 17, brought in), force research all (the old corpus's force): not
-# admitted, SHORT BY DESIGN (C4): out_a / out_b ask 3.1985/s each (the old design's figure: what its
-# 24 pack makers make at full speed by the prototype's rate model), Lua mode makes 3.156/s each (24 of
-# 24 pack makers, 6.311/s). Not corrected: no rate taken from a measurement is written onto a port
-# (the C4 corrections stop); the design or its ask is the owner's to correct. The route itself is
-# good: complete at round 4, routed oracle 3.156 / 3.156/s (shares 100%, 100%), steady after 28
-# windows of 3600 ticks. Ends judge/oracle: s0n, s0s 2.644/2.644, s1n 9.929/9.744, s1s
-# 9.929/9.933, s2n, s2s 19.495/19.500, h_sulfur 2.579/2.578, f_gas_in 105.772/97.111 (a C5 gap at a
-# fluid driver end: the plastic plants draw less gas than the ask at full speed; Lua mode 97.44).
-# The green and plastic cells carry the old chain's own inserters (as chain-bluchain). The
-# prototype: complete at round 3, oracle out_a / out_b 3.144 / 3.156/s, Lua mode 3.128/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-blubay` on the code as it then
-# stood): complete at round 4, least share 100%, short by design as above; judge fault at f_gas_in only.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted under the owner's rule. Short by design (out_a / out_b ask 3.1985/s, Lua mode 3.156/s) is
+# reported only. The f_gas_in figure is what the plastic plants draw of their full-speed ask: since
+# oracle pass 19 a metered fluid driver reads what its meter put in and its stand-in keeps no store,
+# so a gap there is the judge grading a capacity at full speed (A2). The first figures run of this
+# pass (about 05:30, the router and judge mid-change under another worker's uncommitted lane-pair
+# work) found no complete round; `fk corpus` an hour later and the figures run after it found the
+# round below, and the layout stored is that run's.
+# A test of the router: first complete at round 4; 666 nets (10 at the top level); box 22860 cells
+# (the design's stated area), 79% of them free before routing, the route laid 1881 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-blubay` and the figures driver), force
+# research all: complete at round 4; steady after 45 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 105.772: 105.772 / 97.444 /
+# 97.260; h_sulfur 2.579: 2.579 / 2.544 / 2.578; out_a 3.198: 3.198 / 3.156 / 3.200; out_b 3.198:
+# 3.198 / 3.156 / 3.122; s0n 2.644: 2.644 / 2.433 / 2.422; s0s 2.644: 2.644 / 2.439 / 2.644; s1n
+# 9.929: 9.929 / 9.928 / 9.883; s1s 9.929: 9.929 / 9.928 / 9.928; s2n 19.495: 19.495 / 18.694 /
+# 19.494; s2s 19.495: 19.495 / 18.694 / 19.494.
+# Least share 98.9% (consumer ends against Lua mode).
+# Judge faults at ends (C5, 5%): f_gas_in judge 105.772, oracle 97.260; s0n judge 2.644, oracle
+# 2.422.
+# `fk corpus` line: bay-blubay: complete at round 4, least share 99%, meets part 12.
 source design.fk
+layout layout.fkp
 research all
 round 4
 game 2.1.27
@@ -19,3 +30,7 @@ digest e228b6e2823584ba
 own .out_a 3.1556
 own .out_b 3.1556
 reason 2026-12-13 | brought in, not admitted | brought from the prototype's bay-blubay, rewritten as fk source; complete at round 4 and the routed oracle meets Lua mode, but Lua mode makes 3.156 of the 3.1985/s asked at each end (short by design, C4; left uncorrected)
+reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
+reason 2026-12-13 | round None to 4 | complete first at round 4 today
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.9%)

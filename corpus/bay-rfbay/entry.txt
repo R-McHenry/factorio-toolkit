@@ -1,11 +1,22 @@
-# Status 2026-12-13 (oracle pass 15), force research all (the old corpus's force): ADMITTED at round 2.
-# `fk corpus bay-rfbay` measures it as the toolkit stands (the fluid residue fault and the
-# not-steady fault of corpus pass 14 are fixed in fk/oracle). out_a / out_b: judge 0.87/s each (the
-# asks), Lua mode 0.872 / 0.867/s (8 of 8 battery makers, 2.828/s), routed oracle 0.872 / 0.867/s
-# (shares 100%, 100%), steady after 27 windows of 3600 ticks (the ends agreeing and the items the
-# layout holds no longer growing). Ends judge/oracle: s0n, s0s 3.881/3.878, s1n, s1s 9.480/9.483,
-# f_lube_in 16.975/17.667, f_acid_in 47.567/52.222 (a C5 gap at a fluid driver: the three-window
-# mean of what left the stand-in's tank, which buffers; not a route fault).
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 2. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted (as in oracle pass 15). f_acid_in reads its meter (was 52.2 of 47.6/s: the stand-in
+# tank's drawdown, fixed in oracle pass 19). The first figures run of this pass (about 05:30, the
+# router and judge mid-change under another worker's uncommitted lane-pair work) found no complete
+# round; `fk corpus` an hour later and the figures run after it found the round below, and the
+# layout stored is that run's.
+# A test of the router: first complete at round 2; 310 nets (8 at the top level); box 19840 cells
+# (the design's stated area), 89% of them free before routing, the route laid 1278 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-rfbay` and the figures driver), force research
+# all: complete at round 2; steady after 29 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): f_acid_in 47.567: 47.567 / 47.578 /
+# 47.567; f_lube_in 16.974: 16.974 / 17.211 / 16.974; out_a 0.870: 0.870 / 0.872 / 0.872; out_b
+# 0.870: 0.870 / 0.867 / 0.872; s0n 3.881: 3.881 / 3.889 / 3.883; s0s 3.881: 3.881 / 3.939 / 3.883;
+# s1n 9.479: 9.479 / 9.178 / 9.478; s1s 9.479: 9.479 / 9.189 / 9.478.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: bay-rfbay: complete at round 2, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 research all
@@ -15,3 +26,7 @@ digest 5982708b47508806
 own .out_a 0.8722
 own .out_b 0.8667
 reason 2026-12-13 | admitted at round 2 | measured by fk corpus as it stands once the oracle's fluid residue and not-steady faults were fixed (oracle pass 15): out_a/out_b 0.872/0.867 of their own 0.872/0.867/s
+reason 2026-12-13 | round 2 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.4%)
+reason 2026-12-13 | round None to 2 | complete first at round 2 today
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

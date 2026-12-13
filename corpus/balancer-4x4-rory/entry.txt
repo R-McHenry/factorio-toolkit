@@ -1,7 +1,18 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 1
-# (one belt from each end to the hand-laid balancer's own belts). Each of the four outputs: judge
-# 15/s, Lua mode 15/s, routed oracle 15.000/s (share 100%); the inputs .i0-.i3 judge 15, oracle 15.
-# No judge fault at the ends (C5). Unchanged against the figures recorded before.
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 1. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14).
+# A test of the router: first complete at round 1; 9 nets (8 at the top level); box 68 cells (the
+# design's stated area), 15% of them free before routing, the route laid 8 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus balancer-4x4-rory` and the figures driver), force
+# research none: complete at round 1; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): i0 15.000: 15.000 / 15.000 / 15.000; i1
+# 15.000: 15.000 / 15.000 / 15.000; i2 15.000: 15.000 / 15.000 / 15.000; i3 15.000: 15.000 / 15.000
+# / 15.000; o0 15.000: 15.000 / 15.000 / 15.000; o1 15.000: 15.000 / 15.000 / 15.000; o2 15.000:
+# 15.000 / 15.000 / 15.000; o3 15.000: 15.000 / 15.000 / 15.000.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: balancer-4x4-rory: complete at round 1, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 research none
@@ -12,3 +23,4 @@ own .o0 15
 own .o1 15
 own .o2 15
 own .o3 15
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

@@ -1,9 +1,17 @@
-# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force, inserter hand 4,
-# bulk hand 12): admitted. A default build now (the build script with the chain's box as a ring of
-# keep-off cells is gone: the router stays inside the stated box, I1). Complete at round 2. yel:
-# judge 6.439/s (the ask), Lua mode 6.483/s (14 of 14 machines), routed oracle 6.407/s (98.8%). The
-# other ends: lds_in, pu_in, rf_in judge 5.193, 3.462, 1.731/s, oracle 5.192, 3.462, 1.730/s. No
-# judge fault at the ends (C5). The prototype: complete at round 1, oracle 6.439/s.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 2. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14).
+# A test of the router: first complete at round 2; 86 nets (4 at the top level); box 874 cells (the
+# design's stated area), 47% of them free before routing, the route laid 71 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-yelchain` and the figures driver), force
+# research all: complete at round 2; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): lds_in 5.193: 5.193 / 5.194 / 5.189;
+# pu_in 3.462: 3.462 / 3.461 / 3.461; rf_in 1.731: 1.731 / 1.733 / 1.722; yel 6.439: 6.439 / 6.483 /
+# 6.356.
+# Least share 98.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: chain-yelchain: complete at round 2, least share 98%, meets part 12.
 source design.fk
 layout layout.fkp
 research all
@@ -11,3 +19,4 @@ round 2
 game 2.1.27
 digest 1fedacbf34633635
 own .yel 6.4833
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.0%)

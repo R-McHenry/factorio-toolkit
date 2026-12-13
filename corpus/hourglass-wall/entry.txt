@@ -1,6 +1,24 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted. Built by build.py (the wall and
-# the bench's box as keep-off cells), complete at round 1. Each of the 12 consumers: judge 1/s, Lua
-# mode 1/s, routed oracle 1/s (share 100%). No judge fault at the ends (C5). Unchanged.
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED at round 1. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14); built by build.py.
+# A test of the router: first complete at round 1; 1 nets (1 at the top level); box 552 cells (the
+# routed layout's bounds), 96% of them free before routing, the route laid 100 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus hourglass-wall` and the figures driver), force
+# research none: complete at round 1; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 1.000: 1.000 / 1.000 / 1.000;
+# c1.fill 1.000: 1.000 / 1.000 / 1.000; c10.fill 1.000: 1.000 / 1.000 / 1.000; c11.fill 1.000: 1.000
+# / 1.000 / 1.000; c2.fill 1.000: 1.000 / 1.000 / 1.000; c3.fill 1.000: 1.000 / 1.000 / 1.000;
+# c4.fill 1.000: 1.000 / 1.000 / 1.000; c5.fill 1.000: 1.000 / 1.000 / 1.000; c6.fill 1.000: 1.000 /
+# 1.000 / 1.000; c7.fill 1.000: 1.000 / 1.000 / 1.000; c8.fill 1.000: 1.000 / 1.000 / 1.000; c9.fill
+# 1.000: 1.000 / 1.000 / 1.000; p0.take 1.000: 1.000 / 1.000 / 1.000; p1.take 1.000: 1.000 / 1.000 /
+# 1.000; p10.take 1.000: 1.000 / 1.000 / 1.000; p11.take 1.000: 1.000 / 1.000 / 1.000; p2.take
+# 1.000: 1.000 / 1.000 / 1.000; p3.take 1.000: 1.000 / 1.000 / 1.000; p4.take 1.000: 1.000 / 1.000 /
+# 1.000; p5.take 1.000: 1.000 / 1.000 / 1.000; p6.take 1.000: 1.000 / 1.000 / 1.000; p7.take 1.000:
+# 1.000 / 1.000 / 1.000; p8.take 1.000: 1.000 / 1.000 / 1.000; p9.take 1.000: 1.000 / 1.000 / 1.000.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: hourglass-wall: complete at round 1, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 script build.py
@@ -20,3 +38,4 @@ own c8.fill 1
 own c9.fill 1
 own c10.fill 1
 own c11.fill 1
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

@@ -1,12 +1,18 @@
 """Admission (C2, C4).
 
-A design is admitted when its layout is built in the oracle's bare world, every consumer
-measures within the oracle tolerance of the design's own figure in Lua mode, and every
-intermittent connection carries its rate. Reach modes, balance included, are checked by the
-judge's connection test and are not measured in the oracle.
+A design is admitted when its layout is built in the oracle's bare world and, on a settled
+measurement, every consumer end measures within the oracle tolerance of the design's own figure in
+Lua mode, and every intermittent connection carries its rate. Reach modes, balance included, are
+checked by the judge's connection test and are not measured in the oracle.
 
-A design that does not make an ask in Lua mode is short by design: its design or its ask is
-corrected, with that measurement as the reason, before any route is graded against it (C4).
+The owner's answer (2026-12-13, relayed): "matching lua mode means it's a fine routing job", and
+"corpus designs that have downstream shortfall just hit whatever rate they hit", and "it doesn't
+matter what percentage it gets as long as it's not zero or too easy". So neither the
+judge's verdict (complete or short) nor Lua mode against the design's ask (short by design, C4)
+is a condition of admission: the judge against the game (C5) and short by design are reported
+beside it, as warnings. A design that does not route complete at any round is measured on the
+last round's layout, the best the router laid. An end where Lua mode makes nothing measures
+nothing: that entry is not admitted (``makes-nothing``).
 
 A sushi net (N7) is admitted on joining: PROVISIONAL (C1/C2/N10; NOTES.md "Sushi admission
 (corpus pass 14)"), part 12 says nothing yet of what admission owes a net whose rates are not
@@ -23,7 +29,7 @@ from .. import config
 from ..report import Finding, Result
 
 __all__ = ["Admission", "admit", "short_by_design", "figures", "sushi_of", "sushi_joined",
-           "unsteady"]
+           "unsteady", "tolerance_only"]
 
 
 @dataclass(frozen=True)
@@ -113,8 +119,14 @@ def unsteady(measurement) -> tuple:
     return ()
 
 
-def short_by_design(design, table, own) -> tuple:
-    """The asks the design does not make in Lua mode (C4): findings, each with the measurement."""
+def short_by_design(design, table, own, share=None) -> tuple:
+    """The asks the design does not make in Lua mode (C4): findings, each with the measurement,
+    as warnings: REPORTED, never a refusal (the owner, 2026-12-13: a design with a downstream
+    shortfall hits whatever rate it hits). An ask is made when Lua mode gives at least
+    ``1 - share`` of it (``config.admits``; default the corpus's one setting, ``config.ORACLE``,
+    not A7's ask tolerance)."""
+    # TEST: C4 Lua mode at 98.5% of the ask is not short by design at ORACLE 0.05
+    share = config.ORACLE if share is None else share
     fig = figures(own)
     out = []
     top = ends(design)
@@ -127,13 +139,41 @@ def short_by_design(design, table, own) -> tuple:
         got = fig.get(row.port)
         if got is None:
             continue                # a connection Lua mode could not move (O7) is listed there
-        if not config.met(row.figure, got):
+        if not config.admits(row.figure, got, share):
             out.append(Finding("short-by-design", row.port,
-                               f"asks {row.figure:g}/s, the design makes {got:g}/s in Lua mode",
-                               step="corpus",
-                               advice="correct the design or the ask, with this measurement "
-                                      "as the reason (C4)"))
+                               f"asks {row.figure:g}/s, the design makes {got:g}/s in Lua mode "
+                               f"({got / row.figure:.1%}, under {1 - share:.0%})",
+                               step="corpus", warning=True,
+                               advice="reported only: admission reads the route against Lua "
+                                      "mode (C2)"))
     return tuple(out)
+
+
+def tolerance_only(design, table, own, measurement, share=None) -> bool:
+    """Whether every comparison admission makes with the oracle tolerance holds at ``share``
+    (default ``config.ORACLE_MARK``, REPORT ONLY): each consumer end measures within ``share`` of
+    its own figure in Lua mode, each intermittent connection carries its rate. The corpus report
+    marks an entry that passes these at the mark and not at ``ORACLE``."""
+    # TEST: C2 a consumer at 94.4% of its own figure passes at the mark, not at ORACLE
+    share = config.ORACLE_MARK if share is None else share
+    fig = figures(own)
+    top = ends(design)
+    sushi = sushi_of(design, table)
+    for r in getattr(measurement, "rows", ()) or ():
+        if r.net in sushi:
+            continue
+        if r.intermittent:
+            if r.alone is None or not config.admits(r.asked, r.alone, share):
+                return False
+            continue
+        ref = fig.get(r.port)
+        if r.role != "consumer" or ref is None or r.port not in top:
+            continue
+        if ref <= 0 and r.asked:
+            return False            # Lua mode makes nothing there: nothing is measured
+        if not config.within(float(r.got or 0.0), ref, share):
+            return False
+    return True
 
 
 def admit(entry, design, layout, table, *, own=None, measurement=None, judged=None,
@@ -166,7 +206,7 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
             continue                # admitted on joining below, not against Lua mode (N10)
         ref = fig.get(r.port)
         if r.intermittent:
-            ok = bool(r.alone is not None and config.met(r.asked, r.alone))
+            ok = bool(r.alone is not None and config.admits(r.asked, r.alone))
             rows.append((r.port, r.asked, r.alone, ok))
             if not ok:
                 findings.append(Finding("rate-not-carried", r.port,
@@ -176,6 +216,14 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
         if r.role != "consumer" or ref is None or r.port not in top:
             continue
         got = float(r.got or 0.0)
+        if ref <= 0 and r.asked:
+            # TEST: C2 an end Lua mode makes nothing at is not admitted ("not zero")
+            rows.append((r.port, ref, got, False))
+            findings.append(Finding("makes-nothing", r.port,
+                                    f"the design makes nothing there in Lua mode (asked "
+                                    f"{r.asked:g}/s): the route measures nothing (the owner, "
+                                    "2026-12-13: an entry must not be zero)", step="corpus"))
+            continue
         ok = config.within(got, ref, config.ORACLE)
         rows.append((r.port, ref, got, ok))
         if not ok:
@@ -200,7 +248,7 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
             findings.append(Finding("not-connected", n.net, n.reason or "a driver does not "
                                     "reach every consumer as the reach mode asks",
                                     step="corpus"))
-    ok = not findings
+    ok = not any(not f.warning for f in findings)
     return Admission(admitted=ok, rows=tuple(rows), sushi=srows, findings=tuple(findings),
                      lines=tuple([f"{entry.name}: {'admitted' if ok else 'not admitted'}"]
                                  + [f.text() for f in findings]))

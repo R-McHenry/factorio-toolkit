@@ -30,7 +30,8 @@ __all__ = ["SURFACE", "FORCE", "POWER", "TOP_STACKS", "DEFINES", "DIR_NAMED", "S
            "Unit", "assert_safe", "game_pos", "lua_q", "lua_area", "lua_items", "ref",
            "lua_units", "lua_modules", "lua_power", "lua_recipe", "lua_generate", "lua_paste",
            "lua_revive", "lua_stand_chest_loader", "lua_stand_lane", "LUA_SERVICE", "pos", "origin_on",
-           "LUA_FLUID_STAND", "anchor", "end_plan", "FLUID_FLOOR", "LUA_STOCK"]
+           "LUA_FLUID_STAND", "anchor", "end_plan", "FLUID_FLOOR", "LUA_STOCK",
+           "LUA_STARVED"]
 
 SURFACE = FORCE = "oracle"
 #: J a tick from each energy interface (6 GW)
@@ -307,7 +308,14 @@ for i, op in ipairs({__OPS__}) do
     if mode == 'top' then
       if cap - a >= __FLOOR__ then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = cap - a}) end
     elseif mode == 'meter' then
-      if op[5] >= __FLOOR__ then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = op[5]}) end
+      -- op[6] > 0: the stand-in holds at most that much above what the design's own pipes in
+      -- its segment hold (its tank is no store the design may draw down later, O2)
+      local x = op[5]
+      if op[6] > 0 then
+        local tank = prototypes.entity['storage-tank'].fluid_capacity or 0
+        x = math.min(x, math.max(0, cap - tank + op[6] - a))
+      end
+      if op[5] >= __FLOOR__ and x >= __FLOOR__ then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = x}) end
     elseif mode == 'drain' then
       took = a
       if a > 0 then e.clear_fluid_segment_fluid(1) end
@@ -387,27 +395,76 @@ rcon.print(helpers.table_to_json(out))
 #: draining is not steady): on its belts' lanes, in its inserters' hands, in its machines and labs;
 #: the entities whose position falls in a tile of __SKIP__ ({x, y} tile corners: the stand-ins'
 #: tiles, the machines the oracle tops up or empties itself) and every chest, loader and tank (the
-#: oracle's own counted stores) are left out -> a count
+#: oracle's own counted stores) are left out; a machine's modules are no stock -> JSON
+#: {item: count}
 LUA_STOCK = """
 local s = game.get_surface('oracle')
 local skip = {}
 for _, t in ipairs(__SKIP__) do skip[t[1] .. ',' .. t[2]] = true end
-local n = 0
+local n = {}
+local function add(k, c) n[k] = (n[k] or 0) + c end
+local slots = {defines.inventory.fuel, defines.inventory.burnt_result,
+  defines.inventory.crafter_input, defines.inventory.crafter_output, defines.inventory.lab_input}
 for _, e in pairs(s.find_entities_filtered{area = __AREA__, type = {'transport-belt',
     'underground-belt', 'splitter', 'inserter', 'assembling-machine', 'furnace', 'lab'}}) do
   local t = e.type
   if skip[math.floor(e.position.x) .. ',' .. math.floor(e.position.y)] then
   elseif t == 'transport-belt' or t == 'underground-belt' or t == 'splitter' then
     for i = 1, e.get_max_transport_line_index() do
-      n = n + e.get_transport_line(i).get_item_count()
+      for _, x in pairs(e.get_transport_line(i).get_contents()) do add(x.name, x.count) end
     end
   elseif t == 'inserter' then
-    if e.held_stack and e.held_stack.valid_for_read then n = n + e.held_stack.count end
+    if e.held_stack and e.held_stack.valid_for_read then add(e.held_stack.name, e.held_stack.count) end
   else
-    n = n + e.get_item_count()
+    local seen = {}
+    for _, idx in pairs(slots) do
+      local ok, inv = pcall(function() return e.get_inventory(idx) end)
+      if ok and inv and not seen[idx] then
+        seen[idx] = true
+        for _, x in pairs(inv.get_contents()) do add(x.name, x.count) end
+      end
+    end
   end
 end
-rcon.print(n)
+n['?'] = 0
+rcon.print(helpers.table_to_json(n))
+"""
+
+
+#: the crafting machines of the area __AREA__ that stand idle for want of an input, by the item
+#: they want, among the items __ITEMS__ (the design's drivers' items, O4): a burner with no fuel
+#: wants each of those items that is a fuel (the game 2.1 names no item's fuel category to a script); a machine short of ingredients wants each
+#: ingredient it holds less of than its recipe takes -> JSON {item: machines}
+LUA_STARVED = """
+local s = game.get_surface('oracle')
+local items = {}
+for _, n in pairs(__ITEMS__) do items[n] = true end
+local want = {['?'] = 0}
+local st = defines.entity_status
+for _, e in pairs(s.find_entities_filtered{area = __AREA__, type = {'assembling-machine', 'furnace'}}) do
+  local k = e.status
+  if k == st.no_fuel then
+    for n, _ in pairs(items) do
+      local p = prototypes.item[n]
+      local ok, v = pcall(function() return p.fuel_value end)
+      if p and ok and v and v > 0 then want[n] = (want[n] or 0) + 1 end
+    end
+  elseif k == st.item_ingredient_shortage or k == st.no_ingredients then
+    local ok, r = pcall(function() return e.get_recipe() end)
+    if not ok then r = nil end
+    if not r and e.type == 'furnace' then r = e.previous_recipe end
+    local rn = r and (type(r.name) == 'string' and r.name or (r.name and r.name.name))
+    local rp = rn and prototypes.recipe[rn]
+    if rp then
+      for _, ing in pairs(rp.ingredients) do
+        if ing.type == 'item' and items[ing.name] and e.get_item_count(ing.name) < ing.amount then
+          want[ing.name] = (want[ing.name] or 0) + 1
+        end
+      end
+    end
+  end
+end
+rcon.print(helpers.table_to_json(want))
 """
 
 

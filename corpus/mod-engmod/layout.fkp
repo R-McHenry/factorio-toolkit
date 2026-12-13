@@ -768,47 +768,47 @@ e ~fe_/b13 transport-belt 67,37 net=fe_
 e ~fe_/b14 transport-belt 67,36 net=fe_
 e ~fe_/b15 transport-belt 67,35 net=fe_
 e ~fe_/s0 splitter 58,38 net=fe_
-e ~fep/b0 transport-belt 73,35 S net=fep
-e ~fep/b1 transport-belt 73,36 W net=fep
-e ~fep/b2 transport-belt 72,36 W net=fep
-e ~fep/b3 transport-belt 71,36 W net=fep
-e ~fep/b4 transport-belt 70,36 W net=fep
-e ~fep/b5 transport-belt 69,36 W net=fep
-e ~fep/b6 transport-belt 62,36 W net=fep
-e ~fep/b7 transport-belt 61,36 W net=fep
-e ~fep/b8 transport-belt 48,36 W net=fep
-e ~fep/b9 transport-belt 47,36 W net=fep
-e ~fep/b10 transport-belt 46,36 W net=fep
-e ~fep/b11 transport-belt 45,36 net=fep
-e ~fep/b12 transport-belt 45,35 W net=fep
-e ~fep/b13 transport-belt 37,35 W net=fep
-e ~fep/b14 transport-belt 36,35 net=fep
-e ~fep/b15 transport-belt 27,34 W net=fep
-e ~fep/b16 transport-belt 26,34 S net=fep
-e ~fep/b17 transport-belt 26,35 W net=fep
-e ~fep/b18 transport-belt 25,35 net=fep
-e ~fep/s0 splitter 38,34 W net=fep
-e ~fep/u0 underground-belt 68,36 W net=fep ug=in
-e ~fep/u1 underground-belt 63,36 W net=fep ug=out
-e ~fep/u2 underground-belt 60,36 W net=fep ug=in
-e ~fep/u3 underground-belt 55,36 W net=fep ug=out
-e ~fep/u4 underground-belt 54,36 W net=fep ug=in
-e ~fep/u5 underground-belt 49,36 W net=fep ug=out
-e ~fep/u6 underground-belt 44,35 W net=fep ug=in
-e ~fep/u7 underground-belt 39,35 W net=fep ug=out
-e ~fep/u8 underground-belt 37,34 W net=fep ug=in
-e ~fep/u9 underground-belt 34,34 W net=fep ug=out
-e ~fep/u10 underground-belt 33,34 W net=fep ug=in
-e ~fep/u11 underground-belt 28,34 W net=fep ug=out
-e ~fs/b0 fast-transport-belt 63,35 W net=fs
-e ~fs/b1 fast-transport-belt 62,35 W net=fs
-e ~fs/b2 fast-transport-belt 61,35 W net=fs
-e ~fs/b3 fast-transport-belt 48,35 W net=fs
-e ~fs/b4 fast-transport-belt 47,35 net=fs
-e ~fs/u0 fast-underground-belt 60,35 W net=fs ug=in
-e ~fs/u1 fast-underground-belt 55,35 W net=fs ug=out
-e ~fs/u2 fast-underground-belt 54,35 W net=fs ug=in
-e ~fs/u3 fast-underground-belt 49,35 W net=fs ug=out
+e ~fep/b0 fast-transport-belt 73,35 S net=fep
+e ~fep/b1 fast-transport-belt 73,36 W net=fep
+e ~fep/b2 fast-transport-belt 72,36 W net=fep
+e ~fep/b3 fast-transport-belt 71,36 W net=fep
+e ~fep/b4 fast-transport-belt 70,36 W net=fep
+e ~fep/b5 fast-transport-belt 69,36 W net=fep
+e ~fep/b6 fast-transport-belt 62,36 W net=fep
+e ~fep/b7 fast-transport-belt 61,36 W net=fep
+e ~fep/b8 fast-transport-belt 48,36 W net=fep
+e ~fep/b9 fast-transport-belt 47,36 W net=fep
+e ~fep/b10 fast-transport-belt 46,36 W net=fep
+e ~fep/b11 fast-transport-belt 45,36 net=fep
+e ~fep/b12 fast-transport-belt 45,35 W net=fep
+e ~fep/b13 fast-transport-belt 37,35 W net=fep
+e ~fep/b14 fast-transport-belt 36,35 net=fep
+e ~fep/b15 fast-transport-belt 27,34 W net=fep
+e ~fep/b16 fast-transport-belt 26,34 S net=fep
+e ~fep/b17 fast-transport-belt 26,35 W net=fep
+e ~fep/b18 fast-transport-belt 25,35 net=fep
+e ~fep/s0 fast-splitter 38,34 W net=fep
+e ~fep/u0 fast-underground-belt 68,36 W net=fep ug=in
+e ~fep/u1 fast-underground-belt 63,36 W net=fep ug=out
+e ~fep/u2 fast-underground-belt 60,36 W net=fep ug=in
+e ~fep/u3 fast-underground-belt 55,36 W net=fep ug=out
+e ~fep/u4 fast-underground-belt 54,36 W net=fep ug=in
+e ~fep/u5 fast-underground-belt 49,36 W net=fep ug=out
+e ~fep/u6 fast-underground-belt 44,35 W net=fep ug=in
+e ~fep/u7 fast-underground-belt 39,35 W net=fep ug=out
+e ~fep/u8 fast-underground-belt 37,34 W net=fep ug=in
+e ~fep/u9 fast-underground-belt 34,34 W net=fep ug=out
+e ~fep/u10 fast-underground-belt 33,34 W net=fep ug=in
+e ~fep/u11 fast-underground-belt 28,34 W net=fep ug=out
+e ~fs/b0 express-transport-belt 63,35 W net=fs
+e ~fs/b1 express-transport-belt 62,35 W net=fs
+e ~fs/b2 express-transport-belt 61,35 W net=fs
+e ~fs/b3 express-transport-belt 48,35 W net=fs
+e ~fs/b4 express-transport-belt 47,35 net=fs
+e ~fs/u0 express-underground-belt 60,35 W net=fs ug=in
+e ~fs/u1 express-underground-belt 55,35 W net=fs ug=out
+e ~fs/u2 express-underground-belt 54,35 W net=fs ug=in
+e ~fs/u3 express-underground-belt 49,35 W net=fs ug=out
 e ~pipes/b0 transport-belt 32,35 S net=pipes
 e ~pipes/b1 transport-belt 32,36 W net=pipes
 e ~pipes/b2 transport-belt 31,36 W net=pipes

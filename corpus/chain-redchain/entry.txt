@@ -1,17 +1,26 @@
-# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted.
-# Routes complete at none of the four rounds: "net cup: short: , asked 32.2 can carry 29.6 together;
-# unresolved [net cup]" (the plates' joined net at the science lines' pair ports, tested together).
-# The twelve gear makers ask their full speed (A2), 14.02/s of iron each on s1 and 10.79/s on s2,
-# three to a line on one iron lane, far above what the pack makers draw; bay-redbay hides the same
-# ask under a rate taken from Lua mode (g.feed rate=2.3/s), which is not carried here (no measured
-# rate is written onto a port). Every other net routes complete. Lua mode: .red 8.328/s (12 of 12
-# pack makers). The last round's layout in the routed oracle: .red 7.967/s (share 95.7%, steady
-# after 6 windows); ends judge/oracle: fe_in 9.678/9.678, cu_in 6.000/6.000. The prototype: oracle
-# red 8.333/s (its stored layout; no round recorded).
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus chain-redchain` on the code as it then
-# stood): not complete at any round, least share 96%.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted under the owner's rule: complete at round 4 today (no round was complete in corpus pass
+# 17: 'net cup ... asked 32.2 can carry 29.6 together'); the twelve gear makers still ask their full
+# speed (A2), no rate written; the route gives 95.7% of Lua mode (red 7.967 of 8.328/s). These
+# figures PREDATE the lane-pair fix another worker is making in fk\router and fk\judge (not landed
+# when measured); this entry's verdict depends on it.
+# A test of the router: first complete at round 4; 89 nets (5 at the top level); box 2226 cells (the
+# design's stated area), 59% of them free before routing, the route laid 92 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-redchain` and the figures driver), force
+# research all: complete at round 4; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): cu_in 6.000: 6.000 / 6.000 / 6.000; fe_in
+# 9.678: 9.678 / 9.678 / 9.678; red 8.333: 8.333 / 8.328 / 7.967.
+# Least share 95.7% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: chain-redchain: complete at round 4, least share 96%, meets part 12.
 source design.fk
+layout layout.fkp
 research all
+round 4
 game 2.1.27
 digest 6dd8b7d618080aff
 own .red 8.3278
+reason 2026-12-13 | round None to 4 | complete first at round 4 today
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 95.7%)

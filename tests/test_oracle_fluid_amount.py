@@ -15,6 +15,7 @@ class FakeFluidOracle(Oracle):
 
     def __init__(self, conn):
         self._cat = None
+        self.chunk = 120
         self.placements = [type("P", (), {"connections": {conn.name: conn}})()]
         self.sent = []
 

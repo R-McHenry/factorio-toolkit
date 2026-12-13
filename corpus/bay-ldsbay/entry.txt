@@ -1,21 +1,34 @@
-# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted.
-# Routes complete at round 4. out: judge 3.4/s (the ask), Lua mode 3.4/s (28 of 28 structure makers,
-# 3.411/s), routed oracle 3.211/s (share 94.4%, under the 5% tolerance; steady after 34 windows).
-# The shortfall is a toolkit fault, not the design's: CuA's and CuB's plates (each line's furnaces
-# drop on one lane of its east belt) are joined onto LDS-A's copper belt by a side-load onto the
-# same lane, which carries 15/s on the fast belt laid; the judge reads net c1/cu12 "can carry
-# 27.8/s" and the game carries about 15.9/s, so LDS-A's cells 5..7 stand idle (repro: corpus17
-# scratch repro_lane_merge, judge 27.8/s, oracle 15.0/s). Ends judge/oracle: s1n, s1s 16.475 /
-# 13.333, 13.356 (C5 gaps, from the same fault); f_gas_in 116.184 / 94.333 (C5 gap: the plastic
-# backs up); s0n, s0s 2.905 / 2.906; s2n, s2s 8.007 / 8.006; s3n, s3s 10.929 / 10.928. The
-# plastic cell is laid as the old core laid it in this bay (three output hands); with the
-# cleaner two-hand plastic cell of mod-redmod the plastic makers' takes were short (4.337 of
-# 4.656/s asked) and no round was complete. The prototype: complete at round 5, oracle 3.4/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-ldsbay` on the code as it then
-# stood): complete at round 4, least share 94%; judge faults at out, s1n, s1s, f_gas_in.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED on round 4's layout (no round
+# complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
+# at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
+# design are reported, not conditions.
+# Admitted: the routed game gives out 3.389 of Lua mode's 3.400/s (99.7%); in corpus pass 17 it gave
+# 3.211 (94.4%: CuA's and CuB's plates side-loaded onto one lane of LDS-A's copper belt, which the
+# judge read as 27.8/s and the game carried at about 15.9/s). Today's router lays that join
+# otherwise; no round is complete today (complete at round 4 in corpus pass 17; today the furnace
+# takes of the short iron nets, e.g. c1/fea/0/f.take, 'can carry 0/s'); measured on round 4's
+# layout. f_gas_in reads its 116.184/s meter (the plastic plants at full speed; Lua mode 100.1).
+# These figures PREDATE the lane-pair fix another worker is making in fk\router and fk\judge (not
+# landed when measured); this entry's verdict depends on it.
+# A test of the router: complete at no round today (round 4's layout measured); 634 nets (10 at the
+# top level); box 15576 cells (the design's stated area), 73% of them free before routing, the route
+# laid 1357 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-ldsbay` and the figures driver), force
+# research all: NOT COMPLETE at any round; steady after 10 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 116.184: 116.184 / 100.111 /
+# 116.184; out 3.400: 3.400 / 3.400 / 3.389; s0n 2.905: 2.905 / 2.533 / 2.906; s0s 2.905: 2.905 /
+# 2.472 / 2.906; s1n 16.475: 16.475 / 15.739 / 16.478; s1s 16.475: 16.475 / 15.400 / 16.478; s2n
+# 8.007: 8.007 / 8.006 / 8.006; s2s 8.007: 8.007 / 8.006 / 8.006; s3n 10.929: 10.929 / 9.467 /
+# 10.928; s3s 10.929: 10.929 / 9.183 / 10.928.
+# Least share 99.7% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: bay-ldsbay: not complete (measured on round 4's layout), least share 100%, meets
+# part 12.
 source design.fk
+layout layout.fkp
 research all
-round 4
 game 2.1.27
 digest 200d858c028ac17b
 own .out 3.4
+reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.7%)

@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from .. import config
 from ..report import Finding, Misuse, Result
 from . import entry as _entry
-from .admit import ends, figures, short_by_design, sushi_joined, sushi_of, unsteady
+from .admit import ends, figures, short_by_design, sushi_joined, sushi_of, tolerance_only, unsteady
 from .rounds import ROUNDS
 
 __all__ = ["DesignResult", "CorpusResult", "run", "route_rounds", "judge_accuracy"]
@@ -40,6 +40,14 @@ class DesignResult:
     #: ((net, port, ((item, arrived), ...), joined), ...)
     sushi: tuple = ()
     steady: bool | None = None      # the oracle's measurement settled (O4); None: not measured
+    #: REPORT ONLY: the oracle-tolerance comparisons of part 12 hold at ``config.ORACLE_MARK``
+    #: (90%) and not at ``config.ORACLE`` (95%), so the owner can choose between the two
+    mark: bool = False
+    #: part 12 met on this run (C2): a settled measurement, every consumer end within the oracle
+    #: tolerance of Lua mode, every intermittent connection carrying its rate, the reach modes
+    #: connected; neither the judge's verdict nor short by design is a condition (the owner,
+    #: 2026-12-13); None: not measured
+    admitted: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -139,7 +147,7 @@ def _one(e, oracle, factorio, research=None):
         findings.append(Finding("not-complete", e.name, "the design does not route complete in "
                                 f"any of the {len(ROUNDS)} rounds" if not e.script else
                                 "the build does not end complete", step="corpus"))
-    shares, gaps, version, sushi, steady = (), (), "", (), None
+    shares, gaps, version, sushi, steady, mark, admitted = (), (), "", (), None, False, None
     if oracle and layout is not None:
         own = e.own or api.lua_mode(design, table, factorio=factorio)
         fig = figures(own)
@@ -152,6 +160,14 @@ def _one(e, oracle, factorio, research=None):
         still = unsteady(m)                                 # O4: no steady state to read
         findings.extend(still)
         steady = not still
+        # TEST: C2 an entry at 94.4% is marked as passing at the report mark only
+        mark = bool(steady and not tolerance_only(design, table, fig, m, config.ORACLE)
+                    and tolerance_only(design, table, fig, m, config.ORACLE_MARK))
+        # TEST: C2 an entry not complete at any round is admitted on its last round's layout
+        # when it matches Lua mode
+        admitted = bool(steady and tolerance_only(design, table, fig, m, config.ORACLE)
+                        and all(ok for *_x, ok in sushi)
+                        and (judged is None or all(n.connected for n in judged.nets)))
         if judged is not None and not still:
             gaps = judge_accuracy(judged, m, design, table)
             for port, jf, of, ok in gaps:
@@ -160,7 +176,8 @@ def _one(e, oracle, factorio, research=None):
                         "judge-fault", port, f"the judge says {jf:g}/s, the oracle {of:g}/s "
                         f"(tolerance {config.JUDGE:.0%}): a fault in the judge or the lane "
                         "physics, not in the design", step="corpus"))   # C5
-    return DesignResult(e.name, complete, rnd, shares, gaps, sushi, steady), findings, version
+    return (DesignResult(e.name, complete, rnd, shares, gaps, sushi, steady, mark, admitted),
+            findings, version)
 
 
 def run(names=None, *, oracle: bool = True, root=None, factorio=None,
@@ -189,7 +206,14 @@ def run(names=None, *, oracle: bool = True, root=None, factorio=None,
             share += ", NOT STEADY (no admission on it)"
         if d.sushi:
             share += (", sushi joined" if all(j for *_x, j in d.sushi) else ", sushi not joined")
+        if d.admitted is not None:
+            share += ", meets part 12" if d.admitted else ", does not meet part 12"
+        if d.mark:
+            share += (f", within {1 - config.ORACLE_MARK:.0%} but not {1 - config.ORACLE:.0%} "
+                      "(report mark only)")
         lines.append(f"{e.name}: " + (f"complete at round {d.round}" if d.complete
+                                      else f"not complete (measured on round {len(ROUNDS)}'s "
+                                      "layout)" if d.steady is not None and not e.script
                                       else "not complete") + share)
         lines.extend(f"  {f.text()}" for f in fs)
     version = version or GAME_VERSION

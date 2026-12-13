@@ -1,19 +1,31 @@
-# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force, inserter hand 4,
-# bulk hand 12): admitted. Routes complete at round 4. eng_a / eng_b: judge 1.21 / 1.25/s, Lua mode
-# 1.211 / 1.261/s (9 of 9 engine makers, 2.456/s; now the own figures, before 1.211 / 1.244 from
-# research none), routed oracle 1.198 / 1.223/s (98.9% / 97.0%). fe_in: judge 14.363, oracle
-# 14.36/s. No judge fault at the ends (C5).
-# RATES WRITTEN FROM MEASUREMENT (the 2026-12-13 C4 reason below; kept until Rory answers, no new
-# ones are added to any entry): gear/0/u.feed 3.19/s, gear/0/u.take 1.97/s, pipe/0/u.feed 3.96/s,
-# pipe/0/u.take 3.96/s (Asm1Cell's feed and take params on the gear and pipe makers), each taken from
-# Lua mode where the ask had been the machine's nominal speed.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted with full-speed asks restored (the owner, 2026-12-13: an end rate may come from a
+# measurement, an interior one may not): Asm1Cell's measured feed and take rates on the gear and
+# pipe makers (gear 3.19/1.97, pipe 3.96/3.96/s) are taken out; the design still routes complete at
+# round 4 and the route gives 98.7% / 100% of Lua mode (eng_b 1.244 of 1.261, eng_a 1.211 of
+# 1.211/s). An earlier trial the same day (a copy, while the router and judge were mid-change) found
+# no complete round and eng_a/eng_b 1.206/1.250 (99.5%, 99.1%).
+# A test of the router: first complete at round 4; 142 nets (8 at the top level); box 2368 cells
+# (the routed layout's bounds), 61% of them free before routing, the route laid 143 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus mod-engmod` and the figures driver), force
+# research all: complete at round 4; steady after 16 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): eng_a 1.210: 1.210 / 1.211 / 1.211; eng_b
+# 1.250: 1.250 / 1.261 / 1.244; fe_in 14.363: 14.363 / 13.844 / 14.367.
+# Least share 98.7% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: mod-engmod: complete at round 4, least share 99%, meets part 12.
 source design.fk
 layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest 16cf68a7c74ae5d9
+digest eefa8093d01eca32
 own .eng_a 1.2111
 own .eng_b 1.2611
 reason 2026-12-13 | Asm1Cell states its feed and take rates (params feed, take): pipe 3.96/3.96, gear 3.19/1.97 | the gear and pipe makers asked their nominal speed (gear take 4.571/s, feed 7.5/s; pipe 4.75/s) where Lua mode measures gear 1.97 out/3.19 in and pipe 3.96/3.96 (research all)
 reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.7%)
+reason 2026-12-13 | Asm1Cell's measured feed/take rates taken out (gear 3.19/1.97, pipe 3.96/3.96), full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided
+reason 2026-12-13 | Asm1Cell's measured feed/take rates taken out (gear 3.19/1.97, pipe 3.96/3.96), full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided

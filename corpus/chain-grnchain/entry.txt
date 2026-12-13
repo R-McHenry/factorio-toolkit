@@ -1,9 +1,16 @@
-# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force, inserter hand 4,
-# bulk hand 12): admitted. Routes complete at round 4. .grn: judge 7.32/s (the ask), Lua mode
-# 7.344/s (research all now moves the copper cable makers: 2 of 2 make 14.578/s; before, Lua mode
-# under research all gave 0 and the own figure was research none's 7.322/s), routed oracle 7.280/s
-# (99.1%). The other ends: cu_in judge 5.277, oracle 5.277/s; fe_in judge 25.565, oracle 24.795/s
-# (within C5). No judge fault at the ends.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted as before (corpus pass 14).
+# A test of the router: first complete at round 4; 165 nets (10 at the top level); box 3441 cells
+# (the routed layout's bounds), 63% of them free before routing, the route laid 197 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-grnchain` and the figures driver), force
+# research all: complete at round 4; steady after 9 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): cu_in 5.277: 5.277 / 5.278 / 5.278; fe_in
+# 25.565: 25.565 / 25.000 / 25.056; grn 7.320: 7.320 / 7.344 / 7.283.
+# Least share 99.2% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: chain-grnchain: complete at round 4, least share 99%, meets part 12.
 source design.fk
 layout layout.fkp
 research all
@@ -13,3 +20,4 @@ digest 51c0bff5a7075df1
 own .grn 7.3444
 reason 2026-12-12 | grn ask 7.513/s to 7.32/s | Lua mode makes 7.322/s of the 7.513/s the 14 pack makers nominally make (short by design, C4); the old oracle measured 7.367/s on its routed layout
 reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.2%)

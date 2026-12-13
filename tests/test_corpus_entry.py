@@ -187,12 +187,17 @@ class ShippedTest(unittest.TestCase):
                 self.assertTrue(e.game_version.startswith(GAME_VERSION + "."), e.game_version)
 
     def test_C6_an_admitted_entry_records_its_round_and_own_figures(self):
+        # admission no longer needs a complete round (the owner, 2026-12-13): an entry admitted
+        # on the last round's layout records no round, and its reasons say so
         for e in self.entries:
             if not e.layout:
                 continue
             with self.subTest(entry=e.name):
-                self.assertIsNotNone(e.round)
-                self.assertGreaterEqual(e.round, 1)
+                if e.round is not None:
+                    self.assertGreaterEqual(e.round, 1)
+                else:
+                    self.assertTrue(any("round 4's layout" in w + y for _d, w, y in e.reasons),
+                                    e.reasons)
                 self.assertTrue(e.own)
 
     def test_C4_an_entry_with_a_digest_has_its_source_unchanged_since(self):

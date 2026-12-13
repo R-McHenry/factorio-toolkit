@@ -1,18 +1,25 @@
-# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted,
-# short by design (C4), by a hair. Routes complete at round 4 (with the cells the old core laid in
-# the old bay; chain-pmchain, whose plastic cells have two long-handed takes, is short at every round), and
-# the routed oracle meets Lua mode, but Lua mode makes 1.494/s at out (10 of 10 module makers)
-# against the old bay's ask of 1.51/s (98.97%, under the ask tolerance). Left uncorrected (no rate
-# taken from a measurement is written onto a port). out: judge 1.51/s, routed oracle 1.517/s (share
-# 101.5%; steady after 13 windows). Ends judge/oracle: s0n, s0s 2.580/2.578, s1n, s1s 12.976/12.978,
-# s2n, s2s 7.102/7.100; f_gas_in 103.198/96.889 (a C5 gap at a fluid driver: the plastic plants draw
-# less gas than the full-speed ask; Lua mode 94.56). The prototype: complete at round 2, oracle out
-# 1.512/s, Lua mode 1.511/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-pmbay` on the code as it then
-# stood): complete at round 4, least share 101%, short by design as above; judge fault at f_gas_in only.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted under the owner's rule (Lua mode 1.494 of the 1.51/s ask, 98.97%, was refused as short by
+# design under A7's 99%). Complete at round 4. f_gas_in now reads 103.04 of its 103.2/s meter
+# (oracle pass 19: the meter, not the tank's drawdown).
+# A test of the router: first complete at round 4; 252 nets (8 at the top level); box 10998 cells
+# (the design's stated area), 78% of them free before routing, the route laid 940 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-pmbay` and the figures driver), force research
+# all: complete at round 4; steady after 26 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 103.198: 103.198 / 94.556 /
+# 103.037; out 1.510: 1.510 / 1.494 / 1.511; s0n 2.580: 2.580 / 2.356 / 2.583; s0s 2.580: 2.580 /
+# 2.372 / 2.583; s1n 12.976: 12.976 / 12.972 / 12.978; s1s 12.976: 12.976 / 12.972 / 12.978; s2n
+# 7.102: 7.102 / 7.072 / 7.100; s2s 7.102: 7.102 / 7.061 / 7.100.
+# Least share 101.1% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: bay-pmbay: complete at round 4, least share 101%, meets part 12.
 source design.fk
+layout layout.fkp
 research all
 round 4
 game 2.1.27
 digest b8a5f2d467c7fcea
 own .out 1.4944
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 101.1%)

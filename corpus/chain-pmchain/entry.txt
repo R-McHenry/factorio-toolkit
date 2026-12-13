@@ -1,22 +1,26 @@
-# Status 2026-12-13 (judge pass 16), force research all (the old corpus's force): NOT ADMITTED, short by
-# design in Lua mode.
-# Corrected (a rewrite fixed, not a bend; no ask changed, no rate from a measurement): the plastic
-# and green circuit cells now carry what the prototype's own routed layout had (the cells of
-# chain-bluchain): ents/plas_cell.ent (north plant's plastic by a fast inserter onto x=9, the south
-# plant's by two long-handed inserters onto x=10, coal under the plastic belt by an underground;
-# PlasCell takes `ug`), ents/green_cell.ent (was pair_cell.ent; fast feed inserters, not bulk); and
-# ents/asm2_cell.ent's module belt at x=10 runs north, as the ProdCell's ports (o_in south, o_out
-# north) and the old layout carry the modules (it ran south).
-# Now: judge complete at round 4. Oracle pm 0.75/s (the ask), steady after 9 windows; no C5 gap at
-# the ends. Lua mode, twice: pm 0.7389/s (10 of 10 red circuit makers, 3.772/s), 98.5% of the 0.75/s
-# ask, so admit refuses it as short by design (C4); its own figure would be 0.7389 and the share
-# 101.5%. Not corrected: no ask is changed from a measurement (C4 corrections stop). The prototype:
-# complete at round 2, oracle 0.749/s.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted under the owner's rule (Lua mode 0.739 of the 0.75/s ask, 98.5%, was refused as short by
+# design under A7's 99%; the route gives 0.750, 101.5% of Lua mode). Complete at round 4.
+# A test of the router: first complete at round 4; 122 nets (12 at the top level); box 4704 cells
+# (the design's stated area), 74% of them free before routing, the route laid 290 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-pmchain` and the figures driver), force
+# research all: complete at round 4; steady after 9 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): coal_in 2.563: 2.563 / 2.378 / 2.561;
+# cu_in 12.890: 12.890 / 12.889 / 12.889; fe_in 7.055: 7.055 / 7.039 / 7.072; gas_in 51.258: 51.258
+# / 47.556 / 51.257; pm 0.750: 0.750 / 0.739 / 0.750.
+# Least share 101.5% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: chain-pmchain: complete at round 4, least share 102%, meets part 12.
 source design.fk
+layout layout.fkp
 research all
 round 4
 game 2.1.27
 digest 5b16f18e6339c0fb
-own .pm 0.75
+own .pm 0.7389
 reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell, green cell fast feeds, module belt north | the rewritten cells were the 4.337/s shortfall, and the module belt ran against its ports
 reason 2026-12-13 | round 4 recorded, not admitted | complete at round 4; Lua mode makes 0.7389 of the 0.75/s ask (short by design, C4)
+reason 2026-12-13 | own figures re-measured in Lua mode (oracle pass 19) | the own figure is the design's in Lua mode today under the entry's force (C2); .pm 0.75 to 0.7389
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 101.5%)

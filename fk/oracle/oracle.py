@@ -248,6 +248,20 @@ def carry(allow: float, used: float) -> float:
     return 0.0 if abs(x) < 1e-6 else x
 
 
+#: chunks of its meter a metered fluid stand-in may hold above what the design's own pipes in its
+#: segment hold, plus METER_HOLD_UNITS (a machine draws by the batch). Before, its storage tank
+#: (25000 units) filled while the design could not yet draw, and the design drew it down later
+#: above the meter: chain-rfchain acid_in read 25.44 of 23.24/s (oracle pass 15, C5).
+METER_HOLD_CHUNKS = 2
+METER_HOLD_UNITS = 20.0
+
+
+def meter_hold(figure, chunk=CHUNK) -> float:
+    """How much a metered fluid stand-in holds at most above the design's own pipes (O2)."""
+    # TEST: O2 a metered fluid driver's stand-in holds at most two chunks of its meter
+    return float(figure or 0.0) * chunk / 60.0 * METER_HOLD_CHUNKS + METER_HOLD_UNITS
+
+
 def fluid_amount(allow: float) -> float:
     """What a fluid meter or cap is told it may move at a service: its allowance, or 0 below
     ``standin.FLUID_FLOOR`` (the game refuses an amount that is not positive; the residue stays
@@ -1128,8 +1142,9 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
             elif e.kind == "fluid":
                 if e.mode in ("meter", "cap"):
                     e.allow += e.figure * secs
+                pad = meter_hold(e.figure, self.chunk) if e.mode == "meter" else e.pad
                 ops.append(f"{{'f', {S.ref(cat, e.unit)}, {S.lua_q(e.item)}, {S.lua_q(e.mode)}, "
-                           f"{fluid_amount(e.allow)!r}, {e.pad!r}, {1 if reset else 0}}}")
+                           f"{fluid_amount(e.allow)!r}, {pad!r}, {1 if reset else 0}}}")
             elif e.mode == "top":
                 ops.append(f"{{'t', {S.ref(cat, e.unit)}, {S.lua_items(e.supply_items)}, -1}}")
             elif e.mode == "meter":
@@ -1188,8 +1203,16 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 else:
                     puts = _counts(g.get("put")) if isinstance(g.get("put"), (dict, list)) else {}
                 put = sum(puts.values())
-                # what left between the last service and this one
-                if e.post:
+                # what left between the last service and this one; a metered fluid end counts
+                # what its meter put in (O2, C5): what the design drew from the meter. Its
+                # segment's level is no flow: the segment holds the design's own pipes, filled
+                # while the machines wait and drawn down later (chain-rfchain acid_in read 25.1
+                # of its 23.237/s meter by the level even with the stand-in's tank held empty)
+                if e.kind == "fluid" and e.mode == "meter":
+                    if put:
+                        e.acc[e.item] = e.acc.get(e.item, 0) + put
+                        e.seen.add(e.item)
+                elif e.post:
                     for it in set(e.post) | set(have):
                         out = e.post.get(it, 0) - have.get(it, 0)
                         if out:
@@ -1386,6 +1409,10 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         """The items the placed layout holds on its belts, in its inserters' hands and in its
         machines (``standin.LUA_STOCK``): a factory whose stock still grows is still filling, one
         whose stock falls is draining (O4, ``measure``). The stand-ins are left out."""
+        return int(sum(self.stock_items(placement).values()))
+
+    def stock_items(self, placement=None) -> dict:
+        """``stock`` item by item: {item: count}."""
         # TEST: O4 the stock leaves out the stand-ins' chests, loaders and lane-feed belts
         p = placement or (self.placements[-1] if self.placements else None)
         if p is None:
@@ -1398,7 +1425,20 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         skip = sorted(skip)
         lua = (S.LUA_STOCK.replace("__AREA__", S.lua_area(p.box))
                .replace("__SKIP__", "{" + ", ".join(f"{{{x}, {y}}}" for x, y in skip) + "}"))
-        return int(float(self._send(lua)))
+        got = json.loads(self._send(lua) or "{}")
+        return {k: int(v) for k, v in (got.items() if isinstance(got, dict) else ()) if k != "?"}
+
+    def starved(self, items, placement=None) -> dict:
+        """The placed layout's crafting machines standing idle for want of one of ``items`` (a
+        burner with no fuel it burns, a machine holding less of an ingredient than its recipe
+        takes), counted by the item wanted: {item: machines} (``standin.LUA_STARVED``; O4)."""
+        p = placement or (self.placements[-1] if self.placements else None)
+        if p is None or not items:
+            return {}
+        got = json.loads(self._send(S.LUA_STARVED.replace("__AREA__", S.lua_area(p.box))
+                                    .replace("__ITEMS__", S.lua_items(sorted(items)))) or "{}")
+        return {k: int(v) for k, v in (got.items() if isinstance(got, dict) else ())
+                if k != "?" and v}
 
     def reading(self, area):
         """The one read of a game (X1), on the oracle."""
@@ -1422,6 +1462,21 @@ MAX_WINDOWS = 120
 STOCK_SPAN = 3
 STOCK_SETTLE = 0.04
 STOCK_FLOOR = 30
+#: a slow fill of one item (O4): while a machine stands idle for want of an item a driver of the
+#: design supplies (``Oracle.starved``, sampled STARVE_SAMPLES times a window), that item's own
+#: stock in the layout must have stopped moving: the mean of its last STOCK_SPAN windows within
+#: STOCK_SETTLE of the item's own inflow over them, or ITEM_FLOOR items, of the STOCK_SPAN before.
+#: Measured (orc19, 2.1.27, research none): smelter-stack's coal chest is metered at exactly the
+#: 24 furnaces' need, so its dead-end feed lanes fill only from the surplus; the far furnaces
+#: wait for fuel (17.5 machines on average in window 1, 2 in window 10, none from window 19) while
+#: the coal held grows 34, 94, 103, 109, 115, 118 (windows 1, 7, 10, 13, 16, 20) and then
+#: stays within 112-121; the ends meanwhile agree within 2% from window 10 at 6.85/s, 7.2/s from
+#: window 19. The whole stock's test cannot see it (coal is 0.54/s of 15/s in) and must not be
+#: tightened to: the plates behind box1's cap pile up by 17 a window until window 32 without
+#: changing an end. Idle machines alone do not hold a measurement: a design short by design
+#: starves some for ever, with a flat stock.
+STARVE_SAMPLES = 6
+ITEM_FLOOR = 4
 
 
 def _agree(a, b, settle, ticks, ends=None) -> bool:
@@ -1450,34 +1505,84 @@ def _stock_steady(stocks, inflow, ticks) -> bool:
     return moved <= max(STOCK_SETTLE * flowed, STOCK_FLOOR)
 
 
+def _item_filling(stocks, inflow, starved, ticks) -> tuple:
+    """The items still filling (or draining) while machines wait for them (O4): ``stocks`` the
+    layout's {item: count} at the end of each window, ``inflow`` the {item: items a second} its
+    drivers gave in each, ``starved`` {item: machines idle for it} averaged over the last window.
+    -> ((item, moved, machines), ...): each starved item whose mean over the last STOCK_SPAN
+    windows moved from the STOCK_SPAN before by more than STOCK_SETTLE of its own inflow over
+    them, or ITEM_FLOOR items."""
+    # TEST: O4 coal growing 9 items a span of 97 in while furnaces wait for fuel is still filling
+    # TEST: O4 machines starved with the item's stock flat (short by design) are steady
+    n = STOCK_SPAN
+    if len(stocks) < 2 * n:
+        return ()
+    out = []
+    for it, machines in sorted((starved or {}).items()):
+        if machines <= 0:
+            continue
+        s = [w.get(it, 0) for w in stocks]
+        moved = sum(s[-n:]) / n - sum(s[-2 * n:-n]) / n
+        flowed = sum(w.get(it, 0.0) for w in inflow[-n:]) * ticks / 60.0
+        if abs(moved) > max(STOCK_SETTLE * flowed, ITEM_FLOOR):
+            out.append((it, moved, machines))
+    return tuple(out)
+
+
 def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=None,
-             flows=None):
+             flows=None, starved=None, feeds=None):
     """Run windows of ``ticks`` and measure each until the factory is steady: the last window
     agrees with the one before it and with the one two before (every end's figure within
     ``settle``, or two items a window, ``_agree``), so a slow ramp (buffers still filling down a
     belt) is not taken for a steady state; and, where ``stock`` reads the items the layout holds
     (``Oracle.stock``), that stock has stopped growing or falling (``_stock_steady``, the items
     flowing through the ports ``flows`` its scale), so a plateau while a far branch still fills
-    is not taken for one either. Or ``max_windows`` have run, which is reported as the finding
+    is not taken for one either; and, where ``starved`` reads the machines idle for want of a
+    driver's item (``Oracle.starved``, ``feeds`` {driver port: its items}) and ``stock`` reads
+    item by item, no item they wait for is still filling (``_item_filling``), so a slow fill of
+    one item (fuel metered at the exact need) is not taken for one either. Or ``max_windows``
+    have run, which is reported as the finding
     ``not-steady``, an error the corpus does not admit on. -> (the mean of the three that agree,
     or of the later half of the windows when none did, or the one window when ``settle`` is
     None; how many ran)."""
     # TEST: O4 a design whose buffers fill slowly is measured only once three windows agree
-    got, stocks, inflow = [], [], []
+    got, stocks, inflow, items, item_in = [], [], [], [], []
     steady = settle is None
+    filling = ()
     while True:
-        o.advance(ticks)
+        want = {}
+        if starved is None or settle is None:
+            o.advance(ticks)
+        else:
+            k = STARVE_SAMPLES
+            for j in range(k):
+                o.advance(ticks // k + (ticks % k if j == k - 1 else 0))
+                for it, n in (starved() or {}).items():
+                    want[it] = want.get(it, 0.0) + n / k
         m = o.measured(design, table)
         got.append(m)
         if settle is None:
             break
         if stock is not None:
-            stocks.append(stock())
+            s = stock()
+            if isinstance(s, dict):
+                items.append(s)
+                s = sum(s.values())
+            stocks.append(s)
             inflow.append(sum(abs(r.got or 0.0) for r in m.rows
                               if flows is None or r.port in flows))
+            per = {}
+            for r in m.rows:
+                its = (feeds or {}).get(r.port)
+                if r.role == DRIVER and its:
+                    for it in its:
+                        per[it] = per.get(it, 0.0) + abs(r.got or 0.0) / len(its)
+            item_in.append(per)
+        filling = _item_filling(items, item_in, want, ticks) if items and want else ()
         if len(got) >= 3 and _agree(got[-1], got[-2], settle, ticks, ends) \
                 and _agree(got[-1], got[-3], settle, ticks, ends) \
-                and (stock is None or _stock_steady(stocks, inflow, ticks)):
+                and (stock is None or _stock_steady(stocks, inflow, ticks)) \
+                and not filling:
             steady = True
             break
         if len(got) >= max_windows:
@@ -1501,6 +1606,10 @@ def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=N
                                                                    -STOCK_SPAN]) / STOCK_SPAN
             grew = (f"; the items it holds {'grew' if d > 0 else 'fell'} by {abs(d):.0f} over "
                     f"its last {STOCK_SPAN} windows")
+        if filling:
+            grew += "; machines still waited for " + ", ".join(
+                f"{it} ({w:.1f} idle, its stock {'up' if mv > 0 else 'down'} {abs(mv):.0f})"
+                for it, mv, w in filling)
         m = dataclasses.replace(m, findings=tuple(m.findings) + (Finding(
             "not-steady", design.name or "oracle",
             f"the measurement did not settle in {len(got)} windows of {ticks} ticks: the last "
@@ -1552,11 +1661,18 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
         flows = {r.port for r in table.rows if r.port in top and not r.intermittent
                  and all(c.kind in ("chest", "end") for c in (p.by_port.get((r.port, r.role))
                                                                or ()))}
-        reads = getattr(o, "stock", None)
+        reads = getattr(o, "stock_items", None) or getattr(o, "stock", None)
+        # the items the design's driver ends give (chests and loose ends): a machine waiting
+        # for one of them while its stock still moves is a slow fill (O4, _item_filling)
+        feeds = {r.port: tuple(r.items) for r in table.rows if r.role == DRIVER
+                 and r.port in flows and r.items and r.net not in sushi_nets(design, table)}
+        fed = sorted({it for its in feeds.values() for it in its})
+        wait = getattr(o, "starved", None)
         o.advance(warmup, warmup=True)
         m, n_windows = _windows(o, design, table, ticks, settle, max_windows, ends=ends,
                                 stock=(lambda: reads(p)) if reads and p.by_port else None,
-                                flows=flows)
+                                flows=flows, feeds=feeds,
+                                starved=(lambda: wait(fed, p)) if wait and fed else None)
         alone = {}
         for r in table.rows:
             if not (r.intermittent and r.role == CONSUMER and r.figure):

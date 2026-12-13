@@ -1,22 +1,33 @@
-# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted.
-# Two reasons. (1) Short by design: Lua mode makes 4.378 units/s against out's 4.5/s (97%; 20 of
-# 20 red circuit makers, 6.578/s, 16 of 16 green circuit makers, 76.233/s): the bay's earlier chain
-# starves its last processing unit cells of green circuits (the old chain's own note: 2.24 units/s
-# a chain, which is why chain-puchain's chain has a fourth green cell a line). The ask is not
-# lowered to the measurement (no rate taken from a measurement is written onto a port). (2) Routes
-# complete at none of the four rounds, on the processing unit lines alone (every other net routes):
-# the lines' east belt carries red circuits in on its left lane and units out on its right, and the
-# toolkit cannot judge or route that belt ("partly-connected out_: c1/pu/0/u.take -> c2/pu/0/u.feed:
-# no carrier joins them", 569 pairs; "~out_:L|out_:R/b10's right lane holds advanced-circuit, which
-# out_:R does not carry"), as in chain-puchain; repro: corpus17 scratch repro_pair_feed_take. The
-# red circuits left on the left lane run on to the out port in this design (the old design kept
-# them out with a filter inserter into a chest). Ends judge / Lua mode: s0n, s0s 2.480 / 1.928,
-# 2.217; s1n, s1s 28.559 / 28.561; s2n, s2s 12.364 / 7.844, 9.006; s3n, s3s 30.345 / 27.183,
-# 27.700; f_acid_in 18.145 / 16.444; f_gas_in 99.208 / 82.889; out 0 (no route) / 4.378. Routed
-# oracle on the last round's layout: 0 at every end (the units have no way out). The prototype:
-# complete at round 3, oracle 4.5/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus bay-pubay` on the code as it then
-# stood): not complete at any round, least share 0% (the PU line's out net unrouted, as above).
+# Status 2026-12-13 (oracle pass 19), force research all: NOT ADMITTED on round 4's layout (no round
+# complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
+# at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
+# design are reported, not conditions.
+# Not admitted: the routed game gives 0 at out against Lua mode's 4.378/s (Lua mode's 97% of the
+# 4.5/s ask is no bar now), so the route measures nothing. Cause as in corpus pass 17: the
+# processing unit lines' east belt carries red circuits in on its left lane and units out on its
+# right, and the toolkit cannot judge or route that belt ('not-connected out_: lanes:
+# ~out_:L|out_:R/b10's right lane holds advanced-circuit, which out_:R does not carry'); every
+# driver backs up to 0. Repro: corpus17 scratch repro_pair_feed_take. No round complete; round 4's
+# layout measured. The prototype: complete at round 3, oracle 4.5/s. These figures PREDATE the
+# lane-pair fix another worker is making in fk\router and fk\judge (not landed when measured); this
+# entry's verdict depends on it.
+# A test of the router: complete at no round today (round 4's layout measured); 649 nets (11 at the
+# top level); box 16650 cells (the design's stated area), 70% of them free before routing, the route
+# laid 1486 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-pubay` and the figures driver), force research
+# all: NOT COMPLETE at any round; steady after 16 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): f_acid_in 18.145: 18.145 / 16.444 /
+# 0.000; f_gas_in 99.208: 99.208 / 82.889 / 0.000; out 4.500: 0.000 / 4.378 / -; s0n 2.480: 2.480 /
+# 1.928 / 0.000; s0s 2.480: 2.480 / 2.217 / 0.000; s1n 28.559: 28.559 / 28.561 / 0.000; s1s 28.559:
+# 28.559 / 28.561 / 0.000; s2n 12.364: 12.364 / 7.844 / 0.000; s2s 12.364: 12.364 / 9.006 / 0.000;
+# s3n 30.345: 30.345 / 27.183 / 0.000; s3s 30.345: 30.345 / 27.700 / 0.000.
+# Least share 0.0% (consumer ends against Lua mode).
+# Judge faults at ends (C5, 5%): f_acid_in judge 18.145, oracle 0.000; f_gas_in judge 99.208, oracle
+# 0.000; s0n judge 2.480, oracle 0.000; s0s judge 2.480, oracle 0.000; s1n judge 28.559, oracle
+# 0.000; s1s judge 28.559, oracle 0.000; s2n judge 12.364, oracle 0.000; s2s judge 12.364, oracle
+# 0.000; s3n judge 30.345, oracle 0.000; s3s judge 30.345, oracle 0.000.
+# `fk corpus` line: bay-pubay: not complete (measured on round 4's layout), least share 0%, does not
+# meet part 12.
 source design.fk
 research all
 game 2.1.27

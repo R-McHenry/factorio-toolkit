@@ -390,13 +390,16 @@ Rails are not covered.
 - **O2.** The oracle starts as a bare world with the stated force's research (F2). The test, written in code, supplies each driver at
   its written rate, or freely where it has none. At a consumer the sink takes up to the
   connection's ask. An intermittent connection is tested alone at its rate; with `rate=0` the
-  sink takes only enough to show it is joined.
+  sink takes only enough to show it is joined. A metered supply gives what its meter gives: its
+  stand-in holds no store the design can draw down later, and a driver's figure is what the
+  meter put in.
 - **O3.** Inside the oracle a script may do four things: place layouts, set supply and sinks
   at declared connections, advance time, and measure through toolkit calls. It may not run its
   own Lua. A reading that is missing is added to the toolkit as a call.
 - **O4.** Oracle time is counted in game ticks. The same layout, test, tick count and game
   version give the same result. A measurement counts once the design's ends agree over three
-  windows and the items the layout holds have stopped growing or falling. One that does not
+  windows, the items the layout holds have stopped growing or falling, and no item a machine
+  waits for that a driver supplies is still filling. One that does not
   settle within a stated bound of game time says so in its result.
 - **O5.** An oracle measurement has the same shape as the judge's table: asked against got,
   for each connection.
@@ -428,19 +431,22 @@ Rails are not covered.
 - **C1.** The corpus is a measure of the router. It gives two results for each design: whether
   it routes complete, as the judge grades it, and at which round; and, for each consumer, what
   the routed layout carries in the oracle as a share of the design's own figure in Lua mode.
-  The share is the route's result with the design's capacity taken out.
-- **C2.** A design is admitted when its layout is built in the oracle's bare world, every
-  consumer measures within the oracle tolerance of the design's own figure in Lua mode, and
-  every intermittent connection carries its rate. An entry is the design and its layout. Reach
-  modes, including balance, are checked by the judge's connection test and are not measured
-  in the oracle. No admission is made on a measurement that did not settle.
+  The share is the route's result with the design's capacity taken out. Whether it routes
+  complete is reported; it is not a condition of admission.
+- **C2.** A design is admitted when its layout, routed at the last round if no round is
+  complete, is built in the oracle's bare world and, on a settled measurement, every consumer
+  end measures within the oracle tolerance of the design's own figure in Lua mode, and every
+  intermittent connection carries its rate. How much of its ask the design makes is no bar,
+  but an end where Lua mode makes nothing admits nothing. The judge's figures against the game
+  (C5) are reported beside it. An entry is the design and its layout. Reach modes, including
+  balance, are checked by the judge's connection test and are not measured in the oracle. No
+  admission is made on a measurement that did not settle.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
   changes. An entry states the force it is built and measured for (F2); an entry without one
   is an error.
 - **C4.** A corpus design, its asks or its rounds change only for a reason from the design,
-  written in the entry. A design that does not make an ask in Lua mode is short by design: its
-  design or its ask is corrected, with that measurement as the reason, before any route is
-  graded against it.
+  written in the entry. A design that does not make an ask in Lua mode is reported as short by
+  design; it is admitted on the route against Lua mode.
 - **C5.** The judge is accurate when its figure is within the judge tolerance of the oracle's,
   above or below. A larger gap is a fault in the judge or the lane physics, not in the design.
   The comparison is taken at the design's ends, the connections its top level names in a net,
@@ -450,7 +456,8 @@ Rails are not covered.
 - **C6.** The corpus is routed in a few rounds of increasing effort. A design passes at the
   first round that meets its asks, and the result records which round that was.
 - **C7.** The oracle tolerance and the judge tolerance are configuration, held in the same
-  place as A7's.
+  place as A7's. A second tolerance, reported only, marks a design that would be admitted at it
+  but not at the oracle tolerance.
 
 ## 13. The layout and the game
 

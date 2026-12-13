@@ -109,23 +109,87 @@ class ShortByDesignTest(unittest.TestCase):
     def test_C4_an_ask_lua_mode_does_not_make_is_short_by_design(self):
         d = F.design(["c0", "c1"])
         t = F.table(F.ask("c0", figure=7.5), F.ask("c1", figure=1.0))
-        got = A.short_by_design(d, t, {"c0": 7.28, "c1": 1.0})
+        got = A.short_by_design(d, t, {"c0": 7.0, "c1": 1.0})
         self.assertEqual([f.code for f in got], ["short-by-design"])
         self.assertEqual(got[0].where, "c0")
-        self.assertIn("7.28", got[0].msg)
-        self.assertIn("reason", got[0].advice)
+        self.assertIn("7/s in Lua mode (93.3%, under 95%)", got[0].msg)
+        self.assertTrue(got[0].warning)              # reported, never a refusal
 
-    def test_C4_short_by_design_is_read_by_the_ask_tolerance(self):
+    def test_C4_short_by_design_is_read_by_the_oracle_tolerance_not_the_ask_tolerance(self):
+        # the owner's word (2026-12-13): the corpus threshold is 95%, one setting for part 12
         d = F.design(["c0"])
         t = F.table(F.ask("c0", figure=1.0))
-        self.assertEqual(A.short_by_design(d, t, {"c0": config.ASK}), ())
-        self.assertEqual(len(A.short_by_design(d, t, {"c0": config.ASK - 0.01})), 1)
+        self.assertEqual(A.short_by_design(d, t, {"c0": 1.0 - config.ORACLE}), ())
+        self.assertEqual(len(A.short_by_design(d, t, {"c0": 1.0 - config.ORACLE - 0.01})), 1)
+        # Lua mode at 98.97%, 98.5%, 98.7%, 97.8% of the ask (bay-pmbay, chain-pmchain,
+        # bay-blubay, bay-grnbay): under A7's 99%, within the corpus's 95%
+        for share in (0.9897, 0.985, 0.987, 0.978):
+            self.assertFalse(config.met(1.0, share))
+            self.assertEqual(A.short_by_design(d, t, {"c0": share}), (), share)
+        with mock.patch.object(config, "ORACLE", 0.01):
+            self.assertEqual(len(A.short_by_design(d, t, {"c0": 0.985})), 1)
 
-    def test_C4_a_short_design_is_not_admitted(self):
+    def test_C4_lua_mode_at_97_8_percent_admits_when_the_rest_is_met(self):
+        asks = [F.ask("c0", figure=1.0)]
+        a = admit({"c0": 0.978}, [F.row("c0", 0.97)], asks=asks)
+        self.assertTrue(a.admitted, a.lines)
+
+    def test_C2_an_intermittent_connection_is_read_by_the_oracle_tolerance(self):
+        ok = admit({"c0": 1.0}, [F.row("c0", 1.0), F.row("i0", 0.48, asked=0.5,
+                                                         intermittent=True)])
+        self.assertTrue(ok.admitted, ok.lines)
+        short = admit({"c0": 1.0}, [F.row("c0", 1.0), F.row("i0", 0.47, asked=0.5,
+                                                            intermittent=True)])
+        self.assertFalse(short.admitted)
+
+    def test_C2_the_report_mark_is_90_percent_and_admits_nothing(self):
+        self.assertAlmostEqual(config.ORACLE, 0.05)
+        self.assertAlmostEqual(config.ORACLE_MARK, 0.10)
+        d = F.design(["c0"])
+        t = F.table(F.ask("c0", figure=1.0))
+        # bay-ldsbay at 94.4%: passes at the mark, not at the oracle tolerance
+        m = F.measurement(F.row("c0", 0.944))
+        self.assertTrue(A.tolerance_only(d, t, {"c0": 1.0}, m))
+        self.assertFalse(A.tolerance_only(d, t, {"c0": 1.0}, m, config.ORACLE))
+        self.assertFalse(admit({"c0": 1.0}, [F.row("c0", 0.944)]).admitted)
+        # under 90%: not even at the mark; Lua mode short of the ask is no part of it
+        self.assertFalse(A.tolerance_only(d, t, {"c0": 1.0}, F.measurement(F.row("c0", 0.89))))
+        m2 = F.measurement(F.row("c0", 0.92))
+        self.assertTrue(A.tolerance_only(d, t, {"c0": 0.92}, m2, config.ORACLE))
+
+    def test_C2_a_design_short_by_design_is_admitted_when_the_route_matches_lua_mode(self):
+        # the owner (2026-12-13): "matching lua mode means it's a fine routing job"; a design
+        # with a downstream shortfall hits whatever rate it hits
         asks = [F.ask("c0", figure=7.5)]
-        a = admit({"c0": 7.28}, [F.row("c0", 7.28, asked=7.5)], asks=asks)
-        self.assertFalse(a.admitted)
+        a = admit({"c0": 7.0}, [F.row("c0", 7.0, asked=7.5)], asks=asks)
+        self.assertTrue(a.admitted, a.lines)
         self.assertIn("short-by-design", [f.code for f in a.findings])
+        # the route short of Lua mode still refuses
+        b = admit({"c0": 7.0}, [F.row("c0", 6.0, asked=7.5)], asks=asks)
+        self.assertFalse(b.admitted)
+
+    def test_C2_any_share_of_the_ask_admits_but_not_zero(self):
+        # the owner (2026-12-13): "it doesn't matter what percentage it gets as long as it's not
+        # zero": bay-efbay at 77% of its ask, routed 0.722 against Lua mode 0.733
+        asks = [F.ask("out", figure=0.95)]
+        a = admit({"out": 0.733}, [F.row("out", 0.722, asked=0.95)], asks=asks)
+        self.assertTrue(a.admitted, a.lines)
+        z = admit({"out": 0.0}, [F.row("out", 0.0, asked=0.95)], asks=asks)
+        self.assertFalse(z.admitted)
+        self.assertIn("makes-nothing", [f.code for f in z.findings])
+        d = F.design(["out"])
+        self.assertFalse(A.tolerance_only(d, F.table(*asks), {"out": 0.0},
+                                          F.measurement(F.row("out", 0.0, asked=0.95)),
+                                          config.ORACLE))
+
+    def test_C2_the_judges_verdict_is_no_condition(self):
+        # the admission reads the judge's connection test (reach modes) only, never complete
+        j = F.judged(("n", True))
+        j.verdict.complete = False
+        d = F.design(["c0"])
+        a = A.admit(F.entry(own={"c0": 1.0}), d, F.layout_of(d), F.table(F.ask("c0")),
+                    own={"c0": 1.0}, measurement=F.measurement(F.row("c0", 1.0)), judged=j)
+        self.assertTrue(a.admitted, a.lines)
 
     def test_C4_figures_come_from_a_measurement_a_mapping_or_an_entrys_rows(self):
         m = F.measurement(F.row("c0", 1.5), F.row("c1", None))

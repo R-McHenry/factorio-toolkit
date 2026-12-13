@@ -1,22 +1,30 @@
-# Status 2026-12-13 (oracle pass 15), force research none: ADMITTED at round 4. The judge no longer
-# grades a lane pair's item at the whole belt (fk/judge/flow.by_item): at round 2 (basic belts) the
-# iron of the plates pair, side-loaded onto the pair's one iron lane, is short ("net c1/cup: short",
-# the iron makers 7.5 of 13.8/s together, FeA's furnaces able to carry 0, as the game's full_output
-# furnaces); rounds 2 and 3 short, round 4 complete (express belts on the plate trunks, the router's
-# lane-pair tier). out_a / out_b: judge 8.333/s each, Lua mode 8.322/s each (24 of 24 pack makers),
-# routed oracle 7.994 / 7.989/s (shares 96.1%, 96.0%; steady after 6 windows). Ends judge/oracle:
-# s0n, s0s 6.000/6.000, s1n, s1s 9.678/9.678; no judge fault at the ends. Repro of the old fault:
-# corpus14 scratch repro_redbay.
-# RATES WRITTEN FROM MEASUREMENT (the 2026-12-13 C4 reason below; kept until Rory answers, no new
-# ones are added to any entry): g.feed rate=2.3/s on net `a` in every SciCell, so the twelve gear
-# makers c1|c2 / s1|s2 / 0..2 / g.feed ask 2.3/s each (their nominal ask was 14.02/s; Lua mode
-# measured 1.2 to 2.28/s).
+# Status 2026-12-13 (oracle pass 19), force research none: ADMITTED on round 4's layout (no round
+# complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
+# at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
+# design are reported, not conditions.
+# Admitted with full-speed asks restored: the measured g.feed rate=2.3/s on the twelve gear makers
+# is taken out (the owner, 2026-12-13: an end rate may come from a measurement, an interior one may
+# not), so each asks its nominal 14.02/s (10.79 on s2) again. No round is complete (the gear makers'
+# feeds 'can carry' about 2.6/s at hand 1, the furnace takes of the short copper and iron nets 0/s);
+# measured on round 4's layout: out_a / out_b 7.994 / 7.994 of Lua mode's 8.322/s (96.1%). With the
+# rate (oracle pass 15) it was complete at round 4 with the same 96%.
+# A test of the router: complete at no round today (round 4's layout measured); 184 nets (6 at the
+# top level); box 7750 cells (the routed layout's bounds), 76% of them free before routing, the
+# route laid 439 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus bay-redbay` and the figures driver), force
+# research none: NOT COMPLETE at any round; steady after 6 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): out_a 8.333: 8.333 / 8.322 / 7.994; out_b
+# 8.333: 8.333 / 8.322 / 7.994; s0n 6.000: 6.000 / 6.000 / 6.000; s0s 6.000: 6.000 / 6.000 / 6.000;
+# s1n 9.678: 9.678 / 9.678 / 9.678; s1s 9.678: 9.678 / 9.678 / 9.678.
+# Least share 96.1% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: bay-redbay: not complete (measured on round 4's layout), least share 96%, meets
+# part 12.
 source design.fk
 layout layout.fkp
 research none
-round 4
 game 2.1.27
-digest 78b0bb351e894875
+digest acaf391fd08391d8
 own .out_a 8.3222
 own .out_b 8.3222
 reason 2026-12-12 | the products leave by each Stack's cell 0 ([0].pl_out, [0].r_out), not [-1] | every Stack grows north from its head, so [-1].pl_out was a mated port and the head's open end was named by no net
@@ -24,3 +32,7 @@ reason 2026-12-12 | one inner net `a` carries the science cell's belt to its thr
 reason 2026-12-13 | the gear makers' feed states rate=2.3/s on net `a` (g.feed) | it asked the maker's nominal 14.02/s of iron, which no inserter at hand 1 carries (2.712/s); Lua mode measures 1.2 to 2.28/s across the twelve gear makers (research none), so 2.3/s is the most any of them takes
 reason 2026-12-13 | round 4 to 2, layout withdrawn: not admitted | the router of 2026-12-13 passes it at round 2 on basic belts, where the judge grades a lane pair's iron at the belt's 15/s; the routed oracle gives 69% (repro_redbay); recorded as not admitted (C2)
 reason 2026-12-13 | round 2 to 4, admitted | the judge grades each item of a lane pair at its own lane (oracle pass 15): round 2 is short on the iron lane, round 4 routes complete and the oracle gives out_a/out_b 7.994/7.989 of their own 8.322/s
+reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 96.1%)
+reason 2026-12-13 | g.feed rate=2.3/s taken out of SciCell's net a, full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided
+reason 2026-12-13 | g.feed rate=2.3/s taken out of SciCell's net a, full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided

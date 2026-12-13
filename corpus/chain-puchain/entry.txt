@@ -1,24 +1,29 @@
-# Status 2026-12-13 (corpus pass 17), force research all (the old corpus's force): not admitted.
-# Routes complete at none of the four rounds, on the processing unit line alone: every other net
-# routes (the plastic cell is laid as the old core laid it in this chain, three output hands; with
-# mod-redmod's two-hand plastic cell the plastic makers' takes were short, 4.337 of 4.656/s). The
-# line's east belt carries red circuits in on its left lane and units out on its right (the old
-# PUB cell), and the toolkit cannot judge or route that belt: the cells' nets r and p are joined
-# through the pair ports and the connection test asks each assembler's units (u.take) to reach
-# every assembler's feed upstream, which takes none ("partly-connected out: pu/1/u.take ->
-# pu/0/u.feed: no carrier joins them", 125 pairs), the head's right lane is read as a leak
-# ("processing-unit never reaches the right lane ... at pu/0.rp_in"), and the out net is not laid
-# ("~out:L|out:R/b2's right lane holds advanced-circuit, which out:R does not carry"). Repro:
-# corpus17 scratch repro_pair_feed_take (two cells). The red circuits left on the left lane do run
-# on to the out port in this design (the old design kept them out with a filter inserter into a
-# chest; a buffer would cut the out port's ask, M34, and the router lays its inserters unfiltered).
-# Lua mode: chips 2.25/s (the ask; 10 of 10 red circuit makers, 3.372/s). Ends judge / Lua mode:
-# cu_in 40.923 / 37.806, fe_in 30.345 / 27.978, gas_in 49.604 / 42.333, coal_in 2.480 / 2.117,
-# acid_in 9.073 / 8.444, chips 0 / 2.25 (no route to it). Routed oracle on the last round's layout:
-# 0 at every end (the units have no way out, so the chain backs up). The prototype: complete at
-# round 3, oracle 2.25/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus chain-puchain` on the code as it then
-# stood): not complete at any round, least share 0% (the PU line's out net unrouted, as above).
+# Status 2026-12-13 (oracle pass 19), force research all: NOT ADMITTED on round 4's layout (no round
+# complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
+# at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
+# design are reported, not conditions.
+# Not admitted: the routed game gives 0 at chips against Lua mode's 2.25/s, so the route measures
+# nothing. Cause as in corpus pass 17: the processing unit line's east belt carries red circuits in
+# on its left lane and units out on its right (the old PUB cell); the toolkit cannot judge or route
+# that belt ('not-connected out: lanes: ~out:L|out:R/b2's right lane holds advanced-circuit, which
+# out:R does not carry'); every driver backs up to 0 but acid_in. Repro: corpus17 scratch
+# repro_pair_feed_take. No round complete; round 4's layout measured. The prototype: complete at
+# round 3, oracle 2.25/s. These figures PREDATE the lane-pair fix another worker is making in
+# fk\router and fk\judge (not landed when measured); this entry's verdict depends on it.
+# A test of the router: complete at no round today (round 4's layout measured); 344 nets (17 at the
+# top level); box 6916 cells (the design's stated area), 60% of them free before routing, the route
+# laid 471 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-puchain` and the figures driver), force
+# research all: NOT COMPLETE at any round; steady after 9 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): acid_in 9.073: 9.073 / 8.444 / 7.655;
+# chips 2.250: 0.000 / 2.250 / -; coal_in 2.480: 2.480 / 2.117 / 0.000; cu_in 40.923: 40.923 /
+# 37.806 / 0.000; fe_in 30.345: 30.345 / 27.978 / 0.000; gas_in 49.604: 49.604 / 42.333 / 0.000.
+# Least share 0.0% (consumer ends against Lua mode).
+# Judge faults at ends (C5, 5%): acid_in judge 9.073, oracle 7.655; coal_in judge 2.480, oracle
+# 0.000; cu_in judge 40.923, oracle 0.000; fe_in judge 30.345, oracle 0.000; gas_in judge 49.604,
+# oracle 0.000.
+# `fk corpus` line: chain-puchain: not complete (measured on round 4's layout), least share 0%, does
+# not meet part 12.
 source design.fk
 research all
 game 2.1.27

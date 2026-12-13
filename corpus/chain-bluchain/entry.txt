@@ -1,15 +1,21 @@
-# Status 2026-12-13 (corpus pass 17, brought in), force research all (the old corpus's force): ADMITTED
-# at round 4. blu: judge 2.99/s (the ask, the old chain's figure), Lua mode 3.000/s (12 of 12 pack
-# makers; red circuits 3.633/s from 10 of 10), routed oracle 2.989/s (share 99.6%), steady after 19
-# windows of 3600 ticks. Ends judge/oracle: cu_in 9.282/9.278, fe_in 18.224/18.233, coal_in
-# 2.472/2.472, sulfur_in 1.206/1.211, gas_in 49.439/41.556 (a C5 gap at a fluid driver end: the
-# plastic plants draw less gas than the ask at full speed; Lua mode 45.78). The green and plastic
-# cells carry the old chain's own inserters (fast feeds; a fast and two long-handed plastic takes).
-# With mod-redmod's cells instead (one long-handed take a plastic plant) no round is complete: the
-# plastic takes are short, 4.337 of 4.656/s, as in mod-redmod; that run's oracle gave blu 2.994/s.
-# The prototype: complete at round 3, oracle 2.983/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus chain-bluchain` on the code as it then
-# stood): complete at round 4, least share 100%; judge fault at gas_in only.
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted (as in corpus pass 17). coal_in and gas_in: the plastic plants draw less than their
+# full-speed asks (2.27 of 2.47, 45.4 of 49.4/s); with oracle pass 19's honest meter these are the
+# design's draw, the judge grading a capacity at full speed (A2), listed as judge faults at driver
+# ends.
+# A test of the router: first complete at round 4; 334 nets (6 at the top level); box 10200 cells
+# (the design's stated area), 76% of them free before routing, the route laid 701 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-bluchain` and the figures driver), force
+# research all: complete at round 4; steady after 35 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): blu 2.990: 2.990 / 3.000 / 2.994; coal_in
+# 2.472: 2.472 / 2.289 / 2.272; cu_in 9.282: 9.282 / 9.283 / 9.278; fe_in 18.224: 18.224 / 17.539 /
+# 18.222; gas_in 49.439: 49.439 / 45.778 / 45.413; sulfur_in 1.206: 1.206 / 1.194 / 1.200.
+# Least share 99.8% (consumer ends against Lua mode).
+# Judge faults at ends (C5, 5%): coal_in judge 2.472, oracle 2.272; gas_in judge 49.439, oracle
+# 45.413.
+# `fk corpus` line: chain-bluchain: complete at round 4, least share 100%, meets part 12.
 source design.fk
 layout layout.fkp
 research all
@@ -18,3 +24,4 @@ game 2.1.27
 digest 1996f3650a08e685
 own .blu 3
 reason 2026-12-13 | admitted at round 4 | brought from the prototype's chain-bluchain, rewritten as fk source; measured by corpus17 drive.py: blu 2.989 of its own 3.000/s, steady
+reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.8%)

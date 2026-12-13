@@ -1,22 +1,26 @@
-# Status 2026-12-13 (corpus pass 17, new entry), force research all (the old corpus's force): NOT
-# ADMITTED. Routes complete at none of the four rounds, for two reasons:
-# - the router lays no carrier for the stone group (the chain's stone net joined with each rail
-#   line's stone and steel nets, which meet on the rail maker's lane pair `stone | steel-plate`):
-#   "unrouted stone: its route does not connect 1 driver->consumer pairs", no reason given, at every
-#   round; the same two rail lines alone route it at round 2 (a toolkit finding: corpus17 scratch
-#   repro_stone_unrouted);
-# - the stick and rail makers' own hands are short at full speed (A2): "short stick/u.take: net
-#   sticks asked 9.3/s, the route can carry 7.5/s", rail u.take 9.5 of 7.5/s, the rail makers'
-#   stick feed (from the underground entrance at (9, 2), as the old core laid it) 4.75 of 2.75/s.
-#   Uncorrected by decision: asks stay at full speed and no rate taken from a measurement is written.
-# pur: judge 1.785/s (the ask), Lua mode 1.772/s (the own figure), routed oracle 0/s (no stone
-# reaches the rail makers). Other ends judge / Lua mode: fe_in 31.281 / 29.144, stone_in 0 / 7.261,
-# electric_furnace_in 0.480 / 0.478, productivity_module_in 0.480 / 0.478/s. The prototype: complete
-# at round 4 (its baseline: round 3), oracle pur 1.778/s.
-# Re-run 2026-12-13 at the end of corpus pass 17 (`fk corpus chain-purchain` on the code as it then
-# stood): not complete at any round, least share 0% (stone unrouted; the stick and rail hands short at full speed).
+# Status 2026-12-13 (oracle pass 19), force research all: ADMITTED at round 4. Part 12 as the owner
+# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
+# settled measurement; the judge's verdict and short by design are reported, not conditions.
+# Admitted under the owner's rule: complete at round 4 today (in corpus pass 17 no round was
+# complete: the stone group unrouted, the stick and rail hands short at full speed); routed pur
+# 1.772 = Lua mode 1.772/s. These figures PREDATE the lane-pair fix another worker is making in
+# fk\router and fk\judge (not landed when measured); this entry's verdict depends on it.
+# A test of the router: first complete at round 4; 191 nets (8 at the top level); box 4512 cells
+# (the design's stated area), 73% of them free before routing, the route laid 352 cells.
+# Measured 2026-12-13 (oracle pass 19; `fk corpus chain-purchain` and the figures driver), force
+# research all: complete at round 4; steady after 8 windows of 3600 ticks.
+# Ends, asked: judge / Lua mode / routed oracle (items/s): electric_furnace_in 0.480: 0.480 / 0.478
+# / 0.478; fe_in 31.281: 31.281 / 29.144 / 29.839; productivity_module_in 0.480: 0.480 / 0.478 /
+# 0.478; pur 1.785: 1.785 / 1.772 / 1.772; stone_in 7.198: 7.198 / 7.261 / 7.256.
+# Least share 100.0% (consumer ends against Lua mode).
+# No judge fault at the ends (C5).
+# `fk corpus` line: chain-purchain: complete at round 4, least share 100%, meets part 12.
 source design.fk
+layout layout.fkp
 research all
+round 4
 game 2.1.27
 digest 0a0d14569f0bc7df
 own .pur 1.7722
+reason 2026-12-13 | round None to 4 | complete first at round 4 today
+reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
