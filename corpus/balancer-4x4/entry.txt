@@ -1,13 +1,13 @@
-# Status 2026-12-13, force research none: not admitted; the oracle cannot measure the routed
-# layout. Routes complete at round 1: judge 15/s at each of the four outputs; Lua mode 15/s at each.
-# Routed oracle: none; `fk oracle measure` stops with ".i1.L: could not stand its lane feed:
-# blocked" (the two lane-fed root ports i0 and i1 stand one cell apart, at (0, 5) and (0, 6)), so
-# `fk corpus balancer-4x4` ends "broken". Repro: fk oracle measure corpus\balancer-4x4\design.fk
-# <the round 1 layout> --research none.
+# Status 2026-12-13, force research none: admitted. Routes complete at round 1 (the router
+# connects the outer ends to the hand-laid balancer's own belts). Each of the four outputs:
+# judge 15/s, Lua mode 15/s, routed oracle 15.000/s (share 100 percent).
 source design.fk
+layout layout.fkp
+research none
+round 1
 game 2.1.27
+digest 4d23a740ef09a1a4
 own .o0 15
 own .o1 15
 own .o2 15
 own .o3 15
-research none
