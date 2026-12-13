@@ -5,15 +5,36 @@ oracle: the same calls, K13), returns what it changed as data, and is logged wit
 its tick (X16). No write registers a handler or a command, and every call takes seconds at most
 (X15): nothing reacts in the game after a write (Y15). Each is also a command and a plan action
 with the same words (K17).
+
+Every write updates the record of the game folder (X17). On a ``Game`` whose ``free`` is true
+(the planner, K13) entities are built at once and what stood in their way is destroyed; on any
+other game a paste lays ghosts and what stood in their way is ordered out.
+
+Entities are addressed in the game by their origin tile (G7: cell (x, y) is tile (x, y)); a
+position of the game is made only by ``fk.geom.boundary``.
 """
 from __future__ import annotations
 
+import json
+import math
 from dataclasses import dataclass
 
-from ..report import Result
+from ..geom import boundary, cells as _cells
+from ..layout import Layout
+from ..report import Result, Finding, Misuse
+from . import link, record as _record
+from .match import placed
+from .read import area_of, game_area
 
 __all__ = ["Changed", "paste", "remove", "place", "turn", "set_recipe", "set_request",
            "add_wire", "cut_wire", "upgrade", "research", "decon", "lua", "ACTIONS"]
+
+_UG_TYPE = {"in": "input", "out": "output"}
+_CONNECTOR = {("red", ""): "circuit_red", ("green", ""): "circuit_green",
+              ("red", "in"): "combinator_input_red", ("green", "in"): "combinator_input_green",
+              ("red", "out"): "combinator_output_red", ("green", "out"): "combinator_output_green",
+              ("copper", ""): "pole_copper", ("copper", "left"): "power_switch_left_copper",
+              ("copper", "right"): "power_switch_right_copper"}
 
 
 @dataclass(frozen=True)
@@ -22,101 +43,467 @@ class Changed(Result):
     call: str = ""
     tick: int = 0
     laid: tuple = ()                # ((cell, name, key), ...) laid as entities or ghosts
-    removed: tuple = ()             # ((cell, name), ...)
+    removed: tuple = ()             # ((cell, name), ...) taken out of the game
     changed: tuple = ()             # ((cell, name, field, old, new), ...)
-    wires: tuple = ()               # wires added or cut
+    wires: tuple = ()               # ((colour, end, end), ...) wires added or cut
+    ordered: tuple = ()             # ((cell, name), ...) ordered out, still standing
+    by: str = ""                    # the paste's name, for the record (X17)
 
 
-def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool = True,
+# -- shared ---------------------------------------------------------------------------------------
+
+def _catalog(catalog):
+    if catalog is not None:
+        return catalog
+    from ..facts.catalog import Catalog
+    return Catalog.load()
+
+
+def _vars(game) -> dict:
+    return {"SURFACE": link.q(game.surface), "FORCE": link.q(game.force),
+            "FREE": "true" if game.free else "false"}
+
+
+def _json(reply: str, what: str):
+    try:
+        return json.loads(reply.strip())
+    except ValueError:
+        raise link.LinkError(f"{what}: the game answered {reply.strip()[:300]!r}") from None
+
+
+def _facing(catalog, name, d):
+    return None if catalog.size(name) == (1, 1) else d
+
+
+def _cell_of_row(catalog, row):
+    """The origin cell of an entity the game reports by position (G7)."""
+    try:
+        return boundary.from_game(row["x"], row["y"], catalog.size(row["n"]),
+                                  _facing(catalog, row["n"], int(row.get("d") or 0)))
+    except (KeyError, ValueError):
+        return None
+
+
+def _tile(cell):
+    x, y = boundary.tile_of(cell)
+    return x, y
+
+
+def _finish(game, call: str, args, *, by="", laid=(), removed=(), changed=(), wires=(),
+            ordered=(), findings=(), lines=()) -> Changed:
+    """Build the ``Changed`` of a write, log it (X16) and update the record (X17)."""
+    tick = game.tick()
+    ch = Changed(call=call, tick=tick, laid=tuple(laid), removed=tuple(removed),
+                 changed=tuple(changed), wires=tuple(wires), ordered=tuple(ordered),
+                 by=by or call, findings=tuple(findings), lines=tuple(lines))
+    game.log(call, args, {"laid": [[list(c), n, k] for c, n, k in ch.laid],
+                          "removed": [[list(c), n] for c, n in ch.removed],
+                          "ordered": [[list(c), n] for c, n in ch.ordered],
+                          "changed": [[list(c) if c else None, n, f, o, v]
+                                      for c, n, f, o, v in ch.changed],
+                          "wires": ch.wires}, tick)
+    if ch.laid or ch.removed:
+        rec = _record.load(game.folder)
+        _record.save(_record.update(rec, ch), game.folder)
+    return ch
+
+
+def _edit(game, ops) -> list:
+    """Run edit ops; each result is {r, old}."""
+    if not ops:
+        return []
+    out = []
+    for i in range(0, len(ops), 40):
+        part = ops[i:i + 40]
+        code = link.lua_text("edit", **_vars(game), OPS=link.q(json.dumps(part)),
+                             FIND=link.lua_text("find"))
+        out += _json(game.lua(code), "edit")
+    return out
+
+
+def _refusals(call, ops, results):
+    out = []
+    for o, r in zip(ops, results):
+        if r.get("r") != "ok":
+            out.append(Finding(f"{call}-{r.get('r')}", f"{o['x']},{o['y']}",
+                               f"{o['name']}: the game said {r.get('r')}", step=call))
+    return out
+
+
+# -- the paste ------------------------------------------------------------------------------------
+
+def _stage(game, bp: str) -> str:
+    """The Lua expression for the blueprint string: a literal when it fits one command, else the
+    pieces are put one after another into ``storage.fk_bp``, which the paste Lua clears in the
+    same command that reads it (X15: nothing stays)."""
+    if len(bp) <= link.CHUNK:
+        return link.q(bp)
+    parts = link.chunks(bp)
+    game.lua(f"storage.fk_bp = {link.q(parts[0])} rcon.print(#storage.fk_bp)")
+    for p in parts[1:]:
+        game.lua(f"storage.fk_bp = storage.fk_bp .. {link.q(p)} rcon.print(#storage.fk_bp)")
+    got = game.lua("rcon.print(#storage.fk_bp)").strip()
+    if got != str(len(bp)):
+        game.lua("storage.fk_bp = nil rcon.print('cleared')")
+        raise link.LinkError(f"the blueprint arrived with {got} of {len(bp)} characters")
+    return "storage.fk_bp"
+
+
+def _anchor(layout, catalog):
+    """Where ``build_blueprint`` is called so every entity lands on its own position: the centre
+    of the box of the layout's cells (G7)."""
+    box = layout.box(catalog)
+    size = _cells.box_size(box)
+    low = _cells.north_box(size)
+    return box, boundary.to_game((box[0] - low[0], box[1] - low[1]), size)
+
+
+def _with_pole_set(game, want, catalog):
+    """The layout to send: with every pole in reach of the poles it lays, standing or ghost, and
+    the layout's wires among them all (Y14, ``fk.circuits.copper.paste_set``). The layout itself
+    where the copper module is not there yet."""
+    poles = [k for k, e in want.entities.items() if catalog.kind(e.name) == "electric-pole"]
+    if not poles:
+        return want
+    try:
+        from ..circuits import copper
+        from ..facts import rates
+        from . import read as _read
+        reach = max(math.ceil(float(rates.wire_reach(want.entities[k].name, catalog) or 0))
+                    for k in poles)
+        b = want.box(catalog)
+        around = (b[0] - reach, b[1] - reach, b[2] + reach, b[3] + reach)
+        got = copper.paste_set(want, poles, _read.read(game, around, catalog=catalog), catalog)
+    except NotImplementedError:
+        return want
+    return got if isinstance(got, Layout) else want
+
+
+def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = None,
           catalog=None) -> Changed:
     """The only write of a layout (X10). It lays what the layout has and removes only what
     stands on those cells; it removes nothing for being absent from the layout (X11).
 
     Poles are laid with the layout's copper wires and every pole within reach listed (Y13,
     Y14, ``fk.circuits.copper.paste_set``). The record is updated (X17). ``name`` names the
-    action for a plan (K16).
+    action for a plan (K16) and is what the record says laid each entity. ``ghosts``: None lays
+    ghosts unless the game is free; True lays ghosts always; False builds at once (a free game
+    only).
     """
-    # STUB: from the prototype's apply.paste_blueprint / link.lua_paste: one read of the
-    # layout's box, blueprint through fk.layout.blueprint, build_blueprint with the force's
-    # ghosts or direct build on the planner (K13 free placement)
-    # TEST: X10 after a paste nothing outside the layout's cells changed
-    # TEST: X16 the result lists what changed and writes.jsonl has the call and tick
-    raise NotImplementedError
+    from ..layout import blueprint
+    catalog = _catalog(catalog)
+    if ghosts is False and not game.free:
+        raise Misuse("a paste builds at once only on a free game (the planner); this one lays "
+                     "ghosts")
+    now_free = game.free and ghosts is not True
+    want = placed(layout, at)
+    laid = tuple((tuple(want.xy(e)), e.name, k) for k, e in sorted(want.entities.items()))
+    by = name or layout.name or "paste"
+    if not want.entities:
+        return _finish(game, "paste", {"name": by, "at": list(at)}, by=by)
+    sending = _with_pole_set(game, want, catalog)
+    bp = blueprint.encode(blueprint.to_blueprint(sending, catalog))
+    box, (ax, ay) = _anchor(sending, catalog)
+    x0, y0, x1, y1 = game_area(box)
+    vars_ = _vars(game)
+    vars_["FREE"] = "true" if now_free else "false"
+    expr = _stage(game, bp)
+    try:
+        code = link.lua_text("paste", **vars_, BP=expr, AX=ax, AY=ay, X0=x0, Y0=y0, X1=x1, Y1=y1)
+        res = _json(game.lua(code), "paste")
+    finally:
+        if expr == "storage.fk_bp":
+            game.lua("storage.fk_bp = nil rcon.print('cleared')")
+    findings, lines = [], [f"paste {by}: {res.get('built', 0)} ghosts built over {len(laid)} entities"]
+    if res.get("err"):
+        findings.append(Finding("paste-failed", by, str(res["err"]), step="paste"))
+        laid = ()
+    if res.get("failed"):
+        findings.append(Finding("revive-failed", by,
+                                f"{res['failed']} ghosts would not stand (something in the way "
+                                "the paste cannot clear)", step="paste", warning=True))
+    marked = []
+    for row in res.get("marked") or ():
+        cell = _cell_of_row(catalog, row)
+        if cell is not None:
+            marked.append((cell, row["n"]))
+    marked = tuple(dict.fromkeys(marked))
+    wires = tuple((w.colour, w.a, w.b) for w in sending.wires if w.colour == "copper")
+    if now_free:
+        removed, ordered = marked, ()
+    else:
+        removed, ordered = (), marked
+    return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid)}, by=by,
+                   laid=laid, removed=removed, ordered=ordered, wires=wires,
+                   findings=findings, lines=lines)
 
 
-def remove(game, *, area=None, entities=None, comparison=None, dropped_from=None,
+# -- removal ---------------------------------------------------------------------------------------
+
+def _remove_run(game, call, *, ops, area, order, catalog) -> Changed:
+    x0, y0, x1, y1 = game_area(area) if area else (0, 0, 0, 0)
+    vars_ = _vars(game)
+    code = link.lua_text("remove", **vars_, OPS=link.q(json.dumps(ops)), ORDER=str(order).lower(),
+                         X0=x0, Y0=y0, X1=x1, Y1=y1, FIND=link.lua_text("find"))
+    rows = _json(game.lua(code), call)
+    gone, ordered, findings = [], [], []
+    for row in rows:
+        cell = _cell_of_row(catalog, row)
+        if cell is None:
+            continue
+        if row.get("how") == "destroyed":
+            gone.append((cell, row["n"]))
+        elif row.get("how") == "ordered":
+            ordered.append((cell, row["n"]))
+        else:
+            findings.append(Finding(f"{call}-refused", f"{cell[0]},{cell[1]}",
+                                    f"{row['n']}: the game refused the order", step=call))
+    return _finish(game, call, {"ops": ops, "area": area}, removed=gone, ordered=ordered,
+                   findings=findings,
+                   lines=(f"{call}: {len(gone)} removed, {len(ordered)} ordered out",))
+
+
+def _entity_ops(entities):
+    return {"entities": [{"name": n, "x": _tile(c)[0], "y": _tile(c)[1]} for c, n in entities]}
+
+
+def remove(game, *, area=None, entities=None, comparison=None, dropped_from=None, at=(0, 0, 0),
            catalog=None) -> Changed:
     """Removal (X11): by ``area``, by a list of ``entities`` ((cell, name) rows), by a
     ``comparison``'s "not in the layout" list, or everything the record has that the layout
-    ``dropped_from`` no longer holds. Exactly one is given."""
-    # STUB
-    # TEST: X11 each of the four ways
-    raise NotImplementedError
+    ``dropped_from`` no longer holds (pasted at ``at``). Exactly one is given. Entities are
+    destroyed where things are free; elsewhere they are ordered out and ghosts are destroyed."""
+    given = [x for x in (area, entities, comparison, dropped_from) if x is not None]
+    if len(given) != 1:
+        raise Misuse("remove takes exactly one of area, entities, comparison, dropped_from")
+    catalog = _catalog(catalog)
+    if area is not None:
+        box = area_of(area)
+        return _remove_run(game, "remove", ops={"area": True}, area=box, order=False,
+                           catalog=catalog)
+    if comparison is not None:
+        entities = [(d.cell, d.name) for d in comparison.game_only]
+    elif dropped_from is not None:
+        rows = _record.dropped(_record.load(game.folder), dropped_from, at)
+        entities = [(r.cell, r.name) for r in rows]
+    return _remove_run(game, "remove", ops=_entity_ops(entities), area=None, order=False,
+                       catalog=catalog)
 
 
-def decon(game, *, area=None, entities=None) -> Changed:
+def decon(game, *, area=None, entities=None, catalog=None) -> Changed:
     """Order out (mark for deconstruction) rather than remove at once: the plan word ``decon``
     (K3)."""
-    # STUB
-    raise NotImplementedError
+    if (area is None) == (entities is None):
+        raise Misuse("decon takes exactly one of area, entities")
+    catalog = _catalog(catalog)
+    if area is not None:
+        return _remove_run(game, "decon", ops={"area": True}, area=area_of(area), order=True,
+                           catalog=catalog)
+    return _remove_run(game, "decon", ops=_entity_ops(entities), area=None, order=True,
+                       catalog=catalog)
 
 
-def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None) -> Changed:
+# -- direct placement ------------------------------------------------------------------------------
+
+def _wire_end(end):
+    """(cell, name[, connector]) -> (cell, name, connector)."""
+    cell, name = tuple(end[0]), end[1]
+    return cell, name, (end[2] if len(end) > 2 else "")
+
+
+def _wire_ops(op, a, b, colour):
+    ca, na, ka = _wire_end(a)
+    cb, nb, kb = _wire_end(b)
+    ta, tb = _tile(ca), _tile(cb)
+    return {"op": op, "name": na, "x": ta[0], "y": ta[1], "conn": _CONNECTOR[(colour, ka)],
+            "name2": nb, "x2": tb[0], "y2": tb[1], "conn2": _CONNECTOR[(colour, kb)]}
+
+
+def _poles_in_reach(game, name, cell, catalog):
+    """The poles of the game, standing or ghost, within reach of a pole of ``name`` at ``cell``
+    (Y14): (cell, name) rows from one read."""
+    from ..facts import rates
+    from . import read as _read
+    reach = float(rates.wire_reach(name, catalog) or 0)
+    r = math.ceil(reach)
+    rd = _read.read(game, (cell[0] - r, cell[1] - r, cell[0] + r, cell[1] + r), catalog=catalog)
+    here = boundary.to_game(cell, catalog.size(name))
+    out = []
+    lay = rd.layout
+    for e in lay.entities.values():
+        if catalog.kind(e.name) != "electric-pole":
+            continue
+        c = tuple(lay.xy(e))
+        if c == tuple(cell) and e.name == name:
+            continue
+        there = boundary.to_game(c, catalog.size(e.name))
+        both = min(reach, float(rates.wire_reach(e.name, catalog) or 0))
+        if math.dist(here, there) <= both:
+            out.append((c, e.name))
+    return out
+
+
+def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout=None,
+          at=(0, 0, 0)) -> Changed:
     """Direct placement (X12): an entity by name at a cell, for what a blueprint does not lay.
-    A pole placed this way joins nothing by itself: the write lists the poles in reach with the
-    layout's wires (Y14)."""
-    # STUB
-    raise NotImplementedError
+    A pole placed this way joins nothing by itself: the write lists the poles in reach and joins
+    those the layout's wires name (Y14); ``layout`` (pasted at ``at``) is where those wires are
+    read. ``attrs`` takes ``recipe``, ``quality`` and ``ug``; any other attribute is reported."""
+    catalog = _catalog(catalog)
+    attrs = dict(attrs or {})
+    size = catalog.size(name)
+    gx, gy = boundary.to_game(cell, size, _facing(catalog, name, d))
+    extra, unset = [], []
+    for k, v in sorted(attrs.items()):
+        if k == "recipe":
+            extra.append(f"spec.recipe = {link.q(str(v).split('@')[0])}")
+        elif k == "quality":
+            extra.append(f"spec.quality = {link.q(v)}")
+        elif k == "ug" and v in _UG_TYPE:
+            extra.append(f"spec.type = {link.q(_UG_TYPE[v])}")
+        else:
+            unset.append(k)
+    code = link.lua_text("place", **_vars(game), NAME=link.q(name), GX=gx, GY=gy, D=int(d or 0),
+                         EXTRA="\n".join(extra))
+    res = _json(game.lua(code), "place")
+    findings, lines = [], []
+    if not res.get("ok"):
+        findings.append(Finding("place-failed", f"{cell[0]},{cell[1]}",
+                                f"{name}: {res.get('err') or 'not placed'}", step="place"))
+    for k in unset:
+        findings.append(Finding("place-attr", f"{cell[0]},{cell[1]}",
+                                f"{name}: direct placement does not set {k}", step="place",
+                                warning=True))
+    wires, key = [], None
+    want = placed(layout, at) if layout is not None else None
+    if want is not None:
+        for k, e in want.entities.items():
+            if e.name == name and tuple(want.xy(e)) == tuple(cell):
+                key = k
+    laid = ((tuple(cell), name, key or f"place/{cell[0]},{cell[1]},{name}"),) if res.get("ok") \
+        else ()
+    if res.get("ok") and catalog.kind(name) == "electric-pole":
+        near = _poles_in_reach(game, name, tuple(cell), catalog)
+        theirs = {}
+        if want is not None and key is not None:
+            for w in want.wires:
+                if w.colour != "copper":
+                    continue
+                for mine, other in ((w.a, w.b), (w.b, w.a)):
+                    if mine.rpartition(".")[0] == key or mine == key:
+                        ek = other.rpartition(".")[0] if other.rpartition(".")[2] in (
+                            "left", "right") else other
+                        eo = want.entities.get(ek)
+                        if eo is not None:
+                            theirs[(tuple(want.xy(eo)), eo.name)] = True
+        ops = []
+        for c, n in near:
+            joined = (c, n) in theirs
+            lines.append(f"pole in reach: {n} at {c[0]},{c[1]}"
+                         + (" (joined: the layout's wire)" if joined else " (not joined)"))
+            if joined:
+                ops.append(_wire_ops("wire", (tuple(cell), name), (c, n), "copper"))
+                wires.append(("copper", (tuple(cell), name), (c, n)))
+        got = _edit(game, ops)
+        findings += _refusals("wire", ops, got)
+    return _finish(game, "place", {"name": name, "cell": list(cell), "d": d, "attrs": attrs},
+                   laid=laid, wires=wires, findings=findings, lines=lines)
+
+
+# -- the free actions ------------------------------------------------------------------------------
+
+def _one(game, call, op, cell, name, field, new, args, **more):
+    t = _tile(cell)
+    ops = [dict(op=op, name=name, x=t[0], y=t[1], **more)]
+    got = _edit(game, ops)
+    bad = _refusals(call, ops, got)
+    changed = () if bad else ((tuple(cell), name, field, got[0].get("old"), new),)
+    return _finish(game, call, args, changed=changed, findings=bad)
 
 
 def turn(game, cell, name: str, d: int) -> Changed:
     """Turn an entity (X13)."""
-    # STUB
-    raise NotImplementedError
+    return _one(game, "turn", "turn", cell, name, "direction", int(d),
+                {"cell": list(cell), "name": name, "d": d}, d=int(d))
 
 
 def set_recipe(game, cell, name: str, recipe: str) -> Changed:
     """Set a recipe (X13)."""
-    # STUB
-    raise NotImplementedError
+    base, _s, q = str(recipe).partition("@")
+    return _one(game, "recipe", "recipe", cell, name, "recipe", recipe,
+                {"cell": list(cell), "name": name, "recipe": recipe}, recipe=base,
+                quality=q or "normal")
+
+
+def _requests(requests):
+    out = []
+    items = requests.items() if isinstance(requests, dict) else requests
+    for r in items:
+        item, lo = r[0], r[1]
+        hi = r[2] if len(r) > 2 else None
+        base, _s, q = str(item).partition("@")
+        out.append([base, q or "normal", lo, hi])
+    return out
 
 
 def set_request(game, cell, name: str, requests) -> Changed:
-    """Set a logistic request (X13)."""
-    # STUB
-    raise NotImplementedError
+    """Set a logistic request (X13): ``requests`` is {item: count} or rows (item, min[, max])."""
+    rows = _requests(requests)
+    return _one(game, "request", "request", cell, name, "request",
+                tuple(tuple(r) for r in rows),
+                {"cell": list(cell), "name": name, "requests": rows}, requests=rows)
+
+
+def _wire(game, call, op, a, b, colour) -> Changed:
+    if colour not in ("red", "green", "copper"):
+        raise Misuse(f"a wire is red, green or copper, got {colour!r}")
+    ops = [_wire_ops(op, a, b, colour)]
+    got = _edit(game, ops)
+    bad = _refusals(call, ops, got)
+    wires = () if bad else ((colour, tuple(_wire_end(a)[:2]), tuple(_wire_end(b)[:2])),)
+    return _finish(game, call, {"a": a, "b": b, "colour": colour}, wires=wires, findings=bad)
 
 
 def add_wire(game, a, b, colour: str) -> Changed:
-    """Add a wire between two entities (X13): red, green or copper."""
-    # STUB
-    raise NotImplementedError
+    """Add a wire between two entities (X13): red, green or copper. An end is ``(cell, name)``
+    or ``(cell, name, connector)`` for a combinator (``in``, ``out``) or a power switch
+    (``left``, ``right``)."""
+    return _wire(game, "wire", "wire", a, b, colour)
 
 
 def cut_wire(game, a, b, colour: str) -> Changed:
     """Cut a wire (X13, Y17)."""
-    # STUB
-    raise NotImplementedError
+    return _wire(game, "cut", "cut", a, b, colour)
 
 
 def upgrade(game, cell, name: str, to: str) -> Changed:
     """Order an upgrade (X13)."""
-    # STUB
-    raise NotImplementedError
+    return _one(game, "upgrade", "upgrade", cell, name, "name", to,
+                {"cell": list(cell), "name": name, "to": to}, to=to)
 
 
 def research(game, techs) -> Changed:
     """Queue research (X13)."""
-    # STUB
-    raise NotImplementedError
+    names = [techs] if isinstance(techs, str) else list(techs)
+    code = link.lua_text("research", FORCE=link.q(game.force), NAMES=link.q(json.dumps(names)))
+    res = _json(game.lua(code), "research")
+    findings = [Finding("research-refused", str(f).split(" ")[0], str(f), step="research")
+                for f in res.get("failed") or ()]
+    changed = tuple((None, "research", "queue", None, t) for t in res.get("added") or ())
+    return _finish(game, "research", {"techs": names}, changed=changed, findings=findings,
+                   lines=(f"research queue: {' '.join(res.get('queue') or ()) or 'empty'}",))
 
 
 def lua(game, code: str) -> Changed:
     """Generic Lua, for actions no named call covers (X14). Run once; it may register nothing
     (X15: text that calls script.on_* or commands.add_* is refused as a misuse)."""
-    # STUB
     # TEST: X15 Lua that registers a handler or a command is refused
-    raise NotImplementedError
+    try:
+        link.assert_safe(code)
+    except link.LinkError as exc:
+        raise Misuse(str(exc)) from None
+    reply = game.lua(code)
+    return _finish(game, "game", {"code": code}, lines=(reply.strip(),) if reply.strip() else ())
 
 
 #: the write calls by the word a command and a plan use (K17)
@@ -124,5 +511,9 @@ ACTIONS = {"paste": paste, "place": place, "remove": remove, "decon": decon, "tu
            "recipe": set_recipe, "request": set_request, "wire": add_wire, "cut": cut_wire,
            "upgrade": upgrade, "research": research, "game": lua}
 
+# TEST: X10 after a paste nothing outside the layout's cells changed
+# TEST: X11 each of the four ways
 # TEST: X12 X13 X14 each named call changes what it says and returns it
+# TEST: X16 the result lists what changed and writes.jsonl has the call and tick
+# TEST: Y14 holds for a paste of one pole and for direct placement
 # TEST: K17 every plan action word is a command of fk.cli with the same words

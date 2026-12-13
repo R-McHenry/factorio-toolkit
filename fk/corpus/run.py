@@ -6,12 +6,21 @@
 
 The judge is accurate when its figure is within the judge tolerance of the oracle's, above or
 below; a larger gap is a fault in the judge or the lane physics, not in the design (C5).
+
+Code that needs a game (the oracle's measure and Lua mode) takes ``factorio``, the game's
+executable (``fk.oracle`` finds it when None). Nothing here talks to a game itself.
 """
 from __future__ import annotations
 
+import os
+import tempfile
 from dataclasses import dataclass
 
-from ..report import Result
+from .. import config
+from ..report import Finding, Misuse, Result
+from . import entry as _entry
+from .admit import figures, short_by_design
+from .rounds import ROUNDS
 
 __all__ = ["DesignResult", "CorpusResult", "run", "route_rounds", "judge_accuracy"]
 
@@ -33,22 +42,122 @@ class CorpusResult(Result):
 
 def route_rounds(design, table, standing):
     """Route a design round by round (``fk.corpus.rounds.ROUNDS``) until the judge says
-    complete. Returns (round or None, Routed, Judged)."""
-    # STUB
-    raise NotImplementedError
+    complete. Returns (round or None, Routed, Judged); the Routed and the Judged are the last
+    round's when none was complete. Rounds are numbered from 1."""
+    # TEST: C6 the round recorded is the first that met the asks
+    from .. import api
+    routed = judged = None
+    for n, options in enumerate(ROUNDS, 1):
+        routed = api.route(design, standing, table, options=options)
+        judged = api.judge(design, routed.layout, table, routed=routed, options=options)
+        if judged.verdict.complete:
+            return n, routed, judged
+    return None, routed, judged
 
 
 def judge_accuracy(judged, measurement) -> tuple:
-    """Each connection's judge figure against the oracle's (C5, ``fk.config.JUDGE``)."""
-    # STUB
-    raise NotImplementedError
+    """Each connection's judge figure against the oracle's (C5, ``fk.config.JUDGE``):
+    ((port, judge figure, oracle figure, within), ...)."""
+    oracle = {r.port: r for r in measurement.rows}
+    out = []
+    for r in judged.rows:
+        m = oracle.get(r.port)
+        if m is None or r.got is None or m.got is None:
+            continue
+        out.append((r.port, float(r.got), float(m.got),
+                    config.within(float(r.got), float(m.got), config.JUDGE)))
+    return tuple(out)
 
 
-def run(names=None, *, oracle: bool = True, root=None) -> CorpusResult:
-    """Run the corpus, or the named entries."""
-    # STUB
+def _shares(table, measurement, fig) -> tuple:
+    """For each consumer: what it carried as a share of its own figure (C1)."""
+    asked = {r.port: r for r in table.rows}
+    out = []
+    for r in measurement.rows:
+        a = asked.get(r.port)
+        if a is None or a.role != "consumer" or a.intermittent:
+            continue
+        ref = fig.get(r.port)
+        if ref is None:
+            continue
+        out.append((r.port, 1.0 if ref <= 0 else float(r.got or 0.0) / ref))
+    return tuple(out)
+
+
+def _one(e, oracle, factorio):
+    """One entry: (DesignResult, findings, game version)."""
+    from .. import api
+    from ..build.context import run_script
+    from ..layout import text as ltext
+    findings = []
+    design = api.elaborate(e.source)
+    table = api.asks(design)
+    layout = judged = None
+    rnd = None
+    if e.script:
+        with tempfile.TemporaryDirectory() as out:
+            built = run_script(e.script, out, echo=lambda _l: None)
+            layout = ltext.load(built.written[-1]) if built.written else None
+        complete = bool(built.verdict and built.verdict.complete)
+        rnd = e.round if complete else None
+        findings.extend(built.findings)
+        if layout is not None:
+            judged = api.judge(design, layout, table)
+    else:
+        standing = api.standing_layout(design, None)
+        rnd, routed, judged = route_rounds(design, table, standing)
+        complete = rnd is not None
+        layout = routed.layout if routed is not None else None
+        findings.extend(judged.findings if judged is not None else ())
+    if not complete:
+        findings.append(Finding("not-complete", e.name, "the design does not route complete in "
+                                f"any of the {len(ROUNDS)} rounds" if not e.script else
+                                "the build does not end complete", step="corpus"))
+    shares, gaps, version = (), (), ""
+    if oracle and layout is not None:
+        own = e.own or api.lua_mode(design, table, factorio=factorio)
+        fig = figures(own)
+        findings.extend(short_by_design(design, table, fig))
+        m = api.measure(design, layout, table, factorio=factorio)
+        version = m.game_version
+        shares = _shares(table, m, fig)
+        if judged is not None:
+            gaps = judge_accuracy(judged, m)
+            for port, jf, of, ok in gaps:
+                if not ok:
+                    findings.append(Finding(
+                        "judge-fault", port, f"the judge says {jf:g}/s, the oracle {of:g}/s "
+                        f"(tolerance {config.JUDGE:.0%}): a fault in the judge or the lane "
+                        "physics, not in the design", step="corpus"))   # C5
+    return DesignResult(e.name, complete, rnd, shares, gaps), findings, version
+
+
+def run(names=None, *, oracle: bool = True, root=None, factorio=None) -> CorpusResult:
+    """Run the corpus, or the named entries. ``oracle=False`` gives the first result only."""
     # TEST: C1 both results are given for every design
     # TEST: C3 a result names the game version it was measured on
     # TEST: C5 a gap above the judge tolerance is reported as a fault of the judge
-    # TEST: C6 the round recorded is the first that met the asks
-    raise NotImplementedError
+    from .. import GAME_VERSION
+    every = _entry.entries(root)
+    if names:
+        have = {e.name: e for e in every}
+        missing = [n for n in names if n not in have]
+        if missing:
+            raise Misuse(f"corpus: no entry {', '.join(missing)}; there are "
+                         f"{', '.join(sorted(have)) or 'none'}")
+        every = tuple(have[n] for n in names)
+    designs, findings, lines, version = [], [], [], ""
+    for e in every:
+        d, fs, v = _one(e, oracle, factorio)
+        designs.append(d)
+        findings.extend(fs)
+        version = version or v
+        share = (f", least share {min(s for _p, s in d.shares):.0%}" if d.shares else "")
+        lines.append(f"{e.name}: " + (f"complete at round {d.round}" if d.complete
+                                      else "not complete") + share)
+        lines.extend(f"  {f.text()}" for f in fs)
+    version = version or GAME_VERSION
+    lines.append(f"{len(designs)} designs, "
+                 f"{sum(1 for d in designs if d.complete)} complete (game {version})")
+    return CorpusResult(designs=tuple(designs), game_version=version, findings=tuple(findings),
+                        lines=tuple(lines))

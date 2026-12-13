@@ -3,14 +3,38 @@
 It turns each written wire into wire segments between its connectors, each within the reach the
 game's data gives, and carries a wire that is too long along poles. It reports each wire it
 could not lay and lays nothing in its place.
+
+How a wire is laid. The ends of a ``WireNet`` (drivers and readers, each once) are joined along a
+minimum spanning tree by distance, shortest first, ties by key. A segment whose ends are within
+reach (``geom.reach.within_wire``, the lesser of the two entities' circuit reach, Q9) is one
+``WireRec``. A longer one goes along poles: the chain with the fewest new poles wins, then the
+fewest steps, then the shortest; a pole already laid for this wire costs nothing, a new one stands
+on a free spot (no entity, no kept-off cell) and is owned ``=<wire path>`` (L2). Poles laid for a
+wire carry no copper (Y13: copper wires are the power cover's, and ``circuits.copper`` leaves the
+poles owned by a wire alone), and no pole that is not the wire's is used (Y5: the core puts no
+entity on a wire the source did not put it on, and a pole of another use would add its signals).
+
+A wire that fails (an end is no entity of the layout, a connector no entity has, no chain of poles
+joins two of its ends) is reported once and nothing of it is laid, poles included (Y10).
 """
 from __future__ import annotations
 
+import heapq
+import math
 from dataclasses import dataclass
 
-from ..report import Result
+from ..covers import areas as A
+from ..covers.spots import Spots
+from ..facts import catalog as _catalog
+from ..geom import reach as R
+from ..layout.record import WireRec, owner_kind
+from ..layout.text import _PORTS, sort_wires
+from ..report import Finding, Misuse, Result
 
 __all__ = ["Wired", "lay_wires"]
+
+HOP_PAD = 8                     # cells beyond the box round two ends a hop pole may stand in
+_CAP = 300000                   # nodes one chain search may settle
 
 
 @dataclass(frozen=True)
@@ -22,10 +46,188 @@ class Wired(Result):
 
 def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(),
               catalog=None) -> Wired:
-    """Lay every wire of the design onto a layout."""
-    # STUB: for each WireNet a spanning tree over its connectors by distance, each segment
-    # within reach (geom.reach.within_wire); a gap is bridged with poles on free spots; poles
-    # laid for a wire carry no copper to other poles (Y13)
-    # TEST: Y9 every segment is within the game's reach
-    # TEST: Y10 a wire that cannot be laid is reported and no part of it is laid
-    raise NotImplementedError
+    """Lay every wire of the design onto a layout.
+
+    The result is the layout with its circuit wire rows and its ``=wire`` poles replaced by the
+    ones laid now (copper rows and every other entity as they were). ``pole`` is the pole a long
+    wire is carried on; ``keep_off`` the cells nothing is laid on (Z5, taken as data).
+    """
+    cat = catalog or _catalog.Catalog.load()
+    if not cat.has_entity(pole) or A.kind_of(cat, pole) != "electric-pole":
+        raise Misuse(f"lay_wires: {pole!r} is not an electric pole")
+    wires = getattr(design, "wires", None) or {}
+    keep = [e.key for e in layout.entities.values() if owner_kind(e.owner) == "wire"]
+    base = layout.with_entities(remove=keep) if keep else layout
+    rows = [w for w in base.wires if w.colour == "copper"]
+    spots = Spots(base, cat, keep_off)
+    psize = cat.size(pole)
+    laid, failed, findings, lines = [], [], [], []
+    new_ents = []
+    for path in sorted(wires, key=A.natkey):
+        net = wires[path]
+        got = _lay_one(net, base, cat, pole, psize, spots)
+        if isinstance(got, Finding):
+            findings.append(got)
+            failed.append(path)
+            continue
+        wrows, ents, hopped = got
+        rows.extend(wrows)
+        new_ents.extend(ents)
+        laid.append(path)
+        lines.append(f"wire {path} {net.colour}: {len(wrows)} segment"
+                     f"{'s' if len(wrows) != 1 else ''}"
+                     + (f", {len(ents)} pole{'s' if len(ents) != 1 else ''} laid" if ents else "")
+                     + (f"; on poles: {'; '.join(hopped)}" if hopped else ""))
+    out = base.with_entities(add=new_ents)._replace(wires=sort_wires(rows))
+    return Wired(layout=out, laid=tuple(laid), failed=tuple(failed), findings=tuple(findings),
+                 lines=tuple(lines))
+
+
+# -- one wire ---------------------------------------------------------------------------------
+
+def _fail(net, code, msg, advice=""):
+    return Finding(code, net.path, msg, line=net.line or None, step="lay_wires", advice=advice)
+
+
+def _end_text(key, connector):
+    return f"{key}.{connector}" if connector else key
+
+
+def _lay_one(net, layout, cat, pole, psize, spots):
+    """A wire's rows, its new pole entities and its report phrases; or the ``Finding`` that says
+    why it was not laid. ``spots`` takes the poles only when the whole wire is laid (Y10)."""
+    ends, seen = [], set()
+    for e in net.drivers + net.readers:
+        k = (e.entity, e.connector)
+        if k not in seen:
+            seen.add(k)
+            ends.append(e)
+    for e in ends:
+        if e.entity not in layout.entities:
+            return _fail(net, "wire-no-entity", f"{e.entity} is no entity of the layout, so "
+                         f"wire {net.path} has nothing to lay to",
+                         "build the entity, or name another")
+        if e.connector and e.connector not in _PORTS:
+            return _fail(net, "wire-connector", f"{e.connector!r} is not a connector word "
+                         f"({', '.join(_PORTS)}) of {e.entity}")
+    if len(ends) < 2:
+        return ([], [], [])                                  # nothing to join (Y7 reports it)
+    ents = [layout.entities[e.entity] for e in ends]
+    c2 = [A.entity_centre2(layout, e, cat) for e in ents]
+    rc = [cat.circuit_reach(e.name) for e in ents]
+    edges = sorted((R.dist2_sq(c2[i], c2[j]), A.natkey(ents[i].key), A.natkey(ents[j].key), i, j)
+                   for i in range(len(ends)) for j in range(i + 1, len(ends)))
+    parent = list(range(len(ends)))
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    snapshot = set(spots.placed)
+    mine = []                                                # (key, centre2, reach) of poles laid
+    new_ents, rows, hopped = [], [], []
+    for _d2, _ka, _kb, i, j in edges:
+        ri, rj = find(i), find(j)
+        if ri == rj:
+            continue
+        parent[max(ri, rj)] = min(ri, rj)
+        ta, tb = _end_text(ends[i].entity, ends[i].connector), _end_text(ends[j].entity,
+                                                                         ends[j].connector)
+        if R.within_wire(c2[i], c2[j], rc[i], rc[j]):
+            rows.append(WireRec(net.path, net.colour, ta, tb))
+            continue
+        before = len(new_ents)
+        chain = _chain(net, layout, cat, pole, psize, spots, mine, ents[i], ents[j], c2[i], c2[j],
+                       rc[i], rc[j], new_ents)
+        if chain is None:
+            spots.placed.clear()
+            spots.placed.update(snapshot)
+            d = math.sqrt(R.dist2_sq(c2[i], c2[j])) / 2
+            return _fail(net, "wire-too-far", f"{ents[i].key} to {ents[j].key} is {d:.1f} cells; "
+                         f"a wire reaches {min(rc[i], rc[j]):g}, and no chain of poles on free "
+                         "cells joins them",
+                         "move them closer, or leave room for a pole between")
+        for x, y in zip([ta] + chain, chain + [tb]):
+            rows.append(WireRec(net.path, net.colour, x, y))
+        n_new = len(new_ents) - before
+        hopped.append(f"{ents[i].key} to {ents[j].key} over {len(chain)} pole"
+                      f"{'s' if len(chain) != 1 else ''}"
+                      + (f" ({n_new} new)" if n_new != len(chain) else ""))
+    return (rows, new_ents, hopped)
+
+
+def _chain(net, layout, cat, pole, psize, spots, mine, ea, eb, a2, b2, ra, rb, new_ents):
+    """The pole keys that carry a wire from ``ea`` to ``eb`` (each step within both ends' circuit
+    reach), the new ones added to ``new_ents`` and taken in ``spots``; or None. Positions are
+    doubled integers throughout (G1, G6): a reach ``r`` is ``2 * r``."""
+    rn = cat.circuit_reach(pole)
+    lean = A.centre2_at(cat, pole, (0, 0), 0)
+    x0, x1 = min(a2[0], b2[0]) // 2 - HOP_PAD, max(a2[0], b2[0]) // 2 + HOP_PAD
+    y0, y1 = min(a2[1], b2[1]) // 2 - HOP_PAD, max(a2[1], b2[1]) // 2 + HOP_PAD
+    start = ("a",)
+    info = {start: (a2, ra)}
+    best = {start: (0, 0, 0)}
+    back = {start: None}
+    heap = [(0, 0, 0, 0, start)]
+    tie, done = 0, set()
+    while heap and len(done) < _CAP:
+        new, steps, length, _t, node = heapq.heappop(heap)
+        if node in done:
+            continue
+        done.add(node)
+        c2, r = info[node]
+        if node != start and R.within_wire(c2, b2, r, rb):
+            path, n = [], node
+            while n != start:
+                path.append(n)
+                n = back[n]
+            return _commit(net, layout, cat, pole, spots, mine, new_ents, path[::-1])
+        cands = []
+        for idx, (_k, pc2, pr) in enumerate(mine):
+            if R.within_wire(c2, pc2, r, pr):
+                cands.append((("m", idx), 0, pc2, pr))
+        step = min(r, rn)
+        cx, cy = c2[0] / 2, c2[1] / 2
+        for oy in range(max(y0, math.floor(cy - step) - psize[1]),
+                        min(y1, math.ceil(cy + step) + psize[1]) + 1):
+            for ox in range(max(x0, math.floor(cx - step) - psize[0]),
+                            min(x1, math.ceil(cx + step) + psize[0]) + 1):
+                o = (ox, oy)
+                if ("s", o) in done:
+                    continue
+                pc2 = (2 * ox + lean[0], 2 * oy + lean[1])
+                if not R.within_wire(c2, pc2, r, rn) or not spots.free(o, psize):
+                    continue
+                cands.append((("s", o), 1, pc2, rn))
+        for nxt, cost, pc2, pr in cands:
+            if nxt in done:
+                continue
+            score = (new + cost, steps + 1, length + math.isqrt(R.dist2_sq(c2, pc2)))
+            if nxt in best and best[nxt] <= score:
+                continue
+            best[nxt], back[nxt], info[nxt] = score, node, (pc2, pr)
+            tie += 1
+            heapq.heappush(heap, (*score, tie, nxt))
+    return None
+
+
+def _commit(net, layout, cat, pole, spots, mine, new_ents, path):
+    """The chain's nodes as pole keys; its new spots become poles (``=<wire>/p<k>``)."""
+    owner = "=" + net.path
+    n = len(new_ents) + 1
+    out = []
+    lean = A.centre2_at(cat, pole, (0, 0), 0)
+    psize = cat.size(pole)
+    for kind, v in path:
+        if kind == "m":
+            out.append(mine[v][0])
+            continue
+        key = f"{owner}/p{n}"
+        n += 1
+        spots.take(v, psize)
+        new_ents.append(layout.entity(key, pole, v[0], v[1], None))
+        mine.append((key, (2 * v[0] + lean[0], 2 * v[1] + lean[1]), cat.circuit_reach(pole)))
+        out.append(key)
+    return out

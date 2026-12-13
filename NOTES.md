@@ -155,3 +155,18 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   measured fact yet (F2). Speed floors at 0.2; productivity caps at the recipe's maximum.
 - A lab, a drill with no `resource`, a well with no `yield`, an offshore pump with no `rate`
   give no rates: the port's ask is then by policy or written.
+
+### Judge (part 5)
+- A pipe run spanning more than 320 cells is "needs a pump" (N5). `PIPE_EXTENT` sits in
+  `fk/judge/carriers.py`; no facts file carries it yet (F2). No fluid flow figure exists
+  (`facts.rates.pump_rate` is a stub): a fluid net is judged on connection, leaks and long runs.
+- A joined net's total is the largest of its parts' totals (J7, A4).
+- An edge port seen from outside ends at the cell across the edge; from inside, the inside cell.
+- A connection with figure 0 is owed joining only and counts as met (A6, A9). A driver with
+  figure 0 is unlimited (A5).
+- A net with consumers and no drivers is "short", not "not connected" (J1, J2). An unrouted net
+  is counted both as unrouted and in its class.
+- Leaks come from the lane trace, not from the router's labels (J1). On a shared `a+b` lane the
+  other nets' totals are reserved (H1).
+- "Port narrower" is tested optimistically: free cells about a cell port times a fast inserter,
+  the next ring times a long-handed one, plus the player's own inserters (J3).

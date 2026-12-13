@@ -65,7 +65,7 @@ HOLDER_TYPES = frozenset({"assembling-machine", "furnace", "mining-drill", "lab"
 #: The longest side, in cells, of the box one pipe segment may span: past it the game moves no
 #: fluid through the segment until a pump breaks it up (Factorio 2.0 "Fluid system": inside a
 #: segment flow has no length limit, but a segment is bounded to 10x10 chunks).
-# STUB: this is a game fact and belongs in fk.facts (F2, Q9); no data file carries it yet.
+# NOTE: this is a game fact and belongs in fk.facts (F2, Q9); no data file carries it yet.
 PIPE_EXTENT = 320
 _RUN_KINDS = frozenset({"pipe", "pipe-to-ground", "storage-tank"})
 
