@@ -1,0 +1,2 @@
+# the power switch, an entity of 2x2 cells (origin the higher-x, higher-y cell, G11)
+sw: power-switch 0,0

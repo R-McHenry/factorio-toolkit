@@ -1,0 +1,2 @@
+# one entity at the origin, facing north: $entity comes from the Literal (machines.fk)
+m: $entity 0,0

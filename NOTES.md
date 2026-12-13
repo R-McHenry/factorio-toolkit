@@ -170,3 +170,14 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   other nets' totals are reserved (H1).
 - "Port narrower" is tested optimistically: free cells about a cell port times a fast inserter,
   the next ring times a long-handed one, plus the player's own inserters (J3).
+
+### Circuits (part 19)
+- A wire's hop poles are only ones the wire lays itself, keyed `=<wire>/p<k>`; no pole of the
+  power cover or the player is reused, so no entity joins a wire the source did not write
+  (Y5, Y9). Hops are searched within 8 cells of the two ends (`HOP_PAD`, not a fact).
+- A wire fails whole: an end that is no entity, an unknown connector word, or no chain of poles
+  (Y10). `lay_wires` lays afresh each time; copper rows are untouched (Y9).
+- Poles owned by a wire carry no copper (Y13). A copper row between poles of different power
+  ids is dropped. Switch-connector copper rows are made by the power cover, never here (Q12).
+- `copper.paste_set(at=)` takes where the layout is pasted, so reach is taken in the game's
+  frame (Y14, G17).

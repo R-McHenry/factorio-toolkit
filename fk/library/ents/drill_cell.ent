@@ -1,0 +1,5 @@
+# one drill cell, 3 wide: a drill facing south onto the belt (y=2) running east. $entity is the drill
+m: $entity 0,0 S
+transport-belt -1,2 E
+transport-belt 0,2 E
+transport-belt 1,2 E

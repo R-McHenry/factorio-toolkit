@@ -1,0 +1,5 @@
+# one column of a four-belt bus: belts at y=0..3 running east
+transport-belt 0,0 E
+transport-belt 0,1 E
+transport-belt 0,2 E
+transport-belt 0,3 E
