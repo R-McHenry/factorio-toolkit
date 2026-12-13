@@ -731,3 +731,53 @@ The 5 xfails, as defects:
 | C4 | `corpus/smelter-stack/design.fk` changed after its entry's digest, with no reason written in the entry (data, not code) | `corpus/smelter-stack/entry.txt` |
 
 Still without a test of their own (named only in part, or not at all): O6 (Lua mode's moves run inside `lua_mode._run` against a game); O1, O2, O4 beyond what runs offline (teardown leaves nothing, supply and sinks at rate, same result twice need a game); K10's "never touches the live game" (only the planner's own folder and refusals are checked); K15 (`place` takes an entity name in `perform`, while K15 and the plan parser's message say it takes a layout); C3 as a process (only that results name the game version).
+
+## 7. Third batch: the judge, the router crossing, lane physics, the build
+
+New files (unittest; no game; together about 5 s). Hand-laid layouts use `tests\_judgekit.py`
+(inline source with `Src`/`Dst` chest modules, rows of route pieces); lane tests use
+`tests\_lanekit.py`; build tests `tests\_buildkit.py`. Each module states the force
+(`force("none")`) in `setUpModule` and clears it in `tearDownModule`.
+
+| File | Tests | xfail | Promises named (count) |
+|---|---|---|---|
+| `tests\test_judge_core.py` | 38 | 5 | J1 (7) J2 J6 A4 (3) A5 A6 (4) A7 (2) C5 J3 (9) J4 J5 (3) J7 (3) A8 B9 (2) B3 (2) N3 (2) |
+| `tests\test_judge_lanes.py` | 15 | 2 | F1 (4) J1 (5) N2 Q9 G12 N5 N10 (2) N8 E1 (3) |
+| `tests\test_router_calls.py` | 38 | 4 | B8 S1 B9 (2) R2 J2 P2 (8) B19 N2 M17 J3 J4 Z5 S6 S2 (3) U1 (2) N6 S3 N1 (3) S5 (4) S4 U2 (3) G26 F1 J7 G14 (2) |
+| `tests\test_lanes_physics.py` | 36 | 0 | F1 (the lane table, every row; the lane graph's edges), F2 (rates, from_belt, pumps, the force) |
+| `tests\test_lanes_graph.py` | 25 | 0 | F1 (flow solver on hand-laid belts), A4 A6 C5 (first come first served) |
+| `tests\test_build_context.py` | 44 | 5 | B6 B10 B15 B20 B21 J5 J6 U6 B5 |
+| `tests\test_build_store.py` | 43 | 2 | U1 U2 U3 U4 U5 B17 M30 |
+| `tests\test_build_api.py` | 14 | 2 | B18 B6 |
+| **all** | **253** | **20** | |
+
+Prototype sources: judge 2.5 (test_connect, test_judge, test_flowcut, test_net_any, test_pump:
+rewritten, not copied); lanes 2.7 (test_lanephys and test_throughput's class A ported nearly as
+is; the v2-bench ghost cases are absent and skipped); router 2.6 (rewritten on small chest
+designs: effort, tiers, hands, standing routes, seeds, units, turns).
+
+The 20 xfails, as defects:
+
+| Promise | What is wrong | Where |
+|---|---|---|
+| A5 J3 | a consumer's written `rate=` is cut to what the drivers supply (and a driver's to the need), so "supply below the ask" never shows | `fk/asks/policy.py:automatic` |
+| A5 A6 | a driver's written rate is cut to the net's need without the intermittent connection; the intermittent alone test is capped at it | `fk/asks/policy.py:automatic`, `fk/judge/calls.py:_grade` |
+| A6 J3 | an unrated driver's policy figure caps an intermittent connection and the shortfall is called design-bound "written to supply" | `fk/judge/shortfall.py:bounds` |
+| J1 | an inserter dropping one net's item into another net's consumer chest is no leak | `fk/judge/leaks.py:trace` (`passes`) |
+| J3 | a chest walled one deep is "shut in" though a long-handed inserter reaches over | `fk/judge/shortfall.py:_shut_in` |
+| Q9 N5 | a pump cuts its fluid net: no move from its input box to its output box | `fk/judge/carriers.py:_fluid_joins` |
+| G12 Q9 | a turned pump's fluid boxes are off its footprint (east: boxes 3,0/4,0, cells 4,0/5,0) | `fk/facts/catalog.py:fluid_boxes_at` |
+| J3 J4 | a capped belt tier at an edge port is design-bound "port narrower" (the toolkit's own belt read as a bound) | `fk/judge/shortfall.py:_port_capacity` |
+| J3 | a failure no setting touches (no item named) is "limited by setting (effort.lanes)" | `fk/judge/shortfall.py:_limited` |
+| S5 | a held route with one belt gone is not completed; the call says "routed" | `fk/router/standing.py` / `crossing.py` |
+| J1 G14 | a routed net between unpinned edge ports is judged not connected | `fk/judge/flat.py:flatten` (edges in `RouteRec.edges` not read) |
+| B6 B20 | the run context never asks for a stop between nets | `fk/api.py` (`route`), `fk/build/context.py:step` |
+| B6 B18 | `stop_requested` is not in `fk.api.__all__` | `fk/api.py` |
+| B10 J5 (2) | a script's own shortfall finding is not counted by the verdict, judged or not | `fk/build/context.py` (`Run.close`, `step`) |
+| B14 B15 | `patch` with no `catalog=` raises AttributeError | `fk/build/patch.py:patch` |
+| B21 | the run context keeps the design, asks, layout and routes (arguable: B20 judges the last result) | `fk/build/context.py:Run` |
+| U1 U2 | a design's key holds each instance's source path | `fk/design/model.py` (`Instance.file`), `fk/build/content.py` |
+| U1 | a saved elaboration is keyed on the source path, not the content read | `fk/api.py:_elaborate_keyed` |
+| B18 | `story/build.py` uses `fk.facts.catalog.Catalog` and `fk.layout.load`, not in the API | `story/build.py`, `fk/api.py` |
+
+Still with no test in parts 4-9 and 13: N4, S7, H1, H2, H3, H4, W1.
