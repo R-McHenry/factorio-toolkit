@@ -283,10 +283,10 @@ Rails are not covered.
   including its current ask. A route that no longer satisfies its net is grown or laid again.
 - **S3.** The player's pieces are never moved, changed or removed by the toolkit. If a net
   falls short because of them, that is judged and reported.
-- **S4.** The player has two words, each available in source and as a script call with the
-  same meaning.
-  - **seed**: these pieces stand, and the toolkit completes the route around them.
-  - **unroute**: discard the route.
+- **S4.** The player has two words, each available in source and as a script call with the same
+  meaning. - **seed**: these pieces stand, and the toolkit completes the route around them. -
+  **unroute**: discard the route. An underground piece given as a seed without its `ug=` word is
+  a finding, and the piece stands as written: the toolkit does not guess in or out.
 - **S5.** `hold` marks a net's whole current route as the player's; `unhold` gives it back. A
   held route is checked like seeds are: the toolkit completes it only when it does not
   connect. `fk seeds` prints a route as `seed` lines for the source.
@@ -355,12 +355,15 @@ Rails are not covered.
 **What it can do with the results**
 
 - **B12.** A script may read and change the data between steps, and may create or alter
-  instances and nets. Anything it changes is the player's (S1).
+  instances and nets. Anything it changes is the player's (S1). A net a script adds joins the
+  nets it meets at a port, as a written net does.
 - **B13.** A step's result is a value. A script may hold several candidates, compare them, and
   pass on the one it chooses. Nothing is committed until then.
-- **B14.** A patch is script code placed after a named step. It is applied again on every
-  build. It names its target by its cell relative to the enclosing module, together with the
-  kind it expects there.
+- **B14.** A patch is script code placed after a named step. It is applied again on every build.
+  It names its target by its cell relative to the enclosing module, together with the kind it
+  expects there. A patch changes pieces that stand and cannot add one. One patch may name
+  several targets and is one step; each target it misses is reported under the patch's name with
+  its cell.
 - **B15.** A patch that finds nothing, or something else, at its target is reported by name on
   every build. It is never skipped silently.
 
@@ -378,17 +381,16 @@ Rails are not covered.
 - **B19.** A script holds the data. Each step takes the data the steps before it returned and
   returns new data; it never changes what it was given. Options are values (names, lists,
   numbers), never words to be parsed.
-- **B20.** `fk build` runs a script as Python would, with a run context around it. The
-  context is what keeps B6, B10, B14 and B15, B17 and J5 for a build:
-  - **saving:** it saves each step's result as the step returns, keyed by the content of the
-    step's inputs and options, and gives back a saved result in place of running a step whose
-    inputs are as they were;
-  - **progress and stop:** it says a line and writes a report for every step, and takes a stop
-    request before a step and between nets;
-  - **patches and findings:** it reports each patch that misses, by name, and every finding
-    of every step, the script's own among them;
-  - **the verdict:** it ends the build with the verdict line, and when the script did not call
-    the judge it judges the last step's result as saved.
+- **B20.** `fk build` runs a script as Python would, with a run context around it. The context
+  is what keeps B6, B10, B14 and B15, B17 and J5 for a build: - **saving:** it saves each step's
+  result as the step returns, keyed by the content of the step's inputs and options, and gives
+  back a saved result in place of running a step whose inputs are as they were; - **progress and
+  stop:** it says a line and writes a report for every step, and takes a stop request before a
+  step and between nets; - **patches and findings:** it reports each patch that misses, by name,
+  and every finding of every step, the script's own among them; - **the verdict:** it ends the
+  build with the verdict line, and when the script did not call the judge it judges the last
+  step's result as saved. Findings from calls that edit the design are reported when the design
+  is next given to a step.
 - **B21.** The run context holds no build data and changes nothing the script computes. A
   script run without it gets the same results; nothing is then saved, reported or judged for
   it.
@@ -708,7 +710,9 @@ poles, roboports and beacons.
   not one network, listing its parts.
 - **Q11.** Each cover has a check that is a call (B10). It reads a layout as it stands, whatever
   laid it, and reports the same findings. A kept cover that no longer serves its targets is
-  reported on every build that runs the check.
+  reported on every build that runs the check. A pole laid only to carry a circuit wire is not a
+  power pole: the power check reads it as neither part of a network nor idle.
+
 
 ## 17. The language
 
@@ -939,13 +943,16 @@ poles, roboports and beacons.
 
 - **Y3.** `wire NAME red|green: drivers -> readers` is one wire network of one colour.
 - **Y4.** Each end of a wire is a connector of a named entity of the module's Literal, or a wire
-  port (M18). A wire reaches into another module only through its wire port.
+  port (M18). A wire reaches into another module only through its wire port. A connector word
+  the entity's kind does not have is a finding when the design is elaborated; `in` on an entity
+  with one connector names that connector.
 - **Y5.** Every wire is written in source. The core adds no wire and puts no entity on a wire
   the source did not put it on, except the poles that carry it: its own (Y9) and, where the
   script asks, the power poles (Y18). A wire that a condition or a guard needs is written in the
   library module that holds it.
 - **Y6.** Which signals share a wire is the player's choice. Signals on one wire from several
-  drivers add, and the build says which wires have more than one driver.
+  drivers add, and the build says which wires have more than one driver. A module's own wire
+  port, wired from outside, adds no driver to the wire.
 - **Y7.** A wire with no driver, a wire with no reader, and two wires of one colour on one
   connector are each reported.
 
@@ -1022,7 +1029,8 @@ the toolkit does not hold them.
   that block building (water and other tiles), the resource cells with their amounts, cliffs,
   trees and rocks, nests, and the cells not yet generated. Every position in it is a cell.
 - **Z2.** A terrain file is generated from a game's map by a call: an area in, a terrain file
-  out. The call changes nothing in the game and generates no chunk.
+  out. The call changes nothing in the game and generates no chunk. A script can read a game's
+  ground as terrain and write it as a terrain file, by calls of the API.
 - **Z3.** A build script may read a terrain file: one call gives its contents as documented
   data (B18). The file is plain text a player may also read directly.
 - **Z4.** No step reads a terrain file on its own, and the toolkit draws no conclusion from
