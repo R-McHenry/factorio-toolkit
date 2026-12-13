@@ -67,9 +67,10 @@ from ..geom import Transform, boundary
 from ..geom.cells import side_step
 from ..judge.table import JudgeRow
 from ..report import Broken, Finding, Misuse, Result
+from ..game import server
 from . import standin as S
 
-__all__ = ["OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
+__all__ = ["adopt", "OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
            "SURFACE", "FORCE", "CHUNK"]
 
 SURFACE, FORCE = S.SURFACE, S.FORCE
@@ -130,6 +131,7 @@ class Connection:
     entity: str = ""                  # its prototype
     stand: str = ""                   # what stands in the game for it
     why: str = ""                     # why it is not supplied or sunk (kind "none")
+    internal: bool = False            # a "none" that is no fault: not an end of the design
     parent: str = ""
     lane: str | None = None           # "L" | "R": the one lane a stand-in feeds
     plan: dict | None = None          # the stand-in's cells and Units (an end)
@@ -180,23 +182,6 @@ class Placement:
 
 
 # -- helpers ---------------------------------------------------------------------------------------
-_PORTS_LOCK = threading.Lock()
-_PORTS_GIVEN = set()            # ports handed to oracles of this process (never twice)
-
-
-def _free_port(kind=socket.SOCK_STREAM):
-    """A port the OS has free now and no other oracle of this process was given. (Another
-    process can still take it before the game binds it: the boot then fails and is retried.)"""
-    with _PORTS_LOCK:
-        for _ in range(50):
-            with socket.socket(socket.AF_INET, kind) as s:
-                s.bind(("127.0.0.1", 0))
-                port = s.getsockname()[1]
-            if port not in _PORTS_GIVEN:
-                _PORTS_GIVEN.add(port)
-                return port
-    raise OracleError("no free port")
-
 
 def pool(fn, items, n=4):
     """Run ``fn(item)`` for every item, ``n`` at a time, each in its own thread; -> the results
@@ -213,6 +198,33 @@ def pool(fn, items, n=4):
             return exc
     with ThreadPoolExecutor(max_workers=max(1, int(n)), thread_name_prefix="oracle") as ex:
         return list(ex.map(safe, items))
+
+
+def adopt(design, layout):
+    """``layout`` in the design's own coordinate system. A layout read from a file has a node of
+    its own, in no hierarchy with the design's; its cells are the design's (the file's origin is
+    the design's origin), so its entities move over unchanged. A layout already in the design's
+    hierarchy is returned as it is."""
+    if layout.node is not None and layout.node.root is design.root.root:
+        return layout
+    from ..layout import ops
+    from ..layout.record import Layout
+    return ops.paste(Layout(name=layout.name, node=design.root), layout, 0, 0)
+
+
+def top_ports(design) -> frozenset:
+    """The ports the design's top level names in a net of its own (scope ``""``): the ends of
+    the design. Every other port is a place two of the design's own parts meet, or a loose end a
+    module leaves unwritten (M22); the oracle puts no supply or sink there (O2)."""
+    got = design.__dict__.get("_oracle_top")
+    if got is None:
+        got = frozenset(c.port for n in design.nets.values() if n.scope == ""
+                        for c in n.connections)
+        try:
+            object.__setattr__(design, "_oracle_top", got)
+        except (AttributeError, TypeError):
+            pass
+    return got
 
 
 def _install_dir(exe):
@@ -264,7 +276,7 @@ class Oracle:
         self.mods = ()
         self.dir = None
         self.proc = None
-        self.log = None
+        self.server = None
         self.rcon = None
         self.game = None                  # the fk.game.Game on this oracle (reading)
         self.version = ""
@@ -277,28 +289,20 @@ class Oracle:
         self.boot_seconds = None
 
     # -- O1: start and destroy --------------------------------------------------------------------
-    def _files(self):
-        self.dir = tempfile.mkdtemp(prefix=f"fk-oracle-{re.sub(r'[^A-Za-z0-9_-]', '_', self.name)}-")
-        write = os.path.join(self.dir, "write")
-        os.makedirs(os.path.join(write, "scenarios"))
-        os.makedirs(os.path.join(write, "mods"))
-        shutil.copytree(os.path.join(HERE, "scenario", SCENARIO),
-                        os.path.join(write, "scenarios", SCENARIO))
-        with open(os.path.join(write, "mods", "mod-list.json"), "w", encoding="utf-8") as fh:
-            json.dump({"mods": [{"name": "base", "enabled": True}]
-                       + [{"name": m, "enabled": m in self.mods} for m in BUILTIN]}, fh)
-        with open(os.path.join(self.dir, "config.ini"), "w", encoding="utf-8") as fh:
-            fh.write("[path]\nread-data=__PATH__executable__/../../data\n"
-                     f"write-data={write.replace(os.sep, '/')}\n")
-        with open(os.path.join(self.dir, "server-settings.json"), "w", encoding="utf-8") as fh:
-            json.dump({"name": "fk oracle", "description": "private test game",
-                       "visibility": {"public": False, "lan": False},
-                       "require_user_verification": False, "max_players": 0,
-                       "auto_pause": False, "autosave_interval": 0, "autosave_slots": 0}, fh)
-        with open(os.path.join(self.dir, "map-gen-settings.json"), "w", encoding="utf-8") as fh:
-            json.dump({"seed": 1, "width": 64, "height": 64, "peaceful_mode": True,
-                       "no_enemies_mode": True, "starting_area": 1,
-                       "autoplace_controls": {"enemy-base": {"frequency": 0, "size": 0}}}, fh)
+    def _server(self):
+        """The private server this oracle starts: its own folder under ``.game`` (the shared
+        launcher, ``fk.game.server``)."""
+        base = server.game_root()
+        os.makedirs(base, exist_ok=True)
+        self.dir = tempfile.mkdtemp(prefix=f"oracle-{re.sub(r'[^A-Za-z0-9_-]', '_', self.name)}-",
+                                    dir=base)
+        return server.Server(
+            self.dir, name="fk oracle", description="private test game", exe=self.exe,
+            mods=self.mods, scenario_dir=os.path.join(HERE, "scenario", SCENARIO),
+            scenario=SCENARIO, keep_password=False,
+            map_gen={"seed": 1, "width": 64, "height": 64, "peaceful_mode": True,
+                     "no_enemies_mode": True, "starting_area": 1,
+                     "autoplace_controls": {"enemy-base": {"frequency": 0, "size": 0}}})
 
     def __enter__(self):
         if not self.exe or not os.path.exists(self.exe):
@@ -307,51 +311,22 @@ class Oracle:
         data = os.path.join(_install_dir(self.exe), "data")
         self.mods = tuple(sorted(m for m in (BUILTIN if self._mods is None else self._mods)
                                  if os.path.isdir(os.path.join(data, m))))
-        for attempt in range(3):
-            try:
-                return self._enter()
-            except OracleError as exc:
-                # another process may have bound a port between our pick and the game's
-                if attempt == 2 or "exited" not in str(exc):
-                    raise
-        raise OracleError("unreachable")
+        return self._enter()
 
     def _enter(self):
         from ..game.game import Game
-        from ..game.link import LinkError, Rcon
         t0 = time.time()
-        pw = secrets.token_hex(12)
-        self._files()
-        rcon_port = self.port or _free_port()
-        args = [self.exe, "--config", os.path.join(self.dir, "config.ini"),
-                "--port", str(_free_port(socket.SOCK_DGRAM)),
-                "--rcon-bind", f"127.0.0.1:{rcon_port}", "--rcon-password", pw,
-                "--server-settings", os.path.join(self.dir, "server-settings.json"),
-                "--map-gen-settings", os.path.join(self.dir, "map-gen-settings.json"),
-                "--start-server-load-scenario", SCENARIO]
-        self.log = open(os.path.join(self.dir, "server.log"), "w", encoding="utf-8")
+        self.server = self._server()
         try:
-            self.proc = subprocess.Popen(args, stdout=self.log, stderr=subprocess.STDOUT,
-                                         stdin=subprocess.DEVNULL,
-                                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            while True:
-                if self.proc.poll() is not None:
-                    raise OracleError(f"the game exited ({self.proc.returncode}): "
-                                      + self._log_tail())
-                try:
-                    self.rcon = Rcon("127.0.0.1", rcon_port, pw, timeout=5.0)
-                    if self.rcon.lua("rcon.print(game.tick)").strip().isdigit():
-                        break
-                except (OSError, LinkError):
-                    if self.rcon is not None:
-                        self.rcon.close()
-                    self.rcon = None
-                if time.time() - t0 > self.boot_s:
-                    raise OracleError(f"no RCON answer within {self.boot_s} s: " + self._log_tail())
-                time.sleep(0.25)
+            self.rcon = self.server.start(scenario=SCENARIO, boot_s=self.boot_s,
+                                          rcon_timeout=5.0)
+            self.proc = self.server.proc
             self.game = Game(self.rcon, self.dir, surface=SURFACE, force=FORCE)
             self.game.kind = "oracle"
             self._setup()
+        except server.ServerError as exc:
+            self.destroy()
+            raise OracleError(str(exc)) from None
         except BaseException:
             self.destroy()
             raise
@@ -359,12 +334,7 @@ class Oracle:
         return self
 
     def _log_tail(self):
-        try:
-            self.log.flush()
-            with open(self.log.name, encoding="utf-8", errors="replace") as fh:
-                return "".join(fh.readlines()[-8:])
-        except (OSError, AttributeError):
-            return "(no log)"
+        return self.server.log_tail() if self.server else "(no log)"
 
     def _setup(self):
         got = json.loads(self._send(f"""
@@ -394,23 +364,11 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
 
     def destroy(self):
         """Stop the game and delete everything it wrote (O1)."""
-        if self.rcon is not None:
-            try:
-                self.rcon.close()
-            except OSError:
-                pass
-            self.rcon = None
-        if self.proc is not None and self.proc.poll() is None:
-            self.proc.kill()
-        if self.proc is not None:
-            try:
-                self.proc.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                pass
-            self.proc = None
-        if self.log is not None:
-            self.log.close()
-            self.log = None
+        if self.server is not None:
+            self.server.stop()
+            self.server = None
+        self.rcon = None
+        self.proc = None
         if self.dir:
             for _ in range(40):                   # Windows keeps the files a moment after exit
                 shutil.rmtree(self.dir, ignore_errors=True)
@@ -450,6 +408,8 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         keeps clear of. -> a ``Placement``. Raises ``OracleError`` when an entity could not be
         built."""
         from ..layout import blueprint
+        if design is not None:
+            layout = adopt(design, layout)
         cat = self.catalog
         t = Transform(x, y, rot)
         things, ents, original = {}, [], {}
@@ -535,7 +495,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 if not u:
                     c.kind, c.why = "none", f"no {c.stand} stands at {c.unit.cell}"
         for c in p.connections.values():
-            if c.kind == "none":
+            if c.kind == "none" and not c.internal:
                 found.append(Finding("unmeasured", c.port, f"{c.port} ({c.role}) is not supplied "
                                      f"or sunk in the oracle: {c.why}"))
         p.findings = tuple(found)
@@ -552,8 +512,11 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 it for lane in pd.items
                 for it in (lane if isinstance(lane, (tuple, list)) else (lane,))))
 
-        def none(why):
-            return [Connection(port, port, role, "none", items=items, nets=nets, why=why)]
+        top = port in top_ports(design)
+
+        def none(why, internal=None):
+            return [Connection(port, port, role, "none", items=items, nets=nets, why=why,
+                               internal=(not top) if internal is None else internal)]
         if pd is None:
             return none("the design has no such port")
         if pd.kind not in (EDGE, CELL):
@@ -576,11 +539,16 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         if a in p.tile:
             th = self._holder(p, pd, {cell})
             if th is None:
-                return none("a route is built on its outside cell and no chest or machine "
-                            "stands at it")
+                return none("a route is built on its outside cell: it joins two parts of the "
+                            "design, and no chest or machine stands at it", internal=True)
             return [self._holder_connection(p, th, port, role, items, nets)]
         if cell not in p.tile:
             return none("nothing stands at the port's edge cell")
+        if not top:
+            return none("no net of the design's top level names it: not an end")
+        if pd.instance:
+            return none("nothing is built outside it: the design's own parts are not joined "
+                        "there (a route is missing)", internal=False)
         if not items:
             return none("no item is known for it")
         if pd.fluid:
@@ -1092,8 +1060,35 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         return read(self.game, area, catalog=self.catalog)
 
 
+def _windows(o, design, table, ticks, settle, max_windows):
+    """Run windows of ``ticks`` and measure each, until the last two agree (every figure within
+    ``settle`` of the other, or one item) or ``max_windows`` have run. -> the mean of the last two
+    windows (or the one window, when ``settle`` is None)."""
+    got = []
+    while True:
+        o.advance(ticks)
+        got.append(o.measured(design, table))
+        if settle is None or len(got) >= max_windows:
+            break
+        if len(got) >= 2 and all(
+                abs((a.got or 0.0) - (b.got or 0.0)) <= max(settle * max(a.got or 0.0, b.got or 0.0),
+                                                           60.0 / ticks)
+                for a, b in zip(got[-2].rows, got[-1].rows)):
+            break
+    last = got[-2:] if len(got) >= 2 else got[-1:]
+    if len(last) == 1:
+        return last[0], len(got)
+
+    def mean(a, b):
+        return None if a is None or b is None else (a + b) / 2.0
+    rows = tuple(dataclasses.replace(a, alone=mean(a.alone, b.alone),
+                                     together=mean(a.together, b.together))
+                 for a, b in zip(last[0].rows, last[1].rows))
+    return dataclasses.replace(last[1], rows=rows, ticks=last[1].ticks * 2), len(got)
+
+
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
-            factorio=None) -> Measurement:
+            factorio=None, settle: float | None = 0.02, max_windows: int = 10) -> Measurement:
     """The standard test of a routed layout (O2): place it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
     consumers not drawing."""
@@ -1113,8 +1108,7 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
                 continue
             (o.supply if r.role == DRIVER else o.sink)(design, table, r.port)
         o.advance(warmup, warmup=True)
-        o.advance(ticks)
-        m = o.measured(design, table)
+        m, _n = _windows(o, design, table, ticks, settle, max_windows)
         alone = {}
         for r in table.rows:
             if not (r.intermittent and r.role == CONSUMER and r.figure):

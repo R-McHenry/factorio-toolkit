@@ -1,0 +1,13 @@
+source design.fk
+layout layout.fkp
+round 1
+game 2.1.27
+digest fd00ed46c923e081
+own c0.fill 0.8
+own c1.fill 0.8
+own c2.fill 0.8
+own c3.fill 0.8
+own c4.fill 0.8
+own c5.fill 0.8
+own c6.fill 0.8
+own c7.fill 0.8

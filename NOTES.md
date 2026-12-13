@@ -358,3 +358,26 @@ The first three are already written into SPEC.md (commit 4548f6e) and come out a
 
 Not proposals, story-only and kept in the story: splitting a layout into track parts, the
 duplicated boundary poles, the depot check, the chest caps.
+
+## The oracle and the corpus (first run against a game)
+
+- One launcher: `fk\game\server.py` (`Server`) boots, waits for RCON and stops by pid; the
+  planner and the oracle use it. The picture viewer is a graphical client, not a headless
+  server, and shares only the config writing and the kill.
+- O: the oracle stands in only at ports a top-level net names and at loose root ports; the
+  unwired ends of Stack cells are internal. `measure` runs windows until two agree within 2%.
+- O6: Lua mode meters a driver's written rate; every supply of a group is used.
+- C2 (decided, spec silent): a corpus entry's consumers are the design's ends, the consumers a
+  top-level net names, not the machines inside its modules. C5 is still read at every row.
+- Corpus entries live in `C:\fk\corpus`. `hourglass-8to8` is admitted (judge 0.8, Lua mode 0.8,
+  routed 0.8 per consumer). `smelter-stack` is not: judge 7.5/s complete, Lua mode 7.28/s,
+  routed 1.0 to 1.6/s: ore fills both lanes of the ore belts and the coal never reaches the
+  furnaces; a port `in iron-ore | coal` is not kept lane by lane by the route, and the judge
+  does not see it. `bay-redbay` is written and does not route (4 nets unrouted after 219 s).
+- Found, open: `judge` on a layout read from a file raises "different hierarchies" (the
+  loader gives a new Node; the oracle adopts the layout into the design's root). Asks give 0
+  at every take of a Stack whose product leaves by its last cell. A burner machine's fuel is
+  no ask (the library furnace's feed lists only the recipe's ingredients). `fk build --out DIR`
+  writes beside the source. A module cannot read a file-level `param`.
+- The story cannot be measured by the oracle yet: its bare world has no ore, so the drills
+  are not placed.

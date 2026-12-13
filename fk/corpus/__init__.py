@@ -1,6 +1,6 @@
 """fk.corpus: the measure of the router (SPEC part 12).
 
-The corpus is the set of designs the router must be able to route. ``entries/`` holds one
+The corpus is the set of designs the router must be able to route. The folder ``corpus`` beside the package holds one
 folder for each design: its source, its admitted layout, and ``entry.txt`` with its rounds, its
 Lua-mode figures and the reason for every change (C4).
 

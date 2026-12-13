@@ -19,11 +19,12 @@ import subprocess
 import time
 from pathlib import Path
 
+from ...game import server
+
 HERE = Path(__file__).resolve().parent
 AGENT = HERE / "agent.js"
 LUA = HERE / "lua"
-EXE = os.environ.get("FK_FACTORIO",
-                     r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe")
+EXE = server.default_factorio() or server.STEAM_EXE
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 #: The engine refuses a framebuffer larger than this on a side.
@@ -112,18 +113,15 @@ class Viewer:
             raise ViewerError(f"no {pdb.name} beside {self.exe}: the viewer finds the game's "
                               "functions through it")
         self.write.mkdir(parents=True, exist_ok=True)
-        self.cfg.write_text(
-            "; the viewer's own config (fkview)\n[path]\n"
-            "read-data=__PATH__executable__/../../data\n"
-            f"write-data={self.write.as_posix()}\n"
+        server.write_config(
+            str(self.cfg), str(self.write),
             "[general]\nlocale=en\n"
             "[other]\ncheck-updates=false\nenable-crash-log-uploading=false\n"
             "show-tips-and-tricks=false\n"
             "[sound]\nmaster-volume=0\n"
             # Game::postUpdate (where jobs run) is called from MainLoop::prepare, a per-frame
             # step that stops while the window counts as minimized unless this is off
-            "[graphics]\nfull-screen=false\nhalt-rendering-when-minimized=false\n",
-            encoding="utf-8")
+            "[graphics]\nfull-screen=false\nhalt-rendering-when-minimized=false\n")
         if not self.save.exists():
             self.save.parent.mkdir(parents=True, exist_ok=True)
             r = subprocess.run([self.exe, "--config", str(self.cfg), "--create", str(self.save)],
@@ -180,11 +178,13 @@ class Viewer:
                 self.script.unload()
         except Exception:
             pass
-        if self.pid and self.frida:
-            try:
-                self.frida.kill(self.pid)
-            except Exception:
-                pass
+        if self.pid:
+            if self.frida:
+                try:
+                    self.frida.kill(self.pid)
+                except Exception:
+                    pass
+            server.kill(self.pid, wait_s=10)        # by pid, whatever frida did
         self.pid = self.script = None
 
     def alive(self):

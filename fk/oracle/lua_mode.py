@@ -46,11 +46,12 @@ import json
 from dataclasses import dataclass, field
 
 from .. import config
+from ..asks.table import PORT, WRITTEN
 from ..design.model import CELL, CONSUMER, DRIVER, EDGE
 from ..judge.table import JudgeRow
 from ..report import Finding
 from . import standin as S
-from .oracle import CHEST_TYPES, MACHINE_TYPES, Measurement, Oracle, OracleError
+from .oracle import CHEST_TYPES, MACHINE_TYPES, Measurement, Oracle, OracleError, top_ports
 
 __all__ = ["lua_mode", "groups", "Group", "EVERY", "PLENTY", "FEW", "CHEST"]
 
@@ -108,6 +109,8 @@ def _end_of(design, layout, cat, node, port):
             if ent is not None:
                 break
     if ent is None:
+        if port not in top_ports(design):
+            return "internal", None, "no net of the design's top level names it"
         return "end", None, ""
     typ = cat.kind(ent.name)
     if typ in MACHINE_TYPES:
@@ -172,7 +175,7 @@ def groups(design, table, *, layout=None, catalog=None) -> tuple:
             left.append((r.port, why))
     out = {}
     for r, kind, key, item in rows:
-        if kind in ("pass", "left"):
+        if kind in ("pass", "left", "internal"):
             continue
         root = find((_joined(design, r.net), item))
         g = out.get(root)
@@ -249,15 +252,15 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         for port in g.sink:
             sinks.append((port, g.item))
             si.append(len(sinks))
-        su = 0
-        if g.supply:
-            supplies.append((g.supply[0], g.item))
-            su = len(supplies)
+        su = []
+        for port in g.supply:
+            supplies.append((port, g.item))
+            su.append(len(supplies))
         src = [k for k in g.src if k in things]
         dst = [k for k in g.dst if k in things]
         rows_lua.append("{" + f"{S.lua_q(g.item)},{1 if g.fluid else 0},"
                         f"{{{','.join(ref(k) for k in src)}}},"
-                        f"{{{','.join(ref(k) for k in dst)}}},{su},"
+                        f"{{{','.join(ref(k) for k in dst)}}},{{{','.join(map(str, su))}}},"
                         f"{{{','.join(map(str, si))}}}" + "}")
     machines = [k for k, t in things.items() if cat.kind(t.name) in MACHINE_TYPES]
     for i in range(0, max(len(rows_lua), 1), 60):
@@ -280,20 +283,39 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
     # a sink with no figure, or an intermittent one, takes nothing
     caps = [ask(port) for port, _item in sinks]
     allow = [0.0] * len(sinks)
+
+    def written(port):
+        """A driver's written rate (O2: supplied at its written rate, else freely): -1 is free."""
+        r = by_row.get((port, DRIVER))
+        pd = design.ports.get(port)
+        if r is not None and r.figure and (r.source == WRITTEN or (
+                r.source == PORT and pd is not None and pd.rate_written)):
+            return float(r.figure)
+        return -1.0
+    scaps = [written(port) for port, _item in supplies]
+    sallow = [0.0 if c >= 0 else -1.0 for c in scaps]
     recipes = {}
 
     def move(dt):
         for i, c in enumerate(caps):
-            allow[i] = min(allow[i], 1.0) + c * dt / 60.0
+            allow[i] = min(allow[i], max(2.0, c)) + c * dt / 60.0      # a second's worth banked
+        for i, c in enumerate(scaps):
+            if c >= 0:
+                sallow[i] = min(sallow[i], max(2.0, c)) + c * dt / 60.0      # a second's worth banked
         al = ",".join(repr(a) for a in allow)
-        got = json.loads(o._send(_LUA_MOVE.replace("__ALLOW__", al)
+        sl = ",".join(repr(a) for a in sallow)
+        got = json.loads(o._send(_LUA_MOVE.replace("__ALLOW__", al).replace("__SALLOW__", sl)
                                  .replace("__PLENTY__", str(PLENTY))
                                  .replace("__EVERY__", str(int(every)))
                                  .replace("__FEW__", str(FEW)).replace("__CHEST__", str(CHEST))))
         took = _list(got.get("sink"), len(sinks))
         for i, n in enumerate(took):
             allow[i] -= n
-        return took, _list(got.get("supply"), len(supplies))
+        gave = _list(got.get("supply"), len(supplies))
+        for i, n in enumerate(gave):
+            if sallow[i] >= 0:
+                sallow[i] -= n
+        return took, gave
 
     def read():
         got = json.loads(o._send(_LUA_READ))
@@ -390,7 +412,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
             got_ = sum(n * amount / secs for it, amount in recipes[rec][side]
                        if want is None or it in want)
         if got_ is None:
-            if not any(u[0] == r.port for u in unmoved):
+            if kind != "internal" and not any(u[0] == r.port for u in unmoved):
                 unmoved.append((r.port, why or "no figure: nothing the script moves ends here"))
             jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, None, False, False,
                                   False))
@@ -404,6 +426,11 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         d = made[rec]
         lines.append(f"  {rec}: {d['ran']} of {d['machines']} machines made "
                      + ", ".join(f"{it} {v:.3f}/s" for it, v in sorted(d["products"].items())))
+    for jr in jrows:
+        lines.append(f"  {jr.net} {jr.port} ({jr.role}): asked {jr.asked:g}, "
+                     f"got {'-' if jr.got is None else format(jr.got, '.4g')}")
+    for port, why in unmoved:
+        lines.append(f"  not moved: {port}: {why}")
     findings = tuple(Finding("unmoved", port, f"{port}: the script cannot move items for it: {why}")
                      for port, why in unmoved)
     return Measurement(findings=findings, lines=tuple(lines), rows=tuple(jrows),
@@ -425,6 +452,12 @@ def _cycles(m) -> float:
 
 def _list(v, n):
     """A Lua array that came back as a list, or as {} when it was empty."""
+    if isinstance(v, dict):                    # a Lua table with gaps comes back as an object
+        out = [0.0] * n
+        for k, x in v.items():
+            if k.isdigit() and 1 <= int(k) <= n:
+                out[int(k) - 1] = float(x)
+        return out
     return [float(x) for x in v] if isinstance(v, list) else [0.0] * n
 
 
@@ -517,6 +550,7 @@ rcon.print(ok and 'ok' or tostring(err))
 #: source gives from the one its kind is emptied from. -> {sink = {n}, supply = {n}}
 _LUA_MOVE = """
 local allow = {__ALLOW__}
+local sallow = {__SALLOW__}
 local sunk, gave = {}, {}
 for i = 1, #allow do sunk[i] = 0 end
 local inv = defines.inventory
@@ -568,11 +602,26 @@ for _, g in pairs(storage.fkm.groups) do
   local nd = #g.dst
   g.cap = g.cap or {}
   g.turn = g.turn + 1
+  local function stock(d)
+    -- what the destination holds of the item now: the emptiest is served first, so a thin
+    -- supply (one that is metered) goes where it is needed and not where the turn falls
+    if g.fluid then return d.get_fluid_count(g.item) end
+    local di = into(d)
+    local n = di and di.get_item_count(g.item) or 0
+    if n == 0 and d.burner then
+      local fi = d.get_fuel_inventory()
+      if fi then n = fi.get_item_count(g.item) end
+    end
+    return n
+  end
   local function give(have)
     local left = have
+    local order = {}
+    for k = 1, nd do order[k] = {stock(g.dst[k]), (k + g.turn - 2) % nd + 1} end
+    table.sort(order, function(a, b) if a[1] ~= b[1] then return a[1] < b[1] end return a[2] < b[2] end)
     for k = 1, nd do
       if left <= 0 then break end
-      local ix = (k + g.turn - 2) % nd + 1
+      local ix = order[k][2]
       local d = g.dst[ix]
       local put = 0
       local room = left
@@ -631,15 +680,42 @@ for _, g in pairs(storage.fkm.groups) do
       if left > (full(e, g.item) or left) then over[u] = true end
     end
   end
-  if g.supply > 0 then
+  for _, su in pairs(g.supply) do
     local n = 0
-    if nd > 0 then n = give(__PLENTY__) end
-    gave[g.supply] = (gave[g.supply] or 0) + n
-    if #g.src == 0 then
-      for _, si in pairs(g.sink) do
-        if allow[si] >= 0 then
-          local n2 = math.floor(allow[si]) sunk[si] = sunk[si] + n2 allow[si] = allow[si] - n2
-        end
+    if nd > 0 then
+      local a = sallow[su]
+      n = give((a == nil or a < 0) and __PLENTY__ or math.floor(a))
+      if a ~= nil and a >= 0 then sallow[su] = a - n end
+    end
+    gave[su] = (gave[su] or 0) + n
+  end
+  if #g.supply > 0 and #g.src == 0 and nd == 0 then
+    -- supplies with no machine between them and the sinks: the sinks take what the supplies
+    -- have (a metered one a second's worth at most), each supply charged in turn
+    local avail, total = {}, 0
+    for k, su in pairs(g.supply) do
+      local a = sallow[su]
+      avail[k] = (a == nil or a < 0) and __PLENTY__ or math.floor(a)
+      total = total + avail[k]
+    end
+    local took = 0
+    for _, si in pairs(g.sink) do
+      if allow[si] >= 0 then
+        local n2 = math.min(math.floor(allow[si]), total - took)
+        sunk[si] = sunk[si] + n2 allow[si] = allow[si] - n2 took = took + n2
+      end
+    end
+    local left = took
+    for k, su in pairs(g.supply) do
+      local n = math.min(avail[k], left)
+      left = left - n
+      gave[su] = (gave[su] or 0) + n
+      if sallow[su] ~= nil and sallow[su] >= 0 then sallow[su] = sallow[su] - n end
+    end
+  elseif #g.supply > 0 and #g.src == 0 then
+    for _, si in pairs(g.sink) do
+      if allow[si] >= 0 then
+        local n2 = math.floor(allow[si]) sunk[si] = sunk[si] + n2 allow[si] = allow[si] - n2
       end
     end
   end

@@ -52,6 +52,39 @@ toolkit would have to bend unreasonably to make the story work, the story change
    > and we will begin the next round of work. the story implementation should be free to
    > change as you continue developing
 
+6. What a bootstrap loop is, and answers to five questions about it:
+
+   > a bootstrap loop means that you are mining and smelting iron that is used to make the
+   > factories that continue to extend the base.
+
+   - How closed the loop should be:
+     > I think at least red belts are a good thing to have since they use a lot of iron, but
+     > you can wait till its applicable, or you want to test the routing and stuff on more
+     > compex mall with intermediate steps.
+   - What the end measures:
+     > try and produce so much red belts that it uses up the iron. And also try and have it be
+     > enough to neccesitate at least 3 lanes of red belt, and dont use turbo belts to force it
+     > back down to one lane on the output. That can test the 2 lane routing eventually.
+   - The seed:
+     > the seed is whatever you want really. you can start it small to get a longer ramp with a
+     > little more data.
+   - Taking things down:
+     > yes, taking things down should be done by bots and have storage chests for the items to
+     > go, and also the plan should be able to work with minimal taking up.
+   - The result:
+     > seeing a smooth ramp up is the main thing. You can to speedrun optimize the plan a
+     > little bit and naturally it should approach the exponential curve.
+
+   > overall it is just an excercise to demo the toolkit so no need to have too much weight
+   > on the finish line of it
+
+   Read together: red belt makers are the iron sink, enough of them to take everything the
+   smelter makes, so the flow is supply-limited and more than one red belt wide (three lanes
+   or more, never a faster belt to squeeze it back to one). The seed can be small. Robots take
+   down what a later stage drops, into storage chests, and the plan is laid out so little
+   needs taking down. What the story is judged on is a smooth ramp, tuned toward the
+   exponential curve; the finish line carries little weight.
+
 ## Where the implementation stands
 
 - Free: copper, power, robots, a beacon, speed modules, and every entity the mall does not

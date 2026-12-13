@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from .. import config
 from ..report import Finding, Misuse, Result
 from . import entry as _entry
-from .admit import figures, short_by_design
+from .admit import ends, figures, short_by_design
 from .rounds import ROUNDS
 
 __all__ = ["DesignResult", "CorpusResult", "run", "route_rounds", "judge_accuracy"]
@@ -69,13 +69,14 @@ def judge_accuracy(judged, measurement) -> tuple:
     return tuple(out)
 
 
-def _shares(table, measurement, fig) -> tuple:
-    """For each consumer: what it carried as a share of its own figure (C1)."""
+def _shares(design, table, measurement, fig) -> tuple:
+    """For each consumer end of the design: what it carried as a share of its own figure (C1)."""
     asked = {r.port: r for r in table.rows}
+    top = ends(design)
     out = []
     for r in measurement.rows:
         a = asked.get(r.port)
-        if a is None or a.role != "consumer" or a.intermittent:
+        if a is None or a.role != "consumer" or a.intermittent or r.port not in top:
             continue
         ref = fig.get(r.port)
         if ref is None:
@@ -89,6 +90,7 @@ def _one(e, oracle, factorio):
     from .. import api
     from ..build.context import run_script
     from ..layout import text as ltext
+    from ..oracle.oracle import adopt
     findings = []
     design = api.elaborate(e.source)
     table = api.asks(design)
@@ -97,7 +99,7 @@ def _one(e, oracle, factorio):
     if e.script:
         with tempfile.TemporaryDirectory() as out:
             built = run_script(e.script, out, echo=lambda _l: None)
-            layout = ltext.load(built.written[-1]) if built.written else None
+            layout = adopt(design, ltext.load(built.written[-1])) if built.written else None
         complete = bool(built.verdict and built.verdict.complete)
         rnd = e.round if complete else None
         findings.extend(built.findings)
@@ -120,7 +122,7 @@ def _one(e, oracle, factorio):
         findings.extend(short_by_design(design, table, fig))
         m = api.measure(design, layout, table, factorio=factorio)
         version = m.game_version
-        shares = _shares(table, m, fig)
+        shares = _shares(design, table, m, fig)
         if judged is not None:
             gaps = judge_accuracy(judged, m)
             for port, jf, of, ok in gaps:

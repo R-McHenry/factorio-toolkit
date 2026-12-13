@@ -1,0 +1,56 @@
+# The smelter stack (the corpus's first entry, brought from the prototype's smelter-stack).
+#
+# 24 stone furnaces in two columns of 12 around one plate belt: a Stack of 12 pairs, each pair
+# a furnace north and one south of the plate belt, ore and coal side-loaded onto the two feed
+# belts (ore on one lane, coal on the other). The old design's ends stand as chests: three
+# ore chests, one coal chest, three plate boxes, each at the rate the old README gives. 24
+# stone furnaces at full speed make 7.5 plates/s from 7.5 ore/s and burn 0.54 coal/s.
+import Chest from "machines.fk"
+
+# An end of the world: a chest that gives one item (a requester chest: the oracle's bare world has
+# no ore), and one that takes one item (a provider chest, standing for the box beyond).
+module Source<item> box (0, 0) (0, 0) {
+  c = Chest<entity=requester-chest> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+module Box<item> box (0, 0) (0, 0) {
+  c = Chest<entity=passive-provider-chest> @(0, 0)
+  port fill: in $item @cells (0, 0)
+}
+
+# A stone furnace that burns coal. The library's Furnace takes only the recipe's ingredients at its
+# `feed`; the fuel is a second item of this port, so the coal on the feed belt has a consumer.
+module StoneFurnace<recipe = iron-plate, ore = iron-ore, fuel = coal, plate = iron-plate> box (-1, -1) (0, 0) {
+  m = Literal<file="ents/furnace.ent", recipe=$recipe> @(0, 0)
+  port feed: in $ore, $fuel @cells box (-1, -1) (0, 0)
+  port take: out $plate @cells box (-1, -1) (0, 0)
+}
+
+# Two stone furnaces facing each other across a plate belt, 2 cells wide. Ore and coal arrive
+# on each side's own belt (north y=-3, south y=7); both furnaces put plates on the belt between.
+module SmeltPair<recipe = iron-plate, ore = iron-ore, fuel = coal, plate = iron-plate> box (-1, -3) (0, 7) {
+  c = Literal<file="ents/pair.ent"> @(0, 0)
+  n = StoneFurnace<recipe=$recipe> @(0, 0)
+  s = StoneFurnace<recipe=$recipe> @(0, 5)
+  port n_in: in $ore | $fuel @(-1, -3, w)
+  port n_out: out $ore | $fuel @(0, -3, e)
+  port s_in: in $ore | $fuel @(-1, 7, w)
+  port s_out: out $ore | $fuel @(0, 7, e)
+  port p_in: in $plate @(0, 2, e)
+  port p_out: out $plate @(-1, 2, w)
+  net a: n_in -> n_out, n.feed
+  net b: s_in -> s_out, s.feed
+  net p: p_in, n.take, s.take -> p_out
+}
+
+smelt = Stack<cell=SmeltPair, n=12, along=n_out> @(10, 10)
+
+ore1 = Source<item=iron-ore> @(2, 6)
+ore2 = Source<item=iron-ore> @(2, 8)
+ore3 = Source<item=iron-ore> @(2, 10)
+coal1 = Source<item=coal> @(6, 8)
+box1 = Box<item=iron-plate> @(40, 12)
+
+net ore_: ore1.take rate=2.5/s, ore2.take rate=2.5/s, ore3.take rate=2.5/s -> smelt[0].n_in, smelt[0].s_in
+net fuel: coal1.take rate=0.54/s -> smelt[0].n_in, smelt[0].s_in
+net plates: smelt[0].p_out -> box1.fill rate=7.2/s

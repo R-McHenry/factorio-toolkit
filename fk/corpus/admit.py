@@ -28,16 +28,25 @@ def figures(own) -> dict:
     """The design's own figures as {port: items per second}, from a Lua-mode ``Measurement``
     (its rows' ``got``), a mapping, or ``((port, rate), ...)`` (an entry's ``own``)."""
     if hasattr(own, "rows"):
-        return {r.port: float(r.got or 0.0) for r in own.rows}
+        return {r.port: float(r.got) for r in own.rows if r.got is not None}
     return {p: float(v) for p, v in dict(own).items()}
+
+
+def ends(design) -> frozenset:
+    """The ports C2 counts as consumers: those the design's top level names in a net. The ports
+    inside its modules are where the design's own parts meet; what they carry follows from the
+    ends being met, and the judge's accuracy (C5) is still read at every row."""
+    from ..oracle.oracle import top_ports
+    return top_ports(design)
 
 
 def short_by_design(design, table, own) -> tuple:
     """The asks the design does not make in Lua mode (C4): findings, each with the measurement."""
     fig = figures(own)
     out = []
+    top = ends(design)
     for row in table.rows:
-        if row.role != "consumer" or row.figure <= 0:
+        if row.role != "consumer" or row.figure <= 0 or row.port not in top:
             continue
         got = fig.get(row.port)
         if got is None:
@@ -61,6 +70,8 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
     """
     # TEST: C2 each of the three conditions failing alone refuses admission
     from .. import api
+    from ..oracle.oracle import adopt
+    layout = adopt(design, layout)
     if own is None:
         own = entry.own or api.lua_mode(design, table, factorio=factorio)
     fig = figures(own)
@@ -69,6 +80,7 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
     if judged is None:
         judged = api.judge(design, layout, table)
     rows, findings = [], list(short_by_design(design, table, fig))
+    top = ends(design)
     for r in measurement.rows:
         ref = fig.get(r.port)
         if r.intermittent:
@@ -79,7 +91,7 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
                                         f"an intermittent connection carries {r.alone} of its "
                                         f"rate {r.asked:g}/s alone", step="corpus"))
             continue
-        if r.role != "consumer" or ref is None:
+        if r.role != "consumer" or ref is None or r.port not in top:
             continue
         got = float(r.got or 0.0)
         ok = config.within(got, ref, config.ORACLE)

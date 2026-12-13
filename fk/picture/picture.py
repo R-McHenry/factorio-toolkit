@@ -20,6 +20,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 
+from ..game import server as _server
 from ..geom import boundary
 from ..geom.cells import north_box
 from ..report import Finding, Misuse, Result
@@ -34,7 +35,7 @@ GROUND = "landfill"     # the open ground of V3
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CREATE_NO_WINDOW = 0x08000000
 CREATE_NEW_PROCESS_GROUP = 0x00000200
-STEAM_EXE = r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe"
+STEAM_EXE = _server.STEAM_EXE
 
 
 @dataclass(frozen=True)
@@ -307,7 +308,7 @@ def _folder() -> str:
 
 
 def _exe(factorio) -> str:
-    return factorio or os.environ.get("FK_FACTORIO") or STEAM_EXE
+    return _server.default_factorio(factorio) or STEAM_EXE
 
 
 def _fingerprint() -> str:
@@ -342,25 +343,7 @@ def _state(folder):
         return {}
 
 
-def _alive(pid) -> bool:
-    """Whether process ``pid`` still runs."""
-    if not pid:
-        return False
-    if os.name == "nt":
-        import ctypes
-        k = ctypes.windll.kernel32
-        h = k.OpenProcess(0x1000, False, int(pid))        # PROCESS_QUERY_LIMITED_INFORMATION
-        if not h:
-            return False
-        code = ctypes.c_ulong()
-        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
-        k.CloseHandle(h)
-        return bool(ok) and code.value == 259             # STILL_ACTIVE
-    try:
-        os.kill(int(pid), 0)
-        return True
-    except OSError:
-        return False
+_alive = _server.alive
 
 
 def _dead_start(folder) -> bool:

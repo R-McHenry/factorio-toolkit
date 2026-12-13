@@ -41,8 +41,9 @@ class Entry:
 
 
 def root() -> str:
-    """The folder that holds the shipped entries."""
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "entries")
+    """The folder that holds the shipped entries: ``corpus`` beside the package."""
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), "corpus")
 
 
 def digest_of(path: str) -> str:

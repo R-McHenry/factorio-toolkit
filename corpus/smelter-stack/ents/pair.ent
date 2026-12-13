@@ -1,0 +1,13 @@
+# the carriers of two furnaces around one plate belt (the furnaces are instances in design.fk)
+# ore (and coal) belts run east: north y=-3, south y=7; the plate belt runs east at y=2.
+# An inserter faces the side it picks from.
+transport-belt -1,-3 E
+transport-belt 0,-3 E
+transport-belt -1,7 E
+transport-belt 0,7 E
+transport-belt -1,2 W
+transport-belt 0,2 W
+feed_n: inserter -1,-2 N
+take_n: inserter -1,1 N
+take_s: inserter -1,3 S
+feed_s: inserter -1,6 S

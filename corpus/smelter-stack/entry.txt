@@ -1,0 +1,7 @@
+source design.fk
+round 2
+game 2.1.27
+digest 3e657d49b91d17ae
+own box1.fill 7.2
+reason 2026-12-12 | plates ask 7.5/s to 7.2/s at box1 | Lua mode makes 7.28/s of the 7.5/s the 24 furnaces nominally make (the three ore chests and the coal chest are metered at exactly the furnaces' need), so the ask is short by design (C4)
+reason 2026-12-12 | own figures listed for the consumer ends only | C2 counts the consumers; the drivers' figures were listed by mistake
