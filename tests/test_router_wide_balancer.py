@@ -66,8 +66,13 @@ class Joined(unittest.TestCase):
         r = route(d, standing(d), t, options=FAST)
         rec = {x.net: x for x in r.routes}["plates"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
-        self.assertFalse(splitters(r.layout))
+        # no balancer: a splitter a ribbon lays to fan its own belt out to its consumers may
+        # stand (three belts of one lane's drivers each, N4), never the 4-belt balancer's set
+        from fk.router.carried import widebal
+        bal = sum(1 for row in widebal.template(4, False, False) if row[0] == "splitter")
+        self.assertLess(len(splitters(r.layout)), bal)
         self.assertNotIn("balancer", rec.reason or "")
+        self.assertTrue(judge(d, r.layout, t).verdict.complete)
 
     def test_N3_more_belts_than_any_measured_balancer_is_short_with_its_reason(self):
         # 20 drivers of 7/s on yellow belts (15/s): 10 belts, and the facts hold 2, 4 and 8

@@ -489,6 +489,8 @@ Rails are not covered.
 | inserter drop onto a turn, a splitter half or an underground end | as onto a belt. An underground exit takes drops from every side |
 | inserter pick-up | both lanes. An inserter taking from a belt with two nets merges them, unless it is filtered or its target takes only one net's items |
 | inserter drop onto a lane that already carries items | the inserter waits for a gap: it delivers (r^-4 + f^-4)^(-1/4), r its rate onto an empty lane and f the lane's room left past its drop. Measured with inserter-made traffic; a lane filled in packed runs leaves less |
+| inserter drop behind hands of its own kind working near their full rate | it takes the lane's room left, without the wait |
+| inserter pick-up from a lane that carries items on to another consumer, in a net its route cannot carry whole | it takes only what passes while its hand is ready; the belt's last consumer takes what reaches it |
 | drill drop | the near lane |
 | pipes | no lanes |
 

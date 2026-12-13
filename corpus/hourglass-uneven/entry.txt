@@ -1,13 +1,19 @@
-# Status 2026-12-13 (corpus pass 14), force research none: not admitted. Routes complete at none of
-# the four rounds: p0.take judge 2.178/s of its 2.4/s (the busy-lane rule, F1), c7.fill 0.928/s of
-# 1.15/s. The last round's layout in the oracle: c0..c5 1.15/s, c6 1.0/s, c7 1.1/s against Lua
-# mode's 1.15/s each (least share 87%, outside the 5% oracle tolerance of C2); p0.take 2.2/s (judge
-# 2.178/s, within C5). Two judge faults at the ends (C5): c6.fill judge 1.15/s against the oracle's
-# 1.0/s, c7.fill judge 0.928/s against 1.1/s (first come first served gives the whole shortfall to
-# the last consumer; the game splits it between the last two). Not the design: Lua mode makes every
-# ask. Unchanged against the figures recorded before.
+# Status 2026-12-13 (judge pass 16), force research none: ADMITTED at round 1.
+# The router's own hands now take the busy-lane rule (fk/router/crossing `_busy_again`): p0's one
+# fast hand onto the lane p1-p3 load (4.8/s) carries 2.18 of its 2.4/s, so the net is laid again
+# with p0's end sized for 2.4/2.18 of its figure, and p0 gets a second hand (a fast inserter north
+# of its chest onto a belt of its own, and a long hand onto the trunk). Judge complete; oracle every
+# consumer 1.15/s against Lua mode's 1.15/s (shares 100%), every driver at its rate (p0 2.4/s),
+# steady after 6 windows; no C5 gap at the ends.
+# The old round-1 layout (one hand at p0), measured for the judge's shortfall rule: c5 1.15, c6 1.0,
+# c7 1.1/s. A consumer whose lane carries items on to another takes what comes by while its hand
+# is ready (fk/facts/rates from_moving_lane; judge now c5 1.117, c6 1.041, c7 1.070/s, all within
+# 5%); first come first served said 1.15, 1.15, 0.93. Not the full-speed-ask case: a judge fault,
+# fixed.
 source design.fk
+layout layout.fkp
 research none
+round 1
 game 2.1.27
 digest 17e2f9291b811987
 own c0.fill 1.15
@@ -18,3 +24,4 @@ own c4.fill 1.15
 own c5.fill 1.15
 own c6.fill 1.15
 own c7.fill 1.15
+reason 2026-12-13 | admitted at round 1 | the router's hands take the busy-lane rule: p0 gets a second hand; the game meets every consumer (100%)

@@ -305,11 +305,13 @@ def _choose_edge(design, layout, cat, conn, anchor, taken, cellsets=None):
 
 
 def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seeds_in=None,
-               fresh=(), keep=()) -> Carried:
+               fresh=(), keep=(), boost=None) -> Carried:
     """The carried router's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
     the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
     were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
-    the layout to the router's ``patch`` and ``seeds`` (S2, S4)."""
+    the layout to the router's ``patch`` and ``seeds`` (S2, S4). ``boost``: {driver port: factor}
+    the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
+    a drop onto a busy lane delivers less than the hand's rate, F1)."""
     from .carried import fkp, routesettings
     node = layout.node
     cat = catalog
@@ -479,6 +481,8 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                     fn.intermittent.add((role, key, item))
                 if c.figure > 0 and not c.intermittent:
                     fn.stated[(role, key, item)] = rate
+                if boost and c.role == DRIVER and c.port in boost:
+                    rate *= boost[c.port]       # the hands sized for the busy lane (F1)
                 rows.append((fn.name, role, key, item, rate, c))
         if any(not fn.drivers or not fn.consumers for fn in fns.values()):
             if is_joined and not paired:
@@ -499,6 +503,13 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
             #       rates, and every item rides it to the buffer at its end
             if eff.width and g.total > lane_rate * 2 and not getattr(g, "sushi", False):
                 fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)))
+                if getattr(fn, "any", False):
+                    # N2, N4, F1: an `any` net is laid as separate belts (``ribbons``), each
+                    # gathering its share of the drivers, whose hands drop from one side onto
+                    # the belt's far lane: each belt's drivers must fit one lane (16 drivers of
+                    # 2/s on two fast belts put 16/s on a lane of 15, and the last hand of each
+                    # belt drops 1/s)
+                    fn.width = 2 * max(1, int(math.ceil(g.total / lane_rate - 1e-9)))
                 # P2: the belts are dealt out at the lane of the fastest tier the effort allows,
                 # the tier the width was reckoned at (``retier`` lays it); the carried router's
                 # own lane is the lowest tier's
@@ -611,19 +622,20 @@ def _top_rate(cat, eff):
 def _lane_need(design, g):
     """What the fuller lane of a lane pair must be able to carry (F1), or None for a group that
     is no pair: each driver's figure shared among its items, summed per lane of
-    ``flat.lane_plan``, and the largest of those shares once more. Each item keeps its lane, so
-    the item's lane, not the belt, is its room; and a hand dropping onto a lane others already
-    load needs room for twice its rate to drop it all (F1, the busy-lane rule
-    ``rates.onto_busy_lane``: with room equal to its rate it drops 0.84 of it, with twice its
-    rate 0.985), so the last drop's rate is room the lane must have spare."""
-    # TEST: F1 P2 three hands of 2.5/s onto one lane of a pair ask a lane of 10/s (fast belt)
+    ``flat.lane_plan``, with room for the last drop by the busy-lane rule
+    (``rates.lane_room_for``, the rule's one place ``rates.onto_busy_lane``). Each item keeps its
+    lane, so the item's lane, not the belt, is its room. The last drop is the lane's largest
+    share; the lane's traffic counts as locked (the drop takes the room) when every driver on it
+    has the same figure, the reading of "hands of one kind at one pace" the figures allow."""
+    # TEST: F1 P2 three hands of 2.5/s onto one lane of a pair ask a lane of 7.5/s; 2.5, 2.0
+    #       and 1.0/s ask more
+    from ..facts import rates
     if design is None:
         return None
     lanes = _lane_group(design, g)[0]
     if lanes is None:
         return None
-    load = {"L": 0.0, "R": 0.0}
-    top = {"L": 0.0, "R": 0.0}
+    shares = {"L": [], "R": []}
     for c in g.conns:
         its = _flat(c.items)
         if c.role != DRIVER or not its or not c.figure or math.isnan(c.figure):
@@ -631,9 +643,18 @@ def _lane_need(design, g):
         for i in its:
             for ln in ("L", "R"):
                 if i in lanes[ln]:
-                    load[ln] += c.figure / len(its)
-                    top[ln] = max(top[ln], c.figure / len(its))
-    return max(load[ln] + (top[ln] if load[ln] > top[ln] else 0.0) for ln in ("L", "R"))
+                    shares[ln].append(c.figure / len(its))
+    out = 0.0
+    for ln, xs in shares.items():
+        if not xs:
+            continue
+        top = max(xs)
+        if len(xs) == 1:
+            out = max(out, top)
+            continue
+        locked = max(xs) - min(xs) <= 1e-6 * max(1.0, top)
+        out = max(out, rates.lane_room_for(top, sum(xs) - top, locked))
+    return out
 
 
 def retier(layout, groups, options, cat, nets, design=None):
@@ -1463,12 +1484,25 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
     for net, es in car.originals.items():
         for e in es:
             player[(e.name, src.xy(e), src.dir(e))] = e
+    # S3: a key the player's own piece holds is never taken by a new piece of the route (the
+    # carried router numbers its pieces afresh, and a seeded belt it did not keep would be
+    # replaced, silently, by a toolkit belt of the same key on another cell)
+    held = {e.key for es in car.originals.values() for e in es} | {
+        e.key for e in src.entities.values() if e.owned_by == "player"}
+    taken = set(src.entities) | set(new_rows)
     entities, by_net = {}, {}
     for k, e in sorted(new_rows.items()):
         pe = _project_entity(e, node)
         sig = (pe.name, pe.piece.xy(node), pe.piece.dir(node))
         if sig in player:
             pe = player.pop(sig)
+        elif pe.key in held:
+            n, fresh = 1, f"{pe.key}r"
+            while fresh in taken or fresh in held:
+                n += 1
+                fresh = f"{pe.key}r{n}"
+            taken.add(fresh)
+            pe = Entity(fresh, pe.name, pe.piece, pe.attrs)
         entities[pe.key] = pe
         for n in _owner_nets(pe.owner):
             by_net.setdefault(n, []).append(pe.key)
@@ -1843,10 +1877,92 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             lay2, recs2, found2, stop2 = lay_again(new, [n], recs, found, stopped)
             if not stop2 and _met(design, lay2, table, n, catalog, gs, options) is True:
                 new, recs, found = lay2, recs2, found2
+    if not stopped:
+        new, recs, found, stopped = _busy_again(design, layout, table, unit, options, catalog,
+                                                plan, units, gs, new, recs, found, stop,
+                                                progress)
     recs = tuple(sorted(recs, key=lambda r: r.net))
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
     rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))
     return new, recs, rec, found, not stopped
+
+
+#: the most a driver end's hands are sized above its figure for a busy lane (``_busy_again``)
+_BUSY_BOOST = 3.0
+
+
+def _shortfall(judged, net):
+    """{driver port: figure / what its end can carry} of ``net``'s drivers the judge says cannot
+    put out their figure with the whole net drawing (``together``: a drop onto a busy lane is
+    short only with the others loading the lane), and the net's whole shortfall (the asks less what the route can
+    carry at each connection), from a ``Judged``."""
+    from ..config import met as _met_ask
+    short, gap = {}, 0.0
+    for r in getattr(judged, "rows", ()):
+        if r.net != net or r.intermittent or not r.asked:
+            continue
+        got = r.got or 0.0
+        gap += max(0.0, r.asked - got)
+        if r.role == DRIVER and r.got is not None and not _met_ask(r.asked, got):
+            short[r.port] = min(_BUSY_BOOST, r.asked / max(got, 1e-6))
+    return short, gap
+
+
+def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, new, recs,
+                found, stop, progress):
+    """F1, P2: the router's own hands take the busy-lane rule. A driver end whose hands drop
+    onto a lane others already load delivers less than the hands' rate
+    (``rates.onto_busy_lane``, read through the judge, its one reader), so a net the judge says
+    is short at a driver end is laid once more with that end's hands sized for its figure over
+    what the end could carry (more hands; where the effort allows, another lane or belt is the
+    search's to find). The second laying is kept only when the judge says the net is met, or
+    short by less."""
+    # TEST: F1 P2 a driver short on a busy lane gets more hands when the effort allows them
+    from ..judge import calls as judgecalls
+    out_new, out_recs, out_found, stopped = new, recs, found, False
+    for r in recs:
+        if r.state == FAILED:
+            continue
+        net = r.net
+        try:
+            j1 = judgecalls.judge_net(design, retier(out_new, gs, options, catalog, {net}, design),
+                                      table, net, catalog=catalog)
+        except NotImplementedError:
+            continue
+        if st._satisfied(j1, net):
+            continue
+        boost, gap1 = _shortfall(j1, net)
+        if not boost:
+            continue
+        gs2 = [g for g in gs if g.name == net]
+        if not gs2:
+            continue
+        base = out_new.with_entities(remove=[e.key for e in out_new.route_of(net)
+                                             if e.owned_by != "player"])
+        plan2 = None if plan is None else st.Plan(
+            layout=base, nets=tuple((n, st.FRESH if n == net else w, why)
+                                    for n, w, why in plan.nets))
+        car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units, boost=boost)
+        res2, landed2, stop2 = _call(car2, options, stop, progress)
+        if stop2:
+            stopped = True
+            break
+        lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, False)
+        rec2 = next((x for x in recs2 if x.net == net), None)
+        if rec2 is None or rec2.state == FAILED:
+            continue
+        try:
+            j2 = judgecalls.judge_net(design, retier(lay2, gs, options, catalog, {net}, design),
+                                      table, net, catalog=catalog)
+        except NotImplementedError:
+            continue
+        _b2, gap2 = _shortfall(j2, net)
+        if st._satisfied(j2, net) or gap2 < gap1 - 1e-6:
+            out_new = lay2
+            out_recs = tuple(x for x in out_recs if x.net != net) + (rec2,)
+            out_found = tuple(f for f in out_found if f.where != net) + tuple(
+                f for f in found2 if f.where == net)
+    return out_new, out_recs, out_found, stopped
 
 
 def _met(design, layout, table, net, catalog, groups, options):

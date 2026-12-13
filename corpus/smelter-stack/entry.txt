@@ -1,16 +1,24 @@
-# Status 2026-12-13 (oracle pass 15), force research none: NOT ADMITTED (admitted before at round 2;
-# layout withdrawn). The judge no longer lends the coal lane's room to the ore (fk/judge/flow.by_item):
-# at round 2 (basic belts) the three ore hands of 2.5/s fill the ore lane of the pair exactly and
-# the last one drops 2.11/s by the busy-lane rule (the game gave 2.163 there), so rounds 2 and 3 are
-# short. The router now asks a pair's fuller lane for one more hand's room (router/crossing
-# _lane_need), so round 4 lays a fast trunk and routes complete. In the game that round-4 layout
-# gives box1.fill 6.839/s against Lua mode's 7.272/s (share 94.0%, outside 5%; steady after 11
-# windows); ore1, ore2, ore3, coal1 oracle 2.5, 2.5, 1.917, 0.539/s. Judge faults at the ends (C5):
-# box1.fill 7.2 against 6.839/s, ore3.take 2.5 against 1.917/s. Not studied further: why the fast
-# trunk into the stack's own basic belts gives less than the round-2 basic trunk did (7.083/s).
+# Status 2026-12-13 (judge pass 16), force research none: ADMITTED at round 2 (basic belts).
+# The withdrawal of oracle pass 15 was two faults, neither the round-4 layout's: (1) the judge
+# called round 2 short (ore3.take 2.11/s by the busy-lane rule) where the game gives the third ore
+# hand its 2.5/s: three fast hands at full pace lock into the lane's gaps (fk/facts/rates
+# onto_busy_lane `locked`, fk/judge/flow `_locked`); (2) the 6% at round 4 was the oracle stopping
+# while the stack still fills with coal (the coal chest is metered at exactly the 24 furnaces'
+# need, so the dead-end feed lanes fill only from the surplus, and far furnaces sit without fuel
+# for about 20 windows): round 2 and round 4 (same belts, basic or fast) read the same window by
+# window in the game, 6.6-7.1/s in windows 9-14, 7.2/s (box1's cap) from window 21 on, ore3 2.5/s
+# while the stack fills. Measured now: box1.fill 7.189 of its own 7.272/s (share 98.9%), steady
+# after 18 windows; ore1, ore2, ore3, coal1 oracle 2.5, 2.5, 2.144, 0.539/s.
+# C5 at ore3.take (judge 2.5, oracle 2.144): the full-speed-ask case, not a judge fault. The ore net
+# asks 7.5/s because its 24 furnaces are asked at nominal full speed (A2, P1: a driver's figure is
+# the lesser of its output and the net's need), while box1 asks 7.2/s and caps them there; the
+# third chest supplies what is left (Lua mode 2.30/s). The route can carry 2.5/s there: the game
+# moved 2.5/s through it in windows 21-30, while the stack drew extra to fill. The judge grades a
+# capacity (A1), and this topology does not let the oracle measure that quantity.
 source design.fk
+layout layout.fkp
 research none
-round 4
+round 2
 game 2.1.27
 digest 7d5b343d587eda41
 own box1.fill 7.2722
@@ -19,3 +27,4 @@ reason 2026-12-12 | own figures listed for the consumer ends only | C2 counts th
 reason 2026-12-13 | digest renewed: design.fk was edited after the stored digest (3e65...) was written, with no entry of the edit | its asks are as before (box1.fill 7.2/s, own figure 7.2/s, ore 3 x 2.5/s, coal 0.54/s); this refresh admits a fresh route of the text as it stands
 reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one
 reason 2026-12-13 | round 2 to 4, layout withdrawn: not admitted | the judge no longer lends the coal lane's room to the ore (oracle pass 15): rounds 2 and 3 short, round 4 complete but the oracle gives box1.fill 6.839 of its own 7.272/s (94%)
+reason 2026-12-13 | round 4 to 2, re-admitted | the judge's busy-lane rule now gives hands of one kind at full pace the lane's room (the game: ore3 2.5/s onto the 5.0/s lane); the 94% of oracle pass 15 was a measurement taken while the stack still filled with coal, not the round-4 layout

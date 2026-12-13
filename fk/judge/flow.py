@@ -132,7 +132,8 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
             for d in lanes_to:
                 load = reserved.get(d, 0.0) + sum(
                     v for (u, w), v in edge_flow.get(d, {}).items() if u != i)
-                got = min(got, rates.onto_busy_lane(base, lg.nodes[d].cap, load))
+                locked = not reserved.get(d) and _locked(lg, i, d, edge_flow, fl.through)
+                got = min(got, rates.onto_busy_lane(base, lg.nodes[d].cap, load, locked))
             if got < base - _EPS:
                 new[i] = got
         # settled: no capacity moved by more than a hundredth of an item a second
@@ -146,6 +147,36 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
                    for i in set(caps) | set(new)}
         caps = new
     return fl
+
+
+def _locked(lg, i, d, edge_flow, through) -> bool:
+    """Is the traffic that reaches lane node ``d`` (inserter ``i`` drops there) locked (F1,
+    ``rates.onto_busy_lane``): every hand whose items reach ``d`` along the lanes upstream of
+    it is of ``i``'s kind and moves at least ``rates.LOCK_SHARE`` of its own rate, and nothing
+    else (a belt end, a drill, another kind of hand) puts items there."""
+    # TEST: F1 C5 a fast hand behind two fast ones at full pace takes the room; behind ones
+    #       metered at 2.0, 1.6 and 1.2/s the smooth minimum
+    name = lg.nodes[i].name
+    seen, todo, hands = {d}, [d], 0
+    while todo:
+        v = todo.pop()
+        inflow = [(u, f) for (u, _w), f in edge_flow.get(v, {}).items()
+                  if not (v == d and u == i) and f > _EPS]
+        if not inflow and v != d:
+            return False                    # items that start here: a belt end, a source
+        for u, _f in inflow:
+            n = lg.nodes[u]
+            if n.kind == "inserter":
+                if n.name != name or through.get(u, 0.0) < rates.LOCK_SHARE * n.cap - _EPS:
+                    return False
+                hands += 1
+            elif n.kind in ("lane", "splitter"):
+                if u not in seen:
+                    seen.add(u)
+                    todo.append(u)
+            else:
+                return False                # a drill or a machine putting items on the belt
+    return hands > 0
 
 
 def _solve(lg, ok, sources, sinks, reserved, caps):
@@ -332,12 +363,26 @@ def _first_come(lg, ok, ends, reserved) -> dict:
     def pos(dist, nodes):
         return min((dist[x] for x in nodes if x in dist), default=10 ** 9)
     order = sorted(con, key=lambda cn: (pos(down, cn[1]), cn[0].port))
-    before = 0.0
+    took = []
     for k in range(len(order)):
-        v = solve(lg, ok, src_all, [(n, c.figure) for c, n in order[:k + 1]], reserved).value
-        c = order[k][0]
-        out[c.port] = max(0.0, min(c.figure, v - before))
-        before = max(before, v)
+        c, n = order[k]
+        hand, picks = _moving_hand(lg, ok2, n, [m for j, (_c, m) in enumerate(order) if j != k])
+        # what still reaches it (the lanes its hands pick from, else its own nodes) once the
+        # ones before it have what they took
+        v = solve(lg, ok, src_all, [(m, g) for (_c, m), g in zip(order, took) if g > 0]
+                  + [(tuple(picks) or n, _BIG)], reserved).value
+        passing = max(0.0, v - sum(took))
+        got = min(c.figure, passing)
+        if hand is not None:
+            # it picks from a lane whose items pass on to another consumer (F1, C5, measured):
+            # it takes what comes by while its hand is ready, the rest goes on
+            got = min(got, rates.from_moving_lane(hand, passing))
+        else:
+            got = min(got, solve(lg, ok, src_all, [(m, g) for (_c, m), g in zip(order, took)
+                                                     if g > 0] + [(n, _BIG)],
+                                 reserved).value - sum(took))
+        took.append(max(0.0, got))
+        out[c.port] = took[-1]
     order = sorted(drv, key=lambda cn: (-pos(up, cn[1]), cn[0].port))
     before = 0.0
     for k in range(len(order)):
@@ -347,6 +392,47 @@ def _first_come(lg, ok, ends, reserved) -> dict:
         out[c.port] = max(0.0, min(c.figure, v - before))
         before = max(before, v)
     return out
+
+
+def _moving_hand(lg, ok, nodes, others):
+    """The rate from a belt of the hands that pick for a consumer standing on ``nodes``, where
+    the lanes they pick from carry items on to another consumer (any of ``others``' nodes, or
+    a lane one of their hands picks from); None where its hands pick from no lane, or from the
+    lanes' last stop (the items left stop there and wait for it)."""
+    # TEST: C5 F1 of two consumers on one belt the nearer takes what comes by, the last the rest
+    hands, picks = 0.0, set()
+    for m in nodes:
+        for e in lg.inn.get(m, ()):
+            h = e.src
+            if e.via != "drop" or lg.nodes[h].kind != "inserter":
+                continue
+            lanes = [x.src for x in lg.inn.get(h, ()) if x.via == "pickup"
+                     and lg.nodes[x.src].kind in ("lane", "splitter")]
+            if lanes:
+                hands += lg.nodes[h].cap
+                picks.update(lanes)
+    if not picks:
+        return None, ()
+    theirs = set()
+    for ns in others:
+        for m in ns:
+            if lg.nodes.get(m) is not None and lg.nodes[m].kind in ("lane", "splitter"):
+                theirs.add(m)
+            for e in lg.inn.get(m, ()):
+                if e.via == "drop" and lg.nodes[e.src].kind == "inserter":
+                    theirs.update(x.src for x in lg.inn.get(e.src, ()) if x.via == "pickup")
+    seen, todo = set(picks), list(picks)
+    while todo:
+        v = todo.pop()
+        for e in lg.out.get(v, ()):
+            w = e.dst
+            if w in seen or lg.nodes[w].kind not in ("lane", "splitter") or w not in ok:
+                continue
+            if w in theirs:
+                return hands, tuple(sorted(picks))
+            seen.add(w)
+            todo.append(w)
+    return (hands if picks & theirs else None), tuple(sorted(picks))
 
 
 def together(lg, flat_net, shared=()) -> dict:

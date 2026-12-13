@@ -1,0 +1,134 @@
+fkp 3 design
+inst c0 module origin 28,8 rot 0 box 0,0,0,0
+inst c0/c module origin 28,8 rot 0 box 0,0,0,0
+inst c0/c/m literal origin 28,8 rot 0
+inst c1 module origin 28,10 rot 0 box 0,0,0,0
+inst c1/c module origin 28,10 rot 0 box 0,0,0,0
+inst c1/c/m literal origin 28,10 rot 0
+inst c2 module origin 28,12 rot 0 box 0,0,0,0
+inst c2/c module origin 28,12 rot 0 box 0,0,0,0
+inst c2/c/m literal origin 28,12 rot 0
+inst c3 module origin 28,14 rot 0 box 0,0,0,0
+inst c3/c module origin 28,14 rot 0 box 0,0,0,0
+inst c3/c/m literal origin 28,14 rot 0
+inst c4 module origin 28,16 rot 0 box 0,0,0,0
+inst c4/c module origin 28,16 rot 0 box 0,0,0,0
+inst c4/c/m literal origin 28,16 rot 0
+inst c5 module origin 28,18 rot 0 box 0,0,0,0
+inst c5/c module origin 28,18 rot 0 box 0,0,0,0
+inst c5/c/m literal origin 28,18 rot 0
+inst c6 module origin 28,20 rot 0 box 0,0,0,0
+inst c6/c module origin 28,20 rot 0 box 0,0,0,0
+inst c6/c/m literal origin 28,20 rot 0
+inst c7 module origin 28,22 rot 0 box 0,0,0,0
+inst c7/c module origin 28,22 rot 0 box 0,0,0,0
+inst c7/c/m literal origin 28,22 rot 0
+inst p0 module origin 8,8 rot 0 box 0,0,0,0
+inst p0/c module origin 8,8 rot 0 box 0,0,0,0
+inst p0/c/m literal origin 8,8 rot 0
+inst p1 module origin 8,10 rot 0 box 0,0,0,0
+inst p1/c module origin 8,10 rot 0 box 0,0,0,0
+inst p1/c/m literal origin 8,10 rot 0
+inst p2 module origin 8,12 rot 0 box 0,0,0,0
+inst p2/c module origin 8,12 rot 0 box 0,0,0,0
+inst p2/c/m literal origin 8,12 rot 0
+inst p3 module origin 8,14 rot 0 box 0,0,0,0
+inst p3/c module origin 8,14 rot 0 box 0,0,0,0
+inst p3/c/m literal origin 8,14 rot 0
+inst p4 module origin 8,16 rot 0 box 0,0,0,0
+inst p4/c module origin 8,16 rot 0 box 0,0,0,0
+inst p4/c/m literal origin 8,16 rot 0
+inst p5 module origin 8,18 rot 0 box 0,0,0,0
+inst p5/c module origin 8,18 rot 0 box 0,0,0,0
+inst p5/c/m literal origin 8,18 rot 0
+inst p6 module origin 8,20 rot 0 box 0,0,0,0
+inst p6/c module origin 8,20 rot 0 box 0,0,0,0
+inst p6/c/m literal origin 8,20 rot 0
+inst p7 module origin 8,22 rot 0 box 0,0,0,0
+inst p7/c module origin 8,22 rot 0 box 0,0,0,0
+inst p7/c/m literal origin 8,22 rot 0
+net plates
+e c0/c/m/m passive-provider-chest 28,8
+e c1/c/m/m passive-provider-chest 28,10
+e c2/c/m/m passive-provider-chest 28,12
+e c3/c/m/m passive-provider-chest 28,14
+e c4/c/m/m passive-provider-chest 28,16
+e c5/c/m/m passive-provider-chest 28,18
+e c6/c/m/m passive-provider-chest 28,20
+e c7/c/m/m passive-provider-chest 28,22
+e p0/c/m/m requester-chest 8,8
+e p1/c/m/m requester-chest 8,10
+e p2/c/m/m requester-chest 8,12
+e p3/c/m/m requester-chest 8,14
+e p4/c/m/m requester-chest 8,16
+e p5/c/m/m requester-chest 8,18
+e p6/c/m/m requester-chest 8,20
+e p7/c/m/m requester-chest 8,22
+e ~plates/b0 transport-belt 8,6 E net=plates
+e ~plates/b1 transport-belt 9,6 S net=plates
+e ~plates/b2 transport-belt 9,7 S net=plates
+e ~plates/b3 transport-belt 9,8 S net=plates
+e ~plates/b4 transport-belt 9,9 E net=plates
+e ~plates/b5 transport-belt 10,9 E net=plates|plates
+e ~plates/b6 transport-belt 11,9 E net=plates|plates
+e ~plates/b7 transport-belt 12,9 net=plates|plates
+e ~plates/b8 transport-belt 12,8 E net=plates|plates
+e ~plates/b9 transport-belt 13,8 E net=plates|plates
+e ~plates/b10 transport-belt 14,8 E net=plates|plates
+e ~plates/b11 transport-belt 15,8 E net=plates|plates
+e ~plates/b12 transport-belt 16,8 E net=plates|plates
+e ~plates/b13 transport-belt 17,8 E net=plates|plates
+e ~plates/b14 transport-belt 18,8 E net=plates|plates
+e ~plates/b15 transport-belt 19,8 E net=plates|plates
+e ~plates/b16 transport-belt 20,8 E net=plates|plates
+e ~plates/b17 transport-belt 21,8 E net=plates|plates
+e ~plates/b18 transport-belt 22,8 E net=plates|plates
+e ~plates/b19 transport-belt 23,8 E net=plates|plates
+e ~plates/b20 transport-belt 24,8 S net=plates|plates
+e ~plates/b21 transport-belt 24,9 S net=plates|plates
+e ~plates/b22 transport-belt 24,10 S net=plates|plates
+e ~plates/b23 transport-belt 24,11 S net=plates|plates
+e ~plates/b24 transport-belt 24,12 S net=plates|plates
+e ~plates/b25 transport-belt 24,13 S net=plates|plates
+e ~plates/b26 transport-belt 24,14 S net=plates|plates
+e ~plates/b27 transport-belt 24,15 S net=plates|plates
+e ~plates/b28 transport-belt 24,16 S net=plates|plates
+e ~plates/b29 transport-belt 24,17 S net=plates|plates
+e ~plates/b30 transport-belt 24,18 S net=plates|plates
+e ~plates/b31 transport-belt 24,19 S net=plates|plates
+e ~plates/b32 transport-belt 24,20 S net=plates|plates
+e ~plates/b33 transport-belt 24,21 S net=plates|plates
+e ~plates/b34 transport-belt 24,22 S net=plates|plates
+e ~plates/b35 transport-belt 10,10 net=plates|plates
+e ~plates/b36 transport-belt 10,12 net=plates|plates
+e ~plates/b37 transport-belt 10,11 net=plates|plates
+e ~plates/b38 transport-belt 10,14 net=plates|plates
+e ~plates/b39 transport-belt 10,13 net=plates|plates
+e ~plates/b40 transport-belt 11,15 net=plates
+e ~plates/b41 transport-belt 11,14 W net=plates
+e ~plates/b42 transport-belt 10,16 net=plates
+e ~plates/b43 transport-belt 10,15 E net=plates
+e ~plates/b44 transport-belt 10,18 net=plates
+e ~plates/b45 transport-belt 10,17 net=plates
+e ~plates/b46 transport-belt 10,20 net=plates
+e ~plates/b47 transport-belt 10,19 net=plates
+e ~plates/b48 transport-belt 10,22 net=plates
+e ~plates/b49 transport-belt 10,21 net=plates
+e ~plates/i0 long-handed-inserter 26,8 W net=plates
+e ~plates/i1 long-handed-inserter 26,10 W net=plates
+e ~plates/i2 long-handed-inserter 26,12 W net=plates
+e ~plates/i3 long-handed-inserter 26,14 W net=plates
+e ~plates/i4 long-handed-inserter 26,16 W net=plates
+e ~plates/i5 long-handed-inserter 26,18 W net=plates
+e ~plates/i6 long-handed-inserter 26,20 W net=plates
+e ~plates/i7 long-handed-inserter 26,22 W net=plates
+e ~plates/li0 long-handed-inserter 10,8 W net=plates
+e ~plates/li1 fast-inserter 9,10 W net=plates
+e ~plates/li2 fast-inserter 9,12 W net=plates
+e ~plates/li3 fast-inserter 9,14 W net=plates
+e ~plates/li4 fast-inserter 9,16 W net=plates
+e ~plates/li5 fast-inserter 9,18 W net=plates
+e ~plates/li6 fast-inserter 9,20 W net=plates
+e ~plates/li7 fast-inserter 9,22 W net=plates
+e ~plates/li8 fast-inserter 8,7 S net=plates
+e ~plates/z0 transport-belt 11,16 net=plates

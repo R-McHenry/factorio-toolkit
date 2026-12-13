@@ -20,20 +20,34 @@ def tearDownModule():
 
 LANE = rates.belt_lane_rate("transport-belt")        # 7.5/s
 
-#: three fast inserters (hand 1, 2.5/s each) from chests north of a belt running east, each
+#: four fast inserters (hand 1, 2.5/s each) from chests north of a belt running east, each
 #: dropping onto its far (south, right) lane; the belt ends at an edge port. p is downstream of
-#: a and b, so it drops onto a lane already carrying their 4.8/s.
+#: a, b and c, metered at 2.0, 1.6 and 1.2/s (hourglass-uneven's p1-p3), so it drops onto a lane
+#: already carrying 4.8/s of irregular traffic.
 BUSY = '''
 module EOut box (0, 0) (0, 0) {
   port feed: in iron-plate @(0, 0, w)
 }
 a = Src<item=iron-plate> @(1, -2)
 b = Src<item=iron-plate> @(2, -2)
+c = Src<item=iron-plate> @(3, -2)
 p = Src<item=iron-plate> @(5, PY)
+z = EOut @(9, 0)
+net n: a.take rate=2.0/s, b.take rate=1.6/s, c.take rate=1.2/s, p.take rate=2.4/s -> z.feed rate=7.2/s
+'''
+UP = ["~n/ia fast-inserter 1,-1 N net=n", "~n/ib fast-inserter 2,-1 N net=n",
+      "~n/ic fast-inserter 3,-1 N net=n"]
+#: the same with two upstream hands at nearly their full rate (2.4 of 2.5/s): locked traffic
+LOCKED = '''
+module EOut box (0, 0) (0, 0) {
+  port feed: in iron-plate @(0, 0, w)
+}
+a = Src<item=iron-plate> @(1, -2)
+b = Src<item=iron-plate> @(2, -2)
+p = Src<item=iron-plate> @(5, -2)
 z = EOut @(9, 0)
 net n: a.take rate=2.4/s, b.take rate=2.4/s, p.take rate=2.4/s -> z.feed rate=7.2/s
 '''
-UP = ["~n/ia fast-inserter 1,-1 N net=n", "~n/ib fast-inserter 2,-1 N net=n"]
 
 
 class Rule(unittest.TestCase):
@@ -55,6 +69,16 @@ class Rule(unittest.TestCase):
             last = got
         self.assertEqual(rates.onto_busy_lane(2.5, LANE, LANE), 0.0)
 
+    def test_F1_locked_traffic_takes_the_plain_minimum(self):
+        self.assertEqual(rates.onto_busy_lane(2.5, LANE, 5.0, locked=True), 2.5)
+        self.assertAlmostEqual(rates.onto_busy_lane(2.5, LANE, 5.83, locked=True), 1.67)
+        self.assertLess(rates.onto_busy_lane(2.5, LANE, 5.0), 2.2)
+
+    def test_F1_P2_the_room_a_drop_needs_is_the_rule_solved(self):
+        self.assertEqual(rates.lane_room_for(2.5, 5.0, locked=True), 7.5)
+        cap = rates.lane_room_for(2.5, 5.0)
+        self.assertAlmostEqual(rates.onto_busy_lane(2.5, cap, 5.0), 0.99 * 2.5)
+
 
 class Judged(unittest.TestCase):
     def test_F1_C5_a_drop_onto_a_busy_lane_reads_short_where_the_game_does(self):
@@ -62,8 +86,8 @@ class Judged(unittest.TestCase):
         j = judge(d, lay(standing(d), belts("~n/b", 0, 0, 9, net="n") + UP
                          + ["~n/ip fast-inserter 5,-1 N net=n"]))
         rows = rows_of(j)
-        self.assertAlmostEqual(rows["a.take"].got, 2.4, places=6)       # onto an empty lane
-        self.assertAlmostEqual(rows["b.take"].got, 2.4, places=6)       # 2.4/s on it: room
+        self.assertAlmostEqual(rows["a.take"].got, 2.0, places=6)       # onto an empty lane
+        self.assertAlmostEqual(rows["b.take"].got, 1.6, places=6)       # 2.0/s on it: room
         self.assertLess(abs(rows["p.take"].got - 2.2), 0.05 * 2.2, rows["p.take"])
         self.assertFalse(j.verdict.complete, j.lines)
 
@@ -76,6 +100,25 @@ class Judged(unittest.TestCase):
         self.assertTrue(j.verdict.complete, j.lines)
         # J5 A1: the net's line states a capacity, not a flow
         self.assertIn("net n: complete, can carry 7.2/s, 7.2/s asked", j.lines)
+
+    def test_F1_C5_behind_hands_of_its_kind_at_full_pace_the_drop_takes_the_room(self):
+        # j16 f3: a fast inserter behind two fast ones metered at 2.4/s (96% of their rate)
+        # delivered 2.4/s in the game; the smooth minimum would say 2.18
+        d = design(LOCKED)
+        j = judge(d, lay(standing(d), belts("~n/b", 0, 0, 9, net="n") + UP[:2]
+                         + ["~n/ip fast-inserter 5,-1 N net=n"]))
+        self.assertAlmostEqual(rows_of(j)["p.take"].got, 2.4, places=6)
+        self.assertTrue(j.verdict.complete, j.lines)
+
+    def test_F1_a_hand_of_another_kind_upstream_leaves_the_traffic_unlocked(self):
+        d = design(LOCKED.replace("a.take rate=2.4/s", "a.take rate=0.8/s")
+                   .replace("p.take rate=2.4/s", "p.take rate=2.4/s").replace("7.2/s", "5.6/s"))
+        j = judge(d, lay(standing(d), belts("~n/b", 0, 0, 9, net="n")
+                         + ["~n/ia inserter 1,-1 N net=n", UP[1],
+                            "~n/ip fast-inserter 5,-1 N net=n"]))
+        from fk.facts import rates
+        want = rates.onto_busy_lane(2.5, LANE, 0.8 + 2.4)
+        self.assertAlmostEqual(rows_of(j)["p.take"].got, min(2.4, want), places=3)
 
 
 class Wording(unittest.TestCase):

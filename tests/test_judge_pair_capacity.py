@@ -109,10 +109,19 @@ class RouterLaneNeed(unittest.TestCase):
         with mock.patch.object(crossing, "_lane_group", lambda d, gg: (lanes, None)):
             return crossing._lane_need(object(), g)
 
-    def test_F1_P2_three_hands_onto_one_lane_need_room_for_one_more(self):
-        # smelter-stack: three ore hands of 2.5/s fill a basic lane exactly; the last drops
-        # 0.84 of its rate there, so the lane asked is 10/s (a fast belt)
-        self.assertAlmostEqual(self.need([("iron-ore", 2.5)] * 3 + [("coal", 0.54)]), 10.0)
+    def test_F1_P2_three_hands_at_one_pace_onto_one_lane_need_only_the_lane(self):
+        # smelter-stack: three ore hands of 2.5/s fill a basic lane exactly; their equal periods
+        # lock and the game gives the third its 2.5/s (j16: round 2's basic trunk, ore3 2.5/s
+        # while the furnaces draw), so the lane asked is 7.5/s (a basic belt)
+        self.assertAlmostEqual(self.need([("iron-ore", 2.5)] * 3 + [("coal", 0.54)]), 7.5)
+
+    def test_F1_P2_hands_at_unequal_paces_need_room_for_the_last_drop(self):
+        # 2.5, 2.0 and 1.0/s onto one lane: the traffic is not locked, so the last drop (2.5/s)
+        # needs the room the busy-lane rule asks for 99% of it, past the 3.0/s the others put
+        from fk.facts import rates
+        got = self.need([("iron-ore", 2.5), ("iron-ore", 2.0), ("iron-ore", 1.0)])
+        self.assertAlmostEqual(got, rates.lane_room_for(2.5, 3.0))
+        self.assertGreater(got, 3.0 + 2 * 2.5)
 
     def test_F1_P2_one_driver_alone_on_its_lane_needs_only_its_rate(self):
         self.assertAlmostEqual(self.need([("iron-ore", 7.5), ("coal", 0.5)]), 7.5)

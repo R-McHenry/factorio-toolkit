@@ -1,17 +1,23 @@
-# Status 2026-12-13 (oracle pass 15), force research all (the old corpus's force): not admitted.
-# Routes complete at none of the four rounds: the design's own plastic output inserters fall short,
-# "short pl/p1/m1.take (and m2, and p2's): net green asked 4.656/s, the route can carry 4.337/s
-# there" (the four plastic makers' takes asked at full speed). Uncorrected by decision (no rate
-# taken from a measurement is written onto a port; asks stay at full speed). Every other net routes,
-# the gas net included (past the player's pipes and coal inserters). Lua mode: r_a 2.522/s, r_b
-# 2.094/s (10 of 10 red circuit makers, 4.611/s). `fk corpus mod-redmod` now measures the last
-# round's layout as the toolkit stands (oracle pass 15: the fluid residue and not-steady faults
-# fixed): least share 99%, steady. Judge faults at the ends (C5): gas_in 63.324 against 58.556/s,
-# coal_in 3.166 against 2.911/s (fluid and fuel drivers the design draws less of than asked). The
-# prototype: complete at round 2, oracle r_a 2.522, r_b 2.083/s.
+# Status 2026-12-13 (judge pass 16), force research all (the old corpus's force): ADMITTED at round 4.
+# Corrected (a rewrite fixed, not a bend; no ask changed, no rate from a measurement): the plastic
+# and green circuit cells now carry what the prototype's own routed layout had (the cells of
+# chain-bluchain): ents/plas_cell.ent, the north plant's plastic out by a fast inserter onto x=9
+# and the south plant's by two long-handed inserters onto x=10, the coal belt passing under the
+# plastic belt by an underground (PlasCell takes `ug`); ents/green_cell.ent (was pair_cell.ent),
+# fast feed inserters, not bulk. The old "short pl/p1/m1.take ... can carry 4.337/s" was these
+# cells' fault, not the judge's and not the full-speed-ask case.
+# Now: judge complete at round 4. Lua mode r_a 2.522, r_b 2.089/s (10 of 10 red circuit makers,
+# 4.606/s). Oracle r_a 2.522, r_b 2.083/s (shares 100%, 99.7%), steady after 20 windows. Judge faults
+# at the ends (C5): gas_in 63.324 against 59.005/s, coal_in 3.166 against 2.967/s: drivers the design
+# draws less of than asked, the full-speed-ask case (the plastic makers are asked at full speed and
+# run part time). The prototype: complete at round 2, oracle r_a 2.522, r_b 2.083/s.
 source design.fk
+layout layout.fkp
 research all
+round 4
 game 2.1.27
-digest 9d5e10b00f19dd18
+digest a160e7eb59e3398b
 own .r_a 2.5222
-own .r_b 2.0944
+own .r_b 2.0889
+reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell (fast + two long takes, coal under the plastic belt), green cell fast feeds | the rewritten cells were the 4.337/s shortfall; the old layout's cells route
+reason 2026-12-13 | admitted at round 4; own .r_b 2.0944 to 2.0889 | Lua mode today under the entry's force

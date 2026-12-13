@@ -34,6 +34,9 @@ Decisions:
 - `cadbd32` s: admission also needs the judge to say complete; own figures refreshed to today's Lua mode; an unadmitted entry records the round it routes at. [corpus pass 14]
 - `41f8d84` s: no finding for a network with consumers and no source; a swap in place is judged by fast-replace group, box and kind (downgrades too); planner names in the api.
 - `6310961` s: oracle bound 120 windows, stock test 3 windows / 4% / 30 items; `not-steady` is an error; each item of a lane pair is graded on its own lane; the router's lane-pair tier adds the largest driver's share once more; smelter-stack withdrawn (94% at round 4). [oracle pass 15]
+- `HEAD` s: F1 gains two rows (a drop behind hands of its own kind takes the lane's room; a pick-up from a moving lane in a short net takes what passes while the hand is ready). Constants are fits: `LOCK_SHARE` 0.75, `MOVING_LANE_C` 0.52 (0.45 fits the small designs better but misses hourglass-uneven by 7%). The router lays a driver end again with more hands (up to 3x) where the judge finds it short on a busy lane; `any` nets are reckoned at one lane a belt; mod-redmod and chain-pmchain had their rewritten cells corrected to the prototype layout's; smelter-stack's ore3 gap is the full-speed-ask case. [judge pass 16]
+- `56988d6` s: the eleven remaining prototype designs carry no measured rate (bay-efbay's old end rates dropped); four are unadmitted because Lua mode makes less than the full-speed ask; chain-redchain is all research while bay-redbay is none. New language gaps: an underground of the belt's tier; a filtered pick off a mixed belt without a buffer. [corpus pass 17 in the entries]
+- `9f4040e` s: a shape is stored as its cells; an ordered upgrade moves the record's row at the call; W1 treats the oracle's and viewer's games as private.
 
 ## Shape
 
@@ -1397,3 +1400,115 @@ Language proposals, written up and NOT built (each: the entries that want it):
   measurement counts; not settling is said), C2 (no admission on an unsettled measurement).
   The lane-pair sentence for F1/J1 is left as a proposal: one item's lane never carries another
   item's ask, and the judge's capacity for an item on a pair is its own lane's.
+
+## Found-not-fixed items: shapes, catalog types, upgrade record, tests for N3/N4/S7/H/W1 (2026-12-13)
+
+- M13/G25/I1/L3 (defect, fixed; decided here, NOT seen by Rory): an instance's shape area has
+  one form, its cells. `InstRec.area` is a box tuple or the sorted tuple of every (x, y) cell
+  the shape holds, never its vertices (elaborate already wrote cells; the reader took them as a
+  polygon). The `.fkp` line writes `inst ... cells x,y x,y ...`, the same word as the layout's
+  own `area cells`; an older `shape x,y ...` of vertices still reads, as its cells. Cost: the
+  text of an instance with a shape grows with its cell count (no stored .fkp had one).
+- Q4/Q9 catalog: `small-lamp` was never missing (catalog row, facts row, type `lamp`, on the
+  grid, served by the power cover). The "empty facts row" was a lookup of `lamp`, the type,
+  as a name: no entity is named `lamp`. Read from the game (2.1.27 + Space Age, private
+  planner server): 1029 entity prototypes in 132 types, 146 placeable, and the catalog has all
+  146 and nothing else; the 44 types it lacks have nothing an item places (corpses, units,
+  trees, resources, `loader-1x1` ...). Stored as `fk/facts/data/prototype-types.json`.
+- Q4 (defect, fixed from the game's data): `fusion-reactor` has both a burner (fusion fuel) and
+  an electric source (primary-input, drain 0, 10 MW by get_max_energy_usage); the old reader
+  kept only the burner, so the reactor was not on the grid. catalog.json and facts.json now
+  say electric, keeping `burner` and `fuel_categories`.
+- X13/X17 (defect, fixed; decided here, NOT seen by Rory): `write.upgrade` moves the record's
+  row to the new name at the call (`record.renamed`), keeping key, net and `by` (so X11's
+  scoping by paste still finds it), tick of the call; as a paste that marks an upgrade does,
+  before robots swap it. A refused upgrade or one of an unrecorded entity changes nothing.
+- W1 (decided here, NOT seen by Rory): the oracle's stand-in game and the picture viewer's game
+  are private games, not games of part 18; the W1 source check leaves them out.
+- Found by the new tests, not fixed (router/judge, xfailed): N4, a wide `any` net (16 x 2/s on
+  fast belts) routes but the judge finds p8.take and c7.fill carrying 1/s of 2/s; H4, with a
+  rider's hands standing on a seeded shared belt, cutting the host makes the router relay the
+  host as toolkit belts and lose all 20 seeded player belts (also S3), and the judge says
+  complete. No design made the router lay a rider, so the H tests use a hand-laid ride.
+
+## Busy lanes locked, a short belt's shortfall shared, the router's hands on busy lanes (judge pass 16, 2026-12-13)
+
+- **smelter-stack's 6% (item of oracle pass 15)**: no piece of the round-4 layout costs it. The
+  round-2 (basic trunk) and round-4 (fast trunk and splitter, same cells) layouts read the same in
+  the game window by window (`j16\peek.py`, 60 windows): box1 6.6-7.1/s in windows 9-14 while the
+  far furnaces sit with no fuel, then 7.2/s (box1's cap) from window 21. The coal chest is metered
+  at exactly the 24 furnaces' need, so the dead-end feed lanes fill with coal only from the
+  surplus; the standard measure stopped at window 11 on three agreeing windows (6.78, 6.87,
+  6.87) with the stock growing by a few coal items a window, under STOCK_SETTLE. Variants (basic
+  belts before the splitter only, after it only, a basic splitter only) all read 6.83-6.87 at the
+  standard measure, the all-basic one 7.18: the stop point, not the tier. Found, not fixed
+  (oracle, O4, not this pass's to edit): a measurement can settle while a slow item (fuel metered
+  at the exact need) still fills; the stock test counts items, and coal at 0.05/s is under it.
+- **F1, locked traffic (decided here, a fit NOT seen by Rory)**: `rates.onto_busy_lane(...,
+  locked=)`: where every hand whose items reach the drop along the lane upstream is of the
+  dropper's own kind and moves at least `LOCK_SHARE` (0.75) of its rate, and nothing else loads
+  the lane, the drop takes the plain minimum of its rate and the room (`judge.flow._locked`, read
+  from the last solve's flows). Game (2.1.27, research none): fast behind two fast at 2.5/s onto
+  5.0/s: 2.5 (judge pass 11's table; smelter-stack ore3 2.5/s while the stack draws); behind two
+  at 2.4/s: 2.4 (j16 f3); behind fast at 2.4 and 2.0/s: 2.4 (j16 h2); behind fast metered at 2.0,
+  1.6, 1.2/s: 2.2 (hourglass-uneven p0: smooth minimum 2.18 kept). The table's basic-behind-basic
+  rows (0.856 always) fit too; research all, basic behind two basic at 2.8/s (1.4 against a room of
+  1.9) does not, nor does the smooth minimum (1.81).
+- **C5/F1, a short belt's shortfall (decided here, a fit NOT seen by Rory)**: in a net its route
+  cannot carry whole (`flow._first_come`), a consumer whose hands pick from lanes that carry items
+  on to another consumer takes `rates.from_moving_lane(R, l) = R*l/(l + 0.52)` of the `l` items/s
+  that still reach its lanes (R its hands' rate from a belt); the last consumer (its lanes reach
+  no other consumer) takes what reaches it. Measured on 14 small hourglasses fed short (`j16\gen.py`,
+  `batch.sh`; one belt, fast drivers metered, chest consumers; long hands asked 0.6/0.8/1.15,
+  fast asked 2.0/2.2): 54 consumer figures, mean error 0.033/s, largest 0.15 (first come: 0.055
+  and 0.30). E.g. 3.2/s past three long hands asked 1.15: game 1.0, 1.05, 1.15 (the last takes
+  most); 8.0/s past eight: 1.15 x6, 0.9, 0.2. hourglass-uneven's old layout: judge c5 1.117, c6
+  1.041, c7 1.070 against the game's 1.15, 1.0, 1.1 (first come: 1.15, 1.15, 0.93). The figures lock
+  to whole periods of the traffic (1.0/s exactly, often), so single cases spread. A net its route
+  carries whole is unchanged (every consumer its figure: the belt backs up and nothing passes).
+- **F1/P2, the router's hands on a busy lane**: `crossing._busy_again`: after a unit's search,
+  each net the judge calls short at a driver end with the net drawing (`together`; `alone` is
+  never short on a busy lane) is laid once more with that end's hands sized for figure / what it
+  can carry (at most 3x; `to_carried(boost=)` scales the end's row of the sizing table only); the
+  second laying is kept when the judge says met or short by less. The rule stays in
+  `facts.rates` (the judge reads it; the router reads the judge). hourglass-uneven: p0 gets a
+  second hand (a fast inserter north of its chest onto a belt of its own, and a long hand onto
+  the trunk); complete at round 1; game 100% at every consumer: admitted.
+- `crossing._lane_need` (retier of a lane pair) reads the same rule: the fuller lane must hold its
+  load and the room the last (largest) drop needs for 99% of it (`rates.lane_room_for`); the
+  traffic counts as locked when every driver on the lane has the same figure (the figures' only
+  reading of "one kind at one pace"). smelter-stack's three 2.5/s ore hands: 7.5/s, a basic belt.
+- **Full-speed-ask case, decided per entry (A2, the owner's 12-11 words)**: smelter-stack ore3.take
+  (judge 2.5, game 2.14): the ore net's figure is the furnaces' 7.5/s at full speed while box1
+  caps them at 7.2; the route carries 2.5/s there (the game moved 2.5/s through it while the stack
+  filled). Not a judge fault; no change to asks (P1 already says it). mod-redmod/chain-pmchain:
+  the four plastic makers' takes are asked 4.656/s each (18.6/s), the factory uses 7.5/s (6.1/s):
+  game takes 0, 0, 4.52, 2.98 (0, 0, 4.5, 1.59), ends met. Not a judge fault; the take capacity
+  4.337 reads at most 4% low against the 4.52 one maker moved.
+- **N4, `any` nets (defect, fixed)**: a wide `any` net is laid as separate belts whose drivers
+  drop from one side onto one lane, but its width was reckoned at two lanes a belt: 16 drivers of
+  2/s on two fast belts put 16/s on a lane of 15 (p8.take 1/s). `to_carried` reckons an `any` net's
+  belts at one lane each (32/s: three fast belts). tests\test_promises_n4_balance mark removed.
+- **S3/H4 (defect, fixed)**: the carried router numbers a net's pieces afresh; a seeded player
+  belt it did not keep (moved to seeds) had its key taken by a new toolkit belt on another cell,
+  and the player's piece vanished silently (`from_carried` added the player's leftovers with
+  setdefault). A new piece never takes a key a player's piece holds (renamed `<key>r`). Found, not
+  fixed: with a rider's hands on the seeded belts the router still lays the host again one row
+  over (the seeds now stand beside it); it does not grow from those seeds.
+- Tests: tests\test_judge_busy_lane.py (fixture now hourglass's three unlocked hands; locked and
+  unlocked cases; `lane_room_for`), tests\test_judge_moving_lane.py, tests\test_router_busy_lane.py,
+  tests\test_judge_pair_capacity.py (`_lane_need`).
+- tests\test_router_wide_balancer `test_N3_a_wide_net_written_any_keeps_its_separate_belts`
+  asserted no splitter at all; with three one-lane belts one ribbon fans its own belt out with a
+  splitter. It now asserts fewer splitters than the smallest balancer that holds the belts, no
+  balancer in the reason, and the net complete (the property N3 states: the belts are not joined).
+- **2(c) revised (the coordinator's evidence from the prototype's layouts)**: mod-redmod's and
+  chain-pmchain's 4.337/s plastic takes were their REWRITTEN CELLS, not the full-speed-ask case
+  (the bullet above on them is withdrawn). Corrected to the old routed layout's cells (those of
+  chain-bluchain): plas_cell.ent (fast + two long-handed takes, coal under the plastic belt by an
+  underground; PlasCell takes `ug`), green_cell.ent (fast feeds, not bulk; was pair_cell.ent), and
+  chain-pmchain's asm2_cell.ent module belt north (its ports and the old layout carry modules
+  north). Both route complete at round 4. mod-redmod admitted (r_a 2.522, r_b 2.083/s against Lua
+  mode 2.522, 2.089: 100%, 99.7%, steady). chain-pmchain: oracle pm 0.75/s (the ask), but Lua mode
+  makes 0.7389/s (twice), so admit refuses it as short by design; no ask changed (C4 corrections
+  stop). For Rory: whether pm's ask stays 0.75 against Lua mode's 0.739 with the old cells.

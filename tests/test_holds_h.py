@@ -14,7 +14,6 @@ from fk.router import standing as st
 from fk.router.options import Scoped
 from fk.router.calls import _judge_for
 from tests._judgekit import asks, cat, design, judge, piece, route
-from tests._marks import xfail
 
 SRC = '''
 import Assembler from "machines.fk"
@@ -305,9 +304,6 @@ class Seeded(unittest.TestCase):
         self.assertEqual(self.at(r.layout, keep), self.at(self.seeded, keep))
         self.assertTrue(judge(s.d, r.layout, s.t).verdict.complete)
 
-    @xfail("H4: seeded belts that a rider stands on are replaced when the host is grown "
-           "(a_fe's cut seeded belt, b_cu's hands standing with host=a_fe: every seeded belt "
-           "of ~a_fe is replaced by a toolkit belt on another row, the rider laid its own belt)")
     def test_H4_a_host_grown_around_its_seeded_belts_leaves_them_for_both_nets(self):
         s = self.s
         lay = self.seeded

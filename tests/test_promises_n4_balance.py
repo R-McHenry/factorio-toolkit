@@ -7,7 +7,6 @@ from fk.layout.invariants import invariants
 from fk.router import Effort, Options
 from fk.router.options import Scoped
 from fk.router.result import FAILED
-from tests._marks import xfail
 from tests._judgekit import asks, cat, codes, design, judge, route, standing
 
 
@@ -128,8 +127,6 @@ class WhateverCarriesIt(unittest.TestCase):
         d, t, r, j = go(wide(16, 2, "balance lane"))
         self.check(r, d, t, "plates", j)
 
-    @xfail("N4: a 16x2/s `any` net (fast belts) is routed but the judge finds p8.take and c7.fill "
-           "short, 'asked 2/s, the route can carry 1/s there'; the separate belts do not carry the ask")
     def test_N4_a_wide_any_net(self):
         d, t, r, j = go(wide(16, 2, "any"))
         self.check(r, d, t, "plates", j)
