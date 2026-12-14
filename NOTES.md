@@ -178,6 +178,7 @@ Decisions:
 - `3e80a8a` smelter-stack's design fixed (north and south feed edges with their own port names, nothing else moved): complete from round 2 again, asks unchanged (the worker's run). No corpus design reports `port-twice`; the library's sources were scanned, none. So after passes 55 to 57 every corpus entry stands at the first complete round it had before card 0032, with boxes shut and every boxed port cut; bay-ldsbay and bay-redbay were never complete and are not. STOPPING COMMIT for an independent read: this one (suite 1949 OK at `eac4db4`; only a corpus design changed since). Stored corpus layouts and scores are stale; the story is from an older tree.
 - `ffc5790` s, pass 58: the corpus re-measured on a frozen copy of `9ca1da4`, one game at a time, and stored. 32 of 35 entries admitted (least share 95% or more at every consumer end). Every first complete round is the stored one except bay-yelbay, 4 to 2 (reason written). First measurements: bus-4-hand 100%, bus-4-routed 95.8%; bay-pubay and chain-puchain 0 to 102.8% and 100%. NOT ADMITTED, nothing stored: hourglass-32to32 (complete at round 3, but the game gives c23.fill 1.628 of 2.0 and c11.fill 1.872 where the judge says 2.0: 81.4%, was 98.3% on the old layout: A NEW JUDGE FAULT AT CONSUMER ENDS, C5); bay-redbay and bay-ldsbay (complete at no round, as before). Fell but admitted: hourglass-32to16 99.9 to 96.4, chain-rfchain 100.6 to 98.7. Oddities: hourglass-16to16 complete at rounds 3 and 5 but not 4; bus-4-routed at 3 and 4 but not 5. LIVE CHECKS, all pass: Refill and Drain hold their bands over stock 0,150,250,150,50,150 (low 100, high 200) and the gated hands follow; Duty 20 of 60 is exactly 20 on, 40 off; `scripts.alone` on a furnace cell with the pass-through input at 0 makes plates (pl_out 1.189 of 1.190). FOUND: `alone` asks 1.062 at a port whose rate was written 2.0 (its docstring says a given rate becomes the figure); any design using `Duty` gets a `wire-drivers` warning for the module's own adding wire. Test files for the live checks are proposed in the worker's notes, not yet written. [Pass 58]
 - `5a0ceab` s, pass 59, the queued faults. PROPOSALS: a sentence in L1 and one in M14. (1) Splitter settings have one form, the game's field names (`input_priority`, `output_priority`, `filter`): the judge reads them, the codec writes them, the read gives them back; the search's private `config` stays behind one crossing. Found on the way: no splitter the router laid ever had a priority (nothing fed the line that copied it). The judge does not model a splitter's `filter`. The story sets both forms; its `config` is now inert. (2) A hand from a line the module already has: one inserter, nothing else laid; the cause was that an inside part got hands only if EVERY machine end lacked one. (3) `Layout.with_entities` linear. (4) `fk.api.upgrades_in_place` (X11). (5) `widebal.py` reads balancers through the data set. Corpus byte-identical before and after (the worker's run). Two tests pinned to the stored chain-redchain layout were moved to its re-measured figures (133,852 raw units; 362,084 crude oil priced at 0). Suite here: 1962 tests OK. [Pass 59]
+- `ed0dade` s, pass 60. PROPOSAL: a clause added to O4. CORRECTION: the "new judge fault" on hourglass-32to32 that I reported from pass 58 was not one. The judge was right; the oracle measured a transient: a side-loaded branch was still filling at 0.5 plates/s when the measurement stopped at window 6, and from window 34 every end reads 2.000, the judge's figure. The oracle now holds a measurement while an item a consumer end lacks is still piling up in the layout (`FILL_SHARE` 0.5, a floor of 4 items: the worker's calls). hourglass-32to32 99.4% over 36 windows, admitted and stored; hourglass-32to16 98.6%. All 35 entries re-measured with the new rule: the rest as pass 58 had them. So 33 of 35 are admitted; bay-redbay and bay-ldsbay are complete at no round. Corpus routing byte-identical. Game fact: that layout takes about 34 game minutes to reach full rate. Live tests written and run once: Refill, Drain, Duty (3 pass); `alone` on a furnace cell (passes). `alone`: the code is right, the docstring was wrong: a written driver rate is what the port supplies, and the row's figure is the lesser of that and what the consumers draw (A4); docstring fixed. NOTED, not changed: O2 says the oracle supplies a driver at its written rate; it meters at the row's figure. Suite here: 1975 tests OK. An untracked `C:\fk\AGENTS.md` appeared at 05:27, written by neither this session nor its workers; left alone. [Pass 60]
 
 ## Shape
 
@@ -4740,3 +4741,66 @@ byte-identical, every layout and every verdict and finding. Items 1 and 2 change
 `test_scripts_p50_recipes ... card0036` (132020 expected): it reads `corpus/chain-redchain/layout.fkp`,
 which the corpus re-measure rewrote at 04:39 (it gives 133852). The frozen copy still gives 132020.
 Test map and API doc regenerated last.
+
+## Pass 60: the judge against the game on hourglass-32to32
+
+**Finding: the judge was right; the oracle measured a transient (O4).** hourglass-32to32 routed at
+round 3 on the current tree is byte-identical to pass 58's layout (888 entities). Measured in a
+private game with every transport line of every belt, underground and splitter read every 5 ticks
+(read-only Lua, item unique ids per lane, scratchpad `p60\inv.py`), windows 2-20 give c23.fill 1.62
+and c11.fill 1.87, the other 30 ends 2.0, as pass 58 found. Where the items go: c20-c23 take from
+the column at x=26 below (26,31). There a belt coming west (27..29,31, fed by the underground
+(23,25)->(28,25) and (29,26)->(29,30)) side-loads both its lanes onto the column's left lane, which
+then carries 7.52/s (one lane's full rate) and the right lane only 0.12/s, what the top feed (row
+23, 8.0/s) leaves after c8-c11: 7.64/s below for 8.0/s of asks. But 64.0/s goes in and 63.5/s comes
+out: the side-loaded branch is backing up, 0.5 plates/s piling into the layout. Run on to window
+150: from about window 30 the backed-up branch turns its splitters, row 23 carries 8.52/s (left
+lane 4.63), the column's right lane below the side-load 0.50/s, and every end reads 2.000, in 64.0,
+out 64.0, from window 34 on. That is the judge's max-flow figure exactly (the side-load fills one
+lane, the top feed brings the rest on the other). The oracle stopped at window 6: the ends agreed
+over three windows, and the whole stock's test (moved <= 4% of the items flowing, here 921 a span)
+did not see 30 plates a window. hourglass-32to16: the same; 96.4% at 16 windows, every end within
+1% of 4.0 in a 100-window run. No lane rule is wrong or missing: nothing changed in the judge, the
+router, F1 or the router's lane readings. No minimal arrangement was measured: the rows involved
+(a side-load onto the near lane, keeping lanes through undergrounds and splitters) are F1's, and
+they hold at steady state here.
+
+**The fix (O4, `fk/oracle/oracle.py`).** `_windows` also holds a measurement while an item a short
+end lacks is piling up: `_lacks` (per item, what the design's consumer ends got short of their asks,
+past `_agree`'s noise: 2% or two items a window) and `_short_filling` (the item's stock mean over the
+last 3 windows up on the 3 before by more than ITEM_FLOOR (4) and by more than FILL_SHARE (0.5) of
+the items the ends lacked over the span). `measure` passes `takes` {consumer end: its items}
+(sushi nets left out, as `feeds`). A design short by design starves its ends with a flat stock and
+is not held. The not-steady finding names the items still piling. Measured series (window, plates
+held, lacked/s): 1-17 grow 3226 -> 3700 at 28-32 a window while lacking 0.5; 18-33 tail off as the
+lack falls 0.4 -> 0.05; flat from 34. With the fix: 36 windows, least 99.4% (c23 1.989). SPEC O4:
+one clause. Tests `tests/test_oracle_p60_short_fill.py` (the measured series, offline).
+Tried first and dropped: STOCK_FLOOR (30) as the floor stopped the tail at window 33 with c23 at
+1.928 (96.4%); ITEM_FLOOR holds it until c23 is within 2%.
+
+**Corpus routing** (all 35 entries, rounds 1-5, 171 tasks, 6 processes, 464 s, `p59\run.py` on the
+live tree into `p60\after`): byte-identical to pass 59's `after` run, every layout, verdict and
+finding. The change is in the oracle only.
+
+**Corpus re-measured** (every entry, one private game at a time, the live tree, `p60\Q`): every entry
+as pass 58 measured it (same least share, same windows, same judge faults at ends) except:
+hourglass-32to32 81.4% (6 windows) -> 99.4% (36), admitted, no judge fault left at its ends;
+hourglass-32to16 96.4% (16) -> 98.6% (28); bay-yelbay 98.0% (7) -> 97.3% (8), inside the score
+noise, not stored. Stored by `fk.corpus.entry.save` (scratchpad `p60\store60.py`, pass 58's store
+with pass-60 texts): hourglass-32to32 (layout.fkp, scores, header, reason `re-measured, pass 60`),
+hourglass-32to16 (scores, header, reason; its layout.fkp was already this layout). Rounds and asks
+unchanged. Judge faults at ends still standing (C5, as pass 58): bay-blubay, bay-efbay, bay-purbay,
+chain-bluchain, mod-redmod, smelter-stack.
+
+**Live tests** (`FK_LIVE=1`): `tests/test_game_live_p58_stock.py` (Refill, Drain, Duty: one planner
+game under `.game\lib58`, stopped, folder removed): 3 pass in 4 s. `tests/test_game_live_p58_alone.py`
+(FurnCell alone, routed and measured): pass; ore_in asked 1.062 got 1.061, pl_out 1.190 / 1.189; its
+offline class (the ask table) runs without a game.
+
+**`alone` and a written driver rate (A4, A5).** The code is right, the docstring was wrong. The ask
+policy (`fk/asks/policy.automatic`) gives a driver written above what its consumers draw the lesser
+of the two as its row figure (A4: a driver is owed no more than is taken; the written rate stays as
+the row's `supply`); the judge grades against that figure and the oracle meters the supply at it
+(`Oracle.supply`: a WRITTEN row's figure). `scripts/alone.py`'s docstring now says so. Seen, not
+changed: O2 says the oracle supplies a driver "at its written rate"; it meters at the row figure
+(the written rate cut to the draw). The consumers' figures are the same either way.
