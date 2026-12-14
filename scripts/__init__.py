@@ -1,4 +1,4 @@
-"""Build-script recipes: Python that uses only ``fk.api`` (B18), for a player's build script to
+"""Build-script recipes: Python that uses only ``fk.api`` (B18, B22), for a player's build script to
 import or copy. Nothing here is part of the toolkit; each module is an ordinary script.
 
     from scripts.alone import alone
