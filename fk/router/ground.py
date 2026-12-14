@@ -118,28 +118,54 @@ def pose(design, options, node, cat, lay, flat, stand, out):
     # for a net of the top level). The cells past it inside the search's bounds are ground, all
     # but the cells an end of the call stands on (a stand-in across an edge port of the box)
     allowed = _scope_cells(design, [g.scope for g in out.groups.values()], node)
+    ends_at = set()
+    for e in lay.entities.values():
+        if e.key in stand or e.key in flat.machines:
+            ends_at |= set(C.box_cells(cat.box(e.name, e.cell, e.dir)))
+    x0, y0, x1, y1 = out.bounds
     if allowed is not None:
-        ends_at = set()
-        for e in lay.entities.values():
-            if e.key in stand or e.key in flat.machines:
-                ends_at |= set(C.box_cells(cat.box(e.name, e.cell, e.dir)))
-        x0, y0, x1, y1 = out.bounds
         outside = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
                    if (x, y) not in allowed and (x, y) not in ends_at}
         out.blocked = frozenset(set(out.blocked) | outside)
+    if True:
         # M14 (pass 43, card 0024): a net whose scope states a narrower area than the call's
         # (a net written inside a module, or the inside part of a joined net cut at the module's
         # edge port, ``ends._cut_modules``) has every cell of the bounds outside that area
         # blocked for it alone (the search's ``region_of``), so it is laid inside or not at all
         # TEST: M14 tests/test_router_p43_module_area.py a module with a machine inside: its
         #       net is laid inside its area, or the router says it does not fit
-        regions = {}
+        # M14 (card 0032): a module that states an area is shut both ways: a net written outside
+        # it lays nothing inside its box (it meets it at its edge ports), nested boxes the same at
+        # each level, but where the script names it in ``cross``; a net written inside lays
+        # nothing outside, but where it names it in ``leave``. (A leaf's area is ground to every
+        # net already, above.)
+        # TEST: M14 tests/test_router_p46_shut_box.py the outer leg lays nothing in the box
+        parents = {i.parent for i in design.instances.values() if i.parent}
+        boxed = [(p, _area_cells(design, p, node)) for p, i in sorted(design.instances.items())
+                 if i.area is not None and p in parents]
+        regions, shut = {}, {}
+        part_scopes = flat.__dict__.get("_part_scopes", {}) or {}
         for name, fn in flat.nets.items():
-            own = _scope_cells(design, [getattr(fn, "scope", "") or ""], node)
-            if own is None or own >= allowed:
-                continue
-            regions[name] = frozenset((x, y) for x in range(x0, x1 + 1)
-                                      for y in range(y0, y1 + 1)
-                                      if (x, y) not in own and (x, y) not in ends_at)
+            scope = getattr(fn, "scope", "") or ""
+            written = part_scopes.get(name) or part_scopes.get(name.split("|")[0]) or {scope}
+            cells = set()
+            own = _scope_cells(design, [scope], node)
+            if own is not None and allowed is not None and not own >= allowed \
+                    and not options.may_leave(name, scope):
+                cells |= {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
+                          if (x, y) not in own and (x, y) not in ends_at}
+            unshut = flat.__dict__.get("_unshut", set()) or set()
+            for path, area in (boxed if name not in unshut else ()):
+                if any(w == path or w.startswith(path + "/") for w in written):
+                    continue                    # a net of it is written inside it
+                if options.may_cross(name, scope, path):
+                    continue
+                add = area - ends_at
+                if add:
+                    cells |= add
+                    shut.setdefault(name, []).append((path, area))
+            if cells:
+                regions[name] = frozenset(cells)
+        flat.__dict__["_shut"] = shut
         flat.__dict__["_regions"] = regions
 

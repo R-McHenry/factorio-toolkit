@@ -161,6 +161,29 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
         if held and "held to the area" not in failed[n]:
             failed[n] = (f"{failed[n]}; it is held to the area of {', '.join(held)} (M14), so "
                          "it has only the room inside that box")
+        # M14 (card 0032): a net shut out of a module's box it would cross says so: the boxes
+        # between its ends (the box of its ends' cells), each by its module
+        shut = car.flat.__dict__.get("_shut", {}) or {}
+        boxes = set()
+        for c, rows in shut.items():
+            if not (group_of.get(c, c) == n or c == n):
+                continue
+            fn = car.flat.nets.get(c)
+            pts = [p for g in ([car.groups.get(n)] if car.groups.get(n) is not None else [])
+                   for cc in g.conns for p in (list(cc.cells[:1]) or
+                                               ([cc.edge[0]] if cc.edge else []))]
+            if fn is None or not pts:
+                continue
+            bx = (min(p[0] for p in pts), min(p[1] for p in pts),
+                  max(p[0] for p in pts), max(p[1] for p in pts))
+            for path, area in rows:
+                if any(bx[0] <= x <= bx[2] and bx[1] <= y <= bx[3] for x, y in area):
+                    boxes.add(path)
+        boxes = {b for b in boxes if not any(b.startswith(a + "/") for a in boxes)}
+        if boxes and "shut out of" not in failed[n]:
+            failed[n] = (f"{failed[n]}; it is shut out of the area of {', '.join(sorted(boxes))} "
+                         "(M14): a net written outside a module reaches it only at its edge "
+                         "ports, unless the script names it in Options.cross")
     routed = {g for n in (set(getattr(res, "routed", ()) or ())
                           | set(getattr(res, "passthrough", ()) or ())) for g in each(n)}
     kept = {g for n in (getattr(res, "kept", ()) or ()) for g in each(n)}
@@ -237,7 +260,9 @@ def _part_renamed(e, parts):
     ``~<group>:p1/b0`` -> ``~<group>/p1.b0`` (``_split``)."""
     if not parts:
         return e
-    owner, _, rest = e.key.partition("/")
+    # the owner is everything before the key's last slash (L2): a group written inside a module
+    # has slashes of its own (``~c1/e1:p1/b0``; card 0032 cuts such groups at nested boxes)
+    owner, _, rest = e.key.rpartition("/")
     c = owner[1:]
     if c not in parts:
         return e

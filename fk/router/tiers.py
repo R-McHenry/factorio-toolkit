@@ -4,11 +4,11 @@ The search lays the lowest tier; ``retier`` makes the toolkit's belts, undergrou
 of a net the one tier the script named for it (``Effort.tier``, for a build, a module or a net;
 the lowest where none is named). The router picks no tier (card 0026). The player's pieces are
 never changed (S3), nor a piece that stood before the route step and stands as it was (a kept
-route's, a grown route's standing part: S2); and the pieces laid new are never below the tier
-the net's standing pieces already are (the tier floor, P2, pass 40): where the named tier is
-below it, the new pieces are laid at the standing tier and the route's row says so
-(``below_floor``). A piece two nets share (a lane pair's belt) is laid at the faster of their
-two tiers.
+route's, a grown route's standing part: S2). The pieces laid new are of exactly the tier named,
+slower than what stands or not (card 0033, the owner: "It should be easy for the agent to choose
+either and be informed if one makes it short"); where the named tier differs from the tier the
+net's standing pieces are, the route's row names both (``tier_differs``). A piece two nets share
+(a lane pair's belt) is laid at the faster of their two tiers.
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def _family(name):
 def _floor(layout, cat, net, stood):
     """The fastest belt tier among ``net``'s own standing route pieces (the player's, or the
     toolkit's that stood before the step as they are now; a module's belts the net passes are
-    not its route), or None (P2, pass 40)."""
+    not its route), or None: the tier the net stands at (P2)."""
     old = [_family(e.name) for e in layout.route_of(net)
            if owner_kind(e.owner) == "net" and (e.owned_by == "player" or stood(e))]
     old = [n for n in old if n is not None and cat.has_entity(n)]
@@ -80,23 +80,18 @@ def retier(layout, groups, options, cat, nets, design=None, standing=None):
     the tier the script named for the net (P2, card 0026: ``Effort.tier``, the lowest where
     none is named; the router picks none; S3: the player's pieces are never changed). A piece two
     nets share (a lane pair's belt) is made the faster of their tiers. ``standing``: the layout
-    before the route step; a toolkit piece standing in it as it is now keeps its tier, and with
-    the player's pieces of the net it is the floor of the net's new pieces' tier: where the
-    named tier is below it, the new pieces are the standing tier (``below_floor`` says so)."""
+    before the route step; a toolkit piece standing in it as it is now keeps its tier. The new
+    pieces are the named tier even where it is below the standing tier (card 0033)."""
     # TEST: P2 tests/test_router_p44_named_tier.py every new piece of a net is the named tier,
     #       whatever its ask; the lowest where none is named
     # TEST: P2 S2 tests/test_router_p40_tier_floor.py a seeded or kept piece keeps its tier and
-    #       new pieces of its net are never below it
+    #       new pieces of its net are the named tier, below it or not (card 0033)
     want = {}
     stood = _stood(layout, standing)
     for g in groups:
         if g.name not in nets:
             continue
         pick = named(cat, options.effort.of(g.name, g.scope))
-        # P2: the tier floor, what the net's standing pieces already are
-        floor = _floor(layout, cat, g.name, stood)
-        if floor is not None and cat.belt_throughput(pick) < cat.belt_throughput(floor) - 1e-9:
-            pick = floor
         for e in layout.route_of(g.name):
             if e.owned_by == "player" or stood(e):
                 continue
@@ -117,10 +112,10 @@ def retier(layout, groups, options, cat, nets, design=None, standing=None):
     return layout.with_entities(add=swaps) if swaps else layout
 
 
-def below_floor(layout, groups, options, cat, nets, standing=None) -> dict:
-    """{net: (the named tier, the standing tier)} for each of ``nets`` whose named tier is below
-    the tier its standing pieces already are (P2): its new pieces are laid at the standing tier,
-    never below it, and its row says so."""
+def tier_differs(layout, groups, options, cat, nets, standing=None) -> dict:
+    """{net: (the named tier, the standing tier)} for each of ``nets`` with pieces laid new whose
+    named tier differs from the tier its standing pieces already are (P2, card 0033): its new
+    pieces are laid at the named tier, and its row names both."""
     stood = _stood(layout, standing)
     out = {}
     for g in groups:
@@ -131,7 +126,7 @@ def below_floor(layout, groups, options, cat, nets, standing=None) -> dict:
             continue                                # nothing laid new: nothing to say
         pick = named(cat, options.effort.of(g.name, g.scope))
         floor = _floor(layout, cat, g.name, stood)
-        if floor is not None and cat.belt_throughput(pick) < cat.belt_throughput(floor) - 1e-9:
+        if floor is not None and floor != pick:
             out[g.name] = (pick, floor)
     return out
 
@@ -147,9 +142,17 @@ def unchanged(before, after, net) -> bool:
                and before.dir(o) == after.dir(new[k]) for k, o in old.items())
 
 
+def stands_at(layout, cat, net):
+    """The belt tier ``net`` stands at in ``layout``: the fastest belt tier among its route
+    pieces, the player's and the toolkit's, or None (P2, card 0033: ``RouteRec.tier``,
+    ``fk.api.standing_tier``)."""
+    return _floor(layout, cat, net, lambda e: True)
+
+
 def standing_tier(layout, cat, net):
     """The fastest belt tier among ``net``'s toolkit pieces in ``layout`` and one belt's items/s
-    of it, or (None, 0)."""
+    of it, or (None, 0): the tier a net stands at (``RouteRec.tier``, ``fk.api.standing_tier``:
+    for a build script to read and name, card 0033)."""
     fams = [_family(e.name) for e in layout.route_of(net) if e.owned_by != "player"]
     fams = [f for f in fams if f is not None and cat.has_entity(f)]
     if not fams:

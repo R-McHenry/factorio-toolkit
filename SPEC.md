@@ -294,7 +294,9 @@ Rails are not covered.
   and nets that end at one cell port never meet there (M17). A driver and a consumer of one net
   on one edge, the driver's items crossing it the way the consumer takes them, kiss: the
   crossing joins them with nothing standing, and they are a place on a belt, not two ends.
-  Module boundaries change nothing it finds.
+  Module boundaries change nothing it finds. A reading of one net takes in that net's own
+  pieces and the pieces they meet (what its items or its flow can come to, and what stands next
+  to that), never the rest of the layout, and gives what the whole layout gives.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
 
 ## 7. What stands
@@ -504,9 +506,11 @@ Rails are not covered.
   are of that tier, and its width follows from that tier and its ask (N2); the router picks no
   tier, and a faster one is only ever the script's choice. A setting that names more than one
   tier is refused as a misuse of the call. The router never changes the tier of a piece that
-  stood before it (the player's, a kept route's), and the pieces it lays new for a net are never
-  below the tier the net's standing pieces are: where the named tier is below it, the new pieces
-  are laid at the standing tier and the route's record says so. A kept route that
+  stood before it (the player's, a kept route's), and the pieces it lays new for a net are of
+  exactly the tier named, slower than what stands or not: where the named tier differs from the
+  tier the net's standing pieces are, the route's record names both, and each route record gives
+  the tier its net stands at, for the script to read and name. A net the named tier leaves short
+  is reported by the judge with the tier named, one belt's rate of it and the ask. A kept route that
   cannot carry its ask at its standing tier stands as it was and is reported short at that tier;
   a faster tier is the build script's to give, by a patch naming its cells. A net is laid once:
   one the judge then finds short is reported, not laid again, and more effort is the build
@@ -863,11 +867,16 @@ poles, roboports and beacons.
   that states no area and stands nothing has an origin and ports only, each named from a cell
   about its origin as any port is (the library's merge).
 - **M14.** Nothing outside a module reaches inside it except through a port: no net, no wire and
-  no power net. This holds whether or not the module states an area. A net written inside a
-  module that states an area, joined at its edge port with a net outside, is laid inside that
-  area only; the two meet across the port's edge, and where the inside part does not fit, the
-  router says so. Every cell outside the area is blocked ground to the inside part, whatever it
-  ends at: a machine inside the module or the module's own edge ports.
+  no power net. This holds whether or not the module states an area. A module that states an
+  area is shut both ways. A net written outside it lays nothing inside its box and reaches it
+  only at its edge ports: a joined net's outer part ends at the port, whether or not its inside
+  stands, and the inside part is laid inside the box from the port. A net written inside lays
+  nothing outside its box, whatever it ends at: a machine inside the module or the module's own
+  edge ports. A box inside a box follows the same rule at each level. Where a net does not fit
+  under the rule, the router says so, naming the module it is held to or shut out of. Both
+  moves have named exceptions the build script gives in the route call's options, for a build,
+  a module or a net: a net that may lay through the boxes of modules it is not written in, and
+  an inside net that may leave its own box.
 - **M15.** Which modules are routed and stored as one is the build script's choice.
 
 **Ports**
@@ -1083,7 +1092,9 @@ poles, roboports and beacons.
 
 - **Y3.** `wire NAME red|green: drivers -> readers` is one wire network of one colour.
 - **Y4.** Each end of a wire is a connector of a named entity of the module's Literal, or a wire
-  port (M18). A wire reaches into another module only through its wire port. A connector word
+  port (M18). A wire reaches into another module only through its wire port. A Stack's cells are
+  named by index as a net names them (M22): `s[k].p`, `s[-1].p`, and `s[*].p` for an end on every
+  cell. A connector word
   the entity's kind does not have is a finding when the design is elaborated; `in` on an entity
   with one connector names that connector.
 - **Y5.** Every wire is written in source. The core adds no wire and puts no entity on a wire

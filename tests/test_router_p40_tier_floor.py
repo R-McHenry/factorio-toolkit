@@ -1,9 +1,10 @@
-"""The tier floor (P2, S2, S3; router pass 40; the story's gap 6, "P2 no tier floor").
+"""Standing tiers (P2, S2, S3; router pass 40; card 0033).
 
 The router never changes the tier of a piece that stood before the route step (the player's
-seeds, a kept route's pieces), and the pieces it lays new for a net are never below the tier its
-standing pieces already are, whatever tier the script names (pass 44, card 0026: the script names
-one tier; where it is below the standing tier, the new pieces are the standing tier).
+seeds, a kept route's pieces), and the pieces it lays new for a net are of exactly the tier the
+script names, slower than what stands or not (card 0033, which took back pass 40's tier floor):
+the row names both tiers where they differ, the record gives the tier the net stands at, and a
+net the named tier leaves short is said plainly by the judge, with the figures.
 Before: the final ``retier`` made every toolkit piece of a served net the slowest tier that
 carries, so a kept route laid red for a larger ask went back to yellow, and a net whose player's
 pieces were express was continued in yellow where yellow carries. No game.
@@ -52,15 +53,34 @@ class Floor(unittest.TestCase):
         self.assertEqual(r.of("n").state, KEPT, r.lines)
         self.assertEqual(names(r.layout, "n"), ["fast-transport-belt"])
 
-    def test_P2_S3_new_pieces_are_never_below_the_players_pieces_of_the_net(self):
+    def test_P2_S3_new_pieces_are_the_named_tier_below_the_players_pieces(self):
         d = design(LINE.replace("RATE", "5"), head=False)
         d = seed(d, "n", [lay(d.layout, [f"x{x} express-transport-belt {x},0 E"]).entities[f"x{x}"]
                           for x in (0, 1)])
         r = route(d, st.standing_layout(d, None), asks(d), options=TIERS)
         got = names(r.layout, "n")
-        self.assertEqual(got, ["express-transport-belt"], r.lines)
-        # the named tier is below the standing one: the row says the new pieces are laid at it
-        self.assertIn("below the tier its standing pieces are", r.of("n").reason, r.lines)
+        # the seeds keep their tier; the new pieces are the tier named (card 0033)
+        self.assertEqual(got, ["express-transport-belt", "fast-transport-belt"], r.lines)
+        self.assertIn("laid at fast-transport-belt as named; the net stands at "
+                      "express-transport-belt", r.of("n").reason, r.lines)
+        # the record gives the tier the net stands at, and so does fk.api
+        self.assertEqual(r.of("n").tier, "express-transport-belt")
+        from fk import api
+        self.assertEqual(api.standing_tier(r.layout, "n"), "express-transport-belt")
+
+    def test_P2_J3_a_net_named_slower_than_it_stands_is_short_and_said_so(self):
+        from fk.judge.calls import judge
+        d = design(LINE.replace("RATE", "25"), head=False)
+        d = seed(d, "n", [lay(d.layout, [f"x{x} express-transport-belt {x},0 E"]).entities[f"x{x}"]
+                          for x in (0, 1)])
+        opts = Options(effort=Scoped(Effort(lanes=True, ground=True)))
+        r = route(d, st.standing_layout(d, None), asks(d), options=opts)
+        self.assertIn("transport-belt", names(r.layout, "n"), r.lines)
+        j = judge(d, r.layout, asks(d), routed=r, options=opts)
+        self.assertFalse(j.verdict.complete, j.lines)
+        text = " ".join(j.lines)
+        self.assertIn("the tier named for it is transport-belt (15/s a belt), slower than the "
+                      "express-transport-belt it stands at, and it asks 25/s", text)
 
     def test_P2_the_named_tier_is_laid_where_nothing_stands(self):
         d = design(LINE.replace("RATE", "5"), head=False)

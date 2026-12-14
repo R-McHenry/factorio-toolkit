@@ -167,7 +167,36 @@ def _in_unit(path, unit):
     return path == unit or path.startswith(unit + "/")
 
 
+#: the flat designs made last (``flatten``), by the objects they were made from: a design, a table
+#: and a node are values (each change makes a new object), and a flat design reads of the layout
+#: only its node, so one flattening serves every layout of that node (pass 46: the router asks the
+#: judge about one net at a time; the flattening of a 300-net design was 0.3 s a question)
+_FLAT: dict = {}
+_FLAT_MAX = 8
+
+
 def flatten(design, layout, table, unit: str | None = None, edges=None, nets=None) -> Flat:
+    """A design, a layout and the ask table -> the flat design (``_flatten``), made once for the
+    same design, table and node objects, unit and nets, where no chosen edges are given."""
+    if edges:
+        return _flatten(design, layout, table, unit, edges, nets)
+    node = layout.node if layout.node is not None else design.root
+    key = (id(design), id(table), id(node), unit or "",
+           None if nets is None else frozenset(nets))
+    got = _FLAT.get(key)
+    if got is None or got[0] is not design or got[1] is not table or got[2] is not node:
+        base = _flatten(design, layout, table, unit, None, nets)
+        got = (design, table, node, base)
+        _FLAT[key] = got
+        while len(_FLAT) > _FLAT_MAX:
+            _FLAT.pop(next(iter(_FLAT)))
+    base = got[3]
+    out = dataclasses.replace(base, layout=layout)
+    object.__setattr__(out, "_base", base)      # where readings of it keep what they derive
+    return out
+
+
+def _flatten(design, layout, table, unit: str | None = None, edges=None, nets=None) -> Flat:
     """A design, a layout and the ask table -> the flat design.
 
     With ``unit``, only the nets of that unit, with the unit's own ports as the outermost

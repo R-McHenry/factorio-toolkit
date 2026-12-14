@@ -274,6 +274,13 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
                  for t in ("fast-transport-belt", "express-transport-belt",
                            "turbo-transport-belt"))
     if asked > belt:
+        # P2 (card 0033): the router lays exactly the tier named, slower than what stands or not;
+        # a net that tier leaves short is said plainly, with the figures
+        # TEST: P2 tests/test_router_p40_tier_floor.py a net named slower than it stands, short
+        stands = _stands_at(lg, flat_net, cat)
+        if stands is not None and 2 * rates.belt_lane_rate(stands, cat) > belt + 1e-9:
+            return (f"the tier named for it is {tier} ({belt:g}/s a belt), slower than the "
+                    f"{stands} it stands at, and it asks {asked:g}/s (effort.tier)")
         off = []
         if faster:
             off.append((f"a belt tier above {tier}", "effort.tier"))
@@ -294,6 +301,24 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
     if options.work is not None and failed:
         return "the work limit is set (work)"
     return ""
+
+
+def _stands_at(lg, flat_net, cat):
+    """The fastest belt tier among the net's own route pieces in the layout judged, or None."""
+    names = set(flat_net.parts) | {flat_net.net}
+    best = None
+    for e in lg.flat.layout.entities.values():
+        o = e.owner
+        if owner_kind(o) != "net" or not names & set(o[1:].replace("+", "|").split("|")):
+            continue
+        for kind in ("underground-belt", "splitter", "transport-belt"):
+            if e.name.endswith(kind):
+                fam = e.name[:-len(kind)] + "transport-belt"
+                if cat.has_entity(fam) and cat.belt_throughput(fam) and (
+                        best is None or cat.belt_throughput(fam) > cat.belt_throughput(best)):
+                    best = fam
+                break
+    return best
 
 
 def _glob(net, pattern):

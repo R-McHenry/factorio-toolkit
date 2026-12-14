@@ -247,7 +247,7 @@ def _split(design, table, layout, g, graph, cellsets):
 
 
 def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
-                 only_standing=False):
+                 only_standing=False, options=None):
     """A group cut where its nets cross the edge of a module with a stated area (I1, M13, J7;
     pass 40): [(carried net name, sub-group)], or [(g.name, g)] when it is not cut.
 
@@ -264,11 +264,23 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
     ``own`` (B9, pass 44): the keys of the group's own toolkit pieces standing (a route the
     router is to grow). A port whose inside cell holds one of them is cut too: the inside part
     may stand already (a module routed alone and pasted, ``problem.pose`` keeps it where the
-    judge finds it carried) and the outside part ends at the port. ``only_standing``: cut only
+    judge finds it carried) and the outside part ends at the port. ``only_standing="seeded"``
+    (a group with seeds of the player's, card 0032 not built for it): cut where nothing stands as
+    any group is, but pass 44's rule for an inside part reaching a module inside it (laid whole
+    unless it stands). ``only_standing``: cut only
     there (a part ``_split`` cut at the player's belts already: pass 43's cut is not made on
-    it).""" 
+    it).
+
+    M14 (card 0032): a module that states an area is shut both ways, so the cut is made at
+    every such port, whether or not the inside stands, but where the script names the group's
+    outer nets in ``options.cross`` for that module (they may lay through its box: the group is
+    laid whole there, as before). An inside part that ends at the edge port of a module inside
+    it (an end of this part already, ``_split``'s belt end, or a port cut here too) is cut as
+    any other."""
     # TEST: I1 M13 tests/test_router_p40_bus_parts.py a joined net's inside part is laid
     #       inside its module's box, or fails saying it does not fit
+    # TEST: M14 tests/test_router_p46_shut_box.py an outer leg ends at the module's port and lays
+    #       nothing inside its box; with ``cross`` named it may
     from ..judge import flat as fl
     nets = [design.nets[p] for p in g.parts if p in design.nets]
     if len(nets) < 2 or g.fluid:
@@ -290,6 +302,9 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
         outer = [n for n, _c in rows if n.scope != port.instance]
         if not inner or not outer:
             continue
+        if options is not None and all(options.may_cross(g.name, n.scope, port.instance)
+                                       for n in outer):
+            continue                            # M14 (card 0032): ``cross`` named for it
         try:
             (x, y), _side = port.edge.in_(node).at(node)
         except Exception:                       # noqa: BLE001 - an edge in no node of the tree
@@ -299,7 +314,7 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
             continue                            # the player's piece there: ``_split``'s case
         if here is not None:
             standing.add(p)
-        elif only_standing:
+        elif only_standing and only_standing != "seeded":
             continue                            # (a part cut at the player's belts, ``_split``)
         cut.add(p)
     if not cut:
@@ -334,6 +349,7 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
     # (its own cut, not made here)
     # TEST: M14 tests/test_router_p43_module_area.py a module with a machine inside: its net is
     #       laid inside its area and meets the outside at the port, or says it does not fit
+    ends_here = {c.port for c in g.conns}
     for p in cut:
         port = design.ports[p]
         for n, _c in at[p]:
@@ -350,8 +366,15 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
                         continue                    # a machine's cells port inside
                     qi = design.instances.get(q.instance)
                     if q.instance != port.instance and qi is not None and qi.area is not None:
+                        if (c.port in cut or c.port in ends_here) and not only_standing:
+                            continue            # M14 (card 0032): its own cut, or an end here
+                        if p not in standing and only_standing:
+                            return [(g.name, g)]    # pass 44's rule (a group with seeds)
                         if p not in standing:
-                            return [(g.name, g)]    # an edge of a module with an area inside it
+                            # M14 (card 0032): the box is shut, so the cut is made: the inside
+                            # part holds the nets of the module inside it (its pieces may stand
+                            # in that module's box, whose nets it carries)
+                            continue
                         # B9 (pass 44): the inside stands at its port: it may be kept whole
                         # (``problem.pose``); laid again, the group is laid whole as before
                         nested.add(find(n.path))

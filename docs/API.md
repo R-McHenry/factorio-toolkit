@@ -21,7 +21,7 @@ The ask table of a design.
 ### `route`
 
 ```python
-route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None) -> Routed
+route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=(), cross=Scoped(default=(), modules=(), nets=()), leave=Scoped(default=False, modules=(), nets=())), store=None, stop=None, progress=None, catalog=None) -> Routed
 ```
 
 Route a whole design.
@@ -29,7 +29,7 @@ Route a whole design.
 ### `route_unit`
 
 ```python
-route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None, _before=None, _only=None) -> Routed
+route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=(), cross=Scoped(default=(), modules=(), nets=()), leave=Scoped(default=False, modules=(), nets=())), store=None, stop=None, progress=None, catalog=None, _before=None, _only=None) -> Routed
 ```
 
 Route the nets of one unit ("" is the top level) on ``layout``.
@@ -37,7 +37,7 @@ Route the nets of one unit ("" is the top level) on ``layout``.
 ### `route_net`
 
 ```python
-route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), stop=None, catalog=None) -> Routed
+route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=(), cross=Scoped(default=(), modules=(), nets=()), leave=Scoped(default=False, modules=(), nets=())), stop=None, catalog=None) -> Routed
 ```
 
 Route one net on ``layout``, leaving every other route as it stands.
@@ -45,7 +45,7 @@ Route one net on ``layout``, leaving every other route as it stands.
 ### `judge`
 
 ```python
-judge(design, layout, table, *, routed=None, options=None, catalog=None, unit: str | None = None, only: str | None = None) -> Judged
+judge(design, layout, table, *, routed=None, options=None, catalog=None, unit: str | None = None, only: str | None = None, _scope: bool = True) -> Judged
 ```
 
 Judge every net of a design on a layout against the ask table.
@@ -109,10 +109,10 @@ Lay every wire of the design onto a layout.
 ### `checks`
 
 ```python
-checks(design, layout, *, run=None, catalog=None) -> Checked
+checks(design, layout, *, run=None, catalog=None, ground=None) -> Checked
 ```
 
-Run the named checks (default: every one of ``CHECKS``) and gather their findings.
+Run the named checks (default: every one of ``CHECKS``) and gather their findings. ``ground``: a terrain the script hands over for the ground check (Z9); without one that check finds nothing.
 
 ### `patch`
 
@@ -221,6 +221,22 @@ alter(design, path, **fields)
 ```
 
 An instance, a port or a net with some fields replaced (B12).
+
+### `remove_net`
+
+```python
+remove_net(design, net)
+```
+
+A design without the net ``net`` (B12; card 0035): its connections, its seeds and its ``unroute`` mark go with it, and the nets it was joined with are worked out again (J7). A route piece of it in a committed layout is left out of the next standing layout (``standing_layout``: a piece of a net the design no longer has). The ports it met stay. A net that is not in the design is a misuse (B16). Returns a new design (B19).
+
+### `remove_instance`
+
+```python
+remove_instance(design, path)
+```
+
+A design without the instance ``path`` and everything inside it (B12; card 0035): its instances, ports, own nets, entities, layout rows, wires, settings, seeds and data. Every connection at one of its ports is taken out of the net that had it; a net left with no connection stays standing, empty (the script removes it with ``remove_net`` if it wants it gone), and the nets are joined again (J7). An instance that is not in the design is a misuse (B16). Returns a new design (B19); its node stays in the coordinate tree, referenced by nothing.
 
 ### `not_flowing`
 
@@ -775,6 +791,8 @@ The router's options.
 | `work` | `int | None` | `None` |
 | `only` | `tuple | None` | `None` |
 | `skip` | `tuple` | `()` |
+| `cross` | `Scoped` | `Scoped(default=(), modules=(), nets=())` |
+| `leave` | `Scoped` | `Scoped(default=False, modules=(), nets=())` |
 
 ### `Effort`
 
@@ -818,6 +836,7 @@ One net's route in a routed layout.
 | `reason` | `str` | `''` |
 | `edges` | `tuple` | `()` |
 | `posed` | `bool` | `True` |
+| `tier` | `str` | `''` |
 
 ### `UnitRec`
 
@@ -1003,6 +1022,7 @@ The contents of a terrain file, as documented data (Z3, B18). Cells are ``(x, y)
 | `rocks` | `object` | `None` |
 | `nests` | `object` | `None` |
 | `ungenerated` | `frozenset` | `frozenset()` |
+| `properties` | `object` | `None` |
 
 ### `Ratio`
 
@@ -1151,7 +1171,7 @@ PlannerGame(rcon, folder: str, surface: str = 'lab', force: str = 'lab', *, root
 
 ### `PlayRecord`
 
-PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), undone: 'tuple' = (), ended: 'int | None' = None)
+PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), undone: 'tuple' = (), ended: 'int | None' = None, capital: 'tuple' = ())
 
 | field | type | default |
 |---|---|---|
@@ -1160,6 +1180,7 @@ PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), 
 | `views` | `tuple` | `()` |
 | `undone` | `tuple` | `()` |
 | `ended` | `int | None` | `None` |
+| `capital` | `tuple` | `()` |
 
 ### `ActionRow`
 
@@ -1177,7 +1198,7 @@ One action (K18): when it started, when it was done and what it changed (X16); f
 
 ### `IntervalRow`
 
-The game at one interval (K19): what the force made and used of each item, what stands, ghosts by kind, robots busy and idle, and research.
+The game at one interval (K19): what the force made and used of each item, what stands, ghosts by kind, robots busy and idle, research, what its logistic networks hold, and its alerts (K25).
 
 | field | type | default |
 |---|---|---|
@@ -1188,6 +1209,8 @@ The game at one interval (K19): what the force made and used of each item, what 
 | `ghosts` | `object` |  |
 | `robots` | `tuple` | `(0, 0)` |
 | `research` | `tuple` | `()` |
+| `stock` | `object` | `None` |
+| `alerts` | `object` | `None` |
 
 ### `ViewRow`
 
@@ -1337,6 +1360,22 @@ attach_planner(folder, *, factorio=None)
 
 A handle on the planner of ``folder`` that is already running (``fk sim start``).
 
+### `capital_reads`
+
+```python
+capital_reads(record)
+```
+
+The capital reads of a play's record (a ``PlayRecord`` or its file's path), oldest first: raw counts of what the force owned at each read, unpriced. Each is a dict ``{tick, since, seconds, machines, units, infra, items, robots, research}``; the keys are written down in SPEC K19 and ``fk.planner.capital.read``.
+
+### `check_ground`
+
+```python
+check_ground(layout, ground, catalog=None)
+```
+
+Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4).
+
 ### `cliff_blocks`
 
 ```python
@@ -1353,6 +1392,14 @@ compare_plays(a, b)
 
 Two plays' records compared: each named action's done times, and each item's totals at the same game times.
 
+### `edge_rule`
+
+```python
+edge_rule(name, d=0)
+```
+
+The cells, relative to ``name``'s origin cell facing ``d``, that must be foundation and that must be empty space: the thruster's and the asteroid collector's measured rules.
+
 ### `elaborate`
 
 ```python
@@ -1361,9 +1408,33 @@ elaborate(source, params=None, **kw)
 
 ``fk.design.elaborate.elaborate`` as a step. ``module=KIND`` (B9): the module kind alone, its body the top level in its own frame, ``params`` its parameters.
 
+### `empty_space_of`
+
+```python
+empty_space_of(terrain)
+```
+
+The empty-space cells of a terrain.
+
+### `foundation_of`
+
+```python
+foundation_of(terrain)
+```
+
+The foundation cells of a platform's terrain (every buildable cell of a planet's).
+
 ### `functools`
 
 A value of type `module`: `<module 'functools' from 'C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py'>`.
+
+### `module_effects`
+
+```python
+module_effects(module)
+```
+
+{effect: value} of one module at its quality, written as an item key (``quality-module-3``, ``quality-module-3@legendary``): ``speed``, ``productivity``, ``quality``, ``consumption``, ``pollution`` as the game gives them; {} for no module.
 
 ### `parse_plan`
 
@@ -1373,13 +1444,21 @@ parse_plan(text)
 
 A plan from its text. A wait that nothing waits on is refused before anything runs (K5): ``PlanError`` names the line and what to write instead.
 
+### `platform_ground`
+
+```python
+platform_ground(foundation, box=None, *, hub=None)
+```
+
+A platform's ground as data, with no game: ``foundation`` cells foundation, every other cell of ``box`` empty space, the platform's surface properties; ``hub`` (an origin cell) adds the starter pack's foundation round a hub (``fk.terrain.platform``).
+
 ### `play`
 
 ```python
-play(plan, game, *, record=None, resume=True, echo=None, base_dir='.', folder=None, interval=3600)
+play(plan, game, *, record=None, resume=True, echo=None, base_dir='.', folder=None, interval=3600, capital=3600)
 ```
 
-Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir`` is where the plan's file names are read from; ``folder``: the game folder (default the game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600, one game minute). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9).
+Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir`` is where the plan's file names are read from; ``folder``: the game folder (default the game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600, one game minute); ``capital``: the interval of the record's capital reads in ticks (K19; default 3600, 60 game seconds; 0: none; read them with ``capital_reads``). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9).
 
 ### `pump_places`
 
@@ -1388,6 +1467,22 @@ pump_places(ground, *, box=None)
 ```
 
 Every (cell, direction) where the game lets a player build an offshore pump, from ``ground``: a ``Terrain`` (its water tiles; land is every other cell of its box that blocks nothing) or a set of water cells. Measured: a pump stands on land with water on the six cells ahead of it (``fk.facts.pumps``). ``box`` (x0, y0, x1, y1) limits the cells tried.
+
+### `qualities`
+
+```python
+qualities()
+```
+
+Every quality, lowest first, with the game's facts for it as read from the game: ``level``, ``next``, ``next_probability``, ``chain_probability``, the multipliers (``crafting_machine_speed_multiplier``, ``module_quality_multiplier``, ...).
+
+### `quality_roll`
+
+```python
+quality_roll(quality, effect, top=None)
+```
+
+{quality: probability} of a product crafted at ``quality`` with quality effect ``effect`` (0.1 is 10%), at most ``top`` (the highest quality the force has unlocked; None: all): the game's roll, measured (``fk.facts.quality.roll``).
 
 ### `read_plan`
 
@@ -1416,18 +1511,50 @@ The lines a player reads of a record, made from it alone: what each item was mad
 ### `route_module`
 
 ```python
-route_module(source, kind, params=None, *, options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), committed=None, catalog=None, stop=None)
+route_module(source, kind, params=None, *, options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=(), cross=Scoped(default=(), modules=(), nets=()), leave=Scoped(default=False, modules=(), nets=())), committed=None, catalog=None, stop=None)
 ```
 
 One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path) is elaborated with the module ``kind`` as its top level and ``params`` its parameters (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5), and routed with ``options`` on what stands (``committed``: a layout routed before, S2). The result's layout is the module's; ``paste_routes`` puts its routes at each copy of it in the outer design, where the router keeps them and ends the outer legs at the module's ports.
 
+### `standing_tier`
+
+```python
+standing_tier(layout, net, catalog=None)
+```
+
+The belt tier ``net`` stands at in ``layout`` (its fastest belt's), for a build script to read and name (card 0033; ``RouteRec.tier`` gives it for every routed net).
+
 ### `start_planner`
 
 ```python
-start_planner(folder, *, map_file=None, factorio=None)
+start_planner(folder, *, map_file=None, factorio=None, kickoff=None, map_gen=None, kit=None)
 ```
 
 Start the planner, a private game of the run (K10): a headless server with its write-data in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a lab surface on a force of its own, everything researched). ``factorio``: the executable (default env ``FK_FACTORIO`` or the Steam install). The game's ``stop()`` stops it; the script that started it stops it.
+
+### `surface_allows`
+
+```python
+surface_allows(name, surface='space-platform')
+```
+
+Whether entity ``name``'s surface conditions hold on ``surface``: ``space-platform``, a planet's name or a properties dict (a terrain's ``properties``). Measured in the game.
+
+### `tech_cost`
+
+```python
+tech_cost(name, level=None)
+```
+
+What researching technology ``name`` takes, as the game states it: labs (``count`` units of ``time`` s, ``packs`` {science pack: amount per unit}; ``total()`` the whole level) or a ``trigger`` (2.1's trigger technologies: craft-item, mine-entity, build-entity...). An infinite technology's count is its formula at ``level``. One technology, one level: a total over prerequisites is the script's own sum (``technologies``).
+
+### `technologies`
+
+```python
+technologies()
+```
+
+Every technology of the data set: prerequisites, the recipes it unlocks, its unit or trigger, its levels (``fk.facts.research``).
 
 ### `terrain_from_game`
 
@@ -1455,4 +1582,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`

@@ -125,32 +125,58 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
     reserved = reserved or {}
     caps = {}
     fl = None
+    # J7 (pass 46): a reading scoped to a net's part of the layout (``scope.scoped``) reads the
+    # drops of the inserters next to its scope from its graph (``scope_near``) and every other
+    # eager drop of the whole layout as a constant (``ghosts``: (node, rate, what it puts on its
+    # empty lane)), so the pass runs round for round as on the whole layout
+    near = getattr(lg, "scope_near", None)
+    ghosts = getattr(lg, "ghosts", ())
+    base_of = {g[0]: g[1] for g in ghosts}
+
+    def base(i):
+        n = lg.nodes.get(i) if i not in base_of else None
+        return n.cap if n is not None else base_of[i]
     for _round in range(_BUSY_ROUNDS):
         fl, edge_flow, live = _solve(lg, ok, sources, sinks, reserved, caps)
         drops = _drops(lg, live)
-        if not drops:
+        if near is not None:
+            drops = {i: t for i, t in drops.items() if i[0] in near}
+        if not drops and not ghosts:
             break
         new = {}
         for i, lanes_to in drops.items():
-            base = lg.nodes[i].cap
-            got = base
+            b = lg.nodes[i].cap
+            got = b
             for d in lanes_to:
                 load = reserved.get(d, 0.0) + sum(
                     v for (u, w), v in edge_flow.get(d, {}).items() if u != i)
-                got = min(got, rates.onto_busy_lane(base, lg.nodes[d].cap, load))
-            if got < base - _EPS:
+                got = min(got, rates.onto_busy_lane(b, lg.nodes[d].cap, load))
+            if got < b - _EPS:
                 new[i] = got
+        for i, b, put in ghosts:
+            if put < b - _EPS:
+                new[i] = put
+        every = list(drops) + [g[0] for g in ghosts]
         # settled: no capacity moved by more than a hundredth of an item a second
-        if all(abs(new.get(i, lg.nodes[i].cap) - caps.get(i, lg.nodes[i].cap)) < 1e-2
-               for i in drops):
+        if all(abs(new.get(i, base(i)) - caps.get(i, base(i))) < 1e-2 for i in every):
             break
         # halfway to the new figure from the second round on, so two inserters that load each
         # other's lanes settle instead of swinging
         if caps:
-            new = {i: (caps.get(i, lg.nodes[i].cap) + new.get(i, lg.nodes[i].cap)) / 2
+            new = {i: (caps.get(i, base(i)) + new.get(i, base(i))) / 2
                    for i in set(caps) | set(new)}
         caps = new
     return fl
+
+
+def _order_of(lg) -> dict:
+    """{node: its place in the lane graph's order}, kept on the graph (built once, never
+    changed after ``lanes.build``)."""
+    got = lg.__dict__.get("_node_order")
+    if got is None or len(got) != len(lg.nodes):
+        got = {nid: i for i, nid in enumerate(lg.nodes)}
+        lg.__dict__["_node_order"] = got
+    return got
 
 
 def _solve(lg, ok, sources, sinks, reserved, caps):
@@ -167,25 +193,38 @@ def _solve(lg, ok, sources, sinks, reserved, caps):
             res[(u, v)] = 0.0
             res.setdefault((v, u), 0.0)
         res[(u, v)] += c
-    live = set()
-    for nid in lg.nodes:
-        n = lg.nodes[nid]
-        if nid not in ok and nid not in src_nodes and nid not in snk_nodes:
-            continue
-        live.add(nid)
+    nodes = lg.nodes
+    live = {nid for nid in nodes if nid in ok or nid in src_nodes or nid in snk_nodes}
+
+    def passes(e):
+        return (e.dst in live
+                and not (nodes[e.src].kind == "machine" and e.src not in src_nodes)
+                and not (nodes[e.dst].kind == "machine" and e.dst not in snk_nodes))
+    # only what the sources can come to is built (pass 46): every augmenting path and the cut
+    # lie there, and each node there keeps its links in the order the whole network gives them
+    # (a link from a node the sources never reach carries nothing, so it is never followed)
+    start = [n for nodes_, rate in sources if rate > 0 for n in nodes_ if n in live]
+    reach = set(start)
+    todo = list(start)
+    while todo:
+        u = todo.pop()
+        for e in lg.out.get(u, ()):
+            if e.dst not in reach and passes(e):
+                reach.add(e.dst)
+                todo.append(e.dst)
+    order = _order_of(lg)
+    built = sorted(reach, key=order.__getitem__)
+    for nid in built:
+        n = nodes[nid]
         if n.kind in ("machine", "hold"):
             cap = _BIG
         else:
             cap = max(0.0, min(caps.get(nid, n.cap), _BIG) - reserved.get(nid, 0.0))
         link((nid, 0), (nid, 1), cap)
-    for e in lg.edges():
-        if e.src not in live or e.dst not in live:
-            continue
-        if lg.nodes[e.src].kind == "machine" and e.src not in src_nodes:
-            continue
-        if lg.nodes[e.dst].kind == "machine" and e.dst not in snk_nodes:
-            continue
-        link((e.src, 1), (e.dst, 0), min(e.cap, _BIG))
+    for u in built:
+        for e in lg.out.get(u, ()):
+            if passes(e):
+                link((e.src, 1), (e.dst, 0), min(e.cap, _BIG))
     S, T = ("<source>", 1), ("<sink>", 0)
     for i, (nodes, rate) in enumerate(sources):
         if rate <= 0:
@@ -233,7 +272,7 @@ def _solve(lg, ok, sources, sinks, reserved, caps):
     reached = set(par) - {S}
     cut = []
     g = lg.graph
-    for nid in sorted(lg.nodes):
+    for nid in sorted(x for x in built if (x, 0) in reached):
         n = lg.nodes[nid]
         if (nid, 0) in reached and (nid, 1) not in reached and n.kind in (
                 "lane", "splitter", "inserter") and ((nid, 0), (nid, 1)) in orig:
@@ -241,8 +280,9 @@ def _solve(lg, ok, sources, sinks, reserved, caps):
             gn = g.nodes.get(n.key)
             cut.append(CutEl(n.key, n.lane, kind, gn.cell if gn else (0, 0),
                              orig[((nid, 0), (nid, 1))]))
+    # what passes each node built (a node the sources never reach passes nothing)
     through = {nid: orig[((nid, 0), (nid, 1))] - res[((nid, 0), (nid, 1))]
-               for nid in live if ((nid, 0), (nid, 1)) in orig}
+               for nid in built if ((nid, 0), (nid, 1)) in orig}
     edge_flow = {}
     for (u, v), c in orig.items():
         if c > 0 and u[1] == 1 and v[1] == 0 and u[0] != v[0] and u[0] in lg.nodes \

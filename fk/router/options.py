@@ -75,6 +75,13 @@ class Options:
       bound. Reaching it reports the net unfinished, *limited by setting*.
     - ``only``: the nets to route (globs); None routes every net the script did not skip (S6).
     - ``skip``: nets left entirely alone (S6).
+    - ``cross``: M14 (card 0032, the names a proposal), a ``Scoped`` of the module paths a net
+      written outside them may lay through (their boxes are shut to it by default, and it meets
+      them only at their edge ports): ``()`` none (the default), ``("*",)`` every module, or
+      paths (a module's own box and the boxes inside it). Given for a build, a module (the nets
+      written in it) or a net.
+    - ``leave``: M14 (card 0032, a proposal), a ``Scoped`` of bool: may a net written inside a
+      module that states an area lay pieces outside that area (by default it is held to it).
     """
     effort: Scoped = Scoped(Effort())
     share: Scoped = Scoped(True)
@@ -82,6 +89,23 @@ class Options:
     work: int | None = None
     only: tuple | None = None
     skip: tuple = ()
+    cross: Scoped = Scoped(())
+    leave: Scoped = Scoped(False)
+
+    def may_cross(self, net: str, scope: str, module: str) -> bool:
+        """M14 (card 0032): may net ``net`` (written in ``scope``) lay through the box of
+        ``module``, which it is not written in (the ``cross`` exception)?"""
+        got = self.cross.of(net.split(":", 1)[0], scope) or ()
+        if isinstance(got, str):
+            got = (got,)
+        if got is True:
+            return True
+        return any(m == "*" or module == m or module.startswith(m + "/") for m in got)
+
+    def may_leave(self, net: str, scope: str) -> bool:
+        """M14 (card 0032): may net ``net``, written inside module ``scope``, lay pieces outside
+        that module's area (the ``leave`` exception)?"""
+        return bool(self.leave.of(net.split(":", 1)[0], scope))
 
 # TEST: P2 with default options only inserters are tried
 # TEST: H3 sharing can be turned off for a net, a module and a build

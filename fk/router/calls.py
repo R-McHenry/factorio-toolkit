@@ -192,16 +192,15 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         urec = UnitRec(unit, key[:16], hull=(), nets=())
     recs += list(rows)
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
-    # P2 (card 0026): a named tier below the tier the net's standing pieces are: its new pieces
-    # are laid at the standing tier (never below it), and its row says so
+    # P2 (card 0033): the new pieces are laid at exactly the tier named; where it differs from
+    # the tier the net's standing pieces are, the row names both
     # TEST: P2 tests/test_router_p40_tier_floor.py the row names the named and the standing tier
-    low = tiersmod.below_floor(layout_out, list(mine.values()), options, catalog, served,
-                               standing=layout)
+    low = tiersmod.tier_differs(layout_out, list(mine.values()), options, catalog, served,
+                                standing=layout)
     if low:
         recs = [dataclasses.replace(r, reason="; ".join(x for x in (r.reason, (
-            f"the tier named for it ({low[r.net][0]}) is below the tier its standing pieces are "
-            f"({low[r.net][1]}): its new pieces are laid at {low[r.net][1]}, never below the "
-            "standing tier (P2)")) if x)) if r.net in low else r for r in recs]
+            f"laid at {low[r.net][0]} as named; the net stands at {low[r.net][1]} (P2)"))
+            if x)) if r.net in low else r for r in recs]
     with timing.span("retier (final)"):
         layout_out = tiersmod.retier(layout_out, list(mine.values()), options, catalog, served,
                                      design, standing=layout)
@@ -257,6 +256,10 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
             f"laid ({why}): no piece of it stands" if other else
             "no piece of its route stands, and nothing carries it"))
         findings.append(_unrouted(r.net, recs[i].reason))
+    # P2 (card 0033): each record gives the tier its net stands at, for the script to read
+    # TEST: P2 tests/test_router_p40_tier_floor.py a route record gives the tier its net stands at
+    recs = [dataclasses.replace(r, tier=tiersmod.stands_at(layout_out, catalog, r.net) or "")
+            for r in recs]
     # B8: every net of the unit says what became of it, a kept, held or skipped one too
     for r in sorted(recs, key=lambda r: r.net):
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))

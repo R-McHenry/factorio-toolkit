@@ -26,6 +26,7 @@ from . import flow as flowmod
 from . import lanes as lanesmod
 from . import leaks as leaksmod
 from . import reach as reachmod
+from . import scope as scopemod
 from . import shortfall as shortmod
 from .ends import Ends, find_ends, sushi_ends
 from .table import Judged, JudgeNet, JudgeRow, verdict_of
@@ -41,12 +42,20 @@ def _catalog(catalog):
 
 
 def judge(design, layout, table, *, routed=None, options=None, catalog=None,
-          unit: str | None = None, only: str | None = None) -> Judged:
+          unit: str | None = None, only: str | None = None, _scope: bool = True) -> Judged:
     """Judge every net of a design on a layout against the ask table.
 
     ``routed`` (the router's result) and ``options`` let a shortfall be classed *limited by
     setting* (J3); without them the judge classes on the design's bounds alone.
+
+    With ``only`` (one net), the reading takes in that net's own pieces and the pieces they meet
+    (J7, ``scope.scoped``), and gives what the whole layout gives (``_scope=False`` reads the
+    whole layout: the debug check's other side).
     """
+    if not unit and _scope and _check_now():
+        return _checked("judge", lambda s: judge(design, layout, table, routed=routed,
+                                                 options=options, catalog=catalog, only=only,
+                                                 _scope=s), (only,))
     # TEST: J1 the three things, each failing alone
     # TEST: J2 J6 an unroutable net is a row and a finding; nothing raises
     # TEST: A7 the same tolerance in every comparison
@@ -63,16 +72,34 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     flat = flatmod.flatten(design, layout, table, unit, edges=_chosen(routed))
     if unit:
         flat = dataclasses.replace(flat, layout=_restrict(layout, unit, flat))
-    g = carriersmod.graph(flat.layout, cat)
-    lg = lanesmod.build(g, cat, flat)
-    leakmap = leaksmod.leaks(lg, flat)
-    long_runs = carriersmod.long_pipes(g, cat)
+    each = only is None and not unit and _scope
+    if only is not None and not unit and _scope:
+        # J7 (pass 46): one net's reading takes in its own pieces and the pieces they meet
+        fns = [fn for fn in flat.nets if only == fn.net or only in fn.parts]
+        flat, g, lg = _scoped(flat, layout, cat, fns)
+    elif each:
+        # J7 (pass 46): every net graded on its own scope, as its own reading is; the whole
+        # carrier graph is read only for what belongs to no net (a turned pair of the player's)
+        # and the lane graph only where a sushi belt's ends are found
+        g = carriersmod.graph(flat.layout, cat)
+        lg = None
+    else:
+        g = carriersmod.graph(flat.layout, cat)
+        lg = lanesmod.build(g, cat, flat)
+    if not each:
+        leakmap = leaksmod.leaks(lg, flat)
+        long_runs = carriersmod.long_pipes(g, cat)
     rows, nets, found, lines = [], [], [], []
     for fn in flat.nets:
         if only is not None and only != fn.net and only not in fn.parts:
             continue
-        net_rows, jn, fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), routed, options,
-                                  long_runs)
+        if each:
+            fl_n, g_n, lg_n = _scoped(flat, layout, cat, [fn])
+            net_rows, jn, fs = _grade(fl_n, lg_n, g_n, fn, leaksmod.leaks(lg_n, fl_n).get(
+                fn.net, ()), routed, options, carriersmod.long_pipes(g_n, cat))
+        else:
+            net_rows, jn, fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), routed,
+                                      options, long_runs)
         rows += net_rows
         nets.append(jn)
         found += fs
@@ -80,6 +107,8 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     if only is None and any(fn.sushi and not fn.fluid for fn in flat.nets):
         # N9 on the flat design: where a sushi belt ends, a buffer takes every item; a finding,
         # no verdict (J1's three things are unchanged)
+        if lg is None:
+            lg = lanesmod.build(g, cat, flat)
         found += sushi_ends(design, flat, find_ends(g, flat, lg, cat).rows, cat)
     stray = []
     if only is None:
@@ -95,6 +124,45 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
                   lines=tuple(lines))
+
+
+def _scoped(flat, layout, cat, fns):
+    """(flat, carrier graph, lane graph) of the scope of ``fns`` (J7): the flat design over the
+    scope's sub-layout. The whole layout's where the scope finds no fixed point."""
+    sc = scopemod.scoped(flat, layout, cat, fns)
+    if sc is None:
+        g = carriersmod.graph(flat.layout, cat)
+        return flat, g, lanesmod.build(g, cat, flat)
+    return sc.lanes.flat, sc.graph, sc.lanes
+
+
+class ScopeDiffers(AssertionError):
+    """The debug check (``FK_JUDGE_SCOPE_CHECK=1``): a scoped reading differs from the whole
+    reading of the same net (J7): the scope missed a piece the net meets."""
+
+
+def _checked(what, read, about):
+    """The debug check: ``read(True)`` (scoped) against ``read(False)`` (whole); the scoped
+    answer, or ``ScopeDiffers`` naming both."""
+    # TEST: J7 tests/test_judge_p46_scope.py the check passes on a scoped reading
+    _checking[0] = True
+    try:
+        a, b = read(True), read(False)
+    finally:
+        _checking[0] = False
+    if repr(a) != repr(b):
+        raise ScopeDiffers(f"{what} {about}: scoped {a!r} whole {b!r}")
+    _checks[0] += 1
+    return a
+
+
+#: how many readings the debug check compared (``_checked``)
+_checks = [0]
+_checking = [False]
+
+
+def _check_now() -> bool:
+    return not _checking[0] and scopemod.check_on()
 
 
 def _chosen(routed) -> dict:
@@ -116,7 +184,7 @@ def judge_net(design, layout, table, net: str, **kw) -> Judged:
     return judge(design, layout, table, only=net, **kw)
 
 
-def net_met(design, layout, table, net: str, *, catalog=None):
+def net_met(design, layout, table, net: str, *, catalog=None, _scope=True):
     """Is ``net`` met on ``layout``: routed, connected, leaking nothing and meeting its asks (J1,
     A4)? True, False, or None when the design has no net of that name (as ``judge_net`` gives
     no line for it). The same answer as reading the net's line of ``judge_net`` (the router's
@@ -126,13 +194,19 @@ def net_met(design, layout, table, net: str, *, catalog=None):
     For callers that ask only whether a net is met; the figures, findings and lines are
     ``judge_net``'s."""
     # TEST: A4 tests/test_judge_pass24_quick.py net_met equals judge_net's line, short or met
+    if _scope and _check_now():
+        return _checked("net_met", lambda s: net_met(design, layout, table, net, catalog=catalog,
+                                                     _scope=s), (net,))
     cat = _catalog(catalog)
     flat = flatmod.flatten(design, layout, table, None)
     fns = [fn for fn in flat.nets if fn.net == net]
     if not fns:
         return None
-    g = carriersmod.graph(flat.layout, cat)
-    lg = lanesmod.build(g, cat, flat)
+    if _scope:
+        flat, g, lg = _scoped(flat, layout, cat, fns)
+    else:
+        g = carriersmod.graph(flat.layout, cat)
+        lg = lanesmod.build(g, cat, flat)
     leakmap = leaksmod.leaks(lg, flat)
     long_runs = carriersmod.long_pipes(g, cat)
     _rows, jn, _fs = _grade(flat, lg, g, fns[0], leakmap.get(fns[0].net, ()), None, None,
@@ -140,7 +214,7 @@ def net_met(design, layout, table, net: str, *, catalog=None):
     return bool(jn.routed and jn.connected and not jn.leaks and jn.met)
 
 
-def net_carried(design, layout, table, net: str, *, catalog=None):
+def net_carried(design, layout, table, net: str, *, catalog=None, _scope=True):
     """Is ``net`` carried as it stands on ``layout`` (S2)? ``(loose, met)``: ``loose``, every
     driver reaches some consumer and every consumer is reached by some driver (N3 ``any``, the
     loosest reach: each input lane joined to an output lane); ``met``, ``net_met``'s answer (its
@@ -149,14 +223,20 @@ def net_carried(design, layout, table, net: str, *, catalog=None):
     for both."""
     # TEST: S2 tests/test_router_p39_already_routed.py the router lays nothing for a net carried
     #       as it stands, at each reach mode
+    if _scope and _check_now():
+        return _checked("net_carried", lambda s: net_carried(design, layout, table, net,
+                                                             catalog=catalog, _scope=s), (net,))
     cat = _catalog(catalog)
     flat = flatmod.flatten(design, layout, table, None)
     fns = [fn for fn in flat.nets if fn.net == net]
     if not fns:
         return None, None
     fn = fns[0]
-    g = carriersmod.graph(flat.layout, cat)
-    lg = lanesmod.build(g, cat, flat)
+    if _scope:
+        flat, g, lg = _scoped(flat, layout, cat, fns)
+    else:
+        g = carriersmod.graph(flat.layout, cat)
+        lg = lanesmod.build(g, cat, flat)
     ok, _missing = reachmod.connected(lg, fn)
     loose = ok
     if not ok or fn.sushi:
@@ -200,9 +280,11 @@ def part_carried(design, layout, table, unit: str, parts, *, catalog=None):
         area = set(a.cells(node)) if not hasattr(a, "tuple") else {
             (x, y) for x in range(a.tuple(node)[0], a.tuple(node)[2] + 1)
             for y in range(a.tuple(node)[1], a.tuple(node)[3] + 1)}
-        inside = {k for k, e in layout.entities.items()
-                  if all(c in area for c in layout.cells(cat, e))}
-        lay = layout.with_entities(remove=[k for k in layout.entities if k not in inside])
+        # the entities standing wholly inside the area, found by cell (pass 46: the layout's
+        # index, ``scope.index_of``; the same entities, in the layout's order)
+        idx = scopemod.index_of(layout, cat)
+        inside = {k for k in idx.on(area) if all(c in area for c in idx.cells[k])}
+        lay = scopemod._sub(layout, inside)
     flat = dataclasses.replace(flat, layout=lay)
     g = carriersmod.graph(lay, cat)
     lg = lanesmod.build(g, cat, flat)

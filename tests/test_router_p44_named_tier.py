@@ -4,8 +4,8 @@ The owner: "the script names one tier: width follows from that tier and the ask;
 only ever the script's choice; corpus round 4 is redefined". ``Effort.tier`` is one belt's name
 for a build, a module or a net; the router lays every new piece of the net at it (the lowest
 where none is named), reckons the width from it, and lays undergrounds of it. A list is refused.
-A named tier below the net's standing tier: the new pieces are laid at the standing tier and the
-row says so (``tests/test_router_p40_tier_floor.py``). Round 4 of the corpus names red. Also the
+A named tier below the net's standing tier: the new pieces are laid at the named tier and the row
+names both (card 0033, ``tests/test_router_p40_tier_floor.py``). Round 4 of the corpus names red. Also the
 coordinator's finding on pass 43: the "short at its standing tier" row is written only where the
 standing tier cannot carry the ask. No game.
 """
@@ -138,7 +138,10 @@ class RefusedSaysWhy(unittest.TestCase):
                 self.assertTrue(r.layout.route_of(x.net), x.net)
         rec = r.of("pu_")
         self.assertEqual(rec.state, "failed", rec)
-        self.assertIn("lane partner lds_", rec.reason)
+        # card 0032 (pass 46): the pair's outer parts are shut out of the module's box, so both
+        # lanes fail on their own, each saying it is held to and shut out of the box of c
+        self.assertIn("(M14)", rec.reason)
+        self.assertIn("area of c", rec.reason)
         self.assertEqual(j.of("pu_").cls, "limited-by-setting", j.lines)
         self.assertEqual(j.verdict.unresolved, 0, j.verdict.line())
 

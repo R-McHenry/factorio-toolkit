@@ -129,6 +129,14 @@ def route_module(source, kind, params=None, *, options: Options = Options(), com
                  stop=stop)
 
 
+def standing_tier(layout, net, catalog=None):               # -> belt name | None (P2)
+    """The belt tier ``net`` stands at in ``layout`` (its fastest belt's), for a build script to
+    read and name (card 0033; ``RouteRec.tier`` gives it for every routed net)."""
+    from .router.tiers import stands_at
+    from .facts.catalog import Catalog
+    return stands_at(layout, catalog if catalog is not None else Catalog.load(), net)
+
+
 judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the verdict (J1, J5)
 judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
 judge_net = _step("judge_net")(_judge.judge_net)            # B9

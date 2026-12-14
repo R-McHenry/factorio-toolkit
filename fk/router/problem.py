@@ -276,11 +276,16 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
     # two nets on the two lanes of one belt, laid by the search's pair job ``A|B`` (F1, H1)
     pairs = belt_pairs(design, gs, node)
+    seeded_groups = set()
     for g in gs:
         word = plan.word(g.name) if plan is not None else st.FRESH
         route = layout.route_of(g.name)
         mine = [e for e in route if e.owned_by != "player"]
         player = [e for e in route if e.owned_by == "player"]
+        if player:
+            # M14 (card 0032, not built for these): a group with route pieces of the player's
+            # keeps pass 44's cuts and is not shut out of boxes (``ground.pose``)
+            seeded_groups.add(g.name)
         if g.name in pairs:
             # one lane of a lane pair (F1) under the standing rules (S2, N6): a sorted GROW of
             # either lane goes to the search as a patch of the pair net ``A|B``, its pieces (the
@@ -383,14 +388,19 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         word0 = plan.word(g0.name) if plan is not None else st.FRESH
         own = frozenset(e.key for e in layout.route_of(g0.name) if e.owned_by != "player") \
             if word0 in (st.GROW, st.FRESH) else frozenset()
-        if own and not (len(parts) == 1 and parts[0][1] is g0):
+        if not (len(parts) == 1 and parts[0][1] is g0):
             # B9 (pass 44): a group cut at the player's belts whose own pieces stand at a
-            # module's port: each part is cut there too, and its inside part may be kept
+            # module's port: each part is cut there too, and its inside part may be kept.
+            # M14 (card 0032): a module that states an area is shut: each part is cut at its
+            # ports whether or not anything stands there
+            # (a group with seeds of the player's keeps pass 44's cut, only where its own pieces
+            # stand: its seeds go to the search under the group's name, and a part cut off them
+            # laid over them, the story's i7m3 at pass 46: found, not built)
             sub, nested_at = [], []
             for _b, gp in parts:
                 info = {}
                 got = _cut_modules(design, table, layout, gp, cellsets, own=own, info=info,
-                                   only_standing=True)
+                                   options=options, only_standing=g0.name in seeded_groups)
                 nested_at += [b in info.get("nested", ()) for b, _g in got]
                 sub.extend(got)
             if len(sub) > len(parts):
@@ -406,8 +416,9 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                     q for q in seen_at if design.ports.get(q) is not None
                     and design.ports[q].kind == "edge"}}
                 flat.__dict__.setdefault("_joint_ports", set()).update(joint)
-                inside_cands.extend(_inside_standing(design, table, layout, cat, g0, parts,
-                                                     joint, own, cellsets))
+                if own:
+                    inside_cands.extend(_inside_standing(design, table, layout, cat, g0, parts,
+                                                         joint, own, cellsets))
                 if nest:
                     nested_by[g0.name] = (g0, nest, [], before)
         elif len(parts) == 1 and parts[0][1] is g0:
@@ -416,7 +427,9 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             # the group's own pieces stand on the port's inside cell (a module routed alone and
             # pasted), it is cut there too, and the inside part may be kept (below)
             info = {}
-            parts = _cut_modules(design, table, layout, g0, cellsets, own=own, info=info)
+            parts = _cut_modules(design, table, layout, g0, cellsets, own=own, info=info,
+                                 options=options,
+                                 only_standing="seeded" if g0.name in seeded_groups else False)
             if info.get("nested"):
                 nested_by[g0.name] = (g0, info["nested"], [e for e in layout.route_of(g0.name)
                                                           if e.owned_by != "player"], None)
@@ -480,6 +493,12 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     for base, g0, g in work:
         if base != g0.name:
             out.parts[base] = g0.name
+        # M14 (card 0032): the modules each part's nets are written in (``ground.pose`` shuts a
+        # box to a part none of whose nets is written inside it)
+        if g0.name in seeded_groups:
+            flat.__dict__.setdefault("_unshut", set()).add(base)
+        flat.__dict__.setdefault("_part_scopes", {})[base] = frozenset(
+            design.nets[p].scope for p in g.parts if p in design.nets)
         flat.__dict__["_part"] = base
         problems, chosen, is_joined, ends, belt_ends, carrier_ends = _pose_ends(
             design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, taken_by_edges,

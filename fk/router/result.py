@@ -33,6 +33,9 @@ class RouteRec:
     edges: tuple = ()               # ((port path, Edge), ...): the edges chosen for unpinned ports (G14)
     posed: bool = True              # False: the net never reached the search (its ends could not
                                     # be made), so no setting would change it (J3)
+    tier: str = ""                  # the belt tier its net stands at in the routed layout, its
+                                    # fastest belt's ("" where none): for the script to read and
+                                    # name (P2, card 0033)
 
 
 @dataclass(frozen=True)
