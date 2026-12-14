@@ -139,6 +139,7 @@ Decisions:
 - (Rory, here, 12-14, release work) "Lets try to aim for an order of core, then library, then build script and avoid too much testing and tuning until a first pass goes over them all." The list is the table `C:\Users\Admin\zybo\factorio-design\assessment-20261213\V5-FEATURES-WHERE-THEY-LIVE.md`: core (tech-cost facts, space-platform facts and placement, catalog tools for another mod set), then library (combinator modules: stock against a bill, makers and sinks gated on stock), then build script (a module built and tested alone, net edits on paper, turn and golden checks; bills and quality calculators undecided). Pass 48 (core) started.
 - (Rory, here, 12-14, hierarchy) "for the heiarchical routing, I had another session look over and discussed and I think the issue is the heirarchy is not respected in layout and the whole thing comes thrgough each step. Can maybe have one worker take this on in paralel". The analysis he pasted: each part's routing and checking should take only what that part touches (a module's inside: its own area; an outer leg: its corridor; the rest only as blocked cells); a copy pasted from a module already judged complete carries that verdict and needs only its ports checked against the outer legs; reading the layout once per step is a smaller fix of the same fault. Pass 46 (the judge's readings) is re-aimed from a whole-layout cache to scoped readings with the carried verdict.
 - (12-14, the overseer's check of `af4ee9f` on the 2-copy green-chain bay; its findings) hierarchy by script confirmed: complete flat and by script, 388 pasted pieces unchanged, outer legs end outside their ports. NEW: the box is shut one way only. An OUTER leg may cross a module's box: the outer copper leg has 37 of its 69 pieces inside a module's box (tunnelling under its furnaces and out the south wall to its port); flat at round 5 both ore legs enter through the wall and the ports go unused; the judge raises nothing. M14 blocks the outside to the inside part; whether a box is shut to belts from outside is card 0032's question (open). By script lays 58 more pieces than flat (650 against 592) at 2 copies. The judge's share of time is 75-79% at 2 copies, 87-95% at 8. Card 0033 (a named tier below a net's standing tier) is open.
+- (Rory, docket card 0033, 12-14) a named tier below the net's standing tier: "As named: the router lays the tier the script named, slower than what stands; the judge reports the net where that is short"; "It should be easy for the agent to choose either and be informed if one makes it short". Against what pass 44 built (new pieces at the standing tier). Given to pass 46: lay exactly the tier named (unnamed = the lowest), the row names both tiers when they differ, the tier a net stands at is readable by the script, a net short for it is reported with figures; pass 44's P2 floor sentence comes out. The story may be affected where it grows a red net with no tier named: to be reported, then fixed in the story. Card 0032 is open.
 
 ## Shape
 
@@ -3891,3 +3892,69 @@ readings 11.3, 592 pieces) / script 15.2 (inner 4.1, search 2.4, readings 12.0, 
 342.3 (36.0, 299.3, 2368) / script 259.1 (inner 7.2, 5.6, 245.4, 2600). All complete, every pasted
 piece kept. The script buys back the search (36 -> 6 s at 8) but the judge's whole-layout readings
 are 87-95% of the wall either way: hierarchy does not pay until the readings pass.
+
+## Pass 48: core first pass (tech cost, platforms, catalog tools)
+
+Every game read below ran in a private planner game (`fk.planner.game`, the `lab` force with every
+technology researched, base + elevated-rails + quality + space-age, Factorio 2.1.27) under
+`C:\fk\.game\facts48\*`, on OS-free ports, stopped by its pid; no handler registered; each RCON
+call under 5 s. One shared helper, `tools\factgame.py` (options, the game, where to write).
+
+- **Tech cost (F4, new).** `tools\read_research.py` (5 s) re-read `prototypes.technology` into
+  `fk\facts\data\research.json`: prerequisites and the three hand/belt bonuses identical to the
+  stored file for all 277 technologies (force none 1/1/1, all 4/12/4 unchanged); added `unit`
+  (count or `count_formula`, `time` = research_unit_energy / 60, `ingredients`), `trigger` (32
+  trigger technologies: craft-item with item and count, mine-entity with `entities`, build-entity,
+  capture-spawner, create-space-platform), `unlocks`, `level`/`max_level` ("infinite"),
+  `upgrade`. Reader `fk\facts\research.py` (`cost`, `technologies`, `prerequisites`,
+  `unlocked_by`); `fk.api.tech_cost`, `fk.api.technologies`. A total over prerequisites is not
+  written (the script's sum). An infinite level's count is the game's formula evaluated in Python
+  (arithmetic only, checked by a regex).
+- **Platforms (Z7, Z8, Z9, new).** `tools\read_platform.py` (7 s) -> `fk\facts\data\platform.json`.
+  Measured: tiles `space-platform-foundation` (ground_tile) and `empty-space`; the starter pack
+  lays the 8x8 hub and a 10x10 of foundation; platform properties pressure 0, gravity 0, magnetic
+  0, day-night 0; every placeable entity's `surface_conditions`, checked with `can_place_entity`
+  (manual) on open foundation on the platform and on the lab surface: no entity stood against its
+  conditions (refused for other reasons: 12 on the platform, 22 on the lab, e.g. drills, offshore
+  pump, rails, a second hub); on empty space only the two robots were allowed. Edge rules from
+  `tile_buildability_rules`, turned into cells per direction and checked by laying the predicted
+  tiles and flipping each window cell alone (both margins): thruster (4x5, does not turn:
+  `supports_direction` false, the game keeps the north rule whatever it is told) body on
+  foundation, 4x88 cells behind it (south) empty: 0 disagreements in 1536 flips; asteroid
+  collector (3x3, turns) its middle and back rows on foundation, its front row and 3 beyond empty:
+  0 disagreements at every direction. Code: `fk\facts\platform.py` (`allowed_on`, `unmet`,
+  `platform_only`, `edge_rule`, `refusals`), `fk\terrain\platform.py` (a platform's ground with no
+  game), `Terrain.properties` (file line `property NAME VALUE`, read with every terrain read; a
+  game that does not answer gives none), the `ground` check in `fk\build\checks.py`
+  (`ground_findings`; `checks(..., ground=)`, nothing without ground handed over), api
+  `platform_ground`, `foundation_of`, `empty_space_of`, `surface_allows`, `edge_rule`,
+  `check_ground`. Decided where the spec was silent: the ground check also reports a cliff under a
+  footprint (Z6 holds it for every kind); a thruster given a direction is a `turned` finding.
+  Stubbed: `platform.foundation_over_rule` (foundation laid later into an edge rule's empty cells:
+  the prototypes say `remove_on_collision`; not measured), and the platform's own rules for laying
+  foundation only next to what stands (the prototype's `fkcore\platform.py` had them unmeasured;
+  not carried).
+- **Catalog tools (F3, new).** One selection mechanism, the data set: `fk\facts\pack.py`. The base
+  data set is `fk\facts\data`; `--set NAME` writes `fk\facts\data\packs\NAME`, `FK_PACK=NAME`
+  selects it; a file a named set lacks is the base's (`pack.missing()` lists them). Every reader
+  now goes through `pack.path` (`force.py`, `game\swaps.py`, `layout\blueprint.py`,
+  `catalog.MODULE_INVENTORY_PATH` were hard-coded). Not changed (router, another worker's):
+  `fk\router\search\widebal.py` reads `facts\data\balancers` by a fixed path. Tools carried by
+  Sonnet from the prototype and run once into `.game\facts48\out*` (stored files not overwritten):
+  `read_catalog.py` (+ `lua\dump_catalog.lua`; catalog.json, fluidboxes.json, 3-4 s),
+  `read_facts.py` (+ `lua\read_facts.lua`; facts.json, prototype-types.json, replace-groups.json,
+  widens catalog.json; run read_catalog first, 3-8 s), `read_blueprint_fields.py`, `learn.py` +
+  `fk\facts\learn.py` (catalog learn into an overlay `learned.json`). Diff against the stored
+  files: blueprint_fields, prototype-types, replace-groups identical but the `source` text;
+  facts.json differs in version 2.1.25 -> 2.1.27, mods, notes; catalog.json (stored 2.0.77)
+  differs in about 740 places: 63 recipe categories (2.1 gives several, `electronics` is gone:
+  accumulator is crafting + electromagnetics), recycling energies, recipes added and removed
+  (molten-iron/-copper gone, iron-/copper-ore-melting new), tree-plant 2x2, exact doubles for
+  collision boxes, extra fields; fluidboxes.json: the pumpjack's output positions per direction
+  (the game gives [1,-1],[1,1],[-1,1],[-1,-1]; stored [1,-1],[1,-1],[-1,1],[-1,1], likely a hand
+  error), and its measured `recipes`/`checked` sections cannot be re-read (2.1 has no
+  LuaEntity.fluidbox), so the tool carries them from the target folder. Decided: a catalog recipe
+  row now carries `categories` (all of them) beside `category` (the first), and the furnace-input
+  rule in `catalog.py` takes any of them; `enabled` is the prototype's (enabled from the start),
+  not a force's (the stored 2.0.77 file had a game force's, 430 of 659). Not decided (the owner's):
+  replacing the stored 2.0.77 catalog and fluid boxes with the 2.1.27 read.
