@@ -23,7 +23,7 @@ layout layout.fkp
 research none
 round 2
 game 2.1.27
-digest 4d8bfabb79aab6a1
+digest fcf183894fb2ffb9
 own box1.fill 7.2722
 score box1.fill 0.987
 reason 2026-12-12 | plates ask 7.5/s to 7.2/s at box1 | Lua mode makes 7.28/s of the 7.5/s the 24 furnaces nominally make (the three ore chests and the coal chest are metered at exactly the furnaces' need), so the ask is short by design (C4)
@@ -34,3 +34,4 @@ reason 2026-12-13 | round 2 to 4, layout withdrawn: not admitted | the judge no 
 reason 2026-12-13 | round 4 to 2, re-admitted | the judge's busy-lane rule now gives hands of one kind at full pace the lane's room (the game: ore3 2.5/s onto the 5.0/s lane); the 94% of oracle pass 15 was a measurement taken while the stack still filled with coal, not the round-4 layout
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.7%)
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
+reason 2026-12-14 | SmeltPair's north and south feed edges given their own port names (ore_n_*, fuel_n_*, ore_s_*, fuel_s_*), the nets and the Stack's along= renamed with them | the two edges' ports had one name and only the last written stood, so the north line had no port; shown by the shut box (M14, M16: port-twice); asks unchanged, complete from round 2 as before; stored layout and score stale
