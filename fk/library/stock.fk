@@ -39,6 +39,11 @@
 # - run a reader part of the time while the game runs (the run-time counterpart of `duty=`):
 #   `Duty`.
 #
+# The same question asked from outside: a plan's `have ITEM >= N` (K16) reads the networks'
+# stock from the planner at each look, to decide when the plan acts (paste the next stage once
+# its items are in). The modules here decide inside the game, while it runs, with no plan
+# watching: a factory built from a plan keeps working the same way on a live game.
+#
 # What is not here: a hand gated by two conditions at once (stock and a duty, say) needs one
 # more decider joining the two signals; the game's condition reads one signal.
 

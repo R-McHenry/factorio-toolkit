@@ -31,6 +31,7 @@ import time
 from . import link
 
 __all__ = ["Server", "ServerError", "default_factorio", "free_port", "alive", "kill", "game_root",
+           "image_of", "runs_game",
            "STEAM_EXE", "NO_WINDOW", "BUILT_IN"]
 
 STEAM_EXE = r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe"
@@ -94,6 +95,46 @@ def alive(pid) -> bool:
         return True
     except OSError:
         return False
+
+
+def image_of(pid) -> str | None:
+    """The executable process ``pid`` runs, or None where it cannot be told."""
+    if not pid:
+        return None
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, int(pid))        # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return None
+        try:
+            buf = ctypes.create_unicode_buffer(1024)
+            size = wintypes.DWORD(len(buf))
+            ok = k.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(size))
+            return buf.value if ok else None
+        finally:
+            k.CloseHandle(h)
+    try:
+        return os.readlink(f"/proc/{int(pid)}/exe")
+    except OSError:
+        return None
+
+
+def runs_game(pid, exe: str | None = None) -> bool:
+    """Whether process ``pid`` runs and is the game: ``exe``'s executable where it is given,
+    else one named factorio. A pid the system has since given to another program is not the
+    game, so a server's old state file never holds a folder or has another program killed.
+    Where the executable cannot be read, a live pid counts."""
+    if not alive(pid):
+        return False
+    img = image_of(pid)
+    if img is None:
+        return True
+    name = os.path.basename(img).lower()
+    if exe:
+        return name == os.path.basename(exe).lower()
+    return name.startswith("factorio")
 
 
 def kill(pid, wait_s: float = 10.0) -> bool:
@@ -173,13 +214,14 @@ class Server:
 
     def read_state(self) -> dict | None:
         """``state.json`` (the pid and ports of the server last started here) while that process
-        still runs, else None."""
+        still runs and is the game, else None: a pid the system has given to another program
+        since does not count (``runs_game``)."""
         try:
             with open(self.state_path, encoding="utf-8") as f:
                 st = json.load(f)
         except (OSError, ValueError):
             return None
-        return st if alive(st.get("pid")) else None
+        return st if runs_game(st.get("pid"), st.get("exe")) else None
 
     # -- files ---------------------------------------------------------------------------------
     def write_files(self):
@@ -266,7 +308,7 @@ class Server:
                                          stdin=subprocess.DEVNULL, creationflags=NO_WINDOW)
         finally:
             log.close()
-        self.state = {"pid": self.proc.pid, "port": port, "rcon_port": rcon_port,
+        self.state = {"pid": self.proc.pid, "exe": self.exe, "port": port, "rcon_port": rcon_port,
                       "save": os.path.splitext(os.path.basename(save))[0] if save else None}
         with open(self.state_path, "w", encoding="utf-8") as f:
             json.dump(self.state, f)
