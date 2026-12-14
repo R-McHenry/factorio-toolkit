@@ -37,6 +37,9 @@ and agents learn the duties from the rate planner.
 game the toolkit offers plan commands and nothing that chains them: no script polls or drives a
 live game.
 
+**What a build script can do stays in the build script.** A feature goes into the core only
+when a script, a library file or a plan line cannot carry it.
+
 **The toolkit does not bend to make one design work.** A thing the story or a corpus entry
 needs goes in only if a second, different design would want it in the same form.
 
