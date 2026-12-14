@@ -184,15 +184,24 @@ from .planner.record import (PlayRecord, ActionRow, IntervalRow, ViewRow,  # noq
                              Comparison as PlayComparison, INTERVAL_TICKS as _INTERVAL)
 
 
-def start_planner(folder, *, map_file=None, factorio=None):    # -> PlannerGame (K10)
+def start_planner(folder, *, map_file=None, factorio=None, kickoff=None, map_gen=None,
+                  kit=None):                                # -> PlannerGame (K10)
     """Start the planner, a private game of the run (K10): a headless server with its write-data
     in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default
     ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a
     lab surface on a force of its own, everything researched). ``factorio``: the executable
     (default env ``FK_FACTORIO`` or the Steam install). The game's ``stop()`` stops it; the
-    script that started it stops it."""
+    script that started it stops it.
+
+    ``kickoff`` (True, or a map seed): begin fresh instead, where the folder has no start yet: a
+    new nauvis from ``map_gen`` (a dict of map-gen settings; default the library's
+    ``kit/map-gen.json``), nothing researched, saved as ``bare``, then the kit set up by the Lua
+    file ``kit`` (default the library's ``kit/kickoff.lua``) and saved as ``start``; the game's
+    ``kickoff_report`` says what the kit built and what failed. Later starts of the folder begin
+    from that ``start``; a plan's ``from start`` plays from it."""
     from .planner import game as _pgame
-    return _pgame.start(folder, map_file=map_file, factorio=factorio)
+    return _pgame.start(folder, map_file=map_file, factorio=factorio, kickoff=kickoff,
+                        map_gen=map_gen, kit=kit)
 
 
 def attach_planner(folder, *, factorio=None):               # -> PlannerGame

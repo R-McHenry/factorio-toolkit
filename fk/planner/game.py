@@ -11,6 +11,12 @@ Its files are in ``<folder>/planner``: ``config.ini``, ``server-settings.json``,
 write-data: ``saves/``, ``mods/``, ``script-output/``). A save state ``NAME`` is
 ``write/saves/NAME.zip``, with the game folder's record kept beside it as ``NAME.record.jsonl``
 and put back when it loads (X17).
+
+A planner started with ``kickoff`` begins fresh (K10): a new nauvis from map-gen settings and a
+seed, nothing researched (the ``fk-fresh`` scenario), saved as ``bare``; then the kit is set up
+by one generic Lua call (a Lua file: the library's ``kit/kickoff.lua`` unless another is given)
+and the result saved as ``start``. ``world.json`` beside the server's files says which surface
+and force the planner plays on, and how it was started; ``attach`` and a later ``start`` read it.
 """
 from __future__ import annotations
 
@@ -25,7 +31,8 @@ from ..game.game import Game
 from ..game.server import Server, alive as _alive, default_factorio
 from ..report import Misuse
 
-__all__ = ["PlannerGame", "start", "attach", "running", "default_factorio", "MAX_SPEED"]
+__all__ = ["PlannerGame", "start", "attach", "running", "default_factorio", "MAX_SPEED",
+           "read_world", "kickoff_map_gen", "run_kit", "KIT_LUA", "KIT_MAP_GEN"]
 
 #: the planner's speed when it starts: as fast as the machine allows
 MAX_SPEED = 1000
@@ -33,6 +40,16 @@ BOOT_S = 90
 STEAM_EXE = srv.STEAM_EXE
 #: the planner's own scenario, in ``fk/planner/scenario``
 SCENARIO = "fk-planner"
+#: the scenario of a planner started fresh: the map-gen settings' nauvis and nothing else
+FRESH_SCENARIO = "fk-fresh"
+#: a fresh start's map-gen settings and kit setup, unless others are given: library files a
+#: player copies to change (``fk/library/kit``)
+KIT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library",
+                       "kit")
+KIT_LUA = os.path.join(KIT_DIR, "kickoff.lua")
+KIT_MAP_GEN = os.path.join(KIT_DIR, "map-gen.json")
+#: a new map takes longer to answer than a save does: the starting area is generated first
+FRESH_BOOT_S = 240
 #: the game's own mods, on or off in a mod list, never in a mods folder
 BUILT_IN = ("base", "elevated-rails", "quality", "space-age")
 _NO_WINDOW = srv.NO_WINDOW
@@ -43,6 +60,8 @@ class PlannerGame(Game):
 
     #: a paste or place on the planner builds at once, at no cost, when asked (K13)
     free = True
+    #: what the kit printed when the planner began from a kickoff (K10), else None
+    kickoff_report = None
 
     def __init__(self, rcon, folder: str, surface: str = "lab", force: str = "lab", *,
                  root: str | None = None, exe: str | None = None):
@@ -106,7 +125,7 @@ class PlannerGame(Game):
     def version(self) -> str:
         return self.lua("rcon.print(helpers.game_version or game.active_mods['base'])").strip()
 
-    def _boot(self, name: str, scenario: str | None = None):
+    def _boot(self, name: str, scenario: str | None = None, boot_s: float = BOOT_S):
         """The server from save state ``name`` (or, with ``scenario``, from that scenario of
         ``write/scenarios``), paused, at full speed."""
         if not self.exe or not os.path.exists(self.exe):
@@ -117,7 +136,7 @@ class PlannerGame(Game):
         try:
             self.rcon = self.server.start(
                 save=None if scenario else self.save_path(name), scenario=scenario,
-                boot_s=BOOT_S, probe="game.tick_paused = true game.speed = "
+                boot_s=boot_s, probe="game.tick_paused = true game.speed = "
                 f"{MAX_SPEED} rcon.print(game.tick)")
         except srv.ServerError as exc:
             raise link.LinkError(str(exc)) from None
@@ -227,24 +246,127 @@ class PlannerGame(Game):
             self.server.stop()
 
 
+def _world_path(root: str) -> str:
+    return os.path.join(root, "world.json")
+
+
+def read_world(folder: str) -> dict | None:
+    """``<folder>/planner/world.json``: the surface and force the planner plays on and how it
+    was started (``{"surface", "force", "kickoff": {"seed", "kit", "report"}}``), or None for a
+    planner started before the file or from the lab scenario."""
+    try:
+        with open(_world_path(os.path.join(os.path.abspath(folder), "planner")),
+                  encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def kickoff_map_gen(seed=None, map_gen: dict | None = None) -> dict:
+    """The map-gen settings of a fresh start: ``map_gen`` (default the library's
+    ``kit/map-gen.json``) with ``seed`` in place of its own where one is given."""
+    if map_gen is None:
+        with open(KIT_MAP_GEN, encoding="utf-8") as f:
+            map_gen = json.load(f)
+    gen = dict(map_gen)
+    if seed is not None and seed is not True:
+        if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed < 2 ** 32:
+            raise Misuse(f"a map seed is a whole number from 0 to 2^32-1, got {seed!r}")
+        gen["seed"] = seed
+    return gen
+
+
+def run_kit(game, kit: str | None = None) -> dict:
+    """Set the kit up on ``game`` (a fresh map): the Lua file ``kit`` (default the library's
+    ``kit/kickoff.lua``) run once as a generic Lua call (X14, logged as any write, X16). -> the
+    JSON it printed: ``ok``, ``failed`` (what it could not place, and where), what it built."""
+    from ..game import write as gwrite
+    path = kit or KIT_LUA
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    ch = gwrite.lua(game, text)
+    line = ch.lines[-1] if ch.lines else ""
+    try:
+        rep = json.loads(line)
+    except ValueError:
+        return {"ok": False, "failed": [], "why": f"the kit printed no report: {line[:300]!r}"}
+    if not isinstance(rep, dict):
+        return {"ok": False, "failed": [], "why": f"the kit printed no report: {line[:300]!r}"}
+    for k in ("failed", "short"):
+        if rep.get(k) == {}:            # Lua's empty table reads as an empty object
+            rep[k] = []
+    return rep
+
+
+def _kickoff(g: PlannerGame, seed, map_gen, kit) -> PlannerGame:
+    """A fresh map from the ``fk-fresh`` scenario saved as ``bare``, the kit set up on it, and
+    the result saved as ``start`` (K10). The planner is left running at ``start``."""
+    gen = kickoff_map_gen(seed, map_gen)
+    g.surface, g.force = "nauvis", "player"
+    g.server.scenario_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenario",
+                                         FRESH_SCENARIO)
+    g.server.scenario = FRESH_SCENARIO
+    g.server.map_gen = gen
+    g.server.write_files()
+    g._boot("bare", scenario=FRESH_SCENARIO, boot_s=FRESH_BOOT_S)
+    # every later start or load is from a save: the scenario and the map-gen settings are done
+    g.server.scenario_dir = g.server.scenario = g.server.map_gen = None
+    try:
+        g.save("bare")
+        g._note_save("bare")
+        report = run_kit(g, kit)
+        world = {"surface": g.surface, "force": g.force,
+                 "kickoff": {"seed": gen.get("seed"), "kit": os.path.abspath(kit or KIT_LUA),
+                             "report": report}}
+        with open(_world_path(g.root), "w", encoding="utf-8") as f:
+            json.dump(world, f, indent=1)
+        g.save("start")
+        g._note_save("start")
+    except BaseException:
+        g.stop()
+        raise
+    g.kickoff_report = report
+    return g
+
+
 def start(folder: str, *, map_file: str | None = None, factorio=None,
-          surface: str = "lab", force: str = "lab") -> PlannerGame:
+          surface: str | None = None, force: str | None = None, kickoff=None,
+          map_gen: dict | None = None, kit: str | None = None) -> PlannerGame:
     """Start the planner from the run's own map at its first tick (K10): a headless server in
     ``<folder>/planner`` on local ports, with time stopped. ``map_file`` is the run's map (a save
     zip), default ``<folder>/map.zip``; where the run has none the planner's own scenario
     (``fk/planner/scenario/fk-planner``: a ``lab`` surface on a ``lab`` force) is started and
     saved as the first state. ``factorio`` is the executable, default env ``FK_FACTORIO`` or the
-    Steam install."""
+    Steam install.
+
+    ``kickoff`` (True, or a map seed): begin fresh where the planner has no ``start`` yet: a new
+    nauvis from ``map_gen`` (default the library's ``kit/map-gen.json``, its seed replaced by
+    ``kickoff`` when that is a number), nothing researched, saved as ``bare``; then the kit (the
+    Lua file ``kit``, default the library's ``kit/kickoff.lua``) set up on it and saved as
+    ``start``. The game's ``kickoff_report`` is what the kit printed. Where ``start`` exists the
+    planner starts from it, as always. ``surface`` and ``force`` default to what ``world.json``
+    says, else ``lab``."""
     exe = factorio or default_factorio()
     root = os.path.join(os.path.abspath(folder), "planner")
     os.makedirs(root, exist_ok=True)
-    g = PlannerGame(None, os.path.abspath(folder), surface, force, root=root, exe=exe)
+    world = read_world(folder) or {}
+    g = PlannerGame(None, os.path.abspath(folder), surface or world.get("surface", "lab"),
+                    force or world.get("force", "lab"), root=root, exe=exe)
+    g.kickoff_report = (world.get("kickoff") or {}).get("report")
     st = g._state()
     if st is not None:
         raise Misuse(f"the planner of {folder} is already running (pid {st['pid']}): attach() "
                      "to it, or stop it first")
     g.server.write_files()
     src = map_file or os.path.join(folder, "map.zip")
+    if kickoff is not None and kickoff is not False:
+        if map_file:
+            raise Misuse("start: a kickoff makes its own map; give map_file or kickoff, not both")
+        if not os.path.exists(g.save_path("start")):
+            return _kickoff(g, kickoff, map_gen, kit)
+        if not world.get("kickoff"):
+            raise Misuse(f"start: the planner of {folder} has a start that was not a kickoff; "
+                         "a kickoff needs a folder of its own")
     if not os.path.exists(g.save_path("start")):
         if os.path.exists(src):
             shutil.copyfile(src, g.save_path("start"))
@@ -279,12 +401,16 @@ def running(folder: str) -> dict | None:
     return Server(os.path.join(os.path.abspath(folder), "planner")).read_state()
 
 
-def attach(folder: str, *, factorio=None, surface: str = "lab",
-           force: str = "lab") -> PlannerGame:
-    """A handle on the planner of ``folder`` that is already running."""
+def attach(folder: str, *, factorio=None, surface: str | None = None,
+           force: str | None = None) -> PlannerGame:
+    """A handle on the planner of ``folder`` that is already running. ``surface`` and ``force``
+    default to what ``world.json`` says, else ``lab``."""
     root = os.path.join(os.path.abspath(folder), "planner")
-    g = PlannerGame(None, os.path.abspath(folder), surface, force, root=root,
+    world = read_world(folder) or {}
+    g = PlannerGame(None, os.path.abspath(folder), surface or world.get("surface", "lab"),
+                    force or world.get("force", "lab"), root=root,
                     exe=factorio or default_factorio())
+    g.kickoff_report = (world.get("kickoff") or {}).get("report")
     st = g._state()
     if st is None:
         raise Misuse(f"the planner of {folder} is not running (start it)")
@@ -298,4 +424,6 @@ def attach(folder: str, *, factorio=None, surface: str = "lab",
 # TEST: K10 the live game's save and process are untouched by a play
 # TEST: K11 the same save and actions give the same game (compare two readings)
 # TEST: K12 save, load and list by name
+# TEST: K10 a kickoff start is a fresh nauvis, nothing researched but the kit's, with the kit set
+#       up, saved as bare and start; a second start begins from start
 # TEST: K13 fk.game.read and every fk.game.write call run on a PlannerGame unchanged
