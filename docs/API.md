@@ -42,6 +42,118 @@ route_net(design, layout, table, net: str, *, units=(), records=(), options: Opt
 
 Route one net on ``layout``, leaving every other route as it stands.
 
+### `judge`
+
+```python
+judge(design, layout, table, *, routed=None, options=None, catalog=None, unit: str | None = None, only: str | None = None) -> Judged
+```
+
+Judge every net of a design on a layout against the ask table.
+
+### `judge_unit`
+
+```python
+judge_unit(design, layout, table, unit: str, **kw) -> Judged
+```
+
+Judge one unit alone, on the same basis as in place (A8, B9).
+
+### `judge_net`
+
+```python
+judge_net(design, layout, table, net: str, **kw) -> Judged
+```
+
+Judge one net (B9). The router's own test of a standing route (S2).
+
+### `ends`
+
+```python
+ends(design, layout, table=None, *, catalog=None) -> Ends
+```
+
+Find every end and report it (E1).
+
+### `cover_power`
+
+```python
+cover_power(layout, targets=None, *, ids=None, pole='small-electric-pole', standing=(), switches=(), keep_off=frozenset(), name='power', catalog=None) -> Cover
+```
+
+Lay poles so every target on the grid is in a pole's supply area (Q4): what runs on electricity and what feeds it (a generator, a solar panel, an accumulator, an energy interface: ``areas.on_the_grid``), so a factory's source stands on its network.
+
+### `cover_robots`
+
+```python
+cover_robots(layout, mode=None, targets=None, *, roboport='roboport', standing=(), keep_off=frozenset(), name='robots', catalog=None) -> Cover
+```
+
+Lay roboports for ``mode``. ``standing`` roboports are worked around and counted (Q3).
+
+### `cover_beacons`
+
+```python
+cover_beacons(layout, wants, *, beacon='beacon', modules=(), standing=(), keep_off=frozenset(), name='beacons', catalog=None) -> Cover
+```
+
+Lay beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing`` beacons are worked around and counted (Q3).
+
+### `lay_wires`
+
+```python
+lay_wires(design, layout, *, pole='small-electric-pole', keep_off=frozenset(), ride=False, span=None, ride_off=None, catalog=None) -> Wired
+```
+
+Lay every wire of the design onto a layout.
+
+### `checks`
+
+```python
+checks(design, layout, *, run=None, catalog=None) -> Checked
+```
+
+Run the named checks (default: every one of ``CHECKS``) and gather their findings.
+
+### `patch`
+
+```python
+patch(layout, design, name: str, *, module: str, cell=None, expect: str | None = None, targets=None, set=None, replace=None, remove: bool = False, catalog=None) -> Patched
+```
+
+Apply one patch to a layout: one step, whatever the number of its targets.
+
+### `write_layout`
+
+```python
+write_layout(layout, path: str, *, catalog=None) -> Written
+```
+
+Write a layout's canonical text to ``path``. Raises ``InvariantError`` for a layout that breaks an invariant: the only thing that stops a build by itself (I1, J6).
+
+### `picture`
+
+```python
+picture(layout, path: str, *, design=None, box=None, zoom: int = 64, margin: int = 2, terrain=None, empty: bool = False, catalog=None, factorio: str | None = None) -> Picture
+```
+
+Draw a layout and write an image file (``.png`` or ``.jpg``).
+
+### `ratio`
+
+```python
+ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=(), mining_productivity: int = 0, catalog=None) -> Ratio
+```
+
+The machines and raw inputs ``rate`` items per second of ``item`` takes.
+
+### `rate_plan`
+
+```python
+rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) -> RatePlan
+```
+
+The planned rate of every machine connection of ``design`` in steady state, its outputs taken at their asks (K24, O7). ``table``: the design's ask table (default ``asks(design)``); ``outputs``: {sink port: rate} in place of the table's figures (to plan a design at the rate it makes rather than the rate it asks); ``layout``: the entities (default the design's).
+
 ## Checks as calls (B10, Q11)
 
 ### `check_power`
@@ -891,7 +1003,6 @@ The contents of a terrain file, as documented data (Z3, B18). Cells are ``(x, y)
 | `rocks` | `object` | `None` |
 | `nests` | `object` | `None` |
 | `ungenerated` | `frozenset` | `frozenset()` |
-| `properties` | `object` | `None` |
 
 ### `Ratio`
 
@@ -1226,14 +1337,6 @@ attach_planner(folder, *, factorio=None)
 
 A handle on the planner of ``folder`` that is already running (``fk sim start``).
 
-### `check_ground`
-
-```python
-check_ground(layout, ground, catalog=None)
-```
-
-Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4).
-
 ### `cliff_blocks`
 
 ```python
@@ -1250,14 +1353,6 @@ compare_plays(a, b)
 
 Two plays' records compared: each named action's done times, and each item's totals at the same game times.
 
-### `edge_rule`
-
-```python
-edge_rule(name, d=0)
-```
-
-The cells, relative to ``name``'s origin cell facing ``d``, that must be foundation and that must be empty space: the thruster's and the asteroid collector's measured rules.
-
 ### `elaborate`
 
 ```python
@@ -1265,22 +1360,6 @@ elaborate(source, params=None, **kw)
 ```
 
 ``fk.design.elaborate.elaborate`` as a step. ``module=KIND`` (B9): the module kind alone, its body the top level in its own frame, ``params`` its parameters.
-
-### `empty_space_of`
-
-```python
-empty_space_of(terrain)
-```
-
-The empty-space cells of a terrain.
-
-### `foundation_of`
-
-```python
-foundation_of(terrain)
-```
-
-The foundation cells of a platform's terrain (every buildable cell of a planet's).
 
 ### `functools`
 
@@ -1293,14 +1372,6 @@ parse_plan(text)
 ```
 
 A plan from its text. A wait that nothing waits on is refused before anything runs (K5): ``PlanError`` names the line and what to write instead.
-
-### `platform_ground`
-
-```python
-platform_ground(foundation, box=None, *, hub=None)
-```
-
-A platform's ground as data, with no game: ``foundation`` cells foundation, every other cell of ``box`` empty space, the platform's surface properties; ``hub`` (an origin cell) adds the starter pack's foundation round a hub (``fk.terrain.platform``).
 
 ### `play`
 
@@ -1353,34 +1424,10 @@ One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path)
 ### `start_planner`
 
 ```python
-start_planner(folder, *, map_file=None, factorio=None, kickoff=None, map_gen=None, kit=None)
+start_planner(folder, *, map_file=None, factorio=None)
 ```
 
 Start the planner, a private game of the run (K10): a headless server with its write-data in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a lab surface on a force of its own, everything researched). ``factorio``: the executable (default env ``FK_FACTORIO`` or the Steam install). The game's ``stop()`` stops it; the script that started it stops it.
-
-### `surface_allows`
-
-```python
-surface_allows(name, surface='space-platform')
-```
-
-Whether entity ``name``'s surface conditions hold on ``surface``: ``space-platform``, a planet's name or a properties dict (a terrain's ``properties``). Measured in the game.
-
-### `tech_cost`
-
-```python
-tech_cost(name, level=None)
-```
-
-What researching technology ``name`` takes, as the game states it: labs (``count`` units of ``time`` s, ``packs`` {science pack: amount per unit}; ``total()`` the whole level) or a ``trigger`` (2.1's trigger technologies: craft-item, mine-entity, build-entity...). An infinite technology's count is its formula at ``level``. One technology, one level: a total over prerequisites is the script's own sum (``technologies``).
-
-### `technologies`
-
-```python
-technologies()
-```
-
-Every technology of the data set: prerequisites, the recipes it unlocks, its unit or trigger, its levels (``fk.facts.research``).
 
 ### `terrain_from_game`
 
@@ -1408,4 +1455,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `finding`, `force`, `force_stated`, `foundation_of`, `functools`, `hold`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`
