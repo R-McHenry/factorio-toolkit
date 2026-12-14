@@ -1243,8 +1243,10 @@ the toolkit does not hold them.
   thruster's exhaust, the collector's mouth), as cells per direction. A check a script calls
   with the ground it hands over reports, as findings, each piece the game would not let stand on
   that ground: a surface condition, a footprint on empty space, a thruster's or collector's
-  cells, a cliff under a footprint. Without ground handed over it finds nothing (Z4). The
-  toolkit also answers, with no game, what foundation asked on given cells lays (the cells a
-  chain joins to standing foundation, as K26's paste does; the rest are islands) and which
-  standing thruster or collector it removes (foundation on its empty cells: the game's tile rules
-  for both say the entity is removed).
+  cells, a cliff under a footprint. Without ground handed over it finds nothing (Z4). Asked to,
+  the check judges the ground as the layout's paste leaves it, with the foundation K26's paste
+  lays under the layout. The toolkit also answers, with no game, what foundation asked on given
+  cells lays (the cells a chain joins to standing foundation, as K26's paste does; the rest are
+  islands) and what it does on a standing thruster's or collector's empty cells, as measured:
+  nothing is removed; as tile ghosts the hub never builds them and the cells stay empty space;
+  laid at once the tiles go in under the entity, which still stands.

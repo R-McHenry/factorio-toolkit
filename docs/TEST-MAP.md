@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 170 |
-| Tests | 1994 |
+| Test files | 171 |
+| Tests | 2001 |
 | Of them xfail | 0 |
 | Tests naming no id | 29 |
 | Promises in SPEC.md | 267 |
@@ -29,17 +29,17 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 48 |
 | 9. Reuse | 6 | 6 | 0 | 42 |
-| 10. The build script | 30 | 27 | 3 | 231 |
+| 10. The build script | 30 | 27 | 3 | 232 |
 | 11. Default policies | 2 | 2 | 0 | 54 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 10 | 9 | 1 | 198 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 26 | 26 | 0 | 282 |
+| 15. The planner and its plans | 26 | 26 | 0 | 284 |
 | 16. Covers | 12 | 12 | 0 | 99 |
 | 17. The language | 40 | 39 | 1 | 284 |
 | 18. Working with a game | 18 | 18 | 0 | 205 |
 | 19. Circuits | 20 | 18 | 2 | 97 |
-| 20. Terrain | 9 | 7 | 2 | 53 |
+| 20. Terrain | 9 | 7 | 2 | 58 |
 
 ## By promise
 
@@ -195,7 +195,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B15 | 5 | test_build_context.py (2), test_build_p26_promises.py (1), test_build_p29_patch_targets.py (2) |
 | B16 | 12 | test_build_p29_patch_targets.py (1), test_design_elaborate.py (1), test_design_p52_remove.py (1), test_design_power_search_edit.py (8), test_picture_p26.py (1) |
 | B17 | 10 | test_build_p29_patch_targets.py (1), test_build_store.py (9) |
-| B18 | 18 | test_build_api.py (11), test_circuits_p33_ride.py (1), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_scripts_p50_imports.py (2), test_terrain_p29_cliffs.py (2) |
+| B18 | 19 | test_api_p63_platform.py (1), test_build_api.py (11), test_circuits_p33_ride.py (1), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_scripts_p50_imports.py (2), test_terrain_p29_cliffs.py (2) |
 | B19 | 6 | test_build_store.py (2), test_design_p52_remove.py (1), test_design_power_search_edit.py (2), test_router_calls.py (1) |
 | B20 | 9 | test_build_api.py (2), test_build_context.py (4), test_build_p29_patch_targets.py (1), test_build_store.py (1), test_design_p29_seeds_add_net.py (1) |
 | B21 | 7 | test_build_api.py (1), test_build_context.py (6) |
@@ -285,7 +285,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K22 | 11 | test_planner_p51_capital.py (1), test_planner_play.py (1), test_planner_record.py (8), test_planner_upgrade.py (1) |
 | K23 | 10 | test_planner_record.py (10) |
 | K25 | 4 | test_planner_conditions.py (1), test_planner_play_items.py (2), test_planner_record.py (1) |
-| K26 | 15 | test_facts_p62_platform.py (2), test_game_record.py (5), test_planner_play_items.py (8) |
+| K26 | 17 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_planner_play_items.py (8) |
 | K24 | 26 | test_planner_p34_rate_plan.py (8), test_ratio.py (18) |
 
 ### 16. Covers
@@ -410,7 +410,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Z6 | - | - |
 | Z7 | 2 | test_facts_p62_platform.py (2) |
 | Z8 | - | - |
-| Z9 | 4 | test_facts_p62_platform.py (4) |
+| Z9 | 9 | test_api_p63_platform.py (4), test_facts_p62_platform.py (5) |
 
 ## Promises no test names
 
@@ -426,6 +426,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | File | Tests | xfail | Ids its tests name | Ids its docstring names |
 |---|---|---|---|---|
+| test_api_p63_platform.py | 6 | 0 | B18 K26 Z9 | K26 Z9 |
 | test_asks.py | 34 | 0 | A1 A2 A3 A5 A6 A9 M20 M25 P1 Q4 T2 U4 | P1 |
 | test_asks_pair.py | 6 | 0 | P1 | A1 P1 |
 | test_build_api.py | 15 | 0 | B6 B7 B18 B20 B21 | B18 |
@@ -459,7 +460,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_facts_module_inventory.py | 5 | 0 | M38 | M38 |
 | test_facts_p30_cliffs_pumps.py | 15 | 0 | B18 G1 R2 X10 X12 Z1 Z3 Z4 | R2 X10 X12 |
 | test_facts_p48_core.py | 7 | 0 | - | - |
-| test_facts_p62_platform.py | 8 | 0 | K26 Z7 Z9 | K26 Z7 Z9 |
+| test_facts_p62_platform.py | 9 | 0 | K26 Z7 Z9 | K26 Z7 Z9 |
 | test_filtered_pick.py | 3 | 0 | A2 F1 J1 M34 N9 N10 N13 | F1 J1 J8 M34 N8 N9 N10 N13 |
 | test_force.py | 6 | 0 | C5 F2 | C5 F2 |
 | test_game_compare.py | 29 | 0 | G17 K21 L4 M20 X1 X7 X8 X9 Y17 | X7 X8 X9 |

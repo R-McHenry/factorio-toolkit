@@ -1371,10 +1371,10 @@ The capital reads of a play's record (a ``PlayRecord`` or its file's path), olde
 ### `check_ground`
 
 ```python
-check_ground(layout, ground, catalog=None)
+check_ground(layout, ground, catalog=None, *, paste=False)
 ```
 
-Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4).
+Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True`` judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell the layout covers): on a platform only a piece on an island stands on empty space, and a piece in a thruster's exhaust or a collector's mouth breaks its rule.
 
 ### `cliff_blocks`
 
@@ -1423,6 +1423,14 @@ foundation_of(terrain)
 ```
 
 The foundation cells of a platform's terrain (every buildable cell of a planet's).
+
+### `foundation_over_rule`
+
+```python
+foundation_over_rule(name, cell, d, cells, *, free=False)
+```
+
+What foundation asked on ``cells`` does to a standing ``name`` (a thruster or an asteroid collector) at origin ``cell`` facing ``d``: ``(outcome, hit)``, ``hit`` the cells on its rule's empty cells, ``(None, frozenset())`` where none is. Measured in the game, nothing is removed: as tile ghosts (the paste where the hub builds) ``"refused"``, the ghosts are never built and those cells stay empty space; laid at once (``free``, the planner) ``"laid"``, the tiles go in under the entity, which still stands (``fk.facts.platform``).
 
 ### `functools`
 
@@ -1580,6 +1588,14 @@ upgrades_in_place(old, new, catalog=None)
 
 Whether a paste of ``new`` on the cell where ``old`` stands swaps it in place, the rule ``remove --dropped`` and ``decon --dropped`` follow (X11): two names of one fast-replace group and one collision box, of one kind, as the game's data gives them (an upgrade or a downgrade: assembling-machine-1 and -2, a yellow belt and a red one, an inserter and a fast one; a belt and an underground are no swap). Such an entity is not dropped: the paste swaps it, keeping what it holds, its settings and its wires, and is built once the swap is done (K16). ``catalog`` gives the kinds (default: the game's facts).
 
+### `with_foundation`
+
+```python
+with_foundation(terrain, cells)
+```
+
+The ground after foundation is asked on ``cells`` (a paste's footprint), with no game: ``(terrain, islands)``. A cell a chain of cells (sides, not corners) joins to the terrain's foundation is laid; the rest are islands, which a platform never lays. A planet's terrain comes back as it is, with no island (``fk.terrain.platform``).
+
 ### `write_terrain`
 
 ```python
@@ -1590,4 +1606,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

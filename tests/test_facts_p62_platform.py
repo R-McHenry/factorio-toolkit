@@ -4,8 +4,9 @@
 - A platform lays foundation only where a chain of cells (sides, not corners) joins it to
   foundation already laid; a cell joined by none is an island and gets nothing: the rule the
   paste's ``fk/game/lua/foundation.lua`` follows, here with no game.
-- Foundation laid into a thruster's or collector's empty cells removes it: its tile rules read
-  from the game carry ``remove_on_collision`` (``platform.json``).
+- Foundation asked on a standing thruster's or collector's empty cells removes nothing, as
+  measured (pass 63, ``platform.json``): as a tile ghost it is never built, laid at once it goes
+  in under the entity, which stands either way.
 """
 from __future__ import annotations
 
@@ -49,14 +50,28 @@ class FoundationLaid(unittest.TestCase):
 
 
 class FoundationOverRule(unittest.TestCase):
-    def test_Z9_the_rules_read_from_the_game_remove(self):
+    def test_Z9_the_rules_read_from_the_game_carry_remove_on_collision(self):
         self.assertTrue(P.removes_on_collision("thruster"))
         self.assertTrue(P.removes_on_collision("asteroid-collector"))
         self.assertFalse(P.removes_on_collision("assembling-machine-1"))
 
-    def test_Z9_foundation_into_the_exhaust_removes_the_thruster(self):
+    def test_Z9_measured_nothing_is_removed(self):
+        # pass 63, tools/read_platform.py: the control ghost beside the hub was built, the
+        # ghosts on the rules' cells were not; laid at once the tiles went in under them
+        rows = P.load()["foundation_over_rule"]
+        self.assertTrue(rows["control_ghost_built"])
+        for name in ("thruster", "asteroid-collector"):
+            self.assertEqual((rows[name]["ghost"], rows[name]["free"]), ("refused", "laid"))
+            for way in ("ghost", "free"):
+                self.assertTrue(rows[name]["readings"][way]["after"]["stands"])
+
+    def test_Z9_foundation_into_the_exhaust_is_refused_as_a_ghost_and_laid_at_once(self):
         outcome, cells = P.foundation_over_rule("thruster", (0, 0), 0, {(0, 10), (5, 0)})
-        self.assertEqual((outcome, cells), ("removed", {(0, 10)}))
+        self.assertEqual((outcome, cells), ("refused", {(0, 10)}))
+        outcome, cells = P.foundation_over_rule("thruster", (0, 0), 0, {(0, 10)}, free=True)
+        self.assertEqual((outcome, cells), ("laid", {(0, 10)}))
+        outcome, _ = P.foundation_over_rule("asteroid-collector", (0, 0), 0, {(0, -1)})
+        self.assertEqual(outcome, "refused")
 
     def test_Z9_foundation_beside_its_body_does_nothing(self):
         self.assertEqual(P.foundation_over_rule("thruster", (0, 0), 0, {(2, 0), (-3, 1)}),
@@ -70,8 +85,8 @@ class FoundationOverRule(unittest.TestCase):
         after, islands = TP.with_foundation(g, {(1, 3), (1, 4)})
         self.assertFalse(islands)
         laid = TP.foundation(after) - TP.foundation(g)
-        got = P.removed_by_foundation([("a/t", "thruster", (0, 0), 0)], laid)
-        self.assertEqual(got, (("a/t", "removed", frozenset({(1, 3), (1, 4)})),))
+        got = P.foundation_over_rules([("a/t", "thruster", (0, 0), 0)], laid)
+        self.assertEqual(got, (("a/t", "refused", frozenset({(1, 3), (1, 4)})),))
 
 
 if __name__ == "__main__":

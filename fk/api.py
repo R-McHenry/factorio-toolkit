@@ -159,13 +159,30 @@ check_robots = _crobots.check_robots
 check_beacons = _cbeacons.check_beacons
 
 
-def check_ground(layout, ground, catalog=None):             # -> [Finding] (Z9)
+def check_ground(layout, ground, catalog=None, *, paste=False):  # -> [Finding] (Z9)
     """Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the
     script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties
     fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a
     footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(...,
-    ground=)``. The toolkit draws nothing from ground it was not handed (Z4)."""
+    ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True``
+    judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell
+    the layout covers): on a platform only a piece on an island stands on empty space, and a
+    piece in a thruster's exhaust or a collector's mouth breaks its rule."""
+    # TEST: Z9 K26 tests/test_api_p63_platform.py with paste=True a piece joined to the
+    #       foundation is not on empty space, one on an island is, one in an exhaust breaks it
     from .build.checks import ground_findings as _gf
+    if paste and ground is not None:
+        from .terrain import platform as _tplat
+        if catalog is None:
+            from .facts.catalog import Catalog
+            catalog = Catalog.load()
+        under = set()
+        for e in layout.entities.values():
+            try:
+                under |= {tuple(c) for c in layout.cells(catalog, e)}
+            except (ValueError, KeyError, AttributeError):
+                continue                # the invariants check reports an entity it cannot place
+        ground, _islands = _tplat.with_foundation(ground, under)
     return _gf(layout, ground, catalog)
 
 # -- searching and changing step data (B11, B12, B13) ----------------------------------------
@@ -378,6 +395,26 @@ def empty_space_of(terrain):                                # -> frozenset of ce
     """The empty-space cells of a terrain."""
     from .terrain import platform as _tplat
     return _tplat.empty_space(terrain)
+
+
+def with_foundation(terrain, cells):                        # -> (Terrain, islands) (Z9, K26)
+    """The ground after foundation is asked on ``cells`` (a paste's footprint), with no game:
+    ``(terrain, islands)``. A cell a chain of cells (sides, not corners) joins to the terrain's
+    foundation is laid; the rest are islands, which a platform never lays. A planet's terrain
+    comes back as it is, with no island (``fk.terrain.platform``)."""
+    from .terrain import platform as _tplat
+    return _tplat.with_foundation(terrain, cells)
+
+
+def foundation_over_rule(name, cell, d, cells, *, free=False):  # -> (outcome, cells) (Z9)
+    """What foundation asked on ``cells`` does to a standing ``name`` (a thruster or an asteroid
+    collector) at origin ``cell`` facing ``d``: ``(outcome, hit)``, ``hit`` the cells on its
+    rule's empty cells, ``(None, frozenset())`` where none is. Measured in the game, nothing is
+    removed: as tile ghosts (the paste where the hub builds) ``"refused"``, the ghosts are never
+    built and those cells stay empty space; laid at once (``free``, the planner) ``"laid"``, the
+    tiles go in under the entity, which still stands (``fk.facts.platform``)."""
+    from .facts import platform as _fplat
+    return _fplat.foundation_over_rule(name, cell, d, cells, free=free)
 
 
 def surface_allows(name, surface="space-platform"):         # -> bool (Z8)

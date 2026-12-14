@@ -2286,6 +2286,150 @@
    ]
   }
  },
+ "foundation_over_rule": {
+  "asteroid-collector": {
+   "free": "laid",
+   "ghost": "refused",
+   "readings": {
+    "free": {
+     "after": {
+      "ghosts": 0,
+      "stands": true,
+      "tiles": [
+       "space-platform-foundation"
+      ]
+     },
+     "after_ticks": 3600,
+     "at_once": {
+      "ghosts": 0,
+      "stands": true,
+      "tiles": [
+       "space-platform-foundation"
+      ]
+     },
+     "hit": [
+      [
+       3,
+       -10
+      ]
+     ],
+     "made": true,
+     "paste": {
+      "ghosts": 0,
+      "had": 0,
+      "island": {},
+      "laid": 1,
+      "platform": true
+     },
+     "stood_before": true
+    },
+    "ghost": {
+     "after": {
+      "ghosts": 1,
+      "stands": true,
+      "tiles": [
+       "empty-space"
+      ]
+     },
+     "after_ticks": 3600,
+     "at_once": {
+      "ghosts": 1,
+      "stands": true,
+      "tiles": [
+       "empty-space"
+      ]
+     },
+     "hit": [
+      [
+       -4,
+       -10
+      ]
+     ],
+     "made": true,
+     "paste": {
+      "ghosts": 1,
+      "had": 0,
+      "island": {},
+      "laid": 0,
+      "platform": true
+     },
+     "stood_before": true
+    }
+   }
+  },
+  "control_ghost_built": true,
+  "thruster": {
+   "free": "laid",
+   "ghost": "refused",
+   "readings": {
+    "free": {
+     "after": {
+      "ghosts": 0,
+      "stands": true,
+      "tiles": [
+       "space-platform-foundation"
+      ]
+     },
+     "after_ticks": 3600,
+     "at_once": {
+      "ghosts": 0,
+      "stands": true,
+      "tiles": [
+       "space-platform-foundation"
+      ]
+     },
+     "hit": [
+      [
+       -19,
+       10
+      ]
+     ],
+     "made": true,
+     "paste": {
+      "ghosts": 0,
+      "had": 0,
+      "island": {},
+      "laid": 1,
+      "platform": true
+     },
+     "stood_before": true
+    },
+    "ghost": {
+     "after": {
+      "ghosts": 1,
+      "stands": true,
+      "tiles": [
+       "empty-space"
+      ]
+     },
+     "after_ticks": 3600,
+     "at_once": {
+      "ghosts": 1,
+      "stands": true,
+      "tiles": [
+       "empty-space"
+      ]
+     },
+     "hit": [
+      [
+       -13,
+       10
+      ]
+     ],
+     "made": true,
+     "paste": {
+      "ghosts": 1,
+      "had": 0,
+      "island": {},
+      "laid": 0,
+      "platform": true
+     },
+     "stood_before": true
+    }
+   }
+  },
+  "ticks": 3600
+ },
  "hub": {
   "name": "space-platform-hub",
   "size": [
@@ -2754,7 +2898,7 @@
   "robot-energy-usage": 1,
   "solar-power": 100
  },
- "source": "read from the game over RCON in a private planner game (tools/read_platform.py): a space platform made on the lab force with its starter pack; tile prototypes' collision layers; surface properties of the platform surface and of each planet; every placeable entity's surface_conditions, checked with can_place_entity (manual) on open foundation, on the lab surface and on empty space; the thruster's and asteroid collector's tile_buildability_rules as cells per direction, checked by laying the predicted tiles and flipping each cell of a window round them alone",
+ "source": "read from the game over RCON in a private planner game (tools/read_platform.py): a space platform made on the lab force with its starter pack; tile prototypes' collision layers; surface properties of the platform surface and of each planet; every placeable entity's surface_conditions, checked with can_place_entity (manual) on open foundation, on the lab surface and on empty space; the thruster's and asteroid collector's tile_buildability_rules as cells per direction, checked by laying the predicted tiles and flipping each cell of a window round them alone; foundation asked by the paste's Lua (tile ghost, and laid at once) on a standing thruster's and collector's empty cell",
  "stand_on_empty": [
   "construction-robot",
   "logistic-robot"
