@@ -11,6 +11,10 @@ is plain text a player may read directly::
     rock <name> <x>,<y> ...
     nest <name> <x>,<y> ...
     ungenerated <x>,<y>+<run> ...
+    property <name> <value>                      the surface's properties (pressure, gravity...)
+
+On a space platform the empty space is the tile ``empty-space`` among the blocked cells, and
+foundation is every other generated cell of the box (``fk.terrain.platform``, Z7).
 """
 from __future__ import annotations
 
@@ -32,6 +36,7 @@ class Terrain:
     rocks: object = None            # {name: frozenset of cells}
     nests: object = None            # {name: frozenset of cells}
     ungenerated: frozenset = frozenset()
+    properties: object = None       # {surface property: value} (Z7): what surface conditions read
 
     def __post_init__(self):
         # the file's forms: names to frozen cell sets; a missing group is empty
@@ -44,6 +49,7 @@ class Terrain:
         fz(self, "cliffs", frozenset(self.cliffs))
         fz(self, "trees", frozenset(self.trees))
         fz(self, "ungenerated", frozenset(self.ungenerated))
+        fz(self, "properties", {str(k): float(v) for k, v in (self.properties or {}).items()})
 
     def blocking(self) -> frozenset:
         """Every cell a tile blocks. A convenience for a script; what to stay off is still the
@@ -95,6 +101,7 @@ def loads(text: str) -> Terrain:
     head = None
     blocked, resources, rocks, nests = {}, {}, {}, {}
     cliffs, trees, ungen = set(), set(), set()
+    props = {}
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
@@ -129,12 +136,17 @@ def loads(text: str) -> Terrain:
             nests.setdefault(rest[0], set()).update(_cell(t, n) for t in rest[1:])
         elif word == "ungenerated":
             ungen.update(c for t in rest for c in _run_cells(t, n))
+        elif word == "property":
+            try:
+                props[rest[0]] = float(rest[1])
+            except (IndexError, ValueError):
+                raise ValueError(f"terrain line {n}: expected 'property <name> <value>'") from None
         else:
             raise ValueError(f"terrain line {n}: unknown word {word!r}")
     if head is None:
         raise ValueError("terrain: no 'terrain 1' header")
     return Terrain(head[0], head[1], blocked, resources, frozenset(cliffs), frozenset(trees),
-                   rocks, nests, frozenset(ungen))
+                   rocks, nests, frozenset(ungen), props)
 
 
 def dumps(terrain: Terrain) -> str:
@@ -161,6 +173,8 @@ def dumps(terrain: Terrain) -> str:
                 out.append(f"{word} {name} {_cell_text(group[name])}")
     if t.ungenerated:
         out.append("ungenerated " + _run_text(t.ungenerated))
+    for name in sorted(t.properties):
+        out.append(f"property {name} {t.properties[name]:g}")
     return "\n".join(out) + "\n"
 
 

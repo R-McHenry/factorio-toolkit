@@ -129,26 +129,21 @@ def route_module(source, kind, params=None, *, options: Options = Options(), com
                  stop=stop)
 
 
-judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the verdict (J1, J5)
-judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
-judge_net = _step("judge_net")(_judge.judge_net)            # B9
-ends = _step("ends")(_judge.ends)                           # E1
-cover_power = _step("cover_power")(_cpower.cover_power)     # Q1
-cover_robots = _step("cover_robots")(_crobots.cover_robots)
-cover_beacons = _step("cover_beacons")(_cbeacons.cover_beacons)
-lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9, Y18 (ride=, span=)
-checks = _step("checks")(_checks)                           # B10
-patch = _step("patch")(_patch)                              # B14
-write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
-picture = _step("picture", save=False)(_picture)      # V7, V9
-ratio = _step("ratio")(_ratio)                              # K24
-rate_plan = _step("rate_plan")(_rate_plan)                  # K24: the rates a built design runs at
-
 # -- checks as calls (B10, Q11) --------------------------------------------------------------
 
 check_power = _cpower.check_power
 check_robots = _crobots.check_robots
 check_beacons = _cbeacons.check_beacons
+
+
+def check_ground(layout, ground, catalog=None):             # -> [Finding] (Z9)
+    """Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the
+    script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties
+    fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a
+    footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(...,
+    ground=)``. The toolkit draws nothing from ground it was not handed (Z4)."""
+    from .build.checks import ground_findings as _gf
+    return _gf(layout, ground, catalog)
 
 # -- searching and changing step data (B11, B12, B13) ----------------------------------------
 
@@ -303,6 +298,61 @@ def pump_places(ground, *, box=None):                       # -> [(cell, d)] (Z6
             - set(ground.blocking()) - set(ground.cliffs) - set(ground.ungenerated)
         return _pumps.places(water, land=land, box=box or ground.box)
     return _pumps.places(ground, box=box)
+
+
+# -- space platforms (Z7, Z8, Z9) -----------------------------------------------------------
+
+def platform_ground(foundation, box=None, *, hub=None):     # -> Terrain (Z7)
+    """A platform's ground as data, with no game: ``foundation`` cells foundation, every other
+    cell of ``box`` empty space, the platform's surface properties; ``hub`` (an origin cell)
+    adds the starter pack's foundation round a hub (``fk.terrain.platform``)."""
+    from .terrain import platform as _tplat
+    return _tplat.ground(foundation, box, hub=hub)
+
+
+def foundation_of(terrain):                                 # -> frozenset of cells (Z7)
+    """The foundation cells of a platform's terrain (every buildable cell of a planet's)."""
+    from .terrain import platform as _tplat
+    return _tplat.foundation(terrain)
+
+
+def empty_space_of(terrain):                                # -> frozenset of cells (Z7)
+    """The empty-space cells of a terrain."""
+    from .terrain import platform as _tplat
+    return _tplat.empty_space(terrain)
+
+
+def surface_allows(name, surface="space-platform"):         # -> bool (Z8)
+    """Whether entity ``name``'s surface conditions hold on ``surface``: ``space-platform``, a
+    planet's name or a properties dict (a terrain's ``properties``). Measured in the game."""
+    from .facts import platform as _fplat
+    return _fplat.allowed_on(name, surface)
+
+
+def edge_rule(name, d=0):                                   # -> (cells, cells) | None (Z9)
+    """The cells, relative to ``name``'s origin cell facing ``d``, that must be foundation and
+    that must be empty space: the thruster's and the asteroid collector's measured rules."""
+    from .facts import platform as _fplat
+    return _fplat.edge_rule(name, d)
+
+
+# -- technologies (F2; the facts a script reads research costs from) --------------------------
+
+def tech_cost(name, level=None):                            # -> facts.research.Cost
+    """What researching technology ``name`` takes, as the game states it: labs (``count`` units
+    of ``time`` s, ``packs`` {science pack: amount per unit}; ``total()`` the whole level) or a
+    ``trigger`` (2.1's trigger technologies: craft-item, mine-entity, build-entity...). An
+    infinite technology's count is its formula at ``level``. One technology, one level: a
+    total over prerequisites is the script's own sum (``technologies``)."""
+    from .facts import research as _research
+    return _research.cost(name, level)
+
+
+def technologies():                                         # -> {name: Technology}
+    """Every technology of the data set: prerequisites, the recipes it unlocks, its unit or
+    trigger, its levels (``fk.facts.research``)."""
+    from .facts import research as _research
+    return _research.technologies()
 
 
 # -- the oracle (O1-O7) ----------------------------------------------------------------------

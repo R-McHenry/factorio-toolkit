@@ -602,6 +602,14 @@ Rails are not covered.
   read that one statement; the hand sizes it gives come from the game's data. A step that
   needs a hand size with no force stated stops with an error that lists the options. The
   design does not state a force.
+- **F3.** The game's data is one data set: every file read from one game with one mod set, each
+  regenerated from a running game by a tool of the toolkit. The default data set is the
+  supported game's (C3); another is read from another mod set into a data set of its own name
+  and chosen for a build by that name, once. A file a named data set lacks is the default's.
+- **F4.** A technology's prerequisites, the recipes it unlocks and its cost are data from the
+  game: units, time per unit and science packs per unit for one researched in labs, or the
+  trigger for one researched by doing something. A total over prerequisites is the script's own
+  sum.
 
 ## 14. Pictures
 
@@ -1140,3 +1148,16 @@ the toolkit does not hold them.
   underground's span may cross a cliff; an offshore pump stands on land with the cells ahead of
   it water. These are facts about cliffs and shores only: other ground, such as lava, has rules
   of its own.
+- **Z7.** A space platform's ground is terrain like a planet's: its empty space is a blocking
+  tile, its foundation every other cell, and a terrain carries the surface's properties
+  (pressure, gravity and the rest). A script may make a platform's ground with no game, from
+  the cells it means to lay foundation on.
+- **Z8.** Whether an entity may stand on a surface at all is the game's surface conditions over
+  the surface's properties, read from the game: a chest or a furnace never stands on a platform,
+  a thruster or an asteroid collector never on a planet.
+- **Z9.** The toolkit answers from measured facts where a thruster and an asteroid collector may
+  stand: each needs foundation under some cells round it and empty space on others (the
+  thruster's exhaust, the collector's mouth), as cells per direction. A check a script calls
+  with the ground it hands over reports, as findings, each piece the game would not let stand on
+  that ground: a surface condition, a footprint on empty space, a thruster's or collector's
+  cells, a cliff under a footprint. Without ground handed over it finds nothing (Z4).

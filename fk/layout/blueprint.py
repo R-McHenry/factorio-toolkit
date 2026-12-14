@@ -115,8 +115,8 @@ def blueprint_fields() -> dict:
     """The blueprint fields each entity type takes (read from the game into
     ``fk/facts/data/blueprint_fields.json``); {} when the file is missing."""
     if "doc" not in _FIELDS:
-        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                            "facts", "data", "blueprint_fields.json")
+        from ..facts import pack
+        path = pack.path("blueprint_fields.json")
         try:
             with open(path, encoding="utf-8") as fh:
                 _FIELDS["doc"] = json.load(fh)

@@ -24,8 +24,8 @@ __all__ = ["groups", "upgrades_in_place"]
 @functools.lru_cache(maxsize=1)
 def groups() -> dict:
     """{entity name: (fast-replace group, collision box text)}."""
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "facts",
-                        "data", "replace-groups.json")
+    from ..facts import pack
+    path = pack.path("replace-groups.json")
     try:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)

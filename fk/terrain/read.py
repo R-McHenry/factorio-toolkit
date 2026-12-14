@@ -215,4 +215,21 @@ def read_terrain(game, area, surface: str | None = None) -> Terrain:
                         cell = boundary.cell_of(float(w[1]), float(w[2]))
                         (rocks if kind == "rock" else nests).setdefault(w[0], set()).add(cell)
     return Terrain(surface, box, blocked, resources, frozenset(cliffs), frozenset(trees),
-                   rocks, nests, frozenset(ungen))
+                   rocks, nests, frozenset(ungen),
+                   # nothing more is asked of a game where no chunk of the box is generated (Z2)
+                   _properties(game, surface) if len(ungen) < (ax1 - ax0 + 1) * (ay1 - ay0 + 1) else {})
+
+
+def _properties(game, surface) -> dict:
+    """The surface's properties (Z7): what an entity's surface conditions are judged on. A game
+    that does not answer the question (a stand-in, a game without the property prototypes)
+    gives none: the file then states no properties and nothing is judged on them."""
+    try:
+        reply = game.lua(
+            f"local s = game.get_surface({_q(surface)}) local t = {{}} "
+            "if s then for n in pairs(prototypes.surface_property) do t[n] = s.get_property(n) end end "
+            "rcon.print(helpers.table_to_json(t))").strip()
+        got = json.loads(reply)
+        return {str(k): float(v) for k, v in got.items()} if isinstance(got, dict) else {}
+    except Exception:       # noqa: BLE001 - properties are optional data, the rest stands
+        return {}

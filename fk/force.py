@@ -61,8 +61,8 @@ class Force:
 
 @lru_cache(maxsize=1)
 def _techs() -> dict:
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts", "data",
-                        "research.json")
+    from .facts import pack
+    path = pack.path("research.json")
     with open(path, encoding="utf-8") as f:
         return json.load(f)["technologies"]
 

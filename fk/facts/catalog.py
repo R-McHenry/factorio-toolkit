@@ -434,7 +434,7 @@ class Catalog:
                     "type") == "furnace":
                 cats = set(row.get("crafting_categories") or ("smelting",))
                 for rec in self._recipes.values():
-                    if rec.get("category", "crafting") in cats:
+                    if cats & set(rec.get("categories") or (rec.get("category", "crafting"),)):
                         got |= {ing["name"] for ing in rec.get("ingredients") or ()
                                 if ing.get("type") != "fluid"}
             fuel = row.get("fuel_categories") or (("chemical",) if base in FUEL_USE_W else ())
@@ -709,8 +709,7 @@ class Catalog:
 
 #: M36: the words a Literal file may write after ``$name.`` and the entity type each names
 #: where the module inventories read from the game are kept (M38)
-MODULE_INVENTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
-                                     "module_inventories.json")
+MODULE_INVENTORY_PATH = _pack.path("module_inventories.json")
 _MODINV = {}
 
 

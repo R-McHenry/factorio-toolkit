@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from ..report import Result
 
-__all__ = ["Checked", "CHECKS", "checks", "stop_on"]
+__all__ = ["Checked", "CHECKS", "checks", "stop_on", "ground_findings"]
 
 
 @dataclass(frozen=True)
@@ -40,21 +40,71 @@ def _logistic(design, layout, catalog, **_):
     return check_robots(layout, "logistic", catalog=catalog)
 
 
-#: name -> check(design, layout, catalog) -> findings
+def ground_findings(layout, ground, catalog=None) -> list:
+    """Where the game would not let a piece of ``layout`` stand on ``ground`` (Z9): the ground a
+    script hands over (a ``Terrain``, a planet's or a platform's), never one a step reads (Z4).
+    Each is a finding, code ``ground``, naming the entity's key:
+
+    - a surface condition the ground's properties fail (a chest on a platform, a thruster on a
+      planet; ``fk.facts.platform``), judged only where the ground states properties;
+    - a footprint cell on empty space (a platform's ``empty-space`` tile);
+    - a thruster's or asteroid collector's edge rule broken: foundation under its rule's
+      foundation cells, empty space on its empty cells; a thruster turned (it does not turn);
+    - a footprint cell a cliff covers (Z6: the toolkit holds this for every kind).
+    """
+    from ..facts import platform as _platform
+    from ..report import Finding
+    if ground is None:
+        return []
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    empty = frozenset((getattr(ground, "blocked", None) or {}).get(_platform.EMPTY, ()))
+    props = getattr(ground, "properties", None) or None
+    cliffs = frozenset(getattr(ground, "cliffs", ()) or ())
+    out = []
+    for key in sorted(layout.entities):
+        e = layout.entities[key]
+        try:
+            cells = set(layout.cells(catalog, e))
+            cell, d = e.piece.xy(layout.node), e.piece.dir(layout.node)
+        except (ValueError, KeyError, AttributeError):
+            continue                    # the invariants check reports an entity it cannot place
+        for code, msg in _platform.refusals(e.name, cell, d, cells, empty=empty, props=props):
+            out.append(Finding("ground", key, f"{msg} ({code})", step="checks"))
+        on = sorted(cells & cliffs)
+        if on:
+            out.append(Finding("ground", key, f"{e.name} stands on a cliff at {on[0][0]},{on[0][1]}"
+                               f" (cliff)", step="checks"))
+    return out
+    # TEST: Z9 a layout with an iron-chest and a thruster on platform_ground gives a surface
+    #       finding for the chest and none for a thruster with empty space behind it; the same
+    #       layout with no ground gives no finding
+
+
+def _ground(design, layout, catalog, ground=None, **_):
+    return ground_findings(layout, ground, catalog)
+
+
+#: name -> check(design, layout, catalog, ground=None) -> findings
 CHECKS = {
     "invariants": _invariants,      # I1
     "power": _power,                # Q11
     "logistic": _logistic,          # Q11, Y12
     "wires": _wires,                # Y6, Y7
+    "ground": _ground,              # Z9: only with the ground the script hands over
 }
 
 
-def checks(design, layout, *, run=None, catalog=None) -> Checked:
-    """Run the named checks (default: every one of ``CHECKS``) and gather their findings."""
+def checks(design, layout, *, run=None, catalog=None, ground=None) -> Checked:
+    """Run the named checks (default: every one of ``CHECKS``) and gather their findings.
+    ``ground``: a terrain the script hands over for the ground check (Z9); without one that
+    check finds nothing."""
     names = tuple(CHECKS) if run is None else tuple(run)
     found = []
     for n in names:
-        found.extend(CHECKS[n](design, layout, catalog))
+        found.extend(CHECKS[n](design, layout, catalog, ground=ground) if n == "ground"
+                     else CHECKS[n](design, layout, catalog))
     return Checked(ran=names, findings=tuple(found),
                    lines=tuple(f.text() for f in found))
 
