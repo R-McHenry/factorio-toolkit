@@ -32,6 +32,10 @@ finding; that rule is to be an option that can be switched off (**open**: its de
 **Throttling is `duty=` per connection.** There is no single dial and none is wanted. Players
 and agents learn the duties from the rate planner.
 
+**A plan's game is not a live game.** A live game is a real-time game that moves forward. A
+plan's game is tick-accelerated and can be undone and tried again: reading and recording during
+a plan's play is wanted (the record carries production and capital reads).
+
 **What computes at run time is computed in the game.** Decisions made while a factory runs
 (stock against a bill, gating makers) go into the design as combinators and wires. On a live
 game the toolkit offers plan commands and nothing that chains them: no script polls or drives a
