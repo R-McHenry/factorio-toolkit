@@ -124,6 +124,18 @@ def index(ref_index, n: int) -> tuple:
         raise IndexError(f"cell [{ref_index}] of a Stack of {n}")
     return (k,)
 
+
+def cells_at(base: str, ref_index, n) -> tuple:
+    """The paths of the cells ``base[ref_index]`` names, for a net's connection and a wire's end
+    alike (M22, Y4) -> (paths, why not). ``n``: the Stack's cell count, falsy where ``base`` is no
+    Stack."""
+    if not n:
+        return (), "an index names a cell of a Stack (M22)"
+    try:
+        return tuple(f"{base}/{k}" for k in index(ref_index, n)), None
+    except IndexError as err:
+        return (), str(err)
+
 # TEST: M21 the step between cells follows from the mating and from nothing else
 # TEST: M21 a Stack turned by rot r grows from its origin, turned
 # TEST: M21 along=<an in port> grows upstream; a pair that runs against the others mates backwards

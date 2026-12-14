@@ -93,16 +93,10 @@ def _ends(scope, end, instances, ports, names, found, line):
             n = 0
             while f"{base}/{n}" in instances:
                 n += 1
-            try:
-                cells = stackmod.index(idx, n) if n else None
-            except IndexError as err:
-                found.append(Finding("index", base, str(err), line=line or None, step="elaborate"))
-                continue
-            if cells is None:
-                found.append(Finding("index", base, "an index names a cell of a Stack (M22)",
-                                     line=line or None, step="elaborate"))
-                continue
-            nxt.extend(done + [name, str(k)] for k in cells)
+            cells, why = stackmod.cells_at(base, idx, n)
+            if why:
+                found.append(Finding("index", base, why, line=line or None, step="elaborate"))
+            nxt.extend(done + [name, c.rsplit("/", 1)[1]] for c in cells)
         paths = nxt
     out = []
     for parts in paths:

@@ -731,13 +731,11 @@ class _Elab:
                 p = self.child_path(b, name)
                 if idx is None:
                     nxt.append(p)
-                elif p in self.stacks:
-                    try:
-                        nxt.extend(f"{p}/{k}" for k in stackmod.index(idx, self.stacks[p]))
-                    except IndexError as err:
-                        self.find("index", p, str(err), line, file)
                 else:
-                    self.find("index", p, "an index names a cell of a Stack (M22)", line, file)
+                    cells, why = stackmod.cells_at(p, idx, self.stacks.get(p))
+                    nxt.extend(cells)
+                    if why:
+                        self.find("index", p, why, line, file)
             bases = nxt
             depth += 1
         if depth > 1:                                           # M14
