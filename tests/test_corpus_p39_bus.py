@@ -77,11 +77,13 @@ class BusRouted(unittest.TestCase):
 
 class Entries(unittest.TestCase):
 
-    def test_C2_both_entries_load_unscored(self):
+    def test_C2_both_entries_load_measured(self):
+        # first measured and stored in the corpus pass of 2026-12-14 (they were unscored before)
         for name in ("bus-4-hand", "bus-4-routed"):
             e = E.load(os.path.join(ROOT, name))
-            self.assertIsNone(e.layout)
-            self.assertEqual(e.scores, ())
+            self.assertTrue(e.layout and os.path.exists(e.layout))
+            self.assertTrue(e.scores)
+            self.assertTrue(all(s >= 0.95 for _, s in e.scores), e.scores)
             self.assertEqual(e.research, "none")
 
 
