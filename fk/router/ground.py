@@ -159,8 +159,7 @@ def pose(design, options, node, cat, lay, flat, stand, out):
                     and not options.may_leave(name, scope):
                 cells |= {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
                           if (x, y) not in own and (x, y) not in ends_at}
-            unshut = flat.__dict__.get("_unshut", set()) or set()
-            for path, area in (boxed if name not in unshut else ()):
+            for path, area in boxed:
                 if any(w == path or w.startswith(path + "/") for w in written):
                     continue                    # a net of it is written inside it
                 if options.may_cross(name, scope, path):

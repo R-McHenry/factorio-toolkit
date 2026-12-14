@@ -113,7 +113,7 @@ class LineBringsItsLane(unittest.TestCase):
         opts = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
                                             tier="express-transport-belt")))
         old = lanes._belt_end_loads
-        lanes._belt_end_loads = lambda g, drivers, graph, cat: {
+        lanes._belt_end_loads = lambda g, drivers, graph, cat, flat=None: {
             id(a): [34.6, {"L"}], id(b): [34.6, {"L"}]}
         try:
             got = lanes._driver_lanes(None, G(), ends, {id(a), id(b)}, None, Lay(), cat, opts)

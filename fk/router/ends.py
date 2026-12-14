@@ -111,7 +111,7 @@ def _port_cells(design, gs, node):
 _BELT_KINDS = ("transport-belt", "underground-belt", "splitter")
 
 
-def _split(design, table, layout, g, graph, cellsets):
+def _split(design, table, layout, g, graph, cellsets, handed=None):
     """A group cut where it passes through the player's own belts (N1, S3, J7): [(carried net
     name, sub-group)], or [(g.name, g)] when it is not cut.
 
@@ -216,6 +216,13 @@ def _split(design, table, layout, g, graph, cellsets):
             belts.append((fc.role, ent.key))
         carried = _carried_fluid if g.fluid else _carried
         if belts and carried(graph, layout, cellsets, own, belts):
+            if inside and handed is not None:
+                # M16 (pass 57): the inside part reads its own side (the module's belt at each
+                # port, and its own machines that load it) and hands it across the connector,
+                # for the lane readings of the part outside (``lanes._across``)
+                handed.update({fc.port: ent.key for fc, ent in hands})
+                drivers = tuple(c for c in own if c.role == DRIVER and c.machine)
+                handed.setdefault("@drivers", {}).update({fc.port: drivers for fc, _e in hands})
             continue                            # the player's belts carry it whole
         if inside:
             # S3, M17: the player's belts reach the port but not every end inside it (the hand
@@ -228,9 +235,20 @@ def _split(design, table, layout, g, graph, cellsets):
             if not g.fluid and own and all(_hand_missing(graph, layout, cellsets, c) for c in own):
                 ends = [_line_end(graph, layout, cellsets, fc, ent, own) for fc, ent in hands]
             if not ends or any(e is None for e in ends):
+                if all(_boxed(design, fc.port) for fc, _ent in hands):
+                    # M14 M16 (pass 57): a boxed module is shut both ways, so its ports are cut
+                    # whatever stands inside: an inside part its own pieces do not carry whole is
+                    # routed inside the box from each port's connector to its own ends (from
+                    # the module's own piece on its near cell where one stands, ``_end``)
+                    # TEST: M14 M16 tests/test_router_p57_cut_every_port.py
+                    conns.extend(fc for fc, _ent in hands)
+                    out.append((ms, tuple(conns), inside))
+                    continue
                 carried_inside = False
                 continue
             conns.extend(ends)
+            if handed is not None:
+                handed.update({fc.port: ent.key for fc, ent in hands})
         out.append((ms, tuple(conns), inside))
     if not carried_inside or not out:
         return [(g.name, g)]
@@ -247,8 +265,15 @@ def _split(design, table, layout, g, graph, cellsets):
     return res
 
 
+def _boxed(design, port_path) -> bool:
+    """Does the module of edge port ``port_path`` state an area (M14: it is shut both ways)?"""
+    port = design.ports.get(port_path)
+    inst = design.instances.get(port.instance) if port is not None else None
+    return inst is not None and inst.area is not None
+
+
 def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
-                 only_standing=False, options=None):
+                 options=None):
     """A group cut where its nets cross the edge of a module with a stated area (I1, M13, J7;
     pass 40): [(carried net name, sub-group)], or [(g.name, g)] when it is not cut.
 
@@ -265,12 +290,9 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
     ``own`` (B9, pass 44): the keys of the group's own toolkit pieces standing (a route the
     router is to grow). A port whose inside cell holds one of them is cut too: the inside part
     may stand already (a module routed alone and pasted, ``problem.pose`` keeps it where the
-    judge finds it carried) and the outside part ends at the port. ``only_standing="seeded"``
-    (a group with seeds of the player's, card 0032 not built for it): cut where nothing stands as
-    any group is, but pass 44's rule for an inside part reaching a module inside it (laid whole
-    unless it stands). ``only_standing``: cut only
-    there (a part ``_split`` cut at the player's belts already: pass 43's cut is not made on
-    it).
+    judge finds it carried) and the outside part ends at the port. A group with seeds of the
+    player's is cut as any other (pass 57; its seeds go to the part whose box holds them,
+    ``problem.pose``).
 
     M14 (card 0032): a module that states an area is shut both ways, so the cut is made at
     every such port, whether or not the inside stands, but where the script names the group's
@@ -284,7 +306,7 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
     #       nothing inside its box; with ``cross`` named it may
     from ..judge import flat as fl
     nets = [design.nets[p] for p in g.parts if p in design.nets]
-    if len(nets) < 2 or g.fluid:
+    if len(nets) < 2:
         return [(g.name, g)]
     node = layout.node
     at = {}
@@ -310,13 +332,11 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
             (x, y), _side = port.edge.in_(node).at(node)
         except Exception:                       # noqa: BLE001 - an edge in no node of the tree
             continue
+        # M14 M16 (pass 57): the cut is made whatever stands inside; a piece of the group's own
+        # toolkit route standing on the inside cell is a standing inside part (B9)
         here = cellsets.get((x, y))
-        if here is not None and here.key not in own:
-            continue                            # the player's piece there: ``_split``'s case
-        if here is not None:
+        if here is not None and here.key in own:
             standing.add(p)
-        elif only_standing and only_standing != "seeded":
-            continue                            # (a part cut at the player's belts, ``_split``)
         cut.add(p)
     if not cut:
         return [(g.name, g)]
@@ -357,20 +377,17 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
             if n.scope != port.instance:
                 continue
             for m in comps[find(n.path)]:
-                if m.fluid:
-                    return [(g.name, g)]
+                # pass 57: a fluid group is cut as a belt group is (its ends are connectors)
                 for c in m.connections:
                     q = design.ports.get(c.port)
-                    if q is None or q.fluid:
+                    if q is None:
                         return [(g.name, g)]
                     if q.kind != EDGE:
                         continue                    # a machine's cells port inside
                     qi = design.instances.get(q.instance)
                     if q.instance != port.instance and qi is not None and qi.area is not None:
-                        if (c.port in cut or c.port in ends_here) and not only_standing:
+                        if c.port in cut or c.port in ends_here:
                             continue            # M14 (card 0032): its own cut, or an end here
-                        if p not in standing and only_standing:
-                            return [(g.name, g)]    # pass 44's rule (a group with seeds)
                         if p not in standing:
                             # M14 (card 0032): the box is shut, so the cut is made: the inside
                             # part holds the nets of the module inside it (its pieces may stand
@@ -465,6 +482,7 @@ def _carried(graph, layout, cellsets, conns, belts):
     come = {k for r, k in belts if r == DRIVER}
     leave = {k for r, k in belts if r != DRIVER}
     reach = _closure(graph, come, True) if come else set()
+    fed = set()
     for c in conns:
         if c.edge is not None:
             if c.figure <= 0:
@@ -479,12 +497,14 @@ def _carried(graph, layout, cellsets, conns, belts):
         if not mine:
             return False
         if c.role == DRIVER:
-            if not (_closure(graph, mine, True) & leave):
+            line = _closure(graph, mine, True)
+            if not (line & leave):
                 return False
+            fed |= line                     # pass 57: a belt the part's own machines load
         elif not (mine & reach):
             return False
     for k in leave:
-        if k not in reach:
+        if k not in reach and k not in fed:
             return False
     return True
 
@@ -647,7 +667,6 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
          chosen):
     """One connection as an end of the carried net: (machine key, items), or None with a
     problem named."""
-    from .search import rows as rowsmod
     port = design.ports.get(c.port)
     if port is None:
         problems.append(f"{c.port}: no such port")
@@ -691,64 +710,49 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         taken.add(edge[0])
         taken.add((edge[0][0] + C.side_step(edge[1])[0], edge[0][1] + C.side_step(edge[1])[1]))
     (cx, cy), side = edge
-    h = C.SIDES.index(side)
     sx, sy = C.side_step(side)
     fluid = bool(c.fluid or g.fluid)
+    if not fluid and c.inner:
+        # M16 (pass 57): the inside part reads its own side: where the module's own carrier
+        # stands on its near cell (a Literal's belt at the port), the part's route goes on from
+        # that piece, as from any of the player's belts it joins (S3)
+        own = _module_piece(layout, cat, cellsets.get((cx, cy)), port.instance)
+        if own is not None:
+            d = (int(layout.dir(own)) // 4) % 4
+            e_head = d if c.role == DRIVER else (d + 2) % 4
+            return _carrier_end(flat, lay, layout, _Carrier(c.role, own, e_head, items, c)), items
     if not fluid:
         return _connector(flat, lay, layout, c, (cx, cy), side), items
-    # a fluid edge port: a stand-in pipe on the far cell, the fluid plug-in's end (pass 55: fluid
-    # ports are not yet connectors, NOTES)
-    if c.inner:
-        e_head = (h + 2) % 4                 # the heading the carried form calls the edge's
-        px, py = cx + sx, cy + sy            # the cell its "entity" stands on
-    else:
-        e_head = h
-        px, py = cx, cy
-    key = f"@{c.port}{'#in' if c.inner else ''}/p"
-    real = cellsets.get((px, py))
-    if real is not None and cat.size(real.name) != (1, 1) and cat.has_fluid_boxes(real.name):
-        # a fluid port on a machine's own edge: the end is the machine's fluid box, which the
-        # router joins at its connection tile. A stand-in pipe on the port's cell would stand on
-        # the machine itself and take the connection tile from the net
-        alt = _pipe_continue(flat, layout, real, items, c.role, g, design, options)
+    # a fluid edge port (pass 57): a connector too, a pipe on this side's cell by the edge with
+    # its one connection across it. Where a pipe of the player's already stands on that cell (this
+    # side's own: a module's pipe at its port seen from inside, or a pipe standing outside), the
+    # route goes on from it (S3)
+    near = (cx, cy) if c.inner else (cx + sx, cy + sy)
+    here = cellsets.get(near)
+    if here is not None and owner_kind(here.owner) == "instance" \
+            and key_owner(here.key) in layout.insts and cat.size(here.name) == (1, 1) \
+            and cat.kind(here.name) in _EDGE_CARRIERS and cat.has_fluid_boxes(here.name):
+        alt = _pipe_network_end(flat, layout, {here.key}, g, design, options)
         if alt is not None:
-            # the player's pipe on the box's connection tile: the route continues from it (S3)
             return _pipe_end(flat, lay, layout, alt[0], alt[1], g), items
-        _machine_end(flat, lay, layout, real)
-        # where the port stands on the machine: a box several nets end at (a tank) gives each net
-        # the connection its own port names
-        flat.__dict__.setdefault("end_edge", {})[(g.name, real.key)] = ((cx, cy), (cx + sx, cy + sy))
-        return real.key, items
-    if real is not None and owner_kind(key_owner(real.key)) == "instance" \
-            and key_owner(real.key) in layout.insts and cat.size(real.name) == (1, 1) \
-            and cat.kind(real.name) in _EDGE_CARRIERS:
-        key, owner = real.key, key_owner(real.key)
-        if key in lay.entities:
-            # the player's pipe the route continues from (S3) names the net in the carried
-            # layout, as a stand-in does: the router reads the pipe it joins as the net's own
-            lay.entities[key].attrs.setdefault("net", g.name)
-    else:
-        owner = key_owner(key)
-        if key not in lay.entities:
-            # a stand-in pipe names the net, so the router reads the pipe that joins it as the
-            # net's own and not as another net's
-            lay.entities[key] = rowsmod.at(cat, key, _PIPE, (px, py), None, {"net": g.name})
-            stand[key] = True
-    rot = _owner_rot(layout, owner) if owner in layout.insts else 0
-    letter = C.SIDES[(e_head - rot) % 4]
-    _need_inst(flat, lay, layout, owner, at=(px, py))
-    m = flat.machines.get(key)
-    if m is None:
-        m = Machine(key, owner, lay.entities[key].name)
-        m.extra["pipe_end"] = True
-        m.extra["lit_port"] = letter
-        flat.machines[key] = m
-        flat.insts[owner].machines.append(key)
-        flat.literal_names.setdefault(owner, {})[key.rsplit("/", 1)[-1]] = key
-    return key, items
+    return _connector(flat, lay, layout, c, (cx, cy), side, fluid=items[0] if items else True), \
+        items
 
 
-def _connector(flat, lay, layout, c, cell, side):
+def _module_piece(layout, cat, ent, module):
+    """``ent`` where it is a one-cell belt of module ``module``'s own (its Literal's, or a module
+    inside it), else None: the piece the module stands on a port's inside cell (M16, S3)."""
+    if ent is None or owner_kind(ent.owner) != "instance" or cat.size(ent.name) != (1, 1):
+        return None
+    owner = key_owner(ent.key)
+    if owner not in layout.insts or not (owner == module or owner.startswith(module + "/")):
+        return None
+    if cat.kind(ent.name) not in ("transport-belt", "underground-belt"):
+        return None
+    return ent
+
+
+def _connector(flat, lay, layout, c, cell, side, fluid=None):
     """A belt end at an edge port (M16, pass 55): the port's edge as a ``Connector``, taking no
     tile on either side. The net's route on this side lays up to its own cell by the edge (the
     port's inside cell seen from inside the module, the cell across seen from outside): its
@@ -769,14 +773,16 @@ def _connector(flat, lay, layout, c, cell, side):
     _need_inst(flat, lay, layout, owner, at=far)
     m = flat.machines.get(key)
     if m is None:
-        m = Machine(key, owner, _BELT)
-        m.extra["belt_end"] = True
+        m = Machine(key, owner, _PIPE if fluid else _BELT)
+        m.extra["pipe_end" if fluid else "belt_end"] = True
         m.extra["connector"] = (near, far)
         flat.machines[key] = m
         flat.insts[owner].machines.append(key)
         flat.literal_names.setdefault(owner, {})[key.rsplit("/", 1)[-1]] = key
     src, dst = (far, near) if c.role == DRIVER else (near, far)
-    flat.connectors[key] = Connector(src, dst, inside, outside, 1 if c.role == DRIVER else 0)
+    flat.connectors[key] = Connector(src, dst, inside, outside, 1 if c.role == DRIVER else 0,
+                                     fluid or None)
+    flat.__dict__.setdefault("_connector_ports", {}).setdefault(key, set()).add(c.port)
     return key
 
 
@@ -792,7 +798,6 @@ def _pipe_continue(flat, layout, ent, items, role, g, design, options):
     graph = flat.__dict__.get("_graph")
     if graph is None:
         return None
-    node = layout.node
     want = ("input", "input-output") if role != DRIVER else ("output", "input-output")
     mine = [nid for nid, b in graph.boxes.items() if nid[0] == ent.key
             and (b.fluid is None or b.fluid in items) and b.production in want]
@@ -812,8 +817,17 @@ def _pipe_continue(flat, layout, ent, items, role, g, design, options):
                 starts.add(here.key)
         if free:
             return None                       # the router can join the box at a free tile
-    if not starts:
+    return _pipe_network_end(flat, layout, starts, g, design, options)
+
+
+def _pipe_network_end(flat, layout, starts, g, design, options):
+    """(the pipe of the player's pipe network through ``starts`` with a free cell beside it,
+    nearest the net's other ends, the heading N E S W = 0..3 to that cell), or None (S3)."""
+    graph = flat.__dict__.get("_graph")
+    if graph is None or not starts:
         return None
+    node = layout.node
+    cellsets = flat.__dict__["_cellsets"]
     # the player's pipe network joined to the box
     adj = {}
     for a, b, _via in graph.joins:

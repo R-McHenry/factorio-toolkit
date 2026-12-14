@@ -874,7 +874,12 @@ poles, roboports and beacons.
   no power net. This holds whether or not the module states an area. A module that states an
   area is shut both ways. A net written outside it lays nothing inside its box and reaches it
   only at its edge ports: a joined net's outer part ends at the port's edge (M16), whether or
-  not its inside stands, and the inside part is laid inside the box from that edge. A net written inside lays
+  not its inside stands, and whatever stands inside, and the inside part is laid inside the box
+  from that edge. The inside part is read alone in its box: where the module's own pieces carry
+  it, nothing is laid for it; where they do not, it is routed inside the box from the port (from
+  the module's own piece on the cell by the port, where one stands). This holds for belts and
+  pipes, and for a net with seeds or a held route of the player's: each seed goes with the part
+  whose box holds it. A net written inside lays
   nothing outside its box, whatever it ends at: a machine inside the module or the module's own
   edge ports. A box inside a box follows the same rule at each level. Where a net does not fit
   under the rule, the router says so, naming the module it is held to or shut out of. Both
@@ -887,7 +892,7 @@ poles, roboports and beacons.
 
 - **M16.** An edge port is the edge of one of the module's cells (G13, G14). A belt or a pipe
   crosses it. A port that names a lane is that lane of the belt; one that names none is the
-  whole belt. To a route a belt port is a connector on that edge, taking no tile on either
+  whole belt. To a route a belt or pipe port is a connector on that edge, taking no tile on either
   side: a route on either side ends with its own piece on its cell by the edge, its last belt
   pointing across or its first belt fed across, and may turn on that cell. Nothing is laid for
   the port, and nothing standing across the edge is read to say where or how the route ends.
@@ -896,7 +901,8 @@ poles, roboports and beacons.
   the way the consumer takes them, on its lanes; where they do not, the router refuses the net
   and names both ports. Two nets on the two lanes of one belt cross a port as that one belt,
   on each side of it. A net names a pair port by one of its lanes (`ab.l`, `ab.r`); a net naming a pair
-  port whole is an error.
+  port whole is an error. A port's name is written once in its module: a second place written
+  under a name already a port is a finding, and only the place written last stands.
   A module's `in` port and `out` port may stand on one edge, one facing in and one facing out
   (the west edge of a cell is the east edge of the cell to its west, G16): they kiss.
   When a module states an area, its edge ports are on the edge of that area to be reachable

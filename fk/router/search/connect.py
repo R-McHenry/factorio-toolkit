@@ -364,9 +364,15 @@ def _port_joints(g, ports):
         for key in keys:
             g.nodes[key] = Node(key, "port", "port", None, tuple(dst), 0, ())
         chain = ([a] if fed else [None]) + keys + [b]
+        # pass 57: the items enter the belt across the edge as the belt graph would have them
+        # enter: straight, into an underground's side (a lane stop), or a belt's side
+        into = "belt"
+        if b is not None and _entry(g.nodes[b], way) == "side":
+            into = "ug_sideload" if g.nodes[b].kind == "underground-belt" else (
+                "sideload" if any(via == "belt" for _k, via in g.pred.get(b, ())) else "curve")
         for u, v in zip(chain, chain[1:]):
             if u is not None and v is not None:
-                _edge(g, u, v, "belt")
+                _edge(g, u, v, into if v == b else "belt")
 
 
 #: what moves items or fluid (5.0.22): a port's outside tile holding none of these takes nothing

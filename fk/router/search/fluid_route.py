@@ -117,9 +117,10 @@ def _boxes(cat, e):
 
 
 def port_edges(flat, lay, cat):
-    """{port key: expand.PortEdge} of the fluid ports of ``lay`` (2.1), once per layout."""
+    """{port key: expand.PortEdge} of the fluid ports of ``lay`` (2.1), once per layout, with the
+    fluid connectors of the call (pass 57, M16: ``fk.router.problem.Connector``)."""
     if not any(cat.is_fluid(i) for p in getattr(flat, "ports", {}).values() for i in p.items):
-        return {}
+        return {k: c for k, c in (getattr(flat, "connectors", None) or {}).items() if c.fluid}
     memo = getattr(flat, "_fluid_edges", None)
     if memo is not None and memo[0] is lay and memo[1] == len(lay.insts):
         return memo[2]
@@ -153,13 +154,19 @@ def _lit_port_box(flat, lay, cat, key, item, side):
     m = flat.machines.get(key)
     if m is None or not m.extra.get("pipe_end"):
         return None
+    flow = "output" if side == "out" else "input"
+    if m.extra.get("connector"):
+        # pass 57 (M16): a fluid connector: the box is on the far cell, its one connection
+        # across the edge onto this side's cell, where the net's pipe goes; nothing stands there
+        near, far = (tuple(t) for t in m.extra["connector"])
+        d = next(k for k, v in _STEP.items() if (far[0] + v[0], far[1] + v[1]) == near)
+        return FluidBox(1, item, flow, (PipeConn(far, d, near, flow, "normal"),))
     from .route import port_side
     h = port_side(flat, lay, key)
     e = lay.entities[key]
     tile = fkpmod.centre_tile(cat, e)
     d = _DIRS[h]
     target = (tile[0] + _STEP[d][0], tile[1] + _STEP[d][1])
-    flow = "output" if side == "out" else "input"
     return FluidBox(1, item, flow, (PipeConn(tile, d, target, flow, "normal"),))
 
 
@@ -225,13 +232,15 @@ def _ends(flat, lay, cat, net):
                     raise _Skip(f"{key} is not placed")
                 out.append((key, item, side, _port_end(flat, pe, key, item, side)))
                 continue
-            e = lay.entities.get(key)
-            if e is None:
-                raise _Skip(f"{key} is not placed")
-            b = _lit_port_box(flat, lay, cat, key, item, side)
+            b = _lit_port_box(flat, lay, cat, key, item, side) \
+                if key in lay.entities or key in (getattr(flat, "connectors", None) or {}) \
+                else None
             if b is not None:
                 out.append((key, item, side, b))
                 continue
+            e = lay.entities.get(key)
+            if e is None:
+                raise _Skip(f"{key} is not placed")
             b = connectmod.endpoint_box(_boxes(cat, e), item, side)
             if b is None:
                 raise _Skip(f"{key} ({e.name}) has no fluid box for {item}")
@@ -288,6 +297,9 @@ class _World:
         self.ends = {0: set(), 1: set()}     # axis -> tiles of pipe-to-ground ends
         self.spans = {0: set(), 1: set()}    # axis -> tiles strictly inside a pair
         self.cross = {}                      # (tile, tile) -> the nets of a fluid port's edge
+        #: (tile, tile) -> the nets whose connector (M16, pass 57) is that edge: their pipes either
+        #: side of it meet on purpose (the far tile stays the other side's)
+        self.xcon = {}
         self.hot = set()                     # 4.0.33: tiles where a pipe would join a standing one
 
     def inside(self, t):
@@ -308,7 +320,7 @@ class _World:
             return False
         for n in _nbrs(t):
             # 2.1: across a fluid port's edge, the nets the port joins meet on purpose
-            mine = self.cross.get((t, n), ())
+            mine = self.cross.get((t, n), ()) or self.xcon.get((t, n), ())
             mine = mine if net in mine else (net,)
             if self.owner.get(n, net) not in mine:
                 return False
@@ -381,11 +393,19 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                         w.reserve[t] = net
                     continue
                 e = lay.entities.get(key)
-                pb = _lit_port_box(flat, lay, cat, key, item, side) if e is not None else None
+                con = key in (getattr(flat, "connectors", None) or {})
+                pb = _lit_port_box(flat, lay, cat, key, item, side) \
+                    if e is not None or con else None
+                if pb is not None and con:
+                    pe = flat.connectors[key]
+                    for pair in ((tuple(pe.inside), tuple(pe.outside)),
+                                 (tuple(pe.outside), tuple(pe.inside))):
+                        w.xcon[pair] = tuple(sorted(set(w.xcon.get(pair, ())) | {net}))
                 if pb is not None:
                     # 3.0, a Literal's pipe port: its carrier is the net's, and only the tile
-                    # across its edge is where the net's pipe joins it
-                    for t in fkpmod.tiles_of(cat, e):
+                    # across its edge is where the net's pipe joins it (pass 57: a connector
+                    # stands on nothing)
+                    for t in (fkpmod.tiles_of(cat, e) if e is not None else ()):
                         w.owner[t] = net
                     t = pb.conns[0].target
                     w.reserve[t] = net if w.reserve.get(t, net) == net else _CONTESTED

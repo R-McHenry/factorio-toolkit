@@ -49,8 +49,8 @@ class PartSize(unittest.TestCase):
         sizes = {}
         orig = ends._split
 
-        def spy(*a):
-            got = orig(*a)
+        def spy(*a, **kw):
+            got = orig(*a, **kw)
             for name, g in got:
                 sizes[tuple(g.parts)] = g.total
             return got

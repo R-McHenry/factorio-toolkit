@@ -275,7 +275,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     from .ends import _cut_modules, _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
-    from .lanes import belt_pairs, lane_stops, shared_ends
+    from .lanes import belt_pairs, connector_stops, lane_stops, shared_ends
     from .lanes import pose as _pose_lanes
     from .settings import pose as _pose_settings
     from .ends import _ask_table
@@ -291,16 +291,11 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
     # two nets on the two lanes of one belt, laid by the search's pair job ``A|B`` (F1, H1)
     pairs = belt_pairs(design, gs, node)
-    seeded_groups = set()
     for g in gs:
         word = plan.word(g.name) if plan is not None else st.FRESH
         route = layout.route_of(g.name)
         mine = [e for e in route if e.owned_by != "player"]
         player = [e for e in route if e.owned_by == "player"]
-        if player:
-            # M14 (card 0032, not built for these): a group with route pieces of the player's
-            # keeps pass 44's cuts and is not shut out of boxes (``ground.pose``)
-            seeded_groups.add(g.name)
         if g.name in pairs:
             # one lane of a lane pair (F1) under the standing rules (S2, N6): a sorted GROW of
             # either lane goes to the search as a patch of the pair net ``A|B``, its pieces (the
@@ -399,7 +394,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     for g0 in sorted(gs, key=lambda g: g.name):
         # a group the player's own belts carry through (a module's hand-laid belts) is routed
         # as its parts outside them, each to the player's belt at the port (N1, S3)
-        parts = _split(design, table, layout, g0, base_graph, cellsets)
+        parts = _split(design, table, layout, g0, base_graph, cellsets,
+                       handed=flat.__dict__.setdefault("_handed", {}))
         word0 = plan.word(g0.name) if plan is not None else st.FRESH
         own = frozenset(e.key for e in layout.route_of(g0.name) if e.owned_by != "player") \
             if word0 in (st.GROW, st.FRESH) else frozenset()
@@ -415,7 +411,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             for _b, gp in parts:
                 info = {}
                 got = _cut_modules(design, table, layout, gp, cellsets, own=own, info=info,
-                                   options=options, only_standing=g0.name in seeded_groups)
+                                   options=options)
                 nested_at += [b in info.get("nested", ()) for b, _g in got]
                 sub.extend(got)
             if len(sub) > len(parts):
@@ -442,8 +438,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             # pasted), it is cut there too, and the inside part may be kept (below)
             info = {}
             parts = _cut_modules(design, table, layout, g0, cellsets, own=own, info=info,
-                                 options=options,
-                                 only_standing="seeded" if g0.name in seeded_groups else False)
+                                 options=options)
             if info.get("nested"):
                 nested_by[g0.name] = (g0, info["nested"], [e for e in layout.route_of(g0.name)
                                                           if e.owned_by != "player"], None)
@@ -500,14 +495,39 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     # it, are one belt there (``lanes.belt_pairs``)
     import dataclasses as _dc
     part_pairs = belt_pairs(design, [_dc.replace(g, name=base) for base, _g0, g in work], node)
+    # S4 M14 (pass 57): a seeded group is cut and shut as any other; each seed of the player's
+    # goes to the search with the part whose box it stands in (the innermost part's whose
+    # module's area holds it; the outermost part's otherwise), named by that part, so a part never
+    # lays over a seed it was not told of
+    # TEST: S4 M14 tests/test_router_p57_cut_every_port.py a seed inside the box is the inside
+    #       part's
+    by_group = {}
+    for base, g0, g in work:
+        by_group.setdefault(g0.name, []).append((base, g))
+    for gname, plist in by_group.items():
+        if len(plist) < 2 or gname not in seeds:
+            continue
+        areas = []
+        for base, g in plist:
+            area = _area_of(design, g.scope, node) if g.scope else None
+            areas.append((g.scope.count("/") + 1 if g.scope else 0, base, area))
+        areas.sort(key=lambda r: -r[0])
+        outer = min(plist, key=lambda bg: (bg[1].scope.count("/") + 1 if bg[1].scope else 0))[0]
+        rows_ = seeds.pop(gname)
+        for e in rows_:
+            base = next((b for _d, b, a in areas if a is not None and tuple(e.cell) in a), outer)
+            attrs = dict(e.attrs)
+            v = attrs.get("net")
+            if isinstance(v, str):
+                attrs["net"] = "|".join("+".join(base if x == gname else x for x in lane.split("+"))
+                                        for lane in v.split("|"))
+            seeds.setdefault(base, []).append(rowsmod.Entity(e.key, e.name, e.cell, e.dir, attrs))
     posed = []
     for base, g0, g in work:
         if base != g0.name:
             out.parts[base] = g0.name
         # M14 (card 0032): the modules each part's nets are written in (``ground.pose`` shuts a
         # box to a part none of whose nets is written inside it)
-        if g0.name in seeded_groups:
-            flat.__dict__.setdefault("_unshut", set()).add(base)
         flat.__dict__.setdefault("_part_scopes", {})[base] = frozenset(
             design.nets[p].scope for p in g.parts if p in design.nets)
         flat.__dict__["_part"] = base
@@ -520,7 +540,9 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         posed.append((base, g, ends))
     # F1, J1: a net that starts on a belt whose other lane carries what goes no further holds
     # its own lane there, and its route stops the other (``lanes.lane_stops``)
-    flat.start_lane = {nk: ln for nk, ln in lane_stops(design, posed, base_graph, cat, flat).items()
+    stops = dict(lane_stops(design, posed, base_graph, cat, flat))
+    stops.update(connector_stops(design, posed, flat))
+    flat.start_lane = {nk: ln for nk, ln in stops.items()
                        if nk[0] in flat.nets and nk[0] not in flat.lane_of}
     # F1, H1: a net held to one lane that ends at a belt another net brings on the other lane
     flat.shared_ends = shared_ends(posed, flat) | {(n, k) for n, k in shared
