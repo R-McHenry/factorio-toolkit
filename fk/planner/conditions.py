@@ -22,7 +22,8 @@ Each test keeps what the game read at its last look, for the line a statement ne
     done NAME             the named action has acted
     built NAME            what the named action laid is no longer a ghost, and nothing it
                           ordered out still stands, and nothing it marked for upgrade
-                          still stands as it was
+                          still stands as it was, and each piece it turned where it stood
+                          stands facing the paste's way
     time OP TIME          the game's time, as ``8h``, ``90m``
 
 ``OP`` is one of ``>= <= > < == !=``; a test may be written without spaces (``ghosts<=0``) or
@@ -59,6 +60,9 @@ class Look:
     ghost_cells: frozenset = frozenset()            # {(cell, name)} of ghosts, for "built"
     standing_cells: frozenset = frozenset()         # {(cell, name)} standing (not ghosts), for
                                                     # "built" of what an action ordered out
+    standing_facing: frozenset = frozenset()        # {(cell, name, direction)} standing, not
+                                                    # ghosts and not ordered out, for "built" of
+                                                    # a piece a paste turned where it stood
     earlier: tuple = ()                             # ((tick, {item: made}), ...) of looks before
                                                     # this one, for "flow"; the play keeps it
 

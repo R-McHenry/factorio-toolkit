@@ -51,6 +51,10 @@ class Changed(Result):
     by: str = ""                    # the paste's name, for the record (X17)
     upgrading: tuple = ()           # ((cell, name, to), ...) a paste marked for upgrade, still
                                     # standing as ``name`` until robots swap it (X10, K16)
+    turned: tuple = ()              # ((cell, name, from, to), ...) pieces a paste found standing
+                                    # on its cell turned another way: the game orders the old one
+                                    # out (it is in ``ordered`` too) and lays the ghost turned; the
+                                    # paste is built when the piece stands facing ``to`` (X10, K16)
 
 
 # -- shared ---------------------------------------------------------------------------------------
@@ -93,17 +97,18 @@ def _tile(cell):
 
 
 def _finish(game, call: str, args, *, by="", laid=(), removed=(), changed=(), wires=(),
-            ordered=(), upgrading=(), findings=(), lines=()) -> Changed:
+            ordered=(), upgrading=(), turned=(), findings=(), lines=()) -> Changed:
     """Build the ``Changed`` of a write, log it (X16) and update the record (X17)."""
     tick = game.tick()
     ch = Changed(call=call, tick=tick, laid=tuple(laid), removed=tuple(removed),
                  changed=tuple(changed), wires=tuple(wires), ordered=tuple(ordered),
-                 by=by or call, upgrading=tuple(upgrading), findings=tuple(findings),
-                 lines=tuple(lines))
+                 by=by or call, upgrading=tuple(upgrading), turned=tuple(turned),
+                 findings=tuple(findings), lines=tuple(lines))
     game.log(call, args, {"laid": [[list(c), n, k] for c, n, k in ch.laid],
                           "removed": [[list(c), n] for c, n in ch.removed],
                           "ordered": [[list(c), n] for c, n in ch.ordered],
                           "upgrading": [[list(c), n, t] for c, n, t in ch.upgrading],
+                          "turned": [[list(c), n, a, b] for c, n, a, b in ch.turned],
                           "changed": [[list(c) if c else None, n, f, o, v]
                                       for c, n, f, o, v in ch.changed],
                           "wires": ch.wires}, tick)
@@ -311,12 +316,32 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         findings.append(Finding("revive-failed", by,
                                 f"{res['failed']} ghosts would not stand (something in the way "
                                 "the paste cannot clear)", step="paste", warning=True))
-    marked = []
+    marked, was = [], {}
     for row in res.get("marked") or ():
         cell = _cell_of_row(catalog, row)
         if cell is not None:
             marked.append((cell, row["n"]))
+            was.setdefault((cell, row["n"]), int(row.get("d") or 0))
     marked = tuple(dict.fromkeys(marked))
+    # X10, K16: a piece the paste lays where the same piece stands turned another way. The game
+    # (2.1, a superforced blueprint) neither turns it in place nor marks it for upgrade: it orders
+    # the old one out and lays the ghost turned, and robots take the one and build the other. The
+    # piece keeps its name and its cell, so the paste's built test reads its direction
+    # TEST: X10 K16 tests/test_planner_p45_turned_built.py, tests/test_game_live_p45.py
+    turned = []
+    if was and not res.get("err"):
+        for k, e in sorted(want.entities.items()):
+            c = (tuple(want.xy(e)), e.name)
+            to = int(want.dir(e) or 0)
+            if c in was and was[c] != to and (c[0], c[1], k) in laid:
+                turned.append((c[0], c[1], was[c], to))
+        if turned:
+            how = ("taken up and laid again turned" if now_free
+                   else "ordered out and laid again turned as ghosts")
+            where = ", ".join(f"{n} at {c[0]},{c[1]}" for c, n, _a, _b in turned[:4])
+            more = " ..." if len(turned) > 4 else ""
+            lines.append(f"paste {by}: {len(turned)} turned where it stands, {how} "
+                         f"({where}{more})")
     # what the paste only marked for upgrade (no ghost, nothing ordered out): it stands as it
     # was until robots swap it, and the paste is not built before (K16); a free paste swaps it
     upgrading = []
@@ -346,7 +371,8 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         removed, ordered = (), marked
     return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid),
                                    "forced": bool(forced)}, by=by,
-                   laid=laid, removed=removed, ordered=ordered, upgrading=upgrading, wires=wires,
+                   laid=laid, removed=removed, ordered=ordered, upgrading=upgrading,
+                   turned=turned, wires=wires,
                    changed=changed, findings=findings, lines=lines)
 
 

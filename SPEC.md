@@ -672,7 +672,9 @@ commands on the live game (K17).
 - **K16.** An action may be given a name. A condition may wait on a named action: on its being
   done, or on what it pasted being built. `flow ITEM >= RATE` holds when the game made that
   much of the item per second over the last game minute. A paste that marks upgrades is built
-  when the upgrades are done.
+  when the upgrades are done. A paste is built when every piece it laid stands as laid,
+  direction included: a piece it turned where it stood is built once it stands turned. A wait on
+  a paste being built that never holds says, in its line (K9), what of the paste was not built.
 - **K17.** Each action of a plan is also a command, written with the same words, that acts on
   the live game or on the planner. The live game is driven by those commands.
 
@@ -961,7 +963,10 @@ poles, roboports and beacons.
   each is reported with its cells. Written with `force` a paste asks the game for any ground
   under it that the game has not generated, so a paste with `ghosts` lays its ghosts there too;
   ground still not generated after is reported (R2). Without `force` a paste onto ground the game
-  has not generated lays nothing, generates nothing and says so.
+  has not generated lays nothing, generates nothing and says so. A piece the layout lays on a
+  cell where the same piece stands turned another way ends turned as the layout has it: the old
+  one is ordered out and the new one laid as a ghost (taken up and laid at once where building
+  is free), and the paste reports the piece as turned.
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
   layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
   `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to

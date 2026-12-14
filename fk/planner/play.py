@@ -67,9 +67,13 @@ class State:
     laid: object = None             # the (cell, name) pairs an action laid
     ordered: object = None          # the (cell, name) pairs it ordered out (still standing then)
     upgrading: object = None        # the (cell, old name) pairs a paste marked for upgrade
+    turned: object = None           # the (cell, name, direction) of each piece a paste turned
+                                    # where it stood: ordered out and laid again turned
     built: int | None = None        # when none of what it laid was a ghost any more, none of
-                                    # what it ordered out still stood, and every upgrade it
-                                    # marked was done (the old name gone from its cell)
+                                    # what it ordered out still stood, every upgrade it
+                                    # marked was done (the old name gone from its cell), and
+                                    # every piece it turned stood facing the paste's way
+    holding: tuple = ()             # what kept it from being built at the last look (K9)
 
     @property
     def line(self) -> int:
@@ -82,6 +86,37 @@ class State:
     @property
     def text(self) -> str:
         return getattr(self.item, "text", "") or ""
+
+
+def unbuilt(s, look: C.Look) -> tuple:
+    """What keeps an action's paste from being built at this look (K16), sorted: ``("ghost",
+    cell, name)`` for what it laid that is still a ghost, ``("ordered out", cell, name)`` for
+    what it ordered out that still stands, ``("upgrade", cell, name)`` for an upgrade it marked
+    whose old name still stands, ``("turned", cell, name)`` for a piece it turned where it stood
+    that does not stand facing the paste's way yet. Empty: built. A turned piece keeps its name
+    and its cell, so it is read by its direction, not by its name leaving the cell (X10)."""
+    turned = s.turned or frozenset()
+    same = frozenset((c, n) for c, n, _d in turned)
+    out = [("ghost",) + p for p in (s.laid or frozenset()) & look.ghost_cells]
+    out += [("ordered out",) + p for p in ((s.ordered or frozenset()) - same)
+            & look.standing_cells]
+    out += [("upgrade",) + p for p in (s.upgrading or frozenset()) & look.standing_cells]
+    out += [("turned", c, n) for c, n, d in turned if (c, n, d) not in look.standing_facing]
+    return tuple(sorted(out))
+
+
+def holding_text(holding: tuple, most: int = 4) -> str:
+    """The pieces that keep a paste from being built, as a line's words (K9)."""
+    counts = {}
+    for what, *_p in holding:
+        counts[what] = counts.get(what, 0) + 1
+    names = {"ghost": ("ghost", "ghosts"), "ordered out": ("ordered out still standing",) * 2,
+             "upgrade": ("upgrade not done", "upgrades not done"),
+             "turned": ("turned piece not yet standing turned",
+                        "turned pieces not yet standing turned")}
+    head = ", ".join(f"{k} {names[w][k != 1]}" for w, k in counts.items())
+    shown = ", ".join(f"{n} at {c[0]},{c[1]} ({w})" for w, c, n in holding[:most])
+    return f"{head}: {shown}" + (" ..." if len(holding) > most else "")
 
 
 class Play:
@@ -224,9 +259,10 @@ class Play:
         """The look with the play's own: which named actions are done and which are built."""
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None \
-                    and s.laid is not None and not (s.laid & look.ghost_cells) \
-                    and not ((s.ordered or frozenset()) & look.standing_cells) \
-                    and not ((s.upgrading or frozenset()) & look.standing_cells):
+                    and s.laid is not None:
+                s.holding = unbuilt(s, look)
+                if s.holding:
+                    continue
                 s.built = now
                 k = self._by_row.get(id(s))
                 if k is not None:
@@ -269,7 +305,8 @@ class Play:
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None:
                 out |= (s.laid or frozenset()) | (s.ordered or frozenset()) | (
-                    s.upgrading or frozenset())
+                    s.upgrading or frozenset()) | frozenset(
+                    (c, n) for c, n, _d in (s.turned or frozenset()))
         return frozenset(out)
 
     def look(self, now: int, read, act) -> bool:
@@ -343,6 +380,10 @@ class Play:
             upgrading = getattr(res, "upgrading", None)
             s.upgrading = frozenset((tuple(c), n) for c, n, *_t in upgrading) if upgrading \
                 else frozenset()
+            # a paste that turned a piece where it stood: built once it stands turned (X10)
+            turned = getattr(res, "turned", None)
+            s.turned = frozenset((tuple(c), n, int(d)) for c, n, _f, d in turned) if turned \
+                else frozenset()
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
                             now, res)
             self._by_row[id(s)] = len(self._actions)
@@ -374,7 +415,9 @@ class Play:
                         "ordered": None if s.ordered is None else sorted(
                             [list(c), n] for c, n in s.ordered),
                         "upgrading": None if s.upgrading is None else sorted(
-                            [list(c), n] for c, n in s.upgrading)})
+                            [list(c), n] for c, n in s.upgrading),
+                        "turned": None if s.turned is None else sorted(
+                            [list(c), n, d] for c, n, d in s.turned)})
         if out and self._made:      # the made counts a flow reads ride on the first entry (K8)
             out[0]["made"] = [[t, m] for t, m in self._made]
         return out
@@ -394,6 +437,8 @@ class Play:
             s.ordered = None if od is None else frozenset((tuple(c), n) for c, n in od)
             up = e.get("upgrading")
             s.upgrading = None if up is None else frozenset((tuple(c), n) for c, n in up)
+            tu = e.get("turned")
+            s.turned = None if tu is None else frozenset((tuple(c), n, int(d)) for c, n, d in tu)
             if s.kind == "trigger" and s.fired and not s.children:
                 body = self._build(s.item.do, s.place + (0,), s, 0)
                 s.children = [body]
@@ -437,8 +482,18 @@ def undone_lines(play_: Play) -> tuple:
                 return f"{t} ({v:g})"
             failed = [shown(t, v) for t, v, ok in tests if not ok]
             held = [shown(t, v) for t, v, ok in tests if ok]
+            # a built wait says what of the paste was not built: a piece nothing builds (a ghost
+            # with no robot or item, a turned piece turned again) is named, not left silent (K9)
+            why = []
+            for t, _v, ok in tests:
+                if ok or not t.startswith("built "):
+                    continue
+                p = play_.names.get(t.partition(" ")[2])
+                if p is not None and p.built is None and p.holding:
+                    why.append(f"{p.name} not built: {holding_text(p.holding)}")
             out.append(head + f"at {hm(tick)} it waited on: {', '.join(failed)}"
-                       + (f"; held: {', '.join(held)}" if held else ""))
+                       + (f"; held: {', '.join(held)}" if held else "")
+                       + "".join(f"; {w}" for w in why))
     return tuple(out)
 
 
@@ -562,7 +617,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
 def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
     """A ``Look`` from a sample and, for what actions laid and is not built yet, the ghosts at
     those cells."""
-    ghosts, standing = frozenset(), frozenset()
+    ghosts, standing, facing = frozenset(), frozenset(), frozenset()
     pend = play_.pending_built()
     if pend:
         from ..game import read as gread
@@ -577,10 +632,16 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
         # has taken it
         standing = frozenset((tuple(lay.xy(e)), e.name) for k, e in lay.entities.items()
                              if reading.seen.get(k) is None or reading.seen[k].state != GHOST)
+        # what stands as built, with its direction: a piece a paste turned where it stood is
+        # built when it stands this way, neither a ghost nor ordered out (X10, K16)
+        from ..game.reading import STANDING
+        facing = frozenset((tuple(lay.xy(e)), e.name, int(lay.dir(e) or 0))
+                           for k, e in lay.entities.items()
+                           if reading.seen.get(k) is None or reading.seen[k].state == STANDING)
     done_techs = frozenset(row.research[2]) if row.research and len(row.research) > 2 else frozenset()
     return C.Look(tick=row.tick, made=row.made, used=row.used, stands=row.stands,
                   ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts,
-                  standing_cells=standing)
+                  standing_cells=standing, standing_facing=facing)
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
