@@ -248,7 +248,9 @@ Rails are not covered.
   carrier is not short by itself. A driver is owed no more than the net's consumers draw: a
   driver offering more than is taken is never short. A net joined across a module's ports (J7)
   owes all its connections together no more than its own consumers draw and its own drivers
-  give, whatever the ports between its parts state (A5).
+  give, whatever the ports between its parts state (A5). Where none of a net's consumers states
+  a figure, they take what comes, as a driver owed nothing gives without limit: a net reads the
+  same whichever way round it is written.
 - **A5.** A player may write `rate=` on any connection. On a consumer it is the connection's
   figure. On a driver it is what the connection supplies. Where a net crosses from one module to
   another, the port on each side has its own figure. The player makes them match or leaves them

@@ -107,6 +107,10 @@ def pose(design, options, node, cat, lay, flat, stand, out):
                                      max(box[2], b[2]), max(box[3], b[3]))
     pts = [p for g in out.groups.values() for c in g.conns for p in (
         [c.cells[0]] if c.cells else ([c.edge[0]] if c.edge else []))]
+    # M16 (pass 56): the cells either side of every connector the call ends at (a cut port is no
+    # end of the group as written, and a connector stands on nothing to widen the box)
+    pts += [tuple(p) for k in sorted(getattr(flat, "connectors", None) or {})
+            for p in (flat.connectors[k].src, flat.connectors[k].dst)]
     for x, y in pts:
         box = (x, y, x, y) if box is None else (min(box[0], x), min(box[1], y),
                                                 max(box[2], x), max(box[3], y))

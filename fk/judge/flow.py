@@ -390,6 +390,13 @@ def _together(lg, ok, ends, reserved, drop=None):
            if c.role == DRIVER and not c.intermittent and c is not drop]
     snk = [(n, c.figure) for c, n in ends
            if c.role == CONSUMER and not c.intermittent and c is not drop and c.figure > 0]
+    if not snk:
+        # G26 A4 (pass 56): where no consumer states a figure, the consumers take what comes,
+        # as drivers owed nothing give it (``_wanted``): a net whose figure is written on its
+        # driver and whose only consumer is inside a module reads as its mirror does
+        # TEST: G26 A4 tests/test_judge_p56_mirror.py a design and its mirror judge alike
+        snk = [(n, _wanted(c.figure)) for c, n in ends
+               if c.role == CONSUMER and not c.intermittent and c is not drop]
     return solve(lg, ok, src, snk, reserved)
 
 
