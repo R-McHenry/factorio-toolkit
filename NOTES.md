@@ -176,6 +176,7 @@ Decisions:
 - `8ce0f22` s, pass 56. PROPOSAL: a sentence added to A4. (1) Card 0037 is met: all five designs are back as written and complete at their rounds. bay-efbay and bay-pubay were short from a pass 55 fault, NOT a search limit (pass 55's "three-cell pocket" explanation was wrong): the search's box used to take in each port's stand-in cell; a connector stands on nothing, so a port's outside cell could fall outside the box. The cells either side of every connector now count. bay-ldsbay went from 4 not routed + 6 unresolved to 2 unresolved. Every other entry byte-identical. (2) The judge asymmetry: where no consumer of a net states a figure the judge had no sinks and read 0/s; they now take what comes; the design, its half turn and its mirror judge alike. NOT DONE, each a pass of its own: (a) boxed ports where the module's own belts do not carry the inside part whole are left UNCUT, so the group is laid whole across the box and the box is not shut there: 24 corpus entries have such crossings (every Literal cell and stack chain; bay-blubay 522, bay-ldsbay 484, bay-pubay 416, chain-bluchain 261 at round 5). Needs: cut every boxed port and read each inside part alone. (b) the lane readings still read the standing belt across a connector (the lane stop follows leftovers along the module's own line; which lanes a line's hands fill: a furnace line fills one lane of a port declared whole): the worker's verdict is that these need what stands, not the port's word. (c) fluid groups and groups with the player's route pieces under the shut-box rule. Suite here: 1945 tests OK. [Pass 56]
 - `eac4db4` s, pass 57. PROPOSALS: M14 and M16 gain sentences; a new warning `port-twice`. Every boxed port is cut whatever stands on its inside cell; each inside part is read on its own side: carried by the module's own pieces lays nothing, else it is routed inside the box from its connector. Lane readings that need a standing belt are made by the inside part and handed across; the outside part reads only what was handed or the port's declared lane form. Fluid ports are connectors and fluid groups are cut at boxed ports. Seeded groups are cut and shut like any other; a seed goes to the part whose box holds it. CORPUS (the worker's run, all 35 at every round): every entry keeps its first complete round except SMELTER-STACK, round 2 to none: its `SmeltPair` writes `ore_in, fuel_in` and `ore_out, fuel_out` twice (north and south edges); elaboration keeps only the last, so the north feed had no port and the entry was complete only by a route entering the box where no port is. A fault in the design, shown by the rule; being fixed in the design. Fifteen entries keep their round with changed piece counts. Suite here: 1949 tests OK. The story is not rebuilt on any of this. [Pass 57]
 - `3e80a8a` smelter-stack's design fixed (north and south feed edges with their own port names, nothing else moved): complete from round 2 again, asks unchanged (the worker's run). No corpus design reports `port-twice`; the library's sources were scanned, none. So after passes 55 to 57 every corpus entry stands at the first complete round it had before card 0032, with boxes shut and every boxed port cut; bay-ldsbay and bay-redbay were never complete and are not. STOPPING COMMIT for an independent read: this one (suite 1949 OK at `eac4db4`; only a corpus design changed since). Stored corpus layouts and scores are stale; the story is from an older tree.
+- `ffc5790` s, pass 58: the corpus re-measured on a frozen copy of `9ca1da4`, one game at a time, and stored. 32 of 35 entries admitted (least share 95% or more at every consumer end). Every first complete round is the stored one except bay-yelbay, 4 to 2 (reason written). First measurements: bus-4-hand 100%, bus-4-routed 95.8%; bay-pubay and chain-puchain 0 to 102.8% and 100%. NOT ADMITTED, nothing stored: hourglass-32to32 (complete at round 3, but the game gives c23.fill 1.628 of 2.0 and c11.fill 1.872 where the judge says 2.0: 81.4%, was 98.3% on the old layout: A NEW JUDGE FAULT AT CONSUMER ENDS, C5); bay-redbay and bay-ldsbay (complete at no round, as before). Fell but admitted: hourglass-32to16 99.9 to 96.4, chain-rfchain 100.6 to 98.7. Oddities: hourglass-16to16 complete at rounds 3 and 5 but not 4; bus-4-routed at 3 and 4 but not 5. LIVE CHECKS, all pass: Refill and Drain hold their bands over stock 0,150,250,150,50,150 (low 100, high 200) and the gated hands follow; Duty 20 of 60 is exactly 20 on, 40 off; `scripts.alone` on a furnace cell with the pass-through input at 0 makes plates (pl_out 1.189 of 1.190). FOUND: `alone` asks 1.062 at a port whose rate was written 2.0 (its docstring says a given rate becomes the figure); any design using `Duty` gets a `wire-drivers` warning for the module's own adding wire. Test files for the live checks are proposed in the worker's notes, not yet written. [Pass 58]
 
 ## Shape
 
@@ -4638,3 +4639,51 @@ entries lost their round (a cut gas net's middle part could not start beside the
 **Suite**: 1949 tests OK (53 skipped) at the end (test map and API doc regenerated last). Tests changed for signatures:
 `test_router_p40_bus_parts` (spy takes keywords), `test_router_pass25_pair_two_feeds` (stub takes
 `flat`).
+
+## Pass 58: the corpus re-measured; live checks
+
+Run on a frozen copy of `9ca1da4` (`git archive` into the session scratchpad `p58\tree`, the built
+`fkroute.pyd` copied in, `fk.__file__` checked to load from the copy); results written into
+`corpus\` only.
+
+**Routing** (all 35 entries x rounds 1-5, 7 processes, 423 s wall): every entry's first complete
+round equals its stored round except bay-yelbay (stored 4, first complete now 2; rounds 2-5 all
+complete). bay-ldsbay and bay-redbay complete at no round (2 unresolved each), as before. Oddities
+reported only: hourglass-16to16 complete at rounds 3 and 5 but not 4; bus-4-routed complete at 3
+and 4 but not 5.
+
+**Measured** (the oracle, one private game at a time, against each entry's stored Lua-mode `own`;
+the two bus entries had none and had Lua mode run first): 36 measurements took 20 minutes
+(10-140 s each; the bays' route is most of it). Every measurement settled. 32 entries ADMITTED and
+stored by `fk.corpus.entry.save` (layout.fkp, score lines, a `reason 2026-12-14 | re-measured on
+9ca1da4 | ...` line, the stale `#` header replaced by this measurement's figures): every entry but
+hourglass-32to32, bay-ldsbay, bay-redbay. Rounds changed: bay-yelbay 4 -> 2, with its reason (C4).
+Asks changed: none; bus-4-hand and bus-4-routed got `own` lines for the first time (first
+measurement since pass 39). Scores that moved most: bay-pubay 0 -> 102.8%, chain-puchain 0 ->
+100.0% (both were stored as 0 from a round-4 layout), hourglass-uneven 87.0 -> 100.0%,
+hourglass-32to16 99.9 -> 96.4%, chain-rfchain 100.6 -> 98.7%, bay-blubay 98.9 -> 100.7%.
+
+**Not admitted, nothing stored**: hourglass-32to32 (complete at round 3; c23.fill asked 2.0, Lua mode
+2.0, routed game 1.628 = 81.4%; c11.fill 1.872 = 93.6%; the judge says 2.0 at both: two C5 judge
+faults; was 98.3% on the old layout). bay-redbay and bay-ldsbay (complete at no round; on round 5's
+layout 95.8% and 99.3%).
+
+**C5**: judge faults at ends, all of a kind that stood at the last measurement (a driver graded at
+the full-speed ask of what it feeds, A2; or a short-by-design end): bay-blubay f_gas_in, bay-efbay
+(8 ends, .out short by design 0.733 of 0.95), bay-purbay s0n/s0s, chain-bluchain coal_in/gas_in,
+mod-redmod coal_in/gas_in, smelter-stack ore3.take. New: hourglass-32to32 c23.fill and c11.fill
+(consumer ends, the judge 2.0 against the game 1.628 and 1.872).
+
+**Live checks** (scripts in the scratchpad `p58\live`, one planner game in `C:\fk\.game\live58`,
+stopped and its folder removed):
+- `Refill`, `Drain`, `Duty` (`fk\library\stock.fk`): PASS. Stock driven 0, 150, 250, 150, 50, 150
+  iron plates (low 100, high 200): Refill on, on, off, off, on, on; Drain off, off, on, on, off, off;
+  each gated hand disabled exactly when its signal is 0. Duty<period=60, on=20>: on 80 of 240 ticks
+  read each tick, in runs of exactly 20 on / 40 off. Elaboration of a design using `Duty` reports
+  `wire-drivers dut/tick: 2 drivers share the wire` (the constant and the clock add on purpose): a
+  warning the library's own module raises.
+- `scripts.alone` on chain-redchain's FurnCell, `rates={"pl_in": 0, "ore_in": 2.0, "pl_out": 1.19}`,
+  express effort, `game="routed"`: PASS. Complete, 10 entities; asked / got: ore_in 1.062 / 1.061,
+  pl_out 1.190 / 1.189, pl_in 0 / 0, ore_out 0 / 0: the furnace makes plates. The ore_in rate written
+  as 2.0 is asked at 1.062 (what the furnace draws for 1.19 plates/s): the ask table carries the
+  net's consumption, not the written driver rate.
