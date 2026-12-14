@@ -172,6 +172,7 @@ Decisions:
 - (Rory, here, 12-14) the better option for ports: "say we are looking at a port from the outside of a module, that port should look like a connector on a belt thats inside the module. viewed from the outside, the port should not be automatically generating tiles outside of the module. Then same thing for inside a module but vice versa. When a route is made from something within a moduel to the port at the edge of it, it doesnt connect to some port belt within the module, it connects to a connector that is on the edge of the boundary, rather then 1 tile away from the boundary." MY READING, given to a new router worker (pass 55): a boxed module's port is a connector on the box's boundary edge, taking no tile on either side; a route on either side ends with its last piece on its own side pointing across. The one-cell gap, the zero gap, the turn outside a port and a lane pair through a port are to fall out of that one form with no case written for any. The worker writes how ports stand today and where this reading cannot be right before it builds. I cannot see the side chat he mentions; this is from his words here only.
 - (Rory, here, 12-14) on a port whose inside belt is a library module's own entity, which I had flagged as a case: "for this one it really should not care whats inside a module, since the inside belt is not actually a real thing, its just the point that a router uses as an endpoint connector". So the connector is all a port is to a router on either side; nothing looks into the far side to decide where or how a route ends. Whether the two sides join is the judge's reading through the connector (my addition). Passed to pass 55.
 - `efd293c` (Rory, here, 12-14: "fk circuits is something you can take and clean up") the uncommitted edit that stood in `fk\circuits\wires.py` with its test, written by another session, taken and committed: a wire end names a Stack's cells by index (`s[k].p`, `s[-1].p`, `s[*].p`), one of the gaps queued by card 0030. Y4 already says it in SPEC. Its circuit tests pass. The swap rule (X11) in `fk.api` is still queued from that card.
+- `f2bde78` s, pass 55, Rory's port model built as one form. PROPOSALS: M16's new sentences, M14 and S2 reworded. A belt port at a box's edge is a `Connector` on that edge; the stand-in belts laid at a cut (`~part/jN`) and the end read from the player's carrier across the edge are deleted. What it found about the old form: the search already ended one-sided ports at the near cell pointing across; only the cut at a boxed port laid a fixed straight piece on each side, and that one thing caused the one-cell clash, the forced straight cell outside a port and the failure of pairs through a port. The judge consulted no port where both sides are laid; nothing changed there. With no case written: one cell between two ports is one belt; zero gap lays nothing where the ports kiss and is refused naming both where they do not; a route may turn on the cell outside a port; a lane pair crosses as one belt, the designs needing no pair port. CORPUS (the worker's run, all 35 at every round): bay-blubay, chain-bluchain, bay-pmbay complete as originally written; chain-yelchain and bay-yelbay complete at round 2, bay-purbay at round 5 (all three were short). NOT COMPLETE: bay-efbay and bay-pubay as originally written (complete at round 5 in their swept form): the corridor now works, but the south copy's west feeds need an underground under a neighbouring belt in a three-cell pocket and the search does not find it; under the old forced straight cell those routes ran as a parallel bundle. Eleven more entries keep their round with changed layouts. Round 1 lays fewer pieces in bays and chains: a lane partner now fails with its pair when the shared belt is removed for needing underground. STILL OPEN: the shut-box rule on groups with the player's route pieces; fluid groups (the same connector with a pipe is what the model implies); `_split` still reads a port's inside cell to decide whether the module's own belts carry the inside part; the router's lane readings still read the belt across a connector to choose a lane (four suites fail without). FOUND: a chest consumer inside a boxed module fed by a chest source at the top judges 0/s though the route is laid; the mirrored design judges complete. Suite here: 1943 tests OK. [Pass 55]
 
 ## Shape
 
@@ -4389,3 +4390,109 @@ final judge over 171 tasks): base 3846 + 854 = 4701 s -> after 2546 + 280 = 2826
 **Also found, not fixed.** `Layout.with_entities` rebuilds `set(remove)` per key (quadratic;
 `fk\layout\record.py`); every caller with a long remove list pays it (the router's
 `problem.pose` base graph among them). One read-only `git diff --stat` was run by mistake.
+
+## Pass 55: a port is a connector on the boundary
+
+The owner (12-14, relayed): "say we are looking at a port from the outside of a module, that port
+should look like a connector on a belt thats inside the module. viewed from the outside, the port
+should not be automatically generating tiles outside of the module. Then same thing for inside a
+module but vice versa. When a route is made from something within a moduel to the port at the
+edge of it, it doesnt connect to some port belt within the module, it connects to a connector that
+is on the edge of the boundary, rather then 1 tile away from the boundary." Mid-pass, two answers
+relayed: "for this one it really should not care whats inside a module, since the inside belt is
+not actually a real thing, its just the point that a router uses as an endpoint connector"; "I am
+not sure exactly why the judge needs to look at ports. Doesnt the judge look at flat systems?"
+Earlier and still holding: "Alignment is only neccesary in the 0 tile gap case". Offline only; no
+game. Pass 53's stopped approach (cases for touching ports, one-cell gaps, turns) not rebuilt.
+Scratch: `scratchpad\p55\` (`MODEL.md` written before building; `basetree` = HEAD as frozen at the
+start, `base` its corpus run; `finaltree` / `final` the end; `cmp.py` per entry and round).
+
+**How ports stood** (`MODEL.md`). The search's end at an edge port was already a tile and a
+heading on the route's side (`search.route._belt_end`: the cell by the edge, pointing across); a
+stand-in belt stood on the far cell to name it, blocked that cell and its front, and was not laid.
+The "port belt" was one case only: a group cut at a boxed module's port (`ends._cut_modules`,
+pass 40) put each part's stand-in on its OWN side and laid it (`problem.Call.joints` ->
+`answer.read` wrote `~<part>/j<n>`), so both boundary cells were fixed straight pieces and each
+route stopped one cell short. That one case made: no room for the one belt between a parent's and
+a nested module's ports (both stand-ins on one cell), no turn on the first cell out of an output
+port (the route started past the stand-in), and a lane pair through a port impossible (pairs were
+read on groups before the cut, the inner parts each laying the one shared stand-in). A second
+form: where the player's carrier stood on the far cell, that entity was the end (`_end`'s `real`).
+The judge reads the flat layout; no port is consulted where both sides are laid (nothing removed
+there).
+
+**What replaced it.** One form, `problem.Connector` (the crossing src -> dst, the inside and
+outside cells, rank 0 for the net it ends, 1 for the net it starts), made by `ends._connector` for
+every belt end at an edge port, for a one-sided port and for both parts at a cut alike. It is a
+machine of the carried netlist with no entity; the search's start/goal is the near cell and the
+heading across (`_belt_end`); every carrier graph the search builds threads it into its edge as a
+port node (`search.connect._port_joints`, the carried router's 2.0.48 form, empty in fk until now;
+`expand.port_edges` returns the call's connectors): the far-side belt pointing across feeds it, it
+feeds the near belt that takes from that side, and `Graph.reach` passes through it. Two parts at
+a cut chain across the one edge. DELETED: the joint stand-ins and their laying (`_joint_ports`,
+`joints` in `ends._end`, `Call.joints`, the `~part/jN` rows of `answer.read`); the belt stand-in
+and the player's-carrier end at edge ports (`_end`'s belt branch); `belt_pairs`' group-level use
+for the cut parts and `problem.pose`'s pair popping for kept inside parts; `calls.py`'s
+lane-partner text read from group-level pairs. Fluid edge ports keep the stand-in pipe (fluid
+groups are not cut; out of this pass). FIXED on the way: `search.route._Cells.add_port` was missing
+(any port edge in a growth crashed; unreached until now).
+
+**SPEC, PROPOSALS** (not yet seen by the owner): M16 gains the connector sentences (no tile either
+side, the route's own piece on its cell by the edge, may turn there, nothing across read; one cell
+= one piece; zero gap joins with nothing laid where aligned, else refused naming both; a lane pair
+crosses as one belt each side); M14 and S2 say the outer part ends at the port's EDGE (was "at the
+port" / "port cell").
+
+**Consequences, with no case written.** One cell between two ports: a route whose start cell is
+its goal cell, one belt. Zero gap: `judge.flat.kissing` as before; not aligned (a driver and a
+consumer of one part on one edge that do not kiss) refused naming both ports, `ends._misaligned`
+(M16). Turn on the first cell outside a port: the route's own first or last piece is free to curve.
+Lane pairs: read on the parts after the cut, each lane edge keyed with the side its net is on
+(`lanes._lane_edges`), so two parts on the two lanes of one connector pair, on each side.
+Tests: `tests\test_router_p55_connector.py` (5: one-cell gap, zero gap aligned, misaligned
+refused, a turn outside an output port in a one-row corridor, a pair through a pair port); all five
+fail on the frozen HEAD tree (the corridor there laid its straight cell inside a wall: a net's own
+end tiles are unblocked even on leaf ground).
+
+**Decided here, for the owner** (my readings): (1) the router's lane readings still read the belt
+across a connector (`lanes._across`): the lane stop where a net starts on a line whose other lane
+carries leftovers (H1), a line's lanes for laying a net lane by lane, two lane nets ending at one
+belt (shared ends). They choose a lane, not where or how a route ends. Without them four suites
+failed (pass18 pair feed take, p38 lane stop, pass18 stone). (2) A lane partner whose pair belt is
+taken up for wanting underground where the effort forbids it fails with it, saying so
+(`answer.read`); before, the partner stood "routed" with what was left. (3) `_split` still reads the
+inside cell of a port to decide whether the inside part is the module's own belts (carried) or a
+hand from their line; `_cut_modules` still leaves a boxed port to `_split` where a piece not the
+group's stands on its inside cell, and where `_split` does not cut either the group is laid whole
+across that box. Not unified this pass. (4) The misaligned refusal is a problem of the part's
+posing; the group's reason also carries the held/shut notes `answer.read` appends.
+
+**Corpus** (`base` = HEAD frozen, swept designs; `final` = this pass, the five designs as written
+before `682de60`; every entry x round 1-5, 7 lanes; first complete round base -> final):
+bay-blubay 5 -> 5, chain-bluchain 5 -> 5, bay-pmbay 4 -> 4 (restored designs, complete at their
+stated rounds); bay-yelbay none -> 2, chain-yelchain none -> 2, bay-purbay none -> 5 (the three
+pair entries, designs unchanged); bay-efbay 5 -> none and bay-pubay 5 -> none (restored designs:
+NOT complete; see below). Same first round, layouts changed: bay-grnbay, bay-rfbay, bus-4-routed,
+chain-grnchain, chain-pmchain, chain-puchain, chain-purchain, chain-redchain, chain-rfchain,
+mod-engmod, mod-redmod (r1 only for the last two); smelter-stack finding text only; bay-ldsbay
+and bay-redbay short before and after. Byte-identical: both balancers, bus-4-hand, the nine
+hourglasses, sushi-red. Round 1 lays fewer pieces in many bay and chain entries: the lane partners
+of pairs refused for underground now fail too (2) (bay-blubay r1: 28+34 -> 36+36 not routed +
+limited).
+- WHY bay-efbay and bay-pubay are short at r5: not their corridor (the copy c1 at (4,1) routes).
+  The south copy c2's west feeds s1s_/s3s_ (efbay) and s3s_ (pubay) are boxed in at the design's
+  west edge: s0s_ and s2s_ now run down the column beside c2's wall and along row 117 to their ports
+  (the turn into a port on its first outside cell is now allowed, and the goal is that cell), and
+  the nets starting between them at x=0 (a three-cell pocket) need an underground out under a
+  neighbour's belt, which the search does not find; with the old straight cell their routes ran as a
+  parallel bundle. A router ordering/repair limit made reachable by the freedom at the port, not a
+  missing room: nothing added for it.
+- The stored layouts and scores of these eight entries are stale.
+
+**Suite**: 1943 tests OK (53 skipped) at the end. Docs regenerated after (`tools\test_map.py`,
+`tools\api_doc.py`). One read-only `git diff --stat -- corpus` was run by mistake (only the
+`git show 682de60~1:...` form was allowed). Nothing committed: the brief allowed no git writes.
+
+**Found, not fixed.** A chest consumer inside a boxed module fed from a chest source at the top
+(`Src` -> boxed `Dst`, both through `tests._judgekit`) judges "short, can carry 0/s" on both trees
+though the route is laid whole; the mirrored design is complete (the test designs were turned).
