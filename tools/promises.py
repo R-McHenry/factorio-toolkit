@@ -20,7 +20,7 @@ def spec_ids():
 
 
 def files():
-    for base in ("fk", "tools"):
+    for base in ("fk", "tools", "scripts"):
         for d, dirs, names in os.walk(os.path.join(ROOT, base)):
             dirs[:] = [x for x in dirs if x not in ("__pycache__", "search", "data", "target")]
             for n in names:
