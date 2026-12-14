@@ -40,10 +40,11 @@ layout layout.fkp
 research all
 round 5
 game 2.1.27
-digest f0995f7c71989f6d
+digest 0286cab473778b4b
 own .out 4.3778
 score .out 0
 reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
 reason 2026-12-13 | layout stored with its score (scores pass 32) | the layout measured in corpus pass 22 (no round complete, round 4's layout), its figures as stored then: part 12 has no threshold, every entry carries its score
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
 reason 2026-12-13 | its round none -> 5 | pass 44 (card 0026 and the coordinator): round 4 names red, round 5 names express; routed offline, the first complete round is now 5 (was none); the stored layout and score are as they were (not re-measured)
+reason 2026-12-14 | copy c1 placed two rows lower | a boxed module is shut both ways (card 0032): the outer net needs a corridor above the copy; stored layout and scores are stale until re-measured

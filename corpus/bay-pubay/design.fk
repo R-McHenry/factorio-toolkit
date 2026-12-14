@@ -211,7 +211,7 @@ port f_acid_in: in sulfuric-acid @(149, 102, e) rate=18.1452/s
 port f_gas_in: in petroleum-gas @(149, 96, e) rate=99.2081/s
 port out: out processing-unit @(149, 40, e) rate=4.5/s
 
-c1 = PUChain @(4, 1)
+c1 = PUChain @(4, 3)
 c2 = PUChain @(4, 65)
 
 net s0n_: s0n -> c1.coal_in

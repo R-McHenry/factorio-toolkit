@@ -28,7 +28,7 @@ layout layout.fkp
 research all
 round 5
 game 2.1.27
-digest e9c2964099d04cfb
+digest d80159978f09b69b
 own .blu 3
 score .blu 0.9981
 reason 2026-12-13 | admitted at round 4 | brought from the prototype's chain-bluchain, rewritten as fk source; measured by corpus17 drive.py: blu 2.989 of its own 3.000/s, steady
@@ -36,3 +36,4 @@ reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12
 reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
 reason 2026-12-13 | its round 4 -> 5 | pass 44 (card 0026 and the coordinator): round 4 names red, round 5 names express; routed offline, the first complete round is now 5 (was 4); the stored layout and score are as they were (not re-measured)
+reason 2026-12-14 | BluChain, RedMod and the top box one row taller, their south ports moved with them | a boxed module is shut both ways (card 0032): a port needs room between it and a nested module's port; stored layout and scores are stale until re-measured

@@ -146,11 +146,11 @@ module ProdCell<belt = express-transport-belt> box (0, 0) (10, 3) {
 # One chain: half the bay, the old design's PMChain (chain-pmchain's design). Lines run north
 # from their heads (cell 0, the south end); plates and circuits come back down and leave by
 # cell 0, the modules go on up the module line and leave by its last cell, on the north edge.
-module PMChain box (0, 0) (83, 55) {
-  port cu_in: in copper-ore @(3, 55, s)
-  port fe_in: in iron-ore @(13, 55, s)
-  port gas_in: in petroleum-gas @(53, 55, s)
-  port coal_in: in coal @(59, 55, s)
+module PMChain box (0, 0) (83, 56) {
+  port cu_in: in copper-ore @(3, 56, s)
+  port fe_in: in iron-ore @(13, 56, s)
+  port gas_in: in petroleum-gas @(53, 56, s)
+  port coal_in: in coal @(59, 56, s)
   port pm: out productivity-module @(83, 0, n)
 
   cua = Stack<cell=FurnCell, n=5, plate=copper-plate, ore=copper-ore, along=ore_out> @(0, 31)
