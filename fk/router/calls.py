@@ -194,7 +194,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
     with timing.span("retier (final)"):
         layout_out = tiersmod.retier(layout_out, list(mine.values()), options, catalog, served,
-                                     design)
+                                     design, standing=layout)
     # B8: every net of the unit says what became of it, a kept, held or skipped one too
     for r in sorted(recs, key=lambda r: r.net):
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))

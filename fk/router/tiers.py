@@ -3,14 +3,16 @@
 The search lays the lowest tier; ``retier`` makes the toolkit's belts, undergrounds and splitters
 of a net the slowest tier the effort allows that carries what the net asks of one belt, a lane
 pair's or a net laid lane by lane's fuller lane twice over (F1). The player's pieces are never
-changed (S3).
+changed (S3), nor a piece that stood before the route step and stands as it was (a kept
+route's, a grown route's standing part: S2); and the pieces laid new are never below the tier
+the net's standing pieces already are (the tier floor, P2, pass 40).
 """
 from __future__ import annotations
 
 import math
 
 from ..design.model import DRIVER
-from ..layout.record import Entity
+from ..layout.record import Entity, owner_kind
 from .ends import _flat
 
 
@@ -49,14 +51,35 @@ def _lane_need(design, g):
     return top if len(xs) == 1 else rates.lane_room_for(top, sum(xs) - top)
 
 
-def retier(layout, groups, options, cat, nets, design=None):
+def _family(name):
+    """The belt of ``name``'s tier (``fast-underground-belt`` -> ``fast-transport-belt``), or
+    None for a piece of no belt tier."""
+    for kind in ("underground-belt", "splitter", "transport-belt"):
+        if name.endswith(kind):
+            return name[:-len(kind)] + "transport-belt"
+    return None
+
+
+def retier(layout, groups, options, cat, nets, design=None, standing=None):
     """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
     the slowest allowed tier that carries what the net asks of one belt (P2: tiers beyond the
     lowest only when the effort names them; S3: the player's pieces are never changed). A lane
     pair's belt must carry its fuller lane twice over (F1: each net keeps its lane): a piece two
-    nets share is made the tier the more asking of them needs."""
+    nets share is made the tier the more asking of them needs. ``standing``: the layout before
+    the route step; a toolkit piece standing in it as it is now keeps its tier, and with the
+    player's pieces of the net it is the floor of the net's new pieces' tier (the slowest
+    allowed tier at least as fast as the fastest of them)."""
     # TEST: F1 P2 a lane pair whose one lane asks more than a yellow lane gets the next tier
+    # TEST: P2 S2 tests/test_router_p40_tier_floor.py a seeded or kept piece keeps its tier and
+    #       new pieces of its net are never below it
     want = {}
+
+    def stood(e):
+        if standing is None:
+            return False
+        s = standing.entities.get(e.key)
+        return s is not None and s.name == e.name and standing.xy(s) == layout.xy(e) \
+            and standing.dir(s) == layout.dir(e)
     for g in groups:
         if g.name not in nets:
             continue
@@ -73,8 +96,18 @@ def retier(layout, groups, options, cat, nets, design=None):
             need = max(need, 2 * lane)
         tiers = _tiers(cat, eff)
         pick = next((n for n in tiers if cat.belt_throughput(n) >= need - 1e-9), tiers[-1])
+        # P2: the tier floor, what the net's standing pieces already are
+        # (the net's own route pieces only: a module's belts the net passes are not its route)
+        old = [_family(e.name) for e in layout.route_of(g.name)
+               if owner_kind(e.owner) == "net" and (e.owned_by == "player" or stood(e))]
+        old = [n for n in old if n is not None and cat.has_entity(n)]
+        if old:
+            floor = max(cat.belt_throughput(n) for n in old)
+            if cat.belt_throughput(pick) < floor - 1e-9:
+                pick = next((n for n in tiers if cat.belt_throughput(n) >= floor - 1e-9),
+                            tiers[-1])
         for e in layout.route_of(g.name):
-            if e.owned_by == "player":
+            if e.owned_by == "player" or stood(e):
                 continue
             was = want.get(e.key)
             if was is None or cat.belt_throughput(pick) > cat.belt_throughput(was):

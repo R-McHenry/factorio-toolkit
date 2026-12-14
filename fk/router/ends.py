@@ -236,11 +236,131 @@ def _split(design, table, layout, g, graph, cellsets):
     # the parts outside first: the first part keeps the group's name and is the one laid as a
     # lane pair (F1); an inside part is a hand from the player's belt
     out = [(ms, conns) for ms, conns, _inside in sorted(out, key=lambda r: r[2])]
+    # A3 A5: each part is sized by what its own nets carry, not by the whole joined net
     res = []
     for k, (ms, conns) in enumerate(out):
         name = g.name if k == 0 else f"{g.name}:p{k}"
+        total, sup, nee = st.sizes(table, ms, conns)
         res.append((name, dataclasses.replace(g, parts=tuple(sorted(n.path for n in ms)),
-                                              conns=conns)))
+                                              conns=conns, total=total, supply=sup, need=nee)))
+    return res
+
+
+def _cut_modules(design, table, layout, g, cellsets):
+    """A group cut where its nets cross the edge of a module with a stated area (I1, M13, J7;
+    pass 40): [(carried net name, sub-group)], or [(g.name, g)] when it is not cut.
+
+    A port two nets of the group meet at, a net written inside the port's module on one side and
+    one outside it on the other, the module stating its area, and nothing standing on the port's
+    inside cell (where the player's belt stands, ``_split`` cuts instead), is where the inside
+    nets end and the outside ones begin. Each side is laid as its own part: the inside one held
+    to the module's area (its scope is the module), each meeting the other at the port's edge as
+    at any edge port. A part all of whose ends kiss (a design's input port on the module's input
+    edge) is carried by the crossing and laid nothing. Each part keeps its own nets' reach and
+    is sized by its own nets (``standing.sizes``). The first part keeps the group's name; the
+    others are ``<group>:p<k>``."""
+    # TEST: I1 M13 tests/test_router_p40_bus_parts.py a joined net's inside part is laid
+    #       inside its module's box, or fails saying it does not fit
+    from ..judge import flat as fl
+    nets = [design.nets[p] for p in g.parts if p in design.nets]
+    if len(nets) < 2 or g.fluid:
+        return [(g.name, g)]
+    node = layout.node
+    at = {}
+    for n in nets:
+        for c in n.connections:
+            at.setdefault(c.port, []).append((n, c))
+    cut = set()
+    for p, rows in at.items():
+        port = design.ports.get(p)
+        if len(rows) < 2 or port is None or port.kind != EDGE or port.edge is None:
+            continue
+        inst = design.instances.get(port.instance)
+        if inst is None or inst.area is None:
+            continue                            # a module with no area (a merge) bounds nothing
+        inner = [n for n, _c in rows if n.scope == port.instance]
+        outer = [n for n, _c in rows if n.scope != port.instance]
+        if not inner or not outer:
+            continue
+        try:
+            (x, y), _side = port.edge.in_(node).at(node)
+        except Exception:                       # noqa: BLE001 - an edge in no node of the tree
+            continue
+        if (x, y) in cellsets:
+            continue                            # the player's piece there: ``_split``'s case
+        cut.add(p)
+    if not cut:
+        return [(g.name, g)]
+    parent = {n.path: n.path for n in nets}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for p, rows in at.items():
+        if len(rows) < 2:
+            continue
+        port = design.ports.get(p)
+        if p in cut:
+            for side in (True, False):
+                ms = [n for n, _c in rows if (n.scope == port.instance) == side]
+                for m in ms[1:]:
+                    parent[find(m.path)] = find(ms[0].path)
+        else:
+            for n, _c in rows[1:]:
+                parent[find(n.path)] = find(rows[0][0].path)
+    comps = {}
+    for n in nets:
+        comps.setdefault(find(n.path), []).append(n)
+    if len(comps) < 2:
+        return [(g.name, g)]
+    # only a module whose inside part is carriers alone (a bus, a balancer: every connection of
+    # its nets an item edge port of the module itself or of a module with no area) is cut: an inside part that ends at machines is laid with the
+    # group whole, as before (cut there, its hands and the outside legs were laid apart and the
+    # cell designs of the corpus lost their routes: pass 40, found)
+    for p in cut:
+        port = design.ports[p]
+        for n, _c in at[p]:
+            if n.scope != port.instance:
+                continue
+            for m in comps[find(n.path)]:
+                for c in m.connections:
+                    q = design.ports.get(c.port)
+                    if q is None or q.kind != EDGE or q.fluid or m.fluid:
+                        return [(g.name, g)]
+                    qi = design.instances.get(q.instance)
+                    if q.instance != port.instance and qi is not None and qi.area is not None:
+                        return [(g.name, g)]        # an edge of a module with an area inside it
+    out = []
+    for root in sorted(comps, key=lambda r: min(n.path for n in comps[r])):
+        ms = comps[root]
+        paths = {n.path for n in ms}
+        conns = [c for c in g.conns if c.part in paths]
+        for p in sorted(cut):
+            for n, c in at[p]:
+                if n.path in paths:
+                    # each side ends at the edge on its own side (``_end``'s joint)
+                    conns.append(st._conn(design, table, node, g.name, n, c, fl))
+        kiss = fl.kissing(conns)
+        if kiss:
+            conns = [c for k, c in enumerate(conns) if k not in kiss]
+        if not conns:
+            continue                            # nothing but the crossing: carried
+        scope = min((m.scope for m in ms), key=lambda s: (s.count("/"), s))
+        out.append((ms, tuple(conns), scope))
+    if not out:
+        return [(g.name, g)]
+    # the outermost part first (it keeps the group's name)
+    out.sort(key=lambda r: (r[2].count("/") if r[2] else -1, min(n.path for n in r[0])))
+    res = []
+    for k, (ms, conns, scope) in enumerate(out):
+        name = g.name if k == 0 else f"{g.name}:p{k}"
+        total, sup, nee = st.sizes(table, ms, conns)
+        res.append((name, dataclasses.replace(
+            g, parts=tuple(sorted(n.path for n in ms)), conns=conns, scope=scope,
+            reach=next((m.reach for m in ms if m.reach), None), total=total, supply=sup,
+            need=nee)))
     return res
 
 
@@ -521,6 +641,10 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         e_head = h
         px, py = cx, cy
     fluid = bool(c.fluid or g.fluid)
+    # I1 M13: an end of a part of a group cut at a module's edge (``_cut_modules``): its
+    # stand-in stands on its own side of the edge, and is laid as the part's belt afterwards,
+    # the two parts' belts meeting across the edge
+    joint = c.port in flat.__dict__.get("_joint_ports", ()) and not fluid
     key = f"@{c.port}{'#in' if c.inner else ''}/p"
     if c.lane in ("L", "R") and not fluid:
         # G14: the two lane ports of one edge are one belt crossing it: one stand-in for both
@@ -554,11 +678,15 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         if key not in lay.entities:
             name = _PIPE if fluid else _BELT
             flow = e_head if c.role == DRIVER else (e_head + 2) % 4
+            if joint:
+                px, py = (cx, cy) if c.inner else (cx + sx, cy + sy)
             # a stand-in pipe names the net, so the router reads the pipe that joins it as the net's
             # own and not as another net's
             lay.entities[key] = rowsmod.at(cat, key, name, (px, py), None if fluid else flow * 4,
                                            {"net": g.name} if fluid else {})
             stand[key] = True
+        if joint:
+            flat.__dict__.setdefault("joints", {})[key] = flat.__dict__.get("_part", g.name)
     rot = _owner_rot(layout, owner) if owner in layout.insts else 0
     letter = C.SIDES[(e_head - rot) % 4]
     _need_inst(flat, lay, layout, owner, at=(px, py))

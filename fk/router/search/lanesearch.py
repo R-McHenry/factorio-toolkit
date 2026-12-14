@@ -3175,6 +3175,36 @@ def _under_starts(tree, sp, key, rect, inserters, prices):
     return out
 
 
+def _turned_at(tree, tile, hn):
+    """Would a lone underground exit at ``tile`` heading ``hn`` (a lane stop, pass 38) be linked
+    by the game with another underground end (pass 40, F1, H1)? The game pairs an end with the
+    first end of its name on its axis along its tunnel side within its reach, and links two
+    exits whose tunnels meet by turning one round (``connect._pair_undergrounds``); an entrance
+    pointing at it would take it from its own exit. The exit's tier is chosen after the search,
+    so the cautious reading: any end, of any tier, on the line behind it within the longest
+    jump, whose tunnel faces it (an exit heading back, an entrance heading ``hn``). Where the
+    grid holds no ends (spans handed in without them), any underground tile on that line."""
+    # TEST: F1 tests/test_router_p40_lone_exits.py no lone exit is laid back to back with
+    #       another lone exit within reach
+    spans = tree.grid.spans
+    ends = getattr(spans, "ends", None)
+    back = (hn + 2) % 4
+    for q in range(1, int(tree.costs["max_ug"]) + 1):
+        t = (tile[0] + DX[back] * q, tile[1] + DY[back] * q)
+        if ends is None:
+            if t in spans[hn % 2]:
+                return True
+            continue
+        got = ends.get(t)
+        if got is None or got[1] % 2 != hn % 2:
+            continue
+        _name, h2, ug = got
+        side = {(h2 + 2) % 4} if ug == "out" else {h2} if ug == "in" else {h2, (h2 + 2) % 4}
+        if hn in side:                          # its tunnel runs back toward the tile
+            return True
+    return False
+
+
 def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserter"),
                    prices=None, mine=None, under=False):
     """The start states of a driver not yet in the tree: a belt end ``("start", tile, h, (L,
@@ -3203,6 +3233,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
                 edges, shut = sp.tree.moves[(_VIA["ug_side"], h, hn, 1)]
                 if shut < 0 or lanes[shut] != FOREIGN or not edges:
                     continue
+                if _turned_at(tree, tile, hn):
+                    continue                    # pass 40: the game would link it and turn one
                 feed = (EMPTY, lanes[1]) if shut == 0 else (lanes[0], EMPTY)
                 got = sp.merge(_VIA["ug_side"], h, hn, 1, feed, (EMPTY, EMPTY))
                 if got is None or FOREIGN in got:

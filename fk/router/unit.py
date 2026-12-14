@@ -273,7 +273,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         res, landed, stopped = _call(car, options, stop, progress)
     with timing.span("answer.read"):
         new, recs, found = answer.read(car, res, landed, unit, plan, stopped)
-    def lay_again(new, names, recs, found, stopped, shared=()):
+    def lay_again(new, names, recs, found, stopped, shared=(), low=()):
         """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
         theirs put in place of the first search's, and whether the search was stopped."""
         plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in names else w, why)
@@ -282,7 +282,8 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         base = new.with_entities(remove=[e.key for n in names for e in new.route_of(n)
                                          if e.owned_by != "player"])
         with timing.span("grow: lay again (search)"):
-            car2 = pose(design, base, table, options, catalog, gs2, plan2, shared=shared)
+            car2 = pose(design, base, table, options, catalog, gs2, plan2, shared=shared,
+                        low=low)
             res2, landed2, stopped = _call(car2, options, stop, progress)
             lay2, recs2, found2 = answer.read(car2, res2, landed2, unit, plan2, stopped)
         recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
@@ -302,10 +303,10 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         grown = [r.net for r in recs if plan.word(r.net) == st.GROW and _patched(car, r.net)
                  and r.state in (GROWN, KEPT) and not stopped]
         for n in grown:
-            if _met(design, new, table, n, catalog, gs, options) is not False:
+            if _met(design, new, table, n, catalog, gs, options, layout) is not False:
                 continue
             lay2, recs2, found2, stop2 = lay_again(new, [n], recs, found, stopped)
-            if not stop2 and _met(design, lay2, table, n, catalog, gs, options) is True:
+            if not stop2 and _met(design, lay2, table, n, catalog, gs, options, layout) is True:
                 new, recs, found = lay2, recs2, found2
         new, recs, found = _riders_kept(design, layout, table, catalog, plan, new, recs, found)
     if plan is not None and not stopped:
@@ -331,6 +332,22 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             still = {r.net for r in recs2 if r.state == FAILED}
             if not stop2 and len(set(cluster) & still) < len(set(cluster) & failed):
                 new, recs, found = cur, recs2, found2
+    if plan is not None and not stopped:
+        # P2 (pass 40): a net that failed with its width reckoned at a faster tier than the
+        # lowest (fewer belts) is laid once more with its width reckoned at the lowest tier, as
+        # the effort without the tiers lays it: more effort never loses what less effort laid.
+        # Kept where fewer nets fail
+        # TEST: P2 tests/test_router_p40_bus_parts.py bus-4-routed is complete at round 4 as
+        #       at round 3
+        from .tiers import _tiers
+        failed = {r.net for r in recs if r.state == FAILED}
+        low = sorted(g.name for g in gs if g.name in failed
+                     and options.effort.of(g.name, g.scope).width
+                     and len(_tiers(catalog, options.effort.of(g.name, g.scope))) > 1)
+        if low:
+            lay2, recs2, found2, stop2 = lay_again(new, low, recs, found, stopped, low=low)
+            if not stop2 and len({r.net for r in recs2 if r.state == FAILED}) < len(failed):
+                new, recs, found = lay2, recs2, found2
     if not stopped:
         with timing.span("busy_again (all)"):
             new, recs, found, stopped = _busy_again(design, layout, table, unit, options,

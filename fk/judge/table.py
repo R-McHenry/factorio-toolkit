@@ -101,13 +101,14 @@ class Judged(Result):
 
 def verdict_of(nets, extra_findings=()) -> Verdict:
     """The verdict of a set of judged nets: complete when every net is connected, nothing leaks
-    and every ask is met."""
+    and every ask is met. ``extra_findings``: findings of the layout no net is named on (a
+    ``ug-turned`` pair of the player's pieces, F1), each counted unresolved."""
     from ..report import DESIGN_BOUND, LIMITED, UNRESOLVED
     un = sum(1 for n in nets if not n.routed)
     lk = sum(1 for n in nets if n.leaks)
     db = sum(1 for n in nets if n.cls == DESIGN_BOUND)
     li = sum(1 for n in nets if n.cls == LIMITED)
-    ur = sum(1 for n in nets if n.cls == UNRESOLVED)
+    ur = sum(1 for n in nets if n.cls == UNRESOLVED) + len(tuple(extra_findings))
     ok = not (un or lk or db or li or ur) and all(n.connected and n.met for n in nets)
     return Verdict(ok, un, lk, db, li, ur)
 

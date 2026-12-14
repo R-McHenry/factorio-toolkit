@@ -133,7 +133,8 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
         net = r.net
         try:
             with timing.span("busy_again: judge before"):
-                j1 = judge_net(design, retier(out_new, gs, options, catalog, {net}, design),
+                j1 = judge_net(design, retier(out_new, gs, options, catalog, {net}, design,
+                                              standing=layout),
                                table, net, catalog=catalog)
         except NotImplementedError:
             continue
@@ -164,7 +165,8 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
             continue
         try:
             with timing.span("busy_again: judge after"):
-                j2 = judge_net(design, retier(lay2, gs, options, catalog, {net}, design),
+                j2 = judge_net(design, retier(lay2, gs, options, catalog, {net}, design,
+                                              standing=layout),
                                table, net, catalog=catalog)
         except NotImplementedError:
             continue
@@ -179,12 +181,12 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
     return out_new, out_recs, out_found, stopped
 
 
-def _met(design, layout, table, net, catalog, groups, options):
+def _met(design, layout, table, net, catalog, groups, options, standing=None):
     """Does the judge say the route of ``net`` in ``layout`` connects, leaks nothing and meets the
     net's asks, once its pieces are the tier it needs (P2)? None when the judge has nothing on
     it."""
     with timing.span("grow: judge (_met)"):
-        layout = retier(layout, groups, options, catalog, {net}, design)
+        layout = retier(layout, groups, options, catalog, {net}, design, standing=standing)
         try:
             return net_met(design, layout, table, net, catalog=catalog)
         except NotImplementedError:

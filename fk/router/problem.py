@@ -115,6 +115,9 @@ class Call:
     lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}} (a net joined lane by lane)
     pair_groups: dict = field(default_factory=dict)  # {lane pair A|B: (A, B)}: two groups laid as one pair job (F1, H1)
     parts: dict = field(default_factory=dict)       # {carried net of a cut group: the group} (_split)
+    #: {stand-in key: carried part}: an end of a part of a group cut at a module's edge
+    #: (``ends._cut_modules``), laid as that part's belt where the part routes
+    joints: dict = field(default_factory=dict)
     notes: dict = field(default_factory=dict)       # {group: text}: added to its reason if it fails
     kept_seeds: dict = field(default_factory=dict)  # {net: the player's pieces in its patch} (S4)
 
@@ -128,7 +131,8 @@ def _row(rows, e, node):
     return rows.Entity(e.key, e.name, piece.xy(node), piece.dir(node), dict(e.attrs))
 
 
-def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=()) -> Call:
+def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(),
+         low=()) -> Call:
     """The search's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
     the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
     were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
@@ -138,7 +142,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     key)} ends known shared from a call over more nets (``lanes.shared_ends``; a net laid again
     alone beside partners that stand)."""
     from .search import fkp, rows as rowsmod
-    from .ends import _own_seed, _split
+    from .ends import _cut_modules, _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
     from .lanes import belt_pairs, lane_stops, shared_ends
@@ -249,7 +253,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         remove=[k for k, e in layout.entities.items()
                 if owner_kind(e.owner) == "net" and (e.owned_by != "player" or k in seeded)]),
         cat)
-    flat.__dict__.update(_graph=base_graph, _cellsets=cellsets, _anchors=anchors)
+    flat.__dict__.update(_graph=base_graph, _cellsets=cellsets, _anchors=anchors,
+                         _low=frozenset(low))
     rows = []                       # (name, role, key, item, rate, conn) for the sizing table
     taken_by_edges = set()
     work = []
@@ -257,6 +262,17 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         # a group the player's own belts carry through (a module's hand-laid belts) is routed
         # as its parts outside them, each to the player's belt at the port (N1, S3)
         parts = _split(design, table, layout, g0, base_graph, cellsets)
+        if len(parts) == 1 and parts[0][1] is g0:
+            # I1 M13: a group crossing a module's edge with nothing standing there is laid as
+            # its parts each side, the inside one held to the module's area
+            parts = _cut_modules(design, table, layout, g0, cellsets)
+            if len(parts) > 1:
+                seen_at = {}
+                for _b, gp in parts:
+                    for c in gp.conns:
+                        seen_at.setdefault(c.port, set()).add(_b)
+                flat.__dict__.setdefault("_joint_ports", set()).update(
+                    p for p, bs in seen_at.items() if len(bs) > 1)
         if len(parts) > 1 or parts[0][1] is not g0:
             patch.pop(g0.name, None)
             out_stale.pop(g0.name, None)
@@ -266,6 +282,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     for base, g0, g in work:
         if base != g0.name:
             out.parts[base] = g0.name
+        flat.__dict__["_part"] = base
         problems, chosen, is_joined, ends, belt_ends, carrier_ends = _pose_ends(
             design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, taken_by_edges,
             stand, options)
@@ -315,6 +332,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             m.takes = frozenset(i["name"] for i in cat.recipe(m.recipe).get("ingredients") or ()
                                 if i.get("type") != "fluid")
     out.stand_ins = frozenset(stand)
+    out.joints = {k: n for k, n in flat.__dict__.get("joints", {}).items() if k in stand}
     # a lane group's patch that the ends did not make a pair is laid whole (F1, S2)
     for k in [k for k in patch if "|" in k and k not in flat.pairs]:
         patch.pop(k)

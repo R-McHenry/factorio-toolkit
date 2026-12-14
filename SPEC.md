@@ -246,7 +246,9 @@ Rails are not covered.
 - **A5.** A player may write `rate=` on any connection. On a consumer it is the connection's
   figure. On a driver it is what the connection supplies. Where a net crosses from one module to
   another, the port on each side has its own figure. The player makes them match or leaves them
-  different. The toolkit does not reconcile them.
+  different. The toolkit does not reconcile them. A part of a joined net that the router lays on
+  its own (cut at the player's belts or at a module's edge) is sized by its own connections'
+  figures, never by the whole joined net's total.
 - **A6.** Every connection has a figure, written or derived by policy. A connection marked
   `intermittent` states its rate. The route must carry that rate at the connection with the
   net's other consumers not drawing, and the connection is left out of the net's total and of
@@ -305,7 +307,10 @@ Rails are not covered.
 - **S4.** The player has two words, each available in source and as a script call with the same
   meaning. - **seed**: these pieces stand, and the toolkit completes the route around them. -
   **unroute**: discard the route. An underground piece given as a seed without its `ug=` word is
-  a finding, and the piece stands as written: the toolkit does not guess in or out.
+  a finding, and the piece stands as written: the toolkit does not guess in or out. New drivers
+  join the seeded pieces only where the net's reach is still met (for the default reach, where
+  the seeds downstream reach every consumer they serve), every seed kept; where no such join
+  exists, the router says which seed piece would have to change.
 - **S5.** `hold` marks a net's whole current route as the player's; `unhold` gives it back. A
   held route is checked like seeds are: the toolkit completes it only when it does not
   connect. `fk seeds` prints a route as `seed` lines for the source.
@@ -319,7 +324,8 @@ Rails are not covered.
   each still meet their own asks. Where a net starts on a belt whose other lane carries another
   net's items that go no further (what a line's consumers left over), the router stops that lane
   where the net starts, by a piece that passes one lane (F1), so those items stay where their
-  own net ends. A net on one lane may end at several belt ends, each shared with a different net
+  own net ends. That piece is never laid where the game would link it with another underground
+  end (F1). A net on one lane may end at several belt ends, each shared with a different net
   on the other lane; each still meets its own asks there.
 - **H2.** A rider records its host. When the router lays a host's route again, a rider whose
   pieces stood on the host's keeps them where the judge, reading the new layout, still finds
@@ -470,7 +476,13 @@ Rails are not covered.
     short of its figure is named with the net it is written in.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
   kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks in the
-  build script, for a build, a module or a net.
+  build script, for a build, a module or a net. More effort never loses what less effort laid:
+  a net the faster tiers make narrower that then finds no route is laid at the width the lowest
+  tier needs. The router never changes the tier of a piece that stood before it (the player's,
+  a kept route's), and the pieces it lays new for a net are never below the tier the net's
+  standing pieces are, within the tiers allowed. A net is laid once: one the judge then finds
+  short is reported, not laid again, and more effort is the build script's to ask. The one
+  exception is a driver end short on a busy lane, which is laid again with more inserters.
 
 ## 12. The corpus
 
@@ -550,6 +562,11 @@ Rails are not covered.
 | a net of several items its route cannot carry whole | each item's shortfall is shared first come over that item's own connections, never onto another item's |
 | drill drop | the near lane |
 | pipes | no lanes |
+
+  Two underground ends of one kind on one line within its reach whose tunnels face each other
+  with nothing between (two exits back to back, two entrances pointing at each other) are linked
+  by the game as it builds them, which turns one of them round. The judge reports such a pair,
+  and the nets it carries are not connected; the router lays no end where one would form.
 
 - **F2.** Rates of belts, inserters and pumps come from the game's data, not from this file.
   The force a build is for (its research: none, all, or named technologies with their
@@ -782,7 +799,10 @@ poles, roboports and beacons.
   that states no area and stands nothing has an origin and ports only, each named from a cell
   about its origin as any port is (the library's merge).
 - **M14.** Nothing outside a module reaches inside it except through a port: no net, no wire and
-  no power net. This holds whether or not the module states an area.
+  no power net. This holds whether or not the module states an area. A net written inside a
+  module that states an area, joined at its edge port with a net outside, is laid inside that
+  area only; the two meet across the port's edge, and where the inside part does not fit, the
+  router says so.
 - **M15.** Which modules are routed and stored as one is the build script's choice.
 
 **Ports**

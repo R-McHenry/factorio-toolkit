@@ -185,14 +185,7 @@ def groups(design, layout, table, units=()) -> tuple:
         kissed = tuple(sorted(conns[k].port for k in kiss))
         if kiss:
             conns = [c for k, c in enumerate(conns) if k not in kiss]
-        asks = [table.net(m.path) for m in ms] if table is not None else []
-        asks = [a for a in asks if a is not None]
-        total = max((float(a.total) for a in asks), default=sum(
-            c.figure for c in conns if c.role != DRIVER and not c.intermittent))
-        sup = None if not asks or any(a.supply is None for a in asks) \
-            else max(a.supply for a in asks)
-        nee = None if not asks or any(a.need is None for a in asks) \
-            else max(a.need for a in asks)
+        total, sup, nee = sizes(table, ms, conns)
         out.append(Group(
             name=name, unit=unit[ms[0].path], parts=tuple(sorted(m.path for m in ms)),
             conns=tuple(conns), reach=next((m.reach for m in ms if m.reach), None),
@@ -201,6 +194,23 @@ def groups(design, layout, table, units=()) -> tuple:
             scope=min((m.scope for m in ms), key=lambda s: (s.count("/"), s)),
             total=total, supply=sup, need=nee, sushi=any(m.sushi for m in ms), kissed=kissed))
     return tuple(out)
+
+
+def sizes(table, ms, conns) -> tuple:
+    """(total, supply, need) of a group of nets ``ms`` with ends ``conns`` (A3, A5, P1): the
+    largest of the nets' own asks (series parts of one joined net each carry the whole), or the
+    ends' consumer figures where the table asks none of them. A part cut from a group
+    (``ends._split``) is sized by its own nets the same way, never by the whole group's."""
+    # TEST: A5 a 12/s tap leg cut from a 45/s bus is sized 12/s (tests/test_router_p40_bus_parts.py)
+    asks = [table.net(m.path) for m in ms] if table is not None else []
+    asks = [a for a in asks if a is not None]
+    total = max((float(a.total) for a in asks), default=sum(
+        c.figure for c in conns if c.role != DRIVER and not c.intermittent))
+    sup = None if not asks or any(a.supply is None for a in asks) \
+        else max(a.supply for a in asks)
+    nee = None if not asks or any(a.need is None for a in asks) \
+        else max(a.need for a in asks)
+    return total, sup, nee
 
 
 def _conn(design, table, node, name, m, c, fl):

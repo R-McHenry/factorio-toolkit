@@ -7,6 +7,8 @@ its state, cost and reason, and a failure a finding (J2).
 """
 from __future__ import annotations
 
+import dataclasses
+
 from ..layout.record import Entity, key_owner, owner_kind
 from ..report import Finding
 from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
@@ -58,6 +60,14 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
                 continue
             if owner_kind(key_owner(k)) == "net":
                 put(e)
+        # I1 M13: the stand-in of a part of a group cut at a module's edge is the part's belt,
+        # where the part routed (``ends._cut_modules``)
+        bad = set((getattr(res, "failed", {}) or {})) | set(car.failed)
+        for n, (k, part) in enumerate(sorted(car.joints.items())):
+            row = res.layout.entities.get(k)
+            if row is None or part in bad:
+                continue
+            put(dataclasses.replace(row, key=f"~{part}/j{n}", attrs={"net": part}))
     else:
         for net, rows in landed.items():
             for e in rows:

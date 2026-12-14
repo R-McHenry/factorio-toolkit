@@ -114,6 +114,7 @@ Decisions:
 - (Rory, docket card 0020, filed by the overseer, 12-13) a wide net laid once and judged short, does the router lay it again: "No: laid once, short is reported"; more effort is the build script's to ask; the more-hands second laying stays the one exception; P2 gains the sentence (written; it goes in with router pass 40's commit, which holds SPEC.md now). His note on the case (hourglass-32to32 round 3, 63 of 64/s; two producers at 1.0 of 2.0/s): "it looks like this is happening because of the inserter dropping on a belt that is turning away." QUEUED for the router after pass 40: where producers' hands drop onto a turn tile the items land on the turn's inner lane (measured, `tools\measurements\lanes\turn\`: a hand at a turn always drops on the inner lane), so the router's lane count for hands gathered onto a turn is wrong; either count the lane the judge reads or do not gather onto a turn. Card 0019 (balancer size order for a wide net) is open.
 - (Rory, docket card 0019, filed by the overseer, 12-13) balancer size order for a wide net: "Smallest that meets the asks" - the router tries the balancer sizes from the smallest the flow needs and keeps the first whose laying meets every ask; N2 and N3 gain the width sum and this rule. His words: "Here 2 belts and a 2x2 balancer is the best option as you figured, and also V and W sideloads are one chest early, leaving a group of 3 and 5 which is likely source." The overseer's figures: hourglass-16to16 today lays the 4-belt balancer, 231 belts (`fk\router\search\widebal.py` `_route` sorts plans to prefer one lane a producer group); held to 2 belts it lays 116, judged complete; hourglass-32to32 round 4 held to 2 belts is short at p19, p20, c30, c31, the 4-belt one complete. QUEUED as the next router pass after pass 40, with card 0020's turn-drop fault: (1) size order smallest first, kept when the judge finds every ask met, else the next size; (2) the side-load that puts a group on the belt's second lane sits one producer too early, splitting a belt's 8 producers 3 and 5 between lanes where 4 and 4 is meant (his reading of the 2-belt layout, the likely source of the 32to32 two-belt shortfall): find where the jog is placed against the group boundary; (3) spec sentences in N2 and N3 with the change. Case files: `C:\Users\Admin\zybo\docket\work\t-16-b2.fkp`, `t-r1.py` beside it.
 - (trial 42, 12-13, scratch only, on a frozen copy of `e1510ab`-era tree; nothing in the repo changed) hierarchical routing from the build script: route one module alone, paste at each copy, route the top. It WORKS for verdicts (bay-grnbay, bay-yelbay, a copy turned 180, two parameter sets: complete both ways, piece counts within 2-13%) only when the pasted pieces are re-keyed by hand to the joined group names; with `paste_into`'s names, `seed` or `hold` every design came out short. It is NOT faster (grnbay 14.1 s flat, 15.3 s hierarchical): the judge's reading of the standing routes costs what the search saves. Reuse covers only groups wholly inside a copy (grnbay 24 of 30, redbay 16 of 22, yelbay 0 of 5): a group crossing the module's edge is one joined net and is laid again, except outputs, which are grown from the pasted part. What a general version needs, each wanted by any design with a repeated module: (1) route a module alone with parameters; (2) name pasted routes by the outer groups; (3) complete a standing part of a group from either side instead of discarding it; (4) the outer leg enters at the port's cell and lane; (5) a lane pair treated as one piece of both nets in seed, hold and laying again; (6) a cheap S2 reading for a pasted unit, without which it does not pay. FOUND, a fault with no hierarchy involved: a flat warm rebuild of bay-redbay lays c1/fep again and removes 78 pieces it shares with the kept c1/cup (cold: 2 unresolved; warm: 2 not routed and 4 unresolved; against U1). Also: `route(units=...)` refuses outputs at a unit edge ("its route would SPILL"), two copies get different unit keys, and a second run served from the store says `reused=False`. Report: the shared notes folder, `HIERARCHY-TRIAL-42.md`; reproductions in the session scratchpad `h42\repro\`.
+- `HEAD-R40` s, router pass 40. PROPOSALS with the code, sentences added to F1, H1, A5, S4, P2, M14 (P2 also carries card 0020's "a net is laid once", decided). (1) Two lone underground ends the game would link and turn: new judge finding `ug-turned` (the net is not connected), and the router never lays a lane stop where one would form (Rory's note on card 0014). (2) A part cut from a joined net is sized by its own nets' asks (card 0018): balancer-4x4 and balancer-4x4-rory rounds 3-4 and bus-4-hand round 3 go short -> complete. (3) Kept although card 0018 said record only, because it was finished and tested when the card came: the seeded search joins seeds only where the net's reach is still met, else names the seed pieces that would have to change; the story's "every trunk piece seeded" fault now routes complete with all 74 seeds kept. (4) Tier floor: the router never changes the tier of a piece that stood before, and new pieces are not below the net's standing tier; CONSEQUENCE: a kept route whose ask grew is no longer upgraded in place, it is grown or laid again. (5) Kept likewise: a net that fails at the width the fast tiers give is laid once more at the lowest tier's width; bus-4-routed round 4 complete. (7) A carriers-only part inside a module that states an area is cut at the module's edge ports and held to its box (the routed bus stood one column outside): bus-4-routed round 3 complete in 114 pieces inside x 6-11. The other 31 entries unchanged at every round. Not fixed: a lane stop at a bare edge port; bus-4-routed round 2; a cell module's inside part may still stand outside its area. [Router pass 40]
 
 ## Shape
 
@@ -3358,3 +3359,101 @@ layout byte-identical, same verdicts; `route.txt` and the log differ in those re
   connects but is short of its asks (unchanged).
 - Kissing ports of two DIFFERENT nets (no net joining them) are not joined: each is an end as before.
 - One read-only `git diff --stat` was run by mistake (against the rule of no git commands).
+
+## Router pass 40 (2026-12-13)
+
+The list of pass 39's "found, not fixed", narrowed mid-pass by the owner (card 0018: leg sizing
+wanted; items 3 and 5 not to be worked further, kept where already finished and tested; the
+lone-exit constraint and the bus standing outside its box finished). Offline only.
+
+**1. Two lone underground exits must not pair** (the owner's note on pass 38's lane stop). The
+game's rule was already in the project (`connect._pair_undergrounds` / `carriers._pair_undergrounds`,
+measured with `tools/ug_facing.py`): an end looks along its tunnel side within its reach, the first
+end of its name on its axis decides; two exits whose tunnels meet (two entrances pointing at each
+other) are linked by turning one round (`facing`). Nothing laid or judged read `facing` for the
+router's pieces.
+- Judge: new finding `ug-turned` (`judge.calls._turned`, `_turned_finding`): a net with an end in a
+  `facing` pair is not connected (class from `shortfall.classify`); `net_met`/`net_carried` read it
+  too. A pair no net is named on is a finding counted unresolved (`verdict_of`'s `extra_findings`,
+  which nothing passed before). `order` pairs (ends between) are not judged (the search keeps them
+  soft, as before).
+- Search: `lanesearch._turned_at` refuses the lane-stop start (a lone exit at the start tile) where
+  an end of any tier (the exit's tier is chosen after the search: the cautious reading) on the line
+  behind it within `max_ug` has its tunnel facing it. `route._ug_spans` now returns `Spans` (a dict
+  with `.ends` {tile: (name, heading, ug)}). `route._judge` blames `facing` pairs (hard, the later
+  route) as it blamed `order`. Where the only lane-passing stop is refused the net is laid as a plain
+  belt and the judge reports the leak (test design: the PU line with a player's lone exit at 8,29 W).
+
+**2. A part is sized by its own nets** (`standing.sizes`, used by `groups`, `ends._split`, and
+`ends._cut_modules`): the largest of the part's nets' ask totals, as a group is. Was: the whole
+joined net's total kept by `dataclasses.replace`. bus-4-hand r3 and balancer-4x4 / -rory r3, r4 now
+complete.
+
+**3. Seeded search reach-blind** (kept: finished and tested before card 0018). `route._seed_ways`:
+the ways in are the seed's open backs and the sides of straight seed belts fed from behind, on tiles
+nothing stands on; unless the net is `any`, the seed downstream of the piece entered must reach every
+seed hand into a consumer machine, every used way out and every goal on the seed. Each driver group
+tries its nearest `_SEED_TRIES` (6) ways. No way: the reason names the stretch of seed pieces upstream
+of every consumer and says one of them would have to change. The story's r3 fault (scratch
+`faults\r3_seed_all_width.py`) now routes, all 74 seed pieces kept, the second line side-loading the
+trunk at -2,1, judged complete 39.4/s for 35; r2 case B (hold alone) the same.
+
+**4. The tier floor** (story gap 6 / pass 27 "P2 no tier floor": `tier=(express,)` still laid yellow
+where yellow carries; and `retier` re-tiered every toolkit piece of a served net, a kept one too).
+`tiers.retier(standing=)`: a toolkit piece standing before the step as it is now keeps its tier; new
+pieces of a net are at least the tier of the net's own standing route pieces (player's or kept;
+a module's belts the net passes are not counted), within the allowed tiers. `_met` and `_busy_again`
+pass the same standing layout. Only where the effort names tiers (as before).
+
+**5. bus-4-routed short at round 4** (kept: finished and tested before card 0018). Cause: with the fast
+tiers the 45/s net fits one express belt, so it was posed one belt wide, and that form found no
+start; at round 3 it is three belts. `unit._search`: a failed net whose effort has width and tiers is
+laid once more with its width reckoned at the lowest tier (`pose(low=)`, `lanes` reads `_low`), kept
+where fewer nets fail. Round 2 (width off) stays short ("c0:p4: nowhere to start from"): one yellow
+belt cannot carry 45/s anyway; left.
+
+**6. A lane stop on a bare edge port**: not done. The start is a stand-in (not in the standing graph)
+whose lane ports share one stand-in key with the other lane's net, so `lane_stops` has nothing to
+read; reading it needs the other lane's net's route first. None in the corpus.
+
+**7. The routed bus stood outside its module's box** (coordinator, from another session): the joined
+group's scope was the top level, so the bus net's balancer could use x=5 (box x 6..11). `ends._cut_modules`:
+a group whose nets meet at an edge port of a module that states an area, nothing standing on the
+port's inside cell, and whose inside part is carriers alone (every connection of its nets an item
+edge port of that module or of a module with no area), is laid as parts: the inside part with the
+module as its scope (`_scope_cells` holds it to the box), each outside leg its own part. Each side's
+end at a cut port is a stand-in on its own side of the edge (`ends._end`'s `joint`), kept afterwards
+as that part's belt (`Call.joints`, `answer.read`): the two belts meet across the edge. bus-4-routed
+r3: 114 pieces, all `~c0/p4.*` inside x 6..11, complete.
+- Found on the way: the first version cut cell modules too (inside parts ending at machines) and
+  replaced a single part `_split` returned; 14 entries lost their first round. Both fixed (only when
+  `_split` returned the group itself; carriers-only insides).
+
+**Corpus, offline, every round** (`scratchpad\p40`: baseline at HEAD `before`, identical to pass 39's
+table; after `after3`; 12 lanes, no story): 31 entries the same verdict and piece count at every
+round. Changed, all gains: balancer-4x4 r3, r4 short -> complete (72 pieces); balancer-4x4-rory r3,
+r4 short -> complete (8); bus-4-hand r3 short -> complete (24); bus-4-routed r3 complete 128 -> 114
+pieces (inside its box), r4 short -> complete (114), r1/r2 the same verdicts (legs laid, 24 pieces;
+the inside part fails: r1 limited by setting, r2 "nowhere to start from"). First complete rounds
+unchanged everywhere.
+
+**Decisions the owner has not seen.**
+- `ug-turned` makes the net not connected (class unresolved where nothing else classes it); a pair of
+  the player's own pieces on no net is counted unresolved in the verdict.
+- The lone-exit check reads any tier (cautious) within the search's longest jump.
+- The seed's ways in include side-loads onto straight seed belts fed from behind.
+- The tier floor is the fastest tier among the net's own standing route pieces, capped by the
+  allowed tiers; a kept piece is never re-tiered, even where its ask grew (the route is grown or
+  laid again by S2 instead).
+- The width retry at the lowest tier for a failed net with width and tiers.
+- The module cut only for carriers-only insides; the cut parts' joint stand-ins are kept as belts.
+- SPEC sentences added (proposals, D3): F1 (a paragraph after the table: turned pairs, judged and
+  never laid), H1 (the stop piece is never laid where the game would link it), A5 (a part sized by
+  its own figures), S4 (new drivers join where the reach is met; else name the seed piece), P2 (more
+  effort never loses; the tier floor), M14 (a net inside a module with an area is laid inside it).
+
+**Found, not fixed.**
+- Item 6 (above). bus-4-routed r2 (above).
+- A cell module's inside part is still laid with the outside nets as one group and may stand outside
+  the module's area (not seen in the corpus results; the cut is limited to carriers-only insides).
+- `_split` and `_cut_modules` are exclusive: a group cut by `_split` is never also cut at a module edge.

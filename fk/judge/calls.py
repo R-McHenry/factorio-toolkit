@@ -19,7 +19,7 @@ from ..asks.table import JOINING
 from ..design.model import CONSUMER
 from ..facts import rates as ratesmod
 from ..layout.record import owner_kind
-from ..report import DESIGN_BOUND, Finding
+from ..report import DESIGN_BOUND, UNRESOLVED, Finding
 from . import carriers as carriersmod
 from . import flat as flatmod
 from . import flow as flowmod
@@ -81,7 +81,17 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         # N9 on the flat design: where a sushi belt ends, a buffer takes every item; a finding,
         # no verdict (J1's three things are unchanged)
         found += sushi_ends(design, flat, find_ends(g, flat, lg, cat).rows, cat)
-    verdict = verdict_of(nets)
+    stray = []
+    if only is None:
+        # F1: a turned pair no net of the design is named on (the player's pieces with no net):
+        # still a finding, and the verdict counts it as unresolved
+        named = {k for fn in flat.nets for pr in _turned(g, fn) for k in pr}
+        for a, b in g.facing:
+            if a not in named and b not in named:
+                f = _turned_finding(g, a, b, f"{a}, {b}", UNRESOLVED)
+                stray.append(f)
+                found.append(f)
+    verdict = verdict_of(nets, stray)
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
                   lines=tuple(lines))
@@ -186,6 +196,39 @@ def _restrict(layout, unit, flat):
     return layout.with_entities(remove=[k for k in layout.entities if k not in set(keep)])
 
 
+def _end_nets(g, key) -> set:
+    """The nets an underground end is named on: its ``net`` words and a route piece's owner
+    (``~net/...``), each also without a part suffix (``c0:p3`` -> ``c0``)."""
+    n = g.nodes[key]
+    names = set(n.nets)
+    if n.owner.startswith("~"):
+        names.add(n.owner[1:])
+    return names | {x.split(":", 1)[0] for x in names}
+
+
+def _turned(g, fn) -> list:
+    """[(a, b)]: the pairs of underground ends of one name the game links the wrong way (two
+    exits whose tunnels meet within reach, or two entrances pointing at each other, nothing
+    between: ``carriers._pair_undergrounds``' ``facing``) where either end is net ``fn``'s."""
+    if not g.facing:
+        return []
+    names = set(fn.parts) | {fn.net}
+    return [(a, b) for a, b in g.facing if names & (_end_nets(g, a) | _end_nets(g, b))]
+
+
+def _turned_finding(g, a, b, where, cls=""):
+    """The ``ug-turned`` finding of a pair ``_turned`` gives (F1)."""
+    na, nb = g.nodes[a], g.nodes[b]
+    gap = abs(na.cell[0] - nb.cell[0]) + abs(na.cell[1] - nb.cell[1])
+    what = "two entrances pointing at each other" if na.ug == "in" else \
+        "two exits whose tunnels meet"
+    return Finding("ug-turned", where,
+                   f"{a} and {b} are {what}, {gap} cell{'s' if gap != 1 else ''} apart, the same "
+                   "kind of underground with nothing between: the game links them as it builds "
+                   "them and turns one round, so the layout is not what the game builds",
+                   step="judge", cls=cls)
+
+
 def _route_pieces(flat, fn) -> int:
     """How many route pieces (carriers laid for it) the net has."""
     names = set(fn.parts) | {fn.net}
@@ -217,6 +260,14 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     loose = ok
     if not ok or fn.sushi:
         loose = reachmod.connected(lg, dataclasses.replace(fn, reach="any", sushi=False))[0]
+    # F1: an underground end of the net that the game links with another of its name the wrong
+    # way (two lone exits back to back) is turned round as it is built: the net as laid is not
+    # the net the game builds, so it is not connected
+    # TEST: F1 tests/test_router_p40_lone_exits.py two lone exits back to back within reach are
+    #       a ug-turned finding and their net is not connected
+    turned = _turned(g, fn)
+    if turned:
+        ok = loose = False
     drivers = [c for c in solid if c.role != CONSUMER]
     consumers = [c for c in solid if c.role == CONSUMER]
     pairs = bool(drivers and consumers)
@@ -319,7 +370,9 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     if not is_routed:
         findings.append(Finding("unrouted", fn.net, f"no route: {reason}", step="judge", cls=cls,
                                 advice=bound))
-    if not ok:
+    for a, b in turned:
+        findings.append(_turned_finding(g, a, b, fn.net, cls))
+    if not ok and (missing or not turned):
         reached = len(missing) < max(1, len(drivers) * len(consumers))
         what = "; ".join(f"{d} -> {c}: {w}" for d, c, w in missing[:4])
         more = len(missing) - 4
@@ -358,7 +411,8 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
         together_short = _together_short(fn, flows, asked, got, lg)
     jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
                   asked=asked, got=got, met=net_met, cls=cls, bound=bound,
-                  reason=reason or ("; ".join(f"{d}->{c}: {w}" for d, c, w in missing[:2])),
+                  reason=reason or ("; ".join(f"{d}->{c}: {w}" for d, c, w in missing[:2]))
+                  or ("an underground end the game turns round" if turned else ""),
                   where=where, sushi=fn.sushi, limit=fn.limit, loose=loose)
     if together_short:
         jn = dataclasses.replace(jn, shared=together_short)

@@ -635,6 +635,16 @@ def _hand_tiles(cat, ents):
     return out
 
 
+class Spans(dict):
+    """``_ug_spans``' tiles per axis, and ``ends``: {tile: (name, heading N E S W = 0..3, "in" |
+    "out" | None)} of every underground end they were read from (a lane stop's lone exit is not
+    laid where the game would link it with one of them, ``lanesearch._turned_at``)."""
+
+    def __init__(self, *a, ends=None, **kw):
+        super().__init__(*a, **kw)
+        self.ends = dict(ends or {})
+
+
 def _ug_spans(cat, ents):
     """Per axis, the tiles no new same-axis tunnel may cover (the game would pair it wrong):
     every underground end (any tier, paired or alone; ``ug`` known or not) and the hidden tiles of
@@ -644,7 +654,7 @@ def _ug_spans(cat, ents):
     links with it: an entrance and its exit, or two entrances pointing at each other (two exits
     back to back), which the game links by turning one round. An end of unknown type counts as
     either."""
-    spans = {0: set(), 1: set()}
+    spans = Spans({0: set(), 1: set()})
     ugs = {}
     for e in ents:
         if not cat.has_entity(e.name) or cat.kind(e.name) != "underground-belt":
@@ -655,6 +665,7 @@ def _ug_spans(cat, ents):
         t = fkpmod.centre_tile(cat, e)
         ugs[t] = (e, h)
         spans[h % 2].add(t)
+        spans.ends[t] = (e.name, h, e.attrs.get("ug"))
 
     def sides(e, h):
         """The headings its tunnel may run: ahead of an entrance, behind an exit, either."""
@@ -953,7 +964,7 @@ def _route_promoted(cat, job, ents, frames, js, box, limit, terrain, avoid, allo
     if not promote:
         return None
     spans = _ug_spans(cat, ents)
-    spans = {0: set(spans[0]), 1: set(spans[1])}
+    spans = Spans({0: set(spans[0]), 1: set(spans[1])}, ends=spans.ends)
     for t, (axis, run, _ug) in promote.items():
         spans[axis] |= {fkpmod.centre_tile(cat, x) for x in run}
     free = set(promote)
@@ -2068,6 +2079,96 @@ def _seed_ends(cat, seed):
     return ins, outs
 
 
+#: how many ways into a seed a group of drivers tries, nearest first (``_route_seeded``)
+_SEED_TRIES = 6
+
+
+def _seed_ways(cat, job, belts, hands, ents, ins, used_outs):
+    """The ways a net's new drivers may join its seed (pass 40, S4, N3): ([(tile, heading, seed
+    key)] a piece's last belt stands on, facing into the seed piece; text naming the stretch of
+    the seed upstream of every consumer; why there is none, naming the seed piece that would
+    have to change). A way is an open back of the seed (``_seed_ends``) or a side of a straight
+    seed belt that a belt feeds from behind (a side-load there keeps the seed's lanes; with
+    nothing behind it the belt would turn, F1), on a tile nothing stands on. Unless the net's
+    reach is ``any``, the seed downstream of the piece entered must reach every consumer the
+    seed serves: each seed hand dropping into one of the net's machines and each way out a
+    consumer's piece starts from (``used_outs``)."""
+    net = job.net
+    g = connectmod.graph(list(belts) + list(hands), cat)
+    on = {t for e in belts for t in fkpmod.tiles_of(cat, e)}
+    stood = set(on) | {t for e in hands for t in fkpmod.tiles_of(cat, e)}
+    for e in ents:
+        if cat.has_entity(e.name):
+            stood |= set(fkpmod.tiles_of(cat, e))
+
+    def inside(t, rect):
+        return rect[0] <= t[0] < rect[2] and rect[1] <= t[1] < rect[3]
+    need = set()
+    for e in hands:
+        (tile,) = fkpmod.tiles_of(cat, e)
+        got = armsmod.tiles(e.name, e.dir, e.attrs, tile)
+        if got is not None and any(inside(got[1], m[1]) for m in job.taps) \
+                and e.key in g.nodes:
+            need.add(e.key)
+    for t, h in used_outs:
+        k = g.at.get((t[0] - _DX[h], t[1] - _DY[h]))
+        if k is not None:
+            need.add(k)
+    for t, _h in job.goals:
+        k = g.at.get(tuple(t))
+        if k is not None:
+            need.add(k)
+    down = {}
+
+    def good(key):
+        if job.any or not need:
+            return True
+        if key not in down:
+            down[key] = g.reach({key}, net)
+        return need <= down[key]
+    cands = []                                  # (tile, heading, seed key)
+    for t, h in ins:
+        k = g.at.get((t[0] + _DX[h], t[1] + _DY[h]))
+        if k is not None:
+            cands.append((tuple(t), h, k))
+    for e in belts:
+        if not e.name.endswith("transport-belt") or e.key not in g.nodes:
+            continue
+        hb = _heading(e)
+        (bx, by), = fkpmod.tiles_of(cat, e)
+        behind = (bx - _DX[hb], by - _DY[hb])
+        if not any(v == "belt" and behind in g.nodes[p].tiles for p, v in g.pred.get(e.key, ())):
+            continue                            # side-fed with nothing behind: it would turn
+        for hs in ((hb + 1) % 4, (hb + 3) % 4):
+            cands.append(((bx - _DX[hs], by - _DY[hs]), hs, e.key))
+    cands.sort(key=lambda c: (c[0], c[1]))
+    upstream = sorted({k for _t, _h, k in cands if good(k)}, key=fkpmod.natural_key)
+    ways = [c for c in cands if c[0] not in stood and good(c[2])]
+
+    def where(k):
+        e = g.nodes[k]
+        return f"{k} at {e.tiles[0][0]},{e.tiles[0][1]}"
+    span = (f"{where(upstream[0])}" if len(upstream) == 1 else
+            f"{len(upstream)} pieces from {where(upstream[0])} to {where(upstream[-1])}") \
+        if upstream else "none"
+    if ways:
+        return ways, f"the seed's {span}", ""
+    if not upstream:
+        first = sorted({k for _t, _h, k in cands}, key=fkpmod.natural_key)
+        piece = where(first[0]) if first else "its first piece"
+        return [], span, (
+            f"no piece of the seed is upstream of every consumer it serves, so new drivers "
+            f"joined to it would not reach them all (the net's reach): the seed's {piece} or "
+            f"the consumers it passes first would have to change (or the net be `any`)")
+    blocked = [c for c in cands if good(c[2])]
+    what = sorted({f"{c[0][0]},{c[0][1]}" for c in blocked})
+    return [], span, (
+        f"every way into the seed upstream of every consumer it serves is taken (its "
+        f"{span}; their open backs and sides at {', '.join(what[:6])} hold other pieces): to "
+        f"join new drivers with the net's reach met, one of those seed pieces would have to "
+        f"change (a splitter or a merge in its place)")
+
+
 def _end_names(job):
     """[(name, rect or None, tile or None, "into" | "out of")] of a net's ends, for a reason
     that names one: a machine end by its key and tile rect, a belt end by its tile."""
@@ -2381,19 +2482,52 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
     # consumer's belt end that is one) is joined as it stands: no piece is laid for it
     starts = [s for s in job.starts if tuple(s[0]) not in on]
     goals = [g for g in job.goals if tuple(g[0]) not in on]
-    into = share(ins, starts, sources)                  # per way in: (starts, sources)
     out_of = share(outs, goals, taps)                   # per way out: (goals, taps)
+    # pass 40 (S4, N3): the drivers join the seed only where the net's reach is still met: a
+    # way in (an open back, or a side of a straight seed belt fed from behind) whose seed
+    # downstream reaches every consumer the seed serves (its hands into the net's machines, the
+    # ways out its consumers' pieces start from); a net of reach `any` joins anywhere. A way in
+    # something else stands on is no way in. Each driver goes to the nearest such way, the
+    # next nearest where no piece reaches it
+    # TEST: S4 tests/test_router_p40_seed_reach.py a second driver joins a seeded trunk
+    #       upstream of every consumer, every seed piece kept
+    used_outs = [outs[k] for k, (g_, t_) in enumerate(out_of) if g_ or t_]
+    ways, upstream, why_none = _seed_ways(cat, job, belts, hands, ents, ins, used_outs)
+    if (starts or sources) and not ways:
+        return failing(why_none)
+
+    def near(t, way):
+        return abs(way[0][0] - t[0]) + abs(way[0][1] - t[1])
+    groups = {}
+    for s in starts:
+        groups.setdefault(min(range(len(ways)), key=lambda k, t=s[0]: near(t, ways[k])),
+                          ([], []))[0].append(s)
+    for m in sources:
+        groups.setdefault(min(range(len(ways)), key=lambda k, t=mid(m[1]): near(t, ways[k])),
+                          ([], []))[1].append(m)
     laid, words = list(seed), [f"your seed, {len(seed)} carriers"]
-    for k, (starts, sources) in enumerate(into):
-        if not starts and not sources:
-            continue
-        piece = NetJob(job.net, starts=starts, sources=sources, drops=dict(job.drops), goals=[ins[k]],
-                       owners=list(job.owners), anchors=dict(job.anchors))
-        got, why = _route_one(cat, piece, list(ents) + laid, frames, js, box, limit, terrain,
-                              avoid, allow=allow, ctx=ctx)
-        t = ins[k][0]
+    taken = set()
+    for k0 in sorted(groups):
+        starts, sources = groups[k0]
+        pts = [tuple(s[0]) for s in starts] + [mid(m[1]) for m in sources]
+        order = sorted((k for k in range(len(ways)) if ways[k][0] not in taken),
+                       key=lambda k: (min(near(p, ways[k]) for p in pts), ways[k][0]))
+        got = why = None
+        for k in order[:_SEED_TRIES]:
+            piece = NetJob(job.net, starts=starts, sources=sources, drops=dict(job.drops),
+                           goals=[ways[k][:2]], owners=list(job.owners),
+                           anchors=dict(job.anchors))
+            got, why = _route_one(cat, piece, list(ents) + laid, frames, js, box, limit,
+                                  terrain, avoid, allow=allow, ctx=ctx)
+            if got is not None:
+                t = ways[k][0]
+                taken.add(t)
+                break
         if got is None:
-            return failing(f"no way from its drivers into the seed at {t[0]},{t[1]}: {why}")
+            t = ways[order[0]][0] if order else ways[k0][0]
+            return failing(f"no way from its drivers into the seed at {t[0]},{t[1]} (nor at "
+                           f"the next {max(0, min(len(order), _SEED_TRIES) - 1)} ways in "
+                           f"upstream of every consumer, {upstream}): {why}")
         laid += got
         words.append(f"{len(got)} carriers into it at {t[0]},{t[1]}")
     for k, (goals, taps) in enumerate(out_of):
@@ -2630,6 +2764,24 @@ def _judge(flat, lay, cat, mine, js):
         _reason, tiles = out.setdefault(blame, (
             f"{_ORDER_WHY}{key} faces {other} within reach, the same kind of end: built "
             f"before the ends between them, the two link and the game turns one round", set()))
+        tiles |= set(g.nodes[key].tiles)
+    # pass 40 (F1, H1): two exits of one name whose tunnels meet within reach with nothing
+    # between (two lone exits back to back: two lane stops, or a stop and another net's lone
+    # exit), or two entrances pointing at each other: the game links them as it builds them and
+    # turns one round, which breaks the one turned (ug-facing). A hard fault: the later route
+    # moves its end
+    # TEST: F1 tests/test_router_p40_lone_exits.py a lane stop is never laid back to back with
+    #       another lone exit of its tier within reach
+    for a, b in g.facing:
+        na, nb = route_net(a), route_net(b)
+        blame = nb if nb is not None and (na is None or mine.index(nb) > mine.index(na)) else na
+        if blame is None:
+            continue
+        key = b if blame == nb else a
+        other = a if key == b else b
+        _reason, tiles = out.setdefault(blame, (
+            f"its underground {key} and {other} are the same kind of end facing each other "
+            f"within reach, nothing between: the game links them and turns one round", set()))
         tiles |= set(g.nodes[key].tiles)
     # 5.0: two of this run's carriers on one tile (``fkp.invariants``' "already" line): connect
     # sees a gap there, or nothing, never the overlap, so it is judged here. The later route is
