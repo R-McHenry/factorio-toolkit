@@ -273,12 +273,46 @@ class Live(unittest.TestCase):
                          ({"medium-electric-pole": 1}, {"assembling-machine-2": 1},
                           {"gun-turret": 1}))
 
+    def silo(self):
+        """Test setup, not a toolkit action: a powered rocket silo by the kit, its parts done."""
+        self.game.lua("local s = game.get_surface('nauvis') local f = game.forces.player "
+                      "for _, e in pairs(s.find_entities_filtered{area = {{-14, -6}, {-4, 6}}, "
+                      "type = {'tree', 'simple-entity'}}) do e.destroy() end "
+                      "local silo = s.create_entity{name = 'rocket-silo', position = {-9, 0}, "
+                      "force = f} for _, p in ipairs{{-3.5, 0.5}, {1.5, 4.5}, {5.5, 9.5}} do "
+                      "s.create_entity{name = 'medium-electric-pole', position = p, force = f} "
+                      "end silo.rocket_parts = 50 rcon.print('ok')")
+        self.write("pack.lua", "game.get_surface('nauvis').find_entity('rocket-silo', {-9, 0})"
+                   ".get_inventory(defines.inventory.rocket_silo_attached_cargo_unit).insert{"
+                   "name = 'space-platform-starter-pack', count = 1} rcon.print('pack')")
+
+    def test_K26_a_platform_is_set_up_only_by_a_rocket_with_its_starter_pack(self):
+        self.silo()
+        got = self.call("platform.lua", "create", "name=p1")
+        self.assertTrue(got["ok"])
+        self.assertNotIn("hub", got["platform"])             # asked for: nothing made, free
+        self.assertIn("not ready", self.call("platform.lua", "launch", "name=p1", "x=-9",
+                                             "y=0")["why"])
+        self.game.run_to(self.game.tick() + 90 * 60)
+        self.assertIn("holds no", self.call("platform.lua", "launch", "name=p1", "x=-9",
+                                            "y=0")["why"])
+        pplay.perform(self.game, Action("game", ("--file", "pack.lua")), base_dir=self.dir)
+        got = self.call("platform.lua", "launch", "name=p1", "x=-9", "y=0")
+        self.assertTrue(got["ok"], got)
+        self.assertEqual(got["platform"]["surface"], "platform-1")
+        self.assertEqual(self.game.lua(
+            "rcon.print(game.get_surface('nauvis').find_entity('rocket-silo', {-9, 0})"
+            ".rocket_parts)").strip(), "0")                    # the rocket is spent
+
     def test_K26_a_platform_paste_lays_foundation_and_is_built_from_the_hub(self):
+        self.silo()
         self.write("asm.fkp", "fkp 3 asm\ne a assembling-machine-1 0,0\n")
         self.write("give.lua", "game.forces.player.platforms[1].hub.get_inventory("
                    "defines.inventory.hub_main).insert{name = 'assembling-machine-1', count = 1} "
                    "rcon.print('given')")
-        rec = pplay.play("end 5m\n[ game --file platform.lua create name=p1\n"
+        rec = pplay.play("end 5m\n[ game --file platform.lua create name=p1\n  at +90s\n"
+                         "  game --file pack.lua\n"
+                         "  game --file platform.lua launch name=p1 x=-9 y=0\n"
                          "  a: paste asm.fkp @6,0 ghosts on platform-1\n"
                          "  game --file give.lua\n  when built:a\n  stop \"built\" ]\n",
                          self.game, base_dir=self.dir, folder=self.folder, resume=False)

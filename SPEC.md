@@ -751,7 +751,9 @@ commands on the live game (K17).
   pasted being built reads that surface. A paste on a space platform first lays foundation under
   every cell it covers that is empty space, as tile ghosts the hub builds from what it holds, or
   at once where building is free; a cell joined to standing foundation by no chain of cells is
-  one the platform never lays: it gets nothing, and a warning names it.
+  one the platform never lays: it gets nothing, and a warning names it. No platform is made
+  free, on the planner either: a platform asked for waits until a rocket the player built is
+  launched with its starter pack.
 
 **Sizing**
 
@@ -1065,7 +1067,9 @@ poles, roboports and beacons.
   tick.
 - **X17.** The toolkit keeps one record of what its writes laid in a game: each entity's key,
   its net, and the paste or call that laid it. It is kept with the game folder and is the only
-  source for "this is the toolkit's". The record informs; it removes nothing.
+  source for "this is the toolkit's". The record informs; it removes nothing. Each row carries
+  the surface it was laid on: a write keeps to its own surface's rows, and what the record says
+  of one surface (a comparison, what a stage no longer holds) is read from that surface's rows.
 - **X18.** Having construction robots carry items into or out of an entity is a call: an
   entity, an item, a count, in or out, and optionally the inventory and a slot index. It is the
   game's own item request on that entity (or on its ghost, when only a ghost stands): robots

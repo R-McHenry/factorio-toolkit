@@ -115,7 +115,7 @@ def _finish(game, call: str, args, *, by="", laid=(), removed=(), changed=(), wi
                           "wires": ch.wires}, tick)
     if ch.laid or ch.removed:
         rec = _record.load(game.folder)
-        _record.save(_record.update(rec, ch), game.folder)
+        _record.save(_record.update(rec, ch, game.surface), game.folder)
     return ch
 
 
@@ -544,7 +544,8 @@ def remove(game, *, area=None, entities=None, comparison=None, dropped_from=None
     if comparison is not None:
         entities = [(d.cell, d.name) for d in comparison.game_only]
     elif dropped_from is not None:
-        rows = _record.dropped(_record.load(game.folder), dropped_from, at, of)
+        rows = _record.dropped(_record.load(game.folder), dropped_from, at, of,
+                               surface=game.surface)
         entities = [(r.cell, r.name) for r in rows]
     return _remove_run(game, "remove", ops=_entity_ops(entities), area=None, order=False,
                        catalog=catalog)
@@ -567,7 +568,8 @@ def decon(game, *, area=None, entities=None, dropped_from=None, at=(0, 0, 0), of
         return _remove_run(game, "decon", ops={"area": True}, area=area_of(area), order=True,
                            catalog=catalog)
     if dropped_from is not None:
-        rows = _record.dropped(_record.load(game.folder), dropped_from, at, of)
+        rows = _record.dropped(_record.load(game.folder), dropped_from, at, of,
+                               surface=game.surface)
         entities = [(r.cell, r.name) for r in rows]
     return _remove_run(game, "decon", ops=_entity_ops(entities), area=None, order=True,
                        catalog=catalog)
@@ -768,7 +770,7 @@ def upgrade(game, cell, name: str, to: str) -> Changed:
               {"cell": list(cell), "name": name, "to": to}, to=to)
     if ch.changed:
         rec = _record.load(game.folder)
-        new = _record.renamed(rec, cell, name, to, ch.tick)
+        new = _record.renamed(rec, cell, name, to, ch.tick, game.surface)
         if new is not rec:
             _record.save(new, game.folder)
     return ch

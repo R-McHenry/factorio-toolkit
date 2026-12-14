@@ -4,8 +4,11 @@ Each entity's key, its net, and the paste or call that laid it. It is kept with 
 (``<folder>/record.jsonl``) and is the only source for "this is the toolkit's". The record
 informs; it removes nothing.
 
-A row is keyed by origin cell and name (L2): a later write over the same cell and name takes the
-row over, a removal drops it.
+A row is keyed by its surface, origin cell and name (L2): a later write over the same cell and
+name on the same surface takes the row over, a removal drops it. Each write keeps to the rows of
+its own surface (``game.surface``), and a reader asks for one surface's (``Record.on``): a paste on
+a space platform and one on the planet below at the same cells are two rows. A row written
+before rows carried a surface has none, and counts on whichever surface asks.
 """
 from __future__ import annotations
 
@@ -30,11 +33,19 @@ class Row:
     net: str | None
     by: str                         # the paste's name or the call that laid it
     tick: int
+    surface: str | None = None      # the surface it was laid on; None: written before rows
+                                    # carried one (it counts on any surface)
 
 
 @dataclass(frozen=True)
 class Record:
     rows: tuple = ()
+
+    def on(self, surface) -> "Record":
+        """The rows of one surface (and the rows that carry none). ``None``: every row."""
+        if surface is None:
+            return self
+        return Record(tuple(r for r in self.rows if r.surface in (surface, None)))
 
     def _index(self) -> dict:
         idx = self.__dict__.get("_idx")
@@ -63,16 +74,20 @@ def load(folder: str) -> Record:
                 continue
             d = json.loads(line)
             rows.append(Row(tuple(d["cell"]), d["name"], d["key"], d.get("net"), d.get("by", ""),
-                            int(d.get("tick", 0))))
+                            int(d.get("tick", 0)), d.get("surface")))
     return Record(tuple(rows))
 
 
 def save(record: Record, folder: str):
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, FILE), "w", encoding="utf-8", newline="\n") as f:
-        for r in sorted(record.rows, key=lambda r: (r.cell[1], r.cell[0], r.name)):
-            f.write(json.dumps({"cell": list(r.cell), "name": r.name, "key": r.key, "net": r.net,
-                                "by": r.by, "tick": r.tick}, sort_keys=True) + "\n")
+        for r in sorted(record.rows, key=lambda r: (r.surface or "", r.cell[1], r.cell[0],
+                                                    r.name)):
+            d = {"cell": list(r.cell), "name": r.name, "key": r.key, "net": r.net, "by": r.by,
+                 "tick": r.tick}
+            if r.surface is not None:
+                d["surface"] = r.surface
+            f.write(json.dumps(d, sort_keys=True) + "\n")
 
 
 def _net(key: str) -> str | None:
@@ -80,11 +95,21 @@ def _net(key: str) -> str | None:
     return owner[1:] if owner.startswith("~") else None
 
 
-def update(record: Record, changed) -> Record:
-    """The record after a write: rows added for what it laid, rows dropped for what it
-    removed. A row on a cell where the write laid an upgrade of it (``swaps``: the game swaps
-    the one for the other in place) is taken over by the new row: the cell holds one entity."""
-    rows = {(r.cell, r.name): r for r in record.rows}
+def _split(record: Record, surface):
+    """(the rows of ``surface`` and those with none, every other row)."""
+    if surface is None:
+        return list(record.rows), []
+    mine = [r for r in record.rows if r.surface in (surface, None)]
+    return mine, [r for r in record.rows if r.surface not in (surface, None)]
+
+
+def update(record: Record, changed, surface: str | None = None) -> Record:
+    """The record after a write on ``surface``: rows added for what it laid, rows dropped for
+    what it removed, rows of other surfaces untouched. A row on a cell where the write laid an
+    upgrade of it (``swaps``: the game swaps the one for the other in place) is taken over by
+    the new row: the cell holds one entity."""
+    mine, others = _split(record, surface)
+    rows = {(r.cell, r.name): r for r in mine}
     for cell, name in changed.removed:
         rows.pop((tuple(cell), name), None)
     by_cell = {}
@@ -97,25 +122,31 @@ def update(record: Record, changed) -> Record:
             if (cell, old) not in now and upgrades_in_place(old, name):
                 rows.pop((cell, old), None)
         rows[(cell, name)] = Row(cell, name, key, _net(key),
-                                 getattr(changed, "by", "") or changed.call, changed.tick)
-    return Record(tuple(rows.values()))
+                                 getattr(changed, "by", "") or changed.call, changed.tick,
+                                 surface)
+    return Record(tuple(others) + tuple(rows.values()))
 
 
-def renamed(record: Record, cell, old: str, new: str, tick: int) -> Record:
-    """The record after an upgrade of ``old`` on ``cell`` to ``new`` was ordered (X13, X17):
-    the row keeps its key, its net and the paste that laid it, and goes under the new name, as
-    a paste that marks an upgrade takes the old row over (``update``). No row, no change."""
+def renamed(record: Record, cell, old: str, new: str, tick: int,
+            surface: str | None = None) -> Record:
+    """The record after an upgrade of ``old`` on ``cell`` of ``surface`` to ``new`` was ordered
+    (X13, X17): the row keeps its key, its net and the paste that laid it, and goes under the new
+    name, as a paste that marks an upgrade takes the old row over (``update``). No row, no
+    change."""
     cell = tuple(cell)
-    r = record.at(cell, old)
+    mine, others = _split(record, surface)
+    r = Record(tuple(mine)).at(cell, old)
     if r is None or old == new:
         return record
-    rows = [x for x in record.rows if (x.cell, x.name) not in ((cell, old), (cell, new))]
-    rows.append(Row(cell, new, r.key, r.net, r.by, tick))
-    return Record(tuple(rows))
+    rows = [x for x in mine if (x.cell, x.name) not in ((cell, old), (cell, new))]
+    rows.append(Row(cell, new, r.key, r.net, r.by, tick, surface if surface else r.surface))
+    return Record(tuple(others) + tuple(rows))
 
 
-def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None) -> tuple:
-    """The rows the record has that the layout no longer holds (X11): rows laid by a paste of
+def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None,
+            surface: str | None = None) -> tuple:
+    """The rows the record has on ``surface`` (every surface when None) that the layout no
+    longer holds (X11): rows laid by a paste of
     this layout's name or by a paste standing where the layout stands (a paste with a row on a
     cell the layout holds), never what a paste elsewhere laid (every row when the layout has no
     name; with ``of``, the rows of pastes
@@ -123,6 +154,7 @@ def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None) -> tupl
     has. A row whose cell the layout fills with an upgrade of it (``swaps``: assembling-machine-2
     over -1, a red belt over a yellow one) is not dropped: a paste of the layout swaps it in
     place, and ordering it out would take it away instead (X11)."""
+    record = record.on(surface)
     lay = placed(layout, at)
     have = {(tuple(lay.xy(e)), e.name) for e in lay.entities.values()}
     names_at = {}
