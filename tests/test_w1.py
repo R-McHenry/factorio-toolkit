@@ -2,7 +2,8 @@
 
 Two checks. In the source: the Lua that changes a game's world (creating, destroying, ordering
 out or upgrading an entity, inserting items, wiring, research) is found only in
-``fk/game/write.py`` and the Lua files it sends; every other module that holds a part-18 game
+``fk/game/write.py`` and the Lua files it sends, and in the library's Lua files that only the
+generic call (X14) runs; every other module that holds a part-18 game
 sends no such Lua, and the planner's play calls ``fk.game.write`` for each of its actions. On a
 fake game: a read, a comparison and the views send only Lua that changes nothing, and each
 write call logs itself (X16), so a write never goes unseen.
@@ -30,7 +31,11 @@ WRITES = re.compile(r"create_entity|order_deconstruction|cancel_deconstruction|o
 
 #: where world-changing Lua may stand: the write module and the Lua it sends
 ALLOWED = {"game/write.py", "game/lua/paste.lua", "game/lua/remove.lua", "game/lua/place.lua",
-           "game/lua/edit.lua", "game/lua/carry.lua", "game/lua/research.lua"}
+           "game/lua/edit.lua", "game/lua/carry.lua", "game/lua/research.lua",
+           "game/lua/foundation.lua"}
+#: Lua files of the library, run only by the generic Lua call (X14: `game --file`, the kickoff),
+#: which W1 names: the kit, the spider's calls, the platform's calls
+X14_FILES = ("library/kit/", "library/spider.lua", "library/platform.lua")
 #: private games that are not a game of part 18 (the oracle's stand-in, the picture viewer),
 #: and the planner's own scenario (its map before the first tick)
 PRIVATE = ("oracle/", "picture/", "planner/scenario/")
@@ -55,7 +60,7 @@ class Source(unittest.TestCase):
     def test_W1_world_writing_lua_stands_only_in_the_write_module(self):
         bad = []
         for rel, path in sources():
-            if rel in ALLOWED or rel.startswith(PRIVATE):
+            if rel in ALLOWED or rel.startswith(PRIVATE) or rel.startswith(X14_FILES):
                 continue
             with open(path, encoding="utf-8") as f:
                 for n, line in enumerate(f, 1):
