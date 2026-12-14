@@ -177,6 +177,7 @@ Decisions:
 - `eac4db4` s, pass 57. PROPOSALS: M14 and M16 gain sentences; a new warning `port-twice`. Every boxed port is cut whatever stands on its inside cell; each inside part is read on its own side: carried by the module's own pieces lays nothing, else it is routed inside the box from its connector. Lane readings that need a standing belt are made by the inside part and handed across; the outside part reads only what was handed or the port's declared lane form. Fluid ports are connectors and fluid groups are cut at boxed ports. Seeded groups are cut and shut like any other; a seed goes to the part whose box holds it. CORPUS (the worker's run, all 35 at every round): every entry keeps its first complete round except SMELTER-STACK, round 2 to none: its `SmeltPair` writes `ore_in, fuel_in` and `ore_out, fuel_out` twice (north and south edges); elaboration keeps only the last, so the north feed had no port and the entry was complete only by a route entering the box where no port is. A fault in the design, shown by the rule; being fixed in the design. Fifteen entries keep their round with changed piece counts. Suite here: 1949 tests OK. The story is not rebuilt on any of this. [Pass 57]
 - `3e80a8a` smelter-stack's design fixed (north and south feed edges with their own port names, nothing else moved): complete from round 2 again, asks unchanged (the worker's run). No corpus design reports `port-twice`; the library's sources were scanned, none. So after passes 55 to 57 every corpus entry stands at the first complete round it had before card 0032, with boxes shut and every boxed port cut; bay-ldsbay and bay-redbay were never complete and are not. STOPPING COMMIT for an independent read: this one (suite 1949 OK at `eac4db4`; only a corpus design changed since). Stored corpus layouts and scores are stale; the story is from an older tree.
 - `ffc5790` s, pass 58: the corpus re-measured on a frozen copy of `9ca1da4`, one game at a time, and stored. 32 of 35 entries admitted (least share 95% or more at every consumer end). Every first complete round is the stored one except bay-yelbay, 4 to 2 (reason written). First measurements: bus-4-hand 100%, bus-4-routed 95.8%; bay-pubay and chain-puchain 0 to 102.8% and 100%. NOT ADMITTED, nothing stored: hourglass-32to32 (complete at round 3, but the game gives c23.fill 1.628 of 2.0 and c11.fill 1.872 where the judge says 2.0: 81.4%, was 98.3% on the old layout: A NEW JUDGE FAULT AT CONSUMER ENDS, C5); bay-redbay and bay-ldsbay (complete at no round, as before). Fell but admitted: hourglass-32to16 99.9 to 96.4, chain-rfchain 100.6 to 98.7. Oddities: hourglass-16to16 complete at rounds 3 and 5 but not 4; bus-4-routed at 3 and 4 but not 5. LIVE CHECKS, all pass: Refill and Drain hold their bands over stock 0,150,250,150,50,150 (low 100, high 200) and the gated hands follow; Duty 20 of 60 is exactly 20 on, 40 off; `scripts.alone` on a furnace cell with the pass-through input at 0 makes plates (pl_out 1.189 of 1.190). FOUND: `alone` asks 1.062 at a port whose rate was written 2.0 (its docstring says a given rate becomes the figure); any design using `Duty` gets a `wire-drivers` warning for the module's own adding wire. Test files for the live checks are proposed in the worker's notes, not yet written. [Pass 58]
+- `5a0ceab` s, pass 59, the queued faults. PROPOSALS: a sentence in L1 and one in M14. (1) Splitter settings have one form, the game's field names (`input_priority`, `output_priority`, `filter`): the judge reads them, the codec writes them, the read gives them back; the search's private `config` stays behind one crossing. Found on the way: no splitter the router laid ever had a priority (nothing fed the line that copied it). The judge does not model a splitter's `filter`. The story sets both forms; its `config` is now inert. (2) A hand from a line the module already has: one inserter, nothing else laid; the cause was that an inside part got hands only if EVERY machine end lacked one. (3) `Layout.with_entities` linear. (4) `fk.api.upgrades_in_place` (X11). (5) `widebal.py` reads balancers through the data set. Corpus byte-identical before and after (the worker's run). Two tests pinned to the stored chain-redchain layout were moved to its re-measured figures (133,852 raw units; 362,084 crude oil priced at 0). Suite here: 1962 tests OK. [Pass 59]
 
 ## Shape
 
@@ -4687,3 +4688,55 @@ stopped and its folder removed):
   pl_out 1.190 / 1.189, pl_in 0 / 0, ore_out 0 / 0: the furnace makes plates. The ore_in rate written
   as 2.0 is asked at 1.062 (what the furnace draws for 1.19 plates/s): the ask table carries the
   net's consumption, not the written driver rate.
+
+## Pass 59: queued faults
+
+**1. Splitter settings, one form (L1, L4, X7, F1).** Found: the judge read a splitter's priority
+only from a `config` JSON attribute, the codec wrote only the game's fields
+(`input_priority`, `output_priority`, `filter`; `config` rode in `tags.fkp` and never reached the
+game), and the game read gave the fields back, so a design's `output_priority=left` was invisible
+to the judge and a `config` priority never reached the game. The router's search never sets
+`config` today (route.py's carry of `p["config"]` has no writer), so no laid splitter had a
+priority. Now: the layout's form is the game's field names, each its own attribute. The judge
+(`judge/carriers._priority`) reads `input_priority`/`output_priority`; the codec was already
+right; the game read's dead fallback (`read._fallback_attrs`, which made `config`) and compare's
+`config.` branch are gone. The search keeps its private `config` JSON behind one crossing:
+`router/problem.search_attrs` (layout -> search, in `_row`) and `layout_attrs` (search -> layout,
+in `answer._project_entity`); an inserter's `filter` is not touched. A `config=` attribute is now
+an attribute the game has no field for (it rides in `tags.fkp`, compared as itself). The judge
+does not model a splitter's `filter` (not built; noted). Offline proof: a read row carrying the
+three fields compares equal to the layout. No game run. SPEC L1: one sentence. Tests
+`tests/test_p59_splitter_settings.py`. The story's build.py sets both `config` and
+`output_priority` as a workaround; its `config` is now inert.
+
+**2. A hand from a belt the module already has (S3, M14, M16).** Found (repro story47
+`g_hand_off_standing`, at 9ca1da4): not routed, "shut out of the area of" the gear cell. In
+`ends._split` the inside part (cut at the boxed port) was given hands only when EVERY machine end
+lacked a hand; the red maker, which its own hands already serve from that line, made the test
+fail, the part fell back to "connector to all ends", and `_reduce` moved the served maker's end to
+the head of the whole line, in the other module's box. Now: the ends the line already carries
+whole (`_carried` on them) are dropped from the part, and where the rest lack only their hand the
+part is those ends plus the line's nearest belt (`_line_end`). Result: one fast inserter at
+(-46,-5) from the module's belt into the machine, complete. SPEC M14: one sentence. Test
+`tests/test_p59_hand_standing_line.py` (data `tests/data/p59_hand_standing_line`).
+
+**3. `Layout.with_entities`** made `set(remove)` once per entity: now once. 20000 entities, 10000
+removed: about 5 s before, milliseconds now. Test `tests/test_p59_layout_with_entities.py`.
+
+**4. X11's swap rule in `fk.api`**: `upgrades_in_place(old, new, catalog=None)`, which calls
+`fk.game.swaps.upgrades_in_place`, the rule `record.dropped` follows. Test
+`tests/test_p59_api_swap_rule.py`.
+
+**5. `router/search/widebal.py`** reads `balancers/<file>` through `fk.facts.pack.path` (a data set's
+own file, else the base set's); its cache is keyed by path. Test
+`tests/test_p59_widebal_data_set.py`.
+
+**Corpus** (frozen copy of `corpus` and of `fk` at 9ca1da4 reconstructed by undoing this pass's
+edits; all 35 entries, rounds 1-5, 171 tasks, 6 processes, about 8 min a run): base -> after
+byte-identical, every layout and every verdict and finding. Items 1 and 2 change no corpus entry
+(no splitter there has a priority; no entry has a half-served line inside a boxed module).
+
+**Suite**: 1962 tests, 1 failure, 53 skipped. The failure is
+`test_scripts_p50_recipes ... card0036` (132020 expected): it reads `corpus/chain-redchain/layout.fkp`,
+which the corpus re-measure rewrote at 04:39 (it gives 133852). The frozen copy still gives 132020.
+Test map and API doc regenerated last.
