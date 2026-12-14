@@ -166,5 +166,15 @@ alone, pastes that layout at each copy and routes the top level; where a module'
 stands, the outside part of a joined net ends at the module's port and meets the inside there.
 The net stays one joined net for the judge. Needed: a call that routes a module alone; pasted
 routes named by the outer nets; the router ending the outer leg at the port of a standing
-inside. Separately, the judge's readings of the whole layout once per net are what cost time at
-scale (8 copies: 604 s, 459 s of it readings), and are a pass of their own.
+inside. Built (pass 44): `route_module`, `paste_routes`, kept insides, outer legs ending at ports.
+Owed: the hierarchy respected in the reading too. Each part's routing and checking takes only
+what that part touches; the rest of the layout is blocked cells; a pasted copy carries its
+module's verdict and only its ports are checked (pass 46, running). At 8 copies today 342 s flat
+and 259 s by script, 87-95% of it the judge reading the whole layout for every question.
+
+Release features, in the order Rory set: core, then library, then build script, one first pass
+over them all before testing and tuning. Core: tech-cost facts, space-platform facts and
+placement, catalog tools for another mod set (pass 48, running). Library: combinator modules
+for stock against a bill and for makers and sinks gated on stock. Build script: a module built
+and tested alone, net edits on paper, turn and golden checks; bills and quality calculators are
+undecided. The table: `C:\Users\Admin\zybo\factorio-design\assessment-20261213\V5-FEATURES-WHERE-THEY-LIVE.md`.
