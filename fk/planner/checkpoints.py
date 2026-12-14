@@ -60,9 +60,11 @@ def _files(item, base_dir):
     out = []
     if word in ("paste", "place", "compare") and args:
         out.append(args[0])
+    got = [p if os.path.isabs(p) else os.path.join(base_dir, p) for p in out]
     if word == "game" and "--file" in args[:-1]:
-        out.append(args[args.index("--file") + 1])
-    return [p if os.path.isabs(p) else os.path.join(base_dir, p) for p in out]
+        from .play import lua_file                  # a library Lua file is found as play finds it
+        got.append(lua_file(base_dir, args[args.index("--file") + 1]))
+    return got
 
 
 def _file_key(path):

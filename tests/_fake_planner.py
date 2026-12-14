@@ -39,7 +39,8 @@ class FakePlanner(FakeGame):
     free = True
 
     def __init__(self, folder=None, *, tick=0, made=None, used=None, stands=None, ghosts=None,
-                 robots=None, research=None, dump=None, replies=None, capital=None):
+                 robots=None, research=None, dump=None, replies=None, capital=None,
+                 stock=None, alerts=None):
         super().__init__(folder, free=True, tick=tick, dump=dump, replies=replies,
                          surface="lab", force="lab")
         self.kind = "planner"
@@ -49,6 +50,9 @@ class FakePlanner(FakeGame):
         self.ghosts_of = ghosts or (lambda t: {})
         self.robots_of = robots or (lambda t: (0, 0))
         self.research_of = research or (lambda t: ("", 0.0, []))
+        # what the logistic networks hold and the alerts (K25), functions of the tick
+        self.stock_of = stock or (lambda t: {})
+        self.alerts_of = alerts or (lambda t: {})
         # the capital read's raw reply (fk/game/lua/capital.lua), a function of the tick
         self.capital_of = capital or (lambda t: {})
         self.capitals = []          # the tick of every capital read
@@ -77,7 +81,9 @@ class FakePlanner(FakeGame):
                                "stands": self.stands_of(t) or [],
                                "ghosts": self.ghosts_of(t) or [],
                                "robots": list(self.robots_of(t)),
-                               "research": [res[0], res[1], list(res[2]) or {}]})
+                               "research": [res[0], res[1], list(res[2]) or {}],
+                               "stock": self.stock_of(t) or [],
+                               "alerts": self.alerts_of(t) or []})
         if then is None:
             return ""
         return then(code) if callable(then) else then

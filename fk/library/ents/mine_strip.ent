@@ -1,0 +1,9 @@
+# 8 landmines along x, one every other cell: $entity comes from the Literal (defence.fk)
+m0: $entity 0,0
+m1: $entity 2,0
+m2: $entity 4,0
+m3: $entity 6,0
+m4: $entity 8,0
+m5: $entity 10,0
+m6: $entity 12,0
+m7: $entity 14,0

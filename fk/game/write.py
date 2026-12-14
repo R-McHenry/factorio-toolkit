@@ -18,6 +18,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import math
+import re
 from dataclasses import dataclass
 
 from ..geom import boundary, cells as _cells
@@ -267,6 +268,7 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     if not want.entities:
         return _finish(game, "paste", {"name": by, "at": list(at)}, by=by)
     sending, cut = _with_pole_set(game, layout, at, want, catalog)
+    ground = _foundation(game, want, catalog, now_free, by) if _on_platform(game) else None
     bp = blueprint.encode(blueprint.to_blueprint(sending, catalog))
     box, (ax, ay) = _anchor(sending, catalog)
     x0, y0, x1, y1 = game_area(box)
@@ -300,6 +302,9 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
                                          step="paste"),),
                        lines=(f"paste {by}: not laid, {n} chunks under it not generated",))
     findings, lines = [], [f"paste {by}: {res.get('built', 0)} ghosts built over {len(laid)} entities"]
+    if ground:
+        findings += ground[0]
+        lines += ground[1]
     if res.get("err"):
         findings.append(Finding("paste-failed", by, str(res["err"]), step="paste"))
         laid = ()
@@ -374,6 +379,62 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
                    laid=laid, removed=removed, ordered=ordered, upgrading=upgrading,
                    turned=turned, wires=wires,
                    changed=changed, findings=findings, lines=lines)
+
+
+#: a space platform's surface, as the game names one: ``platform-<index>``
+PLATFORM_SURFACE = re.compile(r"platform-\d+$")
+
+
+def _on_platform(game) -> bool:
+    """Whether the game's surface is named as a space platform's (the foundation Lua checks the
+    surface itself and does nothing on one that is no platform)."""
+    return bool(PLATFORM_SURFACE.match(str(game.surface or "")))
+
+
+def _foundation(game, want, catalog, free: bool, by: str):
+    """Foundation under every cell of ``want`` (a layout placed where it is pasted) that is empty
+    space, before the paste on a platform (X10, Z7): tile ghosts for the hub to build, or laid at
+    once where ``free``. -> (findings, lines). A cell joined to standing foundation by no chain
+    of cells is an island the platform never lays: a warning names them."""
+    cells = set()
+    for e in want.entities.values():
+        cells |= {tuple(c) for c in want.cells(catalog, e)}
+    runs = []
+    for y in sorted({c[1] for c in cells}):
+        xs = sorted(c[0] for c in cells if c[1] == y)
+        start = prev = xs[0]
+        for x in xs[1:]:
+            if x != prev + 1:
+                runs.append([y, start, prev])
+                start = x
+            prev = x
+        runs.append([y, start, prev])
+    vars_ = _vars(game)
+    vars_["FREE"] = "true" if free else "false"
+    expr = _stage(game, json.dumps(runs))
+    try:
+        res = _json(game.lua(_compact(link.lua_text("foundation", **vars_, RUNS=expr))),
+                    "foundation")
+    finally:
+        if expr == "storage.fk_bp":
+            game.lua("storage.fk_bp = nil rcon.print('cleared')")
+    if not res.get("platform"):
+        return (), ()
+    findings, lines = [], []
+    n = int(res.get("laid") or 0) + int(res.get("ghosts") or 0)
+    if n:
+        lines.append(f"paste {by}: foundation under {n} cells "
+                     + ("laid" if res.get("laid") else "as ghosts, for the hub to build"))
+    island = [tuple(c) for c in res.get("island") or ()]
+    if island:
+        cells_txt = ", ".join(f"{x},{y}" for x, y in island[:8])
+        more = f" and {len(island) - 8} more" if len(island) > 8 else ""
+        findings.append(Finding("platform-island", by,
+                                f"{len(island)} cells under the paste touch no foundation the "
+                                f"platform stands on: a platform never lays them, and what stands "
+                                f"on them stays a ghost: {cells_txt}{more}", step="paste",
+                                warning=True))
+    return tuple(findings), tuple(lines)
 
 
 def _compact(code: str) -> str:

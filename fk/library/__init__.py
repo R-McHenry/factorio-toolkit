@@ -15,7 +15,11 @@ folder names a library module (M6).
 - ``stock.fk``     run-time decisions on the logistic network's stock, combinators and wires in
                    source (M40): StockReader, Bill, Gate, Refill, Drain, Duty, NetMaker,
                    NetTaker
+- ``defence.fk``   turrets and landmines: GunTurret, LaserTurret, LandMine, MineStrip, MineBand
 - ``ents/``        the entity lists the modules' Literals bring in
+- ``spider.lua``   the spider driven by plan lines (``game --file spider.lua go X,Y``, X14)
+- ``platform.lua`` space platforms by plan lines: list, state, create, go, stop (X14, K26)
+- ``kit/``         the kit kickoff (``kickoff.lua``) and the fresh map's settings (K10)
 
 If a player could write a behaviour from the step data and the core's calls, it is a library
 script and not part of the core; a new feature is written as a script first (R5):
