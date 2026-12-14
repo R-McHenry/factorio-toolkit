@@ -1,6 +1,6 @@
 net gears1: complete, can carry 13.5/s, 13.5/s asked
 net gears2: complete, can carry 13.5/s, 13.5/s asked
-net iron: complete, can carry 48.8/s, 45/s asked
+net iron: complete, can carry 47.5/s, 45/s asked
 net line2/0/ore: complete, can carry 10/s, 10/s asked
 net ore: complete, can carry 17.5/s, 17.5/s asked
 net ore2: complete, can carry 17.5/s, 17.5/s asked

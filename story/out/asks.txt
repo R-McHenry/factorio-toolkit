@@ -323,9 +323,7 @@ iron                     consumer sg2b.iron                           9.000/s po
 iron                     consumer sg2b.iron2                          9.000/s port
 iron                     consumer sg2c.iron                           9.000/s port
 iron                     consumer sg2c.iron2                          9.000/s port
-iron                     consumer sink1.giron                         9.000/s port
 iron                     consumer sink1.iron                          4.500/s port
-iron                     consumer sink2.giron                         9.000/s port
 iron                     consumer sink2.iron                          4.500/s port
 iron                     driver   tap.a_out                          17.500/s policy
 iron                     driver   tap.b_out                          27.500/s policy

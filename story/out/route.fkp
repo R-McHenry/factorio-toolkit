@@ -614,305 +614,300 @@ net tap/b
 cover power-route
 cover robots-route-build
 cover robots-route-logistic
-w 0 copper +power-route/p0 +power-route/p60
-w 0 copper +power-route/p0 +power-route/p61
-w 0 copper +power-route/p0 +power-route/p106
-w 0 copper +power-route/p1 +power-route/p123
-w 0 copper +power-route/p1 +power-route/p126
-w 0 copper +power-route/p2 +power-route/p6
+w 0 copper +power-route/p0 +power-route/p54
+w 0 copper +power-route/p0 +power-route/p121
+w 0 copper +power-route/p1 +power-route/p60
+w 0 copper +power-route/p1 +power-route/p61
+w 0 copper +power-route/p1 +power-route/p124
 w 0 copper +power-route/p2 +power-route/p41
 w 0 copper +power-route/p2 +power-route/p74
-w 0 copper +power-route/p2 +power-route/p123
-w 0 copper +power-route/p3 +power-route/p79
-w 0 copper +power-route/p3 +power-route/p80
-w 0 copper +power-route/p3 +power-route/p81
-w 0 copper +power-route/p3 +power-route/p138
-w 0 copper +power-route/p4 +power-route/p5
-w 0 copper +power-route/p4 +power-route/p41
-w 0 copper +power-route/p4 +power-route/p121
-w 0 copper +power-route/p5 +power-route/p72
-w 0 copper +power-route/p6 +power-route/p73
-w 0 copper +power-route/p7 +power-route/p97
-w 0 copper +power-route/p7 +power-route/p99
-w 0 copper +power-route/p7 +power-route/p102
-w 0 copper +power-route/p8 +power-route/p51
-w 0 copper +power-route/p8 +power-route/p124
-w 0 copper +power-route/p9 +power-route/p129
-w 0 copper +power-route/p10 +power-route/p106
-w 0 copper +power-route/p10 +power-route/p109
-w 0 copper +power-route/p10 +power-route/p126
-w 0 copper +power-route/p11 +power-route/p75
-w 0 copper +power-route/p11 +power-route/p109
-w 0 copper +power-route/p12 +power-route/p79
-w 0 copper +power-route/p12 +power-route/p82
-w 0 copper +power-route/p13 +power-route/p14
-w 0 copper +power-route/p13 +power-route/p18
-w 0 copper +power-route/p13 +power-route/p80
+w 0 copper +power-route/p2 +power-route/p121
+w 0 copper +power-route/p3 +power-route/p122
+w 0 copper +power-route/p3 +power-route/p129
+w 0 copper +power-route/p4 +power-route/p75
+w 0 copper +power-route/p4 +power-route/p123
+w 0 copper +power-route/p4 +power-route/p129
+w 0 copper +power-route/p5 +power-route/p76
+w 0 copper +power-route/p5 +power-route/p125
+w 0 copper +power-route/p6 +power-route/p79
+w 0 copper +power-route/p6 +power-route/p80
+w 0 copper +power-route/p6 +power-route/p81
+w 0 copper +power-route/p7 +power-route/p8
+w 0 copper +power-route/p7 +power-route/p41
+w 0 copper +power-route/p7 +power-route/p118
+w 0 copper +power-route/p8 +power-route/p71
+w 0 copper +power-route/p9 +power-route/p120
+w 0 copper +power-route/p10 +power-route/p73
+w 0 copper +power-route/p10 +power-route/p75
+w 0 copper +power-route/p11 +power-route/p129
+w 0 copper +power-route/p12 +power-route/p14
+w 0 copper +power-route/p12 +power-route/p18
+w 0 copper +power-route/p12 +power-route/p80
+w 0 copper +power-route/p13 +power-route/p79
+w 0 copper +power-route/p13 +power-route/p82
 w 0 copper +power-route/p14 +power-route/p83
 w 0 copper +power-route/p15 +power-route/p16
+w 0 copper +power-route/p15 +power-route/p21
 w 0 copper +power-route/p15 +power-route/p81
 w 0 copper +power-route/p16 +power-route/p85
 w 0 copper +power-route/p17 +power-route/p26
-w 0 copper +power-route/p17 +power-route/p138
+w 0 copper +power-route/p17 +power-route/p137
 w 0 copper +power-route/p18 +power-route/p19
 w 0 copper +power-route/p18 +power-route/p24
 w 0 copper +power-route/p18 +power-route/p84
-w 0 copper +power-route/p19 +power-route/p86
+w 0 copper +power-route/p19 +power-route/p87
 w 0 copper +power-route/p20 +power-route/p28
-w 0 copper +power-route/p20 +power-route/p138
-w 0 copper +power-route/p21 +power-route/p22
-w 0 copper +power-route/p21 +power-route/p117
-w 0 copper +power-route/p21 +power-route/p119
-w 0 copper +power-route/p22 +power-route/p120
-w 0 copper +power-route/p23 +power-route/p29
+w 0 copper +power-route/p20 +power-route/p137
+w 0 copper +power-route/p21 +power-route/p23
+w 0 copper +power-route/p21 +power-route/p29
+w 0 copper +power-route/p21 +power-route/p86
+w 0 copper +power-route/p22 +power-route/p30
+w 0 copper +power-route/p23 +power-route/p88
 w 0 copper +power-route/p24 +power-route/p25
-w 0 copper +power-route/p24 +power-route/p32
-w 0 copper +power-route/p24 +power-route/p87
-w 0 copper +power-route/p25 +power-route/p88
-w 0 copper +power-route/p26 +power-route/p131
-w 0 copper +power-route/p27 +power-route/p31
-w 0 copper +power-route/p27 +power-route/p89
-w 0 copper +power-route/p28 +power-route/p135
-w 0 copper +power-route/p29 +power-route/p131
-w 0 copper +power-route/p29 +power-route/p136
-w 0 copper +power-route/p30 +power-route/p34
-w 0 copper +power-route/p30 +power-route/p91
-w 0 copper +power-route/p31 +power-route/p93
-w 0 copper +power-route/p31 +power-route/p135
-w 0 copper +power-route/p32 +power-route/p33
-w 0 copper +power-route/p32 +power-route/p35
-w 0 copper +power-route/p32 +power-route/p90
-w 0 copper +power-route/p33 +power-route/p92
-w 0 copper +power-route/p34 +power-route/p94
-w 0 copper +power-route/p34 +power-route/p136
+w 0 copper +power-route/p24 +power-route/p89
+w 0 copper +power-route/p25 +power-route/p90
+w 0 copper +power-route/p26 +power-route/p130
+w 0 copper +power-route/p27 +power-route/p33
+w 0 copper +power-route/p27 +power-route/p93
+w 0 copper +power-route/p28 +power-route/p134
+w 0 copper +power-route/p29 +power-route/p31
+w 0 copper +power-route/p29 +power-route/p35
+w 0 copper +power-route/p29 +power-route/p91
+w 0 copper +power-route/p30 +power-route/p130
+w 0 copper +power-route/p30 +power-route/p135
+w 0 copper +power-route/p31 +power-route/p92
+w 0 copper +power-route/p32 +power-route/p34
+w 0 copper +power-route/p32 +power-route/p94
+w 0 copper +power-route/p33 +power-route/p96
+w 0 copper +power-route/p33 +power-route/p134
+w 0 copper +power-route/p34 +power-route/p98
+w 0 copper +power-route/p34 +power-route/p135
 w 0 copper +power-route/p35 +power-route/p36
-w 0 copper +power-route/p35 +power-route/p39
 w 0 copper +power-route/p35 +power-route/p95
-w 0 copper +power-route/p36 +power-route/p96
-w 0 copper +power-route/p37 +power-route/p38
-w 0 copper +power-route/p38 +power-route/p132
-w 0 copper +power-route/p38 +power-route/p139
-w 0 copper +power-route/p39 +power-route/p40
-w 0 copper +power-route/p39 +power-route/p97
-w 0 copper +power-route/p40 +power-route/p98
-w 0 copper +power-route/p41 +power-route/p122
-w 0 copper +power-route/p42 +power-route/p43
-w 0 copper +power-route/p42 +power-route/p122
-w 0 copper +power-route/p43 +power-route/p132
-w 0 copper +power-route/p44 +power-route/p99
-w 0 copper +power-route/p44 +power-route/p100
-w 0 copper +power-route/p45 +power-route/p48
-w 0 copper +power-route/p45 +power-route/p74
-w 0 copper +power-route/p46 +power-route/p47
+w 0 copper +power-route/p36 +power-route/p97
+w 0 copper +power-route/p37 +power-route/p40
+w 0 copper +power-route/p38 +power-route/p39
+w 0 copper +power-route/p38 +power-route/p72
+w 0 copper +power-route/p38 +power-route/p117
+w 0 copper +power-route/p39 +power-route/p99
+w 0 copper +power-route/p40 +power-route/p131
+w 0 copper +power-route/p40 +power-route/p138
+w 0 copper +power-route/p41 +power-route/p119
+w 0 copper +power-route/p42 +power-route/p100
+w 0 copper +power-route/p42 +power-route/p101
+w 0 copper +power-route/p43 +power-route/p44
+w 0 copper +power-route/p43 +power-route/p119
+w 0 copper +power-route/p44 +power-route/p131
+w 0 copper +power-route/p45 +power-route/p46
+w 0 copper +power-route/p45 +power-route/p103
+w 0 copper +power-route/p45 +power-route/p120
 w 0 copper +power-route/p46 +power-route/p49
-w 0 copper +power-route/p46 +power-route/p102
-w 0 copper +power-route/p47 +power-route/p103
-w 0 copper +power-route/p48 +power-route/p137
+w 0 copper +power-route/p46 +power-route/p104
+w 0 copper +power-route/p47 +power-route/p48
+w 0 copper +power-route/p47 +power-route/p74
+w 0 copper +power-route/p48 +power-route/p136
 w 0 copper +power-route/p49 +power-route/p50
-w 0 copper +power-route/p49 +power-route/p54
-w 0 copper +power-route/p49 +power-route/p104
-w 0 copper +power-route/p50 +power-route/p105
-w 0 copper +power-route/p51 +power-route/p106
-w 0 copper +power-route/p52 +power-route/p53
-w 0 copper +power-route/p53 +power-route/p133
-w 0 copper +power-route/p53 +power-route/p137
-w 0 copper +power-route/p54 +power-route/p55
-w 0 copper +power-route/p54 +power-route/p58
-w 0 copper +power-route/p54 +power-route/p107
+w 0 copper +power-route/p49 +power-route/p105
+w 0 copper +power-route/p50 +power-route/p52
+w 0 copper +power-route/p50 +power-route/p106
+w 0 copper +power-route/p51 +power-route/p53
+w 0 copper +power-route/p52 +power-route/p55
+w 0 copper +power-route/p52 +power-route/p107
+w 0 copper +power-route/p53 +power-route/p132
+w 0 copper +power-route/p53 +power-route/p136
+w 0 copper +power-route/p54 +power-route/p125
+w 0 copper +power-route/p55 +power-route/p56
 w 0 copper +power-route/p55 +power-route/p108
-w 0 copper +power-route/p56 +power-route/p57
-w 0 copper +power-route/p57 +power-route/p133
-w 0 copper +power-route/p57 +power-route/p134
-w 0 copper +power-route/p58 +power-route/p59
-w 0 copper +power-route/p58 +power-route/p63
-w 0 copper +power-route/p58 +power-route/p110
-w 0 copper +power-route/p59 +power-route/p111
-w 0 copper +power-route/p61 +power-route/p130
+w 0 copper +power-route/p56 +power-route/p59
+w 0 copper +power-route/p56 +power-route/p109
+w 0 copper +power-route/p57 +power-route/p58
+w 0 copper +power-route/p58 +power-route/p132
+w 0 copper +power-route/p58 +power-route/p133
+w 0 copper +power-route/p59 +power-route/p62
+w 0 copper +power-route/p59 +power-route/p110
+w 0 copper +power-route/p61 +power-route/p128
 w 0 copper +power-route/p62 +power-route/p64
+w 0 copper +power-route/p62 +power-route/p111
 w 0 copper +power-route/p63 +power-route/p65
-w 0 copper +power-route/p63 +power-route/p66
-w 0 copper +power-route/p63 +power-route/p112
-w 0 copper +power-route/p64 +power-route/p134
-w 0 copper +power-route/p65 +power-route/p113
+w 0 copper +power-route/p64 +power-route/p66
+w 0 copper +power-route/p64 +power-route/p112
+w 0 copper +power-route/p65 +power-route/p133
 w 0 copper +power-route/p66 +power-route/p67
-w 0 copper +power-route/p66 +power-route/p114
-w 0 copper +power-route/p67 +power-route/p115
+w 0 copper +power-route/p66 +power-route/p113
+w 0 copper +power-route/p67 +power-route/p68
+w 0 copper +power-route/p67 +power-route/p114
 w 0 copper +power-route/p68 +power-route/p69
-w 0 copper +power-route/p68 +power-route/p77
-w 0 copper +power-route/p68 +power-route/p127
-w 0 copper +power-route/p69 +power-route/p78
-w 0 copper +power-route/p70 +power-route/p119
-w 0 copper +power-route/p71 +power-route/p120
-w 0 copper +power-route/p73 +power-route/p101
-w 0 copper +power-route/p76 +power-route/p130
-w 0 copper +power-route/p77 +power-route/p116
-w 0 copper +power-route/p81 +power-route/p117
-w 0 copper +power-route/p85 +power-route/p118
-w 0 copper +power-route/p93 +power-route/p139
-w 0 copper +power-route/p106 +power-route/p129
-w 0 copper +power-route/p114 +power-route/p127
-w 0 copper +power-route/p115 +power-route/p128
-w 0 copper +power-route/p124 +power-route/p125
-w stock red +power-route/p0 +power-route/p10
-w stock red +power-route/p0 sg2a/c/out
-w stock red +power-route/p10 sg1a/c/out
-w stock red +power-route/p123 long/c/take
-w stock red +power-route/p123 sink2/c/r_take
-w stock red +power-route/p130 sg2c/c/out
-w stock red +power-route/p130 sink1/c/r_take
+w 0 copper +power-route/p68 +power-route/p115
+w 0 copper +power-route/p69 +power-route/p127
+w 0 copper +power-route/p70 +power-route/p116
+w 0 copper +power-route/p70 +power-route/p127
+w 0 copper +power-route/p72 +power-route/p100
+w 0 copper +power-route/p73 +power-route/p102
+w 0 copper +power-route/p77 +power-route/p128
+w 0 copper +power-route/p78 +power-route/p127
+w 0 copper +power-route/p80 +power-route/p137
+w 0 copper +power-route/p95 +power-route/p117
+w 0 copper +power-route/p96 +power-route/p138
+w 0 copper +power-route/p100 +power-route/p120
+w 0 copper +power-route/p114 +power-route/p126
+w 0 copper +power-route/p121 +power-route/p123
+w 0 copper +power-route/p123 +power-route/p124
+w stock red +power-route/p0 +power-route/p54
+w stock red +power-route/p0 long/c/take
+w stock red +power-route/p5 +power-route/p125
+w stock red +power-route/p5 sink1/c/r_keep
+w stock red +power-route/p54 +power-route/p125
+w stock red +power-route/p77 +power-route/p128
+w stock red +power-route/p77 cable/c/take
+w stock red +power-route/p121 long/c/take
+w stock red +power-route/p121 sink2/c/r_take
+w stock red +power-route/p128 sink1/c/r_take
 w stock red belt/c/take hand/c/take
 w stock red belt/c/take sink2/c/r_keep
-w stock red cable/c/take sg2c/c/out
 w stock red chip/c/take drill/c/take
 w stock red chip/c/take long/c/take
 w stock red free/c/port hand/c/take
-w stock red long/c/take sg1c/c/out
-w stock red sg1a/c/out sg1b/c/out
-w stock red sg1b/c/out sg1c/c/out
-w stock red sg2a/c/out sg2b/c/out
-w stock red sg2b/c/out sg2c/c/out
 w stock red sink1/c/r_keep sink1/c/r_take
 w stock red sink2/c/r_keep sink2/c/r_take
-e +power-route/p0 small-electric-pole -43,6 power=0
-e +power-route/p1 small-electric-pole -34,-3 power=0
+e +power-route/p0 small-electric-pole -34,-3 power=0
+e +power-route/p1 small-electric-pole -43,6 power=0
 e +power-route/p2 small-electric-pole -25,-1 power=0
-e +power-route/p3 small-electric-pole 18,-5 power=0
-e +power-route/p4 small-electric-pole -13,-1 power=0
-e +power-route/p5 small-electric-pole -13,4 power=0
-e +power-route/p6 small-electric-pole -21,4 power=0
-e +power-route/p7 small-electric-pole 59,-5 power=0
-e +power-route/p8 small-electric-pole -28,6 power=0
-e +power-route/p9 small-electric-pole -37,14 power=0
-e +power-route/p10 small-electric-pole -41,-1 power=0
-e +power-route/p11 small-electric-pole -49,-4 power=0
-e +power-route/p12 small-electric-pole 18,2 power=0
-e +power-route/p13 small-electric-pole 23,-1 power=0
-e +power-route/p14 small-electric-pole 23,2 power=0
-e +power-route/p15 small-electric-pole 12,-1 power=0
-e +power-route/p16 small-electric-pole 12,2 power=0
+e +power-route/p3 small-electric-pole -29,14 power=0
+e +power-route/p4 small-electric-pole -32,7 power=0
+e +power-route/p5 small-electric-pole -49,-4 power=0
+e +power-route/p6 small-electric-pole 20,-5 power=0
+e +power-route/p7 small-electric-pole -13,-1 power=0
+e +power-route/p8 small-electric-pole -13,4 power=0
+e +power-route/p9 small-electric-pole 59,-5 power=0
+e +power-route/p10 small-electric-pole -21,4 power=0
+e +power-route/p11 small-electric-pole -37,14 power=0
+e +power-route/p12 small-electric-pole 15,-1 power=0
+e +power-route/p13 small-electric-pole 20,2 power=0
+e +power-route/p14 small-electric-pole 15,2 power=0
+e +power-route/p15 small-electric-pole 26,-1 power=0
+e +power-route/p16 small-electric-pole 26,2 power=0
 e +power-route/p17 small-electric-pole 20,-13 power=0
-e +power-route/p18 small-electric-pole 29,-1 power=0
-e +power-route/p19 small-electric-pole 29,2 power=0
+e +power-route/p18 small-electric-pole 9,-1 power=0
+e +power-route/p19 small-electric-pole 9,2 power=0
 e +power-route/p20 small-electric-pole 12,-13 power=0
-e +power-route/p21 small-electric-pole 6,-1 power=0
-e +power-route/p22 small-electric-pole 6,2 power=0
-e +power-route/p23 small-electric-pole 28,-13 power=0
-e +power-route/p24 small-electric-pole 35,-1 power=0
-e +power-route/p25 small-electric-pole 35,2 power=0
+e +power-route/p21 small-electric-pole 32,-1 power=0
+e +power-route/p22 small-electric-pole 28,-13 power=0
+e +power-route/p23 small-electric-pole 32,2 power=0
+e +power-route/p24 small-electric-pole 3,-1 power=0
+e +power-route/p25 small-electric-pole 3,2 power=0
 e +power-route/p26 small-electric-pole 20,-20 power=0
 e +power-route/p27 small-electric-pole 4,-13 power=0
 e +power-route/p28 small-electric-pole 12,-20 power=0
-e +power-route/p29 small-electric-pole 28,-20 power=0
-e +power-route/p30 small-electric-pole 36,-13 power=0
-e +power-route/p31 small-electric-pole 4,-20 power=0
-e +power-route/p32 small-electric-pole 41,-1 power=0
-e +power-route/p33 small-electric-pole 41,2 power=0
+e +power-route/p29 small-electric-pole 38,-1 power=0
+e +power-route/p30 small-electric-pole 28,-20 power=0
+e +power-route/p31 small-electric-pole 38,2 power=0
+e +power-route/p32 small-electric-pole 36,-13 power=0
+e +power-route/p33 small-electric-pole 4,-20 power=0
 e +power-route/p34 small-electric-pole 36,-20 power=0
-e +power-route/p35 small-electric-pole 47,-1 power=0
-e +power-route/p36 small-electric-pole 47,2 power=0
+e +power-route/p35 small-electric-pole 44,-1 power=0
+e +power-route/p36 small-electric-pole 44,2 power=0
 e +power-route/p37 small-electric-pole -10,-13 power=0
-e +power-route/p38 small-electric-pole -10,-20 power=0
-e +power-route/p39 small-electric-pole 53,-1 power=0
-e +power-route/p40 small-electric-pole 53,2 power=0
+e +power-route/p38 small-electric-pole 50,-1 power=0
+e +power-route/p39 small-electric-pole 50,2 power=0
+e +power-route/p40 small-electric-pole -10,-20 power=0
 e +power-route/p41 small-electric-pole -18,-3 power=0
-e +power-route/p42 small-electric-pole -18,-13 power=0
-e +power-route/p43 small-electric-pole -18,-20 power=0
-e +power-route/p44 small-electric-pole 59,2 power=0
-e +power-route/p45 small-electric-pole -26,-13 power=0
+e +power-route/p42 small-electric-pole 56,2 power=0
+e +power-route/p43 small-electric-pole -18,-13 power=0
+e +power-route/p44 small-electric-pole -18,-20 power=0
+e +power-route/p45 small-electric-pole 62,2 power=0
 e +power-route/p46 small-electric-pole 65,-1 power=0
-e +power-route/p47 small-electric-pole 65,2 power=0
+e +power-route/p47 small-electric-pole -26,-13 power=0
 e +power-route/p48 small-electric-pole -26,-20 power=0
-e +power-route/p49 small-electric-pole 71,-1 power=0
-e +power-route/p50 small-electric-pole 71,2 power=0
-e +power-route/p51 small-electric-pole -34,4 power=0
-e +power-route/p52 small-electric-pole -34,-13 power=0
+e +power-route/p49 small-electric-pole 68,2 power=0
+e +power-route/p50 small-electric-pole 71,-1 power=0
+e +power-route/p51 small-electric-pole -34,-13 power=0
+e +power-route/p52 small-electric-pole 74,2 power=0
 e +power-route/p53 small-electric-pole -34,-20 power=0
-e +power-route/p54 small-electric-pole 77,-1 power=0
-e +power-route/p55 small-electric-pole 77,2 power=0
-e +power-route/p56 small-electric-pole -42,-13 power=0
-e +power-route/p57 small-electric-pole -42,-20 power=0
-e +power-route/p58 small-electric-pole 83,-1 power=0
-e +power-route/p59 small-electric-pole 83,2 power=0
+e +power-route/p54 small-electric-pole -38,-3 power=0
+e +power-route/p55 small-electric-pole 77,-1 power=0
+e +power-route/p56 small-electric-pole 80,2 power=0
+e +power-route/p57 small-electric-pole -42,-13 power=0
+e +power-route/p58 small-electric-pole -42,-20 power=0
+e +power-route/p59 small-electric-pole 83,-1 power=0
 e +power-route/p60 small-electric-pole -45,12 power=0
 e +power-route/p61 small-electric-pole -47,6 power=0
-e +power-route/p62 small-electric-pole -50,-13 power=0
-e +power-route/p63 small-electric-pole 89,-1 power=0
-e +power-route/p64 small-electric-pole -50,-20 power=0
-e +power-route/p65 small-electric-pole 89,2 power=0
-e +power-route/p66 small-electric-pole 95,-1 power=0
-e +power-route/p67 small-electric-pole 95,2 power=0
-e +power-route/p68 small-electric-pole 101,-1 power=0
-e +power-route/p69 small-electric-pole 101,2 power=0
-e +power-route/p70 small-electric-pole 3,-5 power=0
-e +power-route/p71 small-electric-pole 3,6 power=0
-e +power-route/p72 small-electric-pole -11,10 power=0
+e +power-route/p62 small-electric-pole 86,2 power=0
+e +power-route/p63 small-electric-pole -50,-13 power=0
+e +power-route/p64 small-electric-pole 89,-1 power=0
+e +power-route/p65 small-electric-pole -50,-20 power=0
+e +power-route/p66 small-electric-pole 92,2 power=0
+e +power-route/p67 small-electric-pole 95,-1 power=0
+e +power-route/p68 small-electric-pole 98,2 power=0
+e +power-route/p69 small-electric-pole 101,-1 power=0
+e +power-route/p70 small-electric-pole 104,2 power=0
+e +power-route/p71 small-electric-pole -11,10 power=0
+e +power-route/p72 small-electric-pole 53,-5 power=0
 e +power-route/p73 small-electric-pole -19,10 power=0
 e +power-route/p74 small-electric-pole -27,-7 power=0
-e +power-route/p75 small-electric-pole -53,-3 power=0
-e +power-route/p76 small-electric-pole -56,12 power=0
-e +power-route/p77 small-electric-pole 104,-5 power=0
-e +power-route/p78 small-electric-pole 104,6 power=0
-e +power-route/p79 small-electric-pole 18,-1 power=0
-e +power-route/p80 small-electric-pole 23,-5 power=0
-e +power-route/p81 small-electric-pole 12,-5 power=0
-e +power-route/p82 small-electric-pole 18,6 power=0
-e +power-route/p83 small-electric-pole 23,6 power=0
-e +power-route/p84 small-electric-pole 29,-5 power=0
-e +power-route/p85 small-electric-pole 12,6 power=0
-e +power-route/p86 small-electric-pole 29,6 power=0
-e +power-route/p87 small-electric-pole 35,-5 power=0
-e +power-route/p88 small-electric-pole 35,6 power=0
-e +power-route/p89 small-electric-pole 0,-13 power=0
-e +power-route/p90 small-electric-pole 41,-5 power=0
-e +power-route/p91 small-electric-pole 40,-13 power=0
-e +power-route/p92 small-electric-pole 41,6 power=0
-e +power-route/p93 small-electric-pole 0,-20 power=0
-e +power-route/p94 small-electric-pole 40,-20 power=0
-e +power-route/p95 small-electric-pole 47,-5 power=0
-e +power-route/p96 small-electric-pole 47,6 power=0
-e +power-route/p97 small-electric-pole 53,-5 power=0
-e +power-route/p98 small-electric-pole 53,6 power=0
-e +power-route/p99 small-electric-pole 59,-1 power=0
-e +power-route/p100 small-electric-pole 59,6 power=0
-e +power-route/p101 small-electric-pole -21,14 power=0
-e +power-route/p102 small-electric-pole 65,-5 power=0
-e +power-route/p103 small-electric-pole 65,6 power=0
-e +power-route/p104 small-electric-pole 71,-5 power=0
-e +power-route/p105 small-electric-pole 71,6 power=0
-e +power-route/p106 small-electric-pole -37,4 power=0
-e +power-route/p107 small-electric-pole 77,-5 power=0
-e +power-route/p108 small-electric-pole 77,6 power=0
-e +power-route/p109 small-electric-pole -45,-2 power=0
+e +power-route/p75 small-electric-pole -27,6 power=0
+e +power-route/p76 small-electric-pole -53,-3 power=0
+e +power-route/p77 small-electric-pole -56,12 power=0
+e +power-route/p78 small-electric-pole 104,-5 power=0
+e +power-route/p79 small-electric-pole 20,-1 power=0
+e +power-route/p80 small-electric-pole 15,-5 power=0
+e +power-route/p81 small-electric-pole 26,-5 power=0
+e +power-route/p82 small-electric-pole 20,6 power=0
+e +power-route/p83 small-electric-pole 15,6 power=0
+e +power-route/p84 small-electric-pole 9,-5 power=0
+e +power-route/p85 small-electric-pole 26,6 power=0
+e +power-route/p86 small-electric-pole 32,-5 power=0
+e +power-route/p87 small-electric-pole 9,6 power=0
+e +power-route/p88 small-electric-pole 32,6 power=0
+e +power-route/p89 small-electric-pole 3,-5 power=0
+e +power-route/p90 small-electric-pole 3,6 power=0
+e +power-route/p91 small-electric-pole 38,-5 power=0
+e +power-route/p92 small-electric-pole 38,6 power=0
+e +power-route/p93 small-electric-pole 0,-13 power=0
+e +power-route/p94 small-electric-pole 40,-13 power=0
+e +power-route/p95 small-electric-pole 44,-5 power=0
+e +power-route/p96 small-electric-pole 0,-20 power=0
+e +power-route/p97 small-electric-pole 44,6 power=0
+e +power-route/p98 small-electric-pole 40,-20 power=0
+e +power-route/p99 small-electric-pole 50,6 power=0
+e +power-route/p100 small-electric-pole 56,-1 power=0
+e +power-route/p101 small-electric-pole 56,6 power=0
+e +power-route/p102 small-electric-pole -21,14 power=0
+e +power-route/p103 small-electric-pole 62,6 power=0
+e +power-route/p104 small-electric-pole 65,-5 power=0
+e +power-route/p105 small-electric-pole 68,6 power=0
+e +power-route/p106 small-electric-pole 71,-5 power=0
+e +power-route/p107 small-electric-pole 74,6 power=0
+e +power-route/p108 small-electric-pole 77,-5 power=0
+e +power-route/p109 small-electric-pole 80,6 power=0
 e +power-route/p110 small-electric-pole 83,-5 power=0
-e +power-route/p111 small-electric-pole 83,6 power=0
+e +power-route/p111 small-electric-pole 86,6 power=0
 e +power-route/p112 small-electric-pole 89,-5 power=0
-e +power-route/p113 small-electric-pole 89,6 power=0
+e +power-route/p113 small-electric-pole 92,6 power=0
 e +power-route/p114 small-electric-pole 95,-5 power=0
-e +power-route/p115 small-electric-pole 95,6 power=0
-e +power-route/p116 small-electric-pole 108,0 power=0
-e +power-route/p117 small-electric-pole 9,-5 power=0
-e +power-route/p118 small-electric-pole 9,6 power=0
-e +power-route/p119 small-electric-pole 3,-1 power=0
-e +power-route/p120 small-electric-pole 3,2 power=0
-e +power-route/p121 small-electric-pole -13,-5 power=0
-e +power-route/p122 small-electric-pole -19,-7 power=0
-e +power-route/p123 small-electric-pole -29,-1 power=0
-e +power-route/p124 small-electric-pole -29,10 power=0
-e +power-route/p125 small-electric-pole -29,15 power=0
-e +power-route/p126 small-electric-pole -38,-3 power=0
-e +power-route/p127 small-electric-pole 98,-5 power=0
-e +power-route/p128 small-electric-pole 98,6 power=0
-e +power-route/p129 small-electric-pole -36,7 power=0
-e +power-route/p130 small-electric-pole -54,5 power=0
-e +power-route/p131 small-electric-pole 24,-19 power=0
-e +power-route/p132 small-electric-pole -14,-19 power=0
-e +power-route/p133 small-electric-pole -38,-19 power=0
-e +power-route/p134 small-electric-pole -46,-19 power=0
-e +power-route/p135 small-electric-pole 8,-19 power=0
-e +power-route/p136 small-electric-pole 32,-19 power=0
-e +power-route/p137 small-electric-pole -30,-19 power=0
-e +power-route/p138 small-electric-pole 16,-12 power=0
-e +power-route/p139 small-electric-pole -6,-19 power=0
+e +power-route/p115 small-electric-pole 98,6 power=0
+e +power-route/p116 small-electric-pole 104,6 power=0
+e +power-route/p117 small-electric-pole 47,-5 power=0
+e +power-route/p118 small-electric-pole -13,-5 power=0
+e +power-route/p119 small-electric-pole -19,-7 power=0
+e +power-route/p120 small-electric-pole 59,-1 power=0
+e +power-route/p121 small-electric-pole -29,-1 power=0
+e +power-route/p122 small-electric-pole -29,15 power=0
+e +power-route/p123 small-electric-pole -32,4 power=0
+e +power-route/p124 small-electric-pole -38,4 power=0
+e +power-route/p125 small-electric-pole -45,-3 power=0
+e +power-route/p126 small-electric-pole 98,-5 power=0
+e +power-route/p127 small-electric-pole 104,-1 power=0
+e +power-route/p128 small-electric-pole -54,5 power=0
+e +power-route/p129 small-electric-pole -33,8 power=0
+e +power-route/p130 small-electric-pole 24,-19 power=0
+e +power-route/p131 small-electric-pole -14,-19 power=0
+e +power-route/p132 small-electric-pole -38,-19 power=0
+e +power-route/p133 small-electric-pole -46,-19 power=0
+e +power-route/p134 small-electric-pole 8,-19 power=0
+e +power-route/p135 small-electric-pole 32,-19 power=0
+e +power-route/p136 small-electric-pole -30,-19 power=0
+e +power-route/p137 small-electric-pole 16,-12 power=0
+e +power-route/p138 small-electric-pole -6,-19 power=0
 e +robots-route-build/r0 roboport 62,-8
 e +robots-route-build/r1 roboport 18,-8
 e +robots-route-logistic/r0 roboport -32,19
@@ -921,19 +916,19 @@ e belt/c/feed fast-inserter -19,8 S
 e belt/c/g assembling-machine-3 -24,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e belt/c/m assembling-machine-3 -20,6 S recipe=transport-belt items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e belt/c/pass fast-inserter -22,6 W
-e belt/c/req requester-chest -19,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":0,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
+e belt/c/req requester-chest -19,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":0,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 e belt/c/store passive-provider-chest -21,9 S
-e belt/c/take fast-inserter -21,8 circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
+e belt/c/take fast-inserter -21,8 circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
 e cable/c/feed fast-inserter -57,13
 e cable/c/m assembling-machine-3 -56,15 recipe=copper-cable items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e cable/c/req requester-chest -57,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"}],"index":2}]}'
+e cable/c/req requester-chest -57,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
 e cable/c/store passive-provider-chest -55,12
 e cable/c/take fast-inserter -55,13 S circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-cable","type":"item"}}' circuit_enabled=true
 e chip/c/feed fast-inserter -21,-5
 e chip/c/m assembling-machine-3 -20,-3 recipe=electronic-circuit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e chip/c/req requester-chest -21,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-cable","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-cable","quality":"normal"}],"index":2}]}'
+e chip/c/req requester-chest -21,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-cable","quality":"normal"}],"index":1}]}'
 e chip/c/store passive-provider-chest -19,-6
-e chip/c/take fast-inserter -19,-5 S circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true
+e chip/c/take fast-inserter -19,-5 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true
 e d00/c/hand inserter -43,12 W
 e d00/c/out passive-provider-chest -42,12
 e d00/c/src infinity-chest -44,12 infinity_settings='{"filters":[{"count":200,"index":1,"mode":"at-least","name":"copper-plate"}],"remove_unfiltered_items":false}'
@@ -989,9 +984,9 @@ e drill/c/feed fast-inserter -17,-5
 e drill/c/g assembling-machine-3 -12,-3 recipe=iron-gear-wheel items=[]
 e drill/c/m assembling-machine-3 -16,-3 recipe=electric-mining-drill items=[]
 e drill/c/pass fast-inserter -14,-3 E
-e drill/c/req requester-chest -17,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
+e drill/c/req requester-chest -17,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":6,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 e drill/c/store passive-provider-chest -15,-6
-e drill/c/take fast-inserter -15,-5 S circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electric-mining-drill","type":"item"}}' circuit_enabled=true
+e drill/c/take fast-inserter -15,-5 S circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}' circuit_enabled=true
 e field2/0/c/1 fast-transport-belt -5,-24 S
 e field2/0/c/2 fast-transport-belt -5,-23 S
 e field2/0/c/3 fast-transport-belt -5,-22 S
@@ -1301,68 +1296,67 @@ e hand/c/feed fast-inserter -11,8 S
 e hand/c/g assembling-machine-3 -16,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e hand/c/m assembling-machine-3 -12,6 S recipe=inserter items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e hand/c/pass fast-inserter -14,6 W
-e hand/c/req requester-chest -11,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
+e hand/c/req requester-chest -11,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 e hand/c/store passive-provider-chest -13,9 S
-e hand/c/take fast-inserter -13,8 circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"inserter","type":"item"}}' circuit_enabled=true
+e hand/c/take fast-inserter -13,8 circuit_condition='{"comparator":"<","constant":24,"first_signal":{"name":"inserter","type":"item"}}' circuit_enabled=true
 e long/c/feed fast-inserter -29,-5
 e long/c/g assembling-machine-3 -24,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e long/c/m assembling-machine-3 -28,-3 recipe=long-handed-inserter items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e long/c/pass fast-inserter -26,-3 E
-e long/c/req requester-chest -29,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":5,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
+e long/c/req requester-chest -29,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"inserter","quality":"normal"}],"index":1}]}'
 e long/c/store passive-provider-chest -27,-6
-e long/c/take fast-inserter -27,-5 S circuit_condition='{"comparator":"<","constant":2,"first_signal":{"name":"long-handed-inserter","type":"item"}}' circuit_enabled=true
+e long/c/take fast-inserter -27,-5 S circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"long-handed-inserter","type":"item"}}' circuit_enabled=true
 e sg1a/c/3 fast-transport-belt -41,-6 W
 e sg1a/c/4 fast-transport-belt -40,-6 W
 e sg1a/c/5 fast-transport-belt -39,-6 W
 e sg1a/c/6 fast-transport-belt -38,-6 W
 e sg1a/c/m assembling-machine-3 -40,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e sg1a/c/out fast-inserter -40,-5 S circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
+e sg1a/c/out fast-inserter -40,-5 S
 e sg1b/c/3 fast-transport-belt -37,-6 W
 e sg1b/c/4 fast-transport-belt -36,-6 W
 e sg1b/c/5 fast-transport-belt -35,-6 W
 e sg1b/c/6 fast-transport-belt -34,-6 W
 e sg1b/c/m assembling-machine-3 -36,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e sg1b/c/out fast-inserter -36,-5 S circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
+e sg1b/c/out fast-inserter -36,-5 S
 e sg1c/c/3 fast-transport-belt -33,-6 W
 e sg1c/c/4 fast-transport-belt -32,-6 W
 e sg1c/c/5 fast-transport-belt -31,-6 W
 e sg1c/c/6 fast-transport-belt -30,-6 W
 e sg1c/c/m assembling-machine-3 -32,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e sg1c/c/out fast-inserter -32,-5 S circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
+e sg1c/c/out fast-inserter -32,-5 S
 e sg2a/c/3 fast-transport-belt -40,9 E
 e sg2a/c/4 fast-transport-belt -41,9 E
 e sg2a/c/5 fast-transport-belt -42,9 E
 e sg2a/c/6 fast-transport-belt -43,9 E
 e sg2a/c/m assembling-machine-3 -41,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e sg2a/c/out fast-inserter -41,8 circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
+e sg2a/c/out fast-inserter -41,8
 e sg2b/c/3 fast-transport-belt -44,9 E
 e sg2b/c/4 fast-transport-belt -45,9 E
 e sg2b/c/5 fast-transport-belt -46,9 E
 e sg2b/c/6 fast-transport-belt -47,9 E
 e sg2b/c/m assembling-machine-3 -45,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e sg2b/c/out fast-inserter -45,8 circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
+e sg2b/c/out fast-inserter -45,8
 e sg2c/c/3 fast-transport-belt -48,9 E
 e sg2c/c/4 fast-transport-belt -49,9 E
 e sg2c/c/5 fast-transport-belt -50,9 E
 e sg2c/c/6 fast-transport-belt -51,9 E
 e sg2c/c/m assembling-machine-3 -49,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e sg2c/c/out fast-inserter -49,8 circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true
-e sink1/c/13 fast-transport-belt -42,-6 W
-e sink1/c/14 fast-transport-belt -43,-6 W
-e sink1/c/15 fast-transport-belt -44,-6 W
-e sink1/c/16 fast-transport-belt -45,-6 W
-e sink1/c/17 fast-transport-belt -46,-6 W
-e sink1/c/18 fast-transport-belt -47,-6 W
-e sink1/c/19 fast-transport-belt -48,-6 W
-e sink1/c/20 fast-transport-belt -49,-6 W
-e sink1/c/21 fast-transport-belt -50,-6 W
-e sink1/c/22 fast-transport-belt -51,-6 W
-e sink1/c/23 fast-transport-belt -52,-6 W
-e sink1/c/g assembling-machine-3 -43,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e sg2c/c/out fast-inserter -49,8
+e sink1/c/12 fast-transport-belt -42,-6 W
+e sink1/c/13 fast-transport-belt -43,-6 W
+e sink1/c/14 fast-transport-belt -44,-6 W
+e sink1/c/15 fast-transport-belt -45,-6 W
+e sink1/c/16 fast-transport-belt -46,-6 W
+e sink1/c/17 fast-transport-belt -47,-6 W
+e sink1/c/18 fast-transport-belt -48,-6 W
+e sink1/c/19 fast-transport-belt -49,-6 W
+e sink1/c/20 fast-transport-belt -50,-6 W
+e sink1/c/21 fast-transport-belt -51,-6 W
+e sink1/c/22 fast-transport-belt -52,-6 W
 e sink1/c/ga fast-inserter -52,-5
 e sink1/c/gb fast-inserter -51,-5
 e sink1/c/gc fast-inserter -50,-5
-e sink1/c/pass fast-inserter -45,-3 E
+e sink1/c/gy fast-inserter -47,-5
 e sink1/c/r assembling-machine-3 -51,-3 recipe=fast-transport-belt items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e sink1/c/r_keep fast-inserter -53,-4 E circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"fast-transport-belt","type":"item"}}' circuit_enabled=true
 e sink1/c/r_out infinity-chest -54,-2 infinity_settings='{"filters":[],"remove_unfiltered_items":true}'
@@ -1370,22 +1364,21 @@ e sink1/c/r_store passive-provider-chest -54,-4
 e sink1/c/r_take fast-inserter -53,-2 E circuit_condition='{"comparator":">=","constant":200,"first_signal":{"name":"fast-transport-belt","type":"item"}}' circuit_enabled=true
 e sink1/c/y assembling-machine-3 -47,-3 recipe=transport-belt items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e sink1/c/y1 fast-inserter -49,-3 E
-e sink2/c/13 fast-transport-belt -39,9 E
-e sink2/c/14 fast-transport-belt -38,9 E
-e sink2/c/15 fast-transport-belt -37,9 E
-e sink2/c/16 fast-transport-belt -36,9 E
-e sink2/c/17 fast-transport-belt -35,9 E
-e sink2/c/18 fast-transport-belt -34,9 E
-e sink2/c/19 fast-transport-belt -33,9 E
-e sink2/c/20 fast-transport-belt -32,9 E
-e sink2/c/21 fast-transport-belt -31,9 E
-e sink2/c/22 fast-transport-belt -30,9 E
-e sink2/c/23 fast-transport-belt -29,9 E
-e sink2/c/g assembling-machine-3 -38,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e sink2/c/12 fast-transport-belt -39,9 E
+e sink2/c/13 fast-transport-belt -38,9 E
+e sink2/c/14 fast-transport-belt -37,9 E
+e sink2/c/15 fast-transport-belt -36,9 E
+e sink2/c/16 fast-transport-belt -35,9 E
+e sink2/c/17 fast-transport-belt -34,9 E
+e sink2/c/18 fast-transport-belt -33,9 E
+e sink2/c/19 fast-transport-belt -32,9 E
+e sink2/c/20 fast-transport-belt -31,9 E
+e sink2/c/21 fast-transport-belt -30,9 E
+e sink2/c/22 fast-transport-belt -29,9 E
 e sink2/c/ga fast-inserter -29,8 S
 e sink2/c/gb fast-inserter -30,8 S
 e sink2/c/gc fast-inserter -31,8 S
-e sink2/c/pass fast-inserter -36,6 W
+e sink2/c/gy fast-inserter -34,8 S
 e sink2/c/r assembling-machine-3 -30,6 S recipe=fast-transport-belt items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e sink2/c/r_keep fast-inserter -28,7 W circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"fast-transport-belt","type":"item"}}' circuit_enabled=true
 e sink2/c/r_out infinity-chest -27,5 S infinity_settings='{"filters":[],"remove_unfiltered_items":true}'
@@ -1609,30 +1602,30 @@ e smelter/5/n1/m/m electric-furnace 31,-3 recipe=iron-plate
 e smelter/5/n2/m/m electric-furnace 34,-3 recipe=iron-plate
 e smelter/5/s1/m/m electric-furnace 31,4 recipe=iron-plate
 e smelter/5/s2/m/m electric-furnace 34,4 recipe=iron-plate
-e smelter/6/c/1 fast-transport-belt 36,-6 E patch=red-head
-e smelter/6/c/2 fast-transport-belt 37,-6 E patch=red-head
-e smelter/6/c/3 fast-transport-belt 38,-6 E patch=red-head
-e smelter/6/c/4 fast-transport-belt 39,-6 E patch=red-head
-e smelter/6/c/5 fast-transport-belt 40,-6 E patch=red-head
-e smelter/6/c/6 fast-transport-belt 41,-6 E patch=red-head
-e smelter/6/c/7 fast-transport-belt 36,7 E patch=red-head
-e smelter/6/c/8 fast-transport-belt 37,7 E patch=red-head
-e smelter/6/c/9 fast-transport-belt 38,7 E patch=red-head
-e smelter/6/c/10 fast-transport-belt 39,7 E patch=red-head
-e smelter/6/c/11 fast-transport-belt 40,7 E patch=red-head
-e smelter/6/c/12 fast-transport-belt 41,7 E patch=red-head
-e smelter/6/c/13 fast-transport-belt 36,0 W patch=red-head
-e smelter/6/c/14 fast-transport-belt 36,1 W patch=red-head
-e smelter/6/c/15 fast-transport-belt 37,0 W patch=red-head
-e smelter/6/c/16 fast-transport-belt 38,0 W patch=red-head
-e smelter/6/c/17 fast-transport-belt 39,0 W patch=red-head
-e smelter/6/c/18 fast-transport-belt 40,0 W patch=red-head
-e smelter/6/c/19 fast-transport-belt 41,0 W patch=red-head
-e smelter/6/c/20 fast-transport-belt 37,1 W patch=red-head
-e smelter/6/c/21 fast-transport-belt 38,1 W patch=red-head
-e smelter/6/c/22 fast-transport-belt 39,1 W patch=red-head
-e smelter/6/c/23 fast-transport-belt 40,1 W patch=red-head
-e smelter/6/c/24 fast-transport-belt 41,1 W patch=red-head
+e smelter/6/c/1 transport-belt 36,-6 E
+e smelter/6/c/2 transport-belt 37,-6 E
+e smelter/6/c/3 transport-belt 38,-6 E
+e smelter/6/c/4 transport-belt 39,-6 E
+e smelter/6/c/5 transport-belt 40,-6 E
+e smelter/6/c/6 transport-belt 41,-6 E
+e smelter/6/c/7 transport-belt 36,7 E
+e smelter/6/c/8 transport-belt 37,7 E
+e smelter/6/c/9 transport-belt 38,7 E
+e smelter/6/c/10 transport-belt 39,7 E
+e smelter/6/c/11 transport-belt 40,7 E
+e smelter/6/c/12 transport-belt 41,7 E
+e smelter/6/c/13 transport-belt 36,0 W
+e smelter/6/c/14 transport-belt 36,1 W
+e smelter/6/c/15 transport-belt 37,0 W
+e smelter/6/c/16 transport-belt 38,0 W
+e smelter/6/c/17 transport-belt 39,0 W
+e smelter/6/c/18 transport-belt 40,0 W
+e smelter/6/c/19 transport-belt 41,0 W
+e smelter/6/c/20 transport-belt 37,1 W
+e smelter/6/c/21 transport-belt 38,1 W
+e smelter/6/c/22 transport-belt 39,1 W
+e smelter/6/c/23 transport-belt 40,1 W
+e smelter/6/c/24 transport-belt 41,1 W
 e smelter/6/c/feed_n1 inserter 37,-5
 e smelter/6/c/feed_n2 inserter 40,-5
 e smelter/6/c/feed_s1 inserter 37,6 S
@@ -2062,69 +2055,64 @@ e ~iron/b8 fast-transport-belt -5,0 W net=iron
 e ~iron/b9 fast-transport-belt -6,0 W net=iron
 e ~iron/b10 fast-transport-belt -7,0 S net=iron
 e ~iron/b11 fast-transport-belt -7,1 W net=iron
-e ~iron/b12 fast-transport-belt -11,1 net=iron
-e ~iron/b13 fast-transport-belt -11,0 W net=iron
-e ~iron/b14 fast-transport-belt -12,0 W net=iron
-e ~iron/b15 fast-transport-belt -13,0 W net=iron
-e ~iron/b16 fast-transport-belt -14,0 W net=iron
-e ~iron/b17 fast-transport-belt -15,0 S net=iron
-e ~iron/b18 fast-transport-belt -15,1 S net=iron
-e ~iron/b19 fast-transport-belt -15,2 S net=iron
-e ~iron/b20 fast-transport-belt -15,3 W net=iron
-e ~iron/b21 fast-transport-belt -16,3 W net=iron
-e ~iron/b22 fast-transport-belt -17,3 W net=iron
-e ~iron/b23 fast-transport-belt -18,3 W net=iron
-e ~iron/b24 fast-transport-belt -19,3 net=iron
-e ~iron/b25 fast-transport-belt -19,2 net=iron
-e ~iron/b26 fast-transport-belt -19,1 net=iron
-e ~iron/b27 fast-transport-belt -19,0 W net=iron
-e ~iron/b28 fast-transport-belt -20,0 W net=iron
-e ~iron/b29 fast-transport-belt -21,0 W net=iron
-e ~iron/b30 fast-transport-belt -23,0 W net=iron
-e ~iron/b31 fast-transport-belt -24,0 W net=iron
-e ~iron/b32 fast-transport-belt -25,0 W net=iron
-e ~iron/b33 fast-transport-belt -26,0 W net=iron
-e ~iron/b34 fast-transport-belt -27,0 W net=iron
-e ~iron/b35 fast-transport-belt -28,0 W net=iron
-e ~iron/b36 fast-transport-belt -29,0 W net=iron
-e ~iron/b37 fast-transport-belt -30,0 W net=iron
-e ~iron/b38 fast-transport-belt -31,0 W net=iron
-e ~iron/b39 fast-transport-belt -32,0 W net=iron
-e ~iron/b40 fast-transport-belt -23,1 S net=iron
-e ~iron/b41 fast-transport-belt -23,2 S net=iron
-e ~iron/b42 fast-transport-belt -23,3 S net=iron
-e ~iron/b43 fast-transport-belt -28,2 W net=iron
-e ~iron/b44 fast-transport-belt -29,2 W net=iron
-e ~iron/b45 fast-transport-belt -30,2 W net=iron
-e ~iron/b46 fast-transport-belt -31,2 W net=iron
-e ~iron/b47 fast-transport-belt -32,2 W net=iron
-e ~iron/b48 fast-transport-belt -33,2 W net=iron
-e ~iron/b49 fast-transport-belt -34,2 W net=iron
-e ~iron/b50 fast-transport-belt -35,2 net=iron
-e ~iron/b51 fast-transport-belt -35,1 net=iron
-e ~iron/b52 fast-transport-belt -35,0 W net=iron
-e ~iron/b53 fast-transport-belt -36,0 W net=iron
-e ~iron/b54 fast-transport-belt -37,0 W net=iron
-e ~iron/b55 fast-transport-belt -38,0 W net=iron
-e ~iron/b56 fast-transport-belt -39,0 W net=iron
-e ~iron/b57 fast-transport-belt -40,0 W net=iron
-e ~iron/b58 fast-transport-belt -41,0 W net=iron
-e ~iron/b59 fast-transport-belt -42,0 S net=iron
-e ~iron/b60 fast-transport-belt -42,1 S net=iron
-e ~iron/b61 fast-transport-belt -42,3 E net=iron
-e ~iron/b62 fast-transport-belt -41,3 E net=iron
-e ~iron/b63 fast-transport-belt -40,3 E net=iron
-e ~iron/b64 fast-transport-belt -39,3 E net=iron
-e ~iron/b65 fast-transport-belt -43,3 W net=iron
-e ~iron/b66 fast-transport-belt -44,3 W net=iron
-e ~iron/b67 fast-transport-belt -45,3 W net=iron
-e ~iron/b68 fast-transport-belt -47,3 W net=iron
-e ~iron/b69 fast-transport-belt -48,3 W net=iron
-e ~iron/b70 fast-transport-belt -49,3 W net=iron
-e ~iron/b71 fast-transport-belt -47,2 net=iron
-e ~iron/b72 fast-transport-belt -47,1 net=iron
-e ~iron/i0 fast-inserter -11,-1 S net=iron
-e ~iron/i1 long-handed-inserter -11,3 net=iron
+e ~iron/b12 fast-transport-belt -11,2 W net=iron
+e ~iron/b13 fast-transport-belt -12,2 net=iron
+e ~iron/b14 fast-transport-belt -12,1 net=iron
+e ~iron/b15 fast-transport-belt -12,0 W net=iron
+e ~iron/b16 fast-transport-belt -13,0 W net=iron
+e ~iron/b17 fast-transport-belt -14,0 W net=iron
+e ~iron/b18 fast-transport-belt -15,0 S net=iron
+e ~iron/b19 fast-transport-belt -15,1 S net=iron
+e ~iron/b20 fast-transport-belt -15,2 S net=iron
+e ~iron/b21 fast-transport-belt -15,3 W net=iron
+e ~iron/b22 fast-transport-belt -16,3 W net=iron
+e ~iron/b23 fast-transport-belt -17,3 W net=iron
+e ~iron/b24 fast-transport-belt -18,3 W net=iron
+e ~iron/b25 fast-transport-belt -19,3 net=iron
+e ~iron/b26 fast-transport-belt -19,2 net=iron
+e ~iron/b27 fast-transport-belt -19,1 net=iron
+e ~iron/b28 fast-transport-belt -19,0 W net=iron
+e ~iron/b29 fast-transport-belt -20,0 W net=iron
+e ~iron/b30 fast-transport-belt -21,0 W net=iron
+e ~iron/b31 fast-transport-belt -23,0 W net=iron
+e ~iron/b32 fast-transport-belt -24,0 W net=iron
+e ~iron/b33 fast-transport-belt -25,0 W net=iron
+e ~iron/b34 fast-transport-belt -26,0 W net=iron
+e ~iron/b35 fast-transport-belt -27,0 W net=iron
+e ~iron/b36 fast-transport-belt -23,1 S net=iron
+e ~iron/b37 fast-transport-belt -23,2 S net=iron
+e ~iron/b38 fast-transport-belt -23,3 S net=iron
+e ~iron/b39 fast-transport-belt -27,1 W net=iron
+e ~iron/b40 fast-transport-belt -28,1 W net=iron
+e ~iron/b41 fast-transport-belt -29,1 W net=iron
+e ~iron/b42 fast-transport-belt -30,1 W net=iron
+e ~iron/b43 fast-transport-belt -31,1 net=iron
+e ~iron/b44 fast-transport-belt -31,0 W net=iron
+e ~iron/b45 fast-transport-belt -32,0 W net=iron
+e ~iron/b46 fast-transport-belt -34,0 W net=iron
+e ~iron/b47 fast-transport-belt -35,0 W net=iron
+e ~iron/b48 fast-transport-belt -36,0 W net=iron
+e ~iron/b49 fast-transport-belt -37,0 W net=iron
+e ~iron/b50 fast-transport-belt -38,0 W net=iron
+e ~iron/b51 fast-transport-belt -39,0 W net=iron
+e ~iron/b52 fast-transport-belt -40,0 S net=iron
+e ~iron/b53 fast-transport-belt -40,1 S net=iron
+e ~iron/b54 fast-transport-belt -40,2 S net=iron
+e ~iron/b55 fast-transport-belt -40,3 W net=iron
+e ~iron/b56 fast-transport-belt -41,3 W net=iron
+e ~iron/b57 fast-transport-belt -42,3 W net=iron
+e ~iron/b58 fast-transport-belt -43,3 W net=iron
+e ~iron/b59 fast-transport-belt -44,3 W net=iron
+e ~iron/b60 fast-transport-belt -45,3 W net=iron
+e ~iron/b61 fast-transport-belt -47,3 W net=iron
+e ~iron/b62 fast-transport-belt -48,3 W net=iron
+e ~iron/b63 fast-transport-belt -49,3 W net=iron
+e ~iron/b64 fast-transport-belt -47,2 net=iron
+e ~iron/b65 fast-transport-belt -47,1 net=iron
+e ~iron/b66 fast-transport-belt -34,1 S net=iron
+e ~iron/b67 fast-transport-belt -34,2 S net=iron
+e ~iron/i0 long-handed-inserter -11,4 net=iron
+e ~iron/i1 fast-inserter -12,-1 S net=iron
 e ~iron/i2 fast-inserter -15,-1 S net=iron
 e ~iron/i3 fast-inserter -15,4 net=iron
 e ~iron/i4 fast-inserter -19,4 net=iron
@@ -2132,33 +2120,31 @@ e ~iron/i5 fast-inserter -19,-1 S net=iron
 e ~iron/i6 fast-inserter -23,-1 S net=iron
 e ~iron/i7 fast-inserter -24,-1 S net=iron
 e ~iron/i8 fast-inserter -27,-1 S net=iron
-e ~iron/i9 fast-inserter -31,-1 S net=iron
-e ~iron/i10 fast-inserter -32,-1 S net=iron
-e ~iron/i11 fast-inserter -23,4 net=iron
-e ~iron/i12 long-handed-inserter -33,4 net=iron
-e ~iron/i13 fast-inserter -35,-1 S net=iron
-e ~iron/i14 fast-inserter -36,-1 S net=iron
-e ~iron/i15 fast-inserter -39,-1 S net=iron
-e ~iron/i16 fast-inserter -40,-1 S net=iron
-e ~iron/i17 fast-inserter -42,-1 S net=iron
-e ~iron/i18 fast-inserter -42,4 net=iron
-e ~iron/i19 fast-inserter -41,4 net=iron
-e ~iron/i20 fast-inserter -39,4 net=iron
-e ~iron/i21 fast-inserter -44,4 net=iron
-e ~iron/i22 fast-inserter -45,4 net=iron
-e ~iron/i23 fast-inserter -48,4 net=iron
-e ~iron/i24 fast-inserter -49,4 net=iron
-e ~iron/i25 long-handed-inserter -47,-1 S net=iron
+e ~iron/i9 fast-inserter -23,4 net=iron
+e ~iron/i10 fast-inserter -31,-1 S net=iron
+e ~iron/i11 fast-inserter -32,-1 S net=iron
+e ~iron/i12 fast-inserter -35,-1 S net=iron
+e ~iron/i13 fast-inserter -36,-1 S net=iron
+e ~iron/i14 fast-inserter -39,-1 S net=iron
+e ~iron/i15 fast-inserter -40,-1 S net=iron
+e ~iron/i16 fast-inserter -40,4 net=iron
+e ~iron/i17 fast-inserter -41,4 net=iron
+e ~iron/i18 fast-inserter -44,4 net=iron
+e ~iron/i19 fast-inserter -45,4 net=iron
+e ~iron/i20 fast-inserter -48,4 net=iron
+e ~iron/i21 fast-inserter -49,4 net=iron
+e ~iron/i22 long-handed-inserter -34,4 net=iron
+e ~iron/i23 long-handed-inserter -47,-1 S net=iron
 e ~iron/s0 fast-splitter -9,1 W net=iron
 e ~iron/s1 fast-splitter -22,0 W net=iron
-e ~iron/s2 fast-splitter -43,2 S net=iron
+e ~iron/s2 fast-splitter -33,0 W net=iron
 e ~iron/s3 fast-splitter -46,2 W net=iron
-e ~iron/u0 fast-underground-belt -11,2 W net=iron ug=in
-e ~iron/u1 fast-underground-belt -16,2 W net=iron ug=out
-e ~iron/u2 fast-underground-belt -17,2 W net=iron ug=in
-e ~iron/u3 fast-underground-belt -21,2 W net=iron ug=out
-e ~iron/u4 fast-underground-belt -22,2 W net=iron ug=in
-e ~iron/u5 fast-underground-belt -27,2 W net=iron ug=out
+e ~iron/u0 fast-underground-belt -11,1 W net=iron ug=in
+e ~iron/u1 fast-underground-belt -16,1 W net=iron ug=out
+e ~iron/u2 fast-underground-belt -17,1 W net=iron ug=in
+e ~iron/u3 fast-underground-belt -20,1 W net=iron ug=out
+e ~iron/u4 fast-underground-belt -21,1 W net=iron ug=in
+e ~iron/u5 fast-underground-belt -26,1 W net=iron ug=out
 e ~ore2/b0 fast-transport-belt -4,-18 S net=ore2
 e ~ore2/b1 fast-transport-belt -4,-17 S net=ore2
 e ~ore2/b2 fast-transport-belt -4,-16 S net=ore2

@@ -112,26 +112,26 @@ inserters, electric drills and red belts; robots build every stage out of them.
 - **The mall** (two rows facing the corridor the trunk runs in, from the east). The makers of the
   factory's things first: drills, inserters, yellow belts and long-handed inserters each with a
   gear maker of its own beside it that hands its gears across (`GearFed`), plates by belt,
-  circuits or inserters by robot; the circuit maker; cable from free copper. Then, west of every
-  one of them on both rows (downstream on the trunk), the two sinks: three gear makers putting
-  gears on a gear belt (`GearCell`) that runs to a red belt maker, fed its yellow belts by hand
-  from a yellow belt maker beside it, whose gears come by hand from its own gear maker
-  (`RedDuo`). The gear makers' hands onto the gear belt work only while the network holds more
-  than 40 yellow belts, so the sinks take only what the factory leaves. The beacon (m3) stands
-  behind the circuit maker and the long-handed inserter maker.
-- **The ore spine** (the first field's collectors and the ore route to the smelter). Yellow up to
-  14/s (i0-i4); then the drop-in stage i5 turns it red where it stands (the collectors by their
-  parameter, the route by the patch `red-spine`, which names every yellow piece standing: the
-  router never changes a standing piece's tier, the owner's rule) and adds the second column,
-  whose ore runs on into the first column's collector (28/s, 14/s a red lane). Then the widening
-  i6: the second column's last collector belt turns out of its side (`DrillHead`) and its ore runs
-  on a belt of its own beside the first (`ore2`) to the smelter's south ore belt, the first column
-  feeding the north one (18 + 18/s). The build script decides it with priors read off what the
-  router laid (`widen`): the old branch to the south ore belt is given to `ore2` as seeds, its
-  head is taken up so the new belt comes in round a turn, the old splitter stays (nothing on its
-  second output, it passes everything to the north belt), the head's cell is kept off. Taken up:
-  2 pieces (the branch's head, and the turned collector belt, ordered out and laid again turned).
-  The ore nets are the script's (`ore_nets`, B12), since they change at the widening.
+  circuits or inserters by robot (one request section each); the circuit maker; cable from free
+  copper. Then, west of every one of them on both rows (downstream on the trunk), the two sinks:
+  three gear makers putting gears on a gear belt (`GearCell`) that runs past a yellow belt maker to
+  a red belt maker (`RedDuo`); both take their gears off that belt (the owner's card 0028), and
+  the yellow belt maker hands its yellow belts across to the red one. 20 assemblers at the seed
+  (22 before: the sinks' own gear makers are gone). The beacon (m5) stands behind the circuit
+  maker and the long-handed inserter maker.
+- **The ore spine** (the first field's collectors and the ore route to the smelter). The ore route
+  is the player's (`ORE`, seeds at the seed: down x = -5, east along y = -6, a splitter at -2,-5,
+  a branch down x = -1 under the trunk's head into the south ore belt), since routers since pass 41
+  laid it elsewhere and the widening's priors are read off it. Yellow up to 14/s (i0-i4); i5 turns
+  the spine red where it stands (the first column's collector by its parameter, the route up to and
+  with its splitter by the patch `red-spine`: 15 pieces; after the split each branch carries half,
+  which a yellow belt takes); i6 adds the second column, its collector yellow (`cbelt2`: its own
+  7/s), its ore running on into the first's (28/s). The widening i7: the second column's last
+  collector belt turns out of its side (`DrillHead`, red) and its ore runs on a belt of its own
+  (`ore2`) into the old branch; the rest of the route turns red. Priors (`widen`): the branch given
+  to `ore2` as seeds, its head (-1,-5) kept off and taken up after the stage is built (so the old
+  branch carries the ore until the new belt stands), the old splitter kept. The ore nets are the
+  script's (`ore_nets`, B12).
 - **The second line** (`Line`, a Stack of none until i7): its own field and smelter on the second
   patch, south of the first. Its plates come into the trunk's head (`Tap`, standing at the
   smelter's mouth from the seed: the smelter's two plate belts pass through it, its ports kiss,
@@ -140,49 +140,53 @@ inserters, electric drills and red belts; robots build every stage out of them.
   seeds): nothing of the first line is taken up. Given no prior, the router lays the whole iron
   net again (the trunk taken up); with the seeds the net is kept as it stands.
 - **The trunk** (the mall's iron route) is laid once, for 45/s from the trunk's head, as if the
-  first line alone made it (`TRUNK`, a design never built), and stands from the seed on.
+  first line alone made it (`TRUNK`, a design never built), and stands from the seed on, yellow;
+  red in two halves: the head and the stretch up to where the sinks' flow splits (26 pieces,
+  `first_stretch`, m3), the rest with the gear belts (m5). Its first splitter (-9,1) gives the
+  factory's makers first call (patch `factory-first`, output priority to the factory's side) at
+  the seed and the first mall stage; from m2 it splits evenly (patch `even-split`).
 - **Circuits** (part 19). A red stock wire runs from the free roboport (reading the logistic
-  network's contents) to every maker's hand, the sinks' gear hands and the red belt makers'
-  provider hands, carried on the power poles (`lay_wires(..., ride=True)`: no pole of its own).
-  Each maker's hand works while its product's signal is under its limit (4 drills, 6 inserters,
-  2 long-handed, 60 belts, 30 circuits, 200 cables); the sinks open while the network holds more
-  than 40 yellow belts; a red belt maker's red belts go to its provider chest while the network
+  network's contents) to every maker's hand and the red belt makers' provider hands, carried on
+  the power poles (`lay_wires(..., ride=True)`). Each maker's hand works while its product's
+  signal is under its limit, staged by mall stage (a paste sets the new limit on the standing
+  hands, seen in play): seed 1 drill, 2 inserters, 1 long-handed, 40 belts; from m1 4, 8, 2, 60;
+  from m4 12, 24, 8, 100; circuits 10 throughout. The sinks have no gate (the splitter's priority
+  does it at the seed); a red belt maker's red belts go to its provider chest while the network
   holds fewer than 200, the rest to an infinity chest (the export). No recipe changes.
 - **Patches** (B14), each one call naming all its targets: `red-head` turns the first smelter's
-  west quads' belts red where more than a yellow belt passes; `red-spine` (above).
-- **Iron track** (9 parts, `out/i0.fkp` to `i8.fkp`), ore per second: 2, 4, 6, 10, 14 (yellow);
-  28 (red, i5); 36 (widened, i6); then the second line, 36 + 6 (35 + 5/s of plates) and 36 + 10
-  (35 + 10 = 45/s of plates). Each stage waits until the one before is built and the mall has
-  made what it is built of; i6, the first stage of more plates than two yellow belts carry,
-  also waits for the red trunk (m2); the widening's taking up comes before its paste (its ghosts
-  need the cells).
-- **Mall track** (4 parts): assembling-machine-2 at 6/s; assembling-machine-3 with the red trunk,
-  head and gear belts at 10/s; speed modules and the beacon at 25/s.
+  west quads' belts red where more than a yellow belt passes (more than 15/s: 2 quads at 14);
+  `red-spine`, `factory-first`, `even-split` (above).
+- **Iron track** (10 parts, `out/i0.fkp` to `i9.fkp`), ore per second: 2, 4, 6, 10, 14 (yellow);
+  14 on a red spine (i5); 28 (i6, the second column); 36 (i7, widened); then the second line,
+  yellow, 36 + 6 and 36 + 10 (45/s of plates). Each stage waits until the one before is built and
+  the mall has made what it is built of; i7, the first of more plates than two yellow belts carry,
+  also waits for the red head and first stretch (m3).
+- **Mall track** (6 parts): m1 assembling-machine-2 at 6/s; m2 assembling-machine-3 at 10/s (the
+  split even from here); m3 the head and the trunk's first stretch red once i5 (the spine) is
+  built; m4 the larger stock once i7 is built; m5 the rest of the trunk and the gear belts red,
+  speed modules and the beacon, once i7 is built.
 - Every build judges complete with no clash, no power finding, no cliff and no off-ore drill
   (`python -m fk build story/build.py`).
 
-**The last play** (`python story/play.py`, after a build from an empty store, 107 s; the toolkit at
-`77c4e8b`): from the seed to its stop in 16m50s of game time, no stall. Iron per second over the
-last minute at each paste: i1 at 5m50s 2.5/s, i2 8m10s 4.3, i3 8m40s 5.5, m1 8m50s 6.2, i4 9m10s
-7.8, i5 10m00s 9.9, m2 10m10s 10.7, the widening's taking up 13m30s, i6 13m50s 16.4, i7 14m40s
-15.9, i8 and m3 15m40s 28.6, stop 16m50s 44.8/s. An exponential fitted from the first growth
-paste to 90% of the top rate doubles every 3.0 game minutes (r² 0.90 on the log).
-`out/ramp.png` and `out/ramp.csv` (`python story/plot.py`) show it with ore mined, plates made
-and the iron standing in drills, belts and inserters; `out/i0m0.png`, `i4m1.png`, `i5m2.png`
-(the spine red), `i6m2.png` (widened), `i8m3.png` (`python story/pictures.py`) are pictures of
-five builds on their ground, the ore and the cliffs drawn.
+**The last play** (`python story/play.py`, story pass 47, the toolkit frozen at `af4ee9f`): from
+the seed to its stop in 11m50s of game time, no stall. i1 pasted at 2m50s (built 3m00s), i2 4m00s,
+i3 4m30s, m1 4m50s, i4 5m20s, i5 and m2 5m50s, i6 and m3 7m20s, i7 9m00s, its taking up, m4 and
+m5 9m40s, i8 9m50s, i9 10m10s (built 10m30s), stop 11m50s at 44.8/s. An exponential fitted from
+i1 to 90% of the top rate doubles every 2.2 game minutes (r² 0.962 on the log). Pass 41: 16m50s,
+3.0 min, 0.90; pass 27: 10m50s, 1.92 min, 0.985. `out/ramp.png` and `out/ramp.csv`
+(`python story/plot.py`); `out/i0m0.png`, `i4m1.png`, `i5m2.png` (the spine red), `i7m4.png`
+(widened), `i9m5.png` (`python story/pictures.py`).
 
 **What is still not right**
 
-- The seed runs at 2.5/s for its first 5m50s (it was 2m10s when gears went to the robots): the
-  first stage waits for a long-handed inserter, the end of a chain (circuits, inserters by robot,
-  a gear maker per maker) that the seed's 2.5/s feeds slowly; part of it goes to filling the
-  trunk's branches to the sinks, which a splitter feeds whatever lies upstream.
-- A flat at about 16/s from 11 to 14.7 minutes: i5 (the red spine) and m2 (the red trunk, head
-  and gear belts) wait for red belts, which only the sinks make (a red belt is 11.5 plates, and
-  the sinks open only while the factory's stock is full). Before, the sink made red belts from
-  gears the robots had pooled.
-- The sinks are hand-limited at the end: a gear maker with four speed modules takes 9 plates/s,
-  so each has two plate hands; the end is reached with little to spare.
-- The widening's ghosts need the cells of the pieces it takes up, so the plan orders those out
-  before the paste, and the second column's ore stops for the moments between.
+- The seed runs at 2.5/s until i1 is built at 3m00s (pass 27: 2m10s): i1 waits on 30 yellow belts
+  and a long-handed inserter, at the end of the factory's branch; the makers overshoot their
+  limits by what a machine's output and a hand hold (16 inserters made for 4 asked at 2m30s).
+- A flat at about 14-15/s from 6.7 to 7.7 minutes: the spine (i5) waits for its 15 red belts. The
+  sinks make red belts only from the iron the makers leave, and a sink makes its first red belt
+  about a minute after iron reaches it (its gear belts and gear makers fill first; the yellow belt
+  maker gets plates last).
+- A flat at about 28/s from 9.6 to 10.5 minutes: the widening's red belts and the second line;
+  then the rate rises with the trunk's second red half and the modules (m5).
+- The trunk's red halves are cut at a splitter named by its cell (`SINK_SPLIT`, `FIRST_SPLIT`): a
+  trunk laid otherwise needs them read again.

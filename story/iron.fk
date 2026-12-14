@@ -30,8 +30,13 @@ param stock_drill = 4               # how many of each thing the factory is buil
 param stock_hand = 6                # keeps in stock (build.py sets them)
 param stock_long = 2
 param stock_belt = 60
+param stock_chip = 10              # circuits: the drills' and the inserters' few
 param cbelt = transport-belt        # the field's collector belts: yellow, then red
-param tbelt = transport-belt        # the trunk's head and the sinks' gear belts: the mall's tier
+param cbelt2 = transport-belt       # the second column's: yellow while its ore runs on into the
+                                    # first's (7/s, a yellow belt's half), red from the widening
+param tbelt = transport-belt        # the trunk's head: the mall's tier
+param gbelt = transport-belt        # the sinks' gear belts: a yellow lane carries 7.5 gears/s, all
+                                    # three gear makers of a line make up to assembling-machine-3
 param line2 = 0                     # the second line stands (1) or not yet (0): its field
 param quads2 = 1                    # of one column of `drills2` pairs and its smelter of
 param drills2 = 2                   # `quads2` quads
@@ -43,7 +48,7 @@ param sbelt = transport-belt            # the smelter's belts (build.py turns th
 # until the field outgrows one red belt; then its last belt turns out of its side and its ore is
 # routed on a belt of its own beside the first (the widening).
 field = Stack<cell=DrillColumn, n=1, drills=$drills, belt=$cbelt, along=c_in> @(-5, -14, rot 1)
-field2 = Stack<cell=$col2kind, n=$col2, drills=$drills, belt=$cbelt, along=c_in> @(-5, -21, rot 1)
+field2 = Stack<cell=$col2kind, n=$col2, drills=$drills, belt=$cbelt2, along=c_in> @(-5, -21, rot 1)
 
 # The smelter: ore enters at its west end and it grows east; plates leave by the west end.
 smelter = Stack<cell=SmeltQuad, n=$quads, belt=$sbelt, along=n_out> @(0, 0)
@@ -54,36 +59,37 @@ tap = Tap<belt=$tbelt> @(-1, 0)
 
 # The second line: a field on the second ore patch and a smelter of its own, south of the first
 # smelter, added once the first stands (a Stack of none until then).
-line2 = Stack<cell=Line, n=$line2, quads=$quads2, drills=$drills2, cbelt=$cbelt> @(0, 24)
+line2 = Stack<cell=Line, n=$line2, quads=$quads2, drills=$drills2> @(0, 24)
 
 # The mall: two rows of makers facing a corridor (y = 0 to 3) the iron comes down from the
 # east. First the makers of what the factory is built of: each that needs gears has a gear maker
 # of its own beside it that hands them across (GearFed). Then, at the end of the iron route, the
-# sinks: a line of gear makers putting gears on a belt that runs to a red belt maker, fed its
-# yellow belts by hand from a yellow belt maker beside it (RedDuo). A maker's hand stops once the
+# sinks: a line of gear makers putting gears on a belt that runs past a yellow belt maker to a red
+# belt maker; both take their gears from that belt, and the yellow belt maker hands its yellow
+# belts across to the red one (RedDuo). A maker's hand stops once the
 # network holds `limit` of what it makes, and the iron it does not take passes on, so the sinks
 # take what the factory's makers leave and the iron is all used: every sink stands west of (downstream of) every maker of
 # the factory's things, on both rows. The mall stands whole from the start, so the iron route
 # through it stays where it is; the mall track upgrades its machines.
-drill = GearFed<entity=$maker, recipe=electric-mining-drill, want1=electronic-circuit, boost=$none, limit=$stock_drill> @(-16, -3)
-chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, boost=$boost, count=100, limit=30> @(-20, -3)
-long = GearFed<entity=$maker, recipe=long-handed-inserter, want1=inserter, boost=$boost, count=5, limit=$stock_long> @(-28, -3)
+drill = GearFed<entity=$maker, recipe=electric-mining-drill, want1=electronic-circuit, count=6, boost=$none, limit=$stock_drill> @(-16, -3)
+chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, boost=$boost, count=100, limit=$stock_chip> @(-20, -3)
+long = GearFed<entity=$maker, recipe=long-handed-inserter, want1=inserter, boost=$boost, count=2, limit=$stock_long> @(-28, -3)
 # the beacon stands behind the circuit maker and the long-handed inserter maker with its gear
 # maker, and reaches all three (not the gear lines: a gear line's belt lane carries 15/s)
 beacon = Stack<cell=Booster, n=$beacons> @(-24, -8)
 # the gear lines: three cells each, written one by one (a wire cannot name a Stack's cells), their
 # belts joined by nets whose ports kiss
-sg1a = GearCell<entity=$maker, boost=$boost, belt=$tbelt> @(-40, -3)
-sg1b = GearCell<entity=$maker, boost=$boost, belt=$tbelt> @(-36, -3)
-sg1c = GearCell<entity=$maker, boost=$boost, belt=$tbelt> @(-32, -3)
-sink1 = RedDuo<entity=$maker, boost=$boost, belt=$tbelt> @(-47, -3)
+sg1a = GearCell<entity=$maker, boost=$boost, belt=$gbelt> @(-40, -3)
+sg1b = GearCell<entity=$maker, boost=$boost, belt=$gbelt> @(-36, -3)
+sg1c = GearCell<entity=$maker, boost=$boost, belt=$gbelt> @(-32, -3)
+sink1 = RedDuo<entity=$maker, boost=$boost, belt=$gbelt> @(-47, -3)
 
-hand = GearFed<entity=$maker, recipe=inserter, want1=electronic-circuit, boost=$boost, limit=$stock_hand> @(-12, 6, rot 2)
+hand = GearFed<entity=$maker, recipe=inserter, want1=electronic-circuit, count=4, boost=$boost, limit=$stock_hand> @(-12, 6, rot 2)
 belt = GearFed<entity=$maker, recipe=transport-belt, want1=electronic-circuit, count=0, boost=$boost, limit=$stock_belt> @(-20, 6, rot 2)
-sink2 = RedDuo<entity=$maker, boost=$boost, belt=$tbelt> @(-34, 6, rot 2)
-sg2a = GearCell<entity=$maker, boost=$boost, belt=$tbelt> @(-41, 6, rot 2)
-sg2b = GearCell<entity=$maker, boost=$boost, belt=$tbelt> @(-45, 6, rot 2)
-sg2c = GearCell<entity=$maker, boost=$boost, belt=$tbelt> @(-49, 6, rot 2)
+sink2 = RedDuo<entity=$maker, boost=$boost, belt=$gbelt> @(-34, 6, rot 2)
+sg2a = GearCell<entity=$maker, boost=$boost, belt=$gbelt> @(-41, 6, rot 2)
+sg2b = GearCell<entity=$maker, boost=$boost, belt=$gbelt> @(-45, 6, rot 2)
+sg2c = GearCell<entity=$maker, boost=$boost, belt=$gbelt> @(-49, 6, rot 2)
 
 # Fed by robots alone: copper cable. (The red belts the factory is built of come from the sinks.)
 cable = RoboCraft<entity=$maker, recipe=copper-cable, want1=copper-plate, boost=$boost, count=100> @(-56, 15)
@@ -115,8 +121,8 @@ d19 = Supply<item=infinity-chest> @(-48, 14)
 # (J7: nets that meet at a port are one).
 net iron: tap.a_out, tap.b_out -> drill.iron, drill.giron, chip.iron, hand.iron, hand.giron,
   belt.iron, belt.giron, long.iron, long.giron, sg1a.iron, sg1a.iron2, sg1b.iron, sg1b.iron2, sg1c.iron,
-  sg1c.iron2, sink1.iron, sink1.giron, sg2a.iron, sg2a.iron2, sg2b.iron, sg2b.iron2, sg2c.iron,
-  sg2c.iron2, sink2.iron, sink2.giron
+  sg1c.iron2, sink1.iron, sg2a.iron, sg2a.iron2, sg2b.iron, sg2b.iron2, sg2c.iron,
+  sg2c.iron2, sink2.iron
 
 net iron_a: smelter[0].a_out -> tap.a_in
 net iron_b: smelter[0].b_out -> tap.b_in
@@ -130,8 +136,7 @@ net gears2b: sg2b.g_out -> sg2a.g_in
 net gears2c: sg2c.g_out -> sg2b.g_in
 
 # The stock wire: the free roboport reads the logistic network's contents onto it, and every
-# maker's hand, the sinks' gear hands (the sinks open while the factory's stock is full) and
-# their provider hands read it (cells.fk). It is what starts and stops each maker.
+# maker's hand and the sinks' provider hands (red belts kept for the factory, the rest exported)
+# read it (cells.fk). It is what starts and stops each maker.
 wire stock red: free.stock -> drill.stock, chip.stock, sink1.stock, hand.stock, belt.stock,
-  long.stock, sink2.stock, cable.stock, sg1a.stock, sg1b.stock, sg1c.stock,
-  sg2a.stock, sg2b.stock, sg2c.stock
+  long.stock, sink2.stock, cable.stock

@@ -61,6 +61,28 @@ no-rate smelter/17.s_out: consumer of net ore2 has no figure and shares the net 
 :56: unmated smelter[13].s_out: port s_out of 1 of the 14 cells (13) neither mates nor is named by a net
 :24: unmated field[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
 :25: unmated field[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
+:9: unmated field/0/down[0..11].north: port north of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:11: unmated field/0/down[0].p_in: port p_in of 1 of the 12 cells (0) neither mates nor is named by a net
+:10: unmated field/0/down[0..11].south: port south of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:9: unmated field/0/up[0..11].north: port north of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:11: unmated field/0/up[0].p_in: port p_in of 1 of the 12 cells (0) neither mates nor is named by a net
+:10: unmated field/0/up[0..11].south: port south of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:37: unmated field2[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
+:38: unmated field2[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
+:9: unmated field2/0/down[0..11].north: port north of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:11: unmated field2/0/down[0].p_in: port p_in of 1 of the 12 cells (0) neither mates nor is named by a net
+:10: unmated field2/0/down[0..11].south: port south of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:9: unmated field2/0/up[0..11].north: port north of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:11: unmated field2/0/up[0].p_in: port p_in of 1 of the 12 cells (0) neither mates nor is named by a net
+:10: unmated field2/0/up[0..11].south: port south of 12 of the 12 cells (0..11) neither mates nor is named by a net
+:57: unmated smelter[17].a_in: port a_in of 1 of the 18 cells (17) neither mates nor is named by a net
+:59: unmated smelter[17].b_in: port b_in of 1 of the 18 cells (17) neither mates nor is named by a net
+:53: unmated smelter[0].n_in: port n_in of 1 of the 18 cells (0) neither mates nor is named by a net
+:54: unmated smelter[17].n_out: port n_out of 1 of the 18 cells (17) neither mates nor is named by a net
+:55: unmated smelter[0].s_in: port s_in of 1 of the 18 cells (0) neither mates nor is named by a net
+:56: unmated smelter[17].s_out: port s_out of 1 of the 18 cells (17) neither mates nor is named by a net
+:24: unmated field[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
+:25: unmated field[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
 :9: unmated field/0/down[0].north: port north of 1 of the 1 cells (0) neither mates nor is named by a net
 :11: unmated field/0/down[0].p_in: port p_in of 1 of the 1 cells (0) neither mates nor is named by a net
 :10: unmated field/0/down[0].south: port south of 1 of the 1 cells (0) neither mates nor is named by a net
@@ -131,6 +153,24 @@ no-rate smelter/2.s_out: consumer of net ore has no figure and shares the net wi
 :62: no-rate smelter/3.s_out: a consumer of smelter/3/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/3.s_out)
 no-rate smelter/3.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 no-rate smelter/3.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+:24: unmated field[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
+:25: unmated field[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
+:9: unmated field/0/down[0..6].north: port north of 7 of the 7 cells (0..6) neither mates nor is named by a net
+:11: unmated field/0/down[0].p_in: port p_in of 1 of the 7 cells (0) neither mates nor is named by a net
+:10: unmated field/0/down[0..6].south: port south of 7 of the 7 cells (0..6) neither mates nor is named by a net
+:9: unmated field/0/up[0..6].north: port north of 7 of the 7 cells (0..6) neither mates nor is named by a net
+:11: unmated field/0/up[0].p_in: port p_in of 1 of the 7 cells (0) neither mates nor is named by a net
+:10: unmated field/0/up[0..6].south: port south of 7 of the 7 cells (0..6) neither mates nor is named by a net
+:57: unmated smelter[5].a_in: port a_in of 1 of the 6 cells (5) neither mates nor is named by a net
+:59: unmated smelter[5].b_in: port b_in of 1 of the 6 cells (5) neither mates nor is named by a net
+:53: unmated smelter[0].n_in: port n_in of 1 of the 6 cells (0) neither mates nor is named by a net
+:54: unmated smelter[5].n_out: port n_out of 1 of the 6 cells (5) neither mates nor is named by a net
+:55: unmated smelter[0].s_in: port s_in of 1 of the 6 cells (0) neither mates nor is named by a net
+:56: unmated smelter[5].s_out: port s_out of 1 of the 6 cells (5) neither mates nor is named by a net
+:61: no-rate smelter/5.n_out: a consumer of smelter/5/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/5.n_out)
+:62: no-rate smelter/5.s_out: a consumer of smelter/5/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/5.s_out)
+no-rate smelter/5.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+no-rate smelter/5.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 :24: unmated field[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
 :25: unmated field[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
 :9: unmated field/0/down[0..6].north: port north of 7 of the 7 cells (0..6) neither mates nor is named by a net

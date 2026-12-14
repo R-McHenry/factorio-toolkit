@@ -1,1 +1,1 @@
-wire stock red: 20 segments; on 4 power poles
+wire stock red: 17 segments; on 7 power poles

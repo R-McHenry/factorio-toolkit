@@ -72,28 +72,29 @@ module Furnace<recipe> box (-1, -1) (1, 1) {
 }
 
 # A maker that takes what robots bring: a requester chest and its inserter beside the provider
-# chest. `want1` and `want2` are what the chest asks for, `count` of each. Its iron comes by the
+# chest. `want1` is what the chest asks for, `count` of it (one section: a second section of
+# the same item would double the ask). Its iron comes by the
 # `iron` port, on the machine's own cells: the router lays the inserter and the belt. `boost` is
 # the machine's module requests as the blueprint has them (an empty list for none). `limit` is
 # how many of its product the logistic network may hold before the maker's hand stops: the hand
 # reads the stock wire (`stock`, the logistic network's contents as a roboport reads them,
 # iron.fk) and works while the product's signal is under `limit`. Iron it does not take then
 # passes on down the belt to the makers after it.
-module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (1, 1) {
+module RobotMaker<entity = assembling-machine-1, recipe, want1, boost, count = 10, limit = 100> box (-1, -3) (1, 1) {
   c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port iron: in iron-plate @cells box (-1, -1) (1, 1)
   port stock: wire take.circuit
   set m: items = $boost
   set take: circuit_enabled = true
   set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
-  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}]}
 }
 
 # A RobotMaker whose gears come straight from a gear maker of its own, 4 east of it, handed
 # across by an inserter: gears never go to the robots (they are iron, and iron stays on belts and
 # in hands). Both machines take their plates by belt (`iron` the maker's, `giron` the gear
 # maker's); the gear maker stops when the maker's gear slot is full.
-module GearFed<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (5, 1) {
+module GearFed<entity = assembling-machine-1, recipe, want1, boost, count = 10, limit = 100> box (-1, -3) (5, 1) {
   c = Literal<file="ents/gear_fed.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port iron: in iron-plate @cells box (-1, -1) (1, 1)
   port giron: in iron-plate @cells box (3, -1) (5, 1)
@@ -102,69 +103,68 @@ module GearFed<entity = assembling-machine-1, recipe, want1, want2 = $want1, boo
   set g: items = $boost
   set take: circuit_enabled = true
   set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
-  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}]}
 }
 
 # A maker fed by robots alone: no iron comes to it by belt (copper cable from free copper).
-module RoboCraft<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 20, limit = 200> box (-1, -3) (1, 1) {
+module RoboCraft<entity = assembling-machine-1, recipe, want1, boost, count = 20, limit = 200> box (-1, -3) (1, 1) {
   c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port stock: wire take.circuit
   set m: items = $boost
   set take: circuit_enabled = true
   set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
-  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}]}
 }
 
 # A cell of the sink's gear line: a gear maker, its plates by belt (`iron`), its gears put on the
 # gear belt behind it, which runs west (`g_in` east, `g_out` west, 4 cells a cell); cells 4 apart
-# east of the sink, their belts joined by nets whose ports kiss. `belt` is the gear belt's tier. The sink opens by
-# circuit: the hand that puts the gears on the belt works only while the logistic network holds
-# more than `ready` yellow belts (`stock`), the scarcest of the factory's things while the
-# factory is short; shut, the maker fills and takes no more plates, which pass on to the makers
-# upstream. (Without it the seed's 2/s went largely to the sink: the first stage came at 6m.)
+# east of the sink, their belts joined by nets whose ports kiss. `belt` is the gear belt's tier.
+# No circuit opens it: the trunk's first splitter gives the factory's makers first call on the
+# iron (build.py, ``factory_first``), so the sinks get only what the makers leave, and make red
+# belts whenever the makers stand at their stock (an earlier gate, open while the network held
+# more than 40 yellow belts, held the first red belts back until the spine waited on them).
 # Its plates come by two hands (`iron`, `iron2`, two connections of the iron net on the machine's
 # cells): with four speed modules it takes 9 plates/s, more than one fast hand gives (about 7/s:
 # played, the sinks could not take the end's 45/s and the smelter backed up).
-module GearCell<entity = assembling-machine-1, boost, belt = transport-belt, ready = 40> box (-1, -3) (2, 1) {
+module GearCell<entity = assembling-machine-1, boost, belt = transport-belt> box (-1, -3) (2, 1) {
   c = Literal<file="ents/gear_cell.ent", entity=$entity, belt=$belt> @(0, 0)
   port iron: in iron-plate @cells box (-1, -1) (1, 1)
   port iron2: in iron-plate @cells box (-1, -1) (1, 1)
   port gear: out iron-gear-wheel @cells box (-1, -1) (1, 1)
   port g_in: in iron-gear-wheel @(2, -3, e)
   port g_out: out iron-gear-wheel @(-1, -3, w)
-  port stock: wire out.circuit
   set m: items = $boost
-  set out: circuit_enabled = true
-  set out: circuit_condition = {first_signal: {type: item, name: transport-belt}, constant: $ready, comparator: ">"}
   net g: g_in, gear -> g_out
 }
 
 # The iron sink, at the end of a gear line (GearCells whose gear belt runs on behind it): a red
-# belt maker, the yellow belt maker beside it, and the yellow belt maker's own gear
-# maker. Each red belt is five gears and a yellow belt (11.5 plates). The red belt maker's gears
-# come by the belt; the yellow belts come by hand from the maker beside it, whose gears come by
-# hand from its own gear maker: none of them goes to the robots. The yellow belt maker and its
-# gear maker take their plates by belt (`iron`, `giron`). The sink stands at the end of the iron
-# route, so it takes only what the factory's makers leave: no gate, no circuit opens it. Its red
-# belts go to a provider chest while the network holds fewer than `keep` (the factory's own red
-# belts come from here: `stock`, the logistic network's contents), and into an infinity chest
-# that takes them away (what the factory exports) only once it holds `keep`: the factory's own
-# come first.
+# belt maker and the yellow belt maker beside it. Each red belt is five gears and a yellow belt
+# (11.5 plates). Both take their gears from the gear belt that passes behind them (the owner's
+# word: the yellow belts that feed the red belts take from the same gear belt), the yellow belt
+# maker first (it stands upstream); the yellow belts come by hand from the maker beside it: none
+# of them goes to the robots. The yellow belt maker takes its plates by belt (`iron`). The gear
+# line takes only what the factory's makers leave (GearCell), so the whole sink does. Its red
+# belts go to a provider chest while the network holds fewer than `keep` (the
+# factory's own red belts come from here: `stock`, the logistic network's contents), and into an
+# infinity chest that takes them away (what the factory exports) only once it holds `keep`: the
+# factory's own come first.
 module RedDuo<entity = assembling-machine-1, boost, belt = transport-belt, keep = 200> box (-7, -3) (5, 1) {
   c = Literal<file="ents/red_duo.ent", entity=$entity, belt=$belt> @(0, 0)
   port g_in: in iron-gear-wheel @(5, -3, e)
   port iron: in iron-plate @cells box (-1, -1) (1, 1)
-  port giron: in iron-plate @cells box (3, -1) (5, 1)
   port gr: in iron-gear-wheel @cells box (-5, -1) (-3, 1)
   port stock: wire r_keep.circuit
   set r: items = $boost
   set y: items = $boost
-  set g: items = $boost
   set r_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
   set r_keep: circuit_enabled = true
   set r_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
   set r_take: circuit_enabled = true
   set r_take: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: ">="}
+  # GAP: the yellow belt maker's hand off the gear belt is the cell's own (`gy` in red_duo.ent):
+  # asked as a port, the router does not pick from the cell's standing belt, lays a belt of its
+  # own round the belt's end and, with the cells behind the mall kept off, cannot reach it
+  # (story47 gaps/g_hand_off_standing)
   net g: g_in -> gr
   wire s red: stock -> r_take.circuit
 }

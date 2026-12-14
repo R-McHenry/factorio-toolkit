@@ -42,56 +42,85 @@ IRON_TRACK = (
     dict(drills=3, quads=3),                            # 6/s
     dict(drills=5, quads=4),                            # 10/s
     dict(drills=7, quads=6),                            # 14/s: 7/s a lane, a yellow lane's worth
-    # the spine turns red where it stands (the collectors and the ore route: a drop-in upgrade)
-    # and the second column comes, its ore running on into the first column's collector
+    # the spine upgrade in two stages. First the spine turns red where it stands (the collector
+    # and the ore route: a drop-in upgrade, red belts alone, a few dozen), so it is open before
+    # anything waits on it; then the second column comes, its ore running on into the first
+    # column's collector, built of the things the yellow stages were built of
+    dict(drills=7, quads=6, cbelt=R),                   # 14/s, on a red spine
     dict(drills=7, quads=11, col2=1, cbelt=R),          # 28/s: 14/s a lane of the one red spine
     # the widening: more than a red belt, so the second column's ore leaves on a belt of its
     # own beside the first (its collector's last belt turns; ``ore_nets``), the first column
     # feeding the smelter's north ore belt and the second its south one
-    dict(drills=9, quads=14, col2=1, col2kind="DrillHead", cbelt=R),            # 18 + 18/s
+    dict(drills=9, quads=14, col2=1, col2kind="DrillHead", cbelt=R, cbelt2=R),            # 18 + 18/s
     # the second line comes: its field and smelter on the second patch, its plates into the
     # trunk's head
-    dict(drills=9, quads=14, col2=1, col2kind="DrillHead", cbelt=R,
+    dict(drills=9, quads=14, col2=1, col2kind="DrillHead", cbelt=R, cbelt2=R,
          line2=1, drills2=3, quads2=2),                 # 36 + 6/s of ore; 35 + 5/s of plates
-    dict(drills=9, quads=14, col2=1, col2kind="DrillHead", cbelt=R,
+    dict(drills=9, quads=14, col2=1, col2kind="DrillHead", cbelt=R, cbelt2=R,
          line2=1, drills2=5, quads2=4),                 # 36 + 10/s; 35 + 10 = 45/s of plates
 )
 #: the stage that widens the spine (its pieces taken up are counted: ``dropped``)
 WIDEN = next(k for k, s in enumerate(IRON_TRACK) if s.get("col2kind") == "DrillHead")
 #: The smelter's belts are yellow, but where more than a yellow belt's worth passes: a quad's
-#: belts carry what the quads east of it make or melt, 1.25/s a belt a quad, so from 12 quads on
-#: the west end's belts turn red (the patch ``red_head``), a few quads a stage, never the whole
+#: belts carry what the quads east of it make or melt, 1.25/s a belt a quad, so from 13 quads on
+#: (more than 15/s, not 15 itself) the west end's belts turn red (the patch ``red_head``), a few quads a stage, never the whole
 #: smelter.
 YELLOW = 15.0
 PER_QUAD = 1.25
 
-#: the mall track: (parameters, belt tiers the iron route may use, what it waits on). The mall
+#: the mall track: (parameters, the one belt tier new iron route pieces are laid at (P2: the
+#: script names it, the router picks none), what it waits on, how much of the trunk stands red:
+#: 0 none, 1 the head's stretch, 2 all). The mall
 #: stands whole from the seed on, its iron route with it, so a later stage replaces machines
 #: (and belts by a faster tier) where they stand and never cuts the route that feeds the
 #: makers of what replaces it. The sinks stand whole from the seed at the end of the iron route:
 #: six gear makers on two gear belts, 2 plates/s each at assembling-machine-1, 3 at 2, 5 at 3, 9
 #: at 3 with four speed modules. Each stage takes more than the flow the next waits on, so the
-#: flow is not held by the mall. The third stage makes the trunk red (with its head and the
-#: sinks' gear belts), which a flow of more than two yellow belts needs (RED_ON).
+#: flow is not held by the mall. The third stage swaps the machines alone (assemblers are free,
+#: so it waits on nothing the mall makes); the fourth makes the trunk's head and its first stretch
+#: red (the last field, ``trunk``: 1), which a flow of more than two yellow belts needs (RED_ON);
+#: the fifth raises the makers' stock; the sixth makes the rest of the trunk and the gear belts
+#: red (``trunk``: 2) with the modules. Each waits for an iron stage, so the first red belts go
+#: to the spine, which the field's growth waits on, and the trunk's red belts come in two halves,
+#: each as the flow needs it.
+#: How many of each thing the factory is built of the makers keep in stock (iron.fk: a maker's
+#: hand stops there, by circuit), by mall stage: at the seed only what the first stage needs, so
+#: the seed's little iron is not held in things the next stage does not use; more as the iron
+#: grows, so the makers build ahead while the field waits on something else (the stage that
+#: adds the second column takes 14 drills and 40 inserters at once). A paste sets the new limit
+#: on the hands where they stand.
+STOCK0 = dict(stock_drill=1, stock_hand=2, stock_long=1, stock_belt=40)
+STOCK1 = dict(stock_drill=4, stock_hand=8, stock_long=2, stock_belt=60)
+STOCK2 = dict(stock_drill=12, stock_hand=24, stock_long=8, stock_belt=100)
 MALL_TRACK = (
-    (dict(), (Y,), None),
-    (dict(maker=AM2), (Y,), "flow iron-plate >= 6/s"),                       # about 18/s
-    (dict(maker=AM3, tbelt=R), (Y, R), "flow iron-plate >= 10/s"),           # about 30/s
-    (dict(maker=AM3, tbelt=R, beacons=1, boost=SPEED4), (R,),
-     "flow iron-plate >= 25/s"),                                            # about 54/s
+    (dict(**STOCK0), Y, None, 0),
+    (dict(maker=AM2, **STOCK1), Y, "flow iron-plate >= 6/s", 0),             # about 18/s
+    (dict(maker=AM3, **STOCK1), Y, "flow iron-plate >= 10/s", 0),            # about 30/s
+    # the trunk's head and its first stretch red once the spine stands red: until then the
+    # first red belts go to the spine (the second column's collector stays yellow until the
+    # widening: ``cbelt2``)
+    (dict(maker=AM3, tbelt=R, **STOCK1), R, "built:i5", 1),
+    # the makers build ahead for the second line once the field is widened (earlier, their
+    # stock took the iron whose red belts the widening waits on: played)
+    (dict(maker=AM3, tbelt=R, **STOCK2), R, "built:i7", 1),
+    # the rest of the trunk and the sinks' gear belts red with the modules and the beacon, once
+    # the field is widened: the sinks' branches carry more than a yellow belt from then on
+    # (earlier, their red belts went before the widening's: played)
+    (dict(maker=AM3, tbelt=R, gbelt=R, beacons=1, boost=SPEED4, **STOCK2), R, "built:i7", 2),
 )
-#: the mall stage whose red trunk an iron stage of more than two yellow belts of plates waits for
-RED_ON = "m2"
+#: the mall stage whose red head and first stretch an iron stage of more than two yellow belts
+#: of plates waits for
+RED_ON = "m3"
 #: The mall's iron route (its trunk) is laid once, for the end flow of 45/s coming from the trunk's
 #: head, as if the first line alone made it (an 18-quad smelter fed by a widened field of 12 pairs
 #: a side: a design that is never built), so the mall's route stands in one place from the seed
 #: on. The second line is not in it: its plates come into the head, which stands from the seed.
-TRUNK = dict(drills=12, quads=18, col2=1, col2kind="DrillHead", cbelt=R)
+TRUNK = dict(drills=12, quads=18, col2=1, col2kind="DrillHead", cbelt=R, cbelt2=R)
 #: the builds, in order: (iron stage, mall stage, the parts written from it). A mall part is
 #: built against the iron the field can give by the time the next mall stage comes.
 BUILDS = ((0, 0, ("i0",)), (1, 0, ("i1",)), (2, 0, ("i2", "m0")), (3, 1, ("i3",)),
-          (4, 1, ("i4", "m1")), (5, 2, ("i5", "m2")), (6, 2, ("i6",)), (7, 3, ("i7",)),
-          (8, 3, ("i8", "m3")))
+          (4, 1, ("i4", "m1")), (5, 2, ("i5", "m2")), (6, 3, ("i6", "m3")), (7, 4, ("i7", "m4")),
+          (8, 5, ("i8",)), (9, 5, ("i9", "m5")))
 
 #: the mall's corridor, where the iron route of every later stage runs: the covers lay no
 #: roboport or pole on it, nor on the beacon's place
@@ -105,10 +134,9 @@ BEHIND = frozenset((x, y) for x in range(-64, -9) for y in (*range(-10, -1), *ra
 #: what the story ends on: 1.5 red belts of iron, on two red belts
 IRON = 45.0
 
-#: how many of each thing the factory is built of the mall keeps in stock (iron.fk: its makers
-#: stop there). A stage is pasted once its things are made or the stock is full: robots build
-#: the rest as it comes, and the stock stays small, so the first iron goes where it is needed.
-STOCK = dict(stock_drill=4, stock_hand=6, stock_long=2, stock_belt=60)
+#: the stock a stage's `have` wait reckons with (``plan_text``): a stage is pasted once its things
+#: are made or half this stock beyond the stage before is: robots build the rest as it comes
+STOCK = STOCK1
 CAP = {"electric-mining-drill": STOCK["stock_drill"], "inserter": STOCK["stock_hand"],
        "long-handed-inserter": STOCK["stock_long"], "transport-belt": STOCK["stock_belt"]}
 
@@ -132,11 +160,13 @@ CLIFFS = frozenset(GROUND.cliffs)
 UNBUILDABLE = CLIFFS | frozenset(c for cells in GROUND.blocked.values() for c in cells)
 
 
-def options(tiers, params):
-    """What the router may spend (P2): the ore crosses under the iron, yellow while one yellow
-    belt carries the field (red from the stage that turns the spine red: ``cbelt``); the iron
-    takes the belts the mall can make by now, as many as its flow needs. Routes keep off the
-    cliffs and from behind the mall."""
+def options(tier, params):
+    """What the router may spend (P2): one belt tier a net, named here (card 0026). The ore
+    crosses under the iron, yellow while one yellow belt carries the field (red from the stage
+    that turns the spine red: ``cbelt``); the iron is laid at the mall stage's tier, as many belts
+    as its flow needs. The router never changes a standing piece's tier: what turns red where it
+    stands is the script's patch (``red_head``, ``red_spine``). Routes keep off the cliffs and from
+    behind the mall."""
     ore = Effort(inserters=HANDS, lanes=True, ground=True,
                  tier=R if params.get("cbelt") == R else Y)
     # from the widening the old branch's head stays empty: the splitter standing beside it
@@ -146,14 +176,13 @@ def options(tiers, params):
         Effort(inserters=HANDS),
         nets=(("ore", ore), ("ore2", ore),
               # the second field's drills load its collector one lane a side
-              ("line2/0/ore", Effort(inserters=HANDS, lanes=True, ground=True, tier=R)),
-              # P2 (card 0026): a net is laid at one tier, the fastest the stage lists
-              # (``seeded`` still reads the stage's tuple)
+              # the second line's field: 10/s at most, which one yellow belt carries
+              ("line2/0/ore", Effort(inserters=HANDS, lanes=True, ground=True, tier=Y)),
               ("iron", Effort(inserters=HANDS, lanes=True, ground=True, width=True,
-                              tier=tuple(tiers)[-1])))))
+                              tier=tier)))))
 
 
-def ore_nets(d, params):
+def ore_nets(d, params, first=False):
     """The first line's ore nets, the script's (B12), since they change at the widening. Before
     it: one net from the first column's collector (and the second's, whose ore runs on into the
     first's: their ports kiss) to the smelter's two ore belts, `any`. From it: the first column to
@@ -162,12 +191,28 @@ def ore_nets(d, params):
         d = add_net(d, "ore", ["field/0.c_out"], ["smelter/0.n_in"])
         return add_net(d, "ore2", ["field2/0.c_out"], ["smelter/0.s_in"])
     drivers = ["field/0.c_out"] + (["field2/0.c_out"] if params.get("col2") else [])
-    return add_net(d, "ore", drivers, ["smelter/0.n_in", "smelter/0.s_in"], reach="any")
+    d = add_net(d, "ore", drivers, ["smelter/0.n_in", "smelter/0.s_in"], reach="any")
+    if not first:                               # it stands from the seed on (``ORE``)
+        return d
+    return seed(d, "ore", [line.format(b=Y, s="splitter", u="underground-belt") for line in ORE])
+
+
+#: The first line's ore route up to the widening: the player's own belts (seeds, S4), as the
+#: router laid it in pass 41 (later routers, given the mall as it now stands, laid it round the
+#: smelter's east end at the seed and down x = -6 later, which the widening's priors do not fit;
+#: the ore route is the player's to choose, so it is written here). It leaves the field's spine
+#: at -5,-10, runs east along y = -6 into the smelter's north ore belt, and splits at -2,-5 into a
+#: branch down x = -1, under the trunk's head, into its south ore belt. Yellow, laid by the seed's
+#: build and standing after it (S2: kept); ``red_spine`` turns it red where it stands.
+ORE = ("{b} -5,-10 S", "{b} -5,-9 S", "{b} -5,-8 S", "{b} -5,-7 S", "{b} -5,-6 E", "{b} -4,-6 E",
+       "{b} -3,-6 E", "{s} -2,-5 E", "{b} -1,-6 E",
+       *(f"{{b}} -1,{y} S" for y in range(-5, -1)), "{u} -1,-1 S ug=in", "{u} -1,4 S ug=out",
+       "{b} -1,5 S", "{b} -1,6 S", "{b} -1,7 E")
 
 
 #: The second line's plates to the trunk's head: the player's own belts (seeds, S4), read off what
 #: the router laid when given the line alone. Its two plate belts turn north at x = -3, the first
-#: side-loading the second (its east lane: 2.5 + 5 = 7.5/s at the end, a red lane's half), and
+#: side-loading the second (its east lane: 2.5 + 5 = 7.5/s at the end, a yellow lane's worth), and
 #: run up to y = 3 and into the head's third input from the south. Given no prior, the router
 #: lays the whole iron net again (S2: "laid again", the lane search not joining the new ends to
 #: the trunk that stands), and the trunk would be taken up.
@@ -182,11 +227,11 @@ def line2_net(d, params):
     if not params.get("line2"):
         return d
     d = add_net(d, "iron_line2", ["line2/0.a_out", "line2/0.b_out"], ["tap.x_in"])
-    return seed(d, "iron", [line.format(b=params.get("tbelt", Y)) for line in LEG])
+    return seed(d, "iron", [line.format(b=Y) for line in LEG])
 
 
-def design_of(params):
-    return line2_net(ore_nets(elaborate(SOURCE, params), params), params)
+def design_of(params, first=False):
+    return line2_net(ore_nets(elaborate(SOURCE, params), params, first), params)
 
 
 def ground_check(design, layout, terrain):
@@ -315,12 +360,12 @@ MALL_ROUTE = {}
 SLOWER = {R: Y}
 
 
-def seeded(before, tiers):
+def seeded(before, trunk):
     """What a build starts from (S2): the routes of the build before, with the mall's iron route
-    in place of its own, its belts of the build's tier (the second line's plates' belts are the
-    player's seeds, laid again by every build that has them: ``LEG``). The router keeps those
-    routes where they still carry the net (S2: keep), so the mall's route is the same in every
-    part."""
+    in place of its own, red as far as ``trunk`` says (0: none, 1: the head's stretch,
+    ``first_stretch``; 2: all), yellow elsewhere (the second line's plates' belts are the player's
+    seeds, laid again by every build that has them: ``LEG``). The router keeps those routes where
+    they still carry the net (S2: keep), so the mall's route is the same in every part."""
     import dataclasses
     if not MALL_ROUTE:
         return before
@@ -329,10 +374,58 @@ def seeded(before, tiers):
     else:                                       # the seed: the trunk's own route alone
         prev = dataclasses.replace(MALL_ROUTE["layout"], entities={}, wires=())
     ents = {k: e for k, e in prev.entities.items() if not k.startswith("~iron/")}
+    red = set(MALL_ROUTE["pieces"]) if trunk >= 2 else MALL_ROUTE["first"] if trunk else set()
     for k, e in MALL_ROUTE["pieces"].items():
-        ents[k] = e if e.name in tiers or e.name not in SLOWER else \
+        ents[k] = e if k in red or e.name not in SLOWER else \
             dataclasses.replace(e, name=SLOWER[e.name])
     return dataclasses.replace(prev, entities=ents)
+
+
+#: the trunk's first splitter on the sinks' side, where the sinks' flow splits in two: the
+#: first stretch (``first_stretch``) ends there
+SINK_SPLIT = (-33, 0)
+#: the cells the trunk's head's outputs run into (iron.fk: tap.a_out, tap.b_out at -4,0 and -4,1)
+HEAD_OUT = ((-5, 0), (-5, 1))
+
+
+def first_stretch(lay):
+    """The trunk's pieces that carry more than a yellow belt before the sinks' flow splits: from
+    the head's outputs, through the first splitter's sinks' output (``FIRST_SPLIT``: the
+    factory's side carries what the makers take, less than a yellow belt), up to the splitter
+    where the sinks' flow splits in two (``SINK_SPLIT``), that splitter included. The keys of the
+    trunk's own pieces among them."""
+    cat = Catalog.load()
+    step = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
+    at = {}
+    for k, e in lay.entities.items():
+        if k.startswith("~iron/"):
+            for c in lay.cells(cat, e):
+                at[tuple(c)] = (k, e)
+    got, todo = set(), list(HEAD_OUT)
+    while todo:
+        c = todo.pop()
+        if c not in at or at[c][0] in got:
+            continue
+        k, e = at[c]
+        got.add(k)
+        x, y = lay.xy(e)
+        dx, dy = step[e.piece.dir(lay.node) or 0]
+        if (x, y) == SINK_SPLIT:
+            continue
+        if (x, y) == FIRST_SPLIT:               # facing west: its right is the north output
+            todo.append((x + dx, y + dy))
+        elif "splitter" in e.name:
+            todo += [(cx + dx, cy + dy) for cx, cy in lay.cells(cat, e)]
+        elif e.attr("ug") == "in":              # on to its own exit
+            n = 1
+            while (x + dx * n, y + dy * n) not in at or at[(x + dx * n, y + dy * n)][1].attr("ug") != "out":
+                n += 1
+                if n > 10:
+                    break
+            todo.append((x + dx * n, y + dy * n))
+        else:
+            todo.append((x + dx, y + dy))
+    return got
 
 
 # -- the patch (B14, B15) -------------------------------------------------------------------------
@@ -350,7 +443,7 @@ def red_head(d, lay, quads):
     sees the smelter as it will stand (yellow belts there leave every net short and the router's
     readings slow: NOTES, Routing time)."""
     targets = [((6 * k + x, y), Y) for k in range(quads)
-               if PER_QUAD * (quads - k) >= YELLOW - 1e-9 for x, y in QUAD_BELTS]
+               if PER_QUAD * (quads - k) > YELLOW + 1e-9 for x, y in QUAD_BELTS]
     if not targets:
         return lay
     return patch(lay, d, "red-head", module="smelter", targets=targets, replace=R).layout
@@ -360,10 +453,15 @@ def red_head(d, lay, quads):
 RED = {Y: R, "underground-belt": "fast-underground-belt", "splitter": "fast-splitter"}
 
 
+#: the ore route's split (``ORE``): the pieces west of it and it are the spine's trunk
+SPLIT_X = -2
+
+
 def red_spine(d, lay, params):
     """Patch "red-spine", before the route step from the stage that turns the spine red
-    (``cbelt``): every yellow piece of the first line's ore routes as they stand turns red where it
-    stands, the drop-in upgrade (the collectors turn red by their own parameter). The router
+    (``cbelt``): the yellow pieces of the first line's ore routes as they stand turn red where they
+    stand, the drop-in upgrade (the collectors turn red by their own parameter): up to the split
+    before the widening, every one from it. The router
     never changes the tier of a standing piece (the owner's rule: the player chooses the tiers for
     each stage), so the script turns them red itself (B14, one patch naming every target; S7: a
     patched piece is the player's, a seed). Its targets are the yellow pieces standing, so a stage
@@ -372,9 +470,14 @@ def red_spine(d, lay, params):
     # ascends on its own: the owner's rule, docket card 0023. The tiers are the script's.)
     if params.get("cbelt") != R:
         return lay
+    # before the widening only the spine up to its split carries more than a yellow belt (28/s at
+    # most); each branch after it carries half, which a yellow belt takes, so it stays yellow
+    # until the widening (18/s a branch) and the first red belts go where they are needed
+    whole = params.get("col2kind") == "DrillHead"
     for old, new in RED.items():
         targets = [(tuple(lay.xy(e)), old) for k, e in sorted(lay.entities.items())
-                   if k.startswith(("~ore/", "~ore2/")) and e.name == old]
+                   if k.startswith(("~ore/", "~ore2/")) and e.name == old
+                   and (whole or lay.xy(e)[0] <= SPLIT_X)]
         if targets:
             lay = patch(lay, d, f"red-spine {old}", module="", targets=targets,
                         replace=new).layout
@@ -419,6 +522,35 @@ def widen(d, lay, params):
         lines.append(" ".join(words[:3] + [w for w in words[3:] if w.startswith("ug=")]))
     lay = lay.with_entities(remove=split + list(branch))
     return seed(d, "ore2", lines), lay
+
+
+#: The trunk's first splitter (the router's, at the corridor's east end): one output runs on to
+#: every maker of the factory's things, the other to the sinks alone. Left to split evenly, half
+#: the seed's iron went to fill the sinks' branch belts (about 210 plates at 4 minutes, played)
+#: while the belt maker and the long-handed inserter maker stood short. Its output priority goes
+#: to the factory's side, so the sinks take only what the makers leave, as the design says.
+FIRST_SPLIT = (-9, 1)
+#: That holds while the factory needs most of the iron. From the mall stage ``EVEN_FROM`` (at
+#: 10/s) the makers need about half of it, and the priority only starved the sinks
+#: until every maker stood at its stock, so the red belts the trunk and the widening wait for
+#: came in late bursts (played): from then on it splits evenly (patch "even-split"), the makers
+#: taking up to half and the sinks making red belts all along from the rest.
+EVEN_FROM = 2
+
+
+def factory_first(d, lay):
+    """Patch "factory-first" on the trunk as the router laid it: its first splitter's output
+    priority to the side that runs on to the factory's makers (``FIRST_SPLIT``; facing west, its
+    left is the south output). A setting of the player's on a piece that stands (B14), so it is in
+    every build that starts from the trunk."""
+    # GAP: the judge reads a splitter's priority from the attribute `config` (as the game reads
+    # it back), the blueprint codec writes only the field `output_priority`; both are set here
+    # (story47 gaps/g_priority_attr)
+    import json
+    return patch(lay, d, "factory-first", module="", targets=[(FIRST_SPLIT, "splitter")],
+                 set={"output_priority": "left",
+                      "config": json.dumps({"output_priority": "left"},
+                                           separators=(",", ":"))}).layout
 
 
 def trunk_cells():
@@ -469,17 +601,22 @@ LINE2 = frozenset((x, y) for x in range(-9, 31) for y in range(3, 45)
 SPINE2 = frozenset((x, y) for x in range(-5, 0) for y in range(-19, 9))
 
 
-def build(name, params, tiers, before, parts):
+def build(name, params, tier, before, parts, trunk=0, even=False):
     """One build of the whole design: (its layout's path, the layout). The parts named are
-    written from it."""
+    written from it. ``trunk``: how much of the trunk stands red (``MALL_TRACK``); ``even``: the
+    trunk's first splitter splits evenly (``EVEN_FROM``)."""
     path = os.path.join(OUT, name + ".fkp")
-    opts = options(tiers, params)
-    d = design_of(params)
+    opts = options(tier, params)
+    d = design_of(params, first=before is None and name != "route")
     t = asks(d)
     # the smelter's west belts turn red before the route step, so the router sees the smelter
     # as it will stand (yellow belts there leave every net short and every reading slow)
-    standing = red_head(d, standing_layout(d, seeded(before, tiers)), int(params.get("quads", 1)))
+    standing = red_head(d, standing_layout(d, seeded(before, trunk)),
+                        int(params.get("quads", 1)))
     standing = red_spine(d, standing, params)
+    if even:
+        standing = patch(standing, d, "even-split", module="", targets=[(FIRST_SPLIT, "splitter")],
+                         set={"output_priority": "none", "config": "{}"}).layout
     d, standing = widen(d, standing, params)
     r = route(d, standing, t, options=opts)
     lay = r.layout
@@ -577,6 +714,7 @@ def plan_text(iron):
            "  ( ["]
     base = need_of(iron[0])
     red = False
+    done = "i0"
     for k in range(1, len(iron)):
         need, before = need_of(iron[k]), need_of(iron[k - 1])
         # what the stage is built of, made since the seed; no more than half the stock beyond
@@ -599,21 +737,20 @@ def plan_text(iron):
                                  * IRON_TRACK[k].get("line2", 0))
         comes = plates > 2 * YELLOW and not red
         red = red or comes
-        when = f"      when built:i{k - 1}" + (f" and built:{RED_ON}" if comes else "") \
+        when = f"      when built:{done}" + (f" and built:{RED_ON}" if comes else "") \
             + (f" and {have}" if have else "")
-        gone, up, turned = dropped(iron[k - 1], iron[k])
-        if gone or turned:
-            # robots take down what this stage drops, and the pieces it turns where they stand,
-            # before it is pasted: its ghosts need those cells (a paste over a piece it turns
-            # orders that piece out and lays it again turned, and the plan's `built` would wait
-            # for the piece's name to leave its cell, which it never does)
-            # GAP: a paste that turns a piece is never built (story41 gaps/g_turned_built)
-            out += [when, f"      t{k}: decon --dropped out/i{k}.fkp @0,0 --of i"]
-            when = f"      when built:t{k}"
-            for n, (x, y) in enumerate(sorted(turned)):
-                out += [when, f"      u{k}{chr(97 + n)}: decon {x},{y},{x},{y}"]
-                when = f"      when built:u{k}{chr(97 + n)}"
         out += [when, f"      i{k}: paste out/i{k}.fkp @0,0 ghosts"]
+        done = f"i{k}"
+        gone, up, turned = dropped(iron[k - 1], iron[k])
+        if gone:
+            # robots take down what this stage drops once it is built (into the storage chest):
+            # what it drops is needed by no ghost of it (the widening keeps the branch head's
+            # cell empty), and until its new belt stands the old way still carries the ore (taken
+            # up first, half the smelter stood idle for a minute: played). A piece the stage turns
+            # where it stands needs nothing of the plan: the paste orders it out and lays it again
+            # turned, and `built` holds once it stands turned (X10, K16)
+            out += [f"      when built:i{k}", f"      t{k}: decon --dropped out/i{k}.fkp @0,0 --of i"]
+            done = f"t{k}"
         say(f"i{k}: takes up {len(gone)}, upgrades {len(up)} in place, turns {len(turned)}"
             + (": " + ", ".join(f"{n} {c[0]},{c[1]}" for c, n in sorted(gone)) if gone else ""))
     out += ["    ]", "    ["]
@@ -647,14 +784,18 @@ def clash_check(parts):
 if __name__ == "__main__":
     # the mall's iron route, laid once for the end flow from the trunk's head: every build
     # starts from it (the second line is not in it: its plates come into the head)
-    _p, last = build("route", {**STOCK, **TRUNK, **MALL_TRACK[-1][0]},
-                     MALL_TRACK[-1][1], None, ())
+    route_params = {**STOCK, **TRUNK, **MALL_TRACK[-1][0]}
+    _p, last = build("route", route_params, MALL_TRACK[-1][1], None, (), 2)
+    last = factory_first(design_of(route_params), last)
     MALL_ROUTE.update(layout=last, pieces={k: e for k, e in last.entities.items()
-                                           if k.startswith("~iron/")})
+                                           if k.startswith("~iron/")}, first=first_stretch(last))
+    say(f"the trunk's first stretch: {len(MALL_ROUTE['first'])} of {len(MALL_ROUTE['pieces'])} "
+        "pieces")
     before, parts = None, {}
     for i, m, names in BUILDS:
-        params, tiers, _wait = MALL_TRACK[m]
-        before, lay = build(f"i{i}m{m}", {**STOCK, **IRON_TRACK[i], **params}, tiers, before, names)
+        params, tier, _wait, trunk = MALL_TRACK[m]
+        before, lay = build(f"i{i}m{m}", {**STOCK, **IRON_TRACK[i], **params}, tier, before, names,
+                            trunk, even=m >= EVEN_FROM)
         for n in names:
             parts[n] = part(lay, n.startswith("i"))
     clash_check(parts)

@@ -3,7 +3,7 @@
 # Two tracks run side by side. The iron track grows the field and the smelter; each
 # of its stages waits until the mall has made the drills, inserters and belts it is
 # built of (`have`: made and not used up in a recipe); a stage of more plates than
-# two yellow belts carry also waits for the mall's red trunk (m2). The mall
+# two yellow belts carry also waits for the mall's red trunk (m3). The mall
 # track upgrades the makers as the iron made per second rises; circuits start and
 # stop every maker, and the sinks at the end of the iron route take what the makers
 # leave. Everything after the first two pastes is laid as ghosts that robots build.
@@ -20,35 +20,39 @@ end 8h
   ( i0: paste out/i0.fkp @0,0
     m0: paste out/m0.fkp @0,0 )
   ( [
-      when built:i0 and have electric-mining-drill >= 2 and have inserter >= 3 and have long-handed-inserter >= 1 and have transport-belt >= 30
+      when built:i0 and have electric-mining-drill >= 2 and have inserter >= 4 and have long-handed-inserter >= 1 and have transport-belt >= 30
       i1: paste out/i1.fkp @0,0 ghosts
-      when built:i1 and have electric-mining-drill >= 6 and have inserter >= 9 and have long-handed-inserter >= 3 and have transport-belt >= 62
+      when built:i1 and have electric-mining-drill >= 6 and have inserter >= 10 and have long-handed-inserter >= 3 and have transport-belt >= 62
       i2: paste out/i2.fkp @0,0 ghosts
-      when built:i2 and have electric-mining-drill >= 10 and have inserter >= 15 and have long-handed-inserter >= 5 and have transport-belt >= 94
+      when built:i2 and have electric-mining-drill >= 10 and have inserter >= 16 and have long-handed-inserter >= 5 and have transport-belt >= 94
       i3: paste out/i3.fkp @0,0 ghosts
-      when built:i3 and have electric-mining-drill >= 18 and have inserter >= 21 and have long-handed-inserter >= 7 and have transport-belt >= 134
+      when built:i3 and have electric-mining-drill >= 18 and have inserter >= 22 and have long-handed-inserter >= 7 and have transport-belt >= 134
       i4: paste out/i4.fkp @0,0 ghosts
-      when built:i4 and have electric-mining-drill >= 26 and have inserter >= 33 and have long-handed-inserter >= 11 and have transport-belt >= 198
+      when built:i4
       i5: paste out/i5.fkp @0,0 ghosts
-      when built:i5 and built:m2 and have electric-mining-drill >= 54 and have inserter >= 63 and have long-handed-inserter >= 21
-      t6: decon --dropped out/i6.fkp @0,0 --of i
-      when built:t6
-      u6a: decon -5,-18,-5,-18
-      when built:u6a
+      when built:i5 and have electric-mining-drill >= 26 and have inserter >= 34 and have long-handed-inserter >= 11
       i6: paste out/i6.fkp @0,0 ghosts
-      when built:i6 and have electric-mining-drill >= 70 and have inserter >= 81 and have long-handed-inserter >= 27
+      when built:i6 and built:m3 and have electric-mining-drill >= 54 and have inserter >= 64 and have long-handed-inserter >= 21
       i7: paste out/i7.fkp @0,0 ghosts
-      when built:i7 and have electric-mining-drill >= 82 and have inserter >= 93 and have long-handed-inserter >= 31
+      when built:i7
+      t7: decon --dropped out/i7.fkp @0,0 --of i
+      when built:t7 and have electric-mining-drill >= 70 and have inserter >= 82 and have long-handed-inserter >= 27
       i8: paste out/i8.fkp @0,0 ghosts
+      when built:i8 and have electric-mining-drill >= 82 and have inserter >= 94 and have long-handed-inserter >= 31
+      i9: paste out/i9.fkp @0,0 ghosts
     ]
     [
       when built:m0 and flow iron-plate >= 6/s
       m1: paste out/m1.fkp @0,0 ghosts
       when built:m1 and flow iron-plate >= 10/s
       m2: paste out/m2.fkp @0,0 ghosts
-      when built:m2 and flow iron-plate >= 25/s
+      when built:m2 and built:i5
       m3: paste out/m3.fkp @0,0 ghosts
+      when built:m3 and built:i7
+      m4: paste out/m4.fkp @0,0 ghosts
+      when built:m4 and built:i7
+      m5: paste out/m5.fkp @0,0 ghosts
     ] )
-  when built:i8 and built:m3 and flow iron-plate >= 44.55/s
+  when built:i9 and built:m5 and flow iron-plate >= 44.55/s
   stop "45/s of iron leaves the smelter on two red belts"
 ]
