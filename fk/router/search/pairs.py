@@ -342,9 +342,20 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
     laid and refuses a route that puts an item on another net's lane)."""
     from . import lanes as lanesmod
     near = _clip(ents, trunk + laid_a + laid_b, cat)
+    new = {e.key for e in trunk + laid_a + laid_b}
+    # pass 43: a standing piece keyed as one just laid is another piece (a balancer laying's
+    # belts each key their pieces from ``~net/b0``, ``widebal``): the lane graph is built by key,
+    # so it is read under a key of its own, else two pieces read as one and a lane goes missing
+    # TEST: N3 tests/test_router_p43_widebal.py hourglass-32to32's gathering belts keep both lanes
+    # (the pieces just laid and their hands come last in ``ents``: an earlier piece of a key
+    # that comes again is the standing one)
+    ids = {id(e) for e in trunk + laid_a + laid_b}
+    last = {e.key: i for i, e in enumerate(near)}
+    near = [e if id(e) in ids or (e.key not in new and last[e.key] == i) else
+            fkpmod.Entity(f"{e.key}#standing{i}", e.name, e.cell, int(e.dir), dict(e.attrs))
+            for i, e in enumerate(near)]
     lg = lanesmod.build(near, cat)
     g = lg.graph
-    new = {e.key for e in trunk + laid_a + laid_b}
     filters0 = lanesmod.filters_of(near)
 
     def trace(what):

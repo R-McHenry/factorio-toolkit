@@ -126,5 +126,27 @@ def retier(layout, groups, options, cat, nets, design=None, standing=None):
     return layout.with_entities(add=swaps) if swaps else layout
 
 
+def unchanged(before, after, net) -> bool:
+    """Does ``net``'s toolkit route in ``after`` stand exactly as in ``before`` (the same pieces,
+    names, cells and directions), with at least one piece?"""
+    old = {e.key: e for e in before.route_of(net) if e.owned_by != "player"}
+    new = {e.key: e for e in after.route_of(net) if e.owned_by != "player"}
+    if not old or set(old) != set(new):
+        return False
+    return all(new[k].name == o.name and before.xy(o) == after.xy(new[k])
+               and before.dir(o) == after.dir(new[k]) for k, o in old.items())
+
+
+def standing_tier(layout, cat, net):
+    """The fastest belt tier among ``net``'s toolkit pieces in ``layout`` and one belt's items/s
+    of it, or (None, 0)."""
+    fams = [_family(e.name) for e in layout.route_of(net) if e.owned_by != "player"]
+    fams = [f for f in fams if f is not None and cat.has_entity(f)]
+    if not fams:
+        return None, 0.0
+    top = max(fams, key=cat.belt_throughput)
+    return top, cat.belt_throughput(top)
+
+
 # at the end: the lane policy reads the tiers, and the tiers read the lane policy
 from .lanes import group_lane, _lines_lane_need  # noqa: E402

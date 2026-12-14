@@ -315,20 +315,26 @@ def _cut_modules(design, table, layout, g, cellsets):
         comps.setdefault(find(n.path), []).append(n)
     if len(comps) < 2:
         return [(g.name, g)]
-    # only a module whose inside part is carriers alone (a bus, a balancer: every connection of
-    # its nets an item edge port of the module itself or of a module with no area) is cut: an inside part that ends at machines is laid with the
-    # group whole, as before (cut there, its hands and the outside legs were laid apart and the
-    # cell designs of the corpus lost their routes: pass 40, found)
+    # M14 (pass 43, card 0024): the inside part is held to the module's area whatever it ends
+    # at, machines (cells ports) as well as the module's own edge ports. Not cut: a fluid, and
+    # an inside part reaching the edge port of a module inside it that states an area of its own
+    # (its own cut, not made here)
+    # TEST: M14 tests/test_router_p43_module_area.py a module with a machine inside: its net is
+    #       laid inside its area and meets the outside at the port, or says it does not fit
     for p in cut:
         port = design.ports[p]
         for n, _c in at[p]:
             if n.scope != port.instance:
                 continue
             for m in comps[find(n.path)]:
+                if m.fluid:
+                    return [(g.name, g)]
                 for c in m.connections:
                     q = design.ports.get(c.port)
-                    if q is None or q.kind != EDGE or q.fluid or m.fluid:
+                    if q is None or q.fluid:
                         return [(g.name, g)]
+                    if q.kind != EDGE:
+                        continue                    # a machine's cells port inside
                     qi = design.instances.get(q.instance)
                     if q.instance != port.instance and qi is not None and qi.area is not None:
                         return [(g.name, g)]        # an edge of a module with an area inside it

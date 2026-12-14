@@ -4061,6 +4061,17 @@ def _full_lanes(tree, job, drv):
         else:
             loads = tree.src_loads[drv[1]]
     full = [ln for ln in (0, 1) if loads[ln] + rate > job.cap + 1e-9]
+    if not full and job.rates:
+        # N2 (card 0019, pass 43): a wide net's drivers fill its two lanes evenly, not one lane
+        # to its room first: a lane is "full" past half the net's flow (or its largest driver),
+        # so a belt's eight drivers go four and four (the owner: "V and W sideloads are one
+        # chest early, leaving a group of 3 and 5"), and no lane runs near its room, where a
+        # drop behind the traffic delivers less than its rate (the turn drop measurement)
+        # TEST: N2 tests/test_router_p43_balancer_size.py hourglass-16to16's gathering belts
+        #       carry four producers a lane
+        vals = [v for v in job.rates.values() if v]
+        even = max(sum(vals) / 2.0, max(vals)) if vals else 0.0
+        full = [ln for ln in (0, 1) if loads[ln] + rate > even + 1e-9]
     return 1 << full[0] if len(full) == 1 else 0
 
 

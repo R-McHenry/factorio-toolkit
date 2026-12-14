@@ -132,7 +132,7 @@ def _row(rows, e, node):
 
 
 def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(),
-         low=()) -> Call:
+         bal_min=None) -> Call:
     """The search's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
     the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
     were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
@@ -140,7 +140,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
     a drop onto a busy lane delivers less than the hand's rate, F1). ``shared``: {(net, end
     key)} ends known shared from a call over more nets (``lanes.shared_ends``; a net laid again
-    alone beside partners that stand)."""
+    alone beside partners that stand). ``bal_min``: {carried net: size} the smallest balancer a wide net may be laid
+    with (N2: the next size after one whose laying the judge found short)."""
     from .search import fkp, rows as rowsmod
     from .ends import _cut_modules, _own_seed, _split
     from .ends import pose as _pose_ends
@@ -254,7 +255,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                 if owner_kind(e.owner) == "net" and (e.owned_by != "player" or k in seeded)]),
         cat)
     flat.__dict__.update(_graph=base_graph, _cellsets=cellsets, _anchors=anchors,
-                         _low=frozenset(low))
+                         _bal_min=dict(bal_min or {}))
     rows = []                       # (name, role, key, item, rate, conn) for the sizing table
     taken_by_edges = set()
     work = []

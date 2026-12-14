@@ -273,7 +273,10 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         res, landed, stopped = _call(car, options, stop, progress)
     with timing.span("answer.read"):
         new, recs, found = answer.read(car, res, landed, unit, plan, stopped)
-    def lay_again(new, names, recs, found, stopped, shared=(), low=()):
+    sizes = dict(getattr(res, "balancers", None) or {})     # {carried net: balancer size}
+    last_sizes = {}                                         # the last ``lay_again``'s
+
+    def lay_again(new, names, recs, found, stopped, shared=(), bal_min=None):
         """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
         theirs put in place of the first search's, and whether the search was stopped."""
         plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in names else w, why)
@@ -283,8 +286,15 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
                                          if e.owned_by != "player"])
         with timing.span("grow: lay again (search)"):
             car2 = pose(design, base, table, options, catalog, gs2, plan2, shared=shared,
-                        low=low)
+                        bal_min=bal_min)
             res2, landed2, stopped = _call(car2, options, stop, progress)
+            last_sizes.clear()
+            last_sizes.update(getattr(res2, "balancers", None) or {})
+            if bal_min is None:
+                # the nets laid again here: their balancers now are these
+                for c in [c for c in sizes if car.parts.get(c, c) in names]:
+                    del sizes[c]
+                sizes.update(last_sizes)
             lay2, recs2, found2 = answer.read(car2, res2, landed2, unit, plan2, stopped)
         recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
         found = tuple(f for f in found if f.where not in names) + found2
@@ -332,27 +342,72 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             still = {r.net for r in recs2 if r.state == FAILED}
             if not stop2 and len(set(cluster) & still) < len(set(cluster) & failed):
                 new, recs, found = cur, recs2, found2
-    if plan is not None and not stopped:
-        # P2 (pass 40): a net that failed with its width reckoned at a faster tier than the
-        # lowest (fewer belts) is laid once more with its width reckoned at the lowest tier, as
-        # the effort without the tiers lays it: more effort never loses what less effort laid.
-        # Kept where fewer nets fail
-        # TEST: P2 tests/test_router_p40_bus_parts.py bus-4-routed is complete at round 4 as
-        #       at round 3
-        from .tiers import _tiers
-        failed = {r.net for r in recs if r.state == FAILED}
-        low = sorted(g.name for g in gs if g.name in failed
-                     and options.effort.of(g.name, g.scope).width
-                     and len(_tiers(catalog, options.effort.of(g.name, g.scope))) > 1)
-        if low:
-            lay2, recs2, found2, stop2 = lay_again(new, low, recs, found, stopped, low=low)
-            if not stop2 and len({r.net for r in recs2 if r.state == FAILED}) < len(failed):
-                new, recs, found = lay2, recs2, found2
+    chosen = {}                     # {carried net: the smallest balancer size it may take}
+    if not stopped:
+        # N2 (card 0019, pass 43): a wide net is laid with the smallest balancer that holds its
+        # belts first; where the judge finds that laying short of an ask, it is laid with the
+        # next size, and the first size whose laying meets every ask is kept. Where none does,
+        # the laying the judge finds least short is kept (the smaller on a tie)
+        # TEST: N2 tests/test_router_p43_balancer_size.py hourglass-16to16 r3 lays the 2-belt
+        #       balancer; a design whose 2-belt laying is short keeps the 4-belt one
+        from .search.widebal import SIZES
+        from .tiers import retier
+        from .readings import judge_net
+        from .again import _shortfall
+        by_group = {}
+        for cnet, size in sorted(sizes.items()):
+            by_group.setdefault(car.parts.get(cnet, cnet), {})[cnet] = size
+        for g, parts in sorted(by_group.items()):
+            rec = next((r for r in recs if r.net == g), None)
+            if rec is None or rec.state == FAILED or stopped:
+                continue
+
+            def reading(lay):
+                try:
+                    j = judge_net(design, retier(lay, gs, options, catalog, {g}, design,
+                                                 standing=layout), table, g, catalog=catalog)
+                except NotImplementedError:
+                    return None, 0.0
+                return st._satisfied(j, g), _shortfall(j, g)[1]
+            ok, gap = reading(new)
+            timing.note(f"balancer size {g}: {parts} met {ok} gap {gap:.3f}")
+            if ok is not False:
+                continue
+            keep = (gap, new, recs, found, dict(parts))
+            cur = dict(parts)
+            while not stopped:
+                ask = {c: next((s for s in SIZES if s > z), None) for c, z in cur.items()}
+                if any(v is None for v in ask.values()):
+                    break
+                lay2, recs2, found2, stop2 = lay_again(new, [g], recs, found, stopped,
+                                                       bal_min=dict(chosen, **ask))
+                if stop2:
+                    stopped = True
+                    break
+                rec2 = next((r for r in recs2 if r.net == g), None)
+                got = {c: last_sizes.get(c) for c in ask}
+                if rec2 is None or rec2.state == FAILED or any(v is None for v in got.values()):
+                    break                   # no larger balancer lays
+                ok2, gap2 = reading(lay2)
+                timing.note(f"balancer size {g}: {got} met {ok2} gap {gap2:.3f}")
+                if ok2 or gap2 < keep[0] - 1e-6:
+                    keep = (gap2, lay2, recs2, found2, dict(got))
+                if ok2:
+                    break
+                cur = got
+            _gap, new, recs, found, kept_sizes = keep
+            if kept_sizes != parts:
+                why = (f"laid with a balancer of {', '.join(map(str, sorted(set(kept_sizes.values()))))}"
+                       f" belts: the judge finds the laying with "
+                       f"{', '.join(map(str, sorted(set(parts.values()))))} short of an ask (N2)")
+                recs = tuple(dataclasses.replace(r, reason=why) if r.net == g else r
+                             for r in recs)
+            chosen.update(kept_sizes)
     if not stopped:
         with timing.span("busy_again (all)"):
             new, recs, found, stopped = _busy_again(design, layout, table, unit, options,
                                                     catalog, plan, units, gs, new, recs, found,
-                                                    stop, progress)
+                                                    stop, progress, bal_min=chosen)
     recs = tuple(sorted(recs, key=lambda r: r.net))
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
     rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))

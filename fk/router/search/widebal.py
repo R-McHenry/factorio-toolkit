@@ -9,7 +9,9 @@ balancer's outputs are dealt out, one belt per group of consumers. Every input r
 through its splitters, so every driver reaches every consumer, and the judge's lane graph sees it
 so (splitters are carriers like belts).
 
-The balancer is the smallest of 2, 4 or 8 belts that holds the net's belts; it is set down whole
+The balancer sizes (2, 4, 8) are tried from the smallest that holds the net's belts, and the
+first size that lays is returned (N2, card 0019, pass 43); where the judge finds that laying short
+of an ask, ``unit._search`` asks for the next size (``Problem._bal_min``). A balancer is set down whole
 inside the search's bounds (the net's box), in any of four turns, where its tiles, the tile behind
 each input and the tile ahead of each output are free and it keeps two tiles off the net's own
 machines (their hands and the belts that pass them). Places are ranked by how far the driver groups
@@ -34,7 +36,7 @@ import os
 from . import rows as fkpmod
 from .. import timing
 
-__all__ = ["SIZES", "template", "route"]
+__all__ = ["SIZES", "template", "route", "size_of"]
 
 SIZES = (2, 4, 8)
 _TRIES = 12            # places tried per balancer, at most
@@ -43,11 +45,13 @@ _TRIES = 12            # places tried per balancer, at most
 #: place that lays, and the flawless one of fewest pieces is kept (fix pass 28: a 4-belt
 #: balancer flawed at every place ended the search before the others, one of them flawless)
 _AFTER = 6
-#: a balancer whose first places all lay nothing is left after this many: its places are ranked
-#: by the walk to them, and where the best few cannot take the belts (8 inputs side by side that
-#: the gathering belts wall off from each other) the farther ones do not either; each place costs
-#: up to three orders of all its belts routed
-_GIVE_UP = 4
+#: a balancer whose first places all lay nothing is left after this many: every place it is
+#: offered (``_TRIES``) since pass 43. (It was 4: the farther places were taken to fail where the
+#: near ones did. With each gathering belt's lane check reading its own pieces (``pairs``), a
+#: belt that needs both lanes is laid so, which takes more room than the one-lane laying the
+#: check's mixed-up keys made of it, and hourglass-32to32 round 3 lays at its fifth place.) The
+#: search's time is bounded by ``_ROUTES``
+_GIVE_UP = 12
 #: the most belt routes (``route._route_one``) one balancer search spends, all sizes and places
 #: together: past it the search stops with what it laid (the least flawed) or fails saying so
 _ROUTES = 480
@@ -253,6 +257,13 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
                       flat=flat)
 
 
+def size_of(summary):
+    """The balancer size a laying's summary line names (``balancer  net: b4...``), or None."""
+    import re
+    m = re.match(r"balancer\s+\S+: b(\d+)", summary or "")
+    return int(m[1]) if m else None
+
+
 def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset(), *,
            ctx, flat):
     from .ribbons import _ground, _keyed
@@ -276,12 +287,14 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
         return None, (f"{what}: {ndrv} drivers and {ncons} consumers are placed; each belt needs "
                       f"one of each"), None
     lane = getattr(fn, "lane_cap", None) or _lane_cap(cat)
-    # the sizes that hold the belts; first those whose gathered groups each fit one lane (a
-    # chest's or a machine's hands drop on the belt's far lane, and a splitter keeps the lanes,
-    # so a group on one lane stays on one lane to the consumers), then the rest
+    # N2 (card 0019, pass 43): the sizes that hold the belts, smallest first, from the smallest
+    # the flow needs (``Problem._bal_min``: the router asks for a larger one where the judge found
+    # the smaller one's laying short of an ask, ``unit._search``); the first size that lays is
+    # returned, its places and orders tried as below
+    least = (getattr(flat, "_bal_min", None) or {}).get(net, 0)
     plans, refused = [], []
     for s in SIZES:
-        if s < belts:
+        if s < belts or s < least:
             continue
         n_in, n_out = min(s, ndrv), min(s, ncons)
         dgroups, cgroups, dpts, cpts, total = _deal(flat, fn, job, n_in, n_out)
@@ -290,10 +303,10 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
             refused.append(f"gathered into {n_in} belts one gets {worst:.1f}/s, more than its "
                            f"two lanes ({2 * lane:.1f}/s)")
             continue
-        plans.append((worst > lane + 1e-9, s, n_in, n_out, dgroups, cgroups, dpts, cpts))
+        plans.append((s, n_in, n_out, dgroups, cgroups, dpts, cpts))
     if not plans:
-        return None, f"{what}: " + "; ".join(refused), None
-    plans.sort(key=lambda p: (p[0], p[1]))
+        return None, f"{what}: " + ("; ".join(refused) or
+                                    f"no balancer of {least} belts or more is measured"), None
     terrain = frozenset(terrain)
     spans = _ug_spans(cat, ents)
     ends = set(job.ends())
@@ -301,21 +314,40 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
     grid = _Bounded(base, box, spans, ctx=ctx)
     keep = _keep_off(job)
     tried = []
+    spent = [0]             # belt routes spent (``_ROUTES``)
+    # `balance lane` (N3): each output's lanes even too, the balancers with a lane mixer
+    mix = getattr(fn, "mode", None) == "balance" and getattr(fn, "level", None) == "lane"
+    for size, n_in, n_out, dgroups, cgroups, dpts, cpts in plans:
+        if spent[0] >= _ROUTES:
+            break
+        variants = []
+        for small in (False, True):
+            if small and size == 2:
+                continue
+            rows = template(size, small, mix)
+            if rows is not None:
+                variants.append((size, n_in, n_out, dgroups, cgroups, dpts, cpts, small, mix, rows))
+        got = _route_size(cat, net, job, fn, flat, belts, variants, grid, box, keep, ents, frames,
+                          js, limit, terrain, avoid, allow, ctx, NetJob, _route_one, spent, tried)
+        if got is not None:
+            return got
+    ss = sorted({p[0] for p in plans})
+    sizes = (", ".join(str(s) for s in ss[:-1]) + " or " if len(ss) > 1 else "") + str(ss[-1])
+    return None, (f"{what}: every driver must reach every consumer (the default reach), so its "
+                  f"belts are joined by a balancer of {sizes} belts; none was laid: "
+                  + "; ".join(tried)), None
+
+
+def _route_size(cat, net, job, fn, flat, belts, variants, grid, box, keep, ents, frames, js,
+                limit, terrain, avoid, allow, ctx, NetJob, _route_one, spent, tried):
+    """The balancers of one size (``variants``: its plain and small templates) at their places:
+    -> the first flawless laying, else the least flawed (``_AFTER``, the fallback below), else
+    None (``tried`` says why)."""
+    from .ribbons import _keyed
     best = None             # (flaws, result) the first laid with a flaw, kept while others are tried
     after = 0               # places tried since
     fallback = False        # ``_AFTER`` spent with a flaw: each other balancer at one place
     clean = []              # (pieces, result) flawless, laid in the fallback
-    spent = [0]             # belt routes spent (``_ROUTES``)
-    variants = []
-    for (_two, size, n_in, n_out, dgroups, cgroups, dpts, cpts), small in \
-            [(p, sm) for p in plans for sm in (False, True)]:
-        if small and size == 2:
-            continue
-        # `balance lane` (N3): each output's lanes even too, the balancers with a lane mixer
-        mix = getattr(fn, "mode", None) == "balance" and getattr(fn, "level", None) == "lane"
-        rows = template(size, small, mix)
-        if rows is not None:
-            variants.append((size, n_in, n_out, dgroups, cgroups, dpts, cpts, small, mix, rows))
     # the places of each balancer are laid in the nearest-first order alone; the two other orders
     # (as the groups stand, reversed) only where that laid nothing anywhere, at the places it tried
     seen = {}
@@ -393,11 +425,7 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
         return min(clean)[2]
     if best is not None:
         return best[1]
-    ss = sorted({p[1] for p in plans})
-    sizes = (", ".join(str(s) for s in ss[:-1]) + " or " if len(ss) > 1 else "") + str(ss[-1])
-    return None, (f"{what}: every driver must reach every consumer (the default reach), so its "
-                  f"belts are joined by a balancer of {sizes} belts; none was laid: "
-                  + "; ".join(tried)), None
+    return None
 
 
 def _lay(cat, net, job, fn, flat, spec, ox, oy, gin, gout, dgroups, cgroups, ents, frames, js,

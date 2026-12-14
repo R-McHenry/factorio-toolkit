@@ -116,7 +116,7 @@ def _shortfall(judged, net):
 
 
 def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, new, recs,
-                found, stop, progress):
+                found, stop, progress, bal_min=None):
     """F1, P2: a net the judge says is short at a driver end is laid once more with that end's
     hands sized for its figure over what the end could carry (more hands; where the effort
     allows, another lane or belt is the search's to find). Under the plain bound of
@@ -154,7 +154,8 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
             layout=base, nets=tuple((n, st.FRESH if n == net else w, why)
                                     for n, w, why in plan.nets))
         with timing.span("busy_again: search again"):
-            car2 = pose(design, base, table, options, catalog, gs2, plan2, boost=boost)
+            car2 = pose(design, base, table, options, catalog, gs2, plan2, boost=boost,
+                        bal_min=bal_min)
             res2, landed2, stop2 = _call(car2, options, stop, progress)
         if stop2:
             stopped = True

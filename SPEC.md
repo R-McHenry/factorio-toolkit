@@ -185,12 +185,16 @@ Rails are not covered.
   role (driver or consumer), its items and its ask.
 - **N2.** A net is carried by route pieces: belts, undergrounds, splitters and inserters for
   items, pipes for fluid. An inserter is a route piece like a belt. A net whose flow is more
-  than one lane carries takes as many lanes, and belts, as its flow needs.
+  than one lane carries takes as many lanes, and belts, as its flow needs: the width is its
+  total over what one belt of the fastest tier allowed carries, rounded up. The drivers gathered
+  onto one belt fill its two lanes evenly.
 - **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
   `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
-  consumer. Under `any`, how much carrier a driver is counted to bring when the net is sized is
-  read from what stands: a belt end loaded on both lanes is a belt, and a belt end loaded on one
-  lane, or a hand, is a lane.
+  consumer; a net of more than one belt under it has its belts joined by a balancer, tried from
+  the smallest size that holds them, the first whose laying the judge finds meeting every ask
+  kept, else the next size laid. Under `any`, how much carrier a driver is counted to bring when
+  the net is sized is read from what stands: a belt end loaded on both lanes is a belt, and a
+  belt end loaded on one lane, or a hand, is a lane.
 - **N4.** Every promise in parts 5 to 8 holds for every net, whatever carries it. The player
   does not need to know which code laid a net.
 - **N5.** A fluid net is carried by pipes. The player places pumps. A fluid run too long to
@@ -296,6 +300,8 @@ Rails are not covered.
 - **S1.** Every route piece has exactly one owner: the toolkit or the player.
 - **S2.** The toolkit's routes are judged on every build against the net as it is now,
   including its current ask. A route that no longer satisfies its net is grown or laid again.
+  A piece two nets share (the belt of a lane pair) carries both: where one of the two is grown
+  or laid again, the other is grown with it from what stands, and none of its pieces is lost.
   Before anything is laid for a net, the router asks the judge whether the layout as it stands
   carries it (the player's pieces, the seeds, a held route, or nothing at all where its ports
   kiss): first by the loosest reach, every driver reaching some consumer and every consumer
@@ -476,13 +482,14 @@ Rails are not covered.
     short of its figure is named with the net it is written in.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
   kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks in the
-  build script, for a build, a module or a net. More effort never loses what less effort laid:
-  a net the faster tiers make narrower that then finds no route is laid at the width the lowest
-  tier needs. The router never changes the tier of a piece that stood before it (the player's,
-  a kept route's), and the pieces it lays new for a net are never below the tier the net's
-  standing pieces are, within the tiers allowed. A net is laid once: one the judge then finds
-  short is reported, not laid again, and more effort is the build script's to ask. The one
-  exception is a driver end short on a busy lane, which is laid again with more inserters.
+  build script, for a build, a module or a net. The router never changes the tier of a piece
+  that stood before it (the player's, a kept route's), and the pieces it lays new for a net are
+  never below the tier the net's standing pieces are, within the tiers allowed. A kept route that
+  cannot carry its ask at its standing tier stands as it was and is reported short at that tier;
+  a faster tier is the build script's to give, by a patch naming its cells. A net is laid once:
+  one the judge then finds short is reported, not laid again, and more effort is the build
+  script's to ask. The exceptions are a driver end short on a busy lane, which is laid again
+  with more inserters, and a balancer's size (N3).
 
 ## 12. The corpus
 
@@ -802,7 +809,8 @@ poles, roboports and beacons.
   no power net. This holds whether or not the module states an area. A net written inside a
   module that states an area, joined at its edge port with a net outside, is laid inside that
   area only; the two meet across the port's edge, and where the inside part does not fit, the
-  router says so.
+  router says so. Every cell outside the area is blocked ground to the inside part, whatever it
+  ends at: a machine inside the module or the module's own edge ports.
 - **M15.** Which modules are routed and stored as one is the build script's choice.
 
 **Ports**

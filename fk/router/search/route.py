@@ -311,6 +311,8 @@ class Routed:
     rides: dict = field(default_factory=dict)
     #: SPEC B9: the nets a call for one unit or one net (``only``) left as they were, sorted
     left: list = field(default_factory=list)
+    #: N2 (pass 43): net -> the size of the balancer its wide route was laid with (``widebal``)
+    balancers: dict = field(default_factory=dict)
 
 
 class _Dressing:
@@ -1884,8 +1886,8 @@ def _lane_asks(flat, cat, js):
     drivers) is ``NetJob.wide``, and one the source pins to a lane (``lane L``) is
     ``NetJob.pin``: what its ends ask of the lanes in its lane job (``lanejob.build``: both
     lanes at every consumer, or the one lane and the other empty). A wide net's ``rates`` are
-    what each driver puts on, so the search fills one lane, then the other (Rory, 2026-10-28:
-    the router picks the grouping; nothing prescribes it). Until the finish (W4) such a net
+    what each driver puts on, so the search fills its two lanes evenly (``lanesearch._full_lanes``,
+    pass 43: a lane is full past half the net's flow; it filled one lane, then the other). Until the finish (W4) such a net
     was made a pair of itself (``_widen``)."""
     cap = _lane_cap(cat)
     for net, job in list(js.items()):
@@ -4554,7 +4556,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
         job.even = any(getattr(flat.nets.get(m), "mode", None) == "balance"
                        for m in fkpmod.net_names(name) or [name])
     terrain = frozenset(tuple(t) for t in blocked)
-    region_of = _no_region
+    region_of = _regions_of(flat)
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
     patch = {n: ents for n, ents in (patch or {}).items() if n in js and n not in have}
     todo = [n for n in js if n not in have and n not in patch and js[n].skip is None
@@ -5431,8 +5433,13 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
                           key=fkpmod.natural_key):
             lines.append(f"shared    {net}: {key} carries it too (one hand, "
                          f"{unitroute.route_net_of(key) or 'the layout'}'s)")
+    from .widebal import size_of
+    balancers = {ribs[key].nets[0]: size_of(rib_lines[key]) for key in rib_lines
+                 if key in ribs and all(n in added for n in ribs[key].nets)
+                 and size_of(rib_lines[key])}
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
-                  known, {}, sorted(through), pressure, levels, rides=rides, left=[])
+                  known, {}, sorted(through), pressure, levels, rides=rides, left=[],
+                  balancers=balancers)
 
 
 def seal_checks(flat, lay, cat):
@@ -5603,6 +5610,22 @@ def _abuts(job):
 
 
 #: the wall round a ``within`` region: wider than the longest underground jumps
+def _regions_of(flat):
+    """``region_of`` for ``flat``: the cells each net is kept off (M14, pass 43: a net written
+    inside a module that states an area keeps off every cell outside it,
+    ``fk.router.ground.pose``), none for the others."""
+    regions = getattr(flat, "_regions", None) or {}
+    if not regions:
+        return _no_region
+
+    def region_of(net, ends=None):
+        got = set()
+        for m in fkpmod.net_names(net) or [net]:
+            got |= regions.get(m, frozenset())
+        return frozenset(got) if got else regions.get(net, frozenset())
+    return region_of
+
+
 def _no_region(net, ends=None):
     """The tiles a footprint keeps ``net`` off (``region_of``): none, the router is given no
     footprint (the design's keep-off cells are blocked ground, Z5)."""

@@ -94,6 +94,7 @@ class GiveUp(unittest.TestCase):
 
     def test_N3_a_balancer_whose_first_places_lay_nothing_is_left(self):
         widebal._lay = self.fake(1)
+        widebal._GIVE_UP = 4            # (pass 43: the shipped value is every place offered)
         r, n = _routed(source(4, 5), YELLOW)
         rec = {x.net: x for x in r.routes}["plates"]
         self.assertEqual(rec.state, FAILED)

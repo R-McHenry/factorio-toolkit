@@ -496,6 +496,33 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
             if host and out.get(host, (KEEP,))[0] not in (KEEP, HELD, SKIP, CARRIED):
                 out[g.name] = (GROW, f"its pieces stand on {host}'s, which is laid again (H2)")
                 break
+    # U1 F1 (pass 43): a piece two nets share (a lane pair's belt, ``a|b``) is both nets'. Where
+    # one of them is laid again and the other would be kept, the kept one is grown with it from
+    # what stands (the two go to the search as one pair job, each patched with its pieces), so
+    # laying the one again never takes away the other's pieces
+    # TEST: U1 tests/test_router_p43_pair_rebuild.py a warm rebuild that lays one lane of a pair
+    #       again keeps the other lane's pieces and routes it
+    import re
+    again = {n for n, (w, _y) in out.items() if w in (GROW, FRESH, SEEDED)}
+    for _round in range(len(gs)):
+        moved = False
+        for g in gs:
+            w, _why = out[g.name]
+            if w not in (KEEP, CARRIED):
+                continue
+            for e in lay.route_of(g.name):
+                if e.owned_by == PLAYER:
+                    continue
+                other = next((m for m in re.split(r"[|+]", str(e.attr("net") or ""))
+                              if m and m != g.name and m in again), None)
+                if other is not None:
+                    out[g.name] = (GROW, f"its pieces on the belt it shares with {other}, which is "
+                                         "laid again, are grown with it (U1)")
+                    again.add(g.name)
+                    moved = True
+                    break
+        if not moved:
+            break
     return Plan(layout=lay, nets=tuple((g.name, *out[g.name]) for g in gs))
 
 

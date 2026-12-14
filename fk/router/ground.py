@@ -127,4 +127,19 @@ def pose(design, options, node, cat, lay, flat, stand, out):
         outside = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
                    if (x, y) not in allowed and (x, y) not in ends_at}
         out.blocked = frozenset(set(out.blocked) | outside)
+        # M14 (pass 43, card 0024): a net whose scope states a narrower area than the call's
+        # (a net written inside a module, or the inside part of a joined net cut at the module's
+        # edge port, ``ends._cut_modules``) has every cell of the bounds outside that area
+        # blocked for it alone (the search's ``region_of``), so it is laid inside or not at all
+        # TEST: M14 tests/test_router_p43_module_area.py a module with a machine inside: its
+        #       net is laid inside its area, or the router says it does not fit
+        regions = {}
+        for name, fn in flat.nets.items():
+            own = _scope_cells(design, [getattr(fn, "scope", "") or ""], node)
+            if own is None or own >= allowed:
+                continue
+            regions[name] = frozenset((x, y) for x in range(x0, x1 + 1)
+                                      for y in range(y0, y1 + 1)
+                                      if (x, y) not in own and (x, y) not in ends_at)
+        flat.__dict__["_regions"] = regions
 

@@ -195,6 +195,22 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     with timing.span("retier (final)"):
         layout_out = tiersmod.retier(layout_out, list(mine.values()), options, catalog, served,
                                      design, standing=layout)
+    # P2 (pass 43, card 0023): a route sent to be grown that the router left exactly as it stood
+    # is not "grown": it is the standing route, short of its ask at its standing tier, and the
+    # tier is the build script's to change (the router never changes a standing piece's tier)
+    # TEST: P2 tests/test_router_p43_standing_tier.py a kept yellow line asked more with red
+    #       allowed stays yellow and its row says it is short at its standing tier
+    def _standing(r):
+        if r.state != GROWN or not tiersmod.unchanged(layout, layout_out, r.net):
+            return r
+        tier, rate = tiersmod.standing_tier(layout_out, catalog, r.net)
+        g = mine.get(r.net)
+        asked = f"{g.total:g}/s" if g is not None and g.total else "more"
+        return dataclasses.replace(r, state=KEPT, reason=(
+            f"short at its standing tier: the route stands as it was ({tier}, {rate:g}/s a belt) "
+            f"and the net asks {asked}; the router never changes a standing piece (P2): a "
+            "faster tier is the build script's to give, by a patch naming its cells"))
+    recs = [_standing(r) for r in recs]
     # B8: every net of the unit says what became of it, a kept, held or skipped one too
     for r in sorted(recs, key=lambda r: r.net):
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))

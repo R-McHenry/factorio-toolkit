@@ -416,9 +416,6 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
         return
     eff = options.effort.of(g.name, g.scope)
     lane_rate = _top_rate(cat, eff) / 2.0
-    if g0.name in flat.__dict__.get("_low", ()):
-        # P2: laid again with its width reckoned at the lowest tier (``unit._search``)
-        lane_rate = cat.belt_throughput(_tiers(cat, eff)[0]) / 2.0
     lane = group_lane(design, g)
     if split:
         lane_names = {"L": g.name, "R": g.name}

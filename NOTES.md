@@ -125,6 +125,7 @@ Decisions:
 - (Rory, docket card 0022, final answer, 12-13) the second search: "I think in line with my previous answer, it would be better to just ensure it can route with yellow if that is enough and the player determined manually or by build script that yellow is the right tier for this. I dont quite understand pic 1 faliure". The second search comes out (router pass 43), with its P2 words; bus-4-routed is a round 3 entry, round 4 short recorded as found. Left open, handed in as intake: with several tiers allowed the router takes a net's width from the fastest, so allowing more tiers can make a net narrower and unroutable.
 - (Rory, docket card 0021, 12-13) where hierarchical routing lives: "The two options sound like build script vs router but also show two different behaviors. We need to have behavior 3 like spec b9, but still use the build script. So maybe just ensure there is some mechanism to identify the modules ports, and then have the router route to the modules ports rather then the machine the combined net feeds. We can discuss or open new card as needed". So: the build script drives it (route a module alone, paste at each copy, route the top), and the outcome is B9's: where a module's inside already stands, the outside part of a joined net ends at the module's port cell and lane and meets the standing inside part there, not searched through to the machines. The net stays one joined net for the judge (card 0016). `route(units=)` is not mended as a separate path. QUEUED as the pass after router pass 43, which builds the same cut for M14 (a module's inside part held to its box, meeting the outside at the port; card 0024): then (1) a call routing a module alone with parameters, (2) pasted routes named by the outer nets, (3) the standing inside part kept and the outer leg ending at its port, with a finding when the inside does not reach its port. A real fork to hand in, not choose silently: how a pasted inside is marked as standing (seeds, hold, or toolkit routes by name). The judge's per-net reading time is its own queued pass.
 - (Rory, docket card 0026, 12-13) several tiers allowed, which sets a net's width: "A: the script names one tier: width follows from that tier and the ask; a faster tier is only ever the script's choice; corpus round 4 is redefined". His words: "The script can name the tier, though it is up to us to give the user the ability to do this rather then specify how build scripts construct belt structures." (His question about the card's drawing, 4 inputs against 3 belts, was answered by the overseer: at round 3 the four inputs run into the 4-belt balancer the router lays; nothing is a 4-wide join driving 3 belts.) Scope, mine: give the means to name the tier for a build, a module or a net, as effort already is (P2); prescribe nothing about how scripts build belt structures. QUEUED with the next router pass after 43: the tier a net is laid at is the one named; my proposal for the forks, to hand in with the change: a list of tiers is refused with a message naming the setting (not read as its lowest), and corpus round 4 becomes "red named" (one faster tier), with entries re-run.
+- `HEAD-R43` s, router pass 43. DECIDED and built: N2, N3 (card 0019: balancer sizes tried from the smallest, the first the judge finds meeting every ask kept; hourglass-16to16 round 3 goes 281 -> 155 pieces with a 2-belt balancer; hourglass-32to32 round 4 tries 2 belts, finds it short, keeps 4); the side-load jog now splits a gathering belt's producers evenly (4 and 4, was 5 and 3: Rory's V/W remark was a real fault); card 0023's record (a kept route short at its standing tier is recorded KEPT and short, with the tier and figures, "a faster tier or another belt is the build script's to give"); card 0022 (the second search removed, with both halves of P2's "more effort never loses" sentence, which is not true without it; bus-4-routed round 4 is short again, found); card 0024 (M14: every cell outside a module's stated area is blocked to the part of a net inside it, whatever it ends at). Card 0020's case (hourglass-32to32 round 3, 63 of 64/s) was NOT the drop onto a turn: the router already reads that as the judge does; two gathering belts' pieces shared names in a lane check, so one belt fell back to one lane (8/s on a 7.5/s lane); fixed, round 3 now complete (first complete round 4 -> 3). A lane pair's pieces on a warm rebuild (U1): the partner is grown with the net laid again; bay-redbay warm equals cold, no piece removed. PROPOSALS: P2's kept-and-short sentence; S2 "a piece two nets share carries both"; and unwritten numbers: the balancer place search gives up after 12 tries (was 4), the even-fill bound, keeping the least-short size when none meets the asks. WORSE at round 1 from M14's blocking (underground off, so a part held to its box cannot cross inside it): bay-pubay 1 -> 2 unresolved, bay-blubay 28 -> 29 not routed, bay-rfbay 6 -> 8 unresolved, chain-bluchain one net lost and two gained; no first complete round moved (33 unchanged, one better, bus-4-routed as decided). Not fixed: `seed()` refuses a piece two nets share (`fk\design\edit.py`); a red line raised 25 -> 50/s that needs a second belt stays short; a join that turns the belt under an earlier drop is not re-checked. [Router pass 43]
 
 ## Shape
 
@@ -3467,3 +3468,101 @@ unchanged everywhere.
 - A cell module's inside part is still laid with the outside nets as one group and may stand outside
   the module's area (not seen in the corpus results; the cut is limited to carriers-only insides).
 - `_split` and `_cut_modules` are exclusive: a group cut by `_split` is never also cut at a module edge.
+
+## Router pass 43 (2026-12-13)
+
+Six items: three from the overseer (card 0019's size order and V/W jog, card 0020's turn-drop
+case, trial 42's lane-pair rebuild), three found in pass 40 by another session (cards 0022-0024),
+each reshaped mid-pass by the owner's answers. Offline only. Scratch: `scratchpad\p43\`
+(`before` = HEAD baseline, identical to pass 40's after3 at every round; `after1` = this pass).
+
+**1. Balancer size, smallest that meets the asks (card 0019, decided).** `widebal._route` tried
+sizes in an order that preferred one lane per producer group (hourglass-16to16 r3 laid b4, 281
+pieces). Now the sizes from the smallest that holds the belts (`_route_size` per size; the flaw
+and fallback machinery stays inside one size); the first size that lays is returned and its size
+named in `Routed.balancers` (`widebal.size_of` of the summary line). `unit._search` reads the
+judge (`readings.judge_net` on the retiered layout, `standing._satisfied`): not met -> laid again
+with `pose(bal_min=)` (`Problem._bal_min`) at the next size; the first met is kept, else the one the
+judge finds least short (`again._shortfall`'s gap; smaller on a tie). The row then says "laid with
+a balancer of 4 belts: the judge finds the laying with 2 short of an ask (N2)". `_busy_again` gets
+the chosen minimum. 16to16 r3: b2, 155 pieces, complete (the overseer's 116-belt layout cell for
+cell); 32to32 r4: b2 short, b4 kept, 428 pieces, complete.
+- **V/W jog (the owner's remark).** A fault: a wide gathering belt's drivers filled one lane to
+  its room first (`lanesearch._full_lanes` against `LaneJob.cap`), so 8 x 1.4/s went 5 (7.0 of
+  7.5) and 3, the jog after p4. Now a lane is also "full" past half the group's flow (or its
+  largest driver): 4 and 4, the jog between p3 and p4 (row 15). It was not why 32to32 at 2 belts
+  is short (that laying is short with or without it; item 2's cause below).
+
+**2. hourglass-32to32 r3, 63 of 64/s (card 0020).** Not the turn: the router's lane reckoning
+already reads a drop on a turn as the judge does (`LaneTree.drop_lane_at` -> `turn_drop_lane`,
+inner lane; checked join by join on this case). Cause: every belt of a balancer laying keys its
+pieces from `~net/b0`; the next belt's lane check (`pairs._lanes_hold`) builds its lane graph by
+key, so two belts' `b14` were one node, a lane of the both-lanes tree read empty ("b17's right
+lane gets nothing"), and p24-p27's belt fell back to one lane (8/s on 7.5). Fix in `_lanes_hold`:
+a standing piece keyed as one just laid (or as a later piece) is read under a key of its own.
+Then the honest both-lane belts take more room: with `_GIVE_UP` 4 no b8 place laid (not routed);
+`_GIVE_UP` is now 12 (= `_TRIES`, every place offered; `_ROUTES` still bounds time). r3 complete
+in 824 pieces. (Renaming the belts' keys inside `widebal` instead broke the dealing belts' hands.)
+Chosen: count the lane the judge reads (it already did); no turn rule added.
+
+**3. A lane pair's pieces on a warm rebuild (trial 42, U1).** `standing.plan`: a KEEP/CARRIED net
+with a toolkit piece whose `net=` names another net that is laid again (GROW/FRESH/SEEDED) is
+sorted GROW with it ("its pieces on the belt it shares with X, which is laid again, are grown
+with it (U1)"); both then go to the pair job patched. bay-redbay r4 warm = cold (2 unresolved),
+0 pair pieces removed (was 78, 2 not routed + 4 unresolved). `seed()` refusing `a|b` is in
+`fk\design\edit.py` (not the router's): not changed. `seed_lines` at HEAD does print pair pieces
+(bay-grnbay `~c1/cup|c1/fe1/0/p/*` under `seed c1/cup`); trial 42's case was a part name.
+
+**4. A kept route asked more than its standing tier carries (card 0023, the owner).** The tier
+floor of pass 40 stands: no standing piece's tier is ever changed (an in-place raise was built and
+taken out on his answer). The row: a GROW route the router left exactly as it stood
+(`tiers.unchanged`) is KEPT with "short at its standing tier: the route stands as it was
+(transport-belt, 15/s a belt) and the net asks 25/s; the router never changes a standing piece
+(P2): a faster tier or another belt is the build script's to give, by a patch naming its cells"
+(`calls.route_unit`). Verdict short, as intended.
+
+**5. The second search at the lowest tier's width (card 0022, the owner: out).** Removed: pass 40's
+`pose(low=)` retry in `unit._search`, `Problem._low`, the `lanes.pose` `_low` lane rate, and the
+tier fix built for it. bus-4-routed r3 complete in yellow (114 pieces, no fast piece); r4 short
+again ("c0:p4: nowhere to start from": the width comes from the fastest tier allowed, 45/s is one
+express belt, and one belt cannot take the four standing input belts) - found, not fixed.
+
+**6. M14, a module with a machine inside (card 0024, the owner).** `ends._cut_modules` now cuts
+whatever the inside part ends at (machines' cells ports too; not fluids, not a nested module's
+edge port with its own area). `ground.pose` gives each carried net whose scope states a narrower
+area than the call's a keep-off of every bounds cell outside that area (`flat._regions`), read by
+the search's `region_of` (`route._regions_of`; was always `_no_region`). The made case (saved,
+`scratchpad\p43\repro\m14_machine_inside.py`): r1 not routed "needs to go underground", r2
+complete inside the box through the port. Pass 40's union-of-scopes blocking never held a part
+alone (the call's union included the top box).
+
+**Corpus, offline, every round** (`p43\before` -> `p43\after1`, 7 lanes): 35 entries, first
+complete round unchanged in 33, hourglass-32to32 4 -> 3 (gain), bus-4-routed round 4 complete ->
+short (item 5, decided). Rows that changed: hourglass-16to16 r3 281 -> 155 (b4 -> b2);
+hourglass-16to4 r1-r4 77 -> 87 (even lanes); hourglass-24to24 r3 385 -> 383; hourglass-32to16 r3
+734 -> 1042 (b8); hourglass-32to32 r3 short 790 -> complete 824 (b8); bay-blubay r1 nr28 un3 ->
+nr29 un4, r2 and r4 1858 -> 1844; bay-pubay r1 un1 -> un2 (168 -> 182); bay-purbay r4 954 -> 1034;
+bay-rfbay r1 ls18 un6 -> ls16 un8; chain-bluchain r1 nr14 -> nr13, r2/r4 690 -> 673. The four
+round-1 count changes come from item 6 (bay-pubay r1 checked with the regions off: un1): nets
+inside modules held to their areas at round 1 (no underground): bay-pubay c1/fe3; bay-blubay
+c1/em/steel, c1/r1, c2/em/fep, s1n_ (c1/e2, c1/em/fs, c2/em/steel now routed); bay-rfbay c1/fe1,
+c1/st1, c2/fe1, c2/st1, s0n_, s0s_ (c1/c2 engs, fs, gr1 now routed); chain-bluchain c/em/fep
+(c/em/fs, c/em/pipes now routed). FINDINGS for the owner, designs unedited.
+
+**Decisions the owner has not seen.**
+- Least-short kept where no size meets the asks; ties to the smaller size.
+- The even-lanes rule's bound: half the group's flow, or its largest driver.
+- `_GIVE_UP` = `_TRIES`.
+- A lane-pair partner of a net laid again is grown with it (S2 sentence, proposal).
+- The standing-tier row is state KEPT (not GROWN) with the short text.
+- SPEC: N2 (width sum, even lanes) and N3 (size rule) decided; P2 (the "more effort never loses"
+  sentence and its second half removed with the second search: the first half is not true
+  without it; the standing-tier sentence; "the exceptions are ... and a balancer's size")
+  proposal except the size exception; S2 (shared piece) proposal; M14 (every cell outside the
+  area blocked to the inside part) the owner's rule.
+
+**Found, not fixed.**
+- bus-4-routed r4 (item 5). Red line 25 -> 50/s with width (needs a second belt) stays short.
+- `seed()` refuses a piece two nets share (`fk\design`).
+- A tree's join that turns the belt under an earlier drop moves that drop's lane; the rates
+  check after a join looks only at the new driver's lanes (seen, not a fault on the corpus).

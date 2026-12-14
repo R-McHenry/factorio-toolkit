@@ -244,7 +244,7 @@ class RouterOutput(unittest.TestCase):
         are whole and each covers two cells."""
         label, _d, _t, r, _j = [x for x in routed() if x[0] == "balance lane"][0]
         sp = [e for e in r.layout.route_of("plates") if e.name == "splitter"]
-        self.assertEqual(len(sp), 3)
+        self.assertGreaterEqual(len(sp), 3)
         for e in sp:
             cells = r.layout.cells(cat(), e)
             self.assertEqual(len(cells), 2)
