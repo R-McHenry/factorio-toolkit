@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 import os
+import sys
 import shutil
 import tempfile
 import unittest
@@ -278,11 +279,12 @@ class PlannerGameTest(unittest.TestCase):
         self.assertIsNone(PG.running(self.dir))
 
     def test_K10_running_reads_state_json_while_its_process_lives(self):
-        self.state(pid=os.getpid(), save="start")
+        # the state names the executable its pid runs: this process stands in for the game
+        self.state(pid=os.getpid(), exe=sys.executable, save="start")
         self.assertEqual(PG.running(self.dir)["save"], "start")
 
     def test_K10_start_refuses_when_the_planner_already_runs(self):
-        self.state(pid=os.getpid())
+        self.state(pid=os.getpid(), exe=sys.executable)
         with self.assertRaises(Misuse) as cm:
             PG.start(self.dir, factorio=NO_EXE)
         self.assertIn("already running", str(cm.exception))
