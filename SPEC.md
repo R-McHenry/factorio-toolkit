@@ -447,6 +447,7 @@ Rails are not covered.
 - **B21.** The run context holds no build data and changes nothing the script computes. A
   script run without it gets the same results; nothing is then saved, reported or judged for
   it.
+- **B22.** (Proposed, pass 50.) The toolkit ships build-script recipes beside it, each using only the calls of B18, so a script can import or copy them.
 
 **The oracle**
 

@@ -13,6 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = (
     [os.path.join(ROOT, "story", "build.py"), os.path.join(ROOT, "fk", "build", "default_build.py")]
     + sorted(glob.glob(os.path.join(ROOT, "fk", "library", "scripts", "*.py")))
+    # pass 50: the build-script recipes beside the toolkit (scripts/, scripts/examples/)
+    + sorted(glob.glob(os.path.join(ROOT, "scripts", "*.py")))
+    + sorted(glob.glob(os.path.join(ROOT, "scripts", "examples", "*.py")))
 )
 SCRIPTS = [p for p in SCRIPTS if os.path.exists(p) and os.path.basename(p) != "__init__.py"]
 
@@ -111,6 +114,13 @@ class ApiList(unittest.TestCase):
 
     def test_B18_the_story_script_takes_nothing_from_outside_the_api(self):
         self.assertEqual(outside_names(os.path.join(ROOT, "story", "build.py")), [])
+
+    def test_B18_the_recipes_in_scripts_take_nothing_from_outside_the_api(self):
+        found = [p for p in SCRIPTS
+                 if os.path.relpath(p, ROOT).split(os.sep)[0] == "scripts"]
+        self.assertTrue(found)
+        for p in found:
+            self.assertEqual(outside_names(p), [], os.path.basename(p))
 
     def test_B18_what_a_script_may_stop_a_build_with_is_listed(self):
         for name in ("Stopped", "stop_on", "finding", "say", "out_dir", "force", "force_stated",
