@@ -162,3 +162,11 @@ module with a machine inside can still have its belt laid outside the box. In ro
 
 After the items above: bringing fk to a releasable point, by adding hierarchical routing and
 other features of the prototype that Rory will list. Not started; his list is to come.
+
+Hierarchical routing, as decided (card 0021): the build script drives it. It routes a module
+alone, pastes that layout at each copy and routes the top level; where a module's inside already
+stands, the outside part of a joined net ends at the module's port and meets the inside there.
+The net stays one joined net for the judge. Needed: a call that routes a module alone; pasted
+routes named by the outer nets; the router ending the outer leg at the port of a standing
+inside. Separately, the judge's readings of the whole layout once per net are what cost time at
+scale (8 copies: 604 s, 459 s of it readings), and are a pass of their own.
