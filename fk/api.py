@@ -129,6 +129,21 @@ def route_module(source, kind, params=None, *, options: Options = Options(), com
                  stop=stop)
 
 
+judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the verdict (J1, J5)
+judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
+judge_net = _step("judge_net")(_judge.judge_net)            # B9
+ends = _step("ends")(_judge.ends)                           # E1
+cover_power = _step("cover_power")(_cpower.cover_power)     # Q1
+cover_robots = _step("cover_robots")(_crobots.cover_robots)
+cover_beacons = _step("cover_beacons")(_cbeacons.cover_beacons)
+lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9, Y18 (ride=, span=)
+checks = _step("checks")(_checks)                           # B10
+patch = _step("patch")(_patch)                              # B14
+write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
+picture = _step("picture", save=False)(_picture)      # V7, V9
+ratio = _step("ratio")(_ratio)                              # K24
+rate_plan = _step("rate_plan")(_rate_plan)                  # K24: the rates a built design runs at
+
 # -- checks as calls (B10, Q11) --------------------------------------------------------------
 
 check_power = _cpower.check_power
@@ -215,17 +230,27 @@ def read_plan(path):                                        # -> Plan
 
 
 def play(plan, game, *, record=None, resume=True, echo=None, base_dir=".", folder=None,
-         interval=_INTERVAL):                               # -> PlayRecord (K6-K9, K18-K22)
+         interval=_INTERVAL, capital=3600):                 # -> PlayRecord (K6-K9, K18-K22)
     """Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the
     play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes
     from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir``
     is where the plan's file names are read from; ``folder``: the game folder (default the
     game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600,
-    one game minute). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement
-    never done (K9)."""
+    one game minute); ``capital``: the interval of the record's capital reads in ticks (K19;
+    default 3600, 60 game seconds; 0: none; read them with ``capital_reads``). Returns the
+    ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9)."""
     from .planner import play as _pplay
     return _pplay.play(plan, game, record=record, resume=resume, echo=echo, base_dir=base_dir,
-                       folder=folder, interval=interval)
+                       folder=folder, interval=interval, capital=capital)
+
+
+def capital_reads(record):                                  # -> [dict] (K19)
+    """The capital reads of a play's record (a ``PlayRecord`` or its file's path), oldest
+    first: raw counts of what the force owned at each read, unpriced. Each is a dict ``{tick,
+    since, seconds, machines, units, infra, items, robots, research}``; the keys are
+    written down in SPEC K19 and ``fk.planner.capital.read``."""
+    from .planner import capital as _pcap
+    return _pcap.reads(record)
 
 
 def read_record(path):                                      # -> PlayRecord (K22)

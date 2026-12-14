@@ -9,6 +9,8 @@ the calls ``fk.planner.play`` makes on ``fk.planner.game.PlannerGame``:
 - the sample Lua of ``fk.planner.record.SAMPLE_LUA``: answered with the force's counts from the
   scripted functions ``made(tick)``, ``used(tick)``, ``stands(tick)``, ``ghosts(tick)``,
   ``robots(tick)``, ``research(tick)``, each of the game's tick;
+- the capital read's Lua (``fk/game/lua/capital.lua``): answered with ``capital(tick)``, the raw
+  reply as the game gives it (default an empty one);
 - the one read (``read_output``): ``dump`` as ``FakeGame`` has it, or a callable of the tick.
 
 The game is a function of its tick, so the same save and the same actions give the same game
@@ -22,6 +24,7 @@ import json
 from tests._fake_link import FakeGame
 
 SAMPLE_MARK = "get_item_production_statistics"
+CAPITAL_MARK = "products_finished"
 
 
 def rising(item, per_minute, start=0):
@@ -36,7 +39,7 @@ class FakePlanner(FakeGame):
     free = True
 
     def __init__(self, folder=None, *, tick=0, made=None, used=None, stands=None, ghosts=None,
-                 robots=None, research=None, dump=None, replies=None):
+                 robots=None, research=None, dump=None, replies=None, capital=None):
         super().__init__(folder, free=True, tick=tick, dump=dump, replies=replies,
                          surface="lab", force="lab")
         self.kind = "planner"
@@ -46,6 +49,9 @@ class FakePlanner(FakeGame):
         self.ghosts_of = ghosts or (lambda t: {})
         self.robots_of = robots or (lambda t: (0, 0))
         self.research_of = research or (lambda t: ("", 0.0, []))
+        # the capital read's raw reply (fk/game/lua/capital.lua), a function of the tick
+        self.capital_of = capital or (lambda t: {})
+        self.capitals = []          # the tick of every capital read
         self.runs = []              # every tick run_to was asked for
         self.samples = []           # the tick of every sample
         self.speeds = []
@@ -57,6 +63,12 @@ class FakePlanner(FakeGame):
 
     # -- the sample ---------------------------------------------------------------------------
     def _other(self, code, then):
+        if CAPITAL_MARK in code:
+            t = self.now
+            self.capitals.append(t)
+            got = dict(self.capital_of(t))
+            got["tick"] = t
+            return json.dumps(got)
         if SAMPLE_MARK in code:
             t = self.now
             self.samples.append(t)

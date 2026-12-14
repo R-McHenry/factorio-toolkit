@@ -35,6 +35,7 @@ from ..report import Misuse
 from . import conditions as C
 from .plan import (Action, Block, Plan, Trigger, Wait, VIEW_WORDS, parse as parse_plan)
 from .record import ActionRow, IntervalRow, PlayRecord, ViewRow, INTERVAL_TICKS
+from .capital import CAPITAL_TICKS
 
 __all__ = ["LOOK_TICKS", "State", "Play", "play", "undone_lines", "hm", "perform"]
 
@@ -645,16 +646,24 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
-         folder: str | None = None, interval: int = INTERVAL_TICKS):
+         folder: str | None = None, interval: int = INTERVAL_TICKS,
+         capital: int = CAPITAL_TICKS):
     """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``.
     ``plan`` is a ``Plan`` or its text; ``record`` a path the record is saved to; ``echo(line)``
     gets each line as it is made; ``base_dir`` is where the plan's file names are read from;
     ``interval`` is the record's fixed interval of game time in ticks (K19; default one game
-    minute, 3600)."""
+    minute, 3600); ``capital`` the interval of its capital reads in ticks (K19,
+    ``fk.planner.capital``: one as the play starts, one at each multiple, one as it ends;
+    default 3600, 60 game seconds; 0: none)."""
     interval = int(interval)
     if interval < 1:
         raise Misuse(f"play: the record's interval is a whole number of ticks, at least 1, got "
                      f"{interval}")
+    capital = int(capital)
+    if capital < 0:
+        raise Misuse(f"play: the capital interval is a whole number of ticks, 0 for none, got "
+                     f"{capital}")
+    from . import capital as cap
     from . import checkpoints
     from . import record as rec
     if isinstance(plan, str):
@@ -673,9 +682,11 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     start = resumed.start_tick if resumed else now
     p = Play(plan, start)
     intervals: list = []
+    capitals: list = []
     if resumed:
         p.restore(resumed.snapshot, resumed.record.actions, resumed.record.views)
         intervals = list(resumed.record.intervals)
+        capitals = list(getattr(resumed.record, "capital", ()) or ())
     if p.end is not None and p.end < now:
         raise ValueError(f"the end line's tick {p.end} ({hm(p.end)}) is past: the game is at "
                          f"tick {now} ({hm(now)})")
@@ -695,9 +706,31 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
             last_sample = row.tick
         return row
 
+    cap_state = [None]          # the read before: its tick and each crafter's products_finished
+    cap_last = [capitals[-1]["tick"] if capitals else None]
+
+    def capital_now(t, force_row=False):
+        """A capital read when ``t`` is past the capital interval's last boundary read (or the
+        play starts or ends). Only reads; a read that fails is said and skipped."""
+        if not capital:
+            return
+        last = cap_last[0]
+        due = cap_state[0] is None or last is None or t // capital > last // capital \
+            or (force_row and t > last)
+        if not due:
+            return
+        try:
+            row, cap_state[0] = cap.read(game, cap_state[0])
+        except Exception as exc:                # noqa: BLE001: the record goes on without it
+            say(f"play: capital read at tick {t} failed: {exc}")
+            return
+        if last is None or row["tick"] > last:
+            capitals.append(row)
+            cap_last[0] = row["tick"]
+
     def take_record():
         return PlayRecord(p.actions, tuple(intervals), p.views, undone_lines(p),
-                          None)
+                          None, tuple(capitals))
 
     def look_at(t):
         row = rec.sample(game)
@@ -719,14 +752,17 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
 
     try:
         sample_now()
+        capital_now(now)
         ended, acted = look_at(now)
         while not ended:
             nxt = p.next_look(now)
             tick_sample = ((now // interval) + 1) * interval
-            stops = [t for t in (nxt, tick_sample, p.end) if t is not None]
+            tick_capital = ((now // capital) + 1) * capital if capital else None
+            stops = [t for t in (nxt, tick_sample, tick_capital, p.end) if t is not None]
             target = min(stops)
             game.run_to(target)
             now = game.tick()
+            capital_now(now)
             if nxt is not None and now >= nxt or (p.end is not None and now >= p.end):
                 ended, acted = look_at(now)
                 if acted and plan.start and now - last_cp[0] >= CHECKPOINT_TICKS:
@@ -739,6 +775,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         if last_sample is None or last.tick > last_sample:
             intervals.append(last)
             last_sample = last.tick
+        capital_now(now, force_row=True)    # the game as the play ends is a capital read too
         if plan.start:
             checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
                              record=take_record(), start_tick=start, base_dir=base_dir)

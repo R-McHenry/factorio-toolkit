@@ -714,7 +714,14 @@ commands on the live game (K17).
   (X16). For a paste it also records when the last of it was built.
 - **K19.** A play records the game at a fixed interval of game time: what the force made and
   used of each item, what stands, ghosts by kind, robots busy and idle, and research. The
-  interval is a parameter of the play, one game minute unless the script names another.
+  interval is a parameter of the play, one game minute unless the script names another. It also
+  takes a capital read, unpriced, as the play starts, as it ends and at an interval of its own
+  (60 game seconds unless the script names another; 0 for none): over the force's surface, each
+  crafting machine name and recipe with its count, crafts finished since the read before,
+  machine-seconds run, mean crafting speed, entities by status and modules in them; drills, labs
+  and beacons by status; every other standing entity by name; every item by where it is (chests
+  by kind, belts, machine inputs, machine outputs, inserter hands, robot cargo, the ground, every
+  other inventory); robots in the air and in roboports; research done and under way.
 - **K20.** The record covers every item and entity the game has. No list of watched names is
   built in.
 - **K21.** A plan may ask for a view of part 18 at a time or on a condition: an area's reading,

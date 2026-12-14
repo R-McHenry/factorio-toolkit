@@ -59,6 +59,7 @@ class PlayRecord:
     views: tuple = ()
     undone: tuple = ()              # K9
     ended: int | None = None
+    capital: tuple = ()             # capital reads (K19): plain dicts, fk.planner.capital.read
 
 
 @dataclass(frozen=True)
@@ -251,17 +252,19 @@ def _plain(v):
 
 
 def to_rows(record: PlayRecord) -> list:
-    """The record as plain rows (one per action, interval and view), each ``{"row": kind, ...}``."""
+    """The record as plain rows (one per action, interval, view and capital read), each
+    ``{"row": kind, ...}``."""
     out = [{"row": "action", **_plain(r)} for r in record.actions]
     out += [{"row": "interval", **_plain(r)} for r in record.intervals]
     out += [{"row": "view", **_plain(r)} for r in record.views]
+    out += [{"row": "capital", **_plain(r)} for r in record.capital]
     out += [{"row": "undone", "text": u} for u in record.undone]
     out.append({"row": "end", "tick": record.ended})
     return out
 
 
 def from_rows(rows) -> PlayRecord:
-    acts, ivs, views, undone, ended = [], [], [], [], None
+    acts, ivs, views, undone, ended, capital = [], [], [], [], None, []
     for d in rows:
         kind = d.get("row")
         if kind == "action":
@@ -274,11 +277,14 @@ def from_rows(rows) -> PlayRecord:
                                    (res[0], res[1], tuple(res[2])) if res else ()))
         elif kind == "view":
             views.append(ViewRow(d["tick"], d["line"], d["words"], d.get("result")))
+        elif kind == "capital":
+            capital.append({k: v for k, v in d.items() if k != "row"})
         elif kind == "undone":
             undone.append(d["text"])
         elif kind == "end":
             ended = d.get("tick")
-    return PlayRecord(tuple(acts), tuple(ivs), tuple(views), tuple(undone), ended)
+    return PlayRecord(tuple(acts), tuple(ivs), tuple(views), tuple(undone), ended,
+                      tuple(capital))
 
 
 def load(path: str) -> PlayRecord:

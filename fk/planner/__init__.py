@@ -9,6 +9,7 @@ commands on the live game (K17).
 - ``checkpoints`` saving and resuming a play (K8)
 - ``game``        the planner game: private, time only when told, save states (K10-K13)
 - ``record``      what a play records, and comparing two plays (K18-K23)
+- ``capital``     capital reads in the record: raw counts of what the force owns (K19)
 
 The ratio calculator is ``fk.ratio`` (K24).
 """
