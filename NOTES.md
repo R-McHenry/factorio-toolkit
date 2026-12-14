@@ -180,6 +180,8 @@ Decisions:
 - `5a0ceab` s, pass 59, the queued faults. PROPOSALS: a sentence in L1 and one in M14. (1) Splitter settings have one form, the game's field names (`input_priority`, `output_priority`, `filter`): the judge reads them, the codec writes them, the read gives them back; the search's private `config` stays behind one crossing. Found on the way: no splitter the router laid ever had a priority (nothing fed the line that copied it). The judge does not model a splitter's `filter`. The story sets both forms; its `config` is now inert. (2) A hand from a line the module already has: one inserter, nothing else laid; the cause was that an inside part got hands only if EVERY machine end lacked one. (3) `Layout.with_entities` linear. (4) `fk.api.upgrades_in_place` (X11). (5) `widebal.py` reads balancers through the data set. Corpus byte-identical before and after (the worker's run). Two tests pinned to the stored chain-redchain layout were moved to its re-measured figures (133,852 raw units; 362,084 crude oil priced at 0). Suite here: 1962 tests OK. [Pass 59]
 - `ed0dade` s, pass 60. PROPOSAL: a clause added to O4. CORRECTION: the "new judge fault" on hourglass-32to32 that I reported from pass 58 was not one. The judge was right; the oracle measured a transient: a side-loaded branch was still filling at 0.5 plates/s when the measurement stopped at window 6, and from window 34 every end reads 2.000, the judge's figure. The oracle now holds a measurement while an item a consumer end lacks is still piling up in the layout (`FILL_SHARE` 0.5, a floor of 4 items: the worker's calls). hourglass-32to32 99.4% over 36 windows, admitted and stored; hourglass-32to16 98.6%. All 35 entries re-measured with the new rule: the rest as pass 58 had them. So 33 of 35 are admitted; bay-redbay and bay-ldsbay are complete at no round. Corpus routing byte-identical. Game fact: that layout takes about 34 game minutes to reach full rate. Live tests written and run once: Refill, Drain, Duty (3 pass); `alone` on a furnace cell (passes). `alone`: the code is right, the docstring was wrong: a written driver rate is what the port supplies, and the row's figure is the lesser of that and what the consumers draw (A4); docstring fixed. NOTED, not changed: O2 says the oracle supplies a driver at its written rate; it meters at the row's figure. Suite here: 1975 tests OK. An untracked `C:\fk\AGENTS.md` appeared at 05:27, written by neither this session nor its workers; left alone. [Pass 60]
 - `56edd77` s, passes 61 and 62 (one commit: they share SPEC.md). PROPOSALS: N2, N3, an F1 row, a Z9 sentence. ROUTER: bay-redbay and bay-ldsbay are complete at no round because of their DESIGNS, not the toolkit: redbay's gear makers are fed by the module's own single bulk inserter (2.712/s against 10.8-14.0 asked at full speed; three hands on every free cell would give 8.14); ldsbay's furnace cells drop onto one lane of an express belt (22.5/s against 22.80). Designs not edited. The two rounds failing above a passing one were router faults, fixed: lanes are counted at the named tier (the search counted 7.5/s whatever was named); a balance net with more than one belt end on each side is laid at two belts at least. hourglass-16to16 and bus-4-routed are complete at rounds 3, 4, 5; no other verdict changed; no stored layout affected. One assertion in test_promises_n4_balance replaced (splitter counts are now 3 and 3). JUDGE: a splitter's `filter` is modelled, the rule measured once in a game: the filter's item leaves only on the output_priority side (left where none is set), each item keeps its lane; a blocked filter side stops its whole LANE, so other items on that lane stop too (finding `filter-stops`). A layout with a filtered splitter is judged whole, not scoped. A filter side whose consumers merely draw less than arrives is not modelled. PLATFORM: `foundation_over_rule`, `foundation_laid`, `terrain.platform.with_foundation` built; 0 stubs. The removal of foundation under a thruster's rule is read from the prototype, not measured in a running game; the helpers are not in fk.api yet. JUDGE FAULTS AT ENDS in six entries: all one kind: the judge's figure equals the ask (A1-A3) and the routed game equals the design's own Lua-mode figure: the gap is the design's. Judge unchanged; what C5 should compare there is put to Rory as an intake. Oddity not looked into: bay-efbay's s1/s2 drivers draw 12-14% more routed than in Lua mode. Suite here: 1994 tests OK. [Passes 61, 62]
+- Rory, 2026-12-14: "ok lets not work over 13% error right now that is not related to this release riht now". The bay-efbay over-draw was dropped part way and its code undone.
+- `9399ad4` s, pass 63. PROPOSAL: Z9 reworded to the measurement. MEASURED in a private game: foundation asked on a thruster's or asteroid collector's rule cells is REFUSED by tile ghost (the hub never builds it) and LAID on the free path, the entity standing over it; nothing is removed (pass 62 had read "removed" from the prototype data: wrong). `foundation_over_rule` answers from the stored fact. Api: `with_foundation`, `foundation_over_rule`, `check_ground(paste=True)` (default False). POSSIBLE FAULT, not fixed (K26/R2): on the free path the paste lays foundation under a standing thruster's exhaust, which the game's own building never does. NOT FINISHED, dropped at Rory's word: bay-efbay's drivers drawing 12-14% over Lua mode is a transient (route belts still filling until about window 29; settled figures match Lua mode: s1 4.673 against 4.683), the oracle's whole-stock test stops too early for it; a tried fix moved other entries' figures and is not in the tree. Suite here: 2001 tests OK. [Pass 63]
 
 ## Shape
 
@@ -4994,3 +4996,44 @@ filter, so no edge sorts and no lane stops.
 **Suite** (`python -m unittest discover -s tests -t .`): 1994 tests OK, 57 skipped, 105 s (it
 holds the other worker's tests too). One error on the first run, `test_sushi`'s stand-in lane
 graph has no `out`: `reach._sorting` reads it with `getattr`. Test map and API doc regenerated.
+
+## Pass 63: foundation over a thruster's rule measured; the platform helpers in fk.api
+
+**1. bay-efbay's s1/s2 drivers over Lua mode (C5): dropped by the owner, NOT FINISHED; nothing in
+fk or the corpus changed for it.** Found so far (fact): a 100-window run of pass 60's routed layout
+(scratchpad `p63\long.py`, `long.json`) shows a transient, not a leak: the items held grow from
+11990 (window 1) to about 15900 (window 29) and are flat after (iron, copper and steel plates
+filling the route's belts), at 3-4% of the 61 items/s through the item ends a window, under the
+whole stock's test (4% of a span against the span before), so the oracle stopped at window 15 with
+s1 5.333 / s2 17.367; over windows 60-100 they draw 4.673 / 15.502 (Lua mode 4.683 / 15.450).
+Holding the stock also against the span three before stops at window 33 with 4.667 / 15.394; tried
+on the corpus, it moved bay-pubay (.out 4.5 -> 4.378, its Lua figure; five new driver gaps of
+pass 62's kind) and chain-puchain, chain-purchain; the change was taken back, the corpus run
+stopped part way (`p63\Q`, 24 entries).
+
+**2. Foundation on a standing thruster's / collector's rule cells, measured (Z9).**
+`tools/read_platform.py` gains `measure_removal` (one private planner game, `.game\p63`, stopped,
+folder removed): a thruster and an asteroid collector stand facing north where their rule holds,
+on foundation bridged to the hub's; foundation is asked on the empty cell next to their foundation
+by the paste's own `fk/game/lua/foundation.lua`, once as a tile ghost (hub given 200 foundation,
+3600 ticks) and once laid at once (`FREE`); a control ghost on a cell of no rule beside the hub.
+Result, both entities: by ghost **refused** (the ghost stays, never built; the cell stays empty
+space; the entity stands), while the control ghost was built; laid at once **laid** (the tile goes
+in, the entity still stands over foundation its rule forbids). Nothing is removed: the rules'
+`remove_on_collision` is not acted on by either path. Stored as `foundation_over_rule` in
+`fk/facts/data/platform.json` (the rest of the file read again identical). `facts.platform`:
+`foundation_over_rule(..., free=False)` answers from it ("refused" / "laid"; a data set without
+the row raises), `removed_by_foundation` renamed `foundation_over_rules`, `OVER_RULE` the words.
+SPEC Z9 says so. Seen, not changed: the paste's free path (`set_tiles(..., true, false)` in
+`foundation.lua`) lays foundation under a standing thruster's exhaust, which the game's own
+building never does (K26/R2: a paste lays what the game would lay); a fix would read standing
+thrusters and collectors near the paste and leave their rule cells out, with a warning.
+
+**3. fk.api.** Added `with_foundation(terrain, cells)` and `foundation_over_rule(name, cell, d,
+cells, *, free=False)`; `check_ground(layout, ground, catalog=None, *, paste=False)`: with
+`paste=True` it judges the ground as the layout's paste leaves it (`with_foundation` over every
+cell the layout covers), done in `fk/api.py` because a step may not import `fk.terrain` (Z4,
+`test_terrain_p26`). Default False: the ground as handed over. Not in the api (no script need):
+`foundation_laid`, `removes_on_collision`, `foundation_over_rules`. Tests
+`tests/test_api_p63_platform.py` (6), `tests/test_facts_p62_platform.py` updated (9).
+API doc and test map regenerated. Suite: 2001 tests OK, 57 skipped.
