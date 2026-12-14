@@ -73,6 +73,47 @@ def _end(scope, end, ports, names, found, line):
     return None
 
 
+def _ends(scope, end, instances, ports, names, found, line):
+    """One written end -> its WireEnds: one, or one for each cell an index names (M22, Y4:
+    ``s[k].p``, ``s[-1].p``, ``s[*].p`` on a Stack's cells, as a net's connection is written)."""
+    from ..design import stack as stackmod
+    from ..lang import syntax
+    ref = end.ref
+    if all(idx is None for _, idx in ref.parts):
+        e = _end(scope, end, ports, names, found, line)
+        return [e] if e else []
+    paths = [[]]
+    for name, idx in ref.parts:
+        nxt = []
+        for done in paths:
+            if idx is None:
+                nxt.append(done + [name])
+                continue
+            base = "/".join(([scope] if scope else []) + done + [name])
+            n = 0
+            while f"{base}/{n}" in instances:
+                n += 1
+            try:
+                cells = stackmod.index(idx, n) if n else None
+            except IndexError as err:
+                found.append(Finding("index", base, str(err), line=line or None, step="elaborate"))
+                continue
+            if cells is None:
+                found.append(Finding("index", base, "an index names a cell of a Stack (M22)",
+                                     line=line or None, step="elaborate"))
+                continue
+            nxt.extend(done + [name, str(k)] for k in cells)
+        paths = nxt
+    out = []
+    for parts in paths:
+        one = syntax.WireEnd(syntax.Ref(tuple((n, None) for n in parts), None, ref.line),
+                             end.connector)
+        e = _end(scope, one, ports, names, found, line)
+        if e:
+            out.append(e)
+    return out
+
+
 def resolve(wire_lines, instances, ports, names, entities=None, catalog=None):
     """The written wires of a design, ``[(scope path, syntax.Wire)]`` -> (``WireNet`` values by
     path, findings). Wires of one colour that meet at a wire port are joined into one network,
@@ -90,8 +131,10 @@ def resolve(wire_lines, instances, ports, names, entities=None, catalog=None):
     found, nets, scopes = [], {}, {}
     for scope, w in wire_lines:
         path = f"{scope}/{w.name}" if scope else w.name
-        d = tuple(e for e in (_end(scope, x, ports, names, found, w.line) for x in w.drivers) if e)
-        r = tuple(e for e in (_end(scope, x, ports, names, found, w.line) for x in w.readers) if e)
+        d = tuple(e for x in w.drivers
+                  for e in _ends(scope, x, instances, ports, names, found, w.line))
+        r = tuple(e for x in w.readers
+                  for e in _ends(scope, x, instances, ports, names, found, w.line))
         nets[path] = WireNet(path, w.colour, d, r, w.line)
         scopes[path] = scope
     if entities is not None and catalog is not None:
