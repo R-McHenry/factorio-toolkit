@@ -144,6 +144,7 @@ Decisions:
 - `4edef72` s, the core first pass (release list, core rows). PROPOSALS: new promises F3, F4, Z7, Z8, Z9 (262 promises now, one stub). Tech cost: `research.json` re-read with each technology's units, time, packs, unlocks, or its trigger (32 trigger technologies); `tech_cost`, `technologies` in the api; no total over prerequisites (a script's sum). Platforms: `platform.json` measured in a private game (foundation and empty-space tiles, surface properties, every entity's surface conditions tried on a platform, the thruster's rule: its 4x5 body on foundation and 4x88 empty cells behind it, never turned; the asteroid collector's: middle and back rows on foundation, front row and 3 beyond empty); a platform's ground as terrain with no game; a `ground` check in the build's checks that finds nothing unless the script hands ground over. Catalog tools: `tools\read_catalog.py`, `read_facts.py`, `read_blueprint_fields.py`, `read_research.py`, `read_platform.py`, `learn.py`; one selection mechanism, the data set (`--set NAME` writes `fk\facts\data\packs\NAME`, `FK_PACK=NAME` selects it, a missing file falls back to the base set). FOUND: the stored `catalog.json` is a 2.0.77 read; against 2.1.27 about 740 entries differ (63 recipe categories, recycling energies, molten-iron/copper gone and ore-melting recipes new, tree-plant 2x2); the stored pumpjack output positions look like a hand error. NOT replaced: his call. Stubbed: foundation laid into a thruster's empty cells; the rule that foundation is laid only next to what stands. [Pass 48]
 - (12-14, the overseer's check of the catalog difference; its findings; script `C:\Users\Admin\zybo\docket\work\c48-moves.py`) corrections to the line above: nothing moves for today's designs: the corpus, story and library name 47 entities and 76 recipes, and rates, sizes, slots, machine choice and fluid-box cells come out the same from both catalogs, except the pumpjack facing east or west (the library's Pumpjack module and two tests); the count is 706, not about 740; the pumpjack difference is more likely a 2.0 -> 2.1 change than a hand error; replacing means running the tool in place, because its scratch output lacks the measured per-recipe fluid boxes the stored file has. Card 0034 is open (replace now, after the first pass, or keep).
 - (Rory, docket card 0034, 12-14) the stored catalog: "Replace now: the tool writes the 2.1.27 read over the stored catalog and fluid boxes before the library work; the Pumpjack's pipe is right facing east and west; one corpus run after, expected unchanged". Started (pass 48b): the tools run in place so the measured per-recipe fluid boxes are kept; the corpus compared on a frozen copy of the tree. The library pass was already running on new files; it does not read the catalog's changed fields.
+- `485f572` s, the library first pass (release list, library rows). PROPOSALS: new promises M40 and Y20. `fk\library\stock.fk`: `StockReader` (a roboport reading the network onto a wire), `Bill` (go / short against a bill held in a constant combinator; the bill negated inside so the shared stock wire is never altered), `Gate` (one condition, one signal), `Refill` and `Drain` (a band each way held by one decider's own memory, the prototype's live-checked latch), `Duty` (on for the first N ticks of a period), `NetMaker` and `NetTaker` (a maker limited by network stock; a taker that takes only above a floor; the hand reads one signal). Proven once in a private game: Bill's go and short and two gated makers swap when the stock covers the bill; Refill, Drain and Duty are not run in a game. Gaps recorded, not worked round: no map form for a bill (it is a list in the game's filter form, passed whole); signals carry no type; a hand reads one condition. The story's cells are not moved onto these modules. [Pass 49]
 
 ## Shape
 
@@ -3962,3 +3963,34 @@ call under 5 s. One shared helper, `tools\factgame.py` (options, the game, where
   rule in `catalog.py` takes any of them; `enabled` is the prototype's (enabled from the start),
   not a force's (the stored 2.0.77 file had a game force's, 430 of 659). Not decided (the owner's):
   replacing the stored 2.0.77 catalog and fluid boxes with the 2.1.27 read.
+
+## Pass 49: library first pass (bills, gates)
+
+- **What was built.** `fk\library\stock.fk` (M40, Y20) with entity lists `stock_reader.ent`,
+  `bill.ent`, `decider.ent`, `duty.ent`, `net_maker.ent`, `net_taker.ent`: StockReader (roboport,
+  `read_items_mode = 1`, robot stats off), Bill (constant combinator -> arithmetic each * -1 ->
+  green into two deciders that read the stock on red: go = everything > -1, short = anything < 0),
+  Gate (one decider, no memory), Refill and Drain (one-decider latches, memory green out -> in,
+  stock on red, each condition reading one colour), Duty (constant 1 + self-holding decider clock
+  + a decider open while T < on + 1), NetMaker and NetTaker (requester/provider cells whose hand
+  reads one signal: `sig`, `sigtype`, `cmp`, `limit`). Tests: `tests\test_library_p49_stock.py`
+  (8, 0.1 s), `tests\test_game_live_p49.py` (1 live, about 7 s).
+- **Live (2.1.27, private game under `.game\lib49`).** Empty network: go 0, short 1, the go
+  maker's hand `disabled_by_control_behavior`, the short maker's `waiting_for_source_items`. After
+  100 plates and 20 gears go into a storage chest of the network (30 ticks): go 1, short 0, the
+  hands the other way; the roboport's red wire reads iron-plate 100. Passed first time. The
+  latches (Refill, Drain) and Duty were not run in a game: their settings follow the
+  prototype's live-checked hysteresis decider (`tests\power\power-shed.fk` there).
+- **Decided (M40).** The bill is a list in the game's own filter form, passed whole (Y20); the
+  owner writes positive counts and the module negates them with an arithmetic combinator, so the
+  shared stock wire is never changed. `everything > -1` is used for `>= 0` (no unicode
+  comparator in source). Out signals are virtual, given as parameters (`go = signal-G`,
+  `short = signal-S`, `out = signal-E`, clock `signal-T`); the design's signal authority (Y1) is
+  not used: signal names there are design-global, so a library module declaring `signal go`
+  would make every instance share one claim, and a signal carries no type.
+- **Gaps (recorded, not worked around).** No map form `{iron-plate: 400}` for a bill (Y20). A
+  signal of the authority carries no type (item/virtual), so a module writes `type:` itself. A
+  hand reads one condition; stock and duty together need one more decider (not written). The
+  Duty's clock wire is reported `wire-drivers` (two drivers add: by design).
+- **Not done.** No chest-reading StockReader (a Buffer's `read` already is one). The story's
+  cells are not moved onto these modules (story is another worker's).
