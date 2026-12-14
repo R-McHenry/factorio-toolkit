@@ -167,6 +167,8 @@ add_instance = _edit.add_instance
 add_net = _edit.add_net
 add_connection = _edit.add_connection                       # N6
 alter = _edit.alter
+remove_net = _edit.remove_net                               # B12, card 0035
+remove_instance = _edit.remove_instance                     # B12, card 0035
 not_flowing = _edit.not_flowing                             # Y11
 automatic_ask = _policy.automatic                           # P1: the policy a script may replace
 
@@ -368,6 +370,33 @@ def edge_rule(name, d=0):                                   # -> (cells, cells) 
     that must be empty space: the thruster's and the asteroid collector's measured rules."""
     from .facts import platform as _fplat
     return _fplat.edge_rule(name, d)
+
+
+# -- quality (card 0035: the three facts a quality calculator needs) -------------------------
+
+def quality_roll(quality, effect, top=None):                # -> {quality: probability}
+    """{quality: probability} of a product crafted at ``quality`` with quality effect
+    ``effect`` (0.1 is 10%), at most ``top`` (the highest quality the force has unlocked; None:
+    all): the game's roll, measured (``fk.facts.quality.roll``)."""
+    from .facts import quality as _q
+    return _q.roll(quality, effect, top)
+
+
+def qualities():                                            # -> {quality: facts}, lowest first
+    """Every quality, lowest first, with the game's facts for it as read from the game:
+    ``level``, ``next``, ``next_probability``, ``chain_probability``, the multipliers
+    (``crafting_machine_speed_multiplier``, ``module_quality_multiplier``, ...)."""
+    from .facts import quality as _q
+    t = _q._table()
+    return {n: dict(t[n]) for n in _q.names()}
+
+
+def module_effects(module):                                 # -> {effect: value}
+    """{effect: value} of one module at its quality, written as an item key
+    (``quality-module-3``, ``quality-module-3@legendary``): ``speed``, ``productivity``,
+    ``quality``, ``consumption``, ``pollution`` as the game gives them; {} for no module."""
+    from .facts import quality as _q
+    return _q.module_effects(module)
 
 
 # -- technologies (F2; the facts a script reads research costs from) --------------------------

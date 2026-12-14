@@ -407,7 +407,7 @@ Rails are not covered.
 
 **What it can do with the results**
 
-- **B12.** A script may read and change the data between steps, and may create or alter
+- **B12.** A script may read and change the data between steps, and may create, alter or remove (`remove_net`, `remove_instance`)
   instances and nets. Anything it changes is the player's (S1). A net a script adds joins the
   nets it meets at a port, as a written net does.
 - **B13.** A step's result is a value. A script may hold several candidates, compare them, and

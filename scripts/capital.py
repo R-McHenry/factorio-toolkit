@@ -43,7 +43,7 @@ if __package__ in (None, ""):
 
 from fk.api import technologies
 
-from scripts.bill import item_of, item_value, tech_value
+from scripts.bill import DEFAULT, Rules, item_of, item_value, tech_value
 
 #: technology effects and what has to be placed and working for them to count (the prototype's)
 EFFECT_USE = {
@@ -58,9 +58,9 @@ STATUS_SHARE = {"working": 1.0, "low_power": 0.5}
 TICKS_PER_S = 60.0
 
 
-def value(item: str) -> float:
+def value(item: str, rules=None) -> float:
     """``item_value`` of an item key of the record (``name`` or ``name@quality``)."""
-    return item_value(item.split("@", 1)[0])
+    return item_value(item.split("@", 1)[0], rules=rules)
 
 
 def by_status(status: dict, count: int) -> float:
@@ -106,6 +106,7 @@ class Score:
     left_out: float
     parts: dict                            # {"machines working": v, "items": v, ...}
     doubling_s: float | None = None        # of working capital, from the first read to this
+    rules: Rules = DEFAULT                 # what it was priced with
 
     @property
     def share(self) -> float | None:
@@ -118,19 +119,22 @@ class Score:
             f"; working capital doubles in {self.doubling_s / 60:,.1f} min"
         return (f"tick {self.tick}: capital {'-' if s is None else f'{100 * s:.1f}%'} working "
                 f"({self.working:,.0f} of {self.working + self.idle:,.0f} raw units; "
-                f"{self.left_out:,.0f} infrastructure left out){g}")
+                f"{self.left_out:,.0f} infrastructure left out){g}"
+                "\n  " + self.rules.line())
 
 
-def score_read(read: dict, techs=None) -> tuple:
-    """(working, idle, left out, parts) of one read."""
+def score_read(read: dict, techs=None, *, rules=None) -> tuple:
+    """(working, idle, left out, parts) of one read, priced under ``rules``."""
     techs = techs if techs is not None else technologies()
+    rules = rules or DEFAULT
+    iv = lambda name: item_value(item_of(name), rules=rules)
     parts = Counter()
     seconds = read.get("seconds")
     working_recipes, working_kinds = set(), set()
     for g in read.get("machines") or ():
         share = group_share(g, seconds)
-        v = int(g.get("count") or 0) * item_value(item_of(g["name"])) + \
-            sum(value(i) * n for i, n in (g.get("modules") or {}).items())
+        v = int(g.get("count") or 0) * iv(g["name"]) + \
+            sum(value(i, rules) * n for i, n in (g.get("modules") or {}).items())
         parts["machines working"] += v * share
         parts["machines stood"] += v * (1 - share)
         if share > 0 and g.get("recipe"):
@@ -138,37 +142,37 @@ def score_read(read: dict, techs=None) -> tuple:
     for u in read.get("units") or ():
         n = int(u.get("count") or 0)
         share = by_status(u.get("status"), n)
-        v = n * item_value(item_of(u["name"])) + \
-            sum(value(i) * k for i, k in (u.get("modules") or {}).items())
+        v = n * iv(u["name"]) + \
+            sum(value(i, rules) * k for i, k in (u.get("modules") or {}).items())
         parts["machines working"] += v * share
         parts["machines stood"] += v * (1 - share)
         if share > 0:
             working_kinds.add(u.get("type", ""))
     for name, n in (read.get("infra") or {}).items():
-        parts["infrastructure"] += n * item_value(item_of(name))
+        parts["infrastructure"] += n * iv(name)
         if "inserter" in name:
             working_kinds.add("inserter")
     robots = read.get("robots") or {}
     for name, n in (robots.get("air") or {}).items():
-        parts["robots in the air"] += n * value(name)
+        parts["robots in the air"] += n * value(name, rules)
         working_kinds.add("robot")
     for name, n in (robots.get("ports") or {}).items():
-        parts["robots docked"] += n * value(name)
+        parts["robots docked"] += n * value(name, rules)
     for item, n in items_held(read).items():
-        parts["items"] += n * value(item)
+        parts["items"] += n * value(item, rules)
     placed = placed_items(read)
     res = read.get("research") or {}
     for t in res.get("researched") or ():
         tech = techs.get(t)
         if tech is None or tech.max_level == "infinite":
             continue
-        v = tech_value(t)
+        v = tech_value(t, rules=rules)
         used = any(r in working_recipes or r in placed for r in tech.unlocks) or \
             any(EFFECT_USE.get(e) in working_kinds for e in (tech.effects or {}))
         parts["research in use" if used else "research unused"] += v
     cur = res.get("current")
     if cur and cur in techs and techs[cur].max_level != "infinite":
-        parts["research under way"] += float(res.get("progress") or 0.0) * tech_value(cur)
+        parts["research under way"] += float(res.get("progress") or 0.0) * tech_value(cur, rules=rules)
     working = parts["machines working"] + parts["robots in the air"] + \
         parts["research in use"] + parts["research under way"]
     idle = parts["machines stood"] + parts["robots docked"] + parts["items"] + \
@@ -176,7 +180,7 @@ def score_read(read: dict, techs=None) -> tuple:
     return working, idle, parts["infrastructure"], dict(parts)
 
 
-def score(reads) -> list:
+def score(reads, *, rules=None) -> list:
     """Each capital read (``capital_reads(record)``, oldest first) scored: working, idle, left
     out, the parts, and the doubling time of working capital since the first read."""
     # TEST: K19 the example read of SHAPE.md: four gear assemblers at 141.3 run-seconds in 60 s
@@ -184,12 +188,12 @@ def score(reads) -> list:
     techs = technologies()
     out = []
     for rd in reads:
-        w, i, left, parts = score_read(rd, techs)
+        w, i, left, parts = score_read(rd, techs, rules=rules)
         doubling = None
         if out and out[0].working > 0 and w > out[0].working and rd["tick"] > out[0].tick:
             span = (rd["tick"] - out[0].tick) / TICKS_PER_S
             doubling = span * math.log(2) / math.log(w / out[0].working)
-        out.append(Score(int(rd["tick"]), w, i, left, parts, doubling))
+        out.append(Score(int(rd["tick"]), w, i, left, parts, doubling, rules or DEFAULT))
     return out
 
 

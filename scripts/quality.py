@@ -9,17 +9,16 @@ at each tier below the target, ``crafts = arriving / (1 - stay)`` where ``stay``
 craft returns to its own tier through the recycler; each product above its tier is recycled
 (below the target) and arrives at the tiers the recycler's roll gives.
 
-**The quality facts are not in the api.** The roll (a craft at tier t with quality effect q
-goes up with probability q; then each further tier with the chain probability, 10% in the
-game, the top tier taking the rest), the tier names, and each module's effects by its quality
-live in ``fk.facts.quality`` and ``fk.facts.data/facts.json``, which a script may not import
-(B18). So ``roll`` and ``module_effects`` are parameters: the default ones raise
-``NotImplementedError`` naming the call the api lacks (``README`` lists the gap). The recipe
-data (amounts, energy) and the recycler's return come from the api's ``Catalog``.
+**The quality facts come from the api** (card 0035): ``quality_roll`` (a craft at tier t with
+quality effect q goes up with probability q, then each further tier with the chain probability,
+10% in the game, the top tier taking the rest), ``qualities`` (the tiers, lowest first) and
+``module_effects`` (a module's effects at its quality). ``roll=`` and ``tiers=`` stay parameters
+so a script can try another rule. The recipe data (amounts, energy) and the recycler's return
+come from the api's ``Catalog``.
 
     from scripts.quality import one_craft, recycling_loop
-    loop = recycling_loop("iron-gear-wheel", "legendary", quality=0.1, recycler_quality=0.1,
-                          roll=my_roll, tiers=TIERS)
+    q = effects_of(["quality-module-3"] * 4)["quality"]          # 0.1
+    loop = recycling_loop("iron-gear-wheel", "legendary", quality=q, recycler_quality=q)
     print(loop.per_target)                 # crafts' worth of normal ingredients per legendary
 """
 from __future__ import annotations
@@ -31,32 +30,35 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fk.api import Catalog, Misuse
+from fk.api import Catalog, Misuse, module_effects, qualities, quality_roll
 
 
-# -- the facts the api lacks ---------------------------------------------------------------------
+# -- the quality facts, from the api (card 0035) -------------------------------------------
 
 def api_roll(quality, effect, top=None) -> dict:
-    """{tier: probability} of a product crafted at ``quality`` with quality effect ``effect``."""
-    # STUB: the api has no quality roll. Wanted: fk.api.quality_roll(quality, effect, top=None)
-    #       -> {quality: probability}, the toolkit's fk.facts.quality.roll as it is.
-    raise NotImplementedError("fk.api has no quality_roll(quality, effect, top=None): pass "
-                              "roll= or add the call to the api")
+    """{tier: probability} of a product crafted at ``quality`` with quality effect ``effect``:
+    the api's ``quality_roll``."""
+    return quality_roll(quality, effect, top)
 
 
 def api_tiers() -> tuple:
-    """The quality tiers, lowest first."""
-    # STUB: the api has no list of qualities. Wanted: fk.api.qualities() -> ("normal", ...,
-    #       "legendary"), with each tier's level, next tier and chain probability.
-    raise NotImplementedError("fk.api has no qualities(): pass tiers= or add the call")
+    """The quality tiers, lowest first: the api's ``qualities``."""
+    return tuple(qualities())
 
 
 def api_module_effects(module, quality="normal") -> dict:
-    """{"speed", "productivity", "quality"} of one module at a quality."""
-    # STUB: the api has no module effects. Wanted: fk.api.module_effects(module,
-    #       quality="normal") -> {"speed": s, "productivity": p, "quality": q, ...}, from the
-    #       facts' effects_by_quality (fk.facts.quality.module_effects).
-    raise NotImplementedError("fk.api has no module_effects(module, quality): pass the effects")
+    """{effect: value} of one module at a quality: the api's ``module_effects``."""
+    return module_effects(module if quality in ("normal", None) else f"{module}@{quality}")
+
+
+def effects_of(modules) -> dict:
+    """{effect: value} summed over ``modules`` (item keys, ``quality-module-3@rare``): what
+    four modules in one machine give (``quality`` 0.1 for four quality-module-3)."""
+    out = {}
+    for m in modules or ():
+        for k, v in module_effects(m).items():
+            out[k] = out.get(k, 0.0) + float(v)
+    return out
 
 
 # -- recipe facts from the catalog ----------------------------------------------------------------
@@ -188,12 +190,14 @@ def recycling_loop(recipe, target, *, item=None, source="normal", quality=0.0,
 # -- the example ----------------------------------------------------------------------------------
 
 def _example():
-    try:
-        loop = recycling_loop("iron-gear-wheel", "legendary", quality=0.1, recycler_quality=0.1)
-        for ln in loop.lines:
-            print(ln)
-    except NotImplementedError as gap:
-        print("api gap:", gap)
+    q = effects_of(["quality-module-3"] * 4)["quality"]
+    print("four quality-module-3:", effects_of(["quality-module-3"] * 4),
+          "| one legendary:", api_module_effects("quality-module-3", "legendary"))
+    print("one craft of gears at 10%:", {k: round(v, 6) for k, v in
+                                         one_craft("iron-gear-wheel", quality=q).items()})
+    loop = recycling_loop("iron-gear-wheel", "legendary", quality=q, recycler_quality=q)
+    for ln in loop.lines:
+        print(ln)
     print("recycler return of gears (from the catalog):", recycler_return("iron-gear-wheel",
                                                                         "iron-gear-wheel"))
 

@@ -60,6 +60,56 @@ ROBOTS = ("construction-robot", "logistic-robot")
 NO_FUEL = {"smelting": "electric-furnace"}
 #: the prototype's weight of a technology whose effects are all military
 MILITARY_WEIGHT = 0.25
+MILITARY = {"ammo-damage", "gun-speed", "turret-attack", "artillery-range"}
+
+
+def _pairs(v) -> tuple:
+    return tuple(sorted(dict(v or {}).items()))
+
+
+@dataclasses.dataclass(frozen=True)
+class Rules:
+    """The pricing rules (card 0036: kept, and printed with every table). ``raw``: one unit of
+    a raw resource; ``fluid``: one unit of a fluid; ``machines``: ``ratio``'s machines (the
+    default plans furnaces electric, so a plate carries no fuel); ``military``: the weight of a
+    technology whose effects are all military; ``weights``: {raw resource or fluid: price}, a
+    named one priced otherwise (``{"crude-oil": 0.1}``). Dicts are kept as sorted pairs, so a
+    ``Rules`` is a value and keys the price cache."""
+    raw: float = 1.0
+    fluid: float = 0.0
+    machines: object = tuple(NO_FUEL.items())
+    military: float = MILITARY_WEIGHT
+    weights: object = ()
+
+    def __post_init__(self):
+        object.__setattr__(self, "machines", _pairs(self.machines))
+        object.__setattr__(self, "weights", _pairs(self.weights))
+
+    def weight(self, name: str) -> float:
+        """The price of one unit of raw resource or fluid ``name``."""
+        w = dict(self.weights)
+        if name in w:
+            return float(w[name])
+        return self.fluid if catalog().is_fluid(name) else self.raw
+
+    def line(self) -> str:
+        """One sentence naming the rules in force."""
+        m = dict(self.machines)
+        if m == NO_FUEL:
+            mach = "furnaces electric (no fuel)"
+        elif not m:
+            mach = "machines as ratio chooses them (furnaces burn fuel)"
+        else:
+            mach = "machines " + ", ".join(f"{k} on {v}" for k, v in sorted(m.items()))
+            if "smelting" not in m:
+                mach += " (furnaces burn fuel)"
+        w = "".join(f", {k} {v:g}" for k, v in self.weights)
+        return (f"priced with: a raw resource {self.raw:g}, a fluid {self.fluid:g}{w}; {mach}; "
+                f"military-only technology x{self.military:g}")
+
+
+#: the prototype's rules, today's figures exactly
+DEFAULT = Rules()
 
 _CAT = []
 
@@ -95,6 +145,7 @@ class Bill:
     middle: dict = dataclasses.field(default_factory=dict)    # {intermediate: amount made}
     stock: tuple = ()                      # the intermediates the expansion stopped at
     notes: tuple = ()
+    rules: Rules | None = None             # what it was priced with (None: not priced)
 
     @property
     def counts(self) -> dict:
@@ -106,27 +157,44 @@ class Bill:
             return None
         return sum(l.value for l in self.lines)
 
-    def buckets(self) -> dict:
+    def under(self, rules) -> "Bill":
+        """The same bill priced again under ``rules`` (``raw_cost`` with its own stock)."""
+        if rules is None or rules == self.rules:
+            return self
+        base = dataclasses.replace(self, lines=tuple(dataclasses.replace(l, each=None)
+                                                     for l in self.lines), raw={}, middle={},
+                                   notes=tuple(n for n in self.notes if " priced at 0" not in n))
+        return raw_cost(base, stock=self.stock, rules=rules)
+
+    def buckets(self, rules=None) -> dict:
         """{bucket: raw units}: productive, robots, infrastructure, other."""
+        if rules is not None and rules != self.rules:
+            return self.under(rules).buckets()
         out = Counter()
         for l in self.lines:
             if l.value is not None:
                 out[l.bucket or "other"] += l.value
         return dict(out)
 
-    def headline(self) -> str:
+    def headline(self, rules=None) -> str:
+        """The bill in one line, and on a second line the rules it was priced with."""
+        if rules is not None and rules != self.rules:
+            return self.under(rules).headline()
         v, b = self.value, self.buckets()
         if v is None:
             return f"{self.title}: {sum(l.count for l in self.lines):g} items (not priced)"
         return (f"{self.title}: {v:,.0f} raw units, of which {b.get('productive', 0):,.0f} "
                 f"productive capital, {b.get('infrastructure', 0):,.0f} infrastructure"
                 + (f", {b['robots']:,.0f} robots" if b.get("robots") else "")
-                + (f", {b['other']:,.0f} other" if b.get("other") else ""))
+                + (f", {b['other']:,.0f} other" if b.get("other") else "")
+                + "\n  " + (self.rules or DEFAULT).line())
 
-    def table(self) -> list:
-        """The bill as text lines: item, count, bucket, raw units each and in all; then the raw
-        resources and the intermediates."""
-        out = [self.headline(), f"  {'item':32} {'count':>8} {'bucket':15} {'each':>9} {'value':>10}"]
+    def table(self, rules=None) -> list:
+        """The bill as text lines: its headline (with the rules line), item, count, bucket, raw
+        units each and in all; then the raw resources and the intermediates."""
+        if rules is not None and rules != self.rules:
+            return self.under(rules).table()
+        out = [*self.headline().split("\n"), f"  {'item':32} {'count':>8} {'bucket':15} {'each':>9} {'value':>10}"]
         for l in self.lines:
             each = "-" if l.each is None else f"{l.each:,.2f}"
             val = "-" if l.value is None else f"{l.value:,.1f}"
@@ -256,13 +324,21 @@ def added(before, after, *, title=None) -> Bill:
 _VALUES: dict = {}
 
 
-def _expand(item, count, *, stock=(), machines=None, recipes=None):
-    """``ratio`` of ``count`` ``item`` (its rates read as amounts: the expansion is linear):
-    (raw {name: amount}, rows {item: amount made}, findings). An item ``ratio`` does not know
-    (no recipe makes it, nothing mines it) is its own raw resource."""
+def _rules(rules, machines=None) -> Rules:
+    """``rules`` (default the prototype's) with ``machines`` laid over its own."""
+    rules = rules or DEFAULT
+    if machines:
+        rules = dataclasses.replace(rules, machines={**dict(rules.machines), **machines})
+    return rules
+
+
+def _expand(item, count, *, stock=(), rules=DEFAULT, recipes=None):
+    """``ratio`` of ``count`` ``item`` (its rates read as amounts: the expansion is linear),
+    with the rules' machines: (raw {name: amount}, rows {item: amount made}, findings). An item
+    ``ratio`` does not know (no recipe makes it, nothing mines it) is its own raw resource."""
     try:
         r = ratio(item, float(count), raw=tuple(stock), recipes=recipes,
-                  machines={**NO_FUEL, **(machines or {})})
+                  machines=dict(rules.machines))
     except Misuse:
         return {item: float(count)}, {}, ()
     rows = {}
@@ -272,43 +348,48 @@ def _expand(item, count, *, stock=(), machines=None, recipes=None):
     return dict(r.raw), rows, tuple(r.findings)
 
 
-def raw_weight(name: str) -> float:
-    """The prototype's price of one unit of a raw resource: 1, a fluid 0."""
-    return 0.0 if catalog().is_fluid(name) else 1.0
+def raw_weight(name: str, rules=None) -> float:
+    """The price of one unit of raw resource ``name`` under ``rules`` (default: 1, a fluid 0)."""
+    return (rules or DEFAULT).weight(name)
 
 
-def item_value(item: str, *, stock=(), machines=None, recipes=None) -> float:
+def item_value(item: str, *, stock=(), machines=None, recipes=None, rules=None) -> float:
     """One ``item``'s value in raw units: its raw cost from the same expansion, each raw
-    resource weighted by ``raw_weight``. An item in ``stock`` is priced at its own value all
-    the same (stock is what is in hand, not free)."""
-    key = (item, tuple(sorted(machines.items())) if machines else (),
-           tuple(sorted(recipes.items())) if recipes else ())
+    resource weighted by ``rules`` (default the prototype's). ``machines`` is laid over the
+    rules' own. An item in ``stock`` is priced at its own value all the same (stock is what is
+    in hand, not free). The cache is keyed by the rules."""
+    rules = _rules(rules, machines)
+    key = (item, rules, tuple(sorted(recipes.items())) if recipes else ())
     if key not in _VALUES:
-        raw, _rows, _f = _expand(item, 1.0, machines=machines, recipes=recipes)
-        _VALUES[key] = sum(a * raw_weight(n) for n, a in raw.items())
+        raw, _rows, _f = _expand(item, 1.0, rules=rules, recipes=recipes)
+        _VALUES[key] = sum(a * rules.weight(n) for n, a in raw.items())
     return _VALUES[key]
 
 
-def raw_cost(bill: Bill, *, stock=(), machines=None, recipes=None) -> Bill:
+def raw_cost(bill: Bill, *, stock=(), machines=None, recipes=None, rules=None) -> Bill:
     """``bill`` expanded down to raw resources (stopping at ``stock``), its intermediate totals,
-    and each line priced in raw units (``item_value``)."""
+    and each line priced in raw units (``item_value``) under ``rules``, which the result keeps.
+    A raw resource the rules price at 0 is named once in the notes with its quantity."""
     # TEST: B12 the raw cost of one assembling-machine-2 is ratio's raw for it; its value in raw
     #       units is the prototype's 54 give or take ratio's recipe choice
+    rules = _rules(rules, machines)
     raw, middle, found = Counter(), Counter(), []
     for l in bill.lines:
         if l.item in stock:
             continue
-        r, rows, f = _expand(l.item, l.count, stock=stock, machines=machines, recipes=recipes)
+        r, rows, f = _expand(l.item, l.count, stock=stock, rules=rules, recipes=recipes)
         raw.update(r)
         middle.update(rows)
         found.extend(f)
-    lines = tuple(dataclasses.replace(l, each=item_value(l.item, machines=machines,
-                                                         recipes=recipes)) for l in bill.lines)
-    notes = bill.notes + tuple(sorted({f"{f.where}: {f.msg}" for f in found
-                                       if f.code == "several-recipes"}))
+    lines = tuple(dataclasses.replace(l, each=item_value(l.item, recipes=recipes, rules=rules))
+                  for l in bill.lines)
+    hidden = tuple(f"{a:,.0f} {n} priced at 0" for n, a in sorted(raw.items())
+                   if a > 0 and rules.weight(n) == 0)
+    notes = bill.notes + hidden + tuple(sorted({f"{f.where}: {f.msg}" for f in found
+                                                if f.code == "several-recipes"}))
     return dataclasses.replace(bill, lines=lines, raw=dict(raw), middle=dict(middle),
                                stock=tuple(s for s in stock if s in bill.counts or s in middle),
-                               notes=notes)
+                               notes=notes, rules=rules)
 
 
 def as_filters(bill: Bill, quality="normal") -> list:
@@ -332,11 +413,13 @@ class Payback:
     output_value: float                    # raw units/s
     per_output: dict                       # {item: raw units of productive capital per item/s}
     payback_s: float | None                # productive / output_value
+    rules: Rules = DEFAULT                 # what it was priced with
 
     def lines(self) -> list:
         out = [f"productive capital {self.productive:,.0f} raw units; output "
                + ", ".join(f"{i} {r:.3f}/s" for i, r in sorted(self.output.items()))
-               + f" = {self.output_value:,.2f} raw units/s"]
+               + f" = {self.output_value:,.2f} raw units/s",
+               "  " + self.rules.line()]
         for i, v in sorted(self.per_output.items()):
             out.append(f"  build cost per unit of output: {v:,.0f} raw units per {i}/s")
         if self.payback_s is not None:
@@ -345,13 +428,16 @@ class Payback:
         return out
 
 
-def payback(design, layout=None, *, table=None, priced: Bill | None = None) -> Payback:
+def payback(design, layout=None, *, table=None, priced: Bill | None = None,
+            rules=None) -> Payback:
     """A design's productive capital over what it makes: the ends' planned rates
     (``rate_plan``: rows of kind ``end``, consumers), valued in raw units. ``priced``: the
-    priced bill of the layout (default ``raw_cost(bill_of(layout or design.layout))``)."""
+    priced bill of the layout (default ``raw_cost(bill_of(layout or design.layout))``); its
+    rules price the output too unless ``rules`` is given."""
     # TEST: K24 payback of a corpus design uses rate_plan's end rates and the productive bucket
     lay = layout if layout is not None else design.layout
-    b = priced or raw_cost(bill_of(lay))
+    rules = rules or (priced.rules if priced is not None and priced.rules else DEFAULT)
+    b = priced or raw_cost(bill_of(lay), rules=rules)
     prod = b.buckets().get("productive", 0.0)
     rp = rate_plan(design, table, layout=lay)
     out = Counter()
@@ -359,25 +445,25 @@ def payback(design, layout=None, *, table=None, priced: Bill | None = None) -> P
         if r.kind == "end" and r.role == "consumer":
             for it in r.items:
                 out[it] += r.planned / max(1, len(r.items))
-    val = sum(r * item_value(i) for i, r in out.items())
+    val = sum(r * item_value(i, rules=rules) for i, r in out.items())
     per = {i: prod / r for i, r in out.items() if r > 0}
-    return Payback(prod, dict(out), val, per, prod / val if val > 0 else None)
+    return Payback(prod, dict(out), val, per, prod / val if val > 0 else None, rules)
 
 
 # -- technology ---------------------------------------------------------------------------------
 
-def tech_value(name, level=None) -> float:
-    """The packs technology ``name`` takes (one level), priced in raw units, times the
-    prototype's weight (0.25 for one whose effects are all military). A trigger technology is
-    0 (it takes no packs)."""
+def tech_value(name, level=None, *, rules=None) -> float:
+    """The packs technology ``name`` takes (one level), priced in raw units under ``rules``,
+    times the rules' military weight for one whose effects are all military (0.25 by
+    default). A trigger technology is 0 (it takes no packs)."""
+    rules = rules or DEFAULT
     c = tech_cost(name, level)
     if c.by_trigger:
         return 0.0
     t = technologies().get(name)
     eff = set((t.effects or {}).keys()) if t else set()
-    mil = {"ammo-damage", "gun-speed", "turret-attack", "artillery-range"}
-    w = MILITARY_WEIGHT if eff and eff <= mil else 1.0
-    return w * sum(a * item_value(p) for p, a in c.total().items())
+    w = rules.military if eff and eff <= MILITARY else 1.0
+    return w * sum(a * item_value(p, rules=rules) for p, a in c.total().items())
 
 
 @dataclasses.dataclass(frozen=True)
@@ -388,15 +474,17 @@ class TechTotal:
     seconds: float                          # lab-seconds: sum of count x time (one lab)
     triggers: tuple                         # (tech, trigger) of trigger technologies
     value: float                            # raw units
+    rules: Rules = DEFAULT                  # what it was priced with
 
     def lines(self) -> list:
         return [f"{self.target}: {len(self.techs)} technologies to research, "
                 f"{self.value:,.0f} raw units, {self.seconds:,.0f} lab-seconds",
+                "  " + self.rules.line(),
                 "  packs: " + ", ".join(f"{p} {a:,.0f}" for p, a in sorted(self.packs.items())),
                 *(f"  trigger {t}: {tr}" for t, tr in self.triggers)]
 
 
-def tech_total(name, researched=()) -> TechTotal:
+def tech_total(name, researched=(), *, rules=None) -> TechTotal:
     """Technology ``name`` and every prerequisite not in ``researched``, summed (the owner: a
     total over prerequisites is the script's own sum)."""
     # TEST: F2 tech_total of a technology with researched prerequisites sums only the others
@@ -420,31 +508,33 @@ def tech_total(name, researched=()) -> TechTotal:
             continue
         packs.update(c.total())
         secs += (c.count or 0) * (c.time or 0)
-        val += tech_value(t)
-    return TechTotal(name, tuple(order), dict(packs), secs, tuple(trig), val)
+        val += tech_value(t, rules=rules)
+    return TechTotal(name, tuple(order), dict(packs), secs, tuple(trig), val, rules or DEFAULT)
 
 
 # -- what a play's record holds of capital -------------------------------------------------------
 
-def standing_capital(record) -> list:
+def standing_capital(record, *, rules=None) -> list:
     """For each interval of a play's record (K19, ``read_record``): the raw-unit value of what
     stands by bucket, of the robots (busy, idle), of the research done, and the doubling time
     of the productive part over the record. Not the prototype's ``score``: the record has no
     machine's share of the time it ran and no items held anywhere (its stock), so "working" and
     "idle" cannot be told apart here (see the gaps in README). -> [dict], one per interval."""
     # TEST: K19 standing_capital of a record with stands rows values each by its placing item
+    rules = rules or DEFAULT
     rows = []
     for iv in record.intervals:
         b = Counter()
         for name, n in (iv.stands or {}).items():
-            b[bucket_of(name)] += n * item_value(item_of(name))
+            b[bucket_of(name)] += n * item_value(item_of(name), rules=rules)
         busy, idle = iv.robots or (0, 0)
-        robot = item_value("construction-robot")
+        robot = item_value("construction-robot", rules=rules)
         done = iv.research[2] if len(iv.research or ()) > 2 else ()
         rows.append({"tick": iv.tick, "productive": b.get("productive", 0.0),
                      "infrastructure": b.get("infrastructure", 0.0),
                      "robots_busy": busy * robot, "robots_idle": idle * robot,
-                     "research": sum(tech_value(t) for t in done)})
+                     "research": sum(tech_value(t, rules=rules) for t in done),
+                     "rules": rules.line()})
     if len(rows) >= 2 and rows[0]["productive"] > 0 and rows[-1]["productive"] > rows[0]["productive"]:
         span = (rows[-1]["tick"] - rows[0]["tick"]) / 60.0
         g = math.log(rows[-1]["productive"] / rows[0]["productive"])
@@ -490,6 +580,13 @@ def _example():
     print("with plates from stock:", ", ".join(f"{k} {v:,.1f}" for k, v in sorted(s.raw.items())))
     for ln in payback(d, lay, priced=b).lines():
         print(ln)
+    # the same bill under other rules (card 0036): a script may pass its own
+    oil = Rules(weights={"crude-oil": 0.1})
+    print(b.headline(oil))
+    print([n for n in b.under(oil).notes if "priced at 0" in n])
+    burn = Rules(machines={})
+    print("iron-plate", item_value("iron-plate", rules=burn), "|", burn.line())
+    print("military x1:", Rules(military=1.0).line())
     print("as_filters (first 3):", as_filters(b)[:3])
     for ln in tech_total("automation-2").lines():
         print(ln)

@@ -13,7 +13,7 @@ from ..report import Finding, Misuse, Frozen
 from . import model as M
 
 __all__ = ["add_instance", "add_net", "add_connection", "alter", "seed", "unroute", "hold",
-           "unhold", "not_flowing"]
+           "unhold", "not_flowing", "remove_net", "remove_instance"]
 
 
 def _with(design, **fields):
@@ -316,6 +316,92 @@ def alter(design, path, **fields):
                 raise Misuse(f"alter {path}: {err}") from None
             return _with(design, **{table: new})
     raise Misuse(f"alter: no net, port or instance {path!r}")
+
+
+def remove_net(design, net):
+    """A design without the net ``net`` (B12; card 0035): its connections, its seeds and its
+    ``unroute`` mark go with it, and the nets it was joined with are worked out again (J7). A
+    route piece of it in a committed layout is left out of the next standing layout
+    (``standing_layout``: a piece of a net the design no longer has). The ports it met stay.
+    A net that is not in the design is a misuse (B16). Returns a new design (B19)."""
+    # TEST: B12 tests/test_design_p52_remove.py a net removed is gone from nets, layout.nets
+    #       and seeds; the nets it joined are joined again without it
+    _net(design, net)
+    nets = {n: v for n, v in design.nets.items() if n != net}
+    layout = dataclasses.replace(design.layout, nets=tuple(n for n in design.layout.nets
+                                                           if n != net))
+    seeds = tuple(s for s in design.seeds if net not in str(s.net).split("|"))
+    return _with(design, nets=_joined(design, nets), layout=layout, seeds=seeds,
+                 unroute=tuple(u for u in design.unroute if u != net),
+                 lines=design.lines + (f"remove_net {net}",))
+
+
+def remove_instance(design, path):
+    """A design without the instance ``path`` and everything inside it (B12; card 0035): its
+    instances, ports, own nets, entities, layout rows, wires, settings, seeds and data. Every
+    connection at one of its ports is taken out of the net that had it; a net left with no
+    connection stays standing, empty (the script removes it with ``remove_net`` if it wants it
+    gone), and the nets are joined again (J7). An instance that is not in the design is a misuse
+    (B16). Returns a new design (B19); its node stays in the coordinate tree, referenced by
+    nothing."""
+    # TEST: B12 tests/test_design_p52_remove.py a chest added and removed leaves the design's
+    #       instances, ports, nets' connections and entities as they were; a net it emptied stands
+    if path not in design.instances:
+        raise Misuse(f"remove_instance: no instance {path!r}",
+                     advice="instances: " + ", ".join(sorted(design.instances)[:20]))
+
+    def mine(p):
+        return p == path or p.startswith(path + "/") or p.startswith(path + ".")
+
+    gone_ports = {p for p in design.ports if mine(p)}
+    gone_ents = {k for k in design.layout.entities if mine(k)}
+    nets = {}
+    for n, v in design.nets.items():
+        if mine(n):
+            continue
+        conns = tuple(c for c in v.connections if c.port not in gone_ports)
+        nets[n] = v if len(conns) == len(v.connections) else \
+            dataclasses.replace(v, connections=conns)
+
+    def end_kept(e):
+        return e.entity.split(".")[0] not in gone_ents and not mine(e.entity)
+
+    wires = {}
+    for p, w in design.wires.items():
+        if mine(p):
+            continue
+        wires[p] = dataclasses.replace(w, drivers=tuple(e for e in w.drivers if end_kept(e)),
+                                       readers=tuple(e for e in w.readers if end_kept(e)))
+    lay = design.layout
+    layout = dataclasses.replace(
+        lay, entities={k: e for k, e in lay.entities.items() if k not in gone_ents},
+        insts={p: r for p, r in lay.insts.items() if not mine(p)},
+        nets=tuple(n for n in lay.nets if n in nets),
+        wires=tuple(w for w in lay.wires if w.a.split(".")[0] not in gone_ents
+                    and w.b.split(".")[0] not in gone_ents))
+    power_nets = tuple(dataclasses.replace(pn, ports=tuple(p for p in pn.ports
+                                                           if p not in gone_ports))
+                       for pn in design.power_nets)
+    return _with(design,
+                 instances={p: i for p, i in design.instances.items() if not mine(p)},
+                 ports={p: v for p, v in design.ports.items() if p not in gone_ports},
+                 nets=_joined_after(design, nets, gone_ports),
+                 power={p: v for p, v in design.power.items() if p not in gone_ports},
+                 power_nets=power_nets, wires=wires, layout=layout,
+                 settings=tuple(s for s in design.settings if not mine(s.entity)),
+                 seeds=tuple(s for s in design.seeds if not mine(s.net)),
+                 data={p: v for p, v in design.data.items() if not mine(p)},
+                 lines=design.lines + (f"remove_instance {path}",))
+
+
+def _joined_after(design, nets, gone_ports):
+    """``_joined`` over the design's ports less ``gone_ports``."""
+    from .elaborate import join_nets
+    ports = {p: v for p, v in design.ports.items() if p not in gone_ports}
+    insts = design.instances
+    tops = join_nets(nets, ports, insts)
+    return {n: net if net.joined == tops[n] else dataclasses.replace(net, joined=tops[n])
+            for n, net in nets.items()}
 
 
 def seed(design, net, entities):

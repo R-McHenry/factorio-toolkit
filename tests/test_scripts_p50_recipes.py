@@ -48,7 +48,22 @@ class NetEdit(unittest.TestCase):
         d2 = netedit.chests_to_net(d1, "pp", "rq")
         ports = {c.port for c in d2.nets["plates"].connections}
         self.assertEqual(ports, {c.port for c in self.d.nets["plates"].connections})
-        self.assertEqual(d2.nets["plates_req"].connections, ())
+        self.assertNotIn("plates_req", d2.nets)
+        self.assertEqual(sorted(d2.instances), sorted(self.d.instances))
+        self.assertEqual(sorted(d2.layout.entities), sorted(self.d.layout.entities))
+
+    def test_card0035_the_undos_and_rename_leave_nothing(self):
+        d = netedit.undo_insert(netedit.insert(self.d, "plates", "buf", "Buffer", at=(18, 15)),
+                                "plates", "buf")
+        self.assertEqual(sorted(d.nets), ["plates"])
+        self.assertEqual({c.port for c in d.nets["plates"].connections},
+                         {c.port for c in self.d.nets["plates"].connections})
+        d = netedit.undo_split_to_chest(
+            netedit.split_to_chest(self.d, "plates", "spare", at=(18, 4)), "spare")
+        self.assertEqual(sorted(d.instances), sorted(self.d.instances))
+        r = netedit.rename_net(self.d, "plates", "iron")
+        self.assertEqual(sorted(r.nets), ["iron"])
+        self.assertEqual(len(r.nets["iron"].connections), 16)
 
     def test_B12_merge_nets_through_the_library_merge(self):
         d = netedit.split_net(self.d, "plates", [f"p{k}.take" for k in range(4, 8)], "b")
@@ -118,6 +133,38 @@ class Bill(unittest.TestCase):
         bk = p.buckets()
         self.assertAlmostEqual(sum(bk.values()), p.value)
 
+    def test_card0036_the_default_rules_are_todays_figures_and_are_printed(self):
+        d = api.elaborate(corpus("chain-redchain"))
+        lay = api.read_layout(os.path.join(CORPUS, "chain-redchain", "layout.fkp"), d)
+        b = bill.raw_cost(bill.bill_of(lay))
+        self.assertEqual(round(b.value), 132020)
+        bk = b.buckets()
+        self.assertEqual((round(bk["productive"]), round(bk["infrastructure"])), (116340, 15680))
+        line = ("priced with: a raw resource 1, a fluid 0; furnaces electric (no fuel); "
+                "military-only technology x0.25")
+        self.assertEqual(bill.DEFAULT.line(), line)
+        self.assertEqual(b.headline().split("\n")[1].strip(), line)
+        self.assertIn(line, [l.strip() for l in b.table()])
+        self.assertIn("357,720 crude-oil priced at 0", b.notes)
+        self.assertEqual(b.rules, bill.DEFAULT)
+
+    def test_card0036_a_passed_rule_changes_the_figure_and_the_line(self):
+        d = api.elaborate(corpus("chain-redchain"))
+        lay = api.read_layout(os.path.join(CORPUS, "chain-redchain", "layout.fkp"), d)
+        oil = bill.Rules(weights={"crude-oil": 0.1})
+        b = bill.raw_cost(bill.bill_of(lay), rules=oil)
+        self.assertGreater(b.value, 132020)
+        self.assertIn("crude-oil 0.1", b.headline())
+        self.assertNotIn("357,720 crude-oil priced at 0", b.notes)
+        self.assertEqual(bill.raw_cost(bill.bill_of(lay)).headline(oil), b.headline())
+        burn = bill.Rules(machines={})
+        self.assertGreater(bill.item_value("iron-plate", rules=burn), 1.0)
+        self.assertEqual(bill.item_value("iron-plate"), 1.0)          # the cache keys the rules
+        self.assertIn("furnaces burn fuel", burn.line())
+        mil = bill.Rules(military=1.0)
+        self.assertIn("military-only technology x1", mil.line())
+        self.assertIn("x1", bill.tech_total("automation-2", rules=mil).lines()[1])
+
     def test_tech_total_leaves_out_what_is_researched(self):
         a = bill.tech_total("automation-2")
         b = bill.tech_total("automation-2", researched=a.techs[:-1])
@@ -185,9 +232,13 @@ class Quality(unittest.TestCase):
                                       recycler_quality=0.1, roll=game_roll, tiers=T)
         self.assertAlmostEqual(loop.per_target, 1211.72, places=1)
 
-    def test_the_quality_facts_are_an_api_gap(self):
-        with self.assertRaises(NotImplementedError):
-            quality.one_craft("iron-gear-wheel", quality=0.1)
+    def test_card0035_the_loop_runs_on_the_apis_quality_facts(self):
+        q = quality.effects_of(["quality-module-3"] * 4)["quality"]
+        self.assertAlmostEqual(q, 0.1)
+        loop = quality.recycling_loop("iron-gear-wheel", "legendary", quality=q,
+                                      recycler_quality=q)
+        self.assertAlmostEqual(loop.per_target, 1211.72, places=1)
+        self.assertAlmostEqual(quality.one_craft("iron-gear-wheel", quality=0.1)["uncommon"], 0.09)
         self.assertAlmostEqual(quality.recycler_return("iron-gear-wheel", "iron-gear-wheel"), 0.25)
 
 

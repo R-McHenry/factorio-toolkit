@@ -15,11 +15,16 @@ the design is edited between steps, so a script keeps the edit by running it on 
     d = chests_to_net(d, "p", "q")                               # and back to a belt
     d = merge_nets(d, "west", "east", "both", at=(12, 7))        # two nets into one belt
 
-How a net is cut: the api has no call that removes a net, a connection or an instance (see the
-gaps in ``scripts/README.md``). A net is cut by ``alter``-ing its connections down to the part
-that keeps its name and adding the rest as a new net with ``add_net``, which works the joined
-nets out again over the whole design (J7). Where a whole net or instance should go, it is left
-standing empty or unconnected, and the function says so in ``EDIT_LEFT``.
+How a net is cut: ``alter``-ing its connections down to the part that keeps its name and adding
+the rest as a new net with ``add_net``, which works the joined nets out again over the whole
+design (J7). A whole net or instance goes with the api's ``remove_net`` and ``remove_instance``
+(card 0035), so an undo (``chests_to_net``, ``undo_insert``, ``undo_split_to_chest``) leaves
+nothing behind. By the owner's decision (card 0035) the rest stay script helpers here:
+``rename_net`` (add the new net, remove the old), taking one connection away (``alter`` the
+net's connections), a chest port's items (``_carrying``), a ``set`` line (``patch(layout,
+set=)`` on the layout), a turned design (``scripts.checks.turn_source``) and a module routed with
+changed ports (``scripts.alone``). ``EDIT_LEFT`` names what an edit leaves for the player to
+finish (a requester chest's request).
 """
 from __future__ import annotations
 
@@ -29,10 +34,11 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fk.api import Misuse, add_connection, add_instance, add_net, alter
+from fk.api import (Misuse, add_connection, add_instance, add_net, alter, remove_instance,
+                    remove_net)
 
-#: what an edit could not take away (no remove call in the api): (what, path) rows appended by
-#: the functions below, for the script to report. A list for the process.
+#: what an edit leaves for the player to finish: (what, path) rows appended by the functions
+#: below, for the script to report; an undo takes its rows away. A list for the process.
 EDIT_LEFT: list = []
 
 
@@ -206,12 +212,11 @@ def chests_to_net(design, provider, requester, *, name=None):
     """The reverse of ``net_to_chests``: the net that fills chest ``provider`` and the net chest
     ``requester`` drives become one net, the first's drivers to the second's consumers, laid as
     a route on the next build. Like the prototype it refuses when either net has other ends on
-    the chest's side ("split it first"). The joined net keeps the provider's net's name (or is
-    renamed ``name``: it cannot be, see below). The requester's net is left standing with no
-    connection and both chests left standing unconnected: the api has no call that removes a
-    net or an instance (``EDIT_LEFT`` lists them)."""
+    the chest's side ("split it first"). The joined net keeps the provider's net's name, or is
+    renamed ``name``; the requester's net and both chests are removed (``remove_net``,
+    ``remove_instance``)."""
     # TEST: B12 J7 after chests_to_net one net runs from the provider net's drivers to the
-    #       requester net's consumers, and the chests are ends of no net
+    #       requester net's consumers, and neither chest nor the requester's net stands
     a = _chest_net(design, provider, "fill")
     b = _chest_net(design, requester, "take")
     if a.path == b.path:
@@ -223,13 +228,54 @@ def chests_to_net(design, provider, requester, *, name=None):
     keep = [c for c in a.connections if c.port != f"{provider}.fill"]
     add = [(c.port, c.role, c.rate, c.intermittent) for c in b.connections
            if c.port != f"{requester}.take"]
-    d = alter(design, b.path, connections=())
+    d = remove_net(design, b.path)
     d = _rebuild(d, a.path, keep, add)
-    EDIT_LEFT.extend([("empty net", b.path), ("unconnected instance", provider),
-                      ("unconnected instance", requester)])
+    d = remove_instance(remove_instance(d, provider), requester)
+    _forget(provider, requester)
     if name and name != a.path:
-        EDIT_LEFT.append(("not renamed", f"{a.path} (asked {name}): no rename call"))
+        d = rename_net(d, a.path, name)
     return d
+
+
+def _forget(*paths):
+    """``EDIT_LEFT`` without the rows about ``paths`` (an undo took them away)."""
+    EDIT_LEFT[:] = [(w, p) for w, p in EDIT_LEFT
+                    if not any(p == x or p.startswith(x + ":") for x in paths)]
+
+
+def rename_net(design, net, name):
+    """``net`` under the name ``name`` (same scope), its connections and fields kept: a script
+    helper by the owner's decision (card 0035): the new net added, the old removed."""
+    n = _net(design, net)
+    d = add_net(design, name, (), (), reach=n.reach, scope=n.scope)
+    new = _path(n.scope, name)
+    d = alter(d, new, connections=n.connections, hold=n.hold, limited=n.limited, limit=n.limit,
+              sushi=n.sushi, data=n.data)
+    return remove_net(d, net)                    # works the joined nets out again (J7)
+
+
+def undo_insert(design, net, name, *, parent="", rest=None):
+    """The reverse of ``insert``: module ``name`` removed and the consumers of the net it drove
+    (``rest``, default ``<net>_<name>``) put back on ``net``; that net removed."""
+    # TEST: B12 undo_insert(insert(d, ...)) has d's nets, connections and instances
+    inst = _path(parent, name)
+    n = _net(design, net)
+    rest = _path(n.scope, rest or f"{net}_{name}")
+    back = [c for c in _net(design, rest).connections
+            if c.role == "consumer" and not c.port.startswith(inst + ".")]
+    d = remove_instance(design, inst)
+    d = remove_net(d, rest)
+    for c in back:
+        d = add_connection(d, net, c.port, c.role, rate=c.rate, intermittent=c.intermittent)
+    _forget(inst)
+    return d
+
+
+def undo_split_to_chest(design, name, *, parent=""):
+    """The reverse of ``split_to_chest``: the chest removed, and with it its connection."""
+    inst = _path(parent, name)
+    _forget(inst)
+    return remove_instance(design, inst)
 
 
 # -- merge_nets: two nets into one belt through the library's Merge -----------------------------
@@ -306,14 +352,22 @@ def _example():
     _routed("net_to_chests", d1, EXPRESS)
     d2 = chests_to_net(d1, "pp", "rq")
     _routed("chests_to_net", d2, EXPRESS)
+    # the undos leave the design as written
+    d4 = undo_insert(insert(d0, "plates", "buf", "Buffer", at=(18, 15)), "plates", "buf")
+    d5 = undo_split_to_chest(split_to_chest(d0, "plates", "spare", at=(18, 4)), "spare")
+    for label, d in (("chests_to_net", d2), ("undo_insert", d4), ("undo_split_to_chest", d5)):
+        same = (sorted(d.instances) == sorted(d0.instances) and sorted(d.nets) == sorted(d0.nets)
+                and {c.port for c in d.nets["plates"].connections}
+                == {c.port for c in d0.nets["plates"].connections})
+        print(f"{label}: {'the design as written' if same else 'NOT the design as written'}")
+    print("renamed:", sorted(rename_net(d0, "plates", "iron").nets))
     # two nets (the plates split by source) merged onto one belt
     half = [f"p{k}.take" for k in range(4, 8)]
     d3 = split_net(d0, "plates", half, "plates_b")
     _routed("split_net", d3, EXPRESS)
     _routed("merge_nets", merge_nets(d3, "plates", "plates_b", "plates_all", at=(18, 15)),
             EXPRESS)
-    for what, path in EDIT_LEFT:
-        print(f"left standing ({what}): {path}")
+    print(f"EDIT_LEFT after the undos: {EDIT_LEFT}")
 
 
 if __name__ == "__main__":
