@@ -148,6 +148,7 @@ Decisions:
 - (Rory, here, 12-14) on bills, raw cost and the quality calculator, which the table had as undecided: "I think they made the list here so we want them. Though bills and raw cost sound like simmilar things maybe some overlap". Added to the build-script first pass (pass 50) as build-script code: one module for bills and raw cost, a quality calculator, and the tech-cost sum over prerequisites.
 - (Rory, here, 12-14) "we should also try and roll in the capital system too so that raw cost can also show the capital value of the cost". The capital system is the prototype's `fkcore\capital.py` (everything priced in raw units; working / idle / left-out buckets; working over working plus idle; the doubling time of working capital). Given to pass 50 for the design-time part: an item's value in raw units, capital columns and the productive/infrastructure split in the bill table, capital per unit of output and payback, technology value. The live read (the share of time machines ran, idle stock) reads a running game and is not built: the README says which figures need it and what the plan's record already holds.
 - (Rory, here, 12-14) on the capital system's game read: "we should have it recording that data during a plan running. and a plan doesnt count as a live game, a live game would be a real time game that isnt meant to be tick accelerated, and is meant to continue moving forward as opposed to a plan where one can undo and try things again." So: (1) the plan's record gains periodic capital reads, raw counts only, taken by the scenario's own code (pass 51, started); a build script prices and scores them (pass 50's `score`). (2) THE WORD: a live game is a real-time game that moves forward; a plan's game (tick-accelerated, undone and tried again) is not one. My earlier reading of "no Python driving the live game" was too wide where it touched plans: reading and recording during a plan's play is wanted. Places in SPEC that call a plan's game "live" are to be listed for him.
+- `69a748f` s, the build-script first pass (release list, build-script rows). A new top-level `C:\fk\scripts\`, build-script code on `fk.api` only (the B18 test covers it); PROPOSAL: new promise B22. `alone.py` (a module routed, judged and optionally measured alone, with rates written on its ports), `netedit.py` (a chest end on a net, a provider/requester hand-off and back, a module inserted into a net, two nets merged through the library's Merge, a net split), `checks.py` (isotropy: a design routed at each turn and compared; golden: a build's outputs written and compared), `hierarchy.py` (each module kind routed once, pasted, the top routed), `bill.py` (the bill of a layout, what a stage adds, raw cost through the rate planner's own recipe choice, value in raw units with the productive/infrastructure split, capital per unit of output and payback, technology value and the total over prerequisites, the bill in the library `Bill` module's form), `capital.py` (a score over the plan's capital reads: working / idle / left out, the working share, the doubling time), `quality.py` (one craft's tiers, a craft-and-recycle loop; the game's roll is not in the api, so that part raises naming the missing call). Examples run on corpus designs; values match the prototype's (plate 1, gear 2, assembling-machine-2 54; gears to legendary 1,211.72 crafts). NOT RUN: `alone`'s game measurement (the oracle cannot be told a folder, so no live proof was made while other games ran). API GAPS recorded for a decision: removing a net, a connection or an instance; renaming a net; `add_connection(items=)`; setting an entity's field from a script; a design turned (isotropy turns source text meanwhile); `route_module` with ports changed first; the oracle's folder; the quality facts (roll, tiers, module effects). [Pass 50]
 
 ## Shape
 
@@ -3997,3 +3998,61 @@ call under 5 s. One shared helper, `tools\factgame.py` (options, the game, where
   Duty's clock wire is reported `wire-drivers` (two drivers add: by design).
 - **Not done.** No chest-reading StockReader (a Buffer's `read` already is one). The story's
   cells are not moved onto these modules (story is another worker's).
+
+## Pass 50: build-script first pass (alone, net edits, checks, hierarchy)
+
+- **What was built.** `scripts\` (new, top level, outside the `fk` package), every module importing
+  only `fk.api`, the standard library and `scripts` (checked by `tests\test_build_api.py`, whose
+  script list now globs `scripts\*.py`, and `tests\test_scripts_p50_imports.py`): `alone.py`,
+  `netedit.py`, `checks.py` (isotropy, golden), `hierarchy.py`, and, added on the owner's word
+  mid-pass, `bill.py` (bill, raw cost, capital value, payback, technology totals), `capital.py`
+  (score of a plan's capital reads), `quality.py` (the recycling loop). `scripts\README.md` has a
+  paragraph each and the api gaps. Each runs its example with `python -m scripts.<name>`.
+  Tests: `tests\test_scripts_p50_recipes.py` (15, about 5 s, no game).
+- **Examples (2026-12-14 tree, other workers' uncommitted router/judge edits in it).** alone:
+  chain-redchain FurnCell and SciCell complete alone (0.1 s each). netedit on hourglass-8to8:
+  split_to_chest, net_to_chests, chests_to_net, split_net, merge_nets route complete; insert of a
+  Buffer is short (one chest's hands carry 2.71 of 6.4/s at research none: the design). checks:
+  hourglass-8to8 and chain-redchain the same up to the turn at rot 1, 2, 3; bus-4-routed not
+  complete at rot 0 and the same at every turn. hierarchy: bay-redbay, one kind for two copies,
+  174 pieces pasted, the same verdict (unresolved 2: c1/fep and c2/fep carry 16.3 of 20.0/s) and
+  entity count as flat, 26 s against 28 s. bill: item values are the prototype's (plate 1, gear
+  2, green circuit 2.5, assembling-machine-2 54); chain-redchain 132,020 raw units, 116,340
+  productive; payback 78 min. quality: gears to legendary at 10%/10% = 1,211.72 crafts' worth,
+  the prototype's figure, with the roll passed in.
+- **Decided.** Raw cost uses `ratio` (one expansion: its recipe choice), furnaces planned electric
+  so plates carry no fuel; raw units: a raw resource 1, a fluid 0 (the prototype's rule). A
+  module counts in its machine's bucket. A net is cut by `alter` to the kept part plus `add_net`
+  for the rest (which works out the joins again). Isotropy turns the source text (the api turns
+  layouts only), checked against `turned` of the written design's entities before routing.
+- **Not done.** No live proof of `alone` in a game: the oracle cannot be told a folder (it
+  always makes `.game\oracle-oracle-*`), and the brief said to skip in that case.
+- **capital.score** is written against pass 51's capital-read shape (its SHAPE.md example read is
+  `capital.EXAMPLE_READ` and the test's input): share of a crafting group = `run_s / (count x
+  seconds)`, so modules and beacons are in the speed the record took.
+
+## Pass 51: capital reads in the plan's record
+
+- A play's record gains `capital` rows (K19): raw counts, unpriced, of what the force owns over
+  its whole surface (the K19 interval rows' area): crafting machines by (name, recipe) with
+  count, crafts since the read before, `run_s` machine-seconds run (per entity
+  `min(seconds, crafts x energy / speed)`, summed), mean speed, status counts, modules; drills,
+  labs, beacons by status; every other standing entity by name (`infra`); items by place
+  (`chests` by chest name, `belts`, `inputs`, `outputs`, `hands`, `cargo`, `ground`, `other`);
+  robots `air` / `ports`; research. Shape in SPEC K19, `fk.planner.capital.read`'s docstring.
+- Cadence: `play(..., capital=3600)` ticks, on by default (the owner wants it recorded during a
+  plan), one read at the start, each multiple, and the end; `0` = off. With it off, a play's
+  rows and stops are what they were (test). The story's interval is 600, so capital boundaries
+  are sample boundaries: no extra stops; its record only gains `capital` rows.
+- Taken as one read-only RCON Lua call (`fk/game/lua/capital.lua`), like the K19 sample: nothing
+  registered, nothing in `storage` (X15). Not a scenario handler: the story's planner runs from a
+  `start.zip` saved with the old scenario script, which a new handler would not reach.
+  `products_finished` is diffed per entity in Python by unit number; only sums are recorded.
+- Cost measured on the private planner (2.1.27): 4,595 entities with 6,000 belt items, one read
+  156-232 ms. No splitting across ticks needed.
+- No wall time in a row: a `cost_ms` field broke K11 (the same save and actions give the same
+  record) and was dropped.
+- 2.1.27 status names seen: `item_ingredient_shortage`, `no_research_in_progress`, `working`.
+- A capital read that fails is echoed (`play: capital read at tick T failed: ...`) and skipped;
+  the play goes on.
+- Accessor: `fk.api.capital_reads(record_or_path) -> [dict]`.
