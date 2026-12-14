@@ -132,6 +132,7 @@ Decisions:
 - (Rory, docket card 0030, 12-13) the story's five toolkit gaps: "Fix [3] now, the rest queue: the planner defect is fixed with a test; [1] and [2] are looked at inside the hierarchical routing work; [4] and the api rule wait". [3] = a paste that turns a piece in place never satisfies `built:` (pass 45, started); [1] the router reaching a machine through a player's hand on another net's belt and [2] the leg into a pass-through's spare input (given to pass 44); [4] a wire end naming a Stack's cells and the swap rule in `fk.api` wait.
 - (Rory, docket card 0031, 12-13) two balancers of one size, which is tried first: "Small first, kept where the judge finds every ask met: as card 0019's rule for sizes"; "Throughput unlimited is a rarely needed case, and also these balancers can probably be compacted by just bringing in the splitters closer together". Given to pass 44 (N3 gains the rule). His second remark, compacting the stored balancers, is an observation: noted for the library, nothing started.
 - (Rory, docket card 0029, 12-13) the story ramp: "One ramp pass first: story only: the seed makes what stage i1 needs first, and the red belts for the spine come earlier or the upgrade is split in two; no layout change; then release work". QUEUED to start when pass 44 lands (it changes how a script names tiers, which the story's build script must follow, and the story builds with the working tree's router); card 0028 (gears hand to hand or on a belt) is open, so the ramp pass leaves how gears reach the makers as it is.
+- (Rory, docket card 0028, 12-13) how gears reach the makers: "Gears on a shared belt"; "There can be a mixture of the shared gear belt and direct insertion on some other parts. Giving gears to the yellow belts that feed the red belts could take from the same gear belt that passes right past it in the layout." So: makers the gear belt passes take their gears from it (first the yellow-belt makers that feed the red-belt makers); direct insertion stays elsewhere. It is a layout change, and he answered 0029 ("no layout change") before it: both go in the one queued story pass, gear belt first since it changes what the ramp measures; said to him so he can object. Until the router gap with a player's hand on another net's belt is fixed the script lays the gear belt's reach itself. Only card 0027 is open.
 
 ## Shape
 
@@ -3669,3 +3670,45 @@ exported (the export now waits for 200 in stock).
 - Yellow belts are left out of a stage's `have` wait after the first red stage.
 - A run read `.git/refs/heads/main` to name the commit, and ran one read-only `git log` early in
   the pass by mistake.
+
+## Pass 45: a turned piece and built
+
+- **Cause** (story 41's `g_turned_built`): a paste that lays a piece where the same piece stands
+  turned another way (i6: the fast belt at -5,-18, south to east). The game orders the old one out
+  and lays the ghost turned; robots take the one and build the other, and the game ends right
+  (belt facing east, no ghost, nothing marked). But `Play._enrich` held a paste built only when
+  no (cell, name) it ordered out still stood, and the same name stood on the cell again, so
+  `built:i6` never held (2h37m of game time stalled, and silently: the K9 line said only
+  `built i6 (0)`).
+- **What the game does** (2.1.27, measured live in `tests/test_game_live_p45.py`): a blueprint of a
+  belt facing east built over the same belt facing north: `normal` and `forced` lay no ghost and
+  leave the belt facing north (no rotation, no upgrade mark); `superforced` (the paste's mode)
+  orders the old belt out (to_be_deconstructed) and lays the ghost facing east. Nothing turns a
+  piece in place or marks it for a rotation. With robots and the item in storage the belt stood
+  turned 600 ticks after the paste.
+- **Fix**: `write.paste` finds, among what the game marked, each piece laid on the same cell with
+  the same name and another direction and reports it in `Changed.turned` ((cell, name, from, to);
+  it stays in `ordered`) with a line ("1 turned where it stands, ordered out and laid again
+  turned as ghosts"); logged as `turned`. The play keeps `turned` per action (and in
+  checkpoints), reads those cells while pending, and `Look.standing_facing` ((cell, name,
+  direction) of what stands, neither ghost nor ordered out) from `_look_of`. The built test is
+  one function, `play.unbuilt(state, look)`: ghosts left, ordered out still standing (turned
+  pieces excepted), upgrades not done, turned pieces not standing facing the paste's way. Empty
+  is built. Directions are the game's (0, 4, 8, 12), the layout's `None` read as 0.
+- **K9**: `State.holding` keeps what held a paste at the last look; a `when` whose `built NAME`
+  failed gets "; NAME not built: 1 ghost, 1 turned piece not yet standing turned: fast-transport-
+  belt at -5,-18 (ghost), ..." in its undone line. That is the general report for a built wait
+  that never holds; nothing tries to tell whether anything will ever build the pieces.
+- **SPEC sentences added (proposals, D3)**: X10 (a piece laid where the same piece stands turned
+  ends turned: ordered out and laid as a ghost, taken up and laid where building is free, and
+  reported as turned); K16 (built means every piece stands as laid, direction included; a built
+  wait that never holds names what was not built in its K9 line).
+- **Tests**: `tests/test_planner_p45_turned_built.py` (9, offline: the paste's report, the built
+  test with a turned piece, a checkpoint, the K9 line, the repro's plan on the fake planner);
+  `tests/test_game_live_p45.py` (2, live, about 5 s: the belt pasted north, again east with
+  ghosts, `when built:b` held at tick 630 for a paste done at tick 30; and the build-mode
+  measurement).
+- The story's workaround (`decon X,Y,X,Y` before the paste) is no longer needed; the story was not
+  changed.
+- `docs/API.md` is out of date against `fk/api.py` from another worker's edits; not regenerated
+  here (the api was not changed).
