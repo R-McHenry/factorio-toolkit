@@ -7,7 +7,6 @@ its state, cost and reason, and a failure a finding (J2).
 """
 from __future__ import annotations
 
-import dataclasses
 
 from ..layout.record import Entity, key_owner, owner_kind
 from ..report import Finding
@@ -60,14 +59,6 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
                 continue
             if owner_kind(key_owner(k)) == "net":
                 put(e)
-        # I1 M13: the stand-in of a part of a group cut at a module's edge is the part's belt,
-        # where the part routed (``ends._cut_modules``)
-        bad = set((getattr(res, "failed", {}) or {})) | set(car.failed)
-        for n, (k, part) in enumerate(sorted(car.joints.items())):
-            row = res.layout.entities.get(k)
-            if row is None or part in bad:
-                continue
-            put(dataclasses.replace(row, key=f"~{part}/j{n}", attrs={"net": part}))
     else:
         for net, rows in landed.items():
             for e in rows:
@@ -81,7 +72,17 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
             failed_here[n] = ("the route needs to go underground, which is off for this net "
                               "(effort.ground)")
             for k in [k for k in new_rows if n in _owner_nets(key_owner(k))]:
+                # a piece of a lane pair is its partner's too (F1): the partner loses it with it
+                for m in _owner_nets(key_owner(k)):
+                    if m != n and m in car.groups and m not in failed_here:
+                        failed_here.setdefault(m, (
+                            f"its lane partner {n} on the pair's belt could not be laid: the "
+                            "route needs to go underground, which is off for that net "
+                            "(effort.ground)"))
                 del new_rows[k]
+    for m in failed_here:
+        for k in [k for k in new_rows if m in _owner_nets(key_owner(k))]:
+            del new_rows[k]
     # the player's own pieces keep their keys and attributes
     player = {}
     for net, es in car.originals.items():
@@ -116,10 +117,11 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     group_of = {c: g for g, m in car.lane_names.items() for c in m}
     group_of.update(car.parts)
     rides = {}
+    def groups_of(n):
+        return tuple(group_of.get(x, x) for x in car.pair_groups.get(n, (n,)))
     for n, hs in (getattr(res, "rides", {}) or {}).items():
-        for g in car.pair_groups.get(n, (group_of.get(n, n),)):
-            rides[g] = [x for h in hs for x in car.pair_groups.get(h, (group_of.get(h, h),))
-                        if x != g]
+        for g in groups_of(n):
+            rides[g] = [x for h in hs for x in groups_of(h) if x != g]
     riders = {}
     for n, hosts in rides.items():
         for h in hosts:
@@ -144,8 +146,9 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
 
     def each(n):
-        # a lane pair's carried net ``A|B`` is both its groups' (F1, H1)
-        return car.pair_groups.get(n, (group_of.get(n, n),))
+        # a lane pair's carried net ``A|B`` is both its groups' (F1, H1), a pair of two parts
+        # both the parts' groups (pass 55)
+        return tuple(group_of.get(x, x) for x in car.pair_groups.get(n, (n,)))
     failed = {g: w for n, w in ((getattr(res, "failed", {}) or {}).items()
                                 if res is not None else ()) for g in each(n)}
     failed.update(car.failed)
@@ -264,19 +267,21 @@ def _part_renamed(e, parts):
     # has slashes of its own (``~c1/e1:p1/b0``; card 0032 cuts such groups at nested boxes)
     owner, _, rest = e.key.rpartition("/")
     c = owner[1:]
-    if c not in parts:
+    # pass 55: a lane pair of two parts (``<a>:p1|<b>:p1``, two inner parts on the two lanes of
+    # one connector) is owned by both parts, each called by its group
+    lanes = c.split("|")
+    if not any(x in parts for x in lanes):
         return e
-    g = parts[c]
-    tag = c[len(g) + 1:]
+    tag = next(x[len(parts[x]) + 1:] for x in lanes if x in parts)
 
     def net(v):
         # a part laid on one lane names it `<part>|` or `|<part>` (F1): each lane's name
         if not isinstance(v, str):
             return v
-        return "|".join("+".join(g if x == c else x for x in lane.split("+"))
+        return "|".join("+".join(parts.get(x, x) for x in lane.split("+"))
                         for lane in v.split("|"))
     attrs = {k: (net(v) if k == "net" else v) for k, v in e.attrs.items()}
-    return type(e)(f"~{g}/{tag}.{rest}", e.name, e.piece, attrs)
+    return type(e)(f"~{net(c)}/{tag}.{rest}", e.name, e.piece, attrs)
 
 
 def _renamed(e, names):

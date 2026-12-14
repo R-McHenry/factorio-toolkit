@@ -1,8 +1,9 @@
 """Ends: each connection of a net posed as an end of the search (S3, J7, G14, M14, M17, N1, A3).
 
-A cell port is the entity on its cells, met by a hand (M17); an edge port is the carrier across
-the frame edge, the player's own where one stands there, else a stand-in belt or pipe for the
-length of the call (J7), on an edge chosen where none is pinned (G14). Where the player's own
+A cell port is the entity on its cells, met by a hand (M17); a belt end at an edge port is a
+connector on the port's edge (``_connector``, M16, pass 55: no tile on either side, nothing
+across the edge read), on an edge chosen where none is pinned (G14); a fluid edge port is still
+a stand-in pipe across the edge for the length of the call. Where the player's own
 belts already feed or empty a machine, the end moves onto them (``_reduce``, S3); a group the
 player's belts carry through is cut into parts (``_split``, N1). A fluid end may continue from
 the player's pipes (``_pipe_continue``). Each end and item becomes a row of the search's sizing
@@ -26,9 +27,9 @@ from .ground import _choose_edge, _leaf_area_cells, _scope_cells
 _BELT, _PIPE = "transport-belt", "pipe"
 
 
-#: what the player may stand on an edge port's own cell for the route to join there: a belt or
-#: a pipe of theirs. Anything else (a chest the module's own inserter empties) is no end: the
-#: route ends at the edge as it would with the cell empty (G14, F1)
+#: what the player may stand on a fluid edge port's own cell for the route to join there: a pipe
+#: of theirs. Anything else is no end. (A belt end at an edge port is a connector and reads
+#: nothing across the edge, ``_connector``.)
 _EDGE_CARRIERS = frozenset({"transport-belt", "underground-belt", "splitter", "loader",
                             "loader-1x1", "pipe", "pipe-to-ground", "pump", "storage-tank"})
 
@@ -386,7 +387,7 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
         for p in sorted(cut):
             for n, c in at[p]:
                 if n.path in paths:
-                    # each side ends at the edge on its own side (``_end``'s joint)
+                    # each side ends at the edge on its own side (a connector, ``_connector``)
                     conns.append(st._conn(design, table, node, g.name, n, c, fl))
         kiss = fl.kissing(conns)
         if kiss:
@@ -692,25 +693,20 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
     (cx, cy), side = edge
     h = C.SIDES.index(side)
     sx, sy = C.side_step(side)
+    fluid = bool(c.fluid or g.fluid)
+    if not fluid:
+        return _connector(flat, lay, layout, c, (cx, cy), side), items
+    # a fluid edge port: a stand-in pipe on the far cell, the fluid plug-in's end (pass 55: fluid
+    # ports are not yet connectors, NOTES)
     if c.inner:
         e_head = (h + 2) % 4                 # the heading the carried form calls the edge's
         px, py = cx + sx, cy + sy            # the cell its "entity" stands on
     else:
         e_head = h
         px, py = cx, cy
-    fluid = bool(c.fluid or g.fluid)
-    # I1 M13: an end of a part of a group cut at a module's edge (``_cut_modules``): its
-    # stand-in stands on its own side of the edge, and is laid as the part's belt afterwards,
-    # the two parts' belts meeting across the edge
-    joint = c.port in flat.__dict__.get("_joint_ports", ()) and not fluid
     key = f"@{c.port}{'#in' if c.inner else ''}/p"
-    if c.lane in ("L", "R") and not fluid:
-        # G14: the two lane ports of one edge are one belt crossing it: one stand-in for both
-        # lanes' nets, as the pair job reads a belt end of two lanes
-        key = f"@{cx},{cy},{side}{'#in' if c.inner else ''}/p"
     real = cellsets.get((px, py))
-    if fluid and real is not None and cat.size(real.name) != (1, 1) \
-            and cat.has_fluid_boxes(real.name):
+    if real is not None and cat.size(real.name) != (1, 1) and cat.has_fluid_boxes(real.name):
         # a fluid port on a machine's own edge: the end is the machine's fluid box, which the
         # router joins at its connection tile. A stand-in pipe on the port's cell would stand on
         # the machine itself and take the connection tile from the net
@@ -727,36 +723,61 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
             and key_owner(real.key) in layout.insts and cat.size(real.name) == (1, 1) \
             and cat.kind(real.name) in _EDGE_CARRIERS:
         key, owner = real.key, key_owner(real.key)
-        if fluid and key in lay.entities:
+        if key in lay.entities:
             # the player's pipe the route continues from (S3) names the net in the carried
             # layout, as a stand-in does: the router reads the pipe it joins as the net's own
             lay.entities[key].attrs.setdefault("net", g.name)
     else:
         owner = key_owner(key)
         if key not in lay.entities:
-            name = _PIPE if fluid else _BELT
-            flow = e_head if c.role == DRIVER else (e_head + 2) % 4
-            if joint:
-                px, py = (cx, cy) if c.inner else (cx + sx, cy + sy)
-            # a stand-in pipe names the net, so the router reads the pipe that joins it as the net's
-            # own and not as another net's
-            lay.entities[key] = rowsmod.at(cat, key, name, (px, py), None if fluid else flow * 4,
-                                           {"net": g.name} if fluid else {})
+            # a stand-in pipe names the net, so the router reads the pipe that joins it as the
+            # net's own and not as another net's
+            lay.entities[key] = rowsmod.at(cat, key, _PIPE, (px, py), None, {"net": g.name})
             stand[key] = True
-        if joint:
-            flat.__dict__.setdefault("joints", {})[key] = flat.__dict__.get("_part", g.name)
     rot = _owner_rot(layout, owner) if owner in layout.insts else 0
     letter = C.SIDES[(e_head - rot) % 4]
     _need_inst(flat, lay, layout, owner, at=(px, py))
     m = flat.machines.get(key)
     if m is None:
         m = Machine(key, owner, lay.entities[key].name)
-        m.extra["pipe_end" if fluid else "belt_end"] = True
+        m.extra["pipe_end"] = True
         m.extra["lit_port"] = letter
         flat.machines[key] = m
         flat.insts[owner].machines.append(key)
         flat.literal_names.setdefault(owner, {})[key.rsplit("/", 1)[-1]] = key
     return key, items
+
+
+def _connector(flat, lay, layout, c, cell, side):
+    """A belt end at an edge port (M16, pass 55): the port's edge as a ``Connector``, taking no
+    tile on either side. The net's route on this side lays up to its own cell by the edge (the
+    port's inside cell seen from inside the module, the cell across seen from outside): its
+    last belt there points across the edge, or its first belt there is fed across. Whatever
+    stands across the edge is not read: the far side is that side's own route, or nothing (the
+    oracle feeds or drains a loose edge port). The two lane ports of one edge are one connector,
+    the one belt that crosses it (G14). -> its key, a machine of the carried netlist."""
+    # TEST: M16 tests/test_router_p55_connector.py the one cell between two ports is one belt; a
+    #       turn on the first cell outside a port; a lane pair through a port; a zero gap
+    from .problem import Connector
+    (cx, cy) = cell
+    sx, sy = C.side_step(side)
+    inside, outside = (cx, cy), (cx + sx, cy + sy)
+    near, far = (inside, outside) if c.inner else (outside, inside)
+    tag = "#in" if c.inner else ""
+    key = f"@{cx},{cy},{side}{tag}/p" if c.lane in ("L", "R") else f"@{c.port}{tag}/p"
+    owner = key_owner(key)
+    _need_inst(flat, lay, layout, owner, at=far)
+    m = flat.machines.get(key)
+    if m is None:
+        m = Machine(key, owner, _BELT)
+        m.extra["belt_end"] = True
+        m.extra["connector"] = (near, far)
+        flat.machines[key] = m
+        flat.insts[owner].machines.append(key)
+        flat.literal_names.setdefault(owner, {})[key.rsplit("/", 1)[-1]] = key
+    src, dst = (far, near) if c.role == DRIVER else (near, far)
+    flat.connectors[key] = Connector(src, dst, inside, outside, 1 if c.role == DRIVER else 0)
+    return key
 
 
 _PIPES = ("pipe", "pipe-to-ground")
@@ -939,6 +960,34 @@ def _ask_table(flat, rows, groups):
     return steps.AskTable(out, nets, "fk.asks table")
 
 
+def _misaligned(conns, fluid=False) -> list:
+    """The refusals of a part whose ends meet on one edge with nothing between them but do not
+    line up (M16, pass 55; the owner: "Alignment is only neccesary in the 0 tile gap case"): a
+    driver and a consumer of the part on one edge kiss when the items cross it the way the
+    consumer takes them on the lanes the driver gives (``judge.flat.kissing``, and the part is
+    carried with nothing laid); otherwise there is no cell to lay anything on and the part is
+    refused, naming both ports. With one cell or more between two ports the route is laid
+    whatever their lining up."""
+    # TEST: M16 tests/test_router_p55_connector.py two ports on one edge facing the same way
+    #       are refused naming both
+    from ..judge import flat as fl
+    by = {}
+    for c in conns:
+        if c.edge is None or c.fluid or fluid:
+            continue
+        cells = frozenset({tuple(c.edge[0]), tuple(fl.across(c.edge))})
+        by.setdefault(cells, []).append(c)
+    out = []
+    for cs in by.values():
+        d = sorted({c.port for c in cs if c.role == DRIVER})
+        k = sorted({c.port for c in cs if c.role != DRIVER})
+        if d and k and fl.kissing(cs) != set(range(len(cs))):
+            out.append(f"{', '.join(d)} and {', '.join(k)} meet on one edge with no cell between "
+                       "them and do not line up (the items do not cross it the way the consumer "
+                       "takes them, or their lanes differ): nothing can be laid there (M16)")
+    return out
+
+
 def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, taken_by_edges,
          stand, options):
     """The ends of group ``g`` (a part of a cut group, ``_split``) as machines of ``flat``:
@@ -946,6 +995,7 @@ def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, t
     ids of the ends that are a belt passing the items on, ids of those that are the player's
     belts an end was moved onto). (``problem.pose``'s ends loop.)"""
     problems, chosen = [], []
+    problems += _misaligned(g.conns, g.fluid)
     if "_all_port_cells" not in flat.__dict__:
         # every group's ports, not only this call's: a belt line of a net carried as it stands
         # is another net's line too (card 0030)

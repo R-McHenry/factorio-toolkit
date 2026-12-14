@@ -32,7 +32,10 @@ def group_lane(design, g):
 
 
 def _lane_edges(design, g, node):
-    """{(edge cell, side): lane} of the lane ports group ``g``'s nets name."""
+    """{((edge cell, side), inside?): lane} of the lane ports group ``g``'s nets name. Pass 55:
+    a port is a connector on its edge (M16), with a belt on each side of it: an edge is keyed
+    with the side the net naming it is on (inside the port's module or outside it), so two nets
+    share a belt only where they are on one side of the edge."""
     out = {}
     for p in g.parts:
         n = design.nets.get(p)
@@ -42,7 +45,7 @@ def _lane_edges(design, g, node):
                 continue
             v = design.resolved(c.port)
             if v is not None:
-                out[v.in_(node).at(node)] = port.lane
+                out[(v.in_(node).at(node), n.scope == port.instance)] = port.lane
     return out
 
 
@@ -113,7 +116,19 @@ def _lane_sources(lg, start, entries):
     return machines, nets
 
 
-def lane_stops(design, posed, base_graph, cat) -> dict:
+def _across(flat, graph, key):
+    """The lane readings' key for end ``key``: a connector's (M16, pass 55) is the carrier across
+    its edge in the standing layout where one stands there (a module's own belt line), else
+    the key itself. Where the route ends is the connector whatever stands there; what the lanes
+    of the belt it hands to or takes from carry is the player's design, and these readings read
+    it (H1, F1: a lane stop, a line's lanes)."""
+    con = (getattr(flat, "connectors", None) or {}).get(key)
+    if con is None:
+        return key
+    return graph.at.get(tuple(con.src if con.rank else con.dst), key)
+
+
+def lane_stops(design, posed, base_graph, cat, flat=None) -> dict:
     """{(net, belt end key): lane}: the nets that start on a belt of the player's whose other
     lane carries another net's items that go no further (F1, J1, H1; pass 38). ``posed``
     [(net name, group, ends)] for every net of the call (``ends.pose``'s ends).
@@ -129,11 +144,13 @@ def lane_stops(design, posed, base_graph, cat) -> dict:
     # TEST: F1 J1 tests/test_router_p38_lane_stop.py (a two-cell line's leftover lane stops at
     #       the side of an underground exit where the product's belt leaves the line)
     from ..judge import lanes as lanesmod
-    starts, keys_of, entries = {}, {}, {}
+    starts, keys_of, entries, alias = {}, {}, {}, {}
     for name, g, ends in posed:
         mine = {c.machine for c in g.conns if c.role == DRIVER and c.machine}
         held = group_lane(design, g)
-        for c, key, _items in ends:
+        for c, key0, _items in ends:
+            key = _across(flat, base_graph, key0)
+            alias[(name, key)] = key0
             keys_of.setdefault(key, set()).add(name)
             if c.role == DRIVER and mine:
                 starts.setdefault((name, key), mine)
@@ -160,7 +177,7 @@ def lane_stops(design, posed, base_graph, cat) -> dict:
         other = "R" if own[0] == "L" else "L"
         machines, nets = src[other]
         if (machines - mine or nets - {name}) and not machines & mine and name not in nets:
-            out[(name, key)] = own[0]
+            out[(name, alias.get((name, key), key))] = own[0]
     return out
 
 
@@ -174,17 +191,23 @@ def shared_ends(posed, flat) -> set:
     reaches each by its own route, whichever is laid first."""
     # TEST: F1 H1 tests/test_router_p38_two_partners.py (one lane net across two belts with two
     #       different partners, routed and judged complete)
+    # pass 55: a lane port's connector and the belt across it (a net's end moved onto the
+    # module's own belt, ``ends._reduce``) are one belt end: the same last cell, the same heading
+    graph = flat.__dict__.get("_graph")
+
+    def same(key):
+        return _across(flat, graph, key) if graph is not None else key
     by_key = {}
     for name, _g, ends in posed:
         for c, key, _items in ends:
-            by_key.setdefault(key, set()).add(name)
+            by_key.setdefault(same(key), set()).add(name)
     out = set()
     for name, _g, ends in posed:
         fn = flat.nets.get(name)
         if fn is None or fn.lane not in ("L", "R") or name in flat.lane_of:
             continue
         for c, key, _items in ends:
-            if c.role != DRIVER and by_key.get(key, set()) - {name}:
+            if c.role != DRIVER and by_key.get(same(key), set()) - {name}:
                 out.add((name, key))
     return out
 
@@ -326,8 +349,9 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
     by lane, with its items, drivers and consumers, width, held lane, figures and the sizing
     table's ``rows``; a group that cannot be posed is failed on ``out``. Every net keeps its own
     name, items and asks whatever belt it shares (H1, pass 37)."""
-    pair, my_lane, _other = (pairs or {}).get(g.name, (None, None, None)) \
-        if base == g0.name else (None, None, None)
+    # pass 55: the lane pairs are read on the parts of a cut group (``belt_pairs``), each part
+    # by its carried name: two inner parts on the two lanes of one connector are a pair too
+    pair, my_lane, _other = (pairs or {}).get(base, (None, None, None))
     if problems:
         out.failed[g.name] = "; ".join(problems)
         return
@@ -335,7 +359,9 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
     split = None
     if pair is None and base == g0.name and g.name not in seeds \
             and group_lane(design, g) is None:
-        split = _driver_lanes(design, g, ends, belt_ends, base_graph, layout, cat, options)
+        split = _driver_lanes(design, g, [(c, _across(flat, base_graph, k), its)
+                                          for c, k, its in ends], belt_ends, base_graph, layout,
+                              cat, options)
     if split:
         patch.pop(g.name, None)
         out_stale.pop(g.name, None)
@@ -415,7 +441,8 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
                 # lanes brings a whole belt: only the one-lane drivers' share is reckoned
                 # a lane a belt (N3: `any` keeps the belts apart; it does not halve them)
                 # TEST: N2 N3 tests/test_router_pass25_any_belts.py
-                whole = _whole_belt_share(g, ends, belt_ends, base_graph, cat)
+                whole = _whole_belt_share(g, [(c, _across(flat, base_graph, k), its)
+                                              for c, k, its in ends], belt_ends, base_graph, cat)
                 one = g.total * (1.0 - whole)
                 fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)),
                                    int(math.ceil(one / lane_rate - 1e-9)))

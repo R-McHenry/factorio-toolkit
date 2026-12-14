@@ -507,9 +507,13 @@ def _literal_ends(flat, lay, cat, out, fluids):
         if path not in lay.insts:
             continue
         for name, key in sorted(names.items()):
+            m = flat.machines.get(key)
+            if m is not None and m.extra.get("connector"):
+                # pass 55 (M16): an edge port is a connector: no entity stands for it
+                _belt_end(flat, lay, cat, out, fluids, path, name, key)
+                continue
             if key not in lay.entities:
                 continue
-            m = flat.machines.get(key)
             if m is not None and m.extra.get("belt_end"):
                 _belt_end(flat, lay, cat, out, fluids, path, name, key)
                 continue
@@ -537,11 +541,19 @@ def _literal_ends(flat, lay, cat, out, fluids):
 def _belt_end(flat, lay, cat, out, fluids, path, name, key):
     """2.1.19: a Literal's named belt on a net, as a port's edge is: a net into it ends on the tile
     behind it flowing its way, a net out of it starts on the tile in front."""
-    e = lay.entities[key]
-    h = _heading(e)
-    tile = fkpmod.centre_tile(cat, e)
-    edge = port_side(flat, lay, key)
-    ug = flat.machines[key].extra.get("ug") if key in flat.machines else None
+    con = flat.machines[key].extra.get("connector") if key in flat.machines else None
+    if con is not None:
+        # pass 55 (M16): an edge port is a connector on the boundary: the net's last belt stands
+        # on the near cell pointing across the edge, or its first belt stands there fed across
+        (near, far) = con
+        h = next(k for k in range(4) if (far[0] + _DX[k], far[1] + _DY[k]) == tuple(near))
+        tile, edge, ug = tuple(far), h, None
+    else:
+        e = lay.entities[key]
+        h = _heading(e)
+        tile = fkpmod.centre_tile(cat, e)
+        edge = port_side(flat, lay, key)
+        ug = flat.machines[key].extra.get("ug") if key in flat.machines else None
     for side, hold in (("out", flat._out_hold), ("in", flat._in_hold)):
         if ug is not None and edge is None and (ug == "in") == (side == "out"):
             continue      # 3.0: an underground's entry only takes, its exit only gives
@@ -3050,6 +3062,12 @@ class _Cells:
         for e in ents:
             self.ents.setdefault(self.of(*fkpmod.centre_tile(self.cat, e)), []).append(e)
 
+    def add_port(self, key, pe):
+        """A port edge (pass 55: a connector, M16) by the cells of the two tiles it joins."""
+        for t in {tuple(pe.src), tuple(pe.dst)}:
+            got = self.ports.setdefault(self.of(*t), [])
+            if key not in got:
+                got.append(key)
 
     def __iter__(self):
         for ents in self.ents.values():

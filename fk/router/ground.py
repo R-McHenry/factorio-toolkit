@@ -116,7 +116,8 @@ def pose(design, options, node, cat, lay, flat, stand, out):
     # I1, M13, M14: a route piece is owned by its net, and a net stands in the module it is
     # written in: no piece is laid outside the stated area of that module (the design's own box
     # for a net of the top level). The cells past it inside the search's bounds are ground, all
-    # but the cells an end of the call stands on (a stand-in across an edge port of the box)
+    # but the cells an end of the call stands on (a machine, a fluid port's stand-in pipe; a belt
+    # end at an edge port is a connector and stands on nothing, M16)
     allowed = _scope_cells(design, [g.scope for g in out.groups.values()], node)
     ends_at = set()
     for e in lay.entities.values():

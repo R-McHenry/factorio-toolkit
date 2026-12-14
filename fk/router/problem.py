@@ -61,6 +61,23 @@ class Owner:
         self.auto, self.when, self.line = False, None, 0
 
 
+@dataclass(frozen=True)
+class Connector:
+    """An edge port as a route's end (M16, pass 55): the edge itself, taking no tile on either
+    side. ``src`` -> ``dst`` is the way items cross it (the cell they leave, the cell they enter),
+    ``inside`` / ``outside`` the module's cells either side. The net it ends (``rank`` 0: the
+    items leave the net across it) has its last belt on ``src`` pointing across; the net it
+    starts (``rank`` 1) has its first belt on ``dst``, fed across. Nothing stands on either
+    cell for it: what the other side lays there, if anything, is that side's own route. The
+    search reads it as a port node threaded into that edge (``search.connect._port_joints``)."""
+    src: tuple
+    dst: tuple
+    inside: tuple
+    outside: tuple
+    rank: int = 0
+    fluid: object = None
+
+
 class Problem:
     """The netlist of one call: ``machines`` {key: Machine}, ``nets`` {name: NetSpec}, ``insts``
     {path: Owner}, lane ``pairs`` and ``lane_of``, and holds."""
@@ -75,6 +92,7 @@ class Problem:
         self.start_lane = {}            # {(net, belt end key): lane}: a lane stop at its start (F1)
         self.shared_ends = set()        # {(net, end key)}: a held net's end another net shares (F1)
         self.circuit, self.ladders, self.net_ladders = None, {}, {}
+        self.connectors = {}            # {end key: Connector}: the edge ports ended at (M16)
 
     def is_dnp(self, key):
         return False
@@ -115,9 +133,6 @@ class Call:
     lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}} (a net joined lane by lane)
     pair_groups: dict = field(default_factory=dict)  # {lane pair A|B: (A, B)}: two groups laid as one pair job (F1, H1)
     parts: dict = field(default_factory=dict)       # {carried net of a cut group: the group} (_split)
-    #: {stand-in key: carried part}: an end of a part of a group cut at a module's edge
-    #: (``ends._cut_modules``), laid as that part's belt where the part routes
-    joints: dict = field(default_factory=dict)
     notes: dict = field(default_factory=dict)       # {group: text}: added to its reason if it fails
     kept_seeds: dict = field(default_factory=dict)  # {net: the player's pieces in its patch} (S4)
     #: B9 S2 (pass 44): {group: {key: module}}: the pieces of an inside part of the group that
@@ -415,7 +430,6 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                 joint = {p for p, bs in seen_at.items() if len(bs) > 1 and p in {
                     q for q in seen_at if design.ports.get(q) is not None
                     and design.ports[q].kind == "edge"}}
-                flat.__dict__.setdefault("_joint_ports", set()).update(joint)
                 if own:
                     inside_cands.extend(_inside_standing(design, table, layout, cat, g0, parts,
                                                          joint, own, cellsets))
@@ -439,7 +453,6 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                     for c in gp.conns:
                         seen_at.setdefault(c.port, set()).add(_b)
                 joint = {p for p, bs in seen_at.items() if len(bs) > 1}
-                flat.__dict__.setdefault("_joint_ports", set()).update(joint)
                 if own:
                     inside_cands.extend(_inside_standing(design, table, layout, cat, g0, parts,
                                                          joint, own, cellsets))
@@ -470,14 +483,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             out_stale[gname] = ("the judge says the standing route falls short of what the net "
                                 "asks now (S2)")
     if kept_parts:
-        # two groups paired on one belt (F1) whose ends were one place: with an inside part
-        # kept, their outside parts end at the module's ports, each its own place: each is laid
-        # alone, held to its lane
-        for g in {g for g, _b in kept_parts}:
-            if g in pairs:
-                other = pairs.pop(g)[2]
-                pairs.pop(other, None)
-        work = [w for w in work if (w[1].name, w[0]) not in kept_parts]
+        work =[w for w in work if (w[1].name, w[0]) not in kept_parts]
         keys = {k for ks in kept_parts.values() for k in ks}
         for n in list(patch):
             patch[n] = [e for e in patch[n] if e.key not in keys]
@@ -489,6 +495,11 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         for g0 in gs:
             if g0.name not in posed_groups and any(g == g0.name for g, _b in kept_parts):
                 out.kept_whole.add(g0.name)
+    # F1 H1 (pass 55): a connector carries both lanes of the belt crossing it, so the lane
+    # pairs are read on the parts: two parts on the two lanes of one connector, on one side of
+    # it, are one belt there (``lanes.belt_pairs``)
+    import dataclasses as _dc
+    part_pairs = belt_pairs(design, [_dc.replace(g, name=base) for base, _g0, g in work], node)
     posed = []
     for base, g0, g in work:
         if base != g0.name:
@@ -505,11 +516,11 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             stand, options)
         _pose_lanes(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends,
                     carrier_ends, problems, chosen, is_joined, seeds, patch, out_stale, base_graph,
-                    rows, boost, pairs)
+                    rows, boost, part_pairs)
         posed.append((base, g, ends))
     # F1, J1: a net that starts on a belt whose other lane carries what goes no further holds
     # its own lane there, and its route stops the other (``lanes.lane_stops``)
-    flat.start_lane = {nk: ln for nk, ln in lane_stops(design, posed, base_graph, cat).items()
+    flat.start_lane = {nk: ln for nk, ln in lane_stops(design, posed, base_graph, cat, flat).items()
                        if nk[0] in flat.nets and nk[0] not in flat.lane_of}
     # F1, H1: a net held to one lane that ends at a belt another net brings on the other lane
     flat.shared_ends = shared_ends(posed, flat) | {(n, k) for n, k in shared
@@ -549,7 +560,6 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             m.takes = frozenset(i["name"] for i in cat.recipe(m.recipe).get("ingredients") or ()
                                 if i.get("type") != "fluid")
     out.stand_ins = frozenset(stand)
-    out.joints = {k: n for k, n in flat.__dict__.get("joints", {}).items() if k in stand}
     # a lane group's patch that the ends did not make a pair is laid whole (F1, S2)
     for k in [k for k in patch if "|" in k and k not in flat.pairs]:
         patch.pop(k)

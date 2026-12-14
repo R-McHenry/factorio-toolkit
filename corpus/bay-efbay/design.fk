@@ -183,7 +183,7 @@ port s3s: in stone @(0, 74, w)
 port f_gas_in: in petroleum-gas @(111, 96, e)
 port out: out electric-furnace @(111, 40, e)
 
-c1 = EFChain @(4, 3)
+c1 = EFChain @(4, 1)
 c2 = EFChain @(4, 65)
 
 net s0n_: s0n -> c1.coal_in

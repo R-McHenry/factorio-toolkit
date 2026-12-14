@@ -315,7 +315,7 @@ Rails are not covered.
   (the module's routes pasted there) and reach its ports, is read by the judge alone, its
   ports as its ends: where it connects, leaks nothing and meets its own asks, it is kept as it
   stands, nothing laid there and nothing taken up, and the part outside ends at the module's
-  port cell and lane and meets it there; the net stays one joined net (J7). Where it does not
+  port edge and lane (M16) and meets it there; the net stays one joined net (J7). Where it does not
   reach its port or is not carried, a finding names the module and what is missing, and that
   part is laid as any other.
 - **S3.** The player's pieces are never moved, changed or removed by the toolkit. If a net
@@ -871,8 +871,8 @@ poles, roboports and beacons.
 - **M14.** Nothing outside a module reaches inside it except through a port: no net, no wire and
   no power net. This holds whether or not the module states an area. A module that states an
   area is shut both ways. A net written outside it lays nothing inside its box and reaches it
-  only at its edge ports: a joined net's outer part ends at the port, whether or not its inside
-  stands, and the inside part is laid inside the box from the port. A net written inside lays
+  only at its edge ports: a joined net's outer part ends at the port's edge (M16), whether or
+  not its inside stands, and the inside part is laid inside the box from that edge. A net written inside lays
   nothing outside its box, whatever it ends at: a machine inside the module or the module's own
   edge ports. A box inside a box follows the same rule at each level. Where a net does not fit
   under the rule, the router says so, naming the module it is held to or shut out of. Both
@@ -885,7 +885,15 @@ poles, roboports and beacons.
 
 - **M16.** An edge port is the edge of one of the module's cells (G13, G14). A belt or a pipe
   crosses it. A port that names a lane is that lane of the belt; one that names none is the
-  whole belt. A net names a pair port by one of its lanes (`ab.l`, `ab.r`); a net naming a pair
+  whole belt. To a route a belt port is a connector on that edge, taking no tile on either
+  side: a route on either side ends with its own piece on its cell by the edge, its last belt
+  pointing across or its first belt fed across, and may turn on that cell. Nothing is laid for
+  the port, and nothing standing across the edge is read to say where or how the route ends.
+  Two ports with one cell between them are joined by one piece on that cell. Two ports on one
+  edge, with no cell between them, are joined with nothing laid where the items cross the edge
+  the way the consumer takes them, on its lanes; where they do not, the router refuses the net
+  and names both ports. Two nets on the two lanes of one belt cross a port as that one belt,
+  on each side of it. A net names a pair port by one of its lanes (`ab.l`, `ab.r`); a net naming a pair
   port whole is an error.
   A module's `in` port and `out` port may stand on one edge, one facing in and one facing out
   (the west edge of a cell is the east edge of the cell to its west, G16): they kiss.

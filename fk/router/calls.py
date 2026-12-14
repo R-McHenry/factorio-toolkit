@@ -236,24 +236,17 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
             "faster tier is the build script's to give, by a patch naming its cells"))
     recs = [_standing(r) for r in recs]
     # J2 (pass 44, the coordinator's finding at round 1): a net recorded routed with no piece
-    # standing and nothing carrying it: its pieces were the belt it shares with its lane partner,
-    # which could not be laid. It fails and says why (it was counted unresolved, with no reason)
+    # standing and nothing carrying it fails and says so (a lane partner whose pair belt was
+    # taken up says why where it is taken up, ``answer.read``, pass 55)
     # TEST: J2 tests/test_router_p44_named_tier.py no routed net is left with no piece and no
     #       reason
-    by = {r.net: r for r in recs}
-    from .lanes import belt_pairs
-    pairs = belt_pairs(design, list(mine.values()), layout_out.node)
     for i, r in enumerate(recs):
         if r.state not in (ROUTED, GROWN) or layout_out.route_of(r.net) or r.reason:
             continue
         g = mine.get(r.net)
         if g is None or not g.conns or (g.kissed and not g.conns):
             continue
-        other = pairs.get(r.net, (None, None, None))[2]
-        why = by[other].reason if other in by and by[other].state == FAILED else ""
         recs[i] = dataclasses.replace(r, state=FAILED, reason=(
-            f"its route was the belt it shares with its lane partner {other}, which was not "
-            f"laid ({why}): no piece of it stands" if other else
             "no piece of its route stands, and nothing carries it"))
         findings.append(_unrouted(r.net, recs[i].reason))
     # P2 (card 0033): each record gives the tier its net stands at, for the script to read

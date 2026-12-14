@@ -210,6 +210,12 @@ class Graph:
                 if k in ends:
                     seen.add(k)
                     continue
+                if n.kind == "port":
+                    # a port is the edge between two belts (pass 55: a connector, M16): reached
+                    # as an end, and passed through to the belt across it
+                    seen.add(k)
+                    todo.append(k)
+                    continue
                 if n.carrier and net not in n.nets:
                     continue
                 seen.add(k)
@@ -314,7 +320,9 @@ def _port_joints(g, ports):
     other. That one edge becomes belt -> port -> belt, with the port a node of its own, keyed as
     the netlist keys it, so it is the consumer of the net its items leave and the driver of the
     one they enter: a joint, not a SPILL. Two ports on one edge (stacked cells, one's out port
-    meeting the next one's in port) chain, the out port first."""
+    meeting the next one's in port) chain, the out port first. Pass 55: the router's connectors
+    (``fk.router.problem.Connector``) are threaded here, the only form a belt end at an edge port
+    takes in the search."""
     by_edge = {}
     for key in sorted(ports, key=natural_key):
         pe = ports[key]
@@ -332,28 +340,27 @@ def _port_joints(g, ports):
         done = {(min(x, y, key=_box_key), max(x, y, key=_box_key), v) for x, y, v in g.joins}
         index = (by_conn, done)
     for (src, dst), keys in by_edge.items():
-        keys.sort(key=lambda k: (tuple(ports[k].src) != tuple(ports[k].inside), natural_key(k)))
+        # pass 55: on one edge the connectors the items leave by come before those they enter by
+        keys.sort(key=lambda k: (getattr(ports[k], "rank", 0),
+                                 tuple(ports[k].src) != tuple(ports[k].inside), natural_key(k)))
         if any(getattr(ports[k], "fluid", None) for k in keys):
             _fluid_port_joints(g, ports, src, dst, keys, index)
             continue
         a, b = g.at.get(src), g.at.get(dst)
-        fed = True
+        # pass 55 (a port is a connector on the boundary, M16): the carrier on the edge's near
+        # side is fed across only by a belt on the far side pointing across it (a route's last
+        # belt that faced the way it came beside the edge is not), and the carrier there takes
+        # the items only where a belt takes them from that side; whatever else stands there
+        # (a machine, nothing) is no end of the net
+        way = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}.get(
+            (dst[0] - src[0], dst[1] - src[1]))
+        fed = a is not None and _crosses(g.nodes[a], src, dst)
         if a is not None and b is not None:
-            # FRICTION 11-11 (the bootstrap stages): the carrier outside a port must move its
-            # items onto the one inside, as the belt graph says it does. A route's last belt that
-            # faced the way it came, beside the port's belt (~w_cu/b271 E under Sci's cu port
-            # belt N), was threaded in all the same: counted connected, and Sci never saw copper.
-            # Not fed, the port has no feed on its side: the route is judged open and patched
-            fed = any(kv[0] == b for kv in g.succ.get(a, ()))
             g.succ[a] = [kv for kv in g.succ.get(a, []) if kv[0] != b]
             g.pred[b] = [kv for kv in g.pred.get(b, []) if kv[0] != a]
-            if not fed and tuple(src) == tuple(ports[keys[0]].inside) \
-                    and g.nodes[b].kind not in _CARRIES and _crosses(g.nodes[a], src, dst):
-                # 5.0.22 (exp10 cu_burn/2/c): an out port with no carrier outside (a stack's last
-                # cell's chain end against a drill) ends its net where the module's belt points
-                # across the edge, as at an outside tile that is empty: nothing outside takes
-                # from it, and nothing has to. The machine there is no end of it either
-                fed, b = True, None
+        if b is not None and (g.nodes[b].kind not in _BELTS or way is None
+                              or _entry(g.nodes[b], way) is None):
+            b = None
         for key in keys:
             g.nodes[key] = Node(key, "port", "port", None, tuple(dst), 0, ())
         chain = ([a] if fed else [None]) + keys + [b]

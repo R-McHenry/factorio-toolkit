@@ -171,9 +171,9 @@ def record_misfit(port, rec, frame=None):
 
 
 def port_edges(flat, lay, cat):
-    """{port key: PortEdge} of every placed sealed module's ports (2.0.48): none, the router is
-    given no sealed module (every instance an end belongs to is a Literal of its machines)."""
-    return {}
+    """{end key: Connector} of the edge ports the call's nets end at (2.0.48: a port is an edge
+    of its frame; pass 55, M16: every belt end at an edge port is one, ``fk.router.ends``)."""
+    return dict(getattr(flat, "connectors", None) or {})
 
 
 def module_fields(prototype, mods, cat):

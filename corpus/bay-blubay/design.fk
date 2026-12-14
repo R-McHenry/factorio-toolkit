@@ -168,7 +168,7 @@ module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) 
 # on row 33, copper for the green circuits (x 0), iron (x 10), green circuits (x 20), copper for
 # the cable (x 30 and 40), two lines of red circuit cells (x 50, three cells, and x 62, two); the
 # plastic pair under the copper lines. The red circuits leave on the east edge, a belt a line.
-module RedMod box (0, 0) (73, 56) {
+module RedMod box (0, 0) (73, 55) {
   cua = Stack<cell=FurnCell, n=5, plate=copper-plate, ore=copper-ore, along=ore_out> @(0, 31)
   fea = Stack<cell=FurnCell, n=4, plate=iron-plate, ore=iron-ore, along=ore_out> @(10, 31)
   ga = Stack<cell=GreenCell, n=2, along=cu_out> @(20, 27)
@@ -177,10 +177,10 @@ module RedMod box (0, 0) (73, 56) {
   red = Stack<cell=RedCell, n=3, along=green_out> @(50, 23)
   red2 = Stack<cell=RedCell, n=2, along=green_out> @(62, 23)
   pl = PlasPair @(26, 42)
-  port cu_in: in copper-ore @(3, 56, s)
-  port fe_in: in iron-ore @(13, 56, s)
-  port gas_in: in petroleum-gas @(29, 56, s)
-  port coal_in: in coal @(35, 56, s)
+  port cu_in: in copper-ore @(3, 55, s)
+  port fe_in: in iron-ore @(13, 55, s)
+  port gas_in: in petroleum-gas @(29, 55, s)
+  port coal_in: in coal @(35, 55, s)
   port r_a: out advanced-circuit @(73, 40, e)
   port r_b: out advanced-circuit @(73, 36, e)
   net cu: cu_in -> cua[0].ore_in, cu2[0].ore_in, cur[0].ore_in
@@ -223,17 +223,17 @@ module EngMod box (0, 0) (73, 39) {
 # One chain of the blue science bay, 170 wide and 60 tall: RedMod west, two lines of six blue pack
 # makers in the middle (x 74 and 85; engines | red circuits up the west belt, sulfur up the x=9
 # belt, packs down x=10), EngMod east. Each module's two outputs feed one line each.
-module BluChain box (0, 0) (169, 60) {
+module BluChain box (0, 0) (169, 59) {
   rm = RedMod @(0, 0)
   b1 = Stack<cell=Asm3Cell, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack, along=a_out> @(74, 32)
   b2 = Stack<cell=Asm3Cell, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack, along=a_out> @(85, 32)
   em = EngMod @(96, 14)
-  port cu_in: in copper-ore @(3, 60, s)
-  port fe_in: in iron-ore @(13, 60, s)
-  port gas_in: in petroleum-gas @(29, 60, s)
-  port coal_in: in coal @(35, 60, s)
-  port blu: out chemical-science-pack @(78, 60, s)
-  port sulfur_in: in sulfur @(100, 60, s)
+  port cu_in: in copper-ore @(3, 59, s)
+  port fe_in: in iron-ore @(13, 59, s)
+  port gas_in: in petroleum-gas @(29, 59, s)
+  port coal_in: in coal @(35, 59, s)
+  port blu: out chemical-science-pack @(78, 59, s)
+  port sulfur_in: in sulfur @(100, 59, s)
   net cu_: cu_in -> rm.cu_in
   net fe_: fe_in -> rm.fe_in, em.fe_in
   net gas: gas_in -> rm.gas_in
