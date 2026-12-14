@@ -90,8 +90,9 @@ module BurnerDrill<entity = burner-mining-drill, item, fuel = []> box (-1, -1) (
   port out: out $item @cells box (-1, -1) (0, 0)
 }
 
-# A pumpjack (3x3), its pipe connection at the north edge of its north-east cell: the game's
-# fluid box 1 (M39). What it pumps is the oil field's, so `fluid` is written.
+# A pumpjack (3x3), its pipe connection at the north edge of its north-east cell, turning with
+# it (east: the east edge of its south-east cell): the game's fluid box 1 (M39). What it pumps
+# is the oil field's, so `fluid` is written.
 module Pumpjack<entity = pumpjack, fluid = crude-oil> box (-1, -1) (1, 1) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
   port out: out $fluid @m.fluid1

@@ -151,6 +151,11 @@ class SameAsByHand(unittest.TestCase):
         self.assertEqual(d.ports["r.out3"].items, (("petroleum-gas",),))
         self.assertEqual(d.ports["r.out1"].edge.in_(d.root).at(d.root), ((8, -2), "n"))
         self.assertEqual(d.ports["p.out"].edge.in_(d.root).at(d.root), ((19, 1), "s"))
+        # the pumpjack's pipe turns with it: the 2.1.27 read's per-direction positions (card 0034)
+        d = build('import Pumpjack from "machines.fk"\n'
+                  + "".join(f"p{r} = Pumpjack @({10 * r}, 0, rot {r})\n" for r in range(4)))
+        self.assertEqual([d.ports[f"p{r}.out"].edge.in_(d.root).at(d.root) for r in range(4)],
+                         [((1, -1), "n"), ((11, 1), "e"), ((19, 1), "s"), ((29, -1), "w")])
 
 
 class Refusals(unittest.TestCase):

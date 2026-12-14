@@ -1,76 +1,88 @@
 {
- "version": "2.1.27",
  "mods": "base, elevated-rails, quality, recycler, space-age (2.1.27)",
- "source": "read from the game over RCON on the project's private planner server (2026-12-13): every prototypes.entity, its type, placeable when items_to_place_this is not empty, electric when it has an electric_energy_source_prototype",
+ "source": "read from the game over RCON in a private planner game (tools/read_facts.py): every prototypes.entity, its type, placeable when items_to_place_this is not empty, electric when it has an electric_energy_source_prototype",
  "types": {
   "accumulator": {
-   "placeable": [
-    "accumulator"
-   ],
    "electric": [
     "accumulator"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "accumulator"
+   ]
   },
   "agricultural-tower": {
-   "placeable": [
-    "agricultural-tower"
-   ],
    "electric": [
     "agricultural-tower"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "agricultural-tower"
+   ]
   },
   "ammo-turret": {
+   "electric": [
+    "railgun-turret"
+   ],
+   "others": 0,
    "placeable": [
     "gun-turret",
     "railgun-turret",
     "rocket-turret"
-   ],
-   "electric": [
-    "railgun-turret"
-   ],
-   "others": 0
+   ]
   },
   "arithmetic-combinator": {
-   "placeable": [
-    "arithmetic-combinator"
-   ],
    "electric": [
     "arithmetic-combinator"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "arithmetic-combinator"
+   ]
   },
   "arrow": {
-   "placeable": [],
    "electric": [],
-   "others": 2
+   "others": 2,
+   "placeable": []
   },
   "artillery-flare": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "artillery-projectile": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "artillery-turret": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "artillery-turret"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "artillery-wagon": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "artillery-wagon"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "assembling-machine": {
+   "electric": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3",
+    "centrifuge",
+    "chemical-plant",
+    "crusher",
+    "cryogenic-plant",
+    "electromagnetic-plant",
+    "foundry",
+    "oil-refinery"
+   ],
+   "others": 0,
    "placeable": [
     "assembling-machine-1",
     "assembling-machine-2",
@@ -84,379 +96,374 @@
     "electromagnetic-plant",
     "foundry",
     "oil-refinery"
-   ],
-   "electric": [
-    "assembling-machine-1",
-    "assembling-machine-2",
-    "assembling-machine-3",
-    "centrifuge",
-    "chemical-plant",
-    "crusher",
-    "cryogenic-plant",
-    "electromagnetic-plant",
-    "foundry",
-    "oil-refinery"
-   ],
-   "others": 0
+   ]
   },
   "asteroid": {
-   "placeable": [],
    "electric": [],
-   "others": 16
+   "others": 16,
+   "placeable": []
   },
   "asteroid-collector": {
-   "placeable": [
-    "asteroid-collector"
-   ],
    "electric": [
     "asteroid-collector"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "asteroid-collector"
+   ]
   },
   "beacon": {
-   "placeable": [
-    "beacon"
-   ],
    "electric": [
     "beacon"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "beacon"
+   ]
   },
   "beam": {
-   "placeable": [],
    "electric": [],
-   "others": 7
+   "others": 7,
+   "placeable": []
   },
   "boiler": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "boiler",
     "heat-exchanger"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "burner-generator": {
-   "placeable": [
-    "burner-generator"
-   ],
    "electric": [
     "burner-generator"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "burner-generator"
+   ]
   },
   "capture-robot": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "car": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "car",
     "tank"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "cargo-bay": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "cargo-bay",
     "landing-pad-unloading-bay"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "cargo-landing-pad": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "cargo-landing-pad"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "cargo-pod": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "cargo-wagon": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "cargo-wagon"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "character": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "character-corpse": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "cliff": {
-   "placeable": [],
    "electric": [],
-   "others": 5
+   "others": 5,
+   "placeable": []
   },
   "combat-robot": {
-   "placeable": [],
    "electric": [],
-   "others": 3
+   "others": 3,
+   "placeable": []
   },
   "constant-combinator": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "constant-combinator"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "construction-robot": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "construction-robot"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "container": {
+   "electric": [],
+   "others": 13,
    "placeable": [
     "bottomless-chest",
     "iron-chest",
     "steel-chest",
     "wooden-chest"
-   ],
-   "electric": [],
-   "others": 13
+   ]
   },
   "corpse": {
-   "placeable": [],
    "electric": [],
-   "others": 177
+   "others": 177,
+   "placeable": []
   },
   "curved-rail-a": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "curved-rail-a"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "curved-rail-b": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "curved-rail-b"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "decider-combinator": {
-   "placeable": [
-    "decider-combinator"
-   ],
    "electric": [
     "decider-combinator"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "decider-combinator"
+   ]
   },
   "deconstructible-tile-proxy": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "display-panel": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "display-panel"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "electric-energy-interface": {
-   "placeable": [
-    "electric-energy-interface"
-   ],
    "electric": [
     "electric-energy-interface"
    ],
-   "others": 1
+   "others": 1,
+   "placeable": [
+    "electric-energy-interface"
+   ]
   },
   "electric-pole": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "big-electric-pole",
     "medium-electric-pole",
     "small-electric-pole",
     "substation"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "electric-turret": {
-   "placeable": [
-    "laser-turret",
-    "tesla-turret"
-   ],
    "electric": [
     "laser-turret",
     "tesla-turret"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "laser-turret",
+    "tesla-turret"
+   ]
   },
   "elevated-curved-rail-a": {
+   "electric": [],
+   "others": 1,
    "placeable": [
     "elevated-curved-rail-a"
-   ],
-   "electric": [],
-   "others": 1
+   ]
   },
   "elevated-curved-rail-b": {
+   "electric": [],
+   "others": 1,
    "placeable": [
     "elevated-curved-rail-b"
-   ],
-   "electric": [],
-   "others": 1
+   ]
   },
   "elevated-half-diagonal-rail": {
+   "electric": [],
+   "others": 1,
    "placeable": [
     "elevated-half-diagonal-rail"
-   ],
-   "electric": [],
-   "others": 1
+   ]
   },
   "elevated-straight-rail": {
+   "electric": [],
+   "others": 1,
    "placeable": [
     "elevated-straight-rail"
-   ],
-   "electric": [],
-   "others": 1
+   ]
   },
   "entity-ghost": {
-   "placeable": [],
    "electric": [],
-   "others": 6
+   "others": 6,
+   "placeable": []
   },
   "explosion": {
-   "placeable": [],
    "electric": [],
-   "others": 229
+   "others": 229,
+   "placeable": []
   },
   "fire": {
-   "placeable": [],
    "electric": [],
-   "others": 14
+   "others": 14,
+   "placeable": []
   },
   "fish": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "fluid-turret": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "flamethrower-turret"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "fluid-wagon": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "fluid-wagon"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "furnace": {
+   "electric": [
+    "electric-furnace",
+    "recycler"
+   ],
+   "others": 0,
    "placeable": [
     "electric-furnace",
     "recycler",
     "steel-furnace",
     "stone-furnace"
-   ],
-   "electric": [
-    "electric-furnace",
-    "recycler"
-   ],
-   "others": 0
+   ]
   },
   "fusion-generator": {
-   "placeable": [
-    "fusion-generator"
-   ],
    "electric": [
     "fusion-generator"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "fusion-generator"
+   ]
   },
   "fusion-reactor": {
-   "placeable": [
-    "fusion-reactor"
-   ],
    "electric": [
     "fusion-reactor"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "fusion-reactor"
+   ]
   },
   "gate": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "gate"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "generator": {
-   "placeable": [
-    "steam-engine",
-    "steam-turbine"
-   ],
    "electric": [
     "steam-engine",
     "steam-turbine"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "steam-engine",
+    "steam-turbine"
+   ]
   },
   "half-diagonal-rail": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "half-diagonal-rail"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "heat-interface": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "heat-interface"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "heat-pipe": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "heat-pipe"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "highlight-box": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "infinity-cargo-wagon": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "infinity-cargo-wagon"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "infinity-container": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "infinity-chest"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "infinity-pipe": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "infinity-pipe"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "inserter": {
+   "electric": [
+    "bulk-inserter",
+    "fast-inserter",
+    "inserter",
+    "long-handed-inserter",
+    "stack-inserter"
+   ],
+   "others": 0,
    "placeable": [
     "bulk-inserter",
     "burner-inserter",
@@ -464,512 +471,505 @@
     "inserter",
     "long-handed-inserter",
     "stack-inserter"
-   ],
-   "electric": [
-    "bulk-inserter",
-    "fast-inserter",
-    "inserter",
-    "long-handed-inserter",
-    "stack-inserter"
-   ],
-   "others": 0
+   ]
   },
   "item-entity": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "item-request-proxy": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "lab": {
-   "placeable": [
-    "biolab",
-    "lab"
-   ],
    "electric": [
     "biolab",
     "lab"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "biolab",
+    "lab"
+   ]
   },
   "lamp": {
-   "placeable": [
-    "small-lamp"
-   ],
    "electric": [
     "small-lamp"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "small-lamp"
+   ]
   },
   "land-mine": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "land-mine"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "lane-splitter": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "lane-splitter"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "legacy-curved-rail": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "legacy-curved-rail"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "legacy-straight-rail": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "legacy-straight-rail"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "lightning": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "lightning-attractor": {
-   "placeable": [
-    "lightning-collector",
-    "lightning-rod"
-   ],
    "electric": [
     "lightning-collector",
     "lightning-rod"
    ],
-   "others": 1
+   "others": 1,
+   "placeable": [
+    "lightning-collector",
+    "lightning-rod"
+   ]
   },
   "linked-belt": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "linked-belt"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "linked-container": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "linked-chest"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "loader": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "express-loader",
     "fast-loader",
     "loader",
     "turbo-loader"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "loader-1x1": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "locomotive": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "locomotive"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "logistic-container": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "active-provider-chest",
     "buffer-chest",
     "passive-provider-chest",
     "requester-chest",
     "storage-chest"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "logistic-robot": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "logistic-robot"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "market": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "mining-drill": {
+   "electric": [
+    "big-mining-drill",
+    "electric-mining-drill",
+    "pumpjack"
+   ],
+   "others": 0,
    "placeable": [
     "big-mining-drill",
     "burner-mining-drill",
     "electric-mining-drill",
     "pumpjack"
-   ],
-   "electric": [
-    "big-mining-drill",
-    "electric-mining-drill",
-    "pumpjack"
-   ],
-   "others": 0
+   ]
   },
   "offshore-pump": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "offshore-pump"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "particle-source": {
-   "placeable": [],
    "electric": [],
-   "others": 7
+   "others": 7,
+   "placeable": []
   },
   "pipe": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "pipe"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "pipe-to-ground": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "pipe-to-ground"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "plant": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "jellystem",
     "tree-plant",
     "yumako-tree"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "power-switch": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "power-switch"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "programmable-speaker": {
-   "placeable": [
-    "programmable-speaker"
-   ],
    "electric": [
     "programmable-speaker"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "programmable-speaker"
+   ]
   },
   "projectile": {
-   "placeable": [],
    "electric": [],
-   "others": 30
+   "others": 30,
+   "placeable": []
   },
   "proxy-container": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "proxy-container"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "pump": {
-   "placeable": [
-    "pump"
-   ],
    "electric": [
     "pump"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "pump"
+   ]
   },
   "radar": {
-   "placeable": [
-    "radar"
-   ],
    "electric": [
     "radar"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "radar"
+   ]
   },
   "rail-chain-signal": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "rail-chain-signal"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "rail-ramp": {
+   "electric": [],
+   "others": 1,
    "placeable": [
     "rail-ramp"
-   ],
-   "electric": [],
-   "others": 1
+   ]
   },
   "rail-remnants": {
-   "placeable": [],
    "electric": [],
-   "others": 6
+   "others": 6,
+   "placeable": []
   },
   "rail-signal": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "rail-signal"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "rail-support": {
+   "electric": [],
+   "others": 1,
    "placeable": [
     "rail-support"
-   ],
-   "electric": [],
-   "others": 1
+   ]
   },
   "reactor": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "heating-tower",
     "nuclear-reactor"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "resource": {
-   "placeable": [],
    "electric": [],
-   "others": 12
+   "others": 12,
+   "placeable": []
   },
   "roboport": {
-   "placeable": [
-    "roboport"
-   ],
    "electric": [
     "roboport"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "roboport"
+   ]
   },
   "rocket-silo": {
-   "placeable": [
-    "rocket-silo"
-   ],
    "electric": [
     "rocket-silo"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "rocket-silo"
+   ]
   },
   "rocket-silo-rocket": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "rocket-silo-rocket-shadow": {
-   "placeable": [],
    "electric": [],
-   "others": 2
+   "others": 2,
+   "placeable": []
   },
   "segment": {
-   "placeable": [],
    "electric": [],
-   "others": 60
+   "others": 60,
+   "placeable": []
   },
   "segmented-unit": {
-   "placeable": [],
    "electric": [],
-   "others": 3
+   "others": 3,
+   "placeable": []
   },
   "selector-combinator": {
-   "placeable": [
-    "selector-combinator"
-   ],
    "electric": [
     "selector-combinator"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "selector-combinator"
+   ]
   },
   "simple-entity": {
-   "placeable": [],
    "electric": [],
-   "others": 45
+   "others": 45,
+   "placeable": []
   },
   "simple-entity-with-force": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "simple-entity-with-force"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "simple-entity-with-owner": {
+   "electric": [],
+   "others": 6,
    "placeable": [
     "simple-entity-with-owner"
-   ],
-   "electric": [],
-   "others": 6
+   ]
   },
   "smoke-with-trigger": {
-   "placeable": [],
    "electric": [],
-   "others": 103
+   "others": 103,
+   "placeable": []
   },
   "solar-panel": {
-   "placeable": [
-    "solar-panel"
-   ],
    "electric": [
     "solar-panel"
    ],
-   "others": 0
+   "others": 0,
+   "placeable": [
+    "solar-panel"
+   ]
   },
   "space-platform-hub": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "space-platform-hub"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "speech-bubble": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "spider-leg": {
-   "placeable": [],
    "electric": [],
-   "others": 14
+   "others": 14,
+   "placeable": []
   },
   "spider-unit": {
-   "placeable": [],
    "electric": [],
-   "others": 7
+   "others": 7,
+   "placeable": []
   },
   "spider-vehicle": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "spidertron"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "splitter": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "express-splitter",
     "fast-splitter",
     "splitter",
     "turbo-splitter"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "sticker": {
-   "placeable": [],
    "electric": [],
-   "others": 22
+   "others": 22,
+   "placeable": []
   },
   "storage-tank": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "storage-tank"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "straight-rail": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "straight-rail"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "stream": {
-   "placeable": [],
    "electric": [],
-   "others": 14
+   "others": 14,
+   "placeable": []
   },
   "temporary-container": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "thruster": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "thruster"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "tile-ghost": {
-   "placeable": [],
    "electric": [],
-   "others": 1
+   "others": 1,
+   "placeable": []
   },
   "train-stop": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "train-stop"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "transport-belt": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "express-transport-belt",
     "fast-transport-belt",
     "transport-belt",
     "turbo-transport-belt"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "tree": {
-   "placeable": [],
    "electric": [],
-   "others": 32
+   "others": 32,
+   "placeable": []
   },
   "turret": {
-   "placeable": [],
    "electric": [],
-   "others": 4
+   "others": 4,
+   "placeable": []
   },
   "underground-belt": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "express-underground-belt",
     "fast-underground-belt",
     "turbo-underground-belt",
     "underground-belt"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "unit": {
-   "placeable": [],
    "electric": [],
-   "others": 14
+   "others": 14,
+   "placeable": []
   },
   "unit-spawner": {
-   "placeable": [],
    "electric": [],
-   "others": 4
+   "others": 4,
+   "placeable": []
   },
   "valve": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "one-way-valve",
     "overflow-valve",
     "top-up-valve"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   },
   "wall": {
+   "electric": [],
+   "others": 0,
    "placeable": [
     "stone-wall"
-   ],
-   "electric": [],
-   "others": 0
+   ]
   }
- }
+ },
+ "version": "2.1.27"
 }

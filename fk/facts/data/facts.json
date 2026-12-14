@@ -1,13 +1,13 @@
 {
- "version": "2.1.25",
+ "version": "2.1.27",
  "mods": {
-  "base": "2.1.25",
-  "elevated-rails": "2.1.25",
-  "recycler": "2.1.25",
-  "quality": "2.1.25",
-  "space-age": "2.1.25"
+  "base": "2.1.27",
+  "elevated-rails": "2.1.27",
+  "recycler": "2.1.27",
+  "quality": "2.1.27",
+  "space-age": "2.1.27"
  },
- "source": "read from the game over RCON on a laptop server (tools/read_facts.py, Factorio 2.1.25, base + Space Age): prototypes.entity, .item, .fluid, .recipe, .virtual_signal, .quality; wire connectors and signals from entities created on a surface of the reader's own",
+ "source": "read from the game over RCON in a private planner game (tools/read_facts.py, Factorio 2.1.27, mods base, elevated-rails, quality, recycler, space-age): prototypes.entity, .item, .fluid, .recipe, .virtual_signal, .quality; wire connectors and signals from entities created on the lab surface",
  "notes": {
   "energy_w": "W: energy_usage (or get_max_energy_usage) x 60 ticks",
   "steam_per_s": "a boiler: energy_w / ((target - water's default temperature) x steam's heat capacity); an engine or turbine: fluid_usage_per_tick x 60",
@@ -15,9 +15,9 @@
   "signals": "what a constant combinator takes and puts on its wire, by signal type",
   "never_transmit": "taken by a constant combinator, never on its wire",
   "refused": "how many prototypes of each type a combinator would not take",
-  "enable_condition": "a circuit condition can enable it: its control behavior takes circuit_enable_disable and it has a wire connector (4.0.10, read on a 2.1.24 laptop server; tools/read_facts.py reads it)",
-  "reach": "an inserter's reach in tiles: its pickup position's distance from its centre (4.0.10, read on a 2.1.24 laptop server: 1 for every inserter but the long-handed one, 2)",
-  "spoils": "{item: {ticks, result}}: every item that spoils, its spoil time in ticks and what it becomes (null: it vanishes), read with get_spoil_ticks() and spoil_result on Factorio 2.1.25 + Space Age (2026-11-24, C:\\fk-exp\\gleba); the times match 2.0's"
+  "spoils": "{item: {ticks, result}}: every item that spoils, its spoil time in ticks and what it becomes (null: it vanishes), read with get_spoil_ticks() and spoil_result",
+  "reach": "an inserter's reach in tiles: its pickup position's distance from its centre (1 for every inserter but the long-handed one, 2)",
+  "enable_condition": "a circuit condition can enable it: its control behavior takes circuit_enable_disable and it has a wire connector"
  },
  "entities": {
   "accumulator": {
@@ -674,14 +674,14 @@
    "energy_w": 10000000,
    "drain_w": 0,
    "priority": "primary-input",
+   "note": "both sources: the electric one (primary-input, drain 0 W) is the energy source; the burner takes fusion fuel",
    "burner": true,
    "fuel_categories": [
     "fusion"
    ],
    "effectivity": 1,
    "neighbour_bonus": 1,
-   "fluid_per_s": 3.9999998,
-   "note": "both sources (2.1.27, read on the project planner server 2026-12-13): the electric one is primary-input, drain 0, get_max_energy_usage 10 MW; the burner takes fusion fuel"
+   "fluid_per_s": 3.9999998
   },
   "gate": {
    "type": "gate"

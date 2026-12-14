@@ -237,7 +237,8 @@ for name, r in pairs(prototypes.recipe) do
     }
   end
 end
-table.sort(recipes, function(a, b) return a.name < b.name end)
+-- recipes stay in the game's own order (prototypes.recipe): where several recipes make one item,
+-- a reader that takes the first takes the game's first
 
 
 helpers.write_file("fk/read-catalog-recipes.json", helpers.table_to_json(recipes), false)

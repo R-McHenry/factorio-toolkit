@@ -37,7 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-__all__ = ["ROOT", "options", "out_dir", "out_path", "game", "write_json", "mods_of"]
+__all__ = ["ROOT", "options", "out_dir", "out_path", "game", "write_json", "write_readable", "mods_of"]
 
 
 def options(ap):
@@ -76,6 +76,25 @@ def write_json(o, name: str, doc, *, indent=1, sort_keys=True) -> str:
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, indent=indent, sort_keys=sort_keys)
         f.write("\n")
+    return p
+
+
+def write_readable(o, name: str, doc, *, width: int = 100) -> str:
+    """Write ``doc`` as ``name`` with keys sorted, a list or table on one line where it fits in
+    ``width`` columns and one entry to a line where it does not: a file people read and diff."""
+    def fmt(v, ind=0, lead=0):
+        flat = json.dumps(v, sort_keys=True)
+        if not isinstance(v, (dict, list)) or not v or len(flat) + ind + lead <= width:
+            return flat
+        pad = " " * (ind + 1)
+        if isinstance(v, list):
+            return "[\n" + ",\n".join(pad + fmt(x, ind + 1) for x in v) + "\n" + " " * ind + "]"
+        rows = [pad + json.dumps(k) + ": " + fmt(v[k], ind + 1, len(json.dumps(k)) + 2)
+                for k in sorted(v)]
+        return "{\n" + ",\n".join(rows) + "\n" + " " * ind + "}"
+    p = out_path(o, name)
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(fmt(doc) + "\n")
     return p
 
 

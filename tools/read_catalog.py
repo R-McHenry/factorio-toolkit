@@ -80,6 +80,18 @@ def lists(node):
     return node
 
 
+def numbers(node):
+    """Every number as the game means it (``read_facts.clean``: 0.014000000000000002 -> 0.014,
+    an integral float an int, a box edge the shortest decimal of the same single-precision
+    value), as the stored catalog wrote them."""
+    from read_facts import clean
+    if isinstance(node, dict):          # a collision box keeps the game's exact double
+        return {k: (v if k == "collision_box" else numbers(v)) for k, v in node.items()}
+    if isinstance(node, list):
+        return [numbers(v) for v in node]
+    return clean(node) if isinstance(node, float) else node
+
+
 def call(g, mode: str, tag: str | None, lo: int = 0, hi: int = 0):
     """One RCON call of the Lua file in ``mode``; -> (the reply, the answer file's JSON)."""
     code = open(LUA, encoding="utf-8").read()
@@ -110,7 +122,7 @@ def read(g, progress=print) -> tuple:
         progress(f"entities {min(lo + BATCH - 1, count)}/{count}")
     _, recipes = call(g, "recipes", "fk/read-catalog-recipes.json")
     entities.sort(key=lambda r: r["name"])
-    cat = lists({"version": mods["base"], "entities": entities, "recipes": recipes})
+    cat = numbers(lists({"version": mods["base"], "entities": entities, "recipes": recipes}))
     fb = lists({"version": mods["base"], "entities": fluids})
     reach = {}
     # 2.0's API said one more than the measured pair span; 2.1.27's says the measured 10
@@ -165,7 +177,7 @@ def main(argv=None):
         pass
     # TEST: C3 a re-read of the base data set keeps every key and recipe the stored files have
     cat_path = factgame.write_json(o, "catalog.json", cat, indent=None)
-    fb_path = factgame.write_json(o, "fluidboxes.json", fluidboxes_doc(fb, mods, old))
+    fb_path = factgame.write_readable(o, "fluidboxes.json", fluidboxes_doc(fb, mods, old))
     print(f"{cat_path}: {len(cat['entities'])} entities, {len(cat['recipes'])} recipes; {fb_path}: "
           f"{len(fb['entities'])} with fluid boxes ({time.time() - t0:.0f} s)")
     return 0
