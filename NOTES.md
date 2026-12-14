@@ -155,6 +155,7 @@ Decisions:
 - (Rory, docket card 0036, 12-14) the raw-cost and capital pricing rules carried from the prototype: "Keep them, printed with the table: figures as pictured; each table and headline gains a line naming the rules in force (fluid 0, furnaces electric, military 0.25), and a script may pass others". Being built in `scripts\bill.py` and `scripts\capital.py`.
 - (Rory, docket card 0035, 12-14) the eight calls the scripts lacked: "Only [D]: remove_net, remove_instance and the three quality facts enter the api; the undo then leaves nothing; the five of [E] stay helpers in scripts\; [F] dropped and `alone` is measured in a game as it is". [E] = remove_connection, rename_net, add_connection items=, set_entity, a turned design, route_module with changed ports; [F] = the oracle's folder. He picked the option WITHOUT "the judge reports an empty net", so the judge is not changed on this card. Being built.
 - `2ef17f8` s, card 0034 done: `catalog.json`, `fluidboxes.json` and `facts.json` are the 2.1.27 read, written in place by the tools. The measured `recipes` and `checked` sections of the fluid boxes are equal as data to what was stored (checked here; the text is laid out differently). The Pumpjack's pipe turns with the machine at all four turns (a test now checks each); the module needed no change. The corpus on a frozen copy of the tree, all 35 entries at every round, old data against new: 0 differences in verdicts, findings, layouts and ask tables (the worker's run). Two things the tool had to do to keep behaviour: clean float noise in numbers, and keep recipes in the game's own order (sorted, the rate planner's first maker of solid fuel changed). FOUND, not fixed: `fk.planner.game.start` refuses a folder whose `state.json` names a pid the system has since given to another program (it takes any live process with that pid for the planner). [Pass 48b]
+- `fbe809a` s, story pass 47 (cards 0028 and 0029), built and played on a frozen copy of `af4ee9f`. Gears: only the sinks' yellow-belt makers have a gear belt passing them, and they now take gears from it; the other makers keep their own gear makers. Ramp: stops at 11m50s (pass 41: 16m50s; pass 27: 10m50s), doubling 2.20 min, r2 0.962; the seed flat ends at 3m00s (was 8m00s). The asked target (near 11 minutes, r2 above 0.97) is not quite reached. How: requests in one section, maker limits staged, the trunk's first splitter favours the factory's makers during the seed, the spine upgrade in two (i5 red, i6 second column), the trunk's red in two halves, only belts carrying more than yellow turn red. The turned-piece workaround is removed and `built:i7` holds. NOT YET RUN on the tree with pass 46's router changes. GAPS FOUND: the router cannot lay a hand from a belt the module already has into a maker beside it (it lays 7 belts and a long-handed inserter, or fails to reach); the judge reads a splitter's priority only from `config` while the blueprint writes only `output_priority`, so each is blind to the other's; `picture` left a viewer process running; an `OSError 22` on a file in `story\out` twice, not reproduced. [Pass 47]
 
 ## Shape
 
@@ -4099,3 +4100,111 @@ call under 5 s. One shared helper, `tools\factgame.py` (options, the game, where
   findings, layouts (byte-identical) and the 34 ask tables. HEAD's `fk\api.py` lacked the
   `judge ... rate_plan` step lines (14 lines, present in the working tree), so the frozen copy got
   them back from the working tree before the run.
+- **Card 0036 (pricing rules kept, printed).** `scripts\bill.py` `Rules(raw=1.0, fluid=0.0,
+  machines={"smelting": "electric-furnace"}, military=0.25, weights={})`, `DEFAULT` = the
+  prototype's figures (chain-redchain still 132,020 / 116,340 / 15,680). Every pricing call takes
+  `rules=`; the price cache is keyed by the rules; every headline is two lines, the second
+  "priced with: a raw resource 1, a fluid 0; furnaces electric (no fuel); military-only
+  technology x0.25"; a raw resource priced 0 is named once in the notes with its quantity
+  ("357,720 crude-oil priced at 0"). With crude-oil 0.1: 167,792 raw units. The military weight
+  moves no figure today: `technologies()` carries only the hand and belt-stack effects.
+- **Card 0035.** `fk.api.remove_net`, `fk.api.remove_instance` (in `fk\design\edit.py`; an
+  instance removed takes its connections out of every net, a net it empties stays standing) and
+  `fk.api.quality_roll`, `qualities`, `module_effects` (thin over `fk.facts.quality`). SPEC B12
+  names the two removes. netedit's undos leave nothing (`EDIT_LEFT` empty on hourglass-8to8);
+  `quality.py` gives 1,211.72 on the api's roll. Tests: `tests\test_design_p52_remove.py` (8).
+- **alone measured in a game (once, 2026-12-14, 12 s, 2.1.27, research all).** FurnCell alone:
+  `.pl_in` 1.190 asked / 1.189 got, `.pl_out` 1.190 / 1.189, `.ore_in` 1.062 / 0.017, `.ore_out`
+  0 / 0.017; the furnace made nothing, because the stand-in at `.pl_in` fills the plate belt at
+  the 1.19/s a stack passes down, leaving its output no room. A cell alone wants `pl_in` at 0.
+  The oracle's folder and server were its own and gone afterwards.
+- **`tools\promises.py`:** "265 promises, 264 placed; no place: B22": the tool walks `fk\` and
+  `tools\` only, and B22 (the proposal) is about `scripts\`.
+
+## Story pass 47 (2026-12-14)
+
+The owner's cards 0028 (gears on a shared belt), 0029 (one ramp pass), 0023/0026 (one named
+tier), 0030 [3] (the turned piece) and the pass 44 api. Built and played against a frozen copy of
+the toolkit at `af4ee9f` (`scratchpad\story47\tree`, the built kernel copied in), never the working
+tree. Scratch: `C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\story47\`
+(`build*.log`, `play*.log`, `rec*.json` each play's record, `tools\playx.py` the play with the
+frozen tree cut short and probed, `tools\probe.lua` machines, belts, chests and hand limits read
+at a play's end, `tools\rec.py` a record by minute, `tools\trunk.py` which makers each output of
+each trunk splitter reaches, `gaps\` the repros). 16 plays; the play is deterministic (two plays
+of one plan gave the same record).
+
+**What changed.**
+- (a) Gears: the sinks' yellow belt makers take their gears off the gear belt that passes behind
+  them (`RedDuo`: its own gear maker and the hand from it gone, a fast inserter `gy` off the belt
+  into it; the belt and the box kept as they were). Every other maker keeps its own gear maker
+  handing gears across (`GearFed`: drills, inserters, yellow belts, long-handed inserters). The
+  seed: 20 assemblers (22), 57 fast inserters (59), 176 yellow belts (181). The gear makers' gate
+  (yellow belts > 40) is gone (below).
+- (b) Ramp, by what moved it (stop time, played): 16m50s (pass 41's record) -> 15m40s (requests
+  in one section, smaller counts, circuit limit 10) -> 13m40s (the trunk's first splitter gives the
+  factory's side priority: half the seed's iron had gone to fill the sinks' branch belts, 210
+  plates at 4 minutes, probed) -> 13m40s (staged maker limits; the sink gate removed) -> 13m00s
+  (spine red split from the second column; the red trunk after the spine) -> 12m30s (the second
+  column's collector yellow until the widening) -> 12m50s/12m00s (the trunk red in two halves;
+  red-head only above 15/s; line 2's ore and leg yellow) -> 11m50s (the split even from m2 at
+  10/s). Tried and taken back: the second column pasted with the spine (13m10s: its makers took
+  the iron, the spine waited to 8m40s); the even split from m2 before the red halves (12m50s); the
+  trunk's second red half before the widening (12m30s); the stock raise before the widening.
+- (c) `MALL_TRACK` names one tier a stage (`Y, Y, Y, R, R, R`); `options(tier, ...)`; `seeded`
+  reads how much of the trunk stands red (0, the first stretch, all), not a tuple of tiers.
+- (d) The workaround (`decon X,Y,X,Y` of the turned piece before the paste) is out; played: the
+  turned collector belt builds and `built:i7` holds. The widening's taking up (the branch head)
+  now comes after the stage is built, not before.
+- (e) The router does not lay the yellow belt maker's hand off the gear belt (gap below): the
+  hand is the cell's own. The second line's leg into the Tap's spare input stays the player's
+  seeds (yellow now).
+- The ore route is the player's (`ORE` seeds at the seed): given today's mall the router laid it
+  round the smelter's east end and later down x = -6, which `widen`'s priors do not fit (i6m2 and
+  i7m3 broke: a spill onto the leg).
+
+**Ramp** (the last play; pass 41 / pass 27): stop 11m50s (16m50s / 10m50s); fit from i1 to 90% of
+the top doubles every 2.20 min (3.0 / 1.92), r2 0.962 (0.90 / 0.985). Flats: the seed at 2.5/s to
+3m00s (i1 built; pass 41 8m00s): i1 waits on 30 yellow belts and a long-handed inserter, the
+last makers on the factory's branch, and the makers overshoot their limits by what an output and
+a hand hold. 13.8-15.2/s from 6.7 to 7.7 min: the spine waits on its 15 red belts; a sink makes its
+first red belt about a minute after iron reaches it (its gear makers and belt fill first, its
+yellow belt maker gets plates last). 28-29/s from 9.6 to 10.5 min: the widening and the second
+line, then the trunk's second red half and the modules (m5). No flat longer than about a minute
+after the seed.
+
+**Toolkit gaps** (repros under `scratchpad\story47\gaps\`):
+- `g_hand_off_standing\` (router): asked for gears at the yellow belt maker (a port on its
+  cells), with the gear net carried by the cell's own belt passing right by, the router lays a new
+  belt off the belt's end, round, and a long-handed inserter (7 belts and a hand); in the story,
+  with the cells behind the mall kept off, "cannot reach ['sink1/c/y']". A standing carrier of the
+  net is not taken as a place a new hand may pick from. Story: the hand is the cell's (`gy`).
+- `g_priority_attr\` (judge/codec): a splitter's output priority is read by the judge from the
+  attribute `config` and written to the blueprint only from the field `output_priority`; a
+  priority set as `config` (the form the router's m2m splits set) never reaches the game, and one
+  set as `output_priority` is not seen by the judge. Story: both set.
+- Not reproduced: twice a build stopped with `OSError: [Errno 22] Invalid argument` opening a
+  file in `story\out` (a step's `.txt`, a layout), once a build ended silently mid-stage; the next
+  run of the same build was clean.
+- `picture` (run by `story\pictures.py`) left a game running after the script ended (a viewer,
+  `--config <cwd>\.game\viewer-7731\config.ini`, under the folder the script ran from); stopped by
+  its pid by hand.
+- `tests\test_build_api.py` with the frozen tree: the story's tests pass; one other fails on
+  `scripts\bill.py` using `api.tech_cost` (another worker's script, newer than `af4ee9f`).
+
+**Decisions the owner has not seen.**
+- Which makers take gears from a belt: only the sinks' yellow belt makers (the gear belt passes
+  no other maker); every factory maker keeps its own gear maker by hand.
+- The sinks' gate (yellow belts > 40) removed; instead the trunk's first splitter gives the
+  factory's makers priority at the seed and m1 (`factory-first`) and splits evenly from m2
+  (`even-split`): both are patches of the router's splitter, named by its cell.
+- Maker limits staged by mall stage (a paste changes a standing hand's limit: seen in play), and
+  each requester asks in one section (two sections of one item doubled the ask).
+- The spine upgrade split in two (spine red i5, second column i6), and the trunk's red in two
+  halves (m3 the head and the stretch to the sinks' first split, m5 the rest with the gear
+  belts); a new mall stage for the stock raise (m4): 10 iron parts, 6 mall parts.
+- Only what carries more than a yellow belt turns red: the spine to its split before the
+  widening, the second column's collector from the widening (`cbelt2`), the smelter's quads above
+  15/s (not at 15), and the second line's ore, collector and leg stay yellow (10/s).
+- The ore route up to the widening is the player's (`ORE`).
+- The widening's taking up comes after the stage is built.
+- Out files of the old stage names (i5m1, i6m2, i7m3, i8m3, i8m4, i9m4 and their pictures) deleted.
