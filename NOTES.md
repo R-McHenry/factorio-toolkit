@@ -174,6 +174,7 @@ Decisions:
 - `efd293c` (Rory, here, 12-14: "fk circuits is something you can take and clean up") the uncommitted edit that stood in `fk\circuits\wires.py` with its test, written by another session, taken and committed: a wire end names a Stack's cells by index (`s[k].p`, `s[-1].p`, `s[*].p`), one of the gaps queued by card 0030. Y4 already says it in SPEC. Its circuit tests pass. The swap rule (X11) in `fk.api` is still queued from that card.
 - `f2bde78` s, pass 55, Rory's port model built as one form. PROPOSALS: M16's new sentences, M14 and S2 reworded. A belt port at a box's edge is a `Connector` on that edge; the stand-in belts laid at a cut (`~part/jN`) and the end read from the player's carrier across the edge are deleted. What it found about the old form: the search already ended one-sided ports at the near cell pointing across; only the cut at a boxed port laid a fixed straight piece on each side, and that one thing caused the one-cell clash, the forced straight cell outside a port and the failure of pairs through a port. The judge consulted no port where both sides are laid; nothing changed there. With no case written: one cell between two ports is one belt; zero gap lays nothing where the ports kiss and is refused naming both where they do not; a route may turn on the cell outside a port; a lane pair crosses as one belt, the designs needing no pair port. CORPUS (the worker's run, all 35 at every round): bay-blubay, chain-bluchain, bay-pmbay complete as originally written; chain-yelchain and bay-yelbay complete at round 2, bay-purbay at round 5 (all three were short). NOT COMPLETE: bay-efbay and bay-pubay as originally written (complete at round 5 in their swept form): the corridor now works, but the south copy's west feeds need an underground under a neighbouring belt in a three-cell pocket and the search does not find it; under the old forced straight cell those routes ran as a parallel bundle. Eleven more entries keep their round with changed layouts. Round 1 lays fewer pieces in bays and chains: a lane partner now fails with its pair when the shared belt is removed for needing underground. STILL OPEN: the shut-box rule on groups with the player's route pieces; fluid groups (the same connector with a pipe is what the model implies); `_split` still reads a port's inside cell to decide whether the module's own belts carry the inside part; the router's lane readings still read the belt across a connector to choose a lane (four suites fail without). FOUND: a chest consumer inside a boxed module fed by a chest source at the top judges 0/s though the route is laid; the mirrored design judges complete. Suite here: 1943 tests OK. [Pass 55]
 - `8ce0f22` s, pass 56. PROPOSAL: a sentence added to A4. (1) Card 0037 is met: all five designs are back as written and complete at their rounds. bay-efbay and bay-pubay were short from a pass 55 fault, NOT a search limit (pass 55's "three-cell pocket" explanation was wrong): the search's box used to take in each port's stand-in cell; a connector stands on nothing, so a port's outside cell could fall outside the box. The cells either side of every connector now count. bay-ldsbay went from 4 not routed + 6 unresolved to 2 unresolved. Every other entry byte-identical. (2) The judge asymmetry: where no consumer of a net states a figure the judge had no sinks and read 0/s; they now take what comes; the design, its half turn and its mirror judge alike. NOT DONE, each a pass of its own: (a) boxed ports where the module's own belts do not carry the inside part whole are left UNCUT, so the group is laid whole across the box and the box is not shut there: 24 corpus entries have such crossings (every Literal cell and stack chain; bay-blubay 522, bay-ldsbay 484, bay-pubay 416, chain-bluchain 261 at round 5). Needs: cut every boxed port and read each inside part alone. (b) the lane readings still read the standing belt across a connector (the lane stop follows leftovers along the module's own line; which lanes a line's hands fill: a furnace line fills one lane of a port declared whole): the worker's verdict is that these need what stands, not the port's word. (c) fluid groups and groups with the player's route pieces under the shut-box rule. Suite here: 1945 tests OK. [Pass 56]
+- `eac4db4` s, pass 57. PROPOSALS: M14 and M16 gain sentences; a new warning `port-twice`. Every boxed port is cut whatever stands on its inside cell; each inside part is read on its own side: carried by the module's own pieces lays nothing, else it is routed inside the box from its connector. Lane readings that need a standing belt are made by the inside part and handed across; the outside part reads only what was handed or the port's declared lane form. Fluid ports are connectors and fluid groups are cut at boxed ports. Seeded groups are cut and shut like any other; a seed goes to the part whose box holds it. CORPUS (the worker's run, all 35 at every round): every entry keeps its first complete round except SMELTER-STACK, round 2 to none: its `SmeltPair` writes `ore_in, fuel_in` and `ore_out, fuel_out` twice (north and south edges); elaboration keeps only the last, so the north feed had no port and the entry was complete only by a route entering the box where no port is. A fault in the design, shown by the rule; being fixed in the design. Fifteen entries keep their round with changed piece counts. Suite here: 1949 tests OK. The story is not rebuilt on any of this. [Pass 57]
 
 ## Shape
 
@@ -4565,3 +4566,74 @@ Every other entry byte-identical (layouts, verdicts, findings).
 
 **Suite**: 1945 tests, OK at the end (the test map regenerated after). Files: `fk\router\ground.py`,
 `fk\judge\flow.py`, `SPEC.md` (A4), two new tests, this section.
+
+## Pass 57: every boxed port cut; fluid connectors; seeded groups shut
+
+Brief: (A) cut every boxed port, each inside part read alone in its box, `shared_ends` as one
+connector key, the lane readings each made by the part on its own side; (B) fluid groups cut at
+boxed ports, a fluid end a connector; (C) seeded groups cut and shut, a part never laying on a seed.
+Offline, no game, no git writes. Scratch `scratchpad\p57\` (`basetree`/`base` = HEAD frozen at the
+start; `afterC`/`C` = this pass, all three; `A`, `B` the intermediate runs; `cmp_C.txt`).
+
+**(A) Built.** `ends._cut_modules` cuts every boxed port whatever stands on its inside cell (the
+skip "the player's piece there" is gone). `ends._split` reads each inside part on its own side: the
+module's own pieces carry it -> nothing laid; a hand from their line is missing -> a hand (as
+before); otherwise, where the port's module states an area, the inside part is routed inside the
+box from its connector (it was: the whole group laid across the box). The inside part's route
+starts from the module's own one-cell belt on the port's inside cell where one stands
+(`ends._module_piece`, an S3 carrier end): the inside part reading its own side. `_carried` counted
+a belt the part's own machines load as reaching a port (a stack cell whose items leave by its out
+port only); without it every chained stack cell read "not carried". The pairs, `shared_ends` and
+the lane stop: two lane nets at one edge are two connectors, one key (`shared_ends` reads nothing
+across now). Where a part starts at a module's out port on one lane whose other lane is an out port
+of the same module that no net outside takes from, it holds its lane and stops the other
+(`lanes.connector_stops`, from the ports as declared). The connector's port node feeds the belt
+across it as the belt graph would (straight, a belt's side, an underground's side: a lane stop),
+`connect._port_joints`. Tests: `tests\test_router_p57_cut_every_port.py`.
+Which side makes each lane reading that still needs a standing belt: the inside part, at its cut
+(`ends._split`'s `handed`: the module's belt at each port and its own machines that load the line),
+handed across the connector; the outside part's readings (`lanes._across`, `_belt_end_loads`,
+`_driver_lanes`, `_whole_belt_share`, `lane_stops`' entries) read only what was handed for that
+connector's ports, never the far cell. Where the inside part is routed (not the module's own
+pieces), nothing is handed and the outside part reads the connector's declared lane form only.
+
+**(B) Built.** A fluid edge end is a connector (`Connector.fluid` = the item): `fluid_route.
+_lit_port_box` gives a box on the far cell with one connection across onto this side's cell, `_ends`
+and `_world` take it with nothing standing; two nets' pipes either side of a connector's edge meet
+on purpose (`_World.xcon`; without it the middle part of a cut gas net could not lay its first pipe
+beside the outer part's last). `fluid_route.port_edges` returns the fluid connectors, threaded in
+the carrier graph by `connect._fluid_port_joints`. Fluid groups are cut at boxed ports like belts.
+Where a pipe of the player's stands on this side's cell by the edge, the route goes on from that
+pipe's network (`ends._pipe_network_end`, S3; factored out of `_pipe_continue`). The machine-box end
+of a fluid port on a machine's edge (it read the machine across the edge) is gone. Test in the same
+file (the lubricant cell: the outside part lays nothing in the box).
+
+**(C) Built.** Reproduced on a minimal design (a seed of the joined net standing inside the module's
+box; the group failed with a spill): the seed went to the search under the group's name, i.e. to
+the OUTSIDE part. Now a seeded group is cut and shut as any other (`seeded_groups`, `_unshut`,
+`only_standing` deleted) and each seed goes to the part whose box holds it (innermost module area;
+the outermost part otherwise), named by that part (`problem.pose`). Test in the same file. The
+story was not rebuilt (its outputs are from an older tree; the minimal design shows the fault).
+
+**Also.** `fk\design\elaborate.py`: a port written twice in one module (a second place under a name
+already a port) is a warning finding `port-twice` (M16); only the place written last stands.
+
+**Corpus** (`base` -> `C`, every entry x round 1-5): every first complete round held but one.
+smelter-stack 2 -> none: WORSE, cause: its `SmeltPair` writes `port ore_in, fuel_in` (and `_out`)
+twice, at its north and south edges; elaboration keeps the south edge only, so the north feed belt
+has no port. It was complete only because the group was laid whole and its outer route entered the
+first cell's box at the north line where there is no port, which M14 forbids; cut at the one port,
+the inside part (the north furnace's feed) is not carried from it and cannot be routed. The new
+`port-twice` finding names the four ports; the fix is the design's (a name for each edge). Not
+patched. Pieces at the first complete round (base -> C): bay-blubay 2245 -> 2266, bay-efbay 1466 ->
+1461, bay-grnbay 711 -> 731, bay-pmbay 1188 -> 1196, bay-pubay 1859 -> 1906, bay-purbay 1283 -> 1271,
+bay-rfbay 1440 -> 1459, chain-bluchain 701 -> 705, chain-grnchain 180 -> 188, chain-pmchain 303 ->
+298, chain-puchain 497 -> 494, chain-purchain 375 -> 369, chain-rfchain 559 -> 546, mod-engmod 139 ->
+134, mod-redmod 240 -> 242; bay-ldsbay short both (r5 1616 -> 1650, 2 unresolved both); bay-redbay
+and chain-redchain finding text only. Byte-identical: the balancers, bus-4-hand, bus-4-routed, the
+hourglasses, sushi-red, bay-yelbay, chain-yelchain. Intermediate: with (B) before `xcon`, five
+entries lost their round (a cut gas net's middle part could not start beside the outer part's pipe).
+
+**Suite**: 1949 tests OK (53 skipped) at the end (test map and API doc regenerated last). Tests changed for signatures:
+`test_router_p40_bus_parts` (spy takes keywords), `test_router_pass25_pair_two_feeds` (stub takes
+`flat`).
