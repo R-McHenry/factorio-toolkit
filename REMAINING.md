@@ -176,5 +176,4 @@ Release features, in the order Rory set: core, then library, then build script, 
 over them all before testing and tuning. Core: tech-cost facts, space-platform facts and
 placement, catalog tools for another mod set (pass 48, running). Library: combinator modules
 for stock against a bill and for makers and sinks gated on stock. Build script: a module built
-and tested alone, net edits on paper, turn and golden checks; bills and quality calculators are
-undecided. The table: `C:\Users\Admin\zybo\factorio-design\assessment-20261213\V5-FEATURES-WHERE-THEY-LIVE.md`.
+and tested alone, net edits on paper, turn and golden checks, bills and raw cost (one module), a quality calculator. The table: `C:\Users\Admin\zybo\factorio-design\assessment-20261213\V5-FEATURES-WHERE-THEY-LIVE.md`.
