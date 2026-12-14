@@ -25,9 +25,12 @@ All cells are relative to the entity's origin cell (``fk.geom.cells``) and facin
 These are facts for the script and for the ground check the script calls (Z9): nothing here
 reads a game or a terrain file.
 
-Not measured: whether the game refuses (or removes the entity for) foundation laid later into a
-thruster's or collector's empty cells (the prototype's rules say ``remove_on_collision``), and
-the platform's rules for laying foundation only next to what stands.
+- **Foundation laid later.** Foundation is laid only where it touches foundation already laid
+  (``foundation_laid``: a cell joined by no chain of cells is an island, as the paste's
+  ``fk/game/lua/foundation.lua`` finds it). Foundation laid into a thruster's or collector's
+  empty cells removes it: its tile rules read from the game say ``remove_on_collision``
+  (``foundation_over_rule``). That field is read; the removal itself is not measured in a
+  running game.
 """
 from __future__ import annotations
 
@@ -37,7 +40,8 @@ from . import pack as _pack
 
 __all__ = ["load", "FOUNDATION", "EMPTY", "HUB", "properties", "conditions", "unmet",
            "allowed_on", "platform_only", "planet_only", "edge_rule", "turns", "starter_foundation",
-           "stands_on_empty", "refusals", "foundation_over_rule"]
+           "stands_on_empty", "refusals", "foundation_over_rule", "foundation_laid",
+           "removes_on_collision", "removed_by_foundation", "SIDES"]
 
 FOUNDATION = "space-platform-foundation"
 EMPTY = "empty-space"
@@ -176,9 +180,78 @@ def refusals(name: str, cell, d: int, footprint, *, empty=frozenset(), props=Non
     #       surface refusal; a belt over empty space an empty-space refusal
 
 
+#: the four cells beside a cell (sides, not corners)
+SIDES = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def foundation_laid(standing, cells) -> tuple:
+    """What a platform lays when foundation is asked on ``cells`` with ``standing`` the
+    foundation already there: (laid, had, islands), each a frozenset of cells. A platform lays
+    foundation only where it touches foundation already laid, so a cell asked for is laid when a
+    chain of cells asked for (sides, not corners) joins it to standing foundation; one joined by
+    no chain is an island and gets nothing. The rule ``fk/game/lua/foundation.lua`` follows for a
+    paste (K26), here with no game."""
+    # TEST: K26 Z7 tests/test_facts_p62_platform.py the islands the paste's Lua reports
+    standing = frozenset(map(tuple, standing))
+    cells = frozenset(map(tuple, cells))
+    had = cells & standing
+    new = cells - standing
+    reached = {c for c in new if any((c[0] + dx, c[1] + dy) in standing for dx, dy in SIDES)}
+    todo = list(reached)
+    while todo:
+        x, y = todo.pop()
+        for dx, dy in SIDES:
+            n = (x + dx, y + dy)
+            if n in new and n not in reached:
+                reached.add(n)
+                todo.append(n)
+    return frozenset(reached), had, new - frozenset(reached)
+
+
+def removes_on_collision(name: str) -> bool:
+    """Whether the game removes a standing ``name`` when a tile is laid against its edge rule:
+    every one of its ``tile_buildability_rules`` read from the game carries
+    ``remove_on_collision`` (``platform.json``, ``prototype_rules``). False for an entity with no
+    edge rule."""
+    r = load()["edge_rules"].get(name)
+    if r is None:
+        return False
+    rules = r.get("prototype_rules") or ()
+    return bool(rules) and all(bool(x.get("remove_on_collision")) for x in rules)
+
+
 def foundation_over_rule(name, cell, d, tile_cells):
-    """Whether laying foundation on ``tile_cells`` beside a standing ``name`` is refused by the
-    game or removes the entity (the prototype's rules say ``remove_on_collision``)."""
-    # STUB: measure in the game: a thruster and a collector standing, then foundation laid (by a
-    #       player's tile ghost and by a paste) into their empty cells; record refused or removed
-    raise NotImplementedError("foundation laid into an edge rule's empty cells is not measured")
+    """What laying foundation on ``tile_cells`` does to a standing ``name`` at origin ``cell``
+    facing ``d``: ``(outcome, cells)``, ``cells`` the cells of ``tile_cells`` on its edge rule's
+    empty cells (relative to nothing: absolute cells, as ``tile_cells``), ``outcome``
+    ``"removed"`` where those cells are not empty and the game's prototype says the entity is
+    removed on such a tile (``removes_on_collision``), ``"refused"`` where it says not (the
+    prototype's default: the tile is not laid; no entity read has it), ``None`` where no cell is
+    hit or ``name`` has no edge rule.
+
+    Read from the game: the ``remove_on_collision`` field of the thruster's and the asteroid
+    collector's tile rules (both true). Not measured: a tile ghost or a paste laying foundation
+    there in a running game (``tools/read_platform.py`` would need that read added)."""
+    # TEST: Z9 tests/test_facts_p62_platform.py foundation into a thruster's exhaust removes it;
+    #       beside its body it does nothing
+    rule = edge_rule(name, d)
+    if rule is None:
+        return None, frozenset()
+    x0, y0 = cell
+    empty_cells = {(x0 + x, y0 + y) for x, y in rule[1]}
+    hit = frozenset(map(tuple, tile_cells)) & empty_cells
+    if not hit:
+        return None, frozenset()
+    return ("removed" if removes_on_collision(name) else "refused"), hit
+
+
+def removed_by_foundation(standing, laid) -> tuple:
+    """The standing entities foundation laid on ``laid`` removes (``foundation_over_rule``):
+    ``standing`` is ``(key, name, cell, d)`` rows -> ((key, outcome, cells), ...), in key
+    order."""
+    out = []
+    for key, name, cell, d in sorted(standing, key=lambda r: r[0]):
+        outcome, cells = foundation_over_rule(name, tuple(cell), d, laid)
+        if outcome:
+            out.append((key, outcome, cells))
+    return tuple(out)

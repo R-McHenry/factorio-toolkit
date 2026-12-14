@@ -439,6 +439,14 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
             if job.goal_lane_soft:
                 job.goal_lane_soft = {g: out.get(k) for g, k in job.goal_lane_soft.items()}
     _lane_asks(flat, cat, out)
+    # P2, N2 (pass 61): one lane of the tier each net is laid at (``NetSpec.lane_cap``), for the
+    # search's lane counts (``_lane_cap``); a lane pair's belt at the faster of its two (retier)
+    caps = {n: fn.lane_cap for n, fn in flat.nets.items() if getattr(fn, "lane_cap", None)}
+    for key in list(getattr(flat, "pairs", None) or {}):
+        got = [caps.get(m) for m in fkpmod.net_names(key) or ()]
+        if got and all(got):
+            caps[key] = max(got)
+    ctx.lane_caps = caps
     for net, job in out.items():
         if job.skip is not None or job.fluid or _abuts(job):
             continue
@@ -1842,7 +1850,16 @@ def _settle_leaves(cat, laid, ents, also=frozenset(), allow=frozenset()):
 
 
 # -- one net on both lanes (2.0.54) ----------------------------------------------------------------
-def _lane_cap(cat):
+def _lane_cap(cat, net=None, ctx=None):
+    """Items/s one lane of ``net``'s belt holds in the search: the lane of the tier the script
+    named for it (``RouteCtx.lane_caps``, P2, N2; pass 61), else the lowest tier's. The search
+    lays the lowest tier's pieces and ``retier`` makes them the named tier, so a belt's lanes
+    hold the named tier's flow: counted at the lowest tier's, a fast belt's sixteen drivers of
+    1.4/s filled both lanes past 7.5/s, and the rest went on any lane (eleven on one, 15.4/s)."""
+    if net is not None and ctx is not None:
+        got = (getattr(ctx, "lane_caps", None) or {}).get(net)
+        if got:
+            return got
     from .lanes import lane_rate
     return lane_rate(cat, "transport-belt")
 

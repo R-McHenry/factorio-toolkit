@@ -43,7 +43,7 @@ class NetSpec:
         self.stated, self.intermittent = {}, set()
         self.any, self.mode, self.level, self.straight = False, None, None, False
         self.when, self.group, self.chain, self.hold = None, None, None, False
-        self.lane_cap = None            # the lane a wide net is dealt out at (P2), None: the lowest tier
+        self.lane_cap = None            # one lane of the tier the net is laid at (P2), None: the lowest tier
 
     @property
     def sushi(self):

@@ -110,6 +110,12 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         if lg is None:
             lg = lanesmod.build(g, cat, flat)
         found += sushi_ends(design, flat, find_ends(g, flat, lg, cat).rows, cat)
+    if only is None and scopemod._sorts(flat.layout):
+        # F1 (pass 62, measured): a lane a filtered splitter stops is a finding naming the
+        # splitter, its lane and the item; the nets on that lane are graded without it
+        if lg is None:
+            lg = lanesmod.build(g, cat, flat)
+        found += _stopped_findings(lg)
     stray = []
     if only is None:
         # F1: a turned pair no net of the design is named on (the player's pieces with no net):
@@ -352,6 +358,21 @@ def _turned(g, fn) -> list:
         return []
     names = set(fn.parts) | {fn.net}
     return [(a, b) for a, b in g.facing if names & (_end_nets(g, a) | _end_nets(g, b))]
+
+
+def _stopped_findings(lg) -> list:
+    """The ``filter-stops`` findings: each splitter lane its filter stops (``lanes.stopped``)."""
+    # TEST: F1 tests/test_judge_p62_splitter_filter.py
+    out = []
+    for (key, lane), item in sorted(lanesmod.stopped(lg).items()):
+        n = lg.graph.nodes[key]
+        side = {"L": "left", "R": "right"}[lane]
+        out.append(Finding(
+            "filter-stops", f"{n.cell[0]},{n.cell[1]}",
+            f"{key} sends {item} out on its filter's side, where nothing takes {item}: it waits "
+            f"at the splitter and stops the {side} lane behind it, every item on that lane with "
+            "it (the other lane runs on)", step="judge"))
+    return out
 
 
 def _turned_finding(g, a, b, where, cls=""):

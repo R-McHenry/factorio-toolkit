@@ -111,6 +111,10 @@ class RouteCtx:
     #: sealed unit's ports as the design asks (``route._thru``), for the nets with a machine
     #: driver beside them: a through belt a cell adds to (``lanejob.thru_of``)
     thru: dict = field(default_factory=dict)
+    #: pass 61 (P2, N2): {net: items/s one lane of the tier the script named for it}, what the
+    #: search counts a lane of its belt to hold (``route._lane_cap``); a net not here: the
+    #: lowest tier's lane
+    lane_caps: dict = field(default_factory=dict)
     costs: dict = field(default_factory=lambda: dict(_steiner.COSTS))
     lane_costs: dict = field(default_factory=lambda: dict(_ls.COSTS))
     ug_tiers: tuple = UG_TIERS

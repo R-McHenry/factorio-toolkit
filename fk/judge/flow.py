@@ -195,9 +195,12 @@ def _solve(lg, ok, sources, sinks, reserved, caps):
         res[(u, v)] += c
     nodes = lg.nodes
     live = {nid for nid in nodes if nid in ok or nid in src_nodes or nid in snk_nodes}
+    # F1: a filtered splitter's outputs pass only the items its filter sends there
+    items = getattr(ok, "items", None)
+    lets = lanesmod.lets
 
     def passes(e):
-        return (e.dst in live
+        return (e.dst in live and lets(e, items)
                 and not (nodes[e.src].kind == "machine" and e.src not in src_nodes)
                 and not (nodes[e.dst].kind == "machine" and e.dst not in snk_nodes))
     # only what the sources can come to is built (pass 46): every augmenting path and the cut

@@ -209,7 +209,7 @@ def thru_of(cat, job, ctx):
     if not thru:
         return None
     own = sum(ctx.need.get((job.net, key, "out"), 0.0) for key in dict(job.sources))
-    cap = routemod._lane_cap(cat)
+    cap = routemod._lane_cap(cat, job.net, ctx)
     eps = 1e-9
     if not own or thru + own <= cap + eps or thru > cap + eps or own > cap + eps:
         return None
@@ -279,7 +279,8 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
                     direct=not both if direct is None else direct,
                     standing={me: standing} if standing else None,
-                    puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
+                    puts=puts, cap=routemod._lane_cap(cat, net, ctx),
+                    far_last=_far_last(job, ctx, delta),
                     mines=mined,
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
     lj.any_ids = frozenset({me}) if getattr(job, "any", False) else frozenset()
@@ -568,7 +569,8 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False, port_lanes
         return None, options
     rates = dict(job.rates)
     lj = ls.LaneJob(nets, starts, sources, goals, hands=hands, hands_of=hands_of, rates=rates,
-                    cap=routemod._lane_cap(cat) if rates else None, arms=ctx.arms, puts=puts,
+                    cap=routemod._lane_cap(cat, job.net, ctx) if rates else None,
+                    arms=ctx.arms, puts=puts,
                     far_last=_far_last(job, ctx, delta), mines=mined, straight=straight,
                     standing={A_: standing} if standing is not None and k != "pair" else None)
     # exp10: the ids whose net is `any` (each driver reaches a consumer, not every one)

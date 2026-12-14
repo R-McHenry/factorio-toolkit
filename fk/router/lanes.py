@@ -378,6 +378,14 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
     return out
 
 
+def _belt_ends_apart(ends, belt_ends) -> bool:
+    """Has the net more than one belt end among its drivers and more than one among its
+    consumers (N3: belts a balancer joins)?"""
+    drv = sum(1 for c, _k, _its in ends if c.role == DRIVER and id(c) in belt_ends)
+    con = sum(1 for c, _k, _its in ends if c.role != DRIVER and id(c) in belt_ends)
+    return drv > 1 and con > 1
+
+
 def _patched(car, net):
     """Was group ``net`` handed to the search as a patch (its own, its lane pair's, or its split
     lanes')?"""
@@ -490,10 +498,18 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
                 one = g.total * (1.0 - whole)
                 fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)),
                                    int(math.ceil(one / lane_rate - 1e-9)))
-            # P2: the belts are dealt out at the lane of the tier the script named, the
-            # tier the width was reckoned at (``retier`` lays it); the search's own lane is
-            # the lowest tier's
-            fn.lane_cap = lane_rate
+        if eff.width and fn.mode == "balance" and fn.width <= 2 and lane is None \
+                and not getattr(g, "sushi", False) and _belt_ends_apart(ends, belt_ends):
+            # N3 (pass 61, decided here): a `balance` net with belt ends on both sides, more
+            # than one on each, is joined by a balancer even where its flow fits one belt of
+            # the named tier: two belts at least. On one belt there is no balancer, and the
+            # search lays a balance net no splitter of its own (``lanejob.build``), so it
+            # could reach one consumer belt end only (bus-4-routed's bus at express: 45/s on
+            # four belts in, four out, one express belt by N2: "nowhere to start from"; laid as
+            # two belts at fast)
+            # TEST: N3 P2 tests/test_router_p61_named_lane.py the bus at express is laid
+            #       through a balancer and complete
+            fn.width = 4
         if eff.lanes:
             lns = {c.lane for c in g.conns if c.lane}
             fn.lane = lns.pop() if len(lns) == 1 else None
@@ -508,6 +524,13 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
                        for c, _k, _its in ends)
             fn.lane = lane if held else None
     for fn in fns.values():
+        # P2, N2 (pass 61): the lanes are counted at the tier the script named, the tier the
+        # width was reckoned at and ``retier`` lays: a wide net's belts are dealt out at it
+        # (``ribbons``), and the search fills a belt's two lanes evenly up to it (the search
+        # lays the lowest tier's pieces, but its lanes hold what the named tier's hold)
+        # TEST: N2 P2 tests/test_router_p61_named_lane.py sixteen hand drivers of 1.4/s on one
+        #       fast belt go eight a lane, no lane over 15/s
+        fn.lane_cap = lane_rate
         flat.nets[fn.name] = fn
     out.groups[g0.name] = g0
     out.chosen[g0.name] = out.chosen.get(g0.name, ()) + tuple(chosen)

@@ -15,10 +15,12 @@ platform at all) is answered by ``fk.facts.platform`` and by the ground check th
 """
 from __future__ import annotations
 
+import dataclasses
+
 from ..facts import platform as _platform
 from .file import Terrain
 
-__all__ = ["ground", "foundation", "empty_space"]
+__all__ = ["ground", "foundation", "empty_space", "with_foundation"]
 
 
 def ground(foundation_cells, box=None, *, surface: str = "platform",
@@ -56,3 +58,20 @@ def foundation(terrain) -> frozenset:
     off = set(terrain.blocking()) | set(terrain.ungenerated)
     return frozenset((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
                      if (x, y) not in off)
+
+
+def with_foundation(terrain, cells) -> tuple:
+    """The ground after foundation is asked on ``cells`` (a paste's footprint, K26), with no
+    game: ``(terrain, islands)``. The cells a chain of cells joins to the foundation already
+    there are laid (no longer empty space); the rest are islands, which a platform never lays
+    (``fk.facts.platform.foundation_laid``, the rule the paste's ``foundation.lua`` follows).
+    A terrain with no empty space (a planet's) comes back as it is, with no island."""
+    # TEST: K26 Z7 tests/test_facts_p62_platform.py the ground the paste leaves, islands and all
+    empty = empty_space(terrain)
+    if not empty:
+        return terrain, frozenset()
+    asked = frozenset(map(tuple, cells))
+    laid, _had, islands = _platform.foundation_laid(foundation(terrain), asked)
+    blocked = dict(terrain.blocked)
+    blocked[_platform.EMPTY] = empty - laid
+    return dataclasses.replace(terrain, blocked=blocked), islands

@@ -49,6 +49,44 @@ def splitter_count(layout, net):
     return sum(1 for e in layout.route_of(net) if e.name.endswith("splitter"))
 
 
+def _stands_whole(layout, fname, net="plates"):
+    """Does the balancer of ``fk/facts/data/balancers/<fname>`` stand whole in ``net``'s route,
+    at one offset and quarter turn, each row's piece kind (any tier) and direction?"""
+    import os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fk",
+                        "facts", "data", "balancers", fname)
+    head = {"N": 0, "E": 1, "S": 2, "W": 3}
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if not line or line.startswith("positions"):
+                continue
+            w = line.split()
+            rows.append((w[0], float(w[1]), float(w[2]), head[w[3]]))
+    c = cat()
+    route = list(layout.route_of(net))
+    pieces = {(frozenset(layout.cells(c, e)), layout.dir(e)): e for e in route}
+    for r in range(4):
+        tpl = []
+        for name, x, y, h in rows:
+            for _ in range(r):
+                x, y = -y, x
+            hh = (h + r) % 4
+            tpl.append((name, frozenset(c.tiles(name, x, y, hh * 4)), hh * 4))
+        first = next(t for t in tpl if t[0] == "splitter")
+        for s in route:
+            if not s.name.endswith("splitter") or layout.dir(s) != first[2]:
+                continue
+            cells = sorted(layout.cells(c, s))
+            dx = cells[0][0] - min(first[1])[0]
+            dy = cells[0][1] - min(first[1])[1]
+            if all((e := pieces.get((frozenset((x + dx, y + dy) for x, y in tc), dr)))
+                   is not None and e.name.endswith(name) for name, tc, dr in tpl):
+                return True
+    return False
+
+
 def malformed(layout):
     return [f.msg for f in invariants(layout, cat())]
 
@@ -81,8 +119,13 @@ class BalanceLane(unittest.TestCase):
         from fk.router.search import widebal
         plain = sum(1 for row in widebal.template(2, False, False) if row[0] == "splitter")
         self.assertGreaterEqual(splitter_count(r.layout, "plates"), plain)
-        self.assertLess(splitter_count(r.layout, "plates"),
-                        splitter_count(self.mix[2].layout, "plates"))
+        # the lane-mixing balancer (b2-mix) stands whole in the mix route and nowhere in the
+        # plain one (pass 61: was "fewer splitters than the mix route", which a dealing belt's
+        # splitter beside the plain balancer can break, as tests/test_router_p26_balance_lane
+        # notes since pass 43)
+        self.assertTrue(_stands_whole(self.mix[2].layout, "b2-mix.txt"))
+        self.assertFalse(_stands_whole(r.layout, "b2-mix.txt"))
+        self.assertTrue(_stands_whole(r.layout, "b2.txt"))
 
     def test_N3_a_balance_lane_net_is_judged_complete(self):
         _d, _t, r, j = self.mix

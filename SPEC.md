@@ -187,14 +187,18 @@ Rails are not covered.
   items, pipes for fluid. An inserter is a route piece like a belt. A net whose flow is more
   than one lane carries takes as many lanes, and belts, as its flow needs: the width is its
   total over what one belt of the tier it is laid at (P2) carries, rounded up. The drivers
-  gathered onto one belt fill its two lanes evenly.
+  gathered onto one belt fill its two lanes evenly, each lane counted at what a lane of that
+  tier carries.
 - **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
   `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
   consumer; a net of more than one belt under it has its belts joined by a balancer, tried from
   the smallest size that holds them, the first whose laying the judge finds meeting every ask
   kept, else the next size laid. At each size the small balancer (the fewest splitters) is
   tried first and kept where it lays and the judge finds every ask met; the throughput-unlimited
-  one is laid only where the small one finds no place or is judged short. Under `any`, how much carrier a driver is counted to bring when
+  one is laid only where the small one finds no place or is judged short. A `balance` net
+  with more than one belt end among its drivers and more than one among its consumers is laid
+  at two belts at least, joined by a balancer, where width is in the effort, even where its
+  flow fits one belt. Under `any`, how much carrier a driver is counted to bring when
   the net is sized is read from what stands: a belt end loaded on both lanes is a belt, and a
   belt end loaded on one lane, or a hand, is a lane.
 - **N4.** Every promise in parts 5 to 8 holds for every net, whatever carries it. The player
@@ -600,6 +604,7 @@ Rails are not covered.
 | inserter drop onto a lane that already carries items | the items coming along the lane go first: it delivers at most the lesser of its rate and the lane's room left past its drop |
 | inserter pick-up from a belt its route cannot fill | first come first served along the belt: each consumer, in the order items reach it, gets what still reaches it after those before it |
 | a net of several items its route cannot carry whole | each item's shortfall is shared first come over that item's own connections, never onto another item's |
+| splitter with a `filter` | the filter's item goes out only on the `output_priority` side (the left where none is set), every other item only on the other side, each keeping its lane. Where nothing on the filter's side takes its item, the item waits at the splitter and stops its lane behind it, every item on that lane with it; the other lane runs on (measured on 2.1.27: iron filtered left, copper on the same lane stopped after 57 plates, copper on the other lane ran on at its full 2.5/s) |
 | drill drop | the near lane |
 | pipes | no lanes |
 
@@ -1238,4 +1243,8 @@ the toolkit does not hold them.
   thruster's exhaust, the collector's mouth), as cells per direction. A check a script calls
   with the ground it hands over reports, as findings, each piece the game would not let stand on
   that ground: a surface condition, a footprint on empty space, a thruster's or collector's
-  cells, a cliff under a footprint. Without ground handed over it finds nothing (Z4).
+  cells, a cliff under a footprint. Without ground handed over it finds nothing (Z4). The
+  toolkit also answers, with no game, what foundation asked on given cells lays (the cells a
+  chain joins to standing foundation, as K26's paste does; the rest are islands) and which
+  standing thruster or collector it removes (foundation on its empty cells: the game's tile rules
+  for both say the entity is removed).

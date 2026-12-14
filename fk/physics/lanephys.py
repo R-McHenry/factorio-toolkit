@@ -32,7 +32,7 @@ from __future__ import annotations
 
 __all__ = ["LANES", "RULES", "left", "right", "near", "moves", "carry", "drop_lane",
            "turn_drop_lane", "mine_lane", "KEEP", "SIDE_RANK", "DROP_RANK", "CARRIERS", "fed",
-           "tile_mask", "mask_bit", "DIRS", "VIAS", "table", "entry", "STEM"]
+           "tile_mask", "mask_bit", "DIRS", "VIAS", "table", "entry", "STEM", "filter_side"]
 
 LANES = ("L", "R")
 KEEP = ("straight", "turn", "tunnel", "splitter")
@@ -66,6 +66,10 @@ RULES = {
                  "the outside lane",
     "mine": "a drill drops onto the near lane (in line: the right lane)",
     "pickup": "an inserter picks from both lanes",
+    "splitter_filter": "a splitter's filter: its item goes out only on the output-priority side "
+                       "(the left where none is set), every other item only on the other side, "
+                       "each keeping its lane; where nothing on that side takes its item, it "
+                       "waits and stops its lane behind it, the other lane running on",
 }
 
 
@@ -206,6 +210,13 @@ def mine_lane(drill_dir, belt_dir):
     of the tile towards the drill (in line: the right lane)."""
     side = (drill_dir + 8) % 16
     return "L" if side == left(belt_dir) else "R"
+
+
+def filter_side(output_priority):
+    """The output a filtered splitter sends its filter's item to (F1, measured on 2.1.27, pass
+    62): its ``output_priority`` side, the left where it has none; every other item goes to the
+    other side."""
+    return output_priority if output_priority in ("left", "right") else "left"
 
 
 def table():

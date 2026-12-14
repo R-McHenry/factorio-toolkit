@@ -51,7 +51,9 @@ def _moves(lg, v, ok=None):
     else:
         return []
     if ok is not None:
-        es = [e for e in es if e.dst in ok]
+        # F1: a filtered splitter's outputs pass only the items its filter sends there
+        its = getattr(ok, "items", None)
+        es = [e for e in es if e.dst in ok and lanesmod.lets(e, its)]
     return [(e.dst, 1.0 / len(es)) for e in es]
 
 
@@ -384,11 +386,27 @@ def _solid_reach(lg, flat_net, drivers, consumers):
     ok = lanesmod.usable(lg, flat_net.net)
     out = {}
     for d in drivers:
-        got = lanesmod.reach(lg, lanesmod.nodes_of(lg, d), ok)
+        starts = lanesmod.nodes_of(lg, d)
+        got = lanesmod.reach(lg, starts, ok)
+        sorted_ = flat_net.sushi and _sorting(lg, got)
         for c in consumers:
             nodes = lanesmod.nodes_of(lg, c)
+            if sorted_:
+                # N10, F1: on a sushi net a filtered splitter sorts by item, so each item the
+                # two have in common is followed on its own
+                common = (set(d.items) & set(c.items)) or set(d.items)
+                out[(d.port, c.port)] = bool(nodes) and any(
+                    n in lanesmod.reach(lg, starts, ok, items={i}) for i in common
+                    for n in nodes)
+                continue
             out[(d.port, c.port)] = bool(nodes) and any(n in got for n in nodes)
     return out
+
+
+def _sorting(lg, nodes) -> bool:
+    """Does a filtered splitter stand among ``nodes`` (an edge out of one sorts by item)?"""
+    out = getattr(lg, "out", None) or {}
+    return any(getattr(e, "items", None) is not None for v in nodes for e in out.get(v, ()))
 
 
 def _fluid_ends(lg, conn):

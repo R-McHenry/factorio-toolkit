@@ -319,10 +319,27 @@ class _Conns:
                     self.by_cell.setdefault(x, []).append(cs)
 
 
+def _sorts(layout) -> bool:
+    """Does a splitter of ``layout`` carry a ``filter`` (cached on the layout)?"""
+    got = layout.__dict__.get("_fk_sorts")
+    if got is None:
+        got = any("splitter" in e.name and e.attr("filter") for e in layout.entities.values())
+        try:
+            layout.__dict__["_fk_sorts"] = got
+        except (AttributeError, TypeError):
+            pass
+    return got
+
+
 def scoped(flat, layout, cat, fns, extra=()) -> Scope:
     """The scope of the flat nets ``fns`` on ``layout`` (see the module docstring)."""
     # TEST: J7 tests/test_judge_p46_scope.py a scoped reading equals the whole reading; a piece of
     #       another net's belt the net side-loads onto is in its scope; a far copy is not
+    if _sorts(layout):
+        # F1 (pass 62): a filtered splitter stops a lane where its filter's side takes its item
+        # to no consumer of it (``lanes.stopped``): that reads the item's consumers wherever they
+        # stand, so a layout with one is read whole
+        return None
     idx = index_of(layout, cat)
     home = flat.__dict__.get("_base", flat)          # the flattening this flat design shares
     conns = home.__dict__.get("_scope_conns")

@@ -73,10 +73,15 @@ def trace(lg, flat):
     machines = _machines(lg, flat)
     filters = lanesmod.filters_of(flat.layout)
     graph = lg.graph
+    halt = lanesmod.stopped(lg)
 
     def passes(e, label):
         dst, src = lg.nodes[e.dst], lg.nodes[e.src]
         mine = items.get(label, frozenset())
+        if mine and not lanesmod.lets(e, mine):
+            return False                    # F1: a filtered splitter sends none of it there
+        if e.src in halt:
+            return False                    # F1: the lane its filter stops carries nothing on
         if dst.kind == "inserter":
             flt = filters.get(dst.key)
             if flt:

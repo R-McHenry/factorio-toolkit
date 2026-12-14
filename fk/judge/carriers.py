@@ -37,6 +37,7 @@ A machine is an endpoint: reached, never passed through.
 from __future__ import annotations
 
 import functools
+import json
 import re
 from collections import deque
 from dataclasses import dataclass, field
@@ -127,6 +128,7 @@ class Node:
     arms: dict | None = None       # an inserter's own vectors: {"pick": "dx,dy", "drop": ...}
     filt: frozenset = frozenset()  # an inserter's item filter
     own: str = ""                  # the entity's own attribute (player | "")
+    sfilt: str | None = None       # a splitter's ``filter``: the one item it sorts (F1)
 
     @property
     def carrier(self) -> bool:
@@ -282,7 +284,8 @@ def _add_node(g, layout, e, cat):
         _priority(e) if kind == "splitter" else None,
         e.attr("resource") if kind == "mining-drill" else None,
         {k: e.attr(k) for k in ("pick", "drop") if e.attr(k)} if kind == "inserter" else None,
-        filt, e.attr("own") or "")
+        filt, e.attr("own") or "",
+        splitter_filter(e.attr("filter")) if kind == "splitter" else None)
     for t in tiles:
         if t in g.at:
             g.problems.append(f"{e.key}: cell {t[0]},{t[1]} is already {g.at[t]}")
@@ -299,6 +302,26 @@ def _priority(e):
     return got if any(got) else None
 
 # TEST: L1 F1 a splitter written output_priority=left is ranked by the judge
+
+
+def splitter_filter(value):
+    """The item a splitter's ``filter`` attribute names, or None. The attribute is the game's
+    blueprint field (L1): its JSON object (``{"name":"iron-plate"}``, a quality other than
+    normal written ``iron-plate@rare``), or the item's name as plain text."""
+    if not value:
+        return None
+    text = str(value).strip()
+    if text.startswith("{"):
+        try:
+            obj = json.loads(text)
+        except ValueError:
+            return None
+        name = obj.get("name") if isinstance(obj, dict) else None
+        if not name:
+            return None
+        q = obj.get("quality")
+        return f"{name}@{q}" if q and q != "normal" else str(name)
+    return text or None
 
 
 def _edge(g, a, b, via):

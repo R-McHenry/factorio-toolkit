@@ -16,7 +16,12 @@ another, built over ``fk.judge.carriers``' graph with the rules of ``lanephys``:
 - ``pickup``: an inserter picks from both lanes of a belt cell, or from a machine;
 - ``drop``: an inserter across a belt fills the far lane, in line the right lane, onto a turning
   belt the lane ``turn_drop_lane`` says; ``mine``: a drill drops onto the near lane;
-- a splitter's priorities (its ``input_priority`` and ``output_priority``) rank the edges into and out of its halves.
+- a splitter's priorities (its ``input_priority`` and ``output_priority``) rank the edges into and out of its halves;
+- a splitter's ``filter`` sorts by item (F1, measured): its item goes out only on the
+  ``output_priority`` side (the left where none is set), every other item only on the other side,
+  each keeping its lane (``LaneEdge.items``, read by ``lets``). Where the filter's side takes its
+  item to no consumer of it, the item waits at the splitter and stops its lane behind it, every
+  item on that lane with it; the other lane runs on (``stopped``).
 
 Capacities, in items/s: a belt or underground lane carries ``belt_lane_rate``; a splitter's lane
 node stands for both halves (twice that); an inserter moves one hand per swing
@@ -39,7 +44,8 @@ from . import carriers as carriersmod
 from .carriers import HOLDER_TYPES, lane_nets, net_names
 
 __all__ = ["LaneNode", "LaneEdge", "LaneGraph", "build", "contents", "reach", "nodes_of",
-           "usable", "boxes_of", "filters_of", "INF", "PASS_THROUGH"]
+           "usable", "Usable", "net_items", "lets", "stopped", "boxes_of", "filters_of", "INF",
+           "PASS_THROUGH"]
 
 INF = float("inf")
 _BELTS = frozenset({"transport-belt", "underground-belt", "splitter"})
@@ -70,6 +76,7 @@ class LaneEdge:
     rank: int = 0                  # priority at dst: lower is served first
     cap: float = INF               # items/s the edge carries: one half of a splitter's lane
     first: bool = False            # a splitter's preferred output: served before its other one
+    items: tuple | None = None     # a filtered splitter's output: ("only" | "but", item); None: all
 
 
 @dataclass
@@ -90,13 +97,13 @@ class LaneGraph:
         for v in self.nodes:
             yield from self.out.get(v, ())
 
-    def add(self, src, dst, via, rank=0, first=False):
+    def add(self, src, dst, via, rank=0, first=False, items=None):
         if src not in self.nodes or dst not in self.nodes or src == dst:
             return
         for e in self.out.get(src, ()):
             if e.dst == dst:
                 return
-        e = LaneEdge(src, dst, via, rank, first=first)
+        e = LaneEdge(src, dst, via, rank, first=first, items=items)
         # a splitter's lane node stands for both halves; what goes in or out of one half is one
         # lane of its tier (a splitter passes a lane's rate per side, whatever feeds it)
         for end in (src, dst):
@@ -143,6 +150,31 @@ def _priorities(g, a, b):
     if na.kind == "splitter" and na.prio and na.prio[1]:
         first = _half(g, a, b, True) == na.prio[1]
     return rank, first
+
+
+def _sorts(g, a, b):
+    """("only" | "but", item) of a belt edge a -> b out of a filtered splitter ``a``: its item
+    only on the ``output_priority`` side (the left where none is set), the rest only on the
+    other (F1, measured); None for any other edge."""
+    # TEST: F1 tests/test_judge_p62_splitter_filter.py
+    na = g.nodes[a]
+    item = getattr(na, "sfilt", None)
+    if na.kind != "splitter" or not item:
+        return None
+    half = _half(g, a, b, True)
+    if half is None:
+        return None
+    side = phys.filter_side(na.prio[1] if na.prio else None)
+    return ("only" if half == side else "but", item)
+
+
+def lets(e, items) -> bool:
+    """Does edge ``e`` let any of ``items`` through? Every edge does but a filtered splitter's
+    output (``LaneEdge.items``); ``items`` None asks for no item in particular."""
+    if e.items is None or items is None:
+        return True
+    kind, item = e.items
+    return any((x == item) == (kind == "only") for x in items)
 
 
 def _belt_speed_name(g, key):
@@ -217,8 +249,9 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
             if a in belts and b in belts:
                 rank, first = _priorities(g, a, b)
                 kind = "straight" if via == "belt" else "turn"
+                sorts = _sorts(g, a, b)
                 for la, lb, _r in phys.moves(kind)[0]:
-                    lg.add((a, la), (b, lb), kind, rank, first)
+                    lg.add((a, la), (b, lb), kind, rank, first, sorts)
         elif via == "ug":
             for la, lb, rank in phys.moves("tunnel")[0]:
                 lg.add((a, la), (b, lb), "tunnel", rank)
@@ -348,12 +381,38 @@ def boxes_of(lg, conn) -> tuple:
     return tuple(out)
 
 
+class Usable(set):
+    """The nodes a net may ride (``usable``), with the net's items (``items``, a frozenset, or
+    None where the flat design does not say): the edges a filtered splitter sorts let through
+    only what ``lets`` says."""
+    items = None
+
+
+def net_items(lg, net):
+    """The items of net ``net`` (a joined net's path), from the flat design; None without one."""
+    flat = lg.flat
+    if flat is None:
+        return None
+    canon = lg.canon
+    got = set()
+    for fn in flat.nets:
+        if canon.get(fn.net, fn.net) == net or fn.net == net:
+            for c in fn.connections:
+                got |= set(c.items)
+    return frozenset(got) if got else None
+
+
 def usable(lg, net) -> set:
     """The nodes net ``net`` (a joined net's path) may travel on: a lane its carrier names for
-    it or names no net for, an inserter that names it or no net, a machine, a hold."""
+    it or names no net for, an inserter that names it or no net, a machine, a hold; never a
+    splitter lane a filter stops (``stopped``)."""
     canon = lg.canon
-    out = set()
+    out = Usable()
+    out.items = net_items(lg, net)
+    halt = stopped(lg)
     for nid, n in lg.nodes.items():
+        if nid in halt:
+            continue
         if n.kind in ("machine", "hold") or n.nets is None:
             out.add(nid)
         elif net in {canon.get(x, x) for x in n.nets}:
@@ -361,10 +420,59 @@ def usable(lg, net) -> set:
     return out
 
 
-def reach(lg, start, ok=None) -> set:
+def stopped(lg) -> dict:
+    """{splitter lane node: item}: the lanes of a filtered splitter its item stops (F1,
+    measured): the item comes on that lane from a driver of it, and from the filter's side of
+    that lane it comes to nothing that takes it (a consumer of it, or a chest, which takes any
+    item: that is a leak, J1, not a stop), so it waits at the splitter and every item behind it
+    on the lane waits with it. Cached on the graph."""
+    # TEST: F1 tests/test_judge_p62_splitter_filter.py the filter side blocked stops its lane
+    got = lg.__dict__.get("_stopped")
+    if got is not None:
+        return got
+    out = {}
+    sorting = [(nid, e) for nid, n in lg.nodes.items() if n.kind == "splitter"
+               for e in lg.out.get(nid, ()) if e.items is not None and e.items[0] == "only"]
+    if sorting and lg.flat is not None:
+        drivers, takers = {}, {}
+        for fn in lg.flat.nets:
+            if fn.fluid:
+                continue
+            for c in fn.connections:
+                for item in c.items:
+                    (drivers if c.role == "driver" else takers).setdefault(item, set()).update(
+                        nodes_of(lg, c))
+        for nid, e in sorting:
+            item = e.items[1]
+            ahead = reach(lg, [e.dst], items={item})
+            if takers.get(item, set()) & ahead or any(_takes_any(lg, v) for v in ahead):
+                continue                    # its side takes it somewhere: a consumer, a chest
+            if nid in reach(lg, drivers.get(item, ()), items={item}):
+                out[nid] = item
+    lg.__dict__["_stopped"] = out
+    return out
+
+
+def _takes_any(lg, nid) -> bool:
+    """Is node ``nid`` a holder that takes whatever item it is given (a chest, a route's hold)?"""
+    n = lg.nodes[nid]
+    if n.kind == "hold":
+        return True
+    if n.kind != "machine" or lg.catalog is None:
+        return False
+    try:
+        return lg.catalog.kind(n.name) in PASS_THROUGH
+    except (KeyError, AttributeError):
+        return False
+
+
+def reach(lg, start, ok=None, items=None) -> set:
     """Every lane node items from ``start`` (nodes) can come to: along every edge, each lane as
     the physics says; a machine takes items in and passes none on (unless it is the start).
-    ``ok`` (a set of node ids or a function of one) limits what may be entered."""
+    ``ok`` (a set of node ids or a function of one) limits what may be entered; ``items`` (else
+    ``ok``'s own, a ``Usable``) limits the edges a filtered splitter sorts (``lets``)."""
+    if items is None:
+        items = getattr(ok, "items", None)
     if ok is not None and not callable(ok):
         allowed = ok
         ok = allowed.__contains__
@@ -379,7 +487,7 @@ def reach(lg, start, ok=None) -> set:
         if lg.nodes[v].kind == "machine" and v not in origin:
             continue
         for e in lg.out.get(v, ()):
-            if e.dst in seen or (ok is not None and not ok(e.dst)):
+            if e.dst in seen or (ok is not None and not ok(e.dst)) or not lets(e, items):
                 continue
             seen.add(e.dst)
             todo.append(e.dst)
