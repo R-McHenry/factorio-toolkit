@@ -78,7 +78,9 @@ measurement stays as data.
 on the same edges ("kissing"), each input net ending there with its own contract, the output a
 new net whose supply is what came in. It is the one explicit place nets become one. n inputs
 give a bus n belts wide, unbalanced; a balancer is the player's to place. It needs no new kind
-of end; it falls out of joining lane by lane.
+of end. As built, nets that meet at a module port are one joined net, the merge included: the
+judge names which input is short, and the verdict is the joined net's. Cutting nets at every
+module port is a possible pass of its own, with no date.
 
 **The router recognises what is already routed.** Before laying anything for a net it checks,
 by the loosest reach (each input lane connected to an output lane), whether the net is carried
