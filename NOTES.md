@@ -160,6 +160,7 @@ Decisions:
 - `997a933` s, cards 0035 and 0036 built. Api: `remove_net`, `remove_instance` (a net left empty stays until the script removes it), `quality_roll`, `qualities`, `module_effects`; B12 names the two removes. Scripts: `chests_to_net`, `undo_insert`, `undo_split_to_chest` leave nothing; `rename_net` as a helper; the quality calculator has no stub left (gears to legendary 1,211.72 with the api's roll). Pricing: `Rules(raw, fluid, machines, military, weights)` on every pricing call; every headline is two lines, the figures and "priced with: ..."; a resource priced 0 is named once with its amount ("357,720 crude-oil priced at 0"); defaults unchanged. Facts: the military weight changes no figure today (the technology facts carry no military effects, so nothing counts as military-only). `alone` measured in a game once (FurnCell): the plate pass-through got 1.189 of 1.190/s, the furnace made nothing because the stand-in at the plate input filled the belt its output drops on: a cell measured alone wants that input's rate set to 0. FOUND: `tests.test_w1` fails on the merged `fk\library\kit\kickoff.lua` (`e.destroy()` outside the write module); `tools\promises.py` does not search `scripts\`, so B22 shows as having no place.
 - `5b19534` (merge of branch `play`, built by the side session comparing fk with v5, on Rory's words to it recorded above). PROPOSALS: sentences in K16, K19, X14; new K25, K26. `game --file NAME WORDS` hands the Lua its words, and a NAME the plan's folder lacks is read from the library; `fk\library\spider.lua` and `platform.lua`; alerts and network stock in interval rows and looks, with the condition `alert KIND [NAME] [OP N]`; `on SURFACE` for writes and views, a platform paste laying foundation first; `fk\library\defence.fk` (GunTurret, LaserTurret, LandMine, MineStrip, MineBand). A CHANGE OF MEANING (K16): `have ITEM` is what the force's logistic networks hold now, read from the game, no longer made minus used. The story's plan writes its `have` waits as running totals, so the story's play is owed a rerun and probably each stage's own need. That session's live results (not rerun here): a defence plan from ghosts to 8 biters dead on mines; a platform paste built by the hub. Game facts it found: the kit force does not relay mines that go off until construction-robotics; robots do not fill the spider's requests until vehicle logistics. NOT DONE there: the record of what the toolkit laid is not keyed by surface. `tests.test_w1` failed on 17 lines of world-writing Lua (the kit, the spider, the platform, the foundation step); settled in `19dee3e` without a spec change: W1 already names the generic call (X14), which is what runs the library's Lua files, and the foundation Lua is sent by the write module; the test's list now says so. My reading, for Rory to overrule.
 - (merge of branch `pid-state`, the side session's) the planner-start fault found in pass 48b is fixed: `state.json` records the game's executable and a pid counts only while that executable runs it, so a reused pid neither holds the folder nor gets another program stopped. `stock.fk` gained a paragraph: `have ITEM` is a plan's look, the modules decide inside the running game.
+- `ed504fd` s, pass 46. PROPOSALS: J7's sentence on a net's reading; P2 and M14 reworded; the option names `cross` and `leave`. (1) SCOPED READINGS (Rory's re-aim): a net's reading takes its own pieces and what they meet, and gives what the whole layout gives; checked by reading both ways on 1960 corpus readings and 26 story readings, no difference; layouts, verdicts and findings byte-identical before and after on all 171 corpus tasks. Time at 8 copies of the chain module (wall / search / judge, s, under load): flat 636 / 87 / 535 -> 125 / 76 / 35; by script 368 / 11 / 346 -> 43 / 10 / 23. The cause was the flow network built over the whole layout for every net (192 s of 308 at 4 copies). NOT DONE: a carried verdict shared across pasted copies (the judge's figures follow key order, so two copies are not provably read alike; each copy's inside check is read in its own box, 2.1 s at 8 copies). (2) CARD 0033: new pieces at exactly the tier named, the row names both tiers, `api.standing_tier`, the judge says when the named tier is slower than what stands and the net is short; no corpus entry or story stage changes. (3) CARD 0032: a boxed module is shut both ways; `Options.cross` and `Options.leave` are the two exceptions. EIGHT CORPUS ENTRIES NO LONGER COMPLETE at any round: bay-blubay, bay-pmbay, chain-bluchain (a leg inside cannot reach inside its box), bay-efbay, bay-pubay (an outer net shut out of the copies' boxes), bay-purbay, bay-yelbay (a route would spill onto a copy's input), chain-yelchain (also a leak from a pair piece naming its partner's part: a fault, not fixed). A sweep of the corpus's boxes and ports is running. NOT BUILT for groups with the player's own route pieces (the story's ore2 broke with it: they keep pass 44's behaviour) nor for fluid groups (one crossing a box is still laid whole, quietly). FOUND, not fixed: `Layout.with_entities` is quadratic. Suite here: 1930 tests, OK but the test map (regenerated after). The story is not yet rebuilt on this tree. [Pass 46]
 
 ## Shape
 
@@ -4212,3 +4213,168 @@ after the seed.
 - The ore route up to the widening is the player's (`ORE`).
 - The widening's taking up comes after the stage is built.
 - Out files of the old stage names (i5m1, i6m2, i7m3, i8m3, i8m4, i9m4 and their pictures) deleted.
+
+## Pass 46: the judge's readings (2026-12-14)
+
+The brief (the judge's whole-layout readings were 87-95% of routing time at scale), re-aimed twice
+by the owner mid-pass: (1) scope the reading, not cache it ("the hierarchy is not respected ...
+the whole thing comes through each step"); (2) card 0033, the tier named is laid, slower than what
+stands or not; (3) card 0032, a boxed module is shut both ways, with two named exceptions. Offline
+only. Scratch: `scratchpad\p46\` (`headtree` = HEAD copy, `basetree` = HEAD + the two cards,
+`aftertree` = HEAD + every change of this pass; `before`/`base`/`after*` the corpus runs, every
+entry x round 1-5 as its own task, 7 lanes, `lanes.json`; `bytecmp.py` compares every layout's
+sha256 and every round's verdict and finding texts; `scale\hs.py` the scale case).
+
+**The profile** (cProfile, 4 copies flat, HEAD, the laptop busy): 308 s, of which the judge 245 s.
+`flow._solve` 192 s (2288 solves; 14.1 M `link` calls 96 s): every max-flow built the flow network
+over every node the net may ride in the WHOLE layout (every machine, every unnamed belt), and
+iterated every edge of the lane graph, though only what the sources reach can carry anything.
+`carriers.graph` 13.8 s (43 builds), `lanes.build` 8.3 s, `lanes.edges` 11.5 s. After the first
+step, two more showed: `Layout.with_entities` 36 s (it rebuilds `set(remove)` for every key:
+quadratic; `fk\layout` is not this pass's, found, not fixed; the judge no longer calls it) and
+`flatten` 5.8 s (0.14 s a question, a linear scan of the ask table per connection).
+
+**What was done.**
+1. The flow network is built over what the sources reach only (`flow._solve`): the reached nodes
+   are linked in the lane graph's own order, so every adjacency list of a node the search can
+   visit is the one the whole network gives (a link from a node the sources never reach carries
+   no flow, so its reverse residual is 0 and the search never follows it): the same augmenting
+   paths, flows, cuts and busy-lane rounds. Exact by construction; no key.
+2. **The scope (J7, `fk\judge\scope.py`).** A net's reading (`judge_net`, `net_met`,
+   `net_carried`, and the whole judge, which grades every net on its own scope) is built on a
+   sub-layout: the entities the judge's traversals pass through for that net (its own pieces, its
+   ends' entities; the trace of its items forward along every edge, a machine reached and not
+   passed; what it may ride, forward and backward from every end, through machines (the
+   first-come order passes machines); each consumer's feeds two steps back and each feed belt's
+   head; for a fluid net its whole pipe component), and their margin (everything that can have an
+   edge to or from them: the cells round, the inserters whose hands are on them, the drills
+   dropping on them, undergrounds and pipes-to-ground on their axis within reach both ways; the
+   cells round those and their hands' cells; the entities of every connection touching them; and
+   every entity sharing a cell with any of these). The traversals are made again on the
+   sub-layout's graph; where they reach past the passed-through set the scope grows, to a fixed
+   point. At the fixed point every node passed through has the edges and capacities it has on the
+   whole layout, so every traversal from the net's ends goes the same way and every figure is the
+   same. The one reading that is not a traversal: the busy-lane pass reads every inserter the net
+   may ride dropping onto a lane it may ride, anywhere; a far one (no flow reaches it) whose rate
+   onto its empty lane is above the lane's ("eager") still keeps the pass from settling in its
+   first round. Those are handed over as constants (`LaneGraph.ghosts`, from the whole layout's
+   index); the inserters next to the scope are read from the graph (their hands' cells are in it).
+   Debug check: `FK_JUDGE_SCOPE_CHECK=1` reads every scoped reading also on the whole layout and
+   raises `ScopeDiffers` where they differ.
+3. What is kept between readings, and why it cannot go stale:
+   - `scope._record`: an entity's type, cells, net words, hand cells and drop cell, by key, used
+     only when the stored entity object `is` the entity, its node `is` the node and the catalog
+     `is` the catalog. An entity is an immutable value (a frozen dataclass of strings and a frozen
+     piece); the record is a function of those three objects alone.
+   - `scope._EAGER`: one inserter's eager reading, used only where the inserter, the entity it
+     picks from, the entity it drops on, the node, the catalog and the stated force are the same
+     objects (or equal values) as when it was read: the reading is a function of exactly those.
+   - `scope.index_of`: a layout's cell index, kept on the layout object (as `Layout.at`'s is): a
+     Layout is a value, every change makes a new one.
+   - `flat.flatten`: one flattening per (design, table, node) objects, unit and nets, checked by
+     identity (`is`), where no chosen edges are given; a flat design reads of the layout its node
+     only. Design, AskTable and Node are frozen dataclasses, never changed after elaboration (the
+     same assumption `router.readings` already made, keyed on `id(design)`, `id(table)`).
+   - The router's own reading cache (`readings`) is unchanged.
+4. `part_carried` finds the module's inside entities by the layout's index (was: every entity's
+   cells, then the quadratic `with_entities`).
+
+**Tried and dropped.** A whole-layout reading shared by every question (the brief's step 2): not
+the owner's aim, and the profile put the cost in the per-net network, not the graph build. A
+carried verdict for a pasted copy across copies (keyed by the module kind and the box's content
+up to a move, a turn and the nets' names): not built. The judge's figures depend on its iteration
+order (the augmenting paths feed the busy-lane pass), which follows the keys, so two copies equal
+up to a move and renaming are not provably read alike byte for byte; and the inside check is
+already read in the module's own area (one copy), 3.7 s of 137 at 8 copies by script. The S2
+sentence for it was written and taken back.
+
+**Card 0033 (decided).** `tiers.retier` lays every new piece at exactly the tier named (the floor
+went); `tiers.tier_differs` and the row "laid at X as named; the net stands at Y (P2)";
+`RouteRec.tier` (the tier the net stands at, its fastest belt's, the player's pieces included) and
+`fk.api.standing_tier(layout, net)`; the judge's limited text where the named tier is slower than
+the net's own fastest belt: "the tier named for it is X (R/s a belt), slower than the Y it stands
+at, and it asks A/s (effort.tier)". SPEC P2 reworded. Story: no stage changes (card 0033 alone,
+`s33`: every layout byte-identical to HEAD's). Corpus: card 0033 changes no entry on its own
+(cold builds; the corpus table below is both cards).
+
+**Card 0032 (decided; option names a proposal).** `ground.pose`: every boxed module with an
+instance inside (a leaf's area was ground to every net already) is shut to every router net none
+of whose nets is written inside it (`_part_scopes`), unless `Options.cross` names it; a net written
+inside is held to its box unless `Options.leave` names it. `ends._cut_modules` cuts at every boxed
+port where nothing foreign stands (not only where the inside stands), including an inside part
+that reaches a module inside it at a port it ends at (its own cut or its end), unless `cross`
+names the group's outer nets for that module. `problem.pose` applies it to `_split`'s parts too.
+A refused net says "it is shut out of the area of M (M14): ... unless the script names it in
+Options.cross" (outermost boxes between its ends). SPEC M14 reworded.
+- Not built for a group with route pieces of the player's (seeds, a held route): it keeps pass
+  44's cuts and is not shut. Built for it, the story's i6m2 left ore2 short (smelter/10-13 fed
+  nothing) and i7m3 laid ~ore2/b93 on the player's seed ~ore2/s4 at -1,7: a malformed layout, the
+  build broken (`fk build: broken: malformed ~ore2/s4: cell -1,7 is already ~ore2/b93`). With the
+  shut boxes off and the new cuts on, the story was complete; with the cuts as HEAD's and the boxes
+  shut, short. Found, not fixed: why the shut boxes do that to a seeded group's search.
+- `answer._part_renamed` read a key's owner up to its FIRST slash: a part of a group written
+  inside a module (`~c1/e1:p1/b0`, cut now at nested boxes) kept the part's name and the judge read
+  its own pieces as another net's (leaks on bay-blubay, bay-pmbay, bay-purbay). It reads up to the
+  last slash now (L2: a key is `<owner>/<local>`).
+- A lane pair's piece of a cut part still names the partner's part (`~lds_/p1.b0` carries
+  `pu_:p1`): chain-yelchain r2-r5 leak 1. Found, not fixed.
+- Not built for a fluid group (it is never cut, `_cut_modules`): such a group crossing a box is
+  laid whole as before; its nets inside are written in the box, so it is not shut. A quiet
+  crossing the card forbids: found, not fixed.
+
+**Corpus, both cards** (`p46\before` HEAD -> `p46\base`, every entry x round 1-5; table
+`p46\card_table.txt`, reasons `p46\worse.txt`). Every entry has a boxed module. 13 entries
+byte-identical (balancer-4x4, balancer-4x4-rory, bus-4-hand, the nine hourglasses incl. the
+script, sushi-red); 14 change with the same first complete round (bay-grnbay 5, bay-rfbay 2,
+bus-4-routed 3, chain-grnchain 5, chain-pmchain 4, chain-puchain 5, chain-purchain 5,
+chain-redchain 5, chain-rfchain 2, mod-engmod 5, mod-redmod 4, smelter-stack 2; bay-ldsbay and
+bay-redbay never complete). WORSE, for the owner (designs unedited):
+- bay-blubay r5 (5 -> none, 1830 -> 2270 pieces): s0n_ / s0s_ (coal), their part inside c1/rm/pl
+  (c2/rm/pl) cannot reach the plastic makers: held to c1, c1/rm, c1/rm/pl and shut out of c1.
+- bay-pmbay r4 (4 -> none): the same coal legs s0n_/s0s_, held to c1/pl (c2/pl).
+- chain-bluchain r5 (5 -> none): coal__, the same, inside c/rm/pl.
+- bay-efbay r5 (5 -> none): out_ (c1.ef, c2.ef -> .out at 111,40): the outer part cannot reach,
+  shut out of c1 and c2 (the corridors east of the boxes are shared with the gas pipe).
+- bay-pubay r5 (5 -> none): out_, the same (.out at 149,40).
+- bay-purbay r5 (5 -> none): h_electric_furnace_ / h_productivity_module_ (a lane pair from
+  the east edge at 105,84/88): "its route would SPILL" onto c2's input belt, re-routed round it,
+  cannot reach; shut out of c1, c2.
+- bay-yelbay r4 (4 -> none, 421 -> 341): h_lds_ / h_pu_, the same at 33,84/88.
+- chain-yelchain r2 (2 -> none): lds_/pu_ pair held to c and shut out of c, cannot reach, and
+  the pair-part leak above.
+
+**The equality check** (`FK_JUDGE_SCOPE_CHECK=1`): the story on the after tree, every stage
+complete, 26 readings compared in-process, no difference; the corpus on the after tree, every
+entry x round: 171 tasks, 1960 readings compared (the router's questions and every final judge), no
+difference, and its outputs byte-identical to `base` too. Earlier, on HEAD + the first scope: 171 tasks, no difference; one
+crash (a fluid box's underground connection has no target cell: fixed).
+
+**Byte identity** (`bytecmp.py`, sha256 of every layout, every round's verdict and finding
+texts): `base` -> `after`, 35 entries x 5 rounds (171 tasks: hourglass-wall is one script round):
+0 verdicts or findings differ, 0 layouts differ. Story (`storybase` -> `storyafter`, the story as
+it stood at the start of the pass): 46 output files, 44 byte-identical, 2 differ only in paths and
+step times (`progress.txt`, `write_layout.txt`).
+
+**Times** (seconds; the laptop busy with another worker's 9 corpus processes throughout, so all
+four columns are under load, one run at a time; `scale\times_base.out` = HEAD + cards,
+`scale\times_after.out` = this pass; wall / search / judge readings incl. the final judge):
+| copies | mode | base (cards, old judge) | after | HEAD (pass 44, idle) |
+|---|---|---|---|---|
+| 2 | flat | 25.9 / 5.1 / 19.7 | 12.6 / 6.6 / 4.6 | 15.1 / 3.4 / 11.3 |
+| 2 | script | 26.1 / 4.0 / 20.5 | 13.0 / 4.9 / 6.2 | 15.2 / 2.4 / 12.0 |
+| 4 | flat | 98.1 / 13.4 / 81.4 | 34.9 / 18.7 / 11.9 | 91.1 / 12.6 / 76.3 |
+| 4 | script | 59.6 / 3.8 / 53.5 | 22.7 / 6.2 / 12.4 | 69.2 / 4.8 / 61.6 |
+| 8 | flat | 636.2 / 87.0 / 534.9 | 125.4 / 75.7 / 34.7 | 342.3 / 36.0 / 299.3 |
+| 8 | script | 367.5 / 10.5 / 346.4 | 42.7 / 9.6 / 22.8 | 259.1 / 5.6 / 245.4 |
+The judge's readings grow about linearly in copies now (flat 4.6, 11.9, 34.7; script 6.2, 12.4,
+22.8) and sit below the search at 8 copies flat. At 8 by script the inside parts' readings
+(`part_carried`) went 23.5 -> 2.1 s, the whole-plan reading 140.8 -> 7.8 s. Pieces 670 / 1340 /
+2680 both ways (the shut boxes: HEAD laid 592 / 1184 / 2368). Corpus (7 lanes, summed route +
+final judge over 171 tasks): base 3846 + 854 = 4701 s -> after 2546 + 280 = 2826 s; wall 846 ->
+510 s.
+
+**Suite** (`python -m unittest discover -s tests -t .`): HEAD's tree 1839 tests OK in 648 s (heavily loaded); the working tree at the end 1930 tests OK (52 skipped) in 119 s, lightly loaded (it holds other workers' tests too); the loads differ, so the two times are not a measure. New tests: `tests\test_judge_p46_scope.py` (4), `tests\test_router_p46_shut_box.py` (3); changed: `test_router_p40_tier_floor.py`, `test_router_p44_named_tier.py`. `tools\test_map.py` regenerated; `tools\promises.py`: 267 placed, 1 stub (`fk\facts\platform.py`, not this pass's).
+
+**Also found, not fixed.** `Layout.with_entities` rebuilds `set(remove)` per key (quadratic;
+`fk\layout\record.py`); every caller with a long remove list pays it (the router's
+`problem.pose` base graph among them). One read-only `git diff --stat` was run by mistake.
