@@ -154,6 +154,7 @@ Decisions:
 - `a876726` (merge of branch `kickoff`, built by the side session comparing fk with v5). (Rory, to that session, 12-14) "the main use case for now is a plan that begins from a kit kickoff fresh rather then a live game snapshot. As long as it makes save states that are part way thru a plan, and still enable an agent to work on later parts of the plan without having to rerun the whole first section every time." `start_planner(folder, kickoff=True | SEED, map_gen=, kit=)` and `fk sim start --kickoff`: a new nauvis from map-gen settings and a seed, nothing researched, saved as `bare`; the kit set up by one Lua file of the library (`fk\library\kit\kickoff.lua`, a copy of it is how the kit is changed) and saved as `start`. PROPOSAL: a sentence added to K10. That session's live figures (not rerun here): fresh start 11 s, resume from `start` 4.5 s; editing a third stage resumed from the checkpoint at tick 7808, so K8 covers the requirement where stages are at least a game minute apart (checkpoints are taken at most once a game minute). Here: the 10 offline tests pass.
 - (Rory, docket card 0036, 12-14) the raw-cost and capital pricing rules carried from the prototype: "Keep them, printed with the table: figures as pictured; each table and headline gains a line naming the rules in force (fluid 0, furnaces electric, military 0.25), and a script may pass others". Being built in `scripts\bill.py` and `scripts\capital.py`.
 - (Rory, docket card 0035, 12-14) the eight calls the scripts lacked: "Only [D]: remove_net, remove_instance and the three quality facts enter the api; the undo then leaves nothing; the five of [E] stay helpers in scripts\; [F] dropped and `alone` is measured in a game as it is". [E] = remove_connection, rename_net, add_connection items=, set_entity, a turned design, route_module with changed ports; [F] = the oracle's folder. He picked the option WITHOUT "the judge reports an empty net", so the judge is not changed on this card. Being built.
+- `2ef17f8` s, card 0034 done: `catalog.json`, `fluidboxes.json` and `facts.json` are the 2.1.27 read, written in place by the tools. The measured `recipes` and `checked` sections of the fluid boxes are equal as data to what was stored (checked here; the text is laid out differently). The Pumpjack's pipe turns with the machine at all four turns (a test now checks each); the module needed no change. The corpus on a frozen copy of the tree, all 35 entries at every round, old data against new: 0 differences in verdicts, findings, layouts and ask tables (the worker's run). Two things the tool had to do to keep behaviour: clean float noise in numbers, and keep recipes in the game's own order (sorted, the rate planner's first maker of solid fuel changed). FOUND, not fixed: `fk.planner.game.start` refuses a folder whose `state.json` names a pid the system has since given to another program (it takes any live process with that pid for the planner). [Pass 48b]
 
 ## Shape
 
@@ -4061,3 +4062,40 @@ call under 5 s. One shared helper, `tools\factgame.py` (options, the game, where
 - A capital read that fails is echoed (`play: capital read at tick T failed: ...`) and skipped;
   the play goes on.
 - Accessor: `fk.api.capital_reads(record_or_path) -> [dict]`.
+
+## Pass 48b: the catalog replaced with the 2.1.27 read (card 0034)
+
+- **Written in place** (old files kept in `C:\fk\.game\facts48\old\`): `python tools/read_catalog.py`
+  then `python tools/read_facts.py` (private planner games under `.game\facts48\cat*`, `facts*`, 5-12 s
+  each, stopped by pid). `catalog.json`, `fluidboxes.json`, `facts.json` (and `prototype-types.json`,
+  `replace-groups.json`, identical but the `source` text) are now the 2.1.27 read (base,
+  elevated-rails, quality, recycler, space-age), each `source` naming the tool.
+- **Kept**: fluidboxes.json's measured `recipes` and `checked` sections, carried from the target
+  file: equal as data to `git show HEAD:fk/facts/data/fluidboxes.json` (deep-equal, same canonical
+  JSON). The whole file's text formatting changed (`factgame.write_readable`: a list or table on
+  one line where it fits in 100 columns), so a few long lines of `recipes` are now split: whitespace
+  only. The old file's formatting could not be reproduced by any rule tried.
+- **Tool fixes on the way**: catalog numbers cleaned as `read_facts.clean` does
+  (0.014000000000000002 -> 0.014: `test_F2_inserter_rates` read the noise), collision boxes kept as
+  the game's exact doubles; recipes kept in the game's own order, not sorted (`fk.ratio` takes the
+  first of several makers: sorted, rocket fuel's solid fuel came from ammonia and
+  `test_K24_a_named_recipe` failed). A planner folder whose `state.json` names a pid the OS has
+  given to another process is taken as running (`fk.planner.game.start` refused `.game\facts48\cat`:
+  pid 38064 was an mcp proxy); a fresh folder was used. Not fixed (fk.game.server, not mine).
+- **Real differences now in the data**: recipe `categories` (2.1 gives several; `category` is the
+  first), `enabled` the prototype's, foundry's molten-iron/-copper replaced by iron-/copper-ore-melting,
+  wood-processing gone, tree-seed and landing-pad-unloading-bay new, asteroid crushing
+  probabilities, acid-neutralisation, piercing-shotgun-shell, temperatures on hot fluids,
+  fluidbox_index on oil recipes; entity rows gain crafting_categories, module_slots, mining_radius,
+  resource_categories; tree-plant 2x2; collision boxes of flamethrower-turret, oil-refinery,
+  solar-panel; the pumpjack's output turns with it (E [1,1], W [-1,-1]).
+- **Readers**: `enabled` is read by nothing in fk but `facts.learn`; `category` by the furnace-input
+  rule (takes any of `categories` now), `smelting_recipe`, `fk.ratio` (already reads facts'
+  categories); force none/all 1/1/1 and 4/12/4 unchanged. Pumpjack (`fk\library\machines.fk`): no
+  change but its comment; `test_M39_the_library_machines_keep_their_edges` now also holds the port
+  at every turn: n (1,-1), e (1,1), s (1,1), w (-1,-1) about the origin.
+- **Corpus**: a frozen HEAD tree (`scratchpad\p48\tree`, `git archive`) with the built kernel, all
+  35 entries at every round (171 rounds, 8 lanes), old data then new: 0 differences in verdicts,
+  findings, layouts (byte-identical) and the 34 ask tables. HEAD's `fk\api.py` lacked the
+  `judge ... rate_plan` step lines (14 lines, present in the working tree), so the frozen copy got
+  them back from the working tree before the run.
