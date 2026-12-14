@@ -126,6 +126,7 @@ Decisions:
 - (Rory, docket card 0021, 12-13) where hierarchical routing lives: "The two options sound like build script vs router but also show two different behaviors. We need to have behavior 3 like spec b9, but still use the build script. So maybe just ensure there is some mechanism to identify the modules ports, and then have the router route to the modules ports rather then the machine the combined net feeds. We can discuss or open new card as needed". So: the build script drives it (route a module alone, paste at each copy, route the top), and the outcome is B9's: where a module's inside already stands, the outside part of a joined net ends at the module's port cell and lane and meets the standing inside part there, not searched through to the machines. The net stays one joined net for the judge (card 0016). `route(units=)` is not mended as a separate path. QUEUED as the pass after router pass 43, which builds the same cut for M14 (a module's inside part held to its box, meeting the outside at the port; card 0024): then (1) a call routing a module alone with parameters, (2) pasted routes named by the outer nets, (3) the standing inside part kept and the outer leg ending at its port, with a finding when the inside does not reach its port. A real fork to hand in, not choose silently: how a pasted inside is marked as standing (seeds, hold, or toolkit routes by name). The judge's per-net reading time is its own queued pass.
 - (Rory, docket card 0026, 12-13) several tiers allowed, which sets a net's width: "A: the script names one tier: width follows from that tier and the ask; a faster tier is only ever the script's choice; corpus round 4 is redefined". His words: "The script can name the tier, though it is up to us to give the user the ability to do this rather then specify how build scripts construct belt structures." (His question about the card's drawing, 4 inputs against 3 belts, was answered by the overseer: at round 3 the four inputs run into the 4-belt balancer the router lays; nothing is a 4-wide join driving 3 belts.) Scope, mine: give the means to name the tier for a build, a module or a net, as effort already is (P2); prescribe nothing about how scripts build belt structures. QUEUED with the next router pass after 43: the tier a net is laid at is the one named; my proposal for the forks, to hand in with the change: a list of tiers is refused with a message naming the setting (not read as its lowest), and corpus round 4 becomes "red named" (one faster tier), with entries re-run.
 - `c2902ef` s, router pass 43. DECIDED and built: N2, N3 (card 0019: balancer sizes tried from the smallest, the first the judge finds meeting every ask kept; hourglass-16to16 round 3 goes 281 -> 155 pieces with a 2-belt balancer; hourglass-32to32 round 4 tries 2 belts, finds it short, keeps 4); the side-load jog now splits a gathering belt's producers evenly (4 and 4, was 5 and 3: Rory's V/W remark was a real fault); card 0023's record (a kept route short at its standing tier is recorded KEPT and short, with the tier and figures, "a faster tier or another belt is the build script's to give"); card 0022 (the second search removed, with both halves of P2's "more effort never loses" sentence, which is not true without it; bus-4-routed round 4 is short again, found); card 0024 (M14: every cell outside a module's stated area is blocked to the part of a net inside it, whatever it ends at). Card 0020's case (hourglass-32to32 round 3, 63 of 64/s) was NOT the drop onto a turn: the router already reads that as the judge does; two gathering belts' pieces shared names in a lane check, so one belt fell back to one lane (8/s on a 7.5/s lane); fixed, round 3 now complete (first complete round 4 -> 3). A lane pair's pieces on a warm rebuild (U1): the partner is grown with the net laid again; bay-redbay warm equals cold, no piece removed. PROPOSALS: P2's kept-and-short sentence; S2 "a piece two nets share carries both"; and unwritten numbers: the balancer place search gives up after 12 tries (was 4), the even-fill bound, keeping the least-short size when none meets the asks. WORSE at round 1 from M14's blocking (underground off, so a part held to its box cannot cross inside it): bay-pubay 1 -> 2 unresolved, bay-blubay 28 -> 29 not routed, bay-rfbay 6 -> 8 unresolved, chain-bluchain one net lost and two gained; no first complete round moved (33 unchanged, one better, bus-4-routed as decided). Not fixed: `seed()` refuses a piece two nets share (`fk\design\edit.py`); a red line raised 25 -> 50/s that needs a second belt stays short; a join that turns the belt under an earlier drop is not re-checked. [Router pass 43]
+- `b18fbe2` s, story pass 41 (his remarks of the story's next pass, built). The pure iron chain is off the logistic network (gears handed machine to machine, each maker with its own gear maker; sinks make gears onto a gear belt and red belts from it); red or yellow only; the ore spine yellow to i4, red in place at i5 by the script's patch naming its cells, widened at i6 taking up 2 pieces (he expected a handful); the second line merges through a splitter `Tap` standing at the smelter's mouth from the seed, its leg the player's seeds, nothing of the first line taken up; cliffs as exact cells (242), no margin; 18 wire-only poles -> 0 with `ride=True`; workarounds removed; no `force` needed. 9 builds complete; played seed to stop without a stall. THE RAMP IS WORSE: stop at 16m50s (was 10m50s), doubling 3.0 min (1.92), r2 0.90 (0.985); the seed is flat at 2.5/s until 5m50s (was 2m10s) and there is a flat at ~16/s from 11.0 to 14.7 min; causes: gears made per maker, seed iron filling the sink branches, and the red belts for i5 and m2 coming only from the sinks while stock is full. NOT SEEN BY HIM: "on belts" read as "never by robot" (gears go by direct insertion, not on a belt, to the factory's makers); the sink gate (yellow belts > 40) and export held until 200 red belts; the widening keeps the old splitter. Gaps found: the router reaches a machine through a player's hand on another net's belt; a leg into a pass-through's spare input is not laid without seeds (the whole net is laid again); a paste that turns a piece in place never satisfies `built:` (stalled a play 2h37m game time); a wire end cannot name a Stack's cells; X11's swap rule is not in `fk.api`. Reproductions: session scratchpad `story41\gaps\`. [Story pass 41]
 
 ## Shape
 
@@ -3566,3 +3567,100 @@ c1/st1, c2/fe1, c2/st1, s0n_, s0s_ (c1/c2 engs, fs, gr1 now routed); chain-bluch
 - `seed()` refuses a piece two nets share (`fk\design`).
 - A tree's join that turns the belt under an earlier drop moves that drop's lane; the rates
   check after a join looks only at the new driver's lanes (seen, not a fault on the corpus).
+
+## Story pass 41 (2026-12-13)
+
+The owner's words for the pass: pure iron (plates, gears, the yellow belts that become red ones)
+on belts, never in the logistic network; red or yellow belts only; the north ore spine upgraded in
+place, then widened taking up a handful; the second line merged through a pass-through module with
+nothing rebuilt; terrain exact; the toolkit's workarounds out of the story. Built offline and
+played. Final build from an empty store 107 s, every build complete; the out files are
+byte-identical built on `77c4e8b` (HEAD moved to `14a6757` during the last check). Scratch:
+`C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\story41\` (logs `build*.log`,
+`play*.log`, `dbg\one.py` routes one build, `gaps\` the repros, `gaps\story` a frozen copy).
+
+**What changed.**
+- Mall: `GearFed` (a maker with its own gear maker handing gears across) for drills, inserters,
+  yellow belts, long-handed inserters; circuits and cable as before. Sinks at the trunk's west end
+  on both rows: three `GearCell`s (gear maker, its gears onto a gear belt) and a `RedDuo` (red belt
+  maker taking gears off the belt, a yellow belt maker handing yellow belts across, its own gear
+  maker). No requester asks for gears or yellow belts; the gate combinators and their depot
+  entries are gone, and so are the express belt, underground and splitter.
+- Spine: yellow to i4 (14/s); i5 red where it stands (collector parameter, patch `red-spine` over
+  every yellow ore piece standing) with the second column joined (28/s); i6 the widening (36/s):
+  `DrillHead` turns the second column's last collector belt out of its side, nets `ore`/`ore2`
+  added by the script (`ore_nets`). Priors (`widen`): the old branch to the south ore belt seeded
+  as `ore2`, its head taken up, the old splitter kept (nothing on its second output), the head's
+  cell kept off.
+- Merge: `Tap` at the smelter's mouth from the seed (two belts through, ports kiss, a splitter's
+  spare input from the south); the second line's belts to it are the player's seeds (`LEG`).
+- Terrain: `ground.txt` re-read with `terrain_from_game`/`write_terrain` (242 cliff cells); the
+  7x7 margin gone; routes and covers keep off exactly the cells; `ground_check` uses
+  `cliff_blocks`. Nothing needed re-measuring but the old express patch's cells (gone).
+- Workarounds removed: the `=` pole filter in the power check (plain `check_power`), the fk
+  internals in `ground.py`, per-target patches (`red-head` one call), wire-only poles
+  (`lay_wires(..., ride=True)` after the power cover: 0 wire-only poles), the express patch, the
+  router skip of the iron net, the MERGE seeds. Pair ports: the story has none; it elaborates
+  clean. Pastes: no `force` needed (setup.lua generates -96..159 by -64..63; parts lie in -59..83
+  by -26..43).
+
+**Stages now** (ore/s; plates/s): i0 2; i1 4; i2 6; i3 10; i4 14 (yellow spine); i5 28, the
+spine red and the second column; i6 36/35, the widening; i7 + the second line 6/5; i8 + 10/10 =
+45 plates. Mall: m0 assembling-machine-1; m1 -2 at 6/s; m2 -3 with the red trunk, head and gear
+belts at 10/s; m3 speed modules and the beacon at 25/s.
+
+**The widening takes up 2 pieces**: the old branch's head (-1,-5) and the second column's last
+collector belt (-5,-18), ordered out and laid again turned. 72 pieces upgraded in place (red-head).
+The plan orders them out before the paste (`t6`, `u6a`), since the paste's ghosts need the cells.
+
+**Ramp** (play 7, stop 16m50s at 44.8/s; pass 27: 10m50s at 44.8/s): fit from i1 doubles every
+3.0 min, r² 0.90 (pass 27: 1.92 min, 0.985). Seed flat 2.5/s to 5m50s (pass 27: 2m10s); a flat at
+~16/s from 11 to 14.7 min (pass 27: ~25/s at 8.0-8.5). Why: gears made per maker, not pooled by
+robots, and the seed's iron partly fills the trunk's branches to the sinks; the red belts for the
+red spine and the red trunk come only from the sinks, at 11.5 plates each, while the factory's
+stock is full. The end is steep (16 -> 45/s in 2 min) once m2 and i6 stand.
+
+**Played faults met and fixed in the story** (each a play): the long-handed inserter maker
+starved by a north gear line upstream of it (sinks moved west of every maker); i6 never built (a
+turned piece, below); a deadlock at the widening (the splitter taken up, the belt replacing it a
+ghost waiting for a red belt while the line stood: the splitter now stays); the sinks capped below
+45/s by one fast hand each (two plate hands per gear maker); i8 waited for ever on `have
+transport-belt` (yellow belts taken up by upgrades go back to the network, so the belt maker need
+not make them: the yellow belt wait is left out after the red stage); half of every red belt
+exported (the export now waits for 200 in stock).
+
+**Toolkit gaps** (repros under `scratchpad\story41\gaps\`):
+- `g_hand_other_belt\` (router): a routed machine that also takes another item by a player's hand
+  off another net's belt is reached through that hand: the iron net is laid into the gear line's
+  open end (judge: leak), or with that end kept off, "cannot reach ['g0']"; a hand of its own is
+  not laid. Story: no hand of a routed machine picks from a belt (`RedDuo`).
+- `g_leg_relay.py` (router, pass 27's r1 in this form): the second line's leg to a pass-through's
+  spare input with the trunk standing is not laid; the whole iron net is laid again (26 trunk
+  pieces taken up on the current router). Story: the leg as seeds.
+- `g_turned_built\` (planner): a paste that turns a piece where it stands orders it out and lays
+  it again with the same name, and `built:` waits for that name to leave the cell, for ever.
+  Story: `decon X,Y,X,Y` before the paste.
+- `g_wire_stack\` (language): a wire end cannot name a Stack's cells (`row[*].go`, `row[0].go`;
+  `row/0.go` does not parse). Story: the gear lines are three instances each.
+- `g_swaps.py` (api): the plan's swap-in-place rule (X11) is not in `fk.api`; the story reads a
+  swap as one kind and one size (`Catalog.kind`, `Catalog.size`) to count what `decon --dropped`
+  takes.
+
+**Decisions the owner has not seen.**
+- Gears reach the factory's makers by direct insertion from a gear maker of each maker's own, and
+  the sinks' red belt makers get their yellow belts by hand from a yellow belt maker beside them:
+  "on belts" read as never by robot.
+- The sinks open by circuit (the gear hands work while the network holds more than 40 yellow
+  belts); red belts are exported only once 200 stand in stock.
+- The ore nets and the second line's net into the head are the script's (`add_net`), not the
+  source's, since they change by stage; the second line's leg and the old branch are the player's
+  seeds.
+- The widening keeps the old splitter as a pass-through rather than taking it up (taken up, the
+  play deadlocked).
+- The plan orders out what a stage takes up and the pieces it turns before pasting it.
+- Two plate hands per sink gear maker (`iron`, `iron2` on one machine).
+- Beacon moved behind the circuit and long-handed inserter makers (on a gear line it pushed 18
+  gears/s at a 15/s lane).
+- Yellow belts are left out of a stage's `have` wait after the first red stage.
+- A run read `.git/refs/heads/main` to name the commit, and ran one read-only `git log` early in
+  the pass by mistake.
