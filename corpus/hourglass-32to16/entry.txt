@@ -1,18 +1,20 @@
-# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
-# passes 46-57), force research none: SCORE 96.4% (the least share of Lua mode at its consumer ends,
-# one `score` line each), complete at round 3; the routed layout has 775 entities. Part 12: no
-# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
-# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
-# more than the score noise.
-# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Status 2026-12-14 (pass 60: re-measured with the oracle's sharper settling test, O4), force
+# research none: SCORE 98.6% (the least share of Lua mode at its consumer ends, one `score` line
+# each), complete at round 3; the routed layout has 775 entities. Part 12: no threshold for a score;
+# the admission rule is the routed game within 95% of Lua mode at every consumer end on a settled
+# measurement; `fk corpus` says a score that fell or rose against these by more than the score
+# noise.
+# Measured 2026-12-14 (pass 60): steady; the Lua-mode figures are the entry's `own` lines.
 # Consumer ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 4.000: 4.000 / 4.000 /
 # 4.000; c1.fill 4.000: 4.000 / 4.000 / 4.000; c10.fill 4.000: 4.000 / 4.000 / 4.000; c11.fill
-# 4.000: 4.000 / 4.000 / 3.856; c12.fill 4.000: 4.000 / 4.000 / 4.000; c13.fill 4.000: 4.000 / 4.000
+# 4.000: 4.000 / 4.000 / 3.944; c12.fill 4.000: 4.000 / 4.000 / 4.000; c13.fill 4.000: 4.000 / 4.000
 # / 4.000; c14.fill 4.000: 4.000 / 4.000 / 4.000; c15.fill 4.000: 4.000 / 4.000 / 4.000; c2.fill
-# 4.000: 4.000 / 4.000 / 4.000; c3.fill 4.000: 4.000 / 4.000 / 4.000; c4.fill 4.000: 4.000 / 4.000 /
+# 4.000: 4.000 / 4.000 / 3.994; c3.fill 4.000: 4.000 / 4.000 / 4.000; c4.fill 4.000: 4.000 / 4.000 /
 # 4.006; c5.fill 4.000: 4.000 / 4.000 / 4.000; c6.fill 4.000: 4.000 / 4.000 / 4.006; c7.fill 4.000:
-# 4.000 / 4.000 / 4.006; c8.fill 4.000: 4.000 / 4.000 / 4.011; c9.fill 4.000: 4.000 / 4.000 / 4.000.
+# 4.000 / 4.000 / 4.006; c8.fill 4.000: 4.000 / 4.000 / 4.000; c9.fill 4.000: 4.000 / 4.000 / 4.000.
 # No judge fault at the ends (C5).
+# pass 58 measured 96.4% on this same layout after 16 windows while a branch still filled; a
+# 100-window run reads every end within 1% of 4.0
 source design.fk
 layout layout.fkp
 research none
@@ -38,18 +40,19 @@ own c9.fill 4
 score c0.fill 1
 score c1.fill 1
 score c10.fill 1
-score c11.fill 0.9639
+score c11.fill 0.9861
 score c12.fill 1
 score c13.fill 1
 score c14.fill 1
 score c15.fill 1
-score c2.fill 1
+score c2.fill 0.9986
 score c3.fill 1
 score c4.fill 1.0014
 score c5.fill 1
 score c6.fill 1.0014
 score c7.fill 1.0014
-score c8.fill 1.0028
+score c8.fill 1
 score c9.fill 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.9%)
 reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 3 on a frozen copy of 9ca1da4 (775 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 96.4% (was 99.9%)
+reason 2026-12-14 | re-measured, pass 60 | routed at round 3 on the live tree of pass 60 (the router and judge as at 5a0ceab; 775 entities) and measured in a private game against the entry's own Lua-mode figures, settled by the oracle's O4 as pass 60 sharpened it (no item a short end lacks still piling up in the layout); least share 98.6% (was 96.4%); pass 58 measured 96.4% on this same layout after 16 windows while a branch still filled; a 100-window run reads every end within 1% of 4.0

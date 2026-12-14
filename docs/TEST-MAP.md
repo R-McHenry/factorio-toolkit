@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 164 |
-| Tests | 1962 |
+| Test files | 167 |
+| Tests | 1975 |
 | Of them xfail | 0 |
 | Tests naming no id | 29 |
 | Promises in SPEC.md | 267 |
@@ -24,12 +24,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 2. Geometry | 26 | 26 | 0 | 137 |
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 111 |
-| 5. Asks | 9 | 9 | 0 | 72 |
+| 5. Asks | 9 | 9 | 0 | 73 |
 | 6. Judging and the verdict | 8 | 8 | 0 | 100 |
 | 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 48 |
 | 9. Reuse | 6 | 6 | 0 | 42 |
-| 10. The build script | 30 | 27 | 3 | 222 |
+| 10. The build script | 30 | 27 | 3 | 231 |
 | 11. Default policies | 2 | 2 | 0 | 51 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 10 | 9 | 1 | 190 |
@@ -38,7 +38,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 16. Covers | 12 | 12 | 0 | 99 |
 | 17. The language | 40 | 39 | 1 | 284 |
 | 18. Working with a game | 18 | 18 | 0 | 205 |
-| 19. Circuits | 20 | 18 | 2 | 94 |
+| 19. Circuits | 20 | 18 | 2 | 97 |
 | 20. Terrain | 9 | 5 | 4 | 47 |
 
 ## By promise
@@ -122,8 +122,8 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | A1 | 1 | test_asks.py (1) |
 | A2 | 19 | test_asks.py (10), test_covers_beacon_modules.py (1), test_design_elaborate.py (2), test_filtered_pick.py (1), test_judge_pass24_split_share.py (1), test_lang_p18_modules.py (1), test_lang_parser.py (1), test_ratio.py (2) |
 | A3 | 3 | test_asks.py (2), test_router_p40_bus_parts.py (1) |
-| A4 | 24 | test_judge_core.py (3), test_judge_p32_overdelivery.py (6), test_judge_p56_mirror.py (1), test_judge_pass18_lane_merge.py (1), test_judge_pass18_together_names.py (1), test_judge_pass24_driver_waits.py (3), test_judge_pass24_quick.py (5), test_judge_pass24_split_share.py (2), test_lanes_graph.py (2) |
-| A5 | 12 | test_asks.py (3), test_design_elaborate.py (1), test_judge_core.py (1), test_judge_pass18_lane_merge.py (3), test_lang_parser.py (1), test_merge_p39_merge.py (1), test_router_p40_bus_parts.py (2) |
+| A4 | 25 | test_game_live_p58_alone.py (1), test_judge_core.py (3), test_judge_p32_overdelivery.py (6), test_judge_p56_mirror.py (1), test_judge_pass18_lane_merge.py (1), test_judge_pass18_together_names.py (1), test_judge_pass24_driver_waits.py (3), test_judge_pass24_quick.py (5), test_judge_pass24_split_share.py (2), test_lanes_graph.py (2) |
+| A5 | 13 | test_asks.py (3), test_design_elaborate.py (1), test_game_live_p58_alone.py (1), test_judge_core.py (1), test_judge_pass18_lane_merge.py (3), test_lang_parser.py (1), test_merge_p39_merge.py (1), test_router_p40_bus_parts.py (2) |
 | A6 | 9 | test_asks.py (4), test_judge_core.py (4), test_lanes_graph.py (1) |
 | A7 | 2 | test_judge_core.py (2) |
 | A8 | 1 | test_judge_core.py (1) |
@@ -186,7 +186,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B6 | 11 | test_build_api.py (1), test_build_context.py (10) |
 | B7 | 1 | test_build_api.py (1) |
 | B8 | 1 | test_router_calls.py (1) |
-| B9 | 12 | test_judge_core.py (2), test_router_calls.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
+| B9 | 13 | test_game_live_p58_alone.py (1), test_judge_core.py (2), test_router_calls.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
 | B10 | 6 | test_build_context.py (5), test_design_p29_seeds_add_net.py (1) |
 | B11 | 6 | test_design_power_search_edit.py (6) |
 | B12 | 16 | test_design_p29_seeds_add_net.py (3), test_design_p52_remove.py (5), test_design_power_search_edit.py (5), test_scripts_p50_recipes.py (3) |
@@ -201,9 +201,9 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B21 | 7 | test_build_api.py (1), test_build_context.py (6) |
 | B22 | - | - |
 | O1 | 2 | test_oracle_report.py (2) |
-| O2 | 24 | test_oracle_lua_moves.py (2), test_oracle_p32_generated.py (7), test_oracle_report.py (8), test_oracle_standin.py (4), test_oracle_steady_fill.py (2), test_planner_p34_rate_plan.py (1) |
+| O2 | 25 | test_game_live_p58_alone.py (1), test_oracle_lua_moves.py (2), test_oracle_p32_generated.py (7), test_oracle_report.py (8), test_oracle_standin.py (4), test_oracle_steady_fill.py (2), test_planner_p34_rate_plan.py (1) |
 | O3 | 2 | test_oracle_report.py (2) |
-| O4 | 35 | test_oracle_report.py (16), test_oracle_steady.py (11), test_oracle_steady_fill.py (8) |
+| O4 | 43 | test_oracle_p60_short_fill.py (8), test_oracle_report.py (16), test_oracle_steady.py (11), test_oracle_steady_fill.py (8) |
 | O5 | 8 | test_oracle_lua_moves.py (4), test_oracle_report.py (4) |
 | O6 | 8 | test_oracle_lua_moves.py (8) |
 | O7 | 9 | test_corpus_score.py (1), test_oracle_lua_moves.py (2), test_oracle_report.py (5), test_planner_p34_rate_plan.py (1) |
@@ -381,7 +381,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Y2 | 4 | test_circuits.py (4) |
 | Y3 | 7 | test_circuits.py (1), test_circuits_p33_ride.py (4), test_lang_parser.py (2) |
 | Y4 | 10 | test_circuits.py (2), test_circuits_p29_connectors.py (5), test_circuits_y4_stack_ends.py (2), test_lang_parser.py (1) |
-| Y5 | 5 | test_circuits.py (2), test_game_live_p49.py (1), test_lang_parser.py (1), test_library_p49_stock.py (1) |
+| Y5 | 8 | test_circuits.py (2), test_game_live_p49.py (1), test_game_live_p58_stock.py (3), test_lang_parser.py (1), test_library_p49_stock.py (1) |
 | Y6 | 7 | test_circuits.py (2), test_circuits_p29_connectors.py (2), test_circuits_p33_ride.py (1), test_library_p49_stock.py (2) |
 | Y7 | 6 | test_circuits.py (3), test_circuits_p29_connectors.py (1), test_circuits_p33_ride.py (1), test_library_p49_stock.py (1) |
 | Y8 | 13 | test_circuits.py (4), test_game_live_p49.py (1), test_lang_parser.py (2), test_library_p49_stock.py (6) |
@@ -470,6 +470,8 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_game_live_p35.py | 3 | 0 | R2 X10 X12 | R2 X10 X12 |
 | test_game_live_p45.py | 2 | 0 | K16 X10 | K16 X10 |
 | test_game_live_p49.py | 1 | 0 | Y5 Y8 | Y5 Y8 |
+| test_game_live_p58_alone.py | 2 | 0 | A4 A5 B9 O2 | A4 A5 |
+| test_game_live_p58_stock.py | 3 | 0 | Y5 | - |
 | test_game_p35_force.py | 11 | 0 | K15 K17 R2 X10 X12 X17 | K15 R2 X10 X12 |
 | test_game_read.py | 14 | 0 | G7 X1 X2 X3 X15 | G7 X1 X2 |
 | test_game_read_ghost.py | 9 | 0 | X1 X15 | X1 X2 X4 |
@@ -512,6 +514,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_oracle_fluid_amount.py | 4 | 0 | - | O2 |
 | test_oracle_lua_moves.py | 16 | 0 | O2 O5 O6 O7 | O2 O5 O6 O7 |
 | test_oracle_p32_generated.py | 7 | 0 | O2 | O2 |
+| test_oracle_p60_short_fill.py | 8 | 0 | O4 | O4 |
 | test_oracle_report.py | 39 | 0 | C7 F2 O1 O2 O3 O4 O5 O7 | O1 O3 O4 O5 O7 |
 | test_oracle_standin.py | 4 | 0 | O2 | O2 |
 | test_oracle_steady.py | 11 | 0 | C2 O4 | C2 O4 |

@@ -6,9 +6,13 @@ asked, measure it in a private game (the oracle, O1). Uses only ``fk.api`` (B18)
 
 The stand-ins are the oracle's own: a loose edge port of the module (nothing built outside it)
 gets a chest and a loader that supply it or drain it (O2). A rate the script asks for a port is
-written onto the port (``alter(..., rate=, rate_written=True)``) before the asks are taken, so
-the ask table carries it, the judge grades against it and the oracle meters a driver at it and
-caps a sink at it (O2), exactly as a ``rate=`` written in the source would.
+written onto the port (``alter(..., rate=, rate_written=True)``) before the asks are taken,
+exactly as a ``rate=`` written in the source would be (A5). On a consumer it is the row's figure:
+the judge grades against it and the oracle caps the sink at it. On a driver it is what the port
+supplies, and the row's figure is the lesser of that and what the net's consumers draw (A4: a
+driver is owed no more than is taken): the judge grades against that figure and the oracle
+meters the supply at it. So ``ore_in`` written 2.0 into a furnace that draws 1.062 ore/s for
+1.19 plates/s is asked 1.062 (measured, pass 58).
 
     from scripts.alone import alone
     a = alone("corpus/chain-redchain/design.fk", "FurnCell",
@@ -74,7 +78,8 @@ def alone(source, kind, params=None, *, rates=None, options: Options = Options()
     ``"lua"`` (the design's own figure, ``lua_mode``, O6/O7). ``rates``: {port: items/s} at the
     module's edge ports (the stand-ins' rates). ``committed``: a layout routed before (S2)."""
     # TEST: B9 alone on a corpus cell is the same route as route_module(source, kind, params)
-    # TEST: O2 a rate given for a port appears as that row's figure and is the oracle's meter
+    # TEST: O2 A4 a rate given for a consumer port is that row's figure; one given for a driver
+    #       above what its consumers draw is cut to the draw, and the oracle meters it there
     d = elaborate(source, params, module=kind)        # route_module's own three steps (pass 44)
     d = with_rates(d, rates)
     t = asks(d)

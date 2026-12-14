@@ -468,8 +468,10 @@ Rails are not covered.
   own Lua. A reading that is missing is added to the toolkit as a call.
 - **O4.** Oracle time is counted in game ticks. The same layout, test, tick count and game
   version give the same result. A measurement counts once the design's ends agree over three
-  windows, the items the layout holds have stopped growing or falling, and no item a machine
-  waits for that a driver supplies is still filling. One that does not
+  windows, the items the layout holds have stopped growing or falling, no item a machine
+  waits for that a driver supplies is still filling, and no item a consumer end lacks is piling
+  up in the layout by a good part of what that end lacks (a branch not yet backed up to the
+  splitter that would send it on). One that does not
   settle within a stated bound of game time says so in its result.
 - **O5.** An oracle measurement has the same shape as the judge's table: asked against got,
   for each connection.

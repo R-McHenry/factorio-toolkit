@@ -1577,6 +1577,18 @@ STOCK_FLOOR = 30
 #: starves some for ever, with a flat stock.
 STARVE_SAMPLES = 6
 ITEM_FLOOR = 4
+#: a slow fill behind a short end (O4): while a consumer end of the design gets less of an item
+#: than its ask, the items of it the layout holds must not be growing by FILL_SHARE or more of
+#: what the short ends lacked over the same span (and by more than ITEM_FLOOR): the items going
+#: in and not coming out are piling up on a belt that has not yet backed up to the splitter that
+#: would send them to the short end. Measured (pass 60, 2.1.27, research none): hourglass-32to32
+#: routed at round 3 takes 64.0/s in and gives 63.5/s out; c23.fill reads 1.617 to 1.633 and
+#: c11.fill 1.867 to 1.883 for windows 2 to 20 (their figures agree, the whole stock's test
+#: passes: 30 items a window against 7680 flowing), while the plates held grow by the 0.5/s the
+#: two ends lack; the side-loaded branch below them fills, backs up, and from window 30 to 40
+#: every end reads 2.000, in 64.0/s and out 64.0/s, as the judge says. A design short by design
+#: starves its ends with a flat stock and is not held.
+FILL_SHARE = 0.5
 
 
 def _agree(a, b, settle, ticks, ends=None) -> bool:
@@ -1629,8 +1641,47 @@ def _item_filling(stocks, inflow, starved, ticks) -> tuple:
     return tuple(out)
 
 
+def _lacks(m, takes, settle, ticks) -> dict:
+    """{item: items/s} the consumer ends ``takes`` ({port: items}) of measurement ``m`` got short
+    of their asks, past the noise ``_agree`` allows (``settle`` of the ask, or two items a
+    window); an end taking several items lacks each by an equal share."""
+    out = {}
+    for r in m.rows:
+        its = takes.get(r.port) if r.role == CONSUMER else None
+        if not its or not r.asked:
+            continue
+        lack = r.asked - (r.got or 0.0)
+        if lack > max(settle * r.asked, 2 * 60.0 / ticks):
+            for it in its:
+                out[it] = out.get(it, 0.0) + lack / len(its)
+    return out
+
+
+def _short_filling(stocks, lacks, ticks) -> tuple:
+    """The items piling up behind a short end (O4): ``stocks`` the layout's {item: count} at the
+    end of each window, ``lacks`` the {item: items/s} its consumer ends lacked in each
+    (``_lacks``). -> ((item, grew, lacked), ...): each item the ends lacked over the last
+    STOCK_SPAN windows whose stock's mean over them grew from the STOCK_SPAN before by more than
+    ITEM_FLOOR and by more than FILL_SHARE of the items lacked over the last span."""
+    # TEST: O4 tests/test_oracle_p60_short_fill.py hourglass-32to32's plates growing by what
+    #       c23 and c11 lack hold the measurement; a short end with a flat stock does not
+    n = STOCK_SPAN
+    if len(stocks) < 2 * n or len(lacks) < n:
+        return ()
+    out = []
+    for it in sorted({i for w in lacks[-n:] for i in w}):
+        lacked = sum(w.get(it, 0.0) for w in lacks[-n:]) * ticks / 60.0
+        if lacked <= 0:
+            continue
+        s = [w.get(it, 0) for w in stocks]
+        grew = sum(s[-n:]) / n - sum(s[-2 * n:-n]) / n
+        if grew > max(ITEM_FLOOR, FILL_SHARE * lacked):
+            out.append((it, grew, lacked))
+    return tuple(out)
+
+
 def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=None,
-             flows=None, starved=None, feeds=None):
+             flows=None, starved=None, feeds=None, takes=None):
     """Run windows of ``ticks`` and measure each until the factory is steady: the last window
     agrees with the one before it and with the one two before (every end's figure within
     ``settle``, or two items a window, ``_agree``), so a slow ramp (buffers still filling down a
@@ -1640,15 +1691,18 @@ def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=N
     is not taken for one either; and, where ``starved`` reads the machines idle for want of a
     driver's item (``Oracle.starved``, ``feeds`` {driver port: its items}) and ``stock`` reads
     item by item, no item they wait for is still filling (``_item_filling``), so a slow fill of
-    one item (fuel metered at the exact need) is not taken for one either. Or ``max_windows``
-    have run, which is reported as the finding
+    one item (fuel metered at the exact need) is not taken for one either; and, where ``takes``
+    names the items of the consumer ends ({port: its items}) and ``stock`` reads item by item, no
+    item a short end lacks is piling up in the layout by a good part of what it lacks
+    (``_short_filling``), so ends that agree while a side branch still fills behind them are not
+    taken for a steady state either. Or ``max_windows`` have run, which is reported as the finding
     ``not-steady``, an error the corpus does not admit on. -> (the mean of the three that agree,
     or of the later half of the windows when none did, or the one window when ``settle`` is
     None; how many ran)."""
     # TEST: O4 a design whose buffers fill slowly is measured only once three windows agree
-    got, stocks, inflow, items, item_in = [], [], [], [], []
+    got, stocks, inflow, items, item_in, lacks = [], [], [], [], [], []
     steady = settle is None
-    filling = ()
+    filling = piling = ()
     while True:
         want = {}
         if starved is None or settle is None:
@@ -1678,11 +1732,14 @@ def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=N
                     for it in its:
                         per[it] = per.get(it, 0.0) + abs(r.got or 0.0) / len(its)
             item_in.append(per)
+            if takes:
+                lacks.append(_lacks(m, takes, settle, ticks))
         filling = _item_filling(items, item_in, want, ticks) if items and want else ()
+        piling = _short_filling(items, lacks, ticks) if items and takes else ()
         if len(got) >= 3 and _agree(got[-1], got[-2], settle, ticks, ends) \
                 and _agree(got[-1], got[-3], settle, ticks, ends) \
                 and (stock is None or _stock_steady(stocks, inflow, ticks)) \
-                and not filling:
+                and not filling and not piling:
             steady = True
             break
         if len(got) >= max_windows:
@@ -1710,6 +1767,9 @@ def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=N
             grew += "; machines still waited for " + ", ".join(
                 f"{it} ({w:.1f} idle, its stock {'up' if mv > 0 else 'down'} {abs(mv):.0f})"
                 for it, mv, w in filling)
+        if piling:
+            grew += "; the items short ends lacked still piled up: " + ", ".join(
+                f"{it} (up {g:.0f}, {lk:.0f} lacked)" for it, g, lk in piling)
         m = dataclasses.replace(m, findings=tuple(m.findings) + (Finding(
             "not-steady", design.name or "oracle",
             f"the measurement did not settle in {len(got)} windows of {ticks} ticks: the last "
@@ -1768,12 +1828,17 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
         feeds = {r.port: tuple(r.items) for r in table.rows if r.role == DRIVER
                  and r.port in flows and r.items and r.net not in sushi_nets(design, table)}
         fed = sorted({it for its in feeds.values() for it in its})
+        # the items the design's consumer ends take: one a short end lacks that piles up in the
+        # layout is a fill not yet done (O4, _short_filling)
+        takes = {r.port: tuple(r.items) for r in table.rows if r.role == CONSUMER
+                 and r.port in flows and r.items and r.net not in sushi_nets(design, table)}
         wait = getattr(o, "starved", None)
         o.advance(warmup, warmup=True)
         m, n_windows = _windows(o, design, table, ticks, settle, max_windows, ends=ends,
                                 stock=(lambda: reads(p)) if reads and p.by_port else None,
                                 flows=flows, feeds=feeds,
-                                starved=(lambda: wait(fed, p)) if wait and fed else None)
+                                starved=(lambda: wait(fed, p)) if wait and fed else None,
+                                takes=takes)
         alone = {}
         for r in table.rows:
             if not (r.intermittent and r.role == CONSUMER and r.figure):
