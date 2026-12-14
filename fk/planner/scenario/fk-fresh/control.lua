@@ -1,0 +1,4 @@
+-- fk-fresh: the scenario of a planner started fresh (K10). Nothing but the map: nauvis made from
+-- the map-gen settings the server is given (a seed among them), the player force with nothing
+-- researched, no crash site, no intro, no character. No handler is registered anywhere (X15);
+-- the kit is set up afterwards by one generic Lua call (fk/library/kit/kickoff.lua, X14).

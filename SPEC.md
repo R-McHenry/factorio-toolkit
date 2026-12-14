@@ -683,7 +683,11 @@ commands on the live game (K17).
 
 - **K10.** The planner is a private game on the player's machine, started from the run's own map
   at its first tick, or with no map from the planner's own scenario: a lab surface with no
-  cliffs on a force of its own, everything researched. It never touches the live game.
+  cliffs on a force of its own, everything researched. It never touches the live game. Or it
+  begins fresh from a kickoff: a new map made from map-gen settings and a seed, with nothing
+  researched, kept as save state `bare`; the kit is then set up on it by one generic Lua call
+  (X14) from a file the player can copy and change, and the result kept as save state `start`,
+  where a plan's `from start` begins. Its report says what the kit placed and what it could not.
 - **K11.** Time stands still in it except while a play moves it on. The same save with the same
   actions gives the same game.
 - **K12.** A save state is named, and can be saved, loaded and listed.

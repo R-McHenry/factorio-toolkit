@@ -29,6 +29,7 @@ or the source did not read, 3 for a build that was stopped.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 
@@ -478,6 +479,13 @@ def cmd_sim(args) -> int:
     p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare"))
     p.add_argument("names", nargs="*", help="PLAN, NAME, or the two records to compare")
     p.add_argument("--map", help="start: the run's map (default: map.zip in the folder)")
+    p.add_argument("--kickoff", action="store_true", help="start: begin fresh where the folder "
+                   "has no start yet: a new nauvis, nothing researched (save state bare), the "
+                   "kit set up on it (save state start)")
+    p.add_argument("--seed", type=int, help="start --kickoff: the map's seed (default: the "
+                   "library's kit/map-gen.json)")
+    p.add_argument("--kit", help="start --kickoff: the kit's Lua file (default: the library's "
+                   "kit/kickoff.lua)")
     p.add_argument("--factorio", help="start: the game's executable (default: env FK_FACTORIO)")
     p.add_argument("--record", help="play: the play's record (K18), a path or a NAME in "
                    "FOLDER/plays (default: the plan's file name)")
@@ -492,7 +500,13 @@ def cmd_sim(args) -> int:
             raise _misuse(f"fk sim {o.word} takes {n} name(s), got {len(o.names)}")
 
     if o.word == "start":
-        g = pgame.start(folder, map_file=o.map, factorio=o.factorio)
+        if (o.seed is not None or o.kit) and not o.kickoff:
+            raise _misuse("fk sim start: --seed and --kit go with --kickoff")
+        kick = (o.seed if o.seed is not None else True) if o.kickoff else None
+        g = pgame.start(folder, map_file=o.map, factorio=o.factorio, kickoff=kick, kit=o.kit)
+        if o.kickoff and g.kickoff_report is not None:
+            rep = g.kickoff_report
+            echo(f"kickoff: {'ok' if rep.get('ok') else 'NOT ok'}; " + json.dumps(rep))
         echo(f"planner started in {g.root} at tick {g.tick()} (pid {g.server.pid}); "
              "`fk sim stop` stops it")
         return OK
