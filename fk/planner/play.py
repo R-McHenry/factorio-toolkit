@@ -116,7 +116,8 @@ def holding_text(holding: tuple, most: int = 4) -> str:
              "turned": ("turned piece not yet standing turned",
                         "turned pieces not yet standing turned")}
     head = ", ".join(f"{k} {names[w][k != 1]}" for w, k in counts.items())
-    shown = ", ".join(f"{n} at {c[0]},{c[1]} ({w})" for w, c, n in holding[:most])
+    shown = ", ".join(f"{n} at {c[0]},{c[1]}{' on ' + str(c[2]) if len(c) > 2 else ''} ({w})"
+                      for w, c, n in holding[:most])
     return f"{head}: {shown}" + (" ..." if len(holding) > most else "")
 
 
@@ -385,6 +386,11 @@ class Play:
             turned = getattr(res, "turned", None)
             s.turned = frozenset((tuple(c), n, int(d)) for c, n, _f, d in turned) if turned \
                 else frozenset()
+            # what an action laid on another surface is read there (K26)
+            surface = split_on(a.word, a.args)[1]
+            if surface:
+                s.laid, s.ordered = _tag(s.laid, surface), _tag(s.ordered, surface)
+                s.upgrading, s.turned = _tag(s.upgrading, surface), _tag(s.turned, surface)
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
                             now, res)
             self._by_row[id(s)] = len(self._actions)
@@ -499,6 +505,76 @@ def undone_lines(play_: Play) -> tuple:
 
 
 # -- performing an action on a game ---------------------------------------------------------------
+#: where ``game --file NAME`` finds a Lua file the plan's folder does not hold: the library's
+LIBRARY_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library")
+
+
+def lua_file(base_dir: str, name: str) -> str:
+    """The file ``game --file NAME`` runs (X14): ``NAME`` read from the plan's folder
+    ``base_dir`` (or as given, when absolute); where that holds none, the library's Lua file of
+    that name (``fk/library/spider.lua``, ``fk/library/kit/kickoff.lua``)."""
+    p = name if os.path.isabs(name) else os.path.join(base_dir, name)
+    if os.path.exists(p) or os.path.isabs(name):
+        return p
+    lib = os.path.join(LIBRARY_DIR, name)
+    return lib if os.path.exists(lib) else p
+
+
+def _lua_file(path, name):
+    return lua_file(os.path.dirname(path("x")), name)
+
+
+def lua_args(words) -> str:
+    """The Lua line that hands a ``game --file NAME WORD ...`` call its words (X14): ``ARGS``,
+    a table with ``words`` (the words without ``=``, in order) and ``kv`` (``KEY=VALUE`` words,
+    the values as text)."""
+    import json
+    from ..game.link import q
+    pos, kv = [], {}
+    for w in words:
+        k, eq, v = str(w).partition("=")
+        if eq and k:
+            kv[k] = v
+        else:
+            pos.append(str(w))
+    return "local ARGS = helpers.json_to_table(" + q(json.dumps({"words": pos, "kv": kv})) + ")"
+
+
+#: the action words that take ``on SURFACE`` (K26): writes and views of a place, not the force's
+#: research, the game's time, a generic call (its own Lua names its surface) or the play's words
+ON_WORDS = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
+            "upgrade", "carry", "read", "walk", "compare")
+
+
+def split_on(word: str, args) -> tuple:
+    """(the action's words without ``on SURFACE``, SURFACE or None) (K26)."""
+    args = list(args)
+    if word in ON_WORDS and "on" in args[:-1]:
+        i = len(args) - 1 - args[::-1].index("on")
+        if i < len(args) - 1:
+            return args[:i] + args[i + 2:], args[i + 1]
+    return args, None
+
+
+def on_surface(game, surface):
+    """``game`` with its writes and reads on ``surface`` instead (K26): the same game, the same
+    force, the same record and log."""
+    if not surface or surface == game.surface:
+        return game
+    import copy
+    g = copy.copy(game)
+    g.surface = surface
+    return g
+
+
+def _tag(cells, surface):
+    """Cells of another surface than the game's carry it as a third part, so a look reads them
+    there (K16, K26)."""
+    if not surface:
+        return cells
+    return frozenset((tuple(c[0][:2]) + (surface,),) + tuple(c[1:]) for c in cells)
+
+
 def _cell(word):
     x, _, y = word.lstrip("@").partition(",")
     return int(x), int(y)
@@ -517,6 +593,8 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     ``walk``, ``compare`` (K21). Returns what the call returns."""
     from ..game import read as gread, write as gwrite
     w, args = a.word, list(a.args)
+    args, surface = split_on(w, args)
+    game = on_surface(game, surface)
 
     def path(p):
         return p if os.path.isabs(p) else os.path.join(base_dir, p)
@@ -561,8 +639,10 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         return gwrite.decon(game, area=_area(args[0]))
     if w == "game":
         if args[0] == "--file":
-            with open(path(args[1]), encoding="utf-8") as f:
-                return gwrite.lua(game, f.read())
+            with open(_lua_file(path, args[1]), encoding="utf-8") as f:
+                text = f.read()
+            # the words after the file reach it as ARGS; a file with none is sent as written
+            return gwrite.lua(game, lua_args(args[2:]) + "\n" + text if args[2:] else text)
         return gwrite.lua(game, " ".join(args))
     if w == "turn":
         return gwrite.turn(game, _cell(args[0]), args[1], int(args[2]))
@@ -620,29 +700,35 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
     those cells."""
     ghosts, standing, facing = frozenset(), frozenset(), frozenset()
     pend = play_.pending_built()
-    if pend:
+    by_surface = {}
+    for c, _n in pend:
+        by_surface.setdefault(c[2] if len(c) > 2 else None, []).append(c)
+    for surface, cells in by_surface.items():
         from ..game import read as gread
-        xs = [c[0] for c, _n in pend]
-        ys = [c[1] for c, _n in pend]
-        reading = gread.read(game, (min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1))
-        from ..game.reading import GHOST
+        xs = [c[0] for c in cells]
+        ys = [c[1] for c in cells]
+        reading = gread.read(on_surface(game, surface),
+                             (min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1))
+        from ..game.reading import GHOST, STANDING
         lay = reading.layout
-        ghosts = frozenset((tuple(lay.xy(e)), e.name) for k, e in lay.entities.items()
-                           if reading.seen.get(k) is not None and reading.seen[k].state == GHOST)
+        tag = (surface,) if surface else ()
+        ghosts |= frozenset((tuple(lay.xy(e)) + tag, e.name) for k, e in lay.entities.items()
+                            if reading.seen.get(k) is not None
+                            and reading.seen[k].state == GHOST)
         # what stands that is not a ghost: an entity ordered out is not gone until a robot
         # has taken it
-        standing = frozenset((tuple(lay.xy(e)), e.name) for k, e in lay.entities.items()
-                             if reading.seen.get(k) is None or reading.seen[k].state != GHOST)
+        standing |= frozenset((tuple(lay.xy(e)) + tag, e.name) for k, e in lay.entities.items()
+                              if reading.seen.get(k) is None or reading.seen[k].state != GHOST)
         # what stands as built, with its direction: a piece a paste turned where it stood is
         # built when it stands this way, neither a ghost nor ordered out (X10, K16)
-        from ..game.reading import STANDING
-        facing = frozenset((tuple(lay.xy(e)), e.name, int(lay.dir(e) or 0))
-                           for k, e in lay.entities.items()
-                           if reading.seen.get(k) is None or reading.seen[k].state == STANDING)
+        facing |= frozenset((tuple(lay.xy(e)) + tag, e.name, int(lay.dir(e) or 0))
+                            for k, e in lay.entities.items()
+                            if reading.seen.get(k) is None or reading.seen[k].state == STANDING)
     done_techs = frozenset(row.research[2]) if row.research and len(row.research) > 2 else frozenset()
     return C.Look(tick=row.tick, made=row.made, used=row.used, stands=row.stands,
                   ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts,
-                  standing_cells=standing, standing_facing=facing)
+                  standing_cells=standing, standing_facing=facing,
+                  stock=dict(row.stock or {}), alerts=dict(row.alerts or {}))
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",

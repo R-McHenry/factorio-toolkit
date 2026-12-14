@@ -100,16 +100,32 @@ class WordsTest(unittest.TestCase):
 
 class CountsTest(unittest.TestCase):
     def test_K3_made_used_have_and_stands_read_the_look(self):
-        """made and used are the force's counts, have is made less used, stands what stands."""
+        """made and used are the force's counts, have what the logistic networks hold now (not
+        made less used), stands what stands."""
         look = C.Look(made={"iron-plate": 100}, used={"iron-plate": 30},
-                      stands={"inserter": 4})
+                      stands={"inserter": 4}, stock={"iron-plate": 12})
         self.assertTrue(holds("made iron-plate >= 100", look))
         self.assertTrue(holds("used iron-plate == 30", look))
-        self.assertTrue(holds("have iron-plate == 70", look))
-        self.assertFalse(holds("have iron-plate > 70", look))
+        self.assertTrue(holds("have iron-plate == 12", look))
+        self.assertFalse(holds("have iron-plate > 12", look))
+        self.assertFalse(holds("have copper-plate", look))
         self.assertTrue(holds("stands inserter >= 4", look))
         self.assertTrue(holds("research automation", C.Look(researched=frozenset({"automation"}))))
         self.assertFalse(holds("research automation", C.Look()))
+
+    def test_K25_an_alert_reads_its_kind_whole_or_by_name(self):
+        """alert KIND [NAME] [OP N] reads the look's alerts; with no comparison it is >= 1."""
+        look = C.Look(alerts={"lost": {"gun-turret": 2, "land-mine": 5},
+                              "no-material": {}, "no-ammo": {"gun-turret": 1}})
+        self.assertTrue(holds("alert lost", look))
+        self.assertTrue(holds("alert lost >= 7", look))
+        self.assertTrue(holds("alert lost land-mine == 5", look))
+        self.assertTrue(holds("alert:no-material<=0", look))
+        self.assertFalse(holds("alert no-ammo gun-turret <= 0", look))
+        self.assertFalse(holds("alert damaged", look))
+        self.assertTrue(holds("alert kills <= 0 and alert lost land-mine >= 1", look))
+        with self.assertRaises(ValueError):
+            C.parse_cond("alert burning >= 1".split())
 
     def test_K20_a_test_on_an_item_no_list_names_counts_it(self):
         """Any item or entity the look carries is counted; no list of names is built in."""

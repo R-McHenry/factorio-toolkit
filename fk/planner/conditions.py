@@ -15,7 +15,8 @@ Each test keeps what the game read at its last look, for the line a statement ne
                           bound what was made in the minute, and the test holds only when it
                           holds for every rate between the bounds
     used ITEM [OP N]      what it has used
-    have ITEM [OP N]      made less used
+    have ITEM [OP N]      what the force's logistic networks hold of ITEM now, as the game
+                          counts it (an item of another quality is ``ITEM:QUALITY``)
     stands NAME [OP N]    entities of NAME standing
     ghosts [NAME] OP N    ghosts, of NAME or all
     research TECH         the technology is researched
@@ -25,6 +26,11 @@ Each test keeps what the game read at its last look, for the line a statement ne
                           still stands as it was, and each piece it turned where it stood
                           stands facing the paste's way
     time OP TIME          the game's time, as ``8h``, ``90m``
+    alert KIND [NAME] [OP N]   an alert (K25), of NAME or all: ``lost`` and ``kills`` (the
+                          force's entities destroyed, and what it destroyed, since the map
+                          began), ``damaged`` (entities not at full health), ``no-material``
+                          (ghosts whose item the networks do not hold), ``no-ammo`` (ammo
+                          turrets with none); N defaults to >= 1
 
 ``OP`` is one of ``>= <= > < == !=``; a test may be written without spaces (``ghosts<=0``) or
 with a colon after its first word (``made:iron-plate>=100``). No name is built in: an item or an
@@ -40,7 +46,9 @@ __all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of
 _OPS = (">=", "<=", "==", "!=", ">", "<")
 _SPLIT = re.compile(r"(>=|<=|==|!=|>|<|=)")
 _KINDS = ("made", "used", "have", "stands", "ghosts", "research", "done", "built", "time",
-          "flow")
+          "flow", "alert")
+#: the alerts a test may read (K25; ``fk.planner.record.ALERTS``)
+ALERT_KINDS = ("lost", "kills", "damaged", "no-material", "no-ammo")
 
 #: the window a flow is measured over: 60 game seconds
 FLOW_TICKS = 3600
@@ -65,6 +73,8 @@ class Look:
                                                     # a piece a paste turned where it stood
     earlier: tuple = ()                             # ((tick, {item: made}), ...) of looks before
                                                     # this one, for "flow"; the play keeps it
+    stock: dict = field(default_factory=dict)       # {item: count} the logistic networks hold
+    alerts: dict = field(default_factory=dict)      # {alert kind: {name: count}} (K25)
 
 
 @dataclass(frozen=True)
@@ -194,6 +204,13 @@ def parse_cond(tokens, pos: int = 0):
         elif kind == "ghosts" and peek() not in (None, "and", "or", "(", ")") \
                 and peek() not in _OPS:
             name = take()
+        elif kind == "alert":
+            which = take()
+            if which not in ALERT_KINDS:
+                raise ValueError(f"alert takes one of {', '.join(ALERT_KINDS)}, got {which!r}")
+            name = which
+            if peek() not in (None, "and", "or", "(", ")") and peek() not in _OPS:
+                name = f"{which} {take()}"
         subject = f"{kind} {name}" if name else kind
         if peek() in _OPS:
             op = take()
@@ -287,7 +304,11 @@ def _read(test: Test, look: Look) -> float:
     if kind == "used":
         return _count(look.used, name)
     if kind == "have":
-        return _count(look.made, name) - _count(look.used, name)
+        return _count(look.stock, name)
+    if kind == "alert":
+        which, _, what = name.partition(" ")
+        got = (look.alerts or {}).get(which) or {}
+        return _count(got, what) if what else float(sum(float(v) for v in got.values()))
     if kind == "stands":
         return _count(look.stands, name)
     if kind == "flow":

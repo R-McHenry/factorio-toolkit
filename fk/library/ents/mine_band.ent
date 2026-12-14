@@ -1,0 +1,24 @@
+# three strips of landmines, staggered (rows 0, 2 and 4): 8 + 7 + 8; $entity from the Literal
+a0: $entity 0,0
+a1: $entity 2,0
+a2: $entity 4,0
+a3: $entity 6,0
+a4: $entity 8,0
+a5: $entity 10,0
+a6: $entity 12,0
+a7: $entity 14,0
+b0: $entity 1,2
+b1: $entity 3,2
+b2: $entity 5,2
+b3: $entity 7,2
+b4: $entity 9,2
+b5: $entity 11,2
+b6: $entity 13,2
+c0: $entity 0,4
+c1: $entity 2,4
+c2: $entity 4,4
+c3: $entity 6,4
+c4: $entity 8,4
+c5: $entity 10,4
+c6: $entity 12,4
+c7: $entity 14,4

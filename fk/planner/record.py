@@ -12,9 +12,15 @@ from dataclasses import dataclass, fields, is_dataclass
 from ..report import Result
 
 __all__ = ["ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
+           "ALERTS",
            "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "to_rows", "from_rows"]
 
 INTERVAL_TICKS = 3600       # K19: one row a game minute
+#: the alerts a sample reads (K25): a headless game has no player to hold the game's own alerts,
+#: so each is read from what stands. ``lost`` and ``kills`` are the force's kill counts (its
+#: entities destroyed, and what it destroyed) since the map began; the others are counts now:
+#: entities not at full health, ghosts whose item the networks do not hold, ammo turrets empty
+ALERTS = ("lost", "kills", "damaged", "no-material", "no-ammo")
 
 
 @dataclass(frozen=True)
@@ -33,7 +39,8 @@ class ActionRow:
 @dataclass(frozen=True)
 class IntervalRow:
     """The game at one interval (K19): what the force made and used of each item, what stands,
-    ghosts by kind, robots busy and idle, and research."""
+    ghosts by kind, robots busy and idle, research, what its logistic networks hold, and its
+    alerts (K25)."""
     tick: int
     made: object                    # {item: count}
     used: object                    # {item: count}
@@ -41,6 +48,11 @@ class IntervalRow:
     ghosts: object                  # {entity name: count}
     robots: tuple = (0, 0)          # (busy, idle)
     research: tuple = ()            # (current tech, progress, (done techs...))
+    stock: object = None            # {item: count} in the force's logistic networks; an item
+                                    # of another quality is ``item:quality``
+    alerts: object = None           # {kind: {name: count}}: ``lost`` and ``kills`` (totals since
+                                    # the map began), ``damaged``, ``no-material``, ``no-ammo``
+                                    # (as the game stands now; K25)
 
 
 @dataclass(frozen=True)
@@ -79,17 +91,45 @@ if not f or not s then rcon.print('no force or surface') return end
 local out = {tick = game.tick}
 local items = f.get_item_production_statistics(s)
 out.made, out.used = items.input_counts, items.output_counts
-local stands, ghosts = {}, {}
+local stock = {}
+for _, n in pairs(f.logistic_networks[s.name] or {}) do
+  for _, it in pairs(n.get_contents()) do
+    local k = it.name
+    if it.quality and it.quality ~= 'normal' then k = k .. ':' .. it.quality end
+    stock[k] = (stock[k] or 0) + it.count
+  end
+end
+out.stock = stock
+local stands, ghosts, damaged, noammo, nomat, placeable = {}, {}, {}, {}, {}, {}
+local function short_of(e)
+  local n = e.ghost_name
+  if placeable[n] == nil then
+    local ok = false
+    for _, it in pairs(e.ghost_prototype.items_to_place_this or {}) do
+      if (stock[it.name] or 0) >= (it.count or 1) then ok = true end
+    end
+    placeable[n] = ok
+  end
+  return not placeable[n]
+end
 for _, e in pairs(s.find_entities_filtered{force = f}) do
-  if e.type == 'entity-ghost' then
+  if e.type == 'entity-ghost' or e.type == 'tile-ghost' then
     ghosts[e.ghost_name] = (ghosts[e.ghost_name] or 0) + 1
-  elseif e.type == 'tile-ghost' then
-    ghosts[e.ghost_name] = (ghosts[e.ghost_name] or 0) + 1
+    if short_of(e) then nomat[e.ghost_name] = (nomat[e.ghost_name] or 0) + 1 end
   elseif e.type ~= 'character' then
     stands[e.name] = (stands[e.name] or 0) + 1
+    local r = e.get_health_ratio()
+    if r and r < 1 then damaged[e.name] = (damaged[e.name] or 0) + 1 end
+    if e.type == 'ammo-turret' then
+      local inv = e.get_inventory(defines.inventory.turret_ammo)
+      if inv and inv.is_empty() then noammo[e.name] = (noammo[e.name] or 0) + 1 end
+    end
   end
 end
 out.stands, out.ghosts = stands, ghosts
+local kills = f.get_kill_count_statistics(s)
+out.alerts = {lost = kills.output_counts, kills = kills.input_counts, damaged = damaged,
+              ['no-material'] = nomat, ['no-ammo'] = noammo}
 local busy, idle = 0, 0
 for _, n in pairs(f.logistic_networks[s.name] or {}) do
   local all = n.all_construction_robots
@@ -135,11 +175,13 @@ def sample(game) -> IntervalRow:
     except ValueError:
         raise RuntimeError(f"the game's sample was not JSON: {got[:200]}") from None
     res = raw.get("research") or ["", 0, []]
+    al = _dict(raw.get("alerts"))
     return IntervalRow(
         tick=int(raw.get("tick") or 0), made=_dict(raw.get("made")), used=_dict(raw.get("used")),
         stands=_dict(raw.get("stands")), ghosts=_dict(raw.get("ghosts")),
         robots=tuple(int(x) for x in (raw.get("robots") or (0, 0))),
-        research=(res[0], float(res[1]), tuple(res[2] if isinstance(res[2], list) else ())))
+        research=(res[0], float(res[1]), tuple(res[2] if isinstance(res[2], list) else ())),
+        stock=_dict(raw.get("stock")), alerts={k: _dict(al.get(k)) for k in ALERTS})
 
 
 def _at(intervals, tick):
@@ -274,7 +316,8 @@ def from_rows(rows) -> PlayRecord:
             res = d.get("research") or ()
             ivs.append(IntervalRow(d["tick"], d["made"], d["used"], d["stands"], d["ghosts"],
                                    tuple(d.get("robots") or (0, 0)),
-                                   (res[0], res[1], tuple(res[2])) if res else ()))
+                                   (res[0], res[1], tuple(res[2])) if res else (),
+                                   d.get("stock"), d.get("alerts")))
         elif kind == "view":
             views.append(ViewRow(d["tick"], d["line"], d["words"], d.get("result")))
         elif kind == "capital":

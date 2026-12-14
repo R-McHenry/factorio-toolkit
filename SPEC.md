@@ -709,6 +709,8 @@ commands on the live game (K17).
   when the upgrades are done. A paste is built when every piece it laid stands as laid,
   direction included: a piece it turned where it stood is built once it stands turned. A wait on
   a paste being built that never holds says, in its line (K9), what of the paste was not built.
+  `have ITEM` is what the force's logistic networks hold of the item now, as the game counts
+  it.
 - **K17.** Each action of a plan is also a command, written with the same words, that acts on
   the live game or on the planner. The live game is driven by those commands.
 
@@ -717,8 +719,9 @@ commands on the live game (K17).
 - **K18.** A play records every action: when it started, when it was done and what it changed
   (X16). For a paste it also records when the last of it was built.
 - **K19.** A play records the game at a fixed interval of game time: what the force made and
-  used of each item, what stands, ghosts by kind, robots busy and idle, and research. The
-  interval is a parameter of the play, one game minute unless the script names another. It also
+  used of each item, what stands, ghosts by kind, robots busy and idle, research, what the
+  force's logistic networks hold, and its alerts (K25). The interval is a parameter of the
+  play, one game minute unless the script names another. It also
   takes a capital read, unpriced, as the play starts, as it ends and at an interval of its own
   (60 game seconds unless the script names another; 0 for none): over the force's surface, each
   crafting machine name and recipe with its count, crafts finished since the read before,
@@ -734,6 +737,17 @@ commands on the live game (K17).
   and line a player reads is made from it afterwards.
 - **K23.** Two plays' records can be compared: for each named action, when it was done in each,
   and each item's totals at the same game times.
+- **K25.** A headless game has no player to hold the game's alerts, so a play reads its own from
+  what stands, at each interval and each look: the force's entities destroyed and what it
+  destroyed since the map began (`lost`, `kills`), its entities not at full health (`damaged`),
+  ghosts whose item no logistic network of the force holds (`no-material`) and ammo turrets
+  with none (`no-ammo`). A condition reads them: `alert KIND [NAME] [OP N]`, of NAME or all.
+- **K26.** An action that writes or reads a place may end with `on SURFACE`: it acts on that
+  surface of the game (another planet, a space platform's `platform-N`), and a wait on what it
+  pasted being built reads that surface. A paste on a space platform first lays foundation under
+  every cell it covers that is empty space, as tile ghosts the hub builds from what it holds, or
+  at once where building is free; a cell joined to standing foundation by no chain of cells is
+  one the platform never lays: it gets nothing, and a warning names it.
 
 **Sizing**
 
@@ -1033,7 +1047,10 @@ poles, roboports and beacons.
   a request, adding or cutting a wire, ordering an upgrade, queueing research. An action the game
   would not do for a player, such as a quarter turn of an entity that is not square, is refused
   and reported with the reason (R2).
-- **X14.** Generic Lua is a call, for actions no named call covers.
+- **X14.** Generic Lua is a call, for actions no named call covers. `game --file NAME WORD ...`
+  hands the file its words as `ARGS` (`ARGS.words` in order, `ARGS.kv` for `KEY=VALUE` words);
+  a NAME the plan's folder does not hold is read from the library, whose Lua files are such
+  calls: the spider's and the space platforms'.
 - **X15.** No write registers a handler or a command. Every game call takes seconds at most.
 - **X16.** Every write returns what it changed, as data, and is logged with its call and its
   tick.

@@ -1,0 +1,40 @@
+# defence.fk: turrets and landmines, each a module holding a Literal (M6, M29).
+#
+# Robots are what fight for a force without characters: they build what a paste lays and, once a
+# turret or a mine is destroyed, its ghost if the force leaves ghosts of what dies. Landmines are
+# the cheap way: robots lay them from stock and lay them again after they go off. A plan sees what
+# was lost and what waits for material by its alerts (`alert lost land-mine >= 1`, `alert
+# no-material`, K25) and keeps mines in stock (`have land-mine >= 50`).
+#
+# A gun turret takes ammunition by an inserter on its `ammo` port (a net from a belt or a chest),
+# or by robots: the plan line `carry firearm-magazine 20 in @X,Y` (X18). A laser turret takes
+# only power. Every turret stands at its origin like the machines of machines.fk (G11: a 2x2's
+# origin is its higher-x, higher-y cell); turn it with `rot`.
+
+# A 2x2 ammo turret: gun-turret. `ammo` is what its port carries, `use` the rate it asks.
+module GunTurret<entity = gun-turret, ammo = firearm-magazine, use = 0> box (-1, -1) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port ammo: in $ammo @cells box (-1, -1) (0, 0) rate=($use)/s
+}
+
+# A 2x2 electric turret: laser-turret. Power only, no items.
+module LaserTurret<entity = laser-turret> box (-1, -1) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+}
+
+# One landmine.
+module LandMine<entity = land-mine> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+}
+
+# A strip of 8 landmines along x, one every other cell: 15 cells long. Laid across the way biters
+# come; robots relay each one that goes off.
+module MineStrip<entity = land-mine> box (0, 0) (14, 0) {
+  m = Literal<file="ents/mine_strip.ent", entity=$entity> @(0, 0)
+}
+
+# A band of three strips, staggered, 15 cells long and 5 deep: 23 landmines, no straight way
+# through it on a diagonal.
+module MineBand<entity = land-mine> box (0, 0) (14, 4) {
+  m = Literal<file="ents/mine_band.ent", entity=$entity> @(0, 0)
+}
