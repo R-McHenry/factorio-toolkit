@@ -691,7 +691,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         from ..layout import load
         x, y = at(1)
         return gcompare.compare(gread.read(game, _area(args[2])), load(path(args[0])),
-                                at=(x, y, 0), record=grecord.load(game.folder))
+                                at=(x, y, 0), record=grecord.load(game.folder).on(game.surface))
     raise ValueError(f"{w}: not an action word")
 
 

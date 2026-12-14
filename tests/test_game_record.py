@@ -103,5 +103,52 @@ class DroppedTest(unittest.TestCase):
         self.assertEqual(self.rec.rows, before)
 
 
+class SurfacesTest(unittest.TestCase):
+    """X17, K26: a row carries its surface; a write keeps to its own surface's rows and a reader
+    asks for one surface's. Rows written before rows carried a surface count on any."""
+
+    def setUp(self):
+        self.rec = REC.update(REC.Record(), laid("ground", 1, ((0, 0), "assembling-machine-1",
+                                                               "g/a")), "nauvis")
+        self.rec = REC.update(self.rec, laid("deck", 2, ((0, 0), "assembling-machine-1", "d/a")),
+                              "platform-1")
+
+    def test_X17_K26_the_same_cell_and_name_on_two_surfaces_are_two_rows(self):
+        self.assertEqual(len(self.rec.rows), 2)
+        self.assertEqual(self.rec.on("nauvis").at((0, 0), "assembling-machine-1").by, "ground")
+        self.assertEqual(self.rec.on("platform-1").at((0, 0), "assembling-machine-1").by, "deck")
+
+    def test_X17_K26_a_removal_drops_only_its_own_surfaces_row(self):
+        rec = REC.update(self.rec, Changed(call="remove", tick=3,
+                                           removed=(((0, 0), "assembling-machine-1"),)),
+                         "platform-1")
+        self.assertEqual([(r.surface, r.by) for r in rec.rows], [("nauvis", "ground")])
+
+    def test_X17_K26_an_upgrade_renames_only_its_own_surfaces_row(self):
+        rec = REC.renamed(self.rec, (0, 0), "assembling-machine-1", "assembling-machine-2", 5,
+                          "platform-1")
+        self.assertEqual(rec.on("platform-1").at((0, 0), "assembling-machine-2").by, "deck")
+        self.assertIsNotNone(rec.on("nauvis").at((0, 0), "assembling-machine-1"))
+
+    def test_X11_K26_dropped_reads_only_its_own_surface(self):
+        lay = L(name="deck")
+        got = REC.dropped(self.rec, lay, surface="platform-1")
+        self.assertEqual([(r.surface, r.by) for r in got], [("platform-1", "deck")])
+        self.assertEqual(REC.dropped(self.rec, L(name="ground"), surface="platform-1"), ())
+
+    def test_X17_K26_kept_and_read_back_with_surfaces_and_an_old_row_counts_on_any(self):
+        with tempfile.TemporaryDirectory() as d:
+            REC.save(self.rec, d)
+            with open(os.path.join(d, REC.FILE), "a", encoding="utf-8") as f:
+                f.write('{"by": "old", "cell": [5, 5], "key": "o/c", "name": "wooden-chest", '
+                        '"net": null, "tick": 0}\n')
+            back = REC.load(d)
+        self.assertEqual({(r.surface, r.by) for r in back.rows},
+                         {("nauvis", "ground"), ("platform-1", "deck"), (None, "old")})
+        self.assertIsNotNone(back.on("platform-1").at((5, 5), "wooden-chest"))
+        self.assertIsNotNone(back.on("nauvis").at((5, 5), "wooden-chest"))
+        self.assertEqual(back.on("platform-1").at((0, 0), "assembling-machine-1").by, "deck")
+
+
 if __name__ == "__main__":
     unittest.main()

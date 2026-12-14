@@ -405,7 +405,7 @@ def cmd_compare(args) -> int:
     game = _game(o)
     from .game import record as grecord
     c = gcompare.compare(gread.read(game, area), layout, at=at,
-                         record=grecord.load(game.folder))        # X7: is a game-only row ours
+                         record=grecord.load(game.folder).on(game.surface))  # X7: is a game-only row ours
     got = (len(c.game_only), len(c.layout_only), len(c.differs))
     code = _print(c, f"compare: {got[0]} only in the game, {got[1]} only in the layout, "
                      f"{got[2]} differ")
