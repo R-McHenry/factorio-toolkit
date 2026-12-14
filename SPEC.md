@@ -561,6 +561,9 @@ Rails are not covered.
 
 - **L1.** A layout lists every entity, one to a line: its key, its name, its origin cell, its
   direction and its attributes (recipe, net, underground end and so on).
+  An attribute that is a game setting is named as the game's blueprint names the field (a
+  splitter's `input_priority`, `output_priority` and `filter`): the router writes it, the judge
+  reads it, and the codec and the game's read carry it, under that one name.
 - **L2.** A key is `<owner>/<local>`. The owner is an instance path, a net, or a cover
   such as power. A layout matches a game by cell and name, never by the game's unit
   numbers.
@@ -877,7 +880,9 @@ poles, roboports and beacons.
   not its inside stands, and whatever stands inside, and the inside part is laid inside the box
   from that edge. The inside part is read alone in its box: where the module's own pieces carry
   it, nothing is laid for it; where they do not, it is routed inside the box from the port (from
-  the module's own piece on the cell by the port, where one stands). This holds for belts and
+  the module's own piece on the cell by the port, where one stands). A machine end its own hands
+  already take from the module's line is carried; where the rest lack only their hands, the part
+  is those hands, each from that line, and nothing else is laid. This holds for belts and
   pipes, and for a net with seeds or a held route of the player's: each seed goes with the part
   whose box holds it. A net written inside lays
   nothing outside its box, whatever it ends at: a machine inside the module or the module's own

@@ -1,0 +1,28 @@
+# the iron sink: a red belt maker (r) and the yellow belt maker (y) beside it. The gear belt runs
+# west behind both and ends at r: r takes its gears from it, and so does y (its hand off the belt
+# is the router's: the `gy` port), the belt that passes right past it; y hands its yellow belts
+# straight into r (no yellow belt it makes goes to the robots). r hands its red belts out of its
+# outer side: to a provider chest (the factory's own) and to an infinity chest that takes them
+# away. The belt's first cells, east of y, are where y's own gear maker stood before the gear
+# belt fed it. An inserter faces the side it picks from.
+r: $entity -4,0 recipe=fast-transport-belt
+y: $entity 0,0 recipe=transport-belt
+ga: fast-inserter -5,-2 N
+gb: fast-inserter -4,-2 N
+gc: fast-inserter -3,-2 N
+y1: fast-inserter -2,0 E
+r_keep: fast-inserter -6,-1 E
+r_store: passive-provider-chest -7,-1
+r_take: fast-inserter -6,1 E
+r_out: infinity-chest -7,1
+$belt 5,-3 W
+$belt 4,-3 W
+$belt 3,-3 W
+$belt 2,-3 W
+$belt 1,-3 W
+$belt 0,-3 W
+$belt -1,-3 W
+$belt -2,-3 W
+$belt -3,-3 W
+$belt -4,-3 W
+$belt -5,-3 W

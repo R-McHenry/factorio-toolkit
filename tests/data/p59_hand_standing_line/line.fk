@@ -1,0 +1,7 @@
+# A gear cell putting gears on its own belt, and two makers behind it: the red belt maker takes
+# gears off the belt by its own hands, the yellow belt maker beside it is asked for gears off the
+# same belt (port gy): the router is to lay one hand from the belt into it.
+import GearCell, RedDuo from "cells.fk"
+cell = GearCell<boost=[]> @(-40, -3)
+sink = RedDuo<boost=[]> @(-47, -3)
+net gears: cell.g_out -> sink.g_in

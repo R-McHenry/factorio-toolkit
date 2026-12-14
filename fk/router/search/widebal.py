@@ -62,9 +62,11 @@ _HEAD = {"N": 0, "E": 1, "S": 2, "W": 3}
 _CACHE = {}
 
 
-def _data_dir():
-    here = os.path.dirname(os.path.abspath(__file__))
-    return os.path.normpath(os.path.join(here, "..", "..", "facts", "data", "balancers"))
+def _data_path(fname):
+    """A balancer's file in the chosen data set (``fk.facts.pack.path``: the base set's where
+    the chosen one lacks it)."""
+    from ...facts import pack
+    return pack.path("balancers", fname)
 
 
 def template(belts, small=False, mix=False):
@@ -73,11 +75,11 @@ def template(belts, small=False, mix=False):
     heading, attrs)] flowing east, inputs on the west edge (``as=i0`` north), outputs on the east
     edge; or None where the facts hold none."""
     fname = (f"b{belts}{'-mix' if mix else ''}{'-small' if small and belts > 2 else ''}.txt")
-    if fname in _CACHE:
-        return _CACHE[fname]
-    path = os.path.join(_data_dir(), fname)
+    path = _data_path(fname)
+    if path in _CACHE:
+        return _CACHE[path]
     if not os.path.exists(path):
-        _CACHE[fname] = None
+        _CACHE[path] = None
         return None
     rows = []
     with open(path, encoding="utf-8") as f:
@@ -88,7 +90,7 @@ def template(belts, small=False, mix=False):
             w = line.split()
             attrs = dict(x.split("=", 1) for x in w[4:] if "=" in x)
             rows.append((w[0], float(w[1]), float(w[2]), _HEAD[w[3]], attrs))
-    _CACHE[fname] = rows
+    _CACHE[path] = rows
     return rows
 
 

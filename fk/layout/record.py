@@ -188,7 +188,8 @@ class Layout:
     # -- changing: each returns a new Layout ----------------------------------------------------
 
     def with_entities(self, add=(), remove=()) -> "Layout":
-        ents = {k: e for k, e in self.entities.items() if k not in set(remove)}
+        gone = set(remove)                      # once: a set per key made this quadratic
+        ents = {k: e for k, e in self.entities.items() if k not in gone}
         for e in add:
             ents[e.key] = e
         return self._replace(entities=ents)

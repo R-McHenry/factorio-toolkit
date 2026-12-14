@@ -228,12 +228,17 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
             # S3, M17: the player's belts reach the port but not every end inside it (the hand
             # into a machine is not the player's): the inside is routed as its own part, each cut
             # port's end being the belt of the player's line nearest the part's other ends, which
-            # the router reaches with a hand as it reaches any machine
-            # only where every machine end of the part lacks the player's hands (the hand is
-            # what is missing); any other shortfall leaves the group whole, as before
+            # the router reaches with a hand as it reaches any machine.
+            # S3 M16 (pass 59): the ends the player's line already carries whole (a machine its
+            # own hands take from that line) are no ends of the part; where every other end lacks
+            # only the hand, the part is those hands, each from the line
+            # TEST: S3 M16 tests/test_p59_hand_standing_line.py one hand from the module's own
+            #       belt into the machine beside it, nothing else laid
             ends = []
-            if not g.fluid and own and all(_hand_missing(graph, layout, cellsets, c) for c in own):
-                ends = [_line_end(graph, layout, cellsets, fc, ent, own) for fc, ent in hands]
+            missing = [c for c in own if not g.fluid and _hand_missing(graph, layout, cellsets, c)]
+            rest = [c for c in own if c not in missing]
+            if missing and (not rest or carried(graph, layout, cellsets, rest, belts)):
+                ends = [_line_end(graph, layout, cellsets, fc, ent, missing) for fc, ent in hands]
             if not ends or any(e is None for e in ends):
                 if all(_boxed(design, fc.port) for fc, _ent in hands):
                     # M14 M16 (pass 57): a boxed module is shut both ways, so its ports are cut
@@ -246,7 +251,7 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
                     continue
                 carried_inside = False
                 continue
-            conns.extend(ends)
+            conns = list(missing) + ends
             if handed is not None:
                 handed.update({fc.port: ent.key for fc, ent in hands})
         out.append((ms, tuple(conns), inside))

@@ -75,7 +75,7 @@ the payback in the design's own output (`rate_plan`'s end rates valued in raw un
 technology's packs; `tech_total(name, researched=())` sums it with every prerequisite not yet
 researched (packs, lab-seconds, trigger technologies listed, raw units).
 `standing_capital(record)` values what a play's record says stands at each interval. Example:
-corpus `chain-redchain` is "132,020 raw units, of which 116,340 productive capital, 15,680
+corpus `chain-redchain` is "133,852 raw units, of which 116,340 productive capital, 17,512
 infrastructure", 13,961 raw units per red pack a second, payback 78 minutes; the story's stages
 one headline each.
 
@@ -88,8 +88,8 @@ rules, and a `Bill`, `Payback`, `TechTotal` or `Score` keeps the rules it was pr
 headline is two lines, the second naming the rules: "priced with: a raw resource 1, a fluid 0;
 furnaces electric (no fuel); military-only technology x0.25" (a weight adds ", crude-oil 0.1";
 `machines={}` reads "machines as ratio chooses them (furnaces burn fuel)"). A raw resource the
-rules price at 0 is named once in the notes with its quantity ("357,720 crude-oil priced at 0").
-Example: chain-redchain is 132,020 raw units by default and 167,792 with
+rules price at 0 is named once in the notes with its quantity ("362,084 crude-oil priced at 0").
+Example: chain-redchain is 133,852 raw units by default and 170,061 with
 `Rules(weights={"crude-oil": 0.1})`; an iron plate is 1 with electric furnaces and 1.072 when
 furnaces burn coal. The military weight changes the line but no figure today: the api's
 `technologies()` carries only the hand and belt-stack effects, so no technology reads as

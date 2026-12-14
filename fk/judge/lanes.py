@@ -16,7 +16,7 @@ another, built over ``fk.judge.carriers``' graph with the rules of ``lanephys``:
 - ``pickup``: an inserter picks from both lanes of a belt cell, or from a machine;
 - ``drop``: an inserter across a belt fills the far lane, in line the right lane, onto a turning
   belt the lane ``turn_drop_lane`` says; ``mine``: a drill drops onto the near lane;
-- a splitter's priorities (its ``config``) rank the edges into and out of its halves.
+- a splitter's priorities (its ``input_priority`` and ``output_priority``) rank the edges into and out of its halves.
 
 Capacities, in items/s: a belt or underground lane carries ``belt_lane_rate``; a splitter's lane
 node stands for both halves (twice that); an inserter moves one hand per swing

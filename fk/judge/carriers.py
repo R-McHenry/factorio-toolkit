@@ -37,7 +37,6 @@ A machine is an endpoint: reached, never passed through.
 from __future__ import annotations
 
 import functools
-import json
 import re
 from collections import deque
 from dataclasses import dataclass, field
@@ -292,15 +291,14 @@ def _add_node(g, layout, e, cat):
 
 
 def _priority(e):
-    try:
-        fields = json.loads(e.attr("config") or "{}")
-    except ValueError:
-        return None
-    if not isinstance(fields, dict):
-        return None
-    got = tuple(fields.get(k) if fields.get(k) in ("left", "right") else None
+    """A splitter's (input, output) priority from its attributes ``input_priority`` and
+    ``output_priority``, named as the game's blueprint names the fields (L1): "left", "right"
+    or None each; None for a splitter without any."""
+    got = tuple(e.attr(k) if e.attr(k) in ("left", "right") else None
                 for k in ("input_priority", "output_priority"))
     return got if any(got) else None
+
+# TEST: L1 F1 a splitter written output_priority=left is ranked by the judge
 
 
 def _edge(g, a, b, via):

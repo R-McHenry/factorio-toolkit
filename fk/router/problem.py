@@ -253,11 +253,60 @@ def _kept_row(e, groups):
     return dc.replace(e, key=key, attrs=attrs)
 
 
+#: a splitter's game settings, named as the game's blueprint names them: the layout's form (L1).
+#: The carried search holds them as one ``config`` JSON attribute of its own; ``search_attrs``
+#: and ``layout_attrs`` are the one crossing between the two forms.
+SPLITTER_FIELDS = ("filter", "input_priority", "output_priority")
+
+
+def _is_splitter(name) -> bool:
+    return str(name).endswith("splitter")
+
+
+def search_attrs(name, attrs) -> dict:
+    """A layout entity's attributes as the search holds them: a splitter's settings
+    (``SPLITTER_FIELDS``) in one ``config`` JSON attribute."""
+    out = dict(attrs)
+    if not _is_splitter(name) or not any(k in out for k in SPLITTER_FIELDS):
+        return out
+    from ..layout.blueprint import _dec
+    from .search.codec import config_text
+    fields = {k: _dec(str(out.pop(k))) for k in SPLITTER_FIELDS if k in out}
+    out["config"] = config_text(fields)
+    return out
+
+
+def layout_attrs(name, attrs) -> dict:
+    """The search's attributes of a piece as the layout holds them: a splitter's ``config`` JSON
+    as its fields, each its own attribute (``SPLITTER_FIELDS``, the codec's text form)."""
+    import json
+    out = dict(attrs)
+    if not _is_splitter(name) or "config" not in out:
+        return out
+    try:
+        fields = json.loads(out["config"] or "{}")
+    except (TypeError, ValueError):
+        return out
+    if not isinstance(fields, dict) or any(k not in SPLITTER_FIELDS for k in fields):
+        return out
+    from ..layout.blueprint import _enc
+    del out["config"]
+    for k, v in fields.items():
+        if v is not None:
+            out[k] = _enc(v)
+    return out
+
+# TEST: L1 a splitter's priority the search sets reaches the layout as output_priority (and the
+#   blueprint); a layout's output_priority reaches the search as its config
+
+
 def _row(rows, e, node):
     """A layout's entity as the search's row: its origin cell and direction read in ``node``
-    (G22), its attributes the layout's values in a dict of their own."""
+    (G22), its attributes the layout's values in a dict of their own (a splitter's settings in
+    the search's ``config``, ``search_attrs``)."""
     piece = e.piece if e.piece.node is node else e.piece.in_(node)
-    return rows.Entity(e.key, e.name, piece.xy(node), piece.dir(node), dict(e.attrs))
+    return rows.Entity(e.key, e.name, piece.xy(node), piece.dir(node),
+                       search_attrs(e.name, e.attrs))
 
 
 def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(),

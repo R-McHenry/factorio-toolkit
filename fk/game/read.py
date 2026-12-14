@@ -8,7 +8,6 @@ fields), plus its live state and every player wire; positions cross through ``fk
 from __future__ import annotations
 
 import dataclasses
-import json
 import os
 
 from ..geom import Node, cells as _cells, boundary
@@ -21,9 +20,6 @@ __all__ = ["read", "lua_read", "game_area", "area_of", "attrs_of", "from_rows", 
 
 KEY_FORMAT = "?/{x},{y},{name}"
 
-#: blueprint fields that are not an entity's attributes (the layout holds them as cell, direction)
-_OWN = ("entity_number", "name", "position", "direction", "tags")
-_UG_BACK = {"input": "in", "output": "out"}
 #: a wire connector of the game -> (colour, suffix of the key's connector)
 _CONNECTORS = {
     "circuit_red": ("red", ""), "circuit_green": ("green", ""),
@@ -155,9 +151,8 @@ def _plain(bp: dict) -> dict:
 
 
 def attrs_of(items, catalog) -> list:
-    """The layout attrs of each ``(row, cell, d)``: the blueprint fields of its row, through
-    ``fk.layout.blueprint.from_blueprint`` where the codec is there, else the same fields the
-    codec reads (recipe, quality, ``ug``, the rest as ``config`` JSON)."""
+    """The layout attrs of each ``(row, cell, d)``: the blueprint fields of its row, read by
+    ``fk.layout.blueprint.from_blueprint`` (one form: each field its own attribute, L1)."""
     ents = []
     for i, (row, cell, d) in enumerate(items, 1):
         e = dict(_plain(row.get("bp") or {}))
@@ -173,34 +168,12 @@ def attrs_of(items, catalog) -> list:
         if d:
             e["direction"] = d
         ents.append(e)
-    try:
-        from ..layout import blueprint
-        lay = blueprint.from_blueprint({"blueprint": {"item": "blueprint", "entities": ents}},
-                                       catalog, Node("bp"), owner="?")
-    except NotImplementedError:
-        return [_fallback_attrs(e) for e in ents]
+    from ..layout import blueprint
+    lay = blueprint.from_blueprint({"blueprint": {"item": "blueprint", "entities": ents}},
+                                   catalog, Node("bp"), owner="?")
     by_key = {k: e.attrs for k, e in lay.entities.items()}
     return [by_key.get(f"?/{i}", ()) for i in range(1, len(items) + 1)]
 
-
-def _fallback_attrs(ent: dict) -> tuple:
-    """What ``from_blueprint`` would make of one entity's fields (the codec's own rules)."""
-    extra = {k: v for k, v in ent.items() if k not in _OWN}
-    attrs = {}
-    if extra.get("recipe"):
-        rq = extra.pop("recipe_quality", None)
-        attrs["recipe"] = extra.pop("recipe") + (f"@{rq}" if rq and rq != "normal" else "")
-    extra.pop("recipe_quality", None)
-    if extra.get("quality"):
-        q = extra.pop("quality")
-        if q != "normal":
-            attrs["quality"] = q
-    if extra.get("type") in _UG_BACK:
-        attrs["ug"] = _UG_BACK[extra.pop("type")]
-    if extra:
-        attrs["config"] = json.dumps(extra, sort_keys=True, separators=(",", ":"),
-                                     ensure_ascii=True)
-    return tuple(sorted(attrs.items()))
 
 # TEST: X1 there is one read; every reader in fk goes through it
 # TEST: G7 every position of a reading is a whole cell

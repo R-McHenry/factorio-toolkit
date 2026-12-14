@@ -137,15 +137,15 @@ class Bill(unittest.TestCase):
         d = api.elaborate(corpus("chain-redchain"))
         lay = api.read_layout(os.path.join(CORPUS, "chain-redchain", "layout.fkp"), d)
         b = bill.raw_cost(bill.bill_of(lay))
-        self.assertEqual(round(b.value), 132020)
+        self.assertEqual(round(b.value), 133852)      # the layout stored 2026-12-14
         bk = b.buckets()
-        self.assertEqual((round(bk["productive"]), round(bk["infrastructure"])), (116340, 15680))
+        self.assertEqual((round(bk["productive"]), round(bk["infrastructure"])), (116340, 17512))
         line = ("priced with: a raw resource 1, a fluid 0; furnaces electric (no fuel); "
                 "military-only technology x0.25")
         self.assertEqual(bill.DEFAULT.line(), line)
         self.assertEqual(b.headline().split("\n")[1].strip(), line)
         self.assertIn(line, [l.strip() for l in b.table()])
-        self.assertIn("357,720 crude-oil priced at 0", b.notes)
+        self.assertIn("362,084 crude-oil priced at 0", b.notes)
         self.assertEqual(b.rules, bill.DEFAULT)
 
     def test_card0036_a_passed_rule_changes_the_figure_and_the_line(self):
@@ -153,9 +153,9 @@ class Bill(unittest.TestCase):
         lay = api.read_layout(os.path.join(CORPUS, "chain-redchain", "layout.fkp"), d)
         oil = bill.Rules(weights={"crude-oil": 0.1})
         b = bill.raw_cost(bill.bill_of(lay), rules=oil)
-        self.assertGreater(b.value, 132020)
+        self.assertGreater(b.value, 133852)
         self.assertIn("crude-oil 0.1", b.headline())
-        self.assertNotIn("357,720 crude-oil priced at 0", b.notes)
+        self.assertNotIn("362,084 crude-oil priced at 0", b.notes)
         self.assertEqual(bill.raw_cost(bill.bill_of(lay)).headline(oil), b.headline())
         burn = bill.Rules(machines={})
         self.assertGreater(bill.item_value("iron-plate", rules=burn), 1.0)

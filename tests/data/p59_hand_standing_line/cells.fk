@@ -1,0 +1,55 @@
+# Two modules of a gear line: a gear cell putting gears on its own belt, and a pair of makers
+# behind it that take gears off that belt.
+
+# A cell of the sink's gear line: a gear maker, its plates by belt (`iron`), its gears put on the
+# gear belt behind it, which runs west (`g_in` east, `g_out` west, 4 cells a cell); cells 4 apart
+# east of the sink, their belts joined by nets whose ports kiss. `belt` is the gear belt's tier. The sink opens by
+# circuit: the hand that puts the gears on the belt works only while the logistic network holds
+# more than `ready` yellow belts (`stock`), the scarcest of the factory's things while the
+# factory is short; shut, the maker fills and takes no more plates, which pass on to the makers
+# upstream. (Without it the seed's 2/s went largely to the sink: the first stage came at 6m.)
+# Its plates come by two hands (`iron`, `iron2`, two connections of the iron net on the machine's
+# cells): with four speed modules it takes 9 plates/s, more than one fast hand gives (about 7/s:
+# played, the sinks could not take the end's 45/s and the smelter backed up).
+module GearCell<entity = assembling-machine-1, boost, belt = transport-belt, ready = 40> box (-1, -3) (2, 1) {
+  c = Literal<file="ents/gear_cell.ent", entity=$entity, belt=$belt> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port iron2: in iron-plate @cells box (-1, -1) (1, 1)
+  port gear: out iron-gear-wheel @cells box (-1, -1) (1, 1)
+  port g_in: in iron-gear-wheel @(2, -3, e)
+  port g_out: out iron-gear-wheel @(-1, -3, w)
+  port stock: wire out.circuit
+  set m: items = $boost
+  set out: circuit_enabled = true
+  set out: circuit_condition = {first_signal: {type: item, name: transport-belt}, constant: $ready, comparator: ">"}
+  net g: g_in, gear -> g_out
+}
+
+# The iron sink, at the end of a gear line (GearCells whose gear belt runs on behind it): a red
+# belt maker and the yellow belt maker beside it. Each red belt is five gears and a yellow belt
+# (11.5 plates). Both take their gears from the gear belt that passes behind them (the owner's
+# word: the yellow belts that feed the red belts take from the same gear belt), the yellow belt
+# maker first (it stands upstream); the yellow belts come by hand from the maker beside it: none
+# of them goes to the robots. The yellow belt maker takes its plates by belt (`iron`). The gear
+# line's hands open only while the factory's stock is full (GearCell), so the whole sink waits
+# with them. Its red belts go to a provider chest while the network holds fewer than `keep` (the
+# factory's own red belts come from here: `stock`, the logistic network's contents), and into an
+# infinity chest that takes them away (what the factory exports) only once it holds `keep`: the
+# factory's own come first.
+module RedDuo<entity = assembling-machine-1, boost, belt = transport-belt, keep = 200> box (-7, -3) (5, 1) {
+  c = Literal<file="ents/red_duo.ent", entity=$entity, belt=$belt> @(0, 0)
+  port g_in: in iron-gear-wheel @(5, -3, e)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port gr: in iron-gear-wheel @cells box (-5, -1) (-3, 1)
+  port gy: in iron-gear-wheel @cells box (-1, -1) (1, 1)
+  port stock: wire r_keep.circuit
+  set r: items = $boost
+  set y: items = $boost
+  set r_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
+  set r_keep: circuit_enabled = true
+  set r_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
+  set r_take: circuit_enabled = true
+  set r_take: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: ">="}
+  net g: g_in -> gy, gr
+  wire s red: stock -> r_take.circuit
+}

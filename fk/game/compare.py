@@ -189,15 +189,7 @@ def _field_diffs(want, have, catalog, layout_dir, game_dir, holds=()) -> list:
             if held.get(item, 0) < asked[item]:
                 out.append((f"items.{item}", asked[item], held.get(item, 0)))
     for k in sorted(set(wa) | set(ha)):
-        if k == "config":
-            try:
-                ca, cb = json.loads(wa.get(k) or "{}"), json.loads(ha.get(k) or "{}")
-            except ValueError:
-                ca, cb = {"": wa.get(k)}, {"": ha.get(k)}
-            for f in sorted(set(ca) | set(cb)):
-                if ca.get(f) != cb.get(f):
-                    out.append((f"config.{f}", ca.get(f), cb.get(f)))
-        elif wa.get(k) != ha.get(k):
+        if wa.get(k) != ha.get(k):
             out.append((k, wa.get(k), ha.get(k)))
     return out
 

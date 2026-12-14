@@ -8,13 +8,13 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 159 |
-| Tests | 1949 |
+| Test files | 164 |
+| Tests | 1962 |
 | Of them xfail | 0 |
 | Tests naming no id | 29 |
 | Promises in SPEC.md | 267 |
-| Promises a test names | 252 |
-| Promises no test names | 15 |
+| Promises a test names | 253 |
+| Promises no test names | 14 |
 
 ## By part
 
@@ -26,18 +26,18 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 4. Nets | 14 | 14 | 0 | 111 |
 | 5. Asks | 9 | 9 | 0 | 72 |
 | 6. Judging and the verdict | 8 | 8 | 0 | 100 |
-| 7. What stands | 7 | 7 | 0 | 63 |
+| 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 48 |
 | 9. Reuse | 6 | 6 | 0 | 42 |
 | 10. The build script | 30 | 27 | 3 | 222 |
 | 11. Default policies | 2 | 2 | 0 | 51 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
-| 13. The layout and the game | 10 | 8 | 2 | 180 |
+| 13. The layout and the game | 10 | 9 | 1 | 190 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 26 | 26 | 0 | 280 |
 | 16. Covers | 12 | 12 | 0 | 99 |
-| 17. The language | 40 | 39 | 1 | 283 |
-| 18. Working with a game | 18 | 18 | 0 | 203 |
+| 17. The language | 40 | 39 | 1 | 284 |
+| 18. Working with a game | 18 | 18 | 0 | 205 |
 | 19. Circuits | 20 | 18 | 2 | 94 |
 | 20. Terrain | 9 | 5 | 4 | 47 |
 
@@ -148,7 +148,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 |---|---|---|
 | S1 | 1 | test_router_calls.py (1) |
 | S2 | 18 | test_corpus_p39_bus.py (1), test_merge_p39_kiss.py (3), test_router_calls.py (4), test_router_p39_already_routed.py (3), test_router_p40_tier_floor.py (1), test_router_p44_hierarchy.py (2), test_router_pass25_net_met.py (2), test_router_time_judge.py (2) |
-| S3 | 13 | test_build_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
+| S3 | 14 | test_build_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_p59_hand_standing_line.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
 | S4 | 15 | test_design_p29_seeds_add_net.py (2), test_design_p44_port_edge.py (1), test_design_power_search_edit.py (2), test_lang_parser.py (3), test_router_calls.py (1), test_router_p39_already_routed.py (1), test_router_p40_seed_reach.py (3), test_router_p57_cut_every_port.py (1), test_router_pass18_h4_seeds.py (1) |
 | S5 | 6 | test_design_power_search_edit.py (1), test_lang_parser.py (1), test_router_calls.py (3), test_router_p39_already_routed.py (1) |
 | S6 | 1 | test_router_calls.py (1) |
@@ -232,15 +232,15 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| L1 | 3 | test_layout.py (3) |
+| L1 | 9 | test_layout.py (3), test_p59_layout_with_entities.py (3), test_p59_splitter_settings.py (3) |
 | L2 | 4 | test_covers_power.py (1), test_game_record.py (1), test_game_views.py (1), test_layout.py (1) |
 | L3 | 11 | test_inst_shape.py (2), test_layout.py (7), test_layout_box.py (2) |
-| L4 | 8 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5) |
+| L4 | 9 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5), test_p59_splitter_settings.py (1) |
 | I1 | 26 | test_build_p26_promises.py (1), test_inst_shape.py (2), test_layout.py (12), test_layout_box.py (8), test_router_box.py (1), test_router_p40_bus_parts.py (2) |
 | W1 | 5 | test_w1.py (5) |
-| F1 | 96 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_pair_capacity.py (4), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (2), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_p38_lane_stop.py (3), test_router_p38_two_partners.py (2), test_router_p40_lone_exits.py (4), test_router_p43_widebal.py (1), test_router_p55_connector.py (1), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (2), test_router_pass25_pair_two_feeds.py (4), test_router_pass25_uneven.py (1) |
+| F1 | 97 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_pair_capacity.py (4), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (2), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_p59_splitter_settings.py (1), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_p38_lane_stop.py (3), test_router_p38_two_partners.py (2), test_router_p40_lone_exits.py (4), test_router_p43_widebal.py (1), test_router_p55_connector.py (1), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (2), test_router_pass25_pair_two_feeds.py (4), test_router_pass25_uneven.py (1) |
 | F2 | 29 | test_build_store.py (1), test_corpus_entry.py (1), test_facts.py (6), test_force.py (6), test_lanes_graph.py (3), test_lanes_physics.py (9), test_oracle_report.py (2), test_ratio.py (1) |
-| F3 | - | - |
+| F3 | 2 | test_p59_widebal_data_set.py (2) |
 | F4 | - | - |
 
 ### 14. Pictures
@@ -324,7 +324,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M13 | 13 | test_design_elaborate.py (2), test_inst_shape.py (2), test_lang_parser.py (3), test_layout_box.py (1), test_merge_p39_merge.py (2), test_promises_g1_whole_cells.py (1), test_router_box.py (1), test_router_p40_bus_parts.py (1) |
 | M14 | 11 | test_design_elaborate.py (2), test_router_p43_module_area.py (2), test_router_p44_named_tier.py (1), test_router_p46_shut_box.py (3), test_router_p57_cut_every_port.py (3) |
 | M15 | 5 | test_build_p26_promises.py (5) |
-| M16 | 16 | test_design_elaborate.py (2), test_design_p44_port_edge.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (2), test_router_p55_connector.py (5), test_router_p56_corridor.py (1), test_router_p57_cut_every_port.py (3) |
+| M16 | 17 | test_design_elaborate.py (2), test_design_p44_port_edge.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (2), test_p59_hand_standing_line.py (1), test_router_p55_connector.py (5), test_router_p56_corridor.py (1), test_router_p57_cut_every_port.py (3) |
 | M17 | 10 | test_design_elaborate.py (4), test_lang_parser.py (3), test_router_calls.py (2), test_router_hand_line.py (1) |
 | M18 | 6 | test_circuits.py (2), test_circuits_p29_connectors.py (2), test_lang_parser.py (2) |
 | M19 | 6 | test_design_elaborate.py (1), test_design_power_search_edit.py (3), test_lang_parser.py (2) |
@@ -360,11 +360,11 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | X4 | 4 | test_game_views.py (4) |
 | X5 | 3 | test_game_views.py (3) |
 | X6 | 1 | test_game_views.py (1) |
-| X7 | 21 | test_cli_compare.py (1), test_game_compare.py (19), test_game_live.py (1) |
+| X7 | 22 | test_cli_compare.py (1), test_game_compare.py (19), test_game_live.py (1), test_p59_splitter_settings.py (1) |
 | X8 | 5 | test_game_compare.py (5) |
 | X9 | 5 | test_game_compare.py (5) |
 | X10 | 36 | test_facts_p30_cliffs_pumps.py (2), test_game_live.py (2), test_game_live_p26.py (1), test_game_live_p30.py (1), test_game_live_p35.py (2), test_game_live_p45.py (2), test_game_p35_force.py (6), test_game_write.py (11), test_planner_p45_turned_built.py (3), test_planner_play.py (1), test_planner_upgrade.py (5) |
-| X11 | 28 | test_game_live.py (2), test_game_record.py (5), test_game_write.py (10), test_planner_play.py (7), test_planner_upgrade.py (4) |
+| X11 | 29 | test_game_live.py (2), test_game_record.py (5), test_game_write.py (10), test_p59_api_swap_rule.py (1), test_planner_play.py (7), test_planner_upgrade.py (4) |
 | X12 | 11 | test_facts_p30_cliffs_pumps.py (1), test_game_live_p30.py (1), test_game_live_p35.py (1), test_game_p35_force.py (2), test_game_write.py (5), test_planner_play.py (1) |
 | X13 | 11 | test_game_live.py (1), test_game_live_p30.py (1), test_game_upgrade_record.py (2), test_game_write.py (7) |
 | X14 | 8 | test_game_write.py (1), test_planner_kickoff.py (1), test_planner_play.py (2), test_planner_play_items.py (4) |
@@ -417,7 +417,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - Preamble: D1 D3
 - 3. Who decides what: R5
 - 10. The build script: B1 B22 O8
-- 13. The layout and the game: F3 F4
+- 13. The layout and the game: F4
 - 17. The language: M40
 - 19. Circuits: Y19 Y20
 - 20. Terrain: Z6 Z7 Z8 Z9
@@ -517,6 +517,11 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_oracle_steady.py | 11 | 0 | C2 O4 | C2 O4 |
 | test_oracle_steady_fill.py | 10 | 0 | C5 O2 O4 | C5 O2 O4 |
 | test_oracle_sushi.py | 14 | 0 | N10 | N7 N10 |
+| test_p59_api_swap_rule.py | 1 | 0 | X11 | X11 |
+| test_p59_hand_standing_line.py | 1 | 0 | M16 S3 | M16 S3 |
+| test_p59_layout_with_entities.py | 3 | 0 | L1 | L1 |
+| test_p59_splitter_settings.py | 6 | 0 | F1 L1 L4 X7 | F1 L1 L4 X7 |
+| test_p59_widebal_data_set.py | 2 | 0 | F3 | F3 |
 | test_picture_p26.py | 19 | 0 | B2 B16 G1 G5 G19 G23 V1 V2 V3 V4 V5 V6 V7 V8 V9 | V1 V2 V3 V4 V5 V6 V7 V8 V9 |
 | test_picture_p28_viewer.py | 5 | 0 | V1 V8 | V1 V8 |
 | test_planner_conditions.py | 18 | 0 | K3 K9 K16 K20 K25 | K3 K9 K16 K20 |

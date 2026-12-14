@@ -1,0 +1,7 @@
+# a gear maker that puts its gears on the gear belt behind it (running west)
+m: $entity 0,0 recipe=iron-gear-wheel
+out: fast-inserter 0,-2 S
+$belt -1,-3 W
+$belt 0,-3 W
+$belt 1,-3 W
+$belt 2,-3 W

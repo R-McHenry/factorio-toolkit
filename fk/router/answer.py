@@ -12,7 +12,7 @@ from ..layout.record import Entity, key_owner, owner_kind
 from ..report import Finding
 from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
 from . import standing as st
-from .problem import Call
+from .problem import Call, layout_attrs
 
 
 #: what a route piece costs, for ``RouteRec.cost`` (turn-invariant: a count of pieces, G26)
@@ -25,7 +25,8 @@ _HAND = 2.0
 
 def _project_entity(e, node):
     piece = e.piece if e.piece.node is node else e.piece.in_(node)
-    return Entity(e.key, e.name, piece, tuple(sorted((k, str(v)) for k, v in e.attrs.items())))
+    attrs = layout_attrs(e.name, e.attrs)
+    return Entity(e.key, e.name, piece, tuple(sorted((k, str(v)) for k, v in attrs.items())))
 
 
 def read(car: Call, res, landed, unit: str, plan=None, stopped=False):

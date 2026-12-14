@@ -344,7 +344,21 @@ def pump_places(ground, *, box=None):                       # -> [(cell, d)] (Z6
     return _pumps.places(ground, box=box)
 
 
-# -- space platforms (Z7, Z8, Z9) -----------------------------------------------------------
+# -- the game's swap in place (X11, K16) -----------------------------------------------------
+
+def upgrades_in_place(old, new, catalog=None):              # -> bool (X11, K16)
+    """Whether a paste of ``new`` on the cell where ``old`` stands swaps it in place, the rule
+    ``remove --dropped`` and ``decon --dropped`` follow (X11): two names of one fast-replace
+    group and one collision box, of one kind, as the game's data gives them (an upgrade or a
+    downgrade: assembling-machine-1 and -2, a yellow belt and a red one, an inserter and a fast
+    one; a belt and an underground are no swap). Such an entity is not dropped: the paste swaps
+    it, keeping what it holds, its settings and its wires, and is built once the swap is done
+    (K16). ``catalog`` gives the kinds (default: the game's facts)."""
+    from .game import swaps as _swaps
+    return _swaps.upgrades_in_place(old, new, catalog)
+
+
+# -- space platforms (Z7, Z8, Z9)-----------------------------------------------------------
 
 def platform_ground(foundation, box=None, *, hub=None):     # -> Terrain (Z7)
     """A platform's ground as data, with no game: ``foundation`` cells foundation, every other
