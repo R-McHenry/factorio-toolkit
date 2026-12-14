@@ -91,88 +91,98 @@ toolkit would have to bend unreasonably to make the story work, the story change
 from stated lists: two iron ore patches (rounded boxes, richer in the middle, 2700 cells) and
 21 cliffs in three runs: one between the first smelter and the second line, one across the
 second field's way north, one west of the mall. The plan runs it at its start; `ground.py` runs
-it in a private game of its own (`C:\fk\.game\story-ground`), reads the ground back with the
-toolkit's terrain read and writes `ground.txt`. `build.py` reads that file and decides what it
-means: a cliff is one cell in the file, so the script keeps 3 cells round each clear (7x7);
-routes (`keep_off`), wire poles and both covers stay off those cells; `ground_check` reports a
-drill on no ore and anything standing by a cliff. Every build passes it.
+it in a private game of its own (`C:\fk\.game\story-ground`), reads the ground back with
+`terrain_from_game` and writes `ground.txt` with `write_terrain` (both `fk.api`). A cliff is the
+cells it covers (242 cells for the 21 cliffs); `build.py` keeps routes (`keep_off`, an
+underground may pass beneath) and both covers off exactly those cells, with no margin;
+`ground_check` asks the game's own rule (`cliff_blocks`) for every entity and reports a drill on
+no ore. Every build passes it. The pastes need no `force`: the plan's `setup.lua` generates the
+ground first (tiles -96..159 by -64..63; every part lies in -59..83 by -26..43).
 
-**The design** (`iron.fk`, `cells.fk`, `ents/`). One iron net, written without `any`: the
-default (every driver reaches every consumer) holds, because the second line's plates join the
-trunk before its first splitter, so both lines reach every maker (the router's `any` fix of
-a9ecb32 would allow `any`; the stronger promise is kept because it is true). Free: copper,
-power, robots (150 logistic, 100 construction), a beacon, speed modules, assembling machines,
-the mall's own fast inserters, express belts, undergrounds, splitters, chests, combinators (a
-depot of infinity chests). The mall makes gears, circuits, yellow belts, plain and long-handed
-inserters and electric drills; robots build every stage out of them.
+**The design** (`iron.fk`, `cells.fk`, `ents/`). One iron net (written as several lines that
+meet at ports, so one joined net, J7), without `any`. Iron and everything made of iron alone
+stays on belts and in hands: plates, gears, and the yellow belts that become red ones never go
+to the robots. Robots carry what is not pure iron (copper, cable, circuits) and the built things
+they build with (drills, inserters, belts, machines). Red or yellow belts only: no express
+anywhere. Free: copper, power, robots (150 logistic, 100 construction), a beacon, speed modules,
+assembling machines, the mall's own fast inserters, undergrounds and splitters of yellow and red,
+chests (a depot of infinity chests). The mall makes circuits, yellow belts, plain and long-handed
+inserters, electric drills and red belts; robots build every stage out of them.
 
-- **Two lines.** The first line: a drill field north of its smelter (1 then 2 columns), the
-  smelter growing east to 13 quads. The second line (`Line` in `cells.fk`, `line2` in `iron.fk`,
-  a Stack of none until stage i6): its own field of one column on the second ore patch and its
-  own smelter of 2 then 5 quads, south of the first, its ore on a net of its own. Its plates
-  join the iron net by the player's own belts (`build.py`, `MERGE`: seeds, S4): belt a up x=-3
-  side-loading the trunk's south belt, belt b up x=-4, under the trunk, side-loading its north
-  belt, between the smelter's mouth and the trunk's splitter. Nothing standing is taken up: the
-  router is told to leave the iron net alone from then on (S6) and the judge reads it as it
-  stands (complete, 45/s asked, 47.5/s carried at the end; each side-loaded lane 14.4/s of 15).
-  The router could not do this merge itself (NOTES, story pass 27: given the new drivers it lays
-  the trunk again; held, it fails; seeded whole, it refuses).
-- **The trunk** (the mall's iron route) is laid once, for 45/s from the first smelter's mouth, as
-  if the first line alone made it (`TRUNK`, a design never built), and stands from the seed on;
-  the second line is not in it.
-- **Circuits** (part 19). A red stock wire runs from the free roboport, which reads the logistic
-  network's contents, to every maker's hand and to both sink pairs (`wire stock` in `iron.fk`,
-  laid by `lay_wires` with two poles). What starts and stops a maker is a circuit condition now:
-  - each maker's hand works while its product's signal is under its limit (4 drills, 6
-    inserters, 2 long-handed, 60 belts, 30 circuits, 10 or 20 gears, 200 cables): it was a
-    condition on the logistic network, with a chest bar behind it; the bars are gone;
-  - the sink pairs stand whole from the seed; a decider (the gate) passes the sink's asks (a
-    constant combinator: 20 gears, 4 yellow belts a maker) to its requester chests, which take
-    their requests from the wire, while the network holds more than 40 yellow belts and more
-    than 10 circuits: before, the sink stood without its chests until the mall's second stage
-    pasted them (a paste gated on 6/s), and its hands had logistic conditions;
-  - a sink's red belts go to its provider chest while the network holds fewer than 200, to the
-    infinity chest while it holds more than 40 yellow belts: logistic conditions before.
-  - No recipe changes in the story, before or now: every maker keeps one recipe; the mall track
-    replaces machines, not recipes.
-- **Patches** (B14). Two, each a list of targets named by cell in the enclosing module with the
-  kind expected there, applied on every build (426 targets over the nine builds, none missed):
-  `red-head`, after the standing layout and before the route step, turns the first smelter's
-  west quads' belts red where more than a yellow belt passes (2 quads at i6, 3 at i7); before
-  routing, so the router sees the smelter as it will stand (the build from an empty store takes
-  2.5 minutes, from about twelve); `express-ore`, after the route step, makes both ore routes
-  express (the router lays the lowest tier that carries the stage's ore and cannot be told
-  otherwise). The router's iron route itself is one a player keeps: no patch was needed there;
-  what the bus needed was the merge, which a patch cannot add (seeds do).
-- **Iron track** (8 parts, `out/i0.fkp` to `i7.fkp`): 2/s of ore and 4 furnaces at the seed,
-  then 4, 6, 10, 16, 32/s of ore; then the second line: 32 + 6/s (30 + 5/s of plates), and
-  36 + 14/s (32.5 + 12.5 = 45/s of plates). The second line's stage also waits for the mall
-  stage whose red trunk its merge side-loads (m2). Each stage waits until the one before is
-  built and the mall has made what it is built of, or half the stock beyond the stage before.
-- **Mall track** (4 parts): the makers become assembling-machine-2 at 6/s of iron;
-  assembling-machine-3 and the red trunk at 10/s; speed modules and the beacon at 25/s.
-- **No taking down.** Each part keeps everything the part before laid, or replaces it in place
-  by a faster tier or a bigger machine. The covers keep off the trunk's cells and the second
-  line's end footprint in every build, and off its whole area before it comes.
-- Every build judges complete with no clash, no power finding and no taking down
-  (`python -m fk build story/build.py`: 2.5 minutes from an empty `out/store`).
+- **The mall** (two rows facing the corridor the trunk runs in, from the east). The makers of the
+  factory's things first: drills, inserters, yellow belts and long-handed inserters each with a
+  gear maker of its own beside it that hands its gears across (`GearFed`), plates by belt,
+  circuits or inserters by robot; the circuit maker; cable from free copper. Then, west of every
+  one of them on both rows (downstream on the trunk), the two sinks: three gear makers putting
+  gears on a gear belt (`GearCell`) that runs to a red belt maker, fed its yellow belts by hand
+  from a yellow belt maker beside it, whose gears come by hand from its own gear maker
+  (`RedDuo`). The gear makers' hands onto the gear belt work only while the network holds more
+  than 40 yellow belts, so the sinks take only what the factory leaves. The beacon (m3) stands
+  behind the circuit maker and the long-handed inserter maker.
+- **The ore spine** (the first field's collectors and the ore route to the smelter). Yellow up to
+  14/s (i0-i4); then the drop-in stage i5 turns it red where it stands (the collectors by their
+  parameter, the route by the patch `red-spine`, which names every yellow piece standing: the
+  router never changes a standing piece's tier, the owner's rule) and adds the second column,
+  whose ore runs on into the first column's collector (28/s, 14/s a red lane). Then the widening
+  i6: the second column's last collector belt turns out of its side (`DrillHead`) and its ore runs
+  on a belt of its own beside the first (`ore2`) to the smelter's south ore belt, the first column
+  feeding the north one (18 + 18/s). The build script decides it with priors read off what the
+  router laid (`widen`): the old branch to the south ore belt is given to `ore2` as seeds, its
+  head is taken up so the new belt comes in round a turn, the old splitter stays (nothing on its
+  second output, it passes everything to the north belt), the head's cell is kept off. Taken up:
+  2 pieces (the branch's head, and the turned collector belt, ordered out and laid again turned).
+  The ore nets are the script's (`ore_nets`, B12), since they change at the widening.
+- **The second line** (`Line`, a Stack of none until i7): its own field and smelter on the second
+  patch, south of the first. Its plates come into the trunk's head (`Tap`, standing at the
+  smelter's mouth from the seed: the smelter's two plate belts pass through it, its ports kiss,
+  and its second belt's splitter has a spare input from the south). The merge form is the
+  splitter tap with the player's own belts from the line's mouth to the spare input (`LEG`,
+  seeds): nothing of the first line is taken up. Given no prior, the router lays the whole iron
+  net again (the trunk taken up); with the seeds the net is kept as it stands.
+- **The trunk** (the mall's iron route) is laid once, for 45/s from the trunk's head, as if the
+  first line alone made it (`TRUNK`, a design never built), and stands from the seed on.
+- **Circuits** (part 19). A red stock wire runs from the free roboport (reading the logistic
+  network's contents) to every maker's hand, the sinks' gear hands and the red belt makers'
+  provider hands, carried on the power poles (`lay_wires(..., ride=True)`: no pole of its own).
+  Each maker's hand works while its product's signal is under its limit (4 drills, 6 inserters,
+  2 long-handed, 60 belts, 30 circuits, 200 cables); the sinks open while the network holds more
+  than 40 yellow belts; a red belt maker's red belts go to its provider chest while the network
+  holds fewer than 200, the rest to an infinity chest (the export). No recipe changes.
+- **Patches** (B14), each one call naming all its targets: `red-head` turns the first smelter's
+  west quads' belts red where more than a yellow belt passes; `red-spine` (above).
+- **Iron track** (9 parts, `out/i0.fkp` to `i8.fkp`), ore per second: 2, 4, 6, 10, 14 (yellow);
+  28 (red, i5); 36 (widened, i6); then the second line, 36 + 6 (35 + 5/s of plates) and 36 + 10
+  (35 + 10 = 45/s of plates). Each stage waits until the one before is built and the mall has
+  made what it is built of; i6, the first stage of more plates than two yellow belts carry,
+  also waits for the red trunk (m2); the widening's taking up comes before its paste (its ghosts
+  need the cells).
+- **Mall track** (4 parts): assembling-machine-2 at 6/s; assembling-machine-3 with the red trunk,
+  head and gear belts at 10/s; speed modules and the beacon at 25/s.
+- Every build judges complete with no clash, no power finding, no cliff and no off-ore drill
+  (`python -m fk build story/build.py`).
 
-**The last play** (`python story/play.py`, after a build from an empty store): from the seed to
-its stop in 10m50s of game time, no stall. Iron per second over the last minute at each paste:
-i1 at 2m10s 2.5/s, i2 3m30s 4.5, i3 4m10s 5.6, m1 4m20s 6.1, i4 5m00s 8.2, m2 5m30s 10.2, i5
-6m10s 13.8, i6 (the second line) 8m10s 24.8, m3 8m20s 25.0, i7 9m00s 29.2, stop 10m50s 44.8/s.
-An exponential fitted from the first growth paste to 90% of the top rate doubles every 1.9 game
-minutes (r² 0.985 on the log). `out/ramp.png` and `out/ramp.csv` (`python story/plot.py`) show
-it with ore mined, plates made and the iron standing in drills, belts and inserters;
-`out/i0m0.png`, `i3m1.png`, `i5m1.png`, `i7m3.png` (`python story/pictures.py`) are pictures of
-four builds on their ground, the ore and the cliffs drawn.
+**The last play** (`python story/play.py`, after a build from an empty store, 107 s; the toolkit at
+`77c4e8b`): from the seed to its stop in 16m50s of game time, no stall. Iron per second over the
+last minute at each paste: i1 at 5m50s 2.5/s, i2 8m10s 4.3, i3 8m40s 5.5, m1 8m50s 6.2, i4 9m10s
+7.8, i5 10m00s 9.9, m2 10m10s 10.7, the widening's taking up 13m30s, i6 13m50s 16.4, i7 14m40s
+15.9, i8 and m3 15m40s 28.6, stop 16m50s 44.8/s. An exponential fitted from the first growth
+paste to 90% of the top rate doubles every 3.0 game minutes (r² 0.90 on the log).
+`out/ramp.png` and `out/ramp.csv` (`python story/plot.py`) show it with ore mined, plates made
+and the iron standing in drills, belts and inserters; `out/i0m0.png`, `i4m1.png`, `i5m2.png`
+(the spine red), `i6m2.png` (widened), `i8m3.png` (`python story/pictures.py`) are pictures of
+five builds on their ground, the ore and the cliffs drawn.
 
 **What is still not right**
 
-- The seed runs at 2.5/s for its first 2m10s: the first stage's drills are made of gears at
-  the seed's own rate.
-- A short flat at 25/s (8.0 to 8.5 minutes): the first line's i5 is built, and the second line
-  waits for the mall's red trunk, whose red belts the sink makes only while the factory's stock
-  is full (m2 is pasted at 5m30s and built at 8m10s).
-- The merge is the player's, so from i6 the router leaves the iron net alone: a later stage
-  that changed the mall would have to be merged by hand as well.
+- The seed runs at 2.5/s for its first 5m50s (it was 2m10s when gears went to the robots): the
+  first stage waits for a long-handed inserter, the end of a chain (circuits, inserters by robot,
+  a gear maker per maker) that the seed's 2.5/s feeds slowly; part of it goes to filling the
+  trunk's branches to the sinks, which a splitter feeds whatever lies upstream.
+- A flat at about 16/s from 11 to 14.7 minutes: i5 (the red spine) and m2 (the red trunk, head
+  and gear belts) wait for red belts, which only the sinks make (a red belt is 11.5 plates, and
+  the sinks open only while the factory's stock is full). Before, the sink made red belts from
+  gears the robots had pooled.
+- The sinks are hand-limited at the end: a gear maker with four speed modules takes 9 plates/s,
+  so each has two plate hands; the end is reached with little to spare.
+- The widening's ghosts need the cells of the pieces it takes up, so the plan orders those out
+  before the paste, and the second column's ore stops for the moments between.

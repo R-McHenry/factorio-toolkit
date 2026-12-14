@@ -1,5 +1,6 @@
-"""Draws pictures of four of the story's builds on their ground (V1-V3): out/i0m0.png,
-out/i3m1.png, out/i5m1.png, out/i7m3.png, from the layouts and ground.txt.
+"""Draws pictures of five of the story's builds on their ground (V1-V3): out/i0m0.png (the
+seed), out/i4m1.png, out/i5m2.png (the spine red), out/i6m2.png (the spine widened),
+out/i8m3.png (the end), from the layouts and ground.txt.
 
     python story/pictures.py [NAME ...]
 """
@@ -11,9 +12,9 @@ sys.path.insert(0, os.path.dirname(HERE))                                   # th
 
 from fk.api import elaborate, picture, read_layout, read_terrain, force    # noqa: E402
 
-BUILDS = ("i0m0", "i3m1", "i5m1", "i7m3")
+BUILDS = ("i0m0", "i4m1", "i5m2", "i6m2", "i8m3")
 #: the cells drawn: the whole factory of the last build, so the four pictures line up
-BOX = (-62, -36, 82, 46)
+BOX = (-66, -36, 90, 46)
 ZOOM = 16
 
 

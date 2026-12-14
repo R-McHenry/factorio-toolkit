@@ -1,5 +1,1 @@
-wire sink1/ask green: 2 segments
-wire sink1/want green: 1 segment
-wire sink2/ask green: 2 segments
-wire sink2/want green: 1 segment
-wire stock red: 25 segments, 2 poles laid; on poles: sink1/c/r1_keep to sink2/c/r2_keep over 2 poles
+wire stock red: 20 segments; on 4 power poles

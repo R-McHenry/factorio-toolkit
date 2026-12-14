@@ -1,4 +1,5 @@
-# the collector under one drill column: seven express belts running east
+# the collector under one drill column: seven belts running east (the belt is the column's
+# parameter: yellow, then red once a lane carries more than a yellow lane)
 $belt -3,0 E
 $belt -2,0 E
 $belt -1,0 E

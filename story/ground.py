@@ -13,9 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))                                   # the repo
 
-from fk.api import start_planner                                            # noqa: E402
-from fk.terrain.file import save                                           # noqa: E402
-from fk.terrain.read import read_terrain                                   # noqa: E402
+from fk.api import start_planner, terrain_from_game, write_terrain          # noqa: E402
 
 #: the box read: the whole factory, both fields and both smelters, with room around
 FLOOR = (-70, -60, 130, 50)
@@ -27,12 +25,12 @@ def main(folder):
     try:
         with open(os.path.join(HERE, "setup.lua"), encoding="utf-8") as f:
             print(game.lua(f.read()).strip(), flush=True)
-        t = read_terrain(game, FLOOR)
+        t = terrain_from_game(game, FLOOR)       # a cliff is the cells it covers (Z1)
     finally:
         game.stop()
-    save(t, os.path.join(HERE, "ground.txt"))
+    write_terrain(t, os.path.join(HERE, "ground.txt"))
     n = lambda g: sum(len(v) for v in g.values())          # noqa: E731
-    print(f"ground.txt: {n(t.resources)} ore cells, {len(t.cliffs)} cliffs, "
+    print(f"ground.txt: {n(t.resources)} ore cells, {len(t.cliffs)} cliff cells, "
           f"{n(t.blocked)} blocked cells, {len(t.ungenerated)} ungenerated cells")
     return 0
 

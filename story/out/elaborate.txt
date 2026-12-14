@@ -1,7 +1,8 @@
-iron: 377 instances, 708 ports, 239 nets, 1122 entities
-  $cols  = 2
+iron: 360 instances, 722 ports, 247 nets, 1129 entities
   $drills  = 9
-  $quads  = 13
+  $quads  = 14
+  $col2  = 1
+  $col2kind  = DrillHead
   $maker  = assembling-machine-3
   $beacons  = 1
   $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
@@ -10,18 +11,18 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   $stock_hand  = 6
   $stock_long  = 2
   $stock_belt  = 60
-  $cbelt  = express-transport-belt
+  $cbelt  = fast-transport-belt
+  $tbelt  = fast-transport-belt
   $line2  = 1
-  $quads2  = 5
-  $drills2  = 7
+  $quads2  = 4
+  $drills2  = 5
   $sbelt  = transport-belt
-  field n $cols = 2
   field drills $drills = 9
-  field belt $cbelt = express-transport-belt
+  field belt $cbelt = fast-transport-belt
   field/0 $drills  = 9
   field/0 $item  = iron-ore
-  field/0 $belt  = express-transport-belt
-  field/0/c belt $belt = express-transport-belt
+  field/0 $belt  = fast-transport-belt
+  field/0/c belt $belt = fast-transport-belt
   field/0/up y 1 - 4 * $drills = -35
   field/0/up n $drills = 9
   field/0/up item $item = iron-ore
@@ -64,53 +65,57 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   field/0/down/7/c item $item = iron-ore
   field/0/down/8 $item  = iron-ore
   field/0/down/8/c item $item = iron-ore
-  field/1 $drills  = 9
-  field/1 $item  = iron-ore
-  field/1 $belt  = express-transport-belt
-  field/1/c belt $belt = express-transport-belt
-  field/1/up y 1 - 4 * $drills = -35
-  field/1/up n $drills = 9
-  field/1/up item $item = iron-ore
-  field/1/up/0 $item  = iron-ore
-  field/1/up/0/c item $item = iron-ore
-  field/1/up/1 $item  = iron-ore
-  field/1/up/1/c item $item = iron-ore
-  field/1/up/2 $item  = iron-ore
-  field/1/up/2/c item $item = iron-ore
-  field/1/up/3 $item  = iron-ore
-  field/1/up/3/c item $item = iron-ore
-  field/1/up/4 $item  = iron-ore
-  field/1/up/4/c item $item = iron-ore
-  field/1/up/5 $item  = iron-ore
-  field/1/up/5/c item $item = iron-ore
-  field/1/up/6 $item  = iron-ore
-  field/1/up/6/c item $item = iron-ore
-  field/1/up/7 $item  = iron-ore
-  field/1/up/7/c item $item = iron-ore
-  field/1/up/8 $item  = iron-ore
-  field/1/up/8/c item $item = iron-ore
-  field/1/down y 4 * $drills - 1 = 35
-  field/1/down n $drills = 9
-  field/1/down item $item = iron-ore
-  field/1/down/0 $item  = iron-ore
-  field/1/down/0/c item $item = iron-ore
-  field/1/down/1 $item  = iron-ore
-  field/1/down/1/c item $item = iron-ore
-  field/1/down/2 $item  = iron-ore
-  field/1/down/2/c item $item = iron-ore
-  field/1/down/3 $item  = iron-ore
-  field/1/down/3/c item $item = iron-ore
-  field/1/down/4 $item  = iron-ore
-  field/1/down/4/c item $item = iron-ore
-  field/1/down/5 $item  = iron-ore
-  field/1/down/5/c item $item = iron-ore
-  field/1/down/6 $item  = iron-ore
-  field/1/down/6/c item $item = iron-ore
-  field/1/down/7 $item  = iron-ore
-  field/1/down/7/c item $item = iron-ore
-  field/1/down/8 $item  = iron-ore
-  field/1/down/8/c item $item = iron-ore
-  smelter n $quads = 13
+  field2 cell $col2kind = DrillHead
+  field2 n $col2 = 1
+  field2 drills $drills = 9
+  field2 belt $cbelt = fast-transport-belt
+  field2/0 $drills  = 9
+  field2/0 $item  = iron-ore
+  field2/0 $belt  = fast-transport-belt
+  field2/0/c belt $belt = fast-transport-belt
+  field2/0/up y 1 - 4 * $drills = -35
+  field2/0/up n $drills = 9
+  field2/0/up item $item = iron-ore
+  field2/0/up/0 $item  = iron-ore
+  field2/0/up/0/c item $item = iron-ore
+  field2/0/up/1 $item  = iron-ore
+  field2/0/up/1/c item $item = iron-ore
+  field2/0/up/2 $item  = iron-ore
+  field2/0/up/2/c item $item = iron-ore
+  field2/0/up/3 $item  = iron-ore
+  field2/0/up/3/c item $item = iron-ore
+  field2/0/up/4 $item  = iron-ore
+  field2/0/up/4/c item $item = iron-ore
+  field2/0/up/5 $item  = iron-ore
+  field2/0/up/5/c item $item = iron-ore
+  field2/0/up/6 $item  = iron-ore
+  field2/0/up/6/c item $item = iron-ore
+  field2/0/up/7 $item  = iron-ore
+  field2/0/up/7/c item $item = iron-ore
+  field2/0/up/8 $item  = iron-ore
+  field2/0/up/8/c item $item = iron-ore
+  field2/0/down y 4 * $drills - 1 = 35
+  field2/0/down n $drills = 9
+  field2/0/down item $item = iron-ore
+  field2/0/down/0 $item  = iron-ore
+  field2/0/down/0/c item $item = iron-ore
+  field2/0/down/1 $item  = iron-ore
+  field2/0/down/1/c item $item = iron-ore
+  field2/0/down/2 $item  = iron-ore
+  field2/0/down/2/c item $item = iron-ore
+  field2/0/down/3 $item  = iron-ore
+  field2/0/down/3/c item $item = iron-ore
+  field2/0/down/4 $item  = iron-ore
+  field2/0/down/4/c item $item = iron-ore
+  field2/0/down/5 $item  = iron-ore
+  field2/0/down/5/c item $item = iron-ore
+  field2/0/down/6 $item  = iron-ore
+  field2/0/down/6/c item $item = iron-ore
+  field2/0/down/7 $item  = iron-ore
+  field2/0/down/7/c item $item = iron-ore
+  field2/0/down/8 $item  = iron-ore
+  field2/0/down/8/c item $item = iron-ore
+  smelter n $quads = 14
   smelter belt $sbelt = transport-belt
   smelter/0 $ore  = iron-ore
   smelter/0 $plate  = iron-plate
@@ -320,23 +325,43 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   smelter/12/s2 recipe $plate = iron-plate
   smelter/12/s2 $recipe  = iron-plate
   smelter/12/s2/m recipe $recipe = iron-plate
+  smelter/13 $ore  = iron-ore
+  smelter/13 $plate  = iron-plate
+  smelter/13 $belt  = transport-belt
+  smelter/13/c belt $belt = transport-belt
+  smelter/13/n1 recipe $plate = iron-plate
+  smelter/13/n1 $recipe  = iron-plate
+  smelter/13/n1/m recipe $recipe = iron-plate
+  smelter/13/n2 recipe $plate = iron-plate
+  smelter/13/n2 $recipe  = iron-plate
+  smelter/13/n2/m recipe $recipe = iron-plate
+  smelter/13/s1 recipe $plate = iron-plate
+  smelter/13/s1 $recipe  = iron-plate
+  smelter/13/s1/m recipe $recipe = iron-plate
+  smelter/13/s2 recipe $plate = iron-plate
+  smelter/13/s2 $recipe  = iron-plate
+  smelter/13/s2/m recipe $recipe = iron-plate
+  tap belt $tbelt = fast-transport-belt
+  tap $belt  = fast-transport-belt
+  tap/c belt $belt = fast-transport-belt
   line2 n $line2 = 1
-  line2 quads $quads2 = 5
-  line2 drills $drills2 = 7
-  line2/0 $quads  = 5
+  line2 quads $quads2 = 4
+  line2 drills $drills2 = 5
+  line2 cbelt $cbelt = fast-transport-belt
+  line2/0 $quads  = 4
   line2/0 $cols  = 1
-  line2/0 $drills  = 7
+  line2/0 $drills  = 5
   line2/0 $sbelt  = transport-belt
-  line2/0 $cbelt  = express-transport-belt
+  line2/0 $cbelt  = fast-transport-belt
   line2/0/field n $cols = 1
-  line2/0/field drills $drills = 7
-  line2/0/field belt $cbelt = express-transport-belt
-  line2/0/field/0 $drills  = 7
+  line2/0/field drills $drills = 5
+  line2/0/field belt $cbelt = fast-transport-belt
+  line2/0/field/0 $drills  = 5
   line2/0/field/0 $item  = iron-ore
-  line2/0/field/0 $belt  = express-transport-belt
-  line2/0/field/0/c belt $belt = express-transport-belt
-  line2/0/field/0/up y 1 - 4 * $drills = -27
-  line2/0/field/0/up n $drills = 7
+  line2/0/field/0 $belt  = fast-transport-belt
+  line2/0/field/0/c belt $belt = fast-transport-belt
+  line2/0/field/0/up y 1 - 4 * $drills = -19
+  line2/0/field/0/up n $drills = 5
   line2/0/field/0/up item $item = iron-ore
   line2/0/field/0/up/0 $item  = iron-ore
   line2/0/field/0/up/0/c item $item = iron-ore
@@ -348,12 +373,8 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   line2/0/field/0/up/3/c item $item = iron-ore
   line2/0/field/0/up/4 $item  = iron-ore
   line2/0/field/0/up/4/c item $item = iron-ore
-  line2/0/field/0/up/5 $item  = iron-ore
-  line2/0/field/0/up/5/c item $item = iron-ore
-  line2/0/field/0/up/6 $item  = iron-ore
-  line2/0/field/0/up/6/c item $item = iron-ore
-  line2/0/field/0/down y 4 * $drills - 1 = 27
-  line2/0/field/0/down n $drills = 7
+  line2/0/field/0/down y 4 * $drills - 1 = 19
+  line2/0/field/0/down n $drills = 5
   line2/0/field/0/down item $item = iron-ore
   line2/0/field/0/down/0 $item  = iron-ore
   line2/0/field/0/down/0/c item $item = iron-ore
@@ -365,11 +386,7 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   line2/0/field/0/down/3/c item $item = iron-ore
   line2/0/field/0/down/4 $item  = iron-ore
   line2/0/field/0/down/4/c item $item = iron-ore
-  line2/0/field/0/down/5 $item  = iron-ore
-  line2/0/field/0/down/5/c item $item = iron-ore
-  line2/0/field/0/down/6 $item  = iron-ore
-  line2/0/field/0/down/6/c item $item = iron-ore
-  line2/0/smelter n $quads = 5
+  line2/0/smelter n $quads = 4
   line2/0/smelter belt $sbelt = transport-belt
   line2/0/smelter/0 $ore  = iron-ore
   line2/0/smelter/0 $plate  = iron-plate
@@ -435,28 +452,13 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   line2/0/smelter/3/s2 recipe $plate = iron-plate
   line2/0/smelter/3/s2 $recipe  = iron-plate
   line2/0/smelter/3/s2/m recipe $recipe = iron-plate
-  line2/0/smelter/4 $ore  = iron-ore
-  line2/0/smelter/4 $plate  = iron-plate
-  line2/0/smelter/4 $belt  = transport-belt
-  line2/0/smelter/4/c belt $belt = transport-belt
-  line2/0/smelter/4/n1 recipe $plate = iron-plate
-  line2/0/smelter/4/n1 $recipe  = iron-plate
-  line2/0/smelter/4/n1/m recipe $recipe = iron-plate
-  line2/0/smelter/4/n2 recipe $plate = iron-plate
-  line2/0/smelter/4/n2 $recipe  = iron-plate
-  line2/0/smelter/4/n2/m recipe $recipe = iron-plate
-  line2/0/smelter/4/s1 recipe $plate = iron-plate
-  line2/0/smelter/4/s1 $recipe  = iron-plate
-  line2/0/smelter/4/s1/m recipe $recipe = iron-plate
-  line2/0/smelter/4/s2 recipe $plate = iron-plate
-  line2/0/smelter/4/s2 $recipe  = iron-plate
-  line2/0/smelter/4/s2/m recipe $recipe = iron-plate
   drill entity $maker = assembling-machine-3
   drill boost $none = []
   drill limit $stock_drill = 4
   drill $entity  = assembling-machine-3
   drill $recipe  = electric-mining-drill
-  drill $want1  = iron-gear-wheel
+  drill $want1  = electronic-circuit
+  drill want2 $want1 = electronic-circuit
   drill $want2  = electronic-circuit
   drill $boost  = []
   drill $count  = 10
@@ -475,56 +477,64 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   chip $limit  = 30
   chip/c entity $entity = assembling-machine-3
   chip/c recipe $recipe = electronic-circuit
-  gear1 entity $maker = assembling-machine-3
-  gear1 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear1 $entity  = assembling-machine-3
-  gear1 $recipe  = iron-gear-wheel
-  gear1 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear1 $limit  = 10
-  gear1/c entity $entity = assembling-machine-3
-  gear1/c recipe $recipe = iron-gear-wheel
-  gear2 entity $maker = assembling-machine-3
-  gear2 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear2 $entity  = assembling-machine-3
-  gear2 $recipe  = iron-gear-wheel
-  gear2 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear2 $limit  = 10
-  gear2/c entity $entity = assembling-machine-3
-  gear2/c recipe $recipe = iron-gear-wheel
+  long entity $maker = assembling-machine-3
+  long boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  long limit $stock_long = 2
+  long $entity  = assembling-machine-3
+  long $recipe  = long-handed-inserter
+  long $want1  = inserter
+  long want2 $want1 = inserter
+  long $want2  = inserter
+  long $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  long $count  = 5
+  long $limit  = 2
+  long/c entity $entity = assembling-machine-3
+  long/c recipe $recipe = long-handed-inserter
   beacon n $beacons = 1
   beacon/0 $plug  = speed-module
-  gear3 entity $maker = assembling-machine-3
-  gear3 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear3 $entity  = assembling-machine-3
-  gear3 $recipe  = iron-gear-wheel
-  gear3 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear3 $limit  = 20
-  gear3/c entity $entity = assembling-machine-3
-  gear3/c recipe $recipe = iron-gear-wheel
-  gear5 entity $maker = assembling-machine-3
-  gear5 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear5 $entity  = assembling-machine-3
-  gear5 $recipe  = iron-gear-wheel
-  gear5 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear5 $limit  = 20
-  gear5/c entity $entity = assembling-machine-3
-  gear5/c recipe $recipe = iron-gear-wheel
+  sg1a entity $maker = assembling-machine-3
+  sg1a boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1a belt $tbelt = fast-transport-belt
+  sg1a $entity  = assembling-machine-3
+  sg1a $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1a $belt  = fast-transport-belt
+  sg1a $ready  = 40
+  sg1a/c entity $entity = assembling-machine-3
+  sg1a/c belt $belt = fast-transport-belt
+  sg1b entity $maker = assembling-machine-3
+  sg1b boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1b belt $tbelt = fast-transport-belt
+  sg1b $entity  = assembling-machine-3
+  sg1b $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1b $belt  = fast-transport-belt
+  sg1b $ready  = 40
+  sg1b/c entity $entity = assembling-machine-3
+  sg1b/c belt $belt = fast-transport-belt
+  sg1c entity $maker = assembling-machine-3
+  sg1c boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1c belt $tbelt = fast-transport-belt
+  sg1c $entity  = assembling-machine-3
+  sg1c $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1c $belt  = fast-transport-belt
+  sg1c $ready  = 40
+  sg1c/c entity $entity = assembling-machine-3
+  sg1c/c belt $belt = fast-transport-belt
   sink1 entity $maker = assembling-machine-3
   sink1 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink1 belt $tbelt = fast-transport-belt
   sink1 $entity  = assembling-machine-3
   sink1 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  sink1 $gears  = 20
-  sink1 $belts  = 4
-  sink1 $ready  = 40
-  sink1 $chips  = 10
+  sink1 $belt  = fast-transport-belt
   sink1 $keep  = 200
   sink1/c entity $entity = assembling-machine-3
+  sink1/c belt $belt = fast-transport-belt
   hand entity $maker = assembling-machine-3
   hand boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
   hand limit $stock_hand = 6
   hand $entity  = assembling-machine-3
   hand $recipe  = inserter
-  hand $want1  = iron-gear-wheel
+  hand $want1  = electronic-circuit
+  hand want2 $want1 = electronic-circuit
   hand $want2  = electronic-circuit
   hand $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
   hand $count  = 10
@@ -536,60 +546,50 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   belt limit $stock_belt = 60
   belt $entity  = assembling-machine-3
   belt $recipe  = transport-belt
-  belt $want1  = iron-gear-wheel
-  belt want2 $want1 = iron-gear-wheel
-  belt $want2  = iron-gear-wheel
+  belt $want1  = electronic-circuit
+  belt want2 $want1 = electronic-circuit
+  belt $want2  = electronic-circuit
   belt $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  belt $count  = 10
+  belt $count  = 0
   belt $limit  = 60
   belt/c entity $entity = assembling-machine-3
   belt/c recipe $recipe = transport-belt
-  gear4 entity $maker = assembling-machine-3
-  gear4 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear4 $entity  = assembling-machine-3
-  gear4 $recipe  = iron-gear-wheel
-  gear4 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear4 $limit  = 20
-  gear4/c entity $entity = assembling-machine-3
-  gear4/c recipe $recipe = iron-gear-wheel
-  long entity $maker = assembling-machine-3
-  long boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  long limit $stock_long = 2
-  long $entity  = assembling-machine-3
-  long $recipe  = long-handed-inserter
-  long $want1  = inserter
-  long $want2  = iron-gear-wheel
-  long $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  long $count  = 5
-  long $limit  = 2
-  long/c entity $entity = assembling-machine-3
-  long/c recipe $recipe = long-handed-inserter
-  gear6 entity $maker = assembling-machine-3
-  gear6 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear6 $entity  = assembling-machine-3
-  gear6 $recipe  = iron-gear-wheel
-  gear6 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear6 $limit  = 20
-  gear6/c entity $entity = assembling-machine-3
-  gear6/c recipe $recipe = iron-gear-wheel
-  gear7 entity $maker = assembling-machine-3
-  gear7 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear7 $entity  = assembling-machine-3
-  gear7 $recipe  = iron-gear-wheel
-  gear7 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear7 $limit  = 20
-  gear7/c entity $entity = assembling-machine-3
-  gear7/c recipe $recipe = iron-gear-wheel
   sink2 entity $maker = assembling-machine-3
   sink2 boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink2 belt $tbelt = fast-transport-belt
   sink2 $entity  = assembling-machine-3
   sink2 $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  sink2 $gears  = 20
-  sink2 $belts  = 4
-  sink2 $ready  = 40
-  sink2 $chips  = 10
+  sink2 $belt  = fast-transport-belt
   sink2 $keep  = 200
   sink2/c entity $entity = assembling-machine-3
+  sink2/c belt $belt = fast-transport-belt
+  sg2a entity $maker = assembling-machine-3
+  sg2a boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2a belt $tbelt = fast-transport-belt
+  sg2a $entity  = assembling-machine-3
+  sg2a $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2a $belt  = fast-transport-belt
+  sg2a $ready  = 40
+  sg2a/c entity $entity = assembling-machine-3
+  sg2a/c belt $belt = fast-transport-belt
+  sg2b entity $maker = assembling-machine-3
+  sg2b boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2b belt $tbelt = fast-transport-belt
+  sg2b $entity  = assembling-machine-3
+  sg2b $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2b $belt  = fast-transport-belt
+  sg2b $ready  = 40
+  sg2b/c entity $entity = assembling-machine-3
+  sg2b/c belt $belt = fast-transport-belt
+  sg2c entity $maker = assembling-machine-3
+  sg2c boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2c belt $tbelt = fast-transport-belt
+  sg2c $entity  = assembling-machine-3
+  sg2c $boost  = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2c $belt  = fast-transport-belt
+  sg2c $ready  = 40
+  sg2c/c entity $entity = assembling-machine-3
+  sg2c/c belt $belt = fast-transport-belt
   cable entity $maker = assembling-machine-3
   cable boost $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
   cable $entity  = assembling-machine-3
@@ -610,11 +610,8 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   d05 $item  = assembling-machine-3
   d06 $item  = underground-belt
   d07 $item  = fast-underground-belt
-  d08 $item  = express-underground-belt
   d09 $item  = splitter
   d10 $item  = fast-splitter
-  d11 $item  = express-splitter
-  d12 $item  = express-transport-belt
   d13 $item  = speed-module
   d14 $item  = beacon
   d15 $item  = passive-provider-chest
@@ -622,51 +619,60 @@ iron: 377 instances, 708 ports, 239 nets, 1122 entities
   d17 $item  = assembling-machine-1
   d18 $item  = fast-inserter
   d19 $item  = infinity-chest
-  d20 $item  = constant-combinator
-  d21 $item  = decider-combinator
   drill/c/m items $boost = []
+  drill/c/g items $boost = []
   chip/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear1/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear2/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear3/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear5/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  sink1/c/r1 items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  sink1/c/r2 items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  hand/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  belt/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear4/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
   long/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear6/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  gear7/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  sink2/c/r1 items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-  sink2/c/r2 items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  long/c/g items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1a/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1b/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg1c/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink1/c/r items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink1/c/y items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink1/c/g items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  hand/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  hand/c/g items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  belt/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  belt/c/g items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink2/c/r items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink2/c/y items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sink2/c/g items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2a/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2b/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
+  sg2c/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
   cable/c/m items $boost = [{'id': {'name': 'speed-module'}, 'items': {'in_inventory': [{'inventory': 4, 'stack': 0}, {'inventory': 4, 'stack': 1}, {'inventory': 4, 'stack': 2}, {'inventory': 4, 'stack': 3}]}}]
-:24: unmated field[1].c_in: port c_in of 1 of the 2 cells (1) neither mates nor is named by a net
+:24: unmated field[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
+:25: unmated field[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
 :9: unmated field/0/down[0..8].north: port north of 9 of the 9 cells (0..8) neither mates nor is named by a net
 :11: unmated field/0/down[0].p_in: port p_in of 1 of the 9 cells (0) neither mates nor is named by a net
 :10: unmated field/0/down[0..8].south: port south of 9 of the 9 cells (0..8) neither mates nor is named by a net
 :9: unmated field/0/up[0..8].north: port north of 9 of the 9 cells (0..8) neither mates nor is named by a net
 :11: unmated field/0/up[0].p_in: port p_in of 1 of the 9 cells (0) neither mates nor is named by a net
 :10: unmated field/0/up[0..8].south: port south of 9 of the 9 cells (0..8) neither mates nor is named by a net
-:9: unmated field/1/down[0..8].north: port north of 9 of the 9 cells (0..8) neither mates nor is named by a net
-:11: unmated field/1/down[0].p_in: port p_in of 1 of the 9 cells (0) neither mates nor is named by a net
-:10: unmated field/1/down[0..8].south: port south of 9 of the 9 cells (0..8) neither mates nor is named by a net
-:9: unmated field/1/up[0..8].north: port north of 9 of the 9 cells (0..8) neither mates nor is named by a net
-:11: unmated field/1/up[0].p_in: port p_in of 1 of the 9 cells (0) neither mates nor is named by a net
-:10: unmated field/1/up[0..8].south: port south of 9 of the 9 cells (0..8) neither mates nor is named by a net
+:37: unmated field2[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
+:38: unmated field2[0].c_out: port c_out of 1 of the 1 cells (0) neither mates nor is named by a net
+:9: unmated field2/0/down[0..8].north: port north of 9 of the 9 cells (0..8) neither mates nor is named by a net
+:11: unmated field2/0/down[0].p_in: port p_in of 1 of the 9 cells (0) neither mates nor is named by a net
+:10: unmated field2/0/down[0..8].south: port south of 9 of the 9 cells (0..8) neither mates nor is named by a net
+:9: unmated field2/0/up[0..8].north: port north of 9 of the 9 cells (0..8) neither mates nor is named by a net
+:11: unmated field2/0/up[0].p_in: port p_in of 1 of the 9 cells (0) neither mates nor is named by a net
+:10: unmated field2/0/up[0..8].south: port south of 9 of the 9 cells (0..8) neither mates nor is named by a net
+:217: unmated line2[0].a_out: port a_out of 1 of the 1 cells (0) neither mates nor is named by a net
+:218: unmated line2[0].b_out: port b_out of 1 of the 1 cells (0) neither mates nor is named by a net
 :24: unmated line2/0/field[0].c_in: port c_in of 1 of the 1 cells (0) neither mates nor is named by a net
-:9: unmated line2/0/field/0/down[0..6].north: port north of 7 of the 7 cells (0..6) neither mates nor is named by a net
-:11: unmated line2/0/field/0/down[0].p_in: port p_in of 1 of the 7 cells (0) neither mates nor is named by a net
-:10: unmated line2/0/field/0/down[0..6].south: port south of 7 of the 7 cells (0..6) neither mates nor is named by a net
-:9: unmated line2/0/field/0/up[0..6].north: port north of 7 of the 7 cells (0..6) neither mates nor is named by a net
-:11: unmated line2/0/field/0/up[0].p_in: port p_in of 1 of the 7 cells (0) neither mates nor is named by a net
-:10: unmated line2/0/field/0/up[0..6].south: port south of 7 of the 7 cells (0..6) neither mates nor is named by a net
-:44: unmated line2/0/smelter[4].a_in: port a_in of 1 of the 5 cells (4) neither mates nor is named by a net
-:46: unmated line2/0/smelter[4].b_in: port b_in of 1 of the 5 cells (4) neither mates nor is named by a net
-:41: unmated line2/0/smelter[4].n_out: port n_out of 1 of the 5 cells (4) neither mates nor is named by a net
-:43: unmated line2/0/smelter[4].s_out: port s_out of 1 of the 5 cells (4) neither mates nor is named by a net
-:44: unmated smelter[12].a_in: port a_in of 1 of the 13 cells (12) neither mates nor is named by a net
-:46: unmated smelter[12].b_in: port b_in of 1 of the 13 cells (12) neither mates nor is named by a net
-:41: unmated smelter[12].n_out: port n_out of 1 of the 13 cells (12) neither mates nor is named by a net
-:43: unmated smelter[12].s_out: port s_out of 1 of the 13 cells (12) neither mates nor is named by a net
-:117: wire-drivers stock: 3 drivers share the wire: their signals add
+:9: unmated line2/0/field/0/down[0..4].north: port north of 5 of the 5 cells (0..4) neither mates nor is named by a net
+:11: unmated line2/0/field/0/down[0].p_in: port p_in of 1 of the 5 cells (0) neither mates nor is named by a net
+:10: unmated line2/0/field/0/down[0..4].south: port south of 5 of the 5 cells (0..4) neither mates nor is named by a net
+:9: unmated line2/0/field/0/up[0..4].north: port north of 5 of the 5 cells (0..4) neither mates nor is named by a net
+:11: unmated line2/0/field/0/up[0].p_in: port p_in of 1 of the 5 cells (0) neither mates nor is named by a net
+:10: unmated line2/0/field/0/up[0..4].south: port south of 5 of the 5 cells (0..4) neither mates nor is named by a net
+:57: unmated line2/0/smelter[3].a_in: port a_in of 1 of the 4 cells (3) neither mates nor is named by a net
+:59: unmated line2/0/smelter[3].b_in: port b_in of 1 of the 4 cells (3) neither mates nor is named by a net
+:54: unmated line2/0/smelter[3].n_out: port n_out of 1 of the 4 cells (3) neither mates nor is named by a net
+:56: unmated line2/0/smelter[3].s_out: port s_out of 1 of the 4 cells (3) neither mates nor is named by a net
+:57: unmated smelter[13].a_in: port a_in of 1 of the 14 cells (13) neither mates nor is named by a net
+:59: unmated smelter[13].b_in: port b_in of 1 of the 14 cells (13) neither mates nor is named by a net
+:53: unmated smelter[0].n_in: port n_in of 1 of the 14 cells (0) neither mates nor is named by a net
+:54: unmated smelter[13].n_out: port n_out of 1 of the 14 cells (13) neither mates nor is named by a net
+:55: unmated smelter[0].s_in: port s_in of 1 of the 14 cells (0) neither mates nor is named by a net
+:56: unmated smelter[13].s_out: port s_out of 1 of the 14 cells (13) neither mates nor is named by a net

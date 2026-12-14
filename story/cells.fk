@@ -26,6 +26,19 @@ module DrillColumn<drills = 2, item = iron-ore, belt = transport-belt> {
   net c: c_in, up[-1].p_out, down[-1].p_out -> c_out
 }
 
+# The same column with its ore leaving by its own belt: the collector's last belt turns out of the
+# column's side (`c_out` on the north side of the last cell), so the ore no longer runs on into the
+# column after it. A field that has outgrown one belt turns its farther column into this one and
+# routes its ore on a belt of its own (build.py: the widening).
+module DrillHead<drills = 2, item = iron-ore, belt = transport-belt> {
+  c = Literal<file="ents/collector_side.ent", belt=$belt> @(0, 0)
+  up = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 1 - 4 * $drills, rot 1)
+  down = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 4 * $drills - 1, rot 3)
+  port c_in: in $item @(-3, 0, w)
+  port c_out: out $item @(3, 0, n)
+  net c: c_in, up[-1].p_out, down[-1].p_out -> c_out
+}
+
 # Four electric furnaces, 6 wide. Ore runs east on a belt north of the north pair and one south
 # of the south pair. Plates run WEST on two belts between the pairs: in the first column each
 # furnace's inserter drops on the nearer plate belt, in the second a long-handed one reaches
@@ -58,29 +71,35 @@ module Furnace<recipe> box (-1, -1) (1, 1) {
   port take: out @cells box (-1, -1) (1, 1)
 }
 
-# A mall maker: an assembler whose product goes to a provider chest north of it. Its iron comes
-# by the `iron` port, on the machine's own cells: the router lays the inserter and the belt.
-# `boost` is the machine's module requests as the blueprint has them (an empty list for none).
-# `limit` is how many of its product the logistic network may hold before the maker's hand
-# stops: the hand reads the stock wire (`stock`, the logistic network's contents as a roboport
-# reads them, iron.fk) and works while the product's signal is under `limit`. Iron it does not
-# take then passes on down the belt to the makers after it.
-module Maker<entity = assembling-machine-1, recipe, boost, limit = 20> box (-1, -3) (1, 1) {
-  c = Literal<file="ents/maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  port iron: in @cells box (-1, -1) (1, 1)
+# A maker that takes what robots bring: a requester chest and its inserter beside the provider
+# chest. `want1` and `want2` are what the chest asks for, `count` of each. Its iron comes by the
+# `iron` port, on the machine's own cells: the router lays the inserter and the belt. `boost` is
+# the machine's module requests as the blueprint has them (an empty list for none). `limit` is
+# how many of its product the logistic network may hold before the maker's hand stops: the hand
+# reads the stock wire (`stock`, the logistic network's contents as a roboport reads them,
+# iron.fk) and works while the product's signal is under `limit`. Iron it does not take then
+# passes on down the belt to the makers after it.
+module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (1, 1) {
+  c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
   port stock: wire take.circuit
   set m: items = $boost
   set take: circuit_enabled = true
   set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
 }
 
-# A maker that also takes what robots bring: a requester chest and its inserter beside the
-# provider chest. `want1` and `want2` are what the chest asks for, `count` of each.
-module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (1, 1) {
-  c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  port iron: in @cells box (-1, -1) (1, 1)
+# A RobotMaker whose gears come straight from a gear maker of its own, 4 east of it, handed
+# across by an inserter: gears never go to the robots (they are iron, and iron stays on belts and
+# in hands). Both machines take their plates by belt (`iron` the maker's, `giron` the gear
+# maker's); the gear maker stops when the maker's gear slot is full.
+module GearFed<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (5, 1) {
+  c = Literal<file="ents/gear_fed.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port giron: in iron-plate @cells box (3, -1) (5, 1)
   port stock: wire take.circuit
   set m: items = $boost
+  set g: items = $boost
   set take: circuit_enabled = true
   set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
   set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
@@ -96,49 +115,73 @@ module RoboCraft<entity = assembling-machine-1, recipe, want1, want2 = $want1, b
   set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
 }
 
-# The iron sink: two red belt makers fed by robots, each red belt five gears and a yellow belt
-# (11.5 plates). It takes no iron by belt: it drains the gear makers' and the belt maker's
-# chests, so they never fill and go on taking the iron the factory leaves on the belt. It stands
-# whole from the seed, and circuits open and shut it (`stock`: the logistic network's contents):
-# - the gate (a decider) passes the sink's asks (the constant combinator `want`: `gears` gears
-#   and `belts` yellow belts a maker) to the requester chests, which take their requests from
-#   the wire, only while the network holds more than `ready` yellow belts and more than `chips`
-#   circuits: the belt maker and the circuit maker are the makers of the factory's things that
-#   the sink's gear makers can starve, so when the sink would starve the factory one of them
-#   runs short first, the sink shuts, the gear makers fill up and the iron passes on (a third
-#   condition, more than one drill, was tried: it held the red belts of the mall's second stage
-#   back and left a flat in the ramp);
-# - the red belts go to provider chests while the network holds fewer than `keep` (the
-#   factory's own red belts come from here), and the rest into infinity chests that take them
-#   away (what the factory exports), while the network holds more than `ready` yellow belts.
-module RedPair<entity = assembling-machine-1, boost, gears = 20, belts = 4, ready = 40, chips = 10, keep = 200> box (-3, -3) (3, 1) {
-  c = Literal<file="ents/red_pair.ent", entity=$entity> @(0, 0)
-  port stock: wire gate.in
-  set r1: items = $boost
-  set r2: items = $boost
-  set want: sections = {sections: [{index: 1, filters: [{index: 1, type: item, name: iron-gear-wheel, quality: normal, comparator: "=", count: $gears}, {index: 2, type: item, name: transport-belt, quality: normal, comparator: "=", count: $belts}]}]}
-  set gate: decider_conditions = {conditions: [{first_signal: {type: item, name: transport-belt}, comparator: ">", constant: $ready, first_signal_networks: {red: true, green: false}}, {compare_type: "and", first_signal: {type: item, name: electronic-circuit}, comparator: ">", constant: $chips, first_signal_networks: {red: true, green: false}}], outputs: [{signal: {type: virtual, name: signal-everything}, copy_count_from_input: true, networks: {red: false, green: true}}]}
-  # the chests take their requests from the wire, and must not put their contents on it: a
-  # requester reads its contents by default, and then asks for what it holds, without end
-  set r1_req: set_requests = true
-  set r1_req: read_contents = false
-  set r2_req: set_requests = true
-  set r2_req: read_contents = false
-  set r1_take: circuit_enabled = true
-  set r1_take: circuit_condition = {first_signal: {type: item, name: transport-belt}, constant: $ready, comparator: ">"}
-  set r2_take: circuit_enabled = true
-  set r2_take: circuit_condition = {first_signal: {type: item, name: transport-belt}, constant: $ready, comparator: ">"}
-  set r1_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
-  set r2_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
-  set r1_keep: circuit_enabled = true
-  set r1_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
-  set r2_keep: circuit_enabled = true
-  set r2_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
-  wire s red: stock -> r1_take.circuit, r1_keep.circuit, r2_take.circuit, r2_keep.circuit
-  # (the constant combinator's one connector is `circuit`: written `want.out`, the wire is
-  # written to a combinator's output connector, which it lacks, and the game drops it)
-  wire want green: want.circuit -> gate.in
-  wire ask green: gate.out -> r1_req.circuit, r2_req.circuit
+# A cell of the sink's gear line: a gear maker, its plates by belt (`iron`), its gears put on the
+# gear belt behind it, which runs west (`g_in` east, `g_out` west, 4 cells a cell); cells 4 apart
+# east of the sink, their belts joined by nets whose ports kiss. `belt` is the gear belt's tier. The sink opens by
+# circuit: the hand that puts the gears on the belt works only while the logistic network holds
+# more than `ready` yellow belts (`stock`), the scarcest of the factory's things while the
+# factory is short; shut, the maker fills and takes no more plates, which pass on to the makers
+# upstream. (Without it the seed's 2/s went largely to the sink: the first stage came at 6m.)
+# Its plates come by two hands (`iron`, `iron2`, two connections of the iron net on the machine's
+# cells): with four speed modules it takes 9 plates/s, more than one fast hand gives (about 7/s:
+# played, the sinks could not take the end's 45/s and the smelter backed up).
+module GearCell<entity = assembling-machine-1, boost, belt = transport-belt, ready = 40> box (-1, -3) (2, 1) {
+  c = Literal<file="ents/gear_cell.ent", entity=$entity, belt=$belt> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port iron2: in iron-plate @cells box (-1, -1) (1, 1)
+  port gear: out iron-gear-wheel @cells box (-1, -1) (1, 1)
+  port g_in: in iron-gear-wheel @(2, -3, e)
+  port g_out: out iron-gear-wheel @(-1, -3, w)
+  port stock: wire out.circuit
+  set m: items = $boost
+  set out: circuit_enabled = true
+  set out: circuit_condition = {first_signal: {type: item, name: transport-belt}, constant: $ready, comparator: ">"}
+  net g: g_in, gear -> g_out
+}
+
+# The iron sink, at the end of a gear line (GearCells whose gear belt runs on behind it): a red
+# belt maker, the yellow belt maker beside it, and the yellow belt maker's own gear
+# maker. Each red belt is five gears and a yellow belt (11.5 plates). The red belt maker's gears
+# come by the belt; the yellow belts come by hand from the maker beside it, whose gears come by
+# hand from its own gear maker: none of them goes to the robots. The yellow belt maker and its
+# gear maker take their plates by belt (`iron`, `giron`). The sink stands at the end of the iron
+# route, so it takes only what the factory's makers leave: no gate, no circuit opens it. Its red
+# belts go to a provider chest while the network holds fewer than `keep` (the factory's own red
+# belts come from here: `stock`, the logistic network's contents), and into an infinity chest
+# that takes them away (what the factory exports) only once it holds `keep`: the factory's own
+# come first.
+module RedDuo<entity = assembling-machine-1, boost, belt = transport-belt, keep = 200> box (-7, -3) (5, 1) {
+  c = Literal<file="ents/red_duo.ent", entity=$entity, belt=$belt> @(0, 0)
+  port g_in: in iron-gear-wheel @(5, -3, e)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port giron: in iron-plate @cells box (3, -1) (5, 1)
+  port gr: in iron-gear-wheel @cells box (-5, -1) (-3, 1)
+  port stock: wire r_keep.circuit
+  set r: items = $boost
+  set y: items = $boost
+  set g: items = $boost
+  set r_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
+  set r_keep: circuit_enabled = true
+  set r_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
+  set r_take: circuit_enabled = true
+  set r_take: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: ">="}
+  net g: g_in -> gr
+  wire s red: stock -> r_take.circuit
+}
+
+# The trunk's head: the smelter's two plate belts pass through it, and the second belt's splitter
+# takes one more belt in, from the south (`x_in`). It stands from the seed with nothing on
+# `x_in`; a later line's plates are routed to `x_in` and join the trunk with nothing standing
+# taken up. `belt` is its tier (the trunk's).
+module Tap<belt = transport-belt> box (-3, 0) (0, 2) {
+  c = Literal<file="ents/tap.ent", belt=$belt> @(0, 0)
+  port a_in: in iron-plate @(0, 0, e)
+  port b_in: in iron-plate @(0, 1, e)
+  port x_in: in iron-plate @(-1, 2, s)
+  port a_out: out iron-plate @(-3, 0, w)
+  port b_out: out iron-plate @(-3, 1, w)
+  net a: a_in -> a_out
+  net b: b_in, x_in -> b_out
 }
 
 # A free supply: an infinity chest of one item, handed by an inserter to a provider chest the
@@ -168,7 +211,7 @@ module Free box (0, 0) (7, 3) {
 # A second line: its own drill field and its own smelter, the ore between them on a net of its
 # own; its plates leave by `a_out` and `b_out`, at the smelter's west end. The field stands
 # south of the smelter and its collector runs north to it.
-module Line<quads = 1, cols = 1, drills = 2, sbelt = transport-belt, cbelt = express-transport-belt> {
+module Line<quads = 1, cols = 1, drills = 2, sbelt = transport-belt, cbelt = transport-belt> {
   field = Stack<cell=DrillColumn, n=$cols, drills=$drills, belt=$cbelt, along=c_in> @(-5, 16, rot 3)
   smelter = Stack<cell=SmeltQuad, n=$quads, belt=$sbelt, along=n_out> @(0, 0)
   port a_out: out iron-plate @(0, 0, w)

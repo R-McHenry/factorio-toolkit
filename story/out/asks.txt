@@ -1,8 +1,8 @@
-field/0/c                driver   field/0.c_in                       18.000/s policy
-field/0/c                consumer field/0.c_out                      32.500/s policy
-field/0/c                driver   field/0/down/8.p_out                9.000/s policy
+field/0/c                driver   field/0.c_in                        0.000/s policy
+field/0/c                consumer field/0.c_out                      17.500/s policy
+field/0/c                driver   field/0/down/8.p_out                9.900/s policy
 field/0/c                driver   field/0/up/8.p_out                  9.000/s policy
-field/0/c                total    32.500/s
+field/0/c                total    17.500/s
 field/0/down/0/p         driver   field/0/down/0.north                0.500/s port
 field/0/down/0/p         driver   field/0/down/0.p_in                 0.000/s policy
 field/0/down/0/p         consumer field/0/down/0.p_out                1.000/s policy
@@ -20,34 +20,34 @@ field/0/down/2/p         driver   field/0/down/2.south                0.500/s po
 field/0/down/2/p         total    3.000/s
 field/0/down/3/p         driver   field/0/down/3.north                0.500/s port
 field/0/down/3/p         driver   field/0/down/3.p_in                 3.000/s policy
-field/0/down/3/p         consumer field/0/down/3.p_out                4.000/s policy
-field/0/down/3/p         driver   field/0/down/3.south                0.500/s port
-field/0/down/3/p         total    4.000/s
+field/0/down/3/p         consumer field/0/down/3.p_out                4.300/s policy
+field/0/down/3/p         driver   field/0/down/3.south                0.800/s port
+field/0/down/3/p         total    4.300/s
 field/0/down/4/p         driver   field/0/down/4.north                0.500/s port
-field/0/down/4/p         driver   field/0/down/4.p_in                 4.000/s policy
-field/0/down/4/p         consumer field/0/down/4.p_out                5.000/s policy
-field/0/down/4/p         driver   field/0/down/4.south                0.500/s port
-field/0/down/4/p         total    5.000/s
+field/0/down/4/p         driver   field/0/down/4.p_in                 4.300/s policy
+field/0/down/4/p         consumer field/0/down/4.p_out                5.600/s policy
+field/0/down/4/p         driver   field/0/down/4.south                0.800/s port
+field/0/down/4/p         total    5.600/s
 field/0/down/5/p         driver   field/0/down/5.north                0.500/s port
-field/0/down/5/p         driver   field/0/down/5.p_in                 5.000/s policy
-field/0/down/5/p         consumer field/0/down/5.p_out                6.000/s policy
-field/0/down/5/p         driver   field/0/down/5.south                0.500/s port
-field/0/down/5/p         total    6.000/s
+field/0/down/5/p         driver   field/0/down/5.p_in                 5.600/s policy
+field/0/down/5/p         consumer field/0/down/5.p_out                6.900/s policy
+field/0/down/5/p         driver   field/0/down/5.south                0.800/s port
+field/0/down/5/p         total    6.900/s
 field/0/down/6/p         driver   field/0/down/6.north                0.500/s port
-field/0/down/6/p         driver   field/0/down/6.p_in                 6.000/s policy
-field/0/down/6/p         consumer field/0/down/6.p_out                7.000/s policy
+field/0/down/6/p         driver   field/0/down/6.p_in                 6.900/s policy
+field/0/down/6/p         consumer field/0/down/6.p_out                7.900/s policy
 field/0/down/6/p         driver   field/0/down/6.south                0.500/s port
-field/0/down/6/p         total    7.000/s
+field/0/down/6/p         total    7.900/s
 field/0/down/7/p         driver   field/0/down/7.north                0.500/s port
-field/0/down/7/p         driver   field/0/down/7.p_in                 7.000/s policy
-field/0/down/7/p         consumer field/0/down/7.p_out                8.000/s policy
+field/0/down/7/p         driver   field/0/down/7.p_in                 7.900/s policy
+field/0/down/7/p         consumer field/0/down/7.p_out                8.900/s policy
 field/0/down/7/p         driver   field/0/down/7.south                0.500/s port
-field/0/down/7/p         total    8.000/s
+field/0/down/7/p         total    8.900/s
 field/0/down/8/p         driver   field/0/down/8.north                0.500/s port
-field/0/down/8/p         driver   field/0/down/8.p_in                 8.000/s policy
-field/0/down/8/p         consumer field/0/down/8.p_out                9.000/s policy
+field/0/down/8/p         driver   field/0/down/8.p_in                 8.900/s policy
+field/0/down/8/p         consumer field/0/down/8.p_out                9.900/s policy
 field/0/down/8/p         driver   field/0/down/8.south                0.500/s port
-field/0/down/8/p         total    9.000/s
+field/0/down/8/p         total    9.900/s
 field/0/down/mate0.0     driver   field/0/down/0.p_out                1.000/s policy
 field/0/down/mate0.0     consumer field/0/down/1.p_in                 1.000/s policy
 field/0/down/mate0.0     total    1.000/s
@@ -57,21 +57,21 @@ field/0/down/mate0.1     total    2.000/s
 field/0/down/mate0.2     driver   field/0/down/2.p_out                3.000/s policy
 field/0/down/mate0.2     consumer field/0/down/3.p_in                 3.000/s policy
 field/0/down/mate0.2     total    3.000/s
-field/0/down/mate0.3     driver   field/0/down/3.p_out                4.000/s policy
-field/0/down/mate0.3     consumer field/0/down/4.p_in                 4.000/s policy
-field/0/down/mate0.3     total    4.000/s
-field/0/down/mate0.4     driver   field/0/down/4.p_out                5.000/s policy
-field/0/down/mate0.4     consumer field/0/down/5.p_in                 5.000/s policy
-field/0/down/mate0.4     total    5.000/s
-field/0/down/mate0.5     driver   field/0/down/5.p_out                6.000/s policy
-field/0/down/mate0.5     consumer field/0/down/6.p_in                 6.000/s policy
-field/0/down/mate0.5     total    6.000/s
-field/0/down/mate0.6     driver   field/0/down/6.p_out                7.000/s policy
-field/0/down/mate0.6     consumer field/0/down/7.p_in                 7.000/s policy
-field/0/down/mate0.6     total    7.000/s
-field/0/down/mate0.7     driver   field/0/down/7.p_out                8.000/s policy
-field/0/down/mate0.7     consumer field/0/down/8.p_in                 8.000/s policy
-field/0/down/mate0.7     total    8.000/s
+field/0/down/mate0.3     driver   field/0/down/3.p_out                4.300/s policy
+field/0/down/mate0.3     consumer field/0/down/4.p_in                 4.300/s policy
+field/0/down/mate0.3     total    4.300/s
+field/0/down/mate0.4     driver   field/0/down/4.p_out                5.600/s policy
+field/0/down/mate0.4     consumer field/0/down/5.p_in                 5.600/s policy
+field/0/down/mate0.4     total    5.600/s
+field/0/down/mate0.5     driver   field/0/down/5.p_out                6.900/s policy
+field/0/down/mate0.5     consumer field/0/down/6.p_in                 6.900/s policy
+field/0/down/mate0.5     total    6.900/s
+field/0/down/mate0.6     driver   field/0/down/6.p_out                7.900/s policy
+field/0/down/mate0.6     consumer field/0/down/7.p_in                 7.900/s policy
+field/0/down/mate0.6     total    7.900/s
+field/0/down/mate0.7     driver   field/0/down/7.p_out                8.900/s policy
+field/0/down/mate0.7     consumer field/0/down/8.p_in                 8.900/s policy
+field/0/down/mate0.7     total    8.900/s
 field/0/up/0/p           driver   field/0/up/0.north                  0.500/s port
 field/0/up/0/p           driver   field/0/up/0.p_in                   0.000/s policy
 field/0/up/0/p           consumer field/0/up/0.p_out                  1.000/s policy
@@ -141,180 +141,216 @@ field/0/up/mate0.6       total    7.000/s
 field/0/up/mate0.7       driver   field/0/up/7.p_out                  8.000/s policy
 field/0/up/mate0.7       consumer field/0/up/8.p_in                   8.000/s policy
 field/0/up/mate0.7       total    8.000/s
-field/1/c                driver   field/1.c_in                        0.000/s policy
-field/1/c                consumer field/1.c_out                      18.000/s policy
-field/1/c                driver   field/1/down/8.p_out                9.000/s policy
-field/1/c                driver   field/1/up/8.p_out                  9.000/s policy
-field/1/c                total    18.000/s
-field/1/down/0/p         driver   field/1/down/0.north                0.500/s port
-field/1/down/0/p         driver   field/1/down/0.p_in                 0.000/s policy
-field/1/down/0/p         consumer field/1/down/0.p_out                1.000/s policy
-field/1/down/0/p         driver   field/1/down/0.south                0.500/s port
-field/1/down/0/p         total    1.000/s
-field/1/down/1/p         driver   field/1/down/1.north                0.500/s port
-field/1/down/1/p         driver   field/1/down/1.p_in                 1.000/s policy
-field/1/down/1/p         consumer field/1/down/1.p_out                2.000/s policy
-field/1/down/1/p         driver   field/1/down/1.south                0.500/s port
-field/1/down/1/p         total    2.000/s
-field/1/down/2/p         driver   field/1/down/2.north                0.500/s port
-field/1/down/2/p         driver   field/1/down/2.p_in                 2.000/s policy
-field/1/down/2/p         consumer field/1/down/2.p_out                3.000/s policy
-field/1/down/2/p         driver   field/1/down/2.south                0.500/s port
-field/1/down/2/p         total    3.000/s
-field/1/down/3/p         driver   field/1/down/3.north                0.500/s port
-field/1/down/3/p         driver   field/1/down/3.p_in                 3.000/s policy
-field/1/down/3/p         consumer field/1/down/3.p_out                4.000/s policy
-field/1/down/3/p         driver   field/1/down/3.south                0.500/s port
-field/1/down/3/p         total    4.000/s
-field/1/down/4/p         driver   field/1/down/4.north                0.500/s port
-field/1/down/4/p         driver   field/1/down/4.p_in                 4.000/s policy
-field/1/down/4/p         consumer field/1/down/4.p_out                5.000/s policy
-field/1/down/4/p         driver   field/1/down/4.south                0.500/s port
-field/1/down/4/p         total    5.000/s
-field/1/down/5/p         driver   field/1/down/5.north                0.500/s port
-field/1/down/5/p         driver   field/1/down/5.p_in                 5.000/s policy
-field/1/down/5/p         consumer field/1/down/5.p_out                6.000/s policy
-field/1/down/5/p         driver   field/1/down/5.south                0.500/s port
-field/1/down/5/p         total    6.000/s
-field/1/down/6/p         driver   field/1/down/6.north                0.500/s port
-field/1/down/6/p         driver   field/1/down/6.p_in                 6.000/s policy
-field/1/down/6/p         consumer field/1/down/6.p_out                7.000/s policy
-field/1/down/6/p         driver   field/1/down/6.south                0.500/s port
-field/1/down/6/p         total    7.000/s
-field/1/down/7/p         driver   field/1/down/7.north                0.500/s port
-field/1/down/7/p         driver   field/1/down/7.p_in                 7.000/s policy
-field/1/down/7/p         consumer field/1/down/7.p_out                8.000/s policy
-field/1/down/7/p         driver   field/1/down/7.south                0.500/s port
-field/1/down/7/p         total    8.000/s
-field/1/down/8/p         driver   field/1/down/8.north                0.500/s port
-field/1/down/8/p         driver   field/1/down/8.p_in                 8.000/s policy
-field/1/down/8/p         consumer field/1/down/8.p_out                9.000/s policy
-field/1/down/8/p         driver   field/1/down/8.south                0.500/s port
-field/1/down/8/p         total    9.000/s
-field/1/down/mate0.0     driver   field/1/down/0.p_out                1.000/s policy
-field/1/down/mate0.0     consumer field/1/down/1.p_in                 1.000/s policy
-field/1/down/mate0.0     total    1.000/s
-field/1/down/mate0.1     driver   field/1/down/1.p_out                2.000/s policy
-field/1/down/mate0.1     consumer field/1/down/2.p_in                 2.000/s policy
-field/1/down/mate0.1     total    2.000/s
-field/1/down/mate0.2     driver   field/1/down/2.p_out                3.000/s policy
-field/1/down/mate0.2     consumer field/1/down/3.p_in                 3.000/s policy
-field/1/down/mate0.2     total    3.000/s
-field/1/down/mate0.3     driver   field/1/down/3.p_out                4.000/s policy
-field/1/down/mate0.3     consumer field/1/down/4.p_in                 4.000/s policy
-field/1/down/mate0.3     total    4.000/s
-field/1/down/mate0.4     driver   field/1/down/4.p_out                5.000/s policy
-field/1/down/mate0.4     consumer field/1/down/5.p_in                 5.000/s policy
-field/1/down/mate0.4     total    5.000/s
-field/1/down/mate0.5     driver   field/1/down/5.p_out                6.000/s policy
-field/1/down/mate0.5     consumer field/1/down/6.p_in                 6.000/s policy
-field/1/down/mate0.5     total    6.000/s
-field/1/down/mate0.6     driver   field/1/down/6.p_out                7.000/s policy
-field/1/down/mate0.6     consumer field/1/down/7.p_in                 7.000/s policy
-field/1/down/mate0.6     total    7.000/s
-field/1/down/mate0.7     driver   field/1/down/7.p_out                8.000/s policy
-field/1/down/mate0.7     consumer field/1/down/8.p_in                 8.000/s policy
-field/1/down/mate0.7     total    8.000/s
-field/1/up/0/p           driver   field/1/up/0.north                  0.500/s port
-field/1/up/0/p           driver   field/1/up/0.p_in                   0.000/s policy
-field/1/up/0/p           consumer field/1/up/0.p_out                  1.000/s policy
-field/1/up/0/p           driver   field/1/up/0.south                  0.500/s port
-field/1/up/0/p           total    1.000/s
-field/1/up/1/p           driver   field/1/up/1.north                  0.500/s port
-field/1/up/1/p           driver   field/1/up/1.p_in                   1.000/s policy
-field/1/up/1/p           consumer field/1/up/1.p_out                  2.000/s policy
-field/1/up/1/p           driver   field/1/up/1.south                  0.500/s port
-field/1/up/1/p           total    2.000/s
-field/1/up/2/p           driver   field/1/up/2.north                  0.500/s port
-field/1/up/2/p           driver   field/1/up/2.p_in                   2.000/s policy
-field/1/up/2/p           consumer field/1/up/2.p_out                  3.000/s policy
-field/1/up/2/p           driver   field/1/up/2.south                  0.500/s port
-field/1/up/2/p           total    3.000/s
-field/1/up/3/p           driver   field/1/up/3.north                  0.500/s port
-field/1/up/3/p           driver   field/1/up/3.p_in                   3.000/s policy
-field/1/up/3/p           consumer field/1/up/3.p_out                  4.000/s policy
-field/1/up/3/p           driver   field/1/up/3.south                  0.500/s port
-field/1/up/3/p           total    4.000/s
-field/1/up/4/p           driver   field/1/up/4.north                  0.500/s port
-field/1/up/4/p           driver   field/1/up/4.p_in                   4.000/s policy
-field/1/up/4/p           consumer field/1/up/4.p_out                  5.000/s policy
-field/1/up/4/p           driver   field/1/up/4.south                  0.500/s port
-field/1/up/4/p           total    5.000/s
-field/1/up/5/p           driver   field/1/up/5.north                  0.500/s port
-field/1/up/5/p           driver   field/1/up/5.p_in                   5.000/s policy
-field/1/up/5/p           consumer field/1/up/5.p_out                  6.000/s policy
-field/1/up/5/p           driver   field/1/up/5.south                  0.500/s port
-field/1/up/5/p           total    6.000/s
-field/1/up/6/p           driver   field/1/up/6.north                  0.500/s port
-field/1/up/6/p           driver   field/1/up/6.p_in                   6.000/s policy
-field/1/up/6/p           consumer field/1/up/6.p_out                  7.000/s policy
-field/1/up/6/p           driver   field/1/up/6.south                  0.500/s port
-field/1/up/6/p           total    7.000/s
-field/1/up/7/p           driver   field/1/up/7.north                  0.500/s port
-field/1/up/7/p           driver   field/1/up/7.p_in                   7.000/s policy
-field/1/up/7/p           consumer field/1/up/7.p_out                  8.000/s policy
-field/1/up/7/p           driver   field/1/up/7.south                  0.500/s port
-field/1/up/7/p           total    8.000/s
-field/1/up/8/p           driver   field/1/up/8.north                  0.500/s port
-field/1/up/8/p           driver   field/1/up/8.p_in                   8.000/s policy
-field/1/up/8/p           consumer field/1/up/8.p_out                  9.000/s policy
-field/1/up/8/p           driver   field/1/up/8.south                  0.500/s port
-field/1/up/8/p           total    9.000/s
-field/1/up/mate0.0       driver   field/1/up/0.p_out                  1.000/s policy
-field/1/up/mate0.0       consumer field/1/up/1.p_in                   1.000/s policy
-field/1/up/mate0.0       total    1.000/s
-field/1/up/mate0.1       driver   field/1/up/1.p_out                  2.000/s policy
-field/1/up/mate0.1       consumer field/1/up/2.p_in                   2.000/s policy
-field/1/up/mate0.1       total    2.000/s
-field/1/up/mate0.2       driver   field/1/up/2.p_out                  3.000/s policy
-field/1/up/mate0.2       consumer field/1/up/3.p_in                   3.000/s policy
-field/1/up/mate0.2       total    3.000/s
-field/1/up/mate0.3       driver   field/1/up/3.p_out                  4.000/s policy
-field/1/up/mate0.3       consumer field/1/up/4.p_in                   4.000/s policy
-field/1/up/mate0.3       total    4.000/s
-field/1/up/mate0.4       driver   field/1/up/4.p_out                  5.000/s policy
-field/1/up/mate0.4       consumer field/1/up/5.p_in                   5.000/s policy
-field/1/up/mate0.4       total    5.000/s
-field/1/up/mate0.5       driver   field/1/up/5.p_out                  6.000/s policy
-field/1/up/mate0.5       consumer field/1/up/6.p_in                   6.000/s policy
-field/1/up/mate0.5       total    6.000/s
-field/1/up/mate0.6       driver   field/1/up/6.p_out                  7.000/s policy
-field/1/up/mate0.6       consumer field/1/up/7.p_in                   7.000/s policy
-field/1/up/mate0.6       total    7.000/s
-field/1/up/mate0.7       driver   field/1/up/7.p_out                  8.000/s policy
-field/1/up/mate0.7       consumer field/1/up/8.p_in                   8.000/s policy
-field/1/up/mate0.7       total    8.000/s
-field/mate0.0            consumer field/0.c_in                       18.000/s policy
-field/mate0.0            driver   field/1.c_out                      18.000/s policy
-field/mate0.0            total    18.000/s
+field2/0/c               driver   field2/0.c_in                       0.000/s policy
+field2/0/c               consumer field2/0.c_out                     17.500/s policy
+field2/0/c               driver   field2/0/down/8.p_out               9.000/s policy
+field2/0/c               driver   field2/0/up/8.p_out                 9.000/s policy
+field2/0/c               total    17.500/s
+field2/0/down/0/p        driver   field2/0/down/0.north               0.500/s port
+field2/0/down/0/p        driver   field2/0/down/0.p_in                0.000/s policy
+field2/0/down/0/p        consumer field2/0/down/0.p_out               1.000/s policy
+field2/0/down/0/p        driver   field2/0/down/0.south               0.500/s port
+field2/0/down/0/p        total    1.000/s
+field2/0/down/1/p        driver   field2/0/down/1.north               0.500/s port
+field2/0/down/1/p        driver   field2/0/down/1.p_in                1.000/s policy
+field2/0/down/1/p        consumer field2/0/down/1.p_out               2.000/s policy
+field2/0/down/1/p        driver   field2/0/down/1.south               0.500/s port
+field2/0/down/1/p        total    2.000/s
+field2/0/down/2/p        driver   field2/0/down/2.north               0.500/s port
+field2/0/down/2/p        driver   field2/0/down/2.p_in                2.000/s policy
+field2/0/down/2/p        consumer field2/0/down/2.p_out               3.000/s policy
+field2/0/down/2/p        driver   field2/0/down/2.south               0.500/s port
+field2/0/down/2/p        total    3.000/s
+field2/0/down/3/p        driver   field2/0/down/3.north               0.500/s port
+field2/0/down/3/p        driver   field2/0/down/3.p_in                3.000/s policy
+field2/0/down/3/p        consumer field2/0/down/3.p_out               4.000/s policy
+field2/0/down/3/p        driver   field2/0/down/3.south               0.500/s port
+field2/0/down/3/p        total    4.000/s
+field2/0/down/4/p        driver   field2/0/down/4.north               0.500/s port
+field2/0/down/4/p        driver   field2/0/down/4.p_in                4.000/s policy
+field2/0/down/4/p        consumer field2/0/down/4.p_out               5.000/s policy
+field2/0/down/4/p        driver   field2/0/down/4.south               0.500/s port
+field2/0/down/4/p        total    5.000/s
+field2/0/down/5/p        driver   field2/0/down/5.north               0.500/s port
+field2/0/down/5/p        driver   field2/0/down/5.p_in                5.000/s policy
+field2/0/down/5/p        consumer field2/0/down/5.p_out               6.000/s policy
+field2/0/down/5/p        driver   field2/0/down/5.south               0.500/s port
+field2/0/down/5/p        total    6.000/s
+field2/0/down/6/p        driver   field2/0/down/6.north               0.500/s port
+field2/0/down/6/p        driver   field2/0/down/6.p_in                6.000/s policy
+field2/0/down/6/p        consumer field2/0/down/6.p_out               7.000/s policy
+field2/0/down/6/p        driver   field2/0/down/6.south               0.500/s port
+field2/0/down/6/p        total    7.000/s
+field2/0/down/7/p        driver   field2/0/down/7.north               0.500/s port
+field2/0/down/7/p        driver   field2/0/down/7.p_in                7.000/s policy
+field2/0/down/7/p        consumer field2/0/down/7.p_out               8.000/s policy
+field2/0/down/7/p        driver   field2/0/down/7.south               0.500/s port
+field2/0/down/7/p        total    8.000/s
+field2/0/down/8/p        driver   field2/0/down/8.north               0.500/s port
+field2/0/down/8/p        driver   field2/0/down/8.p_in                8.000/s policy
+field2/0/down/8/p        consumer field2/0/down/8.p_out               9.000/s policy
+field2/0/down/8/p        driver   field2/0/down/8.south               0.500/s port
+field2/0/down/8/p        total    9.000/s
+field2/0/down/mate0.0    driver   field2/0/down/0.p_out               1.000/s policy
+field2/0/down/mate0.0    consumer field2/0/down/1.p_in                1.000/s policy
+field2/0/down/mate0.0    total    1.000/s
+field2/0/down/mate0.1    driver   field2/0/down/1.p_out               2.000/s policy
+field2/0/down/mate0.1    consumer field2/0/down/2.p_in                2.000/s policy
+field2/0/down/mate0.1    total    2.000/s
+field2/0/down/mate0.2    driver   field2/0/down/2.p_out               3.000/s policy
+field2/0/down/mate0.2    consumer field2/0/down/3.p_in                3.000/s policy
+field2/0/down/mate0.2    total    3.000/s
+field2/0/down/mate0.3    driver   field2/0/down/3.p_out               4.000/s policy
+field2/0/down/mate0.3    consumer field2/0/down/4.p_in                4.000/s policy
+field2/0/down/mate0.3    total    4.000/s
+field2/0/down/mate0.4    driver   field2/0/down/4.p_out               5.000/s policy
+field2/0/down/mate0.4    consumer field2/0/down/5.p_in                5.000/s policy
+field2/0/down/mate0.4    total    5.000/s
+field2/0/down/mate0.5    driver   field2/0/down/5.p_out               6.000/s policy
+field2/0/down/mate0.5    consumer field2/0/down/6.p_in                6.000/s policy
+field2/0/down/mate0.5    total    6.000/s
+field2/0/down/mate0.6    driver   field2/0/down/6.p_out               7.000/s policy
+field2/0/down/mate0.6    consumer field2/0/down/7.p_in                7.000/s policy
+field2/0/down/mate0.6    total    7.000/s
+field2/0/down/mate0.7    driver   field2/0/down/7.p_out               8.000/s policy
+field2/0/down/mate0.7    consumer field2/0/down/8.p_in                8.000/s policy
+field2/0/down/mate0.7    total    8.000/s
+field2/0/up/0/p          driver   field2/0/up/0.north                 0.500/s port
+field2/0/up/0/p          driver   field2/0/up/0.p_in                  0.000/s policy
+field2/0/up/0/p          consumer field2/0/up/0.p_out                 1.000/s policy
+field2/0/up/0/p          driver   field2/0/up/0.south                 0.500/s port
+field2/0/up/0/p          total    1.000/s
+field2/0/up/1/p          driver   field2/0/up/1.north                 0.500/s port
+field2/0/up/1/p          driver   field2/0/up/1.p_in                  1.000/s policy
+field2/0/up/1/p          consumer field2/0/up/1.p_out                 2.000/s policy
+field2/0/up/1/p          driver   field2/0/up/1.south                 0.500/s port
+field2/0/up/1/p          total    2.000/s
+field2/0/up/2/p          driver   field2/0/up/2.north                 0.500/s port
+field2/0/up/2/p          driver   field2/0/up/2.p_in                  2.000/s policy
+field2/0/up/2/p          consumer field2/0/up/2.p_out                 3.000/s policy
+field2/0/up/2/p          driver   field2/0/up/2.south                 0.500/s port
+field2/0/up/2/p          total    3.000/s
+field2/0/up/3/p          driver   field2/0/up/3.north                 0.500/s port
+field2/0/up/3/p          driver   field2/0/up/3.p_in                  3.000/s policy
+field2/0/up/3/p          consumer field2/0/up/3.p_out                 4.000/s policy
+field2/0/up/3/p          driver   field2/0/up/3.south                 0.500/s port
+field2/0/up/3/p          total    4.000/s
+field2/0/up/4/p          driver   field2/0/up/4.north                 0.500/s port
+field2/0/up/4/p          driver   field2/0/up/4.p_in                  4.000/s policy
+field2/0/up/4/p          consumer field2/0/up/4.p_out                 5.000/s policy
+field2/0/up/4/p          driver   field2/0/up/4.south                 0.500/s port
+field2/0/up/4/p          total    5.000/s
+field2/0/up/5/p          driver   field2/0/up/5.north                 0.500/s port
+field2/0/up/5/p          driver   field2/0/up/5.p_in                  5.000/s policy
+field2/0/up/5/p          consumer field2/0/up/5.p_out                 6.000/s policy
+field2/0/up/5/p          driver   field2/0/up/5.south                 0.500/s port
+field2/0/up/5/p          total    6.000/s
+field2/0/up/6/p          driver   field2/0/up/6.north                 0.500/s port
+field2/0/up/6/p          driver   field2/0/up/6.p_in                  6.000/s policy
+field2/0/up/6/p          consumer field2/0/up/6.p_out                 7.000/s policy
+field2/0/up/6/p          driver   field2/0/up/6.south                 0.500/s port
+field2/0/up/6/p          total    7.000/s
+field2/0/up/7/p          driver   field2/0/up/7.north                 0.500/s port
+field2/0/up/7/p          driver   field2/0/up/7.p_in                  7.000/s policy
+field2/0/up/7/p          consumer field2/0/up/7.p_out                 8.000/s policy
+field2/0/up/7/p          driver   field2/0/up/7.south                 0.500/s port
+field2/0/up/7/p          total    8.000/s
+field2/0/up/8/p          driver   field2/0/up/8.north                 0.500/s port
+field2/0/up/8/p          driver   field2/0/up/8.p_in                  8.000/s policy
+field2/0/up/8/p          consumer field2/0/up/8.p_out                 9.000/s policy
+field2/0/up/8/p          driver   field2/0/up/8.south                 0.500/s port
+field2/0/up/8/p          total    9.000/s
+field2/0/up/mate0.0      driver   field2/0/up/0.p_out                 1.000/s policy
+field2/0/up/mate0.0      consumer field2/0/up/1.p_in                  1.000/s policy
+field2/0/up/mate0.0      total    1.000/s
+field2/0/up/mate0.1      driver   field2/0/up/1.p_out                 2.000/s policy
+field2/0/up/mate0.1      consumer field2/0/up/2.p_in                  2.000/s policy
+field2/0/up/mate0.1      total    2.000/s
+field2/0/up/mate0.2      driver   field2/0/up/2.p_out                 3.000/s policy
+field2/0/up/mate0.2      consumer field2/0/up/3.p_in                  3.000/s policy
+field2/0/up/mate0.2      total    3.000/s
+field2/0/up/mate0.3      driver   field2/0/up/3.p_out                 4.000/s policy
+field2/0/up/mate0.3      consumer field2/0/up/4.p_in                  4.000/s policy
+field2/0/up/mate0.3      total    4.000/s
+field2/0/up/mate0.4      driver   field2/0/up/4.p_out                 5.000/s policy
+field2/0/up/mate0.4      consumer field2/0/up/5.p_in                  5.000/s policy
+field2/0/up/mate0.4      total    5.000/s
+field2/0/up/mate0.5      driver   field2/0/up/5.p_out                 6.000/s policy
+field2/0/up/mate0.5      consumer field2/0/up/6.p_in                  6.000/s policy
+field2/0/up/mate0.5      total    6.000/s
+field2/0/up/mate0.6      driver   field2/0/up/6.p_out                 7.000/s policy
+field2/0/up/mate0.6      consumer field2/0/up/7.p_in                  7.000/s policy
+field2/0/up/mate0.6      total    7.000/s
+field2/0/up/mate0.7      driver   field2/0/up/7.p_out                 8.000/s policy
+field2/0/up/mate0.7      consumer field2/0/up/8.p_in                  8.000/s policy
+field2/0/up/mate0.7      total    8.000/s
+gears1                   driver   sg1a.g_out                         13.500/s policy
+gears1                   consumer sink1.g_in                         13.500/s policy
+gears1                   total    13.500/s
+gears1b                  consumer sg1a.g_in                           9.000/s policy
+gears1b                  driver   sg1b.g_out                          9.000/s policy
+gears1b                  total    9.000/s
+gears1c                  consumer sg1b.g_in                           4.500/s policy
+gears1c                  driver   sg1c.g_out                          4.500/s policy
+gears1c                  total    4.500/s
+gears2                   driver   sg2a.g_out                         13.500/s policy
+gears2                   consumer sink2.g_in                         13.500/s policy
+gears2                   total    13.500/s
+gears2b                  consumer sg2a.g_in                           9.000/s policy
+gears2b                  driver   sg2b.g_out                          9.000/s policy
+gears2b                  total    9.000/s
+gears2c                  consumer sg2b.g_in                           4.500/s policy
+gears2c                  driver   sg2c.g_out                          4.500/s policy
+gears2c                  total    4.500/s
+iron                     consumer belt.giron                          9.000/s port
 iron                     consumer belt.iron                           4.500/s port
-iron                     consumer chip.iron                           4.500/s port
+iron                     consumer chip.iron                           6.000/s port
+iron                     consumer drill.giron                         5.000/s port
 iron                     consumer drill.iron                          6.250/s port
-iron                     consumer gear1.iron                          9.000/s port
-iron                     consumer gear2.iron                         12.000/s port
-iron                     consumer gear3.iron                         12.000/s port
-iron                     consumer gear4.iron                          9.000/s port
-iron                     consumer gear5.iron                          9.000/s port
-iron                     consumer gear6.iron                          9.000/s port
-iron                     consumer gear7.iron                          9.000/s port
+iron                     consumer hand.giron                          9.000/s port
 iron                     consumer hand.iron                           4.500/s port
-iron                     driver   line2/0.a_out                       6.250/s policy
-iron                     driver   line2/0.b_out                       6.250/s policy
-iron                     consumer long.iron                           4.500/s port
-iron                     driver   smelter/0.a_out                    16.250/s policy
-iron                     driver   smelter/0.b_out                    16.250/s policy
+iron                     consumer long.giron                         12.000/s port
+iron                     consumer long.iron                           6.000/s port
+iron                     consumer sg1a.iron                           9.000/s port
+iron                     consumer sg1a.iron2                          9.000/s port
+iron                     consumer sg1b.iron                           9.000/s port
+iron                     consumer sg1b.iron2                          9.000/s port
+iron                     consumer sg1c.iron                           9.000/s port
+iron                     consumer sg1c.iron2                          9.000/s port
+iron                     consumer sg2a.iron                           9.000/s port
+iron                     consumer sg2a.iron2                          9.000/s port
+iron                     consumer sg2b.iron                           9.000/s port
+iron                     consumer sg2b.iron2                          9.000/s port
+iron                     consumer sg2c.iron                           9.000/s port
+iron                     consumer sg2c.iron2                          9.000/s port
+iron                     consumer sink1.giron                         9.000/s port
+iron                     consumer sink1.iron                          4.500/s port
+iron                     consumer sink2.giron                         9.000/s port
+iron                     consumer sink2.iron                          4.500/s port
+iron                     driver   tap.a_out                          17.500/s policy
+iron                     driver   tap.b_out                          27.500/s policy
 iron                     total    45.000/s
-line2/0/a                consumer line2/0.a_out                       6.250/s policy
-line2/0/a                driver   line2/0/smelter/0.a_out             6.250/s policy
-line2/0/a                total    6.250/s
-line2/0/b                consumer line2/0.b_out                       6.250/s policy
-line2/0/b                driver   line2/0/smelter/0.b_out             6.250/s policy
-line2/0/b                total    6.250/s
+iron_a                   driver   smelter/0.a_out                    17.500/s policy
+iron_a                   consumer tap.a_in                           17.500/s policy
+iron_a                   total    17.500/s
+iron_b                   driver   smelter/0.b_out                    17.500/s policy
+iron_b                   consumer tap.b_in                           17.500/s policy
+iron_b                   total    17.500/s
+iron_line2               driver   line2/0.a_out                       5.000/s policy
+iron_line2               driver   line2/0.b_out                       5.000/s policy
+iron_line2               consumer tap.x_in                           10.000/s policy
+iron_line2               total    10.000/s
+line2/0/a                consumer line2/0.a_out                       5.000/s policy
+line2/0/a                driver   line2/0/smelter/0.a_out             5.000/s policy
+line2/0/a                total    5.000/s
+line2/0/b                consumer line2/0.b_out                       5.000/s policy
+line2/0/b                driver   line2/0/smelter/0.b_out             5.000/s policy
+line2/0/b                total    5.000/s
 line2/0/field/0/c        driver   line2/0/field/0.c_in                0.000/s policy
-line2/0/field/0/c        consumer line2/0/field/0.c_out              12.500/s policy
-line2/0/field/0/c        driver   line2/0/field/0/down/6.p_out        7.000/s policy
-line2/0/field/0/c        driver   line2/0/field/0/up/6.p_out          7.000/s policy
-line2/0/field/0/c        total    12.500/s
+line2/0/field/0/c        consumer line2/0/field/0.c_out              10.000/s policy
+line2/0/field/0/c        driver   line2/0/field/0/down/4.p_out        5.000/s policy
+line2/0/field/0/c        driver   line2/0/field/0/up/4.p_out          5.000/s policy
+line2/0/field/0/c        total    10.000/s
 line2/0/field/0/down/0/p driver   line2/0/field/0/down/0.north        0.500/s port
 line2/0/field/0/down/0/p driver   line2/0/field/0/down/0.p_in         0.000/s policy
 line2/0/field/0/down/0/p consumer line2/0/field/0/down/0.p_out        1.000/s policy
@@ -340,16 +376,6 @@ line2/0/field/0/down/4/p driver   line2/0/field/0/down/4.p_in         4.000/s po
 line2/0/field/0/down/4/p consumer line2/0/field/0/down/4.p_out        5.000/s policy
 line2/0/field/0/down/4/p driver   line2/0/field/0/down/4.south        0.500/s port
 line2/0/field/0/down/4/p total    5.000/s
-line2/0/field/0/down/5/p driver   line2/0/field/0/down/5.north        0.500/s port
-line2/0/field/0/down/5/p driver   line2/0/field/0/down/5.p_in         5.000/s policy
-line2/0/field/0/down/5/p consumer line2/0/field/0/down/5.p_out        6.000/s policy
-line2/0/field/0/down/5/p driver   line2/0/field/0/down/5.south        0.500/s port
-line2/0/field/0/down/5/p total    6.000/s
-line2/0/field/0/down/6/p driver   line2/0/field/0/down/6.north        0.500/s port
-line2/0/field/0/down/6/p driver   line2/0/field/0/down/6.p_in         6.000/s policy
-line2/0/field/0/down/6/p consumer line2/0/field/0/down/6.p_out        7.000/s policy
-line2/0/field/0/down/6/p driver   line2/0/field/0/down/6.south        0.500/s port
-line2/0/field/0/down/6/p total    7.000/s
 line2/0/field/0/down/mate0.0 driver   line2/0/field/0/down/0.p_out        1.000/s policy
 line2/0/field/0/down/mate0.0 consumer line2/0/field/0/down/1.p_in         1.000/s policy
 line2/0/field/0/down/mate0.0 total    1.000/s
@@ -362,12 +388,6 @@ line2/0/field/0/down/mate0.2 total    3.000/s
 line2/0/field/0/down/mate0.3 driver   line2/0/field/0/down/3.p_out        4.000/s policy
 line2/0/field/0/down/mate0.3 consumer line2/0/field/0/down/4.p_in         4.000/s policy
 line2/0/field/0/down/mate0.3 total    4.000/s
-line2/0/field/0/down/mate0.4 driver   line2/0/field/0/down/4.p_out        5.000/s policy
-line2/0/field/0/down/mate0.4 consumer line2/0/field/0/down/5.p_in         5.000/s policy
-line2/0/field/0/down/mate0.4 total    5.000/s
-line2/0/field/0/down/mate0.5 driver   line2/0/field/0/down/5.p_out        6.000/s policy
-line2/0/field/0/down/mate0.5 consumer line2/0/field/0/down/6.p_in         6.000/s policy
-line2/0/field/0/down/mate0.5 total    6.000/s
 line2/0/field/0/up/0/p   driver   line2/0/field/0/up/0.north          0.500/s port
 line2/0/field/0/up/0/p   driver   line2/0/field/0/up/0.p_in           0.000/s policy
 line2/0/field/0/up/0/p   consumer line2/0/field/0/up/0.p_out          1.000/s policy
@@ -393,16 +413,6 @@ line2/0/field/0/up/4/p   driver   line2/0/field/0/up/4.p_in           4.000/s po
 line2/0/field/0/up/4/p   consumer line2/0/field/0/up/4.p_out          5.000/s policy
 line2/0/field/0/up/4/p   driver   line2/0/field/0/up/4.south          0.500/s port
 line2/0/field/0/up/4/p   total    5.000/s
-line2/0/field/0/up/5/p   driver   line2/0/field/0/up/5.north          0.500/s port
-line2/0/field/0/up/5/p   driver   line2/0/field/0/up/5.p_in           5.000/s policy
-line2/0/field/0/up/5/p   consumer line2/0/field/0/up/5.p_out          6.000/s policy
-line2/0/field/0/up/5/p   driver   line2/0/field/0/up/5.south          0.500/s port
-line2/0/field/0/up/5/p   total    6.000/s
-line2/0/field/0/up/6/p   driver   line2/0/field/0/up/6.north          0.500/s port
-line2/0/field/0/up/6/p   driver   line2/0/field/0/up/6.p_in           6.000/s policy
-line2/0/field/0/up/6/p   consumer line2/0/field/0/up/6.p_out          7.000/s policy
-line2/0/field/0/up/6/p   driver   line2/0/field/0/up/6.south          0.500/s port
-line2/0/field/0/up/6/p   total    7.000/s
 line2/0/field/0/up/mate0.0 driver   line2/0/field/0/up/0.p_out          1.000/s policy
 line2/0/field/0/up/mate0.0 consumer line2/0/field/0/up/1.p_in           1.000/s policy
 line2/0/field/0/up/mate0.0 total    1.000/s
@@ -415,569 +425,602 @@ line2/0/field/0/up/mate0.2 total    3.000/s
 line2/0/field/0/up/mate0.3 driver   line2/0/field/0/up/3.p_out          4.000/s policy
 line2/0/field/0/up/mate0.3 consumer line2/0/field/0/up/4.p_in           4.000/s policy
 line2/0/field/0/up/mate0.3 total    4.000/s
-line2/0/field/0/up/mate0.4 driver   line2/0/field/0/up/4.p_out          5.000/s policy
-line2/0/field/0/up/mate0.4 consumer line2/0/field/0/up/5.p_in           5.000/s policy
-line2/0/field/0/up/mate0.4 total    5.000/s
-line2/0/field/0/up/mate0.5 driver   line2/0/field/0/up/5.p_out          6.000/s policy
-line2/0/field/0/up/mate0.5 consumer line2/0/field/0/up/6.p_in           6.000/s policy
-line2/0/field/0/up/mate0.5 total    6.000/s
-line2/0/ore              driver   line2/0/field/0.c_out              12.500/s policy
-line2/0/ore              consumer line2/0/smelter/0.n_in              6.250/s policy
-line2/0/ore              consumer line2/0/smelter/0.s_in              6.250/s policy
-line2/0/ore              total    12.500/s
-line2/0/smelter/0/a      driver   line2/0/smelter/0.a_in              5.000/s policy
-line2/0/smelter/0/a      consumer line2/0/smelter/0.a_out             6.250/s policy
+line2/0/ore              driver   line2/0/field/0.c_out              10.000/s policy
+line2/0/ore              consumer line2/0/smelter/0.n_in              5.000/s policy
+line2/0/ore              consumer line2/0/smelter/0.s_in              5.000/s policy
+line2/0/ore              total    10.000/s
+line2/0/smelter/0/a      driver   line2/0/smelter/0.a_in              3.750/s policy
+line2/0/smelter/0/a      consumer line2/0/smelter/0.a_out             5.000/s policy
 line2/0/smelter/0/a      driver   line2/0/smelter/0/n1.take           0.625/s port
 line2/0/smelter/0/a      driver   line2/0/smelter/0/s2.take           0.625/s port
-line2/0/smelter/0/a      total    6.250/s
-line2/0/smelter/0/b      driver   line2/0/smelter/0.b_in              5.000/s policy
-line2/0/smelter/0/b      consumer line2/0/smelter/0.b_out             6.250/s policy
+line2/0/smelter/0/a      total    5.000/s
+line2/0/smelter/0/b      driver   line2/0/smelter/0.b_in              3.750/s policy
+line2/0/smelter/0/b      consumer line2/0/smelter/0.b_out             5.000/s policy
 line2/0/smelter/0/b      driver   line2/0/smelter/0/n2.take           0.625/s port
 line2/0/smelter/0/b      driver   line2/0/smelter/0/s1.take           0.625/s port
-line2/0/smelter/0/b      total    6.250/s
-line2/0/smelter/0/n      driver   line2/0/smelter/0.n_in              6.250/s policy
-line2/0/smelter/0/n      consumer line2/0/smelter/0.n_out             5.000/s policy
+line2/0/smelter/0/b      total    5.000/s
+line2/0/smelter/0/n      driver   line2/0/smelter/0.n_in              5.000/s policy
+line2/0/smelter/0/n      consumer line2/0/smelter/0.n_out             3.750/s policy
 line2/0/smelter/0/n      consumer line2/0/smelter/0/n1.feed           0.625/s port
 line2/0/smelter/0/n      consumer line2/0/smelter/0/n2.feed           0.625/s port
-line2/0/smelter/0/n      total    6.250/s
-line2/0/smelter/0/s      driver   line2/0/smelter/0.s_in              6.250/s policy
-line2/0/smelter/0/s      consumer line2/0/smelter/0.s_out             5.000/s policy
+line2/0/smelter/0/n      total    5.000/s
+line2/0/smelter/0/s      driver   line2/0/smelter/0.s_in              5.000/s policy
+line2/0/smelter/0/s      consumer line2/0/smelter/0.s_out             3.750/s policy
 line2/0/smelter/0/s      consumer line2/0/smelter/0/s1.feed           0.625/s port
 line2/0/smelter/0/s      consumer line2/0/smelter/0/s2.feed           0.625/s port
-line2/0/smelter/0/s      total    6.250/s
-line2/0/smelter/1/a      driver   line2/0/smelter/1.a_in              3.750/s policy
-line2/0/smelter/1/a      consumer line2/0/smelter/1.a_out             5.000/s policy
+line2/0/smelter/0/s      total    5.000/s
+line2/0/smelter/1/a      driver   line2/0/smelter/1.a_in              2.500/s policy
+line2/0/smelter/1/a      consumer line2/0/smelter/1.a_out             3.750/s policy
 line2/0/smelter/1/a      driver   line2/0/smelter/1/n1.take           0.625/s port
 line2/0/smelter/1/a      driver   line2/0/smelter/1/s2.take           0.625/s port
-line2/0/smelter/1/a      total    5.000/s
-line2/0/smelter/1/b      driver   line2/0/smelter/1.b_in              3.750/s policy
-line2/0/smelter/1/b      consumer line2/0/smelter/1.b_out             5.000/s policy
+line2/0/smelter/1/a      total    3.750/s
+line2/0/smelter/1/b      driver   line2/0/smelter/1.b_in              2.500/s policy
+line2/0/smelter/1/b      consumer line2/0/smelter/1.b_out             3.750/s policy
 line2/0/smelter/1/b      driver   line2/0/smelter/1/n2.take           0.625/s port
 line2/0/smelter/1/b      driver   line2/0/smelter/1/s1.take           0.625/s port
-line2/0/smelter/1/b      total    5.000/s
-line2/0/smelter/1/n      driver   line2/0/smelter/1.n_in              5.000/s policy
-line2/0/smelter/1/n      consumer line2/0/smelter/1.n_out             3.750/s policy
+line2/0/smelter/1/b      total    3.750/s
+line2/0/smelter/1/n      driver   line2/0/smelter/1.n_in              3.750/s policy
+line2/0/smelter/1/n      consumer line2/0/smelter/1.n_out             2.500/s policy
 line2/0/smelter/1/n      consumer line2/0/smelter/1/n1.feed           0.625/s port
 line2/0/smelter/1/n      consumer line2/0/smelter/1/n2.feed           0.625/s port
-line2/0/smelter/1/n      total    5.000/s
-line2/0/smelter/1/s      driver   line2/0/smelter/1.s_in              5.000/s policy
-line2/0/smelter/1/s      consumer line2/0/smelter/1.s_out             3.750/s policy
+line2/0/smelter/1/n      total    3.750/s
+line2/0/smelter/1/s      driver   line2/0/smelter/1.s_in              3.750/s policy
+line2/0/smelter/1/s      consumer line2/0/smelter/1.s_out             2.500/s policy
 line2/0/smelter/1/s      consumer line2/0/smelter/1/s1.feed           0.625/s port
 line2/0/smelter/1/s      consumer line2/0/smelter/1/s2.feed           0.625/s port
-line2/0/smelter/1/s      total    5.000/s
-line2/0/smelter/2/a      driver   line2/0/smelter/2.a_in              2.500/s policy
-line2/0/smelter/2/a      consumer line2/0/smelter/2.a_out             3.750/s policy
+line2/0/smelter/1/s      total    3.750/s
+line2/0/smelter/2/a      driver   line2/0/smelter/2.a_in              1.250/s policy
+line2/0/smelter/2/a      consumer line2/0/smelter/2.a_out             2.500/s policy
 line2/0/smelter/2/a      driver   line2/0/smelter/2/n1.take           0.625/s port
 line2/0/smelter/2/a      driver   line2/0/smelter/2/s2.take           0.625/s port
-line2/0/smelter/2/a      total    3.750/s
-line2/0/smelter/2/b      driver   line2/0/smelter/2.b_in              2.500/s policy
-line2/0/smelter/2/b      consumer line2/0/smelter/2.b_out             3.750/s policy
+line2/0/smelter/2/a      total    2.500/s
+line2/0/smelter/2/b      driver   line2/0/smelter/2.b_in              1.250/s policy
+line2/0/smelter/2/b      consumer line2/0/smelter/2.b_out             2.500/s policy
 line2/0/smelter/2/b      driver   line2/0/smelter/2/n2.take           0.625/s port
 line2/0/smelter/2/b      driver   line2/0/smelter/2/s1.take           0.625/s port
-line2/0/smelter/2/b      total    3.750/s
-line2/0/smelter/2/n      driver   line2/0/smelter/2.n_in              3.750/s policy
-line2/0/smelter/2/n      consumer line2/0/smelter/2.n_out             2.500/s policy
+line2/0/smelter/2/b      total    2.500/s
+line2/0/smelter/2/n      driver   line2/0/smelter/2.n_in              2.500/s policy
+line2/0/smelter/2/n      consumer line2/0/smelter/2.n_out             1.250/s policy
 line2/0/smelter/2/n      consumer line2/0/smelter/2/n1.feed           0.625/s port
 line2/0/smelter/2/n      consumer line2/0/smelter/2/n2.feed           0.625/s port
-line2/0/smelter/2/n      total    3.750/s
-line2/0/smelter/2/s      driver   line2/0/smelter/2.s_in              3.750/s policy
-line2/0/smelter/2/s      consumer line2/0/smelter/2.s_out             2.500/s policy
+line2/0/smelter/2/n      total    2.500/s
+line2/0/smelter/2/s      driver   line2/0/smelter/2.s_in              2.500/s policy
+line2/0/smelter/2/s      consumer line2/0/smelter/2.s_out             1.250/s policy
 line2/0/smelter/2/s      consumer line2/0/smelter/2/s1.feed           0.625/s port
 line2/0/smelter/2/s      consumer line2/0/smelter/2/s2.feed           0.625/s port
-line2/0/smelter/2/s      total    3.750/s
-line2/0/smelter/3/a      driver   line2/0/smelter/3.a_in              1.250/s policy
-line2/0/smelter/3/a      consumer line2/0/smelter/3.a_out             2.500/s policy
+line2/0/smelter/2/s      total    2.500/s
+line2/0/smelter/3/a      driver   line2/0/smelter/3.a_in              0.000/s policy
+line2/0/smelter/3/a      consumer line2/0/smelter/3.a_out             1.250/s policy
 line2/0/smelter/3/a      driver   line2/0/smelter/3/n1.take           0.625/s port
 line2/0/smelter/3/a      driver   line2/0/smelter/3/s2.take           0.625/s port
-line2/0/smelter/3/a      total    2.500/s
-line2/0/smelter/3/b      driver   line2/0/smelter/3.b_in              1.250/s policy
-line2/0/smelter/3/b      consumer line2/0/smelter/3.b_out             2.500/s policy
+line2/0/smelter/3/a      total    1.250/s
+line2/0/smelter/3/b      driver   line2/0/smelter/3.b_in              0.000/s policy
+line2/0/smelter/3/b      consumer line2/0/smelter/3.b_out             1.250/s policy
 line2/0/smelter/3/b      driver   line2/0/smelter/3/n2.take           0.625/s port
 line2/0/smelter/3/b      driver   line2/0/smelter/3/s1.take           0.625/s port
-line2/0/smelter/3/b      total    2.500/s
-line2/0/smelter/3/n      driver   line2/0/smelter/3.n_in              2.500/s policy
-line2/0/smelter/3/n      consumer line2/0/smelter/3.n_out             1.250/s policy
+line2/0/smelter/3/b      total    1.250/s
+line2/0/smelter/3/n      driver   line2/0/smelter/3.n_in              1.250/s policy
+line2/0/smelter/3/n      consumer line2/0/smelter/3.n_out             0.000/s joining
 line2/0/smelter/3/n      consumer line2/0/smelter/3/n1.feed           0.625/s port
 line2/0/smelter/3/n      consumer line2/0/smelter/3/n2.feed           0.625/s port
-line2/0/smelter/3/n      total    2.500/s
-line2/0/smelter/3/s      driver   line2/0/smelter/3.s_in              2.500/s policy
-line2/0/smelter/3/s      consumer line2/0/smelter/3.s_out             1.250/s policy
+line2/0/smelter/3/n      total    1.250/s
+line2/0/smelter/3/s      driver   line2/0/smelter/3.s_in              1.250/s policy
+line2/0/smelter/3/s      consumer line2/0/smelter/3.s_out             0.000/s joining
 line2/0/smelter/3/s      consumer line2/0/smelter/3/s1.feed           0.625/s port
 line2/0/smelter/3/s      consumer line2/0/smelter/3/s2.feed           0.625/s port
-line2/0/smelter/3/s      total    2.500/s
-line2/0/smelter/4/a      driver   line2/0/smelter/4.a_in              0.000/s policy
-line2/0/smelter/4/a      consumer line2/0/smelter/4.a_out             1.250/s policy
-line2/0/smelter/4/a      driver   line2/0/smelter/4/n1.take           0.625/s port
-line2/0/smelter/4/a      driver   line2/0/smelter/4/s2.take           0.625/s port
-line2/0/smelter/4/a      total    1.250/s
-line2/0/smelter/4/b      driver   line2/0/smelter/4.b_in              0.000/s policy
-line2/0/smelter/4/b      consumer line2/0/smelter/4.b_out             1.250/s policy
-line2/0/smelter/4/b      driver   line2/0/smelter/4/n2.take           0.625/s port
-line2/0/smelter/4/b      driver   line2/0/smelter/4/s1.take           0.625/s port
-line2/0/smelter/4/b      total    1.250/s
-line2/0/smelter/4/n      driver   line2/0/smelter/4.n_in              1.250/s policy
-line2/0/smelter/4/n      consumer line2/0/smelter/4.n_out             0.000/s joining
-line2/0/smelter/4/n      consumer line2/0/smelter/4/n1.feed           0.625/s port
-line2/0/smelter/4/n      consumer line2/0/smelter/4/n2.feed           0.625/s port
-line2/0/smelter/4/n      total    1.250/s
-line2/0/smelter/4/s      driver   line2/0/smelter/4.s_in              1.250/s policy
-line2/0/smelter/4/s      consumer line2/0/smelter/4.s_out             0.000/s joining
-line2/0/smelter/4/s      consumer line2/0/smelter/4/s1.feed           0.625/s port
-line2/0/smelter/4/s      consumer line2/0/smelter/4/s2.feed           0.625/s port
-line2/0/smelter/4/s      total    1.250/s
-line2/0/smelter/mate0.0  consumer line2/0/smelter/0.a_in              5.000/s policy
-line2/0/smelter/mate0.0  driver   line2/0/smelter/1.a_out             5.000/s policy
-line2/0/smelter/mate0.0  total    5.000/s
-line2/0/smelter/mate0.1  consumer line2/0/smelter/1.a_in              3.750/s policy
-line2/0/smelter/mate0.1  driver   line2/0/smelter/2.a_out             3.750/s policy
-line2/0/smelter/mate0.1  total    3.750/s
-line2/0/smelter/mate0.2  consumer line2/0/smelter/2.a_in              2.500/s policy
-line2/0/smelter/mate0.2  driver   line2/0/smelter/3.a_out             2.500/s policy
-line2/0/smelter/mate0.2  total    2.500/s
-line2/0/smelter/mate0.3  consumer line2/0/smelter/3.a_in              1.250/s policy
-line2/0/smelter/mate0.3  driver   line2/0/smelter/4.a_out             1.250/s policy
-line2/0/smelter/mate0.3  total    1.250/s
-line2/0/smelter/mate1.0  consumer line2/0/smelter/0.b_in              5.000/s policy
-line2/0/smelter/mate1.0  driver   line2/0/smelter/1.b_out             5.000/s policy
-line2/0/smelter/mate1.0  total    5.000/s
-line2/0/smelter/mate1.1  consumer line2/0/smelter/1.b_in              3.750/s policy
-line2/0/smelter/mate1.1  driver   line2/0/smelter/2.b_out             3.750/s policy
-line2/0/smelter/mate1.1  total    3.750/s
-line2/0/smelter/mate1.2  consumer line2/0/smelter/2.b_in              2.500/s policy
-line2/0/smelter/mate1.2  driver   line2/0/smelter/3.b_out             2.500/s policy
-line2/0/smelter/mate1.2  total    2.500/s
-line2/0/smelter/mate1.3  consumer line2/0/smelter/3.b_in              1.250/s policy
-line2/0/smelter/mate1.3  driver   line2/0/smelter/4.b_out             1.250/s policy
-line2/0/smelter/mate1.3  total    1.250/s
-line2/0/smelter/mate2.0  driver   line2/0/smelter/0.n_out             5.000/s policy
-line2/0/smelter/mate2.0  consumer line2/0/smelter/1.n_in              5.000/s policy
-line2/0/smelter/mate2.0  total    5.000/s
-line2/0/smelter/mate2.1  driver   line2/0/smelter/1.n_out             3.750/s policy
-line2/0/smelter/mate2.1  consumer line2/0/smelter/2.n_in              3.750/s policy
-line2/0/smelter/mate2.1  total    3.750/s
-line2/0/smelter/mate2.2  driver   line2/0/smelter/2.n_out             2.500/s policy
-line2/0/smelter/mate2.2  consumer line2/0/smelter/3.n_in              2.500/s policy
-line2/0/smelter/mate2.2  total    2.500/s
-line2/0/smelter/mate2.3  driver   line2/0/smelter/3.n_out             1.250/s policy
-line2/0/smelter/mate2.3  consumer line2/0/smelter/4.n_in              1.250/s policy
-line2/0/smelter/mate2.3  total    1.250/s
-line2/0/smelter/mate3.0  driver   line2/0/smelter/0.s_out             5.000/s policy
-line2/0/smelter/mate3.0  consumer line2/0/smelter/1.s_in              5.000/s policy
-line2/0/smelter/mate3.0  total    5.000/s
-line2/0/smelter/mate3.1  driver   line2/0/smelter/1.s_out             3.750/s policy
-line2/0/smelter/mate3.1  consumer line2/0/smelter/2.s_in              3.750/s policy
-line2/0/smelter/mate3.1  total    3.750/s
-line2/0/smelter/mate3.2  driver   line2/0/smelter/2.s_out             2.500/s policy
-line2/0/smelter/mate3.2  consumer line2/0/smelter/3.s_in              2.500/s policy
-line2/0/smelter/mate3.2  total    2.500/s
-line2/0/smelter/mate3.3  driver   line2/0/smelter/3.s_out             1.250/s policy
-line2/0/smelter/mate3.3  consumer line2/0/smelter/4.s_in              1.250/s policy
-line2/0/smelter/mate3.3  total    1.250/s
-ore                      driver   field/0.c_out                      32.500/s policy
-ore                      consumer smelter/0.n_in                     16.250/s policy
-ore                      consumer smelter/0.s_in                     16.250/s policy
-ore                      total    32.500/s
-smelter/0/a              driver   smelter/0.a_in                     15.000/s policy
-smelter/0/a              consumer smelter/0.a_out                    16.250/s policy
+line2/0/smelter/3/s      total    1.250/s
+line2/0/smelter/mate0.0  consumer line2/0/smelter/0.a_in              3.750/s policy
+line2/0/smelter/mate0.0  driver   line2/0/smelter/1.a_out             3.750/s policy
+line2/0/smelter/mate0.0  total    3.750/s
+line2/0/smelter/mate0.1  consumer line2/0/smelter/1.a_in              2.500/s policy
+line2/0/smelter/mate0.1  driver   line2/0/smelter/2.a_out             2.500/s policy
+line2/0/smelter/mate0.1  total    2.500/s
+line2/0/smelter/mate0.2  consumer line2/0/smelter/2.a_in              1.250/s policy
+line2/0/smelter/mate0.2  driver   line2/0/smelter/3.a_out             1.250/s policy
+line2/0/smelter/mate0.2  total    1.250/s
+line2/0/smelter/mate1.0  consumer line2/0/smelter/0.b_in              3.750/s policy
+line2/0/smelter/mate1.0  driver   line2/0/smelter/1.b_out             3.750/s policy
+line2/0/smelter/mate1.0  total    3.750/s
+line2/0/smelter/mate1.1  consumer line2/0/smelter/1.b_in              2.500/s policy
+line2/0/smelter/mate1.1  driver   line2/0/smelter/2.b_out             2.500/s policy
+line2/0/smelter/mate1.1  total    2.500/s
+line2/0/smelter/mate1.2  consumer line2/0/smelter/2.b_in              1.250/s policy
+line2/0/smelter/mate1.2  driver   line2/0/smelter/3.b_out             1.250/s policy
+line2/0/smelter/mate1.2  total    1.250/s
+line2/0/smelter/mate2.0  driver   line2/0/smelter/0.n_out             3.750/s policy
+line2/0/smelter/mate2.0  consumer line2/0/smelter/1.n_in              3.750/s policy
+line2/0/smelter/mate2.0  total    3.750/s
+line2/0/smelter/mate2.1  driver   line2/0/smelter/1.n_out             2.500/s policy
+line2/0/smelter/mate2.1  consumer line2/0/smelter/2.n_in              2.500/s policy
+line2/0/smelter/mate2.1  total    2.500/s
+line2/0/smelter/mate2.2  driver   line2/0/smelter/2.n_out             1.250/s policy
+line2/0/smelter/mate2.2  consumer line2/0/smelter/3.n_in              1.250/s policy
+line2/0/smelter/mate2.2  total    1.250/s
+line2/0/smelter/mate3.0  driver   line2/0/smelter/0.s_out             3.750/s policy
+line2/0/smelter/mate3.0  consumer line2/0/smelter/1.s_in              3.750/s policy
+line2/0/smelter/mate3.0  total    3.750/s
+line2/0/smelter/mate3.1  driver   line2/0/smelter/1.s_out             2.500/s policy
+line2/0/smelter/mate3.1  consumer line2/0/smelter/2.s_in              2.500/s policy
+line2/0/smelter/mate3.1  total    2.500/s
+line2/0/smelter/mate3.2  driver   line2/0/smelter/2.s_out             1.250/s policy
+line2/0/smelter/mate3.2  consumer line2/0/smelter/3.s_in              1.250/s policy
+line2/0/smelter/mate3.2  total    1.250/s
+ore                      driver   field/0.c_out                      17.500/s policy
+ore                      consumer smelter/0.n_in                     17.500/s policy
+ore                      total    17.500/s
+ore2                     driver   field2/0.c_out                     17.500/s policy
+ore2                     consumer smelter/0.s_in                     17.500/s policy
+ore2                     total    17.500/s
+sg1a/g                   driver   sg1a.g_in                           9.000/s policy
+sg1a/g                   consumer sg1a.g_out                         13.500/s policy
+sg1a/g                   driver   sg1a.gear                           4.500/s port
+sg1a/g                   total    13.500/s
+sg1b/g                   driver   sg1b.g_in                           4.500/s policy
+sg1b/g                   consumer sg1b.g_out                          9.000/s policy
+sg1b/g                   driver   sg1b.gear                           4.500/s port
+sg1b/g                   total    9.000/s
+sg1c/g                   driver   sg1c.g_in                           0.000/s policy
+sg1c/g                   consumer sg1c.g_out                          4.500/s policy
+sg1c/g                   driver   sg1c.gear                           4.500/s port
+sg1c/g                   total    4.500/s
+sg2a/g                   driver   sg2a.g_in                           9.000/s policy
+sg2a/g                   consumer sg2a.g_out                         13.500/s policy
+sg2a/g                   driver   sg2a.gear                           4.500/s port
+sg2a/g                   total    13.500/s
+sg2b/g                   driver   sg2b.g_in                           4.500/s policy
+sg2b/g                   consumer sg2b.g_out                          9.000/s policy
+sg2b/g                   driver   sg2b.gear                           4.500/s port
+sg2b/g                   total    9.000/s
+sg2c/g                   driver   sg2c.g_in                           0.000/s policy
+sg2c/g                   consumer sg2c.g_out                          4.500/s policy
+sg2c/g                   driver   sg2c.gear                           4.500/s port
+sg2c/g                   total    4.500/s
+sink1/g                  driver   sink1.g_in                         13.500/s policy
+sink1/g                  consumer sink1.gr                           13.500/s port
+sink1/g                  total    13.500/s
+sink2/g                  driver   sink2.g_in                         13.500/s policy
+sink2/g                  consumer sink2.gr                           13.500/s port
+sink2/g                  total    13.500/s
+smelter/0/a              driver   smelter/0.a_in                     16.250/s policy
+smelter/0/a              consumer smelter/0.a_out                    17.500/s policy
 smelter/0/a              driver   smelter/0/n1.take                   0.625/s port
 smelter/0/a              driver   smelter/0/s2.take                   0.625/s port
-smelter/0/a              total    16.250/s
-smelter/0/b              driver   smelter/0.b_in                     15.000/s policy
-smelter/0/b              consumer smelter/0.b_out                    16.250/s policy
+smelter/0/a              total    17.500/s
+smelter/0/b              driver   smelter/0.b_in                     16.250/s policy
+smelter/0/b              consumer smelter/0.b_out                    17.500/s policy
 smelter/0/b              driver   smelter/0/n2.take                   0.625/s port
 smelter/0/b              driver   smelter/0/s1.take                   0.625/s port
-smelter/0/b              total    16.250/s
-smelter/0/n              driver   smelter/0.n_in                     16.250/s policy
-smelter/0/n              consumer smelter/0.n_out                    15.000/s policy
+smelter/0/b              total    17.500/s
+smelter/0/n              driver   smelter/0.n_in                     17.500/s policy
+smelter/0/n              consumer smelter/0.n_out                    16.250/s policy
 smelter/0/n              consumer smelter/0/n1.feed                   0.625/s port
 smelter/0/n              consumer smelter/0/n2.feed                   0.625/s port
-smelter/0/n              total    16.250/s
-smelter/0/s              driver   smelter/0.s_in                     16.250/s policy
-smelter/0/s              consumer smelter/0.s_out                    15.000/s policy
+smelter/0/n              total    17.500/s
+smelter/0/s              driver   smelter/0.s_in                     17.500/s policy
+smelter/0/s              consumer smelter/0.s_out                    16.250/s policy
 smelter/0/s              consumer smelter/0/s1.feed                   0.625/s port
 smelter/0/s              consumer smelter/0/s2.feed                   0.625/s port
-smelter/0/s              total    16.250/s
-smelter/1/a              driver   smelter/1.a_in                     13.750/s policy
-smelter/1/a              consumer smelter/1.a_out                    15.000/s policy
+smelter/0/s              total    17.500/s
+smelter/1/a              driver   smelter/1.a_in                     15.000/s policy
+smelter/1/a              consumer smelter/1.a_out                    16.250/s policy
 smelter/1/a              driver   smelter/1/n1.take                   0.625/s port
 smelter/1/a              driver   smelter/1/s2.take                   0.625/s port
-smelter/1/a              total    15.000/s
-smelter/1/b              driver   smelter/1.b_in                     13.750/s policy
-smelter/1/b              consumer smelter/1.b_out                    15.000/s policy
+smelter/1/a              total    16.250/s
+smelter/1/b              driver   smelter/1.b_in                     15.000/s policy
+smelter/1/b              consumer smelter/1.b_out                    16.250/s policy
 smelter/1/b              driver   smelter/1/n2.take                   0.625/s port
 smelter/1/b              driver   smelter/1/s1.take                   0.625/s port
-smelter/1/b              total    15.000/s
-smelter/1/n              driver   smelter/1.n_in                     15.000/s policy
-smelter/1/n              consumer smelter/1.n_out                    13.750/s policy
+smelter/1/b              total    16.250/s
+smelter/1/n              driver   smelter/1.n_in                     16.250/s policy
+smelter/1/n              consumer smelter/1.n_out                    15.000/s policy
 smelter/1/n              consumer smelter/1/n1.feed                   0.625/s port
 smelter/1/n              consumer smelter/1/n2.feed                   0.625/s port
-smelter/1/n              total    15.000/s
-smelter/1/s              driver   smelter/1.s_in                     15.000/s policy
-smelter/1/s              consumer smelter/1.s_out                    13.750/s policy
+smelter/1/n              total    16.250/s
+smelter/1/s              driver   smelter/1.s_in                     16.250/s policy
+smelter/1/s              consumer smelter/1.s_out                    15.000/s policy
 smelter/1/s              consumer smelter/1/s1.feed                   0.625/s port
 smelter/1/s              consumer smelter/1/s2.feed                   0.625/s port
-smelter/1/s              total    15.000/s
-smelter/10/a             driver   smelter/10.a_in                     2.500/s policy
-smelter/10/a             consumer smelter/10.a_out                    3.750/s policy
+smelter/1/s              total    16.250/s
+smelter/10/a             driver   smelter/10.a_in                     3.750/s policy
+smelter/10/a             consumer smelter/10.a_out                    5.000/s policy
 smelter/10/a             driver   smelter/10/n1.take                  0.625/s port
 smelter/10/a             driver   smelter/10/s2.take                  0.625/s port
-smelter/10/a             total    3.750/s
-smelter/10/b             driver   smelter/10.b_in                     2.500/s policy
-smelter/10/b             consumer smelter/10.b_out                    3.750/s policy
+smelter/10/a             total    5.000/s
+smelter/10/b             driver   smelter/10.b_in                     3.750/s policy
+smelter/10/b             consumer smelter/10.b_out                    5.000/s policy
 smelter/10/b             driver   smelter/10/n2.take                  0.625/s port
 smelter/10/b             driver   smelter/10/s1.take                  0.625/s port
-smelter/10/b             total    3.750/s
-smelter/10/n             driver   smelter/10.n_in                     3.750/s policy
-smelter/10/n             consumer smelter/10.n_out                    2.500/s policy
+smelter/10/b             total    5.000/s
+smelter/10/n             driver   smelter/10.n_in                     5.000/s policy
+smelter/10/n             consumer smelter/10.n_out                    3.750/s policy
 smelter/10/n             consumer smelter/10/n1.feed                  0.625/s port
 smelter/10/n             consumer smelter/10/n2.feed                  0.625/s port
-smelter/10/n             total    3.750/s
-smelter/10/s             driver   smelter/10.s_in                     3.750/s policy
-smelter/10/s             consumer smelter/10.s_out                    2.500/s policy
+smelter/10/n             total    5.000/s
+smelter/10/s             driver   smelter/10.s_in                     5.000/s policy
+smelter/10/s             consumer smelter/10.s_out                    3.750/s policy
 smelter/10/s             consumer smelter/10/s1.feed                  0.625/s port
 smelter/10/s             consumer smelter/10/s2.feed                  0.625/s port
-smelter/10/s             total    3.750/s
-smelter/11/a             driver   smelter/11.a_in                     1.250/s policy
-smelter/11/a             consumer smelter/11.a_out                    2.500/s policy
+smelter/10/s             total    5.000/s
+smelter/11/a             driver   smelter/11.a_in                     2.500/s policy
+smelter/11/a             consumer smelter/11.a_out                    3.750/s policy
 smelter/11/a             driver   smelter/11/n1.take                  0.625/s port
 smelter/11/a             driver   smelter/11/s2.take                  0.625/s port
-smelter/11/a             total    2.500/s
-smelter/11/b             driver   smelter/11.b_in                     1.250/s policy
-smelter/11/b             consumer smelter/11.b_out                    2.500/s policy
+smelter/11/a             total    3.750/s
+smelter/11/b             driver   smelter/11.b_in                     2.500/s policy
+smelter/11/b             consumer smelter/11.b_out                    3.750/s policy
 smelter/11/b             driver   smelter/11/n2.take                  0.625/s port
 smelter/11/b             driver   smelter/11/s1.take                  0.625/s port
-smelter/11/b             total    2.500/s
-smelter/11/n             driver   smelter/11.n_in                     2.500/s policy
-smelter/11/n             consumer smelter/11.n_out                    1.250/s policy
+smelter/11/b             total    3.750/s
+smelter/11/n             driver   smelter/11.n_in                     3.750/s policy
+smelter/11/n             consumer smelter/11.n_out                    2.500/s policy
 smelter/11/n             consumer smelter/11/n1.feed                  0.625/s port
 smelter/11/n             consumer smelter/11/n2.feed                  0.625/s port
-smelter/11/n             total    2.500/s
-smelter/11/s             driver   smelter/11.s_in                     2.500/s policy
-smelter/11/s             consumer smelter/11.s_out                    1.250/s policy
+smelter/11/n             total    3.750/s
+smelter/11/s             driver   smelter/11.s_in                     3.750/s policy
+smelter/11/s             consumer smelter/11.s_out                    2.500/s policy
 smelter/11/s             consumer smelter/11/s1.feed                  0.625/s port
 smelter/11/s             consumer smelter/11/s2.feed                  0.625/s port
-smelter/11/s             total    2.500/s
-smelter/12/a             driver   smelter/12.a_in                     0.000/s policy
-smelter/12/a             consumer smelter/12.a_out                    1.250/s policy
+smelter/11/s             total    3.750/s
+smelter/12/a             driver   smelter/12.a_in                     1.250/s policy
+smelter/12/a             consumer smelter/12.a_out                    2.500/s policy
 smelter/12/a             driver   smelter/12/n1.take                  0.625/s port
 smelter/12/a             driver   smelter/12/s2.take                  0.625/s port
-smelter/12/a             total    1.250/s
-smelter/12/b             driver   smelter/12.b_in                     0.000/s policy
-smelter/12/b             consumer smelter/12.b_out                    1.250/s policy
+smelter/12/a             total    2.500/s
+smelter/12/b             driver   smelter/12.b_in                     1.250/s policy
+smelter/12/b             consumer smelter/12.b_out                    2.500/s policy
 smelter/12/b             driver   smelter/12/n2.take                  0.625/s port
 smelter/12/b             driver   smelter/12/s1.take                  0.625/s port
-smelter/12/b             total    1.250/s
-smelter/12/n             driver   smelter/12.n_in                     1.250/s policy
-smelter/12/n             consumer smelter/12.n_out                    0.000/s joining
+smelter/12/b             total    2.500/s
+smelter/12/n             driver   smelter/12.n_in                     2.500/s policy
+smelter/12/n             consumer smelter/12.n_out                    1.250/s policy
 smelter/12/n             consumer smelter/12/n1.feed                  0.625/s port
 smelter/12/n             consumer smelter/12/n2.feed                  0.625/s port
-smelter/12/n             total    1.250/s
-smelter/12/s             driver   smelter/12.s_in                     1.250/s policy
-smelter/12/s             consumer smelter/12.s_out                    0.000/s joining
+smelter/12/n             total    2.500/s
+smelter/12/s             driver   smelter/12.s_in                     2.500/s policy
+smelter/12/s             consumer smelter/12.s_out                    1.250/s policy
 smelter/12/s             consumer smelter/12/s1.feed                  0.625/s port
 smelter/12/s             consumer smelter/12/s2.feed                  0.625/s port
-smelter/12/s             total    1.250/s
-smelter/2/a              driver   smelter/2.a_in                     12.500/s policy
-smelter/2/a              consumer smelter/2.a_out                    13.750/s policy
+smelter/12/s             total    2.500/s
+smelter/13/a             driver   smelter/13.a_in                     0.000/s policy
+smelter/13/a             consumer smelter/13.a_out                    1.250/s policy
+smelter/13/a             driver   smelter/13/n1.take                  0.625/s port
+smelter/13/a             driver   smelter/13/s2.take                  0.625/s port
+smelter/13/a             total    1.250/s
+smelter/13/b             driver   smelter/13.b_in                     0.000/s policy
+smelter/13/b             consumer smelter/13.b_out                    1.250/s policy
+smelter/13/b             driver   smelter/13/n2.take                  0.625/s port
+smelter/13/b             driver   smelter/13/s1.take                  0.625/s port
+smelter/13/b             total    1.250/s
+smelter/13/n             driver   smelter/13.n_in                     1.250/s policy
+smelter/13/n             consumer smelter/13.n_out                    0.000/s joining
+smelter/13/n             consumer smelter/13/n1.feed                  0.625/s port
+smelter/13/n             consumer smelter/13/n2.feed                  0.625/s port
+smelter/13/n             total    1.250/s
+smelter/13/s             driver   smelter/13.s_in                     1.250/s policy
+smelter/13/s             consumer smelter/13.s_out                    0.000/s joining
+smelter/13/s             consumer smelter/13/s1.feed                  0.625/s port
+smelter/13/s             consumer smelter/13/s2.feed                  0.625/s port
+smelter/13/s             total    1.250/s
+smelter/2/a              driver   smelter/2.a_in                     13.750/s policy
+smelter/2/a              consumer smelter/2.a_out                    15.000/s policy
 smelter/2/a              driver   smelter/2/n1.take                   0.625/s port
 smelter/2/a              driver   smelter/2/s2.take                   0.625/s port
-smelter/2/a              total    13.750/s
-smelter/2/b              driver   smelter/2.b_in                     12.500/s policy
-smelter/2/b              consumer smelter/2.b_out                    13.750/s policy
+smelter/2/a              total    15.000/s
+smelter/2/b              driver   smelter/2.b_in                     13.750/s policy
+smelter/2/b              consumer smelter/2.b_out                    15.000/s policy
 smelter/2/b              driver   smelter/2/n2.take                   0.625/s port
 smelter/2/b              driver   smelter/2/s1.take                   0.625/s port
-smelter/2/b              total    13.750/s
-smelter/2/n              driver   smelter/2.n_in                     13.750/s policy
-smelter/2/n              consumer smelter/2.n_out                    12.500/s policy
+smelter/2/b              total    15.000/s
+smelter/2/n              driver   smelter/2.n_in                     15.000/s policy
+smelter/2/n              consumer smelter/2.n_out                    13.750/s policy
 smelter/2/n              consumer smelter/2/n1.feed                   0.625/s port
 smelter/2/n              consumer smelter/2/n2.feed                   0.625/s port
-smelter/2/n              total    13.750/s
-smelter/2/s              driver   smelter/2.s_in                     13.750/s policy
-smelter/2/s              consumer smelter/2.s_out                    12.500/s policy
+smelter/2/n              total    15.000/s
+smelter/2/s              driver   smelter/2.s_in                     15.000/s policy
+smelter/2/s              consumer smelter/2.s_out                    13.750/s policy
 smelter/2/s              consumer smelter/2/s1.feed                   0.625/s port
 smelter/2/s              consumer smelter/2/s2.feed                   0.625/s port
-smelter/2/s              total    13.750/s
-smelter/3/a              driver   smelter/3.a_in                     11.250/s policy
-smelter/3/a              consumer smelter/3.a_out                    12.500/s policy
+smelter/2/s              total    15.000/s
+smelter/3/a              driver   smelter/3.a_in                     12.500/s policy
+smelter/3/a              consumer smelter/3.a_out                    13.750/s policy
 smelter/3/a              driver   smelter/3/n1.take                   0.625/s port
 smelter/3/a              driver   smelter/3/s2.take                   0.625/s port
-smelter/3/a              total    12.500/s
-smelter/3/b              driver   smelter/3.b_in                     11.250/s policy
-smelter/3/b              consumer smelter/3.b_out                    12.500/s policy
+smelter/3/a              total    13.750/s
+smelter/3/b              driver   smelter/3.b_in                     12.500/s policy
+smelter/3/b              consumer smelter/3.b_out                    13.750/s policy
 smelter/3/b              driver   smelter/3/n2.take                   0.625/s port
 smelter/3/b              driver   smelter/3/s1.take                   0.625/s port
-smelter/3/b              total    12.500/s
-smelter/3/n              driver   smelter/3.n_in                     12.500/s policy
-smelter/3/n              consumer smelter/3.n_out                    11.250/s policy
+smelter/3/b              total    13.750/s
+smelter/3/n              driver   smelter/3.n_in                     13.750/s policy
+smelter/3/n              consumer smelter/3.n_out                    12.500/s policy
 smelter/3/n              consumer smelter/3/n1.feed                   0.625/s port
 smelter/3/n              consumer smelter/3/n2.feed                   0.625/s port
-smelter/3/n              total    12.500/s
-smelter/3/s              driver   smelter/3.s_in                     12.500/s policy
-smelter/3/s              consumer smelter/3.s_out                    11.250/s policy
+smelter/3/n              total    13.750/s
+smelter/3/s              driver   smelter/3.s_in                     13.750/s policy
+smelter/3/s              consumer smelter/3.s_out                    12.500/s policy
 smelter/3/s              consumer smelter/3/s1.feed                   0.625/s port
 smelter/3/s              consumer smelter/3/s2.feed                   0.625/s port
-smelter/3/s              total    12.500/s
-smelter/4/a              driver   smelter/4.a_in                     10.000/s policy
-smelter/4/a              consumer smelter/4.a_out                    11.250/s policy
+smelter/3/s              total    13.750/s
+smelter/4/a              driver   smelter/4.a_in                     11.250/s policy
+smelter/4/a              consumer smelter/4.a_out                    12.500/s policy
 smelter/4/a              driver   smelter/4/n1.take                   0.625/s port
 smelter/4/a              driver   smelter/4/s2.take                   0.625/s port
-smelter/4/a              total    11.250/s
-smelter/4/b              driver   smelter/4.b_in                     10.000/s policy
-smelter/4/b              consumer smelter/4.b_out                    11.250/s policy
+smelter/4/a              total    12.500/s
+smelter/4/b              driver   smelter/4.b_in                     11.250/s policy
+smelter/4/b              consumer smelter/4.b_out                    12.500/s policy
 smelter/4/b              driver   smelter/4/n2.take                   0.625/s port
 smelter/4/b              driver   smelter/4/s1.take                   0.625/s port
-smelter/4/b              total    11.250/s
-smelter/4/n              driver   smelter/4.n_in                     11.250/s policy
-smelter/4/n              consumer smelter/4.n_out                    10.000/s policy
+smelter/4/b              total    12.500/s
+smelter/4/n              driver   smelter/4.n_in                     12.500/s policy
+smelter/4/n              consumer smelter/4.n_out                    11.250/s policy
 smelter/4/n              consumer smelter/4/n1.feed                   0.625/s port
 smelter/4/n              consumer smelter/4/n2.feed                   0.625/s port
-smelter/4/n              total    11.250/s
-smelter/4/s              driver   smelter/4.s_in                     11.250/s policy
-smelter/4/s              consumer smelter/4.s_out                    10.000/s policy
+smelter/4/n              total    12.500/s
+smelter/4/s              driver   smelter/4.s_in                     12.500/s policy
+smelter/4/s              consumer smelter/4.s_out                    11.250/s policy
 smelter/4/s              consumer smelter/4/s1.feed                   0.625/s port
 smelter/4/s              consumer smelter/4/s2.feed                   0.625/s port
-smelter/4/s              total    11.250/s
-smelter/5/a              driver   smelter/5.a_in                      8.750/s policy
-smelter/5/a              consumer smelter/5.a_out                    10.000/s policy
+smelter/4/s              total    12.500/s
+smelter/5/a              driver   smelter/5.a_in                     10.000/s policy
+smelter/5/a              consumer smelter/5.a_out                    11.250/s policy
 smelter/5/a              driver   smelter/5/n1.take                   0.625/s port
 smelter/5/a              driver   smelter/5/s2.take                   0.625/s port
-smelter/5/a              total    10.000/s
-smelter/5/b              driver   smelter/5.b_in                      8.750/s policy
-smelter/5/b              consumer smelter/5.b_out                    10.000/s policy
+smelter/5/a              total    11.250/s
+smelter/5/b              driver   smelter/5.b_in                     10.000/s policy
+smelter/5/b              consumer smelter/5.b_out                    11.250/s policy
 smelter/5/b              driver   smelter/5/n2.take                   0.625/s port
 smelter/5/b              driver   smelter/5/s1.take                   0.625/s port
-smelter/5/b              total    10.000/s
-smelter/5/n              driver   smelter/5.n_in                     10.000/s policy
-smelter/5/n              consumer smelter/5.n_out                     8.750/s policy
+smelter/5/b              total    11.250/s
+smelter/5/n              driver   smelter/5.n_in                     11.250/s policy
+smelter/5/n              consumer smelter/5.n_out                    10.000/s policy
 smelter/5/n              consumer smelter/5/n1.feed                   0.625/s port
 smelter/5/n              consumer smelter/5/n2.feed                   0.625/s port
-smelter/5/n              total    10.000/s
-smelter/5/s              driver   smelter/5.s_in                     10.000/s policy
-smelter/5/s              consumer smelter/5.s_out                     8.750/s policy
+smelter/5/n              total    11.250/s
+smelter/5/s              driver   smelter/5.s_in                     11.250/s policy
+smelter/5/s              consumer smelter/5.s_out                    10.000/s policy
 smelter/5/s              consumer smelter/5/s1.feed                   0.625/s port
 smelter/5/s              consumer smelter/5/s2.feed                   0.625/s port
-smelter/5/s              total    10.000/s
-smelter/6/a              driver   smelter/6.a_in                      7.500/s policy
-smelter/6/a              consumer smelter/6.a_out                     8.750/s policy
+smelter/5/s              total    11.250/s
+smelter/6/a              driver   smelter/6.a_in                      8.750/s policy
+smelter/6/a              consumer smelter/6.a_out                    10.000/s policy
 smelter/6/a              driver   smelter/6/n1.take                   0.625/s port
 smelter/6/a              driver   smelter/6/s2.take                   0.625/s port
-smelter/6/a              total    8.750/s
-smelter/6/b              driver   smelter/6.b_in                      7.500/s policy
-smelter/6/b              consumer smelter/6.b_out                     8.750/s policy
+smelter/6/a              total    10.000/s
+smelter/6/b              driver   smelter/6.b_in                      8.750/s policy
+smelter/6/b              consumer smelter/6.b_out                    10.000/s policy
 smelter/6/b              driver   smelter/6/n2.take                   0.625/s port
 smelter/6/b              driver   smelter/6/s1.take                   0.625/s port
-smelter/6/b              total    8.750/s
-smelter/6/n              driver   smelter/6.n_in                      8.750/s policy
-smelter/6/n              consumer smelter/6.n_out                     7.500/s policy
+smelter/6/b              total    10.000/s
+smelter/6/n              driver   smelter/6.n_in                     10.000/s policy
+smelter/6/n              consumer smelter/6.n_out                     8.750/s policy
 smelter/6/n              consumer smelter/6/n1.feed                   0.625/s port
 smelter/6/n              consumer smelter/6/n2.feed                   0.625/s port
-smelter/6/n              total    8.750/s
-smelter/6/s              driver   smelter/6.s_in                      8.750/s policy
-smelter/6/s              consumer smelter/6.s_out                     7.500/s policy
+smelter/6/n              total    10.000/s
+smelter/6/s              driver   smelter/6.s_in                     10.000/s policy
+smelter/6/s              consumer smelter/6.s_out                     8.750/s policy
 smelter/6/s              consumer smelter/6/s1.feed                   0.625/s port
 smelter/6/s              consumer smelter/6/s2.feed                   0.625/s port
-smelter/6/s              total    8.750/s
-smelter/7/a              driver   smelter/7.a_in                      6.250/s policy
-smelter/7/a              consumer smelter/7.a_out                     7.500/s policy
+smelter/6/s              total    10.000/s
+smelter/7/a              driver   smelter/7.a_in                      7.500/s policy
+smelter/7/a              consumer smelter/7.a_out                     8.750/s policy
 smelter/7/a              driver   smelter/7/n1.take                   0.625/s port
 smelter/7/a              driver   smelter/7/s2.take                   0.625/s port
-smelter/7/a              total    7.500/s
-smelter/7/b              driver   smelter/7.b_in                      6.250/s policy
-smelter/7/b              consumer smelter/7.b_out                     7.500/s policy
+smelter/7/a              total    8.750/s
+smelter/7/b              driver   smelter/7.b_in                      7.500/s policy
+smelter/7/b              consumer smelter/7.b_out                     8.750/s policy
 smelter/7/b              driver   smelter/7/n2.take                   0.625/s port
 smelter/7/b              driver   smelter/7/s1.take                   0.625/s port
-smelter/7/b              total    7.500/s
-smelter/7/n              driver   smelter/7.n_in                      7.500/s policy
-smelter/7/n              consumer smelter/7.n_out                     6.250/s policy
+smelter/7/b              total    8.750/s
+smelter/7/n              driver   smelter/7.n_in                      8.750/s policy
+smelter/7/n              consumer smelter/7.n_out                     7.500/s policy
 smelter/7/n              consumer smelter/7/n1.feed                   0.625/s port
 smelter/7/n              consumer smelter/7/n2.feed                   0.625/s port
-smelter/7/n              total    7.500/s
-smelter/7/s              driver   smelter/7.s_in                      7.500/s policy
-smelter/7/s              consumer smelter/7.s_out                     6.250/s policy
+smelter/7/n              total    8.750/s
+smelter/7/s              driver   smelter/7.s_in                      8.750/s policy
+smelter/7/s              consumer smelter/7.s_out                     7.500/s policy
 smelter/7/s              consumer smelter/7/s1.feed                   0.625/s port
 smelter/7/s              consumer smelter/7/s2.feed                   0.625/s port
-smelter/7/s              total    7.500/s
-smelter/8/a              driver   smelter/8.a_in                      5.000/s policy
-smelter/8/a              consumer smelter/8.a_out                     6.250/s policy
+smelter/7/s              total    8.750/s
+smelter/8/a              driver   smelter/8.a_in                      6.250/s policy
+smelter/8/a              consumer smelter/8.a_out                     7.500/s policy
 smelter/8/a              driver   smelter/8/n1.take                   0.625/s port
 smelter/8/a              driver   smelter/8/s2.take                   0.625/s port
-smelter/8/a              total    6.250/s
-smelter/8/b              driver   smelter/8.b_in                      5.000/s policy
-smelter/8/b              consumer smelter/8.b_out                     6.250/s policy
+smelter/8/a              total    7.500/s
+smelter/8/b              driver   smelter/8.b_in                      6.250/s policy
+smelter/8/b              consumer smelter/8.b_out                     7.500/s policy
 smelter/8/b              driver   smelter/8/n2.take                   0.625/s port
 smelter/8/b              driver   smelter/8/s1.take                   0.625/s port
-smelter/8/b              total    6.250/s
-smelter/8/n              driver   smelter/8.n_in                      6.250/s policy
-smelter/8/n              consumer smelter/8.n_out                     5.000/s policy
+smelter/8/b              total    7.500/s
+smelter/8/n              driver   smelter/8.n_in                      7.500/s policy
+smelter/8/n              consumer smelter/8.n_out                     6.250/s policy
 smelter/8/n              consumer smelter/8/n1.feed                   0.625/s port
 smelter/8/n              consumer smelter/8/n2.feed                   0.625/s port
-smelter/8/n              total    6.250/s
-smelter/8/s              driver   smelter/8.s_in                      6.250/s policy
-smelter/8/s              consumer smelter/8.s_out                     5.000/s policy
+smelter/8/n              total    7.500/s
+smelter/8/s              driver   smelter/8.s_in                      7.500/s policy
+smelter/8/s              consumer smelter/8.s_out                     6.250/s policy
 smelter/8/s              consumer smelter/8/s1.feed                   0.625/s port
 smelter/8/s              consumer smelter/8/s2.feed                   0.625/s port
-smelter/8/s              total    6.250/s
-smelter/9/a              driver   smelter/9.a_in                      3.750/s policy
-smelter/9/a              consumer smelter/9.a_out                     5.000/s policy
+smelter/8/s              total    7.500/s
+smelter/9/a              driver   smelter/9.a_in                      5.000/s policy
+smelter/9/a              consumer smelter/9.a_out                     6.250/s policy
 smelter/9/a              driver   smelter/9/n1.take                   0.625/s port
 smelter/9/a              driver   smelter/9/s2.take                   0.625/s port
-smelter/9/a              total    5.000/s
-smelter/9/b              driver   smelter/9.b_in                      3.750/s policy
-smelter/9/b              consumer smelter/9.b_out                     5.000/s policy
+smelter/9/a              total    6.250/s
+smelter/9/b              driver   smelter/9.b_in                      5.000/s policy
+smelter/9/b              consumer smelter/9.b_out                     6.250/s policy
 smelter/9/b              driver   smelter/9/n2.take                   0.625/s port
 smelter/9/b              driver   smelter/9/s1.take                   0.625/s port
-smelter/9/b              total    5.000/s
-smelter/9/n              driver   smelter/9.n_in                      5.000/s policy
-smelter/9/n              consumer smelter/9.n_out                     3.750/s policy
+smelter/9/b              total    6.250/s
+smelter/9/n              driver   smelter/9.n_in                      6.250/s policy
+smelter/9/n              consumer smelter/9.n_out                     5.000/s policy
 smelter/9/n              consumer smelter/9/n1.feed                   0.625/s port
 smelter/9/n              consumer smelter/9/n2.feed                   0.625/s port
-smelter/9/n              total    5.000/s
-smelter/9/s              driver   smelter/9.s_in                      5.000/s policy
-smelter/9/s              consumer smelter/9.s_out                     3.750/s policy
+smelter/9/n              total    6.250/s
+smelter/9/s              driver   smelter/9.s_in                      6.250/s policy
+smelter/9/s              consumer smelter/9.s_out                     5.000/s policy
 smelter/9/s              consumer smelter/9/s1.feed                   0.625/s port
 smelter/9/s              consumer smelter/9/s2.feed                   0.625/s port
-smelter/9/s              total    5.000/s
-smelter/mate0.0          consumer smelter/0.a_in                     15.000/s policy
-smelter/mate0.0          driver   smelter/1.a_out                    15.000/s policy
-smelter/mate0.0          total    15.000/s
-smelter/mate0.1          consumer smelter/1.a_in                     13.750/s policy
-smelter/mate0.1          driver   smelter/2.a_out                    13.750/s policy
-smelter/mate0.1          total    13.750/s
-smelter/mate0.10         consumer smelter/10.a_in                     2.500/s policy
-smelter/mate0.10         driver   smelter/11.a_out                    2.500/s policy
-smelter/mate0.10         total    2.500/s
-smelter/mate0.11         consumer smelter/11.a_in                     1.250/s policy
-smelter/mate0.11         driver   smelter/12.a_out                    1.250/s policy
-smelter/mate0.11         total    1.250/s
-smelter/mate0.2          consumer smelter/2.a_in                     12.500/s policy
-smelter/mate0.2          driver   smelter/3.a_out                    12.500/s policy
-smelter/mate0.2          total    12.500/s
-smelter/mate0.3          consumer smelter/3.a_in                     11.250/s policy
-smelter/mate0.3          driver   smelter/4.a_out                    11.250/s policy
-smelter/mate0.3          total    11.250/s
-smelter/mate0.4          consumer smelter/4.a_in                     10.000/s policy
-smelter/mate0.4          driver   smelter/5.a_out                    10.000/s policy
-smelter/mate0.4          total    10.000/s
-smelter/mate0.5          consumer smelter/5.a_in                      8.750/s policy
-smelter/mate0.5          driver   smelter/6.a_out                     8.750/s policy
-smelter/mate0.5          total    8.750/s
-smelter/mate0.6          consumer smelter/6.a_in                      7.500/s policy
-smelter/mate0.6          driver   smelter/7.a_out                     7.500/s policy
-smelter/mate0.6          total    7.500/s
-smelter/mate0.7          consumer smelter/7.a_in                      6.250/s policy
-smelter/mate0.7          driver   smelter/8.a_out                     6.250/s policy
-smelter/mate0.7          total    6.250/s
-smelter/mate0.8          consumer smelter/8.a_in                      5.000/s policy
-smelter/mate0.8          driver   smelter/9.a_out                     5.000/s policy
-smelter/mate0.8          total    5.000/s
-smelter/mate0.9          driver   smelter/10.a_out                    3.750/s policy
-smelter/mate0.9          consumer smelter/9.a_in                      3.750/s policy
-smelter/mate0.9          total    3.750/s
-smelter/mate1.0          consumer smelter/0.b_in                     15.000/s policy
-smelter/mate1.0          driver   smelter/1.b_out                    15.000/s policy
-smelter/mate1.0          total    15.000/s
-smelter/mate1.1          consumer smelter/1.b_in                     13.750/s policy
-smelter/mate1.1          driver   smelter/2.b_out                    13.750/s policy
-smelter/mate1.1          total    13.750/s
-smelter/mate1.10         consumer smelter/10.b_in                     2.500/s policy
-smelter/mate1.10         driver   smelter/11.b_out                    2.500/s policy
-smelter/mate1.10         total    2.500/s
-smelter/mate1.11         consumer smelter/11.b_in                     1.250/s policy
-smelter/mate1.11         driver   smelter/12.b_out                    1.250/s policy
-smelter/mate1.11         total    1.250/s
-smelter/mate1.2          consumer smelter/2.b_in                     12.500/s policy
-smelter/mate1.2          driver   smelter/3.b_out                    12.500/s policy
-smelter/mate1.2          total    12.500/s
-smelter/mate1.3          consumer smelter/3.b_in                     11.250/s policy
-smelter/mate1.3          driver   smelter/4.b_out                    11.250/s policy
-smelter/mate1.3          total    11.250/s
-smelter/mate1.4          consumer smelter/4.b_in                     10.000/s policy
-smelter/mate1.4          driver   smelter/5.b_out                    10.000/s policy
-smelter/mate1.4          total    10.000/s
-smelter/mate1.5          consumer smelter/5.b_in                      8.750/s policy
-smelter/mate1.5          driver   smelter/6.b_out                     8.750/s policy
-smelter/mate1.5          total    8.750/s
-smelter/mate1.6          consumer smelter/6.b_in                      7.500/s policy
-smelter/mate1.6          driver   smelter/7.b_out                     7.500/s policy
-smelter/mate1.6          total    7.500/s
-smelter/mate1.7          consumer smelter/7.b_in                      6.250/s policy
-smelter/mate1.7          driver   smelter/8.b_out                     6.250/s policy
-smelter/mate1.7          total    6.250/s
-smelter/mate1.8          consumer smelter/8.b_in                      5.000/s policy
-smelter/mate1.8          driver   smelter/9.b_out                     5.000/s policy
-smelter/mate1.8          total    5.000/s
-smelter/mate1.9          driver   smelter/10.b_out                    3.750/s policy
-smelter/mate1.9          consumer smelter/9.b_in                      3.750/s policy
-smelter/mate1.9          total    3.750/s
-smelter/mate2.0          driver   smelter/0.n_out                    15.000/s policy
-smelter/mate2.0          consumer smelter/1.n_in                     15.000/s policy
-smelter/mate2.0          total    15.000/s
-smelter/mate2.1          driver   smelter/1.n_out                    13.750/s policy
-smelter/mate2.1          consumer smelter/2.n_in                     13.750/s policy
-smelter/mate2.1          total    13.750/s
-smelter/mate2.10         driver   smelter/10.n_out                    2.500/s policy
-smelter/mate2.10         consumer smelter/11.n_in                     2.500/s policy
-smelter/mate2.10         total    2.500/s
-smelter/mate2.11         driver   smelter/11.n_out                    1.250/s policy
-smelter/mate2.11         consumer smelter/12.n_in                     1.250/s policy
-smelter/mate2.11         total    1.250/s
-smelter/mate2.2          driver   smelter/2.n_out                    12.500/s policy
-smelter/mate2.2          consumer smelter/3.n_in                     12.500/s policy
-smelter/mate2.2          total    12.500/s
-smelter/mate2.3          driver   smelter/3.n_out                    11.250/s policy
-smelter/mate2.3          consumer smelter/4.n_in                     11.250/s policy
-smelter/mate2.3          total    11.250/s
-smelter/mate2.4          driver   smelter/4.n_out                    10.000/s policy
-smelter/mate2.4          consumer smelter/5.n_in                     10.000/s policy
-smelter/mate2.4          total    10.000/s
-smelter/mate2.5          driver   smelter/5.n_out                     8.750/s policy
-smelter/mate2.5          consumer smelter/6.n_in                      8.750/s policy
-smelter/mate2.5          total    8.750/s
-smelter/mate2.6          driver   smelter/6.n_out                     7.500/s policy
-smelter/mate2.6          consumer smelter/7.n_in                      7.500/s policy
-smelter/mate2.6          total    7.500/s
-smelter/mate2.7          driver   smelter/7.n_out                     6.250/s policy
-smelter/mate2.7          consumer smelter/8.n_in                      6.250/s policy
-smelter/mate2.7          total    6.250/s
-smelter/mate2.8          driver   smelter/8.n_out                     5.000/s policy
-smelter/mate2.8          consumer smelter/9.n_in                      5.000/s policy
-smelter/mate2.8          total    5.000/s
-smelter/mate2.9          consumer smelter/10.n_in                     3.750/s policy
-smelter/mate2.9          driver   smelter/9.n_out                     3.750/s policy
-smelter/mate2.9          total    3.750/s
-smelter/mate3.0          driver   smelter/0.s_out                    15.000/s policy
-smelter/mate3.0          consumer smelter/1.s_in                     15.000/s policy
-smelter/mate3.0          total    15.000/s
-smelter/mate3.1          driver   smelter/1.s_out                    13.750/s policy
-smelter/mate3.1          consumer smelter/2.s_in                     13.750/s policy
-smelter/mate3.1          total    13.750/s
-smelter/mate3.10         driver   smelter/10.s_out                    2.500/s policy
-smelter/mate3.10         consumer smelter/11.s_in                     2.500/s policy
-smelter/mate3.10         total    2.500/s
-smelter/mate3.11         driver   smelter/11.s_out                    1.250/s policy
-smelter/mate3.11         consumer smelter/12.s_in                     1.250/s policy
-smelter/mate3.11         total    1.250/s
-smelter/mate3.2          driver   smelter/2.s_out                    12.500/s policy
-smelter/mate3.2          consumer smelter/3.s_in                     12.500/s policy
-smelter/mate3.2          total    12.500/s
-smelter/mate3.3          driver   smelter/3.s_out                    11.250/s policy
-smelter/mate3.3          consumer smelter/4.s_in                     11.250/s policy
-smelter/mate3.3          total    11.250/s
-smelter/mate3.4          driver   smelter/4.s_out                    10.000/s policy
-smelter/mate3.4          consumer smelter/5.s_in                     10.000/s policy
-smelter/mate3.4          total    10.000/s
-smelter/mate3.5          driver   smelter/5.s_out                     8.750/s policy
-smelter/mate3.5          consumer smelter/6.s_in                      8.750/s policy
-smelter/mate3.5          total    8.750/s
-smelter/mate3.6          driver   smelter/6.s_out                     7.500/s policy
-smelter/mate3.6          consumer smelter/7.s_in                      7.500/s policy
-smelter/mate3.6          total    7.500/s
-smelter/mate3.7          driver   smelter/7.s_out                     6.250/s policy
-smelter/mate3.7          consumer smelter/8.s_in                      6.250/s policy
-smelter/mate3.7          total    6.250/s
-smelter/mate3.8          driver   smelter/8.s_out                     5.000/s policy
-smelter/mate3.8          consumer smelter/9.s_in                      5.000/s policy
-smelter/mate3.8          total    5.000/s
-smelter/mate3.9          consumer smelter/10.s_in                     3.750/s policy
-smelter/mate3.9          driver   smelter/9.s_out                     3.750/s policy
-smelter/mate3.9          total    3.750/s
+smelter/9/s              total    6.250/s
+smelter/mate0.0          consumer smelter/0.a_in                     16.250/s policy
+smelter/mate0.0          driver   smelter/1.a_out                    16.250/s policy
+smelter/mate0.0          total    16.250/s
+smelter/mate0.1          consumer smelter/1.a_in                     15.000/s policy
+smelter/mate0.1          driver   smelter/2.a_out                    15.000/s policy
+smelter/mate0.1          total    15.000/s
+smelter/mate0.10         consumer smelter/10.a_in                     3.750/s policy
+smelter/mate0.10         driver   smelter/11.a_out                    3.750/s policy
+smelter/mate0.10         total    3.750/s
+smelter/mate0.11         consumer smelter/11.a_in                     2.500/s policy
+smelter/mate0.11         driver   smelter/12.a_out                    2.500/s policy
+smelter/mate0.11         total    2.500/s
+smelter/mate0.12         consumer smelter/12.a_in                     1.250/s policy
+smelter/mate0.12         driver   smelter/13.a_out                    1.250/s policy
+smelter/mate0.12         total    1.250/s
+smelter/mate0.2          consumer smelter/2.a_in                     13.750/s policy
+smelter/mate0.2          driver   smelter/3.a_out                    13.750/s policy
+smelter/mate0.2          total    13.750/s
+smelter/mate0.3          consumer smelter/3.a_in                     12.500/s policy
+smelter/mate0.3          driver   smelter/4.a_out                    12.500/s policy
+smelter/mate0.3          total    12.500/s
+smelter/mate0.4          consumer smelter/4.a_in                     11.250/s policy
+smelter/mate0.4          driver   smelter/5.a_out                    11.250/s policy
+smelter/mate0.4          total    11.250/s
+smelter/mate0.5          consumer smelter/5.a_in                     10.000/s policy
+smelter/mate0.5          driver   smelter/6.a_out                    10.000/s policy
+smelter/mate0.5          total    10.000/s
+smelter/mate0.6          consumer smelter/6.a_in                      8.750/s policy
+smelter/mate0.6          driver   smelter/7.a_out                     8.750/s policy
+smelter/mate0.6          total    8.750/s
+smelter/mate0.7          consumer smelter/7.a_in                      7.500/s policy
+smelter/mate0.7          driver   smelter/8.a_out                     7.500/s policy
+smelter/mate0.7          total    7.500/s
+smelter/mate0.8          consumer smelter/8.a_in                      6.250/s policy
+smelter/mate0.8          driver   smelter/9.a_out                     6.250/s policy
+smelter/mate0.8          total    6.250/s
+smelter/mate0.9          driver   smelter/10.a_out                    5.000/s policy
+smelter/mate0.9          consumer smelter/9.a_in                      5.000/s policy
+smelter/mate0.9          total    5.000/s
+smelter/mate1.0          consumer smelter/0.b_in                     16.250/s policy
+smelter/mate1.0          driver   smelter/1.b_out                    16.250/s policy
+smelter/mate1.0          total    16.250/s
+smelter/mate1.1          consumer smelter/1.b_in                     15.000/s policy
+smelter/mate1.1          driver   smelter/2.b_out                    15.000/s policy
+smelter/mate1.1          total    15.000/s
+smelter/mate1.10         consumer smelter/10.b_in                     3.750/s policy
+smelter/mate1.10         driver   smelter/11.b_out                    3.750/s policy
+smelter/mate1.10         total    3.750/s
+smelter/mate1.11         consumer smelter/11.b_in                     2.500/s policy
+smelter/mate1.11         driver   smelter/12.b_out                    2.500/s policy
+smelter/mate1.11         total    2.500/s
+smelter/mate1.12         consumer smelter/12.b_in                     1.250/s policy
+smelter/mate1.12         driver   smelter/13.b_out                    1.250/s policy
+smelter/mate1.12         total    1.250/s
+smelter/mate1.2          consumer smelter/2.b_in                     13.750/s policy
+smelter/mate1.2          driver   smelter/3.b_out                    13.750/s policy
+smelter/mate1.2          total    13.750/s
+smelter/mate1.3          consumer smelter/3.b_in                     12.500/s policy
+smelter/mate1.3          driver   smelter/4.b_out                    12.500/s policy
+smelter/mate1.3          total    12.500/s
+smelter/mate1.4          consumer smelter/4.b_in                     11.250/s policy
+smelter/mate1.4          driver   smelter/5.b_out                    11.250/s policy
+smelter/mate1.4          total    11.250/s
+smelter/mate1.5          consumer smelter/5.b_in                     10.000/s policy
+smelter/mate1.5          driver   smelter/6.b_out                    10.000/s policy
+smelter/mate1.5          total    10.000/s
+smelter/mate1.6          consumer smelter/6.b_in                      8.750/s policy
+smelter/mate1.6          driver   smelter/7.b_out                     8.750/s policy
+smelter/mate1.6          total    8.750/s
+smelter/mate1.7          consumer smelter/7.b_in                      7.500/s policy
+smelter/mate1.7          driver   smelter/8.b_out                     7.500/s policy
+smelter/mate1.7          total    7.500/s
+smelter/mate1.8          consumer smelter/8.b_in                      6.250/s policy
+smelter/mate1.8          driver   smelter/9.b_out                     6.250/s policy
+smelter/mate1.8          total    6.250/s
+smelter/mate1.9          driver   smelter/10.b_out                    5.000/s policy
+smelter/mate1.9          consumer smelter/9.b_in                      5.000/s policy
+smelter/mate1.9          total    5.000/s
+smelter/mate2.0          driver   smelter/0.n_out                    16.250/s policy
+smelter/mate2.0          consumer smelter/1.n_in                     16.250/s policy
+smelter/mate2.0          total    16.250/s
+smelter/mate2.1          driver   smelter/1.n_out                    15.000/s policy
+smelter/mate2.1          consumer smelter/2.n_in                     15.000/s policy
+smelter/mate2.1          total    15.000/s
+smelter/mate2.10         driver   smelter/10.n_out                    3.750/s policy
+smelter/mate2.10         consumer smelter/11.n_in                     3.750/s policy
+smelter/mate2.10         total    3.750/s
+smelter/mate2.11         driver   smelter/11.n_out                    2.500/s policy
+smelter/mate2.11         consumer smelter/12.n_in                     2.500/s policy
+smelter/mate2.11         total    2.500/s
+smelter/mate2.12         driver   smelter/12.n_out                    1.250/s policy
+smelter/mate2.12         consumer smelter/13.n_in                     1.250/s policy
+smelter/mate2.12         total    1.250/s
+smelter/mate2.2          driver   smelter/2.n_out                    13.750/s policy
+smelter/mate2.2          consumer smelter/3.n_in                     13.750/s policy
+smelter/mate2.2          total    13.750/s
+smelter/mate2.3          driver   smelter/3.n_out                    12.500/s policy
+smelter/mate2.3          consumer smelter/4.n_in                     12.500/s policy
+smelter/mate2.3          total    12.500/s
+smelter/mate2.4          driver   smelter/4.n_out                    11.250/s policy
+smelter/mate2.4          consumer smelter/5.n_in                     11.250/s policy
+smelter/mate2.4          total    11.250/s
+smelter/mate2.5          driver   smelter/5.n_out                    10.000/s policy
+smelter/mate2.5          consumer smelter/6.n_in                     10.000/s policy
+smelter/mate2.5          total    10.000/s
+smelter/mate2.6          driver   smelter/6.n_out                     8.750/s policy
+smelter/mate2.6          consumer smelter/7.n_in                      8.750/s policy
+smelter/mate2.6          total    8.750/s
+smelter/mate2.7          driver   smelter/7.n_out                     7.500/s policy
+smelter/mate2.7          consumer smelter/8.n_in                      7.500/s policy
+smelter/mate2.7          total    7.500/s
+smelter/mate2.8          driver   smelter/8.n_out                     6.250/s policy
+smelter/mate2.8          consumer smelter/9.n_in                      6.250/s policy
+smelter/mate2.8          total    6.250/s
+smelter/mate2.9          consumer smelter/10.n_in                     5.000/s policy
+smelter/mate2.9          driver   smelter/9.n_out                     5.000/s policy
+smelter/mate2.9          total    5.000/s
+smelter/mate3.0          driver   smelter/0.s_out                    16.250/s policy
+smelter/mate3.0          consumer smelter/1.s_in                     16.250/s policy
+smelter/mate3.0          total    16.250/s
+smelter/mate3.1          driver   smelter/1.s_out                    15.000/s policy
+smelter/mate3.1          consumer smelter/2.s_in                     15.000/s policy
+smelter/mate3.1          total    15.000/s
+smelter/mate3.10         driver   smelter/10.s_out                    3.750/s policy
+smelter/mate3.10         consumer smelter/11.s_in                     3.750/s policy
+smelter/mate3.10         total    3.750/s
+smelter/mate3.11         driver   smelter/11.s_out                    2.500/s policy
+smelter/mate3.11         consumer smelter/12.s_in                     2.500/s policy
+smelter/mate3.11         total    2.500/s
+smelter/mate3.12         driver   smelter/12.s_out                    1.250/s policy
+smelter/mate3.12         consumer smelter/13.s_in                     1.250/s policy
+smelter/mate3.12         total    1.250/s
+smelter/mate3.2          driver   smelter/2.s_out                    13.750/s policy
+smelter/mate3.2          consumer smelter/3.s_in                     13.750/s policy
+smelter/mate3.2          total    13.750/s
+smelter/mate3.3          driver   smelter/3.s_out                    12.500/s policy
+smelter/mate3.3          consumer smelter/4.s_in                     12.500/s policy
+smelter/mate3.3          total    12.500/s
+smelter/mate3.4          driver   smelter/4.s_out                    11.250/s policy
+smelter/mate3.4          consumer smelter/5.s_in                     11.250/s policy
+smelter/mate3.4          total    11.250/s
+smelter/mate3.5          driver   smelter/5.s_out                    10.000/s policy
+smelter/mate3.5          consumer smelter/6.s_in                     10.000/s policy
+smelter/mate3.5          total    10.000/s
+smelter/mate3.6          driver   smelter/6.s_out                     8.750/s policy
+smelter/mate3.6          consumer smelter/7.s_in                      8.750/s policy
+smelter/mate3.6          total    8.750/s
+smelter/mate3.7          driver   smelter/7.s_out                     7.500/s policy
+smelter/mate3.7          consumer smelter/8.s_in                      7.500/s policy
+smelter/mate3.7          total    7.500/s
+smelter/mate3.8          driver   smelter/8.s_out                     6.250/s policy
+smelter/mate3.8          consumer smelter/9.s_in                      6.250/s policy
+smelter/mate3.8          total    6.250/s
+smelter/mate3.9          consumer smelter/10.s_in                     5.000/s policy
+smelter/mate3.9          driver   smelter/9.s_out                     5.000/s policy
+smelter/mate3.9          total    5.000/s
+tap/a                    driver   tap.a_in                           17.500/s policy
+tap/a                    consumer tap.a_out                          17.500/s policy
+tap/a                    total    17.500/s
+tap/b                    driver   tap.b_in                           17.500/s policy
+tap/b                    consumer tap.b_out                          27.500/s policy
+tap/b                    driver   tap.x_in                           10.000/s policy
+tap/b                    total    27.500/s
