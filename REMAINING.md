@@ -40,6 +40,10 @@ live game.
 **What a build script can do stays in the build script.** A feature goes into the core only
 when a script, a library file or a plan line cannot carry it.
 
+**The router does not ascend on its own.** It lays at the tiers and widths it was told, and
+never changes the tier of a standing piece. The player, or the build script, chooses the belt
+type and the number of belts for each stage; a route short at its tier is reported so.
+
 **The toolkit does not bend to make one design work.** A thing the story or a corpus entry
 needs goes in only if a second, different design would want it in the same form.
 
