@@ -173,6 +173,7 @@ Decisions:
 - (Rory, here, 12-14) on a port whose inside belt is a library module's own entity, which I had flagged as a case: "for this one it really should not care whats inside a module, since the inside belt is not actually a real thing, its just the point that a router uses as an endpoint connector". So the connector is all a port is to a router on either side; nothing looks into the far side to decide where or how a route ends. Whether the two sides join is the judge's reading through the connector (my addition). Passed to pass 55.
 - `efd293c` (Rory, here, 12-14: "fk circuits is something you can take and clean up") the uncommitted edit that stood in `fk\circuits\wires.py` with its test, written by another session, taken and committed: a wire end names a Stack's cells by index (`s[k].p`, `s[-1].p`, `s[*].p`), one of the gaps queued by card 0030. Y4 already says it in SPEC. Its circuit tests pass. The swap rule (X11) in `fk.api` is still queued from that card.
 - `f2bde78` s, pass 55, Rory's port model built as one form. PROPOSALS: M16's new sentences, M14 and S2 reworded. A belt port at a box's edge is a `Connector` on that edge; the stand-in belts laid at a cut (`~part/jN`) and the end read from the player's carrier across the edge are deleted. What it found about the old form: the search already ended one-sided ports at the near cell pointing across; only the cut at a boxed port laid a fixed straight piece on each side, and that one thing caused the one-cell clash, the forced straight cell outside a port and the failure of pairs through a port. The judge consulted no port where both sides are laid; nothing changed there. With no case written: one cell between two ports is one belt; zero gap lays nothing where the ports kiss and is refused naming both where they do not; a route may turn on the cell outside a port; a lane pair crosses as one belt, the designs needing no pair port. CORPUS (the worker's run, all 35 at every round): bay-blubay, chain-bluchain, bay-pmbay complete as originally written; chain-yelchain and bay-yelbay complete at round 2, bay-purbay at round 5 (all three were short). NOT COMPLETE: bay-efbay and bay-pubay as originally written (complete at round 5 in their swept form): the corridor now works, but the south copy's west feeds need an underground under a neighbouring belt in a three-cell pocket and the search does not find it; under the old forced straight cell those routes ran as a parallel bundle. Eleven more entries keep their round with changed layouts. Round 1 lays fewer pieces in bays and chains: a lane partner now fails with its pair when the shared belt is removed for needing underground. STILL OPEN: the shut-box rule on groups with the player's route pieces; fluid groups (the same connector with a pipe is what the model implies); `_split` still reads a port's inside cell to decide whether the module's own belts carry the inside part; the router's lane readings still read the belt across a connector to choose a lane (four suites fail without). FOUND: a chest consumer inside a boxed module fed by a chest source at the top judges 0/s though the route is laid; the mirrored design judges complete. Suite here: 1943 tests OK. [Pass 55]
+- `8ce0f22` s, pass 56. PROPOSAL: a sentence added to A4. (1) Card 0037 is met: all five designs are back as written and complete at their rounds. bay-efbay and bay-pubay were short from a pass 55 fault, NOT a search limit (pass 55's "three-cell pocket" explanation was wrong): the search's box used to take in each port's stand-in cell; a connector stands on nothing, so a port's outside cell could fall outside the box. The cells either side of every connector now count. bay-ldsbay went from 4 not routed + 6 unresolved to 2 unresolved. Every other entry byte-identical. (2) The judge asymmetry: where no consumer of a net states a figure the judge had no sinks and read 0/s; they now take what comes; the design, its half turn and its mirror judge alike. NOT DONE, each a pass of its own: (a) boxed ports where the module's own belts do not carry the inside part whole are left UNCUT, so the group is laid whole across the box and the box is not shut there: 24 corpus entries have such crossings (every Literal cell and stack chain; bay-blubay 522, bay-ldsbay 484, bay-pubay 416, chain-bluchain 261 at round 5). Needs: cut every boxed port and read each inside part alone. (b) the lane readings still read the standing belt across a connector (the lane stop follows leftovers along the module's own line; which lanes a line's hands fill: a furnace line fills one lane of a port declared whole): the worker's verdict is that these need what stands, not the port's word. (c) fluid groups and groups with the player's route pieces under the shut-box rule. Suite here: 1945 tests OK. [Pass 56]
 
 ## Shape
 
@@ -4496,3 +4497,71 @@ limited).
 **Found, not fixed.** A chest consumer inside a boxed module fed from a chest source at the top
 (`Src` -> boxed `Dst`, both through `tests._judgekit`) judges "short, can carry 0/s" on both trees
 though the route is laid whole; the mirrored design is complete (the test designs were turned).
+
+## Pass 56: the corridor feeds, the mirror, what still looks across a port
+
+Brief: (1) bay-efbay and bay-pubay as written complete at round 5; (2) the two places that still
+look across a port; (3) the judge's mirror asymmetry; (4) the shut-box rule on seeded and fluid
+groups. Offline; no game; no git writes. Scratch `scratchpad\p56\` (`basetree`/`base` = HEAD
+`45120de` frozen and its corpus run, `aftertree`/`after` this pass, `cmp_after.txt`).
+
+**(1) Done: a pass 55 fault, not a pocket.** Pass 55's account of these two ("a three-cell pocket
+the search does not get out of") was WRONG. The cause: the search's bounds (`ground.pose`: the
+layout's entities and the groups' written ends, plus a margin of 8) used to take in the stand-in on
+each port's far cell; a connector stands on nothing, and a cut port is no end of the group as
+written, so a port's outside cell could fall outside the bounds and its route "cannot reach". The
+cells either side of every connector now count (`ground.pose`). Minimal design:
+`tests\test_router_p56_corridor.py` (four feeds from the west edge round a boxed module to its
+south ports, crossing; every outer part failed before, complete now; fails on the frozen tree).
+bay-efbay none -> 5, bay-pubay none -> 5: the five designs of card 0037 are all complete at their
+rounds as written.
+
+**(3) Done: the judge.** A net whose figure is on its driver and whose only consumer (inside a
+boxed module) states none judged "short, 0/s": the together test's sinks were the consumers with a
+figure, so there were none; a driver owed nothing gives without limit (`flow._wanted`), so the
+mirror passed. Where no consumer states a figure, the consumers take what comes
+(`judge.flow._together`). `tests\test_judge_p56_mirror.py`: the design, the same turned half round,
+and the mirror judge complete (fails on the frozen tree). PROPOSAL: a sentence at the end of A4.
+No corpus verdict changed from it.
+
+**(2) Not done: large; what it needs.**
+(a) `_split` reads a port's inside cell. From the outer side nothing is needed: at a boxed port the
+outer part ends at the connector whatever stands inside (M14 cuts every boxed port). What is read is
+for the INSIDE part: whether the module's own pieces carry it (then nothing is laid) or a hand from
+their line is missing (`_line_end`). That is the inside part reading its own side, not across. The
+far-side reading that does matter: where `_split` finds the inside not carried whole, it returns the
+group uncut and `_cut_modules` then leaves that boxed port uncut too (the skip "the player's piece
+there"), so the group is laid whole across the box (not shut, pass 44's form). Counted on the
+corpus (posing only, round 5): such uncut boxed crossings in 24 entries, every Literal cell and
+stack chain (bay-blubay 522, bay-ldsbay 484, bay-pubay 416, chain-bluchain 261, ...; 0 in the
+balancers, hourglasses, buses, sushi). The general form: cut every boxed port; read each inside part
+alone (as pass 44's kept-inside reading, `readings.part_carried`, but for the module's own pieces):
+carried -> nothing laid; not -> routed inside, its first piece being the module's piece on its own
+near cell where one stands. The declaration cannot say whether a Literal's belts carry the net (a
+layout fact of the module's own content). It changes how most bay/chain entries are posed: a pass
+of its own, with the corpus.
+(b) The lane readings across a connector (`lanes._across`). Tried without it: six tests of four
+suites fail. Each needs a standing belt, not the port's word: the H1 lane stop follows a net's
+leftovers along a module's own belt line from where they enter (the connector's lane comes from the
+declaration, but the line they ride is the module's standing belts); `_driver_lanes` /
+`_whole_belt_share` need which lanes a line's hands fill (a furnace line fills one lane of a port
+declared whole, bay-ldsbay's case: the declaration says whole belt); `shared_ends` needs it only
+because one of two lane nets at a rail cell's port is cut there (a connector) and the other is not
+(moved onto the module's belt by `_reduce`): with (a) both would be connectors on one edge, one key,
+and `_across` would go from there.
+
+**(4) Not done: large; what it needs.** Fluid groups: `_cut_modules` excludes them; the fluid
+router (`search\fluid_route.py`) ends a net at a stand-in pipe or a machine box, and its port form
+(`_port_end`, `port_edges` filtered on `pe.fluid`) reads the old sealed `flat.ports`. A pipe
+connector needs `Connector.fluid` set by `ends._connector` for fluid edge ports, `_port_end` reading
+the connector (the box on the near cell with one connection across), and the cut. Seeded groups: the
+story's i6m2/i7m3 failure (a part cut off seeds laying over a seed) is about the seeds going to the
+search under the group's name while the cut renames parts; not reproduced here this pass.
+
+**Corpus** (`base` -> `after`, every entry x round 1-5): bay-efbay none -> 5 (r5 1334 -> 1466
+pieces), bay-pubay none -> 5 (1866 -> 1859), bay-pmbay 4 -> 4 (1241 -> 1188 at r4), bay-ldsbay
+short both, better (r5: 4 not routed + 6 unresolved -> 0 + 2 unresolved; 1210 -> 1616 pieces).
+Every other entry byte-identical (layouts, verdicts, findings).
+
+**Suite**: 1945 tests, OK at the end (the test map regenerated after). Files: `fk\router\ground.py`,
+`fk\judge\flow.py`, `SPEC.md` (A4), two new tests, this section.
