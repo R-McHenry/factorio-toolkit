@@ -179,6 +179,7 @@ Decisions:
 - `ffc5790` s, pass 58: the corpus re-measured on a frozen copy of `9ca1da4`, one game at a time, and stored. 32 of 35 entries admitted (least share 95% or more at every consumer end). Every first complete round is the stored one except bay-yelbay, 4 to 2 (reason written). First measurements: bus-4-hand 100%, bus-4-routed 95.8%; bay-pubay and chain-puchain 0 to 102.8% and 100%. NOT ADMITTED, nothing stored: hourglass-32to32 (complete at round 3, but the game gives c23.fill 1.628 of 2.0 and c11.fill 1.872 where the judge says 2.0: 81.4%, was 98.3% on the old layout: A NEW JUDGE FAULT AT CONSUMER ENDS, C5); bay-redbay and bay-ldsbay (complete at no round, as before). Fell but admitted: hourglass-32to16 99.9 to 96.4, chain-rfchain 100.6 to 98.7. Oddities: hourglass-16to16 complete at rounds 3 and 5 but not 4; bus-4-routed at 3 and 4 but not 5. LIVE CHECKS, all pass: Refill and Drain hold their bands over stock 0,150,250,150,50,150 (low 100, high 200) and the gated hands follow; Duty 20 of 60 is exactly 20 on, 40 off; `scripts.alone` on a furnace cell with the pass-through input at 0 makes plates (pl_out 1.189 of 1.190). FOUND: `alone` asks 1.062 at a port whose rate was written 2.0 (its docstring says a given rate becomes the figure); any design using `Duty` gets a `wire-drivers` warning for the module's own adding wire. Test files for the live checks are proposed in the worker's notes, not yet written. [Pass 58]
 - `5a0ceab` s, pass 59, the queued faults. PROPOSALS: a sentence in L1 and one in M14. (1) Splitter settings have one form, the game's field names (`input_priority`, `output_priority`, `filter`): the judge reads them, the codec writes them, the read gives them back; the search's private `config` stays behind one crossing. Found on the way: no splitter the router laid ever had a priority (nothing fed the line that copied it). The judge does not model a splitter's `filter`. The story sets both forms; its `config` is now inert. (2) A hand from a line the module already has: one inserter, nothing else laid; the cause was that an inside part got hands only if EVERY machine end lacked one. (3) `Layout.with_entities` linear. (4) `fk.api.upgrades_in_place` (X11). (5) `widebal.py` reads balancers through the data set. Corpus byte-identical before and after (the worker's run). Two tests pinned to the stored chain-redchain layout were moved to its re-measured figures (133,852 raw units; 362,084 crude oil priced at 0). Suite here: 1962 tests OK. [Pass 59]
 - `ed0dade` s, pass 60. PROPOSAL: a clause added to O4. CORRECTION: the "new judge fault" on hourglass-32to32 that I reported from pass 58 was not one. The judge was right; the oracle measured a transient: a side-loaded branch was still filling at 0.5 plates/s when the measurement stopped at window 6, and from window 34 every end reads 2.000, the judge's figure. The oracle now holds a measurement while an item a consumer end lacks is still piling up in the layout (`FILL_SHARE` 0.5, a floor of 4 items: the worker's calls). hourglass-32to32 99.4% over 36 windows, admitted and stored; hourglass-32to16 98.6%. All 35 entries re-measured with the new rule: the rest as pass 58 had them. So 33 of 35 are admitted; bay-redbay and bay-ldsbay are complete at no round. Corpus routing byte-identical. Game fact: that layout takes about 34 game minutes to reach full rate. Live tests written and run once: Refill, Drain, Duty (3 pass); `alone` on a furnace cell (passes). `alone`: the code is right, the docstring was wrong: a written driver rate is what the port supplies, and the row's figure is the lesser of that and what the consumers draw (A4); docstring fixed. NOTED, not changed: O2 says the oracle supplies a driver at its written rate; it meters at the row's figure. Suite here: 1975 tests OK. An untracked `C:\fk\AGENTS.md` appeared at 05:27, written by neither this session nor its workers; left alone. [Pass 60]
+- `56edd77` s, passes 61 and 62 (one commit: they share SPEC.md). PROPOSALS: N2, N3, an F1 row, a Z9 sentence. ROUTER: bay-redbay and bay-ldsbay are complete at no round because of their DESIGNS, not the toolkit: redbay's gear makers are fed by the module's own single bulk inserter (2.712/s against 10.8-14.0 asked at full speed; three hands on every free cell would give 8.14); ldsbay's furnace cells drop onto one lane of an express belt (22.5/s against 22.80). Designs not edited. The two rounds failing above a passing one were router faults, fixed: lanes are counted at the named tier (the search counted 7.5/s whatever was named); a balance net with more than one belt end on each side is laid at two belts at least. hourglass-16to16 and bus-4-routed are complete at rounds 3, 4, 5; no other verdict changed; no stored layout affected. One assertion in test_promises_n4_balance replaced (splitter counts are now 3 and 3). JUDGE: a splitter's `filter` is modelled, the rule measured once in a game: the filter's item leaves only on the output_priority side (left where none is set), each item keeps its lane; a blocked filter side stops its whole LANE, so other items on that lane stop too (finding `filter-stops`). A layout with a filtered splitter is judged whole, not scoped. A filter side whose consumers merely draw less than arrives is not modelled. PLATFORM: `foundation_over_rule`, `foundation_laid`, `terrain.platform.with_foundation` built; 0 stubs. The removal of foundation under a thruster's rule is read from the prototype, not measured in a running game; the helpers are not in fk.api yet. JUDGE FAULTS AT ENDS in six entries: all one kind: the judge's figure equals the ask (A1-A3) and the routed game equals the design's own Lua-mode figure: the gap is the design's. Judge unchanged; what C5 should compare there is put to Rory as an intake. Oddity not looked into: bay-efbay's s1/s2 drivers draw 12-14% more routed than in Lua mode. Suite here: 1994 tests OK. [Passes 61, 62]
 
 ## Shape
 
@@ -4804,3 +4805,192 @@ the row's `supply`); the judge grades against that figure and the oracle meters 
 (`Oracle.supply`: a WRITTEN row's figure). `scripts/alone.py`'s docstring now says so. Seen, not
 changed: O2 says the oracle supplies a driver "at its written rate"; it meters at the row figure
 (the written rate cut to the draw). The consumers' figures are the same either way.
+
+## Pass 62: judge faults at ends, a splitter's filter, the platform stubs
+
+**1. The judge faults at ends that stood since pass 58 (C5).** Lua mode run again for the six
+entries (one private game at a time, `api.lua_mode`, scratchpad `p62\lua6.json`); the routed game
+is pass 60's (`p60\Q`). Items/s:
+
+| entry | end | asked | judge | Lua mode | routed game |
+|---|---|---|---|---|---|
+| bay-blubay | .f_gas_in (driver) | 105.772 | 105.772 | 97.444 | 97.557 |
+| bay-purbay | .s0n, .s0s (drivers) | 31.289 | 31.289 | 29.161 | 29.133 |
+| chain-bluchain | .coal_in (driver) | 2.472 | 2.472 | 2.289 | 2.261 |
+| chain-bluchain | .gas_in (driver) | 49.439 | 49.439 | 45.778 | 45.117 |
+| mod-redmod | .coal_in (driver) | 3.166 | 3.166 | 2.900 | 2.978 |
+| mod-redmod | .gas_in (driver) | 63.324 | 63.324 | 58.000 | 59.481 |
+| bay-efbay | .out (consumer) | 0.950 | 0.950 | 0.733 | 0.722 |
+| bay-efbay | .f_gas_in (driver) | 157.823 | 157.823 | 45.778 | 45.778 |
+| bay-efbay | .s0n, .s0s (drivers) | 3.946 | 3.946 | 1.144 | 1.200 |
+| bay-efbay | .s1n, .s1s (drivers) | 6.633 | 6.633 | 4.683 | 5.333 |
+| bay-efbay | .s2n, .s2s (drivers) | 18.539 | 18.539 | 15.450 | 17.367 |
+| smelter-stack | ore3.take (driver) | 2.500 | 2.500 | 2.300 | 2.294 |
+
+Found: the three kinds are one. At every one of these ends the judge's figure is the ask (the
+route carries it), and the routed game is the design's own figure (Lua mode) within the judge
+tolerance, but for bay-efbay's s1/s2 drivers, where the routed game draws 12-14% MORE than Lua
+mode. So the gap is the design's, not the route's or the lane physics'. The judge follows the
+spec here: an ask is a capacity at nominal speed (A1, A2), there is one ask table and no other
+figure grades (A3), a driver's figure is the lesser of its output and the net's need, the need
+being the consumers' figures (P1, A4). What C5 compares at an end the design itself does not make
+or draw at its ask is not said: C5 assumes the oracle drives each end at its ask, and it cannot
+where the machines run below nominal. Nothing changed in the judge for item 1; a question for the
+owner (below). The efbay s1/s2 drivers drawing more in the routed game than in Lua mode is a
+second, separate reading (stock held on the route's belts, or Lua mode moving less than the
+machines take): not looked into.
+
+Question for the owner (C5 at an end the design does not reach its ask), options:
+- (a) compare the judge's figure capped at the design's own Lua-mode figure (min(judge, Lua))
+  against the routed game, as C1 takes the design's capacity out of a score. All the faults above
+  go except efbay s1/s2 (the game above Lua mode); a route that carries less than the design makes
+  is still caught. Code: `fk/corpus/run.judge_accuracy` given the Lua figures; nothing in the
+  judge.
+- (b) compare only at ends where Lua mode makes its ask (within C7's short-by-design mark); the
+  others listed as short by design, not compared. Every fault above goes, efbay's drivers too;
+  those ends are then never checked.
+- (c) cut the ask table to what the design draws (a cap carried back through machines from the
+  ends): A2, A3 and P1 change, the router sizes to it, verdicts move everywhere. The judge's
+  figure would then meet the game. Heavy; Lua mode cannot be used for it (A3: the table is made
+  before routing, without a game).
+- (d) leave it: C5 says such an end's gap is the design's and is reported beside, not as a fault.
+
+**2. A splitter's `filter` (F1, L1).** Not among the measured rows, so measured once in a
+private game (`C:\fk\.game\p62`, oracle scenario, own ports, stopped by its pid; script
+`p62\splitmeas.py`): five splitters fed by fast inserters from infinity chests, iron and copper
+plates, 10800 ticks, outputs into steel chests by bulk inserters. A: filter iron, priority left,
+both on one lane: left 423 iron / 0 copper, right 0 / 426; each item kept its lane. B: the same
+with the left output a dead end: right stopped at 57 copper and stayed (the iron waiting at the
+splitter stops its lane, copper behind it too). C: left a dead end, iron on the right lane and
+copper on the left: copper ran on, 426. D: priority right: iron right, copper left. E: filter and
+no output priority (the game reports `none`): iron 423 left, copper 425 right and 1 left (at the
+start). The rule (F1 row added): the filter's item goes out only on the `output_priority` side
+(left where none is set), every other item only on the other, each keeping its lane; where
+nothing on the filter's side takes its item it waits and stops its lane behind it, the other lane
+running on. Judge: `carriers.splitter_filter` reads the attribute (the blueprint's JSON or plain
+text); `lanes._sorts` marks each edge out of a filtered splitter `("only"|"but", item)`
+(`LaneEdge.items`, side by `lanephys.filter_side`); `lanes.lets` is read by the max-flow
+(`flow._solve`, the net's items carried on `usable`'s `Usable` set), the reach test (per item on a
+sushi net, N10), the balance spread and the leak trace; `lanes.stopped` gives each filtered
+splitter lane whose item comes from a driver and, from the filter's side, reaches nothing that
+takes it (a consumer of it, or a chest, which takes any item: a leak, not a stop): `usable` leaves
+it out for every net, the leak trace passes nothing on from it, and the judge says
+`filter-stops` naming the splitter, lane and item. A layout holding a filtered splitter is read
+whole, not scoped (`scope._sorts`), since a stop reads the item's consumers wherever they stand.
+Decided: a stop is only the dead-end case; a filter side whose consumers draw less than comes
+also backs up in the game, which the judge, a capacity reading, does not model. Tests
+`tests/test_judge_p62_splitter_filter.py` (8). The router does not lay filters and was not
+touched.
+
+**3. The stub (`facts/platform.foundation_over_rule`).** Built from facts already read: the
+thruster's and collector's tile rules in `platform.json` carry `remove_on_collision: true`, so
+foundation laid on a rule's empty cells removes the entity: `foundation_over_rule` gives
+`("removed", cells)` (`"refused"` for a rule without the field, the prototype default; no entity
+read has one), `removes_on_collision`, `removed_by_foundation` over standing rows. The island
+rule as `foundation.lua` has it (`facts/platform.foundation_laid`: a cell asked is laid when a
+chain of side cells joins it to standing foundation, else an island), and
+`terrain/platform.with_foundation(terrain, cells)` -> (the ground after, islands), so a script can
+hand `check_ground` the ground a paste leaves. SPEC Z9: one sentence. Not measured: the removal in
+a running game (a read for `tools/read_platform.py`: a thruster standing, then foundation laid by
+tile ghost and by a paste into its exhaust; record removed or refused). Not done (not this pass's
+files): `fk.api` names for the three, and `check_ground` reading the paste's foundation itself.
+`python tools/promises.py`: 267 placed, 0 stubs. Tests `tests/test_facts_p62_platform.py` (9).
+
+**Line endings.** Files edited by Python text-mode writes came out CRLF on this laptop; every
+file touched was put back to LF (`fk\judge\flat.py`, `shortfall.py`, `table.py` were CRLF in the
+working tree before and are LF now, the same text: `.gitattributes` says eol=lf).
+
+## Pass 61: the two bays that complete at no round; two non-monotone rounds
+
+Offline; no game; no git. Scratch `scratchpad\p61\` (`basetree` = HEAD `6f9d3c5` frozen, its run
+`base` byte-identical to pass 59's `after`; `aftertree` = basetree with this pass's `fk\router`,
+run `after`; `dbg\` the probes: `one.py` one entry at one round, `retier_judge.py` a routed layout
+with the toolkit's belt pieces swapped to a tier and judged at a round, `asks.py` the ask table).
+
+**bay-redbay: (a), the design.** Round 5 short at the twelve gear makers' `g.feed` (net c1/fep,
+c2/fep, part `sN/k/a_fe`): asked 14.02/s (s1's cells) and 10.79/s (s2's), "the route can carry
+2.712/s". The gear maker's iron hand is the module's own: `ents/sci_cell.ent` places one
+`bulk-inserter` `fe_g` at (4,6) W from the west belt into the gear maker; 2.712/s is one bulk
+inserter's belt-to-machine rate at research none; the router laid no inserter in the bay (M14:
+an end its own hand serves from the module's line is carried). Even with every cell beside the
+maker on the iron belt's side ((4,4), (4,5), (4,6); iron is on the west belt alone, the beacon b2
+holds x 0-2 there) three bulk hands carry 8.14/s < 10.79 < 14.02. The asks are A2's full speed of
+an interior machine; the owner took the measured rate (2.3/s) off that port (entry reason
+2026-12-13). Not (c): the game moves less through `fe_g` than the judge allows, not more (the
+gear maker draws what the two pack makers take, 1.2-2.28/s by Lua mode); the 95.8% at out_a/out_b
+is the outputs' asks, not the gear feed.
+
+**bay-ldsbay: (a), the design.** Round 5 short at c1/sa/14/f.feed and c2/sa/14/f.feed: 0.9916 of
+1.295/s; net cN/fe1 (`fea[0].pl_out -> sa[0].ore_in`) carries 22.5 of 22.80/s asked. The ask table:
+fe1's consumer (the steel line, 15 furnaces at full speed) 22.80/s; the iron line's driver figure
+22.80 (its own full speed 26.92). The iron line's own pieces put every plate on one lane: each
+FurnCell's `take: bulk-inserter 8,0 W` drops onto the far (east) lane of its belt x=9 heading S,
+so the Stack of 13 carries all its plates on one express lane, 22.5/s, inside the module, before
+any toolkit piece. Short 0.30/s (1.3%), landing on the last steel furnace of each chain. Not (c):
+a lane's 22.5/s is the game's; in the game the LDS cells draw less steel than 15 furnaces at full
+speed make, so the end `out` reads 99.3%.
+
+**hourglass-16to16 round 4 (fast named): a FAULT, fixed.** Rounds 3 and 5 complete, 4 short
+(c15.fill 1 of 1.4/s; "the net's route carries 22/s of 22.4 ... at capacity at ~plates/b0").
+Round 3 (lowest tier) is two belts by N2 (22.4 > 15); round 4 one fast belt (22.4 <= 30); round 5
+one express belt with 22.5/s a lane. Cause: the search counted every belt's lanes at the lowest
+tier's 7.5/s (`route._lane_cap`, the LaneJob's `cap`), whatever tier was named. A net filling
+both lanes evenly (`lanesearch._full_lanes`) first masks a lane past `cap`; once both lanes were
+past 7.5/s both were "full", the mask was none, and the rest of the drivers attached anywhere:
+eleven hands on one lane, 15.4/s of a fast lane's 15 (N2 says the two lanes fill evenly). Proof a
+route exists: round 3's layout with its pieces made fast judges complete at round 4. Fix: every
+net's `NetSpec.lane_cap` is one lane of the named tier (`lanes.pose`; it was set only for wide
+nets, for the ribbons), `route.jobs` hands {net: lane} to the search (`RouteCtx.lane_caps`, a lane
+pair at the faster of its two), and `_lane_cap(cat, net, ctx)` reads it at the LaneJob's `cap`
+(`lanejob.thru_of`, `_plain`, `_asked`). `_lane_asks` (which nets balance over both lanes) still
+reads the lowest tier's lane: more nets balanced, as N2 asks. Rounds 1-3 name no tier: unchanged.
+
+**bus-4-routed round 5 (express named): a router limit, fixed (a decision for the owner).** Rounds
+3 and 4 complete, 5 "unrouted c0: c0:p4: nowhere to start from". The joined net's inside part p4
+(the bus's `balance belt` net: four belts in at row 21, four out, 45/s asked) is 2*ceil(45/30) =
+two belts at fast, one belt at express (45/45, N2's rounding exact). On one belt there is no
+balancer (N3 joins belts of a net of more than one), and the lane search lays a `balance` net no
+splitter (`lanejob.build`, NetJob.even -> branch False), so its tree reached one output, (11,3),
+and had no start for the next. Letting it lay splitters there (tried) gave an uneven tree, "shares
+differ 1/8 ... 1/2", and lanes over capacity: one belt is no way to lay this net. Proof a route
+exists: round 4's layout with its pieces made express judges complete at round 5. Fix
+(`lanes.pose`, `_belt_ends_apart`): where width is in the effort, a `balance` net with more than
+one belt end among its drivers and more than one among its consumers is two belts at least
+(width 4), joined by a balancer, even where its flow fits one belt. SPEC N3: one sentence;
+N2: "each lane counted at what a lane of that tier carries".
+
+**Different asks, said plainly.** Rounds 4 and 5 name one tier each, not supersets; both failures
+were still the router's (a route exists at the failing round's tier, shown by retiering the lesser
+round's layout), not of the ask.
+
+**Corpus** (`base` -> `after`, all 35 entries x rounds 1-5, 6 processes, 492 s): verdicts changed
+only hourglass-16to16 r4 short -> complete (rounds 3,4,5 now all complete) and bus-4-routed r5
+short -> complete (3,4,5). First complete rounds: none changed, so no entry.txt round. Layouts
+changed, verdict the same (complete), round 4/5 only: hourglass-16to16 r5 (119 -> 128 toolkit
+pieces), hourglass-24to24 r4 254 -> 205, r5 211 -> 205, hourglass-32to16 r4 356 -> 361, r5 320 ->
+271, hourglass-32to32 r4 354 -> 352, r5 324 -> 261; bus-4-routed r5 24 -> 78, hourglass-16to16 r4
+119 -> 128. Every other layout byte-identical. No stored layout changed (each entry's stored
+layout is its stated round's, all round 3 or lower among these): nothing to re-measure.
+
+**Tests**: `tests\test_router_p61_named_lane.py` (hourglass-16to16 and bus-4-routed complete at
+rounds 3-5; `_lane_cap` named else lowest).
+`tests\test_promises_n4_balance.py` `test_N3_the_default_word_uses_the_plain_balancer` asserted the
+plain route has fewer splitters than the `balance lane` route (3 vs 3 now: the plain 2-belt
+balancer plus two dealing splitters where there was one, both complete); replaced by the exact
+check: b2-mix stands whole in the mix route and not in the plain one, and b2 stands whole in the
+plain one (passes on both trees).
+
+**Suite** (live tree, with the other worker's judge edits in it): 1994 tests, 1 error, 57 skipped,
+after `tools\test_map.py`. The error is `test_sushi ... test_N10_an_item_no_consumer_takes_is_not_joined`
+(`fk\judge\reach.py` `_sorting` reads `lg.out`, which the test's stub LG lacks): the other worker's
+edit; it passes with this pass's router over the frozen judge.
+
+**Corpus** (all 35 entries, rounds 1-5, 171 tasks, 6 processes, `p59\run.py`; base: a copy of
+the live `fk` with this pass's judge edits undone by `p62\revert.py`, after: the live `fk`, both
+over a frozen copy of `corpus` in `p62\corpus_frozen`; 453 s and 419 s): byte-identical, every
+layout, verdict and finding (`p59\bytecmp.py`: 171/171 rounds, 0 differ). No corpus splitter has a
+filter, so no edge sorts and no lane stops.
+
+**Suite** (`python -m unittest discover -s tests -t .`): 1994 tests OK, 57 skipped, 105 s (it
+holds the other worker's tests too). One error on the first run, `test_sushi`'s stand-in lane
+graph has no `out`: `reach._sorting` reads it with `getattr`. Test map and API doc regenerated.
