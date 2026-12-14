@@ -1,38 +1,19 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
-# SCORE 98.5% (the least share of Lua mode at its consumer ends, one `score` line each), complete at
-# round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
-# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
-# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
-# or rose against these by more than 2%.
-# Stored under the owner's rule: the design makes 77% of its ask in Lua mode (out 0.733 of 0.95/s)
-# and the route carries 98.5% of that (0.722/s). Complete at round 4 again today (no round was
-# complete in oracle pass 19, with c1/ga/0 n.feed and s.feed 'can carry 3.64 of 6/s'); the layout
-# stored is today's round 4. The drivers carry no rate, so the judge's figures at them are what the
-# route can carry at full speed and the oracle supplies them freely: the gaps at the drivers and at
-# out (the judge's 0.95 is the ask) follow from that and from short by design, not from the route.
-# Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
-# modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
-# (`@m.fluid1`/`@m.fluid2`), their `fluid` and `fx` parameters gone (M39); the plastic cell's net
-# names the inlet each plant used (m1.fin1, m2.fin2), the other is in no net. Elaborated before and
-# after: the same entities, ports and nets (ports renamed where said).
-# A test of the router: first complete at round 4; 298 nets (10 at the top level); box 12432 cells
-# (the design's stated area), 81% of them free before routing, the route laid 1136 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-efbay` and the figures driver), force research
-# all: complete at round 4; steady after 16 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): f_gas_in 157.823: 157.823 / 45.778 /
-# 44.667; out 0.950: 0.950 / 0.733 / 0.722; s0n 3.946: 3.946 / 1.144 / 1.133; s0s 3.946: 3.946 /
-# 1.144 / 1.133; s1n 6.633: 6.633 / 4.683 / 4.756; s1s 6.633: 6.633 / 4.683 / 4.756; s2n 18.539:
-# 18.539 / 15.450 / 17.383; s2s 18.539: 18.539 / 15.450 / 17.383; s3n 6.500: 6.500 / 6.511 / 6.483;
-# s3s 6.500: 6.500 / 6.511 / 6.483.
-# Least share 98.5% (consumer ends against Lua mode).
-# Judge faults at ends (C5, 5%): f_gas_in judge 157.823, oracle 44.667; out judge 0.950, oracle
-# 0.722; s0n judge 3.946, oracle 1.133; s0s judge 3.946, oracle 1.133; s1n judge 6.633, oracle
-# 4.756; s1s judge 6.633, oracle 4.756; s2n judge 18.539, oracle 17.383; s2s judge 18.539, oracle
-# 17.383.
-# Short by design at 95% (reported only, no condition): asks 0.95/s, the design makes 0.7333/s in
-# Lua mode (77.2%, under 95%).
-# `fk corpus` line (on the stored figures): bay-efbay: complete at round 4, score 98.5% (least
-# share) (as stored, 98.5%).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research all: SCORE 98.5% (the least share of Lua mode at its consumer ends,
+# one `score` line each), complete at round 5; the routed layout has 2455 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .out 0.950: 0.950 / 0.733 /
+# 0.722.
+# Judge faults at ends (C5): .f_gas_in judge 157.823, oracle 45.778; .out judge 0.950, oracle 0.722;
+# .s0n judge 3.946, oracle 1.200; .s0s judge 3.946, oracle 1.200; .s1n judge 6.633, oracle 5.333;
+# .s1s judge 6.633, oracle 5.333; .s2n judge 18.539, oracle 17.367; .s2s judge 18.539, oracle
+# 17.367.
+# The design is short by design at .out (asks 0.95/s, Lua mode 0.733/s, C4): the judge grades the
+# ask there and its drivers at the full-speed asks of what they feed (A2), while the game meters
+# what the short design draws; the same faults stood at the last measurement.
 source design.fk
 layout layout.fkp
 research all
@@ -49,3 +30,4 @@ reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
 reason 2026-12-13 | its round 4 -> 5 | pass 44 (card 0026 and the coordinator): round 4 names red, round 5 names express; routed offline, the first complete round is now 5 (was 4); the stored layout and score are as they were (not re-measured)
 reason 2026-12-14 | the 2026-12-14 change taken back: the design as it was written | a port is a connector on the boundary, taking no tile on either side (the owner, 2026-12-14; pass 55): the routes between ports need no extra row or corridor
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 5 on a frozen copy of 9ca1da4 (2455 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 98.5% (was 98.5%)

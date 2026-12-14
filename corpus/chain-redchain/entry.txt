@@ -1,25 +1,13 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
-# SCORE 95.7% (the least share of Lua mode at its consumer ends, one `score` line each), complete at
-# round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
-# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
-# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
-# or rose against these by more than 2%.
-# Stored under the owner's rule, as in oracle pass 19 and on the code after the lane-pair work
-# (router pass 18): complete at round 4, the same layout; the twelve gear makers ask their full
-# speed (A2), no rate written; the route gives 95.7% of Lua mode (red 7.967 of 8.328/s). Source
-# rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
-# modules = $p` (M38). Elaborated before and after: the same entities, ports and nets (ports renamed
-# where said).
-# A test of the router: first complete at round 4; 89 nets (5 at the top level); box 2226 cells (the
-# design's stated area), 59% of them free before routing, the route laid 92 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus chain-redchain` and the figures driver), force
-# research all: complete at round 4; steady after 6 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): cu_in 6.000: 6.000 / 6.000 / 6.000; fe_in
-# 9.678: 9.678 / 9.678 / 9.678; red 8.333: 8.333 / 8.328 / 7.967.
-# Least share 95.7% (consumer ends against Lua mode).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research all: SCORE 95.9% (the least share of Lua mode at its consumer ends,
+# one `score` line each), complete at round 5; the routed layout has 464 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .red 8.333: 8.333 / 8.328 /
+# 7.983.
 # No judge fault at the ends (C5).
-# `fk corpus` line (on the stored figures): chain-redchain: complete at round 4, score 95.7% (least
-# share) (as stored, 95.7%).
 source design.fk
 layout layout.fkp
 research all
@@ -27,9 +15,10 @@ round 5
 game 2.1.27
 digest 8d25f2586b7aef2e
 own .red 8.3278
-score .red 0.9566
+score .red 0.9586
 reason 2026-12-13 | round None to 4 | complete first at round 4 today
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 95.7%)
 reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
 reason 2026-12-13 | its round 4 -> 5 | pass 44 (card 0026 and the coordinator): round 4 names red, round 5 names express; routed offline, the first complete round is now 5 (was 4); the stored layout and score are as they were (not re-measured)
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 5 on a frozen copy of 9ca1da4 (464 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 95.9% (was 95.7%)

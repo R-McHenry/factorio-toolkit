@@ -1,23 +1,15 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
-# none: SCORE 98.7% (the least share of Lua mode at its consumer ends, one `score` line each),
-# complete at round 2. Part 12 as the owner answered it (scores pass 32): no threshold; each
-# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
-# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
-# score that fell or rose against these by more than 2%.
-# Stored as in oracle pass 19 (the same layout, round 2). ore3.take judge 2.5 / oracle 2.294 is
-# the full-speed-ask case: the ore net asks the furnaces' nominal 7.5/s while box1 caps them at
-# 7.2/s.
-# A test of the router: first complete at round 2; 72 nets (3 at the top level); box 574 cells (the
-# routed layout's bounds), 61% of them free before routing, the route laid 77 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus smelter-stack` and the figures driver), force
-# research none: complete at round 2; steady after 19 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): box1.fill 7.200: 7.200 / 7.272 / 7.178;
-# coal1.take 0.540: 0.540 / 0.539 / 0.539; ore1.take 2.500: 2.500 / 2.494 / 2.500; ore2.take 2.500:
-# 2.500 / 2.489 / 2.500; ore3.take 2.500: 2.500 / 2.300 / 2.294.
-# Least share 98.7% (consumer ends against Lua mode).
-# Judge faults at ends (C5, 5%): ore3.take judge 2.500, oracle 2.294.
-# `fk corpus` line (on the stored figures): smelter-stack: complete at round 2, score 98.7% (least
-# share) (as stored, 98.7%).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research none: SCORE 98.7% (the least share of Lua mode at its consumer ends,
+# one `score` line each), complete at round 2; the routed layout has 225 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): box1.fill 7.200: 7.200 / 7.272 /
+# 7.178.
+# Judge faults at ends (C5): ore3.take judge 2.500, oracle 2.294.
+# ore3.take judge 2.5 / oracle 2.294 is the full-speed-ask case that stood before: the ore net asks
+# the furnaces' nominal 7.5/s while box1 caps them at 7.2/s.
 source design.fk
 layout layout.fkp
 research none
@@ -35,3 +27,4 @@ reason 2026-12-13 | round 4 to 2, re-admitted | the judge's busy-lane rule now g
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.7%)
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
 reason 2026-12-14 | SmeltPair's north and south feed edges given their own port names (ore_n_*, fuel_n_*, ore_s_*, fuel_s_*), the nets and the Stack's along= renamed with them | the two edges' ports had one name and only the last written stood, so the north line had no port; shown by the shut box (M14, M16: port-twice); asks unchanged, complete from round 2 as before; stored layout and score stale
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 2 on a frozen copy of 9ca1da4 (225 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 98.7% (was 98.7%)

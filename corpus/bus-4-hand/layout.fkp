@@ -1,0 +1,143 @@
+fkp 3 design
+area box 0,0,17,21
+inst bus module origin 6,0 rot 0 box 0,0,5,21
+inst bus/c literal origin 6,0 rot 0
+inst bus/m0 module origin 7,21 rot 3
+inst bus/m1 module origin 8,21 rot 3
+inst bus/m2 module origin 9,21 rot 3
+inst bus/m3 module origin 10,21 rot 3
+inst bus/wide module origin 7,21 rot 3
+net bus/a0
+net bus/a1
+net bus/a2
+net bus/a3
+net bus/b0
+net bus/b1
+net bus/b2
+net bus/b3
+net bus/bus
+net bus/m0/m
+net bus/m1/m
+net bus/m2/m
+net bus/m3/m
+net bus/w0
+net bus/w1
+net bus/w2
+net bus/w3
+net bus/wide/m
+net c0
+net c1
+net c2
+net c3
+net f0a
+net f0b
+net f1a
+net f1b
+net f2a
+net f2b
+net f3a
+net f3b
+e bus/c/1 transport-belt 7,21
+e bus/c/2 transport-belt 8,21
+e bus/c/3 transport-belt 9,21
+e bus/c/4 transport-belt 10,21
+e bus/c/5 transport-belt 7,6
+e bus/c/6 transport-belt 8,6
+e bus/c/7 transport-belt 9,6
+e bus/c/8 transport-belt 10,6
+e bus/c/9 transport-belt 7,7
+e bus/c/10 transport-belt 8,7
+e bus/c/11 transport-belt 9,7
+e bus/c/12 transport-belt 10,7
+e bus/c/13 transport-belt 7,8
+e bus/c/14 transport-belt 8,8
+e bus/c/15 transport-belt 9,8
+e bus/c/16 transport-belt 10,8
+e bus/c/17 splitter 8,9
+e bus/c/18 splitter 10,9
+e bus/c/19 transport-belt 7,10
+e bus/c/20 underground-belt 8,10 ug=out
+e bus/c/21 underground-belt 9,10 ug=out
+e bus/c/22 transport-belt 10,10
+e bus/c/23 transport-belt 7,11
+e bus/c/24 transport-belt 8,11 W
+e bus/c/25 transport-belt 9,11 E
+e bus/c/26 transport-belt 10,11
+e bus/c/27 splitter 9,12
+e bus/c/28 transport-belt 7,13 E
+e bus/c/29 transport-belt 8,13
+e bus/c/30 transport-belt 9,13
+e bus/c/31 transport-belt 10,13 W
+e bus/c/32 transport-belt 7,14
+e bus/c/33 underground-belt 8,14 ug=in
+e bus/c/34 underground-belt 9,14 ug=in
+e bus/c/35 transport-belt 10,14
+e bus/c/36 transport-belt 7,15
+e bus/c/37 splitter 9,15
+e bus/c/38 transport-belt 10,15
+e bus/c/39 splitter 8,16
+e bus/c/40 splitter 10,16
+e bus/c/41 transport-belt 7,17
+e bus/c/42 transport-belt 8,17
+e bus/c/43 transport-belt 9,17
+e bus/c/44 transport-belt 10,17
+e bus/c/45 transport-belt 7,18
+e bus/c/46 transport-belt 8,18
+e bus/c/47 transport-belt 9,18
+e bus/c/48 transport-belt 10,18
+e bus/c/49 transport-belt 7,19
+e bus/c/50 transport-belt 8,19
+e bus/c/51 transport-belt 9,19
+e bus/c/52 transport-belt 10,19
+e bus/c/53 transport-belt 7,20
+e bus/c/54 transport-belt 8,20
+e bus/c/55 transport-belt 9,20
+e bus/c/56 transport-belt 10,20
+e bus/c/57 transport-belt 7,5
+e bus/c/58 transport-belt 8,5
+e bus/c/59 transport-belt 9,5
+e bus/c/60 transport-belt 10,5
+e bus/c/61 splitter 7,4
+e bus/c/62 transport-belt 8,4
+e bus/c/63 transport-belt 9,4
+e bus/c/64 splitter 11,4
+e bus/c/65 transport-belt 6,3 W
+e bus/c/66 transport-belt 7,3
+e bus/c/67 transport-belt 8,3
+e bus/c/68 transport-belt 9,3
+e bus/c/69 transport-belt 10,3
+e bus/c/70 transport-belt 11,3 E
+e bus/c/71 transport-belt 8,2
+e bus/c/72 transport-belt 9,2
+e bus/c/73 splitter 8,1
+e bus/c/74 splitter 10,1
+e bus/c/75 transport-belt 7,0 W
+e bus/c/76 transport-belt 6,0 W
+e bus/c/77 transport-belt 8,0
+e bus/c/78 transport-belt 9,0
+e bus/c/79 transport-belt 10,0 E
+e bus/c/80 transport-belt 11,0 E
+e ~c0/b0 transport-belt 5,3 W net=c0
+e ~c0/b1 transport-belt 4,3 W net=c0
+e ~c0/b2 transport-belt 3,3 W net=c0
+e ~c0/b3 transport-belt 2,3 W net=c0
+e ~c0/b4 transport-belt 1,3 W net=c0
+e ~c0/b5 transport-belt 0,3 W net=c0
+e ~c0/p1.b0 transport-belt 5,0 W net=c0
+e ~c0/p1.b1 transport-belt 4,0 W net=c0
+e ~c0/p1.b2 transport-belt 3,0 W net=c0
+e ~c0/p1.b3 transport-belt 2,0 W net=c0
+e ~c0/p1.b4 transport-belt 1,0 W net=c0
+e ~c0/p1.b5 transport-belt 0,0 W net=c0
+e ~c0/p2.b0 transport-belt 12,0 E net=c0
+e ~c0/p2.b1 transport-belt 13,0 E net=c0
+e ~c0/p2.b2 transport-belt 14,0 E net=c0
+e ~c0/p2.b3 transport-belt 15,0 E net=c0
+e ~c0/p2.b4 transport-belt 16,0 E net=c0
+e ~c0/p2.b5 transport-belt 17,0 E net=c0
+e ~c0/p3.b0 transport-belt 12,3 E net=c0
+e ~c0/p3.b1 transport-belt 13,3 E net=c0
+e ~c0/p3.b2 transport-belt 14,3 E net=c0
+e ~c0/p3.b3 transport-belt 15,3 E net=c0
+e ~c0/p3.b4 transport-belt 16,3 E net=c0
+e ~c0/p3.b5 transport-belt 17,3 E net=c0

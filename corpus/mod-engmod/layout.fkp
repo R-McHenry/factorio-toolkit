@@ -205,19 +205,24 @@ inst st/8/c literal origin 44,8 rot 0
 inst st/8/f module origin 50,9 rot 0 box -1,-1,1,1
 inst st/8/f/m literal origin 50,9 rot 0
 net e1/0/o
-net e1/0/x
+net e1/0/x_a
+net e1/0/x_b
 net e1/0/z
 net e1/1/o
-net e1/1/x
+net e1/1/x_a
+net e1/1/x_b
 net e1/1/z
 net e1/2/o
-net e1/2/x
+net e1/2/x_a
+net e1/2/x_b
 net e1/2/z
 net e1/3/o
-net e1/3/x
+net e1/3/x_a
+net e1/3/x_b
 net e1/3/z
 net e1/4/o
-net e1/4/x
+net e1/4/x_a
+net e1/4/x_b
 net e1/4/z
 net e1/mate0.0
 net e1/mate0.1
@@ -231,17 +236,25 @@ net e1/mate2.0
 net e1/mate2.1
 net e1/mate2.2
 net e1/mate2.3
+net e1/mate3.0
+net e1/mate3.1
+net e1/mate3.2
+net e1/mate3.3
 net e2/0/o
-net e2/0/x
+net e2/0/x_a
+net e2/0/x_b
 net e2/0/z
 net e2/1/o
-net e2/1/x
+net e2/1/x_a
+net e2/1/x_b
 net e2/1/z
 net e2/2/o
-net e2/2/x
+net e2/2/x_a
+net e2/2/x_b
 net e2/2/z
 net e2/3/o
-net e2/3/x
+net e2/3/x_a
+net e2/3/x_b
 net e2/3/z
 net e2/mate0.0
 net e2/mate0.1
@@ -252,6 +265,9 @@ net e2/mate1.2
 net e2/mate2.0
 net e2/mate2.1
 net e2/mate2.2
+net e2/mate3.0
+net e2/mate3.1
+net e2/mate3.2
 net ea
 net eb
 net fe/0/o
@@ -744,142 +760,137 @@ e st/8/c/6 express-transport-belt 53,10 S
 e st/8/c/feed inserter 48,10 W
 e st/8/c/take inserter 52,8 W
 e st/8/f/m/m electric-furnace 50,9 recipe=steel-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
-e ~ea/b0 transport-belt 21,35 S net=ea
-e ~ea/b1 transport-belt 21,36 S net=ea
-e ~ea/b2 transport-belt 21,37 S net=ea
-e ~ea/b3 transport-belt 21,38 S net=ea
-e ~ea/b4 transport-belt 21,39 S net=ea
-e ~eb/u0 underground-belt 10,35 S net=eb ug=in
-e ~eb/u1 underground-belt 10,39 S net=eb ug=out
-e ~fe_/b0 transport-belt 57,39 net=fe_
-e ~fe_/b1 transport-belt 57,37 net=fe_
-e ~fe_/b2 transport-belt 57,36 net=fe_
-e ~fe_/b3 transport-belt 57,35 net=fe_
-e ~fe_/b4 transport-belt 58,37 E net=fe_
-e ~fe_/b5 transport-belt 59,37 E net=fe_
-e ~fe_/b6 transport-belt 60,37 E net=fe_
-e ~fe_/b7 transport-belt 61,37 E net=fe_
-e ~fe_/b8 transport-belt 62,37 E net=fe_
-e ~fe_/b9 transport-belt 63,37 E net=fe_
-e ~fe_/b10 transport-belt 64,37 E net=fe_
-e ~fe_/b11 transport-belt 65,37 E net=fe_
-e ~fe_/b12 transport-belt 66,37 E net=fe_
-e ~fe_/b13 transport-belt 67,37 net=fe_
-e ~fe_/b14 transport-belt 67,36 net=fe_
-e ~fe_/b15 transport-belt 67,35 net=fe_
-e ~fe_/s0 splitter 58,38 net=fe_
-e ~fep/b0 fast-transport-belt 73,35 S net=fep
-e ~fep/b1 fast-transport-belt 73,36 W net=fep
-e ~fep/b2 fast-transport-belt 72,36 W net=fep
-e ~fep/b3 fast-transport-belt 71,36 W net=fep
-e ~fep/b4 fast-transport-belt 70,36 W net=fep
-e ~fep/b5 fast-transport-belt 69,36 W net=fep
-e ~fep/b6 fast-transport-belt 62,36 W net=fep
-e ~fep/b7 fast-transport-belt 61,36 W net=fep
-e ~fep/b8 fast-transport-belt 48,36 W net=fep
-e ~fep/b9 fast-transport-belt 47,36 W net=fep
-e ~fep/b10 fast-transport-belt 46,36 W net=fep
-e ~fep/b11 fast-transport-belt 45,36 net=fep
-e ~fep/b12 fast-transport-belt 45,35 W net=fep
-e ~fep/b13 fast-transport-belt 37,35 W net=fep
-e ~fep/b14 fast-transport-belt 36,35 net=fep
-e ~fep/b15 fast-transport-belt 27,34 W net=fep
-e ~fep/b16 fast-transport-belt 26,34 S net=fep
-e ~fep/b17 fast-transport-belt 26,35 W net=fep
-e ~fep/b18 fast-transport-belt 25,35 net=fep
-e ~fep/s0 fast-splitter 38,34 W net=fep
-e ~fep/u0 fast-underground-belt 68,36 W net=fep ug=in
-e ~fep/u1 fast-underground-belt 63,36 W net=fep ug=out
-e ~fep/u2 fast-underground-belt 60,36 W net=fep ug=in
-e ~fep/u3 fast-underground-belt 55,36 W net=fep ug=out
-e ~fep/u4 fast-underground-belt 54,36 W net=fep ug=in
-e ~fep/u5 fast-underground-belt 49,36 W net=fep ug=out
-e ~fep/u6 fast-underground-belt 44,35 W net=fep ug=in
-e ~fep/u7 fast-underground-belt 39,35 W net=fep ug=out
-e ~fep/u8 fast-underground-belt 37,34 W net=fep ug=in
-e ~fep/u9 fast-underground-belt 34,34 W net=fep ug=out
-e ~fep/u10 fast-underground-belt 33,34 W net=fep ug=in
-e ~fep/u11 fast-underground-belt 28,34 W net=fep ug=out
-e ~fs/b0 express-transport-belt 63,35 W net=fs
-e ~fs/b1 express-transport-belt 62,35 W net=fs
-e ~fs/b2 express-transport-belt 61,35 W net=fs
-e ~fs/b3 express-transport-belt 48,35 W net=fs
-e ~fs/b4 express-transport-belt 47,35 net=fs
-e ~fs/u0 express-underground-belt 60,35 W net=fs ug=in
-e ~fs/u1 express-underground-belt 55,35 W net=fs ug=out
-e ~fs/u2 express-underground-belt 54,35 W net=fs ug=in
-e ~fs/u3 express-underground-belt 49,35 W net=fs ug=out
-e ~pipes/b0 transport-belt 32,35 S net=pipes
-e ~pipes/b1 transport-belt 32,36 W net=pipes
-e ~pipes/b2 transport-belt 31,36 W net=pipes
-e ~pipes/b3 transport-belt 30,36 W net=pipes
-e ~pipes/b4 transport-belt 29,36 W net=pipes
-e ~pipes/b5 transport-belt 28,36 W net=pipes
-e ~pipes/b6 transport-belt 27,36 W net=pipes
-e ~pipes/b7 transport-belt 19,36 net=pipes
-e ~pipes/b8 transport-belt 19,35 E net=pipes
-e ~pipes/b9 transport-belt 20,35 net=pipes
-e ~pipes/b10 transport-belt 25,37 W net=pipes
-e ~pipes/b11 transport-belt 18,37 net=pipes
-e ~pipes/b12 transport-belt 18,36 net=pipes
-e ~pipes/b13 transport-belt 18,35 net=pipes
-e ~pipes/b14 transport-belt 18,34 W net=pipes
-e ~pipes/b15 transport-belt 7,34 S net=pipes
-e ~pipes/b16 transport-belt 7,35 E net=pipes
-e ~pipes/b17 transport-belt 8,35 E net=pipes
-e ~pipes/b18 transport-belt 9,35 net=pipes
-e ~pipes/s0 splitter 26,36 W net=pipes
-e ~pipes/u0 underground-belt 25,36 W net=pipes ug=in
-e ~pipes/u1 underground-belt 20,36 W net=pipes ug=out
-e ~pipes/u2 underground-belt 24,37 W net=pipes ug=in
-e ~pipes/u3 underground-belt 19,37 W net=pipes ug=out
-e ~pipes/u4 underground-belt 17,34 W net=pipes ug=in
-e ~pipes/u5 underground-belt 12,34 W net=pipes ug=out
-e ~pipes/u6 underground-belt 11,34 W net=pipes ug=in
-e ~pipes/u7 underground-belt 8,34 W net=pipes ug=out
-e ~st/0/p|gears/b0 transport-belt 43,36 W net=st/0/p|gears
-e ~st/0/p|gears/b1 transport-belt 42,36 W net=st/0/p|gears
-e ~st/0/p|gears/b2 transport-belt 41,36 W net=st/0/p|gears
-e ~st/0/p|gears/b3 transport-belt 40,36 W net=st/0/p|gears
-e ~st/0/p|gears/b4 transport-belt 39,36 W net=st/0/p|gears
-e ~st/0/p|gears/b5 transport-belt 38,36 W net=st/0/p|gears
-e ~st/0/p|gears/b6 transport-belt 37,36 W net=st/0/p|gears
-e ~st/0/p|gears/b7 transport-belt 36,36 W net=st/0/p|gears
-e ~st/0/p|gears/b8 transport-belt 35,36 net=st/0/p|gears
-e ~st/0/p|gears/b9 transport-belt 35,35 W net=st/0/p|gears
-e ~st/0/p|gears/b10 transport-belt 16,35 W net=st/0/p|gears
-e ~st/0/p|gears/b11 transport-belt 14,35 net=st/0/p|gears
-e ~st/0/p|gears/b12 transport-belt 14,36 W net=st/0/p|gears
-e ~st/0/p|gears/b13 transport-belt 13,36 W net=st/0/p|gears
-e ~st/0/p|gears/b14 transport-belt 12,36 W net=st/0/p|gears
-e ~st/0/p|gears/b15 transport-belt 11,36 W net=st/0/p|gears
-e ~st/0/p|gears/b16 transport-belt 10,36 W net=st/0/p|gears
-e ~st/0/p|gears/b17 transport-belt 9,36 W net=st/0/p|gears
-e ~st/0/p|gears/b18 transport-belt 8,36 W net=st/0/p|gears
-e ~st/0/p|gears/b19 transport-belt 7,36 W net=st/0/p|gears
-e ~st/0/p|gears/b20 transport-belt 6,36 W net=st/0/p|gears
-e ~st/0/p|gears/b21 transport-belt 5,36 W net=st/0/p|gears
-e ~st/0/p|gears/b22 transport-belt 4,36 W net=st/0/p|gears
-e ~st/0/p|gears/b23 transport-belt 3,36 net=st/0/p|gears
-e ~st/0/p|gears/b24 transport-belt 3,35 net=st/0/p|gears
-e ~st/0/p|gears/lb0 transport-belt 53,35 S net=st/0/p
-e ~st/0/p|gears/lb1 transport-belt 53,36 S net=st/0/p
-e ~st/0/p|gears/lb2 transport-belt 53,37 W net=st/0/p
-e ~st/0/p|gears/lb3 transport-belt 52,37 W net=st/0/p
-e ~st/0/p|gears/lb4 transport-belt 51,37 W net=st/0/p
-e ~st/0/p|gears/lb5 transport-belt 50,37 W net=st/0/p
-e ~st/0/p|gears/lb6 transport-belt 49,37 W net=st/0/p
-e ~st/0/p|gears/lb7 transport-belt 48,37 W net=st/0/p
-e ~st/0/p|gears/lb8 transport-belt 47,37 W net=st/0/p
-e ~st/0/p|gears/lb9 transport-belt 46,37 W net=st/0/p
-e ~st/0/p|gears/lb10 transport-belt 45,37 W net=st/0/p
-e ~st/0/p|gears/lb11 transport-belt 44,37 W net=st/0/p
-e ~st/0/p|gears/lb12 transport-belt 43,37 net=st/0/p
-e ~st/0/p|gears/rb0 transport-belt 43,35 S net=gears
-e ~st/0/p|gears/s0 splitter 15,35 W net=st/0/p|gears
-e ~st/0/p|gears/u0 underground-belt 34,35 W net=st/0/p|gears ug=in
-e ~st/0/p|gears/u1 underground-belt 29,35 W net=st/0/p|gears ug=out
-e ~st/0/p|gears/u2 underground-belt 28,35 W net=st/0/p|gears ug=in
-e ~st/0/p|gears/u3 underground-belt 23,35 W net=st/0/p|gears ug=out
-e ~st/0/p|gears/u4 underground-belt 22,35 W net=st/0/p|gears ug=in
-e ~st/0/p|gears/u5 underground-belt 17,35 W net=st/0/p|gears ug=out
+e ~ea/u0 express-underground-belt 21,35 S net=ea ug=in
+e ~ea/u1 express-underground-belt 21,39 S net=ea ug=out
+e ~eb/u0 express-underground-belt 10,35 S net=eb ug=in
+e ~eb/u1 express-underground-belt 10,39 S net=eb ug=out
+e ~fe_/b0 express-transport-belt 57,39 net=fe_
+e ~fe_/b1 express-transport-belt 57,38 net=fe_
+e ~fe_/b2 express-transport-belt 57,37 net=fe_
+e ~fe_/b3 express-transport-belt 57,35 net=fe_
+e ~fe_/b4 express-transport-belt 58,35 E net=fe_
+e ~fe_/b5 express-transport-belt 59,35 E net=fe_
+e ~fe_/b6 express-transport-belt 60,35 E net=fe_
+e ~fe_/b7 express-transport-belt 67,35 net=fe_
+e ~fe_/s0 express-splitter 58,36 net=fe_
+e ~fe_/u0 express-underground-belt 61,35 E net=fe_ ug=in
+e ~fe_/u1 express-underground-belt 66,35 E net=fe_ ug=out
+e ~fep/b0 express-transport-belt 73,35 S net=fep
+e ~fep/b1 express-transport-belt 73,36 W net=fep
+e ~fep/b2 express-transport-belt 72,36 W net=fep
+e ~fep/b3 express-transport-belt 71,36 W net=fep
+e ~fep/b4 express-transport-belt 70,36 W net=fep
+e ~fep/b5 express-transport-belt 69,36 W net=fep
+e ~fep/b6 express-transport-belt 68,36 W net=fep
+e ~fep/b7 express-transport-belt 67,36 W net=fep
+e ~fep/b8 express-transport-belt 66,36 W net=fep
+e ~fep/b9 express-transport-belt 65,36 W net=fep
+e ~fep/b10 express-transport-belt 64,36 W net=fep
+e ~fep/b11 express-transport-belt 63,36 W net=fep
+e ~fep/b12 express-transport-belt 62,36 W net=fep
+e ~fep/b13 express-transport-belt 61,36 W net=fep
+e ~fep/b14 express-transport-belt 60,36 W net=fep
+e ~fep/b15 express-transport-belt 53,36 W net=fep
+e ~fep/b16 express-transport-belt 52,36 W net=fep
+e ~fep/b17 express-transport-belt 45,36 W net=fep
+e ~fep/b18 express-transport-belt 44,36 W net=fep
+e ~fep/b19 express-transport-belt 36,36 net=fep
+e ~fep/b20 express-transport-belt 36,35 net=fep
+e ~fep/b21 express-transport-belt 36,37 W net=fep
+e ~fep/b22 express-transport-belt 35,37 W net=fep
+e ~fep/b23 express-transport-belt 34,37 W net=fep
+e ~fep/b24 express-transport-belt 33,37 W net=fep
+e ~fep/b25 express-transport-belt 32,37 W net=fep
+e ~fep/b26 express-transport-belt 31,37 W net=fep
+e ~fep/b27 express-transport-belt 30,37 W net=fep
+e ~fep/b28 express-transport-belt 29,37 W net=fep
+e ~fep/b29 express-transport-belt 28,37 W net=fep
+e ~fep/b30 express-transport-belt 27,37 W net=fep
+e ~fep/b31 express-transport-belt 26,37 W net=fep
+e ~fep/b32 express-transport-belt 25,37 net=fep
+e ~fep/b33 express-transport-belt 25,36 net=fep
+e ~fep/b34 express-transport-belt 25,35 net=fep
+e ~fep/s0 express-splitter 37,36 W net=fep
+e ~fep/u0 express-underground-belt 59,36 W net=fep ug=in
+e ~fep/u1 express-underground-belt 54,36 W net=fep ug=out
+e ~fep/u2 express-underground-belt 51,36 W net=fep ug=in
+e ~fep/u3 express-underground-belt 46,36 W net=fep ug=out
+e ~fep/u4 express-underground-belt 43,36 W net=fep ug=in
+e ~fep/u5 express-underground-belt 38,36 W net=fep ug=out
+e ~fs/b0 express-transport-belt 63,38 W net=fs
+e ~fs/b1 express-transport-belt 62,38 W net=fs
+e ~fs/b2 express-transport-belt 55,38 net=fs
+e ~fs/b3 express-transport-belt 55,37 net=fs
+e ~fs/b4 express-transport-belt 55,36 net=fs
+e ~fs/b5 express-transport-belt 55,35 W net=fs
+e ~fs/b6 express-transport-belt 48,35 W net=fs
+e ~fs/b7 express-transport-belt 47,35 net=fs
+e ~fs/u0 express-underground-belt 63,35 S net=fs ug=in
+e ~fs/u1 express-underground-belt 63,37 S net=fs ug=out
+e ~fs/u2 express-underground-belt 61,38 W net=fs ug=in
+e ~fs/u3 express-underground-belt 56,38 W net=fs ug=out
+e ~fs/u4 express-underground-belt 54,35 W net=fs ug=in
+e ~fs/u5 express-underground-belt 49,35 W net=fs ug=out
+e ~pipes/b0 express-transport-belt 32,35 S net=pipes
+e ~pipes/b1 express-transport-belt 32,36 W net=pipes
+e ~pipes/b2 express-transport-belt 31,36 W net=pipes
+e ~pipes/b3 express-transport-belt 30,36 W net=pipes
+e ~pipes/b4 express-transport-belt 29,36 W net=pipes
+e ~pipes/b5 express-transport-belt 28,36 W net=pipes
+e ~pipes/b6 express-transport-belt 27,36 W net=pipes
+e ~pipes/b7 express-transport-belt 20,36 W net=pipes
+e ~pipes/b8 express-transport-belt 18,36 W net=pipes
+e ~pipes/b9 express-transport-belt 17,36 W net=pipes
+e ~pipes/b10 express-transport-belt 10,36 W net=pipes
+e ~pipes/b11 express-transport-belt 9,36 net=pipes
+e ~pipes/b12 express-transport-belt 9,35 net=pipes
+e ~pipes/b13 express-transport-belt 18,37 S net=pipes
+e ~pipes/b14 express-transport-belt 18,38 E net=pipes
+e ~pipes/b15 express-transport-belt 19,38 E net=pipes
+e ~pipes/b16 express-transport-belt 20,38 net=pipes
+e ~pipes/s0 express-splitter 19,36 W net=pipes
+e ~pipes/u0 express-underground-belt 26,36 W net=pipes ug=in
+e ~pipes/u1 express-underground-belt 21,36 W net=pipes ug=out
+e ~pipes/u2 express-underground-belt 16,36 W net=pipes ug=in
+e ~pipes/u3 express-underground-belt 11,36 W net=pipes ug=out
+e ~pipes/u4 express-underground-belt 20,37 net=pipes ug=in
+e ~pipes/u5 express-underground-belt 20,35 net=pipes ug=out
+e ~steel|gears/b0 express-transport-belt 42,36 W net=steel|gears
+e ~steel|gears/b1 express-transport-belt 41,36 net=steel|gears
+e ~steel|gears/b2 express-transport-belt 41,35 W net=steel|gears
+e ~steel|gears/b3 express-transport-belt 16,35 W net=steel|gears
+e ~steel|gears/b4 express-transport-belt 14,35 net=steel|gears
+e ~steel|gears/b5 express-transport-belt 14,36 W net=steel|gears
+e ~steel|gears/b6 express-transport-belt 13,36 W net=steel|gears
+e ~steel|gears/b7 express-transport-belt 12,36 net=steel|gears
+e ~steel|gears/b8 express-transport-belt 12,35 W net=steel|gears
+e ~steel|gears/b9 express-transport-belt 5,35 W net=steel|gears
+e ~steel|gears/b10 express-transport-belt 4,35 W net=steel|gears
+e ~steel|gears/b11 express-transport-belt 3,35 net=steel|gears
+e ~steel|gears/lb0 express-transport-belt 53,35 W net=steel
+e ~steel|gears/lb1 express-transport-belt 52,35 W net=steel
+e ~steel|gears/lb2 express-transport-belt 51,35 W net=steel
+e ~steel|gears/lb3 express-transport-belt 50,35 S net=steel
+e ~steel|gears/lb4 express-transport-belt 50,36 S net=steel
+e ~steel|gears/lb5 express-transport-belt 50,37 W net=steel
+e ~steel|gears/lb6 express-transport-belt 49,37 W net=steel
+e ~steel|gears/lb7 express-transport-belt 48,37 W net=steel
+e ~steel|gears/lb8 express-transport-belt 47,37 W net=steel
+e ~steel|gears/lb9 express-transport-belt 46,37 W net=steel
+e ~steel|gears/lb10 express-transport-belt 45,37 W net=steel
+e ~steel|gears/lb11 express-transport-belt 44,37 W net=steel
+e ~steel|gears/lb12 express-transport-belt 43,37 W net=steel
+e ~steel|gears/lb13 express-transport-belt 42,37 net=steel
+e ~steel|gears/rb0 express-transport-belt 43,35 W net=gears
+e ~steel|gears/rb1 express-transport-belt 42,35 S net=gears
+e ~steel|gears/s0 express-splitter 15,35 W net=steel|gears
+e ~steel|gears/u0 express-underground-belt 40,35 W net=steel|gears ug=in
+e ~steel|gears/u1 express-underground-belt 35,35 W net=steel|gears ug=out
+e ~steel|gears/u2 express-underground-belt 34,35 W net=steel|gears ug=in
+e ~steel|gears/u3 express-underground-belt 29,35 W net=steel|gears ug=out
+e ~steel|gears/u4 express-underground-belt 28,35 W net=steel|gears ug=in
+e ~steel|gears/u5 express-underground-belt 23,35 W net=steel|gears ug=out
+e ~steel|gears/u6 express-underground-belt 22,35 W net=steel|gears ug=in
+e ~steel|gears/u7 express-underground-belt 17,35 W net=steel|gears ug=out
+e ~steel|gears/u8 express-underground-belt 11,35 W net=steel|gears ug=in
+e ~steel|gears/u9 express-underground-belt 6,35 W net=steel|gears ug=out

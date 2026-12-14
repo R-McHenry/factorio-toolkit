@@ -1,32 +1,18 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
-# none: SCORE 100.0% (the least share of Lua mode at its consumer ends, one `score` line each),
-# complete at round 3. Part 12 as the owner answered it (scores pass 32): no threshold; each
-# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
-# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
-# score that fell or rose against these by more than 2%.
-# Stored as before.
-# A test of the router: first complete at round 3; 1 nets (1 at the top level); box 651 cells (the
-# routed layout's bounds), 95% of them free before routing, the route laid 287 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus hourglass-16to16` and the figures driver), force
-# research none: complete at round 3; steady after 6 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 1.400: 1.400 / 1.400 / 1.400;
-# c1.fill 1.400: 1.400 / 1.400 / 1.400; c10.fill 1.400: 1.400 / 1.400 / 1.400; c11.fill 1.400: 1.400
-# / 1.400 / 1.400; c12.fill 1.400: 1.400 / 1.400 / 1.400; c13.fill 1.400: 1.400 / 1.400 / 1.400;
-# c14.fill 1.400: 1.400 / 1.400 / 1.400; c15.fill 1.400: 1.400 / 1.400 / 1.400; c2.fill 1.400: 1.400
-# / 1.400 / 1.400; c3.fill 1.400: 1.400 / 1.400 / 1.400; c4.fill 1.400: 1.400 / 1.400 / 1.400;
-# c5.fill 1.400: 1.400 / 1.400 / 1.400; c6.fill 1.400: 1.400 / 1.400 / 1.400; c7.fill 1.400: 1.400 /
-# 1.400 / 1.400; c8.fill 1.400: 1.400 / 1.400 / 1.400; c9.fill 1.400: 1.400 / 1.400 / 1.400; p0.take
-# 1.400: 1.400 / 1.400 / 1.400; p1.take 1.400: 1.400 / 1.400 / 1.400; p10.take 1.400: 1.400 / 1.400
-# / 1.400; p11.take 1.400: 1.400 / 1.400 / 1.400; p12.take 1.400: 1.400 / 1.400 / 1.400; p13.take
-# 1.400: 1.400 / 1.400 / 1.400; p14.take 1.400: 1.400 / 1.400 / 1.400; p15.take 1.400: 1.400 / 1.400
-# / 1.400; p2.take 1.400: 1.400 / 1.400 / 1.400; p3.take 1.400: 1.400 / 1.400 / 1.400; p4.take
-# 1.400: 1.400 / 1.400 / 1.400; p5.take 1.400: 1.400 / 1.400 / 1.400; p6.take 1.400: 1.400 / 1.400 /
-# 1.400; p7.take 1.400: 1.400 / 1.400 / 1.400; p8.take 1.400: 1.400 / 1.400 / 1.400; p9.take 1.400:
-# 1.400 / 1.400 / 1.400.
-# Least share 100.0% (consumer ends against Lua mode).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research none: SCORE 100.0% (the least share of Lua mode at its consumer
+# ends, one `score` line each), complete at round 3; the routed layout has 187 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 1.400: 1.400 / 1.400 /
+# 1.400; c1.fill 1.400: 1.400 / 1.400 / 1.400; c10.fill 1.400: 1.400 / 1.400 / 1.400; c11.fill
+# 1.400: 1.400 / 1.400 / 1.400; c12.fill 1.400: 1.400 / 1.400 / 1.400; c13.fill 1.400: 1.400 / 1.400
+# / 1.400; c14.fill 1.400: 1.400 / 1.400 / 1.400; c15.fill 1.400: 1.400 / 1.400 / 1.400; c2.fill
+# 1.400: 1.400 / 1.400 / 1.400; c3.fill 1.400: 1.400 / 1.400 / 1.400; c4.fill 1.400: 1.400 / 1.400 /
+# 1.400; c5.fill 1.400: 1.400 / 1.400 / 1.400; c6.fill 1.400: 1.400 / 1.400 / 1.400; c7.fill 1.400:
+# 1.400 / 1.400 / 1.400; c8.fill 1.400: 1.400 / 1.400 / 1.400; c9.fill 1.400: 1.400 / 1.400 / 1.400.
 # No judge fault at the ends (C5).
-# `fk corpus` line (on the stored figures): hourglass-16to16: complete at round 3, score 100.0%
-# (least share) (as stored, 100.0%).
 source design.fk
 layout layout.fkp
 research none
@@ -66,3 +52,4 @@ score c7.fill 1
 score c8.fill 1
 score c9.fill 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 3 on a frozen copy of 9ca1da4 (187 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 100.0% (was 100.0%)

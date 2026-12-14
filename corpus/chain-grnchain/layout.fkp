@@ -372,38 +372,51 @@ net fe3/mate1.4
 net fei
 net fep
 net fet
-net gr/0/a
+net gr/0/a_l
+net gr/0/a_r
 net gr/0/k
 net gr/0/o
-net gr/1/a
+net gr/1/a_l
+net gr/1/a_r
 net gr/1/k
 net gr/1/o
 net gr/mate0.0
 net gr/mate1.0
-net ins/0/a
+net gr/mate2.0
+net ins/0/a_l
+net ins/0/a_r
 net ins/0/k
 net ins/0/o
-net ins/1/a
+net ins/1/a_l
+net ins/1/a_r
 net ins/1/k
 net ins/1/o
 net ins/mate0.0
 net ins/mate1.0
+net ins/mate2.0
 net insr
 net out
 net s1/0/o
-net s1/0/x
+net s1/0/x_a
+net s1/0/x_b
 net s1/1/o
-net s1/1/x
+net s1/1/x_a
+net s1/1/x_b
 net s1/2/o
-net s1/2/x
+net s1/2/x_a
+net s1/2/x_b
 net s1/3/o
-net s1/3/x
+net s1/3/x_a
+net s1/3/x_b
 net s1/4/o
-net s1/4/x
+net s1/4/x_a
+net s1/4/x_b
 net s1/5/o
-net s1/5/x
+net s1/5/x_a
+net s1/5/x_b
 net s1/6/o
-net s1/6/x
+net s1/6/x_a
+net s1/6/x_b
 net s1/mate0.0
 net s1/mate0.1
 net s1/mate0.2
@@ -416,20 +429,33 @@ net s1/mate1.2
 net s1/mate1.3
 net s1/mate1.4
 net s1/mate1.5
+net s1/mate2.0
+net s1/mate2.1
+net s1/mate2.2
+net s1/mate2.3
+net s1/mate2.4
+net s1/mate2.5
 net s2/0/o
-net s2/0/x
+net s2/0/x_a
+net s2/0/x_b
 net s2/1/o
-net s2/1/x
+net s2/1/x_a
+net s2/1/x_b
 net s2/2/o
-net s2/2/x
+net s2/2/x_a
+net s2/2/x_b
 net s2/3/o
-net s2/3/x
+net s2/3/x_a
+net s2/3/x_b
 net s2/4/o
-net s2/4/x
+net s2/4/x_a
+net s2/4/x_b
 net s2/5/o
-net s2/5/x
+net s2/5/x_a
+net s2/5/x_b
 net s2/6/o
-net s2/6/x
+net s2/6/x_a
+net s2/6/x_b
 net s2/mate0.0
 net s2/mate0.1
 net s2/mate0.2
@@ -442,6 +468,12 @@ net s2/mate1.2
 net s2/mate1.3
 net s2/mate1.4
 net s2/mate1.5
+net s2/mate2.0
+net s2/mate2.1
+net s2/mate2.2
+net s2/mate2.3
+net s2/mate2.4
+net s2/mate2.5
 net tb/0/a
 net tb/0/k
 net tb/0/o
@@ -953,197 +985,191 @@ e tb/0/c/hand bulk-inserter 65,31
 e tb/0/c/out bulk-inserter 68,32 W
 e tb/0/n/m/m assembling-machine-3 66,29 recipe=iron-gear-wheel items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e tb/0/s/m/m assembling-machine-3 66,33 recipe=transport-belt items=[]
-e ~cu_/b0 transport-belt 33,43 net=cu_
-e ~cu_/b1 transport-belt 33,42 net=cu_
-e ~cu_/b2 transport-belt 33,41 net=cu_
-e ~cu_/u0 underground-belt 33,40 net=cu_ ug=in
-e ~cu_/u1 underground-belt 33,35 net=cu_ ug=out
-e ~cup|fe1/0/p/b0 fast-transport-belt 40,36 net=cup|fe1/0/p
-e ~cup|fe1/0/p/b1 fast-transport-belt 40,35 E net=cup|fe1/0/p
-e ~cup|fe1/0/p/b2 fast-transport-belt 41,35 E net=cup|fe1/0/p
-e ~cup|fe1/0/p/b3 fast-transport-belt 42,35 E net=cup|fe1/0/p
-e ~cup|fe1/0/p/b4 fast-transport-belt 43,35 net=cup|fe1/0/p
-e ~cup|fe1/0/p/lb0 fast-transport-belt 39,35 S net=cup
-e ~cup|fe1/0/p/lb1 fast-transport-belt 39,36 E net=cup
-e ~cup|fe1/0/p/rb0 fast-transport-belt 10,36 S net=fe1/0/p
-e ~cup|fe1/0/p/rb1 fast-transport-belt 10,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb2 fast-transport-belt 11,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb3 fast-transport-belt 12,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb4 fast-transport-belt 13,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb5 fast-transport-belt 14,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb6 fast-transport-belt 15,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb7 fast-transport-belt 16,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb8 fast-transport-belt 17,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb9 fast-transport-belt 18,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb10 fast-transport-belt 19,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb11 fast-transport-belt 20,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb12 fast-transport-belt 21,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb13 fast-transport-belt 22,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb14 fast-transport-belt 23,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb15 fast-transport-belt 24,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb16 fast-transport-belt 25,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb17 fast-transport-belt 26,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb18 fast-transport-belt 27,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb19 fast-transport-belt 28,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb20 fast-transport-belt 29,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb21 fast-transport-belt 30,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb22 fast-transport-belt 31,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb23 fast-transport-belt 32,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb24 fast-transport-belt 33,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb25 fast-transport-belt 34,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb26 fast-transport-belt 35,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb27 fast-transport-belt 36,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb28 fast-transport-belt 37,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb29 fast-transport-belt 38,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb30 fast-transport-belt 39,37 E net=fe1/0/p
-e ~cup|fe1/0/p/rb31 fast-transport-belt 9,35 S net=fe1/0/p
-e ~cup|fe1/0/p/rb32 fast-transport-belt 9,36 E net=fe1/0/p
-e ~cup|fe1/0/p/z0 fast-transport-belt 40,37 net=cup|fe1/0/p
-e ~cup|fe1/0/p/z1 fast-transport-belt 10,35 S net=fe1/0/p
-e ~fe2/0/p|circ/b0 express-transport-belt 45,36 net=fe2/0/p|circ
-e ~fe2/0/p|circ/b1 express-transport-belt 45,35 E net=fe2/0/p|circ
-e ~fe2/0/p|circ/b2 express-transport-belt 46,35 E net=fe2/0/p|circ
-e ~fe2/0/p|circ/b3 express-transport-belt 53,35 net=fe2/0/p|circ
-e ~fe2/0/p|circ/lb0 express-transport-belt 19,35 S net=fe2/0/p
-e ~fe2/0/p|circ/lb1 express-transport-belt 19,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb2 express-transport-belt 20,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb3 express-transport-belt 21,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb4 express-transport-belt 22,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb5 express-transport-belt 23,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb6 express-transport-belt 24,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb7 express-transport-belt 25,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb8 express-transport-belt 26,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb9 express-transport-belt 27,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb10 express-transport-belt 28,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb11 express-transport-belt 29,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb12 express-transport-belt 30,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb13 express-transport-belt 31,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb14 express-transport-belt 32,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb15 express-transport-belt 33,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb16 express-transport-belt 34,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb17 express-transport-belt 35,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb18 express-transport-belt 36,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb19 express-transport-belt 37,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lb20 express-transport-belt 44,36 E net=fe2/0/p
-e ~fe2/0/p|circ/lu0 express-underground-belt 38,36 E net=fe2/0/p ug=in
-e ~fe2/0/p|circ/lu1 express-underground-belt 43,36 E net=fe2/0/p ug=out
-e ~fe2/0/p|circ/rb0 express-transport-belt 49,35 S net=circ
-e ~fe2/0/p|circ/rb1 express-transport-belt 49,36 W net=circ
-e ~fe2/0/p|circ/rb2 express-transport-belt 48,36 W net=circ
-e ~fe2/0/p|circ/rb3 express-transport-belt 47,36 W net=circ
-e ~fe2/0/p|circ/rb4 express-transport-belt 46,36 W net=circ
-e ~fe2/0/p|circ/u0 express-underground-belt 47,35 E net=fe2/0/p|circ ug=in
-e ~fe2/0/p|circ/u1 express-underground-belt 52,35 E net=fe2/0/p|circ ug=out
-e ~fe/b0 fast-transport-belt 3,43 net=fe
-e ~fe/b1 fast-transport-belt 3,42 net=fe
-e ~fe/b2 fast-transport-belt 3,41 net=fe
-e ~fe/b3 fast-transport-belt 3,40 net=fe
-e ~fe/b4 fast-transport-belt 3,39 net=fe
-e ~fe/b5 fast-transport-belt 3,38 net=fe
-e ~fe/b6 fast-transport-belt 3,37 net=fe
-e ~fe/b7 fast-transport-belt 3,35 net=fe
-e ~fe/b8 fast-transport-belt 4,35 E net=fe
-e ~fe/b9 fast-transport-belt 5,35 E net=fe
-e ~fe/b10 fast-transport-belt 13,35 net=fe
-e ~fe/b11 fast-transport-belt 7,36 E net=fe
-e ~fe/b12 fast-transport-belt 14,36 E net=fe
-e ~fe/b13 fast-transport-belt 15,36 E net=fe
-e ~fe/b14 fast-transport-belt 16,36 net=fe
-e ~fe/b15 fast-transport-belt 16,35 E net=fe
-e ~fe/b16 fast-transport-belt 23,35 net=fe
-e ~fe/s0 fast-splitter 4,36 net=fe
-e ~fe/s1 fast-splitter 6,36 E net=fe
-e ~fe/u0 fast-underground-belt 7,35 E net=fe ug=in
-e ~fe/u1 fast-underground-belt 12,35 E net=fe ug=out
-e ~fe/u2 fast-underground-belt 8,36 E net=fe ug=in
-e ~fe/u3 fast-underground-belt 13,36 E net=fe ug=out
-e ~fe/u4 fast-underground-belt 17,35 E net=fe ug=in
-e ~fe/u5 fast-underground-belt 22,35 E net=fe ug=out
-e ~fet/b0 fast-transport-belt 29,40 E net=fet
-e ~fet/b1 fast-transport-belt 30,40 E net=fet
-e ~fet/b2 fast-transport-belt 31,40 E net=fet
-e ~fet/b3 fast-transport-belt 38,40 E net=fet
-e ~fet/b4 fast-transport-belt 39,40 E net=fet
-e ~fet/b5 fast-transport-belt 40,40 E net=fet
-e ~fet/b6 fast-transport-belt 41,40 E net=fet
-e ~fet/b7 fast-transport-belt 42,40 E net=fet
-e ~fet/b8 fast-transport-belt 43,40 E net=fet
-e ~fet/b9 fast-transport-belt 44,40 E net=fet
-e ~fet/b10 fast-transport-belt 45,40 E net=fet
-e ~fet/b11 fast-transport-belt 46,40 E net=fet
-e ~fet/b12 fast-transport-belt 47,40 E net=fet
-e ~fet/b13 fast-transport-belt 48,40 E net=fet
-e ~fet/b14 fast-transport-belt 49,40 E net=fet
-e ~fet/b15 fast-transport-belt 50,40 E net=fet
-e ~fet/b16 fast-transport-belt 51,40 E net=fet
-e ~fet/b17 fast-transport-belt 52,40 E net=fet
-e ~fet/b18 fast-transport-belt 53,40 E net=fet
-e ~fet/b19 fast-transport-belt 54,40 E net=fet
-e ~fet/b20 fast-transport-belt 55,40 E net=fet
-e ~fet/b21 fast-transport-belt 56,40 net=fet
-e ~fet/b22 fast-transport-belt 56,39 net=fet
-e ~fet/b23 fast-transport-belt 56,38 net=fet
-e ~fet/b24 fast-transport-belt 56,37 net=fet
-e ~fet/b25 fast-transport-belt 56,36 net=fet
-e ~fet/b26 fast-transport-belt 56,35 E net=fet
-e ~fet/b27 fast-transport-belt 63,35 net=fet
-e ~fet/u0 fast-underground-belt 29,35 S net=fet ug=in
-e ~fet/u1 fast-underground-belt 29,39 S net=fet ug=out
-e ~fet/u2 fast-underground-belt 32,40 E net=fet ug=in
-e ~fet/u3 fast-underground-belt 37,40 E net=fet ug=out
-e ~fet/u4 fast-underground-belt 57,35 E net=fet ug=in
-e ~fet/u5 fast-underground-belt 62,35 E net=fet ug=out
-e ~ins/0/o|belts/b0 fast-transport-belt 70,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b1 fast-transport-belt 71,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b2 fast-transport-belt 73,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b3 fast-transport-belt 74,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b4 fast-transport-belt 75,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b5 fast-transport-belt 76,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b6 fast-transport-belt 77,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b7 fast-transport-belt 78,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b8 fast-transport-belt 79,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b9 fast-transport-belt 80,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b10 fast-transport-belt 81,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b11 fast-transport-belt 82,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b12 fast-transport-belt 83,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/b13 fast-transport-belt 84,36 net=ins/0/o|belts
-e ~ins/0/o|belts/b14 fast-transport-belt 84,35 net=ins/0/o|belts
-e ~ins/0/o|belts/b15 fast-transport-belt 73,35 net=ins/0/o|belts
-e ~ins/0/o|belts/lb0 fast-transport-belt 59,35 S net=ins/0/o
-e ~ins/0/o|belts/lb1 fast-transport-belt 59,36 E net=ins/0/o
-e ~ins/0/o|belts/lb2 fast-transport-belt 60,36 E net=ins/0/o
-e ~ins/0/o|belts/lb3 fast-transport-belt 61,36 E net=ins/0/o
-e ~ins/0/o|belts/lb4 fast-transport-belt 62,36 E net=ins/0/o
-e ~ins/0/o|belts/lb5 fast-transport-belt 63,36 E net=ins/0/o
-e ~ins/0/o|belts/lb6 fast-transport-belt 64,36 E net=ins/0/o
-e ~ins/0/o|belts/lb7 fast-transport-belt 65,36 E net=ins/0/o
-e ~ins/0/o|belts/lb8 fast-transport-belt 66,36 E net=ins/0/o
-e ~ins/0/o|belts/lb9 fast-transport-belt 67,36 E net=ins/0/o
-e ~ins/0/o|belts/lb10 fast-transport-belt 68,36 E net=ins/0/o
-e ~ins/0/o|belts/lb11 fast-transport-belt 69,36 E net=ins/0/o
-e ~ins/0/o|belts/rb0 fast-transport-belt 70,38 net=belts
-e ~ins/0/o|belts/rb1 fast-transport-belt 70,37 net=belts
-e ~ins/0/o|belts/rb2 fast-transport-belt 69,38 E net=belts
-e ~ins/0/o|belts/ru0 fast-underground-belt 69,35 S net=belts ug=in
-e ~ins/0/o|belts/ru1 fast-underground-belt 69,37 S net=belts ug=out
-e ~ins/0/o|belts/s0 fast-splitter 72,36 E net=ins/0/o|belts
-e ~ins/0/o|belts/z0 fast-transport-belt 58,36 E net=ins/0/o
-e ~ins/0/o|belts/z1 fast-transport-belt 70,39 net=belts
-e ~out/b0 transport-belt 91,35 W net=out
-e ~out/b1 transport-belt 90,35 S net=out
-e ~out/b2 transport-belt 90,36 S net=out
-e ~out/b3 transport-belt 90,37 S net=out
-e ~out/b4 transport-belt 90,38 S net=out
-e ~out/b5 transport-belt 90,39 S net=out
-e ~out/b6 transport-belt 90,40 S net=out
-e ~out/b7 transport-belt 90,41 S net=out
-e ~out/b8 transport-belt 90,42 S net=out
-e ~out/b9 transport-belt 90,43 E net=out
-e ~out/b10 transport-belt 91,43 E net=out
-e ~out/b11 transport-belt 92,43 S net=out
-e ~out/b12 transport-belt 80,35 E net=out
-e ~out/b13 transport-belt 81,35 E net=out
-e ~out/b14 transport-belt 82,35 E net=out
-e ~out/b15 transport-belt 89,35 E net=out
-e ~out/u0 underground-belt 83,35 E net=out ug=in
-e ~out/u1 underground-belt 88,35 E net=out ug=out
+e ~cu_/b0 express-transport-belt 33,43 net=cu_
+e ~cu_/b1 express-transport-belt 33,42 net=cu_
+e ~cu_/b2 express-transport-belt 33,41 net=cu_
+e ~cu_/u0 express-underground-belt 33,40 net=cu_ ug=in
+e ~cu_/u1 express-underground-belt 33,35 net=cu_ ug=out
+e ~cup|fep/b0 express-transport-belt 39,38 E net=cup|fep
+e ~cup|fep/b1 express-transport-belt 40,38 E net=cup|fep
+e ~cup|fep/b2 express-transport-belt 41,38 E net=cup|fep
+e ~cup|fep/b3 express-transport-belt 42,38 E net=cup|fep
+e ~cup|fep/b4 express-transport-belt 43,38 net=cup|fep
+e ~cup|fep/lu0 express-underground-belt 39,35 S net=cup ug=in
+e ~cup|fep/lu1 express-underground-belt 39,37 S net=cup ug=out
+e ~cup|fep/rb0 express-transport-belt 10,36 S net=fep
+e ~cup|fep/rb1 express-transport-belt 10,37 S net=fep
+e ~cup|fep/rb2 express-transport-belt 10,38 E net=fep
+e ~cup|fep/rb3 express-transport-belt 11,38 E net=fep
+e ~cup|fep/rb4 express-transport-belt 12,38 E net=fep
+e ~cup|fep/rb5 express-transport-belt 13,38 E net=fep
+e ~cup|fep/rb6 express-transport-belt 14,38 E net=fep
+e ~cup|fep/rb7 express-transport-belt 15,38 E net=fep
+e ~cup|fep/rb8 express-transport-belt 16,38 E net=fep
+e ~cup|fep/rb9 express-transport-belt 17,38 E net=fep
+e ~cup|fep/rb10 express-transport-belt 18,38 E net=fep
+e ~cup|fep/rb11 express-transport-belt 19,38 E net=fep
+e ~cup|fep/rb12 express-transport-belt 20,38 E net=fep
+e ~cup|fep/rb13 express-transport-belt 21,38 E net=fep
+e ~cup|fep/rb14 express-transport-belt 22,38 E net=fep
+e ~cup|fep/rb15 express-transport-belt 23,38 E net=fep
+e ~cup|fep/rb16 express-transport-belt 24,38 E net=fep
+e ~cup|fep/rb17 express-transport-belt 25,38 E net=fep
+e ~cup|fep/rb18 express-transport-belt 26,38 E net=fep
+e ~cup|fep/rb19 express-transport-belt 27,38 E net=fep
+e ~cup|fep/rb20 express-transport-belt 28,38 E net=fep
+e ~cup|fep/rb21 express-transport-belt 29,38 E net=fep
+e ~cup|fep/rb22 express-transport-belt 30,38 E net=fep
+e ~cup|fep/rb23 express-transport-belt 31,38 E net=fep
+e ~cup|fep/rb24 express-transport-belt 38,38 E net=fep
+e ~cup|fep/rb25 express-transport-belt 9,35 S net=fep
+e ~cup|fep/rb26 express-transport-belt 9,36 E net=fep
+e ~cup|fep/ru0 express-underground-belt 32,38 E net=fep ug=in
+e ~cup|fep/ru1 express-underground-belt 37,38 E net=fep ug=out
+e ~cup|fep/u0 express-underground-belt 43,37 net=cup|fep ug=in
+e ~cup|fep/u1 express-underground-belt 43,35 net=cup|fep ug=out
+e ~cup|fep/z0 express-transport-belt 10,35 S net=fep
+e ~fe/b0 express-transport-belt 3,43 net=fe
+e ~fe/b1 express-transport-belt 3,42 net=fe
+e ~fe/b2 express-transport-belt 3,41 net=fe
+e ~fe/b3 express-transport-belt 3,40 net=fe
+e ~fe/b4 express-transport-belt 3,39 net=fe
+e ~fe/b5 express-transport-belt 3,38 net=fe
+e ~fe/b6 express-transport-belt 3,37 net=fe
+e ~fe/b7 express-transport-belt 3,35 net=fe
+e ~fe/b8 express-transport-belt 4,35 E net=fe
+e ~fe/b9 express-transport-belt 5,35 E net=fe
+e ~fe/b10 express-transport-belt 13,35 net=fe
+e ~fe/b11 express-transport-belt 7,36 E net=fe
+e ~fe/b12 express-transport-belt 14,36 E net=fe
+e ~fe/b13 express-transport-belt 15,36 E net=fe
+e ~fe/b14 express-transport-belt 16,36 net=fe
+e ~fe/b15 express-transport-belt 16,35 E net=fe
+e ~fe/b16 express-transport-belt 23,35 net=fe
+e ~fe/s0 express-splitter 4,36 net=fe
+e ~fe/s1 express-splitter 6,36 E net=fe
+e ~fe/u0 express-underground-belt 7,35 E net=fe ug=in
+e ~fe/u1 express-underground-belt 12,35 E net=fe ug=out
+e ~fe/u2 express-underground-belt 8,36 E net=fe ug=in
+e ~fe/u3 express-underground-belt 13,36 E net=fe ug=out
+e ~fe/u4 express-underground-belt 17,35 E net=fe ug=in
+e ~fe/u5 express-underground-belt 22,35 E net=fe ug=out
+e ~fei|circ/b0 express-transport-belt 53,35 net=fei|circ
+e ~fei|circ/lb0 express-transport-belt 19,35 S net=fei
+e ~fei|circ/lb1 express-transport-belt 19,36 E net=fei
+e ~fei|circ/lb2 express-transport-belt 20,36 E net=fei
+e ~fei|circ/lb3 express-transport-belt 21,36 E net=fei
+e ~fei|circ/lb4 express-transport-belt 22,36 E net=fei
+e ~fei|circ/lb5 express-transport-belt 23,36 E net=fei
+e ~fei|circ/lb6 express-transport-belt 24,36 net=fei
+e ~fei|circ/lb7 express-transport-belt 24,35 E net=fei
+e ~fei|circ/lu0 express-underground-belt 25,35 E net=fei ug=in
+e ~fei|circ/lu1 express-underground-belt 30,35 E net=fei ug=out
+e ~fei|circ/lu2 express-underground-belt 31,35 E net=fei ug=in
+e ~fei|circ/lu3 express-underground-belt 36,35 E net=fei ug=out
+e ~fei|circ/lu4 express-underground-belt 37,35 E net=fei ug=in
+e ~fei|circ/lu5 express-underground-belt 41,35 E net=fei ug=out
+e ~fei|circ/lu6 express-underground-belt 42,35 E net=fei ug=in
+e ~fei|circ/lu7 express-underground-belt 47,35 E net=fei ug=out
+e ~fei|circ/lu8 express-underground-belt 48,35 E net=fei ug=in
+e ~fei|circ/lu9 express-underground-belt 52,35 E net=fei ug=out
+e ~fei|circ/rb0 express-transport-belt 49,35 E net=circ
+e ~fei|circ/rb1 express-transport-belt 50,35 E net=circ
+e ~fei|circ/rb2 express-transport-belt 51,35 S net=circ
+e ~fei|circ/rb3 express-transport-belt 51,36 S net=circ
+e ~fei|circ/rb4 express-transport-belt 51,37 E net=circ
+e ~fei|circ/rb5 express-transport-belt 52,37 E net=circ
+e ~fei|circ/rb6 express-transport-belt 53,37 E net=circ
+e ~fei|circ/rb7 express-transport-belt 54,37 net=circ
+e ~fei|circ/rb8 express-transport-belt 54,36 net=circ
+e ~fei|circ/rb9 express-transport-belt 54,35 W net=circ
+e ~fet/b0 express-transport-belt 29,35 S net=fet
+e ~fet/b1 express-transport-belt 29,36 E net=fet
+e ~fet/b2 express-transport-belt 30,36 E net=fet
+e ~fet/b3 express-transport-belt 31,36 E net=fet
+e ~fet/b4 express-transport-belt 32,36 E net=fet
+e ~fet/b5 express-transport-belt 33,36 E net=fet
+e ~fet/b6 express-transport-belt 34,36 E net=fet
+e ~fet/b7 express-transport-belt 35,36 E net=fet
+e ~fet/b8 express-transport-belt 36,36 E net=fet
+e ~fet/b9 express-transport-belt 37,36 E net=fet
+e ~fet/b10 express-transport-belt 38,36 E net=fet
+e ~fet/b11 express-transport-belt 39,36 E net=fet
+e ~fet/b12 express-transport-belt 40,36 E net=fet
+e ~fet/b13 express-transport-belt 41,36 E net=fet
+e ~fet/b14 express-transport-belt 42,36 E net=fet
+e ~fet/b15 express-transport-belt 43,36 E net=fet
+e ~fet/b16 express-transport-belt 44,36 E net=fet
+e ~fet/b17 express-transport-belt 45,36 E net=fet
+e ~fet/b18 express-transport-belt 46,36 E net=fet
+e ~fet/b19 express-transport-belt 47,36 E net=fet
+e ~fet/b20 express-transport-belt 48,36 E net=fet
+e ~fet/b21 express-transport-belt 49,36 E net=fet
+e ~fet/b22 express-transport-belt 56,36 E net=fet
+e ~fet/b23 express-transport-belt 57,36 E net=fet
+e ~fet/b24 express-transport-belt 58,36 E net=fet
+e ~fet/b25 express-transport-belt 59,36 E net=fet
+e ~fet/b26 express-transport-belt 60,36 E net=fet
+e ~fet/b27 express-transport-belt 61,36 E net=fet
+e ~fet/b28 express-transport-belt 62,36 E net=fet
+e ~fet/b29 express-transport-belt 63,36 net=fet
+e ~fet/b30 express-transport-belt 63,35 net=fet
+e ~fet/u0 express-underground-belt 50,36 E net=fet ug=in
+e ~fet/u1 express-underground-belt 55,36 E net=fet ug=out
+e ~insr|belts/b0 express-transport-belt 70,36 E net=insr|belts
+e ~insr|belts/b1 express-transport-belt 71,36 E net=insr|belts
+e ~insr|belts/b2 express-transport-belt 73,36 E net=insr|belts
+e ~insr|belts/b3 express-transport-belt 74,36 E net=insr|belts
+e ~insr|belts/b4 express-transport-belt 75,36 E net=insr|belts
+e ~insr|belts/b5 express-transport-belt 76,36 E net=insr|belts
+e ~insr|belts/b6 express-transport-belt 77,36 net=insr|belts
+e ~insr|belts/b7 express-transport-belt 77,35 E net=insr|belts
+e ~insr|belts/b8 express-transport-belt 84,35 net=insr|belts
+e ~insr|belts/b9 express-transport-belt 73,35 net=insr|belts
+e ~insr|belts/lb0 express-transport-belt 68,36 E net=insr
+e ~insr|belts/lb1 express-transport-belt 69,36 E net=insr
+e ~insr|belts/lb2 express-transport-belt 59,35 E net=insr
+e ~insr|belts/lb3 express-transport-belt 60,35 E net=insr
+e ~insr|belts/lb4 express-transport-belt 61,35 E net=insr
+e ~insr|belts/lb5 express-transport-belt 68,35 S net=insr
+e ~insr|belts/lu0 express-underground-belt 62,35 E net=insr ug=in
+e ~insr|belts/lu1 express-underground-belt 67,35 E net=insr ug=out
+e ~insr|belts/rb0 express-transport-belt 70,38 net=belts
+e ~insr|belts/rb1 express-transport-belt 70,37 net=belts
+e ~insr|belts/rb2 express-transport-belt 69,38 E net=belts
+e ~insr|belts/ru0 express-underground-belt 69,35 S net=belts ug=in
+e ~insr|belts/ru1 express-underground-belt 69,37 S net=belts ug=out
+e ~insr|belts/s0 express-splitter 72,36 E net=insr|belts
+e ~insr|belts/u0 express-underground-belt 78,35 E net=insr|belts ug=in
+e ~insr|belts/u1 express-underground-belt 83,35 E net=insr|belts ug=out
+e ~insr|belts/z0 express-transport-belt 67,36 E net=insr
+e ~insr|belts/z1 express-transport-belt 70,39 net=belts
+e ~out/b0 express-transport-belt 91,35 S net=out
+e ~out/b1 express-transport-belt 91,36 S net=out
+e ~out/b2 express-transport-belt 91,37 S net=out
+e ~out/b3 express-transport-belt 91,38 S net=out
+e ~out/b4 express-transport-belt 91,39 S net=out
+e ~out/b5 express-transport-belt 91,40 S net=out
+e ~out/b6 express-transport-belt 91,41 S net=out
+e ~out/b7 express-transport-belt 91,42 S net=out
+e ~out/b8 express-transport-belt 91,43 E net=out
+e ~out/b9 express-transport-belt 92,43 S net=out
+e ~out/b10 express-transport-belt 80,35 S net=out
+e ~out/b11 express-transport-belt 80,36 S net=out
+e ~out/b12 express-transport-belt 80,37 S net=out
+e ~out/b13 express-transport-belt 80,38 S net=out
+e ~out/b14 express-transport-belt 80,39 S net=out
+e ~out/b15 express-transport-belt 80,40 S net=out
+e ~out/b16 express-transport-belt 80,41 S net=out
+e ~out/b17 express-transport-belt 80,42 S net=out
+e ~out/b18 express-transport-belt 80,43 E net=out
+e ~out/b19 express-transport-belt 81,43 E net=out
+e ~out/b20 express-transport-belt 82,43 E net=out
+e ~out/b21 express-transport-belt 83,43 E net=out
+e ~out/b22 express-transport-belt 84,43 E net=out
+e ~out/b23 express-transport-belt 85,43 E net=out
+e ~out/b24 express-transport-belt 86,43 E net=out
+e ~out/b25 express-transport-belt 87,43 E net=out
+e ~out/b26 express-transport-belt 88,43 E net=out
+e ~out/b27 express-transport-belt 89,43 E net=out
+e ~out/b28 express-transport-belt 90,43 E net=out

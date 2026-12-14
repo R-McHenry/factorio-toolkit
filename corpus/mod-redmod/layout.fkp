@@ -266,14 +266,17 @@ net fea/mate0.2
 net fea/mate1.0
 net fea/mate1.1
 net fea/mate1.2
-net ga/0/a
+net ga/0/a_cu
+net ga/0/a_fe
 net ga/0/k
 net ga/0/o
-net ga/1/a
+net ga/1/a_cu
+net ga/1/a_fe
 net ga/1/k
 net ga/1/o
 net ga/mate0.0
 net ga/mate1.0
+net ga/mate2.0
 net gas
 net green
 net pl/coal_
@@ -290,26 +293,32 @@ net plastic
 net ra
 net rb
 net red2/0/c
-net red2/0/g
+net red2/0/g_green
+net red2/0/g_plastic
 net red2/0/h
 net red2/0/r
 net red2/1/c
-net red2/1/g
+net red2/1/g_green
+net red2/1/g_plastic
 net red2/1/h
 net red2/1/r
 net red2/mate0.0
 net red2/mate1.0
 net red2/mate2.0
+net red2/mate3.0
 net red/0/c
-net red/0/g
+net red/0/g_green
+net red/0/g_plastic
 net red/0/h
 net red/0/r
 net red/1/c
-net red/1/g
+net red/1/g_green
+net red/1/g_plastic
 net red/1/h
 net red/1/r
 net red/2/c
-net red/2/g
+net red/2/g_green
+net red/2/g_plastic
 net red/2/h
 net red/2/r
 net red/mate0.0
@@ -318,6 +327,8 @@ net red/mate1.0
 net red/mate1.1
 net red/mate2.0
 net red/mate2.1
+net red/mate3.0
+net red/mate3.1
 e cu2/0/b/c/b beacon 31,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
 e cu2/0/c/1 express-transport-belt 33,33
 e cu2/0/c/2 express-transport-belt 33,32
@@ -806,240 +817,245 @@ e red/2/c/out_s long-handed-inserter 58,9 W
 e red/2/k/m/m assembling-machine-3 56,6 recipe=copper-cable items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e red/2/r1/m/m assembling-machine-3 56,2 recipe=advanced-circuit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e red/2/r2/m/m assembling-machine-3 56,10 recipe=advanced-circuit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e ~coal_/b0 transport-belt 35,55 net=coal_
-e ~coal_/b1 transport-belt 35,54 net=coal_
-e ~coal_/b2 transport-belt 35,53 net=coal_
-e ~coal_/b3 transport-belt 35,52 net=coal_
-e ~coal_/b4 transport-belt 35,50 net=coal_
-e ~coal_/b5 transport-belt 34,50 W net=coal_
-e ~coal_/b6 transport-belt 33,50 net=coal_
-e ~coal_/b7 transport-belt 33,49 E net=coal_
-e ~coal_/b8 transport-belt 46,49 S net=coal_
-e ~coal_/b9 transport-belt 46,50 E net=coal_
-e ~coal_/b10 transport-belt 47,50 net=coal_
-e ~coal_/s0 splitter 35,51 net=coal_
-e ~coal_/u0 underground-belt 34,49 E net=coal_ ug=in
-e ~coal_/u1 underground-belt 39,49 E net=coal_ ug=out
-e ~coal_/u2 underground-belt 40,49 E net=coal_ ug=in
-e ~coal_/u3 underground-belt 45,49 E net=coal_ ug=out
-e ~cu1|fe1/b0 fast-transport-belt 23,34 net=cu1|fe1
-e ~cu1|fe1/lb0 fast-transport-belt 9,34 E net=cu1
-e ~cu1|fe1/lb1 fast-transport-belt 22,34 E net=cu1
-e ~cu1|fe1/lu0 fast-underground-belt 10,34 E net=cu1 ug=in
-e ~cu1|fe1/lu1 fast-underground-belt 15,34 E net=cu1 ug=out
-e ~cu1|fe1/lu2 fast-underground-belt 16,34 E net=cu1 ug=in
-e ~cu1|fe1/lu3 fast-underground-belt 21,34 E net=cu1 ug=out
-e ~cu1|fe1/rb0 fast-transport-belt 20,34 S net=fe1
-e ~cu1|fe1/rb1 fast-transport-belt 20,35 E net=fe1
-e ~cu1|fe1/rb2 fast-transport-belt 21,35 E net=fe1
-e ~cu1|fe1/rb3 fast-transport-belt 22,35 E net=fe1
-e ~cu1|fe1/rb4 fast-transport-belt 23,35 net=fe1
-e ~cu1|fe1/rb5 fast-transport-belt 19,34 E net=fe1
-e ~cu1|fe1/z0 fast-transport-belt 20,33 S net=fe1
-e ~cu5|cu5/b0 transport-belt 49,35 E net=cu5|cu5
-e ~cu5|cu5/b1 transport-belt 50,35 E net=cu5|cu5
-e ~cu5|cu5/b2 transport-belt 51,35 E net=cu5|cu5
-e ~cu5|cu5/b3 transport-belt 59,35 net=cu5|cu5
-e ~cu5|cu5/b4 transport-belt 59,34 net=cu5|cu5
-e ~cu5|cu5/b5 transport-belt 65,36 E net=cu5|cu5
-e ~cu5|cu5/b6 transport-belt 66,36 E net=cu5|cu5
-e ~cu5|cu5/b7 transport-belt 67,36 E net=cu5|cu5
-e ~cu5|cu5/b8 transport-belt 68,36 E net=cu5|cu5
-e ~cu5|cu5/b9 transport-belt 69,36 E net=cu5|cu5
-e ~cu5|cu5/b10 transport-belt 70,36 E net=cu5|cu5
-e ~cu5|cu5/b11 transport-belt 71,36 net=cu5|cu5
-e ~cu5|cu5/b12 transport-belt 71,35 net=cu5|cu5
-e ~cu5|cu5/b13 transport-belt 71,34 net=cu5|cu5
-e ~cu5|cu5/lb0 transport-belt 49,34 S net=cu5
-e ~cu5|cu5/rb0 transport-belt 48,34 S net=cu5
-e ~cu5|cu5/rb1 transport-belt 39,34 E net=cu5
-e ~cu5|cu5/rb2 transport-belt 40,34 E net=cu5
-e ~cu5|cu5/rb3 transport-belt 41,34 E net=cu5
-e ~cu5|cu5/ru0 underground-belt 42,34 E net=cu5 ug=in
-e ~cu5|cu5/ru1 underground-belt 47,34 E net=cu5 ug=out
-e ~cu5|cu5/s0 splitter 58,36 E net=cu5|cu5
-e ~cu5|cu5/u0 underground-belt 52,35 E net=cu5|cu5 ug=in
-e ~cu5|cu5/u1 underground-belt 57,35 E net=cu5|cu5 ug=out
-e ~cu5|cu5/u2 underground-belt 59,36 E net=cu5|cu5 ug=in
-e ~cu5|cu5/u3 underground-belt 64,36 E net=cu5|cu5 ug=out
-e ~cu5|cu5/z0 transport-belt 48,35 E net=cu5|cu5
-e ~cu5|cu5/z1 transport-belt 48,33 S net=cu5
-e ~cu/b0 transport-belt 3,55 net=cu
-e ~cu/b1 transport-belt 3,54 net=cu
-e ~cu/b2 transport-belt 3,53 net=cu
-e ~cu/b3 transport-belt 3,52 net=cu
-e ~cu/b4 transport-belt 3,51 net=cu
-e ~cu/b5 transport-belt 3,50 net=cu
-e ~cu/b6 transport-belt 3,49 net=cu
-e ~cu/b7 transport-belt 3,48 net=cu
-e ~cu/b8 transport-belt 3,47 net=cu
-e ~cu/b9 transport-belt 3,46 net=cu
-e ~cu/b10 transport-belt 3,45 net=cu
-e ~cu/b11 transport-belt 3,44 net=cu
-e ~cu/b12 transport-belt 3,43 net=cu
-e ~cu/b13 transport-belt 3,42 net=cu
-e ~cu/b14 transport-belt 3,41 net=cu
-e ~cu/b15 transport-belt 3,40 net=cu
-e ~cu/b16 transport-belt 3,39 net=cu
-e ~cu/b17 transport-belt 3,38 net=cu
-e ~cu/b18 transport-belt 3,37 net=cu
-e ~cu/b19 transport-belt 3,35 net=cu
-e ~cu/b20 transport-belt 3,34 net=cu
-e ~cu/b21 transport-belt 4,35 E net=cu
-e ~cu/b22 transport-belt 5,35 E net=cu
-e ~cu/b23 transport-belt 6,35 E net=cu
-e ~cu/b24 transport-belt 7,35 E net=cu
-e ~cu/b25 transport-belt 8,35 E net=cu
-e ~cu/b26 transport-belt 9,35 E net=cu
-e ~cu/b27 transport-belt 10,35 E net=cu
-e ~cu/b28 transport-belt 11,35 E net=cu
-e ~cu/b29 transport-belt 18,35 E net=cu
-e ~cu/b30 transport-belt 25,35 E net=cu
-e ~cu/b31 transport-belt 26,35 S net=cu
-e ~cu/b32 transport-belt 26,36 E net=cu
-e ~cu/b33 transport-belt 27,36 E net=cu
-e ~cu/b34 transport-belt 35,36 E net=cu
-e ~cu/b35 transport-belt 36,36 E net=cu
-e ~cu/b36 transport-belt 37,36 E net=cu
-e ~cu/b37 transport-belt 38,36 E net=cu
-e ~cu/b38 transport-belt 39,36 E net=cu
-e ~cu/b39 transport-belt 40,36 E net=cu
-e ~cu/b40 transport-belt 41,36 E net=cu
-e ~cu/b41 transport-belt 42,36 E net=cu
-e ~cu/b42 transport-belt 43,36 net=cu
-e ~cu/b43 transport-belt 43,35 net=cu
-e ~cu/b44 transport-belt 43,34 net=cu
-e ~cu/b45 transport-belt 35,35 net=cu
-e ~cu/b46 transport-belt 35,34 W net=cu
-e ~cu/b47 transport-belt 34,34 W net=cu
-e ~cu/b48 transport-belt 33,34 net=cu
-e ~cu/s0 splitter 4,36 net=cu
-e ~cu/s1 splitter 34,36 E net=cu
-e ~cu/u0 underground-belt 12,35 E net=cu ug=in
-e ~cu/u1 underground-belt 17,35 E net=cu ug=out
-e ~cu/u2 underground-belt 19,35 E net=cu ug=in
-e ~cu/u3 underground-belt 24,35 E net=cu ug=out
-e ~cu/u4 underground-belt 28,36 E net=cu ug=in
-e ~cu/u5 underground-belt 33,36 E net=cu ug=out
-e ~fe/b0 transport-belt 13,55 net=fe
-e ~fe/b1 transport-belt 13,54 net=fe
-e ~fe/b2 transport-belt 13,53 net=fe
-e ~fe/b3 transport-belt 13,52 net=fe
-e ~fe/b4 transport-belt 13,51 net=fe
-e ~fe/b5 transport-belt 13,50 net=fe
-e ~fe/b6 transport-belt 13,49 net=fe
-e ~fe/b7 transport-belt 13,48 net=fe
-e ~fe/b8 transport-belt 13,47 net=fe
-e ~fe/b9 transport-belt 13,46 net=fe
-e ~fe/b10 transport-belt 13,45 net=fe
-e ~fe/b11 transport-belt 13,44 net=fe
-e ~fe/b12 transport-belt 13,43 net=fe
-e ~fe/b13 transport-belt 13,42 net=fe
-e ~fe/b14 transport-belt 13,41 net=fe
-e ~fe/b15 transport-belt 13,40 net=fe
-e ~fe/b16 transport-belt 13,39 net=fe
-e ~fe/b17 transport-belt 13,38 net=fe
-e ~fe/b18 transport-belt 13,37 net=fe
-e ~fe/b19 transport-belt 13,36 net=fe
-e ~fe/b20 transport-belt 13,35 net=fe
-e ~fe/b21 transport-belt 13,34 net=fe
-e ~gas/g0 pipe-to-ground 40,50 E net=gas
-e ~gas/g1 pipe-to-ground 30,50 W net=gas
-e ~gas/p0 pipe 29,50 E net=gas
-e ~gas/p1 pipe 29,51 E net=gas
-e ~gas/p2 pipe 29,52 E net=gas
-e ~gas/p3 pipe 29,53 E net=gas
-e ~gas/p4 pipe 29,54 E net=gas
-e ~gas/p5 pipe 29,55 E net=gas
-e ~gas/p6 pipe 41,50 E net=gas
-e ~green|pl/p1/p/b0 express-transport-belt 37,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b1 express-transport-belt 38,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b2 express-transport-belt 39,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b3 express-transport-belt 40,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b4 express-transport-belt 41,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b5 express-transport-belt 42,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b6 express-transport-belt 43,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b7 express-transport-belt 44,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b8 express-transport-belt 45,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b9 express-transport-belt 46,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b10 express-transport-belt 47,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b11 express-transport-belt 48,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b12 express-transport-belt 49,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b13 express-transport-belt 50,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b14 express-transport-belt 51,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b15 express-transport-belt 52,37 E net=green|pl/p1/p
-e ~green|pl/p1/p/b16 express-transport-belt 53,37 net=green|pl/p1/p
-e ~green|pl/p1/p/b17 express-transport-belt 53,36 net=green|pl/p1/p
-e ~green|pl/p1/p/b18 express-transport-belt 53,34 net=green|pl/p1/p
-e ~green|pl/p1/p/b19 express-transport-belt 54,34 E net=green|pl/p1/p
-e ~green|pl/p1/p/b20 express-transport-belt 55,34 E net=green|pl/p1/p
-e ~green|pl/p1/p/b21 express-transport-belt 56,34 E net=green|pl/p1/p
-e ~green|pl/p1/p/b22 express-transport-belt 57,34 E net=green|pl/p1/p
-e ~green|pl/p1/p/b23 express-transport-belt 64,34 E net=green|pl/p1/p
-e ~green|pl/p1/p/b24 express-transport-belt 65,34 net=green|pl/p1/p
-e ~green|pl/p1/p/lb0 express-transport-belt 29,34 S net=green
-e ~green|pl/p1/p/lb1 express-transport-belt 29,35 S net=green
-e ~green|pl/p1/p/lb2 express-transport-belt 29,36 S net=green
-e ~green|pl/p1/p/lb3 express-transport-belt 29,37 E net=green
-e ~green|pl/p1/p/lb4 express-transport-belt 30,37 E net=green
-e ~green|pl/p1/p/lb5 express-transport-belt 31,37 E net=green
-e ~green|pl/p1/p/lb6 express-transport-belt 32,37 E net=green
-e ~green|pl/p1/p/lb7 express-transport-belt 33,37 E net=green
-e ~green|pl/p1/p/lb8 express-transport-belt 34,37 E net=green
-e ~green|pl/p1/p/lb9 express-transport-belt 35,37 E net=green
-e ~green|pl/p1/p/lb10 express-transport-belt 36,37 E net=green
-e ~green|pl/p1/p/rb0 express-transport-belt 48,50 S net=pl/p1/p
-e ~green|pl/p1/p/rb1 express-transport-belt 48,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb2 express-transport-belt 47,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb3 express-transport-belt 46,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb4 express-transport-belt 45,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb5 express-transport-belt 44,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb6 express-transport-belt 43,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb7 express-transport-belt 42,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb8 express-transport-belt 41,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb9 express-transport-belt 40,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb10 express-transport-belt 39,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb11 express-transport-belt 38,51 W net=pl/p1/p
-e ~green|pl/p1/p/rb12 express-transport-belt 37,50 net=pl/p1/p
-e ~green|pl/p1/p/rb13 express-transport-belt 37,49 net=pl/p1/p
-e ~green|pl/p1/p/rb14 express-transport-belt 37,48 net=pl/p1/p
-e ~green|pl/p1/p/rb15 express-transport-belt 37,47 net=pl/p1/p
-e ~green|pl/p1/p/rb16 express-transport-belt 37,46 net=pl/p1/p
-e ~green|pl/p1/p/rb17 express-transport-belt 37,45 net=pl/p1/p
-e ~green|pl/p1/p/rb18 express-transport-belt 37,44 net=pl/p1/p
-e ~green|pl/p1/p/rb19 express-transport-belt 37,43 net=pl/p1/p
-e ~green|pl/p1/p/rb20 express-transport-belt 37,42 net=pl/p1/p
-e ~green|pl/p1/p/rb21 express-transport-belt 37,41 net=pl/p1/p
-e ~green|pl/p1/p/rb22 express-transport-belt 37,40 net=pl/p1/p
-e ~green|pl/p1/p/rb23 express-transport-belt 37,39 net=pl/p1/p
-e ~green|pl/p1/p/rb24 express-transport-belt 37,38 net=pl/p1/p
-e ~green|pl/p1/p/rb25 express-transport-belt 36,50 E net=pl/p1/p
-e ~green|pl/p1/p/s0 express-splitter 54,35 net=green|pl/p1/p
-e ~green|pl/p1/p/u0 express-underground-belt 58,34 E net=green|pl/p1/p ug=in
-e ~green|pl/p1/p/u1 express-underground-belt 63,34 E net=green|pl/p1/p ug=out
-e ~green|pl/p1/p/z0 express-transport-belt 28,37 E net=green
-e ~green|pl/p1/p/z1 express-transport-belt 37,51 net=pl/p1/p
-e ~ra/b0 transport-belt 60,34 S net=ra
-e ~ra/b1 transport-belt 60,35 S net=ra
-e ~ra/b2 transport-belt 60,36 S net=ra
-e ~ra/b3 transport-belt 60,37 S net=ra
-e ~ra/b4 transport-belt 60,38 S net=ra
-e ~ra/b5 transport-belt 60,39 S net=ra
-e ~ra/b6 transport-belt 60,40 E net=ra
-e ~ra/b7 transport-belt 61,40 E net=ra
-e ~ra/b8 transport-belt 62,40 E net=ra
-e ~ra/b9 transport-belt 63,40 E net=ra
-e ~ra/b10 transport-belt 64,40 E net=ra
-e ~ra/b11 transport-belt 65,40 E net=ra
-e ~ra/b12 transport-belt 66,40 E net=ra
-e ~ra/b13 transport-belt 67,40 E net=ra
-e ~ra/b14 transport-belt 68,40 E net=ra
-e ~ra/b15 transport-belt 69,40 E net=ra
-e ~ra/b16 transport-belt 70,40 E net=ra
-e ~ra/b17 transport-belt 71,40 E net=ra
-e ~ra/b18 transport-belt 72,40 E net=ra
-e ~ra/b19 transport-belt 73,40 E net=ra
-e ~rb/b0 transport-belt 72,34 S net=rb
-e ~rb/b1 transport-belt 72,35 S net=rb
-e ~rb/b2 transport-belt 72,36 E net=rb
-e ~rb/b3 transport-belt 73,36 E net=rb
+e ~coal_/b0 fast-transport-belt 35,55 net=coal_
+e ~coal_/p1.b0 fast-transport-belt 35,54 net=coal_
+e ~coal_/p1.b1 fast-transport-belt 35,53 net=coal_
+e ~coal_/p1.b2 fast-transport-belt 35,51 net=coal_
+e ~coal_/p1.b3 fast-transport-belt 35,50 net=coal_
+e ~coal_/p1.b4 fast-transport-belt 36,51 E net=coal_
+e ~coal_/p1.b5 fast-transport-belt 37,51 E net=coal_
+e ~coal_/p1.b6 fast-transport-belt 38,51 E net=coal_
+e ~coal_/p1.b7 fast-transport-belt 39,51 E net=coal_
+e ~coal_/p1.b8 fast-transport-belt 40,51 E net=coal_
+e ~coal_/p1.b9 fast-transport-belt 41,51 E net=coal_
+e ~coal_/p1.b10 fast-transport-belt 42,51 E net=coal_
+e ~coal_/p1.b11 fast-transport-belt 43,51 E net=coal_
+e ~coal_/p1.b12 fast-transport-belt 44,51 E net=coal_
+e ~coal_/p1.b13 fast-transport-belt 45,51 E net=coal_
+e ~coal_/p1.b14 fast-transport-belt 46,51 E net=coal_
+e ~coal_/p1.b15 fast-transport-belt 47,51 net=coal_
+e ~coal_/p1.b16 fast-transport-belt 47,50 net=coal_
+e ~coal_/p1.s0 fast-splitter 36,52 net=coal_
+e ~cu1|fe1/b0 fast-transport-belt 16,35 net=cu1|fe1
+e ~cu1|fe1/b1 fast-transport-belt 16,34 E net=cu1|fe1
+e ~cu1|fe1/b2 fast-transport-belt 23,34 net=cu1|fe1
+e ~cu1|fe1/lb0 fast-transport-belt 9,34 S net=cu1
+e ~cu1|fe1/lb1 fast-transport-belt 9,35 E net=cu1
+e ~cu1|fe1/lu0 fast-underground-belt 10,35 E net=cu1 ug=in
+e ~cu1|fe1/lu1 fast-underground-belt 15,35 E net=cu1 ug=out
+e ~cu1|fe1/rb0 fast-transport-belt 19,34 S net=fe1
+e ~cu1|fe1/rb1 fast-transport-belt 19,35 W net=fe1
+e ~cu1|fe1/rb2 fast-transport-belt 18,35 W net=fe1
+e ~cu1|fe1/rb3 fast-transport-belt 17,35 W net=fe1
+e ~cu1|fe1/u0 fast-underground-belt 17,34 E net=cu1|fe1 ug=in
+e ~cu1|fe1/u1 fast-underground-belt 22,34 E net=cu1|fe1 ug=out
+e ~cu5/b0 fast-transport-belt 49,34 S net=cu5|cu5
+e ~cu5/b1 fast-transport-belt 49,35 E net=cu5|cu5
+e ~cu5/b2 fast-transport-belt 50,35 E net=cu5|cu5
+e ~cu5/b3 fast-transport-belt 51,35 E net=cu5|cu5
+e ~cu5/b4 fast-transport-belt 52,35 E net=cu5|cu5
+e ~cu5/b5 fast-transport-belt 53,35 E net=cu5|cu5
+e ~cu5/b6 fast-transport-belt 54,35 E net=cu5|cu5
+e ~cu5/b7 fast-transport-belt 55,35 E net=cu5|cu5
+e ~cu5/b8 fast-transport-belt 56,35 E net=cu5|cu5
+e ~cu5/b9 fast-transport-belt 57,35 E net=cu5|cu5
+e ~cu5/b10 fast-transport-belt 59,35 net=cu5|cu5
+e ~cu5/b11 fast-transport-belt 59,34 net=cu5|cu5
+e ~cu5/b12 fast-transport-belt 65,36 E net=cu5|cu5
+e ~cu5/b13 fast-transport-belt 66,36 E net=cu5|cu5
+e ~cu5/b14 fast-transport-belt 67,36 E net=cu5|cu5
+e ~cu5/b15 fast-transport-belt 68,36 E net=cu5|cu5
+e ~cu5/b16 fast-transport-belt 69,36 E net=cu5|cu5
+e ~cu5/b17 fast-transport-belt 70,36 E net=cu5|cu5
+e ~cu5/b18 fast-transport-belt 71,36 net=cu5|cu5
+e ~cu5/b19 fast-transport-belt 71,35 net=cu5|cu5
+e ~cu5/b20 fast-transport-belt 71,34 net=cu5|cu5
+e ~cu5/b21 fast-transport-belt 39,34 S net=cu5|cu5
+e ~cu5/b22 fast-transport-belt 39,35 E net=cu5|cu5
+e ~cu5/b23 fast-transport-belt 40,35 E net=cu5|cu5
+e ~cu5/b24 fast-transport-belt 41,35 E net=cu5|cu5
+e ~cu5/b25 fast-transport-belt 42,35 E net=cu5|cu5
+e ~cu5/b26 fast-transport-belt 43,35 E net=cu5|cu5
+e ~cu5/b27 fast-transport-belt 44,35 E net=cu5|cu5
+e ~cu5/b28 fast-transport-belt 45,35 E net=cu5|cu5
+e ~cu5/b29 fast-transport-belt 46,35 E net=cu5|cu5
+e ~cu5/b30 fast-transport-belt 47,35 E net=cu5|cu5
+e ~cu5/b31 fast-transport-belt 48,35 E net=cu5|cu5
+e ~cu5/s0 fast-splitter 58,36 E net=cu5|cu5
+e ~cu5/u0 fast-underground-belt 59,36 E net=cu5|cu5 ug=in
+e ~cu5/u1 fast-underground-belt 64,36 E net=cu5|cu5 ug=out
+e ~cu/b0 fast-transport-belt 3,55 net=cu
+e ~cu/b1 fast-transport-belt 3,54 net=cu
+e ~cu/b2 fast-transport-belt 3,53 net=cu
+e ~cu/b3 fast-transport-belt 3,52 net=cu
+e ~cu/b4 fast-transport-belt 3,51 net=cu
+e ~cu/b5 fast-transport-belt 3,50 net=cu
+e ~cu/b6 fast-transport-belt 3,49 net=cu
+e ~cu/b7 fast-transport-belt 3,48 net=cu
+e ~cu/b8 fast-transport-belt 3,47 net=cu
+e ~cu/b9 fast-transport-belt 3,46 net=cu
+e ~cu/b10 fast-transport-belt 3,45 net=cu
+e ~cu/b11 fast-transport-belt 3,44 net=cu
+e ~cu/b12 fast-transport-belt 3,43 net=cu
+e ~cu/b13 fast-transport-belt 3,42 net=cu
+e ~cu/b14 fast-transport-belt 3,41 net=cu
+e ~cu/b15 fast-transport-belt 3,40 net=cu
+e ~cu/b16 fast-transport-belt 3,39 net=cu
+e ~cu/b17 fast-transport-belt 3,38 net=cu
+e ~cu/b18 fast-transport-belt 3,36 net=cu
+e ~cu/b19 fast-transport-belt 3,35 net=cu
+e ~cu/b20 fast-transport-belt 3,34 net=cu
+e ~cu/b21 fast-transport-belt 4,36 E net=cu
+e ~cu/b22 fast-transport-belt 5,36 E net=cu
+e ~cu/b23 fast-transport-belt 6,36 E net=cu
+e ~cu/b24 fast-transport-belt 7,36 E net=cu
+e ~cu/b25 fast-transport-belt 8,36 E net=cu
+e ~cu/b26 fast-transport-belt 9,36 E net=cu
+e ~cu/b27 fast-transport-belt 10,36 E net=cu
+e ~cu/b28 fast-transport-belt 11,36 E net=cu
+e ~cu/b29 fast-transport-belt 18,36 E net=cu
+e ~cu/b30 fast-transport-belt 19,36 E net=cu
+e ~cu/b31 fast-transport-belt 20,36 E net=cu
+e ~cu/b32 fast-transport-belt 21,36 E net=cu
+e ~cu/b33 fast-transport-belt 22,36 E net=cu
+e ~cu/b34 fast-transport-belt 23,36 E net=cu
+e ~cu/b35 fast-transport-belt 24,36 E net=cu
+e ~cu/b36 fast-transport-belt 25,36 E net=cu
+e ~cu/b37 fast-transport-belt 26,36 E net=cu
+e ~cu/b38 fast-transport-belt 27,36 E net=cu
+e ~cu/b39 fast-transport-belt 28,36 E net=cu
+e ~cu/b40 fast-transport-belt 29,36 E net=cu
+e ~cu/b41 fast-transport-belt 30,36 E net=cu
+e ~cu/b42 fast-transport-belt 31,36 E net=cu
+e ~cu/b43 fast-transport-belt 33,36 net=cu
+e ~cu/b44 fast-transport-belt 33,35 net=cu
+e ~cu/b45 fast-transport-belt 33,34 net=cu
+e ~cu/b46 fast-transport-belt 33,37 E net=cu
+e ~cu/b47 fast-transport-belt 34,37 E net=cu
+e ~cu/b48 fast-transport-belt 35,37 E net=cu
+e ~cu/b49 fast-transport-belt 36,37 net=cu
+e ~cu/b50 fast-transport-belt 36,36 net=cu
+e ~cu/b51 fast-transport-belt 36,35 net=cu
+e ~cu/b52 fast-transport-belt 36,34 E net=cu
+e ~cu/b53 fast-transport-belt 43,34 net=cu
+e ~cu/s0 fast-splitter 4,37 net=cu
+e ~cu/s1 fast-splitter 32,37 E net=cu
+e ~cu/u0 fast-underground-belt 12,36 E net=cu ug=in
+e ~cu/u1 fast-underground-belt 17,36 E net=cu ug=out
+e ~cu/u2 fast-underground-belt 37,34 E net=cu ug=in
+e ~cu/u3 fast-underground-belt 42,34 E net=cu ug=out
+e ~fe/b0 fast-transport-belt 13,55 net=fe
+e ~fe/b1 fast-transport-belt 13,54 net=fe
+e ~fe/b2 fast-transport-belt 13,53 net=fe
+e ~fe/b3 fast-transport-belt 13,52 net=fe
+e ~fe/b4 fast-transport-belt 13,51 net=fe
+e ~fe/b5 fast-transport-belt 13,50 net=fe
+e ~fe/b6 fast-transport-belt 13,49 net=fe
+e ~fe/b7 fast-transport-belt 13,48 net=fe
+e ~fe/b8 fast-transport-belt 13,47 net=fe
+e ~fe/b9 fast-transport-belt 13,46 net=fe
+e ~fe/b10 fast-transport-belt 13,45 net=fe
+e ~fe/b11 fast-transport-belt 13,44 net=fe
+e ~fe/b12 fast-transport-belt 13,43 net=fe
+e ~fe/b13 fast-transport-belt 13,42 net=fe
+e ~fe/b14 fast-transport-belt 13,41 net=fe
+e ~fe/b15 fast-transport-belt 13,40 net=fe
+e ~fe/b16 fast-transport-belt 13,39 net=fe
+e ~fe/b17 fast-transport-belt 13,38 net=fe
+e ~fe/b18 fast-transport-belt 13,37 net=fe
+e ~fe/b19 fast-transport-belt 13,36 net=fe
+e ~fe/b20 fast-transport-belt 13,35 net=fe
+e ~fe/b21 fast-transport-belt 13,34 net=fe
+e ~gas/p0 pipe 29,55 E net=gas
+e ~gas/p1.g0 pipe-to-ground 29,50 net=gas
+e ~gas/p1.g1 pipe-to-ground 29,53 S net=gas
+e ~gas/p1.g2 pipe-to-ground 41,50 net=gas
+e ~gas/p1.g3 pipe-to-ground 41,53 S net=gas
+e ~gas/p1.g4 pipe-to-ground 40,54 E net=gas
+e ~gas/p1.g5 pipe-to-ground 30,54 W net=gas
+e ~gas/p1.p0 pipe 29,54 E net=gas
+e ~gas/p1.p1 pipe 41,54 E net=gas
+e ~green|plastic/b0 fast-transport-belt 37,40 E net=green|plastic
+e ~green|plastic/b1 fast-transport-belt 38,40 E net=green|plastic
+e ~green|plastic/b2 fast-transport-belt 39,40 E net=green|plastic
+e ~green|plastic/b3 fast-transport-belt 40,40 E net=green|plastic
+e ~green|plastic/b4 fast-transport-belt 41,40 E net=green|plastic
+e ~green|plastic/b5 fast-transport-belt 42,40 E net=green|plastic
+e ~green|plastic/b6 fast-transport-belt 43,40 E net=green|plastic
+e ~green|plastic/b7 fast-transport-belt 44,40 E net=green|plastic
+e ~green|plastic/b8 fast-transport-belt 45,40 E net=green|plastic
+e ~green|plastic/b9 fast-transport-belt 46,40 E net=green|plastic
+e ~green|plastic/b10 fast-transport-belt 47,40 E net=green|plastic
+e ~green|plastic/b11 fast-transport-belt 48,40 E net=green|plastic
+e ~green|plastic/b12 fast-transport-belt 49,40 E net=green|plastic
+e ~green|plastic/b13 fast-transport-belt 50,40 E net=green|plastic
+e ~green|plastic/b14 fast-transport-belt 52,40 E net=green|plastic
+e ~green|plastic/b15 fast-transport-belt 53,40 net=green|plastic
+e ~green|plastic/b16 fast-transport-belt 58,39 E net=green|plastic
+e ~green|plastic/b17 fast-transport-belt 65,39 net=green|plastic
+e ~green|plastic/lb0 fast-transport-belt 29,40 E net=green
+e ~green|plastic/lb1 fast-transport-belt 30,40 E net=green
+e ~green|plastic/lb2 fast-transport-belt 31,40 E net=green
+e ~green|plastic/lb3 fast-transport-belt 32,40 E net=green
+e ~green|plastic/lb4 fast-transport-belt 33,40 E net=green
+e ~green|plastic/lb5 fast-transport-belt 34,40 E net=green
+e ~green|plastic/lb6 fast-transport-belt 35,40 E net=green
+e ~green|plastic/lu0 fast-underground-belt 29,34 S net=green ug=in
+e ~green|plastic/lu1 fast-underground-belt 29,39 S net=green ug=out
+e ~green|plastic/rb0 fast-transport-belt 49,41 net=plastic
+e ~green|plastic/rb1 fast-transport-belt 37,41 net=plastic
+e ~green|plastic/s0 fast-splitter 51,40 E net=green|plastic
+e ~green|plastic/u0 fast-underground-belt 53,39 net=green|plastic ug=in
+e ~green|plastic/u1 fast-underground-belt 53,34 net=green|plastic ug=out
+e ~green|plastic/u2 fast-underground-belt 52,39 E net=green|plastic ug=in
+e ~green|plastic/u3 fast-underground-belt 57,39 E net=green|plastic ug=out
+e ~green|plastic/u4 fast-underground-belt 59,39 E net=green|plastic ug=in
+e ~green|plastic/u5 fast-underground-belt 64,39 E net=green|plastic ug=out
+e ~green|plastic/u6 fast-underground-belt 65,38 net=green|plastic ug=in
+e ~green|plastic/u7 fast-underground-belt 65,34 net=green|plastic ug=out
+e ~green|plastic/z0 fast-transport-belt 28,40 E net=green
+e ~green|plastic/z1 fast-transport-belt 36,40 E net=green|plastic
+e ~plastic/p1.b0 fast-transport-belt 36,50 E net=plastic
+e ~plastic/p1.b1 fast-transport-belt 37,50 net=plastic
+e ~plastic/p1.b2 fast-transport-belt 37,49 net=plastic
+e ~plastic/p1.b3 fast-transport-belt 37,48 net=plastic
+e ~plastic/p1.b4 fast-transport-belt 37,47 net=plastic
+e ~plastic/p1.b5 fast-transport-belt 37,46 net=plastic
+e ~plastic/p1.b6 fast-transport-belt 37,45 net=plastic
+e ~plastic/p1.b7 fast-transport-belt 37,44 net=plastic
+e ~plastic/p1.b8 fast-transport-belt 37,43 net=plastic
+e ~plastic/p1.b9 fast-transport-belt 37,42 net=plastic
+e ~plastic/p2.b0 fast-transport-belt 48,50 E net=plastic
+e ~plastic/p2.b1 fast-transport-belt 49,50 net=plastic
+e ~plastic/p2.b2 fast-transport-belt 49,49 net=plastic
+e ~plastic/p2.b3 fast-transport-belt 49,48 net=plastic
+e ~plastic/p2.b4 fast-transport-belt 49,47 net=plastic
+e ~plastic/p2.b5 fast-transport-belt 49,46 net=plastic
+e ~plastic/p2.b6 fast-transport-belt 49,45 net=plastic
+e ~plastic/p2.b7 fast-transport-belt 49,44 net=plastic
+e ~plastic/p2.b8 fast-transport-belt 49,43 net=plastic
+e ~plastic/p2.b9 fast-transport-belt 49,42 net=plastic
+e ~ra/b0 fast-transport-belt 60,34 S net=ra
+e ~ra/b1 fast-transport-belt 60,35 S net=ra
+e ~ra/b2 fast-transport-belt 60,36 S net=ra
+e ~ra/b3 fast-transport-belt 60,37 S net=ra
+e ~ra/b4 fast-transport-belt 60,38 S net=ra
+e ~ra/b5 fast-transport-belt 60,39 S net=ra
+e ~ra/b6 fast-transport-belt 60,40 E net=ra
+e ~ra/b7 fast-transport-belt 61,40 E net=ra
+e ~ra/b8 fast-transport-belt 62,40 E net=ra
+e ~ra/b9 fast-transport-belt 63,40 E net=ra
+e ~ra/b10 fast-transport-belt 64,40 E net=ra
+e ~ra/b11 fast-transport-belt 65,40 E net=ra
+e ~ra/b12 fast-transport-belt 66,40 E net=ra
+e ~ra/b13 fast-transport-belt 67,40 E net=ra
+e ~ra/b14 fast-transport-belt 68,40 E net=ra
+e ~ra/b15 fast-transport-belt 69,40 E net=ra
+e ~ra/b16 fast-transport-belt 70,40 E net=ra
+e ~ra/b17 fast-transport-belt 71,40 E net=ra
+e ~ra/b18 fast-transport-belt 72,40 E net=ra
+e ~ra/b19 fast-transport-belt 73,40 E net=ra
+e ~rb/b0 fast-transport-belt 72,34 S net=rb
+e ~rb/b1 fast-transport-belt 72,35 S net=rb
+e ~rb/b2 fast-transport-belt 72,36 E net=rb
+e ~rb/b3 fast-transport-belt 73,36 E net=rb

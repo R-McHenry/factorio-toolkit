@@ -1,23 +1,13 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
-# SCORE 98.0% (the least share of Lua mode at its consumer ends, one `score` line each), complete at
-# round 2. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
-# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
-# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
-# or rose against these by more than 2%.
-# Stored as before, the same layout. Source rewritten in the language forms (corpus pass 22):
-# module lists as `[NAME * N]` with `set X: modules = $p` (M38). Elaborated before and after: the
-# same entities, ports and nets (ports renamed where said).
-# A test of the router: first complete at round 2; 86 nets (4 at the top level); box 874 cells (the
-# design's stated area), 47% of them free before routing, the route laid 71 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus chain-yelchain` and the figures driver), force
-# research all: complete at round 2; steady after 6 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): lds_in 5.193: 5.193 / 5.194 / 5.189;
-# pu_in 3.462: 3.462 / 3.461 / 3.461; rf_in 1.731: 1.731 / 1.733 / 1.722; yel 6.439: 6.439 / 6.483 /
-# 6.356.
-# Least share 98.0% (consumer ends against Lua mode).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research all: SCORE 97.2% (the least share of Lua mode at its consumer ends,
+# one `score` line each), complete at round 2; the routed layout has 307 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .yel 6.439: 6.439 / 6.483 /
+# 6.300.
 # No judge fault at the ends (C5).
-# `fk corpus` line (on the stored figures): chain-yelchain: complete at round 2, score 98.0% (least
-# share) (as stored, 98.0%).
 source design.fk
 layout layout.fkp
 research all
@@ -25,7 +15,8 @@ round 2
 game 2.1.27
 digest 09962acfb711cf59
 own .yel 6.4833
-score .yel 0.9803
+score .yel 0.9717
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.0%)
 reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 2 on a frozen copy of 9ca1da4 (307 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 97.2% (was 98.0%)

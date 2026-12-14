@@ -1,14 +1,29 @@
-# Status 2026-12-13 (pass 39, added): a candidate, NOT MEASURED. No game was started in this pass,
-# so the entry has no own figures, no scores and no layout (an entry not yet scored has none, C2);
-# `game` names the game it is to be measured on. Routed and judged offline at the corpus rounds:
-# short at rounds 1 and 2 (no width effort: round 1 limited by setting, round 2 "nowhere to start
-# from"), complete first at round 3
-# (the router gathers the eight lanes into belts, lays a balancer of its own and deals them to the
-# four outputs, 128 pieces), short at round 4 (fast belts: the pair job finds no way on).
-# Its pair is bus-4-hand: the same nets with the balancer and taps the player's own.
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research none: SCORE 95.8% (the least share of Lua mode at its consumer ends,
+# one `score` line each), complete at round 3; the routed layout has 112 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .o0 12.000: 12.000 / 12.000 /
+# 11.500; .o1 11.000: 11.000 / 11.000 / 11.000; .o2 10.000: 10.000 / 10.000 / 10.000; .o3 12.000:
+# 12.000 / 12.000 / 12.000.
+# No judge fault at the ends (C5).
+# First measurement of this entry: its own figures (the consumer ends' Lua mode) are measured here
+# for the first time.
 source design.fk
+layout layout.fkp
 research none
 round 3
 game 2.1.27
 digest 19110936a703a887
+own .o0 12
+own .o1 11
+own .o2 10
+own .o3 12
+score .o0 0.9583
+score .o1 1
+score .o2 1
+score .o3 1
 reason 2026-12-13 | entry added, pass 39 | the owner's bus test design left to the router: the same nets as bus-4-hand with the bus's balancer and taps the router's; to be measured when the corpus is next measured
+reason 2026-12-14 | re-measured on 9ca1da4 | first measurement of the entry (added in pass 39, never measured): routed at round 3 on a frozen copy of 9ca1da4 (112 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 95.8% (no score before)

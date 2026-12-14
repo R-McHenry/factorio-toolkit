@@ -1,38 +1,22 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
-# none: SCORE 100.0% (the least share of Lua mode at its consumer ends, one `score` line each),
-# complete at round 3. Part 12 as the owner answered it (scores pass 32): no threshold; each
-# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
-# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
-# score that fell or rose against these by more than 2%.
-# Stored as before.
-# A test of the router: first complete at round 3; 1 nets (1 at the top level); box 1081 cells (the
-# routed layout's bounds), 96% of them free before routing, the route laid 391 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus hourglass-24to24` and the figures driver), force
-# research none: complete at round 3; steady after 6 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 2.000: 2.000 / 2.000 / 2.000;
-# c1.fill 2.000: 2.000 / 2.000 / 2.000; c10.fill 2.000: 2.000 / 2.000 / 2.000; c11.fill 2.000: 2.000
-# / 2.000 / 2.000; c12.fill 2.000: 2.000 / 2.000 / 2.000; c13.fill 2.000: 2.000 / 2.000 / 2.000;
-# c14.fill 2.000: 2.000 / 2.000 / 2.000; c15.fill 2.000: 2.000 / 2.000 / 2.000; c16.fill 2.000:
-# 2.000 / 2.000 / 2.000; c17.fill 2.000: 2.000 / 2.000 / 2.000; c18.fill 2.000: 2.000 / 2.000 /
-# 2.000; c19.fill 2.000: 2.000 / 2.000 / 2.000; c2.fill 2.000: 2.000 / 2.000 / 2.000; c20.fill
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research none: SCORE 100.0% (the least share of Lua mode at its consumer
+# ends, one `score` line each), complete at round 3; the routed layout has 431 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): c0.fill 2.000: 2.000 / 2.000 /
+# 2.000; c1.fill 2.000: 2.000 / 2.000 / 2.000; c10.fill 2.000: 2.000 / 2.000 / 2.000; c11.fill
+# 2.000: 2.000 / 2.000 / 2.000; c12.fill 2.000: 2.000 / 2.000 / 2.000; c13.fill 2.000: 2.000 / 2.000
+# / 2.000; c14.fill 2.000: 2.000 / 2.000 / 2.000; c15.fill 2.000: 2.000 / 2.000 / 2.000; c16.fill
+# 2.000: 2.000 / 2.000 / 2.000; c17.fill 2.000: 2.000 / 2.000 / 2.000; c18.fill 2.000: 2.000 / 2.000
+# / 2.000; c19.fill 2.000: 2.000 / 2.000 / 2.000; c2.fill 2.000: 2.000 / 2.000 / 2.000; c20.fill
 # 2.000: 2.000 / 2.000 / 2.000; c21.fill 2.000: 2.000 / 2.000 / 2.000; c22.fill 2.000: 2.000 / 2.000
 # / 2.000; c23.fill 2.000: 2.000 / 2.000 / 2.000; c3.fill 2.000: 2.000 / 2.000 / 2.000; c4.fill
 # 2.000: 2.000 / 2.000 / 2.000; c5.fill 2.000: 2.000 / 2.000 / 2.000; c6.fill 2.000: 2.000 / 2.000 /
 # 2.000; c7.fill 2.000: 2.000 / 2.000 / 2.000; c8.fill 2.000: 2.000 / 2.000 / 2.000; c9.fill 2.000:
-# 2.000 / 2.000 / 2.000; p0.take 2.000: 2.000 / 2.000 / 2.000; p1.take 2.000: 2.000 / 2.000 / 2.000;
-# p10.take 2.000: 2.000 / 2.000 / 2.000; p11.take 2.000: 2.000 / 2.000 / 2.000; p12.take 2.000:
-# 2.000 / 2.000 / 2.000; p13.take 2.000: 2.000 / 2.000 / 2.000; p14.take 2.000: 2.000 / 2.000 /
-# 2.000; p15.take 2.000: 2.000 / 2.000 / 2.000; p16.take 2.000: 2.000 / 2.000 / 2.000; p17.take
-# 2.000: 2.000 / 2.000 / 2.000; p18.take 2.000: 2.000 / 2.000 / 2.000; p19.take 2.000: 2.000 / 2.000
-# / 2.000; p2.take 2.000: 2.000 / 2.000 / 2.000; p20.take 2.000: 2.000 / 2.000 / 2.000; p21.take
-# 2.000: 2.000 / 2.000 / 2.000; p22.take 2.000: 2.000 / 2.000 / 2.000; p23.take 2.000: 2.000 / 2.000
-# / 2.000; p3.take 2.000: 2.000 / 2.000 / 2.000; p4.take 2.000: 2.000 / 2.000 / 2.000; p5.take
-# 2.000: 2.000 / 2.000 / 2.000; p6.take 2.000: 2.000 / 2.000 / 2.000; p7.take 2.000: 2.000 / 2.000 /
-# 2.000; p8.take 2.000: 2.000 / 2.000 / 2.000; p9.take 2.000: 2.000 / 2.000 / 2.000.
-# Least share 100.0% (consumer ends against Lua mode).
+# 2.000 / 2.000 / 2.000.
 # No judge fault at the ends (C5).
-# `fk corpus` line (on the stored figures): hourglass-24to24: complete at round 3, score 100.0%
-# (least share) (as stored, 100.0%).
 source design.fk
 layout layout.fkp
 research none
@@ -88,3 +72,4 @@ score c7.fill 1
 score c8.fill 1
 score c9.fill 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 3 on a frozen copy of 9ca1da4 (431 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 100.0% (was 100.0%)

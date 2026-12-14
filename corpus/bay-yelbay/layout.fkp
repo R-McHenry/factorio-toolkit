@@ -180,25 +180,32 @@ net c1/out
 net c1/pu
 net c1/rf
 net c1/y1/0/o
-net c1/y1/0/x
+net c1/y1/0/x_a
+net c1/y1/0/x_b
 net c1/y1/0/z
 net c1/y1/1/o
-net c1/y1/1/x
+net c1/y1/1/x_a
+net c1/y1/1/x_b
 net c1/y1/1/z
 net c1/y1/2/o
-net c1/y1/2/x
+net c1/y1/2/x_a
+net c1/y1/2/x_b
 net c1/y1/2/z
 net c1/y1/3/o
-net c1/y1/3/x
+net c1/y1/3/x_a
+net c1/y1/3/x_b
 net c1/y1/3/z
 net c1/y1/4/o
-net c1/y1/4/x
+net c1/y1/4/x_a
+net c1/y1/4/x_b
 net c1/y1/4/z
 net c1/y1/5/o
-net c1/y1/5/x
+net c1/y1/5/x_a
+net c1/y1/5/x_b
 net c1/y1/5/z
 net c1/y1/6/o
-net c1/y1/6/x
+net c1/y1/6/x_a
+net c1/y1/6/x_b
 net c1/y1/6/z
 net c1/y1/mate0.0
 net c1/y1/mate0.1
@@ -218,26 +225,39 @@ net c1/y1/mate2.2
 net c1/y1/mate2.3
 net c1/y1/mate2.4
 net c1/y1/mate2.5
+net c1/y1/mate3.0
+net c1/y1/mate3.1
+net c1/y1/mate3.2
+net c1/y1/mate3.3
+net c1/y1/mate3.4
+net c1/y1/mate3.5
 net c1/y2/0/o
-net c1/y2/0/x
+net c1/y2/0/x_a
+net c1/y2/0/x_b
 net c1/y2/0/z
 net c1/y2/1/o
-net c1/y2/1/x
+net c1/y2/1/x_a
+net c1/y2/1/x_b
 net c1/y2/1/z
 net c1/y2/2/o
-net c1/y2/2/x
+net c1/y2/2/x_a
+net c1/y2/2/x_b
 net c1/y2/2/z
 net c1/y2/3/o
-net c1/y2/3/x
+net c1/y2/3/x_a
+net c1/y2/3/x_b
 net c1/y2/3/z
 net c1/y2/4/o
-net c1/y2/4/x
+net c1/y2/4/x_a
+net c1/y2/4/x_b
 net c1/y2/4/z
 net c1/y2/5/o
-net c1/y2/5/x
+net c1/y2/5/x_a
+net c1/y2/5/x_b
 net c1/y2/5/z
 net c1/y2/6/o
-net c1/y2/6/x
+net c1/y2/6/x_a
+net c1/y2/6/x_b
 net c1/y2/6/z
 net c1/y2/mate0.0
 net c1/y2/mate0.1
@@ -257,30 +277,43 @@ net c1/y2/mate2.2
 net c1/y2/mate2.3
 net c1/y2/mate2.4
 net c1/y2/mate2.5
+net c1/y2/mate3.0
+net c1/y2/mate3.1
+net c1/y2/mate3.2
+net c1/y2/mate3.3
+net c1/y2/mate3.4
+net c1/y2/mate3.5
 net c2/lds
 net c2/out
 net c2/pu
 net c2/rf
 net c2/y1/0/o
-net c2/y1/0/x
+net c2/y1/0/x_a
+net c2/y1/0/x_b
 net c2/y1/0/z
 net c2/y1/1/o
-net c2/y1/1/x
+net c2/y1/1/x_a
+net c2/y1/1/x_b
 net c2/y1/1/z
 net c2/y1/2/o
-net c2/y1/2/x
+net c2/y1/2/x_a
+net c2/y1/2/x_b
 net c2/y1/2/z
 net c2/y1/3/o
-net c2/y1/3/x
+net c2/y1/3/x_a
+net c2/y1/3/x_b
 net c2/y1/3/z
 net c2/y1/4/o
-net c2/y1/4/x
+net c2/y1/4/x_a
+net c2/y1/4/x_b
 net c2/y1/4/z
 net c2/y1/5/o
-net c2/y1/5/x
+net c2/y1/5/x_a
+net c2/y1/5/x_b
 net c2/y1/5/z
 net c2/y1/6/o
-net c2/y1/6/x
+net c2/y1/6/x_a
+net c2/y1/6/x_b
 net c2/y1/6/z
 net c2/y1/mate0.0
 net c2/y1/mate0.1
@@ -300,26 +333,39 @@ net c2/y1/mate2.2
 net c2/y1/mate2.3
 net c2/y1/mate2.4
 net c2/y1/mate2.5
+net c2/y1/mate3.0
+net c2/y1/mate3.1
+net c2/y1/mate3.2
+net c2/y1/mate3.3
+net c2/y1/mate3.4
+net c2/y1/mate3.5
 net c2/y2/0/o
-net c2/y2/0/x
+net c2/y2/0/x_a
+net c2/y2/0/x_b
 net c2/y2/0/z
 net c2/y2/1/o
-net c2/y2/1/x
+net c2/y2/1/x_a
+net c2/y2/1/x_b
 net c2/y2/1/z
 net c2/y2/2/o
-net c2/y2/2/x
+net c2/y2/2/x_a
+net c2/y2/2/x_b
 net c2/y2/2/z
 net c2/y2/3/o
-net c2/y2/3/x
+net c2/y2/3/x_a
+net c2/y2/3/x_b
 net c2/y2/3/z
 net c2/y2/4/o
-net c2/y2/4/x
+net c2/y2/4/x_a
+net c2/y2/4/x_b
 net c2/y2/4/z
 net c2/y2/5/o
-net c2/y2/5/x
+net c2/y2/5/x_a
+net c2/y2/5/x_b
 net c2/y2/5/z
 net c2/y2/6/o
-net c2/y2/6/x
+net c2/y2/6/x_a
+net c2/y2/6/x_b
 net c2/y2/6/z
 net c2/y2/mate0.0
 net c2/y2/mate0.1
@@ -339,6 +385,12 @@ net c2/y2/mate2.2
 net c2/y2/mate2.3
 net c2/y2/mate2.4
 net c2/y2/mate2.5
+net c2/y2/mate3.0
+net c2/y2/mate3.1
+net c2/y2/mate3.2
+net c2/y2/mate3.3
+net c2/y2/mate3.4
+net c2/y2/mate3.5
 net h_lds_
 net h_pu_
 net out_a_
@@ -822,421 +874,539 @@ e c2/y2/6/u/m/m assembling-machine-3 21,73 W recipe=utility-science-pack items='
 e ~b_rf_in_/b0 transport-belt 1,127 net=b_rf_in_
 e ~b_rf_in_/b1 transport-belt 1,126 net=b_rf_in_
 e ~b_rf_in_/b2 transport-belt 1,125 net=b_rf_in_
-e ~b_rf_in_/b3 transport-belt 1,124 net=b_rf_in_
-e ~b_rf_in_/b4 transport-belt 1,123 net=b_rf_in_
-e ~b_rf_in_/b5 transport-belt 1,122 net=b_rf_in_
-e ~b_rf_in_/b6 transport-belt 1,121 net=b_rf_in_
-e ~b_rf_in_/b7 transport-belt 1,120 net=b_rf_in_
-e ~b_rf_in_/b8 transport-belt 1,119 net=b_rf_in_
-e ~b_rf_in_/b9 transport-belt 1,118 net=b_rf_in_
-e ~b_rf_in_/b10 transport-belt 1,117 net=b_rf_in_
-e ~b_rf_in_/b11 transport-belt 1,116 net=b_rf_in_
-e ~b_rf_in_/b12 transport-belt 1,115 net=b_rf_in_
-e ~b_rf_in_/b13 transport-belt 1,114 net=b_rf_in_
-e ~b_rf_in_/b14 transport-belt 1,113 net=b_rf_in_
-e ~b_rf_in_/b15 transport-belt 1,112 net=b_rf_in_
-e ~b_rf_in_/b16 transport-belt 1,111 net=b_rf_in_
-e ~b_rf_in_/b17 transport-belt 1,110 net=b_rf_in_
-e ~b_rf_in_/b18 transport-belt 1,109 net=b_rf_in_
-e ~b_rf_in_/b19 transport-belt 1,108 net=b_rf_in_
-e ~b_rf_in_/b20 transport-belt 1,107 net=b_rf_in_
-e ~b_rf_in_/b21 transport-belt 1,106 net=b_rf_in_
-e ~b_rf_in_/b22 transport-belt 1,105 net=b_rf_in_
-e ~b_rf_in_/b23 transport-belt 1,104 net=b_rf_in_
-e ~b_rf_in_/b24 transport-belt 1,103 net=b_rf_in_
-e ~b_rf_in_/b25 transport-belt 1,102 net=b_rf_in_
-e ~b_rf_in_/b26 transport-belt 1,101 E net=b_rf_in_
-e ~b_rf_in_/b27 transport-belt 2,101 E net=b_rf_in_
-e ~b_rf_in_/b28 transport-belt 4,101 E net=b_rf_in_
-e ~b_rf_in_/b29 transport-belt 5,101 E net=b_rf_in_
-e ~b_rf_in_/b30 transport-belt 6,101 E net=b_rf_in_
-e ~b_rf_in_/b31 transport-belt 7,101 E net=b_rf_in_
-e ~b_rf_in_/b32 transport-belt 8,101 E net=b_rf_in_
-e ~b_rf_in_/b33 transport-belt 9,101 E net=b_rf_in_
-e ~b_rf_in_/b34 transport-belt 10,101 E net=b_rf_in_
-e ~b_rf_in_/b35 transport-belt 11,101 E net=b_rf_in_
-e ~b_rf_in_/b36 transport-belt 13,101 net=b_rf_in_
-e ~b_rf_in_/b37 transport-belt 13,100 net=b_rf_in_
-e ~b_rf_in_/b38 transport-belt 19,102 E net=b_rf_in_
-e ~b_rf_in_/b39 transport-belt 20,102 E net=b_rf_in_
-e ~b_rf_in_/b40 transport-belt 21,102 E net=b_rf_in_
-e ~b_rf_in_/b41 transport-belt 22,102 E net=b_rf_in_
-e ~b_rf_in_/b42 transport-belt 23,102 S net=b_rf_in_
-e ~b_rf_in_/b43 transport-belt 23,103 E net=b_rf_in_
-e ~b_rf_in_/b44 transport-belt 24,103 net=b_rf_in_
-e ~b_rf_in_/b45 transport-belt 4,100 net=b_rf_in_
-e ~b_rf_in_/b46 transport-belt 4,99 W net=b_rf_in_
-e ~b_rf_in_/b47 transport-belt 3,99 net=b_rf_in_
-e ~b_rf_in_/b48 transport-belt 3,98 net=b_rf_in_
-e ~b_rf_in_/b49 transport-belt 3,97 net=b_rf_in_
-e ~b_rf_in_/b50 transport-belt 3,96 net=b_rf_in_
-e ~b_rf_in_/b51 transport-belt 3,95 net=b_rf_in_
-e ~b_rf_in_/b52 transport-belt 3,94 net=b_rf_in_
-e ~b_rf_in_/b53 transport-belt 3,93 net=b_rf_in_
-e ~b_rf_in_/b54 transport-belt 3,92 net=b_rf_in_
-e ~b_rf_in_/b55 transport-belt 3,91 net=b_rf_in_
-e ~b_rf_in_/b56 transport-belt 3,90 net=b_rf_in_
-e ~b_rf_in_/b57 transport-belt 3,89 net=b_rf_in_
-e ~b_rf_in_/b58 transport-belt 3,88 net=b_rf_in_
-e ~b_rf_in_/b59 transport-belt 3,87 net=b_rf_in_
-e ~b_rf_in_/b60 transport-belt 3,86 net=b_rf_in_
-e ~b_rf_in_/b61 transport-belt 3,85 net=b_rf_in_
-e ~b_rf_in_/b62 transport-belt 3,84 net=b_rf_in_
-e ~b_rf_in_/b63 transport-belt 3,83 net=b_rf_in_
-e ~b_rf_in_/b64 transport-belt 3,82 net=b_rf_in_
-e ~b_rf_in_/b65 transport-belt 3,81 net=b_rf_in_
-e ~b_rf_in_/b66 transport-belt 3,80 net=b_rf_in_
-e ~b_rf_in_/b67 transport-belt 3,79 net=b_rf_in_
-e ~b_rf_in_/b68 transport-belt 3,78 net=b_rf_in_
-e ~b_rf_in_/b69 transport-belt 3,77 net=b_rf_in_
-e ~b_rf_in_/b70 transport-belt 3,76 net=b_rf_in_
-e ~b_rf_in_/b71 transport-belt 3,75 net=b_rf_in_
-e ~b_rf_in_/b72 transport-belt 3,74 net=b_rf_in_
-e ~b_rf_in_/b73 transport-belt 3,73 net=b_rf_in_
-e ~b_rf_in_/b74 transport-belt 3,72 net=b_rf_in_
-e ~b_rf_in_/b75 transport-belt 3,71 net=b_rf_in_
-e ~b_rf_in_/b76 transport-belt 3,70 net=b_rf_in_
-e ~b_rf_in_/b77 transport-belt 3,69 net=b_rf_in_
-e ~b_rf_in_/b78 transport-belt 3,68 net=b_rf_in_
-e ~b_rf_in_/b79 transport-belt 3,67 net=b_rf_in_
-e ~b_rf_in_/b80 transport-belt 3,66 net=b_rf_in_
-e ~b_rf_in_/b81 transport-belt 3,65 net=b_rf_in_
-e ~b_rf_in_/b82 transport-belt 3,64 net=b_rf_in_
-e ~b_rf_in_/b83 transport-belt 3,63 net=b_rf_in_
-e ~b_rf_in_/b84 transport-belt 3,62 net=b_rf_in_
-e ~b_rf_in_/b85 transport-belt 3,61 net=b_rf_in_
-e ~b_rf_in_/b86 transport-belt 3,60 net=b_rf_in_
-e ~b_rf_in_/b87 transport-belt 3,59 net=b_rf_in_
-e ~b_rf_in_/b88 transport-belt 3,58 net=b_rf_in_
-e ~b_rf_in_/b89 transport-belt 3,57 net=b_rf_in_
-e ~b_rf_in_/b90 transport-belt 3,56 net=b_rf_in_
-e ~b_rf_in_/b91 transport-belt 3,55 net=b_rf_in_
-e ~b_rf_in_/b92 transport-belt 3,54 net=b_rf_in_
-e ~b_rf_in_/b93 transport-belt 3,53 net=b_rf_in_
-e ~b_rf_in_/b94 transport-belt 3,52 net=b_rf_in_
-e ~b_rf_in_/b95 transport-belt 3,51 net=b_rf_in_
-e ~b_rf_in_/b96 transport-belt 3,50 net=b_rf_in_
-e ~b_rf_in_/b97 transport-belt 3,49 net=b_rf_in_
-e ~b_rf_in_/b98 transport-belt 3,48 net=b_rf_in_
-e ~b_rf_in_/b99 transport-belt 3,47 net=b_rf_in_
-e ~b_rf_in_/b100 transport-belt 3,46 net=b_rf_in_
-e ~b_rf_in_/b101 transport-belt 3,45 net=b_rf_in_
-e ~b_rf_in_/b102 transport-belt 3,44 net=b_rf_in_
-e ~b_rf_in_/b103 transport-belt 3,43 net=b_rf_in_
-e ~b_rf_in_/b104 transport-belt 3,42 net=b_rf_in_
-e ~b_rf_in_/b105 transport-belt 3,41 net=b_rf_in_
-e ~b_rf_in_/b106 transport-belt 3,40 net=b_rf_in_
-e ~b_rf_in_/b107 transport-belt 3,39 net=b_rf_in_
-e ~b_rf_in_/b108 transport-belt 3,38 net=b_rf_in_
-e ~b_rf_in_/b109 transport-belt 3,37 E net=b_rf_in_
-e ~b_rf_in_/b110 transport-belt 4,37 E net=b_rf_in_
-e ~b_rf_in_/b111 transport-belt 5,37 E net=b_rf_in_
-e ~b_rf_in_/b112 transport-belt 6,37 E net=b_rf_in_
-e ~b_rf_in_/b113 transport-belt 7,37 E net=b_rf_in_
-e ~b_rf_in_/b114 transport-belt 8,37 E net=b_rf_in_
-e ~b_rf_in_/b115 transport-belt 9,37 E net=b_rf_in_
-e ~b_rf_in_/b116 transport-belt 10,37 E net=b_rf_in_
-e ~b_rf_in_/b117 transport-belt 11,37 E net=b_rf_in_
-e ~b_rf_in_/b118 transport-belt 13,37 net=b_rf_in_
-e ~b_rf_in_/b119 transport-belt 13,36 net=b_rf_in_
-e ~b_rf_in_/b120 transport-belt 19,38 E net=b_rf_in_
-e ~b_rf_in_/b121 transport-belt 20,38 E net=b_rf_in_
-e ~b_rf_in_/b122 transport-belt 21,38 E net=b_rf_in_
-e ~b_rf_in_/b123 transport-belt 22,38 E net=b_rf_in_
-e ~b_rf_in_/b124 transport-belt 23,38 S net=b_rf_in_
-e ~b_rf_in_/b125 transport-belt 23,39 E net=b_rf_in_
-e ~b_rf_in_/b126 transport-belt 24,39 net=b_rf_in_
-e ~b_rf_in_/s0 splitter 3,101 E net=b_rf_in_
-e ~b_rf_in_/s1 splitter 12,102 E net=b_rf_in_
-e ~b_rf_in_/s2 splitter 12,38 E net=b_rf_in_
-e ~b_rf_in_/u0 underground-belt 13,102 E net=b_rf_in_ ug=in
-e ~b_rf_in_/u1 underground-belt 18,102 E net=b_rf_in_ ug=out
-e ~b_rf_in_/u2 underground-belt 24,102 net=b_rf_in_ ug=in
-e ~b_rf_in_/u3 underground-belt 24,100 net=b_rf_in_ ug=out
-e ~b_rf_in_/u4 underground-belt 13,38 E net=b_rf_in_ ug=in
-e ~b_rf_in_/u5 underground-belt 18,38 E net=b_rf_in_ ug=out
-e ~b_rf_in_/u6 underground-belt 24,38 net=b_rf_in_ ug=in
-e ~b_rf_in_/u7 underground-belt 24,36 net=b_rf_in_ ug=out
-e ~h_lds_|c1/pu/b0 fast-transport-belt 32,84 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b1 fast-transport-belt 32,85 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b2 fast-transport-belt 32,86 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b3 fast-transport-belt 31,86 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b4 fast-transport-belt 30,86 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b5 fast-transport-belt 28,86 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b6 fast-transport-belt 27,86 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b7 fast-transport-belt 27,85 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b8 fast-transport-belt 27,84 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b9 fast-transport-belt 27,83 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b10 fast-transport-belt 27,82 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b11 fast-transport-belt 27,81 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b12 fast-transport-belt 27,80 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b13 fast-transport-belt 27,79 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b14 fast-transport-belt 27,78 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b15 fast-transport-belt 27,77 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b16 fast-transport-belt 27,76 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b17 fast-transport-belt 27,75 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b18 fast-transport-belt 27,74 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b19 fast-transport-belt 27,73 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b20 fast-transport-belt 27,72 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b21 fast-transport-belt 27,71 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b22 fast-transport-belt 27,70 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b23 fast-transport-belt 27,69 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b24 fast-transport-belt 27,68 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b25 fast-transport-belt 27,67 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b26 fast-transport-belt 27,66 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b27 fast-transport-belt 27,65 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b28 fast-transport-belt 27,64 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b29 fast-transport-belt 27,63 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b30 fast-transport-belt 27,62 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b31 fast-transport-belt 27,61 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b32 fast-transport-belt 27,60 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b33 fast-transport-belt 27,59 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b34 fast-transport-belt 27,58 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b35 fast-transport-belt 27,57 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b36 fast-transport-belt 27,56 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b37 fast-transport-belt 27,55 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b38 fast-transport-belt 27,54 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b39 fast-transport-belt 27,53 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b40 fast-transport-belt 27,52 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b41 fast-transport-belt 27,51 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b42 fast-transport-belt 27,50 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b43 fast-transport-belt 27,49 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b44 fast-transport-belt 27,48 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b45 fast-transport-belt 27,47 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b46 fast-transport-belt 27,46 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b47 fast-transport-belt 27,45 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b48 fast-transport-belt 27,44 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b49 fast-transport-belt 27,43 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b50 fast-transport-belt 27,42 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b51 fast-transport-belt 27,41 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b52 fast-transport-belt 27,40 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b53 fast-transport-belt 27,39 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b54 fast-transport-belt 27,38 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b55 fast-transport-belt 27,37 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b56 fast-transport-belt 27,36 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b57 fast-transport-belt 19,36 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b58 fast-transport-belt 18,36 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b59 fast-transport-belt 9,35 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b60 fast-transport-belt 8,35 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b61 fast-transport-belt 8,36 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b62 fast-transport-belt 7,36 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b63 fast-transport-belt 28,87 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b64 fast-transport-belt 28,88 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b65 fast-transport-belt 28,89 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b66 fast-transport-belt 28,90 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b67 fast-transport-belt 28,91 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b68 fast-transport-belt 28,92 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b69 fast-transport-belt 28,93 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b70 fast-transport-belt 28,94 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b71 fast-transport-belt 28,95 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b72 fast-transport-belt 28,96 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b73 fast-transport-belt 28,97 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b74 fast-transport-belt 28,98 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b75 fast-transport-belt 28,99 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b76 fast-transport-belt 28,100 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b77 fast-transport-belt 21,100 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b78 fast-transport-belt 19,100 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b79 fast-transport-belt 18,100 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b80 fast-transport-belt 9,99 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b81 fast-transport-belt 8,99 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b82 fast-transport-belt 8,100 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/b83 fast-transport-belt 7,100 net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/lb0 fast-transport-belt 33,84 W net=h_lds_
-e ~h_lds_|c1/pu/rb0 fast-transport-belt 33,81 S net=c1/pu
-e ~h_lds_|c1/pu/rb1 fast-transport-belt 33,82 S net=c1/pu
-e ~h_lds_|c1/pu/rb2 fast-transport-belt 33,83 W net=c1/pu
-e ~h_lds_|c1/pu/rb3 fast-transport-belt 33,88 W net=c1/pu
-e ~h_lds_|c1/pu/rb4 fast-transport-belt 32,88 net=c1/pu
-e ~h_lds_|c1/pu/rb5 fast-transport-belt 32,81 E net=c1/pu
-e ~h_lds_|c1/pu/ru0 fast-underground-belt 32,87 net=c1/pu ug=in
-e ~h_lds_|c1/pu/ru1 fast-underground-belt 32,82 net=c1/pu ug=out
-e ~h_lds_|c1/pu/s0 fast-splitter 29,86 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/s1 fast-splitter 20,35 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/s2 fast-splitter 20,99 W net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/u0 fast-underground-belt 26,36 W net=h_lds_|c1/pu ug=in
-e ~h_lds_|c1/pu/u1 fast-underground-belt 21,36 W net=h_lds_|c1/pu ug=out
-e ~h_lds_|c1/pu/u2 fast-underground-belt 19,35 W net=h_lds_|c1/pu ug=in
-e ~h_lds_|c1/pu/u3 fast-underground-belt 16,35 W net=h_lds_|c1/pu ug=out
-e ~h_lds_|c1/pu/u4 fast-underground-belt 15,35 W net=h_lds_|c1/pu ug=in
-e ~h_lds_|c1/pu/u5 fast-underground-belt 10,35 W net=h_lds_|c1/pu ug=out
-e ~h_lds_|c1/pu/u6 fast-underground-belt 27,100 W net=h_lds_|c1/pu ug=in
-e ~h_lds_|c1/pu/u7 fast-underground-belt 22,100 W net=h_lds_|c1/pu ug=out
-e ~h_lds_|c1/pu/u8 fast-underground-belt 19,99 W net=h_lds_|c1/pu ug=in
-e ~h_lds_|c1/pu/u9 fast-underground-belt 16,99 W net=h_lds_|c1/pu ug=out
-e ~h_lds_|c1/pu/u10 fast-underground-belt 15,99 W net=h_lds_|c1/pu ug=in
-e ~h_lds_|c1/pu/u11 fast-underground-belt 10,99 W net=h_lds_|c1/pu ug=out
-e ~h_lds_|c1/pu/z0 fast-transport-belt 32,83 S net=h_lds_|c1/pu
-e ~h_lds_|c1/pu/z1 fast-transport-belt 33,80 S net=c1/pu
-e ~out_a_/b0 transport-belt 25,36 S net=out_a_
-e ~out_a_/b1 transport-belt 25,37 W net=out_a_
-e ~out_a_/b2 transport-belt 24,37 W net=out_a_
-e ~out_a_/b3 transport-belt 23,37 W net=out_a_
-e ~out_a_/b4 transport-belt 22,37 W net=out_a_
-e ~out_a_/b5 transport-belt 21,37 W net=out_a_
-e ~out_a_/b6 transport-belt 20,37 W net=out_a_
-e ~out_a_/b7 transport-belt 19,37 W net=out_a_
-e ~out_a_/b8 transport-belt 18,37 W net=out_a_
-e ~out_a_/b9 transport-belt 17,37 W net=out_a_
-e ~out_a_/b10 transport-belt 16,37 W net=out_a_
-e ~out_a_/b11 transport-belt 15,37 W net=out_a_
-e ~out_a_/b12 transport-belt 14,37 S net=out_a_
-e ~out_a_/b13 transport-belt 14,38 S net=out_a_
-e ~out_a_/b14 transport-belt 14,39 S net=out_a_
-e ~out_a_/b15 transport-belt 14,40 S net=out_a_
-e ~out_a_/b16 transport-belt 14,41 S net=out_a_
-e ~out_a_/b17 transport-belt 14,42 S net=out_a_
-e ~out_a_/b18 transport-belt 14,43 S net=out_a_
-e ~out_a_/b19 transport-belt 14,44 S net=out_a_
-e ~out_a_/b20 transport-belt 14,45 S net=out_a_
-e ~out_a_/b21 transport-belt 14,46 S net=out_a_
-e ~out_a_/b22 transport-belt 14,47 S net=out_a_
-e ~out_a_/b23 transport-belt 14,48 S net=out_a_
-e ~out_a_/b24 transport-belt 14,49 S net=out_a_
-e ~out_a_/b25 transport-belt 14,50 S net=out_a_
-e ~out_a_/b26 transport-belt 14,51 S net=out_a_
-e ~out_a_/b27 transport-belt 14,52 S net=out_a_
-e ~out_a_/b28 transport-belt 14,53 S net=out_a_
-e ~out_a_/b29 transport-belt 14,54 S net=out_a_
-e ~out_a_/b30 transport-belt 14,55 S net=out_a_
-e ~out_a_/b31 transport-belt 14,56 S net=out_a_
-e ~out_a_/b32 transport-belt 14,57 S net=out_a_
-e ~out_a_/b33 transport-belt 14,58 S net=out_a_
-e ~out_a_/b34 transport-belt 14,59 S net=out_a_
-e ~out_a_/b35 transport-belt 14,60 S net=out_a_
-e ~out_a_/b36 transport-belt 14,61 S net=out_a_
-e ~out_a_/b37 transport-belt 14,62 S net=out_a_
-e ~out_a_/b38 transport-belt 14,63 S net=out_a_
-e ~out_a_/b39 transport-belt 14,64 S net=out_a_
-e ~out_a_/b40 transport-belt 14,65 S net=out_a_
-e ~out_a_/b41 transport-belt 14,66 S net=out_a_
-e ~out_a_/b42 transport-belt 14,67 S net=out_a_
-e ~out_a_/b43 transport-belt 14,68 S net=out_a_
-e ~out_a_/b44 transport-belt 14,69 S net=out_a_
-e ~out_a_/b45 transport-belt 14,70 E net=out_a_
-e ~out_a_/b46 transport-belt 15,70 E net=out_a_
-e ~out_a_/b47 transport-belt 16,70 E net=out_a_
-e ~out_a_/b48 transport-belt 17,70 E net=out_a_
-e ~out_a_/b49 transport-belt 18,70 E net=out_a_
-e ~out_a_/b50 transport-belt 19,70 E net=out_a_
-e ~out_a_/b51 transport-belt 20,70 E net=out_a_
-e ~out_a_/b52 transport-belt 21,70 E net=out_a_
-e ~out_a_/b53 transport-belt 22,70 E net=out_a_
-e ~out_a_/b54 transport-belt 23,70 E net=out_a_
-e ~out_a_/b55 transport-belt 24,70 E net=out_a_
-e ~out_a_/b56 transport-belt 25,70 E net=out_a_
-e ~out_a_/b57 transport-belt 26,70 S net=out_a_
-e ~out_a_/b58 transport-belt 26,71 S net=out_a_
-e ~out_a_/b59 transport-belt 26,72 S net=out_a_
-e ~out_a_/b60 transport-belt 26,73 S net=out_a_
-e ~out_a_/b61 transport-belt 26,74 S net=out_a_
-e ~out_a_/b62 transport-belt 26,75 S net=out_a_
-e ~out_a_/b63 transport-belt 26,76 S net=out_a_
-e ~out_a_/b64 transport-belt 26,77 S net=out_a_
-e ~out_a_/b65 transport-belt 26,78 S net=out_a_
-e ~out_a_/b66 transport-belt 26,79 S net=out_a_
-e ~out_a_/b67 transport-belt 26,80 S net=out_a_
-e ~out_a_/b68 transport-belt 26,81 S net=out_a_
-e ~out_a_/b69 transport-belt 26,82 S net=out_a_
-e ~out_a_/b70 transport-belt 26,83 S net=out_a_
-e ~out_a_/b71 transport-belt 26,84 S net=out_a_
-e ~out_a_/b72 transport-belt 26,85 S net=out_a_
-e ~out_a_/b73 transport-belt 26,86 S net=out_a_
-e ~out_a_/b74 transport-belt 26,87 S net=out_a_
-e ~out_a_/b75 transport-belt 26,88 S net=out_a_
-e ~out_a_/b76 transport-belt 26,89 S net=out_a_
-e ~out_a_/b77 transport-belt 26,90 S net=out_a_
-e ~out_a_/b78 transport-belt 26,91 S net=out_a_
-e ~out_a_/b79 transport-belt 26,92 S net=out_a_
-e ~out_a_/b80 transport-belt 26,93 S net=out_a_
-e ~out_a_/b81 transport-belt 26,94 S net=out_a_
-e ~out_a_/b82 transport-belt 26,95 S net=out_a_
-e ~out_a_/b83 transport-belt 26,96 S net=out_a_
-e ~out_a_/b84 transport-belt 26,97 S net=out_a_
-e ~out_a_/b85 transport-belt 26,98 S net=out_a_
-e ~out_a_/b86 transport-belt 26,99 S net=out_a_
-e ~out_a_/b87 transport-belt 26,100 S net=out_a_
-e ~out_a_/b88 transport-belt 26,101 S net=out_a_
-e ~out_a_/b89 transport-belt 26,102 S net=out_a_
-e ~out_a_/b90 transport-belt 26,103 S net=out_a_
-e ~out_a_/b91 transport-belt 26,104 S net=out_a_
-e ~out_a_/b92 transport-belt 26,105 S net=out_a_
-e ~out_a_/b93 transport-belt 26,106 S net=out_a_
-e ~out_a_/b94 transport-belt 26,107 S net=out_a_
-e ~out_a_/b95 transport-belt 26,108 S net=out_a_
-e ~out_a_/b96 transport-belt 26,109 S net=out_a_
-e ~out_a_/b97 transport-belt 26,110 S net=out_a_
-e ~out_a_/b98 transport-belt 26,111 S net=out_a_
-e ~out_a_/b99 transport-belt 26,112 S net=out_a_
-e ~out_a_/b100 transport-belt 26,113 S net=out_a_
-e ~out_a_/b101 transport-belt 26,114 S net=out_a_
-e ~out_a_/b102 transport-belt 26,115 S net=out_a_
-e ~out_a_/b103 transport-belt 26,116 S net=out_a_
-e ~out_a_/b104 transport-belt 26,117 S net=out_a_
-e ~out_a_/b105 transport-belt 26,118 S net=out_a_
-e ~out_a_/b106 transport-belt 26,119 S net=out_a_
-e ~out_a_/b107 transport-belt 26,120 S net=out_a_
-e ~out_a_/b108 transport-belt 26,121 S net=out_a_
-e ~out_a_/b109 transport-belt 26,122 S net=out_a_
-e ~out_a_/b110 transport-belt 26,123 S net=out_a_
-e ~out_a_/b111 transport-belt 26,124 S net=out_a_
-e ~out_a_/b112 transport-belt 26,125 S net=out_a_
-e ~out_a_/b113 transport-belt 26,126 E net=out_a_
-e ~out_a_/b114 transport-belt 27,126 E net=out_a_
-e ~out_a_/b115 transport-belt 28,126 E net=out_a_
-e ~out_a_/b116 transport-belt 29,126 E net=out_a_
-e ~out_a_/b117 transport-belt 30,126 E net=out_a_
-e ~out_a_/b118 transport-belt 31,126 S net=out_a_
-e ~out_a_/b119 transport-belt 31,127 S net=out_a_
-e ~out_a_/b120 transport-belt 14,36 S net=out_a_
-e ~out_b_/b0 transport-belt 25,100 S net=out_b_
-e ~out_b_/b1 transport-belt 25,101 W net=out_b_
-e ~out_b_/b2 transport-belt 24,101 W net=out_b_
-e ~out_b_/b3 transport-belt 23,101 W net=out_b_
-e ~out_b_/b4 transport-belt 22,101 W net=out_b_
-e ~out_b_/b5 transport-belt 21,101 W net=out_b_
-e ~out_b_/b6 transport-belt 20,101 W net=out_b_
-e ~out_b_/b7 transport-belt 19,101 W net=out_b_
-e ~out_b_/b8 transport-belt 18,101 W net=out_b_
-e ~out_b_/b9 transport-belt 17,101 W net=out_b_
-e ~out_b_/b10 transport-belt 16,101 W net=out_b_
-e ~out_b_/b11 transport-belt 15,101 W net=out_b_
-e ~out_b_/b12 transport-belt 14,101 S net=out_b_
-e ~out_b_/b13 transport-belt 14,102 S net=out_b_
-e ~out_b_/b14 transport-belt 14,103 S net=out_b_
-e ~out_b_/b15 transport-belt 14,104 S net=out_b_
-e ~out_b_/b16 transport-belt 14,105 S net=out_b_
-e ~out_b_/b17 transport-belt 14,106 S net=out_b_
-e ~out_b_/b18 transport-belt 14,107 S net=out_b_
-e ~out_b_/b19 transport-belt 14,108 S net=out_b_
-e ~out_b_/b20 transport-belt 14,109 S net=out_b_
-e ~out_b_/b21 transport-belt 14,110 S net=out_b_
-e ~out_b_/b22 transport-belt 14,111 S net=out_b_
-e ~out_b_/b23 transport-belt 14,112 S net=out_b_
-e ~out_b_/b24 transport-belt 14,113 S net=out_b_
-e ~out_b_/b25 transport-belt 14,114 S net=out_b_
-e ~out_b_/b26 transport-belt 14,115 S net=out_b_
-e ~out_b_/b27 transport-belt 14,116 S net=out_b_
-e ~out_b_/b28 transport-belt 14,117 S net=out_b_
-e ~out_b_/b29 transport-belt 14,118 S net=out_b_
-e ~out_b_/b30 transport-belt 14,119 S net=out_b_
-e ~out_b_/b31 transport-belt 14,120 S net=out_b_
-e ~out_b_/b32 transport-belt 14,121 S net=out_b_
-e ~out_b_/b33 transport-belt 14,122 S net=out_b_
-e ~out_b_/b34 transport-belt 14,123 S net=out_b_
-e ~out_b_/b35 transport-belt 14,124 S net=out_b_
-e ~out_b_/b36 transport-belt 14,125 S net=out_b_
-e ~out_b_/b37 transport-belt 14,126 S net=out_b_
-e ~out_b_/b38 transport-belt 14,127 E net=out_b_
-e ~out_b_/b39 transport-belt 15,127 E net=out_b_
-e ~out_b_/b40 transport-belt 16,127 E net=out_b_
-e ~out_b_/b41 transport-belt 17,127 E net=out_b_
-e ~out_b_/b42 transport-belt 18,127 E net=out_b_
-e ~out_b_/b43 transport-belt 19,127 E net=out_b_
-e ~out_b_/b44 transport-belt 20,127 E net=out_b_
-e ~out_b_/b45 transport-belt 21,127 E net=out_b_
-e ~out_b_/b46 transport-belt 22,127 E net=out_b_
-e ~out_b_/b47 transport-belt 23,127 E net=out_b_
-e ~out_b_/b48 transport-belt 24,127 E net=out_b_
-e ~out_b_/b49 transport-belt 25,127 E net=out_b_
-e ~out_b_/b50 transport-belt 26,127 S net=out_b_
-e ~out_b_/b51 transport-belt 14,100 S net=out_b_
+e ~b_rf_in_/b3 transport-belt 1,124 E net=b_rf_in_
+e ~b_rf_in_/b4 transport-belt 2,124 E net=b_rf_in_
+e ~b_rf_in_/b5 transport-belt 3,124 E net=b_rf_in_
+e ~b_rf_in_/b6 transport-belt 4,124 E net=b_rf_in_
+e ~b_rf_in_/b7 transport-belt 5,124 E net=b_rf_in_
+e ~b_rf_in_/b8 transport-belt 6,124 E net=b_rf_in_
+e ~b_rf_in_/b9 transport-belt 7,124 E net=b_rf_in_
+e ~b_rf_in_/b10 transport-belt 8,124 E net=b_rf_in_
+e ~b_rf_in_/b11 transport-belt 9,124 E net=b_rf_in_
+e ~b_rf_in_/b12 transport-belt 10,124 E net=b_rf_in_
+e ~b_rf_in_/b13 transport-belt 11,124 E net=b_rf_in_
+e ~b_rf_in_/b14 transport-belt 12,124 E net=b_rf_in_
+e ~b_rf_in_/b15 transport-belt 13,124 net=b_rf_in_
+e ~b_rf_in_/b16 transport-belt 13,123 net=b_rf_in_
+e ~b_rf_in_/b17 transport-belt 13,122 net=b_rf_in_
+e ~b_rf_in_/b18 transport-belt 13,121 net=b_rf_in_
+e ~b_rf_in_/b19 transport-belt 13,120 net=b_rf_in_
+e ~b_rf_in_/b20 transport-belt 13,119 net=b_rf_in_
+e ~b_rf_in_/b21 transport-belt 13,118 net=b_rf_in_
+e ~b_rf_in_/b22 transport-belt 13,117 net=b_rf_in_
+e ~b_rf_in_/b23 transport-belt 13,116 net=b_rf_in_
+e ~b_rf_in_/b24 transport-belt 13,115 net=b_rf_in_
+e ~b_rf_in_/b25 transport-belt 13,114 net=b_rf_in_
+e ~b_rf_in_/b26 transport-belt 13,113 net=b_rf_in_
+e ~b_rf_in_/b27 transport-belt 13,112 net=b_rf_in_
+e ~b_rf_in_/b28 transport-belt 13,111 net=b_rf_in_
+e ~b_rf_in_/b29 transport-belt 13,109 net=b_rf_in_
+e ~b_rf_in_/b30 transport-belt 12,109 W net=b_rf_in_
+e ~b_rf_in_/b31 transport-belt 5,109 W net=b_rf_in_
+e ~b_rf_in_/b32 transport-belt 4,109 W net=b_rf_in_
+e ~b_rf_in_/b33 transport-belt 3,109 net=b_rf_in_
+e ~b_rf_in_/b34 transport-belt 3,108 net=b_rf_in_
+e ~b_rf_in_/b35 transport-belt 3,107 net=b_rf_in_
+e ~b_rf_in_/b36 transport-belt 3,106 net=b_rf_in_
+e ~b_rf_in_/b37 transport-belt 3,105 net=b_rf_in_
+e ~b_rf_in_/b38 transport-belt 3,104 net=b_rf_in_
+e ~b_rf_in_/b39 transport-belt 3,103 net=b_rf_in_
+e ~b_rf_in_/b40 transport-belt 3,102 net=b_rf_in_
+e ~b_rf_in_/b41 transport-belt 3,101 net=b_rf_in_
+e ~b_rf_in_/b42 transport-belt 3,100 net=b_rf_in_
+e ~b_rf_in_/b43 transport-belt 3,99 net=b_rf_in_
+e ~b_rf_in_/b44 transport-belt 3,98 net=b_rf_in_
+e ~b_rf_in_/b45 transport-belt 3,97 net=b_rf_in_
+e ~b_rf_in_/b46 transport-belt 3,96 net=b_rf_in_
+e ~b_rf_in_/b47 transport-belt 3,95 net=b_rf_in_
+e ~b_rf_in_/b48 transport-belt 3,94 net=b_rf_in_
+e ~b_rf_in_/b49 transport-belt 3,93 net=b_rf_in_
+e ~b_rf_in_/b50 transport-belt 3,92 net=b_rf_in_
+e ~b_rf_in_/b51 transport-belt 3,91 net=b_rf_in_
+e ~b_rf_in_/b52 transport-belt 3,90 net=b_rf_in_
+e ~b_rf_in_/b53 transport-belt 3,89 net=b_rf_in_
+e ~b_rf_in_/b54 transport-belt 3,88 net=b_rf_in_
+e ~b_rf_in_/b55 transport-belt 3,87 net=b_rf_in_
+e ~b_rf_in_/b56 transport-belt 3,86 net=b_rf_in_
+e ~b_rf_in_/b57 transport-belt 3,85 net=b_rf_in_
+e ~b_rf_in_/b58 transport-belt 3,84 net=b_rf_in_
+e ~b_rf_in_/b59 transport-belt 3,83 net=b_rf_in_
+e ~b_rf_in_/b60 transport-belt 3,82 net=b_rf_in_
+e ~b_rf_in_/b61 transport-belt 3,81 net=b_rf_in_
+e ~b_rf_in_/b62 transport-belt 3,80 net=b_rf_in_
+e ~b_rf_in_/b63 transport-belt 3,79 net=b_rf_in_
+e ~b_rf_in_/b64 transport-belt 3,78 net=b_rf_in_
+e ~b_rf_in_/b65 transport-belt 3,77 net=b_rf_in_
+e ~b_rf_in_/b66 transport-belt 3,76 net=b_rf_in_
+e ~b_rf_in_/b67 transport-belt 3,75 net=b_rf_in_
+e ~b_rf_in_/b68 transport-belt 3,74 net=b_rf_in_
+e ~b_rf_in_/b69 transport-belt 3,73 net=b_rf_in_
+e ~b_rf_in_/b70 transport-belt 3,72 net=b_rf_in_
+e ~b_rf_in_/b71 transport-belt 3,71 net=b_rf_in_
+e ~b_rf_in_/b72 transport-belt 3,70 net=b_rf_in_
+e ~b_rf_in_/b73 transport-belt 3,69 net=b_rf_in_
+e ~b_rf_in_/b74 transport-belt 3,68 net=b_rf_in_
+e ~b_rf_in_/b75 transport-belt 3,67 net=b_rf_in_
+e ~b_rf_in_/b76 transport-belt 3,66 net=b_rf_in_
+e ~b_rf_in_/b77 transport-belt 3,65 net=b_rf_in_
+e ~b_rf_in_/b78 transport-belt 3,64 net=b_rf_in_
+e ~b_rf_in_/b79 transport-belt 3,63 net=b_rf_in_
+e ~b_rf_in_/b80 transport-belt 3,62 net=b_rf_in_
+e ~b_rf_in_/b81 transport-belt 3,61 net=b_rf_in_
+e ~b_rf_in_/b82 transport-belt 3,60 net=b_rf_in_
+e ~b_rf_in_/b83 transport-belt 3,59 net=b_rf_in_
+e ~b_rf_in_/b84 transport-belt 3,58 net=b_rf_in_
+e ~b_rf_in_/b85 transport-belt 3,57 net=b_rf_in_
+e ~b_rf_in_/b86 transport-belt 3,56 net=b_rf_in_
+e ~b_rf_in_/b87 transport-belt 3,55 net=b_rf_in_
+e ~b_rf_in_/b88 transport-belt 3,54 net=b_rf_in_
+e ~b_rf_in_/b89 transport-belt 3,53 net=b_rf_in_
+e ~b_rf_in_/b90 transport-belt 3,52 net=b_rf_in_
+e ~b_rf_in_/b91 transport-belt 3,51 net=b_rf_in_
+e ~b_rf_in_/b92 transport-belt 3,50 net=b_rf_in_
+e ~b_rf_in_/b93 transport-belt 3,49 net=b_rf_in_
+e ~b_rf_in_/b94 transport-belt 3,48 net=b_rf_in_
+e ~b_rf_in_/b95 transport-belt 3,47 net=b_rf_in_
+e ~b_rf_in_/b96 transport-belt 3,46 E net=b_rf_in_
+e ~b_rf_in_/b97 transport-belt 4,46 E net=b_rf_in_
+e ~b_rf_in_/b98 transport-belt 5,46 E net=b_rf_in_
+e ~b_rf_in_/b99 transport-belt 6,46 E net=b_rf_in_
+e ~b_rf_in_/b100 transport-belt 7,46 E net=b_rf_in_
+e ~b_rf_in_/b101 transport-belt 8,46 E net=b_rf_in_
+e ~b_rf_in_/b102 transport-belt 9,46 E net=b_rf_in_
+e ~b_rf_in_/b103 transport-belt 10,46 E net=b_rf_in_
+e ~b_rf_in_/b104 transport-belt 11,46 E net=b_rf_in_
+e ~b_rf_in_/b105 transport-belt 12,46 E net=b_rf_in_
+e ~b_rf_in_/b106 transport-belt 13,46 net=b_rf_in_
+e ~b_rf_in_/b107 transport-belt 13,45 net=b_rf_in_
+e ~b_rf_in_/p1.b0 transport-belt 13,44 net=b_rf_in_
+e ~b_rf_in_/p1.b1 transport-belt 13,43 net=b_rf_in_
+e ~b_rf_in_/p1.b2 transport-belt 13,42 net=b_rf_in_
+e ~b_rf_in_/p1.b3 transport-belt 13,41 net=b_rf_in_
+e ~b_rf_in_/p1.b4 transport-belt 13,40 net=b_rf_in_
+e ~b_rf_in_/p1.b5 transport-belt 13,39 net=b_rf_in_
+e ~b_rf_in_/p1.b6 transport-belt 13,37 net=b_rf_in_
+e ~b_rf_in_/p1.b7 transport-belt 13,36 net=b_rf_in_
+e ~b_rf_in_/p1.b8 transport-belt 14,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b9 transport-belt 15,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b10 transport-belt 16,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b11 transport-belt 17,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b12 transport-belt 18,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b13 transport-belt 19,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b14 transport-belt 20,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b15 transport-belt 21,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b16 transport-belt 22,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b17 transport-belt 23,37 E net=b_rf_in_
+e ~b_rf_in_/p1.b18 transport-belt 24,37 net=b_rf_in_
+e ~b_rf_in_/p1.b19 transport-belt 24,36 net=b_rf_in_
+e ~b_rf_in_/p1.s0 splitter 14,38 net=b_rf_in_
+e ~b_rf_in_/p2.b0 transport-belt 13,108 net=b_rf_in_
+e ~b_rf_in_/p2.b1 transport-belt 13,107 net=b_rf_in_
+e ~b_rf_in_/p2.b2 transport-belt 13,106 net=b_rf_in_
+e ~b_rf_in_/p2.b3 transport-belt 13,105 net=b_rf_in_
+e ~b_rf_in_/p2.b4 transport-belt 13,104 net=b_rf_in_
+e ~b_rf_in_/p2.b5 transport-belt 13,103 net=b_rf_in_
+e ~b_rf_in_/p2.b6 transport-belt 13,101 net=b_rf_in_
+e ~b_rf_in_/p2.b7 transport-belt 13,100 net=b_rf_in_
+e ~b_rf_in_/p2.b8 transport-belt 14,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b9 transport-belt 15,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b10 transport-belt 16,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b11 transport-belt 17,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b12 transport-belt 18,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b13 transport-belt 19,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b14 transport-belt 20,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b15 transport-belt 21,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b16 transport-belt 22,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b17 transport-belt 23,101 E net=b_rf_in_
+e ~b_rf_in_/p2.b18 transport-belt 24,101 net=b_rf_in_
+e ~b_rf_in_/p2.b19 transport-belt 24,100 net=b_rf_in_
+e ~b_rf_in_/p2.s0 splitter 14,102 net=b_rf_in_
+e ~b_rf_in_/s0 splitter 13,110 net=b_rf_in_
+e ~b_rf_in_/u0 underground-belt 11,109 W net=b_rf_in_ ug=in
+e ~b_rf_in_/u1 underground-belt 6,109 W net=b_rf_in_ ug=out
+e ~h_lds_/b0 transport-belt 28,84 S net=h_lds_
+e ~h_lds_/b1 transport-belt 28,85 S net=h_lds_
+e ~h_lds_/b2 transport-belt 28,87 S net=h_lds_
+e ~h_lds_/b3 transport-belt 28,88 S net=h_lds_
+e ~h_lds_/b4 transport-belt 28,89 S net=h_lds_
+e ~h_lds_/b5 transport-belt 28,90 S net=h_lds_
+e ~h_lds_/b6 transport-belt 28,91 S net=h_lds_
+e ~h_lds_/b7 transport-belt 28,92 S net=h_lds_
+e ~h_lds_/b8 transport-belt 28,93 S net=h_lds_
+e ~h_lds_/b9 transport-belt 28,94 S net=h_lds_
+e ~h_lds_/b10 transport-belt 28,95 S net=h_lds_
+e ~h_lds_/b11 transport-belt 28,96 S net=h_lds_
+e ~h_lds_/b12 transport-belt 28,97 S net=h_lds_
+e ~h_lds_/b13 transport-belt 28,98 S net=h_lds_
+e ~h_lds_/b14 transport-belt 28,99 S net=h_lds_
+e ~h_lds_/b15 transport-belt 28,100 S net=h_lds_
+e ~h_lds_/b16 transport-belt 28,101 S net=h_lds_
+e ~h_lds_/b17 transport-belt 28,102 S net=h_lds_
+e ~h_lds_/b18 transport-belt 28,103 S net=h_lds_
+e ~h_lds_/b19 transport-belt 28,104 S net=h_lds_
+e ~h_lds_/b20 transport-belt 28,105 S net=h_lds_
+e ~h_lds_/b21 transport-belt 28,106 S net=h_lds_
+e ~h_lds_/b22 transport-belt 28,107 S net=h_lds_
+e ~h_lds_/b23 transport-belt 28,108 S net=h_lds_
+e ~h_lds_/b24 transport-belt 28,109 S net=h_lds_
+e ~h_lds_/b25 transport-belt 28,110 W net=h_lds_
+e ~h_lds_/b26 transport-belt 21,110 W net=h_lds_
+e ~h_lds_/b27 transport-belt 20,110 W net=h_lds_
+e ~h_lds_/b28 transport-belt 19,110 W net=h_lds_
+e ~h_lds_/b29 transport-belt 18,110 W net=h_lds_
+e ~h_lds_/b30 transport-belt 17,110 W net=h_lds_
+e ~h_lds_/b31 transport-belt 16,110 W net=h_lds_
+e ~h_lds_/b32 transport-belt 15,110 W net=h_lds_
+e ~h_lds_/b33 transport-belt 8,110 W net=h_lds_
+e ~h_lds_/b34 transport-belt 7,110 net=h_lds_
+e ~h_lds_/b35 transport-belt 7,109 net=h_lds_
+e ~h_lds_/b36 transport-belt 29,87 E net=h_lds_
+e ~h_lds_/b37 transport-belt 30,87 net=h_lds_
+e ~h_lds_/b38 transport-belt 30,86 net=h_lds_
+e ~h_lds_/b39 transport-belt 30,85 net=h_lds_
+e ~h_lds_/b40 transport-belt 30,84 net=h_lds_
+e ~h_lds_/b41 transport-belt 30,83 net=h_lds_
+e ~h_lds_/b42 transport-belt 30,82 net=h_lds_
+e ~h_lds_/b43 transport-belt 30,81 net=h_lds_
+e ~h_lds_/b44 transport-belt 30,80 net=h_lds_
+e ~h_lds_/b45 transport-belt 30,79 net=h_lds_
+e ~h_lds_/b46 transport-belt 30,78 net=h_lds_
+e ~h_lds_/b47 transport-belt 30,77 net=h_lds_
+e ~h_lds_/b48 transport-belt 30,76 net=h_lds_
+e ~h_lds_/b49 transport-belt 30,75 net=h_lds_
+e ~h_lds_/b50 transport-belt 30,74 net=h_lds_
+e ~h_lds_/b51 transport-belt 30,73 net=h_lds_
+e ~h_lds_/b52 transport-belt 30,72 net=h_lds_
+e ~h_lds_/b53 transport-belt 30,71 net=h_lds_
+e ~h_lds_/b54 transport-belt 30,70 net=h_lds_
+e ~h_lds_/b55 transport-belt 30,69 net=h_lds_
+e ~h_lds_/b56 transport-belt 30,68 net=h_lds_
+e ~h_lds_/b57 transport-belt 30,67 net=h_lds_
+e ~h_lds_/b58 transport-belt 30,66 net=h_lds_
+e ~h_lds_/b59 transport-belt 30,59 net=h_lds_
+e ~h_lds_/b60 transport-belt 30,58 net=h_lds_
+e ~h_lds_/b61 transport-belt 30,57 net=h_lds_
+e ~h_lds_/b62 transport-belt 30,56 net=h_lds_
+e ~h_lds_/b63 transport-belt 30,55 net=h_lds_
+e ~h_lds_/b64 transport-belt 30,54 net=h_lds_
+e ~h_lds_/b65 transport-belt 30,53 net=h_lds_
+e ~h_lds_/b66 transport-belt 30,52 net=h_lds_
+e ~h_lds_/b67 transport-belt 30,51 W net=h_lds_
+e ~h_lds_/b68 transport-belt 29,51 W net=h_lds_
+e ~h_lds_/b69 transport-belt 28,51 W net=h_lds_
+e ~h_lds_/b70 transport-belt 21,51 W net=h_lds_
+e ~h_lds_/b71 transport-belt 20,51 W net=h_lds_
+e ~h_lds_/b72 transport-belt 19,51 W net=h_lds_
+e ~h_lds_/b73 transport-belt 18,51 W net=h_lds_
+e ~h_lds_/b74 transport-belt 17,51 W net=h_lds_
+e ~h_lds_/b75 transport-belt 16,51 W net=h_lds_
+e ~h_lds_/b76 transport-belt 15,51 W net=h_lds_
+e ~h_lds_/b77 transport-belt 14,51 W net=h_lds_
+e ~h_lds_/b78 transport-belt 13,51 W net=h_lds_
+e ~h_lds_/b79 transport-belt 12,51 W net=h_lds_
+e ~h_lds_/b80 transport-belt 11,51 W net=h_lds_
+e ~h_lds_/b81 transport-belt 10,51 W net=h_lds_
+e ~h_lds_/b82 transport-belt 9,51 W net=h_lds_
+e ~h_lds_/b83 transport-belt 8,51 W net=h_lds_
+e ~h_lds_/b84 transport-belt 7,51 net=h_lds_
+e ~h_lds_/s0 splitter 28,86 S net=h_lds_
+e ~h_lds_/u0 underground-belt 33,84 W net=h_lds_ ug=in
+e ~h_lds_/u1 underground-belt 29,84 W net=h_lds_ ug=out
+e ~h_lds_/u2 underground-belt 27,110 W net=h_lds_ ug=in
+e ~h_lds_/u3 underground-belt 22,110 W net=h_lds_ ug=out
+e ~h_lds_/u4 underground-belt 14,110 W net=h_lds_ ug=in
+e ~h_lds_/u5 underground-belt 9,110 W net=h_lds_ ug=out
+e ~h_lds_/u6 underground-belt 30,65 net=h_lds_ ug=in
+e ~h_lds_/u7 underground-belt 30,60 net=h_lds_ ug=out
+e ~h_lds_/u8 underground-belt 27,51 W net=h_lds_ ug=in
+e ~h_lds_/u9 underground-belt 22,51 W net=h_lds_ ug=out
+e ~h_lds_/u10 underground-belt 7,50 net=h_lds_ ug=in
+e ~h_lds_/u11 underground-belt 7,45 net=h_lds_ ug=out
+e ~h_lds_|h_pu_/p1.b0 transport-belt 8,42 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b1 transport-belt 8,41 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b2 transport-belt 8,40 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b3 transport-belt 8,39 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b4 transport-belt 8,38 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b5 transport-belt 8,36 W net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b6 transport-belt 7,36 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b7 transport-belt 9,36 E net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b8 transport-belt 10,36 E net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b9 transport-belt 11,36 E net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.b10 transport-belt 18,36 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.lb0 transport-belt 7,44 net=h_lds_
+e ~h_lds_|h_pu_/p1.lb1 transport-belt 7,43 net=h_lds_
+e ~h_lds_|h_pu_/p1.lb2 transport-belt 7,42 E net=h_lds_
+e ~h_lds_|h_pu_/p1.rb0 transport-belt 9,44 net=h_pu_
+e ~h_lds_|h_pu_/p1.rb1 transport-belt 9,43 net=h_pu_
+e ~h_lds_|h_pu_/p1.rb2 transport-belt 9,42 W net=h_pu_
+e ~h_lds_|h_pu_/p1.s0 splitter 9,37 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p1.u0 underground-belt 12,36 E net=h_lds_|h_pu_ ug=in
+e ~h_lds_|h_pu_/p1.u1 underground-belt 17,36 E net=h_lds_|h_pu_ ug=out
+e ~h_lds_|h_pu_/p2.b0 transport-belt 8,106 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b1 transport-belt 8,105 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b2 transport-belt 8,104 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b3 transport-belt 8,103 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b4 transport-belt 8,102 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b5 transport-belt 8,100 W net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b6 transport-belt 7,100 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b7 transport-belt 9,100 E net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b8 transport-belt 10,100 E net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b9 transport-belt 11,100 E net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.b10 transport-belt 18,100 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.lb0 transport-belt 7,108 net=h_lds_
+e ~h_lds_|h_pu_/p2.lb1 transport-belt 7,107 net=h_lds_
+e ~h_lds_|h_pu_/p2.lb2 transport-belt 7,106 E net=h_lds_
+e ~h_lds_|h_pu_/p2.rb0 transport-belt 9,108 net=h_pu_
+e ~h_lds_|h_pu_/p2.rb1 transport-belt 9,107 net=h_pu_
+e ~h_lds_|h_pu_/p2.rb2 transport-belt 9,106 W net=h_pu_
+e ~h_lds_|h_pu_/p2.s0 splitter 9,101 net=h_lds_|h_pu_
+e ~h_lds_|h_pu_/p2.u0 underground-belt 12,100 E net=h_lds_|h_pu_ ug=in
+e ~h_lds_|h_pu_/p2.u1 underground-belt 17,100 E net=h_lds_|h_pu_ ug=out
+e ~h_pu_/b0 transport-belt 33,88 W net=h_pu_
+e ~h_pu_/b1 transport-belt 31,88 W net=h_pu_
+e ~h_pu_/b2 transport-belt 30,88 W net=h_pu_
+e ~h_pu_/b3 transport-belt 29,88 S net=h_pu_
+e ~h_pu_/b4 transport-belt 29,89 S net=h_pu_
+e ~h_pu_/b5 transport-belt 29,90 S net=h_pu_
+e ~h_pu_/b6 transport-belt 29,91 S net=h_pu_
+e ~h_pu_/b7 transport-belt 29,92 S net=h_pu_
+e ~h_pu_/b8 transport-belt 29,93 S net=h_pu_
+e ~h_pu_/b9 transport-belt 29,94 S net=h_pu_
+e ~h_pu_/b10 transport-belt 29,95 S net=h_pu_
+e ~h_pu_/b11 transport-belt 29,96 S net=h_pu_
+e ~h_pu_/b12 transport-belt 29,97 S net=h_pu_
+e ~h_pu_/b13 transport-belt 29,98 S net=h_pu_
+e ~h_pu_/b14 transport-belt 29,99 S net=h_pu_
+e ~h_pu_/b15 transport-belt 29,100 S net=h_pu_
+e ~h_pu_/b16 transport-belt 29,101 S net=h_pu_
+e ~h_pu_/b17 transport-belt 29,102 S net=h_pu_
+e ~h_pu_/b18 transport-belt 29,103 S net=h_pu_
+e ~h_pu_/b19 transport-belt 29,104 S net=h_pu_
+e ~h_pu_/b20 transport-belt 29,105 S net=h_pu_
+e ~h_pu_/b21 transport-belt 29,106 S net=h_pu_
+e ~h_pu_/b22 transport-belt 29,107 S net=h_pu_
+e ~h_pu_/b23 transport-belt 29,108 S net=h_pu_
+e ~h_pu_/b24 transport-belt 29,109 S net=h_pu_
+e ~h_pu_/b25 transport-belt 29,110 S net=h_pu_
+e ~h_pu_/b26 transport-belt 29,111 W net=h_pu_
+e ~h_pu_/b27 transport-belt 28,111 W net=h_pu_
+e ~h_pu_/b28 transport-belt 27,111 W net=h_pu_
+e ~h_pu_/b29 transport-belt 26,111 W net=h_pu_
+e ~h_pu_/b30 transport-belt 25,111 W net=h_pu_
+e ~h_pu_/b31 transport-belt 24,111 W net=h_pu_
+e ~h_pu_/b32 transport-belt 23,111 W net=h_pu_
+e ~h_pu_/b33 transport-belt 22,111 W net=h_pu_
+e ~h_pu_/b34 transport-belt 21,111 W net=h_pu_
+e ~h_pu_/b35 transport-belt 20,111 W net=h_pu_
+e ~h_pu_/b36 transport-belt 19,111 W net=h_pu_
+e ~h_pu_/b37 transport-belt 18,111 W net=h_pu_
+e ~h_pu_/b38 transport-belt 17,111 W net=h_pu_
+e ~h_pu_/b39 transport-belt 10,111 net=h_pu_
+e ~h_pu_/b40 transport-belt 10,110 net=h_pu_
+e ~h_pu_/b41 transport-belt 10,109 W net=h_pu_
+e ~h_pu_/b42 transport-belt 9,109 net=h_pu_
+e ~h_pu_/b43 transport-belt 31,87 net=h_pu_
+e ~h_pu_/b44 transport-belt 31,86 net=h_pu_
+e ~h_pu_/b45 transport-belt 31,85 net=h_pu_
+e ~h_pu_/b46 transport-belt 31,84 net=h_pu_
+e ~h_pu_/b47 transport-belt 31,83 net=h_pu_
+e ~h_pu_/b48 transport-belt 31,82 net=h_pu_
+e ~h_pu_/b49 transport-belt 31,81 net=h_pu_
+e ~h_pu_/b50 transport-belt 31,80 net=h_pu_
+e ~h_pu_/b51 transport-belt 31,79 net=h_pu_
+e ~h_pu_/b52 transport-belt 31,78 net=h_pu_
+e ~h_pu_/b53 transport-belt 31,77 net=h_pu_
+e ~h_pu_/b54 transport-belt 31,76 net=h_pu_
+e ~h_pu_/b55 transport-belt 31,75 net=h_pu_
+e ~h_pu_/b56 transport-belt 31,74 net=h_pu_
+e ~h_pu_/b57 transport-belt 31,73 net=h_pu_
+e ~h_pu_/b58 transport-belt 31,72 net=h_pu_
+e ~h_pu_/b59 transport-belt 31,71 net=h_pu_
+e ~h_pu_/b60 transport-belt 31,70 net=h_pu_
+e ~h_pu_/b61 transport-belt 31,69 net=h_pu_
+e ~h_pu_/b62 transport-belt 31,68 net=h_pu_
+e ~h_pu_/b63 transport-belt 31,67 net=h_pu_
+e ~h_pu_/b64 transport-belt 31,66 net=h_pu_
+e ~h_pu_/b65 transport-belt 31,65 net=h_pu_
+e ~h_pu_/b66 transport-belt 31,64 net=h_pu_
+e ~h_pu_/b67 transport-belt 31,63 net=h_pu_
+e ~h_pu_/b68 transport-belt 31,62 net=h_pu_
+e ~h_pu_/b69 transport-belt 31,61 net=h_pu_
+e ~h_pu_/b70 transport-belt 31,60 net=h_pu_
+e ~h_pu_/b71 transport-belt 31,59 net=h_pu_
+e ~h_pu_/b72 transport-belt 31,58 net=h_pu_
+e ~h_pu_/b73 transport-belt 31,57 net=h_pu_
+e ~h_pu_/b74 transport-belt 31,56 net=h_pu_
+e ~h_pu_/b75 transport-belt 31,55 net=h_pu_
+e ~h_pu_/b76 transport-belt 31,54 net=h_pu_
+e ~h_pu_/b77 transport-belt 31,53 net=h_pu_
+e ~h_pu_/b78 transport-belt 31,52 net=h_pu_
+e ~h_pu_/b79 transport-belt 31,51 net=h_pu_
+e ~h_pu_/b80 transport-belt 31,50 net=h_pu_
+e ~h_pu_/b81 transport-belt 31,49 net=h_pu_
+e ~h_pu_/b82 transport-belt 31,48 net=h_pu_
+e ~h_pu_/b83 transport-belt 31,47 net=h_pu_
+e ~h_pu_/b84 transport-belt 31,46 net=h_pu_
+e ~h_pu_/b85 transport-belt 31,45 W net=h_pu_
+e ~h_pu_/b86 transport-belt 30,45 W net=h_pu_
+e ~h_pu_/b87 transport-belt 29,45 W net=h_pu_
+e ~h_pu_/b88 transport-belt 28,45 W net=h_pu_
+e ~h_pu_/b89 transport-belt 21,45 W net=h_pu_
+e ~h_pu_/b90 transport-belt 20,45 W net=h_pu_
+e ~h_pu_/b91 transport-belt 19,45 W net=h_pu_
+e ~h_pu_/b92 transport-belt 18,45 W net=h_pu_
+e ~h_pu_/b93 transport-belt 17,45 W net=h_pu_
+e ~h_pu_/b94 transport-belt 16,45 W net=h_pu_
+e ~h_pu_/b95 transport-belt 9,45 net=h_pu_
+e ~h_pu_/s0 splitter 32,87 W net=h_pu_
+e ~h_pu_/u0 underground-belt 16,111 W net=h_pu_ ug=in
+e ~h_pu_/u1 underground-belt 11,111 W net=h_pu_ ug=out
+e ~h_pu_/u2 underground-belt 27,45 W net=h_pu_ ug=in
+e ~h_pu_/u3 underground-belt 22,45 W net=h_pu_ ug=out
+e ~h_pu_/u4 underground-belt 15,45 W net=h_pu_ ug=in
+e ~h_pu_/u5 underground-belt 10,45 W net=h_pu_ ug=out
+e ~out_a_/b0 transport-belt 26,45 S net=out_a_
+e ~out_a_/b1 transport-belt 26,46 S net=out_a_
+e ~out_a_/b2 transport-belt 26,47 S net=out_a_
+e ~out_a_/b3 transport-belt 26,48 S net=out_a_
+e ~out_a_/b4 transport-belt 26,49 S net=out_a_
+e ~out_a_/b5 transport-belt 26,50 S net=out_a_
+e ~out_a_/b6 transport-belt 26,51 S net=out_a_
+e ~out_a_/b7 transport-belt 26,52 S net=out_a_
+e ~out_a_/b8 transport-belt 26,53 S net=out_a_
+e ~out_a_/b9 transport-belt 26,54 S net=out_a_
+e ~out_a_/b10 transport-belt 26,55 S net=out_a_
+e ~out_a_/b11 transport-belt 26,56 S net=out_a_
+e ~out_a_/b12 transport-belt 26,57 S net=out_a_
+e ~out_a_/b13 transport-belt 26,58 S net=out_a_
+e ~out_a_/b14 transport-belt 26,59 S net=out_a_
+e ~out_a_/b15 transport-belt 26,60 S net=out_a_
+e ~out_a_/b16 transport-belt 26,61 S net=out_a_
+e ~out_a_/b17 transport-belt 26,62 S net=out_a_
+e ~out_a_/b18 transport-belt 26,63 S net=out_a_
+e ~out_a_/b19 transport-belt 26,64 E net=out_a_
+e ~out_a_/b20 transport-belt 33,64 S net=out_a_
+e ~out_a_/b21 transport-belt 33,65 S net=out_a_
+e ~out_a_/b22 transport-belt 33,66 S net=out_a_
+e ~out_a_/b23 transport-belt 33,67 S net=out_a_
+e ~out_a_/b24 transport-belt 33,68 S net=out_a_
+e ~out_a_/b25 transport-belt 33,69 S net=out_a_
+e ~out_a_/b26 transport-belt 33,70 S net=out_a_
+e ~out_a_/b27 transport-belt 33,71 S net=out_a_
+e ~out_a_/b28 transport-belt 33,72 S net=out_a_
+e ~out_a_/b29 transport-belt 33,73 S net=out_a_
+e ~out_a_/b30 transport-belt 33,74 S net=out_a_
+e ~out_a_/b31 transport-belt 33,75 S net=out_a_
+e ~out_a_/b32 transport-belt 33,76 S net=out_a_
+e ~out_a_/b33 transport-belt 33,77 S net=out_a_
+e ~out_a_/b34 transport-belt 33,78 S net=out_a_
+e ~out_a_/b35 transport-belt 33,79 S net=out_a_
+e ~out_a_/b36 transport-belt 33,80 S net=out_a_
+e ~out_a_/b37 transport-belt 33,93 S net=out_a_
+e ~out_a_/b38 transport-belt 33,94 S net=out_a_
+e ~out_a_/b39 transport-belt 33,95 S net=out_a_
+e ~out_a_/b40 transport-belt 33,96 S net=out_a_
+e ~out_a_/b41 transport-belt 33,97 S net=out_a_
+e ~out_a_/b42 transport-belt 33,98 S net=out_a_
+e ~out_a_/b43 transport-belt 33,99 S net=out_a_
+e ~out_a_/b44 transport-belt 33,100 S net=out_a_
+e ~out_a_/b45 transport-belt 33,101 S net=out_a_
+e ~out_a_/b46 transport-belt 33,102 S net=out_a_
+e ~out_a_/b47 transport-belt 33,103 S net=out_a_
+e ~out_a_/b48 transport-belt 33,104 S net=out_a_
+e ~out_a_/b49 transport-belt 33,105 S net=out_a_
+e ~out_a_/b50 transport-belt 33,106 S net=out_a_
+e ~out_a_/b51 transport-belt 33,107 S net=out_a_
+e ~out_a_/b52 transport-belt 33,108 S net=out_a_
+e ~out_a_/b53 transport-belt 33,109 S net=out_a_
+e ~out_a_/b54 transport-belt 33,110 S net=out_a_
+e ~out_a_/b55 transport-belt 33,111 S net=out_a_
+e ~out_a_/b56 transport-belt 33,112 S net=out_a_
+e ~out_a_/b57 transport-belt 33,113 S net=out_a_
+e ~out_a_/b58 transport-belt 33,114 S net=out_a_
+e ~out_a_/b59 transport-belt 33,115 S net=out_a_
+e ~out_a_/b60 transport-belt 33,116 S net=out_a_
+e ~out_a_/b61 transport-belt 33,117 S net=out_a_
+e ~out_a_/b62 transport-belt 33,118 S net=out_a_
+e ~out_a_/b63 transport-belt 33,119 S net=out_a_
+e ~out_a_/b64 transport-belt 33,120 S net=out_a_
+e ~out_a_/b65 transport-belt 33,121 S net=out_a_
+e ~out_a_/b66 transport-belt 33,122 S net=out_a_
+e ~out_a_/b67 transport-belt 33,123 S net=out_a_
+e ~out_a_/b68 transport-belt 33,124 S net=out_a_
+e ~out_a_/b69 transport-belt 33,125 S net=out_a_
+e ~out_a_/b70 transport-belt 33,126 S net=out_a_
+e ~out_a_/b71 transport-belt 33,127 W net=out_a_
+e ~out_a_/b72 transport-belt 32,127 W net=out_a_
+e ~out_a_/b73 transport-belt 31,127 S net=out_a_
+e ~out_a_/p1.b0 transport-belt 25,36 S net=out_a_
+e ~out_a_/p1.b1 transport-belt 25,37 S net=out_a_
+e ~out_a_/p1.b2 transport-belt 25,38 S net=out_a_
+e ~out_a_/p1.b3 transport-belt 25,39 S net=out_a_
+e ~out_a_/p1.b4 transport-belt 25,40 S net=out_a_
+e ~out_a_/p1.b5 transport-belt 25,41 S net=out_a_
+e ~out_a_/p1.b6 transport-belt 25,42 S net=out_a_
+e ~out_a_/p1.b7 transport-belt 25,43 S net=out_a_
+e ~out_a_/p1.b8 transport-belt 25,44 E net=out_a_
+e ~out_a_/p1.b9 transport-belt 26,44 S net=out_a_
+e ~out_a_/p1.b10 transport-belt 14,42 S net=out_a_
+e ~out_a_/p1.b11 transport-belt 14,43 S net=out_a_
+e ~out_a_/p1.b12 transport-belt 14,44 E net=out_a_
+e ~out_a_/p1.b13 transport-belt 15,44 E net=out_a_
+e ~out_a_/p1.b14 transport-belt 16,44 E net=out_a_
+e ~out_a_/p1.b15 transport-belt 17,44 E net=out_a_
+e ~out_a_/p1.b16 transport-belt 18,44 E net=out_a_
+e ~out_a_/p1.b17 transport-belt 19,44 E net=out_a_
+e ~out_a_/p1.b18 transport-belt 20,44 E net=out_a_
+e ~out_a_/p1.b19 transport-belt 21,44 E net=out_a_
+e ~out_a_/p1.b20 transport-belt 22,44 E net=out_a_
+e ~out_a_/p1.b21 transport-belt 23,44 E net=out_a_
+e ~out_a_/p1.b22 transport-belt 24,44 E net=out_a_
+e ~out_a_/p1.u0 underground-belt 14,36 S net=out_a_ ug=in
+e ~out_a_/p1.u1 underground-belt 14,41 S net=out_a_ ug=out
+e ~out_a_/u0 underground-belt 27,64 E net=out_a_ ug=in
+e ~out_a_/u1 underground-belt 32,64 E net=out_a_ ug=out
+e ~out_a_/u2 underground-belt 33,81 S net=out_a_ ug=in
+e ~out_a_/u3 underground-belt 33,86 S net=out_a_ ug=out
+e ~out_a_/u4 underground-belt 33,87 S net=out_a_ ug=in
+e ~out_a_/u5 underground-belt 33,92 S net=out_a_ ug=out
+e ~out_b_/b0 transport-belt 26,109 S net=out_b_
+e ~out_b_/b1 transport-belt 26,116 S net=out_b_
+e ~out_b_/b2 transport-belt 26,117 S net=out_b_
+e ~out_b_/b3 transport-belt 26,118 S net=out_b_
+e ~out_b_/b4 transport-belt 26,119 S net=out_b_
+e ~out_b_/b5 transport-belt 26,120 S net=out_b_
+e ~out_b_/b6 transport-belt 26,121 S net=out_b_
+e ~out_b_/b7 transport-belt 26,122 S net=out_b_
+e ~out_b_/b8 transport-belt 26,123 S net=out_b_
+e ~out_b_/b9 transport-belt 26,124 S net=out_b_
+e ~out_b_/b10 transport-belt 26,125 S net=out_b_
+e ~out_b_/b11 transport-belt 26,126 S net=out_b_
+e ~out_b_/b12 transport-belt 26,127 S net=out_b_
+e ~out_b_/p1.b0 transport-belt 25,100 S net=out_b_
+e ~out_b_/p1.b1 transport-belt 25,101 S net=out_b_
+e ~out_b_/p1.b2 transport-belt 25,102 S net=out_b_
+e ~out_b_/p1.b3 transport-belt 25,103 S net=out_b_
+e ~out_b_/p1.b4 transport-belt 25,104 S net=out_b_
+e ~out_b_/p1.b5 transport-belt 25,105 S net=out_b_
+e ~out_b_/p1.b6 transport-belt 25,106 S net=out_b_
+e ~out_b_/p1.b7 transport-belt 25,107 S net=out_b_
+e ~out_b_/p1.b8 transport-belt 25,108 E net=out_b_
+e ~out_b_/p1.b9 transport-belt 26,108 S net=out_b_
+e ~out_b_/p1.b10 transport-belt 14,106 S net=out_b_
+e ~out_b_/p1.b11 transport-belt 14,107 S net=out_b_
+e ~out_b_/p1.b12 transport-belt 14,108 E net=out_b_
+e ~out_b_/p1.b13 transport-belt 15,108 E net=out_b_
+e ~out_b_/p1.b14 transport-belt 16,108 E net=out_b_
+e ~out_b_/p1.b15 transport-belt 17,108 E net=out_b_
+e ~out_b_/p1.b16 transport-belt 18,108 E net=out_b_
+e ~out_b_/p1.b17 transport-belt 19,108 E net=out_b_
+e ~out_b_/p1.b18 transport-belt 20,108 E net=out_b_
+e ~out_b_/p1.b19 transport-belt 21,108 E net=out_b_
+e ~out_b_/p1.b20 transport-belt 22,108 E net=out_b_
+e ~out_b_/p1.b21 transport-belt 23,108 E net=out_b_
+e ~out_b_/p1.b22 transport-belt 24,108 E net=out_b_
+e ~out_b_/p1.u0 underground-belt 14,100 S net=out_b_ ug=in
+e ~out_b_/p1.u1 underground-belt 14,105 S net=out_b_ ug=out
+e ~out_b_/u0 underground-belt 26,110 S net=out_b_ ug=in
+e ~out_b_/u1 underground-belt 26,115 S net=out_b_ ug=out

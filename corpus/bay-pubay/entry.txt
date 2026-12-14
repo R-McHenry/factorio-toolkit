@@ -1,40 +1,13 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
-# SCORE 0.0% (the least share of Lua mode at its consumer ends, one `score` line each), not complete
-# at any round (round 4's layout measured). Part 12 as the owner answered it (scores pass 32): no
-# threshold; each consumer end's share of Lua mode is a score the corpus wants to be good; only an
-# end where Lua mode makes nothing, or a measurement that did not settle, refuses a score; `fk
-# corpus` says a score that fell or rose against these by more than 2%.
-# Score 0%: the routed game gives 0 at out against Lua mode's 4.378/s. Re-measured on the code
-# after the lane-pair work (router pass 18), which did not change it: the processing unit lines'
-# east belt carries red circuits in on its left lane and units out on its right, and the router
-# refuses it ('not-connected out_: its route would put items on another net's lane: c1/pu/7/c/13
-# puts on the right lane of c1/pu/7/c/13, which carries advanced-circuit'); every driver backs up to
-# 0. No round complete; round 4's layout measured. The prototype: complete at round 3, oracle 4.5/s.
-# Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
-# modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
-# (`@m.fluid1`/`@m.fluid2`), their `fluid` and `fx` parameters gone (M39); the plastic cell's net
-# names the inlet each plant used (m1.fin1, m2.fin2), the other is in no net. Elaborated before and
-# after: the same entities, ports and nets (ports renamed where said).
-# Router pass 25 (offline) routes it complete at round 4 with a different layout, not yet measured:
-# this score is the pass-22 layout's (stored here as layout.fkp). A later measured pass refreshes
-# it.
-# A test of the router: complete at no round today (round 4's layout measured); 649 nets (11 at the
-# top level); box 16650 cells (the design's stated area), 70% of them free before routing, the route
-# laid 1653 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus bay-pubay` and the figures driver), force research
-# all: NOT COMPLETE at any round; steady after 20 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): f_acid_in 18.145: 18.145 / 16.444 /
-# 0.000; f_gas_in 99.208: 99.208 / 82.889 / 0.000; out 4.500: 0.000 / 4.378 / -; s0n 2.480: 2.480 /
-# 1.928 / 0.000; s0s 2.480: 2.480 / 2.217 / 0.000; s1n 28.559: 28.559 / 28.561 / 0.000; s1s 28.559:
-# 28.559 / 28.561 / 0.000; s2n 12.364: 12.364 / 7.844 / 0.000; s2s 12.364: 12.364 / 9.006 / 0.000;
-# s3n 30.345: 30.345 / 27.183 / 0.000; s3s 30.345: 30.345 / 27.700 / 0.000.
-# Least share 0.0% (consumer ends against Lua mode).
-# Judge faults at ends (C5, 5%): f_acid_in judge 18.145, oracle 0.000; f_gas_in judge 99.208, oracle
-# 0.000; s0n judge 2.480, oracle 0.000; s0s judge 2.480, oracle 0.000; s1n judge 28.559, oracle
-# 0.000; s1s judge 28.559, oracle 0.000; s2n judge 12.364, oracle 0.000; s2s judge 12.364, oracle
-# 0.000; s3n judge 30.345, oracle 0.000; s3s judge 30.345, oracle 0.000.
-# `fk corpus` line (on the stored figures): bay-pubay: not complete (measured on round 4's layout),
-# score 0.0% (least share) (as stored, 0.0%).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research all: SCORE 102.8% (the least share of Lua mode at its consumer ends,
+# one `score` line each), complete at round 5; the routed layout has 4062 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .out 4.500: 4.500 / 4.378 /
+# 4.500.
+# No judge fault at the ends (C5).
 source design.fk
 layout layout.fkp
 research all
@@ -42,9 +15,10 @@ round 5
 game 2.1.27
 digest f0995f7c71989f6d
 own .out 4.3778
-score .out 0
+score .out 1.0279
 reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
 reason 2026-12-13 | layout stored with its score (scores pass 32) | the layout measured in corpus pass 22 (no round complete, round 4's layout), its figures as stored then: part 12 has no threshold, every entry carries its score
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
 reason 2026-12-13 | its round none -> 5 | pass 44 (card 0026 and the coordinator): round 4 names red, round 5 names express; routed offline, the first complete round is now 5 (was none); the stored layout and score are as they were (not re-measured)
 reason 2026-12-14 | the 2026-12-14 change taken back: the design as it was written | a port is a connector on the boundary, taking no tile on either side (the owner, 2026-12-14; pass 55): the routes between ports need no extra row or corridor
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 5 on a frozen copy of 9ca1da4 (4062 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 102.8% (was 0.0%)

@@ -1,23 +1,14 @@
-# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
-# none: SCORE 100.0% (the least share of Lua mode at its consumer ends, one `score` line each),
-# complete at round 1. Part 12 as the owner answered it (scores pass 32): no threshold; each
-# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
-# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
-# score that fell or rose against these by more than 2%.
-# Stored as before under the PROVISIONAL sushi rule (joining only, NOTES.md 'Sushi admission').
-# A test of the router: first complete at round 1; 2 nets (2 at the top level); box 182 cells (the
-# design's stated area), 88% of them free before routing, the route laid 26 cells.
-# Measured 2026-12-13 (corpus pass 22; `fk corpus sushi-red` and the figures driver), force research
-# none: complete at round 1; steady after 6 windows of 3600 ticks.
-# Ends, asked: judge / Lua mode / routed oracle (items/s): red 0.300: 0.300 / 0.300 / 0.300; a1.feed
-# 0.000: - / 0.300 / 0.300; a1.take 0.150: 0.150 / 0.150 / 0.150; a2.feed 0.000: - / 0.300 / 0.300;
-# a2.take 0.150: 0.150 / 0.150 / 0.150; cu.take 0.000: - / 0.300 / 1.000; end.fill 0.000: - / 0.000
-# / 1.400; gear.take 0.000: - / 0.300 / 1.000.
-# Least share 100.0% (consumer ends against Lua mode).
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research none: SCORE 100.0% (the least share of Lua mode at its consumer
+# ends, one `score` line each), complete at round 1; the routed layout has 31 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .red 0.300: 0.300 / 0.300 /
+# 0.300.
 # No judge fault at the ends (C5).
-# Sushi: joined (provisional rule).
-# `fk corpus` line (on the stored figures): sushi-red: complete at round 1, score 100.0% (least
-# share) (as stored, 100.0%), sushi joined.
+# Sushi net mix: joined at a1.feed, a2.feed and end.fill (the provisional rule, N10).
 source design.fk
 layout layout.fkp
 research none
@@ -28,3 +19,4 @@ own .red 0.3
 score .red 1
 reason 2026-12-13 | own figures for the mix's consumers a1.feed, a2.feed, end.fill dropped; .red kept | a sushi net is admitted on joining and its connections are not compared with Lua mode (provisional rule, NOTES corpus pass 14)
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)
+reason 2026-12-14 | re-measured on 9ca1da4 | the router changed since the last measurement (boxes shut both ways, a port a connector on the box's edge, every boxed port cut, the tier named laid; passes 46-57): routed again at round 1 on a frozen copy of 9ca1da4 (31 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 100.0% (was 100.0%)

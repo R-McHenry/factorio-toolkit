@@ -1,13 +1,29 @@
-# Status 2026-12-13 (pass 39, added): a candidate, NOT MEASURED. No game was started in this pass,
-# so the entry has no own figures, no scores and no layout (an entry not yet scored has none, C2);
-# `game` names the game it is to be measured on. Routed and judged offline at the corpus rounds:
-# complete first at round 1 (the router lays only the four tap legs, 24 belts; nothing on the
-# player's merges' edges, balancer or taps); round 2 and 4 complete, round 3 short (a tap leg cut
-# from the joined net is sized by the whole net's total, NOTES pass 39, found not fixed).
-# Its pair is bus-4-routed: the same nets with the balancer and taps left to the router.
+# Status 2026-12-14 (pass 58: re-measured on a frozen copy of 9ca1da4, after the router changes of
+# passes 46-57), force research none: SCORE 100.0% (the least share of Lua mode at its consumer
+# ends, one `score` line each), complete at round 1; the routed layout has 104 entities. Part 12: no
+# threshold for a score; the admission rule is the routed game within 95% of Lua mode at every
+# consumer end on a settled measurement; `fk corpus` says a score that fell or rose against these by
+# more than the score noise.
+# Measured 2026-12-14 (pass 58): steady; the Lua-mode figures are the entry's `own` lines.
+# Consumer ends, asked: judge / Lua mode / routed oracle (items/s): .o0 12.000: 12.000 / 12.000 /
+# 12.000; .o1 11.000: 11.000 / 11.000 / 11.000; .o2 10.000: 10.000 / 10.000 / 10.000; .o3 12.000:
+# 12.000 / 12.000 / 12.000.
+# No judge fault at the ends (C5).
+# First measurement of this entry: its own figures (the consumer ends' Lua mode) are measured here
+# for the first time.
 source design.fk
+layout layout.fkp
 research none
 round 1
 game 2.1.27
 digest 12628c1a6533d802
+own .o0 12
+own .o1 11
+own .o2 10
+own .o3 12
+score .o0 1
+score .o1 1
+score .o2 1
+score .o3 1
 reason 2026-12-13 | entry added, pass 39 | the owner's bus test design built by hand: a 4-belt bus with 8 one-lane inputs, the zero-area merge, Rory's 4x4 balancer and taps, the player's own; to be measured when the corpus is next measured
+reason 2026-12-14 | re-measured on 9ca1da4 | first measurement of the entry (added in pass 39, never measured): routed at round 1 on a frozen copy of 9ca1da4 (104 entities) and measured in a private game against the entry's own Lua-mode figures, settled; least share 100.0% (no score before)
