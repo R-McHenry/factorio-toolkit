@@ -246,7 +246,8 @@ def _split(design, table, layout, g, graph, cellsets):
     return res
 
 
-def _cut_modules(design, table, layout, g, cellsets):
+def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
+                 only_standing=False):
     """A group cut where its nets cross the edge of a module with a stated area (I1, M13, J7;
     pass 40): [(carried net name, sub-group)], or [(g.name, g)] when it is not cut.
 
@@ -258,7 +259,14 @@ def _cut_modules(design, table, layout, g, cellsets):
     at any edge port. A part all of whose ends kiss (a design's input port on the module's input
     edge) is carried by the crossing and laid nothing. Each part keeps its own nets' reach and
     is sized by its own nets (``standing.sizes``). The first part keeps the group's name; the
-    others are ``<group>:p<k>``."""
+    others are ``<group>:p<k>``.
+
+    ``own`` (B9, pass 44): the keys of the group's own toolkit pieces standing (a route the
+    router is to grow). A port whose inside cell holds one of them is cut too: the inside part
+    may stand already (a module routed alone and pasted, ``problem.pose`` keeps it where the
+    judge finds it carried) and the outside part ends at the port. ``only_standing``: cut only
+    there (a part ``_split`` cut at the player's belts already: pass 43's cut is not made on
+    it).""" 
     # TEST: I1 M13 tests/test_router_p40_bus_parts.py a joined net's inside part is laid
     #       inside its module's box, or fails saying it does not fit
     from ..judge import flat as fl
@@ -270,7 +278,7 @@ def _cut_modules(design, table, layout, g, cellsets):
     for n in nets:
         for c in n.connections:
             at.setdefault(c.port, []).append((n, c))
-    cut = set()
+    cut, standing, nested = set(), set(), set()
     for p, rows in at.items():
         port = design.ports.get(p)
         if len(rows) < 2 or port is None or port.kind != EDGE or port.edge is None:
@@ -286,8 +294,13 @@ def _cut_modules(design, table, layout, g, cellsets):
             (x, y), _side = port.edge.in_(node).at(node)
         except Exception:                       # noqa: BLE001 - an edge in no node of the tree
             continue
-        if (x, y) in cellsets:
+        here = cellsets.get((x, y))
+        if here is not None and here.key not in own:
             continue                            # the player's piece there: ``_split``'s case
+        if here is not None:
+            standing.add(p)
+        elif only_standing:
+            continue                            # (a part cut at the player's belts, ``_split``)
         cut.add(p)
     if not cut:
         return [(g.name, g)]
@@ -337,7 +350,11 @@ def _cut_modules(design, table, layout, g, cellsets):
                         continue                    # a machine's cells port inside
                     qi = design.instances.get(q.instance)
                     if q.instance != port.instance and qi is not None and qi.area is not None:
-                        return [(g.name, g)]        # an edge of a module with an area inside it
+                        if p not in standing:
+                            return [(g.name, g)]    # an edge of a module with an area inside it
+                        # B9 (pass 44): the inside stands at its port: it may be kept whole
+                        # (``problem.pose``); laid again, the group is laid whole as before
+                        nested.add(find(n.path))
     out = []
     for root in sorted(comps, key=lambda r: min(n.path for n in comps[r])):
         ms = comps[root]
@@ -363,6 +380,8 @@ def _cut_modules(design, table, layout, g, cellsets):
     for k, (ms, conns, scope) in enumerate(out):
         name = g.name if k == 0 else f"{g.name}:p{k}"
         total, sup, nee = st.sizes(table, ms, conns)
+        if info is not None and any(find(n.path) in nested for n in ms):
+            info.setdefault("nested", set()).add(name)
         res.append((name, dataclasses.replace(
             g, parts=tuple(sorted(n.path for n in ms)), conns=conns, scope=scope,
             reach=next((m.reach for m in ms if m.reach), None), total=total, supply=sup,
@@ -527,18 +546,28 @@ def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
         if not ends:
             out.append(c)
             continue
-        if port_cells and len(ends) > 1:
-            # a machine fed by several of the player's belts (two input belts of a cell): the
-            # head of the belt line that passes this group's own boundary ports, never one that
-            # passes another group's (N1, S3: each belt keeps the net written for it)
+        if port_cells:
             mine = port_cells.get(g.name, set())
             theirs = set().union(*(v for k, v in port_cells.items() if k != g.name))
 
             def line(k):
                 return {layout.xy(layout.entities[b]) for b in _closure(graph, {k}, not forward)
                         if b in layout.entities}
-            own = [k for k in ends if line(k) & mine]
-            ends = own or [k for k in ends if not line(k) & theirs] or ends
+            if len(ends) > 1:
+                # a machine fed by several of the player's belts (two input belts of a cell):
+                # the head of the belt line that passes this group's own boundary ports, never
+                # one that passes another group's (N1, S3: each belt keeps the net written for it)
+                own = [k for k in ends if line(k) & mine]
+                ends = own or [k for k in ends if not line(k) & theirs] or ends
+            # N1 S3 (pass 44, card 0030): a player's hand taking from a belt line that passes
+            # only another net's ports (the machine's other ingredient) is no way into the
+            # machine for this net: the router lays its own hand
+            # TEST: N1 S3 tests/test_router_p44_hand_other_belt.py iron is not laid onto the
+            #       gear belt a player's hand takes from
+            ends = [k for k in ends if line(k) & mine or not line(k) & theirs]
+            if not ends:
+                out.append(c)
+                continue
         key = ends[0]
         if key in seen_end:
             # several machines fed from one belt of the player's: one end that carries every
@@ -894,8 +923,14 @@ def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, t
     ids of the ends that are a belt passing the items on, ids of those that are the player's
     belts an end was moved onto). (``problem.pose``'s ends loop.)"""
     problems, chosen = [], []
+    if "_all_port_cells" not in flat.__dict__:
+        # every group's ports, not only this call's: a belt line of a net carried as it stands
+        # is another net's line too (card 0030)
+        every = {x.name: x for x in st.groups(design, None, None)}
+        every.update({x.name: x for x in gs})
+        flat.__dict__["_all_port_cells"] = _port_cells(design, every.values(), layout.node)
     reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
-                                 _port_cells(design, gs, layout.node))
+                                 flat.__dict__["_all_port_cells"])
     ends = []                   # (conn, machine key, items)
     belt_ends = set()           # ends that are a belt passing the items on (not a machine)
     carrier_ends = set()        # ... of those, the player's belts an end was moved onto

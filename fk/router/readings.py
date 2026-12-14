@@ -118,3 +118,22 @@ def net_carried(design, layout, table, net, catalog=None):
     while len(_JUDGED) > _JUDGED_MAX:
         _JUDGED.pop(next(iter(_JUDGED)))
     return res
+
+
+def part_carried(design, layout, table, unit, parts, catalog=None):
+    """Is the part of a joined net inside module ``unit`` (its nets ``parts``) carried by what
+    stands inside the module's area (B9, S2, pass 44)? The judge's ``part_carried``:
+    ``(loose, met, missing text)``, made once for one content as the other readings are."""
+    from ..judge import calls as judgecalls
+    sig = ("part", id(design), id(table), id(catalog), unit, tuple(sorted(parts)),
+           _force.stated(), _layout_sig(layout))
+    got = _JUDGED.get(sig)
+    if got is not None and got[0] is design and got[1] is table and got[2] is catalog:
+        timing.count("judge readings reused")
+        return got[3]
+    with timing.span("judge part readings made (standing inside)"):
+        res = judgecalls.part_carried(design, layout, table, unit, parts, catalog=catalog)
+    _JUDGED[sig] = (design, table, catalog, res, layout.node)
+    while len(_JUDGED) > _JUDGED_MAX:
+        _JUDGED.pop(next(iter(_JUDGED)))
+    return res

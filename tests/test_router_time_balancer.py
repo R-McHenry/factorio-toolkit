@@ -67,9 +67,11 @@ class Bound(unittest.TestCase):
         finally:
             from fk import force
             force.force("none")
-        self.assertEqual(n.get("balancer: placement search"), 1)
-        self.assertLessEqual(n.get(PLACES, 0), 13)
-        self.assertLessEqual(n.get(ROUTES, 0), 130)
+        # pass 44 (card 0031): b4's small one is laid first and judged; where it is short, the
+        # throughput-unlimited one is laid in a second search: at most two searches
+        self.assertLessEqual(n.get("balancer: placement search"), 2)
+        self.assertLessEqual(n.get(PLACES, 0), 26)
+        self.assertLessEqual(n.get(ROUTES, 0), 260)
 
 
 class GiveUp(unittest.TestCase):

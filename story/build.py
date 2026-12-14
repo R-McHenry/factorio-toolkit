@@ -138,7 +138,7 @@ def options(tiers, params):
     takes the belts the mall can make by now, as many as its flow needs. Routes keep off the
     cliffs and from behind the mall."""
     ore = Effort(inserters=HANDS, lanes=True, ground=True,
-                 tier=(R,) if params.get("cbelt") == R else ())
+                 tier=R if params.get("cbelt") == R else Y)
     # from the widening the old branch's head stays empty: the splitter standing beside it
     # would put ore onto anything laid there (``widen``)
     head = frozenset((HEAD,)) if params.get("col2kind") == "DrillHead" else frozenset()
@@ -146,9 +146,11 @@ def options(tiers, params):
         Effort(inserters=HANDS),
         nets=(("ore", ore), ("ore2", ore),
               # the second field's drills load its collector one lane a side
-              ("line2/0/ore", Effort(inserters=HANDS, lanes=True, ground=True, tier=(R,))),
+              ("line2/0/ore", Effort(inserters=HANDS, lanes=True, ground=True, tier=R)),
+              # P2 (card 0026): a net is laid at one tier, the fastest the stage lists
+              # (``seeded`` still reads the stage's tuple)
               ("iron", Effort(inserters=HANDS, lanes=True, ground=True, width=True,
-                              tier=tuple(tiers))))))
+                              tier=tuple(tiers)[-1])))))
 
 
 def ore_nets(d, params):

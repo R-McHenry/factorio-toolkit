@@ -90,7 +90,8 @@ def _elaborate_keyed(source, params=None, *, read="", **kw):
 
 
 def elaborate(source, params=None, **kw):                  # source -> Design
-    """``fk.design.elaborate.elaborate`` as a step."""
+    """``fk.design.elaborate.elaborate`` as a step. ``module=KIND`` (B9): the module kind alone,
+    its body the top level in its own frame, ``params`` its parameters."""
     where = _Where(source) if isinstance(source, str) else source
     return _elaborate_keyed(where, params, read=_read_by(source), **kw)
 asks = _step("asks")(_asks.asks)                            # Design -> AskTable (A3)
@@ -110,6 +111,24 @@ def _asking(fn):
 route = _step("route")(_asking(_router.route))              # -> Routed (B9: a whole build)
 route_unit = _step("route_unit")(_asking(_router.route_unit))   # B9: one unit
 route_net = _step("route_net")(_asking(_router.route_net))  # B9: one net
+
+
+def route_module(source, kind, params=None, *, options: Options = Options(), committed=None,
+                 catalog=None, stop=None):                  # -> Routed (B9, pass 44)
+    """One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path) is
+    elaborated with the module ``kind`` as its top level and ``params`` its parameters
+    (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5),
+    and routed with ``options`` on what stands (``committed``: a layout routed before, S2). The
+    result's layout is the module's; ``paste_routes`` puts its routes at each copy of it in the
+    outer design, where the router keeps them and ends the outer legs at the module's ports."""
+    # TEST: B9 tests/test_router_p44_hierarchy.py a module routed alone is complete with its
+    #       ports as ends, and its routes pasted at every copy are kept by the top-level route
+    d = elaborate(source, params, module=kind)
+    t = asks(d)
+    return route(d, standing_layout(d, committed), t, options=options, catalog=catalog,
+                 stop=stop)
+
+
 judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the verdict (J1, J5)
 judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
 judge_net = _step("judge_net")(_judge.judge_net)            # B9
@@ -154,7 +173,8 @@ standing_layout = _standing.standing_layout                 # the committed layo
 
 select = _ops.select
 merge = _ops.merge
-paste_into = _ops.paste
+paste_into = _ops.paste                                     # design= names by the outer groups (B9)
+paste_routes = _ops.paste_routes                            # B9: a module's routes at one copy
 turned = _ops.turned
 read_layout = _text.load
 power_ids = _power.ids_of_layout                            # M26, M31

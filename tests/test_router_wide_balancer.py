@@ -37,7 +37,7 @@ def source(n, rate, reach="", gap=20, box=None):
 
 
 FAST = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
-                                    tier=("fast-transport-belt",))))
+                                    tier="fast-transport-belt")))
 YELLOW = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True)))
 
 

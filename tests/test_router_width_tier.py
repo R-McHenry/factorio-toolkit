@@ -1,6 +1,7 @@
-"""A wide net's belts are dealt out at the lane of the fastest tier the effort allows (P2, N2).
+"""A wide net's belts are dealt out at the lane of the tier the script names (P2, N2).
 
-The router reckons a wide net's width at the fastest allowed tier, and the carried router dealt
+The router reckons a wide net's width at the named tier (pass 44, card 0026; before, the fastest
+allowed), and the carried router dealt
 the drivers out to the belts at the lowest tier's lane, so it stopped on "width 4 ... more than
 its two lanes (15.0/s)" in a round where faster belts are allowed (corpus pass,
 hourglass-24to24, -32to16, -32to32).
@@ -41,7 +42,7 @@ class WidthAtTheTier(unittest.TestCase):
         d = design(source())
         t = asks(d)
         opts = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
-                                            tier=("fast-transport-belt",))))
+                                            tier="fast-transport-belt")))
         r = route(d, standing(d), t, options=opts)
         rec = {x.net: x for x in r.routes}["plates"]
         self.assertNotIn("more than its two lanes", rec.reason or "")

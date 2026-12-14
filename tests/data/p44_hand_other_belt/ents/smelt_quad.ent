@@ -1,0 +1,36 @@
+# the carriers of four furnaces (the furnaces are instances in cells.fk)
+# ore belts, east: north y=-6, south y=7
+$belt 0,-6 E
+$belt 1,-6 E
+$belt 2,-6 E
+$belt 3,-6 E
+$belt 4,-6 E
+$belt 5,-6 E
+$belt 0,7 E
+$belt 1,7 E
+$belt 2,7 E
+$belt 3,7 E
+$belt 4,7 E
+$belt 5,7 E
+# plate belts, west: a y=0, b y=1
+$belt 0,0 W
+$belt 0,1 W
+$belt 1,0 W
+$belt 2,0 W
+$belt 3,0 W
+$belt 4,0 W
+$belt 5,0 W
+$belt 1,1 W
+$belt 2,1 W
+$belt 3,1 W
+$belt 4,1 W
+$belt 5,1 W
+# an inserter faces the side it picks from
+feed_n1: inserter 1,-5 N
+feed_n2: inserter 4,-5 N
+feed_s1: inserter 1,6 S
+feed_s2: inserter 4,6 S
+take_n1: inserter 1,-1 N
+take_s1: inserter 1,2 S
+take_n2: long-handed-inserter 4,-1 N
+take_s2: long-handed-inserter 4,2 S

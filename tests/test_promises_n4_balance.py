@@ -21,7 +21,7 @@ def tearDownModule():
 
 
 FAST = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
-                                    tier=("fast-transport-belt",))))
+                                    tier="fast-transport-belt")))
 PLAIN = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True)))
 
 

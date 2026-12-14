@@ -1,0 +1,5 @@
+# an assembler at the origin; its product goes north-east to a provider chest (the mall's own
+# hands are fast inserters, from the depot)
+m: $entity 0,0 recipe=$recipe
+take: fast-inserter 1,-2 S
+store: passive-provider-chest 1,-3

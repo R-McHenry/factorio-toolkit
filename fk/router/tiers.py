@@ -1,54 +1,49 @@
-"""Belt tiers (P2, F1): the tier swap after the search.
+"""Belt tiers (P2, F1, N2): the tier swap after the search.
 
 The search lays the lowest tier; ``retier`` makes the toolkit's belts, undergrounds and splitters
-of a net the slowest tier the effort allows that carries what the net asks of one belt, a lane
-pair's or a net laid lane by lane's fuller lane twice over (F1). The player's pieces are never
-changed (S3), nor a piece that stood before the route step and stands as it was (a kept
+of a net the one tier the script named for it (``Effort.tier``, for a build, a module or a net;
+the lowest where none is named). The router picks no tier (card 0026). The player's pieces are
+never changed (S3), nor a piece that stood before the route step and stands as it was (a kept
 route's, a grown route's standing part: S2); and the pieces laid new are never below the tier
-the net's standing pieces already are (the tier floor, P2, pass 40).
+the net's standing pieces already are (the tier floor, P2, pass 40): where the named tier is
+below it, the new pieces are laid at the standing tier and the route's row says so
+(``below_floor``). A piece two nets share (a lane pair's belt) is laid at the faster of their
+two tiers.
 """
 from __future__ import annotations
 
-import math
-
-from ..design.model import DRIVER
 from ..layout.record import Entity, owner_kind
-from .ends import _flat
 
 
-_TIER_PREFIX = ("", "fast-", "express-", "turbo-")
+#: the lowest belt tier: what a net is laid at where the script names none (P2)
+LOWEST = "transport-belt"
 
 
-def _tiers(cat, eff):
-    """The belts the effort allows, slowest first: the lowest and every ``Effort.tier`` name."""
-    names = ["transport-belt"] + [t for t in eff.tier if t != "transport-belt"]
-    return sorted(set(names), key=lambda n: cat.belt_throughput(n))
+def named(cat, eff) -> str:
+    """The belt the effort names for a net (``Effort.tier``), or the lowest (P2, card 0026). A
+    name that is no belt of the catalog is ``Misuse``."""
+    name = (getattr(eff, "tier", "") or LOWEST)
+    if not cat.has_entity(name) or not cat.belt_throughput(name):
+        from ..report import Misuse
+        raise Misuse(f"Effort.tier is {name!r}, which is no belt of the catalog (P2)",
+                     advice="name a belt: transport-belt, fast-transport-belt, "
+                            "express-transport-belt or turbo-transport-belt")
+    return name
 
 
-def _top_rate(cat, eff):
-    return max(cat.belt_throughput(n) for n in _tiers(cat, eff))
+def named_rate(cat, eff) -> float:
+    """Items/s one belt of the named tier carries (N2: the width is the ask over it)."""
+    return cat.belt_throughput(named(cat, eff))
+
+
+def underground_of(belt: str) -> str:
+    """The underground of a belt's tier (``fast-transport-belt`` -> ``fast-underground-belt``)."""
+    return belt[:-len("transport-belt")] + "underground-belt"
 
 
 def _lane_cap_of(cat, name):
     """Items/s one lane of a belt piece of ``name`` carries (half its throughput)."""
     return cat.belt_throughput(name) / 2.0
-
-
-def _lane_need(design, g):
-    """What the lane of a net on one lane of a belt must be able to carry (F1), or None for a
-    net on no lane: its drivers' figures, the last drop given its room by the bound of
-    ``rates.onto_busy_lane`` (``rates.lane_room_for``: the load before it and its rate). The net
-    keeps its lane (G14: a lane port), so the lane, not the belt, is its room."""
-    # TEST: F1 P2 three hands of 2.5/s onto one lane of a pair ask a lane of 7.5/s
-    from ..facts import rates
-    if design is None or group_lane(design, g) is None:
-        return None
-    xs = [c.figure for c in g.conns if c.role == DRIVER and _flat(c.items) and c.figure
-          and not math.isnan(c.figure)]
-    if not xs:
-        return None
-    top = max(xs)
-    return top if len(xs) == 1 else rates.lane_room_for(top, sum(xs) - top)
 
 
 def _family(name):
@@ -60,52 +55,48 @@ def _family(name):
     return None
 
 
-def retier(layout, groups, options, cat, nets, design=None, standing=None):
-    """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
-    the slowest allowed tier that carries what the net asks of one belt (P2: tiers beyond the
-    lowest only when the effort names them; S3: the player's pieces are never changed). A lane
-    pair's belt must carry its fuller lane twice over (F1: each net keeps its lane): a piece two
-    nets share is made the tier the more asking of them needs. ``standing``: the layout before
-    the route step; a toolkit piece standing in it as it is now keeps its tier, and with the
-    player's pieces of the net it is the floor of the net's new pieces' tier (the slowest
-    allowed tier at least as fast as the fastest of them)."""
-    # TEST: F1 P2 a lane pair whose one lane asks more than a yellow lane gets the next tier
-    # TEST: P2 S2 tests/test_router_p40_tier_floor.py a seeded or kept piece keeps its tier and
-    #       new pieces of its net are never below it
-    want = {}
+def _floor(layout, cat, net, stood):
+    """The fastest belt tier among ``net``'s own standing route pieces (the player's, or the
+    toolkit's that stood before the step as they are now; a module's belts the net passes are
+    not its route), or None (P2, pass 40)."""
+    old = [_family(e.name) for e in layout.route_of(net)
+           if owner_kind(e.owner) == "net" and (e.owned_by == "player" or stood(e))]
+    old = [n for n in old if n is not None and cat.has_entity(n)]
+    return max(old, key=cat.belt_throughput) if old else None
 
+
+def _stood(layout, standing):
     def stood(e):
         if standing is None:
             return False
         s = standing.entities.get(e.key)
         return s is not None and s.name == e.name and standing.xy(s) == layout.xy(e) \
             and standing.dir(s) == layout.dir(e)
+    return stood
+
+
+def retier(layout, groups, options, cat, nets, design=None, standing=None):
+    """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
+    the tier the script named for the net (P2, card 0026: ``Effort.tier``, the lowest where
+    none is named; the router picks none; S3: the player's pieces are never changed). A piece two
+    nets share (a lane pair's belt) is made the faster of their tiers. ``standing``: the layout
+    before the route step; a toolkit piece standing in it as it is now keeps its tier, and with
+    the player's pieces of the net it is the floor of the net's new pieces' tier: where the
+    named tier is below it, the new pieces are the standing tier (``below_floor`` says so)."""
+    # TEST: P2 tests/test_router_p44_named_tier.py every new piece of a net is the named tier,
+    #       whatever its ask; the lowest where none is named
+    # TEST: P2 S2 tests/test_router_p40_tier_floor.py a seeded or kept piece keeps its tier and
+    #       new pieces of its net are never below it
+    want = {}
+    stood = _stood(layout, standing)
     for g in groups:
         if g.name not in nets:
             continue
-        eff = options.effort.of(g.name, g.scope)
-        if not eff.tier:
-            continue
-        top = _top_rate(cat, eff)
-        belts = max(1, int(math.ceil(g.total / top - 1e-9))) if eff.width else 1
-        need = g.total / belts
-        lane = _lane_need(design, g)
-        if lane is None:
-            lane = _lines_lane_need(design, layout, g, options, cat)
-        if lane is not None:
-            need = max(need, 2 * lane)
-        tiers = _tiers(cat, eff)
-        pick = next((n for n in tiers if cat.belt_throughput(n) >= need - 1e-9), tiers[-1])
+        pick = named(cat, options.effort.of(g.name, g.scope))
         # P2: the tier floor, what the net's standing pieces already are
-        # (the net's own route pieces only: a module's belts the net passes are not its route)
-        old = [_family(e.name) for e in layout.route_of(g.name)
-               if owner_kind(e.owner) == "net" and (e.owned_by == "player" or stood(e))]
-        old = [n for n in old if n is not None and cat.has_entity(n)]
-        if old:
-            floor = max(cat.belt_throughput(n) for n in old)
-            if cat.belt_throughput(pick) < floor - 1e-9:
-                pick = next((n for n in tiers if cat.belt_throughput(n) >= floor - 1e-9),
-                            tiers[-1])
+        floor = _floor(layout, cat, g.name, stood)
+        if floor is not None and cat.belt_throughput(pick) < cat.belt_throughput(floor) - 1e-9:
+            pick = floor
         for e in layout.route_of(g.name):
             if e.owned_by == "player" or stood(e):
                 continue
@@ -124,6 +115,25 @@ def retier(layout, groups, options, cat, nets, design=None, standing=None):
         if name != e.name and cat.has_entity(name):
             swaps.append(Entity(e.key, name, e.piece, e.attrs))
     return layout.with_entities(add=swaps) if swaps else layout
+
+
+def below_floor(layout, groups, options, cat, nets, standing=None) -> dict:
+    """{net: (the named tier, the standing tier)} for each of ``nets`` whose named tier is below
+    the tier its standing pieces already are (P2): its new pieces are laid at the standing tier,
+    never below it, and its row says so."""
+    stood = _stood(layout, standing)
+    out = {}
+    for g in groups:
+        if g.name not in nets:
+            continue
+        if not any(e.owned_by != "player" and not stood(e) and _family(e.name)
+                   for e in layout.route_of(g.name)):
+            continue                                # nothing laid new: nothing to say
+        pick = named(cat, options.effort.of(g.name, g.scope))
+        floor = _floor(layout, cat, g.name, stood)
+        if floor is not None and cat.belt_throughput(pick) < cat.belt_throughput(floor) - 1e-9:
+            out[g.name] = (pick, floor)
+    return out
 
 
 def unchanged(before, after, net) -> bool:
@@ -147,6 +157,3 @@ def standing_tier(layout, cat, net):
     top = max(fams, key=cat.belt_throughput)
     return top, cat.belt_throughput(top)
 
-
-# at the end: the lane policy reads the tiers, and the tiers read the lane policy
-from .lanes import group_lane, _lines_lane_need  # noqa: E402

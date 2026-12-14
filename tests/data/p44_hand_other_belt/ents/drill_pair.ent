@@ -1,0 +1,7 @@
+# two drills facing one belt tile (0,0); the belt runs east
+north: electric-mining-drill 0,-2 S resource=$item
+south: electric-mining-drill 0,2 N resource=$item
+transport-belt -1,0 E
+transport-belt 0,0 E
+transport-belt 1,0 E
+transport-belt 2,0 E

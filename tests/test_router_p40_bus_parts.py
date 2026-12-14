@@ -6,6 +6,7 @@
 - A joined net crossing the edge of a module with a stated area is laid as its parts each side,
   the inside one held to the module's area (I1, M13): bus-4-routed's own balancer stood one
   column outside the Bus4 box (x 5..10 for a box at x 6..11).
+- Pass 44 (card 0026): round 4 names red; the bus is complete in red there.
 - Pass 43 (the owner, card 0022): the second search at the lowest tier's width is taken out.
   With yellow the only tier and width allowed (round 3) the bus routes complete; at round 4 the
   width is taken from the fastest tier allowed (45/s fits one express belt) and a one-belt net
@@ -100,11 +101,15 @@ class YellowWidth(unittest.TestCase):
         self.assertTrue(names)
         self.assertFalse({n for n in names if n.startswith(("fast-", "express-"))}, names)
 
-    def test_P2_round_4_takes_its_width_from_the_fastest_tier_and_is_short(self):
-        # found, not fixed (pass 43): no second search at the lowest tier's width
+    def test_P2_round_4_names_red_and_is_complete_in_red(self):
+        # pass 44 (card 0026): round 4 names red; 45/s is two red belts, which the four
+        # standing input belts can start (with express allowed it was one belt, and short)
         _d, _t, r, j = routed("bus-4-routed", 4)
-        self.assertFalse(j.verdict.complete)
-        self.assertIn("nowhere to start from", " ".join(x.reason or "" for x in r.routes))
+        self.assertTrue(j.verdict.complete, j.lines)
+        names = {e.name for k, e in r.layout.entities.items() if k.startswith("~c0/")}
+        self.assertTrue(names)
+        self.assertTrue(all(n.startswith("fast-") for n in names if "belt" in n or
+                            "splitter" in n), names)
 
 
 if __name__ == "__main__":

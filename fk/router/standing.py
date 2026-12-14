@@ -295,14 +295,17 @@ def apply_seeds(layout, design, catalog=None, names=None):
                 taken.setdefault(c, e)
     count: dict = {}
     for s in design.seeds:
-        net = names.get(s.net, s.net)
+        # a piece two nets share (``a|b``, H4) is seeded under both groups' names
+        net = "|".join(names.get(x, x) for x in s.net.split("|"))
         owner = net_owner(net)
+        mine_nets = net.split("|")
         piece = s.piece if s.piece.node is layout.node else s.piece.in_(layout.node)
         attrs = dict(s.attrs)
         attrs.update(net=net, own=PLAYER, seed="1")
         probe = Entity("", s.name, piece, ())
         xy, d = layout.xy(probe), layout.dir(probe)
-        dup = [e for e in layout.route_of(net)
+        route = {e.key: e for n in mine_nets for e in layout.route_of(n)}
+        dup = [e for e in route.values()
                if e.name == s.name and layout.xy(e) == xy and layout.dir(e) == d
                and e.attr("seed")]
         if dup:
@@ -319,7 +322,7 @@ def apply_seeds(layout, design, catalog=None, names=None):
         # TEST: S4 S7 tests/test_router_p39_already_routed.py seeding every standing piece of a
         #       route leaves one piece on each cell, the player's
         mine = layout.cells(catalog, e) if catalog is not None else [xy]
-        for t in layout.route_of(net):
+        for t in route.values():
             if t.owned_by == PLAYER or t.owner != owner or t.key in gone:
                 continue
             cells = layout.cells(catalog, t) if catalog is not None else [layout.xy(t)]
@@ -339,7 +342,7 @@ def apply_seeds(layout, design, catalog=None, names=None):
                         advice="move the seed or the entity"))
                 taken[c] = e
         add.append(e)
-    nets = tuple(sorted(set(layout.nets) | {e.owner[1:] for e in add}))
+    nets = tuple(sorted(set(layout.nets) | {n for e in add for n in e.owner[1:].split("|")}))
     return layout.with_entities(add=add, remove=sorted(gone))._replace(nets=nets), tuple(found)
 
 

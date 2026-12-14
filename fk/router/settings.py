@@ -50,8 +50,14 @@ def pose(options, cat, out):
             ns[net] = s
     out.net_settings = ns
     out.hands_allow = _hands_allow(options, scopes)
-    tiers = [t for n, s in scopes for t in options.effort.of(n, s).tier]
-    out.ug = next((t for t in ("turbo", "blue", "red") if t in tiers), "yellow")
+    # P2 (card 0026): undergrounds follow the named tier. One reach serves the whole call (the
+    # search's ribbons), so it is the slowest tier named among the call's nets: no tunnel is
+    # longer than the tier its net is laid at reaches (``retier`` makes it that tier)
+    from .tiers import named, underground_of
+    belts = sorted({named(cat, options.effort.of(n, s)) for n, s in scopes} or {"transport-belt"},
+                   key=cat.belt_throughput)
+    ug = underground_of(belts[0])
+    out.ug = ug if belts[0] != "transport-belt" and cat.has_entity(ug) else "yellow"
     # going underground is off (P2) for a net whose effort does not ask for it. The search is
     # priced off tunnels, and `answer.read` takes a route that still tunnels as not found: the
     # carried search has no way to refuse a tunnel outright

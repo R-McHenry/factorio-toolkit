@@ -1665,27 +1665,27 @@ e ~iron/i7.s28 fast-transport-belt -3,23 net=iron own=player seed=1
 e ~iron/i7.s29 fast-transport-belt -3,24 net=iron own=player seed=1
 e ~iron/i7.s30 fast-transport-belt -3,3 E net=iron own=player seed=1
 e ~iron/i7.s31 fast-transport-belt -2,3 net=iron own=player seed=1
-e ~line2/0/ore/i7.b0 transport-belt -5,36 net=line2/0/ore
-e ~line2/0/ore/i7.b1 transport-belt -5,35 net=line2/0/ore
-e ~line2/0/ore/i7.b2 transport-belt -5,34 net=line2/0/ore
-e ~line2/0/ore/i7.b3 transport-belt -5,33 net=line2/0/ore
-e ~line2/0/ore/i7.b4 transport-belt -5,32 E net=line2/0/ore
-e ~line2/0/ore/i7.b5 transport-belt -4,32 E net=line2/0/ore
-e ~line2/0/ore/i7.b6 transport-belt -2,32 E net=line2/0/ore
-e ~line2/0/ore/i7.b7 transport-belt -1,32 net=line2/0/ore
-e ~line2/0/ore/i7.b8 transport-belt -1,31 E net=line2/0/ore
-e ~line2/0/ore/i7.b9 transport-belt -2,31 net=line2/0/ore
-e ~line2/0/ore/i7.b10 transport-belt -2,30 net=line2/0/ore
-e ~line2/0/ore/i7.b11 transport-belt -2,29 net=line2/0/ore
-e ~line2/0/ore/i7.b12 transport-belt -2,28 net=line2/0/ore
-e ~line2/0/ore/i7.b13 transport-belt -2,27 net=line2/0/ore
-e ~line2/0/ore/i7.b14 transport-belt -2,20 net=line2/0/ore
-e ~line2/0/ore/i7.b15 transport-belt -2,19 net=line2/0/ore
-e ~line2/0/ore/i7.b16 transport-belt -2,18 E net=line2/0/ore
-e ~line2/0/ore/i7.b17 transport-belt -1,18 E net=line2/0/ore
-e ~line2/0/ore/i7.s0 splitter -3,32 E net=line2/0/ore
-e ~line2/0/ore/i7.u0 underground-belt -2,26 net=line2/0/ore ug=in
-e ~line2/0/ore/i7.u1 underground-belt -2,21 net=line2/0/ore ug=out
+e ~line2/0/ore/i7.b0 fast-transport-belt -5,36 net=line2/0/ore
+e ~line2/0/ore/i7.b1 fast-transport-belt -5,35 net=line2/0/ore
+e ~line2/0/ore/i7.b2 fast-transport-belt -5,34 net=line2/0/ore
+e ~line2/0/ore/i7.b3 fast-transport-belt -5,33 net=line2/0/ore
+e ~line2/0/ore/i7.b4 fast-transport-belt -5,32 E net=line2/0/ore
+e ~line2/0/ore/i7.b5 fast-transport-belt -4,32 E net=line2/0/ore
+e ~line2/0/ore/i7.b6 fast-transport-belt -2,32 E net=line2/0/ore
+e ~line2/0/ore/i7.b7 fast-transport-belt -1,32 net=line2/0/ore
+e ~line2/0/ore/i7.b8 fast-transport-belt -1,31 E net=line2/0/ore
+e ~line2/0/ore/i7.b9 fast-transport-belt -2,31 net=line2/0/ore
+e ~line2/0/ore/i7.b10 fast-transport-belt -2,30 net=line2/0/ore
+e ~line2/0/ore/i7.b11 fast-transport-belt -2,29 net=line2/0/ore
+e ~line2/0/ore/i7.b12 fast-transport-belt -2,28 net=line2/0/ore
+e ~line2/0/ore/i7.b13 fast-transport-belt -2,27 net=line2/0/ore
+e ~line2/0/ore/i7.b14 fast-transport-belt -2,20 net=line2/0/ore
+e ~line2/0/ore/i7.b15 fast-transport-belt -2,19 net=line2/0/ore
+e ~line2/0/ore/i7.b16 fast-transport-belt -2,18 E net=line2/0/ore
+e ~line2/0/ore/i7.b17 fast-transport-belt -1,18 E net=line2/0/ore
+e ~line2/0/ore/i7.s0 fast-splitter -3,32 E net=line2/0/ore
+e ~line2/0/ore/i7.u0 fast-underground-belt -2,26 net=line2/0/ore ug=in
+e ~line2/0/ore/i7.u1 fast-underground-belt -2,21 net=line2/0/ore ug=out
 e ~ore2/i7.b0 fast-transport-belt -4,-18 S net=ore2
 e ~ore2/i7.b1 fast-transport-belt -4,-17 S net=ore2
 e ~ore2/i7.b2 fast-transport-belt -4,-4 E net=ore2

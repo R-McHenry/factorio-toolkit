@@ -1,0 +1,6 @@
+import RedTrio, GearCell from "cells.fk"
+port src: in iron-plate @(30, 3, e) rate=5/s
+t = RedTrio<entity=assembling-machine-2, boost=[]> @(0, 0)
+sg = Stack<cell=GearCell, n=3, entity=assembling-machine-2, boost=[], along=g_in> @(9, 0)
+net iron: src -> t.iron
+net gears: sg[0].g_out -> t.g_in

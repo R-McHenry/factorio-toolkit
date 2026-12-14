@@ -321,8 +321,12 @@ def alter(design, path, **fields):
 def seed(design, net, entities):
     """These pieces stand, and the toolkit completes the route around them (S4): the script call
     with the meaning of the ``seed`` line. ``entities`` are ``Entity`` values in the design's
-    node, or entity lines."""
-    _net(design, net)
+    node, or entity lines. A piece two nets share (the belt of a lane pair, H4) is seeded under
+    both, ``net`` written ``a|b`` as the layout names it: it stands for both nets."""
+    # TEST: S4 H4 tests/test_design_p44_seed_pair.py a lane pair's piece is seeded under a|b and
+    #       stands as both nets' piece
+    for n in str(net).split("|"):
+        _net(design, n)
     from ..layout.text import parse_entity_line
     new = []
     for e in entities:

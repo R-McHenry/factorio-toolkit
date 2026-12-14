@@ -242,7 +242,7 @@ u = U @(0, 0)
             self.assertIsInstance(v, Scoped)
         e = Effort()
         self.assertIsInstance(e.inserters, tuple)
-        self.assertIsInstance(e.tier, tuple)
+        self.assertIsInstance(e.tier, str)
         self.assertIsInstance(Options().keep_off, frozenset)
 
     def test_P2_inserters_asked_by_the_script_are_the_only_kinds_laid(self):
@@ -266,17 +266,30 @@ u = U @(0, 0)
         basic = route(d, options=effort(inserters=("inserter",)))
         self.assertGreater(counts(basic.layout)["inserter"], hands[1])
 
-    def test_P2_retier_picks_the_slowest_tier_that_carries_the_ask(self):
-        for rate, tier in (("5/s", "transport-belt"), ("12/s", "transport-belt"),
-                           ("20/s", "fast-transport-belt"), ("40/s", "express-transport-belt")):
-            d = design(EDGES.replace("RATE", rate))
-            r = route(d, options=effort(tier=TIERS))
-            self.assertEqual(set(counts(r.layout)), {tier}, rate)
-            self.assertTrue(judge(d, r.layout).verdict.complete, rate)
-        # only the express tier allowed beyond the lowest: 20/s takes it
+    def test_P2_every_new_piece_is_the_named_tier_whatever_the_ask(self):
+        # card 0026: the script names the tier; the router picks none (the slowest that carries
+        # was picked before)
+        for rate in ("5/s", "12/s"):
+            for tier in ("transport-belt", "fast-transport-belt", "express-transport-belt"):
+                d = design(EDGES.replace("RATE", rate))
+                r = route(d, options=effort(tier=tier))
+                self.assertEqual(set(counts(r.layout)), {tier}, (rate, tier))
+                self.assertTrue(judge(d, r.layout).verdict.complete, (rate, tier))
+        # 20/s at the named yellow: laid yellow, short; at red, complete
         d = design(EDGES.replace("RATE", "20/s"))
-        r = route(d, options=effort(tier=("express-transport-belt",)))
-        self.assertEqual(set(counts(r.layout)), {"express-transport-belt"})
+        r = route(d, options=effort(tier="transport-belt"))
+        self.assertEqual(set(counts(r.layout)), {"transport-belt"})
+        self.assertFalse(judge(d, r.layout).verdict.complete)
+        r = route(d, options=effort(tier="fast-transport-belt"))
+        self.assertEqual(set(counts(r.layout)), {"fast-transport-belt"})
+        self.assertTrue(judge(d, r.layout).verdict.complete)
+
+    def test_P2_a_list_of_tiers_is_misuse_naming_the_setting(self):
+        from fk.report import Misuse
+        with self.assertRaises(Misuse) as got:
+            Effort(tier=TIERS)
+        self.assertIn("Effort.tier", str(got.exception))
+        self.assertIn("one belt tier", str(got.exception))
 
     def test_P2_unasked_the_lowest_tier_only(self):
         d = design(EDGES.replace("RATE", "20/s"))
@@ -299,7 +312,7 @@ net n: a.take rate=1/s -> b.fill rate=1/s
         r = route(d)
         self.assertTrue(r.failures())
         j = judge(d, r.layout, routed=r, options=Options(effort=Scoped(Effort(
-            lanes=True, ground=True, width=True, tier=TIERS))))
+            lanes=True, ground=True, width=True, tier="express-transport-belt"))))
         self.assertNotEqual(j.of("n").cls, LIMITED, j.lines)
         j = judge(d, r.layout, routed=r, options=Options())
         self.assertNotIn("effort.lanes", j.of("n").bound, j.lines)

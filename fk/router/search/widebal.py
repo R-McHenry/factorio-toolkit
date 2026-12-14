@@ -4,7 +4,7 @@ A net too big for one belt is several belts (N2). Under ``any`` each belt may jo
 of the drivers to its own share of the consumers (``ribbons``). Under the default reach every
 driver reaches every consumer (N3), so the belts are joined: the drivers are gathered in groups,
 one belt per group, into the inputs of a balancer from the measured facts
-(``fk/facts/data/balancers``: b2, b4, b8, throughput-unlimited first, then the small ones), and the
+(``fk/facts/data/balancers``: b2, b4, b8, the small ones first, card 0031), and the
 balancer's outputs are dealt out, one belt per group of consumers. Every input reaches every output
 through its splitters, so every driver reaches every consumer, and the judge's lane graph sees it
 so (splitters are carriers like belts).
@@ -258,10 +258,27 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
 
 
 def size_of(summary):
-    """The balancer size a laying's summary line names (``balancer  net: b4...``), or None."""
+    """The balancer a laying's summary line names (``balancer  net: b4...``) as its rank in the
+    order the balancers are tried (``RANKS``): its size for the small one (or the only one, b2),
+    its size and a half for the throughput-unlimited one of a size that has a small one; or
+    None."""
     import re
-    m = re.match(r"balancer\s+\S+: b(\d+)", summary or "")
-    return int(m[1]) if m else None
+    m = re.match(r"balancer\s+\S+: b(\d+)(\S*)", summary or "")
+    if not m:
+        return None
+    n = int(m[1])
+    return n if "-small" in m[2] or n == 2 else n + 0.5
+
+
+#: N3 (card 0031): the balancers in the order they are tried: each size's small one (fewest
+#: splitters) first, its throughput-unlimited one only where the small one finds no place or the
+#: judge finds its laying short (``unit._search`` asks for the next rank)
+RANKS = (2, 4, 4.5, 8, 8.5)
+
+
+def rank_text(rank):
+    """A rank of ``RANKS`` in words: ``4``, ``4 (throughput unlimited)``."""
+    return f"{int(rank)}" + (" (throughput unlimited)" if rank != int(rank) else "")
 
 
 def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset(), *,
@@ -294,7 +311,7 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
     least = (getattr(flat, "_bal_min", None) or {}).get(net, 0)
     plans, refused = [], []
     for s in SIZES:
-        if s < belts or s < least:
+        if s < belts or s < int(least):
             continue
         n_in, n_out = min(s, ndrv), min(s, ncons)
         dgroups, cgroups, dpts, cpts, total = _deal(flat, fn, job, n_in, n_out)
@@ -321,8 +338,10 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
         if spent[0] >= _ROUTES:
             break
         variants = []
-        for small in (False, True):
-            if small and size == 2:
+        # N3 (card 0031): the small one first; the throughput-unlimited one where it finds no
+        # place, or alone where the judge found the small one's laying short (rank size + 0.5)
+        for small in (True, False):
+            if small and (size == 2 or least == size + 0.5):
                 continue
             rows = template(size, small, mix)
             if rows is not None:

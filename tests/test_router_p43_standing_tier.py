@@ -36,11 +36,11 @@ class StandingTier(unittest.TestCase):
 
     def test_P2_a_kept_line_asked_more_stays_its_tier_and_says_it_is_short(self):
         d1 = design(LINE.replace("RATE", "12"), head=False)
-        first = route(d1, options=opts(()))
+        first = route(d1, options=opts(""))
         before = {e.key: (e.name, first.layout.xy(e)) for e in first.layout.route_of("n")}
         d2 = design(LINE.replace("RATE", "25"), head=False)
         t = asks(d2)
-        o = opts(("fast-transport-belt",))
+        o = opts("fast-transport-belt")
         r = route(d2, st.standing_layout(d2, first.layout), t, options=o)
         after = {e.key: (e.name, r.layout.xy(e)) for e in r.layout.route_of("n")}
         self.assertEqual(after, before)

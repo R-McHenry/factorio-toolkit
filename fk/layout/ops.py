@@ -11,7 +11,7 @@ from ..report import Misuse
 from .record import Layout, Entity, InstRec, WireRec, owner_kind, key_owner
 from .text import split_end, sort_wires, natural_key
 
-__all__ = ["paste", "turned", "select", "merge"]
+__all__ = ["paste", "paste_routes", "turned", "select", "merge"]
 
 #: the attributes that name nets (a lane pair ``a|b`` names two)
 _NET_ATTRS = ("net", "host")
@@ -87,7 +87,32 @@ def _add_all(into: Layout, entities, insts, nets, covers, wires, what, area=None
         wires=sort_wires(tuple(into.wires) + tuple(wires)))
 
 
-def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = ""):
+def _group_namer(design, prefix):
+    """(name of a net, key of a route piece) functions for a layout pasted under ``prefix`` into
+    ``design`` (B9, pass 44): a net of the pasted layout is ``prefix/net`` in the design, and its
+    route pieces are named by the group the design's router reads that net in (its joined net,
+    J7), so they stand as that net's own pieces. A key is ``~<groups>/<prefix>.<old owner>.<n>``
+    (dots for slashes), unique however many copies and nets one group holds."""
+    from ..router.standing import net_names_of
+    groups = net_names_of(design)
+    put = _named(prefix)
+
+    def name(n):
+        p = put(n)
+        return groups.get(p, p)
+
+    def key(k):
+        owner = key_owner(k)
+        if owner_kind(owner) != "net":
+            return _rekey(k, put)
+        local = k[len(owner) + 1:]
+        new = "~" + _NAMES.sub(lambda m: name(m.group()), owner[1:])
+        tag = re.sub(r"[/|+]", ".", f"{prefix}.{owner[1:]}" if prefix else owner[1:])
+        return f"{new}/{tag}.{local}"
+    return name, key
+
+
+def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = "", design=None):
     """``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on
     cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its
     direction adds (G18); an instance's origin moves the same way and its turn adds. With a
@@ -96,15 +121,25 @@ def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = ""):
     their names and join. A key or an instance both layouts have is ``Misuse``.
 
     The new records are computed from ``Transform(x, y, rot)``, the transform of a child node
-    placed at ``@(x, y, rot r)`` in ``into.node``, so no node is added to ``into``'s tree."""
+    placed at ``@(x, y, rot r)`` in ``into.node``, so no node is added to ``into``'s tree.
+
+    ``design`` (B9, pass 44: a layout routed for a module alone, pasted at a copy of it): the
+    design ``into`` is of. The route pieces are then named by the nets the design's router reads
+    for that copy's parts (their joined nets, J7), lane pairs' pieces by both, so the router
+    reads them as those nets' standing routes; any turn (G26)."""
+    # TEST: B9 G26 tests/test_router_p44_hierarchy.py pieces pasted with design= at each turn are
+    #       named by the outer design's groups and kept by the router
     dst, src = _need_node(into, "paste"), _need_node(layout, "paste")
     t = Transform(x, y, rot)
     name = _named(prefix)
+    rekey = (lambda k: _rekey(k, name))
+    if design is not None:
+        name, rekey = _group_namer(design, prefix)
     ents = {}
     for k, e in layout.entities.items():
-        nk = _rekey(k, name)
+        nk = rekey(k)
         attrs = e.attrs
-        if prefix:
+        if prefix or design is not None:
             attrs = tuple((a, _NAMES.sub(lambda m: name(m.group()), v) if a in _NET_ATTRS else v)
                           for a, v in attrs)
         ents[nk] = Entity(nk, e.name, _moved(e.piece, src, dst, t), attrs)
@@ -121,6 +156,26 @@ def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = ""):
     area = None if prefix else _area_moved(getattr(layout, "area", None), src, dst, t)
     return _add_all(into, ents, insts, [name(n) for n in layout.nets], layout.covers, wires,
                     "paste", area)
+
+
+def paste_routes(into, layout, design, path: str):
+    """The route pieces of ``layout`` (a module routed alone, ``fk.api.route_module``, in the
+    module's own frame) pasted into ``into`` at the copy ``path`` of ``design``: at that
+    instance's origin and turn (G17, G18, G26), named by the nets the design's router reads for
+    that copy's parts (``paste``'s ``design=``). Only route pieces come across: the copy's own
+    entities are the design's already. A path that names no instance is ``Misuse``."""
+    # TEST: B9 tests/test_router_p44_hierarchy.py the pasted pieces of every copy are the ones
+    #       the top-level route keeps
+    inst = design.instances.get(path)
+    if inst is None:
+        raise Misuse(f"paste_routes: {path!r} names no instance of the design")
+    routes = layout._replace(
+        entities={k: e for k, e in layout.entities.items() if owner_kind(key_owner(k)) == "net"},
+        insts={}, wires=(), covers=(), area=None,
+        nets=tuple(n for n in layout.nets))
+    t = design.root.find(f"{design.root.name}/{path}").to_world() \
+        if design.root is not None else inst.at
+    return paste(into, routes, t.x, t.y, t.rot, prefix=path, design=design)
 
 
 def stand_in(design, layout):

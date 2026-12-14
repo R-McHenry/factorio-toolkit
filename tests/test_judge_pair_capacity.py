@@ -95,35 +95,5 @@ class PairCapacity(unittest.TestCase):
             self.assertNotIn("can carry 12.2/s", line)
 
 
-class RouterLaneNeed(unittest.TestCase):
-    """P2/F1: the router's tier for a net on one lane of a belt reads that lane, by the plain
-    busy-lane bound (pass 37: each lane is a net of its own, so only its own drivers count)."""
-
-    def need(self, drivers):
-        from types import SimpleNamespace
-        from unittest import mock
-        from fk.design.model import DRIVER
-        from fk.router import tiers
-        g = SimpleNamespace(conns=[SimpleNamespace(role=DRIVER, items=(i,), figure=f)
-                                   for i, f in drivers])
-        with mock.patch.object(tiers, "group_lane", lambda d, gg: "L"):
-            return tiers._lane_need(object(), g)
-
-    def test_F1_P2_three_hands_onto_one_lane_need_their_sum(self):
-        # smelter-stack: three ore hands of 2.5/s: by the plain bound (a drop takes at most the
-        # room left) the lane must hold 7.5/s, a basic belt
-        self.assertAlmostEqual(self.need([("iron-ore", 2.5)] * 3), 7.5)
-
-    def test_F1_P2_hands_at_unequal_paces_need_their_sum(self):
-        # 2.5, 2.0 and 1.0/s onto one lane: the last drop needs its rate past the others' 3.0
-        from fk.facts import rates
-        got = self.need([("iron-ore", 2.5), ("iron-ore", 2.0), ("iron-ore", 1.0)])
-        self.assertAlmostEqual(got, rates.lane_room_for(2.5, 3.0))
-        self.assertAlmostEqual(got, 5.5)
-
-    def test_F1_P2_one_driver_alone_on_its_lane_needs_only_its_rate(self):
-        self.assertAlmostEqual(self.need([("iron-ore", 7.5)]), 7.5)
-
-
 if __name__ == "__main__":
     unittest.main()

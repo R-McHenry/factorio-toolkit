@@ -264,13 +264,19 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
         return ""
     # J3 P2: a faster tier and a second belt are each a setting; say every one of them that is
     # off and would carry more than the belt the toolkit may lay
-    tiers = tuple(effort.tier or ())
-    if tiers:
-        belt = max([belt] + [2 * rates.belt_lane_rate(t, cat) for t in tiers])
+    # (card 0026: the belt is the one tier the script named for the net, the lowest unnamed; a
+    # faster one existing in the catalog is the setting that is off)
+    tier = getattr(effort, "tier", "") or "transport-belt"
+    if cat.has_entity(tier) and cat.belt_throughput(tier):
+        belt = 2 * rates.belt_lane_rate(tier, cat)
+    faster = any(cat.has_entity(t) and cat.belt_throughput(t)
+                 and 2 * rates.belt_lane_rate(t, cat) > belt + 1e-9
+                 for t in ("fast-transport-belt", "express-transport-belt",
+                           "turbo-transport-belt"))
     if asked > belt:
         off = []
-        if not effort.tier:
-            off.append(("a belt tier above the lowest", "effort.tier"))
+        if faster:
+            off.append((f"a belt tier above {tier}", "effort.tier"))
         if not effort.width:
             off.append(("more than one belt", "effort.width"))
         if off:

@@ -28,8 +28,11 @@ import os
 import unittest
 
 from fk.router import lanes
+from fk.router.options import Effort, Options, Scoped
 
 
+EXPRESS = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
+                                       tier="express-transport-belt")))
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "corpus")
 
 
@@ -39,20 +42,21 @@ class ChainPU(unittest.TestCase):
     def setUpClass(cls):
         from fk import api
         from fk.corpus import entry as E
-        from fk.corpus.rounds import ROUNDS
         e = next(x for x in E.entries(ROOT) if x.name == "chain-puchain")
         api.force(research=e.research)
         d = api.elaborate(e.source)
         t = api.asks(d)
-        cls.r = api.route(d, api.standing_layout(d, None), t, options=ROUNDS[3])
-        cls.j = api.judge(d, cls.r.layout, t, routed=cls.r, options=ROUNDS[3])
+        # pass 44 (card 0026): the script names one tier; express, the old round 4's fastest
+        o = EXPRESS
+        cls.r = api.route(d, api.standing_layout(d, None), t, options=o)
+        cls.j = api.judge(d, cls.r.layout, t, routed=cls.r, options=o)
 
     @classmethod
     def tearDownClass(cls):
         from fk import force
         force.clear()
 
-    def test_F1_H1_the_line_routes_complete_at_round_four(self):
+    def test_F1_H1_the_line_routes_complete_with_express_named(self):
         """J1 by net (pass 38): every net is laid, connected and met, and nothing leaks: the red
         circuits left past the last cell stop at the tail's lane stop."""
         v = self.j.verdict
@@ -67,7 +71,8 @@ class ChainPU(unittest.TestCase):
         at = {lay.xy(e): e for e in lay.entities.values() if e.owner == "~out"}
         e = at.get((132, 0))
         self.assertIsNotNone(e)
-        self.assertEqual((e.name, e.attr("ug"), lay.dir(e)), ("underground-belt", "out", 4))
+        self.assertEqual((e.name, e.attr("ug"), lay.dir(e)),
+                         ("express-underground-belt", "out", 4))
 
     def test_F1_the_head_reaches_the_pair_belt(self):
         """F1: the head part's belts stand up to the PU belt's first tile, side-loaded onto its
@@ -106,8 +111,7 @@ class LineBringsItsLane(unittest.TestCase):
         ends = [(a, "a", ("electronic-circuit",)), (b, "b", ("electronic-circuit",)),
                 (k, "k", ("electronic-circuit",))]
         opts = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
-                                            tier=("fast-transport-belt",
-                                                  "express-transport-belt"))))
+                                            tier="express-transport-belt")))
         old = lanes._belt_end_loads
         lanes._belt_end_loads = lambda g, drivers, graph, cat: {
             id(a): [34.6, {"L"}], id(b): [34.6, {"L"}]}

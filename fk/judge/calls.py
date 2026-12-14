@@ -170,6 +170,62 @@ def net_carried(design, layout, table, net: str, *, catalog=None):
     return True, bool(jn.routed and jn.connected and not jn.leaks and jn.met)
 
 
+def part_carried(design, layout, table, unit: str, parts, *, catalog=None):
+    """Is the part of a joined net written inside module ``unit`` (its nets ``parts``) carried
+    by the pieces standing inside the module's area, read as the module judged alone (A8, J7:
+    the module's edge ports are its ends)? ``(loose, met, missing)``: ``loose``, every driver
+    reaches some consumer and every consumer is reached by some driver; ``met``, it connects at
+    its own reach, leaks nothing and meets its own asks; ``missing``, text naming what is not
+    reached or not met ("" where met). (None, None, "") when no net of ``unit`` holds the parts.
+    A reading for the router (S2, B9, pass 44): a pasted inside part that is carried is kept,
+    and the outside part ends at the module's ports. Nothing outside the area is read."""
+    # TEST: B9 S2 tests/test_router_p44_hierarchy.py a pasted inside part is carried; one with a
+    #       piece taken out is not, and its missing pair is named
+    cat = _catalog(catalog)
+    inst = design.instances.get(unit) if unit else None
+    want = set(parts)
+    whole = flatmod.flatten(design, layout, table, unit)
+    mine = flatmod.flatten(design, layout, table, unit, nets=want)
+    fn = next((n for n in mine.nets if want & set(n.parts)), None)
+    area_v = inst.area if inst is not None else (getattr(design, "area", None) if not unit
+                                                 else None)
+    if fn is None or (unit and area_v is None):
+        return None, None, ""
+    flat = dataclasses.replace(whole, nets=tuple(n for n in whole.nets
+                                                 if not want & set(n.parts)) + (fn,))
+    node = layout.node
+    lay = layout
+    if area_v is not None:
+        a = area_v.in_(node)
+        area = set(a.cells(node)) if not hasattr(a, "tuple") else {
+            (x, y) for x in range(a.tuple(node)[0], a.tuple(node)[2] + 1)
+            for y in range(a.tuple(node)[1], a.tuple(node)[3] + 1)}
+        inside = {k for k, e in layout.entities.items()
+                  if all(c in area for c in layout.cells(cat, e))}
+        lay = layout.with_entities(remove=[k for k in layout.entities if k not in inside])
+    flat = dataclasses.replace(flat, layout=lay)
+    g = carriersmod.graph(lay, cat)
+    lg = lanesmod.build(g, cat, flat)
+    ok, missing = reachmod.connected(lg, fn)
+    loose = ok or reachmod.connected(lg, dataclasses.replace(fn, reach="any", sushi=False))[0]
+    # leaks are read on the whole joined net (J1: a drop into a machine another part of the
+    # same net feeds, through the player's belt, is no leak of this part)
+    wflat = dataclasses.replace(whole, layout=lay)
+    leakmap = leaksmod.leaks(lanesmod.build(g, cat, wflat), wflat)
+    _rows, jn, _fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), None, None,
+                            carriersmod.long_pipes(g, cat), quick=True)
+    met = bool(jn.routed and jn.connected and not jn.leaks and jn.met)
+    text = ""
+    if not met:
+        if missing:
+            text = "; ".join(f"{d} -> {c}: {w}" for d, c, w in missing[:4])
+        elif jn.leaks:
+            text = "it leaks: " + "; ".join(jn.leaks[:2])
+        else:
+            text = jn.reason or f"can carry {jn.got:g}/s of {jn.asked:g}/s"
+    return bool(loose), met, text
+
+
 def ends(design, layout, table=None, *, catalog=None) -> Ends:
     """Find every end and report it (E1)."""
     cat = _catalog(catalog)

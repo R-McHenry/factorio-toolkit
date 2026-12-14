@@ -186,13 +186,15 @@ Rails are not covered.
 - **N2.** A net is carried by route pieces: belts, undergrounds, splitters and inserters for
   items, pipes for fluid. An inserter is a route piece like a belt. A net whose flow is more
   than one lane carries takes as many lanes, and belts, as its flow needs: the width is its
-  total over what one belt of the fastest tier allowed carries, rounded up. The drivers gathered
-  onto one belt fill its two lanes evenly.
+  total over what one belt of the tier it is laid at (P2) carries, rounded up. The drivers
+  gathered onto one belt fill its two lanes evenly.
 - **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
   `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
   consumer; a net of more than one belt under it has its belts joined by a balancer, tried from
   the smallest size that holds them, the first whose laying the judge finds meeting every ask
-  kept, else the next size laid. Under `any`, how much carrier a driver is counted to bring when
+  kept, else the next size laid. At each size the small balancer (the fewest splitters) is
+  tried first and kept where it lays and the judge finds every ask met; the throughput-unlimited
+  one is laid only where the small one finds no place or is judged short. Under `any`, how much carrier a driver is counted to bring when
   the net is sized is read from what stands: a belt end loaded on both lanes is a belt, and a
   belt end loaded on one lane, or a hand, is a lane.
 - **N4.** Every promise in parts 5 to 8 holds for every net, whatever carries it. The player
@@ -307,9 +309,17 @@ Rails are not covered.
   kiss): first by the loosest reach, every driver reaching some consumer and every consumer
   reached by some driver, then as the judge grades the net. A net so carried gets nothing laid,
   is recorded as routed with no new piece, and is never failed for want of a way nor refused on
-  its width.
+  its width. A part of a joined net inside a module that states an area, whose pieces stand
+  (the module's routes pasted there) and reach its ports, is read by the judge alone, its
+  ports as its ends: where it connects, leaks nothing and meets its own asks, it is kept as it
+  stands, nothing laid there and nothing taken up, and the part outside ends at the module's
+  port cell and lane and meets it there; the net stays one joined net (J7). Where it does not
+  reach its port or is not carried, a finding names the module and what is missing, and that
+  part is laid as any other.
 - **S3.** The player's pieces are never moved, changed or removed by the toolkit. If a net
-  falls short because of them, that is judged and reported.
+  falls short because of them, that is judged and reported. A hand of the player's that takes from a belt
+  line of another net is no way into its machine for a net the router lays: the router lays a
+  hand of its own.
 - **S4.** The player has two words, each available in source and as a script call with the same
   meaning. - **seed**: these pieces stand, and the toolkit completes the route around them. -
   **unroute**: discard the route. An underground piece given as a seed without its `ug=` word is
@@ -338,7 +348,8 @@ Rails are not covered.
   them meeting its asks, and is laid again only where they do not. The judge reads only the
   layout as it stands.
 - **H3.** The player can turn sharing off for a net, a module or a build, in the build script.
-- **H4.** A seeded piece on a shared belt is fixed for both nets.
+- **H4.** A seeded piece on a shared belt is fixed for both nets. A piece two nets share is
+  seeded under both, written `a|b` as the layout names it.
 
 ## 9. Reuse
 
@@ -385,7 +396,11 @@ Rails are not covered.
 - **B9.** The router and the judge can be called for a whole build, for one unit, and for one
   net. A whole build's routes are the calls for each unit in turn, innermost first, each on the
   layout the call before returned and given the unit records the calls before returned: the
-  same routes, failures, unit keys and hulls.
+  same routes, failures, unit keys and hulls. A build script may route one module kind alone,
+  with given parameters, in its own frame, its edge ports the ends of its nets and its asks its
+  own, and paste that module's routes at each copy of it, at any turn: the pasted pieces are
+  named by the nets the outer design's router reads for that copy's parts (its joined nets), so
+  the top level's route keeps them as standing (S2).
 - **B10.** Each check is a call. The script chooses which checks run. A script's own findings
   appear in the same report and verdict as the toolkit's.
 - **B11.** Step data can be searched by net, role, kind, area and instance path.
@@ -481,10 +496,16 @@ Rails are not covered.
     connections (A5), the net out of it is supplied what the nets in supply, and a connection
     short of its figure is named with the net it is written in.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
-  kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks in the
-  build script, for a build, a module or a net. The router never changes the tier of a piece
-  that stood before it (the player's, a kept route's), and the pieces it lays new for a net are
-  never below the tier the net's standing pieces are, within the tiers allowed. A kept route that
+  kinds of effort (lanes, ground, width) are tried only when the player asks in the build
+  script, for a build, a module or a net. The belt tier is not tried: the build script names the
+  one tier a net is laid at, for a build, a module or a net, and the lowest tier is laid where it
+  names none. The pieces the router lays new for a net, its belts, undergrounds and splitters,
+  are of that tier, and its width follows from that tier and its ask (N2); the router picks no
+  tier, and a faster one is only ever the script's choice. A setting that names more than one
+  tier is refused as a misuse of the call. The router never changes the tier of a piece that
+  stood before it (the player's, a kept route's), and the pieces it lays new for a net are never
+  below the tier the net's standing pieces are: where the named tier is below it, the new pieces
+  are laid at the standing tier and the route's record says so. A kept route that
   cannot carry its ask at its standing tier stands as it was and is reported short at that tier;
   a faster tier is the build script's to give, by a patch naming its cells. A net is laid once:
   one the judge then finds short is reported, not laid again, and more effort is the build
@@ -823,6 +844,9 @@ poles, roboports and beacons.
   port whole is an error.
   A module's `in` port and `out` port may stand on one edge, one facing in and one facing out
   (the west edge of a cell is the east edge of the cell to its west, G16): they kiss.
+  When a module states an area, its edge ports are on the edge of that area to be reachable
+  (M14): an edge port whose edge is not on the area's boundary is a finding naming the module,
+  the port and its cell and side, saying it cannot be reached from outside the module.
 - **M17.** A cell port is the filled rectangle of a module's cells, a machine's own cells where
   it stands on one; a single cell is one. An inserter outside the module takes from one of
   those cells or drops into one. The router lays that inserter as it lays any route piece (N2).

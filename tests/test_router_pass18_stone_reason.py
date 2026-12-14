@@ -57,8 +57,14 @@ class StoneLaid(unittest.TestCase):
         api.force(research=e.research)
         d = api.elaborate(e.source)
         t = api.asks(d)
-        cls.r = api.route(d, api.standing_layout(d, None), t, options=ROUNDS[3])
-        cls.j = api.judge(d, cls.r.layout, t, routed=cls.r, options=ROUNDS[3])
+        # pass 44 (card 0026): one tier named; express, the old round 4's fastest (red gives
+        # fe_ two belts, which its one port cannot start)
+        from fk.router.options import Effort, Options, Scoped
+        o = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
+                                         tier="express-transport-belt")))
+        del ROUNDS
+        cls.r = api.route(d, api.standing_layout(d, None), t, options=o)
+        cls.j = api.judge(d, cls.r.layout, t, routed=cls.r, options=o)
 
     @classmethod
     def tearDownClass(cls):

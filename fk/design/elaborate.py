@@ -1006,6 +1006,52 @@ class _Elab:
                           "is named by a net", cells[0][1], warning=True)
 
 
+    def off_edge(self, top_area=None):
+        """M16 (pass 44, the owner): a module that states an area is reached from outside only
+        across its boundary (M14 blocks the outside to its inside part): an edge port whose
+        edge is not on that boundary is a finding naming the module kind, the port and its cell
+        and side, one for each kind and port. A module with no stated area (a merge) and a cells
+        port are exempt; so is an unpinned port (its edge is chosen on the area's side)."""
+        # TEST: M16 tests/test_design_p44_port_edge.py a port inside a module's box is a finding;
+        #       one on its boundary, one of a module with no area and a cells port are not
+        from ..geom import cells as C
+        seen = set()
+        for pp, port in sorted(self.ports.items()):
+            if port.kind != M.EDGE or port.edge is None:
+                continue
+            if port.instance:
+                inst = self.instances.get(port.instance)
+                area, kind = (inst.area, inst.of) if inst is not None else (None, "")
+            else:
+                area, kind = top_area, self.root.name
+            if area is None:
+                continue
+            try:
+                a = area.in_(self.root)
+                cells = set(C.box_cells(a.tuple(self.root))) if hasattr(a, "tuple") \
+                    else set(a.cells(self.root))
+                (x, y), side = port.edge.in_(self.root).at(self.root)
+            except Exception:                       # noqa: BLE001 - an edge in no node of the tree
+                continue
+            dx, dy = C.side_step(side)
+            if (x, y) in cells and (x + dx, y + dy) not in cells:
+                continue
+            if (kind, port.name) in seen:
+                continue
+            seen.add((kind, port.name))
+            try:
+                own = port.edge.in_(self.root.find(f"{self.root.name}/{port.instance}")
+                                    if port.instance else self.root)
+                (lx, ly), lside = own.at(own.node)
+            except Exception:                       # noqa: BLE001
+                (lx, ly), lside = (x, y), side
+            self.find("port-off-edge", f"{kind}.{port.name}",
+                      f"the edge port {port.name} of {kind} is the {lside} edge of its cell "
+                      f"{lx},{ly}, which is not on the boundary of the module's stated area: it "
+                      "cannot be reached from outside the module (M14, M16)", port.line,
+                      warning=True,
+                      advice="put the port on the edge of the module's box")
+
 
 def _filled(cells) -> bool:
     """Do ``cells`` fill the rectangle that bounds them (M17)? One cell does."""
@@ -1049,13 +1095,22 @@ def join_nets(nets, ports, instances) -> dict:
     return {n: top(n) for n in nets}
 
 
-def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
+def elaborate(source, params: dict | None = None, *, catalog=None,
+              module: str | None = None) -> M.Design:
     """Source -> ``Design``.
 
     ``source`` is a path to a ``.fk`` file or a ``fk.design.source.Source``. ``params`` gives
     values to the top file's parameters (M8, M11); the ratio calculator may have filled them
     (K24). ``catalog`` is the game's data (default: the supported game's).
+
+    ``module`` (B9, pass 44): the name of a module kind the top file can name (its own, or one
+    it imports, or a ``kind`` line naming one); the design is then that module alone, its body
+    the top level in the module's own frame, its stated area the design's box, its edge ports the
+    design's ports, ``params`` its parameters (as an instance would give them, M8). A build
+    script routes a module alone this way and pastes the result at each copy.
     """
+    # TEST: B9 tests/test_router_p44_hierarchy.py a module elaborated alone has its ports, nets
+    #       and box in its own frame, its parameters given
     # TEST: R1 the design holds what was declared and no cell, piece or inserter the player did not write
     # TEST: R3 nothing procedural is accepted in source
     # TEST: R4 a setting written on the player's own entity is on that entity in Design.layout
@@ -1085,6 +1140,14 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     el = _Elab(src, cat)
     top = src.files[src.top].top or S.Module(os.path.basename(src.top))
     name = os.path.splitext(os.path.basename(src.top))[0]
+    topfile = src.top
+    if module is not None:
+        from ..report import Misuse
+        base, mfile, mod, _args = el.resolve_kind(module, {}, src.scopes[src.top])
+        if base != "module" or mod is None:
+            raise Misuse(f"elaborate: {module!r} is not a module the file {src.top} can name",
+                         advice="name a module kind the file defines or imports")
+        top, topfile, name = mod, mfile, mod.name
     el.root = Node(name)
     given = dict(params or {})
     env = {}
@@ -1093,19 +1156,19 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
             env[p.name] = given.pop(p.name)
         elif p.has_default:
             env[p.name] = el.value(p.default, env, f"${p.name}", p.line,
-                                   file=src.top)
+                                   file=topfile)
         else:
             env[p.name] = X.Unset((p.name,))
             el.find("unset-param", f"${p.name}", "the parameter has no default and the build "
-                    "script gave no value", p.line, src.top,
+                    "script gave no value", p.line, topfile,
                     advice=f'elaborate(source, params={{"{p.name}": ...}})')
         el.values.append(X.Value(f"${p.name}", "", _plain(env[p.name]), p.line))            # M12
     for k in given:
-        el.find("no-param", f"${k}", "the file declares no such parameter", 0, src.top)
-    if src.files[src.top].data is not None:
+        el.find("no-param", f"${k}", "the file declares no such parameter", 0, topfile)
+    if module is None and src.files[src.top].data is not None:
         el.data[""] = el.value(src.files[src.top].data, env)
-    area = el.area(top.area, env, el.root, name, src.top)
-    el.module(top, src.top, "", el.root, env)
+    area = el.area(top.area, env, el.root, name, topfile)
+    el.module(top, topfile, "", el.root, env)
     if ".power" not in el.ports:
         el.ports[".power"] = M.Port(".power", M.POWER, "", "power")               # M19
     el.on_machines(Layout(name=name, node=el.root, entities=dict(el.entities)))
@@ -1115,6 +1178,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     el.sushi()
     el.buffers()
     el.unmated()
+    el.off_edge(area)
 
     # power (M19, M26)
     power_nets, power, found = powermod.assign(el.instances, el.ports, el.power_lines)

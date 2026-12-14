@@ -18,7 +18,7 @@ from . import timing
 from .readings import judge_net, net_met
 from .tiers import retier
 from . import answer
-from .problem import pose
+from .problem import pose, taken_up
 
 
 def _riders_kept(design, layout, table, catalog, plan, new, recs, found):
@@ -116,7 +116,7 @@ def _shortfall(judged, net):
 
 
 def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, new, recs,
-                found, stop, progress, bal_min=None):
+                found, stop, progress, bal_min=None, car=None):
     """F1, P2: a net the judge says is short at a driver end is laid once more with that end's
     hands sized for its figure over what the end could carry (more hands; where the effort
     allows, another lane or belt is the search's to find). Under the plain bound of
@@ -148,8 +148,17 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
         gs2 = [g for g in gs if g.name == net]
         if not gs2:
             continue
-        base = out_new.with_entities(remove=[e.key for e in out_new.route_of(net)
-                                             if e.owned_by != "player"])
+        gone = taken_up(out_new, [net], car)
+        # U1 S2 (pass 44, the coordinator's finding on bay-pubay round 1): a piece the net
+        # shares with another net (a lane pair's belt) is that net's too: laying this one again
+        # alone took it from its partner, which was left routed with no piece and no reason.
+        # Such a net is not laid again here
+        # TEST: S2 tests/test_router_p44_named_tier.py bay-pubay round 1: every routed net
+        #       has its pieces, every refused net its reason
+        if any(len(answer._owner_nets(out_new.entities[k].owner)) > 1 for k in gone):
+            timing.note(f"busy_again {net}: shares pieces with a partner, not laid again")
+            continue
+        base = out_new.with_entities(remove=gone)
         plan2 = None if plan is None else st.Plan(
             layout=base, nets=tuple((n, st.FRESH if n == net else w, why)
                                     for n, w, why in plan.nets))

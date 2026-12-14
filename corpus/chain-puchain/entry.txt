@@ -34,9 +34,11 @@
 # layout), score 0.0% (least share) (as stored, 0.0%).
 source design.fk
 research all
+round 5
 game 2.1.27
 digest 1222362ae9776275
 own .chips 2.25
 score .chips 0
 reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
 reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)
+reason 2026-12-13 | its round none -> 5 | pass 44 (card 0026 and the coordinator): round 4 names red, round 5 names express; routed offline, the first complete round is now 5 (was none); the stored layout and score are as they were (not re-measured)

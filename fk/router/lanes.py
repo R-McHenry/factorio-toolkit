@@ -12,9 +12,8 @@ from __future__ import annotations
 import math
 
 from ..design.model import DRIVER, EDGE
-from ..layout.record import owner_kind
 from .problem import NetSpec
-from .ends import _Carrier, _flat, _reach, _reduce
+from .ends import _reach
 
 
 def group_lane(design, g):
@@ -257,13 +256,13 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
     """{id(driver conn): "L" | "R", "L": share, "R": share} for a net to be laid lane by lane, or
     None (F1, P2, decided here). The net's drivers are belts that each carry its one item on one
     lane only (a line of furnaces whose hands drop on the far lane of its belt), and their sum is
-    more than one lane of the fastest belt the effort allows: joined by the search as one
+    more than one lane of the belt the script named (P2): joined by the search as one
     net, the lines are side-loaded onto one lane, which carries a lane's worth (bay-ldsbay's two
     copper lines: 27.8/s asked, 15/s on a fast lane). Laid as a lane pair of two nets of the same
     item instead, each line keeps a lane of its own to the consumers. Each driver goes to the
     lighter lane, largest first; every lane must hold what its lines bring. Only where choosing
     lanes is in the effort (P2), the item is one, and the net's ports state no lanes. ``lines=1``
-    (``retier``) reads a single line too: its lane is its room; its result holds only "load"."""
+    reads a single line too: its lane is its room; its result holds only "load"."""
     # TEST: F1 P2 tests/test_router_pass18_lane_merge.py
     eff = options.effort.of(g.name, g.scope)
     if not eff.lanes or g.fluid or getattr(g, "sushi", False):
@@ -272,11 +271,11 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
     drivers = [(c, k) for c, k, _its in ends if c.role == DRIVER]
     if len(items) != 1 or len(drivers) < lines or any(id(c) not in belt_ends for c, _k in drivers):
         return None
-    top = _top_rate(cat, eff) / 2.0
-    low = cat.belt_throughput(_tiers(cat, eff)[0]) / 2.0
+    # P2 (card 0026): one lane of the belt the script named for the net
+    top = low = named_rate(cat, eff) / 2.0
     total = g.total or 0.0
     if total <= low * (1 + 1e-6):
-        return None                             # one lane of the lowest tier holds it all
+        return None                             # one lane of the named tier holds it all
     load = _belt_end_loads(g, drivers, graph, cat)
     if load is None:
         return None
@@ -308,40 +307,6 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
     out["L"], out["R"] = side["L"] / both, side["R"] / both
     out["load"] = {ln: min(v, total) for ln, v in side.items()}
     return out
-
-
-def _lines_lane_need(design, layout, g, options, cat):
-    """What the fuller lane must carry where group ``g`` is laid lane by lane
-    (``_driver_lanes``, read again from the laid layout for ``retier``), or None: the most a
-    lane's lines bring, at most the net's total (P2, F1). Each line keeps its own lane, so the
-    lane, not the belt, is its room: two rail makers of 9.5/s each on one belt asked 14.4/s in all
-    need a fast belt, not a yellow one."""
-    from ..judge import carriers as carriersmod
-    if design is None or group_lane(design, g) is not None:
-        return None
-    eff = options.effort.of(g.name, g.scope)
-    if not eff.lanes:
-        return None
-    base = layout.with_entities(remove=[k for k, e in layout.entities.items()
-                                        if owner_kind(e.owner) == "net"
-                                        and e.owned_by != "player"])
-    graph = carriersmod.graph(base, cat)
-    cellsets = {}
-    for e in base.entities.values():
-        for c in base.cells(cat, e):
-            cellsets.setdefault(c, e)
-    reduced, _j = _reduce(g, graph, base, cat, cellsets)
-    ends, belt_ends = [], set()
-    for c in reduced:
-        if isinstance(c, _Carrier):
-            ends.append((c.conn, c.entity.key, c.items))
-            belt_ends.add(id(c.conn))
-        else:
-            ends.append((c, None, tuple(_flat(c.items))))
-            if c.edge is not None and not (c.fluid or g.fluid):
-                belt_ends.add(id(c))
-    split = _driver_lanes(design, g, ends, belt_ends, graph, base, cat, options, lines=1)
-    return max(split["load"].values()) if split else None
 
 
 def _patched(car, net):
@@ -415,7 +380,8 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
                               + " end of the net could be placed")
         return
     eff = options.effort.of(g.name, g.scope)
-    lane_rate = _top_rate(cat, eff) / 2.0
+    # N2 P2 (card 0026): the width is the ask over one belt of the named tier
+    lane_rate = named_rate(cat, eff) / 2.0
     lane = group_lane(design, g)
     if split:
         lane_names = {"L": g.name, "R": g.name}
@@ -453,9 +419,9 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
                 one = g.total * (1.0 - whole)
                 fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)),
                                    int(math.ceil(one / lane_rate - 1e-9)))
-            # P2: the belts are dealt out at the lane of the fastest tier the effort allows,
-            # the tier the width was reckoned at (``retier`` lays it); the search's
-            # own lane is the lowest tier's
+            # P2: the belts are dealt out at the lane of the tier the script named, the
+            # tier the width was reckoned at (``retier`` lays it); the search's own lane is
+            # the lowest tier's
             fn.lane_cap = lane_rate
         if eff.lanes:
             lns = {c.lane for c in g.conns if c.lane}
@@ -477,4 +443,4 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
 
 
 # at the end: the tiers read the lane policy, and the lane policy reads the tiers
-from .tiers import _lane_cap_of, _tiers, _top_rate  # noqa: E402
+from .tiers import _lane_cap_of, named_rate  # noqa: E402

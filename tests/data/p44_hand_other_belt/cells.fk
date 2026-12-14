@@ -1,0 +1,210 @@
+# The cells of the story (iron.fk). Each is a module of the player's own carriers around
+# machines; the nets inside say what the belts carry, so the judge sees one net along a Stack.
+
+# Two electric drills facing one belt tile from either side; the belt runs west to east. A
+# Stack of these is a line of drills on one belt, each drill on its own lane. The cell is one
+# longer than the drills, which leaves the power cover a free cell between pairs.
+module DrillPair<item = iron-ore> box (-1, -3) (2, 3) {
+  c = Literal<file="ents/drill_pair.ent", item=$item> @(0, 0)
+  port north: out $item @cells box (-1, -3) (1, -1)
+  port south: out $item @cells box (-1, 1) (1, 3)
+  port p_in: in $item @(-1, 0, w)
+  port p_out: out $item @(2, 0, e)
+  net p: p_in, north, south -> p_out
+}
+
+# One drill column: a line of pairs north of the collector and one south of it, each flowing
+# to the collector, so the north line loads its north lane and the south line its south lane.
+# The collector runs west to east. A Stack of columns grows along c_in, upstream, so the ore
+# leaves by cell 0 wherever the field has grown to.
+module DrillColumn<drills = 2, item = iron-ore, belt = transport-belt> {
+  c = Literal<file="ents/collector.ent", belt=$belt> @(0, 0)
+  up = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 1 - 4 * $drills, rot 1)
+  down = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 4 * $drills - 1, rot 3)
+  port c_in: in $item @(-3, 0, w)
+  port c_out: out $item @(3, 0, e)
+  net c: c_in, up[-1].p_out, down[-1].p_out -> c_out
+}
+
+# The same column with its ore leaving by its own belt: the collector's last belt turns out of the
+# column's side (`c_out` on the north side of the last cell), so the ore no longer runs on into the
+# column after it. A field that has outgrown one belt turns its farther column into this one and
+# routes its ore on a belt of its own (build.py: the widening).
+module DrillHead<drills = 2, item = iron-ore, belt = transport-belt> {
+  c = Literal<file="ents/collector_side.ent", belt=$belt> @(0, 0)
+  up = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 1 - 4 * $drills, rot 1)
+  down = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 4 * $drills - 1, rot 3)
+  port c_in: in $item @(-3, 0, w)
+  port c_out: out $item @(3, 0, n)
+  net c: c_in, up[-1].p_out, down[-1].p_out -> c_out
+}
+
+# Four electric furnaces, 6 wide. Ore runs east on a belt north of the north pair and one south
+# of the south pair. Plates run WEST on two belts between the pairs: in the first column each
+# furnace's inserter drops on the nearer plate belt, in the second a long-handed one reaches
+# over it to the farther, so each plate belt is loaded on both lanes. A Stack of these grows
+# along n_out (with the ore), and the plates leave by cell 0.
+module SmeltQuad<ore = iron-ore, plate = iron-plate, belt = transport-belt> box (0, -6) (5, 7) {
+  c = Literal<file="ents/smelt_quad.ent", belt=$belt> @(0, 0)
+  n1 = Furnace<recipe=$plate> @(1, -3)
+  n2 = Furnace<recipe=$plate> @(4, -3)
+  s1 = Furnace<recipe=$plate> @(1, 4)
+  s2 = Furnace<recipe=$plate> @(4, 4)
+  port n_in: in $ore @(0, -6, w)
+  port n_out: out $ore @(5, -6, e)
+  port s_in: in $ore @(0, 7, w)
+  port s_out: out $ore @(5, 7, e)
+  port a_in: in $plate @(5, 0, e)
+  port a_out: out $plate @(0, 0, w)
+  port b_in: in $plate @(5, 1, e)
+  port b_out: out $plate @(0, 1, w)
+  net n: n_in -> n_out, n1.feed, n2.feed
+  net s: s_in -> s_out, s1.feed, s2.feed
+  net a: a_in, n1.take, s2.take -> a_out
+  net b: b_in, s1.take, n2.take -> b_out
+}
+
+# An electric furnace, 3x3, standing alone: what it takes and makes comes from its recipe.
+module Furnace<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/furnace.ent", recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+# A maker that takes what robots bring: a requester chest and its inserter beside the provider
+# chest. `want1` and `want2` are what the chest asks for, `count` of each. Its iron comes by the
+# `iron` port, on the machine's own cells: the router lays the inserter and the belt. `boost` is
+# the machine's module requests as the blueprint has them (an empty list for none). `limit` is
+# how many of its product the logistic network may hold before the maker's hand stops: the hand
+# reads the stock wire (`stock`, the logistic network's contents as a roboport reads them,
+# iron.fk) and works while the product's signal is under `limit`. Iron it does not take then
+# passes on down the belt to the makers after it.
+module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (1, 1) {
+  c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port stock: wire take.circuit
+  set m: items = $boost
+  set take: circuit_enabled = true
+  set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
+}
+
+# A RobotMaker whose gears come straight from a gear maker of its own, 4 east of it, handed
+# across by an inserter: gears never go to the robots (they are iron, and iron stays on belts and
+# in hands). Both machines take their plates by belt (`iron` the maker's, `giron` the gear
+# maker's); the gear maker stops when the maker's gear slot is full.
+module GearFed<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 10, limit = 100> box (-1, -3) (5, 1) {
+  c = Literal<file="ents/gear_fed.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port giron: in iron-plate @cells box (3, -1) (5, 1)
+  port stock: wire take.circuit
+  set m: items = $boost
+  set g: items = $boost
+  set take: circuit_enabled = true
+  set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
+}
+
+# A maker fed by robots alone: no iron comes to it by belt (copper cable from free copper).
+module RoboCraft<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, count = 20, limit = 200> box (-1, -3) (1, 1) {
+  c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port stock: wire take.circuit
+  set m: items = $boost
+  set take: circuit_enabled = true
+  set take: circuit_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
+}
+
+# A cell of the sink's gear line: a gear maker, its plates by belt (`iron`), its gears put on the
+# gear belt behind it, which runs west (`g_in` east, `g_out` west, 4 cells a cell). A Stack of
+# these along `g_in` grows east from the sink. `belt` is the gear belt's tier.
+module GearCell<entity = assembling-machine-1, boost, belt = transport-belt> box (-1, -3) (2, 1) {
+  c = Literal<file="ents/gear_cell.ent", entity=$entity, belt=$belt> @(0, 0)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port gear: out iron-gear-wheel @cells box (-1, -1) (1, 1)
+  port g_in: in iron-gear-wheel @(2, -3, e)
+  port g_out: out iron-gear-wheel @(-1, -3, w)
+  set m: items = $boost
+  net g: g_in, gear -> g_out
+}
+
+# The iron sink: two red belt makers and the yellow belt maker between them, at the end of a gear
+# line (a Stack of GearCell whose gear belt runs on behind the three). Each red belt is five gears
+# and a yellow belt (11.5 plates). The gears come by the belt, the yellow belts by hand from the
+# maker between: neither goes to the robots. The yellow belt maker takes its plates by belt
+# (`iron`). It stands at the end of the iron route, so it takes only what the factory's makers
+# leave: no gate, no circuit opens it. Its red belts go to provider chests while the network holds
+# fewer than `keep` (the factory's own red belts come from here: `stock`, the logistic network's
+# contents), and the rest into infinity chests that take them away (what the factory exports).
+module RedTrio<entity = assembling-machine-1, boost, belt = transport-belt, keep = 200> box (-7, -3) (7, 1) {
+  c = Literal<file="ents/red_trio.ent", entity=$entity, belt=$belt> @(0, 0)
+  port g_in: in iron-gear-wheel @(7, -3, e)
+  port iron: in iron-plate @cells box (-1, -1) (1, 1)
+  port g1: in iron-gear-wheel @cells box (-5, -1) (-3, 1)
+  port gy: in iron-gear-wheel @cells box (-1, -1) (1, 1)
+  port g2: in iron-gear-wheel @cells box (3, -1) (5, 1)
+  port stock: wire r1_keep.circuit
+  set r1: items = $boost
+  set y: items = $boost
+  set r2: items = $boost
+  set r1_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
+  set r2_out: infinity_settings = {remove_unfiltered_items: true, filters: []}
+  set r1_keep: circuit_enabled = true
+  set r1_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
+  set r2_keep: circuit_enabled = true
+  set r2_keep: circuit_condition = {first_signal: {type: item, name: fast-transport-belt}, constant: $keep, comparator: "<"}
+  net g: g_in -> g1, gy, g2
+  wire s red: stock -> r1_keep.circuit, r2_keep.circuit
+}
+
+# The trunk's head: the smelter's two plate belts pass through it, and the second belt's splitter
+# takes one more belt in, from the south (`x_in`). It stands from the seed with nothing on
+# `x_in`; a later line's plates are routed to `x_in` and join the trunk with nothing standing
+# taken up. `belt` is its tier (the trunk's).
+module Tap<belt = transport-belt> box (-3, 0) (0, 2) {
+  c = Literal<file="ents/tap.ent", belt=$belt> @(0, 0)
+  port a_in: in iron-plate @(0, 0, e)
+  port b_in: in iron-plate @(0, 1, e)
+  port x_in: in iron-plate @(-1, 2, s)
+  port a_out: out iron-plate @(-3, 0, w)
+  port b_out: out iron-plate @(-3, 1, w)
+  net a: a_in -> a_out
+  net b: b_in -> b_out
+}
+
+# A free supply: an infinity chest of one item, handed by an inserter to a provider chest the
+# robots take from.
+module Supply<item> box (0, 0) (2, 0) {
+  c = Literal<file="ents/supply.ent"> @(0, 0)
+  set src: infinity_settings = {remove_unfiltered_items: false, filters: [{index: 1, name: $item, count: 200, mode: "at-least"}]}
+}
+
+# A beacon holding two modules. `Stack<cell=Booster, n=$beacons>` stands it or not.
+module Booster<plug = speed-module> box (-1, -1) (1, 1) {
+  c = Literal<file="ents/beacon.ent"> @(0, 0)
+  set b: items = [{id: {name: $plug}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]
+}
+
+# Free power and the robots: an electric energy interface, and a roboport that asks for its
+# robots (150 logistic, 100 construction) (a free game fills the request when the layout is pasted).
+# The roboport reads the logistic network's contents onto the stock wire (`stock`): every
+# maker's hand and the sink's gate read it.
+module Free box (0, 0) (7, 3) {
+  c = Literal<file="ents/free.ent"> @(0, 0)
+  port stock: wire port.circuit
+  set port: read_items_mode = 1
+  set port: items = [{id: {name: logistic-robot}, items: {in_inventory: [{inventory: 1, stack: 0, count: 50}, {inventory: 1, stack: 1, count: 50}, {inventory: 1, stack: 2, count: 50}]}}, {id: {name: construction-robot}, items: {in_inventory: [{inventory: 1, stack: 3, count: 50}, {inventory: 1, stack: 4, count: 50}]}}]
+}
+
+# A second line: its own drill field and its own smelter, the ore between them on a net of its
+# own; its plates leave by `a_out` and `b_out`, at the smelter's west end. The field stands
+# south of the smelter and its collector runs north to it.
+module Line<quads = 1, cols = 1, drills = 2, sbelt = transport-belt, cbelt = transport-belt> {
+  field = Stack<cell=DrillColumn, n=$cols, drills=$drills, belt=$cbelt, along=c_in> @(-5, 16, rot 3)
+  smelter = Stack<cell=SmeltQuad, n=$quads, belt=$sbelt, along=n_out> @(0, 0)
+  port a_out: out iron-plate @(0, 0, w)
+  port b_out: out iron-plate @(0, 1, w)
+  net ore any: field[0].c_out -> smelter[0].n_in, smelter[0].s_in
+  net a: smelter[0].a_out -> a_out
+  net b: smelter[0].b_out -> b_out
+}

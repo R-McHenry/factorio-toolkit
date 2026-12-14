@@ -192,6 +192,16 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         urec = UnitRec(unit, key[:16], hull=(), nets=())
     recs += list(rows)
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
+    # P2 (card 0026): a named tier below the tier the net's standing pieces are: its new pieces
+    # are laid at the standing tier (never below it), and its row says so
+    # TEST: P2 tests/test_router_p40_tier_floor.py the row names the named and the standing tier
+    low = tiersmod.below_floor(layout_out, list(mine.values()), options, catalog, served,
+                               standing=layout)
+    if low:
+        recs = [dataclasses.replace(r, reason="; ".join(x for x in (r.reason, (
+            f"the tier named for it ({low[r.net][0]}) is below the tier its standing pieces are "
+            f"({low[r.net][1]}): its new pieces are laid at {low[r.net][1]}, never below the "
+            "standing tier (P2)")) if x)) if r.net in low else r for r in recs]
     with timing.span("retier (final)"):
         layout_out = tiersmod.retier(layout_out, list(mine.values()), options, catalog, served,
                                      design, standing=layout)
@@ -206,11 +216,47 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         tier, rate = tiersmod.standing_tier(layout_out, catalog, r.net)
         g = mine.get(r.net)
         asked = f"{g.total:g}/s" if g is not None and g.total else "more"
+        # (pass 44, the coordinator's finding on bay-redbay: an express belt "short" for 7.1/s)
+        # the tier is the reason only where one belt of the standing tier (one lane, for a net
+        # held to a lane; a net that may take more belts is never short for its tier alone)
+        # cannot carry the ask; else the route was left as it stood for the reason it was sent
+        # to be grown, and the row says that
+        # TEST: P2 tests/test_router_p44_named_tier.py a route left unchanged whose tier carries
+        #       its ask is not called short at its standing tier
+        from .lanes import group_lane
+        room = rate / 2.0 if g is not None and group_lane(design, g) is not None else rate
+        wide = g is not None and options.effort.of(g.name, g.scope).width
+        if g is None or not g.total or wide or g.total <= room * (1 + 1e-6):
+            why = next((w for n, _x, w in plan.nets if n == r.net), "")
+            return dataclasses.replace(r, state=KEPT, reason=(
+                f"left as it stood: it was sent to be grown ({why}) and the router laid "
+                "nothing new for it" + (f"; {r.reason}" if r.reason else "")))
         return dataclasses.replace(r, state=KEPT, reason=(
             f"short at its standing tier: the route stands as it was ({tier}, {rate:g}/s a belt) "
             f"and the net asks {asked}; the router never changes a standing piece (P2): a "
             "faster tier is the build script's to give, by a patch naming its cells"))
     recs = [_standing(r) for r in recs]
+    # J2 (pass 44, the coordinator's finding at round 1): a net recorded routed with no piece
+    # standing and nothing carrying it: its pieces were the belt it shares with its lane partner,
+    # which could not be laid. It fails and says why (it was counted unresolved, with no reason)
+    # TEST: J2 tests/test_router_p44_named_tier.py no routed net is left with no piece and no
+    #       reason
+    by = {r.net: r for r in recs}
+    from .lanes import belt_pairs
+    pairs = belt_pairs(design, list(mine.values()), layout_out.node)
+    for i, r in enumerate(recs):
+        if r.state not in (ROUTED, GROWN) or layout_out.route_of(r.net) or r.reason:
+            continue
+        g = mine.get(r.net)
+        if g is None or not g.conns or (g.kissed and not g.conns):
+            continue
+        other = pairs.get(r.net, (None, None, None))[2]
+        why = by[other].reason if other in by and by[other].state == FAILED else ""
+        recs[i] = dataclasses.replace(r, state=FAILED, reason=(
+            f"its route was the belt it shares with its lane partner {other}, which was not "
+            f"laid ({why}): no piece of it stands" if other else
+            "no piece of its route stands, and nothing carries it"))
+        findings.append(_unrouted(r.net, recs[i].reason))
     # B8: every net of the unit says what became of it, a kept, held or skipped one too
     for r in sorted(recs, key=lambda r: r.net):
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))
@@ -224,6 +270,11 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
                   units=uni, finished=finished,
                   findings=(tuple(_before.findings) if _before else ()) + tuple(findings),
                   lines=(tuple(_before.lines) if _before else ()) + tuple(lines))
+
+
+def _unrouted(net, why):
+    from ..report import Finding
+    return Finding("unrouted", net, why, step="route")
 
 
 def _keys(layout, net):

@@ -23,7 +23,7 @@ from . import answer
 from .answer import _owner_nets
 from .lanes import _patched
 from .again import _busy_again, _laid_again, _met, _riders_kept
-from .problem import pose
+from .problem import pose, taken_up
 
 
 #: the name of the temporary node a unit is searched in (G26)
@@ -282,8 +282,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in names else w, why)
                                                for n, w, why in plan.nets))
         gs2 = [g for g in gs if g.name in names]
-        base = new.with_entities(remove=[e.key for n in names for e in new.route_of(n)
-                                         if e.owned_by != "player"])
+        base = new.with_entities(remove=taken_up(new, names, car))
         with timing.span("grow: lay again (search)"):
             car2 = pose(design, base, table, options, catalog, gs2, plan2, shared=shared,
                         bal_min=bal_min)
@@ -331,8 +330,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         cluster = sorted(ends_of, key=lambda n: (len(ends_of[n]), n))
         failed = {r.net for r in recs if r.state == FAILED}
         if set(cluster) & failed and len(cluster) > 1:
-            cur = new.with_entities(remove=[e.key for n in cluster for e in new.route_of(n)
-                                            if e.owned_by != "player"])
+            cur = new.with_entities(remove=taken_up(new, cluster, car))
             recs2, found2, stop2 = recs, found, stopped
             for n in cluster:
                 cur, recs2, found2, stop2 = lay_again(cur, [n], recs2, found2, stop2,
@@ -350,7 +348,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         # the laying the judge finds least short is kept (the smaller on a tie)
         # TEST: N2 tests/test_router_p43_balancer_size.py hourglass-16to16 r3 lays the 2-belt
         #       balancer; a design whose 2-belt laying is short keeps the 4-belt one
-        from .search.widebal import SIZES
+        from .search.widebal import RANKS, rank_text
         from .tiers import retier
         from .readings import judge_net
         from .again import _shortfall
@@ -376,7 +374,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             keep = (gap, new, recs, found, dict(parts))
             cur = dict(parts)
             while not stopped:
-                ask = {c: next((s for s in SIZES if s > z), None) for c, z in cur.items()}
+                ask = {c: next((s for s in RANKS if s > z), None) for c, z in cur.items()}
                 if any(v is None for v in ask.values()):
                     break
                 lay2, recs2, found2, stop2 = lay_again(new, [g], recs, found, stopped,
@@ -397,9 +395,11 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
                 cur = got
             _gap, new, recs, found, kept_sizes = keep
             if kept_sizes != parts:
-                why = (f"laid with a balancer of {', '.join(map(str, sorted(set(kept_sizes.values()))))}"
+                why = (f"laid with a balancer of "
+                       f"{', '.join(map(rank_text, sorted(set(kept_sizes.values()))))}"
                        f" belts: the judge finds the laying with "
-                       f"{', '.join(map(str, sorted(set(parts.values()))))} short of an ask (N2)")
+                       f"{', '.join(map(rank_text, sorted(set(parts.values()))))} short of an ask "
+                       "(N2, N3)")
                 recs = tuple(dataclasses.replace(r, reason=why) if r.net == g else r
                              for r in recs)
             chosen.update(kept_sizes)
@@ -407,7 +407,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         with timing.span("busy_again (all)"):
             new, recs, found, stopped = _busy_again(design, layout, table, unit, options,
                                                     catalog, plan, units, gs, new, recs, found,
-                                                    stop, progress, bal_min=chosen)
+                                                    stop, progress, bal_min=chosen, car=car)
     recs = tuple(sorted(recs, key=lambda r: r.net))
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
     rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))

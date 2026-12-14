@@ -43,7 +43,7 @@
 source design.fk
 layout layout.fkp
 research none
-round 4
+round 3
 game 2.1.27
 digest 0c06887b45e36c25
 own c0.fill 2
@@ -111,3 +111,4 @@ score c7.fill 1
 score c8.fill 1
 score c9.fill 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.3%)
+reason 2026-12-13 | its round 4 -> 3 | pass 44: first complete round 3 since router pass 43 (was recorded 4); routed offline; the stored layout and score are as they were (not re-measured)

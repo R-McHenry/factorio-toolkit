@@ -2218,27 +2218,27 @@ e ~iron/u2 fast-underground-belt -17,2 W net=iron ug=in
 e ~iron/u3 fast-underground-belt -21,2 W net=iron ug=out
 e ~iron/u4 fast-underground-belt -22,2 W net=iron ug=in
 e ~iron/u5 fast-underground-belt -27,2 W net=iron ug=out
-e ~line2/0/ore/b0 transport-belt -5,36 net=line2/0/ore
-e ~line2/0/ore/b1 transport-belt -5,35 net=line2/0/ore
-e ~line2/0/ore/b2 transport-belt -5,34 net=line2/0/ore
-e ~line2/0/ore/b3 transport-belt -5,33 net=line2/0/ore
-e ~line2/0/ore/b4 transport-belt -5,32 E net=line2/0/ore
-e ~line2/0/ore/b5 transport-belt -4,32 E net=line2/0/ore
-e ~line2/0/ore/b6 transport-belt -2,32 E net=line2/0/ore
-e ~line2/0/ore/b7 transport-belt -1,32 net=line2/0/ore
-e ~line2/0/ore/b8 transport-belt -1,31 E net=line2/0/ore
-e ~line2/0/ore/b9 transport-belt -2,31 net=line2/0/ore
-e ~line2/0/ore/b10 transport-belt -2,30 net=line2/0/ore
-e ~line2/0/ore/b11 transport-belt -2,29 net=line2/0/ore
-e ~line2/0/ore/b12 transport-belt -2,28 net=line2/0/ore
-e ~line2/0/ore/b13 transport-belt -2,27 net=line2/0/ore
-e ~line2/0/ore/b14 transport-belt -2,20 net=line2/0/ore
-e ~line2/0/ore/b15 transport-belt -2,19 net=line2/0/ore
-e ~line2/0/ore/b16 transport-belt -2,18 E net=line2/0/ore
-e ~line2/0/ore/b17 transport-belt -1,18 E net=line2/0/ore
-e ~line2/0/ore/s0 splitter -3,32 E net=line2/0/ore
-e ~line2/0/ore/u0 underground-belt -2,26 net=line2/0/ore ug=in
-e ~line2/0/ore/u1 underground-belt -2,21 net=line2/0/ore ug=out
+e ~line2/0/ore/b0 fast-transport-belt -5,36 net=line2/0/ore
+e ~line2/0/ore/b1 fast-transport-belt -5,35 net=line2/0/ore
+e ~line2/0/ore/b2 fast-transport-belt -5,34 net=line2/0/ore
+e ~line2/0/ore/b3 fast-transport-belt -5,33 net=line2/0/ore
+e ~line2/0/ore/b4 fast-transport-belt -5,32 E net=line2/0/ore
+e ~line2/0/ore/b5 fast-transport-belt -4,32 E net=line2/0/ore
+e ~line2/0/ore/b6 fast-transport-belt -2,32 E net=line2/0/ore
+e ~line2/0/ore/b7 fast-transport-belt -1,32 net=line2/0/ore
+e ~line2/0/ore/b8 fast-transport-belt -1,31 E net=line2/0/ore
+e ~line2/0/ore/b9 fast-transport-belt -2,31 net=line2/0/ore
+e ~line2/0/ore/b10 fast-transport-belt -2,30 net=line2/0/ore
+e ~line2/0/ore/b11 fast-transport-belt -2,29 net=line2/0/ore
+e ~line2/0/ore/b12 fast-transport-belt -2,28 net=line2/0/ore
+e ~line2/0/ore/b13 fast-transport-belt -2,27 net=line2/0/ore
+e ~line2/0/ore/b14 fast-transport-belt -2,20 net=line2/0/ore
+e ~line2/0/ore/b15 fast-transport-belt -2,19 net=line2/0/ore
+e ~line2/0/ore/b16 fast-transport-belt -2,18 E net=line2/0/ore
+e ~line2/0/ore/b17 fast-transport-belt -1,18 E net=line2/0/ore
+e ~line2/0/ore/s0 fast-splitter -3,32 E net=line2/0/ore
+e ~line2/0/ore/u0 fast-underground-belt -2,26 net=line2/0/ore ug=in
+e ~line2/0/ore/u1 fast-underground-belt -2,21 net=line2/0/ore ug=out
 e ~ore2/b0 fast-transport-belt -4,-18 S net=ore2
 e ~ore2/b1 fast-transport-belt -4,-17 S net=ore2
 e ~ore2/b2 fast-transport-belt -4,-4 E net=ore2

@@ -379,8 +379,8 @@ net w: s.out rate=100/s -> t.feed rate=100/s
         d = one("2/s")
         layout = lay(standing(d), LINE)
         for eff in (Effort(), Effort(inserters=("burner-inserter",)),
-                    Effort(lanes=True, ground=True, width=True, tier=("fast-transport-belt",)),
-                    Effort(inserters=("inserter",), tier=())):
+                    Effort(lanes=True, ground=True, width=True, tier="fast-transport-belt"),
+                    Effort(inserters=("inserter",), tier="")):
             j = judge(d, layout, options=Options(effort=Scoped(eff), work=1))
             self.assertNotEqual(j.of("n").cls, DESIGN_BOUND, (eff, j.lines))
         # a design bound stays design-bound whatever the setting

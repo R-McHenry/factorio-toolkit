@@ -131,9 +131,15 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
 
     searched = set(car.groups) | {n for m in car.lane_names.values() for c, n in m.items()
                                   if c in names}
+    # B9 S2 (pass 44): a standing inside part kept stays as it stands
+    keep_in = {k for ks in car.kept_inside.values() for k in ks}
     drop = [e.key for e in src.entities.values()
             if owner_kind(e.owner) == "net" and (set(_owner_nets(e.owner)) & searched)
-            and e.owned_by != "player"]
+            and e.owned_by != "player" and e.key not in keep_in]
+    for g, ks in car.kept_inside.items():
+        for k in ks:
+            if k in src.entities:
+                by_net.setdefault(g, []).append(k)
     layout = src.with_entities(add=entities.values(), remove=drop)
     layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
 
@@ -144,16 +150,27 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
                                 if res is not None else ()) for g in each(n)}
     failed.update(car.failed)
     failed.update(failed_here)
+    regions = car.flat.__dict__.get("_regions", {}) or {}
     for n in list(failed):
         if n in car.notes and car.notes[n] not in failed[n]:
             failed[n] = f"{failed[n]}; {car.notes[n]}"      # J2: why, where the posing knows
+        # J2 M14 (pass 44, the coordinator's finding): a net (or a part of it) held to its
+        # module's area says so, with the module, beside what it would need
+        held = sorted({getattr(car.flat.nets.get(c), "scope", "") or "" for c in regions
+                       if group_of.get(c, c) == n or c == n} - {""})
+        if held and "held to the area" not in failed[n]:
+            failed[n] = (f"{failed[n]}; it is held to the area of {', '.join(held)} (M14), so "
+                         "it has only the room inside that box")
     routed = {g for n in (set(getattr(res, "routed", ()) or ())
                           | set(getattr(res, "passthrough", ()) or ())) for g in each(n)}
     kept = {g for n in (getattr(res, "kept", ()) or ()) for g in each(n)}
     patched = {g for n in (getattr(res, "patched", {}) or {}) for g in each(n)}
     again = {g: w for n, w in (getattr(res, "again", {}) or {}).items() for g in each(n)}
-    recs, found = [], []
+    recs, found = [], list(car.found)
     cat = car.cat
+    for name in sorted(car.kept_whole - set(car.groups) - set(car.failed)):
+        recs.append(RouteRec(name, KEPT, unit, tuple(sorted(by_net.get(name, ()))), reason=(
+            "; ".join(car.inside_notes.get(name, ())))))
     for name in sorted(set(car.groups) | set(car.failed) | set(car.joined)):
         keys = tuple(sorted(by_net.get(name, ())))
         word = plan.word(name) if plan is not None else None
@@ -189,13 +206,16 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
             found.append(Finding("unrouted", name, "the router laid no piece", step="route"))
         cost = 0.0
         for k in keys:
-            e = entities[k]
+            e = entities[k] if k in entities else src.entities[k]
             cost += _PRICE.get(e.name, _HAND if "inserter" in e.name else 1.0)
         host = sorted(rides.get(name, ()))
+        why = again.get(name, "") if state != KEPT else ""
+        if car.inside_notes.get(name):
+            why = "; ".join([why] + list(car.inside_notes[name]) if why else
+                            car.inside_notes[name])
         recs.append(RouteRec(name, state, unit, keys, host=host[0] if host else None,
                              riders=tuple(sorted(riders.get(name, ()))), cost=cost,
-                             reason=again.get(name, "") if state != KEPT else "",
-                             edges=tuple(car.chosen.get(name, ()))))
+                             reason=why, edges=tuple(car.chosen.get(name, ()))))
     return layout, tuple(recs), tuple(found)
 
 

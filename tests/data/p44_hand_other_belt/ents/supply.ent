@@ -1,0 +1,3 @@
+src: infinity-chest 0,0
+hand: inserter 1,0 W
+out: passive-provider-chest 2,0

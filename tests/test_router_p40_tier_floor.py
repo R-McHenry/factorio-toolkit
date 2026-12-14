@@ -2,7 +2,8 @@
 
 The router never changes the tier of a piece that stood before the route step (the player's
 seeds, a kept route's pieces), and the pieces it lays new for a net are never below the tier its
-standing pieces already are (within the tiers the effort allows), nor below what its asks need.
+standing pieces already are, whatever tier the script names (pass 44, card 0026: the script names
+one tier; where it is below the standing tier, the new pieces are the standing tier).
 Before: the final ``retier`` made every toolkit piece of a served net the slowest tier that
 carries, so a kept route laid red for a larger ask went back to yellow, and a net whose player's
 pieces were express was continued in yellow where yellow carries. No game.
@@ -22,7 +23,8 @@ port d: out iron-plate @(10, 0, e) rate=RATE/s
 net n: s1 -> d
 '''
 TIERS = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
-                                     tier=("fast-transport-belt", "express-transport-belt"))))
+                                     tier="fast-transport-belt")))
+YELLOW = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True)))
 
 
 def setUpModule():
@@ -46,7 +48,7 @@ class Floor(unittest.TestCase):
         first = route(d1, options=TIERS)
         self.assertEqual(names(first.layout, "n"), ["fast-transport-belt"], first.lines)
         d2 = design(LINE.replace("RATE", "5"), head=False)
-        r = route(d2, st.standing_layout(d2, first.layout), asks(d2), options=TIERS)
+        r = route(d2, st.standing_layout(d2, first.layout), asks(d2), options=YELLOW)
         self.assertEqual(r.of("n").state, KEPT, r.lines)
         self.assertEqual(names(r.layout, "n"), ["fast-transport-belt"])
 
@@ -57,10 +59,14 @@ class Floor(unittest.TestCase):
         r = route(d, st.standing_layout(d, None), asks(d), options=TIERS)
         got = names(r.layout, "n")
         self.assertEqual(got, ["express-transport-belt"], r.lines)
+        # the named tier is below the standing one: the row says the new pieces are laid at it
+        self.assertIn("below the tier its standing pieces are", r.of("n").reason, r.lines)
 
-    def test_P2_the_asks_still_set_the_tier_where_nothing_stands(self):
+    def test_P2_the_named_tier_is_laid_where_nothing_stands(self):
         d = design(LINE.replace("RATE", "5"), head=False)
         r = route(d, options=TIERS)
+        self.assertEqual(names(r.layout, "n"), ["fast-transport-belt"])
+        r = route(d, options=YELLOW)
         self.assertEqual(names(r.layout, "n"), ["transport-belt"])
 
 

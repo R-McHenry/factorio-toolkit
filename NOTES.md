@@ -135,6 +135,7 @@ Decisions:
 - (Rory, docket card 0028, 12-13) how gears reach the makers: "Gears on a shared belt"; "There can be a mixture of the shared gear belt and direct insertion on some other parts. Giving gears to the yellow belts that feed the red belts could take from the same gear belt that passes right past it in the layout." So: makers the gear belt passes take their gears from it (first the yellow-belt makers that feed the red-belt makers); direct insertion stays elsewhere. It is a layout change, and he answered 0029 ("no layout change") before it: both go in the one queued story pass, gear belt first since it changes what the ramp measures; said to him so he can object. Until the router gap with a player's hand on another net's belt is fixed the script lays the gear belt's reach itself. Only card 0027 is open.
 - (Rory, docket card 0027, 12-13) router pass 43: "Stands: nothing changes; the two issues go to the work agent as work" (refusals from the box rule carry their reason; the standing-tier row only when the tier cannot carry the ask: both in pass 44). His words: "When a module has a box the ports have to be on the edge of it to be reachable". M16 said only that an edge port is the edge of one of the module's cells; given to pass 44: a finding at elaboration for a module that states an area with an edge port not on the area's boundary, the sentence in M16, and a list of every existing design it names. The docket is empty.
 - `a99cb82` s, the `built:` wait and a turned piece (card 0030's item, fixed). The game was right and the plan's test wrong: a paste over the same piece turned another way orders the old one out and lays a ghost turned (measured live: only the build mode the paste uses does this; nothing in 2.1 turns a piece in place), and the plan called the paste built only once no piece of that name stood on that cell, which can never hold. Now the paste reports the pieces it turned and `built` holds when each stands turned; a `built` wait that fails says in its line what of the paste was not built. PROPOSALS: one sentence each in X10 and K16. Offline tests and a live run pass. The story's workaround (ordering the piece out first) is no longer needed. [Pass 45]
+- `HEAD-P44` s, pass 44: the named tier and hierarchy by the build script. DECIDED and built: the script names one belt tier for a build, a module or a net and the router picks none (card 0026; P2, N2); `route_module` and `paste_routes` in the api, pasted routes named by the outer nets, a standing inside part of a joined net kept and the outer leg ended at the module's port (card 0021; B9, S2); a finding `port-off-edge` for a module with a stated area and a port not on its boundary (card 0027; M16; it names no port in the corpus, the library or the story); the small balancer of a size first (card 0031; N3; hourglass-32to16 round 3 1042 -> 727 pieces); refusals carry their reason (18 entries' round 1 go unresolved -> limited by setting, same counts); the standing-tier row only when the tier cannot carry the ask; a player's hand on another net's belt is no way in (story gap). PROPOSALS: a list of tiers is refused; undergrounds and splitters follow the named tier; a named tier below the net's standing tier lays at the standing tier and says so; `seed(design, "a|b", ...)` seeds a piece two nets share (H4); S3's hand sentence. MINE, not his: the corpus has FIVE rounds now, round 4 red named and round 5 express named, because red alone took the first complete round from 11 entries; all 11 are complete at round 5 and their entry.txt rounds are moved (9 from 4 to 5, bay-pubay and chain-puchain recorded at 5, hourglass-32to32 to 3). The story's build script passes one tier a stage; all 9 builds complete, same piece counts, line2's ore now red. TIMING on the slow case (N copies of a chain module, round 5, judge included): 2 copies 15.1 s flat / 15.2 by script; 4 copies 91.1 / 69.2; 8 copies 342.3 / 259.1; the search falls 36 -> 6 s at 8 copies but the judge's whole-layout readings are 87-95% of the time either way, so hierarchy does not pay until the readings pass. NOT MET: the leg into a pass-through's spare input still lays the whole net again without seeds (the net is never cut at the tap: four head cells are not read as carried). [Pass 44]
 
 ## Shape
 
@@ -3714,3 +3715,176 @@ exported (the export now waits for 200 in stock).
   changed.
 - `docs/API.md` is out of date against `fk/api.py` from another worker's edits; not regenerated
   here (the api was not changed).
+
+## Pass 44: named tier; hierarchy by script (2026-12-13)
+
+Cards 0026 (the script names one tier) and 0021 (hierarchical routing driven by the build
+script), with the coordinator's additions: pass 43's two faults (a refused net with no reason; the
+"short at its standing tier" row), card 0030 (two story gaps), card 0031 (small balancer first),
+and the owner's port-on-the-box-edge rule. Offline only. Scratch: `scratchpad\p44\` (`before` =
+HEAD baseline, `after2` = this pass; `h\` the bay scripts, `hb\hbench.py` the test design timed).
+
+**A. The tier is named (card 0026, decided).** `Effort.tier` is one belt's name (`""` = the
+lowest), for a build, a module or a net (the `Scoped` levels effort already had).
+`tiers.named`/`named_rate`; `retier` makes every new piece of a net the named tier (the router
+picks none); the width (`lanes.pose`, `_driver_lanes`) is the ask over one belt of the named tier;
+the underground reach of a call (`settings.pose`, the search's ribbons) is the slowest tier named
+among its nets (`"yellow"` kept as the word where that is yellow, so rounds 1-3 are byte-identical).
+`lanes._lines_lane_need` and `tiers._lane_need` went (they picked a tier by lane need).
+`shortfall._limited`: "a belt tier above X is off (effort.tier)" where a faster belt exists.
+- Forks as built (proposals): a list, tuple or other non-string is `Misuse` naming
+  `Effort.tier` ("a net is laid at one belt tier"), a name that is no belt is `Misuse` when routed;
+  undergrounds and splitters follow the named tier. Below the floor: the new pieces are laid at
+  the net's standing tier and the row says "the tier named for it (X) is below the tier its
+  standing pieces are (Y): its new pieces are laid at Y, never below the standing tier (P2)"
+  (`tiers.below_floor`, `calls.route_unit`). The floor now applies whatever is named (before:
+  only where the effort named tiers).
+- Corpus round 4 is `tier="fast-transport-belt"` (`fk\corpus\rounds.py`).
+- The story's `build.py` passes tuples (`options()`): it now raises `Misuse` until changed (below).
+
+**B. Hierarchy by script (card 0021, decided).**
+- `api.route_module(source, kind, params=None, *, options, committed=None, catalog, stop)` ->
+  `Routed`: `elaborate(source, params, module=kind)` (new: the module kind is the top level, in its
+  own frame, its area the design's box, its edge ports the design's ports), its asks, routed.
+- `api.paste_routes(into, layout, design, path)`: the module layout's route pieces only, at the
+  copy's origin and turn (`root.find(path).to_world()`), named by `paste_into(..., design=)`.
+- `paste_into(into, layout, x, y, rot=0, prefix="", design=None)`: with `design`, every net name is
+  `prefix/net` mapped to the outer design's group (`standing.net_names_of`: its joined net); keys
+  `~<groups>/<prefix>.<old owner>.<n>` (dots for slashes), lane pairs' owners mapped name by name.
+- The router (`problem.pose`, `ends._cut_modules(own=, info=, only_standing=)`,
+  `judge.calls.part_carried`, `readings.part_carried`): a group sorted GROW (or FRESH with pieces,
+  as in a laying again) whose own toolkit pieces stand on a module port's inside cell is cut there
+  too (also each part `_split` made at the player's belts, there only). Each inside part whose
+  pieces stand in the module's area, reach every cut port's inside cell, and which the judge reads
+  as connected, leak-free and met with the module alone (`flatten(unit=, nets=)`: the part's nets
+  only, the ports where it meets the rest as its ends) is kept: its pieces stay in the search's
+  layout renamed `<group>:k` (so the search neither counts them as the group's route nor lays over
+  them), `Call.kept_inside` keeps them out of `answer.read`'s take-up and out of `taken_up` in
+  `unit.lay_again`, the cluster relay and `again._busy_again`. The outside part's end at the port is
+  the joint stand-in on the outside cell (pass 43's form), laid as its belt. A part holding a
+  module with an area of its own is cut only to be kept; where it is not kept the group is laid as
+  before (uncut, or as `_split` cut it). Two groups paired on one belt whose inside parts are kept
+  are laid alone each outside (their ends are two ports now). Not kept: finding
+  `inside-not-carried` (warning) naming the module, the net and what is missing; the row says
+  "its part inside c1 is laid again: ...". Kept: "its part inside c1 stands and is kept (N pieces,
+  nothing laid or taken up there): the outside part ends at the module's ports (B9, S2)". A group
+  whose every part is kept: KEPT, nothing posed.
+- Fork 4 (how a pasted inside is marked standing): the form with no new statement works: pasted
+  pieces named by the outer groups, the ordinary standing rule plus the cut above.
+- `route(units=)` untouched; its tests pass.
+- Tried for card 0030 (A) and taken out: a `_split` group whose standing pieces carry every part
+  they touch keeping those parts. It does not reach the story's case (there `_split` does not cut
+  at all, below), and nothing tested it.
+
+**Coordinator's faults (pass 43).**
+1. Round-1 nets with no reason: the cause was not the M14 region itself. A lane pair's partner
+   that tunnels (ground off) has its pieces deleted in `answer.read`, the shared belt with them;
+   the other lane was left "routed", no piece, no reason, judged "no route pieces laid", counted
+   unresolved (bay-pubay c1/fe3, chain-yelchain pu_, ...). Now `calls.route_unit` fails a routed
+   net with no piece and nothing carrying it, naming the lane partner and its reason ("its route
+   was the belt it shares with its lane partner X, which was not laid (...)"); `answer.read`
+   appends "it is held to the area of M (M14), so it has only the room inside that box" to a
+   failed net with a region. Every such round-1 net is now limited by setting, 0 unresolved.
+   (Failing the partner inside `answer.read` instead changed the search's later passes and lost
+   five nets on bay-blubay r1; taken back.) `again._busy_again` no longer lays again alone a net
+   whose pieces it shares with a partner (it took the partner's belt).
+2. "short at its standing tier" on bay-redbay: c1/cup and c2/cup, the lane partners of c1/fep,
+   sent to be grown with it (U1, pass 43) and left unchanged; the row fired on any GROWN-and-
+   unchanged route. Now only where one belt of the standing tier (one lane for a lane net; never
+   for a net allowed width) cannot carry the ask; else "left as it stood: it was sent to be grown
+   (<plan reason>) and the router laid nothing new for it".
+
+**Card 0030.** (B) built: `ends._reduce` no longer takes a player's belt line that passes only
+another net's ports as a way into the machine (port cells of every group, not only the call's).
+trio2: iron gets its own hand, complete, no leak. (A) not met: `g_leg_relay` still lays the whole
+iron net again (26 trunk pieces taken up). What differs from part B: the iron net is not cut at the
+trunk's head at all; `_split` cuts only where every inside part is carried by the player's belts,
+and four inside parts are not read as carried (smelter/13/a, smelter/13/b, line2/0/smelter/1/a,
+line2/0/smelter/1/b: the last cells, whose a/b nets have only a consumer at the cut). So iron is
+posed whole, patched, and the patch fails ("the lane search does not join the new end"). Making
+`_split` accept such parts is the next step; not done.
+
+**Card 0031 (decided).** `widebal`: at each size the small balancer first; `size_of` gives a
+rank (`RANKS = 2, 4, 4.5, 8, 8.5`: size, and size + 0.5 for the throughput-unlimited one), and
+`unit._search`'s judge loop asks for the next rank where a laying is short. hourglass-32to16 r3
+1042 -> 727 pieces, complete.
+
+**Port on the box's edge (the owner, decided).** `_Elab.off_edge`: an edge port of a module with
+a stated area whose edge is not on the area's boundary is finding `port-off-edge` (warning),
+once per kind and port. None in the 35 corpus designs, the library or the story's sources (each
+file, each module kind elaborated alone too). So none of the round-1 refusals is this case.
+
+**Also.** `seed(design, "a|b", pieces)` seeds a piece two nets share (`apply_seeds` names it by
+both groups). `judge.flat.flatten(nets=)`.
+
+**Corpus, offline, every round** (`p44\before` at HEAD, identical in method to pass 43's;
+`p44\after2`; 7 lanes, no story). Rounds 1-3: no entry worse. Round 1: every net that was
+"routed, no piece, no reason" is now failed with its reason; the counts move unresolved ->
+limited by setting with the same not-routed count and the same pieces (bay-blubay, bay-grnbay,
+bay-pmbay, bay-pubay, bay-purbay, bay-redbay, bay-rfbay, bay-yelbay, chain-bluchain,
+chain-grnchain, chain-pmchain, chain-puchain, chain-purchain, chain-redchain, chain-rfchain,
+chain-yelchain, mod-redmod, smelter-stack). bay-yelbay r2 and r3 nr1 -> nr0 (412 -> 421 pieces;
+still 1 unresolved). hourglass-32to16 r3 1042 -> 727 (card 0031). Round 4 is now "red named":
+first complete round 4 -> none for bay-blubay, bay-efbay, bay-grnbay, bay-pubay, bay-purbay,
+chain-bluchain, chain-grnchain, chain-puchain, chain-purchain, chain-redchain, mod-engmod (each
+needed express somewhere); bus-4-routed r4 short -> complete (78 pieces, red: 45/s is two red
+belts, which the four input belts can start); hourglass-24to24/32to16/32to32 r4 complete in fewer
+pieces (362->254, 402->356, 428->354); bay-ldsbay r4 un2 -> un6; bay-redbay r4 435 -> 433;
+mod-redmod r4 237 -> 236. Table: `p44\r4_table.txt`.
+
+**Flat vs by script** (round 4 as redefined; one process at a time, the laptop otherwise idle but
+for the story worker's game; seconds; "inner" is `route_module`, "top" the top level's route).
+The test design (`tests/test_router_p44_hierarchy.py`, round 2; a module of three assemblers,
+input and output through edge ports, the last copy turned 180): 2 copies flat 0.40 s / script
+0.14 + 0.00 + 0.09; 4: 1.08 / 0.18 + 0.00 + 0.25; 8: 3.19 / 0.18 + 0.01 + 0.81 (judge readings
+in the top 0.26 flat, 0.44 script at 8). Verdicts complete both ways, pieces equal (116, 232,
+464), zero pasted pieces changed. The three bays: bay-yelbay complete both ways (flat 421 pieces
+4.2 s; script 528 pieces, 0.95 + 2.14 s, all 130 pasted kept; every crossing group's inside parts
+kept); bay-grnbay short 2 both ways at red (flat 672, 17.0 s; script 727, 6.7 + 13.7 s, all 338
+pasted kept), complete both ways with express named (flat 13.8 s; script 5.9 + 8.0 s, 0 pasted
+changed); bay-redbay short 2 both ways (flat 433, 7.9 s; script 497, 2.5 + 6.5 s; 96 pasted
+pieces relaid: c1/fep|c1/cup, c2/fep|c2/cup, wholly inside, never met (the gear makers, as in
+trial 42), laid again by S2 as flat warm builds lay them). Script pieces are more where outer
+legs that shared a belt flat now end at separate ports (yelbay's pair inputs).
+
+**Story build script** (not edited): `options()` passes `tier=(R,) if cbelt == R else ()`,
+`("line2/0/ore", Effort(..., tier=(R,)))` and `iron: tier=tuple(tiers)` with `MALL_TRACK`'s
+second field `(Y,)`, `(Y,)`, `(Y, R)`, `(R,)`. It must pass one belt: `tier=R if cbelt == R else Y`,
+`tier=R`, and the iron net's one tier per mall stage (`Y, Y, R, R`: stage 2's `(Y, R)` laid red
+where a yellow belt did not carry; naming `R` lays every new iron piece red). `seeded(before,
+tiers)` tests `e.name in tiers`: with a string that is a substring test, so keep it a tuple there.
+
+**Found, not fixed.** (1) Card 0030 (A) as above. (2) A wholly-inside group whose pasted route is
+not met in place is laid again (bay-redbay fep/cup): S2 as decided; a pasted route judged in the
+module's frame is not taken as judged (trial 42's item 6). (3) The judge's whole-layout readings
+remain the per-net cost (next pass); the script's top level reads them about as often as flat.
+(4) One read-only `git diff --stat docs` was run by mistake.
+
+**Pass 44 follow-up (the coordinator).** (1) Round 5 added to `fk\corpus\rounds.py`: the tier
+named express, the other effort as round 4 (red named, kept). All 35 entries routed offline at
+round 5 (`scratchpad\p44\r5`): the 11 entries that lost round 4 are complete at round 5
+(bay-blubay 1830 pieces, bay-efbay 1130, bay-grnbay 672, bay-pubay 1647, bay-purbay 914,
+chain-bluchain 665, chain-grnchain 194, chain-puchain 507, chain-purchain 296, chain-redchain 87,
+mod-engmod 139). Not complete at round 5: bay-ldsbay, bay-redbay (never complete), bus-4-routed
+(express gives it one belt, "nowhere to start"; first complete round 3 stays). Recorded rounds
+changed (`corpus\*\entry.txt`, a `reason` line each; stored layouts, digests and scores untouched,
+not re-measured; the digest is the source's, tied to no round): 4 -> 5 for bay-blubay, bay-efbay,
+bay-grnbay, bay-purbay, chain-bluchain, chain-grnchain, chain-purchain, chain-redchain,
+mod-engmod; none -> 5 for bay-pubay and chain-puchain (complete at the old round 4, never recorded);
+hourglass-32to32 4 -> 3 (complete at round 3 since pass 43). No entry complete before is complete at
+neither 4 nor 5. The entries' `#` headers still say "round 4" where they did. (2) The story's
+`build.py`: ore `tier=R if cbelt == R else Y`, line2's ore `tier=R`, the iron net
+`tier=tuple(tiers)[-1]` (`Y, Y, R, R`; `seeded` keeps the stage's tuple). Built offline
+(`python -m fk build story/build.py --fresh`): all nine builds and the route build complete;
+every layout as committed but i7, i7m3, i8, i8m3 (42 lines each: line2's ore net laid red, was
+yellow; the same piece counts); m2's iron unchanged (73 fast belts, 6 fast undergrounds, 4 fast
+splitters: it stood red already). `story\out` left rebuilt.
+(3) The case that hurts, on today's tree (h-scale's design: N copies of bay-grnbay's GrnChain
+stacked, each with its own three edge ports; round 5, express named, as the old round 4; one run at
+a time; `scratchpad\p44\scale\hs.py`; seconds, wall = route + final judge; search = the kernel's
+spans; readings = the judge's, in the route and the final judge): 2 copies flat 15.1 (search 3.4,
+readings 11.3, 592 pieces) / script 15.2 (inner 4.1, search 2.4, readings 12.0, 650 pieces);
+4 copies flat 91.1 (12.6, 76.3, 1184) / script 69.2 (inner 7.3, 4.8, 61.6, 1300); 8 copies flat
+342.3 (36.0, 299.3, 2368) / script 259.1 (inner 7.2, 5.6, 245.4, 2600). All complete, every pasted
+piece kept. The script buys back the search (36 -> 6 s at 8) but the judge's whole-layout readings
+are 87-95% of the wall either way: hierarchy does not pay until the readings pass.

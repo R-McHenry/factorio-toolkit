@@ -21,7 +21,7 @@ The ask table of a design.
 ### `route`
 
 ```python
-route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None) -> Routed
+route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None) -> Routed
 ```
 
 Route a whole design.
@@ -29,7 +29,7 @@ Route a whole design.
 ### `route_unit`
 
 ```python
-route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None, _before=None, _only=None) -> Routed
+route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None, _before=None, _only=None) -> Routed
 ```
 
 Route the nets of one unit ("" is the top level) on ``layout``.
@@ -37,7 +37,7 @@ Route the nets of one unit ("" is the top level) on ``layout``.
 ### `route_net`
 
 ```python
-route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), stop=None, catalog=None) -> Routed
+route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), stop=None, catalog=None) -> Routed
 ```
 
 Route one net on ``layout``, leaving every other route as it stands.
@@ -246,7 +246,7 @@ One net's figures.
 seed(design, net, entities)
 ```
 
-These pieces stand, and the toolkit completes the route around them (S4): the script call with the meaning of the ``seed`` line. ``entities`` are ``Entity`` values in the design's node, or entity lines.
+These pieces stand, and the toolkit completes the route around them (S4): the script call with the meaning of the ``seed`` line. ``entities`` are ``Entity`` values in the design's node, or entity lines. A piece two nets share (the belt of a lane pair, H4) is seeded under both, ``net`` written ``a|b`` as the layout names it: it stands for both nets.
 
 ### `unroute`
 
@@ -309,10 +309,18 @@ merge(base, other)
 ### `paste_into`
 
 ```python
-paste_into(into, layout, x: int, y: int, rot: int = 0, prefix: str = '')
+paste_into(into, layout, x: int, y: int, rot: int = 0, prefix: str = '', design=None)
 ```
 
 ``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its direction adds (G18); an instance's origin moves the same way and its turn adds. With a ``prefix`` (the pasted layout's own instance path in ``into``) every path of it is put under the prefix: instances, nets, keys, wire nets and the nets an entity names; covers keep their names and join. A key or an instance both layouts have is ``Misuse``.
+
+### `paste_routes`
+
+```python
+paste_routes(into, layout, design, path: str)
+```
+
+The route pieces of ``layout`` (a module routed alone, ``fk.api.route_module``, in the module's own frame) pasted into ``into`` at the copy ``path`` of ``design``: at that instance's origin and turn (G17, G18, G26), named by the nets the design's router reads for that copy's parts (``paste``'s ``design=``). Only route pieces come across: the copy's own entities are the design's already. A path that names no instance is ``Misuse``.
 
 ### `turned`
 
@@ -761,7 +769,7 @@ The router's options.
 
 | field | type | default |
 |---|---|---|
-| `effort` | `Scoped` | `Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=())` |
+| `effort` | `Scoped` | `Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=())` |
 | `share` | `Scoped` | `Scoped(default=True, modules=(), nets=())` |
 | `keep_off` | `frozenset` | `frozenset()` |
 | `work` | `int | None` | `None` |
@@ -778,7 +786,7 @@ The kinds of effort the router may spend at a connection or along a net (P2).
 | `lanes` | `bool` | `False` |
 | `ground` | `bool` | `False` |
 | `width` | `bool` | `False` |
-| `tier` | `tuple` | `()` |
+| `tier` | `str` | `''` |
 
 ### `Routed`
 
@@ -1351,7 +1359,7 @@ Two plays' records compared: each named action's done times, and each item's tot
 elaborate(source, params=None, **kw)
 ```
 
-``fk.design.elaborate.elaborate`` as a step.
+``fk.design.elaborate.elaborate`` as a step. ``module=KIND`` (B9): the module kind alone, its body the top level in its own frame, ``params`` its parameters.
 
 ### `functools`
 
@@ -1405,6 +1413,14 @@ record_table(record, items=None)
 
 The lines a player reads of a record, made from it alone: what each item was made and used at each interval (``items``: only those).
 
+### `route_module`
+
+```python
+route_module(source, kind, params=None, *, options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), committed=None, catalog=None, stop=None)
+```
+
+One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path) is elaborated with the module ``kind`` as its top level and ``params`` its parameters (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5), and routed with ``options`` on what stands (``committed``: a layout routed before, S2). The result's layout is the module's; ``paste_routes`` puts its routes at each copy of it in the outer design, where the router keeps them and ends the outer legs at the module's ports.
+
 ### `start_planner`
 
 ```python
@@ -1439,4 +1455,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `write_layout`, `write_terrain`

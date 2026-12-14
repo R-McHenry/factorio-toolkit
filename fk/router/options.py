@@ -17,13 +17,32 @@ class Effort:
 
     Unasked, the toolkit tries only the inserters at a connection. The other kinds are tried
     only when the player asks. Each field that is off, when it would have helped, makes the
-    shortfall *limited by setting* (J3) and never design-bound (J4).
+    shortfall *limited by setting* (J3) and never design-bound (J4). ``tier`` is not a kind the
+    router tries: it is the belt the net is laid at, named by the script.
     """
     inserters: tuple = ()           # the inserter kinds allowed; () means every kind in the catalog
     lanes: bool = False             # put a net on a chosen lane, use both lanes
     ground: bool = False            # go underground where the surface is taken
     width: bool = False             # more than one belt for a net (N2)
-    tier: tuple = ()                # belt tiers allowed beyond the lowest; () means the lowest only
+    #: the one belt tier a net's new pieces are laid at, by its belt's name
+    #: ("fast-transport-belt"); "" is the lowest (P2, card 0026). The router picks no tier: the
+    #: width follows from this tier and the ask (N2), undergrounds and splitters are of it
+    tier: str = ""
+
+    def __post_init__(self):
+        # P2 (card 0026): a net is laid at one tier. A list is refused, never read as its lowest
+        # or its fastest
+        # TEST: P2 tests/test_router_p44_named_tier.py a list of tiers is Misuse naming the setting
+        t = self.tier
+        if t is None:
+            object.__setattr__(self, "tier", "")
+        elif not isinstance(t, str):
+            from ..report import Misuse
+            raise Misuse(
+                f"Effort.tier is {t!r}: a net is laid at one belt tier, so the setting names one "
+                "belt, not a list (P2)",
+                advice="Effort(tier=\"fast-transport-belt\"); a module or a net laid at another "
+                       "tier is named in Scoped(modules=..., nets=...)")
 
 
 @dataclass(frozen=True)

@@ -49,11 +49,29 @@ class SizeOrder(unittest.TestCase):
         self.assertLess(sum(1 for e in lay.entities.values() if e.name.endswith("transport-belt")),
                         150)
 
-    def test_N2_hourglass_32to32_round_4_keeps_the_4_belt_one_and_says_why(self):
+    def test_N2_hourglass_32to32_round_4_is_complete_at_red(self):
+        # pass 44 (card 0026): round 4 names red; 64/s is three red belts, so the first size
+        # tried holds four, and the judge finds it met (was: express allowed, two belts tried,
+        # short, four kept)
         _d, _t, r, j = routed("hourglass-32to32", 4)
         self.assertTrue(j.verdict.complete, j.lines)
-        self.assertIn("balancer of 4 belts: the judge finds the laying with 2 short",
-                      r.of("plates").reason)
+        self.assertNotIn("short of an ask", r.of("plates").reason)
+
+
+class SmallFirst(unittest.TestCase):
+    """N3 (pass 44, card 0031, the owner): at each size the small balancer (fewest splitters) is
+    tried first and kept where the judge finds every ask met; the throughput-unlimited one only
+    where the small one finds no place or is short. hourglass-32to16 round 3 came out with the
+    unlimited b8 (1042 pieces); with b8-small it is complete in about 727."""
+
+    def test_N3_hourglass_32to16_round_3_lays_the_small_b8(self):
+        from fk.router.search.widebal import size_of
+        _d, _t, r, j = routed("hourglass-32to16", 3)
+        self.assertTrue(j.verdict.complete, j.lines)
+        pieces = sum(1 for k in r.layout.entities if k.startswith("~"))
+        self.assertLess(pieces, 800)
+        self.assertEqual(size_of("balancer  x: b8-small at 0,0"), 8)
+        self.assertEqual(size_of("balancer  x: b8 at 0,0"), 8.5)
 
 
 class EvenLanes(unittest.TestCase):
