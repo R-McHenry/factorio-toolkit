@@ -1,0 +1,2 @@
+# one decider combinator facing north (input south, output north), origin its lower cell (G11)
+d: decider-combinator 0,0 N

@@ -1,0 +1,3 @@
+# a 4x4 roboport (an even-sized entity's origin is its higher cell): it reads its logistic
+# network's contents onto its circuit connector (read_items_mode, set in stock.fk)
+port: $entity 0,0

@@ -1,0 +1,5 @@
+# a requester chest, the hand that takes from it (it faces the side it picks from) and the belt
+# cell it drops onto, running west
+req: requester-chest 0,-2
+hand: $hand 0,-1 N
+belt: $belt 0,0 W

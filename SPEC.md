@@ -941,6 +941,13 @@ poles, roboports and beacons.
 - **M31.** The language assumes poles, roboports and beacons are laid by the build's cover tools
   (part 16). The power cover takes the power net ids as input, lays one network for each id, and
   joins no poles of different ids.
+- **M40.** The decisions a factory makes about its stock while it runs are library modules of
+  combinators and wires (Y5, Y8): a reader of the logistic network's contents onto a wire, a
+  bill that gives one signal while the stock covers every line of it and another while it
+  misses any, a gate on one condition, a band each way (on below a low mark until a high one,
+  and the reverse) held by one decider's own memory, a duty that opens part of every period,
+  and a maker and a taker whose hand reads one signal. Each is wired in by its ports. No step of
+  the toolkit reads a game to make them work.
 
 **Buffers and item names**
 
@@ -1114,6 +1121,10 @@ former neighbours to each other.
   are one network in the game. A riding wire keeps off a pole another wire of its colour is
   on. A wire that must reach such a pole is reported and not laid (Y10), and two wires of one
   colour joined in a layout are reported.
+- **Y20.** A list a circuit field holds, a constant combinator's filters, a requester's sections,
+  is passed to a module as one parameter written as the game's blueprint writes it (M8, Y8),
+  and put whole where the module's `set` writes the parameter. The language has no form that
+  turns a map of item to count into such a list.
 
 **Not yet covered**
 

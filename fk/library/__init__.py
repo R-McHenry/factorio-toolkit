@@ -12,6 +12,9 @@ folder names a library module (M6).
                    reads what it holds; every end of a sushi net's belt is one (N9)
 - ``switch.fk``    a power switch with its two power ports (M19, M26), and guards whose wires
                    are written in the module (Y5)
+- ``stock.fk``     run-time decisions on the logistic network's stock, combinators and wires in
+                   source (M40): StockReader, Bill, Gate, Refill, Drain, Duty, NetMaker,
+                   NetTaker
 - ``ents/``        the entity lists the modules' Literals bring in
 
 If a player could write a behaviour from the step data and the core's calls, it is a library

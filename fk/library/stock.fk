@@ -1,0 +1,176 @@
+# stock.fk: decisions made while the factory runs, as combinators and wires in the design (M40,
+# Y5, Y8). Nothing here polls a game: every module is entities with `set` fields and the wires that
+# join them, and a design wires them in one line each.
+#
+# The stock wire: a `StockReader` (a roboport in read-contents mode) puts the logistic network's
+# contents on its `stock` port, one signal an item, its count what the network holds. Every
+# module below that reads stock takes that wire at its own `stock` port:
+#
+#   import StockReader, Bill, Refill, NetMaker from "stock.fk"
+#   rp = StockReader @(0, 0)
+#   kit = Bill<bill=[{index: 1, type: item, name: iron-plate, quality: normal, comparator: "=", count: 400},
+#                    {index: 2, type: item, name: iron-gear-wheel, quality: normal, comparator: "=", count: 100}]> @(6, 0)
+#   gears = Refill<item=iron-gear-wheel, low=100, high=400> @(12, 0)
+#   mk = NetMaker<recipe=iron-gear-wheel, sig=signal-E, sigtype=virtual, cmp=">", limit=0> @(20, 0)
+#   wire stock red: rp.stock -> kit.stock, gears.stock
+#   wire make red: gears.enable -> mk.gate
+#
+# A signal a module puts out is one of its parameters (`go`, `short`, `out`), a game signal
+# word, virtual: `signal-G`, `signal-E` ... Two modules on one wire with the same out signal add
+# (Y6); give each its own, or give each its own wire.
+#
+# A hand gated by a signal reads one signal against one number (the game's circuit condition):
+# `sig` (the signal's name), `sigtype` (`item` or `virtual`), `cmp` (`"<"`, `">"`, `"="`) and
+# `limit`. A maker limited by the network's stock of its product reads the stock wire with
+# `sig` its product and `cmp="<"` (the default); a maker that obeys a `Refill` or a `Bill`
+# reads that module's out signal with `sig=signal-E, sigtype=virtual, cmp=">", limit=0`.
+#
+# Which to use:
+# - limit a maker by network stock: `NetMaker` on the stock wire (no combinator: its hand's own
+#   condition). It stops within a craft or two of `limit` and starts again one item below, so it
+#   chatters at the limit: each start is one swing of the hand, which costs nothing.
+# - hold a band (on below `low`, off at `high`; for a maker that should run in long spells, or
+#   anything costly to start: a power switch, a train): `Refill`, then the maker obeys it.
+# - gate a consumer on stock above a floor: `NetTaker` on the stock wire with `cmp=">"`, or
+#   `Drain` (on above `high`, off at `low`) for a band.
+# - a go signal while the network covers a whole bill (can it be built now): `Bill`.
+# - one signal for many readers (power switches, many hands): `Gate`, a decider that turns one
+#   condition on the stock wire into an out signal.
+# - run a reader part of the time while the game runs (the run-time counterpart of `duty=`):
+#   `Duty`.
+#
+# What is not here: a hand gated by two conditions at once (stock and a duty, say) needs one
+# more decider joining the two signals; the game's condition reads one signal.
+
+# The stock wire: a roboport that reads its logistic network's contents onto its circuit
+# connector (`read_items_mode = 1`: the network's items; robot counts are left off). A
+# roboport placed here is one of the network's: the cover's robots and charging are the
+# player's (M31). `stock` is the connector; a red wire from it is the stock wire.
+module StockReader<entity = roboport> box (-2, -2) (1, 1) {
+  c = Literal<file="ents/stock_reader.ent", entity=$entity> @(0, 0)
+  set port: read_items_mode = 1
+  set port: read_robot_stats = false
+  port stock: wire port.circuit
+}
+# TEST: Y8 StockReader's roboport carries read_items_mode 1 in its blueprint's control_behavior
+
+# Can it be built now: `go` (1 on the go port) while the stock covers every line of the bill,
+# and `short` (1 on the short port) while it misses any. `bill` is the constant combinator's
+# filters as the game's blueprint writes them, one per item, each with its own index, its
+# quality and its count:
+#   bill=[{index: 1, type: item, name: iron-plate, quality: normal, comparator: "=", count: 400}, ...]
+# (a filter without `quality` sends nothing in the game). At most the game's slots of one
+# section (1000). The list is one parameter put whole into the filters (Y20): the language has
+# no `{iron-plate: 400}` form for it.
+#
+# The logic: the bill (`k`) is negated by `neg` (each * -1 -> each) onto a green wire inside the
+# module, and the deciders read it with the stock on red: summed, each item of the bill is stock
+# less need. `go` holds while everything > -1 (every signal is 0 or more: the items not on the
+# bill only add positives); `short` holds while anything < 0. With no stock wire at all every
+# billed item is short.
+module Bill<bill, go = signal-G, short = signal-S> box (0, -1) (3, 0) {
+  c = Literal<file="ents/bill.ent"> @(0, 0)
+  set k: sections = {sections: [{index: 1, filters: $bill}]}
+  set neg: arithmetic_conditions = {first_signal: {type: virtual, name: signal-each}, second_constant: -1, operation: "*", output_signal: {type: virtual, name: signal-each}}
+  set go: decider_conditions = {conditions: [{first_signal: {type: virtual, name: signal-everything}, comparator: ">", constant: -1}], outputs: [{signal: {type: virtual, name: $go}, copy_count_from_input: false}]}
+  set short: decider_conditions = {conditions: [{first_signal: {type: virtual, name: signal-anything}, comparator: "<", constant: 0}], outputs: [{signal: {type: virtual, name: $short}, copy_count_from_input: false}]}
+  wire need green: k -> neg.in
+  wire less green: neg.out -> go.in, short.in
+  port stock: wire go.in
+  wire s red: stock -> short.in
+  port go: wire go.out
+  port short: wire short.out
+}
+# TEST: Y8 Bill's constant combinator carries the bill's filters whole; the deciders carry
+#       everything > -1 and anything < 0 with the out signals given
+# TEST: Y7 Bill elaborates with no wire finding when its stock port is wired from a StockReader
+# TEST: Y20 a list parameter lands whole in the constant combinator's filters
+# TEST: M40 live: an empty network shuts the go maker and opens the short one; the bill in a
+#       chest of the network turns both (tests/test_game_live_p49.py)
+
+# One condition on the stock wire turned into a signal: `out` (1) while `item cmp limit`.
+# `sigtype` is `item` for an item's stock, `virtual` for a signal another module puts out.
+# No memory: it follows the stock, and a reader of it chatters where a hand's own condition
+# would; use `Refill` or `Drain` for a band.
+module Gate<item, sigtype = item, cmp = "<", limit, out = signal-E> box (0, -1) (0, 0) {
+  c = Literal<file="ents/decider.ent"> @(0, 0)
+  set d: decider_conditions = {conditions: [{first_signal: {type: $sigtype, name: $item}, comparator: $cmp, constant: $limit}], outputs: [{signal: {type: virtual, name: $out}, copy_count_from_input: false}]}
+  port stock: wire d.in
+  port enable: wire d.out
+}
+# TEST: Y8 Gate's decider carries the item, comparator and limit given
+
+# A band for a maker (hysteresis, an RS latch in one decider): `out` turns on when the stock of
+# `item` falls below `low`, and stays on until it reaches `high`. The decider's output is wired
+# back to its input on green (its memory); the stock comes in on red, and each condition reads
+# only its own colour:
+#   (item < low on red) or (out > 0 on green and item < high on red)  ->  out = 1
+# Wire `enable` from outside on red: a green wire there would join the memory.
+module Refill<item, low, high, out = signal-E> box (0, -1) (0, 0) {
+  c = Literal<file="ents/decider.ent"> @(0, 0)
+  set d: decider_conditions = {conditions: [{first_signal: {type: item, name: $item}, comparator: "<", constant: $low, first_signal_networks: {red: true, green: false}}, {first_signal: {type: virtual, name: $out}, comparator: ">", constant: 0, first_signal_networks: {red: false, green: true}, compare_type: "or"}, {first_signal: {type: item, name: $item}, comparator: "<", constant: $high, first_signal_networks: {red: true, green: false}, compare_type: "and"}], outputs: [{signal: {type: virtual, name: $out}, copy_count_from_input: false}]}
+  wire memory green: d.out -> d.in
+  port stock: wire d.in
+  port enable: wire d.out
+}
+# TEST: Y8 Refill's decider carries the three conditions with their networks and compare types
+# TEST: Y7 Refill's memory wire is one green wire with a driver and a reader, no finding
+
+# A band for a consumer: `out` turns on when the stock of `item` rises above `high`, and stays on
+# until it falls to `low`:
+#   (item > high on red) or (out > 0 on green and item > low on red)  ->  out = 1
+module Drain<item, low, high, out = signal-E> box (0, -1) (0, 0) {
+  c = Literal<file="ents/decider.ent"> @(0, 0)
+  set d: decider_conditions = {conditions: [{first_signal: {type: item, name: $item}, comparator: ">", constant: $high, first_signal_networks: {red: true, green: false}}, {first_signal: {type: virtual, name: $out}, comparator: ">", constant: 0, first_signal_networks: {red: false, green: true}, compare_type: "or"}, {first_signal: {type: item, name: $item}, comparator: ">", constant: $low, first_signal_networks: {red: true, green: false}, compare_type: "and"}], outputs: [{signal: {type: virtual, name: $out}, copy_count_from_input: false}]}
+  wire memory green: d.out -> d.in
+  port stock: wire d.in
+  port enable: wire d.out
+}
+# TEST: Y8 Drain's decider carries > high or (out and > low)
+
+# A duty while the game runs: `out` (1) for the first `on` ticks of every `period` ticks. A clock:
+# `k` adds 1 each tick to `clock`, a decider that passes its count back to itself while it is
+# under `period` (so it counts 1 .. period, then starts again); `d` opens while the count is at
+# most `on`. The clock's wire is green and `d` reads it. `clock` is the count's signal (`T`).
+module Duty<period, on, clock = signal-T, out = signal-E> box (0, -1) (2, 0) {
+  c = Literal<file="ents/duty.ent"> @(0, 0)
+  set k: sections = {sections: [{index: 1, filters: [{index: 1, type: virtual, name: $clock, quality: normal, comparator: "=", count: 1}]}]}
+  set clock: decider_conditions = {conditions: [{first_signal: {type: virtual, name: $clock}, comparator: "<", constant: $period}], outputs: [{signal: {type: virtual, name: $clock}}]}
+  set d: decider_conditions = {conditions: [{first_signal: {type: virtual, name: $clock}, comparator: "<", constant: $on + 1}], outputs: [{signal: {type: virtual, name: $out}, copy_count_from_input: false}]}
+  wire tick green: k, clock.out -> clock.in, d.in
+  port enable: wire d.out
+}
+# TEST: Y8 Duty's clock passes its count (an output with no constant copies the input) and its
+#       gate opens below on + 1
+
+# A maker that hands its product to the logistic network, its hand gated by one signal. An
+# assembler fed by robots (a requester chest: `requests` is its request sections as the game's
+# blueprint writes them, `[]` for none) and by belt (`feed`, the machine's own cells); its
+# product goes by `take` (the gated hand) into a passive provider chest. By default the hand
+# runs while the network holds less than `limit` of `product`: wire `gate` to the stock wire.
+# To obey a Refill, a Gate, a Duty or a Bill, wire `gate` to that module's out port and read
+# its signal: `sig=signal-E, sigtype=virtual, cmp=">", limit=0`.
+module NetMaker<entity = assembling-machine-2, recipe, product = $recipe, requests = [], hand = inserter, sig = $product, sigtype = item, cmp = "<", limit = 100> box (-1, -3) (1, 1) {
+  c = Literal<file="ents/net_maker.ent", entity=$entity, recipe=$recipe, hand=$hand> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port gate: wire take.circuit
+  set req: request_filters = {sections: $requests}
+  set take: circuit_enabled = true
+  set take: circuit_condition = {first_signal: {type: $sigtype, name: $sig}, comparator: $cmp, constant: $limit}
+}
+# TEST: Y8 NetMaker's take hand carries circuit_enabled and the condition item < limit by default
+
+# A consumer that takes `item` from the logistic network and puts it on a belt, its hand gated by
+# one signal: a requester chest asking `count` of `item`, the hand, and the belt cell it drops
+# onto, which leaves west across `out`. By default the hand runs while the network holds more
+# than `limit` of `item` (the floor): wire `gate` to the stock wire. To read a Drain or another
+# module's signal, as NetMaker.
+module NetTaker<item, count = 50, belt = transport-belt, hand = inserter, sig = $item, sigtype = item, cmp = ">", limit = 0> box (0, -2) (0, 0) {
+  c = Literal<file="ents/net_taker.ent", belt=$belt, hand=$hand> @(0, 0)
+  port out: out $item @(0, 0, w)
+  port gate: wire hand.circuit
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $item, quality: normal, comparator: "=", count: $count}]}]}
+  set hand: circuit_enabled = true
+  set hand: circuit_condition = {first_signal: {type: $sigtype, name: $sig}, comparator: $cmp, constant: $limit}
+}
+# TEST: Y8 NetTaker's hand carries item > limit by default; its requester asks count of item

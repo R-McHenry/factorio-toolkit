@@ -1,0 +1,5 @@
+# a clock (a constant combinator adding 1 each tick to a decider that holds its own count) and
+# a decider that opens for the first part of each period
+k: constant-combinator 0,0
+clock: decider-combinator 1,0 N
+d: decider-combinator 2,0 N
