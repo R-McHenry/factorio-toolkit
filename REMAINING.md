@@ -150,6 +150,10 @@ down, and built to expand and upgrade in place.
 
 Out of this session's hands: the review docket, which the overseer runs.
 
+**Owed against M14.** A net written inside a module that states an area is routed with every
+cell outside that area blocked. Built for parts that are carriers alone (router pass 40); a
+module with a machine inside can still have its belt laid outside the box. In router pass 43.
+
 ## 7. Next direction
 
 After the items above: bringing fk to a releasable point, by adding hierarchical routing and
