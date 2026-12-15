@@ -116,16 +116,34 @@ class Seeded(unittest.TestCase):
 
 class PortTwice(unittest.TestCase):
 
-    def test_M16_a_port_written_at_two_places_is_a_finding(self):
-        d = design('''
+    SRC = '''
 module Two box (0, 0) (4, 4) {
   port a: in iron-plate @(0, 1, w)
-  port a: in iron-plate @(0, 3, w)
+  port a: in iron-plate @(0, AT, w)
 }
 box (0, 0) (10, 10)
 t = Two @(3, 3)
-''')
-        self.assertEqual([f.code for f in d.findings if f.code == "port-twice"], ["port-twice"])
+u = Two @(3, 6)
+'''
+
+    def twice(self, at):
+        d = design(self.SRC.replace("AT", at), head=False)
+        return [f for f in d.findings if f.code == "port-twice"]
+
+    def test_M16_a_port_written_at_two_places_is_an_error_naming_both(self):
+        # card 0038: an error (not a warning), once for the module however many copies stand,
+        # naming the line of each writing
+        got = self.twice("3")
+        self.assertEqual(len(got), 1, got)
+        f = got[0]
+        self.assertFalse(f.warning)
+        self.assertEqual(f.line, 4)
+        self.assertIn("first at line 3, again at line 4;", f.msg)
+
+    def test_M16_a_port_written_twice_at_one_place_is_an_error_too(self):
+        got = self.twice("1")
+        self.assertEqual(len(got), 1, got)
+        self.assertFalse(got[0].warning)
 
 
 if __name__ == "__main__":

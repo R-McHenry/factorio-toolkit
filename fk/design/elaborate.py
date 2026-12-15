@@ -579,18 +579,23 @@ class _Elab:
                           f"({max(xs)}, {max(ys)})")
                 return
             port = M.Port(pp, M.CELL, cells=node.cells(cells), **kw)
-        was = self.ports.get(pp)
-        if was is not None and (was.edge != port.edge or was.cells != port.cells):
-            # M16 (pass 57): one name, one port: a second place written under a name already a
-            # port of the module replaces the first, so whatever met the module there has no port
-            # TEST: M16 tests/test_router_p57_cut_every_port.py a port written twice is a finding
+        at = self.__dict__.setdefault("_port_at", {})     # {port path: (file, line) written}
+        first = at.setdefault(pp, (str(file), st.line))
+        if first != (str(file), st.line):
+            # M16 (card 0038, pass 64): a port's name is written once in its module; a second
+            # writing of it is an error naming both places (the place written last stands)
+            # TEST: M16 tests/test_router_p57_cut_every_port.py a port written twice is an error
+            #       naming both lines
             seen = self.__dict__.setdefault("_twice", set())
             if (str(file), st.line, st.name) not in seen:
                 seen.add((str(file), st.line, st.name))
-                self.find("port-twice", where, f"port {st.name} is written again (line "
-                          f"{st.line}) at another place; only this one stands, and the first "
-                          "place has no port: a second place needs a name of its own (M16)",
-                          st.line, file, warning=True)
+                one = first[0] == str(file)
+                self.find("port-twice", where, f"port {st.name} is written twice in its module: "
+                          f"first at line {first[1]}" + ("" if one else f" of {first[0]}")
+                          + f", again at line {st.line}" + ("" if one else f" of {file}")
+                          + "; a port's "
+                          "name is written once, and a second place needs a name of its own (M16)",
+                          st.line, file)
         self.ports[pp] = port
 
     def fluid_box(self, st, path, node, file, where, items):

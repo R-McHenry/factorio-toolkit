@@ -918,8 +918,8 @@ poles, roboports and beacons.
   the way the consumer takes them, on its lanes; where they do not, the router refuses the net
   and names both ports. Two nets on the two lanes of one belt cross a port as that one belt,
   on each side of it. A net names a pair port by one of its lanes (`ab.l`, `ab.r`); a net naming a pair
-  port whole is an error. A port's name is written once in its module: a second place written
-  under a name already a port is a finding, and only the place written last stands.
+  port whole is an error. A port's name is written once in its module: a second writing of a
+  name already a port is an error naming the line of both.
   A module's `in` port and `out` port may stand on one edge, one facing in and one facing out
   (the west edge of a cell is the east edge of the cell to its west, G16): they kiss.
   When a module states an area, its edge ports are on the edge of that area to be reachable
