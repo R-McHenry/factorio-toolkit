@@ -189,6 +189,7 @@ Decisions:
 - Rory, 2026-12-14 (relayed by the overseer), on the router work left uncommitted by another model: "you can run the corpus and get everything commited". Committed as left: `ed151b4` (the router: one search pass, reuse planned by the script; written by Google Gemini at Rory's direction; 7 suite failures at that commit) and `92f1e11` (the side chat's write.py and plan.py edits).
 - Rory, same day, on the tests that fail because they expect reuse inside route: "we can just retire the tests".
 - Rory, same day: "Ok I think as long as there is some cache mechanism, we shouldnt need additional reuse functionallity in the router". Taken as: scripts and the corpus runner do not call plan_routes. NOT taken as a task: removing plan_routes or the standing sort; it is his view, for after the release.
+- `2d062d1` s, pass 64, after the router change `ed151b4`. Card 0038 built (port twice is an error naming both lines). RETIRED at Rory's word: two S7 tests and one H4 test that expected reuse inside route. THREE EXPECTED FAILURES LEFT FOR RORY: (1) F2: the test's net names no item so it fails before the search, the only place the router now asks the force; with a real item route still stops with NoForce. (2) H4 host alone: fails even planned first: the net is recorded `grown` on a route the judge finds not connected. (3) B9: `scripts.alone` IS BROKEN AS A TOOL: nets carried by a cell's own Literal pieces are searched when route has no plan, and fail. FAULTS IN THE ROUTER WORK, reported not fixed: a leak laid and recorded `routed` (H4, no plan), against its own P2 sentence; an invalid growth recorded `grown`; two S2 sentences conflict (without a plan every other net is fresh, yet a carried net is never failed for want of a way). CORPUS against `9399ad4`, runner as it stands (no plan): 17 entries byte-identical; hourglass-24to24's first complete round 3 to 4 (the N2 retry with the next balancer size is gone); 14 bay/chain/mod entries change layout at every round, +5 to +36 pieces, because nets carried by the cells' own pieces are now searched, and at round 3 several are refused on width; mod-engmod r1 now fails `pipes` as a search defect (would spill). STORED LAYOUTS NO LONGER WHAT THE TREE ROUTES for 14 entries: not re-measured. If the runner planned first the 14 would likely come back; the hourglass changes would stay. FACTS: the unit store is used only when a caller passes `store`, and no script, api function or corpus runner does (tests only); the step store serves identical calls inside one build run. Without a plan: kept/grown (toolkit reuse) are laid fresh; carried (the player's Literal pieces) is searched and breaks; held and seeded mostly work; the S3 short-player rule is absent. Suite here: 2001 OK, 3 expected failures. [Pass 64]
 
 ## Shape
 
@@ -5044,3 +5045,85 @@ cell the layout covers), done in `fk/api.py` because a step may not import `fk.t
 `foundation_laid`, `removes_on_collision`, `foundation_over_rules`. Tests
 `tests/test_api_p63_platform.py` (6), `tests/test_facts_p62_platform.py` updated (9).
 API doc and test map regenerated. Suite: 2001 tests OK, 57 skipped.
+
+## Pass 64: callers of the one-pass router (`ed151b4`), the corpus against `9399ad4`, card 0038
+
+**1. The seven suite failures after `ed151b4`.** The owner's call (relayed): tests that fail only
+because they call `route` the old way and expect reuse or judging inside it are retired, not
+rewritten to plan first; `scripts/alone.py` and the corpus runner get no `plan_routes` call ("as
+long as there is some cache mechanism, we shouldnt need additional reuse functionallity in the
+router"). Nothing under `fk/router` was changed. Repros in the pass's scratch folder (`p64\`).
+- RETIRED `tests/test_s7_patch_seed.py` `test_S7_the_next_build_keeps_a_patched_piece_that_serves_the_net`
+  (a build from a layout with one patched belt recorded the net `kept`) and
+  `test_S7_the_next_build_completes_the_route_around_a_patched_piece` (a gap upstream of the
+  patched belt: the toolkit's downstream belts stood where they were). Without a plan the net's
+  toolkit pieces are discarded and laid fresh around the seed: state `routed`, a belt at (4,0)
+  where (7,0) stood; the seed itself stands at its cell either way. Planned first: `kept`, and
+  `grown` complete (`s7.py`).
+- RETIRED `tests/test_holds_h.py` `test_H4_a_host_grown_around_its_seeded_belts_leaves_them_for_both_nets`
+  (seeded shared belts with one cut: complete for both nets after the route). Without a plan:
+  not connected and a leak; planned first: complete (`h4.py`).
+- EXPECTED FAILURE `test_H4_a_host_alone_completed_leaves_the_seeded_shared_belts_standing`:
+  incomplete even planned first. Plan: a_fe `grow`, b_cu `fresh`; the router records a_fe `grown`
+  while the judge finds it not connected (a splitter at 21,6 that nothing feeds). Without a plan a_fe
+  is recorded `routed` while the judge finds a leak onto b_cu's lane of the seeded `~a_fe/b22`.
+  Before `ed151b4` an unmet growth was laid again (`_met` / `lay_again`, gone with `again.py`).
+- EXPECTED FAILURE `tests/test_force.py` `test_F2_the_router_and_the_judge_stop_with_no_force`:
+  its source's net names no item, so pose fails the net and the search (the one reader of
+  `force.hands()` in the router, `unit._call`) is never called; the stop came from the judge the
+  old `route` ran while planning. With an item (`_buildkit.SRC`) `route` still stops with
+  NoForce, and so does `plan_routes` (`f2.py`, `f2b.py`). Not decided.
+- EXPECTED FAILURE `tests/test_scripts_p50_recipes.py` `test_B9_a_corpus_cell_alone_is_complete_and_takes_a_rate`:
+  not a reuse expectation. FurnCell's nets `o` and `p` are carried by the cell's own Literal
+  pieces (no toolkit route stands); `direct_plan` reads only kissing ends, so both go to the
+  search and fail ("no piece of its route stands, and nothing carries it"; "shut out of the area
+  of f (M14)"). Planned first both are `carried` and the cell is complete (`b9.py`). As it stands
+  `scripts.alone` cannot route a cell whose nets its own pieces carry. Not decided.
+- The test map was stale (D2): regenerated.
+
+**2. Facts read from the code (no change).** (a) Caches: the step store (`build/context.step`)
+keys a whole `route` call by its code, the stated force and every argument; it serves only
+inside a build run (`run_script`) and only for identical inputs. The unit store is used only when
+the caller passes `route(store=...)`; no script, api call or corpus run in the tree passes one
+(tests only). With a store every unit is eligible, the top level `""` too, keyed by
+`unit._carried_key`: the plan's word per net, the posed nets, asks, settings, bounds, blocked
+cells, patch and seed rows and every entity of the posed layout. Neither cache keeps a standing
+route when anything in the call changes. (b) The standing sort: `keep` and `grow` (and the H2 /
+pair-share regrading) are reuse of TOOLKIT routes; without a plan the toolkit's pieces are
+discarded and the net is laid fresh. `carried` is the PLAYER's pieces (a Literal's inserters and
+belts, seeds alone, kissing ends): without a plan only kissing ends with no connections are
+carried; a net a Literal or the seeds carry is searched (B9; corpus below). `held` (S5) is kept
+without a plan, except a held net the player's own entities carry with no route of its own, which
+is laid fresh. `seeded` (S4, S7 patched pieces) works without a plan: seeds stand and the rest is
+laid around them; a net all of whose pieces are seeds goes to the search as `seeded` instead of
+`carried`. The S3 short-player rule (`PLAYER_SHORT`: a net the player's entities join short of
+its ask, kept when nothing can be added) is set only by `plan`.
+
+**3. Corpus**, all 35 at every round, `9399ad4` (frozen archive, its `fkroute.pyd` copied in)
+against the tree after this pass, one frozen copy of `corpus\`, the runner as it stands (no plan),
+5 lanes. First complete round changed for one entry: HOURGLASS-24TO24 3 -> 4 (round 3 short:
+the net carries 47.5 of 48/s; 7 splitters and 16 undergrounds -> 4 and 6, 577 -> 472 pieces):
+the balancer-size relay (N2: laid again with the next balancer while the judge finds it short)
+went with the second loops of `unit._search`. The same at rounds below their first complete for
+hourglass-16to16 r1, r2 (266 -> 249; 15 -> 14.5/s carried) and hourglass-32to16 r1 (501 -> 405;
+15 -> 7.5/s). Fourteen entries (bay-blubay, efbay, grnbay, pmbay, pubay, redbay, rfbay;
+chain-bluchain, grnchain, pmchain, puchain, redchain, rfchain; mod-redmod) keep their round with
+more pieces at every round (+5 to +36): the nets their cells' Literal pieces carry (5 to 26 per
+entry, `plancount.py`: carried under `plan_routes`, fresh under `direct_plan`, the only word that
+differs) are now searched and given pieces; at round 3 (width on) several are refused on width
+("width 4 (2 belts): 1 drivers and 1 consumers"), so round 3 has more unrouted nets (bay-pubay
+6 -> 20, chain-puchain 3 -> 12). mod-engmod r1: `pipes` now fails as a search defect (SPILL)
+where the old repair loop re-laid it; finding text only. Seventeen entries byte-identical. Stored
+layouts at the stated round are stale for the fourteen and hourglass-24to24 (no game this pass).
+Planned first, the fourteen would read those nets as carried again; the hourglass change stays
+(one net, `fresh` either way).
+
+**4. Card 0038 built.** A port's name written twice in one module is an error finding
+`port-twice` (no longer a warning) naming the line of both writings ("first at line 3, again at
+line 4", the file named where they differ), once per module however many copies stand, also
+where both writings name one place. SPEC M16 says so. `tests/test_router_p57_cut_every_port.py`
+PortTwice: 2 tests. No `.fk` under corpus, fk, tests, scripts, play or story writes a port twice
+(text scan), and no corpus entry elaborates with the finding.
+
+Suite: 2001 tests OK, 57 skipped, 3 expected failures. Test map, API doc regenerated; promises
+267 placed, 0 stubs.
