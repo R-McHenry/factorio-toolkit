@@ -313,15 +313,18 @@ Rails are not covered.
 - **S2.** Standing-route reuse is planned explicitly by the build script via `plan_routes`
   (which judges standing routes against the net as it is now, including its current ask, and
   classifies each net as kept, carried, held, grown, seeded, or fresh) and passed to `route(..., plan=p)`.
-  When `route` is called without a `plan`, it routes directly without calling the judge: player
-  seeds stand and every other net is routed fresh.
+  When `route` is called without a `plan`, player seeds stand, a net the player's pieces already
+  carry is carried, and every other net is routed fresh: no route of the toolkit's is kept or
+  grown. A net none of whose standing pieces is the toolkit's (nothing of its own stands, or
+  only the player's seeds) is read by the same test of the judge's that `plan_routes` makes.
   A piece two nets share (the belt of a lane pair) carries both: where one of the two is grown
   or laid again, the other is grown with it from what stands, and none of its pieces is lost.
-  In `plan_routes`, before anything is laid for a net, the judge checks whether the layout as it
-  stands carries it (the player's pieces, the seeds, a held route, or nothing at all where its
-  ports kiss): first by the loosest reach, every driver reaching some consumer and every consumer
-  reached by some driver, then as the judge grades the net. A net so carried gets nothing laid,
-  is recorded as routed with no new piece, and is never failed for want of a way nor refused on
+  In `plan_routes` (and, for such a net, in `route` without a plan), before anything is laid
+  for a net, the judge checks whether the layout as it stands carries it (the player's pieces,
+  the seeds, a held route, or nothing at all where its ports kiss): first by the loosest reach,
+  every driver reaching some consumer and every consumer reached by some driver, then as the
+  judge grades the net. A net so carried gets nothing laid, is recorded as routed with no new
+  piece, and is never failed for want of a way nor refused on
   its width. A part of a joined net inside a module that states an area, whose pieces stand
   (the module's routes pasted there) and reach its ports, is read by the judge alone, its
   ports as its ends: where it connects, leaks nothing and meets its own asks, it is kept as it

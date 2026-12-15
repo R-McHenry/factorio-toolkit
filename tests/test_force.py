@@ -52,11 +52,10 @@ class Stated(unittest.TestCase):
         F.force("all")
         self.assertGreater(rates.inserter_rate("fast-inserter"), one)
 
-    # Since ed151b4 (route without a plan makes no judge call): this source's net names no item,
-    # so the search is never called and nothing reads a hand size; the stop came from the judge
-    # the old route ran while planning. A net with an item still stops in the search, and
-    # plan_routes still stops (pass 64, scratchpad p64/f2.py, f2b.py). The owner's to decide.
-    @unittest.expectedFailure
+    # This source's net names no item, so the search is never called; the stop comes from the
+    # judge route asks whether the player's pieces carry the net (S2, pass 65; expected to fail
+    # in pass 64, when route without a plan asked no judge). A net with an item stops in the
+    # search as well.
     def test_F2_the_router_and_the_judge_stop_with_no_force(self):
         from fk.asks import step as asks
         from fk.design import elaborate

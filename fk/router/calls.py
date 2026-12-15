@@ -36,8 +36,9 @@ def plan_routes(design, layout, table, *, units=(), options: Options = Options()
 
     Called explicitly by the build script when it wants to keep, grow, or reuse standing routes
     and seeds. Pass the returned ``Plan`` to ``route(..., plan=plan)`` (using ``plan.layout`` as
-    the starting layout). When ``route()`` is called without a ``plan``, it routes directly
-    without calling the judge.
+    the starting layout). When ``route()`` is called without a ``plan``, the toolkit's standing
+    routes are laid fresh; only a net the player's pieces already carry is read as it stands
+    (``standing.direct_plan``).
     """
     catalog = _catalog(catalog)
     units = tuple(units)
@@ -54,7 +55,9 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
     ``layout`` is the starting layout: the design's entities and whatever obstacles or seeds
     stand. ``table`` is the ask table (A3). ``units`` are the instance paths the script chose to
     route and store as one (M15). ``plan`` is an optional ``Plan`` from ``plan_routes(...)``;
-    when omitted, ``route`` routes directly without judging standing routes. ``store`` is a
+    when omitted, the player's seeds stand, a net the player's own pieces already carry is
+    carried (nothing laid), and every other net is routed fresh, any toolkit route of it
+    standing in ``layout`` discarded (S2). ``store`` is a
     ``fk.build.store.Store`` for unit results, or None (U1, U3). ``stop`` is a callable asked
     between nets (B6); ``progress`` is called with a line for each net (B6).
     """
@@ -134,8 +137,8 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
 
     ``records`` are the ``UnitRec`` values earlier calls returned: a unit inside this one is
     worked around by its hull. ``plan`` is an optional ``Plan`` from ``plan_routes(...)``;
-    when omitted, ``route_unit`` uses a direct judge-free plan. The result's routes and units
-    hold the earlier calls' rows and this unit's.
+    when omitted, ``route_unit`` plans as ``route`` says (``standing.direct_plan``). The
+    result's routes and units hold the earlier calls' rows and this unit's.
     """
     # TEST: U1 a unit taken from the store is identical to routing it fresh
     # TEST: U3 a change re-routes only the units whose inputs changed
@@ -144,7 +147,14 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     catalog = _catalog(catalog)
     units = tuple(units)
     if plan is None:
-        plan = st.direct_plan(design, layout, table, options, units, catalog, unit=unit)
+        # S2 (pass 65): without a plan a net only the player's pieces stand for is read as it
+        # stands (carried, held, short), by the judge on this layout; the toolkit's routes are
+        # laid fresh
+        whole = not units and not options.skip and options.only is None
+        with timing.span("plan (the player's pieces read)"):
+            plan = st.direct_plan(
+                design, layout, table, options, units, catalog, unit=unit,
+                judge_for=lambda lay: _judge_for(design, lay, table, catalog, whole))
     else:
         plan = st.Plan(layout, plan.nets)
     mine = {g.name: g for g in st.groups(design, plan.layout, table, units) if g.unit == unit}

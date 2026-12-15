@@ -119,9 +119,12 @@ def route_module(source, kind, params=None, *, options: Options = Options(), com
     """One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path) is
     elaborated with the module ``kind`` as its top level and ``params`` its parameters
     (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5),
-    and routed with ``options`` on what stands (``committed``: a layout routed before, S2). The
-    result's layout is the module's; ``paste_routes`` puts its routes at each copy of it in the
-    outer design, where the router keeps them and ends the outer legs at the module's ports."""
+    and routed with ``options`` on ``committed`` (a layout routed before), without a plan: the
+    player's seeds stand, a net the module's own pieces carry is carried, and a toolkit route
+    standing in ``committed`` is laid fresh, not kept (S2). The result's layout is the module's;
+    ``paste_routes`` puts its routes at each copy of it in the outer design, where a top-level
+    route given a plan (``plan_routes``) keeps them and ends the outer legs at the module's
+    ports; without a plan they are laid fresh like any toolkit route."""
     # TEST: B9 tests/test_router_p44_hierarchy.py a module routed alone is complete with its
     #       ports as ends, and its routes pasted at every copy are kept by the top-level route
     d = elaborate(source, params, module=kind)
