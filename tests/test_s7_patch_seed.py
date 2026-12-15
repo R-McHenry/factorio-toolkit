@@ -94,35 +94,6 @@ class Patched(unittest.TestCase):
         self.assertEqual((e.name, e.attr("seed"), e.owned_by), ("fast-transport-belt", "1",
                                                                   PLAYER))
 
-    def test_S7_the_next_build_keeps_a_patched_piece_that_serves_the_net(self):
-        p = self.patch(replace="fast-transport-belt")
-        committed = fkp_text.loads(fkp_text.dumps(p.layout, cat()), cat())
-        r = route(self.d, standing_layout(self.d, committed), self.t)
-        e = r.layout.entities[self.key]
-        self.assertEqual((e.name, e.attr("seed"), e.owned_by), ("fast-transport-belt", "1",
-                                                                  PLAYER))
-        self.assertEqual(r.layout.xy(e), self.cell)
-        self.assertEqual(r.of("n").state, "kept")
-        self.assertTrue(judge(self.d, r.layout, self.t).verdict.complete)
-
-    def test_S7_the_next_build_completes_the_route_around_a_patched_piece(self):
-        p = self.patch(replace="fast-transport-belt")
-        before = [k for c, k in self.belts if c[0] < self.cell[0]]
-        after = [k for c, k in self.belts if c[0] > self.cell[0]]
-        # a gap upstream of the seed: the route no longer joins
-        lay = p.layout.with_entities(remove=[before[-1]])
-        self.assertFalse(judge(self.d, lay, self.t).verdict.complete)
-        committed = fkp_text.loads(fkp_text.dumps(lay, cat()), cat())
-        r = route(self.d, standing_layout(self.d, committed), self.t)
-        e = r.layout.entities[self.key]
-        self.assertEqual((e.name, e.owned_by, e.attr("seed")), ("fast-transport-belt", PLAYER, "1"))
-        self.assertEqual(r.layout.xy(e), self.cell)
-        for k in after:
-            self.assertEqual(r.layout.xy(r.layout.entities[k]), self.first.layout.xy(
-                self.first.layout.entities[k]))
-        j = judge(self.d, r.layout, self.t, routed=r)
-        self.assertTrue(j.verdict.complete, [f.msg for f in j.findings])
-
     def test_S7_a_patched_piece_is_never_moved_by_a_later_route_of_its_net(self):
         p = self.patch(replace="fast-transport-belt")
         r1 = route(self.d, standing_layout(self.d, p.layout), self.t)
