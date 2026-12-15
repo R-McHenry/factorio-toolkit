@@ -28,6 +28,13 @@ def write_layout(layout, path: str, *, catalog=None) -> Written:
     from ..layout import text
     from ..facts import catalog as catmod
     cat = catalog or catmod.Catalog.load()
+    # Y13: the toolkit joins every pole it lays, so a script never wires poles by hand
+    import dataclasses
+    from ..circuits.copper import wires_of
+    copper = wires_of(layout, cat)
+    if copper:
+        others = tuple(w for w in layout.wires if w.colour != "copper")
+        layout = dataclasses.replace(layout, wires=others + tuple(copper))
     out = text.dumps(layout, cat)
     import os
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)

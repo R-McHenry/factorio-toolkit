@@ -360,7 +360,28 @@ def parse(text: str) -> Plan:
     items = p.items(None, 0)
     plan = Plan(Block("par", tuple(items), 0), p.end, p.start, text)
     check(plan)
+    _named_tests(plan.body, p.names)
     return plan
+
+
+def _named_tests(item, names):
+    """Refuse a ``done NAME`` or ``built NAME`` test whose NAME no action of the plan has: it would
+    wait for ever (a technology is tested with ``research``)."""
+    from .conditions import tests_of
+    cond = getattr(item, "cond", None)
+    if cond is not None:
+        for t in tests_of(cond):
+            kind, _, name = t.subject.partition(" ")
+            if kind in ("done", "built") and name not in names:
+                raise PlanError(
+                    item.line, f"{kind} {name}: no action of the plan is named {name}, so this "
+                    "would wait for ever",
+                    f"research {name} for a technology, or name an action: {name}: paste FILE @X,Y")
+    if isinstance(item, Block):
+        for x in item.items:
+            _named_tests(x, names)
+    elif isinstance(item, Trigger):
+        _named_tests(item.do, names)
 
 
 def _held(path):
