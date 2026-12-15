@@ -98,8 +98,10 @@ def pose(design, options, node, cat, lay, flat, stand, out):
     """The ground of call ``out`` (``Call``): the cells blocked (Z5, M14), the layout's box
     and the search's bounds, and the cells outside the nets' scopes inside the bounds blocked
     but where an end stands (I1, M13). (``problem.pose``'s ground block.)"""
-    blocked = set(options.keep_off) | _leaf_area_cells(design, node)
+    blocked = set(options.keep_off) | set(options.obstacles.blocked) | _leaf_area_cells(design, node)
     out.blocked = frozenset(blocked)
+    out.no_underground = frozenset(options.obstacles.no_underground)
+    out.ug_ends = tuple(options.obstacles.ug_ends)
     box = None
     for e in lay.entities.values():
         b = cat.box(e.name, e.cell, e.dir)

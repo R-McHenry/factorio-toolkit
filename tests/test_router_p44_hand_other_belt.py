@@ -28,7 +28,8 @@ class HandOtherBelt(unittest.TestCase):
     def test_N1_S3_iron_is_not_laid_onto_the_gear_belt(self):
         d = api.elaborate(os.path.join(HERE, "trio2.fk"), {})
         t = api.asks(d)
-        r = api.route(d, api.standing_layout(d, None), t)
+        p = api.plan_routes(d, api.standing_layout(d, None), t)
+        r = api.route(d, p.layout, t, plan=p)
         j = api.judge(d, r.layout, t, routed=r)
         self.assertEqual(j.of("iron").leaks, (), j.lines)
         self.assertTrue(j.verdict.complete, j.lines)

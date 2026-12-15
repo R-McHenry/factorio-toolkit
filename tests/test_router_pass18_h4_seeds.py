@@ -37,7 +37,9 @@ class GrownFromSeeds(unittest.TestCase):
         seeded = st.seed_pieces(lay, belts)
         cut = [k for k in belts if seeded.xy(seeded.entities[k])[0] == 23]
         cls.lay = seeded.with_entities(remove=cut)
-        cls.r = route(s.d, cls.lay, s.t)
+        from fk.router import plan_routes
+        p = plan_routes(s.d, cls.lay, s.t)
+        cls.r = route(s.d, p.layout, s.t, plan=p)
 
     def test_H4_S4_only_the_gap_is_laid(self):
         """H4, S4: the host's new belts stand on row 5 only (the gap), none on another row."""

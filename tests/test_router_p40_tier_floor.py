@@ -49,7 +49,10 @@ class Floor(unittest.TestCase):
         first = route(d1, options=TIERS)
         self.assertEqual(names(first.layout, "n"), ["fast-transport-belt"], first.lines)
         d2 = design(LINE.replace("RATE", "5"), head=False)
-        r = route(d2, st.standing_layout(d2, first.layout), asks(d2), options=YELLOW)
+        from fk.router import plan_routes
+        t2 = asks(d2)
+        p = plan_routes(d2, st.standing_layout(d2, first.layout), t2, options=YELLOW)
+        r = route(d2, p.layout, t2, options=YELLOW, plan=p)
         self.assertEqual(r.of("n").state, KEPT, r.lines)
         self.assertEqual(names(r.layout, "n"), ["fast-transport-belt"])
 

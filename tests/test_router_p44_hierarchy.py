@@ -85,7 +85,8 @@ def by_script(p, d, t, o):
     base = d.layout
     for c in copy_paths(d):
         base = api.paste_routes(base, inner.layout, d, c)
-    return inner, base, api.route(d, base, t, options=o)
+    p = api.plan_routes(d, base, t, options=o)
+    return inner, base, api.route(d, p.layout, t, options=o, plan=p)
 
 
 def area_cells(d, path):
@@ -157,7 +158,8 @@ class Hierarchy(unittest.TestCase):
         pasted = sorted(k for k in set(self.base.entities) - set(self.d.layout.entities)
                         if "/c0." in k and "inserter" not in self.base.entities[k].name)
         base = self.base.with_entities(remove=[pasted[0]])
-        r = api.route(self.d, base, self.t, options=self.o)
+        p = api.plan_routes(self.d, base, self.t, options=self.o)
+        r = api.route(self.d, p.layout, self.t, options=self.o, plan=p)
         f = [x for x in r.findings if x.code == "inside-not-carried"]
         self.assertTrue(f, r.lines)
         self.assertEqual(f[0].where, "c0")

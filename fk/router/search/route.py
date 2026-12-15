@@ -66,9 +66,9 @@ the tiles it protects.
 The nets of a unit are negotiated (``fkcore.unitroute``): each is laid seeing the others' tiles
 at a price, and the ones that still clash are laid again. ``fkcore.connect`` is the judge: a
 routed layout is done when every net is connected with no SPILL. The router runs it on its own
-result: a net whose route leaks or does not connect is re-routed around the tiles at fault, else
-refused with the judge's line. A route is laid under the designer's settings as written
-(``fkcore.routesettings``); nothing escalates on its own (12-08).
+result: a net whose route leaks or does not connect is refused immediately as a search defect
+with the judge's line (leaks are never silently retried around). A route is laid under the
+designer's settings as written (``fkcore.routesettings``); nothing escalates on its own (12-08).
 
 **A rebuild patches what stands** (2.0, Rory 2026-10-21: "Pin what stands and make patch changes
 rather than regenerating the base"). ``route --only stale`` hands the router, as ``patch``, the
@@ -125,7 +125,6 @@ _BELT_KINDS = frozenset({"transport-belt", "underground-belt", "splitter"})
 _REACH = {"fast-inserter": 1, "inserter": 1, "burner-inserter": 1, "long-handed-inserter": 2,
           **factsmod.inserter_reach()}
 _NEAR = 12         # tiles around a net's own ends it is searched in first (2.0.45)
-_REPAIRS = 2       # judge-and-reroute rounds before a leaking net is refused
 #: What a fluid net that failed the first pass gets for passes in another order
 #: (``fluid_route.Pass.lay``; the build script's ``route --group-budget S``): counted in net
 #: searches, ``fluid_route.SEARCHES_A_SECOND`` for each unit, never on a clock (SPEC U4). The finish, W10:
@@ -667,6 +666,10 @@ class Spans(dict):
         self.ends = dict(ends or {})
 
 
+_EXTRA_NO_UG: frozenset = frozenset()
+_EXTRA_UG_ENDS: tuple = ()
+
+
 def _ug_spans(cat, ents):
     """Per axis, the tiles no new same-axis tunnel may cover (the game would pair it wrong):
     every underground end (any tier, paired or alone; ``ug`` known or not) and the hidden tiles of
@@ -704,6 +707,12 @@ def _ug_spans(cat, ents):
                 if (t + 2) % 4 in sides(*o):
                     spans[h % 2] |= {(x + _DX[t] * j, y + _DY[t] * j) for j in range(k + 1)}
                 break
+    if _EXTRA_NO_UG:
+        spans[0] |= _EXTRA_NO_UG
+        spans[1] |= _EXTRA_NO_UG
+    for xy, name, h, kind in _EXTRA_UG_ENDS:
+        spans[h % 2].add(xy)
+        spans.ends[xy] = (name, h, kind)
     return spans
 
 
@@ -4353,7 +4362,7 @@ class _Buckets:
 def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=None, ug=None,
                  on_net=None, on_reach=None, seeds=None, keep=(), stale=None, hand_size=None,
                  costs=None, net_settings=None, asks=None, kept_seeds=None,
-                 hands_allow=None) -> Routed:
+                 hands_allow=None, no_underground=(), ug_ends=()) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet (``_route_layout``) under
     the settings of this call (one ``routesettings.RouteCtx``, ``route_ctx``; no module global is
     set, so nothing is put back on return). ``fk.router.unit`` calls it with a posed problem
@@ -4385,9 +4394,16 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
     policy = dict(on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}),
                   keep=frozenset(keep or ()), stale=dict(stale or {}), asks=asks,
                   kept_seeds=dict(kept_seeds or {}))
-    ctx = route_ctx(cat, hand_size=hand_size, ug=ug, costs=over, net_settings=net_settings,
-                    hands_allow=hands_allow)
-    res = _route_layout(flat, lay, cat, bounds, limit, blocked, patch, **policy, ctx=ctx)
+    global _EXTRA_NO_UG, _EXTRA_UG_ENDS
+    prev_no_ug, prev_ug_ends = _EXTRA_NO_UG, _EXTRA_UG_ENDS
+    _EXTRA_NO_UG = frozenset(no_underground or ())
+    _EXTRA_UG_ENDS = tuple(ug_ends or ())
+    try:
+        ctx = route_ctx(cat, hand_size=hand_size, ug=ug, costs=over, net_settings=net_settings,
+                        hands_allow=hands_allow)
+        res = _route_layout(flat, lay, cat, bounds, limit, blocked, patch, **policy, ctx=ctx)
+    finally:
+        _EXTRA_NO_UG, _EXTRA_UG_ENDS = prev_no_ug, prev_ug_ends
     if res.failed and steinermod.carry_on(ctx.lane_costs) and \
             ctx.settings_of(None).ground.mode != "off":
         # 5.2.1: a build that leaves a net failed with the hands as carriers is laid again
@@ -5337,9 +5353,8 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     for net in todo:
         for e in added.get(net, ()):
             new.add(e)
-    _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain, swaps,
-            (ribs, rib_of, rib_lines, net_frames, joints), riders, region_of, seeds=seeds,
-            ctx=ctx)
+    _check_routed(flat, new, cat, js, order, added, failed, how,
+                  (ribs, rib_of, rib_lines), riders)
     for net in sorted(failed):
         if net in rib_of or js[net].fluid:
             continue          # a ribbon's net is never tried alone (it would be a loose belt)
@@ -5667,138 +5682,47 @@ def _no_region(net, ends=None):
     return frozenset()
 
 
-def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain,
-            swaps=None, ribbons=None, rode=(), region_of=None, seeds=None, *, ctx):
-    """Judge the belt routes laid this run; re-route a net that leaks or does not connect around
-    the tiles at fault (promoting other nets' belts when nothing else routes, into ``swaps``),
-    else refuse it (its carriers go, the judge's line is the reason). A ribbon's net (2.1,
-    ``ribbons``: the ribbons, net -> ribbon, their report lines, net_frames, joints) is
-    re-routed with its whole ribbon, or the whole ribbon is refused.
-
-    ``rode``: the nets that rode on another net's hand (Rory 11-11). One the judge finds apart
-    (that hand went: its net was refused, or laid again with a hand of its own) is routed again
-    as a net of its own, which lays its own hand; any other net found apart with no tile at
-    fault is refused, as before."""
-    avoid, soft_kept = {}, set()
-    ribs, rib_of, rib_lines, net_frames, joints = ribbons or ({}, {}, {}, None, ())
-    for round_ in range(_REPAIRS + 1):
-        mine = [n for n in order if n in added]
-        bad = _judge(flat, new, cat, mine, js)
-        if not bad:
-            return
-        seen = set()
-        for net in sorted(bad, key=order.index):
-            reason, tiles = bad[net]
-            if net in rib_of:
-                key = rib_of[net]
-                if key in seen:
-                    continue
-                seen.add(key)
-                rib = ribs[key]
-                why_all = "; ".join(f"{m}: {bad[m][0]}" for m in dict.fromkeys(rib.nets)
-                                    if m in bad)
-                for m in dict.fromkeys(rib.nets):
-                    if m in bad:
-                        avoid.setdefault(key, set()).update(bad[m][1])
-                    for e in added.pop(m, ()):
-                        new.entities.pop(e.key, None)
-                    how.pop(m, None)
-                rib_lines.pop(key, None)
-                if round_ == _REPAIRS or not avoid.get(key):
-                    for m in rib.nets:
-                        failed[m] = f"ribbon {key}: {why_all}"
-                    continue
-                fnet, bnet = net_frames(rib.nets[0])
-                near = set(avoid[key])
-                if region_of is not None:
-                    for m in rib.nets:
-                        near |= region_of(m)
-                from . import ribbons as ribmod
-                got, why, summary = ribmod.route(cat, rib, list(new.entities.values()), fnet, js,
-                                                 bnet, limit, terrain, near, joints, ctx=ctx)
-                if got is None:
-                    for m in rib.nets:
-                        failed[m] = f"ribbon {key}: {why_all}; re-routed around it: {why}"
-                    continue
-                for m, laid in got.items():
-                    added[m] = laid
-                    how[m] = why[m]
-                    for e in laid:
-                        new.add(e)
-                rib_lines[key] = summary
+def _check_routed(flat, new, cat, js, order, added, failed, how, ribbons=None, rode=()):
+    """Check newly routed nets once with ``_judge``. A leak, overlap, facing underground, foreign
+    lane item, or disconnected route is a search defect: its carriers are removed and the net is
+    failed immediately with the judge's reason (never silently retried around). A soft ``ug-order``
+    build-order warning is kept as laid and noted in ``how``."""
+    ribs, rib_of, rib_lines = ribbons or ({}, {}, {})
+    mine = [n for n in order if n in added]
+    bad = _judge(flat, new, cat, mine, js)
+    if not bad:
+        return
+    seen = set()
+    for net in sorted(bad, key=order.index):
+        reason, _tiles = bad[net]
+        if net in rib_of:
+            key = rib_of[net]
+            if key in seen:
                 continue
-            # 4.0.34: an end only the build order would turn round (ug-order) is moved when a
-            # route around it is found, else it stands as laid, and the ug-order line says so
-            soft = reason.startswith(_ORDER_WHY)
-            if soft and (round_ == _REPAIRS or net in soft_kept):
-                continue
-            old, old_how = added[net], how.get(net, "")
-            for e in added.pop(net):
-                del new.entities[e.key]
-            how.pop(net, None)
-            rider, ride_was = net in rode, getattr(rode, "rides", {}).get(net)
-            if hasattr(rode, "take"):
-                # what it rode carries it no longer (the finish, W11)
-                back = {k: e for k, e in rode.take(net).items() if k in new.entities}
-                for k, e in back.items():
-                    new.entities[k] = e
-                for o in {unitroute.route_net_of(k) for k in back}:
-                    if o in added:
-                        added[o] = rode.swap(added[o], back)
-            if round_ == _REPAIRS or (not tiles and not rider):
-                failed[net] = reason
-                continue
-            avoid.setdefault(net, set()).update(tiles)
-            if region_of is not None:
-                avoid[net] |= region_of(net)
-            # 5.0 step 6 (tests/test_net_contract.py): a sealed unit's net searches in its unit's
-            # frame; the top level's blocks every sealed frame, the net's own included
-            fnet, bnet = net_frames(net) if net_frames else (frames, box)
-            if (seeds or {}).get(net):
-                # SPEC S4: a seeded net is laid again through its seed or fails saying so,
-                # never laid again without it (exp10: a seeded pair the judge refused was laid
-                # anew here, its seed gone with nothing said)
-                got, why = _route_seeded(cat, js[net], list(new.entities.values()), fnet, js,
-                                         bnet, limit, terrain, avoid[net], seeds[net],
-                                         allow=_crossings(flat), flat=flat, ctx=ctx)
-                if got is None:
-                    failed[net] = f"{reason}; laid again through your seed: {why}"
-                    continue
-            else:
-                got, why = _route_one(cat, js[net], list(new.entities.values()), fnet, js, bnet,
-                                      limit, terrain, avoid[net], allow=_crossings(flat),
-                                      ctx=ctx)
-            if got is None and soft:
-                added[net] = old
-                how[net] = f"{old_how}; kept with a ug-order end: {reason}".lstrip("; ")
-                for e in old:
-                    new.add(e)
-                if ride_was is not None:
-                    back = rode.put(net, ride_was, new.entities.get)
-                    for k, e in back.items():
-                        new.entities[k] = e
-                    for o in {unitroute.route_net_of(k) for k in back}:
-                        if o in added:
-                            added[o] = rode.swap(added[o], back)
-                soft_kept.add(net)
-                continue
-            if got is None and swaps is not None:
-                prom = _route_promoted(cat, js[net], list(new.entities.values()), fnet, js, bnet,
-                                       limit, terrain, avoid[net], _crossings(flat), ctx=ctx)
-                if prom is not None:
-                    got, why, mine = prom
-                    gone = {k for s in mine for k in s[0]}
-                    for k in gone:
-                        del new.entities[k]
-                    for s in mine:
-                        for e in s[1]:
-                            new.add(e)
-                    _swap_added(added, mine)
-                    swaps += mine
-            if got is None:
-                failed[net] = f"{reason}; re-routed around it: {why}"
-                continue
-            added[net] = got
-            how[net] = why
-            for e in got:
-                new.add(e)
+            seen.add(key)
+            rib = ribs[key]
+            why_all = "; ".join(f"{m}: {bad[m][0]}" for m in dict.fromkeys(rib.nets)
+                                if m in bad)
+            for m in dict.fromkeys(rib.nets):
+                for e in added.pop(m, ()):
+                    new.entities.pop(e.key, None)
+                how.pop(m, None)
+            rib_lines.pop(key, None)
+            for m in rib.nets:
+                failed[m] = f"search defect (ribbon {key}): {why_all}"
+            continue
+        if reason.startswith(_ORDER_WHY):
+            old_how = how.get(net, "")
+            how[net] = f"{old_how}; kept with a ug-order end: {reason}".lstrip("; ")
+            continue
+        for e in added.pop(net):
+            del new.entities[e.key]
+        how.pop(net, None)
+        if hasattr(rode, "take"):
+            back = {k: e for k, e in rode.take(net).items() if k in new.entities}
+            for k, e in back.items():
+                new.entities[k] = e
+            for o in {unitroute.route_net_of(k) for k in back}:
+                if o in added:
+                    added[o] = rode.swap(added[o], back)
+        failed[net] = f"search defect: {reason}"

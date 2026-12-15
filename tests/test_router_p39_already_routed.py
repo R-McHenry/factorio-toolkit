@@ -72,7 +72,9 @@ class PlayersBelts(unittest.TestCase):
                 d = design(LINE.replace("REACH", reach), files={"line.ent": LINE_ENT},
                            head=False)
                 t = asks(d)
-                r = route(d, table=t)
+                from fk.router import plan_routes
+                p = plan_routes(d, d.layout, t)
+                r = route(d, p.layout, t, plan=p)
                 (rec,) = [x for x in r.routes]
                 self.assertEqual(rec.state, ROUTED, rec)
                 self.assertIn("carried as it stands, nothing laid", rec.reason)
@@ -106,8 +108,10 @@ class Held(unittest.TestCase):
                           for y in (3, 2, 1)])
         d = hold(d, "n")
         t = asks(d)
+        from fk.router import plan_routes
         standing_ = st.standing_layout(d, first)
-        r = route(d, standing_, t)
+        p = plan_routes(d, standing_, t)
+        r = route(d, p.layout, t, plan=p)
         self.assertEqual(r.of("n").state, HELD, r.lines)
         self.assertIn("carried as it stands, nothing laid", r.of("n").reason)
         laid = {k for k in r.layout.entities if k.startswith("~")}
@@ -130,7 +134,9 @@ class SeededWhole(unittest.TestCase):
         mine = toolkit(first.layout, "w")
         self.assertTrue(mine)
         d2 = seed(d, "w", mine)
-        r = route(d2, st.standing_layout(d2, first.layout), t, options=ROUNDS[2])
+        from fk.router import plan_routes
+        p = plan_routes(d2, st.standing_layout(d2, first.layout), t, options=ROUNDS[2])
+        r = route(d2, p.layout, t, options=ROUNDS[2], plan=p)
         self.assertEqual(r.of("w").state, ROUTED, r.lines)
         self.assertIn("by the player's seeds", r.of("w").reason)
         self.assertNotIn("width", r.of("w").reason)

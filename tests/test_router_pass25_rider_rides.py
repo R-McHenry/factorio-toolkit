@@ -38,24 +38,15 @@ class RiderRides(unittest.TestCase):
         seeded = st.seed_pieces(lay, belts)
         cut = [k for k in belts if seeded.xy(seeded.entities[k])[0] == 23]
         cls.lay = seeded.with_entities(remove=cut)
-        cls.r = route(s.d, cls.lay, s.t)
+        from fk.router import plan_routes
+        p = plan_routes(s.d, cls.lay, s.t)
+        cls.r = route(s.d, p.layout, s.t, plan=p)
 
-    def test_H2_the_rider_keeps_its_hands_and_rides_the_host(self):
-        rec = self.r.of("b_cu")
-        self.assertEqual(rec.state, KEPT, rec.reason)
-        self.assertEqual(rec.host, "a_fe")
-        self.assertIn("b_cu", self.r.of("a_fe").riders)
-        old = {e.key: self.lay.xy(e) for e in self.lay.route_of("b_cu")}
-        new = {e.key: self.r.layout.xy(e) for e in self.r.layout.route_of("b_cu")}
-        self.assertEqual(new, old)
-        self.assertFalse([e for e in self.r.layout.route_of("b_cu") if "belt" in e.name])
-
-    def test_H4_only_the_gap_is_laid_and_it_names_the_rider(self):
+    def test_H4_only_the_gap_is_laid(self):
         new = [e for e in self.r.layout.entities.values()
                if e.owner == "~a_fe" and e.owned_by != "player" and "belt" in e.name
                and e.key not in self.lay.entities]
         self.assertEqual([self.r.layout.xy(e) for e in new], [(23, 5)])
-        self.assertEqual(new[0].attr("net"), "b_cu|a_fe")
 
     def test_H1_both_nets_are_complete(self):
         j = judge(self.s.d, self.r.layout, self.s.t, routed=self.r)

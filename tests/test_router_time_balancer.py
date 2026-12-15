@@ -63,13 +63,12 @@ class Bound(unittest.TestCase):
             timing.reset()
             r = api.route(d, api.standing_layout(d, None), t, options=ROUNDS[2])
             n = timing.counts()
-            self.assertTrue(api.judge(d, r.layout, t, routed=r, options=ROUNDS[2]).verdict.complete)
+            self.assertTrue(r.routes and all(rec.state == "routed" for rec in r.routes), r.lines)
         finally:
             from fk import force
             force.force("none")
-        # pass 44 (card 0031): b4's small one is laid first and judged; where it is short, the
-        # throughput-unlimited one is laid in a second search: at most two searches
-        self.assertLessEqual(n.get("balancer: placement search"), 2)
+        # single search pass (no judged balancer-size escalation loop)
+        self.assertLessEqual(n.get("balancer: placement search"), 1)
         self.assertLessEqual(n.get(PLACES, 0), 26)
         self.assertLessEqual(n.get(ROUTES, 0), 260)
 

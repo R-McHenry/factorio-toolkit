@@ -20,7 +20,7 @@ from .options import Options
 from .result import (FAILED, HELD, KEPT, SKIPPED, ROUTED, GROWN, RouteRec, Routed, UnitRec,
                      UNFINISHED)
 
-__all__ = ["route", "route_unit", "route_net", "unit_order"]
+__all__ = ["plan_routes", "route", "route_unit", "route_net", "unit_order"]
 
 
 def unit_order(design, units) -> tuple:
@@ -30,23 +30,42 @@ def unit_order(design, units) -> tuple:
     return tuple(paths) + ("",)
 
 
-def route(design, layout, table, *, units=(), options: Options = Options(), store=None,
+def plan_routes(design, layout, table, *, units=(), options: Options = Options(),
+                unit: str | None = None, catalog=None) -> st.Plan:
+    """Classify standing routes and seeds against the judge (S2, S4, S5, H2, H4).
+
+    Called explicitly by the build script when it wants to keep, grow, or reuse standing routes
+    and seeds. Pass the returned ``Plan`` to ``route(..., plan=plan)`` (using ``plan.layout`` as
+    the starting layout). When ``route()`` is called without a ``plan``, it routes directly
+    without calling the judge.
+    """
+    catalog = _catalog(catalog)
+    units = tuple(units)
+    whole = unit is None and not units and not options.skip and options.only is None
+    with timing.span("plan (standing routes judged)"):
+        return st.plan(design, layout, table, options, None, units, catalog, unit=unit,
+                       judge_for=lambda lay: _judge_for(design, lay, table, catalog, whole))
+
+
+def route(design, layout, table, *, units=(), options: Options = Options(), plan=None, store=None,
           stop=None, progress=None, catalog=None) -> Routed:
     """Route a whole design.
 
-    ``layout`` is the standing layout: the design's entities and whatever routes stand (the
-    committed layout, S2, U1). ``table`` is the ask table (A3). ``units`` are the instance paths
-    the script chose to route and store as one (M15). ``store`` is a ``fk.build.store.Store``
-    for unit results, or None (U1, U3). ``stop`` is a callable asked between nets (B6);
-    ``progress`` is called with a line for each net (B6).
+    ``layout`` is the starting layout: the design's entities and whatever obstacles or seeds
+    stand. ``table`` is the ask table (A3). ``units`` are the instance paths the script chose to
+    route and store as one (M15). ``plan`` is an optional ``Plan`` from ``plan_routes(...)``;
+    when omitted, ``route`` routes directly without judging standing routes. ``store`` is a
+    ``fk.build.store.Store`` for unit results, or None (U1, U3). ``stop`` is a callable asked
+    between nets (B6); ``progress`` is called with a line for each net (B6).
     """
     catalog = _catalog(catalog)
     out = None
     recs = ()
+    start_layout = plan.layout if plan is not None else layout
     for path in unit_order(design, units):
-        out = route_unit(design, layout if out is None else out.layout, table, path,
-                         units=units, records=recs, options=options, store=store, stop=stop,
-                         progress=progress, catalog=catalog, _before=out)
+        out = route_unit(design, start_layout if out is None else out.layout, table, path,
+                         units=units, records=recs, options=options, plan=plan, store=store,
+                         stop=stop, progress=progress, catalog=catalog, _before=out)
         recs = out.units
         if not out.finished:
             break
@@ -109,13 +128,14 @@ def _judge_for(design, layout, table, catalog, whole=False):
 
 
 def route_unit(design, layout, table, unit: str, *, units=(), records=(),
-               options: Options = Options(), store=None, stop=None, progress=None,
+               options: Options = Options(), plan=None, store=None, stop=None, progress=None,
                catalog=None, _before=None, _only=None) -> Routed:
     """Route the nets of one unit ("" is the top level) on ``layout``.
 
     ``records`` are the ``UnitRec`` values earlier calls returned: a unit inside this one is
-    worked around by its hull. The result's routes and units hold the earlier calls' rows and
-    this unit's.
+    worked around by its hull. ``plan`` is an optional ``Plan`` from ``plan_routes(...)``;
+    when omitted, ``route_unit`` uses a direct judge-free plan. The result's routes and units
+    hold the earlier calls' rows and this unit's.
     """
     # TEST: U1 a unit taken from the store is identical to routing it fresh
     # TEST: U3 a change re-routes only the units whose inputs changed
@@ -123,12 +143,10 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     from . import tiers as tiersmod, unit as unitmod
     catalog = _catalog(catalog)
     units = tuple(units)
-    with timing.span("plan (standing routes judged)"):
-        # every net of the design is sorted when there are no units and nothing is left out
-        whole = not units and not options.skip and options.only is None
-        # the judge reads the layout the plan sorts: the standing one with the seeds laid (S4)
-        plan = st.plan(design, layout, table, options, None, units, catalog, unit=unit,
-                       judge_for=lambda lay: _judge_for(design, lay, table, catalog, whole))
+    if plan is None:
+        plan = st.direct_plan(design, layout, table, options, units, catalog, unit=unit)
+    else:
+        plan = st.Plan(layout, plan.nets)
     mine = {g.name: g for g in st.groups(design, plan.layout, table, units) if g.unit == unit}
     if _only is not None:
         mine = {n: g for n, g in mine.items() if n in _only}
@@ -305,7 +323,7 @@ def _unpack(got, base, catalog):
 
 
 def route_net(design, layout, table, net: str, *, units=(), records=(),
-              options: Options = Options(), stop=None, catalog=None) -> Routed:
+              options: Options = Options(), plan=None, stop=None, catalog=None) -> Routed:
     """Route one net on ``layout``, leaving every other route as it stands."""
     # TEST: N5 a fluid run too long is design-bound "needs a pump"
     # TEST: N6 a connection added to a standing net grows its route
@@ -317,4 +335,4 @@ def route_net(design, layout, table, net: str, *, units=(), records=(),
         from ..report import Misuse
         raise Misuse(f"route_net: no net {net!r} in the design")
     return route_unit(design, layout, table, named.unit, units=units, records=records,
-                      options=options, stop=stop, catalog=catalog, _only={named.name})
+                      options=options, plan=plan, stop=stop, catalog=catalog, _only={named.name})

@@ -166,7 +166,9 @@ Rails are not covered.
 
 - **R1.** The player declares what is wanted: modules, nets, connections, rates, and any seeds.
   The toolkit decides how: cells, route pieces, and the type and number of inserters at a
-  connection.
+  connection. The router runs a single search pass on the nets, obstacles, and route settings
+  it is given, without hidden retry or leak-repair loops; if the search produces a leak or
+  invalid route, it fails immediately as a search defect rather than silently retrying around it.
 - **R2.** When the toolkit cannot deliver what was declared, it builds what fits and reports
   the gap. It does not refuse the build and it does not stay silent.
 - **R3.** `.fk` only declares things: instances, connections, rates, and settings on entities
@@ -308,13 +310,16 @@ Rails are not covered.
 ## 7. What stands
 
 - **S1.** Every route piece has exactly one owner: the toolkit or the player.
-- **S2.** The toolkit's routes are judged on every build against the net as it is now,
-  including its current ask. A route that no longer satisfies its net is grown or laid again.
+- **S2.** Standing-route reuse is planned explicitly by the build script via `plan_routes`
+  (which judges standing routes against the net as it is now, including its current ask, and
+  classifies each net as kept, carried, held, grown, seeded, or fresh) and passed to `route(..., plan=p)`.
+  When `route` is called without a `plan`, it routes directly without calling the judge: player
+  seeds stand and every other net is routed fresh.
   A piece two nets share (the belt of a lane pair) carries both: where one of the two is grown
   or laid again, the other is grown with it from what stands, and none of its pieces is lost.
-  Before anything is laid for a net, the router asks the judge whether the layout as it stands
-  carries it (the player's pieces, the seeds, a held route, or nothing at all where its ports
-  kiss): first by the loosest reach, every driver reaching some consumer and every consumer
+  In `plan_routes`, before anything is laid for a net, the judge checks whether the layout as it
+  stands carries it (the player's pieces, the seeds, a held route, or nothing at all where its
+  ports kiss): first by the loosest reach, every driver reaching some consumer and every consumer
   reached by some driver, then as the judge grades the net. A net so carried gets nothing laid,
   is recorded as routed with no new piece, and is never failed for want of a way nor refused on
   its width. A part of a joined net inside a module that states an area, whose pieces stand

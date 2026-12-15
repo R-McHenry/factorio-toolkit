@@ -24,7 +24,8 @@ def build(source, out=None):
     d = elaborate(source)                         # the source -> the design
     t = asks(d)                                   # a figure for each connection (P1)
     standing = standing_layout(d, committed)      # the design's entities and the routes that stand
-    r = route(d, standing, t)                     # default effort: inserters only (P2)
+    p = plan_routes(d, standing, t)               # decide what stands, grows, or routes fresh
+    r = route(d, p.layout, t, plan=p)             # default effort: inserters only (P2)
     lay = r.layout
     j = judge(d, lay, t, routed=r, options=Options())   # the verdict, under the default effort
     w = lay_wires(d, lay)                         # the written wires

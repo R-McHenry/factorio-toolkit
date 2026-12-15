@@ -38,9 +38,10 @@ from dataclasses import dataclass
 from ..design.model import CELL, DRIVER, EDGE
 from ..layout.record import (Entity, Layout, PLAYER, key_owner, net_owner, owner_kind)
 
-__all__ = ["Plan", "Group", "plan", "groups", "unit_of", "net_names_of", "standing_layout",
-           "apply_seeds", "discard", "hold_route", "unhold_route", "seed_pieces",
-           "SKIP", "DISCARD", "HELD", "KEEP", "GROW", "SEEDED", "FRESH", "CARRIED"]
+__all__ = ["Plan", "Group", "plan", "direct_plan", "groups", "unit_of", "net_names_of",
+           "standing_layout", "apply_seeds", "discard", "hold_route", "unhold_route",
+           "seed_pieces", "SKIP", "DISCARD", "HELD", "KEEP", "GROW", "SEEDED", "FRESH",
+           "CARRIED"]
 
 #: the plan's reason for a net the player's own entities join short of its ask: the router adds
 #: what it can, and where it can add nothing the player's pieces stand as the route (S3)
@@ -383,6 +384,51 @@ def _satisfied(judged, net: str):
         if jn.net == net:
             return bool(jn.routed and jn.connected and not jn.leaks and jn.met)
     return None
+
+
+def direct_plan(design, layout, table, options, units=(), catalog=None, unit=None) -> Plan:
+    """Judge-free plan for direct ``route()`` calls: applies seeds, honors ``skip``/``only``/
+    ``unroute``/``hold`` and kissing ends, and routes every other net directly (``SEEDED`` when
+    player/seed pieces stand on it, else ``FRESH``). Standing-route reuse (``KEEP``/``GROW``/
+    ``CARRIED``) is the build script's to ask for via ``plan_routes``."""
+    every = groups(design, layout, table, units)
+    names = {p: g.name for g in every for p in g.parts}
+    gs = [g for g in every if unit is None or g.unit == unit]
+    lay, _found = apply_seeds(layout, design, catalog, names)
+    unrouted = set(design.unroute)
+    out = {}
+    for g in gs:
+        n = g.name
+        if _matches(n, g.parts, options.skip):
+            out[n] = (SKIP, "left alone by the script (S6)")
+            continue
+        if options.only is not None and not _matches(n, g.parts, options.only):
+            out[n] = (SKIP, "not asked for in this call")
+            continue
+        if unrouted & set(g.parts) or n in unrouted:
+            lay = discard(lay, n)
+            has_player = bool(lay.route_of(n))
+            out[n] = (SEEDED if has_player else FRESH, "unroute: the toolkit's pieces discarded (S4)")
+            continue
+        if g.kissed and not g.conns:
+            out[n] = (CARRIED, CARRIED_WHY.replace(
+                "every driver reaches a consumer and the judge finds the net complete",
+                "its ends kiss, each driver handing its items across the edge its consumer "
+                "takes them from") + " (S2, G14)")
+            continue
+        route = lay.route_of(n)
+        player = [e for e in route if e.owned_by == PLAYER]
+        mine = [e for e in route if e.owned_by != PLAYER]
+        if g.hold:
+            if mine:
+                lay = hold_route(lay, n)
+            route = lay.route_of(n)
+            out[n] = (HELD, "held (S5)") if route else (FRESH, "hold with nothing standing")
+            continue
+        if mine:
+            lay = discard(lay, n)
+        out[n] = (SEEDED, "seeded by player pieces (S4)") if player else (FRESH, "")
+    return Plan(lay, tuple((g.name, *out[g.name]) for g in gs))
 
 
 def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit=None,

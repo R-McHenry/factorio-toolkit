@@ -65,9 +65,11 @@ def effort(**kw):
 
 def again(src, before, options=Options(), files=None):
     """Build ``src`` on what stands in ``before`` (the committed layout of an earlier build)."""
+    from fk.router import plan_routes
     d = design(src, files=files)
     t = asks(d)
-    r = route(d, standing_layout(d, before), t, options=options)
+    p = plan_routes(d, standing_layout(d, before), t, options=options)
+    r = route(d, p.layout, t, options=options, plan=p)
     return d, t, r, judge(d, r.layout, t, routed=r, options=options)
 
 
@@ -387,9 +389,12 @@ module Fed box (0, 0) (2, 0) {
 f = Fed @(0, 0)
 net n{words}: f.out rate=0.5/s -> f.in rate=0.5/s
 '''
+        from fk.router import plan_routes
         files = {"h.ent": "inserter 0,0 W\n"}
         d = design(src.replace("{words}", ""), files=files)
-        r = route(d)
+        t = asks(d)
+        p = plan_routes(d, d.layout, t)
+        r = route(d, p.layout, t, plan=p)
         # S2 (pass 39): carried as it stands: routed, nothing laid, and the record says so
         self.assertEqual(r.of("n").state, ROUTED)
         self.assertIn("carried as it stands, nothing laid", r.of("n").reason)
@@ -397,7 +402,9 @@ net n{words}: f.out rate=0.5/s -> f.in rate=0.5/s
         self.assertTrue(judge(d, r.layout).verdict.complete)
         # S5: a hold net the player's entities join is HELD
         d = design(src.replace("{words}", " hold"), files=files)
-        r = route(d)
+        t = asks(d)
+        p = plan_routes(d, d.layout, t)
+        r = route(d, p.layout, t, plan=p)
         self.assertEqual(r.of("n").state, HELD)
         self.assertFalse(r.layout.route_of("n"))
 

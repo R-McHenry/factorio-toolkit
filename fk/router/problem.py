@@ -129,6 +129,8 @@ class Call:
     originals: dict = field(default_factory=dict)   # {net: [project Entity]} player's pieces
     stale: dict = field(default_factory=dict)       # {net: why}: the judge says it falls short
     no_ground: frozenset = frozenset()  # nets whose effort does not allow going underground (P2)
+    no_underground: frozenset = frozenset()  # tiles underground tunnels may not pass through
+    ug_ends: tuple = ()                      # ((x, y), name, heading, kind) single-ug combine hazards
     joined: set = field(default_factory=set)        # nets the player's own pieces already join
     lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}} (a net joined lane by lane)
     pair_groups: dict = field(default_factory=dict)  # {lane pair A|B: (A, B)}: two groups laid as one pair job (F1, H1)

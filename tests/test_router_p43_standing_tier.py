@@ -41,7 +41,9 @@ class StandingTier(unittest.TestCase):
         d2 = design(LINE.replace("RATE", "25"), head=False)
         t = asks(d2)
         o = opts("fast-transport-belt")
-        r = route(d2, st.standing_layout(d2, first.layout), t, options=o)
+        from fk.router import plan_routes
+        p = plan_routes(d2, st.standing_layout(d2, first.layout), t, options=o)
+        r = route(d2, p.layout, t, options=o, plan=p)
         after = {e.key: (e.name, r.layout.xy(e)) for e in r.layout.route_of("n")}
         self.assertEqual(after, before)
         self.assertTrue(all(name == "transport-belt" for name, _xy in after.values()))

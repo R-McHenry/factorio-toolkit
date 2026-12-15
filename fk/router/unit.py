@@ -1,11 +1,11 @@
-"""One unit's call (B9, G26, U2): the frame it is searched in, its content key, the search and
-the second loop, its hull.
+"""One unit's call (B9, G26, U2): the frame it is searched in, its content key, the search,
+its hull.
 
 A unit is searched in the frame of the four quarter-turned views of its layout whose entities
 sort first (``_frame_of``, G26), so every turn of a design is one problem to the search; its
 results are turned back, the cells its texts name too (``_unframed``). ``prepare`` poses the call
-and keys everything the search reads (U2); ``route_unit`` searches, settles (``again``) and
-returns the unit's record with its hull (B9).
+and keys everything the search reads (U2); ``route_unit`` runs the search once and returns the
+unit's record with its hull (B9).
 """
 from __future__ import annotations
 
@@ -15,15 +15,11 @@ from dataclasses import dataclass
 from ..geom import Transform
 from ..layout.record import Entity, InstRec, owner_kind
 from .. import force as _force
-from .result import FAILED, GROWN, KEPT
 from . import standing as st
 from . import timing
-from .problem import Call
+from .problem import Call, pose
 from . import answer
 from .answer import _owner_nets
-from .lanes import _patched
-from .again import _busy_again, _laid_again, _met, _riders_kept
-from .problem import pose, taken_up
 
 
 #: the name of the temporary node a unit is searched in (G26)
@@ -113,7 +109,9 @@ def _carried_key(car, plan, unit, nets, records):
         car.asks.rows, tuple(sorted((n, a) for n, a in car.asks.nets.items())),
         tuple(sorted((n, s) for n, s in car.net_settings.items())),
         car.hands_allow, car.ug, tuple(sorted(car.costs.items())), car.limit, car.bounds,
-        tuple(sorted(car.blocked)), tuple(sorted(car.no_ground)), tuple(sorted(car.stale.items())),
+        tuple(sorted(car.blocked)), tuple(sorted(car.no_ground)),
+        tuple(sorted(car.no_underground)), tuple(sorted(car.ug_ends)),
+        tuple(sorted(car.stale.items())),
         tuple(sorted((n, pieces(v)) for n, v in car.patch.items())),
         tuple(sorted((n, pieces(v)) for n, v in car.seeds.items())),
         tuple(sorted(car.stand_ins)), tuple(car.keep), car.fresh,
@@ -138,8 +136,18 @@ def prepare(design, layout, table, unit: str, nets, records, options, catalog=No
         layout = _rebased(layout, sub, t)
         if plan is not None:
             plan = st.Plan(_rebased(plan.layout, sub, t), plan.nets)
+        from .options import Obstacles
+        obs = options.obstacles
         options = dataclasses.replace(
-            options, keep_off=frozenset(t.cell(*c) for c in options.keep_off))
+            options,
+            keep_off=frozenset(t.cell(*c) for c in options.keep_off),
+            obstacles=Obstacles(
+                blocked=frozenset(t.cell(*c) for c in obs.blocked),
+                no_underground=frozenset(t.cell(*c) for c in obs.no_underground),
+                ug_ends=tuple((t.cell(*xy), name, (h + t.rot) % 4, kind)
+                              for xy, name, h, kind in obs.ug_ends),
+            ),
+        )
     gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
     car = pose(design, layout, table, options, catalog, gs, plan)
     key = _carried_key(car, plan, unit, nets, records)
@@ -255,7 +263,8 @@ def _call(car: Call, options, stop, progress):
                 seeds=rows(car.seeds), keep=car.keep, stale=car.stale or None,
                 hand_size=tuple(_force.hands()),        # F2: the stated force
                 costs=car.costs or None, net_settings=car.net_settings, asks=car.asks,
-                kept_seeds=rows(car.kept_seeds), hands_allow=car.hands_allow)
+                kept_seeds=rows(car.kept_seeds), hands_allow=car.hands_allow,
+                no_underground=car.no_underground, ug_ends=car.ug_ends)
     except _Stopped:
         return None, landed, True
     finally:
@@ -266,148 +275,12 @@ def _call(car: Call, options, stop, progress):
 
 def _search(design, layout, table, unit, nets, options, stop, progress, catalog, plan, units,
             car, key):
-    """The search itself, in the frame ``layout`` is in."""
+    """The search itself, in the frame ``layout`` is in. Runs once with no judged retry loop."""
     from .result import UnitRec
-    gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
-    with timing.span("kernel: first search"):
+    with timing.span("kernel: search"):
         res, landed, stopped = _call(car, options, stop, progress)
     with timing.span("answer.read"):
         new, recs, found = answer.read(car, res, landed, unit, plan, stopped)
-    sizes = dict(getattr(res, "balancers", None) or {})     # {carried net: balancer size}
-    last_sizes = {}                                         # the last ``lay_again``'s
-
-    def lay_again(new, names, recs, found, stopped, shared=(), bal_min=None):
-        """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
-        theirs put in place of the first search's, and whether the search was stopped."""
-        plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in names else w, why)
-                                               for n, w, why in plan.nets))
-        gs2 = [g for g in gs if g.name in names]
-        base = new.with_entities(remove=taken_up(new, names, car))
-        with timing.span("grow: lay again (search)"):
-            car2 = pose(design, base, table, options, catalog, gs2, plan2, shared=shared,
-                        bal_min=bal_min)
-            res2, landed2, stopped = _call(car2, options, stop, progress)
-            last_sizes.clear()
-            last_sizes.update(getattr(res2, "balancers", None) or {})
-            if bal_min is None:
-                # the nets laid again here: their balancers now are these
-                for c in [c for c in sizes if car.parts.get(c, c) in names]:
-                    del sizes[c]
-                sizes.update(last_sizes)
-            lay2, recs2, found2 = answer.read(car2, res2, landed2, unit, plan2, stopped)
-        recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
-        found = tuple(f for f in found if f.where not in names) + found2
-        return lay2, recs, found, stopped
-
-    # S2: a standing route that connects and meets its asks is kept; one that must reach more or
-    # carry more is grown from what stands (the router is told it is stale, so it grows a route
-    # it finds whole by its own reading). Only a route that cannot be grown is laid again, and
-    # the row says so: a growth the router could not make, or one that leaves the judge's asks
-    # unmet and that laying the net again meets.
-    if plan is not None and not stopped:
-        failed_grow = [r.net for r in recs if plan.word(r.net) == st.GROW
-                       and r.state == FAILED and _patched(car, r.net)]
-        if failed_grow:
-            new, recs, found, stopped = lay_again(new, failed_grow, recs, found, stopped)
-        grown = [r.net for r in recs if plan.word(r.net) == st.GROW and _patched(car, r.net)
-                 and r.state in (GROWN, KEPT) and not stopped]
-        for n in grown:
-            if _met(design, new, table, n, catalog, gs, options, layout) is not False:
-                continue
-            lay2, recs2, found2, stop2 = lay_again(new, [n], recs, found, stopped)
-            if not stop2 and _met(design, lay2, table, n, catalog, gs, options, layout) is True:
-                new, recs, found = lay2, recs2, found2
-        new, recs, found = _riders_kept(design, layout, table, catalog, plan, new, recs, found)
-    if plan is not None and not stopped:
-        # F1, H1 (pass 38): nets held to one lane whose ends share belts with other nets'
-        # lanes, where any of them failed: laid again one at a time, the net with the fewest
-        # shared ends first, so the partners stand when the net that meets several of them is
-        # laid, and it meets each partner's belt on its own lane (a host). Kept where fewer of
-        # them fail
-        ends_of = {}
-        for n, k in getattr(car.flat, "shared_ends", ()):
-            ends_of.setdefault(n, set()).add(k)
-        cluster = sorted(ends_of, key=lambda n: (len(ends_of[n]), n))
-        failed = {r.net for r in recs if r.state == FAILED}
-        if set(cluster) & failed and len(cluster) > 1:
-            cur = new.with_entities(remove=taken_up(new, cluster, car))
-            recs2, found2, stop2 = recs, found, stopped
-            for n in cluster:
-                cur, recs2, found2, stop2 = lay_again(cur, [n], recs2, found2, stop2,
-                                                      shared=car.flat.shared_ends)
-                if stop2:
-                    break
-            still = {r.net for r in recs2 if r.state == FAILED}
-            if not stop2 and len(set(cluster) & still) < len(set(cluster) & failed):
-                new, recs, found = cur, recs2, found2
-    chosen = {}                     # {carried net: the smallest balancer size it may take}
-    if not stopped:
-        # N2 (card 0019, pass 43): a wide net is laid with the smallest balancer that holds its
-        # belts first; where the judge finds that laying short of an ask, it is laid with the
-        # next size, and the first size whose laying meets every ask is kept. Where none does,
-        # the laying the judge finds least short is kept (the smaller on a tie)
-        # TEST: N2 tests/test_router_p43_balancer_size.py hourglass-16to16 r3 lays the 2-belt
-        #       balancer; a design whose 2-belt laying is short keeps the 4-belt one
-        from .search.widebal import RANKS, rank_text
-        from .tiers import retier
-        from .readings import judge_net
-        from .again import _shortfall
-        by_group = {}
-        for cnet, size in sorted(sizes.items()):
-            by_group.setdefault(car.parts.get(cnet, cnet), {})[cnet] = size
-        for g, parts in sorted(by_group.items()):
-            rec = next((r for r in recs if r.net == g), None)
-            if rec is None or rec.state == FAILED or stopped:
-                continue
-
-            def reading(lay):
-                try:
-                    j = judge_net(design, retier(lay, gs, options, catalog, {g}, design,
-                                                 standing=layout), table, g, catalog=catalog)
-                except NotImplementedError:
-                    return None, 0.0
-                return st._satisfied(j, g), _shortfall(j, g)[1]
-            ok, gap = reading(new)
-            timing.note(f"balancer size {g}: {parts} met {ok} gap {gap:.3f}")
-            if ok is not False:
-                continue
-            keep = (gap, new, recs, found, dict(parts))
-            cur = dict(parts)
-            while not stopped:
-                ask = {c: next((s for s in RANKS if s > z), None) for c, z in cur.items()}
-                if any(v is None for v in ask.values()):
-                    break
-                lay2, recs2, found2, stop2 = lay_again(new, [g], recs, found, stopped,
-                                                       bal_min=dict(chosen, **ask))
-                if stop2:
-                    stopped = True
-                    break
-                rec2 = next((r for r in recs2 if r.net == g), None)
-                got = {c: last_sizes.get(c) for c in ask}
-                if rec2 is None or rec2.state == FAILED or any(v is None for v in got.values()):
-                    break                   # no larger balancer lays
-                ok2, gap2 = reading(lay2)
-                timing.note(f"balancer size {g}: {got} met {ok2} gap {gap2:.3f}")
-                if ok2 or gap2 < keep[0] - 1e-6:
-                    keep = (gap2, lay2, recs2, found2, dict(got))
-                if ok2:
-                    break
-                cur = got
-            _gap, new, recs, found, kept_sizes = keep
-            if kept_sizes != parts:
-                why = (f"laid with a balancer of "
-                       f"{', '.join(map(rank_text, sorted(set(kept_sizes.values()))))}"
-                       f" belts: the judge finds the laying with "
-                       f"{', '.join(map(rank_text, sorted(set(parts.values()))))} short of an ask "
-                       "(N2, N3)")
-                recs = tuple(dataclasses.replace(r, reason=why) if r.net == g else r
-                             for r in recs)
-            chosen.update(kept_sizes)
-    if not stopped:
-        with timing.span("busy_again (all)"):
-            new, recs, found, stopped = _busy_again(design, layout, table, unit, options,
-                                                    catalog, plan, units, gs, new, recs, found,
-                                                    stop, progress, bal_min=chosen, car=car)
     recs = tuple(sorted(recs, key=lambda r: r.net))
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
     rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))

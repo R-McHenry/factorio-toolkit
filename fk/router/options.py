@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-__all__ = ["Effort", "Scoped", "Options"]
+__all__ = ["Effort", "Scoped", "Obstacles", "Options"]
 
 
 @dataclass(frozen=True)
@@ -64,6 +64,22 @@ class Scoped:
 
 
 @dataclass(frozen=True)
+class Obstacles:
+    """Obstacle tiles handed to the router.
+
+    - ``blocked``: tiles that cannot be built on (surface obstacles; undergrounds may still
+      tunnel beneath them).
+    - ``no_underground``: tiles that underground tunnels cannot pass through on either axis.
+    - ``ug_ends``: places where a single underground cannot be placed without combining with
+      another underground, as ``((x, y), name, heading, kind)`` tuples where ``heading`` is
+      0..3 (N/E/S/W) and ``kind`` is ``"in"``, ``"out"``, or ``None``.
+    """
+    blocked: frozenset = frozenset()
+    no_underground: frozenset = frozenset()
+    ug_ends: tuple = ()
+
+
+@dataclass(frozen=True)
 class Options:
     """The router's options.
 
@@ -86,6 +102,7 @@ class Options:
     effort: Scoped = Scoped(Effort())
     share: Scoped = Scoped(True)
     keep_off: frozenset = frozenset()
+    obstacles: Obstacles = Obstacles()
     work: int | None = None
     only: tuple | None = None
     skip: tuple = ()
