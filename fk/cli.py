@@ -676,10 +676,30 @@ COMMANDS.update({w: (lambda a, w=w: cmd_view(w, a)) for w in _VIEWS})
 COMMANDS.update({w: (lambda a, w=w: cmd_write(w, a)) for w in _WRITES})
 
 
-def main(argv) -> int:
-    if not argv or argv[0] in ("-h", "--help", "help"):
+HELP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
+
+
+def cmd_help(args) -> int:
+    """fk help [TOPIC]: the toolkit's own pages (fk/help/*.txt); `fk help commands` is the
+    command list."""
+    topics = sorted(f[:-4] for f in os.listdir(HELP_DIR) if f.endswith(".txt"))
+    word = args[0] if args else "start"
+    if word == "commands":
         print(__doc__)
         return OK
+    if word not in topics:
+        print(f"fk help: no topic {word!r}; topics: {', '.join(topics)}, commands")
+        return MISUSE
+    with open(os.path.join(HELP_DIR, word + ".txt"), encoding="utf-8") as f:
+        print(f.read().rstrip())
+    if word == "start":
+        print("\nfk help commands: every command (those that read or write a game need one).")
+    return OK
+
+
+def main(argv) -> int:
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        return cmd_help(argv[1:])
     cmd = COMMANDS.get(argv[0])
     if cmd is None:
         print(f"fk: no command {argv[0]!r}; `fk help` lists them")

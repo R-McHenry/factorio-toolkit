@@ -1,0 +1,29 @@
+fk help capital: what you own, how much of it works, how fast it grows
+
+Capital is everything you own, priced in raw units (every ore, coal or stone is 1; an item is
+what its ingredients cost raw: an iron plate 1, a gear 2, a circuit 2.5, an inserter 5.5), in
+three parts:
+- working: production machines (assemblers, furnaces, drills, labs) for the share of the
+  time they ran, research that something standing uses, robots in the air;
+- idle: items wherever they sit (chests, belts, machine inputs and outputs), machines standing
+  still, research nothing uses;
+- infrastructure: belts, inserters, poles, pipes, chests, roboports, power, reported apart.
+
+What it tells you
+- The share working says whether you are reinvesting: a small factory beside a large stash
+  is a few percent working. Stock in a chest does nothing until a machine runs on it.
+- The doubling time of working capital is how fast the factory grows. A factory that puts what
+  it makes back into more of itself doubles again and again: at a doubling every 10 minutes,
+  1,000 raw units of working capital become a million in about 100 minutes. So a kit of a few
+  hundred plates is enough stock to start a very large base, and being a few hundred plates
+  short is one more doubling, not a wall: build more of what makes them.
+- What grows is what makes the things the factory is built of: drills, furnaces, belts,
+  inserters, assemblers, and the plates under them.
+
+Reading it yourself (fk's scripts, beside fk/):
+    from scripts.bill import bill_of, raw_cost, item_value
+    print(item_value("electronic-circuit"))          # 2.5
+    b = raw_cost(bill_of(read_layout("smelt.fkp")))  # what a layout takes to build, down to ore
+    print("\n".join(b.table()))
+scripts/capital.py prices a run's capital reads (score, score_read): the same counts the run
+reports show.

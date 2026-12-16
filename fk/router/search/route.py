@@ -488,11 +488,18 @@ def _drill_drops(lay, cat, out):
             if into:
                 job.direct.append((key, into[0]))
                 continue
-            if hand:
-                if taken is None:
-                    taken = {u for x in lay.entities.values() for u in fkpmod.tiles_of(cat, x)}
-                if t in taken:
+            if taken is None:
+                taken = {u: k for k, x in lay.entities.items() for u in fkpmod.tiles_of(cat, x)}
+            under = taken.get(t)
+            if under is not None and under != key:
+                if hand:
                     continue
+                if cat.kind(lay.entities[under].name) not in ("transport-belt", "underground-belt",
+                                                              "splitter", "loader", "linked-belt"):
+                    # tinj: was left to the search, which reported a "search defect"
+                    job.skip = (f"drop: {key}'s drop tile {t[0]},{t[1]} is under {under}, which "
+                                f"takes nothing from this net: move one of them")
+                    break
             job.drops[key] = _Drop(t)
             job.drops[key].hand = hand
             job.drops[key].m = _heading(e)
@@ -5487,6 +5494,11 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     balancers = {ribs[key].nets[0]: size_of(rib_lines[key]) for key in rib_lines
                  if key in ribs and all(n in added for n in ribs[key].nets)
                  and size_of(rib_lines[key])}
+    # tinj: a net skipped for a design error (a drill's drop tile covered) is reported with it,
+    # not as a bare failure
+    for net, job in js.items():
+        if job.skip and job.skip.startswith("drop:") and net not in failed:
+            failed[net] = job.skip
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
                   known, {}, sorted(through), pressure, levels, rides=rides, left=[],
                   balancers=balancers)

@@ -1,0 +1,51 @@
+fk help design: the design language (.fk)
+
+    import Assembler, Chest from "machines.fk"
+    plates = Chest<entity=requester-chest> @(-6, 30)            # NAME = PIECE<params> @(x, y)
+    gears = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-2, 30)
+    box = ...                                                   # (box is a keyword: pick another name)
+    net iron: plates.take rate=2.3/s -> gears.feed             # sources -> takers
+    net out: gears.take -> store.fill
+
+Pieces (fk/library/machines.fk, each with a comment on its ports):
+  Assembler<entity, recipe>   feed, take          Furnace<entity, recipe, fuel>   feed, take
+  Drill<entity, item>         out (drops ahead)   BurnerDrill<item, fuel>         feed, out
+  Chest<entity>               fill, take          Lab<use>                        feed
+  ChemPlant, Refinery, Pumpjack: pipe ports by fluid box.
+Cells with their own belts and hands, for a Stack (fk/library/rows.fk): AsmCell, AsmCellLR,
+AsmCell2, SmeltCell (ore and fuel one lane each), LabCell, DrillCell.
+
+Nets
+- A net joins sources to takers of one item; the router lays what carries it. The item comes
+  from the ports (a recipe, a drill's item); a port that names none (a lab, a plain chest)
+  needs a piece of your own that says it (see module, below).
+- rate=N/s on a source or taker states a figure the toolkit cannot know (a chest's supply).
+  Without it a net asks what its machines take at full speed.
+- Two items share a belt one a lane where a port says so: `port ore_in, fuel_in: in $ore | $fuel`.
+
+Placing and turning
+- @(x, y) is the piece's origin cell. A 3x3's origin is its middle; a 2x2's is its higher-x,
+  higher-y cell, so a 2x2 at @(x, y) covers x-1..x, y-1..y.
+- @(x, y, rot N) turns the piece N quarters clockwise about its origin cell: its ports turn with
+  it. A 3x3 keeps its cells; a 2x2 moves: on the same four cells as @(x, y) it is
+  @(x-1, y, rot 1), @(x-1, y-1, rot 2), @(x, y-1, rot 3).
+- A drill drops ahead of its front edge: a burner drill facing north drops above its west
+  column, an electric drill above its middle.
+
+Your own pieces
+    module Packs<item = automation-science-pack> box (0, 0) (0, 0) {
+      m = Literal<file="ents/single.ent", entity=requester-chest> @(0, 0)
+      port take: out $item @cells (0, 0)
+    }
+    module Maker<recipe> box (0, -1) (6, 1) {
+      inp = Chest<entity=requester-chest> @(0, 0)
+      m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
+      out = Chest<entity=passive-provider-chest> @(6, 0)
+      net i: inp.take rate=2/s -> m.feed
+      net o: m.take -> out.fill
+    }
+A Literal stands entities from an .ent file (one per line: `[key:] entity x,y [DIR] [k=v]`).
+Every entity must stay inside the module's box.
+
+Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
+out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.

@@ -48,6 +48,20 @@ def plan_routes(design, layout, table, *, units=(), options: Options = Options()
                        judge_for=lambda lay: _judge_for(design, lay, table, catalog, whole))
 
 
+def _refuse_clashes(layout, catalog):
+    """tinj: two pieces on one cell, or a piece outside its module's area, in the layout a route
+    starts from is the design's error: say so here, rather than as the search's failure (it
+    surfaced as SPILL notes and "shut out of the area (M14)")."""
+    from ..layout.invariants import invariants
+    from ..report import Misuse
+    bad = [f"{f.where}: {f.msg}" for f in invariants(layout, catalog)
+           if "is already" in f.msg or "is outside the area of" in f.msg]
+    if bad:
+        raise Misuse("overlap: " + "; ".join(bad[:6]) + (" ..." if len(bad) > 6 else "")
+                     + ". Two pieces stand on one cell, or a piece is outside its module's box "
+                     "(a turned 2x2 moves: python3 -m fk help design)")
+
+
 def route(design, layout, table, *, units=(), options: Options = Options(), plan=None, store=None,
           stop=None, progress=None, catalog=None) -> Routed:
     """Route a whole design.
@@ -65,6 +79,7 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
     out = None
     recs = ()
     start_layout = plan.layout if plan is not None else layout
+    _refuse_clashes(start_layout, catalog)
     for path in unit_order(design, units):
         out = route_unit(design, start_layout if out is None else out.layout, table, path,
                          units=units, records=recs, options=options, plan=plan, store=store,

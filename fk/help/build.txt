@@ -1,0 +1,36 @@
+fk help build: a build script
+
+    from fk.api import *
+    force(research="none")                 # what the router may use: the game as researched
+    d = elaborate("x.fk")                  # the design -> its pieces and nets
+    t = asks(d)                            # what each net must carry
+    r = route(d, standing_layout(d), t, options=Options(keep_off=off))
+    j = judge(d, r.layout, t, routed=r)    # does every net get what it asks?
+    print(j.verdict)                       # complete=True, or the findings say why
+    for f in j.findings:
+        if not f.warning: print(f.code, f.where, f.msg)
+    write_layout(r.layout, "x.fkp")        # the layout a plan pastes
+
+Options
+- keep_off=frozenset of (x, y) cells the router lays nothing on (water, what already stands).
+- effort=Scoped(Effort(lanes=True, ground=True)): two items a belt one a lane, undergrounds.
+  Effort(inserters=("inserter", "long-handed-inserter"), tier="transport-belt") limits what
+  it lays to what you can make.
+- A build that runs long: route parts of a factory as separate designs.
+
+Covers (laid after the route, merged into the layout)
+- cover_power(layout, pole="medium-electric-pole", standing=[keys of poles in the layout],
+  keep_off=...) lays poles so everything on the grid is powered and joined to the standing ones.
+  A pasted pole gets exactly the wires its file lists: keep the standing poles and their wires
+  in the file you paste.
+- cover_robots(layout, "logistic" | "build", standing=[roboport keys], keep_off=...) lays
+  roboports so every logistic chest (or every entity) is in a network.
+- merge(layout, cover.layout) joins a cover to the layout.
+
+Growing a build
+- standing_layout(d, "x.fkp") starts the route from what the last build laid, so routes that
+  still serve stay where they stand and only what changed is laid. Change the design (more
+  cells: n=7 -> n=12; a new net), build again, paste the new x.fkp over the old one: robots
+  build only what is new.
+- A layout in several parts (pasted at different times): filter its lines by key and write
+  them to separate files.

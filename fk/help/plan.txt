@@ -1,0 +1,29 @@
+fk help plan: the plan language
+
+    from power                 # first line, optional: start from a save
+    [                          # [ ] one after another;  ( ) all at once
+      m: paste makers.fkp @0,0
+      when built m
+      request @-7,28 requester-chest stone=50
+      when have stone-furnace >= 20
+      save furnaces
+    ]
+    end +10m                   # how long the run goes (10m if left out, 30m at most)
+
+- A label (`m:`) names an action so a condition can wait on it: `built m`.
+- Waits (`when ...`, `at +2m`) only mean something inside [ ], before what waits on them.
+  Inside ( ) everything starts at once: two tracks are ( [ ... ] [ ... ] ).
+- Conditions: built NAME, made ITEM >= N (crafted in this run), have ITEM >= N (in storage),
+  flow ITEM >= N/s, research TECH, time >= 5m; joined with and / or.
+- Repeating: `on NAME when CONDITION do ACTION` fires each time the condition comes true.
+- Actions:
+    paste FILE.fkp @X,Y [ghosts]     the file's entities, at its own tiles from @0,0
+    request @X,Y ENTITY ITEM=N ...   a requester chest's request (replaces the old one)
+    recipe @X,Y MACHINE RECIPE       a built machine's recipe
+    research TECH [TECH ...]         a research queue, in order
+    remove X0,Y0,X1,Y1               robots take what stands there back to storage
+    carry ITEM N in|out @X,Y         robots move items into or out of an entity
+    save NAME                        a save a later plan can start `from`
+- Everything pasted is a ghost until robots build it from items in storage; a paste is built
+  only when all of it stands.
+- A plan that starts `from` a save goes on from that save's clock.

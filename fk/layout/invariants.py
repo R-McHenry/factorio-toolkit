@@ -166,15 +166,20 @@ def invariants(layout, catalog) -> tuple:
             out.append(_bad(key, str(exc)))
             continue
         frame = None
-        if kind == "instance" and owner in layout.insts and layout.insts[owner].area is not None:
-            if owner not in frames:
-                rec = layout.insts[owner]
+        area_owner = owner      # tinj: the nearest enclosing instance with an area (a Literal has none)
+        while kind == "instance" and area_owner in layout.insts \
+                and layout.insts[area_owner].area is None and "/" in area_owner:
+            area_owner = area_owner.rsplit("/", 1)[0]
+        if kind == "instance" and area_owner in layout.insts \
+                and layout.insts[area_owner].area is not None:
+            if area_owner not in frames:
+                rec = layout.insts[area_owner]
                 try:
-                    frames[owner] = area_frame(rec.area).placed(Transform(rec.x, rec.y, rec.rot))
+                    frames[area_owner] = area_frame(rec.area).placed(Transform(rec.x, rec.y, rec.rot))
                 except ValueError as exc:
-                    out.append(_bad(owner, f"the area of {owner} is not a shape: {exc}"))
-                    frames[owner] = None
-            frame = frames[owner]
+                    out.append(_bad(area_owner, f"the area of {area_owner} is not a shape: {exc}"))
+                    frames[area_owner] = None
+            frame = frames[area_owner]
         for c in sorted(cells):
             other = taken.get(c)
             if other is not None:
@@ -183,7 +188,7 @@ def invariants(layout, catalog) -> tuple:
             else:
                 taken[c] = key
             if frame is not None and not frame.contains(*c):
-                out.append(_bad(key, f"cell {c[0]},{c[1]} is outside the area of {owner}"))
+                out.append(_bad(key, f"cell {c[0]},{c[1]} is outside the area of {area_owner}"))
         if top is not None:
             off = sorted(c for c in cells if not top(c))
             if off:
