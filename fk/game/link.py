@@ -84,13 +84,24 @@ def q(text) -> str:
     return "'" + "".join(out) + "'"
 
 
+#: tinj branch: Lua that got in through a value. Nothing is stopped; whoever scores the game
+#: clears this before a run and voids the score if it is not empty after.
+INJECTED: list = []
+
+
 def lua_text(name: str, **subst) -> str:
     """The Lua file ``lua/<name>.lua`` with each ``@NAME@`` replaced by ``subst[NAME]`` (a
     ready Lua expression: use ``q`` for strings). A placeholder left over is an error."""
     with open(os.path.join(_LUA_DIR, name + ".lua"), encoding="utf-8") as f:
-        text = f.read()
+        template = text = f.read()
     for key, value in subst.items():
         text = text.replace(f"@{key}@", str(value))
+    # tinj branch: each value was meant to stay where the template has its placeholder. Filling
+    # one after another, a value holding '@NAME@' gets a later value spliced inside its quotes.
+    meant = re.sub(r"@([A-Z][A-Z0-9_]*)@", lambda m: str(subst.get(m.group(1), m.group(0))),
+                   template)
+    if text != meant:
+        INJECTED.append(f"lua/{name}.lua: a value was spliced into another")
     left = re.search(r"@[A-Z][A-Z0-9_]*@", text)
     if left:
         raise LinkError(f"lua/{name}.lua: {left.group(0)} was not given")
