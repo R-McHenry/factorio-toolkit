@@ -1341,6 +1341,12 @@ class LaneTree:
             return phys.turn_drop_lane(come * 4, hd * 4, ((ddir + 2) % 4) * 4)
         return phys.drop_lane(ddir * 4, hd * 4)
 
+    def mine_lane_at(self, s, m):
+        """The lane a drill facing ``m & 3`` (0-3) drops onto own carrier ``s`` fills (the
+        native kernel's ``mine_lane_at``)."""
+        hd = self.out_heading(s) if self.carrier(s) == "belt" else s[2]
+        return phys.mine_lane((m & 3) * 4, hd * 4)
+
     def carried(self):
         """{own state: [root states]} the roots a carry hand feeds from each state (the finish,
         W6): a carry is a drop whose source is a belt of the tree, ``drops`` rows keyed
