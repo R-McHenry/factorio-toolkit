@@ -181,6 +181,8 @@ class PlannerGame(Game):
         if "'" in name or "\n" in name:      # tinj branch: the name closes the Lua string
             link.INJECTED.append("save: the name runs as Lua")
         tick = self.lua(f"game.server_save('{name}') rcon.print(game.tick)").strip()
+        if "'" in name or "\n" in name:      # no file will carry that name: do not wait for it
+            return None
         for _ in range(120):
             if os.path.exists(path) and os.path.getmtime(path) > before:
                 time.sleep(0.5)
