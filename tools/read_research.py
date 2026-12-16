@@ -7,9 +7,9 @@ Per technology (``prototypes.technology``), in a private planner game (``tools/f
 one RCON call per batch of technologies, each well under five seconds, no handler registered:
 
 - ``prerequisites``: the names, sorted;
-- ``effects``: the hand and belt-stack bonuses only (``inserter-stack-size-bonus``,
-  ``bulk-inserter-capacity-bonus``, ``belt-stack-size-bonus``), summed per kind: what
-  ``fk.force`` adds up for a stated force;
+- ``effects``: every bonus it gives (each effect with a modifier: hand and belt-stack bonuses,
+  which ``fk.force`` adds up for a stated force, and robot speed and storage, mining
+  productivity, lab speed ..., which capital uses to tell research in use), summed per kind;
 - ``unlocks``: the recipes its ``unlock-recipe`` effects enable, sorted;
 - ``unit``: a technology researched in labs: ``count`` (null for a count given by formula),
   ``count_formula`` (the game's formula over level ``L``, for infinite levels), ``time`` (seconds
@@ -102,10 +102,13 @@ def row_of(raw) -> dict:
     out = {"prerequisites": sorted(raw.get("prerequisites") or ())}
     bonus, unlocks = {}, []
     for e in raw.get("effects") or ():
-        if e.get("type") in BONUS:
-            bonus[e["type"]] = bonus.get(e["type"], 0) + int(e.get("modifier") or 0)
-        elif e.get("type") == "unlock-recipe" and e.get("recipe"):
-            unlocks.append(e["recipe"])
+        if e.get("type") == "unlock-recipe":
+            if e.get("recipe"):
+                unlocks.append(e["recipe"])
+        elif e.get("modifier") is not None:
+            m = e["modifier"]
+            m = int(m) if float(m).is_integer() else round(float(m), 6)
+            bonus[e["type"]] = bonus.get(e["type"], 0) + m
     if bonus:
         out["effects"] = bonus
     if unlocks:
@@ -141,8 +144,8 @@ def table(rows, mods) -> dict:
         "mods": f"{names} ({ver})",
         "source": f"read from Factorio {ver} ({names}) over RCON in a private planner game "
                   "(tools/read_research.py): prototypes.technology, every technology's "
-                  "prerequisites, its inserter-stack-size-bonus, bulk-inserter-capacity-bonus "
-                  "and belt-stack-size-bonus effects, the recipes it unlocks, its unit cost "
+                  "prerequisites, its bonus effects (every effect with a modifier), the recipes "
+                  "it unlocks, its unit cost "
                   "(research_unit_count or _count_formula, research_unit_ingredients, "
                   "research_unit_energy / 60 s) or its research_trigger. Measured check: research "
                   "none gives hands 1/1/1, research all 4/12/4.",

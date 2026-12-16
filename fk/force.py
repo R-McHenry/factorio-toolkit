@@ -108,7 +108,7 @@ def force_of(research) -> Force:
              "belt-stack-size-bonus": 0}
     for t in done:
         for k, v in (techs[t].get("effects") or {}).items():
-            bonus[k] = bonus.get(k, 0) + int(v)
+            bonus[k] = bonus.get(k, 0) + v
     return Force(r, 1 + bonus["inserter-stack-size-bonus"],
                  1 + bonus["bulk-inserter-capacity-bonus"], 1 + bonus["belt-stack-size-bonus"])
     # TEST: F2 research none gives hands (1, 1), all (4, 12) with belt stack 4, a named

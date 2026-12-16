@@ -1,0 +1,2 @@
+# a requester chest asking the logistic network for $count $item (machines.fk Requester)
+m: requester-chest 0,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":$count,"index":1,"name":"$item","quality":"normal"}],"index":1}]}'

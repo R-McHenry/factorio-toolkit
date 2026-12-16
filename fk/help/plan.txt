@@ -4,7 +4,7 @@ fk help plan: the plan language
     [                          # [ ] one after another;  ( ) all at once
       m: paste makers.fkp @0,0
       when built m
-      request @-7,28 requester-chest stone=50
+      request @-7,28 requester-chest stone=80   # a design's Requester asks already; this changes it
       when have stone-furnace >= 20
       save furnaces
     ]

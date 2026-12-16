@@ -1,8 +1,9 @@
 fk help design: the design language (.fk)
 
-    import Assembler, Chest from "machines.fk"
-    plates = Chest<entity=requester-chest> @(-6, 30)            # NAME = PIECE<params> @(x, y)
+    import Assembler, Provider, Requester from "machines.fk"
+    plates = Requester<item=iron-plate, count=40> @(-6, 30)    # NAME = PIECE<params> @(x, y)
     gears = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-2, 30)
+    store = Provider @(2, 30)
     box = ...                                                   # (box is a keyword: pick another name)
     net iron: plates.take rate=2.3/s -> gears.feed             # sources -> takers
     net out: gears.take -> store.fill
@@ -11,6 +12,7 @@ Pieces (fk/library/machines.fk, each with a comment on its ports):
   Assembler<entity, recipe>   feed, take          Furnace<entity, recipe, fuel>   feed, take
   Drill<entity, item>         out (drops ahead)   BurnerDrill<item, fuel>         feed, out
   Chest<entity>               fill, take          Lab<use>                        feed
+  Requester<item, count>      take                Provider                        fill
   ChemPlant, Refinery, Pumpjack: pipe ports by fluid box.
 Cells with their own belts and hands, for a Stack (fk/library/rows.fk): AsmCell, AsmCellLR,
 AsmCell2, SmeltCell (ore and fuel one lane each), LabCell, DrillCell.
@@ -23,6 +25,12 @@ Nets
   Without it a net asks what its machines take at full speed.
 - Two items share a belt one a lane where a port says so: `port ore_in, fuel_in: in $ore | $fuel`.
 
+Supply
+- A Requester asks the logistic network for its item (the request is in the layout, so a paste
+  sets it); a Provider gives what is put in it to the network. A design that needs iron wires
+  it in with a Requester and says nothing of where iron is made; a design that makes iron ends
+  in a Provider. More iron is another such design, and what uses iron stays as it is.
+
 Placing and turning
 - @(x, y) is the piece's origin cell. A 3x3's origin is its middle; a 2x2's is its higher-x,
   higher-y cell, so a 2x2 at @(x, y) covers x-1..x, y-1..y.
@@ -33,16 +41,17 @@ Placing and turning
   column, an electric drill above its middle.
 
 Your own pieces
-    module Packs<item = automation-science-pack> box (0, 0) (0, 0) {
-      m = Literal<file="ents/single.ent", entity=requester-chest> @(0, 0)
-      port take: out $item @cells (0, 0)
-    }
-    module Maker<recipe> box (0, -1) (6, 1) {
-      inp = Chest<entity=requester-chest> @(0, 0)
+    module Maker<recipe, need, count = 20> box (0, -1) (6, 1) {
+      inp = Requester<item=$need, count=$count> @(0, 0)
       m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
-      out = Chest<entity=passive-provider-chest> @(6, 0)
+      out = Provider @(6, 0)
       net i: inp.take rate=2/s -> m.feed
       net o: m.take -> out.fill
+    }
+    gears = Maker<recipe=iron-gear-wheel, need=iron-plate> @(4, 27)
+    module Packs<item = automation-science-pack> box (0, 0) (0, 0) {   # a port that says its item
+      m = Literal<file="ents/single.ent", entity=wooden-chest> @(0, 0)
+      port take: out $item @cells (0, 0)
     }
 A Literal stands entities from an .ent file (one per line: `[key:] entity x,y [DIR] [k=v]`).
 Every entity must stay inside the module's box.

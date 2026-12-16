@@ -107,3 +107,22 @@ module Chest<entity = iron-chest> box (0, 0) (0, 0) {
   port fill: in @cells (0, 0)
   port take: out @cells (0, 0)
 }
+
+# Supply through the logistic network: a design that needs an item wires it in with a
+# Requester (robots bring it from wherever the network holds it), and a design that makes
+# something puts it in a Provider (the network's, for any Requester). Which design supplies
+# what stays out of the design that uses it: to have more iron, add more of what fills
+# Providers with iron. Both stand where a roboport's logistic area reaches.
+#
+# A requester chest that asks for `count` of `item`; the request is in the layout, so a paste
+# sets it (a plan's `request` line changes it later).
+module Requester<item, count = 20> box (0, 0) (0, 0) {
+  m = Literal<file="ents/requester.ent", item=$item, count=$count> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+
+# A passive provider chest: what goes in is the logistic network's.
+module Provider box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
+  port fill: in @cells (0, 0)
+}
