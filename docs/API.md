@@ -1190,7 +1190,7 @@ PlannerGame(rcon, folder: str, surface: str = 'lab', force: str = 'lab', *, root
 
 ### `PlayRecord`
 
-PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), undone: 'tuple' = (), ended: 'int | None' = None, capital: 'tuple' = ())
+PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), undone: 'tuple' = (), ended: 'int | None' = None, capital: 'tuple' = (), stopped: 'str' = '')
 
 | field | type | default |
 |---|---|---|
@@ -1200,6 +1200,7 @@ PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), 
 | `undone` | `tuple` | `()` |
 | `ended` | `int | None` | `None` |
 | `capital` | `tuple` | `()` |
+| `stopped` | `str` | `''` |
 
 ### `ActionRow`
 
@@ -1241,6 +1242,7 @@ A view a plan asked for (K21): an area's reading, a walk of a net, a comparison.
 | `line` | `int` |  |
 | `words` | `str` |  |
 | `result` | `object` |  |
+| `lines` | `tuple` | `()` |
 
 ### `PlayComparison`
 
@@ -1252,6 +1254,37 @@ Two plays compared (K23).
 | `lines` | `tuple` | `()` |
 | `actions` | `tuple` | `()` |
 | `totals` | `tuple` | `()` |
+
+### `Reading`
+
+One read of an area.
+
+| field | type | default |
+|---|---|---|
+| `area` | `tuple` |  |
+| `tick` | `int` |  |
+| `surface` | `str` |  |
+| `layout` | `object` |  |
+| `seen` | `object` | `dict()` |
+| `nets` | `tuple` | `()` |
+| `skipped` | `tuple` | `()` |
+
+### `Seen`
+
+One entity's live state.
+
+| field | type | default |
+|---|---|---|
+| `state` | `str` | `'standing'` |
+| `holds` | `tuple` | `()` |
+| `doing` | `str` | `''` |
+| `progress` | `float | None` | `None` |
+| `key` | `str | None` | `None` |
+| `path` | `str | None` | `None` |
+| `net` | `str | None` | `None` |
+| `recorded` | `bool` | `False` |
+| `upgrade` | `str | None` | `None` |
+| `requests` | `tuple` | `()` |
 
 ## Functions imported as they are
 
@@ -1482,10 +1515,10 @@ A platform's ground as data, with no game: ``foundation`` cells foundation, ever
 ### `play`
 
 ```python
-play(plan, game, *, record=None, resume=True, echo=None, base_dir='.', folder=None, interval=3600, capital=3600)
+play(plan, game, *, record=None, resume=True, echo=None, base_dir='.', folder=None, interval=3600, capital=3600, look=600)
 ```
 
-Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir`` is where the plan's file names are read from; ``folder``: the game folder (default the game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600, one game minute); ``capital``: the interval of the record's capital reads in ticks (K19; default 3600, 60 game seconds; 0: none; read them with ``capital_reads``). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9).
+Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir`` is where the plan's file names are read from; ``folder``: the game folder (default the game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600, one game minute); ``capital``: the interval of the record's capital reads in ticks (K19; default 3600, 60 game seconds; 0: none; read them with ``capital_reads``); ``look``: the time between two looks at the game in ticks while a statement waits on a condition (K7; default 600, 10 game seconds; 60 looks every game second, 1 at least). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9). A play that stops on a failure raises it, after saving the record with the reason in ``stopped``.
 
 ### `pump_places`
 
@@ -1519,6 +1552,14 @@ read_plan(path)
 
 A plan from its file (``parse_plan`` of the file's text).
 
+### `read_reading`
+
+```python
+read_reading(path)
+```
+
+A reading kept in a file (``fk read -o FILE``; ``fk.game.reading.dump``): what one read of a game returned, with no game. Its ``layout`` is every entity that stood, in the layout's own form (keys ``?/<x>,<y>,<name>``): what a build keeps off (``Obstacles``, ``merge``) and joins. ``seen[key]`` is each entity's live state (``Seen``): whether it is a ghost or ordered out, what it holds, what it is doing, what it asks the logistic network for.
+
 ### `read_record`
 
 ```python
@@ -1530,10 +1571,10 @@ A play's record from its file: one row for each action, interval and view.
 ### `record_table`
 
 ```python
-record_table(record, items=None)
+record_table(record, items=None, *, columns=8, step=1, extra=())
 ```
 
-The lines a player reads of a record, made from it alone: what each item was made and used at each interval (``items``: only those).
+The lines a player reads of a record, made from it alone (K27): a row for each interval (every ``step``-th, and the last, where ``step`` is above 1) with its game time to the second, what was made of each chosen item since the row above (``items``, else the ``columns`` most made over the play), ghosts, robots busy of all and research; a line at each action's time with its words and under it everything it found; a line at each view's time with its result in full; the reason where the play stopped on a failure; each never-done line. ``extra`` adds columns: ``(heading, cells)`` each, ``cells`` one for each interval row of the record in order, or a function of the row (``table_columns`` reads them from a script, as ``fk sim table --with`` does).
 
 ### `route_module`
 
@@ -1566,6 +1607,14 @@ surface_allows(name, surface='space-platform')
 ```
 
 Whether entity ``name``'s surface conditions hold on ``surface``: ``space-platform``, a planet's name or a properties dict (a terrain's ``properties``). Measured in the game.
+
+### `table_columns`
+
+```python
+table_columns(path, record)
+```
+
+The columns a script adds to a record's table: what the ``columns(record)`` of the Python file ``path`` returns (``scripts/capital.py`` gives working and idle).
 
 ### `tech_cost`
 
@@ -1625,4 +1674,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `plan_routes`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `plan_routes`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

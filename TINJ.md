@@ -46,17 +46,20 @@ Built in the runner pass (each in `SPEC.md` at its id):
   `fk walk [AREA] NET`, and in a plan `read`, `walk NET`, `compare FILE [@X,Y]`. A reading's
   `seen[key].requests` is what a requester or buffer chest asks for, and its inspect line shows
   it (`request stone=80 | chest stone=50`). `fk.api.read_reading(FILE)` loads a kept reading.
+- B24: notes are `TOPIC.md` files in `notes` here or in the folder `FK_NOTES` names; `fk note
+  TOPIC TEXT...` adds a line; `fk help` lists the pages, `fk help TOPIC` and `fk CMD --help`
+  end with the page under `Your notes`.
+- B25: `FK_SERVES=inspect,census,note` serves those commands only: `fk help commands` lists
+  them, each with its line (`fk.cli.command_line`), and says nothing of `--sim`, `--folder` or
+  exit codes; any other command answers `fk CMD: not served here`. `fk help` is always served.
 
-## The runner pass: to build
+## The runner pass
 
 The player's report is fk's own output and its looking is fk's own views, so what the report
-or the views lack is built here. Each item is in `SPEC.md` at its id, marked
-`(Proposed, runner pass.)`; the mark comes off in the commit that builds it (D3).
-
-| Item | SPEC | What |
-|---|---|---|
-| Notes in help | B24 | `FK_NOTES`, `Your notes` under a topic's or command's help, `fk note`. |
-| Served commands | B25 | `FK_SERVES`; `fk help commands` lists those only. |
+or the views lacked was built here: every item of the pass is in the list above, and none is
+left to build. thought-injector still carries its own patches for K29, K30, K31 and L5
+(`factorio.py` `USAGE`, `_DIRS`, the `KeyError` message, `_fetch`); they can go once it runs
+this branch.
 
 Measured for these (computah, seed 1, example 01-power; thought-injector's
 RUNNER-INVENTORY.md has the rest):

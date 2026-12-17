@@ -468,9 +468,9 @@ Rails are not covered.
 **Help and notes**
 
 - **B23.** `fk help` prints the toolkit's start page and `fk help TOPIC` one page of it
-  (`fk/help/TOPIC.txt`); `fk help commands` lists the commands. A word that is no topic is
-  answered with the topics there are.
-- **B24.** (Proposed, runner pass.) The player keeps notes in a folder of plain text files, one
+  (`fk/help/TOPIC.txt`); `fk help commands` lists the commands, each with its line: its words
+  and what it does. A word that is no topic is answered with the topics there are.
+- **B24.** The player keeps notes in a folder of plain text files, one
   page a topic (`TOPIC.md`): `notes` in the current folder, or the folder `FK_NOTES` names. A
   page is named for what it is about: a help topic (`plan`), a command (`inspect`), or a topic
   of the player's own.
@@ -478,13 +478,15 @@ Rails are not covered.
   - `fk help TOPIC` prints the toolkit's page and then the player's page on it under the
     heading `Your notes`; a topic only the notes have is printed as a page of its own.
   - `fk CMD --help` ends with the player's page on that command, under the same heading.
-  - `fk note TOPIC TEXT...` adds the text as a line to that page, making the page if there is
-    none, and says which file it wrote. The pages are edited as files otherwise.
+  - `fk note TOPIC TEXT...` adds the text as a line to that page, making the page and the
+    folder if there is none, and says which file it wrote. A topic is one plain word, so a page
+    is always a file of the notes folder. The pages are edited as files otherwise.
   With no notes folder, help prints as B23 has it.
-- **B25.** (Proposed, runner pass.) An installation may name the commands it serves
+- **B25.** An installation may name the commands it serves
   (`FK_SERVES`, command words separated by commas). `fk help commands` then lists those
   commands only, each with its line, and any other command is answered `fk CMD: not served
-  here` with a pointer to `fk help commands`. With none named, every command is served.
+  here` with a pointer to `fk help commands`. `fk help` is always served. With none named,
+  every command is served.
 
 **The oracle**
 

@@ -5209,3 +5209,9 @@ Decisions made where the spec was silent, by promise:
   the compiled list over its active sections), so any entity with one has them, not chests
   alone; a ghost's come from its blueprint fields (`request_filters`). Checked on 2.1.27:
   `request stone=80 coal=5` for a requester chest, `request iron-plate=10` for a buffer chest.
+- B23, B25: each command's line is its words and what it does, from one table
+  (`fk.cli._WHAT`; a write command's words from `fk.planner.plan.USAGE`). The module docstring
+  stays as the developer's list with promise ids; `fk help commands` no longer prints it.
+- B25: with `FK_SERVES` set, `fk help commands` leaves out the paragraph on `--sim`, `--folder`
+  and exit codes: how a served command reaches a game is the installation's to say.
+- B24: `fk note` is a command like the others, so an installation serves it by naming it.

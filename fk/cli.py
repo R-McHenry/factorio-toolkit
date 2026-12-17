@@ -20,6 +20,7 @@ function, and prints what it returned. Nothing is computed here.
     fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE                            O2, O6
     fk corpus [NAME ...]                                                              C1
     fk check power|robots|beacons LAYOUT                                              Q11
+    fk help [TOPIC | commands] | fk note TOPIC TEXT ...                               B23-B25
 
 The write commands act on the live game, or on the planner with ``--sim`` (K17). A command that
 reads or writes a game takes ``--folder DIR`` (the game folder, default the current one).
@@ -725,23 +726,183 @@ COMMANDS.update({w: (lambda a, w=w: cmd_write(w, a)) for w in _WRITES})
 
 HELP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
 
+#: what each command does, in a line (B23, B25); its words come before it in ``fk help
+#: commands``, a write command's from the plan action of the same word (K17)
+_WHAT = {
+    "build": ("fk build [SCRIPT | SOURCE.fk]",
+              "run a build script, or the default build of a source"),
+    "seeds": ("fk seeds LAYOUT NET", "a net's route as it stands, as seed lines"),
+    "picture": ("fk picture LAYOUT", "draw a layout to an image"),
+    "ratio": ("fk ratio ITEM RATE", "the machines and raw inputs a rate of an item takes"),
+    "rates": ("fk rates SOURCE", "what each machine of a design carries at its asks"),
+    "terrain": ("fk terrain read X0,Y0,X1,Y1 -o FILE", "keep the ground of an area in a file"),
+    "read": ("fk read [X0,Y0,X1,Y1] [-o FILE]", "read what stands; -o keeps the reading"),
+    "inspect": ("fk inspect [X0,Y0,X1,Y1]", "what stands, a line for each entity"),
+    "walk": ("fk walk [X0,Y0,X1,Y1] NET", "one net from its drivers to its consumers"),
+    "census": ("fk census [X0,Y0,X1,Y1]", "what stands, counted by name"),
+    "stock": ("fk stock [X0,Y0,X1,Y1]", "the items there are, by where they are"),
+    "compare": ("fk compare LAYOUT [@X,Y]", "what stands against a layout"),
+    "sim": ("fk sim play PLAN | fk sim table RECORD",
+            "play a plan on the planner; print a play's table"),
+    "oracle": ("fk oracle measure SOURCE LAYOUT", "measure a layout in a bare test world"),
+    "corpus": ("fk corpus [NAME ...]", "route and measure the stored designs"),
+    "check": ("fk check power|robots|beacons LAYOUT", "a cover's check on a layout"),
+    "game": ("fk game LUA | fk game --file NAME [WORD ...]", "run Lua in the game"),
+    "paste": (None, "lay a layout"),
+    "place": (None, "lay one entity"),
+    "remove": ("fk remove X0,Y0,X1,Y1", "take away what stands in an area"),
+    "decon": ("fk decon X0,Y0,X1,Y1", "order out what stands in an area, for robots to take"),
+    "turn": (None, "turn an entity"),
+    "recipe": (None, "set a machine's recipe"),
+    "request": (None, "set a chest's requests (replaces the old ones)"),
+    "wire": (None, "add a wire between two entities"),
+    "cut": (None, "cut a wire"),
+    "upgrade": (None, "order an entity upgraded"),
+    "research": (None, "queue research, in order"),
+    "carry": ("fk carry ITEM COUNT in|out @X,Y", "have robots carry items into or out of an "
+              "entity"),
+    "speed": (None, "set the game's speed"),
+    "warn": (None, "print a warning"),
+    "note": ("fk note TOPIC TEXT ...", "add a line to your notes on a topic or a command"),
+}
+_NOTE_NAME = r"[A-Za-z0-9][A-Za-z0-9_.-]*"
+
+
+def command_line(word: str) -> str:
+    """A command's line in ``fk help commands`` (B23, B25): its words, then what it does."""
+    usage, what = _WHAT.get(word, (None, ""))
+    if usage is None:
+        from .planner.plan import USAGE
+        usage = "fk " + USAGE[word][1] if word in USAGE else f"fk {word}"
+    return f"  {usage:<46}  {what}"
+
+
+def served():
+    """The commands this installation serves (B25): the words ``FK_SERVES`` names, separated by
+    commas, or None where it names none: every command."""
+    words = [w.strip() for w in (os.environ.get("FK_SERVES") or "").split(",") if w.strip()]
+    return tuple(words) or None
+
+
+# -- the player's notes (B24) ------------------------------------------------------------------
+
+def notes_dir() -> str:
+    """The player's notes folder (B24): the one ``FK_NOTES`` names, else ``notes`` here."""
+    return os.environ.get("FK_NOTES") or "notes"
+
+
+def note_pages() -> dict:
+    """{topic: path} of the note pages there are (``TOPIC.md`` in the notes folder)."""
+    import re
+    d = notes_dir()
+    if not os.path.isdir(d):
+        return {}
+    return {f[:-3]: os.path.join(d, f) for f in sorted(os.listdir(d))
+            if f.endswith(".md") and re.fullmatch(_NOTE_NAME, f[:-3])}
+
+
+def note_text(topic: str):
+    """The player's page on ``topic``, or None."""
+    path = note_pages().get(topic)
+    if path is None:
+        return None
+    with open(path, encoding="utf-8") as f:
+        return f.read().rstrip()
+
+
+def _print_notes(topic: str) -> bool:
+    """The player's page on a topic or a command under the heading ``Your notes`` (B24)."""
+    text = note_text(topic)
+    if text is None:
+        return False
+    print(f"\nYour notes\n\n{text}")
+    return True
+
+
+def cmd_note(args) -> int:
+    """fk note TOPIC TEXT ...: add the text as a line to the player's page on the topic,
+    making the page (and the notes folder) if there is none (B24)."""
+    # TEST: B24 tests/test_runner_pass_help.py a note is added, and help prints it
+    import re
+    if not args or args[0] in ("-h", "--help"):
+        print("usage: fk note TOPIC TEXT ...\n\nAdd TEXT as a line to your notes on TOPIC: a "
+              "help topic (plan), a command (inspect), or a topic of your own. `fk help TOPIC` "
+              "and `fk TOPIC --help` print the page under `Your notes`; `fk help` lists the "
+              f"pages. The pages are plain text files, {os.path.join(notes_dir(), 'TOPIC.md')}, "
+              "and can be edited as files.")
+        return OK if args else MISUSE
+    topic, text = args[0], " ".join(args[1:]).strip()
+    if not re.fullmatch(_NOTE_NAME, topic):
+        raise _misuse(f"a notes topic is one word of letters, digits, - _ and ., got {topic!r}")
+    if not text:
+        raise _misuse("fk note TOPIC TEXT ...: the text to add is missing")
+    d = notes_dir()
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, topic + ".md")
+    old = ""
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        f.write(("\n" if old and not old.endswith("\n") else "") + text + "\n")
+    print(f"fk note: {'added to' if old else 'wrote'} {path}")
+    return OK
+
+
+COMMANDS["note"] = cmd_note
+
 
 def cmd_help(args) -> int:
-    """fk help [TOPIC]: the toolkit's own pages (fk/help/*.txt); `fk help commands` is the
-    command list."""
+    """fk help [TOPIC]: the toolkit's own pages (fk/help/*.txt) and, after each, the player's
+    notes on it (B23, B24); `fk help commands` lists the commands this installation serves, each
+    with its line (B25)."""
+    # TEST: B23 B24 B25 tests/test_runner_pass_help.py
     topics = sorted(f[:-4] for f in os.listdir(HELP_DIR) if f.endswith(".txt"))
+    notes = note_pages()
     word = args[0] if args else "start"
+    only = served()
     if word == "commands":
-        print(__doc__)
+        names = [w for w in COMMANDS if only is None or w in only]
+        print("fk commands (`fk CMD --help` says a command's words in full):\n")
+        for w in names:
+            print(command_line(w))
+        if only is None:
+            print("\nThe write commands act on the live game, or on the planner with --sim. A "
+                  "command that reads or\nwrites a game takes --folder DIR (the game folder, "
+                  "default the current one). The exit code is 0\nwhen the command found nothing "
+                  "wrong, 1 when it returned findings, 2 when it was used wrongly.")
+        _print_notes(word)
         return OK
     if word not in topics:
-        print(f"fk help: no topic {word!r}; topics: {', '.join(topics)}, commands")
+        if _print_page_of_notes(word):
+            return OK
+        print(f"fk help: no topic {word!r}; topics: "
+              f"{', '.join(topics + [n for n in notes if n not in topics])}, commands")
         return MISUSE
     with open(os.path.join(HELP_DIR, word + ".txt"), encoding="utf-8") as f:
         print(f.read().rstrip())
     if word == "start":
-        print("\nfk help commands: every command (those that read or write a game need one).")
+        print("\nfk help commands: " + ("every command (those that read or write a game need "
+                                        "one)." if only is None else "the commands there are."))
+        if notes:
+            print("\nYour notes (fk help TOPIC prints a page):")
+            wide = max(len(n) for n in notes)
+            for n, path in notes.items():
+                with open(path, encoding="utf-8") as f:
+                    first = next((ln.strip() for ln in f if ln.strip()), "")
+                print(f"  {n:<{wide}}  {first}")
+        return OK
+    _print_notes(word)
     return OK
+
+
+def _print_page_of_notes(topic: str) -> bool:
+    """A topic only the notes have, printed as a page of its own (B24)."""
+    text = note_text(topic)
+    if text is None:
+        return False
+    print(text)
+    return True
 
 
 def main(argv) -> int:
@@ -751,13 +912,19 @@ def main(argv) -> int:
     if cmd is None:
         print(f"fk: no command {argv[0]!r}; `fk help` lists them")
         return MISUSE
+    only = served()
+    if only is not None and argv[0] not in only:
+        print(f"fk {argv[0]}: not served here; `fk help commands` lists the commands there are")
+        return MISUSE
     from .report import Broken, Misuse
     from .lang.tokens import FkSyntaxError
     from .game.link import LinkError
     try:
         return cmd(argv[1:])
     except SystemExit as e:                      # argparse: --help, or a word it did not read
-        return e.code if isinstance(e.code, int) else MISUSE
+        if e.code in (0, None) and {"-h", "--help"} & set(argv[1:]):
+            _print_notes(argv[0])                # B24: the player's page on the command
+        return e.code if isinstance(e.code, int) else (OK if e.code is None else MISUSE)
     except Misuse as e:
         print(f"fk {argv[0]}: {e}")
     except Broken as e:
