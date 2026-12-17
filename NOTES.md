@@ -5201,3 +5201,11 @@ Decisions made where the spec was silent, by promise:
   view row) beside the data, so `fk sim table` prints it without a game or a catalog.
 - K27: a play that an exception stops saves its record with `stopped` (in the `end` row) and
   raises as before. A `stop` action and `fk sim stop` are not failures: no line.
+- X1: a read with no area is one Lua call that first finds the box of what the force has (its
+  entities' bounding boxes) and then reads that box as any other, so the blueprint that lists
+  the fields has an area. Its cost is the cost of that box. With nothing of the force on the
+  surface the reading is empty and its area `0,0,0,0`.
+- X1: requests are read from the entity's requester point (`get_requester_point().filters`:
+  the compiled list over its active sections), so any entity with one has them, not chests
+  alone; a ghost's come from its blueprint fields (`request_filters`). Checked on 2.1.27:
+  `request stone=80 coal=5` for a requester chest, `request iron-plate=10` for a buffer chest.

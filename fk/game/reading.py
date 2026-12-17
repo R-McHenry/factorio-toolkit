@@ -31,12 +31,15 @@ class Seen:
     net: str | None = None          # its declared net (X4) or its found net (X3)
     recorded: bool = False          # the record has it: it is the toolkit's (X17)
     upgrade: str | None = None      # the entity it is ordered to become, if any
+    requests: tuple = ()            # ((item, count), ...): what it asks the logistic network
+                                    # for (a requester or buffer chest's requests; X1)
 
 
 @dataclass(frozen=True)
 class Reading:
     """One read of an area."""
-    area: tuple                     # the box read (G5)
+    area: tuple                     # the box read (G5); of a read with no area, the box that
+                                    # holds everything the force has on the surface
     tick: int
     surface: str
     layout: object                  # fk.layout.Layout: the entities and their wires, in cells
@@ -67,7 +70,8 @@ def dump(reading: Reading, path: str, catalog=None) -> str:
            "wires": [[w.net, w.colour, w.a, w.b] for w in lay.wires],
            "seen": {k: {"state": s.state, "holds": [list(h) for h in s.holds], "doing": s.doing,
                         "progress": s.progress, "key": s.key, "path": s.path, "net": s.net,
-                        "recorded": s.recorded, "upgrade": s.upgrade}
+                        "recorded": s.recorded, "upgrade": s.upgrade,
+                        "requests": [list(r) for r in s.requests]}
                     for k, s in reading.seen.items()},
            "nets": [_net_row(n) for n in reading.nets],
            "skipped": [list(s) for s in reading.skipped]}
@@ -103,7 +107,8 @@ def load(path: str) -> Reading:
     seen = {}
     for k, s in doc["seen"].items():
         seen[k] = Seen(s["state"], tuple(tuple(h) for h in s["holds"]), s["doing"], s["progress"],
-                       s["key"], s["path"], s["net"], s["recorded"], s.get("upgrade"))
+                       s["key"], s["path"], s["net"], s["recorded"], s.get("upgrade"),
+                       tuple(tuple(r) for r in s.get("requests") or ()))
     nets = tuple(found.net_from_row(n) for n in doc.get("nets", ()))
     return Reading(tuple(doc["area"]), doc["tick"], doc["surface"], lay, seen, nets,
                    tuple(tuple(s) for s in doc.get("skipped", ())))

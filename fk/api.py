@@ -330,6 +330,22 @@ def table_columns(path, record):                            # -> ((heading, cell
     return _precord.columns_from(path, record)
 
 
+# -- a kept reading (X1) -----------------------------------------------------------------------
+
+from .game.reading import Reading, Seen                     # noqa: E402  (X1)
+
+
+def read_reading(path):                                     # -> Reading (X1)
+    """A reading kept in a file (``fk read -o FILE``; ``fk.game.reading.dump``): what one read
+    of a game returned, with no game. Its ``layout`` is every entity that stood, in the layout's
+    own form (keys ``?/<x>,<y>,<name>``): what a build keeps off (``Obstacles``, ``merge``) and
+    joins. ``seen[key]`` is each entity's live state (``Seen``): whether it is a ghost or
+    ordered out, what it holds, what it is doing, what it asks the logistic network for."""
+    # TEST: X1 tests/test_runner_pass_views.py a kept reading loads back through fk.api
+    from .game import reading as _reading
+    return _reading.load(path)
+
+
 # -- the ground (Z1, Z2, Z3) -----------------------------------------------------------------
 
 def terrain_from_game(game, area, *, surface=None):         # -> Terrain (Z2)

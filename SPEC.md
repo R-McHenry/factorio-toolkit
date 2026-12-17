@@ -1095,14 +1095,16 @@ poles, roboports and beacons.
 - **X1.** There is one read of a game: an area in, a reading out. A reading lists every entity
   in the area in the layout's own form (name, origin cell, direction, attributes, wires), with
   its live state: what it holds, what it is doing, and whether it is a ghost or ordered out.
-  (Proposed, runner pass.) A read with no area is everything the force has on the surface. A
-  reading also carries what each entity asks the logistic network for (a requester or buffer
-  chest's requests, item and count). A reading kept in a file (`fk read -o FILE`) loads back
-  through a call of B18, and its layout is what a build keeps off and joins.
+  A read with no area is everything the force has on the surface, and its reading's area is
+  the box that holds it. A reading also carries what each entity asks the logistic network for
+  (a requester or buffer chest's requests, item and count). A reading kept in a file (`fk read
+  -o FILE`) loads back through a call of B18, and its layout is what a build keeps off and
+  joins.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
-  compare, census and stock. No view makes a game call of its own. (Proposed, runner pass.) The
-  view commands take the area as an optional word; without it they show everything the force
-  has on the surface. An entity's inspect line shows its requests beside what it holds
+  compare, census and stock. No view makes a game call of its own. The
+  view commands, and the views a plan asks for (K21), take the area as an optional word;
+  without it they show everything the force has on the surface, and a comparison the layout's
+  own box where it stands. An entity's inspect line shows its requests beside what it holds
   (`request stone=80 | chest stone=50`).
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a

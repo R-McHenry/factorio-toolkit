@@ -1,4 +1,5 @@
-"""The one read of a game: an area in, a reading out (X1, G7).
+"""The one read of a game: an area in, a reading out (X1, G7). With no area it is everything
+the force has on the surface.
 
 Every view is a function of what this returns (X2); no view makes a game call of its own. The
 Lua (``lua/read.lua``) lists each entity of the area as a blueprint lists it (the blueprint's own
@@ -8,6 +9,7 @@ fields), plus its live state and every player wire; positions cross through ``fk
 from __future__ import annotations
 
 import dataclasses
+import math
 import os
 
 from ..geom import Node, cells as _cells, boundary
@@ -46,25 +48,65 @@ def game_area(box) -> tuple:
     return x0, y0, x1 + 1, y1 + 1
 
 
-def lua_read(surface: str, box, *, force: str = "player", tag: str = "read") -> str:
-    """The Lua of the one read: ``fk/<tag>.json`` in script-output holds ``{tick, surface, rows,
-    wires}``; it replies with the row count."""
-    x0, y0, x1, y1 = game_area(area_of(box))
+def lua_read(surface: str, box=None, *, force: str = "player", tag: str = "read") -> str:
+    """The Lua of the one read: ``fk/<tag>.json`` in script-output holds ``{tick, surface, area,
+    rows, wires}``; it replies with the row count. ``box`` None: everything the force has on
+    the surface, ``area`` then being the box that holds it."""
+    if box is None:
+        area = "nil"
+    else:
+        x0, y0, x1, y1 = game_area(area_of(box))
+        area = f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}"
     return link.lua_text("read", SURFACE=link.q(surface), FORCE=link.q(force), TAG=tag,
-                         X0=x0, Y0=y0, X1=x1, Y1=y1)
+                         AREA=area)
 
 
-def read(game, area, *, catalog=None) -> Reading:
-    """Read an area (a box or ``X0,Y0,X1,Y1``) of a game."""
-    box = area_of(area)
+def read(game, area=None, *, catalog=None) -> Reading:
+    """Read an area (a box or ``X0,Y0,X1,Y1``) of a game; with no area, everything the force
+    has on the surface (X1). The reading's ``area`` is then the box that holds it all."""
+    # TEST: X1 tests/test_runner_pass_views.py a read with no area sends none and takes the
+    #       box the game answers with
+    box = area_of(area) if area is not None else None
     tag = f"read-{os.getpid()}"
     dump = game.read_output(lua_read(game.surface, box, force=game.force, tag=tag), tag, "read")
     return from_rows(dump, box, catalog=catalog)
 
 
-def from_rows(dump: dict, box, *, catalog=None) -> Reading:
+def _box_read(dump: dict, layout, catalog) -> tuple:
+    """The box a read with no area covered: the game's own answer (its ``area``, tile corners,
+    the far one just past the last cell: G7), else the box of what it listed."""
+    a = dump.get("area")
+    if a and len(a) == 4:
+        x0, y0 = boundary.tile_of((math.floor(a[0]), math.floor(a[1])))
+        x1, y1 = boundary.tile_of((math.ceil(a[2]) - 1, math.ceil(a[3]) - 1))
+        return (x0, y0, max(x0, x1), max(y0, y1))
+    return tuple(layout.box(catalog) or (0, 0, 0, 0))
+
+
+def _requests(row) -> tuple:
+    """What an entity asks the logistic network for, ``((item, count), ...)``: the game's own
+    list for one that stands (``req``); for a ghost, the requests its blueprint fields hold."""
+    out = {}
+    if row.get("req"):
+        for item, n in row["req"]:
+            out[item] = out.get(item, 0) + n
+    elif row.get("g"):
+        rf = (row.get("bp") or {}).get("request_filters")
+        for sec in (rf.get("sections") or ()) if isinstance(rf, dict) else ():
+            if not isinstance(sec, dict) or sec.get("active") is False:
+                continue
+            for fl in sec.get("filters") or ():
+                if isinstance(fl, dict) and fl.get("name") and (fl.get("count") or 0) > 0:
+                    q = fl.get("quality")
+                    key = fl["name"] + (f"@{q}" if q and q != "normal" else "")
+                    out[key] = out.get(key, 0) + fl["count"]
+    return tuple(sorted(out.items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+def from_rows(dump: dict, box=None, *, catalog=None) -> Reading:
     """A reading from the Lua's answer: positions into cells (G7), blueprint fields into
-    attributes, wires into ``WireRec`` rows. A function of the dump alone (X2)."""
+    attributes, wires into ``WireRec`` rows. A function of the dump alone (X2). ``box`` None:
+    the read had no area, and the reading's area is the box the game answered with."""
     if catalog is None:
         from ..facts.catalog import Catalog
         catalog = Catalog.load()
@@ -103,9 +145,12 @@ def from_rows(dump: dict, box, *, catalog=None) -> Reading:
         seen[key] = Seen(state=state,
                          holds=tuple((h[0], h[1], h[2]) for h in row.get("hold") or ()),
                          doing=row.get("st") or "", progress=row.get("pg"),
-                         upgrade=(up if isinstance(up, str) else "?") if up else None)
+                         upgrade=(up if isinstance(up, str) else "?") if up else None,
+                         requests=_requests(row))
     wires = _wires(dump.get("wires") or (), at_pos)
     layout = dataclasses.replace(layout, entities=ents, wires=wires)
+    if box is None:
+        box = _box_read(dump, layout, catalog)
     return Reading(tuple(box), int(dump.get("tick") or 0), dump.get("surface") or "", layout,
                    seen, (), tuple(skipped))
 

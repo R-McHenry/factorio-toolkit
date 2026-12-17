@@ -41,6 +41,11 @@ Built in the runner pass (each in `SPEC.md` at its id):
 - K28: `fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]`, no game.
 - K31 also: a paste of a layout that names what the game does not have is refused with the name
   (it raised a bare `KeyError`).
+- X1, X2: `fk.game.read.read(game)` with no area reads everything the force has on the surface
+  (the reading's `area` is the box that holds it); `fk read|inspect|census|stock [AREA]`,
+  `fk walk [AREA] NET`, and in a plan `read`, `walk NET`, `compare FILE [@X,Y]`. A reading's
+  `seen[key].requests` is what a requester or buffer chest asks for, and its inspect line shows
+  it (`request stone=80 | chest stone=50`). `fk.api.read_reading(FILE)` loads a kept reading.
 
 ## The runner pass: to build
 
@@ -50,9 +55,6 @@ or the views lack is built here. Each item is in `SPEC.md` at its id, marked
 
 | Item | SPEC | What |
 |---|---|---|
-| Read and views without an area | X1, X2 | Everything the force has on the surface. |
-| Requests in a reading | X1, X2 | A requester's requests in the reading and on its inspect line. |
-| A kept reading loads through `fk.api` | X1 | `fk.game.reading.load` exists and is not exported. |
 | Notes in help | B24 | `FK_NOTES`, `Your notes` under a topic's or command's help, `fk note`. |
 | Served commands | B25 | `FK_SERVES`; `fk help commands` lists those only. |
 
@@ -63,7 +65,8 @@ RUNNER-INVENTORY.md has the rest):
   takes 10.2 s with a look every 10 s and 24.9 s with one every second. The plant was built at
   13 s; with 10 s looks the plan went on at 20 s.
 - A read of a 10,000-tile square with 57 entities in it takes 0.47 s; of a 2,000-tile square
-  0.05 s.
+  0.05 s. A read with no area costs what its box costs: 0.02 s for 4 entities in a box of 29 by
+  60 tiles (the planner's own scenario).
 - A record with a row every 30 s is 25 KB for a 3-minute play; with a row every second, 510 KB,
   and the play takes 42 s of wall time in place of 14.
 

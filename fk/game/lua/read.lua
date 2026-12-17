@@ -1,16 +1,34 @@
 -- The one read of an area (X1): every entity and ghost of the force in the area as a blueprint
 -- would list it (the blueprint's own fields: recipe, filters, control behaviour ...) plus its live
--- state, and every player wire (circuit and copper). Writes fk/@TAG@.json into script-output and
+-- state, and every player wire (circuit and copper). With no area (nil) it reads everything the
+-- force has on the surface: the box that holds it all. Writes fk/@TAG@.json into script-output and
 -- replies with the row count. Reads only; registers nothing; keeps nothing in storage (X15).
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 if not s or not f then rcon.print('no surface or force') return end
-local AREA = {{@X0@, @Y0@}, {@X1@, @Y1@}}
+local AREA = @AREA@
 local SKIP = {}
 for _, t in pairs({'resource', 'fish', 'character', 'corpse', 'character-corpse', 'item-entity',
     'item-request-proxy', 'construction-robot', 'logistic-robot', 'combat-robot', 'highlight-box',
     'speech-bubble', 'explosion', 'smoke-with-trigger', 'particle-source', 'projectile', 'beam',
     'stream', 'sticker', 'fire', 'deconstructible-tile-proxy', 'tile-ghost', 'tree', 'cliff'}) do
   SKIP[t] = true
+end
+if not AREA then
+  local x0, y0, x1, y1
+  for _, e in pairs(s.find_entities_filtered{force = f}) do
+    if e.valid and not SKIP[e.type] then
+      local b = e.bounding_box
+      if not x0 or b.left_top.x < x0 then x0 = b.left_top.x end
+      if not y0 or b.left_top.y < y0 then y0 = b.left_top.y end
+      if not x1 or b.right_bottom.x > x1 then x1 = b.right_bottom.x end
+      if not y1 or b.right_bottom.y > y1 then y1 = b.right_bottom.y end
+    end
+  end
+  if x0 then
+    AREA = {{math.floor(x0), math.floor(y0)}, {math.ceil(x1), math.ceil(y1)}}
+  else
+    AREA = {{0, 0}, {1, 1}}
+  end
 end
 local BELT = {['transport-belt'] = true, ['underground-belt'] = true, splitter = true,
   loader = true, ['loader-1x1'] = true, ['linked-belt'] = true}
@@ -116,6 +134,17 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
         holds[#holds + 1] = {'hand', e.held_stack.name, e.held_stack.count}
       end
       if #holds > 0 then row.hold = holds end
+      -- what it asks the logistic network for: a requester or buffer chest's requests (X1)
+      local okq, pt = pcall(function() return e.get_requester_point() end)
+      if okq and pt then
+        local req = {}
+        pcall(function()
+          for _, fl in pairs(pt.filters or {}) do
+            if fl.name and (fl.count or 0) > 0 then req[#req + 1] = {itemname(fl), fl.count} end
+          end
+        end)
+        if #req > 0 then row.req = req end
+      end
     end
     rows[#rows + 1] = row
     local okc, cs = pcall(e.get_wire_connectors, false)
@@ -142,5 +171,5 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
   end
 end
 helpers.write_file('fk/@TAG@.json', helpers.table_to_json({tick = game.tick, surface = s.name,
-  rows = rows, wires = wires}), false)
+  area = {AREA[1][1], AREA[1][2], AREA[2][1], AREA[2][2]}, rows = rows, wires = wires}), false)
 rcon.print(#rows)

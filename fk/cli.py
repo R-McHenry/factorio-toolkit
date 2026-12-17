@@ -9,7 +9,7 @@ function, and prints what it returned. Nothing is computed here.
     fk ratio ITEM RATE                                                                K24
     fk rates SOURCE [--output PORT=RATE]                                              K24
     fk terrain read AREA -o FILE                                                      Z2
-    fk read AREA | fk inspect AREA | fk walk AREA NET | fk census AREA | fk stock AREA   X1, X2
+    fk read [AREA] | fk inspect [AREA] | fk walk [AREA] NET | fk census [AREA] | fk stock [AREA]   X1, X2
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
     fk paste LAYOUT [@X,Y[,R]] [ghosts] [--force]                                     X10, K17
     fk place NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
@@ -335,18 +335,23 @@ def cmd_terrain(args) -> int:
 # -- the game: reading ------------------------------------------------------------------------
 
 def cmd_view(word, args) -> int:
-    """read | inspect | walk | census | stock (X1, X2): read an area of a game, then show it."""
+    """read | inspect | walk | census | stock (X1, X2): read an area of a game, then show it.
+    The area is an optional word: without it, everything the force has on the surface."""
+    # TEST: X2 tests/test_runner_pass_views.py each view command with and without its area
     from .game import read as gread, views
     from .layout import text as ltext
+    whole = " Without AREA (X0,Y0,X1,Y1): everything the force has on the surface."
     p = _parser(word, {
         "read": "Read an area of a game; -o FILE keeps the reading (X1).",
         "inspect": "What stands in an area, a line for each entity (X2).",
         "walk": "One net walked from its drivers to its consumers (X2).",
         "census": "The entities of an area counted (X2).",
-        "stock": "The items of an area counted (X2)."}[word])
-    p.add_argument("area", help="X0,Y0,X1,Y1")
+        "stock": "The items of an area counted (X2)."}[word] + whole)
     if word == "walk":
-        p.add_argument("net", help="a declared net's path or a found net's name")
+        p.add_argument("words", nargs="+", metavar="[AREA] NET", help="the area, then a "
+                       "declared net's path or a found net's name")
+    else:
+        p.add_argument("words", nargs="*", metavar="AREA", help="X0,Y0,X1,Y1")
     p.add_argument("--layout", help="a layout the area is meant to hold: names and nets come "
                    "from it")
     p.add_argument("--at", default="@0,0", help="where the layout stands, @X,Y[,R]")
@@ -359,7 +364,13 @@ def cmd_view(word, args) -> int:
         p.add_argument("--carry", nargs="*", default=[], help="only carriers holding these items")
     _game_args(p, sim=True)
     o = p.parse_args(args)
-    reading = gread.read(_game(o), _area(o.area))
+    words = list(o.words)
+    if word == "walk":
+        o.net = words.pop()
+    if len(words) > 1:
+        raise _misuse(f"fk {word} takes one area, got {' '.join(words)}")
+    area = _area(words[0]) if words else None
+    reading = gread.read(_game(o), area)
     layout = ltext.load(o.layout) if o.layout else None
     at = _at(o.at)
     if word == "read":
