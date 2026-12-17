@@ -21,20 +21,29 @@ fk help plan: the plan language
     request @X,Y ENTITY ITEM=N ...   a requester chest's request (replaces the old one)
     recipe @X,Y MACHINE RECIPE       a built machine's recipe
     research TECH [TECH ...]         a research queue, in order
-    place NAME @X,Y [DIR]            one entity (DIR: N E S W)
+    place NAME @X,Y [DIR]            one entity (DIR: N E S W, or 0 4 8 12)
     turn @X,Y NAME DIR               turn what stands there
     upgrade @X,Y NAME TO             order it upgraded to another entity
     remove X0,Y0,X1,Y1               robots take what stands there back to storage
+    remove --dropped FILE.fkp [@X,Y] the same for what earlier pastes laid that this layout
+                                     (pasted at @X,Y) no longer holds
+    decon ...                        remove's words: ordered out, standing until a robot comes
     carry ITEM N in|out @X,Y         robots move items into or out of an entity
-    wire @X,Y NAME @X,Y NAME red|green|copper     a wire between two entities (cut: the same words)
+    wire @X,Y NAME @X,Y NAME red|green|copper     a wire between two entities; where one has
+                                     several connectors, name it after a dot:
+                                     decider-combinator.out
+    cut @X,Y NAME @X,Y NAME red|green|copper      that wire taken away
     save NAME                        a save a later plan can start `from`
     warn "TEXT"                      a line in the play's table
     stop                             end the play here
 - Views, whose result goes into the play's table under the line:
     read [X0,Y0,X1,Y1]               what stands, a line for each entity (no area: everything)
     walk NET [X0,Y0,X1,Y1]           one net from its drivers to its consumers
-    compare FILE.fkp [@X,Y]          what stands against a layout
+    compare FILE.fkp [@X,Y]          what stands against a layout, in the layout's own box
+                                     where it stands (an area after it reads other cells)
 - A line short of its words is refused before anything runs, with the action written out.
+- So is a name the game does not have (an entity, item, recipe or technology):
+  nothing in the game is named 'X'.
 - Everything pasted is a ghost until robots build it from items in storage; a paste is built
   only when all of it stands.
 - A plan that starts `from` a save goes on from that save's clock.

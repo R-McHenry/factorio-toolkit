@@ -12,3 +12,18 @@ fk help tools: calls that answer questions before you build
     from scripts.bill import bill_of, raw_cost, item_value, tech_total
     bill_of(read_layout("x.fkp"))                    # the items a layout takes to build
     tech_total("electric-mining-drill")              # packs for it and what it needs first
+
+Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you have)
+
+    fk census [AREA]                 each kind: how many stand, how many are ghosts, what they do
+    fk inspect [AREA]                a line for each entity: its state and what it holds; a
+                                     requester's request beside it (request stone=80 | chest stone=50)
+    fk stock [AREA]                  the items there are, by where they lie
+    fk walk [AREA] NET               one net from its drivers to its consumers
+    fk compare FILE.fkp [@X,Y]       what stands against a layout, in the layout's own box
+    fk read [AREA] -o FILE           a reading kept as a file, for a build script (fk help build)
+
+A play's record as a table, with other items, fewer rows or a script's columns:
+
+    fk sim table RECORD.jsonl --items iron-plate,coal --columns 4 --step 2
+    fk sim table RECORD.jsonl --with SCRIPTS/capital.py     (fk help capital)

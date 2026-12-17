@@ -12,7 +12,10 @@ A step is three files:
     plan      the plan language: blocks, waits, conditions, actions, saves
     capital   what you own, how much of it works, and how fast it grows
     errors    what a finding means and what usually fixes it
-    tools     calls that answer questions: ratio, rates, bill, raw cost
+    tools     calls that answer questions (ratio, rates, bill, raw cost), looking at a game
+
+  fk note TOPIC TEXT  adds a line to your notes page on a topic or a command (notes/TOPIC.md);
+                      a page shows under the help it is named for
 
 The library of pieces is fk/library/*.fk (machines.fk: one machine each; rows.fk: cells with
 their own belts and hands, for a Stack). Every call a build script may use is in fk/api.py.
