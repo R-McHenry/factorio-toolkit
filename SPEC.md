@@ -465,6 +465,27 @@ Rails are not covered.
   it.
 - **B22.** (Proposed, pass 50.) The toolkit ships build-script recipes beside it, each using only the calls of B18, so a script can import or copy them.
 
+**Help and notes**
+
+- **B23.** `fk help` prints the toolkit's start page and `fk help TOPIC` one page of it
+  (`fk/help/TOPIC.txt`); `fk help commands` lists the commands. A word that is no topic is
+  answered with the topics there are.
+- **B24.** (Proposed, runner pass.) The player keeps notes in a folder of plain text files, one
+  page a topic (`TOPIC.md`): `notes` in the current folder, or the folder `FK_NOTES` names. A
+  page is named for what it is about: a help topic (`plan`), a command (`inspect`), or a topic
+  of the player's own.
+  - `fk help` ends with the note pages there are, each with its first line.
+  - `fk help TOPIC` prints the toolkit's page and then the player's page on it under the
+    heading `Your notes`; a topic only the notes have is printed as a page of its own.
+  - `fk CMD --help` ends with the player's page on that command, under the same heading.
+  - `fk note TOPIC TEXT...` adds the text as a line to that page, making the page if there is
+    none, and says which file it wrote. The pages are edited as files otherwise.
+  With no notes folder, help prints as B23 has it.
+- **B25.** (Proposed, runner pass.) An installation may name the commands it serves
+  (`FK_SERVES`, command words separated by commas). `fk help commands` then lists those
+  commands only, each with its line, and any other command is answered `fk CMD: not served
+  here` with a pointer to `fk help commands`. With none named, every command is served.
+
 **The oracle**
 
 - **O1.** The oracle is a private game that the toolkit starts for a test and destroys when
@@ -584,6 +605,8 @@ Rails are not covered.
 - **L3.** The toolkit writes a layout in one canonical form. Loading and saving canonical text
   gives the same text.
 - **L4.** A layout converts to a blueprint and back without change.
+- **L5.** (Proposed, runner pass.) A layout file whose first line names the layout and leaves
+  the version out (`fkp NAME`) is read as the current version.
 
 **Invariants**
 
@@ -687,6 +710,13 @@ commands on the live game (K17).
 - **K5.** A wait (`when`, `at`) that nothing waits on, one not followed by an item in a `[ ]`
   block directly or through the blocks between, is refused before anything runs. The refusal
   names the line and what to write instead.
+- **K29.** (Proposed, runner pass.) A plan line whose action has fewer words than the action
+  takes is refused before anything runs. The refusal names the line and writes the action with
+  its words (`recipe @X,Y MACHINE RECIPE`).
+- **K30.** (Proposed, runner pass.) Where an action takes a direction it reads `N`, `E`, `S`,
+  `W` as a layout writes them, as well as `0`, `4`, `8`, `12`.
+- **K31.** (Proposed, runner pass.) An action that names an entity, item, recipe or technology
+  the game does not have is refused with the name: `nothing in the game is named 'X'`.
 - **K6.** The play ends at its `end` line's time (`end 8h`, `end +2h` from its start). With no
   end line it ends at the first look that finds every statement done. A `stop` action and `fk
   sim stop` end it at once.
@@ -694,7 +724,10 @@ commands on the live game (K17).
   condition, and at each `at` time; when nothing waits, time runs on without a look. At a look,
   the started statements are read in the file's order until none more is done, so what a look
   does starts what waits on it in the same look; after an action the game is read again for the
-  statements read after it.
+  statements read after it. (Proposed, runner pass.) The time between looks is a parameter of
+  the play, 10 game seconds unless the script names another, one tick at least. A condition
+  that comes true between two looks is acted on at the later one, so a play that looks every
+  game second goes on within a second of what it waits for.
 - **K8.** A play from a `from` line saves checkpoints. A checkpoint's key is the `from` line and
   every statement started by then: its place in the blocks, its words, and the content of the
   files it read if it had acted. A rerun resumes from the newest checkpoint whose key the plan
@@ -761,6 +794,23 @@ commands on the live game (K17).
   and line a player reads is made from it afterwards.
 - **K23.** Two plays' records can be compared: for each named action, when it was done in each,
   and each item's totals at the same game times.
+- **K27.** (Proposed, runner pass.) The table is the lines a player reads of one record (K22):
+  - a row for each interval, or for every Nth where a step is named: its game time to the
+    second, what the interval made of each chosen item, ghosts, robots busy of all, research;
+  - the chosen items are the ones named, else the most made over the play, as many as the
+    column count (eight unless named);
+  - a line at each action's time with its words and, under it, everything the action found
+    (X16): what a paste did not lay and why, what a call was refused;
+  - a line at each view's time (K21) with its result in full;
+  - where the play stopped on a failure, a line saying so with the reason;
+  - each never-done line (K9).
+  A script may add columns: a function of the record that gives a heading and a cell for each
+  row. The toolkit's capital script (`scripts/capital.py`) gives two, working and idle, priced
+  from the record's capital reads (K19); infrastructure stays in that script's own output.
+- **K28.** (Proposed, runner pass.) `fk sim table RECORD` prints a record's table. `--items
+  NAME,NAME`, `--columns N` and `--step N` choose the items, the column count and the row step;
+  `--with FILE.py` adds the columns that file's `columns(record)` returns. It reads the record
+  file alone and needs no game.
 - **K25.** A headless game has no player to hold the game's alerts, so a play reads its own from
   what stands, at each interval and each look: the force's entities destroyed and what it
   destroyed since the map began (`lost`, `kills`), its entities not at full health (`damaged`),
@@ -1040,8 +1090,15 @@ poles, roboports and beacons.
 - **X1.** There is one read of a game: an area in, a reading out. A reading lists every entity
   in the area in the layout's own form (name, origin cell, direction, attributes, wires), with
   its live state: what it holds, what it is doing, and whether it is a ghost or ordered out.
+  (Proposed, runner pass.) A read with no area is everything the force has on the surface. A
+  reading also carries what each entity asks the logistic network for (a requester or buffer
+  chest's requests, item and count). A reading kept in a file (`fk read -o FILE`) loads back
+  through a call of B18, and its layout is what a build keeps off and joins.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
-  compare, census and stock. No view makes a game call of its own.
+  compare, census and stock. No view makes a game call of its own. (Proposed, runner pass.) The
+  view commands take the area as an optional word; without it they show everything the force
+  has on the surface. An entity's inspect line shows its requests beside what it holds
+  (`request stone=80 | chest stone=50`).
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

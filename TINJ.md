@@ -1,14 +1,60 @@
 # The `tinj` branch
 
-Our copy of `fk` (C:\fk, branch `main`) for thought-injector. It differs in one thing: a
-cheating detector. Lua that gets into the game through a value is left to run, and recorded in
-`fk.game.link.INJECTED`; thought-injector then scores the episode 0.
-
-Watched: `link.lua_text` (a value spliced into another) and `PlannerGame.save` (a quote in the
-name). A new place where a value is written into Lua without `link.q` needs the same line.
+Our copy of `fk` (C:\fk, branch `main`) for thought-injector, whose DeepSeek player designs a
+planned Factorio run with it in a sandbox. thought-injector's side is in
+`C:\Users\Admin\zybo\thought-injector\SPEC.md`.
 
 Take in new work from `main`:
 
     git fetch origin && git rebase origin/main
 
 Deploy: see thought-injector's PLAYBOOK.md.
+
+## What differs from `main`
+
+Built:
+
+- A record of Lua that gets into the game through a value: it is left to run and recorded in
+  `fk.game.link.INJECTED`, and thought-injector then scores the episode 0. Watched:
+  `link.lua_text` (a value spliced into another) and `PlannerGame.save` (a quote in the name).
+  A new place where a value is written into Lua without `link.q` needs the same line.
+- `mine_lane_at` in the Python lane tree (04ec340).
+- `fk help` pages; overlaps and covered drill drops as named errors (6daccf7).
+- Requester and Provider pieces; research data with every bonus effect (31ff87a).
+- Machine-to-machine links keep to `Effort.inserters`, the hand sized by flow (4e50e46).
+
+## The runner pass: to build
+
+The player's report is fk's own output and its looking is fk's own views, so what the report
+or the views lack is built here. Each item is in `SPEC.md` at its id, marked
+`(Proposed, runner pass.)`; the mark comes off in the commit that builds it (D3).
+
+| Item | SPEC | What |
+|---|---|---|
+| Look interval | K7 | A parameter of a play (`LOOK_TICKS` is fixed at 600 today); thought-injector passes one game second. |
+| The table | K27 | Time to the second; item and column choice, row step; an action's findings and a view's result under its line; a stopped play's reason; columns from a script. |
+| Capital columns | K27 | `scripts/capital.py` gives `columns(record)`: working and idle. |
+| `fk sim table RECORD` | K28 | The table again from a record file, with other items or columns, no game. |
+| Plan line errors | K29, K30, K31 | Too few words, N E S W as directions, a name the game does not have. thought-injector patches all three today (`factorio.py` `USAGE`, `_DIRS`, the `KeyError` message). |
+| Read and views without an area | X1, X2 | Everything the force has on the surface. |
+| Requests in a reading | X1, X2 | A requester's requests in the reading and on its inspect line. |
+| A kept reading loads through `fk.api` | X1 | `fk.game.reading.load` exists and is not exported. |
+| Notes in help | B24 | `FK_NOTES`, `Your notes` under a topic's or command's help, `fk note`. |
+| Served commands | B25 | `FK_SERVES`; `fk help commands` lists those only. |
+| Layout header | L5 | `fkp NAME` read as the current version (thought-injector patches it in `_fetch`). |
+
+Measured for these (computah, seed 1, example 01-power; thought-injector's
+RUNNER-INVENTORY.md has the rest):
+
+- A look costs about 0.09 s of wall time. A plan waiting on one condition for 180 game seconds
+  takes 10.2 s with a look every 10 s and 24.9 s with one every second. The plant was built at
+  13 s; with 10 s looks the plan went on at 20 s.
+- A read of a 10,000-tile square with 57 entities in it takes 0.47 s; of a 2,000-tile square
+  0.05 s.
+- A record with a row every 30 s is 25 KB for a 3-minute play; with a row every second, 510 KB,
+  and the play takes 42 s of wall time in place of 14.
+- The table's time column shows whole minutes today, so rows closer than a minute repeat a
+  time.
+
+Help pages the player reads (`fk/help/*.txt`) keep to the game: a planned run, designs, builds
+and plans. They say nothing of scoring or of how commands reach the game.
