@@ -270,18 +270,21 @@ def read_plan(path):                                        # -> Plan
 
 
 def play(plan, game, *, record=None, resume=True, echo=None, base_dir=".", folder=None,
-         interval=_INTERVAL, capital=3600):                 # -> PlayRecord (K6-K9, K18-K22)
+         interval=_INTERVAL, capital=3600, look=600):       # -> PlayRecord (K6-K9, K18-K22)
     """Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the
     play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes
     from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir``
     is where the plan's file names are read from; ``folder``: the game folder (default the
     game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600,
     one game minute); ``capital``: the interval of the record's capital reads in ticks (K19;
-    default 3600, 60 game seconds; 0: none; read them with ``capital_reads``). Returns the
-    ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9)."""
+    default 3600, 60 game seconds; 0: none; read them with ``capital_reads``); ``look``: the
+    time between two looks at the game in ticks while a statement waits on a condition (K7;
+    default 600, 10 game seconds; 60 looks every game second, 1 at least). Returns the
+    ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9). A play that
+    stops on a failure raises it, after saving the record with the reason in ``stopped``."""
     from .planner import play as _pplay
     return _pplay.play(plan, game, record=record, resume=resume, echo=echo, base_dir=base_dir,
-                       folder=folder, interval=interval, capital=capital)
+                       folder=folder, interval=interval, capital=capital, look=look)
 
 
 def capital_reads(record):                                  # -> [dict] (K19)
@@ -306,11 +309,25 @@ def compare_plays(a, b):                                    # -> Comparison (K23
     return _precord.compare(a, b)
 
 
-def record_table(record, items=None):                       # -> lines (K22)
-    """The lines a player reads of a record, made from it alone: what each item was made and
-    used at each interval (``items``: only those)."""
+def record_table(record, items=None, *, columns=8, step=1, extra=()):   # -> lines (K22, K27)
+    """The lines a player reads of a record, made from it alone (K27): a row for each interval
+    (every ``step``-th, and the last, where ``step`` is above 1) with its game time to the
+    second, what was made of each chosen item since the row above (``items``, else the
+    ``columns`` most made over the play), ghosts, robots busy of all and research; a line at
+    each action's time with its words and under it everything it found; a line at each view's
+    time with its result in full; the reason where the play stopped on a failure; each
+    never-done line. ``extra`` adds columns: ``(heading, cells)`` each, ``cells`` one for each
+    interval row of the record in order, or a function of the row (``table_columns`` reads them
+    from a script, as ``fk sim table --with`` does)."""
     from .planner import record as _precord
-    return _precord.table(record, items)
+    return _precord.table(record, items, columns=columns, step=step, extra=extra)
+
+
+def table_columns(path, record):                            # -> ((heading, cells), ...) (K27)
+    """The columns a script adds to a record's table: what the ``columns(record)`` of the
+    Python file ``path`` returns (``scripts/capital.py`` gives working and idle)."""
+    from .planner import record as _precord
+    return _precord.columns_from(path, record)
 
 
 # -- the ground (Z1, Z2, Z3) -----------------------------------------------------------------

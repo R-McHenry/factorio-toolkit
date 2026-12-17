@@ -12,10 +12,12 @@ from dataclasses import dataclass, fields, is_dataclass
 from ..report import Result
 
 __all__ = ["ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
-           "ALERTS",
-           "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "to_rows", "from_rows"]
+           "ALERTS", "TABLE_COLUMNS",
+           "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "to_rows", "from_rows",
+           "found_lines", "view_lines", "columns_from"]
 
 INTERVAL_TICKS = 3600       # K19: one row a game minute
+TABLE_COLUMNS = 8           # K27: the item columns of a table, unless named
 #: the alerts a sample reads (K25): a headless game has no player to hold the game's own alerts,
 #: so each is read from what stands. ``lost`` and ``kills`` are the force's kill counts (its
 #: entities destroyed, and what it destroyed) since the map began; the others are counts now:
@@ -62,6 +64,9 @@ class ViewRow:
     line: int
     words: str
     result: object
+    lines: tuple = ()               # the result as the lines a player reads (K27); a record
+                                    # read from its file has them, a play's own makes them from
+                                    # ``result`` (``view_lines``)
 
 
 @dataclass(frozen=True)
@@ -72,6 +77,7 @@ class PlayRecord:
     undone: tuple = ()              # K9
     ended: int | None = None
     capital: tuple = ()             # capital reads (K19): plain dicts, fk.planner.capital.read
+    stopped: str = ""               # the reason, where the play stopped on a failure (K27)
 
 
 @dataclass(frozen=True)
@@ -237,29 +243,158 @@ def _hm(tick) -> str:
     return f"{s // 3600}h{s // 60 % 60:02d}m"
 
 
-def table(record: PlayRecord, items=None) -> tuple:
-    """Lines a player reads, made from the record afterwards (K22): one row a game minute with
-    what the minute made of each item (``items``, else the eight most made over the play), ghosts,
-    robots and research, and a line at each action's time."""
-    rows = record.intervals
+def _hms(tick) -> str:
+    """Game time to the second, every part written: rows a second apart line up (K27)."""
+    s = int(tick) // 60
+    return f"{s // 3600}h{s // 60 % 60:02d}m{s % 60:02d}s"
+
+
+def _get(v, name, default=None):
+    """A field of a value that is a dataclass in a play's own record and a dict in one read
+    from its file."""
+    if isinstance(v, dict):
+        return v.get(name, default)
+    return getattr(v, name, default)
+
+
+def _finding_text(f) -> str:
+    if hasattr(f, "text"):
+        return f.text()
+    if not isinstance(f, dict):
+        return str(f)
+    head = f"{f.get('file')}:{f.get('line')}: " if f.get("line") else ""
+    tail = f" ({f.get('advice')})" if f.get("advice") else ""
+    return f"{head}{f.get('code')} {f.get('where')}: {f.get('msg')}{tail}"
+
+
+def found_lines(changed) -> tuple:
+    """Everything an action found (X16), as lines: its report, then each finding (what a paste
+    did not lay and why, what a call was refused), warnings among them. ``changed`` is what the
+    action returned, as the play holds it or as a record's file does."""
+    if changed is None or isinstance(changed, str):
+        return ()
+    lines = [str(x) for x in (_get(changed, "lines") or ())]
+    lines += [_finding_text(f) for f in (_get(changed, "findings") or ())]
+    return tuple(lines)
+
+
+def view_lines(view) -> tuple:
+    """A view's result in full, as lines (K27): a walk's and a comparison's own lines, a
+    reading as its inspect lines, one for each entity. ``view`` is a ``ViewRow``."""
+    if view.lines:
+        return tuple(view.lines)
+    res = view.result
+    if res is None:
+        return ()
+    if hasattr(res, "layout") and hasattr(res, "seen"):         # a reading (X1)
+        from ..game import views
+        return tuple(views.inspect(res, limit=len(res.layout.entities) + 1).lines)
+    lines = _get(res, "lines")
+    if lines:
+        return tuple(str(x) for x in lines)
+    found = [_finding_text(f) for f in (_get(res, "findings") or ())]
+    if found:
+        return tuple(found)
+    return () if isinstance(res, dict) else (str(res),)
+
+
+def columns_from(path: str, record: "PlayRecord") -> tuple:
+    """The columns a script adds to a record's table (K27, K28): the file's
+    ``columns(record)``, each ``(heading, cells)`` with a cell for each interval row."""
+    import importlib.util
+    import os
+    from ..report import Misuse
+    if not os.path.exists(path):
+        raise Misuse(f"no columns file {path}")
+    folder = os.path.dirname(os.path.abspath(path))
+    import sys
+    added = folder not in sys.path
+    if added:                       # as when the file is run: its neighbours import by name
+        sys.path.insert(0, folder)
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "fk_columns_" + os.path.splitext(os.path.basename(path))[0], path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    finally:
+        if added and folder in sys.path:
+            sys.path.remove(folder)
+    fn = getattr(mod, "columns", None)
+    if not callable(fn):
+        raise Misuse(f"{path} has no columns(record) function")
+    return tuple(fn(record))
+
+
+def _extra_cells(extra, rows) -> list:
+    """Each added column as ``(heading, [cell text for each interval row])``."""
+    from ..report import Misuse
+    out = []
+    for col in extra or ():
+        try:
+            head, cells = col
+        except (TypeError, ValueError):
+            raise Misuse("a table column is (heading, cells), with a cell for each interval "
+                         f"row, got {col!r}") from None
+        if callable(cells):
+            cells = [cells(r) for r in rows]
+        cells = ["" if c is None else str(c) for c in cells]
+        if len(cells) != len(rows):
+            raise Misuse(f"the column {head!r} has {len(cells)} cells for {len(rows)} interval "
+                         "rows: a column gives a cell for each row of the record")
+        out.append((str(head), cells))
+    return out
+
+
+def table(record: PlayRecord, items=None, *, columns: int = TABLE_COLUMNS, step: int = 1,
+          extra=()) -> tuple:
+    """The lines a player reads of one record, made from it alone (K22, K27):
+
+    - a row for each interval (for every ``step``-th, and the last, where ``step`` is above 1):
+      its game time to the second, what was made of each chosen item since the row above, ghosts,
+      robots busy of all, research; the first row has no row above, so its items read ``-``;
+    - the chosen items are ``items``, else the ``columns`` most made over the play;
+    - ``extra`` adds columns after those: ``(heading, cells)`` each, ``cells`` one for each
+      interval row of the record in order, or a function of the row (``columns_from`` reads
+      them from a script);
+    - a line at each action's time with its words and, under it, everything it found
+      (``found_lines``); a line at each view's time with its result in full (``view_lines``);
+    - where the play stopped on a failure, a line saying so with the reason;
+    - each never-done line (K9)."""
+    # TEST: K27 tests/test_runner_pass_table.py the time to the second, the chosen items, the
+    #       step, an action's findings and a view's result under their lines, the stop reason
+    from ..report import Misuse
+    try:
+        step, columns = int(step), int(columns)
+    except (TypeError, ValueError):
+        raise Misuse(f"a table's step and columns are whole numbers, got {step!r} and "
+                     f"{columns!r}") from None
+    if step < 1 or columns < 0:
+        raise Misuse(f"a table's step is 1 at least and its columns 0 at least, got step {step} "
+                     f"and columns {columns}")
+    rows = list(record.intervals)
     if items is None:
         total: dict = {}
         if rows:
+            first = rows[0].made
             for k, v in rows[-1].made.items():
-                total[k] = v
-        items = [k for k, _ in sorted(total.items(), key=lambda kv: (-kv[1], kv[0]))[:8]]
-    head = ["time"] + list(items) + ["ghosts", "robots", "research"]
-    body, prev = [], None
-    events = [(r.started, (f"{r.name}: {r.words}" if r.name and not r.words.startswith(r.name) else r.words)) for r in record.actions]
-    events.sort(key=lambda e: e[0])
-    out_rows = []
-    for r in rows:
-        cells = [_hm(r.tick)]
+                if v - first.get(k, 0) > 0:
+                    total[k] = v - first.get(k, 0)
+        items = [k for k, _ in sorted(total.items(), key=lambda kv: (-kv[1], kv[0]))[:columns]]
+    items = list(items)
+    more = _extra_cells(extra, rows)
+    head = ["time"] + items + ["ghosts", "robots", "research"] + [h for h, _c in more]
+    shown = [k for k in range(len(rows)) if k % step == 0 or k == len(rows) - 1]
+    out_rows, prev = [], None
+    for k in shown:
+        r = rows[k]
+        cells = [_hms(r.tick)]
         for it in items:
-            cells.append(str(int(r.made.get(it, 0) - (prev.made.get(it, 0) if prev else 0))))
+            cells.append("-" if prev is None else
+                         str(int(r.made.get(it, 0) - prev.made.get(it, 0))))
         cells.append(str(int(sum(r.ghosts.values()))))
         cells.append(f"{r.robots[0]}/{r.robots[0] + r.robots[1]}")
         cells.append(f"{r.research[0]} {r.research[1]:.0%}" if r.research and r.research[0] else "-")
+        cells += [c[k] for _h, c in more]
         out_rows.append((r.tick, cells))
         prev = r
     width = [max(len(head[i]), *(len(c[i]) for _t, c in out_rows)) if out_rows else len(head[i])
@@ -267,15 +402,28 @@ def table(record: PlayRecord, items=None) -> tuple:
 
     def fmt(c):
         return "  ".join(x.ljust(width[i]) for i, x in enumerate(c)).rstrip()
+
+    # what happened between the rows, in time order: (tick, order, [lines])
+    events = []
+    for n, r in enumerate(record.actions):
+        words = f"{r.name}: {r.words}" if r.name and not r.words.startswith(r.name) else r.words
+        t = r.done if r.done is not None else r.started
+        events.append((t, n, [f"  {_hms(t)} {words}"]
+                       + [f"      {x}" for x in found_lines(r.changed)]))
+    for n, v in enumerate(record.views):
+        events.append((v.tick, len(record.actions) + n,
+                       [f"  {_hms(v.tick)} {v.words}"] + [f"      {x}" for x in view_lines(v)]))
+    events.sort(key=lambda e: (e[0], e[1]))
     lines = [fmt(head)]
-    ev = list(events)
     for t, cells in out_rows:
-        while ev and ev[0][0] <= t:
-            e = ev.pop(0)
-            lines.append(f"  {_hm(e[0])} {e[1]}")
+        while events and events[0][0] <= t:
+            lines += events.pop(0)[2]
         lines.append(fmt(cells))
-    for e in ev:
-        lines.append(f"  {_hm(e[0])} {e[1]}")
+    for e in events:
+        lines += e[2]
+    if record.stopped:
+        at = record.ended if record.ended is not None else (rows[-1].tick if rows else 0)
+        lines.append(f"  {_hms(at)} the play stopped: {record.stopped}")
     lines += [f"  never done: {u}" for u in record.undone]
     return tuple(lines)
 
@@ -298,15 +446,16 @@ def to_rows(record: PlayRecord) -> list:
     ``{"row": kind, ...}``."""
     out = [{"row": "action", **_plain(r)} for r in record.actions]
     out += [{"row": "interval", **_plain(r)} for r in record.intervals]
-    out += [{"row": "view", **_plain(r)} for r in record.views]
+    out += [{"row": "view", **_plain(r), "lines": list(view_lines(r))} for r in record.views]
     out += [{"row": "capital", **_plain(r)} for r in record.capital]
     out += [{"row": "undone", "text": u} for u in record.undone]
-    out.append({"row": "end", "tick": record.ended})
+    out.append({"row": "end", "tick": record.ended,
+                **({"stopped": record.stopped} if record.stopped else {})})
     return out
 
 
 def from_rows(rows) -> PlayRecord:
-    acts, ivs, views, undone, ended, capital = [], [], [], [], None, []
+    acts, ivs, views, undone, ended, capital, stopped = [], [], [], [], None, [], ""
     for d in rows:
         kind = d.get("row")
         if kind == "action":
@@ -319,15 +468,17 @@ def from_rows(rows) -> PlayRecord:
                                    (res[0], res[1], tuple(res[2])) if res else (),
                                    d.get("stock"), d.get("alerts")))
         elif kind == "view":
-            views.append(ViewRow(d["tick"], d["line"], d["words"], d.get("result")))
+            views.append(ViewRow(d["tick"], d["line"], d["words"], d.get("result"),
+                                 tuple(d.get("lines") or ())))
         elif kind == "capital":
             capital.append({k: v for k, v in d.items() if k != "row"})
         elif kind == "undone":
             undone.append(d["text"])
         elif kind == "end":
             ended = d.get("tick")
+            stopped = d.get("stopped") or ""
     return PlayRecord(tuple(acts), tuple(ivs), tuple(views), tuple(undone), ended,
-                      tuple(capital))
+                      tuple(capital), stopped)
 
 
 def load(path: str) -> PlayRecord:

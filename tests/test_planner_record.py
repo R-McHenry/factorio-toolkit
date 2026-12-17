@@ -129,13 +129,13 @@ class RowsTest(unittest.TestCase):
         lines = R.table(rec_a(), items=["iron-ore"])
         self.assertEqual(lines[0].split(), ["time", "iron-ore", "ghosts", "robots", "research"])
         rows = [x.split() for x in lines if x[:1].isdigit()]
-        self.assertEqual([r[:2] for r in rows], [["0h00m", "0"], ["0h01m", "10"],
-                                                 ["0h02m", "15"], ["0h03m", "15"]])
+        # K27: the time to the second; the first row has no row above it to count from
+        self.assertEqual([r[:2] for r in rows], [["0h00m00s", "-"], ["0h01m00s", "10"],
+                                                 ["0h02m00s", "15"], ["0h03m00s", "15"]])
 
     def test_K22_the_table_has_a_line_at_each_action_and_each_statement_never_done(self):
         lines = R.table(rec_a())
-        self.assertTrue(any("0h02m smelt: paste smelt.fkp" in x or "0h02m smelt: smelt:" in x
-                            or "0h02m smelt: paste" in x for x in lines), lines)
+        self.assertTrue(any("0h02m00s smelt: paste smelt.fkp" in x for x in lines), lines)
         self.assertTrue(any("never done: sim: line 9" in x for x in lines))
 
     def test_K22_unasked_the_table_shows_the_items_made_most(self):

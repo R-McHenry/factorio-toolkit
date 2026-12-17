@@ -262,6 +262,11 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         raise Misuse("a paste builds at once only on a free game (the planner); this one lays "
                      "ghosts")
     now_free = game.free and ghosts is not True
+    # K31: a layout that names what the game does not have is refused with the name
+    for k, e in sorted(layout.entities.items()):
+        if not catalog.has_entity(e.name):
+            raise Misuse(f"paste {name or layout.name or 'paste'}: nothing in the game is "
+                         f"named {e.name!r} (the layout's entity {k})")
     want = placed(layout, at)
     laid = tuple((tuple(want.xy(e)), e.name, k) for k, e in sorted(want.entities.items()))
     by = name or layout.name or "paste"

@@ -41,7 +41,7 @@ from .capital import CAPITAL_TICKS
 
 __all__ = ["LOOK_TICKS", "State", "Play", "play", "undone_lines", "hm", "perform"]
 
-LOOK_TICKS = 600        # K7: every 10 game seconds
+LOOK_TICKS = 600        # K7: every 10 game seconds, unless the play names another
 #: a play saves a checkpoint after a look in which something was done, at most this often
 CHECKPOINT_TICKS = 3600
 
@@ -126,10 +126,12 @@ def holding_text(holding: tuple, most: int = 4) -> str:
 class Play:
     """The scheduler of one play."""
 
-    def __init__(self, plan, start_tick: int):
+    def __init__(self, plan, start_tick: int, look: int = LOOK_TICKS):
         if isinstance(plan, str):
             plan = parse_plan(plan)
         self.plan = plan
+        #: the game ticks between two looks while a started statement waits on a condition (K7)
+        self.look_ticks = max(1, int(look))
         self.start_tick = int(start_tick)
         self.now = int(start_tick)
         self.end = None if plan.end is None else (
@@ -218,8 +220,11 @@ class Play:
         return base + item.ticks
 
     def next_look(self, now: int) -> int | None:
-        """The tick of the next look: 10 game seconds on while something waits on a condition,
-        the next ``at`` time, the end; None when time may run on to the end (K7)."""
+        """The tick of the next look: the play's time between looks on (10 game seconds
+        unless it named another) while something waits on a condition, the next ``at`` time,
+        the end; None when time may run on to the end (K7)."""
+        # TEST: K7 tests/test_runner_pass_table.py a play that looks every game second acts
+        #       within a second of what it waits for
         if self.stopped:
             return None
         times = []
@@ -237,7 +242,7 @@ class Play:
                     if s.next_at is not None and s.next_at > now:
                         times.append(s.next_at)
                         continue
-                times.append(now + LOOK_TICKS)
+                times.append(now + self.look_ticks)
             elif s.kind == "action" and s.done is None:
                 times.append(now + 1)               # a started action not yet acted: look now
         if self.end is not None:
@@ -745,18 +750,27 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
          folder: str | None = None, interval: int = INTERVAL_TICKS,
-         capital: int = CAPITAL_TICKS):
+         capital: int = CAPITAL_TICKS, look: int = LOOK_TICKS):
     """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``.
     ``plan`` is a ``Plan`` or its text; ``record`` a path the record is saved to; ``echo(line)``
     gets each line as it is made; ``base_dir`` is where the plan's file names are read from;
     ``interval`` is the record's fixed interval of game time in ticks (K19; default one game
     minute, 3600); ``capital`` the interval of its capital reads in ticks (K19,
     ``fk.planner.capital``: one as the play starts, one at each multiple, one as it ends;
-    default 3600, 60 game seconds; 0: none)."""
+    default 3600, 60 game seconds; 0: none); ``look`` the time between two looks in ticks while
+    a started statement waits on a condition (K7; default 600, 10 game seconds; 1 at least): a
+    condition that comes true between two looks is acted on at the later one.
+
+    A play that stops on a failure (an action the game refuses outright, a game that does not
+    answer) raises what failed, after saving the record with the reason in ``stopped``."""
     interval = int(interval)
     if interval < 1:
         raise Misuse(f"play: the record's interval is a whole number of ticks, at least 1, got "
                      f"{interval}")
+    look = int(look)
+    if look < 1:
+        raise Misuse(f"play: the time between looks is a whole number of ticks, at least 1, got "
+                     f"{look}")
     capital = int(capital)
     if capital < 0:
         raise Misuse(f"play: the capital interval is a whole number of ticks, 0 for none, got "
@@ -779,7 +793,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         game.load(plan.start)
     now = game.tick()
     start = resumed.start_tick if resumed else now
-    p = Play(plan, start)
+    p = Play(plan, start, look)
     intervals: list = []
     capitals: list = []
     if resumed:
@@ -794,6 +808,8 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     last_sample = intervals[-1].tick if intervals else None
     last_cp = [now]
     ended = False
+    acting = [None]             # the action being performed, for a failure's reason (K27)
+    failed = ""
 
     def sample_now():
         nonlocal last_sample
@@ -841,7 +857,9 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
             return _look_of(game, p, cur[0])
 
         def act(a):
+            acting[0] = a
             res = perform(game, a, base_dir=base_dir, echo=say)
+            acting[0] = None
             cur[0] = rec.sample(game)
             say(f"[{a.line:>3}] {hm(t):>9} tick {t:>8}  {a.text}")
             return res
@@ -878,8 +896,16 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         if plan.start:
             checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
                              record=take_record(), start_tick=start, base_dir=base_dir)
+    except Exception as exc:
+        a = acting[0]
+        failed = (f"line {a.line} `{a.text}`: " if a is not None else "") + \
+            (f"{type(exc).__name__}: {exc}" if isinstance(exc, KeyError) or not str(exc)
+             else str(exc))
+        raise
     finally:
-        final = dataclasses.replace(take_record(), ended=now)
+        final = dataclasses.replace(take_record(), ended=now, stopped=failed)
+        if failed:
+            say(f"sim: the play stopped at {hm(now)}: {failed}")
         for line in final.undone:
             say(line)
         if record:

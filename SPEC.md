@@ -727,7 +727,7 @@ commands on the live game (K17).
   condition, and at each `at` time; when nothing waits, time runs on without a look. At a look,
   the started statements are read in the file's order until none more is done, so what a look
   does starts what waits on it in the same look; after an action the game is read again for the
-  statements read after it. (Proposed, runner pass.) The time between looks is a parameter of
+  statements read after it. The time between looks is a parameter of
   the play, 10 game seconds unless the script names another, one tick at least. A condition
   that comes true between two looks is acted on at the later one, so a play that looks every
   game second goes on within a second of what it waits for.
@@ -797,20 +797,22 @@ commands on the live game (K17).
   and line a player reads is made from it afterwards.
 - **K23.** Two plays' records can be compared: for each named action, when it was done in each,
   and each item's totals at the same game times.
-- **K27.** (Proposed, runner pass.) The table is the lines a player reads of one record (K22):
-  - a row for each interval, or for every Nth where a step is named: its game time to the
-    second, what the interval made of each chosen item, ghosts, robots busy of all, research;
+- **K27.** The table is the lines a player reads of one record (K22):
+  - a row for each interval, or for every Nth and the last where a step is named: its game
+    time to the second, what was made of each chosen item since the row above (the first row
+    has none above it and shows `-`), ghosts, robots busy of all, research;
   - the chosen items are the ones named, else the most made over the play, as many as the
     column count (eight unless named);
   - a line at each action's time with its words and, under it, everything the action found
     (X16): what a paste did not lay and why, what a call was refused;
   - a line at each view's time (K21) with its result in full;
-  - where the play stopped on a failure, a line saying so with the reason;
+  - where the play stopped on a failure, a line saying so with the reason (the record keeps
+    the reason: the line and words of the action that failed, and what it said);
   - each never-done line (K9).
   A script may add columns: a function of the record that gives a heading and a cell for each
-  row. The toolkit's capital script (`scripts/capital.py`) gives two, working and idle, priced
+  interval row. The toolkit's capital script (`scripts/capital.py`) gives two, working and idle, priced
   from the record's capital reads (K19); infrastructure stays in that script's own output.
-- **K28.** (Proposed, runner pass.) `fk sim table RECORD` prints a record's table. `--items
+- **K28.** `fk sim table RECORD` prints a record's table. `--items
   NAME,NAME`, `--columns N` and `--step N` choose the items, the column count and the row step;
   `--with FILE.py` adds the columns that file's `columns(record)` returns. It reads the record
   file alone and needs no game.

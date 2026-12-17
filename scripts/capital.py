@@ -29,6 +29,9 @@ Infinite technologies are left out (as the prototype left them).
     from scripts.capital import score
     rows = score(capital_reads(record))
     print(rows[-1].headline())
+
+``columns(record)`` gives the same figures as two columns of a record's table (K27), working
+and idle in raw units at each row's time: ``fk sim table RECORD --with scripts/capital.py``.
 """
 from __future__ import annotations
 
@@ -195,6 +198,27 @@ def score(reads, *, rules=None) -> list:
             doubling = span * math.log(2) / math.log(w / out[0].working)
         out.append(Score(int(rd["tick"]), w, i, left, parts, doubling, rules or DEFAULT))
     return out
+
+
+def columns(record, *, rules=None) -> list:
+    """Two columns for a record's table (K27, ``fk.api.record_table(record, extra=...)``):
+    ``working`` and ``idle``, in raw units, each row showing the newest capital read at or
+    before its time (``-`` where the record has none yet). The infrastructure left out is in
+    ``score``'s rows, not in the table."""
+    # TEST: K27 tests/test_runner_pass_table.py working and idle beside the record's rows
+    from fk.api import capital_reads
+    scores = score(capital_reads(record), rules=rules)
+
+    def cells(pick):
+        out = []
+        for row in record.intervals:
+            best = None
+            for sc in scores:
+                if sc.tick <= row.tick:
+                    best = sc
+            out.append("-" if best is None else f"{pick(best):,.0f}")
+        return out
+    return [("working", cells(lambda sc: sc.working)), ("idle", cells(lambda sc: sc.idle))]
 
 
 #: the example read of the record's shape (pass 51's SHAPE.md), as given there

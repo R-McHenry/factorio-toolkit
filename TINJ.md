@@ -31,6 +31,16 @@ Built in the runner pass (each in `SPEC.md` at its id):
   not have is refused as `nothing in the game is named 'X'`: by a play before anything runs
   (`check_names`), by a command before it asks for a game. `wire` and `cut` now name the entity
   at each end (`wire @X,Y NAME @X,Y NAME red`); written with cells alone they never worked.
+- K7: `play(..., look=TICKS)` (`fk.api.play` too): the time between looks, 600 unless named;
+  thought-injector passes 60.
+- K27: `fk.api.record_table(record, items, columns=, step=, extra=)`: the time to the second,
+  what was made since the row above (`-` on the first row), an action's report and findings and
+  a view's result under their lines, `the play stopped: REASON` (the record's `stopped`, kept
+  in its `end` row when a play raises), the never-done lines. `scripts/capital.py` gives
+  `columns(record)`: working and idle.
+- K28: `fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]`, no game.
+- K31 also: a paste of a layout that names what the game does not have is refused with the name
+  (it raised a bare `KeyError`).
 
 ## The runner pass: to build
 
@@ -40,10 +50,6 @@ or the views lack is built here. Each item is in `SPEC.md` at its id, marked
 
 | Item | SPEC | What |
 |---|---|---|
-| Look interval | K7 | A parameter of a play (`LOOK_TICKS` is fixed at 600 today); thought-injector passes one game second. |
-| The table | K27 | Time to the second; item and column choice, row step; an action's findings and a view's result under its line; a stopped play's reason; columns from a script. |
-| Capital columns | K27 | `scripts/capital.py` gives `columns(record)`: working and idle. |
-| `fk sim table RECORD` | K28 | The table again from a record file, with other items or columns, no game. |
 | Read and views without an area | X1, X2 | Everything the force has on the surface. |
 | Requests in a reading | X1, X2 | A requester's requests in the reading and on its inspect line. |
 | A kept reading loads through `fk.api` | X1 | `fk.game.reading.load` exists and is not exported. |
@@ -60,8 +66,6 @@ RUNNER-INVENTORY.md has the rest):
   0.05 s.
 - A record with a row every 30 s is 25 KB for a 3-minute play; with a row every second, 510 KB,
   and the play takes 42 s of wall time in place of 14.
-- The table's time column shows whole minutes today, so rows closer than a minute repeat a
-  time.
 
 Help pages the player reads (`fk/help/*.txt`) keep to the game: a planned run, designs, builds
 and plans. They say nothing of scoring or of how commands reach the game.

@@ -16,6 +16,7 @@ function, and prints what it returned. Nothing is computed here.
     fk turn | recipe | request | wire | cut | upgrade | research | game LUA           X13, X14
     fk carry ITEM COUNT in|out @X,Y [--name E] [--inventory NAME] [--slot N]          X18
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
+    fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]       K28
     fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE                            O2, O6
     fk corpus [NAME ...]                                                              C1
     fk check power|robots|beacons LAYOUT                                              Q11
@@ -470,12 +471,13 @@ def _record_path(folder, name) -> str:
 
 
 def cmd_sim(args) -> int:
-    """fk sim: the planner and its plans (K6, K10-K12, K23).
+    """fk sim: the planner and its plans (K6, K10-K12, K23, K28).
 
     ``start`` leaves the planner running; ``play`` plays on the running planner and leaves it
     running (a plan's ``stop`` ends the play, not the game); with no planner running ``play``
     starts one for the play and stops it afterwards, however the play ends, so no game is left
-    behind that nothing names. ``stop`` stops it. Each line of a play is printed as it is made."""
+    behind that nothing names. ``stop`` stops it. Each line of a play is printed as it is made.
+    ``table`` prints a record's table from its file alone, with no game (K28)."""
     from .planner import game as pgame, plan as pplan, play as pplay, record as prec
     try:                                    # a line as it is made, also into a pipe
         sys.stdout.reconfigure(line_buffering=True)
@@ -485,9 +487,19 @@ def cmd_sim(args) -> int:
     def echo(line):
         print(line, flush=True)
     p = _parser("sim", "The planner: a private copy of the run's game (K10). "
-                "start | stop | play PLAN | save NAME | load NAME | saves | compare A B")
-    p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare"))
-    p.add_argument("names", nargs="*", help="PLAN, NAME, or the two records to compare")
+                "start | stop | play PLAN | save NAME | load NAME | saves | compare A B | "
+                "table RECORD")
+    p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare",
+                                    "table"))
+    p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, or the "
+                   "record to print")
+    p.add_argument("--items", help="table: the items to show, NAME,NAME (default: the most "
+                   "made over the play)")
+    p.add_argument("--columns", type=int, help="table: how many item columns (default 8)")
+    p.add_argument("--step", type=int, default=1, help="table: a row for every Nth interval "
+                   "(default 1: every one)")
+    p.add_argument("--with", dest="with_", action="append", default=[], metavar="FILE.py",
+                   help="table: add the columns that file's columns(record) returns")
     p.add_argument("--map", help="start: the run's map (default: map.zip in the folder)")
     p.add_argument("--kickoff", action="store_true", help="start: begin fresh where the folder "
                    "has no start yet: a new nauvis, nothing researched (save state bare), the "
@@ -519,6 +531,19 @@ def cmd_sim(args) -> int:
             echo(f"kickoff: {'ok' if rep.get('ok') else 'NOT ok'}; " + json.dumps(rep))
         echo(f"planner started in {g.root} at tick {g.tick()} (pid {g.server.pid}); "
              "`fk sim stop` stops it")
+        return OK
+    if o.word == "table":
+        # TEST: K28 tests/test_runner_pass_table.py the table of a record file, with no game
+        need(1)
+        path = _record_path(folder, o.names[0])
+        if not os.path.exists(path):
+            raise _misuse(f"no play record {path}")
+        rec = prec.load(path)
+        items = [w for w in (o.items or "").split(",") if w] or None
+        extra = [c for f in o.with_ for c in prec.columns_from(f, rec)]
+        for line in prec.table(rec, items, step=o.step, extra=extra,
+                               columns=prec.TABLE_COLUMNS if o.columns is None else o.columns):
+            print(line)
         return OK
     if o.word == "compare":
         need(2)

@@ -5191,3 +5191,13 @@ Decisions made where the spec was silent, by promise:
 - K31: names are looked up in the catalog and in the research facts. `parse` stays free of the
   catalog (a plan's text can be read without it); `check_names` is the lookup, called by
   `play` before anything runs, by `fk sim play` (so `--check` says it) and by `perform`.
+- K27: a table's first row shows `-` for each item: the counts a row holds are the force's
+  totals since the map began, so a play from a save would show its whole history as one
+  interval's make. The most-made items are counted over the play for the same reason.
+- K27: a column a script adds is `(heading, cells)`, `cells` a list with one cell for each
+  interval row of the record (or a function of the row). With a step the table picks the cells
+  of the rows it shows.
+- K27: a view's result is kept in the record's file as the lines a player reads (`lines` on the
+  view row) beside the data, so `fk sim table` prints it without a game or a catalog.
+- K27: a play that an exception stops saves its record with `stopped` (in the `end` row) and
+  raises as before. A `stop` action and `fk sim stop` are not failures: no line.
