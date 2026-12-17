@@ -311,11 +311,11 @@ def compare_plays(a, b):                                    # -> Comparison (K23
     return _precord.compare(a, b)
 
 
-def record_table(record, items=None, *, columns=8, step=1, extra=()):   # -> lines (K22, K27)
+def record_table(record, items=None, *, columns=None, step=1, extra=()):   # -> lines (K22, K27)
     """The lines a player reads of a record, made from it alone (K27): a row for each interval
     (every ``step``-th, and the last, where ``step`` is above 1) with its game time to the
-    second, what was made of each chosen item since the row above (``items``, else the
-    ``columns`` most made over the play), ghosts, robots busy of all and research; a line at
+    second, what was made of each chosen item since the row above (``items``, else every
+    item the play made, most made first; ``columns`` keeps that many), ghosts, robots busy of all and research; a line at
     each action's time with its words and under it everything it found; a line at each view's
     time with its result in full; the reason where the play stopped on a failure; each
     never-done line. ``extra`` adds columns: ``(heading, cells)`` each, ``cells`` one for each

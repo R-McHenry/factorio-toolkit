@@ -69,8 +69,14 @@ class TableTest(unittest.TestCase):
         self.assertEqual(times, ["0h00m00s", "0h00m01s", "0h00m02s", "0h00m03s", "0h00m04s"])
 
     def test_K27_the_chosen_items_are_the_ones_named_else_the_most_made(self):
-        """K27: as many of the most made as the column count, eight unless named."""
+        """K27: every item the play made unless items or a column count are named."""
         rec = seconds_record()
+        made = dict(rec.intervals[-1].made)
+        many = R.PlayRecord(**{**rec.__dict__, "intervals": rec.intervals[:-1] + (
+            R.IntervalRow(**{**rec.intervals[-1].__dict__,
+                             "made": {**made, **{f"item-{n:02d}": n + 1 for n in range(12)}}}),)})
+        for n in range(12):                             # no item is left out by a count nobody named
+            self.assertIn(f"item-{n:02d}", R.table(many)[0].split())
         self.assertEqual(R.table(rec)[0].split()[1:3], ["iron-plate", "coal"])
         self.assertEqual(R.table(rec, columns=1)[0].split()[:3], ["time", "iron-plate", "ghosts"])
         self.assertEqual(R.table(rec, ["coal"])[0].split()[:3], ["time", "coal", "ghosts"])

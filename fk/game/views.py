@@ -108,10 +108,11 @@ def _order(reading, keys):
     return sorted(keys, key=lambda k: (lay.xy(lay.entities[k])[::-1], natural_key(k)))
 
 
-def inspect(reading, layout=None, *, limit: int = 150, names=(), ghosts: bool = False,
+def inspect(reading, layout=None, *, limit=None, names=(), ghosts: bool = False,
             carry=(), at=(0, 0, 0), record=None, catalog=None, **kw) -> View:
-    """What stands in the area, one line for each entity. ``names`` keep those only, ``ghosts``
-    only ghosts, ``carry`` only carriers holding any of those items."""
+    """What stands in the area, one line for each entity, every one unless ``limit`` is given.
+    ``names`` keep those only, ``ghosts`` only ghosts, ``carry`` only carriers holding any of
+    those items."""
     reading = prepared(reading, layout, at=at, record=record, catalog=catalog)
     keys = list(reading.layout.entities)
     if names:
@@ -126,9 +127,9 @@ def inspect(reading, layout=None, *, limit: int = 150, names=(), ghosts: bool = 
     a = reading.area
     head = (f"inspect: {len(keys)} entities in {a[0]},{a[1]},{a[2]},{a[3]} at tick "
             f"{reading.tick}" + (f" ({ng} ghosts)" if ng else ""))
-    lines = [head] + [line_of(reading, k) for k in keys[:limit]]
-    if len(keys) > limit:
-        lines.append(f"... {len(keys) - limit} more (limit, or census for counts)")
+    lines = [head] + [line_of(reading, k) for k in (keys if limit is None else keys[:limit])]
+    if limit is not None and len(keys) > limit:
+        lines.append(f"... {len(keys) - limit} more (--limit {limit})")
     return View(rows=tuple(keys), lines=tuple(lines))
 
 

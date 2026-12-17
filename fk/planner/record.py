@@ -12,12 +12,11 @@ from dataclasses import dataclass, fields, is_dataclass
 from ..report import Result
 
 __all__ = ["ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
-           "ALERTS", "TABLE_COLUMNS",
+           "ALERTS",
            "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "to_rows", "from_rows",
            "found_lines", "view_lines", "columns_from"]
 
 INTERVAL_TICKS = 3600       # K19: one row a game minute
-TABLE_COLUMNS = 8           # K27: the item columns of a table, unless named
 #: the alerts a sample reads (K25): a headless game has no player to hold the game's own alerts,
 #: so each is read from what stands. ``lost`` and ``kills`` are the force's kill counts (its
 #: entities destroyed, and what it destroyed) since the map began; the others are counts now:
@@ -288,7 +287,7 @@ def view_lines(view) -> tuple:
         return ()
     if hasattr(res, "layout") and hasattr(res, "seen"):         # a reading (X1)
         from ..game import views
-        return tuple(views.inspect(res, limit=len(res.layout.entities) + 1).lines)
+        return tuple(views.inspect(res).lines)
     lines = _get(res, "lines")
     if lines:
         return tuple(str(x) for x in lines)
@@ -346,7 +345,7 @@ def _extra_cells(extra, rows) -> list:
     return out
 
 
-def table(record: PlayRecord, items=None, *, columns: int = TABLE_COLUMNS, step: int = 1,
+def table(record: PlayRecord, items=None, *, columns=None, step: int = 1,
           extra=()) -> tuple:
     """The lines a player reads of one record, made from it alone (K22, K27):
 
@@ -354,7 +353,8 @@ def table(record: PlayRecord, items=None, *, columns: int = TABLE_COLUMNS, step:
       its game time to the second, what was made of each chosen item since the row above, ghosts,
       robots busy of all, research; the first row has no row above, so its items read ``-``;
       two rows in one game second show as one, the later;
-    - the chosen items are ``items``, else the ``columns`` most made over the play;
+    - the chosen items are ``items``, else every item the play made, the most made first
+      (``columns``, where given, keeps that many of them; nothing is left out without it);
     - ``extra`` adds columns after those: ``(heading, cells)`` each, ``cells`` one for each
       interval row of the record in order, or a function of the row (``columns_from`` reads
       them from a script);
@@ -366,11 +366,11 @@ def table(record: PlayRecord, items=None, *, columns: int = TABLE_COLUMNS, step:
     #       step, an action's findings and a view's result under their lines, the stop reason
     from ..report import Misuse
     try:
-        step, columns = int(step), int(columns)
+        step, columns = int(step), (None if columns is None else int(columns))
     except (TypeError, ValueError):
         raise Misuse(f"a table's step and columns are whole numbers, got {step!r} and "
                      f"{columns!r}") from None
-    if step < 1 or columns < 0:
+    if step < 1 or (columns is not None and columns < 0):
         raise Misuse(f"a table's step is 1 at least and its columns 0 at least, got step {step} "
                      f"and columns {columns}")
     rows = list(record.intervals)

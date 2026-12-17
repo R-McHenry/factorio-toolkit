@@ -383,7 +383,7 @@ def cmd_view(word, args) -> int:
     if word == "read":
         p.add_argument("-o", "--output", help="write the reading to this file")
     if word == "inspect":
-        p.add_argument("--limit", type=int, default=150)
+        p.add_argument("--limit", type=int, help="show this many entities at most (default: all)")
         p.add_argument("--names", nargs="*", default=[], help="only these entities")
         p.add_argument("--ghosts", action="store_true", help="only ghosts")
         p.add_argument("--carry", nargs="*", default=[], help="only carriers holding these items")
@@ -529,9 +529,10 @@ def cmd_sim(args) -> int:
                                     "table"))
     p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, or the "
                    "record to print")
-    p.add_argument("--items", help="table: the items to show, NAME,NAME (default: the most "
-                   "made over the play)")
-    p.add_argument("--columns", type=int, help="table: how many item columns (default 8)")
+    p.add_argument("--items", help="table: the items to show, NAME,NAME (default: every "
+                   "item the play made)")
+    p.add_argument("--columns", type=int, help="table: keep this many item columns, the most made "
+                   "(default: all)")
     p.add_argument("--step", type=int, default=1, help="table: a row for every Nth interval "
                    "(default 1: every one)")
     p.add_argument("--with", dest="with_", action="append", default=[], metavar="FILE.py",
@@ -579,7 +580,7 @@ def cmd_sim(args) -> int:
         items = [w for w in (o.items or "").split(",") if w] or None
         extra = [c for f in o.with_ for c in prec.columns_from(f, rec)]
         for line in prec.table(rec, items, step=o.step, extra=extra,
-                               columns=prec.TABLE_COLUMNS if o.columns is None else o.columns):
+                               columns=o.columns):
             print(line)
         return OK
     if o.word == "compare":

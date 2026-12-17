@@ -806,8 +806,8 @@ commands on the live game (K17).
     time to the second, what was made of each chosen item since the row above (the first row
     has none above it and shows `-`), ghosts, robots busy of all, research; two rows in one
     game second show as one, the later;
-  - the chosen items are the ones named, else the most made over the play, as many as the
-    column count (eight unless named);
+  - the chosen items are the ones named, else every item the play made, the most made first.
+    A column count, where one is named, keeps that many; no item is left out without one;
   - a line at each action's time with its words and, under it, everything the action found
     (X16): what a paste did not lay and why, what a call was refused;
   - a line at each view's time (K21) with its result in full;
