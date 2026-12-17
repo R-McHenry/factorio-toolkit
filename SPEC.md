@@ -1107,7 +1107,8 @@ poles, roboports and beacons.
   its live state: what it holds, what it is doing, and whether it is a ghost or ordered out.
   A read with no area is everything the force has on the surface, and its reading's area is
   the box that holds it. A reading also carries what each entity asks the logistic network for
-  (a requester or buffer chest's requests, item and count). A reading kept in a file (`fk read
+  (a requester or buffer chest's requests, item and count), and what is ordered into each and
+  has not arrived, robots still to bring it (a carry in, a pasted fuel or module order). A reading kept in a file (`fk read
   -o FILE`) loads back through a call of B18, and its layout is what a build keeps off and
   joins.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
@@ -1115,7 +1116,8 @@ poles, roboports and beacons.
   makes a game call of its own. The view commands, and the views a plan asks for (K21), take the
   area as an optional word; without it they show everything the force has on the surface, and a
   comparison the layout's own box where it stands. An entity's inspect line shows its requests
-  beside what it holds (`request stone=80 | chest stone=50`). On the planner a view command, a
+  beside what it holds (`request stone=80 | chest stone=50`), and what it awaits where robots
+  have yet to bring it (`awaits uranium-fuel-cell=10`). On the planner a view command, a
   comparison and a terrain read take `--from SAVE`: that save state is loaded before the read,
   and the planner stays at it. On the command line an area that starts below zero
   (`-22,18,-18,22`) is read as the area, with no `--` before it.

@@ -62,8 +62,9 @@ def _items(holds, labels=None) -> str:
 
 def line_of(reading, key: str, layout=None) -> str:
     """One entity's line: its path and declared net when matched, else its cell and found net
-    (X5), then its name, direction, state, what it asks the logistic network for, what it holds
-    and what it is doing (``request stone=80 | chest stone=50``)."""
+    (X5), then its name, direction, state, what it asks the logistic network for, what is
+    ordered into it and has not arrived, what it holds and what it is doing (``request
+    stone=80 | chest stone=50``, ``awaits uranium-fuel-cell=10``)."""
     # TEST: X2 tests/test_runner_pass_views.py a requester's requests are on its inspect line
     lay = reading.layout
     e = lay.entities[key]
@@ -87,6 +88,8 @@ def line_of(reading, key: str, layout=None) -> str:
     parts = []
     if s.requests:                  # what it asks for, beside what it holds (X2)
         parts.append("request " + " ".join(f"{i}={n:g}" for i, n in s.requests))
+    if s.awaits:                    # ordered in, robots still to bring it (X2)
+        parts.append("awaits " + " ".join(f"{i}={n:g}" for i, n in s.awaits))
     lanes = {}
     for label, item, n in s.holds:
         if label.startswith("lane"):

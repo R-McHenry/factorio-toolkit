@@ -88,6 +88,15 @@ class ViewsTest(unittest.TestCase):
         ghost = V.line_of(r, "?/9,4,requester-chest")
         self.assertIn("ghost | request stone=80 coal@rare=5", ghost)
 
+    def test_X2_an_inspect_line_shows_what_is_ordered_in_and_not_yet_there(self):
+        """X1, X2: a carry in the robots have not brought reads `awaits ITEM=N`."""
+        d = base()
+        next(r for r in d["rows"] if r["n"] == "stone-furnace")["aw"] = [["coal", 5]]
+        r = V.prepared(R.from_rows(d, (0, 0, 9, 4), catalog=CAT), catalog=CAT)
+        key = next(k for k in r.seen if k.endswith("stone-furnace"))
+        self.assertEqual(r.seen[key].awaits, (("coal", 5),))
+        self.assertIn("| awaits coal=5", V.line_of(r, key))
+
     def run_cli(self, g, *args):
         out = io.StringIO()
         with mock.patch.object(cli, "_game", return_value=g), contextlib.redirect_stdout(out):

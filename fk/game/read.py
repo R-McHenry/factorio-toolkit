@@ -146,7 +146,8 @@ def from_rows(dump: dict, box=None, *, catalog=None) -> Reading:
                          holds=tuple((h[0], h[1], h[2]) for h in row.get("hold") or ()),
                          doing=row.get("st") or "", progress=row.get("pg"),
                          upgrade=(up if isinstance(up, str) else "?") if up else None,
-                         requests=_requests(row))
+                         requests=_requests(row),
+                         awaits=tuple((a[0], a[1]) for a in row.get("aw") or ()))
     wires = _wires(dump.get("wires") or (), at_pos)
     layout = dataclasses.replace(layout, entities=ents, wires=wires)
     if box is None:

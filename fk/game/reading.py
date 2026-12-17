@@ -33,6 +33,8 @@ class Seen:
     upgrade: str | None = None      # the entity it is ordered to become, if any
     requests: tuple = ()            # ((item, count), ...): what it asks the logistic network
                                     # for (a requester or buffer chest's requests; X1)
+    awaits: tuple = ()              # ((item, count), ...): what is ordered into it and has
+                                    # not arrived, robots to bring it (X1)
 
 
 @dataclass(frozen=True)
@@ -71,7 +73,8 @@ def dump(reading: Reading, path: str, catalog=None) -> str:
            "seen": {k: {"state": s.state, "holds": [list(h) for h in s.holds], "doing": s.doing,
                         "progress": s.progress, "key": s.key, "path": s.path, "net": s.net,
                         "recorded": s.recorded, "upgrade": s.upgrade,
-                        "requests": [list(r) for r in s.requests]}
+                        "requests": [list(r) for r in s.requests],
+                        "awaits": [list(r) for r in s.awaits]}
                     for k, s in reading.seen.items()},
            "nets": [_net_row(n) for n in reading.nets],
            "skipped": [list(s) for s in reading.skipped]}
@@ -108,7 +111,8 @@ def load(path: str) -> Reading:
     for k, s in doc["seen"].items():
         seen[k] = Seen(s["state"], tuple(tuple(h) for h in s["holds"]), s["doing"], s["progress"],
                        s["key"], s["path"], s["net"], s["recorded"], s.get("upgrade"),
-                       tuple(tuple(r) for r in s.get("requests") or ()))
+                       tuple(tuple(r) for r in s.get("requests") or ()),
+                       tuple(tuple(r) for r in s.get("awaits") or ()))
     nets = tuple(found.net_from_row(n) for n in doc.get("nets", ()))
     return Reading(tuple(doc["area"]), doc["tick"], doc["surface"], lay, seen, nets,
                    tuple(tuple(s) for s in doc.get("skipped", ())))

@@ -145,6 +145,17 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
         end)
         if #req > 0 then row.req = req end
       end
+      -- what is ordered into it and has not arrived: the items robots are to bring (X1)
+      local okx, px = pcall(function() return e.item_request_proxy end)
+      if okx and px and px.valid then
+        local aw = {}
+        pcall(function()
+          for _, it in pairs(px.item_requests) do
+            if (it.count or 0) > 0 then aw[#aw + 1] = {itemname(it), it.count} end
+          end
+        end)
+        if #aw > 0 then row.aw = aw end
+      end
     end
     rows[#rows + 1] = row
     local okc, cs = pcall(e.get_wire_connectors, false)
