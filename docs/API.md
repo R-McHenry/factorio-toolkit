@@ -1344,14 +1344,6 @@ layout_dumps(layout: Layout, catalog=None) -> str
 
 A ``Layout`` -> its canonical text. With a catalog it is the writer: it refuses a layout that breaks an invariant (I1) by raising ``InvariantError``.
 
-### `read_terrain`
-
-```python
-read_terrain(path: str) -> Terrain
-```
-
-One call gives a terrain file's contents as documented data (Z3).
-
 ### `measure`
 
 ```python
@@ -1575,6 +1567,14 @@ read_record(path)
 ```
 
 A play's record from its file: one row for each action, interval and view.
+
+### `read_terrain`
+
+```python
+read_terrain(path)
+```
+
+The contents of a terrain file (``fk terrain read AREA -o FILE``, ``write_terrain``): the ground of an area as documented data (``Terrain``).
 
 ### `record_table`
 

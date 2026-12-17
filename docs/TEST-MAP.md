@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 180 |
-| Tests | 2064 |
+| Test files | 181 |
+| Tests | 2065 |
 | Of them xfail | 1 |
 | Tests naming no id | 32 |
 | Promises in SPEC.md | 277 |
@@ -29,7 +29,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 46 |
 | 9. Reuse | 6 | 6 | 0 | 42 |
-| 10. The build script | 33 | 30 | 3 | 246 |
+| 10. The build script | 33 | 30 | 3 | 247 |
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 199 |
@@ -193,7 +193,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B13 | 2 | test_design_power_search_edit.py (1), test_scripts_p50_recipes.py (1) |
 | B14 | 6 | test_build_p26_promises.py (4), test_build_p29_patch_targets.py (2) |
 | B15 | 5 | test_build_context.py (2), test_build_p26_promises.py (1), test_build_p29_patch_targets.py (2) |
-| B16 | 12 | test_build_p29_patch_targets.py (1), test_design_elaborate.py (1), test_design_p52_remove.py (1), test_design_power_search_edit.py (8), test_picture_p26.py (1) |
+| B16 | 13 | test_api_paths.py (1), test_build_p29_patch_targets.py (1), test_design_elaborate.py (1), test_design_p52_remove.py (1), test_design_power_search_edit.py (8), test_picture_p26.py (1) |
 | B17 | 10 | test_build_p29_patch_targets.py (1), test_build_store.py (9) |
 | B18 | 20 | test_api_p63_platform.py (1), test_build_api.py (11), test_circuits_p33_ride.py (1), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_runner_pass_views.py (1), test_scripts_p50_imports.py (2), test_terrain_p29_cliffs.py (2) |
 | B19 | 6 | test_build_store.py (2), test_design_p52_remove.py (1), test_design_power_search_edit.py (2), test_router_calls.py (1) |
@@ -437,6 +437,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | File | Tests | xfail | Ids its tests name | Ids its docstring names |
 |---|---|---|---|---|
 | test_api_p63_platform.py | 6 | 0 | B18 K26 Z9 | K26 Z9 |
+| test_api_paths.py | 1 | 0 | B16 | B16 |
 | test_asks.py | 34 | 0 | A1 A2 A3 A5 A6 A9 M20 M25 P1 Q4 T2 U4 | P1 |
 | test_asks_pair.py | 6 | 0 | P1 | A1 P1 |
 | test_build_api.py | 15 | 0 | B6 B7 B18 B20 B21 | B18 |

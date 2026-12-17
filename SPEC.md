@@ -439,7 +439,9 @@ Rails are not covered.
 **How it behaves**
 
 - **B16.** Toolkit calls report design problems as data. A call raises only for a broken
-  invariant or a misuse of the call.
+  invariant or a misuse of the call. A path that names no file (a design, a kept reading, a
+  terrain file) is a misuse whose message gives the full path looked at, the folder the script
+  runs in, and the command that keeps such a file.
 - **B17.** A step's result is saved when the step returns. A script that stops or fails loses
   nothing, and running it again resumes from what was saved.
 - **B18.** The functions and data shapes a script uses are part of this spec. They are listed in

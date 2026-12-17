@@ -44,7 +44,7 @@ from .circuits import ride as _ride
 from .picture.picture import picture as _picture
 from .picture.picture import Picture
 from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
-from .terrain import Terrain, load as read_terrain          # Z3: one call gives the contents
+from .terrain import Terrain, load as _tload                # Z3: one call gives the contents
 from .terrain import save as _tsave
 from .ratio import ratio as _ratio, Ratio, RatioRow
 from .rate_plan import rate_plan as _rate_plan, RatePlan, RateRow, MachineRun
@@ -55,6 +55,24 @@ from .oracle.lua_mode import lua_mode
 from .oracle.oracle import Measurement
 
 # -- the steps (B8) --------------------------------------------------------------------------
+
+def _file(path, what, made_by=""):
+    """``path`` when it names a file. A path that names none is a misuse (B16) whose message
+    gives the full path looked at, the folder the script runs in (a path is taken from there)
+    and what makes such a file."""
+    # TEST: B16 tests/test_api_paths.py a path that names no file says where it looked
+    import os
+    if not os.path.isfile(path):
+        raise Misuse(f"no {what} at {os.path.abspath(path)}: a path is taken from the folder "
+                     f"the script runs in, {os.getcwd()}", advice=made_by)
+    return path
+
+
+def read_terrain(path):                                     # -> Terrain (Z3)
+    """The contents of a terrain file (``fk terrain read AREA -o FILE``, ``write_terrain``):
+    the ground of an area as documented data (``Terrain``)."""
+    return _tload(_file(path, "terrain file", "`fk terrain read X0,Y0,X1,Y1 -o FILE` keeps one"))
+
 
 def _read_by(source) -> str:
     """A digest of what an elaboration of ``source`` may read: every .fk and .ent file beside
@@ -92,7 +110,7 @@ def _elaborate_keyed(source, params=None, *, read="", **kw):
 def elaborate(source, params=None, **kw):                  # source -> Design
     """``fk.design.elaborate.elaborate`` as a step. ``module=KIND`` (B9): the module kind alone,
     its body the top level in its own frame, ``params`` its parameters."""
-    where = _Where(source) if isinstance(source, str) else source
+    where = _Where(_file(source, "design")) if isinstance(source, str) else source
     return _elaborate_keyed(where, params, read=_read_by(source), **kw)
 asks = _step("asks")(_asks.asks)                            # Design -> AskTable (A3)
 
@@ -345,7 +363,7 @@ def read_reading(path):                                     # -> Reading (X1)
     ordered out, what it holds, what it is doing, what it asks the logistic network for."""
     # TEST: X1 tests/test_runner_pass_views.py a kept reading loads back through fk.api
     from .game import reading as _reading
-    return _reading.load(path)
+    return _reading.load(_file(path, "reading", "`fk read [--from SAVE] -o FILE` keeps one"))
 
 
 # -- the ground (Z1, Z2, Z3) -----------------------------------------------------------------
