@@ -1,0 +1,12 @@
+import Assembler, Chest from "machines.fk"
+
+# a requester chest, an assembler and a provider chest, joined by one hand each (no belt)
+module Maker<recipe> box (0, -1) (6, 1) {
+  inp = Chest<entity=requester-chest> @(0, 0)
+  m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
+  out = Chest<entity=passive-provider-chest> @(6, 0)
+  net i: inp.take rate=0.8/s -> m.feed
+  net o: m.take rate=0.8/s -> out.fill
+}
+
+gears = Maker<recipe=iron-gear-wheel> @(0, 0)

@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 173 |
-| Tests | 2003 |
+| Test files | 174 |
+| Tests | 2005 |
 | Of them xfail | 1 |
 | Tests naming no id | 32 |
 | Promises in SPEC.md | 267 |
@@ -30,7 +30,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 8. Sharing a belt | 4 | 4 | 0 | 46 |
 | 9. Reuse | 6 | 6 | 0 | 42 |
 | 10. The build script | 30 | 27 | 3 | 232 |
-| 11. Default policies | 2 | 2 | 0 | 54 |
+| 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 10 | 9 | 1 | 198 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
@@ -214,7 +214,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Promise | Tests | Files |
 |---|---|---|
 | P1 | 24 | test_asks.py (12), test_asks_pair.py (6), test_judge_p32_overdelivery.py (3), test_judge_pass24_split_share.py (1), test_merge_p39_merge.py (2) |
-| P2 | 30 | test_judge_busy_lane.py (1), test_router_busy_lane.py (1), test_router_calls.py (9), test_router_p40_bus_parts.py (2), test_router_p40_tier_floor.py (4), test_router_p43_standing_tier.py (1), test_router_p44_named_tier.py (4), test_router_p61_named_lane.py (3), test_router_pass18_lane_merge.py (3), test_router_pass25_pair_two_feeds.py (1), test_router_width_tier.py (1) |
+| P2 | 32 | test_judge_busy_lane.py (1), test_router_busy_lane.py (1), test_router_calls.py (9), test_router_p2_link_kinds.py (2), test_router_p40_bus_parts.py (2), test_router_p40_tier_floor.py (4), test_router_p43_standing_tier.py (1), test_router_p44_named_tier.py (4), test_router_p61_named_lane.py (3), test_router_pass18_lane_merge.py (3), test_router_pass25_pair_two_feeds.py (1), test_router_width_tier.py (1) |
 
 ### 12. The corpus
 
@@ -554,6 +554,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |
 | test_router_p26_h3_sharing.py | 9 | 0 | H1 H3 | H3 |
 | test_router_p28_fixes.py | 2 | 0 | H1 N3 N4 | H1 H3 N3 N4 |
+| test_router_p2_link_kinds.py | 2 | 0 | P2 | P2 |
 | test_router_p38_lane_stop.py | 3 | 0 | F1 J1 | F1 H1 J1 |
 | test_router_p38_two_partners.py | 3 | 0 | F1 H1 J7 | F1 H1 J7 |
 | test_router_p39_already_routed.py | 5 | 0 | S2 S4 S5 S7 | S2 S4 S5 |

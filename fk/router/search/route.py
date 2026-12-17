@@ -1476,19 +1476,67 @@ def _beside(grid, rect):
     return [t for t in ring if not grid.blocked(t)]
 
 
-def _link_ks(job, *, ctx):
-    """{(driver key, consumer key): inserters} every machine pair's link count (``_link_k``)."""
+def _link_ks(job, *, ctx, cat=None):
+    """{(driver key, consumer key): inserters} every machine pair's link count (``_link_k``;
+    with ``cat``, the count of the kind ``_link_hands`` lays)."""
+    if cat is not None:
+        return {p: k for p, (k, _names) in _link_plans(cat, job, ctx=ctx).items()}
     return {(sk, tk): _link_k(job.net, sk, tk, ctx=ctx) for sk, _r in job.sources for tk, _t in job.taps}
 
 
-def _hand_link(src, dst, grid, taken=(), k=1, *, ctx):
+def _link_plans(cat, job, *, ctx):
+    """{(driver key, consumer key): (inserters, hand names)} every machine pair's link
+    (``_link_hands``)."""
+    return {(sk, tk): _link_hands(cat, job.net, sk, tk, ctx=ctx)
+            for sk, _r in job.sources for tk, _t in job.taps}
+
+
+def _link_hands(cat, net, src=None, dst=None, need=None, *, ctx):
+    """The hands of one machine-to-machine link of ``net`` (driver ``src`` into consumer
+    ``dst``): (count, names in the order ``lanesearch.hand_moves`` tries them). The short kind
+    is one the net's settings allow (P2: ``Effort.inserters`` turns the others off) and the
+    force has (``_short_rungs``): of those, the one that carries the link's flow (``_link_k``'s)
+    in the fewest hands, the lowest rung on a tie (a plain inserter where one carries it). A
+    flow that is not known takes the fastest allowed kind, one hand. The long hand follows,
+    where the route's hands name it and the settings allow it. -> (1, ()) where no kind is
+    allowed at all (the caller's own default then)."""
+    from . import lanes as lanesmod
+    hset = ctx.settings_of(net).hands
+    rungs = [n for n in _short_rungs(cat, ctx=ctx) if hset.allowed(n)]
+    if not rungs:
+        # a kind the sizing rungs leave out (a burner inserter) that the settings name
+        rungs = [n for n in handoptsmod.RUNGS if hset.allowed(n) and cat.has_entity(n)]
+    longs = [n for n in ctx.hands[-1] if _REACH.get(n, 1) == 2 and hset.allowed(n)]
+    hsize, bsize = ctx.hand_size
+    rate = {n: lanesmod.inserter_rate(n, hsize, bsize, cat=cat) or 0.0 for n in rungs}
+    rungs = [n for n in rungs if rate[n] > 0]
+    if not rungs:
+        return 1, tuple(longs)
+    r = need if need is not None else min(ctx.need.get((net, src, "out"), INF_RATE),
+                                          ctx.need.get((net, dst, "in"), INF_RATE))
+    order = {n: (handoptsmod.RUNGS.index(n) if n in handoptsmod.RUNGS else len(handoptsmod.RUNGS))
+             for n in rungs}
+    if not 0 < r < INF_RATE:
+        best = max(rungs, key=lambda n: (rate[n], -order[n]))
+        return 1, (best,) + tuple(longs)
+    count = _count_settings(net, ctx=ctx)
+
+    def hands_of(n):
+        opts = handoptsmod.options(r, {n: rate[n]}, settings=count)
+        return max(1, opts[0].count) if opts else 1
+    ks = {n: hands_of(n) for n in rungs}
+    best = min(rungs, key=lambda n: (ks[n], order[n]))
+    return ks[best], (best,) + tuple(longs)
+
+
+def _hand_link(src, dst, grid, taken=(), k=1, names=None, *, ctx):
     """Up to ``k`` inserters from machine rect ``src`` into ``dst`` as plan entities, on free
     tiles not in ``taken`` (``lanesearch.hand_link``: the one inserter move of the search; the
-    force's hands, ``ctx.hands``, and vectors, ``ctx.arms``)."""
+    hands ``names``, else the force's, ``ctx.hands``, and its vectors, ``ctx.arms``)."""
     from . import lanesearch as ls
     return [ls.hand_plan(mv) for mv in ls.hand_link(
-        src, dst, lambda q: q not in taken and not grid.blocked(q), k, ctx.hands[-1], ctx.arms,
-        soft=getattr(grid, "soft", None))]
+        src, dst, lambda q: q not in taken and not grid.blocked(q), k, names or ctx.hands[-1],
+        ctx.arms, soft=getattr(grid, "soft", None))]
 
 
 def _tiles_of(plans):

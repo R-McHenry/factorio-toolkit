@@ -661,6 +661,10 @@ class LaneJob:
     #: exp10: the ids whose net is `any` (``elaborate.Net.any``): a driver of one joins the
     #: tree wherever its items reach some consumer (``LaneTree.stem``)
     any_ids = frozenset()
+    #: {(driver key, consumer key): hand names} the kinds a machine-to-machine link's hands may
+    #: be, in the order they are tried (``route._link_hands``: the net's allowed kinds, the one
+    #: that carries the link's flow first); a pair not listed takes ``hands``
+    link_hands = {}
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
@@ -743,6 +747,7 @@ class LaneJob:
         new.thru, new.mixed = self.thru, self.mixed
         new.ug_side = self.ug_side
         new.any_ids = self.any_ids
+        new.link_hands = self.link_hands
         return new
 
     def rungs(self, key=None):
@@ -1022,7 +1027,8 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=(), extend=False):
                 ridden.append((sk, i))
                 continue
             got = hand_link(srect, g.rect, lambda q: not grid.blocked(q) and q not in held
-                            and q not in ends, job.link_k.get((sk, g.name), 1), names, job.arms,
+                            and q not in ends, job.link_k.get((sk, g.name), 1),
+                            job.link_hands.get((sk, g.name)) or names, job.arms,
                             soft=getattr(grid, "soft", None))
             if got:
                 hands[(sk, i)] = got

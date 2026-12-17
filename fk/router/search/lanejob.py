@@ -254,6 +254,9 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
     hands (the finish, W9: one net of a lane pair grown over what stands, ``member``)."""
     net, me = job.net, 1
     hands = _hands(job, ctx)
+    # the machine-to-machine links: each pair's count and the kinds its hands may be, by the
+    # net's settings and the link's flow (``route._link_hands``)
+    links_of = routemod._link_plans(cat, job, ctx=ctx)
     sources = list({key: (key, rect) for key, rect in job.sources}.values())
     need = (me, me) if both else (ls.ANY, ls.ANY)
     options = {}
@@ -276,7 +279,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                                  for t, h in job.starts]}, {me: sources},
                     goals, hands=hands, no_stub=not stubs, straight=straight,
                     rounds=steinermod.IMPROVE, arms=ctx.arms,
-                    link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
+                    link_k={p: k for p, (k, _n) in links_of.items()}, shared=set(job.shared),
                     direct=not both if direct is None else direct,
                     standing={me: standing} if standing else None,
                     puts=puts, cap=routemod._lane_cap(cat, net, ctx),
@@ -284,6 +287,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     mines=mined,
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
     lj.any_ids = frozenset({me}) if getattr(job, "any", False) else frozenset()
+    lj.link_hands = {p: n for p, (_k, n) in links_of.items() if n}
     if start_lane:
         lj.ug_side = True            # the search may lay the connector that stops that lane
     if not both and standing is None and needs is None and tap_need is None \
@@ -388,7 +392,10 @@ def links(cat, job, grid, ctx):
             if (sk, tk) in shared:
                 ridden.append((sk, tk))
                 continue
-            got = (routemod._hand_link(src, dst, grid, taken, ctx=ctx) or [None])[0]
+            # the kinds the net's settings allow (P2), the one its flow asks first
+            _k, names = routemod._link_hands(cat, job.net, sk, tk, ctx=ctx)
+            got = (routemod._hand_link(src, dst, grid, taken, names=names, ctx=ctx)
+                   or [None])[0]
             if got is None:
                 apart.add(tk)
                 continue
