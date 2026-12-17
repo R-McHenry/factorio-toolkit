@@ -802,7 +802,8 @@ commands on the live game (K17).
 - **K27.** The table is the lines a player reads of one record (K22):
   - a row for each interval, or for every Nth and the last where a step is named: its game
     time to the second, what was made of each chosen item since the row above (the first row
-    has none above it and shows `-`), ghosts, robots busy of all, research;
+    has none above it and shows `-`), ghosts, robots busy of all, research; two rows in one
+    game second show as one, the later;
   - the chosen items are the ones named, else the most made over the play, as many as the
     column count (eight unless named);
   - a line at each action's time with its words and, under it, everything the action found

@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 178 |
-| Tests | 2055 |
+| Tests | 2056 |
 | Of them xfail | 1 |
 | Tests naming no id | 32 |
 | Promises in SPEC.md | 276 |
@@ -34,7 +34,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 199 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 31 | 31 | 0 | 315 |
+| 15. The planner and its plans | 31 | 31 | 0 | 316 |
 | 16. Covers | 12 | 12 | 0 | 99 |
 | 17. The language | 40 | 39 | 1 | 286 |
 | 18. Working with a game | 18 | 18 | 0 | 216 |
@@ -291,7 +291,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K21 | 7 | test_cli_compare.py (1), test_game_compare.py (1), test_planner_plan.py (1), test_planner_play.py (2), test_runner_pass_table.py (1), test_runner_pass_views.py (1) |
 | K22 | 12 | test_planner_p51_capital.py (1), test_planner_play.py (1), test_planner_record.py (8), test_planner_upgrade.py (1), test_runner_pass_table.py (1) |
 | K23 | 10 | test_planner_record.py (10) |
-| K27 | 11 | test_runner_pass_table.py (11) |
+| K27 | 12 | test_runner_pass_table.py (12) |
 | K28 | 4 | test_runner_pass_table.py (4) |
 | K25 | 4 | test_planner_conditions.py (1), test_planner_play_items.py (2), test_planner_record.py (1) |
 | K26 | 17 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_planner_play_items.py (8) |
@@ -602,7 +602,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_width_tier.py | 1 | 0 | N2 P2 | N2 P2 |
 | test_runner_pass_help.py | 11 | 0 | B23 B24 B25 | B23 B24 B25 |
 | test_runner_pass_plan.py | 13 | 0 | K17 K29 K30 K31 M35 X2 X13 | K17 K29 K30 K31 |
-| test_runner_pass_table.py | 17 | 0 | K7 K9 K19 K21 K22 K27 K28 X16 | K7 K27 K28 |
+| test_runner_pass_table.py | 18 | 0 | K7 K9 K19 K21 K22 K27 K28 X16 | K7 K27 K28 |
 | test_runner_pass_views.py | 8 | 0 | B18 K21 X1 X2 | X1 X2 |
 | test_s7_patch_seed.py | 9 | 0 | S7 | B12 S3 S4 S7 |
 | test_scripts_p50_imports.py | 2 | 0 | B18 | B18 |

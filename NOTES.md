@@ -5215,3 +5215,6 @@ Decisions made where the spec was silent, by promise:
 - B25: with `FK_SERVES` set, `fk help commands` leaves out the paragraph on `--sim`, `--folder`
   and exit codes: how a served command reaches a game is the installation's to say.
 - B24: `fk note` is a command like the others, so an installation serves it by naming it.
+- K27: a play's rows are on the grid of its interval (K19) and its last row is the game as it
+  ends, so a play from a save at tick 3 that runs 8 s has rows at 480 and at 483. The table
+  shows the later of two rows in one game second; the record keeps both.

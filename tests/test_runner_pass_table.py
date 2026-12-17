@@ -83,6 +83,15 @@ class TableTest(unittest.TestCase):
         self.assertEqual([r[:2] for r in rows],
                          [["0h00m00s", "-"], ["0h00m03s", "6"], ["0h00m04s", "2"]])
 
+    def test_K27_two_rows_in_one_game_second_show_as_one(self):
+        """K27: a play's last row a few ticks after an interval row does not repeat its time."""
+        rec = PlayRecord(intervals=(iv(3), iv(60, {"coal": 1}), iv(120, {"coal": 2}),
+                                    iv(123, {"coal": 5})))
+        rows = [x.split() for x in R.table(rec, ["coal"], extra=[("n", [0, 1, 2, 3])])
+                if x[:1].isdigit()]
+        self.assertEqual([(r[0], r[1], r[-1]) for r in rows],
+                         [("0h00m00s", "-", "0"), ("0h00m01s", "1", "1"), ("0h00m02s", "4", "3")])
+
     def test_K27_what_an_action_found_is_under_its_line(self):
         """K27 X16: what a paste did not lay and why, under the paste's line at its time."""
         lines = list(R.table(seconds_record()))

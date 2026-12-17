@@ -352,6 +352,7 @@ def table(record: PlayRecord, items=None, *, columns: int = TABLE_COLUMNS, step:
     - a row for each interval (for every ``step``-th, and the last, where ``step`` is above 1):
       its game time to the second, what was made of each chosen item since the row above, ghosts,
       robots busy of all, research; the first row has no row above, so its items read ``-``;
+      two rows in one game second show as one, the later;
     - the chosen items are ``items``, else the ``columns`` most made over the play;
     - ``extra`` adds columns after those: ``(heading, cells)`` each, ``cells`` one for each
       interval row of the record in order, or a function of the row (``columns_from`` reads
@@ -384,6 +385,10 @@ def table(record: PlayRecord, items=None, *, columns: int = TABLE_COLUMNS, step:
     more = _extra_cells(extra, rows)
     head = ["time"] + items + ["ghosts", "robots", "research"] + [h for h, _c in more]
     shown = [k for k in range(len(rows)) if k % step == 0 or k == len(rows) - 1]
+    # two rows in one game second read as one, the later: a play's last row, taken as it ends,
+    # can fall a few ticks after the interval row before it
+    shown = [k for n, k in enumerate(shown)
+             if n == len(shown) - 1 or _hms(rows[shown[n + 1]].tick) != _hms(rows[k].tick)]
     out_rows, prev = [], None
     for k in shown:
         r = rows[k]
