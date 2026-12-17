@@ -54,6 +54,12 @@ Built in the runner pass (each in `SPEC.md` at its id):
   exit codes; any other command answers `fk CMD: not served here`. `fk help` is always served.
   A name of two words (`sim table`, `sim compare`) serves that word of the command alone, and
   a served installation's `--help` leaves out `--folder` and `--sim`.
+- Q3: `fk.api.join_standing(layout, reading)` -> `(layout, poles, roboports)`: the poles
+  (with their copper wires) and roboports a reading shows standing, in a build's layout, for
+  `cover_power(standing=)` and `cover_robots(standing=)`. thought-injector's examples carried
+  this as a helper of their own (`ground.py`), which is gone. `fk help build` shows it.
+- X2 also: an area that starts below zero (`fk inspect -22,18,-18,22`) is read as the area;
+  argparse took it for an option.
 - X2 also: `fk read|inspect|walk|census|stock|compare|terrain read --sim --from SAVE` loads
   that save state before the read (thought-injector's sandbox takes the word itself and puts
   the game back as the last play left it).

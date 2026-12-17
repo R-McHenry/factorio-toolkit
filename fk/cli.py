@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 __all__ = ["main", "COMMANDS"]
@@ -42,8 +43,17 @@ OK, FOUND, MISUSE, STOPPED = 0, 1, 2, 3
 
 # -- shared helpers --------------------------------------------------------------------------
 
+#: an area or a cell that starts below zero (`-22,18,-18,22`): a word of the command (X2)
+_BELOW_ZERO = re.compile(r"^-\d+(?:\.\d+)?(?:,-?\d+(?:\.\d+)?)*$")
+
+
 def _parser(name: str, desc: str) -> argparse.ArgumentParser:
-    return argparse.ArgumentParser(prog=f"fk {name}", description=desc, allow_abbrev=False)
+    p = argparse.ArgumentParser(prog=f"fk {name}", description=desc, allow_abbrev=False)
+    # argparse reads a word that starts with `-` as an option unless it is a number by this
+    # test of its own; with ours an area west or north of 0,0 needs no `--` before it
+    # TEST: X2 tests/test_runner_pass_views.py an area that starts below zero is read as the area
+    p._negative_number_matcher = _BELOW_ZERO
+    return p
 
 
 def _findings(result):

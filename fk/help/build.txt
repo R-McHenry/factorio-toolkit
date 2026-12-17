@@ -27,6 +27,22 @@ Covers (laid after the route, merged into the layout)
   roboports so every logistic chest (or every entity) is in a network.
 - merge(layout, cover.layout) joins a cover to the layout.
 
+Beside what stands (a build pasted where things are built already)
+- `fk read -o stands.json` keeps a reading of the game; stands = read_reading("stands.json")
+  loads it. stands.layout holds every entity that stood, stands.seen[key] its live state.
+- ground = read_terrain("ground.txt"): ground.blocking() (water and other tiles nothing
+  stands on), ground.cliffs, ground.trees, ground.rocks {name: cells},
+  ground.resources {ore: {cell: amount}}.
+- keep_off is yours to make, from the ground and from what stands:
+      cat = Catalog.load()
+      off = set(ground.blocking()) | ground.cliffs | ground.trees
+      for e in stands.layout.entities.values():
+          off |= set(stands.layout.cells(cat, e))
+- lay, poles, roboports = join_standing(lay, stands) puts the poles that stand (with the
+  wires they have) and the roboports that stand into the layout and returns their keys:
+  cover_robots(lay, "logistic", standing=roboports, ...) and
+  cover_power(lay, standing=poles, ...) then count them and join the build to them.
+
 Growing a build
 - standing_layout(d, "x.fkp") starts the route from what the last build laid, so routes that
   still serve stay where they stand and only what changed is laid. Change the design (more

@@ -864,7 +864,10 @@ poles, roboports and beacons.
 - **Q3.** A cover tool decides from its inputs alone (U2). It reads no committed layout, keeps
   nothing from an earlier build and has no rule of its own for keeping an entity. An entity the
   player wants to stay is one the player passes in as standing: it is worked around and counted
-  as serving, never moved or removed (S3).
+  as serving, never moved or removed (S3). `join_standing(layout, reading)` passes in what a
+  reading (X1) shows standing: it returns the layout with the reading's electric poles, the
+  copper wires between them and its roboports (ghosts among them, nothing ordered out), and
+  the keys it gave them.
 
 **What a cover serves**
 
@@ -1112,7 +1115,8 @@ poles, roboports and beacons.
   own box where it stands. An entity's inspect line shows its requests beside what it holds
   (`request stone=80 | chest stone=50`). On the planner a view command, a comparison and a
   terrain read take `--from SAVE`: that save state is loaded before the read, and the planner
-  stays at it.
+  stays at it. On the command line an area that starts below zero (`-22,18,-18,22`) is read as
+  the area, with no `--` before it.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

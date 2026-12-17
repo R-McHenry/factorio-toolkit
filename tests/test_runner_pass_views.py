@@ -108,6 +108,20 @@ class ViewsTest(unittest.TestCase):
             self.assertIn("local AREA = {{0, 0}, {10, 5}}", g.reads[1], word)
         code, lines = self.run_cli(F.FakeGame(dump=base()), "inspect")
         self.assertEqual(lines[0], "inspect: 4 entities in 0,-1,9,4 at tick 777 (1 ghosts)")
+
+    def test_X2_an_area_that_starts_below_zero_is_read_as_the_area(self):
+        """X2: `fk inspect -3,-2,9,4` needs no `--` before the area, and options still follow."""
+        for word in ("read", "inspect", "census", "stock"):
+            g = F.FakeGame(dump=base())
+            self.addCleanup(g.cleanup)
+            code, lines = self.run_cli(g, word, "-3,-2,9,4")
+            self.assertEqual(code, cli.OK, (word, lines))
+            self.assertIn("local AREA = {{-3, -2}, {10, 5}}", g.reads[0], word)
+        g = F.FakeGame(dump=base())
+        self.addCleanup(g.cleanup)
+        code, lines = self.run_cli(g, "inspect", "-3,-2,9,4", "--limit", "1")
+        self.assertEqual(code, cli.OK, lines)
+        code, lines = self.run_cli(F.FakeGame(dump=base()), "inspect")
         self.assertTrue(any("request stone=80 | chest stone=50" in x for x in lines), lines)
 
     def test_X2_a_view_command_on_the_planner_reads_a_save_state_with_from(self):

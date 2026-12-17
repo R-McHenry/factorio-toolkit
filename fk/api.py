@@ -148,6 +148,8 @@ ends = _step("ends")(_judge.ends)                           # E1
 cover_power = _step("cover_power")(_cpower.cover_power)     # Q1
 cover_robots = _step("cover_robots")(_crobots.cover_robots)
 cover_beacons = _step("cover_beacons")(_cbeacons.cover_beacons)
+from .covers.standing import join_standing                  # noqa: E402  (Q3, X1): what a
+#                                       reading shows standing, in a layout, for the covers
 lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9, Y18 (ride=, span=)
 checks = _step("checks")(_checks)                           # B10
 patch = _step("patch")(_patch)                              # B14

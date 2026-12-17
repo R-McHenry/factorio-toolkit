@@ -8,6 +8,8 @@ A cover is the entities that serve others across an area rather than along a rou
 - ``power``    ``cover_power`` and ``check_power`` (Q1, Q6, Q12, M31)
 - ``robots``   ``cover_robots`` and ``check_robots`` (Q1, Q5, Q7, Y12)
 - ``beacons``  ``cover_beacons`` and ``check_beacons`` (Q1, Q8)
+- ``standing`` ``join_standing``: a reading's poles and roboports in a layout, to pass in as
+               standing (Q3, X1)
 - ``result``   ``Cover``: a layout holding only the cover's own entities, with its findings
 
 Each tool is a step (B8): it takes a layout and the targets to serve and returns a layout
@@ -20,9 +22,10 @@ from .result import Cover
 from .power import cover_power, check_power
 from .robots import cover_robots, check_robots
 from .beacons import cover_beacons, check_beacons
+from .standing import join_standing
 
 __all__ = ["Cover", "cover_power", "check_power", "cover_robots", "check_robots",
-           "cover_beacons", "check_beacons"]
+           "cover_beacons", "check_beacons", "join_standing"]
 
 # TEST: Q2 a cover can be merged into a layout, written alone, changed, replaced by an earlier
 #       one, or dropped, and reaches a game only by a paste (X10, B3)
