@@ -52,6 +52,11 @@ Built in the runner pass (each in `SPEC.md` at its id):
 - B25: `FK_SERVES=inspect,census,note` serves those commands only: `fk help commands` lists
   them, each with its line (`fk.cli.command_line`), and says nothing of `--sim`, `--folder` or
   exit codes; any other command answers `fk CMD: not served here`. `fk help` is always served.
+  A name of two words (`sim table`, `sim compare`) serves that word of the command alone, and
+  a served installation's `--help` leaves out `--folder` and `--sim`.
+- X2 also: `fk read|inspect|walk|census|stock|compare|terrain read --sim --from SAVE` loads
+  that save state before the read (thought-injector's sandbox takes the word itself and puts
+  the game back as the last play left it).
 
 ## The runner pass
 

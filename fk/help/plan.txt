@@ -8,7 +8,7 @@ fk help plan: the plan language
       when have stone-furnace >= 20
       save furnaces
     ]
-    end +10m                   # how long the run goes (10m if left out, 30m at most)
+    end +10m                   # how long it plays, where the play is not told
 
 - A label (`m:`) names an action so a condition can wait on it: `built m`.
 - Waits (`when ...`, `at +2m`) only mean something inside [ ], before what waits on them.
@@ -21,9 +21,20 @@ fk help plan: the plan language
     request @X,Y ENTITY ITEM=N ...   a requester chest's request (replaces the old one)
     recipe @X,Y MACHINE RECIPE       a built machine's recipe
     research TECH [TECH ...]         a research queue, in order
+    place NAME @X,Y [DIR]            one entity (DIR: N E S W)
+    turn @X,Y NAME DIR               turn what stands there
+    upgrade @X,Y NAME TO             order it upgraded to another entity
     remove X0,Y0,X1,Y1               robots take what stands there back to storage
     carry ITEM N in|out @X,Y         robots move items into or out of an entity
+    wire @X,Y NAME @X,Y NAME red|green|copper     a wire between two entities (cut: the same words)
     save NAME                        a save a later plan can start `from`
+    warn "TEXT"                      a line in the play's table
+    stop                             end the play here
+- Views, whose result goes into the play's table under the line:
+    read [X0,Y0,X1,Y1]               what stands, a line for each entity (no area: everything)
+    walk NET [X0,Y0,X1,Y1]           one net from its drivers to its consumers
+    compare FILE.fkp [@X,Y]          what stands against a layout
+- A line short of its words is refused before anything runs, with the action written out.
 - Everything pasted is a ghost until robots build it from items in storage; a paste is built
   only when all of it stands.
 - A plan that starts `from` a save goes on from that save's clock.

@@ -137,6 +137,32 @@ class ServedTest(HelpCase):
         self.assertEqual(self.fk("help")[0], cli.OK)            # help is always there
         self.assertIn("the commands there are", self.fk("help")[1])
 
+    def test_B25_a_name_of_two_words_serves_that_word_of_a_command_alone(self):
+        """B25: `sim table` is served and listed with its own line; `sim play` is not."""
+        os.environ["FK_SERVES"] = "inspect,sim table, sim  compare"
+        text = self.fk("help", "commands")[1]
+        lines = [x for x in text.splitlines() if x.startswith("  fk ")]
+        self.assertEqual([" ".join(x.split()[1:3]) for x in lines[:2]],
+                         ["sim table", "sim compare"])
+        self.assertEqual(len(lines), 3)
+        self.assertNotIn("sim play", text)
+        code, text = self.fk("sim", "play", "x.plan")
+        self.assertEqual(code, cli.MISUSE)
+        self.assertTrue(text.startswith("fk sim play: not served here"), text)
+        code, text = self.fk("sim", "table", "no-such-record.jsonl")
+        self.assertIn("no play record", text)                   # served: it ran, and said so
+
+    def test_B25_a_served_installation_says_nothing_of_folder_or_sim_in_a_commands_help(self):
+        """B25: the installation gives the game; X2: `--from SAVE` is still said."""
+        text = self.fk("inspect", "--help")[1]
+        self.assertIn("--folder", text)
+        self.assertIn("--sim", text)
+        os.environ["FK_SERVES"] = "inspect"
+        text = self.fk("inspect", "--help")[1]
+        self.assertNotIn("--folder", text)
+        self.assertNotIn("--sim", text)
+        self.assertIn("--from SAVE", text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -110,6 +110,22 @@ class ViewsTest(unittest.TestCase):
         self.assertEqual(lines[0], "inspect: 4 entities in 0,-1,9,4 at tick 777 (1 ghosts)")
         self.assertTrue(any("request stone=80 | chest stone=50" in x for x in lines), lines)
 
+    def test_X2_a_view_command_on_the_planner_reads_a_save_state_with_from(self):
+        """X2: `--sim --from SAVE` loads the save state before the read; the live game has
+        none, so there it is refused."""
+        import argparse
+        from fk.report import Misuse
+        g = mock.Mock()
+        with mock.patch("fk.planner.game.attach", return_value=g):
+            got = cli._game(argparse.Namespace(folder=".", sim=True, from_="power"))
+        self.assertIs(got, g)
+        g.load.assert_called_once_with("power")
+        with self.assertRaises(Misuse):
+            cli._game(argparse.Namespace(folder=".", sim=False, from_="power"))
+        g2 = F.FakeGame(dump=base())
+        self.addCleanup(g2.cleanup)
+        self.assertEqual(self.run_cli(g2, "census", "--from", "power")[0], cli.OK)
+
     def test_X2_walk_takes_a_net_and_before_it_an_optional_area(self):
         """X2: `fk walk NET` and `fk walk AREA NET`."""
         d = F.dump(at("wooden-chest", (0, 0), hold=[["chest", "iron-plate", 50]]),

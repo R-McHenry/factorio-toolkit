@@ -486,7 +486,9 @@ Rails are not covered.
   (`FK_SERVES`, command words separated by commas). `fk help commands` then lists those
   commands only, each with its line, and any other command is answered `fk CMD: not served
   here` with a pointer to `fk help commands`. `fk help` is always served. With none named,
-  every command is served.
+  every command is served. A name of two words (`sim table`) serves that one word of a
+  command and no other, and is listed with a line of its own. Such an installation gives the
+  game itself, so there a command's `--help` says nothing of `--folder` or `--sim`.
 
 **The oracle**
 
@@ -1108,7 +1110,9 @@ poles, roboports and beacons.
   view commands, and the views a plan asks for (K21), take the area as an optional word;
   without it they show everything the force has on the surface, and a comparison the layout's
   own box where it stands. An entity's inspect line shows its requests beside what it holds
-  (`request stone=80 | chest stone=50`).
+  (`request stone=80 | chest stone=50`). On the planner a view command, a comparison and a
+  terrain read take `--from SAVE`: that save state is loaded before the read, and the planner
+  stays at it.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

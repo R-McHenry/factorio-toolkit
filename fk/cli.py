@@ -109,19 +109,33 @@ def _pairs(items, what: str) -> dict:
 
 
 def _game(opts):
-    """The game a command talks to: the live game of the folder, or the planner (K17)."""
+    """The game a command talks to: the live game of the folder, or the planner (K17); with
+    ``--from SAVE`` the planner at that save state, loaded first (X2)."""
     folder = os.path.abspath(opts.folder)
+    start = getattr(opts, "from_", None)
     if getattr(opts, "sim", False):
         from .planner.game import attach
-        return attach(folder)
+        game = attach(folder)
+        if start:
+            game.load(start)
+        return game
+    if start:
+        raise _misuse("--from reads a save state of the planner: write --sim with it")
     from .game.game import open_game
     return open_game(folder)
 
 
-def _game_args(p, sim: bool = True):
-    p.add_argument("--folder", default=".", help="the game folder (default: here)")
+def _game_args(p, sim: bool = True, saves: bool = False):
+    """The words that say which game a command talks to. An installation that names what it
+    serves (B25) gives the game itself, so a command's help says nothing of them there."""
+    hide = argparse.SUPPRESS if served() is not None else None
+    p.add_argument("--folder", default=".", help=hide or "the game folder (default: here)")
     if sim:
-        p.add_argument("--sim", action="store_true", help="act on the planner, not the live game")
+        p.add_argument("--sim", action="store_true",
+                       help=hide or "act on the planner, not the live game")
+    if saves:
+        p.add_argument("--from", dest="from_", metavar="SAVE",
+                       help="read save state SAVE in place of the game as it stands (X2)")
 
 
 # -- build -----------------------------------------------------------------------------------
@@ -315,7 +329,7 @@ def cmd_terrain(args) -> int:
     p.add_argument("word", choices=("read", "info"))
     p.add_argument("target", help="read: X0,Y0,X1,Y1; info: the file")
     p.add_argument("-o", "--output", help="read: the terrain file to write")
-    _game_args(p)
+    _game_args(p, saves=True)
     o = p.parse_args(args)
     if o.word == "info":
         t = api.read_terrain(o.target)
@@ -363,7 +377,7 @@ def cmd_view(word, args) -> int:
         p.add_argument("--names", nargs="*", default=[], help="only these entities")
         p.add_argument("--ghosts", action="store_true", help="only ghosts")
         p.add_argument("--carry", nargs="*", default=[], help="only carriers holding these items")
-    _game_args(p, sim=True)
+    _game_args(p, sim=True, saves=True)
     o = p.parse_args(args)
     words = list(o.words)
     if word == "walk":
@@ -403,7 +417,7 @@ def cmd_compare(args) -> int:
     p.add_argument("layout")
     p.add_argument("at", nargs="?", default="@0,0")
     p.add_argument("--area", help="X0,Y0,X1,Y1: the cells to read (default: the layout's box)")
-    _game_args(p)
+    _game_args(p, saves=True)
     o = p.parse_args(args)
     layout = ltext.load(o.layout)
     at = _at(o.at)
@@ -525,7 +539,8 @@ def cmd_sim(args) -> int:
                    "FOLDER/plays (default: the plan's file name)")
     p.add_argument("--fresh", action="store_true", help="play: do not resume from a checkpoint")
     p.add_argument("--check", action="store_true", help="play: only parse and check the plan")
-    p.add_argument("--folder", default=".", help="the game folder (default: here)")
+    p.add_argument("--folder", default=".", help=argparse.SUPPRESS if served() is not None
+                   else "the game folder (default: here)")
     o = p.parse_args(args)
     folder = os.path.abspath(o.folder)
 
@@ -764,6 +779,13 @@ _WHAT = {
     "speed": (None, "set the game's speed"),
     "warn": (None, "print a warning"),
     "note": ("fk note TOPIC TEXT ...", "add a line to your notes on a topic or a command"),
+    # one word of a command served alone (B25)
+    "sim table": ("fk sim table RECORD [--items A,B] [--step N]", "a play's table from its "
+                  "record"),
+    "sim compare": ("fk sim compare RECORD RECORD", "two plays' records side by side"),
+    "terrain read": ("fk terrain read X0,Y0,X1,Y1 -o FILE", "keep the ground of an area in a "
+                     "file"),
+    "terrain info": ("fk terrain info FILE", "what a terrain file holds"),
 }
 _NOTE_NAME = r"[A-Za-z0-9][A-Za-z0-9_.-]*"
 
@@ -779,9 +801,21 @@ def command_line(word: str) -> str:
 
 def served():
     """The commands this installation serves (B25): the words ``FK_SERVES`` names, separated by
-    commas, or None where it names none: every command."""
-    words = [w.strip() for w in (os.environ.get("FK_SERVES") or "").split(",") if w.strip()]
+    commas, or None where it names none: every command. A name of two words (``sim table``) is
+    that one word of a command, served alone."""
+    words = [" ".join(w.split()) for w in (os.environ.get("FK_SERVES") or "").split(",")
+             if w.strip()]
     return tuple(words) or None
+
+
+def _served_as(argv, only):
+    """The served name a command line falls under (``inspect``, or ``sim table`` where only
+    that word of ``sim`` is served), or None where the installation does not serve it."""
+    if argv[0] in only:
+        return argv[0]
+    sub = next((a for a in argv[1:] if not a.startswith("-")), None)
+    if sub is not None and f"{argv[0]} {sub}" in only:
+        return f"{argv[0]} {sub}"
 
 
 # -- the player's notes (B24) ------------------------------------------------------------------
@@ -862,7 +896,12 @@ def cmd_help(args) -> int:
     word = args[0] if args else "start"
     only = served()
     if word == "commands":
-        names = [w for w in COMMANDS if only is None or w in only]
+        names = []
+        for w in COMMANDS:
+            if only is None or w in only:
+                names.append(w)
+            else:                               # the words of it that are served alone
+                names += [n for n in only if n.split()[0] == w and " " in n]
         print("fk commands (`fk CMD --help` says a command's words in full):\n")
         for w in names:
             print(command_line(w))
@@ -913,8 +952,11 @@ def main(argv) -> int:
         print(f"fk: no command {argv[0]!r}; `fk help` lists them")
         return MISUSE
     only = served()
-    if only is not None and argv[0] not in only:
-        print(f"fk {argv[0]}: not served here; `fk help commands` lists the commands there are")
+    if only is not None and _served_as(argv, only) is None:
+        sub = next((a for a in argv[1:] if not a.startswith("-")), None)
+        half = sub is not None and any(n.split()[0] == argv[0] for n in only)
+        print(f"fk {argv[0]}{' ' + sub if half else ''}: not served here; `fk help commands` "
+              "lists the commands there are")
         return MISUSE
     from .report import Broken, Misuse
     from .lang.tokens import FkSyntaxError

@@ -1,7 +1,7 @@
 fk help tools: calls that answer questions before you build
 
-    python3 -m fk ratio electronic-circuit 2        the machines and raw inputs 2/s takes
-    python3 -m fk rates x.fk                         every machine's planned rate in a design
+    fk ratio electronic-circuit 2                    the machines and raw inputs 2/s takes
+    fk rates x.fk                                    every machine's planned rate in a design
 
     from fk.api import ratio, rate_plan, technologies, tech_cost, read_layout, Catalog
     r = ratio("iron-gear-wheel", 5, machines={"crafting": "assembling-machine-1"})

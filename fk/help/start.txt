@@ -6,7 +6,7 @@ A step is three files:
               lays poles and roboports, and writes the layout x.fkp
   x.plan      the plan: pastes layouts, waits on what is built or made, saves
 
-  python3 -m fk help TOPIC      one page each:
+  fk help TOPIC      one page each:
     design    the design language (pieces, nets, ports, Stack, modules, turning)
     build     a build script: elaborate, route, judge, covers, write_layout, growing a build
     plan      the plan language: blocks, waits, conditions, actions, saves

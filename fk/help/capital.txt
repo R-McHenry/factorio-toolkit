@@ -25,5 +25,9 @@ Reading it yourself (fk's scripts, beside fk/):
     print(item_value("electronic-circuit"))          # 2.5
     b = raw_cost(bill_of(read_layout("smelt.fkp")))  # what a layout takes to build, down to ore
     print("\n".join(b.table()))
-scripts/capital.py prices a run's capital reads (score, score_read): the same counts the run
-reports show.
+scripts/capital.py prices a play's capital reads (score, score_read). A play's record holds
+them, and the script gives a table two columns, working and idle:
+    fk sim table RECORD.jsonl --with SCRIPTS/capital.py      (SCRIPTS: the scripts folder beside fk/)
+    from fk.api import read_record, capital_reads
+    from scripts.capital import score
+    for s in score(capital_reads(read_record("RECORD.jsonl"))): print(s.tick // 60, s.headline(), s.parts)
