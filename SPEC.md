@@ -1109,14 +1109,35 @@ poles, roboports and beacons.
   -o FILE`) loads back through a call of B18, and its layout is what a build keeps off and
   joins.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
-  compare, census and stock. No view makes a game call of its own. The
-  view commands, and the views a plan asks for (K21), take the area as an optional word;
-  without it they show everything the force has on the surface, and a comparison the layout's
-  own box where it stands. An entity's inspect line shows its requests beside what it holds
-  (`request stone=80 | chest stone=50`). On the planner a view command, a comparison and a
-  terrain read take `--from SAVE`: that save state is loaded before the read, and the planner
-  stays at it. On the command line an area that starts below zero (`-22,18,-18,22`) is read as
-  the area, with no `--` before it.
+  compare, census, stock, and look, which also takes the terrain of its area (X19). No view
+  makes a game call of its own. The view commands, and the views a plan asks for (K21), take the
+  area as an optional word; without it they show everything the force has on the surface, and a
+  comparison the layout's own box where it stands. An entity's inspect line shows its requests
+  beside what it holds (`request stone=80 | chest stone=50`). On the planner a view command, a
+  comparison and a terrain read take `--from SAVE`: that save state is loaded before the read,
+  and the planner stays at it. On the command line an area that starts below zero
+  (`-22,18,-18,22`) is read as the area, with no `--` before it.
+- **X19.** The look is a view of a reading, the terrain of its area (Z1) and, optionally, a
+  layout, drawn as text: one character a cell, rows with y increasing downward, a header with
+  the area and the tick, x and y axes to count from, and a legend of only the characters that
+  appear, each with the names it stands for and a count (entities counted, ground in cells, a
+  resource with its amount). Ground and what stands never share a character: the ground is `.`
+  free, `?` ungenerated, `~` a tile that blocks building, `#` a cliff, `t` a tree, `r` a rock,
+  `n` a nest, and a lower-case letter a resource (`i` iron ore, `c` copper ore, `k` coal, `s`
+  stone, `u` uranium ore, `o` crude oil, `x` any other); what stands covers every cell it
+  covers, a transport belt as `^ > v <` by its direction and every other entity as an upper-case
+  letter or a sign by its kind (`*` a kind with none of its own), and a ghost of any kind as
+  `%`. With a layout, the layout is drawn where it would stand once pasted at `--at`, and each
+  cell where it lands on a blocking tile, a cliff, a tree, a rock, a nest, ungenerated ground or
+  an entity that stands and is not that same entity (a spidertron, which walks over what is
+  built, is none) is `!`, the legend saying what each lands on. `--scale N` draws one character
+  for N by N cells; a merged character is the first of: `!`, what stands (the kind on the most
+  cells), a ghost, a cliff, a blocking tile, a nest, whichever of a tree, a rock or a resource
+  is on the most cells, free, ungenerated, and the legend says so. Without `--scale` a character
+  is one cell, or, for an area whose picture would pass 12000 characters, the least N that keeps
+  it under. The command reads the area and its terrain; the look itself makes no game call.
+  Without an area it draws the box of everything the force has on the surface, joined with a
+  layout's box where it stands.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

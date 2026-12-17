@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 179 |
-| Tests | 2062 |
+| Test files | 180 |
+| Tests | 2064 |
 | Of them xfail | 1 |
 | Tests naming no id | 32 |
-| Promises in SPEC.md | 276 |
-| Promises a test names | 264 |
+| Promises in SPEC.md | 277 |
+| Promises a test names | 265 |
 | Promises no test names | 12 |
 
 ## By part
@@ -37,7 +37,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 15. The planner and its plans | 31 | 31 | 0 | 316 |
 | 16. Covers | 12 | 12 | 0 | 101 |
 | 17. The language | 40 | 39 | 1 | 286 |
-| 18. Working with a game | 18 | 18 | 0 | 220 |
+| 18. Working with a game | 19 | 19 | 0 | 222 |
 | 19. Circuits | 20 | 18 | 2 | 97 |
 | 20. Terrain | 9 | 7 | 2 | 58 |
 
@@ -365,6 +365,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 |---|---|---|
 | X1 | 27 | test_design_power_search_edit.py (1), test_game_compare.py (1), test_game_live.py (2), test_game_read.py (9), test_game_read_ghost.py (8), test_geom.py (1), test_runner_pass_standing.py (1), test_runner_pass_views.py (4) |
 | X2 | 15 | test_game_read.py (2), test_game_views.py (5), test_runner_pass_help.py (1), test_runner_pass_plan.py (1), test_runner_pass_views.py (6) |
+| X19 | 2 | test_look.py (2) |
 | X3 | 5 | test_game_read.py (1), test_game_views.py (4) |
 | X4 | 4 | test_game_views.py (4) |
 | X5 | 3 | test_game_views.py (3) |
@@ -521,6 +522,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_layout.py | 40 | 0 | B4 G7 G9 G12 G17 G18 G19 G23 G25 G26 I1 L1 L2 L3 L4 L5 | B4 G17 G18 G19 I1 L1 L2 L3 L4 |
 | test_layout_box.py | 14 | 0 | G17 G26 I1 L3 M13 | I1 M13 |
 | test_library_p49_stock.py | 8 | 0 | M29 Y5 Y6 Y7 Y8 Y9 | M29 Y4 Y5 Y6 Y7 Y8 |
+| test_look.py | 2 | 0 | X19 | X19 |
 | test_merge_p39_kiss.py | 5 | 0 | G14 J7 S2 | G14 J7 S2 |
 | test_merge_p39_merge.py | 11 | 0 | A5 J1 J7 M13 N3 P1 | A5 J7 P1 |
 | test_oracle_fluid_amount.py | 4 | 0 | - | O2 |

@@ -1,6 +1,7 @@
 """The views: functions of a reading and, optionally, a layout (X2, X5, X6).
 
-``inspect``, ``walk``, ``compare`` (``fk.game.compare``), ``census`` and ``stock``. No view
+``inspect``, ``walk``, ``compare`` (``fk.game.compare``), ``census``, ``stock`` and ``look``
+(``fk.game.look``, which also takes the terrain of the area: X19). No view
 makes a game call of its own. A view prints the same lines with and without a layout: with one,
 a line names the path and the declared net; without one, the cell and the found net (X5). The
 naming is the first two columns of a line; every other column is the same either way.
@@ -18,7 +19,7 @@ from ..layout.text import DIR_NAMES, natural_key
 from ..report import Result, Finding, Misuse
 from .reading import GHOST, ORDERED_OUT, STANDING
 
-__all__ = ["View", "inspect", "walk", "census", "stock", "line_of", "prepared"]
+__all__ = ["View", "inspect", "walk", "census", "stock", "look", "line_of", "prepared"]
 
 
 @dataclass(frozen=True)
@@ -289,3 +290,6 @@ def walk(reading, net: str, layout=None, *, at=(0, 0, 0), record=None, catalog=N
 # TEST: X2 every view runs on a saved reading with no game
 # TEST: X5 a view's lines with and without a layout differ only in the naming columns
 # TEST: X6 an unexplained entity appears in every view under its found net
+
+
+from .look import look  # noqa: E402  (the text picture of an area, X19)

@@ -38,6 +38,9 @@ Beside what stands (a build pasted where things are built already)
       off = set(ground.blocking()) | ground.cliffs | ground.trees
       for e in stands.layout.entities.values():
           off |= set(stands.layout.cells(cat, e))
+- `fk look AREA --layout FILE.fkp --at @X,Y` draws the layout on the ground and on what
+  stands before it is played: `!` on each cell where it lands on water, a cliff, a tree, a
+  rock or something that stands, the legend saying which.
 - lay, poles, roboports = join_standing(lay, stands) puts the poles that stand (with the
   wires they have) and the roboports that stand into the layout and returns their keys:
   cover_robots(lay, "logistic", standing=roboports, ...) and

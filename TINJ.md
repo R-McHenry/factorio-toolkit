@@ -63,6 +63,12 @@ Built in the runner pass (each in `SPEC.md` at its id):
 - X2 also: `fk read|inspect|walk|census|stock|compare|terrain read --sim --from SAVE` loads
   that save state before the read (thought-injector's sandbox takes the word itself and puts
   the game back as the last play left it).
+- X19: `fk look [AREA] [--layout FILE --at @X,Y] [--scale N]` draws an area as text, a
+  character a cell: the ground (terrain read of the area) and what stands (a reading) on one
+  picture, with axes and a legend; a layout is drawn where it would stand, `!` where it cannot.
+  The view is `fk.game.views.look(reading, terrain, layout)` (`fk/game/look.py`); the command
+  does the two reads. Players had been printing `/scratch/ground.txt` as a grid with their own
+  Python, without what stands.
 
 ## The runner pass
 

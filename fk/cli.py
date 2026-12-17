@@ -10,6 +10,7 @@ function, and prints what it returned. Nothing is computed here.
     fk rates SOURCE [--output PORT=RATE]                                              K24
     fk terrain read AREA -o FILE                                                      Z2
     fk read [AREA] | fk inspect [AREA] | fk walk [AREA] NET | fk census [AREA] | fk stock [AREA]   X1, X2
+    fk look [AREA] [--layout FILE [--at @X,Y[,R]]] [--scale N]                               X19
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
     fk paste LAYOUT [@X,Y[,R]] [ghosts] [--force]                                     X10, K17
     fk place NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
@@ -360,8 +361,9 @@ def cmd_terrain(args) -> int:
 # -- the game: reading ------------------------------------------------------------------------
 
 def cmd_view(word, args) -> int:
-    """read | inspect | walk | census | stock (X1, X2): read an area of a game, then show it.
-    The area is an optional word: without it, everything the force has on the surface."""
+    """read | inspect | walk | census | stock | look (X1, X2, X19): read an area of a game, then
+    show it. The area is an optional word: without it, everything the force has on the surface.
+    ``look`` also reads the ground of the area (Z2) and draws both on one picture."""
     # TEST: X2 tests/test_runner_pass_views.py each view command with and without its area
     from .game import read as gread, views
     from .layout import text as ltext
@@ -371,14 +373,19 @@ def cmd_view(word, args) -> int:
         "inspect": "What stands in an area, a line for each entity (X2).",
         "walk": "One net walked from its drivers to its consumers (X2).",
         "census": "The entities of an area counted (X2).",
-        "stock": "The items of an area counted (X2)."}[word] + whole)
+        "stock": "The items of an area counted (X2).",
+        "look": "An area drawn as text, a character a cell: the ground (water, cliffs, trees, "
+                "rocks, ore) and what stands on one picture, with axes and a legend; with "
+                "--layout, the layout drawn where it would stand and ! where it cannot "
+                "(X19)."}[word] + whole + (" With --layout and no AREA: that and the layout's "
+                                           "box where it stands." if word == "look" else ""))
     if word == "walk":
         p.add_argument("words", nargs="+", metavar="[AREA] NET", help="the area, then a "
                        "declared net's path or a found net's name")
     else:
         p.add_argument("words", nargs="*", metavar="AREA", help="X0,Y0,X1,Y1")
-    p.add_argument("--layout", help="a layout the area is meant to hold: names and nets come "
-                   "from it")
+    p.add_argument("--layout", help="a layout to draw where it would stand" if word == "look"
+                   else "a layout the area is meant to hold: names and nets come from it")
     p.add_argument("--at", default="@0,0", help="where the layout stands, @X,Y[,R]")
     if word == "read":
         p.add_argument("-o", "--output", help="write the reading to this file")
@@ -387,6 +394,10 @@ def cmd_view(word, args) -> int:
         p.add_argument("--names", nargs="*", default=[], help="only these entities")
         p.add_argument("--ghosts", action="store_true", help="only ghosts")
         p.add_argument("--carry", nargs="*", default=[], help="only carriers holding these items")
+    if word == "look":
+        p.add_argument("--scale", type=int, metavar="N", help="one character for N by N cells (default: 1, "
+                       "or the least N that keeps a wide area's picture under "
+                       f"{_look_budget()} characters)")
     _game_args(p, sim=True, saves=True)
     o = p.parse_args(args)
     words = list(o.words)
@@ -395,9 +406,15 @@ def cmd_view(word, args) -> int:
     if len(words) > 1:
         raise _misuse(f"fk {word} takes one area, got {' '.join(words)}")
     area = _area(words[0]) if words else None
-    reading = gread.read(_game(o), area)
+    game = _game(o)
+    reading = gread.read(game, area)
     layout = ltext.load(o.layout) if o.layout else None
     at = _at(o.at)
+    if word == "look":
+        from .terrain.read import read_terrain
+        box = area or _look_box(reading, layout, at)
+        v = views.look(reading, read_terrain(game, box), layout, at=at, scale=o.scale)
+        return _print(v)
     if word == "read":
         n = len(reading.layout.entities)
         if o.output:
@@ -415,6 +432,25 @@ def cmd_view(word, args) -> int:
     else:
         v = (views.census if word == "census" else views.stock)(reading, layout, at=at)
     return _print(v)
+
+
+def _look_budget() -> int:
+    from .game.look import BUDGET
+    return BUDGET
+
+
+def _look_box(reading, layout, at) -> tuple:
+    """The box a look draws when no area is named: the reading's, and the layout's where it
+    stands (X19)."""
+    box = tuple(reading.area)
+    if layout is not None:
+        from .facts.catalog import Catalog
+        from .game.match import placed
+        lb = placed(layout, at).box(Catalog.load())
+        if lb is not None:
+            box = (min(box[0], lb[0]), min(box[1], lb[1]), max(box[2], lb[2]),
+                   max(box[3], lb[3]))
+    return box
 
 
 def cmd_compare(args) -> int:
@@ -738,7 +774,7 @@ def cmd_check(args) -> int:
     return FOUND if any(not getattr(f, "warning", False) for f in found) else OK
 
 
-_VIEWS = ("read", "inspect", "walk", "census", "stock")
+_VIEWS = ("read", "inspect", "walk", "census", "stock", "look")
 _WRITES = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
            "upgrade", "research", "carry", "game", "speed", "warn")
 
@@ -767,6 +803,8 @@ _WHAT = {
     "walk": ("fk walk [X0,Y0,X1,Y1] NET", "one net from its drivers to its consumers"),
     "census": ("fk census [X0,Y0,X1,Y1]", "what stands, counted by name"),
     "stock": ("fk stock [X0,Y0,X1,Y1]", "the items there are, by where they are"),
+    "look": ("fk look [X0,Y0,X1,Y1] [--layout FILE --at @X,Y] [--scale N]",
+             "the ground and what stands drawn as text, a character a cell"),
     "compare": ("fk compare LAYOUT [@X,Y]", "what stands against a layout"),
     "sim": ("fk sim play PLAN | fk sim table RECORD",
             "play a plan on the planner; print a play's table"),

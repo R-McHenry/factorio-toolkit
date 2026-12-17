@@ -15,6 +15,11 @@ fk help tools: calls that answer questions before you build
 
 Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you have)
 
+    fk look [AREA]                   the ground and what stands drawn as text, a character a
+                                     cell, with x and y axes and a legend of what each character is
+    fk look AREA --layout FILE.fkp --at @X,Y   the layout drawn where it would stand; ! where it
+                                     lands on water, a cliff, a tree, a rock or what stands
+    fk look AREA --scale 4           one character for 4 by 4 cells, for a wide area
     fk census [AREA]                 each kind: how many stand, how many are ghosts, what they do
     fk inspect [AREA]                a line for each entity: its state and what it holds; a
                                      requester's request beside it (request stone=80 | chest stone=50)
