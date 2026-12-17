@@ -315,6 +315,7 @@ def columns_from(path: str, record: "PlayRecord") -> tuple:
         spec = importlib.util.spec_from_file_location(
             "fk_columns_" + os.path.splitext(os.path.basename(path))[0], path)
         mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod    # a dataclass in the file looks its module up by name
         spec.loader.exec_module(mod)
     finally:
         if added and folder in sys.path:

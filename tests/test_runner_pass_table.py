@@ -196,8 +196,15 @@ class TableCommandTest(unittest.TestCase):
         """K28 K27: --with FILE.py adds what that file's columns(record) returns."""
         cols = os.path.join(self.dir, "cols.py")
         with open(cols, "w", encoding="utf-8") as f:
-            f.write("def columns(record):\n"
-                    "    return [('rows', [str(k) for k, _r in enumerate(record.intervals)])]\n")
+            # a file as scripts/capital.py is written: annotations kept as text, a dataclass
+            f.write("from __future__ import annotations\n"
+                    "import dataclasses\n"
+                    "@dataclasses.dataclass(frozen=True)\n"
+                    "class Cell:\n"
+                    "    k: int\n"
+                    "def columns(record):\n"
+                    "    return [('rows', [str(Cell(k).k) for k, _r in "
+                    "enumerate(record.intervals)])]\n")
         code, lines = self.run_cli("sim", "table", self.path, "--with", cols)
         self.assertEqual(code, cli.OK)
         self.assertEqual(lines[0].split()[-1], "rows")
