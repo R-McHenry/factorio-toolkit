@@ -23,6 +23,10 @@ Built:
 - Requester and Provider pieces; research data with every bonus effect (31ff87a).
 - Machine-to-machine links keep to `Effort.inserters`, the hand sized by flow (4e50e46).
 
+Built in the runner pass (each in `SPEC.md` at its id):
+
+- L5: a layout header `fkp NAME`, the version left out, reads as the current version.
+
 ## The runner pass: to build
 
 The player's report is fk's own output and its looking is fk's own views, so what the report
@@ -41,7 +45,6 @@ or the views lack is built here. Each item is in `SPEC.md` at its id, marked
 | A kept reading loads through `fk.api` | X1 | `fk.game.reading.load` exists and is not exported. |
 | Notes in help | B24 | `FK_NOTES`, `Your notes` under a topic's or command's help, `fk note`. |
 | Served commands | B25 | `FK_SERVES`; `fk help commands` lists those only. |
-| Layout header | L5 | `fkp NAME` read as the current version (thought-injector patches it in `_fetch`). |
 
 Measured for these (computah, seed 1, example 01-power; thought-injector's
 RUNNER-INVENTORY.md has the rest):

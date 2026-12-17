@@ -605,7 +605,7 @@ Rails are not covered.
 - **L3.** The toolkit writes a layout in one canonical form. Loading and saving canonical text
   gives the same text.
 - **L4.** A layout converts to a blueprint and back without change.
-- **L5.** (Proposed, runner pass.) A layout file whose first line names the layout and leaves
+- **L5.** A layout file whose first line names the layout and leaves
   the version out (`fkp NAME`) is read as the current version.
 
 **Invariants**

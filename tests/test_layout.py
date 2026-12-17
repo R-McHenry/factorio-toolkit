@@ -207,9 +207,16 @@ class LinesThatDoNotParse(unittest.TestCase):
 
     def test_I1_a_header_that_is_not_fkp_3_is_refused(self):
         """I1: the first line must be fkp 3 <name>; an empty text has none."""
-        for t in ("", "fkp 2 x\n", "layout x\n", "fkp 3 a b\n"):
+        for t in ("", "fkp 2 x\n", "layout x\n", "fkp 3 a b\n", "fkp 4\n", "fkp a b c\n"):
             with self.assertRaises(T.FkpError, msg=t):
                 loads(t)
+
+    def test_L5_a_header_without_its_version_reads_as_the_current_one(self):
+        """L5: `fkp NAME` is read as `fkp 3 NAME`; the canonical text has the version."""
+        short = loads("fkp gears\ne a/1 pipe 0,0\n")
+        self.assertEqual(short.name, "gears")
+        self.assertEqual(dumps(short), dumps(loads("fkp 3 gears\ne a/1 pipe 0,0\n")))
+        self.assertTrue(dumps(short).startswith("fkp 3 gears\n"))
 
     def test_I1_a_duplicate_key_in_the_text_is_refused(self):
         """I1: a text that gives a key twice is refused at its line."""

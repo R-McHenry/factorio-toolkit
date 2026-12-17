@@ -1,6 +1,7 @@
 """The canonical ``.fkp`` text of a layout, and the entity line (L1, L3, G5).
 
-    fkp 3 <name>                                        the first line
+    fkp 3 <name>                                        the first line (``fkp <name>``, the
+                                                        version left out, reads as this one: L5)
     area box <x0>,<y0>,<x1>,<y1> | area cells <x>,<y> ... the design's own area, when stated
     inst <path> <kind> origin <x>,<y> rot <r> [box <x0>,<y0>,<x1>,<y1> | cells <x>,<y> ...]
     net <path>
@@ -268,6 +269,8 @@ def loads(text: str, name: str = "", path: str = "<fkp>") -> Layout:
         if head is None:
             if t[0] == "fkp" and len(t) > 1 and t[1] == "2":
                 raise FkpError(where, "an fkp 2 layout is the old form: build it again")
+            if t[0] == "fkp" and len(t) == 2 and not t[1].isdigit():
+                t = ["fkp", "3", t[1]]       # L5: the version left out is the current one
             if t[0] != "fkp" or len(t) not in (2, 3) or t[1] != "3":
                 raise FkpError(where, "the first line must be: fkp 3 <name>")
             head = t[2] if len(t) == 3 else name
