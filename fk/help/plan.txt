@@ -13,6 +13,9 @@ fk help plan: the plan language
 - A label (`m:`) names an action so a condition can wait on it: `built m`.
 - Waits (`when ...`, `at +2m`) only mean something inside [ ], before what waits on them.
   Inside ( ) everything starts at once: two tracks are ( [ ... ] [ ... ] ).
+- `at +2m` waits 2 minutes from when the line before it is done, not from the play's start:
+  after a `when` that took 3 minutes it is done at 5. `at 2m` waits for the game's clock to
+  read 2m, and is done at once if the clock is past it. `end +10m` counts from the play's start.
 - Conditions: built NAME, made ITEM >= N (crafted in this run), have ITEM >= N (in storage),
   flow ITEM >= N/s, research TECH, time >= 5m; joined with and / or.
 - Repeating: `on NAME when CONDITION do ACTION` fires each time the condition comes true.
