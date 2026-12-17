@@ -96,7 +96,7 @@ Lay poles so every target on the grid is in a pole's supply area (Q4): what runs
 cover_robots(layout, mode=None, targets=None, *, roboport='roboport', standing=(), keep_off=frozenset(), name='robots', catalog=None) -> Cover
 ```
 
-Lay roboports for ``mode``. ``standing`` roboports are worked around and counted (Q3).
+Lay roboports so robots serve ``layout``. The cover's ``layout`` holds the roboports it laid (keys ``+<name>/...``); ``merge`` joins it to the layout a plan pastes.
 
 ### `cover_beacons`
 

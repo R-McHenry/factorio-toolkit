@@ -24,7 +24,17 @@ Covers (laid after the route, merged into the layout)
   A pasted pole gets exactly the wires its file lists: keep the standing poles and their wires
   in the file you paste.
 - cover_robots(layout, "logistic" | "build", standing=[roboport keys], keep_off=...) lays
-  roboports so every logistic chest (or every entity) is in a network.
+  roboports for the mode you name:
+    "logistic"  every logistic chest of the layout is in a roboport's logistic area, which
+                reaches 25 cells from the roboport's centre (50 by 50): robots fill and
+                empty it.
+    "build"     every entity of the layout is in a roboport's construction area, which
+                reaches 55 cells (110 by 110): robots build it.
+  Either way the roboports it lays join the standing ones as one network: each logistic
+  area touches the next, so a far site gets a chain of roboports, each within 50 cells of
+  the last, from one that stands. cover.layout holds the roboports laid, cover.served the
+  entities served, and cover.findings what it could not do: unserved (a target left out),
+  serves-nothing (a roboport no target needs), not-one-network (with its parts).
 - merge(layout, cover.layout) joins a cover to the layout.
 
 Beside what stands (a build pasted where things are built already)

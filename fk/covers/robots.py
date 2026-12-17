@@ -109,7 +109,30 @@ def _findings(keys_served, tkeys, nodes, ports, mode, mine, step="cover robots")
 
 def cover_robots(layout, mode=None, targets=None, *, roboport="roboport", standing=(),
                  keep_off=frozenset(), name="robots", catalog=None) -> Cover:
-    """Lay roboports for ``mode``. ``standing`` roboports are worked around and counted (Q3)."""
+    """Lay roboports so robots serve ``layout``. The cover's ``layout`` holds the roboports it
+    laid (keys ``+<name>/...``); ``merge`` joins it to the layout a plan pastes.
+
+    ``mode`` is named, one of two (Q5):
+
+    - ``"logistic"``: every logistic chest among the targets stands in a roboport's logistic
+      area, so logistic robots fill and empty it. A roboport's logistic area reaches 25 cells
+      from its centre (a square of 50 by 50).
+    - ``"build"``: every target stands in a roboport's construction area, so construction
+      robots build it. That area reaches 55 cells from the centre (110 by 110).
+
+    In either mode the roboports are one logistic network (Q7): each one's logistic area
+    touches or overlaps another's, a standing one's included. A site far from the roboports
+    that stand is reached by a chain of roboports, each within 50 cells of the last.
+
+    ``targets``: entity keys to serve (default: every entity of ``layout`` the mode serves).
+    ``roboport``: the kind to lay. ``standing``: keys of roboports in ``layout`` that are worked
+    around and counted, never moved (Q3); ``join_standing`` puts the ones a reading holds into
+    the layout and returns their keys. ``keep_off``: cells to lay nothing on (Z5).
+
+    Returns a ``Cover``: ``layout``, ``served`` (the targets served), ``networks``, and as
+    ``findings`` what it could not do (Q10): ``unserved`` a target left out, ``serves-nothing``
+    a roboport that serves no target, ``not-one-network`` with the parts.
+    """
     _mode(mode)
     cat = catalog or Catalog.load()
     if not A.is_roboport(cat, roboport):
