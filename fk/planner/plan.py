@@ -23,7 +23,8 @@ import re
 from dataclasses import dataclass
 
 __all__ = ["PlanError", "Block", "Action", "Trigger", "Wait", "Plan", "parse", "check",
-           "ACTION_WORDS", "VIEW_WORDS", "ticks_of"]
+           "ACTION_WORDS", "VIEW_WORDS", "ticks_of", "USAGE", "ON_WORDS", "split_on", "misfit",
+           "dir_of", "names_of", "unknown_names", "check_names"]
 
 def _action_words():
     """The words an action may start with (K3, K21): the keys of ``fk.game.write.ACTIONS``, then
@@ -38,6 +39,41 @@ def _action_words():
 
 VIEW_WORDS = ("read", "walk", "compare")                                                        # K21
 ACTION_WORDS = _action_words()                                                                  # K3
+
+#: the action words that take ``on SURFACE`` (K26): writes and views of a place, not the force's
+#: research, the game's time, a generic call (its own Lua names its surface) or the play's words
+ON_WORDS = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
+            "upgrade", "carry", "read", "walk", "compare")
+
+#: each action with its words as a player writes them, and the fewest words it takes after its
+#: own (K29). An action of ``ON_WORDS`` may end with ``on SURFACE`` (K26).
+USAGE = {
+    "paste": (1, "paste FILE [@X,Y] [ghosts] [force]"),
+    "place": (2, "place NAME @X,Y [DIR] [force]"),
+    "remove": (1, "remove X0,Y0,X1,Y1  or  remove --dropped FILE [@X,Y] [--of NAME]"),
+    "decon": (1, "decon X0,Y0,X1,Y1  or  decon --dropped FILE [@X,Y] [--of NAME]"),
+    "game": (1, "game LUA  or  game --file NAME [WORD ...]"),
+    "turn": (3, "turn @X,Y NAME DIR"),
+    "recipe": (3, "recipe @X,Y MACHINE RECIPE"),
+    "request": (2, "request @X,Y NAME [ITEM=COUNT ...]"),
+    "wire": (5, "wire @X,Y NAME @X,Y NAME red|green|copper"),
+    "cut": (5, "cut @X,Y NAME @X,Y NAME red|green|copper"),
+    "upgrade": (3, "upgrade @X,Y NAME TO"),
+    "research": (1, "research TECH [TECH ...]"),
+    "carry": (4, "carry ITEM COUNT in|out @X,Y [--name ENTITY] [--inventory NAME] [--slot N]"),
+    "save": (1, "save NAME"),
+    "speed": (1, "speed FACTOR"),
+    "warn": (1, 'warn "TEXT"'),
+    "stop": (0, 'stop ["REASON"]'),
+    "read": (0, "read [X0,Y0,X1,Y1]"),
+    "walk": (1, "walk NET [X0,Y0,X1,Y1]"),
+    "compare": (1, "compare FILE [@X,Y] [X0,Y0,X1,Y1]"),
+}
+#: where each action's words hold a cell (``@X,Y``) that it cannot do without
+_CELLS = {"place": (1,), "turn": (0,), "recipe": (0,), "request": (0,), "upgrade": (0,),
+          "wire": (0, 2), "cut": (0, 2), "carry": (3,)}
+_FORCE_WORDS = ("force", "--force")
+_CELL = re.compile(r"@-?\d+,-?\d+")
 
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
 _ON_FORM = "on NAME [repeat TIME] when CONDITION do ACTION"
@@ -105,6 +141,131 @@ def ticks_of(text: str) -> int:
     if pos != len(text) or not text:
         raise ValueError(f"a time is like 8h, 90m, 10s or 1h30m, got {text!r}")
     return int(total)
+
+
+def split_on(word: str, args) -> tuple:
+    """(the action's words without ``on SURFACE``, SURFACE or None) (K26)."""
+    args = list(args)
+    if word in ON_WORDS and "on" in args[:-1]:
+        i = len(args) - 1 - args[::-1].index("on")
+        if i < len(args) - 1:
+            return args[:i] + args[i + 2:], args[i + 1]
+    return args, None
+
+
+def dir_of(word) -> int:
+    """A direction as an action reads it (K30): ``N``, ``E``, ``S``, ``W`` (and the points
+    between, ``NNE`` ... ``NNW``) as a layout writes them, or the game's number (``0``, ``4``,
+    ``8``, ``12``)."""
+    from ..layout.text import DIR_NAMES
+    w = str(word).upper()
+    if w in DIR_NAMES:
+        return DIR_NAMES.index(w)
+    try:
+        d = int(w)
+    except ValueError:
+        d = -1
+    if not 0 <= d < 16:
+        raise ValueError(f"a direction is N, E, S or W (or 0, 4, 8, 12), got {word!r}")
+    return d
+
+
+def _own_words(word: str, args) -> list:
+    """An action's words as its call reads them: without ``on SURFACE`` and, for a place, the
+    ``force`` word."""
+    args = split_on(word, args)[0]
+    if word == "place":
+        args = [a for a in args if a not in _FORCE_WORDS]
+    return args
+
+
+def misfit(word: str, args) -> tuple | None:
+    """Why an action's words do not fit it, as ``(what is wrong, the action with its words)``,
+    or None (K29, K30): fewer words than the action takes, a word that is no cell where it
+    takes one, a word that is no direction where it takes one."""
+    # TEST: K29 tests/test_runner_pass_plan.py each action short of its words is refused
+    if word not in USAGE:
+        return None
+    least, usage = USAGE[word]
+    own = _own_words(word, args)
+    dropped = word in ("remove", "decon") and own[:1] == ["--dropped"]
+    filed = word == "game" and own[:1] == ["--file"]
+    if dropped or filed:
+        least = 2
+    if len(own) < least:
+        n = len(own)
+        return (f"{word} takes {least} word{'s' if least != 1 else ''} at least, got {n}",
+                usage)
+    for k in _CELLS.get(word, ()):
+        if not _CELL.fullmatch(own[k]):
+            return (f"{word}: a cell is written @X,Y, got {own[k]!r}", usage)
+    if word in ("place", "turn") and len(own) > 2:
+        try:
+            dir_of(own[2])
+        except ValueError as exc:
+            return (f"{word}: {exc}", usage)
+    return None
+
+
+def names_of(word: str, args) -> tuple:
+    """The game's names an action's words hold (K31), as ``(kind, name)`` rows: ``entity``,
+    ``item``, ``recipe`` or ``technology``. A quality (``iron-plate@rare``) and a wire end's
+    connector (``decider-combinator.out``) are not part of the name."""
+    own = _own_words(word, args)
+
+    def base(name):
+        return str(name).partition("@")[0]
+
+    def at(k):
+        return own[k] if len(own) > k else None
+    rows = []
+    if word == "place":
+        rows = [("entity", at(0))]
+    elif word == "turn":
+        rows = [("entity", at(1))]
+    elif word == "recipe":
+        rows = [("entity", at(1)), ("recipe", at(2))]
+    elif word == "request":
+        rows = [("entity", at(1))] + [("item", w.partition("=")[0]) for w in own[2:]]
+    elif word == "upgrade":
+        rows = [("entity", at(1)), ("entity", at(2))]
+    elif word in ("wire", "cut"):
+        rows = [("entity", (at(k) or "").partition(".")[0] or None) for k in (1, 3)]
+    elif word == "research":
+        rows = [("technology", w) for w in own]
+    elif word == "carry":
+        rows = [("item", at(0))]
+        if "--name" in own[:-1]:
+            rows.append(("entity", own[own.index("--name") + 1]))
+    return tuple((kind, base(n)) for kind, n in rows if n)
+
+
+def unknown_names(word: str, args, catalog=None) -> tuple:
+    """The names of an action's words that the game does not have (K31), in the words' order."""
+    # TEST: K31 tests/test_runner_pass_plan.py a name the game does not have is refused
+    rows = names_of(word, args)
+    if not rows:
+        return ()
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    techs = None
+    out = []
+    for kind, name in rows:
+        if kind == "entity":
+            ok = catalog.has_entity(name)
+        elif kind == "item":
+            ok = catalog.is_item(name)
+        elif kind == "recipe":
+            ok = catalog.has_recipe(name)
+        else:
+            if techs is None:
+                from ..facts import research
+                techs = research.technologies()
+            ok = name in techs
+        if not ok and name not in out:
+            out.append(name)
+    return tuple(out)
 
 
 def _time(word, line, what):
@@ -317,6 +478,9 @@ class _Parser:
             raise PlanError(line, f"{verb} takes arguments")
         if verb == "stop" and len(args) > 1:
             raise PlanError(line, 'stop takes at most a reason in quotes: stop "REASON"')
+        bad = misfit(verb, args)                    # K29, K30
+        if bad:
+            raise PlanError(line, bad[0], bad[1])
         return Action(verb, tuple(args), name, line, text)
 
     def trigger(self, words, line):
@@ -420,6 +584,25 @@ def check(plan: Plan):
             "starts when the play does, and a wait holds only what follows it in a [ ] block",
             f"[ {w.text}, ACTION ] with what it holds after it; where the play ends is an "
             "`end TIME` line")
+
+
+def _actions(item):
+    if isinstance(item, Action):
+        yield item
+    elif isinstance(item, Block):
+        for x in item.items:
+            yield from _actions(x)
+    elif isinstance(item, Trigger):
+        yield from _actions(item.do)
+
+
+def check_names(plan: Plan, catalog=None):
+    """Refuse a plan one of whose actions names an entity, item, recipe or technology the game
+    does not have (K31), before anything runs: ``PlanError`` with the line and the name."""
+    for a in _actions(plan.body):
+        bad = unknown_names(a.word, a.args, catalog)
+        if bad:
+            raise PlanError(a.line, f"nothing in the game is named {bad[0]!r}")
 
 
 # TEST: K1 two statements on following lines start together

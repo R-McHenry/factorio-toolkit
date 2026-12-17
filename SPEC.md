@@ -710,13 +710,16 @@ commands on the live game (K17).
 - **K5.** A wait (`when`, `at`) that nothing waits on, one not followed by an item in a `[ ]`
   block directly or through the blocks between, is refused before anything runs. The refusal
   names the line and what to write instead.
-- **K29.** (Proposed, runner pass.) A plan line whose action has fewer words than the action
-  takes is refused before anything runs. The refusal names the line and writes the action with
-  its words (`recipe @X,Y MACHINE RECIPE`).
-- **K30.** (Proposed, runner pass.) Where an action takes a direction it reads `N`, `E`, `S`,
-  `W` as a layout writes them, as well as `0`, `4`, `8`, `12`.
-- **K31.** (Proposed, runner pass.) An action that names an entity, item, recipe or technology
-  the game does not have is refused with the name: `nothing in the game is named 'X'`.
+- **K29.** A plan line whose action has fewer words than the action takes, or a word that is
+  no cell (`@X,Y`) where the action takes one, is refused before anything runs. The refusal
+  names the line and writes the action with its words (`recipe @X,Y MACHINE RECIPE`). A wire's
+  end is a cell and the entity on it (`wire @X,Y NAME @X,Y NAME red`), with its connector
+  after a dot where it has several (`decider-combinator.out`).
+- **K30.** Where an action takes a direction it reads `N`, `E`, `S`, `W` as a layout writes
+  them, as well as `0`, `4`, `8`, `12`; any other word there is refused as K29 has it.
+- **K31.** An action that names an entity, item, recipe or technology the game does not have is
+  refused with the name: `nothing in the game is named 'X'`. A play refuses the plan before
+  anything runs, naming the line; a command refuses before it asks for a game.
 - **K6.** The play ends at its `end` line's time (`end 8h`, `end +2h` from its start). With no
   end line it ends at the first look that finds every statement done. A `stop` action and `fk
   sim stop` end it at once.

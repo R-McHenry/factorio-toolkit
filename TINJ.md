@@ -26,6 +26,11 @@ Built:
 Built in the runner pass (each in `SPEC.md` at its id):
 
 - L5: a layout header `fkp NAME`, the version left out, reads as the current version.
+- K29, K30, K31: a plan line short of its words is refused with the action written out
+  (`fk.planner.plan.USAGE`), `place` and `turn` read `N` `E` `S` `W`, and a name the game does
+  not have is refused as `nothing in the game is named 'X'`: by a play before anything runs
+  (`check_names`), by a command before it asks for a game. `wire` and `cut` now name the entity
+  at each end (`wire @X,Y NAME @X,Y NAME red`); written with cells alone they never worked.
 
 ## The runner pass: to build
 
@@ -39,7 +44,6 @@ or the views lack is built here. Each item is in `SPEC.md` at its id, marked
 | The table | K27 | Time to the second; item and column choice, row step; an action's findings and a view's result under its line; a stopped play's reason; columns from a script. |
 | Capital columns | K27 | `scripts/capital.py` gives `columns(record)`: working and idle. |
 | `fk sim table RECORD` | K28 | The table again from a record file, with other items or columns, no game. |
-| Plan line errors | K29, K30, K31 | Too few words, N E S W as directions, a name the game does not have. thought-injector patches all three today (`factorio.py` `USAGE`, `_DIRS`, the `KeyError` message). |
 | Read and views without an area | X1, X2 | Everything the force has on the surface. |
 | Requests in a reading | X1, X2 | A requester's requests in the reading and on its inspect line. |
 | A kept reading loads through `fk.api` | X1 | `fk.game.reading.load` exists and is not exported. |

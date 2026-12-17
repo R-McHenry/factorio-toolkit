@@ -429,10 +429,20 @@ def cmd_write(word, args) -> int:
     if word in ("place", "paste") and len(rest) > 1 and "," in rest[1] \
             and not rest[1].startswith("@"):
         rest[1] = "@" + rest[1]                  # `fk place NAME X,Y` as the usage line has it
+    from .planner import plan as pplan
+    from .report import Misuse
+    bad = pplan.misfit(word, rest)              # K29, K30: before a game is asked for
+    if bad:
+        raise Misuse(bad[0], advice=f"write: fk {bad[1]}")
+    unknown = pplan.unknown_names(word, rest)   # K31
+    if unknown:
+        raise Misuse(f"nothing in the game is named {unknown[0]!r}")
     game = None if word == "warn" else _game(o)         # a warning needs no game
     try:
         r = perform(game, Action(word, tuple(rest), text=" ".join([word, *rest])),
                     base_dir=os.getcwd(), echo=print)
+    except Misuse:                              # K29-K31: said as it is
+        raise
     except (IndexError, ValueError) as exc:
         raise _misuse(f"fk {word}: the words after it do not fit: {exc}") from None
     if r is None or isinstance(r, str):
@@ -526,6 +536,7 @@ def cmd_sim(args) -> int:
         try:
             plan = pplan.parse(text)
             pplan.check(plan)
+            pplan.check_names(plan)             # K31
         except pplan.PlanError as e:
             print(f"{o.names[0]}:{e.line}: {e}")
             return MISUSE

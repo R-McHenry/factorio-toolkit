@@ -33,7 +33,9 @@ from dataclasses import dataclass, field
 
 from ..report import Misuse
 from . import conditions as C
-from .plan import (Action, Block, Plan, Trigger, Wait, VIEW_WORDS, parse as parse_plan)
+from .plan import (Action, Block, Plan, Trigger, Wait, VIEW_WORDS, ON_WORDS, split_on,
+                   parse as parse_plan)
+from . import plan as _plan
 from .record import ActionRow, IntervalRow, PlayRecord, ViewRow, INTERVAL_TICKS
 from .capital import CAPITAL_TICKS
 
@@ -540,22 +542,6 @@ def lua_args(words) -> str:
     return "local ARGS = helpers.json_to_table(" + q(json.dumps({"words": pos, "kv": kv})) + ")"
 
 
-#: the action words that take ``on SURFACE`` (K26): writes and views of a place, not the force's
-#: research, the game's time, a generic call (its own Lua names its surface) or the play's words
-ON_WORDS = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
-            "upgrade", "carry", "read", "walk", "compare")
-
-
-def split_on(word: str, args) -> tuple:
-    """(the action's words without ``on SURFACE``, SURFACE or None) (K26)."""
-    args = list(args)
-    if word in ON_WORDS and "on" in args[:-1]:
-        i = len(args) - 1 - args[::-1].index("on")
-        if i < len(args) - 1:
-            return args[:i] + args[i + 2:], args[i + 1]
-    return args, None
-
-
 def on_surface(game, surface):
     """``game`` with its writes and reads on ``surface`` instead (K26): the same game, the same
     force, the same record and log."""
@@ -590,9 +576,17 @@ def _area(word):
 def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     """One action on a game, by the words it is written with (K17): the write calls of
     ``fk.game.write.ACTIONS``, ``save``, ``speed``, ``warn``, ``stop`` and the views ``read``,
-    ``walk``, ``compare`` (K21). Returns what the call returns."""
+    ``walk``, ``compare`` (K21). Returns what the call returns. Words that do not fit the
+    action (K29, K30) and a name the game does not have (K31) are a ``Misuse``, before the game
+    is touched."""
     from ..game import read as gread, write as gwrite
     w, args = a.word, list(a.args)
+    bad = _plan.misfit(w, args)
+    if bad:
+        raise Misuse(bad[0], advice=f"write: {bad[1]}")
+    unknown = _plan.unknown_names(w, args)
+    if unknown:
+        raise Misuse(f"nothing in the game is named {unknown[0]!r}")
     args, surface = split_on(w, args)
     game = on_surface(game, surface)
 
@@ -611,8 +605,8 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
                             forced=bool({"force", "--force"} & set(args[1:])))
     if w == "place":
         pa = [v for v in args if v not in ("force", "--force")]     # `force` as for a paste
-        return gwrite.place(game, pa[0], _cell(pa[1]) if len(pa) > 1 and pa[1].startswith("@")
-                            else (0, 0), int(pa[2]) if len(pa) > 2 else 0,
+        return gwrite.place(game, pa[0], _cell(pa[1]),
+                            _plan.dir_of(pa[2]) if len(pa) > 2 else 0,      # K30
                             forced=len(pa) < len(args))
     if w == "remove":
         if args[0] == "--dropped":
@@ -645,7 +639,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
             return gwrite.lua(game, lua_args(args[2:]) + "\n" + text if args[2:] else text)
         return gwrite.lua(game, " ".join(args))
     if w == "turn":
-        return gwrite.turn(game, _cell(args[0]), args[1], int(args[2]))
+        return gwrite.turn(game, _cell(args[0]), args[1], _plan.dir_of(args[2]))    # K30
     if w == "recipe":
         return gwrite.set_recipe(game, _cell(args[0]), args[1], args[2])
     if w == "request":
@@ -653,8 +647,14 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
                                   tuple((k, int(v)) for k, _, v in (x.partition("=")
                                                                     for x in args[2:])))
     if w in ("wire", "cut"):
+        # wire @X,Y NAME @X,Y NAME COLOUR: an end is a cell and the entity on it, with its
+        # connector after a dot where it has several (decider-combinator.out)
         fn = gwrite.add_wire if w == "wire" else gwrite.cut_wire
-        return fn(game, _cell(args[0]), _cell(args[1]), args[2])
+
+        def end(cell, name):
+            n, _dot, conn = name.partition(".")
+            return (_cell(cell), n, conn) if conn else (_cell(cell), n)
+        return fn(game, end(args[0], args[1]), end(args[2], args[3]), args[4])
     if w == "upgrade":
         return gwrite.upgrade(game, _cell(args[0]), args[1], args[2])
     if w == "research":
@@ -680,17 +680,29 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         return text
     if w == "stop":
         return " ".join(args).strip('"')
+    # a view's area is an optional word (X2): without it a read and a walk take everything the
+    # force has on the surface, a comparison the layout's own box where it is pasted
     if w == "read":
-        return gread.read(game, _area(args[0]))
+        return gread.read(game, _area(args[0]) if args else None)
     if w == "walk":
         from ..game import views
-        return views.walk(gread.read(game, _area(args[1])), args[0])
+        return views.walk(gread.read(game, _area(args[1]) if len(args) > 1 else None), args[0])
     if w == "compare":
         from ..game import compare as gcompare
         from ..game import record as grecord
         from ..layout import load
-        x, y = at(1)
-        return gcompare.compare(gread.read(game, _area(args[2])), load(path(args[0])),
+        rest = list(args[1:])
+        x, y = _cell(rest.pop(0)) if rest and rest[0].startswith("@") else (0, 0)
+        lay = load(path(args[0]))
+        if rest:
+            area = _area(rest[0])
+        else:
+            from ..facts.catalog import Catalog
+            box = lay.box(Catalog.load())
+            if box is None:
+                raise Misuse(f"{args[0]} has no entities to compare")
+            area = (box[0] + x, box[1] + y, box[2] + x, box[3] + y)
+        return gcompare.compare(gread.read(game, area), lay,
                                 at=(x, y, 0), record=grecord.load(game.folder).on(game.surface))
     raise ValueError(f"{w}: not an action word")
 
@@ -754,6 +766,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     from . import record as rec
     if isinstance(plan, str):
         plan = parse_plan(plan)
+    _plan.check_names(plan)                     # K31: before anything runs
     folder = folder or game.folder
     say = echo or (lambda _l: None)
     resumed = None

@@ -1,0 +1,148 @@
+"""Plan lines that do not fit (K29, K30, K31), as a plan refuses them before anything runs and as
+a command refuses them before a game is asked for (K17). No game: ``tests._fake_planner``.
+"""
+import contextlib
+import io
+import unittest
+
+from fk import cli
+from fk.planner import plan as P
+from fk.planner.plan import Action
+from fk.planner.play import perform, play
+from fk.report import Misuse
+from tests import _fake_link as F
+from tests._fake_planner import FakePlanner
+
+
+def refused(test, text):
+    with test.assertRaises(P.PlanError) as cm:
+        P.parse(text)
+    return cm.exception
+
+
+def do(game, words):
+    w = words.split()
+    return perform(game, Action(w[0], tuple(w[1:]), text=words))
+
+
+class FewWordsTest(unittest.TestCase):
+    def test_K29_a_line_short_of_its_words_is_refused_with_the_action_written_out(self):
+        """K29: fewer words than the action takes: the line, and the action with its words."""
+        e = refused(self, "save a\nrecipe @3,4 assembling-machine-1\n")
+        self.assertEqual(e.line, 2)
+        self.assertEqual(e.advice, "recipe @X,Y MACHINE RECIPE")
+        self.assertIn("recipe takes 3 words at least, got 2", str(e))
+        for line, usage in (("turn @0,0 inserter", "turn @X,Y NAME DIR"),
+                            ("carry coal 5 in", "carry ITEM COUNT in|out @X,Y"),
+                            ("upgrade @0,0 inserter", "upgrade @X,Y NAME TO"),
+                            ("request @0,0", "request @X,Y NAME"),
+                            ("place iron-chest", "place NAME @X,Y"),
+                            ("wire @0,0 @1,0 red", "wire @X,Y NAME @X,Y NAME"),
+                            ("remove --dropped", "remove --dropped FILE"),
+                            ("research", "research TECH")):
+            self.assertIn(usage, refused(self, line).advice, line)
+
+    def test_K29_every_action_word_has_its_words(self):
+        """K29: no action word is without the line that writes it."""
+        for w in P.ACTION_WORDS + P.VIEW_WORDS:
+            self.assertTrue(P.USAGE[w][1].startswith(w), w)
+
+    def test_K29_a_word_that_is_no_cell_where_the_action_takes_one(self):
+        """K29: `place NAME 3,4` is not laid at 0,0: the cell is written @X,Y."""
+        e = refused(self, "place iron-chest 3,4")
+        self.assertIn("a cell is written @X,Y, got '3,4'", str(e))
+
+    def test_K29_K17_a_command_short_of_its_words_is_refused_before_a_game_is_asked_for(self):
+        """K29 K17: the command says the action with its words, and needs no game to say it."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["recipe", "@3,4", "assembling-machine-1", "--folder", "no-such"])
+        self.assertEqual(code, cli.MISUSE)
+        self.assertIn("fk recipe: recipe takes 3 words at least, got 2", out.getvalue())
+        self.assertIn("write: fk recipe @X,Y MACHINE RECIPE", out.getvalue())
+
+    def test_K29_a_view_without_its_area_fits(self):
+        """K29 X2: a view's area is an optional word, so `read` alone is a whole line."""
+        p = P.parse("read\nwalk iron\ncompare a.fkp\n")
+        self.assertEqual([a.args for a in p.body.items], [(), ("iron",), ("a.fkp",)])
+
+
+class DirectionTest(unittest.TestCase):
+    def test_K30_a_direction_reads_as_a_layout_writes_it_or_as_the_game_numbers_it(self):
+        """K30: N E S W are 0 4 8 12."""
+        self.assertEqual([P.dir_of(w) for w in ("N", "E", "S", "W", "0", "4", "8", "12", "e")],
+                         [0, 4, 8, 12, 0, 4, 8, 12, 4])
+        with self.assertRaises(ValueError):
+            P.dir_of("up")
+
+    def test_K30_place_and_turn_take_a_letter(self):
+        """K30: `place NAME @X,Y E` and `turn @X,Y NAME S` reach the game as 4 and 8."""
+        g = FakePlanner()
+        self.addCleanup(g.cleanup)
+        do(g, "place inserter @3,4 E")
+        self.assertIn("direction = 4,", g.sent_of("place")[-1])
+        do(g, "turn @3,4 inserter S")
+        self.assertEqual(F.ops_in(g.sent_of("edit")[-1])[0]["d"], 8)
+
+    def test_K30_a_word_that_is_no_direction_is_refused_before_anything_runs(self):
+        """K30 K29: the refusal names the line and says what a direction is."""
+        e = refused(self, "turn @0,0 inserter left")
+        self.assertIn("a direction is N, E, S or W", str(e))
+
+
+class UnknownNameTest(unittest.TestCase):
+    def test_K31_an_action_naming_what_the_game_does_not_have_is_refused_with_the_name(self):
+        """K31: entity, item, recipe and technology names are each looked up."""
+        g = FakePlanner()
+        self.addCleanup(g.cleanup)
+        for words, name in (("place req @0,0", "req"),
+                            ("recipe @0,0 assembling-machine-1 gears", "gears"),
+                            ("request @0,0 requester-chest stone=80 stones=2", "stones"),
+                            ("upgrade @0,0 inserter quick-inserter", "quick-inserter"),
+                            ("research automaton", "automaton"),
+                            ("carry cole 5 in @0,0", "cole"),
+                            ("carry coal 5 in @0,0 --name furnace", "furnace")):
+            with self.assertRaises(Misuse, msg=words) as cm:
+                do(g, words)
+            self.assertEqual(str(cm.exception), f"nothing in the game is named {name!r}", words)
+        self.assertEqual(g.sent, [], "a refused action sent the game something")
+
+    def test_K31_a_quality_is_not_part_of_a_name(self):
+        """K31 M35: `iron-plate@rare` is the item iron-plate."""
+        self.assertEqual(P.unknown_names("carry", ["iron-plate@rare", "5", "in", "@0,0"]), ())
+        self.assertEqual(P.unknown_names("request", ["@0,0", "requester-chest", "stone@rare=4"]),
+                         ())
+
+    def test_K31_a_play_refuses_the_plan_before_anything_runs(self):
+        """K31: the line and the name, and the game is not touched."""
+        g = FakePlanner()
+        self.addCleanup(g.cleanup)
+        with self.assertRaises(P.PlanError) as cm:
+            play("warn hi\n[ at +1m, research automaton ]\n", g)
+        self.assertEqual(cm.exception.line, 2)
+        self.assertIn("nothing in the game is named 'automaton'", str(cm.exception))
+        self.assertEqual(g.sent, [])
+
+    def test_K31_K17_a_command_says_the_name(self):
+        """K31 K17: `fk place req 3,4` is answered with the name, with no game."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["place", "req", "3,4", "--folder", "no-such"])
+        self.assertEqual(code, cli.MISUSE)
+        self.assertEqual(out.getvalue().strip(), "fk place: nothing in the game is named 'req'")
+
+
+class WireEndTest(unittest.TestCase):
+    def test_K17_a_wire_names_the_entity_at_each_end(self):
+        """K17 X13: `wire @X,Y NAME @X,Y NAME COLOUR`, a connector after a dot."""
+        g = FakePlanner()
+        self.addCleanup(g.cleanup)
+        do(g, "wire @0,0 decider-combinator.out @3,0 small-lamp red")
+        op = F.ops_in(g.sent_of("edit")[-1])[0]
+        self.assertEqual((op["name"], op["conn"], op["name2"], op["conn2"]),
+                         ("decider-combinator", "combinator_output_red", "small-lamp",
+                          "circuit_red"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -5177,3 +5177,17 @@ stored layout at the stated round: hourglass-24to24 alone (stated 3); not re-mea
 
 Suite: 2003 tests OK, 57 skipped, 1 expected failure (H4 host alone). Test map, API doc
 regenerated; promises 267 placed, 0 stubs. [Pass 65]
+
+## The runner pass (branch `tinj`)
+
+Decisions made where the spec was silent, by promise:
+
+- K29: the fewest words of each action and the line that writes it are one table,
+  `fk.planner.plan.USAGE`; `misfit` reads it for the parser, for `perform` and for the command
+  line, so a plan and a command are refused in the same words. A cell that is not written
+  `@X,Y` is refused with it (`place NAME 3,4` used to lay at 0,0).
+- K29: `wire` and `cut` as plan lines passed two cells to a call that takes a cell and a name
+  at each end, so they failed on any use. Their words are now `@X,Y NAME @X,Y NAME COLOUR`.
+- K31: names are looked up in the catalog and in the research facts. `parse` stays free of the
+  catalog (a plan's text can be read without it); `check_names` is the lookup, called by
+  `play` before anything runs, by `fk sim play` (so `--check` says it) and by `perform`.
