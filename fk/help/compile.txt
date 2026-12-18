@@ -21,6 +21,10 @@ Options
 Covers (placed after the route, merged into the layout)
 - place_poles(layout, pole="medium-electric-pole", standing=[keys of poles in the layout],
   keep_off=...) places poles so everything on the grid is powered and joined to the standing ones.
+  A pole's supply area is a square. Its wire reach is round: two poles join when the straight
+  line between them is no longer than the shorter of their wire reaches, so medium poles
+  (reach 9) join 9 cells apart along a row and 6 across with 6 down (8.5), and do not join 7
+  across with 7 down (9.9).
   A pasted pole gets exactly the wires its file lists: keep the standing poles and their wires
   in the file you paste.
 - place_roboports(layout, "logistic" | "construction", standing=[roboport keys], keep_off=...)
@@ -30,11 +34,15 @@ Covers (placed after the route, merged into the layout)
                     fill and empty it.
     "construction"  every entity of the layout is in a roboport's construction area, which
                     reaches 55 cells (110 by 110): robots construct it.
+  Both areas are squares, so a roboport's distance to a cell or to another roboport is the
+  larger of the x and y differences, not the straight line: a chest 25 east and 25 south of
+  a roboport is in its logistic area.
   Either way the roboports it places join the standing ones as one network: each logistic
   area touches the next, so a far site gets a chain of roboports, each within 50 cells of
-  the last, from one that stands. cover.layout holds the roboports placed, cover.served the
-  entities served, and cover.findings what it could not do: unserved (a target left out),
-  serves-nothing (a roboport no target needs), not-one-network (with its parts).
+  the last by that measure, from one that stands. cover.layout holds the roboports placed,
+  cover.served the entities served, and cover.findings what it could not do: unserved (a
+  target left out), serves-nothing (a roboport no target needs), not-one-network (with its
+  parts).
   Placing is all it does. The roboports are in the game once the layout is pasted, as
   ghosts; robots construct a ghost that is in the construction area of a roboport already
   built and powered, so a chain is built outward from the one that stands, each roboport
