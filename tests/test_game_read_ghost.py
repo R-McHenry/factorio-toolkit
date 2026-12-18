@@ -3,7 +3,7 @@
 A paste with ghosts over a belt turned another way pastes a ghost and orders the old belt out: one
 place holds two rows of one name, a ghost and an entity ordered out, and in a staged plan both
 may carry the toolkit's key in their tags. The reading lists both, each with its own state and
-its own blueprint fields, and never refuses a state the game can be in (X1). Two builds' pieces
+its own blueprint fields, and never refuses a state the game can be in (X1). Two compiles' pieces
 carrying one key at two cells read as well.
 """
 import unittest

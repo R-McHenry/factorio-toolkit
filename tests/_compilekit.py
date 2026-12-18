@@ -1,4 +1,4 @@
-"""Helpers for the build-level tests: a tiny design and scripts, written into temp folders."""
+"""Helpers for the compile-level tests: a tiny design and scripts, written into temp folders."""
 import os
 
 SRC = '''
@@ -49,10 +49,10 @@ def script(folder, body, src=SRC, name="s.fk"):
     """Write the design and a script over it; return the script path."""
     sp = write(folder, name, src)
     head = f"SRC = {sp!r}\nOUTD = {os.path.join(folder, 'o')!r}\n"
-    return write(folder, "build_s.py", head + body)
+    return write(folder, "make_s.py", head + body)
 
 
-#: a second pair of ends and a second net, so a build has two nets
+#: a second pair of ends and a second net, so a compile has two nets
 SRC2 = SRC + '''
 c = Src<item=iron-plate> @(0, 4)
 e = Dst<item=iron-plate> @(8, 4)
@@ -61,8 +61,8 @@ net m: c.take rate=0.5/s -> e.fill rate=0.5/s
 
 
 def run(folder, body, out="out", src=SRC, name="s.fk", **kw):
-    """Write the design and the script, run it as ``fk build`` does; (BuildResult, echoed lines)."""
-    from fk.build import context
+    """Write the design and the script, run it as ``fk compile`` does; (CompileResult, echoed lines)."""
+    from fk.compile import context
     lines = []
     sp = script(folder, body, src=src, name=name)
     res = context.run_script(sp, os.path.join(folder, out), echo=lines.append, **kw)

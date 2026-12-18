@@ -1,7 +1,7 @@
-"""Build-script promises no test named before (tests pass 26): B2 (a build reads source files
+"""Make-script promises no test named before (tests pass 26): B2 (a compile reads source files
 only and makes no game call), T1 (a core promise holds whatever the script does), M15 (which
 modules are routed and stored as one is the script's choice) and B14 (a patch is applied again
-on every build and names its target by its module cell and the kind it expects).
+on every compile and names its target by its module cell and the kind it expects).
 """
 import builtins
 import os
@@ -12,13 +12,13 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tests import _buildkit as K
+from tests import _compilekit as K
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class _Watch:
-    """Every way a build could reach a game, watched: a socket connection, a process started,
+    """Every way a compile could reach a game, watched: a socket connection, a process started,
     a file opened. A connection or a process raises; the files are listed."""
 
     def __init__(self):
@@ -30,11 +30,11 @@ class _Watch:
 
         def connect(sock, addr, *a, **k):
             watch.connects.append(addr)
-            raise AssertionError(f"B2: a build connected to {addr}")
+            raise AssertionError(f"B2: a compile connected to {addr}")
 
         def popen(*a, **k):
             watch.processes.append(a[0] if a else k.get("args"))
-            raise AssertionError(f"B2: a build started {a[0] if a else k.get('args')}")
+            raise AssertionError(f"B2: a compile started {a[0] if a else k.get('args')}")
 
         def opener(file, mode="r", *a, **k):
             if isinstance(file, (str, bytes, os.PathLike)):
@@ -62,8 +62,8 @@ GAME_PLACES = (os.path.join(ROOT, ".game"), os.path.expandvars(r"%APPDATA%\Facto
                r"C:\Program Files (x86)\Steam")
 
 
-class BuildMakesNoGameCall(unittest.TestCase):
-    """B2: a build script reads source files only; it never reads or writes a real game."""
+class CompileMakesNoGameCall(unittest.TestCase):
+    """B2: a make script reads source files only; it never reads or writes a real game."""
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fk-b2-")
@@ -75,15 +75,15 @@ class BuildMakesNoGameCall(unittest.TestCase):
         for path, mode in watch.opened:
             low = path.lower()
             self.assertFalse(any(low.startswith(g.lower()) for g in GAME_PLACES if g),
-                             f"B2: the build opened {path}")
-            self.assertFalse(low.endswith((".zip", ".dat")), f"B2: the build opened {path}")
+                             f"B2: the compile opened {path}")
+            self.assertFalse(low.endswith((".zip", ".dat")), f"B2: the compile opened {path}")
             if "r" in mode and "+" not in mode and not any(c in mode for c in "wa"):
                 # what it reads: its source, the shipped library and facts, its own store
                 ok = (low.startswith(self.dir.lower()) or low.startswith(os.path.join(
                     ROOT, "fk").lower()) or low.endswith((".py", ".pyc")))
-                self.assertTrue(ok, f"B2: the build read {path}")
+                self.assertTrue(ok, f"B2: the compile read {path}")
 
-    def test_B2_a_script_build_makes_no_game_call_and_reads_only_source(self):
+    def test_B2_a_script_compile_makes_no_game_call_and_reads_only_source(self):
         with _Watch() as w:
             res, _lines = K.run(self.dir, K.FULL)
         self.assertEqual((w.connects, w.processes), ([], []))
@@ -91,8 +91,8 @@ class BuildMakesNoGameCall(unittest.TestCase):
         self.assertIsNotNone(res.verdict)
         self.check_reads(w)
 
-    def test_B2_the_default_build_makes_no_game_call(self):
-        from fk.build import context
+    def test_B2_the_default_compile_makes_no_game_call(self):
+        from fk.compile import context
         src = K.write(self.dir, "f.fk", K.SRC)
         with _Watch() as w:
             res = context.run_script(src, os.path.join(self.dir, "out"), echo=lambda _l: None,
@@ -102,8 +102,8 @@ class BuildMakesNoGameCall(unittest.TestCase):
         self.assertTrue(res.verdict.complete, res.verdict.line())
         self.check_reads(w)
 
-    def test_B2_a_build_runs_with_no_game_installed(self):
-        """With no game on the path and none named, a build completes as before."""
+    def test_B2_a_compile_runs_with_no_game_installed(self):
+        """With no game on the path and none named, a compile completes as before."""
         env = {k: v for k, v in os.environ.items() if k not in ("FK_FACTORIO", "FK_LIVE")}
         with mock.patch.dict(os.environ, env, clear=True), \
                 mock.patch("fk.game.server.STEAM_EXE", os.path.join(self.dir, "none.exe")):
@@ -134,7 +134,7 @@ class CorePromisesHoldWhateverTheScriptDoes(unittest.TestCase):
         return K.read(self.dir, "out", "findings.txt")
 
     def test_T1_J5_a_script_that_calls_its_own_judge_still_ends_short(self):
-        """The script never calls the toolkit's judge and prints its own "complete": the build
+        """The script never calls the toolkit's judge and prints its own "complete": the compile
         is judged at the end, and the verdict is short."""
         body = '''
 from fk.api import *
@@ -256,7 +256,7 @@ write_layout(r.layout, os.path.join(out_dir(OUTD), "lay.fkp"))
 
 
 class UnitsAreTheScriptsChoice(unittest.TestCase):
-    """M15: which modules are routed and stored as one is the build script's choice."""
+    """M15: which modules are routed and stored as one is the make script's choice."""
 
     SRC = '''
 module U box (0, 0) (8, 0) {
@@ -307,7 +307,7 @@ net m: c.take rate=1/s -> e.fill rate=1/s
         self.assertEqual(uk["u"].nets, ("u/n",))
 
     def test_M15_a_chosen_unit_is_stored_as_one_and_taken_from_the_store(self):
-        from fk.build.store import Store
+        from fk.compile.store import Store
 
         class Counting(Store):
             def __init__(self, root):
@@ -344,8 +344,8 @@ net m: c.take rate=1/s -> e.fill rate=1/s
             self.assertTrue(judge(self.d, r.layout, self.t, routed=r).verdict.complete, units)
 
 
-class PatchesOnEveryBuild(unittest.TestCase):
-    """B14: a patch is script code placed after a named step, applied again on every build. It
+class PatchesOnEveryCompile(unittest.TestCase):
+    """B14: a patch is script code placed after a named step, applied again on every compile. It
     names its target by its cell relative to the enclosing module, with the kind it expects."""
 
     SRC = K.SRC.replace("a = Src<item=iron-plate> @(0, 0)\nb = Dst<item=iron-plate> @(8, 0)\n"
@@ -379,7 +379,7 @@ write_layout(p.layout, os.path.join(out_dir(OUTD), "lay.fkp"))
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def build(self, expect="transport-belt", **kw):
+    def compile(self, expect="transport-belt", **kw):
         from fk.layout import text
         res, lines = K.run(self.dir, f"EXPECT = {expect!r}\n" + self.BODY, src=self.SRC, **kw)
         return res, lines, text.load(res.written[-1])
@@ -389,7 +389,7 @@ write_layout(p.layout, os.path.join(out_dir(OUTD), "lay.fkp"))
                 if e.attr("patch") == "faster"]
 
     def test_B14_the_target_is_its_cell_in_the_enclosing_module(self):
-        res, _l, lay = self.build()
+        res, _l, lay = self.compile()
         got = self.patched(lay)
         self.assertEqual(len(got), 1)
         (x, y), name = got[0]
@@ -404,18 +404,18 @@ write_layout(p.layout, os.path.join(out_dir(OUTD), "lay.fkp"))
         self.assertIn("patch-miss", [f.code for f in res.findings])
 
     def test_B14_the_patch_may_expect_the_kind_by_type(self):
-        _res, _l, lay = self.build(expect="transport-belt")
+        _res, _l, lay = self.compile(expect="transport-belt")
         self.assertEqual(len(self.patched(lay)), 1)
         res, _lines = K.run(self.dir, "EXPECT = 'underground-belt'\n" + self.BODY, src=self.SRC)
         self.assertIn("patch-miss", [f.code for f in res.findings])
 
-    def test_B14_the_patch_is_applied_again_on_every_build(self):
-        _r1, _l1, first = self.build()
-        r2, _l2, second = self.build()                 # the same out folder: the store is warm
+    def test_B14_the_patch_is_applied_again_on_every_compile(self):
+        _r1, _l1, first = self.compile()
+        r2, _l2, second = self.compile()                 # the same out folder: the store is warm
         self.assertEqual(self.patched(first), self.patched(second))
         self.assertTrue(self.patched(second))
         self.assertIn("patch", [s[0] for s in r2.steps])
-        r3, _l3, third = self.build(fresh=True)        # and from nothing
+        r3, _l3, third = self.compile(fresh=True)        # and from nothing
         self.assertEqual(self.patched(third), self.patched(first))
 
 

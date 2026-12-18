@@ -439,7 +439,7 @@ def shared_port_lane(flat, key):
     if port is None or port.right is not None or port.dir != "in" or not pairs:
         return None
     if not any(e == key for n in flat.nets.values() for e, _i in n.consumers):
-        return None     # an open port (a module built alone): what comes in is not the build's
+        return None     # an open port (a module built alone): what comes in is not the compile's
     for a, b in pairs.values():
         for n, side in ((a, "L"), (b, "R")):
             if n in flat.nets and any(e == key for e, _i in flat.nets[n].drivers):

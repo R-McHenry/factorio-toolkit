@@ -1,9 +1,9 @@
-"""The judge as calls: a whole build, one unit, one net; and the ends (J1-J7, A7, A8, B9, E1).
+"""The judge as calls: a whole compile, one unit, one net; and the ends (J1-J7, A7, A8, B9, E1).
 
 One judge grades every route, on three things (J1): every driver reaches every consumer as the
 net's reach mode asks; nothing leaks; and the net's asks are met (A4, with the one tolerance of
 ``fk.config.met``, A7). A net with no route is reported with a reason, never raised (J2). The
-judge never stops a build (J6).
+judge never stops a compile (J6).
 
 The pipeline: the flat design (``flat.flatten``: nets joined at their ports, each connection
 resolved to cells or an edge, each with its figure from the ask table) -> the carrier graph of

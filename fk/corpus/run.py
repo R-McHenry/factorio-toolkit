@@ -117,7 +117,7 @@ def _one(e, oracle, factorio, research=None):
     from .. import api
     research = research or e.research
     api.force(research=research)
-    from ..build.context import run_script
+    from ..compile.context import run_script
     from ..layout import text as ltext
     from ..oracle.oracle import adopt
     findings = []
@@ -127,11 +127,11 @@ def _one(e, oracle, factorio, research=None):
     rnd = None
     if e.script:
         with tempfile.TemporaryDirectory() as out:
-            built = run_script(e.script, out, echo=lambda _l: None, research=research)
-            layout = adopt(design, ltext.load(built.written[-1])) if built.written else None
-        complete = bool(built.verdict and built.verdict.complete)
+            compiled = run_script(e.script, out, echo=lambda _l: None, research=research)
+            layout = adopt(design, ltext.load(compiled.written[-1])) if compiled.written else None
+        complete = bool(compiled.verdict and compiled.verdict.complete)
         rnd = e.round if complete else None
-        findings.extend(built.findings)
+        findings.extend(compiled.findings)
         if layout is not None:
             judged = api.judge(design, layout, table)
     else:
@@ -143,7 +143,7 @@ def _one(e, oracle, factorio, research=None):
     if not complete:
         findings.append(Finding("not-complete", e.name, "the design does not route complete in "
                                 f"any of the {len(ROUNDS)} rounds" if not e.script else
-                                "the build does not end complete", step="corpus"))
+                                "the compile does not end complete", step="corpus"))
     shares, gaps, version, sushi, steady, refused = (), (), "", (), None, None
     fell, rose, generated = (), (), ()
     if oracle and layout is not None:

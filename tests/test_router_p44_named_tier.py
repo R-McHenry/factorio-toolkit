@@ -2,7 +2,7 @@
 
 The owner: "the script names one tier: width follows from that tier and the ask; a faster tier is
 only ever the script's choice; corpus round 4 is redefined". ``Effort.tier`` is one belt's name
-for a build, a module or a net; the router places every new piece of the net at it (the lowest
+for a compile, a module or a net; the router places every new piece of the net at it (the lowest
 where none is named), reckons the width from it, and places undergrounds of it. A list is refused.
 A named tier below the net's standing tier: the new pieces are placed at the named tier and the row
 names both (card 0033, ``tests/test_router_p40_tier_floor.py``). Round 4 of the corpus names red. Also the

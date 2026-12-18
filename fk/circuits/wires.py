@@ -4,7 +4,7 @@
 connector of a named entity of the module's Literal, or a wire port; a wire reaches into another
 module only through its wire port (Y4, M14). Wires that meet at a wire port are one network.
 Which signals share a wire is the player's choice: signals from several drivers add, and the
-build says which wires have more than one driver (Y6).
+compile says which wires have more than one driver (Y6).
 """
 from __future__ import annotations
 

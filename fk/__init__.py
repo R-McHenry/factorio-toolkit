@@ -3,7 +3,7 @@
 ``SPEC.md`` is the design (D1): every promise has an id (D2), and the code that keeps a promise
 names the id where it keeps it. ``tools/promises.py`` lists each id with its places.
 
-The packages, in the order data moves through a build:
+The packages, in the order data moves through a compile:
 
 - ``fk.geom``      cells, steps, edges, boxes, coordinate systems, the game boundary (part 2)
 - ``fk.facts``     what the game's own data says: sizes, recipes, rates, reaches (F2, Q9)
@@ -17,14 +17,14 @@ The packages, in the order data moves through a build:
 - ``fk.covers``    power poles, roboports, beacons (part 16)
 - ``fk.circuits``  signals, wires, placing wires, copper wires (part 19)
 - ``fk.terrain``   the ground as data (part 20)
-- ``fk.build``     the steps, the run context, stores, patches, the default build (parts 9, 10)
+- ``fk.compile``     the steps, the run context, stores, patches, the default compile (parts 9, 10)
 - ``fk.oracle``    a private game that tests a layout (O1-O7)
 - ``fk.corpus``    the measure of the router (part 12)
 - ``fk.picture``   a layout drawn as the game draws it (part 14)
 - ``fk.game``      reading and writing a game (part 18)
 - ``fk.planner``   plans, plays, the planner game, records, the ratio calculator (part 15)
 - ``fk.library``   the ``.fk`` source shipped with the toolkit (M29)
-- ``fk.api``       the one list of what a build script may use (B18)
+- ``fk.api``       the one list of what a make script may use (B18)
 - ``fk.cli``       the command line: prints what the functions return (B7)
 """
 __version__ = "0.1.0"

@@ -402,7 +402,7 @@ class Verdicts(unittest.TestCase):
                         (4, "limited by setting"), (5, "unresolved")):
             self.assertIn(f"{n} {word}", line)
 
-    def test_J5_a_judged_build_ends_with_its_verdict_line(self):
+    def test_J5_a_judged_compile_ends_with_its_verdict_line(self):
         d = one("2/s")
         j = judge(d, lay(standing(d), LINE))
         self.assertEqual(j.lines[-1], j.verdict.line())

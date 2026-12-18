@@ -3,8 +3,8 @@
 A line the parser refuses says the line to write instead (M4): every :class:`FkSyntaxError`
 carries ``advice``. The words of older forms are refused that way: a ``size WxH`` (write the
 ``box``), a core machine, row or bus kind (import it from the library, M6, M29), ``lanes``,
-``width`` and ``lane`` on a net (asked in the build script, H3, P2), a ``cover`` or ``copper``
-line (covers are build steps, M31; a power net is ``power``, M26), ``when`` on a net or an
+``width`` and ``lane`` on a net (asked in the make script, H3, P2), a ``cover`` or ``copper``
+line (covers are compile steps, M31; a power net is ``power``, M26), ``when`` on a net or an
 instance (a wire is written, Y5), ``n=auto`` (the toolkit never picks a value, M11).
 
 The grammar is in :mod:`fk.lang.syntax`. Newlines end a statement where the statement could end:
@@ -32,36 +32,36 @@ _KIND_ADVICE = ("import it from the library: `import {k} from \"machines.fk\"`, 
 #: the words of statements that older forms had, and the line to write instead (M4)
 OLD_WORDS = {
     "size": "module Name box (0, 0) (W-1, H-1)   (an area is a box or a shape about the origin, G25)",
-    "cover": "covers are build steps (M31); a power net is `power name: a.port -> b.port` (M26)",
+    "cover": "covers are compile steps (M31); a power net is `power name: a.port -> b.port` (M26)",
     "copper": "`power name: a.port -> b.port` for a switch (M26); poles are placed by the power cover",
-    "robots": "covers are build steps (M31): call the robot cover in the build script",
-    "lanes": "ask lanes in the build script; in source a net is `net name: a.out -> b.in`",
-    "width": "a net's width is asked in the build script (H3, P2)",
-    "lane": "a lane is written on a port's side, `@wL` (G14); a net's lane is asked in the build script",
+    "robots": "covers are compile steps (M31): call the robot cover in the make script",
+    "lanes": "ask lanes in the make script; in source a net is `net name: a.out -> b.in`",
+    "width": "a net's width is asked in the make script (H3, P2)",
+    "lane": "a lane is written on a port's side, `@wL` (G14); a net's lane is asked in the make script",
     "when": "write the wire and a `set` (Y5): `wire w red: a.out -> b.in` and `set b: ...`",
-    "assert": "ask in the build script (a check on the result), not in source",
-    "bundle": "name the nets one by one; grouping is the build script's",
-    "settings": "router settings are given to the router in the build script (P2)",
-    "ladder": "router settings are given to the router in the build script (P2)",
+    "assert": "ask in the make script (a check on the result), not in source",
+    "bundle": "name the nets one by one; grouping is the make script's",
+    "settings": "router settings are given to the router in the make script (P2)",
+    "ladder": "router settings are given to the router in the make script (P2)",
     "state": "write the wires and `set` lines the behaviour needs (Y5, Y8)",
     "require": "write the wires and `set` lines the behaviour needs (Y5, Y8)",
-    "expect": "check in the build script, not in source",
+    "expect": "check in the make script, not in source",
     "cycle": "write the wires and `set` lines the behaviour needs (Y5, Y8)",
-    "fails": "check in the build script, not in source",
-    "within": "a route's area is the build script's choice",
-    "avoid": "a route's area is the build script's choice",
+    "fails": "check in the make script, not in source",
+    "within": "a route's area is the make script's choice",
+    "avoid": "a route's area is the make script's choice",
 }
 _NET_OLD = {"items": "the items come from the ports; give them on the ports",
-            "width": "a net's width is asked in the build script (H3, P2)",
+            "width": "a net's width is asked in the make script (H3, P2)",
             "lane": "a lane is written on a port's side, `@wL` (G14)",
-            "lanes": "ask lanes in the build script (H3)",
+            "lanes": "ask lanes in the make script (H3)",
             "when": "write the wire and a `set` (Y5)",
-            "straight": "ask it of the router in the build script (P2)",
-            "split": "ask it in the build script (H3)",
-            "accept": "ask it of the router in the build script (P2)",
+            "straight": "ask it of the router in the make script (P2)",
+            "split": "ask it in the make script (H3)",
+            "accept": "ask it of the router in the make script (P2)",
             "each": "write one net with `[*]` ends, `net n: a[*].out -> b[*].in` (M22)",
-            "within": "a route's area is the build script's choice",
-            "avoid": "a route's area is the build script's choice"}
+            "within": "a route's area is the make script's choice",
+            "avoid": "a route's area is the make script's choice"}
 
 _STATEMENT_WORDS = ("port", "net", "power", "signal", "wire", "set", "seed", "unroute", "data")
 _FILE_WORDS = ("import", "kind", "module", "param")
@@ -381,7 +381,7 @@ class _Parser:
                 val = self.value(key if key == "rate" else None)
                 if key == "n" and isinstance(val, syntax.Word) and val.text == "auto":
                     self.err(vt, "n=auto: the toolkit never picks a value (M11)",
-                             "n=COUNT, or n=$count with the count given by the build script")
+                             "n=COUNT, or n=$count with the count given by the make script")
             else:
                 val = True
             out.append((key, val))

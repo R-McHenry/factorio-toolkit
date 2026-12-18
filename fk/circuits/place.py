@@ -1,4 +1,4 @@
-"""Placing wires: a build step (Y9, Y10, Q9).
+"""Placing wires: a compile step (Y9, Y10, Q9).
 
 It turns each written wire into wire segments between its connectors, each within the reach the
 game's data gives, and carries a wire that is too long along poles. It reports each wire it
@@ -188,7 +188,7 @@ def _ride(net, layout, cat, pole, spots, riders, span, taken):
         if e.entity not in layout.entities:
             return _fail(net, "wire-no-entity", f"{e.entity} is no entity of the layout, so "
                          f"wire {net.path} has nothing to place to",
-                         "build the entity, or name another")
+                         "place the entity, or name another")
         if e.connector and e.connector not in _PORTS:
             return _fail(net, "wire-connector", f"{e.connector!r} is not a connector word "
                          f"({', '.join(_PORTS)}) of {e.entity}")
@@ -241,7 +241,7 @@ def _place_one(net, layout, cat, pole, psize, spots):
         if e.entity not in layout.entities:
             return _fail(net, "wire-no-entity", f"{e.entity} is no entity of the layout, so "
                          f"wire {net.path} has nothing to place to",
-                         "build the entity, or name another")
+                         "place the entity, or name another")
         if e.connector and e.connector not in _PORTS:
             return _fail(net, "wire-connector", f"{e.connector!r} is not a connector word "
                          f"({', '.join(_PORTS)}) of {e.entity}")

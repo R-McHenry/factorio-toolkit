@@ -1,7 +1,7 @@
 """fk.terrain: the ground as data (SPEC part 20).
 
 The toolkit hands the player the ground as data and stops there. What the ground means for a
-factory is worked out by the player, in the build script. No step reads a terrain file on its
+factory is worked out by the player, in the make script. No step reads a terrain file on its
 own and the toolkit draws no conclusion from one (Z4): no module of ``fk`` outside this package,
 ``fk.picture`` (V3: drawing the ground) and ``fk.cli`` imports it.
 

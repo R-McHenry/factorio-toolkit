@@ -1,6 +1,6 @@
 """I1: the writer refuses an entity outside the design's own area (the top level's ``box``, M13),
 naming it; the area travels with the layout: its text, a placing into another, a turn, a stand-in, and the
-elaboration that states it. No build, no game."""
+elaboration that states it. No compile, no game."""
 import os
 import tempfile
 import unittest
@@ -10,7 +10,7 @@ from fk.facts.catalog import Catalog
 from fk.geom import Box, Cells, Node, cells as C
 from fk.layout import Layout, InstRec, loads, dumps, invariants, InvariantError
 from fk.layout import ops
-from fk.build.write import write_layout
+from fk.compile.write import write_layout
 
 CAT = Catalog.load()
 BELT = "transport-belt"

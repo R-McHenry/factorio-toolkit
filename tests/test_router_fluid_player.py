@@ -63,7 +63,7 @@ PIPES = "pipe 3,3\npipe 3,2\npipe 3,1\npipe 3,0\npipe 4,1\n"
 BOTH = PIPES + FED
 
 
-def build(src, one):
+def compile(src, one):
     from fk.corpus.rounds import ROUNDS
     d = design(src, files={"crafter.ent": CRAFTER, "one.ent": one}, head=False)
     t = asks(d)
@@ -85,7 +85,7 @@ class FedByThePlayer(unittest.TestCase):
     """S3: the player's belt and inserter that feed the machine items are another net's."""
 
     def test_S3_N5_a_fluid_net_into_a_machine_the_players_inserter_feeds_is_routed(self):
-        _d, r, j = build(CELL, FED)
+        _d, r, j = compile(CELL, FED)
         rec = {x.net: x for x in r.routes}["lube"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
         self.assertTrue(j.verdict.complete, j.lines)
@@ -96,7 +96,7 @@ class PlayersPipeOnTheConnection(unittest.TestCase):
     """S3: the player's pipe on the box's connection tile is where the route continues from."""
 
     def test_S3_the_route_continues_from_the_players_pipe_at_the_modules_port(self):
-        _d, r, j = build(CELL, PIPES)
+        _d, r, j = compile(CELL, PIPES)
         rec = {x.net: x for x in r.routes}["lube"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
         self.assertNotIn("every connection tile", rec.reason or "")
@@ -107,14 +107,14 @@ class PlayersPipeOnTheConnection(unittest.TestCase):
         self.assertTrue(all(x == 3 and y >= 4 for x, y in got), got)
 
     def test_S3_the_route_continues_from_the_players_pipe_with_no_port_between(self):
-        _d, r, j = build(TOP, "pipe 4,1\npipe 3,1\n")
+        _d, r, j = compile(TOP, "pipe 4,1\npipe 3,1\n")
         rec = {x.net: x for x in r.routes}["lube"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
         self.assertTrue(j.verdict.complete, j.lines)
         self.assertNotIn((4, 1), pieces(r))
 
     def test_S3_N5_pipes_and_the_feeding_inserter_together(self):
-        _d, r, j = build(CELL, BOTH)
+        _d, r, j = compile(CELL, BOTH)
         self.assertTrue(j.verdict.complete, j.lines)
 
 

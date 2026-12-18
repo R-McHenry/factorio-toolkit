@@ -3,13 +3,13 @@
 A sealed module is a compile unit: its own nets (those whose innermost sealed module it is) are
 routed alone in its frame, so what they place depends only on what stands in the frame. The router
 (``route._route_layout``) keys each unit by that, and a unit whose key the store holds takes the
-stored routes, moved to its frame, with nothing searched: a twin later in the build, a module
-moved, the next build, the world build after a lab build.
+stored routes, moved to its frame, with nothing searched: a twin later in the compile, a module
+moved, the next compile, the world compile after a lab compile.
 
 Layout, under the game folder's ``out``::
 
     out/compiled/<module>/<key>.json     one entry per key, never rewritten
-    out/compiled/<module>/current        the key the last build wrote or placed from
+    out/compiled/<module>/current        the key the last compile wrote or placed from
 
 ``<module>`` is the module's name (``Gears``); ``<key>`` is ``route.unit_key``'s sha (20 hex).
 An entry is JSON: ``router`` (the ROUTER it was placed by), ``module``, ``key``, ``unit`` (the
@@ -32,14 +32,14 @@ The key (one rule, ``route.unit_key``) holds everything the unit's nets are plac
   hand, the ribbon tiers, the pipe material);
 - the player's route-file inputs (3.0's per-net files, ``fkcore.design``): a net held (``fk
   hold``, ``status: held``) stands in the frame and is in the key as what stands; a seed (``fk
-  seed``) is in the key as the net's seed. Edit one and the key changes, and the build reads it.
+  seed``) is in the key as the net's seed. Edit one and the key changes, and the compile reads it.
 
 Old stores are not read: the 2.1.31 router store (``out/compiled/<key>.json``, flat) and the
-3.0 design store (``out/design/modules/<module>/<key>.fkp``) stay as reference, and a build
+3.0 design store (``out/design/modules/<module>/<key>.fkp``) stay as reference, and a compile
 that finds either says so in one line (``old_lines``). Nothing is migrated.
 
 ``Store`` is what the route step hands the router: the game folder's store (read and written,
-``fk lab`` builds share their game's) and, with ``route --reuse-lab``, the lab builds' own stores
+``fk lab`` compiles share their game's) and, with ``route --reuse-lab``, the lab compiles' own stores
 (read only). ``locked(name)`` refuses an entry holding an entity the force can't build yet
 (``fkcore.avail``). Pure, stdlib only.
 """
@@ -187,7 +187,7 @@ def module_name(module):
 
 class Store:
     """The compile store a route step reads and writes: the store folder ``dir`` (``out/compiled``,
-    read and written) and ``more`` (other builds' store folders, read only). Names are listed
+    read and written) and ``more`` (other compiles' store folders, read only). Names are listed
     once per module and folder, entries are read once (a megabase's ~700 units once opened a
     file each for every miss)."""
 

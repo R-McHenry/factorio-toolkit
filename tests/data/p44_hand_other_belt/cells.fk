@@ -29,7 +29,7 @@ module DrillColumn<drills = 2, item = iron-ore, belt = transport-belt> {
 # The same column with its ore leaving by its own belt: the collector's last belt turns out of the
 # column's side (`c_out` on the north side of the last cell), so the ore no longer runs on into the
 # column after it. A field that has outgrown one belt turns its farther column into this one and
-# routes its ore on a belt of its own (build.py: the widening).
+# routes its ore on a belt of its own (make.py: the widening).
 module DrillHead<drills = 2, item = iron-ore, belt = transport-belt> {
   c = Literal<file="ents/collector_side.ent", belt=$belt> @(0, 0)
   up = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 1 - 4 * $drills, rot 1)

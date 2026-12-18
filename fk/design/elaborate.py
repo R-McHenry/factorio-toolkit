@@ -213,7 +213,7 @@ class _Elab:
             return
         self.find("unset-param", where, f"{what} {text} depends on "
                   f"{', '.join('$' + p for p in got.params)}, which has no value", line, file,
-                  advice="give it a default, an argument, or a value from the build script")
+                  advice="give it a default, an argument, or a value from the make script")
 
     # -- modules -----------------------------------------------------------------------------
 
@@ -1121,7 +1121,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
     ``module`` (B9, pass 44): the name of a module kind the top file can name (its own, or one
     it imports, or a ``kind`` line naming one); the design is then that module alone, its body
     the top level in the module's own frame, its stated area the design's box, its edge ports the
-    design's ports, ``params`` its parameters (as an instance would give them, M8). A build
+    design's ports, ``params`` its parameters (as an instance would give them, M8). A make
     script routes a module alone this way and places the result at each copy.
     """
     # TEST: B9 tests/test_router_p44_hierarchy.py a module elaborated alone has its ports, nets
@@ -1174,7 +1174,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
                                    file=topfile)
         else:
             env[p.name] = X.Unset((p.name,))
-            el.find("unset-param", f"${p.name}", "the parameter has no default and the build "
+            el.find("unset-param", f"${p.name}", "the parameter has no default and the compile "
                     "script gave no value", p.line, topfile,
                     advice=f'elaborate(source, params={{"{p.name}": ...}})')
         el.values.append(X.Value(f"${p.name}", "", _plain(env[p.name]), p.line))            # M12

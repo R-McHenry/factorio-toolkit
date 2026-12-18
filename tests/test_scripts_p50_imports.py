@@ -1,4 +1,4 @@
-"""B18 for the build-script recipes (pass 50): every module of ``scripts/`` imports only ``fk.api``,
+"""B18 for the make-script recipes (pass 50): every module of ``scripts/`` imports only ``fk.api``,
 the standard library and ``scripts`` itself."""
 import ast
 import glob

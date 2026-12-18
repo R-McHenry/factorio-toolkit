@@ -1,6 +1,6 @@
 fk help errors: what a finding means and what usually fixes it
 
-Build (judge findings: code, where, message)
+Compile (judge findings: code, where, message)
 - short ... the route can carry X/s of Y/s: the route or the hands that fit are too small.
   A chest gives a few items a second: say so with rate= on the net, or use more chests or a
   belt. A machine asked more than its hands carry: room for more hands, or a cell with its own.

@@ -187,7 +187,7 @@ class OptionsTest(unittest.TestCase):
         with self.assertRaisesRegex(Misuse, "water -> water-barrel -> water"):
             ratio("water", 1.0, recipes={"water": "empty-water-barrel"})
 
-    def test_K24_M11_a_count_fills_a_build_scripts_parameter(self):
+    def test_K24_M11_a_count_fills_a_make_scripts_parameter(self):
         """machines gives every item's count, a float the script rounds; the lines print each row."""
         r = ratio("iron-gear-wheel", 2.0)
         self.assertIsInstance(r.machines["iron-gear-wheel"], float)

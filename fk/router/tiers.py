@@ -1,7 +1,7 @@
 """Belt tiers (P2, F1, N2): the tier swap after the search.
 
 The search places the lowest tier; ``retier`` makes the toolkit's belts, undergrounds and splitters
-of a net the one tier the script named for it (``Effort.tier``, for a build, a module or a net;
+of a net the one tier the script named for it (``Effort.tier``, for a compile, a module or a net;
 the lowest where none is named). The router picks no tier (card 0026). The player's pieces are
 never changed (S3), nor a piece that stood before the route step and stands as it was (a kept
 route's, a grown route's standing part: S2). The pieces placed new are of exactly the tier named,
@@ -152,7 +152,7 @@ def stands_at(layout, cat, net):
 def standing_tier(layout, cat, net):
     """The fastest belt tier among ``net``'s toolkit pieces in ``layout`` and one belt's items/s
     of it, or (None, 0): the tier a net stands at (``RouteRec.tier``, ``fk.api.standing_tier``:
-    for a build script to read and name, card 0033)."""
+    for a make script to read and name, card 0033)."""
     fams = [_family(e.name) for e in layout.route_of(net) if e.owned_by != "player"]
     fams = [f for f in fams if f is not None and cat.has_entity(f)]
     if not fams:

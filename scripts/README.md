@@ -1,11 +1,11 @@
-# scripts: build-script recipes
+# scripts: make-script recipes
 
-Python a build script can import (`from scripts.alone import alone`) or copy. Each module uses
-only `fk.api` (B18; `tests/test_build_api.py` and `tests/test_scripts_p50_imports.py` check it),
+Python a make script can import (`from scripts.alone import alone`) or copy. Each module uses
+only `fk.api` (B18; `tests/test_compile_api.py` and `tests/test_scripts_p50_imports.py` check it),
 and each runs its own example on a corpus design: `cd C:\fk` then `python -m scripts.<name>`.
 
 **alone** (the prototype's `alone`, `fk lab`, `standin`). `alone(source, kind, params=None, *,
-rates=None, options=Options(), committed=None, game=None, research=None, ticks=3600)` builds one
+rates=None, options=Options(), committed=None, game=None, research=None, ticks=3600)` compiles one
 module kind by itself in its own frame (B9: what `route_module` does, step by step so rates can
 be written first), judges it, and with `game="routed"` measures the routed layout in a private
 game (`measure`) or with `game="lua"` takes the design's own figure (`lua_mode`). `rates`
@@ -44,10 +44,10 @@ the first difference of each turn after turning it back (`turned`): verdict, net
 pieces by name, where each piece stands (G26). The turned design is made from the source text
 (`turn_source`, `turned_copy` into a scratch folder) and checked against `turned` of the
 written design's entities before routing. `golden_record(design, routed, judged)`,
-`golden_write(path, record)` and `golden_compare(path, record)` keep a build's step outputs
+`golden_write(path, record)` and `golden_compare(path, record)` keep a compile's step outputs
 (layout digest and entity counts, verdict, per-net judge table, route records) and name the
 first difference in words. Example: `hourglass-8to8` prints "rot 1: the same up to the turn"
-for each turn; the golden of an inserters-only build against an express one names the belts.
+for each turn; the golden of an inserters-only compile against an express one names the belts.
 
 **hierarchy** (B9, pass 44's recipe). `route_hierarchy(source, *, options, kinds=None,
 committed=None)` routes each distinct module kind once (`route_module`), pastes its routes at

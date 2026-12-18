@@ -1,9 +1,9 @@
 """``join_standing``: what a reading shows standing, passed in to the cover tools (Q3, X1).
 
 A cover tool decides from its inputs alone (Q3): a pole or a roboport that stands in the game
-serves a build only when the build's layout holds it and names it as standing. A build script
+serves a compile only when the compile's layout holds it and names it as standing. A make script
 has what stands as a reading (``fk read -o FILE``, ``fk.api.read_reading``); this adds the
-reading's poles and roboports to the build's layout, so a pasted build is wired to the grid
+reading's poles and roboports to the compile's layout, so a pasted layout is wired to the grid
 that stands and its chests are in the network that stands.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Hierarchical routing from a build script (B9, S2, J7; the recipe pass 44 left in a test).
+"""Hierarchical routing from a make script (B9, S2, J7; the recipe pass 44 left in a test).
 
 Route each distinct module kind once, alone in its own frame (``route_module``); paste its
 routes at every copy of it, at the copy's place and turn (``place_routes``); then route the top

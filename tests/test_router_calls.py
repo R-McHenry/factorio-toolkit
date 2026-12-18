@@ -2,14 +2,14 @@
 on designs of a few chests (``tests/_judgekit``). Each design routes in well under a second.
 
 What the router is held to: what a route call returns (``Routed``, ``RouteRec``, ``UnitRec``);
-effort (P2) asked by the script for a build, a module or a net; standing routes kept, grown or
+effort (P2) asked by the script for a compile, a module or a net; standing routes kept, grown or
 placed again, and said so (S2, N6); the player's own entities and seeds (S3, S4, S5); the unit key
 (U2); turn invariance (G26); cells to stay off (Z5).
 """
 import tempfile
 import unittest
 
-from fk.build.store import Store
+from fk.compile.store import Store
 from fk.layout import ops
 from fk.layout.record import PLAYER
 from fk.report import LIMITED
@@ -64,7 +64,7 @@ def effort(**kw):
 
 
 def again(src, before, options=Options(), files=None):
-    """Build ``src`` on what stands in ``before`` (the committed layout of an earlier build)."""
+    """Compile ``src`` on what stands in ``before`` (the committed layout of an earlier compile)."""
     from fk.router import plan_routes
     d = design(src, files=files)
     t = asks(d)
@@ -115,7 +115,7 @@ class Returns(unittest.TestCase):
         for k, e in d.layout.entities.items():
             self.assertEqual(r.layout.entities[k], e)    # the design's own entities untouched
 
-    def test_B9_the_whole_build_is_the_unit_calls_in_turn(self):
+    def test_B9_the_whole_compile_is_the_unit_calls_in_turn(self):
         src = '''
 module U box (0, 0) (8, 0) {
   a = Src<item=iron-plate> @(0, 0)
@@ -185,7 +185,7 @@ net n: a.take rate=0.5/s -> b.fill rate=0.5/s
 
 class Effort_(unittest.TestCase):
     """P2: unasked, only the inserters at a connection; lanes, ground, width and tier only when
-    the script asks, for a build, a module or a net (``Scoped``)."""
+    the script asks, for a compile, a module or a net (``Scoped``)."""
 
     WALL = '''
 module Wall box (0, 0) (0, 0) {
@@ -231,13 +231,13 @@ u = U @(0, 0)
         self.assertNotIn("underground-belt", counts(route(d).layout))
 
     def test_P2_Scoped_the_most_specific_wins(self):
-        s = Scoped("build", modules=(("a", "mod a"), ("a/b", "mod a/b")),
+        s = Scoped("compile", modules=(("a", "mod a"), ("a/b", "mod a/b")),
                    nets=(("a/b/n", "net"),))
-        self.assertEqual(s.of("x", ""), "build")
+        self.assertEqual(s.of("x", ""), "compile")
         self.assertEqual(s.of("a/m", "a"), "mod a")
         self.assertEqual(s.of("a/b/m", "a/b/c"), "mod a/b")
         self.assertEqual(s.of("a/b/n", "a/b"), "net")
-        self.assertEqual(s.of("ab/m", "ab"), "build")     # a path, not a prefix of letters
+        self.assertEqual(s.of("ab/m", "ab"), "compile")     # a path, not a prefix of letters
 
     def test_B19_options_are_values_never_words(self):
         for v in (Options().effort, Options().share):
@@ -357,7 +357,7 @@ class Standing(unittest.TestCase):
         self.assertTrue(j.verdict.complete, j.lines)
         self.assertIn(f"route n: {rec.state}", " ".join(r.lines))
 
-    def test_S2_U1_a_rebuild_on_the_layout_it_wrote_changes_nothing(self):
+    def test_S2_U1_a_recompile_on_the_layout_it_wrote_changes_nothing(self):
         d, t, r, j = again(ONE.format(rate="3/s", words=""), self.first.layout)
         d2, t2, r2, j2 = again(ONE.format(rate="3/s", words=""), r.layout)
         self.assertEqual(r2.of("n").state, KEPT)
@@ -480,7 +480,7 @@ class Keys(unittest.TestCase):
 
 
 class Turns(unittest.TestCase):
-    """G26: one design built at four turns gives four layouts that are exact rotations."""
+    """G26: one design compiled at four turns gives four layouts that are exact rotations."""
 
     SRC = '''
 module Top box (-1, -1) (9, 4) {

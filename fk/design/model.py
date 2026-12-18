@@ -7,7 +7,7 @@ Everything here is a frozen value (B13, B19). A script changes a design by build
 inside, joined with ``/``: ``mall/gears/s/3``. A port's is ``<instance path>.<port>``; a port of
 the top level is ``.<port>``. A net's is ``<instance path>/<net>`` for a net written inside a
 module and ``<net>`` at the top level. A Stack's cell k is ``<stack path>/<k>``. Paths are
-stable across builds: they come from names in the source, never from positions or counts.
+stable across compiles: they come from names in the source, never from positions or counts.
 
 **Coordinate systems** (G21, G24). ``Design.root`` is the design's own system; every instance
 has a child ``Node`` named by its path. An instance's area and a port's edge or cells are values
@@ -18,8 +18,8 @@ the design's. What a thing belongs to is not its system.
 ``Design.resolved(port)`` gives a port's cells or edge in the design's system. The judge and the
 router read those; module boundaries change nothing they find except where a unit is asked for.
 
-**Free data** (M30). ``data`` fields are handed to the build script and given no meaning. They
-are left out of every content key (``fk.build.content``), so a change to ``data`` alone changes
+**Free data** (M30). ``data`` fields are handed to the make script and given no meaning. They
+are left out of every content key (``fk.compile.content``), so a change to ``data`` alone changes
 no step's result (U2).
 """
 from __future__ import annotations
@@ -261,7 +261,7 @@ class Design(Result):
         """The nets a port is a connection of."""
         return tuple(n for n in self.nets.values() if any(c.port == port for c in n.connections))
 
-# TEST: M3 the same source gives the same paths on every build; a path never holds a position
+# TEST: M3 the same source gives the same paths on every compile; a path never holds a position
 # TEST: M14 no net, wire or power net of a design reaches inside a module except through a port
 # TEST: M30 two designs that differ only in data have the same content key
 # TEST: M32 Design.buffer_of names the buffer of each of its ports and None for any other port

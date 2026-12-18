@@ -71,5 +71,5 @@ def code_key(fn=None) -> str:
         return __version__
 
 # TEST: U2 equal data gives equal keys in two processes; unequal data gives unequal keys
-# TEST: U4 no step reads a clock: a build run twice gives byte-equal results
+# TEST: U4 no step reads a clock: a compile run twice gives byte-equal results
 # TEST: M30 a change to data alone leaves every key as it was

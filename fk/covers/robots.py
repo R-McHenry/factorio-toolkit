@@ -1,7 +1,7 @@
 """``place_roboports``: roboports (Q1, Q4, Q5, Q7, Y12).
 
 Two modes, and the player names one (Q5): ``logistic`` has every logistic chest and logistic
-gate among the targets in a roboport's logistic area; ``build`` has every target in a
+gate among the targets in a roboport's logistic area; ``construction`` has every target in a
 roboport's construction area. A robot cover is one logistic network (Q7).
 
 How a cover is made: roboports are placed one at a time, each on the free spot (not a cell to stay
@@ -24,7 +24,7 @@ from .spots import Spots, BoxIndex, centroid2, rank, lazy_greedy
 
 __all__ = ["place_roboports", "check_robots", "MODES"]
 
-MODES = ("logistic", "build")
+MODES = ("logistic", "construction")
 
 
 def _mode(mode):
@@ -117,8 +117,8 @@ def place_roboports(layout, mode=None, targets=None, *, roboport="roboport", sta
     - ``"logistic"``: every logistic chest among the targets stands in a roboport's logistic
       area, so logistic robots fill and empty it. A roboport's logistic area reaches 25 cells
       from its centre (a square of 50 by 50).
-    - ``"build"``: every target stands in a roboport's construction area, so construction
-      robots build it. That area reaches 55 cells from the centre (110 by 110).
+    - ``"construction"``: every target stands in a roboport's construction area, so robots
+      construct it. That area reaches 55 cells from the centre (110 by 110).
 
     In either mode the roboports are one logistic network (Q7): each one's logistic area
     touches or overlaps another's, a standing one's included. A site far from the roboports

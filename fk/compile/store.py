@@ -1,8 +1,8 @@
 """Results saved and found again by the content of their inputs (U1-U3, U5, B17).
 
 Reuse is invisible (U1): a result taken from a store is identical to the result of computing it
-fresh now. A fresh build is one with empty stores and the same inputs; any difference between a
-normal build and a fresh build is a bug. A result is saved when its step returns (B17), so a
+fresh now. A fresh compile is one with empty stores and the same inputs; any difference between a
+normal compile and a fresh compile is a bug. A result is saved when its step returns (B17), so a
 script that stops or fails loses nothing. A step stopped by a wall-clock limit is reported
 unfinished and is never saved as a result (U5).
 """
@@ -102,7 +102,7 @@ class Store:
         return value
 
     def clear(self):
-        """Empty the store: the next build is a fresh build (U1)."""
+        """Empty the store: the next compile is a fresh compile (U1)."""
         import shutil
         shutil.rmtree(self.root, ignore_errors=True)
 
@@ -124,7 +124,7 @@ class MemoryStore(Store):
     def clear(self):
         self._d.clear()
 
-# TEST: U1 a normal build and a fresh build of every example write byte-equal layouts and reports
+# TEST: U1 a normal compile and a fresh compile of every example write byte-equal layouts and reports
 # TEST: U3 after a change, only the steps and units whose inputs changed run
 # TEST: U5 a result stored after a wall-clock stop does not exist
 # TEST: B17 killing a script after a step and running it again resumes from that step

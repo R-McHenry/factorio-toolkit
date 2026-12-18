@@ -2,7 +2,7 @@
 
 Every module has one power port, which need not be written; a switch module has two written
 power ports, each a copper connector on a named entity (M19). A power net is written only to
-reach a switch's port; every other power port is in its parent's power net. The build gives each
+reach a switch's port; every other power port is in its parent's power net. The compile gives each
 power port a net id, and two things are electrically apart exactly when their ids differ (M26).
 The power cover takes the ids as input (M31, Q6).
 """

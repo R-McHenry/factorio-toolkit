@@ -1,15 +1,15 @@
 # fk: the spec
 
 This file says what the toolkit is and what it promises a player. A player is whoever writes the
-source and the build script: an AI or a person. Each promise has an id and is written so a test
+source and the make script: an AI or a person. Each promise has an id and is written so a test
 can check it.
 
-It describes geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
+It describes geometry, the layout, nets, asks, the judge, the make script, the oracle, pictures,
 the corpus, the planner and its plans, covers (power poles, roboports, beacons), the language,
 working with a game, circuits and terrain. Shared saves are not part of it.
 
 Automatic placement is not a feature of the toolkit. Where each thing stands is written by the
-player, in source or in the build script (G8); no step chooses a position for a module.
+player, in source or in the make script (G8); no step chooses a position for a module.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -19,13 +19,15 @@ player, in source or in the build script (G8); no step chooses a position for a 
 
 - **Source**: the `.fk` files, and any other file the player chooses to include, such as a
   terrain file.
-- **Build script**: a Python program that imports the toolkit and turns source into layouts.
-- **Step**: one part of a build (elaborate, route, place poles, judge, and so on). A step is a
+- **Make script**: a Python program that imports the toolkit and turns source into layouts.
+- **Compile**: to run a make script, or the default one for a source (`fk compile`): source
+  in, layouts out. A compile reads no game.
+- **Step**: one part of a compile (elaborate, route, place poles, judge, and so on). A step is a
   function from data to data.
 - **Cell**: one tile of the grid, named by two whole numbers `(x, y)`.
 - **Origin**: the cell a thing is placed by.
 - **Place**: to give an entity its cell in a layout. Placing is done in a design and by the
-  steps of a build: the player places machines, the router places belts, inserters and pipes,
+  steps of a compile: the player places machines, the router places belts, inserters and pipes,
   a cover tool places poles, roboports or beacons. Nothing placed is in a game yet.
 - **Paste**: to put a layout, or one entity, into a game. Where building is not free, what is
   pasted is a ghost.
@@ -56,8 +58,8 @@ player, in source or in the build script (G8); no step chooses a position for a 
   leaves except inserters dropping into a sink. What feeds the cell does not matter: a belt, an
   underground exit, or an inserter.
 - **Seed**: a route piece the player owns.
-- **Unit**: a module the build script routes and stores as one, or the top level.
-- **Layout**: the build's output, a `.fkp` file listing every entity.
+- **Unit**: a module the make script routes and stores as one, or the top level.
+- **Layout**: the compile's output, a `.fkp` file listing every entity.
 - **Judge**: the one piece of the toolkit that says what a route connects and carries.
 - **Oracle**: a private game the toolkit starts to test a layout and then destroys.
 - **Lua mode**: the oracle run on a design with no routes, its nets carried by a toolkit
@@ -168,7 +170,7 @@ player, in source or in the build script (G8); no step chooses a position for a 
 - **G25.** A module's, a plot's and a Literal's area is a box or a shape about the thing's
   origin cell. The origin may be anywhere inside or outside the area. No area is given as a
   width and height.
-- **G26.** A design built at turns 0, 1, 2 and 3 gives four layouts that are exact rotations of
+- **G26.** A design compiled at turns 0, 1, 2 and 3 gives four layouts that are exact rotations of
   one another about its origin: entities, areas, ports, route cost, rates and checks.
 
 Rails are left out.
@@ -180,16 +182,16 @@ Rails are left out.
   connection. The router runs a single search pass on the nets, obstacles, and route settings
   it is given, without hidden retry or leak-repair loops; if the search produces a leak or
   invalid route, it fails immediately as a search defect rather than silently retrying around it.
-- **R2.** When the toolkit cannot deliver what was declared, it builds what fits and reports
-  the gap. It does not refuse the build and it does not stay silent.
+- **R2.** When the toolkit cannot deliver what was declared, it places what fits and reports
+  the gap. It does not refuse the compile and it does not stay silent.
 - **R3.** `.fk` only declares things: instances, connections, rates, and settings on entities
   the player placed. Anything procedural, and anything aimed at a piece the toolkit placed, goes
-  in the build script.
+  in the make script.
 - **R4.** A setting the player writes on their own entity in source is honoured.
 - **R5.** If a player could write a behaviour from the step data and the core's calls, it is a
   library script and not part of the core. A new feature is written as a script first.
-- **T1.** A core promise always holds, whatever the build script does.
-- **T2.** A default policy holds until a build script replaces it. Default policies are listed
+- **T1.** A core promise always holds, whatever the make script does.
+- **T2.** A default policy holds until a make script replaces it. Default policies are listed
   in part 11 and nowhere else.
 
 ## 4. Nets
@@ -256,7 +258,7 @@ Rails are left out.
 - **A2.** Asks are taken at nominal machine speed: the machine's full speed with its modules
   and beacons, times `duty=` where the player wrote one.
 - **A3.** There is one ask table. It holds a figure for each connection and a total for each
-  net. It is computed once, before routing, and stored. The router builds to it and the judge
+  net. It is computed once, before routing, and stored. The router routes to it and the judge
   grades against it. No other figure is used for either purpose.
 - **A4.** A net's asks are met when both of these hold: each connection alone can carry its
   figure, and all the net's connections together can carry the net's total at the same time,
@@ -300,12 +302,12 @@ Rails are left out.
   - **Limited by setting**, when the player capped the toolkit's effort.
   - **Unresolved**, in every other case. It blames neither side.
 - **J4.** A setting never turns a shortfall into design-bound.
-- **J5.** Every build ends with one verdict line. It says **complete** (every net connected,
+- **J5.** Every compile ends with one verdict line. It says **complete** (every net connected,
   nothing leaking, every ask met) or **short**, with counts of nets not routed, leaking,
   design-bound, limited by setting, and unresolved. A script that does not call the judge is
   judged at the end.
-- **J6.** The toolkit never stops a build on a finding. Only source that cannot be read or a
-  broken invariant stops a build. A build script may choose to stop on anything.
+- **J6.** The toolkit never stops a compile on a finding. Only source that cannot be read or a
+  broken invariant stops a compile. A make script may choose to stop on anything.
 - **J7.** The judge is handed the flat design: every entity and every route piece, with each
   connection's port resolved to the cells, the edge or the lane it stands on. Nets that meet at
   a port are one net. A port named in one role by several nets from one side is one end of
@@ -321,7 +323,7 @@ Rails are left out.
 ## 7. What stands
 
 - **S1.** Every route piece has exactly one owner: the toolkit or the player.
-- **S2.** Standing-route reuse is planned explicitly by the build script via `plan_routes`
+- **S2.** Standing-route reuse is planned explicitly by the make script via `plan_routes`
   (which judges standing routes against the net as it is now, including its current ask, and
   classifies each net as kept, carried, held, grown, seeded, or fresh) and passed to `route(..., plan=p)`.
   When `route` is called without a `plan`, player seeds stand, a net the player's pieces already
@@ -357,7 +359,7 @@ Rails are left out.
 - **S5.** `hold` marks a net's whole current route as the player's; `unhold` gives it back. A
   held route is checked like seeds are: the toolkit completes it only when it does not
   connect. `fk seeds` prints a route as `seed` lines for the source.
-- **S6.** A player who wants a net left entirely alone skips it in the build script.
+- **S6.** A player who wants a net left entirely alone skips it in the make script.
 - **S7.** Patching a piece the toolkit placed seeds that piece. So does a seed written where a
   piece the toolkit placed for the same net stands: the seed stands in its place.
 
@@ -374,16 +376,16 @@ Rails are left out.
   pieces stood on the host's keeps them where the judge, reading the new layout, still finds
   them meeting its asks, and is placed again only where they do not. The judge reads only the
   layout as it stands.
-- **H3.** The player can turn sharing off for a net, a module or a build, in the build script.
+- **H3.** The player can turn sharing off for a net, a module or a compile, in the make script.
 - **H4.** A seeded piece on a shared belt is fixed for both nets. A piece two nets share is
   seeded under both, written `a|b` as the layout names it.
 
 ## 9. Reuse
 
 - **U1.** Reuse is invisible. A result taken from a store is identical to the result of
-  computing it fresh now. A fresh build is one with empty stores and the same inputs. The
+  computing it fresh now. A fresh compile is one with empty stores and the same inputs. The
   committed layout, with the routes that stand in it, is one of those inputs (S2). Any
-  difference between a normal build and a fresh build is a bug. A saved elaboration is keyed
+  difference between a normal compile and a fresh compile is a bug. A saved elaboration is keyed
   on the content of every file it read (the source, what it imports, its entity lists), not
   on a path.
 - **U2.** A step's result depends only on the data passed into it. Stores key on the content
@@ -395,24 +397,25 @@ Rails are left out.
 - **U6.** The toolkit promises nothing about how long a step takes. Each step reports its
   time.
 
-## 10. The build script
+## 10. The make script
 
 **What it is**
 
-- **B1.** A build script is Python that imports the toolkit. How it is structured and run is
+- **B1.** A make script is Python that imports the toolkit. How it is structured and run is
   the player's business.
-- **B2.** A build script reads source files only. It never reads or writes a real game. With
+- **B2.** A make script reads source files only. It never reads or writes a real game. With
   no cells to stay off (Z5) it designs for open ground.
-- **B3.** A build produces one or more layouts, its reports, and a verdict. Applying a layout
+- **B3.** A compile produces one or more layouts, its reports, and a verdict. Applying a layout
   to a real game is a separate command, outside the script.
 - **B4.** A script may write any number of layouts from one routed design, each holding the
   instances the script names by path (M3). The player applies each one, by a command or in a
   plan (K15).
-- **B5.** With no script, the toolkit runs its default build. That default is an ordinary
+- **B5.** With no script, the toolkit runs its default compile. That default is an ordinary
   shipped script, short enough to read and copy. It takes the force (F2) from
-  `fk build --research`; without it, it stops with that error.
-- **B6.** `fk build` runs a script, reports progress from every step, and honours a stop
+  `fk compile --research`; without it, it stops with that error.
+- **B6.** `fk compile` runs a script, reports progress from every step, and honours a stop
   request between steps and between nets. `--background` runs it in the background.
+  `fk build` is no command: it is a misuse that says the compile to write.
 
 **What it can call**
 
@@ -420,10 +423,10 @@ Rails are left out.
   the function returns.
 - **B8.** Each step is a function. It takes documented data and returns documented data: the
   netlist, the ask table, the routes, the layout rows.
-- **B9.** The router and the judge can be called for a whole build, for one unit, and for one
-  net. A whole build's routes are the calls for each unit in turn, innermost first, each on the
+- **B9.** The router and the judge can be called for a whole compile, for one unit, and for one
+  net. A whole compile's routes are the calls for each unit in turn, innermost first, each on the
   layout the call before returned and given the unit records the calls before returned: the
-  same routes, failures, unit keys and hulls. A build script may route one module kind alone,
+  same routes, failures, unit keys and hulls. A make script may route one module kind alone,
   with given parameters, in its own frame, its edge ports the ends of its nets and its asks its
   own, and paste that module's routes at each copy of it, at any turn: the pasted pieces are
   named by the nets the outer design's router reads for that copy's parts (its joined nets), so
@@ -439,13 +442,13 @@ Rails are left out.
   nets it meets at a port, as a written net does.
 - **B13.** A step's result is a value. A script may hold several candidates, compare them, and
   pass on the one it chooses. Nothing is committed until then.
-- **B14.** A patch is script code placed after a named step. It is applied again on every build.
+- **B14.** A patch is script code placed after a named step. It is applied again on every compile.
   It names its target by its cell relative to the enclosing module, together with the kind it
   expects there. A patch changes pieces that stand and cannot add one. One patch may name
   several targets and is one step; each target it misses is reported under the patch's name with
   its cell.
 - **B15.** A patch that finds nothing, or something else, at its target is reported by name on
-  every build. It is never skipped silently.
+  every compile. It is never skipped silently.
 
 **How it behaves**
 
@@ -463,20 +466,20 @@ Rails are left out.
 - **B19.** A script holds the data. Each step takes the data the steps before it returned and
   returns new data; it never changes what it was given. Options are values (names, lists,
   numbers), never words to be parsed.
-- **B20.** `fk build` runs a script as Python would, with a run context around it. The context
-  is what keeps B6, B10, B14 and B15, B17 and J5 for a build: - **saving:** it saves each step's
+- **B20.** `fk compile` runs a script as Python would, with a run context around it. The context
+  is what keeps B6, B10, B14 and B15, B17 and J5 for a compile: - **saving:** it saves each step's
   result as the step returns, keyed by the content of the step's inputs and options, and gives
   back a saved result in place of running a step whose inputs are as they were; - **progress and
   stop:** it says a line and writes a report for every step, and takes a stop request before a
   step and between nets; - **patches and findings:** it reports each patch that misses, by name,
   and every finding of every step, the script's own among them; - **the verdict:** it ends the
-  build with the verdict line, and when the script did not call the judge it judges the last
+  compile with the verdict line, and when the script did not call the judge it judges the last
   step's result as saved. Findings from calls that edit the design are reported when the design
   is next given to a step.
-- **B21.** The run context holds no build data and changes nothing the script computes. A
+- **B21.** The run context holds no compile data and changes nothing the script computes. A
   script run without it gets the same results; nothing is then saved, reported or judged for
   it.
-- **B22.** (Proposed, pass 50.) The toolkit ships build-script recipes beside it, each using only the calls of B18, so a script can import or copy them.
+- **B22.** (Proposed, pass 50.) The toolkit ships make-script recipes beside it, each using only the calls of B18, so a script can import or copy them.
 
 **Help and notes**
 
@@ -553,9 +556,9 @@ Rails are left out.
     connections (A5), the net out of it is supplied what the nets in supply, and a connection
     short of its figure is named with the net it is written in.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
-  kinds of effort (lanes, ground, width) are tried only when the player asks in the build
-  script, for a build, a module or a net. The belt tier is not tried: the build script names the
-  one tier a net is placed at, for a build, a module or a net, and the lowest tier is placed where it
+  kinds of effort (lanes, ground, width) are tried only when the player asks in the make
+  script, for a compile, a module or a net. The belt tier is not tried: the make script names the
+  one tier a net is placed at, for a compile, a module or a net, and the lowest tier is placed where it
   names none. The pieces the router places new for a net, its belts, undergrounds and splitters,
   are of that tier, and its width follows from that tier and its ask (N2); the router picks no
   tier, and a faster one is only ever the script's choice. A setting that names more than one
@@ -566,8 +569,8 @@ Rails are left out.
   the tier its net stands at, for the script to read and name. A net the named tier leaves short
   is reported by the judge with the tier named, one belt's rate of it and the ask. A kept route that
   cannot carry its ask at its standing tier stands as it was and is reported short at that tier;
-  a faster tier is the build script's to give, by a patch naming its cells. A net is placed once:
-  one the judge then finds short is reported, not placed again, and more effort is the build
+  a faster tier is the make script's to give, by a patch naming its cells. A net is placed once:
+  one the judge then finds short is reported, not placed again, and more effort is the make
   script's to ask. The exceptions are a driver end short on a busy lane, which is placed again
   with more inserters, and a balancer's size (N3).
 
@@ -628,7 +631,7 @@ Rails are left out.
 **Invariants**
 
 - **I1.** The writer refuses a layout that breaks an invariant, and this is the only thing that
-  stops a build by itself (J6). The invariants are: two entities on one cell, an entity outside
+  stops a compile by itself (J6). The invariants are: two entities on one cell, an entity outside
   its module's area, a key whose owner does not resolve, a duplicate key, a carrier with no net
   or with two nets, and a line that does not parse.
 
@@ -662,15 +665,15 @@ Rails are left out.
   and the nets it carries are not connected; the router places no end where one would form.
 
 - **F2.** Rates of belts, inserters and pumps come from the game's data, not from this file.
-  The force a build is for (its research: none, all, or named technologies with their
-  prerequisites) is stated by the build script, once. The judge, the router and the oracle
+  The force a compile is for (its research: none, all, or named technologies with their
+  prerequisites) is stated by the make script, once. The judge, the router and the oracle
   read that one statement; the hand sizes it gives come from the game's data. A step that
   needs a hand size with no force stated stops with an error that lists the options. The
   design does not state a force.
 - **F3.** The game's data is one data set: every file read from one game with one mod set, each
   regenerated from a running game by a tool of the toolkit. The default data set is the
   supported game's (C3); another is read from another mod set into a data set of its own name
-  and chosen for a build by that name, once. A file a named data set lacks is the default's.
+  and chosen for a compile by that name, once. A file a named data set lacks is the default's.
 - **F4.** A technology's prerequisites, the recipes it unlocks and its cost are data from the
   game: units, time per unit and science packs per unit for one researched in labs, or the
   trigger for one researched by doing something. A total over prerequisites is the script's own
@@ -697,7 +700,7 @@ Rails are left out.
   of 2 cells) and the zoom, as pixels per cell (default 64, the sprites' own resolution).
 - **V6.** A picture larger than the game draws in one piece (16384 pixels a side) is drawn in
   tiles and joined. The zoom is never lowered without the player asking.
-- **V7.** A build script may call `picture` between steps, on any layout it holds. The viewer
+- **V7.** A make script may call `picture` between steps, on any layout it holds. The viewer
   is not a real game, so B2 is unchanged.
 - **V8.** When the viewer cannot start (the game is not installed, no graphics device, the
   calling library is missing), the call says so as data and draws nothing. It never raises
@@ -775,10 +778,10 @@ commands on the live game (K17).
 
 - **K14.** A plan has no stages. It is actions and the conditions they wait on (K1, K2). A
   sequence is a `[ ]` block, and it is one action among the others.
-- **K15.** A `paste` takes a layout a build wrote, or one entity by name at a cell (X12);
+- **K15.** A `paste` takes a layout a compile wrote, or one entity by name at a cell (X12);
   either written with `force` asks the game for the ground under it (X10). Which
   instances a layout holds is
-  the build script's choice (M3), and a script may write any number of layouts from one routed
+  the make script's choice (M3), and a script may write any number of layouts from one routed
   design.
 - **K16.** An action may be given a name. A condition may wait on a named action: on its being
   done, or on what it pasted being built. `flow ITEM >= RATE` holds when the game made that
@@ -851,7 +854,7 @@ commands on the live game (K17).
 **Sizing**
 
 - **K24.** The ratio calculator answers, for an item and a rate, the machines and raw inputs it
-  takes, with every machine at full speed (A2). A build script may call it to fill a parameter
+  takes, with every machine at full speed (A2). A make script may call it to fill a parameter
   (M11). The rate planner answers, for a design as built and its ask table, what each machine
   connection carries in steady state when the output ends take their asks and everything
   upstream backs up to them, as Lua mode measures it (O7): its planned rate, its nominal rate
@@ -870,12 +873,12 @@ poles, roboports and beacons.
   `place_beacons` beacons. Each is a step (B8): it takes a layout and the targets to serve, and
   returns a layout holding only its own entities, with its findings. It changes neither the
   layout it read nor a game.
-- **Q2.** A cover is data, and what becomes of it is the player's choice. The build script may
+- **Q2.** A cover is data, and what becomes of it is the player's choice. The make script may
   add it to a factory's layout, write it as a layout of its own, change it, keep an earlier one
   in its place, or drop it. It reaches a game the way any layout does, by a paste the
   player runs (X10, B3).
 - **Q3.** A cover tool decides from its inputs alone (U2). It reads no committed layout, keeps
-  nothing from an earlier build and has no rule of its own for keeping an entity. An entity the
+  nothing from an earlier compile and has no rule of its own for keeping an entity. An entity the
   player wants to stay is one the player passes in as standing: it is worked around and counted
   as serving, never moved or removed (S3). `join_standing(layout, reading)` passes in what a
   reading (X1) shows standing: it returns the layout with the reading's electric poles, the
@@ -891,10 +894,10 @@ poles, roboports and beacons.
     an accumulator, an energy interface) is in a pole's supply area.
   - **robots, logistic**: every logistic chest and logistic gate among the targets is in a
     roboport's logistic area.
-  - **robots, build**: every target is in a roboport's construction area.
+  - **robots, construction**: every target is in a roboport's construction area.
   - **beacons**: every target machine is in the effect area of as many beacons as the player
     asks for it.
-- **Q5.** `place_roboports` has the two modes `logistic` and `build`. The player names one; a call
+- **Q5.** `place_roboports` has the two modes `logistic` and `construction`. The player names one; a call
   with neither is an error that lists both.
 
 **Connection**
@@ -922,7 +925,7 @@ poles, roboports and beacons.
   not one network, listing its parts.
 - **Q11.** Each cover has a check that is a call (B10). It reads a layout as it stands, whatever
   placed it, and reports the same findings. A kept cover that no longer serves its targets is
-  reported on every build that runs the check. A pole placed only to carry a circuit wire is not a
+  reported on every compile that runs the check. A pole placed only to carry a circuit wire is not a
   power pole: the power check reads it as neither part of a network nor idle.
 
 ## 17. The language
@@ -933,7 +936,7 @@ poles, roboports and beacons.
   and the statements of its top level, which is itself a design.
 - **M2.** `import NAME from "FILE"` brings in a module or a kind of another file.
 - **M3.** Every instance, port and net has a path: its own name after the names of the instances
-  it stands inside. A path is stable across builds. A build script names things by path.
+  it stands inside. A path is stable across compiles. A make script names things by path.
 - **M4.** A line the parser refuses says the line to write instead.
 
 **Instances and kinds**
@@ -954,9 +957,9 @@ poles, roboports and beacons.
 - **M10.** Where a whole number is expected, an expression that gives a fraction is an error
   that names `ceil` and `floor` (G23). A unit is written outside the expression: `rate=($columns
   * 0.9)/s`.
-- **M11.** A parameter with no default and no value from the build script is reported by name,
+- **M11.** A parameter with no default and no value from the make script is reported by name,
   as is every expression that depends on it. The toolkit never picks a value.
-- **M12.** Every build reports each parameter and expression with the value it came to.
+- **M12.** Every compile reports each parameter and expression with the value it came to.
 
 **Modules**
 
@@ -979,10 +982,10 @@ poles, roboports and beacons.
   nothing outside its box, whatever it ends at: a machine inside the module or the module's own
   edge ports. A box inside a box follows the same rule at each level. Where a net does not fit
   under the rule, the router says so, naming the module it is held to or shut out of. Both
-  moves have named exceptions the build script gives in the route call's options, for a build,
+  moves have named exceptions the make script gives in the route call's options, for a compile,
   a module or a net: a net that may place through the boxes of modules it is not written in, and
   an inside net that may leave its own box.
-- **M15.** Which modules are routed and stored as one is the build script's choice.
+- **M15.** Which modules are routed and stored as one is the make script's choice.
 
 **Ports**
 
@@ -1043,7 +1046,7 @@ poles, roboports and beacons.
   tested with the net's other consumers not drawing, and the connection is left out of their
   test. `rate=0` means only joining is owed.
 - **M26.** A power net is written only to reach a switch's port: `power labs: sw.right ->
-  labfield.power`. Every other power port is in its parent's power net. The build gives each
+  labfield.power`. Every other power port is in its parent's power net. The compile gives each
   power port a net id, and two things are electrically apart exactly when their ids differ.
 
 **Literals and settings**
@@ -1085,9 +1088,9 @@ poles, roboports and beacons.
   cell, switch and bus. A player reads it, copies it and changes it. Nothing in it is known to
   the core by name.
 - **M30.** An instance, a module, a net, a port or a file may carry `data { key = value, ... }`.
-  The toolkit gives it no meaning and hands it to the build script with the thing's path. A
+  The toolkit gives it no meaning and hands it to the make script with the thing's path. A
   change to `data` alone changes no step's result (U2).
-- **M31.** The language assumes poles, roboports and beacons are placed by the build's cover tools
+- **M31.** The language assumes poles, roboports and beacons are placed by the compile's cover tools
   (part 16). The power cover takes the power net ids as input, places one network for each id, and
   joins no poles of different ids.
 - **M40.** The decisions a factory makes about its stock while it runs are library modules of
@@ -1120,7 +1123,7 @@ poles, roboports and beacons.
   the box that holds it. A reading also carries what each entity asks the logistic network for
   (a requester or buffer chest's requests, item and count), and what is ordered into each and
   has not arrived, robots still to bring it (a carry in, a pasted fuel or module order). A reading kept in a file (`fk read
-  -o FILE`) loads back through a call of B18, and its layout is what a build keeps off and
+  -o FILE`) loads back through a call of B18, and its layout is what a compile keeps off and
   joins.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
   compare, census, stock, and look, which also takes the terrain of its area (X19). No view
@@ -1238,10 +1241,10 @@ poles, roboports and beacons.
 
 **Signals**
 
-- **Y1.** `signal x` declares a signal the build assigns. `signal x = signal-T` pins it to a
+- **Y1.** `signal x` declares a signal the compile assigns. `signal x = signal-T` pins it to a
   game signal.
 - **Y2.** One authority owns every signal of a design. It refuses a second claim on the same
-  game signal, and every build reports the map of names to game signals.
+  game signal, and every compile reports the map of names to game signals.
 
 **Wires**
 
@@ -1257,7 +1260,7 @@ poles, roboports and beacons.
   script asks, the power poles (Y18). A wire that a condition or a guard needs is written in the
   library module that holds it.
 - **Y6.** Which signals share a wire is the player's choice. Signals on one wire from several
-  drivers add, and the build says which wires have more than one driver. A module's own wire
+  drivers add, and the compile says which wires have more than one driver. A module's own wire
   port, wired from outside, adds no driver to the wire.
 - **Y7.** A wire with no driver, a wire with no reader, and two wires of one colour on one
   connector are each reported.
@@ -1271,14 +1274,14 @@ poles, roboports and beacons.
 
 **Placing wires**
 
-- **Y9.** Placing a wire is a build step. It turns each written wire into wire segments between
+- **Y9.** Placing a wire is a compile step. It turns each written wire into wire segments between
   its connectors, each within the reach the game's data gives (Q9), and carries a wire that is
   too long along poles.
 - **Y10.** The step reports each wire it could not place and places nothing in its place.
 
 **What circuits are not part of**
 
-- **Y11.** Circuits are not part of the rate model, the judge or the oracle. A build script may
+- **Y11.** Circuits are not part of the rate model, the judge or the oracle. A make script may
   mark a machine or a net as not flowing for a judgement. What a circuit does over time is
   tested by the player's own tests.
 - **Y12.** A condition on the logistic network needs no wire. The entity that carries it is
@@ -1305,7 +1308,7 @@ former neighbours to each other.
 - **Y17.** A pole a person builds by hand in the game joins every pole in its reach. The
   comparison lists the wires it made that the layout lacks (X7), and cutting them is a call
   (X13).
-- **Y18.** A build script may have the step carry a wire on the power poles that stand in the
+- **Y18.** A make script may have the step carry a wire on the power poles that stand in the
   layout (the covers' and its own): pole to pole within circuit reach, entering and leaving at
   the poles nearest its ends, with poles of the wire's own only where they leave a gap, as few
   as can join it. A script may also have a wire placed to every pole of a set it names (every
@@ -1332,7 +1335,7 @@ former neighbours to each other.
 
 The toolkit hands the player the ground as data and stops there. What the ground means for a
 factory (where to build, which cells a route must go round, which ore a drill stands on) is
-worked out by the player: in the build script, as ordinary Python over the terrain data, or by
+worked out by the player: in the make script, as ordinary Python over the terrain data, or by
 reading the file directly. This is meant: such decisions are programming a player does well, and
 the toolkit does not hold them.
 
@@ -1343,7 +1346,7 @@ the toolkit does not hold them.
 - **Z2.** A terrain file is generated from a game's map by a call: an area in, a terrain file
   out. The call changes nothing in the game and generates no chunk. A script can read a game's
   ground as terrain and write it as a terrain file, by calls of the API.
-- **Z3.** A build script may read a terrain file: one call gives its contents as documented
+- **Z3.** A make script may read a terrain file: one call gives its contents as documented
   data (B18). The file is plain text a player may also read directly.
 - **Z4.** No step reads a terrain file on its own, and the toolkit draws no conclusion from
   one. Turning terrain into cells to stay off is the script's own code.

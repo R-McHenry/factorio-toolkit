@@ -25,7 +25,7 @@ class Unset:
 
 @dataclass(frozen=True)
 class Value:
-    """One line of the build's parameter report (M12): where, the text as written, and the
+    """One line of the compile's parameter report (M12): where, the text as written, and the
     value it came to (a number, a word, or :class:`Unset`)."""
     where: str         # an instance path, then the parameter's or the field's name
     text: str
@@ -257,4 +257,4 @@ def whole(expr: Expr, env: dict, what: str):
 # TEST: M10 `rate=($columns * 0.9)/s` evaluates; `@($n / 2, 0)` with odd n names ceil and floor
 # TEST: M11 a parameter with no default and no value is reported by name with every expression
 #       that depends on it
-# TEST: M12 every build reports each parameter and expression with its value
+# TEST: M12 every compile reports each parameter and expression with its value

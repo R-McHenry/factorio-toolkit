@@ -56,7 +56,7 @@ one target. :func:`net_names` and :func:`net_lanes` read it, :func:`pair_net` an
 write it; a ``~<net>`` owner may name such a carrier's nets (``~ore|fuel``: the route of two nets
 that share a belt).
 
-A **piece** cut from a placed whole (5.0.22: ``stage.settings_of``, a build script's own cut) may
+A **piece** cut from a placed whole (5.0.22: ``stage.settings_of``, a make script's own cut) may
 hold a ``~<net>`` owner's row whose net no carrier of the piece carries: a branch onto a lane pair
 (``~coal|ore/rb0 net=ore``) whose trunk, the carrier of ``coal``, stands in another piece. A
 ``net <name>`` line records such a net: the cut found a carrier of it in the whole, so the owner
@@ -72,7 +72,7 @@ A sealed module's **port tile** is a record of its own (2.0.41, PLAN-GLOBAL phas
 the module's own cells** (about its origin, whatever the parent does with it), ``dir``
 the port carrier's direction in that frame, ``lane`` the lane(s) the port occupies (one, or ``LR``
 for both lanes) and ``items`` what it carries (``|`` splits a pair's left and right lane, ``,``
-several items on one lane). The build writes it when it chooses the tile, and a rebuild reads it
+several items on one lane). The compile writes it when it chooses the tile, and a recompile reads it
 back, so a parent change never moves a port: the tile is kept like a committed route, and the
 module's own routes with it. A pinned port (``@w4``) whose record disagrees is a ``port`` line,
 and the pin wins.
@@ -246,9 +246,9 @@ class Plot:
 
 @dataclass
 class PortRec:
-    """A sealed module's port tile, recorded (2.0.41, PLAN-GLOBAL phase A): the tile the build
+    """A sealed module's port tile, recorded (2.0.41, PLAN-GLOBAL phase A): the tile the compile
     chose **in the module's own frame**, its direction there, the lane(s) it occupies and what it
-    carries. Kept like a committed route: a rebuild reads the tile back, so a parent change never
+    carries. Kept like a committed route: a recompile reads the tile back, so a parent change never
     moves a port."""
     key: str                                      # "<inst>.<name>"
     x: int

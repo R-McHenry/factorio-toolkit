@@ -1,8 +1,8 @@
 """Each check is a call; the script chooses which run (B10, Q11, I1, Y7, M22).
 
 A check takes step data and returns findings. ``CHECKS`` names the ones the toolkit ships; the
-default build runs them all. A script's own check is any function that returns findings, or a
-call of ``fk.build.context.finding``.
+default compile runs them all. A script's own check is any function that returns findings, or a
+call of ``fk.compile.context.finding``.
 """
 from __future__ import annotations
 

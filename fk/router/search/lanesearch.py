@@ -686,7 +686,7 @@ class LaneJob:
         self.mines = {k: (tuple(v[0]), int(v[1]), bool(v[2]) if len(v) > 2 else False)
                       for k, v in (mines or {}).items()}
         #: 5.0 step 3: {id: Standing} what stands of a net: its tree is seeded with it and only
-        #: the ends that do not stand in it are searched (a rebuild that grows the net)
+        #: the ends that do not stand in it are searched (a recompile that grows the net)
         self.standing = dict(standing or {})
         #: 5.0 step 2.3: a leg is searched with the short hands first, and with the long ones
         #: too only where no short one routes (the rule: fast ones; a hand of the far row
@@ -3466,7 +3466,7 @@ def carry_open(k, reach):
 
 def _short_kinds(k):
     """((name, items/s onto a belt), ...) the short hands a carry may be, cheapest first
-    (5.2.1: the build's allowed kinds, ``route.route_ctx``'s ``carry_kinds``); a caller's
+    (5.2.1: the compile's allowed kinds, ``route.route_ctx``'s ``carry_kinds``); a caller's
     own ``carry_name`` and ``carry_rate`` where it names one; () none."""
     kinds = k.get("carry_kinds")
     if kinds:
@@ -4430,7 +4430,7 @@ def _hand_flows(tree, job):
     hands along it leave. A splitter gives each output half, and what one output does not take
     goes to the other (the judge's rule, ``fkcore.throughput``); an output takes what the hands
     below it ask, a belt end of the net or a ride anything. A count on the tree alone, with no
-    lanes: it says whether a splitter's branch carries its hands' share, not what the build
+    lanes: it says whether a splitter's branch carries its hands' share, not what the compile
     will measure."""
     taps_of = {g.name: g for g in job.goals if isinstance(g, Tap)}
     if not job.cap or any(g.options is None or not g.rates for g in taps_of.values()

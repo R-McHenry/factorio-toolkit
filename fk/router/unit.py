@@ -93,7 +93,7 @@ def _carried_key(car, plan, unit, nets, records):
     ask rows, the settings that apply, the standing pieces the search grows or starts from, the
     ground it must keep off (every other entity, the cells to stay off, the other units' records)
     and what each net is to do."""
-    from ..build import content
+    from ..compile import content
 
     def pieces(rows):
         out = []

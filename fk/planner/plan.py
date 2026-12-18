@@ -637,6 +637,6 @@ def check_names(plan: Plan, catalog=None):
 
 # TEST: K1 two statements on following lines start together
 # TEST: K14 a plan with no blocks is every action at once
-# TEST: K15 paste takes a layout a build wrote
+# TEST: K15 paste takes a layout a compile wrote
 # TEST: K2 [ ] and ( ) nest; an empty block is done at once; a comma separates statements
 # TEST: K5 a bare `when` at the top level is refused with the [ ] form to write

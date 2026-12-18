@@ -205,7 +205,7 @@ def routed_designs():
     from fk import force
     force.force("all")
     try:
-        d, r, j = fp.build(fp.TOP, "pipe 4,1\npipe 3,1\n")
+        d, r, j = fp.compile(fp.TOP, "pipe 4,1\npipe 3,1\n")
         out.append(("fluid", d, asks(d), r, j))
     finally:
         force.force("none")

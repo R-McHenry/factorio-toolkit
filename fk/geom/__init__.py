@@ -31,4 +31,4 @@ __all__ = ["cells", "transform", "frame", "Mismatch", "KindError", "Transform", 
 # TEST: G21 G22 G24 values of two systems do not combine; numbers are read by naming the system
 # TEST: G23 a fraction where a cell is expected raises and is never rounded
 # TEST: G25 an origin may stand outside its area; no area is a width and height
-# TEST: G26 a design built at turns 0-3 gives four layouts that are exact rotations (build level)
+# TEST: G26 a design compiled at turns 0-3 gives four layouts that are exact rotations (compile level)

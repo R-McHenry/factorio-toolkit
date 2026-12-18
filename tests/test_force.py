@@ -1,12 +1,12 @@
-"""The force a build is for (SPEC F2, C5; NOTES "Answers to the proposals" 16): stated by the
-build script, never assumed; the judge, the router and the oracle read the one statement."""
+"""The force a compile is for (SPEC F2, C5; NOTES "Answers to the proposals" 16): stated by the
+make script, never assumed; the judge, the router and the oracle read the one statement."""
 import os
 import tempfile
 import unittest
 
 from fk import config
 from fk import force as F
-from fk.build import context
+from fk.compile import context
 from fk.report import Misuse
 
 SRC = '''
@@ -89,7 +89,7 @@ class Stated(unittest.TestCase):
                 context._current.reset(tok)
         self.assertIsNone(F.stated())
 
-    def test_F2_the_default_build_stops_with_no_force(self):
+    def test_F2_the_default_compile_stops_with_no_force(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "t.fk")
             with open(p, "w", encoding="utf-8") as f:
@@ -97,9 +97,9 @@ class Stated(unittest.TestCase):
             with self.assertRaises(F.NoForce) as e:
                 context.run_script(p, os.path.join(d, "out"), echo=lambda _l: None)
             self.assertIn("--research", str(e.exception))
-            built = context.run_script(p, os.path.join(d, "out"), echo=lambda _l: None,
+            compiled = context.run_script(p, os.path.join(d, "out"), echo=lambda _l: None,
                                        research="none")
-            self.assertTrue(built.written)
+            self.assertTrue(compiled.written)
 
 
 if __name__ == "__main__":

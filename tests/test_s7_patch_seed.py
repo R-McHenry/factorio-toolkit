@@ -1,19 +1,19 @@
 """Patching a piece the toolkit placed seeds that piece (SPEC S7), with B12 (what a patch changes is
 the player's) and S3/S4 (a seed stands; the toolkit completes the route around it).
 
-``fk.build.patch.patch`` names a piece by its module cell and the kind expected there. The
-layout it returns carries the piece as the player's seed; the next build starts from that layout
+``fk.compile.patch.patch`` names a piece by its module cell and the kind expected there. The
+layout it returns carries the piece as the player's seed; the next compile starts from that layout
 (``standing_layout``) and the piece stands as it is.
 """
 import os
 import tempfile
 import unittest
 
-from fk.build.patch import patch
+from fk.compile.patch import patch
 from fk.layout import text as fkp_text
 from fk.layout.record import PLAYER, TOOLKIT
 from fk.router.standing import standing_layout
-from tests import _buildkit as K
+from tests import _compilekit as K
 from tests._judgekit import asks, cat, design, judge, route
 
 SRC = '''
@@ -104,8 +104,8 @@ class Patched(unittest.TestCase):
             self.assertEqual(r.layout.xy(e), self.cell)
 
 
-class Built(unittest.TestCase):
-    """The same through the build script: a patch after the route, then the layout committed."""
+class Compiled(unittest.TestCase):
+    """The same through the make script: a patch after the route, then the layout committed."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -118,7 +118,7 @@ class Built(unittest.TestCase):
         " replace='fast-transport-belt', catalog=Catalog.load())\n"
         "j = judge").replace("write_layout(r.layout", "write_layout(pr.layout")
 
-    def test_S7_the_layout_a_build_writes_holds_the_patched_piece_as_a_seed(self):
+    def test_S7_the_layout_a_compile_writes_holds_the_patched_piece_as_a_seed(self):
         res, lines = K.run(self.dir, self.BODY)
         lay = fkp_text.loads(K.read(self.dir, "out", "lay.fkp"), cat())
         seeds = [e for e in lay.entities.values() if e.attr("seed")]

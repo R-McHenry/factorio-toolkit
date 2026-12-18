@@ -51,7 +51,7 @@ COSTS = {"belt": 1.0, "turn": 0.6, "ug": 6.0, "split": 3.0, "tap": 2.0, "long_ta
          # cheaper at the default prices (``lanesearch.carry_open``), as a tunnel is not;
          # ``long_carry_rate`` / ``long_carry_name`` its rate and item (None: no long hand as a
          # carrier)
-         # 5.2.1: no kind is named here. The kinds a carry may be are the build's allowed
+         # 5.2.1: no kind is named here. The kinds a carry may be are the compile's allowed
          # hands (``route.route_ctx``: ``carry_kinds`` ((name, items/s), ...) cheapest first,
          # ``long_carry_name`` only where the long hand is allowed); a search handed none places
          # no carry hand. No move of the lane search places a chest, so no chest kind either

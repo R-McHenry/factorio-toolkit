@@ -30,7 +30,7 @@ def is_name(text: str) -> bool:
 
 
 class FkSyntaxError(Exception):
-    """Source that cannot be read: one of the two things that stop a build (J6). ``advice`` is
+    """Source that cannot be read: one of the two things that stop a compile (J6). ``advice`` is
     the line to write instead (M4); ``source`` is the text of the line it stands on."""
 
     def __init__(self, path, line, msg, advice="", source=""):

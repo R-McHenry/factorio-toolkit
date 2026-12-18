@@ -4,7 +4,7 @@ A capital read is the raw count of what the play's force owns, over its whole su
 production entities by name and recipe (how many, crafts finished since the read before, the
 machine-seconds they ran, their status, the modules in them), drills, labs and beacons by status,
 every other entity standing (infrastructure) by name, every item by where it is, robots in the air
-and in roboports, and research. Nothing is priced and nothing is scored: that is a build script's
+and in roboports, and research. Nothing is priced and nothing is scored: that is a make script's
 work, made from the record afterwards (K22).
 
 The read is one Lua call (``fk/game/lua/capital.lua``) that only reads and registers nothing

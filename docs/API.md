@@ -1,4 +1,4 @@
-# The API of a build script
+# The API of a make script
 
 Generated from `fk/api.py` by `tools/api_doc.py` (B18): do not edit by hand.
 
@@ -6,7 +6,7 @@ Generated from `fk/api.py` by `tools/api_doc.py` (B18): do not edit by hand.
 from fk.api import *
 ```
 
-Each step is a function from documented data to documented data (B8); a step never changes what it was given (B19). A design problem comes back as a `Finding` in the result, never as an exception (B16); only `Misuse` and `Broken` raise. Under `fk build` every step is wrapped by the run context (B20); run bare, the same call returns the same value (B21).
+Each step is a function from documented data to documented data (B8); a step never changes what it was given (B19). A design problem comes back as a `Finding` in the result, never as an exception (B16); only `Misuse` and `Broken` raise. Under `fk compile` every step is wrapped by the run context (B20); run bare, the same call returns the same value (B21).
 
 ## The steps (B8)
 
@@ -136,7 +136,7 @@ Apply one patch to a layout: one step, whatever the number of its targets.
 write_layout(layout, path: str, *, catalog=None) -> Written
 ```
 
-Write a layout's canonical text to ``path``. Raises ``InvariantError`` for a layout that breaks an invariant: the only thing that stops a build by itself (I1, J6).
+Write a layout's canonical text to ``path``. Raises ``InvariantError`` for a layout that breaks an invariant: the only thing that stops a compile by itself (I1, J6).
 
 ### `picture`
 
@@ -390,7 +390,7 @@ The keys of the layout's power poles (every electric pole a wire does not own: t
 
 ### `Stopped`
 
-The build was stopped: by a stop request (B6) or by the script's own choice (J6).
+The compile was stopped: by a stop request (B6) or by the script's own choice (J6).
 
 ### `Checked`
 
@@ -453,7 +453,7 @@ Misuse(msg: str = '', *args, advice: str = '')
 
 ### `Broken`
 
-An invariant of the toolkit broke (B16, J6, I1). The only thing beside unreadable source that stops a build by itself.
+An invariant of the toolkit broke (B16, J6, I1). The only thing beside unreadable source that stops a compile by itself.
 
 ### `Cell`
 
@@ -882,7 +882,7 @@ Plan(body: 'Block', end: 'tuple | None' = None, start: 'str | None' = None, text
 
 ### `Scoped`
 
-A value for a build, with overrides for modules (by instance path) and nets (by path).
+A value for a compile, with overrides for modules (by instance path) and nets (by path).
 
 | field | type | default |
 |---|---|---|
@@ -942,7 +942,7 @@ One net's grade on the three things (J1).
 
 ### `Verdict`
 
-The build's one verdict (J5).
+The compile's one verdict (J5).
 
 | field | type | default |
 |---|---|---|
@@ -1149,7 +1149,7 @@ A stated force: its research as written, and what that gives.
 
 ### `NoForce`
 
-A step needs the force's hand size and the build stated no force.
+A step needs the force's hand size and the compile stated no force.
 
 ```python
 NoForce(msg: str = '', *args, advice: str = '')
@@ -1311,7 +1311,7 @@ A script's own finding (B10): it appears in the same report and verdict as the t
 out_dir(default: str | None = None) -> str | None
 ```
 
-The folder the running build keeps its files in (``fk build --out``, B6), or ``default`` when the script runs without a run context. A script writes its layouts there.
+The folder the running compile keeps its files in (``fk compile --out``, B6), or ``default`` when the script runs without a run context. A script writes its layouts there.
 
 ### `stop_requested`
 
@@ -1351,7 +1351,7 @@ A ``Layout`` -> its canonical text. With a catalog it is the writer: it refuses 
 measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 120, terrain=None, research=None) -> Measurement
 ```
 
-The standard test of a routed layout (O2): paste it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line names the force.
+The standard test of a routed layout (O2): paste it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force the compile stated, F2). The first line names the force.
 
 ### `force`
 
@@ -1359,7 +1359,7 @@ The standard test of a routed layout (O2): paste it, supply every driver, sink e
 force(research=None) -> Force
 ```
 
-State the build's force (F2, C5): ``research`` is ``"none"``, ``"all"`` or technology names. Kept in the run context under ``fk build``; for the process otherwise.
+State the compile's force (F2, C5): ``research`` is ``"none"``, ``"all"`` or technology names. Kept in the run context under ``fk compile``; for the process otherwise.
 
 ### `force_stated`
 
@@ -1367,7 +1367,7 @@ State the build's force (F2, C5): ``research`` is ``"none"``, ``"all"`` or techn
 force_stated() -> Force | None
 ```
 
-The force the build stated, or None.
+The force the compile stated, or None.
 
 ### `lua_mode`
 
@@ -1375,7 +1375,7 @@ The force the build stated, or None.
 lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None, research=None) -> Measurement
 ```
 
-Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.paste``), ``research`` the force's (``Oracle``; None: the force the build stated, F2); the first line names the force. The script moves items into and out of each machine itself, past every inserter, the player's included: the separation is between the machines that process and the connectors, and inserters are always the router's (the owner, 2026-12-13).
+Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.paste``), ``research`` the force's (``Oracle``; None: the force the compile stated, F2); the first line names the force. The script moves items into and out of each machine itself, past every inserter, the player's included: the separation is between the machines that process and the connectors, and inserters are always the router's (the owner, 2026-12-13).
 
 ### `join_standing`
 
@@ -1559,7 +1559,7 @@ A plan from its file (``parse_plan`` of the file's text).
 read_reading(path)
 ```
 
-A reading kept in a file (``fk read -o FILE``; ``fk.game.reading.dump``): what one read of a game returned, with no game. Its ``layout`` is every entity that stood, in the layout's own form (keys ``?/<x>,<y>,<name>``): what a build keeps off (``Obstacles``, ``merge``) and joins. ``seen[key]`` is each entity's live state (``Seen``): whether it is a ghost or ordered out, what it holds, what it is doing, what it asks the logistic network for.
+A reading kept in a file (``fk read -o FILE``; ``fk.game.reading.dump``): what one read of a game returned, with no game. Its ``layout`` is every entity that stood, in the layout's own form (keys ``?/<x>,<y>,<name>``): what a compile keeps off (``Obstacles``, ``merge``) and joins. ``seen[key]`` is each entity's live state (``Seen``): whether it is a ghost or ordered out, what it holds, what it is doing, what it asks the logistic network for.
 
 ### `read_record`
 
@@ -1599,7 +1599,7 @@ One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path)
 standing_tier(layout, net, catalog=None)
 ```
 
-The belt tier ``net`` stands at in ``layout`` (its fastest belt's), for a build script to read and name (card 0033; ``RouteRec.tier`` gives it for every routed net).
+The belt tier ``net`` stands at in ``layout`` (its fastest belt's), for a make script to read and name (card 0033; ``RouteRec.tier`` gives it for every routed net).
 
 ### `start_planner`
 
@@ -1647,7 +1647,7 @@ Every technology of the data set: prerequisites, the recipes it unlocks, its uni
 terrain_from_game(game, area, *, surface=None)
 ```
 
-Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes. It changes nothing in the game and generates no chunk; a cliff is the cells it occupies (Z1). Not a build step: a build script reads no game (B2), so a script of its own keeps the ground in a file (``write_terrain``) and the build reads that (``read_terrain``).
+Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes. It changes nothing in the game and generates no chunk; a cliff is the cells it occupies (Z1). Not a compile step: a make script reads no game (B2), so a script of its own keeps the ground in a file (``write_terrain``) and the compile reads that (``read_terrain``).
 
 ### `underground_crosses`
 

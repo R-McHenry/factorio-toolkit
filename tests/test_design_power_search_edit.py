@@ -23,7 +23,7 @@ def cat():
     return _CAT[0]
 
 
-def build(src, params=None):
+def compile(src, params=None):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "t.fk")
         with open(p, "w", encoding="utf-8") as f:
@@ -55,7 +55,7 @@ _D = []
 
 def design():
     if not _D:
-        _D.append(build(SRC))
+        _D.append(compile(SRC))
     return _D[0]
 
 
@@ -102,7 +102,7 @@ class Power(unittest.TestCase):
         self.assertEqual([(n.id, n.name, n.switch) for n in d.power_nets],
                          [(0, "main", None), (1, "labs", "sw.right")])
         self.assertEqual(set(d.power), {p for p, x in d.ports.items() if x.kind == M.POWER})
-        self.assertEqual(dict(build(SRC).power), dict(d.power))
+        self.assertEqual(dict(compile(SRC).power), dict(d.power))
 
     def test_M26_entities_take_their_instances_power_id(self):
         """M26, M31: an entity's power id is its instance's; apart exactly when the ids differ."""
@@ -121,7 +121,7 @@ class Power(unittest.TestCase):
 
     def test_M26_power_net_naming_no_power_port_is_a_finding(self):
         """M26: a power line that names no power port is reported."""
-        d = build(SRC + "power odd: sw.middle -> u.power\n")
+        d = compile(SRC + "power odd: sw.middle -> u.power\n")
         self.assertIn("sw.middle", {f.where for f in d.findings if f.code == "no-port"})
         self.assertEqual(d.power["u.power"], 0)
 
@@ -246,7 +246,7 @@ class Edits(unittest.TestCase):
 
     def test_S4_seed_call_means_the_seed_line(self):
         """S4: seed as a script call gives the same seed as the seed line in source."""
-        line = build(SRC + "seed gears: transport-belt 15,10 E\n")
+        line = compile(SRC + "seed gears: transport-belt 15,10 E\n")
         call = edit.seed(design(), "gears", ["transport-belt 15,10 E"])
         def plain(d):
             return [(s.net, s.name, s.piece.xy(d.root), s.piece.dir(d.root), s.attrs)
@@ -258,7 +258,7 @@ class Edits(unittest.TestCase):
 
     def test_S4_unroute_call_means_the_unroute_line(self):
         """S4: unroute as a script call records the same as the unroute line; twice is once."""
-        line = build(SRC + "unroute gears\n")
+        line = compile(SRC + "unroute gears\n")
         call = edit.unroute(design(), "gears")
         self.assertEqual(call.unroute, line.unroute)
         self.assertEqual(call.unroute, ("gears",))
@@ -271,7 +271,7 @@ class Edits(unittest.TestCase):
         self.assertTrue(held.nets["gears"].hold)
         self.assertFalse(edit.unhold(held, "gears").nets["gears"].hold)
         self.assertFalse(d.nets["gears"].hold)
-        word = build(SRC.replace("net gears:", "net gears hold:"))
+        word = compile(SRC.replace("net gears:", "net gears hold:"))
         self.assertTrue(word.nets["gears"].hold)
 
     def test_Y11_net_marked_not_flowing_asks_nothing(self):
@@ -308,10 +308,10 @@ class AddInstance(unittest.TestCase):
 
     def test_B12_added_instance_is_what_the_line_elaborates_to(self):
         """B12: add_instance gives the instance, ports and entities the same line in source gives."""
-        from fk.build.content import key
+        from fk.compile.content import key
         added = edit.add_instance(design(), "b", "Assembler", {"recipe": "iron-gear-wheel"},
                                   at=(14, 10, 1))
-        line = build(SRC + self.LINE)
+        line = compile(SRC + self.LINE)
         new = sorted(p for p in added.instances if p not in design().instances)
         self.assertEqual(new, sorted(p for p in line.instances if p not in design().instances))
         import dataclasses

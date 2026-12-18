@@ -1,0 +1,90 @@
+title = "lay -> place in a design, paste in the game; the cover calls are place_* (the sweep of bf21832)"
+
+# The rules of the sweep that commit bf21832 applied, written down after it. On a tree where the
+# sweep is done `--check` passes: no lay form is left but a variable named `lay` (a layout) and
+# the pinned lines below. Run on bf21832's parent it gives the word sweep; the sentences bf21832
+# reworded by hand (covers as a verb, placement, the `place` command of X12) are not in it.
+
+exclude = [
+  "tools/reword.py", "tests/test_tools_reword.py",
+  "fk/facts/data/**", "tools/measurements/**", "REMAINING.md",
+  # the story's prose was not swept: it keeps its lay forms, and STORY.md still names lay_wires
+  "story/STORY.md", "story/*.fk", "story/plan.txt",
+]
+
+[[scope]]
+name = "game"
+files = ["fk/game/**", "fk/planner/**", "fk/oracle/**", "fk/cli.py", "fk/facts/platform.py",
+         "tests/test_facts_p62_platform.py", "tests/test_game*",
+         "tests/test_plan*", "tests/test_sim*", "tests/test_oracle*", "tests/test_cli*",
+         "tests/test_live*", "tests/test_paste*", "tests/test_read*", "tests/test_look*",
+         "tests/test_views*", "tests/test_inspect*", "tests/test_census*", "tests/test_walk*",
+         "tests/test_compare*", "tests/test_capital*", "tests/test_record*", "tests/_fake_*",
+         "tests/_oracle_fakes.py", "tools/**"]
+
+[[scope]]
+name = "design"
+files = ["**"]
+
+[[family]]
+name = "lay"
+stem = "^(lay|lays|laid|laying)$"
+code = "own"
+code_words = ["lay"]
+
+[family.sense]
+design = {lay = "place", lays = "places", laid = "placed", laying = "placing"}
+game = {lay = "paste", lays = "pastes", laid = "pasted", laying = "pasting"}
+own = "keep"
+left = "keep"
+
+[family.scope]
+game = "game"
+design = "design"
+
+# the public calls, renamed wherever they are written. bf21832 also renamed the layout operations
+# paste_into and paste_routes to place_into and place_routes; they are not here because
+# scripts/README.md still names `paste_routes`, which `--check` would report.
+[rename]
+cover_power = "place_poles"
+cover_robots = "place_roboports"
+cover_beacons = "place_beacons"
+lay_wires = "place_wires"
+
+[[move]]
+from = "fk/circuits/lay.py"
+to = "fk/circuits/place.py"
+
+[[move]]
+from = "fk/game/lua/place.lua"
+to = "fk/game/lua/paste_entity.lua"
+
+# a variable named `lay` is a layout, shortened
+[[rule]]
+kind = ["code"]
+token = ["lay", "lay_", "lay_at", "lay_of", "lay_k", "lay_end", "lay_keys", "lay0", "lay2"]
+sense = "own"
+why = "a layout, shortened"
+
+# what bf21832 left as it was: the kernel's comments, test data, three Lua comments, and five
+# names in tests. Taking a line out of here finishes the sweep there.
+[[rule]]
+files = ["native/**", "tests/data/**", "fk/library/platform.lua", "fk/picture/viewer/lua/*.lua"]
+sense = "left"
+
+[[rule]]
+kind = ["code"]
+token = ["LayWires", "FoundationLaid", "HandLaid", "StoneLaid",
+         "test_the_defence_modules_lay_their_turrets_and_mines"]
+sense = "left"
+
+[[rule]]
+files = ["SPEC.md"]
+match = '\bmeans to lay foundation\b'
+sense = "design"
+
+# in the spec and the script calls: what a paste, a write, a platform or the game does
+[[rule]]
+files = ["SPEC.md", "fk/api.py", "fk/help/**"]
+match = '\b(paste|pastes|write|writes|platform|game|oracle|foundation|call) (\w+ ){0,4}(lay|lays|laid)\b|\b(lay|lays|laid) (\w+ ){0,2}(ghosts?|foundation|at once|as a ghost|again by the same paste|in a game|under the layout)\b|\b(stands as|landfilled \(|surface it was|and the new one|ground it|piece it) laid\b|\bnot laid; a cliff\b|\b(layout|cells|generated) lays\b'
+sense = "game"

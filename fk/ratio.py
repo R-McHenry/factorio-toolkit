@@ -1,7 +1,7 @@
 """The ratio calculator (K24, A2, M11).
 
 It answers, for an item and a rate, the machines and raw inputs it takes, with every machine at
-full speed. A build script may call it to fill a parameter (``elaborate(source,
+full speed. A make script may call it to fill a parameter (``elaborate(source,
 params={"columns": ratio(...).machines["iron-gear-wheel"]})``); the toolkit itself never picks
 a value (M11).
 

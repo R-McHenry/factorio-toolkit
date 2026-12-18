@@ -249,7 +249,7 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     of the ask table the script could move items for, from the mean of the last ``settle_n``
     windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran
     it and what they made. ``terrain`` is the ground (``Oracle.paste``), ``research`` the
-    force's (``Oracle``; None: the force the build stated, F2); the first line names the force. The script moves items into and out of each machine itself,
+    force's (``Oracle``; None: the force the compile stated, F2); the first line names the force. The script moves items into and out of each machine itself,
     past every inserter, the player's included: the separation is between the machines that
     process and the connectors, and inserters are always the router's (the owner, 2026-12-13)."""
     # TEST: O6 no route piece stands; a move is limited only by the consumer's room
@@ -257,7 +257,7 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     # TEST: O7 the result has O5's shape and lists the connections it could not move
     layout = layout if layout is not None else design.layout
     from .oracle import stated_research
-    research = stated_research(research)                # F2: the build's force
+    research = stated_research(research)                # F2: the compile's force
     with Oracle(factorio=factorio, research=research) as o:
         return _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max,
                     every, terrain)

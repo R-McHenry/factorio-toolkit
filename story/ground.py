@@ -1,6 +1,6 @@
 """Writes ground.txt, the story's terrain file (Z1-Z3): the ground of a private game made by
 setup.lua (the same file the plan runs at its start), read back with the toolkit's terrain
-read. What the ground means for the factory is build.py's business (Z4).
+read. What the ground means for the factory is make.py's business (Z4).
 
     python story/ground.py [FOLDER]        # default C:\\fk\\.game\\story-ground
 

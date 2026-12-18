@@ -37,7 +37,7 @@ the coupling did within ``outer`` rounds. Pure, stdlib only.
 
 A belt ring (a net's belts that loop back on themselves) is entered where it is fed, and the
 required flows don't go round it: with no capacity, what goes round came back as more every round
-(2.0.73, live 10-30: a coal ring made each coal solve take all 400 rounds, and ``fk build`` sat 10+
+(2.0.73, live 10-30: a coal ring made each coal solve take all 400 rounds, and ``fk compile`` sat 10+
 minutes in report_rates). The coupling also stops after ``BUDGET`` work units, unsettled, which
 the report says (``settled``). A work unit is one node of one item's part of the graph visited in
 one round of an item solve (the solves count their rounds); no clock is read, so the same inputs

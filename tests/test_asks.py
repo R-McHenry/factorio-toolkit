@@ -25,7 +25,7 @@ def cat():
     return _CAT[0]
 
 
-def build(src, params=None):
+def compile(src, params=None):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "t.fk")
         with open(p, "w", encoding="utf-8") as f:
@@ -156,7 +156,7 @@ _T = []
 
 def table():
     if not _T:
-        d = build(SRC)
+        d = compile(SRC)
         _T.append((d, asks(d, catalog=cat())))
     return _T[0]
 
@@ -182,7 +182,7 @@ class Step(unittest.TestCase):
 
     def test_A3_U4_the_table_is_a_function_of_the_design(self):
         """A3, U4: the table is computed from the design alone: twice gives the same table."""
-        from fk.build.content import key
+        from fk.compile.content import key
         d, t = table()
         self.assertEqual(key(asks(d, catalog=cat())), key(t))
 
@@ -279,7 +279,7 @@ class PassThrough(unittest.TestCase):
 
     def test_P1_stack_whose_product_leaves_by_its_last_cell_every_take_and_mate_has_a_figure(self):
         """P1: in a Stack whose product leaves by its last cell, each take and each mate has its figure."""
-        d = build('''
+        d = compile('''
 import Assembler, Chest from "machines.fk"
 module GCell box (-1, -1) (1, 2) {
   a = Assembler<recipe=iron-gear-wheel> @(0, 0)
@@ -302,7 +302,7 @@ net out: s[-1].g_out -> k.fill
 
     def test_P1_stack_fed_by_its_first_cell_passes_need_upstream(self):
         """P1: a Stack fed through its first cell asks of its source what every cell's machine needs."""
-        d = build('''
+        d = compile('''
 import Assembler, Chest from "machines.fk"
 module Cell box (-1, -1) (1, 2) {
   a = Assembler<recipe=iron-gear-wheel> @(0, 0)
@@ -321,7 +321,7 @@ net plates: src.take -> s[0].i
 
     def test_P1_module_port_nothing_outside_feeds_brings_nothing(self):
         """P1 (NOTES): a module's own edge port that nothing outside feeds brings 0 to the net inside."""
-        d = build('''
+        d = compile('''
 import Chest from "machines.fk"
 module V box (0, 0) (3, 0) {
   k = Chest @(3, 0)

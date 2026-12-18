@@ -19,7 +19,7 @@ from unittest import mock
 
 from fk import force as F
 import importlib
-from tests import _buildkit as K
+from tests import _compilekit as K
 
 P = importlib.import_module("fk.picture.picture")     # the module, not the call
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -1,4 +1,4 @@
-"""A lane pair's pieces on a warm rebuild (U1, F1; router pass 43, trial 42's finding).
+"""A lane pair's pieces on a warm recompile (U1, F1; router pass 43, trial 42's finding).
 
 bay-redbay round 4 routed, then routed again on its own result: c1/fep (short) was placed again
 alone and its pieces shared with the kept c1/cup (``~c1/fep|c1/cup/...``, 78 of them) went with
@@ -26,7 +26,7 @@ def tearDownModule():
 
 class WarmPair(unittest.TestCase):
 
-    def test_U1_a_warm_rebuild_keeps_the_pair_partners_pieces(self):
+    def test_U1_a_warm_recompile_keeps_the_pair_partners_pieces(self):
         o = ROUNDS[3]
         d = api.elaborate(os.path.join(ROOT, "bay-redbay", "design.fk"))
         t = api.asks(d)

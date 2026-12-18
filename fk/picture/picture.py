@@ -172,7 +172,7 @@ def picture(layout, path: str, *, design=None, box=None, zoom: int = DEFAULT_ZOO
     ``box``: the cells to show, first and last (default: the layout's box plus ``margin``, V5).
     ``design``: the ``fk.design.model.Design`` whose nets say what each lane holds (V4).
     ``terrain``: a ``fk.terrain.Terrain`` for the ground (V3). ``empty``: draw the nets empty
-    (V4). ``factorio``: the game's executable (default: env ``FK_FACTORIO``). A build script may
+    (V4). ``factorio``: the game's executable (default: env ``FK_FACTORIO``). A make script may
     call this between steps on any layout it holds (V7); it never raises because the viewer
     cannot start (V8, B16): the result has ``drawn=False`` and the reason in ``why``.
     """

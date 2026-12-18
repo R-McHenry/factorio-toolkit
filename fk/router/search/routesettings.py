@@ -9,7 +9,7 @@ keyword only). Nothing is saved and restored: a derived context (other prices fo
 the soft ground of one round) is a copy made by ``priced`` or ``softened``, and the caller's own
 stays as it was.
 
-``NetSettings`` holds the designer's settings for one scope (the build, a module path or a net),
+``NetSettings`` holds the designer's settings for one scope (the compile, a module path or a net),
 each a ``Choice`` (a mode, a weight, ``accept``), read by the router as it places:
 
 - ``hands`` (a ``handopts.Settings``): each inserter type (``auto``, ``off``, ``only``), the far
@@ -22,7 +22,7 @@ each a ``Choice`` (a mode, a weight, ``accept``), read by the router as it place
 
 ``accept`` on any of them says a shortfall there is the designer's choice: the judge reads it as
 limited by setting, "accepted". Nothing escalates on its own: a route is placed under exactly what
-is set. ``RouteCtx.net_settings`` keys them by scope; ``settings_of(net)`` resolves build <
+is set. ``RouteCtx.net_settings`` keys them by scope; ``settings_of(net)`` resolves compile <
 module < net. The words are ``fkcore.settingwords``.
 
 Pure, stdlib only.
@@ -65,7 +65,7 @@ def _hands_default():
 
 @dataclass
 class NetSettings:
-    """The settings of one scope (the build, a module or a net), each a ``Choice`` (a mode, a
+    """The settings of one scope (the compile, a module or a net), each a ``Choice`` (a mode, a
     weight, ``accept``): ``hands`` (``handopts.Settings``), ``ground`` and ``share``."""
     hands: Settings = field(default_factory=_hands_default)
     ground: Choice = field(default_factory=lambda: Choice(NEGOTIATE))
@@ -129,7 +129,7 @@ class RouteCtx:
     # -- the settings of a net or a unit ------------------------------------------------------
     def settings_of(self, net=None) -> NetSettings:
         """The settings ``net`` is routed under: its own, else that of the innermost module it
-        stands in (the longest path that is a prefix of its name), else the build's."""
+        stands in (the longest path that is a prefix of its name), else the compile's."""
         if net is not None and len(self.net_settings) > 1:
             net = str(net)
             got = self.net_settings.get(net)

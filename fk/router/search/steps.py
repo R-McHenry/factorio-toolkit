@@ -74,7 +74,7 @@ class AskTable:
 
 
 
-# -- helpers (their build context is an argument) ----------------------------------------------
+# -- helpers (their compile context is an argument) ----------------------------------------------
 
 
 #: what ``AskTable.basis`` says of the figures ``asks`` returns

@@ -2,7 +2,7 @@
 operations (SPEC part 13: L1-L4, I1; part 2: G17-G19; part 10: B4) through fk.layout.
 
 Layouts are built directly with ``Layout.entity`` or read from inline ``.fkp`` text; the stored
-corpus layouts (``corpus/*/*.fkp``) are read, never written. No build, no game.
+corpus layouts (``corpus/*/*.fkp``) are read, never written. No compile, no game.
 """
 import glob
 import os

@@ -5,7 +5,7 @@
 Each function returns a new design and leaves the one given as it was (B19). What it adds is the
 player's (B12, S1): the next ``route`` places the changed nets and keeps what stands (S2). The
 prototype edited the ``.fk`` text and stripped the changed nets' routes from the ``.fkp``; here
-the design is edited between steps, so a script keeps the edit by running it on every build.
+the design is edited between steps, so a script keeps the edit by running it on every compile.
 
     from scripts.netedit import insert, split_to_chest, net_to_chests, chests_to_net, merge_nets
     d = elaborate("factory.fk")
@@ -211,7 +211,7 @@ def _chest_net(design, chest, port):
 def chests_to_net(design, provider, requester, *, name=None):
     """The reverse of ``net_to_chests``: the net that fills chest ``provider`` and the net chest
     ``requester`` drives become one net, the first's drivers to the second's consumers, placed as
-    a route on the next build. Like the prototype it refuses when either net has other ends on
+    a route on the next compile. Like the prototype it refuses when either net has other ends on
     the chest's side ("split it first"). The joined net keeps the provider's net's name, or is
     renamed ``name``; the requester's net and both chests are removed (``remove_net``,
     ``remove_instance``)."""

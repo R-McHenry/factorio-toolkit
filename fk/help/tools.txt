@@ -26,7 +26,7 @@ Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you h
     fk stock [AREA]                  the items there are, by where they lie
     fk walk [AREA] NET               one net from its drivers to its consumers
     fk compare FILE.fkp [@X,Y]       what stands against a layout, in the layout's own box
-    fk read [AREA] -o FILE           a reading kept as a file, for a build script (fk help build)
+    fk read [AREA] -o FILE           a reading kept as a file, for a make script (fk help compile)
 
 A play's record as a table, with other items, fewer rows or a script's columns:
 

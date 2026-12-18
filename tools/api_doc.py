@@ -173,13 +173,13 @@ def render() -> str:
     for name in api.__all__:             # anything the ast did not place
         put("Other", name)
 
-    out = ["# The API of a build script", "",
+    out = ["# The API of a make script", "",
            "Generated from `fk/api.py` by `tools/api_doc.py` (B18): do not edit by hand.", "",
            "```python", "from fk.api import *", "```", "",
            "Each step is a function from documented data to documented data (B8); a step never "
            "changes what it was given (B19). A design problem comes back as a `Finding` in "
            "the result, never as an exception (B16); only `Misuse` and `Broken` raise. "
-           "Under `fk build` every step is wrapped by the run context (B20); run bare, the same "
+           "Under `fk compile` every step is wrapped by the run context (B20); run bare, the same "
            "call returns the same value (B21).", ""]
     late = ("Data shapes", "Functions imported as they are", "Constants", "Other")
     for title in [t for t in order if t not in late] + [t for t in late if t in groups]:

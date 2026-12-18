@@ -2,7 +2,7 @@
 
 This folder is the project's one main test case. This file holds what Rory said the use case
 should be, in his words, in the order he said it. The implementation beside it (`iron.fk`,
-`cells.fk`, `build.py`, `plan.txt`) is free to change as the toolkit develops; these remarks are
+`cells.fk`, `make.py`, `plan.txt`) is free to change as the toolkit develops; these remarks are
 what it answers to. The story exists to exercise unfinished features of the toolkit. Where the
 toolkit would have to bend unreasonably to make the story work, the story changes instead.
 
@@ -93,10 +93,10 @@ from stated lists: two iron ore patches (rounded boxes, richer in the middle, 27
 second field's way north, one west of the mall. The plan runs it at its start; `ground.py` runs
 it in a private game of its own (`C:\fk\.game\story-ground`), reads the ground back with
 `terrain_from_game` and writes `ground.txt` with `write_terrain` (both `fk.api`). A cliff is the
-cells it covers (242 cells for the 21 cliffs); `build.py` keeps routes (`keep_off`, an
+cells it covers (242 cells for the 21 cliffs); `make.py` keeps routes (`keep_off`, an
 underground may pass beneath) and both covers off exactly those cells, with no margin;
 `ground_check` asks the game's own rule (`cliff_blocks`) for every entity and reports a drill on
-no ore. Every build passes it. The pastes need no `force`: the plan's `setup.lua` generates the
+no ore. Every compile passes it. The pastes need no `force`: the plan's `setup.lua` generates the
 ground first (tiles -96..159 by -64..63; every part lies in -59..83 by -26..43).
 
 **The design** (`iron.fk`, `cells.fk`, `ents/`). One iron net (written as several lines that
@@ -107,7 +107,7 @@ they build with (drills, inserters, belts, machines). Red or yellow belts only: 
 anywhere. Free: copper, power, robots (150 logistic, 100 construction), a beacon, speed modules,
 assembling machines, the mall's own fast inserters, undergrounds and splitters of yellow and red,
 chests (a depot of infinity chests). The mall makes circuits, yellow belts, plain and long-handed
-inserters, electric drills and red belts; robots build every stage out of them.
+inserters, electric drills and red belts; robots construct every stage out of them.
 
 - **The mall** (two rows facing the corridor the trunk runs in, from the east). The makers of the
   factory's things first: drills, inserters, yellow belts and long-handed inserters each with a
@@ -165,8 +165,8 @@ inserters, electric drills and red belts; robots build every stage out of them.
   split even from here); m3 the head and the trunk's first stretch red once i5 (the spine) is
   built; m4 the larger stock once i7 is built; m5 the rest of the trunk and the gear belts red,
   speed modules and the beacon, once i7 is built.
-- Every build judges complete with no clash, no power finding, no cliff and no off-ore drill
-  (`python -m fk build story/build.py`).
+- Every compile judges complete with no clash, no power finding, no cliff and no off-ore drill
+  (`python -m fk compile story/make.py`).
 
 **The last play** (`python story/play.py`, story pass 47, the toolkit frozen at `af4ee9f`): from
 the seed to its stop in 11m50s of game time, no stall. i1 pasted at 2m50s (built 3m00s), i2 4m00s,

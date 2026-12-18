@@ -1,5 +1,5 @@
 """Read from the game where an offshore pump may stand, into ``fk/facts/data/pump_rule.json``
-(Z1, Z4: the ground is data and the build script decides what it means).
+(Z1, Z4: the ground is data and the make script decides what it means).
 
     python tools/read_pump_rule.py [--factorio PATH] [--keep] [--attach FOLDER]
 

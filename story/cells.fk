@@ -29,7 +29,7 @@ module DrillColumn<drills = 2, item = iron-ore, belt = transport-belt> {
 # The same column with its ore leaving by its own belt: the collector's last belt turns out of the
 # column's side (`c_out` on the north side of the last cell), so the ore no longer runs on into the
 # column after it. A field that has outgrown one belt turns its farther column into this one and
-# routes its ore on a belt of its own (build.py: the widening).
+# routes its ore on a belt of its own (make.py: the widening).
 module DrillHead<drills = 2, item = iron-ore, belt = transport-belt> {
   c = Literal<file="ents/collector_side.ent", belt=$belt> @(0, 0)
   up = Stack<cell=DrillPair, n=$drills, item=$item> @(0, 1 - 4 * $drills, rot 1)
@@ -120,7 +120,7 @@ module RoboCraft<entity = assembling-machine-1, recipe, want1, boost, count = 20
 # gear belt behind it, which runs west (`g_in` east, `g_out` west, 4 cells a cell); cells 4 apart
 # east of the sink, their belts joined by nets whose ports kiss. `belt` is the gear belt's tier.
 # No circuit opens it: the trunk's first splitter gives the factory's makers first call on the
-# iron (build.py, ``factory_first``), so the sinks get only what the makers leave, and make red
+# iron (make.py, ``factory_first``), so the sinks get only what the makers leave, and make red
 # belts whenever the makers stand at their stock (an earlier gate, open while the network held
 # more than 40 yellow belts, held the first red belts back until the spine waited on them).
 # Its plates come by two hands (`iron`, `iron2`, two connections of the iron net on the machine's

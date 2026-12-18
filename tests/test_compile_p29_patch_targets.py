@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from tests import _buildkit as K
+from tests import _compilekit as K
 
 #: route the tiny design, then patch every piece of the route in one call, with one target
 #: that finds nothing
@@ -39,9 +39,9 @@ class ManyTargets(unittest.TestCase):
         self.assertEqual(line, f"pieces {n} missed 1 hit False")
         self.assertIn(f"patched {n} notes ['x'] seeds ['1']", lines)
 
-    def test_B15_each_miss_is_named_on_every_build_saved_or_not(self):
+    def test_B15_each_miss_is_named_on_every_compile_saved_or_not(self):
         """B15: the target that misses is a `patch-miss` under the patch's name naming its cell,
-        on the first build and on the next, when the step's result is the saved one."""
+        on the first compile and on the next, when the step's result is the saved one."""
         for k in range(2):
             res, lines = K.run(self.dir, MANY)
             miss = [f for f in res.findings if f.code == "patch-miss"]
@@ -59,7 +59,7 @@ class ManyTargets(unittest.TestCase):
 
     def test_B16_a_patch_names_its_targets_one_way(self):
         """B16: both forms at once, neither, or a target that is not (cell, kind) is a misuse."""
-        from fk.build.patch import patch
+        from fk.compile.patch import patch
         from fk.report import Misuse
         from tests._judgekit import design, cat
         d = design('a = Src<item=iron-plate> @(0, 0)\n')
@@ -70,7 +70,7 @@ class ManyTargets(unittest.TestCase):
 
     def test_B14_one_target_is_as_before(self):
         """B14: `cell=` and `expect=` still name one target."""
-        from fk.build.patch import patch
+        from fk.compile.patch import patch
         from tests._judgekit import design, cat
         d = design('a = Src<item=iron-plate> @(0, 0)\n')
         p = patch(d.layout, d, "p", module="", cell=(0, 0), expect="iron-chest",

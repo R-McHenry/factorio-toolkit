@@ -19,7 +19,7 @@ def cat():
     return _CAT[0]
 
 
-def build(src):
+def compile(src):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "t.fk")
         with open(p, "w", encoding="utf-8") as f:
@@ -102,7 +102,7 @@ def mate(t, port):
 
 class PairInTest(unittest.TestCase):
     def setUp(self):
-        self.t = asks(build(CELL_IN), catalog=cat())
+        self.t = asks(compile(CELL_IN), catalog=cat())
         self.iron, self.cable = 1.5, 4.5        # assembling-machine-2: 0.75 speed, 0.5 s, 1 + 3
 
     def test_P1_each_net_asks_its_lanes_port_for_its_own_item(self):
@@ -127,7 +127,7 @@ class PairStackTest(unittest.TestCase):
     carries one lane."""
 
     def setUp(self):
-        self.t = asks(build(STACK_IN), catalog=cat())
+        self.t = asks(compile(STACK_IN), catalog=cat())
 
     def test_P1_each_lane_net_asks_every_cells_need_of_its_item(self):
         self.assertAlmostEqual(fig(self.t, "fen", "s/0.fe_in"), 3 * 1.5)
@@ -143,7 +143,7 @@ class PairStackTest(unittest.TestCase):
 
 class PairOutTest(unittest.TestCase):
     def test_P1_each_net_takes_from_its_lanes_driver_its_own_output(self):
-        t = asks(build(PAIR_OUT), catalog=cat())
+        t = asks(compile(PAIR_OUT), catalog=cat())
         gear, cable = 1.5, 3.0          # assembling-machine-2: 0.75 speed; 0.5 s: 1 gear, 2 cables
         self.assertAlmostEqual(fig(t, "gn", "t.go"), gear)
         self.assertAlmostEqual(fig(t, "wn", "t.wo"), cable)

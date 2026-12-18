@@ -1,4 +1,4 @@
-# The story, played. Written by build.py from its tracks: edit that, not this.
+# The story, played. Written by make.py from its tracks: edit that, not this.
 #
 # Two tracks run side by side. The iron track grows the field and the smelter; each
 # of its stages waits until the mall has made the drills, inserters and belts it is
@@ -6,7 +6,7 @@
 # two yellow belts carry also waits for the mall's red trunk (m3). The mall
 # track upgrades the makers as the iron made per second rises; circuits start and
 # stop every maker, and the sinks at the end of the iron route take what the makers
-# leave. Everything after the first two pastes is laid as ghosts that robots build.
+# leave. Everything after the first two pastes is laid as ghosts that robots construct.
 # Each stage keeps what the one before it laid and adds to it, or replaces it in
 # place by a faster tier; what a stage takes up (the widening of the ore spine)
 # robots take to the storage chest (`decon --dropped`, X11). The mall stands whole

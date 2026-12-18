@@ -61,7 +61,7 @@ class FluidCut(unittest.TestCase):
         from tests import test_router_fluid_player as F
         force.force("all")
         try:
-            _d, r, j = F.build(F.CELL, "")
+            _d, r, j = F.compile(F.CELL, "")
         finally:
             force.force("none")
         self.assertTrue(j.verdict.complete, j.lines)

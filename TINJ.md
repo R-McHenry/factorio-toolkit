@@ -8,6 +8,13 @@ Take in new work from `main`:
 
     git fetch origin && git rebase origin/main
 
+The words differ from `main`'s: there the design-time act is a build and its program a build
+script; here it is a compile (`fk compile`, `fk/compile/`) and a make script, and build is
+kept for the game. The rename is `tools/reword/build-compile.toml`, applied by
+`tools/reword.py`: after taking in work from `main`, `python tools/reword.py
+tools/reword/build-compile.toml` lists what came in under the old words and what the rules do
+not decide, `--write` renames it, and `--check` passes when nothing is left.
+
 Deploy: see thought-injector's PLAYBOOK.md.
 
 ## What differs from `main`
@@ -55,9 +62,9 @@ Built in the runner pass (each in `SPEC.md` at its id):
   A name of two words (`sim table`, `sim compare`) serves that word of the command alone, and
   a served installation's `--help` leaves out `--folder` and `--sim`.
 - Q3: `fk.api.join_standing(layout, reading)` -> `(layout, poles, roboports)`: the poles
-  (with their copper wires) and roboports a reading shows standing, in a build's layout, for
+  (with their copper wires) and roboports a reading shows standing, in a compile's layout, for
   `place_poles(standing=)` and `place_roboports(standing=)`. thought-injector's examples carried
-  this as a helper of their own (`ground.py`), which is gone. `fk help build` shows it.
+  this as a helper of their own (`ground.py`), which is gone. `fk help compile` shows it.
 - X2 also: an area that starts below zero (`fk inspect -22,18,-18,22`) is read as the area;
   argparse took it for an option.
 - X2 also: `fk read|inspect|walk|census|stock|compare|terrain read --sim --from SAVE` loads
@@ -90,5 +97,5 @@ RUNNER-INVENTORY.md has the rest):
 - A record with a row every 30 s is 25 KB for a 3-minute play; with a row every second, 510 KB,
   and the play takes 42 s of wall time in place of 14.
 
-Help pages the player reads (`fk/help/*.txt`) keep to the game: a planned run, designs, builds
+Help pages the player reads (`fk/help/*.txt`) keep to the game: a planned run, designs, make scripts
 and plans. They say nothing of scoring or of how commands reach the game.

@@ -1,6 +1,6 @@
-"""The router as calls: for a whole build, for one unit, for one net (B9, N1-N6, R1, R2, J2).
+"""The router as calls: for a whole compile, for one unit, for one net (B9, N1-N6, R1, R2, J2).
 
-A whole build's routes are the calls for each unit in turn, innermost first, each on the layout
+A whole compile's routes are the calls for each unit in turn, innermost first, each on the layout
 the call before returned and given the unit records the calls before returned: the same routes,
 failures, unit keys and hulls (B9). Which modules are units is the script's choice (M15).
 
@@ -24,7 +24,7 @@ __all__ = ["plan_routes", "route", "route_unit", "route_net", "unit_order"]
 
 
 def unit_order(design, units) -> tuple:
-    """The units of a build in routing order: innermost first, then by path; the top level
+    """The units of a compile in routing order: innermost first, then by path; the top level
     ("") last."""
     paths = sorted(set(units) - {""}, key=lambda p: (-p.count("/"), p))
     return tuple(paths) + ("",)
@@ -34,7 +34,7 @@ def plan_routes(design, layout, table, *, units=(), options: Options = Options()
                 unit: str | None = None, catalog=None) -> st.Plan:
     """Classify standing routes and seeds against the judge (S2, S4, S5, H2, H4).
 
-    Called explicitly by the build script when it wants to keep, grow, or reuse standing routes
+    Called explicitly by the make script when it wants to keep, grow, or reuse standing routes
     and seeds. Pass the returned ``Plan`` to ``route(..., plan=plan)`` (using ``plan.layout`` as
     the starting layout). When ``route()`` is called without a ``plan``, the toolkit's standing
     routes are placed fresh; only a net the player's pieces already carry is read as it stands
@@ -72,7 +72,7 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
     when omitted, the player's seeds stand, a net the player's own pieces already carry is
     carried (nothing placed), and every other net is routed fresh, any toolkit route of it
     standing in ``layout`` discarded (S2). ``store`` is a
-    ``fk.build.store.Store`` for unit results, or None (U1, U3). ``stop`` is a callable asked
+    ``fk.compile.store.Store`` for unit results, or None (U1, U3). ``stop`` is a callable asked
     between nets (B6); ``progress`` is called with a line for each net (B6).
     """
     catalog = _catalog(catalog)
@@ -88,7 +88,7 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
         if not out.finished:
             break
     return out
-    # TEST: B9 the whole build's Routed equals the chain of route_unit calls: routes, failures,
+    # TEST: B9 the whole compile's Routed equals the chain of route_unit calls: routes, failures,
     #       unit keys, hulls
     # TEST: N4 parts 5-8 hold for a net whatever placed it
     # TEST: R2 J2 a net that cannot be routed is in Routed.routes as failed with a reason
@@ -157,7 +157,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     """
     # TEST: U1 a unit taken from the store is identical to routing it fresh
     # TEST: U3 a change re-routes only the units whose inputs changed
-    from ..build import content
+    from ..compile import content
     from . import tiers as tiersmod, unit as unitmod
     catalog = _catalog(catalog)
     units = tuple(units)
@@ -249,7 +249,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
                                      design, standing=layout)
     # P2 (pass 43, card 0023): a route sent to be grown that the router left exactly as it stood
     # is not "grown": it is the standing route, short of its ask at its standing tier, and the
-    # tier is the build script's to change (the router never changes a standing piece's tier)
+    # tier is the make script's to change (the router never changes a standing piece's tier)
     # TEST: P2 tests/test_router_p43_standing_tier.py a kept yellow line asked more with red
     #       allowed stays yellow and its row says it is short at its standing tier
     def _standing(r):
@@ -276,7 +276,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         return dataclasses.replace(r, state=KEPT, reason=(
             f"short at its standing tier: the route stands as it was ({tier}, {rate:g}/s a belt) "
             f"and the net asks {asked}; the router never changes a standing piece (P2): a "
-            "faster tier is the build script's to give, by a patch naming its cells"))
+            "faster tier is the make script's to give, by a patch naming its cells"))
     recs = [_standing(r) for r in recs]
     # J2 (pass 44, the coordinator's finding at round 1): a net recorded routed with no piece
     # standing and nothing carrying it fails and says so (a lane partner whose pair belt was

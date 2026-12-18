@@ -51,13 +51,13 @@ def cells_of(lay):
 class RobotModes(unittest.TestCase):
 
     def test_Q5_a_call_with_neither_mode_lists_both(self):
-        """Q5: place_roboports with neither mode is an error that lists logistic and build."""
+        """Q5: place_roboports with neither mode is an error that lists logistic and construction."""
         lay = layout(("c/a", CHEST, 0, 0))
         for bad in (None, "both", ""):
             with self.assertRaises(Misuse) as cm:
                 place_roboports(lay, bad, catalog=CAT)
             self.assertIn("logistic", str(cm.exception))
-            self.assertIn("build", str(cm.exception))
+            self.assertIn("construction", str(cm.exception))
         with self.assertRaises(Misuse):
             check_robots(lay, catalog=CAT)
 
@@ -69,13 +69,13 @@ class RobotModes(unittest.TestCase):
         self.assertEqual(len(cov.layout.entities), 1)
         self.assertEqual(codes(cov.findings), [])
 
-    def test_Q4_build_serves_every_target(self):
-        """Q4: the build mode puts every target in a roboport's construction area."""
+    def test_Q4_construction_serves_every_target(self):
+        """Q4: the construction mode puts every target in a roboport's construction area."""
         lay = layout(("c/w", "wooden-chest", 0, 0), ("m/a", ASM, 12, 0), ("c/a", CHEST, 0, 9))
-        cov = place_roboports(lay, "build", catalog=CAT)
+        cov = place_roboports(lay, "construction", catalog=CAT)
         self.assertEqual(set(cov.served), {"c/w", "m/a", "c/a"})
         self.assertEqual(codes(cov.findings), [])
-        self.assertEqual(check_robots(merged(lay, cov), "build", catalog=CAT), ())
+        self.assertEqual(check_robots(merged(lay, cov), "construction", catalog=CAT), ())
 
     def test_Q4_a_logistic_gate_is_a_target_like_a_chest(self):
         """Q4 Y12: an entity whose condition reads the logistic network is a target of the logistic mode."""
@@ -98,8 +98,8 @@ class RobotModes(unittest.TestCase):
             return codes(check_robots(lay, mode, catalog=CAT), UNSERVED)
         self.assertEqual(unserved("logistic", 24), [])         # centre 24.5 <= 25
         self.assertEqual(unserved("logistic", 25), [(UNSERVED, "c/a")])   # cell touches, centre 25.5
-        self.assertEqual(unserved("build", 54), [])
-        self.assertEqual(unserved("build", 55), [(UNSERVED, "c/a")])
+        self.assertEqual(unserved("construction", 54), [])
+        self.assertEqual(unserved("construction", 55), [(UNSERVED, "c/a")])
 
     def test_Q1_robot_cover_holds_only_roboports_and_leaves_the_input(self):
         """Q1: the robot cover is a layout of only its roboports, keyed +<name>; the layout read is unchanged."""

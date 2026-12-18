@@ -1,6 +1,6 @@
-"""The force a build is for: its research, stated by the build script and never assumed (F2, C5).
+"""The force a compile is for: its research, stated by the make script and never assumed (F2, C5).
 
-A build states its force once, with :func:`force`::
+A compile states its force once, with :func:`force`::
 
     force(research="none")                      # no research: inserter hand 1, bulk hand 1
     force(research="all")                       # every technology: 4, 12
@@ -12,9 +12,9 @@ technologies (``fk/facts/data/research.json``). The judge (``judge.lanes.build``
 ``facts.rates.inserter_rate``), the router (the carried router's hand size) and the oracle
 (``measure``, ``lua_mode``) read this one statement. A step that needs the hand size when no
 force was stated stops with :class:`NoForce`, which lists the options: the same pattern as a
-burner with no fuel (A2). The design does not state a force: it is the build script's.
+burner with no fuel (A2). The design does not state a force: it is the make script's.
 
-Under ``fk build`` the statement is kept in the run context, and it is part of every step's
+Under ``fk compile`` the statement is kept in the run context, and it is part of every step's
 content key (U2): a result saved under one force is not reused under another. A script run with
 no run context keeps it for the process.
 """
@@ -31,14 +31,14 @@ from .report import Misuse
 __all__ = ["Force", "NoForce", "force", "stated", "hands", "research_of", "force_of", "OPTIONS",
            "clear"]
 
-#: what a build may state
+#: what a compile may state
 OPTIONS = ('research="none"', 'research="all"', 'research=["TECHNOLOGY", ...]')
 
 _bare: contextvars.ContextVar = contextvars.ContextVar("fk_force", default=None)
 
 
 class NoForce(Misuse):
-    """A step needs the force's hand size and the build stated no force."""
+    """A step needs the force's hand size and the compile stated no force."""
 
 
 @dataclass(frozen=True)
@@ -72,7 +72,7 @@ def research_of(research):
     ``"a,b"`` names two technologies. Raises :class:`NoForce` for None and Misuse for a name
     that is no technology."""
     if research is None:
-        raise NoForce("no force is stated: the build states its research",
+        raise NoForce("no force is stated: the compile states its research",
                       advice="force(" + " | ".join(OPTIONS) + ")")
     if isinstance(research, str):
         if research in ("none", "all"):
@@ -116,10 +116,10 @@ def force_of(research) -> Force:
 
 
 def force(research=None) -> Force:
-    """State the build's force (F2, C5): ``research`` is ``"none"``, ``"all"`` or technology
-    names. Kept in the run context under ``fk build``; for the process otherwise."""
+    """State the compile's force (F2, C5): ``research`` is ``"none"``, ``"all"`` or technology
+    names. Kept in the run context under ``fk compile``; for the process otherwise."""
     f = force_of(research)
-    from .build import context
+    from .compile import context
     run = context.current()
     if run is not None:
         run.force = f
@@ -129,8 +129,8 @@ def force(research=None) -> Force:
 
 
 def stated() -> Force | None:
-    """The force the build stated, or None."""
-    from .build import context
+    """The force the compile stated, or None."""
+    from .compile import context
     run = context.current()
     if run is not None:
         return getattr(run, "force", None)
@@ -149,7 +149,7 @@ def hands() -> tuple:
     if f is None:
         raise NoForce("the inserters' hand size depends on the force's research, and no force is "
                       "stated: state one of none, all, or named technologies",
-                      advice="force(" + " | ".join(OPTIONS) + ")   or   fk build --research "
+                      advice="force(" + " | ".join(OPTIONS) + ")   or   fk compile --research "
                       "none|all|NAME,NAME")
     return f.hands
     # TEST: F2 C5 with no force stated the judge, the router and the oracle stop with NoForce,

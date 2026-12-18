@@ -1,7 +1,7 @@
 """A kept route asked more than its standing tier carries (P2, S2; router pass 43, card 0023).
 
 The owner: the router never changes a standing piece's tier, its own kept routes included; a
-faster tier is the build script's to give (a patch naming its cells). A yellow line placed for
+faster tier is the make script's to give (a patch naming its cells). A yellow line placed for
 12/s, then asked 25/s with red allowed: it stays yellow and short, and its row says so in place
 of "grown". No game.
 """

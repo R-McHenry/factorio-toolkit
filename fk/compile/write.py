@@ -1,6 +1,6 @@
-"""The layouts a build writes (B3, B4, I1, L3).
+"""The layouts a compile writes (B3, B4, I1, L3).
 
-A build produces one or more layouts, its reports and a verdict; applying a layout to a real
+A compile produces one or more layouts, its reports and a verdict; applying a layout to a real
 game is a separate command, outside the script (B3). A script may write any number of layouts
 from one routed design, each holding the instances it names by path (B4, ``fk.layout.ops
 .select``). The writer refuses a layout that breaks an invariant (I1).
@@ -23,7 +23,7 @@ class Written(Result):
 
 def write_layout(layout, path: str, *, catalog=None) -> Written:
     """Write a layout's canonical text to ``path``. Raises ``InvariantError`` for a layout that
-    breaks an invariant: the only thing that stops a build by itself (I1, J6)."""
+    breaks an invariant: the only thing that stops a compile by itself (I1, J6)."""
     import hashlib
     from ..layout import text
     from ..facts import catalog as catmod
@@ -44,4 +44,4 @@ def write_layout(layout, path: str, *, catalog=None) -> Written:
                    sha=hashlib.sha256(out.encode()).hexdigest(),
                    lines=(f"wrote {path}: {len(layout.entities)} entities",))
 
-# TEST: B3 a build's outputs are layouts, reports and a verdict; nothing touches a game
+# TEST: B3 a compile's outputs are layouts, reports and a verdict; nothing touches a game

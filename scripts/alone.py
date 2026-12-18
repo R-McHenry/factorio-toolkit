@@ -1,6 +1,6 @@
-"""A module built and tested alone (the prototype's ``alone``, ``fk lab`` and ``standin``).
+"""A module compiled and tested alone (the prototype's ``alone``, ``fk lab`` and ``standin``).
 
-Given a source file and a module kind with its parameters, build that module by itself in its
+Given a source file and a module kind with its parameters, compile that module by itself in its
 own frame (B9: its edge ports are the ends of its nets, its asks its own), judge it, and, when
 asked, measure it in a private game (the oracle, O1). Uses only ``fk.api`` (B18).
 
@@ -73,7 +73,7 @@ def with_rates(design, rates) -> object:
 def alone(source, kind, params=None, *, rates=None, options: Options = Options(),
           committed=None, game=None, research=None, ticks=3600, factorio=None,
           catalog=None) -> Alone:
-    """Build module ``kind`` of ``source`` alone with ``params``; judge it; measure it when
+    """Compile module ``kind`` of ``source`` alone with ``params``; judge it; measure it when
     ``game`` is ``"routed"`` (the oracle's standard test of the routed layout, ``measure``) or
     ``"lua"`` (the design's own figure, ``lua_mode``, O6/O7). ``rates``: {port: items/s} at the
     module's edge ports (the stand-ins' rates). ``committed``: a layout routed before (S2)."""

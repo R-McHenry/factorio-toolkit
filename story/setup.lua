@@ -1,7 +1,7 @@
 -- The ground of the story, made from stated lists: two iron ore patches and three runs of
 -- cliffs on the planner's lab surface. The plan runs this at its start; ground.py runs it in a
 -- private game of its own and reads the ground back with the toolkit (`ground.txt`), which is
--- what build.py reads. Nothing here is read by the build: the toolkit hands the ground over.
+-- what make.py reads. Nothing here is read by the compile: the toolkit hands the ground over.
 local s = game.get_surface('lab')
 -- the whole floor generated (ground.py reads the box -70,-60 .. 130,50)
 for cx = -3, 4 do

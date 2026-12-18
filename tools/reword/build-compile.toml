@@ -1,0 +1,781 @@
+title = "build -> compile (the design-time act) and make script (the Python program); game-side build stays"
+
+# Read by tools/reword.py (its docstring says how this file is written):
+#
+#     python tools/reword.py tools/reword/build-compile.toml [--write | --check] [--root DIR]
+#
+# The words chosen live in [family.sense] below and nowhere else. The rules after it only say
+# which sense a use of "build" has; the edits at the end reword the sentences no word-for-word
+# change serves. Two trees are covered: fk, and the runner that uses it (thought-injector).
+
+exclude = [
+  "fk/facts/data/**",             # read from the game
+  "tools/measurements/**",        # records of measurements
+  "native/fkroute/Cargo.lock",
+  "tools/reword.py", "tests/test_tools_reword.py",
+  # the runner's history
+  "STATE.md", "RUNNER-INVENTORY.md", "notes/reference-conversation.txt", "notes/run-so-far-NOTES.md",
+  "notes/REVIEW.md",
+  "notes/play/**",                # play notes from before the runner's spec: nothing reads them
+]
+
+[tree]
+fk = "fk/api.py"
+runner = "src/tinj"
+
+[[family]]
+name = "build"
+stem = "buil[dt]"
+
+[family.sense]
+# the design-time act, its command, and one run of it
+design = { build = "compile", builds = "compiles", built = "compiled", building = "compiling", rebuild = "recompile", rebuilds = "recompiles", rebuilt = "recompiled", rebuilding = "recompiling" }
+# the Python program that does it ("build script", build_x.py)
+script = { build = "make" }
+# place_roboports' mode for the construction area
+mode = { build = "construction" }
+# what construction robots do to a ghost
+robots = { build = "construct", builds = "constructs", built = "constructed", building = "constructing" }
+game = "keep"       # the game side: built, the player builds, a building, building is free
+plain = "keep"      # neither: code that makes a data structure, built-in, software that is built
+api = "keep"        # a name that belongs to the game's API, Python, cargo or docker
+quote = "keep"      # someone's words, or a name of an earlier toolkit, kept as written
+
+[family.scope]
+game = "game"
+design = "design"
+
+# =============================================================================================
+# moves
+
+[[move]]
+tree = "fk"
+from = "fk/build/default_build.py"
+to = "fk/compile/default_compile.py"
+
+[[move]]
+tree = "fk"
+from = "fk/build/**"
+to = "fk/compile/**"
+
+[[move]]
+tree = "fk"
+from = "fk/help/build.txt"
+to = "fk/help/compile.txt"
+
+[[move]]
+tree = "fk"
+from = "tests/_buildkit.py"
+to = "tests/_compilekit.py"
+
+[[move]]
+tree = "fk"
+from = "tests/test_build_*.py"
+to = "tests/test_compile_*.py"
+
+[[move]]
+tree = "fk"
+from = "tests/test_router_p43_pair_rebuild.py"
+to = "tests/test_router_p43_pair_recompile.py"
+
+[[move]]
+tree = "fk"
+from = "story/build.py"
+to = "story/make.py"
+
+[[move]]
+tree = "runner"
+from = "examples/*/build_*.py"
+to = "examples/*/make_*.py"
+
+[rename]
+_buildkit = "_compilekit"
+mybuild = "mymake"
+
+# =============================================================================================
+# scopes (fk)
+
+[[scope]]
+name = "game"
+tree = "fk"
+files = ["fk/game/**", "fk/planner/**", "fk/oracle/**", "fk/facts/**", "fk/picture/**",
+         "fk/library/**", "fk/terrain/**", "tools/read_*.py", "tools/lua/**", "tools/learn.py",
+         "tests/test_game*.py", "tests/test_planner*.py", "tests/test_facts*.py",
+         "tests/_fake_*.py", "tests/_oracle_fakes.py", "tests/test_oracle*.py",
+         "tests/test_picture*.py", "tests/test_terrain*.py", "story/plan.txt", "story/plot.py",
+         "story/setup.lua", "story/*.fk", "fk/help/plan.txt", "fk/help/capital.txt"]
+
+[[scope]]
+name = "design"
+tree = "fk"
+files = ["fk/build/**", "tests/test_build_*.py", "tests/_buildkit.py", "scripts/checks.py"]
+
+# =============================================================================================
+# A. names that are not ours
+
+[[rule]]
+token = ["build_check_type", "build_blueprint", "build_mode", "raise_built", "on_built_entity",
+         "build_from_cursor", "tile_buildability_rules"]
+sense = "api"
+why = "the game's Lua API"
+
+[[rule]]
+match = '\bbuild-entity\b'
+sense = "api"
+why = "the game's trigger type"
+
+[[rule]]
+word = ["builtin", "builtins"]
+sense = "api"
+why = "Python's builtins"
+
+[[rule]]
+match = '\b(cargo|docker) build\b|\bbuild-(system|backend)\b|\bbuild_meta\b|\bpyo3-build-config\b'
+sense = "api"
+why = "cargo, docker and Python packaging"
+
+[[rule]]
+token = ["native_build"]
+sense = "plain"
+why = "tools/native_build.py builds the Rust kernel"
+
+[[rule]]
+files = ["tools/native_build.py"]
+sense = "plain"
+why = "building the Rust kernel (cargo build)"
+
+[[rule]]
+token = ["buildstock"]
+sense = "quote"
+why = "a module of the prototype, named as it was"
+
+[[rule]]
+word = ["buildable", "unbuildable", "buildability", "unbuilt", "buildings", "overbuilt"]
+sense = "game"
+why = "what the game lets stand, what does not stand yet, a building, a stage with spare machines"
+
+[[rule]]
+match = '\bover-buil(d|ding|t)\b'
+sense = "game"
+why = "a stage with more machines than its ask needs"
+
+[[rule]]
+match = '\bbuilt[- ]in\b'
+sense = "plain"
+
+# =============================================================================================
+# B. files and passages kept whole
+
+[[rule]]
+tree = "fk"
+files = ["fk/picture/viewer/**"]
+sense = "game"
+why = "the picture viewer builds a blueprint in its own game"
+
+[[rule]]
+tree = "fk"
+files = ["fk/picture/picture.py"]
+line = 'cleared by the build|where the viewer builds'
+sense = "game"
+
+[[rule]]
+tree = "fk"
+files = ["story/STORY.md"]
+line = '^\s*>'
+sense = "quote"
+why = "the owner's remarks, quoted"
+
+[[rule]]
+tree = "fk"
+files = ["tests/test_filtered_pick.py"]
+line = 'design \(not built\)'
+sense = "quote"
+
+[[rule]]
+tree = "fk"
+files = ["fk/router/search/route.py", "fk/router/search/steiner.py"]
+match = '``build\.Draft\.force_now``|fkc\.build\._fix_ug_interleave'
+sense = "quote"
+why = "modules of an earlier toolkit, named as they were"
+
+[[rule]]
+tree = "fk"
+files = ["fk/router/search/hull.py"]
+line = '"build": \{"factory"|self\.built = None|frame it was built in'
+sense = "plain"
+why = "a key of out/frames.json and the attribute that holds it"
+
+[[rule]]
+tree = "fk"
+files = ["fk/router/search/route.py"]
+line = 'hres\.built = \{\}'
+sense = "plain"
+
+# =============================================================================================
+# C. uses the general patterns below would take wrongly
+
+[[rule]]
+tree = "fk"
+match = '\beach build mode\b|\bbuild working as it was built\b'
+sense = "game"
+why = "the game's build modes; a build captured from a game"
+
+[[rule]]
+tree = "fk"
+match = '\bdesign as built\b|\bdesign that is already built\b|\bplanned as built\b'
+sense = "plain"
+why = "K24: the design as it is written, machine counts and all"
+
+[[rule]]
+tree = "fk"
+match = '\brebuilds the rows\b|\bnaming the rebuild\b'
+sense = "plain"
+
+# code that makes a data structure
+[[rule]]
+tree = "fk"
+match = '\b(lanesmod|lanes|lanejob|fkcore\.lanejob)\.build\b'
+sense = "plain"
+why = "the functions that make a lane graph and a lane job"
+
+[[rule]]
+tree = "fk"
+files = ["fk/judge/lanes.py", "fk/router/search/lanes.py", "fk/router/search/lanejob.py"]
+line = '``build``|def _?build\(|"build"|= _build\(|lg or build\('
+sense = "plain"
+
+[[rule]]
+tree = "fk"
+token = ["_build", "build_hosts", "build_facts", "_rebuild"]
+sense = "plain"
+why = "functions that make a tree, a table, a design value"
+
+[[rule]]
+tree = "fk"
+files = ["fk/planner/play.py"]
+line = "a paste's build state"
+sense = "game"
+
+# place_roboports' mode
+[[rule]]
+tree = "fk"
+files = ["fk/covers/robots.py", "fk/help/build.txt", "tests/test_covers_robots_beacons.py",
+         "story/build.py", "SPEC.md"]
+match = '''["`]build["`]|``build`` has every|\*\*robots, build\*\*|lists logistic and build|test_Q4_build_serves|the build mode|the build cover|"-build/"'''
+sense = "mode"
+
+# =============================================================================================
+# C2. the runner (thought-injector): uses the general patterns would take wrongly
+
+[[rule]]
+tree = "runner"
+files = ["notes/game/**", "config/injections.toml"]
+sense = "game"
+why = "notes on the game and a thought about it, in the game's own words"
+
+[[rule]]
+tree = "runner"
+files = ["config/brief.md"]
+line = '^You are designing a planned Factorio run'
+sense = "quote"
+why = "the owner's own words (the brief's first seven lines)"
+
+[[rule]]
+tree = "runner"
+match = '\bBuilding in it is never free\b|\bthe next build can start there\b|\bthe largest build so far\b|\bBuild order that has worked\b|\bbuild power early\b'
+sense = "game"
+
+[[rule]]
+tree = "runner"
+match = '\broboport (at 8,8 )?(does not )?builds?\b'
+sense = "game"
+why = "where a roboport's robots reach"
+
+[[rule]]
+tree = "runner"
+token = ["build_messages"]
+sense = "plain"
+
+[[rule]]
+tree = "runner"
+match = '\bneeds rebuilding\b|\bsim is rebuilt\b|\bRebuild the decision list\b|\bbefore building on\b|\brunner is built for\b|\bBuilt on our\b|\bbuilt and tested offline\b'
+sense = "plain"
+why = "software: the kernel, the sim, the runner"
+
+[[rule]]
+tree = "runner"
+match = "\\bsandbox's builds\\b|\\bstill build and play\\b|`build`, `seeds`|\\beach step builds\\b|\\bbuild, play\\b|\\bfor builds, the game's\\b|\\bwhat was built for it\\b|\"note\", \"build\", \"seeds\""
+sense = "design"
+
+[[rule]]
+tree = "runner"
+files = ["tests/test_factorio.py", "tests/test_shown.py"]
+token = ["BUILD", "build"]
+kind = ["code"]
+sense = "script"
+why = "the text of a make script"
+
+# robots construct (both trees)
+[[rule]]
+match = '\b(construction )?robots? (can |can only |have |are |still )?(build|builds|built|building)\b|ghosts they build\b|\bas a robot builds\b'
+sense = "robots"
+
+[[rule]]
+tree = "fk"
+match = '\bpaste that builds at once\b'
+sense = "game"
+
+# =============================================================================================
+# D. the design-time forms, wherever they stand (both trees)
+
+[[rule]]
+tree = "fk"
+match = '\bdefault build\b|\btest build \w+\.py\b'
+sense = "design"
+why = "default_build.py and the test files named for the package move with it"
+
+[[rule]]
+tree = "fk"
+files = ["fk/corpus/entry.py"]
+match = '\bscript build\.py'
+kind = ["string"]
+word = ["build"]
+sense = "quote"
+why = "a line of a corpus entry: corpus/ is not renamed, its script is build.py"
+
+[[rule]]
+match = '''\bfk build\b|\bfk help build\b|\bfk\.build\b|\bfk/build\b|["']fk["'], ["']build["']|["']help["'], ["']build["']'''
+sense = "design"
+why = "the command, its help topic, the package"
+
+[[rule]]
+kind = ["code"]
+match = '(from|import) \.+build\b'
+sense = "design"
+why = "the package, imported"
+
+[[rule]]
+match = '\bbuild(-| )scripts?\b'
+sense = "script"
+
+[[rule]]
+match = '\bbuild(_[a-z*]+)?\.py\b'
+sense = "script"
+why = "build.py, build_x.py: a make script's file"
+
+[[rule]]
+match = '\bbuild(-| )(steps?|level|data|context|report)\b'
+sense = "design"
+
+[[rule]]
+match = "\\b(a|the|every|each|one|per|whole|fresh|normal|next|last|first|second|earlier|later|this|that|same|default|background|running|stopped|judged|warm|no-op|lab|world|other|only|express|across|two|five|of|no|by|before|whole) (re)?builds?\\b"
+sense = "design"
+why = "a build as one run of the design-time act"
+
+[[rule]]
+match = "\\b(re)?build's\\b|\\b(re)?builds'|\\b\\w+'s build\\b"
+sense = "design"
+
+[[rule]]
+match = '\b(re)?build (again|it again|that module|module)\b|\bbuilt at (four )?turns\b|\blayout was built from\b|\bbuilt flat\b|\bbuilt by script\b|\bbuilt and tested alone\b|\bbuilds the design\b|\bbuilding it with a script\b'
+sense = "design"
+
+# after the design-time forms: build as a verb of the game
+
+[[rule]]
+match = "\\b(game|hub|player|person|layout|paste|planner|viewer|factory|force|it|create_entity``) (never |can |can't |lets a player )?(builds?|built)\\b"
+sense = "game"
+
+[[rule]]
+match = '\bbuild(s|ing)? (it|them|there|second|first|at once|ahead|by hand|a factory|a layout|an offshore|anything|ghosts|power|with \(|from what)\b'
+sense = "game"
+
+[[rule]]
+match = "\\b(to|player's to|where to|you|would not|could not|cannot|can't|takes to) build\\b"
+sense = "game"
+
+[[rule]]
+match = '\bbuild (cost|order|range|rate)\b|\bbuild-order\b|\bcaptured build\b'
+sense = "game"
+
+[[rule]]
+match = '\bbuilding (that )?is (not |never )?free\b|\bwhere building\b|\bfree building\b|\bblocks? building\b|\bno rebuilding\b|\brebuilt from its ghost\b'
+sense = "game"
+
+[[rule]]
+match = '\bbuild it with a node\b|\bbuild(ing)? a new one\b|\bbuilding graphs\b|\brebuild it with\b|\brebuild with\b|\bone not rebuilt\b|\brebuilt if the hold\b|\brebuilt the index\b|``UnitState.ground`` builds\b|\bhost view the router builds\b|^# -- building -+$'
+sense = "plain"
+why = "making a value, a graph, an index; building the kernel"
+
+[[rule]]
+files = ["CLAUDE.md", "TINJ.md"]
+line = 'Time spent building|spent building on a plan|is something to build|^left to build'
+sense = "plain"
+
+# =============================================================================================
+# E. file by file (fk)
+
+[[rule]]
+tree = "fk"
+files = [".gitignore", "fk/router/search/settingwords.py", "story/pictures.py", "story/build.py",
+         "fk/design/model.py", "SPEC.md", "fk/router/search/compiled.py"]
+word = ["builds"]
+kind = ["comment", "string", "text", "code"]
+sense = "design"
+why = "builds as a plural noun: runs of the design-time act"
+
+[[rule]]
+tree = "fk"
+files = ["fk/cli.py"]
+token = ["cmd_build", "_build_here", "built"]
+kind = ["code"]
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["fk/cli.py"]
+line = '^# -- build -|_parser\("build"|COMMANDS = \{"build"|^    "build": \('
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["fk/corpus/run.py", "tests/test_force.py"]
+token = ["built"]
+sense = "design"
+why = "what run_script returned"
+
+[[rule]]
+tree = "fk"
+files = ["fk/help/errors.txt"]
+line = '^Build \(judge findings'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["fk/layout/ops.py"]
+line = 'TEST: G26 turned\(build'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["fk/router/search/routesettings.py", "fk/router/search/settingwords.py",
+         "fk/router/search/hull.py"]
+line = 'resolves build <|build=\(\)|``build``: the|placed\(base, build\)|says to build again'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["scripts/alone.py", "scripts/bill.py", "scripts/README.md"]
+line = '^    """Build module|another worker rebuilds|research=None, ticks=3600\)` builds one'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["story/build.py"]
+token = ["build", "BUILDS"]
+kind = ["code"]
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["story/build.py"]
+line = 'say\(f"build \{name\}'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["tests/**"]
+match = '\b(No|no) build, no game\b|\bScoped\("build"|\), "build"\)|"fkp build\\n'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["tests/test_runner_pass_standing.py"]
+token = ["BUILD"]
+sense = "design"
+why = "the text of a build's layout"
+
+[[rule]]
+tree = "fk"
+files = ["tests/test_asks.py", "tests/test_asks_pair.py", "tests/test_circuits_p29_connectors.py",
+         "tests/test_design_*.py", "tests/test_inst_shape.py", "tests/test_lang_p1*.py",
+         "tests/test_sushi.py", "tests/test_router_fluid_player.py",
+         "tests/test_promises_g1_whole_cells.py", "tests/test_promises_n4_balance.py",
+         "tests/test_router_p57_cut_every_port.py"]
+token = ["build"]
+kind = ["code"]
+sense = "design"
+why = "a test's helper that turns source into a design, or routes and judges it"
+
+[[rule]]
+tree = "fk"
+files = ["tests/test_router_p26_h3_sharing.py", "tests/test_s7_patch_seed.py",
+         "tests/test_router_p44_hierarchy.py"]
+token = ["built", "Built"]
+sense = "design"
+
+[[rule]]
+tree = "fk"
+files = ["tests/test_router_calls.py"]
+line = '"""Build ``src`` on what stands'
+sense = "design"
+
+[[rule]]
+tree = "fk"
+match = '\btest_router_p43_pair_rebuild\b'
+sense = "design"
+
+# =============================================================================================
+# F. what is left, by word
+
+[[rule]]
+word = ["built"]
+sense = "game"
+why = "built is the game's word (a ghost no longer), or plain English for software and data that was made; the design-time uses are pinned above"
+
+[[rule]]
+word = ["builder"]
+sense = "plain"
+why = "the lane-job builder: code that makes a data structure"
+
+# =============================================================================================
+# edits: sentences that need other words
+
+[[edit]]
+tree = "fk"
+files = ["SPEC.md", "fk/router/__init__.py"]
+old = "it builds what fits"
+new = "it places what fits"
+
+[[edit]]
+tree = "fk"
+files = ["SPEC.md", "fk/asks/table.py"]
+old = "The router builds to it"
+new = "The router routes to it"
+
+[[edit]]
+tree = "fk"
+file = "fk/router/search/route.py"
+old = "the router builds to its figures"
+new = "the router routes to its figures"
+
+[[edit]]
+tree = "fk"
+file = "fk/circuits/place.py"
+old = '"build the entity, or name another"'
+new = '"place the entity, or name another"'
+count = 2
+
+[[edit]]
+tree = "fk"
+file = "fk/covers/robots.py"
+old = "area, so construction\n      robots build it."
+new = "area, so robots\n      construct it."
+
+[[edit]]
+tree = "fk"
+file = "fk/covers/standing.py"
+old = "so a pasted build is wired"
+new = "so a pasted layout is wired"
+
+[[edit]]
+tree = "fk"
+file = "fk/facts/pack.py"
+old = "(what a build's bill counts)"
+new = "(what a layout's bill counts)"
+
+[[edit]]
+tree = "fk"
+file = "fk/help/start.txt"
+old = "  build_x.py  the build: the toolkit routes"
+new = "  make_x.py   the make script: the toolkit routes"
+
+[[edit]]
+tree = "fk"
+file = "fk/help/start.txt"
+old = "    build     a build script: elaborate, route, judge, covers, write_layout, growing a build"
+new = "    compile   a make script: elaborate, route, judge, covers, write_layout, growing a layout"
+
+[[edit]]
+tree = "fk"
+file = "fk/help/build.txt"
+old = "Beside what stands (a build pasted where things are built already)"
+new = "Beside what stands (a layout pasted where things are built already)"
+
+[[edit]]
+tree = "fk"
+file = "fk/help/build.txt"
+old = "then count them and join the build to them."
+new = "then count them and join the layout to them."
+
+[[edit]]
+tree = "fk"
+file = "fk/help/build.txt"
+old = "Growing a build\n"
+new = "Growing a layout\n"
+
+[[edit]]
+tree = "fk"
+file = "TINJ.md"
+old = "designs, builds\nand plans."
+new = "designs, make scripts\nand plans."
+
+[[edit]]
+tree = "fk"
+file = "story/build.py"
+old = "the roboports placed for building: a roboport"
+new = "the roboports placed for construction: a roboport"
+
+[[edit]]
+tree = "fk"
+file = "story/build.py"
+old = "everything the trunk's build stands on"
+new = "everything the trunk's layout stands on"
+
+[[edit]]
+tree = "fk"
+file = "story/build.py"
+old = "# the trunk's build stands nowhere"
+new = "# the trunk's layout stands nowhere"
+
+[[edit]]
+tree = "runner"
+file = "SPEC.md"
+old = "designs, builds, plans and what the sim did."
+new = "designs, make scripts, plans and what the sim did."
+
+[[edit]]
+tree = "runner"
+file = "SPEC.md"
+old = "which builds\n  need)"
+new = "which make scripts\n  need)"
+
+# `fk build` is refused with the command to write, as `fk place` is (X12)
+
+[[edit]]
+tree = "fk"
+file = "fk/cli.py"
+old = """
+        print(f"fk place: {Misuse(PLACE_REFUSED[0], advice=f'write: fk {PLACE_REFUSED[1]}')}")
+        return MISUSE
+    if cmd is None:
+"""
+new = """
+        print(f"fk place: {Misuse(PLACE_REFUSED[0], advice=f'write: fk {PLACE_REFUSED[1]}')}")
+        return MISUSE
+    if cmd is None and argv[0] == "build":
+        # B6: `build` is no command; a misuse that says the compile to write
+        from .report import Misuse
+        print(f"fk build: {Misuse(BUILD_REFUSED, advice='write: ' + _WHAT['compile'][0])}")
+        return MISUSE
+    if cmd is None:
+"""
+
+[[edit]]
+tree = "fk"
+file = "fk/cli.py"
+old = """"help")
+
+#: what each command does, in a line"""
+new = """"help")
+
+#: B6: what `fk build` answers; the command is `fk compile`
+BUILD_REFUSED = "build is done in the game; a design is compiled"
+
+#: what each command does, in a line"""
+
+[[edit]]
+tree = "fk"
+file = "SPEC.md"
+old = """`--background` runs it in the background.
+
+**What it can call**"""
+new = """`--background` runs it in the background.
+  `fk build` is no command: it is a misuse that says the compile to write.
+
+**What it can call**"""
+
+[[edit]]
+tree = "fk"
+file = "SPEC.md"
+old = """turns source into layouts.
+- **Step**:"""
+new = """turns source into layouts.
+- **Compile**: to run a make script, or the default one for a source (`fk compile`): source
+  in, layouts out. A compile reads no game.
+- **Step**:"""
+
+[[edit]]
+tree = "fk"
+file = "tests/test_runner_pass_plan.py"
+old = """
+                         "an entity is pasted (write: fk paste NAME @X,Y [DIR])")
+
+
+class WireEndTest"""
+new = """
+                         "an entity is pasted (write: fk paste NAME @X,Y [DIR])")
+
+    def test_B6_fk_build_is_refused_with_the_compile_to_write(self):
+        \"\"\"B6: `fk build` is no command; it is a misuse that says the compile to write.\"\"\"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["build", "x.fk"])
+        self.assertEqual(code, cli.MISUSE)
+        self.assertEqual(out.getvalue().strip(), "fk build: build is done in the game; a design "
+                         "is compiled (write: fk compile [SCRIPT | SOURCE.fk])")
+
+
+class WireEndTest"""
+
+[[edit]]
+tree = "fk"
+file = "tests/test_runner_pass_help.py"
+old = '"topics: build, capital, design, errors, plan, start, tools, commands"'
+new = '"topics: capital, compile, design, errors, plan, start, tools, commands"'
+
+[[edit]]
+tree = "fk"
+file = "fk/help/build.txt"
+old = """
+- place_roboports(layout, "logistic" | "build", standing=[roboport keys], keep_off=...) places
+  roboports in the layout so that it has the coverage you name:
+    "logistic"  every logistic chest of the layout is in a roboport's logistic area, which
+                reaches 25 cells from the roboport's centre (50 by 50): robots fill and
+                empty it.
+    "build"     every entity of the layout is in a roboport's construction area, which
+                reaches 55 cells (110 by 110): robots construct it.
+"""
+new = """
+- place_roboports(layout, "logistic" | "construction", standing=[roboport keys], keep_off=...)
+  places roboports in the layout so that it has the coverage you name:
+    "logistic"      every logistic chest of the layout is in a roboport's logistic area,
+                    which reaches 25 cells from the roboport's centre (50 by 50): robots
+                    fill and empty it.
+    "construction"  every entity of the layout is in a roboport's construction area, which
+                    reaches 55 cells (110 by 110): robots construct it.
+"""
+
+[[edit]]
+tree = "runner"
+file = "tests/test_shown.py"
+old = "is_a_design_a_build_and_a_plan"
+new = "is_a_design_a_make_script_and_a_plan"
+
+# TINJ.md says that the words differ from main's, and how the rename is taken in again
+[[edit]]
+tree = "fk"
+file = "TINJ.md"
+old = """    git fetch origin && git rebase origin/main
+
+Deploy:"""
+new = """    git fetch origin && git rebase origin/main
+
+The words differ from `main`'s: there the design-time act is a build and its program a build
+script; here it is a compile (`fk compile`, `fk/compile/`) and a make script, and build is
+kept for the game. The rename is `tools/reword/build-compile.toml`, applied by
+`tools/reword.py`: after taking in work from `main`, `python tools/reword.py
+tools/reword/build-compile.toml` lists what came in under the old words and what the rules do
+not decide, `--write` renames it, and `--check` passes when nothing is left.
+
+Deploy:"""

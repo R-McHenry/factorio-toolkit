@@ -41,12 +41,12 @@ a plan's play is wanted (the record carries production and capital reads).
 game the toolkit offers plan commands and nothing that chains them: no script polls or drives a
 live game.
 
-**What a build script can do stays in the build script.** A feature goes into the core only
+**What a make script can do stays in the make script.** A feature goes into the core only
 when a script, a library file or a plan line cannot carry it.
 
 **The router does not ascend on its own.** The script names the one tier a net is laid at, for a
-build, a module or a net; width follows from that tier and the ask. It lays at the tier and widths it was told, and
-never changes the tier of a standing piece. The player, or the build script, chooses the belt
+compile, a module or a net; width follows from that tier and the ask. It lays at the tier and widths it was told, and
+never changes the tier of a standing piece. The player, or the make script, chooses the belt
 type and the number of belts for each stage; a route short at its tier is reported so.
 
 **The toolkit does not bend to make one design work.** A thing the story or a corpus entry
@@ -165,7 +165,7 @@ Out of this session's hands: the review docket, which the overseer runs.
 After the items above: bringing fk to a releasable point, by adding hierarchical routing and
 other features of the prototype that Rory will list. Not started; his list is to come.
 
-Hierarchical routing, as decided (card 0021): the build script drives it. It routes a module
+Hierarchical routing, as decided (card 0021): the make script drives it. It routes a module
 alone, pastes that layout at each copy and routes the top level; where a module's inside already
 stands, the outside part of a joined net ends at the module's port and meets the inside there.
 The net stays one joined net for the judge. Needed: a call that routes a module alone; pasted
@@ -176,8 +176,8 @@ what that part touches; the rest of the layout is blocked cells; a pasted copy c
 module's verdict and only its ports are checked (pass 46, running). At 8 copies today 342 s flat
 and 259 s by script, 87-95% of it the judge reading the whole layout for every question.
 
-Release features, in the order Rory set: core, then library, then build script, one first pass
+Release features, in the order Rory set: core, then library, then make script, one first pass
 over them all before testing and tuning. Core: tech-cost facts, space-platform facts and
 placement, catalog tools for another mod set (pass 48, running). Library: combinator modules
-for stock against a bill and for makers and sinks gated on stock. Build script: a module built
+for stock against a bill and for makers and sinks gated on stock. Make script: a module compiled
 and tested alone, net edits on paper, turn and golden checks, bills and raw cost (one module), a quality calculator. The table: `C:\Users\Admin\zybo\factorio-design\assessment-20261213\V5-FEATURES-WHERE-THEY-LIVE.md`.

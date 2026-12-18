@@ -5,16 +5,16 @@ bottlenecks on any of them"; 12-08: settings under plain names, nothing climbs).
 A ``routesettings.NetSettings`` holds one ``Choice`` (a mode, a weight, ``accept``) per setting.
 This module is the text of those choices, the same in the three places one is written:
 
-- the build script: ``route --settings "far off, ground weight 2, share off"`` (``--ladder`` is
+- the make script: ``route --settings "far off, ground weight 2, share off"`` (``--ladder`` is
   the older name for the same option, and still read), or without spaces:
   ``--settings far=off,ground=*2``;
 - the ``.fk`` source: a ``settings`` line in a body (``settings: far off`` for the module or the
   file; ``settings fe, cu: share off`` for nets or module instances of that body; ``ladder`` is
   the older word for the same line), and on a net's own line ``accept SETTING ...``;
 - a net's design file (``out\\design\\<factory>\\nets\\<net>.net``): a ``# ladder:`` line, kept by
-  every build that rewrites the file.
+  every compile that rewrites the file.
 
-Each later place is placed over the earlier one, setting by setting: the build's, then every
+Each later place is placed over the earlier one, setting by setting: the compile's, then every
 module the net stands in from the outside in, then the net's own words, then its file.
 ``resolve`` makes the ``{scope: NetSettings}`` that ``RouteCtx.settings_of`` reads.
 
@@ -31,12 +31,12 @@ where no short one routes, the default); ``count``: the number of hands at an en
 number; an inserter's name (``auto``, ``off``, or ``only``: no other type is placed); ``ground``
 (``negotiate``, the default: a unit's nets negotiate as they are placed; ``off``: each net placed
 once, in order); ``share`` (riding other nets' carriers: ``off`` turns it off). ``=`` reads as a
-space, ``*N`` as ``weight N`` and ``+`` as a space, so a build script line needs no quotes.
+space, ``*N`` as ``weight N`` and ``+`` as a space, so a make script line needs no quotes.
 
 Words the router's climb read, gone with it (12-08): ``lanes``, ``branch``, ``width``, ``tier``,
 ``effort`` and ``would``. A net's width and lane are its own line's ``width N`` and ``lane L|R``,
-and belt tiers are the build's ``tier`` step (``--allow``). Written in a source or a build
-script they are an error that says so; in a net file's ``# ladder:`` line (written by builds
+and belt tiers are the compile's ``tier`` step (``--allow``). Written in a source or a make
+script they are an error that says so; in a net file's ``# ladder:`` line (written by compiles
 before 12-08) they are passed over.
 
 A setting is a tuple ``(name, mode, weight, accept)`` with None for a part not written. Pure,
@@ -59,7 +59,7 @@ RETIRED = {
     "lanes": "a net's lane is its own line's `lane L` or `lane R`",
     "branch": "the router places splitters as the route needs; there is no branch setting",
     "width": "a net's width is its own line's `width N`",
-    "tier": "belt tiers are the build's `tier` step (`tier minimize --allow yellow,red`)",
+    "tier": "belt tiers are the compile's `tier` step (`tier minimize --allow yellow,red`)",
     "effort": "a route is placed under the settings as written",
     "would": "a route is placed under the settings as written",
 }
@@ -131,13 +131,13 @@ def _inside(path, scope):
     return bool(scope) and path.startswith(scope + "/")
 
 
-def resolve(flat=None, build=(), files=None, base=None):
+def resolve(flat=None, compile=(), files=None, base=None):
     """{scope: NetSettings} for ``RouteCtx.net_settings``: every scope whose settings are not its
     parent's.
 
-    ``build``: the build script's settings (``route --settings``); ``flat``: the design (its
+    ``compile``: the make script's settings (``route --settings``); ``flat``: the design (its
     ``settings`` lines, ``of_flat``); ``files``: {net: settings} of the net files' ``# ladder:``
-    lines. Placed in that order, the later over the earlier: the build's are scope ``""``, with the
+    lines. Placed in that order, the later over the earlier: the compile's are scope ``""``, with the
     file body's own line over them; a module instance's are its parent's with its own line over
     them; a net's are those of the innermost instance it stands in with its words, then its
     file, over them. A pair (``a|b``, two nets on one belt) takes its left net's with the right
@@ -145,7 +145,7 @@ def resolve(flat=None, build=(), files=None, base=None):
     base = base if base is not None else _base()
     modules, nets = of_flat(flat) if flat is not None else ({}, {})
     files = {k: tuple(v) for k, v in (files or {}).items() if v}
-    root = placed(placed(base, build), modules.get("", ()))
+    root = placed(placed(base, compile), modules.get("", ()))
     out = {"": root}
     paths = sorted((p for p in modules if p), key=lambda p: (p.count("/"), p))
 

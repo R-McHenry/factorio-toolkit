@@ -1,6 +1,6 @@
-"""What a build script may ask of the router, as values (B19, P2, H3, Z5, U5).
+"""What a make script may ask of the router, as values (B19, P2, H3, Z5, U5).
 
-Options are never words to be parsed. Each may be given for a build, a module or a net: a
+Options are never words to be parsed. Each may be given for a compile, a module or a net: a
 ``Scoped`` value holds a default and overrides by instance path or net path, the most specific
 wins.
 """
@@ -47,7 +47,7 @@ class Effort:
 
 @dataclass(frozen=True)
 class Scoped:
-    """A value for a build, with overrides for modules (by instance path) and nets (by path)."""
+    """A value for a compile, with overrides for modules (by instance path) and nets (by path)."""
     default: object
     modules: tuple = ()             # ((instance path, value), ...)
     nets: tuple = ()                # ((net path, value), ...)
@@ -94,7 +94,7 @@ class Options:
     - ``cross``: M14 (card 0032, the names a proposal), a ``Scoped`` of the module paths a net
       written outside them may place through (their boxes are shut to it by default, and it meets
       them only at their edge ports): ``()`` none (the default), ``("*",)`` every module, or
-      paths (a module's own box and the boxes inside it). Given for a build, a module (the nets
+      paths (a module's own box and the boxes inside it). Given for a compile, a module (the nets
       written in it) or a net.
     - ``leave``: M14 (card 0032, a proposal), a ``Scoped`` of bool: may a net written inside a
       module that states an area place pieces outside that area (by default it is held to it).
@@ -125,6 +125,6 @@ class Options:
         return bool(self.leave.of(net.split(":", 1)[0], scope))
 
 # TEST: P2 with default options only inserters are tried
-# TEST: H3 sharing can be turned off for a net, a module and a build
+# TEST: H3 sharing can be turned off for a net, a module and a compile
 # TEST: Z5 no route piece stands on a keep_off cell
 # TEST: B19 no option is a string of words

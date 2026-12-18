@@ -1,6 +1,6 @@
 """Power cover (SPEC part 16: Q1-Q4, Q6, Q9-Q12, M26, M31, Z5) on small layouts built directly.
 
-Layouts are made with ``fk.layout.Layout`` and its ``entity``; no build, no game. A 3x3 machine's
+Layouts are made with ``fk.layout.Layout`` and its ``entity``; no compile, no game. A 3x3 machine's
 origin is its centre cell; a small pole (1x1) supplies the 5x5 cells round it and reaches 7.5.
 """
 import math

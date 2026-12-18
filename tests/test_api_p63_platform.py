@@ -1,4 +1,4 @@
-"""Pass 63: the platform helpers a build script reaches through ``fk.api`` (Z9, K26):
+"""Pass 63: the platform helpers a make script reaches through ``fk.api`` (Z9, K26):
 ``with_foundation``, ``foundation_over_rule``, and ``check_ground(..., paste=True)``, the ground as
 the layout's paste leaves it. No game."""
 from __future__ import annotations

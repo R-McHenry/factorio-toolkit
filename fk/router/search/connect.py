@@ -1056,7 +1056,7 @@ def _status_line(r):
         msg += f"; left out at place: {', '.join(r.left_out)}"
     if not r.drivers and not r.consumers and not r.carriers:
         # 2.0.12: a declared net that nothing uses has nothing to route; as UNROUTED it would
-        # hold every paste now that the build script stops on UNROUTED by default
+        # hold every paste now that the make script stops on UNROUTED by default
         return Check("unused", f"net {r.name}", msg)
     return Check("no-route" if r.reached == 0 else "partly-connected", f"net {r.name}", msg)
 

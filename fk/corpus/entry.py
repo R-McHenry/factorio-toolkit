@@ -1,11 +1,11 @@
 """A corpus entry: a design, its layout and its score (C1, C2, C4).
 
 An entry is a folder: its source (``design.fk``), its scored layout (``layout.fkp``), its
-build script where it has one, and ``entry.txt``, a list of lines:
+make script where it has one, and ``entry.txt``, a list of lines:
 
     source design.fk              the design (a path inside the folder)
     layout layout.fkp             the routed layout its score was measured on
-    script build.py               its build script, where it has one
+    script build.py               its make script, where it has one
     research none                 the force it is built and measured for (F2): none, all, or
                                   technology names, NAME,NAME (required: never assumed)
     round 2                       the round it passed at (C6)
@@ -37,7 +37,7 @@ class Entry:
     name: str
     source: str                     # the path of its .fk
     layout: str | None              # the path of its scored .fkp, None until scored
-    script: str | None = None       # its build script, where it has one
+    script: str | None = None       # its make script, where it has one
     round: int | None = None        # the round it passed at (C6)
     own: tuple = ()                 # ((port, items per second), ...): its Lua-mode figures (O7)
     game_version: str = ""          # the version it was measured on (C3)

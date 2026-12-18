@@ -145,6 +145,15 @@ class UnknownNameTest(unittest.TestCase):
         self.assertEqual(out.getvalue().strip(), "fk place: place is done in a design; in the game "
                          "an entity is pasted (write: fk paste NAME @X,Y [DIR])")
 
+    def test_B6_fk_build_is_refused_with_the_compile_to_write(self):
+        """B6: `fk build` is no command; it is a misuse that says the compile to write."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["build", "x.fk"])
+        self.assertEqual(code, cli.MISUSE)
+        self.assertEqual(out.getvalue().strip(), "fk build: build is done in the game; a design "
+                         "is compiled (write: fk compile [SCRIPT | SOURCE.fk])")
+
 
 class WireEndTest(unittest.TestCase):
     def test_K17_a_wire_names_the_entity_at_each_end(self):

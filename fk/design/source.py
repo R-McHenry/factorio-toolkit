@@ -1,6 +1,6 @@
 """Source files and what is in scope in each (M1, M2, M7, M29, B2).
 
-A build reads source files only (B2). ``load`` reads a ``.fk`` file and follows its imports;
+A compile reads source files only (B2). ``load`` reads a ``.fk`` file and follows its imports;
 the library (``fk.library``) is found by name with no path (M29): ``import Assembler from
 "machines.fk"`` looks beside the importing file first, then in the library. Nothing in the
 library is known to the core by name.

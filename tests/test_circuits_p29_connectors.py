@@ -20,7 +20,7 @@ s: iron-chest 2,4
 """
 
 
-def build(text):
+def compile(text):
     with tempfile.TemporaryDirectory() as t:
         with open(os.path.join(t, "pair.ent"), "w") as f:
             f.write(ENTS)
@@ -39,7 +39,7 @@ class ConnectorWords(unittest.TestCase):
     def test_Y4_out_on_a_constant_combinator_is_a_finding_naming_entity_word_and_connectors(self):
         """Y4 Y9: `a.out` on a constant combinator (connectors 1, 2 only) is reported at
         elaboration with the entity, the word and the word its kind has."""
-        d = build('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
+        d = compile('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
                   '  wire w red: a.out -> d.in\n}\np = P @(0, 0)\n')
         f = found(d, "wire-connector")
         self.assertEqual([x.where for x in f], ["p/c/a"])
@@ -51,20 +51,20 @@ class ConnectorWords(unittest.TestCase):
 
     def test_Y4_words_the_kind_has_raise_nothing(self):
         """Y4: `circuit` on a one-connector entity, `in` and `out` on a combinator are clean."""
-        d = build('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
+        d = compile('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
                   '  wire w red: a.circuit, d.out -> d.in, b.circuit\n'
                   '  wire v green: a -> r.circuit, s\n}\np = P @(0, 0)\n')
         self.assertEqual(found(d, "wire-connector"), [])
 
     def test_Y4_a_word_that_is_no_connector_word_is_a_finding(self):
         """Y4: a word no connector has (here `left`, a copper side) is reported on a wire."""
-        d = build('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
+        d = compile('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
                   '  wire w red: d.left -> b.circuit\n}\np = P @(0, 0)\n')
         self.assertEqual([x.where for x in found(d, "wire-connector")], ["p/c/d"])
 
     def test_M18_Y4_a_wire_port_on_a_connector_the_kind_lacks_is_a_finding(self):
         """M18 Y4: `port src: wire b.out` on a lamp names a connector the lamp lacks."""
-        d = build('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
+        d = compile('module P box (0, -1) (7, 5) {\n  c = Literal<file="pair.ent"> @(0, 0)\n'
                   '  port src: wire b.out\n}\np = P @(0, 0)\nq = P @(10, 0)\n'
                   'wire link red: p.src -> q.d\n')
         self.assertIn("p/c/b", [x.where for x in found(d, "wire-connector")])
@@ -104,7 +104,7 @@ class PortFanOut(unittest.TestCase):
     def test_Y6_a_port_fanned_out_inside_adds_no_driver(self):
         """Y6 M18: each reader module writes its port as the driver of its inner wire; joined,
         the network has the one driver the outside gives it and no `wire-drivers` note."""
-        d = build(FANOUT)
+        d = compile(FANOUT)
         w = d.wires["stock"]
         self.assertEqual([(e.entity, e.connector) for e in w.drivers], [("src/c/a", "circuit")])
         self.assertEqual(sorted((e.entity, e.connector) for e in w.readers),
@@ -117,14 +117,14 @@ class PortFanOut(unittest.TestCase):
     def test_Y7_a_port_wired_only_inside_still_drives_its_wire(self):
         """Y7: with no wire outside, the inner wire keeps its port end as driver (no
         `wire-no-driver`): the port's entity stands on the network."""
-        d = build(FANOUT.replace("wire stock red: src.out -> m1.stock, m2.stock\n", ""))
+        d = compile(FANOUT.replace("wire stock red: src.out -> m1.stock, m2.stock\n", ""))
         self.assertEqual([(e.entity, e.connector) for e in d.wires["m1/s"].drivers],
                          [("m1/c/d", "in")])
         self.assertEqual(found(d, "wire-no-driver"), [])
 
     def test_Y6_two_real_drivers_through_ports_are_still_noted(self):
         """Y6: two modules that drive the network from outside are two drivers."""
-        d = build(FANOUT.replace("wire stock red: src.out -> m1.stock, m2.stock",
+        d = compile(FANOUT.replace("wire stock red: src.out -> m1.stock, m2.stock",
                                  "src2 = Source @(30, 0)\n"
                                  "wire stock red: src.out, src2.out -> m1.stock, m2.stock"))
         self.assertEqual(len(d.wires["stock"].drivers), 2)

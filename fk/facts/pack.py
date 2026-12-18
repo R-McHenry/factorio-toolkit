@@ -117,6 +117,6 @@ def landfill():
 
 
 def landfill_item():
-    """The item that places the landfill tile (what a build's bill counts), or None."""
+    """The item that places the landfill tile (what a layout's bill counts), or None."""
     f = facts()
     return f.get("landfill_item") or f.get("landfill") or None

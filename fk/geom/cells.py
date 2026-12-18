@@ -114,7 +114,7 @@ def _whole(text):
 
 
 def area(text):
-    """``X0,Y0,X1,Y1`` as a command, a build script or a file writes an area -> the box, its
+    """``X0,Y0,X1,Y1`` as a command, a make script or a file writes an area -> the box, its
     first and last cells. ValueError says the form; a fraction is an error."""
     try:
         v = [_whole(p) for p in str(text).split(",")]

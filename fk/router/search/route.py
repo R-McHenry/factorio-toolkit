@@ -70,7 +70,7 @@ result: a net whose route leaks or does not connect is refused immediately as a 
 with the judge's line (leaks are never silently retried around). A route is placed under the
 designer's settings as written (``fkcore.routesettings``); nothing escalates on its own (12-08).
 
-**A rebuild patches what stands** (2.0, Rory 2026-10-21: "Pin what stands and make patch changes
+**A recompile patches what stands** (2.0, Rory 2026-10-21: "Pin what stands and make patch changes
 rather than regenerating the base"). ``route --only stale`` hands the router, as ``patch``, the
 committed route of every net none of whose ends moved. The judge reads it against the netlist as
 it is now, not by the net's name: a route that joins every driver to every consumer, leaks
@@ -126,7 +126,7 @@ _REACH = {"fast-inserter": 1, "inserter": 1, "burner-inserter": 1, "long-handed-
           **factsmod.inserter_reach()}
 _NEAR = 12         # tiles around a net's own ends it is searched in first (2.0.45)
 #: What a fluid net that failed the first pass gets for passes in another order
-#: (``fluid_route.Pass.lay``; the build script's ``route --group-budget S``): counted in net
+#: (``fluid_route.Pass.lay``; the make script's ``route --group-budget S``): counted in net
 #: searches, ``fluid_route.SEARCHES_A_SECOND`` for each unit, never on a clock (SPEC U4). The finish, W10:
 #: the belts' group try (GROUP_BUDGET, GROUP_MAX, GROUP_MARGIN: a failed net placed again with the
 #: nets in its way, in new orders, on a clock) is gone; a unit's belt nets negotiate for the
@@ -134,7 +134,7 @@ _NEAR = 12         # tiles around a net's own ends it is searched in first (2.0.
 FLUID_BUDGET = 3.0
 #: 3.0: a net that failed is not searched again while its ends and the ground it was searched on
 #: stand as they did (``route --again NET`` tries it); the 20261030-2352 world's six nets that
-#: never route cost 5-10 s each in every build. The key holds the toolkit's code
+#: never route cost 5-10 s each in every compile. The key holds the toolkit's code
 #: (``stepstore.code_key``), so a net that failed is searched again after any change to the router.
 #: 2 (review, store and keys): the key holds what the net is searched under (``_search_part``)
 MEMO_VERSION = 2
@@ -291,19 +291,19 @@ class Routed:
     #: refused (names the force can't build in the stored entry, which was not taken)}
     compiled: dict = field(default_factory=dict)
     #: 3.1.5: the nets of ``routed`` that place nothing (two ports that meet on one edge, a drill
-    #: dropping straight into its consumer): counted apart from the nets searched, so a build's
+    #: dropping straight into its consumer): counted apart from the nets searched, so a compile's
     #: summary says what it searched (a stack base's 584 pass-through nets read as "584 routed")
     passthrough: list = field(default_factory=list)
     #: PLAN-ORGANIC R2: the negotiation's history per unit that negotiated, unit path ('' the
     #: top level) -> {module, key, frame [w, h], rounds, pres, tiles [[x, y, hist], ...] relative to
     #: the unit's unturned frame}; ``fk layout --from`` seeds its price field from it
     pressure: dict = field(default_factory=dict)
-    #: PLAN-ORGANIC D5: what each level searched this build, unit path ('' the top level) ->
+    #: PLAN-ORGANIC D5: what each level searched this compile, unit path ('' the top level) ->
     #: {nets: [the nets placed this run at that level], took: seconds}; a unit placed from the store
     #: or as a twin searched nothing and is not here. fkcore.routestep's `level` lines read it
     levels: dict = field(default_factory=dict)
-    #: 5.0: the inserter sizing this build routed with, {"need": ctx.need,
-    #: "hand": ctx.hand_rate} (the build's ``RouteCtx`` is gone on return: read it here)
+    #: 5.0: the inserter sizing this compile routed with, {"need": ctx.need,
+    #: "hand": ctx.hand_rate} (the compile's ``RouteCtx`` is gone on return: read it here)
     sizing: dict = field(default_factory=dict)
     #: the finish, W11: net -> the nets whose carriers its route rides (a belt's free lane, a
     #: shared hand), sorted; the net file's ``rides:`` and ``fk status``'s dependency line
@@ -315,7 +315,7 @@ class Routed:
 
 
 class _Dressing:
-    """The carriers of this build that carry a rider (the finish, W11): a host belt's ``net=``
+    """The carriers of this compile that carry a rider (the finish, W11): a host belt's ``net=``
     names the rider on the lane it rides, a shared hand's names both nets
     (``unitroute.with_rider``). ``rides`` {rider: its ``unitroute.Ride``}; ``orig`` {key: the
     carrier as its own net placed it}; ``by`` {key: {rider: lanes or None}}. ``put`` and
@@ -411,7 +411,7 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
     """{net: NetJob} from the ends of every net, each a named machine of a Literal (a fluid net:
     flagged only).
     ``ctx``: the route's settings (``route_ctx``); none: the defaults (a caller outside a
-    build)."""
+    compile)."""
     ctx = ctx if ctx is not None else RouteCtx()
     out = {}
     fluids = fluid_nets(flat, cat)
@@ -1075,7 +1075,7 @@ SIZING_RUNGS = ("inserter", "fast-inserter", "bulk-inserter")
 #: one, a machine straight into a machine) is sized by them (``_link_k``): ``RouteCtx.need``
 #: and ``RouteCtx.hand_rate``
 #: 3.0 (Bob's adjustable inserters, ``fkcore.arms``): the vectors the force may set an inserter to,
-#: or None (the base game). ``_route_layout`` sets it from the build's stock read; nothing read:
+#: or None (the base game). ``_route_layout`` sets it from the compile's stock read; nothing read:
 #: the pack's base set (range 1, 4 ways). Taps and direct inserters then turn corners, and reach
 #: further with a short hand, before a long-handed one is placed. ``RouteCtx.arms``
 INF_RATE = float("inf")
@@ -1098,7 +1098,7 @@ def _link_k(net, src=None, dst=None, need=None, *, ctx):
 
 #: 5.0 step 2.3 (PLAN-ROUTER "inserter options, searched"): the choices the options stage reads
 #: (``handopts.Settings``: each inserter type, the far row, the count; a mode, a weight and
-#: ``accept`` each), set by the source's and the build script's settings words
+#: ``accept`` each), set by the source's and the make script's settings words
 #: The far row's mode is "last": a leg is searched with the short hands first and takes a long
 #: one only where no short one routes (the rule "fast ones"; ``LaneJob.far_last``). "auto"
 #: prices both in one search (``long_tap`` against ``tap``), "off" places no long hand.
@@ -1109,14 +1109,14 @@ def _link_k(net, src=None, dst=None, need=None, *, ctx):
 
 
 def _count_settings(net=None, *, ctx):
-    """``net``'s hand settings (the build's with no net) with only their count (a link between
+    """``net``'s hand settings (the compile's with no net) with only their count (a link between
     two machines has one hand type)."""
     return handoptsmod.Settings(count=ctx.settings_of(net).hands.count)
 
 
 def _short_rungs(cat, *, ctx):
     """The short inserters a hand may be: the one the design pinned (``route --hand inserter``:
-    nothing raises those later); else every rung of ``SIZING_RUNGS`` robots can build now when
+    nothing raises those later); else every rung of ``SIZING_RUNGS`` robots can construct now when
     the stock was read; else every one the catalog has."""
     from . import avail as availmod
     if ctx.pinned:
@@ -1227,9 +1227,9 @@ def _far_now(opts, rates, ask):
 
 def _sizing_hand(cat, *, ctx):
     """The short hand a link's inserters are counted in (3.9.5, Rory 11-14: the count was off in
-    every build with no stock read, so every link got one hand whatever it carried): the hand the
+    every compile with no stock read, so every link got one hand whatever it carried): the hand the
     design pinned (``route --hand inserter``: nothing raises those later); else the best rung
-    robots can build now when the stock was read; else the best rung the catalog has (the fast
+    robots can construct now when the stock was read; else the best rung the catalog has (the fast
     inserter the router places by default)."""
     from . import lanes as lanesmod
     rungs = list(_short_rungs(cat, ctx=ctx))
@@ -1259,7 +1259,7 @@ def _sizing(flat, cat, *, ctx, asks=None):
     put = lanesmod.inserter_rate(best, hsize, bsize, onto_belt=True, cat=cat)
     if not take or not put:
         return {}, 0.0
-    # SPEC A3: the one ask table (``steps.asks``); the router builds to its figures
+    # SPEC A3: the one ask table (``steps.asks``); the router routes to its figures
     from . import steps as stepsmod
     need = stepsmod.need_of(asks if asks is not None else stepsmod.asks(flat, cat, ctx.model))
     return need, take
@@ -1580,7 +1580,7 @@ def _cut_feeds_own(t, p, s):
 def _no_tails(tree, net, used=()):
     """A lane tree less the belts past the last tile anything uses: a leaf no inserter picks
     from or drops on and no belt end goal ends at (a tap met at a leg's end whose hand picks a
-    tile before it). The rule ``_serving_only`` keeps a committed route by, so a rebuild keeps
+    tile before it). The rule ``_serving_only`` keeps a committed route by, so a recompile keeps
     this one as it stands. ``used``: more tiles in use (5.0 step 3: where the hands of a tree
     that stands pick and drop, by their own vectors)."""
     used = set(used)
@@ -2785,7 +2785,7 @@ _LINE = ("transport-belt", "underground-belt", "splitter")    # what a straight 
 def _turns(ents):
     """The headings of the belts, tunnels and splitters among ``ents``, when they are more than
     one: the route has a turn. A net the source declares straight (5.0, D4) has none, whoever
-    placed its carriers (the search, a seed, a held or manual net file, an earlier build)."""
+    placed its carriers (the search, a seed, a held or manual net file, an earlier compile)."""
     dirs = sorted({e.dir for e in ents if e.dir is not None and e.name.endswith(_LINE)})
     return dirs if len(dirs) > 1 else []
 
@@ -3084,10 +3084,10 @@ def _ride_copy(ride):
 
 
 def _serving_only(flat, cat, job, ents, placed):
-    """``placed`` less what serves no end (a tail past its last pickup): the rule a rebuild keeps a
-    committed route by (``_grow_net``), so the next build keeps this one as it stands. A lane
+    """``placed`` less what serves no end (a tail past its last pickup): the rule a recompile keeps a
+    committed route by (``_grow_net``), so the next compile keeps this one as it stands. A lane
     pair is served by its two members' ends, as ``_standing`` judges it (43-hierarchy: ridge's
-    ``rx/steelE|rx/bka`` lost 9 of 298 carriers to the judge on its first rebuild, once)."""
+    ``rx/steelE|rx/bka`` lost 9 of 298 carriers to the judge on its first recompile, once)."""
     # 46-pairbox: the graph of what stands near the placed carriers, not of the whole layout (the
     # judge walks from the net's own ends, machines the carriers touch): on the T6 flower's 48000
     # entities each call took 1.8 s, and a tight column's group retry, which trims every pair it
@@ -3165,7 +3165,7 @@ class _Near:
     the route's carriers (and some more: whole cells), so every edge at the net's own carriers and
     ends, and the via of each, is as the whole layout's graph has it. That graph is all
     a growth's judge reads (``_grow_net``): each patched net built the graph of the whole layout (43,755 entities on
-    the T6 flower) and judged every edge of it, 1.5 s a net, and a rebuild after a placement
+    the T6 flower) and judged every edge of it, 1.5 s a net, and a recompile after a placement
     change patched 2,819 nets (4,200 s of a 4,603 s route step)."""
 
     def __init__(self, cat, flat, cells, live, fixed, margin):
@@ -3498,7 +3498,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
 
     def sub(g):
         """The judge's table: the net's members, and every net that shares a carrier with one
-        (a rider on its free lane, a lane pair's other net), as the whole build's judge has
+        (a rider on its free lane, a lane pair's other net), as the whole compile's judge has
         them (the review of 5.0, empirical[1]: with the members alone a hand of the net that
         picks off a belt a rider shares was a SPILL, and a net whose rider stood was placed
         again whole on that word)."""
@@ -3590,7 +3590,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         # 4.0.33 (wren's trunk taps, the swarm, 11-25): a belt end whose own tile behind holds
         # the standing route (the end is the corner belt beside the trunk) is entered from a
         # side: the end is then the tile beside its belt, flowing into it; the one a
-        # splitter's half stands on already where an earlier build cut one in
+        # splitter's half stands on already where an earlier compile cut one in
         occupied = {t: (h, k) for t, h, k in st.belts}
         options = []
         for t, h in sjob.goals:
@@ -4009,7 +4009,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     they were, {net: patch report}, {net: why it is routed again}, {net: why it is held}).
 
     2.0: the netlist decides, not the net's name. The first lead run changed a net's sink and
-    kept its name (``net packs: X -> lab`` to ``X -> px``): the route stood as it was, the build
+    kept its name (``net packs: X -> lab`` to ``X -> px``): the route stood as it was, the compile
     said ok, and the old inserter still fed the lab.
 
     ``keep_all`` (67-router-keep R4, ``route --keep standing``): the nets whose committed route is
@@ -4029,8 +4029,8 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     ``seeded`` ({net: the designer's seed pieces}, SPEC S4): a committed route placed through a
     seed keeps every piece of its seed. A seed piece that serves no end now is the designer's,
     never idle, and a growth keeps it (exp10 finding 20: a kept route's two seed belts behind
-    its driver were taken up as idle, the next build found the seed missing and placed the net
-    again through it, and the builds alternated between two layouts)."""
+    its driver were taken up as idle, the next compile found the seed missing and placed the net
+    again through it, and the compiles alternated between two layouts)."""
     keep_held = hold
     seeded = seeded or {}
     table = connectmod.endpoints(flat)
@@ -4079,8 +4079,8 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
                 served |= _serving(g, m, *_ends_of(flat, table, js[net], g, routed=False, net=m),
                                    keys)
         # 3.1.5: a lane pin's stub (``_is_stub``) serves no end by design, and the growth
-        # keeps it; counting it idle judged every standing pair faulty, and every build patched
-        # them with "nothing new" (core: 16 pairs a build, circuit 10)
+        # keeps it; counting it idle judged every standing pair faulty, and every compile patched
+        # them with "nothing new" (core: 16 pairs a compile, circuit 10)
         own = _seed_keys(patch[net], seeded.get(net))
         idle = [] if js[net].fluid else sorted((k for k in keys - served - own
                                                 if not _is_stub(by_key[k])),
@@ -4437,12 +4437,12 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
       {"" | module path | net: ``routesettings.NetSettings``} over the defaults; ``asks`` (A3):
       the ask table the nets are sized to; ``hands_allow``: the kinds a carry hand may be.
 
-    A build that leaves a net failed with the hands as carriers is placed again without them
+    A compile that leaves a net failed with the hands as carriers is placed again without them
     (``carry=off``), and the one with fewer failed nets stays."""
     over = parse_costs(costs)
     if net_settings is None:
         # W15: the settings the source writes (a net's accept words, the `settings` lines); a
-        # caller with a build script or net files resolves its own (``settingwords.resolve``,
+        # caller with a make script or net files resolves its own (``settingwords.resolve``,
         # as ``flow`` does)
         from . import settingwords as wordsmod
         net_settings = wordsmod.resolve(flat)
@@ -4461,12 +4461,12 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
         _EXTRA_NO_UG, _EXTRA_UG_ENDS = prev_no_ug, prev_ug_ends
     if res.failed and steinermod.carry_on(ctx.lane_costs) and \
             ctx.settings_of(None).ground.mode != "off":
-        # 5.2.1: a build that leaves a net failed with the hands as carriers is placed again
+        # 5.2.1: a compile that leaves a net failed with the hands as carriers is placed again
         # without them (``carry=off``), and the one with fewer failed nets stays (the first on
         # a tie): a design that routes with ``carry=off`` loses no net to the move. The hands
         # on offer change how a unit's nets settle the ground even where none is placed
         # (mall-shared: fe took the belt gear's hands rode, and the judge after the units
-        # failed gear); a unit's nets negotiate, so the build is placed again whole. Not with
+        # failed gear); a unit's nets negotiate, so the compile is placed again whole. Not with
         # the ground choice off: there each net is searched alone, and the lane search
         # already searches a net its hands leave unreached again without them
         off = route_ctx(cat, hand_size=hand_size, ug=ug,
@@ -4491,11 +4491,11 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=N
     defaults; ``pipe`` and ``standing``: the fluid router's (the names it places, the standing
     carriers that are no entity). The sizing (``need``, ``hand_rate``) and the inserter vectors
     (``arms``) are the design's: ``_route_layout`` fills them in before it searches.
-    ``hands_allow`` (5.2.1): the build's allowed short hand kinds (the ``hands`` step's
+    ``hands_allow`` (5.2.1): the compile's allowed short hand kinds (the ``hands`` step's
     ``--allow``), the kinds a short carry hand may be, the cheapest that passes its flow; None:
     the route's own short rungs (``_short_rungs``). A long carry hand is placed only where the
     long hand is allowed as the route allows it at a machine: the route's hands name it, the
-    far row is not off (``NetSettings.hands``), and robots can build it where the stock was
+    far row is not off (``NetSettings.hands``), and robots can construct it where the stock was
     read (``hands --allow`` takes short hands only: reach is the router's)."""
     from . import ribbons as ribmod
     over = parse_costs(costs)
@@ -4518,7 +4518,7 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=N
     if net_settings:
         ctx.net_settings.update(net_settings)
     if steinermod.carry_on(ctx.costs):
-        # 5.2.1: the kinds a carry hand may be are the build's allowed hands, what each passes
+        # 5.2.1: the kinds a carry hand may be are the compile's allowed hands, what each passes
         # onto a belt at the force's hand sizes: the short ones cheapest first (the lower rung),
         # the long one only where it is allowed
         from . import handopts as handoptsmod
@@ -4589,13 +4589,13 @@ _OFF_KEYS = ("carry", "long_carry")
 
 def price_part(*, ctx):
     """The search's prices that differ from the defaults, as ((key, price), ...): () at the
-    defaults, so the memo and compile keys of the builds before ``route --cost`` stand. A net or
+    defaults, so the memo and compile keys of the compiles before ``route --cost`` stand. A net or
     a module searched at other prices is searched again."""
     out = tuple((k, None if ctx.costs[k] is None else float(ctx.costs[k]))
                  for k in PRICE_KEYS if ctx.costs[k] != _DEFAULT_COSTS[k])
     kinds = tuple(n for n, _r in ctx.lane_costs.get("carry_kinds") or ())
     if steinermod.carry_on(ctx.lane_costs) and (kinds or ctx.lane_costs.get("long_carry_name")):
-        # 5.2.1: the kinds a carry hand may be are the build's allowed hands: a route placed
+        # 5.2.1: the kinds a carry hand may be are the compile's allowed hands: a route placed
         # under other kinds is placed again
         out += (("carry kinds", kinds), ("long carry", ctx.lane_costs.get("long_carry_name")))
     return out
@@ -4633,13 +4633,13 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     3.0: each net is placed once, in order, and keeps what it placed; a net that fails gets one
     promoting search of its own."""
     # the design's sizing and the force's inserter vectors: set once, before any search (the
-    # context is this build's own, made by ``route_layout``)
+    # context is this compile's own, made by ``route_layout``)
     ctx.arms = armsmod.of()
     from . import rates as ratesmod
     # (the design's rate model first: the sizing's unbounded solve is placed over it, and kept
     # with it, ``routed.sizing_model``. Each step solved the design again, and the sizing
     # model's cache, keyed by the model, missed every time: six solves of the rate model a
-    # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
+    # compile where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
     # SPEC A3: the one ask table. The sizing reads it, and so do the compile key, the tap
     # order and the through belts, in the shape of a rate model (``_table_model``)
@@ -4721,13 +4721,13 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
         if js[n].fluid and n not in have and n not in kept and js[n].skip is None:
             # 3.1.5: two fluid ports that meet on one edge (a Stack's cells) place nothing, as two
             # belt ports do (``_abuts``): a pass-through, not a net of its unit to place. Until now
-            # each such net put its unit through the store and the fluid judge every build
+            # each such net put its unit through the store and the fluid judge every compile
             # (fen: 151 nets "placed from the store" on a no-op, the judge 60 s of a 76 s route)
             if fluid_abut is not None and fluid_abut._abut(flat, lay, cat, n):
                 abut.add(n)
                 continue
             # 43-hierarchy (D2): a fluid net whose boxes join directly as they stand (fen's
-            # rx/f5_gas3: 0 pipes, 1 direct join) places nothing too. It was routed each build,
+            # rx/f5_gas3: 0 pipes, 1 direct join) places nothing too. It was routed each compile,
             # pinned by nothing, and was the one "routed" net of fen's no-op, with the fluid
             # world built for its judge alone
             if fluid_abut is not None and fluid_abut._direct(flat, lay, cat, n):
@@ -4768,7 +4768,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     # Rory 11-11: driver machine -> the nets it drives (whose hands a net may ride on), and
     # net -> the nets whose hands it rode on (``lay_net``)
     by_source, riders = {}, _Dressing()
-    world_box = []                  # ``unitroute.World`` of this build, made when first asked
+    world_box = []                  # ``unitroute.World`` of this compile, made when first asked
     unit_nets = {}                  # compile unit -> its nets (whose carriers may be hosts)
     for n in js:
         unit_nets.setdefault(_unit(n, sealed), set()).add(n)
@@ -4913,7 +4913,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
             if owner in added:
                 added[owner] = riders.swap(added[owner], new_of)
             elif owner in standing_of:
-                # a route that stands (route --only stale): the rider of the build that placed
+                # a route that stands (route --only stale): the rider of the compile that placed
                 # it has no carrier of its own to keep, so it rides again
                 standing_of[owner][:] = riders.swap(standing_of[owner], new_of)
                 for e in standing_of[owner]:
@@ -5006,7 +5006,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
         where the net is placed, ``placing``). A route that rode is
         judged on the lane trace before it is kept (``HostView.mixes``); one that would mix,
         and a search that found no route with hosts, is searched again with none.
-        ``cx``: another context for this search in place of the build's; ``alone``: it rides
+        ``cx``: another context for this search in place of the compile's; ``alone``: it rides
         nothing and shares no hand."""
         fnet, bnet = net_frames(net)
         job, av = js[net], avoid(net)
@@ -5563,7 +5563,7 @@ def seal_checks(flat, lay, cat):
     5.0: a module's own entities and own nets are judged against its claim (``claim_shape_of``:
     its declaration or territory, the box the router places them in), a foreign net against its
     hull (``frame_shape_of``, what other nets keep out of). The hull in out/frames.json is the
-    last build's: the first build after a router change re-places the unit and its new carriers
+    last compile's: the first compile after a router change re-places the unit and its new carriers
     may stand past the old hull but inside the claim, which is sealed (the twin tests' flake)."""
     out = []
     boxes = {}
@@ -5651,10 +5651,10 @@ def seal_checks(flat, lay, cat):
                            "crosses a sealed frame only at a port's edge")
             elif mine and not within:
                 # 5.0: a unit's own nets are searched in its claim (``claim_shape_of``), and the
-                # hull is the last build's: a unit placed anew on other routes with its inside
+                # hull is the last compile's: a unit placed anew on other routes with its inside
                 # unchanged (other hands buildable, a router upgrade, --cost) stands in its
                 # claim but not in that hull, and every such carrier was a false line for one
-                # build (the hull it records now is the next build's). So the claim judges it
+                # compile (the hull it records now is the next compile's). So the claim judges it
                 out.append(f"crosses-frame      {key} ({net}) belongs to sealed module {path} but stands "
                            "outside its frame")
     return out
@@ -5670,7 +5670,7 @@ def port_checks(flat, lay, cat):
     cell meets the port on the same edge).
 
     2.0.41 (PLAN-GLOBAL phase A): a committed port record and a pin must agree; the pin wins, since
-    the source is what someone decided (the rebuild then records the pinned tile)."""
+    the source is what someone decided (the recompile then records the pinned tile)."""
     out = []
     for key in sorted(getattr(flat, "port_records", ())):
         port = flat.ports.get(key)

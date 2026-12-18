@@ -45,7 +45,7 @@ pre-price that stands in for the routes not placed yet (the hands the other nets
 a machine over its free ring tiles), handed in as ``prior``. It replaces the claim pre-pass
 (``route._direct_claims``), the arithmetic reserve (``route._leave``) and the group retry.
 
-The finish, W11: other nets' carriers are hosts. ``World`` is what a build knows of its nets and
+The finish, W11: other nets' carriers are hosts. ``World`` is what a compile knows of its nets and
 machines (items, consumers, what a machine takes, the belt ends); ``HostView`` is one ground
 seen through it: ``view(net)`` -> the ``lanesearch.Hosts`` a search of ``net`` may ride (every
 belt that stands in the unit with what the lane trace, ``lanes.contents``, puts on each lane:
@@ -344,7 +344,7 @@ class Ride:
 
 
 class World:
-    """What a build knows that a host is read against: per net its items and consumer
+    """What a compile knows that a host is read against: per net its items and consumer
     machines, per machine what it takes (None: anything, a chest) and makes, every net's
     driver belt ends (the lane trace's seeds, as ``pairs._lanes_hold`` seeds them) and belt
     end goals (another net's is where a ride would leave with that net). ``flow_of(net)``:
@@ -541,7 +541,7 @@ class HostView:
                     elif not known or (tagl is not None and not set(tagl.get(ln) or ())
                                        <= my_names):
                         # (a lane written for this net with nothing on it: a host that
-                        # stands from a build in which this net rode it)
+                        # stands from a compile in which this net rode it)
                         ids.append(_FOREIGN)
                     else:
                         ids.append(_EMPTY)

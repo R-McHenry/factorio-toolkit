@@ -1,4 +1,4 @@
-"""The layout record: a build's output, listing every entity (L1, L2, S1, G18, G24).
+"""The layout record: a compile's output, listing every entity (L1, L2, S1, G18, G24).
 
 A ``Layout`` has its own coordinate system (``Layout.node``); every entity is a ``Piece`` in it
 (an origin cell and a direction, G18), whatever the entity belongs to (G24).

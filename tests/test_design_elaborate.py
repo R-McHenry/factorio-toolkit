@@ -22,7 +22,7 @@ def cat():
     return _CAT[0]
 
 
-def build(src, params=None, files=None):
+def compile(src, params=None, files=None):
     """Elaborate ``src`` written as t.fk in a fresh folder, beside ``files``."""
     with tempfile.TemporaryDirectory() as d:
         for name, text in (files or {}).items():
@@ -62,7 +62,7 @@ class Declared(unittest.TestCase):
 
     def test_R1_design_holds_only_what_was_declared(self):
         """R1: the design holds the declared instances and nets, and no piece the player did not write."""
-        d = build(CHESTS)
+        d = compile(CHESTS)
         self.assertEqual(set(d.layout.entities), {"a/m/m", "s/m/m", "k/m/m"})
         self.assertEqual(set(d.nets), {"plates", "gears"})
         self.assertEqual(set(d.layout.nets), {"plates", "gears"})
@@ -74,12 +74,12 @@ class Declared(unittest.TestCase):
         """R3: nothing procedural is accepted in source; the refusal says what to write (M4)."""
         for line in ("for i in 1..3 {\n}\n", "assert x\n"):
             with self.subTest(line=line), self.assertRaises(FkSyntaxError) as cm:
-                build('import Chest from "machines.fk"\n' + line)
+                compile('import Chest from "machines.fk"\n' + line)
             self.assertTrue(cm.exception.advice)
 
     def test_R4_M28_set_on_own_entity_is_on_the_layout_entity(self):
         """R4, M28: a set on the player's entity is on it in Design.layout; the value may be a parameter or an expression."""
-        d = build('''
+        d = compile('''
 module Box<r, n = 3> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=iron-plate> @(0, 0)
   set m: recipe = $r, bar = $n * 2
@@ -95,7 +95,7 @@ b = Box<r=iron-gear-wheel> @(0, 0)
 
     def test_M28_set_naming_no_entity_is_a_finding(self):
         """M28: a set names an entity of the module's Literal; one that names none is reported."""
-        d = build('''
+        d = compile('''
 module Box box (0, 0) (0, 0) {
   m = Literal<file="ents/single.ent", entity=iron-chest> @(0, 0)
   set zz: bar = 2
@@ -111,7 +111,7 @@ class Instances(unittest.TestCase):
 
     def test_M5_instance_has_kind_params_origin_and_turn(self):
         """M5: an instance is a kind, its parameters, its origin cell and its turn."""
-        d = build('import Assembler from "machines.fk"\n'
+        d = compile('import Assembler from "machines.fk"\n'
                   'a = Assembler<recipe=iron-gear-wheel> @(5, 7, rot 1)\n')
         i = d.instances["a"]
         self.assertEqual(i.kind, M.MODULE)
@@ -122,7 +122,7 @@ class Instances(unittest.TestCase):
 
     def test_M5_M7_instance_params_override_its_kinds(self):
         """M5, M7: a kind line fills parameters; the instance's own arguments override them."""
-        d = build('''
+        d = compile('''
 import Assembler from "machines.fk"
 kind Gear = Assembler<recipe=iron-gear-wheel, entity=assembling-machine-1>
 a = Gear<entity=assembling-machine-3> @(0, 0)
@@ -134,7 +134,7 @@ b = Gear @(9, 0)
 
     def test_M6_no_kind_but_module_stack_or_literal_elaborates(self):
         """M6: a kind that is not a module, a Stack or a Literal is reported and stands nothing."""
-        d = build("x = Thing @(0, 0)\ny = Assembler<recipe=iron-gear-wheel> @(5, 0)\n")
+        d = compile("x = Thing @(0, 0)\ny = Assembler<recipe=iron-gear-wheel> @(5, 0)\n")
         self.assertNotIn("x", d.instances)
         self.assertNotIn("y", d.instances)
         bad = {f.where for f in codes(d, "no-kind")}
@@ -143,7 +143,7 @@ b = Gear @(9, 0)
 
     def test_M8_M11_unset_parameter_is_reported_and_its_dependants_left_out(self):
         """M8, M11: a parameter with no value is reported by name, with what depends on it; nothing is picked."""
-        d = build('''
+        d = compile('''
 param n
 module M box (0, 0) (0, 0) {
   port o: out coal @(0, 0, e)
@@ -156,27 +156,27 @@ m = M @(0, $n)
         self.assertIn("m", {f.where for f in codes(d, "unset-param")})
 
     def test_M11_script_value_fills_the_parameter(self):
-        """M11: a value from the build script fills a parameter with no default."""
-        d = build('param n\nmodule M box (0, 0) (0, 0) {\n}\nm = M @(0, $n)\n', params={"n": 4})
+        """M11: a value from the make script fills a parameter with no default."""
+        d = compile('param n\nmodule M box (0, 0) (0, 0) {\n}\nm = M @(0, $n)\n', params={"n": 4})
         self.assertEqual(d.instances["m"].at.y, 4)
         self.assertFalse(codes(d, "unset-param"))
 
     def test_M11_module_parameter_with_no_value_is_reported(self):
         """M11: a module parameter with no default and no argument is reported by name, with the line to write."""
-        d = build('module M<k> box (0, 0) (0, 0) {\n}\nm = M @(0, 0)\n')
+        d = compile('module M<k> box (0, 0) (0, 0) {\n}\nm = M @(0, 0)\n')
         f = codes(d, "unset-param")
         self.assertTrue(f)
         self.assertIn("k", f[0].text())
         self.assertIn("M<k=", f[0].advice)
 
     def test_M11_unknown_script_parameter_is_reported(self):
-        """M11: a value the build script gives for a parameter the file does not declare is reported."""
-        d = build("param n = 1\n", params={"zz": 2})
+        """M11: a value the make script gives for a parameter the file does not declare is reported."""
+        d = compile("param n = 1\n", params={"zz": 2})
         self.assertIn("$zz", {f.where for f in codes(d, "no-param")})
 
     def test_M10_G23_fraction_where_a_whole_number_is_expected(self):
         """M10, G23: an expression giving a fraction where a whole number is expected is an error naming ceil and floor."""
-        d = build('param half = 3\nmodule M box (0, 0) (0, 0) {\n}\nm = M @($half / 2, 0)\n')
+        d = compile('param half = 3\nmodule M box (0, 0) (0, 0) {\n}\nm = M @($half / 2, 0)\n')
         self.assertNotIn("m", d.instances)
         f = codes(d, "fraction")
         self.assertTrue(f)
@@ -184,8 +184,8 @@ m = M @(0, $n)
         self.assertIn("floor", f[0].text())
 
     def test_M12_every_parameter_and_expression_is_reported_with_its_value(self):
-        """M12: the build reports each parameter and expression with the value it came to."""
-        d = build('''
+        """M12: the compile reports each parameter and expression with the value it came to."""
+        d = compile('''
 param w = 2
 module M<j> box (0, 0) ($j, $j + 1) {
 }
@@ -199,13 +199,13 @@ m = M<j=$w * 3> @(0, 0)
 
     def test_M13_box_cells_may_be_expressions(self):
         """M13: a module's box cells may be expressions over its parameters."""
-        d = build('module H<w = 3> box (0, 0) ($w - 1, $w * 2) {\n}\nh = H<w=4> @(5, 5)\n')
+        d = compile('module H<w = 3> box (0, 0) ($w - 1, $w * 2) {\n}\nh = H<w=4> @(5, 5)\n')
         area = d.instances["h"].area
         self.assertEqual(area.tuple(d.node("h")), (0, 0, 3, 8))
 
     def test_M13_G4_shape_area_holds_the_cells_inside(self):
         """M13, G4: a shape's area holds the cells whose centres are on or inside the polygon."""
-        d = build('module S shape (0, 0) (4, 0) (0, 4) {\n}\ns = S @(20, 20)\n')
+        d = compile('module S shape (0, 0) (4, 0) (0, 4) {\n}\ns = S @(20, 20)\n')
         cells = set(d.instances["s"].area.cells(d.node("s")))
         self.assertIn((0, 0), cells)
         self.assertIn((2, 2), cells)          # on the hypotenuse
@@ -215,13 +215,13 @@ m = M<j=$w * 3> @(0, 0)
 
     def test_G3_box_written_backwards_is_reported_with_the_box_to_write(self):
         """G3: a box's first cell comes first; one written the other way round is reported."""
-        d = build('module B box (2, 2) (0, 0) {\n}\nb = B @(0, 0)\n')
+        d = compile('module B box (2, 2) (0, 0) {\n}\nb = B @(0, 0)\n')
         f = codes(d, "area")
         self.assertTrue(f)
         self.assertIn("box (0,0) (2,2)", f[0].advice)
 
     def test_M3_paths_are_stable_and_hold_no_position(self):
-        """M3: the same source gives the same paths on every build; moving an instance changes no path."""
+        """M3: the same source gives the same paths on every compile; moving an instance changes no path."""
         src = '''
 import Chest from "machines.fk"
 module U box (0, 0) (3, 0) {
@@ -233,9 +233,9 @@ u = U @(X, 5)
 s = Chest @(0, 0)
 net plates: s.take -> u.i
 '''
-        a = build(src.replace("X", "0"))
-        b = build(src.replace("X", "0"))
-        c = build(src.replace("X", "17"))
+        a = compile(src.replace("X", "0"))
+        b = compile(src.replace("X", "0"))
+        c = compile(src.replace("X", "17"))
         for d in (b, c):
             self.assertEqual(set(a.instances), set(d.instances))
             self.assertEqual(set(a.ports), set(d.ports))
@@ -267,14 +267,14 @@ net bad: s.take -> u/k.fill
         """M14: a reference that reaches inside a module is refused, whether or not the module states an area."""
         for area in ("box (0, 0) (3, 0)", ""):
             with self.subTest(area=area):
-                d = build(self.UNIT.replace("AREA", area))
+                d = compile(self.UNIT.replace("AREA", area))
                 self.assertIn("u", {f.where for f in codes(d, "past-port")})
                 self.assertEqual([c.port for c in d.nets["bad"].connections], ["s.take"])
                 self.assertIn("u.i", [c.port for c in d.nets["ok"].connections])
 
     def test_M14_no_net_reaches_inside_a_module_except_through_a_port(self):
         """M14: every connection of a net outside a module is one of that module's own ports, or outside it."""
-        d = build(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
+        d = compile(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
         for net in d.nets.values():
             for c in net.connections:
                 inst = d.ports[c.port].instance
@@ -284,7 +284,7 @@ net bad: s.take -> u/k.fill
 
     def test_M16_G13_edge_port_is_an_edge_of_the_modules_own_cell(self):
         """M16, G13: an edge port is an edge of one of the module's cells, in the instance's own system; turned with it."""
-        d = build(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
+        d = compile(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
         p = d.ports["u.i"]
         self.assertEqual(p.kind, M.EDGE)
         self.assertEqual(p.edge.at(d.node("u")), ((0, 0), "w"))
@@ -292,18 +292,18 @@ net bad: s.take -> u/k.fill
 
     def test_M17_cell_port_is_a_set_of_the_modules_cells(self):
         """M17: a cell port is a set of the module's cells; resolved in the design's system."""
-        d = build(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
+        d = compile(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
         p = d.ports["u/k.fill"]
         self.assertEqual(p.kind, M.CELL)
         self.assertEqual(set(p.cells.cells(d.node("u/k"))), {(0, 0)})
         self.assertEqual(set(d.resolved("u/k.fill").cells(d.root)), {(5, 8)})
-        box = build('import Assembler from "machines.fk"\na = Assembler<recipe=iron-gear-wheel> @(4, 4)\n')
+        box = compile('import Assembler from "machines.fk"\na = Assembler<recipe=iron-gear-wheel> @(4, 4)\n')
         self.assertEqual(set(box.resolved("a.feed").cells(box.root)),
                          {(x, y) for x in (3, 4, 5) for y in (3, 4, 5)})
 
     def test_G24_port_in_instance_system_entity_in_layout_system(self):
         """G24: a port's edge is in its instance's node; an entity's piece is in the layout's node."""
-        d = build(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
+        d = compile(self.UNIT.replace("AREA", "box (0, 0) (3, 0)"))
         self.assertIs(d.ports["u.i"].edge.node, d.node("u"))
         self.assertIs(d.ports["u/k.fill"].cells.node, d.node("u/k"))
         for e in d.layout.entities.values():
@@ -312,7 +312,7 @@ net bad: s.take -> u/k.fill
 
     def test_M20_port_on_a_machine_carries_its_items_and_the_recipes_rate(self):
         """M20, A2: a blank port on a machine takes its items and its ask from the machine's recipe."""
-        d = build('import Assembler from "machines.fk"\na = Assembler<recipe=iron-gear-wheel> @(0, 0)\n')
+        d = compile('import Assembler from "machines.fk"\na = Assembler<recipe=iron-gear-wheel> @(0, 0)\n')
         feed, take = d.ports["a.feed"], d.ports["a.take"]
         self.assertEqual(feed.machine, "a/m/m")
         self.assertEqual(feed.items, (("iron-plate",),))
@@ -332,13 +332,13 @@ module Boosted box (-1, -1) (4, 1) {
 }
 x = Boosted @(0, 0)
 '''
-        d = build(mod, files={"boost.ent": ent})
+        d = compile(mod, files={"boost.ent": ent})
         # 0.75 crafting speed, 2 plates in 0.5 s: 3/s, times (1 + 0.4 modules + 0.6 beacon)
         self.assertAlmostEqual(d.ports["x.feed"].rate, 6.0, places=6)
 
     def test_M20_written_rate_on_a_port_stays(self):
         """A5, M20: a rate written on a port is its own figure, even on a machine."""
-        d = build('''
+        d = compile('''
 module Box box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=iron-gear-wheel> @(0, 0)
   port feed: in @cells box (-1, -1) (1, 1) rate=7/s
@@ -350,7 +350,7 @@ b = Box @(0, 0)
 
     def test_M23_N1_every_connection_is_a_port_with_role_and_items(self):
         """M23, N1: every connection of a net is a port, by path, and states its role and items."""
-        d = build(CHESTS + "net t: s -> k.fill\n")
+        d = compile(CHESTS + "net t: s -> k.fill\n")
         self.assertIn("s", {f.where for f in codes(d, "no-port")})
         self.assertEqual([c.port for c in d.nets["t"].connections], ["k.fill"])
         for net in d.nets.values():
@@ -362,13 +362,13 @@ b = Box @(0, 0)
 
     def test_M23_power_port_is_not_a_connection_of_a_net(self):
         """M23, M19: a power port is not a connection of a net; naming one is reported."""
-        d = build(CHESTS + "net r: s.power -> k.fill\n")
+        d = compile(CHESTS + "net r: s.power -> k.fill\n")
         self.assertIn("s.power", {f.where for f in codes(d, "port-kind")})
         self.assertEqual([c.port for c in d.nets["r"].connections], ["k.fill"])
 
     def test_M27_literal_has_no_ports_and_is_never_a_connection(self):
         """M27: a Literal has no ports, and naming one as a connection is reported."""
-        d = build('''
+        d = compile('''
 import Chest from "machines.fk"
 lit = Literal<file="ents/single.ent", entity=iron-chest> @(5, 5)
 c = Chest @(9, 9)
@@ -387,14 +387,14 @@ net q: lit.o -> c.fill
             {"entity_number": 1, "name": "iron-chest", "position": {"x": 3.5, "y": 4.5}},
             {"entity_number": 2, "name": "assembling-machine-2", "position": {"x": 1.5, "y": 1.5},
              "recipe": "iron-gear-wheel"}]}})
-        d = build('bp = Literal<file="thing.bp"> @(10, 20)\n', files={"thing.bp": bp})
+        d = compile('bp = Literal<file="thing.bp"> @(10, 20)\n', files={"thing.bp": bp})
         at = {e.name: e.piece.xy(d.root) for e in d.layout.entities.values()}
         self.assertEqual(at["iron-chest"], (13, 24))
         self.assertEqual(at["assembling-machine-2"], (11, 21))      # the 3x3's middle cell (G11)
 
     def test_M27_G18_entity_list_about_the_literals_origin(self):
         """M27, G18: an entity list's entities stand about the Literal's origin, each its own cell and direction."""
-        d = build('x = Literal<file="two.ent"> @(4, 6, rot 1)\n',
+        d = compile('x = Literal<file="two.ent"> @(4, 6, rot 1)\n',
                   files={"two.ent": "a: iron-chest 0,0\nb: inserter 2,1 E\n"})
         a, b = d.layout.entities["x/a"], d.layout.entities["x/b"]
         self.assertEqual(a.piece.xy(d.root), (4, 6))
@@ -403,7 +403,7 @@ net q: lit.o -> c.fill
 
     def test_M27_literal_parameter_missing_from_the_file_is_reported(self):
         """M27, M11: a Literal file that writes $name the Literal was given no value for is reported."""
-        d = build('x = Literal<file="ents/single.ent"> @(0, 0)\n')
+        d = compile('x = Literal<file="ents/single.ent"> @(0, 0)\n')
         self.assertTrue(codes(d, "unset-param"))
         self.assertFalse(d.layout.entities)
 
@@ -424,12 +424,12 @@ net w: p.o -> q.i
 
     def test_J7_nets_meeting_at_an_edge_port_are_one_net(self):
         """J7: nets that meet at an edge port are joined; the outermost names the whole."""
-        d = build(self.PIPES)
+        d = compile(self.PIPES)
         self.assertEqual({d.nets[n].joined for n in ("p/n", "q/n", "w")}, {"w"})
 
     def test_J7_M17_nets_ending_at_one_cell_port_stay_apart(self):
         """J7, M17: two nets that end at one cell port (ore and coal into one furnace) stay two nets."""
-        d = build('''
+        d = compile('''
 module Source<item> box (0, 0) (0, 0) {
   m = Literal<file="ents/single.ent", entity=iron-chest> @(0, 0)
   port take: out $item @cells (0, 0)
@@ -449,14 +449,14 @@ net fuel: c.take -> f.feed
 
     def test_N5_net_of_fluid_ports_is_fluid(self):
         """N5: a net whose ports carry fluid is a fluid net; an item net is not."""
-        d = build(self.PIPES)
+        d = compile(self.PIPES)
         self.assertTrue(d.nets["w"].fluid)
         self.assertTrue(d.ports["p.o"].fluid)
-        self.assertFalse(build(CHESTS).nets["gears"].fluid)
+        self.assertFalse(compile(CHESTS).nets["gears"].fluid)
 
     def test_N5_net_joining_fluid_and_item_ports_is_reported(self):
         """N5: a net that joins a fluid port and an item port is reported."""
-        d = build(self.PIPES + '''
+        d = compile(self.PIPES + '''
 module Src box (0, 0) (0, 0) {
   port o: out coal @(0, 0, e)
 }
@@ -467,15 +467,15 @@ net mix: s.o -> q.o
 
     def test_G15_direction_against_the_ports_own_word_is_a_warning(self):
         """G15: direction comes from the port's own word; a port written against it is a warning."""
-        d = build(self.PIPES + "net wrong: q.i -> p.o\n")
+        d = compile(self.PIPES + "net wrong: q.i -> p.o\n")
         warned = {f.where for f in codes(d, "direction")}
         self.assertEqual(warned, {"q.i", "p.o"})
         self.assertTrue(all(f.warning for f in codes(d, "direction")))
-        self.assertFalse(codes(build(self.PIPES), "direction"))
+        self.assertFalse(codes(compile(self.PIPES), "direction"))
 
     def test_N1_blank_port_carries_what_the_drivers_put_on_its_net(self):
         """N1: a port written with no items carries, on its net, what the net's drivers say travels."""
-        d = build('''
+        d = compile('''
 module Blank box (0, 0) (1, 0) {
   port i: in @(0, 0, w)
   port o: out @(1, 0, e)
@@ -518,25 +518,25 @@ net x: h.o -> c.fill rate=1/s DATA4
 
     def test_M30_data_reaches_the_script_with_the_things_path(self):
         """M30: a file's, a module's, an instance's, a net's and a port's data reach the script with the thing's path."""
-        d = build(self.src(("DATA0", "DATA2", "DATA3", "DATA4")))
+        d = compile(self.src(("DATA0", "DATA2", "DATA3", "DATA4")))
         self.assertEqual(dict(d.data[""]), {"project": "demo"})
         self.assertEqual(dict(d.instances["h"].data), {"mine": "yes"})
         self.assertEqual(dict(d.data["h"]), {"mine": "yes"})
         self.assertEqual(dict(d.nets["x"].data), {"k": "v"})
         self.assertEqual(dict(d.ports["h.o"].data), {"tag": 1})
-        m = build(self.src(("DATA1",)))
+        m = compile(self.src(("DATA1",)))
         self.assertEqual(dict(m.data["h"]), {"colour": "red"})
 
     def test_M30_instance_data_kept_beside_its_modules_data(self):
         """M30: an instance's data reaches the script at its path even when its module also carries data."""
-        d = build(self.src(("DATA1", "DATA3")))
+        d = compile(self.src(("DATA1", "DATA3")))
         self.assertEqual(dict(d.instances["h"].data), {"mine": "yes"})
         self.assertEqual(d.data["h"].get("mine"), "yes")
 
     def test_M30_data_changes_no_other_field(self):
         """M30: two designs that differ only in data have the same instances, ports, nets, layout and asks."""
         from fk.asks import asks
-        from fk.build.content import key
+        from fk.compile.content import key
         with tempfile.TemporaryDirectory() as tmp:
             p = os.path.join(tmp, "t.fk")
             got = []
@@ -551,7 +551,7 @@ net x: h.o -> c.fill rate=1/s DATA4
 
     def test_M30_designs_differing_only_in_data_have_one_content_key(self):
         """M30: two designs that differ only in data have the same content key."""
-        from fk.build.content import key
+        from fk.compile.content import key
         with tempfile.TemporaryDirectory() as tmp:
             p = os.path.join(tmp, "t.fk")
             got = []
@@ -563,7 +563,7 @@ net x: h.o -> c.fill rate=1/s DATA4
 
 
 class Turns(unittest.TestCase):
-    """G26: a design built at turns 0-3 gives exact rotations about its origin."""
+    """G26: a design compiled at turns 0-3 gives exact rotations about its origin."""
 
     SRC = '''
 import Assembler, Chest from "machines.fk"
@@ -582,7 +582,7 @@ u = Unit @(0, 0, rot $r)
     def test_G26_turns_0_to_3_give_exact_rotations(self):
         """G26: entities, areas, ports and ask figures at turns 0-3 are exact rotations of turn 0."""
         from fk.asks import asks
-        base = build(self.SRC, params={"r": 0})
+        base = compile(self.SRC, params={"r": 0})
         ents0 = {k: e.piece.xy(base.root) for k, e in base.layout.entities.items()}
         cells0 = set(base.resolved("u/a.feed").cells(base.root))
         edge0 = base.resolved("u.i").at(base.root)
@@ -591,7 +591,7 @@ u = Unit @(0, 0, rot $r)
         self.assertTrue(figs0)
         for r in (1, 2, 3):
             with self.subTest(turn=r):
-                d = build(self.SRC, params={"r": r})
+                d = compile(self.SRC, params={"r": r})
                 for k, xy in ents0.items():
                     e = d.layout.entities[k]
                     self.assertEqual(e.piece.xy(d.root), rot(*xy, r))
@@ -615,7 +615,7 @@ class Sources(unittest.TestCase):
 
     def test_M2_import_brings_a_module_and_a_kind_of_another_file(self):
         """M2: import NAME from FILE brings in a module or a kind of another file."""
-        d = build('import Pipe, P2 from "lib2.fk"\np = Pipe @(5, 5)\nq = P2 @(8, 5)\n',
+        d = compile('import Pipe, P2 from "lib2.fk"\np = Pipe @(5, 5)\nq = P2 @(8, 5)\n',
                   files={"lib2.fk": self.LIB})
         self.assertEqual(d.instances["p"].of, "Pipe")
         self.assertEqual(d.instances["q"].of, "Pipe")
@@ -625,13 +625,13 @@ class Sources(unittest.TestCase):
     def test_M2_J6_import_of_a_name_that_is_not_there_raises(self):
         """M2, J6: an import of a name the file does not hold is source that cannot be read."""
         with self.assertRaises(FkSyntaxError):
-            build('import Nope from "lib2.fk"\n', files={"lib2.fk": self.LIB})
+            compile('import Nope from "lib2.fk"\n', files={"lib2.fk": self.LIB})
         with self.assertRaises(FkSyntaxError):
-            build('import Pipe from "absent.fk"\n')
+            compile('import Pipe from "absent.fk"\n')
 
     def test_M29_library_module_imported_like_a_players_own(self):
         """M29: a library file is imported by name, with no path, like the player's own."""
-        d = build('import Chest from "machines.fk"\nc = Chest @(0, 0)\n')
+        d = compile('import Chest from "machines.fk"\nc = Chest @(0, 0)\n')
         self.assertIn("c.fill", d.ports)
         self.assertTrue(any(p.endswith("machines.fk") for p, _ in d.files))
 
@@ -639,12 +639,12 @@ class Sources(unittest.TestCase):
         """M29: a copy of a library file beside the player's file is the one imported."""
         mine = ('module Chest box (0, 0) (0, 0) {\n  m = Literal<file="two.ent"> @(0, 0)\n'
                 '  port fill: in @cells (0, 0)\n}\n')
-        d = build('import Chest from "machines.fk"\nc = Chest @(0, 0)\n',
+        d = compile('import Chest from "machines.fk"\nc = Chest @(0, 0)\n',
                   files={"machines.fk": mine, "two.ent": "a: wooden-chest 0,0\n"})
         self.assertEqual(d.layout.entities["c/m/a"].name, "wooden-chest")
         self.assertNotIn("c.take", d.ports)
         with self.assertRaises(FkSyntaxError):           # the library's Assembler is not seen
-            build('import Assembler from "machines.fk"\n',
+            compile('import Assembler from "machines.fk"\n',
                   files={"machines.fk": mine, "two.ent": "a: wooden-chest 0,0\n"})
 
 
@@ -653,7 +653,7 @@ class Problems(unittest.TestCase):
 
     def test_B16_design_problems_are_findings(self):
         """B16: unknown kinds, missing ports and unset parameters come back as findings; elaborate returns."""
-        d = build('param n\nx = Thing @(0, $n)\nnet q: a.b -> c.d\n')
+        d = compile('param n\nx = Thing @(0, $n)\nnet q: a.b -> c.d\n')
         self.assertTrue(codes(d, "unset-param"))
         self.assertTrue(codes(d, "no-port"))
         self.assertTrue(all(f.step == "elaborate" for f in d.findings))
@@ -684,7 +684,7 @@ net b: j -> s[0].cu_in
 '''
 
     def test_G14_two_names_are_two_lane_ports(self):
-        d = build(self.SRC)
+        d = compile(self.SRC)
         self.assertEqual((d.ports[".i"].lane, d.ports[".i"].items), ("L", (("iron-plate",),)))
         self.assertEqual((d.ports[".j"].lane, d.ports[".j"].items), ("R", (("copper-plate",),)))
         self.assertEqual(d.ports["s/0.ab.l"].lane, "L")
@@ -692,29 +692,29 @@ net b: j -> s[0].cu_in
 
     def test_J7_M21_nets_on_two_lanes_of_one_belt_are_two_nets(self):
         """M21: a pair mates lane by lane; J7: the two lanes' nets never join, even of one item."""
-        d = build(self.SRC)
+        d = compile(self.SRC)
         self.assertEqual(d.nets["s/2/fe"].joined, "a")
         self.assertEqual(d.nets["s/2/cu"].joined, "b")
         self.assertFalse(any(n.sushi for n in d.nets.values()))
 
     def test_M16_a_net_naming_a_pair_port_whole_is_an_error(self):
-        d = build(self.SRC + "port k: in iron-plate @(0, 9, s)\nnet c: k -> s[1].ab\n")
+        d = compile(self.SRC + "port k: in iron-plate @(0, 9, s)\nnet c: k -> s[1].ab\n")
         (f,) = codes(d, "pair-lane")
         self.assertIn("ab.l", f.msg)
-        d = build(self.SRC + "port k: in iron-plate @(0, 9, s)\nnet c: k -> s[1].ab.r\n")
+        d = compile(self.SRC + "port k: in iron-plate @(0, 9, s)\nnet c: k -> s[1].ab.r\n")
         self.assertEqual(codes(d, "pair-lane"), [])
         self.assertEqual([c.port for c in d.nets["c"].connections], [".k", "s/1.ab.r"])
 
     def test_M17_a_cells_port_is_a_filled_rectangle(self):
         """M17: a cells list that is not a filled rectangle is refused; one cell is one."""
-        d = build("module M box (0, 0) (2, 2) {\n  port f: in a @cells (0, 0) (2, 0)\n"
+        d = compile("module M box (0, 0) (2, 2) {\n  port f: in a @cells (0, 0) (2, 0)\n"
                   "  port g: in a @cells (1, 1)\n}\nm = M @(0, 0)\n")
         self.assertEqual([f.where for f in codes(d, "cells-port")], ["m.f"])
         self.assertIn("m.g", d.ports)
 
     def test_M17_N1_two_one_lane_nets_into_one_machine_port_stay_apart(self):
         """M17: nets that end at a cells port do not join there and each takes its own item."""
-        d = build('''import Assembler from "machines.fk"
+        d = compile('''import Assembler from "machines.fk"
 m = Assembler<recipe=electronic-circuit> @(5, 5)
 port i, j: in iron-plate | copper-cable @(0, 0, w)
 net a: i -> m.feed

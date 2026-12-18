@@ -2,7 +2,7 @@
 Uses only ``fk.api`` (B18).
 
 **Isotropy (G26).** A design turned a quarter turn routes the same, up to the turn. The check
-builds the design as written and as turned by each quarter turn, routes and judges each, turns
+compiles the design as written and as turned by each quarter turn, routes and judges each, turns
 each result back with the api's ``turned`` and compares: the verdict, each net's grade, the
 route pieces by name, and where every entity stands. It reports the first difference of each
 turn in plain words.
@@ -16,9 +16,9 @@ the original is never written. Before routing, the turned design's own entities 
 with ``turned`` of the written design's: if they differ the text turn is wrong and the check
 says so instead of blaming the router.
 
-**Golden.** ``golden_write`` keeps a build's step outputs in a JSON file: the layout's digest
+**Golden.** ``golden_write`` keeps a compile's step outputs in a JSON file: the layout's digest
 and entity counts, the judge's verdict and per-net table, the route records. ``golden_compare``
-compares a later build's against it and names the first difference.
+compares a later compile's against it and names the first difference.
 
     from scripts.checks import isotropy, golden_record, golden_write, golden_compare
     rep = isotropy("corpus/hourglass-8to8/design.fk", options=opts)
@@ -117,24 +117,24 @@ def turned_copy(source: str, rot: int, scratch: str) -> str:
     return path
 
 
-# -- one build's figures ---------------------------------------------------------------------
+# -- one compile's figures ---------------------------------------------------------------------
 
 @dataclasses.dataclass(frozen=True)
-class Build:
-    """One routed and judged build, the figures a check compares."""
+class Compile:
+    """One routed and judged compile, the figures a check compares."""
     label: str
     design: object
     routed: object
     judged: object
 
 
-def build(source, *, options: Options = Options(), params=None, label="") -> Build:
+def compile(source, *, options: Options = Options(), params=None, label="") -> Compile:
     """Elaborate, take the asks, route on the design's own entities, judge."""
     d = elaborate(source, params)
     t = asks(d)
     r = route(d, standing_layout(d, None), t, options=options)
     j = judge(d, r.layout, t, routed=r, options=options)
-    return Build(label or os.path.basename(source), d, r, j)
+    return Compile(label or os.path.basename(source), d, r, j)
 
 
 def _verdict(j) -> tuple:
@@ -182,7 +182,7 @@ class Isotropy:
         return not any(self.turns.values())
 
 
-def compare_turn(base: Build, other: Build, rot: int) -> str:
+def compare_turn(base: Compile, other: Compile, rot: int) -> str:
     """The first difference between ``base`` and ``other`` (the design turned ``rot``) once the
     other is turned back, in words; ``""`` when they are the same up to the turn (G26)."""
     if _verdict(base.judged) != _verdict(other.judged):
@@ -218,7 +218,7 @@ def isotropy(source, *, options: Options = Options(), rots=(1, 2, 3), scratch=No
     scratch = scratch or tempfile.mkdtemp(prefix="fk-isotropy-")
     lines, turns = [], {}
     try:
-        base = build(source, options=options, label="rot 0")
+        base = compile(source, options=options, label="rot 0")
         lines.append(f"rot 0: {'complete' if base.judged.verdict.complete else 'not complete'}, "
                      f"{len(base.routed.layout.entities)} entities, "
                      f"{sum(entity_counts(base.routed.layout, pieces_only=True).values())} "
@@ -232,7 +232,7 @@ def isotropy(source, *, options: Options = Options(), rots=(1, 2, 3), scratch=No
                               "text turn is wrong for this design (not a router difference)")
                 lines.append(f"rot {rot}: {turns[rot]}")
                 continue
-            b = build(path, options=options, label=f"rot {rot}")
+            b = compile(path, options=options, label=f"rot {rot}")
             turns[rot] = compare_turn(base, b, rot)
             lines.append(f"rot {rot}: " + (turns[rot] or "the same up to the turn"))
     finally:
@@ -244,7 +244,7 @@ def isotropy(source, *, options: Options = Options(), rots=(1, 2, 3), scratch=No
 # -- golden step outputs -----------------------------------------------------------------------
 
 def golden_record(design, routed, judged) -> dict:
-    """One build's step outputs as plain data: the layout's digest (of its canonical text) and
+    """One compile's step outputs as plain data: the layout's digest (of its canonical text) and
     entity counts, the verdict, each net's judged figures, each route record."""
     text = layout_dumps(routed.layout)
     return {
@@ -272,7 +272,7 @@ def golden_compare(path, record: dict) -> str:
     """The first difference between the golden file ``path`` and ``record``, in plain words;
     ``""`` when they agree. The verdict is compared first, then the judge's table, the route
     records, the entity counts and last the layout's digest (a moved piece and nothing else)."""
-    # TEST: B13 a build compared with its own golden file has no difference; one net changed
+    # TEST: B13 a compile compared with its own golden file has no difference; one net changed
     #       is named by that net
     with open(path, encoding="utf-8") as f:
         want = json.load(f)
@@ -304,17 +304,17 @@ def _example():
     rep = isotropy(src, options=EXPRESS)
     for ln in rep.lines:
         print(ln)
-    # golden: keep a build, compare the same build and a build with another effort
-    b = build(src, options=EXPRESS)
+    # golden: keep a compile, compare the same compile and a compile with another effort
+    b = compile(src, options=EXPRESS)
     tmp = tempfile.mkdtemp(prefix="fk-golden-")
     try:
         g = golden_write(os.path.join(tmp, "golden.json"), golden_record(b.design, b.routed,
                                                                          b.judged))
-        again = build(src, options=EXPRESS)
-        print("golden, the same build:",
+        again = compile(src, options=EXPRESS)
+        print("golden, the same compile:",
               golden_compare(g, golden_record(again.design, again.routed, again.judged))
               or "no difference")
-        low = build(src, options=Options())
+        low = compile(src, options=Options())
         print("golden, inserters-only effort:",
               golden_compare(g, golden_record(low.design, low.routed, low.judged))
               or "no difference")

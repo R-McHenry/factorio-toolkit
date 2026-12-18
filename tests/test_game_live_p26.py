@@ -386,7 +386,7 @@ rcon.print(helpers.table_to_json(out))""")
         self.assertEqual(self.copper(box), first)
 
     def test_Y16_a_pole_that_dies_and_is_rebuilt_from_its_ghost_keeps_its_wires(self):
-        """Y16: the middle of three pasted poles dies; its ghost is revived (as a robot builds
+        """Y16: the middle of three pasted poles dies; its ghost is revived (as a robot constructs
         it) with no write; the wires are the layout's again."""
         lay = pole_layout("y16a", (0, 4, 8), 720)
         want = self.wires_wanted(lay)

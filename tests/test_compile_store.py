@@ -9,10 +9,10 @@ from dataclasses import dataclass, field
 
 from fk import api
 from fk import force as F
-from fk.build import content, context
-from fk.build.store import MemoryStore, Store, nodes_of
+from fk.compile import content, context
+from fk.compile.store import MemoryStore, Store, nodes_of
 from fk.report import Finding, Result
-from tests import _buildkit as K
+from tests import _compilekit as K
 from tests._marks import xfail
 
 
@@ -75,8 +75,8 @@ class Keys(Base):
 
     def test_U2_a_key_is_the_same_in_another_process(self):
         here = content.key("x", 1, 2.5, {"p": [1, 2], "q": {3, 1, 2}}, Keyed(a=1), b"\0")
-        code = ("from fk.build import content\n"
-                "from tests.test_build_store import Keyed\n"
+        code = ("from fk.compile import content\n"
+                "from tests.test_compile_store import Keyed\n"
                 "print(content.key('x', 1, 2.5, {'p': [1, 2], 'q': {3, 1, 2}}, Keyed(a=1), b'\\0'))")
         r = subprocess.run([sys.executable, "-c", code], cwd=os.path.dirname(os.path.dirname(
             os.path.abspath(__file__))), capture_output=True, text=True, timeout=60)
@@ -316,7 +316,7 @@ class Wrapper(Base):
         self.assertEqual(len(calls), 2)
         self.assertEqual([s[1] for s in run.steps], [None, None])
 
-    def test_B17_a_step_that_is_not_saved_by_choice_is_run_every_time_and_kept_for_the_build(self):
+    def test_B17_a_step_that_is_not_saved_by_choice_is_run_every_time_and_kept_for_the_compile(self):
         calls = []
 
         @context.step("writes", save=False)
@@ -352,10 +352,10 @@ class Wrapper(Base):
         self.assertIn("(saved)", lines[1])
 
 
-class Builds(Base):
-    """Whole builds through run_script."""
+class Compiles(Base):
+    """Whole compiles through run_script."""
 
-    def build(self, body, out="out", src=K.SRC, name="s.fk", folder=None, **kw):
+    def compile(self, body, out="out", src=K.SRC, name="s.fk", folder=None, **kw):
         return K.run(folder or self.d, body, out=out, src=src, name=name, **kw)
 
     def reused(self, res):
@@ -367,9 +367,9 @@ class Builds(Base):
                 f'if os.path.exists({flag!r}):\n    raise RuntimeError("boom")\n')
         open(flag, "w").close()
         with self.assertRaises(RuntimeError):
-            self.build(body)
+            self.compile(body)
         os.remove(flag)
-        res, lines = self.build(body)
+        res, lines = self.compile(body)
         self.assertEqual(self.reused(res), [("elaborate", True), ("asks", True), ("route", True)])
         self.assertEqual(lines[-1], "verdict: complete")
 
@@ -382,27 +382,27 @@ class Builds(Base):
                 'r = route(d, standing_layout(d), t)\n')
         halt = os.path.join(self.d, "halt")
         K.write(self.d, "halt", "")
-        res, _ = self.build(body)
+        res, _ = self.compile(body)
         self.assertTrue(res.stopped)
         self.assertEqual([n for n, _, _, _ in res.steps], ["elaborate", "asks"])
         os.remove(halt)
-        res, _ = self.build(body)
+        res, _ = self.compile(body)
         self.assertEqual(self.reused(res), [("elaborate", True), ("asks", True), ("route", False)])
 
-    def test_U1_a_normal_build_and_a_fresh_build_write_equal_files(self):
-        self.build(K.FULL)
+    def test_U1_a_normal_compile_and_a_fresh_compile_write_equal_files(self):
+        self.compile(K.FULL)
         first = {n: K.read(self.d, "out", n) for n in os.listdir(self.out())
                  if n.endswith((".txt", ".fkp")) and n != "progress.txt"}
-        res, lines = self.build(K.FULL)                  # taken from the store
+        res, lines = self.compile(K.FULL)                  # taken from the store
         self.assertTrue(all(r for n, r in self.reused(res) if n != "write_layout"))
         again = {n: K.read(self.d, "out", n) for n in first}
         self.assertEqual(first, again)
-        res, _ = self.build(K.FULL, fresh=True)
+        res, _ = self.compile(K.FULL, fresh=True)
         self.assertFalse(any(r for _, r in self.reused(res)))
         fresh = {n: K.read(self.d, "out", n) for n in first}
         self.assertEqual(first, fresh)
         # and an empty store somewhere else
-        self.build(K.FULL, out="other")
+        self.compile(K.FULL, out="other")
         other = {n: K.read(self.d, "other", n) for n in first if n != "write_layout.txt"}
         self.assertEqual({n: first[n] for n in other}, other)
 
@@ -437,22 +437,22 @@ class Builds(Base):
         for sub, rate in (("a", "0.5/s"), ("b", "0.4/s")):
             os.makedirs(os.path.join(self.d, sub))
             K.write(os.path.join(self.d, sub), "s.fk", K.SRC.replace("0.5/s", rate))
-        res, _ = self.build(body)
+        res, _ = self.compile(body)
         self.assertFalse(any(r for _, r in self.reused(res)))
-        res, _ = self.build(body)
+        res, _ = self.compile(body)
         self.assertTrue(all(r for _, r in self.reused(res)))
         K.write(os.path.join(self.d, "b"), "s.fk", K.SRC.replace("0.5/s", "0.25/s"))
-        res, _ = self.build(body)
+        res, _ = self.compile(body)
         self.assertEqual(self.reused(res), [("elaborate", True), ("asks", True),
                                             ("elaborate", False), ("asks", False)])
 
     def test_U3_a_change_that_changes_no_field_re_runs_nothing_after_the_elaboration(self):
         body = ('from fk.api import *\nforce(research="none")\n'
                 'd = elaborate(SRC); t = asks(d)\n')
-        self.build(body)
+        self.compile(body)
         K.write(self.d, "s.fk", K.SRC + "\n# only a comment, at the end\n")
         lines = []
-        res = context.run_script(os.path.join(self.d, "build_s.py"), self.out(), echo=lines.append)
+        res = context.run_script(os.path.join(self.d, "make_s.py"), self.out(), echo=lines.append)
         self.assertEqual(self.reused(res), [("elaborate", False), ("asks", True)])
 
     def test_U1_an_elaboration_is_keyed_on_a_file_it_imported(self):
@@ -461,11 +461,11 @@ class Builds(Base):
         K.write(self.d, "parts.fk", parts % 0)
         src = 'import Z from "parts.fk"\nz = Z @(0, 0)\n'
         body = 'from fk.api import *\nforce(research="none")\nd = elaborate(SRC)\n'
-        self.build(body, src=src)
-        res, _ = self.build(body, src=src)
+        self.compile(body, src=src)
+        res, _ = self.compile(body, src=src)
         self.assertEqual(self.reused(res), [("elaborate", True)])
         K.write(self.d, "parts.fk", parts % 1)          # the source itself is as it was
-        res, _ = self.build(body, src=src)
+        res, _ = self.compile(body, src=src)
         self.assertEqual(self.reused(res), [("elaborate", False)])
 
     def test_U1_an_entity_list_it_read_is_part_of_the_elaboration_key(self):
@@ -477,20 +477,20 @@ class Builds(Base):
 
     def test_U3_the_stated_force_re_runs_the_steps_that_read_it(self):
         body = K.NOJUDGE.replace('force(research="none")\n', "")
-        res, _ = self.build(body, research="none")
-        res, _ = self.build(body, research="none")
+        res, _ = self.compile(body, research="none")
+        res, _ = self.compile(body, research="none")
         self.assertTrue(all(r for _, r in self.reused(res)))
-        res, _ = self.build(body, research="all")
+        res, _ = self.compile(body, research="all")
         self.assertFalse(any(r for _, r in self.reused(res)))
 
-    def test_U4_two_builds_of_the_same_inputs_write_byte_equal_layouts(self):
-        self.build(K.FULL, out="x")
-        self.build(K.FULL, out="y")
+    def test_U4_two_compiles_of_the_same_inputs_write_byte_equal_layouts(self):
+        self.compile(K.FULL, out="x")
+        self.compile(K.FULL, out="y")
         self.assertEqual(K.read(self.d, "x", "lay.fkp"), K.read(self.d, "y", "lay.fkp"))
 
     def test_U5_U6_the_time_of_a_step_is_reported_and_is_never_in_what_is_saved(self):
-        res, _ = self.build(K.NOJUDGE)
-        res2, _ = self.build(K.NOJUDGE)
+        res, _ = self.compile(K.NOJUDGE)
+        res2, _ = self.compile(K.NOJUDGE)
         for (n, k1, s1, _), (_, k2, s2, _) in zip(res.steps, res2.steps):
             self.assertEqual(k1, k2)
             self.assertIsInstance(s1, float)

@@ -3,7 +3,7 @@
 A platform's ground is foundation and empty space. A script hands it over the same way as a
 planet's: a ``Terrain``, read from a game (``fk.terrain.read``: the empty space is the blocked
 tile ``empty-space``, the surface's properties are read with it) or made here from the cells the
-script means to place foundation on, with no game (B2: a build script reads no game).
+script means to place foundation on, with no game (B2: a make script reads no game).
 
     ground = fk.api.platform_ground(foundation_cells, box=(-40, -40, 40, 40))
     fk.api.foundation_of(ground)        # the foundation cells back

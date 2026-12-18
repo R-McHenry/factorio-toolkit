@@ -1,7 +1,7 @@
-"""The run context ``fk build`` puts around a script, and the ``step`` wrapper (B6, B17, B20,
+"""The run context ``fk compile`` puts around a script, and the ``step`` wrapper (B6, B17, B20,
 B21, J5, J6, U6, B10, B15).
 
-``fk build`` runs a script as Python would, with a ``Run`` current. Every toolkit step a script
+``fk compile`` runs a script as Python would, with a ``Run`` current. Every toolkit step a script
 calls is wrapped by :func:`step`; with a run current the wrapper:
 
 - **saves** each step's result as the step returns, keyed by the content of the step's inputs
@@ -12,14 +12,14 @@ calls is wrapped by :func:`step`; with a run current the wrapper:
 - keeps the **force** the script stated (``fk.force.force``, F2): every step's key holds it;
 - gathers every **finding** of every step, the script's own among them (B10), and each patch
   that misses, by name (B15);
-- ends the build with the **verdict** line; when the script did not call the judge it judges the
+- ends the compile with the **verdict** line; when the script did not call the judge it judges the
   last step's result as saved (J5).
 
-The run context holds no build data and changes nothing the script computes (B21). With no run
+The run context holds no compile data and changes nothing the script computes (B21). With no run
 current the wrapper calls the step and returns its result: the same values, nothing saved,
 reported or judged.
 
-The toolkit never stops a build on a finding (J6); a script may (``stop_on``).
+The toolkit never stops a compile on a finding (J6); a script may (``stop_on``).
 """
 from __future__ import annotations
 
@@ -33,13 +33,13 @@ from . import content
 from .store import Store, nodes_of
 
 __all__ = ["Run", "Stopped", "current", "step", "say", "finding", "stop_requested", "run_script",
-           "BuildResult"]
+           "CompileResult"]
 
 _current: contextvars.ContextVar = contextvars.ContextVar("fk_run", default=None)
 
 
 class Stopped(Exception):
-    """The build was stopped: by a stop request (B6) or by the script's own choice (J6)."""
+    """The compile was stopped: by a stop request (B6) or by the script's own choice (J6)."""
 
 
 def current():
@@ -48,8 +48,8 @@ def current():
 
 
 class Run:
-    """One build's run context. It holds where to save and report, and what was said; it holds
-    no build data (B21): for the closing verdict (J5) only the store keys of the saved results
+    """One compile's run context. It holds where to save and report, and what was said; it holds
+    no compile data (B21): for the closing verdict (J5) only the store keys of the saved results
     to judge, read back from the store at the end."""
 
     def __init__(self, out: str, store: Store | None = None, fresh: bool = False, echo=print):
@@ -67,7 +67,7 @@ class Run:
         self.results: list = []         # (step name, path written) of the steps that write files
         self.verdict = None             # the last Judged's verdict
         self.refs: dict = {}            # role -> store key of the saved result the closing judge
-                                        # reads (J5): references only, no build data (B21)
+                                        # reads (J5): references only, no compile data (B21)
         self.stop_file = os.path.join(out, "stop")
         self.force = None               # the force the script stated (fk.force.force, F2)
 
@@ -152,7 +152,7 @@ class Run:
             unresolved=v.unresolved + mine.count(UNRESOLVED))
 
     def close(self) -> str:
-        """End the build with the verdict line. When the script did not call the judge, judge
+        """End the compile with the verdict line. When the script did not call the judge, judge
         the last step's result as saved."""
         # TEST: J5 a script that never calls judge still ends with a verdict line
         from ..judge.table import Verdict
@@ -211,7 +211,7 @@ def finding(code: str, where: str, msg: str, **kw) -> Finding:
 
 
 def out_dir(default: str | None = None) -> str | None:
-    """The folder the running build keeps its files in (``fk build --out``, B6), or ``default``
+    """The folder the running compile keeps its files in (``fk compile --out``, B6), or ``default``
     when the script runs without a run context. A script writes its layouts there."""
     run = _current.get()
     return run.out if run is not None else default
@@ -281,8 +281,8 @@ def step(name: str, *, save: bool = True, judged: bool = False):
     return wrap
 
 
-class BuildResult:
-    """What ``fk build`` returns (B3, B7): the layouts written, the findings, the verdict."""
+class CompileResult:
+    """What ``fk compile`` returns (B3, B7): the layouts written, the findings, the verdict."""
 
     def __init__(self, written, findings, verdict, steps, stopped=False):
         self.written, self.findings, self.verdict = tuple(written), tuple(findings), verdict
@@ -290,21 +290,21 @@ class BuildResult:
 
 
 def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv=(),
-               echo=print, research=None) -> BuildResult:
-    """``fk build SCRIPT``: run a build script under a run context (B6, B20).
+               echo=print, research=None) -> CompileResult:
+    """``fk compile SCRIPT``: run a make script under a run context (B6, B20).
 
-    With no script path that exists, the default build runs (B5). ``research`` (``fk build
-    --research``) states the build's force before the script runs (F2); a script may state its
+    With no script path that exists, the default compile runs (B5). ``research`` (``fk compile
+    --research``) states the compile's force before the script runs (F2); a script may state its
     own with ``force(...)``.
     """
     # TEST: B6 progress from every step; a stop request is honoured between steps and nets
     # TEST: B20 the four duties; B21 the script's values equal a bare run's
-    # TEST: J6 a finding of any code does not stop the build
+    # TEST: J6 a finding of any code does not stop the compile
     import runpy
     import sys
     if not script or not os.path.exists(script) or script.endswith(".fk"):      # B5
         source = [script] if script else []
-        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "default_build.py")
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "default_compile.py")
         argv = tuple(source) + tuple(argv)
         base = os.path.dirname(os.path.abspath(source[0])) if source else os.getcwd()
     else:
@@ -314,13 +314,13 @@ def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv
         from ..force import force_of
         run.force = force_of(research)
     if os.path.exists(run.stop_file):
-        os.remove(run.stop_file)                 # a stop request is for the build it was sent to
+        os.remove(run.stop_file)                 # a stop request is for the compile it was sent to
     token = _current.set(run)
     old_argv = sys.argv
     stopped = False
     try:
         sys.argv = [script, *argv]
-        # FkSyntaxError and Broken propagate: the only things that stop a build by themselves (J6)
+        # FkSyntaxError and Broken propagate: the only things that stop a compile by themselves (J6)
         runpy.run_path(script, run_name="__main__")
     except Stopped as e:
         stopped = True
@@ -334,4 +334,4 @@ def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv
     finally:
         _current.reset(token)
     written = [p for n, p in run.results if n == "write_layout"]
-    return BuildResult(written, run.findings, run.verdict, run.steps, stopped)
+    return CompileResult(written, run.findings, run.verdict, run.steps, stopped)

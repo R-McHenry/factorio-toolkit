@@ -1,8 +1,8 @@
-"""Patches: script code placed after a named step, applied again on every build (B14, B15, S7).
+"""Patches: script code placed after a named step, applied again on every compile (B14, B15, S7).
 
 A patch names its target by its cell relative to the enclosing module, together with the kind it
 expects there. A patch that finds nothing, or something else, at its target is reported by name
-on every build; it is never skipped silently (B15). Patching a piece the toolkit placed seeds that
+on every compile; it is never skipped silently (B15). Patching a piece the toolkit placed seeds that
 piece (S7); anything a patch changes is the player's (B12).
 """
 from __future__ import annotations
@@ -95,7 +95,7 @@ def _type(e, catalog):
         return None
 
 
-# TEST: B14 a patch is applied again on every build and names its target by module cell and kind
-# TEST: B15 a patch that finds nothing or something else is reported by name on every build
-# TEST: S7 a patched toolkit piece stands as a seed in the next build
+# TEST: B14 a patch is applied again on every compile and names its target by module cell and kind
+# TEST: B15 a patch that finds nothing or something else is reported by name on every compile
+# TEST: S7 a patched toolkit piece stands as a seed in the next compile
 # TEST: B14 B17 one patch over many targets is one step and one saved result; each miss is named

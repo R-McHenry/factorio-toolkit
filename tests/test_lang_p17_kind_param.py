@@ -21,7 +21,7 @@ def cat():
     return _CAT[0]
 
 
-def build(files, top="design.fk"):
+def compile(files, top="design.fk"):
     with tempfile.TemporaryDirectory() as d:
         for name, body in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8") as f:
@@ -93,9 +93,9 @@ class Elaborate(unittest.TestCase):
 
     def test_M37_the_same_as_written_by_name(self):
         """M37: `$machine` given Gear places and connects exactly what `Gear` written by name does."""
-        by_param = build({"design.fk": MACHINES + CELL +
+        by_param = compile({"design.fk": MACHINES + CELL +
                           "c = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"})
-        by_name = build({"design.fk": MACHINES + CELL.replace("$machine", "Gear") +
+        by_name = compile({"design.fk": MACHINES + CELL.replace("$machine", "Gear") +
                          "c = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"})
         self.assertEqual(bad(by_param), [])
         self.assertEqual(entities(by_param), entities(by_name))
@@ -107,7 +107,7 @@ class Elaborate(unittest.TestCase):
 
     def test_M37_one_cell_two_machines(self):
         """M37: one cell module serves two machine modules, each checked for its own value."""
-        d = build({"design.fk": MACHINES + CELL +
+        d = compile({"design.fk": MACHINES + CELL +
                    "a = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"
                    "b = Cell<machine=Chem, recipe=battery> @(10, 0)\n"})
         self.assertEqual(bad(d), [])
@@ -120,7 +120,7 @@ class Elaborate(unittest.TestCase):
         """M37: the cell names `u.fin`; for Gear, which has none, the finding names the module,
         the parameter that named it, and the ports it has."""
         cell = CELL.replace("net o: u.take -> t", "net o: u.take -> t\n  net f: u.fin -> t")
-        d = build({"design.fk": MACHINES + cell +
+        d = compile({"design.fk": MACHINES + cell +
                    "a = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"
                    "b = Cell<machine=Chem, recipe=battery> @(10, 0)\n"})
         f = [f for f in d.findings if f.code == "no-port"]
@@ -132,7 +132,7 @@ class Elaborate(unittest.TestCase):
     def test_M37_a_parameter_the_named_module_lacks(self):
         """M37: an argument the named module does not declare names the module and the parameter."""
         cell = CELL.replace("$machine<recipe=$recipe>", "$machine<recipe=$recipe, fluid=water>")
-        d = build({"design.fk": MACHINES + cell +
+        d = compile({"design.fk": MACHINES + cell +
                    "a = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"})
         f = [f for f in d.findings if f.code == "no-param"]
         self.assertEqual(len(f), 1)
@@ -140,13 +140,13 @@ class Elaborate(unittest.TestCase):
 
     def test_M37_M11_a_parameter_with_no_value(self):
         """M37, M11: with no value the instance is left out and the parameter is named."""
-        d = build({"design.fk": MACHINES + CELL + "a = Cell<recipe=iron-gear-wheel> @(0, 0)\n"})
+        d = compile({"design.fk": MACHINES + CELL + "a = Cell<recipe=iron-gear-wheel> @(0, 0)\n"})
         self.assertNotIn("a/u", d.instances)
         self.assertTrue(any(f.code == "unset-param" and "machine" in f.msg for f in d.findings))
 
     def test_M37_M6_a_word_that_names_no_kind(self):
         """M37, M6: a value that is no module, kind, Stack or Literal is a finding with the word."""
-        d = build({"design.fk": MACHINES + CELL +
+        d = compile({"design.fk": MACHINES + CELL +
                    "a = Cell<machine=Furnace, recipe=iron-plate> @(0, 0)\n"
                    "b = Cell<machine=3, recipe=iron-plate> @(10, 0)\n"})
         f = {x.where: x.msg for x in d.findings if x.code == "no-kind"}
@@ -154,8 +154,8 @@ class Elaborate(unittest.TestCase):
         self.assertIn("$machine is 3", f["b/u"])
 
     def test_M37_M12_the_kind_is_reported_with_its_value(self):
-        """M12, M37: the build reports the kind a parameter came to."""
-        d = build({"design.fk": MACHINES + CELL +
+        """M12, M37: the compile reports the kind a parameter came to."""
+        d = compile({"design.fk": MACHINES + CELL +
                    "a = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"})
         self.assertIn(("a/u kind", "$machine", "Gear"),
                       [(v.where, v.text, v.value) for v in d.values])
@@ -163,7 +163,7 @@ class Elaborate(unittest.TestCase):
     def test_M37_U1_the_word_is_a_plain_parameter_value(self):
         """M37, U1: the parent keeps the word as a plain string among its parameters (and so in
         its content key); the instance's module is the one named."""
-        d = build({"design.fk": MACHINES + CELL +
+        d = compile({"design.fk": MACHINES + CELL +
                    "a = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"})
         params = dict(d.instances["a"].params)
         self.assertIs(type(params["machine"]), str)
@@ -175,7 +175,7 @@ class Elaborate(unittest.TestCase):
         files = {"cells.fk": CELL,
                  "design.fk": 'import Cell from "cells.fk"\n' + MACHINES +
                               "a = Cell<machine=Chem, recipe=battery> @(0, 0)\n"}
-        d = build(files)
+        d = compile(files)
         self.assertEqual(bad(d), [])
         self.assertEqual(d.instances["a/u"].of, "Chem")
 
@@ -185,7 +185,7 @@ class Elaborate(unittest.TestCase):
                  MACHINES.replace("module Chem<", "module Chem2<"),
                  "design.fk": 'import ChemCell from "cells.fk"\n'
                               "a = ChemCell<recipe=battery> @(0, 0)\n"}
-        d = build(files)
+        d = compile(files)
         self.assertEqual(bad(d), [])
         self.assertEqual(d.instances["a/u"].of, "Chem2")
 
@@ -195,7 +195,7 @@ class Elaborate(unittest.TestCase):
                              "  s = Stack<cell=$cell, n=1, recipe=iron-gear-wheel> @(1, 1)\n}\n",
                  "design.fk": 'import Line from "lines.fk"\n' + MACHINES +
                               "l = Line<cell=Gear> @(0, 0)\n"}
-        d = build(files)
+        d = compile(files)
         self.assertEqual(bad(d), [])
         self.assertEqual(d.instances["l/s/0"].of, "Gear")
 

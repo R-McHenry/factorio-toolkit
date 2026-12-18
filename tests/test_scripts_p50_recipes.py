@@ -1,4 +1,4 @@
-"""The build-script recipes of pass 50 (scripts/): alone, net edits, turn and golden checks,
+"""The make-script recipes of pass 50 (scripts/): alone, net edits, turn and golden checks,
 hierarchy, bills and capital, quality. Light checks, no game; designs from the corpus."""
 import os
 import tempfile

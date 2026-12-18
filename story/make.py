@@ -1,16 +1,16 @@
-"""The story's build script: every stage of the iron factory's growth, built in order.
+"""The story's make script: every stage of the iron factory's growth, built in order.
 
-    python -m fk build story/build.py              # every build, its parts, and plan.txt
+    python -m fk compile story/make.py              # every compile, its parts, and plan.txt
 
-Each build is the same source (iron.fk) with other parameter values, on the ground the toolkit
+Each compile is the same source (iron.fk) with other parameter values, on the ground the toolkit
 read from a game (ground.txt, made by ground.py from setup.lua), with the ore nets the script
 adds (they change when the field outgrows one belt: ``ore_nets``). The mall's iron route (its
-trunk) is placed once for the end flow from the trunk's head, and every build starts from it and
-from the routes of the build before it (S2, N6), so what one stage placed stands in the next. The
+trunk) is placed once for the end flow from the trunk's head, and every compile starts from it and
+from the routes of the compile before it (S2, N6), so what one stage placed stands in the next. The
 second line's plates come into the trunk's head (iron.fk: ``tap``), which stands from the seed,
-so nothing of the first line is taken up when they come. One patch (B14) runs on every build:
+so nothing of the first line is taken up when they come. One patch (B14) runs on every compile:
 the smelter's west belts turn red before the route step. The story has two tracks, so a
-build's layout is written in two parts: the iron part (fields, smelters, ore routes, the second
+compile's layout is written in two parts: the iron part (fields, smelters, ore routes, the second
 line's plates to the trunk's head: out/iN.fkp) and the mall part (the mall, the depot, the trunk:
 out/mN.fkp). The plan (plan.txt) is written from the same tables: the first two parts are built
 at once; every later one is pasted as ghosts that robots construct out of what the mall has
@@ -117,9 +117,9 @@ RED_ON = "m3"
 #: the seed on. The second line is not in it: its plates come into the head, which stands from
 #: the seed.
 TRUNK = dict(drills=12, quads=18, col2=1, col2kind="DrillHead", cbelt=R, cbelt2=R)
-#: the builds, in order: (iron stage, mall stage, the parts written from it). A mall part is
+#: the compiles, in order: (iron stage, mall stage, the parts written from it). A mall part is
 #: built against the iron the field can give by the time the next mall stage comes.
-BUILDS = ((0, 0, ("i0",)), (1, 0, ("i1",)), (2, 0, ("i2", "m0")), (3, 1, ("i3",)),
+COMPILES = ((0, 0, ("i0",)), (1, 0, ("i1",)), (2, 0, ("i2", "m0")), (3, 1, ("i3",)),
           (4, 1, ("i4", "m1")), (5, 2, ("i5", "m2")), (6, 3, ("i6", "m3")), (7, 4, ("i7", "m4")),
           (8, 5, ("i8",)), (9, 5, ("i9", "m5")))
 
@@ -204,7 +204,7 @@ def ore_nets(d, params, first=False):
 #: the ore route is the player's to choose, so it is written here). It leaves the field's spine
 #: at -5,-10, runs east along y = -6 into the smelter's north ore belt, and splits at -2,-5 into a
 #: branch down x = -1, under the trunk's head, into its south ore belt. Yellow, placed by the seed's
-#: build and standing after it (S2: kept); ``red_spine`` turns it red where it stands.
+#: compile and standing after it (S2: kept); ``red_spine`` turns it red where it stands.
 ORE = ("{b} -5,-10 S", "{b} -5,-9 S", "{b} -5,-8 S", "{b} -5,-7 S", "{b} -5,-6 E", "{b} -4,-6 E",
        "{b} -3,-6 E", "{s} -2,-5 E", "{b} -1,-6 E",
        *(f"{{b}} -1,{y} S" for y in range(-5, -1)), "{u} -1,-1 S ug=in", "{u} -1,4 S ug=out",
@@ -258,7 +258,7 @@ def ground_check(design, layout, terrain):
 
 
 def depot_check(design, layout):
-    """Robots can only build what the mall makes or the depot gives."""
+    """Robots can only construct what the mall makes or the depot gives."""
     free = {str(dict(i.params).get("item")) for i in design.instances.values()
             if i.of == "Supply"}
     for name in sorted({e.name for e in layout.entities.values()} - MALL - free):
@@ -312,7 +312,7 @@ def is_iron(lay, key, e):
 def part(lay, iron, name=""):
     """The layout's entities of one track, with the wires between them. The route pieces are
     renamed for the part (``~iron/b59`` -> ``~iron/m1.b59``, ``~line2/0/ore/b3`` ->
-    ``~line2/0/ore/i6.b3``): each build numbers its route afresh, and a game holding a standing
+    ``~line2/0/ore/i6.b3``): each compile numbers its route afresh, and a game holding a standing
     piece of one part and a ghost of another under one key cannot be read (the reading refuses a
     duplicate key)."""
     import dataclasses
@@ -345,27 +345,27 @@ def part(lay, iron, name=""):
 
 
 def robots_check(lay):
-    """The logistic check (Q11), less its word on the roboports placed for building: a roboport
-    of the build cover serves ghosts, not chests, so in the logistic reading it serves nothing."""
+    """The logistic check (Q11), less its word on the roboports placed for construction: a roboport
+    of the construction cover serves ghosts, not chests, so in the logistic reading it serves nothing."""
     for f in check_robots(lay, "logistic"):
-        if f.code == "serves-nothing" and "-build/" in f.where:
+        if f.code == "serves-nothing" and "-construction/" in f.where:
             continue
         finding(f.code, f.where, f.msg)
 
 
-#: the trunk (TRUNK), built first: its iron route through the mall stands in every build, so it is
-#: in one place from the seed on, and the covers of every build keep off what it stands on
+#: the trunk (TRUNK), built first: its iron route through the mall stands in every compile, so it is
+#: in one place from the seed on, and the covers of every compile keep off what it stands on
 MALL_ROUTE = {}
-#: belts of a slower tier for a build that may not use the route's own (undergrounds and
+#: belts of a slower tier for a compile that may not use the route's own (undergrounds and
 #: splitters are the depot's, of every tier)
 SLOWER = {R: Y}
 
 
 def seeded(before, trunk):
-    """What a build starts from (S2): the routes of the build before, with the mall's iron route
+    """What a compile starts from (S2): the routes of the compile before, with the mall's iron route
     in place of its own, red as far as ``trunk`` says (0: none, 1: the head's stretch,
     ``first_stretch``; 2: all), yellow elsewhere (the second line's plates' belts are the player's
-    seeds, placed again by every build that has them: ``LEG``). The router keeps those routes where
+    seeds, placed again by every compile that has them: ``LEG``). The router keeps those routes where
     they still carry the net (S2: keep), so the mall's route is the same in every part."""
     import dataclasses
     if not MALL_ROUTE:
@@ -543,7 +543,7 @@ def factory_first(d, lay):
     """Patch "factory-first" on the trunk as the router placed it: its first splitter's output
     priority to the side that runs on to the factory's makers (``FIRST_SPLIT``; facing west, its
     left is the south output). A setting of the player's on a piece that stands (B14), so it is in
-    every build that starts from the trunk."""
+    every compile that starts from the trunk."""
     # GAP: the judge reads a splitter's priority from the attribute `config` (as the game reads
     # it back), the blueprint codec writes only the field `output_priority`; both are set here
     # (story47 gaps/g_priority_attr)
@@ -566,7 +566,7 @@ def trunk_cells():
 
 
 def route_cells():
-    """The cells of everything the trunk's build stands on but its covers (its machines, chests
+    """The cells of everything the trunk's layout stands on but its covers (its machines, chests
     and routes): the covers of an earlier stage leave them free, so no pole or roboport stands
     where a later stage puts a thing of its own."""
     if not MALL_ROUTE:
@@ -580,7 +580,7 @@ def route_cells():
 
 def end_cells():
     """The cells the iron track's own entities stand on at their end size (both fields and both
-    smelters, as the source places them): the covers of every build leave them free, so no pole
+    smelters, as the source places them): the covers of every compile leave them free, so no pole
     of an earlier stage stands where a field or a smelter grows (their routes are not in it)."""
     if "cells" not in END:
         cat = Catalog.load()
@@ -594,16 +594,16 @@ def end_cells():
 
 END = {}
 #: where the second line and the belts that bring its plates to the trunk's head will run: the
-#: covers of the builds before it leave it free (a player leaves room for what comes next)
+#: covers of the compiles before it leave it free (a player leaves room for what comes next)
 LINE2 = frozenset((x, y) for x in range(-9, 31) for y in range(3, 45)
                   if y >= 16 or x <= 0)
 #: where the second column's own belt will run beside the first, from the field to the smelter's
-#: south ore belt: the covers of the builds before the widening leave it free
+#: south ore belt: the covers of the compiles before the widening leave it free
 SPINE2 = frozenset((x, y) for x in range(-5, 0) for y in range(-19, 9))
 
 
-def build(name, params, tier, before, parts, trunk=0, even=False):
-    """One build of the whole design: (its layout's path, the layout). The parts named are
+def compile(name, params, tier, before, parts, trunk=0, even=False):
+    """One compile of the whole design: (its layout's path, the layout). The parts named are
     written from it. ``trunk``: how much of the trunk stands red (``MALL_TRACK``); ``even``: the
     trunk's first splitter splits evenly (``EVEN_FROM``)."""
     path = os.path.join(OUT, name + ".fkp")
@@ -626,7 +626,7 @@ def build(name, params, tier, before, parts, trunk=0, even=False):
         (frozenset() if params.get("line2") else LINE2) | \
         (frozenset() if params.get("col2kind") == "DrillHead" else SPINE2)
     lay, poles, ports = carried(lay, before)
-    for mode in ("logistic", "build"):          # chests the robots serve; ghosts they build
+    for mode in ("logistic", "construction"):          # chests the robots serve; ghosts they construct
         robots = place_roboports(lay, mode, standing=ports, keep_off=off,
                               name=f"robots-{name}-{mode}")
         lay = merge(lay, robots.layout)
@@ -641,16 +641,16 @@ def build(name, params, tier, before, parts, trunk=0, even=False):
     for f in check_power(lay, ids=power_ids(d, lay), switches=power_switches(d)):   # Q11
         finding(f.code, f.where, f.msg)
     robots_check(lay)
-    if name != "route":                         # the trunk's build stands nowhere
+    if name != "route":                         # the trunk's layout stands nowhere
         ground_check(d, lay, GROUND)
     depot_check(d, lay)
     write_layout(lay, path)
     for p in parts:
         write_layout(part(lay, p.startswith("i"), p), os.path.join(OUT, p + ".fkp"))
     by = {n.net: n for n in t.nets}
-    say(f"build {name}: {j.verdict.line() if hasattr(j.verdict, 'line') else j.verdict}")
+    say(f"compile {name}: {j.verdict.line() if hasattr(j.verdict, 'line') else j.verdict}")
     ore = sum(by[n].total for n in ("ore", "ore2") if n in by)
-    say(f"build {name}: ore {ore:.2f}/s, iron {by['iron'].total:.2f}/s of {IRON:g}/s")
+    say(f"compile {name}: ore {ore:.2f}/s, iron {by['iron'].total:.2f}/s of {IRON:g}/s")
     return path, lay
 
 
@@ -692,7 +692,7 @@ def dropped(before, after):
 
 def plan_text(iron):
     """plan.txt, from the tracks. ``iron``: the iron track's parts, in order."""
-    out = ["# The story, played. Written by build.py from its tracks: edit that, not this.",
+    out = ["# The story, played. Written by make.py from its tracks: edit that, not this.",
            "#",
            "# Two tracks run side by side. The iron track grows the field and the smelter; each",
            "# of its stages waits until the mall has made the drills, inserters and belts it is",
@@ -783,19 +783,19 @@ def clash_check(parts):
 
 
 if __name__ == "__main__":
-    # the mall's iron route, placed once for the end flow from the trunk's head: every build
+    # the mall's iron route, placed once for the end flow from the trunk's head: every compile
     # starts from it (the second line is not in it: its plates come into the head)
     route_params = {**STOCK, **TRUNK, **MALL_TRACK[-1][0]}
-    _p, last = build("route", route_params, MALL_TRACK[-1][1], None, (), 2)
+    _p, last = compile("route", route_params, MALL_TRACK[-1][1], None, (), 2)
     last = factory_first(design_of(route_params), last)
     MALL_ROUTE.update(layout=last, pieces={k: e for k, e in last.entities.items()
                                            if k.startswith("~iron/")}, first=first_stretch(last))
     say(f"the trunk's first stretch: {len(MALL_ROUTE['first'])} of {len(MALL_ROUTE['pieces'])} "
         "pieces")
     before, parts = None, {}
-    for i, m, names in BUILDS:
+    for i, m, names in COMPILES:
         params, tier, _wait, trunk = MALL_TRACK[m]
-        before, lay = build(f"i{i}m{m}", {**STOCK, **IRON_TRACK[i], **params}, tier, before, names,
+        before, lay = compile(f"i{i}m{m}", {**STOCK, **IRON_TRACK[i], **params}, tier, before, names,
                             trunk, even=m >= EVEN_FROM)
         for n in names:
             parts[n] = part(lay, n.startswith("i"))

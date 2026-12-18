@@ -185,8 +185,8 @@ def _direct(flat, lay, cat, net):
     """43-hierarchy (PLAN-ORGANIC D2): a fluid net whose endpoint boxes all join directly as they
     stand (a boiler straight onto its engine; fen's ``rx/f5_gas3``, two boxes on one edge): it is
     connected and places nothing, the fluid analogue of a belt job's ``direct``. Until now it was
-    routed each build (``0 pipes, 1 direct join``), placed nothing, so nothing pinned it, and the
-    next build routed it again: the one "routed" net of fen's no-op (a column's out port onto
+    routed each compile (``0 pipes, 1 direct join``), placed nothing, so nothing pinned it, and the
+    next compile routed it again: the one "routed" net of fen's no-op (a column's out port onto
     a Pump just outside it). A net of port ends alone is ``_abut``'s."""
     try:
         ends = _ends(flat, lay, cat, net)
@@ -782,7 +782,7 @@ def _judge(cat, base, extra, flat, net, new, edges=None):
     fn = flat.nets[net]
     ents = list(base) + list(extra) + list(new)
     # 3.1.5: only the ports near the ground judged: every fluid port of the layout went into each
-    # judge's graph (fen: 592 ports, about 0.4 s a net, most of a rebuild's route step)
+    # judge's graph (fen: 592 ports, about 0.4 s a net, most of a recompile's route step)
     rep = connectmod.connect(ents, cat, {net: (list(fn.drivers), list(fn.consumers))},
                              _edges_near(cat, edges, ents) or None)
     mine = {e.key for e in new}
@@ -934,7 +934,7 @@ class Pass:
     def lay(self, order, ground=None, budget=None, which="fluid pass"):
         """Route the fluid nets ``order`` in the world (see the class): -> (added {net: [Entity]},
         how {net: text}, failed {net: reason}). ``budget``: what each net that failed the first
-        pass buys for passes in another order (3.0, the build script's ``--group-budget``; a pass
+        pass buys for passes in another order (3.0, the make script's ``--group-budget``; a pass
         that would not fit in what is left is not started); None: as many as help. SPEC U4: it
         is counted in net searches, ``SEARCHES_A_SECOND`` for each unit of it (the word was
         seconds on a clock until router 5.0, and the same inputs gave another result on a
@@ -967,7 +967,7 @@ class Pass:
             if attempt > 1 and best[0][0] <= last:
                 break
             if attempt and left is not None and spent + took > left:
-                # 3.0: one pass, as the belts: another would go past the build script's budget
+                # 3.0: one pass, as the belts: another would go past the make script's budget
                 for net in best[3]:
                     if net in ends:
                         best[3][net] += (f"; not tried again in another order: a fluid pass "
@@ -1022,7 +1022,7 @@ def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, 
     """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already placed). ``blocked``:
     terrain tiles in the factory frame; ``box`` (x0, y0, x1, y1): the search bounds (default:
     the factory frame). ``budget``: what each net that failed the first pass buys for passes in
-    another order, in net searches (``Pass.lay``) (3.0, the build script's ``--group-budget``; a pass that would not fit in what
+    another order, in net searches (``Pass.lay``) (3.0, the make script's ``--group-budget``; a pass that would not fit in what
     is left is not started); None: as many as help. -> (added {net: [Entity]}, how {net: text},
     failed {net: reason}). One ``Pass`` over the layout; ``jobs``: the belt jobs when the caller
     has them; ``region_of``: the footprints' keep-outs (``route._region_ground``); ``pipe`` and

@@ -1,4 +1,4 @@
-"""The run context `fk build` puts around a script (SPEC 10: B5, B6, B10, B20, B21, J5, J6, U6)."""
+"""The run context `fk compile` puts around a script (SPEC 10: B5, B6, B10, B20, B21, J5, J6, U6)."""
 import ast
 import os
 import re
@@ -8,10 +8,10 @@ import unittest
 from unittest import mock
 
 from fk import force as F
-from fk.build import context, default_build
-from fk.build.checks import Checked, stop_on
+from fk.compile import context, default_compile
+from fk.compile.checks import Checked, stop_on
 from fk.report import DESIGN_BOUND, UNRESOLVED, Finding, Result
-from tests import _buildkit as K
+from tests import _compilekit as K
 from tests._marks import xfail
 
 
@@ -58,7 +58,7 @@ class Progress(Base):
         for n in ("asks", "route", "judge", "elaborate"):
             self.assertNotRegex(K.read(self.d, "out", n + ".txt"), r"\d+\.\ds\b")
 
-    def test_B20_out_dir_is_the_builds_out_and_the_default_without_a_run(self):
+    def test_B20_out_dir_is_the_compiles_out_and_the_default_without_a_run(self):
         self.assertEqual(context.out_dir("x"), "x")
         self.assertIsNone(context.out_dir())
         res, _ = self.run_(K.FULL)
@@ -82,7 +82,7 @@ class Stop(Base):
         self.assertEqual([s[0] for s in res.steps], ["elaborate"])
         self.assertTrue(any(l.startswith("stopped:") for l in lines))
 
-    def test_B6_a_stopped_build_still_ends_with_the_verdict_line(self):
+    def test_B6_a_stopped_compile_still_ends_with_the_verdict_line(self):
         body = ('import os\nfrom fk.api import *\nforce(research="none")\n'
                 'os.makedirs(out_dir(), exist_ok=True)\n'
                 'open(os.path.join(out_dir(), "stop"), "w").close()\n'
@@ -91,9 +91,9 @@ class Stop(Base):
         self.assertTrue(res.stopped)
         self.assertRegex(lines[-1], r"^verdict: ")
 
-    def test_B6_a_stop_request_is_for_the_build_it_was_sent_to(self):
+    def test_B6_a_stop_request_is_for_the_compile_it_was_sent_to(self):
         os.makedirs(self.out())
-        open(self.out("stop"), "w").close()         # left over from an earlier build
+        open(self.out("stop"), "w").close()         # left over from an earlier compile
         res, _ = self.run_(K.FULL)
         self.assertFalse(res.stopped)
         self.assertEqual(len(res.steps), 5)
@@ -133,7 +133,7 @@ class Stop(Base):
 
     def test_B6_a_stop_between_nets_is_honoured_when_the_script_hands_it_on(self):
         # the router itself does stop between nets when it is given the callable
-        body = ('from fk.api import *\nfrom fk.build import context\nforce(research="none")\n'
+        body = ('from fk.api import *\nfrom fk.compile import context\nforce(research="none")\n'
                 'd = elaborate(SRC)\nt = asks(d)\n'
                 'r = route(d, standing_layout(d), t, stop=context.stop_requested)\n'
                 'say("finished=%s" % r.finished)\n')
@@ -146,14 +146,14 @@ class Stop(Base):
             res, lines = self.run_(body, src=K.SRC2)
         self.assertIn("finished=False", lines)
 
-    def test_B6_request_stop_of_a_background_build_needs_a_running_build(self):
-        from fk.build import background
+    def test_B6_request_stop_of_a_background_compile_needs_a_running_compile(self):
+        from fk.compile import background
         self.assertFalse(background.request_stop(self.out()))
         self.assertFalse(os.path.exists(self.out("stop")))
 
 
 class Findings(Base):
-    def test_J6_a_finding_of_any_code_does_not_stop_the_build(self):
+    def test_J6_a_finding_of_any_code_does_not_stop_the_compile(self):
         body = K.FULL.replace("d = elaborate(SRC)", (
             "d = elaborate(SRC)\n"
             "for code in ('unrouted', 'leak', 'short', 'unserved', 'whatever'):\n"
@@ -164,7 +164,7 @@ class Findings(Base):
         self.assertEqual(len([f for f in res.findings if f.step == "script"]), 5)
         self.assertRegex(lines[-1], r"^verdict: ")
 
-    def test_J6_stop_on_stops_a_build_the_script_chose_to_stop(self):
+    def test_J6_stop_on_stops_a_compile_the_script_chose_to_stop(self):
         body = ('from fk.api import *\nforce(research="none")\n'
                 'checked = Checked(findings=(Finding("my-code", "x", "boo"),))\n'
                 'stop_on(checked, "my-code")\n'
@@ -182,7 +182,7 @@ class Findings(Base):
 
     def test_B10_findings_of_every_step_are_gathered_in_order(self):
         fa, fb = Finding("one", "x", "first"), Finding("two", "y", "second")
-        body = ('from fk.api import *\nfrom fk.build.context import step\n'
+        body = ('from fk.api import *\nfrom fk.compile.context import step\n'
                 'from fk.report import Result, Finding\n'
                 f'F1 = Finding("one", "x", "first")\nF2 = Finding("two", "y", "second")\n'
                 '@step("alpha")\ndef alpha(x):\n    return Result(findings=(F1,), lines=("alpha line",))\n'
@@ -217,7 +217,7 @@ class Findings(Base):
         res, lines = self.run_(body)
         self.assertRegex(lines[-1], r"^verdict: short")
 
-    def test_B15_a_patch_that_misses_is_reported_by_name_on_every_build(self):
+    def test_B15_a_patch_that_misses_is_reported_by_name_on_every_compile(self):
         body = K.NOJUDGE + (
             'from fk.facts.catalog import Catalog\n'
             'patch(r.layout, d, "mypatch", module="", cell=(50, 50), expect="wooden-chest", '
@@ -235,7 +235,7 @@ class Findings(Base):
 
 
 class Verdict(Base):
-    def test_J5_a_build_ends_with_one_verdict_line(self):
+    def test_J5_a_compile_ends_with_one_verdict_line(self):
         res, lines = self.run_(K.FULL)
         self.assertEqual(lines[-1], "verdict: complete")
         self.assertEqual(len([l for l in lines if l.startswith("verdict:")]), 1)
@@ -265,17 +265,17 @@ class Verdict(Base):
         self.assertEqual(lines2[-1], lines[-1])
 
     def test_J5_the_closing_judge_reads_the_stated_force(self):
-        # the force is stated by `fk build --research` here, not by the script (F2)
+        # the force is stated by `fk compile --research` here, not by the script (F2)
         body = K.NOJUDGE.replace('force(research="none")\n', "")
         res, lines = self.run_(body, research="none")
         self.assertEqual(lines[-1], "verdict: complete")
 
-    def test_J5_a_build_with_no_step_ends_with_a_verdict_line(self):
+    def test_J5_a_compile_with_no_step_ends_with_a_verdict_line(self):
         res, lines = self.run_("x = 1\n")
         self.assertEqual(lines[-1], "verdict: complete")
         self.assertEqual(res.steps, ())
 
-    def test_B20_the_findings_report_is_written_for_every_build(self):
+    def test_B20_the_findings_report_is_written_for_every_compile(self):
         self.run_("x = 1\n")
         self.assertEqual(K.read(self.d, "out", "findings.txt"), "")
 
@@ -340,7 +340,7 @@ class Bare(Base):
         runpy.run_path(sp, run_name="__main__")
         self.assertEqual(a, K.read(self.d, "rec.json"))
 
-    def test_B21_the_run_context_holds_no_build_data(self):
+    def test_B21_the_run_context_holds_no_compile_data(self):
         from fk.design.model import Design
         from fk.layout import Layout
         run = context.Run(self.out(), echo=lambda l: None)
@@ -364,14 +364,14 @@ class Bare(Base):
         self.assertFalse(any(holds(v) for v in vars(run).values()))
 
 
-class DefaultBuild(Base):
-    def test_B5_with_no_force_stated_the_default_build_stops_naming_research(self):
+class DefaultCompile(Base):
+    def test_B5_with_no_force_stated_the_default_compile_stops_naming_research(self):
         sp = K.write(self.d, "s.fk", K.SRC)
         with self.assertRaises(F.NoForce) as e:
             context.run_script(sp, self.out(), echo=lambda l: None)
         self.assertIn("--research", str(e.exception))
 
-    def test_B5_with_the_force_the_default_build_writes_the_layout_and_judges(self):
+    def test_B5_with_the_force_the_default_compile_writes_the_layout_and_judges(self):
         sp = K.write(self.d, "s.fk", K.SRC)
         lines = []
         res = context.run_script(sp, self.out(), echo=lines.append, research="none")
@@ -382,27 +382,27 @@ class DefaultBuild(Base):
                   "place_poles", "checks", "write_layout"):
             self.assertIn(n, names)
 
-    def test_B5_a_source_path_is_given_to_the_default_build_not_run_as_python(self):
+    def test_B5_a_source_path_is_given_to_the_default_compile_not_run_as_python(self):
         sp = K.write(self.d, "s.fk", K.SRC)
         res = context.run_script(sp, self.out(), echo=lambda l: None, research="none")
         self.assertTrue(res.verdict.complete)
         self.assertEqual(len(res.written), 1)
 
-    def test_B5_the_default_build_is_short_enough_to_read_and_copy(self):
-        with open(default_build.__file__, encoding="utf-8") as f:
+    def test_B5_the_default_compile_is_short_enough_to_read_and_copy(self):
+        with open(default_compile.__file__, encoding="utf-8") as f:
             src = f.read()
         code = [l for l in src.splitlines() if l.strip() and not l.strip().startswith("#")]
         self.assertLess(len(code), 60)
         tree = ast.parse(src)
-        self.assertIn("build", [n.name for n in tree.body if isinstance(n, ast.FunctionDef)])
+        self.assertIn("compile", [n.name for n in tree.body if isinstance(n, ast.FunctionDef)])
 
-    def test_B5_the_default_build_is_an_ordinary_script_that_runs_as_one(self):
+    def test_B5_the_default_compile_is_an_ordinary_script_that_runs_as_one(self):
         # copied beside the source and run as plain Python (B1, B21): no run context needed
         import shutil
         import sys
         sp = K.write(self.d, "s.fk", K.SRC)
-        copy = os.path.join(self.d, "mybuild.py")
-        shutil.copy(default_build.__file__, copy)
+        copy = os.path.join(self.d, "mymake.py")
+        shutil.copy(default_compile.__file__, copy)
         F.force("none")
         old = sys.argv
         sys.argv = [copy, sp]
@@ -413,7 +413,7 @@ class DefaultBuild(Base):
         self.assertTrue(os.path.exists(os.path.join(self.d, "out", "s.fkp")))
         self.assertFalse(os.path.exists(os.path.join(self.d, "out", "progress.txt")))
 
-    def test_B5_the_default_build_writes_into_the_builds_out(self):
+    def test_B5_the_default_compile_writes_into_the_compiles_out(self):
         sp = K.write(self.d, "s.fk", K.SRC)
         other = os.path.join(self.d, "elsewhere")
         res = context.run_script(sp, other, echo=lambda l: None, research="none")

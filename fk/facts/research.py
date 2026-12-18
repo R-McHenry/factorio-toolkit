@@ -5,7 +5,7 @@ A technology is researched one of two ways in 2.1: in labs, ``count`` units each
 ``time`` seconds and one of each ``packs`` amount; or by a trigger (crafting an item, mining an
 entity, building one, creating a platform...), which costs no science. :func:`cost` gives either,
 as the game states it, for one technology and one level. Adding costs over a technology's
-prerequisites, or choosing an order, is a build script's work over :func:`technologies` and
+prerequisites, or choosing an order, is a make script's work over :func:`technologies` and
 :func:`prerequisites` (V1 of the owner's rule: what a script can do stays in the script).
 """
 from __future__ import annotations

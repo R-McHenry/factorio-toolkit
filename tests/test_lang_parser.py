@@ -206,10 +206,10 @@ class Refusals(unittest.TestCase):
         """M4: lines of older forms are refused with the line or the place to write instead."""
         cases = {
             "cover power all": "M31",
-            "robots main: cover main": "build script",
-            "assert red.rate >= 10/min": "build script",
-            "lanes a | b": "build script",
-            "settings straight": "build script",
+            "robots main: cover main": "make script",
+            "assert red.rate >= 10/min": "make script",
+            "lanes a | b": "make script",
+            "settings straight": "make script",
             "size 3x3": "box (0, 0)",
         }
         for src, hint in cases.items():
@@ -220,8 +220,8 @@ class Refusals(unittest.TestCase):
     def test_M4_M24_old_net_words_say_where_they_went(self):
         """M4, M24: `items`, `width`, `lane`, `each`, `split`, `straight` on a net are refused with
         the place they went to."""
-        cases = {"items iron-plate": "ports", "width 2": "build script", "lane": "@wL",
-                 "each": "[*]", "split": "build script", "straight": "build script"}
+        cases = {"items iron-plate": "ports", "width 2": "make script", "lane": "@wL",
+                 "each": "[*]", "split": "make script", "straight": "make script"}
         for word, hint in cases.items():
             with self.subTest(word=word):
                 e = refused(self, f"net n {word}: a.o -> b.i\n")
@@ -624,7 +624,7 @@ class SettingsAndData(unittest.TestCase):
 
 class Circuits(unittest.TestCase):
     def test_Y1_signal_free_or_pinned(self):
-        """Y1: `signal x` is assigned by the build; `signal x = signal-T` pins it."""
+        """Y1: `signal x` is assigned by the compile; `signal x = signal-T` pins it."""
         a, b, c = body("signal x\nsignal y = signal-T\nsignal z = iron-plate\n")
         self.assertEqual([(s.name, s.pinned) for s in (a, b, c)],
                          [("x", None), ("y", "signal-T"), ("z", "iron-plate")])

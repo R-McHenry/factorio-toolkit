@@ -65,7 +65,7 @@ INF = float("inf")
 DAMPING = 0.5                # scan: a damping factor
 #: 2.1.26: (passes, damping) when a solve still swings: start again from the first grants with the
 #: smaller step. The 20261030-2352 world's belt mall (gears -> yellow belt -> fast belt) swung
-#: by 0.16 at 0.5 for all 50000 passes (~5 min, twice a build); at 0.25 it settles in ~250.
+#: by 0.16 at 0.5 for all 50000 passes (~5 min, twice a compile); at 0.25 it settles in ~250.
 RESTARTS = ((1000, 0.25), (3000, 0.1))
 #: 2.1.27: a solve whose largest change over the last SWING_WINDOW passes is not below SWING_DROP
 #: of the window's before is swinging: it restarts then, not at its RESTARTS mark. The live world
@@ -529,7 +529,7 @@ def solve(flat, passes=50000, tol=1e-12, share="appetite", unbounded=()) -> Mode
 
     # 2.1.33: the rate graph splits into parts no net joins (each bay of the 9-bay loop is one);
     # each settles on its own, with its own damping and restarts. One bay that swung at 0.5 held
-    # all nine to 1640 passes at 0.25 (18.5 s a solve, several solves a build).
+    # all nine to 1640 passes at 0.25 (18.5 s a solve, several solves a compile).
     def settle(cends, cgrants):
         first = {g: grants[g] for g in cgrants}
         restarts = list(RESTARTS)

@@ -1,5 +1,5 @@
 """Read every technology from the game into ``research.json`` of a data set (F2; the facts a
-build script asks a technology's cost from, ``fk.facts.research``).
+make script asks a technology's cost from, ``fk.facts.research``).
 
     python tools/read_research.py [--set NAME | --out DIR] [factgame options]
 

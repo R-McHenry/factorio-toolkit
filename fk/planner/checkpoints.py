@@ -15,7 +15,7 @@ import json
 import os
 from dataclasses import dataclass
 
-from ..build import content
+from ..compile import content
 from .plan import pastes_entity
 
 __all__ = ["Checkpoint", "key_at", "save", "resume_point", "PREFIX"]

@@ -1,14 +1,14 @@
-fk: designing a Factorio factory as a source file and building it with a script
+fk: designing a Factorio factory as a source file and compiling it with a script
 
 A step is three files:
   x.fk        the design: which machines stand where, and the nets between them
-  build_x.py  the build: the toolkit routes the nets (belts, inserters, pipes), checks them,
+  make_x.py   the make script: the toolkit routes the nets (belts, inserters, pipes), checks them,
               places poles and roboports, and writes the layout x.fkp
   x.plan      the plan: pastes layouts, waits on what is built or made, saves
 
   fk help TOPIC      one page each:
     design    the design language (pieces, nets, ports, Stack, modules, turning)
-    build     a build script: elaborate, route, judge, covers, write_layout, growing a build
+    compile   a make script: elaborate, route, judge, covers, write_layout, growing a layout
     plan      the plan language: blocks, waits, conditions, actions, saves
     capital   what you own, how much of it works, and how fast it grows
     errors    what a finding means and what usually fixes it
@@ -18,4 +18,4 @@ A step is three files:
                       a page shows under the help it is named for
 
 The library of pieces is fk/library/*.fk (machines.fk: one machine each; rows.fk: cells with
-their own belts and hands, for a Stack). Every call a build script may use is in fk/api.py.
+their own belts and hands, for a Stack). Every call a make script may use is in fk/api.py.

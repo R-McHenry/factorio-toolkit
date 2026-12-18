@@ -200,7 +200,7 @@ class Recorded(unittest.TestCase):
 
 
 class Off(unittest.TestCase):
-    """H3: the script turns sharing off for a net, a module or a build (``Options.share``)."""
+    """H3: the script turns sharing off for a net, a module or a compile (``Options.share``)."""
 
     def mode(self, options, net, scope=""):
         from fk.router import settings as router_settings
@@ -209,7 +209,7 @@ class Off(unittest.TestCase):
     def test_H3_sharing_is_on_unless_the_script_says_otherwise(self):
         self.assertEqual(self.mode(Options(), "a_fe"), "auto")
 
-    def test_H3_off_for_a_build(self):
+    def test_H3_off_for_a_compile(self):
         o = Options(share=Scoped(False))
         self.assertEqual(self.mode(o, "a_fe"), "off")
         self.assertEqual(self.mode(o, "b_cu", "u/v"), "off")
@@ -247,7 +247,7 @@ class Off(unittest.TestCase):
     def setUpClass(cls):
         cls.s = shared()
 
-    def test_H3_a_build_with_sharing_off_places_every_net_its_own_belt(self):
+    def test_H3_a_compile_with_sharing_off_places_every_net_its_own_belt(self):
         self._routed_without_riders(Options(share=Scoped(False)))
 
     def test_H3_a_net_with_sharing_off_is_neither_host_nor_rider(self):

@@ -1,7 +1,7 @@
 """The one ask table (A3, A4, A6).
 
 It holds a figure for each connection and a total for each net. It is computed once, before
-routing, and stored. The router builds to it and the judge grades against it; no other figure is
+routing, and stored. The router routes to it and the judge grades against it; no other figure is
 used for either purpose.
 """
 from __future__ import annotations

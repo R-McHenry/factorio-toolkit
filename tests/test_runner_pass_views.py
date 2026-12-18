@@ -62,7 +62,7 @@ class WholeSurfaceReadTest(unittest.TestCase):
 
     def test_X1_a_kept_reading_loads_back_through_the_api(self):
         """X1 B18: `fk read -o FILE` then `fk.api.read_reading(FILE)`: the same reading, its
-        layout what a build keeps off and joins."""
+        layout what a compile keeps off and joins."""
         r = R.from_rows(base(), (0, 0, 9, 4), catalog=CAT)
         with tempfile.TemporaryDirectory() as d:
             path = RD.dump(r, os.path.join(d, "r.json"))

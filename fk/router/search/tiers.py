@@ -10,7 +10,7 @@ today still shows what it would carry. Every belt, underground pair and splitter
 - ``yellow``: only yellow, what the router places.
 
 ``minimize`` and ``maximize`` never put an entity below the tier it has (its name in the layout
-passed in) unless ``downgrade``, so a rebuild with slightly different flows keeps what is built.
+passed in) unless ``downgrade``, so a recompile with slightly different flows keeps what is built.
 ``yellow`` is asked for and sets yellow wherever the tunnel allows.
 
 Budgets (``{"red": 10}``): at most that many entities gain a tier. Where a mode wants more, the ones

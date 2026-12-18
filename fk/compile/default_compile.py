@@ -1,8 +1,8 @@
-"""The default build (B5): what ``fk build`` runs when there is no script. An ordinary shipped
+"""The default compile (B5): what ``fk compile`` runs when there is no script. An ordinary shipped
 script, short enough to read and copy: copy it beside your source and change it.
 
-    fk build factory.fk             # this script, on factory.fk
-    python default_build.py factory.fk
+    fk compile factory.fk             # this script, on factory.fk
+    python default_compile.py factory.fk
 """
 import os
 import sys
@@ -10,13 +10,13 @@ import sys
 from fk.api import *  # noqa: F401,F403 - the steps
 
 
-def build(source, out=None):
-    # the force (F2): `fk build --research none|all|NAME,...` states it; this build assumes none
+def compile(source, out=None):
+    # the force (F2): `fk compile --research none|all|NAME,...` states it; this compile assumes none
     if force_stated() is None:
-        raise NoForce("the default build needs the force's research: run "
-                      "`fk build SOURCE.fk --research none|all|NAME,NAME`",
-                      advice="fk build " + os.path.basename(source) + " --research none")
-    # --out of `fk build` when there is one, else `out` beside the source
+        raise NoForce("the default compile needs the force's research: run "
+                      "`fk compile SOURCE.fk --research none|all|NAME,NAME`",
+                      advice="fk compile " + os.path.basename(source) + " --research none")
+    # --out of `fk compile` when there is one, else `out` beside the source
     out = out or out_dir(os.path.join(os.path.dirname(os.path.abspath(source)), "out"))
     name = os.path.splitext(os.path.basename(source))[0]
     committed = os.path.join(out, name + ".fkp")
@@ -41,4 +41,4 @@ def build(source, out=None):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1])
+    compile(sys.argv[1])

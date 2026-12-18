@@ -1,6 +1,6 @@
 """The automatic ask: a default policy (P1, T2).
 
-A connection with no stated rate gets its figure from this policy, until a build script passes
+A connection with no stated rate gets its figure from this policy, until a make script passes
 another in its place (``asks(design, policy=...)``).
 
 - A net's total is the lesser of what its drivers supply and what its consumers need.

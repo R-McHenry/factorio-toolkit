@@ -28,7 +28,7 @@ job (``merge``), the meet points (``joins``) and the record, written from the la
 
 So each net is one lane: at most 7.5/s on yellow, and the routed rates' ``too-thin`` says so where
 a net brings more (a two-sided MinerRow's ore side-loaded onto one lane). Every carrier is keyed
-under the pair, so a rebuild keeps or places again the three parts together (``route --only
+under the pair, so a recompile keeps or places again the three parts together (``route --only
 stale``: one signature). Whether the lanes come out right at every consumer is the lane graph's
 call after the fact (``_lanes_hold``, the judge). A pair whose drivers are all single machines
 and whose consumers are all single machines is placed as direct inserters where each fits

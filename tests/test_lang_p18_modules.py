@@ -21,7 +21,7 @@ def cat():
     return _CAT[0]
 
 
-def build(text, params=None):
+def compile(text, params=None):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "design.fk")
         with open(p, "w", encoding="utf-8") as f:
@@ -93,7 +93,7 @@ class Modules(unittest.TestCase):
         written out, and the same ask (A2)."""
         long = request("productivity-module-2", 4, 4)
         lt = json.dumps([long]).replace('"', "")
-        d = build(MACHINE + "s = A<mods=[productivity-module-2 * 4]> @(0, 0)\n"
+        d = compile(MACHINE + "s = A<mods=[productivity-module-2 * 4]> @(0, 0)\n"
                   f"l = Long<mods={lt}> @(10, 0)\n")
         self.assertEqual([f for f in d.findings if not f.warning], [])
         self.assertEqual(d.layout.entities["s/m/m"].attrs, d.layout.entities["l/m/m"].attrs)
@@ -104,7 +104,7 @@ class Modules(unittest.TestCase):
 
     def test_M38_mixed_and_quality_modules_keep_slot_order(self):
         """M38, M35: each module by name and quality is one request; its stacks are its slots."""
-        d = build(MACHINE + "s = A<mods=[speed-module-2 * 2, productivity-module-2@rare, "
+        d = compile(MACHINE + "s = A<mods=[speed-module-2 * 2, productivity-module-2@rare, "
                   "speed-module-2]> @(0, 0)\n")
         got = items_of(d, "s/m/m")
         self.assertEqual(got[0]["id"], {"name": "speed-module-2"})
@@ -114,20 +114,20 @@ class Modules(unittest.TestCase):
 
     def test_M38_a_beacon_holds_its_modules_in_its_own_inventory(self):
         """M38: a beacon's modules go to its module inventory, 1."""
-        d = build('module B box (-1, -1) (1, 1) {\n'
+        d = compile('module B box (-1, -1) (1, 1) {\n'
                   '  c = Literal<file="ents/single.ent", entity=beacon> @(0, 0)\n'
                   '  set m: modules = [speed-module-2 * 2]\n}\nb = B @(0, 0)\n')
         self.assertEqual(items_of(d, "b/c/m"), [request("speed-module-2", 1, 2)])
 
     def test_M38_none_is_an_empty_request(self):
         """M38: `modules = []` is the empty list, as `items = []` is."""
-        d = build(MACHINE + "s = A @(0, 0)\nl = Long @(10, 0)\n")
+        d = compile(MACHINE + "s = A @(0, 0)\nl = Long @(10, 0)\n")
         self.assertEqual(d.layout.entities["s/m/m"].attr("items"), "[]")
         self.assertEqual(d.layout.entities["s/m/m"].attrs, d.layout.entities["l/m/m"].attrs)
 
     def test_M38_M12_the_count_may_be_a_parameter(self):
         """M38, M12: `* $n` takes the parameter's value and is reported with it."""
-        d = build("param n = 3\n" + MACHINE + "s = A<mods=[productivity-module-2 * $n]> @(0, 0)\n")
+        d = compile("param n = 3\n" + MACHINE + "s = A<mods=[productivity-module-2 * $n]> @(0, 0)\n")
         self.assertEqual(items_of(d, "s/m/m"), [request("productivity-module-2", 4, 3)])
 
     def test_M38_refusals(self):
@@ -139,25 +139,25 @@ class Modules(unittest.TestCase):
             "s = A<mods=[speed-module * 1], entity=assembling-machine-1> @(0, 0)": "no module slots",
         }
         for line, want in cases.items():
-            d = build(MACHINE + line + "\n")
+            d = compile(MACHINE + line + "\n")
             f = [f for f in d.findings if f.code == "modules"]
             self.assertEqual(len(f), 1, line)
             self.assertIn(want, f[0].msg)
             self.assertIsNone(d.layout.entities["s/m/m"].attr("items"))
-        d = build(MACHINE.replace("set m: modules = $mods",
+        d = compile(MACHINE.replace("set m: modules = $mods",
                                   "set m: items = [], modules = $mods") + "s = A @(0, 0)\n")
         self.assertEqual([f.code for f in d.findings if f.code == "modules"], ["modules"])
 
     def test_M38_M10_a_fraction_count_from_a_parameter_names_ceil_and_floor(self):
         """M38, M10: a count that comes to a fraction is a finding, never rounded."""
-        d = build("param n = 1.5\n" + MACHINE + "s = A<mods=[productivity-module-2 * $n]> @(0, 0)\n")
+        d = compile("param n = 1.5\n" + MACHINE + "s = A<mods=[productivity-module-2 * $n]> @(0, 0)\n")
         f = [f for f in d.findings if f.code == "fraction"]
         self.assertEqual(len(f), 1)
         self.assertIn("ceil", f[0].msg)
 
     def test_M38_a_repeat_serves_any_list(self):
         """M38, M30: the repeat is a rule of lists, so a `data` list or a parameter takes it too."""
-        d = build("x = Literal<file=\"ents/single.ent\", entity=iron-chest> @(0, 0) "
+        d = compile("x = Literal<file=\"ents/single.ent\", entity=iron-chest> @(0, 0) "
                   "data { fuel = [coal * 2, wood] }\n")
         self.assertEqual(list(d.data["x"]["fuel"]), ["coal", "coal", "wood"])
 

@@ -2,7 +2,7 @@
 
 A design problem is a :class:`Finding`, a row of data. Nothing in the toolkit raises for one
 (B16, J2, J6): a call raises only :class:`Misuse` (the call was used wrongly) or
-:class:`Broken` (an invariant of the toolkit broke). A build script's own findings are the same
+:class:`Broken` (an invariant of the toolkit broke). A make script's own findings are the same
 rows (B10) and reach the same report and verdict.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ class Misuse(ValueError):
 
 class Broken(RuntimeError):
     """An invariant of the toolkit broke (B16, J6, I1). The only thing beside unreadable source
-    that stops a build by itself."""
+    that stops a compile by itself."""
 
 
 @dataclass(frozen=True)

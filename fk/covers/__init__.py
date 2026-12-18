@@ -15,7 +15,7 @@ A cover is the entities that serve others across an area rather than along a rou
 Each tool is a step (B8): it takes a layout and the targets to serve and returns a layout
 holding only its own entities (Q1). It changes neither the layout it read nor a game. What
 becomes of a cover is the player's choice (Q2). A tool decides from its inputs alone (Q3, U2):
-it reads no committed layout and keeps nothing from an earlier build; an entity the player wants
+it reads no committed layout and keeps nothing from an earlier compile; an entity the player wants
 to stay is passed in as standing. It reports what it could not do and repairs nothing (Q10).
 """
 from .result import Cover

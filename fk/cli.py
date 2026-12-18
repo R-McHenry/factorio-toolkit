@@ -3,7 +3,7 @@
 Every command is a function that returns data; this module parses the words, calls the one
 function, and prints what it returned. Nothing is computed here.
 
-    fk build [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk build status|stop|wait     B5, B6
+    fk compile [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk compile status|stop|wait     B5, B6
     fk seeds LAYOUT NET                                                               S5
     fk picture LAYOUT [--box X0,Y0,X1,Y1] [--zoom N] [--terrain FILE] [--empty]       V1
     fk ratio ITEM RATE                                                                K24
@@ -26,8 +26,8 @@ function, and prints what it returned. Nothing is computed here.
 The write commands act on the live game, or on the planner with ``--sim`` (K17). A command that
 reads or writes a game takes ``--folder DIR`` (the game folder, default the current one).
 ``fk CMD --help`` says each command's words. The exit code is 0 when the command found nothing
-wrong, 1 when it returned findings (a build: the verdict is short), 2 when it was used wrongly
-or the source did not read, 3 for a build that was stopped.
+wrong, 1 when it returned findings (a compile: the verdict is short), 2 when it was used wrongly
+or the source did not read, 3 for a compile that was stopped.
 """
 from __future__ import annotations
 
@@ -149,10 +149,10 @@ def _game_args(p, sim: bool = True, saves: bool = False):
                        help="read save state SAVE in place of the game as it stands (X2)")
 
 
-# -- build -----------------------------------------------------------------------------------
+# -- compile -----------------------------------------------------------------------------------
 
 def _out_of(script, out) -> str:
-    """Where a build keeps its files (the same rule as ``run_script``: ``out`` beside the
+    """Where a compile keeps its files (the same rule as ``run_script``: ``out`` beside the
     script or source, or here)."""
     if out:
         return os.path.abspath(out)
@@ -160,21 +160,21 @@ def _out_of(script, out) -> str:
     return os.path.join(base, "out")
 
 
-def cmd_build(args) -> int:
-    """fk build (B5, B6): run a script under the run context, in the foreground or the
-    background; ``status``, ``stop`` and ``wait`` speak to a background build."""
-    from .build import background
-    p = _parser("build", "Run a build script (B6), or the default build when there is none "
-                "(B5). A .fk argument is the source the default build reads. "
-                "`fk build status|stop|wait` speak to a background build of the same --out.")
+def cmd_compile(args) -> int:
+    """fk compile (B5, B6): run a script under the run context, in the foreground or the
+    background; ``status``, ``stop`` and ``wait`` speak to a background compile."""
+    from .compile import background
+    p = _parser("compile", "Run a make script (B6), or the default compile when there is none "
+                "(B5). A .fk argument is the source the default compile reads. "
+                "`fk compile status|stop|wait` speak to a background compile of the same --out.")
     p.add_argument("words", nargs="*", help="[status|stop|wait] [SCRIPT | SOURCE.fk]")
-    p.add_argument("--fresh", action="store_true", help="forget what the last build saved")
+    p.add_argument("--fresh", action="store_true", help="forget what the last compile saved")
     p.add_argument("--background", action="store_true", help="run it in a process of its own")
-    p.add_argument("--out", help="the build's folder (default: out beside the script)")
+    p.add_argument("--out", help="the compile's folder (default: out beside the script)")
     p.add_argument("--seconds", type=float, default=600.0, help="wait: at most this long")
     p.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--research", help="the force's research (F2): none, all, or technologies "
-                   "NAME,NAME,...; the default build needs it, a script may state its own")
+                   "NAME,NAME,...; the default compile needs it, a script may state its own")
     p.add_argument("--argv", nargs=argparse.REMAINDER, default=[],
                    help="the words the script's own sys.argv gets (last)")
     o = p.parse_args(args)
@@ -184,7 +184,7 @@ def cmd_build(args) -> int:
         sub = words.pop(0)
     script = words[0] if words else None
     if len(words) > 1:
-        raise _misuse("fk build takes one script or source; give the script its own words "
+        raise _misuse("fk compile takes one script or source; give the script its own words "
                       "after --argv")
     out = _out_of(script, o.out)
     if sub == "status":
@@ -194,9 +194,9 @@ def cmd_build(args) -> int:
         return int(s["exit"] or 0) if s["state"] == "done" else OK
     if sub == "stop":
         if background.request_stop(out):
-            print(f"fk build stop: asked; the build stops before its next step or net ({out})")
+            print(f"fk compile stop: asked; the compile stops before its next step or net ({out})")
             return OK
-        print(f"fk build stop: no build runs with out {out}")
+        print(f"fk compile stop: no compile runs with out {out}")
         return FOUND
     if sub == "wait":
         s = background.wait(out, o.seconds)
@@ -206,36 +206,36 @@ def cmd_build(args) -> int:
     if o.background:
         r = background.start(script or "", out, fresh=o.fresh, argv=tuple(o.argv),
                              research=o.research)
-        print(f"fk build: started in the background (pid {r['pid']}); its lines go to "
+        print(f"fk compile: started in the background (pid {r['pid']}); its lines go to "
               f"{os.path.join(out, background.LOG)}, its steps to "
-              f"{os.path.join(out, background.PROGRESS)}; `fk build status|stop|wait` "
+              f"{os.path.join(out, background.PROGRESS)}; `fk compile status|stop|wait` "
               f"(with the same --out {out})")
         return OK
-    return _build_here(script, out, o)
+    return _compile_here(script, out, o)
 
 
-def _build_here(script, out, o) -> int:
-    """The build itself, in this process; ``--child`` keeps the background state (B6)."""
-    from .build import background
-    from .build.context import run_script
+def _compile_here(script, out, o) -> int:
+    """The compile itself, in this process; ``--child`` keeps the background state (B6)."""
+    from .compile import background
+    from .compile.context import run_script
     child = o.child
     if child:
         background.mark(out, state="running", pid=os.getpid())
     code = MISUSE
     try:
-        built = run_script(script or "", out, fresh=o.fresh, argv=tuple(o.argv),
+        compiled = run_script(script or "", out, fresh=o.fresh, argv=tuple(o.argv),
                            research=o.research)
-        for path in built.written:
+        for path in compiled.written:
             print(f"wrote {path}")
-        shown = [f for f in built.findings if not getattr(f, "warning", False)]
+        shown = [f for f in compiled.findings if not getattr(f, "warning", False)]
         if shown:
             print(f"{len(shown)} findings:")
             for f in shown:
                 print("  " + f.text())
-        if built.stopped:
+        if compiled.stopped:
             code = STOPPED
         else:
-            code = OK if built.verdict is not None and built.verdict.complete else FOUND
+            code = OK if compiled.verdict is not None and compiled.verdict.complete else FOUND
         return code
     except Exception as exc:                    # noqa: BLE001 - the state must say how it ended
         if child:
@@ -276,7 +276,7 @@ def cmd_picture(args) -> int:
     p.add_argument("--zoom", type=int, default=64, help="pixels a cell (V5)")
     p.add_argument("--terrain", help="a terrain file, for the ground (V3)")
     p.add_argument("--empty", action="store_true", help="draw the nets empty (V4)")
-    p.add_argument("--design", help="the source the layout was built from, for what each lane "
+    p.add_argument("--design", help="the source the layout was compiled from, for what each lane "
                    "holds (V4)")
     p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
     o = p.parse_args(args)
@@ -778,7 +778,7 @@ _VIEWS = ("read", "inspect", "walk", "census", "stock", "look")
 _WRITES = ("paste", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
            "upgrade", "research", "carry", "game", "speed", "warn")
 
-COMMANDS = {"build": cmd_build, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
+COMMANDS = {"compile": cmd_compile, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
             "rates": cmd_rates,
             "terrain": cmd_terrain, "compare": cmd_compare, "sim": cmd_sim, "oracle": cmd_oracle,
             "corpus": cmd_corpus, "check": cmd_check}
@@ -788,11 +788,14 @@ COMMANDS.update({w: (lambda a, w=w: cmd_write(w, a)) for w in _WRITES})
 
 HELP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
 
+#: B6: what `fk build` answers; the command is `fk compile`
+BUILD_REFUSED = "build is done in the game; a design is compiled"
+
 #: what each command does, in a line (B23, B25); its words come before it in ``fk help
 #: commands``, a write command's from the plan action of the same word (K17)
 _WHAT = {
-    "build": ("fk build [SCRIPT | SOURCE.fk]",
-              "run a build script, or the default build of a source"),
+    "compile": ("fk compile [SCRIPT | SOURCE.fk]",
+              "run a make script, or the default compile of a source"),
     "seeds": ("fk seeds LAYOUT NET", "a net's route as it stands, as seed lines"),
     "picture": ("fk picture LAYOUT", "draw a layout to an image"),
     "ratio": ("fk ratio ITEM RATE", "the machines and raw inputs a rate of an item takes"),
@@ -1001,6 +1004,11 @@ def main(argv) -> int:
         from .planner.plan import PLACE_REFUSED
         from .report import Misuse
         print(f"fk place: {Misuse(PLACE_REFUSED[0], advice=f'write: fk {PLACE_REFUSED[1]}')}")
+        return MISUSE
+    if cmd is None and argv[0] == "build":
+        # B6: `build` is no command; a misuse that says the compile to write
+        from .report import Misuse
+        print(f"fk build: {Misuse(BUILD_REFUSED, advice='write: ' + _WHAT['compile'][0])}")
         return MISUSE
     if cmd is None:
         print(f"fk: no command {argv[0]!r}; `fk help` lists them")

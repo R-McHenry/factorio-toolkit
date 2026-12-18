@@ -69,7 +69,7 @@ class JudgeNet:
 
 @dataclass(frozen=True)
 class Verdict:
-    """The build's one verdict (J5)."""
+    """The compile's one verdict (J5)."""
     complete: bool
     unrouted: int = 0
     leaking: int = 0
@@ -78,7 +78,7 @@ class Verdict:
     unresolved: int = 0
 
     def line(self) -> str:
-        """The verdict line every build ends with."""
+        """The verdict line every compile ends with."""
         if self.complete:
             return "verdict: complete"
         return (f"verdict: short ({self.unrouted} not routed, {self.leaking} leaking, "

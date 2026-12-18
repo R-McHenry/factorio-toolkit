@@ -268,7 +268,7 @@ def loads(text: str, name: str = "", path: str = "<fkp>") -> Layout:
             continue
         if head is None:
             if t[0] == "fkp" and len(t) > 1 and t[1] == "2":
-                raise FkpError(where, "an fkp 2 layout is the old form: build it again")
+                raise FkpError(where, "an fkp 2 layout is the old form: compile it again")
             if t[0] == "fkp" and len(t) == 2 and not t[1].isdigit():
                 t = ["fkp", "3", t[1]]       # L5: the version left out is the current one
             if t[0] != "fkp" or len(t) not in (2, 3) or t[1] != "3":

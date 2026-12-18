@@ -6,14 +6,14 @@ import os
 import unittest
 
 from fk import api
-from fk.build import context
+from fk.compile import context
 from tests._marks import xfail
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = (
-    [os.path.join(ROOT, "story", "build.py"), os.path.join(ROOT, "fk", "build", "default_build.py")]
+    [os.path.join(ROOT, "story", "make.py"), os.path.join(ROOT, "fk", "compile", "default_compile.py")]
     + sorted(glob.glob(os.path.join(ROOT, "fk", "library", "scripts", "*.py")))
-    # pass 50: the build-script recipes beside the toolkit (scripts/, scripts/examples/)
+    # pass 50: the make-script recipes beside the toolkit (scripts/, scripts/examples/)
     + sorted(glob.glob(os.path.join(ROOT, "scripts", "*.py")))
     + sorted(glob.glob(os.path.join(ROOT, "scripts", "examples", "*.py")))
 )
@@ -92,8 +92,8 @@ class ApiList(unittest.TestCase):
 
     def test_B18_the_shipped_scripts_are_found(self):
         names = [os.path.basename(p) for p in SCRIPTS]
-        self.assertIn("build.py", names)
-        self.assertIn("default_build.py", names)
+        self.assertIn("make.py", names)
+        self.assertIn("default_compile.py", names)
 
     def test_B18_every_name_a_shipped_script_takes_from_the_api_is_listed(self):
         for p in SCRIPTS:
@@ -108,12 +108,12 @@ class ApiList(unittest.TestCase):
             missing = unbound_names(p) - set(api.__all__)
             self.assertEqual(missing, set(), os.path.basename(p))
 
-    def test_B18_the_default_build_uses_only_the_api(self):
-        p = os.path.join(ROOT, "fk", "build", "default_build.py")
+    def test_B18_the_default_compile_uses_only_the_api(self):
+        p = os.path.join(ROOT, "fk", "compile", "default_compile.py")
         self.assertEqual(outside_names(p), [])
 
     def test_B18_the_story_script_takes_nothing_from_outside_the_api(self):
-        self.assertEqual(outside_names(os.path.join(ROOT, "story", "build.py")), [])
+        self.assertEqual(outside_names(os.path.join(ROOT, "story", "make.py")), [])
 
     def test_B18_the_recipes_in_scripts_take_nothing_from_outside_the_api(self):
         found = [p for p in SCRIPTS
@@ -122,7 +122,7 @@ class ApiList(unittest.TestCase):
         for p in found:
             self.assertEqual(outside_names(p), [], os.path.basename(p))
 
-    def test_B18_what_a_script_may_stop_a_build_with_is_listed(self):
+    def test_B18_what_a_script_may_stop_a_compile_with_is_listed(self):
         for name in ("Stopped", "stop_on", "finding", "say", "out_dir", "force", "force_stated",
                      "NoForce", "Finding", "Verdict", "Checked"):
             self.assertIn(name, api.__all__)

@@ -1,7 +1,7 @@
 # fk
 
 fk is a toolkit for designing Factorio factories and building them in a live game. A player, an
-AI or a person, writes source and a build script; the toolkit turns them into layouts, judges
+AI or a person, writes source and a make script; the toolkit turns them into layouts, judges
 them, and puts them in the game. `SPEC.md` says what it promises: 234 promises, each with an id.
 
 This is a new project, and it is yours. Its architecture, its module boundaries, its names and
@@ -53,7 +53,7 @@ Five things to know when reading it:
   `fkcore\territory.py`, `fkcore\placer.py`, and `place.rs` and `territory.rs` in the kernel)
   have no place in this project.
 - The prototype's steps read terrain on their own (`fkcore\terrain.py` is imported by the
-  router, the covers and the build steps). In the design the toolkit hands the ground over as data and the build script decides
+  router, the covers and the compile steps). In the design the toolkit hands the ground over as data and the make script decides
   what it means (part 20).
 
 ## Reading old code through Sonnet

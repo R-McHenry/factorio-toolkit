@@ -299,6 +299,6 @@ def merge(base, other):
 # TEST: B3 judge, checks, covers and standing_layout accept a layout read from a file (stand_in)
 # TEST: G17 place_into puts the layout's cell (0, 0) on (x, y) and turns it about that cell
 # TEST: G18 placing turns every entity record's cell and adds to its direction
-# TEST: G26 turned(build(d), r) == build(d at rot r) for r in 1, 2, 3
+# TEST: G26 turned(compile(d), r) == compile(d at rot r) for r in 1, 2, 3
 # TEST: B4 a script writes any number of layouts from one routed design
 # TEST: Q2 a cover merged into a factory's layout is the union of their rows

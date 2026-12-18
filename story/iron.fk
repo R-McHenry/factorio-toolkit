@@ -1,18 +1,18 @@
 # The story: an iron factory that grows, and a mall it drives.
 #
 # Free on the lab surface: copper, electricity, robots, a beacon and modules, and the machines
-# the mall does not make. The mall makes belts, inserters and drills, and robots build each
+# the mall does not make. The mall makes belts, inserters and drills, and robots construct each
 # stage out of them. Belted: iron, and everything made of iron alone (gears, and the yellow belts
 # that become red ones): none of it goes to the robots. Drills mine ore in columns (`drills`
 # pairs on each side of a column's collector), the smelter turns it to plates (`quads` cells of
 # four furnaces), and the plates drive every machine of the mall. A second line (its own field
 # on the second ore patch and its own smelter) comes later and joins its plates to the trunk at
 # its head (`tap`). There is one iron net. The ground (ore, cliffs) is read from the game and
-# kept to by build.py. Circuits start and stop every maker: the stock wire at the bottom.
+# kept to by make.py. Circuits start and stop every maker: the stock wire at the bottom.
 #
 # What the mall does not spend on the factory it turns into red belts (the sinks at the end of
 # the iron route), so the iron made is all used: the flow is as large as the smelter makes it.
-# The build script (build.py) gives the parameters for each stage of the growth, and the ore
+# The make script (make.py) gives the parameters for each stage of the growth, and the ore
 # nets (they change when the field outgrows one belt); the plan (plan.txt) pastes the stages in a
 # game. The story ends with 45/s of iron, 1.5 red belts, leaving the smelter on its two red belts.
 import DrillColumn, DrillHead, SmeltQuad, Line, RobotMaker, GearFed, RoboCraft, GearCell, RedDuo, Tap, Supply, Booster, Free from "cells.fk"
@@ -27,7 +27,7 @@ param beacons = 0
 param boost = []
 param none = []
 param stock_drill = 4               # how many of each thing the factory is built of the mall
-param stock_hand = 6                # keeps in stock (build.py sets them)
+param stock_hand = 6                # keeps in stock (make.py sets them)
 param stock_long = 2
 param stock_belt = 60
 param stock_chip = 10              # circuits: the drills' and the inserters' few
@@ -40,11 +40,11 @@ param gbelt = transport-belt        # the sinks' gear belts: a yellow lane carri
 param line2 = 0                     # the second line stands (1) or not yet (0): its field
 param quads2 = 1                    # of one column of `drills2` pairs and its smelter of
 param drills2 = 2                   # `quads2` quads
-param sbelt = transport-belt            # the smelter's belts (build.py turns the west quads red
+param sbelt = transport-belt            # the smelter's belts (make.py turns the west quads red
                                         # where more than a yellow belt passes)
 
 # The ore field: the first column's collector runs south to the smelter; the second column
-# stands north of it. Its ore (build.py's ore nets) runs on into the first column's collector,
+# stands north of it. Its ore (make.py's ore nets) runs on into the first column's collector,
 # until the field outgrows one red belt; then its last belt turns out of its side and its ore is
 # routed on a belt of its own beside the first (the widening).
 field = Stack<cell=DrillColumn, n=1, drills=$drills, belt=$cbelt, along=c_in> @(-5, -14, rot 1)
@@ -116,7 +116,7 @@ d19 = Supply<item=infinity-chest> @(-48, 14)
 
 # Iron: the one iron net. The smelter's plate belts pass through the trunk's head (their ports
 # kiss: nothing is laid between), and from it the trunk drives every machine of the mall; the
-# second line's plates come into the head's third input when it comes (build.py adds that net
+# second line's plates come into the head's third input when it comes (make.py adds that net
 # once the line stands, with its belts: the player's). Written as several lines, it is one net
 # (J7: nets that meet at a port are one).
 net iron: tap.a_out, tap.b_out -> drill.iron, drill.giron, chip.iron, hand.iron, hand.giron,

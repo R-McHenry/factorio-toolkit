@@ -1,13 +1,13 @@
 """Gap pass 29, design edits: an underground seed that does not say its end is a finding
 (S4, S3, J3); a net added by ``add_net`` at a port an inner net uses is joined with it and named
-by it, as the same net written in source is (B12, J7); a design edit's findings reach the build's
+by it, as the same net written in source is (B12, J7); a design edit's findings reach the compile's
 report (B10, B20)."""
 import tempfile
 import unittest
 
 from fk.design import edit
 from fk.design import model as M
-from tests import _buildkit as K
+from tests import _compilekit as K
 from tests._judgekit import asks, design, judge, route
 
 
@@ -53,9 +53,9 @@ class UndergroundSeeds(unittest.TestCase):
         self.assertEqual([x.code for x in d.findings if x.code == "seed-underground"],
                          ["seed-underground"])
 
-    def test_B10_a_seed_finding_reaches_the_build_report(self):
-        """B10 B20: under `fk build`, the finding of the `seed` call (not a step) is in the
-        build's findings once, gathered when the design is next given to a step."""
+    def test_B10_a_seed_finding_reaches_the_compile_report(self):
+        """B10 B20: under `fk compile`, the finding of the `seed` call (not a step) is in the
+        compile's findings once, gathered when the design is next given to a step."""
         body = '''
 from fk.api import *
 force(research="none")

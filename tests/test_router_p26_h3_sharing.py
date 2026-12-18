@@ -1,4 +1,4 @@
-"""H3: the player turns sharing off for a net, a module or a build, in the build script
+"""H3: the player turns sharing off for a net, a module or a compile, in the make script
 (``Options.share``), on a design where sharing on would let the router place a rider on a host.
 
 The design (module ``Pair`` at ``p``): a gear maker feeding a belt maker 32 cells east (``a_gear``,
@@ -53,7 +53,7 @@ def tearDownModule():
 _D = []
 
 
-def built():
+def compiled():
     if not _D:
         d = design(SRC)
         _D.append((d, asks(d)))
@@ -73,7 +73,7 @@ def rides(r):
 class SharingOn(unittest.TestCase):
 
     def test_H3_H1_with_sharing_on_the_copper_net_rides_the_gear_belt(self):
-        d, t = built()
+        d, t = compiled()
         r = route(d, table=t)
         recs, hosted, paired = rides(r)
         self.assertIn((RIDER, HOST), [(n, h) for n, h, _r in recs])
@@ -81,7 +81,7 @@ class SharingOn(unittest.TestCase):
         self.assertTrue(judge(d, r.layout, t).verdict.complete)
 
     def test_H3_sharing_on_routes_the_design_complete(self):
-        d, t = built()
+        d, t = compiled()
         r = route(d, table=t)
         self.assertTrue(judge(d, r.layout, t).verdict.complete)
 
@@ -89,7 +89,7 @@ class SharingOn(unittest.TestCase):
 class SharingOff(unittest.TestCase):
 
     def own_belts(self, options):
-        d, t = built()
+        d, t = compiled()
         r = route(d, table=t, options=options)
         self.assertEqual(rides(r), ([], [], []))
         for net in (HOST, RIDER):
@@ -101,7 +101,7 @@ class SharingOff(unittest.TestCase):
         self.assertTrue(judge(d, r.layout, t).verdict.complete)
         return r
 
-    def test_H3_off_for_the_build(self):
+    def test_H3_off_for_the_compile(self):
         self.own_belts(Options(share=Scoped(False)))
 
     def test_H3_off_for_the_rider_net(self):
@@ -126,7 +126,7 @@ class SharingOff(unittest.TestCase):
             return got
         unitroute.HostView._build = spy
         try:
-            d, t = built()
+            d, t = compiled()
             route(d, table=t, options=options)
         finally:
             unitroute.HostView._build = was
@@ -138,7 +138,7 @@ class SharingOff(unittest.TestCase):
         self.assertIn(RIDER, [n for n, nets in self.offered(Options()) if HOST in nets])
 
     def test_H3_with_sharing_off_no_host_is_offered(self):
-        """Off for the build, the rider, the module: the copper net's search is given no host;
+        """Off for the compile, the rider, the module: the copper net's search is given no host;
         off for the gear net: no ground offered to anyone holds the gear net."""
         for o in (Options(share=Scoped(False)),
                   Options(share=Scoped(True, nets=((RIDER, False),))),
@@ -147,10 +147,10 @@ class SharingOff(unittest.TestCase):
         o = Options(share=Scoped(True, nets=((HOST, False),)))
         self.assertEqual([x for x in self.offered(o) if HOST in x[1]], [])
 
-    def test_H3_off_for_the_build_on_for_the_module_lets_the_module_share(self):
-        """The most specific scope wins: off for the build, on for ``p``: the route is what
+    def test_H3_off_for_the_compile_on_for_the_module_lets_the_module_share(self):
+        """The most specific scope wins: off for the compile, on for ``p``: the route is what
         sharing on gives (whatever riding it holds), not forced apart."""
-        d, t = built()
+        d, t = compiled()
         on = route(d, table=t)
         mixed = route(d, table=t, options=Options(share=Scoped(False, modules=(("p", True),))))
         self.assertEqual(rides(mixed), rides(on))

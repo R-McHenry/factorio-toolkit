@@ -180,7 +180,7 @@ class WhateverCarriesIt(unittest.TestCase):
         from fk import force
         force.force("all")
         try:
-            d, r, j = fp.build(fp.TOP, "pipe 4,1\npipe 3,1\n")
+            d, r, j = fp.compile(fp.TOP, "pipe 4,1\npipe 3,1\n")
         finally:
             force.force("none")
         t = asks(d)

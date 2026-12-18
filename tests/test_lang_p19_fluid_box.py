@@ -21,7 +21,7 @@ def cat():
     return _CAT[0]
 
 
-def build(text, files=None):
+def compile(text, files=None):
     with tempfile.TemporaryDirectory() as d:
         for name, body in (files or {}).items():
             p = os.path.join(d, name)
@@ -103,7 +103,7 @@ class SameAsByHand(unittest.TestCase):
         for r in range(4):
             lines.append(f"h{r} = ByHand<recipe=battery, fluid=sulfuric-acid> @({10 * r}, 0, rot {r})")
             lines.append(f"x{r} = ByBox<recipe=battery> @({10 * r}, 0, rot {r})")
-        d = build("\n".join(lines) + "\n")
+        d = compile("\n".join(lines) + "\n")
         self.assertEqual([f for f in d.findings if not f.warning], [])
         for r in range(4):
             for p in ("a", "b"):
@@ -112,7 +112,7 @@ class SameAsByHand(unittest.TestCase):
     def test_M39_M20_the_fluid_and_the_ask_come_from_the_recipe(self):
         """M39, M20: written with no items, the port carries the fluid the recipe puts in its box,
         and asks what the machine takes of it."""
-        d = build(TWINS + "x = ByBox<recipe=battery> @(0, 0)\n"
+        d = compile(TWINS + "x = ByBox<recipe=battery> @(0, 0)\n"
                   "e = AsmByBox<recipe=electric-engine-unit> @(10, 0)\n"
                   "h = AsmByHand<recipe=electric-engine-unit, fluid=lubricant> @(10, 0)\n")
         self.assertEqual(d.ports["x.a"].items, (("sulfuric-acid",),))
@@ -124,7 +124,7 @@ class SameAsByHand(unittest.TestCase):
 
     def test_M39_written_items_are_kept(self):
         """M39: items written on the port are the port's, as on any port."""
-        d = build('module M box (-1, -1) (1, 1) {\n'
+        d = compile('module M box (-1, -1) (1, 1) {\n'
                   '  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=battery> @(0, 0)\n'
                   '  port a: in water @m.fluid1\n}\nx = M @(0, 0)\n')
         self.assertEqual(d.ports["x.a"].items, (("water",),))
@@ -132,7 +132,7 @@ class SameAsByHand(unittest.TestCase):
     def test_M39_the_entitys_own_turn_counts(self):
         """M39, G12: an entity turned inside its Literal turns its connections with it."""
         files = {"ents/east.ent": "m: chemical-plant 0,0 E recipe=battery\n"}
-        d = build('module M box (-1, -1) (1, 1) {\n'
+        d = compile('module M box (-1, -1) (1, 1) {\n'
                   '  m = Literal<file="ents/east.ent"> @(0, 0)\n'
                   '  port a: in @m.fluid2\n'
                   '  port h: in sulfuric-acid @(1, 1, e)\n}\nx = M @(0, 0)\n', files)
@@ -141,7 +141,7 @@ class SameAsByHand(unittest.TestCase):
     def test_M39_the_library_machines_keep_their_edges(self):
         """M29, M39: ChemPlant, Refinery and Pumpjack name their pipe ports by box; the edges are
         the game's connections, as they were written by hand."""
-        d = build('import ChemPlant, Refinery, Pumpjack from "machines.fk"\n'
+        d = compile('import ChemPlant, Refinery, Pumpjack from "machines.fk"\n'
                   "c = ChemPlant<recipe=sulfuric-acid> @(0, 0, rot 1)\n"
                   "r = Refinery<recipe=advanced-oil-processing> @(10, 0)\n"
                   "p = Pumpjack @(20, 0, rot 2)\n")
@@ -152,7 +152,7 @@ class SameAsByHand(unittest.TestCase):
         self.assertEqual(d.ports["r.out1"].edge.in_(d.root).at(d.root), ((8, -2), "n"))
         self.assertEqual(d.ports["p.out"].edge.in_(d.root).at(d.root), ((19, 1), "s"))
         # the pumpjack's pipe turns with it: the 2.1.27 read's per-direction positions (card 0034)
-        d = build('import Pumpjack from "machines.fk"\n'
+        d = compile('import Pumpjack from "machines.fk"\n'
                   + "".join(f"p{r} = Pumpjack @({10 * r}, 0, rot {r})\n" for r in range(4)))
         self.assertEqual([d.ports[f"p{r}.out"].edge.in_(d.root).at(d.root) for r in range(4)],
                          [((1, -1), "n"), ((11, 1), "e"), ((19, 1), "s"), ((29, -1), "w")])
@@ -166,7 +166,7 @@ class Refusals(unittest.TestCase):
 
     def test_M39_no_such_box(self):
         """M39: box 5 of a chemical plant: the finding lists its four boxes."""
-        d = build(TWINS.replace("@m.fluid2", "@m.fluid5") + "x = ByBox<recipe=battery> @(0, 0)\n")
+        d = compile(TWINS.replace("@m.fluid2", "@m.fluid5") + "x = ByBox<recipe=battery> @(0, 0)\n")
         f = [f for f in d.findings if f.code == "fluid-box"]
         self.assertEqual(len(f), 1)
         self.assertIn("fluid4", f[0].msg)
@@ -175,7 +175,7 @@ class Refusals(unittest.TestCase):
     def test_M39_a_box_of_two_connections_gives_both_edges(self):
         """M39, M16: a steam engine's box joins two connections; a port is one edge, so the
         finding gives the two `@(x, y, side)` to write."""
-        d = build('module E box (-1, -2) (1, 2) {\n'
+        d = compile('module E box (-1, -2) (1, 2) {\n'
                   '  m = Literal<file="ents/single.ent", entity=steam-engine> @(0, 0)\n'
                   '  port s: in steam @m.fluid1\n}\nx = E @(0, 0)\n')
         f = [f for f in d.findings if f.code == "fluid-box"]
@@ -184,7 +184,7 @@ class Refusals(unittest.TestCase):
 
     def test_M39_no_such_entity(self):
         """M39: the entity is one of the module's Literal's."""
-        d = build(TWINS.replace("@m.fluid2", "@k.fluid2") + "x = ByBox<recipe=battery> @(0, 0)\n")
+        d = compile(TWINS.replace("@m.fluid2", "@k.fluid2") + "x = ByBox<recipe=battery> @(0, 0)\n")
         self.assertIn(("no-entity", "x.b"), self.codes(d))
 
     def test_M39_a_box_the_recipe_leaves_unused_in_a_net(self):
@@ -193,11 +193,11 @@ class Refusals(unittest.TestCase):
         src = ('import Refinery from "machines.fk"\n'
                "r = Refinery<recipe=basic-oil-processing> @(0, 0)\n"
                "port oil: in crude-oil @(0, 6, s)\n")
-        d = build(src)
+        d = compile(src)
         self.assertEqual(d.ports["r.in1"].items, ())
         self.assertEqual(d.ports["r.in2"].items, (("crude-oil",),))
         self.assertEqual([f for f in d.findings if f.code == "fluid-box"], [])
-        d = build(src + "net o: oil -> r.in1\n")
+        d = compile(src + "net o: oil -> r.in1\n")
         self.assertEqual([f.where for f in d.findings if f.code == "fluid-box"], ["r.in1"])
 
 

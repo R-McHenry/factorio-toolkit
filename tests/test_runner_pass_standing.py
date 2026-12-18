@@ -1,4 +1,4 @@
-"""``join_standing``: a reading's poles and roboports in a build's layout, for the cover tools
+"""``join_standing``: a reading's poles and roboports in a compile's layout, for the cover tools
 (Q3, X1). No game: ``tests._fake_link``.
 """
 import unittest
@@ -29,7 +29,7 @@ def stands():
     return R.from_rows(d, (0, 0, 45, 25), catalog=CAT)
 
 
-BUILD = ("fkp build\ninst m Maker origin 0,0 rot 0\n"
+COMPILE = ("fkp compile\ninst m Maker origin 0,0 rot 0\n"
          "e m/a assembling-machine-1 14,20 recipe=iron-gear-wheel\n")
 
 
@@ -37,7 +37,7 @@ class JoinStandingTest(unittest.TestCase):
     def test_Q3_a_readings_poles_and_roboports_join_a_layout(self):
         """Q3 X1: the poles with the wires between them and the roboports, ghosts among them,
         nothing ordered out, nothing else; the keys come back for the cover tools."""
-        lay, poles, ports = api.join_standing(api.layout_loads(BUILD), stands(), catalog=CAT)
+        lay, poles, ports = api.join_standing(api.layout_loads(COMPILE), stands(), catalog=CAT)
         self.assertEqual(poles, ("+stands/p0", "+stands/p1"))
         self.assertEqual(ports, ("+stands/r0", "+stands/r1"))
         got = {k: (e.name, tuple(lay.xy(e))) for k, e in lay.entities.items()}
@@ -54,9 +54,9 @@ class JoinStandingTest(unittest.TestCase):
     def test_Q3_the_joined_layout_writes_and_the_covers_count_what_stands(self):
         """Q3: the layout is one a plan pastes (it writes and reads back), and a power cover
         joins its poles to the standing ones in place of placing a grid of its own."""
-        lay, poles, ports = api.join_standing(api.layout_loads(BUILD), stands(), catalog=CAT)
+        lay, poles, ports = api.join_standing(api.layout_loads(COMPILE), stands(), catalog=CAT)
         cover = api.place_poles(lay, pole="medium-electric-pole", standing=poles, catalog=CAT)
-        # the standing roboports draw power too, so they are served with the build's machine
+        # the standing roboports draw power too, so they are served with the compile's machine
         self.assertEqual(cover.served, ("+stands/r0", "+stands/r1", "m/a"), cover.findings)
         self.assertEqual(len(cover.networks), 1)            # one grid: the new poles are wired in
         done = api.merge(lay, cover.layout)

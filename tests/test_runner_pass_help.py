@@ -44,7 +44,7 @@ class HelpTest(HelpCase):
             self.assertIn(f"  fk {w} ", text + " ", w)
         code, text = self.fk("help", "nothing")
         self.assertEqual(code, cli.MISUSE)
-        self.assertIn("topics: build, capital, design, errors, plan, start, tools, commands", text)
+        self.assertIn("topics: capital, compile, design, errors, plan, start, tools, commands", text)
 
 
 class NotesTest(HelpCase):
@@ -65,7 +65,7 @@ class NotesTest(HelpCase):
         text = self.fk("help", "plan")[1]
         self.assertTrue(text.startswith("fk help plan"))
         self.assertTrue(text.rstrip().endswith("Your notes\n\nsave before a long wait"), text[-80:])
-        self.assertNotIn("Your notes", self.fk("help", "build")[1])
+        self.assertNotIn("Your notes", self.fk("help", "compile")[1])
 
     def test_B24_help_ends_with_the_note_pages_each_with_its_first_line(self):
         self.fk("note", "plan", "save before a long wait")

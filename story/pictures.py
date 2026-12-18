@@ -1,4 +1,4 @@
-"""Draws pictures of five of the story's builds on their ground (V1-V3): out/i0m0.png (the
+"""Draws pictures of five of the story's compiles on their ground (V1-V3): out/i0m0.png (the
 seed), out/i4m1.png, out/i5m2.png (the spine red), out/i7m4.png (the spine widened),
 out/i9m5.png (the end), from the layouts and ground.txt.
 
@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.dirname(HERE))                                   # th
 
 from fk.api import elaborate, picture, read_layout, read_terrain, force    # noqa: E402
 
-BUILDS = ("i0m0", "i4m1", "i5m2", "i7m4", "i9m5")
-#: the cells drawn: the whole factory of the last build, so the four pictures line up
+COMPILES = ("i0m0", "i4m1", "i5m2", "i7m4", "i9m5")
+#: the cells drawn: the whole factory of the last compile, so the four pictures line up
 BOX = (-66, -36, 90, 46)
 ZOOM = 16
 
@@ -33,4 +33,4 @@ def main(names):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or BUILDS))
+    sys.exit(main(sys.argv[1:] or COMPILES))

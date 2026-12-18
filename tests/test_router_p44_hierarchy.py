@@ -1,4 +1,4 @@
-"""Hierarchical routing driven by the build script (B9, S2, J7; router pass 44, card 0021).
+"""Hierarchical routing driven by the make script (B9, S2, J7; router pass 44, card 0021).
 
 The owner: the script routes a module alone, pastes that layout at each copy and routes the top
 level; where a module's inside already stands, the outside part of a joined net ends at the
@@ -7,7 +7,7 @@ module's port and meets the inside there, and the net stays one joined net for t
 The test design: a module ``Gear`` (an assembler making gears) with an input port and an output
 port on its box's edges; N copies stacked, the last turned half round (G26); a chest feeding
 each copy's input and a chest taking each copy's output. Each copy's nets are parts of joined
-nets with the top level's (J7), inputs and outputs both. Built flat and built by script (the
+nets with the top level's (J7), inputs and outputs both. Compiled flat and compiled by script (the
 module routed once with ``fk.api.route_module``, pasted at every copy with
 ``fk.api.place_routes``, the top level routed), the verdicts agree, every inside piece of every
 copy is the pasted one, and the outer legs end at the port cells. No game.

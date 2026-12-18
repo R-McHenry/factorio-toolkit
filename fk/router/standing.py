@@ -252,7 +252,7 @@ def standing_layout(design, committed=None):
         return base
     if isinstance(committed, str):
         import os
-        if not os.path.exists(committed):               # the first build: nothing stands yet
+        if not os.path.exists(committed):               # the first compile: nothing stands yet
             return base
         from ..layout import text
         committed = text.load(committed)
@@ -394,7 +394,7 @@ def direct_plan(design, layout, table, options, units=(), catalog=None, unit=Non
     ``plan`` makes (``_as_it_stands``: carried, held, the S3 short-player rule), ``judge_for``
     giving the judge's call on the layout with the seeds placed; every other net is routed directly,
     its toolkit pieces discarded (``SEEDED`` when player/seed pieces stand on it, else
-    ``FRESH``). Reuse of the toolkit's standing routes (``KEEP``/``GROW``) is the build script's
+    ``FRESH``). Reuse of the toolkit's standing routes (``KEEP``/``GROW``) is the make script's
     to ask for via ``plan_routes`` (S2)."""
     # TEST: S2 tests/test_router_p65_carried_unplanned.py a net a Literal belt carries is carried
     #       without a plan, nothing placed; a net whose toolkit route stands is placed fresh
@@ -503,7 +503,7 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
     # TEST: S3 no call of the toolkit moves, changes or removes an entity with own=player
     # TEST: S5 a held route is completed only when it does not connect
     # TEST: S6 a skipped net's pieces are the same before and after
-    # TEST: S7 a patched toolkit piece is a seed on the next build
+    # TEST: S7 a patched toolkit piece is a seed on the next compile
     # TEST: H2 a change to a host sends its riders to be judged again
     # TEST: H4 a seeded piece on a shared belt is fixed for both nets
     # TEST: U1 the plan depends on the standing layout only through its content
@@ -570,7 +570,7 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
     # one of them is placed again and the other would be kept, the kept one is grown with it from
     # what stands (the two go to the search as one pair job, each patched with its pieces), so
     # placing the one again never takes away the other's pieces
-    # TEST: U1 tests/test_router_p43_pair_rebuild.py a warm rebuild that places one lane of a pair
+    # TEST: U1 tests/test_router_p43_pair_recompile.py a warm recompile that places one lane of a pair
     #       again keeps the other lane's pieces and routes it
     import re
     again = {n for n, (w, _y) in out.items() if w in (GROW, FRESH, SEEDED)}

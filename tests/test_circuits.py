@@ -126,7 +126,7 @@ def design_of(*nets):
 class Signals(unittest.TestCase):
 
     def test_Y1_a_declared_signal_is_assigned_and_a_pinned_one_kept(self):
-        """Y1: `signal x` is assigned by the build; `signal y = signal-Y` is pinned to signal-Y."""
+        """Y1: `signal x` is assigned by the compile; `signal y = signal-Y` is pinned to signal-Y."""
         d = DESIGNS["good"]
         self.assertEqual(d.signals["y"].game, "signal-Y")
         self.assertTrue(d.signals["y"].pinned)
@@ -144,8 +144,8 @@ class Signals(unittest.TestCase):
         games = [s.game for s in d.signals.values()]
         self.assertEqual(len(games), len(set(games)))
 
-    def test_Y2_every_build_reports_the_map_of_names(self):
-        """Y2: the build reports the map of signal names to game signals."""
+    def test_Y2_every_compile_reports_the_map_of_names(self):
+        """Y2: the compile reports the map of signal names to game signals."""
         d = DESIGNS["good"]
         for n, s in d.signals.items():
             self.assertIn(f"  signal {n} = {s.game}", d.lines)
@@ -175,7 +175,7 @@ class Signals(unittest.TestCase):
         self.assertEqual([f.where for f in a.findings], ["p", "q"])
 
     def test_Y1_the_default_pool_holds_no_special_signal(self):
-        """Y1: the build assigns letters and digits, never everything, anything or each."""
+        """Y1: the compile assigns letters and digits, never everything, anything or each."""
         pool = SG.default_pool(CAT)
         self.assertEqual(len(pool), len(set(pool)))
         for special in ("signal-everything", "signal-anything", "signal-each"):
@@ -214,7 +214,7 @@ class Wires(unittest.TestCase):
         self.assertEqual([(e.entity, e.connector) for e in w.readers], [("q/c/b", "in")])
 
     def test_Y6_a_wire_with_several_drivers_is_noted(self):
-        """Y6: the build says which wires have more than one driver (a note, not a fault)."""
+        """Y6: the compile says which wires have more than one driver (a note, not a fault)."""
         d = DESIGNS["good"]
         f = found(d, "wire-drivers")
         self.assertEqual(sorted(x.where for x in f), ["p/v", "q/v"])

@@ -545,7 +545,7 @@ def standing_capital(record, *, rules=None) -> list:
 # -- the example ---------------------------------------------------------------------------------
 
 def _story_stages(tmp):
-    """The story's stage layouts, copied first (another worker rebuilds them)."""
+    """The story's stage layouts, copied first (another worker recompiles them)."""
     import glob
     import re
     import shutil

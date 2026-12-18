@@ -141,10 +141,10 @@ def sizing_model(flat, model=None):
     take downstream does. 3.0 (the live run, ~7820k): the model saw no plastic out of a hand-piped
     Literal, so all of B5 stood at 0 and its cable hand was left plain at 1.7/s against 3/s.
     Each machine's utilization and each net's delivered and to-sinks is the higher of that solve's
-    and the build's, so a hand is never sized below the build's model. Where that solve has no end
+    and the compile's, so a hand is never sized below the compile's model. Where that solve has no end
     to a net's flow (an unbounded net), what its drivers that make at a rate put on it stands in,
-    or the build's figure if that is higher (a source without a rate). Solved once per model
-    (``model``, the build's own, keys the cache)."""
+    or the compile's figure if that is higher (a source without a rate). Solved once per model
+    (``model``, the compile's own, keys the cache)."""
     model = model or ratesmod.solve(flat)
     cache = getattr(flat, "_sizing", None)
     if cache is not None and cache[0] is model:

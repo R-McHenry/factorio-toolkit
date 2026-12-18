@@ -1,6 +1,6 @@
 """The invariants of a layout (I1, J6).
 
-The writer refuses a layout that breaks one, and this is the only thing that stops a build by
+The writer refuses a layout that breaks one, and this is the only thing that stops a compile by
 itself. The invariants are:
 
 - two entities on one cell (two rail pieces may share one: the game builds them overlapping);

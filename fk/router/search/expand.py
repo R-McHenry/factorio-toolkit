@@ -95,7 +95,7 @@ def _port_tile(port, frame, choice=None):
     """(x, y, the outward direction) of a port's tile, in the module's own frame: the recorded or
     chosen tile (``choice``), else ``pos`` along the side (0-based, as the ``port`` check and
     2.0.29's ``@n0L`` count) when the declaration pinned it, else the middle of that side.
-    2.0.41: the build chooses an unpinned port's tile facing its partner
+    2.0.41: the compile chooses an unpinned port's tile facing its partner
     (``_choose_port_tiles``) and records it; this reads the record back.
 
     41-hull (H3): ``frame`` is the module's Frame (``own_frame``; a tuple is its box). ``pos``
@@ -305,7 +305,7 @@ def claim_shape_of(flat, lay, path, cat):
     declaration, placed as ``frame_shape_of`` places it, never its hull. The unit's own frame in
     the router (``route._route_layout``'s ``sealed``: the compile key's ``width``, ``height`` and
     ``frame`` parts, the store's coordinates, the search box of its own nets) is this, so a key
-    is the same wherever the same inside is built (a lab build, ``fk compile``, the world build
+    is the same wherever the same inside is built (a lab compile, ``fk compile``, the world compile
     before any hull exists); ``frame_shape_of`` (the hull) is what every other net keeps out of."""
     rec = lay.insts[path]
     inst = flat.insts[path]

@@ -20,7 +20,7 @@ beside the design, one entry per module instance path, in the module's own untur
 ``box`` is the hull's first and last cells and a run is a row and its first and last columns
 (SPEC G3); ``origin`` is the instance's placement in the layout (``fkp.Inst``). ``"form": 2``
 says so: a file without it holds boxes and runs with the last column and row left out, and
-reading it is an error that says to build again (``territories.json`` the same, ``fk layout``
+reading it is an error that says to compile again (``territories.json`` the same, ``fk layout``
 again).
 
 The readers (``expand.own_frame``, ``frame_shape_of``, ``planned_shape``) resolve a module
@@ -31,7 +31,7 @@ design's ``Flat`` (``bind``: every module ``Inst`` and ``PortInst`` gets a ``_hu
 ``own_frame(inst)`` needs no other handle). Three rules keep it honest:
 
 - the hull only refines: it never holds a tile outside the frame the unit was routed in (the
-  declaration or the territory on the first build, the hull itself after), so a no-op rebuild
+  declaration or the territory on the first compile, the hull itself after), so a no-op recompile
   records the same hull and re-keys nothing;
 - a hull is stamped with a fingerprint of the module instance's inside (``inside_sha``: its
   declared frame, its ports, every instance and net in it, with their parameters and hints); a
@@ -67,7 +67,7 @@ def _design_of(flat):
     """The design file ``flat`` was read from, or None: no path, or a path that is no file (text
     parsed under a made-up name such as ``t.fk``). 5.0: such a Flat has no ``out`` folder: it
     used to read and write ``out/frames.json`` under the process's working directory, so one
-    build's hulls were read by any later build that named an instance alike (the tests' ``ga``:
+    compile's hulls were read by any later compile that named an instance alike (the tests' ``ga``:
     a hull from routes placed by another router or other hands, and ``seal_checks`` then said the
     new routes cross the frame)."""
     path = getattr(flat, "path", None)
@@ -101,12 +101,12 @@ class Resolver:
         self._sha = {}
         self._hull = {}
         self._cell = {}
-        self._frames = None             # the files, read once per Flat: the overlay a build
+        self._frames = None             # the files, read once per Flat: the overlay a compile
         self._territory = None          # reads is fixed for its life (the hulls it records are
-                                        # the next build's, never a later step's of this one)
+                                        # the next compile's, never a later step's of this one)
         # SPEC U1: once the route step runs on this Flat, a unit's hull is what that route placed
         # ({path: Frame in its own frame}, set by ``route._route_layout`` as each unit lands),
-        # never out/frames.json: the file is a record of a build, not an input to the next one
+        # never out/frames.json: the file is a record of a compile, not an input to the next one
         self.built = None
 
     # -- the files

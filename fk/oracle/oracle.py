@@ -458,7 +458,7 @@ def _add(c, s, k=1):
 
 # -- the oracle ------------------------------------------------------------------------------------
 def stated_research(research=None):
-    """``research`` as given, or with None the research of the force the build stated (F2, C5):
+    """``research`` as given, or with None the research of the force the compile stated (F2, C5):
     the oracle never assumes one, so with none stated this stops with ``fk.force.NoForce``."""
     if research is not None:
         return research
@@ -476,14 +476,14 @@ class Oracle:
     ``factorio``: the game's executable (default: env ``FK_FACTORIO``). ``port``: the RCON port
     (default: a free one). ``research``: ``none`` (every recipe enabled, hands 1), ``all``, or
     technology names (a list or ``a,b``), each researched with its prerequisites; None (the
-    default): the force the build stated (``fk.force.force``), and an error when it stated none;
+    default): the force the compile stated (``fk.force.force``), and an error when it stated none;
     ``hands=(hand, bulk_hand)`` and ``belt_stack=N`` set the force's inserter hand, bulk hand and
     belt stack directly, after any research. ``mods``: the built-in mods on besides base (None:
     every one the install has). ``chunk``: ticks between the oracle's services."""
 
     def __init__(self, *, factorio=None, port=None, name="oracle", research=None, mods=None,
                  chunk=CHUNK, boot_s=90, hands=None, belt_stack=None, catalog=None):
-        research = stated_research(research)            # F2: the build's force, never assumed
+        research = stated_research(research)            # F2: the compile's force, never assumed
         if isinstance(research, str) and research not in ("none", "all"):
             research = tuple(t for t in research.split(",") if t)
         if not isinstance(research, str):
@@ -1789,13 +1789,13 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
     (``_windows``), so the warmup need not be set by hand; a measurement that is still not
     steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``).
     ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force
-    the build stated, F2). The first line names the force."""
+    the compile stated, F2). The first line names the force."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
     # TEST: O4 two runs of the same layout, test and ticks give equal measurements
     # TEST: O5 the rows are JudgeRows: asked against got for each connection
-    research = stated_research(research)                # F2: the build's force
+    research = stated_research(research)                # F2: the compile's force
     top = top_ports(design)
     with Oracle(factorio=factorio, research=research) as o:
         p = o.paste(layout, design=design, table=table, terrain=terrain)

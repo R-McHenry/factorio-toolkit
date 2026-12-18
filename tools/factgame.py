@@ -11,7 +11,7 @@ it writes.
 Where a tool writes (one selection mechanism, the data set, F3; :mod:`fk.facts.pack`):
 
 - no ``--set``: the base data set, ``fk/facts/data`` (base game + the built-in mods);
-- ``--set NAME``: the data set ``NAME``, ``fk/facts/data/packs/NAME``, which a build selects with
+- ``--set NAME``: the data set ``NAME``, ``fk/facts/data/packs/NAME``, which a compile selects with
   env ``FK_PACK=NAME``;
 - ``--out DIR``: any folder instead (a check, a diff against the stored files).
 
@@ -45,7 +45,7 @@ def options(ap):
     ap.add_argument("--factorio", default=os.environ.get("FK_FACTORIO"),
                     help="the game's executable (default: env FK_FACTORIO or the Steam install)")
     ap.add_argument("--set", dest="data_set", default=None,
-                    help="write into the data set NAME (fk/facts/data/packs/NAME; a build selects "
+                    help="write into the data set NAME (fk/facts/data/packs/NAME; a compile selects "
                          "it with FK_PACK=NAME); default: the base data set")
     ap.add_argument("--out", default=None, help="write into this folder instead")
     ap.add_argument("--folder", default=None,

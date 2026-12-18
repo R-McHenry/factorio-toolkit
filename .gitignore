@@ -10,5 +10,5 @@ native/fkroute/target/
 # private game servers of the planner
 .game/
 
-# step stores of builds (saved step results)
+# step stores of compiles (saved step results)
 **/out/store/

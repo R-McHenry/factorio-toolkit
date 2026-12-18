@@ -8,7 +8,7 @@ import unittest
 
 from fk.layout import text as T
 from fk.layout.invariants import invariants
-from tests.test_design_elaborate import build, cat
+from tests.test_design_elaborate import compile, cat
 
 # an L: rows 0 and 1 run x 0..4, rows 2..4 hold x 0..1; the cell (3, 3) is the notch
 L_SRC = "module L shape (0, 0) (4, 0) (4, 1) (1, 1) (1, 4) (0, 4) {\n}\nl = L @(20, 20)\n"
@@ -21,7 +21,7 @@ def _l_cells():
 class TestInstShape(unittest.TestCase):
 
     def setUp(self):
-        self.d = build(L_SRC)
+        self.d = compile(L_SRC)
         self.lay = self.d.layout
 
     def test_M13_G25_record_holds_the_shape_as_its_cells(self):
@@ -62,7 +62,7 @@ class TestInstShape(unittest.TestCase):
 
     def test_I1_turned_L_is_judged_in_its_turned_cells(self):
         """I1, G25: the record's cells are about the origin and turn with the instance."""
-        d = build(L_SRC.replace("@(20, 20)", "@(20, 20, rot 1)"))
+        d = compile(L_SRC.replace("@(20, 20)", "@(20, 20, rot 1)"))
         rec = d.layout.insts["l"]
         self.assertEqual(rec.rot, 1)
         # (0, 4) of the L turned a quarter clockwise is (-4, 0): on the L; (3, 3) -> (-3, 3): off

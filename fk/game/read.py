@@ -203,7 +203,7 @@ def attrs_of(items, catalog) -> list:
     for i, (row, cell, d) in enumerate(items, 1):
         e = dict(_plain(row.get("bp") or {}))
         # the toolkit's key in the tags (``src``) is no attribute and a reading keys by cell: two
-        # rows may carry one (a ghost over an ordered-out entity, two builds' route pieces), so
+        # rows may carry one (a ghost over an ordered-out entity, two compiles' route pieces), so
         # it is left out and each row is keyed by its number (X1: a reading never refuses a
         # state the game can be in)
         tags = e.get("tags")

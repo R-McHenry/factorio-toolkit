@@ -16,7 +16,7 @@
 - ``JUDGE`` (C5): the judge is accurate when its figure is within this share of the oracle's,
   above or below.
 
-The force's inserter hand sizes are not a setting here: the build script states its force's
+The force's inserter hand sizes are not a setting here: the make script states its force's
 research (``fk.force.force``) and the judge, the router and the oracle read that one statement
 (F2, C5). There is no default force.
 """

@@ -1,4 +1,4 @@
-"""What a build script may use: the one list (B18, B7, B8).
+"""What a make script may use: the one list (B18, B7, B8).
 
     from fk.api import *
 
@@ -9,17 +9,17 @@ command line prints what the function returns (B7).
 
 Each step is a function from documented data to documented data (B8): the netlist (``Design``),
 the ask table (``AskTable``), the routes (``Routed``), the layout rows (``Layout``). A step never
-changes what it was given (B19). Under ``fk build`` each is wrapped by the run context (B20);
+changes what it was given (B19). Under ``fk compile`` each is wrapped by the run context (B20);
 run bare, the same call returns the same value (B21).
 """
 from __future__ import annotations
 
 import functools
 from dataclasses import dataclass as _dataclass, field as _field
-from .build.context import step as _step, say, finding, Stopped, out_dir, stop_requested
-from .build.checks import checks as _checks, stop_on, CHECKS, Checked
-from .build.patch import patch as _patch, Patched
-from .build.write import write_layout as _write_layout, Written
+from .compile.context import step as _step, say, finding, Stopped, out_dir, stop_requested
+from .compile.checks import checks as _checks, stop_on, CHECKS, Checked
+from .compile.patch import patch as _patch, Patched
+from .compile.write import write_layout as _write_layout, Written
 from .report import Finding, Misuse, Broken, DESIGN_BOUND, LIMITED, UNRESOLVED
 from .geom import Cell, Step, Dir, Edge, Box, Cells, Piece, Transform, Node
 from .design.model import (Design, Instance, Port, Net, Connection, PowerNet, Signal, WireNet,
@@ -49,7 +49,7 @@ from .terrain import save as _tsave
 from .ratio import ratio as _ratio, Ratio, RatioRow
 from .rate_plan import rate_plan as _rate_plan, RatePlan, RateRow, MachineRun
 from .oracle.oracle import Oracle, measure
-from .force import force, Force, NoForce                    # F2: the build states its force
+from .force import force, Force, NoForce                    # F2: the compile states its force
 from .force import stated as force_stated
 from .oracle.lua_mode import lua_mode
 from .oracle.oracle import Measurement
@@ -127,7 +127,7 @@ def _asking(fn):
 
 
 plan_routes = _step("plan_routes")(_router.plan_routes)     # -> Plan (standing/seed planning)
-route = _step("route")(_asking(_router.route))              # -> Routed (B9: a whole build)
+route = _step("route")(_asking(_router.route))              # -> Routed (B9: a whole compile)
 route_unit = _step("route_unit")(_asking(_router.route_unit))   # B9: one unit
 route_net = _step("route_net")(_asking(_router.route_net))  # B9: one net
 
@@ -152,7 +152,7 @@ def route_module(source, kind, params=None, *, options: Options = Options(), com
 
 
 def standing_tier(layout, net, catalog=None):               # -> belt name | None (P2)
-    """The belt tier ``net`` stands at in ``layout`` (its fastest belt's), for a build script to
+    """The belt tier ``net`` stands at in ``layout`` (its fastest belt's), for a make script to
     read and name (card 0033; ``RouteRec.tier`` gives it for every routed net)."""
     from .router.tiers import stands_at
     from .facts.catalog import Catalog
@@ -194,7 +194,7 @@ def check_ground(layout, ground, catalog=None, *, paste=False):  # -> [Finding] 
     piece in a thruster's exhaust or a collector's mouth breaks its rule."""
     # TEST: Z9 K26 tests/test_api_p63_platform.py with paste=True a piece joined to the
     #       foundation is not on empty space, one on an island is, one in an exhaust breaks it
-    from .build.checks import ground_findings as _gf
+    from .compile.checks import ground_findings as _gf
     if paste and ground is not None:
         from .terrain import platform as _tplat
         if catalog is None:
@@ -358,7 +358,7 @@ from .game.reading import Reading, Seen                     # noqa: E402  (X1)
 def read_reading(path):                                     # -> Reading (X1)
     """A reading kept in a file (``fk read -o FILE``; ``fk.game.reading.dump``): what one read
     of a game returned, with no game. Its ``layout`` is every entity that stood, in the layout's
-    own form (keys ``?/<x>,<y>,<name>``): what a build keeps off (``Obstacles``, ``merge``) and
+    own form (keys ``?/<x>,<y>,<name>``): what a compile keeps off (``Obstacles``, ``merge``) and
     joins. ``seen[key]`` is each entity's live state (``Seen``): whether it is a ghost or
     ordered out, what it holds, what it is doing, what it asks the logistic network for."""
     # TEST: X1 tests/test_runner_pass_views.py a kept reading loads back through fk.api
@@ -372,8 +372,8 @@ def terrain_from_game(game, area, *, surface=None):         # -> Terrain (Z2)
     """Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from
     a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes.
     It changes nothing in the game and generates no chunk; a cliff is the cells it occupies (Z1).
-    Not a build step: a build script reads no game (B2), so a script of its own keeps the
-    ground in a file (``write_terrain``) and the build reads that (``read_terrain``)."""
+    Not a compile step: a make script reads no game (B2), so a script of its own keeps the
+    ground in a file (``write_terrain``) and the compile reads that (``read_terrain``)."""
     from .terrain import read as _tread
     return _tread.read_terrain(game, area, surface)
 

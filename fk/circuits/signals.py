@@ -1,7 +1,7 @@
 """The one authority that owns every signal of a design (Y1, Y2).
 
-``signal x`` declares a signal the build assigns; ``signal x = signal-T`` pins it to a game
-signal. The authority refuses a second claim on the same game signal, and every build reports
+``signal x`` declares a signal the compile assigns; ``signal x = signal-T`` pins it to a game
+signal. The authority refuses a second claim on the same game signal, and every compile reports
 the map of names to game signals.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ __all__ = ["Authority", "default_pool"]
 
 
 def default_pool(catalog=None) -> tuple:
-    """The game signals a build may assign, in order: the virtual letters, then the digits.
+    """The game signals a compile may assign, in order: the virtual letters, then the digits.
     Colours and the special signals (everything, anything, each) are never assigned."""
     return tuple(f"signal-{c}" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
 
@@ -22,7 +22,7 @@ class Authority:
     (U4), so the same source gives the same map."""
 
     def __init__(self, pool):
-        self.pool = tuple(pool)         # the game signals a build may assign, in order
+        self.pool = tuple(pool)         # the game signals a compile may assign, in order
         self.claims = {}                # game signal -> name
         self.names = {}                 # name -> game signal or None
         self.pinned = set()
@@ -41,7 +41,7 @@ class Authority:
         holder = self.claims.get(game)
         if holder is not None and holder != name:
             self._find(name, f"{game} is already claimed by signal {holder}", line,
-                       advice=f"pin {name} to another game signal, or leave it for the build")
+                       advice=f"pin {name} to another game signal, or leave it for the compile")
             self.names.setdefault(name, None)
             return
         self.claims[game] = name
