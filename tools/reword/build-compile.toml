@@ -298,6 +298,18 @@ sense = "plain"
 
 [[rule]]
 tree = "runner"
+files = ["src/tinj/start.py"]
+sense = "game"
+why = "the plant at the map's start is built in the game"
+
+[[rule]]
+tree = "runner"
+files = ["src/tinj/factorio.py"]
+match = 'start_plant\.build\b'
+sense = "game"
+
+[[rule]]
+tree = "runner"
 match = '\bneeds rebuilding\b|\bsim is rebuilt\b|\bRebuild the decision list\b|\bbefore building on\b|\brunner is built for\b|\bBuilt on our\b|\bbuilt and tested offline\b'
 sense = "plain"
 why = "software: the kernel, the sim, the runner"
