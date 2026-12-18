@@ -33,7 +33,7 @@ _KIND_ADVICE = ("import it from the library: `import {k} from \"machines.fk\"`, 
 OLD_WORDS = {
     "size": "module Name box (0, 0) (W-1, H-1)   (an area is a box or a shape about the origin, G25)",
     "cover": "covers are build steps (M31); a power net is `power name: a.port -> b.port` (M26)",
-    "copper": "`power name: a.port -> b.port` for a switch (M26); poles are laid by the power cover",
+    "copper": "`power name: a.port -> b.port` for a switch (M26); poles are placed by the power cover",
     "robots": "covers are build steps (M31): call the robot cover in the build script",
     "lanes": "ask lanes in the build script; in source a net is `net name: a.out -> b.in`",
     "width": "a net's width is asked in the build script (H3, P2)",

@@ -60,7 +60,7 @@ __all__ = ["route", "reserved", "why_not", "PIPE", "PTG"]
 
 PIPE, PTG = "pipe", "pipe-to-ground"
 #: 3.0 (Rory, 11-02: "the ability to choose material for pipes"): the pipe and pipe-to-ground
-#: this router lays are the ``pipe`` a ``Pass`` is made with (``route --pipe``, else the pack's
+#: this router places are the ``pipe`` a ``Pass`` is made with (``route --pipe``, else the pack's
 #: ``pipe``; the route's settings, ``RouteCtx.pipe``); PIPE and PTG stay the kinds.
 #: 4.0.33: what stands on the ground that is no entity of the layout (``terrain.frame_fluid``)
 #: is a ``Pass``'s ``standing`` (``RouteCtx.standing_pipes``): (((tile, the standing tile a pipe
@@ -172,7 +172,7 @@ def _lit_port_box(flat, lay, cat, key, item, side):
 
 def _abut(flat, lay, cat, net):
     """A net between two fluid ports that meet on one edge (2.1: a Stack's cells, one's out port
-    on the next one's in port): connected as they stand, nothing to lay."""
+    on the next one's in port): connected as they stand, nothing to place."""
     fn = flat.nets[net]
     keys = [k for k, _i in list(fn.drivers) + list(fn.consumers)]
     edges = port_edges(flat, lay, cat)
@@ -184,8 +184,8 @@ def _abut(flat, lay, cat, net):
 def _direct(flat, lay, cat, net):
     """43-hierarchy (PLAN-ORGANIC D2): a fluid net whose endpoint boxes all join directly as they
     stand (a boiler straight onto its engine; fen's ``rx/f5_gas3``, two boxes on one edge): it is
-    connected and lays nothing, the fluid analogue of a belt job's ``direct``. Until now it was
-    routed each build (``0 pipes, 1 direct join``), laid nothing, so nothing pinned it, and the
+    connected and places nothing, the fluid analogue of a belt job's ``direct``. Until now it was
+    routed each build (``0 pipes, 1 direct join``), placed nothing, so nothing pinned it, and the
     next build routed it again: the one "routed" net of fen's no-op (a column's out port onto
     a Pump just outside it). A net of port ends alone is ``_abut``'s."""
     try:
@@ -809,7 +809,7 @@ def _route_net(w, owners, g, flat, cat, net, ends, base, extra, reach, limit, ed
         if why is None:
             n_d = len({k for k, _i, s, _b in ends if s == "out"})
             n_c = len({k for k, _i, s, _b in ends if s == "in"})
-            return [], f"{n_d} -> {n_c}, nothing to lay (its ports meet on one edge)"
+            return [], f"{n_d} -> {n_c}, nothing to place (its ports meet on one edge)"
     drivers = sorted({k for k, _i, s, _b in ends if s == "out"}, key=fkpmod.natural_key)
     consumers = sorted({k for k, _i, s, _b in ends if s == "in"}, key=fkpmod.natural_key)
     roots = [i for i, grp in enumerate(groups) if grp["driver"]]
@@ -841,20 +841,20 @@ def _route_net(w, owners, g, flat, cat, net, ends, base, extra, reach, limit, ed
 # -- the plug-in ----------------------------------------------------------------------------------
 class Pass:
     """The world the fluid router routes in, built once from a layout (3.1.4: fluid nets are
-    compile units, so the router lays a sealed unit's fluid nets while it routes the unit, in its
+    compile units, so the router places a sealed unit's fluid nets while it routes the unit, in its
     frame, and the rest in one pass after the belts, as before). ``lay`` holds the machines and
     what stands (kept routes); ``blocked``: terrain tiles; ``box``: the search bounds (default
     the layout); ``jobs``: the belt jobs (``route.jobs``), whose attach tiles stay free of pipes
-    (worked out here when not given). ``pipe``: the (pipe, pipe-to-ground) names laid (default
+    (worked out here when not given). ``pipe``: the (pipe, pipe-to-ground) names placed (default
     iron); ``standing``: the standing fluid carriers that are no entity of the layout (above).
 
     ``lay(order, ground, budget)`` routes ``order`` (fluid nets) in the world: each in its own
     frame (``net_frames``), once each, and, when one fails, in other orders up to the budget
     (3.0). ``ground`` (entities, or None for the whole layout): what stands near the nets now,
-    the belts laid since the world was built included: their tiles are blocked for this call
-    and the judge (``fkcore.connect``) sees them. The carriers laid stay in the world (their
+    the belts placed since the world was built included: their tiles are blocked for this call
+    and the judge (``fkcore.connect``) sees them. The carriers placed stay in the world (their
     tiles owned, their pairs' spans), so the next call keeps off them; ``adopt`` puts carriers
-    laid elsewhere (a twin's, the store's) in the world the same way."""
+    placed elsewhere (a twin's, the store's) in the world the same way."""
 
     def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
                  region_of=None, pipe=None, standing=None):
@@ -870,7 +870,7 @@ class Pass:
             if not job.fluid:
                 keep |= set(job.ends())
         # no frame is blocked: every instance is a Literal of its machines, which block only
-        # what they lay, as for belts (route.net_frames)
+        # what they place, as for belts (route.net_frames)
         self.frames, self.tiles_of = {}, {}
         self.sealed = set(getattr(flat, "sealed", ()) or ())
         fluid_all = sorted(routemod.fluid_nets(flat, cat))
@@ -958,7 +958,7 @@ class Pass:
                 more |= fkpmod.tiles_of(cat, e)
         snap0 = w.snapshot()
         best = None
-        # 2.1.29: retries stop once one routes no more nets than the best before it; each laid
+        # 2.1.29: retries stop once one routes no more nets than the best before it; each placed
         # every fluid net again, len(order) + 1 times (12+ min on the 20261030-2352 world)
         last = 0
         took = spent = 0
@@ -1019,7 +1019,7 @@ def _copy(snap):
 
 def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, jobs=None,
           region_of=None, pipe=None, standing=None):
-    """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already laid). ``blocked``:
+    """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already placed). ``blocked``:
     terrain tiles in the factory frame; ``box`` (x0, y0, x1, y1): the search bounds (default:
     the factory frame). ``budget``: what each net that failed the first pass buys for passes in
     another order, in net searches (``Pass.lay``) (3.0, the build script's ``--group-budget``; a pass that would not fit in what

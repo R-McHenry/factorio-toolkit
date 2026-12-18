@@ -3,7 +3,7 @@
 The owner: a boxed module is shut both ways (card 0032), and the outside "really should not care
 whats inside a module". Before pass 57 a port where the module's own belt stood but did not
 carry the inside part whole (here the belt stops short of the hand that feeds the chest) was left
-uncut, and the net was laid whole across the box. Now the outside part ends at the connector, and
+uncut, and the net was placed whole across the box. Now the outside part ends at the connector, and
 the inside part is routed inside the box from the module's own belt at the port (the inside part
 reading its own side). No game.
 """
@@ -39,7 +39,7 @@ def tearDownModule():
 
 class CutEveryPort(unittest.TestCase):
 
-    def test_M14_M16_the_outside_part_ends_at_the_port_and_lays_nothing_inside(self):
+    def test_M14_M16_the_outside_part_ends_at_the_port_and_places_nothing_inside(self):
         d = design(SRC, files=FILES)
         t = asks(d)
         o = ROUNDS[0]
@@ -69,7 +69,7 @@ class FluidCut(unittest.TestCase):
         # the inside part's pieces are keyed ``~lube/p1.<piece>``
         outer = [e.piece.xy(node) for e in r.layout.route_of("lube")
                  if e.owned_by != "player" and "." not in e.key.rsplit("/", 1)[-1]]
-        # the outside part lays nothing in the module's box (rows 0 to 3)
+        # the outside part places nothing in the module's box (rows 0 to 3)
         self.assertTrue(outer)
         self.assertTrue(all(y >= 4 for _x, y in outer), outer)
 
@@ -90,7 +90,7 @@ net top: c.o -> dst.fill rate=1/s
 class Seeded(unittest.TestCase):
     """A seeded group is cut and shut as any other (S4, M14; pass 57). The player's seed of the
     joined net stands inside the module's box, on the inside part's ground: it goes to the search
-    with the inside part, which grows from it; the outside part lays nothing in the box. Before,
+    with the inside part, which grows from it; the outside part places nothing in the box. Before,
     the seed went with the group's name to the outside part and the net failed (a spill)."""
 
     def test_S4_M14_a_seed_inside_the_box_is_the_inside_parts(self):
@@ -108,7 +108,7 @@ class Seeded(unittest.TestCase):
         seeds = [e for e in r.layout.route_of("top") if e.owned_by == "player"]
         self.assertEqual([e.piece.xy(node) for e in seeds], [(11, 3)])
         cells = [e.piece.xy(node) for e in r.layout.route_of("top")]
-        self.assertEqual(len(cells), len(set(cells)), cells)      # nothing laid on the seed
+        self.assertEqual(len(cells), len(set(cells)), cells)      # nothing placed on the seed
         outer = [e.piece.xy(node) for e in r.layout.route_of("top")
                  if e.owned_by != "player" and "." not in e.key.rsplit("/", 1)[-1]]
         self.assertTrue(all(not (10 <= x <= 16 and 2 <= y <= 4) for x, y in outer), outer)

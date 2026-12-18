@@ -1,6 +1,6 @@
-"""The one record of what the toolkit's writes laid in a game (X17).
+"""The one record of what the toolkit's writes pasted in a game (X17).
 
-Each entity's key, its net, and the paste or call that laid it. It is kept with the game folder
+Each entity's key, its net, and the paste or call that pasted it. It is kept with the game folder
 (``<folder>/record.jsonl``) and is the only source for "this is the toolkit's". The record
 informs; it removes nothing.
 
@@ -31,9 +31,9 @@ class Row:
     name: str
     key: str
     net: str | None
-    by: str                         # the paste's name or the call that laid it
+    by: str                         # the paste's name or the call that pasted it
     tick: int
-    surface: str | None = None      # the surface it was laid on; None: written before rows
+    surface: str | None = None      # the surface it was pasted on; None: written before rows
                                     # carried one (it counts on any surface)
 
 
@@ -104,8 +104,8 @@ def _split(record: Record, surface):
 
 
 def update(record: Record, changed, surface: str | None = None) -> Record:
-    """The record after a write on ``surface``: rows added for what it laid, rows dropped for
-    what it removed, rows of other surfaces untouched. A row on a cell where the write laid an
+    """The record after a write on ``surface``: rows added for what it pasted, rows dropped for
+    what it removed, rows of other surfaces untouched. A row on a cell where the write pasted an
     upgrade of it (``swaps``: the game swaps the one for the other in place) is taken over by
     the new row: the cell holds one entity."""
     mine, others = _split(record, surface)
@@ -115,8 +115,8 @@ def update(record: Record, changed, surface: str | None = None) -> Record:
     by_cell = {}
     for (c, n) in rows:
         by_cell.setdefault(c, []).append(n)
-    now = {(tuple(c), n) for c, n, _k in changed.laid}
-    for cell, name, key in changed.laid:
+    now = {(tuple(c), n) for c, n, _k in changed.pasted}
+    for cell, name, key in changed.pasted:
         cell = tuple(cell)
         for old in by_cell.get(cell, ()):
             if (cell, old) not in now and upgrades_in_place(old, name):
@@ -130,7 +130,7 @@ def update(record: Record, changed, surface: str | None = None) -> Record:
 def renamed(record: Record, cell, old: str, new: str, tick: int,
             surface: str | None = None) -> Record:
     """The record after an upgrade of ``old`` on ``cell`` of ``surface`` to ``new`` was ordered
-    (X13, X17): the row keeps its key, its net and the paste that laid it, and goes under the new
+    (X13, X17): the row keeps its key, its net and the paste that pasted it, and goes under the new
     name, as a paste that marks an upgrade takes the old row over (``update``). No row, no
     change."""
     cell = tuple(cell)
@@ -146,9 +146,9 @@ def renamed(record: Record, cell, old: str, new: str, tick: int,
 def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None,
             surface: str | None = None) -> tuple:
     """The rows the record has on ``surface`` (every surface when None) that the layout no
-    longer holds (X11): rows laid by a paste of
+    longer holds (X11): rows pasted by a paste of
     this layout's name or by a paste standing where the layout stands (a paste with a row on a
-    cell the layout holds), never what a paste elsewhere laid (every row when the layout has no
+    cell the layout holds), never what a paste elsewhere pasted (every row when the layout has no
     name; with ``of``, the rows of pastes
     whose name starts with it) whose cell and name the layout, pasted at ``at``, no longer
     has. A row whose cell the layout fills with an upgrade of it (``swaps``: assembling-machine-2

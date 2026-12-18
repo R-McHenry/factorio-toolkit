@@ -325,7 +325,7 @@ _VALUES: dict = {}
 
 
 def _rules(rules, machines=None) -> Rules:
-    """``rules`` (default the prototype's) with ``machines`` laid over its own."""
+    """``rules`` (default the prototype's) with ``machines`` placed over its own."""
     rules = rules or DEFAULT
     if machines:
         rules = dataclasses.replace(rules, machines={**dict(rules.machines), **machines})
@@ -355,7 +355,7 @@ def raw_weight(name: str, rules=None) -> float:
 
 def item_value(item: str, *, stock=(), machines=None, recipes=None, rules=None) -> float:
     """One ``item``'s value in raw units: its raw cost from the same expansion, each raw
-    resource weighted by ``rules`` (default the prototype's). ``machines`` is laid over the
+    resource weighted by ``rules`` (default the prototype's). ``machines`` is placed over the
     rules' own. An item in ``stock`` is priced at its own value all the same (stock is what is
     in hand, not free). The cache is keyed by the rules."""
     rules = _rules(rules, machines)

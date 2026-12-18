@@ -1,4 +1,4 @@
-"""Whole-layout operations: paste, turn, select, merge (G17, G18, G26, B4, Q2).
+"""Whole-layout operations: place into, turn, select, merge (G17, G18, G26, B4, Q2).
 
 Each returns a new ``Layout`` and changes neither argument (B19).
 """
@@ -11,7 +11,7 @@ from ..report import Misuse
 from .record import Layout, Entity, InstRec, WireRec, owner_kind, key_owner
 from .text import split_end, sort_wires, natural_key
 
-__all__ = ["paste", "paste_routes", "turned", "select", "merge"]
+__all__ = ["place_into", "place_routes", "turned", "select", "merge"]
 
 #: the attributes that name nets (a lane pair ``a|b`` names two)
 _NET_ATTRS = ("net", "host")
@@ -88,8 +88,8 @@ def _add_all(into: Layout, entities, insts, nets, covers, wires, what, area=None
 
 
 def _group_namer(design, prefix):
-    """(name of a net, key of a route piece) functions for a layout pasted under ``prefix`` into
-    ``design`` (B9, pass 44): a net of the pasted layout is ``prefix/net`` in the design, and its
+    """(name of a net, key of a route piece) functions for a layout placed under ``prefix`` into
+    ``design`` (B9, pass 44): a net of the placed layout is ``prefix/net`` in the design, and its
     route pieces are named by the group the design's router reads that net in (its joined net,
     J7), so they stand as that net's own pieces. A key is ``~<groups>/<prefix>.<old owner>.<n>``
     (dots for slashes), unique however many copies and nets one group holds."""
@@ -112,24 +112,24 @@ def _group_namer(design, prefix):
     return name, key
 
 
-def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = "", design=None):
-    """``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on
+def place_into(into, layout, x: int, y: int, rot: int = 0, prefix: str = "", design=None):
+    """``layout`` placed into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on
     cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its
     direction adds (G18); an instance's origin moves the same way and its turn adds. With a
-    ``prefix`` (the pasted layout's own instance path in ``into``) every path of it is put
+    ``prefix`` (the placed layout's own instance path in ``into``) every path of it is put
     under the prefix: instances, nets, keys, wire nets and the nets an entity names; covers keep
     their names and join. A key or an instance both layouts have is ``Misuse``.
 
     The new records are computed from ``Transform(x, y, rot)``, the transform of a child node
     placed at ``@(x, y, rot r)`` in ``into.node``, so no node is added to ``into``'s tree.
 
-    ``design`` (B9, pass 44: a layout routed for a module alone, pasted at a copy of it): the
+    ``design`` (B9, pass 44: a layout routed for a module alone, placed at a copy of it): the
     design ``into`` is of. The route pieces are then named by the nets the design's router reads
     for that copy's parts (their joined nets, J7), lane pairs' pieces by both, so the router
     reads them as those nets' standing routes; any turn (G26)."""
-    # TEST: B9 G26 tests/test_router_p44_hierarchy.py pieces pasted with design= at each turn are
+    # TEST: B9 G26 tests/test_router_p44_hierarchy.py pieces placed with design= at each turn are
     #       named by the outer design's groups and kept by the router
-    dst, src = _need_node(into, "paste"), _need_node(layout, "paste")
+    dst, src = _need_node(into, "place_into"), _need_node(layout, "place_into")
     t = Transform(x, y, rot)
     name = _named(prefix)
     rekey = (lambda k: _rekey(k, name))
@@ -150,32 +150,32 @@ def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = "", design=N
     wires = [WireRec(name(w.net) if w.colour != "copper" else w.net, w.colour,
                      _rename_end(w.a, lambda k: _rekey(k, name)),
                      _rename_end(w.b, lambda k: _rekey(k, name))) for w in layout.wires]
-    # the pasted layout's own area becomes the result's only where ``into`` states none and the
-    # paste puts it under no instance path (stand_in): under a prefix it is an instance's, whose
+    # the placed layout's own area becomes the result's only where ``into`` states none and the
+    # place_into puts it under no instance path (stand_in): under a prefix it is an instance's, whose
     # area is its inst record (I1)
     area = None if prefix else _area_moved(getattr(layout, "area", None), src, dst, t)
     return _add_all(into, ents, insts, [name(n) for n in layout.nets], layout.covers, wires,
-                    "paste", area)
+                    "place_into", area)
 
 
-def paste_routes(into, layout, design, path: str):
+def place_routes(into, layout, design, path: str):
     """The route pieces of ``layout`` (a module routed alone, ``fk.api.route_module``, in the
-    module's own frame) pasted into ``into`` at the copy ``path`` of ``design``: at that
+    module's own frame) placed into ``into`` at the copy ``path`` of ``design``: at that
     instance's origin and turn (G17, G18, G26), named by the nets the design's router reads for
-    that copy's parts (``paste``'s ``design=``). Only route pieces come across: the copy's own
+    that copy's parts (``place_into``'s ``design=``). Only route pieces come across: the copy's own
     entities are the design's already. A path that names no instance is ``Misuse``."""
-    # TEST: B9 tests/test_router_p44_hierarchy.py the pasted pieces of every copy are the ones
+    # TEST: B9 tests/test_router_p44_hierarchy.py the placed pieces of every copy are the ones
     #       the top-level route keeps
     inst = design.instances.get(path)
     if inst is None:
-        raise Misuse(f"paste_routes: {path!r} names no instance of the design")
+        raise Misuse(f"place_routes: {path!r} names no instance of the design")
     routes = layout._replace(
         entities={k: e for k, e in layout.entities.items() if owner_kind(key_owner(k)) == "net"},
         insts={}, wires=(), covers=(), area=None,
         nets=tuple(n for n in layout.nets))
     t = design.root.find(f"{design.root.name}/{path}").to_world() \
         if design.root is not None else inst.at
-    return paste(into, routes, t.x, t.y, t.rot, prefix=path, design=design)
+    return place_into(into, routes, t.x, t.y, t.rot, prefix=path, design=design)
 
 
 def stand_in(design, layout):
@@ -189,7 +189,7 @@ def stand_in(design, layout):
     if node is None or root is None or node.root is root.root:
         return layout
     from .record import Layout
-    return paste(Layout(name=layout.name, node=root), layout, 0, 0)
+    return place_into(Layout(name=layout.name, node=root), layout, 0, 0)
 
 
 def turned(layout, rot: int):
@@ -271,7 +271,7 @@ def select(layout, design, paths, *, covers=(), nets=None):
 
 def merge(base, other):
     """``other``'s rows added to ``base`` (Q2: a cover added to a factory's layout). ``other``'s
-    entities are read in ``base``'s system (a layout of another system must be pasted instead).
+    entities are read in ``base``'s system (a layout of another system must be placed instead).
     A key or an instance both have is ``Misuse``."""
     dst = _need_node(base, "merge")
     ents = {}
@@ -289,7 +289,7 @@ def merge(base, other):
                     ents[k] = Entity(k, e.name, type(q)(q._x, q._y, q._d, dst), e.attrs)
                     continue
                 raise Misuse(f"merge: {k} is in {e.piece.node.path}, not {dst.path}: "
-                             "paste the layout instead") from None
+                             "place it with place_into instead") from None
         else:
             piece = e.piece
         ents[k] = Entity(k, e.name, piece, e.attrs)
@@ -297,8 +297,8 @@ def merge(base, other):
 
 
 # TEST: B3 judge, checks, covers and standing_layout accept a layout read from a file (stand_in)
-# TEST: G17 paste puts the layout's cell (0, 0) on (x, y) and turns it about that cell
-# TEST: G18 pasting turns every entity record's cell and adds to its direction
+# TEST: G17 place_into puts the layout's cell (0, 0) on (x, y) and turns it about that cell
+# TEST: G18 placing turns every entity record's cell and adds to its direction
 # TEST: G26 turned(build(d), r) == build(d at rot r) for r in 1, 2, 3
 # TEST: B4 a script writes any number of layouts from one routed design
 # TEST: Q2 a cover merged into a factory's layout is the union of their rows

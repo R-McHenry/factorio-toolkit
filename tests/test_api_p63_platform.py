@@ -24,7 +24,7 @@ class Names(unittest.TestCase):
         self.assertEqual(api.foundation_over_rule("thruster", (0, 0), 0, {(0, 3)}),
                          ("refused", frozenset({(0, 3)})))
         self.assertEqual(api.foundation_over_rule("thruster", (0, 0), 0, {(0, 3)}, free=True),
-                         ("laid", frozenset({(0, 3)})))
+                         ("pasted", frozenset({(0, 3)})))
 
     def test_K26_with_foundation(self):
         g = api.platform_ground(BODY, box=(-10, -10, 10, 100))

@@ -18,7 +18,7 @@ fresh for each mod set.
 A data set may hold ``pack.json``, written by hand:
 
     {"landfill": "sand-3", "landfill_item": "landfill-sand", "mods_dir": "C:\\fk-mods\\sb-mods-21"}
-        the tile that makes water ground (the one a game paste lays by itself) and the item that
+        the tile that makes water ground (the one a game paste places by itself) and the item that
         places it (default: the tile's name, as in the base game's landfill); ``mods_dir``, the
         folder on this machine holding the set's mods; ``inserter_vectors``: every inserter takes
         its own pickup and drop vectors (Bob's adjustable inserters, ``fk.facts.arms``)

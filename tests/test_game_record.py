@@ -1,6 +1,6 @@
-"""The one record of what the toolkit's writes laid in a game (X17).
+"""The one record of what the toolkit's writes pasted in a game (X17).
 
-Each entity's key, its net, and the paste or call that laid it, kept with the game folder; the
+Each entity's key, its net, and the paste or call that pasted it, kept with the game folder; the
 only source for "this is the toolkit's"; it informs and removes nothing. ``dropped`` is what the
 record has that a layout no longer holds (X11 ``--dropped``).
 """
@@ -19,13 +19,13 @@ def L(*rows, name="t"):
     return lay.with_entities(add=[lay.entity(*r) for r in rows])
 
 
-def laid(by, tick, *rows, removed=()):
-    return Changed(call="paste", tick=tick, laid=tuple(rows), removed=tuple(removed), by=by)
+def pasted(by, tick, *rows, removed=()):
+    return Changed(call="paste", tick=tick, pasted=tuple(rows), removed=tuple(removed), by=by)
 
 
 class RecordTest(unittest.TestCase):
-    def test_X17_a_write_adds_a_row_with_key_net_and_what_laid_it(self):
-        rec = REC.update(REC.Record(), laid("base", 7, ((0, 0), "wooden-chest", "smelt/c"),
+    def test_X17_a_write_adds_a_row_with_key_net_and_what_pasted_it(self):
+        rec = REC.update(REC.Record(), pasted("base", 7, ((0, 0), "wooden-chest", "smelt/c"),
                                             ((1, 0), "transport-belt", "~iron/b1")))
         chest = rec.at((0, 0), "wooden-chest")
         self.assertEqual((chest.key, chest.net, chest.by, chest.tick), ("smelt/c", None, "base", 7))
@@ -33,28 +33,28 @@ class RecordTest(unittest.TestCase):
         self.assertEqual((belt.key, belt.net), ("~iron/b1", "iron"))
 
     def test_X17_L2_a_row_is_one_cell_and_name_a_later_write_takes_it_over(self):
-        rec = REC.update(REC.Record(), laid("a", 1, ((0, 0), "wooden-chest", "a/c")))
-        rec = REC.update(rec, laid("b", 2, ((0, 0), "wooden-chest", "b/c"),
+        rec = REC.update(REC.Record(), pasted("a", 1, ((0, 0), "wooden-chest", "a/c")))
+        rec = REC.update(rec, pasted("b", 2, ((0, 0), "wooden-chest", "b/c"),
                                    ((0, 0), "iron-chest", "b/i")))
         self.assertEqual(len(rec.rows), 2)
         self.assertEqual(rec.at((0, 0), "wooden-chest").by, "b")
         self.assertEqual(rec.at((0, 0), "iron-chest").key, "b/i")
 
     def test_X17_a_removal_drops_its_row(self):
-        rec = REC.update(REC.Record(), laid("a", 1, ((0, 0), "wooden-chest", "a/c"),
+        rec = REC.update(REC.Record(), pasted("a", 1, ((0, 0), "wooden-chest", "a/c"),
                                             ((2, 0), "wooden-chest", "a/d")))
         rec = REC.update(rec, Changed(call="remove", tick=3, removed=(((2, 0), "wooden-chest"),)))
         self.assertEqual(rec.keys(), ("a/c",))
         self.assertIsNone(rec.at((2, 0), "wooden-chest"))
 
-    def test_X17_a_write_that_lays_nothing_leaves_the_record_as_it_was(self):
-        rec = REC.update(REC.Record(), laid("a", 1, ((0, 0), "wooden-chest", "a/c")))
+    def test_X17_a_write_that_pastes_nothing_leaves_the_record_as_it_was(self):
+        rec = REC.update(REC.Record(), pasted("a", 1, ((0, 0), "wooden-chest", "a/c")))
         same = REC.update(rec, Changed(call="turn", tick=4,
                                        changed=(((0, 0), "wooden-chest", "direction", 0, 4),)))
         self.assertEqual(same.rows, rec.rows)
 
     def test_X17_kept_with_the_game_folder_and_read_back_the_same(self):
-        rec = REC.update(REC.Record(), laid("a", 1, ((3, 1), "wooden-chest", "a/c"),
+        rec = REC.update(REC.Record(), pasted("a", 1, ((3, 1), "wooden-chest", "a/c"),
                                             ((0, 0), "transport-belt", "~n/b")))
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(REC.load(d).rows, ())          # none yet: empty
@@ -66,16 +66,16 @@ class RecordTest(unittest.TestCase):
 
 class DroppedTest(unittest.TestCase):
     def setUp(self):
-        rec = REC.update(REC.Record(), laid("stage1", 1, ((0, 0), "wooden-chest", "s/a"),
+        rec = REC.update(REC.Record(), pasted("stage1", 1, ((0, 0), "wooden-chest", "s/a"),
                                             ((1, 0), "wooden-chest", "s/b"),
                                             ((2, 0), "wooden-chest", "s/c")))
-        rec = REC.update(rec, laid("stage1-east", 2, ((9, 0), "wooden-chest", "e/a")))
-        self.rec = REC.update(rec, laid("other", 3, ((5, 5), "iron-chest", "o/a")))
+        rec = REC.update(rec, pasted("stage1-east", 2, ((9, 0), "wooden-chest", "e/a")))
+        self.rec = REC.update(rec, pasted("other", 3, ((5, 5), "iron-chest", "o/a")))
 
     def cells(self, rows):
         return sorted((r.cell, r.name) for r in rows)
 
-    def test_X11_X17_dropped_is_what_pastes_of_this_layout_laid_and_it_no_longer_holds(self):
+    def test_X11_X17_dropped_is_what_pastes_of_this_layout_pasted_and_it_no_longer_holds(self):
         lay = L(("s/a", "wooden-chest", 0, 0, None, ()), ("s/c", "wooden-chest", 2, 0, None, ()),
                 name="stage1")
         self.assertEqual(self.cells(REC.dropped(self.rec, lay)), [((1, 0), "wooden-chest")])
@@ -108,9 +108,9 @@ class SurfacesTest(unittest.TestCase):
     asks for one surface's. Rows written before rows carried a surface count on any."""
 
     def setUp(self):
-        self.rec = REC.update(REC.Record(), laid("ground", 1, ((0, 0), "assembling-machine-1",
+        self.rec = REC.update(REC.Record(), pasted("ground", 1, ((0, 0), "assembling-machine-1",
                                                                "g/a")), "nauvis")
-        self.rec = REC.update(self.rec, laid("deck", 2, ((0, 0), "assembling-machine-1", "d/a")),
+        self.rec = REC.update(self.rec, pasted("deck", 2, ((0, 0), "assembling-machine-1", "d/a")),
                               "platform-1")
 
     def test_X17_K26_the_same_cell_and_name_on_two_surfaces_are_two_rows(self):

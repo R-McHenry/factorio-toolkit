@@ -1,21 +1,21 @@
-"""Laying wires: a build step (Y9, Y10, Q9).
+"""Placing wires: a build step (Y9, Y10, Q9).
 
 It turns each written wire into wire segments between its connectors, each within the reach the
 game's data gives, and carries a wire that is too long along poles. It reports each wire it
-could not lay and lays nothing in its place.
+could not place and places nothing in its place.
 
-How a wire is laid. The ends of a ``WireNet`` (drivers and readers, each once) are joined along a
+How a wire is placed. The ends of a ``WireNet`` (drivers and readers, each once) are joined along a
 minimum spanning tree by distance, shortest first, ties by key. A segment whose ends are within
 reach (``geom.reach.within_wire``, the lesser of the two entities' circuit reach, Q9) is one
 ``WireRec``. A longer one goes along poles: the chain with the fewest new poles wins, then the
-fewest steps, then the shortest; a pole already laid for this wire costs nothing, a new one stands
-on a free spot (no entity, no kept-off cell) and is owned ``=<wire path>`` (L2). Poles laid for a
+fewest steps, then the shortest; a pole already placed for this wire costs nothing, a new one stands
+on a free spot (no entity, no kept-off cell) and is owned ``=<wire path>`` (L2). Poles placed for a
 wire carry no copper (Y13: copper wires are the power cover's, and ``circuits.copper`` leaves the
 poles owned by a wire alone), and no pole that is not the wire's is used (Y5: the core puts no
 entity on a wire the source did not put it on, and a pole of another use would add its signals).
 
 A wire that fails (an end is no entity of the layout, a connector no entity has, no chain of poles
-joins two of its ends) is reported once and nothing of it is laid, poles included (Y10).
+joins two of its ends) is reported once and nothing of it is placed, poles included (Y10).
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from ..layout.record import WireRec, owner_kind
 from ..layout.text import _PORTS, sort_wires
 from ..report import Finding, Misuse, Result
 
-__all__ = ["Wired", "lay_wires"]
+__all__ = ["Wired", "place_wires"]
 
 #: connector words that name an entity's one circuit connector (a power switch's, a lamp's):
 #: the layout's ``w`` row writes no word for it (M18, Y9)
@@ -43,23 +43,23 @@ _CAP = 300000                   # nodes one chain search may settle
 
 @dataclass(frozen=True)
 class Wired(Result):
-    layout: object = None           # the input layout with WireRec rows, and any poles laid (=wire/...)
-    laid: tuple = ()                # wire net paths laid
-    failed: tuple = ()              # wire net paths not laid (Y10)
+    layout: object = None           # the input layout with WireRec rows, and any poles placed (=wire/...)
+    placed: tuple = ()                # wire net paths placed
+    failed: tuple = ()              # wire net paths not placed (Y10)
 
 
-def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(), ride=False,
+def place_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(), ride=False,
               span=None, ride_off=None, catalog=None) -> Wired:
-    """Lay every wire of the design onto a layout.
+    """Place every wire of the design onto a layout.
 
     The result is the layout with its circuit wire rows and its ``=wire`` poles replaced by the
-    ones laid now (copper rows and every other entity as they were). ``pole`` is the pole a long
-    wire is carried on; ``keep_off`` the cells nothing is laid on (Z5, taken as data).
+    ones placed now (copper rows and every other entity as they were). ``pole`` is the pole a long
+    wire is carried on; ``keep_off`` the cells nothing is placed on (Z5, taken as data).
 
     ``ride`` (Y18): ``True``, or the paths of the wires that do, carries a wire on the power poles
     standing in the layout (the covers' and the player's): pole to pole within circuit reach,
     entering and leaving at the poles nearest its ends, with wire-only poles (fewest) only
-    where the power poles leave a gap. ``span`` {wire path: pole keys} lays a wire to every one
+    where the power poles leave a gap. ``span`` {wire path: pole keys} places a wire to every one
     of those poles as well as to its ends (a wire given a span rides): a signal on every pole of
     a network, of a power net or of a module (``power_poles`` says which). A pole carries one
     wire of each colour: a riding wire keeps off a pole another wire of its colour is on, and a
@@ -72,7 +72,7 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
     """
     cat = catalog or _catalog.Catalog.load()
     if not cat.has_entity(pole) or A.kind_of(cat, pole) != "electric-pole":
-        raise Misuse(f"lay_wires: {pole!r} is not an electric pole")
+        raise Misuse(f"place_wires: {pole!r} is not an electric pole")
     wires = getattr(design, "wires", None) or {}
     keep = [e.key for e in layout.entities.values() if owner_kind(e.owner) == "wire"]
     base = layout.with_entities(remove=keep) if keep else layout
@@ -81,7 +81,7 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
     rows = [w for w in base.wires if w.colour == "copper"]
     spots = Spots(base, cat, keep_off)
     psize = cat.size(pole)
-    laid, failed, findings, lines = [], [], [], []
+    placed, failed, findings, lines = [], [], [], []
     new_ents = []
     riders = sorted(((k, e) for k, e in base.entities.items() if A.is_pole(cat, e.name)),
                     key=lambda kv: A.natkey(kv[0]))
@@ -105,7 +105,7 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
                         span.get(path, ()),
                         taken.get(net.colour, {}))
         else:
-            got = _lay_one(net, base, cat, pole, psize, spots)
+            got = _place_one(net, base, cat, pole, psize, spots)
         if isinstance(got, Finding):
             findings.append(got)
             failed.append(path)
@@ -116,17 +116,17 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
                 taken.get(net.colour, {}).setdefault(k, path)
         rows.extend(wrows)
         new_ents.extend(ents)
-        laid.append(path)
+        placed.append(path)
         lines.append((A.natkey(path), f"wire {path} {net.colour}: {len(wrows)} segment"
                       f"{'s' if len(wrows) != 1 else ''}"
-                      + (f", {len(ents)} pole{'s' if len(ents) != 1 else ''} laid" if ents else "")
+                      + (f", {len(ents)} pole{'s' if len(ents) != 1 else ''} placed" if ents else "")
                       + (f"; {hopped[0]}" if hopped and path in riding else
                          f"; on poles: {'; '.join(hopped)}" if hopped else "")))
     out = base.with_entities(add=new_ents)._replace(wires=sort_wires(rows))
     if riding:
         from .ride import merges
         findings.extend(merges(out, written=twice))
-    return Wired(layout=out, laid=tuple(sorted(laid, key=A.natkey)),
+    return Wired(layout=out, placed=tuple(sorted(placed, key=A.natkey)),
                  failed=tuple(sorted(failed, key=A.natkey)), findings=tuple(findings),
                  lines=tuple(t for _k, t in sorted(lines)))
 
@@ -144,14 +144,14 @@ def _ride_off(wires, layout, ride_off, span):
         every, by = frozenset([ride_off] if isinstance(ride_off, str) else ride_off), {}
     for p in by:
         if p not in wires:
-            raise Misuse(f"lay_wires: ride_off names {p!r}, which is no wire of the design")
+            raise Misuse(f"place_wires: ride_off names {p!r}, which is no wire of the design")
     for k in sorted(every.union(*by.values()) if by else every):
         if k not in layout.entities:
-            raise Misuse(f"lay_wires: ride_off names {k!r}, which is no entity of the layout")
+            raise Misuse(f"place_wires: ride_off names {k!r}, which is no entity of the layout")
     for p, keys in span.items():
         hit = sorted(set(keys) & (every | by.get(p, frozenset())))
         if hit:
-            raise Misuse(f"lay_wires: wire {p!r} spans {hit[0]!r}, which ride_off keeps it off")
+            raise Misuse(f"place_wires: wire {p!r} spans {hit[0]!r}, which ride_off keeps it off")
     return every, by
 
 
@@ -169,12 +169,12 @@ def _riding(wires, layout, cat, ride, span):
     span = {p: tuple(ks) for p, ks in (span or {}).items()}
     for p in sorted(riding | set(span), key=A.natkey):
         if p not in wires:
-            raise Misuse(f"lay_wires: {p!r} is no wire of the design")
+            raise Misuse(f"place_wires: {p!r} is no wire of the design")
     for p, ks in span.items():
         for k in ks:
             e = layout.entities.get(k)
             if e is None or not A.is_pole(cat, e.name) or owner_kind(e.owner) == "wire":
-                raise Misuse(f"lay_wires: span of {p}: {k!r} is no power pole of the layout")
+                raise Misuse(f"place_wires: span of {p}: {k!r} is no power pole of the layout")
     return riding | set(span), span
 
 
@@ -187,7 +187,7 @@ def _ride(net, layout, cat, pole, spots, riders, span, taken):
     for e in ends:
         if e.entity not in layout.entities:
             return _fail(net, "wire-no-entity", f"{e.entity} is no entity of the layout, so "
-                         f"wire {net.path} has nothing to lay to",
+                         f"wire {net.path} has nothing to place to",
                          "build the entity, or name another")
         if e.connector and e.connector not in _PORTS:
             return _fail(net, "wire-connector", f"{e.connector!r} is not a connector word "
@@ -219,16 +219,16 @@ def _ends(net):
 # -- one wire ---------------------------------------------------------------------------------
 
 def _fail(net, code, msg, advice=""):
-    return Finding(code, net.path, msg, line=net.line or None, step="lay_wires", advice=advice)
+    return Finding(code, net.path, msg, line=net.line or None, step="place_wires", advice=advice)
 
 
 def _end_text(key, connector):
     return f"{key}.{connector}" if connector else key
 
 
-def _lay_one(net, layout, cat, pole, psize, spots):
+def _place_one(net, layout, cat, pole, psize, spots):
     """A wire's rows, its new pole entities and its report phrases; or the ``Finding`` that says
-    why it was not laid. ``spots`` takes the poles only when the whole wire is laid (Y10)."""
+    why it was not placed. ``spots`` takes the poles only when the whole wire is placed (Y10)."""
     ends, seen = [], set()
     for e in net.drivers + net.readers:
         if e.connector in _SOLE:                             # the entity's one circuit connector
@@ -240,7 +240,7 @@ def _lay_one(net, layout, cat, pole, psize, spots):
     for e in ends:
         if e.entity not in layout.entities:
             return _fail(net, "wire-no-entity", f"{e.entity} is no entity of the layout, so "
-                         f"wire {net.path} has nothing to lay to",
+                         f"wire {net.path} has nothing to place to",
                          "build the entity, or name another")
         if e.connector and e.connector not in _PORTS:
             return _fail(net, "wire-connector", f"{e.connector!r} is not a connector word "
@@ -261,7 +261,7 @@ def _lay_one(net, layout, cat, pole, psize, spots):
         return k
 
     snapshot = set(spots.placed)
-    mine = []                                                # (key, centre2, reach) of poles laid
+    mine = []                                                # (key, centre2, reach) of poles placed
     new_ents, rows, hopped = [], [], []
     for _d2, _ka, _kb, i, j in edges:
         ri, rj = find(i), find(j)

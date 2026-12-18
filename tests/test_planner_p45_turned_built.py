@@ -1,7 +1,7 @@
 """A paste that turns a piece where it stands (SPEC: X10, K16, K9; pass 45).
 
-The story's defect (g_turned_built): i6 laid the belt at -5,-18 again facing east where it stood
-facing south. The game orders the old belt out and lays the ghost turned; robots take the one and
+The story's defect (g_turned_built): i6 pasted the belt at -5,-18 again facing east where it stood
+facing south. The game orders the old belt out and pastes the ghost turned; robots take the one and
 build the other, so the same name stands on the same cell again. The built test waited for that
 name to leave the cell and never held. Now the paste reports the piece as turned, and the paste
 is built once the piece stands facing the paste's way (not a ghost, not ordered out). A built
@@ -34,7 +34,7 @@ def L(d, name="b"):
 
 def turned_paste(a=None):
     """What the paste of the belt turned from south (8) to east (4) changed."""
-    return Changed(call="paste", laid=((CELL, BELT, "s/b"),), ordered=((CELL, BELT),),
+    return Changed(call="paste", pasted=((CELL, BELT, "s/b"),), ordered=((CELL, BELT),),
                    turned=((CELL, BELT, 8, 4),))
 
 
@@ -49,7 +49,7 @@ class ThePasteSaysWhatItTurned(unittest.TestCase):
         return {"built": 1, "revived": 0, "failed": 0, "filled": 0,
                 "marked": [{"n": BELT, "x": r["x"], "y": r["y"], "d": d_old}]}
 
-    def test_X10_a_piece_laid_turned_where_it_stands_is_ordered_out_and_listed_turned(self):
+    def test_X10_a_piece_pasted_turned_where_it_stands_is_ordered_out_and_listed_turned(self):
         g = self.game(replies={"paste": self.reply(8)})
         ch = W.paste(g, L(4), name="b", catalog=CAT)
         self.assertEqual(ch.ordered, ((CELL, BELT),))
@@ -93,7 +93,7 @@ class BuiltReadsTheDirection(unittest.TestCase):
 
     def test_K16_the_same_name_on_the_cell_facing_the_old_way_is_not_built(self):
         s = Play(PLAN, 0).names["b"]
-        s.laid, s.ordered, s.turned = (frozenset({(CELL, BELT)}), frozenset({(CELL, BELT)}),
+        s.pasted, s.ordered, s.turned = (frozenset({(CELL, BELT)}), frozenset({(CELL, BELT)}),
                                        frozenset({(CELL, BELT, 4)}))
         # the old belt taken, the ghost gone, but the belt standing faces the old way
         lk = C.Look(standing_cells=frozenset({(CELL, BELT)}),
@@ -108,7 +108,7 @@ class BuiltReadsTheDirection(unittest.TestCase):
 
     def test_K16_something_else_ordered_out_still_waits_for_its_name_to_go(self):
         s = Play(PLAN, 0).names["b"]
-        s.laid, s.ordered, s.turned = (frozenset({(CELL, BELT)}),
+        s.pasted, s.ordered, s.turned = (frozenset({(CELL, BELT)}),
                                        frozenset({(CELL, BELT), ((0, 0), "wooden-chest")}),
                                        frozenset({(CELL, BELT, 4)}))
         lk = C.Look(standing_cells=frozenset({(CELL, BELT), ((0, 0), "wooden-chest")}),
@@ -138,7 +138,7 @@ class BuiltReadsTheDirection(unittest.TestCase):
 
 
 class ThePlayOnAFakePlanner(unittest.TestCase):
-    """The repro's plan: a lays the belt facing south; b (ghosts) lays it facing east; the old
+    """The repro's plan: a pastes the belt facing south; b (ghosts) pastes it facing east; the old
     belt is ordered out under the ghost until robots swap them at 2 minutes."""
 
     def test_X10_K16_the_turned_paste_is_built_when_the_belt_stands_turned(self):

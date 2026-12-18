@@ -1,6 +1,6 @@
 """A game's map -> a terrain file (Z2).
 
-An area in, a terrain file out. A cliff is the cells it covers, which lie round its position
+An area in, a terrain file out. A cliff is the cells it occupies, which lie round its position
 by orientation (Z1, G1): the game's own measure of each cliff prototype in each orientation
 (``fk.facts.cliffs``), clipped to the box. The call changes nothing in the game and generates no chunk:
 the Lua asks ``is_chunk_generated`` first and reads nothing of a chunk that is not, and the
@@ -101,8 +101,8 @@ if kind == 'blocked' then
 elseif kind == 'resource' then
   ent('resource', nil, function(e) return e.name .. ' ' .. pos(e) .. ' ' .. e.amount end)
 elseif kind == 'cliff' then
-  -- a cliff covers cells round its position, by orientation: the area is widened by the reach
-  -- of any cliff, and the caller keeps the covered cells inside the box (the box for a cliff
+  -- a cliff occupies cells round its position, by orientation: the area is widened by the reach
+  -- of any cliff, and the caller keeps the occupied cells inside the box (the box for a cliff
   -- the facts do not hold)
   local W = {{{{x0 - {reach}, y0 - {reach}}}, {{x1 + {reach}, y1 + {reach}}}}}
   for _, e in pairs(s.find_entities_filtered{{area = W, type = 'cliff'}}) do
@@ -164,7 +164,7 @@ def _inside(cell, box) -> bool:
 
 
 def _cliff_cells(w) -> frozenset:
-    """One cliff line, ``name orientation x y left top right bottom`` -> the cells it covers:
+    """One cliff line, ``name orientation x y left top right bottom`` -> the cells it occupies:
     the game's measured cells for its prototype and orientation (``fk.facts.cliffs``), else the
     cells its box overlaps. A line of a position alone is its position's cell."""
     if len(w) == 2:

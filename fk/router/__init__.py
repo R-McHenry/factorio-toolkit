@@ -4,7 +4,7 @@
                 off, limits (P2, H3, Z5, U5, B19)
 - ``result``    ``Routed``, ``RouteRec``, ``UnitRec`` and the route states
 - ``standing``  what stands: owners, seeds, hold, unroute, and which routes are kept, grown or
-                laid again (S1-S7, H2, H4)
+                placed again (S1-S7, H2, H4)
 - ``calls``     ``route``, ``route_unit``, ``route_net``: the router for a build, a unit, a net
                 (B9)
 - ``unit``      one unit's call: the canonical frame it is searched in (G26), its content key

@@ -1,11 +1,11 @@
-"""Pass 62: foundation laid later on a platform (K26, Z7, Z9; ``fk.facts.platform``,
+"""Pass 62: foundation pasted later on a platform (K26, Z7, Z9; ``fk.facts.platform``,
 ``fk.terrain.platform``).
 
-- A platform lays foundation only where a chain of cells (sides, not corners) joins it to
-  foundation already laid; a cell joined by none is an island and gets nothing: the rule the
+- A platform pastes foundation only where a chain of cells (sides, not corners) joins it to
+  foundation already pasted; a cell joined by none is an island and gets nothing: the rule the
   paste's ``fk/game/lua/foundation.lua`` follows, here with no game.
 - Foundation asked on a standing thruster's or collector's empty cells removes nothing, as
-  measured (pass 63, ``platform.json``): as a tile ghost it is never built, laid at once it goes
+  measured (pass 63, ``platform.json``): as a tile ghost it is never built, pasted at once it goes
   in under the entity, which stands either way.
 """
 from __future__ import annotations
@@ -20,20 +20,20 @@ BODY = frozenset((x, y) for x in range(-2, 2) for y in range(-2, 3))     # a thr
 
 
 class FoundationLaid(unittest.TestCase):
-    def test_K26_a_chain_to_standing_foundation_is_laid_an_island_is_not(self):
+    def test_K26_a_chain_to_standing_foundation_is_pasted_an_island_is_not(self):
         standing = {(0, 0), (1, 0)}
         cells = {(2, 0), (3, 0), (3, 1),       # joined: (2,0) beside (1,0), the rest by a chain
                  (1, 0),                       # already there
                  (5, 5),                       # alone, far off
-                 (2, -1)}                      # beside (2,0), which is laid: joined
-        laid, had, islands = P.foundation_laid(standing, cells)
-        self.assertEqual(laid, {(2, 0), (3, 0), (3, 1), (2, -1)})
+                 (2, -1)}                      # beside (2,0), which is pasted: joined
+        pasted, had, islands = P.foundation_pasted(standing, cells)
+        self.assertEqual(pasted, {(2, 0), (3, 0), (3, 1), (2, -1)})
         self.assertEqual(had, {(1, 0)})
         self.assertEqual(islands, {(5, 5)})
 
     def test_K26_a_corner_is_no_join(self):
-        laid, _had, islands = P.foundation_laid({(0, 0)}, {(1, 1)})
-        self.assertEqual((laid, islands), (frozenset(), {(1, 1)}))
+        pasted, _had, islands = P.foundation_pasted({(0, 0)}, {(1, 1)})
+        self.assertEqual((pasted, islands), (frozenset(), {(1, 1)}))
 
     def test_Z7_the_ground_after_a_paste(self):
         g = api.platform_ground(BODY, box=(-10, -10, 10, 100))
@@ -57,19 +57,19 @@ class FoundationOverRule(unittest.TestCase):
 
     def test_Z9_measured_nothing_is_removed(self):
         # pass 63, tools/read_platform.py: the control ghost beside the hub was built, the
-        # ghosts on the rules' cells were not; laid at once the tiles went in under them
+        # ghosts on the rules' cells were not; pasted at once the tiles went in under them
         rows = P.load()["foundation_over_rule"]
         self.assertTrue(rows["control_ghost_built"])
         for name in ("thruster", "asteroid-collector"):
-            self.assertEqual((rows[name]["ghost"], rows[name]["free"]), ("refused", "laid"))
+            self.assertEqual((rows[name]["ghost"], rows[name]["free"]), ("refused", "pasted"))
             for way in ("ghost", "free"):
                 self.assertTrue(rows[name]["readings"][way]["after"]["stands"])
 
-    def test_Z9_foundation_into_the_exhaust_is_refused_as_a_ghost_and_laid_at_once(self):
+    def test_Z9_foundation_into_the_exhaust_is_refused_as_a_ghost_and_pasted_at_once(self):
         outcome, cells = P.foundation_over_rule("thruster", (0, 0), 0, {(0, 10), (5, 0)})
         self.assertEqual((outcome, cells), ("refused", {(0, 10)}))
         outcome, cells = P.foundation_over_rule("thruster", (0, 0), 0, {(0, 10)}, free=True)
-        self.assertEqual((outcome, cells), ("laid", {(0, 10)}))
+        self.assertEqual((outcome, cells), ("pasted", {(0, 10)}))
         outcome, _ = P.foundation_over_rule("asteroid-collector", (0, 0), 0, {(0, -1)})
         self.assertEqual(outcome, "refused")
 
@@ -79,13 +79,13 @@ class FoundationOverRule(unittest.TestCase):
         self.assertEqual(P.foundation_over_rule("iron-chest", (0, 0), 0, {(0, 1)}),
                          (None, frozenset()))
 
-    def test_Z9_a_paste_that_lays_into_the_exhaust_names_the_thruster(self):
+    def test_Z9_a_paste_that_pastes_into_the_exhaust_names_the_thruster(self):
         g = api.platform_ground(BODY | {(2, y) for y in range(0, 6)}, box=(-10, -10, 10, 100))
         # a paste whose footprint runs along beside the foundation into the exhaust's column
         after, islands = TP.with_foundation(g, {(1, 3), (1, 4)})
         self.assertFalse(islands)
-        laid = TP.foundation(after) - TP.foundation(g)
-        got = P.foundation_over_rules([("a/t", "thruster", (0, 0), 0)], laid)
+        pasted = TP.foundation(after) - TP.foundation(g)
+        got = P.foundation_over_rules([("a/t", "thruster", (0, 0), 0)], pasted)
         self.assertEqual(got, (("a/t", "refused", frozenset({(1, 3), (1, 4)})),))
 
 

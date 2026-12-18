@@ -41,7 +41,7 @@ def area_of(area) -> tuple:
 
 
 def game_area(box) -> tuple:
-    """A box of cells -> the game's area: the corners of the tiles it covers, the far one just
+    """A box of cells -> the game's area: the corners of the tiles it holds, the far one just
     past its last cell (G7)."""
     x0, y0 = boundary.tile_of((box[0], box[1]))
     x1, y1 = boundary.tile_of((box[2], box[3]))
@@ -73,7 +73,7 @@ def read(game, area=None, *, catalog=None) -> Reading:
 
 
 def _box_read(dump: dict, layout, catalog) -> tuple:
-    """The box a read with no area covered: the game's own answer (its ``area``, tile corners,
+    """The box a read with no area took in: the game's own answer (its ``area``, tile corners,
     the far one just past the last cell: G7), else the box of what it listed."""
     a = dump.get("area")
     if a and len(a) == 4:
@@ -122,7 +122,7 @@ def from_rows(dump: dict, box=None, *, catalog=None) -> Reading:
             skipped.append((name, gx, gy, "not in the catalog"))
             continue
         if catalog.is_rail(name):
-            skipped.append((name, gx, gy, "rails are not covered"))
+            skipped.append((name, gx, gy, "rails are not read"))
             continue
         size = catalog.size(name)
         try:

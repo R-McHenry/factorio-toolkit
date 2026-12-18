@@ -133,7 +133,7 @@ class FakeOracle:
     force_line = O.Oracle.force_line
     power_line = staticmethod(O.Oracle.power_line)
 
-    def place(self, layout, **kw):
+    def paste(self, layout, **kw):
         return SimpleNamespace(connections={}, by_port={}, power={"eei": 1}, dark=0)
 
     def research_for(self, packs):
@@ -145,7 +145,7 @@ class FakeOracle:
     def advance(self, ticks, *, warmup=False):
         self._w.advance(ticks, warmup=warmup)
 
-    def measured(self, design, table, *, placement=None):
+    def measured(self, design, table, *, paste=None):
         return self._w.measured(design, table)
 
 
@@ -266,9 +266,9 @@ class TicksTest(unittest.TestCase):
 
     def test_O4_a_measurement_with_no_ticks_advanced_is_refused(self):
         o = OfflineOracle()
-        o.placements = [SimpleNamespace(resolved=None)]
+        o.pastes = [SimpleNamespace(resolved=None)]
         d, t = F.design(), F.table()
-        o.placements[0].resolved = (d, t)
+        o.pastes[0].resolved = (d, t)
         with self.assertRaises(Misuse):
             o.measured(d, t)
 
@@ -285,7 +285,7 @@ class MeasuredTest(unittest.TestCase):
         def conn(port, role, acc, mode):
             return O.Connection(name=port, port=port, role=role, kind="chest",
                                 items=("iron-plate",), mode=mode, acc=dict(acc))
-        self.p = O.Placement(id=1, name="p", at=(0, 0, 0), box=(0, 0, 0, 0), layout=None,
+        self.p = O.Paste(id=1, name="p", at=(0, 0, 0), box=(0, 0, 0, 0), layout=None,
                              things={}, tile={}, built=0, revived=0)
         self.p.by_port = {("c0", CONSUMER): [conn("c0", CONSUMER, {"iron-plate": 120}, "cap")],
                           ("s0", DRIVER): [conn("s0", DRIVER, {"iron-plate": 180}, "top")],
@@ -295,7 +295,7 @@ class MeasuredTest(unittest.TestCase):
                                                           kind="none", why="nothing stands")]}
         self.p.connections = {c.name: c for cs in self.p.by_port.values() for c in cs}
         self.p.resolved = (self.d, self.t)
-        self.o.placements = [self.p]
+        self.o.pastes = [self.p]
         self.o._window = 3600
 
     def test_O5_a_measurement_is_a_judge_row_for_each_ask_row(self):

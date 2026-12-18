@@ -1,9 +1,9 @@
 """Lane policy (F1, M20, N2, N3, H1, J2, S2): how a net's items are put on a belt's two lanes.
 
-Every net is laid as itself, with its own name, items and asks (H1). Two nets the player put on
+Every net is placed as itself, with its own name, items and asks (H1). Two nets the player put on
 the two lanes of one belt (an edge of two lanes is two ports, G14) that both end at one machine
-are laid by the search's pair job, ``A|B`` (``belt_pairs``); a net on one lane of a shared belt
-is otherwise laid alone, held to its lane (``group_lane``); one-lane lines of one net whose sum
+are placed by the search's pair job, ``A|B`` (``belt_pairs``); a net on one lane of a shared belt
+is otherwise placed alone, held to its lane (``group_lane``); one-lane lines of one net whose sum
 no lane holds are joined lane by lane (``_driver_lanes``, the net's two lanes ``g:L|g:R``); an
 `any` net's width reckons the drivers that bring a whole belt (``_whole_belt_share``).
 """
@@ -50,16 +50,16 @@ def _lane_edges(design, g, node):
 
 
 def belt_pairs(design, gs, node) -> dict:
-    """{group name: (pair name, its lane, the other group)} for the groups laid as one lane pair
+    """{group name: (pair name, its lane, the other group)} for the groups placed as one lane pair
     (F1, H1; pass 37). Two nets whose lane ports stand on one edge, one on each lane, share the
     belt that crosses it: that is where the player put them (G14), not a contract of either.
     They go to the search's pair job, ``A|B`` with A on the left lane, when they are each other's
     only partners on every edge they share, keep their lanes there, and both end at one place, a
-    machine port or an edge (both lanes arrive there together, as the pair job lays them). Any other nets on shared
-    belts are each laid alone, held to their lane (``pose``)."""
+    machine port or an edge (both lanes arrive there together, as the pair job places them). Any other nets on shared
+    belts are each placed alone, held to their lane (``pose``)."""
     # TEST: F1 H1 two nets on the two lanes of a cell's belt that both feed its machine, or both
-    #       end at its far edge, are laid as one pair job named A|B; a net on a lane that meets
-    #       the other at no end is laid alone
+    #       end at its far edge, are placed as one pair job named A|B; a net on a lane that meets
+    #       the other at no end is placed alone
     edges = {g.name: _lane_edges(design, g, node) for g in gs if not g.fluid}
     by_edge = {}
     for name, es in edges.items():
@@ -138,7 +138,7 @@ def lane_stops(design, posed, base_graph, cat, flat=None) -> dict:
     (a processing unit line's red circuits past its last assembler): that net's contract ends at
     the line's edge, and the net that starts there takes the belt on (the units). Read on the
     standing layout by the judge's lane graph: the net's own drivers reach one lane of its start
-    belt only; machines of other nets reach the other lane; and no other net is laid from that
+    belt only; machines of other nets reach the other lane; and no other net is placed from that
     belt. A net's route that will feed a belt of the player's (its consumer end there, on its
     lane where it is held to one) counts as putting its items on there. Such a start holds the net on its own lane alone, and its route stops the other lane
     (the search's lane stop: a side-load into an underground end, whose closed side blocks it)."""
@@ -223,11 +223,11 @@ def connector_stops(design, posed, flat) -> dict:
 def shared_ends(posed, flat) -> set:
     """{(net, end key)}: the consumer ends of nets held to one lane (``NetSpec.lane``) where
     another net ends too (F1, H1; pass 38): the belt end both meet, each on its own lane. Each is
-    laid alone (it shares belts with more than one net, so it is no pair job, ``belt_pairs``),
+    placed alone (it shares belts with more than one net, so it is no pair job, ``belt_pairs``),
     and its end there asks its own lane and leaves the other to the other net: empty or that
     net's, never its own (the search's ``NetJob.shared_goals``). A net that is the lane of two
     belts, each shared with a different net (two rail cells' stone, each beside its own steel),
-    reaches each by its own route, whichever is laid first."""
+    reaches each by its own route, whichever is placed first."""
     # TEST: F1 H1 tests/test_router_p38_two_partners.py (one lane net across two belts with two
     #       different partners, routed and judged complete)
     # pass 57: two lane nets ending at one belt end of a module are two connectors on one edge,
@@ -249,7 +249,7 @@ def shared_ends(posed, flat) -> set:
 
 def _lane_targets(items, c, split):
     """[(item, lane, share of the connection's figure)]: where each item of end ``c`` goes in the
-    carried netlist. A net laid as one has one net (lane None); a net joined lane by lane
+    carried netlist. A net placed as one has one net (lane None); a net joined lane by lane
     (``_driver_lanes``) puts each driver on its line's lane and asks each consumer on both lanes
     in proportion to what each lane brings."""
     if not split:
@@ -322,12 +322,12 @@ def _whole_belt_share(g, ends, belt_ends, graph, cat, flat=None):
 
 
 def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines=2, flat=None):
-    """{id(driver conn): "L" | "R", "L": share, "R": share} for a net to be laid lane by lane, or
+    """{id(driver conn): "L" | "R", "L": share, "R": share} for a net to be placed lane by lane, or
     None (F1, P2, decided here). The net's drivers are belts that each carry its one item on one
     lane only (a line of furnaces whose hands drop on the far lane of its belt), and their sum is
     more than one lane of the belt the script named (P2): joined by the search as one
     net, the lines are side-loaded onto one lane, which carries a lane's worth (bay-ldsbay's two
-    copper lines: 27.8/s asked, 15/s on a fast lane). Laid as a lane pair of two nets of the same
+    copper lines: 27.8/s asked, 15/s on a fast lane). Placed as a lane pair of two nets of the same
     item instead, each line keeps a lane of its own to the consumers. Each driver goes to the
     lighter lane, largest first; every lane must hold what its lines bring. Only where choosing
     lanes is in the effort (P2), the item is one, and the net's ports state no lanes. ``lines=1``
@@ -398,8 +398,8 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
          problems, chosen, is_joined, seeds, patch, out_stale, base_graph, rows, boost,
          pairs=None):
     """Group ``g``'s ends (``ends.pose``) put on the nets of ``flat``: one net, one lane of a
-    lane pair (``belt_pairs``: two nets the player put on the two lanes of one belt, laid by the
-    search's pair job ``A|B``), a net on one lane laid alone and held to it, or a net joined lane
+    lane pair (``belt_pairs``: two nets the player put on the two lanes of one belt, placed by the
+    search's pair job ``A|B``), a net on one lane placed alone and held to it, or a net joined lane
     by lane, with its items, drivers and consumers, width, held lane, figures and the sizing
     table's ``rows``; a group that cannot be posed is failed on ``out``. Every net keeps its own
     name, items and asks whatever belt it shares (H1, pass 37)."""
@@ -432,7 +432,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
             if item not in fn.items:
                 fn.items.append(item)
             (fn.drivers if role == "driver" else fn.consumers).append((key, item))
-            # a consumer of a lane pair (or of a net laid lane by lane) is the pair's: both
+            # a consumer of a lane pair (or of a net placed lane by lane) is the pair's: both
             # lanes arrive at it together
             two = pair or (f"{names['L']}|{names['R']}" if split else None)
             held = two if two is not None and role != "driver" else fn.name
@@ -470,7 +470,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
         out.lane_names.setdefault(g.name, {}).update(
             {names["L"]: lane_names["L"], names["R"]: lane_names["R"], two: g.name})
     elif pair is not None:
-        # one lane of a lane pair: the pair job lays both lanes of the belt (F1, H1)
+        # one lane of a lane pair: the pair job places both lanes of the belt (F1, H1)
         fn = fns[None]
         flat.pairs[pair] = tuple(pair.split("|"))
         flat.lane_of[fn.name] = pair
@@ -478,15 +478,15 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
     else:
         fn = fns[None]
         # a sushi net (N7) goes to the search as one net of all its items, which it
-        # lays as one mixed belt (its ``sushi``); the carriers its rates would need are not
+        # places as one mixed belt (its ``sushi``); the carriers its rates would need are not
         # worked out (N10): its asks are 0, so it is one belt wide
-        # TEST: N10 a sushi net of gear and plate is laid as one belt, whatever its drivers'
+        # TEST: N10 a sushi net of gear and plate is placed as one belt, whatever its drivers'
         #       rates, and every item rides it to the buffer at its end
         if eff.width and g.total > lane_rate * 2 and not getattr(g, "sushi", False) \
                 and lane is None:
             fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)))
             if getattr(fn, "any", False):
-                # N2, N4, F1: an `any` net is laid as separate belts (``ribbons``), each
+                # N2, N4, F1: an `any` net is placed as separate belts (``ribbons``), each
                 # gathering its share of the drivers, whose hands drop from one side onto
                 # the belt's far lane: each belt's hand drivers must fit one lane (16
                 # drivers of 2/s on two fast belts put 16/s on a lane of 15, and the last
@@ -503,21 +503,21 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
             # N3 (pass 61, decided here): a `balance` net with belt ends on both sides, more
             # than one on each, is joined by a balancer even where its flow fits one belt of
             # the named tier: two belts at least. On one belt there is no balancer, and the
-            # search lays a balance net no splitter of its own (``lanejob.build``), so it
+            # search places a balance net no splitter of its own (``lanejob.build``), so it
             # could reach one consumer belt end only (bus-4-routed's bus at express: 45/s on
-            # four belts in, four out, one express belt by N2: "nowhere to start from"; laid as
+            # four belts in, four out, one express belt by N2: "nowhere to start from"; placed as
             # two belts at fast)
-            # TEST: N3 P2 tests/test_router_p61_named_lane.py the bus at express is laid
+            # TEST: N3 P2 tests/test_router_p61_named_lane.py the bus at express is placed
             #       through a balancer and complete
             fn.width = 4
         if eff.lanes:
             lns = {c.lane for c in g.conns if c.lane}
             fn.lane = lns.pop() if len(lns) == 1 else None
         if lane is not None:
-            # F1, H1: a net on one lane of a belt it shares with another net, laid alone: held
+            # F1, H1: a net on one lane of a belt it shares with another net, placed alone: held
             # to its lane where it ends on that belt (a lane port, or the player's belt an end
             # was moved onto, ``_reduce``: the cells' belt goes on from there with both lanes),
-            # else free (the search lays its own belt, which carries it on any lane)
+            # else free (the search places its own belt, which carries it on any lane)
             # TEST: F1 H1 tests/test_router_pass25_pair_two_feeds.py
             held = any(c.role != DRIVER and id(c) in belt_ends
                        and (id(c) in carrier_ends or c.lane in ("L", "R"))
@@ -525,9 +525,9 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
             fn.lane = lane if held else None
     for fn in fns.values():
         # P2, N2 (pass 61): the lanes are counted at the tier the script named, the tier the
-        # width was reckoned at and ``retier`` lays: a wide net's belts are dealt out at it
+        # width was reckoned at and ``retier`` places: a wide net's belts are dealt out at it
         # (``ribbons``), and the search fills a belt's two lanes evenly up to it (the search
-        # lays the lowest tier's pieces, but its lanes hold what the named tier's hold)
+        # places the lowest tier's pieces, but its lanes hold what the named tier's hold)
         # TEST: N2 P2 tests/test_router_p61_named_lane.py sixteen hand drivers of 1.4/s on one
         #       fast belt go eight a lane, no lane over 15/s
         fn.lane_cap = lane_rate

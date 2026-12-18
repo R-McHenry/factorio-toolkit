@@ -12,30 +12,34 @@ fk help build: a build script
     write_layout(r.layout, "x.fkp")        # the layout a plan pastes
 
 Options
-- keep_off=frozenset of (x, y) cells the router lays nothing on (water, what already stands).
+- keep_off=frozenset of (x, y) cells the router places nothing on (water, what already stands).
 - effort=Scoped(Effort(lanes=True, ground=True)): two items a belt one a lane, undergrounds.
   Effort(inserters=("inserter", "long-handed-inserter"), tier="transport-belt") limits what
-  it lays to what you can make.
+  it places to what you can make.
 - A build that runs long: route parts of a factory as separate designs.
 
-Covers (laid after the route, merged into the layout)
-- cover_power(layout, pole="medium-electric-pole", standing=[keys of poles in the layout],
-  keep_off=...) lays poles so everything on the grid is powered and joined to the standing ones.
+Covers (placed after the route, merged into the layout)
+- place_poles(layout, pole="medium-electric-pole", standing=[keys of poles in the layout],
+  keep_off=...) places poles so everything on the grid is powered and joined to the standing ones.
   A pasted pole gets exactly the wires its file lists: keep the standing poles and their wires
   in the file you paste.
-- cover_robots(layout, "logistic" | "build", standing=[roboport keys], keep_off=...) lays
-  roboports for the mode you name:
+- place_roboports(layout, "logistic" | "build", standing=[roboport keys], keep_off=...) places
+  roboports in the layout so that it has the coverage you name:
     "logistic"  every logistic chest of the layout is in a roboport's logistic area, which
                 reaches 25 cells from the roboport's centre (50 by 50): robots fill and
                 empty it.
     "build"     every entity of the layout is in a roboport's construction area, which
-                reaches 55 cells (110 by 110): robots build it.
-  Either way the roboports it lays join the standing ones as one network: each logistic
+                reaches 55 cells (110 by 110): robots construct it.
+  Either way the roboports it places join the standing ones as one network: each logistic
   area touches the next, so a far site gets a chain of roboports, each within 50 cells of
-  the last, from one that stands. cover.layout holds the roboports laid, cover.served the
+  the last, from one that stands. cover.layout holds the roboports placed, cover.served the
   entities served, and cover.findings what it could not do: unserved (a target left out),
   serves-nothing (a roboport no target needs), not-one-network (with its parts).
-- merge(layout, cover.layout) joins a cover to the layout.
+  Placing is all it does. The roboports are in the game once the layout is pasted, as
+  ghosts; robots construct a ghost that is in the construction area of a roboport already
+  built and powered, so a chain is built outward from the one that stands, each roboport
+  from the one before it. A roboport needs power where it stands: place_poles after it.
+- merge(layout, cover.layout) adds a cover's entities to the layout.
 
 Beside what stands (a build pasted where things are built already)
 - `fk read -o stands.json` keeps a reading of the game; stands = read_reading("stands.json")
@@ -51,15 +55,15 @@ Beside what stands (a build pasted where things are built already)
 - `fk look AREA --layout FILE.fkp --at @X,Y` draws the layout on the ground and on what
   stands before it is played: `!` on each cell where it lands on water, a cliff, a tree, a
   rock or something that stands, the legend saying which.
-- lay, poles, roboports = join_standing(lay, stands) puts the poles that stand (with the
-  wires they have) and the roboports that stand into the layout and returns their keys:
-  cover_robots(lay, "logistic", standing=roboports, ...) and
-  cover_power(lay, standing=poles, ...) then count them and join the build to them.
+- layout, poles, roboports = join_standing(layout, stands) adds the poles that stand (with the
+  wires they have) and the roboports that stand to the layout and returns their keys:
+  place_roboports(layout, "logistic", standing=roboports, ...) and
+  place_poles(layout, standing=poles, ...) then count them and join the build to them.
 
 Growing a build
-- standing_layout(d, "x.fkp") starts the route from what the last build laid, so routes that
-  still serve stay where they stand and only what changed is laid. Change the design (more
+- standing_layout(d, "x.fkp") starts the route from what the last build placed, so routes that
+  still serve stay where they stand and only what changed is placed. Change the design (more
   cells: n=7 -> n=12; a new net), build again, paste the new x.fkp over the old one: robots
-  build only what is new.
+  construct only what is new.
 - A layout in several parts (pasted at different times): filter its lines by key and write
   them to separate files.

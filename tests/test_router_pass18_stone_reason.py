@@ -6,9 +6,9 @@ port, nets meeting there joined, and each line's steel was owed to both rail mak
 could not join one sealed line's steel to the other's maker; ``lanes._lane_apart`` said why).
 Now the two lanes of the edge are two ports (G14): the stone is one net over both lines, each
 line's steel a net of its own with its own maker, and nothing joins them because they share a
-belt. The router lays each alone, held to its lane (``lanes.belt_pairs``: the stone shares belts
+belt. The router places each alone, held to its lane (``lanes.belt_pairs``: the stone shares belts
 with two nets, so no pair job). Since pass 38 each end two held nets share is a shared end
-(``lanes.shared_ends``): the steel nets are laid first, and the stone side-loads onto the left
+(``lanes.shared_ends``): the steel nets are placed first, and the stone side-loads onto the left
 lane of each steel belt at its rail maker's edge, so all three route and the line is complete.
 """
 import os

@@ -110,7 +110,7 @@ class TierMateInALiteral(unittest.TestCase):
         self.assertEqual((found, [e.name for _, e in rows]), ([], ["transport-belt"]))
 
     def test_M36_one_belt_parameter_sets_the_cell_tier(self):
-        """M36, M8: a module with one `belt` parameter lays its underground at the belt's tier."""
+        """M36, M8: a module with one `belt` parameter places its underground at the belt's tier."""
         ent = ("$belt 0,2 N\n$belt.underground 0,1 N ug=in\n"
                "$belt.underground 0,-2 N ug=out\n")
         src = ('module Cell<belt = express-transport-belt> box (0, -2) (0, 2) {\n'

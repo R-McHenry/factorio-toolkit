@@ -194,8 +194,8 @@ def look(reading, terrain, layout=None, *, at=(0, 0, 0), scale=None, catalog=Non
     cols, rows = (w + scale - 1) // scale, (h + scale - 1) // scale
 
     # precedence of a merged character: a clash, then what stands (and the layout), the kind
-    # covering most cells of the block; then a ghost, a cliff, a blocking tile, a nest; then
-    # whichever of a tree, a rock or a resource covers most cells; then free, then ungenerated
+    # on most cells of the block; then a ghost, a cliff, a blocking tile, a nest; then
+    # whichever of a tree, a rock or a resource is on most cells; then free, then ungenerated
     order = {"cliff": 0, "blocked": 1, "nest": 2, "tree": 3, "rock": 3, "resource": 3,
              "free": 4, "ungenerated": 5}
 

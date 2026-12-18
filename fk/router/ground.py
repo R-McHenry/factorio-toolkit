@@ -45,7 +45,7 @@ def _scope_cells(design, scopes, node):
     of each scope's stated area (the nearest enclosing module that states one; the design's own
     box for the top level), in ``node``. None when a scope has no stated area above it: nothing
     bounds that net's pieces."""
-    # TEST: I1 M13 a lane pair between two edge ports of the design's box lays no piece outside
+    # TEST: I1 M13 a lane pair between two edge ports of the design's box places no piece outside
     #       the box (tests/test_router_box.py)
     out = set()
     for scope in set(scopes):
@@ -120,7 +120,7 @@ def pose(design, options, node, cat, lay, flat, stand, out):
     lay.box = tuple(box)
     out.bounds = (box[0] - _MARGIN, box[1] - _MARGIN, box[2] + _MARGIN, box[3] + _MARGIN)
     # I1, M13, M14: a route piece is owned by its net, and a net stands in the module it is
-    # written in: no piece is laid outside the stated area of that module (the design's own box
+    # written in: no piece is placed outside the stated area of that module (the design's own box
     # for a net of the top level). The cells past it inside the search's bounds are ground, all
     # but the cells an end of the call stands on (a machine, a fluid port's stand-in pipe; a belt
     # end at an edge port is a connector and stands on nothing, M16)
@@ -138,15 +138,15 @@ def pose(design, options, node, cat, lay, flat, stand, out):
         # M14 (pass 43, card 0024): a net whose scope states a narrower area than the call's
         # (a net written inside a module, or the inside part of a joined net cut at the module's
         # edge port, ``ends._cut_modules``) has every cell of the bounds outside that area
-        # blocked for it alone (the search's ``region_of``), so it is laid inside or not at all
+        # blocked for it alone (the search's ``region_of``), so it is placed inside or not at all
         # TEST: M14 tests/test_router_p43_module_area.py a module with a machine inside: its
-        #       net is laid inside its area, or the router says it does not fit
+        #       net is placed inside its area, or the router says it does not fit
         # M14 (card 0032): a module that states an area is shut both ways: a net written outside
-        # it lays nothing inside its box (it meets it at its edge ports), nested boxes the same at
-        # each level, but where the script names it in ``cross``; a net written inside lays
+        # it places nothing inside its box (it meets it at its edge ports), nested boxes the same at
+        # each level, but where the script names it in ``cross``; a net written inside places
         # nothing outside, but where it names it in ``leave``. (A leaf's area is ground to every
         # net already, above.)
-        # TEST: M14 tests/test_router_p46_shut_box.py the outer leg lays nothing in the box
+        # TEST: M14 tests/test_router_p46_shut_box.py the outer leg places nothing in the box
         parents = {i.parent for i in design.instances.values() if i.parent}
         boxed = [(p, _area_cells(design, p, node)) for p, i in sorted(design.instances.items())
                  if i.area is not None and p in parents]

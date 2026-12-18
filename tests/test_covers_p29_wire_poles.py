@@ -1,8 +1,8 @@
-"""Gap pass 29, the power check: the poles ``lay_wires`` lays to carry a circuit wire (owned
+"""Gap pass 29, the power check: the poles ``place_wires`` places to carry a circuit wire (owned
 ``=<wire path>``, with no copper, Y13) are not power poles to ``check_power`` (Q11, Q10)."""
 import unittest
 
-from fk.circuits.lay import lay_wires
+from fk.circuits.place import place_wires
 from fk.covers.power import check_power
 from fk.design import WireEnd, WireNet
 from fk.facts.catalog import Catalog
@@ -42,14 +42,14 @@ class WirePoles(unittest.TestCase):
         self.assertTrue(any("+power/p9" in f.where or "+power/p9" in f.msg
                             for f in check_power(lay, catalog=CAT)))
 
-    def test_Y9_Q11_the_poles_lay_wires_lays_pass_the_power_check(self):
-        """Y9 Q11: a long wire laid along new poles beside a powered machine: the check names
+    def test_Y9_Q11_the_poles_place_wires_places_pass_the_power_check(self):
+        """Y9 Q11: a long wire placed along new poles beside a powered machine: the check names
         none of the wire's poles."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 30, 0),
                      ("m/a", "assembling-machine-1", 0, 3),
                      ("+power/p0", "small-electric-pole", 3, 3))
         net = WireNet("w", "red", (WireEnd("e/a", "circuit"),), (WireEnd("e/b", "circuit"),))
-        wired = lay_wires(type("D", (), {"wires": {"w": net}})(), lay, catalog=CAT).layout
+        wired = place_wires(type("D", (), {"wires": {"w": net}})(), lay, catalog=CAT).layout
         poles = [k for k in wired.entities if k.startswith("=w/")]
         self.assertTrue(poles)
         got = check_power(wired, catalog=CAT)

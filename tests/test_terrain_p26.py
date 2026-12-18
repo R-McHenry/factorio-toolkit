@@ -235,7 +235,7 @@ class NoStepReadsTerrain(unittest.TestCase):
         wall = Terrain("nauvis", (-5, -5, 12, 5),
                        blocked={"water": {(x, y) for x in range(1, 6) for y in range(-5, 6)}},
                        resources={})
-        lays = []
+        places = []
         for with_file in (False, True):
             with tempfile.TemporaryDirectory() as d:
                 p = os.path.join(d, "t.fk")
@@ -246,8 +246,8 @@ class NoStepReadsTerrain(unittest.TestCase):
                         save(wall, os.path.join(d, name))
                 des = elaborate(p, catalog=cat())
                 r = route(des, table=asks(des))
-                lays.append(fkp_text.dumps(r.layout, cat()))
-        self.assertEqual(lays[0], lays[1])
+                places.append(fkp_text.dumps(r.layout, cat()))
+        self.assertEqual(places[0], places[1])
 
 
 if __name__ == "__main__":

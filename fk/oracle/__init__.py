@@ -1,6 +1,6 @@
 """fk.oracle: a private game the toolkit starts to test a layout and then destroys (O1-O7).
 
-- ``oracle``    the oracle: start, place layouts, set supply and sinks, advance time, measure,
+- ``oracle``    the oracle: start, paste layouts, set supply and sinks, advance time, measure,
                 destroy (O1-O5)
 - ``lua_mode``  the design run with no routes, its nets carried by a toolkit script (O6, O7)
 - ``scenario``  the bare world the oracle starts as (O2)

@@ -1,4 +1,4 @@
-"""``cover power``: poles (Q1, Q4, Q6, Q12, M31, Y13).
+"""``place_poles``: poles (Q1, Q4, Q6, Q12, M31, Y13).
 
 A power cover is one electric network for each power net id it is given (M26). Every pole of one
 id joins the others of that id through poles of the cover or through standing poles the player
@@ -8,10 +8,10 @@ side of the switch; the poles of a switch's two sides are not joined to each oth
 within reach of each other (Q12, Y14).
 
 How a cover is made, for each id in turn: the targets of the id that no standing pole supplies
-are covered by poles laid one at a time, each on the free spot (not a cell to stay off, not a
-cell of an entity, and with no machine of another id in its supply area) that puts most of them
-in a supply area; then the parts of the network are joined by the shortest chain of poles that
-can be laid (a breadth-first search over free spots, one pole a step); then a pole is laid for
+get their coverage from poles placed one at a time, each on the free spot (not a cell to stay
+off, not a cell of an entity, and with no machine of another id in its supply area) whose
+supply area holds most of them; then the parts of the network are joined by the shortest chain of poles that
+can be placed (a breadth-first search over free spots, one pole a step); then a pole is placed for
 each switch side that has none in reach. The wires listed are a spanning forest: the shortest
 pairs first, a pair listed only when it joins two parts, and only pairs with a pole of the cover
 in them (standing poles keep the wires they have).
@@ -31,7 +31,7 @@ from . import areas as A
 from .result import Cover, UNSERVED, IDLE, SPLIT
 from .spots import Spots, BoxIndex, centroid2, rank, lazy_greedy
 
-__all__ = ["cover_power", "check_power"]
+__all__ = ["place_poles", "check_power"]
 
 DEFAULT_ID = "0"
 _CAP = 400000                      # nodes one bridge search may visit
@@ -145,9 +145,9 @@ def _idmap(ids):
     return {k: str(v) for k, v in (ids or {}).items()}
 
 
-def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", standing=(),
+def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", standing=(),
                 switches=(), keep_off=frozenset(), name="power", catalog=None) -> Cover:
-    """Lay poles so every target on the grid is in a pole's supply area (Q4): what runs on
+    """Place poles so every target on the grid is in a pole's supply area (Q4): what runs on
     electricity and what feeds it (a generator, a solar panel, an accumulator, an energy
     interface: ``areas.on_the_grid``), so a factory's source stands on its network.
 
@@ -155,19 +155,19 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
     ``fk.design.power.id_of_entity``; default: one id; a target the map leaves out is of id 0).
     ``standing``: keys of poles in ``layout`` that are worked around and counted as serving,
     never moved or removed (Q3, S3). ``switches``: ((switch key, connector, power net id), ...)
-    for Q12. ``keep_off``: cells to lay nothing on (Z5).
+    for Q12. ``keep_off``: cells to place nothing on (Z5).
     """
     cat = catalog or Catalog.load()
     if not A.is_pole(cat, pole):
-        raise Misuse(f"cover power: {pole} is not an electric pole")
+        raise Misuse(f"place_poles: {pole} is not an electric pole")
     ents = layout.entities
     standing = tuple(standing)
     for k in standing:
         if k not in ents or not A.is_pole(cat, ents[k].name):
-            raise Misuse(f"cover power: standing {k} is not a pole of the layout")
+            raise Misuse(f"place_poles: standing {k} is not a pole of the layout")
     for sk, conn, _sid in switches:
         if sk not in ents:
-            raise Misuse(f"cover power: switch {sk} is not in the layout")
+            raise Misuse(f"place_poles: switch {sk} is not in the layout")
     idm = _idmap(ids)
 
     def id_of(key):
@@ -182,7 +182,7 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
         tkeys = []
         for k in targets:
             if k not in ents:
-                raise Misuse(f"cover power: target {k} is not in the layout")
+                raise Misuse(f"place_poles: target {k} is not in the layout")
             if k in elec and k not in standing and k not in tkeys:
                 tkeys.append(k)
         tkeys.sort(key=A.natkey)
@@ -217,9 +217,9 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
 
     all_ids = sorted({eid[k] for k in tkeys} | set(poles) | {str(s[2]) for s in switches},
                      key=A.natkey)
-    new_poles = []                               # [_P], in order laid
+    new_poles = []                               # [_P], in order placed
     counter = [0]
-    unreachable = []                             # (id, [part keys]) when a bridge could not be laid
+    unreachable = []                             # (id, [part keys]) when a bridge could not be placed
 
     def lay(o, pid):
         key = f"+{name}/p{counter[0]}"
@@ -231,12 +231,12 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
 
     for pid in all_ids:
         mine = [k for k in tkeys if eid[k] == pid]
-        uncovered = set(mine)
+        unserved = set(mine)
         for p in poles.get(pid, []):
             area = A.supply_box_at(cat, p.name, p.cell, p.d)
             for k in eidx.near(area):
-                if k in uncovered and R.cells_in_area(box[k], area):
-                    uncovered.discard(k)
+                if k in unserved and R.cells_in_area(box[k], area):
+                    unserved.discard(k)
         centre = centroid2(cen[k] for k in mine)
 
         def denied(o):
@@ -245,26 +245,26 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
             area = area_of(o)
             return any(eid[k] != pid and R.cells_in_area(box[k], area) for k in eidx.near(area))
 
-        def gain(o, uncovered=uncovered):
+        def gain(o, unserved=unserved):
             area = area_of(o)
             n = 0
             for k in eidx.near(area):
                 if R.cells_in_area(box[k], area):
                     if eid[k] != pid and multi:
                         return 0
-                    if k in uncovered:
+                    if k in unserved:
                         n += 1
             return n
 
-        def pick(o, uncovered=uncovered, pid=pid):
+        def pick(o, unserved=unserved, pid=pid):
             area = area_of(o)
             lay(o, pid)
             for k in eidx.near(area):
-                if k in uncovered and R.cells_in_area(box[k], area):
-                    uncovered.discard(k)
+                if k in unserved and R.cells_in_area(box[k], area):
+                    unserved.discard(k)
 
         cands = []
-        for k in sorted(uncovered, key=A.natkey):
+        for k in sorted(unserved, key=A.natkey):
             b = box[k]
             cands.extend((x, y) for y in range(b[1] - pad, b[3] + pad + 1)
                          for x in range(b[0] - pad, b[2] + pad + 1))
@@ -361,12 +361,12 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
                     spots.take(o, size)
                     lay(o, pid)
 
-    # a pole laid for the chain that a later one made needless goes (the search is greedy)
+    # a pole placed for the chain that a later one made needless goes (the search is greedy)
     for pid in sorted(poles, key=A.natkey):
         _prune(cat, pid, poles, new_poles, wire_pairs.get(pid, ()), box, eidx, eid, multi,
                [(layout, ents[sk]) for sk, _c, sid in switches if str(sid) == pid
                 for sk in [sk]])
-    # keys follow the order laid, with no gap
+    # keys follow the order placed, with no gap
     renum = {p.key: f"+{name}/p{i}" for i, p in enumerate(new_poles)}
     new_poles = [dataclasses.replace(p, key=renum[p.key]) for p in new_poles]
     for pid in poles:
@@ -430,7 +430,7 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
                     pids={p.key: p.pid for p in poles_all(poles)})
     findings = list(judged.findings)
     nets = tuple(tuple(c) for c in judged.networks)
-    lines = (f"power: {len(new_poles)} poles laid for {len(tkeys)} targets, "
+    lines = (f"power: {len(new_poles)} poles placed for {len(tkeys)} targets, "
              f"{len(judged.served)} served, {len(nets)} network{'s' if len(nets) != 1 else ''}",)
     return Cover(name=name, layout=cover_layout, served=tuple(sorted(judged.served, key=A.natkey)),
                  networks=nets, findings=tuple(findings), lines=lines)
@@ -444,7 +444,7 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
 
 def _prune(cat, pid, poles, new_poles, pairs, box, eidx, eid, multi, switch_ents):
     """Take out the poles of the cover that serve no target no other pole serves, join nothing
-    that would fall apart, and are no switch side's only pole, the last laid first."""
+    that would fall apart, and are no switch side's only pole, the last placed first."""
     ps = poles.get(pid, [])
     area = {p.key: A.supply_box_at(cat, p.name, p.cell, p.d) for p in ps}
     serves = {}
@@ -540,7 +540,7 @@ def _judge(layout, cat, tkeys, tid, switches, reach_keys=frozenset(), idle_of=No
             src = (": a source of power that is on no network"
                    if A.feeds_electricity(ents[t], cat) else "")
             findings.append(Finding(UNSERVED, t, f"not in the supply area of a pole{want}{src}",
-                                    step="cover power"))
+                                    step="place_poles"))
 
     # networks (Q6): one for each id
     networks = []
@@ -554,7 +554,7 @@ def _judge(layout, cat, tkeys, tid, switches, reach_keys=frozenset(), idle_of=No
             findings.append(Finding(SPLIT, f"power {pid}",
                                     f"{len(comps)} parts: " + "; ".join(
                                         "{" + _short(c) + "}" for c in comps),
-                                    step="cover power"))
+                                    step="place_poles"))
         # a pole that serves nothing and joins nothing that serves
         for p in ps:
             if serves[p.key] or (idle_of is not None and p.key not in idle_of) \
@@ -564,7 +564,7 @@ def _judge(layout, cat, tkeys, tid, switches, reach_keys=frozenset(), idle_of=No
             after = len(_components(rest, pr, rk)) if rest else 0
             if not after > len(comps):
                 findings.append(Finding(IDLE, p.key, f"serves no target (power net {pid})",
-                                        step="cover power"))
+                                        step="place_poles"))
 
     # the switch sides (Q12): a copper wire from a pole of the id to the connector
     for sk, conn, sid in switches:
@@ -573,17 +573,17 @@ def _judge(layout, cat, tkeys, tid, switches, reach_keys=frozenset(), idle_of=No
         if not ok:
             findings.append(Finding(UNSERVED, f"{sk}.{conn}",
                                     f"no copper wire from a pole of power net {sid}",
-                                    step="cover power"))
+                                    step="place_poles"))
     return _Judged(tuple(findings), frozenset(served), tuple(tuple(c) for c in networks))
 
 
 def check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) -> tuple:
-    """The same findings from a layout as it stands, whatever laid it (Q11, B10).
+    """The same findings from a layout as it stands, whatever placed it (Q11, B10).
 
     The targets (default) are every entity on the grid: what draws power and what feeds it, so
     a source no pole supplies is reported unserved (Q4, Q10). The poles are every electric pole
     of ``layout`` (the id of one is its ``power`` attribute) but those a wire owns (owner
-    ``=<wire path>``: the poles ``lay_wires`` lays to carry a circuit wire, with no copper, Y13),
+    ``=<wire path>``: the poles ``place_wires`` places to carry a circuit wire, with no copper, Y13),
     joined by the layout's copper wires; a layout with no copper wire at all is read as joined by
     reach. ``ids``, when given, makes a target served only by a pole of its own id."""
     cat = catalog or Catalog.load()
@@ -600,7 +600,7 @@ def check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) ->
                 raise Misuse(f"check power: target {k} is not in the layout")
             if k in elec and k not in tkeys:
                 tkeys.append(k)
-    # a pole a wire owns (``=<wire path>``, laid by ``circuits.lay`` to carry a circuit wire)
+    # a pole a wire owns (``=<wire path>``, placed by ``circuits.lay`` to carry a circuit wire)
     # carries no copper (Y13): it is no power pole, and the check reads it as no pole at all
     poles = frozenset(k for k, e in ents.items()
                       if A.is_pole(cat, e.name) and owner_kind(e.owner) != "wire")

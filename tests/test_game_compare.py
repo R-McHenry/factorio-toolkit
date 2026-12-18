@@ -66,7 +66,7 @@ class ThreeListsTest(unittest.TestCase):
         self.assertIs(by[((9, 0), "wooden-chest")], True)
         self.assertIs(by[((2, 0), "iron-chest")], False)
         text = "\n".join(c.lines)
-        self.assertIn("the toolkit laid it", text)
+        self.assertIn("the toolkit pasted it", text)
         self.assertIn("not in the record", text)
 
     def test_X7_equal_game_and_layout_compare_clean(self):
@@ -272,10 +272,10 @@ class ResolveTest(unittest.TestCase):
         self.assertEqual(got[0].ordered, (((8, 0), "iron-chest"),))
         got = Cm.to_game(c.layout_only[0], g, lay, catalog=CAT)
         self.assertEqual([x.call for x in got], ["paste"])
-        self.assertEqual([(x[0], x[1]) for x in got[0].laid], [((3, 0), "transport-belt")])
+        self.assertEqual([(x[0], x[1]) for x in got[0].pasted], [((3, 0), "transport-belt")])
         got = Cm.to_game(c.differs[0], g, lay, catalog=CAT)
         self.assertEqual([x.call for x in got], ["paste"])
-        self.assertEqual([(x[0], x[1]) for x in got[0].laid], [((5, 1), "assembling-machine-1")])
+        self.assertEqual([(x[0], x[1]) for x in got[0].pasted], [((5, 1), "assembling-machine-1")])
 
     def test_X8_a_wire_difference_is_resolved_by_adding_or_cutting_the_wire(self):
         rows = (at("wooden-chest", (0, 0)), at("wooden-chest", (3, 0)))

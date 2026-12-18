@@ -70,10 +70,10 @@ class PasteTest(GameCase):
         text = m.group(1) if m else g.replies["other"].state.get("last")
         return BP.from_blueprint(BP.decode(text), CAT, Node("sent"), owner="?")
 
-    def test_X10_a_paste_lays_what_the_layout_has_and_nothing_else(self):
+    def test_X10_a_paste_pastes_what_the_layout_has_and_nothing_else(self):
         g = self.game()
         ch = W.paste(g, two(), (10, 0, 0), catalog=CAT)
-        self.assertEqual(ch.laid, (((10, 0), "wooden-chest", "s/c"),
+        self.assertEqual(ch.pasted, (((10, 0), "wooden-chest", "s/c"),
                                    ((11, 0), "transport-belt", "~n/b")))
         sent = self.sent_blueprint(g)
         got = sorted((tuple(sent.xy(e)), e.name, sent.dir(e) or 0) for e in sent.entities.values())
@@ -85,7 +85,7 @@ class PasteTest(GameCase):
         self.assertIn("defines.build_mode.superforced", code)
         self.assertIn("{{10, 0}, {12, 1}}", code)
 
-    def test_X10_on_a_game_that_is_not_free_a_paste_lays_ghosts_and_orders_out_what_was_there(self):
+    def test_X10_on_a_game_not_free_a_paste_pastes_ghosts_and_orders_out_what_was_there(self):
         g = self.game(free=False, replies={"paste": paste_reply(
             {"n": "iron-chest", "x": 10.5, "y": 0.5, "d": 0})})
         ch = W.paste(g, two(), (10, 0, 0), catalog=CAT)
@@ -108,7 +108,7 @@ class PasteTest(GameCase):
         self.assertIn("to_be_upgraded = true", code)
         self.assertIn("fast_replace = true", code)
 
-    def test_X10_written_with_ghosts_a_paste_lays_ghosts_even_on_a_free_game(self):
+    def test_X10_written_with_ghosts_a_paste_pastes_ghosts_even_on_a_free_game(self):
         g = self.game(free=True)
         W.paste(g, two(), ghosts=True, catalog=CAT)
         self.assertIn("local FREE = false", g.sent_of("paste")[-1])
@@ -140,10 +140,10 @@ class PasteTest(GameCase):
                          {((0, 0), "wooden-chest", "s/c", "stage1"),
                           ((1, 0), "transport-belt", "~n/b", "stage1")})
 
-    def test_X10_a_paste_the_game_refuses_lays_nothing_and_says_why(self):
+    def test_X10_a_paste_the_game_refuses_pastes_nothing_and_says_why(self):
         g = self.game(replies={"paste": {"err": "import failed 1", "built": 0, "marked": []}})
         ch = W.paste(g, two(), catalog=CAT)
-        self.assertEqual(ch.laid, ())
+        self.assertEqual(ch.pasted, ())
         self.assertEqual([f.code for f in ch.findings], ["paste-failed"])
         self.assertEqual(REC.load(g.folder).rows, ())
 
@@ -173,13 +173,13 @@ class PasteTest(GameCase):
         row = self.last_log(g)
         self.assertEqual((row["call"], row["tick"]), ("paste", 4321))
         self.assertEqual(row["args"]["at"], [3, 0, 0])
-        self.assertEqual(row["changed"]["laid"], [[[3, 0], "wooden-chest", "s/c"],
+        self.assertEqual(row["changed"]["pasted"], [[[3, 0], "wooden-chest", "s/c"],
                                                   [[4, 0], "transport-belt", "~n/b"]])
 
     def test_X10_an_empty_layout_sends_nothing_to_the_game(self):
         g = self.game()
         ch = W.paste(g, L(), catalog=CAT)
-        self.assertEqual((ch.laid, g.sent_of("paste")), ((), []))
+        self.assertEqual((ch.pasted, g.sent_of("paste")), ((), []))
 
 
 # -- X11 removal --------------------------------------------------------------------------------------
@@ -270,47 +270,48 @@ class RemoveTest(GameCase):
         self.assertIn("ORDER = true, true", b)
 
 
-# -- X12 direct placement -----------------------------------------------------------------------------
+# -- X12 the paste of one entity ---------------------------------------------------------------
 
-class PlaceTest(GameCase):
+class PasteEntityTest(GameCase):
     def test_X12_an_entity_by_name_at_a_cell(self):
         g = self.game(free=True)
-        ch = W.place(g, "assembling-machine-1", (4, 1), 0, attrs={"recipe": "iron-gear-wheel"},
-                     catalog=CAT)
-        code = g.sent_of("place")[-1]
+        ch = W.paste_entity(g, "assembling-machine-1", (4, 1), 0,
+                            attrs={"recipe": "iron-gear-wheel"}, catalog=CAT)
+        code = g.sent_of("paste_entity")[-1]
         gx, gy = boundary.to_game((4, 1), (3, 3), 0)
         self.assertIn(f"position = {{{gx}, {gy}}}", code)
         self.assertIn("name = 'assembling-machine-1'", code)
         self.assertIn("spec.recipe = 'iron-gear-wheel'", code)
-        self.assertEqual(ch.laid, (((4, 1), "assembling-machine-1", "place/4,1,assembling-machine-1"),))
-        self.assertEqual(REC.load(g.folder).at((4, 1), "assembling-machine-1").by, "place")
+        self.assertEqual(ch.pasted, (((4, 1), "assembling-machine-1",
+                                      "paste/4,1,assembling-machine-1"),))
+        self.assertEqual(REC.load(g.folder).at((4, 1), "assembling-machine-1").by, "paste")
 
-    def test_X12_a_placement_carries_the_layout_key_when_the_layout_has_it(self):
+    def test_X12_a_pasted_entity_carries_the_layout_key_when_the_layout_has_it(self):
         g = self.game(free=True)
         lay = L(("m/a", "wooden-chest", 0, 0, None, ()))
-        ch = W.place(g, "wooden-chest", (5, 5), layout=lay, at=(5, 5, 0), catalog=CAT)
-        self.assertEqual(ch.laid, (((5, 5), "wooden-chest", "m/a"),))
+        ch = W.paste_entity(g, "wooden-chest", (5, 5), layout=lay, at=(5, 5, 0), catalog=CAT)
+        self.assertEqual(ch.pasted, (((5, 5), "wooden-chest", "m/a"),))
 
-    def test_X12_an_attribute_direct_placement_does_not_set_is_reported(self):
+    def test_X12_an_attribute_pasting_one_entity_does_not_set_is_reported(self):
         g = self.game(free=True)
-        ch = W.place(g, "wooden-chest", (0, 0), attrs={"bar": 3}, catalog=CAT)
-        f = [f for f in ch.findings if f.code == "place-attr"]
+        ch = W.paste_entity(g, "wooden-chest", (0, 0), attrs={"bar": 3}, catalog=CAT)
+        f = [f for f in ch.findings if f.code == "paste-attr"]
         self.assertTrue(f and f[0].warning)
 
-    def test_X12_a_placement_the_game_refuses_lays_nothing(self):
-        g = self.game(replies={"place": {"ok": False, "err": "blocked"}})
-        ch = W.place(g, "wooden-chest", (0, 0), catalog=CAT)
-        self.assertEqual(ch.laid, ())
-        self.assertEqual([f.code for f in ch.findings], ["place-failed"])
+    def test_X12_an_entity_the_game_refuses_pastes_nothing(self):
+        g = self.game(replies={"paste_entity": {"ok": False, "err": "blocked"}})
+        ch = W.paste_entity(g, "wooden-chest", (0, 0), catalog=CAT)
+        self.assertEqual(ch.pasted, ())
+        self.assertEqual([f.code for f in ch.findings], ["paste-failed"])
         self.assertEqual(REC.load(g.folder).rows, ())
 
-    def test_X12_Y14_a_pole_placed_joins_only_the_poles_the_layouts_wires_name(self):
+    def test_X12_Y14_a_pole_pasted_joins_only_the_poles_the_layouts_wires_name(self):
         lay = L(("p/a", "small-electric-pole", 0, 0, None, ()),
                 ("p/b", "small-electric-pole", 5, 0, None, ()),
                 wires=[WireRec("", "copper", "p/a", "p/b")])
         g = self.game(free=True, dump=F.dump(at("small-electric-pole", (5, 0)),
                                              at("small-electric-pole", (0, 4))))
-        ch = W.place(g, "small-electric-pole", (0, 0), layout=lay, catalog=CAT)
+        ch = W.paste_entity(g, "small-electric-pole", (0, 0), layout=lay, catalog=CAT)
         ops = [o for c in g.sent_of("edit") for o in F.ops_in(c)]
         self.assertEqual([(o["op"], o["name2"], o["x2"], o["y2"]) for o in ops],
                          [("wire", "small-electric-pole", 5, 0)])
@@ -415,23 +416,24 @@ class FreeActionsTest(GameCase):
         W.upgrade(g, (0, 0), "transport-belt", "fast-transport-belt")
         W.research(g, "automation")
         W.lua(g, "rcon.print(1)")
-        W.place(g, "wooden-chest", (0, 0), catalog=CAT)
+        W.paste_entity(g, "wooden-chest", (0, 0), catalog=CAT)
         W.remove(g, area="0,0,1,1", catalog=CAT)
         W.decon(g, area="0,0,1,1", catalog=CAT)
         W.carry(g, (0, 0), "coal", 1)
         rows = g.log_rows()
         self.assertEqual([r["call"] for r in rows],
                          ["turn", "recipe", "request", "wire", "cut", "upgrade", "research", "game",
-                          "place", "remove", "decon", "carry"])
+                          "paste", "remove", "decon", "carry"])
         for r in rows:
             self.assertEqual(r["tick"], 77)
             self.assertIn("args", r)
             self.assertIn("changed", r)
 
     def test_K17_every_write_call_has_its_action_word(self):
-        self.assertEqual(set(W.ACTIONS), {"paste", "place", "remove", "decon", "turn", "recipe",
+        self.assertEqual(set(W.ACTIONS), {"paste", "remove", "decon", "turn", "recipe",
                                           "request", "wire", "cut", "upgrade", "research",
                                           "carry", "game"})
+        self.assertNotIn("place", W.ACTIONS)    # X12: one entity is a form of paste
 
 
 # -- X18 robots carry items ---------------------------------------------------------------------------
@@ -462,8 +464,8 @@ class CarryTest(GameCase):
         ch = W.carry(g, (1, 1), "coal", 5)
         self.assertEqual(ch.changed, (((1, 1), "stone-furnace", "carry in", (5, 20), ("coal", 5)),))
         self.assertEqual(ch.findings, ())
-        self.assertEqual(ch.laid, ())
-        self.assertEqual(REC.load(g.folder).rows, ())       # it lays nothing (X17)
+        self.assertEqual(ch.pasted, ())
+        self.assertEqual(REC.load(g.folder).rows, ())       # it pastes nothing (X17)
         self.assertEqual(self.last_log(g)["call"], "carry")
 
     def test_X18_carry_out(self):

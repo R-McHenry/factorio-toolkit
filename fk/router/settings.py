@@ -52,7 +52,7 @@ def pose(options, cat, out):
     out.hands_allow = _hands_allow(options, scopes)
     # P2 (card 0026): undergrounds follow the named tier. One reach serves the whole call (the
     # search's ribbons), so it is the slowest tier named among the call's nets: no tunnel is
-    # longer than the tier its net is laid at reaches (``retier`` makes it that tier)
+    # longer than the tier its net is placed at reaches (``retier`` makes it that tier)
     from .tiers import named, underground_of
     belts = sorted({named(cat, options.effort.of(n, s)) for n, s in scopes} or {"transport-belt"},
                    key=cat.belt_throughput)

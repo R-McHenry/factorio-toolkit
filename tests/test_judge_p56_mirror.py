@@ -1,7 +1,7 @@
 """A design and its mirror judge alike (G26, A4; pass 56).
 
 A chest at the top feeding a chest inside a boxed module, the net's figure written on the top net
-(so on its driver; the consumer inside states none), judged "short, 0/s" though the route was laid
+(so on its driver; the consumer inside states none), judged "short, 0/s" though the route was placed
 whole, while the mirror (a chest inside giving to a chest at the top, the figure on the consumer)
 judged complete: a consumer owed no figure was no sink of the net's together test, while a driver
 owed none gives without limit. Where no consumer states a figure, the consumers take what comes.

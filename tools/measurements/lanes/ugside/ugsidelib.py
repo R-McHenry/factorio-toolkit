@@ -133,7 +133,7 @@ def run(design_path, research="none", warm=1800, nwin=4, ticks=1800, log=print, 
     with Oracle(research=research, name=name) as o:
         version = getattr(o, "version", None)
         log(f"game pid {o.proc.pid if o.proc else '?'} dir {o.dir} version {version}")
-        p = o.place(lay, design=d, table=t)
+        p = o.paste(lay, design=d, table=t)
         seen = set()
         for r in t.rows:
             if (r.port, r.role) in seen:

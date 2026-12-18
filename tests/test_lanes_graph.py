@@ -1,4 +1,4 @@
-"""The lane graph at work (SPEC F1, A4, C5): what the flow solver carries over hand-laid belts
+"""The lane graph at work (SPEC F1, A4, C5): what the flow solver carries over hand-placed belts
 (``fk.judge.flow``), and what items reach which lane (``lanes.contents``, ``lanes.reach``). The
 layouts are small rows of layout text, each entity at its origin cell.
 

@@ -3,7 +3,7 @@
 A platform's ground is foundation and empty space. A script hands it over the same way as a
 planet's: a ``Terrain``, read from a game (``fk.terrain.read``: the empty space is the blocked
 tile ``empty-space``, the surface's properties are read with it) or made here from the cells the
-script means to lay foundation on, with no game (B2: a build script reads no game).
+script means to place foundation on, with no game (B2: a build script reads no game).
 
     ground = fk.api.platform_ground(foundation_cells, box=(-40, -40, 40, 40))
     fk.api.foundation_of(ground)        # the foundation cells back
@@ -63,15 +63,15 @@ def foundation(terrain) -> frozenset:
 def with_foundation(terrain, cells) -> tuple:
     """The ground after foundation is asked on ``cells`` (a paste's footprint, K26), with no
     game: ``(terrain, islands)``. The cells a chain of cells joins to the foundation already
-    there are laid (no longer empty space); the rest are islands, which a platform never lays
-    (``fk.facts.platform.foundation_laid``, the rule the paste's ``foundation.lua`` follows).
+    there are pasted (no longer empty space); the rest are islands, which a platform never pastes
+    (``fk.facts.platform.foundation_pasted``, the rule the paste's ``foundation.lua`` follows).
     A terrain with no empty space (a planet's) comes back as it is, with no island."""
     # TEST: K26 Z7 tests/test_facts_p62_platform.py the ground the paste leaves, islands and all
     empty = empty_space(terrain)
     if not empty:
         return terrain, frozenset()
     asked = frozenset(map(tuple, cells))
-    laid, _had, islands = _platform.foundation_laid(foundation(terrain), asked)
+    pasted, _had, islands = _platform.foundation_pasted(foundation(terrain), asked)
     blocked = dict(terrain.blocked)
-    blocked[_platform.EMPTY] = empty - laid
+    blocked[_platform.EMPTY] = empty - pasted
     return dataclasses.replace(terrain, blocked=blocked), islands

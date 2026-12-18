@@ -10,9 +10,9 @@ Before the router searches, this module sorts every net into one of:
   connect (S5);
 - **keep**: the toolkit's route, judged against the net as it is now, still satisfies it (S2);
 - **carried**: no route of the toolkit's stands and the layout carries the net as it stands (the
-  player's pieces, the seeds, or nothing at all where its ports kiss): nothing is laid (S2);
+  player's pieces, the seeds, or nothing at all where its ports kiss): nothing is placed (S2);
 - **grow**: it no longer satisfies the net, or the net gained a connection (N6): the route is
-  completed around what stands, or laid again when that fails (S2);
+  completed around what stands, or placed again when that fails (S2);
 - **seeded**: the player's pieces stand and the toolkit completes the route around them (S4);
 - **fresh**: nothing stands.
 
@@ -20,7 +20,7 @@ The toolkit never moves, changes or removes a player's piece (S3). A patched pie
 (S7). A seeded piece on a shared belt is fixed for both nets (H4). A change to a host sends its
 riders through this sort again (H2).
 
-**Groups.** The router lays one route for the connections that meet at ports, whatever modules
+**Groups.** The router places one route for the connections that meet at ports, whatever modules
 they cross (J7). ``groups`` makes those wholes for one unit's worth of nets: the nets written in
 one unit (a module the script chose to route as one, M15, or the top level), joined where they
 share a port; a port two nets of the group meet at is a place on a belt, not an end; a port a
@@ -49,17 +49,17 @@ PLAYER_SHORT = "the player's own entities join the net short of its ask (S3)"
 
 SKIP, DISCARD, HELD, KEEP, GROW, SEEDED, FRESH = ("skip", "discard", "held", "keep", "grow",
                                                   "seeded", "fresh")
-#: S2: a net with no route of the toolkit's that the layout carries as it stands: nothing is laid
+#: S2: a net with no route of the toolkit's that the layout carries as it stands: nothing is placed
 CARRIED = "carried"
 #: the route record's words for it
-CARRIED_WHY = ("carried as it stands, nothing laid: every driver reaches a consumer and the "
+CARRIED_WHY = ("carried as it stands, nothing placed: every driver reaches a consumer and the "
                "judge finds the net complete")
 
 
 @dataclass(frozen=True)
 class Plan:
     """What the router is to do with each net, and the layout it starts from."""
-    layout: object                  # the standing layout with seeds laid and discards removed
+    layout: object                  # the standing layout with seeds placed and discards removed
     nets: tuple                     # ((net path, one of the words above, reason), ...)
 
     def word(self, net: str) -> str | None:
@@ -318,7 +318,7 @@ def apply_seeds(layout, design, catalog=None, names=None):
             key = f"{owner}/s{k}"
         count[net] = k + 1
         e = layout.entity(key, s.name, xy[0], xy[1], d, attrs)
-        # S7 S3: a seed where a piece the toolkit laid for the same net stands takes that piece
+        # S7 S3: a seed where a piece the toolkit placed for the same net stands takes that piece
         # over (seeding a standing piece seeds it); the toolkit's piece goes, the seed stands
         # TEST: S4 S7 tests/test_router_p39_already_routed.py seeding every standing piece of a
         #       route leaves one piece on each cell, the player's
@@ -366,7 +366,7 @@ def unhold_route(layout, net: str):
 
 def seed_pieces(layout, keys):
     """The layout with the pieces ``keys`` names made seeds (S7: patching a piece the toolkit
-    laid seeds that piece)."""
+    placed seeds that piece)."""
     return layout.with_entities(add=[layout.entities[k].with_attrs(own="player", seed="1")
                                      for k in keys])
 
@@ -392,12 +392,12 @@ def direct_plan(design, layout, table, options, units=(), catalog=None, unit=Non
     ``unroute``/``hold`` and kissing ends. A net none of whose standing pieces is the toolkit's
     (nothing of its own stands, or only the player's seeds) is read as it stands by the same test
     ``plan`` makes (``_as_it_stands``: carried, held, the S3 short-player rule), ``judge_for``
-    giving the judge's call on the layout with the seeds laid; every other net is routed directly,
+    giving the judge's call on the layout with the seeds placed; every other net is routed directly,
     its toolkit pieces discarded (``SEEDED`` when player/seed pieces stand on it, else
     ``FRESH``). Reuse of the toolkit's standing routes (``KEEP``/``GROW``) is the build script's
     to ask for via ``plan_routes`` (S2)."""
     # TEST: S2 tests/test_router_p65_carried_unplanned.py a net a Literal belt carries is carried
-    #       without a plan, nothing laid; a net whose toolkit route stands is laid fresh
+    #       without a plan, nothing placed; a net whose toolkit route stands is placed fresh
     every = groups(design, layout, table, units)
     names = {p: g.name for g in every for p in g.parts}
     gs = [g for g in every if unit is None or g.unit == unit]
@@ -450,21 +450,21 @@ def _as_it_stands(g, n, route, judge_net, cache) -> tuple:
     at all, or the player's seeds alone; for a held net, none at all), read by the judge on the
     layout as it stands (S2, S3, S4, S5): ``plan`` and ``direct_plan`` share it."""
     if g.hold:
-        # the player's own entities may already carry it: then hold lays nothing (S5)
+        # the player's own entities may already carry it: then hold places nothing (S5)
         # TEST: S5 a held net the player's entities already join gets no route piece
         if _judge_connects(judge_net, n, cache):
             return (HELD, "held: the player's own entities carry the net (S5)")
-        return (FRESH, "hold with nothing standing: laid, then the player's")
+        return (FRESH, "hold with nothing standing: placed, then the player's")
     if route:
         # S4 S2: the seeds alone, read as they stand
         # TEST: S4 tests/test_router_p39_already_routed.py every piece of a net seeded:
-        #       carried, nothing laid, never refused on width
+        #       carried, nothing placed, never refused on width
         if _carried(judge_net, n, cache):
             return (CARRIED, CARRIED_WHY.replace("stands,", "stands by the player's seeds,")
                     + " (S2, S4)")
         return (SEEDED, "the player's pieces stand; the route is completed around them (S4)")
     # S2 S3: a net the player's own entities (a Literal's inserters and belts) carry, or nothing
-    # at all (its ports kiss, G14), is carried as it stands: nothing is laid
+    # at all (its ports kiss, G14), is carried as it stands: nothing is placed
     # TEST: S3 N1 a net the player's own inserter carries at its ask gets no route piece
     if g.kissed and not g.conns:
         # J7 G14: every end kisses another (a group cut at a unit's boundary too, which the
@@ -486,20 +486,20 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
     call for one net, ``judge_net(name) -> Judged``: a standing route is kept only when the judge
     says it connects, leaks nothing and meets the net's current asks (S2). ``judge_for``, where
     given, makes that call for a layout (``judge_for(layout) -> judge_net``) and is used in its
-    place on the layout the plan sorts: the standing layout with the seeds laid, so a net the
+    place on the layout the plan sorts: the standing layout with the seeds placed, so a net the
     player's seeds or held pieces carry is read as they carry it (S4, S5). ``unit`` limits the
     sort to the nets written in that unit (the others are not in the plan). None, or a judge that
     cannot answer (``NotImplementedError``), sends every standing route to be grown: the router
-    judges what it grows as it judges what it lays.
+    judges what it grows as it judges what it places.
 
-    **Carried as it stands** (S2): before anything is laid for a net with no route of the
+    **Carried as it stands** (S2): before anything is placed for a net with no route of the
     toolkit's standing, the judge reads it on that layout: first by the loosest reach (every
     driver reaches some consumer and every consumer is reached by some driver: each input lane
     joined to an output lane), then as it grades the net (its own reach, no leak, its asks met).
-    Where both hold the net is ``CARRIED``: nothing is laid for it, its route record says so,
+    Where both hold the net is ``CARRIED``: nothing is placed for it, its route record says so,
     and it is never searched (so never failed for want of a way, nor refused on width). The
     player's pieces, the seeds or nothing at all (ports that kiss, G14) may carry it."""
-    # TEST: S2 a route that no longer satisfies its net is grown or laid again
+    # TEST: S2 a route that no longer satisfies its net is grown or placed again
     # TEST: S3 no call of the toolkit moves, changes or removes an entity with own=player
     # TEST: S5 a held route is completed only when it does not connect
     # TEST: S6 a skipped net's pieces are the same before and after
@@ -540,7 +540,7 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
                 continue
             # S5 S2: the held route read as it stands, the player's seeds with it
             # TEST: S5 tests/test_router_p39_already_routed.py a held route the seeds join to new
-            #       drivers, complete as it stands, is held with nothing laid
+            #       drivers, complete as it stands, is held with nothing placed
             ok = _judge(judge_net, n, judged_cache)
             out[n] = (HELD, f"held (S5): {CARRIED_WHY}") if ok else \
                 (SEEDED, "held route does not connect (S5)")
@@ -555,7 +555,7 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
         else:
             out[n] = (GROW, "the standing route no longer satisfies the net (S2)"
                       if ok is False else "the standing route is not judged: grown (S2)")
-    # H2: a rider whose pieces stand on a host that is laid again is sorted again (whether its
+    # H2: a rider whose pieces stand on a host that is placed again is sorted again (whether its
     # pieces still stand is the router's placement question, ``again._riders_kept``)
     for g in gs:
         w, _why = out[g.name]
@@ -564,13 +564,13 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
         for e in lay.route_of(g.name):
             host = e.attr("host")
             if host and out.get(host, (KEEP,))[0] not in (KEEP, HELD, SKIP, CARRIED):
-                out[g.name] = (GROW, f"its pieces stand on {host}'s, which is laid again (H2)")
+                out[g.name] = (GROW, f"its pieces stand on {host}'s, which is placed again (H2)")
                 break
     # U1 F1 (pass 43): a piece two nets share (a lane pair's belt, ``a|b``) is both nets'. Where
-    # one of them is laid again and the other would be kept, the kept one is grown with it from
+    # one of them is placed again and the other would be kept, the kept one is grown with it from
     # what stands (the two go to the search as one pair job, each patched with its pieces), so
-    # laying the one again never takes away the other's pieces
-    # TEST: U1 tests/test_router_p43_pair_rebuild.py a warm rebuild that lays one lane of a pair
+    # placing the one again never takes away the other's pieces
+    # TEST: U1 tests/test_router_p43_pair_rebuild.py a warm rebuild that places one lane of a pair
     #       again keeps the other lane's pieces and routes it
     import re
     again = {n for n, (w, _y) in out.items() if w in (GROW, FRESH, SEEDED)}
@@ -587,7 +587,7 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
                               if m and m != g.name and m in again), None)
                 if other is not None:
                     out[g.name] = (GROW, f"its pieces on the belt it shares with {other}, which is "
-                                         "laid again, are grown with it (U1)")
+                                         "placed again, are grown with it (U1)")
                     again.add(g.name)
                     moved = True
                     break

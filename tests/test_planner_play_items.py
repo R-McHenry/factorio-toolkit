@@ -90,7 +90,7 @@ class OnSurface(unittest.TestCase):
         self.assertEqual((other.surface, g.surface), ("vulcanus", "nauvis"))
         self.assertIs(pplay.on_surface(g, None), g)
 
-    def test_K26_K16_what_was_laid_elsewhere_is_read_there_for_built(self):
+    def test_K26_K16_what_was_pasted_elsewhere_is_read_there_for_built(self):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp, True)
         with open(os.path.join(tmp, "a.fkp"), "w") as f:
@@ -127,7 +127,7 @@ class PlatformFoundation(unittest.TestCase):
 
     def test_K26_a_paste_on_a_platform_sends_its_cells_for_foundation_first(self):
         replies = {"other": lambda code: json.dumps(
-            {"platform": True, "had": 0, "laid": 0, "ghosts": 9, "island": []}
+            {"platform": True, "had": 0, "pasted": 0, "ghosts": 9, "island": []}
             if "space-platform-foundation" in code else {}),
             "paste": {"built": 1, "revived": 0, "failed": 0, "filled": 0, "marked": [],
                       "refused": [], "unbuilt": [], "cliffs": [], "landfill": []}}
@@ -150,7 +150,7 @@ class PlatformFoundation(unittest.TestCase):
 
     def test_K26_an_island_is_a_warning_that_names_its_cells(self):
         replies = {"other": lambda code: json.dumps(
-            {"platform": True, "had": 0, "laid": 0, "ghosts": 0, "island": [[29, 29], [30, 29]]}
+            {"platform": True, "had": 0, "pasted": 0, "ghosts": 0, "island": [[29, 29], [30, 29]]}
             if "space-platform-foundation" in code else {}),
             "paste": {"built": 0, "revived": 0, "failed": 0, "filled": 0, "marked": [],
                       "refused": [], "unbuilt": [], "cliffs": [], "landfill": []}}
@@ -304,7 +304,7 @@ class Live(unittest.TestCase):
             "rcon.print(game.get_surface('nauvis').find_entity('rocket-silo', {-9, 0})"
             ".rocket_parts)").strip(), "0")                    # the rocket is spent
 
-    def test_K26_a_platform_paste_lays_foundation_and_is_built_from_the_hub(self):
+    def test_K26_a_platform_paste_pastes_foundation_and_is_built_from_the_hub(self):
         self.silo()
         self.write("asm.fkp", "fkp 3 asm\ne a assembling-machine-1 0,0\n")
         self.write("give.lua", "game.forces.player.platforms[1].hub.get_inventory("

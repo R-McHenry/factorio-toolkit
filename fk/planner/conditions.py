@@ -21,7 +21,7 @@ Each test keeps what the game read at its last look, for the line a statement ne
     ghosts [NAME] OP N    ghosts, of NAME or all
     research TECH         the technology is researched
     done NAME             the named action has acted
-    built NAME            what the named action laid is no longer a ghost, and nothing it
+    built NAME            what the named action pasted is no longer a ghost, and nothing it
                           ordered out still stands, and nothing it marked for upgrade
                           still stands as it was, and each piece it turned where it stood
                           stands facing the paste's way

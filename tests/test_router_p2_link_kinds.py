@@ -3,7 +3,7 @@ flow (P2).
 
 A chest beside an assembler is joined by one inserter and no belt (the link move). The link's
 hands were the route's own hand (the fast inserter) whatever ``Effort.inserters`` named: with
-``("inserter",)`` fast ones were laid, and with plain and long kinds only the long hand was
+``("inserter",)`` fast ones were placed, and with plain and long kinds only the long hand was
 tried, which does not fit a one-tile gap, so the nets went unrouted. No game.
 """
 import os

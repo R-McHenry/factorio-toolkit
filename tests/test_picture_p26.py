@@ -363,7 +363,7 @@ class Drawn(unittest.TestCase):
         self.assertTrue(st["paused"])
 
     def test_V3_a_tree_where_the_layout_builds_is_left_out(self):
-        """V3: with a terrain file, a tree off the layout is laid and one on a cell the layout
+        """V3: with a terrain file, a tree off the layout is placed and one on a cell the layout
         builds on is left out."""
         from fk.terrain import Terrain
         t = Terrain("nauvis", (-10, -10, 10, 10), blocked={}, resources={},

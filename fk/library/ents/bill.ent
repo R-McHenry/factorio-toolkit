@@ -1,5 +1,5 @@
 # the bill (a constant combinator), its negation (an arithmetic combinator), and two deciders:
-# `go` while the stock covers the bill, `short` while it does not. Combinators face north
+# `go` while the stock meets the bill, `short` while it does not. Combinators face north
 # (input south, output north); a 1x2 entity's origin is its lower cell (G11).
 k: constant-combinator 0,0
 neg: arithmetic-combinator 1,0 N

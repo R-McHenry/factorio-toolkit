@@ -8,7 +8,7 @@ red circuits on ``out``'s belt are ``rc``'s leak (the judge is right; nothing in
 
 The router reads the standing layout with the judge's lane graph (``lanes.lane_stops``): ``out``'s
 drivers reach only the right lane of its start belt, another net reaches the left, and no other
-net is laid from that belt; so ``out`` starts on its own lane, and its route stops the other. The
+net is placed from that belt; so ``out`` starts on its own lane, and its route stops the other. The
 form with fewest pieces is the start tile itself as an underground exit fed from its side
 (nothing behind it): its closed side blocks the left lane, the right goes on (F1; measured on
 2.1.27, tools/measurements/lanes/ugside). A lone exit is no unpaired tunnel to the search's
@@ -51,7 +51,7 @@ class LaneStop(unittest.TestCase):
 
 
 class Reading(unittest.TestCase):
-    """The stop is read from the standing layout, before anything is laid."""
+    """The stop is read from the standing layout, before anything is placed."""
 
     def test_F1_lane_stops_names_out_on_the_right_lane(self):
         from fk.judge import carriers as carriersmod

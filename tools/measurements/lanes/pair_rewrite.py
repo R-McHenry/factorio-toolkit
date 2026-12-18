@@ -13,7 +13,7 @@ The rules it follows (the owner's, pass 37):
   a whole belt: written ``in x``. Before the pass the language could not tell its two lanes
   apart (every net naming it took both, and nets meeting at it joined), so every same-item pair
   port is one net's; a doubtful one (its net's drivers are several one-item lines, which the
-  router laid lane by lane, pass 18) is marked for the owner and still written as a whole belt,
+  router placed lane by lane, pass 18) is marked for the owner and still written as a whole belt,
   the reading that keeps the elaborated nets as they route today.
 - A port ``a | b`` of two items is two ports on one edge, a lane each, named in lane order:
   ``port fe_in, cu_in: in iron-plate | copper-plate``. The names come from the items (or the
@@ -138,7 +138,7 @@ LANE_SPLIT = {}
 
 
 def lane_split(folder):
-    """{design: {net laid as `net=g|g` in some round's layout}} from a corpus run's layouts."""
+    """{design: {net placed as `net=g|g` in some round's layout}} from a corpus run's layouts."""
     out = {}
     for f in os.listdir(folder):
         if not f.endswith(".fkp"):
@@ -264,11 +264,11 @@ def main():
                                 if any(c[0] in r["paths"] for c in d.nets[n]["conns"])})
             doubt = ""
             if kind[line] == "whole":
-                # a net laid lane by lane today (the router's `g|g`, pass 18: several one-item
+                # a net placed lane by lane today (the router's `g|g`, pass 18: several one-item
                 # lines kept a lane each): the player may have meant a net a lane
                 split = [j for j in nets_here if j in LANE_SPLIT.get(design_name, ())]
                 if split:
-                    doubt = (f"net {', '.join(split[:3])} is laid lane by lane today (`net="
+                    doubt = (f"net {', '.join(split[:3])} is placed lane by lane today (`net="
                              f"{split[0]}|{split[0]}`): a net a lane was a possible reading")
             sort_rows.append((design_name, line, r["name"], kind[line],
                               d.lines[line - 1].strip(), nets_here, doubt,

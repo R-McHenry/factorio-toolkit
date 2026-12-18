@@ -152,8 +152,8 @@ def _hands_cut(row, cut, lg):
 
 
 def _occupied(lg, cell):
-    """The entity on ``cell`` unless it is a route piece the toolkit laid (those are free for
-    a bound: the router may lay them elsewhere)."""
+    """The entity on ``cell`` unless it is a route piece the toolkit placed (those are free for
+    a bound: the router may place them elsewhere)."""
     e = lg.flat.layout.at(lg.catalog, cell)
     if e is None:
         return None
@@ -186,8 +186,8 @@ def _port_capacity(lg, flat_net, conn):
         if e is None or cat.kind(e.name) not in ("transport-belt", "underground-belt", "splitter"):
             return None
         if e.owned_by != PLAYER:
-            # J3 J4: a belt the toolkit laid is no stated bound: another tier may stand there
-            # (whether the toolkit may lay it is a setting, P2)
+            # J3 J4: a belt the toolkit placed is no stated bound: another tier may stand there
+            # (whether the toolkit may place it is a setting, P2)
             return None
         lane = rates.belt_lane_rate(e.name, cat)
         return lane if conn.lane else 2 * lane
@@ -263,7 +263,7 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
     if route_rec is not None and route_rec.state == FAILED and not failed:
         return ""
     # J3 P2: a faster tier and a second belt are each a setting; say every one of them that is
-    # off and would carry more than the belt the toolkit may lay
+    # off and would carry more than the belt the toolkit may place
     # (card 0026: the belt is the one tier the script named for the net, the lowest unnamed; a
     # faster one existing in the catalog is the setting that is off)
     tier = getattr(effort, "tier", "") or "transport-belt"
@@ -274,7 +274,7 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
                  for t in ("fast-transport-belt", "express-transport-belt",
                            "turbo-transport-belt"))
     if asked > belt:
-        # P2 (card 0033): the router lays exactly the tier named, slower than what stands or not;
+        # P2 (card 0033): the router places exactly the tier named, slower than what stands or not;
         # a net that tier leaves short is said plainly, with the figures
         # TEST: P2 tests/test_router_p40_tier_floor.py a net named slower than it stands, short
         stands = _stands_at(lg, flat_net, cat)

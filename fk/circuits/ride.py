@@ -1,6 +1,6 @@
 """Circuit wires carried on the power poles that stand in a layout (Y9, Y18; NOTES pass 33).
 
-``lay_wires(..., ride=...)`` hands a wire here. The wire is laid over a graph whose nodes are its
+``place_wires(..., ride=...)`` hands a wire here. The wire is placed over a graph whose nodes are its
 own ends and every power pole of the layout (an electric pole a wire does not own, Y13), two
 nodes joined when they are within circuit reach of each other (the lesser of the two kinds'
 ``circuit_reach``, read from the game: 7.5 small, 9 medium, 32 big, 18 substation; Q9). The
@@ -11,7 +11,7 @@ expanded to its path, cycles cut, branches that end at no terminal pruned). Cost
 length, ties by the number of segments, so an end enters at the pole nearest it and two ends in
 reach of each other are joined directly.
 
-Only where the graph leaves terminals apart are wire-only poles laid, as ``lay_wires`` lays
+Only where the graph leaves terminals apart are wire-only poles placed, as ``place_wires`` places
 them (owned ``=<wire path>``, on free cells, no copper): parts are joined one at a time, the
 nearest first, each by the chain with the fewest new poles; a power pole is a free step on it.
 
@@ -19,7 +19,7 @@ One colour, one network (Y3, Y7): a pole that carries a red wire carries no seco
 because the game would join the two into one network and each wire's readers would read the
 other's drivers. A riding wire does not use a pole another wire of its colour rides or ends on
 (it goes round, or on poles of its own); a span that names such a pole is a finding and the wire
-is not laid (Y10). ``merges`` reads any layout for two wire nets of one colour joined by a row.
+is not placed (Y10). ``merges`` reads any layout for two wire nets of one colour joined by a row.
 """
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def power_poles(layout, *, power=None, network=None, serving=None, catalog=None)
     ``power`` (the pole's ``power`` attribute, else ``"0"``, M26), or those of the electric
     network the pole ``network`` stands on (joined by the layout's copper rows, Q6), or those
     whose supply area holds a cell of an entity of the instance ``serving`` or below it (Q4).
-    Given together, a pole must meet each. What a script gives ``lay_wires(span=...)``."""
+    Given together, a pole must meet each. What a script gives ``place_wires(span=...)``."""
     from ..facts import catalog as _catalog
     cat = catalog or _catalog.Catalog.load()
     ents = layout.entities
@@ -158,7 +158,7 @@ def merges(layout, *, written=()) -> tuple:
                            f"{', '.join(n[1] for n in shared[:4])}"
                            f"{' ...' if len(shared) > 4 else ''}: the game makes them one "
                            "network, so each one's readers see the others' drivers",
-                           step="lay_wires",
+                           step="place_wires",
                            advice="give one of them the other colour in source, or keep them "
                                   "on different poles"))
     return tuple(out)
@@ -281,14 +281,14 @@ def ride_one(net, ends, ents, layout, cat, pole, spots, riders, span, taken, end
     ``Finding``. ``ends`` the wire's ends (WireEnd), ``ents`` their entities; ``riders`` the power
     poles it may use [(key, entity)], in natural order; ``span`` pole keys it must reach;
     ``taken`` {pole key: other wire} of poles a wire of its colour already carries."""
-    from .lay import HOP_PAD
+    from .place import HOP_PAD
     busy = sorted({k for k in span if k in taken}, key=A.natkey)
     if busy:
         return Finding("wire-pole-taken", net.path,
                        f"{net.colour} wire {taken[busy[0]]} already rides "
                        f"{', '.join(busy[:4])}{' ...' if len(busy) > 4 else ''}: two wires of one "
                        "colour on one pole are one network in the game (Y3), so the span is not "
-                       "laid", line=net.line or None, step="lay_wires",
+                       "placed", line=net.line or None, step="place_wires",
                        advice="give one of the wires the other colour in source")
     end_keys = {e.entity for e in ends}
     nodes = [(end_text(e.entity, e.connector), A.entity_centre2(layout, x, cat),
@@ -308,7 +308,7 @@ def ride_one(net, ends, ents, layout, cat, pole, spots, riders, span, taken, end
     tree = parts = None
     if span:
         # a spanned wire keeps to its span's poles where they join it (a network's, a power
-        # net's, a module's), so it covers that and no more; others only where they do not
+        # net's, a module's), so it serves that and no more; others only where they do not
         own = set(terms)
         sub = {i: [(j, w) for j, w in nb if j in own] for i, nb in adj.items() if i in own}
         tree = _steiner(len(nodes), sub, terms)
@@ -340,7 +340,7 @@ def ride_one(net, ends, ents, layout, cat, pole, spots, riders, span, taken, end
             return Finding("wire-too-far", net.path,
                            f"{nodes[i][0]} to {nodes[j][0]} is {d:.1f} cells; no chain of power "
                            "poles joins them and no chain of new poles on free cells does",
-                           line=net.line or None, step="lay_wires",
+                           line=net.line or None, step="place_wires",
                            advice="move them closer, or leave room for a pole between")
         links.extend(zip(path, path[1:]))
         parts[0] = home | parts[pi]
@@ -358,9 +358,9 @@ def ride_one(net, ends, ents, layout, cat, pole, spots, riders, span, taken, end
 def _bridge(net, layout, cat, pole, spots, mine, new_ents, nodes, home, part, i, j, pad):
     """The chain joining ``home`` to ``part``: the texts of its nodes in order (a node of home
     first, one of part last) with the fewest new poles, then the fewest steps, then the shortest; a node of the
-    graph (an end, a power pole) and a pole laid for this wire are free steps. The new poles are
+    graph (an end, a power pole) and a pole placed for this wire are free steps. The new poles are
     added to ``new_ents`` and taken in ``spots``; None when no chain is found."""
-    from .lay import _commit
+    from .place import _commit
     rn = cat.circuit_reach(pole)
     psize = cat.size(pole)
     lean = A.centre2_at(cat, pole, (0, 0), 0)

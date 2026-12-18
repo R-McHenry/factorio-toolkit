@@ -123,7 +123,7 @@ def _carried_key(car, plan, unit, nets, records):
 def prepare(design, layout, table, unit: str, nets, records, options, catalog=None, plan=None,
             units=()) -> Prepared:
     """The call for ``nets`` (group names) of one unit, made ready and keyed (U2). The search runs
-    in the frame ``_frame_of`` names; ``Prepared.key`` covers everything it reads."""
+    in the frame ``_frame_of`` names; ``Prepared.key`` holds everything it reads."""
     if catalog is None:
         from ..facts.catalog import Catalog
         catalog = Catalog.load()
@@ -218,7 +218,7 @@ def _finding_unframed(f, t):
 
 class _Stopped(Exception):
     """The stop request answered true between nets (B6). Raised from the search's own per-net
-    hook, so what the nets laid before it were told to ``on_net`` stands; the search's answer of
+    hook, so what the nets placed before it were told to ``on_net`` stands; the search's answer of
     the stopped call is not returned."""
 
 

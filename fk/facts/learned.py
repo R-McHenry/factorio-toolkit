@@ -63,7 +63,7 @@ def load(p=None):
 
 def merge_catalog(data, ov):
     """``data`` (a catalog.json dict, with ``fluidboxes`` if any) with the overlay's entities,
-    recipes and fluid boxes laid over it. -> a new dict; ``data`` is untouched."""
+    recipes and fluid boxes placed over it. -> a new dict; ``data`` is untouched."""
     if not ov:
         return data
     out = dict(data)
@@ -89,7 +89,7 @@ FACT_SECTIONS = ("entities", "resources", "fuels", "fluids", "recipes", "modules
 
 
 def merge_facts(facts, ov):
-    """``facts`` (facts.json's dict) with the overlay's ``facts`` laid over it, section by
+    """``facts`` (facts.json's dict) with the overlay's ``facts`` placed over it, section by
     section. -> a new dict."""
     extra = (ov or {}).get("facts") or {}
     if not extra:

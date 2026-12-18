@@ -1,7 +1,7 @@
 """A paste that turns a belt where it stands, in a real game (X10, K16; pass 45).
 
 A belt pasted facing north, then pasted again facing east with ghosts: the game (2.1, the paste's
-superforced blueprint) orders the old belt out and lays the ghost turned; robots take the one and
+superforced blueprint) orders the old belt out and pastes the ghost turned; robots take the one and
 build the other. The paste lists the belt as turned, and ``when built`` holds once the belt
 stands facing east (before pass 45 it waited for ever: the same name stood on the cell again).
 A second test measures what the game does with a blueprint over a turned belt in each build

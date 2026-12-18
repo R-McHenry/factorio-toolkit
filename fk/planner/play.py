@@ -22,7 +22,7 @@ game is moved by ``fk.planner.game``; the live game is driven by the same action
 
 ``Play`` holds no game: ``look(now, read, act)`` is given ``read()`` (a ``conditions.Look``,
 without ``done`` and ``built``: the play adds those) and ``act(action)`` (performs an action,
-returns what it changed, as ``fk.game.write.Changed`` where it has ``laid``). ``play()`` drives a
+returns what it changed, as ``fk.game.write.Changed`` where it has ``pasted``). ``play()`` drives a
 ``PlannerGame`` with them.
 """
 from __future__ import annotations
@@ -67,12 +67,12 @@ class State:
     waits_on: int | None = None     # the line of the item it waits on
     fired: int = 0                  # a trigger: times it acted
     next_at: int | None = None      # a repeating trigger: when it looks again
-    laid: object = None             # the (cell, name) pairs an action laid
+    pasted: object = None           # the (cell, name) pairs an action pasted
     ordered: object = None          # the (cell, name) pairs it ordered out (still standing then)
     upgrading: object = None        # the (cell, old name) pairs a paste marked for upgrade
     turned: object = None           # the (cell, name, direction) of each piece a paste turned
-                                    # where it stood: ordered out and laid again turned
-    built: int | None = None        # when none of what it laid was a ghost any more, none of
+                                    # where it stood: ordered out and pasted again turned
+    built: int | None = None        # when none of what it pasted was a ghost any more, none of
                                     # what it ordered out still stood, every upgrade it
                                     # marked was done (the old name gone from its cell), and
                                     # every piece it turned stood facing the paste's way
@@ -93,14 +93,14 @@ class State:
 
 def unbuilt(s, look: C.Look) -> tuple:
     """What keeps an action's paste from being built at this look (K16), sorted: ``("ghost",
-    cell, name)`` for what it laid that is still a ghost, ``("ordered out", cell, name)`` for
+    cell, name)`` for what it pasted that is still a ghost, ``("ordered out", cell, name)`` for
     what it ordered out that still stands, ``("upgrade", cell, name)`` for an upgrade it marked
     whose old name still stands, ``("turned", cell, name)`` for a piece it turned where it stood
     that does not stand facing the paste's way yet. Empty: built. A turned piece keeps its name
     and its cell, so it is read by its direction, not by its name leaving the cell (X10)."""
     turned = s.turned or frozenset()
     same = frozenset((c, n) for c, n, _d in turned)
-    out = [("ghost",) + p for p in (s.laid or frozenset()) & look.ghost_cells]
+    out = [("ghost",) + p for p in (s.pasted or frozenset()) & look.ghost_cells]
     out += [("ordered out",) + p for p in ((s.ordered or frozenset()) - same)
             & look.standing_cells]
     out += [("upgrade",) + p for p in (s.upgrading or frozenset()) & look.standing_cells]
@@ -268,7 +268,7 @@ class Play:
         """The look with the play's own: which named actions are done and which are built."""
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None \
-                    and s.laid is not None:
+                    and s.pasted is not None:
                 s.holding = unbuilt(s, look)
                 if s.holding:
                     continue
@@ -308,12 +308,12 @@ class Play:
         return earlier
 
     def pending_built(self) -> frozenset:
-        """The (cell, name) pairs of what actions laid that is not known to be built yet: a
+        """The (cell, name) pairs of what actions pasted that is not known to be built yet: a
         driver reads these cells for ghosts."""
         out = set()
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None:
-                out |= (s.laid or frozenset()) | (s.ordered or frozenset()) | (
+                out |= (s.pasted or frozenset()) | (s.ordered or frozenset()) | (
                     s.upgrading or frozenset()) | frozenset(
                     (c, n) for c, n, _d in (s.turned or frozenset()))
         return frozenset(out)
@@ -380,8 +380,8 @@ class Play:
         if a.word in VIEW_WORDS:
             self._views.append(ViewRow(now, a.line, a.text, res))
         else:
-            laid = getattr(res, "laid", None)
-            s.laid = frozenset((tuple(c), n) for c, n, *_k in laid) if laid else frozenset()
+            pasted = getattr(res, "pasted", None)
+            s.pasted = frozenset((tuple(c), n) for c, n, *_k in pasted) if pasted else frozenset()
             ordered = getattr(res, "ordered", None)
             s.ordered = frozenset((tuple(c), n) for c, n in ordered) if ordered else frozenset()
             # a paste over an entity of the same group (assembling-machine-2 over -1) only marks
@@ -393,10 +393,10 @@ class Play:
             turned = getattr(res, "turned", None)
             s.turned = frozenset((tuple(c), n, int(d)) for c, n, _f, d in turned) if turned \
                 else frozenset()
-            # what an action laid on another surface is read there (K26)
+            # what an action pasted on another surface is read there (K26)
             surface = split_on(a.word, a.args)[1]
             if surface:
-                s.laid, s.ordered = _tag(s.laid, surface), _tag(s.ordered, surface)
+                s.pasted, s.ordered = _tag(s.pasted, surface), _tag(s.ordered, surface)
                 s.upgrading, s.turned = _tag(s.upgrading, surface), _tag(s.turned, surface)
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
                             now, res)
@@ -424,8 +424,8 @@ class Play:
                 continue
             out.append({"place": list(s.place), "started": s.started, "done": s.done,
                         "fired": s.fired, "next_at": s.next_at, "built": s.built,
-                        "laid": None if s.laid is None else sorted(
-                            [list(c), n] for c, n in s.laid),
+                        "pasted": None if s.pasted is None else sorted(
+                            [list(c), n] for c, n in s.pasted),
                         "ordered": None if s.ordered is None else sorted(
                             [list(c), n] for c, n in s.ordered),
                         "upgrading": None if s.upgrading is None else sorted(
@@ -445,8 +445,8 @@ class Play:
                 continue
             s.started, s.done, s.fired = e["started"], e["done"], e.get("fired", 0)
             s.next_at, s.built = e.get("next_at"), e.get("built")
-            lid = e.get("laid")
-            s.laid = None if lid is None else frozenset((tuple(c), n) for c, n in lid)
+            pd = e.get("pasted")
+            s.pasted = None if pd is None else frozenset((tuple(c), n) for c, n in pd)
             od = e.get("ordered")
             s.ordered = None if od is None else frozenset((tuple(c), n) for c, n in od)
             up = e.get("upgrading")
@@ -591,7 +591,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         raise Misuse(bad[0], advice=f"write: {bad[1]}")
     unknown = _plan.unknown_names(w, args)
     if unknown:
-        raise Misuse(f"nothing in the game is named {unknown[0]!r}")
+        raise Misuse(_plan.no_such(w, args, unknown[0]))
     args, surface = split_on(w, args)
     game = on_surface(game, surface)
 
@@ -600,34 +600,36 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
 
     def at(k=1, default=(0, 0)):
         return _cell(args[k]) if len(args) > k and args[k].startswith("@") else default
+    if w == "paste" and _plan.pastes_entity(args):
+        # paste NAME @X,Y [DIR] [force]: one entity (X12); `force` as for a layout's paste
+        pa = [v for v in args if v not in ("force", "--force")]
+        return gwrite.paste_entity(game, pa[0], _cell(pa[1]),
+                                   _plan.dir_of(pa[2]) if len(pa) > 2 else 0,      # K30
+                                   forced=len(pa) < len(args))
     if w == "paste":
         from ..layout import load
         x, y = at()
-        # `ghosts` after the place: robots build it (X10); without it the planner builds at once.
-        # `force` (`--force` as a command): a forced paste, the game asked for the ground (X10)
+        # `ghosts` after the cell: robots construct it (X10); without it the planner builds at
+        # once. `force` (`--force` as a command): a forced paste, the game asked for the ground
+        # (X10)
         return gwrite.paste(game, load(path(args[0])), (x, y, 0), name=a.name or "",
                             ghosts=True if "ghosts" in args[1:] else None,
                             forced=bool({"force", "--force"} & set(args[1:])))
-    if w == "place":
-        pa = [v for v in args if v not in ("force", "--force")]     # `force` as for a paste
-        return gwrite.place(game, pa[0], _cell(pa[1]),
-                            _plan.dir_of(pa[2]) if len(pa) > 2 else 0,      # K30
-                            forced=len(pa) < len(args))
     if w == "remove":
         if args[0] == "--dropped":
-            # what the record has laid that this layout (pasted at @X,Y) no longer holds (X11):
+            # what the record has pasted that this layout (pasted at @X,Y) no longer holds (X11):
             # the pieces of an earlier stage the new one leaves out
             from ..layout import load
             x, y = at(2)
             lay = load(path(args[1]))
-            # `--of PREFIX`: only what pastes named PREFIX... laid (one track of a plan)
+            # `--of PREFIX`: only what pastes named PREFIX... pasted (one track of a plan)
             of = args[args.index("--of") + 1] if "--of" in args else None
             return gwrite.remove(game, dropped_from=lay,
                                  at=(x, y, 0), of=of)
         return gwrite.remove(game, area=_area(args[0]))
     if w == "decon":
         if args[0] == "--dropped":
-            # the robot way of `remove --dropped`: what the record has laid that this layout no
+            # the robot way of `remove --dropped`: what the record has pasted that this layout no
             # longer holds is ordered out, and robots take it to storage (X11)
             from ..layout import load
             x, y = at(2)
@@ -713,7 +715,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
 
 
 def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
-    """A ``Look`` from a sample and, for what actions laid and is not built yet, the ghosts at
+    """A ``Look`` from a sample and, for what actions pasted and is not built yet, the ghosts at
     those cells."""
     ghosts, standing, facing = frozenset(), frozenset(), frozenset()
     pend = play_.pending_built()

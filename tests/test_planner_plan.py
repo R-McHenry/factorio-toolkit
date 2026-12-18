@@ -102,8 +102,8 @@ class BlockTest(unittest.TestCase):
 
 class ActionTest(unittest.TestCase):
     def test_K3_every_action_word_is_an_action(self):
-        """paste, place, remove, decon, game, save, speed, stop and warn each parse as an action."""
-        lines = {"paste": "paste a.fkp @0,0", "place": "place a.fkp @0,0", "remove": "remove 0,0,3,3",
+        """paste, remove, decon, game, save, speed, stop and warn each parse as an action."""
+        lines = {"paste": "paste a.fkp @0,0", "remove": "remove 0,0,3,3",
                  "decon": "decon 0,0,3,3", "game": "game research automation", "save": "save s1",
                  "speed": "speed 10", "stop": 'stop "done"', "warn": 'warn "look"'}
         for word, line in lines.items():
@@ -238,17 +238,26 @@ class EndAndFromTest(unittest.TestCase):
 
 
 class LayoutAndNamesTest(unittest.TestCase):
-    def test_K15_paste_and_place_take_a_layout_file(self):
-        """paste and place take a layout file; without one they are refused with the form."""
-        (a, b) = parse("paste out/m3.fkp @10,-4\nplace out/i7m3.fkp @0,0").body.items
+    def test_K15_paste_takes_a_layout_file_or_an_entity(self):
+        """paste takes a layout file, or one entity's name and a cell (X12); without either it
+        is refused with both forms."""
+        (a, b) = parse("paste out/m3.fkp @10,-4\npaste iron-chest @0,0").body.items
         self.assertEqual((a.word, a.args), ("paste", ("out/m3.fkp", "@10,-4")))
-        self.assertEqual((b.word, b.args[0]), ("place", "out/i7m3.fkp"))
+        self.assertEqual((b.word, b.args), ("paste", ("iron-chest", "@0,0")))
+        self.assertEqual((P.pastes_entity(a.args), P.pastes_entity(b.args)), (False, True))
         e = refused(self, "paste")
-        self.assertIn("takes a layout file", str(e))
-        self.assertIn("paste FILE @X,Y", e.advice)
-        e = refused(self, "place")                  # K15, X12: a place is one entity at a cell
-        self.assertIn("takes an entity name", str(e))
-        self.assertIn("place NAME @X,Y", e.advice)
+        self.assertIn("takes a layout file, or an entity's name and a cell", str(e))
+        self.assertEqual(e.advice, "paste FILE [@X,Y] [ghosts] [force]  or  "
+                                   "paste NAME @X,Y [DIR] [force]")
+
+    def test_X12_a_line_that_starts_with_place_is_refused_with_the_paste_to_write(self):
+        """place is no action word: placing is done in a design, and the line says the paste."""
+        self.assertNotIn("place", P.ACTION_WORDS)
+        for text in ("place iron-chest @1,1", "a: place iron-chest @1,1",
+                     "on t when time >= 1m do place iron-chest @1,1"):
+            e = refused(self, text)
+            self.assertEqual(e.msg, "place is done in a design; in the game an entity is pasted")
+            self.assertEqual(e.advice, "paste NAME @X,Y [DIR]")
 
     def test_K16_an_action_may_be_given_a_name(self):
         """`NAME: ACTION` names the action; a name is used once, triggers included."""

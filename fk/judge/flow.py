@@ -1,4 +1,4 @@
-"""What a net's laid carriers can carry (A1, A4, A6, H1).
+"""What a net's placed carriers can carry (A1, A4, A6, H1).
 
 Two figures for each connection, both capacities and neither a prediction (A1):
 

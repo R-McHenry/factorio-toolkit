@@ -7,7 +7,7 @@ Starts a private planner game (``fk.planner.game``) under ``.game/pumprule-*``; 
 the planner's scenario, none registered here; one RCON call per shape, each well under five
 seconds.
 
-Water shapes are laid with ``set_tiles`` on the ``lab`` surface (straight shores facing each
+Water shapes are pasted with ``set_tiles`` on the ``lab`` surface (straight shores facing each
 way, outer and inner corners, one- and two-tile inlets, a one-tile pond, a one-tile island and a
 one-tile spit, a staircase shore). Round each, every cell and each of the four directions is
 tried with ``surface.can_place_entity{..., build_check_type = defines.build_check_type.manual}``
@@ -61,7 +61,7 @@ rcon.print(helpers.table_to_json{size = {p.tile_width, p.tile_height}, rules = r
   land = game.get_surface('lab').get_tile(0, 0).name})
 """
 
-#: one shape: lay ``water`` (a list of {x, y}) as tile WATER over land LAND at offset, try every
+#: one shape: paste ``water`` (a list of {x, y}) as tile WATER over land LAND at offset, try every
 #: cell of the box and each direction, print the allowed "x,y,d" (relative), then restore
 SHAPE = r"""
 local s, f = game.get_surface('lab'), game.forces['lab']
@@ -133,7 +133,7 @@ def blobs(seed: int, n: int = 3) -> dict:
 
 
 def try_shape(game, water, *, at, tile="water", land="lab-dark-1", pad=2) -> set:
-    """The (x, y, d) the game allows a pump at round ``water`` (relative cells), laid at ``at``."""
+    """The (x, y, d) the game allows a pump at round ``water`` (relative cells), pasted at ``at``."""
     xs = [c[0] for c in water]
     ys = [c[1] for c in water]
     X0, Y0, X1, Y1 = min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
@@ -243,7 +243,7 @@ def table(doc) -> dict:
     return {
         "version": doc["version"],
         "source": "read from the game over RCON in a private planner game "
-                  "(tools/read_pump_rule.py): water shapes laid with set_tiles on the lab "
+                  "(tools/read_pump_rule.py): water shapes pasted with set_tiles on the lab "
                   "surface, every cell and direction round them tried with can_place_entity and "
                   "build_check_type manual; the rule fitted per direction (cells relative to "
                   "the pump's cell that must be water, that must be land), then checked on "

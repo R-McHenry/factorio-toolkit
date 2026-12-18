@@ -47,7 +47,7 @@ class PlanTest(unittest.TestCase):
         g2 = grp("iron-plate", src=["furn"], dst=["asm"])
         g3 = grp("automation-science-pack", src=["asm"], dst=["lab"])
         pl = LM.plan([g1, g2, g3], KINDS)
-        self.assertEqual(pl.machines, ["asm", "furn", "lab"])       # the placement's order
+        self.assertEqual(pl.machines, ["asm", "furn", "lab"])       # the paste's order
         self.assertEqual(pl.drills, ["drill"])
         self.assertEqual(pl.free, ["asm", "furn"])                  # crafters a net feeds
         self.assertEqual(pl.labs, {"lab": {"automation-science-pack"}})

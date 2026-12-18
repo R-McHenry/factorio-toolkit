@@ -25,7 +25,7 @@ def main(folder):
     try:
         with open(os.path.join(HERE, "setup.lua"), encoding="utf-8") as f:
             print(game.lua(f.read()).strip(), flush=True)
-        t = terrain_from_game(game, FLOOR)       # a cliff is the cells it covers (Z1)
+        t = terrain_from_game(game, FLOOR)       # a cliff is the cells it occupies (Z1)
     finally:
         game.stop()
     write_terrain(t, os.path.join(HERE, "ground.txt"))

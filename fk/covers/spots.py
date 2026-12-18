@@ -1,11 +1,11 @@
-"""Where a cover tool may put an entity (Z5, S3, Q3).
+"""Where a cover tool may place an entity (Z5, S3, Q3).
 
 A spot is free when no entity of the layout or of the cover so far stands on its cells and none
 of its cells is one to stay off. Ties between equal spots are broken by distance from the
 targets' centroid first, which turns with the design, and then in the layout's own system (G26).
 
 Besides ``Spots`` this module holds the two small tools every cover shares: ``BoxIndex``, which
-finds the boxes near an area, and ``lazy_greedy``, which lays entities one at a time, each the
+finds the boxes near an area, and ``lazy_greedy``, which places entities one at a time, each the
 free spot of the most gain.
 """
 from __future__ import annotations
@@ -23,8 +23,8 @@ _OFFSETS = {}                 # (size, direction) -> the offsets of its cells fr
 class Spots:
     """The free cells of a layout for one cover call.
 
-    ``keep_off``: cells nothing is laid on (Z5). ``within``: a box (first and last cell) nothing
-    is laid outside of, or None.
+    ``keep_off``: cells nothing is placed on (Z5). ``within``: a box (first and last cell) nothing
+    is placed outside of, or None.
     """
 
     def __init__(self, layout, catalog, keep_off=frozenset(), within=None):
@@ -111,13 +111,13 @@ def window(box, margin):
 
 
 def lazy_greedy(spots, size, candidates, gain, pick, centre2_of, centre):
-    """Lay entities of ``size`` one at a time, each on the free spot of the most gain.
+    """Place entities of ``size`` one at a time, each on the free spot of the most gain.
 
     ``candidates``: origin cells to try. ``gain(origin)``: how much the entity there would serve
     now, an integer (serving only ever falls as the cover grows, which is what lets a stale
-    figure stand until it is looked at again). ``pick(origin)``: called when one is laid.
+    figure stand until it is looked at again). ``pick(origin)``: called when one is placed.
     ``centre2_of(origin)``: twice its centre; ``centre``: the tie-break point (``rank``).
-    Returns the origins laid, in order.
+    Returns the origins placed, in order.
     """
     heap = []
     for o in sorted(set(candidates)):
@@ -127,7 +127,7 @@ def lazy_greedy(spots, size, candidates, gain, pick, centre2_of, centre):
         if g > 0:
             heap.append((-g, rank(centre2_of(o), o, centre), o))
     heapq.heapify(heap)
-    laid = []
+    placed = []
     while heap:
         ng, rk, o = heapq.heappop(heap)
         if not spots.free(o, size):
@@ -139,9 +139,9 @@ def lazy_greedy(spots, size, candidates, gain, pick, centre2_of, centre):
             heapq.heappush(heap, (-g, rk, o))
             continue
         spots.take(o, size)
-        laid.append(o)
+        placed.append(o)
         pick(o)
-    return laid
+    return placed
 
 # TEST: Z5 no cover entity stands on a cell to stay off
 # TEST: G26 a cover of a design at turns 0-3 is the same cover turned

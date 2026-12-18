@@ -2,8 +2,8 @@
 
 The owner: "we should have default to always go around like L and not leave the box into a
 parents space, but both of those moves get named exceptions". A net written outside a boxed
-module lays nothing inside its box (``Options.cross`` names the nets that may); a net written
-inside lays nothing outside (``Options.leave`` names the ones that may). The option names are a
+module places nothing inside its box (``Options.cross`` names the nets that may); a net written
+inside places nothing outside (``Options.leave`` names the ones that may). The option names are a
 proposal. No game.
 """
 import unittest
@@ -65,7 +65,7 @@ class ShutBox(unittest.TestCase):
         self.assertEqual(in_box(r.layout, 8, 2, 12, 8), [], r.lines)
         self.assertTrue(judge(d, r.layout, t, routed=r, options=o).verdict.complete, r.lines)
 
-    def test_M14_cross_names_a_net_that_may_lay_through_the_box(self):
+    def test_M14_cross_names_a_net_that_may_place_through_the_box(self):
         d = design(WALL)
         t = asks(d)
         o = dataclasses.replace(ROUNDS[1], cross=Scoped((), nets=(("n", ("w",)),)))

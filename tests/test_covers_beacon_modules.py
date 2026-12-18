@@ -1,11 +1,11 @@
-"""A beacon laid by the beacon cover carries its modules as the game's item requests into its
+"""A beacon placed by the beacon cover carries its modules as the game's item requests into its
 module inventory, as M38's ``modules =`` writes them (Q1, M38), and the layout -> blueprint ->
 layout round trip stays exact (L4). No game."""
 import json
 import unittest
 
 from fk.asks import nominal
-from fk.covers import cover_beacons
+from fk.covers import place_beacons
 from fk.facts.catalog import Catalog
 from fk.geom import Node
 from fk.layout import Layout, dumps
@@ -25,7 +25,7 @@ def row(n=2):
 
 class CoverBeaconModulesTest(unittest.TestCase):
     def cover(self, modules=("speed-module", "speed-module@rare"), lay=None):
-        return cover_beacons(lay or row(), {"m/0": 1, "m/1": 1}, modules=modules, catalog=CAT)
+        return place_beacons(lay or row(), {"m/0": 1, "m/1": 1}, modules=modules, catalog=CAT)
 
     def test_Q1_M38_a_cover_beacon_carries_item_requests_not_a_toolkit_attribute(self):
         cov = self.cover()
@@ -48,7 +48,7 @@ class CoverBeaconModulesTest(unittest.TestCase):
                  "items": {"in_inventory": [{"inventory": 1, "stack": 1}]}}])
             self.assertNotIn("fkp", be["tags"])
 
-    def test_L4_round_trip_with_cover_beacons(self):
+    def test_L4_round_trip_with_place_beacons(self):
         lay = row()
         merged = lay.with_entities(add=self.cover(lay=lay).layout.entities.values())
         back = BP.from_blueprint(BP.encode(BP.to_blueprint(merged, CAT)), CAT)

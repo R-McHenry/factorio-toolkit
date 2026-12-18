@@ -132,7 +132,7 @@ class ApiList(unittest.TestCase):
 
     def test_B20_every_step_in_the_api_is_wrapped_by_the_run_context(self):
         steps = ("elaborate", "asks", "route", "route_unit", "route_net", "judge", "judge_unit",
-                 "judge_net", "ends", "cover_power", "cover_robots", "cover_beacons", "lay_wires",
+                 "judge_net", "ends", "place_poles", "place_roboports", "place_beacons", "place_wires",
                  "checks", "patch", "write_layout", "picture", "ratio")
         for n in steps:
             fn = getattr(api, n)
@@ -141,7 +141,7 @@ class ApiList(unittest.TestCase):
         self.assertEqual(api.judge.step_name, "judge")
 
     def test_B20_the_step_names_are_the_report_names(self):
-        for n in ("asks", "route", "judge", "checks", "lay_wires", "cover_power"):
+        for n in ("asks", "route", "judge", "checks", "place_wires", "place_poles"):
             self.assertEqual(getattr(api, n).step_name, n)
 
     def test_B21_the_api_step_is_the_plain_function_run_bare(self):

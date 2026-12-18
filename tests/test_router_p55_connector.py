@@ -7,7 +7,7 @@ within the module, it connects to a connector that is on the edge of the boundar
 case of no cell between two ports: "Alignment is only neccesary in the 0 tile gap case".
 
 Each consequence below follows from the one form, with no case written for it: one cell between
-two ports is one belt; two ports on one edge lay nothing, or are refused naming both where they
+two ports is one belt; two ports on one edge place nothing, or are refused naming both where they
 do not line up; a route may turn on the first cell outside a port; two nets on the two lanes of
 one belt cross one port as one belt each side. No game.
 """
@@ -108,9 +108,9 @@ class Connector(unittest.TestCase):
         got = pieces_at(r.layout, (6, 4))
         self.assertEqual([x[1] for x in got], ["transport-belt"], r.lines)
 
-    def test_M16_zero_gap_aligned_lays_nothing_there(self):
+    def test_M16_zero_gap_aligned_places_nothing_there(self):
         # Inner's port is Outer's port's edge (6,4)|(5,4): the part between them is carried,
-        # nothing laid for it; one belt each side of the edge, the inside's and the top's
+        # nothing placed for it; one belt each side of the edge, the inside's and the top's
         _d, r, ok = self.run_it(nested("(0, 1)", "@(0, 1, w)"))
         self.assertTrue(ok, r.lines)
         for cell in ((6, 4), (5, 4)):
@@ -131,7 +131,7 @@ class Connector(unittest.TestCase):
         # the cell outside the port (7,5) carries the route on along the corridor
         got = pieces_at(r.layout, (7, 5))
         self.assertEqual([x[1] for x in got], ["transport-belt"], r.lines)
-        # and nothing is laid in the wall (a port's straight cell out ran into it)
+        # and nothing is placed in the wall (a port's straight cell out ran into it)
         self.assertEqual([c for y in range(1, 10) for c in pieces_at(r.layout, (8, y))], [])
 
     def test_M16_F1_a_lane_pair_crosses_a_port_as_one_belt_each_side(self):

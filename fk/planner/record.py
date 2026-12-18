@@ -1,7 +1,7 @@
 """What a play records (K18-K23).
 
 The record is data, one row for each interval and one for each action; every table and line a
-player reads is made from it afterwards (K22). It covers every item and entity the game has: no
+player reads is made from it afterwards (K22). It holds every item and entity the game has: no
 list of watched names is built in (K20).
 """
 from __future__ import annotations
@@ -268,7 +268,7 @@ def _finding_text(f) -> str:
 
 def found_lines(changed) -> tuple:
     """Everything an action found (X16), as lines: its report, then each finding (what a paste
-    did not lay and why, what a call was refused), warnings among them. ``changed`` is what the
+    did not paste and why, what a call was refused), warnings among them. ``changed`` is what the
     action returned, as the play holds it or as a record's file does."""
     if changed is None or isinstance(changed, str):
         return ()

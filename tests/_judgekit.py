@@ -1,7 +1,7 @@
 """Helpers for the judge and router tests: a design from inline source, its ask table, the
-standing layout, hand-laid route pieces, a route and a judge call.
+standing layout, hand-placed route pieces, a route and a judge call.
 
-Rows of hand-laid pieces are written like layout lines without the ``e``:
+Rows of hand-placed pieces are written like layout lines without the ``e``:
 ``KEY NAME x,y [DIR] [k=v ...]`` (each entity at its origin cell, G11; directions N E S W; an
 inserter faces the side it picks from; both ends of an underground face the flow and carry
 ``ug=in`` / ``ug=out``). A row whose key starts with ``~`` is a route piece of that net.

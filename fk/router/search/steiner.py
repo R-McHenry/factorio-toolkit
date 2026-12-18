@@ -10,7 +10,7 @@ tree search any more. What is left is what the lane search, the ribbons and the 
 - ``Grid``: blocked tiles, the tiles a foreign belt points into, the hidden spans of foreign
   undergrounds per axis, and the soft prices of a negotiation round (``route._Bounded`` is the
   subclass every search gets).
-- ``COSTS``: the default prices (``route --cost`` lays its own over a copy,
+- ``COSTS``: the default prices (``route --cost`` places its own over a copy,
   ``routesettings.RouteCtx.costs``); ``carry_on``; ``IMPROVE``, the reroute rounds of a tree.
 - ``split_tiles`` and the plan entities ``_ent`` and ``_tap_ent``.
 - the native kernel's door (``fkroute``): ``native_on``, ``_native_grid``, ``_kernel_version``,
@@ -42,24 +42,24 @@ COSTS = {"belt": 1.0, "turn": 0.6, "ug": 6.0, "split": 3.0, "tap": 2.0, "long_ta
          # 4.1 (Rory 11-23: inserters are carriers like belts, priced and rated in the search):
          # ``carry`` an inserter that carries the net from one hold tile to the next (a belt, or a
          # chest where that is cheaper: ``chest``), None: the search has no such move.
-         # ``carry_rate`` what one of them passes, items/s; a move is laid ``ceil(flow / rate)``
-         # wide, ``carry_max`` at most; ``carry_name`` the inserter laid
+         # ``carry_rate`` what one of them passes, items/s; a move is placed ``ceil(flow / rate)``
+         # wide, ``carry_max`` at most; ``carry_name`` the inserter placed
          # 5.2.1 (inserter moves): on by default, at the inserter's own price (``tap``: one
          # inserter item, wherever it stands); ``long_carry`` a long-handed one, which also hops
          # a leg over what lies between (a crossing in an underground pair's place), at 3 belts:
-         # a hop lays a hand and a belt in place of four belts, so on open ground it is never
+         # a hop places a hand and a belt in place of four belts, so on open ground it is never
          # cheaper at the default prices (``lanesearch.carry_open``), as a tunnel is not;
          # ``long_carry_rate`` / ``long_carry_name`` its rate and item (None: no long hand as a
          # carrier)
          # 5.2.1: no kind is named here. The kinds a carry may be are the build's allowed
          # hands (``route.route_ctx``: ``carry_kinds`` ((name, items/s), ...) cheapest first,
-         # ``long_carry_name`` only where the long hand is allowed); a search handed none lays
-         # no carry hand. No move of the lane search lays a chest, so no chest kind either
+         # ``long_carry_name`` only where the long hand is allowed); a search handed none places
+         # no carry hand. No move of the lane search places a chest, so no chest kind either
          "carry": 2.0, "chest": 3.0, "carry_max": 6, "carry_kinds": (),
          "long_carry": 3.0, "long_carry_rate": 0.0, "long_carry_name": None}
 
 def carry_on(costs=None):
-    """True when the search may lay carry inserters at these prices."""
+    """True when the search may place carry inserters at these prices."""
     k = COSTS if costs is None else costs
     return k.get("carry") is not None
 
@@ -267,7 +267,7 @@ def _native_grid(grid, costs=None):
 #:   tunnel the ribbon j tiles on, each belt under what blocks its own line and the rest on the
 #:          surface (2.1 ribbon tunnels): belt k's tunnel starts on the free tile before the first
 #:          blocked tile of its line and ends on the free tile after the last one, at most max_ug
-#:          apart (the reach of the fastest underground the ribbon may lay), clear of every other
+#:          apart (the reach of the fastest underground the ribbon may place), clear of every other
 #:          tunnel on that line (``grid.spans``); its entrance is a fresh tile or the cross-section
 #:          it starts from, unless that is its exit. The move starts where some belt's line is
 #:          blocked one tile ahead and ends on the last exit, so a crossing that blocks every belt
@@ -297,7 +297,7 @@ def _turn_rel(n):
 
 
 def _rot(dx, dy, h):
-    """(dx, dy) laid out for heading north, turned to heading ``h``."""
+    """(dx, dy) placed for heading north, turned to heading ``h``."""
     for _ in range(h):
         dx, dy = -dy, dx
     return dx, dy
@@ -326,7 +326,7 @@ def ribbon(grid, n, sources, fixed=None, walks=None, costs=None, loose=2.0, limi
     max_ug = int(k_["max_ug"])
     c_belt, c_turn, c_ug = k_["belt"], k_["turn"], k_["ug"]
     c_far = 1.5             # a tile of tunnel beyond yellow's reach: a dearer underground, so a
-    #                         long tunnel is laid only where a yellow one doesn't reach
+    #                         long tunnel is placed only where a yellow one doesn't reach
     rel = _turn_rel(n)
     turns = {(h, side, b): [_rot(dx, dy, h) for dx, dy in rel[side, b]]
              for h in range(4) for side in (1, 3) for b in range(n)}
@@ -440,7 +440,7 @@ def ribbon(grid, n, sources, fixed=None, walks=None, costs=None, loose=2.0, limi
         # bus turns
         r = (h + 1) % 4
         for side in (1, 3):
-            laid, ok = 0, True
+            placed, ok = 0, True
             nh = (h + 1) % 4 if side == 1 else (h + 3) % 4
             for b in live:
                 bx, by = _cross(x, y, h, b)
@@ -450,7 +450,7 @@ def ribbon(grid, n, sources, fixed=None, walks=None, costs=None, loose=2.0, limi
                     if taken(t, b, nh) if i == len(path) - 1 else blocked(t):
                         ok = False
                         break
-                    laid += 1
+                    placed += 1
                 if not ok:
                     break
             if not ok:
@@ -460,7 +460,7 @@ def ribbon(grid, n, sources, fixed=None, walks=None, costs=None, loose=2.0, limi
             else:
                 sx, sy, sh = x + fx - DX[r], y + fy - DY[r], (h + 3) % 4
             push((sx, sy, sh, 0, settle(sx, sy, sh, mask)), st, ("turn", side),
-                 gs + laid * c_belt + len(live) * c_turn)
+                 gs + placed * c_belt + len(live) * c_turn)
         # tunnels: each belt under what blocks its own line, the rest on the surface
         if not any(blocked(_cross(nx, ny, h, b)) for b in live):
             continue                    # nothing blocks a belt one tile ahead: a step comes first

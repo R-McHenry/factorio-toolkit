@@ -28,7 +28,7 @@ wide net's or a pin's lanes before the same net on any lane (``build``'s ``relax
 
 ``delta`` (``Delta``) is what a second search of the same job changes: an end's one option
 forced, the far row priced with the near one. The
-the first lay's far-row retries are more of the same.
+the first place's far-row retries are more of the same.
 
 Pure, stdlib only.
 """
@@ -96,10 +96,10 @@ class Delta:
     """What one more search of a job changes. ``forced`` {machine key: Option}: that end's
     one option (the others are still named in the report); ``far_last``: None the net's
     setting, False both rows of hands priced in one search. (The finish, W10: ``leave``, the
-    ring tiles kept for the nets laid later on the same machine, is gone with the reserve: a
+    ring tiles kept for the nets placed later on the same machine, is gone with the reserve: a
     ring tile is ground the negotiation prices.)
 
-    What one search of a job changes (the first lay's retries in ``route._route_one``): ``forced``
+    What one search of a job changes (the first place's retries in ``route._route_one``): ``forced``
     (a consumer's or a driver's one option) and ``far_last``. (12-08: ``spread``, ``branch`` and
     ``legs``, which only the router's climb set, went with it; ``LaneJob`` keeps them at their
     defaults.)"""
@@ -117,7 +117,7 @@ class Variant:
     ``links`` those hands (plan entities) and ``ridden`` the (driver, consumer) pairs another
     net's hand carries; ``taken`` the tiles the hands stand on; ``meet`` a pair's meet point
     (tile, heading) or None; ``note``: what the report adds; ``options`` {machine key: every
-    option of the end} where ``Delta.forced`` left it one; ``before``: why the tiers before this one laid nothing (``run`` writes it)."""
+    option of the end} where ``Delta.forced`` left it one; ``before``: why the tiers before this one placed nothing (``run`` writes it)."""
 
     def __init__(self, job, orders=None, tier=0, sub=None, links=(), ridden=(), taken=(),
                  meet=None, flip=False, note="", options=None):
@@ -197,7 +197,7 @@ def thru_of(cat, job, ctx):
     """``LaneJob.thru`` of a plain NetJob (the finish's target 2): the items/s its one belt
     end brings in through a sealed unit's port (``RouteCtx.thru``) where the net's machines
     put more on, the two together are more than one lane carries and each alone is not; else
-    None. A stack's cells pass one belt through each other and every cell is laid alone: the
+    None. A stack's cells pass one belt through each other and every cell is placed alone: the
     through flow may lie on either lane, so a cell that drops onto the lane it happens to lie
     on overfills it (plastic-cell: four cells' 2/s all on one lane, 8/s asked of 7.5). The
     lane search keeps the two apart (``lanesearch.LaneJob.thru``)."""
@@ -235,7 +235,7 @@ def mines(job):
 
 
 def _hands(job, ctx):
-    """The hands the net's settings allow (a type or the far row turned off is not laid)."""
+    """The hands the net's settings allow (a type or the far row turned off is not placed)."""
     hset = ctx.settings_of(job.net).hands
     return tuple(h for h in ctx.hands[-1] if hset.allowed(h)) or ctx.hands[-1]
 
@@ -289,7 +289,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
     lj.any_ids = frozenset({me}) if getattr(job, "any", False) else frozenset()
     lj.link_hands = {p: n for p, (_k, n) in links_of.items() if n}
     if start_lane:
-        lj.ug_side = True            # the search may lay the connector that stops that lane
+        lj.ug_side = True            # the search may place the connector that stops that lane
     if not both and standing is None and needs is None and tap_need is None \
             and (sub is None or sub is job):
         if straight:
@@ -427,7 +427,7 @@ def start_lanes(part, t, h, me, port_lanes=True):
     exp10 (P5-NOTES item 14): phase 1's coal port puts its coal on the right lane alone; taken
     as coal on both, the coal could not run straight into the pair's belt with the ore
     side-loaded onto the free left lane (the search saw coal on the ore's lane), and the pair
-    was laid round the whole miner stack.
+    was placed round the whole miner stack.
 
     A start at an in-port of one item whose lane the port gives (``NetJob.start_lane``,
     ``route._shared_port_lane``) holds the net on that lane alone, the other empty."""
@@ -562,7 +562,7 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False, port_lanes
         (by the sizing's asks, ``ctx.need``) is that net's end only, its hand picking that lane,
         the other lane free for the other net to pass it (exp10: IronStart's gear makers take
         plates off the trunk that carries their gears on the other lane; as ends of both they
-        asked the gears to reach their own makers, and the gears were laid a belt of their own)."""
+        asked the gears to reach their own makers, and the gears were placed a belt of their own)."""
         if k != "pair" or len(ids) < 2:
             return ids, need
         asked = {i for i, part in members
@@ -669,7 +669,7 @@ def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, gr
     out = _build(cat, job, ctx, standing, delta, straight, grid, relax, member)
     for v in out:
         if v.job is not None:
-            # a balance net (NetJob.even) lays no splitter
+            # a balance net (NetJob.even) places no splitter
             if getattr(job, "even", False):
                 v.job.branch = False
     return out
@@ -705,7 +705,7 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
                   if g not in soft or getattr(soft[g], "port_lanes", False)}
         if gl:
             # 5.0.2: an end at a paired port asks the lane the port declares its items on,
-            # the other empty (a side-load, a drop or a belt laid along it puts them there)
+            # the other empty (a side-load, a drop or a belt placed along it puts them there)
             # (a stub, the search's side-load onto a belt nothing feeds from behind, squeezes a
             # belt that holds the net on both lanes onto the near one)
             asks = {"L": (1, ls.EMPTY), "R": (ls.EMPTY, 1)}
@@ -745,7 +745,7 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
         out += _plain(cat, flat(job), ctx, standing, delta, straight, both=True)
         return out
     tier = 0
-    # (over what stands no hand is laid before the search: the tree has them)
+    # (over what stands no hand is placed before the search: the tree has them)
     got = links(cat, job, grid, ctx) if grid is not None and standing is None else None
     if got is not None:
         plan, ridden, rest = got
@@ -797,7 +797,7 @@ def lacks(v, res):
 def run(grid, variants, ctx, limit=60000, hosts=(), accept=None):
     """Search ``variants`` on ``grid``, a tier at a time: the cheapest of a tier's variants
     that routes whole (``whole``) and that ``accept(variant, result)`` takes, else the next
-    tier's. ``accept`` -> (what the caller lays, "") or (None, why); none: every routed
+    tier's. ``accept`` -> (what the caller places, "") or (None, why); none: every routed
     variant is taken. ``hosts``: the standing carriers (``lanesearch.route``).
     -> (variant, result, what ``accept`` gave) or (None, None, why). A variant with no LaneJob
     (its hands are the whole route) has no result."""

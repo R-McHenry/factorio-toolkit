@@ -1,6 +1,6 @@
 """Ports that kiss (pass 39; G14, J7, S2): a driver and a consumer of one net on one edge, the
 driver's items crossing it the way the consumer takes them, are joined by the crossing alone. The
-flat design leaves them out as ends (a place on a belt), and the router lays nothing for a net
+flat design leaves them out as ends (a place on a belt), and the router places nothing for a net
 they carry: its record says it is carried as it stands. Any module may have an in and an out port
 on one edge; the merge is one. No game."""
 import unittest
@@ -83,7 +83,7 @@ class Kiss(unittest.TestCase):
         r = route(d, table=t)
         self.assertEqual(pieces(r.layout), [])
         self.assertEqual(r.of("n").state, ROUTED)
-        self.assertIn("carried as it stands, nothing laid", r.of("n").reason)
+        self.assertIn("carried as it stands, nothing placed", r.of("n").reason)
         j = judge(d, r.layout, t, routed=r)
         self.assertTrue(j.verdict.complete, j.lines)
         self.assertIn("net n: complete, can carry 7.5/s, 7.5/s asked", j.lines)
@@ -97,7 +97,7 @@ class Kiss(unittest.TestCase):
         j = judge(d, r.layout, t, routed=r)
         self.assertTrue(j.verdict.complete, j.lines)
 
-    def test_S2_the_merge_routed_as_a_unit_of_its_own_lays_nothing_for_its_net(self):
+    def test_S2_the_merge_routed_as_a_unit_of_its_own_places_nothing_for_its_net(self):
         # M15: the merge as its own unit: its net's ends are its own ports, which kiss
         d = design(MERGED, head=False)
         t = asks(d)

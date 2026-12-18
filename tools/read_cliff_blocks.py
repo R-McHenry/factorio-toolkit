@@ -14,12 +14,12 @@ every origin cell round it (the north-west cell of the entity's footprint, G7) i
 a player's hand gets (the default check is ``ghost_revive``; ``script`` refuses nothing, and
 ``create_entity`` builds anything anywhere: measured in the same pass and kept in the file). The
 cliff is destroyed and the refused cells tried again: a cell refused for another reason (a drill
-with no ore) is never counted. Drills are tried on ore laid under the whole floor. Kept relative
+with no ore) is never counted. Drills are tried on ore pasted under the whole floor. Kept relative
 to the cell the cliff's position falls in (``floor`` of each coordinate).
 
 **Underground spans.** For each underground belt tier and pipe-to-ground, for each cliff
 orientation, along every row and column that crosses the cells the cliff refuses that end: the
-nearest cell free for the end on each side, an input end and an output end placed there with the
+nearest cell free for the end on each side, an input end and an output end tried there with the
 manual check and built, and whether the game pairs them (``neighbours``). Pairs at a distance
 past the tier's reach are tried as well and must not pair.
 
@@ -74,7 +74,7 @@ rcon.print(n)
 """
 
 #: what each kind is: size, box, mask, the directions tried, and what create_entity and each
-#: check say about it on a cell a cliff covers (``%s``: the kind's name)
+#: check say about it on a cell a cliff occupies (``%s``: the kind's name)
 INFO = r"""
 local s, f = game.get_surface('lab'), game.forces['lab']
 local n = %s
@@ -86,7 +86,7 @@ for k in pairs(p.collision_mask.layers) do m[#m + 1] = k end
 table.sort(m)
 local sym = (b.left_top.x == -b.right_bottom.x and b.left_top.y == -b.right_bottom.y)
 local dirs = (sym and p.tile_width == p.tile_height) and {0} or {0, 4, 8, 12}
--- a cell the west-to-east cliff at the far corner covers, for the checks
+-- a cell the west-to-east cliff at the far corner occupies, for the checks
 local cl = s.create_entity{name = 'cliff', position = {200, 200}, cliff_orientation = 'west-to-east'}
 local w, h = p.tile_width, p.tile_height
 local res = {}
@@ -319,7 +319,7 @@ def _spans(game, cliff, n, reach, table_):
                 along = sorted(c[0] if axis == "x" else c[1] for c in cells
                                if (c[1] if axis == "x" else c[0]) == line)
                 a, b = along[0] - 1, along[-1] + 1
-                covered = set(along)
+                occupied = set(along)
                 tries = [(a, b)]
                 # the farthest pair the reach allows round the run, and one past it
                 span = b - a                         # distance between the two ends
@@ -330,7 +330,7 @@ def _spans(game, cliff, n, reach, table_):
                 rows.append({"k": k, "o": o, "axis": axis, "line": line,
                              "tries": [list(t) for t in tries]})
                 for t in tries:
-                    free = t[0] not in covered and t[1] not in covered
+                    free = t[0] not in occupied and t[1] not in occupied
                     want[(o, axis, line, tuple(t))] = ("paired" if free and t[1] - t[0] <= reach
                                                        else "unpaired")
     out = {}
@@ -375,7 +375,7 @@ def _classes(kinds) -> list:
 
 def _span_summary(by) -> dict:
     """One tier's tries over every orientation: lines crossed, tries as expected, the lines it
-    cannot cross (orientation, axis, line, covered run)."""
+    cannot cross (orientation, axis, line, occupied run)."""
     lines, crossed, ok, tries, uncrossed = 0, 0, 0, 0, []
     for o, ts in sorted(by.items()):
         first = {}

@@ -1,15 +1,15 @@
--- Foundation under a paste on a space platform (X10, Z7): every cell the layout covers that is
+-- Foundation under a paste on a space platform (X10, Z7): every cell the layout occupies that is
 -- empty space gets foundation before the paste is built, as a tile ghost the platform's hub
--- builds from what it holds, or laid at once where things are free (the planner, K13). A
--- platform lays foundation only where it touches foundation already laid, so a cell joined to
+-- builds from what it holds, or pasted at once where things are free (the planner, K13). A
+-- platform pastes foundation only where it touches foundation already pasted, so a cell joined to
 -- standing foundation by no chain of cells (sides, not corners) is an island: it gets nothing and
 -- is reported. On a surface that is no platform nothing happens. Replies JSON {platform, had,
--- laid, ghosts, island = [[x, y], ...]}. The cell list may stand in storage for the length of
+-- pasted, ghosts, island = [[x, y], ...]}. The cell list may stand in storage for the length of
 -- this one command and is cleared before it ends (X15).
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 local FREE = @FREE@
 local TILE = 'space-platform-foundation'
-local res = {platform = false, had = 0, laid = 0, ghosts = 0, island = {}}
+local res = {platform = false, had = 0, pasted = 0, ghosts = 0, island = {}}
 local runs = helpers.json_to_table(@RUNS@)
 storage.fk_bp = nil
 if not s or not f or not s.platform then rcon.print(helpers.table_to_json(res)) return end
@@ -64,6 +64,6 @@ for _, c in ipairs(order) do
 end
 if #tiles > 0 then
   s.set_tiles(tiles, true, false)
-  res.laid = #tiles
+  res.pasted = #tiles
 end
 rcon.print(helpers.table_to_json(res))

@@ -1,6 +1,6 @@
 """Pass 49: the library's stock modules (fk/library/stock.fk; SPEC part 17 M29, part 19 Y4-Y8).
 
-Each module elaborates in a small design, its wires check, and laid into a blueprint its
+Each module elaborates in a small design, its wires check, and placed into a blueprint its
 combinators carry the settings written: the bill whole in the constant combinator, the deciders'
 conditions with their networks, the gated hands' circuit conditions. What the combinators do in
 a game is in ``test_game_live_p49.py``.
@@ -10,7 +10,7 @@ import os
 import tempfile
 import unittest
 
-from fk.circuits.lay import lay_wires
+from fk.circuits.place import place_wires
 from fk.design import elaborate
 from fk.facts.catalog import Catalog
 from fk.layout.blueprint import to_blueprint
@@ -137,10 +137,10 @@ class Stock(unittest.TestCase):
         req = _cb(self.d, "tk/c/req", "request_filters")
         self.assertEqual(req["sections"][0]["filters"][0]["count"], 50)
 
-    def test_Y9_wires_lay_and_the_blueprint_carries_the_settings(self):
-        """Y9 Y8: every wire lays; in the blueprint each combinator carries its setting in its
+    def test_Y9_wires_place_and_the_blueprint_carries_the_settings(self):
+        """Y9 Y8: every wire places; in the blueprint each combinator carries its setting in its
         control_behavior, and the latch's memory is green output to green input of one entity."""
-        w = lay_wires(self.d, self.d.layout, catalog=CAT)
+        w = place_wires(self.d, self.d.layout, catalog=CAT)
         self.assertEqual([f.text() for f in w.findings], [])
         bp = to_blueprint(w.layout, CAT)
         bp = bp.get("blueprint", bp)

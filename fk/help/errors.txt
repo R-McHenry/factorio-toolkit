@@ -8,17 +8,17 @@ Build (judge findings: code, where, message)
   pieces apart, or allow undergrounds and lanes (Effort(ground=True, lanes=True)).
 - overlap ... cell X is already Y: two pieces stand on one cell. Remember a turned 2x2 moves
   (fk help design, "Placing and turning").
-- drop ... drop tile is under Y: a drill drops onto a cell something else covers. Move the
-  drill or what covers its drop.
+- drop ... drop tile is under Y: a drill drops onto a cell something else occupies. Move the
+  drill or what occupies its drop.
 - shut out of the area of NAME (M14): a net outside a module reaches it only at the module's
   edge ports; something of the net would have to cross the module's box.
 - no-rate (a warning): a taker without a figure on a shared net is owed joining only.
 - sushi-end: a belt carrying several items ends at a taker that does not take them all.
 
 Run (what the sim reports)
-- ghost, not built: robots had no item to build it with, or it stands beyond their reach.
-- no_power: no pole reaches it (cover_power), or the poles are not joined to a source.
-- out_of_logistic_network: a logistic chest beyond every roboport's logistic area (cover_robots).
+- ghost, not built: robots had no item to construct it with, or it is beyond their reach.
+- no_power: no pole reaches it (place_poles), or the poles are not joined to a source.
+- out_of_logistic_network: a logistic chest beyond every roboport's logistic area (place_roboports).
 - item_ingredient_shortage / no_ingredients / no_fuel: nothing brings it what it needs.
 - full_output / waiting_for_space_in_destination: nothing takes what it makes.
 - a line never done ... it waited on: the wait that never came true, with its numbers.

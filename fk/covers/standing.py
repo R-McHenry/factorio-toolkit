@@ -2,8 +2,8 @@
 
 A cover tool decides from its inputs alone (Q3): a pole or a roboport that stands in the game
 serves a build only when the build's layout holds it and names it as standing. A build script
-has what stands as a reading (``fk read -o FILE``, ``fk.api.read_reading``); this puts the
-reading's poles and roboports into the build's layout, so a pasted build is wired to the grid
+has what stands as a reading (``fk read -o FILE``, ``fk.api.read_reading``); this adds the
+reading's poles and roboports to the build's layout, so a pasted build is wired to the grid
 that stands and its chests are in the network that stands.
 """
 from __future__ import annotations
@@ -21,8 +21,8 @@ def join_standing(layout, reading, *, name="stands", catalog=None):
     """``layout`` with the electric poles and the roboports that stand in ``reading`` (ghosts
     among them, nothing ordered out), and the copper wires between those poles. Returns
     ``(layout, poles, roboports)``: the layout, and the keys it gave them (``+<name>/p0`` ...,
-    ``+<name>/r0`` ...), to pass to ``cover_power(..., standing=poles)`` and
-    ``cover_robots(..., standing=roboports)``.
+    ``+<name>/r0`` ...), to pass to ``place_poles(..., standing=poles)`` and
+    ``place_roboports(..., standing=roboports)``.
 
     The reading's cells are read as the layout's own, so the layout is one pasted at ``@0,0``.
     The poles stay in the layout with the wires they have: a paste gives a pole exactly the

@@ -94,7 +94,7 @@ class LaneMerge(unittest.TestCase):
         j = judge(d, straight(d, [3], "x", 0, 12))
         self.assertTrue(j.verdict.complete, j.lines)
 
-    def test_J1_the_router_lays_the_joined_net_and_the_judge_finds_it_complete(self):
+    def test_J1_the_router_places_the_joined_net_and_the_judge_finds_it_complete(self):
         from fk.corpus.rounds import ROUNDS
         d = lane()
         t = asks(d)
@@ -145,9 +145,9 @@ class WideMerge(unittest.TestCase):
 
     def test_J7_an_input_whose_belt_is_cut_is_named(self):
         d = self.wide(" any")
-        laid = straight(d, [0, 1, 2], "f0", 0, 8)
-        laid = laid.with_entities(remove=["~f0/b1_2"])
-        j = judge(d, laid, asks(d))
+        placed = straight(d, [0, 1, 2], "f0", 0, 8)
+        placed = placed.with_entities(remove=["~f0/b1_2"])
+        j = judge(d, placed, asks(d))
         self.assertFalse(j.verdict.complete)
         text = " ".join(f.text() for f in codes(j, "partly-connected"))
         self.assertIn(".s1 -> *", text)

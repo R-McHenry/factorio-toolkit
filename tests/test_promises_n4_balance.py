@@ -98,7 +98,7 @@ class BalanceLane(unittest.TestCase):
         cls.mix = go(wide(16, 2, "balance lane"))
         cls.plain = go(wide(16, 2))
 
-    def test_N3_a_balance_lane_net_is_laid_with_the_lane_mixing_balancer(self):
+    def test_N3_a_balance_lane_net_is_placed_with_the_lane_mixing_balancer(self):
         _d, _t, r, _j = self.mix
         rec = record(r, "plates")
         self.assertNotEqual(rec.state, FAILED, rec.reason)
@@ -146,7 +146,7 @@ net one: a.take rate=5/s -> b.fill rate=5/s
 
 
 class WhateverCarriesIt(unittest.TestCase):
-    """N4: the same outward promises for a net whatever engine laid it."""
+    """N4: the same outward promises for a net whatever engine placed it."""
 
     def check(self, r, d, t, net, j):
         rec = record(r, net)

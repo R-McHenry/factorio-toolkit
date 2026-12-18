@@ -1,8 +1,8 @@
-"""Already routed, lay nothing (pass 39; S2, S4, S5): before laying anything for a net, the
+"""Already routed, place nothing (pass 39; S2, S4, S5): before placing anything for a net, the
 router asks the judge whether the layout carries it as it stands (the player's pieces, the seeds,
 a held route, or nothing at all where its ports kiss): first by the loosest reach (every driver
 reaches some consumer and every consumer is reached by some driver), then as the judge grades it
-(its own reach, no leak, its asks met). A net carried so gets nothing laid, its record says so,
+(its own reach, no leak, its asks met). A net carried so gets nothing placed, its record says so,
 and it is never searched: never failed for want of a way, never refused on width. The plan reads
 the layout with the seeds standing. No game."""
 import unittest
@@ -77,7 +77,7 @@ class PlayersBelts(unittest.TestCase):
                 r = route(d, p.layout, t, plan=p)
                 (rec,) = [x for x in r.routes]
                 self.assertEqual(rec.state, ROUTED, rec)
-                self.assertIn("carried as it stands, nothing laid", rec.reason)
+                self.assertIn("carried as it stands, nothing placed", rec.reason)
                 self.assertEqual([k for k in r.layout.entities if k.startswith("~")], [])
                 j = judge(d, r.layout, t, routed=r)
                 self.assertTrue(j.verdict.complete, j.lines)
@@ -97,7 +97,7 @@ class Held(unittest.TestCase):
     driver, complete as it stands, failed the route step: the plan read the layout without the
     seeds."""
 
-    def test_S5_S2_a_held_route_the_seeds_join_to_a_new_driver_is_held_with_nothing_laid(self):
+    def test_S5_S2_a_held_route_the_seeds_join_to_a_new_driver_is_held_with_nothing_placed(self):
         d1 = design(GROWN.replace("MORE", "").replace("DRIVERS", ""), head=False)
         first = route(d1).layout
         self.assertTrue(toolkit(first, "n"))
@@ -113,19 +113,19 @@ class Held(unittest.TestCase):
         p = plan_routes(d, standing_, t)
         r = route(d, p.layout, t, plan=p)
         self.assertEqual(r.of("n").state, HELD, r.lines)
-        self.assertIn("carried as it stands, nothing laid", r.of("n").reason)
-        laid = {k for k in r.layout.entities if k.startswith("~")}
-        self.assertEqual(laid - set(first.entities), {"~n/s0", "~n/s1", "~n/s2"})
+        self.assertIn("carried as it stands, nothing placed", r.of("n").reason)
+        placed = {k for k in r.layout.entities if k.startswith("~")}
+        self.assertEqual(placed - set(first.entities), {"~n/s0", "~n/s1", "~n/s2"})
         j = judge(d, r.layout, t, routed=r)
         self.assertTrue(j.verdict.complete, j.lines)
 
 
 class SeededWhole(unittest.TestCase):
     """The story's second prior fault (pass 27): every standing piece of a wide net seeded was
-    refused on width before any search. A seed on a piece the toolkit laid for the same net now
+    refused on width before any search. A seed on a piece the toolkit placed for the same net now
     takes that piece over (S7), and the seeds that carry the net are read as they stand."""
 
-    def test_S4_S7_every_piece_seeded_is_carried_with_nothing_laid_and_no_width_refusal(self):
+    def test_S4_S7_every_piece_seeded_is_carried_with_nothing_placed_and_no_width_refusal(self):
         from fk.corpus.rounds import ROUNDS
         d = design(WIDE, head=False)
         t = asks(d)
@@ -154,8 +154,8 @@ class SeededWhole(unittest.TestCase):
         first = route(d, table=t, options=ROUNDS[2]).layout
         one = toolkit(first, "w")[0]
         d2 = seed(d, "w", [one])
-        laid, _found = st.apply_seeds(st.standing_layout(d2, first), d2, cat())
-        at = [e for e in laid.route_of("w") if laid.xy(e) == first.xy(one)]
+        placed, _found = st.apply_seeds(st.standing_layout(d2, first), d2, cat())
+        at = [e for e in placed.route_of("w") if placed.xy(e) == first.xy(one)]
         self.assertEqual(len(at), 1)
         self.assertEqual(at[0].owned_by, "player")
         p = st.plan(d2, st.standing_layout(d2, first), t, Options(), None, (), cat(),

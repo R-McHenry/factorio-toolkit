@@ -6,7 +6,7 @@ origin is its centre cell; a small pole (1x1) supplies the 5x5 cells round it an
 import math
 import unittest
 
-from fk.covers import cover_power, check_power, Cover
+from fk.covers import place_poles, check_power, Cover
 from fk.covers import areas as A
 from fk.covers.result import UNSERVED, IDLE, SPLIT
 from fk.facts.catalog import Catalog
@@ -62,7 +62,7 @@ class CoverPowerTool(unittest.TestCase):
         """Q1: the cover is a layout of only its own entities; the layout it read is unchanged."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 10, 0), ("m/i", "inserter", 0, 3))
         before = dict(lay.entities)
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         self.assertIsInstance(cov, Cover)
         self.assertTrue(cov.layout.entities)
         for k, e in cov.layout.entities.items():
@@ -76,7 +76,7 @@ class CoverPowerTool(unittest.TestCase):
     def test_Q1_cover_takes_its_name_as_owner(self):
         """Q1 (L2): a cover named by the script owns its entities as +<name>."""
         lay = layout(("m/a", ASM, 0, 0))
-        cov = cover_power(lay, name="grid", catalog=CAT)
+        cov = place_poles(lay, name="grid", catalog=CAT)
         self.assertTrue(all(k.startswith("+grid/") for k in cov.layout.entities))
         self.assertEqual(cov.layout.covers, ("grid",))
 
@@ -85,7 +85,7 @@ class CoverPowerTool(unittest.TestCase):
         lay = layout(("m/a", ASM, 0, 0), ("m/f", "stone-furnace", 20, 0),
                      ("m/b", "transport-belt", 30, 0), ("m/c", "wooden-chest", 40, 0),
                      ("m/bi", "burner-inserter", 50, 0))
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         self.assertEqual(cov.served, ("m/a",))
         # every pole stands near the one electric machine, none out by the others
         for e in cov.layout.entities.values():
@@ -94,7 +94,7 @@ class CoverPowerTool(unittest.TestCase):
     def test_Q1_targets_limit_what_is_served(self):
         """Q1: the tool serves the targets it is given, not every electric entity."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 40, 0))
-        cov = cover_power(lay, ["m/a"], catalog=CAT)
+        cov = place_poles(lay, ["m/a"], catalog=CAT)
         self.assertEqual(cov.served, ("m/a",))
         self.assertEqual(codes(cov.findings), [])
         m = merged(lay, cov)
@@ -105,7 +105,7 @@ class CoverPowerTool(unittest.TestCase):
         rows = [(f"m/a{i}", ASM, 4 * i, 0) for i in range(6)]
         rows += [(f"m/i{i}", "inserter", 4 * i, 2) for i in range(6)]
         lay = layout(*rows)
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         m = merged(lay, cov)
         for k in lay.entities:
             self.assertTrue(any(supplies(m, p, k) for p in cov.layout.entities), k)
@@ -122,16 +122,16 @@ class CoverPowerTool(unittest.TestCase):
         """Q1: a call with a pole kind that is not a pole, or a target not in the layout, raises."""
         lay = layout(("m/a", ASM, 0, 0))
         with self.assertRaises(Misuse):
-            cover_power(lay, pole="wooden-chest", catalog=CAT)
+            place_poles(lay, pole="wooden-chest", catalog=CAT)
         with self.assertRaises(Misuse):
-            cover_power(lay, ["m/nope"], catalog=CAT)
+            place_poles(lay, ["m/nope"], catalog=CAT)
         with self.assertRaises(Misuse):
-            cover_power(lay, standing=["m/a"], catalog=CAT)
+            place_poles(lay, standing=["m/a"], catalog=CAT)
 
-    def test_Q1_another_pole_kind_is_laid_when_named(self):
+    def test_Q1_another_pole_kind_is_placed_when_named(self):
         """Q1 Q9: the pole kind is an input; the medium pole's larger supply area is used."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 6, 0))
-        cov = cover_power(lay, pole="medium-electric-pole", catalog=CAT)
+        cov = place_poles(lay, pole="medium-electric-pole", catalog=CAT)
         self.assertTrue(cov.layout.entities)
         self.assertTrue(all(e.name == "medium-electric-pole" for e in cov.layout.entities.values()))
         self.assertEqual(codes(cov.findings), [])
@@ -142,7 +142,7 @@ class Connection(unittest.TestCase):
     def test_Q6_far_targets_of_one_id_are_one_network(self):
         """Q6: a gap wider than the wire reach is bridged: every pole of one id is one network."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 30, 0))
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         self.assertEqual(len(cov.networks), 1)
         self.assertEqual(set(cov.networks[0]), set(cov.layout.entities))
@@ -151,7 +151,7 @@ class Connection(unittest.TestCase):
     def test_Q6_Y13_copper_wires_join_poles_within_the_lesser_reach(self):
         """Q6 Y13: each copper wire of the cover joins two poles within the lesser of their wire reaches, as a tree."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 30, 0), ("m/c", ASM, 15, 12))
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         m = merged(lay, cov)
         poles = set(cov.layout.entities)
         copper = [w for w in cov.layout.wires if w.colour == "copper"]
@@ -215,7 +215,7 @@ class PowerNetIds(unittest.TestCase):
     def test_M31_Q6_one_network_per_id_and_never_joined(self):
         """M31 Q6: the cover takes power net ids; it is one network for each, and poles of different ids are not joined."""
         lay, ids = self.two_ids()
-        cov = cover_power(lay, ids=ids, catalog=CAT)
+        cov = place_poles(lay, ids=ids, catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         pid = {k: e.attr("power") for k, e in cov.layout.entities.items()}
         self.assertEqual(set(pid.values()), {"A", "B"})
@@ -229,7 +229,7 @@ class PowerNetIds(unittest.TestCase):
     def test_M31_a_target_is_served_by_a_pole_of_its_own_id(self):
         """M31 M26: no pole of one id has a machine of another id in its supply area."""
         lay, ids = self.two_ids()
-        cov = cover_power(lay, ids=ids, catalog=CAT)
+        cov = place_poles(lay, ids=ids, catalog=CAT)
         m = merged(lay, cov)
         for pk, pe in cov.layout.entities.items():
             for t, tid in ids.items():
@@ -263,7 +263,7 @@ class SwitchSides(unittest.TestCase):
     def test_Q12_each_side_gets_a_copper_wire_from_a_pole_of_its_net(self):
         """Q12: a power port of a switch is served by a copper wire from a pole of that port's power net."""
         lay, ids, sw = self.switch_layout()
-        cov = cover_power(lay, ids=ids, switches=sw, catalog=CAT)
+        cov = place_poles(lay, ids=ids, switches=sw, catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         pid = {k: e.attr("power") for k, e in cov.layout.entities.items()}
         ends = {}
@@ -276,7 +276,7 @@ class SwitchSides(unittest.TestCase):
     def test_Q12_Y13_the_two_sides_poles_are_not_joined(self):
         """Q12 Y13: no copper wire joins a pole of one side to a pole of the other."""
         lay, ids, sw = self.switch_layout()
-        cov = cover_power(lay, ids=ids, switches=sw, catalog=CAT)
+        cov = place_poles(lay, ids=ids, switches=sw, catalog=CAT)
         pid = {k: e.attr("power") for k, e in cov.layout.entities.items()}
         for w in cov.layout.wires:
             if w.a in pid and w.b in pid:
@@ -296,7 +296,7 @@ class SwitchSides(unittest.TestCase):
         """Q12: a switch side whose net has no target of its own is still served."""
         lay = layout(("a/m", ASM, -8, 0), ("sw/sw", "power-switch", 0, 0))
         sw = (("sw/sw", "left", "A"), ("sw/sw", "right", "B"))
-        cov = cover_power(lay, ids={"a/m": "A"}, switches=sw, catalog=CAT)
+        cov = place_poles(lay, ids={"a/m": "A"}, switches=sw, catalog=CAT)
         self.assertEqual(codes(cov.findings, UNSERVED), [])
         self.assertIn("B", {e.attr("power") for e in cov.layout.entities.values()})
 
@@ -304,9 +304,9 @@ class SwitchSides(unittest.TestCase):
 class StandingAndInputs(unittest.TestCase):
 
     def test_Q3_a_standing_pole_serves_and_is_not_moved(self):
-        """Q3: a standing pole is counted as serving: nothing is laid for what it supplies, and it is not in the cover."""
+        """Q3: a standing pole is counted as serving: nothing is placed for what it supplies, and it is not in the cover."""
         lay = layout(("m/a", ASM, 0, 0), ("keep/p", POLE, 2, 2))
-        cov = cover_power(lay, standing=["keep/p"], catalog=CAT)
+        cov = place_poles(lay, standing=["keep/p"], catalog=CAT)
         self.assertEqual(cov.layout.entities, {})
         self.assertIn("m/a", cov.served)
         self.assertIn("keep/p", lay.entities)
@@ -315,7 +315,7 @@ class StandingAndInputs(unittest.TestCase):
     def test_Q3_Q6_new_poles_join_through_a_standing_pole(self):
         """Q3 Q6: poles of the cover join a standing pole into one network, and the standing pole is never moved."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 25, 0), ("keep/p", POLE, 2, 2))
-        cov = cover_power(lay, standing=["keep/p"], catalog=CAT)
+        cov = place_poles(lay, standing=["keep/p"], catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         self.assertEqual(len(cov.networks), 1)
         self.assertIn("keep/p", cov.networks[0])
@@ -327,7 +327,7 @@ class StandingAndInputs(unittest.TestCase):
         """Q3 S3: the cover works around the layout's entities: no pole on a cell of one."""
         rows = [(f"m/a{i}", ASM, 3 * i, 0) for i in range(5)]
         lay = layout(*rows)
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         taken = set()
         for e in lay.entities.values():
             taken |= lay.cells(CAT, e)
@@ -337,8 +337,8 @@ class StandingAndInputs(unittest.TestCase):
     def test_Q3_equal_inputs_give_equal_covers(self):
         """Q3 U2: two calls with equal inputs give equal covers."""
         rows = [(f"m/a{i}", ASM, 5 * i, (i % 2) * 7) for i in range(6)]
-        a = cover_power(layout(*rows), catalog=CAT)
-        b = cover_power(layout(*rows), catalog=CAT)
+        a = place_poles(layout(*rows), catalog=CAT)
+        b = place_poles(layout(*rows), catalog=CAT)
         def plain(c):
             return {k: (e.name, c.layout.xy(e), c.layout.dir(e), e.attrs)
                     for k, e in c.layout.entities.items()}
@@ -349,12 +349,12 @@ class StandingAndInputs(unittest.TestCase):
     def test_Z5_no_pole_on_a_cell_to_stay_off(self):
         """Z5: no pole stands on a cell to stay off."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 20, 0))
-        free = cover_power(lay, catalog=CAT)
+        free = place_poles(lay, catalog=CAT)
         off = set()
         for e in free.layout.entities.values():
             off |= free.layout.cells(CAT, e)
         off |= {(x, y) for x in range(-6, 26) for y in (-2, 2)}
-        cov = cover_power(lay, keep_off=frozenset(off), catalog=CAT)
+        cov = place_poles(lay, keep_off=frozenset(off), catalog=CAT)
         for e in cov.layout.entities.values():
             self.assertFalse(cov.layout.cells(CAT, e) & off)
         self.assertEqual(codes(cov.findings), [])
@@ -363,7 +363,7 @@ class StandingAndInputs(unittest.TestCase):
         """Q10 Z5: a target no free spot reaches is reported unserved, and the cover still returns."""
         off = frozenset((x, y) for x in range(-8, 9) for y in range(-8, 9))
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 30, 0))
-        cov = cover_power(lay, keep_off=off, catalog=CAT)
+        cov = place_poles(lay, keep_off=off, catalog=CAT)
         self.assertIn((UNSERVED, "m/a"), codes(cov.findings))
         self.assertIn("m/b", cov.served)
         self.assertNotIn("m/a", cov.served)
@@ -373,7 +373,7 @@ class StandingAndInputs(unittest.TestCase):
         # a wall of cells to stay off, wider than a wire reaches, between the two machines
         off = frozenset((x, y) for x in range(5, 16) for y in range(-40, 41))
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 20, 0))
-        cov = cover_power(lay, keep_off=off, catalog=CAT)
+        cov = place_poles(lay, keep_off=off, catalog=CAT)
         self.assertEqual(set(cov.served), {"m/a", "m/b"})
         self.assertIn(SPLIT, [f.code for f in cov.findings])
         self.assertEqual(len(cov.networks), 2)
@@ -384,14 +384,14 @@ class Checks(unittest.TestCase):
     def test_Q11_the_check_reports_what_the_tool_reports(self):
         """Q11: the check reads the merged layout as it stands and finds what the tool found: here nothing."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 18, 6), ("m/i", "inserter", 2, 3))
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         self.assertEqual(cov.findings, ())
         self.assertEqual(check_power(merged(lay, cov), catalog=CAT), ())
 
     def test_Q11_a_kept_cover_that_no_longer_serves_is_reported(self):
         """Q11: a kept cover is reported on the check when a new target stands outside it."""
         lay = layout(("m/a", ASM, 0, 0))
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         grown = merged(lay, cov).with_entities(add=[lay.entity("m/new", ASM, 30, 0)])
         self.assertIn((UNSERVED, "m/new"), codes(check_power(grown, catalog=CAT)))
 
@@ -418,7 +418,7 @@ class DataOfACover(unittest.TestCase):
     def test_Q2_a_cover_is_a_layout_that_writes_and_reads_back(self):
         """Q2: a cover is data: it can be written as a layout of its own and read back the same."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 20, 0))
-        cov = cover_power(lay, catalog=CAT)
+        cov = place_poles(lay, catalog=CAT)
         back = loads(dumps(cov.layout, CAT))
         self.assertEqual({k: (e.name, back.xy(e)) for k, e in back.entities.items()},
                          {k: (e.name, cov.layout.xy(e)) for k, e in cov.layout.entities.items()})
@@ -427,8 +427,8 @@ class DataOfACover(unittest.TestCase):
     def test_Q2_a_cover_can_be_dropped_or_replaced_by_an_earlier_one(self):
         """Q2: what becomes of a cover is the script's: the layout it read is the same whichever cover is kept."""
         lay = layout(("m/a", ASM, 0, 0))
-        first = cover_power(lay, catalog=CAT)
-        second = cover_power(lay.with_entities(add=[lay.entity("m/b", ASM, 10, 0)]), catalog=CAT)
+        first = place_poles(lay, catalog=CAT)
+        second = place_poles(lay.with_entities(add=[lay.entity("m/b", ASM, 10, 0)]), catalog=CAT)
         kept = merged(lay, first)
         self.assertEqual(check_power(kept, catalog=CAT), ())
         self.assertEqual(set(kept.entities) - set(lay.entities), set(first.layout.entities))

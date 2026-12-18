@@ -62,7 +62,7 @@ class OnTheRoute(unittest.TestCase):
     def test_F1_J1_the_heads_empty_right_lane_is_no_leak(self):
         """F1, J1: at the first cell's pair port the right lane is the units net's open head: the
         red circuits on the left lane are no leak into it, and the units net is met. At the tail
-        the router lays a lane stop (pass 38): the red circuits left over stop there, and
+        the router places a lane stop (pass 38): the red circuits left over stop there, and
         nothing leaks."""
         leaks = [f for f in self.j.findings if f.code == "leak"]
         self.assertEqual([f.text() for f in leaks], [])

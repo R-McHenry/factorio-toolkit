@@ -17,7 +17,7 @@ class Cat:
         return "mining-drill" if "drill" in name else "chest"
 
 
-def placement(ground_from="stand-in"):
+def paste(ground_from="stand-in"):
     things = {"d1": SimpleNamespace(name="electric-mining-drill", attrs={"resource": "iron-ore"}),
               "d2": SimpleNamespace(name="electric-mining-drill", attrs={"resource": "iron-ore"}),
               "k": SimpleNamespace(name="iron-chest", attrs={})}
@@ -38,13 +38,13 @@ def placement(ground_from="stand-in"):
 
 class Generated(unittest.TestCase):
     def rows(self, p=None):
-        return O.Oracle._generated(SimpleNamespace(catalog=Cat()), p or placement(), 60.0)
+        return O.Oracle._generated(SimpleNamespace(catalog=Cat()), p or paste(), 60.0)
 
     def test_O2_the_stand_in_ground_is_reported_by_resource_with_its_drills(self):
         g = [r for r in self.rows() if r.kind == "ground"]
         self.assertEqual(g, [O.Generated("ground", "stand-in, under 2 drills", "iron-ore",
                                          18.0, 10_000_000.0)])
-        t = [r for r in self.rows(placement("terrain")) if r.kind == "ground"]
+        t = [r for r in self.rows(paste("terrain")) if r.kind == "ground"]
         self.assertTrue(t[0].where.startswith("terrain"))
 
     def test_O2_each_supplied_driver_end_by_item_and_amount(self):

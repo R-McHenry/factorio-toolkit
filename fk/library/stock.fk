@@ -33,7 +33,7 @@
 #   anything costly to start: a power switch, a train): `Refill`, then the maker obeys it.
 # - gate a consumer on stock above a floor: `NetTaker` on the stock wire with `cmp=">"`, or
 #   `Drain` (on above `high`, off at `low`) for a band.
-# - a go signal while the network covers a whole bill (can it be built now): `Bill`.
+# - a go signal while the network meets a whole bill (can it be built now): `Bill`.
 # - one signal for many readers (power switches, many hands): `Gate`, a decider that turns one
 #   condition on the stock wire into an out signal.
 # - run a reader part of the time while the game runs (the run-time counterpart of `duty=`):
@@ -59,7 +59,7 @@ module StockReader<entity = roboport> box (-2, -2) (1, 1) {
 }
 # TEST: Y8 StockReader's roboport carries read_items_mode 1 in its blueprint's control_behavior
 
-# Can it be built now: `go` (1 on the go port) while the stock covers every line of the bill,
+# Can it be built now: `go` (1 on the go port) while the stock meets every line of the bill,
 # and `short` (1 on the short port) while it misses any. `bill` is the constant combinator's
 # filters as the game's blueprint writes them, one per item, each with its own index, its
 # quality and its count:

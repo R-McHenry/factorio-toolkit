@@ -18,7 +18,7 @@ def own_frame(obj):
     (``fkcore.hull``): the achieved hull in ``out/frames.json`` when the module's inside is as it
     was built, else the territory ``fk layout`` assigned the instance (``out/territories.json``),
     else its ``shape`` polygon as a Frame or its ``box``; None when it declares neither. The
-    scope ``fk layout FILE MODULE`` lays out, and a port, read territory then declaration (a used
+    scope ``fk layout FILE MODULE`` places, and a port, read territory then declaration (a used
     port lies on the hull by construction). ``obj`` is an ``elaborate.Inst``, a ``PortInst`` or a
     box (x0, y0, x1, y1); the overlay needs the Inst bound to its Flat (``hull.bind``, which every
     reader that has the Flat does). The box is the fast path: every rectangle reads as before."""

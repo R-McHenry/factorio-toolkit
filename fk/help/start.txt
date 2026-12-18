@@ -3,7 +3,7 @@ fk: designing a Factorio factory as a source file and building it with a script
 A step is three files:
   x.fk        the design: which machines stand where, and the nets between them
   build_x.py  the build: the toolkit routes the nets (belts, inserters, pipes), checks them,
-              lays poles and roboports, and writes the layout x.fkp
+              places poles and roboports, and writes the layout x.fkp
   x.plan      the plan: pastes layouts, waits on what is built or made, saves
 
   fk help TOPIC      one page each:

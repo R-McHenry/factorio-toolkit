@@ -96,7 +96,7 @@ def fixture(k, x0, y0, arm, pos, kind, rates, lane="R"):
 
 
 def write_design(out, fixtures):
-    """fixtures: list of (arm, pos, kind, rates, lane). Lays them in a grid of 8 columns."""
+    """fixtures: list of (arm, pos, kind, rates, lane). Places them in a grid of 8 columns."""
     os.makedirs(out, exist_ok=True)
     ents, ports, nets, cases = [], [], [], []
     for k, (arm, pos, kind, rates, lane) in enumerate(fixtures):
@@ -157,7 +157,7 @@ def run(design_path, research="none", warm=3600, nwin=6, ticks=3600, layout=None
     wins, lane_read = [], None
     with Oracle(research=research, name=name) as o:
         log(f"game pid {o.proc.pid if o.proc else '?'} dir {o.dir}")
-        p = o.place(lay, design=d, table=t)
+        p = o.paste(lay, design=d, table=t)
         seen = set()
         for r in t.rows:
             if (r.port, r.role) in seen:

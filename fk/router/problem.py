@@ -43,7 +43,7 @@ class NetSpec:
         self.stated, self.intermittent = {}, set()
         self.any, self.mode, self.level, self.straight = False, None, None, False
         self.when, self.group, self.chain, self.hold = None, None, None, False
-        self.lane_cap = None            # one lane of the tier the net is laid at (P2), None: the lowest tier
+        self.lane_cap = None            # one lane of the tier the net is placed at (P2), None: the lowest tier
 
     @property
     def sushi(self):
@@ -68,7 +68,7 @@ class Connector:
     ``inside`` / ``outside`` the module's cells either side. The net it ends (``rank`` 0: the
     items leave the net across it) has its last belt on ``src`` pointing across; the net it
     starts (``rank`` 1) has its first belt on ``dst``, fed across. Nothing stands on either
-    cell for it: what the other side lays there, if anything, is that side's own route. The
+    cell for it: what the other side places there, if anything, is that side's own route. The
     search reads it as a port node threaded into that edge (``search.connect._port_joints``)."""
     src: tuple
     dst: tuple
@@ -121,7 +121,7 @@ class Call:
     node: object                        # the project layout's node
     source: object                      # the project layout the call started from
     groups: dict                        # {name: standing.Group} given to the router
-    fresh: tuple                        # nets laid with nothing standing
+    fresh: tuple                        # nets placed with nothing standing
     standing_ends: dict = field(default_factory=dict)
     failed: dict = field(default_factory=dict)      # {net: why}: not given to the router
     chosen: dict = field(default_factory=dict)      # {net: ((port, Edge), ...)}
@@ -133,7 +133,7 @@ class Call:
     ug_ends: tuple = ()                      # ((x, y), name, heading, kind) single-ug combine hazards
     joined: set = field(default_factory=set)        # nets the player's own pieces already join
     lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}} (a net joined lane by lane)
-    pair_groups: dict = field(default_factory=dict)  # {lane pair A|B: (A, B)}: two groups laid as one pair job (F1, H1)
+    pair_groups: dict = field(default_factory=dict)  # {lane pair A|B: (A, B)}: two groups placed as one pair job (F1, H1)
     parts: dict = field(default_factory=dict)       # {carried net of a cut group: the group} (_split)
     notes: dict = field(default_factory=dict)       # {group: text}: added to its reason if it fails
     kept_seeds: dict = field(default_factory=dict)  # {net: the player's pieces in its patch} (S4)
@@ -143,7 +143,7 @@ class Call:
     #: {group: [text]}: what became of each standing inside part, added to the group's row
     inside_notes: dict = field(default_factory=dict)
     kept_whole: set = field(default_factory=set)    # groups whose every part is kept inside
-    found: list = field(default_factory=list)       # findings of the posing (B9: an inside part laid again)
+    found: list = field(default_factory=list)       # findings of the posing (B9: an inside part placed again)
 
 
 # -- posing a call ---------------------------------------------------------------------------------
@@ -176,7 +176,7 @@ def _inside_standing(design, table, layout, cat, g0, parts, joint, own, cellsets
         keys = tuple(sorted(k for k in own
                             if all(c in area for c in layout.cells(cat, layout.entities[k]))))
         if not keys:
-            continue                            # nothing stands inside: laid as pass 43 lays it
+            continue                            # nothing stands inside: placed as pass 43 places it
         missing = [c.port for c in inner
                    if cellsets.get(tuple(c.edge[0])) is None
                    or cellsets[tuple(c.edge[0])].key not in keys]
@@ -212,26 +212,26 @@ def _kept_inside(cands, gs, out) -> dict:
             break
         kept.pop(drop)
         cands = [c if (c[0], c[1]) != drop else (c[0], c[1], c[2], c[3], (
-            False, "a piece it shares with another net's part there is laid again"))
+            False, "a piece it shares with another net's part there is placed again"))
             for c in cands]
     for g, b, m, keys, (ok, text) in cands:
         if (g, b) in kept:
             out.kept_inside.setdefault(g, {}).update({k: m for k in keys})
             out.inside_notes.setdefault(g, []).append(
-                f"its part inside {m} stands and is kept ({len(keys)} pieces, nothing laid or "
+                f"its part inside {m} stands and is kept ({len(keys)} pieces, nothing placed or "
                 "taken up there): the outside part ends at the module's ports (B9, S2)")
         else:
             out.inside_notes.setdefault(g, []).append(
-                f"its part inside {m} is laid again: {text}")
+                f"its part inside {m} is placed again: {text}")
             out.found.append(Finding(
                 "inside-not-carried", m,
                 f"net {g}: the pieces standing inside {m} do not carry its part there ({text}); "
-                "that part is laid again", step="route", warning=True))
+                "that part is placed again", step="route", warning=True))
     return {k: v[1] for k, v in kept.items()}
 
 
 def taken_up(layout, names, car) -> list:
-    """The keys of the toolkit's pieces of ``names`` in ``layout`` a laying again takes up: all
+    """The keys of the toolkit's pieces of ``names`` in ``layout`` a placing again takes up: all
     but a standing inside part the call kept (B9, S2, pass 44: never taken up)."""
     keep = {k for ks in getattr(car, "kept_inside", {}).values() for k in ks}
     return [e.key for n in names for e in layout.route_of(n)
@@ -240,8 +240,8 @@ def taken_up(layout, names, car) -> list:
 
 def _kept_row(e, groups):
     """A kept inside piece as the search's layout holds it (B9, pass 44): standing, named by no
-    net the call lays (``<group>:k``), so the search neither counts it as the group's route
-    nor lays over it."""
+    net the call places (``<group>:k``), so the search neither counts it as the group's route
+    nor places over it."""
     import dataclasses as dc
 
     def nm(v):
@@ -319,9 +319,9 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     the layout to the router's ``patch`` and ``seeds`` (S2, S4). ``boost``: {driver port: factor}
     the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
     a drop onto a busy lane delivers less than the hand's rate, F1). ``shared``: {(net, end
-    key)} ends known shared from a call over more nets (``lanes.shared_ends``; a net laid again
-    alone beside partners that stand). ``bal_min``: {carried net: size} the smallest balancer a wide net may be laid
-    with (N2: the next size after one whose laying the judge found short)."""
+    key)} ends known shared from a call over more nets (``lanes.shared_ends``; a net placed again
+    alone beside partners that stand). ``bal_min``: {carried net: size} the smallest balancer a wide net may be placed
+    with (N2: the next size after one whose placing the judge found short)."""
     from .search import fkp, rows as rowsmod
     from .ends import _cut_modules, _own_seed, _split
     from .ends import pose as _pose_ends
@@ -340,7 +340,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
 
     # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
     patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
-    # two nets on the two lanes of one belt, laid by the search's pair job ``A|B`` (F1, H1)
+    # two nets on the two lanes of one belt, placed by the search's pair job ``A|B`` (F1, H1)
     pairs = belt_pairs(design, gs, node)
     for g in gs:
         word = plan.word(g.name) if plan is not None else st.FRESH
@@ -350,7 +350,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         if g.name in pairs:
             # one lane of a lane pair (F1) under the standing rules (S2, N6): a sorted GROW of
             # either lane goes to the search as a patch of the pair net ``A|B``, its pieces (the
-            # pair's, owned ``~A|B``, and each lane's own) as they stand; a fresh one is laid
+            # pair's, owned ``~A|B``, and each lane's own) as they stand; a fresh one is placed
             # whole. A piece of the player's stays as ground
             pair = pairs[g.name][0]
             if word == st.GROW and mine:
@@ -364,8 +364,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             continue
         if word in (st.GROW,) and mine:
             # S3, S4, H4: a net with seeds of the player's grows from its seeds (the carried
-            # router's seeded search, its own pieces laid again around them); patched from its own
-            # pieces alone, it was laid again beside the seeds, which then carried nothing
+            # router's seeded search, its own pieces placed again around them); patched from its own
+            # pieces alone, it was placed again beside the seeds, which then carried nothing
             patch[g.name] = [ents[e.key] for e in mine if e.key in ents]
             # the judge says the route falls short of its asks (S2): the router grows it over
             # what stands even where it finds the route whole by its own reading
@@ -379,7 +379,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             # S3, S4, H4: seeds on a shared belt (another net rides them) are part of the
             # committed route that is grown: they go with the toolkit's pieces in the patch and
             # are kept whole (the search's ``kept_seeds``). Handed over as seeds beside a
-            # patch, the patch grew from the toolkit's pieces alone and laid the host again one
+            # patch, the patch grew from the toolkit's pieces alone and placed the host again one
             # row over, the seeds left idle. (Plain seeds keep the seeded search: S7's gap
             # upstream of a patched belt is filled there, and the patch's growth detoured.)
             own = [_own_seed(ents[e.key], g.name) for e in player]
@@ -443,7 +443,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     inside_cands = []               # (group, part name, module, keys, reading) (B9, pass 44)
     nested_by = {}                  # {group: (group, its parts holding a module with an area, pieces)}
     for g0 in sorted(gs, key=lambda g: g.name):
-        # a group the player's own belts carry through (a module's hand-laid belts) is routed
+        # a group the player's own belts carry through (a module's hand-placed belts) is routed
         # as its parts outside them, each to the player's belt at the port (N1, S3)
         parts = _split(design, table, layout, g0, base_graph, cellsets,
                        handed=flat.__dict__.setdefault("_handed", {}))
@@ -457,7 +457,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             # ports whether or not anything stands there
             # (a group with seeds of the player's keeps pass 44's cut, only where its own pieces
             # stand: its seeds go to the search under the group's name, and a part cut off them
-            # laid over them, the story's i7m3 at pass 46: found, not built)
+            # placed over them, the story's i7m3 at pass 46: found, not built)
             sub, nested_at = [], []
             for _b, gp in parts:
                 info = {}
@@ -483,7 +483,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                 if nest:
                     nested_by[g0.name] = (g0, nest, [], before)
         elif len(parts) == 1 and parts[0][1] is g0:
-            # I1 M13: a group crossing a module's edge with nothing standing there is laid as
+            # I1 M13: a group crossing a module's edge with nothing standing there is placed as
             # its parts each side, the inside one held to the module's area. B9 (pass 44): where
             # the group's own pieces stand on the port's inside cell (a module routed alone and
             # pasted), it is cut there too, and the inside part may be kept (below)
@@ -507,11 +507,11 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             out_stale.pop(g0.name, None)
         for base, g in parts:
             work.append((base, g0, g))
-    # B9 S2 (pass 44): the inside parts the standing pieces carry are kept: nothing laid, nothing
+    # B9 S2 (pass 44): the inside parts the standing pieces carry are kept: nothing placed, nothing
     # taken up; the outside part ends at the module's port and meets them there
     kept_parts = _kept_inside(inside_cands, gs, out)
     # a part holding a module that states an area of its own is cut only to be kept: where it is
-    # not kept, the group is laid whole, as before (its nested cut is not made, pass 43)
+    # not kept, the group is placed whole, as before (its nested cut is not made, pass 43)
     for gname, (g0, names, mine, fallback) in nested_by.items():
         if all((gname, b) in kept_parts for b in names):
             continue
@@ -520,7 +520,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         out.kept_inside.pop(gname, None)
         out.inside_notes[gname] = [x.replace("is kept (", "is not kept (").split(" (")[0]
                                    for x in out.inside_notes.get(gname, ())] + [
-            "the group is laid as before, uncut at the module's ports (a part holding a module "
+            "the group is placed as before, uncut at the module's ports (a part holding a module "
             "with an area of its own is cut there only where it stands carried)"]
         work = [w for w in work if w[1].name != gname] + (
             [(b, g0, gp) for b, gp in fallback] if fallback else [(gname, g0, g0)])
@@ -549,7 +549,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     # S4 M14 (pass 57): a seeded group is cut and shut as any other; each seed of the player's
     # goes to the search with the part whose box it stands in (the innermost part's whose
     # module's area holds it; the outermost part's otherwise), named by that part, so a part never
-    # lays over a seed it was not told of
+    # places over a seed it was not told of
     # TEST: S4 M14 tests/test_router_p57_cut_every_port.py a seed inside the box is the inside
     #       part's
     by_group = {}
@@ -600,7 +600,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                                                    if n in flat.nets and n not in flat.lane_of
                                                    and flat.nets[n].lane in ("L", "R")}
     # a lane pair one of whose nets could not be posed is no pair: its other net fails with it
-    # (the pair job lays the two lanes together, F1)
+    # (the pair job places the two lanes together, F1)
     for pair, (a, b) in list(out.pair_groups.items()):
         lost = [n for n in (a, b) if n not in flat.nets]
         if not lost:
@@ -633,7 +633,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
             m.takes = frozenset(i["name"] for i in cat.recipe(m.recipe).get("ingredients") or ()
                                 if i.get("type") != "fluid")
     out.stand_ins = frozenset(stand)
-    # a lane group's patch that the ends did not make a pair is laid whole (F1, S2)
+    # a lane group's patch that the ends did not make a pair is placed whole (F1, S2)
     for k in [k for k in patch if "|" in k and k not in flat.pairs]:
         patch.pop(k)
         out_stale.pop(k, None)

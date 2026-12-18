@@ -1,12 +1,12 @@
 """Standing tiers (P2, S2, S3; router pass 40; card 0033).
 
 The router never changes the tier of a piece that stood before the route step (the player's
-seeds, a kept route's pieces), and the pieces it lays new for a net are of exactly the tier the
+seeds, a kept route's pieces), and the pieces it places new for a net are of exactly the tier the
 script names, slower than what stands or not (card 0033, which took back pass 40's tier floor):
 the row names both tiers where they differ, the record gives the tier the net stands at, and a
 net the named tier leaves short is said plainly by the judge, with the figures.
 Before: the final ``retier`` made every toolkit piece of a served net the slowest tier that
-carries, so a kept route laid red for a larger ask went back to yellow, and a net whose player's
+carries, so a kept route placed red for a larger ask went back to yellow, and a net whose player's
 pieces were express was continued in yellow where yellow carries. No game.
 """
 import unittest
@@ -64,7 +64,7 @@ class Floor(unittest.TestCase):
         got = names(r.layout, "n")
         # the seeds keep their tier; the new pieces are the tier named (card 0033)
         self.assertEqual(got, ["express-transport-belt", "fast-transport-belt"], r.lines)
-        self.assertIn("laid at fast-transport-belt as named; the net stands at "
+        self.assertIn("placed at fast-transport-belt as named; the net stands at "
                       "express-transport-belt", r.of("n").reason, r.lines)
         # the record gives the tier the net stands at, and so does fk.api
         self.assertEqual(r.of("n").tier, "express-transport-belt")
@@ -85,7 +85,7 @@ class Floor(unittest.TestCase):
         self.assertIn("the tier named for it is transport-belt (15/s a belt), slower than the "
                       "express-transport-belt it stands at, and it asks 25/s", text)
 
-    def test_P2_the_named_tier_is_laid_where_nothing_stands(self):
+    def test_P2_the_named_tier_is_placed_where_nothing_stands(self):
         d = design(LINE.replace("RATE", "5"), head=False)
         r = route(d, options=TIERS)
         self.assertEqual(names(r.layout, "n"), ["fast-transport-belt"])

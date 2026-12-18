@@ -135,7 +135,7 @@ class FakeFluidOracle(O.Oracle):
     def __init__(self, conn, level, draw):
         self._cat = None
         self.chunk = O.CHUNK
-        self.placements = [type("P", (), {"connections": {conn.name: conn}})()]
+        self.pastes = [type("P", (), {"connections": {conn.name: conn}})()]
         self.level, self.draw = level, draw
         self.pads = []
 

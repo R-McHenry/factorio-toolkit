@@ -18,7 +18,7 @@ Cells with their own belts and hands, for a Stack (fk/library/rows.fk): AsmCell,
 AsmCell2, SmeltCell (ore and fuel one lane each), LabCell, DrillCell.
 
 Nets
-- A net joins sources to takers of one item; the router lays what carries it. The item comes
+- A net joins sources to takers of one item; the router places what carries it. The item comes
   from the ports (a recipe, a drill's item); a port that names none (a lab, a plain chest)
   needs a piece of your own that says it (see module, below).
 - rate=N/s on a source or taker states a figure the toolkit cannot know (a chest's supply).
@@ -33,7 +33,7 @@ Supply
 
 Placing and turning
 - @(x, y) is the piece's origin cell. A 3x3's origin is its middle; a 2x2's is its higher-x,
-  higher-y cell, so a 2x2 at @(x, y) covers x-1..x, y-1..y.
+  higher-y cell, so a 2x2 at @(x, y) occupies x-1..x, y-1..y.
 - @(x, y, rot N) turns the piece N quarters clockwise about its origin cell: its ports turn with
   it. A 3x3 keeps its cells; a 2x2 moves: on the same four cells as @(x, y) it is
   @(x-1, y, rot 1), @(x-1, y-1, rot 2), @(x, y-1, rot 3).

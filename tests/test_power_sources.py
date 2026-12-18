@@ -1,13 +1,13 @@
 """A source of power on the grid (SPEC part 16: Q4, Q10, Q11; NOTES "Power sources on the grid").
 
 A generator, a solar panel, an accumulator or an energy interface is on the electric network only
-when a pole supplies it, as a machine is. So ``cover power`` takes each one in the layout as a
+when a pole supplies it, as a machine is. So ``place_poles`` takes each one in the layout as a
 target, and ``check power`` reports one that no pole supplies, so a factory's only source never
 stands unconnected while the check says nothing.
 """
 import unittest
 
-from fk.covers import cover_power, check_power
+from fk.covers import place_poles, check_power
 from fk.covers import areas as A
 from fk.covers.result import UNSERVED
 from fk.facts.catalog import Catalog
@@ -43,21 +43,21 @@ class CoverReachesTheSource(unittest.TestCase):
                           ("m", ASM, 20, 0, GEAR))
 
     def test_Q4_the_cover_serves_the_source_and_the_machine(self):
-        c = cover_power(self.lay, catalog=CAT)
+        c = place_poles(self.lay, catalog=CAT)
         self.assertEqual(set(c.served), {"power", "m"})
         self.assertEqual(len(c.networks), 1)
         self.assertEqual(c.findings, ())
 
     def test_Q6_the_source_and_the_machine_are_one_network(self):
-        c = cover_power(self.lay, catalog=CAT)
+        c = place_poles(self.lay, catalog=CAT)
         self.assertEqual(check_power(merged(self.lay, c), catalog=CAT), ())
 
     def test_Q4_a_source_named_in_targets_is_served(self):
-        c = cover_power(self.lay, ["power"], catalog=CAT)
+        c = place_poles(self.lay, ["power"], catalog=CAT)
         self.assertEqual(c.served, ("power",))
 
     def test_Q4_a_source_left_out_of_targets_is_not(self):
-        c = cover_power(self.lay, ["m"], catalog=CAT)
+        c = place_poles(self.lay, ["m"], catalog=CAT)
         self.assertEqual(c.served, ("m",))
 
 

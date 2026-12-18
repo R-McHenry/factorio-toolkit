@@ -5,12 +5,12 @@ The PU cell (chain-puchain, bay-pubay): red circuits come up the east belt's lef
 into the assembler, and its units go back onto the right lane by another hand, both north. Since
 pass 37 the belt's two lanes are two ports (``r_in, p_in``) and the two lanes' nets are two nets:
 ``rc`` (red circuits, the left lane) and ``out`` (the units, the right lane). They meet at no end,
-so each is laid alone (``lanes.belt_pairs``): ``rc`` held to the left lane where it ends on the
+so each is placed alone (``lanes.belt_pairs``): ``rc`` held to the left lane where it ends on the
 cells' belt, ``out`` free from the cells' tail to ``chips``.
 
 Leaks are judged by net (the owner): the red circuits left over on the tail's left lane would ride
 the units' belt to ``chips``, a connection of ``out`` only, a leak of ``rc``. Before pass 37 a
-router exemption (``flat.leftovers``) passed them; since pass 38 the router lays a lane stop where
+router exemption (``flat.leftovers``) passed them; since pass 38 the router places a lane stop where
 ``out`` leaves the cells' tail (``lanes.lane_stops``): ``out``'s first piece is an underground
 exit fed from its side by the cells' belt, whose closed side blocks the left lane (F1, measured
 on 2.1.27 in tools/measurements/lanes/ugside), so the red circuits back up there.
@@ -44,7 +44,7 @@ class PairFeedTake(unittest.TestCase):
         self.assertEqual(rest, [])
 
     def test_F1_the_red_circuits_ride_the_left_lane_and_the_units_start_at_a_lane_stop(self):
-        """F1: rc's pieces are laid onto the left lane; out's first piece, on the tile past the
+        """F1: rc's pieces are placed onto the left lane; out's first piece, on the tile past the
         cells' tail (10, 29), is an underground exit fed from its side, and every piece of out
         names the whole belt (the units alone ride it)."""
         lay = self.r.layout

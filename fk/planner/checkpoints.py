@@ -16,6 +16,7 @@ import os
 from dataclasses import dataclass
 
 from ..build import content
+from .plan import pastes_entity
 
 __all__ = ["Checkpoint", "key_at", "save", "resume_point", "PREFIX"]
 
@@ -55,10 +56,11 @@ def item_at(plan, place):
 
 
 def _files(item, base_dir):
-    """The files an action reads: a paste's or place's layout, a game call's ``--file``."""
+    """The files an action reads: the layout of a paste or a comparison, a game call's
+    ``--file``. The paste of one entity reads none."""
     word, args = getattr(item, "word", None), list(getattr(item, "args", ()))
     out = []
-    if word in ("paste", "place", "compare") and args:
+    if word in ("paste", "compare") and args and not (word == "paste" and pastes_entity(args)):
         out.append(args[0])
     got = [p if os.path.isabs(p) else os.path.join(base_dir, p) for p in out]
     if word == "game" and "--file" in args[:-1]:

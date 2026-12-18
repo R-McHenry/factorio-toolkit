@@ -1,5 +1,5 @@
 """The lane physics (SPEC F1, F2): the table in ``fk.physics.lanephys``, the rates of belts and
-inserters in ``fk.facts.rates``, and the lane graph's edges on small hand-laid layouts
+inserters in ``fk.facts.rates``, and the lane graph's edges on small hand-placed layouts
 (``fk.judge.lanes``). Directions in the table are 0 N, 4 E, 8 S, 12 W; L and R look along the flow.
 """
 import unittest

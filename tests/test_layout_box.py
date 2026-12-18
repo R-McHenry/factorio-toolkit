@@ -1,5 +1,5 @@
 """I1: the writer refuses an entity outside the design's own area (the top level's ``box``, M13),
-naming it; the area travels with the layout: its text, a paste, a turn, a stand-in, and the
+naming it; the area travels with the layout: its text, a placing into another, a turn, a stand-in, and the
 elaboration that states it. No build, no game."""
 import os
 import tempfile
@@ -98,9 +98,9 @@ class TravelTest(unittest.TestCase):
         self.assertEqual(t.area.in_(t.node).tuple(t.node), (-9, 0, 0, 9))
         self.assertEqual(invariants(t, CAT), ())
 
-    def test_G17_a_paste_under_a_prefix_does_not_take_the_pasted_area(self):
+    def test_G17_a_layout_placed_under_a_prefix_does_not_take_its_area(self):
         into = Layout(name="big", node=Node("big"))
-        got = ops.paste(into, boxed(IN), 3, 3, 0, prefix="cell")
+        got = ops.place_into(into, boxed(IN), 3, 3, 0, prefix="cell")
         self.assertIsNone(got.area)
 
     def test_M13_the_elaborated_layout_carries_the_designs_box(self):

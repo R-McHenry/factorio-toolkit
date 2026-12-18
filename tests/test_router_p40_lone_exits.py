@@ -56,8 +56,8 @@ class Judge(unittest.TestCase):
         d, t = _design()
         from fk.router.standing import standing_layout
         stand = standing_layout(d)
-        laid = [e for e in r0.layout.entities.values() if e.owner.startswith("~")]
-        lay = stand.with_entities(add=_moved(stand, laid))
+        placed = [e for e in r0.layout.entities.values() if e.owner.startswith("~")]
+        lay = stand.with_entities(add=_moved(stand, placed))
         j = judgecalls.judge(d, lay, t, catalog=cat())
         turned = [f for f in j.findings if f.code == "ug-turned"]
         self.assertEqual(len(turned), 1, [f.text() for f in j.findings])
@@ -82,7 +82,7 @@ class Judge(unittest.TestCase):
 
 
 class Router(unittest.TestCase):
-    """The router never lays a lone exit where the game would link it with another end."""
+    """The router never places a lone exit where the game would link it with another end."""
 
     @classmethod
     def setUpClass(cls):

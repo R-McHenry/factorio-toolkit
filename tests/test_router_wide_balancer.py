@@ -1,7 +1,7 @@
 """A wide net under the default reach is joined by a balancer: every driver reaches every consumer
 (N2, N3).
 
-A net too big for one belt was laid as separate belts, each joining its share of the drivers to
+A net too big for one belt was placed as separate belts, each joining its share of the drivers to
 its share of the consumers, and the judge rightly said "not connected" (hourglass-24to24, -32to16,
 -32to32). Under the default reach the drivers are now gathered into the inputs of a measured
 balancer and its outputs dealt out to the consumers (``fk.router.search.widebal``). A net written
@@ -66,7 +66,7 @@ class Joined(unittest.TestCase):
         r = route(d, standing(d), t, options=FAST)
         rec = {x.net: x for x in r.routes}["plates"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
-        # no balancer: a splitter a ribbon lays to fan its own belt out to its consumers may
+        # no balancer: a splitter a ribbon places to fan its own belt out to its consumers may
         # stand (three belts of one lane's drivers each, N4), never the 4-belt balancer's set
         from fk.router.search import widebal
         bal = sum(1 for row in widebal.template(4, False, False) if row[0] == "splitter")

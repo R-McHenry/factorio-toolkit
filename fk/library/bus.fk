@@ -8,7 +8,7 @@
 # first cell's west edge, `a_out` on the last cell's east edge, and the same for b, c, d; the
 # ports between cells mate. A bus of another width or with two items on a belt is a copy of
 # this module with its belts' lines changed. Taps and loads are the ends of a Stack, or a bus
-# cut in two Stacks with a module between them: nothing is laid into the middle of a Stack,
+# cut in two Stacks with a module between them: nothing is placed into the middle of a Stack,
 # which has no free edge there.
 module BusCell<a, b, c, d> box (0, 0) (0, 3) {
   w = Literal<file="ents/bus_cell.ent"> @(0, 0)

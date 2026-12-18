@@ -248,7 +248,7 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row
     of the ask table the script could move items for, from the mean of the last ``settle_n``
     windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran
-    it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the
+    it and what they made. ``terrain`` is the ground (``Oracle.paste``), ``research`` the
     force's (``Oracle``; None: the force the build stated, F2); the first line names the force. The script moves items into and out of each machine itself,
     past every inserter, the player's included: the separation is between the machines that
     process and the connectors, and inserters are always the router's (the owner, 2026-12-13)."""
@@ -272,7 +272,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         raise OracleError(f"the Lua mode's power: {got}")
     things, p = {}, None
     if layout.entities:
-        p = o.place(layout, terrain=terrain)
+        p = o.paste(layout, terrain=terrain)
         if p.dark:
             raise OracleError(f"{p.name}: {p.dark} powered entities have no power")
         things = p.things
@@ -501,7 +501,7 @@ class Plan:
 
 def plan(grps, kinds) -> Plan:
     """The ``Plan`` of the groups ``grps`` over the entities that stand: ``kinds`` maps each
-    entity key that stands in the game to its prototype's kind (in the placement's order)."""
+    entity key that stands in the game to its prototype's kind (in the paste's order)."""
     # TEST: O6 a group's sources give to its destinations and its sinks, indexed in order
     sinks, supplies, rows = [], [], []
     for g in grps:

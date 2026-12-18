@@ -89,11 +89,11 @@ class Grown(unittest.TestCase):
         d = seed(d, "n", [lay(d.layout, rws).entities[r.split()[0]] for r in rws])
         t = asks(d)
         r = route(d, st.standing_layout(d, first), t)
-        laid = r.layout
+        placed = r.layout
         for e in mine:
-            self.assertTrue(any(laid.xy(x) == first.xy(e) and x.owned_by == "player"
-                                for x in laid.route_of("n")), e.key)
-        j = judge(d, laid, t, routed=r)
+            self.assertTrue(any(placed.xy(x) == first.xy(e) and x.owned_by == "player"
+                                for x in placed.route_of("n")), e.key)
+        j = judge(d, placed, t, routed=r)
         self.assertTrue(j.verdict.complete, j.lines)
 
 

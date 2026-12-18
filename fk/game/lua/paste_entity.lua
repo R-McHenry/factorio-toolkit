@@ -1,10 +1,10 @@
--- Direct placement (X12): one entity by name at a game position, built where things are free and
--- a ghost otherwise. Replies JSON {ok, err, refused}. Nothing is wired: a pole joins nothing by
--- itself here (Y14). The game's check for a player's hand comes first (build check `manual`, or
+-- The paste of one entity (X12): an entity by name at a game position, built where things are
+-- free and a ghost otherwise. Replies JSON {ok, err, refused}. Nothing is wired: a pole joins
+-- nothing by itself here (Y14). The game's check for a player's hand comes first (build check `manual`, or
 -- `manual_ghost` for a ghost): `create_entity` alone builds anything anywhere (on a cliff, on
--- water, over another entity, a drill with no ore, a pump off the shore), so a place the game
+-- water, over another entity, a drill with no ore, a pump off the shore), so an entity the game
 -- would refuse a player is refused (R2; the caller asks why). Ground the game has not generated is
--- generated first only when FORCED (X10, X12); else the place is refused {ungenerated = true}.
+-- generated first only when FORCED (X10, X12); else the entity is refused {ungenerated = true}.
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 if not s or not f then rcon.print('no surface or force') return end
 local FREE = @FREE@

@@ -5,7 +5,7 @@ pumps, and the machines and chests they serve); an edge is "items can move from 
 by the game's rules of facing, underground pairing, inserter pick-up and drop, and fluid box
 connection. An inserter is a route piece like a belt (N2).
 
-Everything is whole cells (G1): a node's ``tiles`` are the cells its entity covers
+Everything is whole cells (G1): a node's ``tiles`` are the cells its entity occupies
 (``layout.cells``), its ``cell`` the origin cell and ``dir`` its direction (0 N, 4 E, 8 S,
 12 W). Nothing here converts to game positions (G7).
 
@@ -120,7 +120,7 @@ class Node:
     net: str | None                # its net attribute as written
     cell: tuple                    # origin cell
     dir: int                       # 0..15, N = 0; no direction counts as north
-    tiles: tuple                   # the cells it covers, sorted
+    tiles: tuple                   # the cells it occupies, sorted
     ug: str | None = None          # "in" | "out" for an underground end
     recipe: str | None = None
     prio: tuple | None = None      # a splitter's (input, output) priority: "left", "right" or None

@@ -4,7 +4,7 @@ A private game on the player's machine, started from the run's own map at its fi
 never touches the live game (K10). Time stands still in it except while a play moves it on; the
 same save with the same actions gives the same game (K11). A save state is named, and can be
 saved, loaded and listed (K12). Every write and read of part 18 works on it by the same calls;
-the planner adds only time control, save states and free placement (K13).
+the planner adds only time control, save states and free building (K13).
 
 Its files are in ``<folder>/planner``: ``config.ini``, ``server-settings.json``, ``rcon.pw``,
 ``state.json`` (the server's process and ports), ``server.log`` and ``write/`` (the game's
@@ -58,7 +58,7 @@ _NO_WINDOW = srv.NO_WINDOW
 class PlannerGame(Game):
     kind = "planner"
 
-    #: a paste or place on the planner builds at once, at no cost, when asked (K13)
+    #: a paste on the planner is built at once, at no cost, when asked (K13)
     free = True
     #: what the kit printed when the planner began from a kickoff (K10), else None
     kickoff_report = None
@@ -283,7 +283,7 @@ def kickoff_map_gen(seed=None, map_gen: dict | None = None) -> dict:
 def run_kit(game, kit: str | None = None) -> dict:
     """Set the kit up on ``game`` (a fresh map): the Lua file ``kit`` (default the library's
     ``kit/kickoff.lua``) run once as a generic Lua call (X14, logged as any write, X16). -> the
-    JSON it printed: ``ok``, ``failed`` (what it could not place, and where), what it built."""
+    JSON it printed: ``ok``, ``failed`` (what it could not build, and where), what it built."""
     from ..game import write as gwrite
     path = kit or KIT_LUA
     with open(path, encoding="utf-8") as f:

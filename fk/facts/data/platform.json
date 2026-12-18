@@ -2288,7 +2288,7 @@
  },
  "foundation_over_rule": {
   "asteroid-collector": {
-   "free": "laid",
+   "free": "pasted",
    "ghost": "refused",
    "readings": {
     "free": {
@@ -2318,7 +2318,7 @@
       "ghosts": 0,
       "had": 0,
       "island": {},
-      "laid": 1,
+      "pasted": 1,
       "platform": true
      },
      "stood_before": true
@@ -2350,7 +2350,7 @@
       "ghosts": 1,
       "had": 0,
       "island": {},
-      "laid": 0,
+      "pasted": 0,
       "platform": true
      },
      "stood_before": true
@@ -2359,7 +2359,7 @@
   },
   "control_ghost_built": true,
   "thruster": {
-   "free": "laid",
+   "free": "pasted",
    "ghost": "refused",
    "readings": {
     "free": {
@@ -2389,7 +2389,7 @@
       "ghosts": 0,
       "had": 0,
       "island": {},
-      "laid": 1,
+      "pasted": 1,
       "platform": true
      },
      "stood_before": true
@@ -2421,7 +2421,7 @@
       "ghosts": 1,
       "had": 0,
       "island": {},
-      "laid": 0,
+      "pasted": 0,
       "platform": true
      },
      "stood_before": true
@@ -2898,7 +2898,7 @@
   "robot-energy-usage": 1,
   "solar-power": 100
  },
- "source": "read from the game over RCON in a private planner game (tools/read_platform.py): a space platform made on the lab force with its starter pack; tile prototypes' collision layers; surface properties of the platform surface and of each planet; every placeable entity's surface_conditions, checked with can_place_entity (manual) on open foundation, on the lab surface and on empty space; the thruster's and asteroid collector's tile_buildability_rules as cells per direction, checked by laying the predicted tiles and flipping each cell of a window round them alone; foundation asked by the paste's Lua (tile ghost, and laid at once) on a standing thruster's and collector's empty cell",
+ "source": "read from the game over RCON in a private planner game (tools/read_platform.py): a space platform made on the lab force with its starter pack; tile prototypes' collision layers; surface properties of the platform surface and of each planet; every placeable entity's surface_conditions, checked with can_place_entity (manual) on open foundation, on the lab surface and on empty space; the thruster's and asteroid collector's tile_buildability_rules as cells per direction, checked by setting the predicted tiles and flipping each cell of a window round them alone; foundation asked by the paste's Lua (tile ghost, and pasted at once) on a standing thruster's and collector's empty cell",
  "stand_on_empty": [
   "construction-robot",
   "logistic-robot"

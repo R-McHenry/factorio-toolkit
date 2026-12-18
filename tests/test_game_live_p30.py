@@ -199,11 +199,11 @@ rcon.print('ok')""")
             f"name = {json.dumps(name)}}} + #game.get_surface('lab').find_entities_filtered{{"
             f"position = {{{gx}, {gy}}}, ghost_name = {json.dumps(name)}}})").strip())
 
-    def test_X12_R2_a_place_one_tile_off_a_valid_one_is_refused_with_why(self):
-        """X12 R2: direct placement asks the game's check for a player's hand first: a belt on a
+    def test_X12_R2_an_entity_one_tile_off_a_valid_cell_is_refused_with_why(self):
+        """X12 R2: one entity's paste asks the game's check for a player's hand first: a belt on a
         cliff's cell, a chest on water, a drill with no ore, a pump one tile back from the shore
         or in a one-tile pond, a belt on a chest, a ghost belt on a cliff are each refused
-        (``place-refused`` naming why), nothing laid; the pump on the shore is placed. Before,
+        (``paste-refused`` naming why), nothing pasted; the pump on the shore is pasted. Before,
         ``create_entity`` built every one of them."""
         from fk.game import write as W
         self.ground()
@@ -217,22 +217,22 @@ rcon.print('ok')""")
         for name, cell, ghost, why in cases:
             self.game.free = not ghost
             try:
-                ch = W.place(self.game, name, cell, 0, catalog=self.cat)
+                ch = W.paste_entity(self.game, name, cell, 0, catalog=self.cat)
             finally:
                 self.game.free = True
-            self.assertEqual([f.code for f in ch.findings], ["place-refused"], (name, cell))
+            self.assertEqual([f.code for f in ch.findings], ["paste-refused"], (name, cell))
             self.assertIn(why, ch.findings[0].msg, (name, cell))
-            self.assertEqual(ch.laid, ())
+            self.assertEqual(ch.pasted, ())
             self.assertEqual(self.standing(name, cell), 0, (name, cell))
-        ch = W.place(self.game, "offshore-pump", (1238, -1180), 0, catalog=self.cat)
+        ch = W.paste_entity(self.game, "offshore-pump", (1238, -1180), 0, catalog=self.cat)
         self.assertEqual(ch.findings, ())
         self.assertEqual(self.standing("offshore-pump", (1238, -1180)), 1)
 
     def test_X10_R2_a_paste_names_what_the_game_refuses_and_what_it_clears(self):
         """X10 R2: a free paste and a ghost paste of a drill with no ore and a pump a tile back
-        from the shore: each is ``paste-refused`` with why and not in ``laid``; a belt over a
+        from the shore: each is ``paste-refused`` with why and not in ``pasted``; a belt over a
         cliff's cell says the cliff (``paste-cliff``: destroyed / ordered out) and a chest on water
-        the landfill (``paste-landfill``); the rest is laid."""
+        the landfill (``paste-landfill``); the rest is pasted."""
         from fk.game import write as W
         from tests.test_game_live import layout
         for ghosts in (False, True):
@@ -248,7 +248,7 @@ rcon.print('ok')""")
             self.assertEqual(set(refused), {"1210,-1160", "1235,-1179"}, ghosts)
             self.assertIn("no resource", refused["1210,-1160"])
             self.assertIn("water edge", refused["1235,-1179"])
-            self.assertEqual(sorted(r[1] for r in ch.laid),
+            self.assertEqual(sorted(r[1] for r in ch.pasted),
                              ["offshore-pump", "transport-belt", "wooden-chest"])
             codes = {f.code: f.msg for f in ch.findings}
             self.assertIn("destroyed" if not ghosts else "ordered out", codes["paste-cliff"])
@@ -263,7 +263,7 @@ rcon.print('ok')""")
         refuses it (``turn-off-grid``) and leaves the pump; a half turn is done."""
         from fk.game import write as W
         self.ground()
-        W.place(self.game, "pump", (1220, -1210), 0, catalog=self.cat)
+        W.paste_entity(self.game, "pump", (1220, -1210), 0, catalog=self.cat)
         ch = W.turn(self.game, (1220, -1210), "pump", 4)
         self.assertEqual([f.code for f in ch.findings], ["turn-off-grid"])
         ch = W.turn(self.game, (1220, -1210), "pump", 8)

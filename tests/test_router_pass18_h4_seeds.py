@@ -2,10 +2,10 @@
 
 The setup of ``tests/test_holds_h.py`` (Seeded): the iron belt along y 5 is the player's seed,
 named ``b_cu|a_fe`` (the copper rider on its left lane), and one belt of it is gone. Before, the
-host was grown from its own pieces alone: the carried router laid it again one row over (y 4)
+host was grown from its own pieces alone: the carried router placed it again one row over (y 4)
 beside the seeds, which then carried nothing. Now seeds on a shared belt go with the patch and are
 kept (``kept_seeds``), handed over by the host's own lane (``ends._own_seed``): the gap is
-filled and nothing else of the host is laid. (The rider, whose hand stood on the seeds, rides
+filled and nothing else of the host is placed. (The rider, whose hand stood on the seeds, rides
 the grown host: router pass 25, tests/test_router_pass25_rider_rides.py.)
 """
 import unittest
@@ -41,7 +41,7 @@ class GrownFromSeeds(unittest.TestCase):
         p = plan_routes(s.d, cls.lay, s.t)
         cls.r = route(s.d, p.layout, s.t, plan=p)
 
-    def test_H4_S4_only_the_gap_is_laid(self):
+    def test_H4_S4_only_the_gap_is_placed(self):
         """H4, S4: the host's new belts stand on row 5 only (the gap), none on another row."""
         new = [e for e in self.r.layout.entities.values()
                if e.owner == "~a_fe" and e.owned_by != "player" and "belt" in e.name

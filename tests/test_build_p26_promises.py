@@ -206,7 +206,7 @@ write_layout(r.layout.with_entities(add=[extra]), os.path.join(out_dir(OUTD), "b
             K.run(self.dir, body)
         self.assertFalse(os.path.exists(os.path.join(self.dir, "out", "bad.fkp")))
 
-    def test_T1_G1_a_script_that_lays_a_piece_at_a_half_cell_is_refused(self):
+    def test_T1_G1_a_script_that_places_a_piece_at_a_half_cell_is_refused(self):
         body = '''
 from fk.api import *
 force(research="none")
@@ -233,7 +233,7 @@ patch(r.layout, d, "mine", module="", cell=(50, 50), expect="transport-belt")   
         self.assertIn("patch mine: missed its target", lines)
 
     def test_T1_S3_a_script_cannot_make_the_toolkit_move_a_players_piece(self):
-        """The script lays its own belt where the router's would go; the toolkit routes round
+        """The script places its own belt where the router's would go; the toolkit routes round
         it and the piece stands where the player put it, unchanged (S3)."""
         body = '''
 import os

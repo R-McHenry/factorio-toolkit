@@ -1,5 +1,5 @@
 """The upgrade call keeps the record (X13, X17): an ordered upgrade moves the entity's row to
-the new name, keeping its key, net and the paste that laid it."""
+the new name, keeping its key, net and the paste that pasted it."""
 import unittest
 
 from fk.game import write as W, record as REC

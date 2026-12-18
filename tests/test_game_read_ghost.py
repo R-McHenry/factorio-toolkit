@@ -1,6 +1,6 @@
 """A ghost over an ordered-out entity of the same name and place (SPEC part 18: X1, X2, X4).
 
-A paste with ghosts over a belt turned another way lays a ghost and orders the old belt out: one
+A paste with ghosts over a belt turned another way pastes a ghost and orders the old belt out: one
 place holds two rows of one name, a ghost and an entity ordered out, and in a staged plan both
 may carry the toolkit's key in their tags. The reading lists both, each with its own state and
 its own blueprint fields, and never refuses a state the game can be in (X1). Two builds' pieces

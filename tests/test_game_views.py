@@ -103,7 +103,7 @@ class MatchTest(unittest.TestCase):
         m = M.match(rd, line_layout(), at=(20, 0, 0), catalog=CAT)
         self.assertEqual(m.seen["?/27,0,stone-furnace"].key, "smelt/f")
 
-    def test_X4_X17_the_record_marks_what_the_toolkit_laid(self):
+    def test_X4_X17_the_record_marks_what_the_toolkit_pasted(self):
         rec = REC.Record((REC.Row((0, 4), "wooden-chest", "x/c", None, "paste", 1),))
         m = M.match(reading(), line_layout(), record=rec, catalog=CAT)
         self.assertTrue(m.seen["?/0,4,wooden-chest"].recorded)

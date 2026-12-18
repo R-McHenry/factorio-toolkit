@@ -8,7 +8,7 @@ cable net is owed both makers, each iron net only its own, and nothing joins the
 
 The cable shares belts with two nets, so it is no pair job (``lanes.belt_pairs``). Since pass 38
 each end that two held nets share is a shared end (``lanes.shared_ends``): the net with fewer
-shared ends is laid first, and the cable then side-loads onto the left lane of each iron belt at
+shared ends is placed first, and the cable then side-loads onto the left lane of each iron belt at
 the cell's edge (a host there, the search's ``NetJob.shared_goals``). The judge reads every net
 connected, met and unmixed.
 """

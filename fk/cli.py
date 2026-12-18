@@ -13,7 +13,7 @@ function, and prints what it returned. Nothing is computed here.
     fk look [AREA] [--layout FILE [--at @X,Y[,R]]] [--scale N]                               X19
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
     fk paste LAYOUT [@X,Y[,R]] [ghosts] [--force]                                     X10, K17
-    fk place NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
+    fk paste NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
     fk turn | recipe | request | wire | cut | upgrade | research | game LUA           X13, X14
     fk carry ITEM COUNT in|out @X,Y [--name E] [--inventory NAME] [--slot N]          X18
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
@@ -458,7 +458,7 @@ def cmd_compare(args) -> int:
     from .game import compare as gcompare, read as gread
     from .facts.catalog import Catalog
     from .layout import ops, text as ltext
-    p = _parser("compare", "Compare a layout, placed at @X,Y[,R], with the game: what only the "
+    p = _parser("compare", "Compare a layout, as pasted at @X,Y[,R], with the game: what only the "
                 "game has, what only the layout has, and what differs (X7).")
     p.add_argument("layout")
     p.add_argument("at", nargs="?", default="@0,0")
@@ -499,9 +499,9 @@ def cmd_write(word, args) -> int:
     o, rest = p.parse_known_args(args)
     if word not in gwrite.ACTIONS and word not in ("speed", "warn"):
         raise _misuse(f"{word}: not a write action")
-    if word in ("place", "paste") and len(rest) > 1 and "," in rest[1] \
+    if word == "paste" and len(rest) > 1 and "," in rest[1] \
             and not rest[1].startswith("@"):
-        rest[1] = "@" + rest[1]                  # `fk place NAME X,Y` as the usage line has it
+        rest[1] = "@" + rest[1]                  # `fk paste NAME X,Y` as the usage line has it
     from .planner import plan as pplan
     from .report import Misuse
     bad = pplan.misfit(word, rest)              # K29, K30: before a game is asked for
@@ -509,7 +509,7 @@ def cmd_write(word, args) -> int:
         raise Misuse(bad[0], advice=f"write: fk {bad[1]}")
     unknown = pplan.unknown_names(word, rest)   # K31
     if unknown:
-        raise Misuse(f"nothing in the game is named {unknown[0]!r}")
+        raise Misuse(pplan.no_such(word, rest, unknown[0]))
     game = None if word == "warn" else _game(o)         # a warning needs no game
     try:
         r = perform(game, Action(word, tuple(rest), text=" ".join([word, *rest])),
@@ -522,9 +522,9 @@ def cmd_write(word, args) -> int:
         if r:
             print(r)
         return OK
-    n = (len(getattr(r, "laid", ())), len(getattr(r, "removed", ())),
+    n = (len(getattr(r, "pasted", ())), len(getattr(r, "removed", ())),
          len(getattr(r, "changed", ())), len(getattr(r, "wires", ())))
-    return _print(r, f"{word}: {n[0]} laid, {n[1]} removed, {n[2]} changed, {n[3]} wires "
+    return _print(r, f"{word}: {n[0]} pasted, {n[1]} removed, {n[2]} changed, {n[3]} wires "
                      f"(tick {getattr(r, 'tick', 0)})")
 
 
@@ -754,7 +754,7 @@ def cmd_check(args) -> int:
     """fk check power|robots|beacons LAYOUT (Q11)."""
     from . import api
     p = _parser("check", "A cover's check on a layout as it stands (Q11): findings, whatever "
-                "laid it. beacons takes KEY=COUNT words (the beacons each entity wants); "
+                "placed it. beacons takes KEY=COUNT words (the beacons each entity wants); "
                 "robots takes logistic or construction (default logistic).")
     p.add_argument("word", choices=("power", "robots", "beacons"))
     p.add_argument("layout")
@@ -775,7 +775,7 @@ def cmd_check(args) -> int:
 
 
 _VIEWS = ("read", "inspect", "walk", "census", "stock", "look")
-_WRITES = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
+_WRITES = ("paste", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
            "upgrade", "research", "carry", "game", "speed", "warn")
 
 COMMANDS = {"build": cmd_build, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
@@ -812,8 +812,7 @@ _WHAT = {
     "corpus": ("fk corpus [NAME ...]", "route and measure the stored designs"),
     "check": ("fk check power|robots|beacons LAYOUT", "a cover's check on a layout"),
     "game": ("fk game LUA | fk game --file NAME [WORD ...]", "run Lua in the game"),
-    "paste": (None, "lay a layout"),
-    "place": (None, "lay one entity"),
+    "paste": (None, "paste a layout, or one entity, into the game"),
     "remove": ("fk remove X0,Y0,X1,Y1", "take away what stands in an area"),
     "decon": ("fk decon X0,Y0,X1,Y1", "order out what stands in an area, for robots to take"),
     "turn": (None, "turn an entity"),
@@ -997,6 +996,12 @@ def main(argv) -> int:
     if not argv or argv[0] in ("-h", "--help", "help"):
         return cmd_help(argv[1:])
     cmd = COMMANDS.get(argv[0])
+    if cmd is None and argv[0] == "place":
+        # X12: `place` is no command; a misuse that says the paste to write
+        from .planner.plan import PLACE_REFUSED
+        from .report import Misuse
+        print(f"fk place: {Misuse(PLACE_REFUSED[0], advice=f'write: fk {PLACE_REFUSED[1]}')}")
+        return MISUSE
     if cmd is None:
         print(f"fk: no command {argv[0]!r}; `fk help` lists them")
         return MISUSE

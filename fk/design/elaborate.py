@@ -862,7 +862,7 @@ class _Elab:
         for members in groups.values():
             conns = [c for np in members for c in self.nets[np].connections]
             # what travels: the drivers' items, a driver's set name standing for the items the
-            # other connections name that it covers (N12, N13)
+            # other connections name that it includes (N12, N13)
             known = {i for c in conns if c.role == M.DRIVER for i in plain(c.items)}
             dsets = [i for c in conns if c.role == M.DRIVER for i in c.items if setmod.is_set(i)]
             if dsets:
@@ -885,7 +885,7 @@ class _Elab:
                             keep = tuple(i for i in c.items if i in known) if c.items else ()
                         c = dataclasses.replace(c, items=keep or tuple(sorted(known)))
                     elif any(setmod.is_set(i) for i in c.items):
-                        # a set name written on a port: the items of the net it covers (N13)
+                        # a set name written on a port: the items of the net it includes (N13)
                         sets_ = [i for i in c.items if setmod.is_set(i)]
                         mine = plain(c.items)
                         c = dataclasses.replace(c, items=tuple(mine) + tuple(
@@ -1122,7 +1122,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
     it imports, or a ``kind`` line naming one); the design is then that module alone, its body
     the top level in the module's own frame, its stated area the design's box, its edge ports the
     design's ports, ``params`` its parameters (as an instance would give them, M8). A build
-    script routes a module alone this way and pastes the result at each copy.
+    script routes a module alone this way and places the result at each copy.
     """
     # TEST: B9 tests/test_router_p44_hierarchy.py a module elaborated alone has its ports, nets
     #       and box in its own frame, its parameters given

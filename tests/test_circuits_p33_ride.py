@@ -1,8 +1,8 @@
 """Pass 33: circuit wires carried on the power poles that stand (Y9, Y18; Y3, Y6, Y13, Q11).
 
-``lay_wires(..., ride=True)`` lays a wire pole to pole on the layout's power poles (the covers'
+``place_wires(..., ride=True)`` places a wire pole to pole on the layout's power poles (the covers'
 and the player's), within circuit reach, with wire-only poles only where they leave a gap;
-``span={wire: poles}`` lays it to every pole named as well, and ``power_poles`` names them.
+``span={wire: poles}`` places it to every pole named as well, and ``power_poles`` names them.
 
 The three uses the owner named, each a small worked design (what the script writes is in each
 test's docstring):
@@ -15,10 +15,10 @@ import math
 import unittest
 
 from fk.circuits import wires as WI
-from fk.circuits.lay import lay_wires
+from fk.circuits.place import place_wires
 from fk.circuits.ride import merges, power_poles
 from fk.covers import areas as A
-from fk.covers.power import check_power, cover_power
+from fk.covers.power import check_power, place_poles
 from fk.design import WireEnd, WireNet
 from fk.facts.catalog import Catalog
 from fk.geom import Node
@@ -39,7 +39,7 @@ def layout(*rows, wires=()):
 
 
 class D:
-    """A design as ``lay_wires`` reads it: its wires by path."""
+    """A design as ``place_wires`` reads it: its wires by path."""
     def __init__(self, *nets):
         self.wires = {n.path: n for n in nets}
 
@@ -57,7 +57,7 @@ def row_of_machines(n=11, prefix="m", x0=0, y=3):
 
 def powered(rows, ids=None, name="power"):
     lay = layout(*rows)
-    return merge(lay, cover_power(lay, ids=ids, name=name, catalog=CAT).layout)
+    return merge(lay, place_poles(lay, ids=ids, name=name, catalog=CAT).layout)
 
 
 def poles_on(lay, path):
@@ -100,17 +100,17 @@ class Ride(unittest.TestCase):
     def test_Y9_the_default_is_today_s_wire_on_poles_of_its_own(self):
         """Y9: without ``ride`` the wire goes on ``=s`` poles of its own, exactly as before
         (``ride=False`` is the same layout)."""
-        a = lay_wires(self.d, self.lay, catalog=CAT)
-        b = lay_wires(self.d, self.lay, ride=False, span={}, catalog=CAT)
+        a = place_wires(self.d, self.lay, catalog=CAT)
+        b = place_wires(self.d, self.lay, ride=False, span={}, catalog=CAT)
         self.assertEqual(dumps(a.layout), dumps(b.layout))
         self.assertTrue([k for k in a.layout.entities if k.startswith("=s/")])
         self.assertEqual(poles_on(a.layout, "s") - {k for k in a.layout.entities
                                                     if k.startswith("=")}, set())
 
-    def test_Y18_a_riding_wire_lays_no_pole_of_its_own_where_power_poles_reach(self):
+    def test_Y18_a_riding_wire_places_no_pole_of_its_own_where_power_poles_reach(self):
         """Y18 Y9 Q9: ``ride=True``: no ``=`` pole; every segment within the lesser circuit reach
         of its two ends; the wire joins its driver to its reader."""
-        w = lay_wires(self.d, self.lay, ride=True, catalog=CAT)
+        w = place_wires(self.d, self.lay, ride=True, catalog=CAT)
         self.assertEqual(w.findings, ())
         self.assertEqual([k for k in w.layout.entities if k.startswith("=")], [])
         self.assertTrue(poles_on(w.layout, "s"))
@@ -124,22 +124,22 @@ class Ride(unittest.TestCase):
         """Y18: ``ride_off`` names power poles a riding wire may not use: it goes round on the
         others, or on poles of its own; by wire path too; a span over a kept-off pole and a
         key that is no entity are Misuse."""
-        free = lay_wires(self.d, self.lay, ride=True, catalog=CAT)
+        free = place_wires(self.d, self.lay, ride=True, catalog=CAT)
         used = sorted(poles_on(free.layout, "s"))
         off = used[len(used) // 2]
         for arg in ([off], off, {"s": [off]}):
-            w = lay_wires(self.d, self.lay, ride=True, ride_off=arg, catalog=CAT)
+            w = place_wires(self.d, self.lay, ride=True, ride_off=arg, catalog=CAT)
             self.assertEqual(w.findings, ())
             self.assertNotIn(off, poles_on(w.layout, "s"))
             self.assertEqual(len(joined(w.layout, "s")), 1)
             self.assertTrue({"m/c", "m/l"} <= joined(w.layout, "s")[0])
             self.assert_in_reach(w.layout)
         with self.assertRaises(Misuse):
-            lay_wires(self.d, self.lay, span={"s": [off]}, ride_off=[off], catalog=CAT)
+            place_wires(self.d, self.lay, span={"s": [off]}, ride_off=[off], catalog=CAT)
         with self.assertRaises(Misuse):
-            lay_wires(self.d, self.lay, ride=True, ride_off=["no/such"], catalog=CAT)
+            place_wires(self.d, self.lay, ride=True, ride_off=["no/such"], catalog=CAT)
         with self.assertRaises(Misuse):
-            lay_wires(self.d, self.lay, ride=True, ride_off={"nowire": [off]}, catalog=CAT)
+            place_wires(self.d, self.lay, ride=True, ride_off={"nowire": [off]}, catalog=CAT)
 
     def assert_in_reach(self, lay):
         for r in lay.wires:
@@ -154,7 +154,7 @@ class Ride(unittest.TestCase):
     def test_Y18_Q11_Y13_the_power_check_and_the_copper_are_unchanged(self):
         """Q11 Y13: a power pole carrying a circuit wire is still the cover's power pole: the
         copper rows and the power check's findings are the same as with no wire at all."""
-        w = lay_wires(self.d, self.lay, ride=True, catalog=CAT).layout
+        w = place_wires(self.d, self.lay, ride=True, catalog=CAT).layout
         self.assertEqual([r for r in w.wires if r.colour == "copper"],
                          [r for r in self.lay.wires if r.colour == "copper"])
         self.assertEqual(check_power(w, catalog=CAT), check_power(self.lay, catalog=CAT))
@@ -169,8 +169,8 @@ class Ride(unittest.TestCase):
                 + row_of_machines(4) + row_of_machines(4, "n", 60))
         # two power nets (M26), so the cover does not join the rows across the gap (Q6)
         lay = powered(rows, ids={k: k[0] for k, *_ in rows})
-        own = lay_wires(self.d, lay, catalog=CAT).layout
-        rode = lay_wires(self.d, lay, ride=True, catalog=CAT)
+        own = place_wires(self.d, lay, catalog=CAT).layout
+        rode = place_wires(self.d, lay, ride=True, catalog=CAT)
         self.assertEqual(rode.findings, ())
         n_own = sum(k.startswith("=s/") for k in own.entities)
         n_rode = sum(k.startswith("=s/") for k in rode.layout.entities)
@@ -187,7 +187,7 @@ class Ride(unittest.TestCase):
                        ("m/k", "small-lamp", 20, -2)] + row_of_machines())
         d = D(wire("s", "red", ["m/d.out"], ["m/l.circuit", "m/k"]))
         self.assertEqual(WI.checks(d.wires), ())
-        w = lay_wires(d, lay, ride=True, catalog=CAT).layout
+        w = place_wires(d, lay, ride=True, catalog=CAT).layout
         texts = {t for r in w.wires if r.net == "s" for t in (r.a, r.b)}
         self.assertTrue({"m/d.out", "m/l", "m/k"} <= texts, texts)
         self.assertEqual(len(joined(w, "s")), 1)
@@ -195,7 +195,7 @@ class Ride(unittest.TestCase):
     def test_Y13_L4_the_rows_ride_in_the_text_and_the_blueprint(self):
         """Y13 L4: a red wire between two power poles is a ``w`` row of the layout's text and a
         red connector pair (1, 1) in the blueprint's wires, so the paste carries it."""
-        w = lay_wires(self.d, self.lay, ride=True, catalog=CAT).layout
+        w = place_wires(self.d, self.lay, ride=True, catalog=CAT).layout
         self.assertEqual(loads(dumps(w)).wires, w.wires)
         pp = [r for r in w.wires if r.net == "s" and r.a.startswith("+") and r.b.startswith("+")]
         self.assertTrue(pp)
@@ -209,9 +209,9 @@ class Ride(unittest.TestCase):
     def test_Y18_misuse(self):
         """B18: a ride or a span naming no wire, or a span pole that is no power pole, is Misuse."""
         with self.assertRaises(Misuse):
-            lay_wires(self.d, self.lay, ride=["nope"], catalog=CAT)
+            place_wires(self.d, self.lay, ride=["nope"], catalog=CAT)
         with self.assertRaises(Misuse):
-            lay_wires(self.d, self.lay, span={"s": ["m/a0"]}, catalog=CAT)
+            place_wires(self.d, self.lay, span={"s": ["m/a0"]}, catalog=CAT)
         with self.assertRaises(Misuse):
             power_poles(self.lay, network="m/a0", catalog=CAT)
 
@@ -219,11 +219,11 @@ class Ride(unittest.TestCase):
 class ThreeUses(unittest.TestCase):
 
     def test_Y18_a_global_signal_on_every_pole(self):
-        """(a) A global signal: one red wire from a constant combinator to a lamp, laid to every
+        """(a) A global signal: one red wire from a constant combinator to a lamp, placed to every
         power pole of the factory, so anything later wired to any pole reads it. The script::
 
-            lay = merge(lay, cover_power(lay, ...).layout)
-            lay = lay_wires(d, lay, span={"g": power_poles(lay)}).layout
+            lay = merge(lay, place_poles(lay, ...).layout)
+            lay = place_wires(d, lay, span={"g": power_poles(lay)}).layout
 
         Every power pole carries the wire, no wire-only pole, every segment within reach."""
         rows = [("m/c", "constant-combinator", -2, 0), ("m/l", "small-lamp", 30, 10)]
@@ -232,7 +232,7 @@ class ThreeUses(unittest.TestCase):
         lay = powered(rows)
         allp = power_poles(lay, catalog=CAT)
         d = D(wire("g", "red", ["m/c"], ["m/l"]))
-        w = lay_wires(d, lay, span={"g": allp}, catalog=CAT)
+        w = place_wires(d, lay, span={"g": allp}, catalog=CAT)
         self.assertEqual(w.findings, ())
         self.assertEqual(poles_on(w.layout, "g"), set(allp))
         self.assertEqual([k for k in w.layout.entities if k.startswith("=")], [])
@@ -246,7 +246,7 @@ class ThreeUses(unittest.TestCase):
         """(b) Per power domain: two power nets side by side (M26 ids ``a`` and ``b``, each its
         own network, Q6), and a green wire on every pole of net ``a`` only. The script::
 
-            lay = lay_wires(d, lay, span={"da": power_poles(lay, power="a")}).layout
+            lay = place_wires(d, lay, span={"da": power_poles(lay, power="a")}).layout
 
         (``power_poles(lay, network=<a pole>)`` names the same poles by one of them.)"""
         rows = row_of_machines(5) + row_of_machines(5, "n", 20)
@@ -258,7 +258,7 @@ class ThreeUses(unittest.TestCase):
         self.assertTrue(pa and pb)
         self.assertEqual(power_poles(lay, network=pa[0], catalog=CAT), pa)
         d = D(wire("da", "green", ["m/c"], ["m/l"]))
-        w = lay_wires(d, lay, span={"da": pa}, catalog=CAT)
+        w = place_wires(d, lay, span={"da": pa}, catalog=CAT)
         self.assertEqual(w.findings, ())
         self.assertEqual(poles_on(w.layout, "da"), set(pa))
         self.assertEqual(check_power(w.layout, ids=ids, catalog=CAT),
@@ -269,7 +269,7 @@ class ThreeUses(unittest.TestCase):
         poles that serve ``m1`` (their supply area holds a cell of an entity of ``m1``, Q4). The
         script::
 
-            lay = lay_wires(d, lay, span={"m1/bus": power_poles(lay, serving="m1")}).layout
+            lay = place_wires(d, lay, span={"m1/bus": power_poles(lay, serving="m1")}).layout
 
         Every pole serving m1 carries it; a pole serving only m2 does not (the m1 poles join)."""
         rows = row_of_machines(5, "m1") + row_of_machines(5, "m2", 24)
@@ -280,7 +280,7 @@ class ThreeUses(unittest.TestCase):
         only2 = set(p2) - set(p1)
         self.assertTrue(p1 and only2)
         d = D(wire("m1/bus", "red", ["m1/c"], ["m1/l"]))
-        w = lay_wires(d, lay, span={"m1/bus": p1}, catalog=CAT)
+        w = place_wires(d, lay, span={"m1/bus": p1}, catalog=CAT)
         self.assertEqual(w.findings, ())
         self.assertTrue(set(p1) <= poles_on(w.layout, "m1/bus"))
         self.assertEqual(poles_on(w.layout, "m1/bus") & only2, set())
@@ -297,10 +297,10 @@ class OneColourOneNetwork(unittest.TestCase):
 
     def test_Y3_a_second_red_wire_keeps_off_the_first_s_poles(self):
         """Y3 Y7: two red wires that would ride the same row of poles: the second keeps off every
-        pole the first is on (it lays poles of its own where it must), so no pole carries two
+        pole the first is on (it places poles of its own where it must), so no pole carries two
         red wires and no ``wire-merged`` finding is made."""
         d = D(wire("r1", "red", ["m/c"], ["m/l"]), wire("r2", "red", ["m/c2"], ["m/l2"]))
-        w = lay_wires(d, self.lay, ride=True, catalog=CAT)
+        w = place_wires(d, self.lay, ride=True, catalog=CAT)
         self.assertEqual(w.findings, ())
         self.assertEqual(poles_on(w.layout, "r1") & poles_on(w.layout, "r2"), set())
         self.assertTrue(poles_on(w.layout, "r1"))
@@ -309,18 +309,18 @@ class OneColourOneNetwork(unittest.TestCase):
     def test_Y3_a_red_and_a_green_wire_share_the_poles(self):
         """Y3: a red and a green wire are two networks on one pole: both ride the same poles."""
         d = D(wire("r1", "red", ["m/c"], ["m/l"]), wire("g1", "green", ["m/c2"], ["m/l2"]))
-        w = lay_wires(d, self.lay, ride=True, catalog=CAT)
+        w = place_wires(d, self.lay, ride=True, catalog=CAT)
         self.assertEqual(w.findings, ())
         self.assertTrue(poles_on(w.layout, "r1") & poles_on(w.layout, "g1"))
         self.assertEqual([k for k in w.layout.entities if k.startswith("=")], [])
 
     def test_Y3_Y10_a_span_over_a_pole_of_another_red_wire_is_a_finding(self):
-        """Y3 Y10: two red wires each spanning every pole: the first is laid, the second is a
-        ``wire-pole-taken`` finding naming the first and is not laid."""
+        """Y3 Y10: two red wires each spanning every pole: the first is placed, the second is a
+        ``wire-pole-taken`` finding naming the first and is not placed."""
         allp = power_poles(self.lay, catalog=CAT)
         d = D(wire("r1", "red", ["m/c"], ["m/l"]), wire("r2", "red", ["m/c2"], ["m/l2"]))
-        w = lay_wires(d, self.lay, span={"r1": allp, "r2": allp}, catalog=CAT)
-        self.assertEqual(w.laid, ("r1",))
+        w = place_wires(d, self.lay, span={"r1": allp, "r2": allp}, catalog=CAT)
+        self.assertEqual(w.placed, ("r1",))
         self.assertEqual(w.failed, ("r2",))
         self.assertEqual([f.code for f in w.findings], ["wire-pole-taken"])
         self.assertIn("r1", w.findings[0].msg)

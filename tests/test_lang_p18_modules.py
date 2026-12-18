@@ -88,7 +88,7 @@ class Parse(unittest.TestCase):
 class Modules(unittest.TestCase):
     """M38, M28: modules are written as the game's item requests, slot by slot."""
 
-    def test_M38_the_short_form_lays_what_the_long_form_lays(self):
+    def test_M38_the_short_form_places_what_the_long_form_places(self):
         """M38: `[productivity-module-2 * 4]` gives the entity the same `items` as the request
         written out, and the same ask (A2)."""
         long = request("productivity-module-2", 4, 4)

@@ -28,11 +28,11 @@ def build(source, out=None):
     r = route(d, p.layout, t, plan=p)             # default effort: inserters only (P2)
     lay = r.layout
     j = judge(d, lay, t, routed=r, options=Options())   # the verdict, under the default effort
-    w = lay_wires(d, lay)                         # the written wires
+    w = place_wires(d, lay)                         # the written wires
     lay = w.layout
-    robots = cover_robots(lay, "logistic")        # roboports over the logistic chests
+    robots = place_roboports(lay, "logistic")        # roboports over the logistic chests
     lay = merge(lay, robots.layout)
-    power = cover_power(lay, ids=power_ids(d, lay),   # one network for each power net id,
+    power = place_poles(lay, ids=power_ids(d, lay),   # one network for each power net id,
                         switches=power_switches(d))  # wired to its side of each switch (Q12)
     lay = merge(lay, power.layout)
     checks(d, lay)                                # every shipped check

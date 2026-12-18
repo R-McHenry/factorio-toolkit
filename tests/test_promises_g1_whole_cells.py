@@ -4,7 +4,7 @@ position holds a fraction.
 Over: every stored corpus layout (``corpus/*/layout.fkp``) and every ``.fkp`` the story keeps
 (``story/out``, if present; another worker may be writing it, so a file that does not read is
 skipped and named, not failed); the router's output for a few small designs (a plain belt, a
-``balance lane`` balancer laid from a facts file of half-cell centres, a fluid net, two nets
+``balance lane`` balancer placed from a facts file of half-cell centres, a fluid net, two nets
 with long hands); the judge's findings on those and on a route cut in two; every report line
 of those results; the stored source (``.fk``, ``.ent``) of the corpus, the story and the library.
 
@@ -240,7 +240,7 @@ class RouterOutput(unittest.TestCase):
         self.assertEqual(faults, [], "\n".join(faults[:20]))
 
     def test_G1_the_balancer_from_half_cell_centres_stands_on_whole_cells(self):
-        """The b2-mix facts file writes centres at x.5; the laid splitters' origins and cells
+        """The b2-mix facts file writes centres at x.5; the placed splitters' origins and cells
         are whole and each covers two cells."""
         label, _d, _t, r, _j = [x for x in routed() if x[0] == "balance lane"][0]
         sp = [e for e in r.layout.route_of("plates") if e.name == "splitter"]

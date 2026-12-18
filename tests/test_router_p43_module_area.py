@@ -1,11 +1,11 @@
-"""A net inside a module that states an area is laid inside it (M14, I1; router pass 43, card
+"""A net inside a module that states an area is placed inside it (M14, I1; router pass 43, card
 0024).
 
 The owner: "everything outside the module area (when the module has a defined area) count as
 blocked area in the router". A module holding a source chest, a wall of three chests and one
 port: the inside part of the joined net (a machine connection and the edge port) is held to the
 box and meets the outside part at the port. Without going underground (round 1) it does not fit
-and the router says so; with it (round 2) it is laid inside. Before: it was laid below the box,
+and the router says so; with it (round 2) it is placed inside. Before: it was placed below the box,
 never through the port, and judged complete. No game.
 """
 import unittest
@@ -60,7 +60,7 @@ class ModuleArea(unittest.TestCase):
         self.assertIn("underground", r.of("outer").reason)
         self.assertFalse(judge(self.d, r.layout, self.t, routed=r, options=o).verdict.complete)
 
-    def test_M14_with_underground_it_is_laid_inside_through_the_port(self):
+    def test_M14_with_underground_it_is_placed_inside_through_the_port(self):
         o = ROUNDS[1]
         r = route(self.d, None, self.t, options=o)
         self.assertEqual(outside(r.layout), [])

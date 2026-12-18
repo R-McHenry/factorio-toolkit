@@ -7,7 +7,8 @@ comment: ``replies[kind]`` is a reply text, a JSON-able value, or a callable ``(
 a ``Queue`` gives one reply per call. The read answers ``dump`` (a dict in the shape
 ``lua/read.lua`` writes: ``{tick, surface, rows, wires}``), or a callable ``(code) -> dict``.
 
-Kinds: ``paste``, ``remove``, ``place``, ``edit``, ``carry``, ``research``, ``tick``, ``other``.
+Kinds: ``paste``, ``remove``, ``paste_entity``, ``edit``, ``carry``, ``research``, ``tick``,
+``other``.
 """
 from __future__ import annotations
 
@@ -18,7 +19,8 @@ import tempfile
 from fk.game.game import Game
 
 MARKS = (("-- A paste (X10)", "paste"), ("-- Removal (X11)", "remove"),
-         ("-- Direct placement (X12)", "place"), ("-- The named free actions", "edit"),
+         ("-- The paste of one entity (X12)", "paste_entity"),
+         ("-- The named free actions", "edit"),
          ("-- Robots carry items", "carry"), ("-- Queue research", "research"))
 
 
@@ -121,7 +123,7 @@ class FakeGame(Game):
                                                    "rows": [], "wires": []}
         self.replies = {"paste": {"built": 0, "revived": 0, "failed": 0, "filled": 0,
                                   "marked": []},
-                        "remove": [], "place": {"ok": True}, "edit": _edit_ok,
+                        "remove": [], "paste_entity": {"ok": True}, "edit": _edit_ok,
                         "carry": {"ok": False, "why": "no reply scripted"},
                         "research": {"added": [], "failed": [], "queue": []},
                         "other": ""}

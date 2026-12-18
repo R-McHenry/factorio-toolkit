@@ -1,4 +1,4 @@
-"""Patching a piece the toolkit laid seeds that piece (SPEC S7), with B12 (what a patch changes is
+"""Patching a piece the toolkit placed seeds that piece (SPEC S7), with B12 (what a patch changes is
 the player's) and S3/S4 (a seed stands; the toolkit completes the route around it).
 
 ``fk.build.patch.patch`` names a piece by its module cell and the kind expected there. The
@@ -50,7 +50,7 @@ class Patched(unittest.TestCase):
         kw.setdefault("cell", self.cell)
         return patch(lay or self.first.layout, self.d, "mine", module="", catalog=cat(), **kw)
 
-    def test_S7_the_piece_the_toolkit_laid_was_the_toolkits(self):
+    def test_S7_the_piece_the_toolkit_placed_was_the_toolkits(self):
         self.assertEqual(self.first.layout.entities[self.key].owned_by, TOOLKIT)
 
     def test_S7_a_patched_toolkit_piece_is_a_seed_and_the_players(self):

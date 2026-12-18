@@ -10,18 +10,18 @@ the soft ground of one round) is a copy made by ``priced`` or ``softened``, and 
 stays as it was.
 
 ``NetSettings`` holds the designer's settings for one scope (the build, a module path or a net),
-each a ``Choice`` (a mode, a weight, ``accept``), read by the router as it lays:
+each a ``Choice`` (a mode, a weight, ``accept``), read by the router as it places:
 
 - ``hands`` (a ``handopts.Settings``): each inserter type (``auto``, ``off``, ``only``), the far
   row of long-handed hands (``last``: only where no short hand routes, the default; ``auto``;
   ``off``) and the count of hands at an end;
 - ``ground``: ``negotiate`` (the default: a unit's nets negotiate for the ground as they are
-  laid) or ``off`` (each net laid once, in order); its weight scales what a net pays for ground
+  placed) or ``off`` (each net placed once, in order); its weight scales what a net pays for ground
   another net holds;
 - ``share``: riding other nets' carriers (``off`` turns it off).
 
 ``accept`` on any of them says a shortfall there is the designer's choice: the judge reads it as
-limited by setting, "accepted". Nothing escalates on its own: a route is laid under exactly what
+limited by setting, "accepted". Nothing escalates on its own: a route is placed under exactly what
 is set. ``RouteCtx.net_settings`` keys them by scope; ``settings_of(net)`` resolves build <
 module < net. The words are ``fkcore.settingwords``.
 
@@ -39,14 +39,14 @@ __all__ = ["Choice", "Settings", "NetSettings", "RouteCtx", "HANDS", "UG_TIERS",
 
 #: direct insertion: fast inserters (the rule) unless only a long-handed one can reach; the
 #: route step's ``--hand`` picks another short hand (1.1, from the 0534 player's own patch: plain
-#: inserters while fast ones were short and locked). The hand passes a link is laid with: the
+#: inserters while fast ones were short and locked). The hand passes a link is placed with: the
 #: short hand, then the short-or-long pair
 HANDS = (("fast-inserter",), ("fast-inserter", "long-handed-inserter"))
-#: the underground tiers a ribbon may lay, slowest first (``ribbons.ug_tiers``): yellow's 5 tiles
+#: the underground tiers a ribbon may place, slowest first (``ribbons.ug_tiers``): yellow's 5 tiles
 UG_TIERS = (("underground-belt", 5),)
 
 
-#: the ground setting's default: the nets negotiate as they are laid ("off" lays each net once,
+#: the ground setting's default: the nets negotiate as they are placed ("off" places each net once,
 #: in order)
 NEGOTIATE = "negotiate"
 
@@ -55,11 +55,11 @@ def _hands_default():
     # 5.0 step 2.3: the far row's mode is "last": a leg is searched with the short hands first
     # and takes a long one only where no short one routes (the rule "fast ones";
     # ``LaneJob.far_last``). "auto" prices both in one search (``long_tap`` against ``tap``),
-    # "off" lays no long hand. In "last" too, a machine one long hand serves (its flow at
+    # "off" places no long hand. In "last" too, a machine one long hand serves (its flow at
     # most a long hand's rate, or no rate asked of it) has both priced in one search
     # (``lanesearch.Tap.far_now``): short first is for the machine a long hand leaves short.
     # A driver machine's set of long hands that carries its flow is priced the same way
-    # (``lanesearch.Put.far_now``), and laid whole or not started
+    # (``lanesearch.Put.far_now``), and placed whole or not started
     return Settings(far=Choice("last"))
 
 
@@ -76,7 +76,7 @@ class NetSettings:
 class RouteCtx:
     """The settings of one ``route_layout``, handed down to every search.
 
-    - ``hands``: the hand passes a link is laid with (``HANDS``; ``route --hand`` names another
+    - ``hands``: the hand passes a link is placed with (``HANDS``; ``route --hand`` names another
       short hand); ``pinned``: the hand the design pinned, or None; ``hand_size``: the force's
       (hand, bulk hand) sizes; ``arms``: Bob's adjustable-inserter vectors, or None.
     - the sizing, from the design's model (``route._sizing``): ``need`` {(net, machine, "in" |
@@ -85,11 +85,11 @@ class RouteCtx:
       ``route._end_options``.)
       ``thru``: what a through belt brings into a net a machine also drives.
     - ``costs``: the prices as ``route --cost`` names them (``steiner.COSTS`` with the flag
-      laid over, ``ug_open``, the carry hand): the hand options, the ribbons and the keys read
+      placed over, ``ug_open``, the carry hand): the hand options, the ribbons and the keys read
       them; ``lane_costs``: the lane search's copy (plus ``ride`` and ``hand``).
-    - ``ug_tiers``: the underground tiers a ribbon may lay, slowest first.
+    - ``ug_tiers``: the underground tiers a ribbon may place, slowest first.
     - ``soft``: {tile: extra cost} the ground other nets hold this negotiation round, or None.
-    - ``pipe``: the (pipe, pipe-to-ground) names the fluid router lays (``route --pipe``);
+    - ``pipe``: the (pipe, pipe-to-ground) names the fluid router places (``route --pipe``);
       ``standing_pipes``: the standing fluid carriers that are no entity of the layout
       (``fluid_route.Pass``'s ``standing``).
     - ``net_settings``: {"" | module path | net: NetSettings}.

@@ -92,7 +92,7 @@ class Elaborate(unittest.TestCase):
     """M37: the named module stands as if written by name."""
 
     def test_M37_the_same_as_written_by_name(self):
-        """M37: `$machine` given Gear lays and connects exactly what `Gear` written by name does."""
+        """M37: `$machine` given Gear places and connects exactly what `Gear` written by name does."""
         by_param = build({"design.fk": MACHINES + CELL +
                           "c = Cell<machine=Gear, recipe=iron-gear-wheel> @(0, 0)\n"})
         by_name = build({"design.fk": MACHINES + CELL.replace("$machine", "Gear") +

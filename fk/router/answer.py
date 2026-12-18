@@ -1,6 +1,6 @@
 """The search's answer read back (S3, H2, J2, P2).
 
-The pieces the search laid become ``fk.layout.Entity`` rows keyed ``~net/...`` (a lane pair's
+The pieces the search placed become ``fk.layout.Entity`` rows keyed ``~net/...`` (a lane pair's
 lane nets and a cut group's parts called by the layout's names again); the player's pieces keep
 their keys (S3); hosts and riders are named (H2); each net's result becomes a ``RouteRec`` with
 its state, cost and reason, and a failure a finding (J2).
@@ -77,7 +77,7 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
                 for m in _owner_nets(key_owner(k)):
                     if m != n and m in car.groups and m not in failed_here:
                         failed_here.setdefault(m, (
-                            f"its lane partner {n} on the pair's belt could not be laid: the "
+                            f"its lane partner {n} on the pair's belt could not be placed: the "
                             "route needs to go underground, which is off for that net "
                             "(effort.ground)"))
                 del new_rows[k]
@@ -203,9 +203,9 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
         word = plan.word(name) if plan is not None else None
         if name in car.joined and name not in car.groups and name not in failed:
             # B8 S3 S4: the player's own pieces (seeds, a held route, a module's belts) join
-            # every consumer: nothing is laid, and the net still has its row
+            # every consumer: nothing is placed, and the net still has its row
             recs.append(RouteRec(name, KEPT, unit, keys, reason=(
-                "the player's own pieces join the net; nothing laid (S3)"),
+                "the player's own pieces join the net; nothing placed (S3)"),
                 edges=tuple(car.chosen.get(name, ()))))
             continue
         if name in failed:
@@ -230,7 +230,7 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
             continue
         else:
             state = FAILED
-            found.append(Finding("unrouted", name, "the router laid no piece", step="route"))
+            found.append(Finding("unrouted", name, "the router placed no piece", step="route"))
         cost = 0.0
         for k in keys:
             e = entities[k] if k in entities else src.entities[k]
@@ -276,7 +276,7 @@ def _part_renamed(e, parts):
     tag = next(x[len(parts[x]) + 1:] for x in lanes if x in parts)
 
     def net(v):
-        # a part laid on one lane names it `<part>|` or `|<part>` (F1): each lane's name
+        # a part placed on one lane names it `<part>|` or `|<part>` (F1): each lane's name
         if not isinstance(v, str):
             return v
         return "|".join("+".join(parts.get(x, x) for x in lane.split("+"))
@@ -288,7 +288,7 @@ def _part_renamed(e, parts):
 def _renamed(e, names):
     """A carried entity with the lane nets in its key and attributes called by the layout's names.
 
-    The pair-key rule (N2, F1): the search lays a net joined lane by lane as two nets of its
+    The pair-key rule (N2, F1): the search places a net joined lane by lane as two nets of its
     own, ``<group>:L`` and ``<group>:R`` (``lanes.pose``), and numbers each one's pieces on
     its own (``~<group>:L/b0``, ``~<group>:R/b0``). In the layout both are the group's, so two
     pieces can come back under one key: ``read``'s ``put`` keys the later one again by its

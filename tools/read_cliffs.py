@@ -1,5 +1,5 @@
-"""Read from the game the cells each cliff covers, per cliff prototype and orientation, into
-``fk/facts/data/cliffs.json`` (Z1: a cliff in a terrain file is the cells it covers).
+"""Read from the game the cells each cliff occupies, per cliff prototype and orientation, into
+``fk/facts/data/cliffs.json`` (Z1: a cliff in a terrain file is the cells it occupies).
 
     python tools/read_cliffs.py [--factorio PATH] [--keep]
 
@@ -113,7 +113,7 @@ def read(factorio=None, keep=False) -> dict:
 
 
 def table(doc) -> dict:
-    """The facts file: by cliff prototype, by orientation, the covered cells relative to the
+    """The facts file: by cliff prototype, by orientation, the occupied cells relative to the
     cliff's position cell; the box is kept for the record."""
     empty = [(n, o) for n, os_ in doc["rows"].items() for o, r in os_.items() if not r["cells"]]
     if empty:

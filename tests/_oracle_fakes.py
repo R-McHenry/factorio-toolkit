@@ -66,7 +66,7 @@ class WindowOracle:
     def advance(self, ticks, *, warmup=False):
         self.advanced.append((ticks, warmup))
 
-    def measured(self, design, table, *, placement=None):
+    def measured(self, design, table, *, paste=None):
         m = self.windows[min(self.taken, len(self.windows) - 1)]
         self.taken += 1
         return m

@@ -115,7 +115,7 @@ HOLDER_TYPES = frozenset({"assembling-machine", "furnace", "mining-drill", "lab"
                           "agricultural-tower",
                           # Chest<infinity> (a free surface's source): an inserter takes from it
                           # as from any chest. Without it a net an infinity chest drives into a
-                          # machine was laid and then judged "does not connect N pairs"
+                          # machine was placed and then judged "does not connect N pairs"
                           "infinity-container"})
 #: Tiles from an inserter to its pickup and drop tile; every other inserter reaches 1.
 REACH = armsmod.REACH
@@ -409,7 +409,7 @@ def _fluid_port_joints(g, ports, src, dst, keys, index=None):
     its own with two boxes, one per net it ends (``port_box``), each joined only to its own side.
     So the port is the outside net's consumer and the inside net's driver (an in port), never a
     join between two nets. Two ports on one edge (stacked cells) chain, the out port first: the
-    net between them joins their two outside boxes and lays nothing."""
+    net between them joins their two outside boxes and places nothing."""
     if index is None:
         by_conn = {}
         for nid, b in g.boxes.items():
@@ -574,7 +574,7 @@ def _pair_undergrounds(g, cat):
     An entrance and the exit facing its way make a tunnel (``g.pairs``, a ``ug`` edge). Two
     entrances that link (pointing at each other), or two exits (back to back, tunnels toward
     each other), are a pair the game makes by turning one round as it builds them: the one
-    built second. Neither tunnel is the one laid: no pair and no edge, ``g.facing``. Two such
+    built second. Neither tunnel is the one placed: no pair and no edge, ``g.facing``. Two such
     ends of one line within reach with ends between them link only when both are built before
     what stands between; once turned an end stays turned: ``g.order``."""
     ends = {k: n for k, n in g.nodes.items()
@@ -701,7 +701,7 @@ class Ends(dict):
 
 def _dealt(n):
     """A wide net's relaxed reach (its ribbon's), or ``any``. A mode is judged apart, over the
-    lane graph (``Ends.modes``), so the router lays a wide net as a ribbon whatever it asks."""
+    lane graph (``Ends.modes``), so the router places a wide net as a ribbon whatever it asks."""
     return getattr(n, "width", 1) > 2 or getattr(n, "any", False)
 
 
@@ -1184,7 +1184,7 @@ def _ug_word(n):
 def ug_facing_checks(g):
     """``ug-facing``: two entrances of one name pointing at each other within reach, or two exits
     whose tunnels meet, nothing between: the game links them and turns the one it builds second
-    round, so neither tunnel is the one laid. ``ug-order``: the same with ends between them,
+    round, so neither tunnel is the one placed. ``ug-order``: the same with ends between them,
     which keep them apart once built; built before those, the two link and one turns round for
     good. Both from ``g.facing`` / ``g.order`` (``_pair_undergrounds``)."""
     out = []
@@ -1198,7 +1198,7 @@ def ug_facing_checks(g):
             if code == "ug-facing":
                 msg = (f"{_ug_word(na)} and {_ug_word(nb)} are {what}, {apart}: the "
                        f"game links them and turns the one it builds second round, so neither "
-                       f"tunnel is the one laid. Turn one so its tunnel faces away, or give one "
+                       f"tunnel is the one placed. Turn one so its tunnel faces away, or give one "
                        f"another tier")
             else:
                 msg = (f"{_ug_word(na)} and {_ug_word(nb)} are {what}, {apart}, with "

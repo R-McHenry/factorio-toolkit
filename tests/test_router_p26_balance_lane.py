@@ -1,5 +1,5 @@
 """The ``balance lane`` balancer tested by position (N3, N2, N4, C2): four chests at 5/s on one
-side, four on the other, ``balance lane``, plain belts (20/s: two belts). The router lays the
+side, four on the other, ``balance lane``, plain belts (20/s: two belts). The router places the
 measured two-belt balancer with a lane mixer on each output (``fk/facts/data/balancers/b2-mix.txt``)
 whole, at one place and turn; each output lane gets an even share of every driver by the judge's
 connection test (the split matrix of the lane graph, ``fk.judge.reach``).

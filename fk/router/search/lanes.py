@@ -323,7 +323,7 @@ def contents(lg, cat, makes=None, seeds=(), filters=None):
       items} where the netlist knows them (an infinity chest's item, a stand-in source), else its
       recipe's products, a drill's ore, a furnace's smelting of what reaches it; a chest hands on
       what it is given (``PASS_THROUGH``); anything else (a lab, a turret) takes and gives nothing;
-    - ``seeds`` [(node, items)]: where items come from outside the layout (a port nothing laid
+    - ``seeds`` [(node, items)]: where items come from outside the layout (a port nothing placed
       feeds: its declared lane items).
 
     An inserter in ``filters`` {key: items} (``filters_of``) moves only those items.
@@ -395,7 +395,7 @@ def contents(lg, cat, makes=None, seeds=(), filters=None):
 
 def traced(lay, cat, flat, ports=None, lg=None):
     """(lane graph, {node: items}): the whole layout's lane trace from where items are made (the
-    netlist's ``makes``) and from the ``in`` ports nothing laid feeds, at their declared lanes:
+    netlist's ``makes``) and from the ``in`` ports nothing placed feeds, at their declared lanes:
     a port a net ends at outside, and a port of the design with a stated rate.
     Physics only: no ``net=`` label enters."""
     lg = lg or build(list(lay.entities.values()), cat)
@@ -403,7 +403,7 @@ def traced(lay, cat, flat, ports=None, lg=None):
     makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
              if m.makes and not m.extra.get("port") and k in g.nodes}
     seeds = []
-    # an in-port that no net ends at outside (a stack's last cell's chain end, nothing laid
+    # an in-port that no net ends at outside (a stack's last cell's chain end, nothing placed
     # against it) brings nothing in (exp10: phase 2's furnace column, whose bottom cell's plate
     # port was taken as plates on both lanes of the column's belt); one with a stated rate is a
     # supply of the design (SPEC A5): its items come in there

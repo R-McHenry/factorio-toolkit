@@ -3,7 +3,7 @@
 Each entity of the reading is matched to a layout entity by cell and name, never by the game's
 unit numbers, and then carries its key, its instance path and its net.
 
-``placed`` is the one helper that puts a layout where it was pasted (G17): used here, by the
+``placed`` is the one helper that places a layout where it was pasted (G17): used here, by the
 comparison, the record and the writes, so each reads the same cells.
 """
 from __future__ import annotations
@@ -65,7 +65,7 @@ def net_of(key: str, entity=None) -> str | None:
 def match(reading, layout, *, at=(0, 0, 0), record=None, catalog=None):
     """The reading with each ``Seen`` given the key, path and net of the layout entity on its
     cell with its name. ``at`` is where the layout was pasted (G17). ``record`` (X17) marks the
-    entities the toolkit laid."""
+    entities the toolkit pasted."""
     want = placed(layout, at)
     by_cell = {}
     for k, e in want.entities.items():

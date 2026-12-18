@@ -5,9 +5,9 @@ search (N3, N4).
   so another net's item on a host's lane read as picked into any consumer beside it, and the
   host's last hand as taking the rider's items: no host was usable and no net rode. A machine
   with a recipe now takes its recipe's items (``World.takes`` widens it as the game does).
-- ``wide(4, 5)`` on plain belts with the default reach: the 4-belt balancer laid a dealing belt
+- ``wide(4, 5)`` on plain belts with the default reach: the 4-belt balancer placed a dealing belt
   short at every place tried, and that stopped the search before the other balancers. Now each
-  other balancer is laid at its first place that lays and the flawless one of fewest pieces is
+  other balancer is placed at its first place that places and the flawless one of fewest pieces is
   kept (here the 2-belt balancer, one splitter), so the net routes complete.
 """
 import unittest

@@ -18,19 +18,19 @@ class Effort:
     Unasked, the toolkit tries only the inserters at a connection. The other kinds are tried
     only when the player asks. Each field that is off, when it would have helped, makes the
     shortfall *limited by setting* (J3) and never design-bound (J4). ``tier`` is not a kind the
-    router tries: it is the belt the net is laid at, named by the script.
+    router tries: it is the belt the net is placed at, named by the script.
     """
     inserters: tuple = ()           # the inserter kinds allowed; () means every kind in the catalog
     lanes: bool = False             # put a net on a chosen lane, use both lanes
     ground: bool = False            # go underground where the surface is taken
     width: bool = False             # more than one belt for a net (N2)
-    #: the one belt tier a net's new pieces are laid at, by its belt's name
+    #: the one belt tier a net's new pieces are placed at, by its belt's name
     #: ("fast-transport-belt"); "" is the lowest (P2, card 0026). The router picks no tier: the
     #: width follows from this tier and the ask (N2), undergrounds and splitters are of it
     tier: str = ""
 
     def __post_init__(self):
-        # P2 (card 0026): a net is laid at one tier. A list is refused, never read as its lowest
+        # P2 (card 0026): a net is placed at one tier. A list is refused, never read as its lowest
         # or its fastest
         # TEST: P2 tests/test_router_p44_named_tier.py a list of tiers is Misuse naming the setting
         t = self.tier
@@ -39,9 +39,9 @@ class Effort:
         elif not isinstance(t, str):
             from ..report import Misuse
             raise Misuse(
-                f"Effort.tier is {t!r}: a net is laid at one belt tier, so the setting names one "
+                f"Effort.tier is {t!r}: a net is placed at one belt tier, so the setting names one "
                 "belt, not a list (P2)",
-                advice="Effort(tier=\"fast-transport-belt\"); a module or a net laid at another "
+                advice="Effort(tier=\"fast-transport-belt\"); a module or a net placed at another "
                        "tier is named in Scoped(modules=..., nets=...)")
 
 
@@ -85,19 +85,19 @@ class Options:
 
     - ``effort``: P2, a ``Scoped`` of ``Effort``.
     - ``share``: H3, a ``Scoped`` of bool: may this net ride another net's belt or host a rider.
-    - ``keep_off``: Z5, a frozenset of cells ``(x, y)`` in the layout's system the router lays
+    - ``keep_off``: Z5, a frozenset of cells ``(x, y)`` in the layout's system the router places
       nothing on. Turning terrain into this set is the script's own code (Z4).
     - ``work``: U5, the most work units one net's search may spend; None is the router's own
       bound. Reaching it reports the net unfinished, *limited by setting*.
     - ``only``: the nets to route (globs); None routes every net the script did not skip (S6).
     - ``skip``: nets left entirely alone (S6).
     - ``cross``: M14 (card 0032, the names a proposal), a ``Scoped`` of the module paths a net
-      written outside them may lay through (their boxes are shut to it by default, and it meets
+      written outside them may place through (their boxes are shut to it by default, and it meets
       them only at their edge ports): ``()`` none (the default), ``("*",)`` every module, or
       paths (a module's own box and the boxes inside it). Given for a build, a module (the nets
       written in it) or a net.
     - ``leave``: M14 (card 0032, a proposal), a ``Scoped`` of bool: may a net written inside a
-      module that states an area lay pieces outside that area (by default it is held to it).
+      module that states an area place pieces outside that area (by default it is held to it).
     """
     effort: Scoped = Scoped(Effort())
     share: Scoped = Scoped(True)
@@ -110,7 +110,7 @@ class Options:
     leave: Scoped = Scoped(False)
 
     def may_cross(self, net: str, scope: str, module: str) -> bool:
-        """M14 (card 0032): may net ``net`` (written in ``scope``) lay through the box of
+        """M14 (card 0032): may net ``net`` (written in ``scope``) place through the box of
         ``module``, which it is not written in (the ``cross`` exception)?"""
         got = self.cross.of(net.split(":", 1)[0], scope) or ()
         if isinstance(got, str):
@@ -120,7 +120,7 @@ class Options:
         return any(m == "*" or module == m or module.startswith(m + "/") for m in got)
 
     def may_leave(self, net: str, scope: str) -> bool:
-        """M14 (card 0032): may net ``net``, written inside module ``scope``, lay pieces outside
+        """M14 (card 0032): may net ``net``, written inside module ``scope``, place pieces outside
         that module's area (the ``leave`` exception)?"""
         return bool(self.leave.of(net.split(":", 1)[0], scope))
 

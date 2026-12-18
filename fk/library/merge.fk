@@ -6,11 +6,11 @@
 # what goes out), and the judge names an input that falls short by its own driver.
 #
 # Its ports kiss: an `in` port and an `out` port stand on the same edge, one facing in and one
-# facing out (G16: the east edge of cell (0, 0) is the west edge of cell (1, 0)). Laid east, a
+# facing out (G16: the east edge of cell (0, 0) is the west edge of cell (1, 0)). Placed running east, a
 # belt of the input stands on (0, 0) and runs east across the edge into the output's belt on
-# (1, 0); nothing of the merge stands between them, and the router lays nothing for it (G14,
+# (1, 0); nothing of the merge stands between them, and the router places nothing for it (G14,
 # J7: a driver and a consumer on one edge, crossing it the same way, are a place on a belt).
-# Turn it with `rot` to lay it another way: `rot 1` runs south, `rot 3` north.
+# Turn it with `rot` to place it another way: `rot 1` runs south, `rot 3` north.
 #
 # `Merge` is the lane merge: two one-lane inputs, a lane each of one edge, into one whole belt on
 # that edge. `Merge0xN` takes N whole belts on N edges in a line (cells (1, 0) to (1, N-1), west

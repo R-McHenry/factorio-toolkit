@@ -8,7 +8,8 @@ with the same words (K17).
 
 Every write updates the record of the game folder (X17). On a ``Game`` whose ``free`` is true
 (the planner, K13) entities are built at once and what stood in their way is destroyed; on any
-other game a paste lays ghosts and what stood in their way is ordered out.
+other game a paste pastes ghosts, for robots to construct, and what stood in their way is
+ordered out.
 
 Entities are addressed in the game by their origin tile (G7: cell (x, y) is tile (x, y)); a
 position of the game is made only by ``fk.geom.boundary``.
@@ -28,7 +29,7 @@ from . import link, record as _record
 from .match import placed
 from .read import area_of, game_area
 
-__all__ = ["Changed", "paste", "remove", "place", "turn", "set_recipe", "set_request",
+__all__ = ["Changed", "paste", "remove", "paste_entity", "turn", "set_recipe", "set_request",
            "add_wire", "cut_wire", "upgrade", "research", "decon", "carry", "lua", "ACTIONS"]
 
 _UG_TYPE = {"in": "input", "out": "output"}
@@ -44,7 +45,7 @@ class Changed(Result):
     """What a write changed (X16)."""
     call: str = ""
     tick: int = 0
-    laid: tuple = ()                # ((cell, name, key), ...) laid as entities or ghosts
+    pasted: tuple = ()              # ((cell, name, key), ...) pasted, as entities or ghosts
     removed: tuple = ()             # ((cell, name), ...) taken out of the game
     changed: tuple = ()             # ((cell, name, field, old, new), ...)
     wires: tuple = ()               # ((colour, end, end), ...) wires added or cut
@@ -54,8 +55,9 @@ class Changed(Result):
                                     # standing as ``name`` until robots swap it (X10, K16)
     turned: tuple = ()              # ((cell, name, from, to), ...) pieces a paste found standing
                                     # on its cell turned another way: the game orders the old one
-                                    # out (it is in ``ordered`` too) and lays the ghost turned; the
-                                    # paste is built when the piece stands facing ``to`` (X10, K16)
+                                    # out (it is in ``ordered`` too) and pastes the ghost turned;
+                                    # the paste is built when the piece stands facing ``to`` (X10,
+                                    # K16)
 
 
 # -- shared ---------------------------------------------------------------------------------------
@@ -97,15 +99,15 @@ def _tile(cell):
     return x, y
 
 
-def _finish(game, call: str, args, *, by="", laid=(), removed=(), changed=(), wires=(),
+def _finish(game, call: str, args, *, by="", pasted=(), removed=(), changed=(), wires=(),
             ordered=(), upgrading=(), turned=(), findings=(), lines=()) -> Changed:
     """Build the ``Changed`` of a write, log it (X16) and update the record (X17)."""
     tick = game.tick()
-    ch = Changed(call=call, tick=tick, laid=tuple(laid), removed=tuple(removed),
+    ch = Changed(call=call, tick=tick, pasted=tuple(pasted), removed=tuple(removed),
                  changed=tuple(changed), wires=tuple(wires), ordered=tuple(ordered),
                  by=by or call, upgrading=tuple(upgrading), turned=tuple(turned),
                  findings=tuple(findings), lines=tuple(lines))
-    game.log(call, args, {"laid": [[list(c), n, k] for c, n, k in ch.laid],
+    game.log(call, args, {"pasted": [[list(c), n, k] for c, n, k in ch.pasted],
                           "removed": [[list(c), n] for c, n in ch.removed],
                           "ordered": [[list(c), n] for c, n in ch.ordered],
                           "upgrading": [[list(c), n, t] for c, n, t in ch.upgrading],
@@ -113,7 +115,7 @@ def _finish(game, call: str, args, *, by="", laid=(), removed=(), changed=(), wi
                           "changed": [[list(c) if c else None, n, f, o, v]
                                       for c, n, f, o, v in ch.changed],
                           "wires": ch.wires}, tick)
-    if ch.laid or ch.removed:
+    if ch.pasted or ch.removed:
         rec = _record.load(game.folder)
         _record.save(_record.update(rec, ch, game.surface), game.folder)
     return ch
@@ -171,11 +173,11 @@ def _anchor(layout, catalog):
 
 def _with_pole_set(game, layout, at, want, catalog):
     """(the layout to send, the copper wires to cut). The layout with every pole in reach of the
-    poles it lays, standing or ghost, and the layout's wires among them all (Y14,
+    poles it pastes, standing or ghost, and the layout's wires among them all (Y14,
     ``fk.circuits.copper.paste_set``, which wants the reading matched to the layout). The wires
     to cut: ((cell, name), (cell, name)) of each copper wire the game has between two poles of
     the layout that the layout lacks (Y13, Y16: a pole destroyed with no ghost joins its
-    neighbours, and the paste that lays it again would leave them that wire); a wire to a pole
+    neighbours, and pasting it again would leave them that wire); a wire to a pole
     the layout does not hold is the comparison's to list (Y17). The layout as it is, and no wire
     to cut, where the copper module is not there."""
     poles = [k for k, e in want.entities.items() if catalog.kind(e.name) == "electric-pole"]
@@ -239,27 +241,27 @@ def _wires_to_cut(layout, reading, catalog) -> tuple:
 
 def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = None,
           forced: bool = False, catalog=None) -> Changed:
-    """The only write of a layout (X10). It lays what the layout has and removes only what
+    """The only write of a layout (X10). It pastes what the layout has and removes only what
     stands on those cells; it removes nothing for being absent from the layout (X11).
 
-    Poles are laid with the layout's copper wires and every pole within reach listed (Y13,
+    Poles are pasted with the layout's copper wires and every pole within reach listed (Y13,
     Y14, ``fk.circuits.copper.paste_set``). The record is updated (X17). ``name`` names the
-    action for a plan (K16) and is what the record says laid each entity. ``ghosts``: None lays
-    ghosts unless the game is free; True lays ghosts always; False builds at once (a free game
+    action for a plan (K16) and is what the record says pasted each entity. ``ghosts``: None, as
+    ghosts unless the game is free; True, as ghosts always; False, built at once (a free game
     only).
 
     ``forced`` is a player's forced paste (the plan and command word ``force``; not the game's
     force, ``game.force``): the game is asked for any ground under the paste it has not
     generated. Not forced (the default), a paste whose area holds a chunk the game has not
-    generated lays nothing and generates nothing: its ``Changed`` lays nothing and carries the
-    error finding ``paste-ungenerated`` naming the chunks (X10, R2), as a paste the game
-    refuses whole (``paste-failed``) does. Clearing cliffs and laying landfill under a paste
-    are not tied to it (they are done and said either way, X10).
+    generated pastes nothing and generates nothing: its ``Changed`` has nothing pasted and
+    carries the error finding ``paste-ungenerated`` naming the chunks (X10, R2), as a paste the
+    game refuses whole (``paste-failed``) does. Clearing cliffs and pasting landfill under a
+    paste are not tied to it (they are done and said either way, X10).
     """
     from ..layout import blueprint
     catalog = _catalog(catalog)
     if ghosts is False and not game.free:
-        raise Misuse("a paste builds at once only on a free game (the planner); this one lays "
+        raise Misuse("a paste builds at once only on a free game (the planner); this one pastes "
                      "ghosts")
     now_free = game.free and ghosts is not True
     # K31: a layout that names what the game does not have is refused with the name
@@ -268,7 +270,7 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
             raise Misuse(f"paste {name or layout.name or 'paste'}: nothing in the game is "
                          f"named {e.name!r} (the layout's entity {k})")
     want = placed(layout, at)
-    laid = tuple((tuple(want.xy(e)), e.name, k) for k, e in sorted(want.entities.items()))
+    pasted = tuple((tuple(want.xy(e)), e.name, k) for k, e in sorted(want.entities.items()))
     by = name or layout.name or "paste"
     if not want.entities:
         return _finish(game, "paste", {"name": by, "at": list(at)}, by=by)
@@ -289,9 +291,9 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         if expr == "storage.fk_bp":
             game.lua("storage.fk_bp = nil rcon.print('cleared')")
     if res.get("held"):
-        # X10, R2: not forced, a paste onto ground the game has not generated lays nothing and
+        # X10, R2: not forced, a paste onto ground the game has not generated pastes nothing and
         # generates nothing; it fails as a paste the game refuses whole does (an error finding,
-        # nothing laid, the call logged)
+        # nothing pasted, the call logged)
         chunks = [tuple(c) for c in res.get("chunks") or ()]
         where = ", ".join(f"{cx},{cy} (tiles {cx * 32},{cy * 32} to {cx * 32 + 31},"
                           f"{cy * 32 + 31})" for cx, cy in chunks[:8])
@@ -302,26 +304,27 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
                        findings=(Finding("paste-ungenerated", by,
                                          f"{n} chunk{'s' if n != 1 else ''} under the paste "
                                          f"{'are' if n != 1 else 'is'} not generated: chunk "
-                                         f"{where}{more}; nothing laid, nothing generated; a "
+                                         f"{where}{more}; nothing pasted, nothing generated; a "
                                          "forced paste (force) would generate them",
                                          step="paste"),),
-                       lines=(f"paste {by}: not laid, {n} chunks under it not generated",))
-    findings, lines = [], [f"paste {by}: {res.get('built', 0)} ghosts built over {len(laid)} entities"]
+                       lines=(f"paste {by}: not pasted, {n} chunks under it not generated",))
+    findings = []
+    lines = [f"paste {by}: {res.get('built', 0)} ghosts built over {len(pasted)} entities"]
     if ground:
         findings += ground[0]
         lines += ground[1]
     if res.get("err"):
         findings.append(Finding("paste-failed", by, str(res["err"]), step="paste"))
-        laid = ()
+        pasted = ()
     if res.get("ungenerated"):
-        # R2, X10: the game lays nothing on ground it has not generated; a forced paste asks for
+        # R2, X10: nothing is pasted on ground the game has not generated; a forced paste asks for
         # the chunks under its area, and says so where some are still not there
         findings.append(Finding("paste-ungenerated", by,
                                 f"{res['ungenerated']} chunks under the paste are not generated: "
-                                "the game laid nothing there", step="paste"))
+                                "the game pasted nothing there", step="paste"))
     refused = _refused_rows(game, catalog, res, by, now_free, findings, lines)
     if refused:
-        laid = tuple(r for r in laid if (r[0], r[1]) not in refused)
+        pasted = tuple(r for r in pasted if (r[0], r[1]) not in refused)
     if res.get("failed") and not res.get("unbuilt"):
         findings.append(Finding("revive-failed", by,
                                 f"{res['failed']} ghosts would not stand (something in the way "
@@ -333,21 +336,21 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
             marked.append((cell, row["n"]))
             was.setdefault((cell, row["n"]), int(row.get("d") or 0))
     marked = tuple(dict.fromkeys(marked))
-    # X10, K16: a piece the paste lays where the same piece stands turned another way. The game
+    # X10, K16: a piece pasted where the same piece stands turned another way. The game
     # (2.1, a superforced blueprint) neither turns it in place nor marks it for upgrade: it orders
-    # the old one out and lays the ghost turned, and robots take the one and build the other. The
-    # piece keeps its name and its cell, so the paste's built test reads its direction
+    # the old one out and pastes the ghost turned, and robots take the one and construct the
+    # other. The piece keeps its name and its cell, so the paste's built test reads its direction
     # TEST: X10 K16 tests/test_planner_p45_turned_built.py, tests/test_game_live_p45.py
     turned = []
     if was and not res.get("err"):
         for k, e in sorted(want.entities.items()):
             c = (tuple(want.xy(e)), e.name)
             to = int(want.dir(e) or 0)
-            if c in was and was[c] != to and (c[0], c[1], k) in laid:
+            if c in was and was[c] != to and (c[0], c[1], k) in pasted:
                 turned.append((c[0], c[1], was[c], to))
         if turned:
-            how = ("taken up and laid again turned" if now_free
-                   else "ordered out and laid again turned as ghosts")
+            how = ("taken up and pasted again turned" if now_free
+                   else "ordered out and pasted again turned as ghosts")
             where = ", ".join(f"{n} at {c[0]},{c[1]}" for c, n, _a, _b in turned[:4])
             more = " ..." if len(turned) > 4 else ""
             lines.append(f"paste {by}: {len(turned)} turned where it stands, {how} "
@@ -366,7 +369,8 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     changed = []
     if cut and not res.get("err"):
         # Y13, Y16: the copper wires among the layout's poles are the layout's after the paste
-        # TEST: Y13 Y16 tests/test_game_live_p26.py (the pole laid again: its neighbours' wire cut)
+        # TEST: Y13 Y16 tests/test_game_live_p26.py (the pole pasted again: its neighbours' wire
+        # cut)
         ops = [_wire_ops("cut", a, b, "copper") for a, b in cut]
         got = _edit(game, ops)
         findings.extend(_refusals("paste-cut", ops, got))
@@ -379,9 +383,9 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         removed, ordered = marked, ()
     else:
         removed, ordered = (), marked
-    return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid),
+    return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(pasted),
                                    "forced": bool(forced)}, by=by,
-                   laid=laid, removed=removed, ordered=ordered, upgrading=upgrading,
+                   pasted=pasted, removed=removed, ordered=ordered, upgrading=upgrading,
                    turned=turned, wires=wires,
                    changed=changed, findings=findings, lines=lines)
 
@@ -398,9 +402,9 @@ def _on_platform(game) -> bool:
 
 def _foundation(game, want, catalog, free: bool, by: str):
     """Foundation under every cell of ``want`` (a layout placed where it is pasted) that is empty
-    space, before the paste on a platform (X10, Z7): tile ghosts for the hub to build, or laid at
+    space, before the paste on a platform (X10, Z7): tile ghosts for the hub to build, or pasted at
     once where ``free``. -> (findings, lines). A cell joined to standing foundation by no chain
-    of cells is an island the platform never lays: a warning names them."""
+    of cells is an island the platform never pastes: a warning names them."""
     cells = set()
     for e in want.entities.values():
         cells |= {tuple(c) for c in want.cells(catalog, e)}
@@ -426,18 +430,18 @@ def _foundation(game, want, catalog, free: bool, by: str):
     if not res.get("platform"):
         return (), ()
     findings, lines = [], []
-    n = int(res.get("laid") or 0) + int(res.get("ghosts") or 0)
+    n = int(res.get("pasted") or 0) + int(res.get("ghosts") or 0)
     if n:
         lines.append(f"paste {by}: foundation under {n} cells "
-                     + ("laid" if res.get("laid") else "as ghosts, for the hub to build"))
+                     + ("pasted" if res.get("pasted") else "as ghosts, for the hub to build"))
     island = [tuple(c) for c in res.get("island") or ()]
     if island:
         cells_txt = ", ".join(f"{x},{y}" for x, y in island[:8])
         more = f" and {len(island) - 8} more" if len(island) > 8 else ""
         findings.append(Finding("platform-island", by,
                                 f"{len(island)} cells under the paste touch no foundation the "
-                                f"platform stands on: a platform never lays them, and what stands "
-                                f"on them stays a ghost: {cells_txt}{more}", step="paste",
+                                f"platform stands on: a platform never pastes them, and what "
+                                f"stands on them stays a ghost: {cells_txt}{more}", step="paste",
                                 warning=True))
     return tuple(findings), tuple(lines)
 
@@ -464,13 +468,13 @@ def _why(game, rows) -> list:
 
 
 def _refused_rows(game, catalog, res, by, free, findings, lines) -> set:
-    """R2, X10: what the game would not lay for a player, named. Each piece the game laid no
+    """R2, X10: what the game would not paste for a player, named. Each piece the game pasted no
     ghost for and that does not stand there already (``refused``), and each ghost a free paste
     could not build (``unbuilt``), is a finding naming the piece, its cell and why; it is not
-    in ``laid``. A cliff under a ghost (ordered out; destroyed where things are free) and water
-    under one (a landfill ghost; laid where things are free) are warnings naming the cells: the
+    in ``pasted``. A cliff under a ghost (ordered out; destroyed where things are free) and water
+    under one (a landfill ghost; pasted where things are free) are warnings naming the cells: the
     game does both for a player's superforced paste, with cliff explosives and landfill, and the
-    paste says so rather than doing it silently. Returns the (cell, name) not laid."""
+    paste says so rather than doing it silently. Returns the (cell, name) not pasted."""
     out = set()
     for key, code in (("refused", "paste-refused"), ("unbuilt", "paste-unbuilt")):
         rows = list(res.get(key) or ())
@@ -481,12 +485,12 @@ def _refused_rows(game, catalog, res, by, free, findings, lines) -> set:
             where = f"{cell[0]},{cell[1]}" if cell else f"{row.get('x')},{row.get('y')}"
             if cell is not None:
                 out.add((tuple(cell), row["n"]))
-            verb = "lays no ghost for it" if key == "refused" else "would not build it"
+            verb = "pastes no ghost for it" if key == "refused" else "would not build it"
             findings.append(Finding(code, where, f"{row['n']} of paste {by}: the game {verb} "
-                                    f"there ({row.get('why') or 'refused'}); not laid",
+                                    f"there ({row.get('why') or 'refused'}); not pasted",
                                     step="paste"))
     if out:
-        lines.append(f"paste {by}: {len(out)} pieces the game refuses a player, not laid")
+        lines.append(f"paste {by}: {len(out)} pieces the game refuses a player, not pasted")
     cliffs = res.get("cliffs") or ()
     if cliffs:
         at = ", ".join(f"{c['o']} at {c['x']:g},{c['y']:g}" for c in cliffs)
@@ -497,7 +501,7 @@ def _refused_rows(game, catalog, res, by, free, findings, lines) -> set:
     fill = res.get("landfill") or ()
     if fill:
         cells = " ".join(f"{math.floor(t['x'])},{math.floor(t['y'])}" for t in fill)
-        done = "laid" if free else "laid as ghosts, for robots with landfill"
+        done = "pasted" if free else "pasted as ghosts, for robots with landfill"
         findings.append(Finding("paste-landfill", by, f"{len(fill)} cells of water under the "
                                 f"paste: landfill {done}: {cells}", step="paste", warning=True))
     return out
@@ -561,7 +565,7 @@ def decon(game, *, area=None, entities=None, dropped_from=None, at=(0, 0, 0), of
     """Order out (mark for deconstruction) rather than remove at once: the plan word ``decon``
     (K3). Robots take what is ordered out to storage; on every game, the planner too. By
     ``area``, by a list of ``entities``, or everything the record has that the layout
-    ``dropped_from`` (pasted at ``at``; ``of``: only what pastes named ``of``... laid) no longer
+    ``dropped_from`` (pasted at ``at``; ``of``: only what pastes named ``of``... pasted) no longer
     holds: the robot way of ``remove(dropped_from=...)`` (X11). A ghost is destroyed at once.
     What is ordered out stands until a robot takes it: ``Changed.ordered`` lists it."""
     # TEST: X11 decon(dropped_from=) orders out exactly what remove(dropped_from=) would remove
@@ -580,7 +584,7 @@ def decon(game, *, area=None, entities=None, dropped_from=None, at=(0, 0, 0), of
                        catalog=catalog)
 
 
-# -- direct placement ------------------------------------------------------------------------------
+# -- the paste of one entity -----------------------------------------------------------------------
 
 def _wire_end(end):
     """(cell, name[, connector]) -> (cell, name, connector)."""
@@ -620,15 +624,16 @@ def _poles_in_reach(game, name, cell, catalog):
     return out
 
 
-def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout=None,
-          at=(0, 0, 0), forced: bool = False) -> Changed:
-    """Direct placement (X12): an entity by name at a cell, for what a blueprint does not lay.
-    A pole placed this way joins nothing by itself: the write lists the poles in reach and joins
-    those the layout's wires name (Y14); ``layout`` (pasted at ``at``) is where those wires are
-    read. ``attrs`` takes ``recipe``, ``quality`` and ``ug``; any other attribute is reported.
-    A place the game refuses a player is ``place-refused`` naming why, nothing laid (R2).
-    ``forced`` (as for a paste, X10) asks the game for the ground under it first; not forced, a
-    place on ground the game has not generated is refused so and generates nothing."""
+def paste_entity(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout=None,
+                 at=(0, 0, 0), forced: bool = False) -> Changed:
+    """The paste of one entity (X12): an entity by name at a cell, for what a blueprint does not
+    hold. A pole pasted this way joins nothing by itself: the write lists the poles in reach and
+    joins those the layout's wires name (Y14); ``layout`` (pasted at ``at``) is where those wires
+    are read. ``attrs`` takes ``recipe``, ``quality`` and ``ug``; any other attribute is reported.
+    An entity the game refuses a player is ``paste-refused`` naming why, nothing pasted (R2).
+    ``forced`` (as for a layout's paste, X10) asks the game for the ground under it first; not
+    forced, an entity on ground the game has not generated is refused so and generates nothing.
+    The plan action and command ``paste NAME @X,Y [DIR] [force]`` (K17)."""
     catalog = _catalog(catalog)
     attrs = dict(attrs or {})
     size = catalog.size(name)
@@ -643,27 +648,29 @@ def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout
             extra.append(f"spec.type = {link.q(_UG_TYPE[v])}")
         else:
             unset.append(k)
-    code = link.lua_text("place", **_vars(game), NAME=link.q(name), GX=gx, GY=gy, D=int(d or 0),
-                         FORCED="true" if forced else "false", EXTRA="\n".join(extra))
-    res = _json(game.lua(code), "place")
+    code = link.lua_text("paste_entity", **_vars(game), NAME=link.q(name), GX=gx, GY=gy,
+                         D=int(d or 0), FORCED="true" if forced else "false",
+                         EXTRA="\n".join(extra))
+    res = _json(game.lua(code), "paste")
     findings, lines = [], []
     if res.get("ungenerated") and not res.get("err"):
-        # X10, X12: not forced, a place on ground the game has not generated generates nothing
+        # X10, X12: not forced, an entity pasted on ground the game has not generated generates
+        # nothing
         res["err"] = ("the game refuses it to a player: the ground there is not generated (chunk "
-                      f"{math.floor(gx / 32)},{math.floor(gy / 32)}); a forced place would "
-                      "generate it")
+                      f"{math.floor(gx / 32)},{math.floor(gy / 32)}); a forced paste (force) "
+                      "would generate it")
     if res.get("refused") and not res.get("err"):
         why = _why(game, [{"n": name, "x": gx, "y": gy, "d": int(d or 0)}])
         res["err"] = "the game refuses it to a player: " + (why[0] if why else "refused")
     if not res.get("ok"):
         # R2: the game's check for a player's hand refused it (or the game built nothing)
-        # TEST: X12 R2 tests/test_game_live_p30.py (a place one tile off a valid one is refused)
-        findings.append(Finding("place-refused" if res.get("refused") else "place-failed",
+        # TEST: X12 R2 tests/test_game_live_p30.py (an entity one tile off a valid cell is refused)
+        findings.append(Finding("paste-refused" if res.get("refused") else "paste-failed",
                                 f"{cell[0]},{cell[1]}",
-                                f"{name}: {res.get('err') or 'not placed'}", step="place"))
+                                f"{name}: {res.get('err') or 'not pasted'}", step="paste"))
     for k in unset:
-        findings.append(Finding("place-attr", f"{cell[0]},{cell[1]}",
-                                f"{name}: direct placement does not set {k}", step="place",
+        findings.append(Finding("paste-attr", f"{cell[0]},{cell[1]}",
+                                f"{name}: pasting one entity does not set {k}", step="paste",
                                 warning=True))
     wires, key = [], None
     want = placed(layout, at) if layout is not None else None
@@ -671,7 +678,7 @@ def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout
         for k, e in want.entities.items():
             if e.name == name and tuple(want.xy(e)) == tuple(cell):
                 key = k
-    laid = ((tuple(cell), name, key or f"place/{cell[0]},{cell[1]},{name}"),) if res.get("ok") \
+    pasted = ((tuple(cell), name, key or f"paste/{cell[0]},{cell[1]},{name}"),) if res.get("ok") \
         else ()
     if res.get("ok") and catalog.kind(name) == "electric-pole":
         near = _poles_in_reach(game, name, tuple(cell), catalog)
@@ -697,9 +704,9 @@ def place(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None, layout
                 wires.append(("copper", (tuple(cell), name), (c, n)))
         got = _edit(game, ops)
         findings += _refusals("wire", ops, got)
-    return _finish(game, "place", {"name": name, "cell": list(cell), "d": d, "attrs": attrs,
+    return _finish(game, "paste", {"name": name, "cell": list(cell), "d": d, "attrs": attrs,
                                    "forced": bool(forced)},
-                   laid=laid, wires=wires, findings=findings, lines=lines)
+                   pasted=pasted, wires=wires, findings=findings, lines=lines)
 
 
 # -- the free actions ------------------------------------------------------------------------------
@@ -846,7 +853,7 @@ def research(game, techs) -> Changed:
 
 
 def lua(game, code: str) -> Changed:
-    """Generic Lua, for actions no named call covers (X14). Run once; it may register nothing
+    """Generic Lua, for actions no named call does (X14). Run once; it may register nothing
     (X15: text that calls script.on_* or commands.add_* is refused as a misuse)."""
     # TEST: X15 Lua that registers a handler or a command is refused
     try:
@@ -857,8 +864,9 @@ def lua(game, code: str) -> Changed:
     return _finish(game, "game", {"code": code}, lines=(reply.strip(),) if reply.strip() else ())
 
 
-#: the write calls by the word a command and a plan use (K17)
-ACTIONS = {"paste": paste, "place": place, "remove": remove, "decon": decon, "turn": turn,
+#: the write calls by the word a command and a plan use (K17); ``paste`` with an entity's name
+#: in place of a layout file is ``paste_entity`` (X12)
+ACTIONS = {"paste": paste, "remove": remove, "decon": decon, "turn": turn,
            "recipe": set_recipe, "request": set_request, "wire": add_wire, "cut": cut_wire,
            "upgrade": upgrade, "research": research, "carry": carry, "game": lua}
 
@@ -866,5 +874,5 @@ ACTIONS = {"paste": paste, "place": place, "remove": remove, "decon": decon, "tu
 # TEST: X11 each of the four ways
 # TEST: X12 X13 X14 each named call changes what it says and returns it
 # TEST: X16 the result lists what changed and writes.jsonl has the call and tick
-# TEST: Y14 holds for a paste of one pole and for direct placement
+# TEST: Y14 holds for a paste of a layout of one pole and for the paste of one entity
 # TEST: K17 every plan action word is a command of fk.cli with the same words

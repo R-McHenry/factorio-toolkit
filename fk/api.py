@@ -38,8 +38,8 @@ from .judge import calls as _judge
 from .judge.ends import Ends, EndRow
 from .covers import Cover
 from .covers import power as _cpower, robots as _crobots, beacons as _cbeacons
-from .circuits import lay as _lay
-from .circuits.lay import Wired
+from .circuits import place as _place
+from .circuits.place import Wired
 from .circuits import ride as _ride
 from .picture.picture import picture as _picture
 from .picture.picture import Picture
@@ -139,12 +139,12 @@ def route_module(source, kind, params=None, *, options: Options = Options(), com
     (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5),
     and routed with ``options`` on ``committed`` (a layout routed before), without a plan: the
     player's seeds stand, a net the module's own pieces carry is carried, and a toolkit route
-    standing in ``committed`` is laid fresh, not kept (S2). The result's layout is the module's;
-    ``paste_routes`` puts its routes at each copy of it in the outer design, where a top-level
+    standing in ``committed`` is placed fresh, not kept (S2). The result's layout is the module's;
+    ``place_routes`` puts its routes at each copy of it in the outer design, where a top-level
     route given a plan (``plan_routes``) keeps them and ends the outer legs at the module's
-    ports; without a plan they are laid fresh like any toolkit route."""
+    ports; without a plan they are placed fresh like any toolkit route."""
     # TEST: B9 tests/test_router_p44_hierarchy.py a module routed alone is complete with its
-    #       ports as ends, and its routes pasted at every copy are kept by the top-level route
+    #       ports as ends, and its routes placed at every copy are kept by the top-level route
     d = elaborate(source, params, module=kind)
     t = asks(d)
     return route(d, standing_layout(d, committed), t, options=options, catalog=catalog,
@@ -163,12 +163,12 @@ judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the ver
 judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
 judge_net = _step("judge_net")(_judge.judge_net)            # B9
 ends = _step("ends")(_judge.ends)                           # E1
-cover_power = _step("cover_power")(_cpower.cover_power)     # Q1
-cover_robots = _step("cover_robots")(_crobots.cover_robots)
-cover_beacons = _step("cover_beacons")(_cbeacons.cover_beacons)
+place_poles = _step("place_poles")(_cpower.place_poles)     # Q1
+place_roboports = _step("place_roboports")(_crobots.place_roboports)
+place_beacons = _step("place_beacons")(_cbeacons.place_beacons)
 from .covers.standing import join_standing                  # noqa: E402  (Q3, X1): what a
 #                                       reading shows standing, in a layout, for the covers
-lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9, Y18 (ride=, span=)
+place_wires = _step("place_wires")(_place.place_wires)              # Y9, Y18 (ride=, span=)
 checks = _step("checks")(_checks)                           # B10
 patch = _step("patch")(_patch)                              # B14
 write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
@@ -190,7 +190,7 @@ def check_ground(layout, ground, catalog=None, *, paste=False):  # -> [Finding] 
     footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(...,
     ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True``
     judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell
-    the layout covers): on a platform only a piece on an island stands on empty space, and a
+    the layout occupies): on a platform only a piece on an island stands on empty space, and a
     piece in a thruster's exhaust or a collector's mouth breaks its rule."""
     # TEST: Z9 K26 tests/test_api_p63_platform.py with paste=True a piece joined to the
     #       foundation is not on empty space, one on an island is, one in an exhaust breaks it
@@ -234,8 +234,8 @@ standing_layout = _standing.standing_layout                 # the committed layo
 
 select = _ops.select
 merge = _ops.merge
-paste_into = _ops.paste                                     # design= names by the outer groups (B9)
-paste_routes = _ops.paste_routes                            # B9: a module's routes at one copy
+place_into = _ops.place_into                                     # design= names by the outer groups (B9)
+place_routes = _ops.place_routes                            # B9: a module's routes at one copy
 turned = _ops.turned
 read_layout = _text.load
 power_ids = _power.ids_of_layout                            # M26, M31
@@ -371,7 +371,7 @@ def read_reading(path):                                     # -> Reading (X1)
 def terrain_from_game(game, area, *, surface=None):         # -> Terrain (Z2)
     """Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from
     a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes.
-    It changes nothing in the game and generates no chunk; a cliff is the cells it covers (Z1).
+    It changes nothing in the game and generates no chunk; a cliff is the cells it occupies (Z1).
     Not a build step: a build script reads no game (B2), so a script of its own keeps the
     ground in a file (``write_terrain``) and the build reads that (``read_terrain``)."""
     from .terrain import read as _tread
@@ -388,7 +388,7 @@ def cliff_blocks(name, cell, cliffs, d=0):                  # -> bool (Z6, Z4)
     """Whether an entity ``name`` with its origin at ``cell`` facing ``d`` has a footprint cell
     among ``cliffs`` (a terrain's cliff cells): measured in the game, every kind is refused
     wherever that holds, but poles, inserters, lamps and machines whose box sits inside their
-    footprint fit where a cliff only grazes a cell (``fk.facts.cliff_blocks.covered_rule``).
+    footprint fit where a cliff only grazes a cell (``fk.facts.cliff_blocks.occupied_rule``).
     A fact for the script's own decision (Z4): the toolkit concludes nothing from it."""
     from .facts import cliff_blocks as _cb
     return _cb.blocks(name, cell, cliffs, d)
@@ -457,7 +457,7 @@ def empty_space_of(terrain):                                # -> frozenset of ce
 def with_foundation(terrain, cells):                        # -> (Terrain, islands) (Z9, K26)
     """The ground after foundation is asked on ``cells`` (a paste's footprint), with no game:
     ``(terrain, islands)``. A cell a chain of cells (sides, not corners) joins to the terrain's
-    foundation is laid; the rest are islands, which a platform never lays. A planet's terrain
+    foundation is pasted; the rest are islands, which a platform never pastes. A planet's terrain
     comes back as it is, with no island (``fk.terrain.platform``)."""
     from .terrain import platform as _tplat
     return _tplat.with_foundation(terrain, cells)
@@ -468,7 +468,7 @@ def foundation_over_rule(name, cell, d, cells, *, free=False):  # -> (outcome, c
     collector) at origin ``cell`` facing ``d``: ``(outcome, hit)``, ``hit`` the cells on its
     rule's empty cells, ``(None, frozenset())`` where none is. Measured in the game, nothing is
     removed: as tile ghosts (the paste where the hub builds) ``"refused"``, the ghosts are never
-    built and those cells stay empty space; laid at once (``free``, the planner) ``"laid"``, the
+    built and those cells stay empty space; pasted at once (``free``, the planner) ``"pasted"``, the
     tiles go in under the entity, which still stands (``fk.facts.platform``)."""
     from .facts import platform as _fplat
     return _fplat.foundation_over_rule(name, cell, d, cells, free=free)

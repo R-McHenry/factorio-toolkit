@@ -268,7 +268,7 @@ def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comp
         lines.append(f"  game only: {d.name} at {d.cell[0]},{d.cell[1]}"
                      + (" (ordered out, still standing)" if (d.cell, d.name) in gone else "")
                      + ("" if d.recorded is None else
-                        " (the toolkit laid it)" if d.recorded else " (not in the record)"))
+                        " (the toolkit pasted it)" if d.recorded else " (not in the record)"))
     for d in layout_only:
         lines.append(f"  layout only: {d.name} at {d.cell[0]},{d.cell[1]} ({d.key})")
     for d in differs:
@@ -495,7 +495,7 @@ def to_game(diff: Diff, game, layout, *, at=(0, 0, 0), catalog=None, forced: boo
             **kw):
     """Resolve a difference the layout's way: the layout's side written into the game (X8), by
     the calls of ``fk.game.write``. Returns the ``Changed`` of each call made. ``forced`` is the
-    paste's (X10): off, an entity on ground the game has not generated is not laid and said."""
+    paste's (X10): off, an entity on ground the game has not generated is not pasted and said."""
     from . import write
     catalog = _catalog(catalog)
     want = _match.placed(layout, at)

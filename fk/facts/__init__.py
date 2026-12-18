@@ -8,8 +8,8 @@ come from here and nowhere else.
 - ``quality``: quality levels and their effect on entity figures.
 - ``pack``: the chosen mod pack (env FK_PACK) and its non-prototype facts; default vanilla.
 - ``learned``: an optional overlay of machines learned from a game; default none.
-- ``railtiles``: the tiles a rail piece covers.
-- ``cliffs``: the cells each cliff covers; ``cliff_blocks``: what a cliff refuses each kind, what
+- ``railtiles``: the tiles a rail piece occupies.
+- ``cliffs``: the cells each cliff occupies; ``cliff_blocks``: what a cliff refuses each kind, what
   an underground passes under, the cliff grid; ``pumps``: where an offshore pump may stand.
 - ``rates``: one place for belt, inserter, pump rates and wire, supply, logistic and beacon reaches.
 """

@@ -1,8 +1,8 @@
 """A hand from the player's belt into a machine of the module (S3, M17, N1).
 
 A module holds the player's belt from its edge port up past a turned machine with a fluid
-input, and no inserter: the hand from that belt into the machine is the router's to lay. The
-router laid the outside net's belt around the player's belt straight to the machine, so the
+input, and no inserter: the hand from that belt into the machine is the router's to place. The
+router placed the outside net's belt around the player's belt straight to the machine, so the
 items never passed the port (corpus pass, chain-rfchain cells without their feeding inserter,
 repro_hand_o). Now the group is cut at the port: the outside part ends at the player's belt, and
 the inside part is a hand from the player's belt into the machine.
@@ -51,7 +51,7 @@ net cl: coal -> e.coal_in
 
 class HandFromThePlayersBelt(unittest.TestCase):
 
-    def test_S3_M17_the_hand_from_the_players_belt_into_the_turned_machine_is_laid(self):
+    def test_S3_M17_the_hand_from_the_players_belt_into_the_turned_machine_is_placed(self):
         from fk.corpus.rounds import ROUNDS
         d = design(SRC, files={"crafter.ent": CRAFTER, "one.ent": BELT}, head=False)
         t = asks(d)

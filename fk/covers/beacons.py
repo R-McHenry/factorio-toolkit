@@ -1,9 +1,9 @@
-"""``cover beacons``: beacons (Q1, Q4, Q8).
+"""``place_beacons``: beacons (Q1, Q4, Q8).
 
 Every target machine is in the effect area of as many beacons as the player asks for it.
 Beacons have no connection rule (Q8).
 
-How a cover is made: beacons are laid one at a time, each on the free spot (not a cell to stay
+How a cover is made: beacons are placed one at a time, each on the free spot (not a cell to stay
 off, not a cell of an entity) whose effect area holds most of the machines still short of their
 count, the ones nearest those machines' centroid first among equals; a beacon counts for every
 machine it reaches, those past their count too. A beacon carries the modules the call names as
@@ -24,7 +24,7 @@ from . import areas as A
 from .result import Cover, UNSERVED, IDLE
 from .spots import Spots, BoxIndex, centroid2, lazy_greedy
 
-__all__ = ["cover_beacons", "check_beacons"]
+__all__ = ["place_beacons", "check_beacons"]
 
 
 def _wants(layout, wants):
@@ -32,13 +32,13 @@ def _wants(layout, wants):
     out = {}
     for k, n in dict(wants).items():
         if k not in ents:
-            raise Misuse(f"cover beacons: {k} is not in the layout")
+            raise Misuse(f"place_beacons: {k} is not in the layout")
         if int(n) > 0:
             out[k] = int(n)
     return out
 
 
-def _findings(have, wants, area_of, beacon_keys, mine, step="cover beacons"):
+def _findings(have, wants, area_of, beacon_keys, mine, step="place_beacons"):
     out = []
     for k in sorted(wants, key=A.natkey):
         if have[k] < wants[k]:
@@ -72,27 +72,27 @@ def _module_attrs(cat, beacon, modules) -> dict:
     known = factmod.load().get("modules") or {}
     bad = [n for n in names if qmod.split(n)[0] not in known]
     if bad:
-        raise Misuse(f"cover beacons: {', '.join(dict.fromkeys(bad))} is no module")
+        raise Misuse(f"place_beacons: {', '.join(dict.fromkeys(bad))} is no module")
     try:
         return {"items": text_of(cat.module_requests(beacon, names))}
     except ValueError as exc:
-        raise Misuse(f"cover beacons: {exc}") from None
+        raise Misuse(f"place_beacons: {exc}") from None
     # TEST: Q1 M38 a cover beacon's items are the requests modules = [...] writes for it
 
 
-def cover_beacons(layout, wants, *, beacon="beacon", modules=(), standing=(),
+def place_beacons(layout, wants, *, beacon="beacon", modules=(), standing=(),
                   keep_off=frozenset(), name="beacons", catalog=None) -> Cover:
-    """Lay beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing``
+    """Place beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing``
     beacons are worked around and counted (Q3)."""
     cat = catalog or Catalog.load()
     if not A.is_beacon(cat, beacon):
-        raise Misuse(f"cover beacons: {beacon} is not a beacon")
+        raise Misuse(f"place_beacons: {beacon} is not a beacon")
     attrs = _module_attrs(cat, beacon, modules)
     ents = layout.entities
     standing = tuple(standing)
     for k in standing:
         if k not in ents or not A.is_beacon(cat, ents[k].name):
-            raise Misuse(f"cover beacons: standing {k} is not a beacon of the layout")
+            raise Misuse(f"place_beacons: standing {k} is not a beacon of the layout")
     wants = _wants(layout, wants)
     boxes = {k: A.entity_box(layout, ents[k], cat) for k in wants}
     cen = {k: A.entity_centre2(layout, ents[k], cat) for k in wants}
@@ -153,7 +153,7 @@ def cover_beacons(layout, wants, *, beacon="beacon", modules=(), standing=(),
                           covers=(name,))
     findings = tuple(_findings(have, wants, got, set(got), {k for k, _ in new}))
     served = tuple(sorted((k for k in wants if have[k] >= wants[k]), key=A.natkey))
-    lines = (f"beacons: {len(new)} laid, {len(served)}/{len(wants)} machines have their count",)
+    lines = (f"beacons: {len(new)} placed, {len(served)}/{len(wants)} machines have their count",)
     return Cover(name=name, layout=cover_layout, served=served, networks=(), findings=findings,
                  lines=lines)
     # TEST: Q4 each target is in the effect area of as many beacons as asked

@@ -5,7 +5,7 @@ driver at its written rate, or freely where it has none; at a consumer the sink 
 connection's ask. An intermittent connection is tested alone at its rate; with ``rate=0`` the
 sink takes only enough to show it is joined (O2).
 
-Inside the oracle a script may do four things: place layouts, set supply and sinks at declared
+Inside the oracle a script may do four things: paste layouts, set supply and sinks at declared
 connections, advance time, and measure through toolkit calls. It may not run its own Lua; a
 reading that is missing is added to the toolkit as a call (O3). Time is counted in game ticks:
 the same layout, test, tick count and game version give the same result (O4). A measurement has
@@ -13,7 +13,7 @@ the judge table's shape: asked against got, for each connection (O5).
 
 **Connections** (O2, O5). A connection of the test is a *port of the design*: each row of the ask
 table (``fk.asks.table.AskTable``) names one. ``design.resolved(port)`` gives the port's cells or
-edge in the design's system; the oracle finds what stands there in the placed layout:
+edge in the design's system; the oracle finds what stands there in the pasted layout:
 
 - a **cell port**, or an edge port whose outside cell is built on: the chest or crafting machine
   of the layout on those cells (or the entity the port names as ``machine``). A chest is
@@ -39,10 +39,10 @@ figure of a chest connection is what arrived in (or left) the chest over the win
 ``products_finished`` read at the window's two ends (the cycles that took ingredients, for its
 consumer role).
 
-**Power.** Every placement gets free power: an electric energy interface beside one pole of each
+**Power.** Every paste gets free power: an electric energy interface beside one pole of each
 of the layout's own pole networks, then a substation with an energy interface beside it near any
 powered entity still unconnected (as few as it takes, on tiles no stand-in needs). ``advance``
-refuses to run a placement with a dark powered entity.
+refuses to run a paste with a dark powered entity.
 """
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ from ..report import Broken, Finding, Misuse, Result
 from ..game import server
 from . import standin as S
 
-__all__ = ["adopt", "OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
+__all__ = ["adopt", "OracleError", "Measurement", "Connection", "Paste", "Oracle", "measure", "pool",
            "SURFACE", "FORCE", "CHUNK", "SUSHI_TRICKLE", "JAM_SHARE", "sushi_nets", "sushi_line",
            "jam_of", "carry", "fluid_amount", "MAX_WINDOWS", "Generated", "generated_lines",
            "ground_rows", "research_rows"]
@@ -139,7 +139,7 @@ def jam_of(net, drivers, short, missing=()) -> Finding:
 
 
 class OracleError(Broken):
-    """The oracle could not start or lost its game, or a placement could not be built (B16)."""
+    """The oracle could not start or lost its game, or a paste could not be built (B16)."""
 
 
 @dataclass(frozen=True)
@@ -171,7 +171,7 @@ class Measurement(Result):
 class Generated(NamedTuple):
     """One thing the oracle generated for a measurement (O2), outside the design.
 
-    ``kind``: ``ground`` (resources laid: ``where`` says stand-in or terrain and the drills on
+    ``kind``: ``ground`` (resources pasted: ``where`` says stand-in or terrain and the drills on
     it, ``amount`` the cells, ``rate`` the amount on each cell), ``supply`` (a driver end topped
     up or metered: ``where`` its port, ``amount`` what left it over the window, ``rate`` per
     second), ``free`` (ingredients put into a machine freely: a machine driver no net feeds, or
@@ -187,7 +187,7 @@ class Generated(NamedTuple):
 
 def generated_lines(rows) -> tuple:
     """The report of what the oracle generated (O2): one line for each row."""
-    # TEST: O2 the report names the ground laid, each supply and free ingredient by item and rate,
+    # TEST: O2 the report names the ground pasted, each supply and free ingredient by item and rate,
     #       and the research
     out = []
     for g in rows:
@@ -209,28 +209,28 @@ def generated_lines(rows) -> tuple:
     return tuple(out)
 
 
-def ground_rows(placement, catalog) -> tuple:
-    """The ``ground`` rows of a placement (O2): each resource laid, its cells, and on what."""
-    laid = {}
-    for res, _x, _y, amount in placement.ground:
-        n, amounts = laid.get(res, (0, set()))
-        laid[res] = (n + 1, amounts | {amount})
+def ground_rows(paste, catalog) -> tuple:
+    """The ``ground`` rows of a paste (O2): each resource pasted, its cells, and on what."""
+    pasted = {}
+    for res, _x, _y, amount in paste.ground:
+        n, amounts = pasted.get(res, (0, set()))
+        pasted[res] = (n + 1, amounts | {amount})
     drills = {}
-    for key, th in placement.things.items():
+    for key, th in paste.things.items():
         if catalog.kind(th.name) == "mining-drill":
             r = th.attrs.get("resource") or "?"
             drills[r] = drills.get(r, 0) + 1
     out = []
-    for res, (n, amounts) in sorted(laid.items()):
-        d = drills.get(res, 0) if placement.ground_from == "stand-in" else sum(drills.values())
-        out.append(Generated("ground", f"{placement.ground_from}"
+    for res, (n, amounts) in sorted(pasted.items()):
+        d = drills.get(res, 0) if paste.ground_from == "stand-in" else sum(drills.values())
+        out.append(Generated("ground", f"{paste.ground_from}"
                              + (f", under {d} drill{'' if d == 1 else 's'}" if d else ""),
                              res, float(n), float(max(amounts))))
     return tuple(out)
 
 
 class Thing(NamedTuple):
-    """An entity of a placement as it stands in the world: its layout key, the prototype pasted
+    """An entity of a paste as it stands in the world: its layout key, the prototype pasted
     (the stand-in's, for a logistic chest), its origin cell on world cells, its direction and its
     attributes."""
     key: str
@@ -242,7 +242,7 @@ class Thing(NamedTuple):
 
 @dataclass
 class Connection:
-    """One connection of a placement: a port of the design in one role, resolved to what stands
+    """One connection of a paste: a port of the design in one role, resolved to what stands
     for it in the game (the module docstring). A pair port with an item on each lane is two
     connections (``<port>.L`` and ``<port>.R``), ``parent`` naming the port."""
     name: str
@@ -286,8 +286,8 @@ class Connection:
 
 
 @dataclass
-class Placement:
-    """A layout placed in the oracle: its entities on world cells, the box it covers (grown by
+class Paste:
+    """A layout pasted in the oracle: its entities on world cells, the box it occupies (grown by
     2), the paste's counts and its connections."""
     id: int
     name: str
@@ -308,7 +308,7 @@ class Placement:
     findings: tuple = ()
     resolved: object = None           # (design, table) the connections were found for
     repower: bool = False
-    ground: tuple = ()                # the resources laid: ((resource, x, y, amount), ...)
+    ground: tuple = ()                # the resources pasted: ((resource, x, y, amount), ...)
     ground_from: str = ""             # "stand-in" (no terrain: each drill on its own) or "terrain"
 
 
@@ -369,7 +369,7 @@ def adopt(design, layout):
         return layout
     from ..layout import ops
     from ..layout.record import Layout
-    return ops.paste(Layout(name=layout.name, node=design.root), layout, 0, 0)
+    return ops.place_into(Layout(name=layout.name, node=design.root), layout, 0, 0)
 
 
 def top_ports(design) -> frozenset:
@@ -387,21 +387,21 @@ def top_ports(design) -> frozenset:
     return got
 
 
-#: cells beyond a layout's box whose terrain resources are laid (a drill mines past its edge)
+#: cells beyond a layout's box whose terrain resources are pasted (a drill mines past its edge)
 GROUND_MARGIN = 5
 
 
 def ground(things, catalog, terrain, transform, area, name="") -> list:
-    """The resources a placement stands on, as ``(resource, x, y, amount)`` rows on world cells.
+    """The resources a paste stands on, as ``(resource, x, y, amount)`` rows on world cells.
 
     With a ``terrain`` (in the layout's own cells): every resource cell of it within
-    ``GROUND_MARGIN`` of the placement's ``area``. With none: the ground is a stand-in, as much
+    ``GROUND_MARGIN`` of the paste's ``area``. With none: the ground is a stand-in, as much
     outside the design as a source chest is (O2): each mining drill gets the resource its
-    ``resource`` attribute names on every cell it covers (a fluid resource, which a pumpjack
+    ``resource`` attribute names on every cell it occupies (a fluid resource, which a pumpjack
     reaches only at its centre, on that one cell). A drill with no ``resource``
     attribute and no terrain cannot be given ground: ``OracleError`` names it."""
-    # TEST: O2 a layout with drills and no terrain places, each drill on its own resource
-    # TEST: O2 with a terrain only its resources are laid, none under a drill it leaves bare
+    # TEST: O2 a layout with drills and no terrain pastes, each drill on its own resource
+    # TEST: O2 with a terrain only its resources are pasted, none under a drill it leaves bare
     rows = {}
     if terrain is not None:
         x0, y0 = area[0] - GROUND_MARGIN, area[1] - GROUND_MARGIN
@@ -509,7 +509,7 @@ class Oracle:
         self.version = ""
         self.versions = ""
         self.hands = None
-        self.placements = []
+        self.pastes = []
         self._cat = catalog
         self._dirty = False
         self._window = 0                  # ticks advanced since the window opened
@@ -630,16 +630,16 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
     def tick(self) -> int:
         return int(self._send("rcon.print(game.tick)"))
 
-    # -- O3: place --------------------------------------------------------------------------------
-    def place(self, layout, x: int = 0, y: int = 0, rot: int = 0, *, design=None, table=None,
+    # -- O3: paste --------------------------------------------------------------------------------
+    def paste(self, layout, x: int = 0, y: int = 0, rot: int = 0, *, design=None, table=None,
               terrain=None):
-        """Place a layout, built and powered: its origin on cell ``(x, y)``, turned ``rot``
+        """Paste a layout, built and powered: its origin on cell ``(x, y)``, turned ``rot``
         quarter turns. Logistic chests stand as steel chests (a bare world has no robots).
         ``design`` and ``table`` (an ``AskTable``), when given, name the connections the power
         keeps clear of. ``terrain`` (an ``fk.terrain.Terrain`` in the layout's cells) gives the
-        ground: its resources around the layout are laid first; with none, each mining drill
-        stands on its own stand-in resource (``ground``). -> a ``Placement``. Raises ``OracleError`` when an entity could not
-        be built."""
+        ground: its resources around the layout are pasted first; with none, each mining drill
+        stands on its own stand-in resource (``ground``). -> a ``Paste``. Raises ``OracleError``
+        when an entity could not be built."""
         from ..layout import blueprint
         if design is not None:
             layout = adopt(design, layout)
@@ -663,8 +663,8 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         extent = world.box(cat)
         area = (extent[0] - 2, extent[1] - 2, extent[2] + 2, extent[3] + 2)
         self._send(S.lua_generate((area[0] - 64, area[1] - 64, area[2] + 64, area[3] + 64)))
-        laid = ground(things, cat, terrain, t, area, layout.name)
-        self._lay_ground(laid)
+        pasted = ground(things, cat, terrain, t, area, layout.name)
+        self._paste_ground(pasted)
         bp = blueprint.to_blueprint(world, cat)
         built = self._send(S.lua_paste(blueprint.encode(bp), S.anchor(extent)))
         if not built.isdigit():
@@ -679,13 +679,13 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         for th in things.values():
             for c in cat.cells(th.name, th.cell, th.d):
                 tile[c] = th
-        p = Placement(id=len(self.placements),
-                      name=layout.name or f"placement{len(self.placements)}",
+        p = Paste(id=len(self.pastes),
+                      name=layout.name or f"paste{len(self.pastes)}",
                       at=(x, y, rot), box=area, layout=world, things=things, tile=tile,
                       built=int(built), revived=revived, original=original, transform=t,
-                      ground=tuple(laid),
+                      ground=tuple(pasted),
                       ground_from="terrain" if terrain is not None else "stand-in")
-        self.placements.append(p)
+        self.pastes.append(p)
         if design is not None and table is not None:
             self._connections(p, design, table)
         self._power(p)
@@ -716,24 +716,24 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         got = json.loads(self._send(S.lua_consumed(sorted(items))))
         return {k: float(v) for k, v in got.items()} if isinstance(got, dict) else {}
 
-    def _lay_ground(self, rows):
+    def _paste_ground(self, rows):
         for i in range(0, len(rows), 150):
             got = self._send(S.lua_ground(rows[i:i + 150])).split()
             if len(got) != 2 or got[1] != "0":
                 bad = sorted({r[0] for r in rows[i:i + 150]})
-                raise OracleError(f"the ground could not be laid ({' '.join(got)}): is each of "
+                raise OracleError(f"the ground could not be pasted ({' '.join(got)}): is each of "
                                   f"{', '.join(bad)} a resource of the game?")
 
-    # -- the connections of a placement -----------------------------------------------------------
-    def _placement(self, placement, design, table) -> Placement:
-        if placement is None:
-            if not self.placements:
-                raise Misuse("nothing is placed: place a layout first")
-            placement = self.placements[-1]
-        if (placement.resolved is None or placement.resolved[0] is not design
-                or placement.resolved[1] is not table):
-            self._connections(placement, design, table)
-        return placement
+    # -- the connections of a paste -----------------------------------------------------------
+    def _paste(self, paste, design, table) -> Paste:
+        if paste is None:
+            if not self.pastes:
+                raise Misuse("nothing is pasted: paste a layout first")
+            paste = self.pastes[-1]
+        if (paste.resolved is None or paste.resolved[0] is not design
+                or paste.resolved[1] is not table):
+            self._connections(paste, design, table)
+        return paste
 
     def _connections(self, p, design, table):
         """Resolve every row of ``table`` against what stands in ``p`` (the module docstring)."""
@@ -956,7 +956,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
 
     @staticmethod
     def power_line(p) -> str:
-        """What the oracle added to power a placement (O2: free power)."""
+        """What the oracle added to power a paste (O2: free power)."""
         g = p.power or {}
         return (f"power: {g.get('eei', 0)} energy interfaces on the layout's own pole networks, "
                 f"{g.get('subs', 0)} substations with one each, {g.get('global', 0)} entities on "
@@ -977,12 +977,12 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
     def _row(table, port, role):
         return next((r for r in table.rows if r.port == port and r.role == role), None)
 
-    def supply(self, design, table, port: str, rate: float | None = None, *, placement=None,
+    def supply(self, design, table, port: str, rate: float | None = None, *, paste=None,
                item: str | None = None):
         """Supply a driver at its written rate, or freely where it has none (O2). ``rate``
         overrides the written one; ``item`` names what to supply where the design does not.
         A metered supply of several items shares its rate between them."""
-        p = self._placement(placement, design, table)
+        p = self._paste(paste, design, table)
         conns = self._lookup(p, port, DRIVER)
         row = self._row(table, port, DRIVER)
         if rate is None and row is not None and row.net in sushi_nets(design, table):
@@ -1027,11 +1027,11 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         self._dirty = True
 
     def sink(self, design, table, port: str, rate: float | None = None, *, intermittent=None,
-             placement=None, item: str | None = None):
+             paste=None, item: str | None = None):
         """A sink at a consumer that takes up to the connection's ask (O2): ``rate``, else the
         table's figure. An intermittent connection, or a figure of 0, takes only enough to show it
         is joined (``intermittent`` says so, or denies it)."""
-        p = self._placement(placement, design, table)
+        p = self._paste(paste, design, table)
         conns = self._lookup(p, port, CONSUMER)
         row = self._row(table, port, CONSUMER)
         if (rate is None and intermittent is None and row is not None
@@ -1145,7 +1145,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         ticks = int(ticks)
         if ticks < 0:
             raise Misuse("ticks must be >= 0")
-        for p in self.placements:
+        for p in self.pastes:
             if p.repower:
                 self._power(p)
             if p.dark:
@@ -1188,7 +1188,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         now = self.tick() if now is None else now
         self._service(0, now, reset=True)
         self._dirty = False
-        for p in self.placements:
+        for p in self.pastes:
             for c in p.connections.values():
                 c.acc, c.seen = {}, set()
                 c.inp0 = dict(c.inp)
@@ -1198,7 +1198,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
     def _service(self, dt, now, reset=False):
         """Top up, meter, drain and read every served connection at tick ``now``, ``dt`` ticks
         after the last service."""
-        conns = [c for p in self.placements for c in p.connections.values()
+        conns = [c for p in self.pastes for c in p.connections.values()
                  if c.unit is not None and (c.mode or c.kind == "machine")]
         if not conns:
             return
@@ -1328,13 +1328,13 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                     e.post = {it: have.get(it, 0) - removed.get(it, 0) for it in have}
 
     # -- O5: measure ------------------------------------------------------------------------------
-    def measured(self, design, table, *, placement=None) -> Measurement:
+    def measured(self, design, table, *, paste=None) -> Measurement:
         """What each connection took or gave over the ticks advanced since the last reset (the
         last ``measured``, or the last ``advance(..., warmup=True)``), as rates in items a second
         (O5): one ``JudgeRow`` for each row of the table. A consumer's ``joined`` says an item
         arrived. An intermittent connection's figure is in ``alone``, any other's in
         ``together``. Starts a new window."""
-        p = self._placement(placement, design, table)
+        p = self._paste(paste, design, table)
         if self._window <= 0:
             raise Misuse("no ticks have been advanced since the window opened: advance first")
         secs = self._window / 60.0
@@ -1373,7 +1373,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         return m
 
     def _generated(self, p, secs) -> tuple:
-        """What the oracle generated over the window (O2): the ground under the placement, what
+        """What the oracle generated over the window (O2): the ground under the paste, what
         left each supplied driver end, what went freely into each machine. -> ``Generated``
         rows."""
         out = list(ground_rows(p, self.catalog))
@@ -1505,18 +1505,18 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 joined = joined or e.acc.get(it, 0) > 0
         return total, joined
 
-    def stock(self, placement=None) -> int:
-        """The items the placed layout holds on its belts, in its inserters' hands and in its
+    def stock(self, paste=None) -> int:
+        """The items the pasted layout holds on its belts, in its inserters' hands and in its
         machines (``standin.LUA_STOCK``): a factory whose stock still grows is still filling, one
         whose stock falls is draining (O4, ``measure``). The stand-ins are left out."""
-        return int(sum(self.stock_items(placement).values()))
+        return int(sum(self.stock_items(paste).values()))
 
-    def stock_items(self, placement=None) -> dict:
+    def stock_items(self, paste=None) -> dict:
         """``stock`` item by item: {item: count}."""
         # TEST: O4 the stock leaves out the stand-ins' chests, loaders and lane-feed belts
-        p = placement or (self.placements[-1] if self.placements else None)
+        p = paste or (self.pastes[-1] if self.pastes else None)
         if p is None:
-            raise Misuse("stock: nothing is placed")
+            raise Misuse("stock: nothing is pasted")
         skip = {boundary.tile_of(t) for c in p.connections.values() for t in c.tiles}
         for c in p.connections.values():          # a machine the oracle tops up or empties
             if c.kind == "machine" and c.mode in ("machine-in", "machine-out") and c.unit:
@@ -1528,11 +1528,11 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         got = json.loads(self._send(lua) or "{}")
         return {k: int(v) for k, v in (got.items() if isinstance(got, dict) else ()) if k != "?"}
 
-    def starved(self, items, placement=None) -> dict:
-        """The placed layout's crafting machines standing idle for want of one of ``items`` (a
+    def starved(self, items, paste=None) -> dict:
+        """The pasted layout's crafting machines standing idle for want of one of ``items`` (a
         burner with no fuel it burns, a machine holding less of an ingredient than its recipe
         takes), counted by the item wanted: {item: machines} (``standin.LUA_STARVED``; O4)."""
-        p = placement or (self.placements[-1] if self.placements else None)
+        p = paste or (self.pastes[-1] if self.pastes else None)
         if p is None or not items:
             return {}
         got = json.loads(self._send(S.LUA_STARVED.replace("__AREA__", S.lua_area(p.box))
@@ -1782,13 +1782,13 @@ def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=N
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             factorio=None, settle: float | None = 0.02, max_windows: int = MAX_WINDOWS,
             terrain=None, research=None) -> Measurement:
-    """The standard test of a routed layout (O2): place it, supply every driver, sink every
+    """The standard test of a routed layout (O2): paste it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
     consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's
     ends agree over three windows and the items the layout holds have stopped growing
     (``_windows``), so the warmup need not be set by hand; a measurement that is still not
     steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``).
-    ``terrain`` is the ground (``place``); ``research`` the force's (``Oracle``; None: the force
+    ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force
     the build stated, F2). The first line names the force."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
@@ -1798,7 +1798,7 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
     research = stated_research(research)                # F2: the build's force
     top = top_ports(design)
     with Oracle(factorio=factorio, research=research) as o:
-        p = o.place(layout, design=design, table=table, terrain=terrain)
+        p = o.paste(layout, design=design, table=table, terrain=terrain)
         force = o.force_line()
         power = o.power_line(p)
         packs = sorted({i for c in p.connections.values() if c.kind == "machine"

@@ -27,8 +27,8 @@ def iv(tick, made=None, ghosts=None, robots=(0, 0), research=()):
 def seconds_record():
     """A play of 4 game seconds with a row each second."""
     refused = Changed(call="paste", findings=(
-        Finding("paste-refused", "3,4", "stone-furnace of paste p: the game lays no ghost for "
-                "it there (a cliff is in the way); not laid", step="paste"),),
+        Finding("paste-refused", "3,4", "stone-furnace of paste p: the game places no ghost for "
+                "it there (a cliff is in the way); not placed", step="paste"),),
         lines=("paste p: 1 ghosts built over 2 entities",))
     return PlayRecord(
         actions=(ActionRow("p", 1, "p: paste plant.fkp @0,0", S, S, refused),),
@@ -99,7 +99,7 @@ class TableTest(unittest.TestCase):
                          [("0h00m00s", "-", "0"), ("0h00m01s", "1", "1"), ("0h00m02s", "4", "3")])
 
     def test_K27_what_an_action_found_is_under_its_line(self):
-        """K27 X16: what a paste did not lay and why, under the paste's line at its time."""
+        """K27 X16: what a paste did not place and why, under the paste's line at its time."""
         lines = list(R.table(seconds_record()))
         k = lines.index("  0h00m01s p: paste plant.fkp @0,0")
         self.assertEqual(lines[k + 1], "      paste p: 1 ghosts built over 2 entities")

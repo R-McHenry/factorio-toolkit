@@ -1,4 +1,4 @@
-"""Pass 61: a faster tier named loses no net the lesser round lays (P2, N2, N3).
+"""Pass 61: a faster tier named loses no net the lesser round places (P2, N2, N3).
 
 - hourglass-16to16 at round 4 (fast named): sixteen chests of 1.4/s gathered onto one fast belt.
   The search counted its lanes at the lowest tier's 7.5/s, so once both lanes passed that, the
@@ -7,7 +7,7 @@
   and the drivers fill the two lanes evenly (N2).
 - bus-4-routed at round 5 (express named): the bus's joined `balance belt` net, 45/s on four
   belts in and four out, fits one express belt by N2, and on one belt there is no balancer and
-  the search lays a balance net no splitter: it reached one output and had "nowhere to start
+  the search places a balance net no splitter: it reached one output and had "nowhere to start
   from". A balance net with more than one belt end on each side is now two belts at least (N3).
 
 Offline; the corpus designs as written. No game.
@@ -60,10 +60,10 @@ class ExpressBus(unittest.TestCase):
             _d, _t, r, j = routed("bus-4-routed", n)
             self.assertTrue(j.verdict.complete, (n, j.verdict.line()))
             if n == 5:
-                laid = [e.name for k, e in r.layout.entities.items() if k.startswith("~c0/p4")]
-                self.assertTrue(laid)
-                self.assertTrue(any(x == "express-splitter" for x in laid))
-                self.assertTrue(all(x.startswith("express-") for x in laid
+                placed = [e.name for k, e in r.layout.entities.items() if k.startswith("~c0/p4")]
+                self.assertTrue(placed)
+                self.assertTrue(any(x == "express-splitter" for x in placed))
+                self.assertTrue(all(x.startswith("express-") for x in placed
                                     if x.endswith(("belt", "splitter"))))
 
 

@@ -227,7 +227,7 @@ def net_carried(design, layout, table, net: str, *, catalog=None, _scope=True):
     own reach, no leak, its asks met), read only where ``loose`` holds (False otherwise). (None,
     None) when the design has no net of that name. One flattening, carrier graph and lane graph
     for both."""
-    # TEST: S2 tests/test_router_p39_already_routed.py the router lays nothing for a net carried
+    # TEST: S2 tests/test_router_p39_already_routed.py the router places nothing for a net carried
     #       as it stands, at each reach mode
     if _scope and _check_now():
         return _checked("net_carried", lambda s: net_carried(design, layout, table, net,
@@ -263,9 +263,9 @@ def part_carried(design, layout, table, unit: str, parts, *, catalog=None):
     reaches some consumer and every consumer is reached by some driver; ``met``, it connects at
     its own reach, leaks nothing and meets its own asks; ``missing``, text naming what is not
     reached or not met ("" where met). (None, None, "") when no net of ``unit`` holds the parts.
-    A reading for the router (S2, B9, pass 44): a pasted inside part that is carried is kept,
+    A reading for the router (S2, B9, pass 44): a placed inside part that is carried is kept,
     and the outside part ends at the module's ports. Nothing outside the area is read."""
-    # TEST: B9 S2 tests/test_router_p44_hierarchy.py a pasted inside part is carried; one with a
+    # TEST: B9 S2 tests/test_router_p44_hierarchy.py a placed inside part is carried; one with a
     #       piece taken out is not, and its missing pair is named
     cat = _catalog(catalog)
     inst = design.instances.get(unit) if unit else None
@@ -389,7 +389,7 @@ def _turned_finding(g, a, b, where, cls=""):
 
 
 def _route_pieces(flat, fn) -> int:
-    """How many route pieces (carriers laid for it) the net has."""
+    """How many route pieces (carriers placed for it) the net has."""
     names = set(fn.parts) | {fn.net}
     n = 0
     for e in flat.layout.entities.values():
@@ -420,7 +420,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     if not ok or fn.sushi:
         loose = reachmod.connected(lg, dataclasses.replace(fn, reach="any", sushi=False))[0]
     # F1: an underground end of the net that the game links with another of its name the wrong
-    # way (two lone exits back to back) is turned round as it is built: the net as laid is not
+    # way (two lone exits back to back) is turned round as it is built: the net as placed is not
     # the net the game builds, so it is not connected
     # TEST: F1 tests/test_router_p40_lone_exits.py two lone exits back to back within reach are
     #       a ug-turned finding and their net is not connected
@@ -436,7 +436,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     if failed:
         reason = rec.reason or rec.state
     elif not is_routed:
-        reason = "no route pieces laid and its connections are not joined"
+        reason = "no route pieces placed and its connections are not joined"
     findings = []
     # the figures
     fluid_short = None

@@ -2,9 +2,9 @@
 
 The owner: "the script names one tier: width follows from that tier and the ask; a faster tier is
 only ever the script's choice; corpus round 4 is redefined". ``Effort.tier`` is one belt's name
-for a build, a module or a net; the router lays every new piece of the net at it (the lowest
-where none is named), reckons the width from it, and lays undergrounds of it. A list is refused.
-A named tier below the net's standing tier: the new pieces are laid at the named tier and the row
+for a build, a module or a net; the router places every new piece of the net at it (the lowest
+where none is named), reckons the width from it, and places undergrounds of it. A list is refused.
+A named tier below the net's standing tier: the new pieces are placed at the named tier and the row
 names both (card 0033, ``tests/test_router_p40_tier_floor.py``). Round 4 of the corpus names red. Also the
 coordinator's finding on pass 43: the "short at its standing tier" row is written only where the
 standing tier cannot carry the ask. No game.
@@ -92,7 +92,7 @@ class NamedTier(unittest.TestCase):
 
 class StandingTierRow(unittest.TestCase):
     """The coordinator's finding (pass 43, corpus bay-redbay): a lane pair's partner sent to be
-    grown with the net laid again, left as it stood, was written "short at its standing tier"
+    grown with the net placed again, left as it stood, was written "short at its standing tier"
     though its belt carries its ask. The row now says why it was left."""
 
     def test_P2_a_route_left_as_it_stood_is_not_called_tier_short(self):

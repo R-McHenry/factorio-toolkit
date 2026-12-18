@@ -1,7 +1,7 @@
 """Pass 33 against a private game: a circuit wire carried on the power poles (Y18, Y9, Y13).
 
 A small powered layout (a solar panel and a lamp 24 cells apart, the power cover's poles between
-them) with a red wire from a constant combinator to the lamp, laid by ``lay_wires(ride=True)``,
+them) with a red wire from a constant combinator to the lamp, placed by ``place_wires(ride=True)``,
 is pasted; the lamp's red network is read back with the combinator's signal on it, and every
 pole that stands is one of the cover's (no wire-only pole).
 
@@ -41,9 +41,9 @@ rcon.print(table.concat(out, '\n'))
 
 
 def design_and_layout(cat):
-    """The design's one wire and the layout with the cover's poles and the wire laid on them."""
-    from fk.circuits.lay import lay_wires
-    from fk.covers.power import cover_power
+    """The design's one wire and the layout with the cover's poles and the wire placed on them."""
+    from fk.circuits.place import place_wires
+    from fk.covers.power import place_poles
     from fk.design import WireEnd, WireNet
     from fk.geom import Node
     from fk.layout import Layout
@@ -53,10 +53,10 @@ def design_and_layout(cat):
         base.entity("s/src", "constant-combinator", 0, 0, None, {"sections": SIGNAL}),
         base.entity("s/sun", "solar-panel", 0, 2),
         base.entity("s/lamp", "small-lamp", 24, 0)])
-    lay = merge(lay, cover_power(lay, catalog=cat).layout)
+    lay = merge(lay, place_poles(lay, catalog=cat).layout)
     net = WireNet("sig", "red", (WireEnd("s/src", ""),), (WireEnd("s/lamp", ""),))
     d = type("D", (), {"wires": {"sig": net}})()
-    return lay_wires(d, lay, ride=True, catalog=cat)
+    return place_wires(d, lay, ride=True, catalog=cat)
 
 
 @unittest.skipUnless(LIVE, "needs FK_FACTORIO and FK_LIVE=1")
@@ -87,7 +87,7 @@ class LiveRide(unittest.TestCase):
 
     def test_Y18_Y9_the_reader_sees_the_driver_over_the_power_poles(self):
         """Y18 Y9 Y13: pasted, the lamp's red network carries the combinator's 42 iron plates,
-        and the poles standing are exactly the cover's, none laid for the wire."""
+        and the poles standing are exactly the cover's, none placed for the wire."""
         from fk.game import write as gwrite
         wired = design_and_layout(self.cat)
         lay = wired.layout

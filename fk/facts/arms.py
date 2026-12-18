@@ -29,7 +29,7 @@ What the force may set (the bobinserters GUI's limits, by research; the stock re
 ``supply.read``, reads ``TECHS``): from the start each of pickup and drop may be any of the 4 tiles
 beside the inserter (range 1, 4 ways), chosen apart, so an inserter can turn a corner;
 ``bob-long-inserters-1`` range 2, ``-2`` range 3; ``bob-more-inserters-1`` 8 ways (the diagonals),
-``-2`` more; ``bob-near-inserters`` the drop's near lane. The router lays cardinal vectors only, at
+``-2`` more; ``bob-near-inserters`` the drop's near lane. The router places cardinal vectors only, at
 up to the force's range. Nothing read (a lab, a paper game): the base set. Pure, stdlib only.
 """
 from __future__ import annotations

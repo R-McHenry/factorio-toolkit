@@ -2,7 +2,7 @@
 for one content (``fk.router.readings.judge_net``).
 
 The router reads the judge on a net to sort a standing route (``standing.plan``), to keep a grown
-route or lay it again (``again._met``) and to keep a second laying for a busy lane
+route or place it again (``again._met``) and to keep a second placing for a busy lane
 (``again._busy_again``). Where a net cannot be carried whole a reading costs seconds (the
 story's last stage: 7 to 13 s a reading), and the same layout was read up to three times.
 """

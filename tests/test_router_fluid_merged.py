@@ -45,7 +45,7 @@ p1 = PlasCell @(0, 0)
 net gas: gas_in -> p1.gas_in
 '''
 
-#: one plant, its port at the west connection of its turned north side (4, 0) and a hand-laid
+#: one plant, its port at the west connection of its turned north side (4, 0) and a hand-placed
 #: pipe at the other connection (4, 2), run down to the design's port
 ONE = CHEM + '''
 m = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 1, rot 3)

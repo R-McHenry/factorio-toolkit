@@ -12,7 +12,7 @@ import unittest
 from types import SimpleNamespace
 
 from fk.circuits import signals as SG, settings as ST, wires as WI, copper as CU
-from fk.circuits.lay import lay_wires
+from fk.circuits.place import place_wires
 from fk.design import elaborate, WireNet, WireEnd
 from fk.facts.catalog import Catalog
 from fk.geom import Node
@@ -245,10 +245,10 @@ class Wires(unittest.TestCase):
         self.assertEqual(WI.checks({"w": net("w", "red", [("e/a", "out")], [("e/b", "in")])}), ())
 
     def test_Y5_the_core_adds_no_wire(self):
-        """Y5: the design's wires are exactly the written ones; laying them puts no other entity on a wire."""
+        """Y5: the design's wires are exactly the written ones; placing them puts no other entity on a wire."""
         d = DESIGNS["good"]
         self.assertEqual(set(d.wires), {"p/w", "p/v", "q/w", "q/v"})
-        out = lay_wires(d, d.layout, catalog=CAT)
+        out = place_wires(d, d.layout, catalog=CAT)
         self.assertEqual(out.failed, ())
         ends = {}
         for row in out.layout.wires:
@@ -302,23 +302,23 @@ class Settings(unittest.TestCase):
         self.assertFalse(ST.reads_logistic(e["g/k"]))
 
 
-# -- laying wires -----------------------------------------------------------------------------
+# -- placing wires -----------------------------------------------------------------------------
 
 class LayWires(unittest.TestCase):
 
     def test_Y9_ends_within_reach_are_one_segment(self):
         """Y9: two connectors within reach get one wire segment and no pole."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 5, 0))
-        out = lay_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
+        out = place_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
                         catalog=CAT)
-        self.assertEqual(out.laid, ("w",))
+        self.assertEqual(out.placed, ("w",))
         self.assertEqual(out.layout.wires, (WireRec("w", "red", "e/a.out", "e/b.in"),))
         self.assertEqual(set(out.layout.entities), set(lay.entities))
 
     def test_Y9_a_long_wire_is_carried_along_poles_within_reach(self):
         """Y9 Q9: a wire too long for one segment goes along poles, each segment within the game's reach."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 25, 0))
-        out = lay_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
+        out = place_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
                         catalog=CAT)
         self.assertEqual(out.failed, ())
         new = [k for k in out.layout.entities if k not in lay.entities]
@@ -338,59 +338,59 @@ class LayWires(unittest.TestCase):
         """Y5 Y9: a pole of another use standing between the ends is not put on the wire."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 14, 0),
                      ("+power/p0", "small-electric-pole", 7, 0))
-        out = lay_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
+        out = place_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
                         catalog=CAT)
         self.assertEqual(out.failed, ())
         for row in out.layout.wires:
             self.assertNotIn("+power/p0", (row.a, row.b))
 
-    def test_Y10_a_wire_that_cannot_be_laid_is_reported_and_nothing_laid(self):
-        """Y10: a wire no chain of poles can carry is reported once and nothing of it is laid; others are."""
+    def test_Y10_a_wire_that_cannot_be_placed_is_reported_and_nothing_placed(self):
+        """Y10: a wire no chain of poles can carry is reported once and nothing of it is placed; others are."""
         wall = frozenset((x, y) for x in range(3, 30) for y in range(-20, 21))
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 32, 0),
                      ("e/c", "constant-combinator", 0, 3), ("e/d", "small-lamp", 2, 3))
         d = design_of(net("far", "red", [("e/a", "out")], [("e/b", "in")]),
                       net("near", "green", [("e/c", "out")], [("e/d", "in")]))
-        out = lay_wires(d, lay, keep_off=wall, catalog=CAT)
+        out = place_wires(d, lay, keep_off=wall, catalog=CAT)
         self.assertEqual(out.failed, ("far",))
-        self.assertEqual(out.laid, ("near",))
+        self.assertEqual(out.placed, ("near",))
         self.assertEqual([(f.code, f.where) for f in out.findings], [("wire-too-far", "far")])
         self.assertEqual({r.net for r in out.layout.wires}, {"near"})
         self.assertEqual(set(out.layout.entities), set(lay.entities))
 
     def test_Y10_an_end_that_is_no_entity_is_reported(self):
-        """Y10: a wire whose end is no entity of the layout is reported and not laid."""
+        """Y10: a wire whose end is no entity of the layout is reported and not placed."""
         lay = layout(("e/a", "constant-combinator", 0, 0))
-        out = lay_wires(design_of(net("w", "red", [("e/a", "out")], [("e/gone", "in")])), lay,
+        out = place_wires(design_of(net("w", "red", [("e/a", "out")], [("e/gone", "in")])), lay,
                         catalog=CAT)
         self.assertEqual(out.failed, ("w",))
         self.assertEqual([f.code for f in out.findings], ["wire-no-entity"])
         self.assertEqual(out.layout.wires, ())
 
-    def test_Y9_laying_again_gives_the_same_layout(self):
-        """Y9: the step replaces its own rows and poles: laying on its own output changes nothing."""
+    def test_Y9_placing_again_gives_the_same_layout(self):
+        """Y9: the step replaces its own rows and poles: placing on its own output changes nothing."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 25, 0))
         d = design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")]))
-        once = lay_wires(d, lay, catalog=CAT).layout
-        twice = lay_wires(d, once, catalog=CAT).layout
+        once = place_wires(d, lay, catalog=CAT).layout
+        twice = place_wires(d, once, catalog=CAT).layout
         self.assertEqual(twice.wires, once.wires)
         self.assertEqual({k: (e.name, twice.xy(e)) for k, e in twice.entities.items()},
                          {k: (e.name, once.xy(e)) for k, e in once.entities.items()})
 
     def test_Y9_copper_rows_are_kept(self):
-        """Y9 Y13: laying circuit wires keeps the layout's copper wires as they were."""
+        """Y9 Y13: placing circuit wires keeps the layout's copper wires as they were."""
         cu = WireRec("0", "copper", "+power/p0", "+power/p1")
         lay = layout(("e/a", "constant-combinator", 0, 0), ("e/b", "small-lamp", 3, 0),
                      ("+power/p0", "small-electric-pole", 0, 5),
                      ("+power/p1", "small-electric-pole", 5, 5), wires=[cu])
-        out = lay_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
+        out = place_wires(design_of(net("w", "red", [("e/a", "out")], [("e/b", "in")])), lay,
                         catalog=CAT)
         self.assertIn(cu, out.layout.wires)
 
-    def test_Y9_a_wire_to_the_library_switch_connector_is_laid(self):
-        """Y9 M18: a wire to the connector the library's PowerSwitch names for its wire port is laid."""
+    def test_Y9_a_wire_to_the_library_switch_connector_is_placed(self):
+        """Y9 M18: a wire to the connector the library's PowerSwitch names for its wire port is placed."""
         lay = layout(("e/a", "constant-combinator", 0, 0), ("sw/sw", "power-switch", 4, 0))
-        out = lay_wires(design_of(net("w", "red", [("e/a", "out")], [("sw/sw", "circuit")])),
+        out = place_wires(design_of(net("w", "red", [("e/a", "out")], [("sw/sw", "circuit")])),
                         lay, catalog=CAT)
         self.assertEqual(out.failed, ())
         self.assertEqual(len(out.layout.wires), 1)
@@ -398,7 +398,7 @@ class LayWires(unittest.TestCase):
     def test_Y9_the_carrying_pole_must_be_a_pole(self):
         """Y9: the pole a long wire is carried on is an electric pole; anything else is a misuse."""
         with self.assertRaises(Misuse):
-            lay_wires(design_of(), layout(), pole="wooden-chest", catalog=CAT)
+            place_wires(design_of(), layout(), pole="wooden-chest", catalog=CAT)
 
 
 # -- copper wires -----------------------------------------------------------------------------
@@ -426,8 +426,8 @@ class Copper(unittest.TestCase):
         self.assertNotIn(WireRec("A", "copper", "+power/a0", "+power/b0"), rows)
         self.assertIn(WireRec("B", "copper", "+power/b0", "sw/sw.right"), rows)
 
-    def test_Y13_a_pole_laid_for_a_wire_carries_no_copper(self):
-        """Y13 Y9: a pole laid to carry a circuit wire gets no copper wire."""
+    def test_Y13_a_pole_placed_for_a_wire_carries_no_copper(self):
+        """Y13 Y9: a pole placed to carry a circuit wire gets no copper wire."""
         lay = layout(("+power/p0", "small-electric-pole", 0, 0),
                      ("=w/p1", "small-electric-pole", 3, 0),
                      ("+power/p1", "small-electric-pole", 6, 0))

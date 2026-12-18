@@ -1,8 +1,8 @@
-"""The router stays inside a stated box (I1, M13, M14): no route piece of a net is laid outside
+"""The router stays inside a stated box (I1, M13, M14): no route piece of a net is placed outside
 the area of the module the net is written in, the design's own box for a net of the top level.
 
 Repro (corpus pass, bay-yelbay): a lane pair from two edge ports of the design's east edge onto a
-cell's belt; the router laid its pieces in the column just outside the box, beside the ports,
+cell's belt; the router placed its pieces in the column just outside the box, beside the ports,
 where the outside connection (and the oracle's stand-in) stands, and the judge said complete.
 """
 import unittest

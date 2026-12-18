@@ -28,7 +28,7 @@ def write_layout(layout, path: str, *, catalog=None) -> Written:
     from ..layout import text
     from ..facts import catalog as catmod
     cat = catalog or catmod.Catalog.load()
-    # Y13: the toolkit joins every pole it lays, so a script never wires poles by hand
+    # Y13: the toolkit joins every pole it places, so a script never wires poles by hand
     import dataclasses
     from ..circuits.copper import wires_of
     copper = wires_of(layout, cat)

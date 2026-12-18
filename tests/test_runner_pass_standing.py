@@ -53,9 +53,9 @@ class JoinStandingTest(unittest.TestCase):
 
     def test_Q3_the_joined_layout_writes_and_the_covers_count_what_stands(self):
         """Q3: the layout is one a plan pastes (it writes and reads back), and a power cover
-        joins its poles to the standing ones in place of laying a grid of its own."""
+        joins its poles to the standing ones in place of placing a grid of its own."""
         lay, poles, ports = api.join_standing(api.layout_loads(BUILD), stands(), catalog=CAT)
-        cover = api.cover_power(lay, pole="medium-electric-pole", standing=poles, catalog=CAT)
+        cover = api.place_poles(lay, pole="medium-electric-pole", standing=poles, catalog=CAT)
         # the standing roboports draw power too, so they are served with the build's machine
         self.assertEqual(cover.served, ("+stands/r0", "+stands/r1", "m/a"), cover.findings)
         self.assertEqual(len(cover.networks), 1)            # one grid: the new poles are wired in
@@ -64,7 +64,7 @@ class JoinStandingTest(unittest.TestCase):
         self.assertEqual(set(back.entities), set(done.entities))
         ends = {k for w in back.wires for k in (w.a, w.b)}
         self.assertTrue(set(poles) & ends and any(k.startswith("+power/") for k in ends), back.wires)
-        robots = api.cover_robots(lay, "logistic", standing=ports, catalog=CAT)
+        robots = api.place_roboports(lay, "logistic", standing=ports, catalog=CAT)
         self.assertEqual(robots.findings, ())
         self.assertIn("join_standing", api.__all__)
 

@@ -1,10 +1,11 @@
 """A forced paste (X10, X12, K15, R2; pass 35): ground is generated only when asked.
 
-Offline, against the fake link: ``forced`` reaches the Lua text of a paste and a place; the
-paste Lua generates chunks only under ``FORCED``; a paste the game holds back (ungenerated ground,
-not forced) lays nothing and carries the error finding ``paste-ungenerated`` naming the chunks; a
-place on ungenerated ground is ``place-refused`` saying so; the plan word ``force`` and the
-command's ``--force`` reach ``forced``. Live: tests/test_game_live_p35.py.
+Offline, against the fake link: ``forced`` reaches the Lua text of a paste, a layout's and one
+entity's; the paste Lua generates chunks only under ``FORCED``; a paste the game holds back
+(ungenerated ground, not forced) pastes nothing and carries the error finding
+``paste-ungenerated`` naming the chunks; one entity on ungenerated ground is ``paste-refused``
+saying so; the plan word ``force`` and the command's ``--force`` reach ``forced``. Live:
+tests/test_game_live_p35.py.
 """
 import re
 import unittest
@@ -40,23 +41,23 @@ class ForcedLuaTest(GameCase):
         gen = text.index("request_to_generate_chunks")
         hold = text.index("not FORCED")
         self.assertLess(hold, gen)                                  # held before any request
-        self.assertLess(hold, text.index("import_stack"))           # and before anything is laid
+        self.assertLess(hold, text.index("import_stack"))           # and before anything is pasted
         self.assertNotIn("request_to_generate_chunks", text[:hold])
 
-    def test_X12_forced_reaches_the_place_lua(self):
+    def test_X12_forced_reaches_the_lua_of_one_entitys_paste(self):
         for forced, want in ((False, "local FORCED = false"), (True, "local FORCED = true")):
             g = self.game(free=True)
-            W.place(g, "wooden-chest", (0, 0), forced=forced, catalog=CAT)
-            code = g.sent_of("place")[-1]
+            W.paste_entity(g, "wooden-chest", (0, 0), forced=forced, catalog=CAT)
+            code = g.sent_of("paste_entity")[-1]
             self.assertIn(want, code)
             self.assertLess(code.index("not FORCED"), code.index("request_to_generate_chunks"))
 
 
 class HeldPasteTest(GameCase):
-    def test_X10_R2_a_paste_onto_ungenerated_ground_lays_nothing_and_says_so(self):
+    def test_X10_R2_a_paste_onto_ungenerated_ground_pastes_nothing_and_says_so(self):
         g = self.game(free=True, replies={"paste": held((0, 0), (-1, 0))})
         ch = W.paste(g, two(), (10, 0, 0), name="p", catalog=CAT)
-        self.assertEqual((ch.laid, ch.removed, ch.ordered, ch.upgrading), ((), (), (), ()))
+        self.assertEqual((ch.pasted, ch.removed, ch.ordered, ch.upgrading), ((), (), (), ()))
         self.assertEqual([f.code for f in ch.findings], ["paste-ungenerated"])
         f = ch.findings[0]
         self.assertFalse(f.warning)                                 # an error: the verdict counts it
@@ -64,7 +65,7 @@ class HeldPasteTest(GameCase):
         self.assertIn("2 chunks", f.msg)
         self.assertIn("0,0 (tiles 0,0 to 31,31)", f.msg)
         self.assertIn("-1,0 (tiles -32,0 to -1,31)", f.msg)
-        self.assertIn("nothing laid, nothing generated", f.msg)
+        self.assertIn("nothing pasted, nothing generated", f.msg)
         self.assertIn("force", f.msg)
         row = self.last_log(g)
         self.assertEqual(row["call"], "paste")
@@ -86,16 +87,16 @@ class HeldPasteTest(GameCase):
         g = self.game(free=True, replies={"paste": paste_reply(ungenerated=1)})
         ch = W.paste(g, two(), forced=True, catalog=CAT)
         self.assertIn("paste-ungenerated", [f.code for f in ch.findings])
-        self.assertTrue(ch.laid)
+        self.assertTrue(ch.pasted)
 
 
-class HeldPlaceTest(GameCase):
-    def test_X12_R2_a_place_on_ungenerated_ground_is_refused_so(self):
-        g = self.game(free=True, replies={"place": {"ok": False, "refused": True,
+class HeldEntityTest(GameCase):
+    def test_X12_R2_an_entity_on_ungenerated_ground_is_refused_so(self):
+        g = self.game(free=True, replies={"paste_entity": {"ok": False, "refused": True,
                                                      "ungenerated": True}})
-        ch = W.place(g, "wooden-chest", (40, 70), catalog=CAT)
-        self.assertEqual(ch.laid, ())
-        self.assertEqual([f.code for f in ch.findings], ["place-refused"])
+        ch = W.paste_entity(g, "wooden-chest", (40, 70), catalog=CAT)
+        self.assertEqual(ch.pasted, ())
+        self.assertEqual([f.code for f in ch.findings], ["paste-refused"])
         self.assertFalse(ch.findings[0].warning)
         self.assertIn("not generated", ch.findings[0].msg)
         self.assertIn("chunk 1,2", ch.findings[0].msg)
@@ -111,13 +112,13 @@ class ForceWordTest(PerformCase):
             self.do(g, words)
             self.assertIn(f"local FORCED = {want}", self.lua_of(g, "paste"), words)
 
-    def test_K15_K17_place_takes_force_beside_its_cell_and_direction(self):
-        for words, want in (("place iron-chest @1,1", "false"),
-                            ("place iron-chest @1,1 force", "true"),
-                            ("place inserter @1,1 4 --force", "true")):
+    def test_K15_K17_the_paste_of_an_entity_takes_force_beside_its_cell_and_direction(self):
+        for words, want in (("paste iron-chest @1,1", "false"),
+                            ("paste iron-chest @1,1 force", "true"),
+                            ("paste inserter @1,1 4 --force", "true")):
             g = self.game()
             self.do(g, words)
-            code = self.lua_of(g, "place")
+            code = self.lua_of(g, "paste_entity")
             self.assertIn(f"local FORCED = {want}", code, words)
             if "inserter" in words:
                 self.assertIsNotNone(re.search(r"direction = 4\b", code), code)

@@ -1,13 +1,13 @@
-"""``cover robots``: roboports (Q1, Q4, Q5, Q7, Y12).
+"""``place_roboports``: roboports (Q1, Q4, Q5, Q7, Y12).
 
-Two modes, and the player names one (Q5): ``logistic`` puts every logistic chest and logistic
-gate among the targets in a roboport's logistic area; ``build`` puts every target in a
+Two modes, and the player names one (Q5): ``logistic`` has every logistic chest and logistic
+gate among the targets in a roboport's logistic area; ``build`` has every target in a
 roboport's construction area. A robot cover is one logistic network (Q7).
 
-How a cover is made: roboports are laid one at a time, each on the free spot (not a cell to stay
+How a cover is made: roboports are placed one at a time, each on the free spot (not a cell to stay
 off, not a cell of an entity) whose area holds most of the targets not yet served, the ones
 nearest the targets' centroid first among equals; then, while the roboports (standing ones
-included) are more than one network, a roboport is laid touching the anchor part that joins most
+included) are more than one network, a roboport is placed touching the anchor part that joins most
 other parts or comes nearest one, and the search stops when none helps.
 """
 from __future__ import annotations
@@ -22,14 +22,14 @@ from . import areas as A
 from .result import Cover, UNSERVED, IDLE, SPLIT
 from .spots import Spots, BoxIndex, centroid2, rank, lazy_greedy
 
-__all__ = ["cover_robots", "check_robots", "MODES"]
+__all__ = ["place_roboports", "check_robots", "MODES"]
 
 MODES = ("logistic", "build")
 
 
 def _mode(mode):
     if mode not in MODES:
-        raise Misuse(f"cover robots takes a mode: {' or '.join(MODES)}")   # Q5
+        raise Misuse(f"place_roboports takes a mode: {' or '.join(MODES)}")   # Q5
     return mode
 
 
@@ -81,7 +81,7 @@ def _targets(layout, cat, mode, targets, exclude=()):
         keys = []
         for k in targets:
             if k not in ents:
-                raise Misuse(f"cover robots: target {k} is not in the layout")
+                raise Misuse(f"place_roboports: target {k} is not in the layout")
             if k not in keys and k not in exclude:
                 keys.append(k)
     if mode == "logistic":
@@ -89,7 +89,7 @@ def _targets(layout, cat, mode, targets, exclude=()):
     return sorted(keys, key=A.natkey)
 
 
-def _findings(keys_served, tkeys, nodes, ports, mode, mine, step="cover robots"):
+def _findings(keys_served, tkeys, nodes, ports, mode, mine, step="place_roboports"):
     out = []
     for k in sorted(tkeys, key=A.natkey):
         if k not in keys_served:
@@ -107,10 +107,10 @@ def _findings(keys_served, tkeys, nodes, ports, mode, mine, step="cover robots")
     return out
 
 
-def cover_robots(layout, mode=None, targets=None, *, roboport="roboport", standing=(),
+def place_roboports(layout, mode=None, targets=None, *, roboport="roboport", standing=(),
                  keep_off=frozenset(), name="robots", catalog=None) -> Cover:
-    """Lay roboports so robots serve ``layout``. The cover's ``layout`` holds the roboports it
-    laid (keys ``+<name>/...``); ``merge`` joins it to the layout a plan pastes.
+    """Place roboports so robots serve ``layout``. The cover's ``layout`` holds the roboports it
+    placed (keys ``+<name>/...``); ``merge`` joins it to the layout a plan pastes.
 
     ``mode`` is named, one of two (Q5):
 
@@ -125,9 +125,9 @@ def cover_robots(layout, mode=None, targets=None, *, roboport="roboport", standi
     that stand is reached by a chain of roboports, each within 50 cells of the last.
 
     ``targets``: entity keys to serve (default: every entity of ``layout`` the mode serves).
-    ``roboport``: the kind to lay. ``standing``: keys of roboports in ``layout`` that are worked
-    around and counted, never moved (Q3); ``join_standing`` puts the ones a reading holds into
-    the layout and returns their keys. ``keep_off``: cells to lay nothing on (Z5).
+    ``roboport``: the kind to place. ``standing``: keys of roboports in ``layout`` that are worked
+    around and counted, never moved (Q3); ``join_standing`` adds the ones a reading holds to
+    the layout and returns their keys. ``keep_off``: cells to place nothing on (Z5).
 
     Returns a ``Cover``: ``layout``, ``served`` (the targets served), ``networks``, and as
     ``findings`` what it could not do (Q10): ``unserved`` a target left out, ``serves-nothing``
@@ -136,12 +136,12 @@ def cover_robots(layout, mode=None, targets=None, *, roboport="roboport", standi
     _mode(mode)
     cat = catalog or Catalog.load()
     if not A.is_roboport(cat, roboport):
-        raise Misuse(f"cover robots: {roboport} is not a roboport")
+        raise Misuse(f"place_roboports: {roboport} is not a roboport")
     ents = layout.entities
     standing = tuple(standing)
     for k in standing:
         if k not in ents or not A.is_roboport(cat, ents[k].name):
-            raise Misuse(f"cover robots: standing {k} is not a roboport of the layout")
+            raise Misuse(f"place_roboports: standing {k} is not a roboport of the layout")
     tkeys = _targets(layout, cat, mode, targets, exclude=standing)
     box = {k: A.entity_box(layout, ents[k], cat) for k in tkeys}
     cen = {k: A.entity_centre2(layout, ents[k], cat) for k in tkeys}
@@ -248,7 +248,7 @@ def cover_robots(layout, mode=None, targets=None, *, roboport="roboport", standi
     served = set().union(*own.values()) if own else set()
     findings = tuple(_findings(served, tkeys, nodes, own, mode, {k for k, _ in new}))
     nets = tuple(tuple(p) for p in _parts(nodes)) if nodes else ()
-    lines = (f"robots ({mode}): {len(new)} roboports laid for {len(tkeys)} targets, "
+    lines = (f"robots ({mode}): {len(new)} roboports placed for {len(tkeys)} targets, "
              f"{len(served & set(tkeys))} served",)
     return Cover(name=name, layout=cover_layout, served=tuple(sorted(served, key=A.natkey)),
                  networks=nets, findings=findings, lines=lines)

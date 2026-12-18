@@ -21,7 +21,7 @@ local function why(n, x, y, d)
   local A = {{x + x0, y + y0}, {x + x1, y + y1}}
   local out = {}
   for _, c in pairs(s.find_entities_filtered{area = A, type = 'cliff'}) do
-    out[#out + 1] = string.format('a cliff (%s at %g,%g) covers it', c.cliff_orientation, c.position.x, c.position.y)
+    out[#out + 1] = string.format('a cliff (%s at %g,%g) occupies it', c.cliff_orientation, c.position.x, c.position.y)
     break
   end
   if p.type ~= 'offshore-pump' then

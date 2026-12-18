@@ -53,7 +53,7 @@ class Picture(Result):
     built: int = 0                  # entities the viewer built
     refused: tuple = ()             # "name at x,y" the game would not build
     painted: int = 0                # carriers drawn full of their nets' items (V4)
-    nature: int = 0                 # trees, rocks and nests laid from the terrain (V3)
+    nature: int = 0                 # trees, rocks and nests placed from the terrain (V3)
     nature_cleared: int = 0         # those left out where the layout builds (V3)
 
 
@@ -133,7 +133,7 @@ def _anchor(extent) -> tuple:
 
 
 def _terrain_payload(terrain, area):
-    """What the viewer lays from a ``fk.terrain.Terrain`` inside ``area`` (a box of cells)."""
+    """What the viewer places from a ``fk.terrain.Terrain`` inside ``area`` (a box of cells)."""
     if terrain is None:
         return None
     x0, y0, x1, y1 = area

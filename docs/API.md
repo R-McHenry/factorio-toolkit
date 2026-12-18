@@ -82,37 +82,37 @@ ends(design, layout, table=None, *, catalog=None) -> Ends
 
 Find every end and report it (E1).
 
-### `cover_power`
+### `place_poles`
 
 ```python
-cover_power(layout, targets=None, *, ids=None, pole='small-electric-pole', standing=(), switches=(), keep_off=frozenset(), name='power', catalog=None) -> Cover
+place_poles(layout, targets=None, *, ids=None, pole='small-electric-pole', standing=(), switches=(), keep_off=frozenset(), name='power', catalog=None) -> Cover
 ```
 
-Lay poles so every target on the grid is in a pole's supply area (Q4): what runs on electricity and what feeds it (a generator, a solar panel, an accumulator, an energy interface: ``areas.on_the_grid``), so a factory's source stands on its network.
+Place poles so every target on the grid is in a pole's supply area (Q4): what runs on electricity and what feeds it (a generator, a solar panel, an accumulator, an energy interface: ``areas.on_the_grid``), so a factory's source stands on its network.
 
-### `cover_robots`
+### `place_roboports`
 
 ```python
-cover_robots(layout, mode=None, targets=None, *, roboport='roboport', standing=(), keep_off=frozenset(), name='robots', catalog=None) -> Cover
+place_roboports(layout, mode=None, targets=None, *, roboport='roboport', standing=(), keep_off=frozenset(), name='robots', catalog=None) -> Cover
 ```
 
-Lay roboports so robots serve ``layout``. The cover's ``layout`` holds the roboports it laid (keys ``+<name>/...``); ``merge`` joins it to the layout a plan pastes.
+Place roboports so robots serve ``layout``. The cover's ``layout`` holds the roboports it placed (keys ``+<name>/...``); ``merge`` joins it to the layout a plan pastes.
 
-### `cover_beacons`
+### `place_beacons`
 
 ```python
-cover_beacons(layout, wants, *, beacon='beacon', modules=(), standing=(), keep_off=frozenset(), name='beacons', catalog=None) -> Cover
+place_beacons(layout, wants, *, beacon='beacon', modules=(), standing=(), keep_off=frozenset(), name='beacons', catalog=None) -> Cover
 ```
 
-Lay beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing`` beacons are worked around and counted (Q3).
+Place beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing`` beacons are worked around and counted (Q3).
 
-### `lay_wires`
+### `place_wires`
 
 ```python
-lay_wires(design, layout, *, pole='small-electric-pole', keep_off=frozenset(), ride=False, span=None, ride_off=None, catalog=None) -> Wired
+place_wires(design, layout, *, pole='small-electric-pole', keep_off=frozenset(), ride=False, span=None, ride_off=None, catalog=None) -> Wired
 ```
 
-Lay every wire of the design onto a layout.
+Place every wire of the design onto a layout.
 
 ### `checks`
 
@@ -170,7 +170,7 @@ The planned rate of every machine connection of ``design`` in steady state, its 
 check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) -> tuple
 ```
 
-The same findings from a layout as it stands, whatever laid it (Q11, B10).
+The same findings from a layout as it stands, whatever placed it (Q11, B10).
 
 ### `check_robots`
 
@@ -328,23 +328,23 @@ The layout holding only the instances a script names by path (B4, M3, K15): the 
 merge(base, other)
 ```
 
-``other``'s rows added to ``base`` (Q2: a cover added to a factory's layout). ``other``'s entities are read in ``base``'s system (a layout of another system must be pasted instead). A key or an instance both have is ``Misuse``.
+``other``'s rows added to ``base`` (Q2: a cover added to a factory's layout). ``other``'s entities are read in ``base``'s system (a layout of another system must be placed instead). A key or an instance both have is ``Misuse``.
 
-### `paste_into`
-
-```python
-paste_into(into, layout, x: int, y: int, rot: int = 0, prefix: str = '', design=None)
-```
-
-``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its direction adds (G18); an instance's origin moves the same way and its turn adds. With a ``prefix`` (the pasted layout's own instance path in ``into``) every path of it is put under the prefix: instances, nets, keys, wire nets and the nets an entity names; covers keep their names and join. A key or an instance both layouts have is ``Misuse``.
-
-### `paste_routes`
+### `place_into`
 
 ```python
-paste_routes(into, layout, design, path: str)
+place_into(into, layout, x: int, y: int, rot: int = 0, prefix: str = '', design=None)
 ```
 
-The route pieces of ``layout`` (a module routed alone, ``fk.api.route_module``, in the module's own frame) pasted into ``into`` at the copy ``path`` of ``design``: at that instance's origin and turn (G17, G18, G26), named by the nets the design's router reads for that copy's parts (``paste``'s ``design=``). Only route pieces come across: the copy's own entities are the design's already. A path that names no instance is ``Misuse``.
+``layout`` placed into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its direction adds (G18); an instance's origin moves the same way and its turn adds. With a ``prefix`` (the placed layout's own instance path in ``into``) every path of it is put under the prefix: instances, nets, keys, wire nets and the nets an entity names; covers keep their names and join. A key or an instance both layouts have is ``Misuse``.
+
+### `place_routes`
+
+```python
+place_routes(into, layout, design, path: str)
+```
+
+The route pieces of ``layout`` (a module routed alone, ``fk.api.route_module``, in the module's own frame) placed into ``into`` at the copy ``path`` of ``design``: at that instance's origin and turn (G17, G18, G26), named by the nets the design's router reads for that copy's parts (``place_into``'s ``design=``). Only route pieces come across: the copy's own entities are the design's already. A path that names no instance is ``Misuse``.
 
 ### `turned`
 
@@ -384,7 +384,7 @@ power_switches(design) -> tuple
 power_poles(layout, *, power=None, network=None, serving=None, catalog=None) -> tuple
 ```
 
-The keys of the layout's power poles (every electric pole a wire does not own: the covers' and the player's), in natural order: all of them, or those of power net id ``power`` (the pole's ``power`` attribute, else ``"0"``, M26), or those of the electric network the pole ``network`` stands on (joined by the layout's copper rows, Q6), or those whose supply area holds a cell of an entity of the instance ``serving`` or below it (Q4). Given together, a pole must meet each. What a script gives ``lay_wires(span=...)``.
+The keys of the layout's power poles (every electric pole a wire does not own: the covers' and the player's), in natural order: all of them, or those of power net id ``power`` (the pole's ``power`` attribute, else ``"0"``, M26), or those of the electric network the pole ``network`` stands on (joined by the layout's copper rows, Q6), or those whose supply area holds a cell of an entity of the instance ``serving`` or below it (Q4). Given together, a pole must meet each. What a script gives ``place_wires(span=...)``.
 
 ## Data shapes
 
@@ -996,14 +996,14 @@ A cover: a layout holding only the cover's own entities (keys ``+<name>/...``), 
 
 ### `Wired`
 
-Wired(layout: 'object' = None, laid: 'tuple' = (), failed: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
+Wired(layout: 'object' = None, placed: 'tuple' = (), failed: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
 
 | field | type | default |
 |---|---|---|
 | `findings` | `tuple` | `()` |
 | `lines` | `tuple` | `()` |
 | `layout` | `object` | `None` |
-| `laid` | `tuple` | `()` |
+| `placed` | `tuple` | `()` |
 | `failed` | `tuple` | `()` |
 
 ### `Picture`
@@ -1285,6 +1285,7 @@ One entity's live state.
 | `recorded` | `bool` | `False` |
 | `upgrade` | `str | None` | `None` |
 | `requests` | `tuple` | `()` |
+| `awaits` | `tuple` | `()` |
 
 ## Functions imported as they are
 
@@ -1350,7 +1351,7 @@ A ``Layout`` -> its canonical text. With a catalog it is the writer: it refuses 
 measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 120, terrain=None, research=None) -> Measurement
 ```
 
-The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``place``); ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line names the force.
+The standard test of a routed layout (O2): paste it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line names the force.
 
 ### `force`
 
@@ -1374,7 +1375,7 @@ The force the build stated, or None.
 lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None, research=None) -> Measurement
 ```
 
-Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the force's (``Oracle``; None: the force the build stated, F2); the first line names the force. The script moves items into and out of each machine itself, past every inserter, the player's included: the separation is between the machines that process and the connectors, and inserters are always the router's (the owner, 2026-12-13).
+Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.paste``), ``research`` the force's (``Oracle``; None: the force the build stated, F2); the first line names the force. The script moves items into and out of each machine itself, past every inserter, the player's included: the separation is between the machines that process and the connectors, and inserters are always the router's (the owner, 2026-12-13).
 
 ### `join_standing`
 
@@ -1382,7 +1383,7 @@ Run a design in Lua mode (O6): its own entities in the oracle, its nets carried 
 join_standing(layout, reading, *, name='stands', catalog=None)
 ```
 
-``layout`` with the electric poles and the roboports that stand in ``reading`` (ghosts among them, nothing ordered out), and the copper wires between those poles. Returns ``(layout, poles, roboports)``: the layout, and the keys it gave them (``+<name>/p0`` ..., ``+<name>/r0`` ...), to pass to ``cover_power(..., standing=poles)`` and ``cover_robots(..., standing=roboports)``.
+``layout`` with the electric poles and the roboports that stand in ``reading`` (ghosts among them, nothing ordered out), and the copper wires between those poles. Returns ``(layout, poles, roboports)``: the layout, and the keys it gave them (``+<name>/p0`` ..., ``+<name>/r0`` ...), to pass to ``place_poles(..., standing=poles)`` and ``place_roboports(..., standing=roboports)``.
 
 ## Constants
 
@@ -1426,7 +1427,7 @@ The capital reads of a play's record (a ``PlayRecord`` or its file's path), olde
 check_ground(layout, ground, catalog=None, *, paste=False)
 ```
 
-Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True`` judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell the layout covers): on a platform only a piece on an island stands on empty space, and a piece in a thruster's exhaust or a collector's mouth breaks its rule.
+Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True`` judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell the layout occupies): on a platform only a piece on an island stands on empty space, and a piece in a thruster's exhaust or a collector's mouth breaks its rule.
 
 ### `cliff_blocks`
 
@@ -1434,7 +1435,7 @@ Where the game would not let a piece of ``layout`` stand on ``ground``, a terrai
 cliff_blocks(name, cell, cliffs, d=0)
 ```
 
-Whether an entity ``name`` with its origin at ``cell`` facing ``d`` has a footprint cell among ``cliffs`` (a terrain's cliff cells): measured in the game, every kind is refused wherever that holds, but poles, inserters, lamps and machines whose box sits inside their footprint fit where a cliff only grazes a cell (``fk.facts.cliff_blocks.covered_rule``). A fact for the script's own decision (Z4): the toolkit concludes nothing from it.
+Whether an entity ``name`` with its origin at ``cell`` facing ``d`` has a footprint cell among ``cliffs`` (a terrain's cliff cells): measured in the game, every kind is refused wherever that holds, but poles, inserters, lamps and machines whose box sits inside their footprint fit where a cliff only grazes a cell (``fk.facts.cliff_blocks.occupied_rule``). A fact for the script's own decision (Z4): the toolkit concludes nothing from it.
 
 ### `compare_plays`
 
@@ -1482,7 +1483,7 @@ The foundation cells of a platform's terrain (every buildable cell of a planet's
 foundation_over_rule(name, cell, d, cells, *, free=False)
 ```
 
-What foundation asked on ``cells`` does to a standing ``name`` (a thruster or an asteroid collector) at origin ``cell`` facing ``d``: ``(outcome, hit)``, ``hit`` the cells on its rule's empty cells, ``(None, frozenset())`` where none is. Measured in the game, nothing is removed: as tile ghosts (the paste where the hub builds) ``"refused"``, the ghosts are never built and those cells stay empty space; laid at once (``free``, the planner) ``"laid"``, the tiles go in under the entity, which still stands (``fk.facts.platform``).
+What foundation asked on ``cells`` does to a standing ``name`` (a thruster or an asteroid collector) at origin ``cell`` facing ``d``: ``(outcome, hit)``, ``hit`` the cells on its rule's empty cells, ``(None, frozenset())`` where none is. Measured in the game, nothing is removed: as tile ghosts (the paste where the hub builds) ``"refused"``, the ghosts are never built and those cells stay empty space; pasted at once (``free``, the planner) ``"pasted"``, the tiles go in under the entity, which still stands (``fk.facts.platform``).
 
 ### `functools`
 
@@ -1590,7 +1591,7 @@ The lines a player reads of a record, made from it alone (K27): a row for each i
 route_module(source, kind, params=None, *, options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=''), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), obstacles=Obstacles(blocked=frozenset(), no_underground=frozenset(), ug_ends=()), work=None, only=None, skip=(), cross=Scoped(default=(), modules=(), nets=()), leave=Scoped(default=False, modules=(), nets=())), committed=None, catalog=None, stop=None)
 ```
 
-One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path) is elaborated with the module ``kind`` as its top level and ``params`` its parameters (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5), and routed with ``options`` on ``committed`` (a layout routed before), without a plan: the player's seeds stand, a net the module's own pieces carry is carried, and a toolkit route standing in ``committed`` is laid fresh, not kept (S2). The result's layout is the module's; ``paste_routes`` puts its routes at each copy of it in the outer design, where a top-level route given a plan (``plan_routes``) keeps them and ends the outer legs at the module's ports; without a plan they are laid fresh like any toolkit route.
+One module kind routed alone, in its own frame (B9): ``source`` (a ``.fk`` path) is elaborated with the module ``kind`` as its top level and ``params`` its parameters (``elaborate(..., module=kind)``), its edge ports the ends of its nets, its asks its own (A5), and routed with ``options`` on ``committed`` (a layout routed before), without a plan: the player's seeds stand, a net the module's own pieces carry is carried, and a toolkit route standing in ``committed`` is placed fresh, not kept (S2). The result's layout is the module's; ``place_routes`` puts its routes at each copy of it in the outer design, where a top-level route given a plan (``plan_routes``) keeps them and ends the outer legs at the module's ports; without a plan they are placed fresh like any toolkit route.
 
 ### `standing_tier`
 
@@ -1646,7 +1647,7 @@ Every technology of the data set: prerequisites, the recipes it unlocks, its uni
 terrain_from_game(game, area, *, surface=None)
 ```
 
-Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes. It changes nothing in the game and generates no chunk; a cliff is the cells it covers (Z1). Not a build step: a build script reads no game (B2), so a script of its own keeps the ground in a file (``write_terrain``) and the build reads that (``read_terrain``).
+Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes. It changes nothing in the game and generates no chunk; a cliff is the cells it occupies (Z1). Not a build step: a build script reads no game (B2), so a script of its own keeps the ground in a file (``write_terrain``) and the build reads that (``read_terrain``).
 
 ### `underground_crosses`
 
@@ -1670,7 +1671,7 @@ Whether a paste of ``new`` on the cell where ``old`` stands swaps it in place, t
 with_foundation(terrain, cells)
 ```
 
-The ground after foundation is asked on ``cells`` (a paste's footprint), with no game: ``(terrain, islands)``. A cell a chain of cells (sides, not corners) joins to the terrain's foundation is laid; the rest are islands, which a platform never lays. A planet's terrain comes back as it is, with no island (``fk.terrain.platform``).
+The ground after foundation is asked on ``cells`` (a paste's footprint), with no game: ``(terrain, islands)``. A cell a chain of cells (sides, not corners) joins to the terrain's foundation is pasted; the rest are islands, which a platform never pastes. A planet's terrain comes back as it is, with no island (``fk.terrain.platform``).
 
 ### `write_terrain`
 
@@ -1682,4 +1683,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `paste_routes`, `patch`, `picture`, `plan_routes`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

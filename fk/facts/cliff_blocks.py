@@ -8,18 +8,18 @@ Measured in 2.1.27 with the check a player's hand gets (``can_place_entity`` wit
   cliff's (belts and splitters by ``object``/``meltable``/``water_tile``, pipe-to-ground, which has
   no ``object`` layer, by ``item``/``meltable``/``water_tile``). Kinds differ only by the size of
   their collision box.
-- The covered cells of ``fk.facts.cliffs`` (where a belt or a chest is refused, the cells a
+- The occupied cells of ``fk.facts.cliffs`` (where a belt or a chest is refused, the cells a
   terrain file lists) are never too few: wherever a kind's footprint is refused, it touches a
-  covered cell, for every kind measured but rails (which the game moves onto their own grid).
+  occupied cell, for every kind measured but rails (which the game moves onto their own grid).
   They are exact for kinds whose box reaches within 0.15 of the footprint's edge (belts, pipes,
   chests, walls, combinators, splitters, pumps, drills, tanks, solar panels, accumulators,
   boilers, steam engines). For kinds with a smaller box (poles, inserters, lamps; furnaces,
   assemblers, beacons, labs, roboports, refineries: a box 0.3 inside the footprint) they are
   strict: 36 placements of 20 orientations' worth where the game allows the kind with a footprint
-  cell covered (a cliff only grazes the cell's edge). ``covered_rule`` says which per kind.
+  cell occupied (a cliff only grazes the cell's edge). ``occupied_rule`` says which per kind.
 - An underground's span is never refused by a cliff: two ends on free cells within the tier's
-  reach pair across any covered cells between them (every row and column through every
-  orientation, each tier, pipe-to-ground too). The nauvis cliff covers at most 5 cells in a line,
+  reach pair across any occupied cells between them (every row and column through every
+  orientation, each tier, pipe-to-ground too). The nauvis cliff occupies at most 5 cells in a line,
   so a yellow underground (reach 5: four cells between its ends) crosses 142 of 146 lines and
   every faster tier and pipe-to-ground crosses all.
 - The cliffs of the other planets (``cliff-fulgora``, ``-gleba``, ``-vulcanus``) refuse exactly as
@@ -39,7 +39,7 @@ import os
 from . import pack as _pack
 from . import cliffs as _cliffs
 
-__all__ = ["PATH", "load", "kinds", "size", "refused", "covered_rule", "blocks",
+__all__ = ["PATH", "load", "kinds", "size", "refused", "occupied_rule", "blocks",
            "reach", "span_crosses", "grid", "snap"]
 
 PATH = _pack.path("cliff_blocks.json")
@@ -106,12 +106,12 @@ def _footprint(origin, w, h):
     return [(x + i, y + j) for j in range(h) for i in range(w)]
 
 
-def covered_rule(kind, cliff: str = "cliff") -> tuple | None:
-    """How the covered cells of ``fk.facts.cliffs`` (a terrain file's cliff cells) stand for what
-    the game refuses ``kind``: ("exact", 0) where "the footprint touches a covered cell" is
+def occupied_rule(kind, cliff: str = "cliff") -> tuple | None:
+    """How the occupied cells of ``fk.facts.cliffs`` (a terrain file's cliff cells) stand for what
+    the game refuses ``kind``: ("exact", 0) where "the footprint touches a occupied cell" is
     exactly the game's refusal; ("strict", n) where the game also allows n placements (over every
-    orientation and direction) with a footprint cell covered; ("lax", n) where it refuses n
-    placements with no footprint cell covered (rails). None for a kind not measured."""
+    orientation and direction) with a footprint cell occupied; ("lax", n) where it refuses n
+    placements with no footprint cell occupied (rails). None for a kind not measured."""
     cl = _class(kind, cliff)
     rows = (_cliffs.load().get((load().get("same_as") or {}).get(cliff, cliff)) or {})
     if cl is None or not rows:
@@ -136,13 +136,13 @@ def covered_rule(kind, cliff: str = "cliff") -> tuple | None:
     return ("strict", strict) if strict else ("exact", 0)
 
 
-def blocks(kind, cell, covered, d: int = 0, size_=None) -> bool:
+def blocks(kind, cell, occupied, d: int = 0, size_=None) -> bool:
     """Whether ``kind`` with its origin at ``cell`` facing ``d`` has a footprint cell in
-    ``covered`` (a terrain file's cliff cells): the game refuses it there for every kind but the
-    ones ``covered_rule`` calls strict, which it may allow where a cliff only grazes a cell.
+    ``occupied`` (a terrain file's cliff cells): the game refuses it there for every kind but the
+    ones ``occupied_rule`` calls strict, which it may allow where a cliff only grazes a cell.
     ``size_`` (w, h) for a kind not measured."""
     wh = size_ or size(kind, d) or (1, 1)
-    cov = covered if isinstance(covered, (set, frozenset)) else set(covered)
+    cov = occupied if isinstance(occupied, (set, frozenset)) else set(occupied)
     return any(c in cov for c in _footprint(tuple(cell), *wh))
 
 
@@ -152,9 +152,9 @@ def reach(kind) -> int | None:
     return (load().get("reaches") or {}).get(kind)
 
 
-def span_crosses(kind, a, b, covered) -> bool:
+def span_crosses(kind, a, b, occupied) -> bool:
     """Whether an underground of ``kind`` with ends at cells ``a`` and ``b`` (one row or column)
-    stands and pairs over ground whose cliff cells are ``covered``: both ends free of covered
+    stands and pairs over ground whose cliff cells are ``occupied``: both ends free of occupied
     cells and no farther apart than the tier's reach. The span itself is never refused by a cliff
     (measured for every tier). Raises ValueError for ends not on one line or a kind not
     measured."""
@@ -164,7 +164,7 @@ def span_crosses(kind, a, b, covered) -> bool:
     (ax, ay), (bx, by) = a, b
     if ax != bx and ay != by:
         raise ValueError(f"underground ends {a} and {b} are not on one row or column")
-    cov = covered if isinstance(covered, (set, frozenset)) else set(covered)
+    cov = occupied if isinstance(occupied, (set, frozenset)) else set(occupied)
     dist = abs(ax - bx) + abs(ay - by)
     return tuple(a) not in cov and tuple(b) not in cov and 0 < dist <= r
 
@@ -185,4 +185,4 @@ def snap(cliff, x, y) -> tuple:
     return (math.floor(x / sx) * sx + ox, math.floor(y / sy) * sy + oy)
 
 
-# TEST: Z1 tests/test_facts_p30_cliffs_pumps.py (the covered cells never too few, per kind)
+# TEST: Z1 tests/test_facts_p30_cliffs_pumps.py (the occupied cells never too few, per kind)

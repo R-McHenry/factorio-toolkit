@@ -3,7 +3,7 @@
 ``add_net``, ``add_connection``, ``alter`` and the library's ``Chest``, ``Buffer`` and ``Merge``.
 
 Each function returns a new design and leaves the one given as it was (B19). What it adds is the
-player's (B12, S1): the next ``route`` lays the changed nets and keeps what stands (S2). The
+player's (B12, S1): the next ``route`` places the changed nets and keeps what stands (S2). The
 prototype edited the ``.fk`` text and stripped the changed nets' routes from the ``.fkp``; here
 the design is edited between steps, so a script keeps the edit by running it on every build.
 
@@ -173,7 +173,7 @@ def net_to_chests(design, net, provider, requester, *, provider_entity="passive-
                   requester_entity="requester-chest", parent="", rest=None):
     """``net`` cut into a hand-off through two chests: its drivers fill a provider chest, a
     requester chest drives its consumers (robots carry between them, a logistic network the
-    robot cover lays, Q3). ``provider`` and ``requester`` are (name, (x, y)) in ``parent``'s
+    robot cover places, Q3). ``provider`` and ``requester`` are (name, (x, y)) in ``parent``'s
     cells. ``net`` keeps its name on the drivers' side; the consumers' side is ``rest``
     (default ``<net>_req``). The requester's request is a ``set`` line the api cannot write
     yet (see the gaps): the chest stands with none."""
@@ -210,7 +210,7 @@ def _chest_net(design, chest, port):
 
 def chests_to_net(design, provider, requester, *, name=None):
     """The reverse of ``net_to_chests``: the net that fills chest ``provider`` and the net chest
-    ``requester`` drives become one net, the first's drivers to the second's consumers, laid as
+    ``requester`` drives become one net, the first's drivers to the second's consumers, placed as
     a route on the next build. Like the prototype it refuses when either net has other ends on
     the chest's side ("split it first"). The joined net keeps the provider's net's name, or is
     renamed ``name``; the requester's net and both chests are removed (``remove_net``,

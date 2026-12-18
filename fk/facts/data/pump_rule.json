@@ -177,7 +177,7 @@
   1,
   1
  ],
- "source": "read from the game over RCON in a private planner game (tools/read_pump_rule.py): water shapes laid with set_tiles on the lab surface, every cell and direction round them tried with can_place_entity and build_check_type manual; the rule fitted per direction (cells relative to the pump's cell that must be water, that must be land), then checked on random shores it was not fitted on",
+ "source": "read from the game over RCON in a private planner game (tools/read_pump_rule.py): water shapes set with set_tiles on the lab surface, every cell and direction round them tried with can_place_entity and build_check_type manual; the rule fitted per direction (cells relative to the pump's cell that must be water, that must be land), then checked on random shores it was not fitted on",
  "tiles": {
   "ammoniacal-ocean": {
    "allowed_on_shore": 42,

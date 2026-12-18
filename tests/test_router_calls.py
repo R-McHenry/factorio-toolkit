@@ -3,7 +3,7 @@ on designs of a few chests (``tests/_judgekit``). Each design routes in well und
 
 What the router is held to: what a route call returns (``Routed``, ``RouteRec``, ``UnitRec``);
 effort (P2) asked by the script for a build, a module or a net; standing routes kept, grown or
-laid again, and said so (S2, N6); the player's own entities and seeds (S3, S4, S5); the unit key
+placed again, and said so (S2, N6); the player's own entities and seeds (S3, S4, S5); the unit key
 (U2); turn invariance (G26); cells to stay off (Z5).
 """
 import tempfile
@@ -102,12 +102,12 @@ class Returns(unittest.TestCase):
         self.assertTrue(u.key)
         self.assertIn(("n"), u.nets)
         hull = set(u.hull)
-        for e in r.layout.route_of("n"):        # the hull covers its routes
+        for e in r.layout.route_of("n"):        # the hull holds its routes
             for c in r.layout.cells(cat(), e):
                 self.assertIn(c, hull)
         self.assertTrue(judge(d, r.layout, routed=r).verdict.complete)
 
-    def test_S1_every_piece_laid_has_one_owner_the_toolkit(self):
+    def test_S1_every_piece_placed_has_one_owner_the_toolkit(self):
         d = one("2/s")
         r = route(d)
         for e in r.layout.route_of("n"):
@@ -247,7 +247,7 @@ u = U @(0, 0)
         self.assertIsInstance(e.tier, str)
         self.assertIsInstance(Options().keep_off, frozenset)
 
-    def test_P2_inserters_asked_by_the_script_are_the_only_kinds_laid(self):
+    def test_P2_inserters_asked_by_the_script_are_the_only_kinds_placed(self):
         d = one("2/s")
         r = route(d, options=effort(inserters=("inserter",)))
         kinds = {n for n in counts(r.layout) if "inserter" in n}
@@ -277,7 +277,7 @@ u = U @(0, 0)
                 r = route(d, options=effort(tier=tier))
                 self.assertEqual(set(counts(r.layout)), {tier}, (rate, tier))
                 self.assertTrue(judge(d, r.layout).verdict.complete, (rate, tier))
-        # 20/s at the named yellow: laid yellow, short; at red, complete
+        # 20/s at the named yellow: placed yellow, short; at red, complete
         d = design(EDGES.replace("RATE", "20/s"))
         r = route(d, options=effort(tier="transport-belt"))
         self.assertEqual(set(counts(r.layout)), {"transport-belt"})
@@ -335,7 +335,7 @@ net n: a.take rate=1/s -> b.fill rate=1/s
 
 
 class Standing(unittest.TestCase):
-    """S2, N6, S3, S5: what stands is kept, grown or laid again, and said so."""
+    """S2, N6, S3, S5: what stands is kept, grown or placed again, and said so."""
 
     def setUp(self):
         self.d = one()
@@ -348,12 +348,12 @@ class Standing(unittest.TestCase):
         self.assertEqual(pieces(r.layout), pieces(self.first.layout))
         self.assertTrue(j.verdict.complete)
 
-    def test_S2_a_route_short_of_a_raised_ask_is_grown_or_laid_again_and_meets_it(self):
+    def test_S2_a_route_short_of_a_raised_ask_is_grown_or_placed_again_and_meets_it(self):
         d, t, r, j = again(ONE.format(rate="3/s", words=""), self.first.layout)
         rec = r.of("n")
         self.assertIn(rec.state, (GROWN, ROUTED))
         if rec.state == ROUTED:
-            self.assertIn("laid again", rec.reason)
+            self.assertIn("placed again", rec.reason)
         self.assertTrue(j.verdict.complete, j.lines)
         self.assertIn(f"route n: {rec.state}", " ".join(r.lines))
 
@@ -377,7 +377,7 @@ net n: a.take rate=0.5/s -> b.fill rate=0.5/s, c.fill rate=0.2/s
         before = {(n, xy) for n, xy, _ in pieces(self.first.layout)}
         self.assertTrue(before <= {(n, xy) for n, xy, _ in pieces(r.layout)})
 
-    def test_S3_N1_S2_a_net_the_players_own_entities_carry_is_routed_with_nothing_laid(self):
+    def test_S3_N1_S2_a_net_the_players_own_entities_carry_is_routed_with_nothing_placed(self):
         src = '''
 module Fed box (0, 0) (2, 0) {
   a = Src<item=iron-plate> @(0, 0)
@@ -395,9 +395,9 @@ net n{words}: f.out rate=0.5/s -> f.in rate=0.5/s
         t = asks(d)
         p = plan_routes(d, d.layout, t)
         r = route(d, p.layout, t, plan=p)
-        # S2 (pass 39): carried as it stands: routed, nothing laid, and the record says so
+        # S2 (pass 39): carried as it stands: routed, nothing placed, and the record says so
         self.assertEqual(r.of("n").state, ROUTED)
-        self.assertIn("carried as it stands, nothing laid", r.of("n").reason)
+        self.assertIn("carried as it stands, nothing placed", r.of("n").reason)
         self.assertFalse(r.layout.route_of("n"))
         self.assertTrue(judge(d, r.layout).verdict.complete)
         # S5: a hold net the player's entities join is HELD
@@ -517,7 +517,7 @@ class Shapes(unittest.TestCase):
     """Lane pairs, two nets at one machine port, a group cut at a module's own belts, unpinned
     edge ports (F1, N1, M17, J7, G14)."""
 
-    def test_F1_N2_a_port_in_a_bar_b_is_laid_as_a_lane_pair(self):
+    def test_F1_N2_a_port_in_a_bar_b_is_placed_as_a_lane_pair(self):
         d = design('''
 module Pair box (0, 0) (0, 0) {
   port fe, co: in iron-ore | coal @(0, 0, w)
@@ -528,7 +528,7 @@ p = Pair @(12, 0)
 net f: o.take rate=0.5/s -> p.fe rate=0.5/s
 net g: k.take rate=0.5/s -> p.co rate=0.5/s
 ''')
-        # pass 37: an edge of two lanes is two ports, a net each, laid as one pair job (F1, H1)
+        # pass 37: an edge of two lanes is two ports, a net each, placed as one pair job (F1, H1)
         r = route(d)
         self.assertEqual((r.of("f").state, r.of("g").state), (ROUTED, ROUTED))
         self.assertTrue(any(e.attr("net") == "f|g" for e in r.layout.route_of("f")))
@@ -565,9 +565,9 @@ net n: a.take rate=0.5/s -> x.in
 ''', files={"cell.ent": "transport-belt 0,0 E\ntransport-belt 1,0 E\ninserter 2,0 W\n"})
         r = route(d)
         node = r.layout.node
-        laid = [e for e in r.layout.entities.values() if e.owner.startswith("~")]
-        self.assertTrue(laid)
-        for e in laid:                      # nothing laid inside the module: its belts carry it
+        placed = [e for e in r.layout.entities.values() if e.owner.startswith("~")]
+        self.assertTrue(placed)
+        for e in placed:                      # nothing placed inside the module: its belts carry it
             for c in r.layout.cells(cat(), e):
                 self.assertFalse(6 <= c[0] <= 9 and c[1] == 0, (e.key, c))
         self.assertTrue(judge(d, r.layout, routed=r).verdict.complete)

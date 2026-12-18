@@ -1,8 +1,8 @@
 # defence.fk: turrets and landmines, each a module holding a Literal (M6, M29).
 #
-# Robots are what fight for a force without characters: they build what a paste lays and, once a
+# Robots are what fight for a force without characters: they construct what a paste pastes and, once a
 # turret or a mine is destroyed, its ghost if the force leaves ghosts of what dies. Landmines are
-# the cheap way: robots lay them from stock and lay them again after they go off. A plan sees what
+# the cheap way: robots construct them from stock and construct them again after they go off. A plan sees what
 # was lost and what waits for material by its alerts (`alert lost land-mine >= 1`, `alert
 # no-material`, K25) and keeps mines in stock (`have land-mine >= 50`).
 #
@@ -27,7 +27,7 @@ module LandMine<entity = land-mine> box (0, 0) (0, 0) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
 }
 
-# A strip of 8 landmines along x, one every other cell: 15 cells long. Laid across the way biters
+# A strip of 8 landmines along x, one every other cell: 15 cells long. Placed across the way biters
 # come; robots relay each one that goes off.
 module MineStrip<entity = land-mine> box (0, 0) (14, 0) {
   m = Literal<file="ents/mine_strip.ent", entity=$entity> @(0, 0)

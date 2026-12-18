@@ -38,7 +38,7 @@ def _size(catalog, name):
 
 
 def box_at(catalog, name, cell, d=0):
-    """The cells an entity of ``name`` covers at origin ``cell``: first and last cell."""
+    """The cells an entity of ``name`` occupies at origin ``cell``: first and last cell."""
     if not catalog.has_entity(name):
         return (cell[0], cell[1], cell[0], cell[1])
     return catalog.box(name, cell, d)

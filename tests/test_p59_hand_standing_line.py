@@ -3,7 +3,7 @@
 A module's own belt carries a net past two machines of it: one takes from the belt by the
 module's own hands, the other is asked for the net by a cells port and has no hand. The inside
 part (cut at the module's boxed port) is the missing hand alone: one inserter from the standing
-belt into the machine, nothing else laid. The machine the line already serves is no end of it.
+belt into the machine, nothing else placed. The machine the line already serves is no end of it.
 Before, the served machine's end was moved to the head of the whole line (in the other module's
 box) and the net failed shut out of that box. No game.
 """

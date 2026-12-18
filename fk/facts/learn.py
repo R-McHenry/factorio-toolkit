@@ -3,7 +3,7 @@
 ``learn(game, ["foundry", "electromagnetic-plant"])`` (entity or item names; or ``mod=`` /
 ``all_mods=`` for every building a mod added) reads the game's prototypes of those buildings and
 returns what the toolkit plans with, as the overlay :mod:`fk.facts.learned` takes (its format is
-in that docstring); :func:`write` lays it over the overlay file already there:
+in that docstring); :func:`write` places it over the overlay file already there:
 
 - the catalog row: type, size, collision box, crafting speed, the items that place it, energy,
   circuit wire reach, and per type a belt's speed, an underground's reach, a drill's mining speed

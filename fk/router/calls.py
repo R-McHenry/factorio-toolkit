@@ -37,7 +37,7 @@ def plan_routes(design, layout, table, *, units=(), options: Options = Options()
     Called explicitly by the build script when it wants to keep, grow, or reuse standing routes
     and seeds. Pass the returned ``Plan`` to ``route(..., plan=plan)`` (using ``plan.layout`` as
     the starting layout). When ``route()`` is called without a ``plan``, the toolkit's standing
-    routes are laid fresh; only a net the player's pieces already carry is read as it stands
+    routes are placed fresh; only a net the player's pieces already carry is read as it stands
     (``standing.direct_plan``).
     """
     catalog = _catalog(catalog)
@@ -70,7 +70,7 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
     stand. ``table`` is the ask table (A3). ``units`` are the instance paths the script chose to
     route and store as one (M15). ``plan`` is an optional ``Plan`` from ``plan_routes(...)``;
     when omitted, the player's seeds stand, a net the player's own pieces already carry is
-    carried (nothing laid), and every other net is routed fresh, any toolkit route of it
+    carried (nothing placed), and every other net is routed fresh, any toolkit route of it
     standing in ``layout`` discarded (S2). ``store`` is a
     ``fk.build.store.Store`` for unit results, or None (U1, U3). ``stop`` is a callable asked
     between nets (B6); ``progress`` is called with a line for each net (B6).
@@ -90,7 +90,7 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
     return out
     # TEST: B9 the whole build's Routed equals the chain of route_unit calls: routes, failures,
     #       unit keys, hulls
-    # TEST: N4 parts 5-8 hold for a net whatever laid it
+    # TEST: N4 parts 5-8 hold for a net whatever placed it
     # TEST: R2 J2 a net that cannot be routed is in Routed.routes as failed with a reason
 
 
@@ -164,7 +164,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     if plan is None:
         # S2 (pass 65): without a plan a net only the player's pieces stand for is read as it
         # stands (carried, held, short), by the judge on this layout; the toolkit's routes are
-        # laid fresh
+        # placed fresh
         whole = not units and not options.skip and options.only is None
         with timing.span("plan (the player's pieces read)"):
             plan = st.direct_plan(
@@ -184,7 +184,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         elif w == st.KEEP:
             recs.append(RouteRec(n, KEPT, unit, keys=_keys(plan.layout, n), reason=why))
         elif w == st.CARRIED:
-            # S2: carried as it stands: routed, with no piece of the toolkit's laid
+            # S2: carried as it stands: routed, with no piece of the toolkit's placed
             # TEST: S2 tests/test_router_p39_already_routed.py its record is routed, no new piece
             recs.append(RouteRec(n, ROUTED, unit, keys=_keys(plan.layout, n), reason=why))
         elif w == st.HELD:
@@ -235,14 +235,14 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         urec = UnitRec(unit, key[:16], hull=(), nets=())
     recs += list(rows)
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
-    # P2 (card 0033): the new pieces are laid at exactly the tier named; where it differs from
+    # P2 (card 0033): the new pieces are placed at exactly the tier named; where it differs from
     # the tier the net's standing pieces are, the row names both
     # TEST: P2 tests/test_router_p40_tier_floor.py the row names the named and the standing tier
     low = tiersmod.tier_differs(layout_out, list(mine.values()), options, catalog, served,
                                 standing=layout)
     if low:
         recs = [dataclasses.replace(r, reason="; ".join(x for x in (r.reason, (
-            f"laid at {low[r.net][0]} as named; the net stands at {low[r.net][1]} (P2)"))
+            f"placed at {low[r.net][0]} as named; the net stands at {low[r.net][1]} (P2)"))
             if x)) if r.net in low else r for r in recs]
     with timing.span("retier (final)"):
         layout_out = tiersmod.retier(layout_out, list(mine.values()), options, catalog, served,
@@ -271,7 +271,7 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         if g is None or not g.total or wide or g.total <= room * (1 + 1e-6):
             why = next((w for n, _x, w in plan.nets if n == r.net), "")
             return dataclasses.replace(r, state=KEPT, reason=(
-                f"left as it stood: it was sent to be grown ({why}) and the router laid "
+                f"left as it stood: it was sent to be grown ({why}) and the router placed "
                 "nothing new for it" + (f"; {r.reason}" if r.reason else "")))
         return dataclasses.replace(r, state=KEPT, reason=(
             f"short at its standing tier: the route stands as it was ({tier}, {rate:g}/s a belt) "

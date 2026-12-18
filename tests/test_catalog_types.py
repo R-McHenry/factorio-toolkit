@@ -13,7 +13,7 @@ import unittest
 from fk.facts.catalog import Catalog
 from fk.facts import facts as F
 from fk.covers.areas import on_the_grid
-from fk.covers.power import cover_power
+from fk.covers.power import place_poles
 from fk.geom import Node
 from fk.layout import InstRec, Layout
 
@@ -69,7 +69,7 @@ class TestCatalogTypes(unittest.TestCase):
         self.assertEqual(F.energy_w("small-lamp"), 5000)
         lay = Layout(name="t", node=Node("t"), insts={"s": InstRec("s", "S", 0, 0)})
         lay = lay.with_entities(add=[lay.entity("s/l", "small-lamp", 0, 0, None, ())])
-        c = cover_power(lay, catalog=self.cat)
+        c = place_poles(lay, catalog=self.cat)
         self.assertEqual(c.served, ("s/l",))
 
 

@@ -423,10 +423,10 @@ class Ops(unittest.TestCase):
                    insts=(InstRec("p", "module", 0, 0, 0, (-2, -2, 4, 4)),), nets=("iron",),
                    name="piece")
 
-    def test_G17_G18_paste_turns_cells_about_the_origin_and_adds_to_direction(self):
+    def test_G17_G18_place_into_turns_cells_about_the_origin_and_adds_to_direction(self):
         """G17 G18: pasting at @(X, Y, rot r) puts cell (0, 0) on (X, Y) and turns about it."""
         into = Layout(name="w", node=Node("w"))
-        got = ops.paste(into, self.piece(), 10, 20, 1)
+        got = ops.place_into(into, self.piece(), 10, 20, 1)
         want = {"p/1": ((10, 21), C.S), "p/2": ((8, 20), C.E), "p/3": ((10, 18), C.E),
                 "~iron/1": ((8, 22), C.W)}
         self.assertEqual({k: (got.xy(e), got.dir(e)) for k, e in got.entities.items()}, want)
@@ -434,11 +434,11 @@ class Ops(unittest.TestCase):
         self.assertEqual((r.x, r.y, r.rot, r.area), (10, 20, 1, (-2, -2, 4, 4)))
         self.assertEqual(findings(got._replace(nets=("iron",))), ())
 
-    def test_G17_paste_at_every_turn_matches_the_transform(self):
-        """G17 G9: the pasted cell is (X, Y) plus the cell turned r quarters."""
+    def test_G17_place_into_at_every_turn_matches_the_transform(self):
+        """G17 G9: the placed cell is (X, Y) plus the cell turned r quarters."""
         src = self.piece()
         for r in range(4):
-            got = ops.paste(Layout(name="w", node=Node("w")), src, -3, 7, r)
+            got = ops.place_into(Layout(name="w", node=Node("w")), src, -3, 7, r)
             for k, e in src.entities.items():
                 x, y = src.xy(e)
                 tx, ty = C.turn(x, y, r)
@@ -447,18 +447,18 @@ class Ops(unittest.TestCase):
                 self.assertEqual(got.dir(got.entities[k]),
                                  None if d is None and r == 0 else C.turn_dir(d, r))
 
-    def test_G17_paste_with_a_prefix_and_refusing_a_key_twice(self):
-        """G17: a prefix puts every path of the pasted layout under it; a key twice is Misuse."""
+    def test_G17_place_into_with_a_prefix_and_refusing_a_key_twice(self):
+        """G17: a prefix puts every path of the placed layout under it; a key twice is Misuse."""
         src = self.piece()
         into = Layout(name="w", node=Node("w"))
-        got = ops.paste(into, src, 0, 0, 0, prefix="left")
+        got = ops.place_into(into, src, 0, 0, 0, prefix="left")
         self.assertEqual(sorted(got.entities),
                          ["left/p/1", "left/p/2", "left/p/3", "~left/iron/1"])
         self.assertEqual(got.entities["~left/iron/1"].attr("net"), "left/iron")
         self.assertEqual(got.nets, ("left/iron",))
         self.assertEqual(list(got.insts), ["left/p"])
         with self.assertRaises(Misuse):
-            ops.paste(got, src, 0, 0, 0, prefix="left")
+            ops.place_into(got, src, 0, 0, 0, prefix="left")
         self.assertEqual(into.entities, {})                 # the arguments are unchanged
 
     def test_G26_four_turns_give_the_layout_back(self):

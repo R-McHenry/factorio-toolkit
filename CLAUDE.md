@@ -70,7 +70,7 @@ once on separate files.
 
 The first pass is fast and runs on intuition.
 
-- **The shape first.** The packages, modules, public functions and types, laid out from the
+- **The shape first.** The packages, modules, public functions and types, placed from the
   spec, so that every promise has a named place in the code.
 - **Then the interior**, filled from the prototype part by part.
 - **No stages and no tests along the way.** Where a test will later belong, a comment marks it:

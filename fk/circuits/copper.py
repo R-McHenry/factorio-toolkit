@@ -6,8 +6,8 @@ standing or ghost. A paste adds a listed wire between standing poles and removes
 that dies leaves a ghost that keeps its wires. A pole removed with no ghost left joins its
 former neighbours to each other.
 
-So for every pole the toolkit lays, the copper wires in the game are the ones the layout has
-(Y13): every write that lays a pole lists each pole within reach of it, standing or ghost, with
+So for every pole the toolkit places, the copper wires in the game are the ones the layout has
+(Y13): every write that places a pole lists each pole within reach of it, standing or ghost, with
 the layout's wires (Y14). Nothing reacts in the game after a write (Y15, X15).
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ DEFAULT_ID = "0"                # a pole with no ``power`` attribute is of the o
 
 def _pole_ends(layout, catalog):
     """{key: (entity, doubled centre, reach, power id)} of the poles that carry copper: every pole
-    of the layout except one laid for a wire, which carries none (Y13, Y9)."""
+    of the layout except one placed for a wire, which carries none (Y13, Y9)."""
     out = {}
     for k, e in layout.entities.items():
         if A.is_pole(catalog, e.name) and owner_kind(e.owner) != "wire":
@@ -42,7 +42,7 @@ def wires_of(layout, catalog) -> tuple:
     The layout's own copper rows stay (a row between two poles of different ids does not: it is
     against Y13; a row to a switch connector stays, the cover wrote it for Q12); the poles they
     leave apart are joined by the shortest pairs within reach, so the result is a forest with one
-    tree for each set of poles that can reach one another. Poles laid for a wire carry none."""
+    tree for each set of poles that can reach one another. Poles placed for a wire carry none."""
     poles = _pole_ends(layout, catalog)
     keep = []
     parent = {k: k for k in poles}
@@ -87,37 +87,37 @@ def wires_of(layout, catalog) -> tuple:
 
 @dataclass(frozen=True)
 class PasteSet:
-    """What a write that lays poles lists in its blueprint (Y14)."""
-    laying: tuple = ()              # layout keys of the poles being laid
-    entities: object = None         # key -> Entity, in the game's frame: the laid poles, every
+    """What a write that places poles lists in its blueprint (Y14)."""
+    placing: tuple = ()              # layout keys of the poles being placed
+    entities: object = None         # key -> Entity, in the game's frame: the placed poles, every
                                     # pole of the reading within reach of one of them, and any
-                                    # other entity a copper wire of a laid pole reaches (a switch)
-    neighbours: tuple = ()          # keys of the reading's poles listed beside the laid ones
+                                    # other entity a copper wire of a placed pole reaches (a switch)
+    neighbours: tuple = ()          # keys of the reading's poles listed beside the placed ones
     wires: tuple = ()               # the layout's copper WireRec rows with both ends listed
 
 
-def paste_set(layout, laying, reading, catalog, *, at=(0, 0, 0)):
-    """For a write that lays the poles ``laying`` (their layout keys): every pole within reach of
+def paste_set(layout, placing, reading, catalog, *, at=(0, 0, 0)):
+    """For a write that places the poles ``placing`` (their layout keys): every pole within reach of
     one of them, standing or ghost, from the reading, with the layout's wires among them all
     (Y14). The blueprint the paste sends lists these, so the game makes no wire of its own.
     ``at`` is where the layout is pasted (G17): the layout's cells are put there before any
     distance is taken.
 
-    A pole of the reading that matches a laid one (the same cell and name: it stands or has a
-    ghost already) is the laid pole, not a neighbour; a reading pole matched to another key of the
+    A pole of the reading that matches a placed one (the same cell and name: it stands or has a
+    ghost already) is the placed pole, not a neighbour; a reading pole matched to another key of the
     layout keeps that key. A pole ordered out is no neighbour (it will not stand)."""
     # TEST: Y14 holds for a paste of one pole and for direct placement
-    # TEST: Y16 a pole lost with no ghost is laid again by the same paste, with its wires
+    # TEST: Y16 a pole lost with no ghost is placed again by the same paste, with its wires
     from ..game import match as _match
     from ..game.reading import ORDERED_OUT
     want = _match.placed(layout, at)
-    laid = {k: want.entities[k] for k in sorted(laying, key=A.natkey) if k in want.entities}
+    placed = {k: want.entities[k] for k in sorted(placing, key=A.natkey) if k in want.entities}
     rl = reading.layout if reading is not None else None
-    by_cell = {(tuple(want.xy(e)), e.name) for e in laid.values()}
-    ents = dict(laid)
+    by_cell = {(tuple(want.xy(e)), e.name) for e in placed.values()}
+    ents = dict(placed)
     neighbours = []
     reach_of = {k: (A.entity_centre2(want, e, catalog), A.pole_reach(catalog, e.name))
-                for k, e in laid.items()}
+                for k, e in placed.items()}
     if rl is not None:
         for rk, re_ in sorted(rl.entities.items(), key=lambda kv: A.natkey(kv[0])):
             if not A.is_pole(catalog, re_.name):
@@ -141,14 +141,14 @@ def paste_set(layout, laying, reading, catalog, *, at=(0, 0, 0)):
         if w.colour != "copper":
             continue
         ka, kb = split_end(w.a)[0], split_end(w.b)[0]
-        if ka in laid or kb in laid:
+        if ka in placed or kb in placed:
             for k in (ka, kb):
                 if k not in ents and k in want.entities:
                     ents[k] = want.entities[k]          # a switch the wire reaches
             listed = set(ents)
         if ka in listed and kb in listed:
             rows.append(w)
-    return PasteSet(tuple(laid), ents, tuple(neighbours), sort_wires(rows))
+    return PasteSet(tuple(placed), ents, tuple(neighbours), sort_wires(rows))
 
 
 def extra_wires(layout, reading, catalog) -> tuple:

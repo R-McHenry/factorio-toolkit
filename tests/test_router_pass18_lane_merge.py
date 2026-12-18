@@ -3,7 +3,7 @@
 bay-ldsbay's two copper furnace lines (18.4 and 14.5/s of plates, each on one lane of its belt)
 into one plate net asked 27.8/s. Joined as one net the carried router side-loads both onto one
 lane. Where choosing lanes is in the effort and the lines fit a lane each of the tier the script
-names, the net is laid as a lane pair of two nets of the same item (``lanes._driver_lanes``).
+names, the net is placed as a lane pair of two nets of the same item (``lanes._driver_lanes``).
 Pass 44 (card 0026): the tier is the one the script names, never picked by the lane need; the
 script that names express gets express belts, and a named tier whose lane cannot hold a line
 is judged short.

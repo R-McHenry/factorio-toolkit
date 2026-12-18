@@ -37,7 +37,7 @@ for k, v in pairs(st) do ss = ss .. k .. '=' .. v .. ' ' end
 rcon.print(ss .. '|' .. table.concat(out, ' ') .. '|' .. table.concat(belts, ' '))
 """
 with Oracle(research=research) as o:
-    p = o.place(layout, design=d, table=t)
+    p = o.paste(layout, design=d, table=t)
     seen = set()
     for r in t.rows:
         if (r.port, r.role) in seen: continue

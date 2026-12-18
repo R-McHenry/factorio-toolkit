@@ -19,7 +19,7 @@ def in_unit(key, unit):
 
 def port_flows(flat, model):
     """{(port key, item): items/s} through every sealed module's port at V1's nominal rates,
-    from the netlist alone (so the figure is the same whatever is laid, inside or out): each
+    from the netlist alone (so the figure is the same whatever is placed, inside or out): each
     net's item is conserved (what its drivers put on is what its consumers take), a machine
     makes and takes at its nominal utilization, and a port is the one unknown two nets share,
     so the ports are found from the nets that have one unknown left. INF where no net pins a

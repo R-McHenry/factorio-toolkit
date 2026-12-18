@@ -42,7 +42,7 @@ def oracle_with(design, table, conns):
     p = SimpleNamespace(by_port={(c.port, c.role): [c] for c in conns},
                         connections={c.name: c for c in conns}, resolved=(design, table),
                         findings=(), roles={})
-    o.placements = [p]
+    o.pastes = [p]
     return o, p
 
 

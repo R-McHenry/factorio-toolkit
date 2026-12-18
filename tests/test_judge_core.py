@@ -1,7 +1,7 @@
-"""The judge on small hand-laid layouts (SPEC part 6 J1-J7, part 5 A4-A8, part 4 N3, part 13 F1).
+"""The judge on small hand-placed layouts (SPEC part 6 J1-J7, part 5 A4-A8, part 4 N3, part 13 F1).
 
 Each design is a few chests (``tests/_judgekit.HEAD``: ``Src`` and ``Dst``, one chest with one
-item port on its cell); the route pieces are laid by hand, as the router would lay them, so each
+item port on its cell); the route pieces are placed by hand, as the router would place them, so each
 test holds one thing the judge must see. Directions: an inserter faces the side it picks from.
 """
 import os
@@ -153,7 +153,7 @@ net m: c.take rate=0.5/s -> e.fill rate=0.5/s
         j = judge(d, lay(standing(d), LINE + m + ["~n/x inserter 6,1 N net=n"]))
         self.assertTrue(codes(j, "leak"), j.lines)
 
-    def test_J2_J6_a_net_with_nothing_laid_is_a_row_and_a_finding_never_raised(self):
+    def test_J2_J6_a_net_with_nothing_placed_is_a_row_and_a_finding_never_raised(self):
         d = one()
         j = judge(d, standing(d))
         n = j.of("n")

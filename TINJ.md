@@ -27,7 +27,7 @@ Built in the runner pass (each in `SPEC.md` at its id):
 
 - L5: a layout header `fkp NAME`, the version left out, reads as the current version.
 - K29, K30, K31: a plan line short of its words is refused with the action written out
-  (`fk.planner.plan.USAGE`), `place` and `turn` read `N` `E` `S` `W`, and a name the game does
+  (`fk.planner.plan.USAGE`), `paste NAME` and `turn` read `N` `E` `S` `W`, and a name the game does
   not have is refused as `nothing in the game is named 'X'`: by a play before anything runs
   (`check_names`), by a command before it asks for a game. `wire` and `cut` now name the entity
   at each end (`wire @X,Y NAME @X,Y NAME red`); written with cells alone they never worked.
@@ -56,7 +56,7 @@ Built in the runner pass (each in `SPEC.md` at its id):
   a served installation's `--help` leaves out `--folder` and `--sim`.
 - Q3: `fk.api.join_standing(layout, reading)` -> `(layout, poles, roboports)`: the poles
   (with their copper wires) and roboports a reading shows standing, in a build's layout, for
-  `cover_power(standing=)` and `cover_robots(standing=)`. thought-injector's examples carried
+  `place_poles(standing=)` and `place_roboports(standing=)`. thought-injector's examples carried
   this as a helper of their own (`ground.py`), which is gone. `fk help build` shows it.
 - X2 also: an area that starts below zero (`fk inspect -22,18,-18,22`) is read as the area;
   argparse took it for an option.

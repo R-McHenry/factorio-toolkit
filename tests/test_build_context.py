@@ -378,8 +378,8 @@ class DefaultBuild(Base):
         self.assertEqual(res.written, (self.out("s.fkp"),))
         self.assertEqual(lines[-1], "verdict: complete")
         names = [s[0] for s in res.steps]
-        for n in ("elaborate", "asks", "route", "judge", "lay_wires", "cover_robots",
-                  "cover_power", "checks", "write_layout"):
+        for n in ("elaborate", "asks", "route", "judge", "place_wires", "place_roboports",
+                  "place_poles", "checks", "write_layout"):
             self.assertIn(n, names)
 
     def test_B5_a_source_path_is_given_to_the_default_build_not_run_as_python(self):

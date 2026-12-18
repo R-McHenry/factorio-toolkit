@@ -183,7 +183,7 @@ def fuel_entries(fuel) -> tuple:
 
 
 def _check_fuels(name, row, entries):
-    """Every entry of a mixed fuel is a fuel the burner takes, or a set name that covers one."""
+    """Every entry of a mixed fuel is a fuel the burner takes, or a set name that includes one."""
     takes = tuple(row.get("fuel_categories") or ())
     for e in entries:
         if _sets.is_set(e):
@@ -192,7 +192,7 @@ def _check_fuels(name, row, entries):
             except ValueError as err:
                 raise ValueError(f"{name} fuel={e}: {err}") from None
             if not any(_sets.covers(e, f) for f in burner_fuels(name, row)):
-                raise ValueError(f"{name} fuel={e}: it covers no fuel {name} burns "
+                raise ValueError(f"{name} fuel={e}: it includes no fuel {name} burns "
                                  f"({', '.join(takes)})")
         else:
             _fuel_use(name, row, e, 1.0)                # raises for a thing that is no fuel

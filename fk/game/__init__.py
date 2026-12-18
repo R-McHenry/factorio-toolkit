@@ -11,9 +11,9 @@
                 (X2, X5, X6)
 - ``compare``   the three lists of a comparison, and resolving each difference either way
                 (X7-X9)
-- ``write``     the paste, removal, direct placement, the named free actions, generic Lua
-                (X10-X16, W1)
-- ``record``    the one record of what the toolkit's writes laid in a game (X17)
+- ``write``     the paste of a layout and of one entity, removal, the named free actions,
+                generic Lua (X10-X16, W1)
+- ``record``    the one record of what the toolkit's writes pasted in a game (X17)
 - ``lua/``      the Lua each call sends
 
 A game is written only by the paste and the named calls of ``write`` (W1). No write registers a

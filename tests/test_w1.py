@@ -30,9 +30,9 @@ WRITES = re.compile(r"create_entity|order_deconstruction|cancel_deconstruction|o
                     r"set_tiles\(|\.direction\s*=|(?<!gwrite)\.set_recipe\(")
 
 #: where world-changing Lua may stand: the write module and the Lua it sends
-ALLOWED = {"game/write.py", "game/lua/paste.lua", "game/lua/remove.lua", "game/lua/place.lua",
-           "game/lua/edit.lua", "game/lua/carry.lua", "game/lua/research.lua",
-           "game/lua/foundation.lua"}
+ALLOWED = {"game/write.py", "game/lua/paste.lua", "game/lua/remove.lua",
+           "game/lua/paste_entity.lua", "game/lua/edit.lua", "game/lua/carry.lua",
+           "game/lua/research.lua", "game/lua/foundation.lua"}
 #: Lua files of the library, run only by the generic Lua call (X14: `game --file`, the kickoff),
 #: which W1 names: the kit, the spider's calls, the platform's calls
 X14_FILES = ("library/kit/", "library/spider.lua", "library/platform.lua")

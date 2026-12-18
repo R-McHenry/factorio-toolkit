@@ -1,7 +1,7 @@
 """A net the player's pieces carry, routed without a plan (pass 65; S2): ``route`` given no
 ``plan`` reads a net only the player's pieces stand for as it stands, by the same test
-``plan_routes`` makes, and lays nothing for it where they carry it; a net whose toolkit route
-stands is laid fresh as before (reuse of the toolkit's routes is the plan's alone). No game."""
+``plan_routes`` makes, and places nothing for it where they carry it; a net whose toolkit route
+stands is placed fresh as before (reuse of the toolkit's routes is the plan's alone). No game."""
 import unittest
 
 from fk.router import standing as st
@@ -38,17 +38,17 @@ class Unplanned(unittest.TestCase):
         r = route(d, d.layout, t)
         (rec,) = r.routes
         self.assertEqual(rec.state, ROUTED, rec)
-        self.assertIn("carried as it stands, nothing laid", rec.reason)
+        self.assertIn("carried as it stands, nothing placed", rec.reason)
         self.assertEqual([k for k in r.layout.entities if k.startswith("~")], [])
         self.assertTrue(judge(d, r.layout, t, routed=r).verdict.complete)
 
-    def test_S2_a_net_whose_toolkit_route_stands_is_laid_fresh_without_a_plan(self):
+    def test_S2_a_net_whose_toolkit_route_stands_is_placed_fresh_without_a_plan(self):
         d = design(OPEN, head=False)
         t = asks(d)
         first = route(d, d.layout, t)
         self.assertEqual(first.of("n").state, ROUTED, first.lines)
-        laid = [e for e in first.layout.route_of("n") if e.owned_by != "player"]
-        self.assertTrue(laid)
+        placed = [e for e in first.layout.route_of("n") if e.owned_by != "player"]
+        self.assertTrue(placed)
         p = st.direct_plan(d, first.layout, t, Options(), (), cat(), unit="",
                            judge_for=lambda lay: _judge_for(d, lay, t, cat(), True))
         self.assertEqual(p.word("n"), st.FRESH)

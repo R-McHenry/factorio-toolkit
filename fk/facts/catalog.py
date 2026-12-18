@@ -366,7 +366,7 @@ class Catalog:
         lo_x, hi_x = sorted((ax, bx))
         lo_y, hi_y = sorted((ay, by))
         eps = 1e-6
-        # the game's area round the game position -> the cells it covers (the boundary, G7)
+        # the game's area round the game position -> the cells it occupies (the boundary, G7)
         xs = range(math.floor(float(x) + lo_x + eps),  # scan: game boundary
                    math.ceil(float(x) + hi_x - eps))  # scan: game boundary
         ys = range(math.floor(float(y) + lo_y + eps),  # scan: game boundary
@@ -495,8 +495,8 @@ class Catalog:
         return _quality.base(name) in railtiles.RAIL_TILES
 
     def cells(self, name, cell, d=None) -> set[tuple[int, int]]:
-        """The cells an entity of ``name`` covers: its origin ``cell`` (G11), its direction
-        (None reads as north). A rail piece (not covered by the spec) is recorded by the cell
+        """The cells an entity of ``name`` occupies: its origin ``cell`` (G11), its direction
+        (None reads as north). A rail piece (not in the spec) is recorded by the cell
         of its game position and takes the cells measured for its direction."""
         memo = self.__dict__.setdefault("_cells_memo", {})
         key = (name, d)
@@ -512,7 +512,7 @@ class Catalog:
         return {(x + dx, y + dy) for dx, dy in shape}
 
     def box(self, name, cell, d=None) -> tuple:
-        """The box an entity covers, its first and last cells."""
+        """The box an entity occupies, its first and last cells."""
         if self.is_rail(name):
             cs = self.cells(name, cell, d)
             return (min(c[0] for c in cs), min(c[1] for c in cs),
@@ -520,7 +520,7 @@ class Catalog:
         return _cells.footprint(cell, self.size(name), self._facing(name, d))
 
     def _facing(self, name, d):
-        """The direction an entity's footprint turns by. A one-cell entity covers its cell
+        """The direction an entity's footprint turns by. A one-cell entity occupies its cell
         whichever way it faces, the directions between the compass points included (a rail
         signal)."""
         return None if self.size(name) == (1, 1) else d

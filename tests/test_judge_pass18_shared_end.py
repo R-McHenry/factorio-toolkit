@@ -4,7 +4,7 @@ router pass 18).
 The oddity of the filtered-pick design: a design's port named as the driver of net ``fe`` (into
 an iron furnace) and of net ``cu`` (into a chest). The two nets meet at the port, so they are one
 joined net; every port named twice was read as the place two parts meet, so the joined net had
-no driver: the router laid nothing ("no driver end of the net could be placed") and the judge said
+no driver: the router placed nothing ("no driver end of the net could be placed") and the judge said
 ``net cu: short: f1.feed asked 0.312 can carry 0`` (the furnace's row is the joined net's, under
 its name, J7). A port is where parts meet only where it is a driver in one and a consumer in
 another, or seen from both sides of its module (``flat.meeting_ports``); named by two parts in one
@@ -86,7 +86,7 @@ class TwoLanes(unittest.TestCase):
     def test_N1_the_two_lanes_are_two_nets(self):
         self.assertNotEqual(self.d.nets["fe"].joined or "fe", self.d.nets["cu"].joined or "cu")
 
-    def test_N1_the_pair_is_laid_and_both_consumers_are_met(self):
+    def test_N1_the_pair_is_placed_and_both_consumers_are_met(self):
         self.assertTrue(self.j.verdict.complete, self.j.lines)
         rows = {r.port: r for r in self.j.rows}
         self.assertGreaterEqual(rows["f1.feed"].got, 0.3125 * 0.99)

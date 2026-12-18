@@ -220,7 +220,7 @@ def _num(v):
 # -- one entity ------------------------------------------------------------------------------------
 
 def entity_json(layout: Layout, catalog, e: Entity, number: int, *, reset: bool = True) -> dict:
-    """One entity as the blueprint entity a paste lays."""
+    """One entity as the blueprint entity a paste places."""
     if not catalog.has_entity(e.name):
         raise CodecError(f"{e.key}: unknown entity {e.name}")
     d = layout.dir(e)

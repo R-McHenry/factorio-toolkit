@@ -9,7 +9,7 @@ __all__ = ["RouteRec", "UnitRec", "Routed", "ROUTED", "KEPT", "GROWN", "HELD", "
            "UNFINISHED"]
 
 #: what became of a net in one call
-ROUTED = "routed"            # laid fresh
+ROUTED = "routed"            # placed fresh
 KEPT = "kept"                # the standing route still satisfies the net (S2)
 GROWN = "grown"              # the standing route was completed (S2, S4, N6)
 HELD = "held"                # the player's whole route, checked and left (S5)
@@ -29,7 +29,7 @@ class RouteRec:
     riders: tuple = ()              # the nets that ride its belt
     cost: float | None = None       # the route's cost, the same under every turn (G26)
     work: int = 0                   # work units spent (U5)
-    reason: str = ""                # why it failed or was laid again
+    reason: str = ""                # why it failed or was placed again
     edges: tuple = ()               # ((port path, Edge), ...): the edges chosen for unpinned ports (G14)
     posed: bool = True              # False: the net never reached the search (its ends could not
                                     # be made), so no setting would change it (J3)
@@ -52,7 +52,7 @@ class UnitRec:
 @dataclass(frozen=True)
 class Routed(Result):
     """The layout with its routes, and what was done for each net and unit."""
-    layout: object = None           # fk.layout.Layout: the input layout with the routes laid
+    layout: object = None           # fk.layout.Layout: the input layout with the routes placed
     routes: tuple = ()              # (RouteRec, ...), by net
     units: tuple = ()               # (UnitRec, ...), innermost first
     finished: bool = True           # False when a stop request or a limit ended it early (U5, B6)

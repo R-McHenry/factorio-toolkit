@@ -4,10 +4,10 @@ A cover is the entities that serve others across an area rather than along a rou
 
 - ``areas``    supply, logistic, construction and effect areas, wire reaches, and the tests of
                "in the area" (Q4, Q9, G6)
-- ``spots``    where a cover tool may put an entity: free cells, off the cells to stay off (Z5)
-- ``power``    ``cover_power`` and ``check_power`` (Q1, Q6, Q12, M31)
-- ``robots``   ``cover_robots`` and ``check_robots`` (Q1, Q5, Q7, Y12)
-- ``beacons``  ``cover_beacons`` and ``check_beacons`` (Q1, Q8)
+- ``spots``    where a cover tool may place an entity: free cells, off the cells to stay off (Z5)
+- ``power``    ``place_poles`` and ``check_power`` (Q1, Q6, Q12, M31)
+- ``robots``   ``place_roboports`` and ``check_robots`` (Q1, Q5, Q7, Y12)
+- ``beacons``  ``place_beacons`` and ``check_beacons`` (Q1, Q8)
 - ``standing`` ``join_standing``: a reading's poles and roboports in a layout, to pass in as
                standing (Q3, X1)
 - ``result``   ``Cover``: a layout holding only the cover's own entities, with its findings
@@ -19,13 +19,13 @@ it reads no committed layout and keeps nothing from an earlier build; an entity 
 to stay is passed in as standing. It reports what it could not do and repairs nothing (Q10).
 """
 from .result import Cover
-from .power import cover_power, check_power
-from .robots import cover_robots, check_robots
-from .beacons import cover_beacons, check_beacons
+from .power import place_poles, check_power
+from .robots import place_roboports, check_robots
+from .beacons import place_beacons, check_beacons
 from .standing import join_standing
 
-__all__ = ["Cover", "cover_power", "check_power", "cover_robots", "check_robots",
-           "cover_beacons", "check_beacons", "join_standing"]
+__all__ = ["Cover", "place_poles", "check_power", "place_roboports", "check_robots",
+           "place_beacons", "check_beacons", "join_standing"]
 
 # TEST: Q2 a cover can be merged into a layout, written alone, changed, replaced by an earlier
 #       one, or dropped, and reaches a game only by a paste (X10, B3)

@@ -1,5 +1,5 @@
 """The judge on lanes, fluids, sushi nets and ends (SPEC F1 J1 two nets on one belt, N5, Q9, N8,
-N10, E1), on small hand-laid layouts (``tests/_judgekit``)."""
+N10, E1), on small hand-placed layouts (``tests/_judgekit``)."""
 import unittest
 
 from fk.facts import rates

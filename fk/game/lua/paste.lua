@@ -3,10 +3,10 @@
 -- planner, K13) each ghost is revived at once, what stood in its way is destroyed and the item
 -- requests of the revived entities are put into them. Replies JSON {built, revived, failed,
 -- marked = [{n, x, y, d}], upgrading = [{n, x, y, d, to}], filled, ungenerated, err, and (R2)
--- refused = [{n, x, y, d}]: pieces the game laid no ghost for (as for a player) and not standing,
+-- refused = [{n, x, y, d}]: pieces the game pasted no ghost for (as for a player) and not standing,
 -- unbuilt (ghosts a free paste could not build), cliffs = [{x, y, o}] ordered out (destroyed
--- where free), landfill = [{n, x, y}] tile ghosts (laid where free)}. Not forced, a paste over any
--- chunk the game has not generated lays nothing and generates nothing: it replies {ungenerated,
+-- where free), landfill = [{n, x, y}] tile ghosts (pasted where free)}. Not forced, a paste over any
+-- chunk the game has not generated pastes nothing and generates nothing: it replies {ungenerated,
 -- chunks = [[cx, cy], ...], held = true} at once. The blueprint string may stand in storage for
 -- the length of this one command (a long string travels in pieces) and is cleared before it ends
 -- (X15).
@@ -19,7 +19,7 @@ local function say() rcon.print(helpers.table_to_json(res)) end
 if not s or not f then res.err = 'no surface or force' storage.fk_bp = nil say() return end
 -- a paste builds only on generated ground (ghosts too), and a new lab surface has none. Forced, it
 -- generates exactly the chunks under the area, and a chunk still not generated after is counted
--- (R2); not forced, it lays nothing where any chunk under it is not generated (X10)
+-- (R2); not forced, it pastes nothing where any chunk under it is not generated (X10)
 local missing = {}
 for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
   for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
@@ -97,7 +97,7 @@ for _, g in pairs(ghosts) do
   end
 end
 -- what the paste marked for upgrade (an entity of the same group and box under one of its own:
--- the game lays no ghost there): {n, x, y, d, to}; where things are free it is done below
+-- the game pastes no ghost there): {n, x, y, d, to}; where things are free it is done below
 res.upgrading = {}
 for _, e in pairs(s.find_entities_filtered{area = AREA, to_be_upgraded = true}) do
   if e.valid and not (e.unit_number and before[e.unit_number]) then

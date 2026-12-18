@@ -4,7 +4,7 @@
 - ``viewer``   the viewer: a private game that shows no window and talks to no account or
                outside service, holding only the layout being drawn (V2)
 
-A picture is a report: no step takes one as input, so reuse does not cover pictures (V9).
+A picture is a report: no step takes one as input, so reuse does not apply to pictures (V9).
 """
 from .picture import Picture, picture
 

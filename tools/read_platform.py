@@ -9,7 +9,7 @@ generated. One RCON call per measurement, each well under five seconds, no handl
 What is read:
 
 - **tiles**: the foundation tile and the empty tile of a platform and their collision layers;
-  the cells of foundation the starter pack lays round the hub, relative to the hub's origin cell.
+  the cells of foundation the starter pack pastes round the hub, relative to the hub's origin cell.
 - **surface properties**: the platform surface's own (``get_property``), each planet's
   (``prototypes.space_location[..].surface_properties``) and each property's default.
 - **surface conditions**: every placeable entity's ``surface_conditions`` (property, min, max).
@@ -22,7 +22,7 @@ What is read:
 - **edge rules** of the thruster and the asteroid collector: the prototype's
   ``tile_buildability_rules`` turned into cells relative to the entity's origin cell per
   direction (cells whose tile must be foundation, cells whose tile must be empty space). Checked
-  per direction: the predicted pattern is laid with ``set_tiles`` (the rule's foundation cells
+  per direction: the predicted pattern is pasted with ``set_tiles`` (the rule's foundation cells
   foundation, every other cell of a window two cells wider empty), the entity must be allowed;
   then each cell of the window is flipped alone (foundation <-> empty) and the entity must be
   refused exactly when the cell is one of the rule's; the same with the window's margin
@@ -32,7 +32,7 @@ What is read:
   each stand facing north where their rule holds, on foundation joined to the hub's; foundation
   is then asked on the empty cell next to their foundation by the toolkit's own paste Lua
   (``fk/game/lua/foundation.lua``), once as a tile ghost (the hub given foundation, a control
-  ghost on a cell of no rule beside it, ``GHOST_TICKS`` run) and once laid at once (``FREE``,
+  ghost on a cell of no rule beside it, ``GHOST_TICKS`` run) and once pasted at once (``FREE``,
   the planner's way): recorded whether the entity still stands and what the cell holds.
 """
 from __future__ import annotations
@@ -131,7 +131,7 @@ local s = game.get_surface(a.surface)
 local F, E = a.found_tile, a.empty_tile
 local found = {}
 for _, c in ipairs(a.found) do found[c[1] .. ',' .. c[2]] = true end
-local function lay(margin)
+local function paste(margin)
   local t = {}
   for x = a.win[1], a.win[3] do for y = a.win[2], a.win[4] do
     local k = x .. ',' .. y
@@ -146,7 +146,7 @@ local function ok()
 end
 local res = {}
 for _, margin in ipairs({E, F}) do
-  lay(margin)
+  paste(margin)
   local r = {base = ok(), refused = {}}
   for x = a.win[1], a.win[3] do for y = a.win[2], a.win[4] do
     local was = s.get_tile(x, y).name
@@ -160,7 +160,7 @@ rcon.print(helpers.table_to_json(res))
 """
 
 
-# Foundation laid on a standing thruster's or collector's empty cells (Z9): the rigs stand on
+# Foundation pasted on a standing thruster's or collector's empty cells (Z9): the rigs stand on
 # foundation of their own, joined to the hub's by a bridge, each entity made where its rule holds;
 # the hub is given foundation to build ghosts from.
 RIG = r"""
@@ -206,12 +206,12 @@ GHOST_TICKS = 3600
 
 
 def measure_removal(g, surf, info, progress=print) -> dict:
-    """What laying foundation on a standing thruster's or asteroid collector's empty cells does,
+    """What pasting foundation on a standing thruster's or asteroid collector's empty cells does,
     in the game (Z9). Each entity stands facing north where its rule holds, on its own
     foundation joined to the hub's by a bridge; then foundation is asked on the empty cell next to
     its foundation by the toolkit's own paste Lua (``fk/game/lua/foundation.lua``): as a tile ghost
     the hub builds from what it holds (``FREE`` false, the hub given foundation, ``GHOST_TICKS``
-    run), and laid at once (``FREE`` true, the planner's way). -> {name: {"ghost": state,
+    run), and pasted at once (``FREE`` true, the planner's way). -> {name: {"ghost": state,
     "free": state}}, each state {"stands": the entity is still there, "tiles": the hit cell's tile
     after, "ghosts": tile ghosts left there, "paste": foundation.lua's reply}."""
     from fk.game import link
@@ -219,16 +219,16 @@ def measure_removal(g, surf, info, progress=print) -> dict:
     xs = [int(x) for x, _ in found]
     ys = [int(y) for _, y in found]
     xl, xr, ytop, ybot = min(xs), max(xs), min(ys), max(ys)
-    lay, rigs = set(), []
+    floor, rigs = set(), []
     # thrusters south of the hub, exhaust south; the bridge runs along their bodies' top row
     tf, te = (set(map(tuple, r)) for r in rule_cells(info["rules"]["thruster"],
                                                        tuple(info["sizes"]["thruster"][:2]), 0))
     ty0 = min(y for _, y in tf)
     for k, way in enumerate(("ghost", "free")):
         ox, oy = xl - 6 - 6 * k, ybot + 1 - ty0
-        lay |= {(ox + x, oy + y) for x, y in tf}
+        floor |= {(ox + x, oy + y) for x, y in tf}
         top = oy + ty0
-        lay |= {(x, top) for x in range(ox, xl + 1)}
+        floor |= {(x, top) for x in range(ox, xl + 1)}
         hit = min(((ox + x, oy + y) for x, y in te), key=lambda c: (c[1], c[0]))
         rigs.append({"name": "thruster", "way": way, "origin": (ox, oy), "hit": [list(hit)]})
     # collectors north of the hub, mouth north; a bridge column down to the hub's foundation
@@ -238,8 +238,8 @@ def measure_removal(g, surf, info, progress=print) -> dict:
     for k, way in enumerate(("ghost", "free")):
         ox = xl + 1 if k == 0 else xr - 1
         oy = ytop - 3 - cy1
-        lay |= {(ox + x, oy + y) for x, y in cf}
-        lay |= {(ox, y) for y in range(oy + cy1 + 1, ytop)}
+        floor |= {(ox + x, oy + y) for x, y in cf}
+        floor |= {(ox, y) for y in range(oy + cy1 + 1, ytop)}
         hit = max(((ox + x, oy + y) for x, y in ce if x == 0), key=lambda c: c[1])
         rigs.append({"name": "asteroid-collector", "way": way, "origin": (ox, oy),
                      "hit": [list(hit)]})
@@ -253,7 +253,7 @@ def measure_removal(g, surf, info, progress=print) -> dict:
         size = tuple(info["sizes"][r["name"]][:2])
         r["pos"] = list(C.centre_of(tuple(r["origin"]), size, 0))
         r["dir"] = 0
-    arg = {"surface": surf, "found_tile": FOUNDATION, "found": sorted(map(list, lay)),
+    arg = {"surface": surf, "found_tile": FOUNDATION, "found": sorted(map(list, floor)),
            "rigs": [{"name": r["name"], "pos": r["pos"], "dir": 0} for r in rigs
                     if r["origin"] is not None]}
     made = json.loads(g.lua(RIG % json.dumps(json.dumps(arg))).strip())
@@ -371,21 +371,21 @@ def measure(g, progress=print) -> dict:
 
 
 def outcome(state, control_built=True) -> str:
-    """One rig's reading as a word: ``removed`` (the entity is gone), ``laid`` (the foundation is
-    laid on its rule's cell and it still stands), ``refused`` (the cell stays empty space, the
+    """One rig's reading as a word: ``removed`` (the entity is gone), ``pasted`` (the foundation is
+    pasted on its rule's cell and it still stands), ``refused`` (the cell stays empty space, the
     entity stands; a ghost waits there unbuilt, while the control ghost was built), or
     ``unmeasured`` (a ghost waits, but so did the control: the hub built nothing)."""
     a = state["after"]
     if not a["stands"]:
         return "removed"
     if all(t == FOUNDATION for t in a["tiles"]):
-        return "laid"
+        return "pasted"
     return "refused" if control_built else "unmeasured"
 
 
 def over_rule_table(removal) -> dict:
     """``foundation_over_rule`` of ``platform.json``: for the thruster and the asteroid collector,
-    what foundation asked on a standing one's empty cell does, by tile ghost (``ghost``) and laid
+    what foundation asked on a standing one's empty cell does, by tile ghost (``ghost``) and pasted
     at once (``free``), with the readings."""
     control = removal["space-platform-hub"]["control"]["after"]
     built = all(t == FOUNDATION for t in control["tiles"])
@@ -437,9 +437,9 @@ def table(doc) -> dict:
                   "planet; every placeable entity's surface_conditions, checked with "
                   "can_place_entity (manual) on open foundation, on the lab surface and on empty "
                   "space; the thruster's and asteroid collector's tile_buildability_rules as "
-                  "cells per direction, checked by laying the predicted tiles and flipping each "
+                  "cells per direction, checked by pasting the predicted tiles and flipping each "
                   "cell of a window round them alone; foundation asked by the paste's Lua (tile ghost, and "
-                  "laid at once) on a standing thruster's and collector's empty cell",
+                  "pasted at once) on a standing thruster's and collector's empty cell",
         "tiles": {"foundation": FOUNDATION, "empty": EMPTY, "layers": info["tiles"]},
         "hub": {"name": "space-platform-hub", "size": list(hsize), "starter_foundation": starter},
         "properties": {"space-platform": plat,
@@ -467,7 +467,7 @@ def main(argv=None):
         print(n, {d: len(r["disagreements"]) for d, r in e["directions"].items()})
     for n in EDGE:
         r = doc["foundation_over_rule"][n]
-        print(f"foundation on a standing {n}'s empty cell: by ghost {r['ghost']}, laid at once "
+        print(f"foundation on a standing {n}'s empty cell: by ghost {r['ghost']}, pasted at once "
               f"{r['free']}")
     print(f"wrote {p}")
 

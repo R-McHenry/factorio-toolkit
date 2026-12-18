@@ -1,9 +1,9 @@
-"""The cells a cliff covers, as read from the game (``data/cliffs.json``, Z1).
+"""The cells a cliff occupies, as read from the game (``data/cliffs.json``, Z1).
 
 ``tools/read_cliffs.py`` creates every cliff prototype in each of its orientations in a private
 game and keeps the cells round it where the game refuses a 1x1 entity, relative to the cell the
 cliff's position falls in (G7: ``floor`` of each coordinate). The game snaps a cliff to a grid of
-whole steps, so the offsets hold wherever it stands. A cliff covers 4 to 14 cells (a crater's up
+whole steps, so the offsets hold wherever it stands. A cliff occupies 4 to 14 cells (a crater's up
 to 60), off its position's cell by up to 4 (a crater's 6), by orientation.
 
 Pure, stdlib only.
@@ -35,7 +35,7 @@ def load(path=None) -> dict:
 
 
 def cells(name, orientation, at) -> frozenset | None:
-    """The cells a cliff ``name`` in ``orientation`` whose position falls in cell ``at`` covers;
+    """The cells a cliff ``name`` in ``orientation`` whose position falls in cell ``at`` occupies;
     None for a cliff or orientation the file does not hold."""
     row = (load().get(name) or {}).get(orientation)
     if row is None:
@@ -45,6 +45,6 @@ def cells(name, orientation, at) -> frozenset | None:
 
 
 def reach() -> int:
-    """How far, in cells, any cliff of the file covers from its position's cell (at least 1)."""
+    """How far, in cells, any cliff of the file occupies from its position's cell (at least 1)."""
     return max([1] + [max(abs(dx), abs(dy)) for o in load().values() for r in o.values()
                       for dx, dy in r["cells"]])

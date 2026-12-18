@@ -15,7 +15,7 @@ The packages, in the order data moves through a build:
 - ``fk.router``    routes for nets: the problem posed in cells, searched, read back (parts 4, 7, 8)
 - ``fk.judge``     what a route connects and carries; ends; the verdict (part 6)
 - ``fk.covers``    power poles, roboports, beacons (part 16)
-- ``fk.circuits``  signals, wires, laying wires, copper wires (part 19)
+- ``fk.circuits``  signals, wires, placing wires, copper wires (part 19)
 - ``fk.terrain``   the ground as data (part 20)
 - ``fk.build``     the steps, the run context, stores, patches, the default build (parts 9, 10)
 - ``fk.oracle``    a private game that tests a layout (O1-O7)

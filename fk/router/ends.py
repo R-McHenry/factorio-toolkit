@@ -117,13 +117,13 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
 
     A port two nets of the group meet at, where a module's own net (written inside the port's
     module) meets a net outside it and the player's belt stands on the port's inside cell, is a
-    place the player's belts carry the net through (a hand-laid balancer, a cell's own belt).
+    place the player's belts carry the net through (a hand-placed balancer, a cell's own belt).
     There the group is cut: the nets outside are routed to that belt (an end each side), the
     nets inside are left to the player's belts. The cut is made only when every part inside is
     carried whole by the player's belts: each of its consumers' belts is reached from a belt
     where items come in, and each driver's belt reaches a belt where they leave. The first
     component keeps the group's name; the others are ``<group>:p<k>``."""
-    # TEST: N1 S3 a hand-laid balancer between the design's ends: the router lays only the belts
+    # TEST: N1 S3 a hand-placed balancer between the design's ends: the router places only the belts
     #       from each end to the balancer's ports, and the net flows through its belts
     from ..judge import flat as fl
     nets = [design.nets[p] for p in g.parts if p in design.nets]
@@ -233,7 +233,7 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
             # own hands take from that line) are no ends of the part; where every other end lacks
             # only the hand, the part is those hands, each from the line
             # TEST: S3 M16 tests/test_p59_hand_standing_line.py one hand from the module's own
-            #       belt into the machine beside it, nothing else laid
+            #       belt into the machine beside it, nothing else placed
             ends = []
             missing = [c for c in own if not g.fluid and _hand_missing(graph, layout, cellsets, c)]
             rest = [c for c in own if c not in missing]
@@ -257,7 +257,7 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
         out.append((ms, tuple(conns), inside))
     if not carried_inside or not out:
         return [(g.name, g)]
-    # the parts outside first: the first part keeps the group's name and is the one laid as a
+    # the parts outside first: the first part keeps the group's name and is the one placed as a
     # lane pair (F1); an inside part is a hand from the player's belt
     out = [(ms, conns) for ms, conns, _inside in sorted(out, key=lambda r: r[2])]
     # A3 A5: each part is sized by what its own nets carry, not by the whole joined net
@@ -285,10 +285,10 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
     A port two nets of the group meet at, a net written inside the port's module on one side and
     one outside it on the other, the module stating its area, and nothing standing on the port's
     inside cell (where the player's belt stands, ``_split`` cuts instead), is where the inside
-    nets end and the outside ones begin. Each side is laid as its own part: the inside one held
+    nets end and the outside ones begin. Each side is placed as its own part: the inside one held
     to the module's area (its scope is the module), each meeting the other at the port's edge as
     at any edge port. A part all of whose ends kiss (a design's input port on the module's input
-    edge) is carried by the crossing and laid nothing. Each part keeps its own nets' reach and
+    edge) is carried by the crossing and placed nothing. Each part keeps its own nets' reach and
     is sized by its own nets (``standing.sizes``). The first part keeps the group's name; the
     others are ``<group>:p<k>``.
 
@@ -301,13 +301,13 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
 
     M14 (card 0032): a module that states an area is shut both ways, so the cut is made at
     every such port, whether or not the inside stands, but where the script names the group's
-    outer nets in ``options.cross`` for that module (they may lay through its box: the group is
-    laid whole there, as before). An inside part that ends at the edge port of a module inside
+    outer nets in ``options.cross`` for that module (they may place through its box: the group is
+    placed whole there, as before). An inside part that ends at the edge port of a module inside
     it (an end of this part already, ``_split``'s belt end, or a port cut here too) is cut as
     any other."""
-    # TEST: I1 M13 tests/test_router_p40_bus_parts.py a joined net's inside part is laid
+    # TEST: I1 M13 tests/test_router_p40_bus_parts.py a joined net's inside part is placed
     #       inside its module's box, or fails saying it does not fit
-    # TEST: M14 tests/test_router_p46_shut_box.py an outer leg ends at the module's port and lays
+    # TEST: M14 tests/test_router_p46_shut_box.py an outer leg ends at the module's port and places
     #       nothing inside its box; with ``cross`` named it may
     from ..judge import flat as fl
     nets = [design.nets[p] for p in g.parts if p in design.nets]
@@ -374,7 +374,7 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
     # an inside part reaching the edge port of a module inside it that states an area of its own
     # (its own cut, not made here)
     # TEST: M14 tests/test_router_p43_module_area.py a module with a machine inside: its net is
-    #       laid inside its area and meets the outside at the port, or says it does not fit
+    #       placed inside its area and meets the outside at the port, or says it does not fit
     ends_here = {c.port for c in g.conns}
     for p in cut:
         port = design.ports[p]
@@ -399,7 +399,7 @@ def _cut_modules(design, table, layout, g, cellsets, own=frozenset(), info=None,
                             # in that module's box, whose nets it carries)
                             continue
                         # B9 (pass 44): the inside stands at its port: it may be kept whole
-                        # (``problem.pose``); laid again, the group is laid whole as before
+                        # (``problem.pose``); placed again, the group is placed whole as before
                         nested.add(find(n.path))
     out = []
     for root in sorted(comps, key=lambda r: min(n.path for n in comps[r])):
@@ -439,7 +439,7 @@ def _line_end(graph, layout, cellsets, fc, ent, own):
     """The end of a module's inside part at the player's belt line through its edge port
     (``_split``): ``fc`` (the port as the inside net reads it) moved onto the belt of the line
     from the port (downstream for items coming in, upstream for items going out) nearest the
-    part's own ends, as a machine the router lays a hand at. None when there is no such belt."""
+    part's own ends, as a machine the router places a hand at. None when there is no such belt."""
     line = _closure(graph, {ent.key}, fc.role == DRIVER)
     pts = [x for c in own for x in c.cells]
     for c in own:
@@ -610,8 +610,8 @@ def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
                 ends = own or [k for k in ends if not line(k) & theirs] or ends
             # N1 S3 (pass 44, card 0030): a player's hand taking from a belt line that passes
             # only another net's ports (the machine's other ingredient) is no way into the
-            # machine for this net: the router lays its own hand
-            # TEST: N1 S3 tests/test_router_p44_hand_other_belt.py iron is not laid onto the
+            # machine for this net: the router places its own hand
+            # TEST: N1 S3 tests/test_router_p44_hand_other_belt.py iron is not placed onto the
             #       gear belt a player's hand takes from
             ends = [k for k in ends if line(k) & mine or not line(k) & theirs]
             if not ends:
@@ -759,7 +759,7 @@ def _module_piece(layout, cat, ent, module):
 
 def _connector(flat, lay, layout, c, cell, side, fluid=None):
     """A belt end at an edge port (M16, pass 55): the port's edge as a ``Connector``, taking no
-    tile on either side. The net's route on this side lays up to its own cell by the edge (the
+    tile on either side. The net's route on this side places up to its own cell by the edge (the
     port's inside cell seen from inside the module, the cell across seen from outside): its
     last belt there points across the edge, or its first belt there is fed across. Whatever
     stands across the edge is not read: the far side is that side's own route, or nothing (the
@@ -893,7 +893,7 @@ def _pipe_end(flat, lay, layout, pipe, h, g):
 def _own_seed(e, net):
     """A seed of net ``net`` as the search reads it (S3, S4, H4): a shared belt names its
     lanes ``rider|host``, which the search takes for a lane pair's own belt, not the
-    net's, and lays the net again beside its seeds. Handed over named by the net alone, the
+    net's, and places the net again beside its seeds. Handed over named by the net alone, the
     route grows from them; the player's piece comes back as it stood (``answer.read``)."""
     # TEST: H4 S3 tests/test_router_pass18_h4_seeds.py
     v = e.attrs.get("net")
@@ -984,8 +984,8 @@ def _misaligned(conns, fluid=False) -> list:
     line up (M16, pass 55; the owner: "Alignment is only neccesary in the 0 tile gap case"): a
     driver and a consumer of the part on one edge kiss when the items cross it the way the
     consumer takes them on the lanes the driver gives (``judge.flat.kissing``, and the part is
-    carried with nothing laid); otherwise there is no cell to lay anything on and the part is
-    refused, naming both ports. With one cell or more between two ports the route is laid
+    carried with nothing placed); otherwise there is no cell to place anything on and the part is
+    refused, naming both ports. With one cell or more between two ports the route is placed
     whatever their lining up."""
     # TEST: M16 tests/test_router_p55_connector.py two ports on one edge facing the same way
     #       are refused naming both
@@ -1003,7 +1003,7 @@ def _misaligned(conns, fluid=False) -> list:
         if d and k and fl.kissing(cs) != set(range(len(cs))):
             out.append(f"{', '.join(d)} and {', '.join(k)} meet on one edge with no cell between "
                        "them and do not line up (the items do not cross it the way the consumer "
-                       "takes them, or their lanes differ): nothing can be laid there (M16)")
+                       "takes them, or their lanes differ): nothing can be placed there (M16)")
     return out
 
 

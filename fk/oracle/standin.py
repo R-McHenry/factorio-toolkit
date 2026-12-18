@@ -86,7 +86,7 @@ def lua_items(items) -> str:
 
 def lua_area(box) -> str:
     """A box of cells (first and last) -> the game's area as a Lua table: the corners of the
-    tiles it covers, the far one just past its last cell."""
+    tiles it holds, the far one just past its last cell."""
     x0, y0 = boundary.tile_of((box[0], box[1]))
     x1, y1 = boundary.tile_of((box[2] + 1, box[3] + 1))
     return f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}"
@@ -578,8 +578,8 @@ STANDIN_AMOUNT = 10_000_000
 
 
 def lua_ground(rows) -> str:
-    """Lay resources: ``rows`` are ``(name, x, y, amount)``, one resource entity on each cell's
-    centre; any resource already on a cell is replaced. Prints ``<laid> <refused>``; a name the
+    """Paste resources: ``rows`` are ``(name, x, y, amount)``, one resource entity on each cell's
+    centre; any resource already on a cell is replaced. Prints ``<pasted> <refused>``; a name the
     game has no resource of is refused."""
     flat = ",".join(f"{{{lua_q(n)},{int(x)},{int(y)},{int(a)}}}" for n, x, y, a in rows)
     return f"""
@@ -745,13 +745,13 @@ def pos(catalog, u: Unit) -> str:
     return f"{{{x}, {y}}}"
 
 
-def origin_on(catalog, name, d, covered):
-    """The origin cell at which ``name`` facing ``d`` covers exactly the cells ``covered``."""
-    covered = set(covered)
-    for c in sorted(covered):
-        if catalog.cells(name, c, d) == covered:
+def origin_on(catalog, name, d, occupied):
+    """The origin cell at which ``name`` facing ``d`` occupies exactly the cells ``occupied``."""
+    occupied = set(occupied)
+    for c in sorted(occupied):
+        if catalog.cells(name, c, d) == occupied:
             return c
-    raise ValueError(f"a {name} facing {d} does not cover {sorted(covered)}")
+    raise ValueError(f"a {name} facing {d} does not occupy {sorted(occupied)}")
 
 
 def _add(c, s, k=1):
@@ -768,7 +768,7 @@ def end_plan(catalog, cell, side, role, lane=None, belt="transport-belt") -> dic
     ``role``: ``driver`` (items come in over the edge) or ``consumer`` (items go out over it).
     ``lane`` ``L`` or ``R`` (a driver only): the items go on that lane alone: a belt on the
     outside cell and a chest in line behind it (the left lane's one cell further out, the
-    right's two), fed by the scenario's lane feed. -> {``tiles``: every cell the stand-in covers,
+    right's two), fed by the scenario's lane feed. -> {``tiles``: every cell the stand-in occupies,
     ``chest``: its Unit, ``loader``: its Unit or None, ``ltype``, ``belt``: a Unit or None,
     ``line``: the transport line a lane feed fills, ``d``: the flow's direction}. Every cell the
     stand-in needs lies straight out from the port: the outside cell and the two after it."""

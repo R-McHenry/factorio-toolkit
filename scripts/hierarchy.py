@@ -1,7 +1,7 @@
 """Hierarchical routing from a build script (B9, S2, J7; the recipe pass 44 left in a test).
 
 Route each distinct module kind once, alone in its own frame (``route_module``); paste its
-routes at every copy of it, at the copy's place and turn (``paste_routes``); then route the top
+routes at every copy of it, at the copy's place and turn (``place_routes``); then route the top
 level, which keeps the pasted pieces as standing and ends its outer legs at the modules' ports.
 Uses only ``fk.api`` (B18).
 
@@ -22,7 +22,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fk.api import Options, asks, elaborate, paste_routes, route, route_module, standing_layout
+from fk.api import Options, asks, elaborate, place_routes, route, route_module, standing_layout
 
 from scripts._common import is_piece, params_dict
 
@@ -62,7 +62,7 @@ def copies_to_route(design, kinds=None) -> dict:
 
 def route_hierarchy(source, *, options: Options = Options(), kinds=None, committed=None,
                     params=None) -> Hierarchy:
-    """The ten-line recipe: route each distinct module kind alone, paste at each copy, route the
+    """The ten-line recipe: route each distinct module kind alone, place at each copy, route the
     top (B9). ``committed``: a layout routed before (S2) the top level starts from."""
     # TEST: B9 tests/test_router_p44_hierarchy.py the verdict agrees with the flat route and every
     #       inside piece of every copy is the pasted one
@@ -75,7 +75,7 @@ def route_hierarchy(source, *, options: Options = Options(), kinds=None, committ
         key = (kind, repr(ps))
         if key not in alone:
             alone[key] = route_module(source, kind, params_dict(ps), options=options)
-        base = paste_routes(base, alone[key].layout, d, path)
+        base = place_routes(base, alone[key].layout, d, path)
     pasted = sum(1 for k in base.entities if is_piece(k)) - before
     r = route(d, base, t, options=options)
     return Hierarchy(d, t, r, alone, {p: (k, repr(ps)) for p, (k, ps) in copies.items()}, pasted)

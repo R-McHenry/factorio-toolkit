@@ -140,7 +140,7 @@ rcon.print('ok')""")
         self.assertEqual(rec.intervals[-1].tick, rec.ended)
 
     def test_X1_a_ghost_over_an_ordered_out_belt_reads_as_both(self):
-        """A quarter turn pasted with ghosts lays a ghost and orders the old belt out; both carry
+        """A quarter turn pasted with ghosts pastes a ghost and orders the old belt out; both carry
         the key ~iron/b1 (the story's defect: the reading raised "duplicate key")."""
         from fk.game import write as gwrite
         a = layout("ta", ("~iron/b1", "transport-belt", 50, 5, 4, ()))
@@ -238,12 +238,12 @@ rcon.print('ok')""")
 
 
 def beaconed(name, cat):
-    """An assembling machine 2 with one beacon laid by the beacon cover, holding two speed
+    """An assembling machine 2 with one beacon placed by the beacon cover, holding two speed
     modules (the cover's ``items``, M38)."""
-    from fk.covers import cover_beacons
+    from fk.covers import place_beacons
     gear = (("recipe", "iron-gear-wheel"),)
     base = layout(name, ("s/m", "assembling-machine-2", 0, 0, None, gear))
-    cov = cover_beacons(base, {"s/m": 1}, modules=("speed-module", "speed-module"), catalog=cat)
+    cov = place_beacons(base, {"s/m": 1}, modules=("speed-module", "speed-module"), catalog=cat)
     return base.with_entities(add=cov.layout.entities.values()), cov
 
 

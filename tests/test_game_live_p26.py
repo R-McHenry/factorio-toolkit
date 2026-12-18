@@ -12,7 +12,7 @@ poles after a write (Y15, Y16).
   turns; and the entity the game built has a connection there for every box its recipe uses.
 - Y15: the same save with the same actions gives the same wires, and nothing changes them while
   time runs. Y16: a pole that dies and is rebuilt from its ghost keeps its wires; a pole lost
-  with no ghost is laid again by the same paste, with its wires.
+  with no ghost is pasted again by the same paste, with its wires.
 
 Skipped unless env ``FK_FACTORIO`` names the game's executable and ``FK_LIVE=1``. One server for
 the module, in a folder ``tests26-live-*`` under ``C:\\fk\\.game``, stopped in ``tearDownClass``.
@@ -178,7 +178,7 @@ rcon.print(helpers.table_to_json(out))""")
 
     def ground(self, y):
         """The chunks around row ``y`` generated (a real map's ground under a paste) and iron ore
-        laid under the drill of :meth:`m38_design`."""
+        pasted under the drill of :meth:`m38_design`."""
         k = [m for m, *_ in self.M38].index("D")
         self.game.lua(f"""
 local s = game.get_surface('lab')
@@ -245,10 +245,10 @@ rcon.print(helpers.table_to_json(out))""")
             self.assertEqual(sorted(tuple(p) for p in row[0]["plan"]),
                              sorted((n, inv, i) for i, n in enumerate(want)), m)
 
-    def test_X10_R2_a_ghost_paste_onto_ungenerated_ground_lays_its_ghosts(self):
+    def test_X10_R2_a_ghost_paste_onto_ungenerated_ground_pastes_its_ghosts(self):
         """X10, R2: a forced ghost paste of an assembler onto ground the game has not generated
-        (row 5000) lays its ghost: the paste asks the game for the chunks under it, as a free
-        paste does (fix pass 28; before, it laid nothing and said nothing). The result names no
+        (row 5000) pastes its ghost: the paste asks the game for the chunks under it, as a free
+        paste does (fix pass 28; before, it pasted nothing and said nothing). The result names no
         fault. Not forced, see tests/test_game_live_p35.py."""
         des = self.design("x10-silent", 'module A box (-1, -1) (1, 1) {\n'
                           '  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, '
@@ -404,8 +404,8 @@ rcon.print(e and 'revived' or 'not revived')""").strip()
         self.assertEqual(out, "revived")
         self.assertEqual(self.copper(box), want)
 
-    def test_Y16_a_pole_lost_with_no_ghost_is_laid_again_by_the_same_paste_with_its_wires(self):
-        """Y16: the middle of three pasted poles is destroyed with no ghost; the same paste lays
+    def test_Y16_a_pole_lost_with_no_ghost_is_pasted_again_by_the_same_paste_with_its_wires(self):
+        """Y16: the middle of three pasted poles is destroyed with no ghost; the same paste pastes
         it again, with each of its layout wires."""
         lay = pole_layout("y16b", (0, 4, 8), 740)
         want = self.wires_wanted(lay)
@@ -420,7 +420,7 @@ rcon.print('ok')""")
         mid = (4, 740)
         self.assertEqual({w for w in got if mid in w}, {w for w in want if mid in w})
 
-    def test_Y13_Y16_after_the_pole_is_laid_again_the_wires_are_the_layouts_only(self):
+    def test_Y13_Y16_after_the_pole_is_pasted_again_the_wires_are_the_layouts_only(self):
         """Y13, Y16: after the pole lost with no ghost is pasted again, the game's copper wires are
         the layout's, no more: the game joined its neighbours when it was destroyed, and the
         paste cuts that wire (fix pass 28), saying so."""

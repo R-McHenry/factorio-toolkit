@@ -3,7 +3,7 @@
 - A part cut from a joined net is sized by its own nets (A3, A5): bus-4-hand's 12/s tap leg was
   sized by the joined net's 45/s ("width 6 (3 belts) ... each belt needs one of each") and
   refused at round 3.
-- A joined net crossing the edge of a module with a stated area is laid as its parts each side,
+- A joined net crossing the edge of a module with a stated area is placed as its parts each side,
   the inside one held to the module's area (I1, M13): bus-4-routed's own balancer stood one
   column outside the Bus4 box (x 5..10 for a box at x 6..11).
 - Pass 44 (card 0026): round 4 names red; the bus is complete in red there.
@@ -74,7 +74,7 @@ class ModuleArea(unittest.TestCase):
     def setUpClass(cls):
         cls.d, cls.t, cls.r, cls.j = routed("bus-4-routed", 3)
 
-    def test_I1_M13_the_bus_net_is_laid_inside_the_bus_box(self):
+    def test_I1_M13_the_bus_net_is_placed_inside_the_bus_box(self):
         lay = self.r.layout
         self.assertTrue(self.j.verdict.complete, self.j.lines)
         inside = [e for k, e in lay.entities.items() if k.startswith("~c0/p4.")]

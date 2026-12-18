@@ -6,7 +6,7 @@ What the game says, measured (2.1.27, Space Age):
 - A platform's ground is two tiles: ``space-platform-foundation`` (ground) and ``empty-space``.
   Nothing a factory is built of stands on empty space (every placeable entity was tried there;
   only the robots, which are not built, were allowed).
-- The starter pack lays the hub (8x8) and foundation one cell round it (10x10).
+- The starter pack pastes the hub (8x8) and foundation one cell round it (10x10).
 - **Surface conditions.** An entity may stand only where each of its ``surface_conditions``
   (property, min, max) holds for the surface's properties. The platform's are pressure 0,
   gravity 0, magnetic field 0, no day and night: so a chest (gravity >= 0.1) or a stone furnace
@@ -25,13 +25,13 @@ All cells are relative to the entity's origin cell (``fk.geom.cells``) and facin
 These are facts for the script and for the ground check the script calls (Z9): nothing here
 reads a game or a terrain file.
 
-- **Foundation laid later.** Foundation is laid only where it touches foundation already laid
-  (``foundation_laid``: a cell joined by no chain of cells is an island, as the paste's
+- **Foundation pasted later.** Foundation is pasted only where it touches foundation already pasted
+  (``foundation_pasted``: a cell joined by no chain of cells is an island, as the paste's
   ``fk/game/lua/foundation.lua`` finds it). Foundation asked on a standing thruster's or
   collector's empty cells by the paste's Lua removes nothing (``foundation_over_rule``),
   measured: as a tile ghost the hub never builds it (the cell stays empty space and the entity
-  stands; a control ghost beside the hub was built within the same 3600 ticks); laid at once
-  (the planner's way) the tile is laid and the entity still stands, over foundation its rule
+  stands; a control ghost beside the hub was built within the same 3600 ticks); pasted at once
+  (the planner's way) the tile is pasted and the entity still stands, over foundation its rule
   forbids, a state the game's own building never makes. Their tile rules carry
   ``remove_on_collision`` (``removes_on_collision``), which neither way acts on.
 """
@@ -43,7 +43,7 @@ from . import pack as _pack
 
 __all__ = ["load", "FOUNDATION", "EMPTY", "HUB", "properties", "conditions", "unmet",
            "allowed_on", "platform_only", "planet_only", "edge_rule", "turns", "starter_foundation",
-           "stands_on_empty", "refusals", "foundation_over_rule", "foundation_laid",
+           "stands_on_empty", "refusals", "foundation_over_rule", "foundation_pasted",
            "removes_on_collision", "foundation_over_rules", "OVER_RULE", "SIDES"]
 
 FOUNDATION = "space-platform-foundation"
@@ -137,7 +137,7 @@ def edge_rule(name: str, d: int = 0):
 
 
 def starter_foundation(hub_cell=(0, 0)) -> frozenset:
-    """The foundation the starter pack lays with a hub whose origin cell is ``hub_cell``."""
+    """The foundation the starter pack pastes with a hub whose origin cell is ``hub_cell``."""
     hx, hy = hub_cell
     return frozenset((hx + x, hy + y) for x, y in load()["hub"]["starter_foundation"])
 
@@ -187,10 +187,10 @@ def refusals(name: str, cell, d: int, footprint, *, empty=frozenset(), props=Non
 SIDES = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
-def foundation_laid(standing, cells) -> tuple:
-    """What a platform lays when foundation is asked on ``cells`` with ``standing`` the
-    foundation already there: (laid, had, islands), each a frozenset of cells. A platform lays
-    foundation only where it touches foundation already laid, so a cell asked for is laid when a
+def foundation_pasted(standing, cells) -> tuple:
+    """What a platform pastes when foundation is asked on ``cells`` with ``standing`` the
+    foundation already there: (pasted, had, islands), each a frozenset of cells. A platform pastes
+    foundation only where it touches foundation already pasted, so a cell asked for is pasted when a
     chain of cells asked for (sides, not corners) joins it to standing foundation; one joined by
     no chain is an island and gets nothing. The rule ``fk/game/lua/foundation.lua`` follows for a
     paste (K26), here with no game."""
@@ -224,8 +224,8 @@ def removes_on_collision(name: str) -> bool:
 
 
 #: the outcomes ``foundation_over_rule`` gives: the tile ghost never built and the entity
-#: standing; the tile laid with the entity standing; the entity removed (none measured has it)
-OVER_RULE = ("refused", "laid", "removed")
+#: standing; the tile pasted with the entity standing; the entity removed (none measured has it)
+OVER_RULE = ("refused", "pasted", "removed")
 
 
 def foundation_over_rule(name, cell, d, tile_cells, *, free: bool = False):
@@ -238,13 +238,13 @@ def foundation_over_rule(name, cell, d, tile_cells, *, free: bool = False):
 
     - by tile ghost, the paste's way where the hub builds (``free`` False): ``"refused"``, the
       ghost is never built, the cells stay empty space and the entity stands;
-    - laid at once, the planner's way (``free`` True): ``"laid"``, the tiles are laid and the
+    - pasted at once, the planner's way (``free`` True): ``"pasted"``, the tiles are pasted and the
       entity still stands over foundation its rule forbids.
 
     Nothing is removed either way (the rule's ``remove_on_collision``, ``removes_on_collision``,
     is not acted on)."""
     # TEST: Z9 tests/test_facts_p62_platform.py foundation into a thruster's exhaust is refused
-    #       as a ghost and laid at once, the thruster standing; beside its body it does nothing
+    #       as a ghost and pasted at once, the thruster standing; beside its body it does nothing
     rule = edge_rule(name, d)
     if rule is None:
         return None, frozenset()
@@ -260,14 +260,14 @@ def foundation_over_rule(name, cell, d, tile_cells, *, free: bool = False):
     return rows[name]["free" if free else "ghost"], hit
 
 
-def foundation_over_rules(standing, laid, *, free: bool = False) -> tuple:
-    """The standing thrusters and collectors whose empty cells foundation asked on ``laid`` hits
+def foundation_over_rules(standing, pasted, *, free: bool = False) -> tuple:
+    """The standing thrusters and collectors whose empty cells foundation asked on ``pasted`` hits
     (``foundation_over_rule``): ``standing`` is ``(key, name, cell, d)`` rows -> ((key, outcome,
     cells), ...), in key order. None is removed as measured: each row says ``"refused"`` (by
-    ghost: those cells stay empty) or ``"laid"`` (``free``: laid under the standing entity)."""
+    ghost: those cells stay empty) or ``"pasted"`` (``free``: pasted under the standing entity)."""
     out = []
     for key, name, cell, d in sorted(standing, key=lambda r: r[0]):
-        outcome, cells = foundation_over_rule(name, tuple(cell), d, laid, free=free)
+        outcome, cells = foundation_over_rule(name, tuple(cell), d, pasted, free=free)
         if outcome:
             out.append((key, outcome, cells))
     return tuple(out)

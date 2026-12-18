@@ -1,6 +1,6 @@
 """The judge's readings the router makes, once per content (S2, U1).
 
-The router reads the judge to keep a result or not (a growth met, a second laying shorter): a
+The router reads the judge to keep a result or not (a growth met, a second placing shorter): a
 reading of one net on one layout is made once and given again for the same design, table and
 catalog objects and a layout of the same entities. The cache is this module's one dict
 (``_JUDGED``); reuse is invisible (U1).
@@ -14,7 +14,7 @@ from . import timing
 
 #: the judge's readings of one net the router made last, by content (``judge_net``): a few, so a
 #: reading the router asks for twice (the growth test's and the busy-lane pass's of one layout;
-#: a second laying that came out as the first) is made once
+#: a second placing that came out as the first) is made once
 _JUDGED: dict = {}
 
 

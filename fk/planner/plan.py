@@ -4,7 +4,7 @@
     item    := block | action | trigger | wait | end | from
     block   := '[' item* ']'                       # each item starts once the one before is done
              | '(' item* ')'                       # the items start together; done once all are
-    action  := [NAME ':'] WORD args                # paste place remove decon game save speed stop
+    action  := [NAME ':'] WORD args                # paste remove decon game save speed stop
                                                    # warn, and a view (K21): read walk compare
     trigger := 'on' NAME ['repeat' TIME] 'when' COND 'do' item
     wait    := 'when' COND | 'at' TIME | 'at' '+' TIME
@@ -24,7 +24,8 @@ from dataclasses import dataclass
 
 __all__ = ["PlanError", "Block", "Action", "Trigger", "Wait", "Plan", "parse", "check",
            "ACTION_WORDS", "VIEW_WORDS", "ticks_of", "USAGE", "ON_WORDS", "split_on", "misfit",
-           "dir_of", "names_of", "unknown_names", "check_names"]
+           "dir_of", "names_of", "unknown_names", "check_names", "pastes_entity", "no_such",
+           "PLACE_REFUSED"]
 
 def _action_words():
     """The words an action may start with (K3, K21): the keys of ``fk.game.write.ACTIONS``, then
@@ -33,7 +34,7 @@ def _action_words():
         from ..game.write import ACTIONS
         writes = tuple(ACTIONS)
     except ImportError:                                     # the game package is not importable
-        writes = ("paste", "place", "remove", "decon", "game")
+        writes = ("paste", "remove", "decon", "game")
     return writes + tuple(w for w in ("save", "speed", "stop", "warn") if w not in writes)
 
 
@@ -42,14 +43,14 @@ ACTION_WORDS = _action_words()                                                  
 
 #: the action words that take ``on SURFACE`` (K26): writes and views of a place, not the force's
 #: research, the game's time, a generic call (its own Lua names its surface) or the play's words
-ON_WORDS = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
+ON_WORDS = ("paste", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
             "upgrade", "carry", "read", "walk", "compare")
 
 #: each action with its words as a player writes them, and the fewest words it takes after its
-#: own (K29). An action of ``ON_WORDS`` may end with ``on SURFACE`` (K26).
+#: own (K29). An action of ``ON_WORDS`` may end with ``on SURFACE`` (K26). ``paste`` has two
+#: forms, told apart by its first word (``pastes_entity``): a layout file, or one entity's name.
 USAGE = {
-    "paste": (1, "paste FILE [@X,Y] [ghosts] [force]"),
-    "place": (2, "place NAME @X,Y [DIR] [force]"),
+    "paste": (1, "paste FILE [@X,Y] [ghosts] [force]  or  paste NAME @X,Y [DIR] [force]"),
     "remove": (1, "remove X0,Y0,X1,Y1  or  remove --dropped FILE [@X,Y] [--of NAME]"),
     "decon": (1, "decon X0,Y0,X1,Y1  or  decon --dropped FILE [@X,Y] [--of NAME]"),
     "game": (1, "game LUA  or  game --file NAME [WORD ...]"),
@@ -69,10 +70,15 @@ USAGE = {
     "walk": (1, "walk NET [X0,Y0,X1,Y1]"),
     "compare": (1, "compare FILE [@X,Y] [X0,Y0,X1,Y1]"),
 }
-#: where each action's words hold a cell (``@X,Y``) that it cannot do without
-_CELLS = {"place": (1,), "turn": (0,), "recipe": (0,), "request": (0,), "upgrade": (0,),
+#: where each action's words hold a cell (``@X,Y``) that it cannot do without (``paste``: the
+#: paste of one entity; a layout's paste takes its cell or stands at 0,0)
+_CELLS = {"paste": (1,), "turn": (0,), "recipe": (0,), "request": (0,), "upgrade": (0,),
           "wire": (0, 2), "cut": (0, 2), "carry": (3,)}
 _FORCE_WORDS = ("force", "--force")
+
+#: ``place`` is no action word: what is wrong, and the form to write (X12)
+PLACE_REFUSED = ("place is done in a design; in the game an entity is pasted",
+                 "paste NAME @X,Y [DIR]")
 _CELL = re.compile(r"@-?\d+,-?\d+")
 
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
@@ -170,11 +176,19 @@ def dir_of(word) -> int:
     return d
 
 
+def pastes_entity(args) -> bool:
+    """Whether a ``paste`` with these words is the paste of one entity (X12) and not of a layout:
+    a layout file is written with its extension (it holds a ``.``, as ``makers.fkp``), and an
+    entity's name never holds one."""
+    args = list(args)
+    return bool(args) and "." not in str(args[0])
+
+
 def _own_words(word: str, args) -> list:
-    """An action's words as its call reads them: without ``on SURFACE`` and, for a place, the
-    ``force`` word."""
+    """An action's words as its call reads them: without ``on SURFACE`` and, for the paste of
+    one entity, the ``force`` word."""
     args = split_on(word, args)[0]
-    if word == "place":
+    if word == "paste" and pastes_entity(args):
         args = [a for a in args if a not in _FORCE_WORDS]
     return args
 
@@ -182,24 +196,30 @@ def _own_words(word: str, args) -> list:
 def misfit(word: str, args) -> tuple | None:
     """Why an action's words do not fit it, as ``(what is wrong, the action with its words)``,
     or None (K29, K30): fewer words than the action takes, a word that is no cell where it
-    takes one, a word that is no direction where it takes one."""
+    takes one, a word that is no direction where it takes one. ``place`` is no action word and
+    is answered with the paste to write (X12)."""
     # TEST: K29 tests/test_runner_pass_plan.py each action short of its words is refused
+    if word == "place":
+        return PLACE_REFUSED
     if word not in USAGE:
         return None
     least, usage = USAGE[word]
     own = _own_words(word, args)
     dropped = word in ("remove", "decon") and own[:1] == ["--dropped"]
     filed = word == "game" and own[:1] == ["--file"]
-    if dropped or filed:
+    entity = word == "paste" and pastes_entity(own)
+    if dropped or filed or entity:
         least = 2
     if len(own) < least:
         n = len(own)
         return (f"{word} takes {least} word{'s' if least != 1 else ''} at least, got {n}",
                 usage)
+    if word == "paste" and not entity:
+        return None
     for k in _CELLS.get(word, ()):
         if not _CELL.fullmatch(own[k]):
             return (f"{word}: a cell is written @X,Y, got {own[k]!r}", usage)
-    if word in ("place", "turn") and len(own) > 2:
+    if word in ("paste", "turn") and len(own) > 2:
         try:
             dir_of(own[2])
         except ValueError as exc:
@@ -219,8 +239,8 @@ def names_of(word: str, args) -> tuple:
     def at(k):
         return own[k] if len(own) > k else None
     rows = []
-    if word == "place":
-        rows = [("entity", at(0))]
+    if word == "paste":
+        rows = [("entity", at(0))] if pastes_entity(own) else []
     elif word == "turn":
         rows = [("entity", at(1))]
     elif word == "recipe":
@@ -266,6 +286,16 @@ def unknown_names(word: str, args, catalog=None) -> tuple:
         if not ok and name not in out:
             out.append(name)
     return tuple(out)
+
+
+def no_such(word: str, args, name: str) -> str:
+    """What is said of a name the game does not have (K31). A ``paste`` whose first word holds
+    no ``.`` is read as the paste of one entity, so a layout file written without its extension
+    is answered with that."""
+    text = f"nothing in the game is named {name!r}"
+    if word == "paste" and pastes_entity(_own_words(word, args)):
+        text += f" (a layout file is written with its extension, as {name}.fkp)"
+    return text
 
 
 def _time(word, line, what):
@@ -453,6 +483,8 @@ class _Parser:
             name, words = verb[:-1], words[1:]
             verb = words[0]
             self.claim(name, line)
+        if verb == "place":                         # X12: no action word; the paste to write
+            raise PlanError(line, *PLACE_REFUSED)
         if verb in ACTION_WORDS or verb in VIEW_WORDS:
             return self.action(name, verb, words[1:], line, " ".join(words))
         raise PlanError(line, f"{verb}: a plan line is an action ({', '.join(ACTION_WORDS)}), "
@@ -466,10 +498,8 @@ class _Parser:
 
     def action(self, name, verb, args, line, text):
         if verb == "paste" and not args:
-            raise PlanError(line, "paste takes a layout file", "paste FILE @X,Y")
-        if verb == "place" and not args:
-            raise PlanError(line, "place takes an entity name and a cell (X12; a layout is laid "
-                            "by paste)", "place NAME @X,Y")
+            raise PlanError(line, "paste takes a layout file, or an entity's name and a cell "
+                            "(X12)", USAGE["paste"][1])
         if verb == "warn" and not args:
             raise PlanError(line, "warn takes its text", 'warn "TEXT"')
         if verb in ("save", "speed") and len(args) != 1:
@@ -602,11 +632,11 @@ def check_names(plan: Plan, catalog=None):
     for a in _actions(plan.body):
         bad = unknown_names(a.word, a.args, catalog)
         if bad:
-            raise PlanError(a.line, f"nothing in the game is named {bad[0]!r}")
+            raise PlanError(a.line, no_such(a.word, a.args, bad[0]))
 
 
 # TEST: K1 two statements on following lines start together
 # TEST: K14 a plan with no blocks is every action at once
-# TEST: K15 paste and place take a layout a build wrote
+# TEST: K15 paste takes a layout a build wrote
 # TEST: K2 [ ] and ( ) nest; an empty block is done at once; a comma separates statements
 # TEST: K5 a bare `when` at the top level is refused with the [ ] form to write

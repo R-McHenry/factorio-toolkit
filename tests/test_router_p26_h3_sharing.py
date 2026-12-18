@@ -1,11 +1,11 @@
 """H3: the player turns sharing off for a net, a module or a build, in the build script
-(``Options.share``), on a design where sharing on would let the router lay a rider on a host.
+(``Options.share``), on a design where sharing on would let the router place a rider on a host.
 
 The design (module ``Pair`` at ``p``): a gear maker feeding a belt maker 32 cells east (``a_gear``,
 the host: a machine's output, so the lane trace knows what is on each lane and one lane is free),
 and a copper chest just below that belt's path feeding a cable maker above it (``b_cu``), one
 row clear of the belt, so a hand stands between them. Riding the gear belt's free lane costs two
-hands and a belt; a belt of its own costs about 15 belts. With sharing on the router lays
+hands and a belt; a belt of its own costs about 15 belts. With sharing on the router places
 ``b_cu`` on the gear belt (fix pass 28: until then every machine was read as taking any item, so
 the gears on the host's other lane read as picked into the cable maker and the belt maker's hand
 as taking copper, and no host was ever usable; with the cable maker at (26, 2), touching the

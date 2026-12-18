@@ -31,7 +31,7 @@ class CliffBlocks(unittest.TestCase):
         passes a cliff (each refuses some placement)."""
         self.assertGreaterEqual(len(CB.kinds()), 35)
         for k in CB.kinds():
-            rule = CB.covered_rule(k)
+            rule = CB.occupied_rule(k)
             if k == "straight-rail":
                 self.assertEqual(rule[0], "lax", k)
                 continue
@@ -45,10 +45,10 @@ class CliffBlocks(unittest.TestCase):
         covered cell."""
         for k in ("transport-belt", "underground-belt", "splitter", "wooden-chest", "pipe",
                   "stone-wall", "electric-mining-drill", "storage-tank", "constant-combinator"):
-            self.assertEqual(CB.covered_rule(k), ("exact", 0), k)
+            self.assertEqual(CB.occupied_rule(k), ("exact", 0), k)
         for k in ("small-electric-pole", "medium-electric-pole", "inserter", "small-lamp",
                   "assembling-machine-2", "stone-furnace", "beacon", "roboport"):
-            self.assertEqual(CB.covered_rule(k), ("strict", 36), k)
+            self.assertEqual(CB.occupied_rule(k), ("strict", 36), k)
 
     def test_Z1_refused_cells_follow_the_cliff_and_belts_match_the_covered_cells(self):
         """Z1 G1: ``refused`` moves the offsets to the cliff's cell; for a belt they are the
@@ -217,12 +217,12 @@ class RefusedWrites(GameCase):
             return ""
         return reply
 
-    def test_X10_R2_a_piece_the_game_lays_no_ghost_for_is_named_and_not_laid(self):
+    def test_X10_R2_a_piece_the_game_pastes_no_ghost_for_is_named_and_not_pasted(self):
         """X10 R2: the paste's refused pieces are findings ``paste-refused`` naming the piece, its
-        cell and the game's reason, and they are not in ``laid`` (nor the record)."""
+        cell and the game's reason, and they are not in ``pasted`` (nor the record)."""
         g = self.game(free=True, replies={
             "paste": paste_reply(refused=[{"n": "transport-belt", "x": 1.5, "y": 0.5, "d": 4}]),
-            "other": self.why_reply("a cliff (west-to-east at 2,2.5) covers it")})
+            "other": self.why_reply("a cliff (west-to-east at 2,2.5) occupies it")})
         ch = W.paste(g, L(("s/c", "wooden-chest", 0, 0, None, ()),
                           ("~n/b", "transport-belt", 1, 0, 4, ())), catalog=CAT)
         f = [f for f in ch.findings if f.code == "paste-refused"]
@@ -231,7 +231,7 @@ class RefusedWrites(GameCase):
         self.assertIn("transport-belt", f[0].msg)
         self.assertIn("cliff", f[0].msg)
         self.assertFalse(f[0].warning)
-        self.assertEqual([r[1] for r in ch.laid], ["wooden-chest"])
+        self.assertEqual([r[1] for r in ch.pasted], ["wooden-chest"])
 
     def test_X10_R2_cliffs_and_landfill_under_a_paste_are_said(self):
         """X10 R2: a cliff under a ghost (destroyed where free, ordered out otherwise) and water
@@ -247,16 +247,16 @@ class RefusedWrites(GameCase):
             self.assertIn("0,0", codes["paste-landfill"].msg)
             self.assertTrue(codes["paste-cliff"].warning and codes["paste-landfill"].warning)
 
-    def test_X12_R2_a_place_the_game_refuses_a_player_is_a_finding_with_why(self):
-        """X12 R2: the place Lua asks the game's check for a player's hand first; a refusal is
-        ``place-refused`` with the game's reason, nothing laid."""
-        g = self.game(free=True, replies={"place": {"ok": False, "refused": True},
+    def test_X12_R2_an_entity_the_game_refuses_a_player_is_a_finding_with_why(self):
+        """X12 R2: the Lua of one entity's paste asks the game's check for a player's hand first; a
+        refusal is ``paste-refused`` with the game's reason, nothing pasted."""
+        g = self.game(free=True, replies={"paste_entity": {"ok": False, "refused": True},
                                           "other": self.why_reply("it stands on water at 0,0")})
-        ch = W.place(g, "wooden-chest", (0, 0), catalog=CAT)
-        self.assertEqual([f.code for f in ch.findings], ["place-refused"])
+        ch = W.paste_entity(g, "wooden-chest", (0, 0), catalog=CAT)
+        self.assertEqual([f.code for f in ch.findings], ["paste-refused"])
         self.assertIn("water", ch.findings[0].msg)
-        self.assertEqual(ch.laid, ())
-        code = g.sent_of("place")[-1]
+        self.assertEqual(ch.pasted, ())
+        code = g.sent_of("paste_entity")[-1]
         self.assertIn("build_check_type = B.manual", code)
         self.assertIn("B.manual_ghost", code)
 

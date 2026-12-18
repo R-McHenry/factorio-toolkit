@@ -67,9 +67,9 @@ rcon.print(c.get_item_count('iron-plate'))
 
 
 def design_and_layout(cat, folder):
-    """The design elaborated in ``folder``, with the power cover's poles and its wires laid."""
-    from fk.circuits.lay import lay_wires
-    from fk.covers.power import cover_power
+    """The design elaborated in ``folder``, with the power cover's poles and its wires placed."""
+    from fk.circuits.place import place_wires
+    from fk.covers.power import place_poles
     from fk.design import elaborate
     from fk.layout.ops import merge
     with open(os.path.join(folder, "rig.ent"), "w", encoding="utf-8") as f:
@@ -78,8 +78,8 @@ def design_and_layout(cat, folder):
     with open(path, "w", encoding="utf-8") as f:
         f.write(DESIGN)
     d = elaborate(path, catalog=cat)
-    lay = merge(d.layout, cover_power(d.layout, catalog=cat).layout)
-    return d, lay_wires(d, lay, catalog=cat)
+    lay = merge(d.layout, place_poles(d.layout, catalog=cat).layout)
+    return d, place_wires(d, lay, catalog=cat)
 
 
 @unittest.skipUnless(LIVE, "needs FK_FACTORIO and FK_LIVE=1")

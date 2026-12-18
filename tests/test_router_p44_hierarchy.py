@@ -9,7 +9,7 @@ port on its box's edges; N copies stacked, the last turned half round (G26); a c
 each copy's input and a chest taking each copy's output. Each copy's nets are parts of joined
 nets with the top level's (J7), inputs and outputs both. Built flat and built by script (the
 module routed once with ``fk.api.route_module``, pasted at every copy with
-``fk.api.paste_routes``, the top level routed), the verdicts agree, every inside piece of every
+``fk.api.place_routes``, the top level routed), the verdicts agree, every inside piece of every
 copy is the pasted one, and the outer legs end at the port cells. No game.
 """
 import os
@@ -84,7 +84,7 @@ def by_script(p, d, t, o):
     inner = api.route_module(p, MODULE, options=o)
     base = d.layout
     for c in copy_paths(d):
-        base = api.paste_routes(base, inner.layout, d, c)
+        base = api.place_routes(base, inner.layout, d, c)
     p = api.plan_routes(d, base, t, options=o)
     return inner, base, api.route(d, p.layout, t, options=o, plan=p)
 
@@ -134,9 +134,9 @@ class Hierarchy(unittest.TestCase):
         self.assertEqual([k for k in pasted if fin.get(k) != self.base.entities[k]], [])
         for c in copy_paths(self.d):
             box = area_cells(self.d, c)
-            laid = [k for k, e in fin.items() if k.startswith("~") and k not in pasted
+            placed = [k for k, e in fin.items() if k.startswith("~") and k not in pasted
                     and self.r.layout.xy(e) in box]
-            self.assertEqual(laid, [], c)
+            self.assertEqual(placed, [], c)
         rows = [r for r in self.r.routes if "stands and is kept" in r.reason]
         self.assertEqual(len(rows), 2 * len(copy_paths(self.d)), self.r.lines)
 
@@ -152,9 +152,9 @@ class Hierarchy(unittest.TestCase):
                       and lay.xy(e) == out]
                 self.assertTrue(at, (c, port, out))
 
-    def test_B9_S2_an_inside_part_taken_apart_is_laid_again_and_says_so(self):
+    def test_B9_S2_an_inside_part_taken_apart_is_placed_again_and_says_so(self):
         # a pasted piece of c0's input part taken out: that part is not carried; the finding
-        # names the module and what is missing, and the part is laid again
+        # names the module and what is missing, and the part is placed again
         pasted = sorted(k for k in set(self.base.entities) - set(self.d.layout.entities)
                         if "/c0." in k and "inserter" not in self.base.entities[k].name)
         base = self.base.with_entities(remove=[pasted[0]])

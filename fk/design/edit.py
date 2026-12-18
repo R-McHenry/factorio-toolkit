@@ -294,7 +294,7 @@ def _joined(design, nets) -> dict:
 def add_connection(design, net, port, role, *, rate=None, intermittent=False):
     """A driver or a consumer added to a net that already stands (N6). A bus is a net built this
     way: inputs and outputs added to a net that has them."""
-    # TEST: N6 after adding a consumer, the net's standing route is grown (S2), not laid again
+    # TEST: N6 after adding a consumer, the net's standing route is grown (S2), not placed again
     n = _net(design, net)
     if any(c.port == port for c in n.connections):
         raise Misuse(f"{port} is already a connection of {net}")

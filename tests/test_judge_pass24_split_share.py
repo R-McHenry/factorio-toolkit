@@ -28,7 +28,7 @@ class SplitShare(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        # round 4 (the corpus's last): round 1 lays no route for the ore nets
+        # round 4 (the corpus's last): round 1 places no route for the ore nets
         cls.d, cls.t, cls.r, cls.j = K.at_round(K.SCI, 4)
         cls.cu = {r.port: r for r in cls.j.rows if r.net == "cup"}
         cls.fe = {r.port: r for r in cls.j.rows if r.net == "fep"}

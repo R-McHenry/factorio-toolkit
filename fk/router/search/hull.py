@@ -5,7 +5,7 @@ A sealed module's frame has three sources, each refining the last (PLAN-ORGANIC 
 sources"): the **declaration** on its module line (``box (x0,y0) (x1,y1)`` or ``shape (x,y) ...``), the
 **territory** the world placer assigned its instance (``out/territories.json``, part T: one cell of
 row runs per instance, in the scope's frame, with the placement the instance was given), and the
-**achieved hull**: what the module actually covers once it has been laid out and routed alone as a
+**achieved hull**: what the module actually covers once it has been placed and routed alone as a
 compile unit (its entities and carriers, closed under the 1-tile neighbourhood, grown by its
 ``gap``, clipped to the frame it was built in). The hull is recorded here, in ``out/frames.json``
 beside the design, one entry per module instance path, in the module's own unturned coordinates::
@@ -37,8 +37,8 @@ design's ``Flat`` (``bind``: every module ``Inst`` and ``PortInst`` gets a ``_hu
   declared frame, its ports, every instance and net in it, with their parameters and hints); a
   module whose inside changed drops its hull and is read as its declared or assigned frame
   again, so the ratchet never binds a module the designer is changing;
-- ``fk layout FILE MODULE`` (module mode) lays the inside out in the declared or assigned frame,
-  never the hull (``laying_out``: the scope being laid out skips the hull); a port's frame is the
+- ``fk layout FILE MODULE`` (module mode) places the inside out in the declared or assigned frame,
+  never the hull (``placing_out``: the scope being placed skips the hull); a port's frame is the
   assigned or declared one too (a used port lies on the hull by construction: its carrier stands
   on the frame's edge tile).
 
@@ -68,7 +68,7 @@ def _design_of(flat):
     parsed under a made-up name such as ``t.fk``). 5.0: such a Flat has no ``out`` folder: it
     used to read and write ``out/frames.json`` under the process's working directory, so one
     build's hulls were read by any later build that named an instance alike (the tests' ``ga``:
-    a hull from routes laid by another router or other hands, and ``seal_checks`` then said the
+    a hull from routes placed by another router or other hands, and ``seal_checks`` then said the
     new routes cross the frame)."""
     path = getattr(flat, "path", None)
     if not path:
@@ -97,14 +97,14 @@ class Resolver:
     def __init__(self, flat):
         self.flat = flat
         self.design = _design_of(flat)
-        self.laying = None              # the scope `fk layout FILE MODULE` lays out: no hull
+        self.placing = None              # the scope `fk layout FILE MODULE` places: no hull
         self._sha = {}
         self._hull = {}
         self._cell = {}
         self._frames = None             # the files, read once per Flat: the overlay a build
         self._territory = None          # reads is fixed for its life (the hulls it records are
                                         # the next build's, never a later step's of this one)
-        # SPEC U1: once the route step runs on this Flat, a unit's hull is what that route laid
+        # SPEC U1: once the route step runs on this Flat, a unit's hull is what that route placed
         # ({path: Frame in its own frame}, set by ``route._route_layout`` as each unit lands),
         # never out/frames.json: the file is a record of a build, not an input to the next one
         self.built = None

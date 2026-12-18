@@ -1,9 +1,9 @@
-"""fkcore.pairs: two nets that share a belt, laid as one pair (2.0, CORE-V2.md "The router in 2.0").
+"""fkcore.pairs: two nets that share a belt, placed as one pair (2.0, CORE-V2.md "The router in 2.0").
 
 ``lanes A | B`` (Rory, 2026-10-21: a net is one lane, so two nets can share a belt) puts A on the
 left lane and B on the right of every belt they are on. ``fkcore.expand`` binds every consumer on
 either net to the pair (``A|B``: one input belt of both lanes), so the router's job is to bring the
-two nets together once and lay them on together from there. It lays the pair as one job, ``A|B``
+two nets together once and place them on together from there. It places the pair as one job, ``A|B``
 (``merge``, from ``route.jobs``), as a lane goal (PLAN-LANES, 2.1.35): A on the left lane and B
 on the right at every consumer, judged by the lane graph (``fkcore.lanes`` over
 ``fkcore.lanephys``'s rules), not by a construct.
@@ -14,10 +14,10 @@ are two nets of one job, each a tree whose moves (a stub, a side-load into the o
 belt, a ride on its free lane, a drop onto it) have the effect ``fkcore.lanephys`` gives
 them, routed in both orders; the first net's stem may be asked to pass a meet point (``Way``,
 from ``joins``' ranking: the old join's root), and the cheapest result by the search's own
-prices that the lane graph takes is laid. A wide net or a lane pin is the same job with one
+prices that the lane graph takes is placed. A wide net or a lane pin is the same job with one
 net (``NetJob.wide``, ``NetJob.pin``: its ends' lane needs). This module keeps the pair's
 job (``merge``), the meet points (``joins``) and the record, written from the lanes
-(``write``, ``_laid``):
+(``write``, ``_placed``):
 
 - **the trunk**: every belt holding a lane each, one lane only, or a stub's empty root
   (``~A|B/z*``) is ``~A|B/b*`` with ``net=A|B`` (a wide net's or a pin's by lane: ``X|X``,
@@ -28,10 +28,10 @@ job (``merge``), the meet points (``joins``) and the record, written from the la
 
 So each net is one lane: at most 7.5/s on yellow, and the routed rates' ``too-thin`` says so where
 a net brings more (a two-sided MinerRow's ore side-loaded onto one lane). Every carrier is keyed
-under the pair, so a rebuild keeps or lays again the three parts together (``route --only
+under the pair, so a rebuild keeps or places again the three parts together (``route --only
 stale``: one signature). Whether the lanes come out right at every consumer is the lane graph's
 call after the fact (``_lanes_hold``, the judge). A pair whose drivers are all single machines
-and whose consumers are all single machines is laid as direct inserters where each fits
+and whose consumers are all single machines is placed as direct inserters where each fits
 (``lanejob.links``), with no belt and so no lanes at all. Pure, stdlib only.
 """
 from __future__ import annotations
@@ -153,7 +153,7 @@ def joins(grid, left, right, pair, ends=(), most=_JOINS):
 #: on its free lane, a drop) have the effect the physics table gives them, routed in both
 #: orders. The first net's stem may be asked to pass a meet point (``lanesearch.Way``: one of
 #: ``joins``' candidates, the three-terminal shortcut the old join construct had), and the
-#: cheapest result the lane graph takes is laid (``write``: ``_laid``, then ``_lanes_hold``).
+#: cheapest result the lane graph takes is placed (``write``: ``_placed``, then ``_lanes_hold``).
 A_, B_ = 1, 2        # the ids of a pair's nets in its LaneJob (left, right)
 
 
@@ -165,7 +165,7 @@ def _sides(job):
 
 def write(cat, job, v, res, ents):
     """What a routed variant of ``job`` (``lanejob.Variant`` ``v``, its ``lanesearch.Result``
-    ``res``; a pair, a wide net or a pin) lays, as the record has it, once the lane graph
+    ``res``; a pair, a wide net or a pin) places, as the record has it, once the lane graph
     takes it: -> ((carriers, report text), "") or (None, why). ``ents``: what stands. The
     variant's machine-to-machine hands (``v.links``) are the trunk's, ``net=A+B``; with no
     result they are the whole route."""
@@ -182,10 +182,10 @@ def write(cat, job, v, res, ents):
     for p in (left, right):
         if not p.items:
             p.items = job.items
-    laid, parts = _laid(cat, sub, res)
+    placed, parts = _placed(cat, sub, res)
     one = not sub.parts
     need = {"L": set(), "R": set()}
-    stands = list(ents) + hands + laid
+    stands = list(ents) + hands + placed
     if one:
         need["L"] = {"l"} if sub.wide or sub.pin == "L" else set()
         need["R"] = {"l"} if sub.wide or sub.pin == "R" else set()
@@ -200,12 +200,12 @@ def write(cat, job, v, res, ents):
         return None, f"lanes: {bad}"
     text = _text(sub, res, v.meet, parts)
     if v.links or v.ridden:
-        return (laid + routemod._fresh_keys(hands, net, {e.key for e in laid}),
+        return (placed + routemod._fresh_keys(hands, net, {e.key for e in placed}),
                 f"{n}, then {text}"), ""
-    return (laid, text), ""
+    return (placed, text), ""
 
 
-def _laid(cat, job, res):
+def _placed(cat, job, res):
     """The job's carriers, keyed under the pair as the record has them: a belt holding one net's
     items alone, on one lane or both, is that net's own (``~A|B/l*`` for the left net, ``/r*``
     for the right, with its drop inserters); a belt holding a lane each is the trunk (``/b*``,
@@ -278,16 +278,16 @@ def _laid(cat, job, res):
             put("", ls.hand_plan((q, name, g, arm), f"{sk}->{tk}"), fkpmod.hand_net(net))
     out, parts = [], {"l": [], "r": [], "": []}
     for prefix in ("", "l", "r", "z"):
-        laid = routemod._carriers(cat, job, plans[prefix], net)
-        for e, on in zip(laid, nets[prefix]):
+        placed = routemod._carriers(cat, job, plans[prefix], net)
+        for e, on in zip(placed, nets[prefix]):
             local = e.key.rsplit("/", 1)[1]
             if prefix == "z":
                 e.key = f"~{net}/z{local[1:]}"
             elif prefix:
                 e.key = f"~{net}/{prefix}{local}"
             e.attrs["net"] = on
-        out += laid
-        parts["" if prefix == "z" else prefix] += laid
+        out += placed
+        parts["" if prefix == "z" else prefix] += placed
     return out, parts
 
 
@@ -295,10 +295,10 @@ def _text(job, res, hub, parts):
     left, right, _pair = _sides(job)
     first = res.order[0]
 
-    def count(laid):
+    def count(placed):
         n = {"transport-belt": 0, "underground-belt": 0, "splitter": 0}
         ins = 0
-        for e in laid:
+        for e in placed:
             if e.name in n:
                 n[e.name] += 1
             else:
@@ -317,16 +317,16 @@ def _text(job, res, hub, parts):
             f"{right.net}: {count(parts['r'])}; {shared} belt tiles shared")
 
 
-def _clip(ents, laid, cat, margin=4):
-    """The entities near ``laid`` (the lane graph of the pair's neighbourhood)."""
-    xs = [fkpmod.centre_key(cat, e)[0] for e in laid]
-    ys = [fkpmod.centre_key(cat, e)[1] for e in laid]
+def _clip(ents, placed, cat, margin=4):
+    """The entities near ``placed`` (the lane graph of the pair's neighbourhood)."""
+    xs = [fkpmod.centre_key(cat, e)[0] for e in placed]
+    ys = [fkpmod.centre_key(cat, e)[1] for e in placed]
     x0, x1, y0, y1 = min(xs) - margin, max(xs) + margin, min(ys) - margin, max(ys) + margin
     return [e for e in ents for x, y in (fkpmod.centre_key(cat, e),)
             if x0 - 6 <= x <= x1 + 6 and y0 - 6 <= y <= y1 + 6]
 
 
-def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=(),
+def _lanes_hold(cat, ents, placed_a, placed_b, trunk, part_a, part_b, need, goals=(),
                 port_lanes=True):
     """Does the lane trace put A's items, and only A's, on the left lane and B's on the right at
     every place the trunk hands to a consumer? -> (ok, reason).
@@ -339,17 +339,17 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
     its lane, and the layout fails. The pair's own loading inserters move only their part's items
     (the router filters them after routing). Only a part that starts at a port no unit traced is
     taken at its net's items (the route judge, ``route._judge``, traces the whole layout once it is
-    laid and refuses a route that puts an item on another net's lane)."""
+    placed and refuses a route that puts an item on another net's lane)."""
     from . import lanes as lanesmod
-    near = _clip(ents, trunk + laid_a + laid_b, cat)
-    new = {e.key for e in trunk + laid_a + laid_b}
-    # pass 43: a standing piece keyed as one just laid is another piece (a balancer laying's
+    near = _clip(ents, trunk + placed_a + placed_b, cat)
+    new = {e.key for e in trunk + placed_a + placed_b}
+    # pass 43: a standing piece keyed as one just placed is another piece (a balancer placing's
     # belts each key their pieces from ``~net/b0``, ``widebal``): the lane graph is built by key,
     # so it is read under a key of its own, else two pieces read as one and a lane goes missing
     # TEST: N3 tests/test_router_p43_widebal.py hourglass-32to32's gathering belts keep both lanes
-    # (the pieces just laid and their hands come last in ``ents``: an earlier piece of a key
+    # (the pieces just placed and their hands come last in ``ents``: an earlier piece of a key
     # that comes again is the standing one)
-    ids = {id(e) for e in trunk + laid_a + laid_b}
+    ids = {id(e) for e in trunk + placed_a + placed_b}
     last = {e.key: i for i, e in enumerate(near)}
     near = [e if id(e) in ids or (e.key not in new and last[e.key] == i) else
             fkpmod.Entity(f"{e.key}#standing{i}", e.name, e.cell, int(e.dir), dict(e.attrs))
@@ -387,8 +387,8 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
             # no recipe the trace could read); one chest that drives both parts makes both
             for key, _r in part.sources:
                 makes.setdefault(key, set()).update(mine)
-        for laid, part in ((laid_a, part_a), (laid_b, part_b)):
-            for e in laid:
+        for placed, part in ((placed_a, part_a), (placed_b, part_b)):
+            for e in placed:
                 if "inserter" in e.name and e.key not in filters0:
                     filters[e.key] = frozenset(what(part))
         return lanesmod.contents(lg, cat, makes=makes, seeds=seeds, filters=filters)
@@ -398,10 +398,10 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
             return False, (f"{', '.join(sorted(got[node]))} side-load into an underground from "
                            "its closed side and stop")
     mine = {e.key for e in trunk}
-    # a tap may pick off one part's own belt where the search laid no shared trunk to it (each
+    # a tap may pick off one part's own belt where the search placed no shared trunk to it (each
     # net reaches the consumer on its own belt): that belt is judged as its part's, both lanes
-    own = {e.key: part_a for e in laid_a}
-    own.update({e.key: part_b for e in laid_b})
+    own = {e.key: part_a for e in placed_a}
+    own.update({e.key: part_b for e in placed_b})
     ends = []
     for e in trunk:
         if cat.has_entity(e.name) and cat.kind(e.name) == "inserter":

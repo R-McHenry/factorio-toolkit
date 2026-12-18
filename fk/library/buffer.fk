@@ -2,7 +2,7 @@
 #
 # Every end of a sushi net's belt is a port of a buffer that takes every item of the net (N9).
 # A buffer has a wire port that reads what it holds (M33): the limit a sushi net's `limited`
-# names reads it, whatever lays that limit (the toolkit lays none and checks none, N8, J8).
+# names reads it, whatever sets that limit (the toolkit sets none and checks none, N8, J8).
 #
 #   import Buffer from "buffer.fk"
 #   end = Buffer @(12, 0)

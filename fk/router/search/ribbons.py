@@ -1,6 +1,6 @@
 """fkcore.ribbons: several belts routed as one ribbon (2.1, PLAN-2.1 "Bus routing: ribbons").
 
-A ribbon is several belts laid as one path, side by side and in a fixed order, belt k always k
+A ribbon is several belts placed as one path, side by side and in a fixed order, belt k always k
 tiles from belt 0. Three things make one:
 
 - **``net each NAME``**: its nets ``NAME_0 .. NAME_k`` (``flat.each``), belt k carrying net k;
@@ -14,18 +14,18 @@ tiles from belt 0. Three things make one:
 moves as one footprint, straight, through bus turns (nested, the inner belt turning first) and
 over or under what it crosses: each belt goes under only what blocks its own line, with a tunnel
 of its own, and the rest stay on the surface (a crossing that blocks them all is every belt under
-together). A tunnel reaches as far as the fastest underground the ribbon may lay (``RouteCtx.ug_tiers``, from
+together). A tunnel reaches as far as the fastest underground the ribbon may place (``RouteCtx.ug_tiers``, from
 ``route.route_layout``'s ``ug``: yellow's 5 tiles unless a faster tier is allowed), and each one
-is laid with the slowest tier that reaches it, so the tier pass (``fkcore.tiers``) never gives it
+is placed with the slowest tier that reaches it, so the tier pass (``fkcore.tiers``) never gives it
 one that falls short. It starts
 where every belt's driver starts in one row (an aligned head), or, searched from the other end,
 where every consumer's first belt is in one row; with neither, anywhere the drivers' belts can
 reach, ranked by how far they walk to it. A belt ends where its one consumer's belt starts at its
 own offset (the rest go on at theirs: the ribbon doesn't close up), or every belt still in the
 ribbon leaves it together onto loose belts to its consumers. The loose parts, the drivers' belts
-to the head and the belts from the tail on, are plain routes (``route._route_one``), laid after
+to the head and the belts from the tail on, are plain routes (``route._route_one``), placed after
 the ribbon. Both orders of the belts across the ribbon are tried (belt 0 on the left or on the
-right), and the cheapest that lays whole is kept.
+right), and the cheapest that places whole is kept.
 
 A ribbon that finds no path is reported as unrouted, every net of it, never split into loose
 belts (PLAN-2.1, decided: that is what the feature exists to avoid).
@@ -362,7 +362,7 @@ def _flow_line(line, head, reverse):
 
 def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset(), *,
           ctx):
-    """Lay ribbon ``rib``: -> ({net: [carriers]}, {net: report text}, summary) or
+    """Place ribbon ``rib``: -> ({net: [carriers]}, {net: report text}, summary) or
     (None, reason, None). ``ctx``: the route's settings (``routesettings.RouteCtx``: the prices, the
     underground tiers)."""
     from .route import _Bounded, _ug_spans, _walk
@@ -432,12 +432,12 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
         return None, f"ribbon {rib.name} ({n} belts): {why}", None
     tries.sort(key=lambda t: (t[0], t[1]))
     for _cost, _i, mode, off, jobs, got in tries:
-        laid = _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid,
+        placed = _place(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid,
                     allow, ctx=ctx)
-        if isinstance(laid, str):
-            why = laid
+        if isinstance(placed, str):
+            why = placed
             continue
-        return laid
+        return placed
     return None, f"ribbon {rib.name} ({n} belts): {why}", None
 
 
@@ -465,7 +465,7 @@ def _candidates(grid, n, inv, dwalk):
     return [(s, g0) for g0, s in rows[:_HEADS]]
 
 
-def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid, allow, *,
+def _place(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid, allow, *,
          ctx):
     """The search's ribbon as belts, then its loose parts: -> (carriers, texts, summary) or a
     reason."""
@@ -520,7 +520,7 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
     loose = {b: {} for b in range(n)}
     why = None
     for order in _orders(parts, off):
-        laid, how, ok, now2 = {}, {}, True, list(now)
+        placed, how, ok, now2 = {}, {}, True, list(now)
         for i, (b, side, p) in enumerate(order):
             sub = {k: v for k, v in js.items() if k not in rib.nets}
             for m, (_b2, _s2, q) in enumerate(order):
@@ -537,7 +537,7 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
                 # not back into its own. Turned where a turn is clear (``_settle_leaves``);
                 # where none is the route stands and its line says so
                 rest = [e for b2 in range(n) if b2 != b or side == "out" for e in carriers[b2]] \
-                    + [e for m, got_m in laid.items() if order[m][0] != b for e in got_m]
+                    + [e for m, got_m in placed.items() if order[m][0] != b for e in got_m]
                 turned = settle(cat, got_p, rest, also={e.key for e in rest})
                 if turned is None:
                     text += "; its last belt runs into a belt of the ribbon (no turn is clear)"
@@ -547,12 +547,12 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
                 why = f"belt {b} ({rib.nets[b]}), {'to the head' if side == 'in' else 'from the tail'}: {text}"
                 ok = False
                 break
-            laid[i] = got_p
+            placed[i] = got_p
             how[i] = text
             now2 += got_p
         if ok:
             for i, (b, side, _p) in enumerate(order):
-                loose[b][side] = (laid[i], how[i])
+                loose[b][side] = (placed[i], how[i])
             break
     else:
         if parts:
@@ -640,7 +640,7 @@ def _summary(rib, body, off, got, parts, reverse=False):
                if c.get("under") else "")
             + f", {c['belts']} belts, {c['undergrounds']} underground ends; "
             f"{s(n - joined, 'belt starts', 'belts start')} where its driver's belt does, "
-            f"{joined} from a belt laid to it; {s(n - left, 'belt ends', 'belts end')} where its "
+            f"{joined} from a belt placed to it; {s(n - left, 'belt ends', 'belts end')} where its "
             f"consumer's belt starts, {left} on in a belt of its own")
 
 

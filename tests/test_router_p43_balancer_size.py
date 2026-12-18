@@ -1,10 +1,10 @@
 """A wide net's balancer size, smallest that meets the asks (N2, N3; router pass 43, card 0019).
 
-- The sizes are tried from the smallest that holds the net's belts; the first size whose laying
-  the judge finds meeting every ask is kept, else the next size is laid. hourglass-16to16 round 3
-  (22.4/s, two yellow belts) laid the 4-belt balancer, 231 belts, because the old order preferred
+- The sizes are tried from the smallest that holds the net's belts; the first size whose placing
+  the judge finds meeting every ask is kept, else the next size is placed. hourglass-16to16 round 3
+  (22.4/s, two yellow belts) placed the 4-belt balancer, 231 belts, because the old order preferred
   a size at which each producer group fits one lane; now the 2-belt one.
-- hourglass-32to32 round 4: the 2-belt laying is short, so the 4-belt one is laid and kept, and
+- hourglass-32to32 round 4: the 2-belt placing is short, so the 4-belt one is placed and kept, and
   the route row says why.
 - A wide gathering belt's drivers fill its two lanes evenly: a lane is full past half the group's
   flow (the owner: "V and W sideloads are one chest early, leaving a group of 3 and 5").
@@ -40,7 +40,7 @@ def routed(name, n):
 
 class SizeOrder(unittest.TestCase):
 
-    def test_N2_hourglass_16to16_round_3_lays_the_2_belt_balancer(self):
+    def test_N2_hourglass_16to16_round_3_places_the_2_belt_balancer(self):
         _d, _t, r, j = routed("hourglass-16to16", 3)
         self.assertTrue(j.verdict.complete, j.lines)
         lay = r.layout
@@ -64,7 +64,7 @@ class SmallFirst(unittest.TestCase):
     where the small one finds no place or is short. hourglass-32to16 round 3 came out with the
     unlimited b8 (1042 pieces); with b8-small it is complete in about 727."""
 
-    def test_N3_hourglass_32to16_round_3_lays_the_small_b8(self):
+    def test_N3_hourglass_32to16_round_3_places_the_small_b8(self):
         from fk.router.search.widebal import size_of
         _d, _t, r, j = routed("hourglass-32to16", 3)
         self.assertTrue(j.verdict.complete, j.lines)

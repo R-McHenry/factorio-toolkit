@@ -1,9 +1,9 @@
 """A lane pair's pieces on a warm rebuild (U1, F1; router pass 43, trial 42's finding).
 
-bay-redbay round 4 routed, then routed again on its own result: c1/fep (short) was laid again
+bay-redbay round 4 routed, then routed again on its own result: c1/fep (short) was placed again
 alone and its pieces shared with the kept c1/cup (``~c1/fep|c1/cup/...``, 78 of them) went with
 it; cold 2 unresolved, warm 2 not routed and 4 unresolved. A piece two nets share is both nets':
-where one is laid again the other is grown with it from what stands (``standing.plan``). No game.
+where one is placed again the other is grown with it from what stands (``standing.plan``). No game.
 """
 import os
 import unittest

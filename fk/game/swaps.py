@@ -2,14 +2,14 @@
 
 A paste of an entity over another of the same fast-replace group, box and kind standing on the
 same cell (assembling-machine-2 over -1, a red belt over a yellow one, a fast inserter over an
-inserter) lays no ghost and orders nothing out: the game marks the standing one to be upgraded,
+inserter) pastes no ghost and orders nothing out: the game marks the standing one to be upgraded,
 and robots (or the paste itself, where building is free) swap it, keeping what it holds, its
 settings and its wires. The entity the layout replaces in place is therefore not "dropped"
 (X11), and the paste is built once the swap is done (K16).
 
 The fast-replace groups and collision boxes are the game's own (``fk/facts/data/
 replace-groups.json``, read from the prototypes of a laptop server). A belt and an underground
-share a group and a box but not a kind: the game orders the belt out and lays a ghost, so that
+share a group and a box but not a kind: the game orders the belt out and pastes a ghost, so that
 is no swap in place.
 """
 from __future__ import annotations

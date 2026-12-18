@@ -7,7 +7,7 @@ origin (0, 0) covers cells -1..1 and affects cells -4..4.
 import json
 import unittest
 
-from fk.covers import cover_robots, check_robots, cover_beacons, check_beacons
+from fk.covers import place_roboports, check_robots, place_beacons, check_beacons
 from fk.covers import areas as A
 from fk.covers.result import UNSERVED, IDLE, SPLIT
 from fk.facts.catalog import Catalog
@@ -51,11 +51,11 @@ def cells_of(lay):
 class RobotModes(unittest.TestCase):
 
     def test_Q5_a_call_with_neither_mode_lists_both(self):
-        """Q5: cover robots with neither mode is an error that lists logistic and build."""
+        """Q5: place_roboports with neither mode is an error that lists logistic and build."""
         lay = layout(("c/a", CHEST, 0, 0))
         for bad in (None, "both", ""):
             with self.assertRaises(Misuse) as cm:
-                cover_robots(lay, bad, catalog=CAT)
+                place_roboports(lay, bad, catalog=CAT)
             self.assertIn("logistic", str(cm.exception))
             self.assertIn("build", str(cm.exception))
         with self.assertRaises(Misuse):
@@ -64,7 +64,7 @@ class RobotModes(unittest.TestCase):
     def test_Q4_logistic_serves_only_logistic_chests(self):
         """Q4: the logistic mode serves every logistic chest among the targets; a plain chest is none."""
         lay = layout(("c/a", CHEST, 0, 0), ("c/w", "wooden-chest", 200, 0), ("m/a", ASM, 300, 0))
-        cov = cover_robots(lay, "logistic", catalog=CAT)
+        cov = place_roboports(lay, "logistic", catalog=CAT)
         self.assertEqual(cov.served, ("c/a",))
         self.assertEqual(len(cov.layout.entities), 1)
         self.assertEqual(codes(cov.findings), [])
@@ -72,7 +72,7 @@ class RobotModes(unittest.TestCase):
     def test_Q4_build_serves_every_target(self):
         """Q4: the build mode puts every target in a roboport's construction area."""
         lay = layout(("c/w", "wooden-chest", 0, 0), ("m/a", ASM, 12, 0), ("c/a", CHEST, 0, 9))
-        cov = cover_robots(lay, "build", catalog=CAT)
+        cov = place_roboports(lay, "build", catalog=CAT)
         self.assertEqual(set(cov.served), {"c/w", "m/a", "c/a"})
         self.assertEqual(codes(cov.findings), [])
         self.assertEqual(check_robots(merged(lay, cov), "build", catalog=CAT), ())
@@ -81,7 +81,7 @@ class RobotModes(unittest.TestCase):
         """Q4 Y12: an entity whose condition reads the logistic network is a target of the logistic mode."""
         lay = layout(("g/i", "inserter", 0, 0, {"connect_to_logistic_network": "true"}),
                      ("g/plain", "inserter", 100, 0))
-        cov = cover_robots(lay, "logistic", catalog=CAT)
+        cov = place_roboports(lay, "logistic", catalog=CAT)
         self.assertEqual(cov.served, ("g/i",))
 
     def test_Y12_an_unserved_logistic_condition_is_reported_as_needing_cover(self):
@@ -105,7 +105,7 @@ class RobotModes(unittest.TestCase):
         """Q1: the robot cover is a layout of only its roboports, keyed +<name>; the layout read is unchanged."""
         lay = layout(("c/a", CHEST, 0, 0), ("c/b", CHEST, 3, 3))
         before = dict(lay.entities)
-        cov = cover_robots(lay, "logistic", name="bots", catalog=CAT)
+        cov = place_roboports(lay, "logistic", name="bots", catalog=CAT)
         self.assertTrue(cov.layout.entities)
         for k, e in cov.layout.entities.items():
             self.assertTrue(k.startswith("+bots/"))
@@ -135,7 +135,7 @@ class RobotNetwork(unittest.TestCase):
     def test_Q7_far_chests_get_one_network(self):
         """Q7: a robot cover of far chests is one logistic network, joined through its own roboports."""
         lay = layout(("c/a", CHEST, 0, 0), ("c/b", CHEST, 110, 0))
-        cov = cover_robots(lay, "logistic", catalog=CAT)
+        cov = place_roboports(lay, "logistic", catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         self.assertEqual(len(cov.networks), 1)
         self.assertGreaterEqual(len(cov.layout.entities), 3)
@@ -145,7 +145,7 @@ class RobotNetwork(unittest.TestCase):
         """Q7 Q10: two parts that no free spot can join are reported as a split with their parts."""
         off = frozenset((x, y) for x in range(30, 130) for y in range(-120, 121))
         lay = layout(("c/a", CHEST, 0, 0), ("c/b", CHEST, 160, 0))
-        cov = cover_robots(lay, "logistic", keep_off=off, catalog=CAT)
+        cov = place_roboports(lay, "logistic", keep_off=off, catalog=CAT)
         self.assertEqual(set(cov.served), {"c/a", "c/b"})
         split = [f for f in cov.findings if f.code == SPLIT]
         self.assertEqual(len(split), 1)
@@ -165,10 +165,10 @@ class RobotNetwork(unittest.TestCase):
 
 class RobotStandingAndSpots(unittest.TestCase):
 
-    def test_Q3_a_standing_roboport_serves_and_lays_nothing(self):
-        """Q3: a standing roboport is counted as serving: nothing is laid for chests it reaches."""
+    def test_Q3_a_standing_roboport_serves_and_places_nothing(self):
+        """Q3: a standing roboport is counted as serving: nothing is placed for chests it reaches."""
         lay = layout(("keep/r", "roboport", 0, 0), ("c/a", CHEST, 10, 0))
-        cov = cover_robots(lay, "logistic", standing=["keep/r"], catalog=CAT)
+        cov = place_roboports(lay, "logistic", standing=["keep/r"], catalog=CAT)
         self.assertEqual(cov.layout.entities, {})
         self.assertIn("c/a", cov.served)
         self.assertEqual(codes(cov.findings), [])
@@ -176,7 +176,7 @@ class RobotStandingAndSpots(unittest.TestCase):
     def test_Q3_Q7_new_roboports_join_a_standing_one(self):
         """Q3 Q7: roboports of the cover join a standing roboport into one network."""
         lay = layout(("keep/r", "roboport", 0, 0), ("c/a", CHEST, 10, 0), ("c/b", CHEST, 90, 0))
-        cov = cover_robots(lay, "logistic", standing=["keep/r"], catalog=CAT)
+        cov = place_roboports(lay, "logistic", standing=["keep/r"], catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         self.assertEqual(len(cov.networks), 1)
         self.assertIn("keep/r", cov.networks[0])
@@ -186,16 +186,16 @@ class RobotStandingAndSpots(unittest.TestCase):
         """Q3: standing names roboports of the layout; anything else is a misuse."""
         lay = layout(("c/a", CHEST, 0, 0))
         with self.assertRaises(Misuse):
-            cover_robots(lay, "logistic", standing=["c/a"], catalog=CAT)
+            place_roboports(lay, "logistic", standing=["c/a"], catalog=CAT)
         with self.assertRaises(Misuse):
-            cover_robots(lay, "logistic", roboport="wooden-chest", catalog=CAT)
+            place_roboports(lay, "logistic", roboport="wooden-chest", catalog=CAT)
 
     def test_Z5_no_roboport_on_a_cell_to_stay_off(self):
         """Z5: no roboport stands on a cell to stay off."""
         lay = layout(("c/a", CHEST, 0, 0), ("c/b", CHEST, 6, 6))
-        first = cover_robots(lay, "logistic", catalog=CAT)
+        first = place_roboports(lay, "logistic", catalog=CAT)
         off = cells_of(first.layout) | {(x, y) for x in range(-10, 11) for y in range(-10, 11)}
-        cov = cover_robots(lay, "logistic", keep_off=frozenset(off), catalog=CAT)
+        cov = place_roboports(lay, "logistic", keep_off=frozenset(off), catalog=CAT)
         self.assertTrue(cov.layout.entities)
         self.assertFalse(cells_of(cov.layout) & off)
         self.assertEqual(codes(cov.findings), [])
@@ -205,7 +205,7 @@ class RobotStandingAndSpots(unittest.TestCase):
         rows = [(f"c/{i}", CHEST, 37 * i, 11 * (i % 3)) for i in range(3)]
 
         def plain():
-            c = cover_robots(layout(*rows), "logistic", catalog=CAT)
+            c = place_roboports(layout(*rows), "logistic", catalog=CAT)
             return ({k: (e.name, c.layout.xy(e)) for k, e in c.layout.entities.items()},
                     c.findings)
         self.assertEqual(plain(), plain())
@@ -238,7 +238,7 @@ class Beacons(unittest.TestCase):
         """Q4: every target machine is in the effect area of as many beacons as the player asks."""
         lay = self.row()
         wants = {"m/0": 1, "m/1": 2, "m/2": 4, "m/3": 2}
-        cov = cover_beacons(lay, wants, catalog=CAT)
+        cov = place_beacons(lay, wants, catalog=CAT)
         self.assertEqual(codes(cov.findings), [])
         got = self.counts(merged(lay, cov), wants)
         for k, n in wants.items():
@@ -249,7 +249,7 @@ class Beacons(unittest.TestCase):
     def test_Q1_beacon_cover_holds_only_beacons_off_the_entities(self):
         """Q1: the beacon cover is a layout of its beacons only, on no cell of the layout."""
         lay = self.row()
-        cov = cover_beacons(lay, {"m/1": 2}, catalog=CAT)
+        cov = place_beacons(lay, {"m/1": 2}, catalog=CAT)
         self.assertTrue(cov.layout.entities)
         self.assertTrue(all(k.startswith("+beacons/") and e.name == "beacon"
                             for k, e in cov.layout.entities.items()))
@@ -266,17 +266,17 @@ class Beacons(unittest.TestCase):
     def test_Q3_a_standing_beacon_counts_toward_the_number_asked(self):
         """Q3: a standing beacon counts toward the number asked, and is not in the cover."""
         lay = layout(("m/a", ASM, 0, 0), ("keep/b", "beacon", 3, 0))
-        cov = cover_beacons(lay, {"m/a": 1}, standing=["keep/b"], catalog=CAT)
+        cov = place_beacons(lay, {"m/a": 1}, standing=["keep/b"], catalog=CAT)
         self.assertEqual(cov.layout.entities, {})
         self.assertEqual(cov.served, ("m/a",))
-        cov = cover_beacons(lay, {"m/a": 2}, standing=["keep/b"], catalog=CAT)
+        cov = place_beacons(lay, {"m/a": 2}, standing=["keep/b"], catalog=CAT)
         self.assertEqual(len(cov.layout.entities), 1)
         self.assertEqual(codes(cov.findings), [])
 
     def test_Q8_beacons_have_no_connection_rule(self):
         """Q8: beacons far apart raise no finding about a network."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 200, 0))
-        cov = cover_beacons(lay, {"m/a": 1, "m/b": 1}, catalog=CAT)
+        cov = place_beacons(lay, {"m/a": 1, "m/b": 1}, catalog=CAT)
         self.assertEqual(cov.findings, ())
         self.assertEqual(cov.networks, ())
         f = check_beacons(merged(lay, cov), {"m/a": 1, "m/b": 1}, catalog=CAT)
@@ -286,7 +286,7 @@ class Beacons(unittest.TestCase):
         """Q10 Z5: a machine with no room for the beacons asked is reported by name with the count it got."""
         lay = layout(("m/a", ASM, 0, 0))
         off = frozenset((x, y) for x in range(-10, 11) for y in range(-10, 11))
-        cov = cover_beacons(lay, {"m/a": 2}, keep_off=off, catalog=CAT)
+        cov = place_beacons(lay, {"m/a": 2}, keep_off=off, catalog=CAT)
         f = [x for x in cov.findings if x.code == UNSERVED]
         self.assertEqual([x.where for x in f], ["m/a"])
         self.assertIn("0 of 2", f[0].msg)
@@ -296,7 +296,7 @@ class Beacons(unittest.TestCase):
         """Z5: no beacon stands on a cell to stay off."""
         lay = layout(("m/a", ASM, 0, 0))
         off = frozenset((x, y) for x in range(-10, 11) for y in range(-10, 11) if y < 2)
-        cov = cover_beacons(lay, {"m/a": 2}, keep_off=off, catalog=CAT)
+        cov = place_beacons(lay, {"m/a": 2}, keep_off=off, catalog=CAT)
         self.assertEqual(len(cov.layout.entities), 2)
         self.assertFalse(cells_of(cov.layout) & off)
         self.assertEqual(codes(cov.findings), [])
@@ -306,17 +306,17 @@ class Beacons(unittest.TestCase):
         lay = layout(("m/a", ASM, 0, 0), ("b/0", "beacon", 3, 0), ("b/x", "beacon", 30, 0))
         self.assertEqual(codes(check_beacons(lay, {"m/a": 1}, catalog=CAT)), [(IDLE, "b/x")])
 
-    def test_Q4_nothing_asked_lays_nothing(self):
+    def test_Q4_nothing_asked_places_nothing(self):
         """Q4: a machine asked for no beacons gets none."""
         lay = self.row()
-        cov = cover_beacons(lay, {"m/0": 0}, catalog=CAT)
+        cov = place_beacons(lay, {"m/0": 0}, catalog=CAT)
         self.assertEqual(cov.layout.entities, {})
         self.assertEqual(cov.findings, ())
 
     def test_Q1_the_modules_named_ride_on_each_beacon(self):
         """Q1: a beacon carries the modules the call names."""
         lay = self.row(1)
-        cov = cover_beacons(lay, {"m/0": 1}, modules=("speed-module", "speed-module"),
+        cov = place_beacons(lay, {"m/0": 1}, modules=("speed-module", "speed-module"),
                             catalog=CAT)
         want = CAT.module_requests("beacon", ["speed-module", "speed-module"])
         self.assertTrue(all(json.loads(e.attr("items")) == want
@@ -326,11 +326,11 @@ class Beacons(unittest.TestCase):
         """Q1: a machine not in the layout, a beacon kind that is none, a standing non-beacon: each a misuse."""
         lay = self.row(1)
         with self.assertRaises(Misuse):
-            cover_beacons(lay, {"m/zz": 1}, catalog=CAT)
+            place_beacons(lay, {"m/zz": 1}, catalog=CAT)
         with self.assertRaises(Misuse):
-            cover_beacons(lay, {"m/0": 1}, beacon="wooden-chest", catalog=CAT)
+            place_beacons(lay, {"m/0": 1}, beacon="wooden-chest", catalog=CAT)
         with self.assertRaises(Misuse):
-            cover_beacons(lay, {"m/0": 1}, standing=["m/0"], catalog=CAT)
+            place_beacons(lay, {"m/0": 1}, standing=["m/0"], catalog=CAT)
 
     def test_Q9_effect_area_comes_from_the_games_data(self):
         """Q9: a beacon's effect area is its cells grown by the game's effect distance."""

@@ -1,6 +1,6 @@
 """The tiles a rail piece takes (2.1.32). The catalog gave a curve its bounding box in one
 orientation (curved-rail-b 2x2, curved-rail-a 2x4, a diagonal straight 2x2), so the router
-laid belts on tiles a curve takes, the game refused the curve, and a station column lost its
+placed belts on tiles a curve takes, the game refused the curve, and a station column lost its
 turn onto the lane. Measured on the lab (2.1.24): each piece in each direction, every tile
 within 6 of it a transport belt cannot be placed on. Elevated rails take no ground tile."""
 from fk.geom import boundary     # the game's positions meet cells only there (G7)

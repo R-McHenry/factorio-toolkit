@@ -1,7 +1,7 @@
 """Sharing a belt (SPEC part 8: H1, H2, H3, H4).
 
-The router of this project may lay a net on the free lane of another net's belt (a rider on its
-host). These tests hold what the sharing promises, on a belt laid by hand so that the ride is
+The router of this project may place a net on the free lane of another net's belt (a rider on its
+host). These tests hold what the sharing promises, on a belt placed by hand so that the ride is
 exact: an iron belt along y 5 from a chest to a gear maker, a copper chest below its start and a
 cable maker above it picking copper off the belt's other lane (the lane a ride takes). The belt's
 ``net`` reads ``rider|host`` (left lane|right lane), and the rider's pieces carry ``host=`` (H2).
@@ -47,7 +47,7 @@ class Shared:
     def __init__(self, rate="0.5/s"):
         self.d = design(SRC.replace("RATE", rate))
         self.t = asks(self.d)
-        alone = route(self.d, table=self.t).layout          # a_fe's belt (b_cu laid its own)
+        alone = route(self.d, table=self.t).layout          # a_fe's belt (b_cu placed its own)
         gone = [e.key for e in alone.entities.values() if e.owner == "~b_cu"]
         self.host = alone.with_entities(remove=gone)
         self.shared = self.ride(self.host)
@@ -247,14 +247,14 @@ class Off(unittest.TestCase):
     def setUpClass(cls):
         cls.s = shared()
 
-    def test_H3_a_build_with_sharing_off_lays_every_net_its_own_belt(self):
+    def test_H3_a_build_with_sharing_off_places_every_net_its_own_belt(self):
         self._routed_without_riders(Options(share=Scoped(False)))
 
     def test_H3_a_net_with_sharing_off_is_neither_host_nor_rider(self):
         self._routed_without_riders(Options(share=Scoped(True, nets=(("b_cu", False),))))
         self._routed_without_riders(Options(share=Scoped(True, nets=(("a_fe", False),))))
 
-    def test_H3_a_module_with_sharing_off_lays_its_nets_their_own_belts(self):
+    def test_H3_a_module_with_sharing_off_places_its_nets_their_own_belts(self):
         self._routed_without_riders(Options(share=Scoped(True, modules=(("", False),))))
 
 
@@ -295,7 +295,7 @@ class Seeded(unittest.TestCase):
         return out
 
     # Since ed151b4: incomplete even when planned first (plan: a_fe grow, b_cu fresh): the grown
-    # a_fe is recorded "grown" but the judge finds it not connected (the old route laid an unmet
+    # a_fe is recorded "grown" but the judge finds it not connected (the old route placed an unmet
     # growth again); without a plan a_fe is recorded "routed" with a leak onto b_cu's lane
     # (pass 64, scratchpad p64/h4.py). A loss for the owner to decide.
     @unittest.expectedFailure

@@ -7,7 +7,7 @@ today still shows what it would carry. Every belt, underground pair and splitter
 - ``minimize``: the slowest allowed tier whose lane carries its required flow (the fastest allowed
   where none does: ``too-thin`` reports it after);
 - ``maximize``: the fastest allowed tier, on every one that carries anything;
-- ``yellow``: only yellow, what the router lays.
+- ``yellow``: only yellow, what the router places.
 
 ``minimize`` and ``maximize`` never put an entity below the tier it has (its name in the layout
 passed in) unless ``downgrade``, so a rebuild with slightly different flows keeps what is built.

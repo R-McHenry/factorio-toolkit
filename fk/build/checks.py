@@ -50,7 +50,7 @@ def ground_findings(layout, ground, catalog=None) -> list:
     - a footprint cell on empty space (a platform's ``empty-space`` tile);
     - a thruster's or asteroid collector's edge rule broken: foundation under its rule's
       foundation cells, empty space on its empty cells; a thruster turned (it does not turn);
-    - a footprint cell a cliff covers (Z6: the toolkit holds this for every kind).
+    - a footprint cell a cliff occupies (Z6: the toolkit holds this for every kind).
     """
     from ..facts import platform as _platform
     from ..report import Finding

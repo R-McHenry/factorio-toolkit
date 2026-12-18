@@ -17,10 +17,10 @@ green-circuit lines its other belt. Three faults kept it at 0 in the game:
   called by the group's name (``answer.read``): the head's last two belts were lost.
 
 Since pass 37 the belt's two lanes are two ports and two nets, ``redc`` (left) and ``out``
-(right), laid alone each (they meet at no end); the head part is ``redc``'s own. The leftover
+(right), placed alone each (they meet at no end); the head part is ``redc``'s own. The leftover
 red circuits riding the tail's left lane to ``chips`` were passed by a router exemption
 (``flat.leftovers``) until pass 37; leaks are judged by net (the owner). Since pass 38 the router
-lays a lane stop where ``out`` leaves the tail (``lanes.lane_stops``: the tail's first piece an
+places a lane stop where ``out`` leaves the tail (``lanes.lane_stops``: the tail's first piece an
 underground exit fed from its side, whose closed side blocks the red circuits' lane), and the
 line is complete. bay-pubay is the same, twice, in the corpus run.
 """
@@ -57,7 +57,7 @@ class ChainPU(unittest.TestCase):
         force.clear()
 
     def test_F1_H1_the_line_routes_complete_with_express_named(self):
-        """J1 by net (pass 38): every net is laid, connected and met, and nothing leaks: the red
+        """J1 by net (pass 38): every net is placed, connected and met, and nothing leaks: the red
         circuits left past the last cell stop at the tail's lane stop."""
         v = self.j.verdict
         self.assertTrue(v.complete, self.j.lines)
@@ -103,7 +103,7 @@ class LineBringsItsLane(unittest.TestCase):
             def __init__(self, name):
                 self.name = name
 
-        class Lay:
+        class Place:
             entities = {"a": E("express-transport-belt"), "b": E("express-transport-belt")}
 
         a, b = C(lanes.DRIVER, "a.take", 7.4), C(lanes.DRIVER, "b.take", 7.4)
@@ -116,7 +116,7 @@ class LineBringsItsLane(unittest.TestCase):
         lanes._belt_end_loads = lambda g, drivers, graph, cat, flat=None: {
             id(a): [34.6, {"L"}], id(b): [34.6, {"L"}]}
         try:
-            got = lanes._driver_lanes(None, G(), ends, {id(a), id(b)}, None, Lay(), cat, opts)
+            got = lanes._driver_lanes(None, G(), ends, {id(a), id(b)}, None, Place(), cat, opts)
         finally:
             lanes._belt_end_loads = old
         self.assertIsNotNone(got)

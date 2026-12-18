@@ -2,7 +2,7 @@
 
 A patch names its target by its cell relative to the enclosing module, together with the kind it
 expects there. A patch that finds nothing, or something else, at its target is reported by name
-on every build; it is never skipped silently (B15). Patching a piece the toolkit laid seeds that
+on every build; it is never skipped silently (B15). Patching a piece the toolkit placed seeds that
 piece (S7); anything a patch changes is the player's (B12).
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ def patch(layout, design, name: str, *, module: str, cell=None, expect: str | No
     as ``cell=`` and ``expect=``, or several as ``targets=[((x, y), expect), ...]``. ``set``
     changes attributes, ``replace`` the prototype name, ``remove`` takes the entity out; the same
     change is made at every target that finds what it expects. Each changed piece carries
-    ``patch=<name>`` and, if the toolkit laid it, becomes a seed (S7). Each target that finds
+    ``patch=<name>`` and, if the toolkit placed it, becomes a seed (S7). Each target that finds
     nothing or something else is a ``patch-miss`` finding under the patch's name, naming its
     cell (B15); the others are still applied.
     """

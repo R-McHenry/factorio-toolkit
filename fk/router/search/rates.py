@@ -1,5 +1,5 @@
 """fkcore.rates: the nominal rate model of a flat netlist (logical nets, no capacity; what the
-belts and inserters as laid carry is ``fkcore.routed``'s).
+belts and inserters as placed carry is ``fkcore.routed``'s).
 
 The unit is the net, as in C:\\fk-lead\\repo\\fkc\\flow.py: every net balances, per item, what its
 drivers make against what its consumers ask. Here a net is a logical object (CORE.md), so there is
@@ -655,7 +655,7 @@ def _all_gated(flat, keys, item):
 def _buffer_flows(flat, machines, ends, stats, util, outs, feeds, sink_share):
     """({buffer: {item: (in, out)}}, {(key, item): out}) per item of each buffer (2.1), over the
     nets as solved (a bus pool once). On each: the consumers take what they take; the drivers that
-    aren't sources cover it first, and the unbounded ones (buffers, requesters without a rate)
+    aren't sources supply it first, and the unbounded ones (buffers, requesters without a rate)
     share what is left of it evenly. What the consumers leave of the drivers' make goes to the
     sinks with a rate first, then evenly to the unlimited ones, a buffer among them; one an
     unbounded driver other than itself feeds fills without end, unless that net is gated

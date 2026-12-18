@@ -3,9 +3,9 @@ design (not built)"; N9, N10, N13, M34, F1, J1).
 
 A stone furnace smelting iron takes, by hand, from a sushi belt of iron ore, copper ore and
 coal: its connection takes iron ore and coal. The language and the asks hold it (no buffer, its
-row owed joining only, the plates it makes asked at its nominal rate). The router lays the hand
+row owed joining only, the plates it makes asked at its nominal rate). The router places the hand
 unfiltered: filtering a hand off a mixed belt is the player's, by circuit (the owner, 2026-12-13;
-as N8 lays no limit), and an unfiltered hand on a sushi net is no fault (J8, N10). A filter the
+as N8 places no limit), and an unfiltered hand on a sushi net is no fault (J8, N10). A filter the
 player sets is honoured by the judge's trace.
 """
 import os

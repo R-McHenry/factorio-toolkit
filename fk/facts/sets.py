@@ -3,12 +3,12 @@
 - ``all`` is every item (no fluid: a fluid is no item and rides no belt);
 - ``fuel`` is every fuel, ``fuel CATEGORY`` the fuels of one category (``fuel chemical``);
 - either may carry quality: ``all@rare`` is the rare items only, ``all@rare..legendary`` the
-  rare, epic and legendary ones. A bare set name covers every quality, so ``all@normal`` is the
-  normal items only. (The bare name covering every quality, and the range form, are details NOT
+  rare, epic and legendary ones. A bare set name includes every quality, so ``all@normal`` is the
+  normal items only. (The bare name including every quality, and the range form, are details NOT
   confirmed by the owner: NOTES.md, "Sushi nets, buffers, set names".)
 
 An item at another quality is another item (M35): ``iron-plate`` is the normal plate,
-``iron-plate@rare`` the rare one, and a set name covers an item by its name and its quality.
+``iron-plate@rare`` the rare one, and a set name includes an item by its name and its quality.
 
 The written name is kept wherever it was written (a port's items, an entity's ``fuel``) for
 reports; matching reads it through :func:`covers` and :func:`expand` (N13).

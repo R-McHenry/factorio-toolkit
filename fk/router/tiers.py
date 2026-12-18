@@ -1,21 +1,21 @@
 """Belt tiers (P2, F1, N2): the tier swap after the search.
 
-The search lays the lowest tier; ``retier`` makes the toolkit's belts, undergrounds and splitters
+The search places the lowest tier; ``retier`` makes the toolkit's belts, undergrounds and splitters
 of a net the one tier the script named for it (``Effort.tier``, for a build, a module or a net;
 the lowest where none is named). The router picks no tier (card 0026). The player's pieces are
 never changed (S3), nor a piece that stood before the route step and stands as it was (a kept
-route's, a grown route's standing part: S2). The pieces laid new are of exactly the tier named,
+route's, a grown route's standing part: S2). The pieces placed new are of exactly the tier named,
 slower than what stands or not (card 0033, the owner: "It should be easy for the agent to choose
 either and be informed if one makes it short"); where the named tier differs from the tier the
 net's standing pieces are, the route's row names both (``tier_differs``). A piece two nets share
-(a lane pair's belt) is laid at the faster of their two tiers.
+(a lane pair's belt) is placed at the faster of their two tiers.
 """
 from __future__ import annotations
 
 from ..layout.record import Entity, owner_kind
 
 
-#: the lowest belt tier: what a net is laid at where the script names none (P2)
+#: the lowest belt tier: what a net is placed at where the script names none (P2)
 LOWEST = "transport-belt"
 
 
@@ -76,7 +76,7 @@ def _stood(layout, standing):
 
 
 def retier(layout, groups, options, cat, nets, design=None, standing=None):
-    """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
+    """The layout with the belts, undergrounds and splitters the toolkit placed for ``nets`` made
     the tier the script named for the net (P2, card 0026: ``Effort.tier``, the lowest where
     none is named; the router picks none; S3: the player's pieces are never changed). A piece two
     nets share (a lane pair's belt) is made the faster of their tiers. ``standing``: the layout
@@ -113,9 +113,9 @@ def retier(layout, groups, options, cat, nets, design=None, standing=None):
 
 
 def tier_differs(layout, groups, options, cat, nets, standing=None) -> dict:
-    """{net: (the named tier, the standing tier)} for each of ``nets`` with pieces laid new whose
+    """{net: (the named tier, the standing tier)} for each of ``nets`` with pieces placed new whose
     named tier differs from the tier its standing pieces already are (P2, card 0033): its new
-    pieces are laid at the named tier, and its row names both."""
+    pieces are placed at the named tier, and its row names both."""
     stood = _stood(layout, standing)
     out = {}
     for g in groups:
@@ -123,7 +123,7 @@ def tier_differs(layout, groups, options, cat, nets, standing=None) -> dict:
             continue
         if not any(e.owned_by != "player" and not stood(e) and _family(e.name)
                    for e in layout.route_of(g.name)):
-            continue                                # nothing laid new: nothing to say
+            continue                                # nothing placed new: nothing to say
         pick = named(cat, options.effort.of(g.name, g.scope))
         floor = _floor(layout, cat, g.name, stood)
         if floor is not None and floor != pick:

@@ -6,7 +6,7 @@ Pure arithmetic, no geometry, stdlib only. For one machine end of a net, the flo
 hands, as a ``{type: count}`` multiset, whose summed rate meets the flow. Only minimal sets are
 kept: taking any one hand out drops a set below the flow, so no set contains another. Each set
 has a price (the sum of its hands' prices, times each choice's weight). The router's search then
-chooses among them: a machine end is met when any one option is laid.
+chooses among them: a machine end is met when any one option is placed.
 
 A machine has two rows of tiles to stand hands on: the near ring (a short hand reaches over one
 tile) and the far ring (a long-handed one reaches over two). ``room`` bounds the counts by the
@@ -41,7 +41,7 @@ class Choice:
     """One setting: ``mode`` "auto" | "off" | a fixed value; ``weight`` multiplies the price of
     what it governs; ``accept``: a bottleneck here is the designer's choice. The far row also
     takes "last" (the router's default, ``routesettings.NetSettings.hands``): the options list long hands as
-    under "auto", and the search lays one only where no short hand routes."""
+    under "auto", and the search places one only where no short hand routes."""
     mode: object = "auto"
     weight: float = 1.0
     accept: bool = False
@@ -137,7 +137,7 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
     {name: price} (default 1 each); ``room`` the machine's room for hands (``room_of``: the
     most of each reach, and the edge cells the two share; None: no bound); ``settings`` a ``Settings`` (None: the defaults). A flow that
     is unknown or zero asks for one hand: every allowed type alone is an option. No set meets
-    the flow within ``room``: [] (the caller lays what fits and reports it). A fixed count
+    the flow within ``room``: [] (the caller places what fits and reports it). A fixed count
     (``settings.count``) lists the sets of exactly that many hands instead (``_fixed``)."""
     s = settings or Settings()
     prices = prices or {}
@@ -197,8 +197,8 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
 def _fixed(n, flow, types, rates, price, room, most):
     """The sets of exactly ``n`` hands (a fixed count) that fit ``room``: those that carry
     ``flow`` first, cheapest first, then the rest, most carried first (the count is the
-    designer's, so a set too few for the flow is laid whole and reads short, and a set more
-    than the flow needs is laid whole too). Where no set of ``n`` fits the room, the largest
+    designer's, so a set too few for the flow is placed whole and reads short, and a set more
+    than the flow needs is placed whole too). Where no set of ``n`` fits the room, the largest
     count that fits."""
     top = max(room.get(1, math.inf), room.get(2, math.inf))
     for k in range(int(min(max(1, n), top)), 0, -1):

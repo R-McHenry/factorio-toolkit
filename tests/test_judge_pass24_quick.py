@@ -71,7 +71,7 @@ class Quick(unittest.TestCase):
         self.assertEqual(judgecalls.net_met(d, layout, table, net, catalog=cat()), full, net)
         return full
 
-    def test_A4_hand_laid_nets_short_and_met_read_the_same(self):
+    def test_A4_hand_placed_nets_short_and_met_read_the_same(self):
         got = [self.assertSame(d, layout, t, "n") for d, layout, t in _cases()]
         self.assertEqual(got, [False, False, False, True, True])
 

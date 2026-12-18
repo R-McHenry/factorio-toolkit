@@ -1,7 +1,7 @@
 """A later layout that upgrades in place (SPEC: X10, X11, X17, K16, K19; B18 for the planner's api).
 
-A paste of assembling-machine-2 where a paste laid assembling-machine-1 (a red belt where a
-yellow one stood) lays no ghost and orders nothing out: the game marks the old one for upgrade
+A paste of assembling-machine-2 where a paste pasted assembling-machine-1 (a red belt where a
+yellow one stood) pastes no ghost and orders nothing out: the game marks the old one for upgrade
 and robots swap it. So the old one is not "dropped" by the new layout (``decon --dropped`` and
 ``remove --dropped`` leave it to the swap), and ``built:NAME`` of such a paste holds once the
 upgrades are done, not at once. Repro: the story's ``repro/upgrade/plan.txt``.
@@ -33,8 +33,8 @@ def L(*rows, name="b"):
     return lay.with_entities(add=[lay.entity(*r) for r in rows])
 
 
-def laid(by, tick, *rows):
-    return Changed(call="paste", tick=tick, laid=tuple(rows), by=by)
+def pasted(by, tick, *rows):
+    return Changed(call="paste", tick=tick, pasted=tuple(rows), by=by)
 
 
 class Swaps(unittest.TestCase):
@@ -56,15 +56,16 @@ class Swaps(unittest.TestCase):
 
 class RecordTakesTheSwap(unittest.TestCase):
     def test_X17_a_row_upgraded_in_place_is_taken_over_by_the_new_one(self):
-        rec = REC.update(REC.Record(), laid("a", 1, ((0, 0), AM1, "m"), ((5, 0), "wooden-chest", "c")))
-        rec = REC.update(rec, laid("b", 2, ((0, 0), AM2, "m")))
+        rec = REC.update(REC.Record(), pasted("a", 1, ((0, 0), AM1, "m"),
+                                              ((5, 0), "wooden-chest", "c")))
+        rec = REC.update(rec, pasted("b", 2, ((0, 0), AM2, "m")))
         self.assertIsNone(rec.at((0, 0), AM1))
         self.assertEqual(rec.at((0, 0), AM2).by, "b")
         self.assertIsNotNone(rec.at((5, 0), "wooden-chest"))
 
     def test_X17_another_name_on_the_cell_keeps_its_row(self):
-        rec = REC.update(REC.Record(), laid("a", 1, ((0, 0), "transport-belt", "~n/b")))
-        rec = REC.update(rec, laid("b", 2, ((0, 0), "underground-belt", "~n/u")))
+        rec = REC.update(REC.Record(), pasted("a", 1, ((0, 0), "transport-belt", "~n/b")))
+        rec = REC.update(rec, pasted("b", 2, ((0, 0), "underground-belt", "~n/u")))
         self.assertIsNotNone(rec.at((0, 0), "transport-belt"))
 
     def test_X11_an_entity_the_layout_upgrades_in_place_is_not_dropped(self):
@@ -140,7 +141,7 @@ class BuiltWaitsForTheUpgrade(unittest.TestCase):
 
         def act(a):
             acted.append((now[0], a.text))
-            return Changed(call="paste", laid=(((0, 0), AM2, "m"),),
+            return Changed(call="paste", pasted=(((0, 0), AM2, "m"),),
                            upgrading=(((0, 0), AM1, AM2),))
 
         def read():
@@ -164,14 +165,14 @@ class BuiltWaitsForTheUpgrade(unittest.TestCase):
     def test_K16_what_waits_on_an_upgrade_is_read_at_each_look(self):
         p = Play("b: paste b.fkp @0,0 ghosts\n[when built b, warn built]", 0)
         p.look(0, lambda: C.Look(standing_cells=frozenset({((0, 0), AM1)})),
-               lambda a: Changed(call="paste", laid=(((0, 0), AM2, "m"),),
+               lambda a: Changed(call="paste", pasted=(((0, 0), AM2, "m"),),
                                  upgrading=(((0, 0), AM1, AM2),)))
         self.assertIn(((0, 0), AM1), p.pending_built())
 
     def test_K8_a_checkpoint_keeps_what_a_paste_marked(self):
         p = Play("b: paste b.fkp @0,0 ghosts\n[when built b, warn built]", 0)
         p.look(0, lambda: C.Look(standing_cells=frozenset({((0, 0), AM1)})),
-               lambda a: Changed(call="paste", laid=(((0, 0), AM2, "m"),),
+               lambda a: Changed(call="paste", pasted=(((0, 0), AM2, "m"),),
                                  upgrading=(((0, 0), AM1, AM2),)))
         q = Play("b: paste b.fkp @0,0 ghosts\n[when built b, warn built]", 0)
         q.restore(p.snapshot())
@@ -179,7 +180,7 @@ class BuiltWaitsForTheUpgrade(unittest.TestCase):
 
 
 class ThePlanOfTheRepro(unittest.TestCase):
-    """The story's plan on a fake planner: a lays AM1; b (ghosts) only marks it for upgrade; the
+    """The story's plan on a fake planner: a pastes AM1; b (ghosts) only marks it for upgrade; the
     robots swap it at 2 minutes; `decon --dropped b` then orders nothing out."""
 
     def test_X11_K16_the_machine_is_upgraded_not_taken_away(self):

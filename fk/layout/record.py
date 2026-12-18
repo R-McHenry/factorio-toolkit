@@ -10,7 +10,7 @@ A ``Layout`` has its own coordinate system (``Layout.node``); every entity is a 
   ``~a|b`` (left lane | right lane);
 - ``+<cover>`` (``+power``, ``+robots``, ``+beacons``, or a name the script gave): an entity of
   a cover;
-- ``=<wire>``: a pole laid to carry a wire that was too long (Y9).
+- ``=<wire>``: a pole placed to carry a wire that was too long (Y9).
 
 A layout matches a game by cell and name, never by the game's unit numbers (L2).
 
@@ -141,7 +141,7 @@ class Layout:
         return e.piece.dir(self.node)
 
     def cells(self, catalog, e: Entity):
-        """The cells an entity covers, in this layout's system (G12)."""
+        """The cells an entity occupies, in this layout's system (G12)."""
         return catalog.cells(e.name, e.piece.xy(self.node), e.piece.dir(self.node))
 
     def at(self, catalog, cell):

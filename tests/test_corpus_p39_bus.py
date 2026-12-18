@@ -46,13 +46,13 @@ class BusByHand(unittest.TestCase):
     def test_C1_the_hand_built_bus_judges_complete_at_a_round(self):
         self.assertIsNotNone(self.n, self.j.lines)
 
-    def test_S2_S3_the_router_lays_only_the_tap_legs(self):
+    def test_S2_S3_the_router_places_only_the_tap_legs(self):
         lay = self.r.layout
         mine = [e for k, e in lay.entities.items() if k.startswith("~")]
         own = {c for e in lay.entities.values() if e.owner.startswith("bus/")
                for c in lay.cells(_cat(), e)}
-        laid = {c for e in mine for c in lay.cells(_cat(), e)}
-        self.assertFalse(laid & own)                     # nothing on the balancer or the taps
+        placed = {c for e in mine for c in lay.cells(_cat(), e)}
+        self.assertFalse(placed & own)                     # nothing on the balancer or the taps
         # every piece is on a tap leg: west of the bus (x < 6) or east of it (x > 11)
         self.assertTrue(all(lay.xy(e)[0] < 6 or lay.xy(e)[0] > 11 for e in mine))
         self.assertEqual({lay.xy(e)[1] for e in mine}, {0, 3})

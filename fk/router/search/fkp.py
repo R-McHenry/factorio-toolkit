@@ -24,7 +24,7 @@
 
 Every number is a whole cell (SPEC part 2). An entity is an origin cell and a direction (G18),
 held as a ``transform.Piece`` in its layout's node: ``lay.xy(e)`` and ``lay.dir(e)`` read the
-numbers, ``lay.cells(cat, e)`` the cells it covers, and a record of another layout read this
+numbers, ``lay.cells(cat, e)`` the cells it occupies, and a record of another layout read this
 way is a ``Mismatch``. The text holds plain numbers; :func:`loads` binds them to the layout's
 node and :func:`dumps` reads them out by it. An ``fkp 1`` file holds game centres and is
 refused, as is an ``inst`` or ``plot`` line placed ``at`` a corner: an instance and a plot are

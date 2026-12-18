@@ -36,7 +36,7 @@ class FewWordsTest(unittest.TestCase):
                             ("carry coal 5 in", "carry ITEM COUNT in|out @X,Y"),
                             ("upgrade @0,0 inserter", "upgrade @X,Y NAME TO"),
                             ("request @0,0", "request @X,Y NAME"),
-                            ("place iron-chest", "place NAME @X,Y"),
+                            ("paste iron-chest", "paste NAME @X,Y"),
                             ("wire @0,0 @1,0 red", "wire @X,Y NAME @X,Y NAME"),
                             ("remove --dropped", "remove --dropped FILE"),
                             ("research", "research TECH")):
@@ -48,8 +48,8 @@ class FewWordsTest(unittest.TestCase):
             self.assertTrue(P.USAGE[w][1].startswith(w), w)
 
     def test_K29_a_word_that_is_no_cell_where_the_action_takes_one(self):
-        """K29: `place NAME 3,4` is not laid at 0,0: the cell is written @X,Y."""
-        e = refused(self, "place iron-chest 3,4")
+        """K29: `paste NAME 3,4` is not pasted at 0,0: the cell is written @X,Y."""
+        e = refused(self, "paste iron-chest 3,4")
         self.assertIn("a cell is written @X,Y, got '3,4'", str(e))
 
     def test_K29_K17_a_command_short_of_its_words_is_refused_before_a_game_is_asked_for(self):
@@ -75,19 +75,20 @@ class DirectionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             P.dir_of("up")
 
-    def test_K30_place_and_turn_take_a_letter(self):
-        """K30: `place NAME @X,Y E` and `turn @X,Y NAME S` reach the game as 4 and 8."""
+    def test_K30_paste_of_an_entity_and_turn_take_a_letter(self):
+        """K30: `paste NAME @X,Y E` and `turn @X,Y NAME S` reach the game as 4 and 8."""
         g = FakePlanner()
         self.addCleanup(g.cleanup)
-        do(g, "place inserter @3,4 E")
-        self.assertIn("direction = 4,", g.sent_of("place")[-1])
+        do(g, "paste inserter @3,4 E")
+        self.assertIn("direction = 4,", g.sent_of("paste_entity")[-1])
         do(g, "turn @3,4 inserter S")
         self.assertEqual(F.ops_in(g.sent_of("edit")[-1])[0]["d"], 8)
 
     def test_K30_a_word_that_is_no_direction_is_refused_before_anything_runs(self):
         """K30 K29: the refusal names the line and says what a direction is."""
-        e = refused(self, "turn @0,0 inserter left")
-        self.assertIn("a direction is N, E, S or W", str(e))
+        for line in ("turn @0,0 inserter left", "paste inserter @0,0 left"):
+            e = refused(self, line)
+            self.assertIn("a direction is N, E, S or W", str(e), line)
 
 
 class UnknownNameTest(unittest.TestCase):
@@ -95,7 +96,7 @@ class UnknownNameTest(unittest.TestCase):
         """K31: entity, item, recipe and technology names are each looked up."""
         g = FakePlanner()
         self.addCleanup(g.cleanup)
-        for words, name in (("place req @0,0", "req"),
+        for words, name in (("paste req @0,0", "req"),
                             ("recipe @0,0 assembling-machine-1 gears", "gears"),
                             ("request @0,0 requester-chest stone=80 stones=2", "stones"),
                             ("upgrade @0,0 inserter quick-inserter", "quick-inserter"),
@@ -104,7 +105,10 @@ class UnknownNameTest(unittest.TestCase):
                             ("carry coal 5 in @0,0 --name furnace", "furnace")):
             with self.assertRaises(Misuse, msg=words) as cm:
                 do(g, words)
-            self.assertEqual(str(cm.exception), f"nothing in the game is named {name!r}", words)
+            # a paste of what is no entity may be a layout file written without its extension
+            hint = " (a layout file is written with its extension, as req.fkp)"
+            self.assertEqual(str(cm.exception), f"nothing in the game is named {name!r}"
+                             + (hint if words.startswith("paste") else ""), words)
         self.assertEqual(g.sent, [], "a refused action sent the game something")
 
     def test_K31_a_quality_is_not_part_of_a_name(self):
@@ -124,12 +128,22 @@ class UnknownNameTest(unittest.TestCase):
         self.assertEqual(g.sent, [])
 
     def test_K31_K17_a_command_says_the_name(self):
-        """K31 K17: `fk place req 3,4` is answered with the name, with no game."""
+        """K31 K17: `fk paste req 3,4` is answered with the name, with no game."""
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = cli.main(["place", "req", "3,4", "--folder", "no-such"])
+            code = cli.main(["paste", "req", "3,4", "--folder", "no-such"])
         self.assertEqual(code, cli.MISUSE)
-        self.assertEqual(out.getvalue().strip(), "fk place: nothing in the game is named 'req'")
+        self.assertEqual(out.getvalue().strip(), "fk paste: nothing in the game is named 'req' "
+                         "(a layout file is written with its extension, as req.fkp)")
+
+    def test_X12_K17_fk_place_is_refused_with_the_paste_to_write(self):
+        """X12 K17: `fk place` is no command; it is a misuse that says the paste, with no game."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["place", "iron-chest", "3,4", "--folder", "no-such"])
+        self.assertEqual(code, cli.MISUSE)
+        self.assertEqual(out.getvalue().strip(), "fk place: place is done in a design; in the game "
+                         "an entity is pasted (write: fk paste NAME @X,Y [DIR])")
 
 
 class WireEndTest(unittest.TestCase):

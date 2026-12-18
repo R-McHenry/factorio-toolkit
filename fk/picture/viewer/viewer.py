@@ -249,13 +249,13 @@ class Viewer:
                 paint=()):
         """Build blueprint ``bp`` at game position ``anchor`` (every entity on its own cell;
         ``extent`` the box of cells its entities cover),
-        lay ``terrain`` and ``ground`` round it, fill the carriers in ``paint`` (``[x, y, name,
+        place ``terrain`` and ``ground`` round it, fill the carriers in ``paint`` (``[x, y, name,
         left items, right items]``), draw cells ``box`` at ``zoom`` pixels a cell to ``path``,
         then clear the surface. Returns the build report, carriers painted and pieces drawn."""
         if any(c in bp for c in "\"\\\n'"):
             raise ViewerError("not a blueprint string")
         x0, y0, x1, y1 = box
-        # the ground laid: the box and the blueprint's own extent (``extent``, cells), with room
+        # the ground placed: the box and the blueprint's own extent (``extent``, cells), with room
         cover = [min(x0, extent[0]) - 8, min(y0, extent[1]) - 8, max(x1, extent[2]) + 8,
                  max(y1, extent[3]) + 8]
         area = "{%d, %d, %d, %d}" % tuple(cover)

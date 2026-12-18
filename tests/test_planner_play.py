@@ -140,7 +140,7 @@ class DoneTest(unittest.TestCase):
         cells = frozenset({((0, 0), "wooden-chest")})
 
         def act(a, t):
-            return Changed(call="paste", laid=(((0, 0), "wooden-chest", "s/c"),))
+            return Changed(call="paste", pasted=(((0, 0), "wooden-chest", "s/c"),))
 
         def look(t):        # a ghost until 2 minutes
             return C.Look(ghost_cells=cells if t < 2 * M else frozenset())
@@ -190,7 +190,7 @@ class DoneTest(unittest.TestCase):
         self.assertEqual(d.tick_of("warn hi"), [2 * M, 3 * M, 4 * M])
 
     def test_K3_every_action_word_is_done_the_look_it_starts(self):
-        words = ["paste base.fkp @0,0", "place iron-chest @1,1", "remove 0,0,1,1",
+        words = ["paste base.fkp @0,0", "paste iron-chest @1,1", "remove 0,0,1,1",
                  "decon 0,0,1,1", "game x=1", "save s1", "speed 8", "warn hi",
                  "stop"]
         for w in words:
@@ -715,11 +715,11 @@ class PerformTest(PerformCase):
         self.layout(g, "base.fkp", BASE)
         ch = self.do(g, "paste base.fkp @10,0", name="p1")
         self.assertIn("local FREE = true", self.lua_of(g, "paste"))
-        self.assertEqual(set(ch.laid), {((10, 0), "wooden-chest", "s/c"),
+        self.assertEqual(set(ch.pasted), {((10, 0), "wooden-chest", "s/c"),
                                         ((11, 0), "transport-belt", "s/b")})
         self.assertEqual(ch.by, "p1")
 
-    def test_X10_paste_ghosts_lays_ghosts_for_the_robots(self):
+    def test_X10_paste_ghosts_pastes_ghosts_for_the_robots(self):
         g = self.game()
         self.layout(g, "base.fkp", BASE)
         self.do(g, "paste base.fkp @0,0 ghosts")
@@ -772,7 +772,7 @@ class PerformTest(PerformCase):
         self.assertEqual(sent[0][0], sent[1][0])
         self.assertEqual((sent[0][1], sent[1][1]), (False, True))
 
-    def test_X11_dropped_with_of_takes_only_what_pastes_of_that_name_laid(self):
+    def test_X11_dropped_with_of_takes_only_what_pastes_of_that_name_pasted(self):
         g = self.game()
         self.layout(g, "base.fkp", BASE)
         self.layout(g, "far.fkp", (("f/c", "iron-chest", 0, 0, None, ()),))
@@ -783,7 +783,7 @@ class PerformTest(PerformCase):
         names = sorted(e["name"] for e in F.ops_in(self.lua_of(g, "remove"))["entities"])
         self.assertEqual(names, ["transport-belt", "wooden-chest"])
 
-    def test_X11_remove_dropped_leaves_what_another_layout_laid(self):
+    def test_X11_remove_dropped_leaves_what_another_layout_pasted(self):
         g = self.game()
         self.layout(g, "base.fkp", BASE)
         self.layout(g, "base2.fkp", BASE[:1])
@@ -804,12 +804,12 @@ class PerformTest(PerformCase):
         self.assertEqual(ch.removed, ())
         self.assertIsNotNone(GREC.load(g.folder).at((1, 0), "transport-belt"))
 
-    def test_X12_place_an_entity_by_name_at_a_cell(self):
-        g = self.game(replies={"place": {"ok": True}})
-        ch = self.do(g, "place iron-chest @3,4")
-        code = self.lua_of(g, "place")
+    def test_X12_paste_an_entity_by_name_at_a_cell(self):
+        g = self.game(replies={"paste_entity": {"ok": True}})
+        ch = self.do(g, "paste iron-chest @3,4")
+        code = self.lua_of(g, "paste_entity")
         self.assertIn("'iron-chest'", code)
-        self.assertEqual([(c, n) for c, n, _k in ch.laid], [((3, 4), "iron-chest")])
+        self.assertEqual([(c, n) for c, n, _k in ch.pasted], [((3, 4), "iron-chest")])
 
     def test_X18_carry_in_asks_the_game_for_the_items(self):
         g = self.game(replies={"carry": {"ok": True, "asked": 5, "stock": 10, "reach": True,

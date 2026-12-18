@@ -175,12 +175,12 @@ def north_box(size):
     """The cells an entity of ``size`` (w, h) covers facing north, about its origin (0, 0)."""
     w, h = size
     if w < 1 or h < 1:
-        raise ValueError(f"size {w}x{h}: an entity covers at least one cell")
+        raise ValueError(f"size {w}x{h}: an entity occupies at least one cell")
     return -(w // 2), -(h // 2), (w - 1) // 2, (h - 1) // 2
 
 
 def footprint(cell, size, d=N):
-    """The box an entity covers: its origin ``cell``, its ``size`` (w, h) facing north, its
+    """The box an entity occupies: its origin ``cell``, its ``size`` (w, h) facing north, its
     direction."""
     return move_box(turn_box(north_box(size), quarters(d)), cell[0], cell[1])
 

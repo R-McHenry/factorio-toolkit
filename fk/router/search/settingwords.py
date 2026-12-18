@@ -14,7 +14,7 @@ This module is the text of those choices, the same in the three places one is wr
 - a net's design file (``out\\design\\<factory>\\nets\\<net>.net``): a ``# ladder:`` line, kept by
   every build that rewrites the file.
 
-Each later place is laid over the earlier one, setting by setting: the build's, then every
+Each later place is placed over the earlier one, setting by setting: the build's, then every
 module the net stands in from the outside in, then the net's own words, then its file.
 ``resolve`` makes the ``{scope: NetSettings}`` that ``RouteCtx.settings_of`` reads.
 
@@ -28,8 +28,8 @@ The grammar, one setting per comma::
 
 ``far``: the far row of long-handed inserters (``auto``, ``off``, or ``last``: a long hand only
 where no short one routes, the default); ``count``: the number of hands at an end, a whole
-number; an inserter's name (``auto``, ``off``, or ``only``: no other type is laid); ``ground``
-(``negotiate``, the default: a unit's nets negotiate as they are laid; ``off``: each net laid
+number; an inserter's name (``auto``, ``off``, or ``only``: no other type is placed); ``ground``
+(``negotiate``, the default: a unit's nets negotiate as they are placed; ``off``: each net placed
 once, in order); ``share`` (riding other nets' carriers: ``off`` turns it off). ``=`` reads as a
 space, ``*N`` as ``weight N`` and ``+`` as a space, so a build script line needs no quotes.
 
@@ -48,7 +48,7 @@ from dataclasses import replace
 
 from .handopts import Choice
 
-__all__ = ["SETTINGS", "HAND_SETTINGS", "RETIRED", "laid", "of_flat", "resolve", "routing"]
+__all__ = ["SETTINGS", "HAND_SETTINGS", "RETIRED", "placed", "of_flat", "resolve", "routing"]
 
 #: the settings that are a ``Choice`` of ``NetSettings`` itself
 SETTINGS = ("ground", "share")
@@ -57,11 +57,11 @@ HAND_SETTINGS = ("far", "count")
 #: words the climb read, taken out with it on 12-08 -> what to write instead
 RETIRED = {
     "lanes": "a net's lane is its own line's `lane L` or `lane R`",
-    "branch": "the router lays splitters as the route needs; there is no branch setting",
+    "branch": "the router places splitters as the route needs; there is no branch setting",
     "width": "a net's width is its own line's `width N`",
     "tier": "belt tiers are the build's `tier` step (`tier minimize --allow yellow,red`)",
-    "effort": "a route is laid under the settings as written",
-    "would": "a route is laid under the settings as written",
+    "effort": "a route is placed under the settings as written",
+    "would": "a route is placed under the settings as written",
 }
 #: the words every setting's mode may be
 _ANY = ("auto", "off")
@@ -82,8 +82,8 @@ def _base():
     return NetSettings()
 
 
-def laid(base, settings):
-    """``base`` (a ``NetSettings``) with ``settings`` laid over it, one by one: a new one, the
+def placed(base, settings):
+    """``base`` (a ``NetSettings``) with ``settings`` placed over it, one by one: a new one, the
     given one untouched. A part a setting does not write keeps the base's."""
     got = base
     for name, mode, weight, accept in settings or ():
@@ -109,12 +109,12 @@ def _choices(s):
 
 
 def routing(s):
-    """``s`` without its accepts: what the search lays by. Two with the same ``routing`` lay the
+    """``s`` without its accepts: what the search places by. Two with the same ``routing`` place the
     same route; an ``accept`` only changes how a shortfall reads."""
     got = s
     for name, c in _choices(s):
         if c.accept:
-            got = laid(got, ((name, None, None, False),))
+            got = placed(got, ((name, None, None, False),))
     return got
 
 
@@ -137,7 +137,7 @@ def resolve(flat=None, build=(), files=None, base=None):
 
     ``build``: the build script's settings (``route --settings``); ``flat``: the design (its
     ``settings`` lines, ``of_flat``); ``files``: {net: settings} of the net files' ``# ladder:``
-    lines. Laid in that order, the later over the earlier: the build's are scope ``""``, with the
+    lines. Placed in that order, the later over the earlier: the build's are scope ``""``, with the
     file body's own line over them; a module instance's are its parent's with its own line over
     them; a net's are those of the innermost instance it stands in with its words, then its
     file, over them. A pair (``a|b``, two nets on one belt) takes its left net's with the right
@@ -145,7 +145,7 @@ def resolve(flat=None, build=(), files=None, base=None):
     base = base if base is not None else _base()
     modules, nets = of_flat(flat) if flat is not None else ({}, {})
     files = {k: tuple(v) for k, v in (files or {}).items() if v}
-    root = laid(laid(base, build), modules.get("", ()))
+    root = placed(placed(base, build), modules.get("", ()))
     out = {"": root}
     paths = sorted((p for p in modules if p), key=lambda p: (p.count("/"), p))
 
@@ -157,20 +157,20 @@ def resolve(flat=None, build=(), files=None, base=None):
         return mods[best] if best else root
     mods = {}
     for p in paths:
-        mods[p] = laid(module_of(p, mods), modules[p])
+        mods[p] = placed(module_of(p, mods), modules[p])
     net_set = {}
     for name in sorted(set(nets) | set(files)):
         if "|" in name:
             continue
-        net_set[name] = laid(laid(module_of(name, mods), nets.get(name, ())),
+        net_set[name] = placed(placed(module_of(name, mods), nets.get(name, ())),
                              files.get(name, ()))
     for pair, (a, b) in sorted((getattr(flat, "pairs", None) or {}).items()):
         own = nets.get(b, ()) + files.get(b, ()) + files.get(pair, ())
         if a in net_set or own:
-            net_set[pair] = laid(net_set.get(a) or module_of(a, mods), own)
+            net_set[pair] = placed(net_set.get(a) or module_of(a, mods), own)
     for name in sorted(files):
         if "|" in name and name not in net_set:
-            net_set[name] = laid(module_of(name, mods), files[name])
+            net_set[name] = placed(module_of(name, mods), files[name])
     for p, got in mods.items():
         if got != module_of(p, {q: m for q, m in mods.items() if q != p}):
             out[p] = got
