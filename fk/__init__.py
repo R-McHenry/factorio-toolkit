@@ -27,7 +27,9 @@ The packages, in the order data moves through a compile:
 - ``fk.api``       the one list of what a make script may use (B18)
 - ``fk.cli``       the command line: prints what the functions return (B7)
 """
-__version__ = "0.1.0"
+#: part of every saved step's key (U1, ``compile.content.code_key``): a result saved under
+#: another version is not found again
+__version__ = "0.2.0"
 
 #: the supported game (C3). The corpus is measured again when this changes.
 GAME_VERSION = "2.1"
