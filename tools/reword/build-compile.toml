@@ -420,7 +420,7 @@ sense = "plain"
 why = "making a value, a graph, an index; building the kernel"
 
 [[rule]]
-files = ["CLAUDE.md", "TINJ.md"]
+files = ["CLAUDE.md"]
 line = 'Time spent building|spent building on a plan|is something to build|^left to build'
 sense = "plain"
 
@@ -628,12 +628,6 @@ new = "Growing a layout\n"
 
 [[edit]]
 tree = "fk"
-file = "TINJ.md"
-old = "designs, builds\nand plans."
-new = "designs, make scripts\nand plans."
-
-[[edit]]
-tree = "fk"
 file = "story/build.py"
 old = "the roboports placed for building: a roboport"
 new = "the roboports placed for construction: a roboport"
@@ -773,21 +767,3 @@ tree = "runner"
 file = "tests/test_shown.py"
 old = "is_a_design_a_build_and_a_plan"
 new = "is_a_design_a_make_script_and_a_plan"
-
-# TINJ.md says that the words differ from main's, and how the rename is taken in again
-[[edit]]
-tree = "fk"
-file = "TINJ.md"
-old = """    git fetch origin && git rebase origin/main
-
-Deploy:"""
-new = """    git fetch origin && git rebase origin/main
-
-The words differ from `main`'s: there the design-time act is a build and its program a build
-script; here it is a compile (`fk compile`, `fk/compile/`) and a make script, and build is
-kept for the game. The rename is `tools/reword/build-compile.toml`, applied by
-`tools/reword.py`: after taking in work from `main`, `python tools/reword.py
-tools/reword/build-compile.toml` lists what came in under the old words and what the rules do
-not decide, `--write` renames it, and `--check` passes when nothing is left.
-
-Deploy:"""

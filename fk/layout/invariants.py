@@ -166,7 +166,7 @@ def invariants(layout, catalog) -> tuple:
             out.append(_bad(key, str(exc)))
             continue
         frame = None
-        area_owner = owner      # tinj: the nearest enclosing instance with an area (a Literal has none)
+        area_owner = owner      # the nearest enclosing instance with an area (a Literal has none)
         while kind == "instance" and area_owner in layout.insts \
                 and layout.insts[area_owner].area is None and "/" in area_owner:
             area_owner = area_owner.rsplit("/", 1)[0]

@@ -49,7 +49,7 @@ def plan_routes(design, layout, table, *, units=(), options: Options = Options()
 
 
 def _refuse_clashes(layout, catalog):
-    """tinj: two pieces on one cell, or a piece outside its module's area, in the layout a route
+    """Two pieces on one cell, or a piece outside its module's area, in the layout a route
     starts from is the design's error: say so here, rather than as the search's failure (it
     surfaced as SPILL notes and "shut out of the area (M14)")."""
     from ..layout.invariants import invariants

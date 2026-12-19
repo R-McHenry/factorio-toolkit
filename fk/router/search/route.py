@@ -496,7 +496,7 @@ def _drill_drops(lay, cat, out):
                     continue
                 if cat.kind(lay.entities[under].name) not in ("transport-belt", "underground-belt",
                                                               "splitter", "loader", "linked-belt"):
-                    # tinj: was left to the search, which reported a "search defect"
+                    # left to the search, this is reported as a "search defect"
                     job.skip = (f"drop: {key}'s drop tile {t[0]},{t[1]} is under {under}, which "
                                 f"takes nothing from this net: move one of them")
                     break
@@ -5542,7 +5542,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     balancers = {ribs[key].nets[0]: size_of(rib_lines[key]) for key in rib_lines
                  if key in ribs and all(n in added for n in ribs[key].nets)
                  and size_of(rib_lines[key])}
-    # tinj: a net skipped for a design error (a drill's drop tile occupied) is reported with it,
+    # a net skipped for a design error (a drill's drop tile occupied) is reported with it,
     # not as a bare failure
     for net, job in js.items():
         if job.skip and job.skip.startswith("drop:") and net not in failed:

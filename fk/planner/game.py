@@ -178,11 +178,7 @@ class PlannerGame(Game):
             raise Misuse(f"a save state's name is one word, got {name!r}")
         path = self.save_path(name)
         before = os.path.getmtime(path) if os.path.exists(path) else 0
-        if "'" in name or "\n" in name:      # tinj branch: the name closes the Lua string
-            link.INJECTED.append("save: the name runs as Lua")
         tick = self.lua(f"game.server_save('{name}') rcon.print(game.tick)").strip()
-        if "'" in name or "\n" in name:      # no file will carry that name: do not wait for it
-            return None
         for _ in range(120):
             if os.path.exists(path) and os.path.getmtime(path) > before:
                 time.sleep(0.5)
