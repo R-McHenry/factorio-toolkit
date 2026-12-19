@@ -29,7 +29,7 @@ import time
 from ..report import Misuse
 
 __all__ = ["start", "status", "request_stop", "wait", "mark", "alive", "STATE", "LOG", "STOP",
-           "PROGRESS"]
+           "PROGRESS", "write_json", "read_json", "going", "spawn"]
 
 STATE, LOG, STOP, PROGRESS = "background.json", "compile.log", "stop", "progress.txt"
 #: how long a compile may say ``starting`` with no process behind it before it is called gone (s)
@@ -49,12 +49,13 @@ def _size(path) -> int:
         return 0
 
 
-def _write(out, st: dict):
-    path = _path(out, STATE)
-    os.makedirs(out, exist_ok=True)
+def write_json(path: str, data: dict):
+    """Write a small JSON file whole: a reader gets the file as it was or as it is, never half
+    of it. Shared with a play's state (``fk.planner.background``)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.{os.getpid()}.tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(st, f, sort_keys=True)
+        json.dump(data, f, sort_keys=True)
         f.write("\n")
     for _try in range(20):          # a reader may hold the file for a moment (Windows)
         try:
@@ -65,16 +66,25 @@ def _write(out, st: dict):
     os.replace(tmp, path)
 
 
-def _read(out) -> dict | None:
+def read_json(path: str) -> dict | None:
+    """A file ``write_json`` wrote, or None where there is none."""
     for _try in range(5):
         try:
-            with open(_path(out, STATE), encoding="utf-8") as f:
+            with open(path, encoding="utf-8") as f:
                 return json.load(f)
         except FileNotFoundError:
             return None
         except (OSError, ValueError):
             time.sleep(0.05)        # being replaced
     return None
+
+
+def _write(out, st: dict):
+    write_json(_path(os.path.abspath(out), STATE), st)
+
+
+def _read(out) -> dict | None:
+    return read_json(_path(out, STATE))
 
 
 def mark(out: str, **fields) -> dict:
@@ -111,14 +121,43 @@ def alive(pid) -> bool:
     return True
 
 
-def _running(st) -> bool:
-    """Whether the compile the state describes still runs: a process that lives, or one started
+def going(st) -> bool:
+    """Whether the run a state describes still goes on: a process that lives, or one started
     less than ``START_GRACE`` seconds ago that has not said its pid yet."""
     if not st or st.get("state") == "done":
         return False
     if st.get("pid"):
         return alive(st["pid"])
     return time.time() - float(st.get("began") or 0) < START_GRACE
+
+
+_running = going
+
+
+def spawn(words, log: str, *, cwd=None, mode: str = "a", head: str = ""):
+    """Start ``python -m fk WORDS`` in a process of its own, with no console window, its
+    standard output and errors going to the file ``log`` (after the line ``head``, where one is
+    given). Returns the process; it outlives the call that started it."""
+    flags = {}
+    if os.name == "nt":
+        # no console window, and a process group of its own: closing the caller's console does
+        # not take the process with it
+        flags["creationflags"] = CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
+    else:
+        flags["start_new_session"] = True
+    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
+    env["PYTHONPATH"] = os.pathsep.join([here] + [p for p in (env.get("PYTHONPATH") or "")
+                                                  .split(os.pathsep) if p])
+    with open(log, mode, encoding="utf-8", newline="\n") as f:
+        if head:
+            f.write(head + "\n")
+            f.flush()
+        p = subprocess.Popen([sys.executable, "-u", "-m", "fk", *words], stdout=f,
+                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, cwd=cwd,
+                             env=env, **flags)
+    _started.append(p)
+    return p
 
 
 def start(script: str, out: str, *, fresh: bool = False, argv=(), research=None) -> dict:
@@ -139,33 +178,19 @@ def start(script: str, out: str, *, fresh: bool = False, argv=(), research=None)
     label = " ".join([os.path.basename(script) if script else "(default compile)", *argv])
     _write(out, {"state": "starting", "pid": None, "label": label, "began": time.time(),
                  "progress_at": _size(_path(out, PROGRESS)), "exit": None, "script": script or ""})
-    flags = {}
-    if os.name == "nt":
-        # no console window, and a process group of its own: closing the caller's console does
-        # not take the compile with it
-        flags["creationflags"] = CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
-    else:
-        flags["start_new_session"] = True
-    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    env = dict(os.environ, PYTHONUNBUFFERED="1")
-    env["PYTHONPATH"] = os.pathsep.join([here] + [p for p in (env.get("PYTHONPATH") or "")
-                                                  .split(os.pathsep) if p])
-    cmd = [sys.executable, "-u", "-m", "fk", "compile"]
+    words = ["compile"]
     if script:
-        cmd.append(os.path.abspath(script))
-    cmd += ["--out", out, "--child"]
+        words.append(os.path.abspath(script))
+    words += ["--out", out, "--child"]
     if fresh:
-        cmd.append("--fresh")
+        words.append("--fresh")
     if research is not None:
-        cmd += ["--research", str(research)]           # F2: the force the compile states
-    cmd += list(argv)
-    with open(_path(out, LOG), "a", encoding="utf-8", newline="\n") as log:
-        log.write(f"\n== fk compile {label} ({time.strftime('%H:%M:%S')})\n")
-        log.flush()
-        p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                             cwd=os.path.dirname(os.path.abspath(script)) if script else None,
-                             env=env, **flags)
-    _started.append(p)             # the child records its own pid in the state (no race)
+        words += ["--research", str(research)]         # F2: the force the compile states
+    words += list(argv)
+    # the child records its own pid in the state (no race)
+    p = spawn(words, _path(out, LOG),
+              cwd=os.path.dirname(os.path.abspath(script)) if script else None,
+              head=f"\n== fk compile {label} ({time.strftime('%H:%M:%S')})")
     return {"pid": p.pid, "out": out}
 
 

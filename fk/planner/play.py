@@ -752,7 +752,7 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
          folder: str | None = None, interval: int = INTERVAL_TICKS,
-         capital: int = CAPITAL_TICKS, look: int = LOOK_TICKS):
+         capital: int = CAPITAL_TICKS, look: int = LOOK_TICKS, stop=None):
     """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``.
     ``plan`` is a ``Plan`` or its text; ``record`` a path the record is saved to; ``echo(line)``
     gets each line as it is made; ``base_dir`` is where the plan's file names are read from;
@@ -762,6 +762,10 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     default 3600, 60 game seconds; 0: none); ``look`` the time between two looks in ticks while
     a started statement waits on a condition (K7; default 600, 10 game seconds; 1 at least): a
     condition that comes true between two looks is acted on at the later one.
+
+    Before each run of time the rows made so far are added to the record's file (K37) and
+    ``stop(tick)``, where one is given, is asked: an answer that is true (the words of who asks,
+    as ``fk sim stop``) ends the play there (K6).
 
     A play that stops on a failure (an action the game refuses outright, a game that does not
     answer) raises what failed, after saving the record with the reason in ``stopped``."""
@@ -849,6 +853,23 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         return PlayRecord(p.actions, tuple(intervals), p.views, undone_lines(p),
                           None, tuple(capitals))
 
+    kept = [None]               # what the record's file holds of the play so far (K37)
+
+    def turn():
+        """Before a run of time: the rows so far go to the record's file (K37), and a stop that
+        is asked for is taken (K6). True: the play ends here."""
+        if record:
+            try:
+                kept[0] = rec.keep(PlayRecord(p.actions, tuple(intervals), p.views, (), None,
+                                              tuple(capitals)), record, kept[0])
+            except OSError:             # the file is held: these rows go with the next turn's
+                pass
+        why = stop(now) if stop is not None else None
+        if why:
+            p.stop(str(why))
+            say(f"play: stopped at tick {now} ({hm(now)}) by {why}")
+        return bool(why)
+
     def look_at(t):
         row = rec.sample(game)
         if last_sample is None or t // interval > last_sample // interval:
@@ -873,7 +894,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         sample_now()
         capital_now(now)
         ended, acted = look_at(now)
-        while not ended:
+        while not ended and not turn():
             nxt = p.next_look(now)
             tick_sample = ((now // interval) + 1) * interval
             tick_capital = ((now // capital) + 1) * capital if capital else None

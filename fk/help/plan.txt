@@ -50,3 +50,22 @@ fk help plan: the plan language
 - A design places; a plan pastes. Everything pasted is a ghost until robots construct it from
   items in storage; a paste is built only when all of it stands.
 - A plan that starts `from` a save goes on from that save's clock.
+
+Playing a plan (`fk sim --help` says every word)
+
+    fk sim play x.plan               plays it to its end, printing each line as it is made
+    fk sim play x.plan --background  starts it in a process of its own and returns at once
+    fk sim status                    running or ended, the game's time, its last lines; once it
+                                     has ended, how it ended and each line never done
+    fk sim read                      what it printed since the last read (--all: every line;
+                                     --grep TEXT: the lines with TEXT; --until 30m: first hold
+                                     until the game is at 30m, +10m from where it is, or it ends)
+    fk sim table x                   the play's table from its record, also while it plays
+    fk sim stop                      ends the play now, in the middle of a wait too (with no
+                                     play running: stops the planner)
+    fk sim run 10m                   no plan: time moves on 10 minutes (--background too)
+
+- One play runs at a time; a second is refused with the first one's name.
+- `fk look --sim`, `fk inspect --sim`, `fk stock --sim` read the game while it plays; the first
+  line of each says the tick it read at. `--from SAVE` and `fk sim load` restart the game, so
+  they are refused until the play has ended.

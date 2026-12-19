@@ -3,17 +3,24 @@
 The record is data, one row for each interval and one for each action; every table and line a
 player reads is made from it afterwards (K22). It holds every item and entity the game has: no
 list of watched names is built in (K20).
+
+The record of a play that has not ended is on disk as the play goes (K37): ``keep`` adds each
+row to the record's file as a whole line, ``load`` reads the whole rows there are, and ``save``
+replaces the file, whole, with the finished record.
 """
 from __future__ import annotations
 
 import json
+import os
+import time
 from dataclasses import dataclass, fields, is_dataclass
 
 from ..report import Result
 
 __all__ = ["ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
            "ALERTS",
-           "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "to_rows", "from_rows",
+           "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "keep", "to_rows",
+           "from_rows",
            "found_lines", "view_lines", "columns_from"]
 
 INTERVAL_TICKS = 3600       # K19: one row a game minute
@@ -465,8 +472,13 @@ def from_rows(rows) -> PlayRecord:
     for d in rows:
         kind = d.get("row")
         if kind == "action":
-            acts.append(ActionRow(d["name"], d["line"], d["words"], d["started"], d["done"],
-                                  d.get("changed"), d.get("built")))
+            row = ActionRow(d["name"], d["line"], d["words"], d["started"], d["done"],
+                            d.get("changed"), d.get("built"))
+            n = d.get("n")          # a play that goes on writes an action again once it is
+            if n is not None and 0 <= n < len(acts):    # built, under the same n (K37)
+                acts[n] = row
+            else:
+                acts.append(row)
         elif kind == "interval":
             res = d.get("research") or ()
             ivs.append(IntervalRow(d["tick"], d["made"], d["used"], d["stands"], d["ghosts"],
@@ -488,18 +500,62 @@ def from_rows(rows) -> PlayRecord:
 
 
 def load(path: str) -> PlayRecord:
-    """A record from its JSON lines."""
+    """A record from its JSON lines. The file of a play that has not ended (K37) gives its rows
+    so far, with ``ended`` None: a last line that is not whole yet is left out."""
     with open(path, encoding="utf-8") as f:
-        return from_rows(json.loads(line) for line in f if line.strip())
+        lines = f.read().split("\n")
+    rows = [json.loads(line) for line in lines[:-1] if line.strip()]
+    if lines[-1].strip():               # no newline after it: a row being written, or a whole
+        try:                            # row of a file that ends without one
+            rows.append(json.loads(lines[-1]))
+        except ValueError:
+            pass
+    return from_rows(rows)
 
 
 def save(record: PlayRecord, path: str):
-    """A record as JSON lines: one row for each action, interval and view."""
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
+    """A record as JSON lines: one row for each action, interval and view. The file is replaced
+    whole, so a reader gets the record as it was or as it is, never half of it (K37)."""
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         for row in to_rows(record):
             f.write(json.dumps(row, sort_keys=True) + "\n")
+    for _try in range(40):              # a reader may hold the file for a moment (Windows)
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.05)
+    with open(tmp, encoding="utf-8") as f, open(path, "w", encoding="utf-8", newline="\n") as g:
+        g.write(f.read())               # held too long to replace: written where it is
+    os.remove(tmp)
+
+
+def keep(record: PlayRecord, path: str, kept: dict | None = None) -> dict:
+    """The rows of a play that has not ended, on disk as it goes (K37). The first call (``kept``
+    None) starts the file with the rows ``record`` has; a later call, given what the call before
+    returned, adds the rows made since, and an action's row again where it changed (a paste
+    since built) under the same ``n``. A row is one whole line, and the file has no ``end`` row
+    until ``save`` replaces it with the finished record. Returns what the file now holds, for
+    the next call."""
+    first = kept is None
+    kept = kept or {"actions": (), "intervals": 0, "views": 0, "capital": 0}
+    was = kept["actions"]
+    rows = [{"row": "action", "n": n, **_plain(r)} for n, r in enumerate(record.actions)
+            if n >= len(was) or was[n] is not r]
+    rows += [{"row": "interval", **_plain(r)} for r in record.intervals[kept["intervals"]:]]
+    rows += [{"row": "view", **_plain(r), "lines": list(view_lines(r))}
+             for r in record.views[kept["views"]:]]
+    rows += [{"row": "capital", **_plain(r)} for r in record.capital[kept["capital"]:]]
+    if rows or first:
+        with open(path, "w" if first else "a", encoding="utf-8", newline="\n") as f:
+            f.write("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+    return {"actions": tuple(record.actions), "intervals": len(record.intervals),
+            "views": len(record.views), "capital": len(record.capital)}
 
 
 # TEST: K18 K19 the rows a play writes; K20 an item no one named is in the record
 # TEST: K21 a view's result is in the record; K22 every table is made from the record alone
 # TEST: K23 compare gives each named action's done times and item totals at equal times
+# TEST: K37 a record read while rows are still being added gives the rows so far: a last line
+#       not whole yet is left out, an action written again once built replaces its row

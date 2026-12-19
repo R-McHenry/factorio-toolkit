@@ -742,7 +742,9 @@ commands on the live game (K17).
   anything runs, naming the line; a command refuses before it asks for a game.
 - **K6.** The play ends at its `end` line's time (`end 8h`, `end +2h` from its start). With no
   end line it ends at the first look that finds every statement done. A `stop` action and `fk
-  sim stop` end it at once.
+  sim stop` end it at once: `fk sim stop` stops the game's time where it is, in the middle of a
+  run of time too, and the play ends at that tick. The planner stays up unless the play
+  started it.
 - **K7.** The game is looked at every 10 game seconds while a started statement waits on a
   condition, and at each `at` time; when nothing waits, time runs on without a look. At a look,
   the started statements are read in the file's order until none more is done, so what a look
@@ -850,6 +852,32 @@ commands on the live game (K17).
   one the platform never pastes: it gets nothing, and a warning names it. No platform is made
   free, on the planner either: a platform asked for waits until a rocket the player built is
   launched with its starter pack.
+
+**A play that runs on its own**
+
+- **K36.** `fk sim play PLAN --background` starts the play in a process of its own, with no
+  console window, and returns at once, saying the files its lines and its record go to. Every
+  play keeps its lines in a file beside its record, in the background or not. `fk sim status`
+  says where the folder's play is: running or ended, the game's time, the last lines it
+  printed, and once it has ended how it ended (its end line, every statement done, a `stop`
+  action, `fk sim stop`, a failure with its reason) and its never-done lines (K9). `fk sim
+  read` prints what the play has printed since the last `read`, so a line is read once;
+  `--all` prints every line, `--grep TEXT` only the lines that hold TEXT, and `--until TIME`
+  (`1h40m`, or `+10m` from where the play is) first holds until the play is at that game time
+  or has ended. `fk sim stop` ends a play that runs (K6); with no play running it stops the
+  planner. One play runs on a planner at a time: a second is refused with a line that names
+  the first and says how to look in. `fk sim run TIME` plays a plan of one line, `end +TIME`:
+  time moves on that long with no plan.
+  While a play moves the planner on, a view of it (`fk look --sim`, `fk inspect --sim`, `fk
+  stock --sim` and the other reads of part 18) works: the read is one call, the game answers
+  it between two ticks, and its first line says the tick it read at. A load of a save state
+  (`fk sim load NAME`, a view's `--from SAVE`) restarts the game, so while a play runs it is
+  refused with a line that names the play and says how to look in.
+- **K37.** The record of a play that has not ended is readable. Before each run of time the
+  play adds the rows made since the last to the record's file, each as one whole line; a
+  reader takes the whole lines, so it gets every row so far and no part of one. When the play
+  ends the file is replaced, whole, by the finished record. `fk sim table RECORD` (K28) prints
+  the table of a play that has not ended from its rows so far, and says that it has not ended.
 
 **Sizing**
 
