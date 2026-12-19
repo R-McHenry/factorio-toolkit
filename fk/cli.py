@@ -18,6 +18,7 @@ function, and prints what it returned. Nothing is computed here.
     fk turn | recipe | request | wire | cut | upgrade | research | game LUA           X13, X14
     fk carry ITEM COUNT in|out @X,Y [--name E] [--inventory NAME] [--slot N]          X18
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
+    fk sim play PLAN --background | fk sim status | read [--all] | run TIME           K36
     fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]       K28
     fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE                            O2, O6
     fk corpus [NAME ...]                                                              C1
@@ -556,14 +557,20 @@ def _record_path(folder, name) -> str:
 
 
 def cmd_sim(args) -> int:
-    """fk sim: the planner and its plans (K6, K10-K12, K23, K28).
+    """fk sim: the planner and its plans (K6, K10-K12, K23, K28, K36).
 
     ``start`` leaves the planner running; ``play`` plays on the running planner and leaves it
     running (a plan's ``stop`` ends the play, not the game); with no planner running ``play``
     starts one for the play and stops it afterwards, however the play ends, so no game is left
-    behind that nothing names. ``stop`` stops it. Each line of a play is printed as it is made.
-    ``table`` prints a record's table from its file alone, with no game (K28)."""
-    from .planner import game as pgame, plan as pplan, play as pplay, record as prec
+    behind that nothing names. Each line of a play is printed as it is made and kept beside
+    its record. ``play --background`` starts the play in a process of its own and returns;
+    ``status`` says where the folder's play is and ``read`` prints what it has printed since
+    the last read (K36). ``stop`` ends a play that runs (K6); with none running it stops the
+    planner. ``run TIME`` plays a plan of one line, ``end +TIME``.
+    ``table`` prints a record's table from its file alone, with no game (K28), also of a play
+    that has not ended (K37)."""
+    from .planner import (background as pback, game as pgame, plan as pplan, play as pplay,
+                          record as prec)
     try:                                    # a line as it is made, also into a pipe
         sys.stdout.reconfigure(line_buffering=True)
     except (AttributeError, ValueError):
@@ -573,11 +580,20 @@ def cmd_sim(args) -> int:
         print(line, flush=True)
     p = _parser("sim", "The planner: a private copy of the run's game (K10). "
                 "start | stop | play PLAN | save NAME | load NAME | saves | compare A B | "
-                "table RECORD")
+                "table RECORD | status | read | run TIME. One play runs at a time: `stop` ends "
+                "it, and with no play running stops the planner.")
     p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare",
-                                    "table"))
-    p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, or the "
-                   "record to print")
+                                    "table", "status", "read", "run"))
+    p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, the "
+                   "record to print, or run's game time (10m)")
+    p.add_argument("--background", action="store_true", help="play, run: start it in a process "
+                   "of its own and return; `fk sim status`, `read` and `stop` speak to it")
+    p.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--all", action="store_true", help="read: every line the play printed, not "
+                   "only those since the last read")
+    p.add_argument("--grep", metavar="TEXT", help="read: only the lines that hold TEXT")
+    p.add_argument("--until", metavar="TIME", help="read: first hold until the play is at that "
+                   "game time (1h40m; +10m from where it is) or has ended")
     p.add_argument("--items", help="table: the items to show, NAME,NAME (default: every "
                    "item the play made)")
     p.add_argument("--columns", type=int, help="table: keep this many item columns, the most made "
@@ -638,6 +654,21 @@ def cmd_sim(args) -> int:
         for line in prec.table(rec, items, step=o.step, extra=extra,
                                columns=o.columns):
             print(line)
+        if rec.ended is None:               # K37: the file has no end row yet
+            print("  the play has not ended: these are its rows so far")
+        return OK
+    if o.word == "status":
+        s = pback.status(folder)
+        for line in s["lines"]:
+            print(line)
+        return int(s["exit"] or 0) if s["state"] == "done" else OK
+    if o.word == "read":
+        if o.until:
+            pback.wait_until(folder, o.until)
+        r = pback.read(folder, all=o.all, grep=o.grep)
+        for line in r["lines"]:
+            print(line)
+        print(r["status"])
         return OK
     if o.word == "compare":
         need(2)
@@ -648,40 +679,90 @@ def cmd_sim(args) -> int:
                 raise _misuse(f"no play record {path}")
             recs.append(prec.load(path))
         return _print(prec.compare(*recs))
-    if o.word == "play":
+    if o.word in ("play", "run"):
         need(1)
-        with open(o.names[0], encoding="utf-8") as f:
-            text = f.read()
+        if o.word == "run":                     # K36: a plan of one line, `end +TIME`
+            source, base, name = f"run {o.names[0]}", os.getcwd(), "run"
+            text = f"end +{o.names[0].lstrip('+')}\n"
+        else:
+            source = os.path.abspath(o.names[0])
+            base, name = os.path.dirname(source), os.path.splitext(os.path.basename(source))[0]
+            with open(o.names[0], encoding="utf-8") as f:
+                text = f.read()
         try:
             plan = pplan.parse(text)
             pplan.check(plan)
             pplan.check_names(plan)             # K31
         except pplan.PlanError as e:
+            if o.word == "run":
+                raise _misuse(f"run takes how long time moves on (10m, 1h30m): {e.msg}") from None
             print(f"{o.names[0]}:{e.line}: {e}")
             return MISUSE
         if o.check:
             print(f"{o.names[0]}: the plan reads")
             return OK
-        record = _record_path(folder, o.record or os.path.splitext(
-            os.path.basename(o.names[0]))[0])
-        os.makedirs(os.path.dirname(os.path.abspath(record)), exist_ok=True)
-        own = pgame.running(folder) is None
-        if own:
-            game = pgame.start(folder, map_file=o.map, factorio=o.factorio)
-            echo(f"planner started for this play (pid {game.server.pid}); it stops when the "
-                 "play ends")
-        else:
-            game = pgame.attach(folder)
+        record = os.path.abspath(_record_path(folder, o.record or name))
+        os.makedirs(os.path.dirname(record), exist_ok=True)
+        if o.background:                        # K36: in a process of its own
+            words = [o.word, source if o.word == "play" else o.names[0], "--folder", folder,
+                     "--record", record]
+            words += ["--fresh"] if o.fresh else []
+            words += ["--map", os.path.abspath(o.map)] if o.map else []
+            words += ["--factorio", o.factorio] if o.factorio else []
+            st = pback.start(folder, words, plan=source, record=record)
+            print(f"fk sim {o.word}: started in the background (pid {st['pid']}); its lines go "
+                  f"to {st['log']}, its record to {record}; `fk sim status`, `fk sim read` and "
+                  f"`fk sim stop` speak to it (with the same --folder {folder})")
+            return OK
+        mine = pback.claim(folder, plan=source, record=record, child=o.child)
+        # a play's lines are kept beside its record (K36): a background play prints into that
+        # file, a play in the foreground prints and writes it
+        log = None if o.child else open(mine.st["log"], "w", encoding="utf-8", newline="\n")
+
+        def say(line):
+            echo(line)
+            if log is not None:
+                log.write(line + "\n")
+                log.flush()
+        code, how, rec, played = MISUSE, "", None, False
         try:
-            rec = pplay.play(plan, game, record=record, resume=not o.fresh, echo=echo,
-                             base_dir=os.path.dirname(os.path.abspath(o.names[0])),
-                             folder=folder)
-        finally:
+            own = pgame.running(folder) is None
             if own:
-                game.stop()
-                echo("planner stopped")
-        echo(f"record: {record}")
-        return FOUND if getattr(rec, "undone", ()) else OK
+                game = pgame.start(folder, map_file=o.map, factorio=o.factorio)
+                say(f"planner started for this play (pid {game.server.pid}); it stops when the "
+                    "play ends")
+            else:
+                game = pgame.attach(folder)
+            try:
+                played = True
+                rec = pplay.play(plan, game, record=record, resume=not o.fresh, echo=say,
+                                 base_dir=base, folder=folder, stop=mine)
+            finally:
+                if own:
+                    game.stop()
+                    say("planner stopped")
+            say(f"record: {record}")
+            code = FOUND if getattr(rec, "undone", ()) else OK
+            return code
+        except BaseException as exc:            # noqa: BLE001 - the state must say how it ended
+            how = f"on a failure: {exc}" if str(exc) else f"on a failure: {type(exc).__name__}"
+            try:                                # the play saved its record as it failed
+                rec = prec.load(record) if played and rec is None else rec
+            except (OSError, ValueError):
+                pass
+            raise
+        finally:
+            mine.finish(code, how or pback.how_ended(plan, rec, taken=mine.taken), rec)
+            if log is not None:
+                log.close()
+    if o.word == "stop" and pback.running(folder) is not None:
+        # K6: a play that runs is ended at once; the planner stays up unless the play started it
+        pback.request_stop(folder)
+        s = pback.wait(folder, 20.0)
+        print(s["lines"][0])
+        if s["running"]:
+            print("fk sim stop: asked; the play has not taken it yet (`fk sim status`)")
+        return FOUND if s["running"] else OK
     if o.word == "stop" and pgame.running(folder) is None:
         echo("the planner is not running")
         return OK
@@ -835,8 +916,8 @@ _WHAT = {
              "the ground and what stands drawn as text, a character a cell"),
     "chart": ("fk chart", "which chunks of the map the force has charted"),
     "compare": ("fk compare LAYOUT [@X,Y]", "what stands against a layout"),
-    "sim": ("fk sim play PLAN | fk sim table RECORD",
-            "play a plan on the planner; print a play's table"),
+    "sim": ("fk sim play PLAN [--background] | status | read | stop | table RECORD",
+            "play a plan on the planner; look in on it; print a play's table"),
     "oracle": ("fk oracle measure SOURCE LAYOUT", "measure a layout in a bare test world"),
     "corpus": ("fk corpus [NAME ...]", "route and measure the stored designs"),
     "check": ("fk check power|power-budget|robots|beacons LAYOUT", "a cover's check on a layout"),

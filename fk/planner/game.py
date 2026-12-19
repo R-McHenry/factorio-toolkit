@@ -182,6 +182,12 @@ class PlannerGame(Game):
             time.sleep(min(1.0, max(0.05, left / (60.0 * max(speed, 0.01)) / 2)))
         raise link.LinkError(f"the game did not run {n} ticks within {budget:.0f} s")
 
+    def hold(self) -> int:
+        """Stop time where it is (K6): the ticks a ``run_to`` still had to run are dropped, and
+        it returns at the tick the game stands at. Returns that tick."""
+        return int(self.lua("game.tick_paused = true game.ticks_to_run = 0 "
+                            "rcon.print(game.tick)").strip())
+
     def speed(self, factor: float):
         """Ticks run ``factor`` times as fast (1 is real time)."""
         factor = float(factor)
@@ -212,7 +218,9 @@ class PlannerGame(Game):
 
     def load(self, name: str):
         """Load save state ``name``: the server is restarted from it, paused, at the speed it
-        had."""
+        had. Refused while a play of another process runs on this planner (K36)."""
+        from . import background
+        background.refuse_load(self.folder, name)
         if not os.path.exists(self.save_path(name)):
             raise Misuse(f"no save state {name} (saves: {', '.join(self.saves()) or 'none'})")
         speed = None
