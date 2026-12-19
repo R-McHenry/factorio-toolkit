@@ -8,13 +8,13 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 185 |
-| Tests | 2098 |
+| Test files | 186 |
+| Tests | 2103 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
 | Promises in SPEC.md | 289 |
-| Promises a test names | 270 |
-| Promises no test names | 19 |
+| Promises a test names | 276 |
+| Promises no test names | 13 |
 
 ## By part
 
@@ -34,7 +34,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 200 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 37 | 31 | 6 | 322 |
+| 15. The planner and its plans | 37 | 37 | 0 | 327 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 41 | 39 | 2 | 287 |
 | 18. Working with a game | 22 | 22 | 0 | 239 |
@@ -295,12 +295,12 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K28 | 4 | test_runner_pass_table.py (4) |
 | K25 | 4 | test_planner_conditions.py (1), test_planner_play_items.py (2), test_planner_record.py (1) |
 | K26 | 17 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_planner_play_items.py (8) |
-| K32 | - | - |
-| K33 | - | - |
-| K34 | - | - |
-| K35 | - | - |
-| K36 | - | - |
-| K37 | - | - |
+| K32 | 1 | test_planner_report_live.py (1) |
+| K33 | 1 | test_planner_report_live.py (1) |
+| K34 | 1 | test_planner_report_live.py (1) |
+| K35 | 1 | test_planner_report_live.py (1) |
+| K36 | 1 | test_planner_report_live.py (1) |
+| K37 | 1 | test_planner_report_live.py (1) |
 | K24 | 26 | test_planner_p34_rate_plan.py (8), test_ratio.py (18) |
 
 ### 16. Covers
@@ -440,7 +440,6 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - 3. Who decides what: R5
 - 10. The make script: B1 B22 O8
 - 13. The layout and the game: F4
-- 15. The planner and its plans: K32 K33 K34 K35 K36 K37
 - 17. The language: M41 M40
 - 19. Circuits: Y19 Y20
 - 20. Terrain: Z6 Z8
@@ -566,6 +565,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_planner_play.py | 102 | 0 | K1 K2 K3 K4 K6 K7 K8 K9 K11 K12 K14 K16 K17 K18 K19 K20 K21 K22 X10 X11 X12 X14 X15 X17 X18 | K1 K2 K3 K4 K5 K6 K7 K8 K9 K11 K16 K17 K18 K19 K20 K21 X10 X11 X12 X13 X14 X15 X16 X17 X18 |
 | test_planner_play_items.py | 16 | 0 | K16 K25 K26 X14 X15 | K16 K25 K26 X14 |
 | test_planner_record.py | 52 | 0 | K5 K6 K10 K11 K12 K13 K17 K19 K20 K22 K23 K25 X17 | K6 K10 K11 K12 K17 K18 K19 K20 K21 K22 K23 |
+| test_planner_report_live.py | 5 | 0 | K32 K33 K34 K35 K36 K37 | K32 K33 K34 K35 K36 K37 |
 | test_planner_upgrade.py | 21 | 0 | B18 K5 K8 K16 K18 K19 K22 X10 X11 X17 | B18 K16 K19 X10 X11 X17 |
 | test_power_kinds_budget.py | 8 | 0 | B10 F2 M26 Q3 Q6 Q11 Q13 Q14 | Q13 Q14 |
 | test_power_sources.py | 11 | 0 | Q4 Q6 Q10 Q11 | Q4 Q10 Q11 |

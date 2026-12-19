@@ -5271,3 +5271,113 @@ name into the Lua unquoted.
 
 **Suite** (`python -m unittest discover -s tests -t .`): 2073 tests OK, 57 skipped, 1 expected
 failure, 121 s. `tools/api_doc.py --check` and `tools/test_map.py --check` pass.
+
+## Main takes in what v5 had and fk lacked (2026-12-18)
+
+Rory asked for the gaps between v5 and fk (listed in
+`C:\Users\Admin\zybo\factorio-design\assessment-20261218\V5-FEATURES-RECHECK.md`) to be brought
+in: features built and tested once already, so joined first and then checked with a few chosen
+tests, not the suite. Seven pieces. One was written on `main`; six were written side by side in
+worktrees (`C:\fk-wt\NAME`, branches `v5in-NAME`) and joined in the order power, paste, play,
+scripts, report, library. Two hand joins (a usage line in `fk/cli.py`, `record.py`'s `__all__`).
+`SPEC.md` goes from 275 to 289 promises; `fk.__version__` is `0.3.0`.
+
+**On `main`:**
+
+- **The offline player (K10) and `fk chart` (X22)**, `c4b5a0e`. A headless game whose force has
+  no player charts nothing: on a kickoff map a working radar revealed no chunk in 10 game
+  minutes. A kickoff now starts from `fk/library/kit/player-map.zip` (fk-fresh's bare nauvis
+  with one offline spectator and no character), writes the map-gen settings and the seed over
+  it, clears the surface and generates it again (`fk.planner.game.remake`). `--no-player`
+  (`start(player_map=False)`) makes the map from the scenario and says that it charts nothing.
+  `tools/player_map.py` makes the player map: one join by a hidden copy of the game client.
+- **Pole kinds (Q13) and the power budget (Q14)**, `ff7ff89`. `place_poles(pole=[...])` in
+  order of preference; `fk/covers/budget.py` gives `power-short` and `no-source` for each power
+  net id, as the check `power-budget` and `fk check power-budget FILE`. `join_standing` also
+  passes in the sources of power a reading shows (Q3).
+- **A paste says what it lacks (X20, X21)**, `8eb4d4c`. The bill is counted inside the paste's
+  own call (`fk/game/lua/bill.lua`): `paste NAME: short: transport-belt 240 of 100 held`,
+  `paste NAME: needs research: assembling-machine-2 (automation-2)`.
+- **A play in a process of its own (K36, K37)**, `747c320`. `fk sim play PLAN --background`,
+  `status`, `read`, `stop`, `run TIME`; one play on a planner at a time; the record is appended
+  while the play runs, so its table reads before it ends.
+- **What a game and a play report (K32-K35)**, `30933e9`. Six more alerts read from what stands
+  and `fk alerts`; the conditions `robots`, `free`, `finished @X,Y`, `arrived NAME`; a row's
+  power for each electric network, pollution and evolution; `research` skips what is researched
+  and takes a name without its level as its next level, which makes
+  `on keep repeat 1m when alert no-research do research ...` a queue that refills.
+- **Scripts beside the toolkit**, `a529029`: `scripts/room.py`, `beltread.py`, `fresh.py`,
+  `switch.py`; the spider's `trash` word and `arrived` in its state. No new promise.
+- **The library's power and fluid pieces (M41) and bus taps**, `a718b48`: `fk/library/power.fk`
+  (pump, boiler, engine, turbine, reactor, exchanger, pump, tank, panel, accumulator,
+  `SteamCell`, `StarterPlant`), `BusTap`, `BusLoad` and their north forms in `bus.fk`.
+
+**Decided where the spec was silent:**
+
+- The fresh map generates the chunks a new map does (-7..6 about the spawn) and charts the 25
+  a joining player would (-2..2). A fresh map holds 400 chunks by `get_chunks()`, 196 of them
+  generated; the remade one holds the same.
+- The power budget is a check of its own, and the default compile runs it with the others. A
+  default compile is shown nothing of what stands, so a design with machines and no source of
+  its own gets a `no-source` line on every compile (the verdict does not count it). v5 never
+  reported its default network this way. Left as built: it prints the design's draw and it
+  keeps power from being a default nobody states; it is one condition in
+  `check_power_budget` if it should stay quiet.
+- A source counts at its greatest output, a solar panel at its day's average (42 kW), a
+  roboport at what it draws idle; consumers that stand and are not in the layout are not
+  weighed.
+- A paste's bill also counts pieces marked for upgrade; on a platform, what the hub holds counts
+  as held. Short and research are lines and data, not findings.
+- Every play, in the foreground too, keeps a state file and a log, so `status`, `read` and
+  `stop` reach it. `fk sim stop` ends a running play and leaves the planner up; with no play
+  running it stops the planner. `--from SAVE` and `fk sim load` are refused under a play.
+- `fk alerts` exits 1 while an alert stands (`lost` and `kills`, totals, do not count).
+  `no-power` counts consumers only. Power in a row is joules since the network began; the table
+  shows mean watts since the row above.
+- A machine's fluid port in the library is a port on its cells that names the fluid (M41), not
+  an edge port (M39). Heat is placement only: a `heat` net does not route, and the facts hold no
+  heat connections.
+
+**Left out, or open:**
+
+- The two examples `power.fk` and the help pages gave for a steam set and for the starter
+  plant did not route under the default compile when first joined (`unrouted water ... shut out
+  of the area of pump, steam/0, steam/1 (M14)`). The pieces went back for that; what came of it
+  is in the lines after this section.
+- No heat nets; no `SteamSet<n>` wrapper; no fuel net inside `StarterPlant` (its feed is a
+  Literal, gated on the reactor's temperature).
+- Roboport charging and standing consumers in the power budget; cliff explosives in a paste's
+  bill; `fk sim until` and `fk sim wait`.
+- `fresh` skips module and fuel inventories by the label a reading gives them, not checked
+  against a game.
+
+**Found on the way:**
+
+- **Two designs in one folder shared one saved elaboration** (`5e28e47`). Since `7dd3c5d`
+  (12-13) the elaborate step was keyed on every `.fk` and `.ent` file beside the source and in
+  the library, with the path left out and nothing saying which file was the source. After any
+  edit in the folder, whichever design was compiled first was what every other design in that
+  folder compiled to, with its layout written under the other's name. The key now begins with
+  the source's own text. Plays between 12-13 and this fix that kept several designs in one
+  folder and used `fk compile` may have pasted the wrong layout without a word.
+- The game's own alert panel does not come back with the offline player (`get_alerts{}` stays
+  empty with a ghost no network can fill), so the alerts stay read from what stands.
+- A client cannot join a planner at its own speed: it drops out with `CantKeepUp`. The player
+  map tool sets `game.speed = 1` for the join.
+- `C:\fk-tv\game\bin\x64\factorio.exe` is 2.1.26 beside data of 2.1.28, so the TV viewer and
+  `factorio-design\tools\add_player.py` do not start until that copy is made again.
+- A play's record file does not exist for the first moment of a background play, before its
+  first rows are kept: `fk sim table NAME` says `no play record` then.
+
+**Checks** (chosen, not the suite), on `main` after the join:
+
+- 30 test files of the changed modules and of the new features, offline: 622 tests OK after
+  one test was given the record's new fields (`tests/test_planner_record.py`); 44 OK in
+  `tests/test_compile_store.py` with the new two-sources test.
+- With a real game (2.1.28): `tests/test_planner_kickoff.py` and
+  `tests/test_paste_bill_live.py`, 26 OK in 28 s; `tests/test_planner_report_live.py`, new, one
+  planner for K32-K37 and the spider's words, 5 OK in 18 s, twice.
+- By hand: each of `python -m scripts.room|beltread|fresh|switch` prints its example;
+  `place_poles` with one kind, two kinds and none; `fk check power-budget`.
+- `tools/api_doc.py --check`, `tools/test_map.py --check`, both `tools/reword.py ... --check`
+  pass. M41 has no test line yet.
