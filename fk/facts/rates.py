@@ -8,7 +8,7 @@ from . import facts as _facts
 
 __all__ = ["belt_lane_rate", "inserter_rate", "onto_busy_lane", "lane_room_for", "pump_rate", "wire_reach", "supply_area",
            "logistic_radius", "construction_radius", "beacon_effect_area", "ROTATION",
-           "PUMPING_SPEED"]
+           "PUMPING_SPEED", "power_output", "power_draw", "POWER_OUTPUT_W", "SOLAR_DAY_SHARE"]
 
 #: Turns per tick (2.0.77), for a catalog row without ``rotation_speed``.
 ROTATION = {"burner-inserter": 0.013, "inserter": 0.014, "long-handed-inserter": 0.02,
@@ -121,6 +121,41 @@ def pump_rate(name, cat=None):
     if speed is None:
         raise NotImplementedError(f"{name} has no pumping speed")
     return float(speed) * 60.0
+
+
+#: W a source of power makes at most where its catalog row carries no ``output_w``, read from the
+#: game's prototypes (2.1.28: ``prototypes.entity[name].get_max_energy_production()`` a tick,
+#: times 60). A solar panel's is its output at noon (a panel measured at noon made 60000 W); an
+#: energy interface's is what it makes when nothing sets its ``power_production``.
+POWER_OUTPUT_W = {"solar-panel": 60000.0, "fusion-generator": 50000000.0,
+                  "electric-energy-interface": 500e9}
+#: The share of its noon output a solar panel makes over one whole day of nauvis: all of it from
+#: dawn to dusk, none from evening to morning, a straight ramp between (the surface's dusk 0.25,
+#: evening 0.45, morning 0.55, dawn 0.75; a panel measured over 25000 of a day's 25200 ticks
+#: made 41856 W, the 200 ticks left being full day: 42 kW over the day).
+SOLAR_DAY_SHARE = 0.7
+
+
+def power_output(name, cat=None):
+    """W a source of power of ``name`` makes at most at normal quality (F2): its catalog row's
+    ``output_w``, else the game's own table ``POWER_OUTPUT_W``; None where neither holds a figure
+    (a lightning rod). A solar panel's is its output at noon."""
+    c = _cat(cat)
+    row = (c.entity(name).get("energy") or {}) if c.has_entity(name) else {}
+    w = row.get("output_w") or POWER_OUTPUT_W.get(name)
+    return None if w is None else float(w)
+
+
+def power_draw(name, cat=None):
+    """(W an electric consumer of ``name`` uses at full work, W it draws besides whether it works
+    or not) from its catalog row (F2): ``usage_w`` and ``drain_w``. An entity whose drain is its
+    whole use (a beacon, a roboport standing idle) draws that one figure: (use, 0). An
+    assembling-machine-1 gives (75000, 2500); a beacon (480000, 0), which is what one measured
+    on a network drew."""
+    c = _cat(cat)
+    row = (c.entity(name).get("energy") or {}) if c.has_entity(name) else {}
+    use, drain = float(row.get("usage_w") or 0.0), float(row.get("drain_w") or 0.0)
+    return (use, drain) if drain < use else (max(use, drain), 0.0)
 
 
 def wire_reach(name=None, cat=None):

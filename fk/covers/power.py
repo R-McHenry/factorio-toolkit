@@ -1,4 +1,4 @@
-"""``place_poles``: poles (Q1, Q4, Q6, Q12, M31, Y13).
+"""``place_poles``: poles (Q1, Q4, Q6, Q12, Q13, M31, Y13).
 
 A power cover is one electric network for each power net id it is given (M26). Every pole of one
 id joins the others of that id through poles of the cover or through standing poles the player
@@ -15,6 +15,11 @@ can be placed (a breadth-first search over free spots, one pole a step); then a 
 each switch side that has none in reach. The wires listed are a spanning forest: the shortest
 pairs first, a pair listed only when it joins two parts, and only pairs with a pole of the cover
 in them (standing poles keep the wires they have).
+
+With several pole kinds (Q13) the first named is the one placed. A later kind is placed only for
+what the kinds before it cannot do: a target none of them has a free spot to supply, a gap no
+chain of one of them bridges (the whole chain is then of the later kind), a switch side none of
+them reaches. Poles of two kinds join within the lesser of their two wire reaches (Q6).
 """
 from __future__ import annotations
 
@@ -53,6 +58,41 @@ class _P:
 def _mk(cat, key, name, cell, d, pid, new):
     return _P(key, name, (int(cell[0]), int(cell[1])), d, A.centre2_at(cat, name, cell, d),
               A.pole_reach(cat, name), str(pid), new)
+
+
+@dataclass(frozen=True)
+class _K:
+    """A pole kind as the tool places it: its size, the supply box and the doubled centre of one
+    at origin (0, 0), how far from a target's box a spot of it may stand, and its wire reach."""
+    name: str
+    size: tuple
+    rel: tuple
+    lean: tuple
+    pad: int
+    reach: float
+
+    def area(self, o):
+        r = self.rel
+        return (r[0] + o[0], r[1] + o[1], r[2] + o[0], r[3] + o[1])
+
+    def c2(self, o):
+        return (2 * o[0] + self.lean[0], 2 * o[1] + self.lean[1])
+
+
+def _kinds(cat, pole):
+    """The pole kinds a call names, in order of preference (Q13): one name, or several."""
+    names = (pole,) if isinstance(pole, str) else tuple(dict.fromkeys(pole or ()))
+    if not names:
+        raise Misuse("place_poles: pole= names no pole kind: write one or several of "
+                     + ", ".join(sorted(r["name"] for r in cat.electric_poles())))
+    out = []
+    for n in names:
+        if not isinstance(n, str) or not A.is_pole(cat, n):
+            raise Misuse(f"place_poles: {n} is not an electric pole")
+        size = tuple(cat.size(n))
+        out.append(_K(n, size, A.supply_box_at(cat, n, (0, 0), 0), A.centre2_at(cat, n, (0, 0), 0),
+                      math.ceil(_rates.supply_area(n, cat)) + max(size), A.pole_reach(cat, n)))
+    return tuple(out)
 
 
 def _short(keys, n=6):
@@ -153,13 +193,15 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
 
     ``targets``: entity keys to serve (default: every entity of ``layout`` on the grid). ``ids``: {entity key: power net id} (``Design.power`` through
     ``fk.design.power.id_of_entity``; default: one id; a target the map leaves out is of id 0).
+    ``pole``: the pole kind to place, or several in order of preference (Q13): a later kind is
+    placed only where the kinds before it have no free spot that supplies a target, or no chain
+    of them bridges a gap or reaches a switch side.
     ``standing``: keys of poles in ``layout`` that are worked around and counted as serving,
     never moved or removed (Q3, S3). ``switches``: ((switch key, connector, power net id), ...)
     for Q12. ``keep_off``: cells to place nothing on (Z5).
     """
     cat = catalog or Catalog.load()
-    if not A.is_pole(cat, pole):
-        raise Misuse(f"place_poles: {pole} is not an electric pole")
+    kinds = _kinds(cat, pole)
     ents = layout.entities
     standing = tuple(standing)
     for k in standing:
@@ -195,13 +237,6 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
     multi = len(set(eid.values()) | {str(s[2]) for s in switches}) > 1
 
     spots = Spots(layout, cat, keep_off)
-    size = tuple(cat.size(pole))
-    rel = A.supply_box_at(cat, pole, (0, 0), 0)
-    lean = A.centre2_at(cat, pole, (0, 0), 0)
-    pad = math.ceil(_rates.supply_area(pole, cat)) + max(size)
-
-    def area_of(o):
-        return (rel[0] + o[0], rel[1] + o[1], rel[2] + o[0], rel[3] + o[1])
 
     # standing poles by id
     poles = {}                                   # id -> [_P]
@@ -221,10 +256,10 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
     counter = [0]
     unreachable = []                             # (id, [part keys]) when a bridge could not be placed
 
-    def lay(o, pid):
+    def lay(o, pid, kind):
         key = f"+{name}/p{counter[0]}"
         counter[0] += 1
-        p = _mk(cat, key, pole, o, 0, pid, True)
+        p = _mk(cat, key, kind.name, o, 0, pid, True)
         new_poles.append(p)
         poles.setdefault(pid, []).append(p)
         return p
@@ -239,37 +274,40 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
                     unserved.discard(k)
         centre = centroid2(cen[k] for k in mine)
 
-        def denied(o):
+        def denied(o, kind):
             if not multi:
                 return False
-            area = area_of(o)
+            area = kind.area(o)
             return any(eid[k] != pid and R.cells_in_area(box[k], area) for k in eidx.near(area))
 
-        def gain(o, unserved=unserved):
-            area = area_of(o)
-            n = 0
-            for k in eidx.near(area):
-                if R.cells_in_area(box[k], area):
-                    if eid[k] != pid and multi:
-                        return 0
-                    if k in unserved:
-                        n += 1
-            return n
+        # the first kind serves what it has a free spot for; what is left goes to the next (Q13)
+        for kind in kinds:
+            def gain(o, unserved=unserved, kind=kind):
+                area = kind.area(o)
+                n = 0
+                for k in eidx.near(area):
+                    if R.cells_in_area(box[k], area):
+                        if eid[k] != pid and multi:
+                            return 0
+                        if k in unserved:
+                            n += 1
+                return n
 
-        def pick(o, unserved=unserved, pid=pid):
-            area = area_of(o)
-            lay(o, pid)
-            for k in eidx.near(area):
-                if k in unserved and R.cells_in_area(box[k], area):
-                    unserved.discard(k)
+            def pick(o, unserved=unserved, pid=pid, kind=kind):
+                area = kind.area(o)
+                lay(o, pid, kind)
+                for k in eidx.near(area):
+                    if k in unserved and R.cells_in_area(box[k], area):
+                        unserved.discard(k)
 
-        cands = []
-        for k in sorted(unserved, key=A.natkey):
-            b = box[k]
-            cands.extend((x, y) for y in range(b[1] - pad, b[3] + pad + 1)
-                         for x in range(b[0] - pad, b[2] + pad + 1))
-        lazy_greedy(spots, size, cands, gain, pick,
-                    lambda o: (2 * o[0] + lean[0], 2 * o[1] + lean[1]), centre)
+            cands, pad = [], kind.pad
+            for k in sorted(unserved, key=A.natkey):
+                b = box[k]
+                cands.extend((x, y) for y in range(b[1] - pad, b[3] + pad + 1)
+                             for x in range(b[0] - pad, b[2] + pad + 1))
+            lazy_greedy(spots, kind.size, cands, gain, pick, kind.c2, centre)
+            if not unserved:
+                break
 
         # join the parts of the network (Q6)
         def parts():
@@ -277,47 +315,53 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
             return _components(ps, wire_pairs.get(pid, ()), {p.key for p in ps if not p.new} |
                                {p.key for p in ps if p.new})
 
-        def free_ok(o):
-            return spots.free(o, size) and not denied(o)
+        def free_ok(o, kind):
+            return spots.free(o, kind.size) and not denied(o, kind)
 
-        failed = set()
+        # a chain of the first kind where one joins a part; of a later kind only where none of
+        # the kinds before it joins any part (Q13)
+        failed = set()                           # (kind, first key of a part) no chain joins
         while True:
             comps = parts()
             if len(comps) < 2:
                 break
             ps = {p.key: p for p in poles[pid]}
             done = False
-            for comp in sorted(comps, key=lambda c: (len(c), A.natkey(c[0]))):
-                if comp[0] in failed:
-                    continue
-                others = [ps[k] for c in comps if c is not comp for k in c]
-                far = 2 * math.ceil(max(p.reach for p in others))
-                gidx = {}
-                for g in others:
-                    gidx.setdefault((g.c2[0] // far, g.c2[1] // far), []).append(g)
-                rn = A.pole_reach(cat, pole)
+            for kind in kinds:
+                size, rn = kind.size, kind.reach
+                for comp in sorted(comps, key=lambda c: (len(c), A.natkey(c[0]))):
+                    if (kind.name, comp[0]) in failed:
+                        continue
+                    others = [ps[k] for c in comps if c is not comp for k in c]
+                    far = 2 * math.ceil(max(p.reach for p in others))
+                    gidx = {}
+                    for g in others:
+                        gidx.setdefault((g.c2[0] // far, g.c2[1] // far), []).append(g)
 
-                def goal(c2, gidx=gidx, far=far, rn=rn):
-                    bx, by = c2[0] // far, c2[1] // far
-                    return any(R.within_wire(c2, g.c2, rn, g.reach)
-                               for j in (by - 1, by, by + 1) for i in (bx - 1, bx, bx + 1)
-                               for g in gidx.get((i, j), ()))
+                    def goal(c2, gidx=gidx, far=far, rn=rn):
+                        bx, by = c2[0] // far, c2[1] // far
+                        return any(R.within_wire(c2, g.c2, rn, g.reach)
+                                   for j in (by - 1, by, by + 1) for i in (bx - 1, bx, bx + 1)
+                                   for g in gidx.get((i, j), ()))
 
-                allp = poles[pid]
-                m = math.ceil(rn) * 2 + max(size)
-                bounds = (min(p.cell[0] for p in allp) - m, min(p.cell[1] for p in allp) - m,
-                          max(p.cell[0] for p in allp) + m, max(p.cell[1] for p in allp) + m)
-                srcs = [(ps[k].c2, ps[k].reach) for k in comp]
-                path = _bfs(cat, spots, pole, size, srcs, goal, free_ok, bounds,
-                            centroid2(p.c2 for p in allp))
-                if path is None:
-                    failed.add(comp[0])
-                    continue
-                for o in path:
-                    spots.take(o, size)
-                    lay(o, pid)
-                done = True
-                break
+                    allp = poles[pid]
+                    m = math.ceil(rn) * 2 + max(size)
+                    bounds = (min(p.cell[0] for p in allp) - m, min(p.cell[1] for p in allp) - m,
+                              max(p.cell[0] for p in allp) + m, max(p.cell[1] for p in allp) + m)
+                    srcs = [(ps[k].c2, ps[k].reach) for k in comp]
+                    path = _bfs(cat, spots, kind.name, size, srcs, goal,
+                                lambda o, kind=kind: free_ok(o, kind), bounds,
+                                centroid2(p.c2 for p in allp))
+                    if path is None:
+                        failed.add((kind.name, comp[0]))
+                        continue
+                    for o in path:
+                        spots.take(o, size)
+                        lay(o, pid, kind)
+                    done = True
+                    break
+                if done:
+                    break
             if not done:
                 unreachable.append((pid, comps))
                 break
@@ -331,35 +375,37 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
             sreach = A.pole_reach(cat, se.name)
             if any(R.within_wire(p.c2, sc2, p.reach, sreach) for p in poles.get(pid, [])):
                 continue
-            rn = A.pole_reach(cat, pole)
-
-            def sgoal(c2, sc2=sc2, sreach=sreach, rn=rn):
-                return R.within_wire(c2, sc2, rn, sreach)
             sb = A.entity_box(layout, se, cat)
-            m = math.ceil(max(rn, sreach)) * 2 + max(size)
             allp = poles.get(pid, [])
             xs = [sb[0], sb[2]] + [p.cell[0] for p in allp]
             ys = [sb[1], sb[3]] + [p.cell[1] for p in allp]
-            bounds = (min(xs) - m, min(ys) - m, max(xs) + m, max(ys) + m)
             srcs = [(p.c2, p.reach) for p in allp]
-            if srcs:
-                path = _bfs(cat, spots, pole, size, srcs, sgoal, free_ok, bounds,
-                            (sc2[0], sc2[1]))
-            else:                                  # no pole of the id yet: the nearest free spot
-                path = None
-                best = None
-                for oy in range(bounds[1], bounds[3] + 1):
-                    for ox in range(bounds[0], bounds[2] + 1):
-                        c2 = (2 * ox + lean[0], 2 * oy + lean[1])
-                        if sgoal(c2) and free_ok((ox, oy)):
-                            sc = rank(c2, (ox, oy), sc2)
-                            if best is None or sc < best[0]:
-                                best = (sc, (ox, oy))
-                path = [best[1]] if best else None
-            if path:
-                for o in path:
-                    spots.take(o, size)
-                    lay(o, pid)
+            for kind in kinds:                     # the first kind that reaches the side (Q13)
+                size, rn = kind.size, kind.reach
+
+                def sgoal(c2, sc2=sc2, sreach=sreach, rn=rn):
+                    return R.within_wire(c2, sc2, rn, sreach)
+                m = math.ceil(max(rn, sreach)) * 2 + max(size)
+                bounds = (min(xs) - m, min(ys) - m, max(xs) + m, max(ys) + m)
+                if srcs:
+                    path = _bfs(cat, spots, kind.name, size, srcs, sgoal,
+                                lambda o, kind=kind: free_ok(o, kind), bounds, (sc2[0], sc2[1]))
+                else:                              # no pole of the id yet: the nearest free spot
+                    path = None
+                    best = None
+                    for oy in range(bounds[1], bounds[3] + 1):
+                        for ox in range(bounds[0], bounds[2] + 1):
+                            c2 = kind.c2((ox, oy))
+                            if sgoal(c2) and free_ok((ox, oy), kind):
+                                sc = rank(c2, (ox, oy), sc2)
+                                if best is None or sc < best[0]:
+                                    best = (sc, (ox, oy))
+                    path = [best[1]] if best else None
+                if path:
+                    for o in path:
+                        spots.take(o, size)
+                        lay(o, pid, kind)
+                    break
 
     # a pole placed for the chain that a later one made needless goes (the search is greedy)
     for pid in sorted(poles, key=A.natkey):
@@ -430,10 +476,16 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
                     pids={p.key: p.pid for p in poles_all(poles)})
     findings = list(judged.findings)
     nets = tuple(tuple(c) for c in judged.networks)
-    lines = (f"power: {len(new_poles)} poles placed for {len(tkeys)} targets, "
+    by_kind = ""
+    if len(kinds) > 1:                           # which kinds the cover came to use (Q13)
+        by_kind = " (" + ", ".join(
+            f"{sum(1 for p in new_poles if p.name == k.name)} {k.name}" for k in kinds) + ")"
+    lines = (f"power: {len(new_poles)} poles placed{by_kind} for {len(tkeys)} targets, "
              f"{len(judged.served)} served, {len(nets)} network{'s' if len(nets) != 1 else ''}",)
     return Cover(name=name, layout=cover_layout, served=tuple(sorted(judged.served, key=A.natkey)),
                  networks=nets, findings=tuple(findings), lines=lines)
+    # TEST: Q13 tests/test_power_kinds_budget.py a gap the first kind cannot bridge is joined
+    #       by the second, the first used wherever it serves; one name gives the same cover
     # TEST: Q1 the result holds only its own entities; the input layout is unchanged
     # TEST: Q6 one network per id; poles of different ids are not joined
     # TEST: Q12 a switch's two sides are served and not joined

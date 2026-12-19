@@ -181,6 +181,8 @@ rate_plan = _step("rate_plan")(_rate_plan)                  # K24: the rates a b
 check_power = _cpower.check_power
 check_robots = _crobots.check_robots
 check_beacons = _cbeacons.check_beacons
+from .covers.budget import power_budget, check_power_budget, PowerBudget  # noqa: E402  (Q14):
+#                                       what each power net makes against what it draws
 
 
 def check_ground(layout, ground, catalog=None, *, paste=False):  # -> [Finding] (Z9)

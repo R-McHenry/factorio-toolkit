@@ -1,4 +1,4 @@
-"""Each check is a call; the script chooses which run (B10, Q11, I1, Y7, M22).
+"""Each check is a call; the script chooses which run (B10, Q11, Q14, I1, Y7, M22).
 
 A check takes step data and returns findings. ``CHECKS`` names the ones the toolkit ships; the
 default compile runs them all. A script's own check is any function that returns findings, or a
@@ -28,6 +28,13 @@ def _power(design, layout, catalog, **_):
     from ..design.power import ids_of_layout, switches_of
     return check_power(layout, ids=ids_of_layout(design, layout), switches=switches_of(design),
                        catalog=catalog)
+
+
+def _power_budget(design, layout, catalog, **_):
+    from ..covers.budget import check_power_budget
+    from ..design.power import ids_of_layout, switches_of
+    return check_power_budget(layout, ids=ids_of_layout(design, layout),
+                              switches=switches_of(design), catalog=catalog)
 
 
 def _wires(design, layout, catalog, **_):
@@ -90,6 +97,7 @@ def _ground(design, layout, catalog, ground=None, **_):
 CHECKS = {
     "invariants": _invariants,      # I1
     "power": _power,                # Q11
+    "power-budget": _power_budget,  # Q14: what each power net makes against what it draws
     "logistic": _logistic,          # Q11, Y12
     "wires": _wires,                # Y6, Y7
     "ground": _ground,              # Z9: only with the ground the script hands over

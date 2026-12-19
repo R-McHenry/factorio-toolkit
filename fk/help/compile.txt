@@ -27,6 +27,18 @@ Covers (placed after the route, merged into the layout)
   across with 7 down (9.9).
   A pasted pole gets exactly the wires its file lists: keep the standing poles and their wires
   in the file you paste.
+  pole= also takes a list in order of preference: pole=["small-electric-pole",
+  "medium-electric-pole"] places small poles, and a medium one only where no small one has a
+  free spot that supplies a machine, or no chain of small ones bridges a gap.
+- check_power_budget(layout, ids=power_ids(d, layout)) weighs, for each power net, what its
+  sources of power make against what its consumers draw at full work. It counts modules and
+  beacons, a solar panel at its average over a day (42 kW of 60 kW at noon) and a roboport at
+  what it draws idle; a burner draws nothing and an accumulator is no source. Its findings:
+  power-short (the consumers draw more: both figures and the kinds that draw most) and
+  no-source (nothing on the net makes power). Power that stands in the game counts once
+  join_standing has put it in the layout (below). checks(d, layout) runs it with the other
+  checks, `fk check power-budget FILE.fkp` from the command line, and power_budget(layout)
+  returns the figures themselves.
 - place_roboports(layout, "logistic" | "construction", standing=[roboport keys], keep_off=...)
   places roboports in the layout so that it has the coverage you name:
     "logistic"      every logistic chest of the layout is in a roboport's logistic area,
@@ -67,6 +79,8 @@ Beside what stands (a layout pasted where things are built already)
   wires they have) and the roboports that stand to the layout and returns their keys:
   place_roboports(layout, "logistic", standing=roboports, ...) and
   place_poles(layout, standing=poles, ...) then count them and join the layout to them.
+  It adds the sources of power that stand too (steam engines, solar panels), so
+  check_power_budget weighs the layout against them.
 
 Growing a layout
 - standing_layout(d, "x.fkp") starts the route from what the last compile placed, so routes that

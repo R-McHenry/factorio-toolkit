@@ -21,7 +21,7 @@ function, and prints what it returned. Nothing is computed here.
     fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]       K28
     fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE                            O2, O6
     fk corpus [NAME ...]                                                              C1
-    fk check power|robots|beacons LAYOUT                                              Q11
+    fk check power|power-budget|robots|beacons LAYOUT                                 Q11, Q14
     fk help [TOPIC | commands] | fk note TOPIC TEXT ...                               B23-B25
 
 The write commands act on the live game, or on the planner with ``--sim`` (K17). A command that
@@ -771,18 +771,22 @@ def cmd_corpus(args) -> int:
 # -- checks --------------------------------------------------------------------------------------
 
 def cmd_check(args) -> int:
-    """fk check power|robots|beacons LAYOUT (Q11)."""
+    """fk check power|power-budget|robots|beacons LAYOUT (Q11, Q14)."""
     from . import api
     p = _parser("check", "A cover's check on a layout as it stands (Q11): findings, whatever "
                 "placed it. beacons takes KEY=COUNT words (the beacons each entity wants); "
-                "robots takes logistic or construction (default logistic).")
-    p.add_argument("word", choices=("power", "robots", "beacons"))
+                "robots takes logistic or construction (default logistic). power-budget "
+                "weighs what each power net's sources make against what its consumers draw "
+                "(Q14).")
+    p.add_argument("word", choices=("power", "power-budget", "robots", "beacons"))
     p.add_argument("layout")
     p.add_argument("rest", nargs="*")
     o = p.parse_args(args)
     layout = api.read_layout(o.layout)
     if o.word == "power":
         found = api.check_power(layout)
+    elif o.word == "power-budget":                 # Q14: what each net makes against its draw
+        found = api.check_power_budget(layout)
     elif o.word == "robots":
         found = api.check_robots(layout, o.rest[0] if o.rest else "logistic")
     else:
@@ -835,7 +839,7 @@ _WHAT = {
             "play a plan on the planner; print a play's table"),
     "oracle": ("fk oracle measure SOURCE LAYOUT", "measure a layout in a bare test world"),
     "corpus": ("fk corpus [NAME ...]", "route and measure the stored designs"),
-    "check": ("fk check power|robots|beacons LAYOUT", "a cover's check on a layout"),
+    "check": ("fk check power|power-budget|robots|beacons LAYOUT", "a cover's check on a layout"),
     "game": ("fk game LUA | fk game --file NAME [WORD ...]", "run Lua in the game"),
     "paste": (None, "paste a layout, or one entity, into the game"),
     "remove": ("fk remove X0,Y0,X1,Y1", "take away what stands in an area"),

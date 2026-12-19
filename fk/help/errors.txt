@@ -14,6 +14,12 @@ Compile (judge findings: code, where, message)
   edge ports; something of the net would have to cross the module's box.
 - no-rate (a warning): a taker without a figure on a shared net is owed joining only.
 - sushi-end: a belt carrying several items ends at a taker that does not take them all.
+- power-short power N ... its consumers draw X at full work and its sources make Y: more
+  sources (a steam engine makes 900 kW, a solar panel 42 kW over a day), fewer machines, or
+  efficiency modules.
+- no-source power N ... nothing on the net makes power: place a source in the design, or pass
+  in the power that stands in the game with join_standing (fk help compile, "Beside what
+  stands").
 
 Run (what the sim reports)
 - ghost, not built: robots had no item to construct it with, or it is beyond their reach.
