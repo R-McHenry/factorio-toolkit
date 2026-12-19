@@ -9,6 +9,7 @@
 - ``match``     a reading's entities matched to a layout's by cell and name (X4, L2)
 - ``views``     inspect, walk, compare, census, stock: functions of a reading and maybe a layout
                 (X2, X5, X6)
+- ``alerts``    a game's alerts read at once from what stands (K25, K32)
 - ``compare``   the three lists of a comparison, and resolving each difference either way
                 (X7-X9)
 - ``write``     the paste of a layout and of one entity, removal, the named free actions,

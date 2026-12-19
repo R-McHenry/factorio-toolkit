@@ -24,6 +24,10 @@ Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you h
     fk inspect [AREA]                a line for each entity: its state and what it holds; a
                                      requester's request beside it (request stone=80 | chest stone=50)
     fk stock [AREA]                  the items there are, by where they lie
+    fk alerts                        what is short now, each kind with its count, names and
+                                     cells: no-power, no-fuel, no-material, no-ammo, no-storage,
+                                     no-robots, out-of-reach, no-research, damaged (--cells N
+                                     for more cells of each name)
     fk walk [AREA] NET               one net from its drivers to its consumers
     fk compare FILE.fkp [@X,Y]       what stands against a layout, in the layout's own box
     fk read [AREA] -o FILE           a reading kept as a file, for a make script (fk help compile)
@@ -32,3 +36,6 @@ A play's record as a table, with other items, fewer rows or a script's columns:
 
     fk sim table RECORD.jsonl --items iron-plate,coal --columns 4 --step 2
     fk sim table RECORD.jsonl --with SCRIPTS/capital.py     (fk help capital)
+    fk sim table RECORD.jsonl --items iron-plate,power,pollution,evolution
+                                     power made and used and how far demand was met, the
+                                     surface's pollution, the enemy's evolution, as columns

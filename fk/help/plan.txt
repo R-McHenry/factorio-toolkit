@@ -18,7 +18,19 @@ fk help plan: the plan language
   read 2m, and is done at once if the clock is past it. `end +10m` counts from the play's start.
 - Conditions: built NAME, made ITEM >= N (crafted in this run), have ITEM >= N (in storage),
   flow ITEM >= N/s, research TECH, time >= 5m; joined with and / or.
+  Also: free ITEM >= N (in storage and not owed to a ghost, a request or an upgrade),
+  robots construction idle >= N (construction | logistic, then idle | busy | neither for all),
+  finished @X,Y >= N (crafts the machine on that cell has finished), arrived NAME (that
+  spidertron has no destination left).
+- Alerts are conditions too: alert KIND [NAME] [>= N], true while any stands. The kinds:
+  no-power, no-fuel, no-material, no-ammo, no-storage, no-robots, out-of-reach, no-research,
+  damaged, and the totals lost and kills. `fk alerts --sim` prints the ones standing now.
 - Repeating: `on NAME when CONDITION do ACTION` fires each time the condition comes true.
+  With `repeat TIME` it looks again TIME after it fired, and fires again if the condition
+  holds. A research queue that refills itself each time it runs empty (a name already
+  researched is skipped; a name without its level, like mining-productivity, is its next
+  level):
+    on keep repeat 1m when alert no-research do research automation logistics mining-productivity
 - Actions:
     paste FILE.fkp @X,Y [ghosts]     the file's entities, at its own tiles from @0,0
     paste NAME @X,Y [DIR]            one entity (DIR: N E S W, or 0 4 8 12)
