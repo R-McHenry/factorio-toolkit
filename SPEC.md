@@ -882,8 +882,8 @@ poles, roboports and beacons.
   player wants to stay is one the player passes in as standing: it is worked around and counted
   as serving, never moved or removed (S3). `join_standing(layout, reading)` passes in what a
   reading (X1) shows standing: it returns the layout with the reading's electric poles, the
-  copper wires between them and its roboports (ghosts among them, nothing ordered out), and
-  the keys it gave them.
+  copper wires between them, its roboports and its sources of power (ghosts among them,
+  nothing ordered out), and the keys it gave the poles and the roboports.
 
 **What a cover serves**
 
@@ -917,6 +917,12 @@ poles, roboports and beacons.
 - **Q12.** A power port of a switch is served by a copper wire from a pole of that port's power
   net to that side of the switch. The poles of a switch's two sides are not joined to each
   other, and may stand within reach of each other (Y14).
+- **Q13.** `place_poles` takes one pole kind, or several in order of preference. The first is
+  the kind it places. A later kind is placed only for what the kinds before it cannot do: a
+  target none of them has a free spot to supply, a gap no chain of poles of one of them bridges,
+  a switch side none of them reaches. A call that names one kind places only that kind. The
+  findings (Q10) and the one network for each id (Q6) hold across the kinds. A call that names
+  no kind is an error that lists them.
 
 **Findings**
 
@@ -927,6 +933,17 @@ poles, roboports and beacons.
   placed it, and reports the same findings. A kept cover that no longer serves its targets is
   reported on every compile that runs the check. A pole placed only to carry a circuit wire is not a
   power pole: the power check reads it as neither part of a network nor idle.
+- **Q14.** The power budget has a check of its own that is a call (B10). For each power net id
+  of a layout (M26) it weighs what the net's sources of power make against what its consumers
+  draw at full work; ids a power switch joins are weighed as one. It reports `power-short`
+  where the consumers draw more than the sources make, with both figures and the kinds that
+  draw most, and `no-source` where a net has consumers and nothing that makes power. A source
+  the player passes in as standing counts (Q3). The figures are the game's (F2): a consumer's
+  energy use, with the consumption its modules and the beacons that reach it give it, and its
+  drain; a machine that burns fuel draws no electricity; an accumulator is neither a consumer
+  nor a source; a solar panel counts at its average over a day, and a finding that counts one
+  says so. A net with a source whose output the game's data does not give is not reported
+  short.
 
 ## 17. The language
 

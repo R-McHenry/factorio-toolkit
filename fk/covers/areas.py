@@ -19,7 +19,7 @@ from ..geom import reach as R
 
 __all__ = ["supply_box", "effect_box", "logistic_box2", "construction_box2", "in_supply",
            "in_effect", "in_logistic", "in_construction", "poles_join", "roboports_join",
-           "runs_on_electricity", "feeds_electricity", "on_the_grid", "is_logistic", "entity_box", "entity_centre2", "centre2_at",
+           "runs_on_electricity", "feeds_electricity", "makes_power", "on_the_grid", "is_logistic", "entity_box", "entity_centre2", "centre2_at",
            "box_at", "supply_box_at", "effect_box_at", "square2_at", "box2_cells", "natkey",
            "is_pole", "is_roboport", "is_beacon", "pole_reach", "kind_of", "touch2"]
 
@@ -200,6 +200,13 @@ def feeds_electricity(entity, catalog) -> bool:
         return en.get("priority") not in _CONSUMER_PRIORITIES and not runs_on_electricity(
             name, catalog)
     return bool(en.get("output_w")) and kind_of(catalog, name) == "burner-generator"
+
+
+def makes_power(entity, catalog) -> bool:
+    """The entity is a source of power (Q14): it feeds the grid and is no accumulator, which
+    only gives back what the grid gave it."""
+    name = entity if isinstance(entity, str) else entity.name
+    return feeds_electricity(name, catalog) and kind_of(catalog, name) != "accumulator"
 
 
 def on_the_grid(entity, catalog) -> bool:
