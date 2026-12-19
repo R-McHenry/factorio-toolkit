@@ -18,17 +18,32 @@ from dataclasses import dataclass, fields, is_dataclass
 from ..report import Result
 
 __all__ = ["ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
-           "ALERTS",
-           "SAMPLE_LUA", "sample", "compare", "table", "load", "save", "keep", "to_rows",
-           "from_rows",
-           "found_lines", "view_lines", "columns_from"]
+           "ALERTS", "ALERT_TOTALS", "SHOWN",
+           "SAMPLE_LUA", "sample", "sample_places", "probe", "compare", "table", "load", "save",
+           "keep", "to_rows", "from_rows", "found_lines", "view_lines", "columns_from"]
 
 INTERVAL_TICKS = 3600       # K19: one row a game minute
-#: the alerts a sample reads (K25): a headless game has no player to hold the game's own alerts,
-#: so each is read from what stands. ``lost`` and ``kills`` are the force's kill counts (its
-#: entities destroyed, and what it destroyed) since the map began; the others are counts now:
-#: entities not at full health, ghosts whose item the networks do not hold, ammo turrets empty
-ALERTS = ("lost", "kills", "damaged", "no-material", "no-ammo")
+#: the alerts a sample reads (K25, K32): a headless game has no player to hold the game's own
+#: alerts, so each is read from what stands. ``lost`` and ``kills`` are the force's kill counts
+#: (its entities destroyed, and what it destroyed) since the map began; the others are counts
+#: now, by name:
+#: ``damaged``       entities not at full health
+#: ``no-material``   ghosts whose item the networks do not hold
+#: ``no-ammo``       ammo turrets with none
+#: ``no-power``      entities that take electric power whose status is no power or low power
+#: ``no-fuel``       burner entities with nothing burning and no fuel in them
+#: ``no-storage``    logistic networks none of whose storage chests has an empty slot, each by
+#:                   the name of one of its roboports
+#: ``no-robots``     ghosts and orders (entities ordered out or marked for upgrade) inside a
+#:                   construction area, with no construction robot free in any that covers them
+#: ``out-of-reach``  ghosts and orders no construction area covers
+#: ``no-research``   labs, while the research queue is empty
+ALERTS = ("lost", "kills", "damaged", "no-material", "no-ammo", "no-power", "no-fuel",
+          "no-storage", "no-robots", "out-of-reach", "no-research")
+#: the alerts that are totals since the map began, not counts of what stands now
+ALERT_TOTALS = ("lost", "kills")
+#: the columns a table shows when asked (K33), beside the items
+SHOWN = ("power", "pollution", "evolution")
 
 
 @dataclass(frozen=True)
@@ -47,20 +62,31 @@ class ActionRow:
 @dataclass(frozen=True)
 class IntervalRow:
     """The game at one interval (K19): what the force made and used of each item, what stands,
-    ghosts by kind, robots busy and idle, research, what its logistic networks hold, and its
-    alerts (K25)."""
+    ghosts by kind, robots busy and idle, research, what its logistic networks hold and what of
+    that is owed, its alerts (K25, K32), and its electric networks, the surface's pollution and
+    the enemy's evolution (K33)."""
     tick: int
     made: object                    # {item: count}
     used: object                    # {item: count}
     stands: object                  # {entity name: count}
     ghosts: object                  # {entity name: count}
-    robots: tuple = (0, 0)          # (busy, idle)
+    robots: tuple = (0, 0)          # construction robots: (busy, idle)
     research: tuple = ()            # (current tech, progress, (done techs...))
     stock: object = None            # {item: count} in the force's logistic networks; an item
                                     # of another quality is ``item:quality``
-    alerts: object = None           # {kind: {name: count}}: ``lost`` and ``kills`` (totals since
-                                    # the map began), ``damaged``, ``no-material``, ``no-ammo``
-                                    # (as the game stands now; K25)
+    alerts: object = None           # {kind: {name: count}} for each kind of ``ALERTS``: ``lost``
+                                    # and ``kills`` totals since the map began, the others as
+                                    # the game stands now (K25, K32)
+    logistic: tuple = (0, 0)        # logistic robots: (busy, idle)
+    owed: object = None             # {item: count} of ``stock`` that is claimed: the item each
+                                    # ghost is built from, what ghosts and item requests ask
+                                    # for, the item of each upgrade ordered (K34)
+    power: object = None            # {network: {"made": J, "used": J, "met": 0..1}} for each
+                                    # electric network that holds a pole of the force: the
+                                    # energy it made and used since it began, and the fraction
+                                    # of demand met at this tick (K33)
+    pollution: float = 0.0          # the surface's pollution, all of it (K33)
+    evolution: float = 0.0          # the enemy's evolution on the surface, 0 to 1 (K33)
 
 
 @dataclass(frozen=True)
@@ -94,25 +120,56 @@ class Comparison(Result):
 
 
 #: The Lua of one sample: the force's counts of every item, every entity and every ghost the game
-#: has, with no list of names (K20). The reply is JSON, written to script-output when the game
-#: gives a way to read it back (``game.read_script_output``), else printed.
+#: has, with no list of names (K20), its alerts read from what stands (K25, K32), what its
+#: electric networks made and used, the surface's pollution and the enemy's evolution (K33). The
+#: reply is JSON, written to script-output when the game gives a way to read it back, else
+#: printed. ``where`` above 0 also lists, for each alert kind and name, the game positions of
+#: that many of what it counted.
 SAMPLE_LUA = r"""
 local f = game.forces[%(force)s]
 local s = game.get_surface(%(surface)s)
 if not f or not s then rcon.print('no force or surface') return end
+local WHERE = %(where)s
 local out = {tick = game.tick}
 local items = f.get_item_production_statistics(s)
 out.made, out.used = items.input_counts, items.output_counts
+local function qn(name, quality)
+  if quality and quality ~= 'normal' then return name .. ':' .. quality end
+  return name
+end
+local nets = f.logistic_networks[s.name] or {}
 local stock = {}
-for _, n in pairs(f.logistic_networks[s.name] or {}) do
+for _, n in pairs(nets) do
   for _, it in pairs(n.get_contents()) do
-    local k = it.name
-    if it.quality and it.quality ~= 'normal' then k = k .. ':' .. it.quality end
+    local k = qn(it.name, it.quality)
     stock[k] = (stock[k] or 0) + it.count
   end
 end
 out.stock = stock
-local stands, ghosts, damaged, noammo, nomat, placeable = {}, {}, {}, {}, {}, {}
+local alerts, where = {}, {}
+for _, k in pairs({'damaged', 'no-material', 'no-ammo', 'no-power', 'no-fuel', 'no-storage',
+    'no-robots', 'out-of-reach'}) do
+  alerts[k] = {}
+end
+local function note(kind, name, e)
+  local t = alerts[kind]
+  t[name] = (t[name] or 0) + 1
+  if WHERE > 0 then
+    local w = where[kind]
+    if not w then w = {} where[kind] = w end
+    local l = w[name]
+    if not l then l = {} w[name] = l end
+    if #l < WHERE then l[#l + 1] = {e.position.x, e.position.y, e.direction} end
+  end
+end
+local stands, ghosts, placeable, placing, takes, burns = {}, {}, {}, {}, {}, {}
+local labs, owed, power, subs = {}, {}, {}, {}
+local INPUT = {['primary-input'] = true, ['secondary-input'] = true, lamp = true}
+local ST = defines.entity_status
+local function owe(name, quality, count)
+  local k = qn(name, quality)
+  owed[k] = (owed[k] or 0) + (count or 1)
+end
 local function short_of(e)
   local n = e.ghost_name
   if placeable[n] == nil then
@@ -124,36 +181,123 @@ local function short_of(e)
   end
   return not placeable[n]
 end
+local function built_from(key, proto)
+  local p = placing[key]
+  if p == nil then
+    local it = (proto.items_to_place_this or {})[1]
+    p = it and {it.name, it.count or 1} or false
+    placing[key] = p
+  end
+  return p
+end
+local function waits(e, name)
+  local found = s.find_logistic_networks_by_construction_area(e.position, f)
+  if #found == 0 then note('out-of-reach', name, e) return end
+  for _, n in pairs(found) do
+    if n.available_construction_robots > 0 then return end
+  end
+  note('no-robots', name, e)
+end
 for _, e in pairs(s.find_entities_filtered{force = f}) do
-  if e.type == 'entity-ghost' or e.type == 'tile-ghost' then
-    ghosts[e.ghost_name] = (ghosts[e.ghost_name] or 0) + 1
-    if short_of(e) then nomat[e.ghost_name] = (nomat[e.ghost_name] or 0) + 1 end
-  elseif e.type ~= 'character' then
-    stands[e.name] = (stands[e.name] or 0) + 1
+  local t = e.type
+  if t == 'entity-ghost' or t == 'tile-ghost' then
+    local n = e.ghost_name
+    ghosts[n] = (ghosts[n] or 0) + 1
+    if short_of(e) then note('no-material', n, e) end
+    waits(e, n)
+    local p = built_from((t == 'tile-ghost' and 'tile/' or '') .. n, e.ghost_prototype)
+    if p then owe(p[1], e.quality.name, p[2]) end
+    if t == 'entity-ghost' then
+      for _, it in pairs(e.item_requests) do owe(it.name, it.quality, it.count) end
+    end
+  elseif t ~= 'character' then
+    local n = e.name
+    stands[n] = (stands[n] or 0) + 1
     local r = e.get_health_ratio()
-    if r and r < 1 then damaged[e.name] = (damaged[e.name] or 0) + 1 end
-    if e.type == 'ammo-turret' then
+    if r and r < 1 then note('damaged', n, e) end
+    if t == 'ammo-turret' then
       local inv = e.get_inventory(defines.inventory.turret_ammo)
-      if inv and inv.is_empty() then noammo[e.name] = (noammo[e.name] or 0) + 1 end
+      if inv and inv.is_empty() then note('no-ammo', n, e) end
+    elseif t == 'lab' then
+      labs[n] = (labs[n] or 0) + 1
+    elseif t == 'item-request-proxy' then
+      for _, it in pairs(e.item_requests) do owe(it.name, it.quality, it.count) end
+    elseif t == 'electric-pole' then
+      local sub = e.electric_network
+      if sub and not subs[sub.id] then
+        local net = sub.parent_network
+        local id = sub.id
+        for _, x in pairs(net.sub_networks) do
+          subs[x.id] = true
+          if x.id < id then id = x.id end
+        end
+        local made, used = 0, 0
+        local st = net.statistics
+        for _, v in pairs(st.output_counts) do made = made + v end
+        for _, v in pairs(st.input_counts) do used = used + v end
+        local fl = net.flow_last_tick
+        power[tostring(id)] = {made = made, used = used,
+          met = fl.maximum_consumption > 0 and fl.consumption_satisfaction or 1}
+      end
+    end
+    if takes[n] == nil then
+      local ep = e.prototype.electric_energy_source_prototype
+      takes[n] = ep ~= nil and INPUT[ep.usage_priority] == true
+      burns[n] = e.prototype.burner_prototype ~= nil
+    end
+    if takes[n] then
+      local st = e.status
+      if st == ST.no_power or st == ST.low_power then note('no-power', n, e) end
+    end
+    if burns[n] then
+      local b = e.burner
+      if b and not b.currently_burning and b.inventory.is_empty() then note('no-fuel', n, e) end
     end
   end
 end
-out.stands, out.ghosts = stands, ghosts
-local kills = f.get_kill_count_statistics(s)
-out.alerts = {lost = kills.output_counts, kills = kills.input_counts, damaged = damaged,
-              ['no-material'] = nomat, ['no-ammo'] = noammo}
-local busy, idle = 0, 0
-for _, n in pairs(f.logistic_networks[s.name] or {}) do
-  local all = n.all_construction_robots
-  local free = n.available_construction_robots
-  busy, idle = busy + (all - free), idle + free
+for _, e in pairs(s.find_entities_filtered{force = f, to_be_deconstructed = true}) do
+  if e.type ~= 'entity-ghost' and e.type ~= 'tile-ghost' then waits(e, e.name) end
 end
-out.robots = {busy, idle}
+for _, e in pairs(s.find_entities_filtered{force = f, to_be_upgraded = true}) do
+  waits(e, e.name)
+  local p, q = e.get_upgrade_target()
+  local it = p and built_from(p.name, p)
+  if it then owe(it[1], q and q.name, it[2]) end
+end
+out.stands, out.ghosts, out.owed, out.power = stands, ghosts, owed, power
+local cb, ci, lb, li = 0, 0, 0, 0
+for _, n in pairs(nets) do
+  local all, free = n.all_construction_robots, n.available_construction_robots
+  cb, ci = cb + (all - free), ci + free
+  all, free = n.all_logistic_robots, n.available_logistic_robots
+  lb, li = lb + (all - free), li + free
+  local port = nil
+  for _, c in pairs(n.cells) do
+    if not c.mobile then port = c.owner break end
+  end
+  if port then
+    local room = false
+    for _, c in pairs(n.storages) do
+      local inv = c.get_inventory(defines.inventory.chest)
+      if inv and inv.count_empty_stacks() > 0 then room = true break end
+    end
+    if not room then note('no-storage', port.name, port) end
+  end
+end
+out.robots, out.logistic = {cb, ci}, {lb, li}
 local done = {}
 for name, t in pairs(f.technologies) do if t.researched then done[#done + 1] = name end end
 table.sort(done)
 local cur = f.current_research
 out.research = {cur and cur.name or '', f.research_progress or 0, done}
+alerts['no-research'] = (cur or #f.research_queue > 0) and {} or labs
+local kills = f.get_kill_count_statistics(s)
+alerts.lost, alerts.kills = kills.output_counts, kills.input_counts
+out.alerts = alerts
+if WHERE > 0 then out.where = where end
+out.pollution = s.get_total_pollution()
+local enemy = game.forces.enemy
+out.evolution = enemy and enemy.get_evolution_factor(s) or 0
 local text = helpers.table_to_json(out)
 if %(file)s then
   helpers.write_file(%(file)s, text, false)
@@ -173,27 +317,90 @@ def _dict(x):
     return dict(x) if isinstance(x, dict) else {}
 
 
-def sample(game) -> IntervalRow:
-    """Read one interval row from a game: every item and entity it has (K20)."""
+def _pair(x) -> tuple:
+    x = x if isinstance(x, (list, tuple)) and len(x) == 2 else (0, 0)
+    return tuple(int(v) for v in x)
+
+
+def _answer(game, tag: str):
+    """How a long answer comes back from ``game``: ``(the file tag to write or None, a function
+    of the reply that gives the answer's text)``. The planner reads its own script-output; a
+    live game whose script-output folder is known is read there; any other prints its answer."""
     reader = getattr(game, "read_script_output", None)
-    tag = "fk/sample.json"
+    if reader is not None:
+        return tag, lambda: reader(tag)
+    base = getattr(game, "script_output", None)
+    if base:
+        from ..game import link
+        return tag, lambda: json.dumps(link.read_file(base, tag, keep=False))
+    return None, None
+
+
+def _sample(game, where: int = 0) -> tuple:
+    """(the interval row, ``{kind: {name: [(gx, gy, direction), ...]}}`` of up to ``where``
+    game positions for each alert kind and name)."""
+    import os
+    tag, read = _answer(game, f"fk/sample-{os.getpid()}.json")
     code = SAMPLE_LUA % {"force": _q(game.force), "surface": _q(game.surface),
-                         "file": _q(tag) if reader else "nil"}
+                         "file": _q(tag) if tag else "nil", "where": int(where)}
     got = game.lua(code).strip()
     if got == "file":
-        got = reader(tag)
+        got = read()
     try:
         raw = json.loads(got)
     except ValueError:
         raise RuntimeError(f"the game's sample was not JSON: {got[:200]}") from None
     res = raw.get("research") or ["", 0, []]
     al = _dict(raw.get("alerts"))
-    return IntervalRow(
+    row = IntervalRow(
         tick=int(raw.get("tick") or 0), made=_dict(raw.get("made")), used=_dict(raw.get("used")),
         stands=_dict(raw.get("stands")), ghosts=_dict(raw.get("ghosts")),
-        robots=tuple(int(x) for x in (raw.get("robots") or (0, 0))),
+        robots=_pair(raw.get("robots")),
         research=(res[0], float(res[1]), tuple(res[2] if isinstance(res[2], list) else ())),
-        stock=_dict(raw.get("stock")), alerts={k: _dict(al.get(k)) for k in ALERTS})
+        stock=_dict(raw.get("stock")), alerts={k: _dict(al.get(k)) for k in ALERTS},
+        logistic=_pair(raw.get("logistic")), owed=_dict(raw.get("owed")),
+        power={str(k): _dict(v) for k, v in _dict(raw.get("power")).items()},
+        pollution=float(raw.get("pollution") or 0), evolution=float(raw.get("evolution") or 0))
+    places = {kind: {name: [tuple(p) for p in ps] for name, ps in _dict(names).items()}
+              for kind, names in _dict(raw.get("where")).items()}
+    return row, places
+
+
+def sample(game) -> IntervalRow:
+    """Read one interval row from a game: every item and entity it has (K20)."""
+    return _sample(game)[0]
+
+
+def sample_places(game, most: int) -> tuple:
+    """One sample with, for each alert kind and name, the game positions ``(gx, gy, direction)``
+    of up to ``most`` of what it counted: ``(IntervalRow, {kind: {name: [position, ...]}})``.
+    ``fk.game.alerts`` turns the positions into cells."""
+    return _sample(game, max(0, int(most)))
+
+
+def probe(game, cells=(), spiders=()) -> tuple:
+    """What a look reads beside its sample for the conditions that name a cell or a spidertron
+    (K34), in one call: ``({(x, y): the crafts finished by the crafting machine standing on
+    that cell, 0 where none stands}, {name: whether the spidertron of that name stands with no
+    destination left})``. A name no spidertron has is in neither."""
+    from ..game import link
+    cells = sorted({(int(x), int(y)) for x, y in cells})
+    spiders = sorted({str(n) for n in spiders})
+    if not cells and not spiders:
+        return {}, {}
+    ask = {"cells": [[x, y] for x, y in cells], "spiders": spiders}
+    code = link.lua_text("probe", SURFACE=link.q(game.surface), FORCE=link.q(game.force),
+                         ASK=link.q(json.dumps(ask)))
+    got = game.lua(code).strip()
+    try:
+        raw = json.loads(got)
+    except ValueError:
+        raise RuntimeError(f"the game's probe was not JSON: {got[:200]}") from None
+    finished = {(x, y): 0 for x, y in cells}
+    for key, n in _dict(raw.get("finished")).items():
+        x, _, y = key.partition(",")
+        finished[(int(x), int(y))] = int(n or 0)
+    return finished, {str(k): bool(v) for k, v in _dict(raw.get("arrived")).items()}
 
 
 def _at(intervals, tick):
@@ -332,6 +539,40 @@ def columns_from(path: str, record: "PlayRecord") -> tuple:
     return tuple(fn(record))
 
 
+#: the headings of the columns a table shows when asked (K33)
+_SHOWN_HEADS = {"power": ("power made", "power used", "met"), "pollution": ("pollution",),
+                "evolution": ("evolution",)}
+
+
+def _watts(w: float) -> str:
+    for unit, size in (("GW", 1e9), ("MW", 1e6), ("kW", 1e3)):
+        if w >= size:
+            return f"{w / size:.3g}{unit}"
+    return f"{w:.3g}W"
+
+
+def _shown_cells(word, row, prev) -> list:
+    """The cells of one row for a column asked by its word (K33). ``prev`` is the row above."""
+    if word == "pollution":
+        return [f"{row.pollution:.0f}"]
+    if word == "evolution":
+        return [f"{row.evolution:.1%}"]
+    nets = row.power or {}
+    if not nets:
+        return ["-", "-", "-"]
+    met = f"{min(float(n.get('met', 1)) for n in nets.values()):.0%}"
+    secs = (row.tick - prev.tick) / 60.0 if prev is not None else 0
+    if secs <= 0:
+        return ["-", "-", met]
+    before = prev.power or {}
+    out = []
+    for side in ("made", "used"):
+        joules = sum(max(0.0, float(n.get(side, 0)) - float((before.get(k) or {}).get(side, 0)))
+                     for k, n in nets.items())
+        out.append(_watts(joules / secs))
+    return out + [met]
+
+
 def _extra_cells(extra, rows) -> list:
     """Each added column as ``(heading, [cell text for each interval row])``."""
     from ..report import Misuse
@@ -362,6 +603,11 @@ def table(record: PlayRecord, items=None, *, columns=None, step: int = 1,
       two rows in one game second show as one, the later;
     - the chosen items are ``items``, else every item the play made, the most made first
       (``columns``, where given, keeps that many of them; nothing is left out without it);
+    - ``power``, ``pollution`` and ``evolution`` among ``items`` are no items: each adds its
+      columns after research (K33), and the item choice is the other names, else every item.
+      ``power``: the mean power the force's electric networks made and used since the row
+      above, and the least fraction of demand met among them at the row's tick;
+      ``pollution``: all of the surface's; ``evolution``: the enemy's, in percent;
     - ``extra`` adds columns after those: ``(heading, cells)`` each, ``cells`` one for each
       interval row of the record in order, or a function of the row (``columns_from`` reads
       them from a script);
@@ -381,6 +627,9 @@ def table(record: PlayRecord, items=None, *, columns=None, step: int = 1,
         raise Misuse(f"a table's step is 1 at least and its columns 0 at least, got step {step} "
                      f"and columns {columns}")
     rows = list(record.intervals)
+    shown = [w for w in SHOWN if items is not None and w in items]
+    if shown:                       # the words that are no items (K33)
+        items = [w for w in items if w not in SHOWN] or None
     if items is None:
         total: dict = {}
         if rows:
@@ -391,14 +640,15 @@ def table(record: PlayRecord, items=None, *, columns=None, step: int = 1,
         items = [k for k, _ in sorted(total.items(), key=lambda kv: (-kv[1], kv[0]))[:columns]]
     items = list(items)
     more = _extra_cells(extra, rows)
-    head = ["time"] + items + ["ghosts", "robots", "research"] + [h for h, _c in more]
-    shown = [k for k in range(len(rows)) if k % step == 0 or k == len(rows) - 1]
+    head = ["time"] + items + ["ghosts", "robots", "research"] \
+        + [h for w in shown for h in _SHOWN_HEADS[w]] + [h for h, _c in more]
+    picked = [k for k in range(len(rows)) if k % step == 0 or k == len(rows) - 1]
     # two rows in one game second read as one, the later: a play's last row, taken as it ends,
     # can fall a few ticks after the interval row before it
-    shown = [k for n, k in enumerate(shown)
-             if n == len(shown) - 1 or _hms(rows[shown[n + 1]].tick) != _hms(rows[k].tick)]
+    picked = [k for n, k in enumerate(picked)
+              if n == len(picked) - 1 or _hms(rows[picked[n + 1]].tick) != _hms(rows[k].tick)]
     out_rows, prev = [], None
-    for k in shown:
+    for k in picked:
         r = rows[k]
         cells = [_hms(r.tick)]
         for it in items:
@@ -407,6 +657,8 @@ def table(record: PlayRecord, items=None, *, columns=None, step: int = 1,
         cells.append(str(int(sum(r.ghosts.values()))))
         cells.append(f"{r.robots[0]}/{r.robots[0] + r.robots[1]}")
         cells.append(f"{r.research[0]} {r.research[1]:.0%}" if r.research and r.research[0] else "-")
+        for w in shown:
+            cells += _shown_cells(w, r, prev)
         cells += [c[k] for _h, c in more]
         out_rows.append((r.tick, cells))
         prev = r
@@ -484,7 +736,11 @@ def from_rows(rows) -> PlayRecord:
             ivs.append(IntervalRow(d["tick"], d["made"], d["used"], d["stands"], d["ghosts"],
                                    tuple(d.get("robots") or (0, 0)),
                                    (res[0], res[1], tuple(res[2])) if res else (),
-                                   d.get("stock"), d.get("alerts")))
+                                   d.get("stock"), d.get("alerts"),
+                                   logistic=tuple(d.get("logistic") or (0, 0)),
+                                   owed=d.get("owed"), power=d.get("power"),
+                                   pollution=float(d.get("pollution") or 0),
+                                   evolution=float(d.get("evolution") or 0)))
         elif kind == "view":
             views.append(ViewRow(d["tick"], d["line"], d["words"], d.get("result"),
                                  tuple(d.get("lines") or ())))
@@ -555,6 +811,8 @@ def keep(record: PlayRecord, path: str, kept: dict | None = None) -> dict:
 
 
 # TEST: K18 K19 the rows a play writes; K20 an item no one named is in the record
+# TEST: K32 K33 a sample reads each alert kind, the electric networks, pollution and evolution;
+#       the table shows power, pollution and evolution when asked
 # TEST: K21 a view's result is in the record; K22 every table is made from the record alone
 # TEST: K23 compare gives each named action's done times and item totals at equal times
 # TEST: K37 a record read while rows are still being added gives the rows so far: a last line

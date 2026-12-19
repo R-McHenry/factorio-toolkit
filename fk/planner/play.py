@@ -744,10 +744,27 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
                             for k, e in lay.entities.items()
                             if reading.seen.get(k) is None or reading.seen[k].state == STANDING)
     done_techs = frozenset(row.research[2]) if row.research and len(row.research) > 2 else frozenset()
+    # what the plan's conditions ask of single places: a machine's finished crafts at a cell,
+    # a named spidertron having arrived (K34); read only where a condition names one
+    cells, spiders = set(), set()
+    for s in play_._leaves():
+        cond = getattr(s.item, "cond", None)
+        if cond is not None:
+            asked = C.asks_of(cond)
+            cells.update(asked[0])
+            spiders.update(asked[1])
+    finished, arrived = {}, {}
+    if cells or spiders:
+        from . import record as rec
+        finished, arrived = rec.probe(game, cells, spiders)
     return C.Look(tick=row.tick, made=row.made, used=row.used, stands=row.stands,
                   ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts,
                   standing_cells=standing, standing_facing=facing,
-                  stock=dict(row.stock or {}), alerts=dict(row.alerts or {}))
+                  stock=dict(row.stock or {}), alerts=dict(row.alerts or {}),
+                  owed=dict(getattr(row, "owed", None) or {}),
+                  robots={"construction": tuple(row.robots or (0, 0)),
+                          "logistic": tuple(getattr(row, "logistic", None) or (0, 0))},
+                  finished=finished, arrived=arrived)
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",

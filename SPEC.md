@@ -806,9 +806,10 @@ commands on the live game (K17).
 - **K18.** A play records every action: when it started, when it was done and what it changed
   (X16). For a paste it also records when the last of it was built.
 - **K19.** A play records the game at a fixed interval of game time: what the force made and
-  used of each item, what stands, ghosts by kind, robots busy and idle, research, what the
-  force's logistic networks hold, and its alerts (K25). The interval is a parameter of the
-  play, one game minute unless the script names another. It also
+  used of each item, what stands, ghosts by kind, construction robots and logistic robots busy
+  and idle, research, what the force's logistic networks hold and what of it is owed (K34), its
+  alerts (K25, K32), and its electric networks, pollution and evolution (K33). The interval is
+  a parameter of the play, one game minute unless the script names another. It also
   takes a capital read, unpriced, as the play starts, as it ends and at an interval of its own
   (60 game seconds unless the script names another; 0 for none): over the force's surface, each
   crafting machine name and recipe with its count, crafts finished since the read before,
@@ -842,13 +843,16 @@ commands on the live game (K17).
   from the record's capital reads (K19); infrastructure stays in that script's own output.
 - **K28.** `fk sim table RECORD` prints a record's table. `--items
   NAME,NAME`, `--columns N` and `--step N` choose the items, the column count and the row step;
+  `power`, `pollution` and `evolution` among the names of `--items` add the columns of K33;
   `--with FILE.py` adds the columns that file's `columns(record)` returns. It reads the record
   file alone and needs no game.
 - **K25.** A headless game has no player to hold the game's alerts, so a play reads its own from
   what stands, at each interval and each look: the force's entities destroyed and what it
   destroyed since the map began (`lost`, `kills`), its entities not at full health (`damaged`),
-  ghosts whose item no logistic network of the force holds (`no-material`) and ammo turrets
-  with none (`no-ammo`). A condition reads them: `alert KIND [NAME] [OP N]`, of NAME or all.
+  ghosts whose item no logistic network of the force holds (`no-material`), ammo turrets
+  with none (`no-ammo`), and the kinds of K32. A condition reads them: `alert KIND [NAME]
+  [OP N]`, of NAME or all; with no comparison it holds while there is one at least. A kind that
+  is no alert is refused with the kinds there are.
 - **K26.** An action that writes or reads a place may end with `on SURFACE`: it acts on that
   surface of the game (another planet, a space platform's `platform-N`), and a wait on what it
   pasted being built reads that surface. A paste on a space platform first pastes foundation under
@@ -857,6 +861,46 @@ commands on the live game (K17).
   one the platform never pastes: it gets nothing, and a warning names it. No platform is made
   free, on the planner either: a platform asked for waits until a rocket the player built is
   launched with its starter pack.
+- **K32.** The alerts also hold, each by entity name and as the game stands at the look:
+  - `no-power`: the force's entities that take electric power and have none or too little;
+  - `no-fuel`: its burner entities with nothing burning and no fuel held;
+  - `no-storage`: each of its logistic networks with a roboport whose storage chests have no
+    empty slot, under the name of a roboport of the network;
+  - `no-robots`: its ghosts and its orders (an entity ordered out, an upgrade ordered) that a
+    construction area covers while no network covering them has a construction robot free;
+  - `out-of-reach`: its ghosts and its orders that no construction area covers;
+  - `no-research`: its labs, while nothing is being researched and the research queue is empty.
+
+  `fk alerts` reads a game's alerts at once, on the live game or the planner, with the options
+  a view takes (`--sim`, `--folder DIR`, `--from SAVE`). It prints a line for each kind that
+  has any: the kind, its count, and each name with its count and the cells of the first few it
+  counts (`--cells N`; 4 unless named). Its exit code is 1 while any alert stands; `lost` and
+  `kills`, totals since the map began, do not count as standing.
+- **K33.** Each interval row also holds: for each electric network that holds a pole of the
+  force, the energy it made and used since the network began and the fraction of its demand
+  that was met at the row's tick (1 where nothing asks); the surface's pollution, all of it;
+  the enemy's evolution on the surface. The table shows them when asked by name among its
+  chosen items, where they are no items and the items shown are the other names, else every
+  item: `power` gives the mean power all the networks made and used since the row above and
+  the least fraction met among them; `pollution` the surface's total; `evolution` a percent.
+- **K34.** A condition also reads:
+  - `robots construction|logistic [idle|busy] [OP N]`: the force's robots of that kind in its
+    logistic networks, all of them, or those with no job, or those with one;
+  - `free ITEM [OP N]`: what its logistic networks hold of the item less what is owed out of
+    it: the item each ghost is built from, what ghosts and item requests ask for, and the item
+    of each upgrade ordered. It is below 0 while more is owed than held;
+  - `finished @X,Y [OP N]`: the crafts finished by the crafting machine standing on that cell
+    since it was built, 0 where none stands;
+  - `arrived NAME`: the spidertron of that name stands with no destination left. It does not
+    hold while no spidertron has the name.
+
+  With no comparison a count holds at 1 or more.
+- **K35.** `research` skips a name already researched: a line says which, and it is no
+  finding. A technology may be named without its level (`mining-productivity`): it is the
+  first of its levels not researched yet, and K31 takes the name as one the game has. A
+  technology with levels left, an infinite one among them, is queued at its next level, and a
+  line says which. So one trigger refills the research queue each time it runs empty, for as
+  long as a play runs: `on keep repeat 1m when alert no-research do research A B C`.
 
 **A play that runs on its own**
 

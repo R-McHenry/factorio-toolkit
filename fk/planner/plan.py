@@ -230,7 +230,9 @@ def misfit(word: str, args) -> tuple | None:
 def names_of(word: str, args) -> tuple:
     """The game's names an action's words hold (K31), as ``(kind, name)`` rows: ``entity``,
     ``item``, ``recipe`` or ``technology``. A quality (``iron-plate@rare``) and a wire end's
-    connector (``decider-combinator.out``) are not part of the name."""
+    connector (``decider-combinator.out``) are not part of the name. A technology may be
+    written without its level (K35): ``mining-productivity`` for ``mining-productivity-1`` and
+    on."""
     own = _own_words(word, args)
 
     def base(name):
@@ -282,7 +284,7 @@ def unknown_names(word: str, args, catalog=None) -> tuple:
             if techs is None:
                 from ..facts import research
                 techs = research.technologies()
-            ok = name in techs
+            ok = name in techs or f"{name}-1" in techs       # K35: a name without its level
         if not ok and name not in out:
             out.append(name)
     return tuple(out)

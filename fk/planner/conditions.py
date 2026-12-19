@@ -1,4 +1,4 @@
-"""Conditions of a plan (K3, K7, K9, K16, K20).
+"""Conditions of a plan (K3, K7, K9, K16, K20, K34).
 
 A condition is tests joined by ``and`` / ``or`` with parentheses (``and`` binds tighter). A test
 reads a ``Look``: an item's count made, used or held, what stands or is a ghost, research done,
@@ -26,11 +26,25 @@ Each test keeps what the game read at its last look, for the line a statement ne
                           still stands as it was, and each piece it turned where it stood
                           stands facing the paste's way
     time OP TIME          the game's time, as ``8h``, ``90m``
-    alert KIND [NAME] [OP N]   an alert (K25), of NAME or all: ``lost`` and ``kills`` (the
+    alert KIND [NAME] [OP N]   an alert (K25, K32), of NAME or all: ``lost`` and ``kills`` (the
                           force's entities destroyed, and what it destroyed, since the map
                           began), ``damaged`` (entities not at full health), ``no-material``
                           (ghosts whose item the networks do not hold), ``no-ammo`` (ammo
-                          turrets with none); N defaults to >= 1
+                          turrets with none), ``no-power`` (entities with no or low power),
+                          ``no-fuel`` (burners with none), ``no-storage`` (networks with no
+                          empty storage slot, by a roboport's name), ``no-robots`` (ghosts and
+                          orders where no construction robot is free), ``out-of-reach``
+                          (ghosts and orders no construction area covers), ``no-research``
+                          (labs, while the research queue is empty); N defaults to >= 1
+    free ITEM [OP N]      ``have ITEM`` less what is owed out of it: the item each ghost is
+                          built from, what ghosts and item requests ask for, the item of
+                          each upgrade ordered. It is below 0 while more is owed than held
+    robots construction|logistic [idle|busy] [OP N]
+                          the force's robots of that kind in its logistic networks: all of
+                          them, or those with no job (``idle``), or those with one (``busy``)
+    finished @X,Y [OP N]  the crafts finished by the crafting machine standing on that cell
+                          since it was built; 0 where none stands
+    arrived NAME          the spidertron of that name stands with no destination left
 
 ``OP`` is one of ``>= <= > < == !=``; a test may be written without spaces (``ghosts<=0``) or
 with a colon after its first word (``made:iron-plate>=100``). No name is built in: an item or an
@@ -41,14 +55,18 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-__all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of"]
+from .record import ALERTS as ALERT_KINDS       # the alerts a test may read (K25, K32)
+
+__all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of", "asks_of"]
 
 _OPS = (">=", "<=", "==", "!=", ">", "<")
 _SPLIT = re.compile(r"(>=|<=|==|!=|>|<|=)")
 _KINDS = ("made", "used", "have", "stands", "ghosts", "research", "done", "built", "time",
-          "flow", "alert")
-#: the alerts a test may read (K25; ``fk.planner.record.ALERTS``)
-ALERT_KINDS = ("lost", "kills", "damaged", "no-material", "no-ammo")
+          "flow", "alert", "free", "robots", "finished", "arrived")
+#: the robots a test may count (K34), and the part of them
+ROBOT_KINDS = ("construction", "logistic")
+ROBOT_PARTS = ("idle", "busy")
+_CELL = re.compile(r"@(-?\d+),(-?\d+)")
 
 #: the window a flow is measured over: 60 game seconds
 FLOW_TICKS = 3600
@@ -74,7 +92,12 @@ class Look:
     earlier: tuple = ()                             # ((tick, {item: made}), ...) of looks before
                                                     # this one, for "flow"; the play keeps it
     stock: dict = field(default_factory=dict)       # {item: count} the logistic networks hold
-    alerts: dict = field(default_factory=dict)      # {alert kind: {name: count}} (K25)
+    alerts: dict = field(default_factory=dict)      # {alert kind: {name: count}} (K25, K32)
+    owed: dict = field(default_factory=dict)        # {item: count} of the stock that is claimed
+    robots: dict = field(default_factory=dict)      # {"construction" | "logistic": (busy, idle)}
+    finished: dict = field(default_factory=dict)    # {(x, y): crafts finished by the machine on
+                                                    # that cell}, for the cells the plan names
+    arrived: dict = field(default_factory=dict)     # {spidertron name: no destination left}
 
 
 @dataclass(frozen=True)
@@ -85,7 +108,7 @@ class Test:
     value: float = 1
 
     def text(self) -> str:
-        if self.subject.split(" ")[0] in ("research", "done", "built"):
+        if self.subject.split(" ")[0] in ("research", "done", "built", "arrived"):
             return self.subject
         if self.subject.startswith("flow "):
             return f"{self.subject} {self.op} {self.value:.10g}/s"
@@ -191,16 +214,28 @@ def parse_cond(tokens, pos: int = 0):
         kind = take()
         if kind not in _KINDS:
             raise ValueError(f"{kind}: a test is one of {', '.join(_KINDS)}")
-        if kind in ("research", "done", "built"):
+        if kind in ("research", "done", "built", "arrived"):
             name = take()
             if name is None or name in ("and", "or", "(", ")"):
                 raise ValueError(f"{kind} takes a name")
             return Test(f"{kind} {name}", "==", 1)
         name = None
-        if kind in ("made", "used", "have", "stands", "flow"):
+        if kind in ("made", "used", "have", "stands", "flow", "free"):
             name = take()
             if name is None or name in ("and", "or", "(", ")") or name in _OPS:
                 raise ValueError(f"{kind} takes an item or entity name")
+        elif kind == "robots":
+            which = take()
+            if which not in ROBOT_KINDS:
+                raise ValueError(f"robots takes one of {', '.join(ROBOT_KINDS)}, got {which!r}: "
+                                 "robots construction idle >= 10")
+            name = which
+            if peek() in ROBOT_PARTS:
+                name = f"{which} {take()}"
+        elif kind == "finished":
+            name = take()
+            if name is None or not _CELL.fullmatch(name):
+                raise ValueError(f"finished takes a cell, got {name!r}: finished @X,Y >= 10")
         elif kind == "ghosts" and peek() not in (None, "and", "or", "(", ")") \
                 and peek() not in _OPS:
             name = take()
@@ -262,6 +297,20 @@ def tests_of(cond: Cond) -> tuple:
     return tuple(out)
 
 
+def asks_of(cond: Cond) -> tuple:
+    """What a condition asks of single places, beside what every look reads (K34): ``(the cells
+    its finished tests name, the spidertrons its arrived tests name)``."""
+    cells, spiders = [], []
+    for t in tests_of(cond):
+        kind, _, name = t.subject.partition(" ")
+        if kind == "finished":
+            m = _CELL.fullmatch(name)
+            cells.append((int(m.group(1)), int(m.group(2))))
+        elif kind == "arrived":
+            spiders.append(name)
+    return tuple(cells), tuple(spiders)
+
+
 def _count(d, name):
     return float((d or {}).get(name, 0) or 0)
 
@@ -305,6 +354,17 @@ def _read(test: Test, look: Look) -> float:
         return _count(look.used, name)
     if kind == "have":
         return _count(look.stock, name)
+    if kind == "free":
+        return _count(look.stock, name) - _count(look.owed, name)
+    if kind == "robots":
+        which, _, part = name.partition(" ")
+        busy, idle = (look.robots or {}).get(which) or (0, 0)
+        return float({"": busy + idle, "idle": idle, "busy": busy}[part])
+    if kind == "finished":
+        m = _CELL.fullmatch(name)
+        return float((look.finished or {}).get((int(m.group(1)), int(m.group(2))), 0) or 0)
+    if kind == "arrived":
+        return 1.0 if (look.arrived or {}).get(name) else 0.0
     if kind == "alert":
         which, _, what = name.partition(" ")
         got = (look.alerts or {}).get(which) or {}
@@ -361,3 +421,4 @@ def holds(cond: Cond, look: Look) -> tuple:
 # TEST: K3 flow with under 60 s of earlier looks is unknown (nan, "no earlier look") and does not hold
 # TEST: K3 flow rising only in a 10 s burst does not hold; a full minute at the rate holds
 # TEST: K20 a test on an item no list names counts it
+# TEST: K34 free, robots, finished and arrived each read their part of a look

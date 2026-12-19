@@ -12,6 +12,7 @@ function, and prints what it returned. Nothing is computed here.
     fk read [AREA] | fk inspect [AREA] | fk walk [AREA] NET | fk census [AREA] | fk stock [AREA]   X1, X2
     fk look [AREA] [--layout FILE [--at @X,Y[,R]]] [--scale N]                               X19
     fk chart                                                                          X22
+    fk alerts [--cells N]                                                             K32
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
     fk paste LAYOUT [@X,Y[,R]] [ghosts] [--force]                                     X10, K17
     fk paste NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
@@ -1042,6 +1043,30 @@ def cmd_note(args) -> int:
 
 
 COMMANDS["note"] = cmd_note
+
+
+# -- the game's alerts (K32) --------------------------------------------------------------------
+
+def cmd_alerts(args) -> int:
+    """fk alerts: a game's alerts read at once from what stands (K25, K32). The exit code is 1
+    while any alert stands; the totals since the map began (lost, kills) do not count."""
+    # TEST: K32 each kind that has any is a line with its count, its names and their cells
+    from .game import alerts as galerts
+    p = _parser("alerts", "The alerts of a game, read from what stands (K32): each kind that "
+                "has any with its count, its names and the cells of the first few of each. "
+                "The kinds: " + "; ".join(f"{k}: {v}" for k, v in galerts.GLOSS.items()) + ".")
+    p.add_argument("--cells", type=int, default=4, metavar="N",
+                   help="the cells of this many of each name (default 4; 0: none)")
+    _game_args(p, saves=True)
+    o = p.parse_args(args)
+    found = galerts.read(_game(o), o.cells)
+    _print(found)
+    return FOUND if found.standing() else OK
+
+
+COMMANDS["alerts"] = cmd_alerts
+_WHAT["alerts"] = ("fk alerts [--cells N]", "what is short in the game now: power, fuel, "
+                   "material, storage, robots, research")
 
 
 def cmd_help(args) -> int:

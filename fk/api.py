@@ -337,7 +337,8 @@ def record_table(record, items=None, *, columns=None, step=1, extra=()):   # -> 
     """The lines a player reads of a record, made from it alone (K27): a row for each interval
     (every ``step``-th, and the last, where ``step`` is above 1) with its game time to the
     second, what was made of each chosen item since the row above (``items``, else every
-    item the play made, most made first; ``columns`` keeps that many), ghosts, robots busy of all and research; a line at
+    item the play made, most made first; ``columns`` keeps that many), ghosts, robots busy of all and research;
+    ``power``, ``pollution`` and ``evolution`` among ``items`` add the columns of K33; a line at
     each action's time with its words and under it everything it found; a line at each view's
     time with its result in full; the reason where the play stopped on a failure; each
     never-done line. ``extra`` adds columns: ``(heading, cells)`` each, ``cells`` one for each
@@ -352,6 +353,14 @@ def table_columns(path, record):                            # -> ((heading, cell
     Python file ``path`` returns (``scripts/capital.py`` gives working and idle)."""
     from .planner import record as _precord
     return _precord.columns_from(path, record)
+
+
+def read_alerts(game, cells=4):                             # -> game.alerts.Alerts (K25, K32)
+    """A game's alerts read at once from what stands, as ``fk alerts`` prints them: ``rows`` of
+    ``(kind, name, count, cells)`` for each kind and name that has any, with the origin cells
+    of up to ``cells`` of what each counts, and ``lines``."""
+    from .game import alerts as _galerts
+    return _galerts.read(game, cells)
 
 
 # -- a kept reading (X1) -----------------------------------------------------------------------

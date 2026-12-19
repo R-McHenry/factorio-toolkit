@@ -898,15 +898,28 @@ def carry(game, cell, item: str, count: int, way: str = "in", *, name: str | Non
 
 
 def research(game, techs) -> Changed:
-    """Queue research (X13)."""
+    """Queue research (X13, K35): each technology after the prerequisites it still lacks. A
+    name already researched is skipped and said in a line, with no finding; a name written
+    without its level (``mining-productivity``) is its first level not researched yet; a
+    technology with levels left (an infinite one) is queued at its next level, and a line says
+    which."""
+    # TEST: K35 a researched name is a line and no finding; a name without its level queues
+    #       the next level
     names = [techs] if isinstance(techs, str) else list(techs)
     code = link.lua_text("research", FORCE=link.q(game.force), NAMES=link.q(json.dumps(names)))
     res = _json(game.lua(code), "research")
     findings = [Finding("research-refused", str(f).split(" ")[0], str(f), step="research")
                 for f in res.get("failed") or ()]
     changed = tuple((None, "research", "queue", None, t) for t in res.get("added") or ())
+    lines = [f"research queue: {' '.join(res.get('queue') or ()) or 'empty'}"]
+    levels = res.get("levels") or {}
+    if levels:
+        lines.append("queued at its next level: " + ", ".join(
+            f"{t} level {int(n)}" for t, n in sorted(dict(levels).items())))
+    if res.get("skipped"):
+        lines.append(f"already researched, skipped: {' '.join(res['skipped'])}")
     return _finish(game, "research", {"techs": names}, changed=changed, findings=findings,
-                   lines=(f"research queue: {' '.join(res.get('queue') or ()) or 'empty'}",))
+                   lines=tuple(lines))
 
 
 def lua(game, code: str) -> Changed:
