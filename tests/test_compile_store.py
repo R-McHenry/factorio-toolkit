@@ -129,6 +129,16 @@ class Keys(Base):
         b = api.elaborate(K.write(os.path.join(self.d, "b"), "s.fk", K.SRC))
         self.assertEqual(content.key(a), content.key(b))
 
+    def test_U1_two_sources_in_one_folder_are_two_designs(self):
+        pa = K.write(self.d, "one.fk", K.SRC)
+        pb = K.write(self.d, "two.fk", K.SRC + 'import Chest from "machines.fk"\n'
+                     'zz = Chest @(40, 40)\n')
+        run = self.in_run()
+        F.force("none")
+        a, b = api.elaborate(pa), api.elaborate(pb)
+        self.assertFalse(run.steps[1][3])           # not the first one's saved result
+        self.assertNotEqual(content.key(a), content.key(b))
+
     def test_U1_a_saved_elaboration_is_found_for_the_same_content_at_another_path(self):
         os.makedirs(os.path.join(self.d, "a"))
         os.makedirs(os.path.join(self.d, "b"))

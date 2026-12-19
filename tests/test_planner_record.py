@@ -169,7 +169,7 @@ class SampleTest(unittest.TestCase):
         self.assertEqual(row, IntervalRow(7200, {"iron-plate": 4}, {"coal": 2},
                                           {"stone-furnace": 1}, {"inserter": 3}, (2, 8),
                                           ("automation", 0.25, ("logistics",)),
-                                          {}, {k: {} for k in R.ALERTS}))
+                                          {}, {k: {} for k in R.ALERTS}, owed={}, power={}))
 
     def test_K19_K25_a_sample_reads_the_networks_stock_and_the_alerts(self):
         g = SampleGame(json.dumps({"tick": 60, "made": [], "used": [], "stands": [], "ghosts": [],
@@ -179,8 +179,8 @@ class SampleTest(unittest.TestCase):
                                               "no-material": {"gun-turret": 1}}}))
         row = R.sample(g)
         self.assertEqual(row.stock, {"iron-plate": 50, "inserter:rare": 2})
-        self.assertEqual(row.alerts, {"lost": {"land-mine": 3}, "kills": {}, "damaged": {},
-                                      "no-material": {"gun-turret": 1}, "no-ammo": {}})
+        self.assertEqual(row.alerts, {**{k: {} for k in R.ALERTS}, "lost": {"land-mine": 3},
+                                      "no-material": {"gun-turret": 1}})
         back = R.from_rows(R.to_rows(R.PlayRecord(intervals=(row,))))
         self.assertEqual(back.intervals[0].stock, row.stock)
         self.assertEqual(back.intervals[0].alerts, row.alerts)

@@ -25,6 +25,7 @@ from tests._fake_link import FakeGame
 
 SAMPLE_MARK = "get_item_production_statistics"
 CAPITAL_MARK = "products_finished"
+PROBE_MARK = "ask.cells"        # fk/game/lua/probe.lua, which names products_finished too
 
 
 def rising(item, per_minute, start=0):
@@ -56,6 +57,8 @@ class FakePlanner(FakeGame):
         # the capital read's raw reply (fk/game/lua/capital.lua), a function of the tick
         self.capital_of = capital or (lambda t: {})
         self.capitals = []          # the tick of every capital read
+        # the probe's raw reply (fk/game/lua/probe.lua), a function of the tick: a test sets it
+        self.probe_of = lambda t: {}
         self.runs = []              # every tick run_to was asked for
         self.samples = []           # the tick of every sample
         self.speeds = []
@@ -67,6 +70,10 @@ class FakePlanner(FakeGame):
 
     # -- the sample ---------------------------------------------------------------------------
     def _other(self, code, then):
+        if PROBE_MARK in code:
+            got = {"finished": {}, "arrived": {}, **dict(self.probe_of(self.now))}
+            got["tick"] = self.now
+            return json.dumps(got)
         if CAPITAL_MARK in code:
             t = self.now
             self.capitals.append(t)

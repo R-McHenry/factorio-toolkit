@@ -75,14 +75,20 @@ def read_terrain(path):                                     # -> Terrain (Z3)
 
 
 def _read_by(source) -> str:
-    """A digest of what an elaboration of ``source`` may read: every .fk and .ent file beside
-    it and in the library. The step's saved result is keyed on it (U1), so an edit to an
-    imported file or an entity list is seen."""
+    """A digest of what an elaboration of ``source`` may read: the source itself, then every
+    .fk and .ent file beside it and in the library. The step's saved result is keyed on it
+    (U1), so an edit to an imported file or an entity list is seen, and two sources in one
+    folder are two designs."""
     import hashlib
     import os
     if not isinstance(source, str):
         return ""
     h = hashlib.sha256()
+    try:                                    # which of the folder's files is the source
+        with open(source, "rb") as fh:
+            h.update(b"source\0" + fh.read() + b"\0")
+    except OSError:
+        pass
     lib = os.path.join(os.path.dirname(os.path.abspath(__file__)), "library")
     for root in (os.path.dirname(os.path.abspath(source)), lib):
         for d, _dirs, files in sorted(os.walk(root)):
