@@ -20,6 +20,9 @@ Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you h
     fk look AREA --layout FILE.fkp --at @X,Y   the layout drawn where it would stand; ! where it
                                      lands on water, a cliff, a tree, a rock or what stands
     fk look AREA --scale 4           one character for 4 by 4 cells, for a wide area
+    fk chart                         which chunks of the map you have charted, as counts and a
+                                     small map; a radar charts the ground round it and, sector
+                                     by sector, further out, and the game generates what it charts
     fk census [AREA]                 each kind: how many stand, how many are ghosts, what they do
     fk inspect [AREA]                a line for each entity: its state and what it holds; a
                                      requester's request beside it (request stone=80 | chest stone=50)

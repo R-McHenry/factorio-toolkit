@@ -11,6 +11,7 @@ function, and prints what it returned. Nothing is computed here.
     fk terrain read AREA -o FILE                                                      Z2
     fk read [AREA] | fk inspect [AREA] | fk walk [AREA] NET | fk census [AREA] | fk stock [AREA]   X1, X2
     fk look [AREA] [--layout FILE [--at @X,Y[,R]]] [--scale N]                               X19
+    fk chart                                                                          X22
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
     fk paste LAYOUT [@X,Y[,R]] [ghosts] [--force]                                     X10, K17
     fk paste NAME X,Y [DIR] [--force] | fk remove ... | fk decon ...                  X11, X12
@@ -434,6 +435,18 @@ def cmd_view(word, args) -> int:
     return _print(v)
 
 
+def cmd_chart(args) -> int:
+    """chart (X22): which chunks of the surface the force has charted."""
+    # TEST: X22 tests/test_planner_kickoff.py the chart of a fresh start and of a start with no
+    #       player
+    from .game import chart as gchart
+    p = _parser("chart", "What the force has charted of the surface: counts, the charted box "
+                         "in cells, and a map of the chunks (X22).")
+    _game_args(p, sim=True, saves=True)
+    o = p.parse_args(args)
+    return _print(gchart.chart(gchart.read_chart(_game(o))))
+
+
 def _look_budget() -> int:
     from .game.look import BUDGET
     return BUDGET
@@ -581,6 +594,9 @@ def cmd_sim(args) -> int:
                    "library's kit/map-gen.json)")
     p.add_argument("--kit", help="start --kickoff: the kit's Lua file (default: the library's "
                    "kit/kickoff.lua)")
+    p.add_argument("--no-player", action="store_true", help="start --kickoff: make the map "
+                   "with no player on the force; such a game charts nothing (default: one "
+                   "offline player, so radars reveal ground)")
     p.add_argument("--factorio", help="start: the game's executable (default: env FK_FACTORIO)")
     p.add_argument("--record", help="play: the play's record (K18), a path or a NAME in "
                    "FOLDER/plays (default: the plan's file name)")
@@ -596,13 +612,17 @@ def cmd_sim(args) -> int:
             raise _misuse(f"fk sim {o.word} takes {n} name(s), got {len(o.names)}")
 
     if o.word == "start":
-        if (o.seed is not None or o.kit) and not o.kickoff:
-            raise _misuse("fk sim start: --seed and --kit go with --kickoff")
+        if (o.seed is not None or o.kit or o.no_player) and not o.kickoff:
+            raise _misuse("fk sim start: --seed, --kit and --no-player go with --kickoff")
         kick = (o.seed if o.seed is not None else True) if o.kickoff else None
-        g = pgame.start(folder, map_file=o.map, factorio=o.factorio, kickoff=kick, kit=o.kit)
+        g = pgame.start(folder, map_file=o.map, factorio=o.factorio, kickoff=kick, kit=o.kit,
+                        player_map=False if o.no_player else None)
         if o.kickoff and g.kickoff_report is not None:
             rep = g.kickoff_report
             echo(f"kickoff: {'ok' if rep.get('ok') else 'NOT ok'}; " + json.dumps(rep))
+            world = pgame.read_world(folder) or {}
+            if not (world.get("kickoff") or {}).get("player"):
+                echo(pgame.NO_PLAYER)
         echo(f"planner started in {g.root} at tick {g.tick()} (pid {g.server.pid}); "
              "`fk sim stop` stops it")
         return OK
@@ -784,6 +804,7 @@ COMMANDS = {"compile": cmd_compile, "seeds": cmd_seeds, "picture": cmd_picture, 
             "corpus": cmd_corpus, "check": cmd_check}
 COMMANDS.update({w: (lambda a, w=w: cmd_view(w, a)) for w in _VIEWS})
 COMMANDS.update({w: (lambda a, w=w: cmd_write(w, a)) for w in _WRITES})
+COMMANDS["chart"] = cmd_chart
 
 
 HELP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
@@ -808,6 +829,7 @@ _WHAT = {
     "stock": ("fk stock [X0,Y0,X1,Y1]", "the items there are, by where they are"),
     "look": ("fk look [X0,Y0,X1,Y1] [--layout FILE --at @X,Y] [--scale N]",
              "the ground and what stands drawn as text, a character a cell"),
+    "chart": ("fk chart", "which chunks of the map the force has charted"),
     "compare": ("fk compare LAYOUT [@X,Y]", "what stands against a layout"),
     "sim": ("fk sim play PLAN | fk sim table RECORD",
             "play a plan on the planner; print a play's table"),

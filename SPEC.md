@@ -768,6 +768,11 @@ commands on the live game (K17).
   researched, kept as save state `bare`; the kit is then set up on it by one generic Lua call
   (X14) from a file the player can copy and change, and the result kept as save state `start`,
   where a plan's `from start` begins. Its report says what the kit placed and what it could not.
+  A fresh start's map holds one player of the force, offline, a spectator with no character: a
+  headless game whose force has no player charts nothing, and with one its radars reveal ground
+  as they do in a game a person plays. The map has the ground, ore, cliffs and rocks its seed
+  gives a new map. A start may be asked for with no player, and then says that it charts
+  nothing.
 - **K11.** Time stands still in it except while a play moves it on. The same save with the same
   actions gives the same game.
 - **K12.** A save state is named, and can be saved, loaded and listed.
@@ -1156,6 +1161,11 @@ poles, roboports and beacons.
   it under. The command reads the area and its terrain; the look itself makes no game call.
   Without an area it draws the box of everything the force has on the surface, joined with a
   layout's box where it stands.
+- **X22.** The chart is a read of its own: how many of the surface's chunks the force has
+  charted, how many the game has generated, the box in cells that holds the charted ones, and a
+  map of the chunks drawn a character a chunk. It says when the force has no player: on a
+  headless game such a force charts nothing, whatever stands. `fk chart` prints it and takes the
+  words a view command takes for its game.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

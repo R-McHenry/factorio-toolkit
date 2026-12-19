@@ -251,7 +251,7 @@ from .planner.record import (PlayRecord, ActionRow, IntervalRow, ViewRow,  # noq
 
 
 def start_planner(folder, *, map_file=None, factorio=None, kickoff=None, map_gen=None,
-                  kit=None):                                # -> PlannerGame (K10)
+                  kit=None, player_map=None):               # -> PlannerGame (K10)
     """Start the planner, a private game of the run (K10): a headless server with its write-data
     in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default
     ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a
@@ -264,10 +264,12 @@ def start_planner(folder, *, map_file=None, factorio=None, kickoff=None, map_gen
     ``kit/map-gen.json``), nothing researched, saved as ``bare``, then the kit set up by the Lua
     file ``kit`` (default the library's ``kit/kickoff.lua``) and saved as ``start``; the game's
     ``kickoff_report`` says what the kit built and what failed. Later starts of the folder begin
-    from that ``start``; a plan's ``from start`` plays from it."""
+    from that ``start``; a plan's ``from start`` plays from it. The fresh map holds one offline
+    player of the force, so the game charts and radars reveal ground; ``player_map=False``
+    makes it with none, and ``player_map=FILE`` from another bare map that holds a player."""
     from .planner import game as _pgame
     return _pgame.start(folder, map_file=map_file, factorio=factorio, kickoff=kickoff,
-                        map_gen=map_gen, kit=kit)
+                        map_gen=map_gen, kit=kit, player_map=player_map)
 
 
 def attach_planner(folder, *, factorio=None):               # -> PlannerGame

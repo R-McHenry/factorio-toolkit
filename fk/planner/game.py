@@ -17,6 +17,14 @@ seed, nothing researched (the ``fk-fresh`` scenario), saved as ``bare``; then th
 by one generic Lua call (a Lua file: the library's ``kit/kickoff.lua`` unless another is given)
 and the result saved as ``start``. ``world.json`` beside the server's files says which surface
 and force the planner plays on, and how it was started; ``attach`` and a later ``start`` read it.
+
+A fresh start holds one player (K10). A headless game whose force has no player charts nothing:
+its radars work and reveal no ground. A player record is made only by a game client joining, so
+the library keeps one bare ``fk-fresh`` map that already holds a player of force ``player``
+(offline, a spectator with no character): ``kit/player-map.zip``, made by
+``tools/player_map.py``. A kickoff loads it, gives nauvis the map-gen settings and the seed asked
+for, clears the surface and generates the start again (``remake``), and that is ``bare``. With
+``player_map=False`` the map is made from the scenario instead and has no player.
 """
 from __future__ import annotations
 
@@ -32,7 +40,8 @@ from ..game.server import Server, alive as _alive, default_factorio
 from ..report import Misuse
 
 __all__ = ["PlannerGame", "start", "attach", "running", "default_factorio", "MAX_SPEED",
-           "read_world", "kickoff_map_gen", "run_kit", "KIT_LUA", "KIT_MAP_GEN"]
+           "read_world", "kickoff_map_gen", "run_kit", "remake", "KIT_LUA", "KIT_MAP_GEN",
+           "KIT_PLAYER_MAP", "NO_PLAYER"]
 
 #: the planner's speed when it starts: as fast as the machine allows
 MAX_SPEED = 1000
@@ -48,6 +57,16 @@ KIT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
                        "kit")
 KIT_LUA = os.path.join(KIT_DIR, "kickoff.lua")
 KIT_MAP_GEN = os.path.join(KIT_DIR, "map-gen.json")
+#: the bare map a fresh start is made from: ``fk-fresh``'s nauvis holding one player of force
+#: ``player``, offline, a spectator with no character (``tools/player_map.py`` makes it)
+KIT_PLAYER_MAP = os.path.join(KIT_DIR, "player-map.zip")
+#: what a start with no player is told
+NO_PLAYER = ("no player on the force: this game charts nothing, and its radars reveal no "
+             "ground")
+#: the chunks a new map generates round its start, and the chunks a player who joins there
+#: charts: each way from the start's own chunk
+_START_CHUNKS = (-7, 6)
+_START_CHART = (-2, 2)
 #: a new map takes longer to answer than a save does: the starting area is generated first
 FRESH_BOOT_S = 240
 #: the game's own mods, on or off in a mod list, never in a mods folder
@@ -298,26 +317,109 @@ def run_kit(game, kit: str | None = None) -> dict:
     return rep
 
 
-def _kickoff(g: PlannerGame, seed, map_gen, kit) -> PlannerGame:
-    """A fresh map from the ``fk-fresh`` scenario saved as ``bare``, the kit set up on it, and
-    the result saved as ``start`` (K10). The planner is left running at ``start``."""
+_REMAKE_LUA = """
+local s = game.surfaces['nauvis']
+local function over(into, from)
+  for k, v in pairs(from) do
+    if type(v) == 'table' and type(into[k]) == 'table' and #v == 0 then over(into[k], v)
+    else into[k] = v end
+  end
+end
+local m = s.map_gen_settings
+over(m, helpers.json_to_table([==[@GEN@]==]))
+s.map_gen_settings = m
+s.clear(true)
+rcon.print(helpers.table_to_json({seed = s.map_gen_settings.seed}))
+"""
+
+_REGENERATE_LUA = """
+local s, f = game.surfaces['nauvis'], game.forces['player']
+local at = (s.map_gen_settings.starting_points or {})[1] or {x = 0, y = 0}
+local ox, oy = math.floor(at.x / 32), math.floor(at.y / 32)
+for cx = ox + @C0@, ox + @C1@ do
+  for cy = oy + @C0@, oy + @C1@ do s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
+end
+s.force_generate_chunk_requests()
+f.set_spawn_position({at.x, at.y}, s)
+f.chart(s, {{(ox + @V0@) * 32, (oy + @V0@) * 32}, {(ox + @V1@) * 32 + 31, (oy + @V1@) * 32 + 31}})
+local n = 0
+for c in s.get_chunks() do if s.is_chunk_generated({c.x, c.y}) then n = n + 1 end end
+local on = 0
+for _, p in pairs(f.players) do if p.connected then on = on + 1 end end
+rcon.print(helpers.table_to_json({seed = s.map_gen_settings.seed, generated = n,
+  players = #f.players, connected = on}))
+"""
+
+
+def remake(game, gen: dict) -> dict:
+    """Make ``game``'s nauvis again from the map-gen settings ``gen`` (K10): the settings
+    written over the surface's own, the surface cleared, the chunks a new map generates round
+    its start generated, the force's spawn set and the chunks round it charted as a joining
+    player charts them. Players of the game stay as they are. -> ``{"seed", "generated",
+    "players", "connected"}``."""
+    def fill(text, **subst):
+        for key, value in subst.items():
+            text = text.replace(f"@{key}@", str(value))
+        return text
+    blob = json.dumps(gen)
+    if "]==]" in blob:
+        raise Misuse("map-gen settings may not hold the text ]==]")
+    game.lua(fill(_REMAKE_LUA, GEN=blob))
+    out = game.lua(fill(_REGENERATE_LUA, C0=_START_CHUNKS[0], C1=_START_CHUNKS[1],
+                        V0=_START_CHART[0], V1=_START_CHART[1])).strip()
+    try:
+        return json.loads(out)
+    except ValueError:
+        raise link.LinkError(f"the game did not make nauvis again: {out[:300]!r}") from None
+
+
+def _kickoff(g: PlannerGame, seed, map_gen, kit, player_map=None) -> PlannerGame:
+    """A fresh map saved as ``bare``, the kit set up on it, and the result saved as ``start``
+    (K10). The map is the library's player map (or ``player_map``) made again for the settings
+    and the seed, so it holds a player; ``player_map=False`` makes it from the ``fk-fresh``
+    scenario, with none. The planner is left running at ``start``."""
     gen = kickoff_map_gen(seed, map_gen)
     g.surface, g.force = "nauvis", "player"
-    g.server.scenario_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenario",
-                                         FRESH_SCENARIO)
-    g.server.scenario = FRESH_SCENARIO
-    g.server.map_gen = gen
-    g.server.write_files()
-    g._boot("bare", scenario=FRESH_SCENARIO, boot_s=FRESH_BOOT_S)
-    # every later start or load is from a save: the scenario and the map-gen settings are done
-    g.server.scenario_dir = g.server.scenario = g.server.map_gen = None
+    made = None
+    if player_map is False:
+        g.server.scenario_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             "scenario", FRESH_SCENARIO)
+        g.server.scenario = FRESH_SCENARIO
+        g.server.map_gen = gen
+        g.server.write_files()
+        g._boot("bare", scenario=FRESH_SCENARIO, boot_s=FRESH_BOOT_S)
+        # every later start or load is from a save: the scenario and the map-gen settings are
+        # done
+        g.server.scenario_dir = g.server.scenario = g.server.map_gen = None
+    else:
+        source = player_map or KIT_PLAYER_MAP
+        if not os.path.exists(source):
+            raise Misuse(f"start: no player map at {source}. A fresh start is made from a bare "
+                         "map that holds a player, so that the game charts: give player_map=FILE "
+                         "(`tools/player_map.py` makes one), or player_map=False (`--no-player`) "
+                         "for a map with none")
+        os.makedirs(g.saves_dir, exist_ok=True)
+        shutil.copyfile(source, g.save_path("bare"))
+        try:
+            g._boot("bare", boot_s=FRESH_BOOT_S)
+        except link.LinkError as exc:
+            os.remove(g.save_path("bare"))
+            raise link.LinkError(
+                f"{exc}\nthe player map {source} did not load in this game (a map loads in the "
+                "game version that made it and in later ones): `tools/player_map.py` makes one "
+                "with this game, and `--no-player` starts with none") from None
+        try:
+            made = remake(g, gen)
+        except BaseException:
+            g.stop()
+            raise
     try:
         g.save("bare")
         g._note_save("bare")
         report = run_kit(g, kit)
         world = {"surface": g.surface, "force": g.force,
                  "kickoff": {"seed": gen.get("seed"), "kit": os.path.abspath(kit or KIT_LUA),
-                             "report": report}}
+                             "player": bool(made and made.get("players")), "report": report}}
         with open(_world_path(g.root), "w", encoding="utf-8") as f:
             json.dump(world, f, indent=1)
         g.save("start")
@@ -331,7 +433,7 @@ def _kickoff(g: PlannerGame, seed, map_gen, kit) -> PlannerGame:
 
 def start(folder: str, *, map_file: str | None = None, factorio=None,
           surface: str | None = None, force: str | None = None, kickoff=None,
-          map_gen: dict | None = None, kit: str | None = None) -> PlannerGame:
+          map_gen: dict | None = None, kit: str | None = None, player_map=None) -> PlannerGame:
     """Start the planner from the run's own map at its first tick (K10): a headless server in
     ``<folder>/planner`` on local ports, with time stopped. ``map_file`` is the run's map (a save
     zip), default ``<folder>/map.zip``; where the run has none the planner's own scenario
@@ -345,7 +447,11 @@ def start(folder: str, *, map_file: str | None = None, factorio=None,
     Lua file ``kit``, default the library's ``kit/kickoff.lua``) set up on it and saved as
     ``start``. The game's ``kickoff_report`` is what the kit printed. Where ``start`` exists the
     planner starts from it, as always. ``surface`` and ``force`` default to what ``world.json``
-    says, else ``lab``."""
+    says, else ``lab``.
+
+    ``player_map``: the bare map a kickoff makes its map from, one that holds a player so that
+    the game charts (default the library's ``kit/player-map.zip``); False makes the map from the
+    scenario, with no player."""
     exe = factorio or default_factorio()
     root = os.path.join(os.path.abspath(folder), "planner")
     os.makedirs(root, exist_ok=True)
@@ -363,7 +469,7 @@ def start(folder: str, *, map_file: str | None = None, factorio=None,
         if map_file:
             raise Misuse("start: a kickoff makes its own map; give map_file or kickoff, not both")
         if not os.path.exists(g.save_path("start")):
-            return _kickoff(g, kickoff, map_gen, kit)
+            return _kickoff(g, kickoff, map_gen, kit, player_map)
         if not world.get("kickoff"):
             raise Misuse(f"start: the planner of {folder} has a start that was not a kickoff; "
                          "a kickoff needs a folder of its own")

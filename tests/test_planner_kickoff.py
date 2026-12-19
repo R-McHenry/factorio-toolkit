@@ -5,9 +5,14 @@ and a seed with nothing researched (the ``fk-fresh`` scenario), keeps it as save
 sets the kit up on it with one generic Lua call (``fk/library/kit/kickoff.lua``) and keeps the
 result as save state ``start``, where a plan's ``from start`` begins.
 
+A fresh start's map holds one offline player, so the game charts (K10): the map is the library's
+player map (``fk/library/kit/player-map.zip``) made again for the seed. ``fk chart`` reads what
+the force has charted (X22).
+
 The offline tests check the files and the calls around the game. ``LiveKickoff`` starts a real
 headless game: skipped unless env ``FK_FACTORIO`` names the game's executable and
-``FK_LIVE=1``; one server for the class, about 60 s.
+``FK_LIVE=1``; one server for the class, about 60 s. ``LiveKickoffNoPlayer`` starts another, from
+the scenario.
 """
 import json
 import os
@@ -119,6 +124,39 @@ class StartRefusals(unittest.TestCase):
             json.dump({"surface": "nauvis", "force": "player", "kickoff": {"seed": 3}}, f)
         self.assertEqual(pgame.read_world(self.folder)["surface"], "nauvis")
 
+    def test_K10_the_library_keeps_a_map_that_holds_a_player(self):
+        import zipfile
+        self.assertTrue(os.path.exists(pgame.KIT_PLAYER_MAP))
+        with zipfile.ZipFile(pgame.KIT_PLAYER_MAP) as z:
+            names = z.namelist()
+        self.assertTrue(any(n.endswith("control.lua") for n in names), names[:8])
+        self.assertTrue(any("level.dat" in n for n in names), names[:8])
+
+    def test_K10_a_kickoff_whose_player_map_is_missing_names_the_ways_out(self):
+        with self.assertRaises(Misuse) as cm:
+            pgame.start(self.folder, kickoff=True, factorio=NO_GAME,
+                        player_map=os.path.join(self.folder, "none.zip"))
+        self.assertIn("--no-player", str(cm.exception))
+        self.assertIn("tools/player_map.py", str(cm.exception))
+
+    def test_X22_the_chart_view_gives_counts_the_charted_box_and_the_chunk_map(self):
+        from fk.game import chart as gchart
+        v = gchart.chart({"tick": 12, "surface": "nauvis", "force": "player", "players": 1,
+                          "connected": 0, "chunks": 9, "generated": 4, "charted": 2,
+                          "box": [-1, -1, 1, 1], "rows": [":..", ":##", ":::"]})
+        self.assertEqual((v.charted, v.generated, v.chunks, v.players), (2, 4, 9, 1))
+        self.assertIn("2 chunks charted, 4 generated, 9 held", v.lines[0])
+        self.assertIn("charted within cells 0,0,63,31", v.lines)
+        self.assertEqual(v.lines[-3:], ("-1 :..", " 0 :##", " 1 :::"))
+        self.assertFalse(any("no player" in line for line in v.lines))
+
+    def test_X22_the_chart_view_says_when_the_force_has_no_player(self):
+        from fk.game import chart as gchart
+        v = gchart.chart({"tick": 12, "surface": "nauvis", "force": "player", "players": 0,
+                          "connected": 0, "chunks": 1, "generated": 1, "charted": 0,
+                          "box": [0, 0, 0, 0], "rows": ["."]})
+        self.assertTrue(any("no player" in line and "charts nothing" in line for line in v.lines))
+
     def test_K10_seed_and_kit_go_with_kickoff_in_the_command(self):
         import contextlib
         import io
@@ -189,6 +227,36 @@ class LiveKickoff(unittest.TestCase):
             "'construction-robot')}))"))
         self.assertEqual(got, {"c": 40, "l": 50, "label": "kit-spider", "t": 10})
 
+    def test_K10_the_fresh_start_holds_one_offline_spectator_and_has_charted_its_start(self):
+        got = json.loads(self.lua(
+            "local f = game.forces.player local p = f.players[1] local n = 0 "
+            "for _, s in pairs(game.surfaces) do "
+            "n = n + s.count_entities_filtered{type = 'character'} end "
+            "rcon.print(helpers.table_to_json({players = #f.players, connected = "
+            "#f.connected_players, spectator = p ~= nil and p.controller_type == "
+            "defines.controllers.spectator, characters = n}))"))
+        self.assertEqual(got, {"players": 1, "connected": 0, "spectator": True, "characters": 0})
+        self.assertTrue(pgame.read_world(self.folder)["kickoff"]["player"])
+        from fk.game import chart as gchart
+        v = gchart.chart(gchart.read_chart(self.game))
+        self.assertEqual((v.players, v.charted, v.generated, v.chunks), (1, 25, 196, 400))
+        self.assertIn("charted within cells -64,-64,95,95", v.lines)
+
+    def test_K10_X22_a_radar_reveals_ground(self):
+        from fk.game import chart as gchart
+        self.addCleanup(self.game.load, "start")        # the other tests read the kit as set up
+        before = gchart.read_chart(self.game)["charted"]
+        self.assertEqual(self.lua(
+            "local s = game.surfaces.nauvis "
+            "s.create_entity{name = 'medium-electric-pole', position = {12.5, 26.5}, "
+            "force = 'player'} "
+            "s.create_entity{name = 'electric-energy-interface', position = {15, 27}, "
+            "force = 'player'} "
+            "local r = s.create_entity{name = 'radar', position = {11.5, 23.5}, force = 'player'} "
+            "rcon.print(tostring(r ~= nil))"), "true")
+        self.game.run_to(self.game.tick() + 10 * 3600)
+        self.assertGreater(gchart.read_chart(self.game)["charted"], before)
+
     def test_K10_K12_bare_and_start_are_save_states(self):
         self.assertIn("bare", self.game.saves())
         self.assertIn("start", self.game.saves())
@@ -210,6 +278,30 @@ class LiveKickoff(unittest.TestCase):
         self.addCleanup(self.game.load, "start")        # the other tests read the kit as set up
         self.assertEqual(list(rec.undone), [])
         self.assertLess(rec.ended, 2 * 3600)
+
+
+@unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
+class LiveKickoffNoPlayer(unittest.TestCase):
+    """A start asked for with no player is made from the scenario and says it charts nothing."""
+
+    def test_K10_X22_a_start_with_no_player_says_it_charts_nothing(self):
+        from fk.game import chart as gchart
+        from fk.game.server import game_root
+        os.makedirs(game_root(), exist_ok=True)
+        folder = tempfile.mkdtemp(prefix="tests-kickoff-none-", dir=game_root())
+        game = pgame.start(folder, kickoff=True, factorio=EXE, player_map=False)
+        try:
+            self.assertFalse(pgame.read_world(folder)["kickoff"]["player"])
+            v = gchart.chart(gchart.read_chart(game))
+            self.assertEqual((v.players, v.charted, v.generated, v.chunks), (0, 0, 196, 400))
+            self.assertTrue(any("no player" in line for line in v.lines))
+        finally:
+            game.stop()
+            for _ in range(20):
+                shutil.rmtree(folder, ignore_errors=True)
+                if not os.path.exists(folder):
+                    break
+                time.sleep(0.25)
 
 
 if __name__ == "__main__":
