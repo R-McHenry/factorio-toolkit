@@ -49,4 +49,11 @@ fk help plan: the plan language
   nothing in the game is named 'X'.
 - A design places; a plan pastes. Everything pasted is a ghost until robots construct it from
   items in storage; a paste is built only when all of it stands.
+- A paste that leaves ghosts says what storage lacks for it, in the table under its line (and
+  `fk paste` prints it):
+    paste m: short: transport-belt 240 of 100 held, inserter 26 of 0 held
+    paste m: needs research: assembling-machine-2 (automation-2)
+  240 belts needed and 100 in storage; a short item you cannot make yet comes with the research
+  that unlocks it. Robots construct what storage covers, and the rest stays ghosts until the
+  items are there. A paste short of nothing has no such line.
 - A plan that starts `from` a save goes on from that save's clock.

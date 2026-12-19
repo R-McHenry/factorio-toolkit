@@ -163,7 +163,7 @@ class PasteTest(GameCase):
         self.assertIn("storage.fk_bp = nil", code)
         self.assertGreater(len([c for c in g.sent if c.startswith("storage.fk_bp = ")]), 2)
         for c in g.sent:
-            self.assertLess(len(c), link.CHUNK + 3000)
+            self.assertLess(len(c), link.CHUNK + 6000)
 
     def test_X16_a_paste_returns_what_it_changed_and_is_logged_with_its_call_and_tick(self):
         g = self.game(tick=4321)

@@ -9,7 +9,10 @@
 -- chunk the game has not generated pastes nothing and generates nothing: it replies {ungenerated,
 -- chunks = [[cx, cy], ...], held = true} at once. The blueprint string may stand in storage for
 -- the length of this one command (a long string travels in pieces) and is cleared before it ends
--- (X15).
+-- (X15). Where nothing is free the reply has bill = [{i, q, n, h, t}] (X20, lua/bill.lua): what
+-- robots must bring for the ghosts the paste pasted, the upgrades it marked and the items it
+-- orders into entities, with what the networks hold; @ALSO@ is {item = count} of tile ghosts pasted
+-- for it before this call (foundation on a platform). bill_err says why the bill was not read.
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 local FREE = @FREE@
 local FORCED = @FORCED@
@@ -17,6 +20,7 @@ local res = {built = 0, revived = 0, failed = 0, filled = 0, marked = {}, refuse
   unbuilt = {}, cliffs = {}, landfill = {}}
 local function say() rcon.print(helpers.table_to_json(res)) end
 if not s or not f then res.err = 'no surface or force' storage.fk_bp = nil say() return end
+@BILL@
 -- a paste builds only on generated ground (ghosts too), and a new lab surface has none. Forced, it
 -- generates exactly the chunks under the area, and a chunk still not generated after is counted
 -- (R2); not forced, it pastes nothing where any chunk under it is not generated (X10)
@@ -45,6 +49,10 @@ local before = {}
 for _, e in pairs(s.find_entities_filtered{area = AREA, to_be_upgraded = true}) do
   if e.valid and e.unit_number then before[e.unit_number] = true end
 end
+-- what was already ordered into the standing entities of the area, so the bill counts only the
+-- paste's own orders (X20)
+local okw, ordered = false, nil
+if not FREE then okw, ordered = pcall(bill_orders, AREA) end
 local inv = game.create_inventory(1)
 inv.insert{name = 'blueprint'}
 local stack = inv[1]
@@ -99,12 +107,33 @@ end
 -- what the paste marked for upgrade (an entity of the same group and box under one of its own:
 -- the game pastes no ghost there): {n, x, y, d, to}; where things are free it is done below
 res.upgrading = {}
+local ups = {}
 for _, e in pairs(s.find_entities_filtered{area = AREA, to_be_upgraded = true}) do
   if e.valid and not (e.unit_number and before[e.unit_number]) then
-    local okt, t = pcall(e.get_upgrade_target)
+    local okt, t, q = pcall(e.get_upgrade_target)
     res.upgrading[#res.upgrading + 1] = {n = e.name, x = e.position.x, y = e.position.y,
       d = e.direction, to = okt and t and t.name or nil}
+    if okt and t then ups[#ups + 1] = {t, q or e.quality} end
   end
+end
+-- X20: what robots must bring for the paste, against what the networks hold now
+if not FREE then
+  local okb, err = pcall(function()
+    for _, g in pairs(ghosts) do
+      if g.valid then bill_ghost(g) end
+    end
+    for _, u in ipairs(ups) do
+      local it = (u[1].items_to_place_this or {})[1]
+      if it then bill_add(it.name, u[2].name, it.count or 1) end
+    end
+    for k, r in pairs(bill_orders(AREA)) do
+      local was = okw and ordered[k] and ordered[k][3] or 0
+      bill_add(r[1], r[2], r[3] - was)
+    end
+    for name, n in pairs(@ALSO@) do bill_add(name, nil, n) end
+    res.bill = bill_rows()
+  end)
+  if not okb then res.bill_err = tostring(err) end
 end
 if FREE then
   for _, tiles in ipairs({true, false}) do         -- the landfill first, for what stands on it

@@ -5,8 +5,10 @@
 -- water, over another entity, a drill with no ore, a pump off the shore), so an entity the game
 -- would refuse a player is refused (R2; the caller asks why). Ground the game has not generated is
 -- generated first only when FORCED (X10, X12); else the entity is refused {ungenerated = true}.
+-- A ghost pasted comes with its bill (X21, lua/bill.lua): bill = [{i, q, n, h, t}], or bill_err.
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 if not s or not f then rcon.print('no surface or force') return end
+@BILL@
 local FREE = @FREE@
 local FORCED = @FORCED@
 local spec = {name = @NAME@, position = {@GX@, @GY@}, direction = @D@, force = f, raise_built = false}
@@ -40,4 +42,11 @@ end
 local ok, e = pcall(function() return s.create_entity(spec) end)
 local res = {ok = ok and e ~= nil and e.valid == true}
 if not ok then res.err = tostring(e) elseif not e then res.err = 'the game built nothing there' end
+if res.ok and not FREE then
+  local okb, err = pcall(function()
+    bill_ghost(e)
+    res.bill = bill_rows()
+  end)
+  if not okb then res.bill_err = tostring(err) end
+end
 rcon.print(helpers.table_to_json(res))
