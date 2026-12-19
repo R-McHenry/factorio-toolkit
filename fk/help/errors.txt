@@ -17,6 +17,7 @@ Compile (judge findings: code, where, message)
 
 Run (what the sim reports)
 - ghost, not built: robots had no item to construct it with, or it is beyond their reach.
+  The paste said which items at the time (short: ITEM NEEDED of HELD held; fk help plan).
 - no_power: no pole reaches it (place_poles), or the poles are not joined to a source.
 - out_of_logistic_network: a logistic chest beyond every roboport's logistic area (place_roboports).
 - item_ingredient_shortage / no_ingredients / no_fuel: nothing brings it what it needs.

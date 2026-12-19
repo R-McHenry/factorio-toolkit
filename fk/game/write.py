@@ -1,4 +1,4 @@
-"""Writing a game: the paste and the named calls (X10-X16, W1, K17, Y14, Y15).
+"""Writing a game: the paste and the named calls (X10-X16, X20, X21, W1, K17, Y14, Y15).
 
 These functions are the only writes of a game (W1). Each takes a ``Game`` (live, planner or
 oracle: the same calls, K13), returns what it changed as data, and is logged with its call and
@@ -58,6 +58,15 @@ class Changed(Result):
                                     # out (it is in ``ordered`` too) and pastes the ghost turned;
                                     # the paste is built when the piece stands facing ``to`` (X10,
                                     # K16)
+    bill: tuple = ()                # ((item, needed, held, technology), ...) by item: what robots
+                                    # must bring for a paste that left ghosts, and what the force's
+                                    # logistic networks hold of each now; ``technology`` names what
+                                    # unlocks a short item the force cannot make yet, else "" (X20)
+
+    @property
+    def short(self) -> tuple:
+        """The rows of ``bill`` the networks hold too few of (X20)."""
+        return tuple(r for r in self.bill if r[2] < r[1])
 
 
 # -- shared ---------------------------------------------------------------------------------------
@@ -100,21 +109,23 @@ def _tile(cell):
 
 
 def _finish(game, call: str, args, *, by="", pasted=(), removed=(), changed=(), wires=(),
-            ordered=(), upgrading=(), turned=(), findings=(), lines=()) -> Changed:
+            ordered=(), upgrading=(), turned=(), bill=(), findings=(), lines=()) -> Changed:
     """Build the ``Changed`` of a write, log it (X16) and update the record (X17)."""
     tick = game.tick()
     ch = Changed(call=call, tick=tick, pasted=tuple(pasted), removed=tuple(removed),
                  changed=tuple(changed), wires=tuple(wires), ordered=tuple(ordered),
                  by=by or call, upgrading=tuple(upgrading), turned=tuple(turned),
-                 findings=tuple(findings), lines=tuple(lines))
-    game.log(call, args, {"pasted": [[list(c), n, k] for c, n, k in ch.pasted],
-                          "removed": [[list(c), n] for c, n in ch.removed],
-                          "ordered": [[list(c), n] for c, n in ch.ordered],
-                          "upgrading": [[list(c), n, t] for c, n, t in ch.upgrading],
-                          "turned": [[list(c), n, a, b] for c, n, a, b in ch.turned],
-                          "changed": [[list(c) if c else None, n, f, o, v]
-                                      for c, n, f, o, v in ch.changed],
-                          "wires": ch.wires}, tick)
+                 bill=tuple(bill), findings=tuple(findings), lines=tuple(lines))
+    logged = {"pasted": [[list(c), n, k] for c, n, k in ch.pasted],
+              "removed": [[list(c), n] for c, n in ch.removed],
+              "ordered": [[list(c), n] for c, n in ch.ordered],
+              "upgrading": [[list(c), n, t] for c, n, t in ch.upgrading],
+              "turned": [[list(c), n, a, b] for c, n, a, b in ch.turned],
+              "changed": [[list(c) if c else None, n, f, o, v] for c, n, f, o, v in ch.changed],
+              "wires": ch.wires}
+    if ch.bill:
+        logged["bill"] = [list(r) for r in ch.bill]
+    game.log(call, args, logged, tick)
     if ch.pasted or ch.removed:
         rec = _record.load(game.folder)
         _record.save(_record.update(rec, ch, game.surface), game.folder)
@@ -144,6 +155,33 @@ def _refusals(call, ops, results):
 
 
 # -- the paste ------------------------------------------------------------------------------------
+
+def _bill(res, by, findings, lines) -> tuple:
+    """X20: the bill a paste's own call read (``lua/bill.lua``), as ``Changed.bill`` rows sorted by
+    item; an item of a quality other than normal is ``ITEM@QUALITY``. What is held short is a line
+    for the player (``short: transport-belt 240 of 100 held``, the most missing first), and the
+    short items the force cannot make yet a second, each with the technology that unlocks it
+    (``needs research: assembling-machine-2 (automation-2)``). They inform and refuse nothing:
+    robots construct a ghost whose item the network holds, researched or not. A paste that lacks
+    nothing adds no line. A bill the game could not read is a warning."""
+    if res.get("bill_err"):
+        findings.append(Finding("paste-bill", by, "what the paste lacks was not read: "
+                                f"{res['bill_err']}", step="paste", warning=True))
+    rows = []
+    for r in res.get("bill") or ():
+        q = r.get("q") or "normal"
+        rows.append((r["i"] if q == "normal" else f"{r['i']}@{q}", int(r.get("n") or 0),
+                     int(r.get("h") or 0), str(r.get("t") or "")))
+    rows.sort()
+    short = sorted((r for r in rows if r[2] < r[1]), key=lambda r: (r[2] - r[1], r[0]))
+    if short:
+        lines.append(f"paste {by}: short: "
+                     + ", ".join(f"{i} {n} of {h} held" for i, n, h, _t in short))
+    locked = [f"{i} ({t})" for i, _n, _h, t in short if t]
+    if locked:
+        lines.append(f"paste {by}: needs research: " + ", ".join(locked))
+    return tuple(rows)
+
 
 def _stage(game, bp: str) -> str:
     """The Lua expression for the blueprint string: a literal when it fits one command, else the
@@ -257,7 +295,15 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     carries the error finding ``paste-ungenerated`` naming the chunks (X10, R2), as a paste the
     game refuses whole (``paste-failed``) does. Clearing cliffs and pasting landfill under a
     paste are not tied to it (they are done and said either way, X10).
+
+    A paste that leaves ghosts returns its bill (X20): ``Changed.bill`` is each item robots must
+    bring for it (the item that places each ghost, tile ghosts among them, each piece marked for
+    upgrade, the modules and fuel it orders into entities) with what the force's logistic
+    networks hold of it now, counted in the paste's own call; its lines name what is short and
+    which short items wait on research (``_bill``). A paste that builds at once has no bill.
     """
+    # TEST: X20 tests/test_paste_bill.py (the fake link), tests/test_paste_bill_live.py (a kickoff
+    # planner: the kit's count of an item, a short item and the research it waits on)
     from ..layout import blueprint
     catalog = _catalog(catalog)
     if ghosts is False and not game.free:
@@ -282,10 +328,14 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     vars_ = _vars(game)
     vars_["FREE"] = "true" if now_free else "false"
     vars_["FORCED"] = "true" if forced else "false"
+    # X20: the foundation ghosts pasted for it before this call are the hub's to bring too
+    also = "{}"
+    if ground and ground[2]:
+        also = "{[" + link.q(FOUNDATION_ITEM) + "] = " + str(int(ground[2])) + "}"
     expr = _stage(game, bp)
     try:
         code = _compact(link.lua_text("paste", **vars_, BP=expr, AX=ax, AY=ay, X0=x0, Y0=y0,
-                                      X1=x1, Y1=y1))
+                                      X1=x1, Y1=y1, ALSO=also, BILL=link.lua_text("bill")))
         res = _json(game.lua(code), "paste")
     finally:
         if expr == "storage.fk_bp":
@@ -379,6 +429,7 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
                 changed.append((a[0], a[1], "copper-wire", tuple(b[0]), None))
         if changed:
             lines.append(f"paste {by}: {len(changed)} copper wires the layout lacks cut")
+    bill = _bill(res, by, findings, lines)
     if now_free:
         removed, ordered = marked, ()
     else:
@@ -386,12 +437,14 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(pasted),
                                    "forced": bool(forced)}, by=by,
                    pasted=pasted, removed=removed, ordered=ordered, upgrading=upgrading,
-                   turned=turned, wires=wires,
+                   turned=turned, wires=wires, bill=bill,
                    changed=changed, findings=findings, lines=lines)
 
 
 #: a space platform's surface, as the game names one: ``platform-<index>``
 PLATFORM_SURFACE = re.compile(r"platform-\d+$")
+#: the item that places a platform's foundation tile
+FOUNDATION_ITEM = "space-platform-foundation"
 
 
 def _on_platform(game) -> bool:
@@ -403,8 +456,9 @@ def _on_platform(game) -> bool:
 def _foundation(game, want, catalog, free: bool, by: str):
     """Foundation under every cell of ``want`` (a layout placed where it is pasted) that is empty
     space, before the paste on a platform (X10, Z7): tile ghosts for the hub to build, or pasted at
-    once where ``free``. -> (findings, lines). A cell joined to standing foundation by no chain
-    of cells is an island the platform never pastes: a warning names them."""
+    once where ``free``. -> (findings, lines, tile ghosts pasted). A cell joined to standing
+    foundation by no chain of cells is an island the platform never pastes: a warning names
+    them."""
     cells = set()
     for e in want.entities.values():
         cells |= {tuple(c) for c in want.cells(catalog, e)}
@@ -428,7 +482,7 @@ def _foundation(game, want, catalog, free: bool, by: str):
         if expr == "storage.fk_bp":
             game.lua("storage.fk_bp = nil rcon.print('cleared')")
     if not res.get("platform"):
-        return (), ()
+        return (), (), 0
     findings, lines = [], []
     n = int(res.get("pasted") or 0) + int(res.get("ghosts") or 0)
     if n:
@@ -443,7 +497,7 @@ def _foundation(game, want, catalog, free: bool, by: str):
                                 f"platform stands on: a platform never pastes them, and what "
                                 f"stands on them stays a ghost: {cells_txt}{more}", step="paste",
                                 warning=True))
-    return tuple(findings), tuple(lines)
+    return tuple(findings), tuple(lines), int(res.get("ghosts") or 0)
 
 
 def _compact(code: str) -> str:
@@ -633,7 +687,9 @@ def paste_entity(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None,
     An entity the game refuses a player is ``paste-refused`` naming why, nothing pasted (R2).
     ``forced`` (as for a layout's paste, X10) asks the game for the ground under it first; not
     forced, an entity on ground the game has not generated is refused so and generates nothing.
-    The plan action and command ``paste NAME @X,Y [DIR] [force]`` (K17)."""
+    Pasted as a ghost it returns its bill and says what is short, as a layout's paste does (X21,
+    X20). The plan action and command ``paste NAME @X,Y [DIR] [force]`` (K17)."""
+    # TEST: X21 tests/test_paste_bill.py (the fake link), tests/test_paste_bill_live.py
     catalog = _catalog(catalog)
     attrs = dict(attrs or {})
     size = catalog.size(name)
@@ -650,7 +706,7 @@ def paste_entity(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None,
             unset.append(k)
     code = link.lua_text("paste_entity", **_vars(game), NAME=link.q(name), GX=gx, GY=gy,
                          D=int(d or 0), FORCED="true" if forced else "false",
-                         EXTRA="\n".join(extra))
+                         EXTRA="\n".join(extra), BILL=link.lua_text("bill"))
     res = _json(game.lua(code), "paste")
     findings, lines = [], []
     if res.get("ungenerated") and not res.get("err"):
@@ -704,9 +760,10 @@ def paste_entity(game, name: str, cell, d: int = 0, *, attrs=None, catalog=None,
                 wires.append(("copper", (tuple(cell), name), (c, n)))
         got = _edit(game, ops)
         findings += _refusals("wire", ops, got)
+    bill = _bill(res, name, findings, lines)
     return _finish(game, "paste", {"name": name, "cell": list(cell), "d": d, "attrs": attrs,
                                    "forced": bool(forced)},
-                   pasted=pasted, wires=wires, findings=findings, lines=lines)
+                   pasted=pasted, wires=wires, bill=bill, findings=findings, lines=lines)
 
 
 # -- the free actions ------------------------------------------------------------------------------

@@ -37,7 +37,8 @@ class ForcedLuaTest(GameCase):
 
     def test_X10_the_paste_lua_generates_only_when_forced_and_returns_before_the_import(self):
         text = link.lua_text("paste", SURFACE="'s'", FORCE="'f'", FREE="true", FORCED="false",
-                             BP="'x'", AX=0, AY=0, X0=0, Y0=0, X1=1, Y1=1)
+                             BP="'x'", AX=0, AY=0, X0=0, Y0=0, X1=1, Y1=1, ALSO="{}",
+                             BILL=link.lua_text("bill"))
         gen = text.index("request_to_generate_chunks")
         hold = text.index("not FORCED")
         self.assertLess(hold, gen)                                  # held before any request

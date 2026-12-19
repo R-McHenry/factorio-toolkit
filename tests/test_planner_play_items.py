@@ -139,8 +139,10 @@ class PlatformFoundation(unittest.TestCase):
         with open(p, "w") as f:
             f.write("fkp 3 a\ne c assembling-machine-1 0,0\n")
         ch = gwrite.paste(g, load_layout(p), (6, 0, 0), ghosts=True)
-        sent = [c for c in g.sent if "space-platform-foundation" in c]
+        sent = [c for c in g.sent if c.startswith("-- Foundation under a paste")]
         self.assertEqual(len(sent), 1)
+        # X20: the foundation ghosts are on the bill the paste's own call counts
+        self.assertIn("pairs({['space-platform-foundation'] = 9})", g.sent_of("paste")[-1])
         runs = json.loads(re.search(r"helpers\.json_to_table\('(.*?)'\)", sent[0]).group(1))
         self.assertEqual(runs, [[-1, 5, 7], [0, 5, 7], [1, 5, 7]])
         self.assertLess(g.sent.index(sent[0]),

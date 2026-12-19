@@ -1236,6 +1236,23 @@ poles, roboports and beacons.
   makes it, and a layout carries no such request. It is for what belts and logistic robots do
   not reach: fuel in the early game, starting a recipe loop, military work. Moving items as a
   matter of course is the work of belts and logistic robots.
+- **X20.** A paste that leaves ghosts says what it lacks. What it changed (X16) carries its bill:
+  each item robots must bring for it, how many are needed, and how many the force's logistic
+  networks on the surface hold now, as `have` counts them (K16); on a space platform what its
+  hub holds counts too, the hub being what builds there. The bill counts the item that places
+  each ghost the paste pasted, tile ghosts among them (landfill under it, foundation on a
+  platform), the item of each piece it marked for upgrade, and the modules and fuel it orders
+  into entities, ghost or standing; an item of a quality other than normal is `ITEM@QUALITY`.
+  The paste's lines, which `fk paste` prints and a play's table shows under the action (K27),
+  name what is held short, the most missing first: `short: transport-belt 240 of 100 held,
+  ...`. A short item that no recipe the force has unlocked makes is named with the technology
+  that unlocks one: `needs research: assembling-machine-2 (automation-2)`. Both lines inform
+  and refuse nothing: robots construct a ghost whose item the network holds, researched or
+  not, and the other ghosts wait. A paste that lacks nothing has no such line, and where
+  building is free a paste has no bill. The counting is part of the paste's own game call
+  (X15).
+- **X21.** One entity pasted as a ghost (X12) returns its bill and says what is short in the
+  same lines (X20).
 
 ## 19. Circuits
 
