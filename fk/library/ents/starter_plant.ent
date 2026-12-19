@@ -1,0 +1,19 @@
+# what the kit's nuclear plant stands around its reactor, exchangers and turbines (power.fk
+# StarterPlant), about the reactor at 0,0
+# fuel: robots keep one cell in the chest; the hand (it faces the side it picks from) puts it
+# in the reactor while the wire from the reactor reads under the threshold
+feed: inserter -3,0 W
+req: requester-chest -4,0
+# heat: a pipe down from each south corner connection of the reactor to an exchanger's back,
+# and a row joining the two
+heat-pipe -2,3
+heat-pipe -2,4
+heat-pipe -2,5
+heat-pipe -1,5
+heat-pipe 0,5
+heat-pipe 1,5
+heat-pipe 2,3
+heat-pipe 2,4
+heat-pipe 2,5
+# water: the pipe between the two exchangers' water boxes
+pipe 0,6

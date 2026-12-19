@@ -1,0 +1,6 @@
+# the carriers of one steam cell (power.fk SteamCell): the fuel belt on row 2 running east, and
+# the hand that takes from it into the boiler above (an inserter faces the side it picks from)
+feed: $hand 0,1 S
+$belt -1,2 E
+$belt 0,2 E
+$belt 1,2 E

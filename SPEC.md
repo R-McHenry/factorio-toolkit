@@ -1175,6 +1175,13 @@ poles, roboports and beacons.
   box; a box the recipe leaves empty carries nothing, and naming its port in a net is an error.
   A box with more than one pipe connection, an entity without the box, or a name that is no
   entity of the Literal is an error that names the edges to write instead (M4).
+- **M41.** A cell port that names a fluid is the fluid box of that fluid of the machine it
+  stands on (M17). A pipe meets the box at any of its pipe connections that is free, and two
+  boxes of one net that meet connection on connection are joined with nothing placed. A box
+  that is an end of a net passes the net's fluid on to what its other connections join, one way
+  where the game's connection is one way: boilers side by side share their water through their
+  boxes, and an engine takes its steam through the engine before it. The judge follows a net's
+  fluid through the boxes of the net's own ends and through no other machine.
 
 **The library and free data**
 

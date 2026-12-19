@@ -7,7 +7,12 @@ folder names a library module (M6).
 - ``machines.fk``  one machine with its ports: Assembler, Furnace, ChemPlant, Refinery, Lab,
                    Drill, Chest and the rest, each a module holding a Literal
 - ``rows.fk``      rows of machines along a belt: cells for a ``Stack``
-- ``bus.fk``       a bus: a net with inputs and outputs, to which more are added (N6)
+- ``bus.fk``       a bus: a net with inputs and outputs, to which more are added (N6); cells
+                   that tap and load it along its length
+- ``power.fk``     what makes power and moves fluid, one machine each with its fluid ports
+                   (M41): OffshorePump, Boiler, SteamEngine, SteamTurbine, Reactor,
+                   HeatExchanger, Pump, Tank, SolarPanel, Accumulator; SteamCell for a Stack
+                   and StarterPlant, the kit's nuclear plant
 - ``buffer.fk``    a buffer (M32, M33): a chest whose ports cut the flow, with a wire port that
                    reads what it holds; every end of a sushi net's belt is one (N9)
 - ``switch.fk``    a power switch with its two power ports (M19, M26), and guards whose wires

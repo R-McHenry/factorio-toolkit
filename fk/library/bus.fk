@@ -7,9 +7,8 @@
 # item written for it, one item on both lanes. The ports are the belts' ends: `a_in` on the
 # first cell's west edge, `a_out` on the last cell's east edge, and the same for b, c, d; the
 # ports between cells mate. A bus of another width or with two items on a belt is a copy of
-# this module with its belts' lines changed. Taps and loads are the ends of a Stack, or a bus
-# cut in two Stacks with a module between them: nothing is placed into the middle of a Stack,
-# which has no free edge there.
+# this module with its belts' lines changed. Its taps and loads are its ends, or the tap and
+# load cells below.
 module BusCell<a, b, c, d> box (0, 0) (0, 3) {
   w = Literal<file="ents/bus_cell.ent"> @(0, 0)
   port a_in: in $a @(0, 0, w)
@@ -24,4 +23,92 @@ module BusCell<a, b, c, d> box (0, 0) (0, 3) {
   net b: b_in -> b_out
   net c: c_in -> c_out
   net d: d_in -> d_out
+}
+
+# Taps and loads along a bus of one item. Each is a cell of the bus 6 long, its four belts'
+# ports named and placed as BusCell's, with a staircase of four splitters between the belts and
+# a stub beside them: a Stack of them is a bus with a tap (or a load) every 6 tiles, named by
+# index (M22), and one of them stands between two Stacks of BusCell with a net from each belt's
+# port to the port it meets.
+#
+#   import BusLoad, BusTap from "bus.fk"
+#   feed = Stack<cell=BusLoad, item=iron-plate, n=2> @(0, 0)
+#   bus = Stack<cell=BusTap, item=iron-plate, n=6> @(12, 0)
+#   net a: feed[-1].a_out -> bus[0].a_in          # and b, c, d: the two Stacks meet at x=12
+#   net smelter1: smelt1.out -> feed[0].load
+#   net smelter2: smelt2.out -> feed[1].load
+#   net gears: bus[1].tap -> gears.a_in
+#
+# Through a tap or a load the four belts are one net, written `any` (N3): what the loads bring
+# is what the taps share, each tap reached by some load. Along the bus the first tap takes its
+# fill first, and a load reaches only the taps after it. A tap no net names keeps its staircase
+# and its stub stands full; the Stack reports its port as unnamed (M22).
+#
+# The staircase runs across the bus toward the tap, every splitter taking first from the side
+# away from the tap and putting out first toward it, so a tap is filled from the far belt
+# first and what it leaves goes on east. A load's staircase runs from its stub across to the far
+# belt, every splitter taking first from the load's side and putting out first away from it, so
+# a load fills the far belt first, then the next. `belt` is the belt of the cell; its splitters
+# are that belt's (M36).
+
+# A tap on the bus's south side: `tap` is the south edge of the stub at (5, 4), a belt running
+# south out of the cell.
+module BusTap<item, belt = transport-belt> box (0, 0) (5, 4) {
+  w = Literal<file="ents/bus_tap.ent", belt=$belt> @(0, 0)
+  port a_in: in $item @(0, 0, w)
+  port a_out: out $item @(5, 0, e)
+  port b_in: in $item @(0, 1, w)
+  port b_out: out $item @(5, 1, e)
+  port c_in: in $item @(0, 2, w)
+  port c_out: out $item @(5, 2, e)
+  port d_in: in $item @(0, 3, w)
+  port d_out: out $item @(5, 3, e)
+  port tap: out $item @(5, 4, s)
+  net pool any: a_in, b_in, c_in, d_in -> a_out, b_out, c_out, d_out, tap
+}
+
+# A tap on the bus's north side: `tap` is the north edge of the stub at (5, -1).
+module BusTapN<item, belt = transport-belt> box (0, -1) (5, 3) {
+  w = Literal<file="ents/bus_tap_n.ent", belt=$belt> @(0, 0)
+  port a_in: in $item @(0, 0, w)
+  port a_out: out $item @(5, 0, e)
+  port b_in: in $item @(0, 1, w)
+  port b_out: out $item @(5, 1, e)
+  port c_in: in $item @(0, 2, w)
+  port c_out: out $item @(5, 2, e)
+  port d_in: in $item @(0, 3, w)
+  port d_out: out $item @(5, 3, e)
+  port tap: out $item @(5, -1, n)
+  net pool any: a_in, b_in, c_in, d_in -> a_out, b_out, c_out, d_out, tap
+}
+
+# A load on the bus's south side: `load` is the south edge of the stub at (0, 4), a belt the
+# load's own belt turns east onto.
+module BusLoad<item, belt = transport-belt> box (0, 0) (5, 4) {
+  w = Literal<file="ents/bus_load.ent", belt=$belt> @(0, 0)
+  port a_in: in $item @(0, 0, w)
+  port a_out: out $item @(5, 0, e)
+  port b_in: in $item @(0, 1, w)
+  port b_out: out $item @(5, 1, e)
+  port c_in: in $item @(0, 2, w)
+  port c_out: out $item @(5, 2, e)
+  port d_in: in $item @(0, 3, w)
+  port d_out: out $item @(5, 3, e)
+  port load: in $item @(0, 4, s)
+  net pool any: a_in, b_in, c_in, d_in, load -> a_out, b_out, c_out, d_out
+}
+
+# A load on the bus's north side: `load` is the north edge of the stub at (0, -1).
+module BusLoadN<item, belt = transport-belt> box (0, -1) (5, 3) {
+  w = Literal<file="ents/bus_load_n.ent", belt=$belt> @(0, 0)
+  port a_in: in $item @(0, 0, w)
+  port a_out: out $item @(5, 0, e)
+  port b_in: in $item @(0, 1, w)
+  port b_out: out $item @(5, 1, e)
+  port c_in: in $item @(0, 2, w)
+  port c_out: out $item @(5, 2, e)
+  port d_in: in $item @(0, 3, w)
+  port d_out: out $item @(5, 3, e)
+  port load: in $item @(0, -1, n)
+  net pool any: a_in, b_in, c_in, d_in, load -> a_out, b_out, c_out, d_out
 }

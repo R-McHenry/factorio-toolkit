@@ -1,0 +1,210 @@
+# power.fk: what makes power and what moves fluid, each a module holding a Literal of one
+# entity (M6, M29), and two plants ready to place: a steam cell for a Stack and the kit's
+# nuclear plant.
+#
+# Every machine stands at its origin, facing north, with the box of its footprint about that
+# origin (G11, G25); turn it with `rot` and its ports turn with it (G9).
+#
+# A fluid port of a boiler, an engine, a turbine, an exchanger, a pump or a tank is a port on
+# the machine's cells that names its fluid (M41): it is the machine's fluid box of that fluid,
+# and a pipe meets the box at whichever of its pipe connections is free. Two boxes of one net
+# that meet connection on connection are joined with nothing placed, and a box with a
+# connection at each end passes its fluid on: boilers side by side share their water, an engine
+# standing on a boiler's steam connection takes its steam, and an engine behind that engine
+# takes it through the first.
+#
+#   import OffshorePump, Boiler, SteamEngine from "power.fk"
+#   pump = OffshorePump @(40, 6, rot 1)           # on the shore, the water east of it
+#   b = Boiler<fuel=coal> @(10, 0)
+#   e1 = SteamEngine @(10, -4)                    # on the boiler's steam connection
+#   e2 = SteamEngine @(10, -9)                    # behind the first
+#   net water: pump.out -> b.water
+#   net steam: b.steam -> e1.steam, e2.steam
+#   net coal: store.take -> b.fuel
+#
+# What makes electricity is on the grid when a pole reaches it, as a machine is: the power
+# cover (`place_poles`) takes each engine, turbine, panel and accumulator as a target (Q4).
+# The figures a port asks come from the game's data (M20): a boiler makes 60 steam a second on
+# 1.8 MW of fuel, an engine takes 30 (900 kW), a heat exchanger makes 103 on 10 MW of heat, a
+# turbine takes 60 (5.8 MW). Water is asked at the figure of the steam it becomes.
+#
+# Heat is no net. It passes by contact, from a reactor's edge into a heat pipe or an
+# exchanger's back standing on it, and the toolkit neither places nor judges that: a reactor
+# with its exchangers is written by placing them, the heat pipes in the module's entity list,
+# as StarterPlant does.
+
+# An offshore pump (one cell). It stands on land at the water's edge and faces the water: at
+# rot 0 the water is north of it and its pipe connection is its south edge (rot 1: water east,
+# pipe west). `out` gives water, 1200 a second at most. Where it may stand is the ground's:
+# `pump_places(ground)` lists every cell and turn (fk help start).
+module OffshorePump<entity = offshore-pump> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port out: out water @m.fluid1
+}
+
+# A boiler (3 wide, 2 deep; its origin the middle cell of its back row). Facing north its
+# steam leaves by the north edge of its middle column, and its water box runs through its back
+# row with a connection at the west end and one at the east, so water passes through a boiler
+# to the boiler beside it. `fuel` is what it burns (it must be given: which fuel is the
+# player's choice); the `fuel` port takes it by an inserter, at the boiler's energy use over
+# the fuel's value (coal: 0.45/s).
+module Boiler<entity = boiler, fuel = []> box (-1, -1) (1, 0) {
+  m = Literal<file="ents/fuelled.ent", entity=$entity, fuel=$fuel> @(0, 0)
+  port water: in water @cells box (-1, -1) (1, 0)
+  port steam: out steam @cells box (-1, -1) (1, 0)
+  port fuel: in $fuel @cells box (-1, -1) (1, 0)
+}
+
+# A steam engine (3 wide, 5 long), its steam box running its length with a connection at each
+# short end: north and south at rot 0, so steam passes through an engine to the engine behind
+# it. Two engines take what one boiler makes.
+module SteamEngine<entity = steam-engine> box (-1, -2) (1, 2) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port steam: in steam @cells box (-1, -2) (1, 2)
+}
+
+# A steam turbine (3 wide, 5 long), connected as a steam engine is. It takes 60 steam a second
+# and makes 5.8 MW on a heat exchanger's steam (500 degrees); on a boiler's steam it makes what
+# an engine would of the same flow. The toolkit asks the flow and does not read temperatures.
+module SteamTurbine<entity = steam-turbine> box (-1, -2) (1, 2) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port steam: in steam @cells box (-1, -2) (1, 2)
+}
+
+# A nuclear reactor (5x5), 40 MW of heat while a fuel cell burns. `fuel` takes its fuel cells
+# by an inserter (one cell burns 200 s) and `spent` gives the used cells back. Its heat
+# connections are the middle and the two corner cells of each side: a heat pipe or an
+# exchanger's back stands on one, and a reactor beside a reactor shares its heat with it.
+#
+# `temp` is the reactor's circuit connector: it writes its temperature as `sig` on a wire
+# from there, for a fuel hand that works only while the reactor has cooled (StarterPlant).
+module Reactor<entity = nuclear-reactor, fuel = uranium-fuel-cell, spent = depleted-uranium-fuel-cell, sig = signal-T> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/fuelled.ent", entity=$entity, fuel=$fuel> @(0, 0)
+  set m: read_temperature = true
+  set m: temperature_signal = {type: virtual, name: $sig}
+  port fuel: in $fuel @cells box (-2, -2) (2, 2)
+  port spent: out $spent @cells box (-2, -2) (2, 2)
+  port temp: wire m.circuit
+}
+
+# A heat exchanger (3 wide, 2 deep; a boiler fed by heat). Facing north its steam leaves by the
+# north edge of its middle column, its water box runs through its back row from end to end, and
+# its one heat connection is the south edge of its origin cell, its back: a heat pipe or a
+# reactor's heat connection stands there. Its steam is 500 degrees, for turbines: 103 a second,
+# which is 1.7 turbines.
+module HeatExchanger<entity = heat-exchanger> box (-1, -1) (1, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port water: in water @cells box (-1, -1) (1, 0)
+  port steam: out steam @cells box (-1, -1) (1, 0)
+}
+
+# A pump (1 wide, 2 long): it moves `fluid` one way, in at its back and out at its front
+# (north at rot 0), at most 1200 a second. It ends two nets, the one that feeds it and the one
+# it drives, and a pipe run too long for the game is cut in two at one (N5):
+#
+#   p = Pump<fluid=lubricant> @(20, 8)
+#   net near: plant.out1 -> p.back rate=12/s
+#   net far: p.front -> engines.fin
+#
+# No ask passes through a pump: `rate=` on the connection into it says what the far net takes.
+module Pump<entity = pump, fluid> box (0, -1) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port back: in $fluid @cells box (0, -1) (0, 0)
+  port front: out $fluid @cells box (0, -1) (0, 0)
+}
+
+# A storage tank (3x3) on a net of `fluid`: `fill` is its one box, an end of the net it stores
+# for, and it passes the fluid on to whatever else the net feeds (M41), so the tank holds what
+# the net carries and asks nothing of it. Its four pipe connections are, at rot 0, the north
+# and west edges of its north-west cell and the east and south edges of its south-east cell
+# (rot 1 moves them to the other two corners). `read` is its circuit connector, which reads
+# what it holds.
+#
+#   tank = Tank<fluid=petroleum-gas> @(30, 4)
+#   net gas: refinery.out3 -> tank.fill, plastic.in2
+module Tank<entity = storage-tank, fluid> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port fill: in $fluid @cells box (-1, -1) (1, 1)
+  port read: wire m.circuit
+}
+
+# A solar panel (3x3): 60 kW at noon, 42 kW over a day. Power only.
+module SolarPanel<entity = solar-panel> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+}
+
+# An accumulator (2x2, origin its higher-x, higher-y cell, G11): it holds 5 MJ and gives or
+# takes 300 kW. `charge` is its circuit connector: it writes its charge, 0 to 100, as `sig`.
+module Accumulator<entity = accumulator, sig = signal-A> box (-1, -1) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  set m: output_signal = {type: virtual, name: $sig}
+  port charge: wire m.circuit
+}
+
+# -- a steam set ---------------------------------------------------------------------------------
+
+# One cell of a steam set, 3 wide and 14 deep: a boiler, two engines in a line on its steam
+# connection, and below it the hand that fuels it from the fuel belt, which runs east through
+# the cell. 1.8 MW of electricity. A Stack stands its cells boiler against boiler, so their
+# water boxes are one line, and one pipe to either end of the line waters every boiler; the
+# offshore pump is a piece of its own, since it stands where the water is. A steam set of four
+# boilers and eight engines, 7.2 MW:
+#
+#   import OffshorePump, SteamCell from "power.fk"
+#   pump = OffshorePump @(40, 6, rot 1)
+#   steam = Stack<cell=SteamCell, n=4, fuel=coal> @(10, 0)
+#   net water: pump.out -> steam[*].water
+#   net coal: mine.out -> steam[0].fuel_in         # 0.45 coal/s a boiler
+#
+# `water` is the cell's boiler. `fuel_in` is the west end of the cell's fuel belt and
+# `fuel_out` its east end: they mate from cell to cell, and the last cell's `fuel_out` is for a
+# belt that goes on.
+module SteamCell<fuel = [], boiler = boiler, engine = steam-engine, belt = transport-belt, hand = inserter> box (-1, -11) (1, 2) {
+  c = Literal<file="ents/steam_cell.ent", belt=$belt, hand=$hand> @(0, 0)
+  b = Boiler<entity=$boiler, fuel=$fuel> @(0, 0)
+  e1 = SteamEngine<entity=$engine> @(0, -4)
+  e2 = SteamEngine<entity=$engine> @(0, -9)
+  port water: in water @cells box (-1, -1) (1, 0)
+  port fuel_in: in $fuel @(-1, 2, w)
+  port fuel_out: out $fuel @(1, 2, e)
+  net steam: b.steam -> e1.steam, e2.steam
+  net fuel: fuel_in -> fuel_out, b.fuel
+}
+
+# -- the kit's nuclear plant ---------------------------------------------------------------------
+
+# The plant the kit's parts make (fk help start): the reactor, two heat exchangers on heat
+# pipes from its south side, and two turbines in a line under each exchanger. 20 MW of heat
+# into 206 steam a second, for four turbines. Its origin is the reactor's; it is 8 wide
+# (x -4..3) and 20 deep (y -2..17).
+#
+# Its fuel feed runs itself: a requester chest west of the reactor asks the logistic network
+# for one fuel cell (place the plant so the chest, at (-4, 0), is in a roboport's logistic
+# area), and the hand between them reads the reactor's temperature on a red wire and puts a
+# cell in only while it is under `below` degrees, so no cell burns while the plant is hot.
+#
+# `water` is the east exchanger's water box, whose free connection is the plant's east edge at
+# row 6; the west exchanger takes its water through that box and the pipe between the two, so
+# the port asks for both. One net from an offshore pump is all the plant needs:
+#
+#   import StarterPlant, OffshorePump from "power.fk"
+#   plant = StarterPlant @(27, -8)
+#   pump = OffshorePump @(54, -2, rot 1)
+#   net water: pump.out -> plant.water
+module StarterPlant<fuel = uranium-fuel-cell, below = 650> box (-4, -2) (3, 17) {
+  c = Literal<file="ents/starter_plant.ent"> @(0, 0)
+  reactor = Reactor<fuel=$fuel> @(0, 0)
+  west = HeatExchanger @(-2, 6, rot 2)
+  east = HeatExchanger @(2, 6, rot 2)
+  w1 = SteamTurbine @(-2, 10, rot 2)
+  w2 = SteamTurbine @(-2, 15, rot 2)
+  e1 = SteamTurbine @(2, 10, rot 2)
+  e2 = SteamTurbine @(2, 15, rot 2)
+  set feed: circuit_enabled = true
+  set feed: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $fuel, quality: normal, comparator: "=", count: 1}]}]}
+  wire temp red: reactor.temp -> feed
+  port water: in water @cells box (1, 6) (3, 7) rate=206.18/s
+  net steam_w: west.steam -> w1.steam, w2.steam
+  net steam_e: east.steam -> e1.steam, e2.steam
+}
