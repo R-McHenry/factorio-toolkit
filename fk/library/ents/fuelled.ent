@@ -1,0 +1,2 @@
+# one entity that burns fuel, at the origin, facing north: $entity and $fuel come from the Literal (power.fk)
+m: $entity 0,0 fuel=$fuel

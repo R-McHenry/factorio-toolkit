@@ -416,10 +416,17 @@ def _fluid_ends(lg, conn):
 def _fluid_reach(lg, flat_net, drivers, consumers):
     canon = lg.canon
     g = lg.graph
+    # M41: the fluid box of a machine that is one of the net's own ends passes its fluid on to
+    # what its other pipe connections join (boilers side by side share their water; an engine
+    # hands its steam to the engine behind it). The joins are one-way where the game's are, so
+    # a box that only takes hands nothing on.
+    own = {nid for c in flat_net.connections for nid in _fluid_ends(lg, c)}
 
     def ok(nid):
         n = g.nodes[nid[0]]
-        return n.carrier and (not n.nets or flat_net.net in {canon.get(x, x) for x in n.nets})
+        if not n.carrier:
+            return nid in own
+        return not n.nets or flat_net.net in {canon.get(x, x) for x in n.nets}
     out = {}
     for d in drivers:
         got = g.fluid_reach(_fluid_ends(lg, d), ok)

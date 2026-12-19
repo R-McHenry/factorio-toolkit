@@ -16,6 +16,22 @@ Pieces (fk/library/machines.fk, each with a comment on its ports):
   ChemPlant, Refinery, Pumpjack: pipe ports by fluid box.
 Cells with their own belts and hands, for a Stack (fk/library/rows.fk): AsmCell, AsmCellLR,
 AsmCell2, SmeltCell (ore and fuel one lane each), LabCell, DrillCell.
+Power and fluid (fk/library/power.fk):
+  OffshorePump                out (on the shore)  Boiler<fuel>                    water, steam, fuel
+  SteamEngine, SteamTurbine   steam               HeatExchanger                   water, steam
+  Reactor                     fuel, spent, temp   Pump<fluid>                     back, front
+  Tank<fluid>                 fill, read          SolarPanel, Accumulator         power only
+  A fluid port there is the machine's own fluid box: a pipe meets it at any free connection,
+  boilers side by side share their water, and an engine standing on a boiler's steam side (and
+  one behind it) takes its steam with no pipe: `net steam: b.steam -> e1.steam, e2.steam`.
+  Heat is no net: heat pipes are entities of your own module, as in StarterPlant.
+  SteamCell is a boiler, two engines and the fuel belt under them, for a Stack:
+    steam = Stack<cell=SteamCell, n=4, fuel=coal> @(10, 0)       # 7.2 MW
+    net water: pump.out -> steam[*].water
+    net coal: mine.out -> steam[0].fuel_in
+  StarterPlant is the kit's nuclear plant (fk help start).
+A bus of one item with taps and loads along it (fk/library/bus.fk): BusCell, and BusTap, BusLoad
+(BusTapN, BusLoadN on the north side), each a cell with a staircase of splitters: `bus[2].tap`.
 
 Nets
 - A net joins sources to takers of one item; the router places what carries it. The item comes

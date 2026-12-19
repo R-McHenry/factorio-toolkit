@@ -1,0 +1,28 @@
+# a load on the south side of a four-belt bus running east (bus.fk BusLoad), 6 wide: belts at
+# y=0..3, the stub at 0,4 where the load's belt comes in from the south and turns east, and a
+# staircase of four splitters from it up to the north belt. Each splitter takes from its south
+# side first and puts out to its north side first, so the load fills the north belt first, then
+# the next. Nothing stands on 2,4: the first splitter's south output is a dead end, so all the
+# load brings goes up the staircase. A splitter facing east stands on its south cell (G11).
+$belt 0,0 E
+$belt 0,1 E
+$belt 0,2 E
+$belt 0,3 E
+stub: $belt 0,4 E
+$belt 1,0 E
+$belt 1,1 E
+$belt 1,2 E
+s0: $belt.splitter 1,4 E input_priority=right output_priority=left
+$belt 2,0 E
+$belt 2,1 E
+s1: $belt.splitter 2,3 E input_priority=right output_priority=left
+$belt 3,0 E
+s2: $belt.splitter 3,2 E input_priority=right output_priority=left
+$belt 3,3 E
+s3: $belt.splitter 4,1 E input_priority=right output_priority=left
+$belt 4,2 E
+$belt 4,3 E
+$belt 5,0 E
+$belt 5,1 E
+$belt 5,2 E
+$belt 5,3 E

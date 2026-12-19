@@ -18,4 +18,21 @@ A step is three files:
                       a page shows under the help it is named for
 
 The library of pieces is fk/library/*.fk (machines.fk: one machine each; rows.fk: cells with
-their own belts and hands, for a Stack). Every call a make script may use is in fk/api.py.
+their own belts and hands, for a Stack; power.fk: power and fluid; bus.fk: a bus with taps).
+Every call a make script may use is in fk/api.py.
+
+Power from the kit: its reactor, two heat exchangers, four turbines and heat pipes are one
+piece, StarterPlant, 20 MW once it is warm. The design:
+    import StarterPlant, OffshorePump from "power.fk"
+    plant = StarterPlant @(X, Y)            # the reactor's cell; it takes x-4..x+3, y-2..y+17
+    pump = OffshorePump @(PX, PY, rot R)    # on the shore, facing the water
+    net water: pump.out -> plant.water      # the router places the pipes (the kit holds 200)
+- pump_places(ground) lists every (cell, d) where a pump may stand; rot is d / 4 (rot 1: the
+  water is east of the pump, its pipe leaves west). `fk look` shows the shore.
+- Its fuel chest, 4 west of the reactor, asks the logistic network for one fuel cell: place the
+  plant so that chest is within 25 cells of a roboport. The hand beside it puts a cell in only
+  while the reactor is under 650 degrees, read on a wire from the reactor, so the plant fuels
+  itself; a cold plant takes a few cells while it warms.
+- The make script is fk help compile's, with one more line after the route for that wire:
+      wired = place_wires(d, r.layout, keep_off=off)     # then go on from wired.layout
+  and place_poles joins the turbines to the poles that stand.
