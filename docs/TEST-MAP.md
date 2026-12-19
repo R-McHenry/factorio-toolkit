@@ -8,13 +8,13 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 186 |
-| Tests | 2103 |
+| Test files | 187 |
+| Tests | 2106 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
-| Promises in SPEC.md | 289 |
-| Promises a test names | 276 |
-| Promises no test names | 13 |
+| Promises in SPEC.md | 290 |
+| Promises a test names | 278 |
+| Promises no test names | 12 |
 
 ## By part
 
@@ -23,7 +23,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | Preamble | 3 | 1 | 2 | 2 |
 | 2. Geometry | 26 | 26 | 0 | 137 |
 | 3. Who decides what | 7 | 6 | 1 | 24 |
-| 4. Nets | 14 | 14 | 0 | 113 |
+| 4. Nets | 14 | 14 | 0 | 114 |
 | 5. Asks | 9 | 9 | 0 | 73 |
 | 6. Judging and the verdict | 8 | 8 | 0 | 100 |
 | 7. What stands | 7 | 7 | 0 | 64 |
@@ -36,7 +36,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 37 | 37 | 0 | 327 |
 | 16. Covers | 14 | 14 | 0 | 109 |
-| 17. The language | 41 | 39 | 2 | 287 |
+| 17. The language | 42 | 41 | 1 | 290 |
 | 18. Working with a game | 22 | 22 | 0 | 239 |
 | 19. Circuits | 20 | 18 | 2 | 97 |
 | 20. Terrain | 9 | 7 | 2 | 58 |
@@ -104,7 +104,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | N2 | 13 | test_judge_lanes.py (1), test_router_calls.py (2), test_router_p43_balancer_size.py (4), test_router_p44_named_tier.py (1), test_router_p61_named_lane.py (1), test_router_pass25_any_belts.py (2), test_router_wide_balancer.py (1), test_router_width_tier.py (1) |
 | N3 | 31 | test_judge_core.py (2), test_judge_pass18_pair_feed_take.py (2), test_lang_parser.py (1), test_merge_p39_merge.py (2), test_promises_n4_balance.py (3), test_router_p26_balance_lane.py (5), test_router_p28_fixes.py (1), test_router_p40_seed_reach.py (2), test_router_p43_balancer_size.py (1), test_router_p43_widebal.py (1), test_router_p61_named_lane.py (1), test_router_pass25_any_belts.py (1), test_router_time_balancer.py (4), test_router_wide_balancer.py (5) |
 | N4 | 6 | test_promises_n4_balance.py (5), test_router_p28_fixes.py (1) |
-| N5 | 6 | test_design_elaborate.py (2), test_facts.py (1), test_judge_lanes.py (1), test_router_fluid_player.py (2) |
+| N5 | 7 | test_design_elaborate.py (2), test_facts.py (1), test_judge_lanes.py (1), test_library_power.py (1), test_router_fluid_player.py (2) |
 | N6 | 5 | test_design_p29_seeds_add_net.py (1), test_design_power_search_edit.py (3), test_router_calls.py (1) |
 | N7 | 4 | test_judge_pass18_pair_feed_take.py (1), test_sushi.py (3) |
 | N8 | 5 | test_judge_lanes.py (1), test_sushi.py (4) |
@@ -358,7 +358,8 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M37 | 13 | test_lang_p17_kind_param.py (13) |
 | M38 | 28 | test_covers_beacon_modules.py (3), test_facts_module_inventory.py (5), test_game_live.py (2), test_game_live_p26.py (2), test_lang_p18_modules.py (12), test_router_pass25_module_requests.py (4) |
 | M39 | 13 | test_game_live_p26.py (1), test_lang_p19_fluid_box.py (12) |
-| M41 | - | - |
+| M41 | 3 | test_library_power.py (3) |
+| M42 | 1 | test_library_power.py (1) |
 | M29 | 5 | test_design_elaborate.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (1), test_library_p49_stock.py (1) |
 | M30 | 9 | test_compile_store.py (2), test_design_elaborate.py (4), test_lang_p18_modules.py (1), test_lang_parser.py (2) |
 | M31 | 4 | test_covers_power.py (3), test_design_power_search_edit.py (1) |
@@ -440,7 +441,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - 3. Who decides what: R5
 - 10. The make script: B1 B22 O8
 - 13. The layout and the game: F4
-- 17. The language: M41 M40
+- 17. The language: M40
 - 19. Circuits: Y19 Y20
 - 20. Terrain: Z6 Z8
 
@@ -535,6 +536,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_layout.py | 40 | 0 | B4 G7 G9 G12 G17 G18 G19 G23 G25 G26 I1 L1 L2 L3 L4 L5 | B4 G17 G18 G19 I1 L1 L2 L3 L4 |
 | test_layout_box.py | 14 | 0 | G17 G26 I1 L3 M13 | I1 M13 |
 | test_library_p49_stock.py | 8 | 0 | M29 Y5 Y6 Y7 Y8 Y9 | M29 Y4 Y5 Y6 Y7 Y8 |
+| test_library_power.py | 3 | 0 | M41 M42 N5 | M41 N5 |
 | test_look.py | 2 | 0 | X19 | X19 |
 | test_merge_p39_kiss.py | 5 | 0 | G14 J7 S2 | G14 J7 S2 |
 | test_merge_p39_merge.py | 11 | 0 | A5 J1 J7 M13 N3 P1 | A5 J7 P1 |

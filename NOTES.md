@@ -5280,7 +5280,7 @@ in: features built and tested once already, so joined first and then checked wit
 tests, not the suite. Seven pieces. One was written on `main`; six were written side by side in
 worktrees (`C:\fk-wt\NAME`, branches `v5in-NAME`) and joined in the order power, paste, play,
 scripts, report, library. Two hand joins (a usage line in `fk/cli.py`, `record.py`'s `__all__`).
-`SPEC.md` goes from 275 to 289 promises; `fk.__version__` is `0.3.0`.
+`SPEC.md` goes from 275 to 290 promises; `fk.__version__` is `0.3.0`.
 
 **On `main`:**
 
@@ -5340,10 +5340,8 @@ scripts, report, library. Two hand joins (a usage line in `fk/cli.py`, `record.p
 
 **Left out, or open:**
 
-- The two examples `power.fk` and the help pages gave for a steam set and for the starter
-  plant did not route under the default compile when first joined (`unrouted water ... shut out
-  of the area of pump, steam/0, steam/1 (M14)`). The pieces went back for that; what came of it
-  is in the lines after this section.
+- Heat as a net; `Pump` and `Tank` in a routed design (they load, and nothing has routed
+  them).
 - No heat nets; no `SteamSet<n>` wrapper; no fuel net inside `StarterPlant` (its feed is a
   Literal, gated on the reactor's temperature).
 - Roboport charging and standing consumers in the power budget; cliff explosives in a paste's
@@ -5380,4 +5378,27 @@ scripts, report, library. Two hand joins (a usage line in `fk/cli.py`, `record.p
 - By hand: each of `python -m scripts.room|beltread|fresh|switch` prints its example;
   `place_poles` with one kind, two kinds and none; `fk check power-budget`.
 - `tools/api_doc.py --check`, `tools/test_map.py --check`, both `tools/reword.py ... --check`
-  pass. M41 has no test line yet.
+  pass.
+
+**The library's examples, after the join** (`5289693`). The steam set and the starter plant as
+`power.fk` and the help pages wrote them came out `short` under the default compile: `unrouted
+water: the route needs to go underground, which is off for this net`. Two causes, both in the
+router, neither in the pieces:
+
+- The fluid search priced a pipe-to-ground pair under five pipes and was never given the price
+  the belt search gets when going underground is not asked, so any straight run of five cells
+  or more was tunnelled and the answer then refused it. Smallest case: an `OffshorePump` and
+  one `Boiler` ten cells apart. `route.py` passes the price on (N5, P2): a fluid net keeps to
+  the surface unless ground effort is asked.
+- A module's own pipe on the cell inside its fluid edge port had no net, so the net's pipe
+  outside could not stand beside it, and the part's fluid was not followed through the boxes of
+  its own ends (M42, `fk/router/ends.py`). A module with its own inlet pipe and a Stack of
+  `SteamCell` behind it compiles complete.
+
+On `main` after it: `steam.fk` (pump, two `SteamCell`, a chest of coal) and `plant.fk`
+(`StarterPlant`, pump) compile to `verdict: complete`; a `BusLoad` and two `BusTap` with a
+chest at each end too. `tests/test_library_power.py`, 3 tests with a real game in 33 s: the
+kit's plant pasted as ghosts at -12,-14 with its pump at -33,-33, constructed by the robots,
+`4 turbines make 50.4 kW at night, reactor 1000 degrees, 2 exchangers hot, 0 ghosts left`. A
+cold plant takes 7 fuel cells while it warms. The fluid router and judge files, 91 tests OK;
+the builder's run of every `test_router_*.py`, 183 OK. `SPEC.md` holds 290 promises with M42.
