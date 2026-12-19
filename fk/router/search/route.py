@@ -5453,17 +5453,24 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     if fluid_todo:
         world = _ground_key(cat, NetJob(""), list(new.entities.values()), box, terrain, (), (),
                             whole=True, ctx=ctx)
+    # P2: where the call prices tunnels (going underground is not asked), a pipe-to-ground pair
+    # is priced the same way, so a fluid net keeps to the surface where it can
+    ug = ctx.costs.get("ug")
+    ug_price = None if not ug or ug == _DEFAULT_COSTS["ug"] else float(ug) / _DEFAULT_COSTS["ug"]
     f_keys = {net: hashlib.sha1(repr((world, js[net].signature(), sorted(js[net].ends()),
                                       "fluid", limit, budget)
                                      # PLAN-FOOTPRINT wave 2: a region is part of its ground
                                      + ((sorted(region_of(net)),) if region_of(net) else ())
+                                     + (("ug", ug_price) if ug_price else ())
                                      ).encode()).hexdigest()
               for net in fluid_todo}
     plugin = _fluid_plugin() if fluid_todo else None
     if plugin is not None:
+        jump = plugin.JUMP_COST * ug_price if ug_price else None
         f_added, f_how, f_failed = plugin.route(flat, new, cat, fluid_todo, terrain, box, limit,
                                                 budget=budget, jobs=js, region_of=region_of,
-                                                pipe=ctx.pipe, standing=ctx.standing_pipes)
+                                                pipe=ctx.pipe, standing=ctx.standing_pipes,
+                                                jump=jump)
         for net in fluid_todo:
             for e in f_added.get(net, ()):
                 new.add(e)

@@ -25,7 +25,10 @@ Power and fluid (fk/library/power.fk):
   boilers side by side share their water, and an engine standing on a boiler's steam side (and
   one behind it) takes its steam with no pipe: `net steam: b.steam -> e1.steam, e2.steam`.
   Heat is no net: heat pipes are entities of your own module, as in StarterPlant.
+  A pipe of your own module on the cell inside its fluid edge port is that port's: write
+  `port water: in water @(-2, 0, w)` over `inlet: pipe -2,0` and the net outside joins it.
   SteamCell is a boiler, two engines and the fuel belt under them, for a Stack:
+    pump = OffshorePump @(40, 6, rot 1)                          # on the shore
     steam = Stack<cell=SteamCell, n=4, fuel=coal> @(10, 0)       # 7.2 MW
     net water: pump.out -> steam[*].water
     net coal: mine.out -> steam[0].fuel_in

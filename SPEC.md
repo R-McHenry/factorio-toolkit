@@ -218,8 +218,10 @@ Rails are left out.
   belt end loaded on one lane, or a hand, is a lane.
 - **N4.** Every promise in parts 5 to 8 holds for every net, whatever carries it. The player
   does not need to know which code placed a net.
-- **N5.** A fluid net is carried by pipes. The player places pumps. A fluid run too long to
-  join without one is reported as design-bound, "needs a pump".
+- **N5.** A fluid net is carried by pipes. Its pipes stay on the surface wherever a route on
+  the surface joins it, and go underground only where the make script asks for that effort
+  (P2). The player places pumps. A fluid run too long to join without one is reported as
+  design-bound, "needs a pump".
 - **N6.** A player can add a driver or a consumer to a net that already stands. A bus is a net a
   player builds this way: a net with inputs and outputs, to which inputs and outputs are added.
 - **N7.** A sushi net is a net with more than one item: more than one item goes onto it (N13).
@@ -1182,6 +1184,10 @@ poles, roboports and beacons.
   where the game's connection is one way: boilers side by side share their water through their
   boxes, and an engine takes its steam through the engine before it. The judge follows a net's
   fluid through the boxes of the net's own ends and through no other machine.
+- **M42.** A pipe of a module's own that stands on the cell inside one of the module's fluid
+  edge ports carries that port's net: the net's pipes outside the module join it across the
+  port's edge with nothing else placed, and what that pipe reaches inside the module, through
+  the module's own pipes and the boxes of the net's ends (M41), is carried as it stands.
 
 **The library and free data**
 

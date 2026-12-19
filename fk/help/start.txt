@@ -27,12 +27,20 @@ piece, StarterPlant, 20 MW once it is warm. The design:
     plant = StarterPlant @(X, Y)            # the reactor's cell; it takes x-4..x+3, y-2..y+17
     pump = OffshorePump @(PX, PY, rot R)    # on the shore, facing the water
     net water: pump.out -> plant.water      # the router places the pipes (the kit holds 200)
-- pump_places(ground) lists every (cell, d) where a pump may stand; rot is d / 4 (rot 1: the
-  water is east of the pump, its pipe leaves west). `fk look` shows the shore.
+- pump_places(ground) lists every (cell, d) where a pump may stand; rot is d / 4 (rot 0: the
+  water is north of the pump, its pipe leaves south; rot 1: water east, pipe west). `fk look`
+  shows the shore. The pipes stay on the surface (the kit holds no pipe-to-ground), so keep
+  free ground between the pump and the plant's east side.
 - Its fuel chest, 4 west of the reactor, asks the logistic network for one fuel cell: place the
   plant so that chest is within 25 cells of a roboport. The hand beside it puts a cell in only
   while the reactor is under 650 degrees, read on a wire from the reactor, so the plant fuels
   itself; a cold plant takes a few cells while it warms.
 - The make script is fk help compile's, with one more line after the route for that wire:
       wired = place_wires(d, r.layout, keep_off=off)     # then go on from wired.layout
-  and place_poles joins the turbines to the poles that stand.
+  and place_poles joins the turbines to the poles that stand:
+      layout, poles, roboports = join_standing(wired.layout, stands)
+      cover = place_poles(layout, pole="medium-electric-pole", standing=poles, keep_off=off)
+      write_layout(merge(layout, cover.layout), "plant.fkp")
+- On the kit's map, with the plant at @(-12, -14) and the pump at @(-33, -33, rot 0): robots
+  construct it in half a minute, the reactor is warm 5 minutes later, and the four turbines
+  then cover what the grid draws (`fk sim table RECORD --items power`).
