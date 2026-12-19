@@ -297,6 +297,10 @@ class _World:
         self.ends = {0: set(), 1: set()}     # axis -> tiles of pipe-to-ground ends
         self.spans = {0: set(), 1: set()}    # axis -> tiles strictly inside a pair
         self.cross = {}                      # (tile, tile) -> the nets of a fluid port's edge
+        #: what a pipe-to-ground pair costs the search (N5, P2): ``JUMP_COST``, or a price that
+        #: takes a route underground only where no route on the surface is found
+        # TEST: N5 tests/test_library_power.py 30 cells of water with no effort asked are pipes
+        self.jump = JUMP_COST
         #: (tile, tile) -> the nets whose connector (M16, pass 57) is that edge: their pipes either
         #: side of it meet on purpose (the far tile stays the other side's)
         self.xcon = {}
@@ -476,6 +480,12 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                 if stand[n] == (d + 8) % 16:
                     w.spans[_axis(d)] |= set(_between(t, n))
                 break
+    # M42: a module's own pipe on the cell inside one of its fluid edge ports carries the port's
+    # net, so the net's pipe on the cell outside joins it as it joins a pipe of its own
+    # TEST: M42 tests/test_library_power.py a pump's water to a module's own inlet pipe
+    for (a, _b), nets in sorted(w.xcon.items()):
+        if len(nets) == 1 and a in w.owner and not w.owner[a]:
+            w.owner[a] = nets[0]
     return w, owners, g
 
 
@@ -557,6 +567,9 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=N
     goals = set(pipes) | set(ports)
     if hmap is None:
         hmap = _l1_map(w.box, goals)
+    # the cheapest cost of a tile: a jump of full reach, or a pipe where pairs are priced off
+    per = _PER_TILE if w.jump == JUMP_COST else \
+        min(PIPE_COST, (w.jump + JUMP_PER_TILE * reach) / max(reach, 1))
     first = {t for t, _h in starts}
     relaxed = heads is not None
     began = set(starts)
@@ -566,7 +579,7 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=N
             return [(t, PIPE, h)]                 # one pipe joins both groups
         if w.ok(t, net) or (relaxed and w.ok(t, net, end=True)):
             best[(t, h, False)] = 0.0
-            heapq.heappush(heap, (_PER_TILE * hmap.get(t, 0), 0.0, (t, h, False)))
+            heapq.heappush(heap, (per * hmap.get(t, 0), 0.0, (t, h, False)))
     seen = 0
     while heap:
         _f, g, st = heapq.heappop(heap)
@@ -596,7 +609,7 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=N
                     ng = g + PIPE_COST + (TURN_COST if d != hd else 0.0)
                     if ng < best.get(ns, _INF):
                         best[ns], parent[ns] = ng, (st, "step")
-                        heapq.heappush(heap, (ng + _PER_TILE * hmap.get(n, 0), ng, ns))
+                        heapq.heappush(heap, (ng + per * hmap.get(n, 0), ng, ns))
             if ex or d != hd:
                 continue                          # a jump starts straight on
             # and off a machine tile; with pair ends, a start tile is a pair's entry, its open
@@ -621,10 +634,10 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=N
                 if not w.jump_ok(t, n, d):
                     continue
                 ns = (n, d, True)
-                ng = g + JUMP_COST + JUMP_PER_TILE * k
+                ng = g + w.jump + JUMP_PER_TILE * k
                 if ng < best.get(ns, _INF):
                     best[ns], parent[ns] = ng, (st, "jump")
-                    heapq.heappush(heap, (ng + _PER_TILE * hmap.get(n, 0), ng, ns))
+                    heapq.heappush(heap, (ng + per * hmap.get(n, 0), ng, ns))
     return None
 
 
@@ -857,7 +870,7 @@ class Pass:
     placed elsewhere (a twin's, the store's) in the world the same way."""
 
     def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
-                 region_of=None, pipe=None, standing=None):
+                 region_of=None, pipe=None, standing=None, jump=None):
         from . import route as routemod
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
         # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
@@ -880,6 +893,8 @@ class Pass:
         self.base = list(lay.entities.values())
         self.w, self.owners, self.g = _world(flat, lay, cat, fluid_all, blocked, self.box, keep,
                                              tuple(standing or ((), ())))
+        if jump is not None:
+            self.w.jump = float(jump)
         self.occ0 = set(self.w.occ)
         self._ends, self._frames_of = {}, {}
 
@@ -1018,7 +1033,7 @@ def _copy(snap):
 
 
 def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, jobs=None,
-          region_of=None, pipe=None, standing=None):
+          region_of=None, pipe=None, standing=None, jump=None):
     """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already placed). ``blocked``:
     terrain tiles in the factory frame; ``box`` (x0, y0, x1, y1): the search bounds (default:
     the factory frame). ``budget``: what each net that failed the first pass buys for passes in
@@ -1026,6 +1041,7 @@ def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, 
     is left is not started); None: as many as help. -> (added {net: [Entity]}, how {net: text},
     failed {net: reason}). One ``Pass`` over the layout; ``jobs``: the belt jobs when the caller
     has them; ``region_of``: the footprints' keep-outs (``route._region_ground``); ``pipe`` and
-    ``standing``: as ``Pass`` takes them."""
+    ``standing``: as ``Pass`` takes them; ``jump``: what a pipe-to-ground pair costs the search
+    (None: ``JUMP_COST``)."""
     return Pass(flat, lay, cat, blocked, box, limit, jobs, region_of, pipe,
-                standing).lay(list(nets), None, budget)
+                standing, jump).lay(list(nets), None, budget)

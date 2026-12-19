@@ -522,11 +522,29 @@ def _carried_fluid(graph, layout, cellsets, conns, belts):
         return {nid for nid in graph.boxes if nid[0] == key}
     come = set().union(*(boxes(k) for r, k in belts if r == DRIVER))
     leave = set().union(*(boxes(k) for r, k in belts if r != DRIVER))
-    reach = graph.fluid_reach(come) if come else set()
-    for c in conns:
+
+    def machine(c):
         ent = layout.entities.get(c.machine) if c.machine else None
         if ent is None:
             ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
+        return ent
+
+    # M41: the box of a machine that is one of the part's own ends passes the part's fluid on to
+    # what its other connections join (boilers side by side share their water)
+    # TEST: M41 M42 tests/test_library_power.py the steam set behind a module's own inlet pipe
+    own = set()
+    for c in conns:
+        ent = machine(c)
+        if ent is not None:
+            own |= {nid for nid in boxes(ent.key)
+                    if graph.boxes[nid].fluid is None or graph.boxes[nid].fluid in c.items}
+
+    def ok(nid):
+        return graph.nodes[nid[0]].carrier or nid in own
+
+    reach = graph.fluid_reach(come, ok) if come else set()
+    for c in conns:
+        ent = machine(c)
         if ent is None:
             if c.edge is not None and c.figure <= 0:
                 continue                        # an open end owed joining only
@@ -535,7 +553,7 @@ def _carried_fluid(graph, layout, cellsets, conns, belts):
         if not mine:
             return False
         if c.role == DRIVER:
-            if not (graph.fluid_reach(mine) & leave):
+            if not (graph.fluid_reach(mine, ok) & leave):
                 return False
         elif not (mine & reach):
             return False

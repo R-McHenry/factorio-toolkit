@@ -188,8 +188,8 @@ module SteamCell<fuel = [], boiler = boiler, engine = steam-engine, belt = trans
 # the port asks for both. One net from an offshore pump is all the plant needs:
 #
 #   import StarterPlant, OffshorePump from "power.fk"
-#   plant = StarterPlant @(27, -8)
-#   pump = OffshorePump @(54, -2, rot 1)
+#   plant = StarterPlant @(-12, -14)
+#   pump = OffshorePump @(-33, -33, rot 0)
 #   net water: pump.out -> plant.water
 module StarterPlant<fuel = uranium-fuel-cell, below = 650> box (-4, -2) (3, 17) {
   c = Literal<file="ents/starter_plant.ent"> @(0, 0)

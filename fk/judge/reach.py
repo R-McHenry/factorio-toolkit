@@ -420,6 +420,8 @@ def _fluid_reach(lg, flat_net, drivers, consumers):
     # what its other pipe connections join (boilers side by side share their water; an engine
     # hands its steam to the engine behind it). The joins are one-way where the game's are, so
     # a box that only takes hands nothing on.
+    # TEST: M41 tests/test_library_power.py a boiler's steam through one engine to the next;
+    #       the water of a Stack of boilers through their boxes; the kit's plant in a game
     own = {nid for c in flat_net.connections for nid in _fluid_ends(lg, c)}
 
     def ok(nid):
