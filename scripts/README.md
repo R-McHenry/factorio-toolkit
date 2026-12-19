@@ -51,7 +51,7 @@ for each turn; the golden of an inserters-only compile against an express one na
 
 **hierarchy** (B9, pass 44's recipe). `route_hierarchy(source, *, options, kinds=None,
 committed=None)` routes each distinct module kind once (`route_module`), pastes its routes at
-each copy (`paste_routes`) and routes the top (`route`). By default the copies are the outermost
+each copy (`place_routes`) and routes the top (`route`). By default the copies are the outermost
 module instances that own nets; `copies_to_route(design, kinds)` says which. Example: corpus
 `bay-redbay` (one `RedChain`, two copies): one kind routed alone, 174 pieces pasted, the same
 verdict and entity count as the flat route.

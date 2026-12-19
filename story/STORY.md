@@ -147,7 +147,7 @@ inserters, electric drills and red belts; robots construct every stage out of th
   the seed and the first mall stage; from m2 it splits evenly (patch `even-split`).
 - **Circuits** (part 19). A red stock wire runs from the free roboport (reading the logistic
   network's contents) to every maker's hand and the red belt makers' provider hands, carried on
-  the power poles (`lay_wires(..., ride=True)`). Each maker's hand works while its product's
+  the power poles (`place_wires(..., ride=True)`). Each maker's hand works while its product's
   signal is under its limit, staged by mall stage (a paste sets the new limit on the standing
   hands, seen in play): seed 1 drill, 2 inserters, 1 long-handed, 40 belts; from m1 4, 8, 2, 60;
   from m4 12, 24, 8, 100; circuits 10 throughout. The sinks have no gate (the splitter's priority

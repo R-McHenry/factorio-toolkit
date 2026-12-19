@@ -5218,3 +5218,56 @@ Decisions made where the spec was silent, by promise:
 - K27: a play's rows are on the grid of its interval (K19) and its last row is the game as it
   ends, so a play from a save at tick 3 that runs 8 s has rows at 480 and at 483. The table
   shows the later of two rows in one game second; the record keeps both.
+
+## Main takes in the `tinj` branch (2026-12-18)
+
+Rory asked for the `tinj` branch's changes on `main`. `main` had not moved since the branch
+left it (`1cf6e25`), so it went forward to the branch's head, `8dc7b3b` (29 commits, from
+`C:\Users\Admin\zybo\fk-tinj`), and one commit after it takes off what only thought-injector's
+runner uses. The branch is now `main` and that one commit back.
+
+**On `main` from the branch:**
+
+- The runner pass, noted in the section above; in `SPEC.md` at B23-B25, K27-K31, L5 and X19
+  (new ids, 265 to 275), with K7, Q3, X1, X2 and B16 widened.
+- The help pages (`fk help`, `fk/help/*.txt`), `fk note`, `FK_SERVES`, `fk look`, `fk sim table`.
+- Requester and Provider pieces; research data with every bonus effect.
+- Machine-to-machine links keep to `Effort.inserters`, the hand sized by flow.
+- `mine_lane_at` in the Python lane tree; overlaps and a covered drill drop named as the
+  design's errors.
+- The words. Place in a design, paste in the game, robots construct (`bf21832`, rules in
+  `tools/reword/place-paste.toml`). The design-time act is a compile and its program a make
+  script (`16acffd`, rules in `tools/reword/build-compile.toml`): `fk compile`, `fk/compile/`,
+  `story/make.py`; `fk build` answers with a line that points at `fk compile`. `python
+  tools/reword.py RULES --check` passes on a tree that keeps the words.
+- In `fk.api`: `place_poles`, `place_roboports`, `place_beacons`, `place_wires`, `place_into`,
+  `place_routes` (they were `cover_power`, `cover_robots`, `cover_beacons`, `lay_wires`,
+  `paste_into`, `paste_routes`), and new `join_standing`, `read_reading`, `table_columns`,
+  `Reading`, `Seen`.
+
+**Left on the branch:** the record of Lua that gets into the game through a value
+(`fk.game.link.INJECTED`, the lines of `9ca13a2` and `11b5ac1`) and `TINJ.md`. `main` keeps
+what it had at those two places: `link.lua_text` fills its placeholders one after another, so
+a value that holds `@NAME@` takes a later value inside it, and `PlannerGame.save` writes the
+name into the Lua unquoted.
+
+**Found on the way:**
+
+- A step saved before the rename holds classes of `fk.build.*`, and a compile that found one
+  stopped on `ModuleNotFoundError: No module named 'fk.build.patch'` (the story did, on its
+  store of 12-14). A step's key carries `fk.__version__` (`compile.content.code_key`), which
+  had stood at `0.1.0` since 12-12, so a saved step was found again across every change of
+  the code. It is `0.2.0` now and nothing saved before is found. The files stay in each
+  `out/store` until `--fresh` or a clear.
+- The story compiles to the same verdict before and after: `broken: malformed ~iron/s4: cell
+  -1,24 is already ~iron/p1.b0` and three more of the kind, at `1cf6e25` as here. Its layouts
+  from the two differ in one word, a cover's name (`robots-i0m0-build` is
+  `robots-i0m0-construction`). The committed `story/out` is of 12-14 and matches neither.
+- `C:\fk\play` (untracked, of 12-14) calls `cover_power`, which is `place_poles` now.
+  `tools/reword.py tools/reword/build-compile.toml --root DIR --write` renames another tree.
+- The rename left `compile` as the name of 18 fk modules' own functions over the Python
+  builtin. `story/STORY.md` named `lay_wires(` and `scripts/README.md` `paste_routes`, calls
+  that are `place_wires` and `place_routes`; both pages say so now.
+
+**Suite** (`python -m unittest discover -s tests -t .`): 2073 tests OK, 57 skipped, 1 expected
+failure, 121 s. `tools/api_doc.py --check` and `tools/test_map.py --check` pass.
