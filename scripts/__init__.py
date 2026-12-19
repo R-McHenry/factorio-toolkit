@@ -8,6 +8,10 @@ import or copy. Nothing here is part of the toolkit; each module is an ordinary 
     from scripts.bill import bill_of, added, raw_cost, item_value, as_filters, payback, tech_total
     from scripts.capital import score
     from scripts.quality import one_craft, recycling_loop
+    from scripts.room import rooms, taps, tap_plan
+    from scripts.beltread import read_belt, limit_hand, condition
+    from scripts.fresh import fresh
+    from scripts.switch import switch
 
 See ``scripts/README.md``.
 """

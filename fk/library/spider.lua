@@ -4,10 +4,14 @@
 -- in the save and nothing kept in storage (X15). It prints one JSON line: {ok = true, ...} or
 -- {ok = false, why}.
 --
---   list | state                       every spider, or one (unit=NAME, default kit-spider)
+--   list | state                       every spider, or one (unit=NAME, default kit-spider);
+--                                      `arrived` is true once it has no destination left
 --   go X,Y [X,Y ...]                   walk through the points (its autopilot; water stops it)
 --   stop
 --   requests [clear] ITEM=MIN[:MAX] ITEM=drop ... [trash=yes|no]   its logistic requests
+--   trash [ITEM ...] [unrequested=yes|no]   what it throws out: every one of each ITEM (a
+--                                      request of none: `requests ITEM=drop` takes it back), and
+--                                      with unrequested=yes whatever it has no request for
 --   clear [x=X y=Y] [radius=R]         trees, rocks, cliffs and fish in its robots' area ordered out
 --   empty [x=X y=Y] [radius=R]         landed cargo pods there ordered out, into its trunk
 --   equip [EQUIPMENT ...]              its grid as equipment ghosts (default the kit's grid)
@@ -120,9 +124,11 @@ local function state(e)
   return {
     name = name_of(e), surface = e.surface.name, position = xy(e.position), force = e.force.name,
     health = math.floor(e.health), speed = e.speed, moving = #dests > 0, destinations = dests,
+    arrived = #dests == 0,
     cargo = contents(trunk), trash = contents(e.get_inventory(defines.inventory.spider_trash)),
     ammo = contents(e.get_inventory(defines.inventory.spider_ammo)),
     free_slots = trunk.count_empty_stacks(), requests = requests,
+    trash_unrequested = req and req.trash_not_requested or false,
     logistics = e.force.vehicle_logistics,
     equipment = eq, equipment_ghosts = ghosts,
     robots = net and {
@@ -202,6 +208,11 @@ function I.requests(a)
   return J{ok = true, unit = state(e), logistics = e.force.vehicle_logistics,
            trash_unrequested = p.trash_not_requested}
 end
+
+-- what the spider throws out. An item it trashes is a request of none (0 to 0): every one it
+-- holds goes to its trash slots and its network's robots carry them off. unrequested: the same
+-- for whatever it has no request for
+function I.trash(a) return I.requests(a) end
 
 local function in_reach_of_robots(e, c, r)
   local cell = e.logistic_cell
@@ -473,6 +484,29 @@ elseif cmd == "requests" then
     end
   end
   if kv.trash then a.trash_unrequested = (kv.trash == "yes" or kv.trash == "true") end
+elseif cmd == "trash" then
+  local SAYS = "trash ITEM ... (every one of each item), unrequested=yes or unrequested=no " ..
+               "(whatever it has no request for)"
+  a.items = {}
+  for i = 2, #words do
+    if not prototypes.item[words[i]] then
+      rcon.print(fail("trash: no item " .. words[i] .. "; " .. SAYS)) return
+    end
+    a.items[#a.items + 1] = {item = words[i], min = 0, max = 0}
+  end
+  for k, v in pairs(kv) do
+    if k == "unrequested" then
+      local on = ({yes = true, on = true, ["true"] = true, no = false, off = false, ["false"] = false})[v]
+      if on == nil then rcon.print(fail("trash: unrequested=" .. v .. " is not yes or no")) return end
+      a.trash_unrequested = on
+    elseif k ~= "unit" then
+      local keep = prototypes.item[k] and (" (to keep some of it is a request: requests " .. k .. "=MIN:MAX)") or ""
+      rcon.print(fail("trash: " .. k .. "=" .. v .. " is no word of trash" .. keep .. "; " .. SAYS)) return
+    end
+  end
+  if #a.items == 0 and a.trash_unrequested == nil then
+    rcon.print(fail("trash: say what it throws out: " .. SAYS)) return
+  end
 elseif cmd == "equip" then
   if #words > 1 then
     a.equipment = {}
@@ -486,7 +520,7 @@ elseif cmd == "drop" then
 end
 local f = I[cmd]
 if not f or cmd == "grant" then
-  rcon.print(fail("spider: no command " .. tostring(cmd) .. " (list state go stop requests clear empty equip board launch drop deploy pods)"))
+  rcon.print(fail("spider: no command " .. tostring(cmd) .. " (list state go stop requests trash clear empty equip board launch drop deploy pods)"))
   return
 end
 rcon.print(f(a))

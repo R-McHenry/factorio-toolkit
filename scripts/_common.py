@@ -63,3 +63,60 @@ def port_items(design, port: str) -> tuple:
     """Every item a port carries, its lanes flattened."""
     p = design.ports[port]
     return tuple(i for lane in p.items for i in (lane if isinstance(lane, tuple) else (lane,)))
+
+
+# -- cells, boxes and directions the game-side recipes share ------------------------------------
+
+#: a plan line's direction word for each of the game's sixteen directions
+DIR_WORDS = dict(enumerate(("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW",
+                            "WSW", "W", "WNW", "NW", "NNW")))
+
+
+def box_of(area) -> tuple:
+    """A box of cells ``(x0, y0, x1, y1)``, first and last cell, from a box or the text
+    ``X0,Y0,X1,Y1``; its corners in order."""
+    if isinstance(area, str):
+        area = [int(v) for v in area.replace(" ", "").split(",")]
+    x0, y0, x1, y1 = (int(v) for v in area)
+    return (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+
+
+def placed_cells(layout, catalog, at=(0, 0, 0)) -> set:
+    """Every cell the entities of ``layout`` cover once it is pasted at ``at`` = (x, y, rot)."""
+    from fk.api import turned
+    x, y = int(at[0]), int(at[1])
+    rot = int(at[2]) % 4 if len(at) > 2 else 0
+    lay = turned(layout, rot) if rot else layout
+    return {(c[0] + x, c[1] + y) for e in lay.entities.values() for c in lay.cells(catalog, e)}
+
+
+def nets_of(text) -> tuple:
+    """The net paths a carrier's net names: ``iron`` is one, ``iron|copper`` (a lane each) and
+    ``a+b`` are several."""
+    return tuple(n for n in str(text or "").replace("+", "|").split("|") if n)
+
+
+def net_items(design, text) -> set:
+    """Every item the nets a carrier names carry: the items of their connections."""
+    out = set()
+    for n in nets_of(text):
+        net = design.nets.get(n)
+        for c in (net.connections if net is not None else ()):
+            out.update(c.items)
+    return out
+
+
+def plural(n: int, word: str) -> str:
+    many = word[:-1] + "ies" if word.endswith("y") else word + "s"
+    return f"{n} {word if n == 1 else many}"
+
+
+def only(layout, keys):
+    """``layout`` with the entities of ``keys`` alone, and the wires between two of them."""
+    import dataclasses
+    keep = set(keys)
+
+    def kept(end):                      # an end is a key, maybe with a connector (key.in)
+        return end in keep or end.rpartition(".")[0] in keep
+    lay = layout.with_entities(remove=[k for k in layout.entities if k not in keep])
+    return dataclasses.replace(lay, wires=tuple(w for w in lay.wires if kept(w.a) and kept(w.b)))

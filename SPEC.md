@@ -1160,7 +1160,8 @@ poles, roboports and beacons.
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.
 - **X4.** Given a layout, each entity of the reading is matched to a layout entity by cell and
-  name (L2) and carries its key, its instance path and its net.
+  name (L2) and carries its key, its instance path and its net. A script takes the matched
+  reading, with the nets that stand (X3) filled in for the rest, through a call of B18.
 - **X5.** A view prints the same lines with and without a layout. With one, a line names the
   path and the declared net. Without one, it names the cell and the found net.
 - **X6.** Entities the layout does not explain are in every view, under their found nets. They
