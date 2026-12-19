@@ -31,6 +31,18 @@ Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you h
     fk compare FILE.fkp [@X,Y]       what stands against a layout, in the layout's own box
     fk read [AREA] -o FILE           a reading kept as a file, for a make script (fk help compile)
 
+Scripts over a kept reading and layouts (each prints an example: python -m scripts.room)
+
+    from scripts.room import rooms, taps     the free W by H rectangles of an area, each with
+                                     whether a pole supplies it and a roboport reaches it;
+                                     the spots beside a belt or machine for a hand and a chest
+    from scripts.fresh import fresh          what holds items its net does not carry, as the
+                                     decon lines that order it out
+    from scripts.switch import switch        from one layout to the next without a paste: the
+                                     recipe, request, turn, upgrade, carry and wire lines
+    from scripts.beltread import read_belt, limit_hand   a routed belt reads its net onto a
+                                     wire; a condition on the hand at an end of a net
+
 A play's record as a table, with other items, fewer rows or a script's columns:
 
     fk sim table RECORD.jsonl --items iron-plate,coal --columns 4 --step 2

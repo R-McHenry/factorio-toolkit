@@ -119,6 +119,71 @@ example read, after a first read by status): "tick 3600: capital 10.3% working",
 capital 12.2% working (392 of 3,216 raw units; 56 infrastructure left out); working capital
 doubles in 3.4 min" (50 docked robots are most of the idle part).
 
+**room** (the earlier toolkit's `inspect --room WxH` and `--taps`). Free ground for a new piece,
+from a reading (`read_reading`, X1), the terrain of its area (`read_terrain`, Z1) and optionally
+a layout still to be pasted (`pasted=`, `at=`). `rooms(reading, terrain, w, h, *, area=None,
+pasted=None, at=(0, 0, 0), limit=40, ghosts=False)` gives the distinct free rectangles of `w` by
+`h` cells, those a roboport's construction area holds whole first, then nearest the area's
+middle. Each `Room` has its box, how many of its cells a standing pole supplies and a standing
+roboport's construction and logistic areas hold, the nearest standing pole and the resources
+under it. A cell is free when nothing of the reading stands on it (a ghost and an entity ordered
+out take theirs), the pasted layout does not cover it and the ground lets a piece stand; a
+resource is no obstacle. What reaches a cell is asked of the covers' own checks (Q4, Q9):
+`join_standing` brings the reading's poles and roboports in, and `check_power` and
+`check_robots` judge a one-cell probe on every cell (`reach(reading, cells)`). `taps(reading,
+terrain, *, area=None, names=(), carrying=())` lists the spots beside a standing belt, machine
+or chest where a hand's cell and a chest's cell beyond it are both free (a belt from the two
+sides beside its run); `tap_plan(tap, "take" | "feed")` is the two `paste` lines for it.
+Example (corpus `sushi-red` standing on open ground with a pole and a roboport): "room 8x6 in
+-4,-4,40,30: 6 distinct, robots construct all of 6; 1501 free cells, a 8x6 fits at 651 cells",
+the first "21,2 to 28,7 supplied 15 of 48 cells construction all logistic all nearest pole
+medium-electric-pole 20,3 (1 off)"; 11 taps beside the mixed belt.
+
+**beltread** (the earlier toolkit's `set NET: read=hold-all` and `set X.out -> CHEST: if=` /
+`logistic=`). After the route and before the wires step: `read_belt(layout, design, net, *, to,
+colour=None, wire=None, mode="hold-all", cell=None)` patches one belt of the net's route (the
+one on `cell`, else the nearest to `to`) to read its contents (`circuit_read_hand_contents`,
+`circuit_contents_read_mode`: pulse 0, hold 1, hold-all 2) and adds it to the design's wires as
+a driver with `to` (an entity key, `.in` or `.out` for a combinator's side) as reader.
+`limit_hand(layout, design, net, end, *, circuit=None, logistic=None, wire=None, colour=None,
+to=None)` finds the hand the router placed at a port of the net (`hands_at`: the hands that
+pick from a driver's cells or drop on a consumer's, by `hand_cells`) and patches a circuit
+condition on it (the hand joins `wire` as a reader) or a logistic one (no wire, Y12).
+`condition(signal, comparator, constant)` writes a condition as the blueprint has it. Both use
+`patch(set=)` (B14), so what they set is the player's and a seed (S7), and return `Edited(layout,
+design, keys, wire, findings, lines)`; `place_wires(e.design, e.layout)` then places the wire. A
+colour, a condition or a wire left out is a `Misuse` that lists the choices. Example (corpus
+`sushi-red`): "belt ~mix/b12 at 4,3 reads mix (hold-all) onto wire read1 (red) with end/m/m",
+"hand ~mix/i3 at 3,13 (cu.take) moves while copper-plate < 40 on wire read1", "wire read1 red:
+3 segments, 1 pole placed", no wire finding.
+
+**fresh** (the earlier toolkit's `fk fresh`). `fresh(reading, layout, design, *, at=(0, 0, 0),
+paste=None)` matches a reading to the layout (`reading_nets`, X4) and lists what holds items its
+net does not carry: a belt, underground belt or splitter with an item on a lane no net of it
+carries; a hand holding an item its net does not carry or the machine it drops into does not
+take; a machine holding an item its recipe neither takes nor makes (modules and fuel are its
+own). `Fresh.entities` is the list a removal takes (X11: `((cell, name), ...)`), `Fresh.plan`
+the `decon X0,Y0,X1,Y1` line of each one's own box and, with `paste=FILE`, the paste that puts
+each back; `unjudged` counts carriers with no net of the design and machines with no recipe
+that hold items. Example (corpus `sushi-red` pasted at 10,20, iron plate left on it): "fresh: 5
+entities of 31 hold what does not belong", among them "transport-belt 15,30 ~mix/b4:
+iron-plate=4; mix carries copper-plate, iron-gear-wheel" and "decon 15,30,15,30".
+
+**switch** (the earlier toolkit's settings-only paste and `fk cut`). `switch(before, after, *,
+at=(0, 0, 0))` compares two layouts of one design cell by cell and writes, for each entity that
+stands the same in both and differs only in settings, the plan lines that change it in the
+game: `recipe @X,Y MACHINE RECIPE`, `request @X,Y NAME ITEM=N ...`, `turn @X,Y NAME DIR`,
+`upgrade @X,Y NAME TO` (another name of its fast-replace group, `upgrades_in_place`), `carry
+MODULE N out|in @X,Y --name NAME` and `wire` / `cut` for a wire only one layout has between two
+entities that stand in both. `Switch.plan` is the lines in the order the game takes them,
+`Switch.fragment` the same as one `[ ... ]` block that reads as a plan (`parse_plan`) and hangs
+on a trigger (`on NAME when CONDITION do [ ... ]`). Listed and not changed (`Switch.listed`): an
+entity only one layout has, a cell with another kind of entity, and an entity with a setting
+no plan line sets (a filter, a circuit condition, a request a line cannot say);
+`Switch.paste` is the after layout cut down to those last, to write and paste (X10). The
+example changes corpus `sushi-red`: a recipe, a request, a hand turned, a hand upgraded, a
+filter set and a belt gone.
+
 ## Capital: where each figure comes from
 
 Words: a *live game* is a real-time game that moves forward and is not meant to be tick
@@ -137,6 +202,11 @@ Entered the api: `remove_net(design, net)` and `remove_instance(design, path)` (
 quality facts `quality_roll(quality, effect, top=None)`, `qualities()` and
 `module_effects(module)`. So an undo leaves nothing (`chests_to_net`, `undo_insert`,
 `undo_split_to_chest`), and `quality.py` runs on the game's facts.
+
+Entered the api for the scripts over a reading: `reading_nets(reading, layout=None, *, at=(0, 0,
+0), catalog=None)` (the reading with each entity's key, path and net filled in: matched to the
+layout, X4, then the nets that stand, X3) and `hand_cells(name, cell, d=0, attrs=())` (the cell
+an inserter picks from and the cell it drops on).
 
 Script helpers by the owner's decision, not api calls:
 - taking one connection away: `alter(design, net, connections=...)` (the recipes follow it with

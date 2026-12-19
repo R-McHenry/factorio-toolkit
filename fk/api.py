@@ -370,6 +370,25 @@ def read_reading(path):                                     # -> Reading (X1)
     return _reading.load(_file(path, "reading", "`fk read [--from SAVE] -o FILE` keeps one"))
 
 
+def reading_nets(reading, layout=None, *, at=(0, 0, 0), catalog=None):   # -> Reading (X3, X4)
+    """The reading with each entity's key, instance path and net filled in, as every view reads
+    it: with ``layout`` (pasted at ``at`` = (x, y, rot)) each entity of the reading is matched
+    to the layout entity on its cell with its name and carries that entity's key, path and
+    declared net (X4); every carrier left without one gets the net that stands there (X3, X6),
+    and ``Reading.nets`` holds those found nets. The reading given is not changed."""
+    from .game import views as _views
+    return _views.prepared(reading, layout, at=at, catalog=catalog)
+
+
+def hand_cells(name, cell, d=0, attrs=()):                  # -> (pick cell, drop cell) | None
+    """The cell an inserter ``name`` standing on ``cell`` and facing ``d`` picks from and the
+    cell it drops on: it faces the side it picks from and reaches one cell (a long-handed one
+    two), unless its attributes ``pick`` and ``drop`` say otherwise. None for a direction
+    between the compass points."""
+    from .facts import arms as _arms
+    return _arms.tiles(name, d or 0, dict(attrs or ()), (int(cell[0]), int(cell[1])))
+
+
 # -- the ground (Z1, Z2, Z3) -----------------------------------------------------------------
 
 def terrain_from_game(game, area, *, surface=None):         # -> Terrain (Z2)
