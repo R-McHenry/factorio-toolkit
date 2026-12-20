@@ -437,12 +437,11 @@ from steady50_ninety
   wire @87,78 small-electric-pole @87,83 small-electric-pole copper
 ]
 [
-  when done shopGrid and done mill
-  shop: paste kw_shop.fkp @0,0 ghosts strict
-  wire @87,62 small-electric-pole @91,62 small-electric-pole copper
-  wire @87,62 small-electric-pole @84,61 small-electric-pole copper
-  wire @80,61 small-electric-pole @76,60 small-electric-pole copper
-  wire @87,68 small-electric-pole @84,68 small-electric-pole copper
+  when done mill and done feed
+  steelrow: paste sb_head.fkp @0,0 ghosts strict
+  wire @121,21 small-electric-pole @123,27 small-electric-pole copper
+  bins: paste sb_ironbin.fkp @0,0 ghosts strict
+  wire @94,56 small-electric-pole @97,58 small-electric-pole copper
 ]
 
 # Northern copper, metal bus and workshop expansions
@@ -494,21 +493,20 @@ from steady50_ninety
   wire @98,42 small-electric-pole @101,42 small-electric-pole copper
 ]
 [
-  when done shop and done feed
-  loop: paste kw_loop.fkp @0,0 ghosts strict
+  when done steelrow
+  bus: paste sb_mall_bus.fkp @0,0 ghosts strict
+  south: paste sb_grid.fkp @0,0 ghosts strict
+  wire @123,57 small-electric-pole @122,62 small-electric-pole copper
 ]
 [
-  when done shop and done loop
-  bus: paste kw_spine.fkp @0,0 ghosts strict
-  wire @96,79 small-electric-pole @102,78 small-electric-pole copper
-  wire @126,78 small-electric-pole @126,85 small-electric-pole copper
+  when done bus and done south
+  shop: paste sb_mall.fkp @0,0 ghosts strict
+  wire @122,67 small-electric-pole @122,72 small-electric-pole copper
+  wire @134,67 small-electric-pole @134,71 small-electric-pole copper
+  wire @126,79 small-electric-pole @127,85 small-electric-pole copper
 ]
 [
-  when built shop
-  lab: paste kilnway_lab.fkp @0,0 ghosts strict
-]
-[
-  when built splitUpgrade and built tunnelUpgrade and done shop
+  when built splitUpgrade and built tunnelUpgrade and done mill
   decon 24,53,26,53
   decon 24,56,26,56
   turn @10,66 transport-belt S
@@ -519,57 +517,35 @@ from steady50_ninety
   wire @27,53 medium-electric-pole @33,50 medium-electric-pole copper
 ]
 [
-  when done bus
-  steelrow: paste kw_alloy.fkp @0,0 ghosts strict
-  refineryshop: paste kilnway_oil.fkp @0,0 ghosts strict
-  wire @127,21 small-electric-pole @130,27 small-electric-pole copper
-  wire @135,48 small-electric-pole @135,53 small-electric-pole copper
-  wire @149,48 small-electric-pole @146,54 small-electric-pole copper
-  wire @126,78 small-electric-pole @120,78 small-electric-pole copper
+  when done bus and done south
+  circuitBay: paste sb_boards_bus.fkp @0,0 ghosts strict
+  circuits: paste sb_boards.fkp @0,0 ghosts strict
+  wire @146,67 small-electric-pole @145,72 small-electric-pole copper
 ]
 [
-  when built refineryshop and built starter
+  when done circuitBay
+  engineBay: paste sb_engines_bus.fkp @0,0 ghosts strict
+  oilBay: paste sb_oil_bus.fkp @0,0 ghosts strict
+  extension: paste sb_extension_bus.fkp @0,0 ghosts strict
+]
+[
+  when done oilBay and done south
+  refineryshop: paste sb_oil.fkp @0,0 ghosts strict
+  wire @187,67 small-electric-pole @187,70 small-electric-pole copper
+]
+[
+  when built refineryshop and built starter and built shop
   decon 30,29,30,29
-  decon 96,71,96,71
-  decon 96,74,96,74
-  decon 96,77,96,77
-  decon 139,73,139,73
+  decon 138,82,138,82
+  decon 138,85,138,85
+  decon 138,88,138,88
+  decon 187,74,187,74
   at +25s
-  reserve: paste kilnway_reserve.fkp @0,0 ghosts strict
+  reserve: paste sb_reserve.fkp @0,0 ghosts strict
   turn @10,66 transport-belt N
 ]
 
-# Southeast crude. Three ports share the bus network.
-[
-  when done bus
-  south: paste kw_south.fkp @0,0 ghosts strict
-  wire @126,85 small-electric-pole @131,90 small-electric-pole copper
-  wire @131,90 small-electric-pole @136,95 small-electric-pole copper
-  wire @136,95 small-electric-pole @141,100 small-electric-pole copper
-  wire @141,100 small-electric-pole @146,105 small-electric-pole copper
-  wire @146,105 small-electric-pole @151,110 small-electric-pole copper
-  wire @151,110 small-electric-pole @156,115 small-electric-pole copper
-  wire @156,115 small-electric-pole @161,120 small-electric-pole copper
-  wire @161,120 small-electric-pole @166,125 small-electric-pole copper
-  wire @166,125 small-electric-pole @171,130 small-electric-pole copper
-  wire @171,130 small-electric-pole @171,134 small-electric-pole copper
-  wire @171,134 small-electric-pole @171,140 small-electric-pole copper
-  wire @171,140 small-electric-pole @171,146 small-electric-pole copper
-  wire @171,146 small-electric-pole @171,152 small-electric-pole copper
-  wire @171,152 small-electric-pole @171,158 small-electric-pole copper
-  wire @171,158 small-electric-pole @171,164 small-electric-pole copper
-  wire @171,164 small-electric-pole @171,170 small-electric-pole copper
-  wire @171,170 small-electric-pole @171,176 small-electric-pole copper
-  wire @171,176 small-electric-pole @171,182 small-electric-pole copper
-  wire @171,182 small-electric-pole @171,188 small-electric-pole copper
-  wire @171,188 small-electric-pole @171,194 small-electric-pole copper
-  wire @171,194 small-electric-pole @171,200 small-electric-pole copper
-  wire @171,200 small-electric-pole @171,206 small-electric-pole copper
-  wire @171,206 small-electric-pole @171,212 small-electric-pole copper
-  wire @171,212 small-electric-pole @171,218 small-electric-pole copper
-  wire @171,218 small-electric-pole @171,224 small-electric-pole copper
-  wire @171,224 small-electric-pole @171,229 small-electric-pole copper
-]
+# Southeast crude and the shared power line
 [
   when done south and done refineryshop
   header: paste kw_crude.fkp @0,0 ghosts strict
@@ -593,13 +569,13 @@ from steady50_ninety
   at 100m
   game --file deltastats.lua
   at 104m55s
-  game --file kw_workshop.lua
+  game --file sb_flow.lua
   at 110m
   game --file deltastats.lua
   at 120m
   game --file deltastats.lua
   at 134m55s
-  game --file kw_equipment.lua
+  game --file sb_flow.lua
   game --file deltastats.lua
 ]
 # Raise the original input limit to the output limit.
@@ -613,13 +589,13 @@ from steady50_ninety
 # The pumpjack line already has gears, circuits, pipe and steel.
 [
   when done refineryshop and have pumpjack >= 7
-  changeover: recipe @137,59 assembling-machine-2 oil-refinery
-  carry stone-brick 50 in @137,59
+  changeover: recipe @189,88 assembling-machine-2 oil-refinery
+  carry stone-brick 50 in @189,88
 ]
 [
   when done header and done changeover
   distill: paste kw_refine.fkp @0,0 ghosts strict
-  wire @146,105 small-electric-pole @143,104 small-electric-pole copper
+  wire @143,99 small-electric-pole @143,104 small-electric-pole copper
 ]
 
 # One land-mine unlock. Ten magazines per five piercing rounds.
@@ -676,9 +652,9 @@ from steady50_ninety
 ]
 [
   at 112m
-  game --file kw_workshop.lua
+  game --file sb_flow.lua
   at 115m55s
-  game --file kw_workshop.lua
+  game --file sb_flow.lua
 ]
 [
   at 107m
@@ -693,7 +669,7 @@ from steady50_ninety
   at 112m
   carry electronic-circuit 40 in @20,32
   at 118m55s
-  game --file kw_workshop.lua
+  game --file sb_flow.lua
   game --file deltastats.lua
 ]
 # Feed both sides of the copper trunk. Leave the first six drills independent.
@@ -705,27 +681,22 @@ from steady50_ninety
   wire @25,-208 small-electric-pole @28,-208 small-electric-pole copper
 ]
 [
-  when done bus
-  bins: paste kw_buffer.fkp @0,0 ghosts strict
-  wire @96,63 small-electric-pole @99,63 small-electric-pole copper
-]
-[
   at 105m10s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 111m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 115m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 119m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 122m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 125m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 129m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
   at 134m55s
-  game --file kw_flow.lua
+  game --file sb_flow.lua
 ]
 # Raise the port input rate while the new robot network branches.
 [
@@ -759,11 +730,11 @@ from steady50_ninety
   minePort: paste kw_port.fkp @270,-22 ghosts strict
   when built minePort
   shopPort: paste kw_port.fkp @87,86 ghosts strict
-  busPort: paste kw_port.fkp @129,86 ghosts strict
-  steelPort: paste kw_port.fkp @152,50 ghosts strict
+  busPort: paste kw_port.fkp @127,88 ghosts strict
+  steelPort: paste kw_port.fkp @175,88 ghosts strict
 ]
 [
-  when built busPort and done south
+  when built steelPort and done south
   shore: paste kw_port.fkp @174,134 ghosts strict
   halfway: paste kw_port.fkp @174,182 ghosts strict
   wellPorts: paste kw_port.fkp @174,229 ghosts strict
@@ -776,18 +747,11 @@ from steady50_ninety
   at 117m
   carry iron-gear-wheel 40 in @28,32
 ]
-# Engine rib. The two occupied bus tiles become splitter inputs.
+# Engine rib takes its two inputs on the north edge.
 [
-  when built bus and built refineryshop and built shopPort
-  decon 134,49,134,49
-  decon 128,80,128,80
-  at +30s
-  engineFeed: paste kw_taps.fkp @0,0 ghosts strict
-]
-[
-  when done engineFeed
-  motorsLine: paste kw_motor.fkp @0,0 ghosts strict
-  wire @114,78 small-electric-pole @116,75 small-electric-pole copper
+  when done engineBay and done south
+  motorsLine: paste sb_engines.fkp @0,0 ghosts strict
+  wire @162,67 small-electric-pole @161,70 small-electric-pole copper
 ]
 # Coal and petroleum stay local to the plastic plant.
 [

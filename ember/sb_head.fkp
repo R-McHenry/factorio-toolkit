@@ -1,0 +1,303 @@
+fkp 3 sb_head
+inst feed literal origin 0,0 rot 0
+inst row stack origin 116,34 rot 1
+inst row/0 module origin 116,34 rot 1 box -1,-3,0,2
+inst row/0/c literal origin 116,34 rot 1
+inst row/0/m module origin 116,34 rot 1 box -1,-1,0,0
+inst row/0/m/m literal origin 116,34 rot 1
+inst row/1 module origin 116,36 rot 1 box -1,-3,0,2
+inst row/1/c literal origin 116,36 rot 1
+inst row/1/m module origin 116,36 rot 1 box -1,-1,0,0
+inst row/1/m/m literal origin 116,36 rot 1
+inst row/2 module origin 116,38 rot 1 box -1,-3,0,2
+inst row/2/c literal origin 116,38 rot 1
+inst row/2/m module origin 116,38 rot 1 box -1,-1,0,0
+inst row/2/m/m literal origin 116,38 rot 1
+inst row/3 module origin 116,40 rot 1 box -1,-3,0,2
+inst row/3/c literal origin 116,40 rot 1
+inst row/3/m module origin 116,40 rot 1 box -1,-1,0,0
+inst row/3/m/m literal origin 116,40 rot 1
+inst row/4 module origin 116,42 rot 1 box -1,-3,0,2
+inst row/4/c literal origin 116,42 rot 1
+inst row/4/m module origin 116,42 rot 1 box -1,-1,0,0
+inst row/4/m/m literal origin 116,42 rot 1
+inst row/5 module origin 116,44 rot 1 box -1,-3,0,2
+inst row/5/c literal origin 116,44 rot 1
+inst row/5/m module origin 116,44 rot 1 box -1,-1,0,0
+inst row/5/m/m literal origin 116,44 rot 1
+inst row/6 module origin 116,46 rot 1 box -1,-3,0,2
+inst row/6/c literal origin 116,46 rot 1
+inst row/6/m module origin 116,46 rot 1 box -1,-1,0,0
+inst row/6/m/m literal origin 116,46 rot 1
+inst row/7 module origin 116,48 rot 1 box -1,-3,0,2
+inst row/7/c literal origin 116,48 rot 1
+inst row/7/m module origin 116,48 rot 1 box -1,-1,0,0
+inst row/7/m/m literal origin 116,48 rot 1
+net row/0/fuel
+net row/0/ore
+net row/0/p
+net row/1/fuel
+net row/1/ore
+net row/1/p
+net row/2/fuel
+net row/2/ore
+net row/2/p
+net row/3/fuel
+net row/3/ore
+net row/3/p
+net row/4/fuel
+net row/4/ore
+net row/4/p
+net row/5/fuel
+net row/5/ore
+net row/5/p
+net row/6/fuel
+net row/6/ore
+net row/6/p
+net row/7/fuel
+net row/7/ore
+net row/7/p
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+net row/mate0.5
+net row/mate0.6
+net row/mate1.0
+net row/mate1.1
+net row/mate1.2
+net row/mate1.3
+net row/mate1.4
+net row/mate1.5
+net row/mate1.6
+net row/mate2.0
+net row/mate2.1
+net row/mate2.2
+net row/mate2.3
+net row/mate2.4
+net row/mate2.5
+net row/mate2.6
+w 0 copper feed/106 feed/107
+w 0 copper feed/106 feed/108
+w 0 copper feed/107 feed/109
+w 0 copper feed/107 feed/138
+w 0 copper feed/108 feed/110
+w 0 copper feed/109 feed/111
+w 0 copper feed/110 feed/112
+w 0 copper feed/111 feed/113
+w 0 copper feed/111 feed/139
+w 0 copper feed/112 feed/114
+w 0 copper feed/113 feed/115
+w 0 copper feed/114 feed/116
+w 0 copper feed/115 feed/117
+w 0 copper feed/116 feed/118
+w 0 copper feed/117 feed/119
+w 0 copper feed/117 feed/140
+w 0 copper feed/118 feed/120
+w 0 copper feed/119 feed/121
+w 0 copper feed/121 feed/143
+w 0 copper feed/137 feed/138
+w 0 copper feed/141 feed/143
+w 0 copper feed/142 feed/144
+w 0 copper feed/143 feed/144
+e feed/1 transport-belt 90,58 S
+e feed/2 transport-belt 90,59 S
+e feed/3 transport-belt 90,60 E
+e feed/4 transport-belt 91,60 E
+e feed/5 transport-belt 92,60 E
+e feed/6 transport-belt 93,60 E
+e feed/7 transport-belt 94,60 E
+e feed/8 transport-belt 95,60 E
+e feed/9 transport-belt 96,60 E
+e feed/10 transport-belt 97,60 E
+e feed/11 transport-belt 98,60 E
+e feed/12 transport-belt 99,60 E
+e feed/13 transport-belt 100,60 E
+e feed/14 transport-belt 101,60 E
+e feed/15 transport-belt 102,60 E
+e feed/16 transport-belt 103,60 E
+e feed/17 transport-belt 104,60 E
+e feed/18 transport-belt 105,60 E
+e feed/19 transport-belt 106,60 E
+e feed/20 transport-belt 107,60 E
+e feed/21 transport-belt 108,60 E
+e feed/22 transport-belt 109,60 E
+e feed/23 transport-belt 110,60 E
+e feed/24 splitter 111,60 E
+e feed/25 transport-belt 112,60 E
+e feed/26 transport-belt 113,60 E
+e feed/27 transport-belt 114,60 E
+e feed/28 transport-belt 115,60 E
+e feed/29 transport-belt 105,46 S
+e feed/30 transport-belt 105,47 S
+e feed/31 transport-belt 105,48 S
+e feed/32 transport-belt 105,49 S
+e feed/33 transport-belt 105,50 S
+e feed/34 transport-belt 105,51 S
+e feed/35 transport-belt 105,52 S
+e feed/36 transport-belt 105,53 S
+e feed/37 transport-belt 105,54 S
+e feed/38 transport-belt 105,55 S
+e feed/39 transport-belt 105,56 S
+e feed/40 transport-belt 105,57 S
+e feed/41 transport-belt 105,58 S
+e feed/42 underground-belt 105,59 S ug=in
+e feed/43 underground-belt 105,61 S ug=out
+e feed/44 transport-belt 105,62 S
+e feed/45 transport-belt 105,63 E
+e feed/46 transport-belt 106,63 E
+e feed/47 transport-belt 107,63 E
+e feed/48 transport-belt 108,63 E
+e feed/49 transport-belt 109,63 E
+e feed/50 transport-belt 110,63 E
+e feed/51 transport-belt 111,63 E
+e feed/52 transport-belt 112,63 E
+e feed/53 transport-belt 113,63 E
+e feed/54 transport-belt 114,63 E
+e feed/55 transport-belt 115,63 E
+e feed/56 transport-belt 112,33
+e feed/57 transport-belt 112,34
+e feed/58 transport-belt 112,35
+e feed/59 transport-belt 112,36
+e feed/60 transport-belt 112,37
+e feed/61 transport-belt 112,38
+e feed/62 transport-belt 112,39
+e feed/63 transport-belt 112,40
+e feed/64 transport-belt 112,41
+e feed/65 transport-belt 112,42
+e feed/66 transport-belt 112,43
+e feed/67 transport-belt 112,44
+e feed/68 transport-belt 112,45
+e feed/69 transport-belt 112,46
+e feed/70 transport-belt 112,47
+e feed/71 transport-belt 112,48
+e feed/72 transport-belt 112,49
+e feed/73 transport-belt 112,50
+e feed/74 transport-belt 112,51
+e feed/75 transport-belt 112,52
+e feed/76 transport-belt 112,53
+e feed/77 transport-belt 112,54
+e feed/78 transport-belt 112,55
+e feed/79 transport-belt 112,56
+e feed/80 transport-belt 112,57
+e feed/81 transport-belt 112,58
+e feed/82 transport-belt 112,59
+e feed/83 transport-belt 112,32 E
+e feed/84 transport-belt 113,32 E
+e feed/85 transport-belt 114,32 E
+e feed/86 transport-belt 115,32 E
+e feed/87 transport-belt 116,32 E
+e feed/88 transport-belt 117,32 E
+e feed/89 transport-belt 118,32 E
+e feed/90 transport-belt 119,32 S
+e feed/91 transport-belt 112,26 E
+e feed/92 transport-belt 113,26 E
+e feed/93 transport-belt 114,26 E
+e feed/94 transport-belt 115,26 E
+e feed/95 transport-belt 116,26 E
+e feed/96 transport-belt 117,26 E
+e feed/97 transport-belt 118,26 E
+e feed/98 transport-belt 119,26 E
+e feed/99 transport-belt 120,26 S
+e feed/100 transport-belt 120,27 S
+e feed/101 transport-belt 120,28 S
+e feed/102 transport-belt 120,29 S
+e feed/103 transport-belt 120,30 S
+e feed/104 transport-belt 120,31 S
+e feed/105 transport-belt 120,32 W
+e feed/106 small-electric-pole 115,34
+e feed/107 small-electric-pole 118,34
+e feed/108 small-electric-pole 115,36
+e feed/109 small-electric-pole 118,36
+e feed/110 small-electric-pole 115,38
+e feed/111 small-electric-pole 118,38
+e feed/112 small-electric-pole 115,40
+e feed/113 small-electric-pole 118,40
+e feed/114 small-electric-pole 115,42
+e feed/115 small-electric-pole 118,42
+e feed/116 small-electric-pole 115,44
+e feed/117 small-electric-pole 118,44
+e feed/118 small-electric-pole 115,46
+e feed/119 small-electric-pole 118,46
+e feed/120 small-electric-pole 115,48
+e feed/121 small-electric-pole 118,48
+e feed/122 transport-belt 114,49 S
+e feed/123 transport-belt 114,50 S
+e feed/124 transport-belt 114,51 S
+e feed/125 transport-belt 114,52 S
+e feed/126 transport-belt 114,53 S
+e feed/127 transport-belt 114,54 S
+e feed/128 transport-belt 114,55 S
+e feed/129 transport-belt 114,56 S
+e feed/130 transport-belt 114,57 S
+e feed/131 transport-belt 114,58 S
+e feed/132 underground-belt 114,59 S ug=in
+e feed/133 underground-belt 114,64 S ug=out
+e feed/134 transport-belt 114,65 S
+e feed/135 transport-belt 114,66 E
+e feed/136 transport-belt 115,66 E
+e feed/137 small-electric-pole 123,27
+e feed/138 small-electric-pole 123,33
+e feed/139 small-electric-pole 123,39
+e feed/140 small-electric-pole 123,45
+e feed/141 small-electric-pole 123,51
+e feed/142 small-electric-pole 123,57
+e feed/143 small-electric-pole 118,53
+e feed/144 small-electric-pole 119,57
+e row/0/c/3 transport-belt 119,33 S
+e row/0/c/4 transport-belt 119,34 S
+e row/0/c/5 transport-belt 114,33 S
+e row/0/c/6 transport-belt 114,34 S
+e row/0/c/feed inserter 118,33 E
+e row/0/c/take inserter 115,33 E
+e row/0/m/m/m steel-furnace 116,34 E recipe=steel-plate fuel=coal
+e row/1/c/3 transport-belt 119,35 S
+e row/1/c/4 transport-belt 119,36 S
+e row/1/c/5 transport-belt 114,35 S
+e row/1/c/6 transport-belt 114,36 S
+e row/1/c/feed inserter 118,35 E
+e row/1/c/take inserter 115,35 E
+e row/1/m/m/m steel-furnace 116,36 E recipe=steel-plate fuel=coal
+e row/2/c/3 transport-belt 119,37 S
+e row/2/c/4 transport-belt 119,38 S
+e row/2/c/5 transport-belt 114,37 S
+e row/2/c/6 transport-belt 114,38 S
+e row/2/c/feed inserter 118,37 E
+e row/2/c/take inserter 115,37 E
+e row/2/m/m/m steel-furnace 116,38 E recipe=steel-plate fuel=coal
+e row/3/c/3 transport-belt 119,39 S
+e row/3/c/4 transport-belt 119,40 S
+e row/3/c/5 transport-belt 114,39 S
+e row/3/c/6 transport-belt 114,40 S
+e row/3/c/feed inserter 118,39 E
+e row/3/c/take inserter 115,39 E
+e row/3/m/m/m steel-furnace 116,40 E recipe=steel-plate fuel=coal
+e row/4/c/3 transport-belt 119,41 S
+e row/4/c/4 transport-belt 119,42 S
+e row/4/c/5 transport-belt 114,41 S
+e row/4/c/6 transport-belt 114,42 S
+e row/4/c/feed inserter 118,41 E
+e row/4/c/take inserter 115,41 E
+e row/4/m/m/m steel-furnace 116,42 E recipe=steel-plate fuel=coal
+e row/5/c/3 transport-belt 119,43 S
+e row/5/c/4 transport-belt 119,44 S
+e row/5/c/5 transport-belt 114,43 S
+e row/5/c/6 transport-belt 114,44 S
+e row/5/c/feed inserter 118,43 E
+e row/5/c/take inserter 115,43 E
+e row/5/m/m/m steel-furnace 116,44 E recipe=steel-plate fuel=coal
+e row/6/c/3 transport-belt 119,45 S
+e row/6/c/4 transport-belt 119,46 S
+e row/6/c/5 transport-belt 114,45 S
+e row/6/c/6 transport-belt 114,46 S
+e row/6/c/feed inserter 118,45 E
+e row/6/c/take inserter 115,45 E
+e row/6/m/m/m steel-furnace 116,46 E recipe=steel-plate fuel=coal
+e row/7/c/3 transport-belt 119,47 S
+e row/7/c/4 transport-belt 119,48 S
+e row/7/c/5 transport-belt 114,47 S
+e row/7/c/6 transport-belt 114,48 S
+e row/7/c/feed inserter 118,47 E
+e row/7/c/take inserter 115,47 E
+e row/7/m/m/m steel-furnace 116,48 E recipe=steel-plate fuel=coal

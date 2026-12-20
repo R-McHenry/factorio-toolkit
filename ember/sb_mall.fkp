@@ -1,0 +1,211 @@
+fkp 3 sb_mall
+inst shop module origin 132,69 rot 0 box -13,0,9,23
+inst shop/belts module origin 136,79 rot 0 box -1,-1,1,1
+inst shop/belts/m literal origin 136,79 rot 0
+inst shop/bin0 module origin 139,79 rot 0 box 0,0,0,0
+inst shop/bin0/m literal origin 139,79 rot 0
+inst shop/bin1 module origin 139,82 rot 0 box 0,0,0,0
+inst shop/bin1/m literal origin 139,82 rot 0
+inst shop/bin2 module origin 139,85 rot 0 box 0,0,0,0
+inst shop/bin2/m literal origin 139,85 rot 0
+inst shop/bin3 module origin 139,88 rot 0 box 0,0,0,0
+inst shop/bin3/m literal origin 139,88 rot 0
+inst shop/board module origin 124,77 rot 0 box -1,-1,1,1
+inst shop/board/m literal origin 124,77 rot 0
+inst shop/cases module origin 136,88 rot 0 box -1,-1,1,1
+inst shop/cases/m literal origin 136,88 rot 0
+inst shop/drill module origin 136,82 rot 0 box -1,-1,1,1
+inst shop/drill/m literal origin 136,82 rot 0
+inst shop/gear3 module origin 136,72 rot 0 box -1,-1,1,1
+inst shop/gear3/m literal origin 136,72 rot 0
+inst shop/gear6 module origin 136,75 rot 0 box -1,-1,1,1
+inst shop/gear6/m literal origin 136,75 rot 0
+inst shop/hands module origin 136,85 rot 0 box -1,-1,1,1
+inst shop/hands/m literal origin 136,85 rot 0
+inst shop/labBox module origin 139,92 rot 0 box 0,0,0,0
+inst shop/labBox/m literal origin 139,92 rot 0
+inst shop/labParts literal origin 132,69 rot 0
+inst shop/labs module origin 136,91 rot 0 box -1,-1,1,1
+inst shop/labs/m literal origin 136,91 rot 0
+inst shop/lanes literal origin 132,69 rot 0
+inst shop/winder module origin 124,73 rot 0 box -1,-1,1,1
+inst shop/winder/m literal origin 124,73 rot 0
+net shop/circuits
+net shop/copperFeed
+net shop/made0
+net shop/made1
+net shop/made2
+net shop/made3
+net shop/madeLab
+net shop/plates
+net shop/wheels
+net shop/winding
+w 0 copper shop/lanes/83 shop/lanes/84
+w 0 copper shop/lanes/83 shop/lanes/86
+w 0 copper shop/lanes/84 shop/lanes/85
+w 0 copper shop/lanes/84 shop/lanes/87
+w 0 copper shop/lanes/86 shop/lanes/89
+w 0 copper shop/lanes/87 shop/lanes/88
+w 0 copper shop/lanes/89 shop/lanes/90
+w 0 copper shop/lanes/89 shop/lanes/91
+w 0 copper shop/lanes/90 shop/lanes/97
+w 0 copper shop/lanes/91 shop/lanes/92
+w 0 copper shop/lanes/92 shop/lanes/93
+w 0 copper shop/lanes/92 shop/lanes/99
+w 0 copper shop/lanes/93 shop/lanes/94
+w 0 copper shop/lanes/94 shop/lanes/95
+w 0 copper shop/lanes/95 shop/lanes/96
+w 0 copper shop/lanes/97 shop/lanes/98
+w 0 copper shop/lanes/99 shop/lanes/100
+w 0 copper shop/lanes/100 shop/lanes/101
+w 0 copper shop/lanes/101 shop/lanes/102
+w 0 copper shop/lanes/102 shop/lanes/103
+e shop/belts/m/m assembling-machine-2 136,79 recipe=transport-belt
+e shop/bin0/m/m storage-chest 139,79
+e shop/bin1/m/m storage-chest 139,82
+e shop/bin2/m/m storage-chest 139,85
+e shop/bin3/m/m storage-chest 139,88
+e shop/board/m/m assembling-machine-2 124,77 recipe=electronic-circuit
+e shop/cases/m/m assembling-machine-2 136,88 recipe=assembling-machine-1
+e shop/drill/m/m assembling-machine-2 136,82 recipe=electric-mining-drill
+e shop/gear3/m/m assembling-machine-2 136,72 recipe=iron-gear-wheel
+e shop/gear6/m/m assembling-machine-2 136,75 recipe=iron-gear-wheel
+e shop/hands/m/m assembling-machine-2 136,85 recipe=inserter
+e shop/labBox/m/m storage-chest 139,92
+e shop/labParts/1 inserter 138,80 W
+e shop/labParts/2 transport-belt 139,80 E
+e shop/labParts/3 transport-belt 140,80 E
+e shop/labParts/4 transport-belt 141,80 S
+e shop/labParts/5 transport-belt 141,81 S
+e shop/labParts/6 transport-belt 141,82 S
+e shop/labParts/7 transport-belt 141,83 S
+e shop/labParts/8 transport-belt 141,84 S
+e shop/labParts/9 transport-belt 141,85 S
+e shop/labParts/10 transport-belt 141,86 S
+e shop/labParts/11 transport-belt 141,87 S
+e shop/labParts/12 transport-belt 141,88 S
+e shop/labParts/13 transport-belt 141,89 S
+e shop/labParts/14 transport-belt 141,90 S
+e shop/labParts/15 transport-belt 141,91 W
+e shop/labParts/16 transport-belt 140,91 W
+e shop/labParts/17 transport-belt 139,91 W
+e shop/labParts/18 inserter 138,91 E
+e shop/labParts/19 inserter 134,91 W
+e shop/labParts/20 inserter 138,92 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'
+e shop/labs/m/m assembling-machine-2 136,91 recipe=lab
+e shop/lanes/1 transport-belt 132,69 S
+e shop/lanes/2 splitter 131,70 S
+e shop/lanes/3 transport-belt 131,71 W
+e shop/lanes/4 transport-belt 130,71 W
+e shop/lanes/5 transport-belt 129,71 W
+e shop/lanes/6 transport-belt 128,71 W
+e shop/lanes/7 transport-belt 127,71 W
+e shop/lanes/8 transport-belt 126,71 W
+e shop/lanes/9 transport-belt 125,71 W
+e shop/lanes/10 transport-belt 124,71 W
+e shop/lanes/11 transport-belt 123,71 W
+e shop/lanes/12 transport-belt 122,71 W
+e shop/lanes/13 transport-belt 121,71 S
+e shop/lanes/14 transport-belt 121,72 S
+e shop/lanes/15 transport-belt 121,73 S
+e shop/lanes/16 transport-belt 121,74 S
+e shop/lanes/17 transport-belt 121,75 S
+e shop/lanes/18 transport-belt 121,76 S
+e shop/lanes/19 transport-belt 121,77 S
+e shop/lanes/20 transport-belt 132,71 S
+e shop/lanes/21 transport-belt 132,72 S
+e shop/lanes/22 transport-belt 132,73 S
+e shop/lanes/23 transport-belt 132,74 S
+e shop/lanes/24 transport-belt 132,75 S
+e shop/lanes/25 underground-belt 132,76 S ug=in
+e shop/lanes/26 underground-belt 132,78 S ug=out
+e shop/lanes/27 transport-belt 132,79 S
+e shop/lanes/28 transport-belt 132,80 S
+e shop/lanes/29 transport-belt 132,81 S
+e shop/lanes/30 transport-belt 132,82 S
+e shop/lanes/31 transport-belt 132,83 S
+e shop/lanes/32 transport-belt 132,84 S
+e shop/lanes/33 transport-belt 132,85 S
+e shop/lanes/34 transport-belt 132,86 S
+e shop/lanes/35 transport-belt 132,87 S
+e shop/lanes/36 transport-belt 132,88 S
+e shop/lanes/37 transport-belt 132,89 S
+e shop/lanes/38 transport-belt 132,90 S
+e shop/lanes/39 transport-belt 132,91 S
+e shop/lanes/40 transport-belt 119,73 E
+e shop/lanes/41 transport-belt 120,73 E
+e shop/lanes/42 long-handed-inserter 122,73 W
+e shop/lanes/43 inserter 122,77 W
+e shop/lanes/44 inserter 124,75
+e shop/lanes/45 inserter 125,75
+e shop/lanes/46 inserter 126,77 W
+e shop/lanes/47 transport-belt 127,77 E
+e shop/lanes/48 transport-belt 128,77 E
+e shop/lanes/49 transport-belt 129,77 E
+e shop/lanes/50 transport-belt 130,77 E
+e shop/lanes/51 transport-belt 131,77 E
+e shop/lanes/52 transport-belt 132,77 E
+e shop/lanes/53 long-handed-inserter 134,72 W
+e shop/lanes/54 inserter 138,72 W
+e shop/lanes/55 long-handed-inserter 134,75 W
+e shop/lanes/56 inserter 138,75 W
+e shop/lanes/57 transport-belt 139,72 S
+e shop/lanes/58 transport-belt 139,73 S
+e shop/lanes/59 transport-belt 139,74 S
+e shop/lanes/60 transport-belt 139,75 S
+e shop/lanes/61 transport-belt 139,76 S
+e shop/lanes/62 transport-belt 139,77 W
+e shop/lanes/63 transport-belt 138,77 W
+e shop/lanes/64 transport-belt 137,77 W
+e shop/lanes/65 transport-belt 136,77 W
+e shop/lanes/66 transport-belt 135,77 W
+e shop/lanes/67 transport-belt 134,77 W
+e shop/lanes/68 transport-belt 133,77 S
+e shop/lanes/69 transport-belt 133,78 S
+e shop/lanes/70 transport-belt 133,79 S
+e shop/lanes/71 transport-belt 133,80 S
+e shop/lanes/72 transport-belt 133,81 S
+e shop/lanes/73 transport-belt 133,82 S
+e shop/lanes/74 transport-belt 133,83 S
+e shop/lanes/75 transport-belt 133,84 S
+e shop/lanes/76 transport-belt 133,85 S
+e shop/lanes/77 transport-belt 133,86 S
+e shop/lanes/78 transport-belt 133,87 S
+e shop/lanes/79 transport-belt 133,88 S
+e shop/lanes/80 transport-belt 133,89 S
+e shop/lanes/81 transport-belt 133,90 S
+e shop/lanes/82 transport-belt 133,91 S
+e shop/lanes/83 small-electric-pole 122,72
+e shop/lanes/84 small-electric-pole 122,76
+e shop/lanes/85 small-electric-pole 122,79
+e shop/lanes/86 small-electric-pole 126,72
+e shop/lanes/87 small-electric-pole 126,76
+e shop/lanes/88 small-electric-pole 126,79
+e shop/lanes/89 small-electric-pole 133,73
+e shop/lanes/90 small-electric-pole 134,71
+e shop/lanes/91 small-electric-pole 134,74
+e shop/lanes/92 small-electric-pole 134,78
+e shop/lanes/93 small-electric-pole 134,81
+e shop/lanes/94 small-electric-pole 134,84
+e shop/lanes/95 small-electric-pole 134,87
+e shop/lanes/96 small-electric-pole 134,90
+e shop/lanes/97 small-electric-pole 138,71
+e shop/lanes/98 small-electric-pole 138,74
+e shop/lanes/99 small-electric-pole 138,78
+e shop/lanes/100 small-electric-pole 138,81
+e shop/lanes/101 small-electric-pole 138,84
+e shop/lanes/102 small-electric-pole 138,87
+e shop/lanes/103 small-electric-pole 138,90
+e shop/lanes/104 inserter 134,79 W
+e shop/lanes/105 long-handed-inserter 134,80 W
+e shop/lanes/106 inserter 138,79 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"transport-belt","type":"item"}}'
+e shop/lanes/107 inserter 134,82 W
+e shop/lanes/108 long-handed-inserter 134,83 W
+e shop/lanes/109 inserter 138,82 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e shop/lanes/110 inserter 134,85 W
+e shop/lanes/111 long-handed-inserter 134,86 W
+e shop/lanes/112 inserter 138,85 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"inserter","type":"item"}}'
+e shop/lanes/113 inserter 134,88 W
+e shop/lanes/114 long-handed-inserter 134,89 W
+e shop/lanes/115 inserter 138,88 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e shop/winder/m/m assembling-machine-2 124,73 recipe=copper-cable

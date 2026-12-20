@@ -11,9 +11,13 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 Construction releases can now overlap. Shared workshop batches still have timed reservations, which can be changed as measurements improve. The old retry of the same storage chest conversion was removed because its wait can now continue. The temporary copper delivery to a chest later removed was dropped. The research queue refills as earlier technologies finish.
 
-## Belt layout and chest supply
+## Through bus and chest supply
 
-[Plate routes and a possible through bus](Kilnway-routes.svg) shows the current plan above and a concept below. The shared section covers x108–131 at y80–83. Both metals branch to the mall before they reach that section. The copper return heads west on y82, north at x72 and east at y62. The four parallel belts come from two single feeds. Three turn into the steel and equipment district, and the second copper belt stops at x131. The engine shop is a planned tap. The older 2h15 map shows the historical district.
+[Compiled metal district](Kilnway-spine.svg) shows the current plan. Iron, copper and steel run east at y60, y63 and y66. An upstream iron split supplies eight steel furnaces. Ten branches supply the construction mall, circuit pairs, engine line and oil equipment shop. All three belts cross x116–206. The last eight columns are free of taps. Finished equipment goes into local storage. The previous [routing comparison](Kilnway-routes.svg) documents the retired copper return.
+
+From C:/fk/ember with PYTHONPATH=C:/fk run `python -B spine_build.py` to compile the sb_ layouts and `python -B spine_map.py` to check joins and refresh the map. The standalone `python -B spine_check.py` verifies footprints, power coverage from three assumed live connections, smelter outlets, through rows and tap paths to module inputs. It excludes the remote mine port and the intentional inserter replacements. Extend BAYS in spine_build.py, add a native FK shop and its input coordinates in spine_check.py, then include the layouts and power links in kilnway.plan.
+
+The kw_spine102 replay issued twelve strict sb_ pastes at minute 100 covering 1,161 entities. At minutes 101 and 102 the whole base had 2,112 and 1,941 ghosts respectively, with 148 robots and zero idle. The short run checks placement only. The reserve arm swap, material delivery, production rates and later progression remain unverified. The observation script now includes steel and all four bays.
 
 The current plan uses a dedicated steel chest assembler at (-4,6), direct insertion into the storage chest bench at (-4,2), a separate long-arm assembler and direct cable delivery to the green circuit maker. In kw_cases105, three storage chests, three new ports and 12 steel furnaces had been made by 105 minutes. The first steel order was still in progress. This short test does not establish the later output or copper startup.
 

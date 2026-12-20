@@ -1,0 +1,44 @@
+transport-belt 0,0 S
+transport-belt 10,0 S
+transport-belt 0,1 S
+transport-belt 10,1 S
+transport-belt 0,2 S
+transport-belt 10,2 S
+transport-belt 0,3 S
+transport-belt 10,3 S
+transport-belt 0,4 S
+transport-belt 10,4 S
+transport-belt 0,5 S
+transport-belt 10,5 S
+transport-belt 0,6 S
+transport-belt 10,6 S
+transport-belt 0,7 S
+transport-belt 10,7 S
+transport-belt 0,8 S
+transport-belt 10,8 S
+transport-belt 0,9 S
+transport-belt 10,9 S
+transport-belt 0,10 S
+transport-belt 10,10 S
+inserter 1,3 W
+inserter 9,3 E
+inserter 9,2 E
+inserter 5,2 E
+inserter 5,3 E
+inserter 5,4 E
+small-electric-pole 1,4
+small-electric-pole 9,4
+small-electric-pole 5,5
+inserter 3,5 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+inserter 1,9 W
+inserter 9,9 E
+inserter 9,8 E
+inserter 5,8 E
+inserter 5,9 E
+inserter 5,10 E
+small-electric-pole 1,10
+small-electric-pole 9,10
+small-electric-pole 5,11
+inserter 3,11 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+small-electric-pole 5,1
+small-electric-pole 5,7

@@ -1,0 +1,112 @@
+"""Check spatial joins across compiled layouts. Does not assume ghosts are built."""
+from pathlib import Path
+from math import dist
+import re
+from fk.api import Catalog, read_layout
+from spine_build import BAYS, ROWS
+
+def verify():
+    plan=Path('kilnway.plan').read_text()
+    cat=Catalog.load()
+    names='gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly kw_polyfeed'.split()
+    names+=re.findall(r'paste (sb_\w+)\.fkp',plan)
+    names.remove('sb_reserve') # intentional arm replacements
+    ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(\d+)',plan)]
+    cells={}
+    parts=[]
+    poles=set()
+    wires=[]
+    loads=[]
+    def add(name,layout,dx=0,dy=0):
+        def xy(e):
+            x,y=e.piece.xy(layout.node)
+            return x+dx,y+dy
+        for e in layout.entities.values():
+            pos=xy(e)
+            footprint={(x+dx,y+dy) for x,y in layout.cells(cat,e)}
+            row=(name,e.name,pos,e.piece.dir(layout.node) or 0,dict(e.attrs),footprint)
+            parts.append(row)
+            for p in footprint:
+                if p in cells:raise ValueError(('collision',p,cells[p][:3],row[:3]))
+                cells[p]=row
+            if e.name=='small-electric-pole':poles.add(pos)
+            if e.name in ('roboport','oil-refinery','chemical-plant','pumpjack','electric-mining-drill') or 'inserter' in e.name or 'assembling-machine' in e.name:
+                loads.append((pos,name,footprint))
+        for w in layout.wires:
+            if w.colour=='copper': wires.append(tuple(xy(layout.entities[k]) for k in (w.a,w.b)))
+    for name in names:
+        if name+'.fkp' not in plan:raise ValueError(name)
+        add(name,read_layout(name+'.fkp'))
+    for x,y in ports:
+        if x<210:add('relay',read_layout('kw_port.fkp'),x,y)
+    for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',plan):
+        p,q=(int(a),int(b)),(int(c),int(d))
+        if p in poles and q in poles:wires.append((p,q))
+    # Attachment points on the existing mine and starter power networks.
+    live={(79,21),(82,44),(43,56)}
+    for p,q in wires:
+        if dist(p,q)>7.5:raise ValueError(('pole spacing',p,q))
+    for _ in range(len(poles)):
+        old=len(live)
+        for p,q in wires:
+            if p in live or q in live:live.update([p,q])
+        if len(live)==old:break
+    coverage={(x+i,y+j) for x,y in live for i in range(-2,3) for j in range(-2,3)}
+    for pos,name,footprint in loads:
+        if not footprint&coverage:raise ValueError(('unpowered',pos,name))
+    def direction(p,d):
+        _,kind,_,rot,_,_=cells[p]
+        if kind not in ('transport-belt','underground-belt','splitter') or rot!=d:
+            raise ValueError(('belt',p,d,kind,rot))
+    for x,source,y,entry,exit_y in [(90,57,60,None,None),(105,45,63,59,61),(114,48,66,59,64)]:
+        for k in range(source,y):
+            if entry and entry<k<exit_y:continue
+            direction((x,k),8)
+            if k in (entry,exit_y):
+                assert cells[x,k][4]['ug']==('in' if k==entry else 'out')
+        for k in range(x,116):direction((k,y),4)
+    assert cells[111,60][1]=='splitter' and (111,59) in cells[111,60][-1]
+    for y in range(33,60):direction((112,y),0)
+    for x in range(112,119):direction((x,32),4)
+    for x in range(111,120):direction((x,26),4)
+    for y in range(26,32):direction((120,y),8)
+    direction((120,32),12)
+    direction((119,32),8)
+    direction((119,33),8)
+    end=BAYS[-1][2]
+    for material,y in ROWS.items():
+        for x in range(116,end+1):direction((x,y),4)
+    # Follow each branch from the lower splitter output to its module port.
+    inputs={118:(119,73),132:(132,69),144:(144,68),154:(154,68),
+            160:(161,68),158:(165,74),176:(178,69),179:(179,69),193:(193,69),196:(192,98)}
+    checked=set()
+    for name,lo,hi,taps in BAYS:
+        for material,drops in taps.items():
+            for x in drops:
+                y=ROWS[material]
+                splitter=cells[x-1,y]
+                if splitter[1]!='splitter' or (x-1,y+1) not in splitter[-1]:raise ValueError(('tap',x,y))
+                p=x,y+1
+                seen=set()
+                while p!=inputs[x]:
+                    if p in seen:raise ValueError(('cycle',p))
+                    seen.add(p)
+                    _,kind,_,rot,attrs,_=cells[p]
+                    direction(p,rot)
+                    dx,dy={0:(0,-1),4:(1,0),8:(0,1),12:(-1,0)}[rot]
+                    if kind=='underground-belt' and attrs['ug']=='in':
+                        for n in range(1,6):
+                            q=p[0]+n*dx,p[1]+n*dy
+                            if q in cells and cells[q][1]=='underground-belt' and cells[q][3]==rot:
+                                if cells[q][4]['ug']!='out':raise ValueError(('pair',p,q))
+                                p=q
+                                break
+                        else:raise ValueError(('no exit',p))
+                    else:p=p[0]+dx,p[1]+dy
+                if cells[p][0]!='sb_'+name:raise ValueError(('input',p))
+                checked.add(x)
+    if checked!=set(inputs):raise ValueError(checked)
+    print('Corridor',116,end,'through rows',len(ROWS),'branch paths',len(checked),'powered loads',len(loads))
+    return parts
+
+if __name__=='__main__':verify()

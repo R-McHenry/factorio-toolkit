@@ -1,0 +1,2 @@
+import FluidShop from "kilnway_oil.fk"
+shop = FluidShop @(194,98,rot 2)

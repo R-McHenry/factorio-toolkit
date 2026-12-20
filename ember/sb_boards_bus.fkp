@@ -1,0 +1,50 @@
+fkp 3 sb_boards_bus
+inst parts literal origin 0,0 rot 0
+e parts/1 splitter 143,61 E
+e parts/2 transport-belt 144,60 E
+e parts/3 transport-belt 145,60 E
+e parts/4 transport-belt 146,60 E
+e parts/5 transport-belt 147,60 E
+e parts/6 transport-belt 148,60 E
+e parts/7 transport-belt 149,60 E
+e parts/8 transport-belt 150,60 E
+e parts/9 transport-belt 151,60 E
+e parts/10 transport-belt 152,60 E
+e parts/11 transport-belt 153,60 E
+e parts/12 transport-belt 154,60 E
+e parts/13 transport-belt 155,60 E
+e parts/14 transport-belt 156,60 E
+e parts/15 transport-belt 144,61 S
+e parts/16 underground-belt 144,62 S ug=in
+e parts/17 underground-belt 144,67 S ug=out
+e parts/18 transport-belt 143,63 E
+e parts/19 transport-belt 144,63 E
+e parts/20 transport-belt 145,63 E
+e parts/21 transport-belt 146,63 E
+e parts/22 transport-belt 147,63 E
+e parts/23 transport-belt 148,63 E
+e parts/24 transport-belt 149,63 E
+e parts/25 transport-belt 150,63 E
+e parts/26 transport-belt 151,63 E
+e parts/27 transport-belt 152,63 E
+e parts/28 splitter 153,64 E
+e parts/29 transport-belt 154,63 E
+e parts/30 transport-belt 155,63 E
+e parts/31 transport-belt 156,63 E
+e parts/32 transport-belt 154,64 S
+e parts/33 underground-belt 154,65 S ug=in
+e parts/34 underground-belt 154,67 S ug=out
+e parts/35 transport-belt 143,66 E
+e parts/36 transport-belt 144,66 E
+e parts/37 transport-belt 145,66 E
+e parts/38 transport-belt 146,66 E
+e parts/39 transport-belt 147,66 E
+e parts/40 transport-belt 148,66 E
+e parts/41 transport-belt 149,66 E
+e parts/42 transport-belt 150,66 E
+e parts/43 transport-belt 151,66 E
+e parts/44 transport-belt 152,66 E
+e parts/45 transport-belt 153,66 E
+e parts/46 transport-belt 154,66 E
+e parts/47 transport-belt 155,66 E
+e parts/48 transport-belt 156,66 E

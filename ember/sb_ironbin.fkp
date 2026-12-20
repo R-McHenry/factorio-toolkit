@@ -1,0 +1,5 @@
+fkp 3 sb_ironbin
+inst buffer literal origin 0,0 rot 0
+e buffer/1 storage-chest 96,58
+e buffer/2 small-electric-pole 97,58
+e buffer/3 inserter 96,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"iron-plate","type":"item"}}'

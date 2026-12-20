@@ -1,0 +1,48 @@
+splitter 143,61 E
+transport-belt 144,60 E
+transport-belt 145,60 E
+transport-belt 146,60 E
+transport-belt 147,60 E
+transport-belt 148,60 E
+transport-belt 149,60 E
+transport-belt 150,60 E
+transport-belt 151,60 E
+transport-belt 152,60 E
+transport-belt 153,60 E
+transport-belt 154,60 E
+transport-belt 155,60 E
+transport-belt 156,60 E
+transport-belt 144,61 S
+underground-belt 144,62 S ug=in
+underground-belt 144,67 S ug=out
+transport-belt 143,63 E
+transport-belt 144,63 E
+transport-belt 145,63 E
+transport-belt 146,63 E
+transport-belt 147,63 E
+transport-belt 148,63 E
+transport-belt 149,63 E
+transport-belt 150,63 E
+transport-belt 151,63 E
+transport-belt 152,63 E
+splitter 153,64 E
+transport-belt 154,63 E
+transport-belt 155,63 E
+transport-belt 156,63 E
+transport-belt 154,64 S
+underground-belt 154,65 S ug=in
+underground-belt 154,67 S ug=out
+transport-belt 143,66 E
+transport-belt 144,66 E
+transport-belt 145,66 E
+transport-belt 146,66 E
+transport-belt 147,66 E
+transport-belt 148,66 E
+transport-belt 149,66 E
+transport-belt 150,66 E
+transport-belt 151,66 E
+transport-belt 152,66 E
+transport-belt 153,66 E
+transport-belt 154,66 E
+transport-belt 155,66 E
+transport-belt 156,66 E

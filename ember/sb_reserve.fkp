@@ -1,0 +1,7 @@
+fkp 3 sb_reserve
+inst reserve literal origin 0,0 rot 0
+e reserve/1 inserter 30,29 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit"}]' logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"electronic-circuit","type":"item"}}' use_filters=true
+e reserve/2 inserter 138,82 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e reserve/3 inserter 138,85 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"inserter","type":"item"}}'
+e reserve/4 inserter 138,88 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e reserve/5 inserter 187,74 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe","type":"item"}}'

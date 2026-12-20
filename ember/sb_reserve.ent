@@ -1,0 +1,5 @@
+inserter 30,29 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"electronic-circuit","type":"item"}}' filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true
+inserter 138,82 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+inserter 138,85 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"inserter","type":"item"}}'
+inserter 138,88 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+inserter 187,74 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe","type":"item"}}'

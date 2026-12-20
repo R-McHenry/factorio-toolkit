@@ -1,0 +1,3 @@
+import SmeltCell from "rows.fk"
+row = Stack<cell=SmeltCell,entity=steel-furnace,recipe=steel-plate,ore=iron-plate,fuel=coal,out=steel-plate,n=8,along=p_out> @(116,34,rot 1)
+feed = Literal<file="sb_head.ent"> @(0,0)

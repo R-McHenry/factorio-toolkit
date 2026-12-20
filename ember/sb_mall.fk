@@ -1,0 +1,2 @@
+import ExtendedShop from "kilnway_plus.fk"
+shop = ExtendedShop @(132,69)

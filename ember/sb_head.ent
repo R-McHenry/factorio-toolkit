@@ -1,0 +1,144 @@
+transport-belt 90,58 S
+transport-belt 90,59 S
+transport-belt 90,60 E
+transport-belt 91,60 E
+transport-belt 92,60 E
+transport-belt 93,60 E
+transport-belt 94,60 E
+transport-belt 95,60 E
+transport-belt 96,60 E
+transport-belt 97,60 E
+transport-belt 98,60 E
+transport-belt 99,60 E
+transport-belt 100,60 E
+transport-belt 101,60 E
+transport-belt 102,60 E
+transport-belt 103,60 E
+transport-belt 104,60 E
+transport-belt 105,60 E
+transport-belt 106,60 E
+transport-belt 107,60 E
+transport-belt 108,60 E
+transport-belt 109,60 E
+transport-belt 110,60 E
+splitter 111,60 E
+transport-belt 112,60 E
+transport-belt 113,60 E
+transport-belt 114,60 E
+transport-belt 115,60 E
+transport-belt 105,46 S
+transport-belt 105,47 S
+transport-belt 105,48 S
+transport-belt 105,49 S
+transport-belt 105,50 S
+transport-belt 105,51 S
+transport-belt 105,52 S
+transport-belt 105,53 S
+transport-belt 105,54 S
+transport-belt 105,55 S
+transport-belt 105,56 S
+transport-belt 105,57 S
+transport-belt 105,58 S
+underground-belt 105,59 S ug=in
+underground-belt 105,61 S ug=out
+transport-belt 105,62 S
+transport-belt 105,63 E
+transport-belt 106,63 E
+transport-belt 107,63 E
+transport-belt 108,63 E
+transport-belt 109,63 E
+transport-belt 110,63 E
+transport-belt 111,63 E
+transport-belt 112,63 E
+transport-belt 113,63 E
+transport-belt 114,63 E
+transport-belt 115,63 E
+transport-belt 112,33 N
+transport-belt 112,34 N
+transport-belt 112,35 N
+transport-belt 112,36 N
+transport-belt 112,37 N
+transport-belt 112,38 N
+transport-belt 112,39 N
+transport-belt 112,40 N
+transport-belt 112,41 N
+transport-belt 112,42 N
+transport-belt 112,43 N
+transport-belt 112,44 N
+transport-belt 112,45 N
+transport-belt 112,46 N
+transport-belt 112,47 N
+transport-belt 112,48 N
+transport-belt 112,49 N
+transport-belt 112,50 N
+transport-belt 112,51 N
+transport-belt 112,52 N
+transport-belt 112,53 N
+transport-belt 112,54 N
+transport-belt 112,55 N
+transport-belt 112,56 N
+transport-belt 112,57 N
+transport-belt 112,58 N
+transport-belt 112,59 N
+transport-belt 112,32 E
+transport-belt 113,32 E
+transport-belt 114,32 E
+transport-belt 115,32 E
+transport-belt 116,32 E
+transport-belt 117,32 E
+transport-belt 118,32 E
+transport-belt 119,32 S
+transport-belt 112,26 E
+transport-belt 113,26 E
+transport-belt 114,26 E
+transport-belt 115,26 E
+transport-belt 116,26 E
+transport-belt 117,26 E
+transport-belt 118,26 E
+transport-belt 119,26 E
+transport-belt 120,26 S
+transport-belt 120,27 S
+transport-belt 120,28 S
+transport-belt 120,29 S
+transport-belt 120,30 S
+transport-belt 120,31 S
+transport-belt 120,32 W
+small-electric-pole 115,34
+small-electric-pole 118,34
+small-electric-pole 115,36
+small-electric-pole 118,36
+small-electric-pole 115,38
+small-electric-pole 118,38
+small-electric-pole 115,40
+small-electric-pole 118,40
+small-electric-pole 115,42
+small-electric-pole 118,42
+small-electric-pole 115,44
+small-electric-pole 118,44
+small-electric-pole 115,46
+small-electric-pole 118,46
+small-electric-pole 115,48
+small-electric-pole 118,48
+transport-belt 114,49 S
+transport-belt 114,50 S
+transport-belt 114,51 S
+transport-belt 114,52 S
+transport-belt 114,53 S
+transport-belt 114,54 S
+transport-belt 114,55 S
+transport-belt 114,56 S
+transport-belt 114,57 S
+transport-belt 114,58 S
+underground-belt 114,59 S ug=in
+underground-belt 114,64 S ug=out
+transport-belt 114,65 S
+transport-belt 114,66 E
+transport-belt 115,66 E
+small-electric-pole 123,27
+small-electric-pole 123,33
+small-electric-pole 123,39
+small-electric-pole 123,45
+small-electric-pole 123,51
+small-electric-pole 123,57
+small-electric-pole 118,53
+small-electric-pole 119,57

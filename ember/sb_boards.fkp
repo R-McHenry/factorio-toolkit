@@ -1,0 +1,78 @@
+fkp 3 sb_boards
+inst boards module origin 144,68 rot 0 box 0,0,10,12
+inst boards/a module origin 151,71 rot 0 box -1,-1,1,1
+inst boards/a/m literal origin 151,71 rot 0
+inst boards/b module origin 151,77 rot 0 box -1,-1,1,1
+inst boards/b/m literal origin 151,77 rot 0
+inst boards/binA module origin 147,74 rot 0 box 0,0,0,0
+inst boards/binA/m literal origin 147,74 rot 0
+inst boards/binB module origin 147,80 rot 0 box 0,0,0,0
+inst boards/binB/m literal origin 147,80 rot 0
+inst boards/greenA module origin 147,71 rot 0 box -1,-1,1,1
+inst boards/greenA/m literal origin 147,71 rot 0
+inst boards/greenB module origin 147,77 rot 0 box -1,-1,1,1
+inst boards/greenB/m literal origin 147,77 rot 0
+inst boards/lanes literal origin 144,68 rot 0
+net boards/resultA
+net boards/resultB
+net boards/sheet
+net boards/winding
+net boards/wireA
+net boards/wireB
+w 0 copper boards/lanes/29 boards/lanes/31
+w 0 copper boards/lanes/30 boards/lanes/31
+w 0 copper boards/lanes/31 boards/lanes/43
+w 0 copper boards/lanes/31 boards/lanes/44
+w 0 copper boards/lanes/39 boards/lanes/41
+w 0 copper boards/lanes/40 boards/lanes/41
+w 0 copper boards/lanes/41 boards/lanes/44
+e boards/a/m/m assembling-machine-2 151,71 recipe=copper-cable
+e boards/b/m/m assembling-machine-2 151,77 recipe=copper-cable
+e boards/binA/m/m storage-chest 147,74
+e boards/binB/m/m storage-chest 147,80
+e boards/greenA/m/m assembling-machine-2 147,71 recipe=electronic-circuit
+e boards/greenB/m/m assembling-machine-2 147,77 recipe=electronic-circuit
+e boards/lanes/1 transport-belt 144,68 S
+e boards/lanes/2 transport-belt 154,68 S
+e boards/lanes/3 transport-belt 144,69 S
+e boards/lanes/4 transport-belt 154,69 S
+e boards/lanes/5 transport-belt 144,70 S
+e boards/lanes/6 transport-belt 154,70 S
+e boards/lanes/7 transport-belt 144,71 S
+e boards/lanes/8 transport-belt 154,71 S
+e boards/lanes/9 transport-belt 144,72 S
+e boards/lanes/10 transport-belt 154,72 S
+e boards/lanes/11 transport-belt 144,73 S
+e boards/lanes/12 transport-belt 154,73 S
+e boards/lanes/13 transport-belt 144,74 S
+e boards/lanes/14 transport-belt 154,74 S
+e boards/lanes/15 transport-belt 144,75 S
+e boards/lanes/16 transport-belt 154,75 S
+e boards/lanes/17 transport-belt 144,76 S
+e boards/lanes/18 transport-belt 154,76 S
+e boards/lanes/19 transport-belt 144,77 S
+e boards/lanes/20 transport-belt 154,77 S
+e boards/lanes/21 transport-belt 144,78 S
+e boards/lanes/22 transport-belt 154,78 S
+e boards/lanes/23 inserter 145,71 W
+e boards/lanes/24 inserter 153,71 E
+e boards/lanes/25 inserter 153,70 E
+e boards/lanes/26 inserter 149,70 E
+e boards/lanes/27 inserter 149,71 E
+e boards/lanes/28 inserter 149,72 E
+e boards/lanes/29 small-electric-pole 145,72
+e boards/lanes/30 small-electric-pole 153,72
+e boards/lanes/31 small-electric-pole 149,73
+e boards/lanes/32 inserter 147,73 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e boards/lanes/33 inserter 145,77 W
+e boards/lanes/34 inserter 153,77 E
+e boards/lanes/35 inserter 153,76 E
+e boards/lanes/36 inserter 149,76 E
+e boards/lanes/37 inserter 149,77 E
+e boards/lanes/38 inserter 149,78 E
+e boards/lanes/39 small-electric-pole 145,78
+e boards/lanes/40 small-electric-pole 153,78
+e boards/lanes/41 small-electric-pole 149,79
+e boards/lanes/42 inserter 147,79 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e boards/lanes/43 small-electric-pole 149,69
+e boards/lanes/44 small-electric-pole 149,75
