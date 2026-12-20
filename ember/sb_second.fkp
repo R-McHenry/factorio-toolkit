@@ -188,181 +188,189 @@ net iron/mate4.7
 net iron/mate4.8
 net iron/mate4.9
 net iron/mate4.10
-w 0 copper feed/47 feed/48
-w 0 copper feed/47 feed/54
-w 0 copper feed/48 feed/49
-w 0 copper feed/48 feed/55
-w 0 copper feed/49 feed/50
-w 0 copper feed/49 feed/56
-w 0 copper feed/50 feed/51
-w 0 copper feed/50 feed/57
-w 0 copper feed/51 feed/52
-w 0 copper feed/51 feed/58
-w 0 copper feed/52 feed/53
-w 0 copper feed/52 feed/59
-w 0 copper feed/54 feed/61
+w 0 copper feed/55 feed/56
 w 0 copper feed/55 feed/62
+w 0 copper feed/56 feed/57
 w 0 copper feed/56 feed/63
+w 0 copper feed/57 feed/58
 w 0 copper feed/57 feed/64
+w 0 copper feed/58 feed/59
 w 0 copper feed/58 feed/65
 w 0 copper feed/59 feed/60
 w 0 copper feed/59 feed/66
+w 0 copper feed/60 feed/61
 w 0 copper feed/60 feed/67
-w 0 copper feed/61 feed/68
 w 0 copper feed/62 feed/69
 w 0 copper feed/63 feed/70
 w 0 copper feed/64 feed/71
 w 0 copper feed/65 feed/72
 w 0 copper feed/66 feed/73
-w 0 copper feed/73 feed/74
-e feed/1 transport-belt 133,26 S
-e feed/2 transport-belt 133,27 S
-e feed/3 transport-belt 133,28 S
-e feed/4 transport-belt 133,29 S
-e feed/5 transport-belt 133,30 S
-e feed/6 splitter 133,31 S
-e feed/7 transport-belt 129,32 W
-e feed/8 transport-belt 130,32 W
-e feed/9 transport-belt 131,32 W
-e feed/10 transport-belt 132,32 W
-e feed/11 transport-belt 133,32 W
-e feed/12 transport-belt 134,32 E
-e feed/13 transport-belt 135,32 E
-e feed/14 transport-belt 136,32 E
-e feed/15 transport-belt 137,32 E
-e feed/16 transport-belt 128,32 S
-e feed/17 transport-belt 128,33 S
-e feed/18 transport-belt 138,32 S
-e feed/19 transport-belt 138,33 S
-e feed/20 splitter 125,27 E
-e feed/21 transport-belt 126,27 E
-e feed/22 transport-belt 127,27 S
-e feed/23 transport-belt 127,28 S
-e feed/24 transport-belt 127,29 S
-e feed/25 transport-belt 127,30 S
-e feed/26 transport-belt 127,31 S
-e feed/27 transport-belt 127,32 E
-e feed/28 transport-belt 126,26 E
-e feed/29 transport-belt 127,26 E
-e feed/30 transport-belt 128,26 E
-e feed/31 transport-belt 129,26 E
-e feed/32 transport-belt 130,26 E
-e feed/33 transport-belt 131,26 E
-e feed/34 underground-belt 132,26 E ug=in
-e feed/35 underground-belt 134,26 E ug=out
-e feed/36 transport-belt 135,26 E
-e feed/37 transport-belt 136,26 E
-e feed/38 transport-belt 137,26 E
-e feed/39 transport-belt 138,26 E
-e feed/40 transport-belt 139,26 S
-e feed/41 transport-belt 139,27 S
-e feed/42 transport-belt 139,28 S
-e feed/43 transport-belt 139,29 S
-e feed/44 transport-belt 139,30 S
-e feed/45 transport-belt 139,31 S
-e feed/46 transport-belt 139,32 W
-e feed/47 small-electric-pole 129,34
-e feed/48 small-electric-pole 129,38
-e feed/49 small-electric-pole 129,42
-e feed/50 small-electric-pole 129,46
-e feed/51 small-electric-pole 129,50
-e feed/52 small-electric-pole 129,54
-e feed/53 small-electric-pole 129,56
-e feed/54 small-electric-pole 132,34
-e feed/55 small-electric-pole 132,38
-e feed/56 small-electric-pole 132,42
-e feed/57 small-electric-pole 132,46
-e feed/58 small-electric-pole 132,50
-e feed/59 small-electric-pole 132,54
-e feed/60 small-electric-pole 132,56
-e feed/61 small-electric-pole 134,34
-e feed/62 small-electric-pole 134,38
-e feed/63 small-electric-pole 134,42
-e feed/64 small-electric-pole 134,46
-e feed/65 small-electric-pole 134,50
-e feed/66 small-electric-pole 134,54
-e feed/67 small-electric-pole 134,56
-e feed/68 small-electric-pole 137,34
-e feed/69 small-electric-pole 137,38
-e feed/70 small-electric-pole 137,42
-e feed/71 small-electric-pole 137,46
-e feed/72 small-electric-pole 137,50
-e feed/73 small-electric-pole 137,54
-e feed/74 small-electric-pole 137,56
-e feed/75 transport-belt 133,58 S
-e feed/76 transport-belt 133,59 E
-e feed/77 transport-belt 134,59 E
-e feed/78 transport-belt 135,59 E
-e feed/79 transport-belt 136,59 E
-e feed/80 transport-belt 137,59 E
-e feed/81 transport-belt 138,59 E
-e feed/82 transport-belt 140,59 E
-e feed/83 transport-belt 141,59 E
-e feed/84 transport-belt 142,59 E
-e feed/85 transport-belt 143,59 E
-e feed/86 transport-belt 144,59 E
-e feed/87 transport-belt 145,59 E
-e feed/88 transport-belt 146,59 E
-e feed/89 transport-belt 147,59 E
-e feed/90 transport-belt 148,59 E
-e feed/91 transport-belt 149,59 E
-e feed/92 transport-belt 150,59 E
-e feed/93 transport-belt 151,59 E
-e feed/94 transport-belt 152,59 E
-e feed/95 transport-belt 153,59 E
-e feed/96 transport-belt 154,59 E
-e feed/97 transport-belt 155,59 E
-e feed/98 transport-belt 156,59 E
-e feed/99 transport-belt 157,59 E
-e feed/100 transport-belt 158,59 E
-e feed/101 transport-belt 159,59 E
-e feed/102 transport-belt 160,59 E
-e feed/103 transport-belt 161,59 E
-e feed/104 transport-belt 162,59 E
-e feed/105 transport-belt 163,59 E
-e feed/106 transport-belt 164,59 E
-e feed/107 transport-belt 165,59 E
-e feed/108 transport-belt 166,59 E
-e feed/109 transport-belt 167,59 E
-e feed/110 transport-belt 168,59 E
-e feed/111 transport-belt 169,59 E
-e feed/112 transport-belt 170,59 E
-e feed/113 transport-belt 171,59 E
-e feed/114 transport-belt 172,59 E
-e feed/115 transport-belt 173,59 E
-e feed/116 transport-belt 174,59 E
-e feed/117 transport-belt 175,59 E
-e feed/118 transport-belt 176,59 E
-e feed/119 transport-belt 177,59 E
-e feed/120 transport-belt 178,59 E
-e feed/121 transport-belt 179,59 E
-e feed/122 transport-belt 180,59 E
-e feed/123 transport-belt 181,59 E
-e feed/124 transport-belt 182,59 E
-e feed/125 transport-belt 183,59 E
-e feed/126 transport-belt 184,59 E
-e feed/127 transport-belt 185,59 E
-e feed/128 transport-belt 186,59 E
-e feed/129 transport-belt 187,59 E
-e feed/130 transport-belt 188,59 E
-e feed/131 transport-belt 189,59 E
-e feed/132 transport-belt 190,59 E
-e feed/133 transport-belt 191,59 E
-e feed/134 transport-belt 192,59 E
-e feed/135 transport-belt 193,59 E
-e feed/136 transport-belt 194,59 E
-e feed/137 transport-belt 195,59 E
-e feed/138 transport-belt 196,59 E
-e feed/139 transport-belt 197,59 E
-e feed/140 transport-belt 198,59 E
-e feed/141 transport-belt 199,59 E
-e feed/142 transport-belt 200,59 E
-e feed/143 transport-belt 201,59 E
-e feed/144 transport-belt 202,59 E
-e feed/145 transport-belt 203,59 E
-e feed/146 transport-belt 204,59 E
-e feed/147 transport-belt 205,59 E
-e feed/148 transport-belt 206,59 E
+w 0 copper feed/67 feed/68
+w 0 copper feed/67 feed/74
+w 0 copper feed/68 feed/75
+w 0 copper feed/69 feed/76
+w 0 copper feed/70 feed/77
+w 0 copper feed/71 feed/78
+w 0 copper feed/72 feed/79
+w 0 copper feed/73 feed/80
+w 0 copper feed/74 feed/81
+w 0 copper feed/81 feed/82
+e feed/1 transport-belt 118,25 E
+e feed/2 transport-belt 119,25 E
+e feed/3 transport-belt 120,25 E
+e feed/4 transport-belt 121,25 E
+e feed/5 transport-belt 122,25 E
+e feed/6 transport-belt 123,25 E
+e feed/7 transport-belt 124,25 S
+e feed/8 transport-belt 124,26 E
+e feed/9 transport-belt 133,26 S
+e feed/10 transport-belt 133,27 S
+e feed/11 transport-belt 133,28 S
+e feed/12 transport-belt 133,29 S
+e feed/13 transport-belt 133,30 S
+e feed/14 splitter 133,31 S
+e feed/15 transport-belt 129,32 W
+e feed/16 transport-belt 130,32 W
+e feed/17 transport-belt 131,32 W
+e feed/18 transport-belt 132,32 W
+e feed/19 transport-belt 133,32 W
+e feed/20 transport-belt 134,32 E
+e feed/21 transport-belt 135,32 E
+e feed/22 transport-belt 136,32 E
+e feed/23 transport-belt 137,32 E
+e feed/24 transport-belt 128,32 S
+e feed/25 transport-belt 128,33 S
+e feed/26 transport-belt 138,32 S
+e feed/27 transport-belt 138,33 S
+e feed/28 splitter 125,27 E
+e feed/29 transport-belt 126,27 E
+e feed/30 transport-belt 127,27 S
+e feed/31 transport-belt 127,28 S
+e feed/32 transport-belt 127,29 S
+e feed/33 transport-belt 127,30 S
+e feed/34 transport-belt 127,31 S
+e feed/35 transport-belt 127,32 E
+e feed/36 transport-belt 126,26 E
+e feed/37 transport-belt 127,26 E
+e feed/38 transport-belt 128,26 E
+e feed/39 transport-belt 129,26 E
+e feed/40 transport-belt 130,26 E
+e feed/41 transport-belt 131,26 E
+e feed/42 underground-belt 132,26 E ug=in
+e feed/43 underground-belt 134,26 E ug=out
+e feed/44 transport-belt 135,26 E
+e feed/45 transport-belt 136,26 E
+e feed/46 transport-belt 137,26 E
+e feed/47 transport-belt 138,26 E
+e feed/48 transport-belt 139,26 S
+e feed/49 transport-belt 139,27 S
+e feed/50 transport-belt 139,28 S
+e feed/51 transport-belt 139,29 S
+e feed/52 transport-belt 139,30 S
+e feed/53 transport-belt 139,31 S
+e feed/54 transport-belt 139,32 W
+e feed/55 small-electric-pole 129,34
+e feed/56 small-electric-pole 129,38
+e feed/57 small-electric-pole 129,42
+e feed/58 small-electric-pole 129,46
+e feed/59 small-electric-pole 129,50
+e feed/60 small-electric-pole 129,54
+e feed/61 small-electric-pole 129,56
+e feed/62 small-electric-pole 132,34
+e feed/63 small-electric-pole 132,38
+e feed/64 small-electric-pole 132,42
+e feed/65 small-electric-pole 132,46
+e feed/66 small-electric-pole 132,50
+e feed/67 small-electric-pole 132,54
+e feed/68 small-electric-pole 132,56
+e feed/69 small-electric-pole 134,34
+e feed/70 small-electric-pole 134,38
+e feed/71 small-electric-pole 134,42
+e feed/72 small-electric-pole 134,46
+e feed/73 small-electric-pole 134,50
+e feed/74 small-electric-pole 134,54
+e feed/75 small-electric-pole 134,56
+e feed/76 small-electric-pole 137,34
+e feed/77 small-electric-pole 137,38
+e feed/78 small-electric-pole 137,42
+e feed/79 small-electric-pole 137,46
+e feed/80 small-electric-pole 137,50
+e feed/81 small-electric-pole 137,54
+e feed/82 small-electric-pole 137,56
+e feed/83 transport-belt 133,58 S
+e feed/84 transport-belt 133,59 E
+e feed/85 transport-belt 134,59 E
+e feed/86 transport-belt 135,59 E
+e feed/87 transport-belt 136,59 E
+e feed/88 transport-belt 137,59 E
+e feed/89 transport-belt 138,59 E
+e feed/90 transport-belt 140,59 E
+e feed/91 transport-belt 141,59 E
+e feed/92 transport-belt 142,59 E
+e feed/93 transport-belt 143,59 E
+e feed/94 transport-belt 144,59 E
+e feed/95 transport-belt 145,59 E
+e feed/96 transport-belt 146,59 E
+e feed/97 transport-belt 147,59 E
+e feed/98 transport-belt 148,59 E
+e feed/99 transport-belt 149,59 E
+e feed/100 transport-belt 150,59 E
+e feed/101 transport-belt 151,59 E
+e feed/102 transport-belt 152,59 E
+e feed/103 transport-belt 153,59 E
+e feed/104 transport-belt 154,59 E
+e feed/105 transport-belt 155,59 E
+e feed/106 transport-belt 156,59 E
+e feed/107 transport-belt 157,59 E
+e feed/108 transport-belt 158,59 E
+e feed/109 transport-belt 159,59 E
+e feed/110 transport-belt 160,59 E
+e feed/111 transport-belt 161,59 E
+e feed/112 transport-belt 162,59 E
+e feed/113 transport-belt 163,59 E
+e feed/114 transport-belt 164,59 E
+e feed/115 transport-belt 165,59 E
+e feed/116 transport-belt 166,59 E
+e feed/117 transport-belt 167,59 E
+e feed/118 transport-belt 168,59 E
+e feed/119 transport-belt 169,59 E
+e feed/120 transport-belt 170,59 E
+e feed/121 transport-belt 171,59 E
+e feed/122 transport-belt 172,59 E
+e feed/123 transport-belt 173,59 E
+e feed/124 transport-belt 174,59 E
+e feed/125 transport-belt 175,59 E
+e feed/126 transport-belt 176,59 E
+e feed/127 transport-belt 177,59 E
+e feed/128 transport-belt 178,59 E
+e feed/129 transport-belt 179,59 E
+e feed/130 transport-belt 180,59 E
+e feed/131 transport-belt 181,59 E
+e feed/132 transport-belt 182,59 E
+e feed/133 transport-belt 183,59 E
+e feed/134 transport-belt 184,59 E
+e feed/135 transport-belt 185,59 E
+e feed/136 transport-belt 186,59 E
+e feed/137 transport-belt 187,59 E
+e feed/138 transport-belt 188,59 E
+e feed/139 transport-belt 189,59 E
+e feed/140 transport-belt 190,59 E
+e feed/141 transport-belt 191,59 E
+e feed/142 transport-belt 192,59 E
+e feed/143 transport-belt 193,59 E
+e feed/144 transport-belt 194,59 E
+e feed/145 transport-belt 195,59 E
+e feed/146 transport-belt 196,59 E
+e feed/147 transport-belt 197,59 E
+e feed/148 transport-belt 198,59 E
+e feed/149 transport-belt 199,59 E
+e feed/150 transport-belt 200,59 E
+e feed/151 transport-belt 201,59 E
+e feed/152 transport-belt 202,59 E
+e feed/153 transport-belt 203,59 E
+e feed/154 transport-belt 204,59 E
+e feed/155 transport-belt 205,59 E
+e feed/156 transport-belt 206,59 E
 e iron/0/belts/1 transport-belt 128,34 S
 e iron/0/belts/2 transport-belt 128,35 S
 e iron/0/belts/3 transport-belt 138,34 S

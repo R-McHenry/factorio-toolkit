@@ -314,7 +314,7 @@ from steady50_ninety
 ]
 [
   when done bridge and have transport-belt >= 220
-  coal: paste gt_coal.fkp @0,0 ghosts strict
+  coal: paste sb_coal.fkp @0,0 ghosts strict
   wire @48,44 small-electric-pole @48,39 small-electric-pole copper
   wire @48,39 small-electric-pole @48,33 small-electric-pole copper
   wire @48,33 small-electric-pole @52,28 small-electric-pole copper

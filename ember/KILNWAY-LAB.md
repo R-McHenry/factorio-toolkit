@@ -17,6 +17,28 @@ The integrated test includes the 283-entity bay, 181-entity bus extension, 175-e
 
 Allow both board copies for science plus other consumers. One copy has essentially no surplus for the mall or electric engines. A second copy on shared belts is a capacity assumption. The test measures one. The engine line has roughly 8 engines/min available after blue science, before robot pickup and other uses.
 
+## Ore, fuel and smelting
+
+[sb_metals.py](sb_metals.py) assembles the production layouts in the private oracle, including the two permanent ore splitters. The lab supplies copper ore at 450/min and offers 150 coal/min on a short northbound belt past the pickup at (51,26). The normal test supplies 900 iron ore/min. The mine variant uses the real 32-drill geometry and conveyor to the furnaces with ore under each drill. The expanded test adds a second 900/min iron ore input. All use free power and open output sinks before the bus taps. The extended stack is measured before the x139 merge.
+
+| Test | Warmup | Iron/min after steel | Copper/min | Steel/min |
+|---|---:|---|---|---|
+| Original yellow arm, 44 furnaces | 6 min | 667.5 / 697 / 715 | 225 / 225 / 265.5 | 18.5 / 19.5 / 18 |
+| Fast pickup, 44 furnaces | 6 min | 619.5 / 600 / 600 | 450 / 450 / 450 | 57.5 / 60 / 60 |
+| Fast pickup with eastern mine | 8 min | 598 / 599 / 599 | 450 / 450 / 450 | 60 / 60 / 60 |
+| Fast pickup, both iron stacks | 10 min | 1447 / 1500 / 1500 | 450 / 450 / 450 | 60 / 60 / 60 |
+
+The original arm admitted 54.5 coal/min and left 14 furnaces without fuel at the last reading. The steel row consumed less iron while starved, inflating the original iron figure. With the fast pickup all 44 furnaces were working at the end. The 68-furnace fixture also finished with every furnace working. Coal enters faster during startup to fill the belts and burner inventories. An input allowance is not a measurement of steady fuel burn.
+
+The second ore connection remains a planning assumption. The main plan only builds the first stack and the common fuel takeoff. These tests do not certify the ore remaining on Nauvis, the initial temporary ore bypass, the live coal supply or construction timing.
+
+```powershell
+python -B sb_metals.py --arm inserter
+python -B sb_metals.py
+python -B sb_metals.py --mine --warm 8
+python -B sb_metals.py --double --warm 10
+```
+
 ## Shops
 
 The oracle substitutes steel chests for logistics chests. A powered roboport enables the network-controlled arms, but the oracle removes items at the test demand rates. These are controlled draw tests. The actual network, stock limits, bots, travel times and upstream supply remain outside the test.

@@ -1,0 +1,21 @@
+import Furnace from "machines.fk"
+port ore: in iron-ore @(90,20,n)
+port cu: in copper-ore @(105,20,n)
+port fuel: in coal @(50,30,s)
+port sheet: out iron-plate @(115,60,e)
+port wireMetal: out copper-plate @(115,63,e)
+port alloy: out steel-plate @(115,66,e)
+fe = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(88,35)
+co = Furnace<entity=steel-furnace,recipe=copper-plate,fuel=coal> @(103,35)
+st = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(116,34,rot 1)
+net ironOre: ore -> fe.feed
+net copperOre: cu -> co.feed
+net heat: fuel -> fe.feed, co.feed, st.feed
+net plates: fe.take -> sheet, st.feed
+net copper: co.take -> wireMetal
+net steel: st.take -> alloy
+port moreOre: in iron-ore @(133,26,n)
+port extra: out iron-plate @(138,59,e)
+second = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(131,35)
+net secondOre: moreOre -> second.feed
+net moreIron: second.take -> extra

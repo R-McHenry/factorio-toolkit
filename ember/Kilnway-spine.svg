@@ -21,7 +21,7 @@
 <text x="640" y="196" text-anchor="start" font-size="18" fill="#6ff2a3">y55    Green circuits    /    four buffers feed one belt</text>
 <text x="640" y="226" text-anchor="start" font-size="18" fill="#ff83bf">y57    Engines    /    pickup beside the engine chest</text>
 <text x="640" y="275" text-anchor="start" font-size="18" fill="#82cfff">y59    Second iron belt    /    future stack shown dimmed</text>
-<text x="640" y="303" text-anchor="start" font-size="16" fill="#99b4cd">24 furnaces with separate ore and coal inlets. Join at x139.</text>
+<text x="640" y="303" text-anchor="start" font-size="16" fill="#99b4cd">24 furnaces share coal and need a second ore feed.</text>
 <text x="640" y="352" text-anchor="start" font-size="17" fill="#eacf75">y53    Plastic and sulfur enter at x209 on opposite sides</text>
 <rect x="1150" y="122" width="385" height="252" rx="12" fill="#14263a"/>
 <text x="1172" y="159" text-anchor="start" font-size="22" fill="#ebf4ff">Chemical science   /   30 per min</text>
@@ -38,6 +38,10 @@
 <text x="100" y="117" text-anchor="middle" font-size="15" fill="#82cfff">Iron</text>
 <text x="250" y="117" text-anchor="middle" font-size="15" fill="#ffae63">Copper</text>
 <text x="360" y="117" text-anchor="middle" font-size="15" fill="#c6a0ff">Steel</text>
+<g opacity="1"><title>transport-belt (90, 25)</title>
+<rect x="95" y="124" width="10" height="8" rx="1" fill="#455d75"/>
+<path transform="translate(100 128) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
 <g opacity="1"><title>transport-belt (90, 26)</title>
 <rect x="95" y="134" width="10" height="8" rx="1" fill="#455d75"/>
 <path transform="translate(100 138) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
@@ -1194,6 +1198,10 @@
 <rect x="295" y="204" width="10" height="8" rx="1" fill="#455d75"/>
 <path transform="translate(300 208) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
 </g>
+<g opacity="1"><title>transport-belt (105, 25)</title>
+<rect x="245" y="124" width="10" height="8" rx="1" fill="#455d75"/>
+<path transform="translate(250 128) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
 <g opacity="1"><title>transport-belt (105, 26)</title>
 <rect x="245" y="134" width="10" height="8" rx="1" fill="#455d75"/>
 <path transform="translate(250 138) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
@@ -1558,8 +1566,10 @@
 <g opacity="1"><title>transport-belt (116, 26)</title>
 <rect x="355" y="134" width="10" height="8" rx="1" fill="#455d75"/>
 </g>
-<g opacity="1"><title>transport-belt (117, 26)</title>
+<g opacity="1"><title>splitter (117, 26)</title>
+<rect x="365" y="124" width="10" height="8" rx="1" fill="#455d75"/>
 <rect x="365" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="368" y="125" width="4" height="16" rx="1" fill="#fcffff"/>
 </g>
 <g opacity="1"><title>transport-belt (118, 26)</title>
 <rect x="375" y="134" width="10" height="8" rx="1" fill="#455d75"/>
@@ -8071,6 +8081,32 @@
 <g opacity="1"><title>requester-chest (212, 108)</title>
 <rect x="1316" y="954" width="8" height="8" rx="1" fill="#ffd25a"/>
 </g>
+<g opacity="0.48"><title>transport-belt (118, 25)</title>
+<rect x="375" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+</g>
+<g opacity="0.48"><title>transport-belt (119, 25)</title>
+<rect x="385" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+</g>
+<g opacity="0.48"><title>transport-belt (120, 25)</title>
+<rect x="395" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+<path transform="translate(400 128) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="0.48"><title>transport-belt (121, 25)</title>
+<rect x="405" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+</g>
+<g opacity="0.48"><title>transport-belt (122, 25)</title>
+<rect x="415" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+</g>
+<g opacity="0.48"><title>transport-belt (123, 25)</title>
+<rect x="425" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+</g>
+<g opacity="0.48"><title>transport-belt (124, 25)</title>
+<rect x="435" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>
+<path transform="translate(440 128) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="0.48"><title>transport-belt (124, 26)</title>
+<rect x="435" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
+</g>
 <g opacity="0.48"><title>transport-belt (133, 26)</title>
 <rect x="525" y="134" width="10" height="8" rx="1" fill="#455d75"/>
 <path transform="translate(530 138) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
@@ -8177,26 +8213,26 @@
 <rect x="465" y="194" width="10" height="8" rx="1" fill="#455d75"/>
 </g>
 <g opacity="0.48"><title>transport-belt (126, 26)</title>
-<rect x="455" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="455" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 </g>
 <g opacity="0.48"><title>transport-belt (127, 26)</title>
-<rect x="465" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="465" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 </g>
 <g opacity="0.48"><title>transport-belt (128, 26)</title>
-<rect x="475" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="475" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 </g>
 <g opacity="0.48"><title>transport-belt (129, 26)</title>
-<rect x="485" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="485" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 </g>
 <g opacity="0.48"><title>transport-belt (130, 26)</title>
-<rect x="495" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="495" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 <path transform="translate(500 138) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
 </g>
 <g opacity="0.48"><title>transport-belt (131, 26)</title>
-<rect x="505" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="505" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 </g>
 <g opacity="0.48"><title>underground-belt (132, 26)</title>
-<rect x="515" y="134" width="10" height="8" rx="1" fill="#455d75"/>
+<rect x="515" y="134" width="10" height="8" rx="1" fill="#93a6b8"/>
 <rect x="517" y="136" width="6" height="4" rx="0" fill="#0b1522"/>
 </g>
 <g opacity="0.48"><title>underground-belt (134, 26)</title>

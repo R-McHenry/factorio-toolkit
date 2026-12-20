@@ -196,7 +196,7 @@ e feed/92 transport-belt 113,26 E
 e feed/93 transport-belt 114,26 E
 e feed/94 transport-belt 115,26 E
 e feed/95 transport-belt 116,26 E
-e feed/96 transport-belt 117,26 E
+e feed/96 splitter 117,26 E
 e feed/97 transport-belt 118,26 E
 e feed/98 transport-belt 119,26 E
 e feed/99 transport-belt 120,26 S

@@ -36,6 +36,13 @@ class Parts:
         Path(name+'.fk').write_text(source,encoding='utf8')
         build(name)
 
+def fuel():
+    p=Parts()
+    p.put('fast-inserter',51,26,'W')
+    p.row(52,81,26)
+    for x,y in [(48,39),(48,33),(52,28)]:p.pole(x,y)
+    p.save('sb_coal')
+
 def smelters():
     p=Parts()
     p.col(90,58,59)
@@ -49,7 +56,9 @@ def smelters():
     p.col(112,33,59,'N')
     p.row(112,118,32)
     p.col(119,32,32)
-    p.row(112,119,26)
+    p.row(112,116,26)
+    p.put('splitter',117,26,'E')
+    p.row(118,119,26)
     p.col(120,26,31)
     p.row(120,120,32,'W')
     for y in range(34,49,2):
@@ -128,8 +137,11 @@ def exports():
         p.save('sb_'+name+'_return')
 
 def second_mill():
-    # Independent ore and coal connections. Keep out of the build queue until supplied.
+    # Dedicated ore inlet. Coal comes from the top splitter output in sb_head.
     p=Parts()
+    p.row(118,123,25)
+    p.col(124,25,25)
+    p.row(124,124,26)
     p.col(133,26,30)
     p.put('splitter',133,31,'S')
     p.row(129,133,32,'W')
@@ -156,6 +168,7 @@ feed = Literal<file="sb_second.ent"> @(0,0)
 ''')
 
 def district():
+    fuel()
     smelters()
     corridor()
     grid()

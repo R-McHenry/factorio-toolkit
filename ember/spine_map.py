@@ -26,7 +26,7 @@ def draw():
     label(640,196,'y55    Green circuits    /    four buffers feed one belt',18,'#6ff2a3')
     label(640,226,'y57    Engines    /    pickup beside the engine chest',18,'#ff83bf')
     label(640,275,'y59    Second iron belt    /    future stack shown dimmed',18,'#82cfff')
-    label(640,303,'24 furnaces with separate ore and coal inlets. Join at x139.',16,'#99b4cd')
+    label(640,303,'24 furnaces share coal and need a second ore feed.',16,'#99b4cd')
     label(640,352,'y53    Plastic and sulfur enter at x209 on opposite sides',17,'#eacf75')
     box(1150,122,385,252,'#14263a',12)
     label(1172,159,'Chemical science   /   30 per min',22)
@@ -42,7 +42,7 @@ def draw():
     label(X(133),117,'Iron II',15,'#82cfff','middle')
     for x,t in [(90,'Iron'),(105,'Copper'),(116,'Steel')]:label(X(x),117,t,15,colors[t.lower()],'middle')
     for name,n,(x,y),d,attrs,foot in parts:
-        if not (85<=x<=232 and 26<=y<=109):continue
+        if not (85<=x<=232 and 25<=y<=109):continue
         if name in ('kw_refine','kw_poly','kw_polyfeed','kw_crude','kw_wells'):continue
         u,v=X(x),Y(y)
         if n=='small-electric-pole':continue
@@ -74,6 +74,7 @@ def draw():
                 else:c=colors['copper']
             if name=='sb_green_return' or name=='sb_moreboards' and (x==142 or d==12):c='#6ff2a3'
             if name=='sb_motor_return':c='#ff83bf'
+            if name=='sb_second' and y<=26 and x<133:c='#93a6b8'
             if name=='sb_second' and (y==59 or x==133 and y>=34):c=colors['iron']
             if (x,y)==(139,60):c=colors['iron']
             for i,j in foot:box(X(i)-5,Y(j)-4,10,8,c,1)

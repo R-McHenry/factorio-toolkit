@@ -8,7 +8,7 @@ from spine_build import BAYS, ROWS
 def verify(expansion=False):
     plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
-    names='gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly kw_polyfeed'.split()
+    names='gantrybridge gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly kw_polyfeed'.split()
     names+=re.findall(r'paste (sb_\w+)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(\d+)',plan)]
@@ -47,7 +47,7 @@ def verify(expansion=False):
         p,q=(int(a),int(b)),(int(c),int(d))
         if p in poles and q in poles:wires.append((p,q))
     # Attachment points on the existing mine and starter power networks.
-    live={(79,21),(82,44),(43,56),(6,-22)}
+    live={(79,21),(48,44),(43,56),(6,-22)}
     for p,q in wires:
         if dist(p,q)>7.5:raise ValueError(('pole spacing',p,q))
     for _ in range(len(poles)):
@@ -124,11 +124,6 @@ def verify(expansion=False):
     for x in [143,144,145]:direction((x,80),12)
     for x in [143,145]:direction((x,74),12)
     assert cells[145,74][4]['ug']=='in' and cells[143,74][4]['ug']=='out'
-    if expansion:
-        for x in range(133,end+1):direction((x,59),4)
-        assert cells[139,60][1]=='splitter'
-        for y in range(34,59):direction((133,y),8)
-        assert sum(r[0]=='sb_second' and r[1]=='steel-furnace' for r in parts)==24
     # Follow actual underground pairs through the crossings, including the
     # opposing belts running across the same tiles at different depths.
     def trace(p,end,d):
@@ -146,6 +141,17 @@ def verify(expansion=False):
                 else:raise ValueError(('no paired exit',p))
             p=p[0]+dx*n,p[1]+dy*n
         raise ValueError(('unreachable',end))
+    assert cells[51,26][1:4]==('fast-inserter',(51,26),12)
+    trace((52,26),(81,26),4)
+    if expansion:
+        assert cells[117,25][1]=='splitter'
+        trace((118,25),(123,25),4)
+        direction((124,25),8)
+        trace((124,26),(125,26),4)
+        for x in range(133,end+1):direction((x,59),4)
+        assert cells[139,60][1]=='splitter'
+        for y in range(34,59):direction((133,y),8)
+        assert sum(r[0]=='sb_second' and r[1]=='steel-furnace' for r in parts)==24
     for y in (53,55,57,60,63,66):trace((209 if y==53 else 206,y),(232,y),4)
     for x,y in [(214,55),(218,63),(222,53),(228,57)]:
         assert cells[x-1,y+1][1]=='splitter'
