@@ -4,23 +4,25 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 ## Launch expansion
 
-[Updated layout and reserved sites](Kilnway-spine.svg) · [Native module generator](launch_build.py) · [Combined test](lab_sb_launch.fk)
+[Updated layout and reserved sites](Kilnway-spine.svg) · [Native module generator](launch_build.py) · [Connected factory test](lab_sb_upgrade.fk)
 
-The continuous plan extends the bus from x232 to x263. Steel and green circuits continue east. Advanced circuits join at (245,47) and turn onto y50. Plastic and copper enter directly at (235,47) and (236,47). Give copper a full belt with both lanes loaded. One yellow half-belt carries 450/min and the presses need 480. Leave the older science chemistry line intact.
+The bus now reaches x263. Plastic runs north at x110, crosses beneath the steel and optional second iron outlets, then heads east along y46. The southern tips of the production rows are clear of the plastic belt. A split at x200 feeds chemical science. At x233 a second split supplies the northern red-circuit row. The remaining plastic turns south to the structure presses. The three chemical plants feed the belt directly.
+
+Supply **540 copper/min** from the north at (236,22) on both lanes. The local cable assembler draws 60/min and the presses take 480/min. Four AM2s convert that cable, 60 green circuits and 60 plastic/min into 30 red circuits/min. These head south to (245,47) and turn onto y50. The two existing green circuit bays together have a nominal 180/min, all committed to science (90), red circuits (60) and modules (30) at this load. Provide additional green circuits before adding processors.
 
 | Component | Inputs per minute | Output per minute | Evidence |
 |---|---|---|---|
 | Eight AM2s at x239 | 480 copper, 120 plastic, 48 steel | 24 low-density structures | Combined lab |
 | Two AM2s at x253 | 30 green and 30 red circuits | 3 speed and 3 productivity modules | Combined lab |
-| Upgrade bench at x259 | 4 speed modules and 2 AM2s per craft | Up to 0.75 AM3 from this speed line | Layout only, after automation 3 |
+| Upgrade bench at x259 | 4 speed modules and 2 AM2s per craft | Up to 0.75 AM3 from this speed line | Connected lab, requires automation 3 |
 | Processor reserve x264–275 | 480 green, 48 red, 120 acid | 24 processing units from six AM2s at partial load | Space only |
 | Fuel reserve x277–291 | 2,640 light oil including solid fuel | 24 rocket fuel from eight AM2s and four chemical plants | Space only |
 
 At 24 rocket parts/min, allow **510 green and 78 red circuits/min** at these taps including the module shop. Making those reds separately adds 156 green circuits, 156 plastic and 312 cable/min. That puts the combined green supply at 666/min before science and the earlier shops. Keep the local cable lines off the bus. The shared steel lane needs 48/min left over at the structures splitter. Reserve y38, y41 and y44 for short deliveries to the two silo sites and x293–318 for the silos and staging. The layout check keeps x264–319 clear in the compiled district. Terrain, ore delivery, red circuit production and the north feeds still need field work.
 
-The 347-entity launch fixture includes the production trunk, splitter priorities and both output rows. With a six-minute warmup, two two-minute windows each delivered 24 structures and three of each module per minute. The earlier equal split sent steel into the unused extension and delivered 14.5 then 19 structures/min. The south priority fixes that startup penalty. The fixture supplies the five input mouths and drains the three bins. It excludes the AM3 bench, which consumes speed modules in production.
+The earlier 347-entity launch fixture includes the production trunk, splitter priorities and both output rows. With a six-minute warmup, two two-minute windows each delivered 24 structures and three of each module per minute. The earlier equal split sent steel into the unused extension and delivered 14.5 then 19 structures/min. The south priority fixes that startup penalty. The fixture supplies the five input mouths and drains the three bins. It excludes the AM3 bench, which consumes speed modules in production.
 
-Rebuild with `python -B launch_build.py`, run `python -B spine_check.py` and `python -B sb_lab.py --check`, then test with `python -B sb_lab.py launch --warm 6 --minutes 2 --windows 2`. Regenerate the map with `python -B spine_map.py`. All commands run in C:/fk/ember with PYTHONPATH=C:/fk. The plan queues module and structure research after processing units. Automation 3 still requires the later purple science track. No field replay has been run with these additions.
+Rebuild with `python -B east_build.py` then `python -B launch_build.py`, run `python -B spine_check.py` and `python -B sb_lab.py --check`, then test with `python -B sb_lab.py upgrade --warm 10 --minutes 4 --windows 1`. Regenerate the map with `python -B spine_map.py`. All commands run in C:/fk/ember with PYTHONPATH=C:/fk. The plan queues module and structure research after processing units. Automation 3 still requires the later purple science track. No field replay has been run with these additions.
 
 ## Field build from steady50_ninety
 
@@ -42,7 +44,7 @@ Run `python -B sb_progress.py kw_startup125` for the construction log and first 
 
 ## Measured production
 
-[Oracle tests and supply budgets](KILNWAY-LAB.md) cover the actual east bus, science bay, board and engine modules and two shops. Plan on 30 blue packs/min per supplied pair. The production plan now uses a fast plastic pickup at (92,101). Rebuild with east_build.py and check the fixtures after changing the modules.
+[Oracle tests and supply budgets](KILNWAY-LAB.md) cover the actual east bus, science bay, board and engine modules and two shops. Plan on 30 blue packs/min per supplied pair. The current plastic belt bypasses storage at (92,100). Rebuild with east_build.py and check the fixtures after changing the modules.
 
 The [metals fixture](sb_metals.py) couples the eastern pit to the warm 44-furnace district. Budget 598 iron, 450 copper and 60 steel per minute at the smelter exits before local withdrawals. It assumes a full patch, power, a supplied coal belt and copper ore, and the installed kw_orepair splitters. The optional second row adds 900 iron/min in the lab with independent ore. Keep the fast pickup at (51,26) and reserve one fast inserter for it. The steel monitor uses world x117 because the 2×2 furnaces are turned.
 
@@ -59,7 +61,7 @@ Construction releases can now overlap. Shared workshop batches still have timed 
 
 [Compiled metal district](Kilnway-spine.svg) shows the current plan. Iron, copper and steel run east at y60, y63 and y66. An upstream iron split supplies eight steel furnaces. Ten branches supply the construction mall, circuit pairs, engine line and oil equipment shop. All three belts cross x116–232. Four circuit chests feed a common eastbound belt on y55 and the engine chest feeds y57. These are shared buffers. New downstream consumers compete with robot pickup. Both belts now continue through the science bay to x232.
 
-Plastic comes east along y108 from (92,100). Sulfur from the starter chemical plant is requested at (212,108). They enter opposite sides of x209, turn east along y53 and feed the common belt between the two assembler rows at x222. The feed takes a requester from the old flying-frame block after the two earlier requesters have been used. Restore a requester or belt inputs when restarting frames. The dimmed sb_second overlay is a compiled optional 24-furnace stack. Supply a second full iron ore belt southbound at (133,26). The top output of the splitter at (117,26) now supplies its coal. Connect the poles at (123,39) and (129,38) when issuing it. Its belt at y59 shares the splitter at x139 with y60. The active plan includes the splitter and leaves the second stack off the construction queue until a second ore feed exists. One yellow belt of ore already matches 24 steel furnaces at base speed.
+The science branch mixes plastic with sulfur at (209,51). The sulfur requester is at (212,51). The mixed belt turns east along y53 and feeds the paired rows at x222. The feed takes a requester from the old flying-frame block after the two earlier requesters have been used. Restore a requester or belt inputs when restarting frames. The dimmed sb_second overlay is a compiled optional 24-furnace stack. Supply a second full iron ore belt southbound at (133,26). The top output of the splitter at (117,26) now supplies its coal. Connect the poles at (123,39) and (129,38) when issuing it. Its belt at y59 shares the splitter at x139 with y60. The active plan includes the splitter and leaves the second stack off the construction queue until a second ore feed exists. One yellow belt of ore already matches 24 steel furnaces at base speed.
 
 ### Eastern bays beyond x206
 

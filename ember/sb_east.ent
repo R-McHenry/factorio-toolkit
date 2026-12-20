@@ -48,8 +48,9 @@ transport-belt 230,55 E
 transport-belt 231,55 E
 transport-belt 232,55 E
 transport-belt 207,57 E
-underground-belt 208,57 E ug=in
-underground-belt 210,57 E ug=out
+transport-belt 208,57 E
+transport-belt 209,57 E
+transport-belt 210,57 E
 transport-belt 211,57 E
 transport-belt 212,57 E
 underground-belt 213,57 E ug=in
@@ -171,11 +172,6 @@ small-electric-pole 197,67
 small-electric-pole 203,67
 small-electric-pole 208,67
 small-electric-pole 212,67
-small-electric-pole 212,73
-small-electric-pole 212,79
-small-electric-pole 212,85
-small-electric-pole 212,91
-small-electric-pole 212,97
-small-electric-pole 212,103
-small-electric-pole 215,104
-small-electric-pole 212,106
+small-electric-pole 212,52
+small-electric-pole 212,58
+small-electric-pole 212,64

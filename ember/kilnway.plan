@@ -847,25 +847,23 @@ from steady50_ninety
 [
   when done eastBus and done steelPort
   bluePort: paste sb_blueport.fkp @0,0 ghosts strict
-  wire @212,85 small-electric-pole @208,82 small-electric-pole copper
+  wire @208,67 small-electric-pole @208,71 small-electric-pole copper
 ]
 [
   when done eastBus
   chemLane: paste sb_chemfeed.fkp @0,0 ghosts strict
-  when done coalPit
-  wire @94,98 small-electric-pole @94,102 small-electric-pole copper
 ]
 [
   when done eastBus
   sulfurPickup: paste sb_sulfur_out.fkp @0,0 ghosts strict
   sulfurDrop: paste sb_sulfur_in.fkp @0,0 ghosts strict
   when built sulfurDrop
-  request @212,108 requester-chest sulfur=60
+  request @212,51 requester-chest sulfur=60
 ]
 # Coal and petroleum stay local to the plastic plant.
 [
   when built shopPort and done header
-  coalPit: paste kw_polyfeed.fkp @0,0 ghosts strict
+  coalPit: paste sb_polyfeed.fkp @0,0 ghosts strict
   wire @45,51 medium-electric-pole @43,56 small-electric-pole copper
   wire @87,83 small-electric-pole @87,90 small-electric-pole copper
 ]
@@ -946,10 +944,13 @@ from steady50_ninety
   when research processing-unit
   research modules speed-module productivity-module low-density-structure
 ]
-# East expansion. Keep the three north intake mouths clear for bulk deliveries.
+# East expansion. Feed bulk copper at (236,22). The circuit row taps plastic and greens.
 [
   when built bluePort and done eastBus and done blueBay
+  resinEast: paste sb_resin.fkp @0,0 ghosts strict
   launchSpine: paste sb_launch.fkp @0,0 ghosts strict
+  redWorks: paste sb_redworks.fkp @0,0 ghosts strict
+  wire @246,71 small-electric-pole @246,65 small-electric-pole copper
   wire @228,71 small-electric-pole @232,71 small-electric-pole copper
   wire @232,71 small-electric-pole @238,67 small-electric-pole copper
   wire @238,67 small-electric-pole @244,67 small-electric-pole copper

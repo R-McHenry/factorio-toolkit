@@ -1,11 +1,12 @@
 """East bus head and a repeatable 30 chemical science/min bay."""
+from pathlib import Path
 from spine_build import Parts, build
 
 def east():
     p=Parts()
     # Drop columns for greens, copper, chemistry, engines. Preserve through belts.
     for y,start,tap,cross in [(53,209,222,[]),(55,207,214,[222]),
-          (57,207,228,[209,214,222]),(60,207,None,[]),
+          (57,207,228,[214,222]),(60,207,None,[]),
           (63,207,218,[228]),(66,207,None,[])]:
         for x in range(start,233):
             if x in cross:continue
@@ -26,30 +27,53 @@ def east():
     p.under(228,59,62)
     p.under(228,63,67)
     for x in (197,203,208,212):p.pole(x,67)
-    for y in (73,79,85,91,97,103):p.pole(212,y)
-    p.pole(215,104)
-    p.pole(212,106)
+    for y in (52,58,64):p.pole(212,y)
     p.save('sb_east')
 
     p=Parts()
-    p.put('fast-inserter',92,101,'N')
-    p.pole(94,102)
-    p.col(92,102,107)
-    p.row(92,208,108)
-    p.col(209,68,109,'N')
-    for a,b in [(67,62),(61,58),(57,54)]:
-        p.put('underground-belt',209,a,'N ug=in')
-        p.put('underground-belt',209,b,'N ug=out')
-    p.row(210,210,108,'W')
-    p.put('inserter',211,108,'E')
+    # Lift plastic beside the chemical plant and thread the smelter outlets.
+    p.row(93,95,100,'W')
+    p.col(92,100,101)
+    p.row(92,109,102)
+    p.col(110,96,102,'N')
+    for a,b in [(95,93),(64,62),(61,59)]:
+        p.put('underground-belt',110,a,'N ug=in')
+        p.put('underground-belt',110,b,'N ug=out')
+    p.col(110,65,92,'N')
+    p.row(110,110,58)
+    for a,b in [(111,115),(132,134)]:
+        p.put('underground-belt',a,58,'E ug=in')
+        p.put('underground-belt',b,58,'E ug=out')
+    p.row(116,131,58)
+    p.row(135,139,58)
+    p.col(140,47,58,'N')
+    p.row(140,199,46)
+    p.put('splitter',200,47,'E')
+    p.col(201,47,50)
+    p.row(201,208,51)
+    p.col(209,51,52)
+    p.row(210,210,51,'W')
+    p.put('inserter',211,51,'E')
     p.save('sb_chemfeed')
     p=Parts()
-    p.put('requester-chest',212,108)
+    p.row(201,232,46)
+    p.put('splitter',233,46,'E')
+    p.row(234,234,46)
+    p.col(235,46,46)
+    p.save('sb_resin')
+    p=Parts()
+    p.put('requester-chest',212,51)
     p.save('sb_sulfur_in')
     p=Parts()
     p.put('inserter',8,-22,'N')
     p.put('storage-chest',8,-21,'bar=1')
     p.save('sb_sulfur_out')
+    # Retain the legacy coal supply but bypass its storage transfer.
+    old=Path('kw_polyfeed.ent').read_text().split('transport-belt -1,6 W')[0]
+    assert 'small-electric-pole -2,4' in old
+    Path('sb_polyfeed.ent').write_text(old.strip()+'\n')
+    Path('sb_polyfeed.fk').write_text('coal = Literal<file="sb_polyfeed.ent"> @(96,94)\n')
+    build('sb_polyfeed')
     science()
     build('sb_fast')
     build('sb_blueport')

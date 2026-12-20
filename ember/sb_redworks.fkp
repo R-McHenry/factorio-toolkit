@@ -1,0 +1,166 @@
+fkp 3 sb_redworks
+inst chip0 module origin 241,32 rot 0 box -1,-1,1,1
+inst chip0/m literal origin 241,32 rot 0
+inst chip1 module origin 241,35 rot 0 box -1,-1,1,1
+inst chip1/m literal origin 241,35 rot 0
+inst chip2 module origin 241,38 rot 0 box -1,-1,1,1
+inst chip2/m literal origin 241,38 rot 0
+inst chip3 module origin 241,41 rot 0 box -1,-1,1,1
+inst chip3/m literal origin 241,41 rot 0
+inst factory literal origin 0,0 rot 0
+inst spool module origin 241,28 rot 0 box -1,-1,1,1
+inst spool/m literal origin 241,28 rot 0
+w 0 copper factory/102 factory/105
+w 0 copper factory/103 factory/114
+w 0 copper factory/103 factory/115
+w 0 copper factory/105 factory/106
+w 0 copper factory/105 factory/107
+w 0 copper factory/106 factory/108
+w 0 copper factory/107 factory/109
+w 0 copper factory/108 factory/110
+w 0 copper factory/109 factory/111
+w 0 copper factory/110 factory/112
+w 0 copper factory/111 factory/113
+w 0 copper factory/112 factory/114
+w 0 copper factory/115 factory/116
+w 0 copper factory/116 factory/117
+w 0 copper factory/117 factory/118
+e chip0/m/m assembling-machine-2 241,32 recipe=advanced-circuit
+e chip1/m/m assembling-machine-2 241,35 recipe=advanced-circuit
+e chip2/m/m assembling-machine-2 241,38 recipe=advanced-circuit
+e chip3/m/m assembling-machine-2 241,41 recipe=advanced-circuit
+e factory/1 transport-belt 236,22 S
+e factory/2 transport-belt 236,23 S
+e factory/3 splitter 236,24 S
+e factory/4 transport-belt 236,25 S
+e factory/5 transport-belt 236,26 S
+e factory/6 transport-belt 236,27 S
+e factory/7 transport-belt 236,28 S
+e factory/8 transport-belt 236,29 S
+e factory/9 transport-belt 236,30 S
+e factory/10 transport-belt 236,31 S
+e factory/11 transport-belt 236,32 S
+e factory/12 transport-belt 236,33 S
+e factory/13 transport-belt 236,34 S
+e factory/14 transport-belt 236,35 S
+e factory/15 transport-belt 236,36 S
+e factory/16 transport-belt 236,37 S
+e factory/17 transport-belt 236,38 S
+e factory/18 transport-belt 236,39 S
+e factory/19 transport-belt 236,40 S
+e factory/20 transport-belt 236,41 S
+e factory/21 transport-belt 236,42 S
+e factory/22 transport-belt 236,43 S
+e factory/23 transport-belt 236,44 S
+e factory/24 transport-belt 236,45 S
+e factory/25 transport-belt 236,46 S
+e factory/26 transport-belt 237,25 E
+e factory/27 transport-belt 238,25 E
+e factory/28 transport-belt 239,25 E
+e factory/29 transport-belt 240,25 E
+e factory/30 transport-belt 241,25 S
+e factory/31 fast-inserter 241,26
+e factory/32 fast-inserter 243,28 W
+e factory/33 transport-belt 244,28 S
+e factory/34 transport-belt 244,29 S
+e factory/35 transport-belt 244,30 S
+e factory/36 transport-belt 244,31 S
+e factory/37 transport-belt 244,32 S
+e factory/38 transport-belt 244,33 S
+e factory/39 transport-belt 244,34 S
+e factory/40 transport-belt 244,35 S
+e factory/41 transport-belt 244,36 S
+e factory/42 transport-belt 244,37 S
+e factory/43 transport-belt 244,38 S
+e factory/44 transport-belt 244,39 S
+e factory/45 transport-belt 244,40 S
+e factory/46 transport-belt 244,41 S
+e factory/47 underground-belt 234,45 E ug=in
+e factory/48 underground-belt 237,45 E ug=out
+e factory/49 transport-belt 238,32
+e factory/50 transport-belt 238,33
+e factory/51 transport-belt 238,34
+e factory/52 transport-belt 238,35
+e factory/53 transport-belt 238,36
+e factory/54 transport-belt 238,37
+e factory/55 transport-belt 238,38
+e factory/56 transport-belt 238,39
+e factory/57 transport-belt 238,40
+e factory/58 transport-belt 238,41
+e factory/59 transport-belt 238,42
+e factory/60 transport-belt 238,43
+e factory/61 transport-belt 238,44
+e factory/62 transport-belt 238,45
+e factory/63 transport-belt 239,49
+e factory/64 transport-belt 239,50
+e factory/65 transport-belt 239,51
+e factory/66 transport-belt 239,52
+e factory/67 transport-belt 239,53
+e factory/68 transport-belt 239,54
+e factory/69 transport-belt 238,48 W
+e factory/70 transport-belt 239,48 W
+e factory/71 transport-belt 237,48
+e factory/72 underground-belt 237,47 ug=in
+e factory/73 underground-belt 237,43 ug=out
+e factory/74 transport-belt 237,31
+e factory/75 transport-belt 237,32
+e factory/76 transport-belt 237,33
+e factory/77 transport-belt 237,34
+e factory/78 transport-belt 237,35
+e factory/79 transport-belt 237,36
+e factory/80 transport-belt 237,37
+e factory/81 transport-belt 237,38
+e factory/82 transport-belt 237,39
+e factory/83 transport-belt 237,40
+e factory/84 transport-belt 237,41
+e factory/85 transport-belt 237,42
+e factory/86 transport-belt 245,31 S
+e factory/87 transport-belt 245,32 S
+e factory/88 transport-belt 245,33 S
+e factory/89 transport-belt 245,34 S
+e factory/90 transport-belt 245,35 S
+e factory/91 transport-belt 245,36 S
+e factory/92 transport-belt 245,37 S
+e factory/93 transport-belt 245,38 S
+e factory/94 transport-belt 245,39 S
+e factory/95 transport-belt 245,40 S
+e factory/96 transport-belt 245,41 S
+e factory/97 transport-belt 245,42 S
+e factory/98 transport-belt 245,43 S
+e factory/99 transport-belt 245,44 S
+e factory/100 transport-belt 245,45 S
+e factory/101 transport-belt 245,46 S
+e factory/102 small-electric-pole 239,26
+e factory/103 small-electric-pole 248,42
+e factory/104 roboport 251,42
+e factory/105 small-electric-pole 239,29
+e factory/106 small-electric-pole 243,29
+e factory/107 small-electric-pole 239,33
+e factory/108 small-electric-pole 243,33
+e factory/109 small-electric-pole 239,36
+e factory/110 small-electric-pole 243,36
+e factory/111 small-electric-pole 239,39
+e factory/112 small-electric-pole 243,39
+e factory/113 small-electric-pole 239,42
+e factory/114 small-electric-pole 243,42
+e factory/115 small-electric-pole 246,47
+e factory/116 small-electric-pole 246,53
+e factory/117 small-electric-pole 246,59
+e factory/118 small-electric-pole 246,65
+e factory/119 inserter 239,32 W
+e factory/120 long-handed-inserter 239,31 W
+e factory/121 fast-inserter 243,32 E
+e factory/122 long-handed-inserter 243,31 W
+e factory/123 inserter 239,35 W
+e factory/124 long-handed-inserter 239,34 W
+e factory/125 fast-inserter 243,35 E
+e factory/126 long-handed-inserter 243,34 W
+e factory/127 inserter 239,38 W
+e factory/128 long-handed-inserter 239,37 W
+e factory/129 fast-inserter 243,38 E
+e factory/130 long-handed-inserter 243,37 W
+e factory/131 inserter 239,41 W
+e factory/132 long-handed-inserter 239,40 W
+e factory/133 fast-inserter 243,41 E
+e factory/134 long-handed-inserter 243,40 W
+e spool/m/m assembling-machine-2 241,28 recipe=copper-cable

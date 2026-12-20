@@ -15,7 +15,7 @@ def draw():
     colors=dict(iron='#82cfff',copper='#ffae63',steel='#c6a0ff')
     box(0,0,2460,1090,'#0b1522')
     label(44,53,'Kilnway   /   Metal bus, science and launch industry',34)
-    label(44,85,'Compiled layout    •    Nauvis    /    x 85–319    /    y 26–109',17,'#9db5cd')
+    label(44,85,'Compiled layout    •    Nauvis    /    x 85–319    /    y 22–109',17,'#9db5cd')
     for i,(key,c) in enumerate(colors.items()):
         box(1050+158*i,48,28,7,c,3)
         label(1088+158*i,57,f'{key.title()}   y{ROWS[key]}',16,c)
@@ -27,26 +27,24 @@ def draw():
     label(640,226,'y57    Engines    /    pickup beside the engine chest',18,'#ff83bf')
     label(640,275,'y59    Second iron belt    /    future stack shown dimmed',18,'#82cfff')
     label(640,303,'24 furnaces share coal and need a second ore feed.',16,'#99b4cd')
-    label(640,352,'y53    Plastic and sulfur enter at x209 on opposite sides',17,'#eacf75')
-    box(1150,122,385,252,'#14263a',12)
+    label(640,366,'y46    Plastic to science, circuits and structures',17,'#eacf75')
+    box(1150,122,367,198,'#14263a',12)
     label(1172,159,'Chemical science   /   30 per min',22)
     label(1172,192,'Design rate with full inputs',15,'#9db5cd')
     label(1172,232,'1 cable assembler feeds 6 red circuits',17,'#ffae63')
     label(1172,266,'45 red circuits turn north at y101',17,'#ff7b76')
     label(1172,300,'8 science assemblers feed one chest',17,'#6ecfff')
-    label(1172,342,'Inputs per minute    90 each of copper,',15)
-    label(1172,361,'green circuits and plastic, 30 engines, 15 sulfur',15)
     box(X(214)-5,Y(68)-4,170,345,'#14263a',5)
     label(X(222),1018,'Chemical science',18,'#ddedff','middle')
-    label(X(96),Y(105),'Plastic from storage   →',16,'#eacf75')
+    label(X(96),Y(105),'Plastic from plants   →',16,'#eacf75')
     label(X(133),117,'Iron II',15,'#82cfff','middle')
     for x,t in [(90,'Iron'),(105,'Copper'),(116,'Steel')]:label(X(x),117,t,15,colors[t.lower()],'middle')
-    box(1550,122,260,186,'#14263a',12)
-    label(1568,154,'Launch inputs / min',20)
-    for i,(s,c) in enumerate([('480 copper  +  120 plastic','#ffae63'),('48 steel for 24 structures','#c6a0ff'),('30 red  +  30 green chips','#ff7b76'),('3 speed  +  3 productivity','#6ff2a3')]):
-        label(1568,187+i*31,s,16,c)
-    for x,t in [(235,'P'),(236,'Cu'),(245,'Red')]:
-        label(X(x)+(-6 if x==235 else 5),Y(47)-12,t,13,'#ffcc94','middle')
+    label(1580,68,'Copper ↓   /   540 per min',16,'#ffae63')
+    label(1672,157,'Red circuits',19,'#ff7b76')
+    label(1672,183,'30 per min',16,'#e4b5ae')
+    label(1672,212,'Local cable',15,'#9db5cd')
+    label(1672,235,'4 assemblers',15,'#9db5cd')
+    label(1672,260,'↓  Modules',15,'#9db5cd')
     for x,w,t in [(235,9,'Structures'),(249,14,'Modules + AM3')]:
         box(X(x)-5,Y(68)-4,w*10,290,'#14263a',5)
         label(X(x+(w-1)/2),1018,t,16,'#ddedff','middle')
@@ -67,8 +65,8 @@ def draw():
     reserve(293,86,26,11)
     label(X(305),Y(92),'Platform cargo and staging',16,'#ddedff','middle')
     for name,n,(x,y),d,attrs,foot in parts:
-        if not (85<=x<=263 and 25<=y<=109):continue
-        if name in ('kw_refine','kw_poly','kw_polyfeed','kw_crude','kw_wells'):continue
+        if not (85<=x<=263 and 22<=y<=109):continue
+        if name in ('kw_refine','sb_polyfeed','kw_crude','kw_wells'):continue
         u,v=X(x),Y(y)
         if n=='small-electric-pole':continue
         opacity=0.48 if name=='sb_second' else 1
@@ -93,7 +91,12 @@ def draw():
                 elif y in (66,67) and d==4 or x==242 and y>=67:c=colors['steel']
                 elif x==249 and y>=56 or y==55 and d==4:c='#6ff2a3'
                 else:c='#ff7b76'
-            if name=='sb_chemfeed':c='#eacf75'
+            if name in ('sb_chemfeed','sb_resin'):c='#eacf75'
+            if name=='kw_poly' and y==100:c='#eacf75'
+            if name=='sb_redworks':
+                c='#ff7b76' if x==245 else '#ffae63'
+                if y>=31 and x<=239 and x!=236:
+                    c='#eacf75' if x==238 and y<=45 or y==45 else '#6ff2a3'
             if name=='sb_east':
                 level={214:55,218:63,222:53,228:57}[x] if d==8 else y-int(n=='splitter')
                 c={53:'#eacf75',55:'#6ff2a3',57:'#ff83bf',60:colors['iron'],63:colors['copper'],66:colors['steel']}[level]
@@ -114,10 +117,13 @@ def draw():
             elif n=='splitter':box(u-2,v-13,4,16,'#fcffff',1)
             elif 'underground' in n:box(u-3,v-2,6,4,'#0b1522')
             elif x%5==0 or d!=4:out.append(f'<path transform="translate({u} {v}) rotate({d*22.5})" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>')
+        elif n=='chemical-plant':box(u-14,v-14,28,28,'#997744',4)
+        elif n in ('pipe','pipe-to-ground'):box(u-4,v-4,8,8,'#b7c6d3',2)
         elif 'inserter' in n:box(u-2,v-2,5,5,'#eed589',2)
         elif 'chest' in n:box(u-4,v-4,8,8,'#ffd25a',1)
         elif n in ('steel-furnace','assembling-machine-2','roboport'):
             c={'steel-furnace':'#536b82','assembling-machine-2':'#258778','roboport':'#4864ac'}[n]
+            if name=='sb_redworks' and n!='roboport':c='#c45146' if y>28 else '#b97133'
             if name=='sb_science':c={218:'#c45146',226:'#1979be'}[x] if y>72 else '#b97133'
             for i,j in foot:box(X(i)-5,Y(j)-5,9,9,c,1)
         out.append('</g>')

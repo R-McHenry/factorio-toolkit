@@ -1,0 +1,7 @@
+import Assembler from "machines.fk"
+spool = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(241,28)
+chip0 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(241,32)
+chip1 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(241,35)
+chip2 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(241,38)
+chip3 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(241,41)
+factory = Literal<file="sb_redworks.ent"> @(0,0)

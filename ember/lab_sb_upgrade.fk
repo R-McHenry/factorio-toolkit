@@ -1,0 +1,79 @@
+import Assembler, Chest, ChemPlant from "machines.fk"
+runs = Literal<file="sb_science.ent"> @(0,0)
+east = Literal<file="sb_east.ent"> @(-214,-68)
+feed = Literal<file="sb_chemfeed.ent"> @(-214,-68)
+yellowBin = Chest<entity=requester-chest> @(-2,-17)
+port greens: in electronic-circuit @(-7,-13,w)
+port copper: in copper-plate @(-7,-5,w)
+port motors: in engine-unit @(-7,-11,w)
+cable = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(4,3)
+bin = Chest<entity=storage-chest> @(16,2)
+red0 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,10)
+blue0 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,10)
+red1 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,13)
+blue1 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,13)
+red2 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,16)
+blue2 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,16)
+red3 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,19)
+blue3 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,19)
+red4 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,22)
+blue4 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,22)
+red5 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,25)
+blue5 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,25)
+blue6 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,28)
+blue7 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,31)
+net metal: copper -> cable.feed
+net winding: cable.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
+net chips: greens -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, m0.feed, m1.feed, chip0.feed, chip1.feed, chip2.feed, chip3.feed
+net bars: pa.take, pb.take, pc.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed, chip0.feed, chip1.feed, chip2.feed, chip3.feed
+net advanced: red0.take, red1.take, red2.take, red3.take, red4.take, red5.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net yellow: yellowBin.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net engines: motors -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net packs: blue0.take, blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take, blue7.take -> bin.fill
+extension = Literal<file="sb_resin.ent"> @(-214,-68)
+trunk = Literal<file="sb_launch.ent"> @(-214,-68)
+bulkruns = Literal<file="sb_structures.ent"> @(21,0)
+port bulkcopper: in copper-plate @(22,-46,n)
+port steel: in steel-plate @(-7,-2,w)
+bulkbin = Chest<entity=storage-chest> @(29,0)
+press0 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,3)
+press1 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,6)
+press2 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,9)
+press3 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,12)
+press4 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,15)
+press5 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,18)
+press6 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,21)
+press7 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,24)
+net usecopper: bulkcopper -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed, spool.feed
+net usesteel: steel -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed
+net collect: press0.take, press1.take, press2.take, press3.take, press4.take, press5.take, press6.take, press7.take -> bulkbin.fill
+shop = Literal<file="sb_modules.ent"> @(35,0)
+m0 = Assembler<entity=assembling-machine-2,recipe=speed-module> @(39,3)
+b0 = Chest<entity=storage-chest> @(42,3)
+net collect0: m0.take -> b0.fill
+m1 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(39,7)
+b1 = Chest<entity=storage-chest> @(42,7)
+net collect1: m1.take -> b1.fill
+net usered: chip0.take, chip1.take, chip2.take, chip3.take -> m0.feed, m1.feed
+spool = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(27,-40)
+chip0 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-36)
+chip1 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-33)
+chip2 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-30)
+chip3 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-27)
+factory = Literal<file="sb_redworks.ent"> @(-214,-68)
+net strands: spool.take -> chip0.feed, chip1.feed, chip2.feed, chip3.feed
+poly = Literal<file="kw_poly.ent"> @(-118,26)
+port coal: in coal @(-118,31,w)
+port gas: in petroleum-gas @(-100,31,e)
+pa = ChemPlant<recipe=plastic-bar> @(-116,28)
+pb = ChemPlant<recipe=plastic-bar> @(-112,28)
+pc = ChemPlant<recipe=plastic-bar> @(-108,28)
+net raw: coal -> pa.feed, pb.feed, pc.feed
+net petroleum: gas rate=45/s -> pa.in1, pb.in1, pc.in1
+arms = Literal<file="lab_sb_upgrade.ent"> @(-214,-68)
+base = Chest<entity=requester-chest> @(45,6)
+top = Assembler<entity=assembling-machine-2,recipe=assembling-machine-3> @(45,3)
+finished = Chest<entity=storage-chest> @(48,3)
+net upgradeparts: base.take -> top.feed
+net speedparts: b0.take -> top.feed
+net topmachines: top.take -> finished.fill

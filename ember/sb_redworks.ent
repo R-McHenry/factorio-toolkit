@@ -1,0 +1,134 @@
+transport-belt 236,22 S
+transport-belt 236,23 S
+splitter 236,24 S
+transport-belt 236,25 S
+transport-belt 236,26 S
+transport-belt 236,27 S
+transport-belt 236,28 S
+transport-belt 236,29 S
+transport-belt 236,30 S
+transport-belt 236,31 S
+transport-belt 236,32 S
+transport-belt 236,33 S
+transport-belt 236,34 S
+transport-belt 236,35 S
+transport-belt 236,36 S
+transport-belt 236,37 S
+transport-belt 236,38 S
+transport-belt 236,39 S
+transport-belt 236,40 S
+transport-belt 236,41 S
+transport-belt 236,42 S
+transport-belt 236,43 S
+transport-belt 236,44 S
+transport-belt 236,45 S
+transport-belt 236,46 S
+transport-belt 237,25 E
+transport-belt 238,25 E
+transport-belt 239,25 E
+transport-belt 240,25 E
+transport-belt 241,25 S
+fast-inserter 241,26 N
+fast-inserter 243,28 W
+transport-belt 244,28 S
+transport-belt 244,29 S
+transport-belt 244,30 S
+transport-belt 244,31 S
+transport-belt 244,32 S
+transport-belt 244,33 S
+transport-belt 244,34 S
+transport-belt 244,35 S
+transport-belt 244,36 S
+transport-belt 244,37 S
+transport-belt 244,38 S
+transport-belt 244,39 S
+transport-belt 244,40 S
+transport-belt 244,41 S
+underground-belt 234,45 E ug=in
+underground-belt 237,45 E ug=out
+transport-belt 238,32 N
+transport-belt 238,33 N
+transport-belt 238,34 N
+transport-belt 238,35 N
+transport-belt 238,36 N
+transport-belt 238,37 N
+transport-belt 238,38 N
+transport-belt 238,39 N
+transport-belt 238,40 N
+transport-belt 238,41 N
+transport-belt 238,42 N
+transport-belt 238,43 N
+transport-belt 238,44 N
+transport-belt 238,45 N
+transport-belt 239,49 N
+transport-belt 239,50 N
+transport-belt 239,51 N
+transport-belt 239,52 N
+transport-belt 239,53 N
+transport-belt 239,54 N
+transport-belt 238,48 W
+transport-belt 239,48 W
+transport-belt 237,48 N
+underground-belt 237,47 N ug=in
+underground-belt 237,43 N ug=out
+transport-belt 237,31 N
+transport-belt 237,32 N
+transport-belt 237,33 N
+transport-belt 237,34 N
+transport-belt 237,35 N
+transport-belt 237,36 N
+transport-belt 237,37 N
+transport-belt 237,38 N
+transport-belt 237,39 N
+transport-belt 237,40 N
+transport-belt 237,41 N
+transport-belt 237,42 N
+transport-belt 245,31 S
+transport-belt 245,32 S
+transport-belt 245,33 S
+transport-belt 245,34 S
+transport-belt 245,35 S
+transport-belt 245,36 S
+transport-belt 245,37 S
+transport-belt 245,38 S
+transport-belt 245,39 S
+transport-belt 245,40 S
+transport-belt 245,41 S
+transport-belt 245,42 S
+transport-belt 245,43 S
+transport-belt 245,44 S
+transport-belt 245,45 S
+transport-belt 245,46 S
+small-electric-pole 239,26
+small-electric-pole 248,42
+roboport 251,42
+small-electric-pole 239,29
+small-electric-pole 243,29
+small-electric-pole 239,33
+small-electric-pole 243,33
+small-electric-pole 239,36
+small-electric-pole 243,36
+small-electric-pole 239,39
+small-electric-pole 243,39
+small-electric-pole 239,42
+small-electric-pole 243,42
+small-electric-pole 246,47
+small-electric-pole 246,53
+small-electric-pole 246,59
+small-electric-pole 246,65
+inserter 239,32 W
+long-handed-inserter 239,31 W
+fast-inserter 243,32 E
+long-handed-inserter 243,31 W
+inserter 239,35 W
+long-handed-inserter 239,34 W
+fast-inserter 243,35 E
+long-handed-inserter 243,34 W
+inserter 239,38 W
+long-handed-inserter 239,37 W
+fast-inserter 243,38 E
+long-handed-inserter 243,37 W
+inserter 239,41 W
+long-handed-inserter 239,40 W
+fast-inserter 243,41 E
+long-handed-inserter 243,40 W

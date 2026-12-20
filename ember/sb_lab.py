@@ -15,7 +15,15 @@ CASES = {
     'oil': ('sb_oil',194,98,True,dict(steel=90,cu=120,iron=180,sheet2=180)),
 }
 
-CASES['east']=(*CASES['science'][:4],dict(copper=90,greens=90,motors=30,**{'resin.take':90,'yellowBin.take':15}))
+CASES['east']=(*CASES['science'][:4],dict(copper=90,greens=90,motors=30,**{'resin':90,'yellowBin.take':15}))
+
+CASES['shared']=('sb_science',214,68,False,dict(copper=90,bulkcopper=540,greens=180,
+    motors=30,steel=48,**{'resin':270,'yellowBin.take':15}))
+
+CASES['factory']=(*CASES['shared'][:4],dict(coal=135,gas=2700,
+    **{k:v for k,v in CASES['shared'][4].items() if k!='resin'}))
+
+CASES['upgrade']=(*CASES['factory'][:4],dict(CASES['factory'][4],**{'base.take':1.5}))
 
 def prepare(name):
     prod,x,y,turned,rates=CASES[name]
@@ -24,7 +32,7 @@ def prepare(name):
     # A single empty roboport supplies the network required by stock-limited arms.
     def entities(l,local):
         for e in l.entities.values():
-            if local and name!='launch' and e.name=='roboport': continue
+            if local and name not in ('launch','shared','factory','upgrade') and e.name=='roboport': continue
             a,b=e.piece.xy(l.node)
             r=e.piece.dir(l.node) or 0
             if local:
@@ -35,10 +43,14 @@ def prepare(name):
     if name=='launch':
         for f in ('sb_modules','sb_structures'):
             expected.update(entities(read_layout(f+'.fkp'),False))
-    if name=='east':
+    if name=='upgrade':expected.update(entities(read_layout('sb_upgrade.fkp'),False))
+    if name in ('factory','upgrade'):expected.update(entities(read_layout('kw_poly.fkp'),False))
+    if name in ('shared','factory','upgrade'):
+        for f in ('sb_redworks','sb_resin','sb_launch','sb_structures','sb_modules'):
+            expected.update(entities(read_layout(f+'.fkp'),False))
+    if name in ('east','shared','factory','upgrade'):
         for f in ('sb_east','sb_chemfeed','sb_sulfur_in'):
             expected.update(entities(read_layout(f+'.fkp'),False))
-        expected[('storage-chest',92,100,0,())]+=1
     if Counter(entities(layout,True))!=expected:
         raise ValueError(name+' fixture does not match current build')
     t=asks(d)
@@ -57,8 +69,9 @@ def run(name,minutes,warm,windows,scale,stocked,inspect):
         outputs={}
         for r in t.rows:
             if r.port.lstrip('.') in rates:
-                item={'resin.take':'plastic-bar','yellowBin.take':'sulfur'}.get(r.port)
+                item={'base.take':'assembling-machine-2','yellowBin.take':'sulfur'}.get(r.port)
                 o.supply(d,t,r.port,item=item,rate=scale*rates[r.port.lstrip('.')]/60,paste=p)
+            elif name=='upgrade' and r.port=='b0.fill':continue
             elif r.port.endswith('.fill'):
                 draw=DEMAND.get(r.items[0],900)/60 if stocked else 15
                 o.sink(d,t,r.port,rate=draw,intermittent=False,paste=p)
@@ -79,7 +92,7 @@ def run(name,minutes,warm,windows,scale,stocked,inspect):
             seen=o.reading(None)
             for k,e in seen.layout.entities.items():
                 x,y=e.piece.xy(seen.layout.node)
-                if 'assembling' in e.name or (x+214,y+68) in [(209,70),(222,74),(228,68),(222,88),(221,98),(223,92),(229,79),(215,81),(222,53),(209,53),(209,108),(209,97)]:
+                if e.name=='chemical-plant' or 'assembling' in e.name or (x+214,y+68) in [(209,70),(222,74),(228,68),(222,88),(221,98),(223,92),(229,79),(215,81),(222,53),(209,53),(235,46),(210,51)]:
                     s=seen.seen[k]
                     print(x,y,e.name,s.doing,s.holds)
         print(name,'mean/min',*(f'{k}={v/windows:.2f}' for k,v in totals.items()),flush=True)

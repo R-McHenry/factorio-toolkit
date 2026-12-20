@@ -8,7 +8,7 @@ from spine_build import BAYS, ROWS
 def verify(expansion=False,plan=None):
     if plan is None:plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
-    names='gantrybridge gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly kw_polyfeed'.split()
+    names='gantrybridge gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly'.split()
     names+=re.findall(r'paste (sb_\w+)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(\d+)',plan)]
@@ -168,11 +168,24 @@ def verify(expansion=False,plan=None):
         assert cells[x-1,y+1][1]=='splitter'
         trace((x,y+1),(x,67),8)
         assert cells[x,68][0]=='sb_science'
-    trace((92,102),(92,107),8)
-    trace((92,108),(208,108),4)
-    trace((209,109),(209,54),0)
-    direction((210,108),12)
-    assert cells[212,108][1]=='requester-chest' and cells[211,108][3]==4
+    trace((95,100),(93,100),12)
+    trace((92,100),(92,101),8)
+    trace((92,102),(109,102),4)
+    trace((110,102),(110,59),0)
+    trace((110,58),(139,58),4)
+    trace((140,58),(140,47),0)
+    trace((140,46),(200,46),4)
+    assert cells[200,47][1]=='splitter'
+    trace((201,47),(201,50),8)
+    trace((201,51),(208,51),4)
+    trace((209,51),(209,52),8)
+    direction((210,51),12)
+    assert cells[212,51][1]=='requester-chest' and cells[211,51][3]==4
+    assert not any(x>=116 and y>=68 and name in ('sb_chemfeed','sb_resin')
+                   for name,_,(x,y),*_ in parts), 'blocked south extension'
+    if 'sb_resin' in names:
+        trace((201,46),(234,46),4)
+        trace((235,46),(235,93),8)
     trace((221,77),(221,100),8)
     trace((221,101),(222,101),4)
     trace((223,101),(223,77),0)
@@ -185,6 +198,19 @@ def verify(expansion=False,plan=None):
         for y in (88,94):
             trace((145,y),(143,y),12)
             assert cells[147,y][1]=='storage-chest' and cells[146,y][3]==4
+    if 'sb_redworks' in names:
+        trace((236,22),(236,93),8)
+        trace((237,25),(240,25),4)
+        trace((234,45),(237,45),4)
+        trace((238,45),(238,32),0)
+        trace((239,54),(239,49),0)
+        trace((239,48),(238,48),12)
+        trace((237,48),(237,31),0)
+        trace((245,31),(245,49),8)
+        assert cells[238,54][1]=='splitter' and cells[233,45][1]=='splitter'
+        assert (251,42) in connected
+        assert all(any(max(abs(x-a),abs(y-b))<=55 for a,b in connected)
+                   for name,_,(x,y),*_ in parts if name=='sb_redworks')
     if 'sb_launch' in names:
         for y,start in [(50,245),(55,232),(66,232)]:trace((start,y),(263,y),4)
         for x in (235,236):trace((x,47),(x,93),8)

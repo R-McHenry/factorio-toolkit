@@ -1,4 +1,4 @@
 fkp 3 sb_blueport
-inst portParts literal origin 207,85 rot 0
-e portParts/1 roboport 207,85
-e portParts/2 small-electric-pole 208,82
+inst portParts literal origin 207,74 rot 0
+e portParts/1 roboport 207,74
+e portParts/2 small-electric-pole 208,71

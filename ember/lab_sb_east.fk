@@ -2,8 +2,8 @@ import Assembler, Chest from "machines.fk"
 runs = Literal<file="sb_science.ent"> @(0,0)
 east = Literal<file="sb_east.ent"> @(-214,-68)
 feed = Literal<file="sb_chemfeed.ent"> @(-214,-68)
-resin = Chest<entity=storage-chest> @(-122,32)
-yellowBin = Chest<entity=requester-chest> @(-2,40)
+port resin: in plastic-bar @(-119,32,e)
+yellowBin = Chest<entity=requester-chest> @(-2,-17)
 port greens: in electronic-circuit @(-7,-13,w)
 port copper: in copper-plate @(-7,-5,w)
 port motors: in engine-unit @(-7,-11,w)
@@ -26,7 +26,7 @@ blue7 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12
 net metal: copper -> cable.feed
 net winding: cable.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
 net chips: greens -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
-net bars: resin.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
+net bars: resin -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
 net advanced: red0.take, red1.take, red2.take, red3.take, red4.take, red5.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
 net yellow: yellowBin.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
 net engines: motors -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed

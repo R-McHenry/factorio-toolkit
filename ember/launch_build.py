@@ -60,7 +60,8 @@ def trunk():
     p.put('splitter',241,67,'E output_priority=right')
     p.col(242,67,67)
     p.row(242,247,66)
-    p.row(238,247,55)
+    p.put('splitter',238,55,'E')
+    p.row(239,247,55)
     p.put('splitter',248,56,'E')
     p.col(249,56,67)
     p.col(245,47,49)
@@ -85,6 +86,44 @@ def trunk():
     for x in (257,261):p.pole(x,73)
     p.save('sb_upgrade')
 
+def redworks():
+    # Northern rib. The through copper line supplies the cable machine.
+    p=Parts()
+    p.col(236,22,23)
+    p.put('splitter',236,24,'S')
+    p.col(236,25,46)
+    p.row(237,240,25)
+    p.col(241,25,25)
+    p.put('fast-inserter',241,26,'N')
+    p.put('fast-inserter',243,28,'W')
+    p.col(244,28,41)
+    p.put('underground-belt',234,45,'E ug=in')
+    p.put('underground-belt',237,45,'E ug=out')
+    p.col(238,32,45,'N')
+    p.col(239,49,54,'N')
+    p.row(238,239,48,'W')
+    p.col(237,48,48,'N')
+    p.put('underground-belt',237,47,'N ug=in')
+    p.put('underground-belt',237,43,'N ug=out')
+    p.col(237,31,42,'N')
+    p.col(245,31,46)
+    p.pole(239,26)
+    p.pole(248,42)
+    p.put('roboport',251,42)
+    for y in (29,33,36,39,42):
+        for x in (239,243):p.pole(x,y)
+    for y in (47,53,59,65):p.pole(246,y)
+    for y in (32,35,38,41):
+        p.put('inserter',239,y,'W')
+        p.put('long-handed-inserter',239,y-1,'W')
+        p.put('fast-inserter',243,y,'E')
+        p.put('long-handed-inserter',243,y-1,'W')
+    machines=['spool = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(241,28)']
+    for i in range(4):
+        machines.append(f'chip{i} = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(241,{32+i*3})')
+    p.save('sb_redworks','import Assembler from "machines.fk"\n'+'\n'.join(machines)+
+           '\nfactory = Literal<file="sb_redworks.ent"> @(0,0)\n')
+
 def fixture():
     # Combine both native fixtures at their production offsets.
     lines=['import Assembler, Chest from "machines.fk"',
@@ -101,8 +140,61 @@ def fixture():
             lines.append(line)
     Path('lab_sb_launch.fk').write_text('\n'.join(lines)+'\n')
 
+def shared():
+    """Mount both production layouts on one set of input belts."""
+    lines=Path('lab_sb_east.fk').read_text().splitlines()
+    lines.append('extension = Literal<file="sb_resin.ent"> @(-214,-68)')
+    for line in Path('lab_sb_launch.fk').read_text().splitlines()[1:]:
+        if line.startswith(('port resin:', 'port green:')):continue
+        line=re.sub(r'@\((-?\d+),',lambda m:f'@({int(m[1])+21},',line)
+        line=re.sub(r'\b(runs|bin|copper)\b(?!-)',r'bulk\1',line)
+        if line.startswith('port steel:'):line='port steel: in steel-plate @(-7,-2,w)'
+        if line.startswith(('net useresin:', 'net usegreen:')):
+            target='net bars:' if 'resin' in line else 'net chips:'
+            i=next(i for i,s in enumerate(lines) if s.startswith(target))
+            lines[i]+=', '+line.split(' -> ')[1]
+        else:lines.append(line)
+    feeds=', '.join(f'chip{i}.feed' for i in range(4))
+    for line in Path('sb_redworks.fk').read_text().splitlines()[1:]:
+        lines.append(re.sub(r'@\((\d+),(\d+)\)',lambda m:f'@({int(m[1])-214},{int(m[2])-68})',line))
+    lines=[s for s in lines if not s.startswith('port red:')]
+    for i,s in enumerate(lines):
+        if s.startswith('port bulkcopper:'):lines[i]='port bulkcopper: in copper-plate @(22,-46,n)'
+        if s.startswith('net usecopper:'):lines[i]+=', spool.feed'
+        if s.startswith(('net chips:','net bars:')):lines[i]+=', '+feeds
+        if s.startswith('net usered:'):lines[i]=s.replace('red ->',', '.join(f'chip{k}.take' for k in range(4))+' ->')
+    lines.append('net strands: spool.take -> '+feeds)
+    Path('lab_sb_shared.fk').write_text('\n'.join(lines)+'\n')
+
+    lines[0]=lines[0].replace('Assembler, Chest','Assembler, Chest, ChemPlant')
+    lines=[s.replace('net bars: resin ->','net bars: pa.take, pb.take, pc.take ->')
+           for s in lines if not s.startswith('port resin:')]
+    lines.extend(['poly = Literal<file="kw_poly.ent"> @(-118,26)',
+                  'port coal: in coal @(-118,31,w)',
+                  'port gas: in petroleum-gas @(-100,31,e)',
+                  'pa = ChemPlant<recipe=plastic-bar> @(-116,28)',
+                  'pb = ChemPlant<recipe=plastic-bar> @(-112,28)',
+                  'pc = ChemPlant<recipe=plastic-bar> @(-108,28)',
+                  'net raw: coal -> pa.feed, pb.feed, pc.feed',
+                  'net petroleum: gas rate=45/s -> pa.in1, pb.in1, pc.in1'])
+    Path('lab_sb_factory.fk').write_text('\n'.join(lines)+'\n')
+
+    arms=[s for s in Path('sb_upgrade.ent').read_text().splitlines()
+          if 'inserter ' in s or 'pole ' in s]
+    Path('lab_sb_upgrade.ent').write_text('\n'.join(arms)+'\n')
+    lines.extend(['arms = Literal<file="lab_sb_upgrade.ent"> @(-214,-68)',
+                  'base = Chest<entity=requester-chest> @(45,6)',
+                  'top = Assembler<entity=assembling-machine-2,recipe=assembling-machine-3> @(45,3)',
+                  'finished = Chest<entity=storage-chest> @(48,3)',
+                  'net upgradeparts: base.take -> top.feed',
+                  'net speedparts: b0.take -> top.feed',
+                  'net topmachines: top.take -> finished.fill'])
+    Path('lab_sb_upgrade.fk').write_text('\n'.join(lines)+'\n')
+
 if __name__=='__main__':
     structures()
     modules()
     trunk()
+    redworks()
     fixture()
+    shared()

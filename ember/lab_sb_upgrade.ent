@@ -1,0 +1,5 @@
+inserter 257,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"type":"item","name":"assembling-machine-3"}}'
+inserter 259,73 S
+inserter 261,71 W
+small-electric-pole 257,73
+small-electric-pole 261,73

@@ -2,7 +2,25 @@
 
 Use **30 blue packs/min** as the sustained planning allowance for one supplied bay after startup. Reserve 90 green circuits, 90 copper plates, 90 plastic, 30 engines and 15 sulfur each minute at the eastern bus inputs. Supply these before counting any surplus for other consumers. Delivery and consumption upstream of those inputs still need a game check.
 
-## Measurements
+## Northern plastic route and equipment demand
+
+[Factory fixture](lab_sb_factory.fk) · [Upgrade fixture](lab_sb_upgrade.fk) · [Compiled layout](Kilnway-spine.svg)
+
+Factorio 2.1.28, free power, no research bonuses. The fixtures check entity positions, recipes and directions against the compiled layouts. The three plastic plants, two red-circuit lines, green circuit taps, local cable machines, structure presses and module machines run together. Supply per minute is 135 coal, 2,700 petroleum gas, 180 green circuits, 30 engines, 90 copper at the science end, 540 bulk copper from the north, 48 steel and 15 sulfur. This tests the consumers. Mining, refining, logistics deliveries and swarm construction remain field dependencies.
+
+| Test | Blue packs/min | Structures/min | Speed modules/min at sink | Productivity modules/min | AM3/min |
+|---|---:|---:|---:|---:|---:|
+| Plastic plants and shared belts, two 2-minute windows after 12 minutes filling | 30.5 | 23.5 | 3 | 3 | — |
+| Upgrade workshop consuming speed modules, 4 minutes after 10 minutes filling | 30.5 | 22.75 | Consumed locally | 3 | 0.75 |
+
+The upgrade fixture supplies 1.5 AM2/min to the requester and removes finished AM3s. Its four-minute window delivered three AM3s, 122 science packs, 91 structures and 12 productivity modules. The 30 packs/min recipe ceiling still applies. The module shop has no spare speed capacity with upgrades running continuously. Actual construction demand should let speed modules accumulate once the AM3 stock limit trips.
+
+```
+python -B sb_lab.py factory --warm 12 --minutes 2 --windows 2
+python -B sb_lab.py upgrade --warm 10 --minutes 4 --windows 1
+```
+
+## Earlier measurements
 
 FK Oracle, Factorio 2.1.28, no research bonuses, free power, no enemies or construction delay. Figures are item arrivals at output chests per minute. Each run uses three consecutive two-minute windows after the indicated warmup. Small variations come from batch timing and stored items. Use the recipe ceiling for sustained planning even if one window exceeds it.
 
@@ -13,7 +31,7 @@ FK Oracle, Factorio 2.1.28, no research bonuses, free power, no enemies or const
 | Green circuits, one copy | 90 iron, 135 copper | 3 min | 88.5 / 90 / 90 | 89.50 circuits |
 | Engines | 153 iron, 38.25 steel | 10 min | 37.5 / 38 / 38 | 37.83 engines |
 
-The integrated test includes the 283-entity bay, 181-entity bus extension, 175-entity chemical delivery route and both source chests. The original inserter at (92,101) extracted 51.5 plastic/min, which capped the recipe at about 17.2 packs/min. Replacing it with a fast inserter raised measured plastic delivery to 90/min. With the new pickup, windows starting at minute 6 produced 19.5, 24 and 30.5 packs/min as the belts filled. Engines also took time to fill their line. With the same input rates they averaged 30.17/min starting at minute 3 and 37.83/min starting at minute 10.
+The previous south-route test included the 283-entity bay, 181-entity bus extension, 175-entity chemical delivery route and both source chests. The original inserter at (92,101) extracted 51.5 plastic/min, which capped the recipe at about 17.2 packs/min. Replacing it with a fast inserter raised measured plastic delivery to 90/min. With the new pickup, windows starting at minute 6 produced 19.5, 24 and 30.5 packs/min as the belts filled. Engines also took time to fill their line. With the same input rates they averaged 30.17/min starting at minute 3 and 37.83/min starting at minute 10.
 
 Allow both board copies for science plus other consumers. One copy has essentially no surplus for the mall or electric engines. A second copy on shared belts is a capacity assumption. The test measures one. The engine line has roughly 8 engines/min available after blue science, before robot pickup and other uses.
 
