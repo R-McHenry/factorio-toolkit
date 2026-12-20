@@ -399,6 +399,8 @@ def cmd_view(word, args) -> int:
         p.add_argument("--limit", type=int, help="show this many entities at most (default: all)")
         p.add_argument("--names", nargs="*", default=[], help="only these entities")
         p.add_argument("--ghosts", action="store_true", help="only ghosts")
+        p.add_argument("--closed-lanes", action="store_true",
+                       help="also show lanes blocked by underground side feeds in the area")
         p.add_argument("--carry", nargs="*", default=[], help="only carriers holding these items")
     if word == "look":
         p.add_argument("--scale", type=int, metavar="N", help="one character for N by N cells (default: 1, "
@@ -438,6 +440,11 @@ def cmd_view(word, args) -> int:
               f"{reading.tick}")
         return OK
     if word == "inspect":
+        if o.closed_lanes:
+            from .game.inspection import closed_lanes
+            for row in closed_lanes(reading):
+                print(f"closed {row['cell']} lane {row['lane']} into {row['underground']}"
+                      f" holding {row['held']}")
         v = views.inspect(reading, layout, limit=o.limit, names=tuple(o.names), ghosts=o.ghosts,
                           carry=tuple(o.carry), at=at)
     elif word == "walk":
@@ -597,6 +604,9 @@ def cmd_sim(args) -> int:
                                     "table", "status", "read", "run"))
     p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, the "
                    "record to print, or run's game time (10m)")
+    p.add_argument("--robot-ticks", type=int, default=0, help="play, run: sample robots every N ticks into a new .robots.jsonl file")
+    p.add_argument("--new-record", action="store_true",
+                   help="play, run: refuse an existing record or log before starting")
     p.add_argument("--background", action="store_true", help="play, run: start it in a process "
                    "of its own and return; `fk sim status`, `read` and `stop` speak to it")
     p.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
@@ -713,11 +723,22 @@ def cmd_sim(args) -> int:
             print(f"{o.names[0]}: the plan reads")
             return OK
         record = os.path.abspath(_record_path(folder, o.record or name))
+        robot_path = os.path.splitext(record)[0] + ".robots.jsonl"
+        if o.robot_ticks < 0:
+            raise _misuse("--robot-ticks needs a positive interval or zero to disable")
+        if o.robot_ticks and (os.path.lexists(robot_path) or robot_path == record):
+            raise _misuse(f"choose another --record NAME for robot samples: {robot_path}")
+        if o.new_record:
+            for output in (record, pback.log_of(record)):
+                if os.path.lexists(output):
+                    raise _misuse(f"{output} already exists, choose another --record NAME")
         os.makedirs(os.path.dirname(record), exist_ok=True)
         if o.background:                        # K36: in a process of its own
             words = [o.word, source if o.word == "play" else o.names[0], "--folder", folder,
                      "--record", record]
             words += ["--fresh"] if o.fresh else []
+            if o.robot_ticks:
+                words += ["--robot-ticks", str(o.robot_ticks)]
             words += ["--map", os.path.abspath(o.map)] if o.map else []
             words += ["--factorio", o.factorio] if o.factorio else []
             st = pback.start(folder, words, plan=source, record=record)
@@ -746,8 +767,19 @@ def cmd_sim(args) -> int:
                 game = pgame.attach(folder)
             try:
                 played = True
-                rec = pplay.play(plan, game, record=record, resume=not o.fresh, echo=say,
-                                 base_dir=base, folder=folder, stop=mine)
+                from contextlib import ExitStack
+                with ExitStack() as stack:
+                    capture = {}
+                    if o.robot_ticks:
+                        stream = stack.enter_context(open(robot_path, "x", encoding="utf-8", newline="\n"))
+                        say(f"robot samples: {robot_path}")
+
+                        def emit(row):
+                            print(json.dumps(row, separators=(",", ":")), file=stream, flush=True)
+
+                        capture = dict(robot_ticks=o.robot_ticks, on_robots=emit)
+                    rec = pplay.play(plan, game, record=record, resume=not o.fresh, echo=say,
+                                     base_dir=base, folder=folder, stop=mine, **capture)
             finally:
                 if own:
                     game.stop()

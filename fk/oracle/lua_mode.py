@@ -157,7 +157,7 @@ def _joined(design, net) -> str:
     return n.joined if n is not None and n.joined else net
 
 
-def groups(design, table, *, layout=None, catalog=None) -> tuple:
+def groups(design, table, *, layout=None, catalog=None, terminals=()) -> tuple:
     """For each net and item: the entities its drivers give from and its consumers take into, and
     the ports that end in the world, resolved from the ports (cells, edges and what stands on
     them). -> ``(groups, left_out)``, ``left_out`` being ``(port, why)`` pairs (O7)."""
@@ -182,7 +182,8 @@ def groups(design, table, *, layout=None, catalog=None) -> tuple:
     info = {}
     for r in table.rows:
         if r.port not in info:
-            info[r.port] = _end_of(design, layout, catalog, node, r.port)
+            info[r.port] = (("end", "", "") if r.port in terminals else
+                            _end_of(design, layout, catalog, node, r.port))
     # who drives and who is driven, by entity
     drives = {k for r in table.rows if r.role == DRIVER
               for kind, k, _w in [info[r.port]] if k and kind in ("machine", "chest")}

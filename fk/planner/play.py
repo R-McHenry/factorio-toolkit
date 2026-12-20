@@ -794,7 +794,8 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
          folder: str | None = None, interval: int = INTERVAL_TICKS,
-         capital: int = CAPITAL_TICKS, look: int = LOOK_TICKS, stop=None):
+         capital: int = CAPITAL_TICKS, look: int = LOOK_TICKS, stop=None,
+         robot_ticks: int = 0, on_robots=None):
     """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``.
     ``plan`` is a ``Plan`` or its text; ``record`` a path the record is saved to; ``echo(line)``
     gets each line as it is made; ``base_dir`` is where the plan's file names are read from;
@@ -811,6 +812,8 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
 
     A play that stops on a failure (an action the game refuses outright, a game that does not
     answer) raises what failed, after saving the record with the reason in ``stopped``."""
+    if not isinstance(robot_ticks, int) or robot_ticks < 0 or (robot_ticks and not callable(on_robots)):
+        raise Misuse("play: robot_ticks is zero or a positive tick interval with on_robots callback")
     interval = int(interval)
     if interval < 1:
         raise Misuse(f"play: the record's interval is a whole number of ticks, at least 1, got "
@@ -932,7 +935,17 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         done = p.look(t, read, act)
         return done, len(p.actions) + len(p.views) > n
 
+    last_robot = None
+
+    def observe(t):
+        nonlocal last_robot
+        if robot_ticks and last_robot != t:
+            from ..game.swarm import sample
+            on_robots(sample(game))
+            last_robot = t
+
     try:
+        observe(now)
         sample_now()
         capital_now(now)
         ended, acted = look_at(now)
@@ -942,8 +955,21 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
             tick_capital = ((now // capital) + 1) * capital if capital else None
             stops = [t for t in (nxt, tick_sample, tick_capital, p.end) if t is not None]
             target = min(stops)
+            # Extra observations cannot move a condition look, record boundary or checkpoint.
+            while robot_ticks and last_robot + robot_ticks < target:
+                game.run_to(last_robot + robot_ticks)
+                now = game.tick()
+                observe(now)
+                if stop is not None and (reason := stop(now)):
+                    p.stop(str(reason))
+                    say(f"play: stopped at tick {now} ({hm(now)}) by {reason}")
+                    break
+            if p.stopped:
+                break
             game.run_to(target)
             now = game.tick()
+            if robot_ticks and now >= last_robot + robot_ticks:
+                observe(now)
             capital_now(now)
             if nxt is not None and now >= nxt or (p.end is not None and now >= p.end):
                 ended, acted = look_at(now)
@@ -953,6 +979,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
                     last_cp[0] = now
             else:
                 sample_now()
+        observe(now)
         last = rec.sample(game)             # the game as the play ends is always a row (K19)
         if last_sample is None or last.tick > last_sample:
             intervals.append(last)

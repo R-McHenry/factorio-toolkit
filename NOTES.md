@@ -5411,3 +5411,17 @@ Y13 keeps selection explicit because including all standing sources could re-pas
 K16 strict is opt-in so historic plans can still wait on just the accepted work.
 X1 robot orders and provider counts come from the installed 2.1.28 runtime API and a private
 copy of steady50_ninety. K24 combines roots before allocating coproducts.
+
+## Astra, replay and observations
+
+The fresh 2.1.28 replay in .game/astra-replay-50751e7e reproduced all 589 action times, 92
+intervals and 92 capital rows. The 300-tick capture in .game/astra-window-7379716 starts
+from its bridge save. K19 uses extra stops between scheduler boundaries so no extra condition
+looks occur. K37 adds an opt-in record and log preflight. X1/X20 targeted pickups are already
+reflected in provider supply in the storage-chest experiment. Keep counts separate.
+
+K24 terminal demands are opt-in per item because neither lab research nor available fleet
+capacity follows from a connected belt. I1 accepts the shared hand spelling already produced
+by the router and read by the judge. The routegreen fixture failed before that change.
+X3 exposes the existing judge lane calculation over physical readings. See docs/ASTRA.md.
+Version 0.4.0 invalidates cached pre-Astra results (U1).

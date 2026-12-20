@@ -86,6 +86,10 @@ def _net_problem(kind, name, net):
     parts = net.split("|")
     if len(parts) > 2:
         return f"a {name} has two lanes, not {len(parts)} ({net})"
+    if kind == "inserter" and len(parts) == 1 and "+" in net:
+        names = net.split("+")
+        if all(names) and len(set(names)) == len(names):
+            return None
     for part in parts:
         if "+" in part:
             return f"a {name} carries two nets on one lane ({net})"
@@ -157,6 +161,11 @@ def invariants(layout, catalog) -> tuple:
         ekind = catalog.kind(e.name)
         if ekind in CARRIERS and (kind == "net" or e.attr("net") is not None):
             why = _net_problem(ekind, e.name, e.attr("net"))
+            if not why and ekind == "inserter" and kind == "net" and "+" in e.attr("net"):
+                for n in net_names(e.attr("net")):
+                    if n not in nets:
+                        why = f"shared inserter names undeclared net {n}"
+                        break
             if why:
                 out.append(_bad(key, why))
         # the cells: a clash, and the module's area

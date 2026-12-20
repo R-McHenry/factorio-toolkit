@@ -635,7 +635,8 @@ Rails are left out.
 - **I1.** The writer refuses a layout that breaks an invariant, and this is the only thing that
   stops a compile by itself (J6). The invariants are: two entities on one cell, an entity outside
   its module's area, a key whose owner does not resolve, a duplicate key, a carrier with no net
-  or with two nets, and a line that does not parse.
+  or with two nets on one lane, and a line that does not parse. An inserter has no lanes.
+  It can carry several distinct nets written with +, subject to the judge's reach and leak checks.
 
 **Writing the game**
 
@@ -854,6 +855,9 @@ commands on the live game (K17).
   file alone and needs no game.
   A material basket uses the same machine and recipe assumptions and shares coproducts
   across targets. K19 interval rows give separately measured production and use rates.
+  A script can state per-item lab and roboport input demand and cap external refill.
+  The result lists per-item supplies and sink rates, free ingredients outside the design,
+  and depletion under declared inventory and refill assumptions. Physical delivery is separate.
 - **K25.** A headless game has no player to hold the game's alerts, so a play reads its own from
   what stands, at each interval and each look: the force's entities destroyed and what it
   destroyed since the map began (`lost`, `kills`), its entities not at full health (`damaged`),
@@ -930,7 +934,8 @@ commands on the live game (K17).
   it between two ticks, and its first line says the tick it read at. A load of a save state
   (`fk sim load NAME`, a view's `--from SAVE`) restarts the game, so while a play runs it is
   refused with a line that names the play and says how to look in.
-- **K37.** The record of a play that has not ended is readable. Before each run of time the
+- **K37.** Play and run with `--new-record` check for a record or log of that name
+  before starting and refuse an existing one. The record of a play that has not ended is readable. Before each run of time the
   play adds the rows made since the last to the record's file, each as one whole line; a
   reader takes the whole lines, so it gets every row so far and no part of one. When the play
   ends the file is replaced, whole, by the finished record. `fk sim table RECORD` (K28) prints
@@ -1241,7 +1246,12 @@ poles, roboports and beacons.
   Readings include inserter targets and observed pole and logistic chest network identities
   where exposed. A separate snapshot gives deployed robots, cargo, orders, energy, charging,
   network counts and optional item supply. Spatial counts use current positions. Interval
-  averages weight samples by elapsed ticks to the next observation.
+  averages weight samples by elapsed ticks to the next observation. For a normal-quality
+  item the snapshot distinguishes targeted pickups, targeted deliveries, cargo and
+  construction obligations grouped by the networks the game says cover each job.
+  A play can sample deployed robots independently every N ticks from its actual start
+  or resume point and at its end, without extra condition looks. The CLI writes these
+  observations to a separate new JSON lines file when --robot-ticks is positive.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
   compare, census, stock, and look, which also takes the terrain of its area (X19). No view
   makes a game call of its own. The view commands, and the views a plan asks for (K21), take the
@@ -1281,6 +1291,8 @@ poles, roboports and beacons.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.
+  A reading exposes the judge's lane graph and identifies underground side feeds that
+  block one incoming belt lane. A ghost is not yet a physical carrier.
 - **X4.** Given a layout, each entity of the reading is matched to a layout entity by cell and
   name (L2) and carries its key, its instance path and its net. A script takes the matched
   reading, with the nets that stand (X3) filled in for the rest, through a call of B18.

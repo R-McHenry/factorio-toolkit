@@ -10,8 +10,20 @@ def sample(game, item=None):
     code = link.lua_text("swarm", SURFACE=link.q(game.surface), FORCE=link.q(game.force),
                          ITEM=link.q(item) if item else "nil", TAG=tag)
     data = game.read_output(code, tag, "swarm")
-    for name in ("robots", "ports", "networks"):
+    for name in ("robots", "ports", "networks", "jobs"):
         data[name] = data.get(name) or []
+    for robot in data["robots"]:
+        for key in ("orders", "cargo"):
+            robot[key] = robot.get(key) or []
+    for job in data["jobs"]:
+        job["networks"] = job["networks"] or []
+    if item:
+        for network in data["networks"]:
+            for k in ("pickup_points", "delivery_points"):
+                network[k] = network.get(k) or []
+            network["in_transit"] = sum(
+                it["count"] for robot in data["robots"] if robot.get("network") == network["id"]
+                for it in robot["cargo"] if it["name"] == item and it.get("quality","normal") == "normal")
     return data
 
 
@@ -24,8 +36,21 @@ def supply(snapshot, cell, demand):
             if max(abs(x + .5 - p["x"]), abs(y + .5 - p["y"])) <= p["radius"]}
     return [dict(network=n["id"], stock=n["stock"], providers=n["supply"],
                  shortfall=max(0, demand - sum(n["supply"].values())),
+                 in_transit=n.get("in_transit"),
+                 targeted_pickup=n.get("pickup"), targeted_delivery=n.get("delivery"),
                  available=n["available_construction"])
             for n in snapshot["networks"] if n["id"] in near]
+
+
+def obligations(snapshot):
+    """Observed normal-quality jobs by exact set of covering networks, including uncovered jobs."""
+    from collections import Counter
+    if not snapshot.get("item"):
+        raise ValueError("sample a named item")
+    groups = Counter()
+    for job in snapshot["jobs"]:
+        groups[tuple(sorted(job["networks"]))] += job["count"]
+    return dict(groups)
 
 
 def counts(snapshot, area=None):

@@ -79,6 +79,28 @@ def section(reading, area, *, exclude=(), catalog=None):
     return part, tuple(crossing), tuple(sorted(edge))
 
 
+def lane_graph(reading, *, hand, bulk_hand, catalog=None):
+    """Judge's lane graph over physical carriers. Give the force's hand sizes explicitly."""
+    from ..judge.carriers import graph
+    from ..judge.lanes import build
+    cat = _catalog(catalog)
+    lay = reading.layout
+    standing = {k: e for k, e in lay.entities.items() if reading.seen[k].state != GHOST}
+    return build(graph(replace(lay, entities=standing), cat), cat, hand=hand, bulk_hand=bulk_hand)
+
+
+def closed_lanes(reading, *, catalog=None):
+    """Underground side feeds masked by geometry. Counts are instantaneous, not rates."""
+    # Hand capacities have no bearing on whether a belt enters the closed side.
+    lanes = lane_graph(reading, hand=1, bulk_hand=1, catalog=catalog)
+    lay = reading.layout
+    for (key, side), target in sorted(lanes.closed):
+        label = "lane1" if side == "L" else "lane2"
+        held = tuple((n, q) for inv, n, q in reading.seen[key].holds if inv == label)
+        yield dict(key=key, cell=lay.xy(lay.entities[key]), lane=side, held=held,
+                   target=target, underground=lay.xy(lay.entities[target]))
+
+
 def locations(reading, item):
     """Inventory observations only. Network membership does not imply supply."""
     lay = reading.layout

@@ -157,10 +157,10 @@ The machines and raw inputs ``rate`` items per second of ``item`` takes.
 ### `rate_plan`
 
 ```python
-rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) -> RatePlan
+rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None, terminal_rates=None, refill=None) -> RatePlan
 ```
 
-The planned rate of every machine connection of ``design`` in steady state, its outputs taken at their asks (K24, O7). ``table``: the design's ask table (default ``asks(design)``); ``outputs``: {sink port: rate} in place of the table's figures (to plan a design at the rate it makes rather than the rate it asks); ``layout``: the entities (default the design's).
+The planned rate of every machine connection of ``design`` in steady state, its outputs taken at their asks (K24, O7). ``table``: the design's ask table (default ``asks(design)``); ``outputs``: {sink port: rate} in place of the table's figures (to plan a design at the rate it makes rather than the rate it asks). terminal_rates maps lab or roboport input ports to {item: assumed demand/s}. refill limits external supplies by {(port, item): items/s}. Both describe conditional flows. Neither changes the oracle or proves physical delivery.
 
 ## Checks as calls (B10, Q11)
 
@@ -1082,7 +1082,7 @@ RatioRow(item: 'str', recipe: 'str', machine: 'str', count: 'float', rate: 'floa
 
 ### `RatePlan`
 
-RatePlan(design: 'str' = '', rows: 'tuple' = (), machines: 'tuple' = (), recipes: 'tuple' = (), short: 'tuple' = (), bottleneck: 'tuple' = (), not_planned: 'tuple' = (), duty_words: 'tuple' = (), settled: 'bool' = True, *, findings: 'tuple' = (), lines: 'tuple' = ())
+RatePlan(design: 'str' = '', rows: 'tuple' = (), machines: 'tuple' = (), recipes: 'tuple' = (), short: 'tuple' = (), bottleneck: 'tuple' = (), not_planned: 'tuple' = (), duty_words: 'tuple' = (), settled: 'bool' = True, supplies: 'tuple' = (), demands: 'tuple' = (), unconnected: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
 
 | field | type | default |
 |---|---|---|
@@ -1097,6 +1097,9 @@ RatePlan(design: 'str' = '', rows: 'tuple' = (), machines: 'tuple' = (), recipes
 | `not_planned` | `tuple` | `()` |
 | `duty_words` | `tuple` | `()` |
 | `settled` | `bool` | `True` |
+| `supplies` | `tuple` | `()` |
+| `demands` | `tuple` | `()` |
+| `unconnected` | `tuple` | `()` |
 
 ### `RateRow`
 

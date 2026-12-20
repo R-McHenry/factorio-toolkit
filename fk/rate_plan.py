@@ -66,6 +66,7 @@ differ the word says so and gives their range).
 from __future__ import annotations
 
 import importlib
+import math
 from dataclasses import dataclass
 
 from .asks import nominal as _nominal
@@ -127,6 +128,24 @@ class RatePlan(Result):
     not_planned: tuple = ()         # ((port, why), ...)
     duty_words: tuple = ()          # lines: the duty= words to write
     settled: bool = True
+    supplies: tuple = ()             # (port, item, planned/s, cap/s or None)
+    demands: tuple = ()              # (port, item, requested/s, planned/s)
+    unconnected: tuple = ()          # (machine, freely supplied ingredient, planned/s)
+
+    def depletion(self, stock, refill=None):
+        """Seconds until depletion at planned draw, keyed by (port, item). Missing refill is unknown."""
+        refill = refill or {}
+        result = {}
+        for port, item, draw, _ in self.supplies:
+            key = port, item
+            if key not in stock or key not in refill:
+                result[key] = None
+                continue
+            qty, incoming = stock[key], refill[key]
+            if not all(math.isfinite(v) and v >= 0 for v in (qty, incoming)):
+                raise Misuse("stock and refill must be finite and nonnegative")
+            result[key] = qty / (draw - incoming) if draw > incoming + _EPS else math.inf
+        return result
 
     def of(self, net: str, port: str) -> RateRow | None:
         for r in self.rows:
@@ -156,11 +175,14 @@ def _items_of(row, pd) -> tuple:
                                for it in (lane if isinstance(lane, (tuple, list)) else (lane,))))
 
 
-def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) -> RatePlan:
+def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None,
+              terminal_rates=None, refill=None) -> RatePlan:
     """The planned rate of every machine connection of ``design`` in steady state, its outputs
     taken at their asks (K24, O7). ``table``: the design's ask table (default ``asks(design)``);
     ``outputs``: {sink port: rate} in place of the table's figures (to plan a design at the rate
-    it makes rather than the rate it asks); ``layout``: the entities (default the design's)."""
+    it makes rather than the rate it asks). terminal_rates maps lab or roboport input ports
+    to {item: assumed demand/s}. refill limits external supplies by {(port, item): items/s}.
+    Both describe conditional flows. Neither changes the oracle or proves physical delivery."""
     # TEST: K24 a straight chain: every machine at the fraction the output ask needs
     # TEST: K24 an over-built stage: two gear makers asked 1/s share it, duty 1/3 each
     # TEST: K24 a design short by design names its bottleneck and the shortfall
@@ -175,7 +197,26 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) ->
         raise Misuse("rate_plan: the design has no layout of its entities")
     outputs = dict(outputs or {})
     node = layout.node or design.root
-    grps, left = L.groups(design, table, layout=layout, catalog=cat)
+    terminal_rates = terminal_rates or {}
+    refill = refill or {}
+    info = {r.port: L._end_of(design, layout, cat, node, r.port) for r in table.rows}
+    for p, values in terminal_rates.items():
+        key = info.get(p, (None, None))[1]
+        rows = [r for r in table.rows if r.port == p]
+        expected = {it for r in rows for it in _items_of(r, design.ports.get(p))}
+        if (not key or cat.kind(layout.entities[key].name) not in ("lab", "roboport")
+                or any(r.role != CONSUMER for r in rows) or not expected
+                or set(values) != expected or p in outputs):
+            raise Misuse(f"terminal_rates: specify every item of a lab or roboport input once: {p}")
+        info[p] = ("end", key, "")
+    grps, left = L.groups(design, table, layout=layout, catalog=cat, terminals=terminal_rates)
+    sources = {(p, g.item) for g in grps for p in g.supply}
+    for pair in refill:
+        if pair not in sources:
+            raise Misuse(f"refill: no such supply {pair}")
+    for v in [*refill.values(), *(v for values in terminal_rates.values() for v in values.values())]:
+        if not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
+            raise Misuse(f"expected a finite nonnegative rate, got {v!r}")
     by_row = {}
     for r in table.rows:
         by_row.setdefault((r.port, r.role), r)
@@ -211,6 +252,14 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) ->
             for g in grps]
     sinks = [[(p, float(outputs[p]) if p in outputs else L.sink_cap(by_row.get((p, CONSUMER))))
               for p in g.sink] for g in grps]
+    for gi, g in enumerate(grps):
+        for j, (p, cap) in enumerate(caps[gi]):
+            if (p, g.item) in refill:
+                v = refill[p, g.item]
+                caps[gi][j] = (p, min(v, cap) if cap >= 0 else v)
+        for j, (p, cap) in enumerate(sinks[gi]):
+            if p in terminal_rates:
+                sinks[gi][j] = (p, terminal_rates[p][g.item])
     need, make = {}, {}
     for g in grps:
         i = g.item
@@ -405,7 +454,6 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) ->
     for gi, g in enumerate(grps):
         for n in g.nets:
             gindex[(n, g.item)] = gi
-    info = {r.port: L._end_of(design, layout, cat, node, r.port) for r in table.rows}
     found, not_planned = [], [(p, f"{why}: the script cannot move items for it; a machine fed "
                                "through it is given the item freely, as in Lua mode (O2)")
                               for p, why in left]
@@ -501,6 +549,13 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) ->
             planned += (got if r.role == CONSUMER else gave).get((gi, r.port), 0.0)
         figure = float(outputs[r.port]) if (r.role == CONSUMER and r.port in outputs) \
             else r.figure
+        if r.port in terminal_rates:
+            figure = sum(terminal_rates[r.port][it] for it in items)
+            notes.append("declared terminal demand, no physical delivery check")
+        elif r.role == DRIVER:
+            notes.append("external supply assumed, stock not modelled")
+        if len(items) > 1:
+            notes.append("combined rate, check item split and lane delivery")
         rows.append(RateRow(r.net, r.port, r.role, items, "end", key or "", "", planned,
                             figure, None, None, "; ".join(notes)))
 
@@ -601,7 +656,20 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None) ->
     if duty_words:
         lines.append("duty= to write:")
         lines += [f"  {w}" for w in duty_words]
-    return RatePlan(design=design.name, rows=tuple(sorted(rows, key=lambda x: (x.net, x.port))),
+    supplies = tuple((p, g.item, gave.get((i, p), 0.0), c if c >= 0 else None)
+                     for i, g in enumerate(grps) for p, c in caps[i])
+    demands = tuple((p, g.item, c, got.get((i, p), 0.0))
+                    for i, g in enumerate(grps) for p, c in sinks[i])
+    unconnected = tuple((k, item, -value * u[k]) for k in sorted(rates)
+                        for item, value in sorted(rates[k].items())
+                        if value < -_EPS and item not in need[k] and u[k] > _EPS)
+    for k, item, amount in unconnected:
+        lines.append(f"  assumed input: {k} needs {amount:.4g}/s {item} outside the model")
+    for p, item, draw, bound in supplies:
+        if (p, item) in refill:
+            lines.append(f"  {p} {item}: draw {draw:.4g}/s, capped at {bound:.4g}/s with refill")
+    return RatePlan(design=design.name, unconnected=unconnected, supplies=supplies, demands=demands,
+                    rows=tuple(sorted(rows, key=lambda x: (x.net, x.port))),
                     machines=machines, recipes=recipes, short=tuple(short),
                     bottleneck=tuple(bottleneck), not_planned=tuple(not_planned),
                     duty_words=tuple(duty_words), settled=settled, findings=tuple(found),
