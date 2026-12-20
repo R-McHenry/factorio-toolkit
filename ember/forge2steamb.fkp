@@ -1,0 +1,14 @@
+fkp 3 forge2steamb
+inst block literal origin 0,0 rot 0
+e block/1 heat-exchanger -14,-8 S
+e block/2 steam-turbine -20,-9 E
+e block/3 steam-turbine -25,-9 E
+e block/4 pipe -14,-6
+e block/5 pipe -15,-6
+e block/6 pipe -16,-7
+e block/7 pipe -17,-7
+e block/8 pipe -17,-8
+e block/9 pipe -17,-9
+e block/10 small-electric-pole -19,-7
+e block/11 small-electric-pole -24,-7
+e block/12 pipe -16,-6

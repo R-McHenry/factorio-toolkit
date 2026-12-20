@@ -1,0 +1,43 @@
+from kilnway_i_117
+(
+[
+  decon 75,62,76,62
+  turn @10,66 transport-belt S
+  at +40s
+  loop: paste kilnway_return.fkp @0,0 ghosts strict
+  at +100s
+  game --file gantry_flow.lua
+]
+[
+  recipe @-4,2 assembling-machine-1 splitter
+  carry iron-plate 35 in @-4,2
+  carry electronic-circuit 35 in @-4,2
+  carry transport-belt 28 in @-4,2
+  at +90s
+  carry iron-plate 100 in @0,-4
+  at +80s
+  game --file gantry_audit.lua
+  game --file kilnway_counts.lua
+]
+[
+  at +45s
+  carry advanced-circuit 45 in @0,2
+  carry steel-plate 45 in @0,2
+  carry iron-gear-wheel 45 in @0,2
+  at +80s
+  game --file gantry_mill.lua
+]
+[
+  at 118m
+  game --file deltastats.lua
+  save kilnway_j_118
+  at 119m
+  game --file deltastats.lua
+  save kilnway_j_119
+  at 120m
+  game --file deltastats.lua
+  save kilnway_j_120
+  stop
+]
+)
+end 121m

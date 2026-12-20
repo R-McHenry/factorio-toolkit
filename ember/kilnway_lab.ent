@@ -1,0 +1,20 @@
+inserter 6,11 W
+transport-belt 7,11 E
+transport-belt 8,11 E
+transport-belt 9,11 S
+transport-belt 9,12 S
+transport-belt 9,13 S
+transport-belt 9,14 S
+transport-belt 9,15 S
+transport-belt 9,16 S
+transport-belt 9,17 S
+transport-belt 9,18 S
+transport-belt 9,19 S
+transport-belt 9,20 S
+transport-belt 9,21 S
+transport-belt 9,22 W
+transport-belt 8,22 W
+transport-belt 7,22 W
+inserter 6,22 E
+inserter 2,22 W
+inserter 6,23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'

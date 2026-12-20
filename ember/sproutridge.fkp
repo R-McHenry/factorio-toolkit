@@ -1,0 +1,10 @@
+fkp 3 sproutridge
+inst block literal origin 0,0 rot 0
+e block/1 long-handed-inserter -3,62 W
+e block/2 transport-belt -1,62 S
+e block/3 electric-mining-drill -14,85
+e block/4 electric-mining-drill -11,85
+e block/5 electric-mining-drill -8,85
+e block/6 small-electric-pole -4,85
+e block/7 small-electric-pole -10,87
+e block/8 small-electric-pole -15,87

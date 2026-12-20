@@ -1,0 +1,157 @@
+fkp 3 kw_pit
+inst block literal origin 0,0 rot 0
+e block/1 small-electric-pole 273,-25
+e block/2 small-electric-pole 273,-31
+e block/3 small-electric-pole 273,-37
+e block/4 small-electric-pole 273,-43
+e block/5 small-electric-pole 273,-49
+e block/6 small-electric-pole 276,-49
+e block/7 small-electric-pole 282,-49
+e block/8 small-electric-pole 288,-49
+e block/9 small-electric-pole 294,-49
+e block/10 small-electric-pole 300,-49
+e block/11 small-electric-pole 273,-54
+e block/12 small-electric-pole 273,-57
+e block/13 small-electric-pole 276,-57
+e block/14 small-electric-pole 282,-57
+e block/15 small-electric-pole 288,-57
+e block/16 small-electric-pole 294,-57
+e block/17 small-electric-pole 300,-57
+e block/18 small-electric-pole 273,-62
+e block/19 small-electric-pole 273,-65
+e block/20 small-electric-pole 276,-65
+e block/21 small-electric-pole 282,-65
+e block/22 small-electric-pole 288,-65
+e block/23 small-electric-pole 294,-65
+e block/24 small-electric-pole 300,-65
+e block/25 electric-mining-drill 278,-55 S
+e block/26 electric-mining-drill 278,-51 N
+e block/27 electric-mining-drill 281,-55 S
+e block/28 electric-mining-drill 281,-51 N
+e block/29 electric-mining-drill 284,-55 S
+e block/30 electric-mining-drill 284,-51 N
+e block/31 electric-mining-drill 287,-55 S
+e block/32 electric-mining-drill 287,-51 N
+e block/33 electric-mining-drill 290,-55 S
+e block/34 electric-mining-drill 290,-51 N
+e block/35 electric-mining-drill 293,-55 S
+e block/36 electric-mining-drill 293,-51 N
+e block/37 electric-mining-drill 296,-55 S
+e block/38 electric-mining-drill 296,-51 N
+e block/39 electric-mining-drill 299,-55 S
+e block/40 electric-mining-drill 299,-51 N
+e block/41 electric-mining-drill 278,-63 S
+e block/42 electric-mining-drill 278,-59 N
+e block/43 electric-mining-drill 281,-63 S
+e block/44 electric-mining-drill 281,-59 N
+e block/45 electric-mining-drill 284,-63 S
+e block/46 electric-mining-drill 284,-59 N
+e block/47 electric-mining-drill 287,-63 S
+e block/48 electric-mining-drill 287,-59 N
+e block/49 electric-mining-drill 290,-63 S
+e block/50 electric-mining-drill 290,-59 N
+e block/51 electric-mining-drill 293,-63 S
+e block/52 electric-mining-drill 293,-59 N
+e block/53 electric-mining-drill 296,-63 S
+e block/54 electric-mining-drill 296,-59 N
+e block/55 electric-mining-drill 299,-63 S
+e block/56 electric-mining-drill 299,-59 N
+e block/57 transport-belt 299,-61 W
+e block/58 transport-belt 298,-61 W
+e block/59 transport-belt 297,-61 W
+e block/60 transport-belt 296,-61 W
+e block/61 transport-belt 295,-61 W
+e block/62 transport-belt 294,-61 W
+e block/63 transport-belt 293,-61 W
+e block/64 transport-belt 292,-61 W
+e block/65 transport-belt 291,-61 W
+e block/66 transport-belt 290,-61 W
+e block/67 transport-belt 289,-61 W
+e block/68 transport-belt 288,-61 W
+e block/69 transport-belt 287,-61 W
+e block/70 transport-belt 286,-61 W
+e block/71 transport-belt 285,-61 W
+e block/72 transport-belt 284,-61 W
+e block/73 transport-belt 283,-61 W
+e block/74 transport-belt 282,-61 W
+e block/75 transport-belt 281,-61 W
+e block/76 transport-belt 280,-61 W
+e block/77 transport-belt 279,-61 W
+e block/78 transport-belt 278,-61 W
+e block/79 transport-belt 277,-61 W
+e block/80 transport-belt 276,-61 W
+e block/81 transport-belt 275,-61 W
+e block/82 transport-belt 274,-61 W
+e block/83 transport-belt 273,-61 W
+e block/84 transport-belt 272,-61 W
+e block/85 transport-belt 271,-61 W
+e block/86 transport-belt 270,-61 W
+e block/87 transport-belt 269,-61 W
+e block/88 transport-belt 268,-61 W
+e block/89 transport-belt 267,-61 W
+e block/90 transport-belt 266,-61 W
+e block/91 transport-belt 265,-61 W
+e block/92 transport-belt 264,-61 S
+e block/93 transport-belt 264,-60 S
+e block/94 transport-belt 264,-59 S
+e block/95 transport-belt 264,-58 S
+e block/96 transport-belt 264,-57 S
+e block/97 transport-belt 264,-56 S
+e block/98 transport-belt 264,-55 S
+e block/99 transport-belt 264,-54 W
+e block/100 transport-belt 263,-54 W
+e block/101 transport-belt 262,-54 W
+e block/102 transport-belt 299,-53 W
+e block/103 transport-belt 298,-53 W
+e block/104 transport-belt 297,-53 W
+e block/105 transport-belt 296,-53 W
+e block/106 transport-belt 295,-53 W
+e block/107 transport-belt 294,-53 W
+e block/108 transport-belt 293,-53 W
+e block/109 transport-belt 292,-53 W
+e block/110 transport-belt 291,-53 W
+e block/111 transport-belt 290,-53 W
+e block/112 transport-belt 289,-53 W
+e block/113 transport-belt 288,-53 W
+e block/114 transport-belt 287,-53 W
+e block/115 transport-belt 286,-53 W
+e block/116 transport-belt 285,-53 W
+e block/117 transport-belt 284,-53 W
+e block/118 transport-belt 283,-53 W
+e block/119 transport-belt 282,-53 W
+e block/120 transport-belt 281,-53 W
+e block/121 transport-belt 280,-53 W
+e block/122 transport-belt 279,-53 W
+e block/123 transport-belt 278,-53 W
+e block/124 transport-belt 277,-53 W
+e block/125 transport-belt 276,-53 W
+e block/126 transport-belt 275,-53 W
+e block/127 transport-belt 274,-53 W
+e block/128 transport-belt 273,-53 W
+e block/129 transport-belt 272,-53 W
+e block/130 transport-belt 271,-53 W
+e block/131 transport-belt 270,-53 W
+e block/132 transport-belt 269,-53 W
+e block/133 transport-belt 268,-53 W
+e block/134 transport-belt 267,-53 W
+e block/135 transport-belt 266,-53 W
+e block/136 transport-belt 265,-53 W
+e block/137 transport-belt 264,-53 W
+e block/138 transport-belt 263,-53 W
+e block/139 transport-belt 262,-53 W
+e block/140 splitter 261,-54 W
+e block/141 transport-belt 260,-53 W
+e block/142 transport-belt 259,-53 W
+e block/143 transport-belt 258,-53 W
+e block/144 transport-belt 257,-53 W
+e block/145 transport-belt 256,-53 W
+e block/146 transport-belt 255,-53 W
+e block/147 transport-belt 254,-53 W
+e block/148 transport-belt 253,-53 W
+e block/149 transport-belt 252,-53 W
+e block/150 transport-belt 251,-53 W
+e block/151 transport-belt 250,-53 W
+e block/152 transport-belt 249,-53 W
+e block/153 transport-belt 248,-53 W
+e block/154 transport-belt 247,-53 W
+e block/155 transport-belt 246,-53 W

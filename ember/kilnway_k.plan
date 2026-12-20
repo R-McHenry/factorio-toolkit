@@ -1,0 +1,44 @@
+from kilnway_j_120
+(
+[
+  decon 90,58,90,58
+  decon 105,81,105,81
+  at +35s
+  bank: paste kilnway_bus.fkp @0,0 ghosts strict
+  wire @96,79 small-electric-pole @102,78 small-electric-pole copper
+  wire @126,78 small-electric-pole @126,85 small-electric-pole copper
+]
+[
+  carry advanced-circuit 45 in @0,2
+  carry steel-plate 45 in @0,2
+  carry iron-gear-wheel 45 in @0,2
+  carry coal 40 in @12,-17
+  carry iron-plate 80 in @28,32
+  carry electronic-circuit 24 in @28,32
+  at +90s
+  carry iron-plate 90 in @0,-4
+  game --file gantry_net.lua
+]
+[
+  at +40s
+  recipe @-4,2 assembling-machine-1 underground-belt
+  carry iron-plate 100 in @-4,2
+  carry transport-belt 50 in @-4,2
+  at +120s
+  game --file gantry_audit.lua
+  game --file kilnway_counts.lua
+]
+[
+  at 121m
+  game --file deltastats.lua
+  save kilnway_k_121
+  at 122m
+  game --file deltastats.lua
+  save kilnway_k_122
+  at 123m
+  game --file deltastats.lua
+  save kilnway_k_123
+  stop
+]
+)
+end 124m

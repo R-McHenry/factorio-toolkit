@@ -1,0 +1,13 @@
+fkp 3 gantryprime
+inst block literal origin 0,0 rot 0
+e block/1 assembling-machine-2 28,32 recipe=electric-mining-drill
+e block/2 inserter 24,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e block/3 storage-chest 24,35
+e block/4 inserter 3,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"small-electric-pole","type":"item"}}'
+e block/5 inserter 5,0 S
+e block/6 long-handed-inserter 29,30
+e block/7 inserter 7,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-cable","type":"item"}}'
+e block/8 inserter 20,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
+e block/9 inserter 28,34 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":26,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e block/10 fast-inserter 17,63 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":640,"first_signal":{"name":"transport-belt","type":"item"}}'
+e block/11 fast-inserter -10,77 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'

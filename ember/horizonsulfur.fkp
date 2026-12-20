@@ -1,0 +1,3 @@
+fkp 3 horizonsulfur
+inst block literal origin 0,0 rot 0
+e block/1 transport-belt 57,-14 N

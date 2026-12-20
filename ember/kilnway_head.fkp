@@ -1,0 +1,101 @@
+fkp 3 kilnway_head
+inst feed literal origin 90,34 rot 0
+w 0 copper feed/43 feed/44
+w 0 copper feed/43 feed/47
+w 0 copper feed/44 feed/45
+w 0 copper feed/45 feed/46
+w 0 copper feed/47 feed/48
+w 0 copper feed/47 feed/51
+w 0 copper feed/48 feed/49
+w 0 copper feed/49 feed/50
+w 0 copper feed/51 feed/52
+w 0 copper feed/51 feed/55
+w 0 copper feed/51 feed/67
+w 0 copper feed/52 feed/53
+w 0 copper feed/53 feed/54
+w 0 copper feed/55 feed/56
+w 0 copper feed/55 feed/59
+w 0 copper feed/56 feed/57
+w 0 copper feed/57 feed/58
+w 0 copper feed/59 feed/60
+w 0 copper feed/59 feed/63
+w 0 copper feed/60 feed/61
+w 0 copper feed/61 feed/62
+w 0 copper feed/63 feed/64
+w 0 copper feed/63 feed/68
+w 0 copper feed/64 feed/65
+w 0 copper feed/64 feed/69
+w 0 copper feed/65 feed/66
+w 0 copper feed/65 feed/70
+w 0 copper feed/66 feed/71
+e feed/1 splitter 82,27 E
+e feed/2 transport-belt 83,27 E
+e feed/3 transport-belt 84,27 S
+e feed/4 transport-belt 84,28 S
+e feed/5 transport-belt 84,29 S
+e feed/6 transport-belt 84,30 S
+e feed/7 transport-belt 84,31 S
+e feed/8 transport-belt 84,32 E
+e feed/9 transport-belt 83,26 E
+e feed/10 transport-belt 84,26 E
+e feed/11 transport-belt 85,26 E
+e feed/12 transport-belt 86,26 E
+e feed/13 transport-belt 87,26 E
+e feed/14 transport-belt 88,26 E
+e feed/15 underground-belt 89,26 E ug=in
+e feed/16 underground-belt 91,26 E ug=out
+e feed/17 transport-belt 92,26 E
+e feed/18 transport-belt 93,26 E
+e feed/19 splitter 94,27 E
+e feed/20 transport-belt 95,27 E
+e feed/21 transport-belt 96,27 S
+e feed/22 transport-belt 96,28 S
+e feed/23 transport-belt 96,29 S
+e feed/24 transport-belt 96,30 S
+e feed/25 transport-belt 96,31 S
+e feed/26 transport-belt 96,32 W
+e feed/27 transport-belt 95,26 E
+e feed/28 transport-belt 96,26 E
+e feed/29 splitter 90,31 S
+e feed/30 transport-belt 90,32 W
+e feed/31 transport-belt 89,32 W
+e feed/32 transport-belt 88,32 W
+e feed/33 transport-belt 87,32 W
+e feed/34 transport-belt 86,32 W
+e feed/35 transport-belt 91,32 E
+e feed/36 transport-belt 92,32 E
+e feed/37 transport-belt 93,32 E
+e feed/38 transport-belt 94,32 E
+e feed/39 transport-belt 85,32 S
+e feed/40 transport-belt 85,33 S
+e feed/41 transport-belt 95,32 S
+e feed/42 transport-belt 95,33 S
+e feed/43 small-electric-pole 86,34
+e feed/44 small-electric-pole 89,34
+e feed/45 small-electric-pole 91,34
+e feed/46 small-electric-pole 94,34
+e feed/47 small-electric-pole 86,38
+e feed/48 small-electric-pole 89,38
+e feed/49 small-electric-pole 91,38
+e feed/50 small-electric-pole 94,38
+e feed/51 small-electric-pole 86,42
+e feed/52 small-electric-pole 89,42
+e feed/53 small-electric-pole 91,42
+e feed/54 small-electric-pole 94,42
+e feed/55 small-electric-pole 86,46
+e feed/56 small-electric-pole 89,46
+e feed/57 small-electric-pole 91,46
+e feed/58 small-electric-pole 94,46
+e feed/59 small-electric-pole 86,50
+e feed/60 small-electric-pole 89,50
+e feed/61 small-electric-pole 91,50
+e feed/62 small-electric-pole 94,50
+e feed/63 small-electric-pole 86,54
+e feed/64 small-electric-pole 89,54
+e feed/65 small-electric-pole 91,54
+e feed/66 small-electric-pole 94,54
+e feed/67 small-electric-pole 82,44
+e feed/68 small-electric-pole 86,56
+e feed/69 small-electric-pole 89,56
+e feed/70 small-electric-pole 91,56
+e feed/71 small-electric-pole 94,56

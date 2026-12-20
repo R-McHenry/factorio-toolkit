@@ -1,0 +1,118 @@
+from kilnway_c_99
+(
+[
+  coal: paste gt_coal.fkp @0,0 ghosts strict
+  wire @48,44 small-electric-pole @48,39 small-electric-pole copper
+  wire @48,39 small-electric-pole @48,33 small-electric-pole copper
+  wire @48,33 small-electric-pole @52,28 small-electric-pole copper
+  lead: paste gt_lead.fkp @0,0 ghosts strict
+  wire @77,7 small-electric-pole @77,13 small-electric-pole copper
+  wire @77,13 small-electric-pole @77,15 small-electric-pole copper
+  reach: paste gt_reach.fkp @0,0 ghosts strict
+  wire @77,15 small-electric-pole @79,21 small-electric-pole copper
+  wire @79,21 small-electric-pole @85,21 small-electric-pole copper
+  wire @85,21 small-electric-pole @91,21 small-electric-pole copper
+  wire @91,21 small-electric-pole @97,21 small-electric-pole copper
+  wire @97,21 small-electric-pole @103,21 small-electric-pole copper
+  wire @103,21 small-electric-pole @109,21 small-electric-pole copper
+  wire @109,21 small-electric-pole @115,21 small-electric-pole copper
+  wire @115,21 small-electric-pole @121,21 small-electric-pole copper
+  wire @121,21 small-electric-pole @127,21 small-electric-pole copper
+  entry: paste gt_entry.fkp @0,0 ghosts strict
+  spur: paste gt_spur.fkp @0,0 ghosts strict
+  east1: paste gt_east1.fkp @0,0 ghosts strict
+  wire @127,21 small-electric-pole @133,21 small-electric-pole copper
+  wire @133,21 small-electric-pole @139,21 small-electric-pole copper
+  wire @139,21 small-electric-pole @145,21 small-electric-pole copper
+  wire @145,21 small-electric-pole @151,21 small-electric-pole copper
+  wire @151,21 small-electric-pole @157,21 small-electric-pole copper
+  wire @157,21 small-electric-pole @163,21 small-electric-pole copper
+  wire @163,21 small-electric-pole @169,21 small-electric-pole copper
+  wire @169,21 small-electric-pole @175,21 small-electric-pole copper
+  east2: paste gt_east2.fkp @0,0 ghosts strict
+  wire @175,21 small-electric-pole @180,17 small-electric-pole copper
+  wire @180,17 small-electric-pole @185,13 small-electric-pole copper
+  wire @185,13 small-electric-pole @190,9 small-electric-pole copper
+  wire @190,9 small-electric-pole @195,5 small-electric-pole copper
+  wire @195,5 small-electric-pole @200,1 small-electric-pole copper
+  wire @200,1 small-electric-pole @205,-3 small-electric-pole copper
+  wire @205,-3 small-electric-pole @210,-7 small-electric-pole copper
+  wire @210,-7 small-electric-pole @215,-11 small-electric-pole copper
+  wire @215,-11 small-electric-pole @220,-15 small-electric-pole copper
+  wire @220,-15 small-electric-pole @225,-19 small-electric-pole copper
+  east3: paste gt_east3.fkp @0,0 ghosts strict
+  wire @225,-19 small-electric-pole @231,-19 small-electric-pole copper
+  wire @231,-19 small-electric-pole @237,-19 small-electric-pole copper
+  wire @237,-19 small-electric-pole @243,-19 small-electric-pole copper
+  wire @243,-19 small-electric-pole @249,-19 small-electric-pole copper
+  wire @249,-19 small-electric-pole @255,-19 small-electric-pole copper
+  wire @255,-19 small-electric-pole @261,-19 small-electric-pole copper
+  wire @261,-19 small-electric-pole @267,-19 small-electric-pole copper
+  wire @267,-19 small-electric-pole @273,-19 small-electric-pole copper
+]
+[
+  turn @10,66 transport-belt N
+  request @-28,-2 requester-chest electronic-circuit=0
+  request @-20,-18 requester-chest engine-unit=0 electronic-circuit=0
+]
+[
+  carry stone 30 in @-4,2
+  at +50s
+  bank: paste westforgec.fkp @0,0 ghosts
+  at +10s
+  wire @-31,54 small-electric-pole @-35,54 small-electric-pole copper
+  wire @-35,54 small-electric-pole @-35,56 medium-electric-pole copper
+  wire @-35,51 small-electric-pole @-35,54 small-electric-pole copper
+  wire @-35,49 small-electric-pole @-35,51 small-electric-pole copper
+  wire @-35,46 small-electric-pole @-35,49 small-electric-pole copper
+  wire @-39,54 small-electric-pole @-35,54 small-electric-pole copper
+  wire @-39,51 small-electric-pole @-39,54 small-electric-pole copper
+  wire @-39,49 small-electric-pole @-39,51 small-electric-pole copper
+  wire @-39,46 small-electric-pole @-39,49 small-electric-pole copper
+  wire @-43,54 small-electric-pole @-43,56 medium-electric-pole copper
+  wire @-43,51 small-electric-pole @-43,54 small-electric-pole copper
+  wire @-43,49 small-electric-pole @-43,51 small-electric-pole copper
+  wire @-43,46 small-electric-pole @-43,49 small-electric-pole copper
+  wire @-47,54 small-electric-pole @-43,54 small-electric-pole copper
+  wire @-47,51 small-electric-pole @-47,54 small-electric-pole copper
+  wire @-47,49 small-electric-pole @-47,51 small-electric-pole copper
+  wire @-47,46 small-electric-pole @-47,49 small-electric-pole copper
+]
+[
+  upgrade @-22,59 stone-furnace steel-furnace
+  upgrade @-20,59 stone-furnace steel-furnace
+  when have steel-furnace >= 2
+  upgrade @-18,59 stone-furnace steel-furnace
+  upgrade @-24,59 stone-furnace steel-furnace
+]
+[
+  recipe @0,-4 assembling-machine-1 iron-gear-wheel
+  carry iron-plate 100 in @0,-4
+  at +2m
+  carry iron-plate 100 in @0,-4
+  game --file horizonsteel.lua
+]
+[
+  at +50s
+  upgrade @5,25 assembling-machine-1 assembling-machine-2
+  upgrade @13,25 assembling-machine-1 assembling-machine-2
+  upgrade @22,53 assembling-machine-1 assembling-machine-2
+  upgrade @22,56 assembling-machine-1 assembling-machine-2
+  at +2m
+  game --file horizonscience.lua
+]
+[
+  at 100m
+  game --file deltastats.lua
+  save kilnway_d_100
+  at 101m
+  game --file deltastats.lua
+  save kilnway_d_101
+  at 102m
+  game --file deltastats.lua
+  save kilnway_d_102
+  stop
+]
+)
+end 103m
+

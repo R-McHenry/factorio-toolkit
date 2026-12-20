@@ -1,0 +1,3 @@
+import BusCell from "bus.fk"
+divide = Literal<file="kilnway_split.ent"> @(90,58)
+bank = Stack<cell=BusCell, a=iron-plate, b=iron-plate, c=copper-plate, d=copper-plate, n=24, along=a_out> @(108,80)

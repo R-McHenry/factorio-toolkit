@@ -1,0 +1,61 @@
+fkp 3 gt_east1
+inst block literal origin 0,0 rot 0
+e block/1 small-electric-pole 133,21
+e block/2 small-electric-pole 139,21
+e block/3 small-electric-pole 145,21
+e block/4 small-electric-pole 151,21
+e block/5 small-electric-pole 157,21
+e block/6 small-electric-pole 163,21
+e block/7 small-electric-pole 169,21
+e block/8 small-electric-pole 175,21
+e block/9 roboport 174,18
+e block/10 transport-belt 180,-4 W
+e block/11 transport-belt 179,-4 W
+e block/12 transport-belt 178,-4 W
+e block/13 transport-belt 177,-4 W
+e block/14 transport-belt 176,-4 W
+e block/15 transport-belt 175,-4 W
+e block/16 transport-belt 174,-4 W
+e block/17 transport-belt 173,-4 W
+e block/18 transport-belt 172,-4 W
+e block/19 transport-belt 171,-4 W
+e block/20 transport-belt 170,-4 W
+e block/21 transport-belt 169,-4 W
+e block/22 transport-belt 168,-4 W
+e block/23 transport-belt 167,-4 W
+e block/24 transport-belt 166,-4 W
+e block/25 transport-belt 165,-4 W
+e block/26 transport-belt 164,-4 W
+e block/27 transport-belt 163,-4 W
+e block/28 transport-belt 162,-4 W
+e block/29 transport-belt 161,-4 W
+e block/30 transport-belt 160,-4 W
+e block/31 transport-belt 159,-4 W
+e block/32 transport-belt 158,-4 W
+e block/33 transport-belt 157,-4 W
+e block/34 transport-belt 156,-4 W
+e block/35 transport-belt 155,-4 W
+e block/36 transport-belt 154,-4 W
+e block/37 transport-belt 153,-4 W
+e block/38 transport-belt 152,-4 W
+e block/39 transport-belt 151,-4 W
+e block/40 transport-belt 150,-4 W
+e block/41 transport-belt 149,-4 W
+e block/42 transport-belt 148,-4 W
+e block/43 transport-belt 147,-4 W
+e block/44 transport-belt 146,-4 W
+e block/45 transport-belt 145,-4 W
+e block/46 transport-belt 144,-4 W
+e block/47 transport-belt 143,-4 W
+e block/48 transport-belt 142,-4 W
+e block/49 transport-belt 141,-4 W
+e block/50 transport-belt 140,-4 W
+e block/51 transport-belt 139,-4 W
+e block/52 transport-belt 138,-4 W
+e block/53 transport-belt 137,-4 W
+e block/54 transport-belt 136,-4 W
+e block/55 transport-belt 135,-4 W
+e block/56 transport-belt 134,-4 W
+e block/57 transport-belt 133,-4 W
+e block/58 transport-belt 132,-4 W
+e block/59 transport-belt 131,-4 W

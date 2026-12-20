@@ -1,0 +1,333 @@
+fkp 3 kilnway_iron
+inst iron stack origin 90,34 rot 0
+inst iron/0 module origin 90,34 rot 0 box -5,0,5,1
+inst iron/0/belts literal origin 90,34 rot 0
+inst iron/0/left module origin 88,35 rot 0 box -1,-1,0,0
+inst iron/0/left/m literal origin 88,35 rot 0
+inst iron/0/right module origin 93,35 rot 0 box -1,-1,0,0
+inst iron/0/right/m literal origin 93,35 rot 0
+inst iron/1 module origin 90,36 rot 0 box -5,0,5,1
+inst iron/1/belts literal origin 90,36 rot 0
+inst iron/1/left module origin 88,37 rot 0 box -1,-1,0,0
+inst iron/1/left/m literal origin 88,37 rot 0
+inst iron/1/right module origin 93,37 rot 0 box -1,-1,0,0
+inst iron/1/right/m literal origin 93,37 rot 0
+inst iron/2 module origin 90,38 rot 0 box -5,0,5,1
+inst iron/2/belts literal origin 90,38 rot 0
+inst iron/2/left module origin 88,39 rot 0 box -1,-1,0,0
+inst iron/2/left/m literal origin 88,39 rot 0
+inst iron/2/right module origin 93,39 rot 0 box -1,-1,0,0
+inst iron/2/right/m literal origin 93,39 rot 0
+inst iron/3 module origin 90,40 rot 0 box -5,0,5,1
+inst iron/3/belts literal origin 90,40 rot 0
+inst iron/3/left module origin 88,41 rot 0 box -1,-1,0,0
+inst iron/3/left/m literal origin 88,41 rot 0
+inst iron/3/right module origin 93,41 rot 0 box -1,-1,0,0
+inst iron/3/right/m literal origin 93,41 rot 0
+inst iron/4 module origin 90,42 rot 0 box -5,0,5,1
+inst iron/4/belts literal origin 90,42 rot 0
+inst iron/4/left module origin 88,43 rot 0 box -1,-1,0,0
+inst iron/4/left/m literal origin 88,43 rot 0
+inst iron/4/right module origin 93,43 rot 0 box -1,-1,0,0
+inst iron/4/right/m literal origin 93,43 rot 0
+inst iron/5 module origin 90,44 rot 0 box -5,0,5,1
+inst iron/5/belts literal origin 90,44 rot 0
+inst iron/5/left module origin 88,45 rot 0 box -1,-1,0,0
+inst iron/5/left/m literal origin 88,45 rot 0
+inst iron/5/right module origin 93,45 rot 0 box -1,-1,0,0
+inst iron/5/right/m literal origin 93,45 rot 0
+inst iron/6 module origin 90,46 rot 0 box -5,0,5,1
+inst iron/6/belts literal origin 90,46 rot 0
+inst iron/6/left module origin 88,47 rot 0 box -1,-1,0,0
+inst iron/6/left/m literal origin 88,47 rot 0
+inst iron/6/right module origin 93,47 rot 0 box -1,-1,0,0
+inst iron/6/right/m literal origin 93,47 rot 0
+inst iron/7 module origin 90,48 rot 0 box -5,0,5,1
+inst iron/7/belts literal origin 90,48 rot 0
+inst iron/7/left module origin 88,49 rot 0 box -1,-1,0,0
+inst iron/7/left/m literal origin 88,49 rot 0
+inst iron/7/right module origin 93,49 rot 0 box -1,-1,0,0
+inst iron/7/right/m literal origin 93,49 rot 0
+inst iron/8 module origin 90,50 rot 0 box -5,0,5,1
+inst iron/8/belts literal origin 90,50 rot 0
+inst iron/8/left module origin 88,51 rot 0 box -1,-1,0,0
+inst iron/8/left/m literal origin 88,51 rot 0
+inst iron/8/right module origin 93,51 rot 0 box -1,-1,0,0
+inst iron/8/right/m literal origin 93,51 rot 0
+inst iron/9 module origin 90,52 rot 0 box -5,0,5,1
+inst iron/9/belts literal origin 90,52 rot 0
+inst iron/9/left module origin 88,53 rot 0 box -1,-1,0,0
+inst iron/9/left/m literal origin 88,53 rot 0
+inst iron/9/right module origin 93,53 rot 0 box -1,-1,0,0
+inst iron/9/right/m literal origin 93,53 rot 0
+inst iron/10 module origin 90,54 rot 0 box -5,0,5,1
+inst iron/10/belts literal origin 90,54 rot 0
+inst iron/10/left module origin 88,55 rot 0 box -1,-1,0,0
+inst iron/10/left/m literal origin 88,55 rot 0
+inst iron/10/right module origin 93,55 rot 0 box -1,-1,0,0
+inst iron/10/right/m literal origin 93,55 rot 0
+inst iron/11 module origin 90,56 rot 0 box -5,0,5,1
+inst iron/11/belts literal origin 90,56 rot 0
+inst iron/11/left module origin 88,57 rot 0 box -1,-1,0,0
+inst iron/11/left/m literal origin 88,57 rot 0
+inst iron/11/right module origin 93,57 rot 0 box -1,-1,0,0
+inst iron/11/right/m literal origin 93,57 rot 0
+net iron/0/fuelLeft
+net iron/0/fuelRight
+net iron/0/oreLeft
+net iron/0/oreRight
+net iron/0/output
+net iron/1/fuelLeft
+net iron/1/fuelRight
+net iron/1/oreLeft
+net iron/1/oreRight
+net iron/1/output
+net iron/2/fuelLeft
+net iron/2/fuelRight
+net iron/2/oreLeft
+net iron/2/oreRight
+net iron/2/output
+net iron/3/fuelLeft
+net iron/3/fuelRight
+net iron/3/oreLeft
+net iron/3/oreRight
+net iron/3/output
+net iron/4/fuelLeft
+net iron/4/fuelRight
+net iron/4/oreLeft
+net iron/4/oreRight
+net iron/4/output
+net iron/5/fuelLeft
+net iron/5/fuelRight
+net iron/5/oreLeft
+net iron/5/oreRight
+net iron/5/output
+net iron/6/fuelLeft
+net iron/6/fuelRight
+net iron/6/oreLeft
+net iron/6/oreRight
+net iron/6/output
+net iron/7/fuelLeft
+net iron/7/fuelRight
+net iron/7/oreLeft
+net iron/7/oreRight
+net iron/7/output
+net iron/8/fuelLeft
+net iron/8/fuelRight
+net iron/8/oreLeft
+net iron/8/oreRight
+net iron/8/output
+net iron/9/fuelLeft
+net iron/9/fuelRight
+net iron/9/oreLeft
+net iron/9/oreRight
+net iron/9/output
+net iron/10/fuelLeft
+net iron/10/fuelRight
+net iron/10/oreLeft
+net iron/10/oreRight
+net iron/10/output
+net iron/11/fuelLeft
+net iron/11/fuelRight
+net iron/11/oreLeft
+net iron/11/oreRight
+net iron/11/output
+net iron/mate0.0
+net iron/mate0.1
+net iron/mate0.2
+net iron/mate0.3
+net iron/mate0.4
+net iron/mate0.5
+net iron/mate0.6
+net iron/mate0.7
+net iron/mate0.8
+net iron/mate0.9
+net iron/mate0.10
+net iron/mate1.0
+net iron/mate1.1
+net iron/mate1.2
+net iron/mate1.3
+net iron/mate1.4
+net iron/mate1.5
+net iron/mate1.6
+net iron/mate1.7
+net iron/mate1.8
+net iron/mate1.9
+net iron/mate1.10
+net iron/mate2.0
+net iron/mate2.1
+net iron/mate2.2
+net iron/mate2.3
+net iron/mate2.4
+net iron/mate2.5
+net iron/mate2.6
+net iron/mate2.7
+net iron/mate2.8
+net iron/mate2.9
+net iron/mate2.10
+net iron/mate3.0
+net iron/mate3.1
+net iron/mate3.2
+net iron/mate3.3
+net iron/mate3.4
+net iron/mate3.5
+net iron/mate3.6
+net iron/mate3.7
+net iron/mate3.8
+net iron/mate3.9
+net iron/mate3.10
+net iron/mate4.0
+net iron/mate4.1
+net iron/mate4.2
+net iron/mate4.3
+net iron/mate4.4
+net iron/mate4.5
+net iron/mate4.6
+net iron/mate4.7
+net iron/mate4.8
+net iron/mate4.9
+net iron/mate4.10
+e iron/0/belts/1 transport-belt 85,34 S
+e iron/0/belts/2 transport-belt 85,35 S
+e iron/0/belts/3 transport-belt 95,34 S
+e iron/0/belts/4 transport-belt 95,35 S
+e iron/0/belts/5 transport-belt 90,34 S
+e iron/0/belts/6 transport-belt 90,35 S
+e iron/0/belts/7 inserter 86,35 W
+e iron/0/belts/8 inserter 89,35 W
+e iron/0/belts/9 inserter 94,35 E
+e iron/0/belts/10 inserter 91,35 E
+e iron/0/left/m/m steel-furnace 88,35 recipe=iron-plate fuel=coal
+e iron/0/right/m/m steel-furnace 93,35 recipe=iron-plate fuel=coal
+e iron/1/belts/1 transport-belt 85,36 S
+e iron/1/belts/2 transport-belt 85,37 S
+e iron/1/belts/3 transport-belt 95,36 S
+e iron/1/belts/4 transport-belt 95,37 S
+e iron/1/belts/5 transport-belt 90,36 S
+e iron/1/belts/6 transport-belt 90,37 S
+e iron/1/belts/7 inserter 86,37 W
+e iron/1/belts/8 inserter 89,37 W
+e iron/1/belts/9 inserter 94,37 E
+e iron/1/belts/10 inserter 91,37 E
+e iron/1/left/m/m steel-furnace 88,37 recipe=iron-plate fuel=coal
+e iron/1/right/m/m steel-furnace 93,37 recipe=iron-plate fuel=coal
+e iron/2/belts/1 transport-belt 85,38 S
+e iron/2/belts/2 transport-belt 85,39 S
+e iron/2/belts/3 transport-belt 95,38 S
+e iron/2/belts/4 transport-belt 95,39 S
+e iron/2/belts/5 transport-belt 90,38 S
+e iron/2/belts/6 transport-belt 90,39 S
+e iron/2/belts/7 inserter 86,39 W
+e iron/2/belts/8 inserter 89,39 W
+e iron/2/belts/9 inserter 94,39 E
+e iron/2/belts/10 inserter 91,39 E
+e iron/2/left/m/m steel-furnace 88,39 recipe=iron-plate fuel=coal
+e iron/2/right/m/m steel-furnace 93,39 recipe=iron-plate fuel=coal
+e iron/3/belts/1 transport-belt 85,40 S
+e iron/3/belts/2 transport-belt 85,41 S
+e iron/3/belts/3 transport-belt 95,40 S
+e iron/3/belts/4 transport-belt 95,41 S
+e iron/3/belts/5 transport-belt 90,40 S
+e iron/3/belts/6 transport-belt 90,41 S
+e iron/3/belts/7 inserter 86,41 W
+e iron/3/belts/8 inserter 89,41 W
+e iron/3/belts/9 inserter 94,41 E
+e iron/3/belts/10 inserter 91,41 E
+e iron/3/left/m/m steel-furnace 88,41 recipe=iron-plate fuel=coal
+e iron/3/right/m/m steel-furnace 93,41 recipe=iron-plate fuel=coal
+e iron/4/belts/1 transport-belt 85,42 S
+e iron/4/belts/2 transport-belt 85,43 S
+e iron/4/belts/3 transport-belt 95,42 S
+e iron/4/belts/4 transport-belt 95,43 S
+e iron/4/belts/5 transport-belt 90,42 S
+e iron/4/belts/6 transport-belt 90,43 S
+e iron/4/belts/7 inserter 86,43 W
+e iron/4/belts/8 inserter 89,43 W
+e iron/4/belts/9 inserter 94,43 E
+e iron/4/belts/10 inserter 91,43 E
+e iron/4/left/m/m steel-furnace 88,43 recipe=iron-plate fuel=coal
+e iron/4/right/m/m steel-furnace 93,43 recipe=iron-plate fuel=coal
+e iron/5/belts/1 transport-belt 85,44 S
+e iron/5/belts/2 transport-belt 85,45 S
+e iron/5/belts/3 transport-belt 95,44 S
+e iron/5/belts/4 transport-belt 95,45 S
+e iron/5/belts/5 transport-belt 90,44 S
+e iron/5/belts/6 transport-belt 90,45 S
+e iron/5/belts/7 inserter 86,45 W
+e iron/5/belts/8 inserter 89,45 W
+e iron/5/belts/9 inserter 94,45 E
+e iron/5/belts/10 inserter 91,45 E
+e iron/5/left/m/m steel-furnace 88,45 recipe=iron-plate fuel=coal
+e iron/5/right/m/m steel-furnace 93,45 recipe=iron-plate fuel=coal
+e iron/6/belts/1 transport-belt 85,46 S
+e iron/6/belts/2 transport-belt 85,47 S
+e iron/6/belts/3 transport-belt 95,46 S
+e iron/6/belts/4 transport-belt 95,47 S
+e iron/6/belts/5 transport-belt 90,46 S
+e iron/6/belts/6 transport-belt 90,47 S
+e iron/6/belts/7 inserter 86,47 W
+e iron/6/belts/8 inserter 89,47 W
+e iron/6/belts/9 inserter 94,47 E
+e iron/6/belts/10 inserter 91,47 E
+e iron/6/left/m/m steel-furnace 88,47 recipe=iron-plate fuel=coal
+e iron/6/right/m/m steel-furnace 93,47 recipe=iron-plate fuel=coal
+e iron/7/belts/1 transport-belt 85,48 S
+e iron/7/belts/2 transport-belt 85,49 S
+e iron/7/belts/3 transport-belt 95,48 S
+e iron/7/belts/4 transport-belt 95,49 S
+e iron/7/belts/5 transport-belt 90,48 S
+e iron/7/belts/6 transport-belt 90,49 S
+e iron/7/belts/7 inserter 86,49 W
+e iron/7/belts/8 inserter 89,49 W
+e iron/7/belts/9 inserter 94,49 E
+e iron/7/belts/10 inserter 91,49 E
+e iron/7/left/m/m steel-furnace 88,49 recipe=iron-plate fuel=coal
+e iron/7/right/m/m steel-furnace 93,49 recipe=iron-plate fuel=coal
+e iron/8/belts/1 transport-belt 85,50 S
+e iron/8/belts/2 transport-belt 85,51 S
+e iron/8/belts/3 transport-belt 95,50 S
+e iron/8/belts/4 transport-belt 95,51 S
+e iron/8/belts/5 transport-belt 90,50 S
+e iron/8/belts/6 transport-belt 90,51 S
+e iron/8/belts/7 inserter 86,51 W
+e iron/8/belts/8 inserter 89,51 W
+e iron/8/belts/9 inserter 94,51 E
+e iron/8/belts/10 inserter 91,51 E
+e iron/8/left/m/m steel-furnace 88,51 recipe=iron-plate fuel=coal
+e iron/8/right/m/m steel-furnace 93,51 recipe=iron-plate fuel=coal
+e iron/9/belts/1 transport-belt 85,52 S
+e iron/9/belts/2 transport-belt 85,53 S
+e iron/9/belts/3 transport-belt 95,52 S
+e iron/9/belts/4 transport-belt 95,53 S
+e iron/9/belts/5 transport-belt 90,52 S
+e iron/9/belts/6 transport-belt 90,53 S
+e iron/9/belts/7 inserter 86,53 W
+e iron/9/belts/8 inserter 89,53 W
+e iron/9/belts/9 inserter 94,53 E
+e iron/9/belts/10 inserter 91,53 E
+e iron/9/left/m/m steel-furnace 88,53 recipe=iron-plate fuel=coal
+e iron/9/right/m/m steel-furnace 93,53 recipe=iron-plate fuel=coal
+e iron/10/belts/1 transport-belt 85,54 S
+e iron/10/belts/2 transport-belt 85,55 S
+e iron/10/belts/3 transport-belt 95,54 S
+e iron/10/belts/4 transport-belt 95,55 S
+e iron/10/belts/5 transport-belt 90,54 S
+e iron/10/belts/6 transport-belt 90,55 S
+e iron/10/belts/7 inserter 86,55 W
+e iron/10/belts/8 inserter 89,55 W
+e iron/10/belts/9 inserter 94,55 E
+e iron/10/belts/10 inserter 91,55 E
+e iron/10/left/m/m steel-furnace 88,55 recipe=iron-plate fuel=coal
+e iron/10/right/m/m steel-furnace 93,55 recipe=iron-plate fuel=coal
+e iron/11/belts/1 transport-belt 85,56 S
+e iron/11/belts/2 transport-belt 85,57 S
+e iron/11/belts/3 transport-belt 95,56 S
+e iron/11/belts/4 transport-belt 95,57 S
+e iron/11/belts/5 transport-belt 90,56 S
+e iron/11/belts/6 transport-belt 90,57 S
+e iron/11/belts/7 inserter 86,57 W
+e iron/11/belts/8 inserter 89,57 W
+e iron/11/belts/9 inserter 94,57 E
+e iron/11/belts/10 inserter 91,57 E
+e iron/11/left/m/m steel-furnace 88,57 recipe=iron-plate fuel=coal
+e iron/11/right/m/m steel-furnace 93,57 recipe=iron-plate fuel=coal

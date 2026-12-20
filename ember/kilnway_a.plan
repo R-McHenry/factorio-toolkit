@@ -1,0 +1,77 @@
+from steady50_ninety
+(
+[
+  research advanced-material-processing circuit-network radar stone-wall military-2 military-science-pack logistic-robotics
+  request @7,-1 requester-chest electronic-circuit=10 iron-plate=12 iron-gear-wheel=8
+  decon 29,30,29,30
+  request @-28,-2 requester-chest electronic-circuit=20
+  quarry: paste forge2rock.fkp @0,0 ghosts
+  decon 28,34,28,34
+  decon 17,63,17,63
+  decon -10,77,-10,77
+  decon 20,34,20,34
+  decon 44,54,44,54
+  decon 3,-2,3,-2
+  decon 5,0,5,0
+  recipe @4,-4 assembling-machine-1 small-electric-pole
+  restore: paste sproutarms.fkp @0,0 ghosts
+  decon -1,-1,-1,-1
+  recipe @4,2 assembling-machine-1 storage-tank
+  request @3,-1 requester-chest iron-plate=32 steel-plate=7 wood=20 copper-cable=32
+  at +20s
+  request @7,-1 requester-chest copper-cable=30 iron-plate=18 iron-gear-wheel=8
+  decon 7,0,7,0
+  recipe @8,2 assembling-machine-1 copper-cable
+  request @7,-1 requester-chest copper-plate=20 copper-cable=30 iron-plate=18
+  prime: paste gantryprime.fkp @0,0 ghosts
+  motors: paste loftsteelbin.fkp @16,-39 ghosts
+  tank: paste sprouttank.fkp @0,0 ghosts
+  at +30s
+  request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18
+  at 91m20s
+  recipe @4,2 assembling-machine-1 assembling-machine-2
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=7 electronic-circuit=10 assembling-machine-1=4 wood=20 copper-cable=32
+  save kilnway_a_feed
+  grid: paste forge2steamb.fkp @0,0 ghosts
+  ridge: paste sproutridge.fkp @0,0 ghosts
+  decon 2,71,2,71
+  recipe @0,2 assembling-machine-1 stone-furnace
+  carry stone 25 in @0,2
+  decon -5,72,-5,72
+  wire @-21,57 medium-electric-pole @-25,64 medium-electric-pole copper
+  decon -24,60,-24,60
+  copper: paste forge2cu.fkp @0,0 ghosts
+  at 92m30s
+  decon 3,0,3,0
+  request @3,-1 requester-chest copper-cable=30 electronic-circuit=20 wood=10
+  wire @-19,-7 small-electric-pole @-15,-12 medium-electric-pole copper
+  wire @-24,-7 small-electric-pole @-19,-7 small-electric-pole copper
+  wire @-4,85 small-electric-pole @-5,80 medium-electric-pole copper
+  wire @-4,85 small-electric-pole @-10,87 small-electric-pole copper
+  wire @-10,87 small-electric-pole @-15,87 small-electric-pole copper
+  wire @-52,31 small-electric-pole @-49,29 medium-electric-pole copper
+  wire @-51,36 small-electric-pole @-52,31 small-electric-pole copper
+  wire @-50,41 small-electric-pole @-51,36 small-electric-pole copper
+  wire @-44,42 small-electric-pole @-50,41 small-electric-pole copper
+  wire @-38,42 small-electric-pole @-44,42 small-electric-pole copper
+  at +20s
+  hand: paste forge2hand.fkp @0,0 ghosts
+]
+[
+  game --file spider.lua go 110,0 288,-54 426,105 178,240 14,4
+  sulfur: paste horizonsulfur.fkp @0,0 ghosts strict
+  at 91m
+  upgrade @8,31 assembling-machine-1 assembling-machine-2
+  upgrade @12,31 assembling-machine-1 assembling-machine-2
+  upgrade @20,32 assembling-machine-1 assembling-machine-2
+  at 92m
+  game --file gantry_scan.lua
+  save kilnway_a_92
+  at 93m
+  game --file deltastats.lua
+  save kilnway_a_93
+  stop
+]
+)
+end 94m
+

@@ -1,0 +1,81 @@
+fkp 3 kilnway_starter
+inst tierOne literal origin 22,53 rot 0
+w 0 copper tierOne/71 tierOne/75
+e tierOne/1 transport-belt 17,68 E
+e tierOne/2 transport-belt 18,68 E
+e tierOne/3 transport-belt 19,68 E
+e tierOne/4 transport-belt 20,68 E
+e tierOne/5 transport-belt 21,68 E
+e tierOne/6 transport-belt 22,68 E
+e tierOne/7 transport-belt 23,68
+e tierOne/8 transport-belt 23,67
+e tierOne/9 transport-belt 23,66
+e tierOne/10 transport-belt 23,65 E
+e tierOne/11 transport-belt 24,65 E
+e tierOne/12 transport-belt 25,65 E
+e tierOne/13 transport-belt 26,65
+e tierOne/14 transport-belt 26,64
+e tierOne/15 transport-belt 26,63
+e tierOne/16 transport-belt 26,62
+e tierOne/17 transport-belt 26,61
+e tierOne/18 transport-belt 26,60
+e tierOne/19 transport-belt 26,59
+e tierOne/20 transport-belt 26,58
+e tierOne/21 transport-belt 26,57
+e tierOne/22 transport-belt 26,56
+e tierOne/23 transport-belt 26,55
+e tierOne/24 transport-belt 26,54
+e tierOne/25 transport-belt 26,53
+e tierOne/26 transport-belt 26,52
+e tierOne/27 inserter 32,29 W filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true
+e tierOne/28 transport-belt 33,29 S
+e tierOne/29 transport-belt 33,30 S
+e tierOne/30 transport-belt 33,31 S
+e tierOne/31 transport-belt 33,32 S
+e tierOne/32 transport-belt 33,33 S
+e tierOne/33 transport-belt 33,34 S
+e tierOne/34 transport-belt 33,35 W
+e tierOne/35 transport-belt 32,35 W
+e tierOne/36 transport-belt 31,35 W
+e tierOne/37 transport-belt 30,35 S
+e tierOne/38 transport-belt 30,36 S
+e tierOne/39 transport-belt 30,37 S
+e tierOne/40 transport-belt 30,38 S
+e tierOne/41 transport-belt 30,39 S
+e tierOne/42 transport-belt 30,40 S
+e tierOne/43 transport-belt 30,41 S
+e tierOne/44 transport-belt 30,42 S
+e tierOne/45 transport-belt 30,43 S
+e tierOne/46 transport-belt 30,44 S
+e tierOne/47 transport-belt 30,45 S
+e tierOne/48 transport-belt 30,46 S
+e tierOne/49 transport-belt 30,47 S
+e tierOne/50 transport-belt 30,48 S
+e tierOne/51 transport-belt 30,49 S
+e tierOne/52 transport-belt 30,50 S
+e tierOne/53 transport-belt 30,51 S
+e tierOne/54 transport-belt 30,52 S
+e tierOne/55 transport-belt 30,53 S
+e tierOne/56 transport-belt 30,54 S
+e tierOne/57 transport-belt 30,55 S
+e tierOne/58 transport-belt 30,56 S
+e tierOne/59 transport-belt 30,57 S
+e tierOne/60 transport-belt 30,58 S
+e tierOne/61 transport-belt 30,59 S
+e tierOne/62 transport-belt 30,60 S
+e tierOne/63 transport-belt 30,61 S
+e tierOne/64 transport-belt 30,62 S
+e tierOne/65 transport-belt 30,63 S
+e tierOne/66 transport-belt 30,64 S
+e tierOne/67 transport-belt 30,65 W
+e tierOne/68 transport-belt 29,65 W
+e tierOne/69 transport-belt 28,65 W
+e tierOne/70 transport-belt 27,65 W
+e tierOne/71 medium-electric-pole 27,53
+e tierOne/72 long-handed-inserter 24,52 E
+e tierOne/73 inserter 24,53 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+e tierOne/74 storage-chest 25,53
+e tierOne/75 medium-electric-pole 27,56
+e tierOne/76 long-handed-inserter 24,55 E
+e tierOne/77 inserter 24,56 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"underground-belt","type":"item"}}'
+e tierOne/78 storage-chest 25,56

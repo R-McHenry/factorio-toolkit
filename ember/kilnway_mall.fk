@@ -1,0 +1,2 @@
+import Shop from "kilnway_shop.fk"
+shop = Shop @(90,58)

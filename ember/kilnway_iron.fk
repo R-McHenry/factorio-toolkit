@@ -1,0 +1,2 @@
+import Twin from "kilnway_cells.fk"
+iron = Stack<cell=Twin,ore=iron-ore,recipe=iron-plate,product=iron-plate,n=12,along=plates> @(90,34)

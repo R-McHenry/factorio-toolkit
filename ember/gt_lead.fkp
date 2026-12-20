@@ -1,0 +1,4 @@
+fkp 3 gt_lead
+inst block literal origin 0,0 rot 0
+e block/1 small-electric-pole 77,13
+e block/2 small-electric-pole 77,15

@@ -1,0 +1,150 @@
+transport-belt 0,48 N
+transport-belt 0,47 N
+transport-belt 0,46 N
+transport-belt 0,45 N
+transport-belt 0,44 N
+transport-belt 0,43 N
+transport-belt 0,42 N
+transport-belt 0,41 N
+transport-belt 0,40 N
+transport-belt 0,39 N
+transport-belt 0,38 N
+transport-belt 0,37 N
+transport-belt 0,36 N
+transport-belt 0,35 N
+transport-belt 0,34 N
+transport-belt 0,33 N
+transport-belt 0,32 N
+transport-belt 0,31 N
+transport-belt 0,30 N
+transport-belt 0,29 N
+transport-belt 0,28 N
+transport-belt 0,27 N
+transport-belt 0,26 N
+transport-belt 0,25 N
+transport-belt 0,24 N
+transport-belt 0,23 N
+transport-belt 0,22 N
+transport-belt 0,21 N
+transport-belt 0,20 N
+transport-belt 0,19 N
+transport-belt 0,18 N
+transport-belt 0,17 N
+transport-belt 0,16 N
+transport-belt 0,15 N
+transport-belt 0,14 N
+transport-belt 0,13 N
+transport-belt 0,12 N
+transport-belt 0,11 N
+transport-belt 0,10 N
+transport-belt 0,9 N
+transport-belt 0,8 N
+transport-belt 0,7 N
+transport-belt 0,6 N
+transport-belt 0,5 N
+transport-belt 0,4 N
+transport-belt 0,3 N
+transport-belt 0,2 N
+transport-belt 0,1 N
+transport-belt 0,0 E
+transport-belt 1,0 E
+transport-belt 2,0 E
+transport-belt 3,0 E
+transport-belt 4,0 E
+transport-belt 5,0 E
+transport-belt 6,0 E
+transport-belt 7,0 S
+transport-belt -20,-6 E
+transport-belt -19,-6 E
+transport-belt -18,-6 E
+transport-belt -17,-6 E
+transport-belt -16,-6 E
+transport-belt -15,-6 E
+transport-belt -14,-6 E
+transport-belt -13,-6 E
+transport-belt -12,-6 E
+transport-belt -11,-6 E
+transport-belt -10,-6 E
+transport-belt -9,-6 E
+transport-belt -8,-6 E
+transport-belt -7,-6 E
+transport-belt -6,-6 E
+transport-belt -5,-6 E
+transport-belt -4,-6 E
+transport-belt -3,-6 E
+transport-belt -2,-6 E
+transport-belt -1,-6 E
+transport-belt 0,-6 E
+transport-belt 1,-6 E
+transport-belt 2,-6 E
+transport-belt 3,-6 E
+transport-belt 4,-6 E
+transport-belt 5,-6 E
+transport-belt 6,-6 E
+transport-belt 7,-6 E
+transport-belt 8,-6 S
+transport-belt 8,-5 S
+transport-belt 8,-4 S
+transport-belt 8,-3 S
+transport-belt 8,-2 S
+transport-belt 8,-1 S
+transport-belt 8,0 W
+small-electric-pole 3,2
+small-electric-pole 6,2
+small-electric-pole 3,4
+small-electric-pole 6,4
+small-electric-pole 3,6
+small-electric-pole 6,6
+small-electric-pole 3,8
+small-electric-pole 6,8
+small-electric-pole 3,10
+small-electric-pole 6,10
+small-electric-pole 3,12
+small-electric-pole 6,12
+small-electric-pole 3,14
+small-electric-pole 6,14
+small-electric-pole 3,16
+small-electric-pole 6,16
+small-electric-pole -2,-5
+small-electric-pole 3,-4
+roboport 20,18
+small-electric-pole 11,16
+small-electric-pole 17,16
+transport-belt 0,49 E
+transport-belt 1,49 N
+splitter 2,48 N
+transport-belt 2,47 E
+transport-belt 3,47 E
+transport-belt 4,47 E
+transport-belt 5,47 E
+transport-belt 6,47 E
+transport-belt 7,47 E
+transport-belt 8,47 E
+transport-belt 9,47 E
+transport-belt 10,47 E
+transport-belt 11,47 E
+transport-belt 12,47 E
+transport-belt 13,47 E
+transport-belt 14,47 E
+transport-belt 15,47 N
+transport-belt 0,50 E
+transport-belt 1,50 E
+transport-belt 2,50 E
+transport-belt 3,50 E
+transport-belt 4,50 E
+transport-belt 5,50 E
+transport-belt 6,50 E
+transport-belt 7,50 E
+transport-belt 8,50 E
+transport-belt 9,50 E
+transport-belt 10,50 E
+transport-belt 11,50 E
+transport-belt 12,50 E
+transport-belt 13,50 E
+transport-belt 14,50 E
+transport-belt 15,50 E
+transport-belt 16,50 N
+transport-belt 16,49 N
+transport-belt 16,48 N
+transport-belt 16,47 N
+transport-belt 1,47 N

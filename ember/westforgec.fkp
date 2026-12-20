@@ -1,0 +1,129 @@
+fkp 3 westforgec
+inst block literal origin 0,0 rot 0
+e block/1 stone-furnace -34,53
+e block/2 inserter -34,54 S
+e block/3 inserter -34,51 S
+e block/4 inserter -34,49 S
+e block/5 stone-furnace -34,48
+e block/6 inserter -34,46 S
+e block/7 stone-furnace -36,53
+e block/8 inserter -36,54 S
+e block/9 inserter -36,51 S
+e block/10 inserter -36,49 S
+e block/11 stone-furnace -36,48
+e block/12 inserter -36,46 S
+e block/13 stone-furnace -38,53
+e block/14 inserter -38,54 S
+e block/15 inserter -38,51 S
+e block/16 inserter -38,49 S
+e block/17 stone-furnace -38,48
+e block/18 inserter -38,46 S
+e block/19 stone-furnace -40,53
+e block/20 inserter -40,54 S
+e block/21 inserter -40,51 S
+e block/22 inserter -40,49 S
+e block/23 stone-furnace -40,48
+e block/24 inserter -40,46 S
+e block/25 stone-furnace -42,53
+e block/26 inserter -42,54 S
+e block/27 inserter -42,51 S
+e block/28 inserter -42,49 S
+e block/29 stone-furnace -42,48
+e block/30 inserter -42,46 S
+e block/31 stone-furnace -44,53
+e block/32 inserter -44,54 S
+e block/33 inserter -44,51 S
+e block/34 inserter -44,49 S
+e block/35 stone-furnace -44,48
+e block/36 inserter -44,46 S
+e block/37 stone-furnace -46,53
+e block/38 inserter -46,54 S
+e block/39 inserter -46,51 S
+e block/40 inserter -46,49 S
+e block/41 stone-furnace -46,48
+e block/42 inserter -46,46 S
+e block/43 stone-furnace -48,53
+e block/44 inserter -48,54 S
+e block/45 inserter -48,51 S
+e block/46 inserter -48,49 S
+e block/47 stone-furnace -48,48
+e block/48 inserter -48,46 S
+e block/49 transport-belt -48,50 W
+e block/50 transport-belt -47,50 W
+e block/51 transport-belt -46,50 W
+e block/52 transport-belt -45,50 W
+e block/53 transport-belt -44,50 W
+e block/54 transport-belt -43,50 W
+e block/55 transport-belt -42,50 W
+e block/56 transport-belt -41,50 W
+e block/57 transport-belt -40,50 W
+e block/58 transport-belt -39,50 W
+e block/59 transport-belt -38,50 W
+e block/60 transport-belt -37,50 W
+e block/61 transport-belt -36,50 W
+e block/62 transport-belt -35,50 W
+e block/63 transport-belt -34,50 W
+e block/64 transport-belt -33,50 W
+e block/65 transport-belt -32,50 W
+e block/66 transport-belt -31,50 W
+e block/67 transport-belt -30,50 W
+e block/68 transport-belt -48,45 E
+e block/69 transport-belt -47,45 E
+e block/70 transport-belt -46,45 E
+e block/71 transport-belt -45,45 E
+e block/72 transport-belt -44,45 E
+e block/73 transport-belt -43,45 E
+e block/74 transport-belt -42,45 E
+e block/75 transport-belt -41,45 E
+e block/76 transport-belt -40,45 E
+e block/77 transport-belt -39,45 E
+e block/78 transport-belt -38,45 E
+e block/79 transport-belt -37,45 E
+e block/80 transport-belt -36,45 E
+e block/81 transport-belt -35,45 E
+e block/82 transport-belt -34,45 E
+e block/83 transport-belt -33,45 E
+e block/84 transport-belt -32,45 E
+e block/85 transport-belt -31,45 E
+e block/86 transport-belt -30,45 E
+e block/87 transport-belt -29,45 E
+e block/88 transport-belt -28,45 E
+e block/89 transport-belt -27,45 E
+e block/90 transport-belt -26,45 S
+e block/91 transport-belt -26,46 S
+e block/92 transport-belt -26,47 S
+e block/93 transport-belt -26,48 S
+e block/94 transport-belt -26,49 S
+e block/95 transport-belt -26,50 S
+e block/96 transport-belt -26,51 S
+e block/97 transport-belt -26,52 S
+e block/98 transport-belt -26,53 S
+e block/99 transport-belt -26,54 S
+e block/100 transport-belt -26,55 S
+e block/101 transport-belt -26,56 E
+e block/102 transport-belt -25,56 E
+e block/103 inserter -30,55 W filters='[{"index":1,"name":"coal"}]' use_filters=true
+e block/104 transport-belt -29,52
+e block/105 transport-belt -29,53
+e block/106 transport-belt -29,54
+e block/107 transport-belt -29,55
+e block/108 small-electric-pole -35,46
+e block/109 small-electric-pole -35,49
+e block/110 small-electric-pole -35,51
+e block/111 small-electric-pole -35,54
+e block/112 small-electric-pole -39,46
+e block/113 small-electric-pole -39,49
+e block/114 small-electric-pole -39,51
+e block/115 small-electric-pole -39,54
+e block/116 small-electric-pole -43,46
+e block/117 small-electric-pole -43,49
+e block/118 small-electric-pole -43,51
+e block/119 small-electric-pole -43,54
+e block/120 small-electric-pole -47,46
+e block/121 small-electric-pole -47,49
+e block/122 small-electric-pole -47,51
+e block/123 small-electric-pole -47,54
+e block/124 small-electric-pole -31,54
+e block/125 transport-belt -29,51 W
+e block/126 transport-belt -30,51 W
+e block/127 transport-belt -31,51

@@ -1,0 +1,37 @@
+fkp 3 gt_entry
+inst block literal origin 0,0 rot 0
+e block/1 transport-belt 90,-4 S
+e block/2 transport-belt 90,-3 S
+e block/3 transport-belt 90,-2 S
+e block/4 transport-belt 90,-1 S
+e block/5 transport-belt 90,0 S
+e block/6 transport-belt 90,1 S
+e block/7 transport-belt 90,2 S
+e block/8 transport-belt 90,3 S
+e block/9 transport-belt 90,4 S
+e block/10 transport-belt 90,5 S
+e block/11 transport-belt 90,6 S
+e block/12 transport-belt 90,7 S
+e block/13 transport-belt 90,8 S
+e block/14 transport-belt 90,9 S
+e block/15 transport-belt 90,10 S
+e block/16 transport-belt 90,11 S
+e block/17 transport-belt 90,12 S
+e block/18 transport-belt 90,13 S
+e block/19 transport-belt 90,14 S
+e block/20 transport-belt 90,15 S
+e block/21 transport-belt 90,16 S
+e block/22 transport-belt 90,17 S
+e block/23 transport-belt 90,18 S
+e block/24 transport-belt 90,19 S
+e block/25 transport-belt 90,20 S
+e block/26 transport-belt 90,21 S
+e block/27 transport-belt 90,22 S
+e block/28 transport-belt 90,23 S
+e block/29 transport-belt 90,24 S
+e block/30 transport-belt 90,25 S
+e block/31 transport-belt 90,26 S
+e block/32 transport-belt 90,27 S
+e block/33 transport-belt 90,28 S
+e block/34 transport-belt 90,29 S
+e block/35 transport-belt 90,30 S

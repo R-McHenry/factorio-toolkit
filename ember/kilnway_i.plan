@@ -1,0 +1,82 @@
+from kilnway_h_114
+(
+[
+  n1: paste reachn1.fkp @0,0 ghosts strict
+  wire @25,-29 small-electric-pole @25,-35 small-electric-pole copper
+  wire @25,-35 small-electric-pole @25,-41 small-electric-pole copper
+  wire @25,-41 small-electric-pole @25,-47 small-electric-pole copper
+  wire @25,-47 small-electric-pole @25,-53 small-electric-pole copper
+  wire @25,-53 small-electric-pole @25,-59 small-electric-pole copper
+  wire @25,-59 small-electric-pole @25,-65 small-electric-pole copper
+  wire @25,-65 small-electric-pole @25,-71 small-electric-pole copper
+  n2: paste reachn2.fkp @0,0 ghosts strict
+  wire @25,-71 small-electric-pole @25,-77 small-electric-pole copper
+  wire @25,-77 small-electric-pole @25,-83 small-electric-pole copper
+  wire @25,-83 small-electric-pole @25,-89 small-electric-pole copper
+  wire @25,-89 small-electric-pole @25,-95 small-electric-pole copper
+  wire @25,-95 small-electric-pole @25,-101 small-electric-pole copper
+  wire @25,-101 small-electric-pole @25,-107 small-electric-pole copper
+  wire @25,-107 small-electric-pole @25,-113 small-electric-pole copper
+  wire @25,-113 small-electric-pole @25,-119 small-electric-pole copper
+  n3: paste reachn3.fkp @0,0 ghosts strict
+  wire @25,-119 small-electric-pole @25,-125 small-electric-pole copper
+  wire @25,-125 small-electric-pole @25,-131 small-electric-pole copper
+  wire @25,-131 small-electric-pole @25,-137 small-electric-pole copper
+  wire @25,-137 small-electric-pole @25,-143 small-electric-pole copper
+  wire @25,-143 small-electric-pole @25,-149 small-electric-pole copper
+  wire @25,-149 small-electric-pole @25,-155 small-electric-pole copper
+  wire @25,-155 small-electric-pole @25,-161 small-electric-pole copper
+  wire @25,-161 small-electric-pole @25,-167 small-electric-pole copper
+  wire @25,-167 small-electric-pole @25,-173 small-electric-pole copper
+  northpit: paste cascademine.fkp @0,0 ghosts strict
+  wire @25,-173 small-electric-pole @25,-180 small-electric-pole copper
+  wire @25,-180 small-electric-pole @25,-187 small-electric-pole copper
+  wire @25,-187 small-electric-pole @25,-194 small-electric-pole copper
+  wire @25,-194 small-electric-pole @25,-201 small-electric-pole copper
+  wire @25,-201 small-electric-pole @25,-208 small-electric-pole copper
+  wire @25,-208 small-electric-pole @20,-208 small-electric-pole copper
+  wire @20,-208 small-electric-pole @19,-213 small-electric-pole copper
+  wire @19,-213 small-electric-pole @22,-216 small-electric-pole copper
+  wire @22,-216 small-electric-pole @27,-216 small-electric-pole copper
+]
+[
+  oreline: paste kilnway_intake.fkp @0,0 ghosts strict
+  west: paste kilnway_copper.fkp @0,0 ghosts strict
+  wire @94,42 small-electric-pole @98,42 small-electric-pole copper
+  wire @98,42 small-electric-pole @101,42 small-electric-pole copper
+]
+[
+  carry advanced-circuit 90 in @0,2
+  carry steel-plate 90 in @0,2
+  carry iron-gear-wheel 90 in @0,2
+  carry iron-plate 100 in @0,-4
+  at +75s
+  carry iron-plate 100 in @0,-4
+  carry coal 40 in @12,-17
+  at +90s
+  game --file gantry_audit.lua
+  game --file kilnway_counts.lua
+]
+[
+  carry electronic-circuit 30 in @28,32
+  carry iron-plate 80 in @28,32
+  at +75s
+  carry steel-plate 60 in @-4,-4
+  carry stone-brick 100 in @-4,-4
+  at +75s
+  game --file gantry_flow.lua
+]
+[
+  at 115m
+  game --file deltastats.lua
+  save kilnway_i_115
+  at 116m
+  game --file deltastats.lua
+  save kilnway_i_116
+  at 117m
+  game --file deltastats.lua
+  save kilnway_i_117
+  stop
+]
+)
+end 118m

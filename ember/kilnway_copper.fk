@@ -1,0 +1,3 @@
+import Twin from "kilnway_cells.fk"
+copper = Stack<cell=Twin,ore=copper-ore,recipe=copper-plate,product=copper-plate,n=6,along=plates> @(105,34)
+feed = Literal<file="kilnway_cuhead.ent"> @(105,34)

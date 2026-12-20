@@ -1,0 +1,4 @@
+fkp 3 horizoncopper
+inst block literal origin 0,0 rot 0
+e block/1 electric-mining-drill -51,28 E
+e block/2 electric-mining-drill -51,33 E

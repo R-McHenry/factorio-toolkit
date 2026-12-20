@@ -1,0 +1,4 @@
+fkp 3 sproutarms
+inst block literal origin 0,0 rot 0
+e block/1 inserter 20,30
+e block/2 inserter -16,11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"engine-unit","type":"item"}}'

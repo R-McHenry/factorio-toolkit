@@ -1,0 +1,7 @@
+fkp 3 rangeeast
+inst block literal origin 0,0 rot 0
+e block/a roboport 54,0
+e block/b small-electric-pole 55,-3
+e block/1 passive-provider-chest 35,-19
+e block/2 small-electric-pole 36,-19
+e block/3 inserter 35,-18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"advanced-circuit","type":"item"}}'

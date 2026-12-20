@@ -1,0 +1,62 @@
+from kilnway_a_93
+(
+[
+  when have stone-furnace >= 5
+  west: paste forge2west.fkp @0,0 ghosts
+  steel: paste forge2steel.fkp @0,0 ghosts
+  decon -7,38,-7,38
+  decon -3,71,-3,71
+  at +25s
+  reach: paste rangeeast.fkp @0,0 ghosts
+  at +50s
+  wire @55,-3 small-electric-pole @56,-6 small-electric-pole copper
+  wire @36,-19 small-electric-pole @34,-21 small-electric-pole copper
+  wire @-71,6 small-electric-pole @-71,8 small-electric-pole copper
+  wire @-71,6 small-electric-pole @-67,6 small-electric-pole copper
+  wire @-67,6 small-electric-pole @-63,6 small-electric-pole copper
+  wire @-71,6 small-electric-pole @-71,3 small-electric-pole copper
+  wire @-67,6 small-electric-pole @-67,3 small-electric-pole copper
+  wire @-63,6 small-electric-pole @-63,3 small-electric-pole copper
+]
+[
+  when research advanced-material-processing
+  research logistic-robotics explosives land-mine
+  recipe @-4,-4 assembling-machine-1 steel-furnace
+  carry steel-plate 24 in @-4,-4
+  carry stone-brick 40 in @-4,-4
+  upgrade @4,31 assembling-machine-1 assembling-machine-2
+  upgrade @24,32 assembling-machine-1 assembling-machine-2
+]
+[
+  recipe @-4,2 assembling-machine-1 long-handed-inserter
+  carry inserter 12 in @-4,2
+  carry iron-plate 12 in @-4,2
+  carry iron-gear-wheel 12 in @-4,2
+  at +90s
+  recipe @-4,2 assembling-machine-1 underground-belt
+  carry transport-belt 80 in @-4,2
+  carry iron-plate 100 in @-4,2
+]
+[
+  recipe @0,2 assembling-machine-1 roboport
+  carry iron-gear-wheel 45 in @0,2
+  at 94m
+  carry advanced-circuit 45 in @0,2
+  carry steel-plate 45 in @0,2
+  game --file spider.lua go 290,-56 293,-58 14,4
+]
+[
+  at 94m
+  game --file deltastats.lua
+  save kilnway_b_94
+  at 95m
+  game --file deltastats.lua
+  save kilnway_b_95
+  at 96m
+  game --file deltastats.lua
+  save kilnway_b_96
+  stop
+]
+)
+end 97m
+

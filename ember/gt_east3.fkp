@@ -1,0 +1,77 @@
+fkp 3 gt_east3
+inst block literal origin 0,0 rot 0
+e block/1 small-electric-pole 231,-19
+e block/2 small-electric-pole 237,-19
+e block/3 small-electric-pole 243,-19
+e block/4 small-electric-pole 249,-19
+e block/5 small-electric-pole 255,-19
+e block/6 small-electric-pole 261,-19
+e block/7 small-electric-pole 267,-19
+e block/8 small-electric-pole 273,-19
+e block/9 roboport 270,-22
+e block/10 transport-belt 245,-53 S
+e block/11 transport-belt 245,-52 S
+e block/12 transport-belt 245,-51 S
+e block/13 transport-belt 245,-50 S
+e block/14 transport-belt 245,-49 S
+e block/15 transport-belt 245,-48 S
+e block/16 transport-belt 245,-47 S
+e block/17 transport-belt 245,-46 S
+e block/18 transport-belt 245,-45 S
+e block/19 transport-belt 245,-44 S
+e block/20 transport-belt 245,-43 S
+e block/21 transport-belt 245,-42 S
+e block/22 transport-belt 245,-41 S
+e block/23 transport-belt 245,-40 S
+e block/24 transport-belt 245,-39 S
+e block/25 transport-belt 245,-38 S
+e block/26 transport-belt 245,-37 S
+e block/27 transport-belt 245,-36 S
+e block/28 transport-belt 245,-35 S
+e block/29 transport-belt 245,-34 S
+e block/30 transport-belt 245,-33 S
+e block/31 transport-belt 245,-32 S
+e block/32 transport-belt 245,-31 S
+e block/33 transport-belt 245,-30 S
+e block/34 transport-belt 245,-29 S
+e block/35 transport-belt 245,-28 S
+e block/36 transport-belt 245,-27 S
+e block/37 transport-belt 245,-26 S
+e block/38 transport-belt 245,-25 S
+e block/39 transport-belt 245,-24 S
+e block/40 transport-belt 245,-23 S
+e block/41 transport-belt 245,-22 S
+e block/42 transport-belt 245,-21 S
+e block/43 transport-belt 245,-20 S
+e block/44 transport-belt 245,-19 S
+e block/45 transport-belt 245,-18 S
+e block/46 transport-belt 245,-17 S
+e block/47 transport-belt 245,-16 S
+e block/48 transport-belt 245,-15 S
+e block/49 transport-belt 245,-14 S
+e block/50 transport-belt 245,-13 S
+e block/51 transport-belt 245,-12 S
+e block/52 transport-belt 245,-11 S
+e block/53 transport-belt 245,-10 S
+e block/54 transport-belt 245,-9 S
+e block/55 transport-belt 245,-8 S
+e block/56 transport-belt 245,-7 S
+e block/57 transport-belt 245,-6 S
+e block/58 transport-belt 245,-5 S
+e block/59 transport-belt 245,-4 W
+e block/60 transport-belt 244,-4 W
+e block/61 transport-belt 243,-4 W
+e block/62 transport-belt 242,-4 W
+e block/63 transport-belt 241,-4 W
+e block/64 transport-belt 240,-4 W
+e block/65 transport-belt 239,-4 W
+e block/66 transport-belt 238,-4 W
+e block/67 transport-belt 237,-4 W
+e block/68 transport-belt 236,-4 W
+e block/69 transport-belt 235,-4 W
+e block/70 transport-belt 234,-4 W
+e block/71 transport-belt 233,-4 W
+e block/72 transport-belt 232,-4 W
+e block/73 transport-belt 231,-4 W
+e block/74 transport-belt 230,-4 W
+e block/75 transport-belt 229,-4 W

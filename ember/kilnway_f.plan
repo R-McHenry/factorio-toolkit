@@ -1,0 +1,50 @@
+from kilnway_e_105
+(
+[
+  grid: paste kw_supply.fkp @0,0 ghosts strict
+  wire @86,56 small-electric-pole @87,62 small-electric-pole copper
+  wire @87,62 small-electric-pole @87,68 small-electric-pole copper
+  wire @87,68 small-electric-pole @87,72 small-electric-pole copper
+  wire @87,72 small-electric-pole @87,78 small-electric-pole copper
+  wire @87,78 small-electric-pole @87,83 small-electric-pole copper
+]
+[
+  recipe @-4,2 assembling-machine-1 steel-chest
+  carry steel-plate 40 in @-4,2
+  when have steel-chest >= 4
+  recipe @-4,2 assembling-machine-1 storage-chest
+  carry steel-chest 4 in @-4,2
+  carry electronic-circuit 12 in @-4,2
+  carry advanced-circuit 4 in @-4,2
+]
+[
+  carry coal 35 in @12,-17
+  at +30s
+  research explosives land-mine
+  carry iron-plate 60 in @28,32
+  at +75s
+  game --file gantry_mill.lua
+  game --file gantry_flow.lua
+]
+[
+  at +1m
+  carry advanced-circuit 45 in @0,2
+  carry steel-plate 45 in @0,2
+  carry iron-gear-wheel 45 in @0,2
+  at +100s
+  game --file gantry_net.lua
+]
+[
+  at 106m
+  game --file deltastats.lua
+  save kilnway_f_106
+  at 107m
+  game --file deltastats.lua
+  save kilnway_f_107
+  at 108m
+  game --file deltastats.lua
+  save kilnway_f_108
+  stop
+]
+)
+end 109m

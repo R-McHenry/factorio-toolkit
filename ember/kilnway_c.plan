@@ -1,0 +1,71 @@
+from kilnway_b_96
+(
+[
+  turn @10,66 transport-belt S
+  research explosives land-mine
+  recipe @0,-4 assembling-machine-1 iron-gear-wheel
+  carry iron-plate 100 in @0,-4
+  at 98m
+  request @3,-1 requester-chest wood=10 copper-cable=20 electronic-circuit=0 iron-plate=0
+]
+[
+  decon -42,27,-42,27
+  decon -14,65,-14,67
+  decon -11,65,-11,67
+  decon -39,28,-39,28
+  recipe @-4,2 assembling-machine-1 stone-furnace
+  carry stone 5 in @-4,2
+  at +35s
+  eastpit: paste rangequarry.fkp @0,0 ghosts
+  at +35s
+  wire @61,-3 small-electric-pole @55,-3 small-electric-pole copper
+  wire @64,-8 small-electric-pole @61,-3 small-electric-pole copper
+  wire @64,-14 small-electric-pole @64,-8 small-electric-pole copper
+  wire @65,1 small-electric-pole @61,-3 small-electric-pole copper
+  wire @64,5 small-electric-pole @65,1 small-electric-pole copper
+  wire @69,4 small-electric-pole @65,1 small-electric-pole copper
+  wire @73,4 small-electric-pole @69,4 small-electric-pole copper
+  wire @77,4 small-electric-pole @73,4 small-electric-pole copper
+  wire @69,7 small-electric-pole @69,4 small-electric-pole copper
+  wire @73,7 small-electric-pole @73,4 small-electric-pole copper
+  wire @77,7 small-electric-pole @77,4 small-electric-pole copper
+]
+[
+  ore: paste westforgeore.fkp @0,0 ghosts
+  at +45s
+  wire @-33,71 small-electric-pole @-29,73 medium-electric-pole copper
+  wire @-38,73 small-electric-pole @-33,71 small-electric-pole copper
+  wire @-38,80 small-electric-pole @-33,77 medium-electric-pole copper
+]
+[
+  bridge: paste gantrybridge.fkp @0,0 ghosts strict
+  wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
+  wire @48,44 small-electric-pole @54,44 small-electric-pole copper
+  wire @54,44 small-electric-pole @60,44 small-electric-pole copper
+  wire @60,44 small-electric-pole @66,44 small-electric-pole copper
+  wire @66,44 small-electric-pole @72,44 small-electric-pole copper
+  wire @72,44 small-electric-pole @78,44 small-electric-pole copper
+  at 98m
+  carry iron-gear-wheel 45 in @0,2
+  carry advanced-circuit 45 in @0,2
+  carry steel-plate 45 in @0,2
+]
+[
+  at 97m
+  recipe @-4,2 assembling-machine-1 stone-furnace
+  carry stone 20 in @-4,2
+  at 98m
+  carry stone 40 in @-4,2
+]
+[
+  at 97m
+  game --file horizonscience.lua
+  at 99m
+  game --file deltastats.lua
+  save kilnway_c_99
+  stop
+]
+)
+end 100m
+
+

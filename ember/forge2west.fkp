@@ -1,0 +1,45 @@
+fkp 3 forge2west
+inst block literal origin 0,0 rot 0
+e block/1 transport-belt -73,12 W
+e block/2 transport-belt -74,12
+e block/3 transport-belt -74,11
+e block/4 transport-belt -74,10
+e block/5 transport-belt -74,9
+e block/6 transport-belt -74,8
+e block/7 transport-belt -74,7
+e block/8 transport-belt -74,6
+e block/9 transport-belt -74,5
+e block/10 transport-belt -74,4
+e block/11 transport-belt -74,3
+e block/12 transport-belt -74,2 E
+e block/13 transport-belt -73,2 E
+e block/14 transport-belt -72,2 E
+e block/15 transport-belt -71,2 E
+e block/16 transport-belt -70,2 E
+e block/17 transport-belt -69,2 E
+e block/18 transport-belt -68,2 E
+e block/19 transport-belt -67,2 E
+e block/20 transport-belt -66,2 E
+e block/21 transport-belt -65,2 E
+e block/22 transport-belt -64,2 E
+e block/23 stone-furnace -72,5
+e block/24 inserter -72,3
+e block/25 inserter -72,6
+e block/26 stone-furnace -70,5
+e block/27 inserter -70,3
+e block/28 inserter -70,6
+e block/29 stone-furnace -68,5
+e block/30 inserter -68,3
+e block/31 inserter -68,6
+e block/32 stone-furnace -66,5
+e block/33 inserter -66,3
+e block/34 inserter -66,6
+e block/35 stone-furnace -64,5
+e block/36 inserter -64,3
+e block/37 inserter -64,6
+e block/38 small-electric-pole -71,3
+e block/39 small-electric-pole -71,6
+e block/40 small-electric-pole -67,3
+e block/41 small-electric-pole -67,6
+e block/42 small-electric-pole -63,3
+e block/43 small-electric-pole -63,6

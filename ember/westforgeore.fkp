@@ -1,0 +1,27 @@
+fkp 3 westforgeore
+inst block literal origin 0,0 rot 0
+e block/1 electric-mining-drill -35,69 W
+e block/2 electric-mining-drill -35,72 W
+e block/3 electric-mining-drill -35,75 W
+e block/4 electric-mining-drill -35,78 W
+e block/5 electric-mining-drill -39,75 E
+e block/6 electric-mining-drill -39,78 E
+e block/7 transport-belt -37,63
+e block/8 transport-belt -37,64
+e block/9 transport-belt -37,65
+e block/10 transport-belt -37,66
+e block/11 transport-belt -37,67
+e block/12 transport-belt -37,68
+e block/13 transport-belt -37,69
+e block/14 transport-belt -37,70
+e block/15 transport-belt -37,71
+e block/16 transport-belt -37,72
+e block/17 transport-belt -37,73
+e block/18 transport-belt -37,74
+e block/19 transport-belt -37,75
+e block/20 transport-belt -37,76
+e block/21 transport-belt -37,77
+e block/22 transport-belt -37,78
+e block/23 small-electric-pole -33,71
+e block/24 small-electric-pole -38,73
+e block/25 small-electric-pole -38,80

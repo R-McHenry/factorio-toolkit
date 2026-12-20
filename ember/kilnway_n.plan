@@ -1,0 +1,45 @@
+from kilnway_m_129
+(
+[
+  steelrow: paste kilnway_steel.fkp @0,0 ghosts strict
+  refineryshop: paste kilnway_oil.fkp @0,0 ghosts strict
+  wire @127,21 small-electric-pole @130,27 small-electric-pole copper
+  wire @135,48 small-electric-pole @135,53 small-electric-pole copper
+  wire @149,48 small-electric-pole @146,54 small-electric-pole copper
+  wire @126,78 small-electric-pole @120,78 small-electric-pole copper
+]
+[
+  recipe @-4,2 assembling-machine-1 steel-chest
+  carry steel-plate 32 in @-4,2
+  when have steel-chest >= 4
+  recipe @-4,2 assembling-machine-1 storage-chest
+  carry steel-chest 4 in @-4,2
+  carry electronic-circuit 12 in @-4,2
+  carry advanced-circuit 4 in @-4,2
+]
+[
+  recipe @-4,-4 assembling-machine-1 long-handed-inserter
+  carry iron-gear-wheel 16 in @-4,-4
+  carry iron-plate 16 in @-4,-4
+  carry inserter 16 in @-4,-4
+  carry assembling-machine-1 3 in @0,-4
+  carry iron-gear-wheel 15 in @0,-4
+  carry electronic-circuit 9 in @0,-4
+  carry steel-plate 6 in @0,-4
+  at +170s
+  game --file kw_equipment.lua
+]
+[
+  at 130m
+  game --file deltastats.lua
+  save kilnway_n_130
+  at 131m
+  game --file deltastats.lua
+  save kilnway_n_131
+  at 132m
+  game --file deltastats.lua
+  save kilnway_n_132
+  stop
+]
+)
+end 133m

@@ -1,0 +1,8 @@
+fkp 3 forge2steel
+inst block literal origin 0,0 rot 0
+e block/1 stone-furnace -24,59
+e block/2 inserter -24,57 S
+e block/3 long-handed-inserter -25,60 S
+e block/4 inserter -24,60 S
+e block/5 transport-belt -24,56 E
+e block/6 transport-belt -23,56 E

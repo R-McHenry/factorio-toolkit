@@ -1,0 +1,9 @@
+fkp 3 gantrybridge
+inst block literal origin 0,0 rot 0
+e block/1 roboport 78,41
+e block/2 small-electric-pole 48,44
+e block/3 small-electric-pole 54,44
+e block/4 small-electric-pole 60,44
+e block/5 small-electric-pole 66,44
+e block/6 small-electric-pole 72,44
+e block/7 small-electric-pole 78,44

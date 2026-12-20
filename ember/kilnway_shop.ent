@@ -1,0 +1,115 @@
+transport-belt 0,0 S
+splitter -1,1 S
+transport-belt -1,2 W
+transport-belt -2,2 W
+transport-belt -3,2 W
+transport-belt -4,2 W
+transport-belt -5,2 W
+transport-belt -6,2 W
+transport-belt -7,2 W
+transport-belt -8,2 W
+transport-belt -9,2 W
+transport-belt -10,2 W
+transport-belt -11,2 S
+transport-belt -11,3 S
+transport-belt -11,4 S
+transport-belt -11,5 S
+transport-belt -11,6 S
+transport-belt -11,7 S
+transport-belt -11,8 S
+transport-belt 0,2 S
+transport-belt 0,3 S
+transport-belt 0,4 S
+transport-belt 0,5 S
+transport-belt 0,6 S
+underground-belt 0,7 S ug=in
+underground-belt 0,9 S ug=out
+transport-belt 0,10 S
+transport-belt 0,11 S
+transport-belt 0,12 S
+transport-belt 0,13 S
+transport-belt 0,14 S
+transport-belt 0,15 S
+transport-belt 0,16 S
+transport-belt 0,17 S
+transport-belt 0,18 S
+transport-belt 0,19 S
+transport-belt 0,20 S
+transport-belt 0,21 S
+transport-belt 0,22 S
+transport-belt -13,4 E
+transport-belt -12,4 E
+long-handed-inserter -10,4 W
+inserter -10,8 W
+inserter -8,6 N
+inserter -7,6 N
+inserter -6,8 W
+transport-belt -5,8 E
+transport-belt -4,8 E
+transport-belt -3,8 E
+transport-belt -2,8 E
+transport-belt -1,8 E
+transport-belt 0,8 E
+long-handed-inserter 2,3 W
+inserter 6,3 W
+long-handed-inserter 2,6 W
+inserter 6,6 W
+transport-belt 7,3 S
+transport-belt 7,4 S
+transport-belt 7,5 S
+transport-belt 7,6 S
+transport-belt 7,7 S
+transport-belt 7,8 W
+transport-belt 6,8 W
+transport-belt 5,8 W
+transport-belt 4,8 W
+transport-belt 3,8 W
+transport-belt 2,8 W
+transport-belt 1,8 S
+transport-belt 1,9 S
+transport-belt 1,10 S
+transport-belt 1,11 S
+transport-belt 1,12 S
+transport-belt 1,13 S
+transport-belt 1,14 S
+transport-belt 1,15 S
+transport-belt 1,16 S
+transport-belt 1,17 S
+transport-belt 1,18 S
+transport-belt 1,19 S
+transport-belt 1,20 S
+transport-belt 1,21 S
+transport-belt 1,22 S
+small-electric-pole -10,3
+small-electric-pole -10,7
+small-electric-pole -10,10
+small-electric-pole -6,3
+small-electric-pole -6,7
+small-electric-pole -6,10
+small-electric-pole 1,4
+small-electric-pole 2,2
+small-electric-pole 2,5
+small-electric-pole 2,9
+small-electric-pole 2,12
+small-electric-pole 2,15
+small-electric-pole 2,18
+small-electric-pole 2,21
+small-electric-pole 6,2
+small-electric-pole 6,5
+small-electric-pole 6,9
+small-electric-pole 6,12
+small-electric-pole 6,15
+small-electric-pole 6,18
+small-electric-pole 6,21
+inserter 2,10 W
+long-handed-inserter 2,11 W
+inserter 6,10 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":900,"first_signal":{"name":"transport-belt","type":"item"}}'
+inserter 2,13 W
+long-handed-inserter 2,14 W
+inserter 6,13 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+inserter 2,16 W
+long-handed-inserter 2,17 W
+inserter 6,16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"inserter","type":"item"}}'
+inserter 2,19 W
+long-handed-inserter 2,20 W
+inserter 6,19 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"assembling-machine-1","type":"item"}}'

@@ -1,0 +1,37 @@
+fkp 3 forge2cu
+inst block literal origin 0,0 rot 0
+e block/1 electric-mining-drill -48,40
+e block/2 electric-mining-drill -45,40
+e block/3 electric-mining-drill -42,40
+e block/4 electric-mining-drill -39,40
+e block/5 transport-belt -39,38 W
+e block/6 transport-belt -40,38 W
+e block/7 transport-belt -41,38 W
+e block/8 transport-belt -42,38 W
+e block/9 transport-belt -43,38 W
+e block/10 transport-belt -44,38 W
+e block/11 transport-belt -45,38 W
+e block/12 transport-belt -46,38 W
+e block/13 transport-belt -47,38 W
+e block/14 transport-belt -48,38 W
+e block/15 transport-belt -49,38 W
+e block/16 transport-belt -50,38 W
+e block/17 transport-belt -51,38 W
+e block/18 transport-belt -52,38 W
+e block/19 transport-belt -53,38 W
+e block/20 transport-belt -54,38 W
+e block/21 transport-belt -55,38 W
+e block/22 transport-belt -56,38 W
+e block/23 transport-belt -57,38 W
+e block/24 transport-belt -58,38 W
+e block/25 transport-belt -59,38
+e block/26 transport-belt -59,37
+e block/27 transport-belt -59,36
+e block/28 transport-belt -59,35
+e block/29 transport-belt -59,34
+e block/30 transport-belt -59,33
+e block/31 small-electric-pole -51,36
+e block/32 small-electric-pole -50,41
+e block/33 small-electric-pole -44,42
+e block/34 small-electric-pole -38,42
+e block/35 small-electric-pole -52,31

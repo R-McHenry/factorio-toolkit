@@ -1,0 +1,155 @@
+transport-belt 1,29 N
+transport-belt 1,28 N
+transport-belt 1,27 N
+transport-belt 1,26 N
+transport-belt 1,25 N
+transport-belt 1,24 N
+transport-belt 1,23 N
+transport-belt 1,22 N
+transport-belt 1,21 N
+transport-belt 1,20 N
+transport-belt 1,19 N
+transport-belt 1,18 N
+transport-belt 1,17 N
+transport-belt 1,16 N
+transport-belt 1,15 N
+transport-belt 1,14 N
+transport-belt 1,13 N
+transport-belt 1,12 N
+transport-belt 1,11 N
+transport-belt 1,10 N
+transport-belt 1,9 N
+transport-belt 1,8 N
+transport-belt 1,7 N
+transport-belt 1,6 N
+transport-belt 1,5 N
+transport-belt 1,4 N
+transport-belt 2,0 S
+transport-belt 2,1 S
+transport-belt 2,2 S
+transport-belt 2,3 S
+transport-belt 2,4 S
+transport-belt 2,5 S
+transport-belt 2,6 S
+transport-belt 2,7 S
+transport-belt 2,8 S
+transport-belt 2,9 S
+transport-belt 2,10 S
+transport-belt 2,11 S
+transport-belt 2,12 S
+transport-belt 2,13 S
+transport-belt 2,14 S
+transport-belt 2,15 S
+transport-belt 2,16 S
+transport-belt 2,17 S
+transport-belt 2,18 S
+transport-belt 2,19 S
+transport-belt 2,20 S
+transport-belt 2,21 S
+transport-belt 2,22 S
+transport-belt 2,23 S
+transport-belt 2,24 S
+transport-belt 2,25 S
+transport-belt 2,26 S
+transport-belt 2,27 S
+transport-belt 15,29 N
+transport-belt 15,28 N
+transport-belt 15,27 N
+transport-belt 15,26 N
+transport-belt 15,25 N
+transport-belt 15,24 N
+transport-belt 15,23 N
+transport-belt 15,22 N
+transport-belt 15,21 N
+transport-belt 15,20 N
+transport-belt 15,19 N
+transport-belt 15,18 N
+transport-belt 15,17 N
+transport-belt 16,29 N
+transport-belt 16,28 N
+transport-belt 16,27 N
+transport-belt 16,26 N
+transport-belt 16,25 N
+transport-belt 16,24 N
+transport-belt 16,23 N
+transport-belt 16,22 N
+transport-belt 16,21 N
+transport-belt 8,25 N
+transport-belt 8,24 N
+transport-belt 8,23 N
+transport-belt 8,22 N
+transport-belt 8,21 N
+transport-belt 8,20 N
+transport-belt 8,19 N
+transport-belt 8,18 N
+transport-belt 8,17 N
+transport-belt 8,16 N
+transport-belt 8,15 N
+transport-belt 8,14 N
+transport-belt 8,13 N
+transport-belt 8,12 N
+transport-belt 8,11 N
+transport-belt 8,10 N
+transport-belt 8,9 N
+transport-belt 8,8 N
+transport-belt 8,7 N
+transport-belt 8,6 N
+transport-belt 8,5 N
+transport-belt 8,4 N
+transport-belt 9,21 N
+transport-belt 9,20 N
+transport-belt 9,19 N
+transport-belt 9,18 N
+transport-belt 9,17 N
+transport-belt 9,16 N
+transport-belt 9,15 N
+transport-belt 9,14 N
+transport-belt 9,13 N
+transport-belt 9,12 N
+transport-belt 9,11 N
+transport-belt 9,10 N
+transport-belt 9,9 N
+transport-belt 9,8 N
+inserter 14,25 E
+long-handed-inserter 10,25 E
+long-handed-inserter 14,21 E
+inserter 12,19 S
+inserter 14,17 E
+inserter 10,17 E
+long-handed-inserter 3,21 W
+long-handed-inserter 7,21 W
+long-handed-inserter 3,6 W
+inserter 7,5 E
+inserter 5,7 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+inserter 3,10 W
+inserter 7,10 E
+long-handed-inserter 7,11 E
+inserter 5,12 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"pumpjack","type":"item"}}'
+inserter 3,15 W
+inserter 7,15 E
+long-handed-inserter 7,16 E
+inserter 5,17 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"chemical-plant","type":"item"}}'
+inserter 3,26 W
+long-handed-inserter 3,27 W
+inserter 5,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-tank","type":"item"}}'
+inserter 7,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+small-electric-pole 3,4
+small-electric-pole 3,9
+small-electric-pole 3,14
+small-electric-pole 3,19
+small-electric-pole 3,23
+small-electric-pole 3,28
+small-electric-pole 7,4
+small-electric-pole 7,9
+small-electric-pole 7,14
+small-electric-pole 7,19
+small-electric-pole 7,23
+small-electric-pole 7,28
+small-electric-pole 10,16
+small-electric-pole 10,20
+small-electric-pole 10,24
+small-electric-pole 14,16
+small-electric-pole 14,20
+small-electric-pole 14,24
+small-electric-pole 10,10
+small-electric-pole 14,5

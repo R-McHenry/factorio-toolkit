@@ -1,0 +1,48 @@
+splitter 0,0 S
+splitter 15,23 S
+transport-belt 16,24 E
+splitter 17,23 E
+splitter 17,25 E
+transport-belt 1,1 E
+transport-belt 2,1 E
+transport-belt 3,1 E
+transport-belt 4,1 E
+transport-belt 5,1 E
+transport-belt 6,1 E
+transport-belt 7,1 E
+transport-belt 8,1 E
+transport-belt 9,1 E
+transport-belt 10,1 E
+transport-belt 11,1 S
+transport-belt 11,2 S
+transport-belt 11,3 S
+transport-belt 11,4 S
+transport-belt 11,5 S
+transport-belt 11,6 S
+transport-belt 11,7 S
+transport-belt 11,8 S
+transport-belt 11,9 S
+transport-belt 11,10 S
+transport-belt 11,11 S
+transport-belt 11,12 S
+transport-belt 11,13 S
+transport-belt 11,14 S
+transport-belt 11,15 S
+transport-belt 11,16 S
+transport-belt 11,17 S
+transport-belt 11,18 S
+transport-belt 11,19 S
+transport-belt 11,20 S
+transport-belt 11,21 S
+transport-belt 11,22 E
+transport-belt 12,22 E
+transport-belt 13,22 E
+underground-belt 14,22 E ug=in
+underground-belt 16,22 E ug=out
+small-electric-pole 12,20
+small-electric-pole 18,20
+small-electric-pole 24,20
+small-electric-pole 30,20
+small-electric-pole 36,20
+small-electric-pole 36,27
+roboport 39,28

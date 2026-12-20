@@ -1,0 +1,49 @@
+from kilnway_n_132
+(
+[
+  decon 30,29,30,29
+  decon 96,71,96,71
+  decon 96,74,96,74
+  decon 96,77,96,77
+  decon 139,73,139,73
+  at +25s
+  reserve: paste kilnway_reserve.fkp @0,0 ghosts strict
+  turn @10,66 transport-belt N
+  at +90s
+  game --file horizonscience.lua
+  at +55s
+  game --file kw_equipment.lua
+]
+[
+  carry steel-plate 90 in @0,2
+  carry iron-gear-wheel 90 in @0,2
+  carry advanced-circuit 90 in @0,2
+  carry coal 45 in @12,-17
+  at +80s
+  carry assembling-machine-1 5 in @0,-4
+  carry steel-plate 10 in @0,-4
+  carry iron-gear-wheel 25 in @0,-4
+  carry electronic-circuit 15 in @0,-4
+]
+[
+  recipe @-4,-4 assembling-machine-1 steel-furnace
+  carry steel-plate 60 in @-4,-4
+  carry stone-brick 100 in @-4,-4
+  at +80s
+  game --file gantry_audit.lua
+  game --file kw_watch.lua
+]
+[
+  at 133m
+  game --file deltastats.lua
+  save kilnway_o_133
+  at 134m
+  game --file deltastats.lua
+  save kilnway_o_134
+  at 135m
+  game --file deltastats.lua
+  save kilnway_o_135
+  stop
+]
+)
+end 136m

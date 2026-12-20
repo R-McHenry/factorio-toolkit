@@ -1,0 +1,97 @@
+fkp 3 cascademine
+inst block literal origin 0,0 rot 0
+e block/1 electric-mining-drill 22,-214 S
+e block/2 electric-mining-drill 22,-210 N
+e block/3 electric-mining-drill 25,-214 S
+e block/4 electric-mining-drill 25,-210 N
+e block/5 electric-mining-drill 28,-214 S
+e block/6 electric-mining-drill 28,-210 N
+e block/7 transport-belt 22,-212 E
+e block/8 transport-belt 23,-212 E
+e block/9 transport-belt 24,-212 E
+e block/10 transport-belt 25,-212 E
+e block/11 transport-belt 26,-212 E
+e block/12 transport-belt 27,-212 E
+e block/13 transport-belt 28,-212 E
+e block/14 transport-belt 29,-212 E
+e block/15 transport-belt 30,-212 S
+e block/16 transport-belt 30,-211 S
+e block/17 transport-belt 30,-210 S
+e block/18 transport-belt 30,-209 S
+e block/19 transport-belt 30,-208 S
+e block/20 transport-belt 30,-207 S
+e block/21 transport-belt 30,-206 S
+e block/22 transport-belt 30,-205 S
+e block/23 transport-belt 30,-204 S
+e block/24 transport-belt 30,-203 S
+e block/25 transport-belt 30,-202 S
+e block/26 transport-belt 30,-201 S
+e block/27 transport-belt 30,-200 S
+e block/28 transport-belt 30,-199 S
+e block/29 transport-belt 30,-198 S
+e block/30 transport-belt 30,-197 S
+e block/31 transport-belt 30,-196 S
+e block/32 transport-belt 30,-195 S
+e block/33 transport-belt 30,-194 S
+e block/34 transport-belt 30,-193 S
+e block/35 transport-belt 30,-192 S
+e block/36 transport-belt 30,-191 S
+e block/37 transport-belt 30,-190 S
+e block/38 transport-belt 30,-189 S
+e block/39 transport-belt 30,-188 S
+e block/40 transport-belt 30,-187 S
+e block/41 transport-belt 30,-186 S
+e block/42 transport-belt 30,-185 S
+e block/43 transport-belt 30,-184 S
+e block/44 transport-belt 30,-183 S
+e block/45 transport-belt 30,-182 S
+e block/46 transport-belt 30,-181 S
+e block/47 transport-belt 30,-180 S
+e block/48 transport-belt 30,-179 S
+e block/49 transport-belt 30,-178 S
+e block/50 transport-belt 30,-177 S
+e block/51 transport-belt 30,-176 S
+e block/52 transport-belt 30,-175 S
+e block/53 transport-belt 30,-174 S
+e block/54 transport-belt 30,-173 S
+e block/55 transport-belt 30,-172 S
+e block/56 transport-belt 30,-171 S
+e block/57 transport-belt 30,-170 S
+e block/58 transport-belt 30,-169 S
+e block/59 transport-belt 30,-168 S
+e block/60 transport-belt 30,-167 S
+e block/61 transport-belt 30,-166 S
+e block/62 transport-belt 30,-165 S
+e block/63 transport-belt 30,-164 S
+e block/64 transport-belt 30,-163 S
+e block/65 transport-belt 30,-162 S
+e block/66 transport-belt 30,-161 S
+e block/67 transport-belt 30,-160 S
+e block/68 transport-belt 30,-159 S
+e block/69 transport-belt 30,-158 S
+e block/70 transport-belt 30,-157 S
+e block/71 transport-belt 30,-156 S
+e block/72 transport-belt 30,-155 S
+e block/73 transport-belt 30,-154 S
+e block/74 transport-belt 30,-153 S
+e block/75 transport-belt 30,-152 S
+e block/76 transport-belt 30,-151 S
+e block/77 transport-belt 30,-150 S
+e block/78 transport-belt 30,-149 S
+e block/79 transport-belt 30,-148 S
+e block/80 transport-belt 30,-147 S
+e block/81 transport-belt 30,-146 S
+e block/82 transport-belt 30,-145 S
+e block/83 transport-belt 30,-144 S
+e block/84 transport-belt 30,-143 S
+e block/85 transport-belt 30,-142 S
+e block/86 transport-belt 30,-141 S
+e block/87 small-electric-pole 25,-180
+e block/88 small-electric-pole 25,-187
+e block/89 small-electric-pole 25,-194
+e block/90 small-electric-pole 25,-201
+e block/91 small-electric-pole 25,-208
+e block/92 small-electric-pole 20,-208
+e block/93 small-electric-pole 19,-213
+e block/94 small-electric-pole 22,-216
+e block/95 small-electric-pole 27,-216

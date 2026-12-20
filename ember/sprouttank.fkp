@@ -1,0 +1,3 @@
+fkp 3 sprouttank
+inst block literal origin 0,0 rot 0
+e block/1 storage-tank -29,-22

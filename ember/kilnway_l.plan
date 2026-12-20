@@ -1,0 +1,46 @@
+from kilnway_k_123
+(
+[
+  lab: paste kilnway_lab.fkp @0,0 ghosts strict
+  turn @10,66 transport-belt N
+  recipe @-4,2 assembling-machine-1 storage-chest
+  carry steel-chest 1 in @-4,2
+  carry electronic-circuit 3 in @-4,2
+  carry advanced-circuit 1 in @-4,2
+]
+[
+  recipe @0,-4 assembling-machine-1 assembling-machine-2
+  carry assembling-machine-1 4 in @0,-4
+  carry iron-gear-wheel 20 in @0,-4
+  carry steel-plate 8 in @0,-4
+  carry electronic-circuit 12 in @0,-4
+  at +75s
+  game --file kw_watch.lua
+  at +95s
+  game --file gantry_audit.lua
+  game --file kilnway_counts.lua
+  game --file kw_watch.lua
+]
+[
+  carry coal 40 in @12,-17
+  carry stone-brick 100 in @-4,-4
+  carry steel-plate 60 in @-4,-4
+  at +80s
+  carry iron-gear-wheel 45 in @0,2
+  carry steel-plate 45 in @0,2
+  carry advanced-circuit 45 in @0,2
+]
+[
+  at 124m
+  game --file deltastats.lua
+  save kilnway_l_124
+  at 125m
+  game --file deltastats.lua
+  save kilnway_l_125
+  at 126m
+  game --file deltastats.lua
+  save kilnway_l_126
+  stop
+]
+)
+end 127m

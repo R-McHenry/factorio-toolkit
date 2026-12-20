@@ -1,0 +1,10 @@
+transport-belt -5,0 S
+transport-belt -5,1 S
+transport-belt 5,0 S
+transport-belt 5,1 S
+transport-belt 0,0 S
+transport-belt 0,1 S
+inserter -4,1 W
+inserter -1,1 W
+inserter 4,1 E
+inserter 1,1 E

@@ -1,0 +1,36 @@
+fkp 3 gt_coal
+inst block literal origin 0,0 rot 0
+e block/1 inserter 51,26 W
+e block/2 small-electric-pole 48,39
+e block/3 small-electric-pole 48,33
+e block/4 small-electric-pole 52,28
+e block/5 transport-belt 52,26 E
+e block/6 transport-belt 53,26 E
+e block/7 transport-belt 54,26 E
+e block/8 transport-belt 55,26 E
+e block/9 transport-belt 56,26 E
+e block/10 transport-belt 57,26 E
+e block/11 transport-belt 58,26 E
+e block/12 transport-belt 59,26 E
+e block/13 transport-belt 60,26 E
+e block/14 transport-belt 61,26 E
+e block/15 transport-belt 62,26 E
+e block/16 transport-belt 63,26 E
+e block/17 transport-belt 64,26 E
+e block/18 transport-belt 65,26 E
+e block/19 transport-belt 66,26 E
+e block/20 transport-belt 67,26 E
+e block/21 transport-belt 68,26 E
+e block/22 transport-belt 69,26 E
+e block/23 transport-belt 70,26 E
+e block/24 transport-belt 71,26 E
+e block/25 transport-belt 72,26 E
+e block/26 transport-belt 73,26 E
+e block/27 transport-belt 74,26 E
+e block/28 transport-belt 75,26 E
+e block/29 transport-belt 76,26 E
+e block/30 transport-belt 77,26 E
+e block/31 transport-belt 78,26 E
+e block/32 transport-belt 79,26 E
+e block/33 transport-belt 80,26 E
+e block/34 transport-belt 81,26 E

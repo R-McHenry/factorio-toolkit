@@ -1,0 +1,3 @@
+fkp 3 forge2hand
+inst block literal origin 0,0 rot 0
+e block/1 inserter 3,0

@@ -1,0 +1,7 @@
+fkp 3 kilnway_reserve
+inst stock literal origin 0,0 rot 0
+e stock/1 inserter 30,29 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit"}]' logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"electronic-circuit","type":"item"}}' use_filters=true
+e stock/2 inserter 96,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e stock/3 inserter 96,74 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"inserter","type":"item"}}'
+e stock/4 inserter 96,77 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e stock/5 inserter 139,73 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe","type":"item"}}'

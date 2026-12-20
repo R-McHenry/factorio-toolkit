@@ -1,0 +1,5 @@
+fkp 3 surgeiron
+inst block literal origin 0,0 rot 0
+e block/1 small-electric-pole -50,51
+e block/2 storage-chest -50,50
+e block/3 inserter -49,50 E filters='[{"index":1,"name":"iron-plate"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"iron-plate","type":"item"}}'

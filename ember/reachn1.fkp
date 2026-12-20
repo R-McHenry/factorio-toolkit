@@ -1,0 +1,10 @@
+fkp 3 reachn1
+inst block literal origin 0,0 rot 0
+e block/r roboport 22,-72
+e block/p29 small-electric-pole 25,-35
+e block/p35 small-electric-pole 25,-41
+e block/p41 small-electric-pole 25,-47
+e block/p47 small-electric-pole 25,-53
+e block/p53 small-electric-pole 25,-59
+e block/p59 small-electric-pole 25,-65
+e block/p65 small-electric-pole 25,-71

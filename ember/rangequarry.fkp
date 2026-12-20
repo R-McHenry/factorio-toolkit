@@ -1,0 +1,87 @@
+fkp 3 rangequarry
+inst block literal origin 0,0 rot 0
+e block/1 electric-mining-drill 66,-16 E
+e block/2 electric-mining-drill 66,-13 E
+e block/3 electric-mining-drill 66,-10 E
+e block/4 electric-mining-drill 66,-7 E
+e block/5 transport-belt 68,-16 S
+e block/6 transport-belt 68,-15 S
+e block/7 transport-belt 68,-14 S
+e block/8 transport-belt 68,-13 S
+e block/9 transport-belt 68,-12 S
+e block/10 transport-belt 68,-11 S
+e block/11 transport-belt 68,-10 S
+e block/12 transport-belt 68,-9 S
+e block/13 transport-belt 68,-8 S
+e block/14 transport-belt 68,-7 S
+e block/15 transport-belt 68,-6 S
+e block/16 transport-belt 68,-5 S
+e block/17 transport-belt 68,-4 S
+e block/18 transport-belt 68,-3 S
+e block/19 transport-belt 68,-2 S
+e block/20 transport-belt 68,-1 S
+e block/21 transport-belt 68,0 S
+e block/22 transport-belt 68,1 S
+e block/23 transport-belt 68,2 S
+e block/24 inserter 63,4 W
+e block/25 transport-belt 66,4 E
+e block/26 transport-belt 67,4
+e block/27 transport-belt 67,3 E
+e block/28 transport-belt 68,3 E
+e block/29 transport-belt 69,3 E
+e block/30 transport-belt 70,3 E
+e block/31 transport-belt 71,3 E
+e block/32 transport-belt 72,3 E
+e block/33 transport-belt 73,3 E
+e block/34 transport-belt 74,3 E
+e block/35 transport-belt 75,3 E
+e block/36 transport-belt 76,3 E
+e block/37 inserter 70,4
+e block/38 stone-furnace 70,6
+e block/39 inserter 70,7
+e block/40 inserter 72,4
+e block/41 stone-furnace 72,6
+e block/42 inserter 72,7
+e block/43 inserter 74,4
+e block/44 stone-furnace 74,6
+e block/45 inserter 74,7
+e block/46 inserter 76,4
+e block/47 stone-furnace 76,6
+e block/48 inserter 76,7
+e block/49 transport-belt 66,8 W
+e block/50 transport-belt 67,8 W
+e block/51 transport-belt 68,8 W
+e block/52 transport-belt 69,8 W
+e block/53 transport-belt 70,8 W
+e block/54 transport-belt 71,8 W
+e block/55 transport-belt 72,8 W
+e block/56 transport-belt 73,8 W
+e block/57 transport-belt 74,8 W
+e block/58 transport-belt 75,8 W
+e block/59 transport-belt 76,8 W
+e block/60 storage-chest 66,0
+e block/61 inserter 65,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"stone-brick","type":"item"}}'
+e block/62 small-electric-pole 61,-3
+e block/63 small-electric-pole 64,-8
+e block/64 small-electric-pole 64,-14
+e block/65 small-electric-pole 65,1
+e block/66 small-electric-pole 64,5
+e block/67 small-electric-pole 69,4
+e block/68 small-electric-pole 73,4
+e block/69 small-electric-pole 77,4
+e block/70 small-electric-pole 69,7
+e block/71 small-electric-pole 73,7
+e block/72 small-electric-pole 77,7
+e block/73 inserter 67,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone","type":"item"}}'
+e block/74 transport-belt 65,8 W
+e block/75 transport-belt 64,4 E
+e block/76 transport-belt 64,0
+e block/77 transport-belt 64,1
+e block/78 transport-belt 64,2
+e block/79 transport-belt 64,8
+e block/80 transport-belt 64,7
+e block/81 underground-belt 64,6 N ug=in
+e block/82 underground-belt 64,3 N ug=out
+e block/83 transport-belt 65,4 E
+e block/84 transport-belt 66,3 E
+

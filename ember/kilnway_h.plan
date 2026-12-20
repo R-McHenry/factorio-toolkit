@@ -1,0 +1,42 @@
+from kilnway_g_111
+(
+[
+  carry advanced-circuit 45 in @0,2
+  carry iron-gear-wheel 45 in @0,2
+  carry electronic-circuit 30 in @28,32
+  game --file spider.lua go 22,-212 19,-240 25,-70 14,4
+  at +90s
+  carry iron-gear-wheel 45 in @28,32
+  game --file gantry_flow.lua
+]
+[
+  recipe @0,-4 assembling-machine-1 iron-gear-wheel
+  carry iron-plate 100 in @0,-4
+  at +75s
+  carry iron-plate 100 in @0,-4
+  at +85s
+  game --file kilnway_counts.lua
+  game --file gantry_mill.lua
+]
+[
+  at +30s
+  carry steel-plate 36 in @-4,-4
+  carry stone-brick 60 in @-4,-4
+  at +90s
+  carry copper-plate 80 in @75,62
+  carry coal 35 in @12,-17
+]
+[
+  at 112m
+  game --file deltastats.lua
+  save kilnway_h_112
+  at 113m
+  game --file deltastats.lua
+  save kilnway_h_113
+  at 114m
+  game --file deltastats.lua
+  save kilnway_h_114
+  stop
+]
+)
+end 115m

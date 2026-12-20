@@ -1,0 +1,78 @@
+transport-belt -5,15 E
+transport-belt -4,15 E
+transport-belt -3,15 E
+transport-belt -2,15 E
+transport-belt -1,15 E
+transport-belt 0,15 E
+transport-belt 1,15 N
+transport-belt 1,14 N
+transport-belt 1,13 N
+transport-belt 1,12 E
+transport-belt 2,12 E
+transport-belt 3,12 E
+transport-belt 4,12 N
+transport-belt 4,11 N
+transport-belt 4,10 N
+transport-belt 4,9 N
+transport-belt 4,8 N
+transport-belt 4,7 N
+transport-belt 4,6 N
+transport-belt 4,5 N
+transport-belt 4,4 N
+transport-belt 4,3 N
+transport-belt 4,2 N
+transport-belt 4,1 N
+transport-belt 4,0 N
+transport-belt 4,-1 N
+inserter 10,-24 W filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true
+transport-belt 11,-24 S
+transport-belt 11,-23 S
+transport-belt 11,-22 S
+transport-belt 11,-21 S
+transport-belt 11,-20 S
+transport-belt 11,-19 S
+transport-belt 11,-18 W
+transport-belt 10,-18 W
+transport-belt 9,-18 W
+transport-belt 8,-18 S
+transport-belt 8,-17 S
+transport-belt 8,-16 S
+transport-belt 8,-15 S
+transport-belt 8,-14 S
+transport-belt 8,-13 S
+transport-belt 8,-12 S
+transport-belt 8,-11 S
+transport-belt 8,-10 S
+transport-belt 8,-9 S
+transport-belt 8,-8 S
+transport-belt 8,-7 S
+transport-belt 8,-6 S
+transport-belt 8,-5 S
+transport-belt 8,-4 S
+transport-belt 8,-3 S
+transport-belt 8,-2 S
+transport-belt 8,-1 S
+transport-belt 8,0 S
+transport-belt 8,1 S
+transport-belt 8,2 S
+transport-belt 8,3 S
+transport-belt 8,4 S
+transport-belt 8,5 S
+transport-belt 8,6 S
+transport-belt 8,7 S
+transport-belt 8,8 S
+transport-belt 8,9 S
+transport-belt 8,10 S
+transport-belt 8,11 S
+transport-belt 8,12 W
+transport-belt 7,12 W
+transport-belt 6,12 W
+transport-belt 5,12 W
+medium-electric-pole 5,0
+long-handed-inserter 2,-1 E
+inserter 2,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+storage-chest 3,0
+medium-electric-pole 5,3
+long-handed-inserter 2,2 E
+inserter 2,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"underground-belt","type":"item"}}'
+storage-chest 3,3

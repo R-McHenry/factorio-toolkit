@@ -1,0 +1,11 @@
+fkp 3 kw_supply
+inst block literal origin 0,0 rot 0
+e block/1 roboport 87,86
+e block/2 small-electric-pole 87,83
+e block/3 small-electric-pole 87,78
+e block/4 small-electric-pole 87,72
+e block/5 small-electric-pole 87,68
+e block/6 small-electric-pole 87,62
+e block/7 steel-chest 75,62
+e block/8 inserter 76,62 W
+e block/9 small-electric-pole 76,60

@@ -1,0 +1,29 @@
+fkp 3 kilnway_extended
+inst shop/labBox module origin 97,81 rot 0 box 0,0,0,0
+inst shop/labBox/m literal origin 97,81 rot 0
+inst shop/labParts literal origin 90,58 rot 0
+inst shop/labs module origin 94,80 rot 0 box -1,-1,1,1
+inst shop/labs/m literal origin 94,80 rot 0
+net shop/madeLab
+e shop/labBox/m/m storage-chest 97,81
+e shop/labParts/1 inserter 96,69 W
+e shop/labParts/2 transport-belt 97,69 E
+e shop/labParts/3 transport-belt 98,69 E
+e shop/labParts/4 transport-belt 99,69 S
+e shop/labParts/5 transport-belt 99,70 S
+e shop/labParts/6 transport-belt 99,71 S
+e shop/labParts/7 transport-belt 99,72 S
+e shop/labParts/8 transport-belt 99,73 S
+e shop/labParts/9 transport-belt 99,74 S
+e shop/labParts/10 transport-belt 99,75 S
+e shop/labParts/11 transport-belt 99,76 S
+e shop/labParts/12 transport-belt 99,77 S
+e shop/labParts/13 transport-belt 99,78 S
+e shop/labParts/14 transport-belt 99,79 S
+e shop/labParts/15 transport-belt 99,80 W
+e shop/labParts/16 transport-belt 98,80 W
+e shop/labParts/17 transport-belt 97,80 W
+e shop/labParts/18 inserter 96,80 E
+e shop/labParts/19 inserter 92,80 W
+e shop/labParts/20 inserter 96,81 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'
+e shop/labs/m/m assembling-machine-2 94,80 recipe=lab

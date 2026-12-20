@@ -1,0 +1,57 @@
+from kilnway_f_108
+(
+[
+  shop: paste kilnway_mall.fkp @0,0 ghosts strict
+  wire @87,62 small-electric-pole @91,62 small-electric-pole copper
+  wire @87,62 small-electric-pole @84,61 small-electric-pole copper
+  wire @80,61 small-electric-pole @76,60 small-electric-pole copper
+  wire @87,68 small-electric-pole @84,68 small-electric-pole copper
+]
+[
+  decon -57,33,-57,33
+    decon -51,28,-51,28
+  decon -51,33,-51,33
+  decon -50,29,-50,29
+  decon -50,31,-50,31
+  at +20s
+  twins: paste horizoncopper.fkp @0,0 ghosts strict
+]
+[
+  when have steel-chest >= 4
+  recipe @-4,2 assembling-machine-1 storage-chest
+  carry steel-chest 4 in @-4,2
+  carry electronic-circuit 12 in @-4,2
+  carry advanced-circuit 4 in @-4,2
+]
+[
+  recipe @0,-4 assembling-machine-1 assembling-machine-2
+  carry assembling-machine-1 8 in @0,-4
+  carry electronic-circuit 24 in @0,-4
+  carry iron-gear-wheel 40 in @0,-4
+  carry steel-plate 16 in @0,-4
+  at +85s
+  carry iron-plate 80 in @28,32
+  game --file gantry_mill.lua
+  at +80s
+  game --file gantry_audit.lua
+]
+[
+  research explosives land-mine concrete processing-unit
+  at +95s
+  carry steel-plate 60 in @-4,-4
+  carry stone-brick 100 in @-4,-4
+]
+[
+  at 109m
+  game --file deltastats.lua
+  save kilnway_g_109
+  at 110m
+  game --file deltastats.lua
+  save kilnway_g_110
+  at 111m
+  game --file deltastats.lua
+  save kilnway_g_111
+  stop
+]
+)
+end 112m
