@@ -1,0 +1,4 @@
+fkp 3 sb_sulfur_out
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 8,-22
+e parts/2 storage-chest 8,-21 bar=1

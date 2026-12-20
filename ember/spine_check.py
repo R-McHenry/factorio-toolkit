@@ -40,13 +40,14 @@ def verify(expansion=False):
     if expansion and 'sb_second' not in names:
         add('sb_second',read_layout('sb_second.fkp'))
         wires.append(((123,39),(129,38)))
+    # Starter arm bench is covered by the existing medium pole at (5,7).
     for x,y in ports:
-        if x<210:add('relay',read_layout('kw_port.fkp'),x,y)
+        if x<250:add('relay',read_layout('kw_port.fkp'),x,y)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',plan):
         p,q=(int(a),int(b)),(int(c),int(d))
         if p in poles and q in poles:wires.append((p,q))
     # Attachment points on the existing mine and starter power networks.
-    live={(79,21),(82,44),(43,56)}
+    live={(79,21),(82,44),(43,56),(6,-22)}
     for p,q in wires:
         if dist(p,q)>7.5:raise ValueError(('pole spacing',p,q))
     for _ in range(len(poles)):
@@ -55,6 +56,7 @@ def verify(expansion=False):
             if p in live or q in live:live.update([p,q])
         if len(live)==old:break
     coverage={(x+i,y+j) for x,y in live for i in range(-2,3) for j in range(-2,3)}
+    coverage.update((x,y) for x in range(2,9) for y in range(4,11))
     for pos,name,footprint in loads:
         if not footprint&coverage:raise ValueError(('unpowered',pos,name))
     def direction(p,d):
@@ -127,6 +129,46 @@ def verify(expansion=False):
         assert cells[139,60][1]=='splitter'
         for y in range(34,59):direction((133,y),8)
         assert sum(r[0]=='sb_second' and r[1]=='steel-furnace' for r in parts)==24
+    # Follow actual underground pairs through the crossings, including the
+    # opposing belts running across the same tiles at different depths.
+    def trace(p,end,d):
+        dx,dy={0:(0,-1),4:(1,0),8:(0,1),12:(-1,0)}[d]
+        for _ in range(300):
+            direction(p,d)
+            if p==end:return
+            n=1
+            if cells[p][1]=='underground-belt' and cells[p][4]['ug']=='in':
+                for n in range(1,6):
+                    q=p[0]+dx*n,p[1]+dy*n
+                    if q in cells and cells[q][1]=='underground-belt' and cells[q][3]==d:
+                        assert cells[q][4]['ug']=='out', (p,q)
+                        break
+                else:raise ValueError(('no paired exit',p))
+            p=p[0]+dx*n,p[1]+dy*n
+        raise ValueError(('unreachable',end))
+    for y in (53,55,57,60,63,66):trace((209 if y==53 else 206,y),(232,y),4)
+    for x,y in [(214,55),(218,63),(222,53),(228,57)]:
+        assert cells[x-1,y+1][1]=='splitter'
+        trace((x,y+1),(x,67),8)
+        assert cells[x,68][0]=='sb_science'
+    trace((92,102),(92,107),8)
+    trace((92,108),(208,108),4)
+    trace((209,109),(209,54),0)
+    direction((210,108),12)
+    assert cells[212,108][1]=='requester-chest' and cells[211,108][3]==4
+    trace((221,77),(221,100),8)
+    trace((221,101),(222,101),4)
+    trace((223,101),(223,77),0)
+    assert (222,100) not in cells, 'chemical belt can spill into red circuits'
+    trace((230,100),(230,72),0)
+    assert cells[230,70][1]=='storage-chest'
+    if 'sb_moreboards' in names:
+        for x in (144,154):trace((x,78),(x,92),8)
+        trace((142,94),(142,80),0)
+        for y in (88,94):
+            trace((145,y),(143,y),12)
+            assert cells[147,y][1]=='storage-chest' and cells[146,y][3]==4
+    print('East extension to x232, six belts, four taps, chemistry and science handoffs OK')
     print('Corridor',116,end,'through rows',len(ROWS),'branch paths',len(checked),'powered loads',len(loads))
     return parts
 

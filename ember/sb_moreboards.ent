@@ -1,0 +1,26 @@
+underground-belt 144,79 S ug=in
+underground-belt 144,81 S ug=out
+transport-belt 154,79 S
+transport-belt 154,80 S
+transport-belt 154,81 S
+transport-belt 142,81 N
+transport-belt 142,82 N
+transport-belt 142,83 N
+transport-belt 142,84 N
+transport-belt 142,85 N
+transport-belt 142,86 N
+transport-belt 142,87 N
+transport-belt 142,88 N
+transport-belt 142,89 N
+transport-belt 142,90 N
+transport-belt 142,91 N
+transport-belt 142,92 N
+transport-belt 142,93 N
+transport-belt 142,94 N
+inserter 146,88 E
+inserter 146,94 E
+underground-belt 145,88 W ug=in
+underground-belt 143,88 W ug=out
+transport-belt 143,94 W
+transport-belt 144,94 W
+transport-belt 145,94 W

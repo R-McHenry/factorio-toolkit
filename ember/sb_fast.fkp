@@ -1,0 +1,10 @@
+fkp 3 sb_fast
+inst arm literal origin 4,7 rot 0
+inst bench module origin 4,5 rot 0 box -1,-1,1,1
+inst bench/m literal origin 4,5 rot 0
+inst bin module origin 4,8 rot 0 box 0,0,0,0
+inst bin/m literal origin 4,8 rot 0
+net made
+e arm/1 inserter 4,7
+e bench/m/m assembling-machine-1 4,5 recipe=fast-inserter
+e bin/m/m storage-chest 4,8

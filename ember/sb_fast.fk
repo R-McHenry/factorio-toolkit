@@ -1,0 +1,5 @@
+import Assembler, Chest from "machines.fk"
+bench = Assembler<entity=assembling-machine-1,recipe=fast-inserter> @(4,5)
+bin = Chest<entity=storage-chest> @(4,8)
+arm = Literal<file="sb_fast.ent"> @(4,7)
+net made: bench.take duty=0.4 -> bin.fill

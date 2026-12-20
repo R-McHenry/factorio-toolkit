@@ -1,0 +1,3 @@
+fkp 3 sb_sulfur_in
+inst parts literal origin 0,0 rot 0
+e parts/1 requester-chest 212,108

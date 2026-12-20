@@ -241,7 +241,7 @@ from steady50_ninety
   at 94m
   carry advanced-circuit 45 in @0,2
   carry steel-plate 45 in @0,2
-  game --file spider.lua go 290,-56 293,-58 14,4
+  game --file spider.lua go 290,-56 293,-58 236,84 14,4
   wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
   wire @48,44 small-electric-pole @54,44 small-electric-pole copper
   wire @54,44 small-electric-pole @60,44 small-electric-pole copper
@@ -762,6 +762,60 @@ from steady50_ninety
   when done motorsLine and done extension
   motorReturn: paste sb_motor_return.fkp @0,0 ghosts strict
 ]
+# Extend the board bay in place and let the laboratory pair draw science.
+[
+  when done greenReturn
+  at 102m
+  moreBoards: paste sb_moreboards.fkp @0,0 ghosts strict
+  wire @149,79 small-electric-pole @149,83 small-electric-pole copper
+]
+[
+  when built bluePort and built blueBay
+  request @11,-1 requester-chest chemical-science-pack=20
+]
+# The two earlier requesters both belong to kw_auto. Free the idle frame input.
+[
+  when built auto and done sulfurDrop
+  at 103m
+  decon -19,1,-19,1
+]
+# Independent arm supply for the science rows and their feeders.
+[
+  at 100m
+  quickArms: paste sb_fast.fkp @0,0 ghosts strict
+  when built quickArms
+  carry inserter 16 in @4,5
+  carry iron-plate 32 in @4,5
+  carry electronic-circuit 32 in @4,5
+]
+# Paired red circuits and chemical science. The return belts feed this bus slice.
+[
+  when done greenReturn and done motorReturn and done south
+  eastBus: paste sb_east.fkp @0,0 ghosts strict
+  wire @191,67 small-electric-pole @197,67 small-electric-pole copper
+]
+[
+  when done eastBus
+  blueBay: paste sb_science.fkp @0,0 ghosts strict
+  wire @212,67 small-electric-pole @216,69 small-electric-pole copper
+]
+[
+  when done eastBus and done steelPort
+  bluePort: paste kw_port.fkp @218,105 ghosts strict
+]
+[
+  when done eastBus
+  chemLane: paste sb_chemfeed.fkp @0,0 ghosts strict
+  when done coalPit
+  wire @94,98 small-electric-pole @94,102 small-electric-pole copper
+]
+[
+  when done eastBus
+  sulfurPickup: paste sb_sulfur_out.fkp @0,0 ghosts strict
+  sulfurDrop: paste sb_sulfur_in.fkp @0,0 ghosts strict
+  when built sulfurDrop
+  request @212,108 requester-chest sulfur=60
+]
 # Coal and petroleum stay local to the plastic plant.
 [
   when built shopPort and done header
@@ -833,6 +887,10 @@ from steady50_ninety
   carry inserter 16 in @0,6
   carry iron-plate 16 in @0,6
   carry iron-gear-wheel 16 in @0,6
+  at 116m
+  carry inserter 24 in @0,6
+  carry iron-plate 24 in @0,6
+  carry iron-gear-wheel 24 in @0,6
 ]
 [
   at 100m
