@@ -1,0 +1,3 @@
+fkp 3 kw_longs
+inst bin literal origin 0,0 rot 0
+e bin/1 storage-chest 0,9

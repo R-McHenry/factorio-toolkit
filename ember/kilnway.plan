@@ -232,51 +232,7 @@ from steady50_ninety
   wire @-47,51 small-electric-pole @-47,54 small-electric-pole copper
   wire @-47,49 small-electric-pole @-47,51 small-electric-pole copper
   wire @-47,46 small-electric-pole @-47,49 small-electric-pole copper
-  at 105m
-  recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 48 in @-4,2
-  when have steel-chest >= 4
   recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 4 in @-4,2
-  carry electronic-circuit 12 in @-4,2
-  carry advanced-circuit 4 in @-4,2
-  when made storage-chest >= 4
-  recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 48 in @-4,2
-  when have steel-chest >= 5
-  recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 5 in @-4,2
-  carry electronic-circuit 15 in @-4,2
-  carry advanced-circuit 5 in @-4,2
-  when made storage-chest >= 9
-  recipe @-4,2 assembling-machine-1 long-handed-inserter
-  carry inserter 32 in @-4,2
-  carry iron-plate 32 in @-4,2
-  carry iron-gear-wheel 32 in @-4,2
-  at +3m
-  recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 64 in @-4,2
-  when have steel-chest >= 8
-  recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 8 in @-4,2
-  carry electronic-circuit 24 in @-4,2
-  carry advanced-circuit 8 in @-4,2
-  when made storage-chest >= 17
-  recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 40 in @-4,2
-  when have steel-chest >= 4
-  recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 4 in @-4,2
-  carry electronic-circuit 12 in @-4,2
-  carry advanced-circuit 4 in @-4,2
-  when made storage-chest >= 21
-  recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 32 in @-4,2
-  when have steel-chest >= 4
-  recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 4 in @-4,2
-  carry electronic-circuit 12 in @-4,2
-  carry advanced-circuit 4 in @-4,2
 ]
 [
   at 93m
@@ -307,7 +263,7 @@ from steady50_ninety
   auto: paste kw_auto.fkp @0,0 ghosts strict
   when built auto
   request @-1,-1 requester-chest iron-plate=80 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
-  request @-5,-1 requester-chest stone-brick=30 steel-plate=18
+  request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
 ]
 [
   at 96m
@@ -853,7 +809,7 @@ from steady50_ninety
   carry electronic-circuit 40 in @22,53
 ]
 [
-  at 103m
+  at 100m
   request @7,-1 requester-chest iron-plate=60 copper-cable=80 copper-plate=30
   carry iron-plate 80 in @8,-4
   at 116m
@@ -877,6 +833,37 @@ from steady50_ninety
 [
   when made splitter >= 2 and ghosts storage-chest >= 1
   carry splitter 2 out @22,53
+]
+# One shop for chest blanks and one for long arms. The old bench keeps the final recipe.
+[
+  at 97m
+  caseShop: paste kw_cases.fkp @0,0 ghosts strict
+  when built caseShop
+  at 101m
+  carry steel-plate 40 in @-4,6
+  when made steel-chest >= 4
+  carry steel-plate 48 in @-4,6
+  when made steel-chest >= 10
+  carry steel-plate 64 in @-4,6
+  when made steel-chest >= 18
+  carry steel-plate 56 in @-4,6
+]
+[
+  when built caseShop
+  at 100m
+  longBin: paste kw_longs.fkp @0,0 ghosts strict
+  at 104m
+  carry inserter 16 in @0,6
+  carry iron-plate 16 in @0,6
+  carry iron-gear-wheel 16 in @0,6
+  at 112m
+  carry inserter 16 in @0,6
+  carry iron-plate 16 in @0,6
+  carry iron-gear-wheel 16 in @0,6
+]
+[
+  at 100m
+  upgrade @-16,56 inserter fast-inserter
 ]
 )
 end 135m

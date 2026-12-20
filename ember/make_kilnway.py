@@ -70,7 +70,7 @@ def check_expansions():
     district=read_reading('kilnway123.json').layout
     occupied={p:e.name for e in district.entities.values() for p in district.cells(cat,e)}
     swaps={'kw_auto':{(1,-2),(1,0),(-3,-2),(3,0)},'kw_drill':{(27,30)}}
-    for name in ["kw_auto","kw_north","kw_buffer","kw_motor","kw_taps","kw_poly","kw_polyfeed","kw_drill","kw_gray","kw_mines","kw_reach","kw_crude","kw_wells","kw_refine"]:
+    for name in ["kw_cases","kw_longs","kw_auto","kw_north","kw_buffer","kw_motor","kw_taps","kw_poly","kw_polyfeed","kw_drill","kw_gray","kw_mines","kw_reach","kw_crude","kw_wells","kw_refine"]:
         patch=read_layout(name+'.fkp')
         for e in patch.entities.values():
             for pos in patch.cells(cat,e):
@@ -146,6 +146,8 @@ if __name__=='__main__':
     build('kw_polyfeed')
     build('kw_motor')
     build('kw_taps')
+    build('kw_cases')
+    build('kw_longs')
     build('kw_auto')
     build('kw_ironbin')
     build('kw_north')
