@@ -7478,6 +7478,24 @@
 <g opacity="1"><title>long-handed-inserter (228, 98)</title>
 <rect x="1478" y="856" width="5" height="5" rx="2" fill="#eed589"/>
 </g>
+<g opacity="1"><title>roboport (207, 85)</title>
+<rect x="1265" y="723" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1275" y="713" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1245" y="733" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1245" y="703" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1275" y="703" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1255" y="713" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1275" y="733" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1265" y="713" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1255" y="703" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1245" y="723" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1265" y="703" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1255" y="733" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1265" y="733" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1245" y="713" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1275" y="723" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1255" y="723" width="9" height="9" rx="1" fill="#4864ac"/>
+</g>
 <g opacity="1"><title>fast-inserter (92, 101)</title>
 <rect x="118" y="886" width="5" height="5" rx="2" fill="#eed589"/>
 </g>
@@ -9147,24 +9165,6 @@
 <rect x="925" y="763" width="9" height="9" rx="1" fill="#4864ac"/>
 <rect x="955" y="753" width="9" height="9" rx="1" fill="#4864ac"/>
 <rect x="935" y="763" width="9" height="9" rx="1" fill="#4864ac"/>
-</g>
-<g opacity="1"><title>roboport (218, 105)</title>
-<rect x="1385" y="923" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1365" y="903" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1375" y="913" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1365" y="933" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1385" y="913" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1365" y="923" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1355" y="903" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1375" y="933" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1355" y="933" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1385" y="933" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1375" y="903" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1385" y="903" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1355" y="923" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1365" y="913" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1375" y="923" width="9" height="9" rx="1" fill="#4864ac"/>
-<rect x="1355" y="913" width="9" height="9" rx="1" fill="#4864ac"/>
 </g>
 <text x="44" y="1055" text-anchor="start" font-size="15" fill="#99b4cd">Green   assemblers       /       Blue   roboports       /       Gold   inserters and storage       /       Hover for recipes and coordinates</text>
 </svg>

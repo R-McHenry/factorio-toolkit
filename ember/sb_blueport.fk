@@ -1,0 +1,2 @@
+# The network here must cover both the science output and the sulfur requester.
+portParts = Literal<file="sb_blueport.ent"> @(207,85)

@@ -52,6 +52,9 @@ def east():
     p.save('sb_sulfur_out')
     science()
     build('sb_fast')
+    build('sb_blueport')
+    for layout in ('sb_guardshop','sb_guardbins','sb_guard'):
+        build(layout)
     # Reuse the first board cell and its northbound collector.
     p=Parts()
     p.under(144,79,81)

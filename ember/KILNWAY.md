@@ -2,6 +2,24 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Field build from steady50_ninety
+
+[Built district at 2h04m50s](Kilnway-site.svg) · [Planned layout](Kilnway-spine.svg) · [Plan](kilnway.plan)
+
+The field map records **kw_startup125** using the opening at 9fa199c. It shows standing entities and ghosts from Nauvis. A machine counts as started only with direct evidence of production. The map was captured after the attack, so it also shows idle machines that worked earlier.
+
+* At 1h58m55s five eastern drills were working. At 1h59m55s seven iron furnaces were working.
+* At 2h02m55s the new furnaces had finished 495 iron plates and 29 steel plates. Iron reached the mall feed at (132,69) and steel crossed (115,66). The final district read found all 44 furnaces standing, with nine of 52 AM2s and 969 of 1,648 transport belts in place.
+* The northern attack knocked out the labs and the east drills lost power. Iron and steel reached 641 and 53. Copper and the downstream workshops still need a first craft. The science bay is a lab-tested design.
+
+The first attacks crossed the north approach before mines were available. An emergency gun cluster at x28–38, y−49 to −46 is intended to cover that approach until mines can take over. The ammo assembler feeds from the standing iron belt. Guns use small batch orders. Inspect actual ammo delivery before relying on this defense.
+
+[Blocked district](Kilnway-blocked.svg) records the **kw_bridge125** defense trial at the same time. The gun output took the reclaimed storage chest at (−14,3). The brick pickup at (66,0) and magazine pickup at (−10,4) remained ghosts. At 2h04m50s the quarry held 488 bricks on site and the furnace assembler had 24 steel plates but no bricks. The magazine assembler had two magazines in a full output slot. Both guns were lost. This is why the plan now delays the three guard bins until two steel furnaces have been made.
+
+The corrected **kw_brick99** replay confirmed the quarry pickup working at 1h38m, with 44 bricks and 79 stone in the chest and 10 bricks in the steel furnace assembler. Three steel furnaces had been made by 1h39m. The revised plan has only been played to that point. The attack remains unresolved.
+
+Run `python -B sb_progress.py kw_startup125` for the construction log and first observed production events. Use `python -B sb_site.py kw_startup125 Kilnway-site.svg` or `python -B sb_site.py kw_bridge125 Kilnway-blocked.svg` to redraw the two district reads. The records stay local in the private game folder. The early 98-minute read covers the starter and quarry only. Subsequent tests should check guard bin construction and ammo delivery before revisiting contact.
+
 ## Measured production
 
 [Oracle tests and supply budgets](KILNWAY-LAB.md) cover the actual east bus, science bay, board and engine modules and two shops. Plan on 30 blue packs/min per supplied pair. The production plan now uses a fast plastic pickup at (92,101). Rebuild with east_build.py and check the fixtures after changing the modules.

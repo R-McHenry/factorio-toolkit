@@ -1,0 +1,10 @@
+fkp 3 sb_guard
+inst parts literal origin 0,0 rot 0
+e parts/1 gun-turret 32,-46
+e parts/2 gun-turret 35,-46
+e parts/3 gun-turret 28,-46
+e parts/4 gun-turret 38,-46
+e parts/5 gun-turret 32,-49
+e parts/6 gun-turret 35,-49
+e parts/7 gun-turret 28,-49
+e parts/8 gun-turret 38,-49

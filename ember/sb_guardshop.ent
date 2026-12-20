@@ -1,0 +1,6 @@
+assembling-machine-1 -14,6 recipe=gun-turret
+assembling-machine-1 -10,7 recipe=firearm-magazine
+inserter -8,7 E
+inserter -14,4 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"gun-turret","type":"item"}}'
+inserter -10,5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+inserter -8,3 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"iron-plate","type":"item"}}'

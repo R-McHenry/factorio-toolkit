@@ -5,7 +5,7 @@ from steady50_ninety
 
 # Bootstrap, starter power and scouting
 [
-  research advanced-material-processing circuit-network radar stone-wall military-2 military-science-pack
+  research gun-turret advanced-material-processing fast-inserter circuit-network radar stone-wall military
   request @7,-1 requester-chest electronic-circuit=10 iron-plate=12 iron-gear-wheel=8
   decon 29,30,29,30
   request @-28,-2 requester-chest electronic-circuit=20
@@ -108,6 +108,41 @@ from steady50_ninety
   research concrete processing-unit
 ]
 
+# Cover the north approach while mine research is in progress.
+[
+  when research gun-turret
+  at 93m
+  guardShop: paste sb_guardshop.fkp @0,0 ghosts strict
+  northGuard: paste sb_guard.fkp @0,0 ghosts strict
+  carry firearm-magazine 10 in @32,-46
+  carry firearm-magazine 10 in @35,-46
+  carry firearm-magazine 10 in @28,-46
+  carry firearm-magazine 10 in @38,-46
+  carry firearm-magazine 10 in @32,-49
+  carry firearm-magazine 10 in @35,-49
+  carry firearm-magazine 10 in @28,-49
+  carry firearm-magazine 10 in @38,-49
+  # Reserve the reclaimed chest for rangequarry at 66,0. Its bricks unlock steel.
+  when made steel-furnace >= 2
+  guardBins: paste sb_guardbins.fkp @0,0 ghosts strict
+]
+[
+  when built guardShop
+  carry iron-plate 80 in @-14,6
+  carry copper-plate 40 in @-14,6
+  carry iron-gear-wheel 40 in @-14,6
+  at 98m
+  read -16,-6,78,9
+  carry iron-plate 80 in @-14,6
+  carry copper-plate 40 in @-14,6
+  carry iron-gear-wheel 40 in @-14,6
+]
+[
+  when research gun-turret
+  research military-2
+  when research fast-inserter
+  research military-science-pack
+]
 # Separate starter projects
 [
   at 96m
@@ -120,11 +155,10 @@ from steady50_ninety
   request @-20,-18 requester-chest engine-unit=0 electronic-circuit=0
   at 117m
   turn @10,66 transport-belt S
-  at 123m
-  turn @10,66 transport-belt N
+  # Keep the iron supply open for splitter and underground production.
 ]
 [
-  when built starterReach
+  when done starterReach
   at +35s
   decon -42,27,-42,27
   decon -14,65,-14,67
@@ -242,12 +276,6 @@ from steady50_ninety
   carry advanced-circuit 45 in @0,2
   carry steel-plate 45 in @0,2
   game --file spider.lua go 290,-56 293,-58 236,84 14,4
-  wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
-  wire @48,44 small-electric-pole @54,44 small-electric-pole copper
-  wire @54,44 small-electric-pole @60,44 small-electric-pole copper
-  wire @60,44 small-electric-pole @66,44 small-electric-pole copper
-  wire @66,44 small-electric-pole @72,44 small-electric-pole copper
-  wire @72,44 small-electric-pole @78,44 small-electric-pole copper
   at 98m
   carry iron-gear-wheel 45 in @0,2
   carry advanced-circuit 45 in @0,2
@@ -311,6 +339,12 @@ from steady50_ninety
 [
   when done eastpit
   bridge: paste gantrybridge.fkp @0,0 ghosts strict
+  wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
+  wire @48,44 small-electric-pole @54,44 small-electric-pole copper
+  wire @54,44 small-electric-pole @60,44 small-electric-pole copper
+  wire @60,44 small-electric-pole @66,44 small-electric-pole copper
+  wire @66,44 small-electric-pole @72,44 small-electric-pole copper
+  wire @72,44 small-electric-pole @78,44 small-electric-pole copper
 ]
 [
   when done bridge and have transport-belt >= 220
@@ -568,6 +602,8 @@ from steady50_ninety
 [
   at 100m
   game --file deltastats.lua
+  at 101m
+  game --file sb_watch.lua
   at 104m55s
   game --file sb_flow.lua
   at 110m
@@ -683,14 +719,23 @@ from steady50_ninety
 [
   at 105m10s
   game --file sb_flow.lua
+  at 109m
+  game --file sb_watch.lua
   at 111m55s
   game --file sb_flow.lua
   at 115m55s
   game --file sb_flow.lua
   at 119m55s
   game --file sb_flow.lua
+  game --file sb_watch.lua
+  at 120m35s
+  game --file sb_watch.lua
   at 122m55s
   game --file sb_flow.lua
+  at 124m50s
+  game --file sb_flow.lua
+  game --file sb_watch.lua
+  read -22,-55,234,110
   at 125m55s
   game --file sb_flow.lua
   at 129m55s
@@ -790,7 +835,7 @@ from steady50_ninety
 ]
 # Paired red circuits and chemical science. The return belts feed this bus slice.
 [
-  when done greenReturn and done motorReturn and done south
+  when done greenReturn and done motorReturn and done south and built minePort
   eastBus: paste sb_east.fkp @0,0 ghosts strict
   wire @191,67 small-electric-pole @197,67 small-electric-pole copper
 ]
@@ -801,7 +846,8 @@ from steady50_ninety
 ]
 [
   when done eastBus and done steelPort
-  bluePort: paste kw_port.fkp @218,105 ghosts strict
+  bluePort: paste sb_blueport.fkp @0,0 ghosts strict
+  wire @212,85 small-electric-pole @208,82 small-electric-pole copper
 ]
 [
   when done eastBus
@@ -830,7 +876,7 @@ from steady50_ninety
 ]
 # Supply the starter even while the long feeder belts fill.
 [
-  when built starter
+  when built splitUpgrade
   carry transport-belt 32 in @22,53
   carry iron-plate 40 in @22,53
   carry electronic-circuit 40 in @22,53

@@ -5,8 +5,8 @@ import re
 from fk.api import Catalog, read_layout
 from spine_build import BAYS, ROWS
 
-def verify(expansion=False):
-    plan=Path('kilnway.plan').read_text()
+def verify(expansion=False,plan=None):
+    if plan is None:plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
     names='gantrybridge gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly kw_polyfeed'.split()
     names+=re.findall(r'paste (sb_\w+)\.fkp',plan)
@@ -40,7 +40,6 @@ def verify(expansion=False):
     if expansion and 'sb_second' not in names:
         add('sb_second',read_layout('sb_second.fkp'))
         wires.append(((123,39),(129,38)))
-    # Starter arm bench is covered by the existing medium pole at (5,7).
     for x,y in ports:
         if x<250:add('relay',read_layout('kw_port.fkp'),x,y)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',plan):
@@ -56,9 +55,21 @@ def verify(expansion=False):
             if p in live or q in live:live.update([p,q])
         if len(live)==old:break
     coverage={(x+i,y+j) for x,y in live for i in range(-2,3) for j in range(-2,3)}
-    coverage.update((x,y) for x in range(2,9) for y in range(4,11))
+    # Medium poles recorded in the starter district by the in-game read.
+    for a,b in ((5,7),(-12,4),(-8,5)):
+        coverage.update((a+i,b+j) for i in range(-3,4) for j in range(-3,4))
     for pos,name,footprint in loads:
         if not footprint&coverage:raise ValueError(('unpowered',pos,name))
+    # Roboport logistics is a 50 by 50 square. Construction range is larger.
+    relays={pos for _,kind,pos,*_ in parts if kind=='roboport'}
+    connected={(78,41)}
+    for _ in relays:
+        connected.update({p for p in relays if any(max(abs(p[i]-q[i]) for i in (0,1))<=50 for q in connected)})
+    for name,kind,(x,y),_,attrs,_ in parts:
+        if x<85 or y<30:continue
+        if kind in ('storage-chest','requester-chest') or attrs.get('connect_to_logistic_network'):
+            if not any(-25<=x-a<25 and -25<=y-b<25 for a,b in connected):
+                raise ValueError(('no connected logistics coverage',name,kind,x,y))
     def direction(p,d):
         _,kind,_,rot,_,_=cells[p]
         if kind not in ('transport-belt','underground-belt','splitter') or rot!=d:

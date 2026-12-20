@@ -1,0 +1,5 @@
+fkp 3 sb_guardbins
+inst parts literal origin 0,0 rot 0
+e parts/1 storage-chest -14,3
+e parts/2 storage-chest -10,4
+e parts/3 storage-chest -9,3
