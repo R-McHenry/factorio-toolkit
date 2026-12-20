@@ -1,0 +1,157 @@
+transport-belt 235,47 S
+transport-belt 235,48 S
+transport-belt 235,49 S
+transport-belt 235,50 S
+transport-belt 235,51 S
+transport-belt 235,52 S
+transport-belt 235,53 S
+transport-belt 235,54 S
+transport-belt 235,55 S
+transport-belt 235,56 S
+transport-belt 235,57 S
+transport-belt 235,58 S
+transport-belt 235,59 S
+transport-belt 235,60 S
+transport-belt 235,61 S
+transport-belt 235,62 S
+transport-belt 235,63 S
+transport-belt 235,64 S
+transport-belt 235,65 S
+transport-belt 235,66 S
+transport-belt 235,67 S
+transport-belt 236,47 S
+transport-belt 236,48 S
+transport-belt 236,49 S
+transport-belt 236,50 S
+transport-belt 236,51 S
+transport-belt 236,52 S
+transport-belt 236,53 S
+transport-belt 236,54 S
+transport-belt 236,55 S
+transport-belt 236,56 S
+transport-belt 236,57 S
+transport-belt 236,58 S
+transport-belt 236,59 S
+transport-belt 236,60 S
+transport-belt 236,61 S
+transport-belt 236,62 S
+transport-belt 236,63 S
+transport-belt 236,64 S
+transport-belt 236,65 S
+transport-belt 236,66 S
+transport-belt 236,67 S
+transport-belt 233,55 E
+underground-belt 234,55 E ug=in
+underground-belt 237,55 E ug=out
+transport-belt 233,66 E
+underground-belt 234,66 E ug=in
+underground-belt 237,66 E ug=out
+transport-belt 238,66 E
+transport-belt 239,66 E
+transport-belt 240,66 E
+splitter 241,67 E output_priority=right
+transport-belt 242,67 S
+transport-belt 242,66 E
+transport-belt 243,66 E
+transport-belt 244,66 E
+transport-belt 245,66 E
+transport-belt 246,66 E
+transport-belt 247,66 E
+transport-belt 238,55 E
+transport-belt 239,55 E
+transport-belt 240,55 E
+transport-belt 241,55 E
+transport-belt 242,55 E
+transport-belt 243,55 E
+transport-belt 244,55 E
+transport-belt 245,55 E
+transport-belt 246,55 E
+transport-belt 247,55 E
+splitter 248,56 E
+transport-belt 249,56 S
+transport-belt 249,57 S
+transport-belt 249,58 S
+transport-belt 249,59 S
+transport-belt 249,60 S
+transport-belt 249,61 S
+transport-belt 249,62 S
+transport-belt 249,63 S
+transport-belt 249,64 S
+transport-belt 249,65 S
+transport-belt 249,66 S
+transport-belt 249,67 S
+transport-belt 245,47 S
+transport-belt 245,48 S
+transport-belt 245,49 S
+transport-belt 245,50 E
+transport-belt 246,50 E
+transport-belt 247,50 E
+transport-belt 248,50 E
+splitter 249,51 E
+transport-belt 250,51 S
+transport-belt 250,52 S
+transport-belt 250,53 S
+transport-belt 250,54 S
+transport-belt 250,55 S
+transport-belt 250,56 S
+transport-belt 250,57 S
+transport-belt 250,58 S
+transport-belt 250,59 S
+transport-belt 250,60 S
+transport-belt 250,61 S
+transport-belt 250,62 S
+transport-belt 250,63 S
+transport-belt 250,64 S
+transport-belt 250,65 S
+transport-belt 250,66 S
+transport-belt 250,67 S
+transport-belt 250,50 E
+transport-belt 251,50 E
+transport-belt 252,50 E
+transport-belt 253,50 E
+transport-belt 254,50 E
+transport-belt 255,50 E
+transport-belt 256,50 E
+transport-belt 257,50 E
+transport-belt 258,50 E
+transport-belt 259,50 E
+transport-belt 260,50 E
+transport-belt 261,50 E
+transport-belt 262,50 E
+transport-belt 263,50 E
+underground-belt 249,55 E ug=in
+underground-belt 251,55 E ug=out
+transport-belt 252,55 E
+transport-belt 253,55 E
+transport-belt 254,55 E
+transport-belt 255,55 E
+transport-belt 256,55 E
+transport-belt 257,55 E
+transport-belt 258,55 E
+transport-belt 259,55 E
+transport-belt 260,55 E
+transport-belt 261,55 E
+transport-belt 262,55 E
+transport-belt 263,55 E
+underground-belt 248,66 E ug=in
+underground-belt 251,66 E ug=out
+transport-belt 252,66 E
+transport-belt 253,66 E
+transport-belt 254,66 E
+transport-belt 255,66 E
+transport-belt 256,66 E
+transport-belt 257,66 E
+transport-belt 258,66 E
+transport-belt 259,66 E
+transport-belt 260,66 E
+transport-belt 261,66 E
+transport-belt 262,66 E
+transport-belt 263,66 E
+small-electric-pole 232,71
+small-electric-pole 238,67
+small-electric-pole 244,67
+small-electric-pole 246,71
+small-electric-pole 247,76
+small-electric-pole 251,82
+small-electric-pole 251,86
+roboport 251,89

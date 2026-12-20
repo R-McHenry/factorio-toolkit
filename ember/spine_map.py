@@ -5,7 +5,7 @@ from spine_build import ROWS, BAYS
 
 def draw():
     parts=verify(expansion=True)
-    out=['<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1090" viewBox="0 0 1580 1090" font-family="Segoe UI, sans-serif">']
+    out=['<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1090" viewBox="0 0 2460 1090" font-family="Segoe UI, sans-serif">']
     def box(x,y,w,h,color,r=0):
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{color}"/>')
     def label(x,y,t,size=16,c='#ebf4ff',anchor='start'):
@@ -13,9 +13,9 @@ def draw():
     def X(x):return 50+(x-85)*10
     def Y(y):return 138+(y-26)*10
     colors=dict(iron='#82cfff',copper='#ffae63',steel='#c6a0ff')
-    box(0,0,1580,1090,'#0b1522')
-    label(44,53,'Kilnway   /   Metal bus and chemical science',34)
-    label(44,85,'Compiled layout    •    Nauvis    /    x 85–232    /    y 26–109',17,'#9db5cd')
+    box(0,0,2460,1090,'#0b1522')
+    label(44,53,'Kilnway   /   Metal bus, science and launch industry',34)
+    label(44,85,'Compiled layout    •    Nauvis    /    x 85–319    /    y 26–109',17,'#9db5cd')
     for i,(key,c) in enumerate(colors.items()):
         box(1050+158*i,48,28,7,c,3)
         label(1088+158*i,57,f'{key.title()}   y{ROWS[key]}',16,c)
@@ -41,8 +41,33 @@ def draw():
     label(X(96),Y(105),'Plastic from storage   →',16,'#eacf75')
     label(X(133),117,'Iron II',15,'#82cfff','middle')
     for x,t in [(90,'Iron'),(105,'Copper'),(116,'Steel')]:label(X(x),117,t,15,colors[t.lower()],'middle')
+    box(1550,122,260,186,'#14263a',12)
+    label(1568,154,'Launch inputs / min',20)
+    for i,(s,c) in enumerate([('480 copper  +  120 plastic','#ffae63'),('48 steel for 24 structures','#c6a0ff'),('30 red  +  30 green chips','#ff7b76'),('3 speed  +  3 productivity','#6ff2a3')]):
+        label(1568,187+i*31,s,16,c)
+    for x,t in [(235,'P'),(236,'Cu'),(245,'Red')]:
+        label(X(x)+(-6 if x==235 else 5),Y(47)-12,t,13,'#ffcc94','middle')
+    for x,w,t in [(235,9,'Structures'),(249,14,'Modules + AM3')]:
+        box(X(x)-5,Y(68)-4,w*10,290,'#14263a',5)
+        label(X(x+(w-1)/2),1018,t,16,'#ddedff','middle')
+    label(1860,154,'Reserved land    /    x264–319',24)
+    label(1860,188,'Dashed lines show future routes and footprints.',17,'#9db5cd')
+    label(1860,217,'Silo feeds share the north edge. Fluids stay local.',17,'#9db5cd')
+    def reserve(x,y,w,h):
+        out.append(f'<rect x="{X(x)-5}" y="{Y(y)-5}" width="{w*10}" height="{h*10}" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>')
+    for y,title,c in [(38,'Processors','#66baff'),(41,'Low-density structures','#a5dfd7'),(44,'Rocket fuel','#ffab65'),(50,'Advanced circuits','#ff7b76'),(55,'Green circuits','#6ff2a3'),(66,'Steel','#c6a0ff')]:
+        out.append(f'<path d="M{X(264)-5} {Y(y)} h560" stroke="{c}" stroke-dasharray="6 6"/>')
+        box(X(274),Y(y)-12,226,24,'#0b1522')
+        label(X(275),Y(y)+5,f'y{y}    {title}',16,c)
+    for x,w,t,sub in [(264,12,'Processors','6 AM2'),(277,15,'Fuel','8 AM2 + 4 plants'),(293,12,'Silo A','9 × 9'),(306,13,'Silo B','9 × 9')]:
+        reserve(x,69,w,28 if x<293 else 15)
+        mid=X(x+(w-1)/2)
+        label(mid,Y(73),t,17,'#ddedff','middle')
+        label(mid,Y(76),sub,14,'#9db5cd','middle')
+    reserve(293,86,26,11)
+    label(X(305),Y(92),'Platform cargo and staging',16,'#ddedff','middle')
     for name,n,(x,y),d,attrs,foot in parts:
-        if not (85<=x<=232 and 25<=y<=109):continue
+        if not (85<=x<=263 and 25<=y<=109):continue
         if name in ('kw_refine','kw_poly','kw_polyfeed','kw_crude','kw_wells'):continue
         u,v=X(x),Y(y)
         if n=='small-electric-pole':continue
@@ -61,6 +86,13 @@ def draw():
                         for drop in drops:
                             row=ROWS[material]
                             if x==drop-1 and n=='splitter' and y==row+1 or x==drop and y>row and d==8:c=colors[material]
+            if name in ('sb_launch','sb_structures','sb_modules'):
+                if x==235:c='#eacf75'
+                elif x==236:c=colors['copper']
+                elif x==243 and y>=68:c='#a5dfd7'
+                elif y in (66,67) and d==4 or x==242 and y>=67:c=colors['steel']
+                elif x==249 and y>=56 or y==55 and d==4:c='#6ff2a3'
+                else:c='#ff7b76'
             if name=='sb_chemfeed':c='#eacf75'
             if name=='sb_east':
                 level={214:55,218:63,222:53,228:57}[x] if d==8 else y-int(n=='splitter')

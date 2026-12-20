@@ -1,0 +1,11 @@
+fkp 3 sb_upgrade
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/7 parts/8
+e parts/1 inserter 257,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"type":"item","name":"assembling-machine-3"}}'
+e parts/2 assembling-machine-2 259,71 recipe=assembling-machine-3
+e parts/3 requester-chest 259,74
+e parts/4 inserter 259,73 S
+e parts/5 inserter 261,71 W
+e parts/6 storage-chest 262,71
+e parts/7 small-electric-pole 257,73
+e parts/8 small-electric-pole 261,73

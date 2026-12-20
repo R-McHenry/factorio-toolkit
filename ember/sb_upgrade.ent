@@ -1,0 +1,8 @@
+inserter 257,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"type":"item","name":"assembling-machine-3"}}'
+assembling-machine-2 259,71 recipe=assembling-machine-3
+requester-chest 259,74
+inserter 259,73 S
+inserter 261,71 W
+storage-chest 262,71
+small-electric-pole 257,73
+small-electric-pole 261,73

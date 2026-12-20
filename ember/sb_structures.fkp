@@ -1,0 +1,200 @@
+fkp 3 sb_structures
+inst row module origin 235,68 rot 0 box 0,0,8,25
+inst row/bin module origin 243,68 rot 0 box 0,0,0,0
+inst row/bin/m literal origin 243,68 rot 0
+inst row/press0 module origin 239,71 rot 0 box -1,-1,1,1
+inst row/press0/m literal origin 239,71 rot 0
+inst row/press1 module origin 239,74 rot 0 box -1,-1,1,1
+inst row/press1/m literal origin 239,74 rot 0
+inst row/press2 module origin 239,77 rot 0 box -1,-1,1,1
+inst row/press2/m literal origin 239,77 rot 0
+inst row/press3 module origin 239,80 rot 0 box -1,-1,1,1
+inst row/press3/m literal origin 239,80 rot 0
+inst row/press4 module origin 239,83 rot 0 box -1,-1,1,1
+inst row/press4/m literal origin 239,83 rot 0
+inst row/press5 module origin 239,86 rot 0 box -1,-1,1,1
+inst row/press5/m literal origin 239,86 rot 0
+inst row/press6 module origin 239,89 rot 0 box -1,-1,1,1
+inst row/press6/m literal origin 239,89 rot 0
+inst row/press7 module origin 239,92 rot 0 box -1,-1,1,1
+inst row/press7/m literal origin 239,92 rot 0
+inst row/runs literal origin 235,68 rot 0
+net row/collect
+net row/usecopper
+net row/useresin
+net row/usesteel
+w 0 copper row/runs/108 row/runs/114
+w 0 copper row/runs/108 row/runs/115
+w 0 copper row/runs/109 row/runs/115
+w 0 copper row/runs/114 row/runs/120
+w 0 copper row/runs/115 row/runs/121
+w 0 copper row/runs/120 row/runs/126
+w 0 copper row/runs/121 row/runs/127
+w 0 copper row/runs/126 row/runs/132
+w 0 copper row/runs/127 row/runs/133
+w 0 copper row/runs/132 row/runs/138
+w 0 copper row/runs/133 row/runs/139
+w 0 copper row/runs/138 row/runs/144
+w 0 copper row/runs/139 row/runs/145
+w 0 copper row/runs/144 row/runs/150
+w 0 copper row/runs/145 row/runs/151
+e row/bin/m/m storage-chest 243,68
+e row/press0/m/m assembling-machine-2 239,71 recipe=low-density-structure
+e row/press1/m/m assembling-machine-2 239,74 recipe=low-density-structure
+e row/press2/m/m assembling-machine-2 239,77 recipe=low-density-structure
+e row/press3/m/m assembling-machine-2 239,80 recipe=low-density-structure
+e row/press4/m/m assembling-machine-2 239,83 recipe=low-density-structure
+e row/press5/m/m assembling-machine-2 239,86 recipe=low-density-structure
+e row/press6/m/m assembling-machine-2 239,89 recipe=low-density-structure
+e row/press7/m/m assembling-machine-2 239,92 recipe=low-density-structure
+e row/runs/1 transport-belt 235,68 S
+e row/runs/2 transport-belt 235,69 S
+e row/runs/3 transport-belt 235,70 S
+e row/runs/4 transport-belt 235,71 S
+e row/runs/5 transport-belt 235,72 S
+e row/runs/6 transport-belt 235,73 S
+e row/runs/7 transport-belt 235,74 S
+e row/runs/8 transport-belt 235,75 S
+e row/runs/9 transport-belt 235,76 S
+e row/runs/10 transport-belt 235,77 S
+e row/runs/11 transport-belt 235,78 S
+e row/runs/12 transport-belt 235,79 S
+e row/runs/13 transport-belt 235,80 S
+e row/runs/14 transport-belt 235,81 S
+e row/runs/15 transport-belt 235,82 S
+e row/runs/16 transport-belt 235,83 S
+e row/runs/17 transport-belt 235,84 S
+e row/runs/18 transport-belt 235,85 S
+e row/runs/19 transport-belt 235,86 S
+e row/runs/20 transport-belt 235,87 S
+e row/runs/21 transport-belt 235,88 S
+e row/runs/22 transport-belt 235,89 S
+e row/runs/23 transport-belt 235,90 S
+e row/runs/24 transport-belt 235,91 S
+e row/runs/25 transport-belt 235,92 S
+e row/runs/26 transport-belt 235,93 S
+e row/runs/27 transport-belt 236,68 S
+e row/runs/28 transport-belt 236,69 S
+e row/runs/29 transport-belt 236,70 S
+e row/runs/30 transport-belt 236,71 S
+e row/runs/31 transport-belt 236,72 S
+e row/runs/32 transport-belt 236,73 S
+e row/runs/33 transport-belt 236,74 S
+e row/runs/34 transport-belt 236,75 S
+e row/runs/35 transport-belt 236,76 S
+e row/runs/36 transport-belt 236,77 S
+e row/runs/37 transport-belt 236,78 S
+e row/runs/38 transport-belt 236,79 S
+e row/runs/39 transport-belt 236,80 S
+e row/runs/40 transport-belt 236,81 S
+e row/runs/41 transport-belt 236,82 S
+e row/runs/42 transport-belt 236,83 S
+e row/runs/43 transport-belt 236,84 S
+e row/runs/44 transport-belt 236,85 S
+e row/runs/45 transport-belt 236,86 S
+e row/runs/46 transport-belt 236,87 S
+e row/runs/47 transport-belt 236,88 S
+e row/runs/48 transport-belt 236,89 S
+e row/runs/49 transport-belt 236,90 S
+e row/runs/50 transport-belt 236,91 S
+e row/runs/51 transport-belt 236,92 S
+e row/runs/52 transport-belt 236,93 S
+e row/runs/53 transport-belt 242,68 S
+e row/runs/54 transport-belt 242,69 S
+e row/runs/55 transport-belt 242,70 S
+e row/runs/56 transport-belt 242,71 S
+e row/runs/57 transport-belt 242,72 S
+e row/runs/58 transport-belt 242,73 S
+e row/runs/59 transport-belt 242,74 S
+e row/runs/60 transport-belt 242,75 S
+e row/runs/61 transport-belt 242,76 S
+e row/runs/62 transport-belt 242,77 S
+e row/runs/63 transport-belt 242,78 S
+e row/runs/64 transport-belt 242,79 S
+e row/runs/65 transport-belt 242,80 S
+e row/runs/66 transport-belt 242,81 S
+e row/runs/67 transport-belt 242,82 S
+e row/runs/68 transport-belt 242,83 S
+e row/runs/69 transport-belt 242,84 S
+e row/runs/70 transport-belt 242,85 S
+e row/runs/71 transport-belt 242,86 S
+e row/runs/72 transport-belt 242,87 S
+e row/runs/73 transport-belt 242,88 S
+e row/runs/74 transport-belt 242,89 S
+e row/runs/75 transport-belt 242,90 S
+e row/runs/76 transport-belt 242,91 S
+e row/runs/77 transport-belt 242,92 S
+e row/runs/78 transport-belt 242,93 S
+e row/runs/79 transport-belt 243,70
+e row/runs/80 transport-belt 243,71
+e row/runs/81 transport-belt 243,72
+e row/runs/82 transport-belt 243,73
+e row/runs/83 transport-belt 243,74
+e row/runs/84 transport-belt 243,75
+e row/runs/85 transport-belt 243,76
+e row/runs/86 transport-belt 243,77
+e row/runs/87 transport-belt 243,78
+e row/runs/88 transport-belt 243,79
+e row/runs/89 transport-belt 243,80
+e row/runs/90 transport-belt 243,81
+e row/runs/91 transport-belt 243,82
+e row/runs/92 transport-belt 243,83
+e row/runs/93 transport-belt 243,84
+e row/runs/94 transport-belt 243,85
+e row/runs/95 transport-belt 243,86
+e row/runs/96 transport-belt 243,87
+e row/runs/97 transport-belt 243,88
+e row/runs/98 transport-belt 243,89
+e row/runs/99 transport-belt 243,90
+e row/runs/100 transport-belt 243,91
+e row/runs/101 transport-belt 243,92
+e row/runs/102 transport-belt 243,93
+e row/runs/103 inserter 243,69 S
+e row/runs/104 fast-inserter 237,71 W
+e row/runs/105 long-handed-inserter 237,70 W
+e row/runs/106 inserter 241,71 E
+e row/runs/107 long-handed-inserter 241,72 W
+e row/runs/108 small-electric-pole 237,72
+e row/runs/109 small-electric-pole 241,70
+e row/runs/110 fast-inserter 237,74 W
+e row/runs/111 long-handed-inserter 237,73 W
+e row/runs/112 inserter 241,74 E
+e row/runs/113 long-handed-inserter 241,75 W
+e row/runs/114 small-electric-pole 237,75
+e row/runs/115 small-electric-pole 241,73
+e row/runs/116 fast-inserter 237,77 W
+e row/runs/117 long-handed-inserter 237,76 W
+e row/runs/118 inserter 241,77 E
+e row/runs/119 long-handed-inserter 241,78 W
+e row/runs/120 small-electric-pole 237,78
+e row/runs/121 small-electric-pole 241,76
+e row/runs/122 fast-inserter 237,80 W
+e row/runs/123 long-handed-inserter 237,79 W
+e row/runs/124 inserter 241,80 E
+e row/runs/125 long-handed-inserter 241,81 W
+e row/runs/126 small-electric-pole 237,81
+e row/runs/127 small-electric-pole 241,79
+e row/runs/128 fast-inserter 237,83 W
+e row/runs/129 long-handed-inserter 237,82 W
+e row/runs/130 inserter 241,83 E
+e row/runs/131 long-handed-inserter 241,84 W
+e row/runs/132 small-electric-pole 237,84
+e row/runs/133 small-electric-pole 241,82
+e row/runs/134 fast-inserter 237,86 W
+e row/runs/135 long-handed-inserter 237,85 W
+e row/runs/136 inserter 241,86 E
+e row/runs/137 long-handed-inserter 241,87 W
+e row/runs/138 small-electric-pole 237,87
+e row/runs/139 small-electric-pole 241,85
+e row/runs/140 fast-inserter 237,89 W
+e row/runs/141 long-handed-inserter 237,88 W
+e row/runs/142 inserter 241,89 E
+e row/runs/143 long-handed-inserter 241,90 W
+e row/runs/144 small-electric-pole 237,90
+e row/runs/145 small-electric-pole 241,88
+e row/runs/146 fast-inserter 237,92 W
+e row/runs/147 long-handed-inserter 237,91 W
+e row/runs/148 inserter 241,92 E
+e row/runs/149 long-handed-inserter 241,93 W
+e row/runs/150 small-electric-pole 237,93
+e row/runs/151 small-electric-pole 241,91

@@ -185,6 +185,20 @@ def verify(expansion=False,plan=None):
         for y in (88,94):
             trace((145,y),(143,y),12)
             assert cells[147,y][1]=='storage-chest' and cells[146,y][3]==4
+    if 'sb_launch' in names:
+        for y,start in [(50,245),(55,232),(66,232)]:trace((start,y),(263,y),4)
+        for x in (235,236):trace((x,47),(x,93),8)
+        trace((245,47),(245,49),8)
+        for x,y,end_y in [(242,66,93),(249,55,75),(250,50,75)]:
+            assert cells[x-1,y+1][1]=='splitter'
+            trace((x,y+1),(x,end_y),8)
+        assert cells[241,67][4]['output_priority']=='right'
+        assert not any(264<=x<=319 and 38<=y<=96 for x,y in cells), 'launch reserve occupied'
+        trace((243,93),(243,70),0)
+        assert cells[243,68][1]=='storage-chest'
+        for x in (256,262):assert cells[x,71][1]=='storage-chest'
+        assert cells[259,74][1]=='requester-chest'
+        print('Launch through x263, bulk drops, red/green circuits and steel OK')
     print('East extension to x232, six belts, four taps, chemistry and science handoffs OK')
     print('Corridor',116,end,'through rows',len(ROWS),'branch paths',len(checked),'powered loads',len(loads))
     return parts

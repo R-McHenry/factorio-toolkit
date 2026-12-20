@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1090" viewBox="0 0 1580 1090" font-family="Segoe UI, sans-serif">
-<rect x="0" y="0" width="1580" height="1090" rx="0" fill="#0b1522"/>
-<text x="44" y="53" text-anchor="start" font-size="34" fill="#ebf4ff">Kilnway   /   Metal bus and chemical science</text>
-<text x="44" y="85" text-anchor="start" font-size="17" fill="#9db5cd">Compiled layout    •    Nauvis    /    x 85–232    /    y 26–109</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1090" viewBox="0 0 2460 1090" font-family="Segoe UI, sans-serif">
+<rect x="0" y="0" width="2460" height="1090" rx="0" fill="#0b1522"/>
+<text x="44" y="53" text-anchor="start" font-size="34" fill="#ebf4ff">Kilnway   /   Metal bus, science and launch industry</text>
+<text x="44" y="85" text-anchor="start" font-size="17" fill="#9db5cd">Compiled layout    •    Nauvis    /    x 85–319    /    y 26–109</text>
 <rect x="1050" y="48" width="28" height="7" rx="3" fill="#82cfff"/>
 <text x="1088" y="57" text-anchor="start" font-size="16" fill="#82cfff">Iron   y60</text>
 <rect x="1208" y="48" width="28" height="7" rx="3" fill="#ffae63"/>
@@ -38,6 +38,54 @@
 <text x="100" y="117" text-anchor="middle" font-size="15" fill="#82cfff">Iron</text>
 <text x="250" y="117" text-anchor="middle" font-size="15" fill="#ffae63">Copper</text>
 <text x="360" y="117" text-anchor="middle" font-size="15" fill="#c6a0ff">Steel</text>
+<rect x="1550" y="122" width="260" height="186" rx="12" fill="#14263a"/>
+<text x="1568" y="154" text-anchor="start" font-size="20" fill="#ebf4ff">Launch inputs / min</text>
+<text x="1568" y="187" text-anchor="start" font-size="16" fill="#ffae63">480 copper  +  120 plastic</text>
+<text x="1568" y="218" text-anchor="start" font-size="16" fill="#c6a0ff">48 steel for 24 structures</text>
+<text x="1568" y="249" text-anchor="start" font-size="16" fill="#ff7b76">30 red  +  30 green chips</text>
+<text x="1568" y="280" text-anchor="start" font-size="16" fill="#6ff2a3">3 speed  +  3 productivity</text>
+<text x="1544" y="336" text-anchor="middle" font-size="13" fill="#ffcc94">P</text>
+<text x="1565" y="336" text-anchor="middle" font-size="13" fill="#ffcc94">Cu</text>
+<text x="1655" y="336" text-anchor="middle" font-size="13" fill="#ffcc94">Red</text>
+<rect x="1545" y="554" width="90" height="290" rx="5" fill="#14263a"/>
+<text x="1590.0" y="1018" text-anchor="middle" font-size="16" fill="#ddedff">Structures</text>
+<rect x="1685" y="554" width="140" height="290" rx="5" fill="#14263a"/>
+<text x="1755.0" y="1018" text-anchor="middle" font-size="16" fill="#ddedff">Modules + AM3</text>
+<text x="1860" y="154" text-anchor="start" font-size="24" fill="#ebf4ff">Reserved land    /    x264–319</text>
+<text x="1860" y="188" text-anchor="start" font-size="17" fill="#9db5cd">Dashed lines show future routes and footprints.</text>
+<text x="1860" y="217" text-anchor="start" font-size="17" fill="#9db5cd">Silo feeds share the north edge. Fluids stay local.</text>
+<path d="M1835 258 h560" stroke="#66baff" stroke-dasharray="6 6"/>
+<rect x="1940" y="246" width="226" height="24" rx="0" fill="#0b1522"/>
+<text x="1950" y="263" text-anchor="start" font-size="16" fill="#66baff">y38    Processors</text>
+<path d="M1835 288 h560" stroke="#a5dfd7" stroke-dasharray="6 6"/>
+<rect x="1940" y="276" width="226" height="24" rx="0" fill="#0b1522"/>
+<text x="1950" y="293" text-anchor="start" font-size="16" fill="#a5dfd7">y41    Low-density structures</text>
+<path d="M1835 318 h560" stroke="#ffab65" stroke-dasharray="6 6"/>
+<rect x="1940" y="306" width="226" height="24" rx="0" fill="#0b1522"/>
+<text x="1950" y="323" text-anchor="start" font-size="16" fill="#ffab65">y44    Rocket fuel</text>
+<path d="M1835 378 h560" stroke="#ff7b76" stroke-dasharray="6 6"/>
+<rect x="1940" y="366" width="226" height="24" rx="0" fill="#0b1522"/>
+<text x="1950" y="383" text-anchor="start" font-size="16" fill="#ff7b76">y50    Advanced circuits</text>
+<path d="M1835 428 h560" stroke="#6ff2a3" stroke-dasharray="6 6"/>
+<rect x="1940" y="416" width="226" height="24" rx="0" fill="#0b1522"/>
+<text x="1950" y="433" text-anchor="start" font-size="16" fill="#6ff2a3">y55    Green circuits</text>
+<path d="M1835 538 h560" stroke="#c6a0ff" stroke-dasharray="6 6"/>
+<rect x="1940" y="526" width="226" height="24" rx="0" fill="#0b1522"/>
+<text x="1950" y="543" text-anchor="start" font-size="16" fill="#c6a0ff">y66    Steel</text>
+<rect x="1835" y="563" width="120" height="280" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>
+<text x="1895.0" y="608" text-anchor="middle" font-size="17" fill="#ddedff">Processors</text>
+<text x="1895.0" y="638" text-anchor="middle" font-size="14" fill="#9db5cd">6 AM2</text>
+<rect x="1965" y="563" width="150" height="280" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>
+<text x="2040.0" y="608" text-anchor="middle" font-size="17" fill="#ddedff">Fuel</text>
+<text x="2040.0" y="638" text-anchor="middle" font-size="14" fill="#9db5cd">8 AM2 + 4 plants</text>
+<rect x="2125" y="563" width="120" height="150" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>
+<text x="2185.0" y="608" text-anchor="middle" font-size="17" fill="#ddedff">Silo A</text>
+<text x="2185.0" y="638" text-anchor="middle" font-size="14" fill="#9db5cd">9 × 9</text>
+<rect x="2255" y="563" width="130" height="150" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>
+<text x="2320.0" y="608" text-anchor="middle" font-size="17" fill="#ddedff">Silo B</text>
+<text x="2320.0" y="638" text-anchor="middle" font-size="14" fill="#9db5cd">9 × 9</text>
+<rect x="2125" y="733" width="260" height="110" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>
+<text x="2250" y="798" text-anchor="middle" font-size="16" fill="#ddedff">Platform cargo and staging</text>
 <g opacity="1"><title>transport-belt (90, 25)</title>
 <rect x="95" y="124" width="10" height="8" rx="1" fill="#455d75"/>
 <path transform="translate(100 128) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
@@ -8098,6 +8146,1306 @@
 </g>
 <g opacity="1"><title>requester-chest (212, 108)</title>
 <rect x="1316" y="954" width="8" height="8" rx="1" fill="#ffd25a"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 47)</title>
+<rect x="1545" y="344" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 348) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 48)</title>
+<rect x="1545" y="354" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 358) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 49)</title>
+<rect x="1545" y="364" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 368) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 50)</title>
+<rect x="1545" y="374" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 378) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 51)</title>
+<rect x="1545" y="384" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 388) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 52)</title>
+<rect x="1545" y="394" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 398) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 53)</title>
+<rect x="1545" y="404" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 408) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 54)</title>
+<rect x="1545" y="414" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 418) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 55)</title>
+<rect x="1545" y="424" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 428) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 56)</title>
+<rect x="1545" y="434" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 438) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 57)</title>
+<rect x="1545" y="444" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 448) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 58)</title>
+<rect x="1545" y="454" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 458) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 59)</title>
+<rect x="1545" y="464" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 468) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 60)</title>
+<rect x="1545" y="474" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 478) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 61)</title>
+<rect x="1545" y="484" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 488) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 62)</title>
+<rect x="1545" y="494" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 498) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 63)</title>
+<rect x="1545" y="504" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 508) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 64)</title>
+<rect x="1545" y="514" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 518) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 65)</title>
+<rect x="1545" y="524" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 528) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 66)</title>
+<rect x="1545" y="534" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 538) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 67)</title>
+<rect x="1545" y="544" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 548) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 47)</title>
+<rect x="1555" y="344" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 348) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 48)</title>
+<rect x="1555" y="354" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 358) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 49)</title>
+<rect x="1555" y="364" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 368) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 50)</title>
+<rect x="1555" y="374" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 378) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 51)</title>
+<rect x="1555" y="384" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 388) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 52)</title>
+<rect x="1555" y="394" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 398) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 53)</title>
+<rect x="1555" y="404" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 408) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 54)</title>
+<rect x="1555" y="414" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 418) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 55)</title>
+<rect x="1555" y="424" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 428) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 56)</title>
+<rect x="1555" y="434" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 438) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 57)</title>
+<rect x="1555" y="444" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 448) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 58)</title>
+<rect x="1555" y="454" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 458) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 59)</title>
+<rect x="1555" y="464" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 468) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 60)</title>
+<rect x="1555" y="474" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 478) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 61)</title>
+<rect x="1555" y="484" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 488) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 62)</title>
+<rect x="1555" y="494" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 498) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 63)</title>
+<rect x="1555" y="504" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 508) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 64)</title>
+<rect x="1555" y="514" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 518) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 65)</title>
+<rect x="1555" y="524" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 528) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 66)</title>
+<rect x="1555" y="534" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 538) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 67)</title>
+<rect x="1555" y="544" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 548) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (233, 55)</title>
+<rect x="1525" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>underground-belt (234, 55)</title>
+<rect x="1535" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<rect x="1537" y="426" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>underground-belt (237, 55)</title>
+<rect x="1565" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<rect x="1567" y="426" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>transport-belt (233, 66)</title>
+<rect x="1525" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>underground-belt (234, 66)</title>
+<rect x="1535" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<rect x="1537" y="536" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>underground-belt (237, 66)</title>
+<rect x="1565" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<rect x="1567" y="536" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>transport-belt (238, 66)</title>
+<rect x="1575" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (239, 66)</title>
+<rect x="1585" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (240, 66)</title>
+<rect x="1595" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1600 538) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>splitter (241, 67)</title>
+<rect x="1605" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<rect x="1605" y="544" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<rect x="1608" y="535" width="4" height="16" rx="1" fill="#fcffff"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 67)</title>
+<rect x="1615" y="544" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 548) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 66)</title>
+<rect x="1615" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 66)</title>
+<rect x="1625" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (244, 66)</title>
+<rect x="1635" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (245, 66)</title>
+<rect x="1645" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1650 538) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (246, 66)</title>
+<rect x="1655" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (247, 66)</title>
+<rect x="1665" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (238, 55)</title>
+<rect x="1575" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (239, 55)</title>
+<rect x="1585" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (240, 55)</title>
+<rect x="1595" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1600 428) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (241, 55)</title>
+<rect x="1605" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 55)</title>
+<rect x="1615" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 55)</title>
+<rect x="1625" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (244, 55)</title>
+<rect x="1635" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (245, 55)</title>
+<rect x="1645" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1650 428) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (246, 55)</title>
+<rect x="1655" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (247, 55)</title>
+<rect x="1665" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>splitter (248, 56)</title>
+<rect x="1675" y="434" width="10" height="8" rx="1" fill="#ff7b76"/>
+<rect x="1675" y="424" width="10" height="8" rx="1" fill="#ff7b76"/>
+<rect x="1678" y="425" width="4" height="16" rx="1" fill="#fcffff"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 56)</title>
+<rect x="1685" y="434" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 438) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 57)</title>
+<rect x="1685" y="444" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 448) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 58)</title>
+<rect x="1685" y="454" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 458) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 59)</title>
+<rect x="1685" y="464" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 468) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 60)</title>
+<rect x="1685" y="474" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 478) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 61)</title>
+<rect x="1685" y="484" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 488) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 62)</title>
+<rect x="1685" y="494" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 498) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 63)</title>
+<rect x="1685" y="504" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 508) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 64)</title>
+<rect x="1685" y="514" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 518) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 65)</title>
+<rect x="1685" y="524" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 528) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 66)</title>
+<rect x="1685" y="534" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 538) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 67)</title>
+<rect x="1685" y="544" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 548) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (245, 47)</title>
+<rect x="1645" y="344" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1650 348) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (245, 48)</title>
+<rect x="1645" y="354" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1650 358) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (245, 49)</title>
+<rect x="1645" y="364" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1650 368) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (245, 50)</title>
+<rect x="1645" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1650 378) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (246, 50)</title>
+<rect x="1655" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (247, 50)</title>
+<rect x="1665" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (248, 50)</title>
+<rect x="1675" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>splitter (249, 51)</title>
+<rect x="1685" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+<rect x="1685" y="384" width="10" height="8" rx="1" fill="#ff7b76"/>
+<rect x="1688" y="375" width="4" height="16" rx="1" fill="#fcffff"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 51)</title>
+<rect x="1695" y="384" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 388) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 52)</title>
+<rect x="1695" y="394" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 398) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 53)</title>
+<rect x="1695" y="404" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 408) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 54)</title>
+<rect x="1695" y="414" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 418) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 55)</title>
+<rect x="1695" y="424" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 428) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 56)</title>
+<rect x="1695" y="434" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 438) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 57)</title>
+<rect x="1695" y="444" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 448) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 58)</title>
+<rect x="1695" y="454" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 458) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 59)</title>
+<rect x="1695" y="464" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 468) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 60)</title>
+<rect x="1695" y="474" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 478) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 61)</title>
+<rect x="1695" y="484" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 488) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 62)</title>
+<rect x="1695" y="494" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 498) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 63)</title>
+<rect x="1695" y="504" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 508) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 64)</title>
+<rect x="1695" y="514" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 518) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 65)</title>
+<rect x="1695" y="524" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 528) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 66)</title>
+<rect x="1695" y="534" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 538) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 67)</title>
+<rect x="1695" y="544" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 548) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 50)</title>
+<rect x="1695" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 378) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (251, 50)</title>
+<rect x="1705" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (252, 50)</title>
+<rect x="1715" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (253, 50)</title>
+<rect x="1725" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (254, 50)</title>
+<rect x="1735" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (255, 50)</title>
+<rect x="1745" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1750 378) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (256, 50)</title>
+<rect x="1755" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (257, 50)</title>
+<rect x="1765" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (258, 50)</title>
+<rect x="1775" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (259, 50)</title>
+<rect x="1785" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (260, 50)</title>
+<rect x="1795" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1800 378) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (261, 50)</title>
+<rect x="1805" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (262, 50)</title>
+<rect x="1815" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>transport-belt (263, 50)</title>
+<rect x="1825" y="374" width="10" height="8" rx="1" fill="#ff7b76"/>
+</g>
+<g opacity="1"><title>underground-belt (249, 55)</title>
+<rect x="1685" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<rect x="1687" y="426" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>underground-belt (251, 55)</title>
+<rect x="1705" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<rect x="1707" y="426" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>transport-belt (252, 55)</title>
+<rect x="1715" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (253, 55)</title>
+<rect x="1725" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (254, 55)</title>
+<rect x="1735" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (255, 55)</title>
+<rect x="1745" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1750 428) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (256, 55)</title>
+<rect x="1755" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (257, 55)</title>
+<rect x="1765" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (258, 55)</title>
+<rect x="1775" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (259, 55)</title>
+<rect x="1785" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (260, 55)</title>
+<rect x="1795" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1800 428) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (261, 55)</title>
+<rect x="1805" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (262, 55)</title>
+<rect x="1815" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>transport-belt (263, 55)</title>
+<rect x="1825" y="424" width="10" height="8" rx="1" fill="#6ff2a3"/>
+</g>
+<g opacity="1"><title>underground-belt (248, 66)</title>
+<rect x="1675" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<rect x="1677" y="536" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>underground-belt (251, 66)</title>
+<rect x="1705" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<rect x="1707" y="536" width="6" height="4" rx="0" fill="#0b1522"/>
+</g>
+<g opacity="1"><title>transport-belt (252, 66)</title>
+<rect x="1715" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (253, 66)</title>
+<rect x="1725" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (254, 66)</title>
+<rect x="1735" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (255, 66)</title>
+<rect x="1745" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1750 538) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (256, 66)</title>
+<rect x="1755" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (257, 66)</title>
+<rect x="1765" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (258, 66)</title>
+<rect x="1775" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (259, 66)</title>
+<rect x="1785" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (260, 66)</title>
+<rect x="1795" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1800 538) rotate(90.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (261, 66)</title>
+<rect x="1805" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (262, 66)</title>
+<rect x="1815" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>transport-belt (263, 66)</title>
+<rect x="1825" y="534" width="10" height="8" rx="1" fill="#c6a0ff"/>
+</g>
+<g opacity="1"><title>roboport (251, 89)</title>
+<rect x="1695" y="773" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1685" y="753" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1695" y="743" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1705" y="773" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1705" y="743" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1685" y="743" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1715" y="753" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1685" y="773" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1695" y="763" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1715" y="743" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1705" y="763" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1715" y="773" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1695" y="753" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1705" y="753" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1685" y="763" width="9" height="9" rx="1" fill="#4864ac"/>
+<rect x="1715" y="763" width="9" height="9" rx="1" fill="#4864ac"/>
+</g>
+<g opacity="1"><title>storage-chest (243, 68)</title>
+<rect x="1626" y="554" width="8" height="8" rx="1" fill="#ffd25a"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 71)</title>
+<rect x="1575" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="573" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 74)</title>
+<rect x="1595" y="623" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="623" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="623" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="613" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="613" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="613" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="603" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="603" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="603" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 77)</title>
+<rect x="1575" y="653" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="653" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="653" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="643" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="643" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="643" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="633" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="633" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="633" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 80)</title>
+<rect x="1595" y="663" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="683" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="683" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="683" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="673" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="673" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="673" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="663" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="663" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 83)</title>
+<rect x="1575" y="693" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="693" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="693" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="713" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="713" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="713" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="703" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="703" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="703" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 86)</title>
+<rect x="1595" y="723" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="743" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="743" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="743" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="733" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="733" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="733" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="723" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="723" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 89)</title>
+<rect x="1575" y="753" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="753" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="753" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="773" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="773" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="773" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="763" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="763" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="763" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>low-density-structure (239, 92)</title>
+<rect x="1575" y="783" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="783" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="783" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="803" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="803" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="803" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1575" y="793" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1585" y="793" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1595" y="793" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 68)</title>
+<rect x="1545" y="554" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 558) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 69)</title>
+<rect x="1545" y="564" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 568) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 70)</title>
+<rect x="1545" y="574" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 578) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 71)</title>
+<rect x="1545" y="584" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 588) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 72)</title>
+<rect x="1545" y="594" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 598) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 73)</title>
+<rect x="1545" y="604" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 608) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 74)</title>
+<rect x="1545" y="614" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 618) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 75)</title>
+<rect x="1545" y="624" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 628) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 76)</title>
+<rect x="1545" y="634" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 638) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 77)</title>
+<rect x="1545" y="644" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 648) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 78)</title>
+<rect x="1545" y="654" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 658) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 79)</title>
+<rect x="1545" y="664" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 668) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 80)</title>
+<rect x="1545" y="674" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 678) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 81)</title>
+<rect x="1545" y="684" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 688) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 82)</title>
+<rect x="1545" y="694" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 698) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 83)</title>
+<rect x="1545" y="704" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 708) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 84)</title>
+<rect x="1545" y="714" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 718) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 85)</title>
+<rect x="1545" y="724" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 728) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 86)</title>
+<rect x="1545" y="734" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 738) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 87)</title>
+<rect x="1545" y="744" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 748) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 88)</title>
+<rect x="1545" y="754" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 758) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 89)</title>
+<rect x="1545" y="764" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 768) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 90)</title>
+<rect x="1545" y="774" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 778) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 91)</title>
+<rect x="1545" y="784" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 788) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 92)</title>
+<rect x="1545" y="794" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 798) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (235, 93)</title>
+<rect x="1545" y="804" width="10" height="8" rx="1" fill="#eacf75"/>
+<path transform="translate(1550 808) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 68)</title>
+<rect x="1555" y="554" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 558) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 69)</title>
+<rect x="1555" y="564" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 568) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 70)</title>
+<rect x="1555" y="574" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 578) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 71)</title>
+<rect x="1555" y="584" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 588) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 72)</title>
+<rect x="1555" y="594" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 598) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 73)</title>
+<rect x="1555" y="604" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 608) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 74)</title>
+<rect x="1555" y="614" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 618) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 75)</title>
+<rect x="1555" y="624" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 628) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 76)</title>
+<rect x="1555" y="634" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 638) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 77)</title>
+<rect x="1555" y="644" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 648) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 78)</title>
+<rect x="1555" y="654" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 658) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 79)</title>
+<rect x="1555" y="664" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 668) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 80)</title>
+<rect x="1555" y="674" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 678) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 81)</title>
+<rect x="1555" y="684" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 688) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 82)</title>
+<rect x="1555" y="694" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 698) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 83)</title>
+<rect x="1555" y="704" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 708) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 84)</title>
+<rect x="1555" y="714" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 718) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 85)</title>
+<rect x="1555" y="724" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 728) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 86)</title>
+<rect x="1555" y="734" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 738) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 87)</title>
+<rect x="1555" y="744" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 748) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 88)</title>
+<rect x="1555" y="754" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 758) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 89)</title>
+<rect x="1555" y="764" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 768) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 90)</title>
+<rect x="1555" y="774" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 778) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 91)</title>
+<rect x="1555" y="784" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 788) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 92)</title>
+<rect x="1555" y="794" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 798) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (236, 93)</title>
+<rect x="1555" y="804" width="10" height="8" rx="1" fill="#ffae63"/>
+<path transform="translate(1560 808) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 68)</title>
+<rect x="1615" y="554" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 558) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 69)</title>
+<rect x="1615" y="564" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 568) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 70)</title>
+<rect x="1615" y="574" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 578) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 71)</title>
+<rect x="1615" y="584" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 588) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 72)</title>
+<rect x="1615" y="594" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 598) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 73)</title>
+<rect x="1615" y="604" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 608) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 74)</title>
+<rect x="1615" y="614" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 618) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 75)</title>
+<rect x="1615" y="624" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 628) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 76)</title>
+<rect x="1615" y="634" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 638) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 77)</title>
+<rect x="1615" y="644" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 648) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 78)</title>
+<rect x="1615" y="654" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 658) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 79)</title>
+<rect x="1615" y="664" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 668) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 80)</title>
+<rect x="1615" y="674" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 678) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 81)</title>
+<rect x="1615" y="684" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 688) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 82)</title>
+<rect x="1615" y="694" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 698) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 83)</title>
+<rect x="1615" y="704" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 708) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 84)</title>
+<rect x="1615" y="714" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 718) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 85)</title>
+<rect x="1615" y="724" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 728) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 86)</title>
+<rect x="1615" y="734" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 738) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 87)</title>
+<rect x="1615" y="744" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 748) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 88)</title>
+<rect x="1615" y="754" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 758) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 89)</title>
+<rect x="1615" y="764" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 768) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 90)</title>
+<rect x="1615" y="774" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 778) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 91)</title>
+<rect x="1615" y="784" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 788) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 92)</title>
+<rect x="1615" y="794" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 798) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (242, 93)</title>
+<rect x="1615" y="804" width="10" height="8" rx="1" fill="#c6a0ff"/>
+<path transform="translate(1620 808) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 70)</title>
+<rect x="1625" y="574" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 578) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 71)</title>
+<rect x="1625" y="584" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 588) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 72)</title>
+<rect x="1625" y="594" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 598) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 73)</title>
+<rect x="1625" y="604" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 608) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 74)</title>
+<rect x="1625" y="614" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 618) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 75)</title>
+<rect x="1625" y="624" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 628) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 76)</title>
+<rect x="1625" y="634" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 638) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 77)</title>
+<rect x="1625" y="644" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 648) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 78)</title>
+<rect x="1625" y="654" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 658) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 79)</title>
+<rect x="1625" y="664" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 668) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 80)</title>
+<rect x="1625" y="674" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 678) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 81)</title>
+<rect x="1625" y="684" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 688) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 82)</title>
+<rect x="1625" y="694" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 698) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 83)</title>
+<rect x="1625" y="704" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 708) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 84)</title>
+<rect x="1625" y="714" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 718) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 85)</title>
+<rect x="1625" y="724" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 728) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 86)</title>
+<rect x="1625" y="734" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 738) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 87)</title>
+<rect x="1625" y="744" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 748) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 88)</title>
+<rect x="1625" y="754" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 758) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 89)</title>
+<rect x="1625" y="764" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 768) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 90)</title>
+<rect x="1625" y="774" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 778) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 91)</title>
+<rect x="1625" y="784" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 788) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 92)</title>
+<rect x="1625" y="794" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 798) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (243, 93)</title>
+<rect x="1625" y="804" width="10" height="8" rx="1" fill="#a5dfd7"/>
+<path transform="translate(1630 808) rotate(0.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>inserter (243, 69)</title>
+<rect x="1628" y="566" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 71)</title>
+<rect x="1568" y="586" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 70)</title>
+<rect x="1568" y="576" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 71)</title>
+<rect x="1608" y="586" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 72)</title>
+<rect x="1608" y="596" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 74)</title>
+<rect x="1568" y="616" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 73)</title>
+<rect x="1568" y="606" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 74)</title>
+<rect x="1608" y="616" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 75)</title>
+<rect x="1608" y="626" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 77)</title>
+<rect x="1568" y="646" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 76)</title>
+<rect x="1568" y="636" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 77)</title>
+<rect x="1608" y="646" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 78)</title>
+<rect x="1608" y="656" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 80)</title>
+<rect x="1568" y="676" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 79)</title>
+<rect x="1568" y="666" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 80)</title>
+<rect x="1608" y="676" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 81)</title>
+<rect x="1608" y="686" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 83)</title>
+<rect x="1568" y="706" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 82)</title>
+<rect x="1568" y="696" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 83)</title>
+<rect x="1608" y="706" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 84)</title>
+<rect x="1608" y="716" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 86)</title>
+<rect x="1568" y="736" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 85)</title>
+<rect x="1568" y="726" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 86)</title>
+<rect x="1608" y="736" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 87)</title>
+<rect x="1608" y="746" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 89)</title>
+<rect x="1568" y="766" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 88)</title>
+<rect x="1568" y="756" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 89)</title>
+<rect x="1608" y="766" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 90)</title>
+<rect x="1608" y="776" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>fast-inserter (237, 92)</title>
+<rect x="1568" y="796" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (237, 91)</title>
+<rect x="1568" y="786" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (241, 92)</title>
+<rect x="1608" y="796" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (241, 93)</title>
+<rect x="1608" y="806" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>storage-chest (256, 71)</title>
+<rect x="1756" y="584" width="8" height="8" rx="1" fill="#ffd25a"/>
+</g>
+<g opacity="1"><title>storage-chest (256, 75)</title>
+<rect x="1756" y="624" width="8" height="8" rx="1" fill="#ffd25a"/>
+</g>
+<g opacity="1"><title>speed-module (253, 71)</title>
+<rect x="1735" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1725" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1735" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1715" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1715" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1725" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1735" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1725" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1715" y="573" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>productivity-module (253, 75)</title>
+<rect x="1715" y="633" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1725" y="623" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1735" y="623" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1715" y="623" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1725" y="613" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1735" y="613" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1725" y="633" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1715" y="613" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1735" y="633" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 68)</title>
+<rect x="1685" y="554" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 558) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 69)</title>
+<rect x="1685" y="564" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 568) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 70)</title>
+<rect x="1685" y="574" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 578) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 71)</title>
+<rect x="1685" y="584" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 588) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 72)</title>
+<rect x="1685" y="594" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 598) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 73)</title>
+<rect x="1685" y="604" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 608) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 74)</title>
+<rect x="1685" y="614" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 618) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (249, 75)</title>
+<rect x="1685" y="624" width="10" height="8" rx="1" fill="#6ff2a3"/>
+<path transform="translate(1690 628) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 68)</title>
+<rect x="1695" y="554" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 558) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 69)</title>
+<rect x="1695" y="564" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 568) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 70)</title>
+<rect x="1695" y="574" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 578) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 71)</title>
+<rect x="1695" y="584" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 588) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 72)</title>
+<rect x="1695" y="594" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 598) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 73)</title>
+<rect x="1695" y="604" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 608) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 74)</title>
+<rect x="1695" y="614" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 618) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>transport-belt (250, 75)</title>
+<rect x="1695" y="624" width="10" height="8" rx="1" fill="#ff7b76"/>
+<path transform="translate(1700 628) rotate(180.0)" d="M-2 2 L0 -2 L2 2" stroke="#109030" fill="none"/>
+</g>
+<g opacity="1"><title>inserter (251, 71)</title>
+<rect x="1708" y="586" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (251, 70)</title>
+<rect x="1708" y="576" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (255, 71)</title>
+<rect x="1748" y="586" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (251, 75)</title>
+<rect x="1708" y="626" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>long-handed-inserter (251, 74)</title>
+<rect x="1708" y="616" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (255, 75)</title>
+<rect x="1748" y="626" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (257, 71)</title>
+<rect x="1768" y="586" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>assembling-machine-3 (259, 71)</title>
+<rect x="1785" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1795" y="593" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1775" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1785" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1795" y="583" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1775" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1785" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1795" y="573" width="9" height="9" rx="1" fill="#258778"/>
+<rect x="1775" y="593" width="9" height="9" rx="1" fill="#258778"/>
+</g>
+<g opacity="1"><title>requester-chest (259, 74)</title>
+<rect x="1786" y="614" width="8" height="8" rx="1" fill="#ffd25a"/>
+</g>
+<g opacity="1"><title>inserter (259, 73)</title>
+<rect x="1788" y="606" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>inserter (261, 71)</title>
+<rect x="1808" y="586" width="5" height="5" rx="2" fill="#eed589"/>
+</g>
+<g opacity="1"><title>storage-chest (262, 71)</title>
+<rect x="1816" y="584" width="8" height="8" rx="1" fill="#ffd25a"/>
 </g>
 <g opacity="0.48"><title>transport-belt (118, 25)</title>
 <rect x="375" y="124" width="10" height="8" rx="1" fill="#93a6b8"/>

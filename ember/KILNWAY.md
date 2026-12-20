@@ -2,6 +2,26 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Launch expansion
+
+[Updated layout and reserved sites](Kilnway-spine.svg) · [Native module generator](launch_build.py) · [Combined test](lab_sb_launch.fk)
+
+The continuous plan extends the bus from x232 to x263. Steel and green circuits continue east. Advanced circuits join at (245,47) and turn onto y50. Plastic and copper enter directly at (235,47) and (236,47). Give copper a full belt with both lanes loaded. One yellow half-belt carries 450/min and the presses need 480. Leave the older science chemistry line intact.
+
+| Component | Inputs per minute | Output per minute | Evidence |
+|---|---|---|---|
+| Eight AM2s at x239 | 480 copper, 120 plastic, 48 steel | 24 low-density structures | Combined lab |
+| Two AM2s at x253 | 30 green and 30 red circuits | 3 speed and 3 productivity modules | Combined lab |
+| Upgrade bench at x259 | 4 speed modules and 2 AM2s per craft | Up to 0.75 AM3 from this speed line | Layout only, after automation 3 |
+| Processor reserve x264–275 | 480 green, 48 red, 120 acid | 24 processing units from six AM2s at partial load | Space only |
+| Fuel reserve x277–291 | 2,640 light oil including solid fuel | 24 rocket fuel from eight AM2s and four chemical plants | Space only |
+
+At 24 rocket parts/min, allow **510 green and 78 red circuits/min** at these taps including the module shop. Making those reds separately adds 156 green circuits, 156 plastic and 312 cable/min. That puts the combined green supply at 666/min before science and the earlier shops. Keep the local cable lines off the bus. The shared steel lane needs 48/min left over at the structures splitter. Reserve y38, y41 and y44 for short deliveries to the two silo sites and x293–318 for the silos and staging. The layout check keeps x264–319 clear in the compiled district. Terrain, ore delivery, red circuit production and the north feeds still need field work.
+
+The 347-entity launch fixture includes the production trunk, splitter priorities and both output rows. With a six-minute warmup, two two-minute windows each delivered 24 structures and three of each module per minute. The earlier equal split sent steel into the unused extension and delivered 14.5 then 19 structures/min. The south priority fixes that startup penalty. The fixture supplies the five input mouths and drains the three bins. It excludes the AM3 bench, which consumes speed modules in production.
+
+Rebuild with `python -B launch_build.py`, run `python -B spine_check.py` and `python -B sb_lab.py --check`, then test with `python -B sb_lab.py launch --warm 6 --minutes 2 --windows 2`. Regenerate the map with `python -B spine_map.py`. All commands run in C:/fk/ember with PYTHONPATH=C:/fk. The plan queues module and structure research after processing units. Automation 3 still requires the later purple science track. No field replay has been run with these additions.
+
 ## Field build from steady50_ninety
 
 [Built district at 2h04m50s](Kilnway-site.svg) · [Planned layout](Kilnway-spine.svg) · [Plan](kilnway.plan)

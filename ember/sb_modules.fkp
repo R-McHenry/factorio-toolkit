@@ -1,0 +1,48 @@
+fkp 3 sb_modules
+inst row module origin 249,68 rot 0 box 0,0,7,8
+inst row/b0 module origin 256,71 rot 0 box 0,0,0,0
+inst row/b0/m literal origin 256,71 rot 0
+inst row/b1 module origin 256,75 rot 0 box 0,0,0,0
+inst row/b1/m literal origin 256,75 rot 0
+inst row/m0 module origin 253,71 rot 0 box -1,-1,1,1
+inst row/m0/m literal origin 253,71 rot 0
+inst row/m1 module origin 253,75 rot 0 box -1,-1,1,1
+inst row/m1/m literal origin 253,75 rot 0
+inst row/runs literal origin 249,68 rot 0
+net row/collect0
+net row/collect1
+net row/usegreen
+net row/usered
+w 0 copper row/runs/20 row/runs/21
+w 0 copper row/runs/20 row/runs/25
+w 0 copper row/runs/21 row/runs/26
+e row/b0/m/m storage-chest 256,71
+e row/b1/m/m storage-chest 256,75
+e row/m0/m/m assembling-machine-2 253,71 recipe=speed-module
+e row/m1/m/m assembling-machine-2 253,75 recipe=productivity-module
+e row/runs/1 transport-belt 249,68 S
+e row/runs/2 transport-belt 249,69 S
+e row/runs/3 transport-belt 249,70 S
+e row/runs/4 transport-belt 249,71 S
+e row/runs/5 transport-belt 249,72 S
+e row/runs/6 transport-belt 249,73 S
+e row/runs/7 transport-belt 249,74 S
+e row/runs/8 transport-belt 249,75 S
+e row/runs/9 transport-belt 250,68 S
+e row/runs/10 transport-belt 250,69 S
+e row/runs/11 transport-belt 250,70 S
+e row/runs/12 transport-belt 250,71 S
+e row/runs/13 transport-belt 250,72 S
+e row/runs/14 transport-belt 250,73 S
+e row/runs/15 transport-belt 250,74 S
+e row/runs/16 transport-belt 250,75 S
+e row/runs/17 inserter 251,71 W
+e row/runs/18 long-handed-inserter 251,70 W
+e row/runs/19 inserter 255,71 W
+e row/runs/20 small-electric-pole 251,72
+e row/runs/21 small-electric-pole 255,72
+e row/runs/22 inserter 251,75 W
+e row/runs/23 long-handed-inserter 251,74 W
+e row/runs/24 inserter 255,75 W
+e row/runs/25 small-electric-pole 251,76
+e row/runs/26 small-electric-pole 255,76

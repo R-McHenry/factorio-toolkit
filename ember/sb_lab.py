@@ -5,6 +5,9 @@ from fk.api import Oracle, force, read_layout, elaborate, asks, standing_layout
 
 # Production file base, placement, half-turn, feed allowances in items per minute.
 CASES = {
+    'launch': ('sb_launch',235,68,False,dict(copper=480,resin=120,steel=48,green=30,red=30)),
+    'structures': ('sb_structures',235,68,False,dict(copper=480,resin=120,steel=48)),
+    'modules': ('sb_modules',249,68,False,dict(green=30,red=30)),
     'science': ('sb_science',214,68,False,dict(copper=90,greens=90,plastic=90,sulfur=15,motors=30)),
     'boards': ('sb_boards',144,68,False,dict(iron=90,copper=135)),
     'engines': ('sb_engines',172,103,True,dict(iron=153,steel=38.25)),
@@ -21,7 +24,7 @@ def prepare(name):
     # A single empty roboport supplies the network required by stock-limited arms.
     def entities(l,local):
         for e in l.entities.values():
-            if local and e.name=='roboport': continue
+            if local and name!='launch' and e.name=='roboport': continue
             a,b=e.piece.xy(l.node)
             r=e.piece.dir(l.node) or 0
             if local:
@@ -29,6 +32,9 @@ def prepare(name):
                 a,b=x+a,y+b
             yield (e.name,a,b,r,tuple(sorted(e.attrs)))
     expected=Counter(entities(read_layout(prod+'.fkp'),False))
+    if name=='launch':
+        for f in ('sb_modules','sb_structures'):
+            expected.update(entities(read_layout(f+'.fkp'),False))
     if name=='east':
         for f in ('sb_east','sb_chemfeed','sb_sulfur_in'):
             expected.update(entities(read_layout(f+'.fkp'),False))

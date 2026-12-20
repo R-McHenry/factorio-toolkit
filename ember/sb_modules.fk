@@ -1,0 +1,15 @@
+import Assembler, Chest from "machines.fk"
+module Modules box (0,0) (7,8) {
+  runs = Literal<file="sb_modules.ent"> @(0,0)
+  port green: in electronic-circuit @(0,0,n)
+  port red: in advanced-circuit @(1,0,n)
+  m0 = Assembler<entity=assembling-machine-2,recipe=speed-module> @(4,3)
+  b0 = Chest<entity=storage-chest> @(7,3)
+  net collect0: m0.take -> b0.fill
+  m1 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,7)
+  b1 = Chest<entity=storage-chest> @(7,7)
+  net collect1: m1.take -> b1.fill
+  net usered: red -> m0.feed, m1.feed
+  net usegreen: green -> m0.feed, m1.feed
+}
+row = Modules @(249,68)

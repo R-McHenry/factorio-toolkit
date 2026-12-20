@@ -942,5 +942,38 @@ from steady50_ninety
   at 100m
   upgrade @-16,56 inserter fast-inserter
 ]
+[
+  when research processing-unit
+  research modules speed-module productivity-module low-density-structure
+]
+# East expansion. Keep the three north intake mouths clear for bulk deliveries.
+[
+  when built bluePort and done eastBus and done blueBay
+  launchSpine: paste sb_launch.fkp @0,0 ghosts strict
+  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
+  wire @232,71 small-electric-pole @238,67 small-electric-pole copper
+  wire @238,67 small-electric-pole @244,67 small-electric-pole copper
+  wire @244,67 small-electric-pole @246,71 small-electric-pole copper
+  wire @246,71 small-electric-pole @247,76 small-electric-pole copper
+  wire @247,76 small-electric-pole @251,82 small-electric-pole copper
+  wire @251,82 small-electric-pole @251,86 small-electric-pole copper
+]
+[
+  when done launchSpine and research low-density-structure
+  structures: paste sb_structures.fkp @0,0 ghosts strict
+  wire @238,67 small-electric-pole @237,72 small-electric-pole copper
+  wire @244,67 small-electric-pole @241,70 small-electric-pole copper
+]
+[
+  when done launchSpine and research speed-module and research productivity-module
+  moduleShop: paste sb_modules.fkp @0,0 ghosts strict
+  wire @246,71 small-electric-pole @251,72 small-electric-pole copper
+  when built moduleShop and research automation-3
+  upgrades: paste sb_upgrade.fkp @0,0 ghosts strict
+  wire @255,72 small-electric-pole @257,73 small-electric-pole copper
+  wire @257,73 small-electric-pole @261,73 small-electric-pole copper
+  when built upgrades
+  request @259,74 requester-chest assembling-machine-2=4
+]
 )
 end 135m

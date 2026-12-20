@@ -1,0 +1,30 @@
+import Assembler, Chest from "machines.fk"
+trunk = Literal<file="sb_launch.ent"> @(-235,-68)
+runs = Literal<file="sb_structures.ent"> @(0,0)
+port resin: in plastic-bar @(0,-21,n)
+port copper: in copper-plate @(1,-21,n)
+port steel: in steel-plate @(-2,-2,w)
+bin = Chest<entity=storage-chest> @(8,0)
+press0 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,3)
+press1 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,6)
+press2 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,9)
+press3 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,12)
+press4 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,15)
+press5 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,18)
+press6 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,21)
+press7 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(4,24)
+net usecopper: copper -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed
+net useresin: resin -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed
+net usesteel: steel -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed
+net collect: press0.take, press1.take, press2.take, press3.take, press4.take, press5.take, press6.take, press7.take -> bin.fill
+shop = Literal<file="sb_modules.ent"> @(14,0)
+port green: in electronic-circuit @(-2,-13,w)
+port red: in advanced-circuit @(10,-21,n)
+m0 = Assembler<entity=assembling-machine-2,recipe=speed-module> @(18,3)
+b0 = Chest<entity=storage-chest> @(21,3)
+net collect0: m0.take -> b0.fill
+m1 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(18,7)
+b1 = Chest<entity=storage-chest> @(21,7)
+net collect1: m1.take -> b1.fill
+net usered: red -> m0.feed, m1.feed
+net usegreen: green -> m0.feed, m1.feed
