@@ -1,0 +1,5 @@
+fkp 3 kw_ironbin
+inst bin literal origin 0,0 rot 0
+e bin/1 small-electric-pole -50,51
+e bin/2 storage-chest -50,50
+e bin/3 fast-inserter -49,50 E connect_to_logistic_network=true filters='[{"index":1,"name":"iron-plate"}]' logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true

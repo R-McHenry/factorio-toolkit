@@ -1,0 +1,14 @@
+import ChemPlant from "machines.fk"
+module Plastic box (0,0) (18,6) {
+  runs = Literal<file="kw_poly.ent"> @(0,0)
+  port coal: in coal @(0,5,w)
+  port gas: in petroleum-gas @(18,5,e)
+  port bars: out plastic-bar @(0,6,w)
+  a = ChemPlant<recipe=plastic-bar> @(2,2)
+  b = ChemPlant<recipe=plastic-bar> @(6,2)
+  c = ChemPlant<recipe=plastic-bar> @(10,2)
+  net raw: coal -> a.feed duty=0.75, b.feed duty=0.75, c.feed duty=0.75
+  net petroleum: gas rate=45/s -> a.in1 duty=0.75, b.in1 duty=0.75, c.in1 duty=0.75
+  net product: a.take duty=0.75, b.take duty=0.75, c.take duty=0.75 -> bars
+}
+unit = Plastic @(96,94)

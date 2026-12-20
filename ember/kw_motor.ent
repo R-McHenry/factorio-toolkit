@@ -1,0 +1,167 @@
+transport-belt 0,0 S
+transport-belt 0,1 S
+transport-belt 0,2 S
+transport-belt 0,3 S
+transport-belt 0,4 S
+transport-belt 0,5 S
+transport-belt 0,6 S
+transport-belt 0,7 S
+transport-belt 0,8 S
+transport-belt 0,9 S
+transport-belt 0,10 S
+transport-belt 0,11 S
+transport-belt 0,12 S
+transport-belt 0,13 S
+transport-belt 0,14 S
+transport-belt 0,15 S
+transport-belt 0,16 S
+transport-belt 0,17 S
+transport-belt 0,18 S
+transport-belt 0,19 S
+transport-belt 0,20 S
+transport-belt 0,21 S
+transport-belt 0,22 S
+transport-belt 0,23 S
+transport-belt 0,24 S
+transport-belt 0,25 S
+transport-belt 0,26 S
+transport-belt 0,27 S
+transport-belt 0,28 S
+transport-belt 0,29 S
+transport-belt 0,30 S
+transport-belt 6,32 N
+transport-belt 6,31 N
+transport-belt 6,30 N
+transport-belt 6,29 N
+transport-belt 6,28 N
+transport-belt 6,27 N
+transport-belt 6,26 N
+transport-belt 6,25 N
+transport-belt 6,24 N
+transport-belt 6,23 N
+transport-belt 6,22 N
+transport-belt 6,21 N
+transport-belt 6,20 N
+transport-belt 6,19 N
+transport-belt 6,18 N
+transport-belt 6,17 N
+transport-belt 6,16 N
+transport-belt 6,15 N
+transport-belt 6,14 N
+transport-belt 6,13 N
+transport-belt 6,12 N
+transport-belt 6,11 N
+transport-belt 6,10 N
+transport-belt 6,9 N
+transport-belt 6,8 N
+transport-belt 6,7 N
+transport-belt 6,6 N
+transport-belt 6,5 N
+transport-belt 6,4 N
+transport-belt 6,3 N
+transport-belt 6,2 N
+transport-belt 6,1 N
+transport-belt 6,0 N
+transport-belt 7,29 N
+transport-belt 7,28 N
+transport-belt 7,27 N
+transport-belt 7,26 N
+transport-belt 7,25 N
+transport-belt 7,24 N
+transport-belt 7,23 N
+transport-belt 7,22 N
+transport-belt 7,21 N
+transport-belt 7,20 N
+transport-belt 7,19 N
+transport-belt 7,18 N
+transport-belt 7,17 N
+transport-belt 7,16 N
+transport-belt 7,15 N
+transport-belt 7,14 N
+transport-belt 7,13 N
+transport-belt 7,12 N
+transport-belt 7,11 N
+transport-belt 7,10 N
+transport-belt 7,9 N
+transport-belt 7,8 N
+transport-belt 7,7 N
+transport-belt 7,6 N
+transport-belt 7,5 N
+transport-belt 7,4 N
+transport-belt 7,3 N
+transport-belt 7,2 N
+transport-belt 7,1 N
+small-electric-pole 1,-1
+small-electric-pole 5,-1
+inserter 1,0 E
+inserter 5,0 E
+long-handed-inserter 5,1 E
+small-electric-pole 1,2
+small-electric-pole 5,2
+inserter 1,3 E
+inserter 5,3 E
+long-handed-inserter 5,4 E
+small-electric-pole 1,5
+small-electric-pole 5,5
+inserter 1,6 E
+inserter 5,6 E
+long-handed-inserter 5,7 E
+small-electric-pole 1,8
+small-electric-pole 5,8
+inserter 1,9 E
+inserter 5,9 E
+long-handed-inserter 5,10 E
+small-electric-pole 1,11
+small-electric-pole 5,11
+inserter 1,12 E
+inserter 5,12 E
+long-handed-inserter 5,13 E
+small-electric-pole 1,14
+small-electric-pole 5,14
+inserter 1,15 E
+inserter 5,15 E
+long-handed-inserter 5,16 E
+small-electric-pole 1,17
+small-electric-pole 5,17
+inserter 1,18 E
+inserter 5,18 E
+long-handed-inserter 5,19 E
+small-electric-pole 1,20
+small-electric-pole 5,20
+inserter 1,21 E
+inserter 5,21 E
+long-handed-inserter 5,22 E
+small-electric-pole 1,23
+small-electric-pole 5,23
+inserter 1,24 E
+inserter 5,24 E
+long-handed-inserter 5,25 E
+small-electric-pole 1,26
+small-electric-pole 5,26
+inserter 1,27 E
+inserter 5,27 E
+long-handed-inserter 5,28 E
+small-electric-pole 1,29
+small-electric-pole 5,29
+small-electric-pole 1,33
+small-electric-pole 5,33
+small-electric-pole 7,33
+small-electric-pole 11,33
+inserter 5,32 W
+inserter 7,32 E
+inserter 7,31 E
+inserter 2,34 S
+inserter 4,34 S
+inserter 8,34 S
+inserter 10,34 S
+transport-belt 11,35 W
+transport-belt 10,35 W
+transport-belt 9,35 W
+transport-belt 8,35 W
+transport-belt 7,35 W
+transport-belt 6,35 W
+transport-belt 5,35 W
+transport-belt 4,35 W
+transport-belt 3,35 W
+transport-belt 2,35 W
+inserter 0,31 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":460,"first_signal":{"name":"engine-unit","type":"item"}}'

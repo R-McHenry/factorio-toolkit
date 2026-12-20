@@ -1,0 +1,56 @@
+fkp 3 kw_north
+inst extension literal origin 18,-220 rot 0
+e extension/1 electric-mining-drill 18,-218
+e extension/2 electric-mining-drill 21,-218
+e extension/3 electric-mining-drill 24,-218
+e extension/4 electric-mining-drill 27,-218
+e extension/5 electric-mining-drill 30,-218
+e extension/6 electric-mining-drill 19,-206 S
+e extension/7 electric-mining-drill 22,-206 S
+e extension/8 electric-mining-drill 25,-206 S
+e extension/9 electric-mining-drill 28,-206 S
+e extension/10 transport-belt 18,-220 E
+e extension/11 transport-belt 19,-220 E
+e extension/12 transport-belt 20,-220 E
+e extension/13 transport-belt 21,-220 E
+e extension/14 transport-belt 22,-220 E
+e extension/15 transport-belt 23,-220 E
+e extension/16 transport-belt 24,-220 E
+e extension/17 transport-belt 25,-220 E
+e extension/18 transport-belt 26,-220 E
+e extension/19 transport-belt 27,-220 E
+e extension/20 transport-belt 28,-220 E
+e extension/21 transport-belt 29,-220 E
+e extension/22 transport-belt 30,-220 E
+e extension/23 transport-belt 31,-220 E
+e extension/24 transport-belt 32,-220 S
+e extension/25 transport-belt 32,-219 S
+e extension/26 transport-belt 32,-218 S
+e extension/27 transport-belt 32,-217 S
+e extension/28 transport-belt 32,-216 S
+e extension/29 transport-belt 32,-215 S
+e extension/30 transport-belt 32,-214 S
+e extension/31 transport-belt 32,-213 S
+e extension/32 transport-belt 32,-212 S
+e extension/33 transport-belt 32,-211 S
+e extension/34 transport-belt 32,-210 S
+e extension/35 transport-belt 32,-209 S
+e extension/36 transport-belt 32,-208 S
+e extension/37 transport-belt 32,-207 S
+e extension/38 transport-belt 32,-206 S
+e extension/39 transport-belt 32,-205 W
+e extension/40 transport-belt 31,-205 W
+e extension/41 transport-belt 19,-204 E
+e extension/42 transport-belt 20,-204 E
+e extension/43 transport-belt 21,-204 E
+e extension/44 transport-belt 22,-204 E
+e extension/45 transport-belt 23,-204 E
+e extension/46 transport-belt 24,-204 E
+e extension/47 transport-belt 25,-204 E
+e extension/48 transport-belt 26,-204 E
+e extension/49 transport-belt 27,-204 E
+e extension/50 transport-belt 28,-204 E
+e extension/51 transport-belt 29,-204 E
+e extension/52 small-electric-pole 18,-216
+e extension/53 small-electric-pole 30,-216
+e extension/54 small-electric-pole 28,-208

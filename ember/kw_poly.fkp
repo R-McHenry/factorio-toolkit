@@ -1,0 +1,77 @@
+fkp 3 kw_poly
+inst unit module origin 96,94 rot 0 box 0,0,18,6
+inst unit/a module origin 98,96 rot 0 box -1,-1,1,1
+inst unit/a/m literal origin 98,96 rot 0
+inst unit/b module origin 102,96 rot 0 box -1,-1,1,1
+inst unit/b/m literal origin 102,96 rot 0
+inst unit/c module origin 106,96 rot 0 box -1,-1,1,1
+inst unit/c/m literal origin 106,96 rot 0
+inst unit/runs literal origin 96,94 rot 0
+net unit/petroleum
+net unit/product
+net unit/raw
+w 0 copper unit/runs/56 unit/runs/57
+w 0 copper unit/runs/57 unit/runs/58
+w 0 copper unit/runs/58 unit/runs/59
+e unit/a/m/m chemical-plant 98,96 recipe=plastic-bar
+e unit/b/m/m chemical-plant 102,96 recipe=plastic-bar
+e unit/c/m/m chemical-plant 106,96 recipe=plastic-bar
+e unit/runs/1 pipe 97,94
+e unit/runs/2 pipe 98,94
+e unit/runs/3 pipe 99,94
+e unit/runs/4 pipe 100,94
+e unit/runs/5 pipe 101,94
+e unit/runs/6 pipe 102,94
+e unit/runs/7 pipe 103,94
+e unit/runs/8 pipe 104,94
+e unit/runs/9 pipe 105,94
+e unit/runs/10 pipe 106,94
+e unit/runs/11 pipe 107,94
+e unit/runs/12 pipe 108,94
+e unit/runs/13 pipe 109,94
+e unit/runs/14 pipe 110,94
+e unit/runs/15 pipe 111,94
+e unit/runs/16 pipe 112,94
+e unit/runs/17 pipe 112,95
+e unit/runs/18 pipe 112,96
+e unit/runs/19 pipe 112,97
+e unit/runs/20 pipe 112,98
+e unit/runs/21 pipe 112,99
+e unit/runs/22 pipe 113,99
+e unit/runs/23 pipe 114,99
+e unit/runs/24 transport-belt 96,99 E
+e unit/runs/25 transport-belt 97,99 E
+e unit/runs/26 transport-belt 98,99 E
+e unit/runs/27 transport-belt 99,99 E
+e unit/runs/28 transport-belt 100,99 E
+e unit/runs/29 transport-belt 101,99 E
+e unit/runs/30 transport-belt 102,99 E
+e unit/runs/31 transport-belt 103,99 E
+e unit/runs/32 transport-belt 104,99 E
+e unit/runs/33 transport-belt 105,99 E
+e unit/runs/34 transport-belt 106,99 E
+e unit/runs/35 transport-belt 96,100 W
+e unit/runs/36 transport-belt 97,100 W
+e unit/runs/37 transport-belt 98,100 W
+e unit/runs/38 transport-belt 99,100 W
+e unit/runs/39 transport-belt 100,100 W
+e unit/runs/40 transport-belt 101,100 W
+e unit/runs/41 transport-belt 102,100 W
+e unit/runs/42 transport-belt 103,100 W
+e unit/runs/43 transport-belt 104,100 W
+e unit/runs/44 transport-belt 105,100 W
+e unit/runs/45 transport-belt 106,100 W
+e unit/runs/46 transport-belt 107,100 W
+e unit/runs/47 inserter 98,98 S
+e unit/runs/48 long-handed-inserter 97,98
+e unit/runs/49 long-handed-inserter 99,98
+e unit/runs/50 inserter 102,98 S
+e unit/runs/51 long-handed-inserter 101,98
+e unit/runs/52 long-handed-inserter 103,98
+e unit/runs/53 inserter 106,98 S
+e unit/runs/54 long-handed-inserter 105,98
+e unit/runs/55 long-handed-inserter 107,98
+e unit/runs/56 small-electric-pole 96,97
+e unit/runs/57 small-electric-pole 100,97
+e unit/runs/58 small-electric-pole 104,97
+e unit/runs/59 small-electric-pole 108,97

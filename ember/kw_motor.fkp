@@ -1,0 +1,239 @@
+fkp 3 kw_motor
+inst line module origin 115,42 rot 0 box 0,-1,11,35
+inst line/bin module origin 115,74 rot 0 box 0,0,0,0
+inst line/bin/m literal origin 115,74 rot 0
+inst line/cogs module origin 118,74 rot 0 box -1,-1,1,1
+inst line/cogs/m literal origin 118,74 rot 0
+inst line/lanes literal origin 115,42 rot 0
+inst line/motor0 module origin 118,42 rot 0 box -1,-1,1,1
+inst line/motor0/m literal origin 118,42 rot 0
+inst line/motor1 module origin 118,45 rot 0 box -1,-1,1,1
+inst line/motor1/m literal origin 118,45 rot 0
+inst line/motor2 module origin 118,48 rot 0 box -1,-1,1,1
+inst line/motor2/m literal origin 118,48 rot 0
+inst line/motor3 module origin 118,51 rot 0 box -1,-1,1,1
+inst line/motor3/m literal origin 118,51 rot 0
+inst line/motor4 module origin 118,54 rot 0 box -1,-1,1,1
+inst line/motor4/m literal origin 118,54 rot 0
+inst line/motor5 module origin 118,57 rot 0 box -1,-1,1,1
+inst line/motor5/m literal origin 118,57 rot 0
+inst line/motor6 module origin 118,60 rot 0 box -1,-1,1,1
+inst line/motor6/m literal origin 118,60 rot 0
+inst line/motor7 module origin 118,63 rot 0 box -1,-1,1,1
+inst line/motor7/m literal origin 118,63 rot 0
+inst line/motor8 module origin 118,66 rot 0 box -1,-1,1,1
+inst line/motor8/m literal origin 118,66 rot 0
+inst line/motor9 module origin 118,69 rot 0 box -1,-1,1,1
+inst line/motor9/m literal origin 118,69 rot 0
+inst line/pipes module origin 124,74 rot 0 box -1,-1,1,1
+inst line/pipes/m literal origin 124,74 rot 0
+net line/alloy
+net line/engines
+net line/gears
+net line/sheet
+net line/tube
+w 0 copper line/lanes/94 line/lanes/95
+w 0 copper line/lanes/94 line/lanes/99
+w 0 copper line/lanes/95 line/lanes/100
+w 0 copper line/lanes/99 line/lanes/104
+w 0 copper line/lanes/100 line/lanes/105
+w 0 copper line/lanes/104 line/lanes/109
+w 0 copper line/lanes/105 line/lanes/110
+w 0 copper line/lanes/109 line/lanes/114
+w 0 copper line/lanes/110 line/lanes/115
+w 0 copper line/lanes/114 line/lanes/119
+w 0 copper line/lanes/115 line/lanes/120
+w 0 copper line/lanes/119 line/lanes/124
+w 0 copper line/lanes/120 line/lanes/125
+w 0 copper line/lanes/124 line/lanes/129
+w 0 copper line/lanes/125 line/lanes/130
+w 0 copper line/lanes/129 line/lanes/134
+w 0 copper line/lanes/130 line/lanes/135
+w 0 copper line/lanes/134 line/lanes/139
+w 0 copper line/lanes/135 line/lanes/140
+w 0 copper line/lanes/139 line/lanes/144
+w 0 copper line/lanes/140 line/lanes/145
+w 0 copper line/lanes/144 line/lanes/146
+w 0 copper line/lanes/145 line/lanes/147
+w 0 copper line/lanes/147 line/lanes/148
+w 0 copper line/lanes/148 line/lanes/149
+e line/bin/m/m storage-chest 115,74
+e line/cogs/m/m assembling-machine-2 118,74 recipe=iron-gear-wheel
+e line/lanes/1 transport-belt 115,42 S
+e line/lanes/2 transport-belt 115,43 S
+e line/lanes/3 transport-belt 115,44 S
+e line/lanes/4 transport-belt 115,45 S
+e line/lanes/5 transport-belt 115,46 S
+e line/lanes/6 transport-belt 115,47 S
+e line/lanes/7 transport-belt 115,48 S
+e line/lanes/8 transport-belt 115,49 S
+e line/lanes/9 transport-belt 115,50 S
+e line/lanes/10 transport-belt 115,51 S
+e line/lanes/11 transport-belt 115,52 S
+e line/lanes/12 transport-belt 115,53 S
+e line/lanes/13 transport-belt 115,54 S
+e line/lanes/14 transport-belt 115,55 S
+e line/lanes/15 transport-belt 115,56 S
+e line/lanes/16 transport-belt 115,57 S
+e line/lanes/17 transport-belt 115,58 S
+e line/lanes/18 transport-belt 115,59 S
+e line/lanes/19 transport-belt 115,60 S
+e line/lanes/20 transport-belt 115,61 S
+e line/lanes/21 transport-belt 115,62 S
+e line/lanes/22 transport-belt 115,63 S
+e line/lanes/23 transport-belt 115,64 S
+e line/lanes/24 transport-belt 115,65 S
+e line/lanes/25 transport-belt 115,66 S
+e line/lanes/26 transport-belt 115,67 S
+e line/lanes/27 transport-belt 115,68 S
+e line/lanes/28 transport-belt 115,69 S
+e line/lanes/29 transport-belt 115,70 S
+e line/lanes/30 transport-belt 115,71 S
+e line/lanes/31 transport-belt 115,72 S
+e line/lanes/32 transport-belt 121,74
+e line/lanes/33 transport-belt 121,73
+e line/lanes/34 transport-belt 121,72
+e line/lanes/35 transport-belt 121,71
+e line/lanes/36 transport-belt 121,70
+e line/lanes/37 transport-belt 121,69
+e line/lanes/38 transport-belt 121,68
+e line/lanes/39 transport-belt 121,67
+e line/lanes/40 transport-belt 121,66
+e line/lanes/41 transport-belt 121,65
+e line/lanes/42 transport-belt 121,64
+e line/lanes/43 transport-belt 121,63
+e line/lanes/44 transport-belt 121,62
+e line/lanes/45 transport-belt 121,61
+e line/lanes/46 transport-belt 121,60
+e line/lanes/47 transport-belt 121,59
+e line/lanes/48 transport-belt 121,58
+e line/lanes/49 transport-belt 121,57
+e line/lanes/50 transport-belt 121,56
+e line/lanes/51 transport-belt 121,55
+e line/lanes/52 transport-belt 121,54
+e line/lanes/53 transport-belt 121,53
+e line/lanes/54 transport-belt 121,52
+e line/lanes/55 transport-belt 121,51
+e line/lanes/56 transport-belt 121,50
+e line/lanes/57 transport-belt 121,49
+e line/lanes/58 transport-belt 121,48
+e line/lanes/59 transport-belt 121,47
+e line/lanes/60 transport-belt 121,46
+e line/lanes/61 transport-belt 121,45
+e line/lanes/62 transport-belt 121,44
+e line/lanes/63 transport-belt 121,43
+e line/lanes/64 transport-belt 121,42
+e line/lanes/65 transport-belt 122,71
+e line/lanes/66 transport-belt 122,70
+e line/lanes/67 transport-belt 122,69
+e line/lanes/68 transport-belt 122,68
+e line/lanes/69 transport-belt 122,67
+e line/lanes/70 transport-belt 122,66
+e line/lanes/71 transport-belt 122,65
+e line/lanes/72 transport-belt 122,64
+e line/lanes/73 transport-belt 122,63
+e line/lanes/74 transport-belt 122,62
+e line/lanes/75 transport-belt 122,61
+e line/lanes/76 transport-belt 122,60
+e line/lanes/77 transport-belt 122,59
+e line/lanes/78 transport-belt 122,58
+e line/lanes/79 transport-belt 122,57
+e line/lanes/80 transport-belt 122,56
+e line/lanes/81 transport-belt 122,55
+e line/lanes/82 transport-belt 122,54
+e line/lanes/83 transport-belt 122,53
+e line/lanes/84 transport-belt 122,52
+e line/lanes/85 transport-belt 122,51
+e line/lanes/86 transport-belt 122,50
+e line/lanes/87 transport-belt 122,49
+e line/lanes/88 transport-belt 122,48
+e line/lanes/89 transport-belt 122,47
+e line/lanes/90 transport-belt 122,46
+e line/lanes/91 transport-belt 122,45
+e line/lanes/92 transport-belt 122,44
+e line/lanes/93 transport-belt 122,43
+e line/lanes/94 small-electric-pole 116,41
+e line/lanes/95 small-electric-pole 120,41
+e line/lanes/96 inserter 116,42 E
+e line/lanes/97 inserter 120,42 E
+e line/lanes/98 long-handed-inserter 120,43 E
+e line/lanes/99 small-electric-pole 116,44
+e line/lanes/100 small-electric-pole 120,44
+e line/lanes/101 inserter 116,45 E
+e line/lanes/102 inserter 120,45 E
+e line/lanes/103 long-handed-inserter 120,46 E
+e line/lanes/104 small-electric-pole 116,47
+e line/lanes/105 small-electric-pole 120,47
+e line/lanes/106 inserter 116,48 E
+e line/lanes/107 inserter 120,48 E
+e line/lanes/108 long-handed-inserter 120,49 E
+e line/lanes/109 small-electric-pole 116,50
+e line/lanes/110 small-electric-pole 120,50
+e line/lanes/111 inserter 116,51 E
+e line/lanes/112 inserter 120,51 E
+e line/lanes/113 long-handed-inserter 120,52 E
+e line/lanes/114 small-electric-pole 116,53
+e line/lanes/115 small-electric-pole 120,53
+e line/lanes/116 inserter 116,54 E
+e line/lanes/117 inserter 120,54 E
+e line/lanes/118 long-handed-inserter 120,55 E
+e line/lanes/119 small-electric-pole 116,56
+e line/lanes/120 small-electric-pole 120,56
+e line/lanes/121 inserter 116,57 E
+e line/lanes/122 inserter 120,57 E
+e line/lanes/123 long-handed-inserter 120,58 E
+e line/lanes/124 small-electric-pole 116,59
+e line/lanes/125 small-electric-pole 120,59
+e line/lanes/126 inserter 116,60 E
+e line/lanes/127 inserter 120,60 E
+e line/lanes/128 long-handed-inserter 120,61 E
+e line/lanes/129 small-electric-pole 116,62
+e line/lanes/130 small-electric-pole 120,62
+e line/lanes/131 inserter 116,63 E
+e line/lanes/132 inserter 120,63 E
+e line/lanes/133 long-handed-inserter 120,64 E
+e line/lanes/134 small-electric-pole 116,65
+e line/lanes/135 small-electric-pole 120,65
+e line/lanes/136 inserter 116,66 E
+e line/lanes/137 inserter 120,66 E
+e line/lanes/138 long-handed-inserter 120,67 E
+e line/lanes/139 small-electric-pole 116,68
+e line/lanes/140 small-electric-pole 120,68
+e line/lanes/141 inserter 116,69 E
+e line/lanes/142 inserter 120,69 E
+e line/lanes/143 long-handed-inserter 120,70 E
+e line/lanes/144 small-electric-pole 116,71
+e line/lanes/145 small-electric-pole 120,71
+e line/lanes/146 small-electric-pole 116,75
+e line/lanes/147 small-electric-pole 120,75
+e line/lanes/148 small-electric-pole 122,75
+e line/lanes/149 small-electric-pole 126,75
+e line/lanes/150 inserter 120,74 W
+e line/lanes/151 inserter 122,74 E
+e line/lanes/152 inserter 122,73 E
+e line/lanes/153 inserter 117,76 S
+e line/lanes/154 inserter 119,76 S
+e line/lanes/155 inserter 123,76 S
+e line/lanes/156 inserter 125,76 S
+e line/lanes/157 transport-belt 126,77 W
+e line/lanes/158 transport-belt 125,77 W
+e line/lanes/159 transport-belt 124,77 W
+e line/lanes/160 transport-belt 123,77 W
+e line/lanes/161 transport-belt 122,77 W
+e line/lanes/162 transport-belt 121,77 W
+e line/lanes/163 transport-belt 120,77 W
+e line/lanes/164 transport-belt 119,77 W
+e line/lanes/165 transport-belt 118,77 W
+e line/lanes/166 transport-belt 117,77 W
+e line/lanes/167 inserter 115,73 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":460,"first_signal":{"name":"engine-unit","type":"item"}}'
+e line/motor0/m/m assembling-machine-2 118,42 recipe=engine-unit
+e line/motor1/m/m assembling-machine-2 118,45 recipe=engine-unit
+e line/motor2/m/m assembling-machine-2 118,48 recipe=engine-unit
+e line/motor3/m/m assembling-machine-2 118,51 recipe=engine-unit
+e line/motor4/m/m assembling-machine-2 118,54 recipe=engine-unit
+e line/motor5/m/m assembling-machine-2 118,57 recipe=engine-unit
+e line/motor6/m/m assembling-machine-2 118,60 recipe=engine-unit
+e line/motor7/m/m assembling-machine-2 118,63 recipe=engine-unit
+e line/motor8/m/m assembling-machine-2 118,66 recipe=engine-unit
+e line/motor9/m/m assembling-machine-2 118,69 recipe=engine-unit
+e line/pipes/m/m assembling-machine-2 124,74 recipe=pipe

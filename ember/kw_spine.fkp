@@ -1,0 +1,387 @@
+fkp 3 kw_spine
+inst bank stack origin 108,80 rot 0
+inst bank/0 module origin 108,80 rot 0 box 0,0,0,3
+inst bank/0/w literal origin 108,80 rot 0
+inst bank/1 module origin 109,80 rot 0 box 0,0,0,3
+inst bank/1/w literal origin 109,80 rot 0
+inst bank/2 module origin 110,80 rot 0 box 0,0,0,3
+inst bank/2/w literal origin 110,80 rot 0
+inst bank/3 module origin 111,80 rot 0 box 0,0,0,3
+inst bank/3/w literal origin 111,80 rot 0
+inst bank/4 module origin 112,80 rot 0 box 0,0,0,3
+inst bank/4/w literal origin 112,80 rot 0
+inst bank/5 module origin 113,80 rot 0 box 0,0,0,3
+inst bank/5/w literal origin 113,80 rot 0
+inst bank/6 module origin 114,80 rot 0 box 0,0,0,3
+inst bank/6/w literal origin 114,80 rot 0
+inst bank/7 module origin 115,80 rot 0 box 0,0,0,3
+inst bank/7/w literal origin 115,80 rot 0
+inst bank/8 module origin 116,80 rot 0 box 0,0,0,3
+inst bank/8/w literal origin 116,80 rot 0
+inst bank/9 module origin 117,80 rot 0 box 0,0,0,3
+inst bank/9/w literal origin 117,80 rot 0
+inst bank/10 module origin 118,80 rot 0 box 0,0,0,3
+inst bank/10/w literal origin 118,80 rot 0
+inst bank/11 module origin 119,80 rot 0 box 0,0,0,3
+inst bank/11/w literal origin 119,80 rot 0
+inst bank/12 module origin 120,80 rot 0 box 0,0,0,3
+inst bank/12/w literal origin 120,80 rot 0
+inst bank/13 module origin 121,80 rot 0 box 0,0,0,3
+inst bank/13/w literal origin 121,80 rot 0
+inst bank/14 module origin 122,80 rot 0 box 0,0,0,3
+inst bank/14/w literal origin 122,80 rot 0
+inst bank/15 module origin 123,80 rot 0 box 0,0,0,3
+inst bank/15/w literal origin 123,80 rot 0
+inst bank/16 module origin 124,80 rot 0 box 0,0,0,3
+inst bank/16/w literal origin 124,80 rot 0
+inst bank/17 module origin 125,80 rot 0 box 0,0,0,3
+inst bank/17/w literal origin 125,80 rot 0
+inst bank/18 module origin 126,80 rot 0 box 0,0,0,3
+inst bank/18/w literal origin 126,80 rot 0
+inst bank/19 module origin 127,80 rot 0 box 0,0,0,3
+inst bank/19/w literal origin 127,80 rot 0
+inst bank/20 module origin 128,80 rot 0 box 0,0,0,3
+inst bank/20/w literal origin 128,80 rot 0
+inst bank/21 module origin 129,80 rot 0 box 0,0,0,3
+inst bank/21/w literal origin 129,80 rot 0
+inst bank/22 module origin 130,80 rot 0 box 0,0,0,3
+inst bank/22/w literal origin 130,80 rot 0
+inst bank/23 module origin 131,80 rot 0 box 0,0,0,3
+inst bank/23/w literal origin 131,80 rot 0
+inst divide literal origin 90,58 rot 0
+net bank/0/a
+net bank/0/b
+net bank/0/c
+net bank/0/d
+net bank/1/a
+net bank/1/b
+net bank/1/c
+net bank/1/d
+net bank/2/a
+net bank/2/b
+net bank/2/c
+net bank/2/d
+net bank/3/a
+net bank/3/b
+net bank/3/c
+net bank/3/d
+net bank/4/a
+net bank/4/b
+net bank/4/c
+net bank/4/d
+net bank/5/a
+net bank/5/b
+net bank/5/c
+net bank/5/d
+net bank/6/a
+net bank/6/b
+net bank/6/c
+net bank/6/d
+net bank/7/a
+net bank/7/b
+net bank/7/c
+net bank/7/d
+net bank/8/a
+net bank/8/b
+net bank/8/c
+net bank/8/d
+net bank/9/a
+net bank/9/b
+net bank/9/c
+net bank/9/d
+net bank/10/a
+net bank/10/b
+net bank/10/c
+net bank/10/d
+net bank/11/a
+net bank/11/b
+net bank/11/c
+net bank/11/d
+net bank/12/a
+net bank/12/b
+net bank/12/c
+net bank/12/d
+net bank/13/a
+net bank/13/b
+net bank/13/c
+net bank/13/d
+net bank/14/a
+net bank/14/b
+net bank/14/c
+net bank/14/d
+net bank/15/a
+net bank/15/b
+net bank/15/c
+net bank/15/d
+net bank/16/a
+net bank/16/b
+net bank/16/c
+net bank/16/d
+net bank/17/a
+net bank/17/b
+net bank/17/c
+net bank/17/d
+net bank/18/a
+net bank/18/b
+net bank/18/c
+net bank/18/d
+net bank/19/a
+net bank/19/b
+net bank/19/c
+net bank/19/d
+net bank/20/a
+net bank/20/b
+net bank/20/c
+net bank/20/d
+net bank/21/a
+net bank/21/b
+net bank/21/c
+net bank/21/d
+net bank/22/a
+net bank/22/b
+net bank/22/c
+net bank/22/d
+net bank/23/a
+net bank/23/b
+net bank/23/c
+net bank/23/d
+net bank/mate0.0
+net bank/mate0.1
+net bank/mate0.2
+net bank/mate0.3
+net bank/mate0.4
+net bank/mate0.5
+net bank/mate0.6
+net bank/mate0.7
+net bank/mate0.8
+net bank/mate0.9
+net bank/mate0.10
+net bank/mate0.11
+net bank/mate0.12
+net bank/mate0.13
+net bank/mate0.14
+net bank/mate0.15
+net bank/mate0.16
+net bank/mate0.17
+net bank/mate0.18
+net bank/mate0.19
+net bank/mate0.20
+net bank/mate0.21
+net bank/mate0.22
+net bank/mate1.0
+net bank/mate1.1
+net bank/mate1.2
+net bank/mate1.3
+net bank/mate1.4
+net bank/mate1.5
+net bank/mate1.6
+net bank/mate1.7
+net bank/mate1.8
+net bank/mate1.9
+net bank/mate1.10
+net bank/mate1.11
+net bank/mate1.12
+net bank/mate1.13
+net bank/mate1.14
+net bank/mate1.15
+net bank/mate1.16
+net bank/mate1.17
+net bank/mate1.18
+net bank/mate1.19
+net bank/mate1.20
+net bank/mate1.21
+net bank/mate1.22
+net bank/mate2.0
+net bank/mate2.1
+net bank/mate2.2
+net bank/mate2.3
+net bank/mate2.4
+net bank/mate2.5
+net bank/mate2.6
+net bank/mate2.7
+net bank/mate2.8
+net bank/mate2.9
+net bank/mate2.10
+net bank/mate2.11
+net bank/mate2.12
+net bank/mate2.13
+net bank/mate2.14
+net bank/mate2.15
+net bank/mate2.16
+net bank/mate2.17
+net bank/mate2.18
+net bank/mate2.19
+net bank/mate2.20
+net bank/mate2.21
+net bank/mate2.22
+net bank/mate3.0
+net bank/mate3.1
+net bank/mate3.2
+net bank/mate3.3
+net bank/mate3.4
+net bank/mate3.5
+net bank/mate3.6
+net bank/mate3.7
+net bank/mate3.8
+net bank/mate3.9
+net bank/mate3.10
+net bank/mate3.11
+net bank/mate3.12
+net bank/mate3.13
+net bank/mate3.14
+net bank/mate3.15
+net bank/mate3.16
+net bank/mate3.17
+net bank/mate3.18
+net bank/mate3.19
+net bank/mate3.20
+net bank/mate3.21
+net bank/mate3.22
+w 0 copper divide/42 divide/43
+w 0 copper divide/43 divide/44
+w 0 copper divide/44 divide/45
+w 0 copper divide/45 divide/46
+w 0 copper divide/46 divide/47
+e bank/0/w/1 transport-belt 108,80 E
+e bank/0/w/2 transport-belt 108,81 E
+e bank/0/w/3 transport-belt 108,82 E
+e bank/0/w/4 transport-belt 108,83 E
+e bank/1/w/1 transport-belt 109,80 E
+e bank/1/w/2 transport-belt 109,81 E
+e bank/1/w/3 transport-belt 109,82 E
+e bank/1/w/4 transport-belt 109,83 E
+e bank/2/w/1 transport-belt 110,80 E
+e bank/2/w/2 transport-belt 110,81 E
+e bank/2/w/3 transport-belt 110,82 E
+e bank/2/w/4 transport-belt 110,83 E
+e bank/3/w/1 transport-belt 111,80 E
+e bank/3/w/2 transport-belt 111,81 E
+e bank/3/w/3 transport-belt 111,82 E
+e bank/3/w/4 transport-belt 111,83 E
+e bank/4/w/1 transport-belt 112,80 E
+e bank/4/w/2 transport-belt 112,81 E
+e bank/4/w/3 transport-belt 112,82 E
+e bank/4/w/4 transport-belt 112,83 E
+e bank/5/w/1 transport-belt 113,80 E
+e bank/5/w/2 transport-belt 113,81 E
+e bank/5/w/3 transport-belt 113,82 E
+e bank/5/w/4 transport-belt 113,83 E
+e bank/6/w/1 transport-belt 114,80 E
+e bank/6/w/2 transport-belt 114,81 E
+e bank/6/w/3 transport-belt 114,82 E
+e bank/6/w/4 transport-belt 114,83 E
+e bank/7/w/1 transport-belt 115,80 E
+e bank/7/w/2 transport-belt 115,81 E
+e bank/7/w/3 transport-belt 115,82 E
+e bank/7/w/4 transport-belt 115,83 E
+e bank/8/w/1 transport-belt 116,80 E
+e bank/8/w/2 transport-belt 116,81 E
+e bank/8/w/3 transport-belt 116,82 E
+e bank/8/w/4 transport-belt 116,83 E
+e bank/9/w/1 transport-belt 117,80 E
+e bank/9/w/2 transport-belt 117,81 E
+e bank/9/w/3 transport-belt 117,82 E
+e bank/9/w/4 transport-belt 117,83 E
+e bank/10/w/1 transport-belt 118,80 E
+e bank/10/w/2 transport-belt 118,81 E
+e bank/10/w/3 transport-belt 118,82 E
+e bank/10/w/4 transport-belt 118,83 E
+e bank/11/w/1 transport-belt 119,80 E
+e bank/11/w/2 transport-belt 119,81 E
+e bank/11/w/3 transport-belt 119,82 E
+e bank/11/w/4 transport-belt 119,83 E
+e bank/12/w/1 transport-belt 120,80 E
+e bank/12/w/2 transport-belt 120,81 E
+e bank/12/w/3 transport-belt 120,82 E
+e bank/12/w/4 transport-belt 120,83 E
+e bank/13/w/1 transport-belt 121,80 E
+e bank/13/w/2 transport-belt 121,81 E
+e bank/13/w/3 transport-belt 121,82 E
+e bank/13/w/4 transport-belt 121,83 E
+e bank/14/w/1 transport-belt 122,80 E
+e bank/14/w/2 transport-belt 122,81 E
+e bank/14/w/3 transport-belt 122,82 E
+e bank/14/w/4 transport-belt 122,83 E
+e bank/15/w/1 transport-belt 123,80 E
+e bank/15/w/2 transport-belt 123,81 E
+e bank/15/w/3 transport-belt 123,82 E
+e bank/15/w/4 transport-belt 123,83 E
+e bank/16/w/1 transport-belt 124,80 E
+e bank/16/w/2 transport-belt 124,81 E
+e bank/16/w/3 transport-belt 124,82 E
+e bank/16/w/4 transport-belt 124,83 E
+e bank/17/w/1 transport-belt 125,80 E
+e bank/17/w/2 transport-belt 125,81 E
+e bank/17/w/3 transport-belt 125,82 E
+e bank/17/w/4 transport-belt 125,83 E
+e bank/18/w/1 transport-belt 126,80 E
+e bank/18/w/2 transport-belt 126,81 E
+e bank/18/w/3 transport-belt 126,82 E
+e bank/18/w/4 transport-belt 126,83 E
+e bank/19/w/1 transport-belt 127,80 E
+e bank/19/w/2 transport-belt 127,81 E
+e bank/19/w/3 transport-belt 127,82 E
+e bank/19/w/4 transport-belt 127,83 E
+e bank/20/w/1 transport-belt 128,80 E
+e bank/20/w/2 transport-belt 128,81 E
+e bank/20/w/3 transport-belt 128,82 E
+e bank/20/w/4 transport-belt 128,83 E
+e bank/21/w/1 transport-belt 129,80 E
+e bank/21/w/2 transport-belt 129,81 E
+e bank/21/w/3 transport-belt 129,82 E
+e bank/21/w/4 transport-belt 129,83 E
+e bank/22/w/1 transport-belt 130,80 E
+e bank/22/w/2 transport-belt 130,81 E
+e bank/22/w/3 transport-belt 130,82 E
+e bank/22/w/4 transport-belt 130,83 E
+e bank/23/w/1 transport-belt 131,80 E
+e bank/23/w/2 transport-belt 131,81 E
+e bank/23/w/3 transport-belt 131,82 E
+e bank/23/w/4 transport-belt 131,83 E
+e divide/1 splitter 90,58 S
+e divide/2 splitter 105,81 S
+e divide/3 transport-belt 106,82 E
+e divide/4 splitter 107,81 E
+e divide/5 splitter 107,83 E
+e divide/6 transport-belt 91,59 E
+e divide/7 transport-belt 92,59 E
+e divide/8 transport-belt 93,59 E
+e divide/9 transport-belt 94,59 E
+e divide/10 transport-belt 95,59 E
+e divide/11 transport-belt 96,59 E
+e divide/12 transport-belt 97,59 E
+e divide/13 transport-belt 98,59 E
+e divide/14 transport-belt 99,59 E
+e divide/15 transport-belt 100,59 E
+e divide/16 transport-belt 101,59 S
+e divide/17 transport-belt 101,60 S
+e divide/18 transport-belt 101,61 S
+e divide/19 transport-belt 101,62 S
+e divide/20 transport-belt 101,63 S
+e divide/21 transport-belt 101,64 S
+e divide/22 transport-belt 101,65 S
+e divide/23 transport-belt 101,66 S
+e divide/24 transport-belt 101,67 S
+e divide/25 transport-belt 101,68 S
+e divide/26 transport-belt 101,69 S
+e divide/27 transport-belt 101,70 S
+e divide/28 transport-belt 101,71 S
+e divide/29 transport-belt 101,72 S
+e divide/30 transport-belt 101,73 S
+e divide/31 transport-belt 101,74 S
+e divide/32 transport-belt 101,75 S
+e divide/33 transport-belt 101,76 S
+e divide/34 transport-belt 101,77 S
+e divide/35 transport-belt 101,78 S
+e divide/36 transport-belt 101,79 S
+e divide/37 transport-belt 101,80 E
+e divide/38 transport-belt 102,80 E
+e divide/39 transport-belt 103,80 E
+e divide/40 underground-belt 104,80 E ug=in
+e divide/41 underground-belt 106,80 E ug=out
+e divide/42 small-electric-pole 102,78
+e divide/43 small-electric-pole 108,78
+e divide/44 small-electric-pole 114,78
+e divide/45 small-electric-pole 120,78
+e divide/46 small-electric-pole 126,78
+e divide/47 small-electric-pole 126,85

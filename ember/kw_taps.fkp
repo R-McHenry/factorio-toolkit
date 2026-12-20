@@ -1,0 +1,40 @@
+fkp 3 kw_taps
+inst feeds literal origin 115,42 rot 0
+e feeds/1 splitter 133,49 S
+e feeds/2 underground-belt 133,50 W ug=in
+e feeds/3 underground-belt 131,50 W ug=out
+e feeds/4 transport-belt 130,50 W
+e feeds/5 transport-belt 129,50 W
+e feeds/6 transport-belt 128,50 W
+e feeds/7 transport-belt 127,50 S
+e feeds/8 transport-belt 127,51 S
+e feeds/9 transport-belt 127,52 S
+e feeds/10 transport-belt 127,53 S
+e feeds/11 transport-belt 127,54 S
+e feeds/12 transport-belt 127,55 S
+e feeds/13 transport-belt 127,56 S
+e feeds/14 transport-belt 127,57 S
+e feeds/15 transport-belt 127,58 S
+e feeds/16 transport-belt 127,59 S
+e feeds/17 transport-belt 127,60 S
+e feeds/18 transport-belt 127,61 S
+e feeds/19 transport-belt 127,62 S
+e feeds/20 transport-belt 127,63 S
+e feeds/21 transport-belt 127,64 S
+e feeds/22 transport-belt 127,65 S
+e feeds/23 transport-belt 127,66 S
+e feeds/24 transport-belt 127,67 S
+e feeds/25 transport-belt 127,68 S
+e feeds/26 transport-belt 127,69 S
+e feeds/27 transport-belt 127,70 S
+e feeds/28 transport-belt 127,71 W
+e feeds/29 transport-belt 126,71 W
+e feeds/30 transport-belt 125,71 W
+e feeds/31 transport-belt 124,71 W
+e feeds/32 transport-belt 123,71 W
+e feeds/33 splitter 128,80 E
+e feeds/34 transport-belt 129,79
+e feeds/35 transport-belt 129,78
+e feeds/36 transport-belt 129,77 W
+e feeds/37 transport-belt 128,77 W
+e feeds/38 transport-belt 127,77 W

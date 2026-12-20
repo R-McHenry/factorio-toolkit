@@ -1,0 +1,5 @@
+fkp 3 kw_firstore
+inst stock literal origin 0,0 rot 0
+e stock/1 transport-belt 261,-54 S
+e stock/2 transport-belt 261,-53 W
+e stock/3 transport-belt 90,31 S

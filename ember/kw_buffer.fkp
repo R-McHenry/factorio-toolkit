@@ -1,0 +1,6 @@
+fkp 3 kw_buffer
+inst reserve literal origin 98,62 rot 0
+e reserve/1 small-electric-pole 99,63
+e reserve/2 storage-chest 99,62
+e reserve/3 inserter 98,62 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":35,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e reserve/4 inserter 100,62 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'

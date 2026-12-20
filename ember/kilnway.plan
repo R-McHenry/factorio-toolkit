@@ -174,7 +174,7 @@ from steady50_ninety
   decon -48,49,-48,49
   decon -46,49,-46,49
   at +30s
-  stockiron: paste surgeiron.fkp @0,0 ghosts
+  stockiron: paste kw_ironbin.fkp @0,0 ghosts
   wire @-50,51 small-electric-pole @-47,51 small-electric-pole copper
 ]
 [
@@ -247,24 +247,17 @@ from steady50_ninety
   carry advanced-circuit 5 in @-4,2
   at 111m
   recipe @-4,2 assembling-machine-1 long-handed-inserter
-  carry inserter 20 in @-4,2
-  carry iron-plate 20 in @-4,2
-  carry iron-gear-wheel 20 in @-4,2
-  at 117m
-  recipe @-4,2 assembling-machine-1 splitter
-  carry iron-plate 35 in @-4,2
-  carry electronic-circuit 35 in @-4,2
-  carry transport-belt 28 in @-4,2
-  at 120m40s
-  recipe @-4,2 assembling-machine-1 underground-belt
-  carry iron-plate 100 in @-4,2
-  carry transport-belt 50 in @-4,2
-  at +120s
-  at 123m
+  carry inserter 32 in @-4,2
+  carry iron-plate 32 in @-4,2
+  carry iron-gear-wheel 32 in @-4,2
+  at 115m
+  recipe @-4,2 assembling-machine-1 steel-chest
+  carry steel-plate 64 in @-4,2
+  when have steel-chest >= 8
   recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 1 in @-4,2
-  carry electronic-circuit 3 in @-4,2
-  carry advanced-circuit 1 in @-4,2
+  carry steel-chest 8 in @-4,2
+  carry electronic-circuit 24 in @-4,2
+  carry advanced-circuit 8 in @-4,2
   at 126m
   recipe @-4,2 assembling-machine-1 steel-chest
   carry steel-plate 40 in @-4,2
@@ -310,7 +303,7 @@ from steady50_ninety
   at +35s
   auto: paste kw_auto.fkp @0,0 ghosts strict
   when built auto
-  request @-1,-1 requester-chest iron-plate=40 advanced-circuit=45 steel-plate=45 iron-gear-wheel=45
+  request @-1,-1 requester-chest iron-plate=80 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
   request @-5,-1 requester-chest stone-brick=30 steel-plate=18
 ]
 [
@@ -333,7 +326,7 @@ from steady50_ninety
   at +30s
   carry iron-plate 60 in @28,32
   at 109m25s
-  carry iron-plate 50 in @28,32
+  carry iron-gear-wheel 40 in @28,32
   at 111m
   carry electronic-circuit 30 in @28,32
   game --file spider.lua go 22,-212 19,-240 25,-70 14,4
@@ -345,7 +338,7 @@ from steady50_ninety
   carry coal 40 in @12,-17
   at 120m
   carry coal 40 in @12,-17
-  carry iron-plate 80 in @28,32
+  carry iron-gear-wheel 50 in @28,32
   carry electronic-circuit 24 in @28,32
   at 123m
   carry coal 40 in @12,-17
@@ -401,7 +394,7 @@ from steady50_ninety
   wire @210,-7 small-electric-pole @215,-11 small-electric-pole copper
   wire @215,-11 small-electric-pole @220,-15 small-electric-pole copper
   wire @220,-15 small-electric-pole @225,-19 small-electric-pole copper
-  east3: paste gt_east3.fkp @0,0 ghosts strict
+  east3: paste kw_east.fkp @0,0 ghosts strict
   wire @225,-19 small-electric-pole @231,-19 small-electric-pole copper
   wire @231,-19 small-electric-pole @237,-19 small-electric-pole copper
   wire @237,-19 small-electric-pole @243,-19 small-electric-pole copper
@@ -413,6 +406,8 @@ from steady50_ninety
 ]
 [
   when built bridge and done east3 and research advanced-material-processing
+  # The mill alone draws 48 inserters. Reserve the workshop arms first.
+  when built auto
   feed: paste kilnway_head.fkp @0,0 ghosts strict
   mill: paste kilnway_iron.fkp @0,0 ghosts strict
   wire @86,34 small-electric-pole @89,34 small-electric-pole copper
@@ -475,7 +470,7 @@ from steady50_ninety
 ]
 [
   when done feed
-  shopGrid: paste kw_grid.fkp @0,0 ghosts strict
+  shopGrid: paste kw_poles.fkp @0,0 ghosts strict
   wire @86,56 small-electric-pole @87,62 small-electric-pole copper
   wire @87,62 small-electric-pole @87,68 small-electric-pole copper
   wire @87,68 small-electric-pole @87,72 small-electric-pole copper
@@ -493,7 +488,7 @@ from steady50_ninety
 
 # Northern copper, metal bus and workshop expansions
 [
-  when arrived kit-spider and built reach and done eastOre
+  when built minePort and done eastOre
   n1: paste reachn1.fkp @0,0 ghosts strict
   wire @25,-29 small-electric-pole @25,-35 small-electric-pole copper
   wire @25,-35 small-electric-pole @25,-41 small-electric-pole copper
@@ -533,19 +528,19 @@ from steady50_ninety
   wire @22,-216 small-electric-pole @27,-216 small-electric-pole copper
 ]
 [
-  when done northpit and done feed
+  when done feed
   oreline: paste kilnway_intake.fkp @0,0 ghosts strict
   cuMill: paste kilnway_copper.fkp @0,0 ghosts strict
   wire @94,42 small-electric-pole @98,42 small-electric-pole copper
   wire @98,42 small-electric-pole @101,42 small-electric-pole copper
 ]
 [
-  when done cuMill and done shop
+  when done shop and done feed
   loop: paste kw_loop.fkp @0,0 ghosts strict
 ]
 [
   when done shop and done loop
-  bus: paste kilnway_bus.fkp @0,0 ghosts strict
+  bus: paste kw_spine.fkp @0,0 ghosts strict
   wire @96,79 small-electric-pole @102,78 small-electric-pole copper
   wire @126,78 small-electric-pole @126,85 small-electric-pole copper
 ]
@@ -568,7 +563,7 @@ from steady50_ninety
 ]
 [
   when done bus
-  steelrow: paste kilnway_steel.fkp @0,0 ghosts strict
+  steelrow: paste kw_alloy.fkp @0,0 ghosts strict
   refineryshop: paste kilnway_oil.fkp @0,0 ghosts strict
   wire @127,21 small-electric-pole @130,27 small-electric-pole copper
   wire @135,48 small-electric-pole @135,53 small-electric-pole copper
@@ -590,7 +585,7 @@ from steady50_ninety
 # Southeast crude. Three ports share the bus network.
 [
   when done bus
-  south: paste kw_reach.fkp @0,0 ghosts strict
+  south: paste kw_south.fkp @0,0 ghosts strict
   wire @126,85 small-electric-pole @131,90 small-electric-pole copper
   wire @131,90 small-electric-pole @136,95 small-electric-pole copper
   wire @136,95 small-electric-pole @141,100 small-electric-pole copper
@@ -640,6 +635,8 @@ from steady50_ninety
 [
   at 100m
   game --file deltastats.lua
+  at 104m55s
+  game --file kw_workshop.lua
   at 110m
   game --file deltastats.lua
   at 120m
@@ -741,6 +738,141 @@ from steady50_ninety
   at 118m55s
   game --file kw_workshop.lua
   game --file deltastats.lua
+]
+# Feed both sides of the copper trunk. Leave the first six drills independent.
+[
+  when done northpit and done bus
+  extraCu: paste kw_north.fkp @0,0 ghosts strict
+  wire @22,-216 small-electric-pole @18,-216 small-electric-pole copper
+  wire @27,-216 small-electric-pole @30,-216 small-electric-pole copper
+  wire @25,-208 small-electric-pole @28,-208 small-electric-pole copper
+]
+[
+  when done bus
+  bins: paste kw_buffer.fkp @0,0 ghosts strict
+  wire @96,63 small-electric-pole @99,63 small-electric-pole copper
+]
+[
+  at 105m10s
+  game --file kw_flow.lua
+  at 111m55s
+  game --file kw_flow.lua
+  at 115m55s
+  game --file kw_flow.lua
+  at 119m55s
+  game --file kw_flow.lua
+  at 122m55s
+  game --file kw_flow.lua
+  at 125m55s
+  game --file kw_flow.lua
+  at 129m55s
+  game --file kw_flow.lua
+  at 134m55s
+  game --file kw_flow.lua
+]
+# Raise the port input rate while the new robot network branches.
+[
+  when built auto
+  upgrade @-1,0 inserter fast-inserter
+  at 106m
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+  at +105s
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+  at +105s
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+  at +105s
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+  at +105s
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+  at +105s
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+  at +105s
+  when have steel-plate >= 45
+  carry steel-plate 45 in @0,2
+]
+# Only the port order is serialized. All belt corridors remain independent.
+[
+  when done east3
+  minePort: paste kw_port.fkp @270,-22 ghosts strict
+  when built minePort
+  shopPort: paste kw_port.fkp @87,86 ghosts strict
+  busPort: paste kw_port.fkp @129,86 ghosts strict
+  steelPort: paste kw_port.fkp @152,50 ghosts strict
+]
+[
+  when built busPort and done south
+  shore: paste kw_port.fkp @174,134 ghosts strict
+  halfway: paste kw_port.fkp @174,182 ghosts strict
+  wellPorts: paste kw_port.fkp @174,229 ghosts strict
+]
+[
+  at 111m
+  carry electronic-circuit 18 in @24,32
+  at 114m
+  carry iron-plate 80 in @20,32
+  at 117m
+  carry iron-gear-wheel 40 in @28,32
+]
+# Engine rib. The two occupied bus tiles become splitter inputs.
+[
+  when built bus and built refineryshop and built shopPort
+  decon 134,49,134,49
+  decon 128,80,128,80
+  at +30s
+  engineFeed: paste kw_taps.fkp @0,0 ghosts strict
+]
+[
+  when done engineFeed
+  motorsLine: paste kw_motor.fkp @0,0 ghosts strict
+  wire @114,78 small-electric-pole @116,75 small-electric-pole copper
+]
+# Coal and petroleum stay local to the plastic plant.
+[
+  when built shopPort and done header
+  coalPit: paste kw_polyfeed.fkp @0,0 ghosts strict
+  wire @45,51 medium-electric-pole @43,56 small-electric-pole copper
+  wire @87,83 small-electric-pole @87,90 small-electric-pole copper
+]
+[
+  when done coalPit and done distill
+  plastic: paste kw_poly.fkp @0,0 ghosts strict
+  wire @94,98 small-electric-pole @96,97 small-electric-pole copper
+]
+# Reassert after the construction bots have finished replacing the old machines.
+[
+  at 112m
+  recipe @22,53 assembling-machine-2 splitter
+  recipe @22,56 assembling-machine-2 underground-belt
+  carry transport-belt 32 in @22,53
+  carry iron-plate 40 in @22,53
+  carry electronic-circuit 40 in @22,53
+]
+[
+  at 112m
+  request @7,-1 requester-chest iron-plate=60 copper-cable=80 copper-plate=30
+  carry iron-plate 80 in @8,-4
+  at 116m
+  carry electronic-circuit 32 in @28,32
+]
+[
+  at 120m
+  decon 261,-54,261,-53
+  decon 90,31,91,31
+  at +10s
+  bypass: paste kw_firstore.fkp @0,0 ghosts force
+]
+[
+  at 120m
+  carry wood 42 in @4,-4
+  carry copper-cable 42 in @4,-4
+  at +20s
+  carry splitter 2 out @22,53
 ]
 )
 end 135m

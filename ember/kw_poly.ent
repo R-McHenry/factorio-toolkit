@@ -1,0 +1,59 @@
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+pipe 6,0
+pipe 7,0
+pipe 8,0
+pipe 9,0
+pipe 10,0
+pipe 11,0
+pipe 12,0
+pipe 13,0
+pipe 14,0
+pipe 15,0
+pipe 16,0
+pipe 16,1
+pipe 16,2
+pipe 16,3
+pipe 16,4
+pipe 16,5
+pipe 17,5
+pipe 18,5
+transport-belt 0,5 E
+transport-belt 1,5 E
+transport-belt 2,5 E
+transport-belt 3,5 E
+transport-belt 4,5 E
+transport-belt 5,5 E
+transport-belt 6,5 E
+transport-belt 7,5 E
+transport-belt 8,5 E
+transport-belt 9,5 E
+transport-belt 10,5 E
+transport-belt 0,6 W
+transport-belt 1,6 W
+transport-belt 2,6 W
+transport-belt 3,6 W
+transport-belt 4,6 W
+transport-belt 5,6 W
+transport-belt 6,6 W
+transport-belt 7,6 W
+transport-belt 8,6 W
+transport-belt 9,6 W
+transport-belt 10,6 W
+transport-belt 11,6 W
+inserter 2,4 S
+long-handed-inserter 1,4 N
+long-handed-inserter 3,4 N
+inserter 6,4 S
+long-handed-inserter 5,4 N
+long-handed-inserter 7,4 N
+inserter 10,4 S
+long-handed-inserter 9,4 N
+long-handed-inserter 11,4 N
+small-electric-pole 0,3
+small-electric-pole 4,3
+small-electric-pole 8,3
+small-electric-pole 12,3
