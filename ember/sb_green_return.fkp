@@ -1,0 +1,93 @@
+fkp 3 sb_green_return
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 146,74 E
+e parts/2 inserter 146,80 E
+e parts/3 transport-belt 143,80 W
+e parts/4 transport-belt 144,80 W
+e parts/5 transport-belt 145,80 W
+e parts/6 underground-belt 145,74 W ug=in
+e parts/7 underground-belt 143,74 W ug=out
+e parts/8 transport-belt 142,68
+e parts/9 transport-belt 142,69
+e parts/10 transport-belt 142,70
+e parts/11 transport-belt 142,71
+e parts/12 transport-belt 142,72
+e parts/13 transport-belt 142,73
+e parts/14 transport-belt 142,74
+e parts/15 transport-belt 142,75
+e parts/16 transport-belt 142,76
+e parts/17 transport-belt 142,77
+e parts/18 transport-belt 142,78
+e parts/19 transport-belt 142,79
+e parts/20 transport-belt 142,80
+e parts/21 underground-belt 142,67 ug=in
+e parts/22 underground-belt 142,62 ug=out
+e parts/23 underground-belt 142,61 ug=in
+e parts/24 underground-belt 142,58 ug=out
+e parts/25 transport-belt 142,56
+e parts/26 transport-belt 142,57
+e parts/27 transport-belt 142,55 E
+e parts/28 transport-belt 143,55 E
+e parts/29 transport-belt 144,55 E
+e parts/30 transport-belt 145,55 E
+e parts/31 transport-belt 146,55 E
+e parts/32 transport-belt 147,55 E
+e parts/33 transport-belt 148,55 E
+e parts/34 transport-belt 149,55 E
+e parts/35 transport-belt 150,55 E
+e parts/36 transport-belt 151,55 E
+e parts/37 transport-belt 152,55 E
+e parts/38 transport-belt 153,55 E
+e parts/39 transport-belt 154,55 E
+e parts/40 transport-belt 155,55 E
+e parts/41 transport-belt 156,55 E
+e parts/42 transport-belt 157,55 E
+e parts/43 transport-belt 158,55 E
+e parts/44 transport-belt 159,55 E
+e parts/45 transport-belt 160,55 E
+e parts/46 transport-belt 161,55 E
+e parts/47 transport-belt 162,55 E
+e parts/48 transport-belt 163,55 E
+e parts/49 transport-belt 164,55 E
+e parts/50 transport-belt 165,55 E
+e parts/51 transport-belt 166,55 E
+e parts/52 transport-belt 167,55 E
+e parts/53 transport-belt 168,55 E
+e parts/54 transport-belt 169,55 E
+e parts/55 transport-belt 170,55 E
+e parts/56 transport-belt 171,55 E
+e parts/57 transport-belt 172,55 E
+e parts/58 transport-belt 173,55 E
+e parts/59 transport-belt 174,55 E
+e parts/60 transport-belt 175,55 E
+e parts/61 transport-belt 176,55 E
+e parts/62 transport-belt 177,55 E
+e parts/63 transport-belt 178,55 E
+e parts/64 transport-belt 179,55 E
+e parts/65 transport-belt 180,55 E
+e parts/66 transport-belt 181,55 E
+e parts/67 transport-belt 182,55 E
+e parts/68 transport-belt 183,55 E
+e parts/69 transport-belt 184,55 E
+e parts/70 transport-belt 185,55 E
+e parts/71 transport-belt 186,55 E
+e parts/72 transport-belt 187,55 E
+e parts/73 transport-belt 188,55 E
+e parts/74 transport-belt 189,55 E
+e parts/75 transport-belt 190,55 E
+e parts/76 transport-belt 191,55 E
+e parts/77 transport-belt 192,55 E
+e parts/78 transport-belt 193,55 E
+e parts/79 transport-belt 194,55 E
+e parts/80 transport-belt 195,55 E
+e parts/81 transport-belt 196,55 E
+e parts/82 transport-belt 197,55 E
+e parts/83 transport-belt 198,55 E
+e parts/84 transport-belt 199,55 E
+e parts/85 transport-belt 200,55 E
+e parts/86 transport-belt 201,55 E
+e parts/87 transport-belt 202,55 E
+e parts/88 transport-belt 203,55 E
+e parts/89 transport-belt 204,55 E
+e parts/90 transport-belt 205,55 E
+e parts/91 transport-belt 206,55 E

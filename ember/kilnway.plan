@@ -753,6 +753,15 @@ from steady50_ninety
   motorsLine: paste sb_engines.fkp @0,0 ghosts strict
   wire @162,67 small-electric-pole @161,70 small-electric-pole copper
 ]
+# Export from local buffers as soon as the corresponding shop is ordered.
+[
+  when done circuits and done extension
+  greenReturn: paste sb_green_return.fkp @0,0 ghosts strict
+]
+[
+  when done motorsLine and done extension
+  motorReturn: paste sb_motor_return.fkp @0,0 ghosts strict
+]
 # Coal and petroleum stay local to the plastic plant.
 [
   when built shopPort and done header

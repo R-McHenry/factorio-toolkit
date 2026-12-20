@@ -5,7 +5,7 @@ import re
 from fk.api import Catalog, read_layout
 from spine_build import BAYS, ROWS
 
-def verify():
+def verify(expansion=False):
     plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
     names='gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly kw_polyfeed'.split()
@@ -37,6 +37,9 @@ def verify():
     for name in names:
         if name+'.fkp' not in plan:raise ValueError(name)
         add(name,read_layout(name+'.fkp'))
+    if expansion and 'sb_second' not in names:
+        add('sb_second',read_layout('sb_second.fkp'))
+        wires.append(((123,39),(129,38)))
     for x,y in ports:
         if x<210:add('relay',read_layout('kw_port.fkp'),x,y)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',plan):
@@ -106,7 +109,27 @@ def verify():
                 if cells[p][0]!='sb_'+name:raise ValueError(('input',p))
                 checked.add(x)
     if checked!=set(inputs):raise ValueError(checked)
+    for x in range(142,end+1):
+        if (x,53) in cells:raise ValueError(('chemical reserve',x,53))
+    for x,y,start in [(142,55,80),(174,57,71)]:
+        for k in range(x,end+1):direction((k,y),4)
+        for k in [*range(y+1,59),61,62,*range(67,start+1)]:direction((x,k),0)
+        for k in (67,62,61,58):
+            assert cells[x,k][4]['ug']==('in' if k in (67,61) else 'out')
+    for x,y,d in [(146,74,4),(146,80,4),(173,71,12)]:
+        assert cells[x,y][1:4]==('inserter',(x,y),d)
+        assert cells[x+(1 if d==4 else -1),y][1]=='storage-chest'
+    for x in [143,144,145]:direction((x,80),12)
+    for x in [143,145]:direction((x,74),12)
+    assert cells[145,74][4]['ug']=='in' and cells[143,74][4]['ug']=='out'
+    if expansion:
+        for x in range(133,end+1):direction((x,59),4)
+        assert cells[139,60][1]=='splitter'
+        for y in range(34,59):direction((133,y),8)
+        assert sum(r[0]=='sb_second' and r[1]=='steel-furnace' for r in parts)==24
     print('Corridor',116,end,'through rows',len(ROWS),'branch paths',len(checked),'powered loads',len(loads))
     return parts
 
-if __name__=='__main__':verify()
+if __name__=='__main__':
+    verify()
+    verify(expansion=True)

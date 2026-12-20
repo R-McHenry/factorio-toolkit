@@ -72,7 +72,8 @@ def corridor():
         for metal,y in ROWS.items():
             drops=taps.get(metal,[])
             for x in range(lo,hi+1):
-                if x+1 in drops:p.put('splitter',x,y+1,'E')
+                if x==139 and y==60:p.put('splitter',139,60,'E')
+                elif x+1 in drops:p.put('splitter',x,y+1,'E')
                 else:p.row(x,x,y)
             for x in drops:
                 p.col(x,y+1,y+1)
@@ -109,10 +110,57 @@ def grid():
     p.pole(171,229)
     p.save('sb_grid')
 
+def exports():
+    for name,x,y,start in [('green',142,55,80),('motor',174,57,71)]:
+        p=Parts()
+        if name=='green':
+            for k in [74,80]:p.put('inserter',146,k,'E')
+            p.row(143,145,80,'W')
+            p.put('underground-belt',145,74,'W ug=in')
+            p.put('underground-belt',143,74,'W ug=out')
+        else:p.put('inserter',173,71,'W')
+        p.col(x,68,start,'N')
+        for a,b in [(67,62),(61,58)]:
+            p.put('underground-belt',x,a,'N ug=in')
+            p.put('underground-belt',x,b,'N ug=out')
+        p.col(x,y+1,57,'N')
+        p.row(x,BAYS[-1][2],y)
+        p.save('sb_'+name+'_return')
+
+def second_mill():
+    # Independent ore and coal connections. Keep out of the build queue until supplied.
+    p=Parts()
+    p.col(133,26,30)
+    p.put('splitter',133,31,'S')
+    p.row(129,133,32,'W')
+    p.row(134,137,32)
+    for x in [128,138]:p.col(x,32,33)
+    p.put('splitter',125,27,'E')
+    p.row(126,126,27)
+    p.col(127,27,31)
+    p.row(127,127,32)
+    p.row(126,131,26)
+    p.put('underground-belt',132,26,'E ug=in')
+    p.put('underground-belt',134,26,'E ug=out')
+    p.row(135,138,26)
+    p.col(139,26,31)
+    p.row(139,139,32,'W')
+    for x in (129,132,134,137):
+        for y in [34,38,42,46,50,54,56]:p.pole(x,y)
+    p.col(133,58,58)
+    p.row(133,138,59)
+    p.row(140,BAYS[-1][2],59)
+    p.save('sb_second','''import Twin from "kilnway_cells.fk"
+iron = Stack<cell=Twin,ore=iron-ore,recipe=iron-plate,product=iron-plate,n=12,along=plates> @(133,34)
+feed = Literal<file="sb_second.ent"> @(0,0)
+''')
+
 def district():
     smelters()
     corridor()
     grid()
+    exports()
+    second_mill()
     for n in ('sb_mall','sb_boards','sb_engines','sb_oil','sb_ironbin','sb_reserve'):
         build(n)
 

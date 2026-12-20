@@ -24,7 +24,7 @@ for _,e in pairs(s.find_entities_filtered{force='player',type={'roboport','minin
  elseif e.type=='entity-ghost' and (e.ghost_name=='roboport' or e.ghost_name=='splitter') then a.missing[k]=e.ghost_name
  elseif (e.type=='storage-tank' or e.type=='oil-refinery') and x>100 then a.oil[k]=e.get_fluid_contents() end
 end
-for _,p in pairs({{280,-61},{280,-53},{260,-53},{245,-10},{200,-4},{130,-4},{90,20},{85,34},{95,34},{90,55},{96,60},{115,60},{115,63},{115,66},{142,60},{142,63},{142,66},{198,60},{198,63},{198,66},{30,-180},{105,22},{105,48},{132,69},{50,16}}) do
+for _,p in pairs({{280,-61},{280,-53},{260,-53},{245,-10},{200,-4},{130,-4},{90,20},{85,34},{95,34},{90,55},{96,60},{115,60},{115,63},{115,66},{142,60},{142,63},{142,66},{142,55},{174,57},{198,55},{198,57},{198,59},{198,60},{198,63},{198,66},{30,-180},{105,22},{105,48},{132,69},{50,16}}) do
  local e=s.find_entity('transport-belt',{p[1]+.5,p[2]+.5})
  local z={}
  if e then
