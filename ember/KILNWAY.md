@@ -11,6 +11,10 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 Construction releases can now overlap. Shared workshop batches still have timed reservations, which can be changed as measurements improve. The old retry of the same storage chest conversion was removed because its wait can now continue. The temporary copper delivery to a chest later removed was dropped. The research queue refills as earlier technologies finish.
 
+## Current revision
+
+Use 3d17731 for the exact 119-minute comparison plan. The edited schedule below still needs a fresh play. It advances iron and circuits for the inserter shop, moves explosives and land mines ahead of logistics robotics, and releases the bus, steel, oil equipment and southern route without waiting for all the ports. The new kw_grid, kw_shop and kw_loop pastes leave space for the permanent return lane and bus splitters. The build script derives them from the original layouts and rejects footprint conflicts. No intermediate chest, inserter or temporary belts have to be torn out for the bus.
+
 ## Continuous run experiments
 
 * The minute 99 conversion takes the idle requester chests from the old frame and engine lines and supplies the gear, port and furnace workshops. Returning to robot manufacture will need those inputs restored or a dedicated new line. The AM2 assembler shares the pole request chest. Check the router stock and the crafter inputs together.

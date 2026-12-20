@@ -20,6 +20,30 @@ def build(name):
         if conflicts: raise ValueError(conflicts)
         print('Lab addition',len(patch.entities))
         write_layout(patch,'kilnway_lab.fkp')
+def direct_bus():
+    """Omit temporary parts superseded by the return lane and two splitters."""
+    from dataclasses import replace
+    cat=Catalog.load()
+    base=read_layout('kilnway_bus.fkp')
+    occupied={p for e in base.entities.values() for p in base.cells(cat,e)}
+    for src,dst,omit in [
+        ('kw_supply','kw_grid',{(75,62):'steel-chest',(76,62):'inserter'}),
+        ('kilnway_mall','kw_shop',{(90,58):'transport-belt'}),
+        ('kilnway_return','kw_loop',{(105,81):'transport-belt'}),
+    ]:
+        l=read_layout(src+'.fkp')
+        keep={}
+        for key,e in l.entities.items():
+            cells=set(l.cells(cat,e))
+            if len(cells)==1 and next(iter(cells)) in omit:
+                if omit.pop(next(iter(cells)))!=e.name: raise ValueError(key)
+                continue
+            if cells & occupied: raise ValueError((dst,key,cells & occupied))
+            occupied.update(cells)
+            keep[key]=e
+        if omit: raise ValueError(omit)
+        write_layout(replace(l,name=dst,entities=keep),dst+'.fkp')
+
 def check_expansions():
     # Compare footprints with the archived district. Terrain still needs a play.
     cat=Catalog.load()
@@ -57,4 +81,5 @@ if __name__=='__main__':
     build('kw_crude')
     build('kw_wells')
     build('kw_refine')
+    direct_bus()
     check_expansions()

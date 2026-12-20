@@ -1,0 +1,95 @@
+fkp 3 kw_loop
+inst pathway literal origin 105,46 rot 0
+e pathway/1 transport-belt 105,46 S
+e pathway/2 transport-belt 105,47 S
+e pathway/3 transport-belt 105,48 S
+e pathway/4 transport-belt 105,49 S
+e pathway/5 transport-belt 105,50 S
+e pathway/6 transport-belt 105,51 S
+e pathway/7 transport-belt 105,52 S
+e pathway/8 transport-belt 105,53 S
+e pathway/9 transport-belt 105,54 S
+e pathway/10 transport-belt 105,55 S
+e pathway/11 transport-belt 105,56 S
+e pathway/12 transport-belt 105,57 S
+e pathway/13 transport-belt 105,58 S
+e pathway/14 transport-belt 105,59 S
+e pathway/15 transport-belt 105,60 S
+e pathway/16 transport-belt 105,61 S
+e pathway/17 transport-belt 105,62 S
+e pathway/18 transport-belt 105,63 S
+e pathway/19 transport-belt 105,64 S
+e pathway/20 transport-belt 105,65 S
+e pathway/21 transport-belt 105,66 S
+e pathway/22 transport-belt 105,67 S
+e pathway/23 transport-belt 105,68 S
+e pathway/24 transport-belt 105,69 S
+e pathway/25 transport-belt 105,70 S
+e pathway/26 transport-belt 105,71 S
+e pathway/27 transport-belt 105,72 S
+e pathway/28 transport-belt 105,73 S
+e pathway/29 transport-belt 105,74 S
+e pathway/30 transport-belt 105,75 S
+e pathway/31 transport-belt 105,76 S
+e pathway/32 transport-belt 105,77 S
+e pathway/33 transport-belt 105,78 S
+e pathway/34 transport-belt 105,79 S
+e pathway/35 transport-belt 105,80 S
+e pathway/37 transport-belt 105,82 W
+e pathway/38 transport-belt 104,82 W
+e pathway/39 transport-belt 103,82 W
+e pathway/40 transport-belt 102,82 W
+e pathway/41 transport-belt 101,82 W
+e pathway/42 transport-belt 100,82 W
+e pathway/43 transport-belt 99,82 W
+e pathway/44 transport-belt 98,82 W
+e pathway/45 transport-belt 97,82 W
+e pathway/46 transport-belt 96,82 W
+e pathway/47 transport-belt 95,82 W
+e pathway/48 transport-belt 94,82 W
+e pathway/49 transport-belt 93,82 W
+e pathway/50 transport-belt 92,82 W
+e pathway/51 transport-belt 91,82 W
+e pathway/52 transport-belt 90,82 W
+e pathway/53 transport-belt 89,82 W
+e pathway/54 transport-belt 88,82 W
+e pathway/55 transport-belt 87,82 W
+e pathway/56 transport-belt 86,82 W
+e pathway/57 transport-belt 85,82 W
+e pathway/58 transport-belt 84,82 W
+e pathway/59 transport-belt 83,82 W
+e pathway/60 transport-belt 82,82 W
+e pathway/61 transport-belt 81,82 W
+e pathway/62 transport-belt 80,82 W
+e pathway/63 transport-belt 79,82 W
+e pathway/64 transport-belt 78,82 W
+e pathway/65 transport-belt 77,82 W
+e pathway/66 transport-belt 76,82 W
+e pathway/67 transport-belt 75,82 W
+e pathway/68 transport-belt 74,82 W
+e pathway/69 transport-belt 73,82 W
+e pathway/70 transport-belt 72,82
+e pathway/71 transport-belt 72,81
+e pathway/72 transport-belt 72,80
+e pathway/73 transport-belt 72,79
+e pathway/74 transport-belt 72,78
+e pathway/75 transport-belt 72,77
+e pathway/76 transport-belt 72,76
+e pathway/77 transport-belt 72,75
+e pathway/78 transport-belt 72,74
+e pathway/79 transport-belt 72,73
+e pathway/80 transport-belt 72,72
+e pathway/81 transport-belt 72,71
+e pathway/82 transport-belt 72,70
+e pathway/83 transport-belt 72,69
+e pathway/84 transport-belt 72,68
+e pathway/85 transport-belt 72,67
+e pathway/86 transport-belt 72,66
+e pathway/87 transport-belt 72,65
+e pathway/88 transport-belt 72,64
+e pathway/89 transport-belt 72,63
+e pathway/90 transport-belt 72,62 E
+e pathway/91 transport-belt 73,62 E
+e pathway/92 transport-belt 74,62 E
+e pathway/93 transport-belt 75,62 E
+e pathway/94 transport-belt 76,62 E

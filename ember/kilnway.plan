@@ -88,7 +88,7 @@ from steady50_ninety
 ]
 [
   when research advanced-material-processing
-  research logistic-robotics
+  research explosives
   recipe @-4,-4 assembling-machine-1 steel-furnace
   carry steel-plate 24 in @-4,-4
   carry stone-brick 40 in @-4,-4
@@ -97,11 +97,11 @@ from steady50_ninety
 ]
 [
   when research circuit-network
-  research explosives
+  research land-mine
 ]
 [
   when research radar
-  research land-mine
+  research logistic-robotics
 ]
 [
   when research military-science-pack
@@ -237,6 +237,14 @@ from steady50_ninety
   carry steel-chest 4 in @-4,2
   carry electronic-circuit 12 in @-4,2
   carry advanced-circuit 4 in @-4,2
+  at 108m
+  recipe @-4,2 assembling-machine-1 steel-chest
+  carry steel-plate 48 in @-4,2
+  when have steel-chest >= 5
+  recipe @-4,2 assembling-machine-1 storage-chest
+  carry steel-chest 5 in @-4,2
+  carry electronic-circuit 15 in @-4,2
+  carry advanced-circuit 5 in @-4,2
   at 111m
   recipe @-4,2 assembling-machine-1 long-handed-inserter
   carry inserter 20 in @-4,2
@@ -325,17 +333,14 @@ from steady50_ninety
   at +30s
   carry iron-plate 60 in @28,32
   at 109m25s
-  carry iron-plate 80 in @28,32
+  carry iron-plate 50 in @28,32
   at 111m
   carry electronic-circuit 30 in @28,32
   game --file spider.lua go 22,-212 19,-240 25,-70 14,4
-  at +90s
-  carry iron-gear-wheel 45 in @28,32
   at 113m
   carry coal 35 in @12,-17
   at 114m
-  carry electronic-circuit 30 in @28,32
-  carry iron-plate 80 in @28,32
+  carry iron-plate 96 in @0,-4
   at +75s
   carry coal 40 in @12,-17
   at 120m
@@ -470,7 +475,7 @@ from steady50_ninety
 ]
 [
   when done feed
-  shopGrid: paste kw_supply.fkp @0,0 ghosts strict
+  shopGrid: paste kw_grid.fkp @0,0 ghosts strict
   wire @86,56 small-electric-pole @87,62 small-electric-pole copper
   wire @87,62 small-electric-pole @87,68 small-electric-pole copper
   wire @87,68 small-electric-pole @87,72 small-electric-pole copper
@@ -479,7 +484,7 @@ from steady50_ninety
 ]
 [
   when done shopGrid and done mill
-  shop: paste kilnway_mall.fkp @0,0 ghosts strict
+  shop: paste kw_shop.fkp @0,0 ghosts strict
   wire @87,62 small-electric-pole @91,62 small-electric-pole copper
   wire @87,62 small-electric-pole @84,61 small-electric-pole copper
   wire @80,61 small-electric-pole @76,60 small-electric-pole copper
@@ -535,16 +540,11 @@ from steady50_ninety
   wire @98,42 small-electric-pole @101,42 small-electric-pole copper
 ]
 [
-  when done cuMill and done shop and built shopGrid
-  decon 75,62,76,62
-  at +40s
-  loop: paste kilnway_return.fkp @0,0 ghosts strict
+  when done cuMill and done shop
+  loop: paste kw_loop.fkp @0,0 ghosts strict
 ]
 [
-  when built shop and done loop
-  decon 90,58,90,58
-  decon 105,81,105,81
-  at +35s
+  when done shop and done loop
   bus: paste kilnway_bus.fkp @0,0 ghosts strict
   wire @96,79 small-electric-pole @102,78 small-electric-pole copper
   wire @126,78 small-electric-pole @126,85 small-electric-pole copper
@@ -567,7 +567,7 @@ from steady50_ninety
   wire @27,53 medium-electric-pole @33,50 medium-electric-pole copper
 ]
 [
-  when built bus and done cuMill
+  when done bus
   steelrow: paste kilnway_steel.fkp @0,0 ghosts strict
   refineryshop: paste kilnway_oil.fkp @0,0 ghosts strict
   wire @127,21 small-electric-pole @130,27 small-electric-pole copper
@@ -684,31 +684,31 @@ from steady50_ninety
 [
   when built gray
   carry iron-plate 100 in @35,16
-  at +100s
+  at +4m
   carry iron-plate 100 in @35,16
-  at +100s
+  at +4m
   carry iron-plate 100 in @35,16
-  at +100s
+  at +4m
   carry iron-plate 100 in @35,16
 ]
 [
   when built gray
   carry iron-plate 100 in @47,16
-  at +4m
+  at +7m
   carry iron-plate 100 in @47,16
-  at +4m
+  at +7m
   carry iron-plate 50 in @47,16
 ]
 [
   when built gray
   carry stone-brick 100 in @43,20
-  at +2m
+  at +3m
   carry stone-brick 100 in @43,20
-  at +2m
+  at +3m
   carry stone-brick 100 in @43,20
-  at +2m
+  at +3m
   carry stone-brick 100 in @43,20
-  at +2m
+  at +3m
   carry stone-brick 100 in @43,20
 ]
 [
@@ -721,29 +721,23 @@ from steady50_ninety
   carry steel-plate 50 in @3,-34
 ]
 [
-  at 108m
-  recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 48 in @-4,2
-  when have steel-chest >= 5
-  recipe @-4,2 assembling-machine-1 storage-chest
-  carry steel-chest 5 in @-4,2
-  carry electronic-circuit 15 in @-4,2
-  carry advanced-circuit 5 in @-4,2
-]
-[
   at 112m
   game --file kw_workshop.lua
   at 115m55s
   game --file kw_workshop.lua
 ]
 [
-  at 112m
+  at 107m
   carry transport-belt 22 in @22,41
   carry inserter 22 in @22,41
 ]
 [
-  at 116m
+  at 105m
   carry iron-plate 96 in @20,32
+  at 107m
+  carry electronic-circuit 40 in @20,32
+  at 112m
+  carry electronic-circuit 40 in @20,32
   at 118m55s
   game --file kw_workshop.lua
   game --file deltastats.lua
