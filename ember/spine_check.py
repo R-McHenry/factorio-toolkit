@@ -123,6 +123,9 @@ def verify(expansion=False,plan=None):
                 checked.add(x)
     if checked!=set(inputs):raise ValueError(checked)
     for x in range(142,end+1):
+        if x in (154,189) and 'sb_bank' in names:
+            direction((x,53),8)
+            continue
         if (x,53) in cells:raise ValueError(('chemical reserve',x,53))
     for x,y,start in [(142,55,80),(174,57,71)]:
         for k in range(x,end+1):direction((k,y),4)
@@ -198,6 +201,18 @@ def verify(expansion=False,plan=None):
         for y in (88,94):
             trace((145,y),(143,y),12)
             assert cells[147,y][1]=='storage-chest' and cells[146,y][3]==4
+    if 'sb_bank' in names:
+        for x in (154,189):
+            trace((x,23),(x,53),8)
+            direction((x,54),4)
+            assert cells[x+1,54][1]=='splitter' and cells[x+1,55][1]=='splitter'
+            for col in (x-11,x+11):trace((col,15),(col,38),8)
+            for col in (x-1,x+1):trace((col,19),(col,38),8)
+            assert any(max(abs(x-a),abs(13-b))<=55 for a,b in connected)
+        trace((190,54),(230,54),4)
+        trace((231,54),(231,53),0)
+        trace((231,52),(263,52),4)
+        print('Two green circuit blocks join y55 and export through (263,52)')
     if 'sb_redworks' in names:
         trace((236,22),(236,93),8)
         trace((237,25),(240,25),4)

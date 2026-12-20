@@ -2,6 +2,28 @@
 
 Use **30 blue packs/min** as the sustained planning allowance for one supplied bay after startup. Reserve 90 green circuits, 90 copper plates, 90 plastic, 30 engines and 15 sulfur each minute at the eastern bus inputs. Supply these before counting any surplus for other consumers. Delivery and consumption upstream of those inputs still need a game check.
 
+## Green circuit reserve
+
+[Bank generator](bank_build.py) · [Connected test](lab_sb_stress.fk) · [Compiled bus](Kilnway-spine.svg)
+
+A single bank delivered 600 circuits/min in each of two one-minute windows at 900 copper and 600 iron/min. The connected 1,852-entity fixture uses both banks and the real y55 return from x142 east. The original southern board shops contribute zero. A continuous sink at (263,52) draws up to one full yellow belt. The other consumers use the upgrade fixture below, including the plastic plants and equipment workshop.
+
+| Four minutes after belt fill | Delivered | Per minute |
+|---|---:|---:|
+| Extra electronic circuits at processor site | 3,600 | 900 |
+| Chemical science | 122 | 30.5 |
+| Low-density structures | 94 | 23.5 |
+| Productivity modules | 12 | 3 |
+| AM3 | 3 | 0.75 |
+
+Each bank drew 810 copper and 540 iron/min during this window. The full 1,200/min combined figure is a design ceiling from two 600/min blocks. The test measured 900/min at the spare outlet while feeding the other machines. Short-window pack counts can exceed the recipe ceiling when buffers drain. All metal inputs are plates supplied at the bank boundary. The extra sink models demand before the processor line is built.
+
+```
+python -B bank_build.py
+python -B sb_lab.py bank --warm 2 --minutes 1 --windows 2
+python -B sb_lab.py stress --warm 12 --minutes 4 --windows 1
+```
+
 ## Northern plastic route and equipment demand
 
 [Factory fixture](lab_sb_factory.fk) · [Upgrade fixture](lab_sb_upgrade.fk) · [Compiled layout](Kilnway-spine.svg)

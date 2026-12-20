@@ -1,0 +1,2 @@
+import Bank from "sb_bank.fk"
+east = Bank @(178,13)

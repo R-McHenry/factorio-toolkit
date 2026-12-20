@@ -944,6 +944,40 @@ from steady50_ninety
   when research processing-unit
   research modules speed-module productivity-module low-density-structure
 ]
+# Belt-fed circuit reserve. Splitters are part of the first green return.
+[
+  when done greenReturn and built east1 and built minePort
+  westBoards: paste sb_bank.fkp @0,0 ghosts strict
+  wire @145,21 small-electric-pole @144,25 small-electric-pole copper
+]
+[
+  when done greenReturn and built east1 and built minePort
+  eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
+  wire @175,21 small-electric-pole @179,25 small-electric-pole copper
+]
+[
+  when done westBoards and done eastBoards and done eastBus
+  spareGreens: paste sb_surplus.fkp @0,0 ghosts strict
+]
+# Two banks need 80 fast arms and 20 long arms. Refill the shared benches.
+[
+  when done westBoards and built quickArms
+  when made fast-inserter >= 12
+  carry inserter 40 in @4,5
+  carry iron-plate 80 in @4,5
+  carry electronic-circuit 80 in @4,5
+  when made fast-inserter >= 52
+  carry inserter 40 in @4,5
+  carry iron-plate 80 in @4,5
+  carry electronic-circuit 80 in @4,5
+]
+[
+  when done eastBoards and built caseShop
+  when made long-handed-inserter >= 48
+  carry inserter 20 in @0,6
+  carry iron-plate 20 in @0,6
+  carry iron-gear-wheel 20 in @0,6
+]
 # East expansion. Feed bulk copper at (236,22). The circuit row taps plastic and greens.
 [
   when built bluePort and done eastBus and done blueBay

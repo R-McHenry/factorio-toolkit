@@ -5,6 +5,7 @@ from fk.api import Oracle, force, read_layout, elaborate, asks, standing_layout
 
 # Production file base, placement, half-turn, feed allowances in items per minute.
 CASES = {
+    'bank': ('sb_bank',143,13,False,dict(copper=900,iron=600)),
     'launch': ('sb_launch',235,68,False,dict(copper=480,resin=120,steel=48,green=30,red=30)),
     'structures': ('sb_structures',235,68,False,dict(copper=480,resin=120,steel=48)),
     'modules': ('sb_modules',249,68,False,dict(green=30,red=30)),
@@ -25,6 +26,10 @@ CASES['factory']=(*CASES['shared'][:4],dict(coal=135,gas=2700,
 
 CASES['upgrade']=(*CASES['factory'][:4],dict(CASES['factory'][4],**{'base.take':1.5}))
 
+CASES['stress']=(*CASES['upgrade'][:4],dict(westiron=600,westcopper=900,
+    eastbankiron=600,eastbankcopper=900,
+    **{k:v for k,v in CASES['upgrade'][4].items() if k!='greens'}))
+
 def prepare(name):
     prod,x,y,turned,rates=CASES[name]
     d=elaborate('lab_sb_'+name+'.fk')
@@ -32,7 +37,7 @@ def prepare(name):
     # A single empty roboport supplies the network required by stock-limited arms.
     def entities(l,local):
         for e in l.entities.values():
-            if local and name not in ('launch','shared','factory','upgrade') and e.name=='roboport': continue
+            if local and name not in ('launch','shared','factory','upgrade','stress') and e.name=='roboport': continue
             a,b=e.piece.xy(l.node)
             r=e.piece.dir(l.node) or 0
             if local:
@@ -43,18 +48,22 @@ def prepare(name):
     if name=='launch':
         for f in ('sb_modules','sb_structures'):
             expected.update(entities(read_layout(f+'.fkp'),False))
-    if name=='upgrade':expected.update(entities(read_layout('sb_upgrade.fkp'),False))
-    if name in ('factory','upgrade'):expected.update(entities(read_layout('kw_poly.fkp'),False))
-    if name in ('shared','factory','upgrade'):
+    if name=='stress':
+        for f in ('sb_bank','sb_bank2','sb_surplus'):
+            expected.update(entities(read_layout(f+'.fkp'),False))
+        expected.update(e for e in entities(read_layout('sb_green_return.fkp'),False) if e[2]==55)
+    if name in ('upgrade','stress'):expected.update(entities(read_layout('sb_upgrade.fkp'),False))
+    if name in ('factory','upgrade','stress'):expected.update(entities(read_layout('kw_poly.fkp'),False))
+    if name in ('shared','factory','upgrade','stress'):
         for f in ('sb_redworks','sb_resin','sb_launch','sb_structures','sb_modules'):
             expected.update(entities(read_layout(f+'.fkp'),False))
-    if name in ('east','shared','factory','upgrade'):
+    if name in ('east','shared','factory','upgrade','stress'):
         for f in ('sb_east','sb_chemfeed','sb_sulfur_in'):
             expected.update(entities(read_layout(f+'.fkp'),False))
     if Counter(entities(layout,True))!=expected:
         raise ValueError(name+' fixture does not match current build')
     t=asks(d)
-    assert {r.port[1:] for r in t.rows if r.port.startswith('.')}=={k for k in rates if '.' not in k}
+    assert {r.port[1:] for r in t.rows if r.port.startswith('.') and r.port not in ('.boards','.reserve')}=={k for k in rates if '.' not in k}
     return d,layout,t,rates
 
 # Controlled demand lets intermediate buffers back up in the two shops.
@@ -71,8 +80,8 @@ def run(name,minutes,warm,windows,scale,stocked,inspect):
             if r.port.lstrip('.') in rates:
                 item={'base.take':'assembling-machine-2','yellowBin.take':'sulfur'}.get(r.port)
                 o.supply(d,t,r.port,item=item,rate=scale*rates[r.port.lstrip('.')]/60,paste=p)
-            elif name=='upgrade' and r.port=='b0.fill':continue
-            elif r.port.endswith('.fill'):
+            elif name in ('upgrade','stress') and r.port=='b0.fill':continue
+            elif r.port.endswith('.fill') or r.port in ('.boards','.reserve'):
                 draw=DEMAND.get(r.items[0],900)/60 if stocked else 15
                 o.sink(d,t,r.port,rate=draw,intermittent=False,paste=p)
                 outputs[r.port]=r.items[0]

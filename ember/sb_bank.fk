@@ -1,0 +1,41 @@
+import Assembler from "machines.fk"
+module Bank box (0,0) (22,41) {
+  belts = Literal<file="sb_bank.ent"> @(0,0)
+  port iron: in iron-plate @(10,0,n)
+  port copper: in copper-plate @(11,0,n)
+  port boards: out electronic-circuit @(11,41,e)
+  coil0 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(3,11)
+  pcb0 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(7,11)
+  net direct0: coil0.take -> pcb0.feed duty=0.6666667
+  coil1 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(3,14)
+  pcb1 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(7,14)
+  net direct1: coil1.take -> pcb1.feed duty=0.6666667
+  coil2 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(3,17)
+  pcb2 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(7,17)
+  net direct2: coil2.take -> pcb2.feed duty=0.6666667
+  coil3 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(3,20)
+  pcb3 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(7,20)
+  net direct3: coil3.take -> pcb3.feed duty=0.6666667
+  coil4 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(3,23)
+  pcb4 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(7,23)
+  net direct4: coil4.take -> pcb4.feed duty=0.6666667
+  coil5 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(19,11)
+  pcb5 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(15,11)
+  net direct5: coil5.take -> pcb5.feed duty=0.6666667
+  coil6 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(19,14)
+  pcb6 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(15,14)
+  net direct6: coil6.take -> pcb6.feed duty=0.6666667
+  coil7 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(19,17)
+  pcb7 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(15,17)
+  net direct7: coil7.take -> pcb7.feed duty=0.6666667
+  coil8 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(19,20)
+  pcb8 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(15,20)
+  net direct8: coil8.take -> pcb8.feed duty=0.6666667
+  coil9 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(19,23)
+  pcb9 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(15,23)
+  net direct9: coil9.take -> pcb9.feed duty=0.6666667
+  net metal: copper -> coil0.feed, coil1.feed, coil2.feed, coil3.feed, coil4.feed, coil5.feed, coil6.feed, coil7.feed, coil8.feed, coil9.feed
+  net sheet: iron -> pcb0.feed duty=0.6666667, pcb1.feed duty=0.6666667, pcb2.feed duty=0.6666667, pcb3.feed duty=0.6666667, pcb4.feed duty=0.6666667, pcb5.feed duty=0.6666667, pcb6.feed duty=0.6666667, pcb7.feed duty=0.6666667, pcb8.feed duty=0.6666667, pcb9.feed duty=0.6666667
+  net finished: pcb0.take duty=0.6666667, pcb1.take duty=0.6666667, pcb2.take duty=0.6666667, pcb3.take duty=0.6666667, pcb4.take duty=0.6666667, pcb5.take duty=0.6666667, pcb6.take duty=0.6666667, pcb7.take duty=0.6666667, pcb8.take duty=0.6666667, pcb9.take duty=0.6666667 -> boards
+}
+west = Bank @(143,13)

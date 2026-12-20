@@ -5,7 +5,7 @@ from spine_build import Parts, build
 def east():
     p=Parts()
     # Drop columns for greens, copper, chemistry, engines. Preserve through belts.
-    for y,start,tap,cross in [(53,209,222,[]),(55,207,214,[222]),
+    for y,start,tap,cross in [(53,209,222,[231]),(55,207,214,[222]),
           (57,207,228,[214,222]),(60,207,None,[]),
           (63,207,218,[228]),(66,207,None,[])]:
         for x in range(start,233):

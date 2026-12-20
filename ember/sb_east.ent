@@ -19,9 +19,8 @@ transport-belt 226,53 E
 transport-belt 227,53 E
 transport-belt 228,53 E
 transport-belt 229,53 E
-transport-belt 230,53 E
-transport-belt 231,53 E
-transport-belt 232,53 E
+underground-belt 230,53 E ug=in
+underground-belt 232,53 E ug=out
 transport-belt 207,55 E
 transport-belt 208,55 E
 transport-belt 209,55 E

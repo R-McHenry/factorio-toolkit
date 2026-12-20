@@ -5,7 +5,7 @@ from spine_build import ROWS, BAYS
 
 def draw():
     parts=verify(expansion=True)
-    out=['<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1090" viewBox="0 0 2460 1090" font-family="Segoe UI, sans-serif">']
+    out=['<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1250" viewBox="0 0 2460 1250" font-family="Segoe UI, sans-serif">']
     def box(x,y,w,h,color,r=0):
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{color}"/>')
     def label(x,y,t,size=16,c='#ebf4ff',anchor='start'):
@@ -13,27 +13,32 @@ def draw():
     def X(x):return 50+(x-85)*10
     def Y(y):return 138+(y-26)*10
     colors=dict(iron='#82cfff',copper='#ffae63',steel='#c6a0ff')
-    box(0,0,2460,1090,'#0b1522')
+    box(0,0,2460,1250,'#0b1522')
     label(44,53,'Kilnway   /   Metal bus, science and launch industry',34)
-    label(44,85,'Compiled layout    •    Nauvis    /    x 85–319    /    y 22–109',17,'#9db5cd')
+    label(44,85,'Compiled layout    •    Nauvis    /    x 85–319    /    y 13–109',17,'#9db5cd')
     for i,(key,c) in enumerate(colors.items()):
         box(1050+158*i,48,28,7,c,3)
         label(1088+158*i,57,f'{key.title()}   y{ROWS[key]}',16,c)
+    out.append('<g transform="translate(0 160)">')
     for (name,a,b,taps),title in zip(BAYS,['Construction mall','Circuits','Engines','Oil equipment','']):
         box(X(a)-5,Y(68)-4,(b-a+1)*10-2,390,'#14263a',5)
         if title:label(X((a+b)/2),1018,title,18,'#ddedff','middle')
-    label(640,154,'Eastbound supply lines',24)
-    label(640,196,'y55    Green circuits    /    four buffers feed one belt',18,'#6ff2a3')
-    label(640,226,'y57    Engines    /    pickup beside the engine chest',18,'#ff83bf')
-    label(640,275,'y59    Second iron belt    /    future stack shown dimmed',18,'#82cfff')
-    label(640,303,'24 furnaces share coal and need a second ore feed.',16,'#99b4cd')
+    for x,t in [(154,'West'),(189,'East')]:
+        box(X(x)-118,Y(13)-8,236,274,'#14263a',6)
+        label(X(x),-25,t+'   /   600 circuits per min',17,'#6ff2a3','middle')
+        label(X(x),-8,'600 iron   +   900 copper',14,'#a9bfd4','middle')
+    box(45,-43,530,126,'#14263a',9)
+    label(65,-12,'Circuit reserve',22)
+    label(65,17,'y55    Science, modules and red circuits',17,'#6ff2a3')
+    label(65,43,'y54 → y52    Extra belt to the processor site',17,'#6ff2a3')
+    label(65,68,'Dimmed iron stack needs its own ore supply.',15,'#9db5cd')
     label(640,366,'y46    Plastic to science, circuits and structures',17,'#eacf75')
-    box(1150,122,367,198,'#14263a',12)
-    label(1172,159,'Chemical science   /   30 per min',22)
-    label(1172,192,'Design rate with full inputs',15,'#9db5cd')
-    label(1172,232,'1 cable assembler feeds 6 red circuits',17,'#ffae63')
-    label(1172,266,'45 red circuits turn north at y101',17,'#ff7b76')
-    label(1172,300,'8 science assemblers feed one chest',17,'#6ecfff')
+    box(1240,122,287,198,'#14263a',12)
+    label(1250,159,'Chemical science   /   30 per min',22)
+    label(1250,192,'Design rate with full inputs',15,'#9db5cd')
+    label(1250,232,'1 cable machine feeds 6 red AM2s',17,'#ffae63')
+    label(1250,266,'45 reds turn north at y101',17,'#ff7b76')
+    label(1250,300,'8 science AM2s feed one chest',17,'#6ecfff')
     box(X(214)-5,Y(68)-4,170,345,'#14263a',5)
     label(X(222),1018,'Chemical science',18,'#ddedff','middle')
     label(X(96),Y(105),'Plastic from plants   →',16,'#eacf75')
@@ -65,7 +70,7 @@ def draw():
     reserve(293,86,26,11)
     label(X(305),Y(92),'Platform cargo and staging',16,'#ddedff','middle')
     for name,n,(x,y),d,attrs,foot in parts:
-        if not (85<=x<=263 and 22<=y<=109):continue
+        if not (85<=x<=263 and 13<=y<=109):continue
         if name in ('kw_refine','sb_polyfeed','kw_crude','kw_wells'):continue
         u,v=X(x),Y(y)
         if n=='small-electric-pole':continue
@@ -107,6 +112,10 @@ def draw():
                 elif x==230:c='#6ecfff'
                 elif x<=215:c='#6ff2a3'
                 else:c=colors['copper']
+            if name in ('sb_bank','sb_bank2'):
+                center=154 if name=='sb_bank' else 189
+                c='#6ff2a3' if x==center and y>=23 else colors['iron'] if abs(x-center)<=1 and y!=15 and (x!=center or y>=18) else colors['copper']
+            if name=='sb_surplus':c='#6ff2a3'
             if name=='sb_green_return' or name=='sb_moreboards' and (x==142 or d==12):c='#6ff2a3'
             if name=='sb_motor_return':c='#ff83bf'
             if name=='sb_second' and y<=26 and x<133:c='#93a6b8'
@@ -123,12 +132,13 @@ def draw():
         elif 'chest' in n:box(u-4,v-4,8,8,'#ffd25a',1)
         elif n in ('steel-furnace','assembling-machine-2','roboport'):
             c={'steel-furnace':'#536b82','assembling-machine-2':'#258778','roboport':'#4864ac'}[n]
+            if name in ('sb_bank','sb_bank2') and attrs.get('recipe')=='copper-cable':c='#b97133'
             if name=='sb_redworks' and n!='roboport':c='#c45146' if y>28 else '#b97133'
             if name=='sb_science':c={218:'#c45146',226:'#1979be'}[x] if y>72 else '#b97133'
             for i,j in foot:box(X(i)-5,Y(j)-5,9,9,c,1)
         out.append('</g>')
     label(44,1055,'Green   assemblers       /       Blue   roboports       /       Gold   inserters and storage       /       Hover for recipes and coordinates',15,'#99b4cd')
-    out.append('</svg>')
+    out.append('</g></svg>')
     Path('Kilnway-spine.svg').write_text('\n'.join(out)+'\n',encoding='utf8')
 
 if __name__=='__main__':draw()

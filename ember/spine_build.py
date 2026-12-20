@@ -133,7 +133,10 @@ def exports():
             p.put('underground-belt',x,a,'N ug=in')
             p.put('underground-belt',x,b,'N ug=out')
         p.col(x,y+1,57,'N')
-        p.row(x,BAYS[-1][2],y)
+        if name=='green':
+            for col in range(x,BAYS[-1][2]+1):
+                p.put('splitter' if col in (155,190) else 'transport-belt',col,y,'E')
+        else:p.row(x,BAYS[-1][2],y)
         p.save('sb_'+name+'_return')
 
 def second_mill():

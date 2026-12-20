@@ -1,0 +1,329 @@
+fkp 3 sb_bank
+inst west module origin 143,13 rot 0 box 0,0,22,41
+inst west/belts literal origin 143,13 rot 0
+inst west/coil0 module origin 146,24 rot 0 box -1,-1,1,1
+inst west/coil0/m literal origin 146,24 rot 0
+inst west/coil1 module origin 146,27 rot 0 box -1,-1,1,1
+inst west/coil1/m literal origin 146,27 rot 0
+inst west/coil2 module origin 146,30 rot 0 box -1,-1,1,1
+inst west/coil2/m literal origin 146,30 rot 0
+inst west/coil3 module origin 146,33 rot 0 box -1,-1,1,1
+inst west/coil3/m literal origin 146,33 rot 0
+inst west/coil4 module origin 146,36 rot 0 box -1,-1,1,1
+inst west/coil4/m literal origin 146,36 rot 0
+inst west/coil5 module origin 162,24 rot 0 box -1,-1,1,1
+inst west/coil5/m literal origin 162,24 rot 0
+inst west/coil6 module origin 162,27 rot 0 box -1,-1,1,1
+inst west/coil6/m literal origin 162,27 rot 0
+inst west/coil7 module origin 162,30 rot 0 box -1,-1,1,1
+inst west/coil7/m literal origin 162,30 rot 0
+inst west/coil8 module origin 162,33 rot 0 box -1,-1,1,1
+inst west/coil8/m literal origin 162,33 rot 0
+inst west/coil9 module origin 162,36 rot 0 box -1,-1,1,1
+inst west/coil9/m literal origin 162,36 rot 0
+inst west/pcb0 module origin 150,24 rot 0 box -1,-1,1,1
+inst west/pcb0/m literal origin 150,24 rot 0
+inst west/pcb1 module origin 150,27 rot 0 box -1,-1,1,1
+inst west/pcb1/m literal origin 150,27 rot 0
+inst west/pcb2 module origin 150,30 rot 0 box -1,-1,1,1
+inst west/pcb2/m literal origin 150,30 rot 0
+inst west/pcb3 module origin 150,33 rot 0 box -1,-1,1,1
+inst west/pcb3/m literal origin 150,33 rot 0
+inst west/pcb4 module origin 150,36 rot 0 box -1,-1,1,1
+inst west/pcb4/m literal origin 150,36 rot 0
+inst west/pcb5 module origin 158,24 rot 0 box -1,-1,1,1
+inst west/pcb5/m literal origin 158,24 rot 0
+inst west/pcb6 module origin 158,27 rot 0 box -1,-1,1,1
+inst west/pcb6/m literal origin 158,27 rot 0
+inst west/pcb7 module origin 158,30 rot 0 box -1,-1,1,1
+inst west/pcb7/m literal origin 158,30 rot 0
+inst west/pcb8 module origin 158,33 rot 0 box -1,-1,1,1
+inst west/pcb8/m literal origin 158,33 rot 0
+inst west/pcb9 module origin 158,36 rot 0 box -1,-1,1,1
+inst west/pcb9/m literal origin 158,36 rot 0
+net west/direct0
+net west/direct1
+net west/direct2
+net west/direct3
+net west/direct4
+net west/direct5
+net west/direct6
+net west/direct7
+net west/direct8
+net west/direct9
+net west/finished
+net west/metal
+net west/sheet
+w 0 copper west/belts/150 west/belts/151
+w 0 copper west/belts/150 west/belts/158
+w 0 copper west/belts/151 west/belts/152
+w 0 copper west/belts/151 west/belts/159
+w 0 copper west/belts/152 west/belts/160
+w 0 copper west/belts/152 west/belts/192
+w 0 copper west/belts/158 west/belts/166
+w 0 copper west/belts/159 west/belts/167
+w 0 copper west/belts/160 west/belts/168
+w 0 copper west/belts/166 west/belts/174
+w 0 copper west/belts/167 west/belts/175
+w 0 copper west/belts/168 west/belts/176
+w 0 copper west/belts/174 west/belts/182
+w 0 copper west/belts/175 west/belts/183
+w 0 copper west/belts/176 west/belts/184
+w 0 copper west/belts/190 west/belts/191
+w 0 copper west/belts/190 west/belts/198
+w 0 copper west/belts/191 west/belts/192
+w 0 copper west/belts/191 west/belts/199
+w 0 copper west/belts/192 west/belts/200
+w 0 copper west/belts/198 west/belts/206
+w 0 copper west/belts/199 west/belts/207
+w 0 copper west/belts/200 west/belts/208
+w 0 copper west/belts/206 west/belts/214
+w 0 copper west/belts/207 west/belts/215
+w 0 copper west/belts/208 west/belts/216
+w 0 copper west/belts/214 west/belts/222
+w 0 copper west/belts/215 west/belts/223
+w 0 copper west/belts/216 west/belts/224
+e west/belts/1 transport-belt 154,13 S
+e west/belts/2 splitter 154,14 S
+e west/belts/3 transport-belt 144,15 W
+e west/belts/4 transport-belt 145,15 W
+e west/belts/5 transport-belt 146,15 W
+e west/belts/6 transport-belt 147,15 W
+e west/belts/7 transport-belt 148,15 W
+e west/belts/8 transport-belt 149,15 W
+e west/belts/9 transport-belt 150,15 W
+e west/belts/10 transport-belt 151,15 W
+e west/belts/11 transport-belt 152,15 W
+e west/belts/12 transport-belt 153,15 W
+e west/belts/13 transport-belt 154,15 W
+e west/belts/14 transport-belt 155,15 E
+e west/belts/15 transport-belt 156,15 E
+e west/belts/16 transport-belt 157,15 E
+e west/belts/17 transport-belt 158,15 E
+e west/belts/18 transport-belt 159,15 E
+e west/belts/19 transport-belt 160,15 E
+e west/belts/20 transport-belt 161,15 E
+e west/belts/21 transport-belt 162,15 E
+e west/belts/22 transport-belt 163,15 E
+e west/belts/23 transport-belt 164,15 E
+e west/belts/24 underground-belt 153,13 S ug=in
+e west/belts/25 underground-belt 153,17 S ug=out
+e west/belts/26 splitter 153,18 S
+e west/belts/27 transport-belt 154,19 E
+e west/belts/28 transport-belt 143,15 S
+e west/belts/29 transport-belt 143,16 S
+e west/belts/30 transport-belt 143,17 S
+e west/belts/31 transport-belt 143,18 S
+e west/belts/32 transport-belt 143,19 S
+e west/belts/33 transport-belt 143,20 S
+e west/belts/34 transport-belt 143,21 S
+e west/belts/35 transport-belt 143,22 S
+e west/belts/36 transport-belt 143,23 S
+e west/belts/37 transport-belt 143,24 S
+e west/belts/38 transport-belt 143,25 S
+e west/belts/39 transport-belt 143,26 S
+e west/belts/40 transport-belt 143,27 S
+e west/belts/41 transport-belt 143,28 S
+e west/belts/42 transport-belt 143,29 S
+e west/belts/43 transport-belt 143,30 S
+e west/belts/44 transport-belt 143,31 S
+e west/belts/45 transport-belt 143,32 S
+e west/belts/46 transport-belt 143,33 S
+e west/belts/47 transport-belt 143,34 S
+e west/belts/48 transport-belt 143,35 S
+e west/belts/49 transport-belt 143,36 S
+e west/belts/50 transport-belt 143,37 S
+e west/belts/51 transport-belt 143,38 S
+e west/belts/52 transport-belt 165,15 S
+e west/belts/53 transport-belt 165,16 S
+e west/belts/54 transport-belt 165,17 S
+e west/belts/55 transport-belt 165,18 S
+e west/belts/56 transport-belt 165,19 S
+e west/belts/57 transport-belt 165,20 S
+e west/belts/58 transport-belt 165,21 S
+e west/belts/59 transport-belt 165,22 S
+e west/belts/60 transport-belt 165,23 S
+e west/belts/61 transport-belt 165,24 S
+e west/belts/62 transport-belt 165,25 S
+e west/belts/63 transport-belt 165,26 S
+e west/belts/64 transport-belt 165,27 S
+e west/belts/65 transport-belt 165,28 S
+e west/belts/66 transport-belt 165,29 S
+e west/belts/67 transport-belt 165,30 S
+e west/belts/68 transport-belt 165,31 S
+e west/belts/69 transport-belt 165,32 S
+e west/belts/70 transport-belt 165,33 S
+e west/belts/71 transport-belt 165,34 S
+e west/belts/72 transport-belt 165,35 S
+e west/belts/73 transport-belt 165,36 S
+e west/belts/74 transport-belt 165,37 S
+e west/belts/75 transport-belt 165,38 S
+e west/belts/76 transport-belt 153,19 S
+e west/belts/77 transport-belt 153,20 S
+e west/belts/78 transport-belt 153,21 S
+e west/belts/79 transport-belt 153,22 S
+e west/belts/80 transport-belt 153,23 S
+e west/belts/81 transport-belt 153,24 S
+e west/belts/82 transport-belt 153,25 S
+e west/belts/83 transport-belt 153,26 S
+e west/belts/84 transport-belt 153,27 S
+e west/belts/85 transport-belt 153,28 S
+e west/belts/86 transport-belt 153,29 S
+e west/belts/87 transport-belt 153,30 S
+e west/belts/88 transport-belt 153,31 S
+e west/belts/89 transport-belt 153,32 S
+e west/belts/90 transport-belt 153,33 S
+e west/belts/91 transport-belt 153,34 S
+e west/belts/92 transport-belt 153,35 S
+e west/belts/93 transport-belt 153,36 S
+e west/belts/94 transport-belt 153,37 S
+e west/belts/95 transport-belt 153,38 S
+e west/belts/96 transport-belt 155,19 S
+e west/belts/97 transport-belt 155,20 S
+e west/belts/98 transport-belt 155,21 S
+e west/belts/99 transport-belt 155,22 S
+e west/belts/100 transport-belt 155,23 S
+e west/belts/101 transport-belt 155,24 S
+e west/belts/102 transport-belt 155,25 S
+e west/belts/103 transport-belt 155,26 S
+e west/belts/104 transport-belt 155,27 S
+e west/belts/105 transport-belt 155,28 S
+e west/belts/106 transport-belt 155,29 S
+e west/belts/107 transport-belt 155,30 S
+e west/belts/108 transport-belt 155,31 S
+e west/belts/109 transport-belt 155,32 S
+e west/belts/110 transport-belt 155,33 S
+e west/belts/111 transport-belt 155,34 S
+e west/belts/112 transport-belt 155,35 S
+e west/belts/113 transport-belt 155,36 S
+e west/belts/114 transport-belt 155,37 S
+e west/belts/115 transport-belt 155,38 S
+e west/belts/116 transport-belt 154,23 S
+e west/belts/117 transport-belt 154,24 S
+e west/belts/118 transport-belt 154,25 S
+e west/belts/119 transport-belt 154,26 S
+e west/belts/120 transport-belt 154,27 S
+e west/belts/121 transport-belt 154,28 S
+e west/belts/122 transport-belt 154,29 S
+e west/belts/123 transport-belt 154,30 S
+e west/belts/124 transport-belt 154,31 S
+e west/belts/125 transport-belt 154,32 S
+e west/belts/126 transport-belt 154,33 S
+e west/belts/127 transport-belt 154,34 S
+e west/belts/128 transport-belt 154,35 S
+e west/belts/129 transport-belt 154,36 S
+e west/belts/130 transport-belt 154,37 S
+e west/belts/131 transport-belt 154,38 S
+e west/belts/132 transport-belt 154,39 S
+e west/belts/133 transport-belt 154,40 S
+e west/belts/134 transport-belt 154,41 S
+e west/belts/135 transport-belt 154,42 S
+e west/belts/136 transport-belt 154,43 S
+e west/belts/137 underground-belt 154,44 S ug=in
+e west/belts/138 underground-belt 154,48 S ug=out
+e west/belts/139 transport-belt 154,49 S
+e west/belts/140 transport-belt 154,50 S
+e west/belts/141 transport-belt 154,51 S
+e west/belts/142 transport-belt 154,52 S
+e west/belts/143 transport-belt 154,53 S
+e west/belts/144 transport-belt 154,54 E
+e west/belts/145 fast-inserter 144,24 W
+e west/belts/146 fast-inserter 148,23 W
+e west/belts/147 fast-inserter 148,24 W
+e west/belts/148 fast-inserter 152,24 E
+e west/belts/149 long-handed-inserter 152,23 W
+e west/belts/150 small-electric-pole 144,25
+e west/belts/151 small-electric-pole 148,25
+e west/belts/152 small-electric-pole 152,25
+e west/belts/153 fast-inserter 144,27 W
+e west/belts/154 fast-inserter 148,26 W
+e west/belts/155 fast-inserter 148,27 W
+e west/belts/156 fast-inserter 152,27 E
+e west/belts/157 long-handed-inserter 152,26 W
+e west/belts/158 small-electric-pole 144,28
+e west/belts/159 small-electric-pole 148,28
+e west/belts/160 small-electric-pole 152,28
+e west/belts/161 fast-inserter 144,30 W
+e west/belts/162 fast-inserter 148,29 W
+e west/belts/163 fast-inserter 148,30 W
+e west/belts/164 fast-inserter 152,30 E
+e west/belts/165 long-handed-inserter 152,29 W
+e west/belts/166 small-electric-pole 144,31
+e west/belts/167 small-electric-pole 148,31
+e west/belts/168 small-electric-pole 152,31
+e west/belts/169 fast-inserter 144,33 W
+e west/belts/170 fast-inserter 148,32 W
+e west/belts/171 fast-inserter 148,33 W
+e west/belts/172 fast-inserter 152,33 E
+e west/belts/173 long-handed-inserter 152,32 W
+e west/belts/174 small-electric-pole 144,34
+e west/belts/175 small-electric-pole 148,34
+e west/belts/176 small-electric-pole 152,34
+e west/belts/177 fast-inserter 144,36 W
+e west/belts/178 fast-inserter 148,35 W
+e west/belts/179 fast-inserter 148,36 W
+e west/belts/180 fast-inserter 152,36 E
+e west/belts/181 long-handed-inserter 152,35 W
+e west/belts/182 small-electric-pole 144,37
+e west/belts/183 small-electric-pole 148,37
+e west/belts/184 small-electric-pole 152,37
+e west/belts/185 fast-inserter 164,24 E
+e west/belts/186 fast-inserter 160,23 E
+e west/belts/187 fast-inserter 160,24 E
+e west/belts/188 fast-inserter 156,24 W
+e west/belts/189 long-handed-inserter 156,23 E
+e west/belts/190 small-electric-pole 164,25
+e west/belts/191 small-electric-pole 160,25
+e west/belts/192 small-electric-pole 156,25
+e west/belts/193 fast-inserter 164,27 E
+e west/belts/194 fast-inserter 160,26 E
+e west/belts/195 fast-inserter 160,27 E
+e west/belts/196 fast-inserter 156,27 W
+e west/belts/197 long-handed-inserter 156,26 E
+e west/belts/198 small-electric-pole 164,28
+e west/belts/199 small-electric-pole 160,28
+e west/belts/200 small-electric-pole 156,28
+e west/belts/201 fast-inserter 164,30 E
+e west/belts/202 fast-inserter 160,29 E
+e west/belts/203 fast-inserter 160,30 E
+e west/belts/204 fast-inserter 156,30 W
+e west/belts/205 long-handed-inserter 156,29 E
+e west/belts/206 small-electric-pole 164,31
+e west/belts/207 small-electric-pole 160,31
+e west/belts/208 small-electric-pole 156,31
+e west/belts/209 fast-inserter 164,33 E
+e west/belts/210 fast-inserter 160,32 E
+e west/belts/211 fast-inserter 160,33 E
+e west/belts/212 fast-inserter 156,33 W
+e west/belts/213 long-handed-inserter 156,32 E
+e west/belts/214 small-electric-pole 164,34
+e west/belts/215 small-electric-pole 160,34
+e west/belts/216 small-electric-pole 156,34
+e west/belts/217 fast-inserter 164,36 E
+e west/belts/218 fast-inserter 160,35 E
+e west/belts/219 fast-inserter 160,36 E
+e west/belts/220 fast-inserter 156,36 W
+e west/belts/221 long-handed-inserter 156,35 E
+e west/belts/222 small-electric-pole 164,37
+e west/belts/223 small-electric-pole 160,37
+e west/belts/224 small-electric-pole 156,37
+e west/coil0/m/m assembling-machine-2 146,24 recipe=copper-cable
+e west/coil1/m/m assembling-machine-2 146,27 recipe=copper-cable
+e west/coil2/m/m assembling-machine-2 146,30 recipe=copper-cable
+e west/coil3/m/m assembling-machine-2 146,33 recipe=copper-cable
+e west/coil4/m/m assembling-machine-2 146,36 recipe=copper-cable
+e west/coil5/m/m assembling-machine-2 162,24 recipe=copper-cable
+e west/coil6/m/m assembling-machine-2 162,27 recipe=copper-cable
+e west/coil7/m/m assembling-machine-2 162,30 recipe=copper-cable
+e west/coil8/m/m assembling-machine-2 162,33 recipe=copper-cable
+e west/coil9/m/m assembling-machine-2 162,36 recipe=copper-cable
+e west/pcb0/m/m assembling-machine-2 150,24 recipe=electronic-circuit
+e west/pcb1/m/m assembling-machine-2 150,27 recipe=electronic-circuit
+e west/pcb2/m/m assembling-machine-2 150,30 recipe=electronic-circuit
+e west/pcb3/m/m assembling-machine-2 150,33 recipe=electronic-circuit
+e west/pcb4/m/m assembling-machine-2 150,36 recipe=electronic-circuit
+e west/pcb5/m/m assembling-machine-2 158,24 recipe=electronic-circuit
+e west/pcb6/m/m assembling-machine-2 158,27 recipe=electronic-circuit
+e west/pcb7/m/m assembling-machine-2 158,30 recipe=electronic-circuit
+e west/pcb8/m/m assembling-machine-2 158,33 recipe=electronic-circuit
+e west/pcb9/m/m assembling-machine-2 158,36 recipe=electronic-circuit

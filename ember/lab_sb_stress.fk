@@ -1,0 +1,151 @@
+import Assembler, Chest, ChemPlant from "machines.fk"
+runs = Literal<file="sb_science.ent"> @(0,0)
+east = Literal<file="sb_east.ent"> @(-214,-68)
+feed = Literal<file="sb_chemfeed.ent"> @(-214,-68)
+yellowBin = Chest<entity=requester-chest> @(-2,-17)
+port copper: in copper-plate @(-7,-5,w)
+port motors: in engine-unit @(-7,-11,w)
+cable = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(4,3)
+bin = Chest<entity=storage-chest> @(16,2)
+red0 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,10)
+blue0 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,10)
+red1 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,13)
+blue1 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,13)
+red2 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,16)
+blue2 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,16)
+red3 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,19)
+blue3 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,19)
+red4 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,22)
+blue4 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,22)
+red5 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,25)
+blue5 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,25)
+blue6 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,28)
+blue7 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,31)
+net metal: copper -> cable.feed
+net winding: cable.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
+net chips: westpcb0.take, westpcb1.take, westpcb2.take, westpcb3.take, westpcb4.take, westpcb5.take, westpcb6.take, westpcb7.take, westpcb8.take, westpcb9.take, eastbankpcb0.take, eastbankpcb1.take, eastbankpcb2.take, eastbankpcb3.take, eastbankpcb4.take, eastbankpcb5.take, eastbankpcb6.take, eastbankpcb7.take, eastbankpcb8.take, eastbankpcb9.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, m0.feed, m1.feed, chip0.feed, chip1.feed, chip2.feed, chip3.feed, reserve
+net bars: pa.take, pb.take, pc.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed, chip0.feed, chip1.feed, chip2.feed, chip3.feed
+net advanced: red0.take, red1.take, red2.take, red3.take, red4.take, red5.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net yellow: yellowBin.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net engines: motors -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net packs: blue0.take, blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take, blue7.take -> bin.fill
+extension = Literal<file="sb_resin.ent"> @(-214,-68)
+trunk = Literal<file="sb_launch.ent"> @(-214,-68)
+bulkruns = Literal<file="sb_structures.ent"> @(21,0)
+port bulkcopper: in copper-plate @(22,-46,n)
+port steel: in steel-plate @(-7,-2,w)
+bulkbin = Chest<entity=storage-chest> @(29,0)
+press0 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,3)
+press1 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,6)
+press2 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,9)
+press3 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,12)
+press4 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,15)
+press5 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,18)
+press6 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,21)
+press7 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(25,24)
+net usecopper: bulkcopper -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed, spool.feed
+net usesteel: steel -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed
+net collect: press0.take, press1.take, press2.take, press3.take, press4.take, press5.take, press6.take, press7.take -> bulkbin.fill
+shop = Literal<file="sb_modules.ent"> @(35,0)
+m0 = Assembler<entity=assembling-machine-2,recipe=speed-module> @(39,3)
+b0 = Chest<entity=storage-chest> @(42,3)
+net collect0: m0.take -> b0.fill
+m1 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(39,7)
+b1 = Chest<entity=storage-chest> @(42,7)
+net collect1: m1.take -> b1.fill
+net usered: chip0.take, chip1.take, chip2.take, chip3.take -> m0.feed, m1.feed
+spool = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(27,-40)
+chip0 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-36)
+chip1 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-33)
+chip2 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-30)
+chip3 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(27,-27)
+factory = Literal<file="sb_redworks.ent"> @(-214,-68)
+net strands: spool.take -> chip0.feed, chip1.feed, chip2.feed, chip3.feed
+poly = Literal<file="kw_poly.ent"> @(-118,26)
+port coal: in coal @(-118,31,w)
+port gas: in petroleum-gas @(-100,31,e)
+pa = ChemPlant<recipe=plastic-bar> @(-116,28)
+pb = ChemPlant<recipe=plastic-bar> @(-112,28)
+pc = ChemPlant<recipe=plastic-bar> @(-108,28)
+net raw: coal -> pa.feed, pb.feed, pc.feed
+net petroleum: gas rate=45/s -> pa.in1, pb.in1, pc.in1
+arms = Literal<file="lab_sb_upgrade.ent"> @(-214,-68)
+base = Chest<entity=requester-chest> @(45,6)
+top = Assembler<entity=assembling-machine-2,recipe=assembling-machine-3> @(45,3)
+finished = Chest<entity=storage-chest> @(48,3)
+net upgradeparts: base.take -> top.feed
+net speedparts: b0.take -> top.feed
+net topmachines: top.take -> finished.fill
+header = Literal<file="lab_sb_header.ent"> @(-214,-68)
+extra = Literal<file="sb_surplus.ent"> @(-214,-68)
+port reserve: out electronic-circuit @(49,-16,e)
+westbelts = Literal<file="sb_bank.ent"> @(-71,-55)
+port westiron: in iron-plate @(-61,-55,n)
+port westcopper: in copper-plate @(-60,-55,n)
+westcoil0 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-68,-44)
+westpcb0 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-64,-44)
+net westdirect0: westcoil0.take -> westpcb0.feed duty=0.6666667
+westcoil1 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-68,-41)
+westpcb1 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-64,-41)
+net westdirect1: westcoil1.take -> westpcb1.feed duty=0.6666667
+westcoil2 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-68,-38)
+westpcb2 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-64,-38)
+net westdirect2: westcoil2.take -> westpcb2.feed duty=0.6666667
+westcoil3 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-68,-35)
+westpcb3 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-64,-35)
+net westdirect3: westcoil3.take -> westpcb3.feed duty=0.6666667
+westcoil4 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-68,-32)
+westpcb4 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-64,-32)
+net westdirect4: westcoil4.take -> westpcb4.feed duty=0.6666667
+westcoil5 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-52,-44)
+westpcb5 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-56,-44)
+net westdirect5: westcoil5.take -> westpcb5.feed duty=0.6666667
+westcoil6 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-52,-41)
+westpcb6 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-56,-41)
+net westdirect6: westcoil6.take -> westpcb6.feed duty=0.6666667
+westcoil7 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-52,-38)
+westpcb7 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-56,-38)
+net westdirect7: westcoil7.take -> westpcb7.feed duty=0.6666667
+westcoil8 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-52,-35)
+westpcb8 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-56,-35)
+net westdirect8: westcoil8.take -> westpcb8.feed duty=0.6666667
+westcoil9 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-52,-32)
+westpcb9 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-56,-32)
+net westdirect9: westcoil9.take -> westpcb9.feed duty=0.6666667
+net westmetal: westcopper -> westcoil0.feed, westcoil1.feed, westcoil2.feed, westcoil3.feed, westcoil4.feed, westcoil5.feed, westcoil6.feed, westcoil7.feed, westcoil8.feed, westcoil9.feed
+net westsheet: westiron -> westpcb0.feed duty=0.6666667, westpcb1.feed duty=0.6666667, westpcb2.feed duty=0.6666667, westpcb3.feed duty=0.6666667, westpcb4.feed duty=0.6666667, westpcb5.feed duty=0.6666667, westpcb6.feed duty=0.6666667, westpcb7.feed duty=0.6666667, westpcb8.feed duty=0.6666667, westpcb9.feed duty=0.6666667
+eastbankbelts = Literal<file="sb_bank.ent"> @(-36,-55)
+port eastbankiron: in iron-plate @(-26,-55,n)
+port eastbankcopper: in copper-plate @(-25,-55,n)
+eastbankcoil0 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-33,-44)
+eastbankpcb0 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-29,-44)
+net eastbankdirect0: eastbankcoil0.take -> eastbankpcb0.feed duty=0.6666667
+eastbankcoil1 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-33,-41)
+eastbankpcb1 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-29,-41)
+net eastbankdirect1: eastbankcoil1.take -> eastbankpcb1.feed duty=0.6666667
+eastbankcoil2 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-33,-38)
+eastbankpcb2 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-29,-38)
+net eastbankdirect2: eastbankcoil2.take -> eastbankpcb2.feed duty=0.6666667
+eastbankcoil3 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-33,-35)
+eastbankpcb3 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-29,-35)
+net eastbankdirect3: eastbankcoil3.take -> eastbankpcb3.feed duty=0.6666667
+eastbankcoil4 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-33,-32)
+eastbankpcb4 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-29,-32)
+net eastbankdirect4: eastbankcoil4.take -> eastbankpcb4.feed duty=0.6666667
+eastbankcoil5 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-17,-44)
+eastbankpcb5 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-21,-44)
+net eastbankdirect5: eastbankcoil5.take -> eastbankpcb5.feed duty=0.6666667
+eastbankcoil6 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-17,-41)
+eastbankpcb6 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-21,-41)
+net eastbankdirect6: eastbankcoil6.take -> eastbankpcb6.feed duty=0.6666667
+eastbankcoil7 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-17,-38)
+eastbankpcb7 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-21,-38)
+net eastbankdirect7: eastbankcoil7.take -> eastbankpcb7.feed duty=0.6666667
+eastbankcoil8 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-17,-35)
+eastbankpcb8 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-21,-35)
+net eastbankdirect8: eastbankcoil8.take -> eastbankpcb8.feed duty=0.6666667
+eastbankcoil9 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(-17,-32)
+eastbankpcb9 = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(-21,-32)
+net eastbankdirect9: eastbankcoil9.take -> eastbankpcb9.feed duty=0.6666667
+net eastbankmetal: eastbankcopper -> eastbankcoil0.feed, eastbankcoil1.feed, eastbankcoil2.feed, eastbankcoil3.feed, eastbankcoil4.feed, eastbankcoil5.feed, eastbankcoil6.feed, eastbankcoil7.feed, eastbankcoil8.feed, eastbankcoil9.feed
+net eastbanksheet: eastbankiron -> eastbankpcb0.feed duty=0.6666667, eastbankpcb1.feed duty=0.6666667, eastbankpcb2.feed duty=0.6666667, eastbankpcb3.feed duty=0.6666667, eastbankpcb4.feed duty=0.6666667, eastbankpcb5.feed duty=0.6666667, eastbankpcb6.feed duty=0.6666667, eastbankpcb7.feed duty=0.6666667, eastbankpcb8.feed duty=0.6666667, eastbankpcb9.feed duty=0.6666667

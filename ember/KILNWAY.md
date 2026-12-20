@@ -2,13 +2,23 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Green circuit capacity
+
+[Compiled district](Kilnway-spine.svg) · [Repeatable bank](sb_bank.fk) · [Load test](KILNWAY-LAB.md)
+
+Two mirrored production blocks sit north of the main bus. Each has ten cable machines feeding ten circuit assemblers directly. The plate inputs are at y13. Feed iron at x153 and x188, copper at x154 and x189. Each block takes up to 600 iron and 900 copper plates/min. Full production would need 1,200 iron and 1,800 copper/min in addition to earlier users. Budget two dedicated copper smelting stacks and two iron stacks of 24 steel furnaces each. The two iron belts can share 600/min of unused smelting capacity with other users at this load. Ore patches, coal, power and delivery to those four mouths remain open.
+
+Both blocks join y55 through splitters at x155 and x190. The second output follows y54 and then y52 to (263,52). At 900/min that belt leaves 324/min for unplanned demand after 480/min for processors and 96/min for the additional 48 advanced circuits they require. The latter need their own production machines. Keep the southern board shops for local stock. The stress run did not rely on them. Current production orders include 80 extra fast inserters and 20 long arms.
+
+Run `python -B bank_build.py` after the east and launch generators to refresh the two banks, their splitters and lab fixtures. The load test supplies plates and other inputs externally. The revised construction orders have not been replayed in the field.
+
 ## Launch expansion
 
 [Updated layout and reserved sites](Kilnway-spine.svg) · [Native module generator](launch_build.py) · [Connected factory test](lab_sb_upgrade.fk)
 
 The bus now reaches x263. Plastic runs north at x110, crosses beneath the steel and optional second iron outlets, then heads east along y46. The southern tips of the production rows are clear of the plastic belt. A split at x200 feeds chemical science. At x233 a second split supplies the northern red-circuit row. The remaining plastic turns south to the structure presses. The three chemical plants feed the belt directly.
 
-Supply **540 copper/min** from the north at (236,22) on both lanes. The local cable assembler draws 60/min and the presses take 480/min. Four AM2s convert that cable, 60 green circuits and 60 plastic/min into 30 red circuits/min. These head south to (245,47) and turn onto y50. The two existing green circuit bays together have a nominal 180/min, all committed to science (90), red circuits (60) and modules (30) at this load. Provide additional green circuits before adding processors.
+Supply **540 copper/min** from the north at (236,22) on both lanes. The local cable assembler draws 60/min and the presses take 480/min. Four AM2s convert that cable, 60 green circuits and 60 plastic/min into 30 red circuits/min. These head south to (245,47) and turn onto y50. The two existing green circuit bays together have a nominal 180/min, all committed to science (90), red circuits (60) and modules (30) at this load. The northern blocks supply the additional green circuit capacity.
 
 | Component | Inputs per minute | Output per minute | Evidence |
 |---|---|---|---|
