@@ -50,7 +50,7 @@ ON_WORDS = ("paste", "remove", "decon", "turn", "recipe", "request", "wire", "cu
 #: own (K29). An action of ``ON_WORDS`` may end with ``on SURFACE`` (K26). ``paste`` has two
 #: forms, told apart by its first word (``pastes_entity``): a layout file, or one entity's name.
 USAGE = {
-    "paste": (1, "paste FILE [@X,Y] [ghosts] [force]  or  paste NAME @X,Y [DIR] [force]"),
+    "paste": (1, "paste FILE [@X,Y] [ghosts] [force] [strict]  or  paste NAME @X,Y [DIR] [force]"),
     "remove": (1, "remove X0,Y0,X1,Y1  or  remove --dropped FILE [@X,Y] [--of NAME]"),
     "decon": (1, "decon X0,Y0,X1,Y1  or  decon --dropped FILE [@X,Y] [--of NAME]"),
     "game": (1, "game LUA  or  game --file NAME [WORD ...]"),

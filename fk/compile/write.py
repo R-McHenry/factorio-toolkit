@@ -32,7 +32,7 @@ def write_layout(layout, path: str, *, catalog=None) -> Written:
     import dataclasses
     from ..circuits.copper import wires_of
     copper = wires_of(layout, cat)
-    if copper:
+    if copper or any(w.colour == "copper" for w in layout.wires):
         others = tuple(w for w in layout.wires if w.colour != "copper")
         layout = dataclasses.replace(layout, wires=others + tuple(copper))
     out = text.dumps(layout, cat)

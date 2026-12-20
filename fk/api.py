@@ -46,7 +46,7 @@ from .picture.picture import Picture
 from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
 from .terrain import Terrain, load as _tload                # Z3: one call gives the contents
 from .terrain import save as _tsave
-from .ratio import ratio as _ratio, Ratio, RatioRow
+from .ratio import ratio as _ratio, Ratio, RatioRow, material_cost
 from .rate_plan import rate_plan as _rate_plan, RatePlan, RateRow, MachineRun
 from .oracle.oracle import Oracle, measure
 from .force import force, Force, NoForce                    # F2: the compile states its force

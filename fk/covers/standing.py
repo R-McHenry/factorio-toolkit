@@ -19,7 +19,7 @@ from .power import DEFAULT_ID
 __all__ = ["join_standing"]
 
 
-def join_standing(layout, reading, *, name="stands", catalog=None):
+def join_standing(layout, reading, *, name="stands", catalog=None, power_ids=None):
     """``layout`` with the electric poles, the roboports and the sources of power that stand in
     ``reading`` (ghosts among them, nothing ordered out), and the copper wires between those
     poles. Returns ``(layout, poles, roboports)``: the layout, and the keys it gave the poles and
@@ -28,6 +28,7 @@ def join_standing(layout, reading, *, name="stands", catalog=None):
     sources (``+<name>/s0`` ...) stand as the reading shows them, turned and set as they are; the
     power budget counts them (Q14).
 
+    power_ids maps reading pole keys to declared power ids. Unspecified poles use 0.
     The reading's cells are read as the layout's own, so the layout is one pasted at ``@0,0``.
     The poles stay in the layout with the wires they have: a paste gives a pole exactly the
     wires its file lists, and pasting a pole where it stands with those wires changes nothing.
@@ -36,6 +37,7 @@ def join_standing(layout, reading, *, name="stands", catalog=None):
     # TEST: Q3 Q14 tests/test_power_kinds_budget.py a reading's steam engine joins a layout
     cat = catalog or Catalog.load()
     src = reading.layout
+    power_ids = dict(power_ids or {})
     seen = getattr(reading, "seen", None) or {}
     rows = []
     for k, e in src.entities.items():
@@ -56,12 +58,17 @@ def join_standing(layout, reading, *, name="stands", catalog=None):
         if kind == "s":                         # a source keeps its direction and its settings
             ents.append(layout.entity(key, ename, x, y, src.dir(src.entities[k]),
                                       src.entities[k].attrs))
+        elif kind == "p" and k in power_ids:
+            ents.append(layout.entity(key, ename, x, y, attrs={"power": str(power_ids[k])}))
         else:
             ents.append(layout.entity(key, ename, x, y))
     wires = {tuple(sorted((keys[w.a], keys[w.b]), key=A.natkey)) for w in src.wires
              if w.colour == "copper" and w.a in keys and w.b in keys}
+    ids = {e.key: e.attr("power", DEFAULT_ID) for e in ents}
+    if any(ids[a] != ids[b] for a, b in wires):
+        raise ValueError("standing copper already joins poles assigned different power ids")
     out = layout.with_entities(add=ents)._replace(
         covers=tuple(layout.covers) + ((name,) if name not in layout.covers else ()),
-        wires=tuple(layout.wires) + tuple(WireRec(DEFAULT_ID, "copper", a, b)
+        wires=tuple(layout.wires) + tuple(WireRec(ids[a], "copper", a, b)
                                           for a, b in sorted(wires)))
     return out, tuple(poles), tuple(roboports)

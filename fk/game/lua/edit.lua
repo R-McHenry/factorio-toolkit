@@ -7,7 +7,7 @@ if not s or not f then rcon.print('no surface or force') return end
 local P = defines.wire_origin.player
 local out = {}
 for i, o in ipairs(helpers.json_to_table(@OPS@)) do
-  local r, old = 'gone', nil
+  local r, old, removed = 'gone', nil, nil
   local wired = o.op == 'wire' or o.op == 'cut'
   local e, ghost = find(o.name, o.x, o.y, wired or o.op == 'turn')
   if o.op == 'turn' then
@@ -29,7 +29,8 @@ for i, o in ipairs(helpers.json_to_table(@OPS@)) do
     elseif e then
       local okr, cur = pcall(function() return e.get_recipe() end)
       old = okr and cur and cur.name or nil
-      local ok, err = pcall(function() e.set_recipe(o.recipe, o.quality) end)
+      local ok, err = pcall(function() return e.set_recipe(o.recipe, o.quality) end)
+      if ok then removed = err end
       r = ok and 'ok' or tostring(err)
     end
   elseif o.op == 'request' then
@@ -65,6 +66,6 @@ for i, o in ipairs(helpers.json_to_table(@OPS@)) do
       r = (ok and did) and 'ok' or 'refused'
     end
   end
-  out[i] = {r = r, old = old}
+  out[i] = {r = r, old = old, removed = removed}
 end
 rcon.print(helpers.table_to_json(out))

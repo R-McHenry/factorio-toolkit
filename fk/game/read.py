@@ -144,6 +144,8 @@ def from_rows(dump: dict, box=None, *, catalog=None) -> Reading:
         up = row.get("up")
         seen[key] = Seen(state=state,
                          holds=tuple((h[0], h[1], h[2]) for h in row.get("hold") or ()),
+                         pickup=tuple(row.get("pickup") or ()), drop=tuple(row.get("drop") or ()),
+                         network=row.get("network"), grid=row.get("grid"),
                          doing=row.get("st") or "", progress=row.get("pg"),
                          upgrade=(up if isinstance(up, str) else "?") if up else None,
                          requests=_requests(row),

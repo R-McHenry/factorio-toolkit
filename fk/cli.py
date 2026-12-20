@@ -392,6 +392,9 @@ def cmd_view(word, args) -> int:
     p.add_argument("--at", default="@0,0", help="where the layout stands, @X,Y[,R]")
     if word == "read":
         p.add_argument("-o", "--output", help="write the reading to this file")
+        p.add_argument("--editable", metavar="FILE", help="also write an editable Literal")
+        p.add_argument("--swarm", action="store_true", help="print a robot snapshot as JSON")
+        p.add_argument("--stock-item", help="include this item's network counts in --swarm")
     if word == "inspect":
         p.add_argument("--limit", type=int, help="show this many entities at most (default: all)")
         p.add_argument("--names", nargs="*", default=[], help="only these entities")
@@ -420,6 +423,13 @@ def cmd_view(word, args) -> int:
         return _print(v)
     if word == "read":
         n = len(reading.layout.entities)
+        if o.editable:
+            from .game.compare import to_literal
+            to_literal(reading, o.editable, editable=True)
+        if o.swarm or o.stock_item:
+            import json
+            from .game.swarm import sample
+            print(json.dumps(sample(game, o.stock_item), sort_keys=True))
         if o.output:
             from .game.reading import dump
             dump(reading, o.output)

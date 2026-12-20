@@ -247,7 +247,7 @@ class LayoutAndNamesTest(unittest.TestCase):
         self.assertEqual((P.pastes_entity(a.args), P.pastes_entity(b.args)), (False, True))
         e = refused(self, "paste")
         self.assertIn("takes a layout file, or an entity's name and a cell", str(e))
-        self.assertEqual(e.advice, "paste FILE [@X,Y] [ghosts] [force]  or  "
+        self.assertEqual(e.advice, "paste FILE [@X,Y] [ghosts] [force] [strict]  or  "
                                    "paste NAME @X,Y [DIR] [force]")
 
     def test_X12_a_line_that_starts_with_place_is_refused_with_the_paste_to_write(self):

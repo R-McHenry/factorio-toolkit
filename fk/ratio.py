@@ -31,7 +31,7 @@ from .facts import facts as _facts
 from .facts import quality as _quality
 from .report import Finding, Misuse, Result
 
-__all__ = ["RatioRow", "Ratio", "ratio"]
+__all__ = ["RatioRow", "Ratio", "ratio", "material_cost"]
 
 DRILL = "electric-mining-drill"
 FUEL = "coal"
@@ -143,6 +143,11 @@ def _apply_modules(machine, recipe, speed, mods, findings):
     return sp, prod
 
 
+def material_cost(basket, **options):
+    """Continuous batch equivalents, sharing coproducts. Raw inputs and machine-seconds."""
+    return _expand(dict(sorted(basket.items())), "", 0, **options)
+
+
 def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=(),
           mining_productivity: int = 0, catalog=None) -> Ratio:
     """The machines and raw inputs ``rate`` items per second of ``item`` takes.
@@ -152,8 +157,15 @@ def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, 
     recipe} where an item has several; ``raw``: items to treat as raw inputs;
     ``mining_productivity``: the research level (+10% a level) of drills.
     """
-    if not 0 < rate < math.inf:
-        raise Misuse(f"a rate is above 0, got {rate!r}")
+    return _expand({item: rate}, item, rate, machines=machines, modules=modules,
+                   recipes=recipes, raw=raw, mining_productivity=mining_productivity, catalog=catalog)
+
+
+def _expand(targets, item, rate, *, machines=None, modules=None, recipes=None, raw=(),
+            mining_productivity=0, catalog=None):
+    for amount in targets.values():
+        if not 0 < amount < math.inf:
+            raise Misuse(f"a rate is above 0, got {amount!r}")
     if mining_productivity < 0:
         raise Misuse(f"mining_productivity is a research level, 0 or more, got "
                      f"{mining_productivity}")
@@ -165,7 +177,7 @@ def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, 
     for rec in all_recipes:
         for row in list(rec.get("ingredients") or ()) + list(rec.get("products") or ()):
             known.add(row["name"])
-    for x in [item, *recipes, *sorted(raw)]:
+    for x in [*targets, *recipes, *sorted(raw)]:
         if x not in known:
             raise Misuse(f"no item {x}")
     for x, r in recipes.items():
@@ -267,12 +279,12 @@ def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, 
         for y in list(steps[r].needs) + ([FUEL] if steps[r].fuel else []):
             visit(y, path + [x])
 
-    visit(item, [])
-    top = choice[item]
+    for target in targets:
+        visit(target, [])
 
     # consumers before producers: the longest path from the target's recipe
     order: list = []
-    if top is not None:
+    if steps:
         supply = {r: [] for r in steps}
         for r, st in steps.items():
             for y in list(st.needs) + ([FUEL] if st.fuel else []):
@@ -287,7 +299,9 @@ def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, 
                 if s not in done:
                     walk(s)
             post.append(r)
-        walk(top)
+        for top in steps:
+            if top not in done:
+                walk(top)
         for r in reversed(post):
             for s in supply[r]:
                 steps[s].depth = max(steps[s].depth, steps[r].depth + 1)
@@ -297,7 +311,7 @@ def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, 
                 first.setdefault(choice[x], i)
         order = sorted(steps.values(), key=lambda st: (st.depth, first[st.recipe]))
 
-    demand = {item: float(rate)}
+    demand = {x: float(n) for x, n in targets.items()}
     for st in order:
         st.count = max(demand[x] / st.makes[x] for x in st.items)
         for y, each in st.needs.items():

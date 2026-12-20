@@ -17,7 +17,7 @@ from dataclasses import dataclass, fields, is_dataclass
 
 from ..report import Result
 
-__all__ = ["ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
+__all__ = ["throughput", "ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
            "ALERTS", "ALERT_TOTALS", "SHOWN",
            "SAMPLE_LUA", "sample", "sample_places", "probe", "compare", "table", "load", "save",
            "keep", "to_rows", "from_rows", "found_lines", "view_lines", "columns_from"]
@@ -401,6 +401,26 @@ def probe(game, cells=(), spiders=()) -> tuple:
         x, _, y = key.partition(",")
         finished[(int(x), int(y))] = int(n or 0)
     return finished, {str(k): bool(v) for k, v in _dict(raw.get("arrived")).items()}
+
+
+def throughput(start: IntervalRow, end: IntervalRow, item: str):
+    """Measured force totals per game second over two samples from the same history."""
+    ticks = end.tick - start.tick
+    if ticks <= 0:
+        raise ValueError("sample ticks must increase")
+
+    def delta(field):
+        a, b = getattr(start, field), getattr(end, field)
+        if a is None or b is None:
+            return None
+        return b.get(item, 0) - a.get(item, 0)
+
+    made, used = delta("made"), delta("used")
+    if min(made, used) < 0:
+        raise ValueError("production counters decreased")
+    return dict(item=item, seconds=ticks / 60, made=made, used=used,
+                made_per_second=made * 60 / ticks, used_per_second=used * 60 / ticks,
+                stock_change=delta("stock"))
 
 
 def _at(intervals, tick):

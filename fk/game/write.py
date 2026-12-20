@@ -63,6 +63,8 @@ class Changed(Result):
                                     # logistic networks hold of each now; ``technology`` names what
                                     # unlocks a short item the force cannot make yet, else "" (X20)
 
+    intended: tuple = ()           # strict layout paste (cell, name, relevant direction or -1)
+
     @property
     def short(self) -> tuple:
         """The rows of ``bill`` the networks hold too few of (X20)."""
@@ -774,7 +776,15 @@ def _one(game, call, op, cell, name, field, new, args, **more):
     got = _edit(game, ops)
     bad = _refusals(call, ops, got)
     changed = () if bad else ((tuple(cell), name, field, got[0].get("old"), new),)
-    return _finish(game, call, args, changed=changed, findings=bad)
+    lines = []
+    if call == "recipe" and not bad:
+        for it in got[0].get("removed") or ():
+            item = it["name"]
+            if it.get("quality", "normal") != "normal":
+                item += "@" + it["quality"]
+            changed += ((tuple(cell), name, "removed-item", item, it["count"]),)
+            lines.append(f"recipe at {cell}: game removed {it['count']} {item}")
+    return _finish(game, call, args, changed=changed, findings=bad, lines=lines)
 
 
 def turn(game, cell, name: str, d: int) -> Changed:

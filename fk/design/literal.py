@@ -23,7 +23,7 @@ __all__ = ["read", "machine_of"]
 _PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)(?:\.([A-Za-z_][A-Za-z0-9_]*))?")
 
 
-def read(path: str, params: dict, node, catalog):
+def read(path: str, params: dict, node, catalog, *, wires=None):
     """A Literal file -> ([(label or None, Entity in ``node``)], findings). An entity's key is
     its label, or its ordinal in the file."""
     # TEST: M27 a Literal has no ports and is never a connection
@@ -72,7 +72,26 @@ def read(path: str, params: dict, node, catalog):
                 e = lay.entities[key]
                 rows.append((None, Entity(str(n), e.name, e.piece, e.attrs)))
             return rows, []
-        return T.parse_entity_list(text, node, path), []
+        if wires is None:
+            return T.parse_entity_list(text, node, path), []
+        import shlex
+        from ..layout.record import WireRec
+        body, links = [], []
+        for line in text.splitlines():
+            words = shlex.split(line, comments=True)
+            if words[:1] == ["w"] and len(words) == 5:
+                _, net, colour, a, b = words
+                links.append(WireRec("" if net == "-" else net, colour, a, b))
+                body.append("")
+            else:
+                body.append(line)
+        rows = T.parse_entity_list("\n".join(body), node, path)
+        keys = {e.key for _, e in rows}
+        for w in links:
+            if w.colour not in T.COLOURS or any(T.split_end("body/" + x)[0][5:] not in keys for x in (w.a, w.b)):
+                raise ValueError(f"invalid Literal wire {w}")
+        wires.extend(links)
+        return rows, []
     except ValueError as err:
         return [], [Finding("literal", path, str(err), step="elaborate")]
 

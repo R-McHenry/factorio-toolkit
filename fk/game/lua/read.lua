@@ -110,6 +110,18 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
         local okp, pr = pcall(function() return e.crafting_progress end)
         if okp then row.pg = pr end
       end
+      if t == 'inserter' then
+        local function target(a)
+          if a and a.valid then return {a.name, a.position.x, a.position.y} end
+        end
+        row.pickup = target(e.pickup_target)
+        row.drop = target(e.drop_target)
+      end
+      if t == 'logistic-container' or t == 'roboport' then
+        local net = e.logistic_network
+        if net then row.network = net.network_id end
+      end
+      if t == 'electric-pole' then row.grid = e.electric_network_id end
       local holds = {}
       if BELT[t] then
         for i = 1, e.get_max_transport_line_index() do

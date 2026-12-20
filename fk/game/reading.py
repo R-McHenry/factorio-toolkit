@@ -35,6 +35,10 @@ class Seen:
                                     # for (a requester or buffer chest's requests; X1)
     awaits: tuple = ()              # ((item, count), ...): what is ordered into it and has
                                     # not arrived, robots to bring it (X1)
+    pickup: tuple = ()              # target name, game centre x, y
+    drop: tuple = ()
+    network: int | None = None      # observed logistic network
+    grid: int | None = None         # observed electric network
 
 
 @dataclass(frozen=True)
@@ -74,6 +78,7 @@ def dump(reading: Reading, path: str, catalog=None) -> str:
                         "progress": s.progress, "key": s.key, "path": s.path, "net": s.net,
                         "recorded": s.recorded, "upgrade": s.upgrade,
                         "requests": [list(r) for r in s.requests],
+                        "pickup": s.pickup, "drop": s.drop, "network": s.network, "grid": s.grid,
                         "awaits": [list(r) for r in s.awaits]}
                     for k, s in reading.seen.items()},
            "nets": [_net_row(n) for n in reading.nets],
@@ -112,7 +117,9 @@ def load(path: str) -> Reading:
         seen[k] = Seen(s["state"], tuple(tuple(h) for h in s["holds"]), s["doing"], s["progress"],
                        s["key"], s["path"], s["net"], s["recorded"], s.get("upgrade"),
                        tuple(tuple(r) for r in s.get("requests") or ()),
-                       tuple(tuple(r) for r in s.get("awaits") or ()))
+                       tuple(tuple(r) for r in s.get("awaits") or ()),
+                       tuple(s.get("pickup") or ()), tuple(s.get("drop") or ()),
+                       s.get("network"), s.get("grid"))
     nets = tuple(found.net_from_row(n) for n in doc.get("nets", ()))
     return Reading(tuple(doc["area"]), doc["tick"], doc["surface"], lay, seen, nets,
                    tuple(tuple(s) for s in doc.get("skipped", ())))

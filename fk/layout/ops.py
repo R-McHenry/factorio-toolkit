@@ -213,13 +213,17 @@ def _inside(path, paths):
     return any(path == p or path.startswith(p + "/") for p in paths)
 
 
-def select(layout, design, paths, *, covers=(), nets=None):
+def select(layout, design, paths, *, covers=(), nets=None, anchors=()):
     """The layout holding only the instances a script names by path (B4, M3, K15): the entities
-    of those instances and of the instances below them, the routes of the nets whose every
+    of those instances and of the instances below them, explicit entity keys in anchors, the routes of the nets whose every
     connection is inside them (or exactly the nets ``nets`` names), the covers named, the wires
     both of whose ends are kept, and the ``inst`` rows of the instances kept. A path that names
     no instance, a net the design and the layout lack, or a cover the layout lacks is
     ``Misuse``."""
+    anchors = frozenset(anchors)
+    unknown = anchors.difference(layout.entities)
+    if unknown:
+        raise Misuse(f"select: unknown anchor {min(unknown)!r}")
     paths = tuple(paths)
     for p in paths:
         if p not in design.instances:
@@ -254,7 +258,10 @@ def select(layout, design, paths, *, covers=(), nets=None):
             return bool(names) and all(p in chosen for p in names)
         return None                              # a wire's pole: decided after the wires
 
-    ents = {k: e for k, e in layout.entities.items() if wanted(k) is True}
+    # Keep the anchor's owner declaration, without pulling in its other entities.
+    owners = {key_owner(k) for k in anchors}
+    anchor_nets = {n for o in owners if owner_kind(o) == "net" for n in _NAMES.findall(o[1:])}
+    ents = {k: e for k, e in layout.entities.items() if wanted(k) is True or k in anchors}
     wires = tuple(w for w in layout.wires
                   if split_end(w.a)[0] in ents and split_end(w.b)[0] in ents)
     kept_nets = {w.net for w in wires}
@@ -264,9 +271,9 @@ def select(layout, design, paths, *, covers=(), nets=None):
     wires = tuple(w for w in layout.wires
                   if split_end(w.a)[0] in ents and split_end(w.b)[0] in ents)
     return layout._replace(
-        entities=ents, insts={p: r for p, r in layout.insts.items() if _inside(p, paths)},
-        nets=tuple(n for n in layout.nets if n in chosen),
-        covers=tuple(c for c in layout.covers if c in covers), wires=wires)
+        entities=ents, insts={p: r for p, r in layout.insts.items() if _inside(p, paths) or p in owners},
+        nets=tuple(n for n in layout.nets if n in chosen or n in anchor_nets),
+        covers=tuple(c for c in layout.covers if c in covers or "+" + c in owners), wires=wires)
 
 
 def merge(base, other):

@@ -800,6 +800,10 @@ commands on the live game (K17).
   a paste being built that never holds says, in its line (K9), what of the paste was not built.
   `have ITEM` is what the force's logistic networks hold of the item now, as the game counts
   it.
+  On a layout paste marked `strict`, built checks every originally requested name and cell
+  for a standing entity with the meaningful facing (X7), including any the game refused.
+  Otherwise it tracks the accepted work as before. Straight pipe has no meaningful facing.
+  Recipe, wiring and settings are checked separately by comparison.
 - **K17.** Each action of a plan is also a command, written with the same words, that acts on
   the live game or on the planner. The live game is driven by those commands.
 
@@ -848,6 +852,8 @@ commands on the live game (K17).
   `power`, `pollution` and `evolution` among the names of `--items` add the columns of K33;
   `--with FILE.py` adds the columns that file's `columns(record)` returns. It reads the record
   file alone and needs no game.
+  A material basket uses the same machine and recipe assumptions and shares coproducts
+  across targets. K19 interval rows give separately measured production and use rates.
 - **K25.** A headless game has no player to hold the game's alerts, so a play reads its own from
   what stands, at each interval and each look: the force's entities destroyed and what it
   destroyed since the map began (`lost`, `kills`), its entities not at full health (`damaged`),
@@ -1232,6 +1238,10 @@ poles, roboports and beacons.
   has not arrived, robots still to bring it (a carry in, a pasted fuel or module order). A reading kept in a file (`fk read
   -o FILE`) loads back through a call of B18, and its layout is what a compile keeps off and
   joins.
+  Readings include inserter targets and observed pole and logistic chest network identities
+  where exposed. A separate snapshot gives deployed robots, cargo, orders, energy, charging,
+  network counts and optional item supply. Spatial counts use current positions. Interval
+  averages weight samples by elapsed ticks to the next observation.
 - **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
   compare, census, stock, and look, which also takes the terrain of its area (X19). No view
   makes a game call of its own. The view commands, and the views a plan asks for (K21), take the
@@ -1292,6 +1302,9 @@ poles, roboports and beacons.
 
 **Writing**
 
+  An editable export uses labelled entity lines and internal wire rows accepted by Literal.
+  Each observed copper component gets its own local power id. A section of a wider reading
+  returns crossing wires and straddling entity keys alongside the selected origins.
 - **X10.** A paste is the only write of a layout. It pastes what the layout has and removes only
   what stands on those cells. On a game where building is free a paste builds at once, and
   carries out itself the upgrades the game would otherwise only mark. Written with `ghosts`
@@ -1325,6 +1338,7 @@ poles, roboports and beacons.
   a request, adding or cutting a wire, ordering an upgrade, queueing research. An action the game
   would not do for a player, such as a quarter turn of an entity that is not square, is refused
   and reported with the reason (R2).
+  A recipe change reports the items the game removes as part of the change.
 - **X14.** Generic Lua is a call, for actions no named call covers. `game --file NAME WORD ...`
   hands the file its words as `ARGS` (`ARGS.words` in order, `ARGS.kv` for `KEY=VALUE` words);
   a NAME the plan's folder does not hold is read from the library, whose Lua files are such
@@ -1428,6 +1442,8 @@ former neighbours to each other.
 - **Y13.** For every pole the toolkit places, the copper wires in the game are the ones the layout
   has: poles of one power net id (M26) are joined, and poles of different ids never are. The
   player does nothing for it and is told only when it fails. A paste cuts every copper wire the game has between two poles of the layout that the layout lacks (the game joins the neighbours of a pole lost with no ghost), and returns each cut.
+  Selection can explicitly retain standing anchors by key, keeping wires between retained ends.
+  A script can assign declared power ids to standing poles independently of game network numbers.
 - **Y14.** Every write that pastes a pole lists each pole within reach of it, standing or ghost,
   with the layout's wires. This holds for a layout of one pole and for a pole pasted by name (X12),
   which joins nothing by itself.

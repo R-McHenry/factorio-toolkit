@@ -317,10 +317,10 @@ The layout a route step starts from (S2, U1): the design's own entities as they 
 ### `select`
 
 ```python
-select(layout, design, paths, *, covers=(), nets=None)
+select(layout, design, paths, *, covers=(), nets=None, anchors=())
 ```
 
-The layout holding only the instances a script names by path (B4, M3, K15): the entities of those instances and of the instances below them, the routes of the nets whose every connection is inside them (or exactly the nets ``nets`` names), the covers named, the wires both of whose ends are kept, and the ``inst`` rows of the instances kept. A path that names no instance, a net the design and the layout lack, or a cover the layout lacks is ``Misuse``.
+The layout holding only the instances a script names by path (B4, M3, K15): the entities of those instances and of the instances below them, explicit entity keys in anchors, the routes of the nets whose every connection is inside them (or exactly the nets ``nets`` names), the covers named, the wires both of whose ends are kept, and the ``inst`` rows of the instances kept. A path that names no instance, a net the design and the layout lack, or a cover the layout lacks is ``Misuse``.
 
 ### `merge`
 
@@ -1304,6 +1304,10 @@ One entity's live state.
 | `upgrade` | `str | None` | `None` |
 | `requests` | `tuple` | `()` |
 | `awaits` | `tuple` | `()` |
+| `pickup` | `tuple` | `()` |
+| `drop` | `tuple` | `()` |
+| `network` | `int | None` | `None` |
+| `grid` | `int | None` | `None` |
 
 ## Functions imported as they are
 
@@ -1363,6 +1367,14 @@ layout_dumps(layout: Layout, catalog=None) -> str
 
 A ``Layout`` -> its canonical text. With a catalog it is the writer: it refuses a layout that breaks an invariant (I1) by raising ``InvariantError``.
 
+### `material_cost`
+
+```python
+material_cost(basket, **options)
+```
+
+Continuous batch equivalents, sharing coproducts. Raw inputs and machine-seconds.
+
 ### `measure`
 
 ```python
@@ -1398,7 +1410,7 @@ Run a design in Lua mode (O6): its own entities in the oracle, its nets carried 
 ### `join_standing`
 
 ```python
-join_standing(layout, reading, *, name='stands', catalog=None)
+join_standing(layout, reading, *, name='stands', catalog=None, power_ids=None)
 ```
 
 ``layout`` with the electric poles, the roboports and the sources of power that stand in ``reading`` (ghosts among them, nothing ordered out), and the copper wires between those poles. Returns ``(layout, poles, roboports)``: the layout, and the keys it gave the poles and the roboports (``+<name>/p0`` ..., ``+<name>/r0`` ...), to pass to ``place_poles(..., standing=poles)`` and ``place_roboports(..., standing=roboports)``. The sources (``+<name>/s0`` ...) stand as the reading shows them, turned and set as they are; the power budget counts them (Q14).
@@ -1741,4 +1753,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `layout_dumps`, `layout_loads`, `lua_mode`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

@@ -5402,3 +5402,12 @@ kit's plant pasted as ghosts at -12,-14 with its pump at -33,-33, constructed by
 `4 turbines make 50.4 kW at night, reactor 1000 degrees, 2 exchangers hot, 0 ghosts left`. A
 cold plant takes 7 fuel cells while it warms. The fluid router and judge files, 91 tests OK;
 the builder's run of every `test_router_*.py`, 183 OK. `SPEC.md` holds 290 promises with M42.
+
+## Astra, first field regressions
+
+See docs/ASTRA.md for the acceptance run and usage. X9 uses local copper components
+to avoid reconnecting independent grids through the default id when writing recovered source.
+Y13 keeps selection explicit because including all standing sources could re-paste unrelated work.
+K16 strict is opt-in so historic plans can still wait on just the accepted work.
+X1 robot orders and provider counts come from the installed 2.1.28 runtime API and a private
+copy of steady50_ninety. K24 combines roots before allocating coproducts.

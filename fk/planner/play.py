@@ -76,6 +76,7 @@ class State:
                                     # what it ordered out still stood, every upgrade it
                                     # marked was done (the old name gone from its cell), and
                                     # every piece it turned stood facing the paste's way
+    intended: tuple = ()
     holding: tuple = ()             # what kept it from being built at the last look (K9)
 
     @property
@@ -104,7 +105,19 @@ def unbuilt(s, look: C.Look) -> tuple:
     out += [("ordered out",) + p for p in ((s.ordered or frozenset()) - same)
             & look.standing_cells]
     out += [("upgrade",) + p for p in (s.upgrading or frozenset()) & look.standing_cells]
-    out += [("turned", c, n) for c, n, d in turned if (c, n, d) not in look.standing_facing]
+    out += [("turned", c, n) for c, n, d in turned if (c, n, d) not in look.standing_facing
+            and not (n == "pipe" and any((x, y) == (c, n)
+                                         for x, y, _ in look.standing_facing))]
+    if s.intended:
+        facing = {(c, n): d for c, n, d in look.standing_facing}
+        waiting = {(c, n) for _, c, n in out}
+        for c, n, d in s.intended:
+            if (c, n) in waiting:
+                continue
+            if (c, n) not in facing:
+                out.append(("missing" if (c, n) in s.pasted else "refused", c, n))
+            elif d >= 0 and facing[c, n] != d:
+                out.append(("direction", c, n))
     return tuple(sorted(out))
 
 
@@ -113,7 +126,9 @@ def holding_text(holding: tuple, most: int = 4) -> str:
     counts = {}
     for what, *_p in holding:
         counts[what] = counts.get(what, 0) + 1
-    names = {"ghost": ("ghost", "ghosts"), "ordered out": ("ordered out still standing",) * 2,
+    names = {"missing": ("missing",) * 2, "refused": ("not accepted",) * 2,
+             "direction": ("wrong direction",) * 2, "ghost": ("ghost", "ghosts"),
+             "ordered out": ("ordered out still standing",) * 2,
              "upgrade": ("upgrade not done", "upgrades not done"),
              "turned": ("turned piece not yet standing turned",
                         "turned pieces not yet standing turned")}
@@ -313,6 +328,7 @@ class Play:
         out = set()
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None:
+                out.update((c, n) for c, n, _ in s.intended)
                 out |= (s.pasted or frozenset()) | (s.ordered or frozenset()) | (
                     s.upgrading or frozenset()) | frozenset(
                     (c, n) for c, n, _d in (s.turned or frozenset()))
@@ -394,8 +410,10 @@ class Play:
             s.turned = frozenset((tuple(c), n, int(d)) for c, n, _f, d in turned) if turned \
                 else frozenset()
             # what an action pasted on another surface is read there (K26)
+            s.intended = getattr(res, "intended", ())
             surface = split_on(a.word, a.args)[1]
             if surface:
+                s.intended = tuple(sorted(_tag(s.intended, surface)))
                 s.pasted, s.ordered = _tag(s.pasted, surface), _tag(s.ordered, surface)
                 s.upgrading, s.turned = _tag(s.upgrading, surface), _tag(s.turned, surface)
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
@@ -424,6 +442,7 @@ class Play:
                 continue
             out.append({"place": list(s.place), "started": s.started, "done": s.done,
                         "fired": s.fired, "next_at": s.next_at, "built": s.built,
+                        "intended": [[list(c), n, d] for c, n, d in s.intended],
                         "pasted": None if s.pasted is None else sorted(
                             [list(c), n] for c, n in s.pasted),
                         "ordered": None if s.ordered is None else sorted(
@@ -445,6 +464,7 @@ class Play:
                 continue
             s.started, s.done, s.fired = e["started"], e["done"], e.get("fired", 0)
             s.next_at, s.built = e.get("next_at"), e.get("built")
+            s.intended = tuple((tuple(c), n, d) for c, n, d in e.get("intended", ()))
             pd = e.get("pasted")
             s.pasted = None if pd is None else frozenset((tuple(c), n) for c, n in pd)
             od = e.get("ordered")
@@ -612,9 +632,14 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         # `ghosts` after the cell: robots construct it (X10); without it the planner builds at
         # once. `force` (`--force` as a command): a forced paste, the game asked for the ground
         # (X10)
-        return gwrite.paste(game, load(path(args[0])), (x, y, 0), name=a.name or "",
-                            ghosts=True if "ghosts" in args[1:] else None,
-                            forced=bool({"force", "--force"} & set(args[1:])))
+        layout = load(path(args[0]))
+        result = gwrite.paste(game, layout, (x, y, 0), name=a.name or "",
+                              ghosts=True if "ghosts" in args[1:] else None,
+                              forced=bool({"force", "--force"} & set(args[1:])))
+        if "strict" in args[1:]:
+            from ..game.inspection import intention
+            result = dataclasses.replace(result, intended=intention(layout, at=(x, y, 0)))
+        return result
     if w == "remove":
         if args[0] == "--dropped":
             # what the record has pasted that this layout (pasted at @X,Y) no longer holds (X11):

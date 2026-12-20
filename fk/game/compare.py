@@ -314,15 +314,60 @@ def _parse_line(line: str):
     return label, name, x, y, d, attrs
 
 
-def to_literal(reading, path: str, *, catalog=None) -> str:
-    """A reading as a Literal file (X9, L4): a blueprint string where the codec is there, else an
+def to_literal(reading, path: str, *, catalog=None, editable=False) -> str:
+    """With editable=True write labelled source and local copper component ids. Otherwise
+    a reading as a Literal file (X9, L4): a blueprint string where the codec is there, else an
     entity list, one line for each entity and a ``w`` line for each wire. Returns the path."""
     catalog = _catalog(catalog)
     lay = reading.layout
     text = None
+    if editable:
+        from ..layout.text import entity_line, sort_wires, split_end
+        labels, lines, used = {}, [], set()
+        # Use observed components, never transient game network numbers, as source ids.
+        from collections import defaultdict
+        adjacent = defaultdict(set)
+        for wire in lay.wires:
+            if wire.colour == "copper" and wire.a in lay.entities and wire.b in lay.entities:
+                adjacent[wire.a].add(wire.b)
+                adjacent[wire.b].add(wire.a)
+        power = {}
+        for key in sorted(lay.entities, key=natural_key):
+            ent = lay.entities[key]
+            x, y = lay.xy(ent)
+            base = ("m" if x < 0 else "p") + str(abs(x)) + "_" + (
+                "m" if y < 0 else "p") + str(abs(y)) + "_" + ent.name
+            label = base
+            i = 1
+            while label in used:
+                i += 1
+                label = f"{base}_{i}"
+            used.add(label)
+            labels[key] = label
+            if catalog.kind(ent.name) == "electric-pole":
+                todo = [key]
+                while todo:
+                    k = todo.pop()
+                    if k not in power:
+                        power[k] = label
+                        todo.extend(adjacent[k])
+                ent = ent.with_attrs(power=power[key])
+            lines.append(entity_line(lay, ent, key=False, label=label))
+
+        def end(s):
+            k = split_end(s)[0]
+            return labels[k] + s[len(k):]
+
+        for w in sort_wires(lay.wires):
+            net = w.net
+            if w.colour == "copper":
+                net = power.get(w.a, power.get(w.b, net))
+            lines.append(f"w {net or '-'} {w.colour} {end(w.a)} {end(w.b)}")
+        text = "\n".join(lines) + "\n"
     try:
         from ..layout import blueprint
-        text = blueprint.encode(blueprint.to_blueprint(lay, catalog))
+        if not editable:
+            text = blueprint.encode(blueprint.to_blueprint(lay, catalog))
     except NotImplementedError:
         text = None
     if text is None:

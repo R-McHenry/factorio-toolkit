@@ -88,6 +88,7 @@ class _Elab:
         self.instances = {}
         self.ports = {}
         self.nets = {}
+        self.literal_wires = []
         self.entities = {}              # key -> Entity, in the root node
         self.insts = {}                 # path -> InstRec
         self.names = {}                 # module instance path -> {entity name: key}
@@ -427,7 +428,11 @@ class _Elab:
                                "library", name)
             lpath = lib if os.path.exists(lib) else lpath
         params = {k: v for k, v in vals.items() if k != "file"}
-        rows, found = litmod.read(lpath, params, child, self.cat)
+        links = []
+        rows, found = litmod.read(lpath, params, child, self.cat, wires=links)
+        from ..layout.record import WireRec
+        self.literal_wires.extend(WireRec(w.net, w.colour, f"{cpath}/{w.a}", f"{cpath}/{w.b}")
+                                  for w in links)
         self.findings.extend(found)
         self.instances[cpath] = M.Instance(
             cpath, M.LITERAL, name, tuple(sorted(((k, _plain(v)) for k, v in params.items()),
@@ -1261,7 +1266,9 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
         if a is not None:
             a = a.tuple(a.node) if hasattr(a, "tuple") else tuple(sorted(a.cells(a.node)))
         insts[path] = InstRec(path, inst.kind, t.x, t.y, t.rot, a)
+    from ..layout.text import sort_wires
     layout = Layout(name=name, node=el.root, entities=dict(el.entities), insts=insts,
+                    wires=sort_wires(el.literal_wires),
                     nets=tuple(sorted(el.nets)), area=area)               # I1: the design's box
     lines = [f"{name}: {len(el.instances)} instances, {len(el.ports)} ports, {len(el.nets)} nets, "
              f"{len(el.entities)} entities"]
