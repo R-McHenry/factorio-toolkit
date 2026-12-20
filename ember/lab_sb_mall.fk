@@ -1,0 +1,30 @@
+import Assembler, Chest from "machines.fk"
+lanes = Literal<file="kilnway_shop.ent"> @(0,0)
+port iron: in iron-plate @(0,0,n)
+port copper: in copper-plate @(-13,4,w)
+winder = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-8,4)
+board = Assembler<entity=assembling-machine-2, recipe=electronic-circuit> @(-8,8)
+gear3 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(4,3)
+gear6 = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(4,6)
+belts = Assembler<entity=assembling-machine-2, recipe=transport-belt> @(4,10)
+bin0 = Chest<entity=storage-chest> @(7,10)
+net made0: belts.take duty=0.28 -> bin0.fill, labs.feed duty=0.018
+drill = Assembler<entity=assembling-machine-2, recipe=electric-mining-drill> @(4,13)
+bin1 = Chest<entity=storage-chest> @(7,13)
+net made1: drill.take duty=0.09 -> bin1.fill
+hands = Assembler<entity=assembling-machine-2, recipe=inserter> @(4,16)
+bin2 = Chest<entity=storage-chest> @(7,16)
+net made2: hands.take duty=0.134 -> bin2.fill
+cases = Assembler<entity=assembling-machine-2, recipe=assembling-machine-1> @(4,19)
+bin3 = Chest<entity=storage-chest> @(7,19)
+net made3: cases.take duty=0.023 -> bin3.fill
+labParts = Literal<file="kilnway_lab.ent"> @(0,0)
+labs = Assembler<entity=assembling-machine-2,recipe=lab> @(4,22)
+labBox = Chest<entity=storage-chest> @(7,23)
+net madeLab: labs.take duty=0.018 -> labBox.fill
+net copperFeed: copper -> winder.feed duty=0.495
+net winding: winder.take duty=0.495 -> board.feed duty=0.33
+net plates: iron -> gear3.feed duty=0.35, gear6.feed duty=0.35, board.feed duty=0.33, belts.feed duty=0.28, drill.feed duty=0.09, hands.feed duty=0.134, cases.feed duty=0.023
+net wheels: gear3.take duty=0.35, gear6.take duty=0.35 -> belts.feed duty=0.28, drill.feed duty=0.09, hands.feed duty=0.134, cases.feed duty=0.023, labs.feed duty=0.018
+net circuits: board.take duty=0.33 -> drill.feed duty=0.09, hands.feed duty=0.134, cases.feed duty=0.023, labs.feed duty=0.018
+network = Literal<file="kw_port.ent"> @(-5,15)

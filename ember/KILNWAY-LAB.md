@@ -1,0 +1,39 @@
+# Kilnway factory tests
+
+Use **30 blue packs/min** as the sustained planning allowance for one supplied bay after startup. Reserve 90 green circuits, 90 copper plates, 90 plastic, 30 engines and 15 sulfur each minute at the eastern bus inputs. Supply these before counting any surplus for other consumers. Delivery and consumption upstream of those inputs still need a game check.
+
+## Measurements
+
+FK Oracle, Factorio 2.1.28, no research bonuses, free power, no enemies or construction delay. Figures are item arrivals at output chests per minute. Each run uses three consecutive two-minute windows after the indicated warmup. Small variations come from batch timing and stored items. Use the recipe ceiling for sustained planning even if one window exceeds it.
+
+| Layout | Input allowance per minute | Warmup | Window rates | Six-minute mean |
+|---|---|---:|---|---:|
+| Science alone | As above, directly at machine bay | 3 min | 28.5 / 28.5 / 31.5 | 29.50 packs |
+| East bus plus science | As above, plastic and sulfur at source chests | 10 min | 30.5 / 30 / 30.5 | 30.33 packs |
+| Green circuits, one copy | 90 iron, 135 copper | 3 min | 88.5 / 90 / 90 | 89.50 circuits |
+| Engines | 153 iron, 38.25 steel | 10 min | 37.5 / 38 / 38 | 37.83 engines |
+
+The integrated test includes the 283-entity bay, 181-entity bus extension, 175-entity chemical delivery route and both source chests. The original inserter at (92,101) extracted 51.5 plastic/min, which capped the recipe at about 17.2 packs/min. Replacing it with a fast inserter raised measured plastic delivery to 90/min. With the new pickup, windows starting at minute 6 produced 19.5, 24 and 30.5 packs/min as the belts filled. Engines also took time to fill their line. With the same input rates they averaged 30.17/min starting at minute 3 and 37.83/min starting at minute 10.
+
+Allow both board copies for science plus other consumers. One copy has essentially no surplus for the mall or electric engines. A second copy on shared belts is a capacity assumption. The test measures one. The engine line has roughly 8 engines/min available after blue science, before robot pickup and other uses.
+
+## Shops
+
+The oracle substitutes steel chests for logistics chests. A powered roboport enables the network-controlled arms, but the oracle removes items at the test demand rates. These are controlled draw tests. The actual network, stock limits, bots, travel times and upstream supply remain outside the test.
+
+* **Mall** offered 450 iron and 135 copper/min. At a draw of 12 belts, 3 drills, 8 inserters and 2 AM1/min, it delivered those rates plus 7 labs in six minutes. The first test roboport missed the lab output arm. Moving the fixture beside the row restored pickup.
+* **Oil equipment** offered 90 steel, 120 copper and two separate 180 iron/min feeds. With continuous unrestricted withdrawal it delivered 54.5 pipe and 3.5 tanks/min while the other outputs stalled. Limiting withdrawal to 8 pipe, 4 underground pipe endpoints and 2 tanks/min allowed 17 chemical plants and 3 pumpjacks to reach their bins in six minutes. Keep pipe stock capped and let the internal line back up. The refinery recipe changeover is outside this test.
+
+## Reproduction
+
+Run in C:/fk/ember with PYTHONPATH=C:/fk. The wrappers expose module nets at the top level so the oracle can supply and drain them. The harness compares every production entity, coordinate, orientation and attribute against the compiled layouts before testing. The extra network fixture is excluded from that comparison. Oracle supplies at the named inputs only. It does not manufacture intermediate products for the modules.
+
+```powershell
+python -B sb_lab.py --check
+python -B sb_lab.py science boards
+python -B sb_lab.py east engines --warm 10
+python -B sb_lab.py mall oil --stocked
+python -B sb_lab.py oil
+```
+
+Use --inspect for assembler inventory and selected belt readings. Use --scale to change all input allowances. Recompile changed production layouts first and keep the corresponding lab_sb_*.fk wrapper synchronized. The east fixture explicitly names the two input chest items because generic chests otherwise allow several recipe ingredients.

@@ -2,6 +2,10 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Measured production
+
+[Oracle tests and supply budgets](KILNWAY-LAB.md) cover the actual east bus, science bay, board and engine modules and two shops. Plan on 30 blue packs/min per supplied pair. The production plan now uses a fast plastic pickup at (92,101). Rebuild with east_build.py and check the fixtures after changing the modules.
+
 ## How to iterate
 
 * Edit the relevant track wherever its decision belongs, even before the last successful observation. Put a wait on the track that needs it. A construction order can be issued while an earlier build is still being supplied. Use `done` for issuance and `built` for an actual physical dependency.
@@ -21,7 +25,7 @@ Plastic comes east along y108 from (92,100). Sulfur from the starter chemical pl
 
 The first paired bay is in the plan. The cable belt and green circuits join from opposite sides at (215,74). The advanced circuits flow south at x221, turn under the end of the chemical feed, then head north at x223. The one-tile gap at (222,100) prevents the chemical belt from spilling into the red circuits. Blue science exits at (230,70) for delivery to the two labs served by (11,-1). The second Boards instance extends the same rib south to y94, giving 180 green circuits/min at combined declared duty. The engine line and the green circuit lines also supply robot pickup.
 
-The eastern bus, paired bay and chemical delivery require 484 regular belts, 32 underground endpoints, 4 splitters, 15 AM2, 26 normal arms, 22 long arms, 9 fast arms, 47 poles, 2 storage chests and one requester. Budget the additional port, starter arm shop and 76-entity circuit extension separately.
+The eastern bus, paired bay and chemical delivery require 484 regular belts, 32 underground endpoints, 4 splitters, 15 AM2, 25 normal arms, 22 long arms, 10 fast arms, 47 poles, 2 storage chests and one requester. Budget the additional port, starter arm shop and 76-entity circuit extension separately.
 
 Before placing tiles, sketch each bay with its inputs, repeated machine rows, local intermediates and output destination. A simplified netlist rendered as an image can help compare arrangements. Review the compiled map at district scale for a straight spine, clear branch boundaries and short handoffs. Trace direction, ingredient coverage and crossings separately in FK.
 

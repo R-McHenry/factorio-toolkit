@@ -1,6 +1,6 @@
 fkp 3 sb_chemfeed
 inst parts literal origin 0,0 rot 0
-e parts/1 inserter 92,101
+e parts/1 fast-inserter 92,101
 e parts/2 small-electric-pole 94,102
 e parts/3 transport-belt 92,102 S
 e parts/4 transport-belt 92,103 S

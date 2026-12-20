@@ -1,0 +1,30 @@
+import Assembler, Chest from "machines.fk"
+runs = Literal<file="sb_science.ent"> @(0,0)
+port greens: in electronic-circuit @(0,0,n)
+port copper: in copper-plate @(4,0,n)
+port plastic, sulfur: in plastic-bar | sulfur @(8,0,n)
+port motors: in engine-unit @(14,0,n)
+cable = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(4,3)
+bin = Chest<entity=storage-chest> @(16,2)
+red0 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,10)
+blue0 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,10)
+red1 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,13)
+blue1 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,13)
+red2 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,16)
+blue2 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,16)
+red3 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,19)
+blue3 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,19)
+red4 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,22)
+blue4 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,22)
+red5 = Assembler<entity=assembling-machine-2,recipe=advanced-circuit> @(4,25)
+blue5 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,25)
+blue6 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,28)
+blue7 = Assembler<entity=assembling-machine-2,recipe=chemical-science-pack> @(12,31)
+net metal: copper -> cable.feed
+net winding: cable.take -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
+net chips: greens -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
+net bars: plastic -> red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed
+net advanced: red0.take, red1.take, red2.take, red3.take, red4.take, red5.take -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net yellow: sulfur -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net engines: motors -> blue0.feed, blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, blue7.feed
+net packs: blue0.take, blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take, blue7.take -> bin.fill

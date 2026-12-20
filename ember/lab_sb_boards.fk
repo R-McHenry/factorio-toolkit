@@ -1,0 +1,17 @@
+import Assembler, Chest from "machines.fk"
+lanes = Literal<file="sb_boards.ent"> @(0,0)
+port iron: in iron-plate @(0,0,n)
+port copper: in copper-plate @(10,0,n)
+a = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(7,3)
+b = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(7,9)
+greenA = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(3,3)
+greenB = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(3,9)
+binA = Chest<entity=storage-chest> @(3,6)
+binB = Chest<entity=storage-chest> @(3,12)
+net winding: copper -> a.feed duty=0.75, b.feed duty=0.75
+net sheet: iron -> greenA.feed duty=0.5, greenB.feed duty=0.5
+net wireA: a.take duty=0.75 -> greenA.feed duty=0.5
+net wireB: b.take duty=0.75 -> greenB.feed duty=0.5
+net resultA: greenA.take duty=0.5 -> binA.fill
+net resultB: greenB.take duty=0.5 -> binB.fill
+network = Literal<file="kw_port.ent"> @(-5,6)

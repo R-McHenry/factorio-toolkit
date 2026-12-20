@@ -32,7 +32,7 @@ def east():
     p.save('sb_east')
 
     p=Parts()
-    p.put('inserter',92,101,'N')
+    p.put('fast-inserter',92,101,'N')
     p.pole(94,102)
     p.col(92,102,107)
     p.row(92,208,108)

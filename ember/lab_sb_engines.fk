@@ -1,0 +1,23 @@
+import Assembler, Chest from "machines.fk"
+lanes = Literal<file="kw_motor.ent"> @(0,0)
+port steel: in steel-plate @(7,29,e)
+port iron: in iron-plate @(11,35,e)
+cogs = Assembler<entity=assembling-machine-2,recipe=iron-gear-wheel> @(3,32)
+pipes = Assembler<entity=assembling-machine-2,recipe=pipe> @(9,32)
+bin = Chest<entity=storage-chest> @(0,32)
+motor0 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,0)
+motor1 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,3)
+motor2 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,6)
+motor3 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,9)
+motor4 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,12)
+motor5 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,15)
+motor6 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,18)
+motor7 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,21)
+motor8 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,24)
+motor9 = Assembler<entity=assembling-machine-2,recipe=engine-unit> @(3,27)
+net sheet: iron -> cogs.feed duty=0.425, pipes.feed duty=0.85
+net gears: cogs.take duty=0.425 -> motor0.feed duty=0.85, motor1.feed duty=0.85, motor2.feed duty=0.85, motor3.feed duty=0.85, motor4.feed duty=0.85, motor5.feed duty=0.85, motor6.feed duty=0.85, motor7.feed duty=0.85, motor8.feed duty=0.85, motor9.feed duty=0.85
+net tube: pipes.take duty=0.85 -> motor0.feed duty=0.85, motor1.feed duty=0.85, motor2.feed duty=0.85, motor3.feed duty=0.85, motor4.feed duty=0.85, motor5.feed duty=0.85, motor6.feed duty=0.85, motor7.feed duty=0.85, motor8.feed duty=0.85, motor9.feed duty=0.85
+net alloy: steel -> motor0.feed duty=0.85, motor1.feed duty=0.85, motor2.feed duty=0.85, motor3.feed duty=0.85, motor4.feed duty=0.85, motor5.feed duty=0.85, motor6.feed duty=0.85, motor7.feed duty=0.85, motor8.feed duty=0.85, motor9.feed duty=0.85
+net engines: motor0.take duty=0.85, motor1.take duty=0.85, motor2.take duty=0.85, motor3.take duty=0.85, motor4.take duty=0.85, motor5.take duty=0.85, motor6.take duty=0.85, motor7.take duty=0.85, motor8.take duty=0.85, motor9.take duty=0.85 -> bin.fill
+network = Literal<file="kw_port.ent"> @(-5,16)
