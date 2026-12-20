@@ -11,7 +11,19 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 Construction releases can now overlap. Shared workshop batches still have timed reservations, which can be changed as measurements improve. The old retry of the same storage chest conversion was removed because its wait can now continue. The temporary copper delivery to a chest later removed was dropped. The research queue refills as earlier technologies finish.
 
-## Current revision
+## Eastern iron and the current revision
+
+The local comparison is **522081a**. The short private plays ended at 107, 112, 120 and 126 minutes across successive edits, all from steady50_ninety with automatic matching. The measurement at 125m55s comes from kw_firstore126. This is a partial test of that schedule. A clean full replay remains open.
+
+* The eastern connection was built at 113m10s. At 119m55s two missing splitters had stopped the mine. Four drills were blocked and seven were unpowered. The chestless splitter assembler had filled its output. Replacing the two junctions with three belts, supplying poles and taking splitters from the assembler let the system start. At 122m55s all 11 installed drills worked and ore had reached (245,-10).
+* At 125m55s the new iron furnaces had completed **445 plates**. Eight were working, six had no fuel and ten lacked inputs. Both (90,61) and (101,62) carried iron plates. The mall belt machine had completed three cycles and its output was full. Total iron production in the minute ending at 126 reached **810**, up from 512 in the minute ending at 120. These are single minute samples. Copper at the new site was still zero. The reactor was running again at 968 degrees.
+* At 126 the run had one new storage chest, 12 missing, 36 unbuilt drills, 28 unbuilt inserters and five missing ports. Explosives research was 25% complete. The next test should check the storage chest and circuit supply as well as the northern relay chain. The nests have not been swept.
+
+The latest edit gives the ore line its belt connections from the beginning and restores the full splitters when two are free. The mill waits for the workshop arms. The mine gets its port before the competing relays. The starter recipes are set on AM1 before upgrading because issuing the AM2 order did not prove the machines were installed. Chest batches keep the machine until their craft counts are reached. These changes passed the plan and layout checks and need a gameplay test. If circuits are scarce the shared workshop can still wait, so watch its finished count.
+
+[Engine shop](kw_motor.fk) takes iron and steel and makes gears and pipes locally. Its ten machines were checked at 85% duty, 38.25 engines/min. [Plastic](kw_poly.fk) uses a dedicated five-drill coal line and the refinery tank, checked at 270 bars/min. [Copper extension](kw_north.fk) brings the planned north field to 15 drills. These are designs. [Flow probe](kw_flow.lua) samples plant statuses, belts, reactor temperature and port coverage. Run the native build script to check all 32 initial ore routes and both branches of each of the 32 full routes.
+
+## Earlier comparison at 119 minutes
 
 Use 3d17731 for the exact 119-minute comparison plan. The edited schedule below still needs a fresh play. It advances iron and circuits for the inserter shop, moves explosives and land mines ahead of logistics robotics, and releases the bus, steel, oil equipment and southern route without waiting for all the ports. The new kw_grid, kw_shop and kw_loop pastes leave space for the permanent return lane and bus splitters. The build script derives them from the original layouts and rejects footprint conflicts. No intermediate chest, inserter or temporary belts have to be torn out for the bus.
 

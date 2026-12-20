@@ -157,6 +157,9 @@ from steady50_ninety
   at 99m50s
   upgrade @5,25 assembling-machine-1 assembling-machine-2
   upgrade @13,25 assembling-machine-1 assembling-machine-2
+  # Set the recipes on the machines that are physically present.
+  recipe @22,53 assembling-machine-1 splitter
+  recipe @22,56 assembling-machine-1 underground-belt
   splitUpgrade: upgrade @22,53 assembling-machine-1 assembling-machine-2
   tunnelUpgrade: upgrade @22,56 assembling-machine-1 assembling-machine-2
 ]
@@ -237,7 +240,7 @@ from steady50_ninety
   carry steel-chest 4 in @-4,2
   carry electronic-circuit 12 in @-4,2
   carry advanced-circuit 4 in @-4,2
-  at 108m
+  when made storage-chest >= 4
   recipe @-4,2 assembling-machine-1 steel-chest
   carry steel-plate 48 in @-4,2
   when have steel-chest >= 5
@@ -245,12 +248,12 @@ from steady50_ninety
   carry steel-chest 5 in @-4,2
   carry electronic-circuit 15 in @-4,2
   carry advanced-circuit 5 in @-4,2
-  at 111m
+  when made storage-chest >= 9
   recipe @-4,2 assembling-machine-1 long-handed-inserter
   carry inserter 32 in @-4,2
   carry iron-plate 32 in @-4,2
   carry iron-gear-wheel 32 in @-4,2
-  at 115m
+  at +3m
   recipe @-4,2 assembling-machine-1 steel-chest
   carry steel-plate 64 in @-4,2
   when have steel-chest >= 8
@@ -258,7 +261,7 @@ from steady50_ninety
   carry steel-chest 8 in @-4,2
   carry electronic-circuit 24 in @-4,2
   carry advanced-circuit 8 in @-4,2
-  at 126m
+  when made storage-chest >= 17
   recipe @-4,2 assembling-machine-1 steel-chest
   carry steel-plate 40 in @-4,2
   when have steel-chest >= 4
@@ -266,7 +269,7 @@ from steady50_ninety
   carry steel-chest 4 in @-4,2
   carry electronic-circuit 12 in @-4,2
   carry advanced-circuit 4 in @-4,2
-  at 129m
+  when made storage-chest >= 21
   recipe @-4,2 assembling-machine-1 steel-chest
   carry steel-plate 32 in @-4,2
   when have steel-chest >= 4
@@ -408,7 +411,7 @@ from steady50_ninety
   when built bridge and done east3 and research advanced-material-processing
   # The mill alone draws 48 inserters. Reserve the workshop arms first.
   when built auto
-  feed: paste kilnway_head.fkp @0,0 ghosts strict
+  feed: paste kw_firsthead.fkp @0,0 ghosts strict
   mill: paste kilnway_iron.fkp @0,0 ghosts strict
   wire @86,34 small-electric-pole @89,34 small-electric-pole copper
   wire @89,34 small-electric-pole @91,34 small-electric-pole copper
@@ -442,7 +445,7 @@ from steady50_ninety
 ]
 [
   when done east3 and built lead
-  eastOre: paste kw_pit.fkp @0,0 ghosts strict
+  eastOre: paste kw_firstpit.fkp @0,0 ghosts strict
   wire @273,-19 small-electric-pole @273,-25 small-electric-pole copper
   wire @273,-25 small-electric-pole @273,-31 small-electric-pole copper
   wire @273,-31 small-electric-pole @273,-37 small-electric-pole copper
@@ -552,8 +555,6 @@ from steady50_ninety
   when built splitUpgrade and built tunnelUpgrade and done shop
   decon 24,53,26,53
   decon 24,56,26,56
-  recipe @22,53 assembling-machine-2 splitter
-  recipe @22,56 assembling-machine-2 underground-belt
   turn @10,66 transport-belt S
   at +35s
   starter: paste kilnway_starter.fkp @0,0 ghosts strict
@@ -844,34 +845,37 @@ from steady50_ninety
   plastic: paste kw_poly.fkp @0,0 ghosts strict
   wire @94,98 small-electric-pole @96,97 small-electric-pole copper
 ]
-# Reassert after the construction bots have finished replacing the old machines.
+# Supply the starter even while the long feeder belts fill.
 [
-  at 112m
-  recipe @22,53 assembling-machine-2 splitter
-  recipe @22,56 assembling-machine-2 underground-belt
+  when built starter
   carry transport-belt 32 in @22,53
   carry iron-plate 40 in @22,53
   carry electronic-circuit 40 in @22,53
 ]
 [
-  at 112m
+  at 103m
   request @7,-1 requester-chest iron-plate=60 copper-cable=80 copper-plate=30
   carry iron-plate 80 in @8,-4
   at 116m
   carry electronic-circuit 32 in @28,32
 ]
 [
-  at 120m
+  when done eastOre and done feed
+  bypass: paste kw_firstore.fkp @0,0 ghosts strict
+  when built bypass and free splitter >= 2
   decon 261,-54,261,-53
-  decon 90,31,91,31
-  at +10s
-  bypass: paste kw_firstore.fkp @0,0 ghosts force
+  decon 90,31,90,31
+  at +35s
+  balanced: paste kw_orepair.fkp @0,0 ghosts strict
 ]
 [
-  at 120m
+  when done east3
+  at 102m
   carry wood 42 in @4,-4
-  carry copper-cable 42 in @4,-4
-  at +20s
+  carry copper-cable 84 in @4,-4
+]
+[
+  when made splitter >= 2 and ghosts storage-chest >= 1
   carry splitter 2 out @22,53
 ]
 )
