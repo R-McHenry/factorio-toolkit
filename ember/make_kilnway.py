@@ -20,6 +20,22 @@ def build(name):
         if conflicts: raise ValueError(conflicts)
         print('Lab addition',len(patch.entities))
         write_layout(patch,'kilnway_lab.fkp')
+def check_expansions():
+    # Compare footprints with the archived district. Terrain still needs a play.
+    cat=Catalog.load()
+    district=read_reading('kilnway123.json').layout
+    occupied={p:e.name for e in district.entities.values() for p in district.cells(cat,e)}
+    swaps={'kw_auto':{(1,-2),(1,0),(-3,-2),(3,0)},'kw_drill':{(27,30)}}
+    for name in ["kw_auto","kw_drill","kw_gray","kw_mines","kw_reach","kw_crude","kw_wells","kw_refine"]:
+        patch=read_layout(name+'.fkp')
+        for e in patch.entities.values():
+            for pos in patch.cells(cat,e):
+                if pos in occupied and not (pos in swaps.get(name,()) and
+                        occupied[pos] in ('inserter','fast-inserter') and e.name=='inserter'):
+                    raise ValueError((name,pos,occupied[pos],e.name))
+                occupied[pos]=name
+    print('Expansion footprints checked')
+
 if __name__=='__main__':
     build('kilnway_iron')
     build('kilnway_head')
@@ -33,3 +49,12 @@ if __name__=='__main__':
     build('kilnway_steel')
     build('kilnway_oil')
     build('kilnway_reserve')
+    build('kw_auto')
+    build('kw_drill')
+    build('kw_gray')
+    build('kw_mines')
+    build('kw_reach')
+    build('kw_crude')
+    build('kw_wells')
+    build('kw_refine')
+    check_expansions()

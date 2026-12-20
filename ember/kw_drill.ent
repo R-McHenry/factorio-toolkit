@@ -1,0 +1,1 @@
+inserter 27,30 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":26,"first_signal":{"name":"electric-mining-drill","type":"item"}}'

@@ -1,0 +1,3 @@
+fkp 3 kw_drill
+inst block literal origin 0,0 rot 0
+e block/1 inserter 27,30 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":26,"first_signal":{"name":"electric-mining-drill","type":"item"}}'

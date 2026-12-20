@@ -1,0 +1,56 @@
+fkp 3 kw_reach
+inst block literal origin 131,90 rot 0
+w 0 copper block/1 block/2
+w 0 copper block/2 block/3
+w 0 copper block/3 block/4
+w 0 copper block/4 block/5
+w 0 copper block/5 block/6
+w 0 copper block/6 block/7
+w 0 copper block/7 block/8
+w 0 copper block/8 block/9
+w 0 copper block/9 block/10
+w 0 copper block/10 block/11
+w 0 copper block/11 block/12
+w 0 copper block/12 block/13
+w 0 copper block/13 block/14
+w 0 copper block/14 block/15
+w 0 copper block/15 block/16
+w 0 copper block/16 block/17
+w 0 copper block/17 block/18
+w 0 copper block/18 block/19
+w 0 copper block/19 block/20
+w 0 copper block/20 block/21
+w 0 copper block/21 block/22
+w 0 copper block/22 block/23
+w 0 copper block/23 block/24
+w 0 copper block/24 block/25
+w 0 copper block/25 block/26
+e block/1 small-electric-pole 131,90
+e block/2 small-electric-pole 136,95
+e block/3 small-electric-pole 141,100
+e block/4 small-electric-pole 146,105
+e block/5 small-electric-pole 151,110
+e block/6 small-electric-pole 156,115
+e block/7 small-electric-pole 161,120
+e block/8 small-electric-pole 166,125
+e block/9 small-electric-pole 171,130
+e block/10 small-electric-pole 171,134
+e block/11 small-electric-pole 171,140
+e block/12 small-electric-pole 171,146
+e block/13 small-electric-pole 171,152
+e block/14 small-electric-pole 171,158
+e block/15 small-electric-pole 171,164
+e block/16 small-electric-pole 171,170
+e block/17 small-electric-pole 171,176
+e block/18 small-electric-pole 171,182
+e block/19 small-electric-pole 171,188
+e block/20 small-electric-pole 171,194
+e block/21 small-electric-pole 171,200
+e block/22 small-electric-pole 171,206
+e block/23 small-electric-pole 171,212
+e block/24 small-electric-pole 171,218
+e block/25 small-electric-pole 171,224
+e block/26 small-electric-pole 171,229
+e block/27 roboport 174,134
+e block/28 roboport 174,182
+e block/29 roboport 174,229

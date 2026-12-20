@@ -1,0 +1,28 @@
+chemical-plant 16,2 recipe=explosives
+assembling-machine-1 12,2 recipe=land-mine
+inserter 14,2 E
+inserter 10,2 E
+storage-chest 9,2
+small-electric-pole 6,3
+small-electric-pole 12,4
+small-electric-pole 15,4
+long-handed-inserter 17,9 S
+underground-belt 17,7 N ug=in
+underground-belt 17,5 N ug=out
+inserter 17,4 S
+small-electric-pole 18,9
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+pipe 6,0
+pipe 7,0
+pipe 8,0
+pipe 9,0
+pipe 10,0
+pipe 11,0
+pipe 12,0
+pipe 13,0
+pipe 14,0
+pipe 15,0

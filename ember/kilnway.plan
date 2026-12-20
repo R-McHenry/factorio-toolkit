@@ -231,12 +231,17 @@ from steady50_ninety
   wire @-47,46 small-electric-pole @-47,49 small-electric-pole copper
   at 105m
   recipe @-4,2 assembling-machine-1 steel-chest
-  carry steel-plate 40 in @-4,2
+  carry steel-plate 48 in @-4,2
   when have steel-chest >= 4
   recipe @-4,2 assembling-machine-1 storage-chest
   carry steel-chest 4 in @-4,2
   carry electronic-circuit 12 in @-4,2
   carry advanced-circuit 4 in @-4,2
+  at 111m
+  recipe @-4,2 assembling-machine-1 long-handed-inserter
+  carry inserter 20 in @-4,2
+  carry iron-plate 20 in @-4,2
+  carry iron-gear-wheel 20 in @-4,2
   at 117m
   recipe @-4,2 assembling-machine-1 splitter
   carry iron-plate 35 in @-4,2
@@ -287,122 +292,30 @@ from steady50_ninety
   carry iron-gear-wheel 45 in @0,2
   carry advanced-circuit 45 in @0,2
   carry steel-plate 45 in @0,2
-  at 102m
-  carry advanced-circuit 90 in @0,2
-  carry iron-gear-wheel 90 in @0,2
-  carry steel-plate 90 in @0,2
-  at +90s
-  carry steel-plate 45 in @0,2
-  at 106m
-  carry advanced-circuit 45 in @0,2
-  carry steel-plate 45 in @0,2
-  carry iron-gear-wheel 45 in @0,2
-  at +100s
-  at 111m
-  carry advanced-circuit 45 in @0,2
-  carry iron-gear-wheel 45 in @0,2
-  at 114m
-  carry advanced-circuit 90 in @0,2
-  carry steel-plate 90 in @0,2
-  carry iron-gear-wheel 90 in @0,2
-  at 117m45s
-  carry advanced-circuit 45 in @0,2
-  carry steel-plate 45 in @0,2
-  carry iron-gear-wheel 45 in @0,2
-  at +80s
-  at 120m
-  carry advanced-circuit 45 in @0,2
-  carry steel-plate 45 in @0,2
-  carry iron-gear-wheel 45 in @0,2
-  at 124m20s
-  carry iron-gear-wheel 45 in @0,2
-  carry steel-plate 45 in @0,2
-  carry advanced-circuit 45 in @0,2
-  at 132m
-  carry steel-plate 90 in @0,2
-  carry iron-gear-wheel 90 in @0,2
-  carry advanced-circuit 90 in @0,2
+  at 99m10s
+  decon -28,-2,-28,-2
+  decon -20,-18,-20,-18
+  decon 1,-2,1,-2
+  decon 1,0,1,0
+  decon -3,-2,-3,-2
+  decon 3,0,3,0
+  at +35s
+  auto: paste kw_auto.fkp @0,0 ghosts strict
+  when built auto
+  request @-1,-1 requester-chest iron-plate=40 advanced-circuit=45 steel-plate=45 iron-gear-wheel=45
+  request @-5,-1 requester-chest stone-brick=30 steel-plate=18
 ]
 [
   at 96m
   recipe @0,-4 assembling-machine-1 iron-gear-wheel
   carry iron-plate 100 in @0,-4
   at 99m
-  recipe @0,-4 assembling-machine-1 iron-gear-wheel
   carry iron-plate 100 in @0,-4
-  at +2m
-  carry iron-plate 100 in @0,-4
-  at 108m
-  recipe @0,-4 assembling-machine-1 assembling-machine-2
-  carry assembling-machine-1 8 in @0,-4
-  carry electronic-circuit 24 in @0,-4
-  carry iron-gear-wheel 40 in @0,-4
-  carry steel-plate 16 in @0,-4
-  at 111m
-  recipe @0,-4 assembling-machine-1 iron-gear-wheel
-  carry iron-plate 100 in @0,-4
-  at +75s
-  carry iron-plate 100 in @0,-4
-  at +85s
-  at 114m
-  carry iron-plate 100 in @0,-4
-  at +75s
-  carry iron-plate 100 in @0,-4
-  at 118m30s
-  carry iron-plate 100 in @0,-4
-  at 121m30s
-  carry iron-plate 90 in @0,-4
-  at 123m
-  recipe @0,-4 assembling-machine-1 assembling-machine-2
-  carry assembling-machine-1 4 in @0,-4
-  carry iron-gear-wheel 20 in @0,-4
-  carry steel-plate 8 in @0,-4
-  carry electronic-circuit 12 in @0,-4
-  at +75s
-  at +95s
-  at 126m
-  carry assembling-machine-1 3 in @0,-4
-  carry electronic-circuit 9 in @0,-4
-  carry iron-gear-wheel 15 in @0,-4
-  carry steel-plate 6 in @0,-4
-  at 129m
-  carry assembling-machine-1 3 in @0,-4
-  carry iron-gear-wheel 15 in @0,-4
-  carry electronic-circuit 9 in @0,-4
-  carry steel-plate 6 in @0,-4
-  at +170s
-  at 133m20s
-  carry assembling-machine-1 5 in @0,-4
-  carry steel-plate 10 in @0,-4
-  carry iron-gear-wheel 25 in @0,-4
-  carry electronic-circuit 15 in @0,-4
 ]
 [
-  at 102m
-  carry steel-plate 60 in @-4,-4
-  carry stone-brick 100 in @-4,-4
-  at +90s
-  at 109m35s
-  carry steel-plate 60 in @-4,-4
-  carry stone-brick 100 in @-4,-4
-  at 111m30s
-  carry steel-plate 36 in @-4,-4
-  carry stone-brick 60 in @-4,-4
-  at 115m15s
-  carry steel-plate 60 in @-4,-4
-  carry stone-brick 100 in @-4,-4
-  at 123m
-  carry stone-brick 100 in @-4,-4
-  carry steel-plate 60 in @-4,-4
-  at 129m
-  recipe @-4,-4 assembling-machine-1 long-handed-inserter
-  carry iron-gear-wheel 16 in @-4,-4
-  carry iron-plate 16 in @-4,-4
-  carry inserter 16 in @-4,-4
-  at 132m
-  recipe @-4,-4 assembling-machine-1 steel-furnace
-  carry steel-plate 60 in @-4,-4
-  carry stone-brick 100 in @-4,-4
+  when built auto
+  at 104m
+  request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6
 ]
 
 # Drill and plastic support
@@ -674,6 +587,55 @@ from steady50_ninety
   turn @10,66 transport-belt N
 ]
 
+# Southeast crude. Three ports share the bus network.
+[
+  when done bus
+  south: paste kw_reach.fkp @0,0 ghosts strict
+  wire @126,85 small-electric-pole @131,90 small-electric-pole copper
+  wire @131,90 small-electric-pole @136,95 small-electric-pole copper
+  wire @136,95 small-electric-pole @141,100 small-electric-pole copper
+  wire @141,100 small-electric-pole @146,105 small-electric-pole copper
+  wire @146,105 small-electric-pole @151,110 small-electric-pole copper
+  wire @151,110 small-electric-pole @156,115 small-electric-pole copper
+  wire @156,115 small-electric-pole @161,120 small-electric-pole copper
+  wire @161,120 small-electric-pole @166,125 small-electric-pole copper
+  wire @166,125 small-electric-pole @171,130 small-electric-pole copper
+  wire @171,130 small-electric-pole @171,134 small-electric-pole copper
+  wire @171,134 small-electric-pole @171,140 small-electric-pole copper
+  wire @171,140 small-electric-pole @171,146 small-electric-pole copper
+  wire @171,146 small-electric-pole @171,152 small-electric-pole copper
+  wire @171,152 small-electric-pole @171,158 small-electric-pole copper
+  wire @171,158 small-electric-pole @171,164 small-electric-pole copper
+  wire @171,164 small-electric-pole @171,170 small-electric-pole copper
+  wire @171,170 small-electric-pole @171,176 small-electric-pole copper
+  wire @171,176 small-electric-pole @171,182 small-electric-pole copper
+  wire @171,182 small-electric-pole @171,188 small-electric-pole copper
+  wire @171,188 small-electric-pole @171,194 small-electric-pole copper
+  wire @171,194 small-electric-pole @171,200 small-electric-pole copper
+  wire @171,200 small-electric-pole @171,206 small-electric-pole copper
+  wire @171,206 small-electric-pole @171,212 small-electric-pole copper
+  wire @171,212 small-electric-pole @171,218 small-electric-pole copper
+  wire @171,218 small-electric-pole @171,224 small-electric-pole copper
+  wire @171,224 small-electric-pole @171,229 small-electric-pole copper
+]
+[
+  when done south and done refineryshop
+  header: paste kw_crude.fkp @0,0 ghosts strict
+]
+[
+  when done south and have pumpjack >= 2
+  when done changeover
+  wells: paste kw_wells.fkp @0,0 ghosts strict
+  wire @171,229 small-electric-pole @170,236 small-electric-pole copper
+  wire @170,236 small-electric-pole @166,237 small-electric-pole copper
+  wire @170,236 small-electric-pole @174,238 small-electric-pole copper
+  wire @174,238 small-electric-pole @175,244 small-electric-pole copper
+  wire @174,238 small-electric-pole @180,238 small-electric-pole copper
+  wire @180,238 small-electric-pole @184,236 small-electric-pole copper
+  wire @184,236 small-electric-pole @189,239 small-electric-pole copper
+  wire @189,239 small-electric-pole @194,238 small-electric-pole copper
+]
+
 # Sample without stopping any track
 [
   at 100m
@@ -684,6 +646,106 @@ from steady50_ninety
   game --file deltastats.lua
   at 134m55s
   game --file kw_equipment.lua
+  game --file deltastats.lua
+]
+# Raise the original input limit to the output limit.
+[
+  at 107m
+  decon 27,30,27,30
+  at +30s
+  drillGate: paste kw_drill.fkp @0,0 ghosts strict
+]
+
+# The pumpjack line already has gears, circuits, pipe and steel.
+[
+  when done refineryshop and have pumpjack >= 7
+  changeover: recipe @137,59 assembling-machine-2 oil-refinery
+  carry stone-brick 50 in @137,59
+]
+[
+  when done header and done changeover
+  distill: paste kw_refine.fkp @0,0 ghosts strict
+  wire @146,105 small-electric-pole @143,104 small-electric-pole copper
+]
+
+# One land-mine unlock. Ten magazines per five piercing rounds.
+[
+  when research military-science-pack
+  gray: paste kw_gray.fkp @0,0 ghosts strict
+  wire @43,4 small-electric-pole @43,11 small-electric-pole copper
+  when built gray
+  request @11,-1 requester-chest military-science-pack=12
+]
+[
+  when built gray
+  carry copper-plate 100 in @39,16
+  carry steel-plate 50 in @39,16
+]
+[
+  when built gray
+  carry iron-plate 100 in @35,16
+  at +100s
+  carry iron-plate 100 in @35,16
+  at +100s
+  carry iron-plate 100 in @35,16
+  at +100s
+  carry iron-plate 100 in @35,16
+]
+[
+  when built gray
+  carry iron-plate 100 in @47,16
+  at +4m
+  carry iron-plate 100 in @47,16
+  at +4m
+  carry iron-plate 50 in @47,16
+]
+[
+  when built gray
+  carry stone-brick 100 in @43,20
+  at +2m
+  carry stone-brick 100 in @43,20
+  at +2m
+  carry stone-brick 100 in @43,20
+  at +2m
+  carry stone-brick 100 in @43,20
+  at +2m
+  carry stone-brick 100 in @43,20
+]
+[
+  when research land-mine
+  charges: paste kw_mines.fkp @0,0 ghosts strict
+  wire @-3,-27 small-electric-pole @-3,-33 small-electric-pole copper
+  wire @10,-22 small-electric-pole @9,-27 small-electric-pole copper
+  when built charges
+  carry coal 50 in @7,-34
+  carry steel-plate 50 in @3,-34
+]
+[
+  at 108m
+  recipe @-4,2 assembling-machine-1 steel-chest
+  carry steel-plate 48 in @-4,2
+  when have steel-chest >= 5
+  recipe @-4,2 assembling-machine-1 storage-chest
+  carry steel-chest 5 in @-4,2
+  carry electronic-circuit 15 in @-4,2
+  carry advanced-circuit 5 in @-4,2
+]
+[
+  at 112m
+  game --file kw_workshop.lua
+  at 115m55s
+  game --file kw_workshop.lua
+]
+[
+  at 112m
+  carry transport-belt 22 in @22,41
+  carry inserter 22 in @22,41
+]
+[
+  at 116m
+  carry iron-plate 96 in @20,32
+  at 118m55s
+  game --file kw_workshop.lua
   game --file deltastats.lua
 ]
 )

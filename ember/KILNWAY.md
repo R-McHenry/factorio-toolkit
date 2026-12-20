@@ -11,6 +11,18 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 Construction releases can now overlap. Shared workshop batches still have timed reservations, which can be changed as measurements improve. The old retry of the same storage chest conversion was removed because its wait can now continue. The temporary copper delivery to a chest later removed was dropped. The research queue refills as earlier technologies finish.
 
+## Continuous run experiments
+
+* The minute 99 conversion takes the idle requester chests from the old frame and engine lines and supplies the gear, port and furnace workshops. Returning to robot manufacture will need those inputs restored or a dedicated new line. The AM2 assembler shares the pole request chest. Check the router stock and the crafter inputs together.
+* The drill input and output both stop at 26. From 107 to 116 cumulative drill production grew from 50 to 73. At 116 there were 26 available drills and 38 drill ghosts, with eight outstanding ports. More drill orders cannot connect an outpost. The eastern shop had made zero products at 115m55s.
+* The bus and southern reach orders both issued at 111m55s. The oil route extends through three ports, seven well sites and 12 underground pairs. Five basic refineries feed one petroleum buffer. Rotate the jack assembler to refineries at seven available jacks and deliver 50 brick. The tank is a finite test load. The next consumer should be plastic. No well flow has been measured yet.
+* Military science requires 50 crafts for the first 100 packs. One shop takes coal from the northbound lane at (50,16). Feed it 650 iron, 100 copper, 50 steel and 500 bricks across the order. Hand deliveries are requests and can wait or be clipped by available space. The explosives plant uses the water main and a sulfur pickup over the belts. A first 50 coal and 50 steel aim at 200 mines. Verify sulfur feed and the actual network count before committing to any wave.
+* Run `python -B make_kilnway.py` to regenerate the native layouts and check occupied cells against the tracked 123-minute export. Five deliberate inserter replacements are allowed. The checks cannot establish build coverage, water crossings or throughput.
+
+The kw_arms119 test reached 1h59 with 147 construction robots, six new ports, 46 steel furnaces and 73 total drills including the initial run. At 116 the four green assemblers had belts and no inserters. Supplying iron to (20,32) brought nine green packs and moved military science from 40% to 62.23% by 119. The next shortage there was electronic circuits. The main network met power demand at the 112 sample. At 119 the reactor fuel alert was active and 84 cells were in stock. Confirm automatic refueling.
+
+The 118m55s survey showed seven spawners in two clusters near (88,-251) and (91,-296), one worm per cluster and another worm at (91,-153). The northern port line was still unfinished. These are observations from a branch. Check again before launching concentrated waves.
+
 ## Historical reference at 2h15
 
 The save **kilnway_o_135** is a verified comparison point for the old sequence. The map and measurements below describe that earlier run. The revised schedule still needs its own full validation. [Map](KILNWAY.html) · [Sizing](FOUNDRY-SIZING.md) · [Direction](EMBER-DIRECTION.md)
@@ -36,4 +48,3 @@ The latest request puts basic equipment in a small starter mall. This supersedes
 From C:/fk/ember with PYTHONPATH=C:/fk run python -B make_kilnway.py. [Native build](make_kilnway.py) · [Twin furnace cell](kilnway_cells.fk) · [Grouped mall](kilnway_plus.fk) · [Bus](kilnway_bus.fk) · [Fluid equipment](kilnway_oil.fk) · [Starter retrofit](kilnway_starter.fk). The lab patch selects 22 added entities from the extended module and checks the 123-minute export. Reuse the same approach for changes to standing blocks.
 
 The early stages reuse existing opening layouts and mining routes. No JS generator is required to build the new modules. FK judges the declared internal nets at their stated duties. Literal feed geometry and the starter retrofit rely on in-game validation. Endpoint samples are evidence of delivered items, not a long-run rate test. The map is a schematic of the two construction areas taken from the actual export. Distant mines and most of the starter are outside its crop.
-

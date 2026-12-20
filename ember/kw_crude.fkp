@@ -1,0 +1,26 @@
+fkp 3 kw_crude
+inst block literal origin 159,100 rot 0
+e block/1 pipe-to-ground 159,100
+e block/2 pipe-to-ground 159,110 S
+e block/3 pipe-to-ground 159,111
+e block/4 pipe-to-ground 159,121 S
+e block/5 pipe-to-ground 159,122
+e block/6 pipe-to-ground 159,132 S
+e block/7 pipe-to-ground 159,133
+e block/8 pipe-to-ground 159,143 S
+e block/9 pipe-to-ground 159,144
+e block/10 pipe-to-ground 159,154 S
+e block/11 pipe-to-ground 159,155
+e block/12 pipe-to-ground 159,165 S
+e block/13 pipe-to-ground 159,166
+e block/14 pipe-to-ground 159,176 S
+e block/15 pipe-to-ground 159,177
+e block/16 pipe-to-ground 159,187 S
+e block/17 pipe-to-ground 159,188
+e block/18 pipe-to-ground 159,198 S
+e block/19 pipe-to-ground 159,199
+e block/20 pipe-to-ground 159,209 S
+e block/21 pipe-to-ground 159,210
+e block/22 pipe-to-ground 159,220 S
+e block/23 pipe-to-ground 159,221
+e block/24 pipe-to-ground 159,231 S
