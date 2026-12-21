@@ -121,6 +121,7 @@ def scope():
 # New openings share the same views, production table and map labels.
 OPENINGS={
     'kw_bank124':'Shared steel and fuel',
+    'kw_millwing124':'Mine and wing',
     'kw_wing110':'Early inserter wing',
     'kw_lift118':'Direct circuit feed',
     'kw_millrise132':'Western machine lines',
@@ -279,7 +280,8 @@ def read_layers(sites, run, times):
             if r.get('row')!='view':continue
             seconds=int(r['tick']/60)
             if seconds not in times:continue
-            if seconds==7910 and len(r['result']['seen'])<1000:continue
+            # A narrower read shares the timestamp with the district sweep.
+            if seconds==7910 and r.get('words','').startswith('read -80,-80,'):continue
             seen={}
             for k,b in r['result']['seen'].items():
                 i,j,n=k.split('/')[-1].split(',')
@@ -359,7 +361,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <dialog id="comparison"><button id="dismiss">Close</button><h2>Compare openings</h2>
 <p id="measure">Each run begins at 1h30.</p>
 <div class="metrics"><select aria-label="Compare by" id="compareMode"><option value="data">Production since 1h30</option><option value="flow">Items per minute</option><option value="construction">Construction and reach</option></select>
-<label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="136" value="118"><output id="moment" for="compareAt"></output></label></div>
+<label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="136" value="124"><output id="moment" for="compareAt"></output></label></div>
 <div class="comparison"><table><thead><tr id="quantity"></tr></thead><tbody id="outcomes"></tbody></table></div></dialog>
 <main><canvas aria-label="Interactive construction plan"></canvas></main>
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>

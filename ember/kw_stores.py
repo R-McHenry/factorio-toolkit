@@ -13,7 +13,7 @@ B,UG = 'transport-belt','underground-belt'
 I,F,L = 'inserter','fast-inserter','long-handed-inserter'
 C,P = 'storage-chest','small-electric-pole'
 SOURCES = {
-    'kw_shopline':'shop','kw_armwing':'arms','kw_yard':'yard',
+    'kw_shopline':'shop','kw_crate_arm':'arms','kw_yard':'yard',
     'sb_boards':'boards','sb_moreboards':'more','kw_sprint_red':'red',
     'kw_pipebench':'pipes','kw_relayworks_stock':'ovens','kw_reserve':'coal',
     'sb_guardshop':'guns','sb_guardbins':'guards','kw_westmill_bins':'west','sb_oil':'oil',
@@ -58,7 +58,7 @@ def variant(source):
         share(114,84,88,92)
         share(139,82,85,92)
         # The high-volume belt output at (139,79) retains its own bin.
-    elif source=='kw_armwing':
+    elif source=='kw_crate_arm':
         share(92,73,77,81)
     elif source=='kw_yard':
         # The two specialist machines share the left box. Two fast arms
@@ -223,20 +223,6 @@ def check(plan=None):
         before=read_layout(k+'.fkp')
         after=read_layout(v+'.fkp')
         dx,dy=(87,-8) if k=='kw_stocktap' else (0,0)
-        if k=='kw_armwing':
-            # Commission all six machines on the tier the early mall has in stock.
-            # Compare the original and upgraded variants at identical origins.
-            def machines(l):
-                return {l.xy(e):(e.name,dict(e.attrs)['recipe']) for e in l.entities.values()
-                        if e.name.startswith('assembling-machine-')}
-            later=machines(read_layout('kw_crate_arm.fkp'))
-            initial_arms=machines(after)
-            assert len(initial_arms)==6 and machines(before)==initial_arms
-            assert later=={q:('assembling-machine-2',item) for q,(_,item) in initial_arms.items()}
-            assert 'when built armWing and have assembling-machine-2 >= 6' in plan
-            for (x,y),(machine,item) in initial_arms.items():
-                assert machine=='assembling-machine-1'
-                assert plan.count(f'upgrade @{x},{y} {machine} assembling-machine-2')==1
         initial={}
         collect(before,initial,dx,dy)
         old.update(initial)

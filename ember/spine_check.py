@@ -288,7 +288,7 @@ def verify(expansion=False,plan=None):
                if name.startswith(('sb_mid_', 'kw_flightready_')) and n=='assembling-machine-2']
         # The workshop ribs replace complete recipe groups from the old hall.
         # Check each displaced recipe against the actual installed FK module.
-        for group,stem in (('automation','kw_armwing'),('fast_inserter','kw_armwing'),
+        for group,stem in (('automation','kw_crate_arm'),('fast_inserter','kw_crate_arm'),
                            ('bulk_inserter','kw_armwing_bulk'),('logistics','kw_shopline'),
                            ('logistics_2','kw_speed_red')):
             old='sb_mid_'+group

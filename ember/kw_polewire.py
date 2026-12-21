@@ -22,8 +22,6 @@ ORDERS = """# Use the hatchery cable reserve for poles. The long arm crosses iro
   when research automation-2 and finished @-52,14 >= 1 and (have assembling-machine-2 >= 2 or time >= 108m)
   upgrade @-52,14 assembling-machine-1 assembling-machine-2
 ]
-# Collect only a backed-up batch. The circuit inserters keep the first twelve.
-on wireOverflow repeat 20s when done poleWire and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
 """
 
 

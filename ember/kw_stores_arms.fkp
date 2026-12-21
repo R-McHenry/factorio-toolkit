@@ -44,7 +44,7 @@ e arm/line/29 transport-belt 99,88 S
 e arm/line/30 inserter 105,64
 e arm/line/31 transport-belt 105,65 S
 e arm/line/32 transport-belt 105,66 S
-e arm/line/33 assembling-machine-1 95,65 recipe=iron-gear-wheel
+e arm/line/33 assembling-machine-2 95,65 recipe=iron-gear-wheel
 e arm/line/34 long-handed-inserter 97,64 E
 e arm/line/35 inserter 95,67
 e arm/line/36 transport-belt 95,68 E
@@ -65,11 +65,11 @@ e arm/line/50 transport-belt 98,78 S
 e arm/line/51 transport-belt 98,79 S
 e arm/line/52 transport-belt 98,80 S
 e arm/line/53 transport-belt 98,81 S
-e arm/line/54 assembling-machine-1 102,66 recipe=copper-cable
+e arm/line/54 assembling-machine-2 102,66 recipe=copper-cable
 e arm/line/55 inserter 104,66 E
 e arm/line/56 inserter 102,68
 e arm/line/57 inserter 103,68
-e arm/line/58 assembling-machine-1 102,70 recipe=electronic-circuit
+e arm/line/58 assembling-machine-2 102,70 recipe=electronic-circuit
 e arm/line/59 inserter 100,69 W
 e arm/line/60 inserter 100,71 E
 e arm/line/61 transport-belt 99,71 W
@@ -79,7 +79,7 @@ e arm/line/64 small-electric-pole 97,62
 e arm/line/65 small-electric-pole 103,64
 e arm/line/66 small-electric-pole 101,68
 e arm/line/67 small-electric-pole 101,72
-e arm/line/68 assembling-machine-1 95,73 recipe=long-handed-inserter
+e arm/line/68 assembling-machine-2 95,73 recipe=long-handed-inserter
 e arm/line/69 inserter 95,75 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
 e arm/line/70 long-handed-inserter 97,72 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
 e arm/line/71 inserter 97,73 E
@@ -87,14 +87,14 @@ e arm/line/72 inserter 93,73 E connect_to_logistic_network=true logistic_conditi
 e arm/line/73 transport-belt 92,73 S
 e arm/line/74 small-electric-pole 93,74
 e arm/line/75 small-electric-pole 97,74
-e arm/line/76 assembling-machine-1 95,77 recipe=inserter
+e arm/line/76 assembling-machine-2 95,77 recipe=inserter
 e arm/line/77 long-handed-inserter 97,76 E
 e arm/line/78 inserter 97,77 E
 e arm/line/79 inserter 93,77 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
 e arm/line/80 storage-chest 92,77
 e arm/line/81 small-electric-pole 93,78
 e arm/line/82 small-electric-pole 97,78
-e arm/line/83 assembling-machine-1 95,81 recipe=fast-inserter
+e arm/line/83 assembling-machine-2 95,81 recipe=fast-inserter
 e arm/line/84 inserter 95,79
 e arm/line/85 long-handed-inserter 97,80 E
 e arm/line/86 inserter 97,81 E

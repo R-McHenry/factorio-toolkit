@@ -397,7 +397,9 @@ def verify():
                      ('at 93m\n  when done robotBoards and done foundryArms','portWorks')]:
         assert f'  {gate}\n  {tag}: paste ' in current,tag
     assert 'when done westBins\n  westPlug: decon -60,60,-60,60\n  when built westPlug\n  westLink: paste ' in current
-    assert 'when done westDig and done machineFeed and (made electric-mining-drill >= 54 or made assembling-machine-1 >= 103)\n  armWing: paste ' in current
+    assert 'when research fast-inserter\n  armWing: paste kw_stores_arms.fkp ' in current
+    assert 'when done westQuarry and made roboport >= 2\n  westBooster: paste ' in current
+    assert 'when built westBooster and done westDraw\n  releaseWestSteel: decon ' in current
     assert '  when built steel\n  upgrade @-24,59 ' in current
     assert '  when done bank\n  wire @-50,51 ' in current
     assert '  when built westDig and free inserter >= 1\n  clearDrillArm: decon ' in current

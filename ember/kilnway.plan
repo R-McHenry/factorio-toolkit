@@ -1692,8 +1692,6 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   carry steel-plate 10 out @-22,72
   # Six machines share the feeds west of the workshop.
   when done steelrow and done shopGrid and research fast-inserter
-  # Reserve the first 20 drills or 30 machines for the mining and shop orders.
-  when done westDig and done machineFeed and (made electric-mining-drill >= 54 or made assembling-machine-1 >= 103)
   armWing: paste kw_stores_arms.fkp @0,0 ghosts strict
   wire @87,68 small-electric-pole @93,68 small-electric-pole copper
   game --file kw_mall_watch.lua
@@ -1703,16 +1701,6 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   game --file sb_flow.lua
   game --file kw_mall_watch.lua
   game --file deltastats.lua
-]
-# The wing starts with six AM1s. Upgrade all six once the mall has the replacements.
-[
-  when built armWing and have assembling-machine-2 >= 6
-  upgrade @95,65 assembling-machine-1 assembling-machine-2
-  upgrade @102,66 assembling-machine-1 assembling-machine-2
-  upgrade @102,70 assembling-machine-1 assembling-machine-2
-  upgrade @95,77 assembling-machine-1 assembling-machine-2
-  upgrade @95,73 assembling-machine-1 assembling-machine-2
-  upgrade @95,81 assembling-machine-1 assembling-machine-2
 ]
 # Feed both sides of the copper trunk. Leave the first six drills independent.
 [
@@ -4586,8 +4574,6 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
   when research automation-2 and finished @-52,14 >= 1 and (have assembling-machine-2 >= 2 or time >= 108m)
   upgrade @-52,14 assembling-machine-1 assembling-machine-2
 ]
-# Collect only a backed-up batch. The circuit inserters keep the first twelve.
-on wireOverflow repeat 20s when done poleWire and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
 
 # Lift green circuits over the frame return into the two nearest machines.
 # The next arm on the green belt supplies the engine and frame requesters.

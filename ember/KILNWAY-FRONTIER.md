@@ -4,7 +4,47 @@
 
 ## District deployment from 1h30
 
-The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses.
+The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin in that order.
+
+### Construction supply and the large order
+
+Use **Compare openings** in the [atlas](Kilnway-atlas.html). The first table compares the same 34 minutes after `steady50_ninety`. Totals for production start at zero. Builders include the 104 already deployed at 1h30.
+
+| At 2h04 | District release | Shared steel and fuel |
+|---|---:|---:|
+| Construction robots | 159 | 208 |
+| Electric drills made | 25 | 72 |
+| Standard inserters made | 566 | 876 |
+| Underground pieces made | 62 | 120 |
+| Yellow belt pieces made | 3,930 | 3,800 |
+| AM2s made | 34 | 33 |
+| Steel plates made | 1,280 | 1,063 |
+| Advanced circuits made | 442 | 424 |
+| Roboports made | 5 | 7 |
+| Green science packs made | 71 | 181 |
+| Military packs made | 0 | 18 |
+| Net buildings added | 4,503 | 4,363 |
+| Ghosts beyond construction range | 1,382 | 2,347 |
+
+The last five minutes show what is feeding the next wave. During 1h59 to 2h04, **Shared steel and fuel** made 6,497 iron plates, 1,498 copper plates, 718 green circuits, 22 drills and 26 construction robots. **District release** made 2,934, 346, 119, zero and eight respectively. Only 14 red circuits came off the newer line in that interval. Inspect supply at the northern circuit makers and the red circuit pickups for the next port batch.
+
+**Shared steel and fuel** is `kw_bank124`, revision `7f85fc8`. The first district went out at 1h42m25s, the ore districts at 1h46m55s and both the main shop and industrial orders at 2h01. At 2h03m50s all 20 western drills, 31 of 32 iron furnaces and nine of 12 western steel furnaces were working. The belt junction was complete. The western steel bin had coverage and held both steel and undergrounds. The second hopper had 56 coal, with another piece in the arm. The main power grid met demand throughout the measured intervals.
+
+The run accepted 7,146 of 7,146 distinct new sites. Surveys and completed stamps confirmed 4,153. The 96-piece inserter wing had 86 pieces standing, including just two of six AM2s. The four power poles in its separate span were still ghosts. The starter steel bank had four furnaces waiting for fuel. Explosives research reached 88%. The open orders included 391 small poles and 60 AM2s.
+
+**District release** is `kw_district136`. Letting the full order go at 2h15 raised the total accepted to 22,467 by 2h16. The last confirmed count was 4,690. Of 17,679 outstanding ghosts, 15,009 were beyond reach. Oil, both advanced science lines and flight orders reached the queue. No survey in this trial confirmed construction of those four groups. The extra ports are most useful when they connect working suppliers first.
+
+The [acceptance report](kw_acceptance.py) counts each distinct new position and prototype with `--as-issued`. Short tests use the same plan with an earlier observation time. FK reports incomplete future orders at those endpoints. Both 2h04 runs completed their requested observations with no rejected actions. The earlier `kw_lift118` trial had seven refused magazine deliveries. It supplied the comparison for the cable and steel routes.
+
+### Testing an earlier inserter wing
+
+Keep the six AM2s for the default run. The two trials with early AM1s remain in Git. Their other changes included steel pickup position, circuit dispatch and release timing, so this comparison measures whole openings.
+
+**Early inserter wing** (`09fe4a6`) put the auxiliary iron and circuit feeds into the first few minutes. At 1h45 the network had 122 unused inserters and the factory had made only 11 drills. At 1h50 the result was 725 inserters, 17 drills, two ports and 188 green science packs.
+
+**Mine and wing** (`cff880d`) kept the mining start. Either 20 newly manufactured drills or 30 AM1s released the six AM1 presses after the pit and shop orders. The full wing could then upgrade when six AM2s were available. The second steel pickup at (−40,44) reached two more furnaces. At 1h50 this version had made 455 inserters, 29 drills, four ports and 67 green science packs. Both splitters in the western junction were still ghosts at 1h49m55s. At 1h51m50s the junction was complete and 22 western iron furnaces were working.
+
+At 2h04 **Mine and wing** had 201 builders, 45 drills made, 14 AM2s, 877 inserters, 72 undergrounds and six new ports. Its 203 green science packs brought logistic robotics to 4%. The last field survey showed 12 western drills working, 23 active iron furnaces and 11 active steel furnaces. Four arm-wing machines stood without power. The lowest grid reading was 94.2% at 1h52. **Shared steel and fuel** kept the larger mining force, made 19 more AM2s and produced seven new ports. It supplies the next expansion.
 
 ### Working western iron and steel at 1h52
 
