@@ -1,8 +1,8 @@
 fkp 3 sb_mid_fast_inserter
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 316,-4 recipe=fast-inserter
-e parts/2 storage-chest 319,-4
-e parts/3 inserter 318,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
-e parts/4 long-handed-inserter 315,-6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
-e parts/5 inserter 316,-6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
-e parts/6 long-handed-inserter 315,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e parts/1 assembling-machine-2 316,142 recipe=fast-inserter
+e parts/2 storage-chest 319,142
+e parts/3 inserter 318,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e parts/4 long-handed-inserter 315,140 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e parts/5 inserter 316,140 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e parts/6 long-handed-inserter 315,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'

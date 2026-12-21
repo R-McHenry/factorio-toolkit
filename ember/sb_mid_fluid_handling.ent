@@ -1,6 +1,6 @@
-assembling-machine-2 364,30 recipe=pump
-storage-chest 361,30
-inserter 362,30 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
-fast-inserter 366,30 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
-inserter 364,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
-long-handed-inserter 363,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+assembling-machine-2 364,176 recipe=pump
+storage-chest 361,176
+inserter 362,176 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+fast-inserter 366,176 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+inserter 364,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+long-handed-inserter 363,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'

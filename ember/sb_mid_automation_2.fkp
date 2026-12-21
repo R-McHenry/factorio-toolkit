@@ -1,9 +1,9 @@
 fkp 3 sb_mid_automation_2
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 304,-4 recipe=assembling-machine-2
-e parts/2 storage-chest 307,-4
-e parts/3 inserter 306,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e parts/4 long-handed-inserter 303,-6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e parts/5 inserter 304,-6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e parts/6 inserter 304,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
-e parts/7 long-handed-inserter 303,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e parts/1 assembling-machine-2 304,142 recipe=assembling-machine-2
+e parts/2 storage-chest 307,142
+e parts/3 inserter 306,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e parts/4 long-handed-inserter 303,140 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e parts/5 inserter 304,140 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e parts/6 inserter 304,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e parts/7 long-handed-inserter 303,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'

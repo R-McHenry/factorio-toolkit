@@ -1,17 +1,17 @@
-assembling-machine-2 328,30 recipe=heat-pipe
-storage-chest 331,30
-inserter 330,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
-long-handed-inserter 327,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
-fast-inserter 328,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
-assembling-machine-2 334,30 recipe=heat-exchanger
-storage-chest 337,30
-inserter 336,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
-long-handed-inserter 333,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
-fast-inserter 334,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
-long-handed-inserter 333,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
-assembling-machine-2 316,-14 recipe=steam-turbine
-storage-chest 319,-14
-inserter 318,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
-long-handed-inserter 315,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
-fast-inserter 316,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
-fast-inserter 316,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+assembling-machine-2 328,176 recipe=heat-pipe
+storage-chest 331,176
+inserter 330,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+long-handed-inserter 327,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+fast-inserter 328,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+assembling-machine-2 334,176 recipe=heat-exchanger
+storage-chest 337,176
+inserter 336,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+long-handed-inserter 333,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+fast-inserter 334,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+long-handed-inserter 333,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+assembling-machine-2 316,132 recipe=steam-turbine
+storage-chest 319,132
+inserter 318,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+long-handed-inserter 315,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+fast-inserter 316,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+fast-inserter 316,134 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'

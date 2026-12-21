@@ -4,7 +4,9 @@ import sys
 from fk.api import Oracle,force,elaborate,asks,standing_layout,read_layout,Catalog
 from midmall import build,ROWS
 force(research='none')
-d=elaborate('lab_sb_mid.fk')
+feed='--feed' in sys.argv
+if feed:sys.argv.remove('--feed')
+d=elaborate('lab_kw_finish.fk' if feed else 'lab_sb_mid.fk')
 t=asks(d)
 assert not [f for f in (*d.findings,*t.findings) if not f.warning]
 l=standing_layout(d)
@@ -13,6 +15,7 @@ def entities(layout,dx=0):
         x,y=e.piece.xy(layout.node)
         yield (e.name,x+dx,y,e.piece.dir(layout.node) or 0,tuple(sorted(e.attrs)))
 expected=Counter()
+if feed:expected.update(entities(read_layout('sb_finish.fkp')))
 for key in ['hall']+['_'+s.replace('-','_') for s in build()[1]]:
     expected.update(entities(read_layout('sb_mid'+key+'.fkp')))
 expected.update(e for e in entities(read_layout('sb_launch.fkp')) if 252<=e[1]<=263 and e[2] in (50,55,66))
@@ -30,7 +33,7 @@ with Oracle(research='none') as o:
     with patch('fk.oracle.oracle.LOGISTIC_CHESTS',frozenset()):
         p=o.paste(l,design=d,table=t)
     for r in t.rows:
-        if r.port.startswith('.'):o.supply(d,t,r.port,item=r.items[0],rate=15 if r.port=='.launchsteel' else 7.5,paste=p)
+        if r.port.startswith('.'):o.supply(d,t,r.port,item=r.items[0],rate=15 if r.port=='.launchsteel' or (feed and r.port=='.feedB0') else 7.5,paste=p)
     for sec in map(int,sys.argv[1:]):
         o.advance(60*sec)
         seen=o.reading(None)
@@ -47,6 +50,9 @@ with Oracle(research='none') as o:
                 n=sum(v[2] for v in s.holds if v[1]==item)
                 levels[x,y]=n
             if e.name=='assembling-machine-2':plants[x,y]=(s.doing,s.holds)
+        if feed:
+            for pos in [(-16,41),(-13,41),(-8,49),(-6,41),(-3,41)]:
+                print('local supplier',pos,plants.get(pos))
         assert len(levels)==len(products),Counter(e.name for e in seen.layout.entities.values())
         stock=Counter()
         for xy,n in levels.items():stock[products[xy][0]]+=n

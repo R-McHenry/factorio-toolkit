@@ -1,0 +1,14 @@
+fkp 3 kw_coiltap
+inst tap literal origin 0,0 rot 0
+e tap/1 assembling-machine-1 -10,0 recipe=iron-gear-wheel
+e tap/2 inserter -8,0 E
+e tap/3 inserter -8,1 E
+e tap/4 inserter -8,-1 E
+e tap/5 inserter -9,2 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e tap/6 storage-chest -13,-30
+e tap/7 assembling-machine-1 -16,-31 recipe=copper-cable
+e tap/8 inserter -16,-29 S
+e tap/9 inserter -14,-30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"copper-cable","type":"item"}}'
+e tap/10 inserter -13,-29 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"copper-plate","type":"item"}}'
+e tap/11 small-electric-pole -15,-29
+e tap/12 small-electric-pole -12,-30

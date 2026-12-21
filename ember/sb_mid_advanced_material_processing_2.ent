@@ -1,5 +1,5 @@
-assembling-machine-2 310,20 recipe=electric-furnace
-storage-chest 313,20
-inserter 312,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
-fast-inserter 310,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
-long-handed-inserter 309,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+assembling-machine-2 310,166 recipe=electric-furnace
+storage-chest 313,166
+inserter 312,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+fast-inserter 310,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+long-handed-inserter 309,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'

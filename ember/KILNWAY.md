@@ -2,11 +2,22 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Early construction from steady50_ninety
+
+[Field inspection at 1h51m55s](Kilnway-build.svg) · [Bus](Kilnway-spine.svg) · [South mall](Kilnway-mall.svg)
+
+The continuous plan issues the mill, trunk, circuit banks, launch spine and common mall at 1h39m45s in **kw_priority112**. Ghosts for later recipes still depend on research. The south hall avoids the eastern cliff through the initial mall design. The private replay reached 112 minutes with no placement refusals and no reported losses. It ended with future actions and open delivery requests.
+
+* At 1h51m55s the metal district had 530 of 593 observed entities, including 23 steel furnaces. Coal was on the belts. The trunk had 99 of 989 and the first shops 132 of 727. The circuits, science, launch, midgame mall and eastern mine rectangles were still ghosts. Run `python -B sb_workfront.py kw_priority112 --map` to reproduce the inspection. The denominators count only standing entities and ghosts within each rectangle.
+* The earlier **kw_ground112** read at the same time saw 17 steel furnaces, 50 trunk and 70 shop entities. That experiment allocated ports to the northern copper mine immediately. The latest plan reserves the first four new ports for the bus, sends 200 coal to the west bank, and taps copper and iron for the starter. Several changes were tested together.
+* The south port at (87,86) was online and (127,88) was standing with low power. The cable bin held 94 cable and 63 plates. The port machine had 90 steel, 90 red circuits and one gear. The new gear machine had five finished gears but no output chest. A second arm is now ordered just after 112 minutes to share the working ammunition bin. Five northern guns had ammunition. This inspection precedes the earlier heavy attack.
+* The fourth port also releases the new plate feeders. The 112-minute read precedes that order and the backup arm. The feeder has passed the terrain survey and the combined lab test. Confirm both additions in the next field inspection. Check port charging, power, fresh gear delivery and the northern approach before extending the horizon.
+
 ## Midgame mall
 
 [Seven-row layout and stock targets](Kilnway-mall.svg) · [Build order, inputs and lab results](KILNWAY-MALL.md)
 
-The mall draws steel and both circuit types from the bus. Its 49 machines cover 47 products across power, production, logistics, machine upgrades, steam, transport and space. The isolated stock test filled every output bin. The field plan still needs 21 additional feed connections and enough material supply to build the common layout.
+The mall draws steel and both circuit types from the bus. Its 49 machines cover 47 products across power, production, logistics, machine upgrades, steam, transport and space. The isolated stock test filled every output bin. The field plan still needs 15 additional feed connections and enough material supply to build the common layout.
 
 ## Green circuit capacity
 
@@ -31,16 +42,16 @@ Supply **540 copper/min** from the north at (236,22) on both lanes. The local ca
 | Eight AM2s at x239 | 480 copper, 120 plastic, 48 steel | 24 low-density structures | Combined lab |
 | Two AM2s at x253 | 30 green and 30 red circuits | 3 speed and 3 productivity modules | Combined lab |
 | Upgrade bench at x259 | 4 speed modules and 2 AM2s per craft | Up to 0.75 AM3 from this speed line | Connected lab, requires automation 3 |
-| Processor reserve x264–275 | 480 green, 48 red, 120 acid | 24 processing units from six AM2s at partial load | Space only |
+| Processor reserve x266–275 | 480 green, 48 red, 120 acid | 24 processing units from six AM2s at partial load | Space only |
 | Fuel reserve x277–291 | 2,640 light oil including solid fuel | 24 rocket fuel from eight AM2s and four chemical plants | Space only |
 
-At 24 rocket parts/min, allow **510 green and 78 red circuits/min** at these taps including the module shop. Making those reds separately adds 156 green circuits, 156 plastic and 312 cable/min. That puts the combined green supply at 666/min before science and the earlier shops. Keep the local cable lines off the bus. The shared steel lane needs 48/min left over at the structures splitter. Reserve y38, y41 and y44 for short deliveries to the two silo sites and x293–318 for the silos and staging. The layout check keeps x264–319 clear in the compiled district. Terrain, ore delivery, red circuit production and the north feeds still need field work.
+At 24 rocket parts/min, allow **510 green and 78 red circuits/min** at these taps including the module shop. Making those reds separately adds 156 green circuits, 156 plastic and 312 cable/min. That puts the combined green supply at 666/min before science and the earlier shops. Keep the local cable lines off the bus. The shared steel lane needs 48/min left over at the structures splitter. Reserve y39, y42 and y44 for short deliveries to the two silo sites and x293–318 for the silos and staging. The layout check keeps x266–319 clear in the compiled district. Terrain, ore delivery, red circuit production and the north feeds still need field work.
 
 The earlier 347-entity launch fixture includes the production trunk, splitter priorities and both output rows. With a six-minute warmup, two two-minute windows each delivered 24 structures and three of each module per minute. The earlier equal split sent steel into the unused extension and delivered 14.5 then 19 structures/min. The south priority fixes that startup penalty. The fixture supplies the five input mouths and drains the three bins. It excludes the AM3 bench, which consumes speed modules in production.
 
 Rebuild with `python -B east_build.py` then `python -B launch_build.py`, run `python -B spine_check.py` and `python -B sb_lab.py --check`, then test with `python -B sb_lab.py upgrade --warm 10 --minutes 4 --windows 1`. Regenerate the map with `python -B spine_map.py`. All commands run in C:/fk/ember with PYTHONPATH=C:/fk. The plan queues module and structure research after processing units. Automation 3 still requires the later purple science track. No field replay has been run with these additions.
 
-## Field build from steady50_ninety
+## Earlier field build from steady50_ninety
 
 [Built district at 2h04m50s](Kilnway-site.svg) · [Planned layout](Kilnway-spine.svg) · [Plan](kilnway.plan)
 

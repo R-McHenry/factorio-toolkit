@@ -1,15 +1,15 @@
-assembling-machine-2 322,6 recipe=requester-chest
-storage-chest 325,6
-inserter 324,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
-inserter 322,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
-inserter 322,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
-assembling-machine-2 328,6 recipe=active-provider-chest
-storage-chest 331,6
-inserter 330,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
-inserter 328,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
-inserter 328,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
-assembling-machine-2 334,6 recipe=buffer-chest
-storage-chest 337,6
-inserter 336,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
-inserter 334,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
-inserter 334,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+assembling-machine-2 322,152 recipe=requester-chest
+storage-chest 325,152
+inserter 324,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+inserter 322,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+inserter 322,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+assembling-machine-2 328,152 recipe=active-provider-chest
+storage-chest 331,152
+inserter 330,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+inserter 328,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+inserter 328,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+assembling-machine-2 334,152 recipe=buffer-chest
+storage-chest 337,152
+inserter 336,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+inserter 334,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+inserter 334,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'

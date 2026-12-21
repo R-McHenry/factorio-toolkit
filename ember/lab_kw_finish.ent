@@ -1,0 +1,3019 @@
+small-electric-pole 255,91
+small-electric-pole 255,97
+small-electric-pole 255,103
+small-electric-pole 255,109
+small-electric-pole 255,115
+small-electric-pole 255,121
+small-electric-pole 255,127
+small-electric-pole 260,132
+small-electric-pole 266,132
+small-electric-pole 271,132
+roboport 276,100
+small-electric-pole 273,102
+small-electric-pole 273,108
+small-electric-pole 273,114
+small-electric-pole 273,120
+small-electric-pole 273,126
+underground-belt 254,65 N ug=in
+underground-belt 254,61 N ug=out
+underground-belt 254,60 N ug=in
+underground-belt 254,57 N ug=out
+underground-belt 254,56 N ug=in
+underground-belt 254,51 N ug=out
+underground-belt 258,54 N ug=in
+underground-belt 258,49 N ug=out
+underground-belt 258,44 N ug=in
+underground-belt 258,40 N ug=out
+underground-belt 258,39 N ug=in
+underground-belt 258,36 N ug=out
+transport-belt 254,43 N
+transport-belt 254,44 N
+transport-belt 254,45 N
+transport-belt 254,46 N
+transport-belt 254,47 N
+transport-belt 254,48 N
+transport-belt 254,49 N
+transport-belt 254,50 N
+transport-belt 254,42 E
+transport-belt 255,42 E
+transport-belt 261,43 N
+transport-belt 261,44 N
+transport-belt 261,45 N
+transport-belt 261,46 N
+transport-belt 261,47 N
+transport-belt 261,48 N
+transport-belt 261,49 N
+transport-belt 257,42 W
+transport-belt 258,42 W
+transport-belt 259,42 W
+transport-belt 260,42 W
+transport-belt 261,42 W
+transport-belt 256,38 N
+transport-belt 256,39 N
+transport-belt 256,40 N
+transport-belt 256,41 N
+transport-belt 256,42 N
+transport-belt 256,37 E
+transport-belt 257,37 E
+transport-belt 258,37 E
+transport-belt 259,37 E
+transport-belt 260,37 E
+transport-belt 261,37 E
+transport-belt 262,37 E
+transport-belt 263,37 E
+transport-belt 258,45 N
+transport-belt 258,46 N
+transport-belt 258,47 N
+transport-belt 258,48 N
+transport-belt 258,35 E
+transport-belt 259,35 E
+transport-belt 260,35 E
+transport-belt 261,35 E
+transport-belt 262,35 E
+transport-belt 263,35 E
+transport-belt 264,35 E
+transport-belt 264,37 S
+underground-belt 264,38 S ug=in
+underground-belt 264,40 S ug=out
+underground-belt 264,41 S ug=in
+underground-belt 264,45 S ug=out
+transport-belt 264,46 S
+transport-belt 264,47 S
+transport-belt 264,48 S
+underground-belt 264,49 S ug=in
+underground-belt 264,51 S ug=out
+transport-belt 264,52 S
+transport-belt 264,53 S
+underground-belt 264,54 S ug=in
+underground-belt 264,56 S ug=out
+transport-belt 264,57 S
+transport-belt 264,58 S
+transport-belt 264,59 S
+transport-belt 264,60 S
+transport-belt 264,61 S
+transport-belt 264,62 S
+transport-belt 264,63 S
+transport-belt 264,64 S
+underground-belt 264,65 S ug=in
+underground-belt 264,67 S ug=out
+transport-belt 264,68 S
+transport-belt 264,69 S
+transport-belt 264,70 S
+transport-belt 264,71 S
+transport-belt 264,72 S
+transport-belt 264,73 S
+transport-belt 264,74 S
+transport-belt 264,75 S
+transport-belt 264,76 S
+transport-belt 264,77 S
+transport-belt 264,78 S
+transport-belt 264,79 S
+transport-belt 264,80 S
+transport-belt 264,81 S
+transport-belt 264,82 S
+transport-belt 264,83 S
+transport-belt 264,84 S
+transport-belt 264,85 S
+transport-belt 264,86 S
+transport-belt 264,87 S
+transport-belt 264,88 S
+transport-belt 264,89 S
+transport-belt 264,90 S
+transport-belt 264,91 S
+transport-belt 264,92 S
+transport-belt 264,93 S
+transport-belt 264,94 S
+transport-belt 264,95 S
+transport-belt 264,96 S
+transport-belt 264,97 S
+transport-belt 264,98 S
+transport-belt 264,99 S
+transport-belt 264,100 S
+transport-belt 264,101 S
+transport-belt 264,102 S
+transport-belt 264,103 S
+transport-belt 264,104 S
+transport-belt 264,105 S
+transport-belt 264,106 S
+transport-belt 264,107 S
+transport-belt 264,108 S
+transport-belt 264,109 S
+transport-belt 264,110 S
+transport-belt 264,111 S
+transport-belt 264,112 S
+transport-belt 264,113 S
+transport-belt 264,114 S
+transport-belt 264,115 S
+transport-belt 264,116 S
+transport-belt 264,117 S
+transport-belt 264,118 S
+transport-belt 264,119 S
+transport-belt 264,120 S
+transport-belt 264,121 S
+transport-belt 264,122 S
+transport-belt 264,123 S
+transport-belt 264,124 S
+transport-belt 264,125 S
+transport-belt 264,126 S
+transport-belt 264,127 S
+transport-belt 264,128 S
+transport-belt 264,129 S
+transport-belt 264,130 S
+transport-belt 264,131 S
+transport-belt 264,132 S
+transport-belt 264,133 S
+transport-belt 264,134 S
+transport-belt 264,135 S
+transport-belt 264,136 S
+transport-belt 264,137 S
+transport-belt 264,138 S
+transport-belt 264,139 S
+transport-belt 264,140 S
+transport-belt 264,141 S
+transport-belt 264,142 S
+transport-belt 264,143 S
+transport-belt 264,144 S
+transport-belt 264,145 S
+transport-belt 264,146 S
+transport-belt 264,147 S
+transport-belt 264,148 S
+transport-belt 264,149 S
+transport-belt 264,150 S
+transport-belt 264,151 S
+transport-belt 264,152 S
+transport-belt 264,153 S
+transport-belt 264,154 S
+transport-belt 264,155 S
+transport-belt 264,156 S
+transport-belt 264,157 S
+transport-belt 264,158 S
+transport-belt 264,159 S
+transport-belt 264,160 S
+transport-belt 264,161 S
+transport-belt 264,162 S
+transport-belt 264,163 S
+transport-belt 264,164 S
+transport-belt 264,165 S
+transport-belt 264,166 S
+transport-belt 264,167 S
+transport-belt 264,168 S
+transport-belt 264,169 S
+transport-belt 264,170 S
+transport-belt 264,171 S
+transport-belt 264,172 S
+transport-belt 264,173 S
+transport-belt 264,174 S
+transport-belt 264,175 S
+transport-belt 264,176 S
+transport-belt 264,177 S
+transport-belt 264,178 S
+transport-belt 264,179 S
+transport-belt 264,180 S
+transport-belt 264,181 S
+transport-belt 264,182 S
+transport-belt 265,35 S
+transport-belt 265,36 S
+transport-belt 265,37 S
+underground-belt 265,38 S ug=in
+underground-belt 265,40 S ug=out
+underground-belt 265,41 S ug=in
+underground-belt 265,45 S ug=out
+transport-belt 265,46 S
+transport-belt 265,47 S
+transport-belt 265,48 S
+underground-belt 265,49 S ug=in
+underground-belt 265,51 S ug=out
+transport-belt 265,52 S
+transport-belt 265,53 S
+underground-belt 265,54 S ug=in
+underground-belt 265,56 S ug=out
+transport-belt 265,57 S
+transport-belt 265,58 S
+transport-belt 265,59 S
+transport-belt 265,60 S
+transport-belt 265,61 S
+transport-belt 265,62 S
+transport-belt 265,63 S
+transport-belt 265,64 S
+underground-belt 265,65 S ug=in
+underground-belt 265,67 S ug=out
+transport-belt 265,68 S
+transport-belt 265,69 S
+transport-belt 265,70 S
+transport-belt 265,71 S
+transport-belt 265,72 S
+transport-belt 265,73 S
+transport-belt 265,74 S
+transport-belt 265,75 S
+transport-belt 265,76 S
+transport-belt 265,77 S
+transport-belt 265,78 S
+transport-belt 265,79 S
+transport-belt 265,80 S
+transport-belt 265,81 S
+transport-belt 265,82 S
+transport-belt 265,83 S
+transport-belt 265,84 S
+transport-belt 265,85 S
+transport-belt 265,86 S
+transport-belt 265,87 S
+transport-belt 265,88 S
+transport-belt 265,89 S
+transport-belt 265,90 S
+transport-belt 265,91 S
+transport-belt 265,92 S
+transport-belt 265,93 S
+transport-belt 265,94 S
+transport-belt 265,95 S
+transport-belt 265,96 S
+transport-belt 265,97 S
+transport-belt 265,98 S
+transport-belt 265,99 S
+transport-belt 265,100 S
+transport-belt 265,101 S
+transport-belt 265,102 S
+transport-belt 265,103 S
+transport-belt 265,104 S
+transport-belt 265,105 S
+transport-belt 265,106 S
+transport-belt 265,107 S
+transport-belt 265,108 S
+transport-belt 265,109 S
+transport-belt 265,110 S
+transport-belt 265,111 S
+transport-belt 265,112 S
+transport-belt 265,113 S
+transport-belt 265,114 S
+transport-belt 265,115 S
+transport-belt 265,116 S
+transport-belt 265,117 S
+transport-belt 265,118 S
+transport-belt 265,119 S
+transport-belt 265,120 S
+transport-belt 265,121 S
+transport-belt 265,122 S
+transport-belt 265,123 S
+transport-belt 265,124 S
+transport-belt 265,125 S
+transport-belt 265,126 S
+transport-belt 265,127 S
+transport-belt 265,128 S
+transport-belt 265,129 S
+transport-belt 265,130 S
+transport-belt 265,131 S
+transport-belt 265,132 S
+transport-belt 265,133 S
+transport-belt 265,134 S
+transport-belt 265,135 S
+transport-belt 265,136 S
+transport-belt 265,137 S
+transport-belt 265,138 S
+transport-belt 265,139 S
+transport-belt 265,140 S
+transport-belt 265,141 S
+transport-belt 265,142 S
+transport-belt 265,143 S
+transport-belt 265,144 S
+transport-belt 265,145 S
+transport-belt 265,146 S
+transport-belt 265,147 S
+transport-belt 265,148 S
+transport-belt 265,149 S
+transport-belt 265,150 S
+transport-belt 265,151 S
+transport-belt 265,152 S
+transport-belt 265,153 S
+transport-belt 265,154 S
+transport-belt 265,155 S
+transport-belt 265,156 S
+transport-belt 265,157 S
+transport-belt 265,158 S
+transport-belt 265,159 S
+transport-belt 265,160 S
+transport-belt 265,161 S
+transport-belt 265,162 S
+transport-belt 265,163 S
+transport-belt 265,164 S
+transport-belt 265,165 S
+transport-belt 265,166 S
+transport-belt 265,167 S
+transport-belt 265,168 S
+transport-belt 265,169 S
+transport-belt 265,170 S
+transport-belt 265,171 S
+transport-belt 265,172 S
+transport-belt 265,173 S
+transport-belt 265,174 S
+transport-belt 265,175 S
+transport-belt 265,176 S
+transport-belt 265,177 S
+transport-belt 265,178 S
+transport-belt 265,179 S
+transport-belt 265,180 S
+transport-belt 278,182 N
+transport-belt 278,183 N
+transport-belt 281,183 N
+transport-belt 281,182 E
+transport-belt 283,183 N
+transport-belt 283,182 W
+transport-belt 282,182 N
+transport-belt 286,182 N
+transport-belt 289,183 N
+transport-belt 289,182 E
+transport-belt 291,183 N
+transport-belt 291,182 W
+transport-belt 290,182 N
+transport-belt 293,183 N
+transport-belt 293,182 E
+transport-belt 295,183 N
+transport-belt 295,182 W
+transport-belt 294,182 N
+transport-belt 297,183 N
+transport-belt 297,182 E
+transport-belt 299,183 N
+transport-belt 299,182 W
+transport-belt 298,182 N
+transport-belt 291,172 E
+transport-belt 292,172 E
+underground-belt 293,172 E ug=in
+underground-belt 296,172 E ug=out
+underground-belt 297,172 E ug=in
+underground-belt 300,172 E ug=out
+transport-belt 301,172 E
+transport-belt 302,172 E
+transport-belt 303,172 E
+transport-belt 304,172 E
+transport-belt 305,172 E
+transport-belt 306,172 E
+transport-belt 307,172 E
+transport-belt 308,172 E
+transport-belt 309,172 E
+transport-belt 310,172 E
+transport-belt 311,172 E
+transport-belt 312,172 E
+transport-belt 313,172 E
+transport-belt 314,172 E
+transport-belt 315,172 E
+transport-belt 316,172 E
+transport-belt 317,172 E
+transport-belt 318,172 E
+transport-belt 319,172 E
+transport-belt 320,172 E
+transport-belt 321,172 E
+transport-belt 322,172 E
+transport-belt 323,172 E
+transport-belt 324,172 E
+transport-belt 325,172 E
+transport-belt 326,172 E
+transport-belt 327,172 E
+transport-belt 328,172 E
+transport-belt 329,172 E
+transport-belt 330,172 E
+transport-belt 331,172 E
+transport-belt 332,172 E
+transport-belt 333,172 E
+transport-belt 334,172 E
+transport-belt 335,172 E
+transport-belt 336,172 E
+transport-belt 337,172 E
+transport-belt 338,172 E
+transport-belt 339,172 E
+transport-belt 340,172 E
+transport-belt 341,172 E
+transport-belt 342,172 E
+transport-belt 343,172 E
+transport-belt 344,172 E
+transport-belt 345,172 E
+transport-belt 346,172 E
+transport-belt 347,172 E
+transport-belt 348,172 E
+transport-belt 349,172 E
+transport-belt 350,172 E
+transport-belt 351,172 E
+transport-belt 352,172 E
+transport-belt 353,172 E
+transport-belt 354,172 E
+transport-belt 355,172 E
+transport-belt 356,172 E
+transport-belt 357,172 E
+transport-belt 358,172 E
+transport-belt 359,172 E
+transport-belt 360,172 E
+transport-belt 361,172 E
+transport-belt 362,172 E
+transport-belt 363,172 E
+transport-belt 364,172 E
+transport-belt 365,172 E
+transport-belt 279,173 E
+transport-belt 280,173 E
+underground-belt 281,173 E ug=in
+underground-belt 284,173 E ug=out
+underground-belt 285,173 E ug=in
+underground-belt 288,173 E ug=out
+underground-belt 289,173 E ug=in
+underground-belt 292,173 E ug=out
+underground-belt 293,173 E ug=in
+underground-belt 296,173 E ug=out
+underground-belt 297,173 E ug=in
+underground-belt 300,173 E ug=out
+transport-belt 301,173 E
+transport-belt 302,173 E
+transport-belt 303,173 E
+transport-belt 304,173 E
+transport-belt 305,173 E
+transport-belt 306,173 E
+transport-belt 307,173 E
+transport-belt 308,173 E
+transport-belt 309,173 E
+transport-belt 310,173 E
+transport-belt 311,173 E
+transport-belt 312,173 E
+transport-belt 313,173 E
+transport-belt 314,173 E
+transport-belt 315,173 E
+transport-belt 316,173 E
+transport-belt 317,173 E
+transport-belt 318,173 E
+transport-belt 319,173 E
+transport-belt 320,173 E
+transport-belt 321,173 E
+transport-belt 322,173 E
+transport-belt 323,173 E
+transport-belt 324,173 E
+transport-belt 325,173 E
+transport-belt 326,173 E
+transport-belt 327,173 E
+transport-belt 328,173 E
+transport-belt 329,173 E
+transport-belt 330,173 E
+transport-belt 331,173 E
+transport-belt 332,173 E
+transport-belt 333,173 E
+transport-belt 334,173 E
+transport-belt 335,173 E
+transport-belt 336,173 E
+transport-belt 337,173 E
+transport-belt 338,173 E
+transport-belt 339,173 E
+transport-belt 340,173 E
+transport-belt 341,173 E
+transport-belt 342,173 E
+transport-belt 343,173 E
+transport-belt 344,173 E
+transport-belt 345,173 E
+transport-belt 346,173 E
+transport-belt 347,173 E
+transport-belt 348,173 E
+transport-belt 349,173 E
+transport-belt 350,173 E
+transport-belt 351,173 E
+transport-belt 352,173 E
+transport-belt 353,173 E
+transport-belt 354,173 E
+transport-belt 355,173 E
+transport-belt 356,173 E
+transport-belt 357,173 E
+transport-belt 358,173 E
+transport-belt 359,173 E
+transport-belt 360,173 E
+transport-belt 361,173 E
+transport-belt 362,173 E
+transport-belt 363,173 E
+transport-belt 364,173 E
+transport-belt 365,173 E
+transport-belt 287,179 E
+transport-belt 288,179 E
+underground-belt 289,179 E ug=in
+underground-belt 292,179 E ug=out
+underground-belt 293,179 E ug=in
+underground-belt 296,179 E ug=out
+underground-belt 297,179 E ug=in
+underground-belt 300,179 E ug=out
+transport-belt 301,179 E
+transport-belt 302,179 E
+transport-belt 303,179 E
+transport-belt 304,179 E
+transport-belt 305,179 E
+transport-belt 306,179 E
+transport-belt 307,179 E
+transport-belt 308,179 E
+transport-belt 309,179 E
+transport-belt 310,179 E
+transport-belt 311,179 E
+transport-belt 312,179 E
+transport-belt 313,179 E
+transport-belt 314,179 E
+transport-belt 315,179 E
+transport-belt 316,179 E
+transport-belt 317,179 E
+transport-belt 318,179 E
+transport-belt 319,179 E
+transport-belt 320,179 E
+transport-belt 321,179 E
+transport-belt 322,179 E
+transport-belt 323,179 E
+transport-belt 324,179 E
+transport-belt 325,179 E
+transport-belt 326,179 E
+transport-belt 327,179 E
+transport-belt 328,179 E
+transport-belt 329,179 E
+transport-belt 330,179 E
+transport-belt 331,179 E
+transport-belt 332,179 E
+transport-belt 333,179 E
+transport-belt 334,179 E
+transport-belt 335,179 E
+transport-belt 336,179 E
+transport-belt 337,179 E
+transport-belt 338,179 E
+transport-belt 339,179 E
+transport-belt 340,179 E
+transport-belt 341,179 E
+transport-belt 342,179 E
+transport-belt 343,179 E
+transport-belt 344,179 E
+transport-belt 345,179 E
+transport-belt 346,179 E
+transport-belt 347,179 E
+transport-belt 348,179 E
+transport-belt 349,179 E
+transport-belt 350,179 E
+transport-belt 351,179 E
+transport-belt 352,179 E
+transport-belt 353,179 E
+transport-belt 354,179 E
+transport-belt 355,179 E
+transport-belt 356,179 E
+transport-belt 357,179 E
+transport-belt 358,179 E
+transport-belt 359,179 E
+transport-belt 360,179 E
+transport-belt 361,179 E
+transport-belt 362,179 E
+transport-belt 363,179 E
+transport-belt 364,179 E
+transport-belt 365,179 E
+transport-belt 295,180 E
+transport-belt 296,180 E
+underground-belt 297,180 E ug=in
+underground-belt 300,180 E ug=out
+transport-belt 301,180 E
+transport-belt 302,180 E
+transport-belt 303,180 E
+transport-belt 304,180 E
+transport-belt 305,180 E
+transport-belt 306,180 E
+transport-belt 307,180 E
+transport-belt 308,180 E
+transport-belt 309,180 E
+transport-belt 310,180 E
+transport-belt 311,180 E
+transport-belt 312,180 E
+transport-belt 313,180 E
+transport-belt 314,180 E
+transport-belt 315,180 E
+transport-belt 316,180 E
+transport-belt 317,180 E
+transport-belt 318,180 E
+transport-belt 319,180 E
+transport-belt 320,180 E
+transport-belt 321,180 E
+transport-belt 322,180 E
+transport-belt 323,180 E
+transport-belt 324,180 E
+transport-belt 325,180 E
+transport-belt 326,180 E
+transport-belt 327,180 E
+transport-belt 328,180 E
+transport-belt 329,180 E
+transport-belt 330,180 E
+transport-belt 331,180 E
+transport-belt 332,180 E
+transport-belt 333,180 E
+transport-belt 334,180 E
+transport-belt 335,180 E
+transport-belt 336,180 E
+transport-belt 337,180 E
+transport-belt 338,180 E
+transport-belt 339,180 E
+transport-belt 340,180 E
+transport-belt 341,180 E
+transport-belt 342,180 E
+transport-belt 343,180 E
+transport-belt 344,180 E
+transport-belt 345,180 E
+transport-belt 346,180 E
+transport-belt 347,180 E
+transport-belt 348,180 E
+transport-belt 349,180 E
+transport-belt 350,180 E
+transport-belt 351,180 E
+transport-belt 352,180 E
+transport-belt 353,180 E
+transport-belt 354,180 E
+transport-belt 355,180 E
+transport-belt 356,180 E
+transport-belt 357,180 E
+transport-belt 358,180 E
+transport-belt 359,180 E
+transport-belt 360,180 E
+transport-belt 361,180 E
+transport-belt 362,180 E
+transport-belt 363,180 E
+transport-belt 364,180 E
+transport-belt 365,180 E
+small-electric-pole 302,174
+small-electric-pole 302,178
+small-electric-pole 306,175
+small-electric-pole 308,174
+small-electric-pole 308,178
+small-electric-pole 312,175
+small-electric-pole 314,174
+small-electric-pole 314,178
+small-electric-pole 318,175
+small-electric-pole 320,174
+small-electric-pole 320,178
+small-electric-pole 324,175
+small-electric-pole 326,174
+small-electric-pole 326,178
+small-electric-pole 330,175
+small-electric-pole 332,174
+small-electric-pole 332,178
+small-electric-pole 336,175
+small-electric-pole 338,174
+small-electric-pole 338,178
+small-electric-pole 342,175
+small-electric-pole 344,174
+small-electric-pole 344,178
+small-electric-pole 348,175
+small-electric-pole 350,174
+small-electric-pole 350,178
+small-electric-pole 354,175
+small-electric-pole 358,176
+small-electric-pole 362,174
+small-electric-pole 362,178
+small-electric-pole 366,175
+transport-belt 367,176 W
+transport-belt 368,176 W
+transport-belt 369,176 W
+transport-belt 283,162 E
+transport-belt 284,162 E
+underground-belt 285,162 E ug=in
+underground-belt 288,162 E ug=out
+underground-belt 289,162 E ug=in
+underground-belt 292,162 E ug=out
+underground-belt 293,162 E ug=in
+underground-belt 296,162 E ug=out
+underground-belt 297,162 E ug=in
+underground-belt 300,162 E ug=out
+transport-belt 301,162 E
+transport-belt 302,162 E
+transport-belt 303,162 E
+transport-belt 304,162 E
+transport-belt 305,162 E
+transport-belt 306,162 E
+transport-belt 307,162 E
+transport-belt 308,162 E
+transport-belt 309,162 E
+transport-belt 310,162 E
+transport-belt 311,162 E
+transport-belt 312,162 E
+transport-belt 313,162 E
+transport-belt 314,162 E
+transport-belt 315,162 E
+transport-belt 316,162 E
+transport-belt 317,162 E
+transport-belt 318,162 E
+transport-belt 319,162 E
+transport-belt 320,162 E
+transport-belt 321,162 E
+transport-belt 322,162 E
+transport-belt 323,162 E
+transport-belt 324,162 E
+transport-belt 325,162 E
+transport-belt 326,162 E
+transport-belt 327,162 E
+transport-belt 328,162 E
+transport-belt 329,162 E
+transport-belt 330,162 E
+transport-belt 331,162 E
+transport-belt 332,162 E
+transport-belt 333,162 E
+transport-belt 334,162 E
+transport-belt 335,162 E
+transport-belt 287,163 E
+transport-belt 288,163 E
+underground-belt 289,163 E ug=in
+underground-belt 292,163 E ug=out
+underground-belt 293,163 E ug=in
+underground-belt 296,163 E ug=out
+underground-belt 297,163 E ug=in
+underground-belt 300,163 E ug=out
+transport-belt 301,163 E
+transport-belt 302,163 E
+transport-belt 303,163 E
+transport-belt 304,163 E
+transport-belt 305,163 E
+transport-belt 306,163 E
+transport-belt 307,163 E
+transport-belt 308,163 E
+transport-belt 309,163 E
+transport-belt 310,163 E
+transport-belt 311,163 E
+transport-belt 312,163 E
+transport-belt 313,163 E
+transport-belt 314,163 E
+transport-belt 315,163 E
+transport-belt 316,163 E
+transport-belt 317,163 E
+transport-belt 318,163 E
+transport-belt 319,163 E
+transport-belt 320,163 E
+transport-belt 321,163 E
+transport-belt 322,163 E
+transport-belt 323,163 E
+transport-belt 324,163 E
+transport-belt 325,163 E
+transport-belt 326,163 E
+transport-belt 327,163 E
+transport-belt 328,163 E
+transport-belt 329,163 E
+transport-belt 330,163 E
+transport-belt 331,163 E
+transport-belt 332,163 E
+transport-belt 333,163 E
+transport-belt 334,163 E
+transport-belt 335,163 E
+transport-belt 279,169 E
+transport-belt 280,169 E
+underground-belt 281,169 E ug=in
+underground-belt 284,169 E ug=out
+underground-belt 285,169 E ug=in
+underground-belt 288,169 E ug=out
+underground-belt 289,169 E ug=in
+underground-belt 292,169 E ug=out
+underground-belt 293,169 E ug=in
+underground-belt 296,169 E ug=out
+underground-belt 297,169 E ug=in
+underground-belt 300,169 E ug=out
+transport-belt 301,169 E
+transport-belt 302,169 E
+transport-belt 303,169 E
+transport-belt 304,169 E
+transport-belt 305,169 E
+transport-belt 306,169 E
+transport-belt 307,169 E
+transport-belt 308,169 E
+transport-belt 309,169 E
+transport-belt 310,169 E
+transport-belt 311,169 E
+transport-belt 312,169 E
+transport-belt 313,169 E
+transport-belt 314,169 E
+transport-belt 315,169 E
+transport-belt 316,169 E
+transport-belt 317,169 E
+transport-belt 318,169 E
+transport-belt 319,169 E
+transport-belt 320,169 E
+transport-belt 321,169 E
+transport-belt 322,169 E
+transport-belt 323,169 E
+transport-belt 324,169 E
+transport-belt 325,169 E
+transport-belt 326,169 E
+transport-belt 327,169 E
+transport-belt 328,169 E
+transport-belt 329,169 E
+transport-belt 330,169 E
+transport-belt 331,169 E
+transport-belt 332,169 E
+transport-belt 333,169 E
+transport-belt 334,169 E
+transport-belt 335,169 E
+transport-belt 299,170 E
+transport-belt 300,170 E
+transport-belt 301,170 E
+transport-belt 302,170 E
+transport-belt 303,170 E
+transport-belt 304,170 E
+transport-belt 305,170 E
+transport-belt 306,170 E
+transport-belt 307,170 E
+transport-belt 308,170 E
+transport-belt 309,170 E
+transport-belt 310,170 E
+transport-belt 311,170 E
+transport-belt 312,170 E
+transport-belt 313,170 E
+transport-belt 314,170 E
+transport-belt 315,170 E
+transport-belt 316,170 E
+transport-belt 317,170 E
+transport-belt 318,170 E
+transport-belt 319,170 E
+transport-belt 320,170 E
+transport-belt 321,170 E
+transport-belt 322,170 E
+transport-belt 323,170 E
+transport-belt 324,170 E
+transport-belt 325,170 E
+transport-belt 326,170 E
+transport-belt 327,170 E
+transport-belt 328,170 E
+transport-belt 329,170 E
+transport-belt 330,170 E
+transport-belt 331,170 E
+transport-belt 332,170 E
+transport-belt 333,170 E
+transport-belt 334,170 E
+transport-belt 335,170 E
+small-electric-pole 302,164
+small-electric-pole 302,168
+small-electric-pole 306,165
+small-electric-pole 308,164
+small-electric-pole 308,168
+small-electric-pole 312,165
+small-electric-pole 314,164
+small-electric-pole 314,168
+small-electric-pole 318,165
+small-electric-pole 320,164
+small-electric-pole 320,168
+small-electric-pole 324,165
+small-electric-pole 326,164
+small-electric-pole 326,168
+small-electric-pole 330,165
+small-electric-pole 332,164
+small-electric-pole 332,168
+small-electric-pole 336,165
+transport-belt 283,148 E
+transport-belt 284,148 E
+underground-belt 285,148 E ug=in
+underground-belt 288,148 E ug=out
+underground-belt 289,148 E ug=in
+underground-belt 292,148 E ug=out
+underground-belt 293,148 E ug=in
+underground-belt 296,148 E ug=out
+underground-belt 297,148 E ug=in
+underground-belt 300,148 E ug=out
+transport-belt 301,148 E
+transport-belt 302,148 E
+transport-belt 303,148 E
+transport-belt 304,148 E
+transport-belt 305,148 E
+transport-belt 306,148 E
+transport-belt 307,148 E
+transport-belt 308,148 E
+transport-belt 309,148 E
+transport-belt 310,148 E
+transport-belt 311,148 E
+transport-belt 312,148 E
+transport-belt 313,148 E
+transport-belt 314,148 E
+transport-belt 315,148 E
+transport-belt 316,148 E
+transport-belt 317,148 E
+transport-belt 318,148 E
+transport-belt 319,148 E
+transport-belt 320,148 E
+transport-belt 321,148 E
+transport-belt 322,148 E
+transport-belt 323,148 E
+transport-belt 324,148 E
+transport-belt 325,148 E
+transport-belt 326,148 E
+transport-belt 327,148 E
+transport-belt 328,148 E
+transport-belt 329,148 E
+transport-belt 330,148 E
+transport-belt 331,148 E
+transport-belt 332,148 E
+transport-belt 333,148 E
+transport-belt 334,148 E
+transport-belt 335,148 E
+transport-belt 336,148 E
+transport-belt 337,148 E
+transport-belt 338,148 E
+transport-belt 339,148 E
+transport-belt 340,148 E
+transport-belt 341,148 E
+transport-belt 342,148 E
+transport-belt 343,148 E
+transport-belt 344,148 E
+transport-belt 345,148 E
+transport-belt 346,148 E
+transport-belt 347,148 E
+transport-belt 348,148 E
+transport-belt 349,148 E
+transport-belt 350,148 E
+transport-belt 351,148 E
+transport-belt 352,148 E
+transport-belt 353,148 E
+transport-belt 279,149 E
+transport-belt 280,149 E
+underground-belt 281,149 E ug=in
+underground-belt 284,149 E ug=out
+underground-belt 285,149 E ug=in
+underground-belt 288,149 E ug=out
+underground-belt 289,149 E ug=in
+underground-belt 292,149 E ug=out
+underground-belt 293,149 E ug=in
+underground-belt 296,149 E ug=out
+underground-belt 297,149 E ug=in
+underground-belt 300,149 E ug=out
+transport-belt 301,149 E
+transport-belt 302,149 E
+transport-belt 303,149 E
+transport-belt 304,149 E
+transport-belt 305,149 E
+transport-belt 306,149 E
+transport-belt 307,149 E
+transport-belt 308,149 E
+transport-belt 309,149 E
+transport-belt 310,149 E
+transport-belt 311,149 E
+transport-belt 312,149 E
+transport-belt 313,149 E
+transport-belt 314,149 E
+transport-belt 315,149 E
+transport-belt 316,149 E
+transport-belt 317,149 E
+transport-belt 318,149 E
+transport-belt 319,149 E
+transport-belt 320,149 E
+transport-belt 321,149 E
+transport-belt 322,149 E
+transport-belt 323,149 E
+transport-belt 324,149 E
+transport-belt 325,149 E
+transport-belt 326,149 E
+transport-belt 327,149 E
+transport-belt 328,149 E
+transport-belt 329,149 E
+transport-belt 330,149 E
+transport-belt 331,149 E
+transport-belt 332,149 E
+transport-belt 333,149 E
+transport-belt 334,149 E
+transport-belt 335,149 E
+transport-belt 336,149 E
+transport-belt 337,149 E
+transport-belt 338,149 E
+transport-belt 339,149 E
+transport-belt 340,149 E
+transport-belt 341,149 E
+transport-belt 342,149 E
+transport-belt 343,149 E
+transport-belt 344,149 E
+transport-belt 345,149 E
+transport-belt 346,149 E
+transport-belt 347,149 E
+transport-belt 348,149 E
+transport-belt 349,149 E
+transport-belt 350,149 E
+transport-belt 351,149 E
+transport-belt 352,149 E
+transport-belt 353,149 E
+transport-belt 287,155 E
+transport-belt 288,155 E
+underground-belt 289,155 E ug=in
+underground-belt 292,155 E ug=out
+underground-belt 293,155 E ug=in
+underground-belt 296,155 E ug=out
+underground-belt 297,155 E ug=in
+underground-belt 300,155 E ug=out
+transport-belt 301,155 E
+transport-belt 302,155 E
+transport-belt 303,155 E
+transport-belt 304,155 E
+transport-belt 305,155 E
+transport-belt 306,155 E
+transport-belt 307,155 E
+transport-belt 308,155 E
+transport-belt 309,155 E
+transport-belt 310,155 E
+transport-belt 311,155 E
+transport-belt 312,155 E
+transport-belt 313,155 E
+transport-belt 314,155 E
+transport-belt 315,155 E
+transport-belt 316,155 E
+transport-belt 317,155 E
+transport-belt 318,155 E
+transport-belt 319,155 E
+transport-belt 320,155 E
+transport-belt 321,155 E
+transport-belt 322,155 E
+transport-belt 323,155 E
+transport-belt 324,155 E
+transport-belt 325,155 E
+transport-belt 326,155 E
+transport-belt 327,155 E
+transport-belt 328,155 E
+transport-belt 329,155 E
+transport-belt 330,155 E
+transport-belt 331,155 E
+transport-belt 332,155 E
+transport-belt 333,155 E
+transport-belt 334,155 E
+transport-belt 335,155 E
+transport-belt 336,155 E
+transport-belt 337,155 E
+transport-belt 338,155 E
+transport-belt 339,155 E
+transport-belt 340,155 E
+transport-belt 341,155 E
+transport-belt 342,155 E
+transport-belt 343,155 E
+transport-belt 344,155 E
+transport-belt 345,155 E
+transport-belt 346,155 E
+transport-belt 347,155 E
+transport-belt 348,155 E
+transport-belt 349,155 E
+transport-belt 350,155 E
+transport-belt 351,155 E
+transport-belt 352,155 E
+transport-belt 353,155 E
+transport-belt 303,156 W
+transport-belt 304,156 W
+transport-belt 305,156 W
+transport-belt 306,156 W
+transport-belt 307,156 W
+transport-belt 308,156 W
+transport-belt 309,156 W
+transport-belt 310,156 W
+transport-belt 311,156 W
+transport-belt 312,156 W
+transport-belt 313,156 W
+transport-belt 314,156 W
+transport-belt 315,156 W
+transport-belt 316,156 W
+transport-belt 317,156 W
+transport-belt 318,156 W
+transport-belt 319,156 W
+transport-belt 320,156 W
+transport-belt 321,156 W
+transport-belt 322,156 W
+transport-belt 323,156 W
+transport-belt 324,156 W
+transport-belt 325,156 W
+transport-belt 326,156 W
+transport-belt 327,156 W
+transport-belt 328,156 W
+transport-belt 329,156 W
+transport-belt 330,156 W
+transport-belt 331,156 W
+transport-belt 332,156 W
+transport-belt 333,156 W
+transport-belt 334,156 W
+transport-belt 335,156 W
+transport-belt 336,156 W
+transport-belt 337,156 W
+transport-belt 338,156 W
+transport-belt 339,156 W
+transport-belt 340,156 W
+transport-belt 341,156 W
+transport-belt 342,156 W
+transport-belt 343,156 W
+transport-belt 344,156 W
+transport-belt 345,156 W
+transport-belt 346,156 W
+transport-belt 347,156 W
+transport-belt 348,156 W
+transport-belt 349,156 W
+transport-belt 350,156 W
+transport-belt 351,156 W
+transport-belt 352,156 W
+transport-belt 353,156 W
+transport-belt 354,156 W
+transport-belt 355,156 W
+transport-belt 356,156 W
+transport-belt 357,155 W
+transport-belt 356,155 S
+transport-belt 357,157 W
+transport-belt 356,157 N
+small-electric-pole 302,150
+small-electric-pole 302,154
+small-electric-pole 306,151
+small-electric-pole 308,150
+small-electric-pole 308,154
+small-electric-pole 312,151
+small-electric-pole 314,150
+small-electric-pole 314,154
+small-electric-pole 318,151
+small-electric-pole 320,150
+small-electric-pole 320,154
+small-electric-pole 324,151
+small-electric-pole 326,150
+small-electric-pole 326,154
+small-electric-pole 330,151
+small-electric-pole 332,150
+small-electric-pole 332,154
+small-electric-pole 336,151
+small-electric-pole 338,150
+small-electric-pole 338,154
+small-electric-pole 342,151
+small-electric-pole 344,150
+small-electric-pole 344,154
+small-electric-pole 348,151
+small-electric-pole 350,150
+small-electric-pole 350,154
+small-electric-pole 354,151
+transport-belt 283,138 E
+transport-belt 284,138 E
+underground-belt 285,138 E ug=in
+underground-belt 288,138 E ug=out
+underground-belt 289,138 E ug=in
+underground-belt 292,138 E ug=out
+underground-belt 293,138 E ug=in
+underground-belt 296,138 E ug=out
+underground-belt 297,138 E ug=in
+underground-belt 300,138 E ug=out
+transport-belt 301,138 E
+transport-belt 302,138 E
+transport-belt 303,138 E
+transport-belt 304,138 E
+transport-belt 305,138 E
+transport-belt 306,138 E
+transport-belt 307,138 E
+transport-belt 308,138 E
+transport-belt 309,138 E
+transport-belt 310,138 E
+transport-belt 311,138 E
+transport-belt 312,138 E
+transport-belt 313,138 E
+transport-belt 314,138 E
+transport-belt 315,138 E
+transport-belt 316,138 E
+transport-belt 317,138 E
+transport-belt 318,138 E
+transport-belt 319,138 E
+transport-belt 320,138 E
+transport-belt 321,138 E
+transport-belt 322,138 E
+transport-belt 323,138 E
+transport-belt 287,139 E
+transport-belt 288,139 E
+underground-belt 289,139 E ug=in
+underground-belt 292,139 E ug=out
+underground-belt 293,139 E ug=in
+underground-belt 296,139 E ug=out
+underground-belt 297,139 E ug=in
+underground-belt 300,139 E ug=out
+transport-belt 301,139 E
+transport-belt 302,139 E
+transport-belt 303,139 E
+transport-belt 304,139 E
+transport-belt 305,139 E
+transport-belt 306,139 E
+transport-belt 307,139 E
+transport-belt 308,139 E
+transport-belt 309,139 E
+transport-belt 310,139 E
+transport-belt 311,139 E
+transport-belt 312,139 E
+transport-belt 313,139 E
+transport-belt 314,139 E
+transport-belt 315,139 E
+transport-belt 316,139 E
+transport-belt 317,139 E
+transport-belt 318,139 E
+transport-belt 319,139 E
+transport-belt 320,139 E
+transport-belt 321,139 E
+transport-belt 322,139 E
+transport-belt 323,139 E
+transport-belt 279,145 E
+transport-belt 280,145 E
+underground-belt 281,145 E ug=in
+underground-belt 284,145 E ug=out
+underground-belt 285,145 E ug=in
+underground-belt 288,145 E ug=out
+underground-belt 289,145 E ug=in
+underground-belt 292,145 E ug=out
+underground-belt 293,145 E ug=in
+underground-belt 296,145 E ug=out
+underground-belt 297,145 E ug=in
+underground-belt 300,145 E ug=out
+transport-belt 301,145 E
+transport-belt 302,145 E
+transport-belt 303,145 E
+transport-belt 304,145 E
+transport-belt 305,145 E
+transport-belt 306,145 E
+transport-belt 307,145 E
+transport-belt 308,145 E
+transport-belt 309,145 E
+transport-belt 310,145 E
+transport-belt 311,145 E
+transport-belt 312,145 E
+transport-belt 313,145 E
+transport-belt 314,145 E
+transport-belt 315,145 E
+transport-belt 316,145 E
+transport-belt 317,145 E
+transport-belt 318,145 E
+transport-belt 319,145 E
+transport-belt 320,145 E
+transport-belt 321,145 E
+transport-belt 322,145 E
+transport-belt 323,145 E
+transport-belt 303,146 W
+transport-belt 304,146 W
+transport-belt 305,146 W
+transport-belt 306,146 W
+transport-belt 307,146 W
+transport-belt 308,146 W
+transport-belt 309,146 W
+transport-belt 310,146 W
+transport-belt 311,146 W
+transport-belt 312,146 W
+transport-belt 313,146 W
+transport-belt 314,146 W
+transport-belt 315,146 W
+transport-belt 316,146 W
+transport-belt 317,146 W
+transport-belt 318,146 W
+transport-belt 319,146 W
+transport-belt 320,146 W
+transport-belt 321,146 W
+transport-belt 322,146 W
+transport-belt 323,146 W
+transport-belt 324,146 W
+transport-belt 325,146 W
+transport-belt 326,146 W
+transport-belt 327,145 W
+transport-belt 326,145 S
+transport-belt 327,147 W
+transport-belt 326,147 N
+small-electric-pole 302,140
+small-electric-pole 302,144
+small-electric-pole 306,141
+small-electric-pole 308,140
+small-electric-pole 308,144
+small-electric-pole 312,141
+small-electric-pole 314,140
+small-electric-pole 314,144
+small-electric-pole 318,141
+small-electric-pole 320,140
+small-electric-pole 320,144
+small-electric-pole 324,141
+transport-belt 295,128 E
+transport-belt 296,128 E
+underground-belt 297,128 E ug=in
+underground-belt 300,128 E ug=out
+transport-belt 301,128 E
+transport-belt 302,128 E
+transport-belt 303,128 E
+transport-belt 304,128 E
+transport-belt 305,128 E
+transport-belt 306,128 E
+transport-belt 307,128 E
+transport-belt 308,128 E
+transport-belt 309,128 E
+transport-belt 310,128 E
+transport-belt 311,128 E
+transport-belt 312,128 E
+transport-belt 313,128 E
+transport-belt 314,128 E
+transport-belt 315,128 E
+transport-belt 316,128 E
+transport-belt 317,128 E
+transport-belt 318,128 E
+transport-belt 319,128 E
+transport-belt 320,128 E
+transport-belt 321,128 E
+transport-belt 322,128 E
+transport-belt 323,128 E
+transport-belt 324,128 E
+transport-belt 325,128 E
+transport-belt 326,128 E
+transport-belt 327,128 E
+transport-belt 328,128 E
+transport-belt 329,128 E
+transport-belt 330,128 E
+transport-belt 331,128 E
+transport-belt 332,128 E
+transport-belt 333,128 E
+transport-belt 334,128 E
+transport-belt 335,128 E
+transport-belt 336,128 E
+transport-belt 337,128 E
+transport-belt 338,128 E
+transport-belt 339,128 E
+transport-belt 340,128 E
+transport-belt 341,128 E
+transport-belt 342,128 E
+transport-belt 343,128 E
+transport-belt 344,128 E
+transport-belt 345,128 E
+transport-belt 346,128 E
+transport-belt 347,128 E
+transport-belt 283,129 E
+transport-belt 284,129 E
+underground-belt 285,129 E ug=in
+underground-belt 288,129 E ug=out
+underground-belt 289,129 E ug=in
+underground-belt 292,129 E ug=out
+underground-belt 293,129 E ug=in
+underground-belt 296,129 E ug=out
+underground-belt 297,129 E ug=in
+underground-belt 300,129 E ug=out
+transport-belt 301,129 E
+transport-belt 302,129 E
+transport-belt 303,129 E
+transport-belt 304,129 E
+transport-belt 305,129 E
+transport-belt 306,129 E
+transport-belt 307,129 E
+transport-belt 308,129 E
+transport-belt 309,129 E
+transport-belt 310,129 E
+transport-belt 311,129 E
+transport-belt 312,129 E
+transport-belt 313,129 E
+transport-belt 314,129 E
+transport-belt 315,129 E
+transport-belt 316,129 E
+transport-belt 317,129 E
+transport-belt 318,129 E
+transport-belt 319,129 E
+transport-belt 320,129 E
+transport-belt 321,129 E
+transport-belt 322,129 E
+transport-belt 323,129 E
+transport-belt 324,129 E
+transport-belt 325,129 E
+transport-belt 326,129 E
+transport-belt 327,129 E
+transport-belt 328,129 E
+transport-belt 329,129 E
+transport-belt 330,129 E
+transport-belt 331,129 E
+transport-belt 332,129 E
+transport-belt 333,129 E
+transport-belt 334,129 E
+transport-belt 335,129 E
+transport-belt 336,129 E
+transport-belt 337,129 E
+transport-belt 338,129 E
+transport-belt 339,129 E
+transport-belt 340,129 E
+transport-belt 341,129 E
+transport-belt 342,129 E
+transport-belt 343,129 E
+transport-belt 344,129 E
+transport-belt 345,129 E
+transport-belt 346,129 E
+transport-belt 347,129 E
+transport-belt 291,135 E
+transport-belt 292,135 E
+underground-belt 293,135 E ug=in
+underground-belt 296,135 E ug=out
+underground-belt 297,135 E ug=in
+underground-belt 300,135 E ug=out
+transport-belt 301,135 E
+transport-belt 302,135 E
+transport-belt 303,135 E
+transport-belt 304,135 E
+transport-belt 305,135 E
+transport-belt 306,135 E
+transport-belt 307,135 E
+transport-belt 308,135 E
+transport-belt 309,135 E
+transport-belt 310,135 E
+transport-belt 311,135 E
+transport-belt 312,135 E
+transport-belt 313,135 E
+transport-belt 314,135 E
+transport-belt 315,135 E
+transport-belt 316,135 E
+transport-belt 317,135 E
+transport-belt 318,135 E
+transport-belt 319,135 E
+transport-belt 320,135 E
+transport-belt 321,135 E
+transport-belt 322,135 E
+transport-belt 323,135 E
+transport-belt 324,135 E
+transport-belt 325,135 E
+transport-belt 326,135 E
+transport-belt 327,135 E
+transport-belt 328,135 E
+transport-belt 329,135 E
+transport-belt 330,135 E
+transport-belt 331,135 E
+transport-belt 332,135 E
+transport-belt 333,135 E
+transport-belt 334,135 E
+transport-belt 335,135 E
+transport-belt 336,135 E
+transport-belt 337,135 E
+transport-belt 338,135 E
+transport-belt 339,135 E
+transport-belt 340,135 E
+transport-belt 341,135 E
+transport-belt 342,135 E
+transport-belt 343,135 E
+transport-belt 344,135 E
+transport-belt 345,135 E
+transport-belt 346,135 E
+transport-belt 347,135 E
+transport-belt 287,136 E
+transport-belt 288,136 E
+underground-belt 289,136 E ug=in
+underground-belt 292,136 E ug=out
+underground-belt 293,136 E ug=in
+underground-belt 296,136 E ug=out
+underground-belt 297,136 E ug=in
+underground-belt 300,136 E ug=out
+transport-belt 301,136 E
+transport-belt 302,136 E
+transport-belt 303,136 E
+transport-belt 304,136 E
+transport-belt 305,136 E
+transport-belt 306,136 E
+transport-belt 307,136 E
+transport-belt 308,136 E
+transport-belt 309,136 E
+transport-belt 310,136 E
+transport-belt 311,136 E
+transport-belt 312,136 E
+transport-belt 313,136 E
+transport-belt 314,136 E
+transport-belt 315,136 E
+transport-belt 316,136 E
+transport-belt 317,136 E
+transport-belt 318,136 E
+transport-belt 319,136 E
+transport-belt 320,136 E
+transport-belt 321,136 E
+transport-belt 322,136 E
+transport-belt 323,136 E
+transport-belt 324,136 E
+transport-belt 325,136 E
+transport-belt 326,136 E
+transport-belt 327,136 E
+transport-belt 328,136 E
+transport-belt 329,136 E
+transport-belt 330,136 E
+transport-belt 331,136 E
+transport-belt 332,136 E
+transport-belt 333,136 E
+transport-belt 334,136 E
+transport-belt 335,136 E
+transport-belt 336,136 E
+transport-belt 337,136 E
+transport-belt 338,136 E
+transport-belt 339,136 E
+transport-belt 340,136 E
+transport-belt 341,136 E
+transport-belt 342,136 E
+transport-belt 343,136 E
+transport-belt 344,136 E
+transport-belt 345,136 E
+transport-belt 346,136 E
+transport-belt 347,136 E
+small-electric-pole 302,130
+small-electric-pole 302,134
+small-electric-pole 306,131
+small-electric-pole 308,130
+small-electric-pole 308,134
+small-electric-pole 312,131
+small-electric-pole 314,130
+small-electric-pole 314,134
+small-electric-pole 318,131
+small-electric-pole 320,130
+small-electric-pole 320,134
+small-electric-pole 324,131
+small-electric-pole 326,130
+small-electric-pole 326,134
+small-electric-pole 330,131
+small-electric-pole 332,130
+small-electric-pole 332,134
+small-electric-pole 336,131
+small-electric-pole 340,132
+small-electric-pole 344,130
+small-electric-pole 344,134
+small-electric-pole 348,131
+transport-belt 349,132 W
+transport-belt 350,132 W
+transport-belt 351,132 W
+transport-belt 295,114 E
+transport-belt 296,114 E
+underground-belt 297,114 E ug=in
+underground-belt 300,114 E ug=out
+transport-belt 301,114 E
+transport-belt 302,114 E
+transport-belt 303,114 E
+transport-belt 304,114 E
+transport-belt 305,114 E
+transport-belt 306,114 E
+transport-belt 307,114 E
+transport-belt 308,114 E
+transport-belt 309,114 E
+transport-belt 310,114 E
+transport-belt 311,114 E
+transport-belt 312,114 E
+transport-belt 313,114 E
+transport-belt 314,114 E
+transport-belt 315,114 E
+transport-belt 316,114 E
+transport-belt 317,114 E
+transport-belt 318,114 E
+transport-belt 319,114 E
+transport-belt 320,114 E
+transport-belt 321,114 E
+transport-belt 322,114 E
+transport-belt 323,114 E
+transport-belt 324,114 E
+transport-belt 325,114 E
+transport-belt 326,114 E
+transport-belt 327,114 E
+transport-belt 328,114 E
+transport-belt 329,114 E
+transport-belt 287,115 E
+transport-belt 288,115 E
+underground-belt 289,115 E ug=in
+underground-belt 292,115 E ug=out
+underground-belt 293,115 E ug=in
+underground-belt 296,115 E ug=out
+underground-belt 297,115 E ug=in
+underground-belt 300,115 E ug=out
+transport-belt 301,115 E
+transport-belt 302,115 E
+transport-belt 303,115 E
+transport-belt 304,115 E
+transport-belt 305,115 E
+transport-belt 306,115 E
+transport-belt 307,115 E
+transport-belt 308,115 E
+transport-belt 309,115 E
+transport-belt 310,115 E
+transport-belt 311,115 E
+transport-belt 312,115 E
+transport-belt 313,115 E
+transport-belt 314,115 E
+transport-belt 315,115 E
+transport-belt 316,115 E
+transport-belt 317,115 E
+transport-belt 318,115 E
+transport-belt 319,115 E
+transport-belt 320,115 E
+transport-belt 321,115 E
+transport-belt 322,115 E
+transport-belt 323,115 E
+transport-belt 324,115 E
+transport-belt 325,115 E
+transport-belt 326,115 E
+transport-belt 327,115 E
+transport-belt 328,115 E
+transport-belt 329,115 E
+transport-belt 283,121 E
+transport-belt 284,121 E
+underground-belt 285,121 E ug=in
+underground-belt 288,121 E ug=out
+underground-belt 289,121 E ug=in
+underground-belt 292,121 E ug=out
+underground-belt 293,121 E ug=in
+underground-belt 296,121 E ug=out
+underground-belt 297,121 E ug=in
+underground-belt 300,121 E ug=out
+transport-belt 301,121 E
+transport-belt 302,121 E
+transport-belt 303,121 E
+transport-belt 304,121 E
+transport-belt 305,121 E
+transport-belt 306,121 E
+transport-belt 307,121 E
+transport-belt 308,121 E
+transport-belt 309,121 E
+transport-belt 310,121 E
+transport-belt 311,121 E
+transport-belt 312,121 E
+transport-belt 313,121 E
+transport-belt 314,121 E
+transport-belt 315,121 E
+transport-belt 316,121 E
+transport-belt 317,121 E
+transport-belt 318,121 E
+transport-belt 319,121 E
+transport-belt 320,121 E
+transport-belt 321,121 E
+transport-belt 322,121 E
+transport-belt 323,121 E
+transport-belt 324,121 E
+transport-belt 325,121 E
+transport-belt 326,121 E
+transport-belt 327,121 E
+transport-belt 328,121 E
+transport-belt 329,121 E
+transport-belt 303,122 W
+transport-belt 304,122 W
+transport-belt 305,122 W
+transport-belt 306,122 W
+transport-belt 307,122 W
+transport-belt 308,122 W
+transport-belt 309,122 W
+transport-belt 310,122 W
+transport-belt 311,122 W
+transport-belt 312,122 W
+transport-belt 313,122 W
+transport-belt 314,122 W
+transport-belt 315,122 W
+transport-belt 316,122 W
+transport-belt 317,122 W
+transport-belt 318,122 W
+transport-belt 319,122 W
+transport-belt 320,122 W
+transport-belt 321,122 W
+transport-belt 322,122 W
+transport-belt 323,122 W
+transport-belt 324,122 W
+transport-belt 325,122 W
+transport-belt 326,122 W
+transport-belt 327,122 W
+transport-belt 328,122 W
+transport-belt 329,122 W
+transport-belt 330,122 W
+transport-belt 331,122 W
+transport-belt 332,122 W
+small-electric-pole 302,116
+small-electric-pole 302,120
+small-electric-pole 306,117
+small-electric-pole 308,116
+small-electric-pole 308,120
+small-electric-pole 312,117
+small-electric-pole 314,116
+small-electric-pole 314,120
+small-electric-pole 318,117
+small-electric-pole 320,116
+small-electric-pole 320,120
+small-electric-pole 324,117
+small-electric-pole 326,116
+small-electric-pole 326,120
+small-electric-pole 330,117
+transport-belt 303,104 W
+transport-belt 304,104 W
+transport-belt 305,104 W
+transport-belt 306,104 W
+transport-belt 307,104 W
+transport-belt 308,104 W
+transport-belt 309,104 W
+transport-belt 310,104 W
+transport-belt 311,104 W
+transport-belt 312,104 W
+transport-belt 313,104 W
+transport-belt 314,104 W
+transport-belt 315,104 W
+transport-belt 316,104 W
+transport-belt 317,104 W
+transport-belt 318,104 W
+transport-belt 319,104 W
+transport-belt 320,104 W
+transport-belt 321,104 W
+transport-belt 322,104 W
+transport-belt 323,104 W
+transport-belt 324,104 W
+transport-belt 325,104 W
+transport-belt 326,104 W
+transport-belt 327,104 W
+transport-belt 328,104 W
+transport-belt 329,104 W
+transport-belt 330,104 W
+transport-belt 331,104 W
+transport-belt 332,104 W
+transport-belt 333,104 W
+transport-belt 334,104 W
+transport-belt 335,104 W
+transport-belt 336,104 W
+transport-belt 337,104 W
+transport-belt 338,104 W
+transport-belt 339,104 W
+transport-belt 340,104 W
+transport-belt 341,104 W
+transport-belt 342,104 W
+transport-belt 343,104 W
+transport-belt 344,104 W
+transport-belt 345,104 W
+transport-belt 346,104 W
+transport-belt 347,104 W
+transport-belt 348,104 W
+transport-belt 349,104 W
+transport-belt 350,104 W
+transport-belt 351,104 W
+transport-belt 352,104 W
+transport-belt 353,104 W
+transport-belt 354,104 W
+transport-belt 355,104 W
+transport-belt 356,104 W
+transport-belt 357,103 W
+transport-belt 356,103 S
+transport-belt 357,105 W
+transport-belt 356,105 N
+transport-belt 298,105 E
+transport-belt 299,105 E
+transport-belt 300,105 E
+transport-belt 301,105 E
+transport-belt 302,105 E
+transport-belt 303,105 E
+transport-belt 304,105 E
+transport-belt 305,105 E
+transport-belt 306,105 E
+transport-belt 307,105 E
+transport-belt 308,105 E
+transport-belt 309,105 E
+transport-belt 310,105 E
+transport-belt 311,105 E
+transport-belt 312,105 E
+transport-belt 313,105 E
+transport-belt 314,105 E
+transport-belt 315,105 E
+transport-belt 316,105 E
+transport-belt 317,105 E
+transport-belt 318,105 E
+transport-belt 319,105 E
+transport-belt 320,105 E
+transport-belt 321,105 E
+transport-belt 322,105 E
+transport-belt 323,105 E
+transport-belt 324,105 E
+transport-belt 325,105 E
+transport-belt 326,105 E
+transport-belt 327,105 E
+transport-belt 328,105 E
+transport-belt 329,105 E
+transport-belt 330,105 E
+transport-belt 331,105 E
+transport-belt 332,105 E
+transport-belt 333,105 E
+transport-belt 334,105 E
+transport-belt 335,105 E
+transport-belt 336,105 E
+transport-belt 337,105 E
+transport-belt 338,105 E
+transport-belt 339,105 E
+transport-belt 340,105 E
+transport-belt 341,105 E
+transport-belt 342,105 E
+transport-belt 343,105 E
+transport-belt 344,105 E
+transport-belt 345,105 E
+transport-belt 346,105 E
+transport-belt 347,105 E
+transport-belt 348,105 E
+transport-belt 349,105 E
+transport-belt 350,105 E
+transport-belt 351,105 E
+transport-belt 352,105 E
+transport-belt 353,105 E
+transport-belt 299,111 E
+transport-belt 300,111 E
+transport-belt 301,111 E
+transport-belt 302,111 E
+transport-belt 303,111 E
+transport-belt 304,111 E
+transport-belt 305,111 E
+transport-belt 306,111 E
+transport-belt 307,111 E
+transport-belt 308,111 E
+transport-belt 309,111 E
+transport-belt 310,111 E
+transport-belt 311,111 E
+transport-belt 312,111 E
+transport-belt 313,111 E
+transport-belt 314,111 E
+transport-belt 315,111 E
+transport-belt 316,111 E
+transport-belt 317,111 E
+transport-belt 318,111 E
+transport-belt 319,111 E
+transport-belt 320,111 E
+transport-belt 321,111 E
+transport-belt 322,111 E
+transport-belt 323,111 E
+transport-belt 324,111 E
+transport-belt 325,111 E
+transport-belt 326,111 E
+transport-belt 327,111 E
+transport-belt 328,111 E
+transport-belt 329,111 E
+transport-belt 330,111 E
+transport-belt 331,111 E
+transport-belt 332,111 E
+transport-belt 333,111 E
+transport-belt 334,111 E
+transport-belt 335,111 E
+transport-belt 336,111 E
+transport-belt 337,111 E
+transport-belt 338,111 E
+transport-belt 339,111 E
+transport-belt 340,111 E
+transport-belt 341,111 E
+transport-belt 342,111 E
+transport-belt 343,111 E
+transport-belt 344,111 E
+transport-belt 345,111 E
+transport-belt 346,111 E
+transport-belt 347,111 E
+transport-belt 348,111 E
+transport-belt 349,111 E
+transport-belt 350,111 E
+transport-belt 351,111 E
+transport-belt 352,111 E
+transport-belt 353,111 E
+transport-belt 303,112 W
+transport-belt 304,112 W
+transport-belt 305,112 W
+transport-belt 306,112 W
+transport-belt 307,112 W
+transport-belt 308,112 W
+transport-belt 309,112 W
+transport-belt 310,112 W
+transport-belt 311,112 W
+transport-belt 312,112 W
+transport-belt 313,112 W
+transport-belt 314,112 W
+transport-belt 315,112 W
+transport-belt 316,112 W
+transport-belt 317,112 W
+transport-belt 318,112 W
+transport-belt 319,112 W
+transport-belt 320,112 W
+transport-belt 321,112 W
+transport-belt 322,112 W
+transport-belt 323,112 W
+transport-belt 324,112 W
+transport-belt 325,112 W
+transport-belt 326,112 W
+transport-belt 327,112 W
+transport-belt 328,112 W
+transport-belt 329,112 W
+transport-belt 330,112 W
+transport-belt 331,112 W
+transport-belt 332,112 W
+transport-belt 333,112 W
+transport-belt 334,112 W
+transport-belt 335,112 W
+transport-belt 336,112 W
+transport-belt 337,112 W
+transport-belt 338,112 W
+transport-belt 339,112 W
+transport-belt 340,112 W
+transport-belt 341,112 W
+transport-belt 342,112 W
+transport-belt 343,112 W
+transport-belt 344,112 W
+transport-belt 345,112 W
+transport-belt 346,112 W
+transport-belt 347,112 W
+transport-belt 348,112 W
+transport-belt 349,112 W
+transport-belt 350,112 W
+transport-belt 351,112 W
+transport-belt 352,112 W
+transport-belt 353,112 W
+transport-belt 354,112 W
+transport-belt 355,112 W
+transport-belt 356,112 W
+transport-belt 357,111 W
+transport-belt 356,111 S
+transport-belt 357,113 W
+transport-belt 356,113 N
+small-electric-pole 302,106
+small-electric-pole 302,110
+small-electric-pole 306,107
+small-electric-pole 308,106
+small-electric-pole 308,110
+small-electric-pole 312,107
+small-electric-pole 314,106
+small-electric-pole 314,110
+small-electric-pole 318,107
+small-electric-pole 320,106
+small-electric-pole 320,110
+small-electric-pole 324,107
+small-electric-pole 326,106
+small-electric-pole 326,110
+small-electric-pole 330,107
+small-electric-pole 332,106
+small-electric-pole 332,110
+small-electric-pole 336,107
+small-electric-pole 338,106
+small-electric-pole 338,110
+small-electric-pole 342,107
+small-electric-pole 346,108
+small-electric-pole 350,106
+small-electric-pole 350,110
+small-electric-pole 354,107
+transport-belt 355,108 W
+transport-belt 356,108 W
+transport-belt 357,108 W
+splitter 279,146 N
+transport-belt 278,147 N
+transport-belt 278,148 N
+transport-belt 278,149 N
+splitter 279,150 N
+transport-belt 278,151 N
+transport-belt 278,152 N
+transport-belt 278,153 N
+transport-belt 278,154 N
+transport-belt 278,155 N
+transport-belt 278,156 N
+transport-belt 278,157 N
+transport-belt 278,158 N
+transport-belt 278,159 N
+transport-belt 278,160 N
+transport-belt 278,161 N
+transport-belt 278,162 N
+transport-belt 278,163 N
+transport-belt 278,164 N
+transport-belt 278,165 N
+transport-belt 278,166 N
+transport-belt 278,167 N
+transport-belt 278,168 N
+transport-belt 278,169 N
+splitter 279,170 N
+transport-belt 278,171 N
+transport-belt 278,172 N
+transport-belt 278,173 N
+splitter 279,174 N
+transport-belt 278,175 N
+transport-belt 278,176 N
+transport-belt 278,177 N
+transport-belt 278,178 N
+transport-belt 278,179 N
+transport-belt 278,180 N
+transport-belt 278,181 N
+splitter 283,122 N
+transport-belt 282,123 N
+transport-belt 282,124 N
+transport-belt 282,125 N
+transport-belt 282,126 N
+transport-belt 282,127 N
+transport-belt 282,128 N
+transport-belt 282,129 N
+splitter 283,130 N
+transport-belt 282,131 N
+transport-belt 282,132 N
+transport-belt 282,133 N
+transport-belt 282,134 N
+transport-belt 282,135 N
+transport-belt 282,136 N
+transport-belt 282,137 N
+transport-belt 282,138 N
+splitter 283,139 N
+transport-belt 282,140 N
+transport-belt 282,141 N
+transport-belt 282,142 N
+transport-belt 282,143 N
+transport-belt 282,144 N
+transport-belt 282,145 N
+transport-belt 282,146 N
+transport-belt 282,147 N
+transport-belt 282,148 N
+splitter 283,149 N
+transport-belt 282,150 N
+transport-belt 282,151 N
+transport-belt 282,152 N
+transport-belt 282,153 N
+transport-belt 282,154 N
+transport-belt 282,155 N
+transport-belt 282,156 N
+transport-belt 282,157 N
+transport-belt 282,158 N
+transport-belt 282,159 N
+transport-belt 282,160 N
+transport-belt 282,161 N
+transport-belt 282,162 N
+splitter 283,163 N
+transport-belt 282,164 N
+transport-belt 282,165 N
+transport-belt 282,166 N
+transport-belt 282,167 N
+transport-belt 282,168 N
+transport-belt 282,169 N
+transport-belt 282,170 N
+transport-belt 282,171 N
+transport-belt 282,172 N
+transport-belt 282,173 N
+transport-belt 282,174 N
+transport-belt 282,175 N
+transport-belt 282,176 N
+transport-belt 282,177 N
+transport-belt 282,178 N
+transport-belt 282,179 N
+transport-belt 282,180 N
+transport-belt 282,181 N
+splitter 287,116 N
+transport-belt 286,117 N
+transport-belt 286,118 N
+transport-belt 286,119 N
+transport-belt 286,120 N
+transport-belt 286,121 N
+transport-belt 286,122 N
+transport-belt 286,123 N
+transport-belt 286,124 N
+transport-belt 286,125 N
+transport-belt 286,126 N
+transport-belt 286,127 N
+transport-belt 286,128 N
+transport-belt 286,129 N
+transport-belt 286,130 N
+transport-belt 286,131 N
+transport-belt 286,132 N
+transport-belt 286,133 N
+transport-belt 286,134 N
+transport-belt 286,135 N
+transport-belt 286,136 N
+splitter 287,137 N
+transport-belt 286,138 N
+transport-belt 286,139 N
+splitter 287,140 N
+transport-belt 286,141 N
+transport-belt 286,142 N
+transport-belt 286,143 N
+transport-belt 286,144 N
+transport-belt 286,145 N
+transport-belt 286,146 N
+transport-belt 286,147 N
+transport-belt 286,148 N
+transport-belt 286,149 N
+transport-belt 286,150 N
+transport-belt 286,151 N
+transport-belt 286,152 N
+transport-belt 286,153 N
+transport-belt 286,154 N
+transport-belt 286,155 N
+splitter 287,156 N
+transport-belt 286,157 N
+transport-belt 286,158 N
+transport-belt 286,159 N
+transport-belt 286,160 N
+transport-belt 286,161 N
+transport-belt 286,162 N
+transport-belt 286,163 N
+splitter 287,164 N
+transport-belt 286,165 N
+transport-belt 286,166 N
+transport-belt 286,167 N
+transport-belt 286,168 N
+transport-belt 286,169 N
+transport-belt 286,170 N
+transport-belt 286,171 N
+transport-belt 286,172 N
+transport-belt 286,173 N
+transport-belt 286,174 N
+transport-belt 286,175 N
+transport-belt 286,176 N
+transport-belt 286,177 N
+transport-belt 286,178 N
+transport-belt 286,179 N
+splitter 287,180 N
+transport-belt 286,181 N
+splitter 291,136 N
+transport-belt 290,137 N
+transport-belt 290,138 N
+transport-belt 290,139 N
+transport-belt 290,140 N
+transport-belt 290,141 N
+transport-belt 290,142 N
+transport-belt 290,143 N
+transport-belt 290,144 N
+transport-belt 290,145 N
+transport-belt 290,146 N
+transport-belt 290,147 N
+transport-belt 290,148 N
+transport-belt 290,149 N
+transport-belt 290,150 N
+transport-belt 290,151 N
+transport-belt 290,152 N
+transport-belt 290,153 N
+transport-belt 290,154 N
+transport-belt 290,155 N
+transport-belt 290,156 N
+transport-belt 290,157 N
+transport-belt 290,158 N
+transport-belt 290,159 N
+transport-belt 290,160 N
+transport-belt 290,161 N
+transport-belt 290,162 N
+transport-belt 290,163 N
+transport-belt 290,164 N
+transport-belt 290,165 N
+transport-belt 290,166 N
+transport-belt 290,167 N
+transport-belt 290,168 N
+transport-belt 290,169 N
+transport-belt 290,170 N
+transport-belt 290,171 N
+transport-belt 290,172 N
+splitter 291,173 N
+transport-belt 290,174 N
+transport-belt 290,175 N
+transport-belt 290,176 N
+transport-belt 290,177 N
+transport-belt 290,178 N
+transport-belt 290,179 N
+transport-belt 290,180 N
+transport-belt 290,181 N
+splitter 295,115 N
+transport-belt 294,116 N
+transport-belt 294,117 N
+transport-belt 294,118 N
+transport-belt 294,119 N
+transport-belt 294,120 N
+transport-belt 294,121 N
+transport-belt 294,122 N
+transport-belt 294,123 N
+transport-belt 294,124 N
+transport-belt 294,125 N
+transport-belt 294,126 N
+transport-belt 294,127 N
+transport-belt 294,128 N
+splitter 295,129 N
+transport-belt 294,130 N
+transport-belt 294,131 N
+transport-belt 294,132 N
+transport-belt 294,133 N
+transport-belt 294,134 N
+transport-belt 294,135 N
+transport-belt 294,136 N
+transport-belt 294,137 N
+transport-belt 294,138 N
+transport-belt 294,139 N
+transport-belt 294,140 N
+transport-belt 294,141 N
+transport-belt 294,142 N
+transport-belt 294,143 N
+transport-belt 294,144 N
+transport-belt 294,145 N
+transport-belt 294,146 N
+transport-belt 294,147 N
+transport-belt 294,148 N
+transport-belt 294,149 N
+transport-belt 294,150 N
+transport-belt 294,151 N
+transport-belt 294,152 N
+transport-belt 294,153 N
+transport-belt 294,154 N
+transport-belt 294,155 N
+transport-belt 294,156 N
+transport-belt 294,157 N
+transport-belt 294,158 N
+transport-belt 294,159 N
+transport-belt 294,160 N
+transport-belt 294,161 N
+transport-belt 294,162 N
+transport-belt 294,163 N
+transport-belt 294,164 N
+transport-belt 294,165 N
+transport-belt 294,166 N
+transport-belt 294,167 N
+transport-belt 294,168 N
+transport-belt 294,169 N
+transport-belt 294,170 N
+transport-belt 294,171 N
+transport-belt 294,172 N
+transport-belt 294,173 N
+transport-belt 294,174 N
+transport-belt 294,175 N
+transport-belt 294,176 N
+transport-belt 294,177 N
+transport-belt 294,178 N
+transport-belt 294,179 N
+transport-belt 294,180 N
+splitter 295,181 N
+splitter 299,112 N
+transport-belt 298,113 N
+transport-belt 298,114 N
+transport-belt 298,115 N
+transport-belt 298,116 N
+transport-belt 298,117 N
+transport-belt 298,118 N
+transport-belt 298,119 N
+transport-belt 298,120 N
+transport-belt 298,121 N
+transport-belt 298,122 N
+transport-belt 298,123 N
+transport-belt 298,124 N
+transport-belt 298,125 N
+transport-belt 298,126 N
+transport-belt 298,127 N
+transport-belt 298,128 N
+transport-belt 298,129 N
+transport-belt 298,130 N
+transport-belt 298,131 N
+transport-belt 298,132 N
+transport-belt 298,133 N
+transport-belt 298,134 N
+transport-belt 298,135 N
+transport-belt 298,136 N
+transport-belt 298,137 N
+transport-belt 298,138 N
+transport-belt 298,139 N
+transport-belt 298,140 N
+transport-belt 298,141 N
+transport-belt 298,142 N
+transport-belt 298,143 N
+transport-belt 298,144 N
+transport-belt 298,145 N
+transport-belt 298,146 N
+transport-belt 298,147 N
+transport-belt 298,148 N
+transport-belt 298,149 N
+transport-belt 298,150 N
+transport-belt 298,151 N
+transport-belt 298,152 N
+transport-belt 298,153 N
+transport-belt 298,154 N
+transport-belt 298,155 N
+transport-belt 298,156 N
+transport-belt 298,157 N
+transport-belt 298,158 N
+transport-belt 298,159 N
+transport-belt 298,160 N
+transport-belt 298,161 N
+transport-belt 298,162 N
+transport-belt 298,163 N
+transport-belt 298,164 N
+transport-belt 298,165 N
+transport-belt 298,166 N
+transport-belt 298,167 N
+transport-belt 298,168 N
+transport-belt 298,169 N
+transport-belt 298,170 N
+splitter 299,171 N
+transport-belt 298,172 N
+transport-belt 298,173 N
+transport-belt 298,174 N
+transport-belt 298,175 N
+transport-belt 298,176 N
+transport-belt 298,177 N
+transport-belt 298,178 N
+transport-belt 298,179 N
+transport-belt 298,180 N
+transport-belt 298,181 N
+small-electric-pole 354,110
+roboport 310,159
+small-electric-pole 307,159
+roboport 351,159
+small-electric-pole 348,159
+small-electric-pole 302,159
+small-electric-pole 326,159
+small-electric-pole 344,159
+roboport 310,125
+small-electric-pole 307,125
+roboport 351,125
+small-electric-pole 348,125
+small-electric-pole 302,125
+small-electric-pole 326,125
+small-electric-pole 344,125
+small-electric-pole 275,159
+small-electric-pole 279,159
+small-electric-pole 283,159
+small-electric-pole 287,159
+small-electric-pole 291,159
+small-electric-pole 295,159
+small-electric-pole 299,159
+small-electric-pole 275,132
+small-electric-pole 275,138
+small-electric-pole 275,144
+small-electric-pole 275,150
+small-electric-pole 275,156
+transport-belt 264,183 E
+transport-belt 265,183 E
+transport-belt 266,183 E
+transport-belt 267,183 E
+transport-belt 268,183 E
+transport-belt 269,183 E
+transport-belt 270,183 E
+transport-belt 271,183 E
+transport-belt 272,183 E
+transport-belt 273,183 E
+transport-belt 274,183 E
+transport-belt 275,183 E
+transport-belt 276,183 E
+transport-belt 277,183 E
+transport-belt 265,181 E
+transport-belt 266,181 E
+transport-belt 267,181 E
+transport-belt 268,181 E
+transport-belt 269,181 E
+transport-belt 270,181 E
+transport-belt 271,181 E
+transport-belt 272,181 E
+transport-belt 273,181 E
+transport-belt 274,181 E
+transport-belt 275,181 E
+transport-belt 276,181 E
+underground-belt 277,181 E ug=in
+underground-belt 280,181 E ug=out
+underground-belt 281,181 E ug=in
+underground-belt 284,181 E ug=out
+transport-belt 285,181 E
+inserter 306,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"steel-furnace","type":"item"}}'
+inserter 304,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"steel-furnace","type":"item"}}'
+long-handed-inserter 303,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"steel-furnace","type":"item"}}'
+inserter 312,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+fast-inserter 310,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+long-handed-inserter 309,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+inserter 312,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+long-handed-inserter 309,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+long-handed-inserter 309,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+inserter 306,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+long-handed-inserter 303,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+inserter 304,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+inserter 304,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+long-handed-inserter 303,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+inserter 336,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+inserter 334,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+inserter 324,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+inserter 320,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+long-handed-inserter 321,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+fast-inserter 322,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+inserter 322,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+inserter 312,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"storage-chest","type":"item"}}'
+inserter 310,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"storage-chest","type":"item"}}'
+inserter 310,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"storage-chest","type":"item"}}'
+inserter 318,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+inserter 316,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+inserter 316,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+inserter 342,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"construction-robot","type":"item"}}'
+inserter 340,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"construction-robot","type":"item"}}'
+long-handed-inserter 339,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"construction-robot","type":"item"}}'
+inserter 342,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+long-handed-inserter 339,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+fast-inserter 340,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+fast-inserter 340,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+inserter 354,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"accumulator","type":"item"}}'
+long-handed-inserter 351,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"accumulator","type":"item"}}'
+long-handed-inserter 351,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"accumulator","type":"item"}}'
+inserter 306,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+long-handed-inserter 303,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+inserter 304,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+long-handed-inserter 303,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+inserter 312,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+long-handed-inserter 309,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+inserter 310,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+long-handed-inserter 309,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+inserter 318,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
+long-handed-inserter 315,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
+fast-inserter 316,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
+inserter 318,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+long-handed-inserter 315,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+inserter 316,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+long-handed-inserter 315,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+inserter 362,176 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+fast-inserter 366,176 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+inserter 364,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+long-handed-inserter 363,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+inserter 324,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+fast-inserter 322,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+fast-inserter 322,134 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+inserter 330,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+inserter 328,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+inserter 328,134 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+long-handed-inserter 327,134 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+inserter 318,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+long-handed-inserter 315,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+fast-inserter 316,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+inserter 348,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+inserter 346,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+long-handed-inserter 345,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+inserter 324,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+inserter 322,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+inserter 322,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+inserter 330,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+inserter 328,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+inserter 328,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+inserter 336,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+inserter 334,150 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+inserter 334,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+inserter 306,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+fast-inserter 304,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+long-handed-inserter 303,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+inserter 318,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+inserter 316,116 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+inserter 316,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+long-handed-inserter 315,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+inserter 312,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+inserter 308,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+fast-inserter 310,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+inserter 324,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+inserter 320,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+fast-inserter 322,116 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+fast-inserter 322,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+inserter 330,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+inserter 328,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+long-handed-inserter 327,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+inserter 330,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+long-handed-inserter 327,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+fast-inserter 328,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+inserter 336,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+long-handed-inserter 333,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+fast-inserter 334,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+long-handed-inserter 333,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+inserter 318,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+long-handed-inserter 315,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+fast-inserter 316,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+fast-inserter 316,134 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+inserter 330,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"radar","type":"item"}}'
+long-handed-inserter 327,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"radar","type":"item"}}'
+inserter 328,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"radar","type":"item"}}'
+inserter 324,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
+long-handed-inserter 321,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
+inserter 322,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
+inserter 348,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+long-handed-inserter 345,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+fast-inserter 346,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+inserter 354,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+long-handed-inserter 351,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+fast-inserter 352,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+inserter 306,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+fast-inserter 304,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+long-handed-inserter 303,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+inserter 312,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+inserter 308,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+long-handed-inserter 309,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+fast-inserter 310,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+inserter 318,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+long-handed-inserter 315,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+fast-inserter 316,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+fast-inserter 316,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+inserter 350,108 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 354,108 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+long-handed-inserter 351,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 352,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 352,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 353,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 353,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+inserter 324,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+long-handed-inserter 321,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+inserter 322,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+fast-inserter 322,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+inserter 324,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+long-handed-inserter 321,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+fast-inserter 322,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+long-handed-inserter 321,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+inserter 330,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+long-handed-inserter 327,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+long-handed-inserter 327,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+inserter 336,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+long-handed-inserter 333,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+fast-inserter 334,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+long-handed-inserter 333,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+inserter 342,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+long-handed-inserter 339,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+fast-inserter 340,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+inserter 306,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"offshore-pump","type":"item"}}'
+long-handed-inserter 303,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"offshore-pump","type":"item"}}'
+inserter 304,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"offshore-pump","type":"item"}}'
+inserter 312,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-engine","type":"item"}}'
+long-handed-inserter 309,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-engine","type":"item"}}'
+fast-inserter 310,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-engine","type":"item"}}'
+inserter 344,132 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"boiler","type":"item"}}'
+fast-inserter 348,132 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"boiler","type":"item"}}'
+long-handed-inserter 345,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"boiler","type":"item"}}'
+inserter 306,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"steel-chest","type":"item"}}'
+fast-inserter 305,150 N
+inserter 304,150 N
+inserter 304,154 N
+inserter 336,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+long-handed-inserter 333,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+fast-inserter 334,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+long-handed-inserter 333,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+transport-belt 252,50 E
+underground-belt 253,50 E ug=in
+underground-belt 255,50 E ug=out
+transport-belt 256,50 E
+transport-belt 257,50 E
+transport-belt 258,50 E
+transport-belt 259,50 E
+splitter 260,50 E
+transport-belt 261,50 E
+transport-belt 262,50 E
+transport-belt 263,50 E
+transport-belt 252,55 E
+transport-belt 253,55 E
+transport-belt 254,55 E
+transport-belt 255,55 E
+transport-belt 256,55 E
+splitter 257,55 E
+transport-belt 258,55 E
+transport-belt 259,55 E
+transport-belt 260,55 E
+transport-belt 261,55 E
+transport-belt 262,55 E
+transport-belt 263,55 E
+transport-belt 252,66 E
+splitter 253,66 E
+transport-belt 254,66 E
+transport-belt 255,66 E
+transport-belt 256,66 E
+transport-belt 257,66 E
+transport-belt 258,66 E
+transport-belt 259,66 E
+transport-belt 260,66 E
+transport-belt 261,66 E
+transport-belt 262,66 E
+transport-belt 263,66 E
+transport-belt 233,60 E
+transport-belt 234,60 S
+transport-belt 234,61 S
+underground-belt 234,62 S ug=in
+underground-belt 234,67 S ug=out
+transport-belt 234,68 S
+transport-belt 234,69 S
+transport-belt 234,70 S
+transport-belt 234,71 S
+transport-belt 234,72 S
+transport-belt 234,73 S
+transport-belt 234,74 S
+transport-belt 234,75 S
+transport-belt 234,76 S
+transport-belt 234,77 S
+transport-belt 234,78 S
+transport-belt 234,79 S
+transport-belt 234,80 S
+transport-belt 234,81 S
+transport-belt 234,82 S
+transport-belt 234,83 S
+transport-belt 234,84 S
+transport-belt 234,85 S
+transport-belt 234,86 S
+transport-belt 234,87 S
+transport-belt 234,88 S
+transport-belt 234,89 S
+transport-belt 234,90 S
+transport-belt 234,91 S
+transport-belt 234,92 S
+transport-belt 234,93 S
+transport-belt 234,94 S
+transport-belt 234,95 S
+transport-belt 234,96 S
+transport-belt 234,97 S
+transport-belt 234,98 S
+transport-belt 234,99 S
+transport-belt 234,100 S
+transport-belt 234,101 S
+transport-belt 234,102 S
+transport-belt 234,103 S
+transport-belt 234,104 S
+transport-belt 234,105 S
+transport-belt 234,106 S
+transport-belt 234,107 S
+transport-belt 234,108 S
+transport-belt 234,109 S
+transport-belt 234,110 S
+transport-belt 234,111 S
+transport-belt 234,112 S
+transport-belt 234,113 S
+transport-belt 234,114 S
+transport-belt 234,115 S
+transport-belt 234,116 S
+transport-belt 234,117 S
+transport-belt 234,118 S
+transport-belt 234,119 S
+transport-belt 234,120 S
+transport-belt 234,121 S
+transport-belt 234,122 S
+transport-belt 234,123 S
+transport-belt 234,124 S
+transport-belt 234,125 S
+transport-belt 234,126 S
+transport-belt 234,127 S
+transport-belt 234,128 S
+transport-belt 234,129 S
+transport-belt 234,130 S
+transport-belt 234,131 S
+transport-belt 234,132 S
+transport-belt 234,133 S
+transport-belt 234,134 S
+transport-belt 234,135 S
+transport-belt 234,136 S
+transport-belt 234,137 S
+transport-belt 234,138 S
+transport-belt 234,139 S
+transport-belt 234,140 S
+transport-belt 234,141 S
+transport-belt 234,142 S
+transport-belt 234,143 S
+transport-belt 234,144 S
+transport-belt 234,145 S
+transport-belt 234,146 S
+transport-belt 234,147 S
+transport-belt 234,148 S
+transport-belt 234,149 S
+transport-belt 234,150 S
+transport-belt 234,151 S
+transport-belt 234,152 S
+transport-belt 234,153 S
+transport-belt 234,154 S
+transport-belt 234,155 S
+transport-belt 234,156 S
+transport-belt 234,157 S
+transport-belt 234,158 S
+transport-belt 234,159 S
+transport-belt 234,160 S
+transport-belt 234,161 S
+transport-belt 234,162 S
+transport-belt 234,163 S
+transport-belt 234,164 S
+transport-belt 234,165 S
+transport-belt 234,166 S
+transport-belt 234,167 S
+transport-belt 234,168 S
+transport-belt 234,169 S
+transport-belt 234,170 S
+transport-belt 234,171 S
+transport-belt 234,172 S
+transport-belt 234,173 S
+transport-belt 234,174 S
+transport-belt 234,175 S
+transport-belt 234,176 S
+transport-belt 234,177 S
+transport-belt 234,178 S
+transport-belt 234,179 S
+transport-belt 234,180 S
+transport-belt 234,181 S
+transport-belt 234,182 S
+transport-belt 234,183 S
+transport-belt 234,184 S
+transport-belt 234,185 S
+transport-belt 234,186 S
+transport-belt 234,187 S
+transport-belt 234,188 S
+transport-belt 234,189 S
+transport-belt 233,63 S
+underground-belt 233,64 S ug=in
+underground-belt 233,67 S ug=out
+transport-belt 233,68 S
+transport-belt 233,69 S
+transport-belt 233,70 S
+transport-belt 233,71 S
+transport-belt 233,72 S
+transport-belt 233,73 S
+transport-belt 233,74 S
+transport-belt 233,75 S
+transport-belt 233,76 S
+transport-belt 233,77 S
+transport-belt 233,78 S
+transport-belt 233,79 S
+transport-belt 233,80 S
+transport-belt 233,81 S
+transport-belt 233,82 S
+transport-belt 233,83 S
+transport-belt 233,84 S
+transport-belt 233,85 S
+transport-belt 233,86 S
+transport-belt 233,87 S
+transport-belt 233,88 S
+transport-belt 233,89 S
+transport-belt 233,90 S
+transport-belt 233,91 S
+transport-belt 233,92 S
+transport-belt 233,93 S
+transport-belt 233,94 S
+transport-belt 233,95 S
+transport-belt 233,96 S
+transport-belt 233,97 S
+transport-belt 233,98 S
+transport-belt 233,99 S
+transport-belt 233,100 S
+transport-belt 233,101 S
+transport-belt 233,102 S
+transport-belt 233,103 S
+transport-belt 233,104 S
+transport-belt 233,105 S
+transport-belt 233,106 S
+transport-belt 233,107 S
+transport-belt 233,108 S
+transport-belt 233,109 S
+transport-belt 233,110 S
+transport-belt 233,111 S
+transport-belt 233,112 S
+transport-belt 233,113 S
+transport-belt 233,114 S
+transport-belt 233,115 S
+transport-belt 233,116 S
+transport-belt 233,117 S
+transport-belt 233,118 S
+transport-belt 233,119 S
+transport-belt 233,120 S
+transport-belt 233,121 S
+transport-belt 233,122 S
+transport-belt 233,123 S
+transport-belt 233,124 S
+transport-belt 233,125 S
+transport-belt 233,126 S
+transport-belt 233,127 S
+transport-belt 233,128 S
+transport-belt 233,129 S
+transport-belt 233,130 S
+transport-belt 233,131 S
+transport-belt 233,132 S
+transport-belt 233,133 S
+transport-belt 233,134 S
+transport-belt 233,135 S
+transport-belt 233,136 S
+transport-belt 233,137 S
+transport-belt 233,138 S
+transport-belt 233,139 S
+transport-belt 233,140 S
+transport-belt 233,141 S
+transport-belt 233,142 S
+transport-belt 233,143 S
+transport-belt 233,144 S
+transport-belt 233,145 S
+transport-belt 233,146 S
+transport-belt 233,147 S
+transport-belt 233,148 S
+transport-belt 233,149 S
+transport-belt 233,150 S
+transport-belt 233,151 S
+transport-belt 233,152 S
+transport-belt 233,153 S
+transport-belt 233,154 S
+transport-belt 233,155 S
+transport-belt 233,156 S
+transport-belt 233,157 S
+transport-belt 233,158 S
+transport-belt 233,159 S
+transport-belt 233,160 S
+transport-belt 233,161 S
+transport-belt 233,162 S
+transport-belt 233,163 S
+transport-belt 233,164 S
+transport-belt 233,165 S
+transport-belt 233,166 S
+transport-belt 233,167 S
+transport-belt 233,168 S
+transport-belt 233,169 S
+transport-belt 233,170 S
+transport-belt 233,171 S
+transport-belt 233,172 S
+transport-belt 233,173 S
+transport-belt 233,174 S
+transport-belt 233,175 S
+transport-belt 233,176 S
+transport-belt 233,177 S
+transport-belt 233,178 S
+transport-belt 233,179 S
+transport-belt 233,180 S
+transport-belt 233,181 S
+transport-belt 233,182 S
+transport-belt 233,183 S
+transport-belt 233,184 S
+transport-belt 233,185 S
+transport-belt 233,186 S
+transport-belt 233,187 S
+transport-belt 233,188 S
+transport-belt 233,189 S
+transport-belt 233,190 S
+transport-belt 233,191 S
+transport-belt 233,192 S
+transport-belt 233,193 S
+transport-belt 233,194 S
+transport-belt 233,195 S
+transport-belt 233,196 S
+transport-belt 233,197 S
+transport-belt 234,190 E
+transport-belt 235,190 E
+transport-belt 236,190 E
+transport-belt 237,190 E
+transport-belt 238,190 E
+transport-belt 239,190 E
+transport-belt 240,190 E
+transport-belt 241,190 E
+transport-belt 242,190 E
+transport-belt 243,190 E
+transport-belt 244,190 E
+transport-belt 245,190 E
+transport-belt 246,190 E
+transport-belt 247,190 E
+transport-belt 248,190 E
+transport-belt 249,190 E
+transport-belt 250,190 E
+transport-belt 251,190 E
+transport-belt 252,190 E
+transport-belt 253,190 E
+transport-belt 254,190 E
+transport-belt 255,190 E
+transport-belt 256,190 E
+transport-belt 257,190 E
+transport-belt 258,190 E
+transport-belt 259,190 E
+transport-belt 260,190 E
+transport-belt 261,190 E
+transport-belt 262,190 E
+transport-belt 263,190 E
+transport-belt 264,190 E
+transport-belt 265,190 E
+transport-belt 266,190 E
+transport-belt 267,190 E
+transport-belt 268,190 E
+transport-belt 269,190 E
+transport-belt 270,190 E
+transport-belt 271,190 E
+transport-belt 272,190 E
+transport-belt 273,190 E
+transport-belt 274,190 E
+transport-belt 275,190 E
+transport-belt 276,190 E
+transport-belt 277,190 E
+transport-belt 278,190 E
+transport-belt 279,190 E
+splitter 280,190 E
+transport-belt 281,190 E
+transport-belt 282,190 E
+transport-belt 283,190 E
+transport-belt 284,190 E
+transport-belt 285,190 E
+transport-belt 286,190 E
+transport-belt 287,190 E
+transport-belt 288,190 E
+transport-belt 289,190 E
+transport-belt 290,190 E
+transport-belt 291,190 E
+transport-belt 292,190 E
+transport-belt 293,190 E
+transport-belt 294,190 E
+transport-belt 295,190 E
+transport-belt 296,190 E
+transport-belt 297,190 E
+transport-belt 298,190 E
+transport-belt 233,198 E
+transport-belt 234,198 E
+transport-belt 235,198 E
+transport-belt 236,198 E
+transport-belt 237,198 E
+transport-belt 238,198 E
+transport-belt 239,198 E
+transport-belt 240,198 E
+transport-belt 241,198 E
+transport-belt 242,198 E
+transport-belt 243,198 E
+transport-belt 244,198 E
+transport-belt 245,198 E
+transport-belt 246,198 E
+transport-belt 247,198 E
+transport-belt 248,198 E
+transport-belt 249,198 E
+transport-belt 250,198 E
+transport-belt 251,198 E
+transport-belt 252,198 E
+transport-belt 253,198 E
+transport-belt 254,198 E
+transport-belt 255,198 E
+transport-belt 256,198 E
+transport-belt 257,198 E
+transport-belt 258,198 E
+transport-belt 259,198 E
+transport-belt 260,198 E
+transport-belt 261,198 E
+transport-belt 262,198 E
+transport-belt 263,198 E
+transport-belt 264,198 E
+transport-belt 265,198 E
+transport-belt 266,198 E
+transport-belt 267,198 E
+transport-belt 268,198 E
+transport-belt 269,198 E
+transport-belt 270,198 E
+transport-belt 271,198 E
+transport-belt 272,198 E
+transport-belt 273,198 E
+transport-belt 274,198 E
+transport-belt 275,198 E
+transport-belt 276,198 E
+transport-belt 277,198 E
+transport-belt 278,198 E
+transport-belt 279,198 E
+transport-belt 280,198 E
+transport-belt 281,198 E
+transport-belt 282,198 E
+transport-belt 283,198 E
+transport-belt 284,198 E
+transport-belt 285,198 E
+transport-belt 286,198 E
+transport-belt 287,198 E
+splitter 288,198 E
+transport-belt 289,198 E
+transport-belt 290,198 E
+transport-belt 291,198 E
+transport-belt 292,198 E
+transport-belt 281,184 N
+transport-belt 281,185 N
+transport-belt 281,186 N
+transport-belt 281,187 N
+transport-belt 281,188 N
+transport-belt 281,189 N
+transport-belt 289,192 N
+transport-belt 289,193 N
+transport-belt 289,194 N
+transport-belt 289,195 N
+transport-belt 289,196 N
+transport-belt 289,197 N
+underground-belt 289,191 N ug=in
+underground-belt 289,188 N ug=out
+transport-belt 289,184 N
+transport-belt 289,185 N
+transport-belt 289,186 N
+transport-belt 289,187 N
+transport-belt 291,192 N
+underground-belt 291,191 N ug=in
+underground-belt 291,188 N ug=out
+transport-belt 291,184 N
+transport-belt 291,185 N
+transport-belt 291,186 N
+transport-belt 291,187 N
+transport-belt 283,184 N
+transport-belt 293,184 N
+transport-belt 295,184 N
+transport-belt 296,184 W
+transport-belt 284,184 W
+transport-belt 285,184 W
+transport-belt 286,184 W
+transport-belt 297,184 N
+transport-belt 298,184 W
+transport-belt 299,184 W
+transport-belt 300,184 W
+transport-belt 301,184 W
+transport-belt 302,184 W
+transport-belt 303,184 W
+transport-belt 300,183 W
+transport-belt 301,183 W
+transport-belt 302,183 W
+transport-belt 303,183 W
+fast-inserter 284,189 S
+fast-inserter 283,185 S
+fast-inserter 292,197 S
+fast-inserter 291,193 S
+fast-inserter 294,189 S
+fast-inserter 293,185 S
+fast-inserter 297,189 S
+fast-inserter 296,185 S
+assembling-machine-2 287,187 recipe=iron-gear-wheel
+fast-inserter 285,189 S
+fast-inserter 287,189 S
+fast-inserter 288,189 S
+fast-inserter 286,185 S
+small-electric-pole 286,189
+small-electric-pole 255,136
+roboport 253,136
+roboport 276,179
+small-electric-pole 273,165
+small-electric-pole 273,171
+small-electric-pole 273,177
+small-electric-pole 273,182
+small-electric-pole 279,185
+small-electric-pole 282,187
+small-electric-pole 287,185
+small-electric-pole 292,185
+small-electric-pole 295,185
+small-electric-pole 296,189
+small-electric-pole 298,185
+small-electric-pole 295,191
+small-electric-pole 290,195

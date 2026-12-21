@@ -1,5 +1,5 @@
-assembling-machine-2 310,-4 recipe=long-handed-inserter
-storage-chest 313,-4
-inserter 312,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-long-handed-inserter 309,-6 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-long-handed-inserter 309,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+assembling-machine-2 310,142 recipe=long-handed-inserter
+storage-chest 313,142
+inserter 312,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+long-handed-inserter 309,140 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+long-handed-inserter 309,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'

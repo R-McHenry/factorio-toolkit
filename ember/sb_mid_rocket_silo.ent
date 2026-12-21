@@ -1,36 +1,36 @@
-assembling-machine-2 346,30 recipe=space-platform-foundation
-storage-chest 349,30
-inserter 348,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-long-handed-inserter 345,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-fast-inserter 346,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-assembling-machine-2 352,30 recipe=space-platform-foundation
-storage-chest 355,30
-inserter 354,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-long-handed-inserter 351,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-fast-inserter 352,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-assembling-machine-2 304,-38 recipe=space-platform-foundation
-storage-chest 307,-38
-inserter 306,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-fast-inserter 304,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-long-handed-inserter 303,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-assembling-machine-2 310,-38 recipe=space-platform-starter-pack
-storage-chest 313,-38
-inserter 312,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
-inserter 308,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
-long-handed-inserter 309,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
-fast-inserter 310,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
-assembling-machine-2 316,-38 recipe=cargo-landing-pad
-storage-chest 319,-38
-inserter 318,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
-long-handed-inserter 315,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
-fast-inserter 316,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
-fast-inserter 316,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
-assembling-machine-2 352,-38 recipe=rocket-silo
-storage-chest 349,-38
-inserter 350,-38 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
-fast-inserter 354,-38 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
-long-handed-inserter 351,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
-fast-inserter 352,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
-fast-inserter 352,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
-fast-inserter 353,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
-fast-inserter 353,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+assembling-machine-2 346,176 recipe=space-platform-foundation
+storage-chest 349,176
+inserter 348,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+long-handed-inserter 345,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+fast-inserter 346,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+assembling-machine-2 352,176 recipe=space-platform-foundation
+storage-chest 355,176
+inserter 354,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+long-handed-inserter 351,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+fast-inserter 352,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+assembling-machine-2 304,108 recipe=space-platform-foundation
+storage-chest 307,108
+inserter 306,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+fast-inserter 304,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+long-handed-inserter 303,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+assembling-machine-2 310,108 recipe=space-platform-starter-pack
+storage-chest 313,108
+inserter 312,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+inserter 308,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+long-handed-inserter 309,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+fast-inserter 310,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+assembling-machine-2 316,108 recipe=cargo-landing-pad
+storage-chest 319,108
+inserter 318,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+long-handed-inserter 315,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+fast-inserter 316,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+fast-inserter 316,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+assembling-machine-2 352,108 recipe=rocket-silo
+storage-chest 349,108
+inserter 350,108 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 354,108 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+long-handed-inserter 351,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 352,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 352,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 353,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+fast-inserter 353,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'

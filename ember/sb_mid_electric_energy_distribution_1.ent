@@ -1,12 +1,12 @@
-assembling-machine-2 304,30 recipe=medium-electric-pole
-storage-chest 307,30
-inserter 306,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
-long-handed-inserter 303,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
-inserter 304,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
-long-handed-inserter 303,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
-assembling-machine-2 310,30 recipe=big-electric-pole
-storage-chest 313,30
-inserter 312,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
-long-handed-inserter 309,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
-inserter 310,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
-long-handed-inserter 309,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+assembling-machine-2 304,176 recipe=medium-electric-pole
+storage-chest 307,176
+inserter 306,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+long-handed-inserter 303,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+inserter 304,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+long-handed-inserter 303,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+assembling-machine-2 310,176 recipe=big-electric-pole
+storage-chest 313,176
+inserter 312,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+long-handed-inserter 309,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+inserter 310,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+long-handed-inserter 309,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"big-electric-pole","type":"item"}}'

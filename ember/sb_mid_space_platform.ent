@@ -1,17 +1,17 @@
-assembling-machine-2 322,-38 recipe=cargo-bay
-storage-chest 325,-38
-inserter 324,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-long-handed-inserter 321,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-fast-inserter 322,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-long-handed-inserter 321,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-assembling-machine-2 328,-38 recipe=asteroid-collector
-storage-chest 331,-38
-inserter 330,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
-long-handed-inserter 327,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
-long-handed-inserter 327,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
-assembling-machine-2 334,-38 recipe=crusher
-storage-chest 337,-38
-inserter 336,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
-long-handed-inserter 333,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
-fast-inserter 334,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
-long-handed-inserter 333,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+assembling-machine-2 322,108 recipe=cargo-bay
+storage-chest 325,108
+inserter 324,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+long-handed-inserter 321,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+fast-inserter 322,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+long-handed-inserter 321,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+assembling-machine-2 328,108 recipe=asteroid-collector
+storage-chest 331,108
+inserter 330,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+long-handed-inserter 327,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+long-handed-inserter 327,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+assembling-machine-2 334,108 recipe=crusher
+storage-chest 337,108
+inserter 336,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+long-handed-inserter 333,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+fast-inserter 334,106 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+long-handed-inserter 333,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'

@@ -1,6 +1,6 @@
-assembling-machine-2 322,30 recipe=solar-panel
-storage-chest 325,30
-inserter 324,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
-long-handed-inserter 321,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
-inserter 322,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
-fast-inserter 322,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+assembling-machine-2 322,176 recipe=solar-panel
+storage-chest 325,176
+inserter 324,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+long-handed-inserter 321,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+inserter 322,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+fast-inserter 322,178 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'

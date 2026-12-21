@@ -53,24 +53,27 @@ def draw():
     for x,w,t in [(235,9,'Structures'),(249,14,'Modules + AM3')]:
         box(X(x)-5,Y(68)-4,w*10,290,'#14263a',5)
         label(X(x+(w-1)/2),1018,t,16,'#ddedff','middle')
-    label(1860,63,'↑   Midgame mall    /    49 assemblers',21,'#74ded7')
+    label(1860,63,'↓   Midgame mall    /    49 assemblers',21,'#74ded7')
     label(1860,93,'Taps on y50, y55 and y66    •    See Kilnway-mall.svg',16,'#a9bfd4')
-    label(1860,154,'Reserved land    /    x264–319',24)
+    label(1860,154,'Reserved land    /    x266–319',24)
     label(1860,188,'Dashed lines show future routes and footprints.',17,'#9db5cd')
     label(1860,217,'Silo feeds share the north edge. Fluids stay local.',17,'#9db5cd')
     def reserve(x,y,w,h):
         out.append(f'<rect x="{X(x)-5}" y="{Y(y)-5}" width="{w*10}" height="{h*10}" rx="5" stroke="#66849d" stroke-dasharray="5 5" fill="#152738"/>')
-    for y,title,c in [(38,'Processors','#66baff'),(41,'Low-density structures','#a5dfd7'),(44,'Rocket fuel','#ffab65'),(50,'Advanced circuits','#ff7b76'),(55,'Green circuits','#6ff2a3'),(66,'Steel','#c6a0ff')]:
+    for y,title,c in [(39,'Processors','#66baff'),(42,'Low-density structures','#a5dfd7'),(44,'Rocket fuel','#ffab65'),(50,'Advanced circuits','#ff7b76'),(55,'Green circuits','#6ff2a3'),(66,'Steel','#c6a0ff')]:
         out.append(f'<path d="M{X(264)-5} {Y(y)} h560" stroke="{c}" stroke-dasharray="6 6"/>')
         box(X(274),Y(y)-12,226,24,'#0b1522')
         label(X(275),Y(y)+5,f'y{y}    {title}',16,c)
-    for x,w,t,sub in [(264,12,'Processors','6 AM2'),(277,15,'Fuel','8 AM2 + 4 plants'),(293,12,'Silo A','9 × 9'),(306,13,'Silo B','9 × 9')]:
+    for x,w,t,sub in [(266,10,'Processors','6 AM2'),(277,15,'Fuel','8 AM2 + 4 plants'),(293,12,'Silo A','9 × 9'),(306,13,'Silo B','9 × 9')]:
         reserve(x,69,w,28 if x<293 else 15)
         mid=X(x+(w-1)/2)
         label(mid,Y(73),t,17,'#ddedff','middle')
         label(mid,Y(76),sub,14,'#9db5cd','middle')
     reserve(293,86,26,11)
     label(X(305),Y(92),'Platform cargo and staging',16,'#ddedff','middle')
+    for x in (264,265):
+        for a,b in ((35 if x==265 else 37,38),(40,41),(45,49),(51,54),(56,65),(67,107)):
+            box(X(x)-3,Y(a)-3,6,(b-a)*10+6,'#74ded7')
     for name,n,(x,y),d,attrs,foot in parts:
         if not (85<=x<=263 and 13<=y<=109):continue
         if name in ('kw_refine','sb_polyfeed','kw_crude','kw_wells'):continue

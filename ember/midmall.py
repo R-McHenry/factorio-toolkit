@@ -42,6 +42,7 @@ TECH={'steel-chest':'steel-processing','storage-chest':'construction-robotics',
  'passive-provider-chest':'construction-robotics','construction-robot':'construction-robotics',
  'steam-turbine':'nuclear-power','heat-pipe':'nuclear-power','heat-exchanger':'nuclear-power',
  'iron-stick':'electric-energy-distribution-1'}
+SOUTH=146
 X={k:278+4*i for i,k in enumerate('ABCDEF')}
 OFF=(-4,-3,3,4)
 def cap(item,n):
@@ -53,14 +54,17 @@ def build():
     tech=json.load(open('../fk/facts/data/research.json'))['technologies']
     unlock={r:k for k,t in tech.items() for r in t.get('unlocks',[])}
     unlock.update(TECH)
-    p=Parts()
+    class Hall(Parts):
+        def put(self,name,x,y,d=''):
+            super().put(name,x,y+SOUTH,d)
+    p=Hall()
     branches=defaultdict(list)
-    machines=defaultdict(Parts)
+    machines=defaultdict(Hall)
     source={}
     dest=defaultdict(list)
     lab=['import Assembler, Chest from "machines.fk"']
     def inlet(tag,item,x,y,d):
-        lab.append(f'port {tag}: in {item} @({x-300},{y},{d})')
+        lab.append(f'port {tag}: in {item} @({x-300},{y if x==252 else y+SOUTH},{d})')
         return tag
     for k,x in X.items():
         # Two side feeds place materials on independent lanes.
@@ -120,8 +124,8 @@ def build():
             s=-1 if silo else 1
             ident=f'm{abs(y)}{"n" if y<0 else "s"}x{i}'
             name='b'+ident
-            lab.extend([f'{ident} = Assembler<entity=assembling-machine-2,recipe={item}> @({x-300},{y})',
-                        f'{name} = Chest<entity=storage-chest> @({x+3*s-300},{y})',
+            lab.extend([f'{ident} = Assembler<entity=assembling-machine-2,recipe={item}> @({x-300},{y+SOUTH})',
+                        f'{name} = Chest<entity=storage-chest> @({x+3*s-300},{y+SOUTH})',
                         f'net made{ident}: {ident}.take -> {name}.fill'])
             t=unlock.get(item,'base')
             m=machines[t]
@@ -178,6 +182,12 @@ def build():
         for x in (302,326,344):p.pole(x,y)
     for x in range(275,302,4):p.pole(x,13)
     for y in range(-14,11,6):p.pole(275,y)
+    hall=p
+    p=Parts()
+    for y in range(91,133,6):p.pole(255,y)
+    for x in (260,266,271):p.pole(x,132)
+    p.put('roboport',276,100)
+    for y in range(102,132,6):p.pole(273,y)
     # Bus junctions. Steel and red circuits share the first column.
     for x,a,b in ((254,65,61),(254,60,57),(254,56,51),(258,54,49),
                   (258,44,40),(258,39,36)):
@@ -188,13 +198,27 @@ def build():
     p.col(261,43,49,'N')
     p.row(257,261,42,'W')
     p.col(256,38,42,'N')
-    p.row(256,277,37)
+    p.row(256,263,37)
     p.col(258,45,48,'N')
-    p.row(258,276,35)
+    p.row(258,264,35)
+    # Two parallel drops leave crossings free for the six future launch lanes.
+    for x,start,last in ((264,37,277),(265,35,276)):
+        p.col(x,start,37,'S')
+        p.under(x,38,40)
+        p.under(x,41,45)
+        p.col(x,46,48)
+        p.under(x,49,51)
+        p.col(x,52,53)
+        p.under(x,54,56)
+        p.col(x,57,64)
+        p.under(x,65,67)
+        p.col(x,68,start+SOUTH-1)
+        hall.row(x,last,start)
+    p.lines.extend(hall.lines)
     for x in (277,281):
-        p.put('underground-belt',x,35,'E ug=in')
-        p.put('underground-belt',x+3,35,'E ug=out')
-    p.row(285,285,35)
+        p.put('underground-belt',x,35+SOUTH,'E ug=in')
+        p.put('underground-belt',x+3,35+SOUTH,'E ug=out')
+    p.row(285,285,35+SOUTH)
     for i,(src,receivers) in enumerate(sorted(dest.items())):
         if src.endswith('.take'):
             # One product feeds both local storage and the upgrade machine.

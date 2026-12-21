@@ -1,12 +1,12 @@
 fkp 3 sb_mid_logistic_robotics
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 316,20 recipe=roboport
-e parts/2 storage-chest 319,20
-e parts/3 inserter 318,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
-e parts/4 long-handed-inserter 315,18 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
-e parts/5 fast-inserter 316,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
-e parts/6 assembling-machine-2 346,6 recipe=logistic-robot
-e parts/7 storage-chest 349,6
-e parts/8 inserter 348,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
-e parts/9 inserter 346,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
-e parts/10 long-handed-inserter 345,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+e parts/1 assembling-machine-2 316,166 recipe=roboport
+e parts/2 storage-chest 319,166
+e parts/3 inserter 318,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+e parts/4 long-handed-inserter 315,164 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+e parts/5 fast-inserter 316,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+e parts/6 assembling-machine-2 346,152 recipe=logistic-robot
+e parts/7 storage-chest 349,152
+e parts/8 inserter 348,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+e parts/9 inserter 346,150 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+e parts/10 long-handed-inserter 345,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'

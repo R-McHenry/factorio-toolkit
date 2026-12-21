@@ -1,5 +1,5 @@
-assembling-machine-2 316,30 recipe=substation
-storage-chest 319,30
-inserter 318,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
-long-handed-inserter 315,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
-fast-inserter 316,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
+assembling-machine-2 316,176 recipe=substation
+storage-chest 319,176
+inserter 318,176 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
+long-handed-inserter 315,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'
+fast-inserter 316,174 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"substation","type":"item"}}'

@@ -1,6 +1,6 @@
-assembling-machine-2 334,20 recipe=centrifuge
-storage-chest 337,20
-inserter 336,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
-long-handed-inserter 333,18 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
-fast-inserter 334,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
-long-handed-inserter 333,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+assembling-machine-2 334,166 recipe=centrifuge
+storage-chest 337,166
+inserter 336,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+long-handed-inserter 333,164 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+fast-inserter 334,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'
+long-handed-inserter 333,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"centrifuge","type":"item"}}'

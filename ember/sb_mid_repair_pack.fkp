@@ -1,7 +1,7 @@
 fkp 3 sb_mid_repair_pack
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 322,20 recipe=repair-pack
-e parts/2 storage-chest 325,20
-e parts/3 inserter 324,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
-e parts/4 long-handed-inserter 321,18 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
-e parts/5 inserter 322,18 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
+e parts/1 assembling-machine-2 322,166 recipe=repair-pack
+e parts/2 storage-chest 325,166
+e parts/3 inserter 324,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
+e parts/4 long-handed-inserter 321,164 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'
+e parts/5 inserter 322,164 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"repair-pack","type":"item"}}'

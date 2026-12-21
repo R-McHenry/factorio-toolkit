@@ -1,11 +1,11 @@
-assembling-machine-2 304,-28 recipe=underground-belt
-storage-chest 307,-28
-inserter 306,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
-fast-inserter 304,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
-long-handed-inserter 303,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
-assembling-machine-2 316,-28 recipe=splitter
-storage-chest 319,-28
-inserter 318,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
-inserter 316,-30 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
-inserter 316,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
-long-handed-inserter 315,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+assembling-machine-2 304,118 recipe=underground-belt
+storage-chest 307,118
+inserter 306,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+fast-inserter 304,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+long-handed-inserter 303,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+assembling-machine-2 316,118 recipe=splitter
+storage-chest 319,118
+inserter 318,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+inserter 316,116 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+inserter 316,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+long-handed-inserter 315,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'

@@ -1,19 +1,19 @@
 fkp 3 sb_mid_space_platform
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 322,-38 recipe=cargo-bay
-e parts/2 storage-chest 325,-38
-e parts/3 inserter 324,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-e parts/4 long-handed-inserter 321,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-e parts/5 fast-inserter 322,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-e parts/6 long-handed-inserter 321,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-e parts/7 assembling-machine-2 328,-38 recipe=asteroid-collector
-e parts/8 storage-chest 331,-38
-e parts/9 inserter 330,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
-e parts/10 long-handed-inserter 327,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
-e parts/11 long-handed-inserter 327,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
-e parts/12 assembling-machine-2 334,-38 recipe=crusher
-e parts/13 storage-chest 337,-38
-e parts/14 inserter 336,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
-e parts/15 long-handed-inserter 333,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
-e parts/16 fast-inserter 334,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
-e parts/17 long-handed-inserter 333,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+e parts/1 assembling-machine-2 322,108 recipe=cargo-bay
+e parts/2 storage-chest 325,108
+e parts/3 inserter 324,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e parts/4 long-handed-inserter 321,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e parts/5 fast-inserter 322,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e parts/6 long-handed-inserter 321,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e parts/7 assembling-machine-2 328,108 recipe=asteroid-collector
+e parts/8 storage-chest 331,108
+e parts/9 inserter 330,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+e parts/10 long-handed-inserter 327,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+e parts/11 long-handed-inserter 327,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+e parts/12 assembling-machine-2 334,108 recipe=crusher
+e parts/13 storage-chest 337,108
+e parts/14 inserter 336,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+e parts/15 long-handed-inserter 333,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+e parts/16 fast-inserter 334,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'
+e parts/17 long-handed-inserter 333,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"crusher","type":"item"}}'

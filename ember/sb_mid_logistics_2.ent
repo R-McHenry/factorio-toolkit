@@ -1,16 +1,16 @@
-assembling-machine-2 310,-28 recipe=fast-underground-belt
-storage-chest 313,-28
-inserter 312,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
-inserter 308,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
-fast-inserter 310,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
-assembling-machine-2 322,-28 recipe=fast-splitter
-storage-chest 325,-28
-inserter 324,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
-inserter 320,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
-fast-inserter 322,-30 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
-fast-inserter 322,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
-assembling-machine-2 328,-28 recipe=fast-transport-belt
-storage-chest 331,-28
-inserter 330,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
-inserter 328,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
-long-handed-inserter 327,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+assembling-machine-2 310,118 recipe=fast-underground-belt
+storage-chest 313,118
+inserter 312,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+inserter 308,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+fast-inserter 310,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+assembling-machine-2 322,118 recipe=fast-splitter
+storage-chest 325,118
+inserter 324,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+inserter 320,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+fast-inserter 322,116 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+fast-inserter 322,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"fast-splitter","type":"item"}}'
+assembling-machine-2 328,118 recipe=fast-transport-belt
+storage-chest 331,118
+inserter 330,118 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+inserter 328,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+long-handed-inserter 327,120 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'

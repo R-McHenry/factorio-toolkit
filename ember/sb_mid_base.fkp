@@ -1,6 +1,6 @@
 fkp 3 sb_mid_base
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 334,-14 recipe=firearm-magazine
-e parts/2 storage-chest 337,-14
-e parts/3 inserter 336,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
-e parts/4 inserter 334,-16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e parts/1 assembling-machine-2 334,132 recipe=firearm-magazine
+e parts/2 storage-chest 337,132
+e parts/3 inserter 336,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e parts/4 inserter 334,130 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'

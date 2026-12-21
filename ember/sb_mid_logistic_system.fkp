@@ -1,17 +1,17 @@
 fkp 3 sb_mid_logistic_system
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 322,6 recipe=requester-chest
-e parts/2 storage-chest 325,6
-e parts/3 inserter 324,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
-e parts/4 inserter 322,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
-e parts/5 inserter 322,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
-e parts/6 assembling-machine-2 328,6 recipe=active-provider-chest
-e parts/7 storage-chest 331,6
-e parts/8 inserter 330,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
-e parts/9 inserter 328,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
-e parts/10 inserter 328,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
-e parts/11 assembling-machine-2 334,6 recipe=buffer-chest
-e parts/12 storage-chest 337,6
-e parts/13 inserter 336,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
-e parts/14 inserter 334,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
-e parts/15 inserter 334,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+e parts/1 assembling-machine-2 322,152 recipe=requester-chest
+e parts/2 storage-chest 325,152
+e parts/3 inserter 324,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+e parts/4 inserter 322,150 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+e parts/5 inserter 322,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"requester-chest","type":"item"}}'
+e parts/6 assembling-machine-2 328,152 recipe=active-provider-chest
+e parts/7 storage-chest 331,152
+e parts/8 inserter 330,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+e parts/9 inserter 328,150 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+e parts/10 inserter 328,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"active-provider-chest","type":"item"}}'
+e parts/11 assembling-machine-2 334,152 recipe=buffer-chest
+e parts/12 storage-chest 337,152
+e parts/13 inserter 336,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+e parts/14 inserter 334,150 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'
+e parts/15 inserter 334,154 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"buffer-chest","type":"item"}}'

@@ -1,7 +1,7 @@
 fkp 3 sb_mid_gun_turret
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 322,-14 recipe=gun-turret
-e parts/2 storage-chest 325,-14
-e parts/3 inserter 324,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
-e parts/4 fast-inserter 322,-16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
-e parts/5 fast-inserter 322,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+e parts/1 assembling-machine-2 322,132 recipe=gun-turret
+e parts/2 storage-chest 325,132
+e parts/3 inserter 324,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+e parts/4 fast-inserter 322,130 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+e parts/5 fast-inserter 322,134 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'

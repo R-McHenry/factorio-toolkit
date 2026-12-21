@@ -234,7 +234,8 @@ def verify(expansion=False,plan=None):
             assert cells[x-1,y+1][1]=='splitter'
             trace((x,y+1),(x,end_y),8)
         assert cells[241,67][4]['output_priority']=='right'
-        assert not any(264<=x<=319 and 38<=y<=96 for x,y in cells), 'launch reserve occupied'
+        assert not any(266<=x<=319 and 38<=y<=96 for x,y in cells), 'launch reserve occupied'
+        assert not any((x,y) in cells for x in (264,265) for y in (39,42,44,50,55,66))
         trace((243,93),(243,70),0)
         assert cells[243,68][1]=='storage-chest'
         for x in (256,262):assert cells[x,71][1]=='storage-chest'
@@ -246,14 +247,37 @@ def verify(expansion=False,plan=None):
         trace((254,65),(254,43),0)
         trace((261,49),(261,43),0)
         trace((258,54),(258,36),0)
-        trace((258,35),(285,35),4)
+        trace((258,35),(264,35),4)
+        trace((265,35),(265,180),8)
+        trace((265,181),(285,181),4)
         trace((256,42),(256,38),0)
-        trace((256,37),(277,37),4)
+        trace((256,37),(263,37),4)
+        trace((264,37),(264,182),8)
+        trace((264,183),(277,183),4)
         shops=[a['recipe'] for name,n,_,_,a,_ in parts
                if name.startswith('sb_mid_') and n=='assembling-machine-2']
         assert len(shops)==49 and len(set(shops))==47
-        assert {(310,13),(351,13),(310,-21),(351,-21)}<=connected
+        assert {(310,159),(351,159),(310,125),(351,125)}<=connected
         print('Mall power, stock coverage, three bus taps and 47 recipes OK')
+    if 'sb_finish' in names:
+        assert {(253,136),(276,179)}<=connected
+        trace((232,60),(233,60),4)
+        trace((234,60),(234,189),8)
+        trace((233,63),(233,197),8)
+        for x,y,split,last in [(234,190,280,298),(233,198,288,292)]:
+            trace((x,y),(split-1,y),4)
+            assert cells[split,y][1]=='splitter' and (split,y-1) in cells[split,y][-1]
+            trace((split+1,y),(last,y),4)
+        for x,y in [(281,189),(283,184),(289,197),(291,192),(293,184),(295,184)]:
+            trace((x,y),(x,183),0)
+        trace((286,184),(284,184),12)
+        direction((296,184),12)
+        trace((303,183),(300,183),12)
+        trace((303,184),(298,184),12)
+        for x,y in [(284,187),(287,187),(292,195),(294,187),(297,187)]:
+            for pos in ((x,y+2),(x-1,y-2)):
+                assert cells[pos][1]=='fast-inserter' and cells[pos][3]==8, pos
+        print('Mall feeds verified from both plate lanes to six inlets')
     print('East extension to x232, six belts, four taps, chemistry and science handoffs OK')
     print('Corridor',116,end,'through rows',len(ROWS),'branch paths',len(checked),'powered loads',len(loads))
     return parts

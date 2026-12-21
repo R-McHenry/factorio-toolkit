@@ -1,7 +1,7 @@
 fkp 3 sb_mid_automation
 inst parts literal origin 0,0 rot 0
-e parts/1 assembling-machine-2 310,-4 recipe=long-handed-inserter
-e parts/2 storage-chest 313,-4
-e parts/3 inserter 312,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-e parts/4 long-handed-inserter 309,-6 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
-e parts/5 long-handed-inserter 309,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e parts/1 assembling-machine-2 310,142 recipe=long-handed-inserter
+e parts/2 storage-chest 313,142
+e parts/3 inserter 312,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e parts/4 long-handed-inserter 309,140 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e parts/5 long-handed-inserter 309,144 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
