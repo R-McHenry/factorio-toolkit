@@ -27,7 +27,7 @@ NEW = """# The first splitter outlet serves gears and red science on x9.
 # Bring its second outlet to the inserter circuit maker on x10.
 # The long arm feeds the plate return over ore while the tunnel is pending.
 [
-  when done steamIron
+  at 100m10s
   labPush: paste kw_labpush.fkp @0,0 ghosts strict
   at 102m
   when built study and (built labPush or time >= 105m) and (built pressOre or built beltMill or time >= 106m)

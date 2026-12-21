@@ -1,6 +1,7 @@
 # Lift green circuits over the frame return into the two nearest machines.
 # The next arm on the green belt supplies the engine and frame requesters.
 [
+  at 100m
   when done hatchery
   frameLift: paste kw_frameflow.fkp @0,0 ghosts strict
 ]

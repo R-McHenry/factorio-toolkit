@@ -15,6 +15,7 @@ NAME = 'kw_polewire'
 ORDERS = """# Use the hatchery cable reserve for poles. The long arm crosses iron.
 # One AM2 can supply all three ordinary output arms at a time.
 [
+  at 101m
   when done westBuffer and done hatchery and done redOre
   poleWire: paste kw_polewire.fkp @0,0 ghosts strict
   wire @-53,19 small-electric-pole @-52,16 small-electric-pole copper
@@ -22,7 +23,7 @@ ORDERS = """# Use the hatchery cable reserve for poles. The long arm crosses iro
   upgrade @-52,14 assembling-machine-1 assembling-machine-2
 ]
 # Collect only a backed-up batch. The circuit inserters keep the first twelve.
-on wireOverflow repeat 20s when done hatchery and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
+on wireOverflow repeat 20s when done poleWire and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
 """
 
 

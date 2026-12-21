@@ -1692,6 +1692,8 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   carry steel-plate 10 out @-22,72
   # Six machines share the feeds west of the workshop.
   when done steelrow and done shopGrid and research fast-inserter
+  # Reserve the first 20 drills or 30 machines for the mining and shop orders.
+  when done westDig and done machineFeed and (made electric-mining-drill >= 54 or made assembling-machine-1 >= 103)
   armWing: paste kw_stores_arms.fkp @0,0 ghosts strict
   wire @87,68 small-electric-pole @93,68 small-electric-pole copper
   game --file kw_mall_watch.lua
@@ -1804,7 +1806,7 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
 ]
 # Make spare circuits at the copper crossing. The thermal shop gets the rest of the iron.
 [
-  when done robotBoards and done hatchery
+  at 95m30s
   westBuffer: paste kw_westbuffer.fkp @0,0 ghosts strict
   wire @-55,8 small-electric-pole @-58,11 small-electric-pole copper
   when built steamIron and made steel-furnace >= 20
@@ -3488,9 +3490,9 @@ on millCoal repeat 120s when built coalHopper and have coal >= 350 do carry coal
   wire @-71,56 small-electric-pole @-71,61 small-electric-pole copper
 ]
 [
-  # Join the western return before the long belt orders compete for tunnels.
+  when done westBins and free underground-belt >= 2
   westPlug: decon -60,60,-60,60
-  when built westPlug
+  at +50s
   westLink: paste kw_westmill_end.fkp @0,0 ghosts strict
 ]
 [
@@ -4115,7 +4117,7 @@ on portFuel repeat 1200s when time >= 90m30s and have coal >= 90 and have robopo
 ]
 # Give the western press its own gear maker and seven furnace outlets.
 [
-  when done relaySteel and done westLink and done machineFeed
+  when done relaySteel and done westLink and done machineFeed and (made roboport >= 2 or time >= 104m)
   westPort: paste kw_westport.fkp @0,0 ghosts strict
   wire @-60,59 small-electric-pole @-63,59 small-electric-pole copper
   wire @-85,70 small-electric-pole @-87,73 small-electric-pole copper
@@ -4211,6 +4213,7 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
 # Keep the north lane of the westbound belt full before both ore feeds.
 # The eastern coal pickup, the local steel furnaces and the main pit stay connected.
 [
+  at 102m
   when done pitFuel
   bankFuel: paste kw_coalfork.fkp @0,0 ghosts strict
 ]
@@ -4478,7 +4481,7 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
 # Bring its second outlet to the inserter circuit maker on x10.
 # The long arm feeds the plate return over ore while the tunnel is pending.
 [
-  when done steamIron
+  at 100m10s
   labPush: paste kw_labpush.fkp @0,0 ghosts strict
   at 102m
   when built study and (built labPush or time >= 105m) and (built pressOre or built beltMill or time >= 106m)
@@ -4576,6 +4579,7 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
 # Use the hatchery cable reserve for poles. The long arm crosses iron.
 # One AM2 can supply all three ordinary output arms at a time.
 [
+  at 101m
   when done westBuffer and done hatchery and done redOre
   poleWire: paste kw_polewire.fkp @0,0 ghosts strict
   wire @-53,19 small-electric-pole @-52,16 small-electric-pole copper
@@ -4583,11 +4587,12 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
   upgrade @-52,14 assembling-machine-1 assembling-machine-2
 ]
 # Collect only a backed-up batch. The circuit inserters keep the first twelve.
-on wireOverflow repeat 20s when done hatchery and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
+on wireOverflow repeat 20s when done poleWire and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
 
 # Lift green circuits over the frame return into the two nearest machines.
 # The next arm on the green belt supplies the engine and frame requesters.
 [
+  at 100m
   when done hatchery
   frameLift: paste kw_frameflow.fkp @0,0 ghosts strict
 ]

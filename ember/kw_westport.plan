@@ -11,7 +11,7 @@ on portFuel repeat 1200s when time >= 90m30s and have coal >= 90 and have robopo
 ]
 # Give the western press its own gear maker and seven furnace outlets.
 [
-  when done relaySteel and done westLink and done machineFeed
+  when done relaySteel and done westLink and done machineFeed and (made roboport >= 2 or time >= 104m)
   westPort: paste kw_westport.fkp @0,0 ghosts strict
   wire @-60,59 small-electric-pole @-63,59 small-electric-pole copper
   wire @-85,70 small-electric-pole @-87,73 small-electric-pole copper
