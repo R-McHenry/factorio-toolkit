@@ -24,7 +24,14 @@ python -B kw_cast_test.py
 python -B kw_atlas12.py
 ```
 
-The first two commands check the schedule, placement, power and connections. The next two run isolated supplied tests for science and steel. The final command refreshes the seven district views directly from the FK stamps. The atlas shows planned placements including replacements and temporary attacks. In the field, vary the last `end` line in a working copy, keep every later order, and give each trial a unique record under ../.game/ember/plays. Use the last recorded game tick and the order log to distinguish future actions at the horizon from a failed command. Restore the full campaign horizon in the tracked plan.
+The first two commands check the schedule, placement, power and connections. The next two run isolated supplied tests for science and steel. The final command refreshes the seven district views directly from the FK stamps. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first command compares the same 17 minutes of two completed campaigns. The second starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
+
+```powershell
+python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132
+python -B kw_window.py --play kw_check_defense --end 132
+```
+
+The runner preserves FK's exit status. Compare the recorded tick against the requested horizon and inspect errors in the log. FK also lists unfinished later orders when it reaches a short observation horizon.
 
 ## Reading the field
 
