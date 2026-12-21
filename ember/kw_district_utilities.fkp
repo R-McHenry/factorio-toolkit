@@ -198,57 +198,58 @@ e coalPit/coal/4 electric-mining-drill 51,58 S
 e coalPit/coal/5 electric-mining-drill 54,58 S
 e ironToChips/parts/1 long-handed-inserter 96,56 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e ironToChips/parts/2 underground-belt 96,54 ug=in
-e ironToChips/parts/3 underground-belt 96,49 ug=out
-e ironToChips/parts/4 underground-belt 96,48 ug=in
-e ironToChips/parts/5 underground-belt 96,43 ug=out
-e ironToChips/parts/6 underground-belt 96,42 ug=in
-e ironToChips/parts/7 underground-belt 96,37 ug=out
-e ironToChips/parts/8 transport-belt 96,34
-e ironToChips/parts/9 transport-belt 96,35
-e ironToChips/parts/10 transport-belt 96,36
-e ironToChips/parts/11 transport-belt 96,33 E
-e ironToChips/parts/12 transport-belt 97,30
-e ironToChips/parts/13 transport-belt 97,31
-e ironToChips/parts/14 transport-belt 97,32
-e ironToChips/parts/15 transport-belt 97,33
-e ironToChips/parts/16 underground-belt 97,29 ug=in
-e ironToChips/parts/17 underground-belt 97,24 ug=out
-e ironToChips/parts/18 transport-belt 97,23 W
-e ironToChips/parts/19 transport-belt 96,23
-e ironToChips/parts/20 underground-belt 96,22 ug=in
-e ironToChips/parts/21 underground-belt 96,17 ug=out
-e ironToChips/parts/22 underground-belt 96,16 ug=in
-e ironToChips/parts/23 underground-belt 96,11 ug=out
-e ironToChips/parts/24 underground-belt 96,10 ug=in
-e ironToChips/parts/25 underground-belt 96,5 ug=out
-e ironToChips/parts/26 underground-belt 96,4 ug=in
-e ironToChips/parts/27 underground-belt 96,-1 ug=out
-e ironToChips/parts/28 underground-belt 96,-2 ug=in
-e ironToChips/parts/29 underground-belt 96,-7 ug=out
-e ironToChips/parts/30 underground-belt 96,-8 ug=in
-e ironToChips/parts/31 underground-belt 96,-13 ug=out
-e ironToChips/parts/32 underground-belt 96,-14 ug=in
-e ironToChips/parts/33 underground-belt 96,-19 ug=out
-e ironToChips/parts/34 underground-belt 96,-20 ug=in
-e ironToChips/parts/35 underground-belt 96,-25 ug=out
-e ironToChips/parts/36 transport-belt 96,-29
-e ironToChips/parts/37 transport-belt 96,-28
-e ironToChips/parts/38 transport-belt 96,-27
-e ironToChips/parts/39 transport-belt 96,-26
-e ironToChips/parts/40 transport-belt 96,-30 W
-e ironToChips/parts/41 underground-belt 95,-30 W ug=in
-e ironToChips/parts/42 underground-belt 90,-30 W ug=out
-e ironToChips/parts/43 underground-belt 89,-30 W ug=in
-e ironToChips/parts/44 underground-belt 84,-30 W ug=out
-e ironToChips/parts/45 underground-belt 83,-30 W ug=in
-e ironToChips/parts/46 underground-belt 78,-30 W ug=out
-e ironToChips/parts/47 underground-belt 77,-30 W ug=in
-e ironToChips/parts/48 underground-belt 72,-30 W ug=out
-e ironToChips/parts/49 underground-belt 71,-30 W ug=in
-e ironToChips/parts/50 underground-belt 66,-30 W ug=out
-e ironToChips/parts/51 underground-belt 65,-30 W ug=in
-e ironToChips/parts/52 underground-belt 60,-30 W ug=out
-e ironToChips/parts/53 transport-belt 59,-30 W
+e ironToChips/parts/3 underground-belt 96,50 ug=out
+e ironToChips/parts/4 underground-belt 96,49 ug=in
+e ironToChips/parts/5 underground-belt 96,44 ug=out
+e ironToChips/parts/6 transport-belt 96,43
+e ironToChips/parts/7 underground-belt 96,42 ug=in
+e ironToChips/parts/8 underground-belt 96,37 ug=out
+e ironToChips/parts/9 transport-belt 96,34
+e ironToChips/parts/10 transport-belt 96,35
+e ironToChips/parts/11 transport-belt 96,36
+e ironToChips/parts/12 transport-belt 96,33 E
+e ironToChips/parts/13 transport-belt 97,30
+e ironToChips/parts/14 transport-belt 97,31
+e ironToChips/parts/15 transport-belt 97,32
+e ironToChips/parts/16 transport-belt 97,33
+e ironToChips/parts/17 underground-belt 97,29 ug=in
+e ironToChips/parts/18 underground-belt 97,24 ug=out
+e ironToChips/parts/19 transport-belt 97,23 W
+e ironToChips/parts/20 transport-belt 96,23
+e ironToChips/parts/21 underground-belt 96,22 ug=in
+e ironToChips/parts/22 underground-belt 96,17 ug=out
+e ironToChips/parts/23 underground-belt 96,16 ug=in
+e ironToChips/parts/24 underground-belt 96,11 ug=out
+e ironToChips/parts/25 underground-belt 96,10 ug=in
+e ironToChips/parts/26 underground-belt 96,5 ug=out
+e ironToChips/parts/27 underground-belt 96,4 ug=in
+e ironToChips/parts/28 underground-belt 96,-1 ug=out
+e ironToChips/parts/29 underground-belt 96,-2 ug=in
+e ironToChips/parts/30 underground-belt 96,-7 ug=out
+e ironToChips/parts/31 underground-belt 96,-8 ug=in
+e ironToChips/parts/32 underground-belt 96,-13 ug=out
+e ironToChips/parts/33 underground-belt 96,-14 ug=in
+e ironToChips/parts/34 underground-belt 96,-19 ug=out
+e ironToChips/parts/35 underground-belt 96,-20 ug=in
+e ironToChips/parts/36 underground-belt 96,-25 ug=out
+e ironToChips/parts/37 transport-belt 96,-29
+e ironToChips/parts/38 transport-belt 96,-28
+e ironToChips/parts/39 transport-belt 96,-27
+e ironToChips/parts/40 transport-belt 96,-26
+e ironToChips/parts/41 transport-belt 96,-30 W
+e ironToChips/parts/42 underground-belt 95,-30 W ug=in
+e ironToChips/parts/43 underground-belt 90,-30 W ug=out
+e ironToChips/parts/44 underground-belt 89,-30 W ug=in
+e ironToChips/parts/45 underground-belt 84,-30 W ug=out
+e ironToChips/parts/46 underground-belt 83,-30 W ug=in
+e ironToChips/parts/47 underground-belt 78,-30 W ug=out
+e ironToChips/parts/48 underground-belt 77,-30 W ug=in
+e ironToChips/parts/49 underground-belt 72,-30 W ug=out
+e ironToChips/parts/50 underground-belt 71,-30 W ug=in
+e ironToChips/parts/51 underground-belt 66,-30 W ug=out
+e ironToChips/parts/52 underground-belt 65,-30 W ug=in
+e ironToChips/parts/53 underground-belt 60,-30 W ug=out
+e ironToChips/parts/54 transport-belt 59,-30 W
 e steamOne/parts/1 inserter 17,83 S
 e steamOne/parts/2 boiler 17,82
 e steamOne/parts/3 steam-engine 17,78

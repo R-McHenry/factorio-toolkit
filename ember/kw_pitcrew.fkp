@@ -1,0 +1,10 @@
+fkp 3 kw_pitcrew
+inst pickup module origin 27,34 rot 0 box 0,0,0,1
+inst pickup/hands literal origin 27,34 rot 0
+inst tap module origin 27,54 rot 0 box 0,-3,1,0
+inst tap/feed literal origin 27,54 rot 0
+e pickup/hands/1 inserter 27,34 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e pickup/hands/2 transport-belt 27,35
+e tap/feed/1 inserter 27,54 W connect_to_logistic_network=true filters='[{"index":1,"name":"iron-plate"}]' logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}' use_filters=true
+e tap/feed/2 underground-belt 28,54 ug=in
+e tap/feed/3 underground-belt 28,51 ug=out

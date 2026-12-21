@@ -1,0 +1,12 @@
+# Deliver the academy's workers straight to the port above the yellow science belt.
+# Circuit batches limit the frame draw to six of each type per minute. Start
+# each batch only while total frame output exceeds 24 per minute.
+[
+  when done goldSupply and (finished @207,151 >= 1 or finished @207,166 >= 1 or finished @207,184 >= 1)
+  campusWorkers: paste kw_hivefeed_workers.fkp @0,0 ghosts strict
+  when research logistic-robotics
+  campusHaulers: paste kw_hivefeed_haulers.fkp @0,0 ghosts strict
+  wire @222,115 small-electric-pole @222,119 small-electric-pole copper
+]
+on campusGreen repeat 120s when built campusWorkers and robots construction < 800 and flow flying-robot-frame > 0.4/s and free electronic-circuit >= 24 do carry electronic-circuit 24 in @217,119 --slot 0
+on campusRed repeat 120s when built campusHaulers and robots logistic < 500 and flow flying-robot-frame > 0.4/s and free advanced-circuit >= 24 do carry advanced-circuit 24 in @220,119 --slot 0

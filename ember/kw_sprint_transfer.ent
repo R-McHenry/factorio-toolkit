@@ -1,8 +1,9 @@
 long-handed-inserter 96,56 S use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
 underground-belt 96,54 N ug=in
-underground-belt 96,49 N ug=out
-underground-belt 96,48 N ug=in
-underground-belt 96,43 N ug=out
+underground-belt 96,50 N ug=out
+underground-belt 96,49 N ug=in
+underground-belt 96,44 N ug=out
+transport-belt 96,43 N
 underground-belt 96,42 N ug=in
 underground-belt 96,37 N ug=out
 transport-belt 96,34 N

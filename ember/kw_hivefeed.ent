@@ -1,0 +1,4 @@
+chemical-plant 0,0 S recipe=solid-fuel-from-light-oil
+inserter 2,0 W
+storage-chest 3,0 bar=40
+small-electric-pole 3,1

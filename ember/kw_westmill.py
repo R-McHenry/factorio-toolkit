@@ -17,13 +17,14 @@ import json
 
 PORT='kw_westmill_port'
 PITPORT='kw_westmill_relay'
+ROAD='kw_westmill_road'
 PIT='kw_westmill_pit'
 BLEND='kw_westmill_bridge'
 BANK='kw_westmill_bank'
 BINS='kw_westmill_bins'
 END='kw_westmill_end'
-PORTS=[(-33,34),(-81,47),(-130,54)]
-LINKS={PORT:((-60,56),(-65,56)),PITPORT:((-78,49),(-84,49)),
+PORTS=[(-7,54),(-56,41),(-106,47)]
+LINKS={PORT:((-50,41),(-53,41)),PITPORT:((-60,56),(-65,56)),ROAD:((-108,49),(-114,49)),
        PIT:((-127,54),(-128,61)),BLEND:((-120,49),(-118,55)),BANK:((-76,56),(-78,56)),BINS:((-71,56),(-71,61))}
 ROWS=[(-157,76),(-156,84)]
 OUT=(-60,60)
@@ -37,10 +38,16 @@ def plan():
             a,b=LINKS[stem]
             lines.append('  wire @%d,%d small-electric-pole @%d,%d small-electric-pole copper'%(*a,*b))
         lines.append(']')
-    track('westRelay',PORT,'done westFuel\n  at 108m')
-    track('westQuarry',PITPORT,'done westRelay')
-    track('westDig',PIT,'done westQuarry')
-    track('westMix',BLEND,'done westRelay')
+    lines.extend(['[','  at 94m15s','  when done starterReach and done copper','  moveWest: decon -33,34,-33,34',']'])
+    track('westRelay',PORT,'done moveWest')
+    track('westQuarry',PITPORT,'done westRelay and done westFuel')
+    track('westRoad',ROAD,'done westQuarry')
+    lines.extend(['[','  when done westQuarry and made roboport >= 3',
+                  '  westBooster: paste kw_port.fkp @-81,47 ghosts strict',']',
+                  '[','  when done westRoad and (made roboport >= 10 or research land-mine)',
+                  '  westAnchor: paste kw_port.fkp @-130,54 ghosts strict',']'])
+    track('westDig',PIT,'done westRoad')
+    track('westMix',BLEND,'done westRoad')
     track('westRow',BANK,'done westRelay')
     track('westBins',BINS,'done westRelay')
     lines.extend(['[','  when done westBins and free underground-belt >= 2',
@@ -53,16 +60,23 @@ def plan():
     return '\n'.join(lines)
 
 
-def build():
+def build_relays():
     p=Parts()
-    for q in [(-65,56),(-71,56),(-76,56),(-78,49)]:p.pole(*q)
+    p.pole(-53,41)
     p.put('roboport',*PORTS[1])
     p.save(PORT)
     p=Parts()
-    for x in range(-84,-127,-6):p.pole(x,49)
-    p.pole(-127,54)
+    for q in [(-65,56),(-71,56),(-76,56),(-78,49)]:p.pole(*q)
+    for x in range(-84,-109,-6):p.pole(x,49)
     p.put('roboport',*PORTS[2])
     p.save(PITPORT)
+    p=Parts()
+    for x in range(-114,-127,-6):p.pole(x,49)
+    p.pole(-127,54)
+    p.save(ROAD)
+
+def build():
+    build_relays()
     p=Parts()
     for x,y in ROWS:
         for i in range(x,x+15,3):
@@ -148,13 +162,14 @@ def check():
     assert occupied[-60,56][1]=='small-electric-pole'
     del occupied[OUT]
     relays={PORTS[0]}
-    live={(-60,56)}
+    assert occupied[-50,41][1]=='small-electric-pole'
+    live={(-60,56),(-50,41)}
     drills={}
     amounts=[]
     total=Counter()
     seen=set()
     def cheb(a,b):return max(abs(x-y) for x,y in zip(a,b))
-    for s in (PORT,PITPORT,PIT,BLEND,BANK,BINS,END):
+    for s in (PORT,PITPORT,ROAD,PIT,BLEND,BANK,BINS,END):
         l=read_layout((bins if s==BINS else s)+'.fkp')
         poles=set()
         use=[]
@@ -196,6 +211,18 @@ def check():
             assert any(cheb(a,b)<=2 for a in live for b in foot),('power',s,q)
         collect(l,s)
     assert relays==set(PORTS)
+    # Every chest formerly within the starter port's orange area remains served.
+    active=[(-14,-23),(8,8),(33,41),(54,0),*PORTS]
+    def inside(q,r):
+        return all(-25<=a-b<25 for a,b in zip(q,r))
+    for q,(_,kind,_) in occupied.items():
+        if kind.endswith('-chest') and inside(q,(-33,34)):
+            assert any(inside(q,r) for r in active),q
+    for q in [(-81,47),(-130,54)]:
+        assert occupied[q][1]=='roboport'
+        assert any(cheb(q,a)<=50 for a in relays)
+    assert any(inside((-73,71),a) for a in [(-81,47),*PORTS])
+    assert 'moveWest: decon -33,34,-33,34' in p
     assert min(amounts)>3500 and Counter(drills.values())=={0:10,8:10}
     assert total['stone-furnace']==32
     assert total['storage-chest']==(4 if bins==BINS else 2)

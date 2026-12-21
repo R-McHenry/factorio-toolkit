@@ -1,0 +1,6 @@
+module UpperCopper box (0,0) (1,1) {
+  tap = Literal<file="kw_blueshift.ent"> @(0,0)
+  port south: in copper-plate @(0,0,w)
+  port north: out copper-plate @(1,0,n)
+}
+boost = UpperCopper @(-48,8)

@@ -4,6 +4,7 @@ Pass --check to verify saved layouts, --plan to print the replacement orders.
 Append an optional field record name for a runtime report.
 No existing plan or layout is overwritten by the generator.
 """
+from kw_shopreach import REACH
 from collections import Counter
 from math import dist
 from pathlib import Path
@@ -207,10 +208,10 @@ def routes(plan_text=None):
     for (x,y),(i,j) in zip([(-14,-23),*ports],ports):
         assert max(abs(x-i),abs(y-j))<=2*cat.entity('roboport')['logistic_radius']
     radius=cat.entity('roboport')['construction_radius']
-    assert occupied[98,40] and occupied[22,-170]=='reachn3'
+    assert occupied[REACH] and occupied[22,-170]=='reachn3'
     for x,y in own:
         assert any(-radius<=x-i<radius and -radius<=y-j<radius
-                   for i,j in [*ports,(98,40)]), ('reach',x,y)
+                   for i,j in [*ports,REACH]), ('reach',x,y)
 
     def walk(q,goal):
         seen=set()

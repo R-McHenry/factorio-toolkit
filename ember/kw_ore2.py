@@ -3,6 +3,7 @@
 Order after both original pit modules, with kw_yard_mill as its destination.
 Join the first pole of each spur to the existing mine at the links in LINKS.
 """
+from kw_shopreach import REACH
 from pathlib import Path
 from collections import Counter
 import argparse
@@ -88,7 +89,7 @@ def check():
                 ports.add((x+int(a),y+int(b)))
             if e.name == 'small-electric-pole':
                 poles.add((x+int(a),y+int(b)))
-    reach = {(98,40)}
+    reach = {REACH}
     for _ in ports:
         reach |= {p for p in ports if any(max(abs(p[i]-q[i]) for i in (0,1)) <= 50 for q in reach)}
     l = read_layout('kw_ore2.fkp')

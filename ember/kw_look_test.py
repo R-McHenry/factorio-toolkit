@@ -119,6 +119,34 @@ class SameTickTest(unittest.TestCase):
         self.assertLess(len(deferred), len(samples))
         self.assertLess(len(cached), len(reads))
 
+    def test_only_delivery_geometry_survives_on_one_tick(self):
+        from types import SimpleNamespace
+        game = SimpleNamespace(surface='nauvis')
+        original = [(ARM[0], ARM[1])]
+        extra = [((25, 9), 'pipe')]
+        ship = [((25, 9, 'ship'), 'pipe')]
+
+        def check_burst(play, tick, read, act):
+            prev = kw.geometry(game, original)
+            for word in ('carry', 'wire', 'read'):
+                act(SimpleNamespace(word=word))
+                self.assertIs(prev, kw.geometry(game, original))
+            for word in ('paste', 'decon', 'upgrade', 'turn', 'game', 'anything-new'):
+                act(SimpleNamespace(word=word))
+                new = kw.geometry(game, original)
+                self.assertIsNot(prev, new)
+                prev = new
+            self.assertIsNot(prev, kw.geometry(game, extra))
+            self.assertIsNot(kw.geometry(game, extra), kw.geometry(game, ship))
+
+        with patch.object(kw, '_native_look', check_burst), \
+             patch.object(kw.field.driver, 'on_surface', return_value=game), \
+             patch.object(kw.field, 'positions', return_value={'rows': []}) as raw:
+            for t in (0, 300):
+                kw.same_tick(None, t, Look, lambda action: None)
+                self.assertIsNone(kw._paused.get())
+            self.assertEqual(raw.call_count, 18)
+
     def test_failed_action_restores_sample(self):
         def fail(action):
             raise RuntimeError('interrupted')
@@ -127,6 +155,7 @@ class SameTickTest(unittest.TestCase):
         checker = kw.field.driver.unbuilt
         with self.assertRaisesRegex(RuntimeError, 'interrupted'):
             kw.same_tick(Play('carry iron-plate 1 in @1,1', 0), 0, Look, fail)
+        self.assertIsNone(kw._paused.get())
         self.assertIs(kw.field.record.sample, original)
         self.assertIs(kw.field.driver.unbuilt, checker)
 

@@ -1,0 +1,3 @@
+import LaunchPad from "kw_hivefeed_pad.fk"
+station = LaunchPad<robot=logistic-robot,board=advanced-circuit> @(220,119)
+supply = Literal<file="kw_hivefeed_haulers.ent"> @(222,119)

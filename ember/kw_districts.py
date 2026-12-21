@@ -4,6 +4,7 @@ kilnway.plan is the reference list of tested component files and cross-links.
 Only the component placements and power links come from it. The new campaign's
 orders live in kilnway-open.plan and the robots can work on all districts.
 """
+from kw_shopreach import REACH
 from pathlib import Path
 from collections import Counter,defaultdict
 from dataclasses import replace
@@ -173,7 +174,9 @@ WAVES = [
      'coal steelrow mill cuMill plantEastIron east2 plantCopper'),
     ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
      'shop plantUtilities labLine'),
-    ('Full bus and outlying districts', 'when done plantUtilities and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 130m)', '*'),
+    ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',
+     'plantService bluePort plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
+    ('Full bus and outlying districts', 'when done secondMill and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
 ]
 BEGIN='# Begin district orders'
 END='# End district orders'
@@ -253,9 +256,9 @@ def check_early_power(plan):
             tie(a,b)
     live={(42,44)}
     while (more:=live.union(*(graph[p] for p in live)))!=live:live=more
-    assert relays.keys()=={(98,40),(88,97),(127,88)}
+    assert relays.keys()=={REACH,(88,97),(127,88)}
     # Each port is in logistics range of its predecessor when it comes up.
-    for a,b in [((98,40),(127,88)),((127,88),(88,97))]:
+    for a,b in [(REACH,(127,88)),(REACH,(88,97)),((54,0),REACH)]:
         assert max(abs(a[0]-b[0]),abs(a[1]-b[1]))<=50
     for q,tiles in relays.items():
         assert any(max(abs(x-i),abs(y-j))<=2 for x,y in tiles for i,j in live),q
@@ -290,7 +293,7 @@ def check_priority():
         gates.append(gate)
     start=3574
     def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0):
-        required=('', 'plantWorks', 'plantCopper', 'plantUtilities')
+        required=('', 'plantWorks', 'plantCopper', 'plantUtilities', 'secondMill')
         look=Look(tick=minute*3600,
                   made={'transport-belt':start+belts,'roboport':ports,'stone-furnace':47+furnaces},
                   built=frozenset(built),done=frozenset([required[group]] if previous else []))
@@ -309,10 +312,64 @@ def check_priority():
     assert not ready(2,120,1649,built=shops) and ready(2,120,1650,built=shops)
     assert not any(ready(2,120,3000,built=[s]) for s in shops)
     assert ready(2,121) and not ready(2,121,previous=False)
-    assert not ready(3,129,2999,10) and not ready(3,129,3000,9)
-    assert ready(3,129,3000,10)
-    assert not ready(3,130,3000,10,previous=False) and ready(3,130)
+    for wave,limit,belt,ports in ((3,126,2500,5),(4,135,3000,10)):
+        assert not ready(wave,limit-1,belt-1,ports)
+        assert not ready(wave,limit-1,belt,ports-1)
+        assert ready(wave,limit-1,belt,ports)
+        assert not ready(wave,limit,belt,ports,previous=False)
+        assert ready(wave,limit)
     print('District releases checked at the 90-minute baseline, production thresholds and time limits.')
+
+
+def check_supply(plan):
+    """Test startup with all the nearby consumer workshops still incomplete."""
+    from math import dist
+    from fk.planner.conditions import Look, parse_cond, holds
+
+    def track(line):
+        block, = [s for s in re.findall(r'^\[\n([\s\S]*?)^\]',plan,re.M) if line in s]
+        return [q.strip() for q in block.splitlines() if q.strip() and not q.strip().startswith('#')]
+
+    bank = track('bank: paste kw_scholar_steel.')
+    assert bank[0]=='at 94m15s' and bank[1].startswith('bank: paste ')
+    assert track('moveWest: decon')[:2]==['at 94m15s','when done starterReach and done copper']
+    # A partially built red pickup, steel mill or shop has no bearing on the
+    # electric feed from the standing starter grid.
+    shop = track('machineFeed: paste')
+    tie = 'wire @-50,41 small-electric-pole @-52,44 small-electric-pole copper'
+    assert [s for s in shop[:shop.index(tie)] if s.startswith('when ')]==['when done copper']
+    machines = layout('kw_machinefeed')
+    poles={machines.xy(e) for e in machines.entities.values() if e.name.endswith('electric-pole')}
+    # The remote copper tap is a separate pair of poles with its own tie.
+    feeders={(-52,44):(-50,41),(-61,8):(-63,8)}
+    live=set(feeders)
+    from fk.api import read_reading
+    leading={l.xy(e) for l in (layout('forge2cu'),read_reading('history90_layout.json').layout)
+             for e in l.entities.values() if e.name=='small-electric-pole'}
+    for (x,y),(u,v) in feeders.items():
+        assert (u,v) in leading and (x,y) in poles
+        assert f'wire @{u},{v} small-electric-pole @{x},{y} small-electric-pole copper' in shop
+        assert dist((x,y),(u,v))<=7.5
+    graph=defaultdict(set)
+    for w in machines.wires:
+        if w.colour=='copper':
+            a,b=(machines.xy(machines.entities[k]) for k in (w.a,w.b))
+            graph[a].add(b)
+            graph[b].add(a)
+    while (more:=live.union(*(graph[p] for p in live)))!=live:live=more
+    assert poles<=live,poles-live
+
+    orders=track('at 98m30s\n  when have assembling-machine-1')
+    assert orders[0]=='at 98m30s' and 'assembling-machine-1=3' in orders[2]
+    tokens=orders[1].split()[1:]
+    cond,n=parse_cond(tokens)
+    assert n==len(tokens)
+    def open_press(minute,stock,made):
+        return holds(cond,Look(tick=minute*3600,stock={'assembling-machine-1':stock},
+                              made={'assembling-machine-1':made}))[0]
+    assert not open_press(99,4,102)
+    assert open_press(99,5,102) and open_press(99,0,103) and open_press(101,0,73)
+    print('Both steel rows, AM2 supply and western shop power are independent of missing arms.')
 
 
 def verify():
@@ -326,6 +383,7 @@ def verify():
         print(block)
         return
     check_priority()
+    check_supply(current)
     check_early_power(current)
     # Do not let a missing long arm hold the iron or port workshops.
     for gate,tag in [('at 95m\n  when done westRelay','westRow'),

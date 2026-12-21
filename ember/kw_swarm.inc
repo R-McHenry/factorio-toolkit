@@ -15,7 +15,7 @@
 ]
 # Preserve the four frame presses. Feed the two original finishers from the west.
 [
-  at 95m10s
+  at 93m05s
   hatchery: paste kw_hatchery_boards.fkp @0,0 ghosts strict
   hatchJoin: paste kw_hatchery_join.fkp @0,0 ghosts strict
   wire @-58,11 small-electric-pole @-53,8 small-electric-pole copper

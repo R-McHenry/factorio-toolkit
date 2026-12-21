@@ -4,6 +4,7 @@ Run python -B kw_speed.py to rebuild and verify. Add --test to run supplied
 fixtures against both tiers. --test-requesters checks the later input arms.
 --plan prints the research gates and stock orders.
 """
+from kw_shopreach import REACH
 from collections import Counter
 import json
 import math
@@ -133,11 +134,11 @@ def check():
     relays = {pos for name,kind,pos,d,a,foot in spine if kind=='roboport'}
     # The bus lies in range of the mill, and the shop and campus link to the bus.
     bus = (127,88)
-    assert {bus,SHOP_PORT,(98,40)} <= relays
+    assert {bus,SHOP_PORT,REACH} <= relays
     faculty = read_layout('kw_supplement_port.fkp')
     assert FACULTY_PORT in {faculty.xy(e) for e in faculty.entities.values() if e.name=='roboport'}
     radius = cat.entity('roboport')['logistic_radius']
-    for q in ((98,40),SHOP_PORT,FACULTY_PORT):
+    for q in (REACH,SHOP_PORT,FACULTY_PORT):
         assert max(abs(i-j) for i,j in zip(q,bus)) <= 2*radius,q
     assert all(e.name!='roboport' for l in layouts for e in l.entities.values())
     assert len({k for l in layouts for k in l.entities})==sum(len(l.entities) for l in layouts)

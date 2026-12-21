@@ -1,0 +1,2 @@
+inserter 0,0 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+transport-belt 0,1 N

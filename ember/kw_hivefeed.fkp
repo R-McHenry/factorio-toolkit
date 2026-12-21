@@ -1,0 +1,7 @@
+fkp 3 kw_hivefeed
+inst drain module origin -25,-22 rot 0 box -1,-1,3,1
+inst drain/fuel literal origin -25,-22 rot 0
+e drain/fuel/1 chemical-plant -25,-22 S recipe=solid-fuel-from-light-oil
+e drain/fuel/2 inserter -23,-22 W
+e drain/fuel/3 storage-chest -22,-22 bar=40
+e drain/fuel/4 small-electric-pole -22,-21

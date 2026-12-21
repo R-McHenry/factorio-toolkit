@@ -1,0 +1,8 @@
+fkp 3 kw_hivefeed_workers
+inst station module origin 217,119 rot 0 box -1,-2,1,2
+inst station/arms literal origin 217,119 rot 0
+inst station/bench module origin 217,119 rot 0 box -1,-1,1,1
+inst station/bench/m literal origin 217,119 rot 0
+e station/arms/1 inserter 217,121 S
+e station/arms/2 inserter 217,117 S
+e station/bench/m/m assembling-machine-2 217,119 recipe=construction-robot

@@ -54,7 +54,7 @@ def orders():
   batteryIron: paste kw_fleet_gate.fkp @0,0 ghosts strict
 ]
 [
-  at 115m
+  at 106m
   carry iron-plate 92 in @-1,-24
   carry iron-plate 40 in @4,-24
 ]

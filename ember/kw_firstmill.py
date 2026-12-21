@@ -3,6 +3,7 @@
 integrate(text) is pure: old plan -> revised plan. The physical 24-furnace
 row remains interchangeable with kilnway_iron after its 14 upgrades.
 """
+from kw_shopreach import REACH
 from collections import defaultdict
 from pathlib import Path
 import argparse, math, re
@@ -13,7 +14,7 @@ PREFIX = 'kw_firstmill_'
 REPLACE = dict(gantrybridge='bridge', gt_reach='reach', gt_east1='east1',
                gt_east2='east2', kw_eastcap_trunk='trunk',
                kw_eastcap_lead='lead', kilnway_iron='front')
-RELAYS = dict(reach=(98,40), east1=(148,18), east2=(198,3), cross=(248,-23))
+RELAYS = dict(reach=REACH, east1=(148,18), east2=(198,3), cross=(248,-23))
 
 
 def lines(stem):

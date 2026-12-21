@@ -23,7 +23,7 @@ def build():
 def orders():
     return """[
   when done study and done pressFeed
-  at 102m
+  at 95m30s
   drillMetal: paste kw_rivet.fkp @0,0 ghosts strict
 ]
 [

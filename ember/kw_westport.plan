@@ -1,0 +1,8 @@
+# The seven western furnaces serve local roboports. The other five keep supplying the steel bin.
+[
+  when done relaySteel and done westLink and done machineFeed and (made roboport >= 3 or time >= 115m)
+  westPort: paste kw_westport.fkp @0,0 ghosts strict
+  wire @-60,59 small-electric-pole @-63,59 small-electric-pole copper
+  wire @-85,70 small-electric-pole @-87,73 small-electric-pole copper
+]
+on westPortBoards repeat 75s when built westPort and have advanced-circuit >= 50 and have roboport < 8 do carry advanced-circuit 45 in @-56,66

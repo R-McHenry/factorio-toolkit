@@ -2,8 +2,10 @@
 
 Project construction geometry from position rows and reuse a paused
 observation until the next action. FK retains scheduling and recording.
-A command always invalidates the reading, even within one paused tick.
+Inventory is always refreshed after a command. An unchanged construction
+footprint can be reused for consecutive deliveries on a single paused tick.
 """
+from contextvars import ContextVar
 from dataclasses import replace
 from functools import lru_cache
 import sys
@@ -64,20 +66,40 @@ def _raw_rows(dump, box=None, *, catalog=None):
     return dump
 
 
-def observed(game, play, row, pending):
+_paused = ContextVar('kilnway_paused_geometry', default=None)
+
+
+def geometry(game, pending):
+    """Account for the precise area on each surface, including shrinking stamps."""
+    cache = _paused.get()
     by_surface = {}
     for cell, _ in pending:
         by_surface.setdefault(cell[2] if len(cell) > 2 else None, []).append(cell)
-    ghosts, standing, facing, cases = set(), set(), set(), set()
+    boxes = set()
     for surface, points in by_surface.items():
         xs, ys = zip(*((p[0], p[1]) for p in points))
         area = min(xs)-1, min(ys)-1, max(xs)+1, max(ys)+1
+        boxes.add((surface, area))
+    key = (id(game), frozenset(boxes))
+    if cache is not None and key in cache:
+        return cache[key]
+    ghosts, standing, facing, cases = set(), set(), set(), set()
+    for surface, area in boxes:
         target = field.driver.on_surface(game, surface)
         # Reuse the exact existing kw_field query, bypassing only from_rows.
         with patch.object(field.gread, 'from_rows', _raw_rows):
             dump = field.positions(target, area)
         kinds = project(dump, (surface,) if surface else (), ghosts, standing, facing)
         cases.add((target.surface, surface, kinds))
+    result = (frozenset(ghosts), frozenset(standing), frozenset(facing), frozenset(cases))
+    if cache is not None:
+        cache.clear()
+        cache[key] = result
+    return result
+
+
+def observed(game, play, row, pending):
+    ghosts, standing, facing, cases = geometry(game, pending)
     # Delegate interval fields and any requested probes to FK without a
     # second entity query. Nothing is changed on the actual Play object.
     no_sites = SimpleNamespace(pending_built=frozenset, _leaves=play._leaves)
@@ -167,6 +189,7 @@ def same_tick(play, tick, read, act):
     the sample it needs. Interval rows and recorded reads stay on native FK.
     """
     current = None
+    tiles = {}
 
     def observe():
         nonlocal current
@@ -177,11 +200,20 @@ def same_tick(play, tick, read, act):
     def perform(action):
         nonlocal current
         current = None
+        # carry.lua only sets item-request proxies, explicitly skipped by
+        # read.lua. Inventory and requests still come from a new sample.
+        # Default to invalidating all surfaces for unfamiliar commands.
+        if action.word not in ('carry', 'read', 'wire'):
+            tiles.clear()
         with patch.object(field.record, 'sample', PendingSample):
             return act(action)
 
-    with patch.object(field.driver, 'unbuilt', StampChecks()):
-        return _native_look(play, tick, observe, perform)
+    scope = _paused.set(tiles)
+    try:
+        with patch.object(field.driver, 'unbuilt', StampChecks()):
+            return _native_look(play, tick, observe, perform)
+    finally:
+        _paused.reset(scope)
 
 
 def install():

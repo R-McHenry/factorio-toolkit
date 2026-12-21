@@ -1,0 +1,18 @@
+inserter -7,-6 W
+transport-belt -6,-6 S
+transport-belt -6,-5 W
+transport-belt -7,-5 S
+transport-belt -7,-4 S
+transport-belt -7,-3 S
+transport-belt -7,-2 S
+transport-belt -7,-1 S
+transport-belt -7,0 S
+inserter -6,0 W
+inserter -2,0 W
+inserter 0,2 S
+long-handed-inserter -1,-3 S
+storage-chest -1,-5 bar=1
+small-electric-pole -7,-7
+small-electric-pole -6,-2
+small-electric-pole -2,-2
+small-electric-pole -2,2

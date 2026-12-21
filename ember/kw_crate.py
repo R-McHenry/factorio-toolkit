@@ -32,10 +32,11 @@ def build():
     p.pole(24,59)
     p.save(BIN)
     # Three direct wire arms and a second copper pickup keep the local
-    # electronic circuit AM2 supplied without reserving any fast arms.
+    # electronic circuit AM2 supplied. A spare fast arm opens the route
+    # while the two regular arms compete with the smelter order.
     p=Parts()
     p.put(I,-11,38,'N')
-    p.put(I,-10,41,'W')
+    p.put('fast-inserter',-10,41,'W')
     p.save(BOOST)
 
 
@@ -97,7 +98,7 @@ def check():
     assert old[-10,38][0]==old[-9,42][0]==P
     assert old[-11,39][2]['recipe']==old[-11,41][2]['recipe']=='copper-cable'
     assert old[-9,41][2]['recipe']=='electronic-circuit'
-    assert cells[-11,38][:2]==(I,0) and cells[-10,41][:2]==(I,12)
+    assert cells[-11,38][:2]==(I,0) and cells[-10,41][:2]==('fast-inserter',12)
     seen=0
     with Path('../.game/ember/plays/kw_spring136.jsonl').open() as stream:
         for line in stream:

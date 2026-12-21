@@ -209,6 +209,10 @@ if 'kw_ore2.fkp' in plan:
     old=outlet_set('kw_presscap')
     moved=next(key for key in old if key[:2]==('requester-chest',(-1,-1)))
     del old[moved]
+    # The first recovered fast arm goes to the AM2 input. Keep its cap,
+    # orientation and all three other limits intact.
+    loader=next(k for k in old if k[:2]==('inserter',(3,0)))
+    old['fast-inserter',*loader[1:]]=old.pop(loader)
     assert old==outlet_set('kw_pressarms')+outlet_set('kw_shopfeed')
     assert ('requester-chest',(-19,53),*moved[2:]) in outlet_set('kw_portworks')
     assert 'paste kw_firstore.fkp' not in plan
@@ -258,14 +262,14 @@ assert plan.index('westGuard:') < plan.index('bankWall:') < plan.index('ridgeGua
 from kw_approach_test import fixture as guarded_bank
 from kw_rim import existing,reach
 field,ports=existing()
-assert (-33,34) in ports
+assert (-56,41) in ports and (-33,34) not in ports
 bank=guarded_bank(4)
 cover={}
 for e in bank.entities.values():
     for q in bank.cells(cat,e):
         assert q not in cover,(q,cover.get(q))
         cover[q]=e.name
-        assert reach(q,(-33,34)),q
+        assert reach(q,(-33,34)) and reach(q,(-56,41)),q
 assert sum(n=='pipe' for n in cover.values())==33
 assert sum(n=='gun-turret' for n in cover.values())==16
 assert all(field[q]==n for q,n in cover.items() if n in ('pipe','gun-turret'))

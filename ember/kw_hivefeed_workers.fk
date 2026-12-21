@@ -1,0 +1,2 @@
+import LaunchPad from "kw_hivefeed_pad.fk"
+station = LaunchPad<robot=construction-robot,board=electronic-circuit> @(217,119)

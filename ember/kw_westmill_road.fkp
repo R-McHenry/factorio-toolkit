@@ -1,0 +1,9 @@
+fkp 3 kw_westmill_road
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+e parts/1 small-electric-pole -114,49
+e parts/2 small-electric-pole -120,49
+e parts/3 small-electric-pole -126,49
+e parts/4 small-electric-pole -127,54

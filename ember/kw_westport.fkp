@@ -1,0 +1,78 @@
+fkp 3 kw_westport
+inst returnLine literal origin -88,72 rot 0
+inst west module origin -56,66 rot 0 box -7,-7,1,2
+inst west/gears module origin -60,66 rot 0 box -1,-1,1,1
+inst west/gears/m literal origin -60,66 rot 0
+inst west/press module origin -56,66 rot 0 box -1,-1,1,1
+inst west/press/m literal origin -56,66 rot 0
+inst west/works literal origin -56,66 rot 0
+w 0 copper west/works/15 west/works/16
+w 0 copper west/works/16 west/works/17
+w 0 copper west/works/17 west/works/18
+e returnLine/1 inserter -88,72
+e returnLine/2 small-electric-pole -87,73
+e returnLine/3 transport-belt -88,73 S
+e returnLine/4 transport-belt -88,74 S
+e returnLine/5 transport-belt -88,75 S
+e returnLine/6 transport-belt -88,76 S
+e returnLine/7 transport-belt -88,77 E
+e returnLine/8 transport-belt -87,77 E
+e returnLine/9 transport-belt -86,77 E
+e returnLine/10 transport-belt -85,77 E
+e returnLine/11 transport-belt -84,77 E
+e returnLine/12 transport-belt -83,77 E
+e returnLine/13 transport-belt -82,77 E
+e returnLine/14 transport-belt -81,77 E
+e returnLine/15 transport-belt -80,77 E
+e returnLine/16 transport-belt -79,77 E
+e returnLine/17 transport-belt -78,77 E
+e returnLine/18 transport-belt -77,77 E
+e returnLine/19 transport-belt -76,77 E
+e returnLine/20 transport-belt -75,77 E
+e returnLine/21 transport-belt -74,77 E
+e returnLine/22 transport-belt -73,77 E
+e returnLine/23 transport-belt -72,77 E
+e returnLine/24 transport-belt -71,77 E
+e returnLine/25 transport-belt -70,77 E
+e returnLine/26 transport-belt -69,77 E
+e returnLine/27 transport-belt -68,77 E
+e returnLine/28 transport-belt -67,77 E
+e returnLine/29 transport-belt -66,77 E
+e returnLine/30 transport-belt -65,77 E
+e returnLine/31 transport-belt -64,77 E
+e returnLine/32 transport-belt -63,77 E
+e returnLine/33 transport-belt -62,77 E
+e returnLine/34 transport-belt -61,77 E
+e returnLine/35 transport-belt -60,77 E
+e returnLine/36 transport-belt -59,77 E
+e returnLine/37 transport-belt -58,77 E
+e returnLine/38 transport-belt -57,77 E
+e returnLine/39 transport-belt -56,77
+e returnLine/40 transport-belt -56,76
+e returnLine/41 transport-belt -56,75
+e returnLine/42 transport-belt -56,74
+e returnLine/43 transport-belt -56,73
+e returnLine/44 transport-belt -56,72
+e returnLine/45 transport-belt -56,71
+e returnLine/46 transport-belt -56,70
+e returnLine/47 transport-belt -56,69
+e west/gears/m/m assembling-machine-1 -60,66 recipe=iron-gear-wheel
+e west/press/m/m assembling-machine-1 -56,66 recipe=roboport
+e west/works/1 inserter -63,60 W
+e west/works/2 transport-belt -62,60 S
+e west/works/3 transport-belt -62,61 W
+e west/works/4 transport-belt -63,61 S
+e west/works/5 transport-belt -63,62 S
+e west/works/6 transport-belt -63,63 S
+e west/works/7 transport-belt -63,64 S
+e west/works/8 transport-belt -63,65 S
+e west/works/9 transport-belt -63,66 S
+e west/works/10 inserter -62,66 W
+e west/works/11 inserter -58,66 W
+e west/works/12 inserter -56,68 S
+e west/works/13 long-handed-inserter -57,63 S
+e west/works/14 storage-chest -57,61 bar=1
+e west/works/15 small-electric-pole -63,59
+e west/works/16 small-electric-pole -62,64
+e west/works/17 small-electric-pole -58,64
+e west/works/18 small-electric-pole -58,68

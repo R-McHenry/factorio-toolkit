@@ -1,4 +1,5 @@
 """Starter plate diversions and a direct advanced-circuit line for roboports."""
+from kw_shopreach import transfer_start
 from collections import Counter,defaultdict
 from pathlib import Path
 from math import dist
@@ -88,7 +89,7 @@ shop = PortChips @(39,-27)
     def north(x,y):
         t.put(UG,x,y,'N ug=in')
         t.put(UG,x,y-5,'N ug=out')
-    for y in (54,48,42):north(96,y)
+    transfer_start(t)
     t.col(96,34,36,'N')
     t.row(96,96,33)
     t.col(97,30,33,'N')

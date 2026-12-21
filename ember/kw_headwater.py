@@ -2,6 +2,7 @@
 
 Run from ember with PYTHONPATH=C:/fk. --build regenerates the four FK stamps.
 """
+from kw_shopreach import REACH
 from collections import defaultdict
 from math import dist
 from pathlib import Path
@@ -128,7 +129,7 @@ def check(build=False):
             assert any(max(abs(i-a),abs(j-b))<=2 for i,j in early.cells(cat,e)
                        for a,b in live), ('power',early.xy(e),n)
     for chain in [[(-14,-23),(22,-72),(22,-121),(22,-170)],
-                  [(54,0),(98,40),(148,18),(198,3),(248,-23)]]:
+                  [(54,0),REACH,(148,18),(198,3),(248,-23)]]:
         for (i,j),(a,b) in zip(chain,chain[1:]):
             assert (a,b) in relays and max(abs(i-a),abs(j-b))<=50,('relay',a,b)
     print('Power and relay chains reach both pits, both mills and the arm shop.')

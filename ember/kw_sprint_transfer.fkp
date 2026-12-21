@@ -2,54 +2,55 @@ fkp 3 kw_sprint_transfer
 inst parts literal origin 0,0 rot 0
 e parts/1 long-handed-inserter 96,56 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e parts/2 underground-belt 96,54 ug=in
-e parts/3 underground-belt 96,49 ug=out
-e parts/4 underground-belt 96,48 ug=in
-e parts/5 underground-belt 96,43 ug=out
-e parts/6 underground-belt 96,42 ug=in
-e parts/7 underground-belt 96,37 ug=out
-e parts/8 transport-belt 96,34
-e parts/9 transport-belt 96,35
-e parts/10 transport-belt 96,36
-e parts/11 transport-belt 96,33 E
-e parts/12 transport-belt 97,30
-e parts/13 transport-belt 97,31
-e parts/14 transport-belt 97,32
-e parts/15 transport-belt 97,33
-e parts/16 underground-belt 97,29 ug=in
-e parts/17 underground-belt 97,24 ug=out
-e parts/18 transport-belt 97,23 W
-e parts/19 transport-belt 96,23
-e parts/20 underground-belt 96,22 ug=in
-e parts/21 underground-belt 96,17 ug=out
-e parts/22 underground-belt 96,16 ug=in
-e parts/23 underground-belt 96,11 ug=out
-e parts/24 underground-belt 96,10 ug=in
-e parts/25 underground-belt 96,5 ug=out
-e parts/26 underground-belt 96,4 ug=in
-e parts/27 underground-belt 96,-1 ug=out
-e parts/28 underground-belt 96,-2 ug=in
-e parts/29 underground-belt 96,-7 ug=out
-e parts/30 underground-belt 96,-8 ug=in
-e parts/31 underground-belt 96,-13 ug=out
-e parts/32 underground-belt 96,-14 ug=in
-e parts/33 underground-belt 96,-19 ug=out
-e parts/34 underground-belt 96,-20 ug=in
-e parts/35 underground-belt 96,-25 ug=out
-e parts/36 transport-belt 96,-29
-e parts/37 transport-belt 96,-28
-e parts/38 transport-belt 96,-27
-e parts/39 transport-belt 96,-26
-e parts/40 transport-belt 96,-30 W
-e parts/41 underground-belt 95,-30 W ug=in
-e parts/42 underground-belt 90,-30 W ug=out
-e parts/43 underground-belt 89,-30 W ug=in
-e parts/44 underground-belt 84,-30 W ug=out
-e parts/45 underground-belt 83,-30 W ug=in
-e parts/46 underground-belt 78,-30 W ug=out
-e parts/47 underground-belt 77,-30 W ug=in
-e parts/48 underground-belt 72,-30 W ug=out
-e parts/49 underground-belt 71,-30 W ug=in
-e parts/50 underground-belt 66,-30 W ug=out
-e parts/51 underground-belt 65,-30 W ug=in
-e parts/52 underground-belt 60,-30 W ug=out
-e parts/53 transport-belt 59,-30 W
+e parts/3 underground-belt 96,50 ug=out
+e parts/4 underground-belt 96,49 ug=in
+e parts/5 underground-belt 96,44 ug=out
+e parts/6 transport-belt 96,43
+e parts/7 underground-belt 96,42 ug=in
+e parts/8 underground-belt 96,37 ug=out
+e parts/9 transport-belt 96,34
+e parts/10 transport-belt 96,35
+e parts/11 transport-belt 96,36
+e parts/12 transport-belt 96,33 E
+e parts/13 transport-belt 97,30
+e parts/14 transport-belt 97,31
+e parts/15 transport-belt 97,32
+e parts/16 transport-belt 97,33
+e parts/17 underground-belt 97,29 ug=in
+e parts/18 underground-belt 97,24 ug=out
+e parts/19 transport-belt 97,23 W
+e parts/20 transport-belt 96,23
+e parts/21 underground-belt 96,22 ug=in
+e parts/22 underground-belt 96,17 ug=out
+e parts/23 underground-belt 96,16 ug=in
+e parts/24 underground-belt 96,11 ug=out
+e parts/25 underground-belt 96,10 ug=in
+e parts/26 underground-belt 96,5 ug=out
+e parts/27 underground-belt 96,4 ug=in
+e parts/28 underground-belt 96,-1 ug=out
+e parts/29 underground-belt 96,-2 ug=in
+e parts/30 underground-belt 96,-7 ug=out
+e parts/31 underground-belt 96,-8 ug=in
+e parts/32 underground-belt 96,-13 ug=out
+e parts/33 underground-belt 96,-14 ug=in
+e parts/34 underground-belt 96,-19 ug=out
+e parts/35 underground-belt 96,-20 ug=in
+e parts/36 underground-belt 96,-25 ug=out
+e parts/37 transport-belt 96,-29
+e parts/38 transport-belt 96,-28
+e parts/39 transport-belt 96,-27
+e parts/40 transport-belt 96,-26
+e parts/41 transport-belt 96,-30 W
+e parts/42 underground-belt 95,-30 W ug=in
+e parts/43 underground-belt 90,-30 W ug=out
+e parts/44 underground-belt 89,-30 W ug=in
+e parts/45 underground-belt 84,-30 W ug=out
+e parts/46 underground-belt 83,-30 W ug=in
+e parts/47 underground-belt 78,-30 W ug=out
+e parts/48 underground-belt 77,-30 W ug=in
+e parts/49 underground-belt 72,-30 W ug=out
+e parts/50 underground-belt 71,-30 W ug=in
+e parts/51 underground-belt 66,-30 W ug=out
+e parts/52 underground-belt 65,-30 W ug=in
+e parts/53 underground-belt 60,-30 W ug=out
+e parts/54 transport-belt 59,-30 W

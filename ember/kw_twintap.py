@@ -66,7 +66,7 @@ def check():
     def hand(q,source,target):
         name,d,_ = shared[q]
         dx,dy = STEP[d]
-        reach = {L:2, I:1}[name]
+        reach = {L:2, I:1, 'fast-inserter':1}[name]
         x,y = q
         assert (x+reach*dx,y+reach*dy)==source and source in shared
         assert (x-reach*dx,y-reach*dy)==target and target in shared

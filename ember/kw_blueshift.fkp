@@ -1,0 +1,6 @@
+fkp 3 kw_blueshift
+inst boost module origin -48,8 rot 0 box 0,0,1,1
+inst boost/tap literal origin -48,8 rot 0
+e boost/tap/1 inserter -48,8 W
+e boost/tap/2 transport-belt -47,8
+e boost/tap/3 small-electric-pole -47,9

@@ -99,9 +99,9 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
-    'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
-    'Power and robots':'prime driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
-    'Construction':'portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
+    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
+    'Power and robots':'prime campusWorkers campusHaulers upperCopper hiveFuel driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
+    'Construction':'pitCrew portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
     'Relay inputs':'steelLift steamIron redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
@@ -185,7 +185,7 @@ def fronts(stem,end=None):
     source=record(stem,'.plan')
     if source.exists():
         planned=set(re.findall(r'^  (\w+): paste ',source.read_text(encoding='utf8'),re.M))
-        critical=('westQuarry westDig westMix westRow relaySteel portWorks machineFeed '
+        critical=('westRelay westQuarry westRoad westBooster westPort hiveFuel upperCopper westDig westMix westRow relaySteel portWorks machineFeed '
                   'armWing armSpan beltMill pressOre speedway bank robotBoards foundryArms '
                   'westBelts westTunnels steelLift').split()
         waiting=[t for t in critical if t in planned and t not in submitted]
@@ -320,7 +320,16 @@ def main():
         with local.open('x',encoding='utf8',newline='\n') as f:f.write(source)
         k.install()
         try:
-            code=k.field.main(['sim','play',str(local),'--folder',str(BASE),'--new-record','--record',args.play])
+            # Large surveys can take longer than FK's ten-second transport
+            # timeout. Extend only this private run. Keep the game clock intact.
+            from fk.game.server import Server
+            from unittest.mock import patch
+            start=Server.start
+            def start_field(server, **options):
+                options.setdefault('rcon_timeout',60.0)
+                return start(server,**options)
+            with patch.object(Server,'start',start_field):
+                code=k.field.main(['sim','play',str(local),'--folder',str(BASE),'--new-record','--record',args.play])
         finally:
             if not path.exists():local.rename(path)
         if not record(args.play,'.jsonl').exists():return code or 1

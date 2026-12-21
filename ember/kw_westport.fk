@@ -1,0 +1,12 @@
+import Assembler from "machines.fk"
+
+module RelayPress box (-7,-7) (1,2) {
+  gears = Assembler<entity=assembling-machine-1,recipe=iron-gear-wheel> @(-4,0)
+  press = Assembler<entity=assembling-machine-1,recipe=roboport> @(0,0)
+  works = Literal<file="kw_westport.ent"> @(0,0)
+  port plates: in iron-plate @(-7,-6,w)
+  port metal: in steel-plate @(0,2,s)
+}
+
+west = RelayPress @(-56,66)
+returnLine = Literal<file="kw_westport_steel.ent"> @(-88,72)

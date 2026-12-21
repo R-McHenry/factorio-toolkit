@@ -4,9 +4,30 @@
 
 ## District deployment from 1h30
 
-The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) so both port presses can get red circuits.
+The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses.
 
-### Parallel foundries at 1h50
+### Construction supply first
+
+The first recovered port serves red circuits. The second moves from (−33,34) to (−56,41). The first new port at (−106,47) covers the west pit. Moving the eastern relay seven tiles south to (98,47) links it directly to the shop at (88,97). The [iron crossing](kw_shopreach.py) needs one extra belt. The [orders](kilnway-open.plan) let the western mine and paired mill start while the red pickup is being installed. Both western machine shop power feeds go in at 95m.
+
+**Short check from 1h30.** The `kw_supplyfirst105b` play reached **1h45**. All 2,656 submitted sites matching the current plan were accepted. FK confirmed 2,013 by stamp completion or a survey. No placement, wiring or other actions were refused. The main grid sampled 100% at the end. Totals below count production since 1h30. The builder column counts deployed robots at the end.
+
+| At 1h45 | Builders | AM2s | Drills | Belts | Inserters | Steel | Roboports |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Earlier parallel foundries | 127 | 8 | 13 | 1,408 | 513 | 286 | 2 |
+| Western quarry and robot supply | 132 | 8 | 28 | 1,546 | 347 | 280 | 2 |
+| Direct workshop supply | 126 | 0 | 21 | 1,342 | 328 | 188 | 1 |
+| Fast inserter allocation | 139 | 20 | 21 | 1,392 | 237 | 175 | 1 |
+
+At 1h44m55s the new western port was powered, six of twenty drills were installed, and the paired mill had 86 of 127 parts. Western iron had 144 of 228, western steel 91 of 127 and the first port shop 14 of 20. The eastern wing order went out at 1h38m10s. Its relay was a ghost and all 96 sites still awaited construction. The AM2 loader at (3,0) and the cable transfer at (−10,41) had both arrived. The starter arm press held four finished inserters. Its belt was full, with the final pickup at (−9,43) missing.
+
+**Full deployment check.** The earlier `kw_fullpower140` play released the outer districts at 2h10. Its last complete interval at **2h13** recorded 200 builders, 4,436 new belts, 1,319 inserters, 56 drills, 17 AM2s, 204 electric motors, 158 frames, six roboports and 142 blue packs. The connection timed out at 2h13m45s. Through the last interval, 22,606 current sites had been accepted and 4,524 confirmed. The run had 17,954 open ghosts, including 14,103 jobs outside construction range. All 12 purple and all 12 yellow assemblers appeared as ghosts.
+
+At 2h11m50s all 228 parts of western iron and 126 of 127 parts of western steel stood. Twenty-three iron and six steel furnaces were working. Fifteen drills were installed. Both the first port shop and the eight-pair mill stood complete. The third port shop lacked one storage chest. The eastern arm wing had 89 of 96 parts, missing six AM2s and one chest. Six dry turbines and two dry heat exchangers coincided with 18 underground pipes waiting in the assembler. The last sampled main-grid satisfaction was 100% after a drop to 30% at 2h12.
+
+**Changes after the measurements.** The [last supply order](kw_districts.py) now gives circuits, engines, the second mill and blue science their own 1,855 placements ahead of the other 14,848. The revised release conditions passed FK checks. Thirteen rejected iron pickups from the earlier play belonged to a bank that had yet to be ordered. The new schedule uses the independent bank and shared stock. The [pipe order](kw_waterfirst.py) now delivers 30 pipes and 15 plates to the underground press. Robots can also collect finished inserters directly during the shortage. These last deliveries need a field check.
+
+### Earlier parallel foundries at 1h50
 
 The `kw_openworks110` play began at **steady50_ninety**. It released the port shop at 1h33, west mine at 1h34m40s, both western rows at 1h35 and the inserter wing at 1h37m55s. The last complete survey at 1h49m55s showed 221/228 west iron parts, 125/127 west steel parts, 17/20 port workshop parts and 88/96 inserter wing parts. The western belt, underground, machine and fuel shops and the steel feed to the engines were fully placed. All six inserter wing assemblers were still ghosts. Both (−81,47) and (98,40) had power. The port at (−130,54) was a ghost and the west mine still needed all 20 drills.
 
@@ -26,7 +47,7 @@ Production counts cover the 20 minutes since 1h30. All 127 builders were busy at
 
 ### Construction supply and ship hardware
 
-The [first order](kw_districts.py) includes the bridge port at (127,88). Its links to (98,40) and (88,97) span at most 48 tiles per axis. Western iron, the inserter wing, the paired steel mill and the western steel row can build together. The [engine feed](kw_researchdrive.py) uses a long arm and 45 ordinary belts to supply ten engine assemblers. The previous route waited on four undergrounds.
+The [first order](kw_districts.py) includes the bridge port at (127,88). The arm shop can also connect directly to (98,47) across a 50-tile span. Western iron, the inserter wing, the paired steel mill and the western steel row can build together. The [engine feed](kw_researchdrive.py) uses a long arm and 45 ordinary belts to supply ten engine assemblers. The previous route waited on four undergrounds.
 
 The [robot expansion](kw_swarmdrive.py) adds one battery plant, one electric motor assembler and two frame machines. Given the inputs, the line can make 13.5 frames per minute, up from 7.5. The [eastern foundation shop](kw_orbitpush.py) adds four presses and two local cable machines. Seven presses can manufacture the 668 foundations for the starter pack and ship in 21.2 minutes. The four new presses alone need up to 360 steel and 180 copper per minute. These are supplied-machine calculations.
 
@@ -149,7 +170,7 @@ Both replays recorded zero paste and wire findings and zero enemy losses. The fi
 * The [mine split](kw_infill.py) reserves 12 drill positions for later. All mine transport and electrical connections remain in their original groups. The [fuel bridge](kw_westmill_bridge.fk) moves coal over the ore belt with one long arm, saving four underground ends.
 * [Four belts](kw_steelstart.fk) take pit coal directly through the starter. The east branch retains its pickup. The west tap keeps its yellow arm so the starter steel and gear feeds keep receiving fuel.
 * The [chest press](kw_boxstart_cases.fk) takes steel from the furnace lane while fewer than three chest blanks are available. The [western pickup](kw_boxstart_west.fk) feeds iron into the machine shop, which makes its own wire, boards and gears and exports both machine tiers through the existing bin. The spent-cell provider now collects iron next to the starter workshop.
-* Both bus ore lines follow the third port, western quarry coverage and 78 new furnaces, by 109m. Power, the main shop and lab feed follow 1,650 additional belts and a built arm span and western mix, by 121m. The remaining bus waits for 3,000 additional belts and ten roboports or 130m. The [operating notes](KILNWAY.md) give the opening production totals and prerequisites.
+* Both bus ore lines follow the third port, western quarry coverage and 78 new furnaces, by 109m. Power, the main shop and lab feed follow 1,650 additional belts and a built arm span and western mix, by 121m. The next order releases circuits, engines and the second mill by 126m. The remaining bus follows 3,000 additional belts and ten roboports or 135m. The [operating notes](KILNWAY.md) give the opening production totals and prerequisites.
 
 ### Drill priority at 1h45
 

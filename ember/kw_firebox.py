@@ -4,6 +4,7 @@ The first stamp completes the seven-drill quarry with three short belts.
 The next stamp takes surplus brick toward the furnace press. The remaining
 rail and science feeds can follow on the same route. Run with --check or --plan in ember.
 """
+from kw_shopreach import REACH
 from collections import Counter
 import json
 import re
@@ -19,7 +20,7 @@ TRANSFER='kw_firebox_transfer'
 LATE='kw_firebox_tail'
 PRESS='kw_firebox_press'
 TIES=[((64,-14),(69,-18)),((87,72),(83,72)),((103,64),(106,67))]
-STARTS=[(54,0),(98,40),(127,88),SHOP_PORT]
+STARTS=[(54,0),REACH,(127,88),SHOP_PORT]
 
 
 def plan():

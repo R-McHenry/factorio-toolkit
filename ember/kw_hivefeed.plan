@@ -1,0 +1,18 @@
+# The starter tank takes the first 25,000 light oil. Turn the excess into fuel.
+[
+  when made chemical-plant >= 8 or time >= 112m
+  hiveFuel: paste kw_hivefeed.fkp @0,0 ghosts strict
+  wire @-20,-17 small-electric-pole @-22,-21 small-electric-pole copper
+]
+# Feed the tank press directly if the starter requester is waiting for iron.
+on hiveIron repeat 45s when time >= 91m05s and made storage-tank < 3 do (
+  carry iron-plate 20 in @4,2 --slot 0
+  carry steel-plate 5 in @4,2 --slot 1
+)
+# The arm normally removes this tank. A construction pickup covers a blocked exit.
+on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-tank >= 3 and ghosts storage-tank >= 1 do carry storage-tank 1 out @4,2
+# Leave the first four frame presses on their requester. If deliveries stall,
+# feed one press directly from the electric motor bins.
+on hiveFrame repeat 60s when time >= 97m and have electric-engine-unit >= 4 and flow flying-robot-frame < 0.05/s and (robots construction < 800 or robots logistic < 500) do carry electric-engine-unit 4 in @-19,-2 --slot 3
+# Keep the eastern motor running even if its output chest is still a ghost.
+on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and have electric-engine-unit < 12 do carry electric-engine-unit 4 out @-17,-18
