@@ -1,0 +1,6 @@
+fkp 3 kw_lakeside_concrete
+inst stock module origin 279,115 rot 0 box -1,0,0,2
+inst stock/tap literal origin 279,115 rot 0
+e stock/tap/1 long-handed-inserter 279,115
+e stock/tap/2 storage-chest 279,117 bar=1
+e stock/tap/3 small-electric-pole 278,115

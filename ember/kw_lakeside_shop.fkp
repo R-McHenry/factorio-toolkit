@@ -1,0 +1,14 @@
+fkp 3 kw_lakeside_shop
+inst shop module origin 451,65 rot 0 box -3,-6,6,2
+inst shop/work literal origin 451,65 rot 0
+w 0 copper shop/work/2 shop/work/3
+w 0 copper shop/work/3 shop/work/8
+w 0 copper shop/work/7 shop/work/8
+e shop/work/1 roboport 451,65
+e shop/work/2 small-electric-pole 448,61
+e shop/work/3 small-electric-pole 448,67
+e shop/work/4 assembling-machine-2 456,60 recipe=nuclear-reactor
+e shop/work/5 inserter 454,60 E
+e shop/work/6 storage-chest 453,60 bar=1
+e shop/work/7 small-electric-pole 454,62
+e shop/work/8 small-electric-pole 452,67

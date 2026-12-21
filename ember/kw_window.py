@@ -1,4 +1,4 @@
-"""Compare common game ticks or run an observation from the single Kilnway plan.
+"""Compare common game ticks or run an observation from Kilnway.
 
   python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132
   python -B kw_window.py --play kw_next --end 127
@@ -10,10 +10,10 @@ BASE=Path('../.game/ember')
 ITEMS=('iron-plate steel-plate copper-plate stone stone-brick stone-furnace transport-belt underground-belt splitter '
     'inserter long-handed-inserter fast-inserter assembling-machine-1 assembling-machine-2 '
     'storage-chest small-electric-pole roboport construction-robot electric-mining-drill steel-furnace pipe pipe-to-ground '
-    'steam-engine boiler gun-turret firearm-magazine steel-chest chemical-plant logistic-robot military-science-pack explosives land-mine electronic-circuit advanced-circuit battery '
+    'steam-engine boiler gun-turret firearm-magazine steel-chest chemical-plant storage-tank piercing-rounds-magazine logistic-robot military-science-pack explosives land-mine electronic-circuit advanced-circuit battery '
     'automation-science-pack logistic-science-pack chemical-science-pack production-science-pack '
     'utility-science-pack space-science-pack processing-unit low-density-structure rocket-fuel '
-    'uranium-ore uranium-fuel-cell rocket-part').split()
+    'uranium-ore uranium-fuel-cell heat-exchanger steam-turbine nuclear-reactor rocket-part').split()
 
 
 def record(stem,ext):
@@ -94,13 +94,15 @@ def report(series,start=None,end=None):
 # Group the actual orders from each record, including older runs with a
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
+    'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving',
+    'Districts':'plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
     'Reinvestment':'starter study caseShop longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
     'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
     'Explosives':'gray grayHandling chargeTools blast blastStore charges chargeEast',
     'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
-    'Flight':'dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
+    'Flight':'flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
 }
 
 
@@ -117,10 +119,9 @@ def fronts(stem,end=None):
             if not at or (end and at>end*3600):continue
             tag=r.get('name')
             if r['row']=='action' and tag in wanted and r['words'].startswith('paste '):
-                # Strict stamps retain every intended tile. Ordinary construction
-                # records use pasted, which includes matching standing buildings.
+                # Count accepted sites only. A held paste still carries intentions.
                 delta=r.get('changed') or {}
-                pieces=delta.get('intended') or delta.get('pasted') or []
+                pieces=delta.get('pasted') or []
                 if pieces:stamps[tag]=[(tuple(q),n) for q,n,*_ in pieces]
             if r['row']!='view' or not r['words'].startswith('read '):continue
             box=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])
@@ -192,8 +193,8 @@ def workshop_gaps(stem,end=None):
             print(f'    {t/3600:6.2f}m  {pos:11} {n:22} '+', '.join(f'{k} x{q}' for k,q in qty.most_common()))
 
 
-def window(minutes):
-    source=Path('kilnway.plan').read_text(encoding='utf8')
+def window(minutes,planfile='kilnway-open.plan'):
+    source=Path(planfile).read_text(encoding='utf8')
     m=re.search(r'(?m)^end (\d+)m\s*\Z',source)
     if not m or not source.startswith('from steady50_ninety\n'):
         raise ValueError('Expected the continuous Kilnway campaign.')
@@ -213,13 +214,14 @@ def main():
     ap.add_argument('--end',type=int)
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
     ap.add_argument('--workshops',action='store_true',help='Show full outputs and unfilled ingredient deliveries with coordinates.')
+    ap.add_argument('--plan',choices=['kilnway.plan','kilnway-open.plan'],default='kilnway-open.plan')
     ap.add_argument('--play',metavar='NEW_RECORD')
     args=ap.parse_args()
     code=0
     if args.play:
         if not args.end:ap.error('Give the observation minute with --end.')
         import kw_looks as k
-        source=window(args.end)
+        source=window(args.end,args.plan)
         path=record(args.play,'.plan')
         if record(args.play,'.jsonl').exists() or path.exists():ap.error('Use a fresh record name.')
         # FK resolves every relative layout and Lua reference beside the plan.

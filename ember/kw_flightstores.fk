@@ -1,0 +1,4 @@
+module FlightStores box (0,0) (17,9) {
+  lines = Literal<file="kw_flightstores.ent"> @(0,0)
+}
+stores = FlightStores @(336,162)

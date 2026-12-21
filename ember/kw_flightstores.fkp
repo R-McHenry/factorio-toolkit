@@ -1,0 +1,57 @@
+fkp 3 kw_flightstores
+inst stores module origin 336,162 rot 0 box 0,0,17,9
+inst stores/lines literal origin 336,162 rot 0
+w 0 copper stores/lines/46 stores/lines/47
+w 0 copper stores/lines/47 stores/lines/48
+w 0 copper stores/lines/47 stores/lines/49
+w 0 copper stores/lines/49 stores/lines/50
+e stores/lines/1 transport-belt 336,162 E
+e stores/lines/2 transport-belt 337,162 E
+e stores/lines/3 transport-belt 338,162 E
+e stores/lines/4 transport-belt 339,162 E
+e stores/lines/5 transport-belt 340,162 E
+e stores/lines/6 transport-belt 341,162 E
+e stores/lines/7 transport-belt 342,162 E
+e stores/lines/8 transport-belt 343,162 E
+e stores/lines/9 transport-belt 344,162 E
+e stores/lines/10 transport-belt 345,162 E
+e stores/lines/11 transport-belt 346,162 E
+e stores/lines/12 transport-belt 347,162 E
+e stores/lines/13 transport-belt 348,162 E
+e stores/lines/14 transport-belt 349,162 E
+e stores/lines/15 transport-belt 350,162 E
+e stores/lines/16 transport-belt 351,162 E
+e stores/lines/17 transport-belt 352,162 E
+e stores/lines/18 transport-belt 336,169 E
+e stores/lines/19 transport-belt 337,169 E
+e stores/lines/20 transport-belt 338,169 E
+e stores/lines/21 transport-belt 339,169 E
+e stores/lines/22 transport-belt 340,169 E
+e stores/lines/23 transport-belt 341,169 E
+e stores/lines/24 transport-belt 342,169 E
+e stores/lines/25 transport-belt 343,169 E
+e stores/lines/26 transport-belt 344,169 E
+e stores/lines/27 transport-belt 345,169 E
+e stores/lines/28 transport-belt 346,169 E
+e stores/lines/29 transport-belt 347,169 E
+e stores/lines/30 assembling-machine-2 340,166 recipe=storage-tank
+e stores/lines/31 assembling-machine-2 346,166 recipe=piercing-rounds-magazine
+e stores/lines/32 assembling-machine-2 352,166 recipe=firearm-magazine
+e stores/lines/33 long-handed-inserter 340,164 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-tank","type":"item"}}'
+e stores/lines/34 inserter 340,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-tank","type":"item"}}'
+e stores/lines/35 inserter 342,166 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-tank","type":"item"}}'
+e stores/lines/36 storage-chest 343,166
+e stores/lines/37 inserter 344,166 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e stores/lines/38 long-handed-inserter 352,164 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e stores/lines/39 inserter 350,166 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e stores/lines/40 iron-chest 349,166 bar=1
+e stores/lines/41 inserter 348,166 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e stores/lines/42 inserter 346,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e stores/lines/43 inserter 345,171 S connect_to_logistic_network=true filters='[{"index":1,"name":"copper-plate"}]' logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' use_filters=true
+e stores/lines/44 iron-chest 345,170 bar=1
+e stores/lines/45 long-handed-inserter 345,168 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e stores/lines/46 small-electric-pole 338,166
+e stores/lines/47 small-electric-pole 343,165
+e stores/lines/48 small-electric-pole 344,170
+e stores/lines/49 small-electric-pole 349,165
+e stores/lines/50 small-electric-pole 353,164

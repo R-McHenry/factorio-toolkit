@@ -1,0 +1,3495 @@
+fkp 3 kw_district_advanced
+inst alloy module origin 0,0 rot 0
+inst alloy/east module origin 292,-36 rot 0 box 0,0,14,27
+inst alloy/east/lane literal origin 292,-36 rot 0
+inst alloy/east/press0 module origin 295,-31 rot 0 box -1,-1,1,1
+inst alloy/east/press0/m literal origin 295,-31 rot 0
+inst alloy/east/press1 module origin 295,-28 rot 0 box -1,-1,1,1
+inst alloy/east/press1/m literal origin 295,-28 rot 0
+inst alloy/east/press2 module origin 295,-25 rot 0 box -1,-1,1,1
+inst alloy/east/press2/m literal origin 295,-25 rot 0
+inst alloy/east/press3 module origin 295,-22 rot 0 box -1,-1,1,1
+inst alloy/east/press3/m literal origin 295,-22 rot 0
+inst alloy/east/press4 module origin 295,-19 rot 0 box -1,-1,1,1
+inst alloy/east/press4/m literal origin 295,-19 rot 0
+inst alloy/east/press5 module origin 295,-16 rot 0 box -1,-1,1,1
+inst alloy/east/press5/m literal origin 295,-16 rot 0
+inst alloy/east/press6 module origin 295,-13 rot 0 box -1,-1,1,1
+inst alloy/east/press6/m literal origin 295,-13 rot 0
+inst alloy/east/press7 module origin 295,-10 rot 0 box -1,-1,1,1
+inst alloy/east/press7/m literal origin 295,-10 rot 0
+inst alloy/east/press8 module origin 303,-31 rot 0 box -1,-1,1,1
+inst alloy/east/press8/m literal origin 303,-31 rot 0
+inst alloy/east/press9 module origin 303,-28 rot 0 box -1,-1,1,1
+inst alloy/east/press9/m literal origin 303,-28 rot 0
+inst alloy/east/press10 module origin 303,-25 rot 0 box -1,-1,1,1
+inst alloy/east/press10/m literal origin 303,-25 rot 0
+inst alloy/east/press11 module origin 303,-22 rot 0 box -1,-1,1,1
+inst alloy/east/press11/m literal origin 303,-22 rot 0
+inst alloy/east/press12 module origin 303,-19 rot 0 box -1,-1,1,1
+inst alloy/east/press12/m literal origin 303,-19 rot 0
+inst alloy/east/press13 module origin 303,-16 rot 0 box -1,-1,1,1
+inst alloy/east/press13/m literal origin 303,-16 rot 0
+inst alloy/east/press14 module origin 303,-13 rot 0 box -1,-1,1,1
+inst alloy/east/press14/m literal origin 303,-13 rot 0
+inst alloy/east/press15 module origin 303,-10 rot 0 box -1,-1,1,1
+inst alloy/east/press15/m literal origin 303,-10 rot 0
+inst alloy/east/stock module origin 299,-36 rot 0 box 0,0,0,0
+inst alloy/east/stock/m literal origin 299,-36 rot 0
+inst alloy/post literal origin 307,-20 rot 0
+inst alloy/west module origin 276,-36 rot 0 box 0,0,14,27
+inst alloy/west/lane literal origin 276,-36 rot 0
+inst alloy/west/press0 module origin 279,-31 rot 0 box -1,-1,1,1
+inst alloy/west/press0/m literal origin 279,-31 rot 0
+inst alloy/west/press1 module origin 279,-28 rot 0 box -1,-1,1,1
+inst alloy/west/press1/m literal origin 279,-28 rot 0
+inst alloy/west/press2 module origin 279,-25 rot 0 box -1,-1,1,1
+inst alloy/west/press2/m literal origin 279,-25 rot 0
+inst alloy/west/press3 module origin 279,-22 rot 0 box -1,-1,1,1
+inst alloy/west/press3/m literal origin 279,-22 rot 0
+inst alloy/west/press4 module origin 279,-19 rot 0 box -1,-1,1,1
+inst alloy/west/press4/m literal origin 279,-19 rot 0
+inst alloy/west/press5 module origin 279,-16 rot 0 box -1,-1,1,1
+inst alloy/west/press5/m literal origin 279,-16 rot 0
+inst alloy/west/press6 module origin 279,-13 rot 0 box -1,-1,1,1
+inst alloy/west/press6/m literal origin 279,-13 rot 0
+inst alloy/west/press7 module origin 279,-10 rot 0 box -1,-1,1,1
+inst alloy/west/press7/m literal origin 279,-10 rot 0
+inst alloy/west/press8 module origin 287,-31 rot 0 box -1,-1,1,1
+inst alloy/west/press8/m literal origin 287,-31 rot 0
+inst alloy/west/press9 module origin 287,-28 rot 0 box -1,-1,1,1
+inst alloy/west/press9/m literal origin 287,-28 rot 0
+inst alloy/west/press10 module origin 287,-25 rot 0 box -1,-1,1,1
+inst alloy/west/press10/m literal origin 287,-25 rot 0
+inst alloy/west/press11 module origin 287,-22 rot 0 box -1,-1,1,1
+inst alloy/west/press11/m literal origin 287,-22 rot 0
+inst alloy/west/press12 module origin 287,-19 rot 0 box -1,-1,1,1
+inst alloy/west/press12/m literal origin 287,-19 rot 0
+inst alloy/west/press13 module origin 287,-16 rot 0 box -1,-1,1,1
+inst alloy/west/press13/m literal origin 287,-16 rot 0
+inst alloy/west/press14 module origin 287,-13 rot 0 box -1,-1,1,1
+inst alloy/west/press14/m literal origin 287,-13 rot 0
+inst alloy/west/press15 module origin 287,-10 rot 0 box -1,-1,1,1
+inst alloy/west/press15/m literal origin 287,-10 rot 0
+inst alloy/west/stock module origin 283,-36 rot 0 box 0,0,0,0
+inst alloy/west/stock/m literal origin 283,-36 rot 0
+inst alloyCopper module origin 0,0 rot 0
+inst alloyCopper/parts literal origin 0,0 rot 0
+inst alloyRoutes module origin 0,0 rot 0
+inst alloyRoutes/parts literal origin 0,0 rot 0
+inst chipAcid module origin 0,0 rot 0
+inst chipAcid/parts literal origin 0,0 rot 0
+inst chips module origin 0,0 rot 0
+inst chips/parts literal origin 0,0 rot 0
+inst extraBlue module origin 0,0 rot 0
+inst extraBlue/processors module origin 270,14 rot 0 box -9,-1,4,57
+inst extraBlue/processors/line literal origin 270,14 rot 0
+inst extraRed module origin 0,0 rot 0
+inst extraRed/north module origin 238,24 rot 0 box -1,-42,28,25
+inst extraRed/north/line literal origin 238,24 rot 0
+inst gold module origin 0,0 rot 0
+inst gold/row module origin 236,122 rot 0 box 0,0,7,64
+inst gold/row/bench0 module origin 239,141 rot 0 box -1,-1,1,1
+inst gold/row/bench0/m literal origin 239,141 rot 0
+inst gold/row/bench1 module origin 239,145 rot 0 box -1,-1,1,1
+inst gold/row/bench1/m literal origin 239,145 rot 0
+inst gold/row/bench2 module origin 239,149 rot 0 box -1,-1,1,1
+inst gold/row/bench2/m literal origin 239,149 rot 0
+inst gold/row/bench3 module origin 239,153 rot 0 box -1,-1,1,1
+inst gold/row/bench3/m literal origin 239,153 rot 0
+inst gold/row/bench4 module origin 239,157 rot 0 box -1,-1,1,1
+inst gold/row/bench4/m literal origin 239,157 rot 0
+inst gold/row/bench5 module origin 239,161 rot 0 box -1,-1,1,1
+inst gold/row/bench5/m literal origin 239,161 rot 0
+inst gold/row/bench6 module origin 239,165 rot 0 box -1,-1,1,1
+inst gold/row/bench6/m literal origin 239,165 rot 0
+inst gold/row/bench7 module origin 239,169 rot 0 box -1,-1,1,1
+inst gold/row/bench7/m literal origin 239,169 rot 0
+inst gold/row/bench8 module origin 239,173 rot 0 box -1,-1,1,1
+inst gold/row/bench8/m literal origin 239,173 rot 0
+inst gold/row/bench9 module origin 239,177 rot 0 box -1,-1,1,1
+inst gold/row/bench9/m literal origin 239,177 rot 0
+inst gold/row/bench10 module origin 239,181 rot 0 box -1,-1,1,1
+inst gold/row/bench10/m literal origin 239,181 rot 0
+inst gold/row/bench11 module origin 239,185 rot 0 box -1,-1,1,1
+inst gold/row/bench11/m literal origin 239,185 rot 0
+inst gold/row/finished module origin 242,134 rot 0 box 0,0,0,0
+inst gold/row/finished/m literal origin 242,134 rot 0
+inst gold/row/line literal origin 236,122 rot 0
+inst productivityBank module origin 0,0 rot 0
+inst productivityBank/row module origin 256,75 rot 0 box 0,0,5,17
+inst productivityBank/row/line literal origin 256,75 rot 0
+inst productivityBank/row/p0 module origin 260,76 rot 0 box -1,-1,1,1
+inst productivityBank/row/p0/m literal origin 260,76 rot 0
+inst productivityBank/row/p1 module origin 260,79 rot 0 box -1,-1,1,1
+inst productivityBank/row/p1/m literal origin 260,79 rot 0
+inst productivityBank/row/p2 module origin 260,82 rot 0 box -1,-1,1,1
+inst productivityBank/row/p2/m literal origin 260,82 rot 0
+inst productivityBank/row/p3 module origin 260,85 rot 0 box -1,-1,1,1
+inst productivityBank/row/p3/m literal origin 260,85 rot 0
+inst productivityBank/row/p4 module origin 260,88 rot 0 box -1,-1,1,1
+inst productivityBank/row/p4/m literal origin 260,88 rot 0
+inst productivityBank/row/p5 module origin 260,91 rot 0 box -1,-1,1,1
+inst productivityBank/row/p5/m literal origin 260,91 rot 0
+inst productivityBank/tap literal origin 0,0 rot 0
+inst propellant module origin 0,0 rot 0
+inst propellant/parts literal origin 0,0 rot 0
+inst structures module origin 0,0 rot 0
+inst structures/row module origin 235,68 rot 0 box 0,0,8,25
+inst structures/row/bin module origin 243,68 rot 0 box 0,0,0,0
+inst structures/row/bin/m literal origin 243,68 rot 0
+inst structures/row/press0 module origin 239,71 rot 0 box -1,-1,1,1
+inst structures/row/press0/m literal origin 239,71 rot 0
+inst structures/row/press1 module origin 239,74 rot 0 box -1,-1,1,1
+inst structures/row/press1/m literal origin 239,74 rot 0
+inst structures/row/press2 module origin 239,77 rot 0 box -1,-1,1,1
+inst structures/row/press2/m literal origin 239,77 rot 0
+inst structures/row/press3 module origin 239,80 rot 0 box -1,-1,1,1
+inst structures/row/press3/m literal origin 239,80 rot 0
+inst structures/row/press4 module origin 239,83 rot 0 box -1,-1,1,1
+inst structures/row/press4/m literal origin 239,83 rot 0
+inst structures/row/press5 module origin 239,86 rot 0 box -1,-1,1,1
+inst structures/row/press5/m literal origin 239,86 rot 0
+inst structures/row/press6 module origin 239,89 rot 0 box -1,-1,1,1
+inst structures/row/press6/m literal origin 239,89 rot 0
+inst structures/row/press7 module origin 239,92 rot 0 box -1,-1,1,1
+inst structures/row/press7/m literal origin 239,92 rot 0
+inst structures/row/runs literal origin 235,68 rot 0
+inst violet module origin 0,0 rot 0
+inst violet/row module origin 244,105 rot 0 box 0,0,13,82
+inst violet/row/finished module origin 254,138 rot 0 box 0,0,0,0
+inst violet/row/finished/m literal origin 254,138 rot 0
+inst violet/row/kiln0 module origin 253,107 rot 0 box -1,-1,1,1
+inst violet/row/kiln0/m literal origin 253,107 rot 0
+inst violet/row/kiln1 module origin 253,110 rot 0 box -1,-1,1,1
+inst violet/row/kiln1/m literal origin 253,110 rot 0
+inst violet/row/kiln2 module origin 253,113 rot 0 box -1,-1,1,1
+inst violet/row/kiln2/m literal origin 253,113 rot 0
+inst violet/row/kiln3 module origin 253,116 rot 0 box -1,-1,1,1
+inst violet/row/kiln3/m literal origin 253,116 rot 0
+inst violet/row/line literal origin 244,105 rot 0
+inst violet/row/pack0 module origin 253,141 rot 0 box -1,-1,1,1
+inst violet/row/pack0/m literal origin 253,141 rot 0
+inst violet/row/pack1 module origin 253,145 rot 0 box -1,-1,1,1
+inst violet/row/pack1/m literal origin 253,145 rot 0
+inst violet/row/pack2 module origin 253,149 rot 0 box -1,-1,1,1
+inst violet/row/pack2/m literal origin 253,149 rot 0
+inst violet/row/pack3 module origin 253,153 rot 0 box -1,-1,1,1
+inst violet/row/pack3/m literal origin 253,153 rot 0
+inst violet/row/pack4 module origin 253,157 rot 0 box -1,-1,1,1
+inst violet/row/pack4/m literal origin 253,157 rot 0
+inst violet/row/pack5 module origin 253,161 rot 0 box -1,-1,1,1
+inst violet/row/pack5/m literal origin 253,161 rot 0
+inst violet/row/pack6 module origin 253,165 rot 0 box -1,-1,1,1
+inst violet/row/pack6/m literal origin 253,165 rot 0
+inst violet/row/pack7 module origin 253,169 rot 0 box -1,-1,1,1
+inst violet/row/pack7/m literal origin 253,169 rot 0
+inst violet/row/pack8 module origin 253,173 rot 0 box -1,-1,1,1
+inst violet/row/pack8/m literal origin 253,173 rot 0
+inst violet/row/pack9 module origin 253,177 rot 0 box -1,-1,1,1
+inst violet/row/pack9/m literal origin 253,177 rot 0
+inst violet/row/pack10 module origin 253,181 rot 0 box -1,-1,1,1
+inst violet/row/pack10/m literal origin 253,181 rot 0
+inst violet/row/pack11 module origin 253,185 rot 0 box -1,-1,1,1
+inst violet/row/pack11/m literal origin 253,185 rot 0
+inst violet/row/rail0 module origin 249,141 rot 0 box -1,-1,1,1
+inst violet/row/rail0/m literal origin 249,141 rot 0
+inst violet/row/rail1 module origin 249,145 rot 0 box -1,-1,1,1
+inst violet/row/rail1/m literal origin 249,145 rot 0
+inst violet/row/rail2 module origin 249,149 rot 0 box -1,-1,1,1
+inst violet/row/rail2/m literal origin 249,149 rot 0
+inst violet/row/rail3 module origin 249,153 rot 0 box -1,-1,1,1
+inst violet/row/rail3/m literal origin 249,153 rot 0
+inst violet/row/rail4 module origin 249,157 rot 0 box -1,-1,1,1
+inst violet/row/rail4/m literal origin 249,157 rot 0
+inst violet/row/rail5 module origin 249,161 rot 0 box -1,-1,1,1
+inst violet/row/rail5/m literal origin 249,161 rot 0
+inst violet/row/rail6 module origin 249,165 rot 0 box -1,-1,1,1
+inst violet/row/rail6/m literal origin 249,165 rot 0
+inst violet/row/rail7 module origin 249,169 rot 0 box -1,-1,1,1
+inst violet/row/rail7/m literal origin 249,169 rot 0
+inst violet/row/rail8 module origin 249,173 rot 0 box -1,-1,1,1
+inst violet/row/rail8/m literal origin 249,173 rot 0
+inst violet/row/rail9 module origin 249,177 rot 0 box -1,-1,1,1
+inst violet/row/rail9/m literal origin 249,177 rot 0
+inst violet/row/rail10 module origin 249,181 rot 0 box -1,-1,1,1
+inst violet/row/rail10/m literal origin 249,181 rot 0
+inst violet/row/rail11 module origin 249,185 rot 0 box -1,-1,1,1
+inst violet/row/rail11/m literal origin 249,185 rot 0
+inst violet/row/rod0 module origin 253,119 rot 0 box -1,-1,1,1
+inst violet/row/rod0/m literal origin 253,119 rot 0
+inst violet/row/rod1 module origin 253,123 rot 0 box -1,-1,1,1
+inst violet/row/rod1/m literal origin 253,123 rot 0
+inst violet/row/rod2 module origin 253,127 rot 0 box -1,-1,1,1
+inst violet/row/rod2/m literal origin 253,127 rot 0
+inst violetSupply module origin 0,0 rot 0
+inst violetSupply/parts literal origin 0,0 rot 0
+net alloy/east/east
+net alloy/east/metal
+net alloy/east/resin
+net alloy/east/shells
+net alloy/east/west
+net alloy/west/east
+net alloy/west/metal
+net alloy/west/resin
+net alloy/west/shells
+net alloy/west/west
+net gold/row/science
+net gold/row/usechips
+net gold/row/useframes
+net gold/row/usestructures
+net productivityBank/row/boards
+net productivityBank/row/circuits
+net structures/row/collect
+net structures/row/usecopper
+net structures/row/useresin
+net structures/row/usesteel
+net violet/row/direct0
+net violet/row/direct1
+net violet/row/direct2
+net violet/row/direct3
+net violet/row/direct4
+net violet/row/direct5
+net violet/row/direct6
+net violet/row/direct7
+net violet/row/direct8
+net violet/row/direct9
+net violet/row/direct10
+net violet/row/direct11
+net violet/row/furnaces
+net violet/row/science
+net violet/row/sticks
+net violet/row/usebrick
+net violet/row/usemodule
+net violet/row/useplate
+net violet/row/usered
+net violet/row/userock
+net violet/row/usesteel
+w 0 copper alloy/east/lane/130 alloy/east/lane/136
+w 0 copper alloy/east/lane/135 alloy/east/lane/136
+w 0 copper alloy/east/lane/135 alloy/east/lane/140
+w 0 copper alloy/east/lane/135 alloy/west/lane/176
+w 0 copper alloy/east/lane/136 alloy/east/lane/141
+w 0 copper alloy/east/lane/136 alloy/east/lane/175
+w 0 copper alloy/east/lane/140 alloy/east/lane/145
+w 0 copper alloy/east/lane/141 alloy/east/lane/146
+w 0 copper alloy/east/lane/145 alloy/east/lane/150
+w 0 copper alloy/east/lane/146 alloy/east/lane/151
+w 0 copper alloy/east/lane/150 alloy/east/lane/155
+w 0 copper alloy/east/lane/151 alloy/east/lane/156
+w 0 copper alloy/east/lane/155 alloy/east/lane/160
+w 0 copper alloy/east/lane/156 alloy/east/lane/161
+w 0 copper alloy/east/lane/160 alloy/east/lane/165
+w 0 copper alloy/east/lane/161 alloy/east/lane/166
+w 0 copper alloy/east/lane/165 alloy/east/lane/170
+w 0 copper alloy/east/lane/166 alloy/east/lane/171
+w 0 copper alloy/east/lane/175 alloy/east/lane/176
+w 0 copper alloy/east/lane/175 alloy/east/lane/180
+w 0 copper alloy/east/lane/176 alloy/east/lane/181
+w 0 copper alloy/east/lane/180 alloy/east/lane/185
+w 0 copper alloy/east/lane/181 alloy/east/lane/186
+w 0 copper alloy/east/lane/185 alloy/east/lane/190
+w 0 copper alloy/east/lane/186 alloy/east/lane/191
+w 0 copper alloy/east/lane/190 alloy/east/lane/195
+w 0 copper alloy/east/lane/191 alloy/post/1
+w 0 copper alloy/east/lane/195 alloy/east/lane/200
+w 0 copper alloy/east/lane/196 alloy/east/lane/201
+w 0 copper alloy/east/lane/196 alloy/post/1
+w 0 copper alloy/east/lane/200 alloy/east/lane/205
+w 0 copper alloy/east/lane/201 alloy/east/lane/206
+w 0 copper alloy/east/lane/205 alloy/east/lane/210
+w 0 copper alloy/east/lane/206 alloy/east/lane/211
+w 0 copper alloy/west/lane/130 alloy/west/lane/136
+w 0 copper alloy/west/lane/135 alloy/west/lane/136
+w 0 copper alloy/west/lane/135 alloy/west/lane/140
+w 0 copper alloy/west/lane/136 alloy/west/lane/141
+w 0 copper alloy/west/lane/136 alloy/west/lane/175
+w 0 copper alloy/west/lane/140 alloy/west/lane/145
+w 0 copper alloy/west/lane/141 alloy/west/lane/146
+w 0 copper alloy/west/lane/145 alloy/west/lane/150
+w 0 copper alloy/west/lane/146 alloy/west/lane/151
+w 0 copper alloy/west/lane/150 alloy/west/lane/155
+w 0 copper alloy/west/lane/151 alloy/west/lane/156
+w 0 copper alloy/west/lane/155 alloy/west/lane/160
+w 0 copper alloy/west/lane/156 alloy/west/lane/161
+w 0 copper alloy/west/lane/160 alloy/west/lane/165
+w 0 copper alloy/west/lane/161 alloy/west/lane/166
+w 0 copper alloy/west/lane/165 alloy/west/lane/170
+w 0 copper alloy/west/lane/166 alloy/west/lane/171
+w 0 copper alloy/west/lane/175 alloy/west/lane/176
+w 0 copper alloy/west/lane/175 alloy/west/lane/180
+w 0 copper alloy/west/lane/176 alloy/west/lane/181
+w 0 copper alloy/west/lane/180 alloy/west/lane/185
+w 0 copper alloy/west/lane/181 alloy/west/lane/186
+w 0 copper alloy/west/lane/185 alloy/west/lane/190
+w 0 copper alloy/west/lane/186 alloy/west/lane/191
+w 0 copper alloy/west/lane/190 alloy/west/lane/195
+w 0 copper alloy/west/lane/191 alloy/west/lane/196
+w 0 copper alloy/west/lane/195 alloy/west/lane/200
+w 0 copper alloy/west/lane/196 alloy/west/lane/201
+w 0 copper alloy/west/lane/200 alloy/west/lane/205
+w 0 copper alloy/west/lane/201 alloy/west/lane/206
+w 0 copper alloy/west/lane/205 alloy/west/lane/210
+w 0 copper alloy/west/lane/206 alloy/west/lane/211
+w 0 copper extraBlue/processors/line/132 extraBlue/processors/line/139
+w 0 copper extraBlue/processors/line/132 extraBlue/processors/line/140
+w 0 copper extraBlue/processors/line/132 extraRed/north/line/534
+w 0 copper extraBlue/processors/line/133 extraBlue/processors/line/140
+w 0 copper extraBlue/processors/line/139 extraBlue/processors/line/146
+w 0 copper extraBlue/processors/line/140 extraBlue/processors/line/147
+w 0 copper extraBlue/processors/line/146 extraBlue/processors/line/153
+w 0 copper extraBlue/processors/line/147 extraBlue/processors/line/154
+w 0 copper extraBlue/processors/line/153 extraBlue/processors/line/160
+w 0 copper extraBlue/processors/line/154 extraBlue/processors/line/161
+w 0 copper extraBlue/processors/line/160 extraBlue/processors/line/167
+w 0 copper extraBlue/processors/line/161 extraBlue/processors/line/168
+w 0 copper extraBlue/processors/line/167 extraBlue/processors/line/174
+w 0 copper extraBlue/processors/line/168 extraBlue/processors/line/175
+w 0 copper extraBlue/processors/line/174 extraBlue/processors/line/181
+w 0 copper extraBlue/processors/line/175 extraBlue/processors/line/182
+w 0 copper extraBlue/processors/line/181 extraBlue/processors/line/188
+w 0 copper extraBlue/processors/line/182 extraBlue/processors/line/189
+w 0 copper extraBlue/processors/line/188 extraBlue/processors/line/195
+w 0 copper extraBlue/processors/line/189 extraBlue/processors/line/196
+w 0 copper extraBlue/processors/line/195 extraBlue/processors/line/218
+w 0 copper extraBlue/processors/line/202 extraBlue/processors/line/209
+w 0 copper extraBlue/processors/line/202 extraBlue/processors/line/210
+w 0 copper extraBlue/processors/line/203 extraBlue/processors/line/210
+w 0 copper extraBlue/processors/line/203 extraBlue/processors/line/219
+w 0 copper extraBlue/processors/line/209 extraBlue/processors/line/216
+w 0 copper extraBlue/processors/line/210 extraBlue/processors/line/217
+w 0 copper extraBlue/processors/line/217 extraBlue/processors/line/220
+w 0 copper extraBlue/processors/line/218 extraBlue/processors/line/219
+w 0 copper extraRed/north/line/172 extraRed/north/line/173
+w 0 copper extraRed/north/line/172 extraRed/north/line/178
+w 0 copper extraRed/north/line/172 extraRed/north/line/323
+w 0 copper extraRed/north/line/173 extraRed/north/line/179
+w 0 copper extraRed/north/line/178 extraRed/north/line/221
+w 0 copper extraRed/north/line/178 extraRed/north/line/329
+w 0 copper extraRed/north/line/179 extraRed/north/line/222
+w 0 copper extraRed/north/line/221 extraRed/north/line/228
+w 0 copper extraRed/north/line/221 extraRed/north/line/372
+w 0 copper extraRed/north/line/222 extraRed/north/line/229
+w 0 copper extraRed/north/line/228 extraRed/north/line/235
+w 0 copper extraRed/north/line/228 extraRed/north/line/379
+w 0 copper extraRed/north/line/229 extraRed/north/line/236
+w 0 copper extraRed/north/line/235 extraRed/north/line/242
+w 0 copper extraRed/north/line/235 extraRed/north/line/386
+w 0 copper extraRed/north/line/236 extraRed/north/line/243
+w 0 copper extraRed/north/line/242 extraRed/north/line/249
+w 0 copper extraRed/north/line/242 extraRed/north/line/393
+w 0 copper extraRed/north/line/243 extraRed/north/line/250
+w 0 copper extraRed/north/line/249 extraRed/north/line/256
+w 0 copper extraRed/north/line/249 extraRed/north/line/400
+w 0 copper extraRed/north/line/250 extraRed/north/line/257
+w 0 copper extraRed/north/line/256 extraRed/north/line/263
+w 0 copper extraRed/north/line/256 extraRed/north/line/407
+w 0 copper extraRed/north/line/257 extraRed/north/line/264
+w 0 copper extraRed/north/line/263 extraRed/north/line/270
+w 0 copper extraRed/north/line/263 extraRed/north/line/414
+w 0 copper extraRed/north/line/264 extraRed/north/line/271
+w 0 copper extraRed/north/line/270 extraRed/north/line/277
+w 0 copper extraRed/north/line/270 extraRed/north/line/421
+w 0 copper extraRed/north/line/271 extraRed/north/line/278
+w 0 copper extraRed/north/line/277 extraRed/north/line/284
+w 0 copper extraRed/north/line/277 extraRed/north/line/428
+w 0 copper extraRed/north/line/278 extraRed/north/line/285
+w 0 copper extraRed/north/line/284 extraRed/north/line/435
+w 0 copper extraRed/north/line/285 extraRed/north/line/533
+w 0 copper extraRed/north/line/323 extraRed/north/line/324
+w 0 copper extraRed/north/line/324 extraRed/north/line/330
+w 0 copper extraRed/north/line/330 extraRed/north/line/373
+w 0 copper extraRed/north/line/373 extraRed/north/line/380
+w 0 copper extraRed/north/line/380 extraRed/north/line/387
+w 0 copper extraRed/north/line/387 extraRed/north/line/394
+w 0 copper extraRed/north/line/394 extraRed/north/line/401
+w 0 copper extraRed/north/line/401 extraRed/north/line/408
+w 0 copper extraRed/north/line/408 extraRed/north/line/415
+w 0 copper extraRed/north/line/415 extraRed/north/line/422
+w 0 copper extraRed/north/line/422 extraRed/north/line/429
+w 0 copper extraRed/north/line/422 extraRed/north/line/534
+w 0 copper extraRed/north/line/429 extraRed/north/line/436
+w 0 copper gold/row/line/163 gold/row/line/164
+w 0 copper gold/row/line/164 gold/row/line/165
+w 0 copper gold/row/line/165 gold/row/line/166
+w 0 copper gold/row/line/165 gold/row/line/170
+w 0 copper gold/row/line/170 gold/row/line/171
+w 0 copper gold/row/line/170 gold/row/line/175
+w 0 copper gold/row/line/171 gold/row/line/176
+w 0 copper gold/row/line/171 violet/row/line/348
+w 0 copper gold/row/line/175 gold/row/line/180
+w 0 copper gold/row/line/176 gold/row/line/181
+w 0 copper gold/row/line/180 gold/row/line/185
+w 0 copper gold/row/line/181 gold/row/line/186
+w 0 copper gold/row/line/185 gold/row/line/190
+w 0 copper gold/row/line/186 gold/row/line/191
+w 0 copper gold/row/line/190 gold/row/line/195
+w 0 copper gold/row/line/191 gold/row/line/196
+w 0 copper gold/row/line/195 gold/row/line/200
+w 0 copper gold/row/line/196 gold/row/line/201
+w 0 copper gold/row/line/200 gold/row/line/205
+w 0 copper gold/row/line/201 gold/row/line/206
+w 0 copper gold/row/line/205 gold/row/line/210
+w 0 copper gold/row/line/206 gold/row/line/211
+w 0 copper gold/row/line/210 gold/row/line/215
+w 0 copper gold/row/line/211 gold/row/line/216
+w 0 copper gold/row/line/215 gold/row/line/220
+w 0 copper gold/row/line/216 gold/row/line/221
+w 0 copper gold/row/line/220 gold/row/line/225
+w 0 copper gold/row/line/221 gold/row/line/226
+w 0 copper productivityBank/row/line/23 productivityBank/row/line/26
+w 0 copper productivityBank/row/line/26 productivityBank/row/line/29
+w 0 copper productivityBank/row/line/26 violetSupply/parts/175
+w 0 copper productivityBank/row/line/29 productivityBank/row/line/32
+w 0 copper productivityBank/row/line/32 productivityBank/row/line/35
+w 0 copper propellant/parts/74 propellant/parts/79
+w 0 copper propellant/parts/79 propellant/parts/84
+w 0 copper propellant/parts/84 propellant/parts/89
+w 0 copper propellant/parts/89 propellant/parts/93
+w 0 copper propellant/parts/93 propellant/parts/97
+w 0 copper propellant/parts/97 propellant/parts/175
+w 0 copper propellant/parts/148 propellant/parts/153
+w 0 copper propellant/parts/153 propellant/parts/158
+w 0 copper propellant/parts/158 propellant/parts/163
+w 0 copper propellant/parts/163 propellant/parts/167
+w 0 copper propellant/parts/167 propellant/parts/171
+w 0 copper propellant/parts/171 propellant/parts/176
+w 0 copper propellant/parts/174 propellant/parts/175
+w 0 copper propellant/parts/174 propellant/parts/176
+w 0 copper structures/row/runs/108 structures/row/runs/114
+w 0 copper structures/row/runs/108 structures/row/runs/115
+w 0 copper structures/row/runs/109 structures/row/runs/115
+w 0 copper structures/row/runs/114 structures/row/runs/120
+w 0 copper structures/row/runs/115 structures/row/runs/121
+w 0 copper structures/row/runs/120 structures/row/runs/126
+w 0 copper structures/row/runs/121 structures/row/runs/127
+w 0 copper structures/row/runs/126 structures/row/runs/132
+w 0 copper structures/row/runs/127 structures/row/runs/133
+w 0 copper structures/row/runs/132 structures/row/runs/138
+w 0 copper structures/row/runs/133 structures/row/runs/139
+w 0 copper structures/row/runs/138 structures/row/runs/144
+w 0 copper structures/row/runs/139 structures/row/runs/145
+w 0 copper structures/row/runs/144 structures/row/runs/150
+w 0 copper structures/row/runs/145 structures/row/runs/151
+w 0 copper violet/row/line/147 violet/row/line/148
+w 0 copper violet/row/line/148 violet/row/line/149
+w 0 copper violet/row/line/149 violet/row/line/150
+w 0 copper violet/row/line/150 violet/row/line/151
+w 0 copper violet/row/line/151 violet/row/line/152
+w 0 copper violet/row/line/152 violet/row/line/153
+w 0 copper violet/row/line/153 violet/row/line/154
+w 0 copper violet/row/line/154 violet/row/line/155
+w 0 copper violet/row/line/154 violet/row/line/156
+w 0 copper violet/row/line/155 violet/row/line/349
+w 0 copper violet/row/line/155 violet/row/line/450
+w 0 copper violet/row/line/155 violet/row/line/451
+w 0 copper violet/row/line/348 violet/row/line/349
+w 0 copper violet/row/line/348 violet/row/line/357
+w 0 copper violet/row/line/349 violet/row/line/350
+w 0 copper violet/row/line/349 violet/row/line/358
+w 0 copper violet/row/line/350 violet/row/line/359
+w 0 copper violet/row/line/357 violet/row/line/366
+w 0 copper violet/row/line/358 violet/row/line/367
+w 0 copper violet/row/line/359 violet/row/line/368
+w 0 copper violet/row/line/366 violet/row/line/375
+w 0 copper violet/row/line/367 violet/row/line/376
+w 0 copper violet/row/line/368 violet/row/line/377
+w 0 copper violet/row/line/375 violet/row/line/384
+w 0 copper violet/row/line/376 violet/row/line/385
+w 0 copper violet/row/line/377 violet/row/line/386
+w 0 copper violet/row/line/384 violet/row/line/393
+w 0 copper violet/row/line/385 violet/row/line/394
+w 0 copper violet/row/line/386 violet/row/line/395
+w 0 copper violet/row/line/393 violet/row/line/402
+w 0 copper violet/row/line/394 violet/row/line/403
+w 0 copper violet/row/line/395 violet/row/line/404
+w 0 copper violet/row/line/402 violet/row/line/411
+w 0 copper violet/row/line/403 violet/row/line/412
+w 0 copper violet/row/line/404 violet/row/line/413
+w 0 copper violet/row/line/411 violet/row/line/420
+w 0 copper violet/row/line/412 violet/row/line/421
+w 0 copper violet/row/line/413 violet/row/line/422
+w 0 copper violet/row/line/420 violet/row/line/429
+w 0 copper violet/row/line/421 violet/row/line/430
+w 0 copper violet/row/line/422 violet/row/line/431
+w 0 copper violet/row/line/429 violet/row/line/438
+w 0 copper violet/row/line/430 violet/row/line/439
+w 0 copper violet/row/line/431 violet/row/line/440
+w 0 copper violet/row/line/438 violet/row/line/447
+w 0 copper violet/row/line/439 violet/row/line/448
+w 0 copper violet/row/line/440 violet/row/line/449
+w 0 copper violetSupply/parts/175 violetSupply/parts/180
+w 0 copper violetSupply/parts/175 violetSupply/parts/181
+e alloy/east/lane/1 transport-belt 292,-36 S
+e alloy/east/lane/2 transport-belt 292,-35 S
+e alloy/east/lane/3 transport-belt 292,-34 S
+e alloy/east/lane/4 transport-belt 292,-33 S
+e alloy/east/lane/5 transport-belt 292,-32 S
+e alloy/east/lane/6 transport-belt 292,-31 S
+e alloy/east/lane/7 transport-belt 292,-30 S
+e alloy/east/lane/8 transport-belt 292,-29 S
+e alloy/east/lane/9 transport-belt 292,-28 S
+e alloy/east/lane/10 transport-belt 292,-27 S
+e alloy/east/lane/11 transport-belt 292,-26 S
+e alloy/east/lane/12 transport-belt 292,-25 S
+e alloy/east/lane/13 transport-belt 292,-24 S
+e alloy/east/lane/14 transport-belt 292,-23 S
+e alloy/east/lane/15 transport-belt 292,-22 S
+e alloy/east/lane/16 transport-belt 292,-21 S
+e alloy/east/lane/17 transport-belt 292,-20 S
+e alloy/east/lane/18 transport-belt 292,-19 S
+e alloy/east/lane/19 transport-belt 292,-18 S
+e alloy/east/lane/20 transport-belt 292,-17 S
+e alloy/east/lane/21 transport-belt 292,-16 S
+e alloy/east/lane/22 transport-belt 292,-15 S
+e alloy/east/lane/23 transport-belt 292,-14 S
+e alloy/east/lane/24 transport-belt 292,-13 S
+e alloy/east/lane/25 transport-belt 292,-12 S
+e alloy/east/lane/26 transport-belt 292,-11 S
+e alloy/east/lane/27 transport-belt 292,-10 S
+e alloy/east/lane/28 transport-belt 306,-36 S
+e alloy/east/lane/29 transport-belt 306,-35 S
+e alloy/east/lane/30 transport-belt 306,-34 S
+e alloy/east/lane/31 transport-belt 306,-33 S
+e alloy/east/lane/32 transport-belt 306,-32 S
+e alloy/east/lane/33 transport-belt 306,-31 S
+e alloy/east/lane/34 transport-belt 306,-30 S
+e alloy/east/lane/35 transport-belt 306,-29 S
+e alloy/east/lane/36 transport-belt 306,-28 S
+e alloy/east/lane/37 transport-belt 306,-27 S
+e alloy/east/lane/38 transport-belt 306,-26 S
+e alloy/east/lane/39 transport-belt 306,-25 S
+e alloy/east/lane/40 transport-belt 306,-24 S
+e alloy/east/lane/41 transport-belt 306,-23 S
+e alloy/east/lane/42 transport-belt 306,-22 S
+e alloy/east/lane/43 transport-belt 306,-21 S
+e alloy/east/lane/44 transport-belt 306,-20 S
+e alloy/east/lane/45 transport-belt 306,-19 S
+e alloy/east/lane/46 transport-belt 306,-18 S
+e alloy/east/lane/47 transport-belt 306,-17 S
+e alloy/east/lane/48 transport-belt 306,-16 S
+e alloy/east/lane/49 transport-belt 306,-15 S
+e alloy/east/lane/50 transport-belt 306,-14 S
+e alloy/east/lane/51 transport-belt 306,-13 S
+e alloy/east/lane/52 transport-belt 306,-12 S
+e alloy/east/lane/53 transport-belt 306,-11 S
+e alloy/east/lane/54 transport-belt 306,-10 S
+e alloy/east/lane/55 transport-belt 299,-32
+e alloy/east/lane/56 transport-belt 299,-31
+e alloy/east/lane/57 transport-belt 299,-30
+e alloy/east/lane/58 transport-belt 299,-29
+e alloy/east/lane/59 transport-belt 299,-28
+e alloy/east/lane/60 transport-belt 299,-27
+e alloy/east/lane/61 transport-belt 299,-26
+e alloy/east/lane/62 transport-belt 299,-25
+e alloy/east/lane/63 transport-belt 299,-24
+e alloy/east/lane/64 transport-belt 299,-23
+e alloy/east/lane/65 transport-belt 299,-22
+e alloy/east/lane/66 transport-belt 299,-21
+e alloy/east/lane/67 transport-belt 299,-20
+e alloy/east/lane/68 transport-belt 299,-19
+e alloy/east/lane/69 transport-belt 299,-18
+e alloy/east/lane/70 transport-belt 299,-17
+e alloy/east/lane/71 transport-belt 299,-16
+e alloy/east/lane/72 transport-belt 299,-15
+e alloy/east/lane/73 transport-belt 299,-14
+e alloy/east/lane/74 transport-belt 299,-13
+e alloy/east/lane/75 transport-belt 299,-12
+e alloy/east/lane/76 transport-belt 299,-11
+e alloy/east/lane/77 transport-belt 299,-10
+e alloy/east/lane/78 transport-belt 299,-9
+e alloy/east/lane/79 transport-belt 298,-33
+e alloy/east/lane/80 transport-belt 298,-32
+e alloy/east/lane/81 transport-belt 298,-31
+e alloy/east/lane/82 transport-belt 298,-30
+e alloy/east/lane/83 transport-belt 298,-29
+e alloy/east/lane/84 transport-belt 298,-28
+e alloy/east/lane/85 transport-belt 298,-27
+e alloy/east/lane/86 transport-belt 298,-26
+e alloy/east/lane/87 transport-belt 298,-25
+e alloy/east/lane/88 transport-belt 298,-24
+e alloy/east/lane/89 transport-belt 298,-23
+e alloy/east/lane/90 transport-belt 298,-22
+e alloy/east/lane/91 transport-belt 298,-21
+e alloy/east/lane/92 transport-belt 298,-20
+e alloy/east/lane/93 transport-belt 298,-19
+e alloy/east/lane/94 transport-belt 298,-18
+e alloy/east/lane/95 transport-belt 298,-17
+e alloy/east/lane/96 transport-belt 298,-16
+e alloy/east/lane/97 transport-belt 298,-15
+e alloy/east/lane/98 transport-belt 298,-14
+e alloy/east/lane/99 transport-belt 298,-13
+e alloy/east/lane/100 transport-belt 298,-12
+e alloy/east/lane/101 transport-belt 298,-11
+e alloy/east/lane/102 transport-belt 298,-10
+e alloy/east/lane/103 transport-belt 300,-33
+e alloy/east/lane/104 transport-belt 300,-32
+e alloy/east/lane/105 transport-belt 300,-31
+e alloy/east/lane/106 transport-belt 300,-30
+e alloy/east/lane/107 transport-belt 300,-29
+e alloy/east/lane/108 transport-belt 300,-28
+e alloy/east/lane/109 transport-belt 300,-27
+e alloy/east/lane/110 transport-belt 300,-26
+e alloy/east/lane/111 transport-belt 300,-25
+e alloy/east/lane/112 transport-belt 300,-24
+e alloy/east/lane/113 transport-belt 300,-23
+e alloy/east/lane/114 transport-belt 300,-22
+e alloy/east/lane/115 transport-belt 300,-21
+e alloy/east/lane/116 transport-belt 300,-20
+e alloy/east/lane/117 transport-belt 300,-19
+e alloy/east/lane/118 transport-belt 300,-18
+e alloy/east/lane/119 transport-belt 300,-17
+e alloy/east/lane/120 transport-belt 300,-16
+e alloy/east/lane/121 transport-belt 300,-15
+e alloy/east/lane/122 transport-belt 300,-14
+e alloy/east/lane/123 transport-belt 300,-13
+e alloy/east/lane/124 transport-belt 300,-12
+e alloy/east/lane/125 transport-belt 300,-11
+e alloy/east/lane/126 transport-belt 300,-10
+e alloy/east/lane/127 transport-belt 298,-34 E
+e alloy/east/lane/128 transport-belt 300,-34 W
+e alloy/east/lane/129 transport-belt 299,-34
+e alloy/east/lane/130 small-electric-pole 297,-34
+e alloy/east/lane/131 fast-inserter 299,-35 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e alloy/east/lane/132 fast-inserter 293,-31 W
+e alloy/east/lane/133 long-handed-inserter 297,-32 E
+e alloy/east/lane/134 inserter 297,-31 W
+e alloy/east/lane/135 small-electric-pole 293,-30
+e alloy/east/lane/136 small-electric-pole 297,-30
+e alloy/east/lane/137 fast-inserter 293,-28 W
+e alloy/east/lane/138 long-handed-inserter 297,-29 E
+e alloy/east/lane/139 inserter 297,-28 W
+e alloy/east/lane/140 small-electric-pole 293,-27
+e alloy/east/lane/141 small-electric-pole 297,-27
+e alloy/east/lane/142 fast-inserter 293,-25 W
+e alloy/east/lane/143 long-handed-inserter 297,-26 E
+e alloy/east/lane/144 inserter 297,-25 W
+e alloy/east/lane/145 small-electric-pole 293,-24
+e alloy/east/lane/146 small-electric-pole 297,-24
+e alloy/east/lane/147 fast-inserter 293,-22 W
+e alloy/east/lane/148 long-handed-inserter 297,-23 E
+e alloy/east/lane/149 inserter 297,-22 W
+e alloy/east/lane/150 small-electric-pole 293,-21
+e alloy/east/lane/151 small-electric-pole 297,-21
+e alloy/east/lane/152 fast-inserter 293,-19 W
+e alloy/east/lane/153 long-handed-inserter 297,-20 E
+e alloy/east/lane/154 inserter 297,-19 W
+e alloy/east/lane/155 small-electric-pole 293,-18
+e alloy/east/lane/156 small-electric-pole 297,-18
+e alloy/east/lane/157 fast-inserter 293,-16 W
+e alloy/east/lane/158 long-handed-inserter 297,-17 E
+e alloy/east/lane/159 inserter 297,-16 W
+e alloy/east/lane/160 small-electric-pole 293,-15
+e alloy/east/lane/161 small-electric-pole 297,-15
+e alloy/east/lane/162 fast-inserter 293,-13 W
+e alloy/east/lane/163 long-handed-inserter 297,-14 E
+e alloy/east/lane/164 inserter 297,-13 W
+e alloy/east/lane/165 small-electric-pole 293,-12
+e alloy/east/lane/166 small-electric-pole 297,-12
+e alloy/east/lane/167 fast-inserter 293,-10 W
+e alloy/east/lane/168 long-handed-inserter 297,-11 E
+e alloy/east/lane/169 inserter 297,-10 W
+e alloy/east/lane/170 small-electric-pole 293,-9
+e alloy/east/lane/171 small-electric-pole 297,-9
+e alloy/east/lane/172 fast-inserter 305,-31 E
+e alloy/east/lane/173 long-handed-inserter 301,-32 W
+e alloy/east/lane/174 inserter 301,-31 E
+e alloy/east/lane/175 small-electric-pole 301,-30
+e alloy/east/lane/176 small-electric-pole 305,-30
+e alloy/east/lane/177 fast-inserter 305,-28 E
+e alloy/east/lane/178 long-handed-inserter 301,-29 W
+e alloy/east/lane/179 inserter 301,-28 E
+e alloy/east/lane/180 small-electric-pole 301,-27
+e alloy/east/lane/181 small-electric-pole 305,-27
+e alloy/east/lane/182 fast-inserter 305,-25 E
+e alloy/east/lane/183 long-handed-inserter 301,-26 W
+e alloy/east/lane/184 inserter 301,-25 E
+e alloy/east/lane/185 small-electric-pole 301,-24
+e alloy/east/lane/186 small-electric-pole 305,-24
+e alloy/east/lane/187 fast-inserter 305,-22 E
+e alloy/east/lane/188 long-handed-inserter 301,-23 W
+e alloy/east/lane/189 inserter 301,-22 E
+e alloy/east/lane/190 small-electric-pole 301,-21
+e alloy/east/lane/191 small-electric-pole 305,-21
+e alloy/east/lane/192 fast-inserter 305,-19 E
+e alloy/east/lane/193 long-handed-inserter 301,-20 W
+e alloy/east/lane/194 inserter 301,-19 E
+e alloy/east/lane/195 small-electric-pole 301,-18
+e alloy/east/lane/196 small-electric-pole 305,-18
+e alloy/east/lane/197 fast-inserter 305,-16 E
+e alloy/east/lane/198 long-handed-inserter 301,-17 W
+e alloy/east/lane/199 inserter 301,-16 E
+e alloy/east/lane/200 small-electric-pole 301,-15
+e alloy/east/lane/201 small-electric-pole 305,-15
+e alloy/east/lane/202 fast-inserter 305,-13 E
+e alloy/east/lane/203 long-handed-inserter 301,-14 W
+e alloy/east/lane/204 inserter 301,-13 E
+e alloy/east/lane/205 small-electric-pole 301,-12
+e alloy/east/lane/206 small-electric-pole 305,-12
+e alloy/east/lane/207 fast-inserter 305,-10 E
+e alloy/east/lane/208 long-handed-inserter 301,-11 W
+e alloy/east/lane/209 inserter 301,-10 E
+e alloy/east/lane/210 small-electric-pole 301,-9
+e alloy/east/lane/211 small-electric-pole 305,-9
+e alloy/east/press0/m/m assembling-machine-2 295,-31 recipe=low-density-structure
+e alloy/east/press1/m/m assembling-machine-2 295,-28 recipe=low-density-structure
+e alloy/east/press2/m/m assembling-machine-2 295,-25 recipe=low-density-structure
+e alloy/east/press3/m/m assembling-machine-2 295,-22 recipe=low-density-structure
+e alloy/east/press4/m/m assembling-machine-2 295,-19 recipe=low-density-structure
+e alloy/east/press5/m/m assembling-machine-2 295,-16 recipe=low-density-structure
+e alloy/east/press6/m/m assembling-machine-2 295,-13 recipe=low-density-structure
+e alloy/east/press7/m/m assembling-machine-2 295,-10 recipe=low-density-structure
+e alloy/east/press8/m/m assembling-machine-2 303,-31 recipe=low-density-structure
+e alloy/east/press9/m/m assembling-machine-2 303,-28 recipe=low-density-structure
+e alloy/east/press10/m/m assembling-machine-2 303,-25 recipe=low-density-structure
+e alloy/east/press11/m/m assembling-machine-2 303,-22 recipe=low-density-structure
+e alloy/east/press12/m/m assembling-machine-2 303,-19 recipe=low-density-structure
+e alloy/east/press13/m/m assembling-machine-2 303,-16 recipe=low-density-structure
+e alloy/east/press14/m/m assembling-machine-2 303,-13 recipe=low-density-structure
+e alloy/east/press15/m/m assembling-machine-2 303,-10 recipe=low-density-structure
+e alloy/east/stock/m/m storage-chest 299,-36
+e alloy/post/1 small-electric-pole 307,-20
+e alloy/post/2 roboport 310,-22
+e alloy/west/lane/1 transport-belt 276,-36 S
+e alloy/west/lane/2 transport-belt 276,-35 S
+e alloy/west/lane/3 transport-belt 276,-34 S
+e alloy/west/lane/4 transport-belt 276,-33 S
+e alloy/west/lane/5 transport-belt 276,-32 S
+e alloy/west/lane/6 transport-belt 276,-31 S
+e alloy/west/lane/7 transport-belt 276,-30 S
+e alloy/west/lane/8 transport-belt 276,-29 S
+e alloy/west/lane/9 transport-belt 276,-28 S
+e alloy/west/lane/10 transport-belt 276,-27 S
+e alloy/west/lane/11 transport-belt 276,-26 S
+e alloy/west/lane/12 transport-belt 276,-25 S
+e alloy/west/lane/13 transport-belt 276,-24 S
+e alloy/west/lane/14 transport-belt 276,-23 S
+e alloy/west/lane/15 transport-belt 276,-22 S
+e alloy/west/lane/16 transport-belt 276,-21 S
+e alloy/west/lane/17 transport-belt 276,-20 S
+e alloy/west/lane/18 transport-belt 276,-19 S
+e alloy/west/lane/19 transport-belt 276,-18 S
+e alloy/west/lane/20 transport-belt 276,-17 S
+e alloy/west/lane/21 transport-belt 276,-16 S
+e alloy/west/lane/22 transport-belt 276,-15 S
+e alloy/west/lane/23 transport-belt 276,-14 S
+e alloy/west/lane/24 transport-belt 276,-13 S
+e alloy/west/lane/25 transport-belt 276,-12 S
+e alloy/west/lane/26 transport-belt 276,-11 S
+e alloy/west/lane/27 transport-belt 276,-10 S
+e alloy/west/lane/28 transport-belt 290,-36 S
+e alloy/west/lane/29 transport-belt 290,-35 S
+e alloy/west/lane/30 transport-belt 290,-34 S
+e alloy/west/lane/31 transport-belt 290,-33 S
+e alloy/west/lane/32 transport-belt 290,-32 S
+e alloy/west/lane/33 transport-belt 290,-31 S
+e alloy/west/lane/34 transport-belt 290,-30 S
+e alloy/west/lane/35 transport-belt 290,-29 S
+e alloy/west/lane/36 transport-belt 290,-28 S
+e alloy/west/lane/37 transport-belt 290,-27 S
+e alloy/west/lane/38 transport-belt 290,-26 S
+e alloy/west/lane/39 transport-belt 290,-25 S
+e alloy/west/lane/40 transport-belt 290,-24 S
+e alloy/west/lane/41 transport-belt 290,-23 S
+e alloy/west/lane/42 transport-belt 290,-22 S
+e alloy/west/lane/43 transport-belt 290,-21 S
+e alloy/west/lane/44 transport-belt 290,-20 S
+e alloy/west/lane/45 transport-belt 290,-19 S
+e alloy/west/lane/46 transport-belt 290,-18 S
+e alloy/west/lane/47 transport-belt 290,-17 S
+e alloy/west/lane/48 transport-belt 290,-16 S
+e alloy/west/lane/49 transport-belt 290,-15 S
+e alloy/west/lane/50 transport-belt 290,-14 S
+e alloy/west/lane/51 transport-belt 290,-13 S
+e alloy/west/lane/52 transport-belt 290,-12 S
+e alloy/west/lane/53 transport-belt 290,-11 S
+e alloy/west/lane/54 transport-belt 290,-10 S
+e alloy/west/lane/55 transport-belt 283,-32
+e alloy/west/lane/56 transport-belt 283,-31
+e alloy/west/lane/57 transport-belt 283,-30
+e alloy/west/lane/58 transport-belt 283,-29
+e alloy/west/lane/59 transport-belt 283,-28
+e alloy/west/lane/60 transport-belt 283,-27
+e alloy/west/lane/61 transport-belt 283,-26
+e alloy/west/lane/62 transport-belt 283,-25
+e alloy/west/lane/63 transport-belt 283,-24
+e alloy/west/lane/64 transport-belt 283,-23
+e alloy/west/lane/65 transport-belt 283,-22
+e alloy/west/lane/66 transport-belt 283,-21
+e alloy/west/lane/67 transport-belt 283,-20
+e alloy/west/lane/68 transport-belt 283,-19
+e alloy/west/lane/69 transport-belt 283,-18
+e alloy/west/lane/70 transport-belt 283,-17
+e alloy/west/lane/71 transport-belt 283,-16
+e alloy/west/lane/72 transport-belt 283,-15
+e alloy/west/lane/73 transport-belt 283,-14
+e alloy/west/lane/74 transport-belt 283,-13
+e alloy/west/lane/75 transport-belt 283,-12
+e alloy/west/lane/76 transport-belt 283,-11
+e alloy/west/lane/77 transport-belt 283,-10
+e alloy/west/lane/78 transport-belt 283,-9
+e alloy/west/lane/79 transport-belt 282,-33
+e alloy/west/lane/80 transport-belt 282,-32
+e alloy/west/lane/81 transport-belt 282,-31
+e alloy/west/lane/82 transport-belt 282,-30
+e alloy/west/lane/83 transport-belt 282,-29
+e alloy/west/lane/84 transport-belt 282,-28
+e alloy/west/lane/85 transport-belt 282,-27
+e alloy/west/lane/86 transport-belt 282,-26
+e alloy/west/lane/87 transport-belt 282,-25
+e alloy/west/lane/88 transport-belt 282,-24
+e alloy/west/lane/89 transport-belt 282,-23
+e alloy/west/lane/90 transport-belt 282,-22
+e alloy/west/lane/91 transport-belt 282,-21
+e alloy/west/lane/92 transport-belt 282,-20
+e alloy/west/lane/93 transport-belt 282,-19
+e alloy/west/lane/94 transport-belt 282,-18
+e alloy/west/lane/95 transport-belt 282,-17
+e alloy/west/lane/96 transport-belt 282,-16
+e alloy/west/lane/97 transport-belt 282,-15
+e alloy/west/lane/98 transport-belt 282,-14
+e alloy/west/lane/99 transport-belt 282,-13
+e alloy/west/lane/100 transport-belt 282,-12
+e alloy/west/lane/101 transport-belt 282,-11
+e alloy/west/lane/102 transport-belt 282,-10
+e alloy/west/lane/103 transport-belt 284,-33
+e alloy/west/lane/104 transport-belt 284,-32
+e alloy/west/lane/105 transport-belt 284,-31
+e alloy/west/lane/106 transport-belt 284,-30
+e alloy/west/lane/107 transport-belt 284,-29
+e alloy/west/lane/108 transport-belt 284,-28
+e alloy/west/lane/109 transport-belt 284,-27
+e alloy/west/lane/110 transport-belt 284,-26
+e alloy/west/lane/111 transport-belt 284,-25
+e alloy/west/lane/112 transport-belt 284,-24
+e alloy/west/lane/113 transport-belt 284,-23
+e alloy/west/lane/114 transport-belt 284,-22
+e alloy/west/lane/115 transport-belt 284,-21
+e alloy/west/lane/116 transport-belt 284,-20
+e alloy/west/lane/117 transport-belt 284,-19
+e alloy/west/lane/118 transport-belt 284,-18
+e alloy/west/lane/119 transport-belt 284,-17
+e alloy/west/lane/120 transport-belt 284,-16
+e alloy/west/lane/121 transport-belt 284,-15
+e alloy/west/lane/122 transport-belt 284,-14
+e alloy/west/lane/123 transport-belt 284,-13
+e alloy/west/lane/124 transport-belt 284,-12
+e alloy/west/lane/125 transport-belt 284,-11
+e alloy/west/lane/126 transport-belt 284,-10
+e alloy/west/lane/127 transport-belt 282,-34 E
+e alloy/west/lane/128 transport-belt 284,-34 W
+e alloy/west/lane/129 transport-belt 283,-34
+e alloy/west/lane/130 small-electric-pole 281,-34
+e alloy/west/lane/131 fast-inserter 283,-35 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e alloy/west/lane/132 fast-inserter 277,-31 W
+e alloy/west/lane/133 long-handed-inserter 281,-32 E
+e alloy/west/lane/134 inserter 281,-31 W
+e alloy/west/lane/135 small-electric-pole 277,-30
+e alloy/west/lane/136 small-electric-pole 281,-30
+e alloy/west/lane/137 fast-inserter 277,-28 W
+e alloy/west/lane/138 long-handed-inserter 281,-29 E
+e alloy/west/lane/139 inserter 281,-28 W
+e alloy/west/lane/140 small-electric-pole 277,-27
+e alloy/west/lane/141 small-electric-pole 281,-27
+e alloy/west/lane/142 fast-inserter 277,-25 W
+e alloy/west/lane/143 long-handed-inserter 281,-26 E
+e alloy/west/lane/144 inserter 281,-25 W
+e alloy/west/lane/145 small-electric-pole 277,-24
+e alloy/west/lane/146 small-electric-pole 281,-24
+e alloy/west/lane/147 fast-inserter 277,-22 W
+e alloy/west/lane/148 long-handed-inserter 281,-23 E
+e alloy/west/lane/149 inserter 281,-22 W
+e alloy/west/lane/150 small-electric-pole 277,-21
+e alloy/west/lane/151 small-electric-pole 281,-21
+e alloy/west/lane/152 fast-inserter 277,-19 W
+e alloy/west/lane/153 long-handed-inserter 281,-20 E
+e alloy/west/lane/154 inserter 281,-19 W
+e alloy/west/lane/155 small-electric-pole 277,-18
+e alloy/west/lane/156 small-electric-pole 281,-18
+e alloy/west/lane/157 fast-inserter 277,-16 W
+e alloy/west/lane/158 long-handed-inserter 281,-17 E
+e alloy/west/lane/159 inserter 281,-16 W
+e alloy/west/lane/160 small-electric-pole 277,-15
+e alloy/west/lane/161 small-electric-pole 281,-15
+e alloy/west/lane/162 fast-inserter 277,-13 W
+e alloy/west/lane/163 long-handed-inserter 281,-14 E
+e alloy/west/lane/164 inserter 281,-13 W
+e alloy/west/lane/165 small-electric-pole 277,-12
+e alloy/west/lane/166 small-electric-pole 281,-12
+e alloy/west/lane/167 fast-inserter 277,-10 W
+e alloy/west/lane/168 long-handed-inserter 281,-11 E
+e alloy/west/lane/169 inserter 281,-10 W
+e alloy/west/lane/170 small-electric-pole 277,-9
+e alloy/west/lane/171 small-electric-pole 281,-9
+e alloy/west/lane/172 fast-inserter 289,-31 E
+e alloy/west/lane/173 long-handed-inserter 285,-32 W
+e alloy/west/lane/174 inserter 285,-31 E
+e alloy/west/lane/175 small-electric-pole 285,-30
+e alloy/west/lane/176 small-electric-pole 289,-30
+e alloy/west/lane/177 fast-inserter 289,-28 E
+e alloy/west/lane/178 long-handed-inserter 285,-29 W
+e alloy/west/lane/179 inserter 285,-28 E
+e alloy/west/lane/180 small-electric-pole 285,-27
+e alloy/west/lane/181 small-electric-pole 289,-27
+e alloy/west/lane/182 fast-inserter 289,-25 E
+e alloy/west/lane/183 long-handed-inserter 285,-26 W
+e alloy/west/lane/184 inserter 285,-25 E
+e alloy/west/lane/185 small-electric-pole 285,-24
+e alloy/west/lane/186 small-electric-pole 289,-24
+e alloy/west/lane/187 fast-inserter 289,-22 E
+e alloy/west/lane/188 long-handed-inserter 285,-23 W
+e alloy/west/lane/189 inserter 285,-22 E
+e alloy/west/lane/190 small-electric-pole 285,-21
+e alloy/west/lane/191 small-electric-pole 289,-21
+e alloy/west/lane/192 fast-inserter 289,-19 E
+e alloy/west/lane/193 long-handed-inserter 285,-20 W
+e alloy/west/lane/194 inserter 285,-19 E
+e alloy/west/lane/195 small-electric-pole 285,-18
+e alloy/west/lane/196 small-electric-pole 289,-18
+e alloy/west/lane/197 fast-inserter 289,-16 E
+e alloy/west/lane/198 long-handed-inserter 285,-17 W
+e alloy/west/lane/199 inserter 285,-16 E
+e alloy/west/lane/200 small-electric-pole 285,-15
+e alloy/west/lane/201 small-electric-pole 289,-15
+e alloy/west/lane/202 fast-inserter 289,-13 E
+e alloy/west/lane/203 long-handed-inserter 285,-14 W
+e alloy/west/lane/204 inserter 285,-13 E
+e alloy/west/lane/205 small-electric-pole 285,-12
+e alloy/west/lane/206 small-electric-pole 289,-12
+e alloy/west/lane/207 fast-inserter 289,-10 E
+e alloy/west/lane/208 long-handed-inserter 285,-11 W
+e alloy/west/lane/209 inserter 285,-10 E
+e alloy/west/lane/210 small-electric-pole 285,-9
+e alloy/west/lane/211 small-electric-pole 289,-9
+e alloy/west/press0/m/m assembling-machine-2 279,-31 recipe=low-density-structure
+e alloy/west/press1/m/m assembling-machine-2 279,-28 recipe=low-density-structure
+e alloy/west/press2/m/m assembling-machine-2 279,-25 recipe=low-density-structure
+e alloy/west/press3/m/m assembling-machine-2 279,-22 recipe=low-density-structure
+e alloy/west/press4/m/m assembling-machine-2 279,-19 recipe=low-density-structure
+e alloy/west/press5/m/m assembling-machine-2 279,-16 recipe=low-density-structure
+e alloy/west/press6/m/m assembling-machine-2 279,-13 recipe=low-density-structure
+e alloy/west/press7/m/m assembling-machine-2 279,-10 recipe=low-density-structure
+e alloy/west/press8/m/m assembling-machine-2 287,-31 recipe=low-density-structure
+e alloy/west/press9/m/m assembling-machine-2 287,-28 recipe=low-density-structure
+e alloy/west/press10/m/m assembling-machine-2 287,-25 recipe=low-density-structure
+e alloy/west/press11/m/m assembling-machine-2 287,-22 recipe=low-density-structure
+e alloy/west/press12/m/m assembling-machine-2 287,-19 recipe=low-density-structure
+e alloy/west/press13/m/m assembling-machine-2 287,-16 recipe=low-density-structure
+e alloy/west/press14/m/m assembling-machine-2 287,-13 recipe=low-density-structure
+e alloy/west/press15/m/m assembling-machine-2 287,-10 recipe=low-density-structure
+e alloy/west/stock/m/m storage-chest 283,-36
+e alloyCopper/parts/1 transport-belt 311,-88 W
+e alloyCopper/parts/2 transport-belt 312,-88 W
+e alloyCopper/parts/3 transport-belt 313,-88 W
+e alloyCopper/parts/4 transport-belt 314,-88 W
+e alloyCopper/parts/5 transport-belt 315,-88 W
+e alloyCopper/parts/6 transport-belt 316,-88 W
+e alloyCopper/parts/7 transport-belt 317,-88 W
+e alloyCopper/parts/8 transport-belt 318,-88 W
+e alloyCopper/parts/9 transport-belt 319,-88 W
+e alloyCopper/parts/10 transport-belt 320,-88 W
+e alloyCopper/parts/11 transport-belt 321,-88 W
+e alloyCopper/parts/12 transport-belt 322,-88 W
+e alloyCopper/parts/13 transport-belt 323,-88 W
+e alloyCopper/parts/14 transport-belt 324,-88 W
+e alloyCopper/parts/15 transport-belt 310,-88 S
+e alloyCopper/parts/16 transport-belt 310,-87 S
+e alloyCopper/parts/17 transport-belt 310,-86 S
+e alloyCopper/parts/18 transport-belt 310,-85 S
+e alloyCopper/parts/19 transport-belt 310,-84 S
+e alloyCopper/parts/20 transport-belt 310,-83 S
+e alloyCopper/parts/21 transport-belt 310,-82 S
+e alloyCopper/parts/22 transport-belt 310,-81 S
+e alloyCopper/parts/23 transport-belt 310,-80 S
+e alloyCopper/parts/24 transport-belt 310,-79 S
+e alloyCopper/parts/25 transport-belt 310,-78 S
+e alloyCopper/parts/26 underground-belt 310,-77 S ug=in
+e alloyCopper/parts/27 underground-belt 310,-75 S ug=out
+e alloyCopper/parts/28 transport-belt 310,-74 S
+e alloyCopper/parts/29 underground-belt 310,-73 S ug=in
+e alloyCopper/parts/30 underground-belt 310,-71 S ug=out
+e alloyCopper/parts/31 transport-belt 310,-70 S
+e alloyCopper/parts/32 transport-belt 310,-69 S
+e alloyCopper/parts/33 transport-belt 310,-68 S
+e alloyCopper/parts/34 transport-belt 310,-67 S
+e alloyCopper/parts/35 transport-belt 310,-66 S
+e alloyCopper/parts/36 transport-belt 310,-65 S
+e alloyCopper/parts/37 transport-belt 310,-64 S
+e alloyCopper/parts/38 transport-belt 310,-63 S
+e alloyCopper/parts/39 transport-belt 310,-62 S
+e alloyCopper/parts/40 transport-belt 310,-61 S
+e alloyCopper/parts/41 transport-belt 310,-60 S
+e alloyCopper/parts/42 transport-belt 310,-59 S
+e alloyCopper/parts/43 transport-belt 310,-58 S
+e alloyCopper/parts/44 transport-belt 310,-57 S
+e alloyCopper/parts/45 transport-belt 310,-56 S
+e alloyCopper/parts/46 transport-belt 310,-55 S
+e alloyCopper/parts/47 transport-belt 310,-54 S
+e alloyCopper/parts/48 transport-belt 310,-53 S
+e alloyCopper/parts/49 transport-belt 310,-52 S
+e alloyCopper/parts/50 transport-belt 310,-51 S
+e alloyCopper/parts/51 transport-belt 310,-50 S
+e alloyCopper/parts/52 transport-belt 310,-49 S
+e alloyCopper/parts/53 transport-belt 310,-48 S
+e alloyCopper/parts/54 transport-belt 310,-47 S
+e alloyCopper/parts/55 transport-belt 310,-46 S
+e alloyCopper/parts/56 transport-belt 310,-45 S
+e alloyCopper/parts/57 transport-belt 310,-44 S
+e alloyCopper/parts/58 transport-belt 310,-43 S
+e alloyCopper/parts/59 transport-belt 310,-42 S
+e alloyCopper/parts/60 transport-belt 312,-87 W
+e alloyCopper/parts/61 transport-belt 313,-87 W
+e alloyCopper/parts/62 transport-belt 314,-87 W
+e alloyCopper/parts/63 transport-belt 315,-87 W
+e alloyCopper/parts/64 transport-belt 316,-87 W
+e alloyCopper/parts/65 transport-belt 317,-87 W
+e alloyCopper/parts/66 transport-belt 318,-87 W
+e alloyCopper/parts/67 transport-belt 319,-87 W
+e alloyCopper/parts/68 transport-belt 320,-87 W
+e alloyCopper/parts/69 transport-belt 321,-87 W
+e alloyCopper/parts/70 transport-belt 322,-87 W
+e alloyCopper/parts/71 transport-belt 323,-87 W
+e alloyCopper/parts/72 transport-belt 324,-87 W
+e alloyCopper/parts/73 transport-belt 311,-87 S
+e alloyCopper/parts/74 transport-belt 311,-86 S
+e alloyCopper/parts/75 transport-belt 311,-85 S
+e alloyCopper/parts/76 transport-belt 311,-84 S
+e alloyCopper/parts/77 transport-belt 311,-83 S
+e alloyCopper/parts/78 transport-belt 311,-82 S
+e alloyCopper/parts/79 transport-belt 311,-81 S
+e alloyCopper/parts/80 transport-belt 311,-80 S
+e alloyCopper/parts/81 transport-belt 311,-79 S
+e alloyCopper/parts/82 transport-belt 311,-78 S
+e alloyCopper/parts/83 transport-belt 311,-77 S
+e alloyCopper/parts/84 underground-belt 311,-76 S ug=in
+e alloyCopper/parts/85 underground-belt 311,-71 S ug=out
+e alloyCopper/parts/86 transport-belt 311,-70 S
+e alloyCopper/parts/87 transport-belt 311,-69 S
+e alloyCopper/parts/88 transport-belt 311,-68 S
+e alloyCopper/parts/89 transport-belt 311,-67 S
+e alloyCopper/parts/90 transport-belt 311,-66 S
+e alloyCopper/parts/91 transport-belt 311,-65 S
+e alloyCopper/parts/92 transport-belt 311,-64 S
+e alloyCopper/parts/93 transport-belt 311,-63 S
+e alloyCopper/parts/94 transport-belt 311,-62 S
+e alloyCopper/parts/95 transport-belt 311,-61 S
+e alloyCopper/parts/96 transport-belt 311,-60 S
+e alloyCopper/parts/97 transport-belt 311,-59 S
+e alloyCopper/parts/98 transport-belt 311,-58 S
+e alloyCopper/parts/99 transport-belt 311,-57 S
+e alloyCopper/parts/100 transport-belt 311,-56 S
+e alloyCopper/parts/101 transport-belt 311,-55 S
+e alloyCopper/parts/102 transport-belt 311,-54 S
+e alloyCopper/parts/103 transport-belt 311,-53 S
+e alloyCopper/parts/104 transport-belt 311,-52 S
+e alloyCopper/parts/105 transport-belt 311,-51 S
+e alloyCopper/parts/106 transport-belt 311,-50 S
+e alloyCopper/parts/107 transport-belt 311,-49 S
+e alloyCopper/parts/108 transport-belt 311,-48 S
+e alloyCopper/parts/109 transport-belt 311,-47 S
+e alloyCopper/parts/110 transport-belt 311,-46 S
+e alloyCopper/parts/111 transport-belt 311,-45 S
+e alloyCopper/parts/112 transport-belt 311,-44 S
+e alloyCopper/parts/113 transport-belt 311,-43 S
+e alloyCopper/parts/114 transport-belt 311,-42 S
+e alloyRoutes/parts/1 transport-belt 310,-41 S
+e alloyRoutes/parts/2 transport-belt 292,-40 W
+e alloyRoutes/parts/3 transport-belt 293,-40 W
+e alloyRoutes/parts/4 transport-belt 294,-40 W
+e alloyRoutes/parts/5 transport-belt 295,-40 W
+e alloyRoutes/parts/6 transport-belt 296,-40 W
+e alloyRoutes/parts/7 transport-belt 297,-40 W
+e alloyRoutes/parts/8 transport-belt 298,-40 W
+e alloyRoutes/parts/9 transport-belt 299,-40 W
+e alloyRoutes/parts/10 transport-belt 300,-40 W
+e alloyRoutes/parts/11 transport-belt 301,-40 W
+e alloyRoutes/parts/12 transport-belt 302,-40 W
+e alloyRoutes/parts/13 transport-belt 303,-40 W
+e alloyRoutes/parts/14 transport-belt 304,-40 W
+e alloyRoutes/parts/15 transport-belt 305,-40 W
+e alloyRoutes/parts/16 transport-belt 306,-40 W
+e alloyRoutes/parts/17 transport-belt 307,-40 W
+e alloyRoutes/parts/18 transport-belt 308,-40 W
+e alloyRoutes/parts/19 transport-belt 309,-40 W
+e alloyRoutes/parts/20 transport-belt 310,-40 W
+e alloyRoutes/parts/21 splitter 291,-40 W
+e alloyRoutes/parts/22 transport-belt 277,-40 W
+e alloyRoutes/parts/23 transport-belt 278,-40 W
+e alloyRoutes/parts/24 transport-belt 279,-40 W
+e alloyRoutes/parts/25 transport-belt 280,-40 W
+e alloyRoutes/parts/26 transport-belt 281,-40 W
+e alloyRoutes/parts/27 transport-belt 282,-40 W
+e alloyRoutes/parts/28 transport-belt 283,-40 W
+e alloyRoutes/parts/29 transport-belt 284,-40 W
+e alloyRoutes/parts/30 transport-belt 285,-40 W
+e alloyRoutes/parts/31 transport-belt 286,-40 W
+e alloyRoutes/parts/32 transport-belt 287,-40 W
+e alloyRoutes/parts/33 transport-belt 288,-40 W
+e alloyRoutes/parts/34 transport-belt 289,-40 W
+e alloyRoutes/parts/35 transport-belt 290,-40 W
+e alloyRoutes/parts/36 transport-belt 276,-40 S
+e alloyRoutes/parts/37 transport-belt 276,-39 S
+e alloyRoutes/parts/38 transport-belt 276,-38 S
+e alloyRoutes/parts/39 transport-belt 276,-37 S
+e alloyRoutes/parts/40 transport-belt 290,-39 S
+e alloyRoutes/parts/41 transport-belt 290,-38 S
+e alloyRoutes/parts/42 transport-belt 290,-37 S
+e alloyRoutes/parts/43 transport-belt 311,-41 S
+e alloyRoutes/parts/44 transport-belt 311,-40 S
+e alloyRoutes/parts/45 transport-belt 311,-39 S
+e alloyRoutes/parts/46 transport-belt 308,-38 W
+e alloyRoutes/parts/47 transport-belt 309,-38 W
+e alloyRoutes/parts/48 transport-belt 310,-38 W
+e alloyRoutes/parts/49 transport-belt 311,-38 W
+e alloyRoutes/parts/50 splitter 307,-38 W
+e alloyRoutes/parts/51 transport-belt 293,-38 W
+e alloyRoutes/parts/52 transport-belt 294,-38 W
+e alloyRoutes/parts/53 transport-belt 295,-38 W
+e alloyRoutes/parts/54 transport-belt 296,-38 W
+e alloyRoutes/parts/55 transport-belt 297,-38 W
+e alloyRoutes/parts/56 transport-belt 298,-38 W
+e alloyRoutes/parts/57 transport-belt 299,-38 W
+e alloyRoutes/parts/58 transport-belt 300,-38 W
+e alloyRoutes/parts/59 transport-belt 301,-38 W
+e alloyRoutes/parts/60 transport-belt 302,-38 W
+e alloyRoutes/parts/61 transport-belt 303,-38 W
+e alloyRoutes/parts/62 transport-belt 304,-38 W
+e alloyRoutes/parts/63 transport-belt 305,-38 W
+e alloyRoutes/parts/64 transport-belt 306,-38 W
+e alloyRoutes/parts/65 transport-belt 292,-38 S
+e alloyRoutes/parts/66 transport-belt 292,-37 S
+e alloyRoutes/parts/67 transport-belt 306,-37 S
+e alloyRoutes/parts/68 transport-belt 224,43
+e alloyRoutes/parts/69 transport-belt 224,44
+e alloyRoutes/parts/70 transport-belt 224,45
+e alloyRoutes/parts/71 underground-belt 224,42 ug=in
+e alloyRoutes/parts/72 underground-belt 224,37 ug=out
+e alloyRoutes/parts/73 underground-belt 224,36 ug=in
+e alloyRoutes/parts/74 underground-belt 224,31 ug=out
+e alloyRoutes/parts/75 underground-belt 224,30 ug=in
+e alloyRoutes/parts/76 underground-belt 224,25 ug=out
+e alloyRoutes/parts/77 underground-belt 224,24 ug=in
+e alloyRoutes/parts/78 underground-belt 224,19 ug=out
+e alloyRoutes/parts/79 underground-belt 224,18 ug=in
+e alloyRoutes/parts/80 underground-belt 224,13 ug=out
+e alloyRoutes/parts/81 underground-belt 224,12 ug=in
+e alloyRoutes/parts/82 underground-belt 224,7 ug=out
+e alloyRoutes/parts/83 underground-belt 224,6 ug=in
+e alloyRoutes/parts/84 underground-belt 224,1 ug=out
+e alloyRoutes/parts/85 underground-belt 224,0 ug=in
+e alloyRoutes/parts/86 underground-belt 224,-5 ug=out
+e alloyRoutes/parts/87 underground-belt 224,-6 ug=in
+e alloyRoutes/parts/88 underground-belt 224,-11 ug=out
+e alloyRoutes/parts/89 underground-belt 224,-12 ug=in
+e alloyRoutes/parts/90 underground-belt 224,-17 ug=out
+e alloyRoutes/parts/91 transport-belt 224,-19
+e alloyRoutes/parts/92 transport-belt 224,-18
+e alloyRoutes/parts/93 transport-belt 224,-20 E
+e alloyRoutes/parts/94 underground-belt 225,-20 E ug=in
+e alloyRoutes/parts/95 underground-belt 230,-20 E ug=out
+e alloyRoutes/parts/96 underground-belt 231,-20 E ug=in
+e alloyRoutes/parts/97 underground-belt 236,-20 E ug=out
+e alloyRoutes/parts/98 underground-belt 237,-20 E ug=in
+e alloyRoutes/parts/99 underground-belt 242,-20 E ug=out
+e alloyRoutes/parts/100 underground-belt 243,-20 E ug=in
+e alloyRoutes/parts/101 underground-belt 248,-20 E ug=out
+e alloyRoutes/parts/102 underground-belt 249,-20 E ug=in
+e alloyRoutes/parts/103 underground-belt 254,-20 E ug=out
+e alloyRoutes/parts/104 underground-belt 255,-20 E ug=in
+e alloyRoutes/parts/105 underground-belt 260,-20 E ug=out
+e alloyRoutes/parts/106 underground-belt 261,-20 E ug=in
+e alloyRoutes/parts/107 underground-belt 266,-20 E ug=out
+e alloyRoutes/parts/108 underground-belt 267,-20 E ug=in
+e alloyRoutes/parts/109 underground-belt 272,-20 E ug=out
+e alloyRoutes/parts/110 transport-belt 273,-20 E
+e alloyRoutes/parts/111 transport-belt 274,-20 E
+e alloyRoutes/parts/112 transport-belt 275,-20 S
+e alloyRoutes/parts/113 underground-belt 275,-19 S ug=in
+e alloyRoutes/parts/114 underground-belt 275,-14 S ug=out
+e alloyRoutes/parts/115 underground-belt 275,-13 S ug=in
+e alloyRoutes/parts/116 underground-belt 275,-8 S ug=out
+e alloyRoutes/parts/117 transport-belt 275,-7 S
+e alloyRoutes/parts/118 transport-belt 275,-6 S
+e alloyRoutes/parts/119 transport-belt 275,-5 S
+e alloyRoutes/parts/120 transport-belt 275,-4 E
+e alloyRoutes/parts/121 transport-belt 276,-4 E
+e alloyRoutes/parts/122 transport-belt 277,-4 E
+e alloyRoutes/parts/123 transport-belt 278,-4 E
+e alloyRoutes/parts/124 transport-belt 279,-4 E
+e alloyRoutes/parts/125 transport-belt 280,-4 E
+e alloyRoutes/parts/126 transport-belt 281,-4 E
+e alloyRoutes/parts/127 transport-belt 282,-4 E
+e alloyRoutes/parts/128 underground-belt 264,66 E ug=in
+e alloyRoutes/parts/129 underground-belt 269,66 E ug=out
+e alloyRoutes/parts/130 underground-belt 270,66 E ug=in
+e alloyRoutes/parts/131 underground-belt 275,66 E ug=out
+e alloyRoutes/parts/132 underground-belt 276,66 E ug=in
+e alloyRoutes/parts/133 underground-belt 281,66 E ug=out
+e alloyRoutes/parts/134 transport-belt 282,66 E
+e alloyRoutes/parts/135 transport-belt 283,66 E
+e alloyRoutes/parts/136 transport-belt 284,66
+e alloyRoutes/parts/137 underground-belt 284,65 ug=in
+e alloyRoutes/parts/138 underground-belt 284,60 ug=out
+e alloyRoutes/parts/139 underground-belt 284,59 ug=in
+e alloyRoutes/parts/140 underground-belt 284,54 ug=out
+e alloyRoutes/parts/141 underground-belt 284,53 ug=in
+e alloyRoutes/parts/142 underground-belt 284,48 ug=out
+e alloyRoutes/parts/143 underground-belt 284,47 ug=in
+e alloyRoutes/parts/144 underground-belt 284,42 ug=out
+e alloyRoutes/parts/145 underground-belt 284,41 ug=in
+e alloyRoutes/parts/146 underground-belt 284,36 ug=out
+e alloyRoutes/parts/147 underground-belt 284,35 ug=in
+e alloyRoutes/parts/148 underground-belt 284,30 ug=out
+e alloyRoutes/parts/149 underground-belt 284,29 ug=in
+e alloyRoutes/parts/150 underground-belt 284,24 ug=out
+e alloyRoutes/parts/151 underground-belt 284,23 ug=in
+e alloyRoutes/parts/152 underground-belt 284,18 ug=out
+e alloyRoutes/parts/153 underground-belt 284,17 ug=in
+e alloyRoutes/parts/154 underground-belt 284,12 ug=out
+e alloyRoutes/parts/155 underground-belt 284,11 ug=in
+e alloyRoutes/parts/156 underground-belt 284,6 ug=out
+e alloyRoutes/parts/157 underground-belt 284,5 ug=in
+e alloyRoutes/parts/158 underground-belt 284,0 ug=out
+e alloyRoutes/parts/159 transport-belt 284,-3
+e alloyRoutes/parts/160 transport-belt 284,-2
+e alloyRoutes/parts/161 transport-belt 284,-1
+e alloyRoutes/parts/162 transport-belt 284,-4 W
+e alloyRoutes/parts/163 transport-belt 283,-5
+e alloyRoutes/parts/164 transport-belt 283,-4
+e alloyRoutes/parts/165 splitter 284,-6
+e alloyRoutes/parts/166 transport-belt 283,-8
+e alloyRoutes/parts/167 transport-belt 283,-7
+e alloyRoutes/parts/168 transport-belt 284,-7 E
+e alloyRoutes/parts/169 transport-belt 285,-7 E
+e alloyRoutes/parts/170 transport-belt 286,-7 E
+e alloyRoutes/parts/171 transport-belt 287,-7 E
+e alloyRoutes/parts/172 transport-belt 288,-7 E
+e alloyRoutes/parts/173 transport-belt 289,-7 E
+e alloyRoutes/parts/174 transport-belt 290,-7 E
+e alloyRoutes/parts/175 transport-belt 291,-7 E
+e alloyRoutes/parts/176 transport-belt 292,-7 E
+e alloyRoutes/parts/177 transport-belt 293,-7 E
+e alloyRoutes/parts/178 transport-belt 294,-7 E
+e alloyRoutes/parts/179 transport-belt 295,-7 E
+e alloyRoutes/parts/180 transport-belt 296,-7 E
+e alloyRoutes/parts/181 transport-belt 297,-7 E
+e alloyRoutes/parts/182 transport-belt 298,-7 E
+e alloyRoutes/parts/183 transport-belt 299,-8
+e alloyRoutes/parts/184 transport-belt 299,-7
+e chipAcid/parts/1 pipe-to-ground 215,42 W
+e chipAcid/parts/2 pipe-to-ground 221,42 E
+e chipAcid/parts/3 pipe-to-ground 223,44 W
+e chipAcid/parts/4 pipe-to-ground 232,44 E
+e chipAcid/parts/5 pipe-to-ground 233,44 W
+e chipAcid/parts/6 pipe-to-ground 242,44 E
+e chipAcid/parts/7 pipe-to-ground 243,44 W
+e chipAcid/parts/8 pipe-to-ground 252,44 E
+e chipAcid/parts/9 pipe-to-ground 253,44 W
+e chipAcid/parts/10 pipe-to-ground 263,44 E
+e chipAcid/parts/11 pipe-to-ground 264,44 W
+e chipAcid/parts/12 pipe-to-ground 272,44 E
+e chipAcid/parts/13 pipe 222,42
+e chipAcid/parts/14 pipe 222,43
+e chipAcid/parts/15 pipe 222,44
+e chipAcid/parts/16 pipe 273,44
+e chipAcid/parts/17 pipe-to-ground 273,45
+e chipAcid/parts/18 pipe-to-ground 273,53 S
+e chipAcid/parts/19 pipe 273,54
+e chipAcid/parts/20 pipe 273,55
+e chipAcid/parts/21 pipe 273,56
+e chipAcid/parts/22 pipe 273,57
+e chipAcid/parts/23 pipe 273,58
+e chipAcid/parts/24 pipe 273,59
+e chipAcid/parts/25 pipe 273,60
+e chipAcid/parts/26 pipe 273,61
+e chipAcid/parts/27 pipe 273,62
+e chipAcid/parts/28 pipe 273,63
+e chipAcid/parts/29 pipe 273,64
+e chipAcid/parts/30 pipe 273,65
+e chipAcid/parts/31 pipe 273,66
+e chipAcid/parts/32 pipe 273,67
+e chipAcid/parts/33 pipe 273,68
+e chips/parts/1 transport-belt 264,50 E
+e chips/parts/2 transport-belt 265,50 E
+e chips/parts/3 transport-belt 266,50 S
+e chips/parts/4 transport-belt 266,51 S
+e chips/parts/5 transport-belt 266,52 S
+e chips/parts/6 transport-belt 266,53 S
+e chips/parts/7 underground-belt 266,54 S ug=in
+e chips/parts/8 underground-belt 266,56 S ug=out
+e chips/parts/9 transport-belt 266,57 S
+e chips/parts/10 transport-belt 266,58 S
+e chips/parts/11 transport-belt 266,59 S
+e chips/parts/12 transport-belt 266,60 S
+e chips/parts/13 transport-belt 266,61 S
+e chips/parts/14 transport-belt 266,62 S
+e chips/parts/15 transport-belt 266,63 S
+e chips/parts/16 transport-belt 266,64 S
+e chips/parts/17 transport-belt 264,55 E
+e chips/parts/18 transport-belt 265,55 E
+e chips/parts/19 transport-belt 266,55 E
+e chips/parts/20 transport-belt 267,55 S
+e chips/parts/21 transport-belt 267,56 S
+e chips/parts/22 transport-belt 267,57 S
+e chips/parts/23 transport-belt 267,58 S
+e chips/parts/24 transport-belt 267,59 S
+e chips/parts/25 transport-belt 267,60 S
+e chips/parts/26 transport-belt 267,61 S
+e chips/parts/27 transport-belt 267,62 S
+e chips/parts/28 transport-belt 267,63 S
+e chips/parts/29 transport-belt 267,64 S
+e chips/parts/30 underground-belt 266,65 S ug=in
+e chips/parts/31 underground-belt 266,67 S ug=out
+e chips/parts/32 transport-belt 266,68 S
+e chips/parts/33 underground-belt 267,65 S ug=in
+e chips/parts/34 underground-belt 267,67 S ug=out
+e chips/parts/35 transport-belt 267,68 S
+e extraBlue/processors/line/1 transport-belt 261,51 E
+e extraBlue/processors/line/2 underground-belt 262,51 E ug=in
+e extraBlue/processors/line/3 underground-belt 267,51 E ug=out
+e extraBlue/processors/line/4 transport-belt 268,51
+e extraBlue/processors/line/5 transport-belt 268,50 W
+e extraBlue/processors/line/6 transport-belt 267,14
+e extraBlue/processors/line/7 transport-belt 267,15
+e extraBlue/processors/line/8 transport-belt 267,16
+e extraBlue/processors/line/9 transport-belt 267,17
+e extraBlue/processors/line/10 transport-belt 267,18
+e extraBlue/processors/line/11 transport-belt 267,19
+e extraBlue/processors/line/12 transport-belt 267,20
+e extraBlue/processors/line/13 transport-belt 267,21
+e extraBlue/processors/line/14 transport-belt 267,22
+e extraBlue/processors/line/15 transport-belt 267,23
+e extraBlue/processors/line/16 transport-belt 267,24
+e extraBlue/processors/line/17 transport-belt 267,25
+e extraBlue/processors/line/18 transport-belt 267,26
+e extraBlue/processors/line/19 transport-belt 267,27
+e extraBlue/processors/line/20 transport-belt 267,28
+e extraBlue/processors/line/21 transport-belt 267,29
+e extraBlue/processors/line/22 transport-belt 267,30
+e extraBlue/processors/line/23 transport-belt 267,31
+e extraBlue/processors/line/24 transport-belt 267,32
+e extraBlue/processors/line/25 transport-belt 267,33
+e extraBlue/processors/line/26 transport-belt 267,34
+e extraBlue/processors/line/27 transport-belt 267,35
+e extraBlue/processors/line/28 transport-belt 267,36
+e extraBlue/processors/line/29 transport-belt 267,37
+e extraBlue/processors/line/30 transport-belt 267,38
+e extraBlue/processors/line/31 transport-belt 267,39
+e extraBlue/processors/line/32 transport-belt 267,40
+e extraBlue/processors/line/33 transport-belt 267,41
+e extraBlue/processors/line/34 transport-belt 267,42
+e extraBlue/processors/line/35 transport-belt 267,43
+e extraBlue/processors/line/36 transport-belt 267,44
+e extraBlue/processors/line/37 transport-belt 267,45
+e extraBlue/processors/line/38 transport-belt 267,46
+e extraBlue/processors/line/39 transport-belt 267,47
+e extraBlue/processors/line/40 transport-belt 267,48
+e extraBlue/processors/line/41 transport-belt 267,49
+e extraBlue/processors/line/42 transport-belt 267,50
+e extraBlue/processors/line/43 transport-belt 274,15 S
+e extraBlue/processors/line/44 transport-belt 274,16 S
+e extraBlue/processors/line/45 transport-belt 274,17 S
+e extraBlue/processors/line/46 transport-belt 274,18 S
+e extraBlue/processors/line/47 transport-belt 274,19 S
+e extraBlue/processors/line/48 transport-belt 274,20 S
+e extraBlue/processors/line/49 transport-belt 274,21 S
+e extraBlue/processors/line/50 transport-belt 274,22 S
+e extraBlue/processors/line/51 transport-belt 274,23 S
+e extraBlue/processors/line/52 transport-belt 274,24 S
+e extraBlue/processors/line/53 transport-belt 274,25 S
+e extraBlue/processors/line/54 transport-belt 274,26 S
+e extraBlue/processors/line/55 transport-belt 274,27 S
+e extraBlue/processors/line/56 transport-belt 274,28 S
+e extraBlue/processors/line/57 transport-belt 274,29 S
+e extraBlue/processors/line/58 transport-belt 274,30 S
+e extraBlue/processors/line/59 transport-belt 274,31 S
+e extraBlue/processors/line/60 transport-belt 274,32 S
+e extraBlue/processors/line/61 transport-belt 274,33 S
+e extraBlue/processors/line/62 transport-belt 274,34 S
+e extraBlue/processors/line/63 transport-belt 274,35 S
+e extraBlue/processors/line/64 transport-belt 274,36 S
+e extraBlue/processors/line/65 transport-belt 274,37 S
+e extraBlue/processors/line/66 transport-belt 274,38 S
+e extraBlue/processors/line/67 transport-belt 274,39 S
+e extraBlue/processors/line/68 transport-belt 274,40 S
+e extraBlue/processors/line/69 transport-belt 274,41 S
+e extraBlue/processors/line/70 transport-belt 274,42 S
+e extraBlue/processors/line/71 transport-belt 274,43 S
+e extraBlue/processors/line/72 transport-belt 274,44 S
+e extraBlue/processors/line/73 transport-belt 274,45 S
+e extraBlue/processors/line/74 transport-belt 274,46 S
+e extraBlue/processors/line/75 transport-belt 274,47 S
+e extraBlue/processors/line/76 transport-belt 274,48 S
+e extraBlue/processors/line/77 transport-belt 274,49 S
+e extraBlue/processors/line/78 transport-belt 274,50 S
+e extraBlue/processors/line/79 transport-belt 274,51 S
+e extraBlue/processors/line/80 transport-belt 274,52 S
+e extraBlue/processors/line/81 transport-belt 274,53 S
+e extraBlue/processors/line/82 transport-belt 274,54 S
+e extraBlue/processors/line/83 transport-belt 274,55 S
+e extraBlue/processors/line/84 transport-belt 274,56 S
+e extraBlue/processors/line/85 transport-belt 274,57 S
+e extraBlue/processors/line/86 transport-belt 274,58 S
+e extraBlue/processors/line/87 transport-belt 274,59 S
+e extraBlue/processors/line/88 transport-belt 274,60 S
+e extraBlue/processors/line/89 transport-belt 274,61 S
+e extraBlue/processors/line/90 transport-belt 274,62 S
+e extraBlue/processors/line/91 transport-belt 274,63 S
+e extraBlue/processors/line/92 transport-belt 274,64 S
+e extraBlue/processors/line/93 transport-belt 274,65 S
+e extraBlue/processors/line/94 transport-belt 274,66 S
+e extraBlue/processors/line/95 underground-belt 274,67 S ug=in
+e extraBlue/processors/line/96 underground-belt 274,71 S ug=out
+e extraBlue/processors/line/97 pipe 273,14
+e extraBlue/processors/line/98 pipe 273,15
+e extraBlue/processors/line/99 pipe 273,16
+e extraBlue/processors/line/100 pipe 273,17
+e extraBlue/processors/line/101 pipe 273,18
+e extraBlue/processors/line/102 pipe 273,19
+e extraBlue/processors/line/103 pipe 273,20
+e extraBlue/processors/line/104 pipe 273,21
+e extraBlue/processors/line/105 pipe 273,22
+e extraBlue/processors/line/106 pipe 273,23
+e extraBlue/processors/line/107 pipe 273,24
+e extraBlue/processors/line/108 pipe 273,25
+e extraBlue/processors/line/109 pipe 273,26
+e extraBlue/processors/line/110 pipe 273,27
+e extraBlue/processors/line/111 pipe 273,28
+e extraBlue/processors/line/112 pipe 273,29
+e extraBlue/processors/line/113 pipe 273,30
+e extraBlue/processors/line/114 pipe 273,31
+e extraBlue/processors/line/115 pipe 273,32
+e extraBlue/processors/line/116 pipe 273,33
+e extraBlue/processors/line/117 pipe 273,34
+e extraBlue/processors/line/118 pipe 273,35
+e extraBlue/processors/line/119 pipe 273,36
+e extraBlue/processors/line/120 pipe 273,37
+e extraBlue/processors/line/121 pipe 273,38
+e extraBlue/processors/line/122 pipe 273,39
+e extraBlue/processors/line/123 pipe 273,40
+e extraBlue/processors/line/124 pipe 273,41
+e extraBlue/processors/line/125 pipe 273,42
+e extraBlue/processors/line/126 pipe 273,43
+e extraBlue/processors/line/127 assembling-machine-2 270,14 E recipe=processing-unit
+e extraBlue/processors/line/128 pipe 272,14
+e extraBlue/processors/line/129 fast-inserter 268,14 W
+e extraBlue/processors/line/130 long-handed-inserter 268,13 W
+e extraBlue/processors/line/131 long-handed-inserter 272,15 W
+e extraBlue/processors/line/132 small-electric-pole 268,15
+e extraBlue/processors/line/133 small-electric-pole 272,13
+e extraBlue/processors/line/134 assembling-machine-2 270,17 E recipe=processing-unit
+e extraBlue/processors/line/135 pipe 272,17
+e extraBlue/processors/line/136 fast-inserter 268,17 W
+e extraBlue/processors/line/137 long-handed-inserter 268,16 W
+e extraBlue/processors/line/138 long-handed-inserter 272,18 W
+e extraBlue/processors/line/139 small-electric-pole 268,18
+e extraBlue/processors/line/140 small-electric-pole 272,16
+e extraBlue/processors/line/141 assembling-machine-2 270,20 E recipe=processing-unit
+e extraBlue/processors/line/142 pipe 272,20
+e extraBlue/processors/line/143 fast-inserter 268,20 W
+e extraBlue/processors/line/144 long-handed-inserter 268,19 W
+e extraBlue/processors/line/145 long-handed-inserter 272,21 W
+e extraBlue/processors/line/146 small-electric-pole 268,21
+e extraBlue/processors/line/147 small-electric-pole 272,19
+e extraBlue/processors/line/148 assembling-machine-2 270,23 E recipe=processing-unit
+e extraBlue/processors/line/149 pipe 272,23
+e extraBlue/processors/line/150 fast-inserter 268,23 W
+e extraBlue/processors/line/151 long-handed-inserter 268,22 W
+e extraBlue/processors/line/152 long-handed-inserter 272,24 W
+e extraBlue/processors/line/153 small-electric-pole 268,24
+e extraBlue/processors/line/154 small-electric-pole 272,22
+e extraBlue/processors/line/155 assembling-machine-2 270,26 E recipe=processing-unit
+e extraBlue/processors/line/156 pipe 272,26
+e extraBlue/processors/line/157 fast-inserter 268,26 W
+e extraBlue/processors/line/158 long-handed-inserter 268,25 W
+e extraBlue/processors/line/159 long-handed-inserter 272,27 W
+e extraBlue/processors/line/160 small-electric-pole 268,27
+e extraBlue/processors/line/161 small-electric-pole 272,25
+e extraBlue/processors/line/162 assembling-machine-2 270,29 E recipe=processing-unit
+e extraBlue/processors/line/163 pipe 272,29
+e extraBlue/processors/line/164 fast-inserter 268,29 W
+e extraBlue/processors/line/165 long-handed-inserter 268,28 W
+e extraBlue/processors/line/166 long-handed-inserter 272,30 W
+e extraBlue/processors/line/167 small-electric-pole 268,30
+e extraBlue/processors/line/168 small-electric-pole 272,28
+e extraBlue/processors/line/169 assembling-machine-2 270,32 E recipe=processing-unit
+e extraBlue/processors/line/170 pipe 272,32
+e extraBlue/processors/line/171 fast-inserter 268,32 W
+e extraBlue/processors/line/172 long-handed-inserter 268,31 W
+e extraBlue/processors/line/173 long-handed-inserter 272,33 W
+e extraBlue/processors/line/174 small-electric-pole 268,33
+e extraBlue/processors/line/175 small-electric-pole 272,31
+e extraBlue/processors/line/176 assembling-machine-2 270,35 E recipe=processing-unit
+e extraBlue/processors/line/177 pipe 272,35
+e extraBlue/processors/line/178 fast-inserter 268,35 W
+e extraBlue/processors/line/179 long-handed-inserter 268,34 W
+e extraBlue/processors/line/180 long-handed-inserter 272,36 W
+e extraBlue/processors/line/181 small-electric-pole 268,36
+e extraBlue/processors/line/182 small-electric-pole 272,34
+e extraBlue/processors/line/183 assembling-machine-2 270,38 E recipe=processing-unit
+e extraBlue/processors/line/184 pipe 272,38
+e extraBlue/processors/line/185 fast-inserter 268,38 W
+e extraBlue/processors/line/186 long-handed-inserter 268,37 W
+e extraBlue/processors/line/187 long-handed-inserter 272,39 W
+e extraBlue/processors/line/188 small-electric-pole 268,39
+e extraBlue/processors/line/189 small-electric-pole 272,37
+e extraBlue/processors/line/190 assembling-machine-2 270,41 E recipe=processing-unit
+e extraBlue/processors/line/191 pipe 272,41
+e extraBlue/processors/line/192 fast-inserter 268,41 W
+e extraBlue/processors/line/193 long-handed-inserter 268,40 W
+e extraBlue/processors/line/194 long-handed-inserter 272,42 W
+e extraBlue/processors/line/195 small-electric-pole 268,42
+e extraBlue/processors/line/196 small-electric-pole 272,40
+e extraBlue/processors/line/197 assembling-machine-2 270,57 E recipe=processing-unit
+e extraBlue/processors/line/198 pipe 272,57
+e extraBlue/processors/line/199 fast-inserter 268,57 W
+e extraBlue/processors/line/200 long-handed-inserter 268,56 W
+e extraBlue/processors/line/201 long-handed-inserter 272,58 W
+e extraBlue/processors/line/202 small-electric-pole 268,58
+e extraBlue/processors/line/203 small-electric-pole 272,56
+e extraBlue/processors/line/204 assembling-machine-2 270,60 E recipe=processing-unit
+e extraBlue/processors/line/205 pipe 272,60
+e extraBlue/processors/line/206 fast-inserter 268,60 W
+e extraBlue/processors/line/207 long-handed-inserter 268,59 W
+e extraBlue/processors/line/208 long-handed-inserter 272,61 W
+e extraBlue/processors/line/209 small-electric-pole 268,61
+e extraBlue/processors/line/210 small-electric-pole 272,59
+e extraBlue/processors/line/211 assembling-machine-2 270,63 E recipe=processing-unit
+e extraBlue/processors/line/212 pipe 272,63
+e extraBlue/processors/line/213 fast-inserter 268,63 W
+e extraBlue/processors/line/214 long-handed-inserter 268,62 W
+e extraBlue/processors/line/215 long-handed-inserter 272,64 W
+e extraBlue/processors/line/216 small-electric-pole 268,64
+e extraBlue/processors/line/217 small-electric-pole 272,62
+e extraBlue/processors/line/218 small-electric-pole 272,46
+e extraBlue/processors/line/219 small-electric-pole 272,51
+e extraBlue/processors/line/220 small-electric-pole 272,66
+e extraRed/north/line/1 fast-inserter 238,24 S
+e extraRed/north/line/2 fast-inserter 239,24 S
+e extraRed/north/line/3 fast-inserter 240,24 S
+e extraRed/north/line/4 transport-belt 238,23 E
+e extraRed/north/line/5 transport-belt 239,23 E
+e extraRed/north/line/6 transport-belt 240,23 E
+e extraRed/north/line/7 transport-belt 241,23 E
+e extraRed/north/line/8 transport-belt 242,23 E
+e extraRed/north/line/9 transport-belt 243,23 E
+e extraRed/north/line/10 transport-belt 244,23 E
+e extraRed/north/line/11 transport-belt 245,23 E
+e extraRed/north/line/12 transport-belt 246,23 E
+e extraRed/north/line/13 transport-belt 247,23 E
+e extraRed/north/line/14 transport-belt 248,23 E
+e extraRed/north/line/15 transport-belt 249,23 E
+e extraRed/north/line/16 transport-belt 250,23 E
+e extraRed/north/line/17 transport-belt 251,23 E
+e extraRed/north/line/18 transport-belt 252,23 E
+e extraRed/north/line/19 underground-belt 253,23 E ug=in
+e extraRed/north/line/20 underground-belt 256,23 E ug=out
+e extraRed/north/line/21 transport-belt 257,23 E
+e extraRed/north/line/22 transport-belt 258,23 E
+e extraRed/north/line/23 transport-belt 259,23 E
+e extraRed/north/line/24 transport-belt 260,23 E
+e extraRed/north/line/25 transport-belt 261,23 E
+e extraRed/north/line/26 transport-belt 262,23 E
+e extraRed/north/line/27 transport-belt 263,23
+e extraRed/north/line/28 underground-belt 263,22 ug=in
+e extraRed/north/line/29 underground-belt 263,17 ug=out
+e extraRed/north/line/30 underground-belt 263,16 ug=in
+e extraRed/north/line/31 underground-belt 263,11 ug=out
+e extraRed/north/line/32 underground-belt 263,10 ug=in
+e extraRed/north/line/33 underground-belt 263,5 ug=out
+e extraRed/north/line/34 underground-belt 263,4 ug=in
+e extraRed/north/line/35 underground-belt 263,-1 ug=out
+e extraRed/north/line/36 underground-belt 263,-2 ug=in
+e extraRed/north/line/37 underground-belt 263,-7 ug=out
+e extraRed/north/line/38 underground-belt 263,-8 ug=in
+e extraRed/north/line/39 underground-belt 263,-13 ug=out
+e extraRed/north/line/40 transport-belt 263,-15
+e extraRed/north/line/41 transport-belt 263,-14
+e extraRed/north/line/42 transport-belt 258,-16 W
+e extraRed/north/line/43 transport-belt 259,-16 W
+e extraRed/north/line/44 transport-belt 260,-16 W
+e extraRed/north/line/45 transport-belt 261,-16 W
+e extraRed/north/line/46 transport-belt 262,-16 W
+e extraRed/north/line/47 transport-belt 263,-16 W
+e extraRed/north/line/48 transport-belt 257,-16
+e extraRed/north/line/49 transport-belt 256,-17 W
+e extraRed/north/line/50 transport-belt 257,-17 W
+e extraRed/north/line/51 transport-belt 255,-17 S
+e extraRed/north/line/52 splitter 254,-16 S
+e extraRed/north/line/53 transport-belt 254,-15 S
+e extraRed/north/line/54 transport-belt 254,-14 S
+e extraRed/north/line/55 transport-belt 254,-13 S
+e extraRed/north/line/56 transport-belt 254,-12 S
+e extraRed/north/line/57 transport-belt 254,-11 S
+e extraRed/north/line/58 transport-belt 255,-15 S
+e extraRed/north/line/59 transport-belt 255,-14 S
+e extraRed/north/line/60 transport-belt 255,-13 S
+e extraRed/north/line/61 transport-belt 255,-12 S
+e extraRed/north/line/62 transport-belt 255,-11 S
+e extraRed/north/line/63 transport-belt 237,27
+e extraRed/north/line/64 transport-belt 237,28
+e extraRed/north/line/65 transport-belt 237,29
+e extraRed/north/line/66 transport-belt 237,30
+e extraRed/north/line/67 transport-belt 237,26 E
+e extraRed/north/line/68 underground-belt 238,26 E ug=in
+e extraRed/north/line/69 underground-belt 243,26 E ug=out
+e extraRed/north/line/70 transport-belt 244,26 E
+e extraRed/north/line/71 transport-belt 245,26 E
+e extraRed/north/line/72 transport-belt 246,26 E
+e extraRed/north/line/73 transport-belt 247,26 E
+e extraRed/north/line/74 transport-belt 248,26 E
+e extraRed/north/line/75 transport-belt 249,26 E
+e extraRed/north/line/76 transport-belt 250,26 E
+e extraRed/north/line/77 transport-belt 251,26 E
+e extraRed/north/line/78 transport-belt 252,26 E
+e extraRed/north/line/79 transport-belt 253,26 E
+e extraRed/north/line/80 transport-belt 254,-8
+e extraRed/north/line/81 transport-belt 254,-7
+e extraRed/north/line/82 transport-belt 254,-6
+e extraRed/north/line/83 transport-belt 254,-5
+e extraRed/north/line/84 transport-belt 254,-4
+e extraRed/north/line/85 transport-belt 254,-3
+e extraRed/north/line/86 transport-belt 254,-2
+e extraRed/north/line/87 transport-belt 254,-1
+e extraRed/north/line/88 transport-belt 254,0
+e extraRed/north/line/89 transport-belt 254,1
+e extraRed/north/line/90 transport-belt 254,2
+e extraRed/north/line/91 transport-belt 254,3
+e extraRed/north/line/92 transport-belt 254,4
+e extraRed/north/line/93 transport-belt 254,5
+e extraRed/north/line/94 transport-belt 254,6
+e extraRed/north/line/95 transport-belt 254,7
+e extraRed/north/line/96 transport-belt 254,8
+e extraRed/north/line/97 transport-belt 254,9
+e extraRed/north/line/98 transport-belt 254,10
+e extraRed/north/line/99 transport-belt 254,11
+e extraRed/north/line/100 transport-belt 254,12
+e extraRed/north/line/101 transport-belt 254,13
+e extraRed/north/line/102 transport-belt 254,14
+e extraRed/north/line/103 transport-belt 254,15
+e extraRed/north/line/104 transport-belt 254,16
+e extraRed/north/line/105 transport-belt 254,17
+e extraRed/north/line/106 transport-belt 254,18
+e extraRed/north/line/107 transport-belt 254,19
+e extraRed/north/line/108 transport-belt 254,20
+e extraRed/north/line/109 transport-belt 254,21
+e extraRed/north/line/110 transport-belt 254,22
+e extraRed/north/line/111 transport-belt 254,23
+e extraRed/north/line/112 transport-belt 254,24
+e extraRed/north/line/113 transport-belt 254,25
+e extraRed/north/line/114 transport-belt 254,26
+e extraRed/north/line/115 transport-belt 238,28
+e extraRed/north/line/116 transport-belt 238,29
+e extraRed/north/line/117 transport-belt 238,30
+e extraRed/north/line/118 transport-belt 238,31
+e extraRed/north/line/119 transport-belt 238,27 E
+e extraRed/north/line/120 underground-belt 239,27 E ug=in
+e extraRed/north/line/121 underground-belt 244,27 E ug=out
+e extraRed/north/line/122 transport-belt 245,27 E
+e extraRed/north/line/123 transport-belt 246,27 E
+e extraRed/north/line/124 transport-belt 247,27 E
+e extraRed/north/line/125 transport-belt 248,27 E
+e extraRed/north/line/126 transport-belt 249,27 E
+e extraRed/north/line/127 transport-belt 250,27 E
+e extraRed/north/line/128 transport-belt 251,27 E
+e extraRed/north/line/129 transport-belt 252,27 E
+e extraRed/north/line/130 transport-belt 253,27 E
+e extraRed/north/line/131 transport-belt 254,27 E
+e extraRed/north/line/132 transport-belt 255,-8
+e extraRed/north/line/133 transport-belt 255,-7
+e extraRed/north/line/134 transport-belt 255,-6
+e extraRed/north/line/135 transport-belt 255,-5
+e extraRed/north/line/136 transport-belt 255,-4
+e extraRed/north/line/137 transport-belt 255,-3
+e extraRed/north/line/138 transport-belt 255,-2
+e extraRed/north/line/139 transport-belt 255,-1
+e extraRed/north/line/140 transport-belt 255,0
+e extraRed/north/line/141 transport-belt 255,1
+e extraRed/north/line/142 transport-belt 255,2
+e extraRed/north/line/143 transport-belt 255,3
+e extraRed/north/line/144 transport-belt 255,4
+e extraRed/north/line/145 transport-belt 255,5
+e extraRed/north/line/146 transport-belt 255,6
+e extraRed/north/line/147 transport-belt 255,7
+e extraRed/north/line/148 transport-belt 255,8
+e extraRed/north/line/149 transport-belt 255,9
+e extraRed/north/line/150 transport-belt 255,10
+e extraRed/north/line/151 transport-belt 255,11
+e extraRed/north/line/152 transport-belt 255,12
+e extraRed/north/line/153 transport-belt 255,13
+e extraRed/north/line/154 transport-belt 255,14
+e extraRed/north/line/155 transport-belt 255,15
+e extraRed/north/line/156 transport-belt 255,16
+e extraRed/north/line/157 transport-belt 255,17
+e extraRed/north/line/158 transport-belt 255,18
+e extraRed/north/line/159 transport-belt 255,19
+e extraRed/north/line/160 transport-belt 255,20
+e extraRed/north/line/161 transport-belt 255,21
+e extraRed/north/line/162 transport-belt 255,22
+e extraRed/north/line/163 transport-belt 255,23
+e extraRed/north/line/164 transport-belt 255,24
+e extraRed/north/line/165 transport-belt 255,25
+e extraRed/north/line/166 transport-belt 255,26
+e extraRed/north/line/167 transport-belt 255,27
+e extraRed/north/line/168 assembling-machine-2 251,-14 recipe=copper-cable
+e extraRed/north/line/169 fast-inserter 253,-14 E
+e extraRed/north/line/170 fast-inserter 249,-15 E
+e extraRed/north/line/171 fast-inserter 249,-14 E
+e extraRed/north/line/172 small-electric-pole 253,-13
+e extraRed/north/line/173 small-electric-pole 249,-13
+e extraRed/north/line/174 assembling-machine-2 251,-11 recipe=copper-cable
+e extraRed/north/line/175 fast-inserter 253,-11 E
+e extraRed/north/line/176 fast-inserter 249,-12 E
+e extraRed/north/line/177 fast-inserter 249,-11 E
+e extraRed/north/line/178 small-electric-pole 253,-10
+e extraRed/north/line/179 small-electric-pole 249,-10
+e extraRed/north/line/180 transport-belt 248,-15 S
+e extraRed/north/line/181 transport-belt 248,-14 S
+e extraRed/north/line/182 transport-belt 248,-13 S
+e extraRed/north/line/183 transport-belt 248,-12 S
+e extraRed/north/line/184 transport-belt 248,-11 S
+e extraRed/north/line/185 transport-belt 248,-10 S
+e extraRed/north/line/186 transport-belt 248,-9 S
+e extraRed/north/line/187 transport-belt 248,-8 S
+e extraRed/north/line/188 transport-belt 248,-7 S
+e extraRed/north/line/189 transport-belt 248,-6 S
+e extraRed/north/line/190 transport-belt 248,-5 S
+e extraRed/north/line/191 transport-belt 248,-4 S
+e extraRed/north/line/192 transport-belt 248,-3 S
+e extraRed/north/line/193 transport-belt 248,-2 S
+e extraRed/north/line/194 transport-belt 248,-1 S
+e extraRed/north/line/195 transport-belt 248,0 S
+e extraRed/north/line/196 transport-belt 248,1 S
+e extraRed/north/line/197 transport-belt 248,2 S
+e extraRed/north/line/198 transport-belt 248,3 S
+e extraRed/north/line/199 transport-belt 248,4 S
+e extraRed/north/line/200 transport-belt 248,5 S
+e extraRed/north/line/201 transport-belt 248,6 S
+e extraRed/north/line/202 transport-belt 248,7 S
+e extraRed/north/line/203 transport-belt 248,8 S
+e extraRed/north/line/204 transport-belt 248,9 S
+e extraRed/north/line/205 transport-belt 248,10 S
+e extraRed/north/line/206 transport-belt 248,11 S
+e extraRed/north/line/207 transport-belt 248,12 S
+e extraRed/north/line/208 transport-belt 248,13 S
+e extraRed/north/line/209 transport-belt 248,14 S
+e extraRed/north/line/210 transport-belt 248,15 S
+e extraRed/north/line/211 transport-belt 248,16 S
+e extraRed/north/line/212 transport-belt 248,17 S
+e extraRed/north/line/213 transport-belt 248,18 S
+e extraRed/north/line/214 transport-belt 248,19 S
+e extraRed/north/line/215 transport-belt 248,20 S
+e extraRed/north/line/216 assembling-machine-2 251,-7 recipe=advanced-circuit
+e extraRed/north/line/217 inserter 253,-7 E
+e extraRed/north/line/218 long-handed-inserter 253,-8 E
+e extraRed/north/line/219 fast-inserter 249,-7 W
+e extraRed/north/line/220 long-handed-inserter 249,-8 E
+e extraRed/north/line/221 small-electric-pole 253,-6
+e extraRed/north/line/222 small-electric-pole 249,-6
+e extraRed/north/line/223 assembling-machine-2 251,-4 recipe=advanced-circuit
+e extraRed/north/line/224 inserter 253,-4 E
+e extraRed/north/line/225 long-handed-inserter 253,-5 E
+e extraRed/north/line/226 fast-inserter 249,-4 W
+e extraRed/north/line/227 long-handed-inserter 249,-5 E
+e extraRed/north/line/228 small-electric-pole 253,-3
+e extraRed/north/line/229 small-electric-pole 249,-3
+e extraRed/north/line/230 assembling-machine-2 251,-1 recipe=advanced-circuit
+e extraRed/north/line/231 inserter 253,-1 E
+e extraRed/north/line/232 long-handed-inserter 253,-2 E
+e extraRed/north/line/233 fast-inserter 249,-1 W
+e extraRed/north/line/234 long-handed-inserter 249,-2 E
+e extraRed/north/line/235 small-electric-pole 253,0
+e extraRed/north/line/236 small-electric-pole 249,0
+e extraRed/north/line/237 assembling-machine-2 251,2 recipe=advanced-circuit
+e extraRed/north/line/238 inserter 253,2 E
+e extraRed/north/line/239 long-handed-inserter 253,1 E
+e extraRed/north/line/240 fast-inserter 249,2 W
+e extraRed/north/line/241 long-handed-inserter 249,1 E
+e extraRed/north/line/242 small-electric-pole 253,3
+e extraRed/north/line/243 small-electric-pole 249,3
+e extraRed/north/line/244 assembling-machine-2 251,5 recipe=advanced-circuit
+e extraRed/north/line/245 inserter 253,5 E
+e extraRed/north/line/246 long-handed-inserter 253,4 E
+e extraRed/north/line/247 fast-inserter 249,5 W
+e extraRed/north/line/248 long-handed-inserter 249,4 E
+e extraRed/north/line/249 small-electric-pole 253,6
+e extraRed/north/line/250 small-electric-pole 249,6
+e extraRed/north/line/251 assembling-machine-2 251,8 recipe=advanced-circuit
+e extraRed/north/line/252 inserter 253,8 E
+e extraRed/north/line/253 long-handed-inserter 253,7 E
+e extraRed/north/line/254 fast-inserter 249,8 W
+e extraRed/north/line/255 long-handed-inserter 249,7 E
+e extraRed/north/line/256 small-electric-pole 253,9
+e extraRed/north/line/257 small-electric-pole 249,9
+e extraRed/north/line/258 assembling-machine-2 251,11 recipe=advanced-circuit
+e extraRed/north/line/259 inserter 253,11 E
+e extraRed/north/line/260 long-handed-inserter 253,10 E
+e extraRed/north/line/261 fast-inserter 249,11 W
+e extraRed/north/line/262 long-handed-inserter 249,10 E
+e extraRed/north/line/263 small-electric-pole 253,12
+e extraRed/north/line/264 small-electric-pole 249,12
+e extraRed/north/line/265 assembling-machine-2 251,14 recipe=advanced-circuit
+e extraRed/north/line/266 inserter 253,14 E
+e extraRed/north/line/267 long-handed-inserter 253,13 E
+e extraRed/north/line/268 fast-inserter 249,14 W
+e extraRed/north/line/269 long-handed-inserter 249,13 E
+e extraRed/north/line/270 small-electric-pole 253,15
+e extraRed/north/line/271 small-electric-pole 249,15
+e extraRed/north/line/272 assembling-machine-2 251,17 recipe=advanced-circuit
+e extraRed/north/line/273 inserter 253,17 E
+e extraRed/north/line/274 long-handed-inserter 253,16 E
+e extraRed/north/line/275 fast-inserter 249,17 W
+e extraRed/north/line/276 long-handed-inserter 249,16 E
+e extraRed/north/line/277 small-electric-pole 253,18
+e extraRed/north/line/278 small-electric-pole 249,18
+e extraRed/north/line/279 assembling-machine-2 251,20 recipe=advanced-circuit
+e extraRed/north/line/280 inserter 253,20 E
+e extraRed/north/line/281 long-handed-inserter 253,19 E
+e extraRed/north/line/282 fast-inserter 249,20 W
+e extraRed/north/line/283 long-handed-inserter 249,19 E
+e extraRed/north/line/284 small-electric-pole 253,21
+e extraRed/north/line/285 small-electric-pole 249,21
+e extraRed/north/line/286 transport-belt 247,-11
+e extraRed/north/line/287 transport-belt 247,-10
+e extraRed/north/line/288 transport-belt 247,-9
+e extraRed/north/line/289 transport-belt 247,-8
+e extraRed/north/line/290 transport-belt 247,-7
+e extraRed/north/line/291 transport-belt 247,-6
+e extraRed/north/line/292 transport-belt 247,-5
+e extraRed/north/line/293 transport-belt 247,-4
+e extraRed/north/line/294 transport-belt 247,-3
+e extraRed/north/line/295 transport-belt 247,-2
+e extraRed/north/line/296 transport-belt 247,-1
+e extraRed/north/line/297 transport-belt 247,0
+e extraRed/north/line/298 transport-belt 247,1
+e extraRed/north/line/299 transport-belt 247,2
+e extraRed/north/line/300 transport-belt 247,3
+e extraRed/north/line/301 transport-belt 247,4
+e extraRed/north/line/302 transport-belt 247,5
+e extraRed/north/line/303 transport-belt 247,6
+e extraRed/north/line/304 transport-belt 247,7
+e extraRed/north/line/305 transport-belt 247,8
+e extraRed/north/line/306 transport-belt 247,9
+e extraRed/north/line/307 transport-belt 247,10
+e extraRed/north/line/308 transport-belt 247,11
+e extraRed/north/line/309 transport-belt 247,12
+e extraRed/north/line/310 transport-belt 247,13
+e extraRed/north/line/311 transport-belt 247,14
+e extraRed/north/line/312 transport-belt 247,15
+e extraRed/north/line/313 transport-belt 247,16
+e extraRed/north/line/314 transport-belt 247,17
+e extraRed/north/line/315 transport-belt 247,18
+e extraRed/north/line/316 transport-belt 247,19
+e extraRed/north/line/317 underground-belt 247,-12 ug=in
+e extraRed/north/line/318 underground-belt 247,-17 ug=out
+e extraRed/north/line/319 assembling-machine-2 258,-14 recipe=copper-cable
+e extraRed/north/line/320 fast-inserter 256,-14 W
+e extraRed/north/line/321 fast-inserter 260,-15 W
+e extraRed/north/line/322 fast-inserter 260,-14 W
+e extraRed/north/line/323 small-electric-pole 256,-13
+e extraRed/north/line/324 small-electric-pole 260,-13
+e extraRed/north/line/325 assembling-machine-2 258,-11 recipe=copper-cable
+e extraRed/north/line/326 fast-inserter 256,-11 W
+e extraRed/north/line/327 fast-inserter 260,-12 W
+e extraRed/north/line/328 fast-inserter 260,-11 W
+e extraRed/north/line/329 small-electric-pole 256,-10
+e extraRed/north/line/330 small-electric-pole 260,-10
+e extraRed/north/line/331 transport-belt 261,-15 S
+e extraRed/north/line/332 transport-belt 261,-14 S
+e extraRed/north/line/333 transport-belt 261,-13 S
+e extraRed/north/line/334 transport-belt 261,-12 S
+e extraRed/north/line/335 transport-belt 261,-11 S
+e extraRed/north/line/336 transport-belt 261,-10 S
+e extraRed/north/line/337 transport-belt 261,-9 S
+e extraRed/north/line/338 transport-belt 261,-8 S
+e extraRed/north/line/339 transport-belt 261,-7 S
+e extraRed/north/line/340 transport-belt 261,-6 S
+e extraRed/north/line/341 transport-belt 261,-5 S
+e extraRed/north/line/342 transport-belt 261,-4 S
+e extraRed/north/line/343 transport-belt 261,-3 S
+e extraRed/north/line/344 transport-belt 261,-2 S
+e extraRed/north/line/345 transport-belt 261,-1 S
+e extraRed/north/line/346 transport-belt 261,0 S
+e extraRed/north/line/347 transport-belt 261,1 S
+e extraRed/north/line/348 transport-belt 261,2 S
+e extraRed/north/line/349 transport-belt 261,3 S
+e extraRed/north/line/350 transport-belt 261,4 S
+e extraRed/north/line/351 transport-belt 261,5 S
+e extraRed/north/line/352 transport-belt 261,6 S
+e extraRed/north/line/353 transport-belt 261,7 S
+e extraRed/north/line/354 transport-belt 261,8 S
+e extraRed/north/line/355 transport-belt 261,9 S
+e extraRed/north/line/356 transport-belt 261,10 S
+e extraRed/north/line/357 transport-belt 261,11 S
+e extraRed/north/line/358 transport-belt 261,12 S
+e extraRed/north/line/359 transport-belt 261,13 S
+e extraRed/north/line/360 transport-belt 261,14 S
+e extraRed/north/line/361 transport-belt 261,15 S
+e extraRed/north/line/362 transport-belt 261,16 S
+e extraRed/north/line/363 transport-belt 261,17 S
+e extraRed/north/line/364 transport-belt 261,18 S
+e extraRed/north/line/365 transport-belt 261,19 S
+e extraRed/north/line/366 transport-belt 261,20 S
+e extraRed/north/line/367 assembling-machine-2 258,-7 recipe=advanced-circuit
+e extraRed/north/line/368 inserter 256,-7 W
+e extraRed/north/line/369 long-handed-inserter 256,-8 W
+e extraRed/north/line/370 fast-inserter 260,-7 E
+e extraRed/north/line/371 long-handed-inserter 260,-8 W
+e extraRed/north/line/372 small-electric-pole 256,-6
+e extraRed/north/line/373 small-electric-pole 260,-6
+e extraRed/north/line/374 assembling-machine-2 258,-4 recipe=advanced-circuit
+e extraRed/north/line/375 inserter 256,-4 W
+e extraRed/north/line/376 long-handed-inserter 256,-5 W
+e extraRed/north/line/377 fast-inserter 260,-4 E
+e extraRed/north/line/378 long-handed-inserter 260,-5 W
+e extraRed/north/line/379 small-electric-pole 256,-3
+e extraRed/north/line/380 small-electric-pole 260,-3
+e extraRed/north/line/381 assembling-machine-2 258,-1 recipe=advanced-circuit
+e extraRed/north/line/382 inserter 256,-1 W
+e extraRed/north/line/383 long-handed-inserter 256,-2 W
+e extraRed/north/line/384 fast-inserter 260,-1 E
+e extraRed/north/line/385 long-handed-inserter 260,-2 W
+e extraRed/north/line/386 small-electric-pole 256,0
+e extraRed/north/line/387 small-electric-pole 260,0
+e extraRed/north/line/388 assembling-machine-2 258,2 recipe=advanced-circuit
+e extraRed/north/line/389 inserter 256,2 W
+e extraRed/north/line/390 long-handed-inserter 256,1 W
+e extraRed/north/line/391 fast-inserter 260,2 E
+e extraRed/north/line/392 long-handed-inserter 260,1 W
+e extraRed/north/line/393 small-electric-pole 256,3
+e extraRed/north/line/394 small-electric-pole 260,3
+e extraRed/north/line/395 assembling-machine-2 258,5 recipe=advanced-circuit
+e extraRed/north/line/396 inserter 256,5 W
+e extraRed/north/line/397 long-handed-inserter 256,4 W
+e extraRed/north/line/398 fast-inserter 260,5 E
+e extraRed/north/line/399 long-handed-inserter 260,4 W
+e extraRed/north/line/400 small-electric-pole 256,6
+e extraRed/north/line/401 small-electric-pole 260,6
+e extraRed/north/line/402 assembling-machine-2 258,8 recipe=advanced-circuit
+e extraRed/north/line/403 inserter 256,8 W
+e extraRed/north/line/404 long-handed-inserter 256,7 W
+e extraRed/north/line/405 fast-inserter 260,8 E
+e extraRed/north/line/406 long-handed-inserter 260,7 W
+e extraRed/north/line/407 small-electric-pole 256,9
+e extraRed/north/line/408 small-electric-pole 260,9
+e extraRed/north/line/409 assembling-machine-2 258,11 recipe=advanced-circuit
+e extraRed/north/line/410 inserter 256,11 W
+e extraRed/north/line/411 long-handed-inserter 256,10 W
+e extraRed/north/line/412 fast-inserter 260,11 E
+e extraRed/north/line/413 long-handed-inserter 260,10 W
+e extraRed/north/line/414 small-electric-pole 256,12
+e extraRed/north/line/415 small-electric-pole 260,12
+e extraRed/north/line/416 assembling-machine-2 258,14 recipe=advanced-circuit
+e extraRed/north/line/417 inserter 256,14 W
+e extraRed/north/line/418 long-handed-inserter 256,13 W
+e extraRed/north/line/419 fast-inserter 260,14 E
+e extraRed/north/line/420 long-handed-inserter 260,13 W
+e extraRed/north/line/421 small-electric-pole 256,15
+e extraRed/north/line/422 small-electric-pole 260,15
+e extraRed/north/line/423 assembling-machine-2 258,17 recipe=advanced-circuit
+e extraRed/north/line/424 inserter 256,17 W
+e extraRed/north/line/425 long-handed-inserter 256,16 W
+e extraRed/north/line/426 fast-inserter 260,17 E
+e extraRed/north/line/427 long-handed-inserter 260,16 W
+e extraRed/north/line/428 small-electric-pole 256,18
+e extraRed/north/line/429 small-electric-pole 260,18
+e extraRed/north/line/430 assembling-machine-2 258,20 recipe=advanced-circuit
+e extraRed/north/line/431 inserter 256,20 W
+e extraRed/north/line/432 long-handed-inserter 256,19 W
+e extraRed/north/line/433 fast-inserter 260,20 E
+e extraRed/north/line/434 long-handed-inserter 260,19 W
+e extraRed/north/line/435 small-electric-pole 256,21
+e extraRed/north/line/436 small-electric-pole 260,21
+e extraRed/north/line/437 transport-belt 262,-11
+e extraRed/north/line/438 transport-belt 262,-10
+e extraRed/north/line/439 transport-belt 262,-9
+e extraRed/north/line/440 transport-belt 262,-8
+e extraRed/north/line/441 transport-belt 262,-7
+e extraRed/north/line/442 transport-belt 262,-6
+e extraRed/north/line/443 transport-belt 262,-5
+e extraRed/north/line/444 transport-belt 262,-4
+e extraRed/north/line/445 transport-belt 262,-3
+e extraRed/north/line/446 transport-belt 262,-2
+e extraRed/north/line/447 transport-belt 262,-1
+e extraRed/north/line/448 transport-belt 262,0
+e extraRed/north/line/449 transport-belt 262,1
+e extraRed/north/line/450 transport-belt 262,2
+e extraRed/north/line/451 transport-belt 262,3
+e extraRed/north/line/452 transport-belt 262,4
+e extraRed/north/line/453 transport-belt 262,5
+e extraRed/north/line/454 transport-belt 262,6
+e extraRed/north/line/455 transport-belt 262,7
+e extraRed/north/line/456 transport-belt 262,8
+e extraRed/north/line/457 transport-belt 262,9
+e extraRed/north/line/458 transport-belt 262,10
+e extraRed/north/line/459 transport-belt 262,11
+e extraRed/north/line/460 transport-belt 262,12
+e extraRed/north/line/461 transport-belt 262,13
+e extraRed/north/line/462 transport-belt 262,14
+e extraRed/north/line/463 transport-belt 262,15
+e extraRed/north/line/464 transport-belt 262,16
+e extraRed/north/line/465 transport-belt 262,17
+e extraRed/north/line/466 transport-belt 262,18
+e extraRed/north/line/467 transport-belt 262,19
+e extraRed/north/line/468 underground-belt 262,-12 ug=in
+e extraRed/north/line/469 underground-belt 262,-17 ug=out
+e extraRed/north/line/470 transport-belt 247,-18 E
+e extraRed/north/line/471 transport-belt 248,-18 E
+e extraRed/north/line/472 transport-belt 249,-18 E
+e extraRed/north/line/473 transport-belt 250,-18 E
+e extraRed/north/line/474 transport-belt 251,-18 E
+e extraRed/north/line/475 transport-belt 252,-18 E
+e extraRed/north/line/476 transport-belt 253,-18 E
+e extraRed/north/line/477 transport-belt 254,-18 E
+e extraRed/north/line/478 transport-belt 255,-18 E
+e extraRed/north/line/479 transport-belt 256,-18 E
+e extraRed/north/line/480 transport-belt 257,-18 E
+e extraRed/north/line/481 transport-belt 258,-18 E
+e extraRed/north/line/482 transport-belt 259,-18 E
+e extraRed/north/line/483 transport-belt 260,-18 E
+e extraRed/north/line/484 transport-belt 261,-18 E
+e extraRed/north/line/485 transport-belt 262,-18 E
+e extraRed/north/line/486 transport-belt 263,-18 E
+e extraRed/north/line/487 transport-belt 264,-18 E
+e extraRed/north/line/488 transport-belt 265,-18 E
+e extraRed/north/line/489 transport-belt 266,-18 S
+e extraRed/north/line/490 underground-belt 266,-17 S ug=in
+e extraRed/north/line/491 underground-belt 266,-12 S ug=out
+e extraRed/north/line/492 underground-belt 266,-11 S ug=in
+e extraRed/north/line/493 underground-belt 266,-6 S ug=out
+e extraRed/north/line/494 underground-belt 266,-5 S ug=in
+e extraRed/north/line/495 underground-belt 266,0 S ug=out
+e extraRed/north/line/496 underground-belt 266,1 S ug=in
+e extraRed/north/line/497 underground-belt 266,6 S ug=out
+e extraRed/north/line/498 underground-belt 266,7 S ug=in
+e extraRed/north/line/499 underground-belt 266,12 S ug=out
+e extraRed/north/line/500 transport-belt 266,13 S
+e extraRed/north/line/501 transport-belt 266,14 S
+e extraRed/north/line/502 transport-belt 266,15 S
+e extraRed/north/line/503 transport-belt 266,16 S
+e extraRed/north/line/504 transport-belt 266,17 S
+e extraRed/north/line/505 transport-belt 266,18 S
+e extraRed/north/line/506 transport-belt 266,19 S
+e extraRed/north/line/507 transport-belt 266,20 S
+e extraRed/north/line/508 transport-belt 266,21 S
+e extraRed/north/line/509 transport-belt 266,22 S
+e extraRed/north/line/510 transport-belt 266,23 S
+e extraRed/north/line/511 transport-belt 266,24 S
+e extraRed/north/line/512 transport-belt 266,25 S
+e extraRed/north/line/513 transport-belt 266,26 S
+e extraRed/north/line/514 transport-belt 266,27 S
+e extraRed/north/line/515 transport-belt 266,28 S
+e extraRed/north/line/516 transport-belt 266,29 S
+e extraRed/north/line/517 transport-belt 266,30 S
+e extraRed/north/line/518 transport-belt 266,31 S
+e extraRed/north/line/519 transport-belt 266,32 S
+e extraRed/north/line/520 transport-belt 266,33 S
+e extraRed/north/line/521 transport-belt 266,34 S
+e extraRed/north/line/522 transport-belt 266,35 S
+e extraRed/north/line/523 transport-belt 266,36 S
+e extraRed/north/line/524 transport-belt 266,37 S
+e extraRed/north/line/525 transport-belt 266,38 S
+e extraRed/north/line/526 transport-belt 266,39 S
+e extraRed/north/line/527 transport-belt 266,40 S
+e extraRed/north/line/528 transport-belt 266,41 S
+e extraRed/north/line/529 underground-belt 266,42 S ug=in
+e extraRed/north/line/530 underground-belt 266,47 S ug=out
+e extraRed/north/line/531 transport-belt 266,48 S
+e extraRed/north/line/532 transport-belt 266,49 S
+e extraRed/north/line/533 small-electric-pole 248,28
+e extraRed/north/line/534 small-electric-pole 264,15
+e gold/row/bench0/m/m assembling-machine-2 239,141 recipe=utility-science-pack
+e gold/row/bench1/m/m assembling-machine-2 239,145 recipe=utility-science-pack
+e gold/row/bench2/m/m assembling-machine-2 239,149 recipe=utility-science-pack
+e gold/row/bench3/m/m assembling-machine-2 239,153 recipe=utility-science-pack
+e gold/row/bench4/m/m assembling-machine-2 239,157 recipe=utility-science-pack
+e gold/row/bench5/m/m assembling-machine-2 239,161 recipe=utility-science-pack
+e gold/row/bench6/m/m assembling-machine-2 239,165 recipe=utility-science-pack
+e gold/row/bench7/m/m assembling-machine-2 239,169 recipe=utility-science-pack
+e gold/row/bench8/m/m assembling-machine-2 239,173 recipe=utility-science-pack
+e gold/row/bench9/m/m assembling-machine-2 239,177 recipe=utility-science-pack
+e gold/row/bench10/m/m assembling-machine-2 239,181 recipe=utility-science-pack
+e gold/row/bench11/m/m assembling-machine-2 239,185 recipe=utility-science-pack
+e gold/row/finished/m/m storage-chest 242,134
+e gold/row/line/1 underground-belt 236,124 S ug=in
+e gold/row/line/2 underground-belt 236,129 S ug=out
+e gold/row/line/3 underground-belt 236,130 S ug=in
+e gold/row/line/4 underground-belt 236,135 S ug=out
+e gold/row/line/5 transport-belt 236,123 S
+e gold/row/line/6 transport-belt 236,136 S
+e gold/row/line/7 transport-belt 236,137 S
+e gold/row/line/8 transport-belt 236,138 S
+e gold/row/line/9 transport-belt 236,139 S
+e gold/row/line/10 transport-belt 236,140 S
+e gold/row/line/11 transport-belt 236,141 S
+e gold/row/line/12 transport-belt 236,142 S
+e gold/row/line/13 transport-belt 236,143 S
+e gold/row/line/14 transport-belt 236,144 S
+e gold/row/line/15 transport-belt 236,145 S
+e gold/row/line/16 transport-belt 236,146 S
+e gold/row/line/17 transport-belt 236,147 S
+e gold/row/line/18 transport-belt 236,148 S
+e gold/row/line/19 transport-belt 236,149 S
+e gold/row/line/20 transport-belt 236,150 S
+e gold/row/line/21 transport-belt 236,151 S
+e gold/row/line/22 transport-belt 236,152 S
+e gold/row/line/23 transport-belt 236,153 S
+e gold/row/line/24 transport-belt 236,154 S
+e gold/row/line/25 transport-belt 236,155 S
+e gold/row/line/26 transport-belt 236,156 S
+e gold/row/line/27 transport-belt 236,157 S
+e gold/row/line/28 transport-belt 236,158 S
+e gold/row/line/29 transport-belt 236,159 S
+e gold/row/line/30 transport-belt 236,160 S
+e gold/row/line/31 transport-belt 236,161 S
+e gold/row/line/32 transport-belt 236,162 S
+e gold/row/line/33 transport-belt 236,163 S
+e gold/row/line/34 transport-belt 236,164 S
+e gold/row/line/35 transport-belt 236,165 S
+e gold/row/line/36 transport-belt 236,166 S
+e gold/row/line/37 transport-belt 236,167 S
+e gold/row/line/38 transport-belt 236,168 S
+e gold/row/line/39 transport-belt 236,169 S
+e gold/row/line/40 transport-belt 236,170 S
+e gold/row/line/41 transport-belt 236,171 S
+e gold/row/line/42 transport-belt 236,172 S
+e gold/row/line/43 transport-belt 236,173 S
+e gold/row/line/44 transport-belt 236,174 S
+e gold/row/line/45 transport-belt 236,175 S
+e gold/row/line/46 transport-belt 236,176 S
+e gold/row/line/47 transport-belt 236,177 S
+e gold/row/line/48 transport-belt 236,178 S
+e gold/row/line/49 transport-belt 236,179 S
+e gold/row/line/50 transport-belt 236,180 S
+e gold/row/line/51 transport-belt 236,181 S
+e gold/row/line/52 transport-belt 236,182 S
+e gold/row/line/53 transport-belt 236,183 S
+e gold/row/line/54 transport-belt 236,184 S
+e gold/row/line/55 transport-belt 236,185 S
+e gold/row/line/56 underground-belt 243,124 S ug=in
+e gold/row/line/57 underground-belt 243,129 S ug=out
+e gold/row/line/58 underground-belt 243,130 S ug=in
+e gold/row/line/59 underground-belt 243,135 S ug=out
+e gold/row/line/60 transport-belt 243,122 S
+e gold/row/line/61 transport-belt 243,123 S
+e gold/row/line/62 transport-belt 243,136 S
+e gold/row/line/63 transport-belt 243,137 S
+e gold/row/line/64 transport-belt 243,138 S
+e gold/row/line/65 transport-belt 243,139 S
+e gold/row/line/66 transport-belt 243,140 S
+e gold/row/line/67 transport-belt 243,141 S
+e gold/row/line/68 transport-belt 243,142 S
+e gold/row/line/69 transport-belt 243,143 S
+e gold/row/line/70 transport-belt 243,144 S
+e gold/row/line/71 transport-belt 243,145 S
+e gold/row/line/72 transport-belt 243,146 S
+e gold/row/line/73 transport-belt 243,147 S
+e gold/row/line/74 transport-belt 243,148 S
+e gold/row/line/75 transport-belt 243,149 S
+e gold/row/line/76 transport-belt 243,150 S
+e gold/row/line/77 transport-belt 243,151 S
+e gold/row/line/78 transport-belt 243,152 S
+e gold/row/line/79 transport-belt 243,153 S
+e gold/row/line/80 transport-belt 243,154 S
+e gold/row/line/81 transport-belt 243,155 S
+e gold/row/line/82 transport-belt 243,156 S
+e gold/row/line/83 transport-belt 243,157 S
+e gold/row/line/84 transport-belt 243,158 S
+e gold/row/line/85 transport-belt 243,159 S
+e gold/row/line/86 transport-belt 243,160 S
+e gold/row/line/87 transport-belt 243,161 S
+e gold/row/line/88 transport-belt 243,162 S
+e gold/row/line/89 transport-belt 243,163 S
+e gold/row/line/90 transport-belt 243,164 S
+e gold/row/line/91 transport-belt 243,165 S
+e gold/row/line/92 transport-belt 243,166 S
+e gold/row/line/93 transport-belt 243,167 S
+e gold/row/line/94 transport-belt 243,168 S
+e gold/row/line/95 transport-belt 243,169 S
+e gold/row/line/96 transport-belt 243,170 S
+e gold/row/line/97 transport-belt 243,171 S
+e gold/row/line/98 transport-belt 243,172 S
+e gold/row/line/99 transport-belt 243,173 S
+e gold/row/line/100 transport-belt 243,174 S
+e gold/row/line/101 transport-belt 243,175 S
+e gold/row/line/102 transport-belt 243,176 S
+e gold/row/line/103 transport-belt 243,177 S
+e gold/row/line/104 transport-belt 243,178 S
+e gold/row/line/105 transport-belt 243,179 S
+e gold/row/line/106 transport-belt 243,180 S
+e gold/row/line/107 transport-belt 243,181 S
+e gold/row/line/108 transport-belt 243,182 S
+e gold/row/line/109 transport-belt 243,183 S
+e gold/row/line/110 transport-belt 243,184 S
+e gold/row/line/111 transport-belt 243,185 S
+e gold/row/line/112 transport-belt 242,136
+e gold/row/line/113 transport-belt 242,137
+e gold/row/line/114 transport-belt 242,138
+e gold/row/line/115 transport-belt 242,139
+e gold/row/line/116 transport-belt 242,140
+e gold/row/line/117 transport-belt 242,141
+e gold/row/line/118 transport-belt 242,142
+e gold/row/line/119 transport-belt 242,143
+e gold/row/line/120 transport-belt 242,144
+e gold/row/line/121 transport-belt 242,145
+e gold/row/line/122 transport-belt 242,146
+e gold/row/line/123 transport-belt 242,147
+e gold/row/line/124 transport-belt 242,148
+e gold/row/line/125 transport-belt 242,149
+e gold/row/line/126 transport-belt 242,150
+e gold/row/line/127 transport-belt 242,151
+e gold/row/line/128 transport-belt 242,152
+e gold/row/line/129 transport-belt 242,153
+e gold/row/line/130 transport-belt 242,154
+e gold/row/line/131 transport-belt 242,155
+e gold/row/line/132 transport-belt 242,156
+e gold/row/line/133 transport-belt 242,157
+e gold/row/line/134 transport-belt 242,158
+e gold/row/line/135 transport-belt 242,159
+e gold/row/line/136 transport-belt 242,160
+e gold/row/line/137 transport-belt 242,161
+e gold/row/line/138 transport-belt 242,162
+e gold/row/line/139 transport-belt 242,163
+e gold/row/line/140 transport-belt 242,164
+e gold/row/line/141 transport-belt 242,165
+e gold/row/line/142 transport-belt 242,166
+e gold/row/line/143 transport-belt 242,167
+e gold/row/line/144 transport-belt 242,168
+e gold/row/line/145 transport-belt 242,169
+e gold/row/line/146 transport-belt 242,170
+e gold/row/line/147 transport-belt 242,171
+e gold/row/line/148 transport-belt 242,172
+e gold/row/line/149 transport-belt 242,173
+e gold/row/line/150 transport-belt 242,174
+e gold/row/line/151 transport-belt 242,175
+e gold/row/line/152 transport-belt 242,176
+e gold/row/line/153 transport-belt 242,177
+e gold/row/line/154 transport-belt 242,178
+e gold/row/line/155 transport-belt 242,179
+e gold/row/line/156 transport-belt 242,180
+e gold/row/line/157 transport-belt 242,181
+e gold/row/line/158 transport-belt 242,182
+e gold/row/line/159 transport-belt 242,183
+e gold/row/line/160 transport-belt 242,184
+e gold/row/line/161 transport-belt 242,185
+e gold/row/line/162 fast-inserter 242,135 S
+e gold/row/line/163 small-electric-pole 237,123
+e gold/row/line/164 small-electric-pole 237,129
+e gold/row/line/165 small-electric-pole 237,135
+e gold/row/line/166 small-electric-pole 241,135
+e gold/row/line/167 fast-inserter 237,141 W
+e gold/row/line/168 long-handed-inserter 241,140 E
+e gold/row/line/169 inserter 241,141 W
+e gold/row/line/170 small-electric-pole 237,142
+e gold/row/line/171 small-electric-pole 241,142
+e gold/row/line/172 fast-inserter 237,145 W
+e gold/row/line/173 long-handed-inserter 241,144 E
+e gold/row/line/174 inserter 241,145 W
+e gold/row/line/175 small-electric-pole 237,146
+e gold/row/line/176 small-electric-pole 241,146
+e gold/row/line/177 fast-inserter 237,149 W
+e gold/row/line/178 long-handed-inserter 241,148 E
+e gold/row/line/179 inserter 241,149 W
+e gold/row/line/180 small-electric-pole 237,150
+e gold/row/line/181 small-electric-pole 241,150
+e gold/row/line/182 fast-inserter 237,153 W
+e gold/row/line/183 long-handed-inserter 241,152 E
+e gold/row/line/184 inserter 241,153 W
+e gold/row/line/185 small-electric-pole 237,154
+e gold/row/line/186 small-electric-pole 241,154
+e gold/row/line/187 fast-inserter 237,157 W
+e gold/row/line/188 long-handed-inserter 241,156 E
+e gold/row/line/189 inserter 241,157 W
+e gold/row/line/190 small-electric-pole 237,158
+e gold/row/line/191 small-electric-pole 241,158
+e gold/row/line/192 fast-inserter 237,161 W
+e gold/row/line/193 long-handed-inserter 241,160 E
+e gold/row/line/194 inserter 241,161 W
+e gold/row/line/195 small-electric-pole 237,162
+e gold/row/line/196 small-electric-pole 241,162
+e gold/row/line/197 fast-inserter 237,165 W
+e gold/row/line/198 long-handed-inserter 241,164 E
+e gold/row/line/199 inserter 241,165 W
+e gold/row/line/200 small-electric-pole 237,166
+e gold/row/line/201 small-electric-pole 241,166
+e gold/row/line/202 fast-inserter 237,169 W
+e gold/row/line/203 long-handed-inserter 241,168 E
+e gold/row/line/204 inserter 241,169 W
+e gold/row/line/205 small-electric-pole 237,170
+e gold/row/line/206 small-electric-pole 241,170
+e gold/row/line/207 fast-inserter 237,173 W
+e gold/row/line/208 long-handed-inserter 241,172 E
+e gold/row/line/209 inserter 241,173 W
+e gold/row/line/210 small-electric-pole 237,174
+e gold/row/line/211 small-electric-pole 241,174
+e gold/row/line/212 fast-inserter 237,177 W
+e gold/row/line/213 long-handed-inserter 241,176 E
+e gold/row/line/214 inserter 241,177 W
+e gold/row/line/215 small-electric-pole 237,178
+e gold/row/line/216 small-electric-pole 241,178
+e gold/row/line/217 fast-inserter 237,181 W
+e gold/row/line/218 long-handed-inserter 241,180 E
+e gold/row/line/219 inserter 241,181 W
+e gold/row/line/220 small-electric-pole 237,182
+e gold/row/line/221 small-electric-pole 241,182
+e gold/row/line/222 fast-inserter 237,185 W
+e gold/row/line/223 long-handed-inserter 241,184 E
+e gold/row/line/224 inserter 241,185 W
+e gold/row/line/225 small-electric-pole 237,186
+e gold/row/line/226 small-electric-pole 241,186
+e productivityBank/row/line/1 transport-belt 256,77 S
+e productivityBank/row/line/2 transport-belt 256,78 S
+e productivityBank/row/line/3 transport-belt 257,75
+e productivityBank/row/line/4 transport-belt 257,76
+e productivityBank/row/line/5 transport-belt 257,77
+e productivityBank/row/line/6 transport-belt 257,78
+e productivityBank/row/line/7 transport-belt 257,79
+e productivityBank/row/line/8 transport-belt 257,80
+e productivityBank/row/line/9 transport-belt 257,81
+e productivityBank/row/line/10 transport-belt 257,82
+e productivityBank/row/line/11 transport-belt 257,83
+e productivityBank/row/line/12 transport-belt 257,84
+e productivityBank/row/line/13 transport-belt 257,85
+e productivityBank/row/line/14 transport-belt 257,86
+e productivityBank/row/line/15 transport-belt 257,87
+e productivityBank/row/line/16 transport-belt 257,88
+e productivityBank/row/line/17 transport-belt 257,89
+e productivityBank/row/line/18 transport-belt 257,90
+e productivityBank/row/line/19 transport-belt 257,91
+e productivityBank/row/line/20 transport-belt 257,92
+e productivityBank/row/line/21 long-handed-inserter 258,77 E
+e productivityBank/row/line/22 fast-inserter 258,76 W
+e productivityBank/row/line/23 small-electric-pole 258,75
+e productivityBank/row/line/24 long-handed-inserter 258,78 E
+e productivityBank/row/line/25 fast-inserter 258,79 W
+e productivityBank/row/line/26 small-electric-pole 258,80
+e productivityBank/row/line/27 long-handed-inserter 258,81 E
+e productivityBank/row/line/28 fast-inserter 258,82 W
+e productivityBank/row/line/29 small-electric-pole 258,83
+e productivityBank/row/line/30 long-handed-inserter 258,84 E
+e productivityBank/row/line/31 fast-inserter 258,85 W
+e productivityBank/row/line/32 small-electric-pole 258,86
+e productivityBank/row/line/33 long-handed-inserter 258,87 E
+e productivityBank/row/line/34 fast-inserter 258,88 W
+e productivityBank/row/line/35 small-electric-pole 258,89
+e productivityBank/row/line/36 long-handed-inserter 258,90 E
+e productivityBank/row/line/37 fast-inserter 258,91 W
+e productivityBank/row/p0/m/m assembling-machine-2 260,76 recipe=productivity-module
+e productivityBank/row/p1/m/m assembling-machine-2 260,79 recipe=productivity-module
+e productivityBank/row/p2/m/m assembling-machine-2 260,82 recipe=productivity-module
+e productivityBank/row/p3/m/m assembling-machine-2 260,85 recipe=productivity-module
+e productivityBank/row/p4/m/m assembling-machine-2 260,88 recipe=productivity-module
+e productivityBank/row/p5/m/m assembling-machine-2 260,91 recipe=productivity-module
+e productivityBank/tap/1 inserter 256,76 filters='[{"index":1,"name":"productivity-module"}]' use_filters=true
+e productivityBank/tap/2 small-electric-pole 251,93
+e productivityBank/tap/3 fast-inserter 251,91 W
+e productivityBank/tap/4 fast-inserter 251,92 W
+e productivityBank/tap/5 transport-belt 252,91 S
+e productivityBank/tap/6 transport-belt 252,92 E
+e productivityBank/tap/7 transport-belt 253,92 S
+e productivityBank/tap/8 transport-belt 249,85 S
+e productivityBank/tap/9 underground-belt 249,86 S ug=in
+e productivityBank/tap/10 underground-belt 249,91 S ug=out
+e productivityBank/tap/11 transport-belt 249,92 S
+e productivityBank/tap/12 transport-belt 249,93 W
+e productivityBank/tap/13 transport-belt 248,93 S
+e productivityBank/tap/14 transport-belt 248,94 E
+e productivityBank/tap/15 underground-belt 249,94 E ug=in
+e productivityBank/tap/16 underground-belt 252,94 E ug=out
+e productivityBank/tap/17 transport-belt 253,94
+e productivityBank/tap/18 transport-belt 253,93 E
+e productivityBank/tap/19 underground-belt 254,93 E ug=in
+e productivityBank/tap/20 underground-belt 257,93 E ug=out
+e productivityBank/tap/21 transport-belt 258,93
+e productivityBank/tap/22 transport-belt 258,92 W
+e propellant/parts/1 pipe 285,69
+e propellant/parts/2 pipe 285,70
+e propellant/parts/3 pipe 285,71
+e propellant/parts/4 pipe 285,72
+e propellant/parts/5 pipe 285,73
+e propellant/parts/6 pipe 285,74
+e propellant/parts/7 pipe 285,75
+e propellant/parts/8 pipe 285,76
+e propellant/parts/9 pipe 285,77
+e propellant/parts/10 pipe 285,78
+e propellant/parts/11 pipe 285,79
+e propellant/parts/12 pipe 285,80
+e propellant/parts/13 pipe 285,81
+e propellant/parts/14 pipe 285,82
+e propellant/parts/15 pipe 285,83
+e propellant/parts/16 pipe 285,84
+e propellant/parts/17 pipe 285,85
+e propellant/parts/18 pipe 285,86
+e propellant/parts/19 pipe 285,87
+e propellant/parts/20 pipe 285,88
+e propellant/parts/21 pipe 285,89
+e propellant/parts/22 pipe 285,90
+e propellant/parts/23 pipe 285,91
+e propellant/parts/24 pipe 285,92
+e propellant/parts/25 pipe 285,93
+e propellant/parts/26 transport-belt 279,71
+e propellant/parts/27 transport-belt 279,72
+e propellant/parts/28 transport-belt 279,73
+e propellant/parts/29 transport-belt 279,74
+e propellant/parts/30 transport-belt 279,75
+e propellant/parts/31 transport-belt 279,76
+e propellant/parts/32 transport-belt 279,77
+e propellant/parts/33 transport-belt 279,78
+e propellant/parts/34 transport-belt 279,79
+e propellant/parts/35 transport-belt 279,80
+e propellant/parts/36 transport-belt 279,81
+e propellant/parts/37 transport-belt 279,82
+e propellant/parts/38 transport-belt 279,83
+e propellant/parts/39 transport-belt 279,84
+e propellant/parts/40 transport-belt 279,85
+e propellant/parts/41 transport-belt 279,86
+e propellant/parts/42 transport-belt 279,87
+e propellant/parts/43 transport-belt 279,88
+e propellant/parts/44 transport-belt 279,89
+e propellant/parts/45 transport-belt 279,90
+e propellant/parts/46 transport-belt 279,91
+e propellant/parts/47 transport-belt 279,92
+e propellant/parts/48 transport-belt 279,93
+e propellant/parts/49 transport-belt 278,73 S
+e propellant/parts/50 transport-belt 278,74 S
+e propellant/parts/51 transport-belt 278,75 S
+e propellant/parts/52 transport-belt 278,76 S
+e propellant/parts/53 transport-belt 278,77 S
+e propellant/parts/54 transport-belt 278,78 S
+e propellant/parts/55 transport-belt 278,79 S
+e propellant/parts/56 transport-belt 278,80 S
+e propellant/parts/57 transport-belt 278,81 S
+e propellant/parts/58 transport-belt 278,82 S
+e propellant/parts/59 transport-belt 278,83 S
+e propellant/parts/60 transport-belt 278,84 S
+e propellant/parts/61 transport-belt 278,85 S
+e propellant/parts/62 transport-belt 278,86 S
+e propellant/parts/63 transport-belt 278,87 S
+e propellant/parts/64 transport-belt 278,88 S
+e propellant/parts/65 transport-belt 278,89 S
+e propellant/parts/66 transport-belt 278,90 S
+e propellant/parts/67 transport-belt 278,91 S
+e propellant/parts/68 transport-belt 278,92 S
+e propellant/parts/69 transport-belt 278,93 S
+e propellant/parts/70 assembling-machine-2 282,72 E recipe=rocket-fuel
+e propellant/parts/71 pipe 284,72
+e propellant/parts/72 fast-inserter 280,72 W
+e propellant/parts/73 long-handed-inserter 280,73 E
+e propellant/parts/74 small-electric-pole 280,71
+e propellant/parts/75 assembling-machine-2 282,76 E recipe=rocket-fuel
+e propellant/parts/76 pipe 284,76
+e propellant/parts/77 fast-inserter 280,76 W
+e propellant/parts/78 long-handed-inserter 280,77 E
+e propellant/parts/79 small-electric-pole 280,75
+e propellant/parts/80 assembling-machine-2 282,80 E recipe=rocket-fuel
+e propellant/parts/81 pipe 284,80
+e propellant/parts/82 fast-inserter 280,80 W
+e propellant/parts/83 long-handed-inserter 280,81 E
+e propellant/parts/84 small-electric-pole 280,79
+e propellant/parts/85 assembling-machine-2 282,84 E recipe=rocket-fuel
+e propellant/parts/86 pipe 284,84
+e propellant/parts/87 fast-inserter 280,84 W
+e propellant/parts/88 long-handed-inserter 280,85 E
+e propellant/parts/89 small-electric-pole 280,83
+e propellant/parts/90 chemical-plant 282,89 E recipe=solid-fuel-from-light-oil
+e propellant/parts/91 pipe 284,88
+e propellant/parts/92 fast-inserter 280,89 E
+e propellant/parts/93 small-electric-pole 280,88
+e propellant/parts/94 chemical-plant 282,93 E recipe=solid-fuel-from-light-oil
+e propellant/parts/95 pipe 284,92
+e propellant/parts/96 fast-inserter 280,93 E
+e propellant/parts/97 small-electric-pole 280,92
+e propellant/parts/98 inserter 278,94
+e propellant/parts/99 storage-chest 278,95
+e propellant/parts/100 transport-belt 291,71
+e propellant/parts/101 transport-belt 291,72
+e propellant/parts/102 transport-belt 291,73
+e propellant/parts/103 transport-belt 291,74
+e propellant/parts/104 transport-belt 291,75
+e propellant/parts/105 transport-belt 291,76
+e propellant/parts/106 transport-belt 291,77
+e propellant/parts/107 transport-belt 291,78
+e propellant/parts/108 transport-belt 291,79
+e propellant/parts/109 transport-belt 291,80
+e propellant/parts/110 transport-belt 291,81
+e propellant/parts/111 transport-belt 291,82
+e propellant/parts/112 transport-belt 291,83
+e propellant/parts/113 transport-belt 291,84
+e propellant/parts/114 transport-belt 291,85
+e propellant/parts/115 transport-belt 291,86
+e propellant/parts/116 transport-belt 291,87
+e propellant/parts/117 transport-belt 291,88
+e propellant/parts/118 transport-belt 291,89
+e propellant/parts/119 transport-belt 291,90
+e propellant/parts/120 transport-belt 291,91
+e propellant/parts/121 transport-belt 291,92
+e propellant/parts/122 transport-belt 291,93
+e propellant/parts/123 transport-belt 292,73 S
+e propellant/parts/124 transport-belt 292,74 S
+e propellant/parts/125 transport-belt 292,75 S
+e propellant/parts/126 transport-belt 292,76 S
+e propellant/parts/127 transport-belt 292,77 S
+e propellant/parts/128 transport-belt 292,78 S
+e propellant/parts/129 transport-belt 292,79 S
+e propellant/parts/130 transport-belt 292,80 S
+e propellant/parts/131 transport-belt 292,81 S
+e propellant/parts/132 transport-belt 292,82 S
+e propellant/parts/133 transport-belt 292,83 S
+e propellant/parts/134 transport-belt 292,84 S
+e propellant/parts/135 transport-belt 292,85 S
+e propellant/parts/136 transport-belt 292,86 S
+e propellant/parts/137 transport-belt 292,87 S
+e propellant/parts/138 transport-belt 292,88 S
+e propellant/parts/139 transport-belt 292,89 S
+e propellant/parts/140 transport-belt 292,90 S
+e propellant/parts/141 transport-belt 292,91 S
+e propellant/parts/142 transport-belt 292,92 S
+e propellant/parts/143 transport-belt 292,93 S
+e propellant/parts/144 assembling-machine-2 288,72 W recipe=rocket-fuel
+e propellant/parts/145 pipe 286,72
+e propellant/parts/146 fast-inserter 290,72 E
+e propellant/parts/147 long-handed-inserter 290,73 W
+e propellant/parts/148 small-electric-pole 290,71
+e propellant/parts/149 assembling-machine-2 288,76 W recipe=rocket-fuel
+e propellant/parts/150 pipe 286,76
+e propellant/parts/151 fast-inserter 290,76 E
+e propellant/parts/152 long-handed-inserter 290,77 W
+e propellant/parts/153 small-electric-pole 290,75
+e propellant/parts/154 assembling-machine-2 288,80 W recipe=rocket-fuel
+e propellant/parts/155 pipe 286,80
+e propellant/parts/156 fast-inserter 290,80 E
+e propellant/parts/157 long-handed-inserter 290,81 W
+e propellant/parts/158 small-electric-pole 290,79
+e propellant/parts/159 assembling-machine-2 288,84 W recipe=rocket-fuel
+e propellant/parts/160 pipe 286,84
+e propellant/parts/161 fast-inserter 290,84 E
+e propellant/parts/162 long-handed-inserter 290,85 W
+e propellant/parts/163 small-electric-pole 290,83
+e propellant/parts/164 chemical-plant 288,89 W recipe=solid-fuel-from-light-oil
+e propellant/parts/165 pipe 286,88
+e propellant/parts/166 fast-inserter 290,89 W
+e propellant/parts/167 small-electric-pole 290,88
+e propellant/parts/168 chemical-plant 288,93 W recipe=solid-fuel-from-light-oil
+e propellant/parts/169 pipe 286,92
+e propellant/parts/170 fast-inserter 290,93 W
+e propellant/parts/171 small-electric-pole 290,92
+e propellant/parts/172 inserter 292,94
+e propellant/parts/173 storage-chest 292,95
+e propellant/parts/174 small-electric-pole 285,95
+e propellant/parts/175 small-electric-pole 281,95
+e propellant/parts/176 small-electric-pole 289,95
+e structures/row/bin/m/m storage-chest 243,68
+e structures/row/press0/m/m assembling-machine-2 239,71 recipe=low-density-structure
+e structures/row/press1/m/m assembling-machine-2 239,74 recipe=low-density-structure
+e structures/row/press2/m/m assembling-machine-2 239,77 recipe=low-density-structure
+e structures/row/press3/m/m assembling-machine-2 239,80 recipe=low-density-structure
+e structures/row/press4/m/m assembling-machine-2 239,83 recipe=low-density-structure
+e structures/row/press5/m/m assembling-machine-2 239,86 recipe=low-density-structure
+e structures/row/press6/m/m assembling-machine-2 239,89 recipe=low-density-structure
+e structures/row/press7/m/m assembling-machine-2 239,92 recipe=low-density-structure
+e structures/row/runs/1 transport-belt 235,68 S
+e structures/row/runs/2 transport-belt 235,69 S
+e structures/row/runs/3 transport-belt 235,70 S
+e structures/row/runs/4 transport-belt 235,71 S
+e structures/row/runs/5 transport-belt 235,72 S
+e structures/row/runs/6 transport-belt 235,73 S
+e structures/row/runs/7 transport-belt 235,74 S
+e structures/row/runs/8 transport-belt 235,75 S
+e structures/row/runs/9 transport-belt 235,76 S
+e structures/row/runs/10 transport-belt 235,77 S
+e structures/row/runs/11 transport-belt 235,78 S
+e structures/row/runs/12 transport-belt 235,79 S
+e structures/row/runs/13 transport-belt 235,80 S
+e structures/row/runs/14 transport-belt 235,81 S
+e structures/row/runs/15 transport-belt 235,82 S
+e structures/row/runs/16 transport-belt 235,83 S
+e structures/row/runs/17 transport-belt 235,84 S
+e structures/row/runs/18 transport-belt 235,85 S
+e structures/row/runs/19 transport-belt 235,86 S
+e structures/row/runs/20 transport-belt 235,87 S
+e structures/row/runs/21 transport-belt 235,88 S
+e structures/row/runs/22 transport-belt 235,89 S
+e structures/row/runs/23 transport-belt 235,90 S
+e structures/row/runs/24 transport-belt 235,91 S
+e structures/row/runs/25 transport-belt 235,92 S
+e structures/row/runs/26 transport-belt 235,93 S
+e structures/row/runs/27 transport-belt 236,68 S
+e structures/row/runs/28 transport-belt 236,69 S
+e structures/row/runs/29 transport-belt 236,70 S
+e structures/row/runs/30 transport-belt 236,71 S
+e structures/row/runs/31 transport-belt 236,72 S
+e structures/row/runs/32 transport-belt 236,73 S
+e structures/row/runs/33 transport-belt 236,74 S
+e structures/row/runs/34 transport-belt 236,75 S
+e structures/row/runs/35 transport-belt 236,76 S
+e structures/row/runs/36 transport-belt 236,77 S
+e structures/row/runs/37 transport-belt 236,78 S
+e structures/row/runs/38 transport-belt 236,79 S
+e structures/row/runs/39 transport-belt 236,80 S
+e structures/row/runs/40 transport-belt 236,81 S
+e structures/row/runs/41 transport-belt 236,82 S
+e structures/row/runs/42 transport-belt 236,83 S
+e structures/row/runs/43 transport-belt 236,84 S
+e structures/row/runs/44 transport-belt 236,85 S
+e structures/row/runs/45 transport-belt 236,86 S
+e structures/row/runs/46 transport-belt 236,87 S
+e structures/row/runs/47 transport-belt 236,88 S
+e structures/row/runs/48 transport-belt 236,89 S
+e structures/row/runs/49 transport-belt 236,90 S
+e structures/row/runs/50 transport-belt 236,91 S
+e structures/row/runs/51 transport-belt 236,92 S
+e structures/row/runs/52 transport-belt 236,93 S
+e structures/row/runs/53 transport-belt 242,68 S
+e structures/row/runs/54 transport-belt 242,69 S
+e structures/row/runs/55 transport-belt 242,70 S
+e structures/row/runs/56 transport-belt 242,71 S
+e structures/row/runs/57 transport-belt 242,72 S
+e structures/row/runs/58 transport-belt 242,73 S
+e structures/row/runs/59 transport-belt 242,74 S
+e structures/row/runs/60 transport-belt 242,75 S
+e structures/row/runs/61 transport-belt 242,76 S
+e structures/row/runs/62 transport-belt 242,77 S
+e structures/row/runs/63 transport-belt 242,78 S
+e structures/row/runs/64 transport-belt 242,79 S
+e structures/row/runs/65 transport-belt 242,80 S
+e structures/row/runs/66 transport-belt 242,81 S
+e structures/row/runs/67 transport-belt 242,82 S
+e structures/row/runs/68 transport-belt 242,83 S
+e structures/row/runs/69 transport-belt 242,84 S
+e structures/row/runs/70 transport-belt 242,85 S
+e structures/row/runs/71 transport-belt 242,86 S
+e structures/row/runs/72 transport-belt 242,87 S
+e structures/row/runs/73 transport-belt 242,88 S
+e structures/row/runs/74 transport-belt 242,89 S
+e structures/row/runs/75 transport-belt 242,90 S
+e structures/row/runs/76 transport-belt 242,91 S
+e structures/row/runs/77 transport-belt 242,92 S
+e structures/row/runs/78 transport-belt 242,93 S
+e structures/row/runs/79 transport-belt 243,70
+e structures/row/runs/80 transport-belt 243,71
+e structures/row/runs/81 transport-belt 243,72
+e structures/row/runs/82 transport-belt 243,73
+e structures/row/runs/83 transport-belt 243,74
+e structures/row/runs/84 transport-belt 243,75
+e structures/row/runs/85 transport-belt 243,76
+e structures/row/runs/86 transport-belt 243,77
+e structures/row/runs/87 transport-belt 243,78
+e structures/row/runs/88 transport-belt 243,79
+e structures/row/runs/89 transport-belt 243,80
+e structures/row/runs/90 transport-belt 243,81
+e structures/row/runs/91 transport-belt 243,82
+e structures/row/runs/92 transport-belt 243,83
+e structures/row/runs/93 transport-belt 243,84
+e structures/row/runs/94 transport-belt 243,85
+e structures/row/runs/95 transport-belt 243,86
+e structures/row/runs/96 transport-belt 243,87
+e structures/row/runs/97 transport-belt 243,88
+e structures/row/runs/98 transport-belt 243,89
+e structures/row/runs/99 transport-belt 243,90
+e structures/row/runs/100 transport-belt 243,91
+e structures/row/runs/101 transport-belt 243,92
+e structures/row/runs/102 transport-belt 243,93
+e structures/row/runs/103 inserter 243,69 S
+e structures/row/runs/104 fast-inserter 237,71 W
+e structures/row/runs/105 long-handed-inserter 237,70 W
+e structures/row/runs/106 inserter 241,71 E
+e structures/row/runs/107 long-handed-inserter 241,72 W
+e structures/row/runs/108 small-electric-pole 237,72
+e structures/row/runs/109 small-electric-pole 241,70
+e structures/row/runs/110 fast-inserter 237,74 W
+e structures/row/runs/111 long-handed-inserter 237,73 W
+e structures/row/runs/112 inserter 241,74 E
+e structures/row/runs/113 long-handed-inserter 241,75 W
+e structures/row/runs/114 small-electric-pole 237,75
+e structures/row/runs/115 small-electric-pole 241,73
+e structures/row/runs/116 fast-inserter 237,77 W
+e structures/row/runs/117 long-handed-inserter 237,76 W
+e structures/row/runs/118 inserter 241,77 E
+e structures/row/runs/119 long-handed-inserter 241,78 W
+e structures/row/runs/120 small-electric-pole 237,78
+e structures/row/runs/121 small-electric-pole 241,76
+e structures/row/runs/122 fast-inserter 237,80 W
+e structures/row/runs/123 long-handed-inserter 237,79 W
+e structures/row/runs/124 inserter 241,80 E
+e structures/row/runs/125 long-handed-inserter 241,81 W
+e structures/row/runs/126 small-electric-pole 237,81
+e structures/row/runs/127 small-electric-pole 241,79
+e structures/row/runs/128 fast-inserter 237,83 W
+e structures/row/runs/129 long-handed-inserter 237,82 W
+e structures/row/runs/130 inserter 241,83 E
+e structures/row/runs/131 long-handed-inserter 241,84 W
+e structures/row/runs/132 small-electric-pole 237,84
+e structures/row/runs/133 small-electric-pole 241,82
+e structures/row/runs/134 fast-inserter 237,86 W
+e structures/row/runs/135 long-handed-inserter 237,85 W
+e structures/row/runs/136 inserter 241,86 E
+e structures/row/runs/137 long-handed-inserter 241,87 W
+e structures/row/runs/138 small-electric-pole 237,87
+e structures/row/runs/139 small-electric-pole 241,85
+e structures/row/runs/140 fast-inserter 237,89 W
+e structures/row/runs/141 long-handed-inserter 237,88 W
+e structures/row/runs/142 inserter 241,89 E
+e structures/row/runs/143 long-handed-inserter 241,90 W
+e structures/row/runs/144 small-electric-pole 237,90
+e structures/row/runs/145 small-electric-pole 241,88
+e structures/row/runs/146 fast-inserter 237,92 W
+e structures/row/runs/147 long-handed-inserter 237,91 W
+e structures/row/runs/148 inserter 241,92 E
+e structures/row/runs/149 long-handed-inserter 241,93 W
+e structures/row/runs/150 small-electric-pole 237,93
+e structures/row/runs/151 small-electric-pole 241,91
+e violet/row/finished/m/m storage-chest 254,138
+e violet/row/kiln0/m/m assembling-machine-2 253,107 recipe=electric-furnace
+e violet/row/kiln1/m/m assembling-machine-2 253,110 recipe=electric-furnace
+e violet/row/kiln2/m/m assembling-machine-2 253,113 recipe=electric-furnace
+e violet/row/kiln3/m/m assembling-machine-2 253,116 recipe=electric-furnace
+e violet/row/line/1 transport-belt 256,105 S
+e violet/row/line/2 transport-belt 255,105 S
+e violet/row/line/3 transport-belt 255,106 E
+e violet/row/line/4 transport-belt 256,106 S
+e violet/row/line/5 transport-belt 256,107 S
+e violet/row/line/6 transport-belt 256,108 S
+e violet/row/line/7 transport-belt 256,109 S
+e violet/row/line/8 transport-belt 256,110 S
+e violet/row/line/9 transport-belt 256,111 S
+e violet/row/line/10 transport-belt 256,112 S
+e violet/row/line/11 transport-belt 256,113 S
+e violet/row/line/12 transport-belt 256,114 S
+e violet/row/line/13 transport-belt 256,115 S
+e violet/row/line/14 transport-belt 256,116 S
+e violet/row/line/15 transport-belt 256,117 S
+e violet/row/line/16 transport-belt 256,118 S
+e violet/row/line/17 transport-belt 256,119 S
+e violet/row/line/18 transport-belt 256,120 S
+e violet/row/line/19 transport-belt 256,121 S
+e violet/row/line/20 transport-belt 256,122 S
+e violet/row/line/21 transport-belt 256,123 S
+e violet/row/line/22 transport-belt 256,124 S
+e violet/row/line/23 transport-belt 256,125 S
+e violet/row/line/24 transport-belt 256,126 S
+e violet/row/line/25 transport-belt 256,127 S
+e violet/row/line/26 transport-belt 256,128 S
+e violet/row/line/27 underground-belt 256,129 S ug=in
+e violet/row/line/28 underground-belt 256,131 S ug=out
+e violet/row/line/29 transport-belt 256,132 E
+e violet/row/line/30 transport-belt 257,132 S
+e violet/row/line/31 transport-belt 257,133 S
+e violet/row/line/32 transport-belt 257,134 S
+e violet/row/line/33 transport-belt 257,135 S
+e violet/row/line/34 transport-belt 257,136 S
+e violet/row/line/35 transport-belt 257,137 S
+e violet/row/line/36 transport-belt 257,138 S
+e violet/row/line/37 transport-belt 257,139 S
+e violet/row/line/38 transport-belt 257,140 S
+e violet/row/line/39 transport-belt 257,141 S
+e violet/row/line/40 transport-belt 257,142 S
+e violet/row/line/41 transport-belt 257,143 S
+e violet/row/line/42 transport-belt 257,144 S
+e violet/row/line/43 transport-belt 257,145 S
+e violet/row/line/44 transport-belt 257,146 S
+e violet/row/line/45 transport-belt 257,147 S
+e violet/row/line/46 transport-belt 257,148 S
+e violet/row/line/47 transport-belt 257,149 S
+e violet/row/line/48 transport-belt 257,150 S
+e violet/row/line/49 transport-belt 257,151 S
+e violet/row/line/50 transport-belt 257,152 S
+e violet/row/line/51 transport-belt 257,153 S
+e violet/row/line/52 transport-belt 257,154 S
+e violet/row/line/53 transport-belt 257,155 S
+e violet/row/line/54 transport-belt 257,156 S
+e violet/row/line/55 transport-belt 257,157 S
+e violet/row/line/56 transport-belt 257,158 S
+e violet/row/line/57 transport-belt 257,159 S
+e violet/row/line/58 transport-belt 257,160 S
+e violet/row/line/59 transport-belt 257,161 S
+e violet/row/line/60 transport-belt 257,162 S
+e violet/row/line/61 transport-belt 257,163 S
+e violet/row/line/62 transport-belt 257,164 S
+e violet/row/line/63 transport-belt 257,165 S
+e violet/row/line/64 transport-belt 257,166 S
+e violet/row/line/65 transport-belt 257,167 S
+e violet/row/line/66 transport-belt 257,168 S
+e violet/row/line/67 transport-belt 257,169 S
+e violet/row/line/68 transport-belt 257,170 S
+e violet/row/line/69 transport-belt 257,171 S
+e violet/row/line/70 transport-belt 257,172 S
+e violet/row/line/71 transport-belt 257,173 S
+e violet/row/line/72 transport-belt 257,174 S
+e violet/row/line/73 transport-belt 257,175 S
+e violet/row/line/74 transport-belt 257,176 S
+e violet/row/line/75 transport-belt 257,177 S
+e violet/row/line/76 transport-belt 257,178 S
+e violet/row/line/77 transport-belt 257,179 S
+e violet/row/line/78 transport-belt 257,180 S
+e violet/row/line/79 transport-belt 257,181 S
+e violet/row/line/80 transport-belt 257,182 S
+e violet/row/line/81 transport-belt 257,183 S
+e violet/row/line/82 transport-belt 257,184 S
+e violet/row/line/83 transport-belt 257,185 S
+e violet/row/line/84 transport-belt 257,105 S
+e violet/row/line/85 transport-belt 257,106 S
+e violet/row/line/86 transport-belt 257,107 S
+e violet/row/line/87 transport-belt 257,108 S
+e violet/row/line/88 transport-belt 257,109 S
+e violet/row/line/89 transport-belt 257,110 S
+e violet/row/line/90 transport-belt 257,111 S
+e violet/row/line/91 transport-belt 257,112 S
+e violet/row/line/92 transport-belt 257,113 S
+e violet/row/line/93 transport-belt 257,114 S
+e violet/row/line/94 transport-belt 257,115 S
+e violet/row/line/95 transport-belt 257,116 S
+e violet/row/line/96 transport-belt 257,117 S
+e violet/row/line/97 transport-belt 257,118 S
+e violet/row/line/98 transport-belt 257,119 S
+e violet/row/line/99 transport-belt 257,120 S
+e violet/row/line/100 transport-belt 257,121 S
+e violet/row/line/101 transport-belt 257,122 S
+e violet/row/line/102 transport-belt 257,123 S
+e violet/row/line/103 transport-belt 257,124 S
+e violet/row/line/104 transport-belt 257,125 S
+e violet/row/line/105 transport-belt 257,126 S
+e violet/row/line/106 transport-belt 257,127 S
+e violet/row/line/107 transport-belt 257,128 S
+e violet/row/line/108 transport-belt 257,129 S
+e violet/row/line/109 transport-belt 249,107 S
+e violet/row/line/110 transport-belt 249,108 S
+e violet/row/line/111 transport-belt 249,109 S
+e violet/row/line/112 transport-belt 249,110 S
+e violet/row/line/113 transport-belt 249,111 S
+e violet/row/line/114 transport-belt 249,112 S
+e violet/row/line/115 transport-belt 249,113 S
+e violet/row/line/116 transport-belt 249,114 S
+e violet/row/line/117 transport-belt 249,115 S
+e violet/row/line/118 transport-belt 250,105 S
+e violet/row/line/119 transport-belt 250,106 S
+e violet/row/line/120 transport-belt 250,107 S
+e violet/row/line/121 transport-belt 250,108 S
+e violet/row/line/122 transport-belt 250,109 S
+e violet/row/line/123 transport-belt 250,110 S
+e violet/row/line/124 transport-belt 250,111 S
+e violet/row/line/125 transport-belt 250,112 S
+e violet/row/line/126 transport-belt 250,113 S
+e violet/row/line/127 transport-belt 250,114 S
+e violet/row/line/128 transport-belt 250,115 S
+e violet/row/line/129 transport-belt 250,116 S
+e violet/row/line/130 transport-belt 250,117 E
+e violet/row/line/131 long-handed-inserter 251,107 W
+e violet/row/line/132 fast-inserter 251,108 W
+e violet/row/line/133 long-handed-inserter 255,107 E
+e violet/row/line/134 inserter 255,108 W
+e violet/row/line/135 long-handed-inserter 251,110 W
+e violet/row/line/136 fast-inserter 251,111 W
+e violet/row/line/137 long-handed-inserter 255,110 E
+e violet/row/line/138 inserter 255,111 W
+e violet/row/line/139 long-handed-inserter 251,113 W
+e violet/row/line/140 fast-inserter 251,114 W
+e violet/row/line/141 long-handed-inserter 255,113 E
+e violet/row/line/142 inserter 255,114 W
+e violet/row/line/143 long-handed-inserter 251,115 W
+e violet/row/line/144 fast-inserter 251,117 W
+e violet/row/line/145 long-handed-inserter 255,116 E
+e violet/row/line/146 inserter 255,117 W
+e violet/row/line/147 small-electric-pole 251,106
+e violet/row/line/148 small-electric-pole 251,109
+e violet/row/line/149 small-electric-pole 251,112
+e violet/row/line/150 small-electric-pole 251,116
+e violet/row/line/151 small-electric-pole 251,121
+e violet/row/line/152 small-electric-pole 251,125
+e violet/row/line/153 small-electric-pole 251,129
+e violet/row/line/154 small-electric-pole 251,133
+e violet/row/line/155 small-electric-pole 251,139
+e violet/row/line/156 small-electric-pole 255,132
+e violet/row/line/157 transport-belt 248,112 S
+e violet/row/line/158 transport-belt 248,113 S
+e violet/row/line/159 transport-belt 248,114 S
+e violet/row/line/160 transport-belt 248,115 S
+e violet/row/line/161 transport-belt 248,116 S
+e violet/row/line/162 transport-belt 248,117 E
+e violet/row/line/163 transport-belt 249,117 S
+e violet/row/line/164 transport-belt 249,118 S
+e violet/row/line/165 transport-belt 249,119 S
+e violet/row/line/166 transport-belt 249,120 S
+e violet/row/line/167 transport-belt 249,121 S
+e violet/row/line/168 transport-belt 249,122 S
+e violet/row/line/169 transport-belt 249,123 S
+e violet/row/line/170 transport-belt 249,124 S
+e violet/row/line/171 transport-belt 249,125 S
+e violet/row/line/172 transport-belt 249,126 S
+e violet/row/line/173 transport-belt 249,127 S
+e violet/row/line/174 transport-belt 250,118 S
+e violet/row/line/175 transport-belt 250,119 S
+e violet/row/line/176 transport-belt 250,120 S
+e violet/row/line/177 transport-belt 250,121 S
+e violet/row/line/178 transport-belt 250,122 S
+e violet/row/line/179 transport-belt 250,123 S
+e violet/row/line/180 transport-belt 250,124 S
+e violet/row/line/181 transport-belt 250,125 S
+e violet/row/line/182 transport-belt 250,126 S
+e violet/row/line/183 transport-belt 250,127 S
+e violet/row/line/184 transport-belt 250,128 S
+e violet/row/line/185 long-handed-inserter 251,119 W
+e violet/row/line/186 fast-inserter 251,118 E
+e violet/row/line/187 fast-inserter 251,120 E
+e violet/row/line/188 long-handed-inserter 251,123 W
+e violet/row/line/189 fast-inserter 251,122 E
+e violet/row/line/190 fast-inserter 251,124 E
+e violet/row/line/191 long-handed-inserter 251,127 W
+e violet/row/line/192 fast-inserter 251,126 E
+e violet/row/line/193 fast-inserter 251,128 E
+e violet/row/line/194 underground-belt 250,129 S ug=in
+e violet/row/line/195 underground-belt 250,131 S ug=out
+e violet/row/line/196 transport-belt 250,132 W
+e violet/row/line/197 transport-belt 249,132 W
+e violet/row/line/198 transport-belt 248,132 W
+e violet/row/line/199 transport-belt 247,132 S
+e violet/row/line/200 transport-belt 247,133 W
+e violet/row/line/201 transport-belt 247,115 S
+e violet/row/line/202 transport-belt 247,116 S
+e violet/row/line/203 transport-belt 247,117 S
+e violet/row/line/204 transport-belt 247,118 S
+e violet/row/line/205 transport-belt 247,119 S
+e violet/row/line/206 transport-belt 247,120 S
+e violet/row/line/207 transport-belt 247,121 S
+e violet/row/line/208 transport-belt 247,122 S
+e violet/row/line/209 transport-belt 247,123 S
+e violet/row/line/210 transport-belt 247,124 S
+e violet/row/line/211 transport-belt 247,125 S
+e violet/row/line/212 transport-belt 247,126 W
+e violet/row/line/213 transport-belt 246,126 W
+e violet/row/line/214 transport-belt 245,126 W
+e violet/row/line/215 transport-belt 244,126 S
+e violet/row/line/216 transport-belt 244,127 S
+e violet/row/line/217 transport-belt 244,128 S
+e violet/row/line/218 transport-belt 244,129 S
+e violet/row/line/219 transport-belt 244,130 S
+e violet/row/line/220 transport-belt 244,131 S
+e violet/row/line/221 transport-belt 244,132 S
+e violet/row/line/222 transport-belt 244,133 E
+e violet/row/line/223 transport-belt 245,133 E
+e violet/row/line/224 transport-belt 246,133 S
+e violet/row/line/225 transport-belt 246,134 S
+e violet/row/line/226 transport-belt 246,135 S
+e violet/row/line/227 transport-belt 246,136 S
+e violet/row/line/228 transport-belt 246,137 S
+e violet/row/line/229 transport-belt 246,138 S
+e violet/row/line/230 transport-belt 246,139 S
+e violet/row/line/231 transport-belt 246,140 S
+e violet/row/line/232 transport-belt 246,141 S
+e violet/row/line/233 transport-belt 246,142 S
+e violet/row/line/234 transport-belt 246,143 S
+e violet/row/line/235 transport-belt 246,144 S
+e violet/row/line/236 transport-belt 246,145 S
+e violet/row/line/237 transport-belt 246,146 S
+e violet/row/line/238 transport-belt 246,147 S
+e violet/row/line/239 transport-belt 246,148 S
+e violet/row/line/240 transport-belt 246,149 S
+e violet/row/line/241 transport-belt 246,150 S
+e violet/row/line/242 transport-belt 246,151 S
+e violet/row/line/243 transport-belt 246,152 S
+e violet/row/line/244 transport-belt 246,153 S
+e violet/row/line/245 transport-belt 246,154 S
+e violet/row/line/246 transport-belt 246,155 S
+e violet/row/line/247 transport-belt 246,156 S
+e violet/row/line/248 transport-belt 246,157 S
+e violet/row/line/249 transport-belt 246,158 S
+e violet/row/line/250 transport-belt 246,159 S
+e violet/row/line/251 transport-belt 246,160 S
+e violet/row/line/252 transport-belt 246,161 S
+e violet/row/line/253 transport-belt 246,162 S
+e violet/row/line/254 transport-belt 246,163 S
+e violet/row/line/255 transport-belt 246,164 S
+e violet/row/line/256 transport-belt 246,165 S
+e violet/row/line/257 transport-belt 246,166 S
+e violet/row/line/258 transport-belt 246,167 S
+e violet/row/line/259 transport-belt 246,168 S
+e violet/row/line/260 transport-belt 246,169 S
+e violet/row/line/261 transport-belt 246,170 S
+e violet/row/line/262 transport-belt 246,171 S
+e violet/row/line/263 transport-belt 246,172 S
+e violet/row/line/264 transport-belt 246,173 S
+e violet/row/line/265 transport-belt 246,174 S
+e violet/row/line/266 transport-belt 246,175 S
+e violet/row/line/267 transport-belt 246,176 S
+e violet/row/line/268 transport-belt 246,177 S
+e violet/row/line/269 transport-belt 246,178 S
+e violet/row/line/270 transport-belt 246,179 S
+e violet/row/line/271 transport-belt 246,180 S
+e violet/row/line/272 transport-belt 246,181 S
+e violet/row/line/273 transport-belt 246,182 S
+e violet/row/line/274 transport-belt 246,183 S
+e violet/row/line/275 transport-belt 246,184 S
+e violet/row/line/276 transport-belt 246,185 S
+e violet/row/line/277 transport-belt 246,130 W
+e violet/row/line/278 transport-belt 247,130 W
+e violet/row/line/279 transport-belt 248,130 W
+e violet/row/line/280 transport-belt 249,130 W
+e violet/row/line/281 transport-belt 250,130 W
+e violet/row/line/282 transport-belt 251,130 W
+e violet/row/line/283 transport-belt 252,130 W
+e violet/row/line/284 transport-belt 253,130 W
+e violet/row/line/285 transport-belt 254,130 W
+e violet/row/line/286 transport-belt 255,130 W
+e violet/row/line/287 transport-belt 256,130 W
+e violet/row/line/288 transport-belt 257,130 W
+e violet/row/line/289 transport-belt 245,130 S
+e violet/row/line/290 underground-belt 245,131 S ug=in
+e violet/row/line/291 underground-belt 245,135 S ug=out
+e violet/row/line/292 transport-belt 245,136 S
+e violet/row/line/293 transport-belt 245,137 S
+e violet/row/line/294 transport-belt 245,138 S
+e violet/row/line/295 transport-belt 245,139 S
+e violet/row/line/296 transport-belt 245,140 S
+e violet/row/line/297 transport-belt 245,141 S
+e violet/row/line/298 transport-belt 245,142 S
+e violet/row/line/299 transport-belt 245,143 S
+e violet/row/line/300 transport-belt 245,144 S
+e violet/row/line/301 transport-belt 245,145 S
+e violet/row/line/302 transport-belt 245,146 S
+e violet/row/line/303 transport-belt 245,147 S
+e violet/row/line/304 transport-belt 245,148 S
+e violet/row/line/305 transport-belt 245,149 S
+e violet/row/line/306 transport-belt 245,150 S
+e violet/row/line/307 transport-belt 245,151 S
+e violet/row/line/308 transport-belt 245,152 S
+e violet/row/line/309 transport-belt 245,153 S
+e violet/row/line/310 transport-belt 245,154 S
+e violet/row/line/311 transport-belt 245,155 S
+e violet/row/line/312 transport-belt 245,156 S
+e violet/row/line/313 transport-belt 245,157 S
+e violet/row/line/314 transport-belt 245,158 S
+e violet/row/line/315 transport-belt 245,159 S
+e violet/row/line/316 transport-belt 245,160 S
+e violet/row/line/317 transport-belt 245,161 S
+e violet/row/line/318 transport-belt 245,162 S
+e violet/row/line/319 transport-belt 245,163 S
+e violet/row/line/320 transport-belt 245,164 S
+e violet/row/line/321 transport-belt 245,165 S
+e violet/row/line/322 transport-belt 245,166 S
+e violet/row/line/323 transport-belt 245,167 S
+e violet/row/line/324 transport-belt 245,168 S
+e violet/row/line/325 transport-belt 245,169 S
+e violet/row/line/326 transport-belt 245,170 S
+e violet/row/line/327 transport-belt 245,171 S
+e violet/row/line/328 transport-belt 245,172 S
+e violet/row/line/329 transport-belt 245,173 S
+e violet/row/line/330 transport-belt 245,174 S
+e violet/row/line/331 transport-belt 245,175 S
+e violet/row/line/332 transport-belt 245,176 S
+e violet/row/line/333 transport-belt 245,177 S
+e violet/row/line/334 transport-belt 245,178 S
+e violet/row/line/335 transport-belt 245,179 S
+e violet/row/line/336 transport-belt 245,180 S
+e violet/row/line/337 transport-belt 245,181 S
+e violet/row/line/338 transport-belt 245,182 S
+e violet/row/line/339 transport-belt 245,183 S
+e violet/row/line/340 transport-belt 245,184 S
+e violet/row/line/341 transport-belt 245,185 S
+e violet/row/line/342 long-handed-inserter 247,140 W
+e violet/row/line/343 fast-inserter 247,141 W
+e violet/row/line/344 fast-inserter 247,142 W
+e violet/row/line/345 fast-inserter 251,141 W
+e violet/row/line/346 long-handed-inserter 255,140 E
+e violet/row/line/347 inserter 255,141 W
+e violet/row/line/348 small-electric-pole 247,143
+e violet/row/line/349 small-electric-pole 251,143
+e violet/row/line/350 small-electric-pole 255,143
+e violet/row/line/351 long-handed-inserter 247,144 W
+e violet/row/line/352 fast-inserter 247,145 W
+e violet/row/line/353 fast-inserter 247,146 W
+e violet/row/line/354 fast-inserter 251,145 W
+e violet/row/line/355 long-handed-inserter 255,144 E
+e violet/row/line/356 inserter 255,145 W
+e violet/row/line/357 small-electric-pole 247,147
+e violet/row/line/358 small-electric-pole 251,147
+e violet/row/line/359 small-electric-pole 255,147
+e violet/row/line/360 long-handed-inserter 247,148 W
+e violet/row/line/361 fast-inserter 247,149 W
+e violet/row/line/362 fast-inserter 247,150 W
+e violet/row/line/363 fast-inserter 251,149 W
+e violet/row/line/364 long-handed-inserter 255,148 E
+e violet/row/line/365 inserter 255,149 W
+e violet/row/line/366 small-electric-pole 247,151
+e violet/row/line/367 small-electric-pole 251,151
+e violet/row/line/368 small-electric-pole 255,151
+e violet/row/line/369 long-handed-inserter 247,152 W
+e violet/row/line/370 fast-inserter 247,153 W
+e violet/row/line/371 fast-inserter 247,154 W
+e violet/row/line/372 fast-inserter 251,153 W
+e violet/row/line/373 long-handed-inserter 255,152 E
+e violet/row/line/374 inserter 255,153 W
+e violet/row/line/375 small-electric-pole 247,155
+e violet/row/line/376 small-electric-pole 251,155
+e violet/row/line/377 small-electric-pole 255,155
+e violet/row/line/378 long-handed-inserter 247,156 W
+e violet/row/line/379 fast-inserter 247,157 W
+e violet/row/line/380 fast-inserter 247,158 W
+e violet/row/line/381 fast-inserter 251,157 W
+e violet/row/line/382 long-handed-inserter 255,156 E
+e violet/row/line/383 inserter 255,157 W
+e violet/row/line/384 small-electric-pole 247,159
+e violet/row/line/385 small-electric-pole 251,159
+e violet/row/line/386 small-electric-pole 255,159
+e violet/row/line/387 long-handed-inserter 247,160 W
+e violet/row/line/388 fast-inserter 247,161 W
+e violet/row/line/389 fast-inserter 247,162 W
+e violet/row/line/390 fast-inserter 251,161 W
+e violet/row/line/391 long-handed-inserter 255,160 E
+e violet/row/line/392 inserter 255,161 W
+e violet/row/line/393 small-electric-pole 247,163
+e violet/row/line/394 small-electric-pole 251,163
+e violet/row/line/395 small-electric-pole 255,163
+e violet/row/line/396 long-handed-inserter 247,164 W
+e violet/row/line/397 fast-inserter 247,165 W
+e violet/row/line/398 fast-inserter 247,166 W
+e violet/row/line/399 fast-inserter 251,165 W
+e violet/row/line/400 long-handed-inserter 255,164 E
+e violet/row/line/401 inserter 255,165 W
+e violet/row/line/402 small-electric-pole 247,167
+e violet/row/line/403 small-electric-pole 251,167
+e violet/row/line/404 small-electric-pole 255,167
+e violet/row/line/405 long-handed-inserter 247,168 W
+e violet/row/line/406 fast-inserter 247,169 W
+e violet/row/line/407 fast-inserter 247,170 W
+e violet/row/line/408 fast-inserter 251,169 W
+e violet/row/line/409 long-handed-inserter 255,168 E
+e violet/row/line/410 inserter 255,169 W
+e violet/row/line/411 small-electric-pole 247,171
+e violet/row/line/412 small-electric-pole 251,171
+e violet/row/line/413 small-electric-pole 255,171
+e violet/row/line/414 long-handed-inserter 247,172 W
+e violet/row/line/415 fast-inserter 247,173 W
+e violet/row/line/416 fast-inserter 247,174 W
+e violet/row/line/417 fast-inserter 251,173 W
+e violet/row/line/418 long-handed-inserter 255,172 E
+e violet/row/line/419 inserter 255,173 W
+e violet/row/line/420 small-electric-pole 247,175
+e violet/row/line/421 small-electric-pole 251,175
+e violet/row/line/422 small-electric-pole 255,175
+e violet/row/line/423 long-handed-inserter 247,176 W
+e violet/row/line/424 fast-inserter 247,177 W
+e violet/row/line/425 fast-inserter 247,178 W
+e violet/row/line/426 fast-inserter 251,177 W
+e violet/row/line/427 long-handed-inserter 255,176 E
+e violet/row/line/428 inserter 255,177 W
+e violet/row/line/429 small-electric-pole 247,179
+e violet/row/line/430 small-electric-pole 251,179
+e violet/row/line/431 small-electric-pole 255,179
+e violet/row/line/432 long-handed-inserter 247,180 W
+e violet/row/line/433 fast-inserter 247,181 W
+e violet/row/line/434 fast-inserter 247,182 W
+e violet/row/line/435 fast-inserter 251,181 W
+e violet/row/line/436 long-handed-inserter 255,180 E
+e violet/row/line/437 inserter 255,181 W
+e violet/row/line/438 small-electric-pole 247,183
+e violet/row/line/439 small-electric-pole 251,183
+e violet/row/line/440 small-electric-pole 255,183
+e violet/row/line/441 long-handed-inserter 247,184 W
+e violet/row/line/442 fast-inserter 247,185 W
+e violet/row/line/443 fast-inserter 247,186 W
+e violet/row/line/444 fast-inserter 251,185 W
+e violet/row/line/445 long-handed-inserter 255,184 E
+e violet/row/line/446 inserter 255,185 W
+e violet/row/line/447 small-electric-pole 247,187
+e violet/row/line/448 small-electric-pole 251,187
+e violet/row/line/449 small-electric-pole 255,187
+e violet/row/line/450 small-electric-pole 247,139
+e violet/row/line/451 small-electric-pole 255,139
+e violet/row/line/452 transport-belt 256,138
+e violet/row/line/453 transport-belt 256,139
+e violet/row/line/454 transport-belt 256,140
+e violet/row/line/455 transport-belt 256,141
+e violet/row/line/456 transport-belt 256,142
+e violet/row/line/457 transport-belt 256,143
+e violet/row/line/458 transport-belt 256,144
+e violet/row/line/459 transport-belt 256,145
+e violet/row/line/460 transport-belt 256,146
+e violet/row/line/461 transport-belt 256,147
+e violet/row/line/462 transport-belt 256,148
+e violet/row/line/463 transport-belt 256,149
+e violet/row/line/464 transport-belt 256,150
+e violet/row/line/465 transport-belt 256,151
+e violet/row/line/466 transport-belt 256,152
+e violet/row/line/467 transport-belt 256,153
+e violet/row/line/468 transport-belt 256,154
+e violet/row/line/469 transport-belt 256,155
+e violet/row/line/470 transport-belt 256,156
+e violet/row/line/471 transport-belt 256,157
+e violet/row/line/472 transport-belt 256,158
+e violet/row/line/473 transport-belt 256,159
+e violet/row/line/474 transport-belt 256,160
+e violet/row/line/475 transport-belt 256,161
+e violet/row/line/476 transport-belt 256,162
+e violet/row/line/477 transport-belt 256,163
+e violet/row/line/478 transport-belt 256,164
+e violet/row/line/479 transport-belt 256,165
+e violet/row/line/480 transport-belt 256,166
+e violet/row/line/481 transport-belt 256,167
+e violet/row/line/482 transport-belt 256,168
+e violet/row/line/483 transport-belt 256,169
+e violet/row/line/484 transport-belt 256,170
+e violet/row/line/485 transport-belt 256,171
+e violet/row/line/486 transport-belt 256,172
+e violet/row/line/487 transport-belt 256,173
+e violet/row/line/488 transport-belt 256,174
+e violet/row/line/489 transport-belt 256,175
+e violet/row/line/490 transport-belt 256,176
+e violet/row/line/491 transport-belt 256,177
+e violet/row/line/492 transport-belt 256,178
+e violet/row/line/493 transport-belt 256,179
+e violet/row/line/494 transport-belt 256,180
+e violet/row/line/495 transport-belt 256,181
+e violet/row/line/496 transport-belt 256,182
+e violet/row/line/497 transport-belt 256,183
+e violet/row/line/498 transport-belt 256,184
+e violet/row/line/499 transport-belt 256,185
+e violet/row/line/500 fast-inserter 255,138 E
+e violet/row/pack0/m/m assembling-machine-2 253,141 recipe=production-science-pack
+e violet/row/pack1/m/m assembling-machine-2 253,145 recipe=production-science-pack
+e violet/row/pack2/m/m assembling-machine-2 253,149 recipe=production-science-pack
+e violet/row/pack3/m/m assembling-machine-2 253,153 recipe=production-science-pack
+e violet/row/pack4/m/m assembling-machine-2 253,157 recipe=production-science-pack
+e violet/row/pack5/m/m assembling-machine-2 253,161 recipe=production-science-pack
+e violet/row/pack6/m/m assembling-machine-2 253,165 recipe=production-science-pack
+e violet/row/pack7/m/m assembling-machine-2 253,169 recipe=production-science-pack
+e violet/row/pack8/m/m assembling-machine-2 253,173 recipe=production-science-pack
+e violet/row/pack9/m/m assembling-machine-2 253,177 recipe=production-science-pack
+e violet/row/pack10/m/m assembling-machine-2 253,181 recipe=production-science-pack
+e violet/row/pack11/m/m assembling-machine-2 253,185 recipe=production-science-pack
+e violet/row/rail0/m/m assembling-machine-2 249,141 recipe=rail
+e violet/row/rail1/m/m assembling-machine-2 249,145 recipe=rail
+e violet/row/rail2/m/m assembling-machine-2 249,149 recipe=rail
+e violet/row/rail3/m/m assembling-machine-2 249,153 recipe=rail
+e violet/row/rail4/m/m assembling-machine-2 249,157 recipe=rail
+e violet/row/rail5/m/m assembling-machine-2 249,161 recipe=rail
+e violet/row/rail6/m/m assembling-machine-2 249,165 recipe=rail
+e violet/row/rail7/m/m assembling-machine-2 249,169 recipe=rail
+e violet/row/rail8/m/m assembling-machine-2 249,173 recipe=rail
+e violet/row/rail9/m/m assembling-machine-2 249,177 recipe=rail
+e violet/row/rail10/m/m assembling-machine-2 249,181 recipe=rail
+e violet/row/rail11/m/m assembling-machine-2 249,185 recipe=rail
+e violet/row/rod0/m/m assembling-machine-2 253,119 recipe=iron-stick
+e violet/row/rod1/m/m assembling-machine-2 253,123 recipe=iron-stick
+e violet/row/rod2/m/m assembling-machine-2 253,127 recipe=iron-stick
+e violetSupply/parts/1 transport-belt 181,106 E
+e violetSupply/parts/2 transport-belt 182,106 E
+e violetSupply/parts/3 transport-belt 183,106 E
+e violetSupply/parts/4 transport-belt 184,106 E
+e violetSupply/parts/5 transport-belt 185,106 E
+e violetSupply/parts/6 transport-belt 186,106 E
+e violetSupply/parts/7 transport-belt 187,106 E
+e violetSupply/parts/8 transport-belt 188,106 E
+e violetSupply/parts/9 transport-belt 189,106 E
+e violetSupply/parts/10 transport-belt 190,106 E
+e violetSupply/parts/11 transport-belt 191,106 E
+e violetSupply/parts/12 transport-belt 192,106 E
+e violetSupply/parts/13 transport-belt 193,106 E
+e violetSupply/parts/14 transport-belt 194,106 E
+e violetSupply/parts/15 transport-belt 195,106 E
+e violetSupply/parts/16 transport-belt 196,106 E
+e violetSupply/parts/17 transport-belt 197,106 E
+e violetSupply/parts/18 transport-belt 198,106 E
+e violetSupply/parts/19 transport-belt 199,106 E
+e violetSupply/parts/20 transport-belt 200,106 E
+e violetSupply/parts/21 transport-belt 201,106 E
+e violetSupply/parts/22 transport-belt 202,106 E
+e violetSupply/parts/23 transport-belt 203,106 E
+e violetSupply/parts/24 transport-belt 204,106 E
+e violetSupply/parts/25 transport-belt 205,106 E
+e violetSupply/parts/26 transport-belt 206,106 E
+e violetSupply/parts/27 transport-belt 207,106 E
+e violetSupply/parts/28 transport-belt 208,106 E
+e violetSupply/parts/29 transport-belt 209,106 E
+e violetSupply/parts/30 transport-belt 210,106 E
+e violetSupply/parts/31 transport-belt 211,106 E
+e violetSupply/parts/32 transport-belt 212,106 E
+e violetSupply/parts/33 transport-belt 213,106 E
+e violetSupply/parts/34 transport-belt 214,106 E
+e violetSupply/parts/35 transport-belt 215,106 E
+e violetSupply/parts/36 transport-belt 216,106 E
+e violetSupply/parts/37 transport-belt 217,106 E
+e violetSupply/parts/38 transport-belt 218,106 E
+e violetSupply/parts/39 transport-belt 219,106 E
+e violetSupply/parts/40 transport-belt 220,106 E
+e violetSupply/parts/41 transport-belt 221,106 E
+e violetSupply/parts/42 transport-belt 222,106 E
+e violetSupply/parts/43 transport-belt 223,106 E
+e violetSupply/parts/44 transport-belt 224,106 E
+e violetSupply/parts/45 transport-belt 225,106 E
+e violetSupply/parts/46 transport-belt 226,106 E
+e violetSupply/parts/47 transport-belt 227,106 E
+e violetSupply/parts/48 transport-belt 228,106 E
+e violetSupply/parts/49 transport-belt 229,106 E
+e violetSupply/parts/50 transport-belt 230,106 E
+e violetSupply/parts/51 transport-belt 231,106 E
+e violetSupply/parts/52 underground-belt 232,106 E ug=in
+e violetSupply/parts/53 underground-belt 235,106 E ug=out
+e violetSupply/parts/54 transport-belt 181,107 E
+e violetSupply/parts/55 transport-belt 182,107 E
+e violetSupply/parts/56 transport-belt 183,107 E
+e violetSupply/parts/57 transport-belt 184,107 E
+e violetSupply/parts/58 transport-belt 185,107 E
+e violetSupply/parts/59 transport-belt 186,107 E
+e violetSupply/parts/60 transport-belt 187,107 E
+e violetSupply/parts/61 transport-belt 188,107 E
+e violetSupply/parts/62 transport-belt 189,107 E
+e violetSupply/parts/63 transport-belt 190,107 E
+e violetSupply/parts/64 transport-belt 191,107 E
+e violetSupply/parts/65 transport-belt 192,107 E
+e violetSupply/parts/66 transport-belt 193,107 E
+e violetSupply/parts/67 transport-belt 194,107 E
+e violetSupply/parts/68 transport-belt 195,107 E
+e violetSupply/parts/69 transport-belt 196,107 E
+e violetSupply/parts/70 transport-belt 197,107 E
+e violetSupply/parts/71 transport-belt 198,107 E
+e violetSupply/parts/72 transport-belt 199,107 E
+e violetSupply/parts/73 transport-belt 200,107 E
+e violetSupply/parts/74 transport-belt 201,107 E
+e violetSupply/parts/75 transport-belt 202,107 E
+e violetSupply/parts/76 transport-belt 203,107 E
+e violetSupply/parts/77 transport-belt 204,107 E
+e violetSupply/parts/78 transport-belt 205,107 E
+e violetSupply/parts/79 transport-belt 206,107 E
+e violetSupply/parts/80 transport-belt 207,107 E
+e violetSupply/parts/81 transport-belt 208,107 E
+e violetSupply/parts/82 transport-belt 209,107 E
+e violetSupply/parts/83 transport-belt 210,107 E
+e violetSupply/parts/84 transport-belt 211,107 E
+e violetSupply/parts/85 transport-belt 212,107 E
+e violetSupply/parts/86 transport-belt 213,107 E
+e violetSupply/parts/87 transport-belt 214,107 E
+e violetSupply/parts/88 transport-belt 215,107 E
+e violetSupply/parts/89 transport-belt 216,107 E
+e violetSupply/parts/90 transport-belt 217,107 E
+e violetSupply/parts/91 transport-belt 218,107 E
+e violetSupply/parts/92 transport-belt 219,107 E
+e violetSupply/parts/93 transport-belt 220,107 E
+e violetSupply/parts/94 transport-belt 221,107 E
+e violetSupply/parts/95 transport-belt 222,107 E
+e violetSupply/parts/96 transport-belt 223,107 E
+e violetSupply/parts/97 transport-belt 224,107 E
+e violetSupply/parts/98 transport-belt 225,107 E
+e violetSupply/parts/99 transport-belt 226,107 E
+e violetSupply/parts/100 transport-belt 227,107 E
+e violetSupply/parts/101 transport-belt 228,107 E
+e violetSupply/parts/102 transport-belt 229,107 E
+e violetSupply/parts/103 transport-belt 230,107 E
+e violetSupply/parts/104 transport-belt 231,107 E
+e violetSupply/parts/105 underground-belt 232,107 E ug=in
+e violetSupply/parts/106 underground-belt 235,107 E ug=out
+e violetSupply/parts/107 transport-belt 236,106 E
+e violetSupply/parts/108 transport-belt 237,106 E
+e violetSupply/parts/109 transport-belt 238,106 E
+e violetSupply/parts/110 transport-belt 239,106 E
+e violetSupply/parts/111 transport-belt 240,106 E
+e violetSupply/parts/112 transport-belt 241,106 E
+e violetSupply/parts/113 transport-belt 242,106 E
+e violetSupply/parts/114 transport-belt 243,106 E
+e violetSupply/parts/115 transport-belt 244,106 E
+e violetSupply/parts/116 transport-belt 245,106 E
+e violetSupply/parts/117 transport-belt 246,106 E
+e violetSupply/parts/118 transport-belt 247,106 S
+e violetSupply/parts/119 transport-belt 247,107 S
+e violetSupply/parts/120 transport-belt 247,108 S
+e violetSupply/parts/121 transport-belt 247,109 S
+e violetSupply/parts/122 transport-belt 247,110 S
+e violetSupply/parts/123 underground-belt 247,111 S ug=in
+e violetSupply/parts/124 underground-belt 247,113 S ug=out
+e violetSupply/parts/125 transport-belt 247,114 S
+e violetSupply/parts/126 transport-belt 236,107 E
+e violetSupply/parts/127 transport-belt 237,107 E
+e violetSupply/parts/128 transport-belt 238,107 E
+e violetSupply/parts/129 transport-belt 239,107 E
+e violetSupply/parts/130 transport-belt 240,107 E
+e violetSupply/parts/131 transport-belt 241,107 E
+e violetSupply/parts/132 transport-belt 242,107 E
+e violetSupply/parts/133 transport-belt 243,107 E
+e violetSupply/parts/134 transport-belt 244,107 E
+e violetSupply/parts/135 transport-belt 245,107 E
+e violetSupply/parts/136 underground-belt 246,107 E ug=in
+e violetSupply/parts/137 underground-belt 248,107 E ug=out
+e violetSupply/parts/138 fast-inserter 235,112 W
+e violetSupply/parts/139 transport-belt 236,112 E
+e violetSupply/parts/140 transport-belt 237,112 E
+e violetSupply/parts/141 transport-belt 238,112 E
+e violetSupply/parts/142 transport-belt 239,112 E
+e violetSupply/parts/143 transport-belt 240,112 E
+e violetSupply/parts/144 transport-belt 241,112 E
+e violetSupply/parts/145 transport-belt 242,112 E
+e violetSupply/parts/146 transport-belt 243,112 E
+e violetSupply/parts/147 transport-belt 244,112 E
+e violetSupply/parts/148 transport-belt 245,112 E
+e violetSupply/parts/149 transport-belt 246,112 E
+e violetSupply/parts/150 transport-belt 247,112 E
+e violetSupply/parts/151 small-electric-pole 236,113
+e violetSupply/parts/152 transport-belt 249,76 S
+e violetSupply/parts/153 transport-belt 249,77 S
+e violetSupply/parts/154 transport-belt 249,78 S
+e violetSupply/parts/155 transport-belt 249,79 S
+e violetSupply/parts/156 transport-belt 249,80 S
+e violetSupply/parts/157 transport-belt 249,81 S
+e violetSupply/parts/158 transport-belt 249,82 S
+e violetSupply/parts/159 transport-belt 249,83 S
+e violetSupply/parts/160 transport-belt 249,84 S
+e violetSupply/parts/161 transport-belt 250,76 S
+e violetSupply/parts/162 transport-belt 250,77 S
+e violetSupply/parts/163 transport-belt 250,78 S
+e violetSupply/parts/164 transport-belt 250,79 S
+e violetSupply/parts/165 transport-belt 250,80 S
+e violetSupply/parts/166 transport-belt 250,81 S
+e violetSupply/parts/167 transport-belt 250,82 S
+e violetSupply/parts/168 transport-belt 250,83 S
+e violetSupply/parts/169 transport-belt 250,84 S
+e violetSupply/parts/170 transport-belt 250,85 S
+e violetSupply/parts/171 assembling-machine-2 253,79 recipe=productivity-module
+e violetSupply/parts/172 fast-inserter 251,79 W
+e violetSupply/parts/173 long-handed-inserter 251,78 W
+e violetSupply/parts/174 inserter 255,79 W
+e violetSupply/parts/175 small-electric-pole 255,80
+e violetSupply/parts/176 assembling-machine-2 253,84 recipe=productivity-module
+e violetSupply/parts/177 fast-inserter 251,84 W
+e violetSupply/parts/178 long-handed-inserter 251,83 W
+e violetSupply/parts/179 inserter 255,84 W
+e violetSupply/parts/180 small-electric-pole 255,85
+e violetSupply/parts/181 small-electric-pole 251,80
+e violetSupply/parts/182 transport-belt 256,79 S
+e violetSupply/parts/183 transport-belt 256,80 S
+e violetSupply/parts/184 transport-belt 256,81 S
+e violetSupply/parts/185 transport-belt 256,82 S
+e violetSupply/parts/186 transport-belt 256,83 S
+e violetSupply/parts/187 transport-belt 256,84 S
+e violetSupply/parts/188 transport-belt 256,85 S
+e violetSupply/parts/189 transport-belt 256,86 S
+e violetSupply/parts/190 transport-belt 256,87 S
+e violetSupply/parts/191 transport-belt 256,88 S
+e violetSupply/parts/192 transport-belt 256,89 S
+e violetSupply/parts/193 transport-belt 256,90 S
+e violetSupply/parts/194 transport-belt 256,91 S
+e violetSupply/parts/195 transport-belt 256,92 S
+e violetSupply/parts/196 transport-belt 256,93 S
+e violetSupply/parts/197 transport-belt 256,94 S
+e violetSupply/parts/198 transport-belt 256,95 S
+e violetSupply/parts/199 transport-belt 256,96 S
+e violetSupply/parts/200 transport-belt 256,97 S
+e violetSupply/parts/201 transport-belt 256,98 S
+e violetSupply/parts/202 transport-belt 256,99 S
+e violetSupply/parts/203 transport-belt 256,100 S
+e violetSupply/parts/204 transport-belt 256,101 S
+e violetSupply/parts/205 transport-belt 256,102 S
+e violetSupply/parts/206 transport-belt 256,103 S
+e violetSupply/parts/207 transport-belt 256,104 W
+e violetSupply/parts/208 transport-belt 255,104 S
+e violetSupply/parts/209 underground-belt 250,86 S ug=in
+e violetSupply/parts/210 underground-belt 250,91 S ug=out
+e violetSupply/parts/211 transport-belt 250,92 S
+e violetSupply/parts/212 transport-belt 250,93 S
+e violetSupply/parts/213 transport-belt 250,94 S
+e violetSupply/parts/214 transport-belt 250,95 S
+e violetSupply/parts/215 transport-belt 250,96 S
+e violetSupply/parts/216 transport-belt 250,97 S
+e violetSupply/parts/217 transport-belt 250,98 S
+e violetSupply/parts/218 transport-belt 250,99 S
+e violetSupply/parts/219 transport-belt 250,100 S
+e violetSupply/parts/220 transport-belt 250,101 S
+e violetSupply/parts/221 transport-belt 250,102 S
+e violetSupply/parts/222 transport-belt 250,103 S
+e violetSupply/parts/223 transport-belt 250,104 S

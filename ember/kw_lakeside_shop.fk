@@ -1,0 +1,4 @@
+module ReactorShop box (-3,-6) (6,2) {
+  work = Literal<file="kw_lakeside_shop.ent"> @(0,0)
+}
+shop = ReactorShop @(451,65)

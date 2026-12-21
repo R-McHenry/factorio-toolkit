@@ -23,7 +23,7 @@ rows=[json.loads(l) for l in Path('../.game/ember/plays/kw_switch124.jsonl').ope
 survey=json.loads(rows[-1]['changed']['lines'][0])
 ore={(x,y) for x,y,_ in survey['ore']}
 wet=set(map(tuple,survey['wet']))
-for stem in science+flight+'kw_ridge_south kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
+for stem in science+flight+'kw_ridge_south kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='roboport':relays.add(l.xy(e))
@@ -48,11 +48,11 @@ def join(a,b):
     assert math.dist(a,b)<=7.5,(a,b)
     links[a].add(b)
     links[b].add(a)
-for stem in science+flight+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
+for stem in science+flight+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='small-electric-pole':poles.add(l.xy(e))
-        if 'inserter' in e.name or e.name in ('electric-mining-drill','centrifuge','pump','assembling-machine-2','chemical-plant','oil-refinery','rocket-silo','roboport'):
+        if 'inserter' in e.name or e.name in ('electric-mining-drill','centrifuge','pump','assembling-machine-2','chemical-plant','oil-refinery','rocket-silo','roboport','steam-turbine'):
             loads.append((e.name,l.xy(e),l.cells(cat,e)))
     for w in l.wires:
         if w.colour=='copper':join(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))

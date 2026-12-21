@@ -1,0 +1,75 @@
+nuclear-reactor 0,0
+steel-chest -4,0
+inserter -3,0 W
+inserter -3,2 E
+steel-chest -4,2
+small-electric-pole -5,1
+nuclear-reactor 5,0
+steel-chest 9,0
+inserter 8,0 E
+inserter 8,2 W
+steel-chest 9,2
+small-electric-pole 10,1
+heat-pipe -8,-3
+heat-pipe -7,-3
+heat-pipe -6,-3
+heat-pipe -5,-3
+heat-pipe -4,-3
+heat-pipe -3,-3
+heat-pipe -2,-3
+heat-pipe -1,-3
+heat-pipe 0,-3
+heat-pipe 1,-3
+heat-pipe 2,-3
+heat-pipe 3,-3
+heat-pipe 4,-3
+heat-pipe 5,-3
+heat-pipe 6,-3
+heat-pipe 7,-3
+heat-pipe 8,-3
+heat-pipe 9,-3
+heat-pipe 10,-3
+heat-pipe 11,-3
+heat-pipe 12,-3
+heat-pipe 13,-3
+pipe 15,-4
+pipe 16,-4
+pipe 17,-4
+pipe 18,-4
+pipe 19,-4
+offshore-pump 20,-4 E
+heat-pipe -8,3
+heat-pipe -7,3
+heat-pipe -6,3
+heat-pipe -5,3
+heat-pipe -4,3
+heat-pipe -3,3
+heat-pipe -2,3
+heat-pipe -1,3
+heat-pipe 0,3
+heat-pipe 1,3
+heat-pipe 2,3
+heat-pipe 3,3
+heat-pipe 4,3
+heat-pipe 5,3
+heat-pipe 6,3
+heat-pipe 7,3
+heat-pipe 8,3
+heat-pipe 9,3
+heat-pipe 10,3
+heat-pipe 11,3
+heat-pipe 12,3
+heat-pipe 13,3
+pipe 15,4
+pipe 16,4
+pipe 17,4
+pipe 18,4
+pipe 19,4
+offshore-pump 20,4 E
+small-electric-pole -11,-11
+small-electric-pole -11,-5
+small-electric-pole -11,0
+small-electric-pole -11,5
+small-electric-pole -11,11
+small-electric-pole 15,-6
+small-electric-pole 15,1

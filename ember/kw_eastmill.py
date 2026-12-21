@@ -84,10 +84,13 @@ def build():
     p.row(392,393,-98,'W')
     p.col(391,-98,-96)
     p.row(392,399,-87,'W')
-    # On the south crossing, all four intermediate tiles are rock.
+    # The live cliff at (338,-85.5) also blocks the old entrance at y=-87.
+    # Tunnel under the full ridge from the dry tile at 339.
     west(359,-87,3)
-    p.row(339,341,-87,'W')
-    west(338,-87,2)
+    p.row(340,341,-87,'W')
+    p.put('fast-underground-belt',339,-87,'W ug=in')
+    p.put('fast-underground-belt',333,-87,'W ug=out')
+    west(332,-87,1)
     p.row(325,326,-87,'W')
     p.pole(361,-102)
     p.pole(361,-96)
@@ -132,7 +135,7 @@ def check(terrain=None):
             for p in l.cells(cat,e):
                 assert p not in occupied and p not in cells,(p,occupied.get(p),cells.get(p))
                 cells[p]=e.name
-                if e.name in ('transport-belt','underground-belt','splitter'):
+                if e.name in ('transport-belt','underground-belt','fast-underground-belt','splitter'):
                     belts[p]=e.name,d,dict(e.attrs).get('ug')
         for w in l.wires:
             if w.colour=='copper':
@@ -145,7 +148,7 @@ def check(terrain=None):
         a=json.loads(Path(terrain).read_text())
         cliffs={(i,j)for x,y,r,b in a['cliffs']for i in range(floor(x),ceil(r))
                 for j in range(floor(y),ceil(b))}
-        blocked=cliffs|set(map(tuple,a['water']))
+        blocked=cliffs|set(map(tuple,a['water']))|{(338,-87)}
         assert not blocked&cells.keys(),('terrain',blocked&cells.keys())
         chunks=set(map(tuple,a['chunks']))
         assert {(x//32,y//32) for x,y in cells}<=chunks
@@ -158,7 +161,8 @@ def check(terrain=None):
             n,d,end=belts[q]
             dx,dy=STEP[d]
             if end=='in':
-                out=next(((q[0]+i*dx,q[1]+i*dy) for i in range(2,6)
+                reach={'underground-belt':5,'fast-underground-belt':7}[n]
+                out=next(((q[0]+i*dx,q[1]+i*dy) for i in range(2,reach+1)
                           if belts.get((q[0]+i*dx,q[1]+i*dy))==(n,d,'out')),None)
                 assert out,('unpaired tunnel',q)
                 q=out

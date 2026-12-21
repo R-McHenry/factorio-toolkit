@@ -1,0 +1,395 @@
+fkp 3 kw_district_oil
+inst distill module origin 0,0 rot 0
+inst distill/block literal origin 116,100 rot 0
+inst dockRefining module origin 0,0 rot 0
+inst dockRefining/parts literal origin 0,0 rot 0
+inst header module origin 0,0 rot 0
+inst header/parts literal origin 0,0 rot 0
+inst wells module origin 0,0 rot 0
+inst wells/block literal origin 159,232 rot 0
+w 0 copper distill/block/2 distill/block/4
+w 0 copper distill/block/4 distill/block/6
+w 0 copper distill/block/6 distill/block/8
+w 0 copper distill/block/8 distill/block/10
+w 0 copper dockRefining/parts/11 dockRefining/parts/12
+w 0 copper dockRefining/parts/11 dockRefining/parts/23
+w 0 copper dockRefining/parts/23 dockRefining/parts/24
+w 0 copper dockRefining/parts/23 dockRefining/parts/35
+w 0 copper dockRefining/parts/35 dockRefining/parts/36
+w 0 copper wells/block/1 wells/block/2
+w 0 copper wells/block/1 wells/block/3
+w 0 copper wells/block/3 wells/block/4
+w 0 copper wells/block/3 wells/block/5
+w 0 copper wells/block/5 wells/block/6
+w 0 copper wells/block/6 wells/block/7
+w 0 copper wells/block/7 wells/block/8
+e distill/block/1 oil-refinery 116,104 recipe=basic-oil-processing
+e distill/block/2 small-electric-pole 119,104
+e distill/block/3 oil-refinery 122,104 recipe=basic-oil-processing
+e distill/block/4 small-electric-pole 125,104
+e distill/block/5 oil-refinery 128,104 recipe=basic-oil-processing
+e distill/block/6 small-electric-pole 131,104
+e distill/block/7 oil-refinery 134,104 recipe=basic-oil-processing
+e distill/block/8 small-electric-pole 137,104
+e distill/block/9 oil-refinery 140,104 recipe=basic-oil-processing
+e distill/block/10 small-electric-pole 143,104
+e distill/block/11 pipe 117,107
+e distill/block/12 pipe 118,107
+e distill/block/13 pipe 119,107
+e distill/block/14 pipe 120,107
+e distill/block/15 pipe 121,107
+e distill/block/16 pipe 122,107
+e distill/block/17 pipe 123,107
+e distill/block/18 pipe 124,107
+e distill/block/19 pipe 125,107
+e distill/block/20 pipe 126,107
+e distill/block/21 pipe 127,107
+e distill/block/22 pipe 128,107
+e distill/block/23 pipe 129,107
+e distill/block/24 pipe 130,107
+e distill/block/25 pipe 131,107
+e distill/block/26 pipe 132,107
+e distill/block/27 pipe 133,107
+e distill/block/28 pipe 134,107
+e distill/block/29 pipe 135,107
+e distill/block/30 pipe 136,107
+e distill/block/31 pipe 137,107
+e distill/block/32 pipe 138,107
+e distill/block/33 pipe 139,107
+e distill/block/34 pipe 140,107
+e distill/block/35 pipe 141,107
+e distill/block/36 pipe 142,107
+e distill/block/37 pipe 143,107
+e distill/block/38 pipe 144,107
+e distill/block/39 pipe 145,107
+e distill/block/40 pipe 146,107
+e distill/block/41 pipe 147,107
+e distill/block/42 pipe 148,107
+e distill/block/43 pipe 149,107
+e distill/block/44 pipe 150,107
+e distill/block/45 pipe 151,107
+e distill/block/46 pipe 152,107
+e distill/block/47 pipe 153,107
+e distill/block/48 pipe 154,107
+e distill/block/49 pipe 155,107
+e distill/block/50 pipe 156,107
+e distill/block/51 pipe 157,107
+e distill/block/52 pipe 158,107
+e distill/block/53 pipe 158,100
+e distill/block/54 pipe 158,101
+e distill/block/55 pipe 158,102
+e distill/block/56 pipe 158,103
+e distill/block/57 pipe 158,104
+e distill/block/58 pipe 158,105
+e distill/block/59 pipe 158,106
+e distill/block/60 pipe 159,99
+e distill/block/61 pipe 158,99
+e distill/block/62 pipe 118,101
+e distill/block/63 pipe 119,101
+e distill/block/64 pipe 120,101
+e distill/block/65 pipe 121,101
+e distill/block/66 pipe 122,101
+e distill/block/67 pipe 123,101
+e distill/block/68 pipe 124,101
+e distill/block/69 pipe 125,101
+e distill/block/70 pipe 126,101
+e distill/block/71 pipe 127,101
+e distill/block/72 pipe 128,101
+e distill/block/73 pipe 129,101
+e distill/block/74 pipe 130,101
+e distill/block/75 pipe 131,101
+e distill/block/76 pipe 132,101
+e distill/block/77 pipe 133,101
+e distill/block/78 pipe 134,101
+e distill/block/79 pipe 135,101
+e distill/block/80 pipe 136,101
+e distill/block/81 pipe 137,101
+e distill/block/82 pipe 138,101
+e distill/block/83 pipe 139,101
+e distill/block/84 pipe 140,101
+e distill/block/85 pipe 141,101
+e distill/block/86 pipe 142,101
+e distill/block/87 storage-tank 116,100
+e dockRefining/parts/1 oil-refinery 175,154 recipe=advanced-oil-processing
+e dockRefining/parts/2 pipe-to-ground 173,151 S
+e dockRefining/parts/3 pipe-to-ground 173,144
+e dockRefining/parts/4 pipe-to-ground 177,151 S
+e dockRefining/parts/5 pipe-to-ground 177,147
+e dockRefining/parts/6 pipe 175,151
+e dockRefining/parts/7 pipe 175,150
+e dockRefining/parts/8 pipe-to-ground 174,157
+e dockRefining/parts/9 pipe-to-ground 174,160 S
+e dockRefining/parts/10 pipe 176,157
+e dockRefining/parts/11 small-electric-pole 175,157
+e dockRefining/parts/12 small-electric-pole 174,151
+e dockRefining/parts/13 oil-refinery 182,154 recipe=advanced-oil-processing
+e dockRefining/parts/14 pipe-to-ground 180,151 S
+e dockRefining/parts/15 pipe-to-ground 180,144
+e dockRefining/parts/16 pipe-to-ground 184,151 S
+e dockRefining/parts/17 pipe-to-ground 184,147
+e dockRefining/parts/18 pipe 182,151
+e dockRefining/parts/19 pipe 182,150
+e dockRefining/parts/20 pipe-to-ground 181,157
+e dockRefining/parts/21 pipe-to-ground 181,160 S
+e dockRefining/parts/22 pipe 183,157
+e dockRefining/parts/23 small-electric-pole 182,157
+e dockRefining/parts/24 small-electric-pole 181,151
+e dockRefining/parts/25 oil-refinery 189,154 recipe=advanced-oil-processing
+e dockRefining/parts/26 pipe-to-ground 187,151 S
+e dockRefining/parts/27 pipe-to-ground 187,144
+e dockRefining/parts/28 pipe-to-ground 191,151 S
+e dockRefining/parts/29 pipe-to-ground 191,147
+e dockRefining/parts/30 pipe 189,151
+e dockRefining/parts/31 pipe 189,150
+e dockRefining/parts/32 pipe-to-ground 188,157
+e dockRefining/parts/33 pipe-to-ground 188,160 S
+e dockRefining/parts/34 pipe 190,157
+e dockRefining/parts/35 small-electric-pole 189,157
+e dockRefining/parts/36 small-electric-pole 188,151
+e dockRefining/parts/37 pipe 168,143
+e dockRefining/parts/38 pipe 169,143
+e dockRefining/parts/39 pipe 170,143
+e dockRefining/parts/40 pipe 171,143
+e dockRefining/parts/41 pipe 172,143
+e dockRefining/parts/42 pipe 173,143
+e dockRefining/parts/43 pipe 174,143
+e dockRefining/parts/44 pipe 175,143
+e dockRefining/parts/45 pipe 176,143
+e dockRefining/parts/46 pipe 177,143
+e dockRefining/parts/47 pipe 178,143
+e dockRefining/parts/48 pipe 179,143
+e dockRefining/parts/49 pipe 180,143
+e dockRefining/parts/50 pipe 181,143
+e dockRefining/parts/51 pipe 182,143
+e dockRefining/parts/52 pipe 183,143
+e dockRefining/parts/53 pipe 184,143
+e dockRefining/parts/54 pipe 185,143
+e dockRefining/parts/55 pipe 186,143
+e dockRefining/parts/56 pipe 187,143
+e dockRefining/parts/57 pipe 177,146
+e dockRefining/parts/58 pipe 178,146
+e dockRefining/parts/59 pipe 179,146
+e dockRefining/parts/60 pipe 180,146
+e dockRefining/parts/61 pipe 181,146
+e dockRefining/parts/62 pipe 182,146
+e dockRefining/parts/63 pipe 183,146
+e dockRefining/parts/64 pipe 184,146
+e dockRefining/parts/65 pipe 185,146
+e dockRefining/parts/66 pipe 186,146
+e dockRefining/parts/67 pipe 187,146
+e dockRefining/parts/68 pipe 188,146
+e dockRefining/parts/69 pipe 189,146
+e dockRefining/parts/70 pipe 190,146
+e dockRefining/parts/71 pipe 191,146
+e dockRefining/parts/72 pipe 192,146
+e dockRefining/parts/73 pipe 193,146
+e dockRefining/parts/74 pipe 194,146
+e dockRefining/parts/75 pipe 195,146
+e dockRefining/parts/76 pipe 168,149
+e dockRefining/parts/77 pipe 169,149
+e dockRefining/parts/78 pipe 170,149
+e dockRefining/parts/79 pipe 171,149
+e dockRefining/parts/80 pipe 172,149
+e dockRefining/parts/81 pipe 173,149
+e dockRefining/parts/82 pipe 174,149
+e dockRefining/parts/83 pipe 175,149
+e dockRefining/parts/84 pipe 176,149
+e dockRefining/parts/85 pipe 177,149
+e dockRefining/parts/86 pipe 178,149
+e dockRefining/parts/87 pipe 179,149
+e dockRefining/parts/88 pipe 180,149
+e dockRefining/parts/89 pipe 181,149
+e dockRefining/parts/90 pipe 182,149
+e dockRefining/parts/91 pipe 183,149
+e dockRefining/parts/92 pipe 184,149
+e dockRefining/parts/93 pipe 185,149
+e dockRefining/parts/94 pipe 186,149
+e dockRefining/parts/95 pipe 187,149
+e dockRefining/parts/96 pipe 188,149
+e dockRefining/parts/97 pipe 189,149
+e dockRefining/parts/98 pipe 190,149
+e dockRefining/parts/99 pipe 191,149
+e dockRefining/parts/100 pipe 160,158
+e dockRefining/parts/101 pipe 161,158
+e dockRefining/parts/102 pipe 162,158
+e dockRefining/parts/103 pipe 163,158
+e dockRefining/parts/104 pipe 164,158
+e dockRefining/parts/105 pipe 165,158
+e dockRefining/parts/106 pipe 166,158
+e dockRefining/parts/107 pipe 167,158
+e dockRefining/parts/108 pipe 168,158
+e dockRefining/parts/109 pipe 174,158
+e dockRefining/parts/110 pipe 175,158
+e dockRefining/parts/111 pipe 176,158
+e dockRefining/parts/112 pipe 177,158
+e dockRefining/parts/113 pipe 178,158
+e dockRefining/parts/114 pipe 179,158
+e dockRefining/parts/115 pipe 180,158
+e dockRefining/parts/116 pipe 181,158
+e dockRefining/parts/117 pipe 182,158
+e dockRefining/parts/118 pipe 183,158
+e dockRefining/parts/119 pipe 184,158
+e dockRefining/parts/120 pipe 185,158
+e dockRefining/parts/121 pipe 186,158
+e dockRefining/parts/122 pipe 187,158
+e dockRefining/parts/123 pipe 188,158
+e dockRefining/parts/124 pipe 189,158
+e dockRefining/parts/125 pipe 190,158
+e dockRefining/parts/126 pipe 166,161
+e dockRefining/parts/127 pipe 167,161
+e dockRefining/parts/128 pipe 168,161
+e dockRefining/parts/129 pipe 169,161
+e dockRefining/parts/130 pipe 170,161
+e dockRefining/parts/131 pipe 171,161
+e dockRefining/parts/132 pipe 172,161
+e dockRefining/parts/133 pipe 173,161
+e dockRefining/parts/134 pipe 174,161
+e dockRefining/parts/135 pipe 175,161
+e dockRefining/parts/136 pipe 176,161
+e dockRefining/parts/137 pipe 177,161
+e dockRefining/parts/138 pipe 178,161
+e dockRefining/parts/139 pipe 179,161
+e dockRefining/parts/140 pipe 180,161
+e dockRefining/parts/141 pipe 181,161
+e dockRefining/parts/142 pipe 182,161
+e dockRefining/parts/143 pipe 183,161
+e dockRefining/parts/144 pipe 184,161
+e dockRefining/parts/145 pipe 185,161
+e dockRefining/parts/146 pipe 186,161
+e dockRefining/parts/147 pipe 187,161
+e dockRefining/parts/148 pipe 188,161
+e dockRefining/parts/149 pipe-to-ground 169,158 W
+e dockRefining/parts/150 pipe-to-ground 173,158 E
+e dockRefining/parts/151 chemical-plant 167,145 recipe=heavy-oil-cracking
+e dockRefining/parts/152 small-electric-pole 169,145
+e dockRefining/parts/153 pipe 168,147
+e dockRefining/parts/154 pipe 168,148
+e dockRefining/parts/155 pipe 166,143
+e dockRefining/parts/156 pipe 165,143
+e dockRefining/parts/157 pipe-to-ground 165,144
+e dockRefining/parts/158 pipe-to-ground 165,153 S
+e dockRefining/parts/159 pipe-to-ground 165,154
+e dockRefining/parts/160 pipe-to-ground 165,160 S
+e dockRefining/parts/161 pipe 165,161
+e dockRefining/parts/162 pipe 160,159
+e dockRefining/parts/163 pipe 160,160
+e dockRefining/parts/164 pipe 160,161
+e dockRefining/parts/165 pipe 160,162
+e dockRefining/parts/166 pipe 160,163
+e dockRefining/parts/167 pipe 160,164
+e dockRefining/parts/168 pipe 160,165
+e header/parts/1 pipe-to-ground 159,100
+e header/parts/2 pipe-to-ground 159,110 S
+e header/parts/3 pipe-to-ground 159,111
+e header/parts/4 pipe-to-ground 159,121 S
+e header/parts/5 pipe-to-ground 159,122
+e header/parts/6 pipe-to-ground 159,132 S
+e header/parts/7 pipe-to-ground 159,133
+e header/parts/8 pipe-to-ground 159,143 S
+e header/parts/9 pipe-to-ground 159,144
+e header/parts/10 pipe-to-ground 159,154 S
+e header/parts/11 pipe-to-ground 159,155
+e header/parts/12 pipe-to-ground 159,164 S
+e header/parts/13 pipe-to-ground 159,166
+e header/parts/14 pipe-to-ground 159,176 S
+e header/parts/15 pipe-to-ground 159,177
+e header/parts/16 pipe-to-ground 159,187 S
+e header/parts/17 pipe-to-ground 159,188
+e header/parts/18 pipe-to-ground 159,198 S
+e header/parts/19 pipe-to-ground 159,199
+e header/parts/20 pipe-to-ground 159,209 S
+e header/parts/21 pipe-to-ground 159,210
+e header/parts/22 pipe-to-ground 159,220 S
+e header/parts/23 pipe-to-ground 159,221
+e header/parts/24 pipe-to-ground 159,231 S
+e header/parts/25 pipe 159,165
+e wells/block/1 small-electric-pole 170,236
+e wells/block/2 small-electric-pole 166,237
+e wells/block/3 small-electric-pole 174,238
+e wells/block/4 small-electric-pole 175,244
+e wells/block/5 small-electric-pole 180,238
+e wells/block/6 small-electric-pole 184,236
+e wells/block/7 small-electric-pole 189,239
+e wells/block/8 small-electric-pole 194,238
+e wells/block/9 pumpjack 176,236
+e wells/block/10 pumpjack 186,234
+e wells/block/11 pumpjack 186,240
+e wells/block/12 pumpjack 176,241
+e wells/block/13 pumpjack 168,239
+e wells/block/14 pumpjack 173,244
+e wells/block/15 pumpjack 192,238
+e wells/block/16 pipe 159,232
+e wells/block/17 pipe 160,232
+e wells/block/18 pipe 161,232
+e wells/block/19 pipe 162,232
+e wells/block/20 pipe 163,232
+e wells/block/21 pipe 164,232
+e wells/block/22 pipe 165,232
+e wells/block/23 pipe 166,232
+e wells/block/24 pipe 167,232
+e wells/block/25 pipe 168,232
+e wells/block/26 pipe 169,232
+e wells/block/27 pipe 170,232
+e wells/block/28 pipe 171,232
+e wells/block/29 pipe 172,232
+e wells/block/30 pipe 173,232
+e wells/block/31 pipe 174,232
+e wells/block/32 pipe 175,232
+e wells/block/33 pipe 176,232
+e wells/block/34 pipe 177,232
+e wells/block/35 pipe 178,232
+e wells/block/36 pipe 179,232
+e wells/block/37 pipe 180,232
+e wells/block/38 pipe 181,232
+e wells/block/39 pipe 182,232
+e wells/block/40 pipe 183,232
+e wells/block/41 pipe 184,232
+e wells/block/42 pipe 185,232
+e wells/block/43 pipe 186,232
+e wells/block/44 pipe 187,232
+e wells/block/45 pipe 188,232
+e wells/block/46 pipe 189,232
+e wells/block/47 pipe 190,232
+e wells/block/48 pipe 191,232
+e wells/block/49 pipe 192,232
+e wells/block/50 pipe 193,232
+e wells/block/51 pipe 169,237
+e wells/block/52 pipe 169,236
+e wells/block/53 pipe 169,235
+e wells/block/54 pipe 169,234
+e wells/block/55 pipe 169,233
+e wells/block/56 pipe 174,242
+e wells/block/57 pipe 173,242
+e wells/block/58 pipe 172,242
+e wells/block/59 pipe 171,242
+e wells/block/60 pipe 171,241
+e wells/block/61 pipe 171,240
+e wells/block/62 pipe 171,239
+e wells/block/63 pipe 171,238
+e wells/block/64 pipe 171,237
+e wells/block/65 pipe 171,236
+e wells/block/66 pipe 171,235
+e wells/block/67 pipe 171,234
+e wells/block/68 pipe 171,233
+e wells/block/69 pipe 177,239
+e wells/block/70 pipe 178,239
+e wells/block/71 pipe 178,238
+e wells/block/72 pipe 178,237
+e wells/block/73 pipe 178,236
+e wells/block/74 pipe 178,235
+e wells/block/75 pipe 178,234
+e wells/block/76 pipe 178,233
+e wells/block/77 pipe 177,234
+e wells/block/78 pipe 177,233
+e wells/block/79 pipe 187,238
+e wells/block/80 pipe 188,238
+e wells/block/81 pipe 189,238
+e wells/block/82 pipe 189,237
+e wells/block/83 pipe 189,236
+e wells/block/84 pipe 189,235
+e wells/block/85 pipe 189,234
+e wells/block/86 pipe 189,233
+e wells/block/87 pipe 193,236
+e wells/block/88 pipe 193,235
+e wells/block/89 pipe 193,234
+e wells/block/90 pipe 193,233

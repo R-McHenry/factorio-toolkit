@@ -49,9 +49,13 @@ on intakeFilters repeat 30s when research space-science-pack do game --file kw_c
 # Keep the white line until the last queued white technology has its packs.
 [
   when research planet-discovery-vulcanus and built orbitScience and (research logistic-system or have space-science-pack >= 500)
+  # The two ore pickups fed smelters for white science. The engines now
+  # take the raw ore for oxidizer and the gun belts carry piercing rounds.
+  oreLeftOff: decon -5,-2,-5,-2 on platform-1
+  oreRightOff: decon 4,-2,4,-2 on platform-1
   stripDeck: decon -6,4,4,23 on platform-1
   stripReturn: decon -6,2,-5,3 on platform-1
-  when built stripDeck and built stripReturn
+  when built stripDeck and built stripReturn and built oreLeftOff and built oreRightOff
   propulsion: paste kw_cargo_drive.fkp @0,0 ghosts strict on platform-1
   when built propulsion
   read -15,-13,15,25 on platform-1

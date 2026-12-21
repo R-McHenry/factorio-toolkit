@@ -65,9 +65,9 @@ elseif cmd == "filters" then
     end
   end
   return report{collectors=set,padRequest=whiteRequest,white=count("space-science-pack"),iron=count("iron-ore"),
-                ice=count("ice"),carbon=count("carbon"),rounds=count("firearm-magazine")}
+                ice=count("ice"),carbon=count("carbon"),rounds=count("piercing-rounds-magazine")}
 elseif cmd == "stores" then
-  -- Explicit small loads are permitted for consumables. Building orders
+  -- Explicit ammunition and repair loads are permitted for consumables. Building orders
   -- continue to use the native missing-construction-materials queue.
   local sections=hub.get_logistic_point(defines.logistic_member_index.space_platform_hub_requester)
       or hub.get_logistic_sections()
@@ -81,11 +81,11 @@ elseif cmd == "stores" then
   if not section then return report{error="no spare request section"} end
   local function request(k,n,amount)
     section.set_slot(k,{value={type="item",name=n,quality="normal",comparator="="},
-                       min=amount,minimum_delivery_count=amount,import_from="nauvis"})
+                       min=amount,minimum_delivery_count=math.min(100,amount),import_from="nauvis"})
   end
-  request(1,"firearm-magazine",100)
+  request(1,"piercing-rounds-magazine",700)
   request(2,"repair-pack",10)
-  return report{slots=section.filters_count,rounds=count("firearm-magazine"),repairs=count("repair-pack")}
+  return report{slots=section.filters_count,rounds=count("piercing-rounds-magazine"),repairs=count("repair-pack")}
 elseif cmd == "depart" then
   local at=ship.space_location and ship.space_location.name
   local schedule=ship.schedule
@@ -98,20 +98,27 @@ elseif cmd == "depart" then
   local armed=0
   for _,e in pairs(entities("gun-turret")) do
     local ammo=e.get_inventory(defines.inventory.turret_ammo)
-    if ammo and ammo.get_item_count("firearm-magazine")>=2 then armed=armed+1 end
+    if ammo and ammo.get_item_count("piercing-rounds-magazine")>=2 then armed=armed+1 end
   end
   local fuel=thruster.get_fluid_count("thruster-fuel")
   local oxidizer=thruster.get_fluid_count("thruster-oxidizer")
+  -- A full thruster can coast back to Nauvis before the first rocks.
+  -- Count the separate tanks after the fluids have equalized.
+  local reserve,oxygen=0,0
+  for _,tank in pairs(entities("storage-tank")) do
+    reserve=reserve+tank.get_fluid_count("thruster-fuel")
+    oxygen=oxygen+tank.get_fluid_count("thruster-oxidizer")
+  end
   local ready=f.technologies["planet-discovery-vulcanus"].researched
-      and armed>=12 and count("firearm-magazine")>=40 and count("repair-pack")>=5
-      and fuel>=100 and oxidizer>=100 and #entities("asteroid-collector")>=3
+      and armed>=12 and count("piercing-rounds-magazine")>=500 and count("repair-pack")>=5
+      and reserve>=16000 and oxygen>=16000 and fuel>=100 and oxidizer>=100 and #entities("asteroid-collector")>=3
       and #entities("solar-panel")>=31
   if ready then
     -- Same one-stop order as FK's platform.lua go.
     ship.schedule={current=1,records={{station="vulcanus"}}}
     ship.paused=false
   end
-  return report{scheduled=ready,armed=armed,fuel=fuel,oxidizer=oxidizer,
-                ammo=count("firearm-magazine"),repairs=count("repair-pack")}
+  return report{scheduled=ready,armed=armed,fuel=fuel,oxidizer=oxidizer,reserve=reserve,oxygen=oxygen,
+                ammo=count("piercing-rounds-magazine"),repairs=count("repair-pack")}
 end
 return report{error="unknown order"}

@@ -1,0 +1,868 @@
+fkp 3 kw_district_flight
+inst dockHoses module origin 0,0 rot 0
+inst dockHoses/parts literal origin 0,0 rot 0
+inst dockOre module origin 0,0 rot 0
+inst dockOre/parts literal origin 0,0 rot 0
+inst dockPaving module origin 0,0 rot 0
+inst dockPaving/parts literal origin 0,0 rot 0
+inst dockRamp module origin 0,0 rot 0
+inst dockRamp/parts literal origin 0,0 rot 0
+inst dockWire module origin 0,0 rot 0
+inst dockWire/parts literal origin 0,0 rot 0
+inst launchPads module origin 0,0 rot 0
+inst launchPads/parts literal origin 0,0 rot 0
+inst portBoards module origin 0,0 rot 0
+inst portBoards/parts literal origin 0,0 rot 0
+inst rocketFeed module origin 0,0 rot 0
+inst rocketFeed/parts literal origin 0,0 rot 0
+w 0 copper dockOre/parts/4 dockOre/parts/5
+w 0 copper dockPaving/parts/5 dockPaving/parts/6
+w 0 copper dockPaving/parts/5 dockPaving/parts/13
+w 0 copper dockPaving/parts/6 dockPaving/parts/14
+w 0 copper dockPaving/parts/13 dockPaving/parts/21
+w 0 copper dockPaving/parts/14 dockPaving/parts/22
+w 0 copper dockPaving/parts/21 dockPaving/parts/34
+w 0 copper dockWire/parts/17 dockWire/parts/18
+w 0 copper dockWire/parts/17 dockWire/parts/23
+w 0 copper dockWire/parts/23 dockWire/parts/24
+w 0 copper launchPads/parts/3 launchPads/parts/8
+w 0 copper launchPads/parts/3 launchPads/parts/16
+w 0 copper launchPads/parts/4 launchPads/parts/8
+w 0 copper launchPads/parts/4 launchPads/parts/17
+w 0 copper launchPads/parts/4 rocketFeed/parts/121
+w 0 copper launchPads/parts/5 launchPads/parts/9
+w 0 copper launchPads/parts/5 launchPads/parts/10
+w 0 copper launchPads/parts/5 launchPads/parts/17
+w 0 copper launchPads/parts/6 launchPads/parts/10
+w 0 copper launchPads/parts/7 launchPads/parts/16
+w 0 copper launchPads/parts/11 launchPads/parts/12
+w 0 copper launchPads/parts/12 launchPads/parts/13
+w 0 copper launchPads/parts/13 launchPads/parts/14
+w 0 copper launchPads/parts/14 launchPads/parts/15
+w 0 copper launchPads/parts/14 rocketFeed/parts/125
+w 0 copper launchPads/parts/15 launchPads/parts/16
+w 0 copper launchPads/parts/17 launchPads/parts/18
+w 0 copper rocketFeed/parts/119 rocketFeed/parts/120
+w 0 copper rocketFeed/parts/120 rocketFeed/parts/121
+w 0 copper rocketFeed/parts/120 rocketFeed/parts/122
+e dockHoses/parts/1 pipe-to-ground 195,102
+e dockHoses/parts/2 pipe-to-ground 195,112 S
+e dockHoses/parts/3 pipe-to-ground 195,113
+e dockHoses/parts/4 pipe-to-ground 195,123 S
+e dockHoses/parts/5 pipe-to-ground 195,124
+e dockHoses/parts/6 pipe-to-ground 195,134 S
+e dockHoses/parts/7 pipe-to-ground 195,135
+e dockHoses/parts/8 pipe-to-ground 195,144 S
+e dockHoses/parts/9 pipe 195,145
+e dockHoses/parts/10 pipe 191,148
+e dockHoses/parts/11 pipe-to-ground 192,148 W
+e dockHoses/parts/12 pipe-to-ground 200,148 E
+e dockHoses/parts/13 pipe-to-ground 201,148 W
+e dockHoses/parts/14 pipe-to-ground 208,148 E
+e dockHoses/parts/15 pipe-to-ground 209,148 W
+e dockHoses/parts/16 pipe-to-ground 219,148 E
+e dockHoses/parts/17 pipe-to-ground 220,148 W
+e dockHoses/parts/18 pipe-to-ground 230,148 E
+e dockHoses/parts/19 pipe 231,148
+e dockHoses/parts/20 pipe-to-ground 231,147 S
+e dockHoses/parts/21 pipe-to-ground 231,137
+e dockHoses/parts/22 pipe-to-ground 231,136 S
+e dockHoses/parts/23 pipe-to-ground 231,126
+e dockHoses/parts/24 pipe-to-ground 231,125 S
+e dockHoses/parts/25 pipe-to-ground 231,115
+e dockHoses/parts/26 pipe-to-ground 231,114 S
+e dockHoses/parts/27 pipe-to-ground 231,104
+e dockHoses/parts/28 pipe-to-ground 231,103 S
+e dockHoses/parts/29 pipe-to-ground 231,98
+e dockHoses/parts/30 pipe 231,97
+e dockHoses/parts/31 pipe-to-ground 232,97 W
+e dockHoses/parts/32 pipe-to-ground 242,97 E
+e dockHoses/parts/33 pipe 243,97
+e dockHoses/parts/34 pipe 244,97
+e dockHoses/parts/35 pipe 245,97
+e dockHoses/parts/36 pipe 246,97
+e dockHoses/parts/37 pipe 247,97
+e dockHoses/parts/38 pipe-to-ground 248,97 W
+e dockHoses/parts/39 pipe-to-ground 258,97 E
+e dockHoses/parts/40 pipe-to-ground 259,97 W
+e dockHoses/parts/41 pipe-to-ground 266,97 E
+e dockHoses/parts/42 pipe-to-ground 267,97 W
+e dockHoses/parts/43 pipe-to-ground 276,97 E
+e dockHoses/parts/44 pipe 277,97
+e dockHoses/parts/45 pipe-to-ground 277,96 S
+e dockHoses/parts/46 pipe-to-ground 277,86
+e dockHoses/parts/47 pipe-to-ground 277,85 S
+e dockHoses/parts/48 pipe-to-ground 277,75
+e dockHoses/parts/49 pipe 277,74
+e dockHoses/parts/50 pipe 277,73
+e dockHoses/parts/51 pipe 277,72
+e dockHoses/parts/52 pipe 277,71
+e dockHoses/parts/53 pipe 278,71
+e dockHoses/parts/54 pipe 278,70
+e dockHoses/parts/55 pipe 278,69
+e dockHoses/parts/56 pipe 279,69
+e dockHoses/parts/57 pipe 280,69
+e dockHoses/parts/58 pipe 281,69
+e dockHoses/parts/59 pipe 282,69
+e dockHoses/parts/60 pipe 283,69
+e dockHoses/parts/61 pipe 284,69
+e dockHoses/parts/62 pipe 213,37
+e dockHoses/parts/63 pipe-to-ground 213,38
+e dockHoses/parts/64 pipe-to-ground 213,44 S
+e dockHoses/parts/65 pipe 213,45
+e dockHoses/parts/66 pipe-to-ground 214,45 W
+e dockHoses/parts/67 pipe-to-ground 220,45 E
+e dockHoses/parts/68 pipe-to-ground 221,45 W
+e dockHoses/parts/69 pipe-to-ground 231,45 E
+e dockHoses/parts/70 pipe-to-ground 232,45 W
+e dockHoses/parts/71 pipe-to-ground 242,45 E
+e dockHoses/parts/72 pipe 243,45
+e dockHoses/parts/73 pipe 244,45
+e dockHoses/parts/74 pipe-to-ground 244,46
+e dockHoses/parts/75 pipe-to-ground 244,56 S
+e dockHoses/parts/76 pipe-to-ground 244,57
+e dockHoses/parts/77 pipe-to-ground 244,64 S
+e dockHoses/parts/78 pipe-to-ground 244,65
+e dockHoses/parts/79 pipe-to-ground 244,75 S
+e dockHoses/parts/80 pipe-to-ground 244,76
+e dockHoses/parts/81 pipe-to-ground 244,86 S
+e dockHoses/parts/82 pipe-to-ground 244,87
+e dockHoses/parts/83 pipe-to-ground 244,93 S
+e dockHoses/parts/84 pipe-to-ground 244,94
+e dockHoses/parts/85 pipe-to-ground 244,103 S
+e dockHoses/parts/86 pipe 244,104
+e dockHoses/parts/87 pipe-to-ground 245,104 W
+e dockHoses/parts/88 pipe-to-ground 251,104 E
+e dockHoses/parts/89 pipe-to-ground 252,104 W
+e dockHoses/parts/90 pipe-to-ground 262,104 E
+e dockHoses/parts/91 pipe-to-ground 263,104 W
+e dockHoses/parts/92 pipe-to-ground 273,104 E
+e dockHoses/parts/93 pipe 274,104
+e dockHoses/parts/94 pipe 275,104
+e dockHoses/parts/95 pipe 276,104
+e dockHoses/parts/96 pipe 277,104
+e dockHoses/parts/97 pipe 211,37
+e dockHoses/parts/98 pipe-to-ground 211,38
+e dockHoses/parts/99 pipe-to-ground 211,48 S
+e dockHoses/parts/100 pipe 211,49
+e dockHoses/parts/101 pipe 211,50
+e dockHoses/parts/102 pipe-to-ground 210,50 E
+e dockHoses/parts/103 pipe-to-ground 200,50 W
+e dockHoses/parts/104 pipe 199,50
+e dockHoses/parts/105 pipe-to-ground 199,51
+e dockHoses/parts/106 pipe-to-ground 199,61 S
+e dockHoses/parts/107 pipe-to-ground 199,62
+e dockHoses/parts/108 pipe-to-ground 199,72 S
+e dockHoses/parts/109 pipe-to-ground 199,73
+e dockHoses/parts/110 pipe-to-ground 199,83 S
+e dockHoses/parts/111 pipe-to-ground 199,84
+e dockHoses/parts/112 pipe-to-ground 199,94 S
+e dockHoses/parts/113 pipe-to-ground 199,95
+e dockHoses/parts/114 pipe-to-ground 199,104 S
+e dockHoses/parts/115 pipe-to-ground 199,105
+e dockHoses/parts/116 pipe-to-ground 199,115 S
+e dockHoses/parts/117 pipe-to-ground 199,116
+e dockHoses/parts/118 pipe-to-ground 199,126 S
+e dockHoses/parts/119 pipe-to-ground 199,127
+e dockHoses/parts/120 pipe-to-ground 199,137 S
+e dockHoses/parts/121 pipe-to-ground 199,138
+e dockHoses/parts/122 pipe-to-ground 199,148 S
+e dockHoses/parts/123 pipe-to-ground 199,149
+e dockHoses/parts/124 pipe-to-ground 199,159 S
+e dockHoses/parts/125 pipe 199,160
+e dockHoses/parts/126 pipe 199,161
+e dockHoses/parts/127 pipe 199,162
+e dockHoses/parts/128 pipe 199,163
+e dockHoses/parts/129 pipe-to-ground 198,163 E
+e dockHoses/parts/130 pipe-to-ground 188,163 W
+e dockHoses/parts/131 pipe-to-ground 187,163 E
+e dockHoses/parts/132 pipe-to-ground 177,163 W
+e dockHoses/parts/133 pipe-to-ground 176,163 E
+e dockHoses/parts/134 pipe-to-ground 167,163 W
+e dockHoses/parts/135 pipe 166,163
+e dockHoses/parts/136 pipe 166,162
+e dockOre/parts/1 fast-inserter 225,108
+e dockOre/parts/2 small-electric-pole 226,108
+e dockOre/parts/3 inserter 239,-1
+e dockOre/parts/4 small-electric-pole 240,-1
+e dockOre/parts/5 small-electric-pole 246,0
+e dockOre/parts/6 transport-belt 272,106 E
+e dockOre/parts/7 transport-belt 273,106 E
+e dockOre/parts/8 underground-belt 225,109 ug=in
+e dockOre/parts/9 underground-belt 225,105 ug=out
+e dockOre/parts/10 transport-belt 225,104 E
+e dockOre/parts/11 transport-belt 226,104 E
+e dockOre/parts/12 transport-belt 227,104 E
+e dockOre/parts/13 transport-belt 228,104 E
+e dockOre/parts/14 transport-belt 229,104 E
+e dockOre/parts/15 underground-belt 230,104 E ug=in
+e dockOre/parts/16 underground-belt 235,104 E ug=out
+e dockOre/parts/17 underground-belt 236,104 E ug=in
+e dockOre/parts/18 underground-belt 241,104 E ug=out
+e dockOre/parts/19 underground-belt 242,104 E ug=in
+e dockOre/parts/20 underground-belt 247,104 E ug=out
+e dockOre/parts/21 underground-belt 248,104 E ug=in
+e dockOre/parts/22 underground-belt 253,104 E ug=out
+e dockOre/parts/23 underground-belt 254,104 E ug=in
+e dockOre/parts/24 underground-belt 259,104 E ug=out
+e dockOre/parts/25 transport-belt 260,104 S
+e dockOre/parts/26 transport-belt 260,105 S
+e dockOre/parts/27 transport-belt 260,106 S
+e dockOre/parts/28 transport-belt 260,107 E
+e dockOre/parts/29 underground-belt 261,107 E ug=in
+e dockOre/parts/30 underground-belt 266,107 E ug=out
+e dockOre/parts/31 underground-belt 267,107 E ug=in
+e dockOre/parts/32 underground-belt 272,107 E ug=out
+e dockOre/parts/33 transport-belt 273,107 E
+e dockOre/parts/34 underground-belt 239,0 E ug=in
+e dockOre/parts/35 underground-belt 244,0 E ug=out
+e dockOre/parts/36 transport-belt 245,0 S
+e dockOre/parts/37 underground-belt 245,1 S ug=in
+e dockOre/parts/38 underground-belt 245,6 S ug=out
+e dockOre/parts/39 underground-belt 245,7 S ug=in
+e dockOre/parts/40 underground-belt 245,12 S ug=out
+e dockOre/parts/41 underground-belt 245,13 S ug=in
+e dockOre/parts/42 underground-belt 245,18 S ug=out
+e dockOre/parts/43 underground-belt 245,19 S ug=in
+e dockOre/parts/44 underground-belt 245,24 S ug=out
+e dockOre/parts/45 transport-belt 245,25 E
+e dockOre/parts/46 underground-belt 246,25 E ug=in
+e dockOre/parts/47 underground-belt 251,25 E ug=out
+e dockOre/parts/48 underground-belt 252,25 E ug=in
+e dockOre/parts/49 underground-belt 257,25 E ug=out
+e dockOre/parts/50 transport-belt 258,25 E
+e dockOre/parts/51 transport-belt 259,25 E
+e dockOre/parts/52 transport-belt 260,25 E
+e dockOre/parts/53 transport-belt 261,25 E
+e dockOre/parts/54 transport-belt 262,25 S
+e dockOre/parts/55 underground-belt 262,26 S ug=in
+e dockOre/parts/56 underground-belt 262,31 S ug=out
+e dockOre/parts/57 transport-belt 262,32 S
+e dockOre/parts/58 underground-belt 262,33 S ug=in
+e dockOre/parts/59 underground-belt 262,38 S ug=out
+e dockOre/parts/60 underground-belt 262,39 S ug=in
+e dockOre/parts/61 underground-belt 262,44 S ug=out
+e dockOre/parts/62 transport-belt 262,45 S
+e dockOre/parts/63 transport-belt 262,46 S
+e dockOre/parts/64 transport-belt 262,47 S
+e dockOre/parts/65 underground-belt 262,48 S ug=in
+e dockOre/parts/66 underground-belt 262,53 S ug=out
+e dockOre/parts/67 underground-belt 262,54 S ug=in
+e dockOre/parts/68 underground-belt 262,59 S ug=out
+e dockOre/parts/69 transport-belt 262,60 S
+e dockOre/parts/70 transport-belt 262,61 S
+e dockOre/parts/71 transport-belt 262,62 S
+e dockOre/parts/72 underground-belt 262,63 S ug=in
+e dockOre/parts/73 underground-belt 262,68 S ug=out
+e dockOre/parts/74 underground-belt 262,69 S ug=in
+e dockOre/parts/75 underground-belt 262,74 S ug=out
+e dockOre/parts/76 underground-belt 262,75 S ug=in
+e dockOre/parts/77 underground-belt 262,80 S ug=out
+e dockOre/parts/78 underground-belt 262,81 S ug=in
+e dockOre/parts/79 underground-belt 262,86 S ug=out
+e dockOre/parts/80 transport-belt 262,87 S
+e dockOre/parts/81 transport-belt 262,88 S
+e dockOre/parts/82 transport-belt 262,89 S
+e dockOre/parts/83 underground-belt 262,90 S ug=in
+e dockOre/parts/84 underground-belt 262,95 S ug=out
+e dockOre/parts/85 underground-belt 262,96 S ug=in
+e dockOre/parts/86 underground-belt 262,101 S ug=out
+e dockOre/parts/87 underground-belt 262,102 S ug=in
+e dockOre/parts/88 underground-belt 262,105 S ug=out
+e dockOre/parts/89 transport-belt 262,106 E
+e dockOre/parts/90 underground-belt 263,106 E ug=in
+e dockOre/parts/91 underground-belt 268,106 E ug=out
+e dockOre/parts/92 transport-belt 269,106 E
+e dockOre/parts/93 transport-belt 270,106 E
+e dockOre/parts/94 transport-belt 271,106 E
+e dockPaving/parts/1 assembling-machine-2 278,110 recipe=concrete
+e dockPaving/parts/2 long-handed-inserter 277,108
+e dockPaving/parts/3 inserter 279,108
+e dockPaving/parts/4 fast-inserter 278,112
+e dockPaving/parts/5 small-electric-pole 276,108
+e dockPaving/parts/6 small-electric-pole 276,112
+e dockPaving/parts/7 pipe-to-ground 278,105
+e dockPaving/parts/8 pipe-to-ground 278,108 S
+e dockPaving/parts/9 assembling-machine-2 282,110 recipe=concrete
+e dockPaving/parts/10 long-handed-inserter 281,108
+e dockPaving/parts/11 inserter 283,108
+e dockPaving/parts/12 fast-inserter 282,112
+e dockPaving/parts/13 small-electric-pole 280,108
+e dockPaving/parts/14 small-electric-pole 280,112
+e dockPaving/parts/15 pipe-to-ground 282,105
+e dockPaving/parts/16 pipe-to-ground 282,108 S
+e dockPaving/parts/17 assembling-machine-2 286,110 recipe=concrete
+e dockPaving/parts/18 long-handed-inserter 285,108
+e dockPaving/parts/19 inserter 287,108
+e dockPaving/parts/20 fast-inserter 286,112
+e dockPaving/parts/21 small-electric-pole 284,108
+e dockPaving/parts/22 small-electric-pole 284,112
+e dockPaving/parts/23 pipe-to-ground 286,105
+e dockPaving/parts/24 pipe-to-ground 286,108 S
+e dockPaving/parts/25 pipe 278,104
+e dockPaving/parts/26 pipe 279,104
+e dockPaving/parts/27 pipe 280,104
+e dockPaving/parts/28 pipe 281,104
+e dockPaving/parts/29 pipe 282,104
+e dockPaving/parts/30 pipe 283,104
+e dockPaving/parts/31 pipe 284,104
+e dockPaving/parts/32 pipe 285,104
+e dockPaving/parts/33 pipe 286,104
+e dockPaving/parts/34 small-electric-pole 289,108
+e dockPaving/parts/35 transport-belt 274,106 E
+e dockPaving/parts/36 transport-belt 275,106 E
+e dockPaving/parts/37 transport-belt 276,106 E
+e dockPaving/parts/38 transport-belt 277,106 E
+e dockPaving/parts/39 transport-belt 278,106 E
+e dockPaving/parts/40 transport-belt 279,106 E
+e dockPaving/parts/41 transport-belt 280,106 E
+e dockPaving/parts/42 transport-belt 281,106 E
+e dockPaving/parts/43 transport-belt 282,106 E
+e dockPaving/parts/44 transport-belt 283,106 E
+e dockPaving/parts/45 transport-belt 284,106 E
+e dockPaving/parts/46 transport-belt 285,106 E
+e dockPaving/parts/47 transport-belt 286,106 E
+e dockPaving/parts/48 transport-belt 287,106 E
+e dockPaving/parts/49 transport-belt 274,107 E
+e dockPaving/parts/50 transport-belt 275,107 E
+e dockPaving/parts/51 transport-belt 276,107 E
+e dockPaving/parts/52 transport-belt 277,107 E
+e dockPaving/parts/53 transport-belt 278,107 E
+e dockPaving/parts/54 transport-belt 279,107 E
+e dockPaving/parts/55 transport-belt 280,107 E
+e dockPaving/parts/56 transport-belt 281,107 E
+e dockPaving/parts/57 transport-belt 282,107 E
+e dockPaving/parts/58 transport-belt 283,107 E
+e dockPaving/parts/59 transport-belt 284,107 E
+e dockPaving/parts/60 transport-belt 285,107 E
+e dockPaving/parts/61 transport-belt 286,107 E
+e dockPaving/parts/62 transport-belt 287,107 E
+e dockPaving/parts/63 transport-belt 270,113 W
+e dockPaving/parts/64 transport-belt 271,113 W
+e dockPaving/parts/65 transport-belt 272,113 W
+e dockPaving/parts/66 transport-belt 273,113 W
+e dockPaving/parts/67 transport-belt 274,113 W
+e dockPaving/parts/68 transport-belt 275,113 W
+e dockPaving/parts/69 transport-belt 276,113 W
+e dockPaving/parts/70 transport-belt 277,113 W
+e dockPaving/parts/71 transport-belt 278,113 W
+e dockPaving/parts/72 transport-belt 279,113 W
+e dockPaving/parts/73 transport-belt 280,113 W
+e dockPaving/parts/74 transport-belt 281,113 W
+e dockPaving/parts/75 transport-belt 282,113 W
+e dockPaving/parts/76 transport-belt 283,113 W
+e dockPaving/parts/77 transport-belt 284,113 W
+e dockPaving/parts/78 transport-belt 285,113 W
+e dockPaving/parts/79 transport-belt 286,113 W
+e dockPaving/parts/80 transport-belt 288,107 S
+e dockPaving/parts/81 transport-belt 288,108 S
+e dockPaving/parts/82 transport-belt 288,109 S
+e dockPaving/parts/83 transport-belt 288,110 S
+e dockPaving/parts/84 transport-belt 288,111 S
+e dockPaving/parts/85 transport-belt 288,112 S
+e dockPaving/parts/86 transport-belt 288,113 S
+e dockPaving/parts/87 transport-belt 275,114 W
+e dockPaving/parts/88 transport-belt 276,114 W
+e dockPaving/parts/89 transport-belt 277,114 W
+e dockPaving/parts/90 transport-belt 278,114 W
+e dockPaving/parts/91 transport-belt 279,114 W
+e dockPaving/parts/92 transport-belt 280,114 W
+e dockPaving/parts/93 transport-belt 281,114 W
+e dockPaving/parts/94 transport-belt 282,114 W
+e dockPaving/parts/95 transport-belt 283,114 W
+e dockPaving/parts/96 transport-belt 284,114 W
+e dockPaving/parts/97 transport-belt 285,114 W
+e dockPaving/parts/98 transport-belt 286,114 W
+e dockPaving/parts/99 transport-belt 287,114 W
+e dockPaving/parts/100 transport-belt 288,114 W
+e dockPaving/parts/101 underground-belt 274,114 W ug=in
+e dockPaving/parts/102 underground-belt 271,114 W ug=out
+e dockRamp/parts/1 transport-belt 269,113 S
+e dockRamp/parts/2 transport-belt 269,114 S
+e dockRamp/parts/3 transport-belt 270,114 S
+e dockRamp/parts/4 transport-belt 304,183 W
+e dockRamp/parts/5 transport-belt 305,183 W
+e dockRamp/parts/6 transport-belt 304,184 W
+e dockRamp/parts/7 transport-belt 305,184 W
+e dockRamp/parts/8 underground-belt 269,115 S ug=in
+e dockRamp/parts/9 underground-belt 269,120 S ug=out
+e dockRamp/parts/10 underground-belt 269,121 S ug=in
+e dockRamp/parts/11 underground-belt 269,126 S ug=out
+e dockRamp/parts/12 underground-belt 269,127 S ug=in
+e dockRamp/parts/13 underground-belt 269,132 S ug=out
+e dockRamp/parts/14 transport-belt 269,133 E
+e dockRamp/parts/15 underground-belt 270,133 E ug=in
+e dockRamp/parts/16 underground-belt 275,133 E ug=out
+e dockRamp/parts/17 transport-belt 276,133 E
+e dockRamp/parts/18 transport-belt 277,133 E
+e dockRamp/parts/19 underground-belt 278,133 E ug=in
+e dockRamp/parts/20 underground-belt 283,133 E ug=out
+e dockRamp/parts/21 underground-belt 284,133 E ug=in
+e dockRamp/parts/22 underground-belt 289,133 E ug=out
+e dockRamp/parts/23 transport-belt 290,133 E
+e dockRamp/parts/24 transport-belt 291,133 S
+e dockRamp/parts/25 underground-belt 291,134 S ug=in
+e dockRamp/parts/26 underground-belt 291,139 S ug=out
+e dockRamp/parts/27 underground-belt 291,140 S ug=in
+e dockRamp/parts/28 underground-belt 291,145 S ug=out
+e dockRamp/parts/29 underground-belt 291,146 S ug=in
+e dockRamp/parts/30 underground-belt 291,151 S ug=out
+e dockRamp/parts/31 underground-belt 291,152 S ug=in
+e dockRamp/parts/32 underground-belt 291,157 S ug=out
+e dockRamp/parts/33 underground-belt 291,158 S ug=in
+e dockRamp/parts/34 underground-belt 291,163 S ug=out
+e dockRamp/parts/35 underground-belt 291,164 S ug=in
+e dockRamp/parts/36 underground-belt 291,169 S ug=out
+e dockRamp/parts/37 underground-belt 291,170 S ug=in
+e dockRamp/parts/38 underground-belt 291,175 S ug=out
+e dockRamp/parts/39 transport-belt 291,176 S
+e dockRamp/parts/40 transport-belt 291,177 S
+e dockRamp/parts/41 transport-belt 291,178 S
+e dockRamp/parts/42 transport-belt 291,179 S
+e dockRamp/parts/43 transport-belt 291,180 S
+e dockRamp/parts/44 transport-belt 291,181 E
+e dockRamp/parts/45 underground-belt 292,181 E ug=in
+e dockRamp/parts/46 underground-belt 296,181 E ug=out
+e dockRamp/parts/47 underground-belt 297,181 E ug=in
+e dockRamp/parts/48 underground-belt 302,181 E ug=out
+e dockRamp/parts/49 transport-belt 303,181 E
+e dockRamp/parts/50 transport-belt 304,181 E
+e dockRamp/parts/51 transport-belt 305,181 E
+e dockRamp/parts/52 transport-belt 306,181 S
+e dockRamp/parts/53 transport-belt 306,182 S
+e dockRamp/parts/54 transport-belt 306,183 W
+e dockRamp/parts/55 underground-belt 270,115 S ug=in
+e dockRamp/parts/56 underground-belt 270,120 S ug=out
+e dockRamp/parts/57 underground-belt 270,121 S ug=in
+e dockRamp/parts/58 underground-belt 270,126 S ug=out
+e dockRamp/parts/59 transport-belt 270,127 S
+e dockRamp/parts/60 transport-belt 270,128 S
+e dockRamp/parts/61 underground-belt 270,129 S ug=in
+e dockRamp/parts/62 underground-belt 270,134 S ug=out
+e dockRamp/parts/63 underground-belt 270,135 S ug=in
+e dockRamp/parts/64 underground-belt 270,140 S ug=out
+e dockRamp/parts/65 underground-belt 270,141 S ug=in
+e dockRamp/parts/66 underground-belt 270,146 S ug=out
+e dockRamp/parts/67 transport-belt 270,147 S
+e dockRamp/parts/68 underground-belt 270,148 S ug=in
+e dockRamp/parts/69 underground-belt 270,153 S ug=out
+e dockRamp/parts/70 underground-belt 270,154 S ug=in
+e dockRamp/parts/71 underground-belt 270,159 S ug=out
+e dockRamp/parts/72 underground-belt 270,160 S ug=in
+e dockRamp/parts/73 underground-belt 270,165 S ug=out
+e dockRamp/parts/74 underground-belt 270,166 S ug=in
+e dockRamp/parts/75 underground-belt 270,171 S ug=out
+e dockRamp/parts/76 transport-belt 270,172 S
+e dockRamp/parts/77 transport-belt 270,173 S
+e dockRamp/parts/78 transport-belt 270,174 S
+e dockRamp/parts/79 transport-belt 270,175 E
+e dockRamp/parts/80 transport-belt 271,175 E
+e dockRamp/parts/81 transport-belt 272,175 E
+e dockRamp/parts/82 transport-belt 273,175 E
+e dockRamp/parts/83 underground-belt 274,175 E ug=in
+e dockRamp/parts/84 underground-belt 279,175 E ug=out
+e dockRamp/parts/85 underground-belt 280,175 E ug=in
+e dockRamp/parts/86 underground-belt 284,175 E ug=out
+e dockRamp/parts/87 underground-belt 285,175 E ug=in
+e dockRamp/parts/88 underground-belt 288,175 E ug=out
+e dockRamp/parts/89 underground-belt 289,175 E ug=in
+e dockRamp/parts/90 underground-belt 292,175 E ug=out
+e dockRamp/parts/91 underground-belt 293,175 E ug=in
+e dockRamp/parts/92 underground-belt 296,175 E ug=out
+e dockRamp/parts/93 underground-belt 297,175 E ug=in
+e dockRamp/parts/94 underground-belt 301,175 E ug=out
+e dockRamp/parts/95 underground-belt 302,175 E ug=in
+e dockRamp/parts/96 underground-belt 307,175 E ug=out
+e dockRamp/parts/97 transport-belt 308,175 S
+e dockRamp/parts/98 underground-belt 308,176 S ug=in
+e dockRamp/parts/99 underground-belt 308,181 S ug=out
+e dockRamp/parts/100 transport-belt 308,182 S
+e dockRamp/parts/101 transport-belt 308,183 S
+e dockRamp/parts/102 transport-belt 308,184 W
+e dockRamp/parts/103 transport-belt 307,184 W
+e dockRamp/parts/104 transport-belt 306,184 W
+e dockWire/parts/1 transport-belt 293,198 E
+e dockWire/parts/2 transport-belt 294,198 E
+e dockWire/parts/3 transport-belt 295,198 E
+e dockWire/parts/4 transport-belt 296,198 E
+e dockWire/parts/5 transport-belt 297,198 E
+e dockWire/parts/6 transport-belt 298,198 E
+e dockWire/parts/7 transport-belt 299,198 E
+e dockWire/parts/8 transport-belt 300,198 E
+e dockWire/parts/9 transport-belt 301,198 E
+e dockWire/parts/10 transport-belt 302,198 E
+e dockWire/parts/11 transport-belt 303,198 E
+e dockWire/parts/12 transport-belt 304,198 E
+e dockWire/parts/13 assembling-machine-2 298,195 recipe=copper-cable
+e dockWire/parts/14 fast-inserter 298,197 S
+e dockWire/parts/15 fast-inserter 297,193 S
+e dockWire/parts/16 fast-inserter 299,193 S
+e dockWire/parts/17 small-electric-pole 298,193
+e dockWire/parts/18 small-electric-pole 299,197
+e dockWire/parts/19 assembling-machine-2 304,195 recipe=copper-cable
+e dockWire/parts/20 fast-inserter 304,197 S
+e dockWire/parts/21 fast-inserter 303,193 S
+e dockWire/parts/22 fast-inserter 305,193 S
+e dockWire/parts/23 small-electric-pole 304,193
+e dockWire/parts/24 small-electric-pole 305,197
+e dockWire/parts/25 transport-belt 297,192 E
+e dockWire/parts/26 transport-belt 298,192 E
+e dockWire/parts/27 transport-belt 299,192 E
+e dockWire/parts/28 transport-belt 300,192 E
+e dockWire/parts/29 transport-belt 301,192 E
+e dockWire/parts/30 transport-belt 302,192 E
+e dockWire/parts/31 transport-belt 303,192 E
+e dockWire/parts/32 transport-belt 304,192 E
+e dockWire/parts/33 transport-belt 305,192 E
+e dockWire/parts/34 transport-belt 306,192 E
+e dockWire/parts/35 transport-belt 307,192 E
+e dockWire/parts/36 transport-belt 308,192 E
+e dockWire/parts/37 transport-belt 309,192 E
+e dockWire/parts/38 transport-belt 310,192 E
+e dockWire/parts/39 transport-belt 311,192 E
+e dockWire/parts/40 transport-belt 312,192 E
+e dockWire/parts/41 transport-belt 313,192 E
+e dockWire/parts/42 transport-belt 314,192 E
+e dockWire/parts/43 transport-belt 315,192 E
+e dockWire/parts/44 transport-belt 316,192 E
+e dockWire/parts/45 transport-belt 317,192 E
+e dockWire/parts/46 transport-belt 318,192 E
+e dockWire/parts/47 transport-belt 319,192 E
+e dockWire/parts/48 transport-belt 320,192 E
+e dockWire/parts/49 transport-belt 321,192 E
+e dockWire/parts/50 transport-belt 322,192 E
+e dockWire/parts/51 transport-belt 323,192 E
+e dockWire/parts/52 transport-belt 324,192 E
+e dockWire/parts/53 transport-belt 325,192 E
+e dockWire/parts/54 transport-belt 326,192 E
+e dockWire/parts/55 transport-belt 327,192 E
+e dockWire/parts/56 transport-belt 328,192 E
+e dockWire/parts/57 transport-belt 329,192 E
+e dockWire/parts/58 transport-belt 330,192 E
+e dockWire/parts/59 transport-belt 331,192 E
+e dockWire/parts/60 transport-belt 332,192 E
+e dockWire/parts/61 transport-belt 333,192 E
+e dockWire/parts/62 transport-belt 334,192 E
+e dockWire/parts/63 transport-belt 335,192 E
+e dockWire/parts/64 transport-belt 336,192 E
+e dockWire/parts/65 transport-belt 337,192 E
+e dockWire/parts/66 transport-belt 338,192 E
+e dockWire/parts/67 transport-belt 339,192 E
+e dockWire/parts/68 transport-belt 340,192 E
+e dockWire/parts/69 transport-belt 341,192 E
+e dockWire/parts/70 transport-belt 342,192 E
+e dockWire/parts/71 transport-belt 343,192 E
+e dockWire/parts/72 transport-belt 344,192 E
+e dockWire/parts/73 transport-belt 345,192 E
+e dockWire/parts/74 transport-belt 346,192 E
+e dockWire/parts/75 transport-belt 347,192 E
+e dockWire/parts/76 transport-belt 348,192 E
+e dockWire/parts/77 transport-belt 349,192 E
+e dockWire/parts/78 transport-belt 350,192 E
+e dockWire/parts/79 transport-belt 351,192 E
+e dockWire/parts/80 transport-belt 352,192 E
+e dockWire/parts/81 transport-belt 353,192 E
+e dockWire/parts/82 transport-belt 354,192 E
+e dockWire/parts/83 transport-belt 355,192 E
+e dockWire/parts/84 transport-belt 356,192 E
+e dockWire/parts/85 transport-belt 357,192 E
+e dockWire/parts/86 transport-belt 358,192 E
+e dockWire/parts/87 transport-belt 359,192 E
+e dockWire/parts/88 transport-belt 360,192 E
+e dockWire/parts/89 transport-belt 361,192 E
+e dockWire/parts/90 transport-belt 362,192 E
+e dockWire/parts/91 transport-belt 363,192 E
+e dockWire/parts/92 transport-belt 364,192 E
+e dockWire/parts/93 transport-belt 365,192 E
+e dockWire/parts/94 transport-belt 366,192 E
+e dockWire/parts/95 transport-belt 367,192 E
+e dockWire/parts/96 transport-belt 368,192 E
+e dockWire/parts/97 transport-belt 369,192 E
+e dockWire/parts/98 transport-belt 370,114
+e dockWire/parts/99 transport-belt 370,115
+e dockWire/parts/100 transport-belt 370,116
+e dockWire/parts/101 transport-belt 370,117
+e dockWire/parts/102 transport-belt 370,118
+e dockWire/parts/103 transport-belt 370,119
+e dockWire/parts/104 transport-belt 370,120
+e dockWire/parts/105 transport-belt 370,121
+e dockWire/parts/106 transport-belt 370,122
+e dockWire/parts/107 transport-belt 370,123
+e dockWire/parts/108 transport-belt 370,124
+e dockWire/parts/109 transport-belt 370,125
+e dockWire/parts/110 transport-belt 370,126
+e dockWire/parts/111 transport-belt 370,127
+e dockWire/parts/112 transport-belt 370,128
+e dockWire/parts/113 transport-belt 370,129
+e dockWire/parts/114 transport-belt 370,130
+e dockWire/parts/115 transport-belt 370,131
+e dockWire/parts/116 transport-belt 370,132
+e dockWire/parts/117 transport-belt 370,133
+e dockWire/parts/118 transport-belt 370,134
+e dockWire/parts/119 transport-belt 370,135
+e dockWire/parts/120 transport-belt 370,136
+e dockWire/parts/121 transport-belt 370,137
+e dockWire/parts/122 transport-belt 370,138
+e dockWire/parts/123 transport-belt 370,139
+e dockWire/parts/124 transport-belt 370,140
+e dockWire/parts/125 transport-belt 370,141
+e dockWire/parts/126 transport-belt 370,142
+e dockWire/parts/127 transport-belt 370,143
+e dockWire/parts/128 transport-belt 370,144
+e dockWire/parts/129 transport-belt 370,145
+e dockWire/parts/130 transport-belt 370,146
+e dockWire/parts/131 transport-belt 370,147
+e dockWire/parts/132 transport-belt 370,148
+e dockWire/parts/133 transport-belt 370,149
+e dockWire/parts/134 transport-belt 370,150
+e dockWire/parts/135 transport-belt 370,151
+e dockWire/parts/136 transport-belt 370,152
+e dockWire/parts/137 transport-belt 370,153
+e dockWire/parts/138 transport-belt 370,154
+e dockWire/parts/139 transport-belt 370,155
+e dockWire/parts/140 transport-belt 370,156
+e dockWire/parts/141 transport-belt 370,157
+e dockWire/parts/142 transport-belt 370,158
+e dockWire/parts/143 transport-belt 370,159
+e dockWire/parts/144 transport-belt 370,160
+e dockWire/parts/145 transport-belt 370,161
+e dockWire/parts/146 transport-belt 370,162
+e dockWire/parts/147 transport-belt 370,163
+e dockWire/parts/148 transport-belt 370,164
+e dockWire/parts/149 transport-belt 370,165
+e dockWire/parts/150 transport-belt 370,166
+e dockWire/parts/151 transport-belt 370,167
+e dockWire/parts/152 transport-belt 370,168
+e dockWire/parts/153 transport-belt 370,169
+e dockWire/parts/154 transport-belt 370,170
+e dockWire/parts/155 transport-belt 370,171
+e dockWire/parts/156 transport-belt 370,172
+e dockWire/parts/157 transport-belt 370,173
+e dockWire/parts/158 transport-belt 370,174
+e dockWire/parts/159 transport-belt 370,175
+e dockWire/parts/160 transport-belt 370,176
+e dockWire/parts/161 transport-belt 370,177
+e dockWire/parts/162 transport-belt 370,178
+e dockWire/parts/163 transport-belt 370,179
+e dockWire/parts/164 transport-belt 370,180
+e dockWire/parts/165 transport-belt 370,181
+e dockWire/parts/166 transport-belt 370,182
+e dockWire/parts/167 transport-belt 370,183
+e dockWire/parts/168 transport-belt 370,184
+e dockWire/parts/169 transport-belt 370,185
+e dockWire/parts/170 transport-belt 370,186
+e dockWire/parts/171 transport-belt 370,187
+e dockWire/parts/172 transport-belt 370,188
+e dockWire/parts/173 transport-belt 370,189
+e dockWire/parts/174 transport-belt 370,190
+e dockWire/parts/175 transport-belt 370,191
+e dockWire/parts/176 transport-belt 370,192
+e dockWire/parts/177 transport-belt 358,113 W
+e dockWire/parts/178 transport-belt 359,113 W
+e dockWire/parts/179 transport-belt 360,113 W
+e dockWire/parts/180 transport-belt 361,113 W
+e dockWire/parts/181 transport-belt 362,113 W
+e dockWire/parts/182 transport-belt 363,113 W
+e dockWire/parts/183 transport-belt 364,113 W
+e dockWire/parts/184 transport-belt 365,113 W
+e dockWire/parts/185 transport-belt 366,113 W
+e dockWire/parts/186 transport-belt 367,113 W
+e dockWire/parts/187 transport-belt 368,113 W
+e dockWire/parts/188 transport-belt 369,113 W
+e dockWire/parts/189 transport-belt 370,113 W
+e launchPads/parts/1 rocket-silo 297,76 use_transitional_requests=true
+e launchPads/parts/2 rocket-silo 311,76 use_transitional_requests=true
+e launchPads/parts/3 small-electric-pole 297,82
+e launchPads/parts/4 small-electric-pole 303,82
+e launchPads/parts/5 small-electric-pole 309,82
+e launchPads/parts/6 small-electric-pole 315,82
+e launchPads/parts/7 small-electric-pole 294,81
+e launchPads/parts/8 small-electric-pole 300,81
+e launchPads/parts/9 small-electric-pole 308,81
+e launchPads/parts/10 small-electric-pole 314,81
+e launchPads/parts/11 small-electric-pole 279,100
+e launchPads/parts/12 small-electric-pole 285,100
+e launchPads/parts/13 small-electric-pole 291,100
+e launchPads/parts/14 small-electric-pole 295,95
+e launchPads/parts/15 small-electric-pole 295,89
+e launchPads/parts/16 small-electric-pole 295,83
+e launchPads/parts/17 small-electric-pole 305,85
+e launchPads/parts/18 small-electric-pole 304,90
+e launchPads/parts/19 roboport 301,90
+e launchPads/parts/20 cargo-landing-pad 311,91
+e portBoards/parts/1 inserter 267,-18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e portBoards/parts/2 storage-chest 268,-18 bar=1
+e rocketFeed/parts/1 fast-inserter 300,-36 W filters='[{"index":1,"name":"low-density-structure"}]' use_filters=true
+e rocketFeed/parts/2 small-electric-pole 300,-35
+e rocketFeed/parts/3 transport-belt 301,-36 E
+e rocketFeed/parts/4 transport-belt 302,-36 E
+e rocketFeed/parts/5 transport-belt 303,-36 E
+e rocketFeed/parts/6 underground-belt 304,-36 E ug=in
+e rocketFeed/parts/7 underground-belt 309,-36 E ug=out
+e rocketFeed/parts/8 transport-belt 310,-36 E
+e rocketFeed/parts/9 transport-belt 311,-36 E
+e rocketFeed/parts/10 transport-belt 312,-36 S
+e rocketFeed/parts/11 underground-belt 312,-35 S ug=in
+e rocketFeed/parts/12 underground-belt 312,-30 S ug=out
+e rocketFeed/parts/13 underground-belt 312,-29 S ug=in
+e rocketFeed/parts/14 underground-belt 312,-24 S ug=out
+e rocketFeed/parts/15 underground-belt 312,-23 S ug=in
+e rocketFeed/parts/16 underground-belt 312,-18 S ug=out
+e rocketFeed/parts/17 underground-belt 312,-17 S ug=in
+e rocketFeed/parts/18 underground-belt 312,-12 S ug=out
+e rocketFeed/parts/19 underground-belt 312,-11 S ug=in
+e rocketFeed/parts/20 underground-belt 312,-6 S ug=out
+e rocketFeed/parts/21 transport-belt 312,-5 S
+e rocketFeed/parts/22 transport-belt 312,-4 S
+e rocketFeed/parts/23 underground-belt 312,-3 S ug=in
+e rocketFeed/parts/24 underground-belt 312,2 S ug=out
+e rocketFeed/parts/25 transport-belt 312,3 S
+e rocketFeed/parts/26 transport-belt 312,4 S
+e rocketFeed/parts/27 transport-belt 312,5 S
+e rocketFeed/parts/28 transport-belt 312,6 S
+e rocketFeed/parts/29 underground-belt 312,7 S ug=in
+e rocketFeed/parts/30 underground-belt 312,12 S ug=out
+e rocketFeed/parts/31 underground-belt 312,13 S ug=in
+e rocketFeed/parts/32 underground-belt 312,18 S ug=out
+e rocketFeed/parts/33 underground-belt 312,19 S ug=in
+e rocketFeed/parts/34 underground-belt 312,24 S ug=out
+e rocketFeed/parts/35 underground-belt 312,25 S ug=in
+e rocketFeed/parts/36 underground-belt 312,30 S ug=out
+e rocketFeed/parts/37 underground-belt 312,31 S ug=in
+e rocketFeed/parts/38 underground-belt 312,36 S ug=out
+e rocketFeed/parts/39 underground-belt 312,37 S ug=in
+e rocketFeed/parts/40 underground-belt 312,42 S ug=out
+e rocketFeed/parts/41 underground-belt 312,43 S ug=in
+e rocketFeed/parts/42 underground-belt 312,48 S ug=out
+e rocketFeed/parts/43 underground-belt 312,49 S ug=in
+e rocketFeed/parts/44 underground-belt 312,54 S ug=out
+e rocketFeed/parts/45 underground-belt 312,55 S ug=in
+e rocketFeed/parts/46 underground-belt 312,60 S ug=out
+e rocketFeed/parts/47 transport-belt 312,61 S
+e rocketFeed/parts/48 transport-belt 312,62 S
+e rocketFeed/parts/49 transport-belt 312,63 S
+e rocketFeed/parts/50 transport-belt 312,64 S
+e rocketFeed/parts/51 transport-belt 308,65 W
+e rocketFeed/parts/52 transport-belt 309,65 W
+e rocketFeed/parts/53 transport-belt 310,65 W
+e rocketFeed/parts/54 transport-belt 311,65 W
+e rocketFeed/parts/55 transport-belt 312,65 W
+e rocketFeed/parts/56 underground-belt 307,65 W ug=in
+e rocketFeed/parts/57 underground-belt 302,65 W ug=out
+e rocketFeed/parts/58 transport-belt 292,65 W
+e rocketFeed/parts/59 transport-belt 293,65 W
+e rocketFeed/parts/60 transport-belt 294,65 W
+e rocketFeed/parts/61 transport-belt 295,65 W
+e rocketFeed/parts/62 transport-belt 296,65 W
+e rocketFeed/parts/63 transport-belt 297,65 W
+e rocketFeed/parts/64 transport-belt 298,65 W
+e rocketFeed/parts/65 transport-belt 299,65 W
+e rocketFeed/parts/66 transport-belt 300,65 W
+e rocketFeed/parts/67 transport-belt 301,65 W
+e rocketFeed/parts/68 transport-belt 291,65 S
+e rocketFeed/parts/69 transport-belt 291,66 S
+e rocketFeed/parts/70 fast-inserter 275,95 W filters='[{"index":1,"name":"processing-unit"}]' use_filters=true
+e rocketFeed/parts/71 underground-belt 276,95 ug=in
+e rocketFeed/parts/72 underground-belt 276,90 ug=out
+e rocketFeed/parts/73 underground-belt 276,89 ug=in
+e rocketFeed/parts/74 underground-belt 276,84 ug=out
+e rocketFeed/parts/75 underground-belt 276,83 ug=in
+e rocketFeed/parts/76 underground-belt 276,78 ug=out
+e rocketFeed/parts/77 underground-belt 276,77 ug=in
+e rocketFeed/parts/78 underground-belt 276,72 ug=out
+e rocketFeed/parts/79 transport-belt 276,71
+e rocketFeed/parts/80 transport-belt 276,70 E
+e rocketFeed/parts/81 transport-belt 277,69
+e rocketFeed/parts/82 transport-belt 277,70
+e rocketFeed/parts/83 transport-belt 277,68 E
+e rocketFeed/parts/84 transport-belt 278,68 E
+e rocketFeed/parts/85 transport-belt 279,68 E
+e rocketFeed/parts/86 transport-belt 280,68 E
+e rocketFeed/parts/87 transport-belt 281,68 E
+e rocketFeed/parts/88 transport-belt 282,68 E
+e rocketFeed/parts/89 transport-belt 283,68 E
+e rocketFeed/parts/90 transport-belt 284,68 E
+e rocketFeed/parts/91 transport-belt 285,68 E
+e rocketFeed/parts/92 transport-belt 286,68 E
+e rocketFeed/parts/93 transport-belt 287,68 E
+e rocketFeed/parts/94 transport-belt 288,68 E
+e rocketFeed/parts/95 transport-belt 289,68 E
+e rocketFeed/parts/96 transport-belt 290,68 E
+e rocketFeed/parts/97 transport-belt 291,68
+e rocketFeed/parts/98 transport-belt 291,67 E
+e rocketFeed/parts/99 transport-belt 292,67 E
+e rocketFeed/parts/100 transport-belt 293,67 E
+e rocketFeed/parts/101 transport-belt 294,67 E
+e rocketFeed/parts/102 transport-belt 295,67 S
+e rocketFeed/parts/103 transport-belt 295,68 S
+e rocketFeed/parts/104 transport-belt 295,69 S
+e rocketFeed/parts/105 transport-belt 295,70 E
+e rocketFeed/parts/106 transport-belt 296,70 E
+e rocketFeed/parts/107 transport-belt 297,70 E
+e rocketFeed/parts/108 transport-belt 298,70 E
+e rocketFeed/parts/109 transport-belt 299,70 E
+e rocketFeed/parts/110 transport-belt 300,70 E
+e rocketFeed/parts/111 transport-belt 301,70 E
+e rocketFeed/parts/112 transport-belt 302,70 E
+e rocketFeed/parts/113 underground-belt 303,70 E ug=in
+e rocketFeed/parts/114 underground-belt 308,70 E ug=out
+e rocketFeed/parts/115 transport-belt 309,70 E
+e rocketFeed/parts/116 transport-belt 310,70 E
+e rocketFeed/parts/117 fast-inserter 295,71
+e rocketFeed/parts/118 fast-inserter 310,71
+e rocketFeed/parts/119 small-electric-pole 297,71
+e rocketFeed/parts/120 small-electric-pole 303,74
+e rocketFeed/parts/121 small-electric-pole 303,80
+e rocketFeed/parts/122 small-electric-pole 309,71
+e rocketFeed/parts/123 fast-inserter 278,96 filters='[{"index":1,"name":"rocket-fuel"}]' use_filters=true
+e rocketFeed/parts/124 fast-inserter 292,96 filters='[{"index":1,"name":"rocket-fuel"}]' use_filters=true
+e rocketFeed/parts/125 small-electric-pole 293,96
+e rocketFeed/parts/126 transport-belt 278,97 E
+e rocketFeed/parts/127 transport-belt 279,97 E
+e rocketFeed/parts/128 transport-belt 280,97 E
+e rocketFeed/parts/129 transport-belt 281,97 E
+e rocketFeed/parts/130 transport-belt 282,97 E
+e rocketFeed/parts/131 transport-belt 283,97 E
+e rocketFeed/parts/132 transport-belt 284,97 E
+e rocketFeed/parts/133 transport-belt 285,97 E
+e rocketFeed/parts/134 transport-belt 286,97 E
+e rocketFeed/parts/135 transport-belt 287,97 E
+e rocketFeed/parts/136 transport-belt 288,97 E
+e rocketFeed/parts/137 transport-belt 289,97 E
+e rocketFeed/parts/138 transport-belt 290,97 E
+e rocketFeed/parts/139 transport-belt 291,97 E
+e rocketFeed/parts/140 transport-belt 292,97 E
+e rocketFeed/parts/141 transport-belt 293,97 E
+e rocketFeed/parts/142 transport-belt 294,85
+e rocketFeed/parts/143 transport-belt 294,86
+e rocketFeed/parts/144 transport-belt 294,87
+e rocketFeed/parts/145 transport-belt 294,88
+e rocketFeed/parts/146 transport-belt 294,89
+e rocketFeed/parts/147 transport-belt 294,90
+e rocketFeed/parts/148 transport-belt 294,91
+e rocketFeed/parts/149 transport-belt 294,92
+e rocketFeed/parts/150 transport-belt 294,93
+e rocketFeed/parts/151 transport-belt 294,94
+e rocketFeed/parts/152 transport-belt 294,95
+e rocketFeed/parts/153 transport-belt 294,96
+e rocketFeed/parts/154 transport-belt 294,97
+e rocketFeed/parts/155 transport-belt 294,84 E
+e rocketFeed/parts/156 transport-belt 295,84 E
+e rocketFeed/parts/157 transport-belt 296,84
+e rocketFeed/parts/158 transport-belt 296,83 E
+e rocketFeed/parts/159 transport-belt 297,83 E
+e rocketFeed/parts/160 transport-belt 298,83 E
+e rocketFeed/parts/161 transport-belt 299,83 E
+e rocketFeed/parts/162 transport-belt 300,83 E
+e rocketFeed/parts/163 transport-belt 301,83 E
+e rocketFeed/parts/164 transport-belt 302,83 E
+e rocketFeed/parts/165 transport-belt 303,83 E
+e rocketFeed/parts/166 transport-belt 304,83 E
+e rocketFeed/parts/167 transport-belt 305,83 E
+e rocketFeed/parts/168 transport-belt 306,83 E
+e rocketFeed/parts/169 transport-belt 307,83 E
+e rocketFeed/parts/170 transport-belt 308,83 E
+e rocketFeed/parts/171 transport-belt 309,83 E
+e rocketFeed/parts/172 transport-belt 310,83 E
+e rocketFeed/parts/173 long-handed-inserter 296,81 S
+e rocketFeed/parts/174 long-handed-inserter 310,81 S

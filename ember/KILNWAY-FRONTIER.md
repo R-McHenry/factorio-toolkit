@@ -1,6 +1,24 @@
 # Kilnway | science, expansion and flight
 
-[Interactive factory atlas](Kilnway-atlas.html) · [Continuous plan](kilnway.plan) · [Working method](KILNWAY.md) · [Eastern survey](kw_prospect.json) · [Production tests](KILNWAY-LAB.md) · [Flight arithmetic](FOUNDRY-SCOUT.md)
+[Interactive factory atlas](Kilnway-atlas.html) · [Continuous plan](kilnway-open.plan) · [Working method](KILNWAY.md) · [Eastern survey](kw_prospect.json) · [Production tests](KILNWAY-LAB.md) · [Flight arithmetic](FOUNDRY-SCOUT.md)
+
+## District deployment from 1h30
+
+The [operating plan](kilnway-open.plan) releases the surveyed works at 1h36. The [district compiler](kw_districts.py) places 165 original FK modules using their own coordinates. Fourteen district blueprints absorb 139 modules. The other 26 keep individual completion signals, including the uranium mine which waits for the mining unlock. The spider crosses the north rim, passes north of the eastern lake, cuts through the future bus and checks the metal deposits. Two fast underground ends carry copper across the cliff beside (338,−87).
+
+| Campaign evidence | Earlier opening at 1h40 | District run at 1h40 | District run at 1h50 |
+|---|---:|---:|---:|
+| Distinct new sites accepted | 2,829 | 19,555 | 20,723 |
+| Matching sites confirmed built by that time | 732 | 718 | 2,270 |
+| Net change in standing buildings | +1,291 | +1,206 | +2,380 |
+| Underground belts made | 6 | 48 | 108 |
+| Roboports made | 0 | 1 | 3 |
+
+The earlier run is `kw_cleanhand100`. The district run is `kw_reach110`. Both start at `steady50_ninety`. The [site counter](kw_acceptance.py) excludes inherited equipment and counts the same prototype at the same position once. Net building growth includes replacements and removals. The atlas pairs the plan with survey evidence from each replay. New components added after a run stay dim.
+
+At 1h50 all 20,723 submissions were accepted with zero paste or wire findings. The 18,388 open ghosts included 11,699 yellow belts. The 1h49m55s survey and completed orders confirmed 650 eastern iron sites, 154 industrial sites, 120 bulk-supply sites, 177 brick sites and 151 stone sites. The three new roboports and the starter workshop support the expansion. The main mall, advanced rows and launch district still need builders to reach them. Both silos and all 24 advanced pack assemblers appeared as ghosts. Nuclear generation and flight stores were added after this replay.
+
+The factory made 1,820 belts, 108 undergrounds, 148 inserters, 19 steel furnaces, 16 AM2s and 27 builders. It finished with 114 of 128 builders busy, four loaded turrets and no losses. Green packs slowed to one in the final five minutes. The inserter shop at (−8,46) had an empty circuit pickup, its shared chest was still a ghost and the circuit press at (−8,40) had three completed boards. The builder output arm at (−22,3) was also waiting for construction. Prioritize these physical connections as the large orders come up.
 
 ## Twelve benches per advanced colour
 
@@ -57,7 +75,7 @@ The [additional labs](kw_supplement.plan) take red and green packs from seven an
 
 The [perimeter test](KILNWAY-PERIMETER.md) verified a closed loop and self-replacement after contact in the supplied game lab. Commission the same design from real production by following `kw_window.py` and the patrol readings.
 
-**Current opening, kw_cleanhand100.** Changing the recipe before installing the arm gave three AM2s by 1h33 and ten by 1h40. At 1h38 the machine held all four ingredient types. Use **View** in the atlas to compare **Recipe first** and **Retained AM2 feeder** at that time. Hover over the arm at (3,0) and the machine below it. The final plan removes a redundant second paste at 1h32m50s that created zero ghosts in this replay.
+**Earlier opening, kw_cleanhand100.** Changing the recipe before installing the arm gave three AM2s by 1h33 and ten by 1h40. At 1h38 the machine held all four ingredient types. Use **View** in the atlas to compare **Recipe first** and **Retained AM2 feeder** at that time. Hover over the arm at (3,0) and the machine below it. The final plan removes a redundant second paste at 1h32m50s that created zero ghosts in this replay.
 
 The 10-minute run made 554 stone, 228 bricks, 248 poles, 16 drills and 138 inserters. It had 94 busy builders out of 129 at 1h40, four armed turrets and zero losses. The 1h39m45s survey found five of seven quarry drills installed. The quarry press was waiting for its input arm, and two of the 17 pieces on the second inserter line were still ghosts. Forty stone furnaces and 178 inserters were owed at 1h40. Prioritize those feed arms in the next opening. The 1h40 reading covers startup. The campaign still needs to prove mine production, territorial clearance and flight.
 
@@ -89,6 +107,20 @@ The [launch service lines](kw_flightpath.py) bring iron ore and bricks to three 
 
 The uranium site holds 1,943,313 ore across 484 surveyed tiles. The earlier isolated test with 120 acid barrels and 100 iron completed 271 processing cycles and produced 20 fuel cells in ten minutes. Isotope yield varies. The [current acid pipeline](kw_leach.py) takes sulfuric acid from the processor header through a pump at (274,69) to all 20 drills. The first mined ore unlocks centrifuges. The six centrifuges feed the cell assembler at (443,56) after nuclear power research.
 
-The [cargo orders](kw_cargo.plan) connect four output bins to both silos by belt. A 50-part load consumes 50 each of processors, low-density structures and rocket fuel. The eight original rocket-fuel machines deliver 24/min with 2,640 light oil/min. The first starter pack creates Kilnway over Nauvis. Automatic construction requests supply the hull. The cargo landing pad requests white science for the ground labs.
+### Lakeside station
 
-The orbital sequence builds the intake, solar wing, white science deck and gun wings, then refits the aft deck. The [geometry test](kw_cargo.py) counted 611 additional foundation tiles across the stages, with open collector mouths and thruster exhaust. The earlier four-machine zero-gravity fixture delivered 60 white packs/min from supplied ingredients. The [departure order](kw_cargo.lua) checks Vulcanus discovery, 12 loaded guns, 40 spare magazines, five repair packs, three collectors, 31 panels, and 100 units of each propellant. The game still has to demonstrate cargo throughput, white pack returns, ammunition delivery and the voyage.
+[Two reactors](kw_lakeside.py) at (462,80) and (467,80) share heat rails across their north and south faces. Each rail heats eight exchangers. Each exchanger feeds two turbines. The shore intakes are at (482,76) and (482,84). The new port links the plant to the uranium works. The production-row concrete tap supplies two reactor batches after the first rocket silo is made. The plan waits for 10 new fuel cells before releasing station fuel. These deliveries share the factory's inventory with the starter reactor.
+
+The [supplied station test](kw_lakeside_test.py) installed the 155-piece plant in an isolated Factorio game. After starting the fuel arms, the test turned off lab generation and applied a 150 MW load. Over the two-minute sample, steam consumption averaged 1,546.4 units per second, equivalent to 150 MW. Both reactors were above 730 °C, all 16 exchangers were hot, all 32 turbines ran and four spent cells reached the return chests.
+
+### Orbital science and Vulcanus
+
+The [cargo orders](kilnway-open.plan) connect four output bins to both silos by belt. A 50-part load consumes 50 each of processors, low-density structures and rocket fuel. The first starter pack creates Kilnway over Nauvis. Automatic construction requests supply the hull. The cargo pad requests white packs for the ground labs.
+
+The [flight stores](kw_flightstores.py) extend the production row east of the centrifuge. Iron and steel continue along their belts. An arm filters copper plate from the power department and passes it over the steel belt. The [supplied three-belt test](kw_flightstores_test.py) delivered 13 tanks and 54 piercing magazines to the shared bin in four minutes. The lab replaces logistic chests with steel chests, so it tests flow. The campaign caps output at 6 tanks and 1,000 piercing magazines.
+
+In the [private platform test](kw_orbit_test.py), the hub held 10, 75 and 90 white packs after two, four and six minutes. The collectors provided all inputs for science. The ship then switched to propulsion, removing the two furnace feed arms so ore could reach the oxidizer plant. The [geometry check](kw_cargo.py) covers 608 added foundation tiles, three collector mouths and a clear exhaust.
+
+The first ship ran out of thrust and drifted back. A second trial with tanks and standard ammunition lost the platform. The revised [departure order](kw_cargo.lua) checks two 16,000-unit tank reserves, both thruster inputs, all twelve guns, at least 500 spare piercing magazines, five repairs, three collectors and 31 solar panels. It requests 700 magazines to cover belt loading.
+
+The final lab trial supplied 260 ice, 520 carbon and 520 iron ore plus ammunition, repairs and the platform hardware. The ship made both propellants. It reached the launch threshold after 560 seconds and reached Vulcanus by the 140-second flight observation. Bullet damage bonus was zero. Four guns were still loaded, 335 magazines remained in the hub and the fuel tank held about 11,041 units. Two bulk inserters at the hub gave the same measured ammunition and loaded-gun counts as the fast pair in the same zero-bonus fixture. The plan keeps fast inserters. The loaded-gun count during sustained asteroid fire remains a risk. Field integration still needs rocket deliveries, white packs returned to the ground labs and natural collection through the full propellant fill.

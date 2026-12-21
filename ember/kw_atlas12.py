@@ -82,9 +82,25 @@ def data():
     terrain['origins']={idx:(u,v) for idx,((x,y,*_),(u,v,n)) in enumerate(zip(rows,sites)) if (x,y)!=(u,v)}
     return names,rows,terrain
 
+def history_layer(sites,run):
+    from kw_acceptance import check,sites as scope
+    from kw_window import record
+    if not record(run,'.jsonl').exists():return []
+    approved,confirmed,tick=check(run,scope(),report=False)
+    # One footprint per physical address. Some defence stamps revisit a tile.
+    index={q:i for i,q in enumerate(sites)}
+    state={index[q]:1 if q in confirmed else 3 for q in approved}
+    minute=tick//3600
+    label=f'{minute//60}h{minute%60:02d}m · All districts · Orders and builds'
+    return [dict(label=label,run=run,history=True,zone='Perimeter',state=state,
+                 count=len(approved),built=len(confirmed),detail={})]
+
+
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (read_layers(sites, 'kw_cleanhand100', (5880,5985)) +
+    return (history_layer(sites, 'kw_reach110') +
+            read_layers(sites, 'kw_reach110', (5800,5880,5985,6350,6595)) +
+            read_layers(sites, 'kw_cleanhand100', (5880,5985)) +
             read_layers(sites, 'kw_guarded105', (5880, 6295)) +
             read_layers(sites, 'kw_pilot105', (6295,)) +
             read_layers(sites, 'kw_quarry105', (6295,)) +
@@ -126,7 +142,9 @@ def read_layers(sites, run, times):
             if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
+            if run == 'kw_reach110':zone={5800:'Districts',6350:'Main bus',6595:'Perimeter'}.get(seconds,'Starter mall')
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run == 'kw_reach110':label += ' · Mass order'
             if run == 'kw_cleanhand100':label += ' · Recipe first'
             if run == 'kw_guarded105':label += ' · Retained AM2 feeder'
             if run == 'kw_pilot105':label += ' · Drills first'
@@ -149,7 +167,7 @@ select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;pa
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
+const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -180,6 +198,7 @@ const interior=k=>names[k][1].startsWith('kw_rim_spur');
 const show=k=>interior(k)?toggle('inland').checked:toggle('builds').checked||names[k][1].startsWith('kw_rim_')||['roboport','land-mine','gun-turret'].includes(names[k][2]);
 for(const id of ['reach','targets','builds','inland'])toggle(id).onchange=()=>{active=-1;draw()};
 function statusLine(){
+ if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.count.toLocaleString()+' accepted · Mint '+layer.built.toLocaleString()+' seen built · Blue awaiting confirmation · Dim outside order';return}
  if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · Planned footprints';return}
  const filled=toggle('inland').checked;
  toggle('rimStats').textContent=field.ring.toLocaleString()+' perimeter mines · 4 rows · '+(field.posts-(filled?0:field.inland))+' new ports · '+(filled?field.ground.toLocaleString()+' land tiles in reach':field.blind.toLocaleString()+' land tiles out of reach in orange');
@@ -210,17 +229,18 @@ function mark(){
  const a=i*z+X,b=j*z+Y,d=c.measureText(s).width+13;c.fillStyle='#09131de8';c.fillRect(a-d/2,b-11,d,17);c.fillStyle='#d0dfea';c.fillText(s,a,b+1)}
 }
 function visibleRow(i,k){return i<field.planned?show(k):!!layer?.state[i]&&toggle('builds').checked}
-function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,ghosts=0;let gap=Math.min(z*.08,.9);
+function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,ghosts=0,orders=0;let gap=Math.min(z*.08,.9);
  for(let i=0;i<rows.length;i++){let [a,b,d,e,k]=rows[i],x=a*z+X,y=b*z+Y;if(!visibleRow(i,k)||x>w||x+d*z<0||y>h||y+e*z<0)continue;n++;
- const [tag,s,item,r,dir]=names[k];const code=layer?.state[i];if(code===1)standing++;else if(code===2)ghosts++;c.fillStyle=i===active?'white':layer?(code===1?'#6fe5c3':code===2?'#ffa54f':'#233541'):colours[k];c.fillRect(x+gap,y+gap,d*z-2*gap,e*z-2*gap);
+ const [tag,s,item,r,dir]=names[k];const code=layer?.state[i];if(code===1)standing++;else if(code===2)ghosts++;else if(code===3)orders++;c.fillStyle=i===active?'white':layer?(code===1?'#6fe5c3':code===2?'#ffa54f':code===3?'#609bd8':'#233541'):colours[k];c.fillRect(x+gap,y+gap,d*z-2*gap,e*z-2*gap);
  if(layer&&!code)continue;
  if(z>=6&&(item.includes('belt')||item.includes('inserter')||item=='splitter')){
  c.save();c.translate(x+z*d/2,y+z*e/2);c.rotate(Math.PI*dir/8+(item.includes('inserter')?Math.PI:0));c.beginPath();c.moveTo(-.25*z,.14*z);c.lineTo(0,-.17*z);c.lineTo(.25*z,.14*z);c.lineWidth=Math.max(1,z*.105);c.strokeStyle=item.includes('underground')?'#ffffff':'#162639';c.stroke();c.restore()}
  if(z>=10&&r&&d>=2){c.font='bold '+Math.min(16,z*.72)+'px system-ui';c.fillStyle='#0d2330';c.textAlign='center';c.fillText(r.split('-').map(a=>a[0].toUpperCase()).join(''),x+d*z/2,y+e*z/2+z*.2)}
  }
- mark();if(layer&&active<0){focusLabel.textContent=layer.label+' · In view '+standing+' standing, '+ghosts+' ghosts, '+(n-standing-ghosts)+' unconfirmed placements · Hover for inventory';return}
+ mark();if(layer?.history&&active<0){focusLabel.textContent=layer.label+' · In view '+standing.toLocaleString()+' seen built, '+orders.toLocaleString()+' accepted without confirmation · Counted once per position and item';return}
+ if(layer&&active<0){focusLabel.textContent=layer.label+' · In view '+standing+' standing, '+ghosts+' ghosts, '+(n-standing-ghosts)+' unconfirmed placements · Hover for inventory';return}
  if(active<0){focusLabel.textContent=tabs[ix][0]+' · '+n.toLocaleString()+' planned placements in view · Point to a machine for its recipe';return}
- const [a,b,d,e,k]=rows[active],[tag,s,item,r]=names[k],[u,v]=field.origins[active]||[a,b];const status=layer?(['Unconfirmed','Standing','Ghost'][layer.state[active]||0]+' · '):'';
+ const [a,b,d,e,k]=rows[active],[tag,s,item,r]=names[k],[u,v]=field.origins[active]||[a,b];const status=layer?(['Unconfirmed',layer.history?'Seen built':'Standing','Ghost','Order accepted'][layer.state[active]||0]+' · '):'';
  focusLabel.textContent=status+(r?r+' · ':'')+item+' · '+(active>=field.planned?'Observed site':s+'.fkp · '+tag)+' · ('+u+', '+v+')'+(layer?.detail[active]?' · '+layer.detail[active]:'')}
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag=[e.clientX-X,e.clientY-Y]};
 can.onpointerup=can.onpointercancel=()=>drag=null;

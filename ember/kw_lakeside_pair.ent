@@ -1,0 +1,5 @@
+heat-exchanger 0,-4 N
+steam-turbine 0,-8 N
+pipe 0,-11
+steam-turbine 0,-14 N
+small-electric-pole 1,-11

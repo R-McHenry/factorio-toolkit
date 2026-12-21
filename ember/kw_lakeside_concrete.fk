@@ -1,0 +1,4 @@
+module PavingStock box (-1,0) (0,2) {
+  tap = Literal<file="kw_lakeside_concrete.ent"> @(0,0)
+}
+stock = PavingStock @(279,115)

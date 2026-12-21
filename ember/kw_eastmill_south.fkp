@@ -190,8 +190,8 @@ net metal/bank/mate4.7
 net metal/bank/mate4.8
 net metal/bank/mate4.9
 net metal/bank/mate4.10
-w 0 copper approach/41 approach/42
-w 0 copper approach/42 metal/lines/47
+w 0 copper approach/40 approach/41
+w 0 copper approach/41 metal/lines/47
 w 0 copper metal/lines/47 metal/lines/48
 w 0 copper metal/lines/47 metal/lines/51
 w 0 copper metal/lines/48 metal/lines/49
@@ -250,17 +250,16 @@ e approach/28 underground-belt 353,-87 W ug=in
 e approach/29 underground-belt 348,-87 W ug=out
 e approach/30 underground-belt 347,-87 W ug=in
 e approach/31 underground-belt 342,-87 W ug=out
-e approach/32 transport-belt 339,-87 W
-e approach/33 transport-belt 340,-87 W
-e approach/34 transport-belt 341,-87 W
-e approach/35 underground-belt 338,-87 W ug=in
-e approach/36 underground-belt 333,-87 W ug=out
-e approach/37 underground-belt 332,-87 W ug=in
-e approach/38 underground-belt 327,-87 W ug=out
-e approach/39 transport-belt 325,-87 W
-e approach/40 transport-belt 326,-87 W
-e approach/41 small-electric-pole 361,-102
-e approach/42 small-electric-pole 361,-96
+e approach/32 transport-belt 340,-87 W
+e approach/33 transport-belt 341,-87 W
+e approach/34 fast-underground-belt 339,-87 W ug=in
+e approach/35 fast-underground-belt 333,-87 W ug=out
+e approach/36 underground-belt 332,-87 W ug=in
+e approach/37 underground-belt 327,-87 W ug=out
+e approach/38 transport-belt 325,-87 W
+e approach/39 transport-belt 326,-87 W
+e approach/40 small-electric-pole 361,-102
+e approach/41 small-electric-pole 361,-96
 e metal/bank/0/belts/1 transport-belt 383,-92 W
 e metal/bank/0/belts/2 transport-belt 382,-92 W
 e metal/bank/0/belts/3 transport-belt 383,-82 W

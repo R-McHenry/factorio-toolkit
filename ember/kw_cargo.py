@@ -90,6 +90,11 @@ def ship():
         elif kind=='electric-furnace' or kind=='inserter' and y in (-1,-2) or kind=='solar-panel' and x>0:
             wing.lines.append(line)
         else:
+            # Load both wings from the hub with piercing rounds. Retire the
+            # standard-magazine bench before it can drain the iron return.
+            if (x,y) in {(6,2),(4,1),(4,2)}:continue
+            if kind=='inserter':
+                line='fast-inserter '+line.split(' ',1)[1].replace('firearm-magazine','piercing-rounds-magazine')
             guard.lines.append(line)
     core.save('kw_cargo_intake')
     wing.save('kw_cargo_solar')
@@ -110,6 +115,9 @@ white = Pack @(-4,6)
     for x in (-3,2):
         for y in range(12,20):
             p.put('pipe',x,y)
+    # The original launch threshold exhausted the feed pipes in seconds.
+    # Feed the main lines from opposite corners of the two buffers.
+    for x in (-5,4):p.put('storage-tank',x,14,'N')
     p.put('thruster',0,21,'N')
     p.save('kw_cargo_drive')
 
@@ -259,6 +267,9 @@ def check_orbit(cat):
         if -6<=x<=4 and 4<=y<=23 or -6<=x<=-5 and 2<=y<=3:
             del cells[x,y]
     stage('drive')
+    for x,line,y in [(-5,-3,15),(4,2,13)]:
+        assert cells[x,14]=='storage-tank' and cells[line,y]=='pipe'
+        assert (line,y) in {c.target for b in cat.fluid_boxes('storage-tank',(x,14),0) for c in b.conns}
     assert hardware['gun-turret']==12 and hardware['solar-panel']==31
     for x in (-3,2):
         assert all(cells[x,y]=='pipe' for y in range(9,20))

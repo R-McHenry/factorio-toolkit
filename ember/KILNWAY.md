@@ -1,8 +1,17 @@
 # Kilnway | continuous factory plan
 
-Edit [kilnway.plan](kilnway.plan) from **steady50_ninety**. The plan owns the entire clock from 1h30. Change an earlier decision whenever that gives another factory more time to operate. Git preserves designs. The game renders the current design and FK can reuse a matching prefix automatically.
+Edit [kilnway-open.plan](kilnway-open.plan) from **steady50_ninety**. The plan owns the entire clock from 1h30. Change an earlier decision whenever that gives another factory more time to operate. Git preserves designs. The game renders the current design and FK can reuse a matching prefix automatically.
 
 [Interactive factory atlas](Kilnway-atlas.html) · [Mine loop and patrol](KILNWAY-PERIMETER.md) · [Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
+
+## Deploying the factory
+
+The spider scouts before the single 1h36m release. That block contains 14 FK districts and 25 independently addressable components. It orders east and west resources, the smelting rows, both halves of the bus, the mall, science, oil, nuclear supply and ground launch hardware. Only the uranium mine in this set waits for its mining technology. The robots can build wherever material and coverage coincide. Attacks, the mine loop and the orbital stages retain their own orders.
+
+* Edit the operating schedule in [kilnway-open.plan](kilnway-open.plan). Keep the same map in [kilnway.plan](kilnway.plan), which doubles as the component placement list and reference schedule. Use `--plan kilnway.plan` for a reference replay.
+* Change an individual module in its own FK source and regenerate its layout. [kw_districts.py](kw_districts.py) uses FK placement, local names and copper links to rebuild the district files. `ZONES` assigns modules to districts. `INDIVIDUAL` keeps the completion signal for actions like replacing a live belt or delivering to one building.
+* Run `python -B kw_districts.py --build` after changing placements or a component. Running without `--build` checks the disk layouts, the deployment list and power links. Both schedules use the same surface geometry. The atlas retains the original module names.
+* Use `have` to check inventory for a small physical change while the factory builds. FK subtracts the entire outstanding bill from `free`. Keep that reservation for mine waves so the same mines cannot fund simultaneous attacks.
 
 ## Work in parallel
 
@@ -17,7 +26,11 @@ Edit [kilnway.plan](kilnway.plan) from **steady50_ninety**. The plan owns the en
 Work from C:/fk/ember with PYTHONPATH=C:/fk. The Python builders create FK source, literal geometry and compiled layouts. Change the generator and regenerate its outputs together. Reuse the local coordinates and named connections in [the smelter](kw_eastmill_cell.fk), [the frame line](kw_air12.fk) and [the paired purple line](kw_violet12.fk).
 
 ```powershell
-python -B -m fk sim play kilnway.plan --check
+python -B -m fk sim play kilnway-open.plan --check
+python -B kw_districts.py
+python -B kw_lakeside.py
+python -B kw_flightstores.py
+python -B kw_cargo.py
 python -B kw_check.py
 python -B kw_stores_checks.py
 python -B kw_flightpath_check.py
@@ -27,13 +40,17 @@ python -B kw_supplement_check.py
 python -B kw_rim_test.py
 python -B kw_dozen_test.py
 python -B kw_cast_test.py
+python -B kw_flightstores_test.py
+python -B kw_lakeside_test.py
+python -B kw_orbit_test.py
 python -B kw_atlas12.py
 ```
 
-The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science and steel. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first command compares the same 15 minutes of three openings. The second starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
+The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science, steel, ship stores, nuclear station and orbital flight. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first two commands compare 10 minutes from the same start. The third starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
 
 ```powershell
-python -B kw_window.py kw_lift105 kw_pilot105 kw_guarded105 --start 90 --end 105 --fronts
+python -B kw_acceptance.py kw_cleanhand100 kw_reach110 --end 100
+python -B kw_window.py kw_cleanhand100 kw_reach110 --start 90 --end 100 --fronts
 python -B kw_window.py --play kw_check_defense --end 108 --workshops
 ```
 
@@ -41,7 +58,7 @@ The runner preserves FK's exit status. Compare the recorded tick against the req
 
 ## Reading the field
 
-Use **View** in the [atlas](Kilnway-atlas.html) to compare the construction plan with timestamped campaign surveys. Mint marks standing equipment and amber marks ghosts. Dim shapes have no confirmation in that survey.
+Use **View** in the [atlas](Kilnway-atlas.html) to compare the construction plan with timestamped campaign surveys. In **All districts**, blue shows accepted orders and mint shows sites confirmed built at least once. In a single survey, mint marks standing equipment, amber marks ghosts and dim shapes have no confirmation. [kw_acceptance.py](kw_acceptance.py) compares distinct new sites by position and entity type. An accepted stamp can contain structures still waiting for their first builder. A completed FK stamp or a matching survey confirms construction.
 
 1. Run `python -B kw_window.py RECORD --fronts` for the latest complete survey of each construction order. Each row compares standing buildings with the exact items ordered in that replay. A partial map read never replaces a larger survey. Check the timestamps before comparing distant sites.
 2. Read the production differences over the window and the installed count at both ends. Check the main grid's `met` ratio and the number of idle builders.

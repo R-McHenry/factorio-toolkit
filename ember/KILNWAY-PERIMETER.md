@@ -1,8 +1,8 @@
 # Kilnway perimeter
 
-[Interactive map](Kilnway-atlas.html) · [Campaign](kilnway.plan) · [Layout generator](kw_rim.py) · [Patrol](kw_patrol.lua) · [Factorio test](kw_rim_test.py)
+[Interactive map](Kilnway-atlas.html) · [Campaign](kilnway-open.plan) · [Layout generator](kw_rim.py) · [Patrol](kw_patrol.lua) · [Factorio test](kw_rim_test.py)
 
-The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to show the 50,523 land tiles that lose coverage in orange. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
+The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to show the 47,659 land tiles that lose coverage in orange. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
 
 ## Geometry and clearance
 

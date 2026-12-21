@@ -1,0 +1,214 @@
+fkp 3 kw_lakeside
+inst station module origin 462,80 rot 0 box -11,-16,20,16
+inst station/core literal origin 462,80 rot 0
+inst station/north0 module origin 454,80 rot 0 box -1,-16,1,-4
+inst station/north0/a literal origin 454,80 rot 0
+inst station/north1 module origin 457,80 rot 0 box -1,-16,1,-4
+inst station/north1/a literal origin 457,80 rot 0
+inst station/north2 module origin 460,80 rot 0 box -1,-16,1,-4
+inst station/north2/a literal origin 460,80 rot 0
+inst station/north3 module origin 463,80 rot 0 box -1,-16,1,-4
+inst station/north3/a literal origin 463,80 rot 0
+inst station/north4 module origin 466,80 rot 0 box -1,-16,1,-4
+inst station/north4/a literal origin 466,80 rot 0
+inst station/north5 module origin 469,80 rot 0 box -1,-16,1,-4
+inst station/north5/a literal origin 469,80 rot 0
+inst station/north6 module origin 472,80 rot 0 box -1,-16,1,-4
+inst station/north6/a literal origin 472,80 rot 0
+inst station/north7 module origin 475,80 rot 0 box -1,-16,1,-4
+inst station/north7/a literal origin 475,80 rot 0
+inst station/south0 module origin 475,80 rot 2 box -1,-16,1,-4
+inst station/south0/a literal origin 475,80 rot 2
+inst station/south1 module origin 472,80 rot 2 box -1,-16,1,-4
+inst station/south1/a literal origin 472,80 rot 2
+inst station/south2 module origin 469,80 rot 2 box -1,-16,1,-4
+inst station/south2/a literal origin 469,80 rot 2
+inst station/south3 module origin 466,80 rot 2 box -1,-16,1,-4
+inst station/south3/a literal origin 466,80 rot 2
+inst station/south4 module origin 463,80 rot 2 box -1,-16,1,-4
+inst station/south4/a literal origin 463,80 rot 2
+inst station/south5 module origin 460,80 rot 2 box -1,-16,1,-4
+inst station/south5/a literal origin 460,80 rot 2
+inst station/south6 module origin 457,80 rot 2 box -1,-16,1,-4
+inst station/south6/a literal origin 457,80 rot 2
+inst station/south7 module origin 454,80 rot 2 box -1,-16,1,-4
+inst station/south7/a literal origin 454,80 rot 2
+w 0 copper station/core/6 station/core/71
+w 0 copper station/core/12 station/core/75
+w 0 copper station/core/69 station/core/70
+w 0 copper station/core/69 station/north0/a/5
+w 0 copper station/core/70 station/core/71
+w 0 copper station/core/71 station/core/72
+w 0 copper station/core/72 station/core/73
+w 0 copper station/core/73 station/south7/a/5
+w 0 copper station/core/74 station/core/75
+w 0 copper station/core/74 station/north7/a/5
+w 0 copper station/north0/a/5 station/north1/a/5
+w 0 copper station/north1/a/5 station/north2/a/5
+w 0 copper station/north2/a/5 station/north3/a/5
+w 0 copper station/north3/a/5 station/north4/a/5
+w 0 copper station/north4/a/5 station/north5/a/5
+w 0 copper station/north5/a/5 station/north6/a/5
+w 0 copper station/north6/a/5 station/north7/a/5
+w 0 copper station/south0/a/5 station/south1/a/5
+w 0 copper station/south1/a/5 station/south2/a/5
+w 0 copper station/south2/a/5 station/south3/a/5
+w 0 copper station/south3/a/5 station/south4/a/5
+w 0 copper station/south4/a/5 station/south5/a/5
+w 0 copper station/south5/a/5 station/south6/a/5
+w 0 copper station/south6/a/5 station/south7/a/5
+e station/core/1 nuclear-reactor 462,80
+e station/core/2 steel-chest 458,80
+e station/core/3 inserter 459,80 W
+e station/core/4 inserter 459,82 E
+e station/core/5 steel-chest 458,82
+e station/core/6 small-electric-pole 457,81
+e station/core/7 nuclear-reactor 467,80
+e station/core/8 steel-chest 471,80
+e station/core/9 inserter 470,80 E
+e station/core/10 inserter 470,82 W
+e station/core/11 steel-chest 471,82
+e station/core/12 small-electric-pole 472,81
+e station/core/13 heat-pipe 454,77
+e station/core/14 heat-pipe 455,77
+e station/core/15 heat-pipe 456,77
+e station/core/16 heat-pipe 457,77
+e station/core/17 heat-pipe 458,77
+e station/core/18 heat-pipe 459,77
+e station/core/19 heat-pipe 460,77
+e station/core/20 heat-pipe 461,77
+e station/core/21 heat-pipe 462,77
+e station/core/22 heat-pipe 463,77
+e station/core/23 heat-pipe 464,77
+e station/core/24 heat-pipe 465,77
+e station/core/25 heat-pipe 466,77
+e station/core/26 heat-pipe 467,77
+e station/core/27 heat-pipe 468,77
+e station/core/28 heat-pipe 469,77
+e station/core/29 heat-pipe 470,77
+e station/core/30 heat-pipe 471,77
+e station/core/31 heat-pipe 472,77
+e station/core/32 heat-pipe 473,77
+e station/core/33 heat-pipe 474,77
+e station/core/34 heat-pipe 475,77
+e station/core/35 pipe 477,76
+e station/core/36 pipe 478,76
+e station/core/37 pipe 479,76
+e station/core/38 pipe 480,76
+e station/core/39 pipe 481,76
+e station/core/40 offshore-pump 482,76 E
+e station/core/41 heat-pipe 454,83
+e station/core/42 heat-pipe 455,83
+e station/core/43 heat-pipe 456,83
+e station/core/44 heat-pipe 457,83
+e station/core/45 heat-pipe 458,83
+e station/core/46 heat-pipe 459,83
+e station/core/47 heat-pipe 460,83
+e station/core/48 heat-pipe 461,83
+e station/core/49 heat-pipe 462,83
+e station/core/50 heat-pipe 463,83
+e station/core/51 heat-pipe 464,83
+e station/core/52 heat-pipe 465,83
+e station/core/53 heat-pipe 466,83
+e station/core/54 heat-pipe 467,83
+e station/core/55 heat-pipe 468,83
+e station/core/56 heat-pipe 469,83
+e station/core/57 heat-pipe 470,83
+e station/core/58 heat-pipe 471,83
+e station/core/59 heat-pipe 472,83
+e station/core/60 heat-pipe 473,83
+e station/core/61 heat-pipe 474,83
+e station/core/62 heat-pipe 475,83
+e station/core/63 pipe 477,84
+e station/core/64 pipe 478,84
+e station/core/65 pipe 479,84
+e station/core/66 pipe 480,84
+e station/core/67 pipe 481,84
+e station/core/68 offshore-pump 482,84 E
+e station/core/69 small-electric-pole 451,69
+e station/core/70 small-electric-pole 451,75
+e station/core/71 small-electric-pole 451,80
+e station/core/72 small-electric-pole 451,85
+e station/core/73 small-electric-pole 451,91
+e station/core/74 small-electric-pole 477,74
+e station/core/75 small-electric-pole 477,81
+e station/north0/a/1 heat-exchanger 454,76
+e station/north0/a/2 steam-turbine 454,72
+e station/north0/a/3 pipe 454,69
+e station/north0/a/4 steam-turbine 454,66
+e station/north0/a/5 small-electric-pole 455,69
+e station/north1/a/1 heat-exchanger 457,76
+e station/north1/a/2 steam-turbine 457,72
+e station/north1/a/3 pipe 457,69
+e station/north1/a/4 steam-turbine 457,66
+e station/north1/a/5 small-electric-pole 458,69
+e station/north2/a/1 heat-exchanger 460,76
+e station/north2/a/2 steam-turbine 460,72
+e station/north2/a/3 pipe 460,69
+e station/north2/a/4 steam-turbine 460,66
+e station/north2/a/5 small-electric-pole 461,69
+e station/north3/a/1 heat-exchanger 463,76
+e station/north3/a/2 steam-turbine 463,72
+e station/north3/a/3 pipe 463,69
+e station/north3/a/4 steam-turbine 463,66
+e station/north3/a/5 small-electric-pole 464,69
+e station/north4/a/1 heat-exchanger 466,76
+e station/north4/a/2 steam-turbine 466,72
+e station/north4/a/3 pipe 466,69
+e station/north4/a/4 steam-turbine 466,66
+e station/north4/a/5 small-electric-pole 467,69
+e station/north5/a/1 heat-exchanger 469,76
+e station/north5/a/2 steam-turbine 469,72
+e station/north5/a/3 pipe 469,69
+e station/north5/a/4 steam-turbine 469,66
+e station/north5/a/5 small-electric-pole 470,69
+e station/north6/a/1 heat-exchanger 472,76
+e station/north6/a/2 steam-turbine 472,72
+e station/north6/a/3 pipe 472,69
+e station/north6/a/4 steam-turbine 472,66
+e station/north6/a/5 small-electric-pole 473,69
+e station/north7/a/1 heat-exchanger 475,76
+e station/north7/a/2 steam-turbine 475,72
+e station/north7/a/3 pipe 475,69
+e station/north7/a/4 steam-turbine 475,66
+e station/north7/a/5 small-electric-pole 476,69
+e station/south0/a/1 heat-exchanger 475,84 S
+e station/south0/a/2 steam-turbine 475,88 S
+e station/south0/a/3 pipe 475,91 S
+e station/south0/a/4 steam-turbine 475,94 S
+e station/south0/a/5 small-electric-pole 474,91 S
+e station/south1/a/1 heat-exchanger 472,84 S
+e station/south1/a/2 steam-turbine 472,88 S
+e station/south1/a/3 pipe 472,91 S
+e station/south1/a/4 steam-turbine 472,94 S
+e station/south1/a/5 small-electric-pole 471,91 S
+e station/south2/a/1 heat-exchanger 469,84 S
+e station/south2/a/2 steam-turbine 469,88 S
+e station/south2/a/3 pipe 469,91 S
+e station/south2/a/4 steam-turbine 469,94 S
+e station/south2/a/5 small-electric-pole 468,91 S
+e station/south3/a/1 heat-exchanger 466,84 S
+e station/south3/a/2 steam-turbine 466,88 S
+e station/south3/a/3 pipe 466,91 S
+e station/south3/a/4 steam-turbine 466,94 S
+e station/south3/a/5 small-electric-pole 465,91 S
+e station/south4/a/1 heat-exchanger 463,84 S
+e station/south4/a/2 steam-turbine 463,88 S
+e station/south4/a/3 pipe 463,91 S
+e station/south4/a/4 steam-turbine 463,94 S
+e station/south4/a/5 small-electric-pole 462,91 S
+e station/south5/a/1 heat-exchanger 460,84 S
+e station/south5/a/2 steam-turbine 460,88 S
+e station/south5/a/3 pipe 460,91 S
+e station/south5/a/4 steam-turbine 460,94 S
+e station/south5/a/5 small-electric-pole 459,91 S
+e station/south6/a/1 heat-exchanger 457,84 S
+e station/south6/a/2 steam-turbine 457,88 S
+e station/south6/a/3 pipe 457,91 S
+e station/south6/a/4 steam-turbine 457,94 S
+e station/south6/a/5 small-electric-pole 456,91 S
+e station/south7/a/1 heat-exchanger 454,84 S
+e station/south7/a/2 steam-turbine 454,88 S
+e station/south7/a/3 pipe 454,91 S
+e station/south7/a/4 steam-turbine 454,94 S
+e station/south7/a/5 small-electric-pole 453,91 S

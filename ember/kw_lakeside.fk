@@ -1,0 +1,23 @@
+module Pair box (-1,-16) (1,-4) {
+  a = Literal<file="kw_lakeside_pair.ent"> @(0,0)
+}
+module LakeStation box (-11,-16) (20,16) {
+  core = Literal<file="kw_lakeside.ent"> @(0,0)
+  north0 = Pair @(-8,0)
+  south0 = Pair @(13,0,rot 2)
+  north1 = Pair @(-5,0)
+  south1 = Pair @(10,0,rot 2)
+  north2 = Pair @(-2,0)
+  south2 = Pair @(7,0,rot 2)
+  north3 = Pair @(1,0)
+  south3 = Pair @(4,0,rot 2)
+  north4 = Pair @(4,0)
+  south4 = Pair @(1,0,rot 2)
+  north5 = Pair @(7,0)
+  south5 = Pair @(-2,0,rot 2)
+  north6 = Pair @(10,0)
+  south6 = Pair @(-5,0,rot 2)
+  north7 = Pair @(13,0)
+  south7 = Pair @(-8,0,rot 2)
+}
+station = LakeStation @(462,80)

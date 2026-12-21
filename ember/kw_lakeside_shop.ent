@@ -1,0 +1,8 @@
+roboport 0,0
+small-electric-pole -3,-4
+small-electric-pole -3,2
+assembling-machine-2 5,-5 recipe=nuclear-reactor
+inserter 3,-5 E
+storage-chest 2,-5 bar=1
+small-electric-pole 3,-3
+small-electric-pole 1,2

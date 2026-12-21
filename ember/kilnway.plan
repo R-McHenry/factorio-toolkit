@@ -2471,6 +2471,41 @@ on southIron7 repeat 240s when time >= 118m and time < 145m and finished @7,72 >
   when built cellshop
   carry iron-plate 100 in @443,56
 ]
+
+# Ship reserves share the production row and the adjacent copper belt.
+[
+  when done midHall
+  flightStores: paste kw_flightstores.fkp @0,0 ghosts strict
+  wire @336,165 small-electric-pole @338,166 small-electric-pole copper
+]
+
+# Twin reactors beside fuel production. Launch gets the first large parts bill.
+[
+  when done cellshop
+  reactorTools: paste kw_lakeside_shop.fkp @0,0 ghosts strict
+  wire @445,58 small-electric-pole @448,61 small-electric-pole copper
+  lakeside: paste kw_lakeside.fkp @0,0 ghosts strict
+  wire @452,67 small-electric-pole @451,69 small-electric-pole copper
+]
+[
+  when done dockPaving
+  lakePaving: paste kw_lakeside_concrete.fkp @0,0 ghosts strict
+  wire @278,115 small-electric-pole @280,112 small-electric-pole copper
+]
+[
+  when built reactorTools and research nuclear-power and made rocket-silo >= 1
+  carry steel-plate 500 in @456,60
+  carry copper-plate 500 in @456,60
+  carry advanced-circuit 500 in @456,60
+  carry concrete 500 in @456,60
+  when made nuclear-reactor >= 1
+  carry steel-plate 500 in @456,60
+  carry copper-plate 500 in @456,60
+  carry advanced-circuit 500 in @456,60
+  carry concrete 500 in @456,60
+]
+on lakeWest repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and have uranium-fuel-cell >= 5 do carry uranium-fuel-cell 5 in @458,80
+on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and have uranium-fuel-cell >= 5 do carry uranium-fuel-cell 5 in @471,80
 [
   when done northpit and built n3
   northClaim: paste kw_sortie_point.fkp @0,0 ghosts strict
@@ -3126,9 +3161,13 @@ on intakeFilters repeat 30s when research space-science-pack do game --file kw_c
 # Refit as soon as Vulcanus is discovered. Logistics is already funded.
 [
   when research planet-discovery-vulcanus and built orbitScience
+  # The two ore pickups fed smelters for white science. The engines now
+  # take the raw ore for oxidizer and the gun belts carry piercing rounds.
+  oreLeftOff: decon -5,-2,-5,-2 on platform-1
+  oreRightOff: decon 4,-2,4,-2 on platform-1
   stripDeck: decon -6,4,4,23 on platform-1
   stripReturn: decon -6,2,-5,3 on platform-1
-  when built stripDeck and built stripReturn
+  when built stripDeck and built stripReturn and built oreLeftOff and built oreRightOff
   propulsion: paste kw_cargo_drive.fkp @0,0 ghosts strict on platform-1
   when built propulsion
   read -15,-13,15,25 on platform-1
