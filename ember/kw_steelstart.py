@@ -24,8 +24,8 @@ def check(path, build=False):
     cat = Catalog.load()
     stamp = compile_site(cat, build, NAME)
     plan = Path(path).read_text()
-    hopper = compile_site(cat, build, 'kw_coalfork')
-    assert Path('kw_coalfork.plan').read_text() in plan
+    hopper = compile_site(cat, build, 'kw_ironfork')
+    assert Path('kw_ironfork.plan').read_text() in plan
     active = NAME+'.fkp' in plan
     if active:
         assert 'kw_coalbox.fkp' not in plan
@@ -58,12 +58,24 @@ def check(path, build=False):
     for q in OLD:
         del cells[q], parts[q]
     placements = re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',plan)
+    bins=[]
     for stem,dx,dy in placements:
-        if stem not in {NAME, 'kw_coalbox', 'kw_coalfork'}:
-            put(read_layout(stem+'.fkp'),int(dx),int(dy))
+        if stem not in {NAME, 'kw_coalbox', 'kw_ironfork'}:
+            l=read_layout(stem+'.fkp')
+            put(l,int(dx),int(dy))
+            bins.extend((x+int(dx),y+int(dy)) for e in l.entities.values()
+                        if e.name=='iron-chest' for x,y in [l.xy(e)])
     put(stamp,check_new=True)
     put(hopper,check_new=True)
-    assert parts[-21,64][0]=='steel-chest'
+    assert parts[-21,64][0]=='iron-chest'
+    bins.append((-21,64))
+    # The shared chest press changes recipe after 65 seconds. Check the
+    # entire bill, even the two bins that the flight shop will need later.
+    assert {(-21,64),(-60,53),(-78,50)}<=set(bins)
+    cost=cat.recipe('iron-chest')['ingredients'][0]['amount']
+    assert len(bins)==len(set(bins))==8,bins
+    assert f"recipe @-4,2 assembling-machine-1 iron-chest\n  carry iron-plate {len(bins)*cost} in @-4,2" in plan
+    assert f"when made iron-chest >= {len(bins)} or time >= 91m30s" in plan
     assert parts[-20,64][0]=='medium-electric-pole'
     assert parts[-7,54][0]=='roboport'
     assert abs(-21-(-7)) < 25 and abs(64-54)<25

@@ -1,0 +1,13 @@
+module CopperShelf box (0,-3) (17,2) {
+  ovens = Literal<file="kw_cured_row.ent"> @(0,0)
+  port supply: in copper-ore, coal @cells (9,2)
+  port plates: out copper-plate @cells (16,-3)
+}
+module CopperRiser box (0,-25) (8,0) {
+  spine = Literal<file="kw_cured_riser.ent"> @(0,0)
+  port lower: in copper-plate @(0,0,w)
+  port chips: out copper-plate @(8,-25,e)
+}
+row = CopperShelf @(-72,0)
+feed = CopperRiser @(-55,-3)
+infill = Literal<file="kw_cured_mines.ent"> @(-56,23)

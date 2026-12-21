@@ -410,7 +410,7 @@ def check_plan(plan,cat):
         assert links[37,29]==((37,31),(37,27)) and world[37,28]==B
         assert links[39,45][0]==(39,46) and world[39,46]==B
         assert links[38,27][0]==(38,28) and world[38,28]==B
-        assert all(placed[q][0]=='fast-inserter' for q in ((37,16),(41,16),(45,16),(43,14)))
+        assert all(placed[q][0]=='inserter' for q in ((37,16),(41,16),(45,16),(43,14)))
     else:
         arm((43,18),(43,20),(43,16))
         arm((43,14),(43,16),(43,13))

@@ -1,0 +1,7 @@
+fkp 3 kw_mineunlock_direct
+inst work module origin 43,16 rot 0 box -6,-2,2,0
+inst work/parts literal origin 43,16 rot 0
+e work/parts/1 inserter 37,16 W
+e work/parts/2 inserter 41,16 W
+e work/parts/3 inserter 45,16 E
+e work/parts/4 inserter 43,14

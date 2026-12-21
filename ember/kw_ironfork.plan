@@ -1,0 +1,8 @@
+# Keep the north lane of the westbound belt full before both ore feeds.
+# The eastern coal pickup, the local steel furnaces and the main pit stay connected.
+[
+  at 102m
+  when done pitFuel
+  bankFuel: paste kw_ironfork.fkp @0,0 ghosts strict
+]
+on bankCoal repeat 140s when built bankFuel and have coal >= 300 do carry coal 60 in @-21,64

@@ -684,6 +684,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 [
   # Make the bridge arms in the starter before the belt mill and remote shops compete.
   at 91m05s
+  when made iron-chest >= 8 or time >= 91m30s
   recipe @-4,2 assembling-machine-1 long-handed-inserter
   carry inserter 10 in @-4,2
   carry iron-plate 10 in @-4,2
@@ -773,10 +774,10 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 on fastStock repeat 75s when built foundryFast and have fast-inserter < 18 and have iron-plate >= 12 do carry iron-plate 12 in @-14,46 --slot 0
 on fastGreen repeat 120s when built foundryFast and have fast-inserter < 18 and have electronic-circuit >= 16 do carry electronic-circuit 12 in @-14,46 --slot 1
-# Reserve four replacement bins before switching to long inserters.
+# Eight iron chests. Three for reactor and copper, three for coal, two for flight.
 [
   recipe @-4,2 assembling-machine-1 iron-chest
-  carry iron-plate 32 in @-4,2
+  carry iron-plate 64 in @-4,2
   at 92m
   when have iron-chest >= 1 and built motors
   # Prime one burn before replacing the box. Keep the thermostat and loader.
@@ -1198,6 +1199,7 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
 [
   at 91m15s
   grayHandling: paste kw_mineunlock_arms.fkp @0,0 ghosts strict
+  grayTransfers: paste kw_mineunlock_direct.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @41,11 small-electric-pole copper
 ]
 [
@@ -1226,12 +1228,6 @@ on grayBrick repeat 100s when done wallRecipe and made stone-wall < 120 and time
   recipe @43,16 assembling-machine-2 military-science-pack
   request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100
 ]
-# The west fast-arm press can fill all four requests in a single output stack.
-[
-  when research fast-inserter
-  grayRapid: paste kw_mineunlock_rapid.fkp @0,0 ghosts strict
-]
-on grayRapidStock repeat 30s when done foundryFast and done grayRapid and ghosts fast-inserter >= 1 and finished @-14,46 >= 2 and made military-science-pack < 104 do carry fast-inserter 6 out @-14,46
 # Ship directly while the output arm or storage chest is outstanding.
 on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
 # Take the first outputs directly while their permanent bins are under construction.
@@ -2558,7 +2554,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done westMix
   coalHopper: paste kw_westhopper.fkp @0,0 ghosts strict
 ]
-on millCoal repeat 120s when built coalHopper and have coal >= 350 do carry coal 100 in @-78,50
+on millCoal repeat 100s when built coalHopper and have coal >= 185 do carry coal 100 in @-78,50
 [
   at 95m
   when done westRelay
@@ -3258,9 +3254,9 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
 [
   at 102m
   when done pitFuel
-  bankFuel: paste kw_coalfork.fkp @0,0 ghosts strict
+  bankFuel: paste kw_ironfork.fkp @0,0 ghosts strict
 ]
-on bankCoal repeat 100s when built bankFuel and have coal >= 300 do carry coal 80 in @-21,64
+on bankCoal repeat 140s when built bankFuel and have coal >= 300 do carry coal 60 in @-21,64
 # Stamp the short science inputs before the long bus continuation.
 [
   at 107m
@@ -3548,6 +3544,15 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
   carry copper-plate 90 out @-44,33
   carry copper-plate 90 in @-52,14 --slot 0
 ]
+# Extend the end of the mixed belt by eight tiles. The nine new furnaces
+# feed the left lane at the northern bend. The original feed keeps the right.
+[
+  at 104m
+  when done westRelay and done copperInfill
+  northCopperRow: paste kw_cured.fkp @0,0 ghosts strict
+  wire @-71,3 small-electric-pole @-71,-2 small-electric-pole copper
+  wire @-63,3 small-electric-pole @-63,-2 small-electric-pole copper
+]
 # Reserve one half of the copper split for the northern trunk. The other
 # half passes the wire press at y13 and y14 before returning surplus north.
 [
@@ -3657,7 +3662,7 @@ on dispatchArms repeat 10s when time < 130m and finished @-8,46 >= 3 and ghosts 
   at 97m
   rowFuel: paste kw_westhopper.fkp @18,3 ghosts strict
 ]
-on rowCoal repeat 95s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53
+on rowCoal repeat 150s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53
 # Divert a backed-up stack from the last furnace to the bottleneck in the steam shop.
 on hotIron repeat 120s when done steamShop and finished @-52,53 >= 75 and have iron-plate < 100 do carry iron-plate 70 out @-52,53
 on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do carry iron-plate 60 in @-34,-23
@@ -3676,7 +3681,14 @@ on steamEnds repeat 120s when done steamShop and ghosts pipe-to-ground >= 2 and 
   carry pipe 37 out @-10,12 --inventory crafter_input
 ]
 # Cover an unfinished drill pair from the reserve until the belt takes over.
-on siegeCoal repeat 120s when time >= 118m and done grayRapid and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
+on siegeCoal repeat 120s when time >= 118m and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
+
+# Keep the first 50 mines for the offensive. A single district order
+# wraps the west, north and south approaches to the 20-drill pit.
+[
+  when built westQuarry and done westDig and research land-mine and free land-mine >= 115 and ghosts land-mine <= 10
+  pitGuard: paste kw_pitguard.fkp @0,0 ghosts
+]
 
 )
 end 240m

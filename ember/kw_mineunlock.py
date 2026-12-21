@@ -1,4 +1,4 @@
-"""Belt-fed military science. The local shop uses four fast transfers.
+"""Belt-fed military science. The local shop uses four direct transfers.
 
 Run python -B kw_mineunlock.py from ember with PYTHONPATH=C:/fk.
 Pass --evidence to verify the field observations in the two saved logs.
@@ -16,7 +16,7 @@ from fk.planner import plan as parser
 from kw_masonry import terrain
 from kw_westbelts import compile_site, DIRECTIONS
 
-STEMS = ['kw_mineunlock_'+part for part in ('grey','wall','arms','rapid','supply')]
+STEMS = ['kw_mineunlock_'+part for part in ('grey','wall','arms','direct','supply')]
 OUTPUT = (43,19)
 PICKUP = (11,-1)
 PACK = 'military-science-pack'
@@ -24,6 +24,7 @@ ORDERS = """# Direct transfers for the first land-mine research and a separate w
 [
   at 91m15s
   grayHandling: paste kw_mineunlock_arms.fkp @0,0 ghosts strict
+  grayTransfers: paste kw_mineunlock_direct.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @41,11 small-electric-pole copper
 ]
 [
@@ -52,12 +53,6 @@ on grayBrick repeat 100s when done wallRecipe and made stone-wall < 120 and time
   recipe @43,16 assembling-machine-2 military-science-pack
   request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100
 ]
-# The west fast-arm press can fill all four requests in a single output stack.
-[
-  when research fast-inserter
-  grayRapid: paste kw_mineunlock_rapid.fkp @0,0 ghosts strict
-]
-on grayRapidStock repeat 30s when done foundryFast and done grayRapid and ghosts fast-inserter >= 1 and finished @-14,46 >= 2 and made military-science-pack < 104 do carry fast-inserter 6 out @-14,46
 # Ship directly while the output arm or storage chest is outstanding.
 on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
 """
@@ -208,7 +203,8 @@ def check(plan):
     assert parts[37,28][:2]==('transport-belt',4)
     assert all(parts[q][0]=='transport-belt' for q in ((39,46),(38,28),(50,16)))
     bill=Counter(own.values())
-    assert bill['fast-inserter']==4 and not bill['underground-belt']
+    assert not bill['fast-inserter'] and not bill['underground-belt']
+    assert all(parts[q][0]=='inserter' for q in ((37,16),(41,16),(45,16),(43,14)))
     print('Connected to both lab rows',dict(bill))
 
 

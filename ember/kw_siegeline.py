@@ -28,7 +28,7 @@ ORDERS = """# Two western drills join the north belt. Four remain at the coal st
   carry pipe 37 out @-10,12 --inventory crafter_input
 ]
 # Cover an unfinished drill pair from the reserve until the belt takes over.
-on siegeCoal repeat 120s when time >= 118m and done grayRapid and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
+on siegeCoal repeat 120s when time >= 118m and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
 """
 
 
@@ -59,7 +59,7 @@ def check(text):
         for e in l.entities.values():
             cells[l.xy(e)]=(e.name,l.dir(e) or 0)
     add(read_reading('history90_layout.json').layout)
-    for n in ('kw_stores_coal','kw_headwater_coal','kw_mineunlock_arms','kw_mineunlock_rapid','kw_ordnance_plant'):
+    for n in ('kw_stores_coal','kw_headwater_coal','kw_mineunlock_arms','kw_mineunlock_direct','kw_ordnance_plant'):
         assert 'paste '+n+'.fkp @0,0' in text
         add(read_layout(n+'.fkp'))
     for y in (48,54):
@@ -68,7 +68,7 @@ def check(text):
         assert cells[50,y]==('transport-belt',0),(y,cells[50,y])
     assert cells[51,26]==('inserter',12)
     assert cells[49,16]==('inserter',4)
-    assert cells[45,16]==('fast-inserter',4)
+    assert cells[45,16]==('inserter',4)
     for x in range(-9,6):
         assert cells[x,-36][0]=='pipe'
     for y in range(-47,-36):

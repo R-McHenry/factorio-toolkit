@@ -1,0 +1,4 @@
+module PitGuard box (0,0) (21,28) {
+  mines = Literal<file="kw_pitguard.ent"> @(0,0)
+}
+west = PitGuard @(-161,66)
