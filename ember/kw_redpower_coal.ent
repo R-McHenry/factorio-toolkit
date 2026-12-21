@@ -32,3 +32,6 @@ transport-belt -1,-27 N
 transport-belt -1,-28 N
 transport-belt -1,-29 E
 transport-belt 0,-29 E
+inserter 0,1 E use_filters=true filters='[{"index":1,"name":"coal"}]'
+transport-belt -1,1 W
+transport-belt -2,1 N

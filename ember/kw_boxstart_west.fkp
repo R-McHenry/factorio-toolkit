@@ -1,8 +1,6 @@
 fkp 3 kw_boxstart_west
-inst west module origin -74,56 rot 0 box 0,0,1,3
+inst west module origin -74,56 rot 0 box 0,2,1,3
 inst west/parts literal origin -74,56 rot 0
-e west/parts/1 passive-provider-chest -74,56 bar=6
-e west/parts/2 inserter -73,56 E
-e west/parts/3 inserter -73,59 S
-e west/parts/4 transport-belt -73,58 W
-e west/parts/5 transport-belt -74,58 W
+e west/parts/1 inserter -73,59 S
+e west/parts/2 transport-belt -73,58 W
+e west/parts/3 transport-belt -74,58 W

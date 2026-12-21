@@ -2,7 +2,7 @@
 from fk.api import Catalog,force,read_layout
 from spine_build import Parts
 
-CROSSINGS=(56,35,30,26,17,10)
+CROSSINGS=(56,39,35,30,26,17,10)
 
 def iron_return():
     p=Parts()
@@ -34,7 +34,7 @@ def check(record):
     assert set(row)==set(range(-1,89))-set(CROSSINGS)
     assert all(layout.dir(e)==12 for e in row.values())
     assert all(row[x-1].name==row[x+1].name=='underground-belt' for x in CROSSINGS)
-    print(tick,'westbound path clear at six crossings')
+    print(tick,'westbound path clear at seven crossings')
 
 if __name__=='__main__':
     import sys

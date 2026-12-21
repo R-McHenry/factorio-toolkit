@@ -95,8 +95,8 @@ def check(plan, build=False):
         assert occupied[x, 60][:2] == ('transport-belt', 4), (x, 60)
     for x in (-75, -74, -72, -69):
         assert 'inserter' in occupied[x, 61][0] and occupied[x, 61][1] == 0
-    for p in ((-72, 62), (-73, 71)):
-        assert occupied[p][0] == 'storage-chest', p
+    assert occupied[-72, 62][0] == 'storage-chest'
+    assert occupied[-73, 71][0] == 'passive-provider-chest'
 
     # All inserter directions point toward the pickup in FK.
     def transfer(p, source, target):

@@ -1,0 +1,3 @@
+import OreHead from "kw_headwater_head.fk"
+head = OreHead<ore=iron-ore> @(90,34)
+poles = Literal<file="kw_headwater_iron.ent"> @(90,34)

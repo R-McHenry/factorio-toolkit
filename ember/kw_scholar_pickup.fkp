@@ -1,0 +1,5 @@
+fkp 3 kw_scholar_pickup
+inst parts literal origin 0,0 rot 0
+e parts/1 small-electric-pole 14,31
+e parts/2 inserter 11,29
+e parts/3 inserter 13,29

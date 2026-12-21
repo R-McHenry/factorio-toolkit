@@ -1,0 +1,6 @@
+module FuelTap box (-3,0) (30,13) {
+  tap = Literal<file="kw_headwater_coal.ent"> @(0,0)
+  port fuel: in coal @(0,0,w)
+  port stacks: out coal @(30,0,e)
+}
+source = FuelTap @(51,26)

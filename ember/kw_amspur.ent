@@ -17,9 +17,8 @@ transport-belt 29,39 N
 transport-belt 29,38 N
 splitter 29,37 N
 transport-belt 28,36 W
-underground-belt 27,36 W ug=in
-underground-belt 25,36 W ug=out
-transport-belt 24,36 W
+transport-belt 27,36 N
+long-handed-inserter 25,36 E
 transport-belt 23,36 N
 transport-belt 23,35 W
 transport-belt 22,35 W

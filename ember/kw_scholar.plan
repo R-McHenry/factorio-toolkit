@@ -14,14 +14,10 @@
 ]
 [
   at 91m
-  when research fast-inserter and free long-handed-inserter >= 1
-  boardBridge: paste kw_scholar_bridge.fkp @0,0 ghosts strict
+  # Take iron from the mixed lane above the assembler. Keep the gear belt running.
+  boardBridge: paste kw_scholar_pickup.fkp @0,0 ghosts strict
   when done study
   wire @16,30 small-electric-pole @14,31 small-electric-pole copper
-  when built boardBridge and free underground-belt >= 2
-  cogsClear: decon 12,35,14,35
-  when built cogsClear
-  greenIron: paste kw_scholar_iron.fkp @0,0 ghosts strict
 ]
 [
   when done portChips

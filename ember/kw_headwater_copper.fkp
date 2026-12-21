@@ -1,0 +1,123 @@
+fkp 3 kw_headwater_copper
+inst pit module origin 30,-209 rot 0 box -15,-4,5,68
+inst pit/south literal origin 30,-209 rot 0
+w 0 copper pit/south/37 pit/south/38
+w 0 copper pit/south/37 pit/south/39
+w 0 copper pit/south/38 pit/south/40
+w 0 copper pit/south/39 pit/south/41
+w 0 copper pit/south/40 pit/south/46
+w 0 copper pit/south/41 pit/south/42
+w 0 copper pit/south/41 pit/south/47
+w 0 copper pit/south/42 pit/south/43
+w 0 copper pit/south/43 pit/south/44
+w 0 copper pit/south/44 pit/south/45
+e pit/south/1 electric-mining-drill 16,-211 S
+e pit/south/2 electric-mining-drill 17,-207
+e pit/south/3 electric-mining-drill 19,-211 S
+e pit/south/4 electric-mining-drill 20,-207
+e pit/south/5 electric-mining-drill 22,-211 S
+e pit/south/6 electric-mining-drill 23,-207
+e pit/south/7 electric-mining-drill 25,-211 S
+e pit/south/8 electric-mining-drill 26,-207
+e pit/south/9 electric-mining-drill 28,-211 S
+e pit/south/10 electric-mining-drill 29,-207
+e pit/south/11 electric-mining-drill 31,-211 S
+e pit/south/12 electric-mining-drill 32,-207
+e pit/south/13 transport-belt 16,-209 E
+e pit/south/14 transport-belt 17,-209 E
+e pit/south/15 transport-belt 18,-209 E
+e pit/south/16 transport-belt 19,-209 E
+e pit/south/17 transport-belt 20,-209 E
+e pit/south/18 transport-belt 21,-209 E
+e pit/south/19 transport-belt 22,-209 E
+e pit/south/20 transport-belt 23,-209 E
+e pit/south/21 transport-belt 24,-209 E
+e pit/south/22 transport-belt 25,-209 E
+e pit/south/23 transport-belt 26,-209 E
+e pit/south/24 transport-belt 27,-209 E
+e pit/south/25 transport-belt 28,-209 E
+e pit/south/26 transport-belt 29,-209 E
+e pit/south/27 transport-belt 30,-209 E
+e pit/south/28 transport-belt 31,-209 E
+e pit/south/29 transport-belt 32,-209 E
+e pit/south/30 transport-belt 33,-209 E
+e pit/south/31 transport-belt 34,-209 S
+e pit/south/32 transport-belt 34,-208 S
+e pit/south/33 transport-belt 34,-207 S
+e pit/south/34 transport-belt 34,-206 S
+e pit/south/35 transport-belt 34,-205 S
+e pit/south/36 transport-belt 34,-204 S
+e pit/south/37 small-electric-pole 15,-209
+e pit/south/38 small-electric-pole 19,-213
+e pit/south/39 small-electric-pole 19,-205
+e pit/south/40 small-electric-pole 25,-213
+e pit/south/41 small-electric-pole 25,-205
+e pit/south/42 small-electric-pole 25,-201
+e pit/south/43 small-electric-pole 25,-194
+e pit/south/44 small-electric-pole 25,-187
+e pit/south/45 small-electric-pole 25,-180
+e pit/south/46 small-electric-pole 31,-213
+e pit/south/47 small-electric-pole 31,-205
+e pit/south/48 splitter 34,-203 S
+e pit/south/49 transport-belt 31,-202 W
+e pit/south/50 transport-belt 32,-202 W
+e pit/south/51 transport-belt 33,-202 W
+e pit/south/52 transport-belt 34,-202 W
+e pit/south/53 transport-belt 30,-202 S
+e pit/south/54 transport-belt 30,-201 S
+e pit/south/55 transport-belt 30,-200 S
+e pit/south/56 transport-belt 30,-199 S
+e pit/south/57 transport-belt 30,-198 S
+e pit/south/58 transport-belt 30,-197 S
+e pit/south/59 transport-belt 30,-196 S
+e pit/south/60 transport-belt 30,-195 S
+e pit/south/61 transport-belt 30,-194 S
+e pit/south/62 transport-belt 30,-193 S
+e pit/south/63 transport-belt 30,-192 S
+e pit/south/64 transport-belt 30,-191 S
+e pit/south/65 transport-belt 30,-190 S
+e pit/south/66 transport-belt 30,-189 S
+e pit/south/67 transport-belt 30,-188 S
+e pit/south/68 transport-belt 30,-187 S
+e pit/south/69 transport-belt 30,-186 S
+e pit/south/70 transport-belt 30,-185 S
+e pit/south/71 transport-belt 30,-184 S
+e pit/south/72 transport-belt 30,-183 S
+e pit/south/73 transport-belt 30,-182 S
+e pit/south/74 transport-belt 30,-181 S
+e pit/south/75 transport-belt 30,-180 S
+e pit/south/76 transport-belt 30,-179 S
+e pit/south/77 transport-belt 30,-178 S
+e pit/south/78 transport-belt 30,-177 S
+e pit/south/79 transport-belt 30,-176 S
+e pit/south/80 transport-belt 30,-175 S
+e pit/south/81 transport-belt 30,-174 S
+e pit/south/82 transport-belt 30,-173 S
+e pit/south/83 transport-belt 30,-172 S
+e pit/south/84 transport-belt 30,-171 S
+e pit/south/85 underground-belt 30,-170 S ug=in
+e pit/south/86 underground-belt 30,-165 S ug=out
+e pit/south/87 transport-belt 30,-164 S
+e pit/south/88 transport-belt 30,-163 S
+e pit/south/89 transport-belt 30,-162 S
+e pit/south/90 transport-belt 30,-161 S
+e pit/south/91 transport-belt 30,-160 S
+e pit/south/92 transport-belt 30,-159 S
+e pit/south/93 transport-belt 30,-158 S
+e pit/south/94 transport-belt 30,-157 S
+e pit/south/95 transport-belt 30,-156 S
+e pit/south/96 transport-belt 30,-155 S
+e pit/south/97 transport-belt 30,-154 S
+e pit/south/98 transport-belt 30,-153 S
+e pit/south/99 transport-belt 30,-152 S
+e pit/south/100 transport-belt 30,-151 S
+e pit/south/101 transport-belt 30,-150 S
+e pit/south/102 transport-belt 30,-149 S
+e pit/south/103 transport-belt 30,-148 S
+e pit/south/104 transport-belt 30,-147 S
+e pit/south/105 transport-belt 30,-146 S
+e pit/south/106 transport-belt 30,-145 S
+e pit/south/107 transport-belt 30,-144 S
+e pit/south/108 transport-belt 30,-143 S
+e pit/south/109 transport-belt 30,-142 S
+e pit/south/110 transport-belt 30,-141 S

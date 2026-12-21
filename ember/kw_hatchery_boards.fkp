@@ -1,0 +1,63 @@
+fkp 3 kw_hatchery_boards
+inst shop module origin -51,10 rot 0 box -2,-12,33,5
+inst shop/greens module origin -51,10 rot 0 box -1,-1,1,1
+inst shop/greens/m literal origin -51,10 rot 0
+inst shop/parts literal origin -51,10 rot 0
+inst shop/spool module origin -52,14 rot 0 box -1,-1,1,1
+inst shop/spool/m literal origin -52,14 rot 0
+w 0 copper shop/parts/1 shop/parts/2
+e shop/greens/m/m assembling-machine-1 -51,10 recipe=electronic-circuit
+e shop/parts/1 small-electric-pole -53,8
+e shop/parts/2 small-electric-pole -50,12
+e shop/parts/3 inserter -53,10 W
+e shop/parts/4 inserter -50,14 E
+e shop/parts/5 inserter -50,13 E
+e shop/parts/6 inserter -52,12 S
+e shop/parts/7 inserter -51,12 S
+e shop/parts/8 long-handed-inserter -51,8 S
+e shop/parts/9 transport-belt -51,6
+e shop/parts/10 transport-belt -51,5 E
+e shop/parts/11 underground-belt -50,5 E ug=in
+e shop/parts/12 underground-belt -45,5 E ug=out
+e shop/parts/13 transport-belt -44,5 E
+e shop/parts/14 transport-belt -43,5 E
+e shop/parts/15 transport-belt -42,5 E
+e shop/parts/16 transport-belt -41,5 E
+e shop/parts/17 transport-belt -40,5 E
+e shop/parts/18 transport-belt -39,5 E
+e shop/parts/19 transport-belt -38,5 E
+e shop/parts/20 transport-belt -37,5 E
+e shop/parts/21 transport-belt -36,5 E
+e shop/parts/22 transport-belt -35,5 E
+e shop/parts/23 splitter -34,6 E output_priority=left
+e shop/parts/24 transport-belt -33,6 S
+e shop/parts/25 transport-belt -33,7 S
+e shop/parts/26 transport-belt -33,8 S
+e shop/parts/27 transport-belt -33,9 S
+e shop/parts/28 transport-belt -33,10 E
+e shop/parts/29 transport-belt -32,10 E
+e shop/parts/30 transport-belt -31,10 E
+e shop/parts/31 transport-belt -30,10 E
+e shop/parts/32 transport-belt -29,10 E
+e shop/parts/33 transport-belt -28,10 E
+e shop/parts/34 transport-belt -27,10 E
+e shop/parts/35 transport-belt -26,10 E
+e shop/parts/36 transport-belt -25,10 E
+e shop/parts/37 transport-belt -24,10 E
+e shop/parts/38 transport-belt -23,10 E
+e shop/parts/39 transport-belt -22,10 E
+e shop/parts/40 transport-belt -21,10 E
+e shop/parts/41 transport-belt -20,10 E
+e shop/parts/42 small-electric-pole -19,10
+e shop/parts/43 long-handed-inserter -18,10 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":85,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e shop/parts/44 transport-belt -33,5
+e shop/parts/45 transport-belt -33,4
+e shop/parts/46 transport-belt -33,3
+e shop/parts/47 transport-belt -33,2
+e shop/parts/48 transport-belt -33,1
+e shop/parts/49 transport-belt -33,0
+e shop/parts/50 transport-belt -33,-1
+e shop/parts/51 transport-belt -33,-2 E
+e shop/parts/52 underground-belt -32,-2 E ug=in
+e shop/parts/53 underground-belt -29,-2 E ug=out
+e shop/spool/m/m assembling-machine-1 -52,14 recipe=copper-cable

@@ -23,6 +23,11 @@ def verify(expansion=False,plan=None):
         names[names.index('kw_east')] = 'kw_eastcap_trunk'
         names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
     names+=re.findall(r'paste (sb_\w+|kw_flightready_\w+|kw_shopline|kw_sour(?:_six)?|kw_flightpath_sour|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
+    for old,new in [('kw_firsthead','kw_headwater_iron'),('kilnway_copper','kw_headwater_mill'),
+                    ('kw_refine','kw_ignition_basic')]:
+        if new+'.fkp' in plan:names[names.index(old)]=new
+    for extra in ('kw_headwater_coal','kw_ignition_reserve'):
+        if extra+'.fkp' in plan:names.append(extra)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
@@ -172,7 +177,8 @@ def verify(expansion=False,plan=None):
                 else:raise ValueError(('no paired exit',p))
             p=p[0]+dx*n,p[1]+dy*n
         raise ValueError(('unreachable',end))
-    assert cells[51,26][1:4]==('fast-inserter',(51,26),12)
+    pickup='inserter' if 'kw_headwater_coal' in names else 'fast-inserter'
+    assert cells[51,26][1:4]==(pickup,(51,26),12)
     trace((52,26),(81,26),4)
     if expansion:
         assert cells[117,25][1]=='splitter'

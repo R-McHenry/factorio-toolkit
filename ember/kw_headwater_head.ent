@@ -1,0 +1,41 @@
+transport-belt -8,-8 E
+inserter -6,-7 N
+transport-belt -6,-6 S
+transport-belt -6,-5 S
+transport-belt -6,-4 S
+transport-belt -6,-3 S
+transport-belt -6,-2 E
+transport-belt -7,-8 E
+transport-belt -6,-8 E
+transport-belt -5,-8 E
+transport-belt -4,-8 E
+transport-belt -3,-8 E
+transport-belt -2,-8 E
+underground-belt -1,-8 E ug=in
+underground-belt 1,-8 E ug=out
+transport-belt 2,-8 E
+transport-belt 3,-8 E
+transport-belt 4,-8 E
+inserter 6,-7 N
+transport-belt 6,-6 S
+transport-belt 6,-5 S
+transport-belt 6,-4 S
+transport-belt 6,-3 S
+transport-belt 6,-2 W
+transport-belt 5,-8 E
+transport-belt 6,-8 E
+transport-belt 0,-2 W
+transport-belt -1,-2 W
+transport-belt -2,-2 W
+transport-belt -3,-2 W
+transport-belt -4,-2 W
+transport-belt 1,-2 E
+transport-belt 2,-2 E
+transport-belt 3,-2 E
+transport-belt 4,-2 E
+transport-belt -5,-2 S
+transport-belt -5,-1 S
+transport-belt 5,-2 S
+transport-belt 5,-1 S
+small-electric-pole -4,-5
+small-electric-pole 4,-5

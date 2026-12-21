@@ -1,0 +1,18 @@
+splitter 0,-3 S
+small-electric-pole -4,0
+small-electric-pole -1,0
+small-electric-pole 1,0
+small-electric-pole 4,0
+small-electric-pole -4,4
+small-electric-pole -1,4
+small-electric-pole 1,4
+small-electric-pole 4,4
+small-electric-pole -4,8
+small-electric-pole -1,8
+small-electric-pole 1,8
+small-electric-pole 4,8
+small-electric-pole -7,8
+small-electric-pole -4,10
+small-electric-pole -1,10
+small-electric-pole 1,10
+small-electric-pole 4,10

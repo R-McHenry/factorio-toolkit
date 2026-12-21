@@ -1,12 +1,12 @@
 fkp 3 kw_district_works
 inst bridge module origin 0,0 rot 0
 inst bridge/parts literal origin 0,0 rot 0
-inst busPort module origin 127,88 rot 0
-inst busPort/relay literal origin 127,88 rot 0
 inst coalPit module origin 0,0 rot 0
 inst coalPit/coal literal origin 96,94 rot 0
 inst feed module origin 0,0 rot 0
-inst feed/feed literal origin 90,34 rot 0
+inst feed/head module origin 90,34 rot 0 box -8,-8,6,-1
+inst feed/head/line literal origin 90,34 rot 0
+inst feed/poles literal origin 90,34 rot 0
 inst lead module origin 0,0 rot 0
 inst lead/block literal origin 0,0 rot 0
 inst reach module origin 0,0 rot 0
@@ -22,41 +22,43 @@ w 0 copper bridge/parts/2 bridge/parts/3
 w 0 copper bridge/parts/3 bridge/parts/4
 w 0 copper bridge/parts/4 bridge/parts/5
 w 0 copper bridge/parts/5 bridge/parts/6
-w 0 copper bridge/parts/6 feed/feed/67
+w 0 copper bridge/parts/6 feed/poles/25
 w 0 copper coalPit/coal/99 coalPit/coal/100
 w 0 copper coalPit/coal/100 coalPit/coal/101
 w 0 copper coalPit/coal/102 coalPit/coal/103
 w 0 copper coalPit/coal/102 shopGrid/block/2
 w 0 copper coalPit/coal/103 coalPit/coal/104
-w 0 copper feed/feed/43 feed/feed/44
-w 0 copper feed/feed/43 feed/feed/47
-w 0 copper feed/feed/44 feed/feed/45
-w 0 copper feed/feed/45 feed/feed/46
-w 0 copper feed/feed/47 feed/feed/48
-w 0 copper feed/feed/47 feed/feed/51
-w 0 copper feed/feed/48 feed/feed/49
-w 0 copper feed/feed/49 feed/feed/50
-w 0 copper feed/feed/51 feed/feed/52
-w 0 copper feed/feed/51 feed/feed/55
-w 0 copper feed/feed/51 feed/feed/67
-w 0 copper feed/feed/52 feed/feed/53
-w 0 copper feed/feed/53 feed/feed/54
-w 0 copper feed/feed/55 feed/feed/56
-w 0 copper feed/feed/55 feed/feed/59
-w 0 copper feed/feed/56 feed/feed/57
-w 0 copper feed/feed/57 feed/feed/58
-w 0 copper feed/feed/59 feed/feed/60
-w 0 copper feed/feed/59 feed/feed/63
-w 0 copper feed/feed/60 feed/feed/61
-w 0 copper feed/feed/61 feed/feed/62
-w 0 copper feed/feed/63 feed/feed/64
-w 0 copper feed/feed/63 feed/feed/68
-w 0 copper feed/feed/64 feed/feed/65
-w 0 copper feed/feed/64 feed/feed/69
-w 0 copper feed/feed/65 feed/feed/66
-w 0 copper feed/feed/65 feed/feed/70
-w 0 copper feed/feed/66 feed/feed/71
-w 0 copper feed/feed/68 shopGrid/block/6
+w 0 copper feed/head/line/40 feed/poles/1
+w 0 copper feed/head/line/41 feed/poles/4
+w 0 copper feed/poles/1 feed/poles/2
+w 0 copper feed/poles/1 feed/poles/5
+w 0 copper feed/poles/2 feed/poles/3
+w 0 copper feed/poles/3 feed/poles/4
+w 0 copper feed/poles/5 feed/poles/6
+w 0 copper feed/poles/5 feed/poles/9
+w 0 copper feed/poles/6 feed/poles/7
+w 0 copper feed/poles/7 feed/poles/8
+w 0 copper feed/poles/9 feed/poles/10
+w 0 copper feed/poles/9 feed/poles/13
+w 0 copper feed/poles/9 feed/poles/25
+w 0 copper feed/poles/10 feed/poles/11
+w 0 copper feed/poles/11 feed/poles/12
+w 0 copper feed/poles/13 feed/poles/14
+w 0 copper feed/poles/13 feed/poles/17
+w 0 copper feed/poles/14 feed/poles/15
+w 0 copper feed/poles/15 feed/poles/16
+w 0 copper feed/poles/17 feed/poles/18
+w 0 copper feed/poles/17 feed/poles/21
+w 0 copper feed/poles/18 feed/poles/19
+w 0 copper feed/poles/19 feed/poles/20
+w 0 copper feed/poles/21 feed/poles/22
+w 0 copper feed/poles/21 feed/poles/26
+w 0 copper feed/poles/22 feed/poles/23
+w 0 copper feed/poles/22 feed/poles/27
+w 0 copper feed/poles/23 feed/poles/24
+w 0 copper feed/poles/23 feed/poles/28
+w 0 copper feed/poles/24 feed/poles/29
+w 0 copper feed/poles/26 shopGrid/block/6
 w 0 copper lead/block/1 lead/block/2
 w 0 copper lead/block/2 reach/parts/1
 w 0 copper reach/parts/1 reach/parts/2
@@ -123,7 +125,6 @@ e bridge/parts/3 small-electric-pole 60,44
 e bridge/parts/4 small-electric-pole 66,44
 e bridge/parts/5 small-electric-pole 72,44
 e bridge/parts/6 small-electric-pole 78,44
-e busPort/relay/1 roboport 127,88
 e coalPit/coal/6 transport-belt 42,60 E
 e coalPit/coal/7 transport-belt 43,60 E
 e coalPit/coal/8 transport-belt 44,60 E
@@ -223,76 +224,76 @@ e coalPit/coal/101 small-electric-pole 53,56
 e coalPit/coal/102 small-electric-pole 87,90
 e coalPit/coal/103 small-electric-pole 91,95
 e coalPit/coal/104 small-electric-pole 94,98
-e feed/feed/1 splitter 82,27 E
-e feed/feed/2 transport-belt 83,27 E
-e feed/feed/3 transport-belt 84,27 S
-e feed/feed/4 transport-belt 84,28 S
-e feed/feed/5 transport-belt 84,29 S
-e feed/feed/6 transport-belt 84,30 S
-e feed/feed/7 transport-belt 84,31 S
-e feed/feed/8 transport-belt 84,32 E
-e feed/feed/9 transport-belt 83,26 E
-e feed/feed/10 transport-belt 84,26 E
-e feed/feed/11 transport-belt 85,26 E
-e feed/feed/12 transport-belt 86,26 E
-e feed/feed/13 transport-belt 87,26 E
-e feed/feed/14 transport-belt 88,26 E
-e feed/feed/15 underground-belt 89,26 E ug=in
-e feed/feed/16 underground-belt 91,26 E ug=out
-e feed/feed/17 transport-belt 92,26 E
-e feed/feed/18 transport-belt 93,26 E
-e feed/feed/19 splitter 94,27 E
-e feed/feed/20 transport-belt 95,27 E
-e feed/feed/21 transport-belt 96,27 S
-e feed/feed/22 transport-belt 96,28 S
-e feed/feed/23 transport-belt 96,29 S
-e feed/feed/24 transport-belt 96,30 S
-e feed/feed/25 transport-belt 96,31 S
-e feed/feed/26 transport-belt 96,32 W
-e feed/feed/27 transport-belt 95,26 E
-e feed/feed/28 transport-belt 96,26 E
-e feed/feed/30 transport-belt 90,32 W
-e feed/feed/31 transport-belt 89,32 W
-e feed/feed/32 transport-belt 88,32 W
-e feed/feed/33 transport-belt 87,32 W
-e feed/feed/34 transport-belt 86,32 W
-e feed/feed/35 transport-belt 91,32 E
-e feed/feed/36 transport-belt 92,32 E
-e feed/feed/37 transport-belt 93,32 E
-e feed/feed/38 transport-belt 94,32 E
-e feed/feed/39 transport-belt 85,32 S
-e feed/feed/40 transport-belt 85,33 S
-e feed/feed/41 transport-belt 95,32 S
-e feed/feed/42 transport-belt 95,33 S
-e feed/feed/43 small-electric-pole 86,34
-e feed/feed/44 small-electric-pole 89,34
-e feed/feed/45 small-electric-pole 91,34
-e feed/feed/46 small-electric-pole 94,34
-e feed/feed/47 small-electric-pole 86,38
-e feed/feed/48 small-electric-pole 89,38
-e feed/feed/49 small-electric-pole 91,38
-e feed/feed/50 small-electric-pole 94,38
-e feed/feed/51 small-electric-pole 86,42
-e feed/feed/52 small-electric-pole 89,42
-e feed/feed/53 small-electric-pole 91,42
-e feed/feed/54 small-electric-pole 94,42
-e feed/feed/55 small-electric-pole 86,46
-e feed/feed/56 small-electric-pole 89,46
-e feed/feed/57 small-electric-pole 91,46
-e feed/feed/58 small-electric-pole 94,46
-e feed/feed/59 small-electric-pole 86,50
-e feed/feed/60 small-electric-pole 89,50
-e feed/feed/61 small-electric-pole 91,50
-e feed/feed/62 small-electric-pole 94,50
-e feed/feed/63 small-electric-pole 86,54
-e feed/feed/64 small-electric-pole 89,54
-e feed/feed/65 small-electric-pole 91,54
-e feed/feed/66 small-electric-pole 94,54
-e feed/feed/67 small-electric-pole 82,44
-e feed/feed/68 small-electric-pole 86,56
-e feed/feed/69 small-electric-pole 89,56
-e feed/feed/70 small-electric-pole 91,56
-e feed/feed/71 small-electric-pole 94,56
+e feed/head/line/1 transport-belt 82,26 E
+e feed/head/line/2 inserter 84,27
+e feed/head/line/3 transport-belt 84,28 S
+e feed/head/line/4 transport-belt 84,29 S
+e feed/head/line/5 transport-belt 84,30 S
+e feed/head/line/6 transport-belt 84,31 S
+e feed/head/line/7 transport-belt 84,32 E
+e feed/head/line/8 transport-belt 83,26 E
+e feed/head/line/9 transport-belt 84,26 E
+e feed/head/line/10 transport-belt 85,26 E
+e feed/head/line/11 transport-belt 86,26 E
+e feed/head/line/12 transport-belt 87,26 E
+e feed/head/line/13 transport-belt 88,26 E
+e feed/head/line/14 underground-belt 89,26 E ug=in
+e feed/head/line/15 underground-belt 91,26 E ug=out
+e feed/head/line/16 transport-belt 92,26 E
+e feed/head/line/17 transport-belt 93,26 E
+e feed/head/line/18 transport-belt 94,26 E
+e feed/head/line/19 inserter 96,27
+e feed/head/line/20 transport-belt 96,28 S
+e feed/head/line/21 transport-belt 96,29 S
+e feed/head/line/22 transport-belt 96,30 S
+e feed/head/line/23 transport-belt 96,31 S
+e feed/head/line/24 transport-belt 96,32 W
+e feed/head/line/25 transport-belt 95,26 E
+e feed/head/line/26 transport-belt 96,26 E
+e feed/head/line/27 transport-belt 90,32 W
+e feed/head/line/28 transport-belt 89,32 W
+e feed/head/line/29 transport-belt 88,32 W
+e feed/head/line/30 transport-belt 87,32 W
+e feed/head/line/31 transport-belt 86,32 W
+e feed/head/line/32 transport-belt 91,32 E
+e feed/head/line/33 transport-belt 92,32 E
+e feed/head/line/34 transport-belt 93,32 E
+e feed/head/line/35 transport-belt 94,32 E
+e feed/head/line/36 transport-belt 85,32 S
+e feed/head/line/37 transport-belt 85,33 S
+e feed/head/line/38 transport-belt 95,32 S
+e feed/head/line/39 transport-belt 95,33 S
+e feed/head/line/40 small-electric-pole 86,29
+e feed/head/line/41 small-electric-pole 94,29
+e feed/poles/1 small-electric-pole 86,34
+e feed/poles/2 small-electric-pole 89,34
+e feed/poles/3 small-electric-pole 91,34
+e feed/poles/4 small-electric-pole 94,34
+e feed/poles/5 small-electric-pole 86,38
+e feed/poles/6 small-electric-pole 89,38
+e feed/poles/7 small-electric-pole 91,38
+e feed/poles/8 small-electric-pole 94,38
+e feed/poles/9 small-electric-pole 86,42
+e feed/poles/10 small-electric-pole 89,42
+e feed/poles/11 small-electric-pole 91,42
+e feed/poles/12 small-electric-pole 94,42
+e feed/poles/13 small-electric-pole 86,46
+e feed/poles/14 small-electric-pole 89,46
+e feed/poles/15 small-electric-pole 91,46
+e feed/poles/16 small-electric-pole 94,46
+e feed/poles/17 small-electric-pole 86,50
+e feed/poles/18 small-electric-pole 89,50
+e feed/poles/19 small-electric-pole 91,50
+e feed/poles/20 small-electric-pole 94,50
+e feed/poles/21 small-electric-pole 86,54
+e feed/poles/22 small-electric-pole 89,54
+e feed/poles/23 small-electric-pole 91,54
+e feed/poles/24 small-electric-pole 94,54
+e feed/poles/25 small-electric-pole 82,44
+e feed/poles/26 small-electric-pole 86,56
+e feed/poles/27 small-electric-pole 89,56
+e feed/poles/28 small-electric-pole 91,56
+e feed/poles/29 small-electric-pole 94,56
 e lead/block/1 small-electric-pole 77,13
 e lead/block/2 small-electric-pole 77,15
 e reach/parts/1 small-electric-pole 79,21

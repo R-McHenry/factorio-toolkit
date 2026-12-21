@@ -16,13 +16,21 @@ def check(path='kilnway.plan'):
     _,_,sites,_=observe('kw_gear144')
     site=sites[-1][1]
     starter={(x,y):n for x,y,n in site}
+    # The 144-minute survey includes the old return belt above ground.
+    # Check the complete inherited footprint before using the new crossing.
+    from fk.api import read_reading
+    original=read_reading('history90_layout.json').layout
+    assert not any((39,61) in original.cells(cat,e) for e in original.entities.values())
+    assert starter.pop((39,61))=='transport-belt'
     stems={'kw_ordnance_plant','kw_ordnance_store','kw_ordnance_tools','kw_ordnance_west','kw_ordnance_east','kw_coalspur','kw_twintap','kw_localsteel',
            'kw_stocktap','kw_swarm','kw_coalbox','kw_reserve','kw_reclaim'}
     through='kw_steelstart.fkp' in plan
     if through:
         stems.remove('kw_coalbox')
         stems.add('kw_steelstart')
-    if 'kw_foundryarms_belt.fkp' in plan:
+    if 'kw_hatchery_boards.fkp' in plan:
+        stems.remove('kw_swarm')
+    elif 'kw_foundryarms_belt.fkp' in plan:
         stems.remove('kw_swarm')
         stems.update(('kw_foundryarms_loader','kw_foundryarms_belt'))
     merged='kw_stores_coal.fkp' in plan
@@ -38,9 +46,9 @@ def check(path='kilnway.plan'):
     for stem,a,b in placements:
         l=layout(stem)
         for e in l.entities.values():
-            # Open campaigns paste these two components inside the east district.
+            # The ore split moved both components from east iron to bulk.
             owner=stem
-            if stem=='kw_district_eastiron':
+            if stem in ('kw_district_eastiron','kw_district_bulk'):
                 component=e.key.split('/',1)[0]
                 owner={'localSteel':'kw_localsteel','backhaul':'kw_iron_return'}.get(component,stem)
             for x,y in l.cells(cat,e):
@@ -104,12 +112,15 @@ def check(path='kilnway.plan'):
     attrs=additions[44,50][3]
     assert attrs['use_filters']=='true' and json.loads(attrs['filters'])[0]['name']=='coal'
     for x in range(40,45):at((x,51),'transport-belt',12)
-    for y in (*range(51,59),*range(65,69)):at((39,y),'transport-belt',8)
-    for y,end in ((59,'in'),(64,'out')):
-        at((39,y),'underground-belt',8)
-        assert additions[39,y][3]['ug']==end
+    # Fuel takes the straight route. The later iron return tunnels underneath.
+    for y in range(51,69):at((39,y),'transport-belt',8)
     for x in range(36,40):at((x,69),'transport-belt',12)
-    assert occupied[39,61]=='kw_iron_return'
+    back=layout('kw_iron_return')
+    run={back.xy(e):e for e in back.entities.values()}
+    for x,end in ((40,'in'),(38,'out')):
+        assert occupied[x,61]=='kw_iron_return'
+        e=run[x,61]
+        assert e.name=='underground-belt' and back.dir(e)==12 and dict(e.attrs)['ug']==end
     at((35,69),'transport-belt')
     at((-17,64),'transport-belt')
     if through:

@@ -19,14 +19,13 @@ e spur/16 transport-belt 29,39
 e spur/17 transport-belt 29,38
 e spur/18 splitter 29,37
 e spur/19 transport-belt 28,36 W
-e spur/20 underground-belt 27,36 W ug=in
-e spur/21 underground-belt 25,36 W ug=out
-e spur/22 transport-belt 24,36 W
-e spur/23 transport-belt 23,36
-e spur/24 transport-belt 23,35 W
-e spur/25 transport-belt 22,35 W
-e spur/26 inserter 21,35 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
-e spur/27 inserter 23,34 S
-e spur/28 transport-belt 29,36
-e spur/29 transport-belt 29,35
-e spur/30 inserter 29,34 S
+e spur/20 transport-belt 27,36
+e spur/21 long-handed-inserter 25,36 E
+e spur/22 transport-belt 23,36
+e spur/23 transport-belt 23,35 W
+e spur/24 transport-belt 22,35 W
+e spur/25 inserter 21,35 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
+e spur/26 inserter 23,34 S
+e spur/27 transport-belt 29,36
+e spur/28 transport-belt 29,35
+e spur/29 inserter 29,34 S

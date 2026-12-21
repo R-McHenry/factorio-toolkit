@@ -1,0 +1,5 @@
+module PlateBuffer box (0,0) (0,1) {
+  tap = Literal<file="kw_boxstart_plate.ent"> @(0,0)
+  port iron: in iron-plate @(0,0,n)
+}
+starter = PlateBuffer @(13,38)

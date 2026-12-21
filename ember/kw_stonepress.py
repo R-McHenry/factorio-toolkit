@@ -8,7 +8,6 @@ from spine_build import Parts
 NAME='kw_stonepress'
 ORDERS="""[
   when done nearStone
-  at 96m
   stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
   wire @69,4 small-electric-pole @71,2 small-electric-pole copper
 ]

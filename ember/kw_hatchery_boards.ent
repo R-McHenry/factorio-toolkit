@@ -1,0 +1,53 @@
+small-electric-pole -2,-2
+small-electric-pole 1,2
+inserter -2,0 W
+inserter 1,4 E
+inserter 1,3 E
+inserter -1,2 S
+inserter 0,2 S
+long-handed-inserter 0,-2 S
+transport-belt 0,-4 N
+transport-belt 0,-5 E
+underground-belt 1,-5 E ug=in
+underground-belt 6,-5 E ug=out
+transport-belt 7,-5 E
+transport-belt 8,-5 E
+transport-belt 9,-5 E
+transport-belt 10,-5 E
+transport-belt 11,-5 E
+transport-belt 12,-5 E
+transport-belt 13,-5 E
+transport-belt 14,-5 E
+transport-belt 15,-5 E
+transport-belt 16,-5 E
+splitter 17,-4 E output_priority=left
+transport-belt 18,-4 S
+transport-belt 18,-3 S
+transport-belt 18,-2 S
+transport-belt 18,-1 S
+transport-belt 18,0 E
+transport-belt 19,0 E
+transport-belt 20,0 E
+transport-belt 21,0 E
+transport-belt 22,0 E
+transport-belt 23,0 E
+transport-belt 24,0 E
+transport-belt 25,0 E
+transport-belt 26,0 E
+transport-belt 27,0 E
+transport-belt 28,0 E
+transport-belt 29,0 E
+transport-belt 30,0 E
+transport-belt 31,0 E
+small-electric-pole 32,0
+long-handed-inserter 33,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":85,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+transport-belt 18,-5 N
+transport-belt 18,-6 N
+transport-belt 18,-7 N
+transport-belt 18,-8 N
+transport-belt 18,-9 N
+transport-belt 18,-10 N
+transport-belt 18,-11 N
+transport-belt 18,-12 E
+underground-belt 19,-12 E ug=in
+underground-belt 22,-12 E ug=out

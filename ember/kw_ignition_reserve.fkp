@@ -1,0 +1,15 @@
+fkp 3 kw_ignition_reserve
+inst backup literal origin 0,0 rot 0
+inst parts literal origin 0,0 rot 0
+net crude
+w crude red backup/cell_128_104 backup/cell_134_104
+w crude red backup/cell_134_104 backup/cell_140_104
+w crude red backup/cell_140_104 backup/cell_146_104
+w crude red backup/cell_146_104 backup/cell_150_104
+w crude red backup/cell_150_104 backup/cell_156_104
+e backup/cell_128_104 oil-refinery 128,104 recipe=basic-oil-processing circuit_condition='{"first_signal":{"type":"fluid","name":"crude-oil"},"comparator":">","constant":1800}' circuit_enabled=true set_recipe=false
+e backup/cell_134_104 oil-refinery 134,104 recipe=basic-oil-processing circuit_condition='{"first_signal":{"type":"fluid","name":"crude-oil"},"comparator":">","constant":1800}' circuit_enabled=true set_recipe=false
+e backup/cell_140_104 oil-refinery 140,104 recipe=basic-oil-processing circuit_condition='{"first_signal":{"type":"fluid","name":"crude-oil"},"comparator":">","constant":1800}' circuit_enabled=true set_recipe=false
+e backup/cell_146_104 oil-refinery 146,104 recipe=basic-oil-processing circuit_condition='{"first_signal":{"type":"fluid","name":"crude-oil"},"comparator":">","constant":1800}' circuit_enabled=true set_recipe=false
+e backup/cell_150_104 small-electric-pole 150,104
+e backup/cell_156_104 storage-tank 156,104

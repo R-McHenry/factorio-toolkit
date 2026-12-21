@@ -1,0 +1,39 @@
+fkp 3 kw_headwater_coal
+inst source module origin 51,26 rot 0 box -3,0,30,13
+inst source/tap literal origin 51,26 rot 0
+w 0 copper source/tap/32 source/tap/33
+w 0 copper source/tap/33 source/tap/34
+e source/tap/1 inserter 51,26 W
+e source/tap/2 transport-belt 52,26 E
+e source/tap/3 transport-belt 53,26 E
+e source/tap/4 transport-belt 54,26 E
+e source/tap/5 transport-belt 55,26 E
+e source/tap/6 transport-belt 56,26 E
+e source/tap/7 transport-belt 57,26 E
+e source/tap/8 transport-belt 58,26 E
+e source/tap/9 transport-belt 59,26 E
+e source/tap/10 transport-belt 60,26 E
+e source/tap/11 transport-belt 61,26 E
+e source/tap/12 transport-belt 62,26 E
+e source/tap/13 transport-belt 63,26 E
+e source/tap/14 transport-belt 64,26 E
+e source/tap/15 transport-belt 65,26 E
+e source/tap/16 transport-belt 66,26 E
+e source/tap/17 transport-belt 67,26 E
+e source/tap/18 transport-belt 68,26 E
+e source/tap/19 transport-belt 69,26 E
+e source/tap/20 transport-belt 70,26 E
+e source/tap/21 transport-belt 71,26 E
+e source/tap/22 transport-belt 72,26 E
+e source/tap/23 transport-belt 73,26 E
+e source/tap/24 transport-belt 74,26 E
+e source/tap/25 transport-belt 75,26 E
+e source/tap/26 transport-belt 76,26 E
+e source/tap/27 transport-belt 77,26 E
+e source/tap/28 transport-belt 78,26 E
+e source/tap/29 transport-belt 79,26 E
+e source/tap/30 transport-belt 80,26 E
+e source/tap/31 transport-belt 81,26 E
+e source/tap/32 small-electric-pole 48,39
+e source/tap/33 small-electric-pole 48,33
+e source/tap/34 small-electric-pole 52,28

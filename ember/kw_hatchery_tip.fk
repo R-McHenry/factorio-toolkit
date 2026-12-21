@@ -1,0 +1,5 @@
+module SharedIntake box (0,0) (0,0) {
+  belt = Literal<file="kw_hatchery_tip.ent"> @(0,0)
+  port boards: in electronic-circuit @(0,0,w)
+}
+intake = SharedIntake @(-28,-2)

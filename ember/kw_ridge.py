@@ -140,26 +140,36 @@ def survey(drills,cells):
                     assert (i,int(y)) not in cells,('terrain',i,y)
 
 
-def routes():
+def selected(plan_text):
+    source='kw_headwater_copper' if 'kw_headwater_copper.fkp' in plan_text else SOURCE
+    head='kw_headwater_mill' if 'kw_headwater_mill.fkp' in plan_text else 'kilnway_copper'
+    return (source,MORE,MILL),head
+
+
+def routes(plan_text=None):
     cat = Catalog.load()
-    plan_text = Path('kilnway.plan').read_text()
+    if plan_text is None:plan_text=Path('kilnway.plan').read_text()
+    sources,head=selected(plan_text)
+    for name in (*sources,head):
+        assert plan_text.count('paste '+name+'.fkp @0,0 ')==1,name
     occupied, belts, drills, bank, poles, loads, ports = {}, {}, {}, set(), set(), [], []
     for stem,a,b in set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',plan_text)):
-        if stem in (*JOINS,'cascademine','kw_north'): continue
+        if stem in (*sources,'cascademine','kw_north'): continue
         l=layout(stem)
         for e in l.entities.values():
             for i,j in l.cells(cat,e):
                 occupied[i+int(a),j+int(b)] = stem
     # Shared stamps stay in place. Check both old and new equipment here.
     own = {}
-    for stem in ('reachn1','reachn2','reachn3','kilnway_intake','kilnway_copper','sb_head',*JOINS):
+    arms={}
+    for stem in ('reachn1','reachn2','reachn3','kilnway_intake',head,'sb_head',*sources):
         l = layout(stem)
         for e in l.entities.values():
             q=l.xy(e)
             x,y=q
             d=l.dir(e) or 0
             foot=l.cells(cat,e)
-            if stem in JOINS:
+            if stem in sources:
                 for p in foot:
                     assert p not in occupied and p not in own,(p,occupied.get(p),own.get(p))
                     own[p]=stem
@@ -169,7 +179,15 @@ def routes():
             if e.name=='electric-mining-drill':
                 dx,dy=STEP[d]
                 drills[q]=x+2*dx,y+2*dy
-            if e.name=='steel-furnace' and stem in (MILL,'kilnway_copper'): bank.add(q)
+            if e.name=='inserter' and stem==head:
+                arms[q]=d
+                loads.append(foot)
+            if e.name in ('steel-furnace','stone-furnace') and stem in (MILL,head):
+                if stem=='kw_headwater_mill':
+                    assert e.name=='stone-furnace'
+                    assert f'upgrade @{x},{y} stone-furnace steel-furnace' in plan_text
+                else:assert e.name=='steel-furnace'
+                bank.add(q)
             if e.name in ('transport-belt','underground-belt','splitter'):
                 for p in foot:
                     assert p not in belts,p
@@ -215,10 +233,20 @@ def routes():
 
     path=set().union(*(walk(q,(105,31)) for q in drills.values()))
     assert belts[105,31]==belts[106,31]==('splitter',8,None)
+    if sources[0]=='kw_headwater_copper':
+        assert belts[30,-170]==('underground-belt',8,'in')
+        assert belts[30,-165]==('underground-belt',8,'out')
+        assert (30,-166) not in path and (30,-180) in path
     for x,ore,coal in ((100,105,98),(110,106,110)):
-        assert belts[coal-1,27]==('splitter',4,None)
         path |= walk((ore,32),(x,57))
-        path |= walk((coal,27),(x,57))
+        if head=='kw_headwater_mill':
+            tap=coal+1
+            assert belts[tap,26]==('transport-belt',4,None) and arms[tap,27]==0
+            path |= walk((tap,28),(x,57))
+            path.add((tap,26))
+        else:
+            assert belts[coal-1,27]==('splitter',4,None)
+            path |= walk((coal,27),(x,57))
     # Readings key splitters by their anchor. The right input of the
     # mine merger is part of (34,-203), not an independent placement.
     path.remove((35,-203))
@@ -230,21 +258,23 @@ def routes():
     for x,y in bank:
         assert x in (103,108)
         d=12 if x==103 else 4
-        s=layout('kilnway_copper' if y<=45 else MILL)
+        s=layout(head if y<=45 else MILL)
         arms={(s.xy(e),s.dir(e)) for e in s.entities.values() if e.name=='inserter'}
         for i in ((101,104) if x==103 else (106,109)):
             assert ((i,y),d) in arms,(i,y)
-    print('24 drills, 20 steel furnaces, both fuel feeds and bus outlet connected')
+    print('24 drills, 20 furnaces, both fuel feeds and bus outlet connected')
     return {q:belts[q][0] for q in path},drills,ports,bank
 
 
 def check():
     from foundry_numbers import bill
     from kw_cuscale import check as check_taps
-    path=routes()
-    check_taps(Path('kilnway.plan').read_text(),path[0])
+    plan_text=Path('kilnway.plan').read_text()
+    sources,head=selected(plan_text)
+    path=routes(plan_text)
+    check_taps(plan_text,path[0])
     before=Counter(e.name for stem in ('kw_north','cascademine') for e in layout(stem).entities.values())
-    after=Counter(e.name for stem in JOINS for e in layout(stem).entities.values())
+    after=Counter(e.name for stem in sources for e in layout(stem).entities.values())
     delta=bill(after)
     delta.subtract(bill(before))
     print('Orders',after)
@@ -254,8 +284,7 @@ def check():
 
 
 def report(record,path,drills,ports,bank):
-    # Use the same full survey as the two eastern iron mines. The old probe
-    # at (30,-180) is buried inside a tunnel on this route.
+    # Use the same full survey as the two eastern iron mines.
     from kw_materials import observe, progress
     _,metal,surveys,_=observe(record)
     tick,site=surveys[-1]
@@ -268,10 +297,18 @@ def report(record,path,drills,ports,bank):
         return site.get((*q,path[q]),{})
     pending={q:at(q).get('state','absent') for q in path}
     print(record, round(tick/3600,2),'minutes')
-    for stem in JOINS:
+    sources,_=selected(Path('kilnway.plan').read_text())
+    for stem in sources:
         print(stem,*progress(stem,site))
     print('Ports',states(ports,'roboport'),'Drills',states(drills,'electric-mining-drill'))
-    print('Furnaces',states(bank,'steel-furnace'))
+    active=Counter()
+    for q in bank:
+        part=next((v for n in ('steel-furnace','stone-furnace')
+                   if (v:=site.get((*q,n))) and v.get('state')=='standing'),None)
+        if part:active[part.get('doing') or 'standing']+=1
+        elif any((*q,n) in site for n in ('steel-furnace','stone-furnace')):active['ghost']+=1
+        else:active['absent']+=1
+    print('Furnaces',active)
     print('Belts',Counter(pending.values()),'first missing',
           sorted((q for q,state in pending.items() if state!='standing'),key=lambda q:q[1])[:12])
     for q in ((30,-201),(30,-46),(105,22),(105,48),(110,63)):

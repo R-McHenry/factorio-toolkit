@@ -1,0 +1,26 @@
+# Fire the first twelve copper furnaces with stone. Upgrade each pair on the running row.
+[
+  when built cuMill and research advanced-material-processing and made steel-furnace >= 36
+  when have steel-furnace >= 2
+  upgrade @103,35 stone-furnace steel-furnace
+  upgrade @108,35 stone-furnace steel-furnace
+  when have steel-furnace >= 2
+  upgrade @103,37 stone-furnace steel-furnace
+  upgrade @108,37 stone-furnace steel-furnace
+  when have steel-furnace >= 2
+  upgrade @103,39 stone-furnace steel-furnace
+  upgrade @108,39 stone-furnace steel-furnace
+  when have steel-furnace >= 2
+  upgrade @103,41 stone-furnace steel-furnace
+  upgrade @108,41 stone-furnace steel-furnace
+  when have steel-furnace >= 2
+  upgrade @103,43 stone-furnace steel-furnace
+  upgrade @108,43 stone-furnace steel-furnace
+  when have steel-furnace >= 2
+  upgrade @103,45 stone-furnace steel-furnace
+  upgrade @108,45 stone-furnace steel-furnace
+]
+[
+  when built coal and have fast-inserter >= 3
+  upgrade @51,26 inserter fast-inserter
+]

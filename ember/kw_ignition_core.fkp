@@ -1,0 +1,519 @@
+fkp 3 kw_ignition_core
+inst ignition literal origin 0,0 rot 0
+inst parts literal origin 0,0 rot 0
+net heavy
+net light
+w 0 copper ignition/cell_166_132 ignition/cell_169_138
+w 0 copper ignition/cell_166_132 ignition/cell_172_129
+w 0 copper ignition/cell_169_138 parts/152
+w 0 copper ignition/cell_172_129 ignition/cell_176_129
+w 0 copper ignition/cell_174_167 ignition/cell_177_162
+w 0 copper ignition/cell_174_167 ignition/cell_177_170
+w 0 copper ignition/cell_176_129 ignition/cell_179_133
+w 0 copper ignition/cell_177_162 parts/11
+w 0 copper ignition/cell_177_170 ignition/cell_184_170
+w 0 copper ignition/cell_179_133 ignition/cell_183_133
+w 0 copper ignition/cell_183_133 ignition/cell_187_133
+w 0 copper ignition/cell_187_133 ignition/cell_191_133
+w 0 copper ignition/cell_191_133 ignition/cell_195_138
+w 0 copper ignition/cell_195_138 ignition/cell_195_141
+w 0 copper parts/11 parts/12
+w 0 copper parts/11 parts/23
+w 0 copper parts/23 parts/24
+w 0 copper parts/23 parts/35
+w 0 copper parts/35 parts/36
+w heavy red ignition/cell_161_140 ignition/cell_166_135
+w heavy red ignition/cell_161_140 ignition/cell_167_145
+w light red ignition/cell_177_135 ignition/cell_180_127
+w light red ignition/cell_177_135 ignition/cell_181_135
+w light red ignition/cell_181_135 ignition/cell_185_135
+w light red ignition/cell_185_135 ignition/cell_189_135
+w light red ignition/cell_189_135 ignition/cell_193_135
+e ignition/cell_160_166 pipe-to-ground 160,166
+e ignition/cell_160_176 pipe-to-ground 160,176 S
+e ignition/cell_160_177 pipe 160,177
+e ignition/cell_161_140 storage-tank 161,140
+e ignition/cell_161_177 pipe 161,177
+e ignition/cell_162_131 pipe 162,131
+e ignition/cell_162_132 pipe 162,132
+e ignition/cell_162_177 pipe 162,177
+e ignition/cell_163_131 pipe-to-ground 163,131 W
+e ignition/cell_163_132 pipe 163,132
+e ignition/cell_163_133 pipe 163,133
+e ignition/cell_163_134 pipe 163,134
+e ignition/cell_163_135 pipe 163,135
+e ignition/cell_163_136 pipe 163,136
+e ignition/cell_163_137 pipe 163,137
+e ignition/cell_163_138 pipe 163,138
+e ignition/cell_163_139 pipe 163,139
+e ignition/cell_163_140 pipe 163,140
+e ignition/cell_163_141 pipe 163,141
+e ignition/cell_163_142 pipe-to-ground 163,142
+e ignition/cell_163_152 pipe-to-ground 163,152 S
+e ignition/cell_163_153 pipe-to-ground 163,153
+e ignition/cell_163_163 pipe-to-ground 163,163 S
+e ignition/cell_163_164 pipe 163,164
+e ignition/cell_163_165 pipe 163,165
+e ignition/cell_163_177 pipe 163,177
+e ignition/cell_164_127 pipe 164,127
+e ignition/cell_164_128 pipe 164,128
+e ignition/cell_164_129 pipe 164,129
+e ignition/cell_164_130 pipe 164,130
+e ignition/cell_164_131 pipe 164,131
+e ignition/cell_164_132 pipe-to-ground 164,132
+e ignition/cell_164_141 pipe 164,141
+e ignition/cell_164_142 pipe-to-ground 164,142 S
+e ignition/cell_164_143 pipe 164,143
+e ignition/cell_164_165 pipe 164,165
+e ignition/cell_164_177 pipe 164,177
+e ignition/cell_165_127 pipe 165,127
+e ignition/cell_165_131 pipe 165,131
+e ignition/cell_165_132 pipe 165,132
+e ignition/cell_165_133 pipe 165,133
+e ignition/cell_165_141 pipe 165,141
+e ignition/cell_165_165 pipe 165,165
+e ignition/cell_165_177 pipe 165,177
+e ignition/cell_166_127 pipe 166,127
+e ignition/cell_166_132 small-electric-pole 166,132
+e ignition/cell_166_135 chemical-plant 166,135 recipe=heavy-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"heavy-oil"},"comparator":">","constant":500}' circuit_enabled=true set_recipe=false
+e ignition/cell_166_141 pipe 166,141
+e ignition/cell_166_165 pipe 166,165
+e ignition/cell_166_177 pipe 166,177
+e ignition/cell_167_127 pipe 167,127
+e ignition/cell_167_131 pipe-to-ground 167,131 E
+e ignition/cell_167_132 pipe 167,132
+e ignition/cell_167_133 pipe 167,133
+e ignition/cell_167_137 pipe 167,137
+e ignition/cell_167_141 pipe 167,141
+e ignition/cell_167_145 chemical-plant 167,145 recipe=heavy-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"heavy-oil"},"comparator":">","constant":500}' circuit_enabled=true set_recipe=false
+e ignition/cell_167_165 pipe 167,165
+e ignition/cell_167_177 pipe 167,177
+e ignition/cell_168_127 pipe 168,127
+e ignition/cell_168_131 pipe 168,131
+e ignition/cell_168_132 pipe 168,132
+e ignition/cell_168_137 pipe 168,137
+e ignition/cell_168_141 pipe 168,141
+e ignition/cell_168_142 pipe 168,142
+e ignition/cell_168_165 pipe 168,165
+e ignition/cell_168_177 pipe 168,177
+e ignition/cell_169_127 pipe 169,127
+e ignition/cell_169_137 pipe 169,137
+e ignition/cell_169_138 small-electric-pole 169,138
+e ignition/cell_169_165 pipe 169,165
+e ignition/cell_169_177 pipe 169,177
+e ignition/cell_170_127 pipe 170,127
+e ignition/cell_170_129 pipe 170,129
+e ignition/cell_170_130 pipe 170,130
+e ignition/cell_170_131 pipe 170,131
+e ignition/cell_170_132 pipe 170,132
+e ignition/cell_170_133 pipe 170,133
+e ignition/cell_170_134 pipe 170,134
+e ignition/cell_170_135 pipe 170,135
+e ignition/cell_170_136 pipe 170,136
+e ignition/cell_170_137 pipe 170,137
+e ignition/cell_170_138 pipe-to-ground 170,138
+e ignition/cell_170_148 pipe-to-ground 170,148 S
+e ignition/cell_170_165 pipe 170,165
+e ignition/cell_170_177 pipe 170,177
+e ignition/cell_171_126 pipe 171,126
+e ignition/cell_171_127 pipe 171,127
+e ignition/cell_171_129 pipe-to-ground 171,129 W
+e ignition/cell_171_165 pipe 171,165
+e ignition/cell_171_177 pipe 171,177
+e ignition/cell_172_126 pipe 172,126
+e ignition/cell_172_129 small-electric-pole 172,129
+e ignition/cell_172_165 pipe 172,165
+e ignition/cell_172_177 pipe 172,177
+e ignition/cell_173_126 pipe 173,126
+e ignition/cell_173_129 pipe-to-ground 173,129 E
+e ignition/cell_173_165 pipe 173,165
+e ignition/cell_173_177 pipe 173,177
+e ignition/cell_174_126 pipe 174,126
+e ignition/cell_174_129 pipe 174,129
+e ignition/cell_174_130 pipe 174,130
+e ignition/cell_174_165 pipe 174,165
+e ignition/cell_174_167 small-electric-pole 174,167
+e ignition/cell_174_177 pipe 174,177
+e ignition/cell_175_126 pipe 175,126
+e ignition/cell_175_130 pipe 175,130
+e ignition/cell_175_165 pipe 175,165
+e ignition/cell_175_177 pipe 175,177
+e ignition/cell_176_126 pipe 176,126
+e ignition/cell_176_127 pipe 176,127
+e ignition/cell_176_128 pipe-to-ground 176,128
+e ignition/cell_176_129 small-electric-pole 176,129
+e ignition/cell_176_130 pipe 176,130
+e ignition/cell_176_131 pipe-to-ground 176,131 S
+e ignition/cell_176_132 pipe 176,132
+e ignition/cell_176_133 pipe 176,133
+e ignition/cell_176_137 pipe 176,137
+e ignition/cell_176_165 pipe 176,165
+e ignition/cell_176_166 pipe-to-ground 176,166
+e ignition/cell_176_170 pipe-to-ground 176,170 S
+e ignition/cell_176_177 pipe 176,177
+e ignition/cell_177_130 pipe 177,130
+e ignition/cell_177_132 pipe 177,132
+e ignition/cell_177_135 chemical-plant 177,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e ignition/cell_177_137 pipe 177,137
+e ignition/cell_177_162 small-electric-pole 177,162
+e ignition/cell_177_165 pipe 177,165
+e ignition/cell_177_170 small-electric-pole 177,170
+e ignition/cell_177_176 pipe-to-ground 177,176
+e ignition/cell_177_177 pipe 177,177
+e ignition/cell_177_178 pipe-to-ground 177,178 S
+e ignition/cell_177_179 pipe 177,179
+e ignition/cell_178_130 pipe 178,130
+e ignition/cell_178_131 pipe-to-ground 178,131
+e ignition/cell_178_132 pipe 178,132
+e ignition/cell_178_133 pipe-to-ground 178,133 S
+e ignition/cell_178_137 pipe 178,137
+e ignition/cell_178_165 pipe 178,165
+e ignition/cell_178_169 pipe 178,169
+e ignition/cell_178_170 pipe 178,170
+e ignition/cell_178_173 oil-refinery 178,173 recipe=advanced-oil-processing
+e ignition/cell_178_177 pipe 178,177
+e ignition/cell_178_179 pipe 178,179
+e ignition/cell_179_129 pipe 179,129
+e ignition/cell_179_130 pipe 179,130
+e ignition/cell_179_132 pipe 179,132
+e ignition/cell_179_133 small-electric-pole 179,133
+e ignition/cell_179_137 pipe 179,137
+e ignition/cell_179_165 pipe 179,165
+e ignition/cell_179_169 pipe 179,169
+e ignition/cell_179_176 pipe 179,176
+e ignition/cell_179_177 pipe 179,177
+e ignition/cell_179_179 pipe 179,179
+e ignition/cell_180_127 storage-tank 180,127 E
+e ignition/cell_180_130 pipe 180,130
+e ignition/cell_180_132 pipe 180,132
+e ignition/cell_180_133 pipe 180,133
+e ignition/cell_180_137 pipe 180,137
+e ignition/cell_180_165 pipe 180,165
+e ignition/cell_180_167 pipe 180,167
+e ignition/cell_180_168 pipe-to-ground 180,168
+e ignition/cell_180_169 pipe 180,169
+e ignition/cell_180_170 pipe-to-ground 180,170 S
+e ignition/cell_180_177 pipe 180,177
+e ignition/cell_180_179 pipe 180,179
+e ignition/cell_181_130 pipe 181,130
+e ignition/cell_181_132 pipe 181,132
+e ignition/cell_181_135 chemical-plant 181,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e ignition/cell_181_137 pipe 181,137
+e ignition/cell_181_165 pipe 181,165
+e ignition/cell_181_167 pipe 181,167
+e ignition/cell_181_169 pipe 181,169
+e ignition/cell_181_177 pipe 181,177
+e ignition/cell_181_179 pipe 181,179
+e ignition/cell_182_130 pipe 182,130
+e ignition/cell_182_131 pipe-to-ground 182,131
+e ignition/cell_182_132 pipe 182,132
+e ignition/cell_182_133 pipe-to-ground 182,133 S
+e ignition/cell_182_137 pipe 182,137
+e ignition/cell_182_165 pipe 182,165
+e ignition/cell_182_167 pipe 182,167
+e ignition/cell_182_169 pipe 182,169
+e ignition/cell_182_177 pipe 182,177
+e ignition/cell_182_179 pipe 182,179
+e ignition/cell_183_130 pipe 183,130
+e ignition/cell_183_132 pipe 183,132
+e ignition/cell_183_133 small-electric-pole 183,133
+e ignition/cell_183_137 pipe 183,137
+e ignition/cell_183_165 pipe 183,165
+e ignition/cell_183_166 pipe-to-ground 183,166
+e ignition/cell_183_167 pipe 183,167
+e ignition/cell_183_169 pipe 183,169
+e ignition/cell_183_170 pipe-to-ground 183,170 S
+e ignition/cell_183_177 pipe 183,177
+e ignition/cell_183_179 pipe 183,179
+e ignition/cell_184_130 pipe 184,130
+e ignition/cell_184_132 pipe 184,132
+e ignition/cell_184_133 pipe 184,133
+e ignition/cell_184_137 pipe 184,137
+e ignition/cell_184_167 pipe 184,167
+e ignition/cell_184_169 pipe 184,169
+e ignition/cell_184_170 small-electric-pole 184,170
+e ignition/cell_184_176 pipe-to-ground 184,176
+e ignition/cell_184_177 pipe 184,177
+e ignition/cell_184_178 pipe-to-ground 184,178 S
+e ignition/cell_184_179 pipe 184,179
+e ignition/cell_185_130 pipe 185,130
+e ignition/cell_185_132 pipe 185,132
+e ignition/cell_185_135 chemical-plant 185,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e ignition/cell_185_137 pipe 185,137
+e ignition/cell_185_167 pipe 185,167
+e ignition/cell_185_169 pipe 185,169
+e ignition/cell_185_170 pipe 185,170
+e ignition/cell_185_173 oil-refinery 185,173 recipe=advanced-oil-processing
+e ignition/cell_185_177 pipe 185,177
+e ignition/cell_185_179 pipe 185,179
+e ignition/cell_186_130 pipe 186,130
+e ignition/cell_186_131 pipe-to-ground 186,131
+e ignition/cell_186_132 pipe 186,132
+e ignition/cell_186_133 pipe-to-ground 186,133 S
+e ignition/cell_186_137 pipe 186,137
+e ignition/cell_186_167 pipe 186,167
+e ignition/cell_186_169 pipe 186,169
+e ignition/cell_186_176 pipe 186,176
+e ignition/cell_186_177 pipe 186,177
+e ignition/cell_186_179 pipe 186,179
+e ignition/cell_187_130 pipe 187,130
+e ignition/cell_187_132 pipe 187,132
+e ignition/cell_187_133 small-electric-pole 187,133
+e ignition/cell_187_137 pipe 187,137
+e ignition/cell_187_167 pipe 187,167
+e ignition/cell_187_168 pipe-to-ground 187,168
+e ignition/cell_187_169 pipe 187,169
+e ignition/cell_187_170 pipe-to-ground 187,170 S
+e ignition/cell_187_179 pipe 187,179
+e ignition/cell_188_130 pipe 188,130
+e ignition/cell_188_132 pipe 188,132
+e ignition/cell_188_133 pipe 188,133
+e ignition/cell_188_137 pipe 188,137
+e ignition/cell_188_143 pipe-to-ground 188,143 W
+e ignition/cell_188_167 pipe 188,167
+e ignition/cell_188_169 pipe 188,169
+e ignition/cell_188_179 pipe 188,179
+e ignition/cell_189_130 pipe 189,130
+e ignition/cell_189_132 pipe 189,132
+e ignition/cell_189_135 chemical-plant 189,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e ignition/cell_189_137 pipe 189,137
+e ignition/cell_189_161 pipe 189,161
+e ignition/cell_189_167 pipe 189,167
+e ignition/cell_189_169 pipe 189,169
+e ignition/cell_189_179 pipe 189,179
+e ignition/cell_190_130 pipe 190,130
+e ignition/cell_190_131 pipe-to-ground 190,131
+e ignition/cell_190_132 pipe 190,132
+e ignition/cell_190_133 pipe-to-ground 190,133 S
+e ignition/cell_190_137 pipe 190,137
+e ignition/cell_190_161 pipe 190,161
+e ignition/cell_190_167 pipe 190,167
+e ignition/cell_190_169 pipe 190,169
+e ignition/cell_190_179 pipe 190,179
+e ignition/cell_191_130 pipe 191,130
+e ignition/cell_191_132 pipe 191,132
+e ignition/cell_191_133 small-electric-pole 191,133
+e ignition/cell_191_137 pipe 191,137
+e ignition/cell_191_161 pipe 191,161
+e ignition/cell_191_167 pipe 191,167
+e ignition/cell_191_169 pipe 191,169
+e ignition/cell_191_179 pipe 191,179
+e ignition/cell_192_130 pipe 192,130
+e ignition/cell_192_132 pipe 192,132
+e ignition/cell_192_133 pipe 192,133
+e ignition/cell_192_137 pipe 192,137
+e ignition/cell_192_149 pipe 192,149
+e ignition/cell_192_150 pipe-to-ground 192,150
+e ignition/cell_192_159 pipe-to-ground 192,159 S
+e ignition/cell_192_160 pipe-to-ground 192,160
+e ignition/cell_192_161 pipe 192,161
+e ignition/cell_192_167 pipe 192,167
+e ignition/cell_192_168 pipe-to-ground 192,168 S
+e ignition/cell_192_169 pipe 192,169
+e ignition/cell_192_179 pipe 192,179
+e ignition/cell_193_130 pipe 193,130
+e ignition/cell_193_135 chemical-plant 193,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e ignition/cell_193_137 pipe 193,137
+e ignition/cell_193_138 pipe-to-ground 193,138
+e ignition/cell_193_145 pipe-to-ground 193,145 S
+e ignition/cell_193_161 pipe 193,161
+e ignition/cell_193_167 pipe 193,167
+e ignition/cell_193_179 pipe 193,179
+e ignition/cell_194_130 pipe 194,130
+e ignition/cell_194_131 pipe-to-ground 194,131
+e ignition/cell_194_133 pipe-to-ground 194,133 S
+e ignition/cell_194_147 pipe-to-ground 194,147
+e ignition/cell_194_156 pipe-to-ground 194,156 S
+e ignition/cell_194_157 pipe-to-ground 194,157
+e ignition/cell_194_161 pipe 194,161
+e ignition/cell_194_166 pipe-to-ground 194,166 S
+e ignition/cell_194_167 pipe 194,167
+e ignition/cell_194_179 pipe 194,179
+e ignition/cell_195_138 small-electric-pole 195,138
+e ignition/cell_195_141 small-electric-pole 195,141
+e ignition/cell_195_143 pipe-to-ground 195,143 E
+e ignition/cell_195_161 pipe 195,161
+e ignition/cell_195_179 pipe 195,179
+e ignition/cell_196_143 pipe 196,143
+e ignition/cell_196_161 pipe 196,161
+e ignition/cell_196_162 pipe-to-ground 196,162
+e ignition/cell_196_170 pipe-to-ground 196,170 S
+e ignition/cell_196_171 pipe-to-ground 196,171
+e ignition/cell_196_178 pipe-to-ground 196,178 S
+e ignition/cell_196_179 pipe 196,179
+e ignition/cell_197_141 chemical-plant 197,141 S recipe=lubricant
+e ignition/cell_198_128 pipe 198,128
+e ignition/cell_198_129 pipe-to-ground 198,129
+e ignition/cell_198_138 pipe-to-ground 198,138 S
+e ignition/cell_198_139 pipe 198,139
+e ignition/cell_199_128 pipe 199,128
+e ignition/cell_200_128 pipe 200,128
+e ignition/cell_201_127 pipe 201,127
+e ignition/cell_201_128 pipe 201,128
+e parts/1 oil-refinery 175,154 recipe=advanced-oil-processing
+e parts/2 pipe-to-ground 173,151 S
+e parts/3 pipe-to-ground 173,144
+e parts/4 pipe-to-ground 177,151 S
+e parts/5 pipe-to-ground 177,147
+e parts/6 pipe 175,151
+e parts/7 pipe 175,150
+e parts/8 pipe-to-ground 174,157
+e parts/9 pipe-to-ground 174,160 S
+e parts/10 pipe 176,157
+e parts/11 small-electric-pole 175,157
+e parts/12 small-electric-pole 174,151
+e parts/13 oil-refinery 182,154 recipe=advanced-oil-processing
+e parts/14 pipe-to-ground 180,151 S
+e parts/15 pipe-to-ground 180,144
+e parts/16 pipe-to-ground 184,151 S
+e parts/17 pipe-to-ground 184,147
+e parts/18 pipe 182,151
+e parts/19 pipe 182,150
+e parts/20 pipe-to-ground 181,157
+e parts/21 pipe-to-ground 181,160 S
+e parts/22 pipe 183,157
+e parts/23 small-electric-pole 182,157
+e parts/24 small-electric-pole 181,151
+e parts/25 oil-refinery 189,154 recipe=advanced-oil-processing
+e parts/26 pipe-to-ground 187,151 S
+e parts/27 pipe-to-ground 187,144
+e parts/28 pipe-to-ground 191,151 S
+e parts/29 pipe-to-ground 191,147
+e parts/30 pipe 189,151
+e parts/31 pipe 189,150
+e parts/32 pipe-to-ground 188,157
+e parts/33 pipe-to-ground 188,160 S
+e parts/34 pipe 190,157
+e parts/35 small-electric-pole 189,157
+e parts/36 small-electric-pole 188,151
+e parts/37 pipe 168,143
+e parts/38 pipe 169,143
+e parts/39 pipe 170,143
+e parts/40 pipe 171,143
+e parts/41 pipe 172,143
+e parts/42 pipe 173,143
+e parts/43 pipe 174,143
+e parts/44 pipe 175,143
+e parts/45 pipe 176,143
+e parts/46 pipe 177,143
+e parts/47 pipe 178,143
+e parts/48 pipe 179,143
+e parts/49 pipe 180,143
+e parts/50 pipe 181,143
+e parts/51 pipe 182,143
+e parts/52 pipe 183,143
+e parts/53 pipe 184,143
+e parts/54 pipe 185,143
+e parts/55 pipe 186,143
+e parts/56 pipe 187,143
+e parts/57 pipe 177,146
+e parts/58 pipe 178,146
+e parts/59 pipe 179,146
+e parts/60 pipe 180,146
+e parts/61 pipe 181,146
+e parts/62 pipe 182,146
+e parts/63 pipe 183,146
+e parts/64 pipe 184,146
+e parts/65 pipe 185,146
+e parts/66 pipe 186,146
+e parts/67 pipe 187,146
+e parts/68 pipe 188,146
+e parts/69 pipe 189,146
+e parts/70 pipe 190,146
+e parts/71 pipe 191,146
+e parts/72 pipe 192,146
+e parts/73 pipe 193,146
+e parts/74 pipe 194,146
+e parts/75 pipe 195,146
+e parts/76 pipe 168,149
+e parts/77 pipe 169,149
+e parts/78 pipe 170,149
+e parts/79 pipe 171,149
+e parts/80 pipe 172,149
+e parts/81 pipe 173,149
+e parts/82 pipe 174,149
+e parts/83 pipe 175,149
+e parts/84 pipe 176,149
+e parts/85 pipe 177,149
+e parts/86 pipe 178,149
+e parts/87 pipe 179,149
+e parts/88 pipe 180,149
+e parts/89 pipe 181,149
+e parts/90 pipe 182,149
+e parts/91 pipe 183,149
+e parts/92 pipe 184,149
+e parts/93 pipe 185,149
+e parts/94 pipe 186,149
+e parts/95 pipe 187,149
+e parts/96 pipe 188,149
+e parts/97 pipe 189,149
+e parts/98 pipe 190,149
+e parts/99 pipe 191,149
+e parts/100 pipe 160,158
+e parts/101 pipe 161,158
+e parts/102 pipe 162,158
+e parts/103 pipe 163,158
+e parts/104 pipe 164,158
+e parts/105 pipe 165,158
+e parts/106 pipe 166,158
+e parts/107 pipe 167,158
+e parts/108 pipe 168,158
+e parts/109 pipe 174,158
+e parts/110 pipe 175,158
+e parts/111 pipe 176,158
+e parts/112 pipe 177,158
+e parts/113 pipe 178,158
+e parts/114 pipe 179,158
+e parts/115 pipe 180,158
+e parts/116 pipe 181,158
+e parts/117 pipe 182,158
+e parts/118 pipe 183,158
+e parts/119 pipe 184,158
+e parts/120 pipe 185,158
+e parts/121 pipe 186,158
+e parts/122 pipe 187,158
+e parts/123 pipe 188,158
+e parts/124 pipe 189,158
+e parts/125 pipe 190,158
+e parts/126 pipe 166,161
+e parts/127 pipe 167,161
+e parts/128 pipe 168,161
+e parts/129 pipe 169,161
+e parts/130 pipe 170,161
+e parts/131 pipe 171,161
+e parts/132 pipe 172,161
+e parts/133 pipe 173,161
+e parts/134 pipe 174,161
+e parts/135 pipe 175,161
+e parts/136 pipe 176,161
+e parts/137 pipe 177,161
+e parts/138 pipe 178,161
+e parts/139 pipe 179,161
+e parts/140 pipe 180,161
+e parts/141 pipe 181,161
+e parts/142 pipe 182,161
+e parts/143 pipe 183,161
+e parts/144 pipe 184,161
+e parts/145 pipe 185,161
+e parts/146 pipe 186,161
+e parts/147 pipe 187,161
+e parts/148 pipe 188,161
+e parts/149 pipe-to-ground 169,158 W
+e parts/150 pipe-to-ground 173,158 E
+e parts/152 small-electric-pole 169,145
+e parts/153 pipe 168,147
+e parts/154 pipe 168,148
+e parts/155 pipe 166,143
+e parts/156 pipe 165,143
+e parts/157 pipe-to-ground 165,144
+e parts/158 pipe-to-ground 165,153 S
+e parts/159 pipe-to-ground 165,154
+e parts/160 pipe-to-ground 165,160 S
+e parts/161 pipe 165,161
+e parts/162 pipe 160,159
+e parts/163 pipe 160,160
+e parts/164 pipe 160,161
+e parts/165 pipe 160,162
+e parts/166 pipe 160,163
+e parts/167 pipe 160,164
+e parts/168 pipe 160,165

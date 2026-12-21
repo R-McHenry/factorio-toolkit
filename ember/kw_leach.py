@@ -96,7 +96,9 @@ def verify_fluids(cat, layouts):
     """Build both pressure segments from measured FK fluid box contacts."""
     normal, buried, neighbours = {}, {}, defaultdict(set)
     boxes = {}
-    for name in ('kw_framefeed','kw_chipacid','kw_processors','kw_propellant', LINE, MINE):
+    feed=('kw_framefeed','kw_chipacid','kw_processors','kw_propellant', LINE, MINE)
+    oil=tuple(stem for stem in layouts if stem.startswith('kw_ignition_') or stem in ('kw_flightpath_hoses','kw_air12'))
+    for name in feed+oil:
         lay = layouts[name]
         for entity in lay.entities.values():
             kind, pos = entity.name, lay.xy(entity)
@@ -136,6 +138,17 @@ def verify_fluids(cat, layouts):
     assert ((207,84),1) in west
     assert all(((270,y),1) in west for y in range(71,92,4))
     assert all(((x,y),1) in east for x in range(422,435,3) for y in range(102,115,4))
+    if 'kw_ignition_core' in layouts:
+        def circuit(pos,fluid):
+            key=next(k for k,v in boxes.items() if k[0]==pos and v[1].fluid==fluid)
+            group=component(key)
+            assert not group.intersection(west|east)
+            assert {boxes[t][1].fluid for t in group} <= {None,fluid}
+            return {p for p,n in group}
+        light=circuit((175,154),'light-oil')
+        assert {(x,y) for x in (282,288) for y in (72,76,80,84,89,93)} <= light
+        assert {(207,y) for y in range(130,146,3)} <= circuit((197,141),'lubricant')
+        print('New lubricant and light-oil runs stay isolated from both acid segments.')
     for segment in (west,east):
         assert {boxes[k][1].fluid for k in segment} <= {None,'sulfuric-acid'}
         assert all(pos[0] != 285 for pos,_ in segment), 'Crossed into the propellant header'
@@ -186,6 +199,11 @@ def check():
         'kw_framefeed','kw_chipacid','kw_processors','kw_propellant','kw_ridgeway',
         'kw_isotopes',CELLS,'sb_mid_fluid_handling','sb_mid_steel_processing',
         'sb_mid_uranium_processing','kw_cases_core', LINE, MINE)}
+    source=Path('kilnway.plan').read_text(encoding='utf8')
+    if 'kw_ignition_core.fkp' in source:
+        for stem in ('kw_ignition_core','kw_ignition_basic','kw_ignition_reserve','kw_flightpath_hoses','kw_air12'):
+            assert stem+'.fkp' in source
+            layouts[stem]=read_layout(stem+'.fkp')
     verify_fluids(cat,layouts)
     # Compare all positions with the proven mine geometry except the old
     # barrel station, tank and its short inlet pipe.

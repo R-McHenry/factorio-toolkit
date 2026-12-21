@@ -10,7 +10,7 @@ from pathlib import Path
 import json
 import re
 
-from fk.api import Catalog, read_layout
+from fk.api import Catalog, read_layout, read_reading
 from fk.planner import plan as parser
 
 cat = Catalog.load()
@@ -25,7 +25,7 @@ def put(where, center, info, cells):
         if where != 'standing':
             if q in overlays and (where.startswith('kw_scholar') or overlays[q].startswith('kw_scholar')):
                 problems.append(('overlap', q, overlays[q], where))
-            if where.startswith('kw_scholar') and q in foot and q not in ((12,35), (13,35), (14,35)):
+            if where.startswith('kw_scholar') and q in foot:
                 problems.append(('standing overlap', q, where, props[foot[q]]))
             overlays[q] = where
         foot[q] = center
@@ -169,7 +169,17 @@ for start in [*west,(23,-14),(39,-19),(47,-19)]:
     route(start,starter)
 for start in starter:
     route(start,[(16,-4)] if start[0]<46 else [(16,2)])
-route((13,37),[(12,31)])
+# Compare the unbroken starter gear lane to the authoritative 90m footprint.
+opening=read_reading('history90_layout.json').layout
+initial={opening.xy(e):e for e in opening.entities.values()}
+for x in range(4,18):
+    q=(x,35)
+    assert q not in overlays and initial[q].name=='transport-belt'
+    assert opening.dir(initial[q])==(4 if x<17 else 0)
+for x in (11,13):
+    assert props[x,29][:2]==('inserter',0)
+    route((x,28),[(12,31)])
+assert 'cogsClear:' not in plan
 route((12,31),[(20,32)])
 route((20,32),green)
 for start in green:

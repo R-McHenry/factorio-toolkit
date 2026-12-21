@@ -116,6 +116,9 @@ def check(plan=None):
     stems={PREFIX+tag for tag in (*REPLACE.values(),'back','cross')}
     sites=re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',plan)
     for name in stems: assert sites.count((name,'0','0'))==1,name
+    feed = 'kw_headwater_iron' if 'kw_headwater_iron.fkp' in plan else 'kw_firsthead'
+    fuel = 'kw_headwater_coal' if 'kw_headwater_coal.fkp' in plan else 'sb_coal'
+    for name in (feed,fuel):assert sites.count((name,'0','0'))==1,name
     old,own,ports,loads,poles={}, {}, {}, {}, set()
     mine,allstamps={},{}
     live=read_reading('history90_layout.json').layout
@@ -135,7 +138,7 @@ def check(plan=None):
             target=own if stem in stems else old
             for q in foot:
                 target[q]=stem,e.name
-                if stem in stems or stem in ('sb_coal','kw_firsthead','sb_head','kw_orepair','gt_entry',
+                if stem in stems or stem in (fuel,feed,'sb_head','kw_orepair','gt_entry',
                         'gt_spur','sb_ironbin','kw_stocktap','kw_iron_return','kw_eastcap_rest'):
                     mine[q]=e.name,l.dir(e) or 0,dict(e.attrs).get('ug')
     conflict=old.keys() & own.keys()
@@ -150,6 +153,14 @@ def check(plan=None):
     # Grow the electric graph with each port. A future port cannot unlock
     # any of its own prerequisite poles. Use only ordered copper wires.
     links=defaultdict(set)
+    # The fuel tap poles are tied inside the FK head instead of by plan wires.
+    l=allstamps[feed]
+    for w in l.wires:
+        if w.colour=='copper':
+            a,b=l.xy(l.entities[w.a]),l.xy(l.entities[w.b])
+            assert a in poles and b in poles and math.dist(a,b)<=7.5,(a,b)
+            links[a].add(b)
+            links[b].add(a)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) [a-z]+-electric-pole @(-?\d+),(-?\d+) [a-z]+-electric-pole copper',plan):
         i,j=(int(a),int(b)),(int(c),int(d))
         if i in poles and j in poles and math.dist(i,j)<=7.5:
@@ -190,20 +201,32 @@ def check(plan=None):
         for row in lines(name):
             if not row.startswith('roboport '): assert row in lines(PREFIX+REPLACE[name])
     stages={k:allstamps['kw_eastcap_rest' if k=='rest' else PREFIX+k] for k in ('trunk','lead','rest')}
-    for full in (False,True): drill_test(stages,full)
+    for full in (False,True): drill_test(stages,full,head=feed)
     assert not any(e.name=='underground-belt' for l in stages.values() for e in l.entities.values())
     def expect(point,name,d=0,ug=None):
         assert mine.get(point)==(name,d,ug),(point,mine.get(point),name,d,ug)
     assert old[50,26]==('starter','transport-belt')
-    expect((51,26),'fast-inserter',12)
+    if fuel=='kw_headwater_coal':
+        expect((51,26),'inserter',12)
+        assert 'upgrade @51,26 inserter fast-inserter' in plan
+    else:
+        expect((51,26),'fast-inserter',12)
     for x in range(52,82): expect((x,26),'transport-belt',4)
-    for x in (82,94): expect((x,26),'splitter',4)
+    taps=feed=='kw_headwater_iron'
+    for x in (82,94): expect((x,26),'transport-belt' if taps else 'splitter',4)
     for x in (83,84,85,86,87,88,92,93): expect((x,26),'transport-belt',4)
     expect((89,26),'underground-belt',4,'in')
     expect((91,26),'underground-belt',4,'out')
     for x,d in ((84,4),(96,12)):
-        expect((x-1,27),'transport-belt',4)
-        for y in range(27,32): expect((x,y),'transport-belt',8)
+        if taps:
+            expect((x,26),'transport-belt',4)
+            expect((x,27),'inserter',0)
+            pole=(86 if x==84 else 94,29)
+            assert pole in poles and (x,27) in grid, ('fuel tap power',x)
+        else:
+            expect((x-1,27),'transport-belt',4)
+            expect((x,27),'transport-belt',8)
+        for y in range(28,32): expect((x,y),'transport-belt',8)
         expect((x,32),'transport-belt',d)
     for x in (85,90,95):
         for y in range(34 if x==90 else 32,58):

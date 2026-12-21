@@ -34,7 +34,7 @@ def check(field=None):
 
     def power(grid):
         for (x,y), e in footprint.items():
-            if e.name == 'inserter':
+            if 'inserter' in e.name:
                 assert any(n == 'medium-electric-pole' and max(abs(i-x),abs(j-y)) <= 3
                            for (i,j),n in grid.items()), (x,y)
     power(site)
@@ -56,12 +56,19 @@ def check(field=None):
             seen.add((x,y))
             entity = footprint[x,y]
             dx,dy = {0:(0,-1),4:(1,0),12:(-1,0)}[spur.dir(entity) or 0]
-            if entity.name == 'underground-belt' and (x,y) == (27,36):
-                assert (dx,dy) == (-1,0) and footprint[28,36].name == 'transport-belt'
-                assert footprint[25,36].name == 'underground-belt'
-                dx *= 2
-            else:
-                assert entity.name == 'transport-belt' or (x,y) == (25,36)
+            assert entity.name == 'transport-belt'
+            if (x,y) == (27,36):
+                # Jump the live green science line without consuming a tunnel pair.
+                arm = footprint[25,36]
+                assert arm.name == 'long-handed-inserter' and spur.dir(arm)==4
+                # Stop on a blind corner. A west-facing pickup sideloads
+                # plates onto the lab conveyor whenever the arm is busy.
+                assert (dx,dy)==(0,-1) and (x+dx,y+dy)==(27,35)
+                assert (27,35) not in site and (27,35) not in footprint
+                assert spur.dir(footprint[28,36])==12
+                assert (x-4,y)==(23,36)
+                seen.add((25,36))
+                dx,dy = -4,0
             x,y = x+dx,y+dy
     trace(26,50,(29,37))
     for x,split_x in [(23,28),(29,29)]:
@@ -81,7 +88,7 @@ def check(field=None):
     prior = Path('kw_auto_core.fkp').read_text()
     cap = prior.replace('kw_auto_core','kw_presscap').replace('"constant":12,','"constant":36,')
     assert cap == Path('kw_presscap.fkp').read_text()
-    print('AM1, drill and plate storage traced, four inserters in power coverage, AM2 cap change isolated')
+    print('AM1, drill and plate storage traced, five inserters in power coverage, AM2 cap change isolated')
     if field:
         surveys = 0
         with Path('../.game/ember/plays',field+'.jsonl').open() as f:

@@ -8,18 +8,22 @@ Edit [kilnway-open.plan](kilnway-open.plan) from **steady50_ninety**. The plan o
 
 The spider scouts while the starter takes over construction supply. The first recovered port goes to (54,0) to connect the red-circuit pickup. The first two new ports connect the western mining district. Its 20 drill sites feed 32 iron furnaces. A local branch supplies 12 steel furnaces. A separate eight-pair mill supplies the starter steel lane. The [port workshop](kw_portworks.fk) taps it ahead of two furnaces that keep supplying the mall. Preserve the working inserter press until both the replacement press and its circuit supply are built.
 
-The [district compiler](kw_districts.py) handles 18,652 placements across 174 FK modules. Sixteen district files contain 142 modules. The other 32 retain their own completion signals. The [atlas](Kilnway-atlas.html) has an **Early supply only** filter and close views of the port press, western iron and inserter wing.
+The [district compiler](kw_districts.py) handles 19,002 placements across 174 FK modules. Sixteen district files contain 142 modules. The other 32 retain their own completion signals. The four releases cover 18,872 placements. The 130 uranium positions follow their own mining trigger. The [atlas](Kilnway-atlas.html) has an **Early supply only** filter and close views of the port press, western iron and inserter wing. **District order** isolates one of the four groups below. Each choice uses the same module assignments as the compiler.
 
 | Parallel order | Release in the continuous plan |
 |---|---|
-| Western supply | Order both western ports after the red pickup connects. Order the mine and fuel mix from 94m. Open both furnace banks, the belt workshop and the underground press. Use the four-belt [pit junction](kw_steelstart.fk) and a filtered yellow arm at the west tap. Keep coal moving to the starter furnaces. |
-| Inserter wing | Order the first 27 feed pieces at 96m and the other 146 at 107m. Add the six-machine wing on fast inserter research. Four poles tie it to the bus port. |
+| Starter mall | Make four iron chests at 90m. Give the pole press its arm and supplies, then order the port press at 93m, stamp the furnace press with the quarry, and order the belt-fed machine shop at 95m. The first AM2s supply drills and robot circuits. Release AM1s at 92m30s to build the other shops. Reuse the spent-cell provider for plates at (13,39) and the copper transfer provider for steel and belts at (−73,71). |
+| Western supply | Order both western ports after the red pickup connects. Order the mine and fuel mix from 94m. Open both furnace banks, the belt workshop and the underground press. Feed all 12 steel furnaces from one belt with iron and coal on opposite sides. Use the four-belt [pit junction](kw_steelstart.fk) and two filtered yellow arms at the west tap. Keep coal moving to the starter furnaces. |
+| Inserter wing | Order the first 27 feed pieces at 96m and the other 146 at 107m. Add the six-machine wing on fast inserter research. Four poles tie it to the bus port. After the first two ports, send two more sets of parts to the original machine while the new press builds. |
 | Mining and machinery | Give the drill press 60 boards first. Connect the starter mines with fewer drills. Release seven more when western iron is built, 40 drills have been made since 1h30, or the clock reaches 116m. Move five plastic coal drills into the utility order. |
-| Construction district | From 96m, release on west quarry coverage or two new ports, by 102m. Keep the eastern coal pit with its shop power line. Leave the long steel row for the next order. |
-| Bulk ore, power and lab feed | After the west feed and arm wing power span are built and 1,650 new belts are made, or by 121m |
-| Remaining bus, science, oil, nuclear and flight hardware | After the bulk order, on ten ports and 3,000 new belts made, or by 130m |
+| 1. Construction supplies (247) | From 96m, release on west quarry coverage or two new ports, by 102m. Keep the eastern coal pit with its shop power line. Leave the long steel row for the next order. |
+| 2. Bus ore feeds (1,205) | From 99m, release both metal supplies after the construction order, three ports, quarry coverage and 78 new furnaces, by 109m. Use the [shorter ore routes](kw_headwater.py) and upgrade the first 12 copper furnaces in place. |
+| 3. Power, main workshop and lab feed (713) | After the west feed and arm wing power span are built and 1,650 new belts are made, or by 121m |
+| 4. Remaining bus, science, oil, nuclear and flight hardware (16,707) | After utilities, on ten ports and 3,000 new belts made, or by 130m |
 
-The clocks cap the lead given to construction supply. FK counts all production since the map started. The 1h30 opening already includes 3,574 belts, 34 drills, 27 long arms and 22 AM2s. For the belt orders, use 5,224 and 6,574 as the lifetime counts. The early district can still be building when the next one starts. Uranium extraction, attacks, the perimeter and orbital orders have their own prerequisites.
+The [robot shop](kw_hatchery.py) retains four frame machines and both finishers. A dedicated circuit feed serves the robots and returns surplus through the starter. The [equipment shop](kw_ignition_kit.py) uses the existing pole and storage bin beside the drill assembler. It makes chemical plants, pumpjacks, tanks and refineries while the outer districts build.
+
+The clocks cap the lead given to construction supply. FK counts all production since the map started. The 1h30 opening already includes 3,574 belts, 47 stone furnaces, 34 drills, 27 long arms and 22 AM2s. The ore order uses 125 lifetime stone furnaces. For the belt orders, use 5,224 and 6,574 as the lifetime counts. The early district can still be building when the next one starts. Uranium extraction, attacks, the perimeter and orbital orders have their own prerequisites.
 
 * Edit the operating schedule in [kilnway-open.plan](kilnway-open.plan). Keep the same map in [kilnway.plan](kilnway.plan), which doubles as the component placement list and reference schedule. Use `--plan kilnway.plan` for a reference replay.
 * Change an individual module in its own FK source and regenerate its layout. [kw_districts.py](kw_districts.py) uses FK placement, local names and copper links to rebuild the district files. `ZONES` assigns modules to districts. `INDIVIDUAL` keeps the completion signal for actions like replacing a live belt or delivering to one building.
@@ -61,6 +65,12 @@ python -B kw_flightstores.py
 python -B kw_cargo.py
 python -B kw_check.py
 python -B kw_stores_checks.py
+python -B kw_amspur.py
+python -B kw_relayworks.py --check
+python -B kw_headwater.py
+python -B kw_hatchery.py
+python -B kw_ignition_kit.py
+python -B kw_ignition.py
 python -B kw_flightpath_check.py
 python -B kw_approach_test.py
 python -B kw_scholar_check.py
@@ -77,7 +87,8 @@ python -B kw_atlas12.py
 The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science, steel, ship stores, nuclear station and orbital flight. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first two commands compare 20 minutes from the same start. The third starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
 
 ```powershell
-python -B kw_window.py kw_foundries124 kw_drillfirst105 --end 105 --fronts
+python -B kw_window.py kw_expansion132 kw_fuelmain110 kw_supplyline110 --end 110 --fronts
+python -B kw_acceptance.py kw_supplyline110 kw_expansion132
 python -B kw_acceptance.py kw_span124 kw_foundries124 --end 124
 python -B kw_window.py kw_span124 kw_foundries124 --end 124 --fronts
 python -B kw_acceptance.py kw_harvest118 kw_encore118 --end 118

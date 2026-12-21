@@ -23,7 +23,9 @@ rows=[json.loads(l) for l in Path('../.game/ember/plays/kw_switch124.jsonl').ope
 survey=json.loads(rows[-1]['changed']['lines'][0])
 ore={(x,y) for x,y,_ in survey['ore']}
 wet=set(map(tuple,survey['wet']))
-for stem in science+flight+'kw_ridge_south kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
+if 'kw_ignition_core.fkp' in Path('kilnway.plan').read_text():flight.append('kw_ignition_core')
+copper='kw_headwater_copper' if 'kw_headwater_copper.fkp' in Path('kilnway.plan').read_text() else 'kw_ridge_south'
+for stem in science+flight+[copper]+'kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='roboport':relays.add(l.xy(e))
@@ -167,21 +169,25 @@ if 'kw_ore2.fkp' in plan:
     kw_ore2.check()
     import kw_ridge, kw_sortie, kw_branches, kw_sour, kw_leach
     kw_branches.check()
-    # Check both loads of the shared oil press against the live recipe costs.
-    oil=plan[plan.index('  carry steel-plate 25 in @189,88'):].split('\n]')[0]
-    pumps,refineries=oil.split('  changeover: recipe @189,88 assembling-machine-2 oil-refinery')
-    assert 'when finished @189,88 >= 5' in pumps
-    for orders,recipe,count in ((pumps,'pumpjack',5),(refineries,'oil-refinery',6)):
-        for slot,ing in enumerate(cat.recipe(recipe)['ingredients']):
-            assert f"carry {ing['name']} {ing['amount']*count} in @189,88 --slot {slot}" in orders
-    if 'kw_flightpath_refine.fkp' in plan:
-        refill=refineries.split('  when made oil-refinery >= 7')[1]
-        for slot,ing in enumerate(cat.recipe('oil-refinery')['ingredients']):
-            assert f"carry {ing['name']} {ing['amount']*3} in @189,88 --slot {slot}" in refill
+    if 'kw_ignition_kit.fkp' in plan:
+        import kw_ignition_kit
+        kw_ignition_kit.check_bill(plan)
+    else:
+        # Check both loads of the shared oil press against the live recipe costs.
+        oil=plan[plan.index('  carry steel-plate 25 in @189,88'):].split('\n]')[0]
+        pumps,refineries=oil.split('  changeover: recipe @189,88 assembling-machine-2 oil-refinery')
+        assert 'when finished @189,88 >= 5' in pumps
+        for orders,recipe,count in ((pumps,'pumpjack',5),(refineries,'oil-refinery',6)):
+            for slot,ing in enumerate(cat.recipe(recipe)['ingredients']):
+                assert f"carry {ing['name']} {ing['amount']*count} in @189,88 --slot {slot}" in orders
+        if 'kw_flightpath_refine.fkp' in plan or 'kw_ignition_core.fkp' in plan:
+            refill=refineries.split('  when made oil-refinery >= 7')[1]
+            for slot,ing in enumerate(cat.recipe('oil-refinery')['ingredients']):
+                assert f"carry {ing['name']} {ing['amount']*3} in @189,88 --slot {slot}" in refill
     kw_sour.check()
     kw_leach.check()
     leach=kw_leach.orders()
-    if 'kw_flightpath_refine.fkp' in plan:
+    if 'kw_flightpath_refine.fkp' in plan or 'kw_ignition_core.fkp' in plan:
         leach=leach.replace('done batteryLine and done processors','done batteryLine and done chipAcid')
         leach=leach.replace('when built midFluidHandling and have engine-unit >= 1 and have steel-plate >= 1 and have pipe >= 1','when built midFluidHandling')
     assert leach in plan

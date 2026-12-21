@@ -70,9 +70,9 @@ def survey(drills):
     print('Ore in surveyed mining area', sum(ore[pos] for pos in covered))
 
 
-def check(parts, full):
+def check(parts, full, head='kw_firsthead'):
     cat = Catalog.load()
-    names = 'gt_east2 gt_east1 gt_spur gt_entry kw_firsthead kilnway_iron kw_orepair'
+    names = f'gt_east2 gt_east1 gt_spur gt_entry {head} kilnway_iron kw_orepair'
     layouts = [source(n) for n in names.split()]
     layouts += [parts['trunk'], parts['lead']]
     if full:

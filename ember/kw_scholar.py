@@ -12,6 +12,15 @@ from kw_basin import trunk
 from kw_eastmill import STEP
 
 
+def pickup():
+    # Leave the gear lane intact. The upper mixed lane is already carrying iron.
+    p=Parts()
+    p.pole(14,31)
+    for x in (11,13):
+        p.put('inserter',x,29,'N')
+    p.save('kw_scholar_pickup')
+
+
 def build():
     # Same western furnace bank. Split the steel line before it reaches
     # storage so the six working starter assemblers can draw directly.
@@ -48,19 +57,7 @@ def build():
         p.put('long-handed-inserter',x+1,17,'S')
     p.save('kw_scholar_motors')
 
-    # The board assembler at (12,31) already has its own copper wire.
-    # A one-tile bridge brings iron from the parallel iron belt beneath
-    # the gear lane. Keep the old southern arm and source active too.
-    p=Parts()
-    p.pole(14,31)
-    p.put('long-handed-inserter',13,33,'S')
-    p.save('kw_scholar_bridge')
-    p=Parts()
-    p.put('underground-belt',12,35,'E ug=in')
-    p.put('transport-belt',13,35,'S')
-    p.put('fast-inserter',13,36,'S')
-    p.put('underground-belt',14,35,'E ug=out')
-    p.save('kw_scholar_iron')
+    pickup()
 
     # After a port reserve, feed the starter laboratories directly.
     p=Parts()

@@ -4,8 +4,16 @@ small-electric-pole -73,61
 transport-belt -74,62 W
 transport-belt -75,62 S
 transport-belt -75,63 S
-transport-belt -75,64 S
-transport-belt -75,65 S
+transport-belt -75,64 E
+transport-belt -74,64 E
+transport-belt -73,64 S
+transport-belt -73,65 S
+transport-belt -73,66 S
+transport-belt -73,67 W
+transport-belt -74,67 N
+inserter -76,65 W use_filters=true filters='[{"index":1,"name":"coal"}]'
+transport-belt -75,65 E
+transport-belt -74,65 S
 transport-belt -103,66 W
 transport-belt -102,66 W
 transport-belt -101,66 W
@@ -35,6 +43,7 @@ transport-belt -78,66 W
 transport-belt -77,66 W
 transport-belt -76,66 W
 transport-belt -75,66 W
+transport-belt -74,66 W
 transport-belt -103,71 E
 transport-belt -102,71 E
 transport-belt -101,71 E
@@ -66,51 +75,39 @@ transport-belt -76,71 E
 transport-belt -75,71 E
 stone-furnace -76,69
 inserter -76,67 N
-long-handed-inserter -77,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -76,70 N
 stone-furnace -78,69
 inserter -78,67 N
-long-handed-inserter -79,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -78,70 N
 stone-furnace -81,69
 inserter -81,67 N
-long-handed-inserter -82,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -81,70 N
 stone-furnace -83,69
 inserter -83,67 N
-long-handed-inserter -84,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -83,70 N
 stone-furnace -86,69
 inserter -86,67 N
-long-handed-inserter -87,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -86,70 N
 stone-furnace -88,69
 inserter -88,67 N
-long-handed-inserter -89,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -88,70 N
 stone-furnace -91,69
 inserter -91,67 N
-long-handed-inserter -92,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -91,70 N
 stone-furnace -93,69
 inserter -93,67 N
-long-handed-inserter -94,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -93,70 N
 stone-furnace -96,69
 inserter -96,67 N
-long-handed-inserter -97,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -96,70 N
 stone-furnace -98,69
 inserter -98,67 N
-long-handed-inserter -99,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -98,70 N
 stone-furnace -101,69
 inserter -101,67 N
-long-handed-inserter -102,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -101,70 N
 stone-furnace -103,69
 inserter -103,67 N
-long-handed-inserter -104,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
 inserter -103,70 N
 small-electric-pole -105,67
 small-electric-pole -105,70
@@ -127,4 +124,4 @@ small-electric-pole -80,70
 small-electric-pole -75,67
 small-electric-pole -75,70
 inserter -74,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
-storage-chest -73,71 bar=12
+passive-provider-chest -73,71 bar=16

@@ -82,6 +82,10 @@ def check():
     placements=set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',source))
     plan_stems={n for n,_,_ in placements}
     supply='kw_flightpath_sour' if 'kw_flightpath_sour' in plan_stems else SUPPLY
+    priority='kw_ignition_core' in plan_stems
+    sixth='kw_ignition_reserve' if priority else SIXTH
+    row='kw_ignition_basic' if priority else 'kw_refine'
+    if priority:assert {row,sixth}<=plan_stems
     if supply in plan_stems:
         assert 'sb_sulfur_in' not in plan_stems and 'request @212,51' not in source
     # Permit evaluating the replacement even before the plan is edited.
@@ -93,18 +97,18 @@ def check():
     fluids={}
     own=set()
     for stem,a,b in sorted(placements-{
-        ('sb_sulfur_in','0','0'),(supply,'0','0'),(SIXTH,'0','0')
-    })+[(supply,'0','0'),(SIXTH,'0','0')]:
+        ('sb_sulfur_in','0','0'),(supply,'0','0'),(sixth,'0','0')
+    })+[(supply,'0','0'),(sixth,'0','0')]:
         l=read_layout(stem+'.fkp')
         for e in l.entities.values():
             i,j=l.xy(e)
             x,y=i+int(a),j+int(b)
-            if stem in (supply,SIXTH):
+            if stem in (supply,sixth):
                 cost[e.name]+=1
                 own.add((x,y))
             for i,j in l.cells(cat,e):
                 q=i+int(a),j+int(b)
-                if stem in (supply,SIXTH):
+                if stem in (supply,sixth):
                     assert q not in cells,(stem,q,cells.get(q))
                 cells[q]=stem
             kind=e.name
@@ -123,7 +127,7 @@ def check():
     assert live[208,51]==('transport-belt',4) and live[209,51]==('transport-belt',8)
     assert cells[211,51]=='kw_petrol_lane'
     assert (212,52) in anchors and (143,104) in anchors
-    assert cells[147,107]=='kw_refine' and cells[148,101]==supply
+    assert cells[147,107]==row and cells[148,101]==supply
 
     # Use the game's connector facts for both sides of every fluid joint.
     # Identify individual fluid boxes so crossing a refinery cannot join two fluids.
@@ -160,18 +164,25 @@ def check():
     crude=system(146,104,'crude-oil')
     assert {(-9,-36),(7,-36),(4,-39),(4,-45),(212,48)}<=water
     assert {(98,96),(102,96),(106,96),(116,100),(214,48)}<=gas
-    assert {(x,104) for x in range(116,147,6)}<=gas&crude
+    assert {(x,104) for x in range(128 if priority else 116,147,6)}<=gas&crude
     assert {(147,107),(158,107),(159,99)}<=crude
-    assert own<=water|gas
+    assert (own & set(fluids))<=water|gas|crude
     assert system(213,50,'petroleum-gas',skip=(146,104))==gas-{(146,104)}
-    if 'kw_flightpath_refine' in plan_stems:
+    if priority or 'kw_flightpath_refine' in plan_stems:
         heavy=system(167,145,'heavy-oil')
         light=system(167,145,'light-oil')
         assert {(x,154) for x in (175,182,189)}<=gas&crude&water&heavy&light
         assert (167,145) in water and {(x,110) for x in (278,282,286)}<=water
         assert {(x,y) for x in (282,288) for y in (72,76,80,84,89,93)}<=light
-        print('Three advanced refineries share water, crude, cracking and the launch feed.')
-    print('Water reaches explosives and sulfur. All six basic refineries share the crude header.')
+        if priority:
+            assert {(178,173),(185,173)}<=gas&crude&water&heavy&light
+            assert {(x,135) for x in range(177,194,4)}<=light&water&gas
+            assert {(166,135),(167,145)}<=light&water&heavy
+            assert (197,141) in heavy
+            assert (161,140) in heavy and (180,127) in light and (156,104) in crude
+            print('Five advanced refineries, two heavy and five light crackers share the launch feed.')
+        else:print('Three advanced refineries share water, crude, cracking and the launch feed.')
+    print('Water reaches explosives and sulfur. All basic refineries share the crude header.')
     print('Petroleum reaches the tank, three plastic plants and the local sulfur plant.')
 
     relay={(8,8)}
@@ -183,7 +194,7 @@ def check():
     for x,y in own:
         assert any(-r<=x-i<r and -r<=y-j<r for i,j in relay),('coverage',x,y)
     print('Construction reach and existing pickup, power and belt junction checked.')
-    print(sum(cost.values()),'placements including optional refinery',cost)
+    print(sum(cost.values()),'placements including the backup supply',cost)
     from foundry_numbers import bill
     materials=bill(cost)
     print(*(k+'='+str(round(materials[k],1)) for k in ('iron-plate','copper-plate','steel-plate')))

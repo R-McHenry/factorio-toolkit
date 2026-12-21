@@ -1,0 +1,11 @@
+import Assembler from "machines.fk"
+
+module RobotBoards box (-2,-12) (33,5) {
+  spool = Assembler<entity=assembling-machine-1,recipe=copper-cable> @(-1,4)
+  greens = Assembler<entity=assembling-machine-1,recipe=electronic-circuit> @(0,0)
+  parts = Literal<file="kw_hatchery_boards.ent"> @(0,0)
+  port copper: in copper-plate @(1,4,e)
+  port iron: in iron-plate @(-2,0,w)
+  port feed: out electronic-circuit @(22,-12,e)
+}
+shop = RobotBoards @(-51,10)

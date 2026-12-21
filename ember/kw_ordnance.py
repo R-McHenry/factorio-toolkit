@@ -169,7 +169,6 @@ def grey():
   # Install the transfers before the smelter orders consume the first arm stock.
   at 92m50s
   grayHandling: paste {HANDLING}.fkp @0,0 ghosts strict
-  at 98m20s
   gray: paste {GREY}.fkp @0,0 ghosts strict
   wire @43,4 {P} @43,11 {P} copper
   when research military-science-pack and built gray
@@ -209,10 +208,10 @@ def grey():
 REFILLS = [
     ('gun-turret','explosives'),
     ('advanced-material-processing','radar'),
-    ('fast-inserter','land-mine'),
-    ('military','worker-robots-storage-1 worker-robots-speed-2'),
+    ('fast-inserter','logistic-robotics'),
+    ('military','land-mine'),
     ('military-2','circuit-network'),
-    ('stone-wall','logistic-robotics'),
+    ('stone-wall','worker-robots-storage-1 worker-robots-speed-2'),
     ('military-science-pack','concrete'),
     ('explosives','uranium-mining'),
     ('land-mine','processing-unit advanced-material-processing-2'),

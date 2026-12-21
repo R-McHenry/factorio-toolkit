@@ -1,0 +1,5 @@
+fkp 3 kw_boxstart_plate
+inst starter module origin 13,38 rot 0 box 0,0,0,1
+inst starter/tap literal origin 13,38 rot 0
+e starter/tap/1 inserter 13,38 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
+e starter/tap/2 passive-provider-chest 13,39 bar=2

@@ -1,16 +1,34 @@
 fkp 3 kw_district_oil
 inst distill module origin 0,0 rot 0
 inst distill/block literal origin 116,100 rot 0
+inst distill/supply literal origin 0,0 rot 0
 inst dockRefining module origin 0,0 rot 0
+inst dockRefining/ignition literal origin 0,0 rot 0
 inst dockRefining/parts literal origin 0,0 rot 0
 inst header module origin 0,0 rot 0
 inst header/parts literal origin 0,0 rot 0
 inst wells module origin 0,0 rot 0
 inst wells/block literal origin 159,232 rot 0
+net dockRefining/heavy
+net dockRefining/light
 w 0 copper distill/block/2 distill/block/4
 w 0 copper distill/block/4 distill/block/6
 w 0 copper distill/block/6 distill/block/8
 w 0 copper distill/block/8 distill/block/10
+w 0 copper dockRefining/ignition/cell_166_132 dockRefining/ignition/cell_169_138
+w 0 copper dockRefining/ignition/cell_166_132 dockRefining/ignition/cell_172_129
+w 0 copper dockRefining/ignition/cell_169_138 dockRefining/parts/152
+w 0 copper dockRefining/ignition/cell_172_129 dockRefining/ignition/cell_176_129
+w 0 copper dockRefining/ignition/cell_174_167 dockRefining/ignition/cell_177_162
+w 0 copper dockRefining/ignition/cell_174_167 dockRefining/ignition/cell_177_170
+w 0 copper dockRefining/ignition/cell_176_129 dockRefining/ignition/cell_179_133
+w 0 copper dockRefining/ignition/cell_177_162 dockRefining/parts/11
+w 0 copper dockRefining/ignition/cell_177_170 dockRefining/ignition/cell_184_170
+w 0 copper dockRefining/ignition/cell_179_133 dockRefining/ignition/cell_183_133
+w 0 copper dockRefining/ignition/cell_183_133 dockRefining/ignition/cell_187_133
+w 0 copper dockRefining/ignition/cell_187_133 dockRefining/ignition/cell_191_133
+w 0 copper dockRefining/ignition/cell_191_133 dockRefining/ignition/cell_195_138
+w 0 copper dockRefining/ignition/cell_195_138 dockRefining/ignition/cell_195_141
 w 0 copper dockRefining/parts/11 dockRefining/parts/12
 w 0 copper dockRefining/parts/11 dockRefining/parts/23
 w 0 copper dockRefining/parts/23 dockRefining/parts/24
@@ -23,15 +41,17 @@ w 0 copper wells/block/3 wells/block/5
 w 0 copper wells/block/5 wells/block/6
 w 0 copper wells/block/6 wells/block/7
 w 0 copper wells/block/7 wells/block/8
-e distill/block/1 oil-refinery 116,104 recipe=basic-oil-processing
+w dockRefining/heavy red dockRefining/ignition/cell_161_140 dockRefining/ignition/cell_166_135
+w dockRefining/heavy red dockRefining/ignition/cell_161_140 dockRefining/ignition/cell_167_145
+w dockRefining/light red dockRefining/ignition/cell_177_135 dockRefining/ignition/cell_180_127
+w dockRefining/light red dockRefining/ignition/cell_177_135 dockRefining/ignition/cell_181_135
+w dockRefining/light red dockRefining/ignition/cell_181_135 dockRefining/ignition/cell_185_135
+w dockRefining/light red dockRefining/ignition/cell_185_135 dockRefining/ignition/cell_189_135
+w dockRefining/light red dockRefining/ignition/cell_189_135 dockRefining/ignition/cell_193_135
 e distill/block/2 small-electric-pole 119,104
-e distill/block/3 oil-refinery 122,104 recipe=basic-oil-processing
 e distill/block/4 small-electric-pole 125,104
-e distill/block/5 oil-refinery 128,104 recipe=basic-oil-processing
 e distill/block/6 small-electric-pole 131,104
-e distill/block/7 oil-refinery 134,104 recipe=basic-oil-processing
 e distill/block/8 small-electric-pole 137,104
-e distill/block/9 oil-refinery 140,104 recipe=basic-oil-processing
 e distill/block/10 small-electric-pole 143,104
 e distill/block/11 pipe 117,107
 e distill/block/12 pipe 118,107
@@ -110,6 +130,327 @@ e distill/block/84 pipe 140,101
 e distill/block/85 pipe 141,101
 e distill/block/86 pipe 142,101
 e distill/block/87 storage-tank 116,100
+e dockRefining/ignition/cell_160_166 pipe-to-ground 160,166
+e dockRefining/ignition/cell_160_176 pipe-to-ground 160,176 S
+e dockRefining/ignition/cell_160_177 pipe 160,177
+e dockRefining/ignition/cell_161_140 storage-tank 161,140
+e dockRefining/ignition/cell_161_177 pipe 161,177
+e dockRefining/ignition/cell_162_131 pipe 162,131
+e dockRefining/ignition/cell_162_132 pipe 162,132
+e dockRefining/ignition/cell_162_177 pipe 162,177
+e dockRefining/ignition/cell_163_131 pipe-to-ground 163,131 W
+e dockRefining/ignition/cell_163_132 pipe 163,132
+e dockRefining/ignition/cell_163_133 pipe 163,133
+e dockRefining/ignition/cell_163_134 pipe 163,134
+e dockRefining/ignition/cell_163_135 pipe 163,135
+e dockRefining/ignition/cell_163_136 pipe 163,136
+e dockRefining/ignition/cell_163_137 pipe 163,137
+e dockRefining/ignition/cell_163_138 pipe 163,138
+e dockRefining/ignition/cell_163_139 pipe 163,139
+e dockRefining/ignition/cell_163_140 pipe 163,140
+e dockRefining/ignition/cell_163_141 pipe 163,141
+e dockRefining/ignition/cell_163_142 pipe-to-ground 163,142
+e dockRefining/ignition/cell_163_152 pipe-to-ground 163,152 S
+e dockRefining/ignition/cell_163_153 pipe-to-ground 163,153
+e dockRefining/ignition/cell_163_163 pipe-to-ground 163,163 S
+e dockRefining/ignition/cell_163_164 pipe 163,164
+e dockRefining/ignition/cell_163_165 pipe 163,165
+e dockRefining/ignition/cell_163_177 pipe 163,177
+e dockRefining/ignition/cell_164_127 pipe 164,127
+e dockRefining/ignition/cell_164_128 pipe 164,128
+e dockRefining/ignition/cell_164_129 pipe 164,129
+e dockRefining/ignition/cell_164_130 pipe 164,130
+e dockRefining/ignition/cell_164_131 pipe 164,131
+e dockRefining/ignition/cell_164_132 pipe-to-ground 164,132
+e dockRefining/ignition/cell_164_141 pipe 164,141
+e dockRefining/ignition/cell_164_142 pipe-to-ground 164,142 S
+e dockRefining/ignition/cell_164_143 pipe 164,143
+e dockRefining/ignition/cell_164_165 pipe 164,165
+e dockRefining/ignition/cell_164_177 pipe 164,177
+e dockRefining/ignition/cell_165_127 pipe 165,127
+e dockRefining/ignition/cell_165_131 pipe 165,131
+e dockRefining/ignition/cell_165_132 pipe 165,132
+e dockRefining/ignition/cell_165_133 pipe 165,133
+e dockRefining/ignition/cell_165_141 pipe 165,141
+e dockRefining/ignition/cell_165_165 pipe 165,165
+e dockRefining/ignition/cell_165_177 pipe 165,177
+e dockRefining/ignition/cell_166_127 pipe 166,127
+e dockRefining/ignition/cell_166_132 small-electric-pole 166,132
+e dockRefining/ignition/cell_166_135 chemical-plant 166,135 recipe=heavy-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"heavy-oil"},"comparator":">","constant":500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_166_141 pipe 166,141
+e dockRefining/ignition/cell_166_165 pipe 166,165
+e dockRefining/ignition/cell_166_177 pipe 166,177
+e dockRefining/ignition/cell_167_127 pipe 167,127
+e dockRefining/ignition/cell_167_131 pipe-to-ground 167,131 E
+e dockRefining/ignition/cell_167_132 pipe 167,132
+e dockRefining/ignition/cell_167_133 pipe 167,133
+e dockRefining/ignition/cell_167_137 pipe 167,137
+e dockRefining/ignition/cell_167_141 pipe 167,141
+e dockRefining/ignition/cell_167_145 chemical-plant 167,145 recipe=heavy-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"heavy-oil"},"comparator":">","constant":500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_167_165 pipe 167,165
+e dockRefining/ignition/cell_167_177 pipe 167,177
+e dockRefining/ignition/cell_168_127 pipe 168,127
+e dockRefining/ignition/cell_168_131 pipe 168,131
+e dockRefining/ignition/cell_168_132 pipe 168,132
+e dockRefining/ignition/cell_168_137 pipe 168,137
+e dockRefining/ignition/cell_168_141 pipe 168,141
+e dockRefining/ignition/cell_168_142 pipe 168,142
+e dockRefining/ignition/cell_168_165 pipe 168,165
+e dockRefining/ignition/cell_168_177 pipe 168,177
+e dockRefining/ignition/cell_169_127 pipe 169,127
+e dockRefining/ignition/cell_169_137 pipe 169,137
+e dockRefining/ignition/cell_169_138 small-electric-pole 169,138
+e dockRefining/ignition/cell_169_165 pipe 169,165
+e dockRefining/ignition/cell_169_177 pipe 169,177
+e dockRefining/ignition/cell_170_127 pipe 170,127
+e dockRefining/ignition/cell_170_129 pipe 170,129
+e dockRefining/ignition/cell_170_130 pipe 170,130
+e dockRefining/ignition/cell_170_131 pipe 170,131
+e dockRefining/ignition/cell_170_132 pipe 170,132
+e dockRefining/ignition/cell_170_133 pipe 170,133
+e dockRefining/ignition/cell_170_134 pipe 170,134
+e dockRefining/ignition/cell_170_135 pipe 170,135
+e dockRefining/ignition/cell_170_136 pipe 170,136
+e dockRefining/ignition/cell_170_137 pipe 170,137
+e dockRefining/ignition/cell_170_138 pipe-to-ground 170,138
+e dockRefining/ignition/cell_170_148 pipe-to-ground 170,148 S
+e dockRefining/ignition/cell_170_165 pipe 170,165
+e dockRefining/ignition/cell_170_177 pipe 170,177
+e dockRefining/ignition/cell_171_126 pipe 171,126
+e dockRefining/ignition/cell_171_127 pipe 171,127
+e dockRefining/ignition/cell_171_129 pipe-to-ground 171,129 W
+e dockRefining/ignition/cell_171_165 pipe 171,165
+e dockRefining/ignition/cell_171_177 pipe 171,177
+e dockRefining/ignition/cell_172_126 pipe 172,126
+e dockRefining/ignition/cell_172_129 small-electric-pole 172,129
+e dockRefining/ignition/cell_172_165 pipe 172,165
+e dockRefining/ignition/cell_172_177 pipe 172,177
+e dockRefining/ignition/cell_173_126 pipe 173,126
+e dockRefining/ignition/cell_173_129 pipe-to-ground 173,129 E
+e dockRefining/ignition/cell_173_165 pipe 173,165
+e dockRefining/ignition/cell_173_177 pipe 173,177
+e dockRefining/ignition/cell_174_126 pipe 174,126
+e dockRefining/ignition/cell_174_129 pipe 174,129
+e dockRefining/ignition/cell_174_130 pipe 174,130
+e dockRefining/ignition/cell_174_165 pipe 174,165
+e dockRefining/ignition/cell_174_167 small-electric-pole 174,167
+e dockRefining/ignition/cell_174_177 pipe 174,177
+e dockRefining/ignition/cell_175_126 pipe 175,126
+e dockRefining/ignition/cell_175_130 pipe 175,130
+e dockRefining/ignition/cell_175_165 pipe 175,165
+e dockRefining/ignition/cell_175_177 pipe 175,177
+e dockRefining/ignition/cell_176_126 pipe 176,126
+e dockRefining/ignition/cell_176_127 pipe 176,127
+e dockRefining/ignition/cell_176_128 pipe-to-ground 176,128
+e dockRefining/ignition/cell_176_129 small-electric-pole 176,129
+e dockRefining/ignition/cell_176_130 pipe 176,130
+e dockRefining/ignition/cell_176_131 pipe-to-ground 176,131 S
+e dockRefining/ignition/cell_176_132 pipe 176,132
+e dockRefining/ignition/cell_176_133 pipe 176,133
+e dockRefining/ignition/cell_176_137 pipe 176,137
+e dockRefining/ignition/cell_176_165 pipe 176,165
+e dockRefining/ignition/cell_176_166 pipe-to-ground 176,166
+e dockRefining/ignition/cell_176_170 pipe-to-ground 176,170 S
+e dockRefining/ignition/cell_176_177 pipe 176,177
+e dockRefining/ignition/cell_177_130 pipe 177,130
+e dockRefining/ignition/cell_177_132 pipe 177,132
+e dockRefining/ignition/cell_177_135 chemical-plant 177,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_177_137 pipe 177,137
+e dockRefining/ignition/cell_177_162 small-electric-pole 177,162
+e dockRefining/ignition/cell_177_165 pipe 177,165
+e dockRefining/ignition/cell_177_170 small-electric-pole 177,170
+e dockRefining/ignition/cell_177_176 pipe-to-ground 177,176
+e dockRefining/ignition/cell_177_177 pipe 177,177
+e dockRefining/ignition/cell_177_178 pipe-to-ground 177,178 S
+e dockRefining/ignition/cell_177_179 pipe 177,179
+e dockRefining/ignition/cell_178_130 pipe 178,130
+e dockRefining/ignition/cell_178_131 pipe-to-ground 178,131
+e dockRefining/ignition/cell_178_132 pipe 178,132
+e dockRefining/ignition/cell_178_133 pipe-to-ground 178,133 S
+e dockRefining/ignition/cell_178_137 pipe 178,137
+e dockRefining/ignition/cell_178_165 pipe 178,165
+e dockRefining/ignition/cell_178_169 pipe 178,169
+e dockRefining/ignition/cell_178_170 pipe 178,170
+e dockRefining/ignition/cell_178_173 oil-refinery 178,173 recipe=advanced-oil-processing
+e dockRefining/ignition/cell_178_177 pipe 178,177
+e dockRefining/ignition/cell_178_179 pipe 178,179
+e dockRefining/ignition/cell_179_129 pipe 179,129
+e dockRefining/ignition/cell_179_130 pipe 179,130
+e dockRefining/ignition/cell_179_132 pipe 179,132
+e dockRefining/ignition/cell_179_133 small-electric-pole 179,133
+e dockRefining/ignition/cell_179_137 pipe 179,137
+e dockRefining/ignition/cell_179_165 pipe 179,165
+e dockRefining/ignition/cell_179_169 pipe 179,169
+e dockRefining/ignition/cell_179_176 pipe 179,176
+e dockRefining/ignition/cell_179_177 pipe 179,177
+e dockRefining/ignition/cell_179_179 pipe 179,179
+e dockRefining/ignition/cell_180_127 storage-tank 180,127 E
+e dockRefining/ignition/cell_180_130 pipe 180,130
+e dockRefining/ignition/cell_180_132 pipe 180,132
+e dockRefining/ignition/cell_180_133 pipe 180,133
+e dockRefining/ignition/cell_180_137 pipe 180,137
+e dockRefining/ignition/cell_180_165 pipe 180,165
+e dockRefining/ignition/cell_180_167 pipe 180,167
+e dockRefining/ignition/cell_180_168 pipe-to-ground 180,168
+e dockRefining/ignition/cell_180_169 pipe 180,169
+e dockRefining/ignition/cell_180_170 pipe-to-ground 180,170 S
+e dockRefining/ignition/cell_180_177 pipe 180,177
+e dockRefining/ignition/cell_180_179 pipe 180,179
+e dockRefining/ignition/cell_181_130 pipe 181,130
+e dockRefining/ignition/cell_181_132 pipe 181,132
+e dockRefining/ignition/cell_181_135 chemical-plant 181,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_181_137 pipe 181,137
+e dockRefining/ignition/cell_181_165 pipe 181,165
+e dockRefining/ignition/cell_181_167 pipe 181,167
+e dockRefining/ignition/cell_181_169 pipe 181,169
+e dockRefining/ignition/cell_181_177 pipe 181,177
+e dockRefining/ignition/cell_181_179 pipe 181,179
+e dockRefining/ignition/cell_182_130 pipe 182,130
+e dockRefining/ignition/cell_182_131 pipe-to-ground 182,131
+e dockRefining/ignition/cell_182_132 pipe 182,132
+e dockRefining/ignition/cell_182_133 pipe-to-ground 182,133 S
+e dockRefining/ignition/cell_182_137 pipe 182,137
+e dockRefining/ignition/cell_182_165 pipe 182,165
+e dockRefining/ignition/cell_182_167 pipe 182,167
+e dockRefining/ignition/cell_182_169 pipe 182,169
+e dockRefining/ignition/cell_182_177 pipe 182,177
+e dockRefining/ignition/cell_182_179 pipe 182,179
+e dockRefining/ignition/cell_183_130 pipe 183,130
+e dockRefining/ignition/cell_183_132 pipe 183,132
+e dockRefining/ignition/cell_183_133 small-electric-pole 183,133
+e dockRefining/ignition/cell_183_137 pipe 183,137
+e dockRefining/ignition/cell_183_165 pipe 183,165
+e dockRefining/ignition/cell_183_166 pipe-to-ground 183,166
+e dockRefining/ignition/cell_183_167 pipe 183,167
+e dockRefining/ignition/cell_183_169 pipe 183,169
+e dockRefining/ignition/cell_183_170 pipe-to-ground 183,170 S
+e dockRefining/ignition/cell_183_177 pipe 183,177
+e dockRefining/ignition/cell_183_179 pipe 183,179
+e dockRefining/ignition/cell_184_130 pipe 184,130
+e dockRefining/ignition/cell_184_132 pipe 184,132
+e dockRefining/ignition/cell_184_133 pipe 184,133
+e dockRefining/ignition/cell_184_137 pipe 184,137
+e dockRefining/ignition/cell_184_167 pipe 184,167
+e dockRefining/ignition/cell_184_169 pipe 184,169
+e dockRefining/ignition/cell_184_170 small-electric-pole 184,170
+e dockRefining/ignition/cell_184_176 pipe-to-ground 184,176
+e dockRefining/ignition/cell_184_177 pipe 184,177
+e dockRefining/ignition/cell_184_178 pipe-to-ground 184,178 S
+e dockRefining/ignition/cell_184_179 pipe 184,179
+e dockRefining/ignition/cell_185_130 pipe 185,130
+e dockRefining/ignition/cell_185_132 pipe 185,132
+e dockRefining/ignition/cell_185_135 chemical-plant 185,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_185_137 pipe 185,137
+e dockRefining/ignition/cell_185_167 pipe 185,167
+e dockRefining/ignition/cell_185_169 pipe 185,169
+e dockRefining/ignition/cell_185_170 pipe 185,170
+e dockRefining/ignition/cell_185_173 oil-refinery 185,173 recipe=advanced-oil-processing
+e dockRefining/ignition/cell_185_177 pipe 185,177
+e dockRefining/ignition/cell_185_179 pipe 185,179
+e dockRefining/ignition/cell_186_130 pipe 186,130
+e dockRefining/ignition/cell_186_131 pipe-to-ground 186,131
+e dockRefining/ignition/cell_186_132 pipe 186,132
+e dockRefining/ignition/cell_186_133 pipe-to-ground 186,133 S
+e dockRefining/ignition/cell_186_137 pipe 186,137
+e dockRefining/ignition/cell_186_167 pipe 186,167
+e dockRefining/ignition/cell_186_169 pipe 186,169
+e dockRefining/ignition/cell_186_176 pipe 186,176
+e dockRefining/ignition/cell_186_177 pipe 186,177
+e dockRefining/ignition/cell_186_179 pipe 186,179
+e dockRefining/ignition/cell_187_130 pipe 187,130
+e dockRefining/ignition/cell_187_132 pipe 187,132
+e dockRefining/ignition/cell_187_133 small-electric-pole 187,133
+e dockRefining/ignition/cell_187_137 pipe 187,137
+e dockRefining/ignition/cell_187_167 pipe 187,167
+e dockRefining/ignition/cell_187_168 pipe-to-ground 187,168
+e dockRefining/ignition/cell_187_169 pipe 187,169
+e dockRefining/ignition/cell_187_170 pipe-to-ground 187,170 S
+e dockRefining/ignition/cell_187_179 pipe 187,179
+e dockRefining/ignition/cell_188_130 pipe 188,130
+e dockRefining/ignition/cell_188_132 pipe 188,132
+e dockRefining/ignition/cell_188_133 pipe 188,133
+e dockRefining/ignition/cell_188_137 pipe 188,137
+e dockRefining/ignition/cell_188_143 pipe-to-ground 188,143 W
+e dockRefining/ignition/cell_188_167 pipe 188,167
+e dockRefining/ignition/cell_188_169 pipe 188,169
+e dockRefining/ignition/cell_188_179 pipe 188,179
+e dockRefining/ignition/cell_189_130 pipe 189,130
+e dockRefining/ignition/cell_189_132 pipe 189,132
+e dockRefining/ignition/cell_189_135 chemical-plant 189,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_189_137 pipe 189,137
+e dockRefining/ignition/cell_189_161 pipe 189,161
+e dockRefining/ignition/cell_189_167 pipe 189,167
+e dockRefining/ignition/cell_189_169 pipe 189,169
+e dockRefining/ignition/cell_189_179 pipe 189,179
+e dockRefining/ignition/cell_190_130 pipe 190,130
+e dockRefining/ignition/cell_190_131 pipe-to-ground 190,131
+e dockRefining/ignition/cell_190_132 pipe 190,132
+e dockRefining/ignition/cell_190_133 pipe-to-ground 190,133 S
+e dockRefining/ignition/cell_190_137 pipe 190,137
+e dockRefining/ignition/cell_190_161 pipe 190,161
+e dockRefining/ignition/cell_190_167 pipe 190,167
+e dockRefining/ignition/cell_190_169 pipe 190,169
+e dockRefining/ignition/cell_190_179 pipe 190,179
+e dockRefining/ignition/cell_191_130 pipe 191,130
+e dockRefining/ignition/cell_191_132 pipe 191,132
+e dockRefining/ignition/cell_191_133 small-electric-pole 191,133
+e dockRefining/ignition/cell_191_137 pipe 191,137
+e dockRefining/ignition/cell_191_161 pipe 191,161
+e dockRefining/ignition/cell_191_167 pipe 191,167
+e dockRefining/ignition/cell_191_169 pipe 191,169
+e dockRefining/ignition/cell_191_179 pipe 191,179
+e dockRefining/ignition/cell_192_130 pipe 192,130
+e dockRefining/ignition/cell_192_132 pipe 192,132
+e dockRefining/ignition/cell_192_133 pipe 192,133
+e dockRefining/ignition/cell_192_137 pipe 192,137
+e dockRefining/ignition/cell_192_149 pipe 192,149
+e dockRefining/ignition/cell_192_150 pipe-to-ground 192,150
+e dockRefining/ignition/cell_192_159 pipe-to-ground 192,159 S
+e dockRefining/ignition/cell_192_160 pipe-to-ground 192,160
+e dockRefining/ignition/cell_192_161 pipe 192,161
+e dockRefining/ignition/cell_192_167 pipe 192,167
+e dockRefining/ignition/cell_192_168 pipe-to-ground 192,168 S
+e dockRefining/ignition/cell_192_169 pipe 192,169
+e dockRefining/ignition/cell_192_179 pipe 192,179
+e dockRefining/ignition/cell_193_130 pipe 193,130
+e dockRefining/ignition/cell_193_135 chemical-plant 193,135 recipe=light-oil-cracking circuit_condition='{"first_signal":{"type":"fluid","name":"light-oil"},"comparator":">","constant":4500}' circuit_enabled=true set_recipe=false
+e dockRefining/ignition/cell_193_137 pipe 193,137
+e dockRefining/ignition/cell_193_138 pipe-to-ground 193,138
+e dockRefining/ignition/cell_193_145 pipe-to-ground 193,145 S
+e dockRefining/ignition/cell_193_161 pipe 193,161
+e dockRefining/ignition/cell_193_167 pipe 193,167
+e dockRefining/ignition/cell_193_179 pipe 193,179
+e dockRefining/ignition/cell_194_130 pipe 194,130
+e dockRefining/ignition/cell_194_131 pipe-to-ground 194,131
+e dockRefining/ignition/cell_194_133 pipe-to-ground 194,133 S
+e dockRefining/ignition/cell_194_147 pipe-to-ground 194,147
+e dockRefining/ignition/cell_194_156 pipe-to-ground 194,156 S
+e dockRefining/ignition/cell_194_157 pipe-to-ground 194,157
+e dockRefining/ignition/cell_194_161 pipe 194,161
+e dockRefining/ignition/cell_194_166 pipe-to-ground 194,166 S
+e dockRefining/ignition/cell_194_167 pipe 194,167
+e dockRefining/ignition/cell_194_179 pipe 194,179
+e dockRefining/ignition/cell_195_138 small-electric-pole 195,138
+e dockRefining/ignition/cell_195_141 small-electric-pole 195,141
+e dockRefining/ignition/cell_195_143 pipe-to-ground 195,143 E
+e dockRefining/ignition/cell_195_161 pipe 195,161
+e dockRefining/ignition/cell_195_179 pipe 195,179
+e dockRefining/ignition/cell_196_143 pipe 196,143
+e dockRefining/ignition/cell_196_161 pipe 196,161
+e dockRefining/ignition/cell_196_162 pipe-to-ground 196,162
+e dockRefining/ignition/cell_196_170 pipe-to-ground 196,170 S
+e dockRefining/ignition/cell_196_171 pipe-to-ground 196,171
+e dockRefining/ignition/cell_196_178 pipe-to-ground 196,178 S
+e dockRefining/ignition/cell_196_179 pipe 196,179
+e dockRefining/ignition/cell_197_141 chemical-plant 197,141 S recipe=lubricant
+e dockRefining/ignition/cell_198_128 pipe 198,128
+e dockRefining/ignition/cell_198_129 pipe-to-ground 198,129
+e dockRefining/ignition/cell_198_138 pipe-to-ground 198,138 S
+e dockRefining/ignition/cell_198_139 pipe 198,139
+e dockRefining/ignition/cell_199_128 pipe 199,128
+e dockRefining/ignition/cell_200_128 pipe 200,128
+e dockRefining/ignition/cell_201_127 pipe 201,127
+e dockRefining/ignition/cell_201_128 pipe 201,128
 e dockRefining/parts/1 oil-refinery 175,154 recipe=advanced-oil-processing
 e dockRefining/parts/2 pipe-to-ground 173,151 S
 e dockRefining/parts/3 pipe-to-ground 173,144
@@ -260,7 +601,6 @@ e dockRefining/parts/147 pipe 187,161
 e dockRefining/parts/148 pipe 188,161
 e dockRefining/parts/149 pipe-to-ground 169,158 W
 e dockRefining/parts/150 pipe-to-ground 173,158 E
-e dockRefining/parts/151 chemical-plant 167,145 recipe=heavy-oil-cracking
 e dockRefining/parts/152 small-electric-pole 169,145
 e dockRefining/parts/153 pipe 168,147
 e dockRefining/parts/154 pipe 168,148

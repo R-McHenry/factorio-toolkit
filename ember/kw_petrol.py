@@ -125,13 +125,19 @@ def check():
         assert fluids=={fluid},fluids
         return {xy for xy,_ in seen}
 
-    crude=reach((116,104),'crude-oil')
-    gas=reach((116,104),'petroleum-gas',((116,100),(146,104)))
+    priority='kw_ignition_core.fkp' in plan_text
+    first=128 if priority else 116
+    anchor=(first,104)
+    crude=reach(anchor,'crude-oil')
+    gas=reach(anchor,'petroleum-gas',((116,100),(146,104)))
     assert len(jacks)==7 and jacks<=crude,(jacks-crude)
-    assert {(x,104) for x in range(116,141,6)} <= crude&gas
+    assert {(x,104) for x in range(first,141,6)} <= crude&gas
     assert {(98,96),(102,96),(106,96),(213,50)}<=gas
-    assert (146,104) in crude and (146,104) in reach((116,104),'petroleum-gas')
-    if 'kw_flightpath_refine.fkp' in plan_text:
+    assert (146,104) in crude and (146,104) in reach(anchor,'petroleum-gas')
+    if priority:
+        assert {(178,173),(185,173)}<=crude&gas
+        assert (156,104) in crude
+    if priority or 'kw_flightpath_refine.fkp' in plan_text:
         assert {(x,154) for x in (175,182,189)}<=crude&gas
     print('Seven pumpjacks feed the refinery header. Petroleum reaches sulfur and plastic without the tank.')
 

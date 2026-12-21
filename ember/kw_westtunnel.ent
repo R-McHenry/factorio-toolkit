@@ -19,6 +19,6 @@ transport-belt 4,0 W
 transport-belt 3,0 W
 inserter 2,0 E
 inserter 1,-1 N
-long-handed-inserter -1,-1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"underground-belt","type":"item"}}'
+long-handed-inserter -1,-1 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":180,"first_signal":{"name":"underground-belt","type":"item"}}'
 small-electric-pole -2,-2
 small-electric-pole 3,-1

@@ -108,7 +108,8 @@ def check(path, build=False):
     assert parts[-16,62][0]=='fast-inserter'
     arm((-16,62),(-17,62),(-15,62))
     arm((-62,56),(-61,56),(-63,56),'coal')
-    assert (-61,56) in route
+    arm((-62,57),(-61,57),(-63,57),'coal')
+    assert {(-61,56),(-61,57)} <= route
     # One filtered pickup sends the remaining coal to the steel furnaces.
     assert arm((-30,55),(-31,55),(-29,55),'coal')=='R'
     coal,second = path((-29,55),(-48,50),{'R':{'coal'}})

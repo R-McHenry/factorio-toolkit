@@ -57,25 +57,31 @@ def build():
     p.put('storage-chest',268,-18,'bar=1')
     p.save(CHIPS)
 
-    # The west smelter's lower ore belt already carries coal. Long filtered
-    # arms reach across our plate belt to pick up only fuel.
+    # Opposed side loads keep plates and fuel on separate lanes.
+    # One filtered tap on the lower ore line feeds all twelve furnaces.
     p=Parts()
     for x in (-75,-74):
         p.put('inserter',x,61,'N'+cap('steel-plate',180))
     p.pole(-73,61)
     p.row(-74,-74,62,'W')
-    p.col(-75,62,65)
-    p.row(-103,-75,66,'W')
+    p.col(-75,62,63)
+    p.row(-75,-74,64)
+    p.col(-73,64,66)
+    p.row(-73,-73,67,'W')
+    p.col(-74,67,67,'N')
+    p.put('inserter',-76,65,"W use_filters=true filters='[{\"index\":1,\"name\":\"coal\"}]'")
+    p.row(-75,-75,65)
+    p.col(-74,65,65)
+    p.row(-103,-74,66,'W')
     p.row(-103,-75,71)
     for x in CENTRES:
         p.put('stone-furnace',x,69)
         p.put('inserter',x,67,'N')
-        p.put('long-handed-inserter',x-1,67,"N use_filters=true filters='[{\"index\":1,\"name\":\"coal\"}]'")
         p.put('inserter',x,70,'N')
     for x in range(-105,-74,5):
         for y in (67,70):p.pole(x,y)
     p.put('inserter',-74,71,'W'+cap('steel-plate',180))
-    p.put('storage-chest',-73,71,'bar=12')
+    p.put('passive-provider-chest',-73,71,'bar=16')
     p.save(STEEL,'''module RelaySteel box (-105,61) (-73,71) {
   row = Literal<file="kw_relayworks_steel.ent"> @(0,0)
   port plate: in iron-plate @(-75,61,n)
@@ -181,7 +187,10 @@ def check(text=None):
     parse_plan(p)
     assert integrate(p)==p
     assert p.count('carry stone 50 in @-38,-17')==6
-    assert p.count('carry steel-plate 45 in @0,2')==2
+    for item in ('steel-plate','advanced-circuit','iron-gear-wheel'):
+        assert p.count(f'carry {item} 45 in @0,2')==2
+        if local:
+            assert p.count(f'carry {item} 90 in @0,2')==1
     assert 'when done portChips\n  carry iron-plate 72 in @39,-27' in p
     cat=Catalog.load()
     occupied={}
@@ -219,7 +228,7 @@ def check(text=None):
             total[e.name]+=1
             if e.name=='small-electric-pole':required.add(q)
             if 'inserter' in e.name:arms.append(q)
-            radius=25 if e.name=='storage-chest' or 'logistic_condition' in dict(e.attrs) else 55
+            radius=25 if e.name in ('storage-chest','passive-provider-chest') or 'logistic_condition' in dict(e.attrs) else 55
             assert min(cheb(q,r) for r in relays)<radius,('coverage',q)
             for t in l.cells(cat,e):
                 assert t not in occupied,(stem,t,occupied.get(t))
@@ -259,14 +268,25 @@ def check(text=None):
     for x in (-75,-74):
         assert occupied[x,60][1:3]==('transport-belt',4)
         cap_at((x,61),'steel-plate',180)
-    for y in range(62,66):assert occupied[-75,y][1:3]==('transport-belt',8)
+    from fk.physics.lanephys import fed
+    assert occupied[-77,65][1:3]==('transport-belt',4)
+    assert occupied[-76,65][1:3]==('inserter',12)
+    assert 'coal' in str(occupied[-76,65][3]['filters'])
+    assert total['long-handed-inserter']==0
+    def trace(points):
+        for (x,y),(u,v) in zip(points,points[1:]):
+            d={(0,-1):0,(1,0):4,(0,1):8,(-1,0):12}[u-x,v-y]
+            assert occupied[x,y][1:3]==('transport-belt',d),(x,y)
+    trace([(-74,62),(-75,62),(-75,63),(-75,64),(-74,64),(-73,64),
+           (-73,65),(-73,66),(-73,67),(-74,67),(-74,66)])
+    trace([(-75,65),(-74,65),(-74,66),(-75,66)])
+    lanes,lost=fed('belt',12,[(0,{'L':{'iron-plate'},'R':{'iron-plate'}}),
+                              (8,{'L':{'coal'},'R':{'coal'}})])
+    assert not lost and {tuple(items) for items in lanes.values()}=={('coal',),('iron-plate',)}
     for x in range(-103,-74):
         assert occupied[x,66][1:3]==('transport-belt',12)
         assert occupied[x,71][1:3]==('transport-belt',4)
     for x in CENTRES:
-        assert occupied[x-1,65][1:3]==('transport-belt',4)
-        assert occupied[x-1,67][1:3]==('long-handed-inserter',0)
-        assert 'coal' in str(occupied[x-1,67][3].get('filters'))
         for y in (67,70):assert occupied[x,y][1:3]==('inserter',0)
         assert occupied[x,69][1]=='stone-furnace'
     print('Power, reserve conditions, tap directions and construction reach checked.',total)

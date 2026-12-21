@@ -215,13 +215,30 @@ for p,(n,d) in pipes.items():
         else:
             if overlays.get(p,'').startswith('kw_flightpath'):problems.append(('unpaired pipe',p))
 found=set()
-for src,targets in [
+paths=[
     ((-27,-36),[(212,48),(166,143)]+[(x-1,157)for x in (175,182,189)]+[(x,108) for x in (278,282,286)]),
     ((159,231),[(x+1,157) for x in (175,182,189)]),
     ((213,101),[(x+2,151) for x in (175,182,189)]+[(214,48),(143,101)]),
     ((168,143),[(x-2,151) for x in (175,182,189)]),
     ((285,69),[(x,151)for x in (175,182,189)]+[(168,147),(285,93)]),
-]:
+]
+if 'kw_ignition_core.fkp' in plan:
+    # Check both ends of each additional refinery and both cracking rows.
+    for x in (178,185):
+        for (_,targets),q in zip(paths,[(x-1,176),(x+1,176),(x+2,170),(x-2,170),(x,170)]):
+            targets.append(q)
+    for x in range(177,194,4):
+        paths[0][1].append((x-1,133))
+        paths[2][1].append((x-1,137))
+        paths[4][1].append((x+1,133))
+    paths[0][1].append((165,133))
+    paths[3][1].extend([(167,133),(196,143)])
+    paths[4][1].append((167,137))
+    paths.append(((198,139),[(201,126)]+[(205,y) for y in range(130,146,3)]))
+    for p,stem in overlays.items():
+        if stem.startswith('kw_ignition') and props[foot[p]][0] in ('chemical-plant','oil-refinery') and foot[p] not in powered:
+            problems.append(('no oil power',foot[p]))
+for src,targets in paths:
     network=connected(flow,src)
     if found&network:problems.append(('mixing',src))
     found.update(network)
@@ -229,7 +246,7 @@ for src,targets in [
     if miss:problems.append(('pipe missing',src,miss))
     print(src,len(network),min(x for x,y in network),max(x for x,y in network),min(y for x,y in network),max(y for x,y in network))
 for p,z in overlays.items():
-    if z.startswith('kw_flightpath')and p in pipes and p not in found:
+    if z.startswith(('kw_flightpath','kw_ignition')) and p in pipes and p not in found:
         problems.append(('unconnected pipe',p))
 # The acid pump separates two networks. The upstream side is the
 # acid manifold from the starter. The downstream side connects the drills.

@@ -1,0 +1,7 @@
+module OreHead<ore> box (-8,-8) (6,-1) {
+  line = Literal<file="kw_headwater_head.ent"> @(0,0)
+  port fuel: in coal @(-8,-8,w)
+  port further: out coal @(6,-8,e)
+  port oreL, coalL: out $ore | coal @(-5,-1,s)
+  port coalR, oreR: out coal | $ore @(5,-1,s)
+}

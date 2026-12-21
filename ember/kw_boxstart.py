@@ -9,6 +9,7 @@ from fk.layout.text import dumps
 from kw_rim import terrain
 
 CASES, WEST = 'kw_boxstart_cases', 'kw_boxstart_west'
+PLATE = 'kw_boxstart_plate'
 SPENT = (-16,-13)
 STEP = {0:(0,-1), 4:(1,0), 8:(0,1), 12:(-1,0)}
 
@@ -24,7 +25,7 @@ def check():
     initial = read_reading('history90_layout.json').layout
     chunks,blocked,_ = terrain()
     pieces, pads = {}, set()
-    for name in (CASES,WEST):
+    for name in (CASES,WEST,PLATE):
         d = elaborate(name+'.fk')
         layout = standing_layout(d)
         table = asks(d)
@@ -40,7 +41,7 @@ def check():
 
     for name in ('starter','kw_westmill_port','kw_relayworks_steel','kw_stores_west',
                  'kw_machinefeed','kw_portworks','kw_shopfeed','kw_cases_core',
-                 'forge2steel',CASES,WEST):
+                 'forge2steel',CASES,WEST,PLATE):
         l = initial if name=='starter' else stamp(name)
         for e in l.entities.values():
             pieces[l.xy(e)] = (e,l.dir(e) or 0,set(l.cells(cat,e)))
@@ -85,15 +86,23 @@ def check():
         walk((x,49),(-72,51))
     arm((-72,53),(-72,51),(-72,55))
     walk((-72,55),(-72,56))
-    arm((-73,56),(-72,56),(-74,56))
+    # Machine outputs already have a bin. Give the recovered provider to the live iron lane.
     arm((-72,57),(-72,56),(-72,58))
-    assert pieces[-74,56][0].name==provider.name
+    lane=stamp('kw_armfeed')
+    belt=next(e for e in lane.entities.values() if lane.xy(e)==(13,37))
+    assert belt.name=='transport-belt' and lane.dir(belt)==4
+    pieces[13,37]=(belt,4,{(13,37)})
+    assert pieces[13,39][0].name==provider.name
+    assert pieces[12,38][0].name=='medium-electric-pole'
+    assert any(e.name=='roboport' and max(abs(x-13),abs(y-39))<25
+               for e in initial.entities.values() for x,y in [initial.xy(e)])
+    arm((13,38),(13,37),(13,39))
     assert pieces[-72,58][0].name=='storage-chest'
     arm((-73,59),(-73,60),(-73,58))
     iron = walk((-73,58),(-73,39))
     assert {(-75,49),(-78,40)}<=iron
     arm((-72,39),(-73,39),(-70,39))
-    for p,pole in [((-73,56),(-71,56)),((-73,59),(-73,61)),
+    for p,pole in [((13,38),(12,38)),((-73,59),(-73,61)),
                    ((-23,55),(-21,57)),((-22,55),(-21,57)),((-23,53),(-21,57))]:
         r = cat.entity(pieces[pole][0].name)['supply_area_distance']
         assert any(max(abs(x-pole[0]),abs(y-pole[1]))<r for x,y in pieces[p][2]),p
@@ -119,7 +128,7 @@ def check():
             assert ('braidbin','0','-2') in orders and 'decon -16,-13,-16,-13' in text
         assert 'steel-chest=2' in text and 'recipe @-4,2 assembling-machine-1 storage-chest' in text
         for stem,a,b in [('starter',0,0),*orders]:
-            if stem in (CASES,WEST,'kw_crates') or (stem,a,b)==('braidbin','0','-2'):
+            if stem in (CASES,WEST,PLATE,'kw_crates') or (stem,a,b)==('braidbin','0','-2'):
                 continue
             l = initial if stem=='starter' else stamp(stem)
             for e in l.entities.values():

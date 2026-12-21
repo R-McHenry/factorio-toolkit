@@ -1,0 +1,8 @@
+import Assembler from "machines.fk"
+
+module OilEquipment box (-1,-2) (1,1) {
+  press = Assembler<entity=assembling-machine-1,recipe=chemical-plant> @(0,0)
+  outfeed = Literal<file="kw_ignition_kit.ent"> @(0,0)
+  port product: out chemical-plant @(0,-2,n)
+}
+equipment = OilEquipment @(31,32)

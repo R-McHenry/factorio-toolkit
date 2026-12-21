@@ -1,0 +1,245 @@
+fkp 3 kw_headwater_mill
+inst copper stack origin 105,34 rot 0
+inst copper/0 module origin 105,34 rot 0 box -5,0,5,1
+inst copper/0/belts literal origin 105,34 rot 0
+inst copper/0/left module origin 103,35 rot 0 box -1,-1,0,0
+inst copper/0/left/m literal origin 103,35 rot 0
+inst copper/0/right module origin 108,35 rot 0 box -1,-1,0,0
+inst copper/0/right/m literal origin 108,35 rot 0
+inst copper/1 module origin 105,36 rot 0 box -5,0,5,1
+inst copper/1/belts literal origin 105,36 rot 0
+inst copper/1/left module origin 103,37 rot 0 box -1,-1,0,0
+inst copper/1/left/m literal origin 103,37 rot 0
+inst copper/1/right module origin 108,37 rot 0 box -1,-1,0,0
+inst copper/1/right/m literal origin 108,37 rot 0
+inst copper/2 module origin 105,38 rot 0 box -5,0,5,1
+inst copper/2/belts literal origin 105,38 rot 0
+inst copper/2/left module origin 103,39 rot 0 box -1,-1,0,0
+inst copper/2/left/m literal origin 103,39 rot 0
+inst copper/2/right module origin 108,39 rot 0 box -1,-1,0,0
+inst copper/2/right/m literal origin 108,39 rot 0
+inst copper/3 module origin 105,40 rot 0 box -5,0,5,1
+inst copper/3/belts literal origin 105,40 rot 0
+inst copper/3/left module origin 103,41 rot 0 box -1,-1,0,0
+inst copper/3/left/m literal origin 103,41 rot 0
+inst copper/3/right module origin 108,41 rot 0 box -1,-1,0,0
+inst copper/3/right/m literal origin 108,41 rot 0
+inst copper/4 module origin 105,42 rot 0 box -5,0,5,1
+inst copper/4/belts literal origin 105,42 rot 0
+inst copper/4/left module origin 103,43 rot 0 box -1,-1,0,0
+inst copper/4/left/m literal origin 103,43 rot 0
+inst copper/4/right module origin 108,43 rot 0 box -1,-1,0,0
+inst copper/4/right/m literal origin 108,43 rot 0
+inst copper/5 module origin 105,44 rot 0 box -5,0,5,1
+inst copper/5/belts literal origin 105,44 rot 0
+inst copper/5/left module origin 103,45 rot 0 box -1,-1,0,0
+inst copper/5/left/m literal origin 103,45 rot 0
+inst copper/5/right module origin 108,45 rot 0 box -1,-1,0,0
+inst copper/5/right/m literal origin 108,45 rot 0
+inst head module origin 105,34 rot 0 box -8,-8,6,-1
+inst head/line literal origin 105,34 rot 0
+inst poles literal origin 105,34 rot 0
+net copper/0/fuelLeft
+net copper/0/fuelRight
+net copper/0/oreLeft
+net copper/0/oreRight
+net copper/0/output
+net copper/1/fuelLeft
+net copper/1/fuelRight
+net copper/1/oreLeft
+net copper/1/oreRight
+net copper/1/output
+net copper/2/fuelLeft
+net copper/2/fuelRight
+net copper/2/oreLeft
+net copper/2/oreRight
+net copper/2/output
+net copper/3/fuelLeft
+net copper/3/fuelRight
+net copper/3/oreLeft
+net copper/3/oreRight
+net copper/3/output
+net copper/4/fuelLeft
+net copper/4/fuelRight
+net copper/4/oreLeft
+net copper/4/oreRight
+net copper/4/output
+net copper/5/fuelLeft
+net copper/5/fuelRight
+net copper/5/oreLeft
+net copper/5/oreRight
+net copper/5/output
+net copper/mate0.0
+net copper/mate0.1
+net copper/mate0.2
+net copper/mate0.3
+net copper/mate0.4
+net copper/mate1.0
+net copper/mate1.1
+net copper/mate1.2
+net copper/mate1.3
+net copper/mate1.4
+net copper/mate2.0
+net copper/mate2.1
+net copper/mate2.2
+net copper/mate2.3
+net copper/mate2.4
+net copper/mate3.0
+net copper/mate3.1
+net copper/mate3.2
+net copper/mate3.3
+net copper/mate3.4
+net copper/mate4.0
+net copper/mate4.1
+net copper/mate4.2
+net copper/mate4.3
+net copper/mate4.4
+w 0 copper head/line/40 poles/2
+w 0 copper head/line/41 poles/5
+w 0 copper poles/2 poles/3
+w 0 copper poles/2 poles/6
+w 0 copper poles/3 poles/4
+w 0 copper poles/4 poles/5
+w 0 copper poles/6 poles/7
+w 0 copper poles/6 poles/10
+w 0 copper poles/7 poles/8
+w 0 copper poles/8 poles/9
+w 0 copper poles/10 poles/11
+w 0 copper poles/10 poles/14
+w 0 copper poles/10 poles/15
+w 0 copper poles/11 poles/12
+w 0 copper poles/11 poles/16
+w 0 copper poles/12 poles/13
+w 0 copper poles/12 poles/17
+w 0 copper poles/13 poles/18
+e copper/0/belts/1 transport-belt 100,34 S
+e copper/0/belts/2 transport-belt 100,35 S
+e copper/0/belts/3 transport-belt 110,34 S
+e copper/0/belts/4 transport-belt 110,35 S
+e copper/0/belts/5 transport-belt 105,34 S
+e copper/0/belts/6 transport-belt 105,35 S
+e copper/0/belts/7 inserter 101,35 W
+e copper/0/belts/8 inserter 104,35 W
+e copper/0/belts/9 inserter 109,35 E
+e copper/0/belts/10 inserter 106,35 E
+e copper/0/left/m/m stone-furnace 103,35 recipe=copper-plate fuel=coal
+e copper/0/right/m/m stone-furnace 108,35 recipe=copper-plate fuel=coal
+e copper/1/belts/1 transport-belt 100,36 S
+e copper/1/belts/2 transport-belt 100,37 S
+e copper/1/belts/3 transport-belt 110,36 S
+e copper/1/belts/4 transport-belt 110,37 S
+e copper/1/belts/5 transport-belt 105,36 S
+e copper/1/belts/6 transport-belt 105,37 S
+e copper/1/belts/7 inserter 101,37 W
+e copper/1/belts/8 inserter 104,37 W
+e copper/1/belts/9 inserter 109,37 E
+e copper/1/belts/10 inserter 106,37 E
+e copper/1/left/m/m stone-furnace 103,37 recipe=copper-plate fuel=coal
+e copper/1/right/m/m stone-furnace 108,37 recipe=copper-plate fuel=coal
+e copper/2/belts/1 transport-belt 100,38 S
+e copper/2/belts/2 transport-belt 100,39 S
+e copper/2/belts/3 transport-belt 110,38 S
+e copper/2/belts/4 transport-belt 110,39 S
+e copper/2/belts/5 transport-belt 105,38 S
+e copper/2/belts/6 transport-belt 105,39 S
+e copper/2/belts/7 inserter 101,39 W
+e copper/2/belts/8 inserter 104,39 W
+e copper/2/belts/9 inserter 109,39 E
+e copper/2/belts/10 inserter 106,39 E
+e copper/2/left/m/m stone-furnace 103,39 recipe=copper-plate fuel=coal
+e copper/2/right/m/m stone-furnace 108,39 recipe=copper-plate fuel=coal
+e copper/3/belts/1 transport-belt 100,40 S
+e copper/3/belts/2 transport-belt 100,41 S
+e copper/3/belts/3 transport-belt 110,40 S
+e copper/3/belts/4 transport-belt 110,41 S
+e copper/3/belts/5 transport-belt 105,40 S
+e copper/3/belts/6 transport-belt 105,41 S
+e copper/3/belts/7 inserter 101,41 W
+e copper/3/belts/8 inserter 104,41 W
+e copper/3/belts/9 inserter 109,41 E
+e copper/3/belts/10 inserter 106,41 E
+e copper/3/left/m/m stone-furnace 103,41 recipe=copper-plate fuel=coal
+e copper/3/right/m/m stone-furnace 108,41 recipe=copper-plate fuel=coal
+e copper/4/belts/1 transport-belt 100,42 S
+e copper/4/belts/2 transport-belt 100,43 S
+e copper/4/belts/3 transport-belt 110,42 S
+e copper/4/belts/4 transport-belt 110,43 S
+e copper/4/belts/5 transport-belt 105,42 S
+e copper/4/belts/6 transport-belt 105,43 S
+e copper/4/belts/7 inserter 101,43 W
+e copper/4/belts/8 inserter 104,43 W
+e copper/4/belts/9 inserter 109,43 E
+e copper/4/belts/10 inserter 106,43 E
+e copper/4/left/m/m stone-furnace 103,43 recipe=copper-plate fuel=coal
+e copper/4/right/m/m stone-furnace 108,43 recipe=copper-plate fuel=coal
+e copper/5/belts/1 transport-belt 100,44 S
+e copper/5/belts/2 transport-belt 100,45 S
+e copper/5/belts/3 transport-belt 110,44 S
+e copper/5/belts/4 transport-belt 110,45 S
+e copper/5/belts/5 transport-belt 105,44 S
+e copper/5/belts/6 transport-belt 105,45 S
+e copper/5/belts/7 inserter 101,45 W
+e copper/5/belts/8 inserter 104,45 W
+e copper/5/belts/9 inserter 109,45 E
+e copper/5/belts/10 inserter 106,45 E
+e copper/5/left/m/m stone-furnace 103,45 recipe=copper-plate fuel=coal
+e copper/5/right/m/m stone-furnace 108,45 recipe=copper-plate fuel=coal
+e head/line/1 transport-belt 97,26 E
+e head/line/2 inserter 99,27
+e head/line/3 transport-belt 99,28 S
+e head/line/4 transport-belt 99,29 S
+e head/line/5 transport-belt 99,30 S
+e head/line/6 transport-belt 99,31 S
+e head/line/7 transport-belt 99,32 E
+e head/line/8 transport-belt 98,26 E
+e head/line/9 transport-belt 99,26 E
+e head/line/10 transport-belt 100,26 E
+e head/line/11 transport-belt 101,26 E
+e head/line/12 transport-belt 102,26 E
+e head/line/13 transport-belt 103,26 E
+e head/line/14 underground-belt 104,26 E ug=in
+e head/line/15 underground-belt 106,26 E ug=out
+e head/line/16 transport-belt 107,26 E
+e head/line/17 transport-belt 108,26 E
+e head/line/18 transport-belt 109,26 E
+e head/line/19 inserter 111,27
+e head/line/20 transport-belt 111,28 S
+e head/line/21 transport-belt 111,29 S
+e head/line/22 transport-belt 111,30 S
+e head/line/23 transport-belt 111,31 S
+e head/line/24 transport-belt 111,32 W
+e head/line/25 transport-belt 110,26 E
+e head/line/26 transport-belt 111,26 E
+e head/line/27 transport-belt 105,32 W
+e head/line/28 transport-belt 104,32 W
+e head/line/29 transport-belt 103,32 W
+e head/line/30 transport-belt 102,32 W
+e head/line/31 transport-belt 101,32 W
+e head/line/32 transport-belt 106,32 E
+e head/line/33 transport-belt 107,32 E
+e head/line/34 transport-belt 108,32 E
+e head/line/35 transport-belt 109,32 E
+e head/line/36 transport-belt 100,32 S
+e head/line/37 transport-belt 100,33 S
+e head/line/38 transport-belt 110,32 S
+e head/line/39 transport-belt 110,33 S
+e head/line/40 small-electric-pole 101,29
+e head/line/41 small-electric-pole 109,29
+e poles/1 splitter 105,31 S
+e poles/2 small-electric-pole 101,34
+e poles/3 small-electric-pole 104,34
+e poles/4 small-electric-pole 106,34
+e poles/5 small-electric-pole 109,34
+e poles/6 small-electric-pole 101,38
+e poles/7 small-electric-pole 104,38
+e poles/8 small-electric-pole 106,38
+e poles/9 small-electric-pole 109,38
+e poles/10 small-electric-pole 101,42
+e poles/11 small-electric-pole 104,42
+e poles/12 small-electric-pole 106,42
+e poles/13 small-electric-pole 109,42
+e poles/14 small-electric-pole 98,42
+e poles/15 small-electric-pole 101,44
+e poles/16 small-electric-pole 104,44
+e poles/17 small-electric-pole 106,44
+e poles/18 small-electric-pole 109,44

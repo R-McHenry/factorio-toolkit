@@ -25,13 +25,29 @@ def build():
     p.put('inserter',-28,3,'N')
     p.save(BENCH)
 
+DUAL = """[
+  when built hatchTip and research logistic-robotics
+  recipe @-28,1 assembling-machine-2 logistic-robot
+  carry advanced-circuit 24 in @-28,1 --slot 0
+]
+on courierRed repeat 160s when research logistic-robotics and built hatchTip and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0"""
+
 def integrate(plan):
+    if 'kw_hatchery_tip.fkp' in plan:
+        return plan
     if 'courier: paste' not in plan:
         plan=plan.replace('# Four connected mine rows.', ORDERS+'\n# Four connected mine rows.')
     return plan
 
 def check(plan):
     parse_plan(plan)
+    if 'kw_hatchery_tip.fkp' in plan:
+        import kw_hatchery
+        assert DUAL in plan and 'on releaseHaulers ' in plan and 'on releaseBuilders ' in plan
+        assert 'hatchDesk: decon -28,-2,-28,-2' in plan
+        assert 'when built hatchDesk\n  hatchTip:' in plan
+        kw_hatchery.check()
+        return
     assert ORDERS in plan
     assert 'decon -30,1,-26,1' in plan and 'turn @-25,1 transport-belt W' in plan
     cat=Catalog.load()

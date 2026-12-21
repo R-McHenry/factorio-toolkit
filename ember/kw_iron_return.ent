@@ -47,9 +47,8 @@ transport-belt 44,61 W
 transport-belt 43,61 W
 transport-belt 42,61 W
 transport-belt 41,61 W
-transport-belt 40,61 W
-transport-belt 39,61 W
-transport-belt 38,61 W
+underground-belt 40,61 W ug=in
+underground-belt 38,61 W ug=out
 transport-belt 37,61 W
 underground-belt 36,61 W ug=in
 underground-belt 34,61 W ug=out

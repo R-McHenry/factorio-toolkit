@@ -1,0 +1,5 @@
+import StartupTwin from "kw_headwater_cells.fk"
+import OreHead from "kw_headwater_head.fk"
+head = OreHead<ore=copper-ore> @(105,34)
+poles = Literal<file="kw_headwater_mill.ent"> @(105,34)
+copper = Stack<cell=StartupTwin,ore=copper-ore,recipe=copper-plate,product=copper-plate,n=6,along=plates> @(105,34)

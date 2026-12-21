@@ -14,8 +14,10 @@ def check():
     # Use the same compiler and canonical wire check as the adjacent workshop.
     link = kw_westbelts.compile_site(cat, '--build' in sys.argv, 'kw_redpower_coal')
     at = {link.xy(e): e for e in link.entities.values()}
-    assert len(at) == 34
+    assert len(at) == 37
     at[-64,54] = at[-63,54]
+    assert link.dir(at[-62,57]) == 4 and json.loads(dict(at[-62,57].attrs)['filters']) == [dict(index=1,name='coal')]
+    assert link.dir(at[-63,57]) == 12 and not link.dir(at[-64,57])
     arm = at[-62,56]
     assert arm.name == 'inserter' and link.dir(arm) == 4
     assert dict(arm.attrs)['use_filters'] == 'true'
@@ -35,7 +37,12 @@ def check():
     upstream = {l.xy(e):e for l in (feed,belts,steel) for e in l.entities.values()}
     assert upstream[-64,60].name == 'underground-belt'
     assert dict(upstream[-70,71].attrs)['recipe'] == 'transport-belt'
-    assert upstream[-73,71].name == 'storage-chest'
+    assert upstream[-73,71].name == 'passive-provider-chest'
+    assert int(dict(upstream[-73,71].attrs)['bar']) == 16
+    rule = json.loads(dict(machines[-73,73].attrs)['circuit_condition'])
+    assert (rule['first_signal']['name'], rule['comparator'], rule['constant']) == ('underground-belt', '<', 180)
+    for name in ('kilnway-open.plan', 'kilnway.plan'):
+        assert '  wire @-73,73 long-handed-inserter @-73,71 passive-provider-chest red' in Path(name).read_text()
     assert dict(machines[-72,75].attrs)['recipe'] == 'underground-belt'
     assert not shop.dir(machines[-64,61]) and not shop.dir(machines[-71,73])
     assert shop.dir(machines[-70,74]) == 4

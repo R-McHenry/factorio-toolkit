@@ -15,13 +15,17 @@ e reserve/line/11 transport-belt 39,55 S
 e reserve/line/12 transport-belt 39,56 S
 e reserve/line/13 transport-belt 39,57 S
 e reserve/line/14 transport-belt 39,58 S
-e reserve/line/15 underground-belt 39,59 S ug=in
-e reserve/line/16 underground-belt 39,64 S ug=out
-e reserve/line/17 transport-belt 39,65 S
-e reserve/line/18 transport-belt 39,66 S
-e reserve/line/19 transport-belt 39,67 S
-e reserve/line/20 transport-belt 39,68 S
-e reserve/line/21 transport-belt 39,69 W
-e reserve/line/22 transport-belt 38,69 W
-e reserve/line/23 transport-belt 37,69 W
-e reserve/line/24 transport-belt 36,69 W
+e reserve/line/15 transport-belt 39,59 S
+e reserve/line/16 transport-belt 39,60 S
+e reserve/line/17 transport-belt 39,61 S
+e reserve/line/18 transport-belt 39,62 S
+e reserve/line/19 transport-belt 39,63 S
+e reserve/line/20 transport-belt 39,64 S
+e reserve/line/21 transport-belt 39,65 S
+e reserve/line/22 transport-belt 39,66 S
+e reserve/line/23 transport-belt 39,67 S
+e reserve/line/24 transport-belt 39,68 S
+e reserve/line/25 transport-belt 39,69 W
+e reserve/line/26 transport-belt 38,69 W
+e reserve/line/27 transport-belt 37,69 W
+e reserve/line/28 transport-belt 36,69 W

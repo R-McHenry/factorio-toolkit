@@ -1,0 +1,54 @@
+# Oil equipment feeds the standing storage chest beside the drill press.
+[
+  at 96m
+  oilKit: paste kw_ignition_kit.fkp @0,0 ghosts strict
+  when built oilKit
+  carry steel-plate 10 in @31,32 --slot 0
+  carry iron-gear-wheel 10 in @31,32 --slot 1
+  carry electronic-circuit 10 in @31,32 --slot 2
+  carry pipe 10 in @31,32 --slot 3
+  when finished @31,32 >= 2
+  at 112m
+  at +5s
+  # Add five pumpjacks to the two already available.
+  recipe @31,32 assembling-machine-1 pumpjack
+  carry steel-plate 25 in @31,32 --slot 0
+  carry iron-gear-wheel 50 in @31,32 --slot 1
+  carry electronic-circuit 25 in @31,32 --slot 2
+  carry pipe 50 in @31,32 --slot 3
+  when made pumpjack >= 10
+  at +5s
+  recipe @31,32 assembling-machine-1 storage-tank
+  carry iron-plate 80 in @31,32 --slot 0
+  carry steel-plate 20 in @31,32 --slot 1
+  # Three tanks by minute 96, then three priority controls and the gas buffer.
+  when made storage-tank >= 7
+  at +10s
+  changeover: recipe @31,32 assembling-machine-1 oil-refinery
+  # Two older refineries predate the nine needed at this field.
+  carry steel-plate 45 in @31,32 --slot 0
+  carry iron-gear-wheel 30 in @31,32 --slot 1
+  carry electronic-circuit 30 in @31,32 --slot 2
+  carry pipe 30 in @31,32 --slot 3
+  carry stone-brick 30 in @31,32 --slot 4
+  when made oil-refinery >= 5
+  carry steel-plate 45 in @31,32 --slot 0
+  carry iron-gear-wheel 30 in @31,32 --slot 1
+  carry electronic-circuit 30 in @31,32 --slot 2
+  carry pipe 30 in @31,32 --slot 3
+  carry stone-brick 30 in @31,32 --slot 4
+  when made oil-refinery >= 8
+  carry steel-plate 45 in @31,32 --slot 0
+  carry iron-gear-wheel 30 in @31,32 --slot 1
+  carry electronic-circuit 30 in @31,32 --slot 2
+  carry pipe 30 in @31,32 --slot 3
+  carry stone-brick 30 in @31,32 --slot 4
+  when made oil-refinery >= 11
+  at +5s
+  # Finish the 22-plant surface bill alongside the capped oil mall.
+  recipe @31,32 assembling-machine-1 chemical-plant
+  carry steel-plate 65 in @31,32 --slot 0
+  carry iron-gear-wheel 65 in @31,32 --slot 1
+  carry electronic-circuit 65 in @31,32 --slot 2
+  carry pipe 65 in @31,32 --slot 3
+]

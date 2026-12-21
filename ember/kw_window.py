@@ -100,6 +100,7 @@ def report(series,start=None,end=None):
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
     'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
+    'Power and robots':'prime hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
     'Construction':'portWorks westBuffer bank beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
     'Relay inputs':'steamIron redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
@@ -120,13 +121,19 @@ def fronts(stem,end=None):
     wanted=set(' '.join(FRONTS.values()).split())
     stamps={}
     readings={}
+    upgrades={}
     with record(stem,'.jsonl').open(encoding='utf8') as f:
         for line in f:
-            if 'paste ' not in line and 'seen' not in line:continue
+            if 'paste ' not in line and 'seen' not in line and 'upgrade @' not in line:continue
             r=json.loads(line)
             at=r.get('tick') or r.get('done')
             if not at or (end and at>end*3600):continue
             tag=r.get('name')
+            if r['row']=='action' and r.get('done'):
+                change=re.fullmatch(r'upgrade @(-?\d+),(-?\d+) ([\w-]+) ([\w-]+)',r.get('words',''))
+                if change:
+                    x,y,old,new=change.groups()
+                    upgrades[int(x),int(y),old]=new
             if r['row']=='action' and tag in wanted and r['words'].startswith('paste '):
                 # Count accepted sites only. A held paste still carries intentions.
                 delta=r.get('changed') or {}
@@ -147,8 +154,17 @@ def fronts(stem,end=None):
                 gaps=Counter()
                 running=Counter()
                 cargo=Counter()
+                changed=0
+                missing=[]
                 for (x,y),n in items:
                     obs=live.get((x,y,n),{})
+                    # A recorded upgrade only counts after a survey sees its replacement.
+                    if not obs and (x,y,n) in upgrades:
+                        new=upgrades[x,y,n]
+                        target=live.get((x,y,new),{})
+                        if target.get('state')=='standing':
+                            obs=target
+                            changed+=1
                     state=obs.get('state')
                     if state=='standing':
                         if n in ('stone-furnace','steel-furnace','electric-mining-drill','assembling-machine-1','assembling-machine-2'):
@@ -156,15 +172,18 @@ def fronts(stem,end=None):
                         if 'belt' in n or n=='splitter':
                             for _,kind,num in obs['holds']:cargo[kind]+=num
                         continue
+                    missing.append((x,y))
                     if state=='ghost':gaps[n]+=1
                     else:gaps['absent or changed']+=1
-                readings[label]=(at,len(items),gaps,running,cargo)
+                readings[label]=(at,len(items),gaps,running,cargo,changed,missing)
     print(f'\n{stem}   Standing / ordered in the last survey covering each entire stamp')
     for group,labels in FRONTS.items():
         for tag in labels.split():
             if tag not in readings:continue
-            t,count,gaps,running,cargo=readings[tag]
+            t,count,gaps,running,cargo,changed,missing=readings[tag]
             detail=', '.join(f'{n} {v}' for n,v in gaps.most_common(3))
+            if 0<len(missing)<=3:detail+=' at '+', '.join(f'({x},{y})' for x,y in missing)
+            if changed:detail+=f'  upgraded {changed}'
             print(f'  {group:16} {tag:17} {t/3600:6.2f}m  {count-sum(gaps.values()):4d}/{count:<4d} {detail}')
             if group in ('Western supply','Construction') and (running or cargo):
                 parts=[]

@@ -127,6 +127,10 @@ def check():
     assert pickup==(-61,56) and pickup in belts
     assert 'coal' in dict(site[-62,56][0].attrs)['filters']
     walk(drop,(-64,52))
+    pickup,drop = arm(-62,57)
+    assert pickup==(-61,57) and pickup in belts
+    assert 'coal' in dict(site[-62,57][0].attrs)['filters']
+    walk(drop,(-64,52))
     assert site[-63,54][0].name=='splitter'
     assert (-61,27) in walk((-63,54),(-61,12))
     iron = walk((37,-30),(47,-30))

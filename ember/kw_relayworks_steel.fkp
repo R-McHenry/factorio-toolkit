@@ -1,147 +1,144 @@
 fkp 3 kw_relayworks_steel
 inst site module origin 0,0 rot 0 box -105,61,-73,71
 inst site/row literal origin 0,0 rot 0
-w 0 copper site/row/3 site/row/127
-w 0 copper site/row/115 site/row/116
-w 0 copper site/row/115 site/row/117
-w 0 copper site/row/117 site/row/118
-w 0 copper site/row/117 site/row/119
-w 0 copper site/row/119 site/row/120
-w 0 copper site/row/119 site/row/121
-w 0 copper site/row/121 site/row/122
-w 0 copper site/row/121 site/row/123
-w 0 copper site/row/123 site/row/124
-w 0 copper site/row/123 site/row/125
-w 0 copper site/row/125 site/row/126
-w 0 copper site/row/125 site/row/127
-w 0 copper site/row/127 site/row/128
+w 0 copper site/row/3 site/row/124
+w 0 copper site/row/112 site/row/113
+w 0 copper site/row/112 site/row/114
+w 0 copper site/row/114 site/row/115
+w 0 copper site/row/114 site/row/116
+w 0 copper site/row/116 site/row/117
+w 0 copper site/row/116 site/row/118
+w 0 copper site/row/118 site/row/119
+w 0 copper site/row/118 site/row/120
+w 0 copper site/row/120 site/row/121
+w 0 copper site/row/120 site/row/122
+w 0 copper site/row/122 site/row/123
+w 0 copper site/row/122 site/row/124
+w 0 copper site/row/124 site/row/125
 e site/row/1 inserter -75,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
 e site/row/2 inserter -74,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
 e site/row/3 small-electric-pole -73,61
 e site/row/4 transport-belt -74,62 W
 e site/row/5 transport-belt -75,62 S
 e site/row/6 transport-belt -75,63 S
-e site/row/7 transport-belt -75,64 S
-e site/row/8 transport-belt -75,65 S
-e site/row/9 transport-belt -103,66 W
-e site/row/10 transport-belt -102,66 W
-e site/row/11 transport-belt -101,66 W
-e site/row/12 transport-belt -100,66 W
-e site/row/13 transport-belt -99,66 W
-e site/row/14 transport-belt -98,66 W
-e site/row/15 transport-belt -97,66 W
-e site/row/16 transport-belt -96,66 W
-e site/row/17 transport-belt -95,66 W
-e site/row/18 transport-belt -94,66 W
-e site/row/19 transport-belt -93,66 W
-e site/row/20 transport-belt -92,66 W
-e site/row/21 transport-belt -91,66 W
-e site/row/22 transport-belt -90,66 W
-e site/row/23 transport-belt -89,66 W
-e site/row/24 transport-belt -88,66 W
-e site/row/25 transport-belt -87,66 W
-e site/row/26 transport-belt -86,66 W
-e site/row/27 transport-belt -85,66 W
-e site/row/28 transport-belt -84,66 W
-e site/row/29 transport-belt -83,66 W
-e site/row/30 transport-belt -82,66 W
-e site/row/31 transport-belt -81,66 W
-e site/row/32 transport-belt -80,66 W
-e site/row/33 transport-belt -79,66 W
-e site/row/34 transport-belt -78,66 W
-e site/row/35 transport-belt -77,66 W
-e site/row/36 transport-belt -76,66 W
-e site/row/37 transport-belt -75,66 W
-e site/row/38 transport-belt -103,71 E
-e site/row/39 transport-belt -102,71 E
-e site/row/40 transport-belt -101,71 E
-e site/row/41 transport-belt -100,71 E
-e site/row/42 transport-belt -99,71 E
-e site/row/43 transport-belt -98,71 E
-e site/row/44 transport-belt -97,71 E
-e site/row/45 transport-belt -96,71 E
-e site/row/46 transport-belt -95,71 E
-e site/row/47 transport-belt -94,71 E
-e site/row/48 transport-belt -93,71 E
-e site/row/49 transport-belt -92,71 E
-e site/row/50 transport-belt -91,71 E
-e site/row/51 transport-belt -90,71 E
-e site/row/52 transport-belt -89,71 E
-e site/row/53 transport-belt -88,71 E
-e site/row/54 transport-belt -87,71 E
-e site/row/55 transport-belt -86,71 E
-e site/row/56 transport-belt -85,71 E
-e site/row/57 transport-belt -84,71 E
-e site/row/58 transport-belt -83,71 E
-e site/row/59 transport-belt -82,71 E
-e site/row/60 transport-belt -81,71 E
-e site/row/61 transport-belt -80,71 E
-e site/row/62 transport-belt -79,71 E
-e site/row/63 transport-belt -78,71 E
-e site/row/64 transport-belt -77,71 E
-e site/row/65 transport-belt -76,71 E
-e site/row/66 transport-belt -75,71 E
-e site/row/67 stone-furnace -76,69
-e site/row/68 inserter -76,67
-e site/row/69 long-handed-inserter -77,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/70 inserter -76,70
-e site/row/71 stone-furnace -78,69
-e site/row/72 inserter -78,67
-e site/row/73 long-handed-inserter -79,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/74 inserter -78,70
-e site/row/75 stone-furnace -81,69
-e site/row/76 inserter -81,67
-e site/row/77 long-handed-inserter -82,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/78 inserter -81,70
-e site/row/79 stone-furnace -83,69
-e site/row/80 inserter -83,67
-e site/row/81 long-handed-inserter -84,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/82 inserter -83,70
-e site/row/83 stone-furnace -86,69
-e site/row/84 inserter -86,67
-e site/row/85 long-handed-inserter -87,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/86 inserter -86,70
-e site/row/87 stone-furnace -88,69
-e site/row/88 inserter -88,67
-e site/row/89 long-handed-inserter -89,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/90 inserter -88,70
-e site/row/91 stone-furnace -91,69
-e site/row/92 inserter -91,67
-e site/row/93 long-handed-inserter -92,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/94 inserter -91,70
-e site/row/95 stone-furnace -93,69
-e site/row/96 inserter -93,67
-e site/row/97 long-handed-inserter -94,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/98 inserter -93,70
-e site/row/99 stone-furnace -96,69
-e site/row/100 inserter -96,67
-e site/row/101 long-handed-inserter -97,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
+e site/row/7 transport-belt -75,64 E
+e site/row/8 transport-belt -74,64 E
+e site/row/9 transport-belt -73,64 S
+e site/row/10 transport-belt -73,65 S
+e site/row/11 transport-belt -73,66 S
+e site/row/12 transport-belt -73,67 W
+e site/row/13 transport-belt -74,67
+e site/row/14 inserter -76,65 W filters='[{"index":1,"name":"coal"}]' use_filters=true
+e site/row/15 transport-belt -75,65 E
+e site/row/16 transport-belt -74,65 S
+e site/row/17 transport-belt -103,66 W
+e site/row/18 transport-belt -102,66 W
+e site/row/19 transport-belt -101,66 W
+e site/row/20 transport-belt -100,66 W
+e site/row/21 transport-belt -99,66 W
+e site/row/22 transport-belt -98,66 W
+e site/row/23 transport-belt -97,66 W
+e site/row/24 transport-belt -96,66 W
+e site/row/25 transport-belt -95,66 W
+e site/row/26 transport-belt -94,66 W
+e site/row/27 transport-belt -93,66 W
+e site/row/28 transport-belt -92,66 W
+e site/row/29 transport-belt -91,66 W
+e site/row/30 transport-belt -90,66 W
+e site/row/31 transport-belt -89,66 W
+e site/row/32 transport-belt -88,66 W
+e site/row/33 transport-belt -87,66 W
+e site/row/34 transport-belt -86,66 W
+e site/row/35 transport-belt -85,66 W
+e site/row/36 transport-belt -84,66 W
+e site/row/37 transport-belt -83,66 W
+e site/row/38 transport-belt -82,66 W
+e site/row/39 transport-belt -81,66 W
+e site/row/40 transport-belt -80,66 W
+e site/row/41 transport-belt -79,66 W
+e site/row/42 transport-belt -78,66 W
+e site/row/43 transport-belt -77,66 W
+e site/row/44 transport-belt -76,66 W
+e site/row/45 transport-belt -75,66 W
+e site/row/46 transport-belt -74,66 W
+e site/row/47 transport-belt -103,71 E
+e site/row/48 transport-belt -102,71 E
+e site/row/49 transport-belt -101,71 E
+e site/row/50 transport-belt -100,71 E
+e site/row/51 transport-belt -99,71 E
+e site/row/52 transport-belt -98,71 E
+e site/row/53 transport-belt -97,71 E
+e site/row/54 transport-belt -96,71 E
+e site/row/55 transport-belt -95,71 E
+e site/row/56 transport-belt -94,71 E
+e site/row/57 transport-belt -93,71 E
+e site/row/58 transport-belt -92,71 E
+e site/row/59 transport-belt -91,71 E
+e site/row/60 transport-belt -90,71 E
+e site/row/61 transport-belt -89,71 E
+e site/row/62 transport-belt -88,71 E
+e site/row/63 transport-belt -87,71 E
+e site/row/64 transport-belt -86,71 E
+e site/row/65 transport-belt -85,71 E
+e site/row/66 transport-belt -84,71 E
+e site/row/67 transport-belt -83,71 E
+e site/row/68 transport-belt -82,71 E
+e site/row/69 transport-belt -81,71 E
+e site/row/70 transport-belt -80,71 E
+e site/row/71 transport-belt -79,71 E
+e site/row/72 transport-belt -78,71 E
+e site/row/73 transport-belt -77,71 E
+e site/row/74 transport-belt -76,71 E
+e site/row/75 transport-belt -75,71 E
+e site/row/76 stone-furnace -76,69
+e site/row/77 inserter -76,67
+e site/row/78 inserter -76,70
+e site/row/79 stone-furnace -78,69
+e site/row/80 inserter -78,67
+e site/row/81 inserter -78,70
+e site/row/82 stone-furnace -81,69
+e site/row/83 inserter -81,67
+e site/row/84 inserter -81,70
+e site/row/85 stone-furnace -83,69
+e site/row/86 inserter -83,67
+e site/row/87 inserter -83,70
+e site/row/88 stone-furnace -86,69
+e site/row/89 inserter -86,67
+e site/row/90 inserter -86,70
+e site/row/91 stone-furnace -88,69
+e site/row/92 inserter -88,67
+e site/row/93 inserter -88,70
+e site/row/94 stone-furnace -91,69
+e site/row/95 inserter -91,67
+e site/row/96 inserter -91,70
+e site/row/97 stone-furnace -93,69
+e site/row/98 inserter -93,67
+e site/row/99 inserter -93,70
+e site/row/100 stone-furnace -96,69
+e site/row/101 inserter -96,67
 e site/row/102 inserter -96,70
 e site/row/103 stone-furnace -98,69
 e site/row/104 inserter -98,67
-e site/row/105 long-handed-inserter -99,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/106 inserter -98,70
-e site/row/107 stone-furnace -101,69
-e site/row/108 inserter -101,67
-e site/row/109 long-handed-inserter -102,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/110 inserter -101,70
-e site/row/111 stone-furnace -103,69
-e site/row/112 inserter -103,67
-e site/row/113 long-handed-inserter -104,67 filters='[{"index":1,"name":"coal"}]' use_filters=true
-e site/row/114 inserter -103,70
-e site/row/115 small-electric-pole -105,67
-e site/row/116 small-electric-pole -105,70
-e site/row/117 small-electric-pole -100,67
-e site/row/118 small-electric-pole -100,70
-e site/row/119 small-electric-pole -95,67
-e site/row/120 small-electric-pole -95,70
-e site/row/121 small-electric-pole -90,67
-e site/row/122 small-electric-pole -90,70
-e site/row/123 small-electric-pole -85,67
-e site/row/124 small-electric-pole -85,70
-e site/row/125 small-electric-pole -80,67
-e site/row/126 small-electric-pole -80,70
-e site/row/127 small-electric-pole -75,67
-e site/row/128 small-electric-pole -75,70
-e site/row/129 inserter -74,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
-e site/row/130 storage-chest -73,71 bar=12
+e site/row/105 inserter -98,70
+e site/row/106 stone-furnace -101,69
+e site/row/107 inserter -101,67
+e site/row/108 inserter -101,70
+e site/row/109 stone-furnace -103,69
+e site/row/110 inserter -103,67
+e site/row/111 inserter -103,70
+e site/row/112 small-electric-pole -105,67
+e site/row/113 small-electric-pole -105,70
+e site/row/114 small-electric-pole -100,67
+e site/row/115 small-electric-pole -100,70
+e site/row/116 small-electric-pole -95,67
+e site/row/117 small-electric-pole -95,70
+e site/row/118 small-electric-pole -90,67
+e site/row/119 small-electric-pole -90,70
+e site/row/120 small-electric-pole -85,67
+e site/row/121 small-electric-pole -85,70
+e site/row/122 small-electric-pole -80,67
+e site/row/123 small-electric-pole -80,70
+e site/row/124 small-electric-pole -75,67
+e site/row/125 small-electric-pole -75,70
+e site/row/126 inserter -74,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+e site/row/127 passive-provider-chest -73,71 bar=16

@@ -14,13 +14,13 @@ from fk.geom.transform import Node
 from fk.layout.record import Layout, InstRec, WireRec
 
 ZONES={
-    'works': 'bridge coal lead reach feed mill shopGrid steelrow cuMill south shop shopPort busPort coalPit',
-    'eastIron': 'entry spur east1 east2 east3 oreReach eastOre oreline bus backhaul localSteel',
-    'service': 'minePort steelPort shore halfway wellPorts bluePort',
-    'copper': 'n1 n2 n3 northpit extraCu extraCopperMill',
+    'works': 'bridge coal lead reach feed mill shopGrid steelrow cuMill south shop shopPort coalPit',
+    'eastIron': 'entry spur east1 east2 east3 oreReach eastOre oreline balanced',
+    'service': 'busPort minePort steelPort shore halfway wellPorts bluePort',
+    'copper': 'n1 n2 n3 northpit',
     'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
-    'bulk': 'balanced moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
+    'bulk': 'bus backhaul localSteel extraCu extraCopperMill moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
     'campus': 'school packSteel batteryLine airframes packRelay facultyFeed facultyPort pairedPacks faculty',
     'brick': 'fireBrick firePress stoneLine',
@@ -167,9 +167,11 @@ def compile_zones(save=False):
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 WAVES = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 102m', 'plantWorks'),
-    ('Bulk ores and power', 'when (built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m',
-     'coal steelrow mill cuMill shop plantEastIron east2 minePort plantService plantCopper plantUtilities labLine'),
-    ('Full bus and outlying districts', 'when done plantEastIron and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 130m)', '*'),
+    ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or time >= 109m)',
+     'coal steelrow mill cuMill plantEastIron east2 plantCopper'),
+    ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
+     'shop plantUtilities labLine'),
+    ('Full bus and outlying districts', 'when done plantUtilities and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 130m)', '*'),
 ]
 BEGIN='# Begin district orders'
 END='# End district orders'
@@ -209,7 +211,7 @@ def release(compiled):
     return '\n'.join([BEGIN]+[line for lines in parts for line in lines+[']']]+[END])
 
 def check_early_power(plan):
-    """Trace the three eastern ports with only the initial supply stamps."""
+    """Power both workshop ports and the future bus port from the initial stamps."""
     from math import dist
     import json
     graph=defaultdict(set)
@@ -235,7 +237,10 @@ def check_early_power(plan):
             tie(a,b)
     live={(42,44)}
     while (more:=live.union(*(graph[p] for p in live)))!=live:live=more
-    assert relays.keys()=={(98,40),(127,88),(88,97)}
+    assert relays.keys()=={(98,40),(88,97)}
+    service=layout('kw_district_service')
+    future=next(e for e in service.entities.values() if e.name=='roboport' and service.xy(e)==(127,88))
+    relays[127,88]=service.cells(cat,future)
     for q,tiles in relays.items():
         assert any(max(abs(x-i),abs(y-j))<=2 for x,y in tiles for i,j in live),q
     span=layout('kw_armspan')
@@ -268,21 +273,29 @@ def check_priority():
         assert n==len(tokens)
         gates.append(gate)
     start=3574
-    def ready(group,minute,belts=0,ports=0,built=(),east=False):
+    def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0):
+        required=('', 'plantWorks', 'plantCopper', 'plantUtilities')
         look=Look(tick=minute*3600,
-                  made={'transport-belt':start+belts,'roboport':ports},
-                  built=frozenset(built),done=frozenset(['plantEastIron'] if east else []))
+                  made={'transport-belt':start+belts,'roboport':ports,'stone-furnace':47+furnaces},
+                  built=frozenset(built),done=frozenset([required[group]] if previous else []))
         return holds(gates[group],look)[0]
     assert WAVES[0][1].startswith('at 96m') and WAVES[0][2]=='plantWorks'
     assert not ready(0,101,ports=1)
     assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and ready(0,102)
+    # The 90-minute factory has made 47 furnaces. Deliver enough for the
+    # western rows and a third relay before competing for ore infrastructure.
+    assert not ready(1,108,ports=3,furnaces=78)
+    assert not ready(1,108,ports=2,furnaces=78,built=['westQuarry'])
+    assert not ready(1,108,ports=3,furnaces=77,built=['westQuarry'])
+    assert ready(1,108,ports=3,furnaces=78,built=['westQuarry'])
+    assert ready(1,109) and not ready(1,109,previous=False)
     shops=['westMix','armSpan']
-    assert not ready(1,120,1649,built=shops) and ready(1,120,1650,built=shops)
-    assert not any(ready(1,120,3000,built=[s]) for s in shops)
-    assert ready(1,121)
-    assert not ready(2,129,2999,10,east=True) and not ready(2,129,3000,9,east=True)
-    assert ready(2,129,3000,10,east=True)
-    assert not ready(2,130,3000,10) and ready(2,130,east=True)
+    assert not ready(2,120,1649,built=shops) and ready(2,120,1650,built=shops)
+    assert not any(ready(2,120,3000,built=[s]) for s in shops)
+    assert ready(2,121) and not ready(2,121,previous=False)
+    assert not ready(3,129,2999,10) and not ready(3,129,3000,9)
+    assert ready(3,129,3000,10)
+    assert not ready(3,130,3000,10,previous=False) and ready(3,130)
     print('District releases checked at the 90-minute baseline, production thresholds and time limits.')
 
 

@@ -1,18 +1,4 @@
 fkp 3 kw_district_copper
-inst extraCopperMill module origin 0,0 rot 0
-inst extraCopperMill/tail module origin 0,0 rot 0 box 100,46,110,57
-inst extraCopperMill/tail/a module origin 105,46 rot 0 box -4,0,4,1
-inst extraCopperMill/tail/a/cells literal origin 105,46 rot 0
-inst extraCopperMill/tail/b module origin 105,52 rot 0 box -4,0,4,1
-inst extraCopperMill/tail/b/cells literal origin 105,52 rot 0
-inst extraCopperMill/tail/c module origin 105,54 rot 0 box -4,0,4,1
-inst extraCopperMill/tail/c/cells literal origin 105,54 rot 0
-inst extraCopperMill/tail/d module origin 105,56 rot 0 box -4,0,4,1
-inst extraCopperMill/tail/d/cells literal origin 105,56 rot 0
-inst extraCopperMill/tail/supply literal origin 0,0 rot 0
-inst extraCu module origin 0,0 rot 0
-inst extraCu/north module origin 0,0 rot 0 box 15,-221,35,-204
-inst extraCu/north/site literal origin 0,0 rot 0
 inst n1 module origin 0,0 rot 0
 inst n1/block literal origin 0,0 rot 0
 inst n2 module origin 0,0 rot 0
@@ -20,23 +6,8 @@ inst n2/block literal origin 0,0 rot 0
 inst n3 module origin 0,0 rot 0
 inst n3/block literal origin 0,0 rot 0
 inst northpit module origin 0,0 rot 0
-inst northpit/south module origin 0,0 rot 0 box 15,-213,35,-141
-inst northpit/south/site literal origin 0,0 rot 0
-w 0 copper extraCopperMill/tail/supply/24 extraCopperMill/tail/supply/25
-w 0 copper extraCopperMill/tail/supply/24 extraCopperMill/tail/supply/27
-w 0 copper extraCopperMill/tail/supply/25 extraCopperMill/tail/supply/26
-w 0 copper extraCopperMill/tail/supply/25 extraCopperMill/tail/supply/28
-w 0 copper extraCopperMill/tail/supply/26 extraCopperMill/tail/supply/29
-w 0 copper extraCopperMill/tail/supply/27 extraCopperMill/tail/supply/30
-w 0 copper extraCopperMill/tail/supply/28 extraCopperMill/tail/supply/31
-w 0 copper extraCopperMill/tail/supply/29 extraCopperMill/tail/supply/32
-w 0 copper extraCopperMill/tail/supply/30 extraCopperMill/tail/supply/33
-w 0 copper extraCopperMill/tail/supply/31 extraCopperMill/tail/supply/34
-w 0 copper extraCopperMill/tail/supply/32 extraCopperMill/tail/supply/35
-w 0 copper extraCu/north/site/46 extraCu/north/site/47
-w 0 copper extraCu/north/site/46 northpit/south/site/38
-w 0 copper extraCu/north/site/47 extraCu/north/site/48
-w 0 copper extraCu/north/site/48 extraCu/north/site/49
+inst northpit/pit module origin 30,-209 rot 0 box -15,-4,5,68
+inst northpit/pit/south literal origin 30,-209 rot 0
 w 0 copper n1/block/p29 n1/block/p35
 w 0 copper n1/block/p35 n1/block/p41
 w 0 copper n1/block/p41 n1/block/p47
@@ -60,125 +31,17 @@ w 0 copper n3/block/p143 n3/block/p149
 w 0 copper n3/block/p149 n3/block/p155
 w 0 copper n3/block/p155 n3/block/p161
 w 0 copper n3/block/p161 n3/block/p167
-w 0 copper n3/block/p167 northpit/south/site/45
-w 0 copper northpit/south/site/37 northpit/south/site/38
-w 0 copper northpit/south/site/37 northpit/south/site/39
-w 0 copper northpit/south/site/38 northpit/south/site/40
-w 0 copper northpit/south/site/39 northpit/south/site/41
-w 0 copper northpit/south/site/40 northpit/south/site/46
-w 0 copper northpit/south/site/41 northpit/south/site/42
-w 0 copper northpit/south/site/41 northpit/south/site/47
-w 0 copper northpit/south/site/42 northpit/south/site/43
-w 0 copper northpit/south/site/43 northpit/south/site/44
-w 0 copper northpit/south/site/44 northpit/south/site/45
-e extraCopperMill/tail/a/cells/1 inserter 101,47 W
-e extraCopperMill/tail/a/cells/2 inserter 104,47 W
-e extraCopperMill/tail/a/cells/3 inserter 106,47 E
-e extraCopperMill/tail/a/cells/4 inserter 109,47 E
-e extraCopperMill/tail/a/cells/5 steel-furnace 103,47
-e extraCopperMill/tail/a/cells/6 steel-furnace 108,47
-e extraCopperMill/tail/b/cells/1 inserter 101,53 W
-e extraCopperMill/tail/b/cells/2 inserter 104,53 W
-e extraCopperMill/tail/b/cells/3 inserter 106,53 E
-e extraCopperMill/tail/b/cells/4 inserter 109,53 E
-e extraCopperMill/tail/b/cells/5 steel-furnace 103,53
-e extraCopperMill/tail/b/cells/6 steel-furnace 108,53
-e extraCopperMill/tail/c/cells/1 inserter 101,55 W
-e extraCopperMill/tail/c/cells/2 inserter 104,55 W
-e extraCopperMill/tail/c/cells/3 inserter 106,55 E
-e extraCopperMill/tail/c/cells/4 inserter 109,55 E
-e extraCopperMill/tail/c/cells/5 steel-furnace 103,55
-e extraCopperMill/tail/c/cells/6 steel-furnace 108,55
-e extraCopperMill/tail/d/cells/1 inserter 101,57 W
-e extraCopperMill/tail/d/cells/2 inserter 104,57 W
-e extraCopperMill/tail/d/cells/3 inserter 106,57 E
-e extraCopperMill/tail/d/cells/4 inserter 109,57 E
-e extraCopperMill/tail/d/cells/5 steel-furnace 103,57
-e extraCopperMill/tail/d/cells/6 steel-furnace 108,57
-e extraCopperMill/tail/supply/1 transport-belt 100,46 S
-e extraCopperMill/tail/supply/2 transport-belt 100,47 S
-e extraCopperMill/tail/supply/3 transport-belt 100,48 S
-e extraCopperMill/tail/supply/4 transport-belt 100,49 S
-e extraCopperMill/tail/supply/5 transport-belt 100,50 S
-e extraCopperMill/tail/supply/6 transport-belt 100,51 S
-e extraCopperMill/tail/supply/7 transport-belt 100,52 S
-e extraCopperMill/tail/supply/8 transport-belt 100,53 S
-e extraCopperMill/tail/supply/9 transport-belt 100,54 S
-e extraCopperMill/tail/supply/10 transport-belt 100,55 S
-e extraCopperMill/tail/supply/11 transport-belt 100,56 S
-e extraCopperMill/tail/supply/12 transport-belt 100,57 S
-e extraCopperMill/tail/supply/13 transport-belt 110,46 S
-e extraCopperMill/tail/supply/14 transport-belt 110,47 S
-e extraCopperMill/tail/supply/15 transport-belt 110,48 S
-e extraCopperMill/tail/supply/16 underground-belt 110,49 S ug=in
-e extraCopperMill/tail/supply/17 underground-belt 110,51 S ug=out
-e extraCopperMill/tail/supply/18 transport-belt 110,52 S
-e extraCopperMill/tail/supply/19 transport-belt 110,53 S
-e extraCopperMill/tail/supply/20 transport-belt 110,54 S
-e extraCopperMill/tail/supply/21 transport-belt 110,55 S
-e extraCopperMill/tail/supply/22 transport-belt 110,56 S
-e extraCopperMill/tail/supply/23 transport-belt 110,57 E
-e extraCopperMill/tail/supply/24 small-electric-pole 101,46
-e extraCopperMill/tail/supply/25 small-electric-pole 101,52
-e extraCopperMill/tail/supply/26 small-electric-pole 101,56
-e extraCopperMill/tail/supply/27 small-electric-pole 104,46
-e extraCopperMill/tail/supply/28 small-electric-pole 104,52
-e extraCopperMill/tail/supply/29 small-electric-pole 104,56
-e extraCopperMill/tail/supply/30 small-electric-pole 106,46
-e extraCopperMill/tail/supply/31 small-electric-pole 106,52
-e extraCopperMill/tail/supply/32 small-electric-pole 106,56
-e extraCopperMill/tail/supply/33 small-electric-pole 109,46
-e extraCopperMill/tail/supply/34 small-electric-pole 109,52
-e extraCopperMill/tail/supply/35 small-electric-pole 109,56
-e extraCu/north/site/1 electric-mining-drill 17,-219 S
-e extraCu/north/site/2 electric-mining-drill 16,-215
-e extraCu/north/site/3 electric-mining-drill 20,-219 S
-e extraCu/north/site/4 electric-mining-drill 19,-215
-e extraCu/north/site/5 electric-mining-drill 23,-219 S
-e extraCu/north/site/6 electric-mining-drill 22,-215
-e extraCu/north/site/7 electric-mining-drill 26,-219 S
-e extraCu/north/site/8 electric-mining-drill 25,-215
-e extraCu/north/site/9 electric-mining-drill 29,-219 S
-e extraCu/north/site/10 electric-mining-drill 28,-215
-e extraCu/north/site/11 electric-mining-drill 32,-219 S
-e extraCu/north/site/12 electric-mining-drill 31,-215
-e extraCu/north/site/13 transport-belt 16,-217 E
-e extraCu/north/site/14 transport-belt 17,-217 E
-e extraCu/north/site/15 transport-belt 18,-217 E
-e extraCu/north/site/16 transport-belt 19,-217 E
-e extraCu/north/site/17 transport-belt 20,-217 E
-e extraCu/north/site/18 transport-belt 21,-217 E
-e extraCu/north/site/19 transport-belt 22,-217 E
-e extraCu/north/site/20 transport-belt 23,-217 E
-e extraCu/north/site/21 transport-belt 24,-217 E
-e extraCu/north/site/22 transport-belt 25,-217 E
-e extraCu/north/site/23 transport-belt 26,-217 E
-e extraCu/north/site/24 transport-belt 27,-217 E
-e extraCu/north/site/25 transport-belt 28,-217 E
-e extraCu/north/site/26 transport-belt 29,-217 E
-e extraCu/north/site/27 transport-belt 30,-217 E
-e extraCu/north/site/28 transport-belt 31,-217 E
-e extraCu/north/site/29 transport-belt 32,-217 E
-e extraCu/north/site/30 transport-belt 33,-217 E
-e extraCu/north/site/31 transport-belt 34,-217 E
-e extraCu/north/site/32 transport-belt 35,-217 S
-e extraCu/north/site/33 transport-belt 35,-216 S
-e extraCu/north/site/34 transport-belt 35,-215 S
-e extraCu/north/site/35 transport-belt 35,-214 S
-e extraCu/north/site/36 transport-belt 35,-213 S
-e extraCu/north/site/37 transport-belt 35,-212 S
-e extraCu/north/site/38 transport-belt 35,-211 S
-e extraCu/north/site/39 transport-belt 35,-210 S
-e extraCu/north/site/40 transport-belt 35,-209 S
-e extraCu/north/site/41 transport-belt 35,-208 S
-e extraCu/north/site/42 transport-belt 35,-207 S
-e extraCu/north/site/43 transport-belt 35,-206 S
-e extraCu/north/site/44 transport-belt 35,-205 S
-e extraCu/north/site/45 transport-belt 35,-204 S
-e extraCu/north/site/46 small-electric-pole 15,-217
-e extraCu/north/site/47 small-electric-pole 19,-221
-e extraCu/north/site/48 small-electric-pole 25,-221
-e extraCu/north/site/49 small-electric-pole 31,-221
+w 0 copper n3/block/p167 northpit/pit/south/45
+w 0 copper northpit/pit/south/37 northpit/pit/south/38
+w 0 copper northpit/pit/south/37 northpit/pit/south/39
+w 0 copper northpit/pit/south/38 northpit/pit/south/40
+w 0 copper northpit/pit/south/39 northpit/pit/south/41
+w 0 copper northpit/pit/south/40 northpit/pit/south/46
+w 0 copper northpit/pit/south/41 northpit/pit/south/42
+w 0 copper northpit/pit/south/41 northpit/pit/south/47
+w 0 copper northpit/pit/south/42 northpit/pit/south/43
+w 0 copper northpit/pit/south/43 northpit/pit/south/44
+w 0 copper northpit/pit/south/44 northpit/pit/south/45
 e n1/block/p29 small-electric-pole 25,-35
 e n1/block/p35 small-electric-pole 25,-41
 e n1/block/p41 small-electric-pole 25,-47
@@ -206,77 +69,113 @@ e n3/block/p155 small-electric-pole 25,-161
 e n3/block/p161 small-electric-pole 25,-167
 e n3/block/p167 small-electric-pole 25,-173
 e n3/block/r roboport 22,-170
-e northpit/south/site/1 electric-mining-drill 16,-211 S
-e northpit/south/site/2 electric-mining-drill 17,-207
-e northpit/south/site/3 electric-mining-drill 19,-211 S
-e northpit/south/site/4 electric-mining-drill 20,-207
-e northpit/south/site/5 electric-mining-drill 22,-211 S
-e northpit/south/site/6 electric-mining-drill 23,-207
-e northpit/south/site/7 electric-mining-drill 25,-211 S
-e northpit/south/site/8 electric-mining-drill 26,-207
-e northpit/south/site/9 electric-mining-drill 28,-211 S
-e northpit/south/site/10 electric-mining-drill 29,-207
-e northpit/south/site/11 electric-mining-drill 31,-211 S
-e northpit/south/site/12 electric-mining-drill 32,-207
-e northpit/south/site/13 transport-belt 16,-209 E
-e northpit/south/site/14 transport-belt 17,-209 E
-e northpit/south/site/15 transport-belt 18,-209 E
-e northpit/south/site/16 transport-belt 19,-209 E
-e northpit/south/site/17 transport-belt 20,-209 E
-e northpit/south/site/18 transport-belt 21,-209 E
-e northpit/south/site/19 transport-belt 22,-209 E
-e northpit/south/site/20 transport-belt 23,-209 E
-e northpit/south/site/21 transport-belt 24,-209 E
-e northpit/south/site/22 transport-belt 25,-209 E
-e northpit/south/site/23 transport-belt 26,-209 E
-e northpit/south/site/24 transport-belt 27,-209 E
-e northpit/south/site/25 transport-belt 28,-209 E
-e northpit/south/site/26 transport-belt 29,-209 E
-e northpit/south/site/27 transport-belt 30,-209 E
-e northpit/south/site/28 transport-belt 31,-209 E
-e northpit/south/site/29 transport-belt 32,-209 E
-e northpit/south/site/30 transport-belt 33,-209 E
-e northpit/south/site/31 transport-belt 34,-209 S
-e northpit/south/site/32 transport-belt 34,-208 S
-e northpit/south/site/33 transport-belt 34,-207 S
-e northpit/south/site/34 transport-belt 34,-206 S
-e northpit/south/site/35 transport-belt 34,-205 S
-e northpit/south/site/36 transport-belt 34,-204 S
-e northpit/south/site/37 small-electric-pole 15,-209
-e northpit/south/site/38 small-electric-pole 19,-213
-e northpit/south/site/39 small-electric-pole 19,-205
-e northpit/south/site/40 small-electric-pole 25,-213
-e northpit/south/site/41 small-electric-pole 25,-205
-e northpit/south/site/42 small-electric-pole 25,-201
-e northpit/south/site/43 small-electric-pole 25,-194
-e northpit/south/site/44 small-electric-pole 25,-187
-e northpit/south/site/45 small-electric-pole 25,-180
-e northpit/south/site/46 small-electric-pole 31,-213
-e northpit/south/site/47 small-electric-pole 31,-205
-e northpit/south/site/48 splitter 34,-203 S
-e northpit/south/site/49 transport-belt 31,-202 W
-e northpit/south/site/50 transport-belt 32,-202 W
-e northpit/south/site/51 transport-belt 33,-202 W
-e northpit/south/site/52 transport-belt 34,-202 W
-e northpit/south/site/53 transport-belt 30,-202 S
-e northpit/south/site/54 transport-belt 30,-201 S
-e northpit/south/site/55 underground-belt 30,-200 S ug=in
-e northpit/south/site/56 underground-belt 30,-195 S ug=out
-e northpit/south/site/57 underground-belt 30,-194 S ug=in
-e northpit/south/site/58 underground-belt 30,-189 S ug=out
-e northpit/south/site/59 underground-belt 30,-188 S ug=in
-e northpit/south/site/60 underground-belt 30,-183 S ug=out
-e northpit/south/site/61 underground-belt 30,-182 S ug=in
-e northpit/south/site/62 underground-belt 30,-177 S ug=out
-e northpit/south/site/63 underground-belt 30,-176 S ug=in
-e northpit/south/site/64 underground-belt 30,-171 S ug=out
-e northpit/south/site/65 underground-belt 30,-170 S ug=in
-e northpit/south/site/66 underground-belt 30,-165 S ug=out
-e northpit/south/site/67 underground-belt 30,-164 S ug=in
-e northpit/south/site/68 underground-belt 30,-159 S ug=out
-e northpit/south/site/69 underground-belt 30,-158 S ug=in
-e northpit/south/site/70 underground-belt 30,-153 S ug=out
-e northpit/south/site/71 underground-belt 30,-152 S ug=in
-e northpit/south/site/72 underground-belt 30,-147 S ug=out
-e northpit/south/site/73 underground-belt 30,-146 S ug=in
-e northpit/south/site/74 underground-belt 30,-141 S ug=out
+e northpit/pit/south/1 electric-mining-drill 16,-211 S
+e northpit/pit/south/2 electric-mining-drill 17,-207
+e northpit/pit/south/3 electric-mining-drill 19,-211 S
+e northpit/pit/south/4 electric-mining-drill 20,-207
+e northpit/pit/south/5 electric-mining-drill 22,-211 S
+e northpit/pit/south/6 electric-mining-drill 23,-207
+e northpit/pit/south/7 electric-mining-drill 25,-211 S
+e northpit/pit/south/8 electric-mining-drill 26,-207
+e northpit/pit/south/9 electric-mining-drill 28,-211 S
+e northpit/pit/south/10 electric-mining-drill 29,-207
+e northpit/pit/south/11 electric-mining-drill 31,-211 S
+e northpit/pit/south/12 electric-mining-drill 32,-207
+e northpit/pit/south/13 transport-belt 16,-209 E
+e northpit/pit/south/14 transport-belt 17,-209 E
+e northpit/pit/south/15 transport-belt 18,-209 E
+e northpit/pit/south/16 transport-belt 19,-209 E
+e northpit/pit/south/17 transport-belt 20,-209 E
+e northpit/pit/south/18 transport-belt 21,-209 E
+e northpit/pit/south/19 transport-belt 22,-209 E
+e northpit/pit/south/20 transport-belt 23,-209 E
+e northpit/pit/south/21 transport-belt 24,-209 E
+e northpit/pit/south/22 transport-belt 25,-209 E
+e northpit/pit/south/23 transport-belt 26,-209 E
+e northpit/pit/south/24 transport-belt 27,-209 E
+e northpit/pit/south/25 transport-belt 28,-209 E
+e northpit/pit/south/26 transport-belt 29,-209 E
+e northpit/pit/south/27 transport-belt 30,-209 E
+e northpit/pit/south/28 transport-belt 31,-209 E
+e northpit/pit/south/29 transport-belt 32,-209 E
+e northpit/pit/south/30 transport-belt 33,-209 E
+e northpit/pit/south/31 transport-belt 34,-209 S
+e northpit/pit/south/32 transport-belt 34,-208 S
+e northpit/pit/south/33 transport-belt 34,-207 S
+e northpit/pit/south/34 transport-belt 34,-206 S
+e northpit/pit/south/35 transport-belt 34,-205 S
+e northpit/pit/south/36 transport-belt 34,-204 S
+e northpit/pit/south/37 small-electric-pole 15,-209
+e northpit/pit/south/38 small-electric-pole 19,-213
+e northpit/pit/south/39 small-electric-pole 19,-205
+e northpit/pit/south/40 small-electric-pole 25,-213
+e northpit/pit/south/41 small-electric-pole 25,-205
+e northpit/pit/south/42 small-electric-pole 25,-201
+e northpit/pit/south/43 small-electric-pole 25,-194
+e northpit/pit/south/44 small-electric-pole 25,-187
+e northpit/pit/south/45 small-electric-pole 25,-180
+e northpit/pit/south/46 small-electric-pole 31,-213
+e northpit/pit/south/47 small-electric-pole 31,-205
+e northpit/pit/south/48 splitter 34,-203 S
+e northpit/pit/south/49 transport-belt 31,-202 W
+e northpit/pit/south/50 transport-belt 32,-202 W
+e northpit/pit/south/51 transport-belt 33,-202 W
+e northpit/pit/south/52 transport-belt 34,-202 W
+e northpit/pit/south/53 transport-belt 30,-202 S
+e northpit/pit/south/54 transport-belt 30,-201 S
+e northpit/pit/south/55 transport-belt 30,-200 S
+e northpit/pit/south/56 transport-belt 30,-199 S
+e northpit/pit/south/57 transport-belt 30,-198 S
+e northpit/pit/south/58 transport-belt 30,-197 S
+e northpit/pit/south/59 transport-belt 30,-196 S
+e northpit/pit/south/60 transport-belt 30,-195 S
+e northpit/pit/south/61 transport-belt 30,-194 S
+e northpit/pit/south/62 transport-belt 30,-193 S
+e northpit/pit/south/63 transport-belt 30,-192 S
+e northpit/pit/south/64 transport-belt 30,-191 S
+e northpit/pit/south/65 transport-belt 30,-190 S
+e northpit/pit/south/66 transport-belt 30,-189 S
+e northpit/pit/south/67 transport-belt 30,-188 S
+e northpit/pit/south/68 transport-belt 30,-187 S
+e northpit/pit/south/69 transport-belt 30,-186 S
+e northpit/pit/south/70 transport-belt 30,-185 S
+e northpit/pit/south/71 transport-belt 30,-184 S
+e northpit/pit/south/72 transport-belt 30,-183 S
+e northpit/pit/south/73 transport-belt 30,-182 S
+e northpit/pit/south/74 transport-belt 30,-181 S
+e northpit/pit/south/75 transport-belt 30,-180 S
+e northpit/pit/south/76 transport-belt 30,-179 S
+e northpit/pit/south/77 transport-belt 30,-178 S
+e northpit/pit/south/78 transport-belt 30,-177 S
+e northpit/pit/south/79 transport-belt 30,-176 S
+e northpit/pit/south/80 transport-belt 30,-175 S
+e northpit/pit/south/81 transport-belt 30,-174 S
+e northpit/pit/south/82 transport-belt 30,-173 S
+e northpit/pit/south/83 transport-belt 30,-172 S
+e northpit/pit/south/84 transport-belt 30,-171 S
+e northpit/pit/south/85 underground-belt 30,-170 S ug=in
+e northpit/pit/south/86 underground-belt 30,-165 S ug=out
+e northpit/pit/south/87 transport-belt 30,-164 S
+e northpit/pit/south/88 transport-belt 30,-163 S
+e northpit/pit/south/89 transport-belt 30,-162 S
+e northpit/pit/south/90 transport-belt 30,-161 S
+e northpit/pit/south/91 transport-belt 30,-160 S
+e northpit/pit/south/92 transport-belt 30,-159 S
+e northpit/pit/south/93 transport-belt 30,-158 S
+e northpit/pit/south/94 transport-belt 30,-157 S
+e northpit/pit/south/95 transport-belt 30,-156 S
+e northpit/pit/south/96 transport-belt 30,-155 S
+e northpit/pit/south/97 transport-belt 30,-154 S
+e northpit/pit/south/98 transport-belt 30,-153 S
+e northpit/pit/south/99 transport-belt 30,-152 S
+e northpit/pit/south/100 transport-belt 30,-151 S
+e northpit/pit/south/101 transport-belt 30,-150 S
+e northpit/pit/south/102 transport-belt 30,-149 S
+e northpit/pit/south/103 transport-belt 30,-148 S
+e northpit/pit/south/104 transport-belt 30,-147 S
+e northpit/pit/south/105 transport-belt 30,-146 S
+e northpit/pit/south/106 transport-belt 30,-145 S
+e northpit/pit/south/107 transport-belt 30,-144 S
+e northpit/pit/south/108 transport-belt 30,-143 S
+e northpit/pit/south/109 transport-belt 30,-142 S
+e northpit/pit/south/110 transport-belt 30,-141 S

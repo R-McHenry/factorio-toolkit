@@ -26,6 +26,6 @@ e extension/parts/18 transport-belt -68,74 W
 e extension/parts/19 transport-belt -69,74 W
 e extension/parts/20 inserter -70,74 E
 e extension/parts/21 inserter -71,73
-e extension/parts/22 long-handed-inserter -73,73 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"underground-belt","type":"item"}}'
+e extension/parts/22 long-handed-inserter -73,73 S circuit_condition='{"comparator":"<","constant":180,"first_signal":{"name":"underground-belt","type":"item"}}' circuit_enabled=true
 e extension/parts/23 small-electric-pole -74,72
 e extension/parts/24 small-electric-pole -69,73

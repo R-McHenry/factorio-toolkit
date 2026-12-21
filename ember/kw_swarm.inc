@@ -1,8 +1,8 @@
-# Reuse the fuel requester. The first ten long arms are already underway.
+# Reserve four replacement bins before switching to long inserters.
 [
-  at 93m30s
   recipe @-4,2 assembling-machine-1 iron-chest
-  carry iron-plate 8 in @-4,2
+  carry iron-plate 32 in @-4,2
+  at 92m
   when have iron-chest >= 1 and built motors
   # Prime one burn before replacing the box. Keep the thermostat and loader.
   carry uranium-fuel-cell 1 in @-12,-11 --inventory fuel
@@ -13,24 +13,21 @@
   when built swarmFuel
   carry uranium-fuel-cell 72 in @-16,-11
 ]
-# Three frame machines and a finisher share the same requester.
+# Preserve the four frame presses. Feed the two original finishers from the west.
+[
+  at 95m10s
+  hatchery: paste kw_hatchery_boards.fkp @0,0 ghosts strict
+  hatchJoin: paste kw_hatchery_join.fkp @0,0 ghosts strict
+  wire @-58,11 small-electric-pole @-53,8 small-electric-pole copper
+  wire @-21,6 small-electric-pole @-19,10 small-electric-pole copper
+]
+[
+  when built hatchDesk
+  hatchTip: paste kw_hatchery_tip.fkp @0,0 ghosts strict
+]
 [
   at 99m20s
-  decon -30,-5,-26,-5
-  decon -30,1,-26,1
-  decon -28,-3,-28,-3
-  decon -28,-1,-28,-1
-  turn @-25,1 transport-belt W
-  turn @-25,0 transport-belt S
-  turn @-25,-1 transport-belt S
-  turn @-25,-2 transport-belt S
-  turn @-25,-3 transport-belt S
-  turn @-25,-4 transport-belt S
-  turn @-25,-5 transport-belt S
-  recipe @-22,1 assembling-machine-2 construction-robot
-  turn @-24,1 inserter W
-  swarmWing: paste kw_foundryarms_belt.fkp @0,0 ghosts strict
-  request @-19,1 requester-chest battery=14 steel-plate=7 electric-engine-unit=6 electronic-circuit=24
+  request @-19,1 requester-chest battery=14 steel-plate=7 electric-engine-unit=6 electronic-circuit=36
   # The quarry and turret shops get their output chests first.
   at 111m
   swarmMotor: paste kw_longs.fkp @-14,-27 ghosts strict

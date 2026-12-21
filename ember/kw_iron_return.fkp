@@ -49,40 +49,39 @@ e parts/46 transport-belt 44,61 W
 e parts/47 transport-belt 43,61 W
 e parts/48 transport-belt 42,61 W
 e parts/49 transport-belt 41,61 W
-e parts/50 transport-belt 40,61 W
-e parts/51 transport-belt 39,61 W
-e parts/52 transport-belt 38,61 W
-e parts/53 transport-belt 37,61 W
-e parts/54 underground-belt 36,61 W ug=in
-e parts/55 underground-belt 34,61 W ug=out
-e parts/56 transport-belt 33,61 W
-e parts/57 transport-belt 32,61 W
-e parts/58 underground-belt 31,61 W ug=in
-e parts/59 underground-belt 29,61 W ug=out
-e parts/60 transport-belt 28,61 W
-e parts/61 underground-belt 27,61 W ug=in
-e parts/62 underground-belt 25,61 W ug=out
-e parts/63 transport-belt 24,61 W
-e parts/64 transport-belt 23,61 W
-e parts/65 transport-belt 22,61 W
-e parts/66 transport-belt 21,61 W
-e parts/67 transport-belt 20,61 W
-e parts/68 transport-belt 19,61 W
-e parts/69 underground-belt 18,61 W ug=in
-e parts/70 underground-belt 16,61 W ug=out
-e parts/71 transport-belt 15,61 W
-e parts/72 transport-belt 14,61 W
-e parts/73 transport-belt 13,61 W
-e parts/74 transport-belt 12,61 W
-e parts/75 underground-belt 11,61 W ug=in
-e parts/76 underground-belt 9,61 W ug=out
-e parts/77 transport-belt 8,61 W
-e parts/78 transport-belt 7,61 W
-e parts/79 transport-belt 6,61 W
-e parts/80 transport-belt 5,61 W
-e parts/81 transport-belt 4,61 W
-e parts/82 transport-belt 3,61 W
-e parts/83 transport-belt 2,61 W
-e parts/84 transport-belt 1,61 W
-e parts/85 transport-belt 0,61 W
-e parts/86 transport-belt -1,61 W
+e parts/50 underground-belt 40,61 W ug=in
+e parts/51 underground-belt 38,61 W ug=out
+e parts/52 transport-belt 37,61 W
+e parts/53 underground-belt 36,61 W ug=in
+e parts/54 underground-belt 34,61 W ug=out
+e parts/55 transport-belt 33,61 W
+e parts/56 transport-belt 32,61 W
+e parts/57 underground-belt 31,61 W ug=in
+e parts/58 underground-belt 29,61 W ug=out
+e parts/59 transport-belt 28,61 W
+e parts/60 underground-belt 27,61 W ug=in
+e parts/61 underground-belt 25,61 W ug=out
+e parts/62 transport-belt 24,61 W
+e parts/63 transport-belt 23,61 W
+e parts/64 transport-belt 22,61 W
+e parts/65 transport-belt 21,61 W
+e parts/66 transport-belt 20,61 W
+e parts/67 transport-belt 19,61 W
+e parts/68 underground-belt 18,61 W ug=in
+e parts/69 underground-belt 16,61 W ug=out
+e parts/70 transport-belt 15,61 W
+e parts/71 transport-belt 14,61 W
+e parts/72 transport-belt 13,61 W
+e parts/73 transport-belt 12,61 W
+e parts/74 underground-belt 11,61 W ug=in
+e parts/75 underground-belt 9,61 W ug=out
+e parts/76 transport-belt 8,61 W
+e parts/77 transport-belt 7,61 W
+e parts/78 transport-belt 6,61 W
+e parts/79 transport-belt 5,61 W
+e parts/80 transport-belt 4,61 W
+e parts/81 transport-belt 3,61 W
+e parts/82 transport-belt 2,61 W
+e parts/83 transport-belt 1,61 W
+e parts/84 transport-belt 0,61 W
+e parts/85 transport-belt -1,61 W

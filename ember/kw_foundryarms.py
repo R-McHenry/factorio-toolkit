@@ -14,11 +14,6 @@ LONG='long-handed-inserter'
 STORE='storage-chest'
 POLE='small-electric-pole'
 ORDERS="""[
-  # Filter the new output arm before the frame press changes recipes.
-  at 91m45s
-  builderOutput: paste kw_foundryarms_loader.fkp @0,0 ghosts strict
-]
-[
   # Iron from the paired return and boards direct from the swarm buffer.
   at 91m20s
   foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
@@ -89,7 +84,7 @@ def check():
             for x,y in l.cells(cat,e):
                 d[x+int(a),y+int(b)]=e.name
     loads=set()
-    for s in (CORE,FAST,LOADER,'kw_foundryarms_belt'):
+    for s in (CORE,FAST):
         l=read_layout(s+'.fkp')
         for e in l.entities.values():
             if e.name in (AM,ARM,LONG):
@@ -105,9 +100,9 @@ def check():
     assert d[-8,43]==STORE and d[-9,43]==ARM
     assert all(d[q]=='transport-belt' for q in
                [(-11,y)for y in range(44,47)]+[(x,43)for x in range(-14,-9)])
-    assert d[-22,4]=='transport-belt' and d[-22,2]=='assembling-machine-2'
+    assert d[-22,2]=='assembling-machine-2' and d[-28,-1]=='fast-inserter'
     assert [x['name']for x in cat.recipe('fast-inserter')['ingredients']]==['iron-plate','electronic-circuit',ARM]
-    print('Arm and gear feeds, output arms, filtered robot loader and pole coverage checked.')
+    print('Arm and gear feeds, output arms, frame equipment and pole coverage checked.')
 
 if __name__=='__main__':
     if '--build' in sys.argv:build()

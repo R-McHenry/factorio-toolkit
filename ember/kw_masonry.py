@@ -216,8 +216,12 @@ def check():
         collect(read_layout(stem+'.fkp'),stem,int(a),int(b))
     assert occupied[ROOT]=='reachn3'
     assert occupied[73,-13]=='kw_firebox_brick' and occupied[85,21]=='kw_firstmill_reach'
-    assert occupied[84,26]=='kw_firsthead'
+    head = 'kw_headwater_iron' if 'kw_headwater_iron.fkp' in text else 'kw_firsthead'
+    assert occupied[84,26]==head
     assert belts[84,26][:2]==('transport-belt',4)
+    if head=='kw_headwater_iron':
+        # The fuel belt continues between the brick and iron pickups.
+        assert occupied[84,27]==head and belts[84,28][:2]==('transport-belt',8)
     total=Counter()
     drills={}
     covered=set()

@@ -6,7 +6,41 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) so both port presses can get red circuits.
 
-### Building the western supply chain
+### Measuring the full order
+
+The `kw_expansion132` replay from **steady50_ninety** submitted both 12-machine science rows. At 2h11m50s all 24 were still ghosts. The first 32 western iron furnaces were already standing by 1h49m55s, with 25 working. At 2h12 the factory had made 3,964 belts, 1,385 inserters, 42 drills, 1,909 steel plates and eight ports since the start. All 252 builders were active. FK reported 17,374 ghosts and 12,267 jobs outside construction range. No combat losses were recorded.
+
+[Campaign accounting](kw_acceptance.py) matches the older run to the current map by tile and prototype. The comparison gives **21,947 accepted sites, 4,571 confirmed built** and 4,859 net additional buildings. A building can be outside a survey, replaced, or absent from the revised map. The net count comes from the game independently of the match. The 5,716 planned defence sites had no accepted orders in that run.
+
+### Construction supply before the main bus
+
+* In `kw_headwater118` the new workshops competed with the replacement pole arm from the first tick. The [current opening](kilnway-open.plan) supplies the pole maker directly and orders the machine shop at 1h35. In `kw_forgefirst118` the western mine went out at 1h34 and the steel works at 1h35.
+* In `kw_crossing112` the AM2 requester released AM1s at 1h32m30s. All five military science machines stood by 1h44m55s. The port workshop still lacked two assemblers. The construction district went out at 1h40m45s and both ore districts at 1h41m30s. At 1h51m50s the western bank had 220 of 228 sites installed. The steel row was missing 11 long inserters.
+* The [new steel bank](kw_relayworks.py) replaces all 12 long pickups with one filtered coal arm and a two-lane input. FK traces the opposite side loads and checks arm coverage. The [fuel supply](kw_coalspur.fk) now crosses the future westbound iron line on the surface, so early coal can reach the works without waiting for underground belts. Two filtered inserters tap this supply at the west edge.
+* The [starter iron pickup](kw_boxstart_plate.fk) puts surplus plate in the recovered passive provider. The [science feed](kw_scholar_check.py) leaves the gear lane intact. One long arm feeds the AM1 and drill branch across the green science belt. The western belt and steel bin uses a red wire to control the underground-belt arm beyond logistics range.
+
+In `kw_fuelmain110` the iron pickup held 46 plates at 1h39m45s. At 1h49m55s all 55 parts of the starter robot circuit feed and all five military science machines stood. Two belts were missing from the coal line. The early ore release had put the western bank, quarry and arm wing in competition for construction parts. The original press had also finished its two orders before the new press was standing.
+
+The next opening, `kw_supplyline110`, assigns four ports to the original assembler in two single charges and one double charge. The quarry press goes in with the quarry and the backup press stays on furnaces until the quarry press is installed, production reaches 125 lifetime furnaces or time reaches 1h46. The ore districts follow the third port, 78 new furnaces and quarry coverage, with a time limit of 1h49.
+
+At 1h49m55s in `kw_supplyline110` the 20 western drills, both western relays, all 32 iron and 12 steel furnaces, both coal pickups and the complete underground-belt workshop were standing. The new port workshop had 19 of 19 sites, including the fast inserter upgrade at (−14,60). The starter equipment shop exported its first chemical plant to the existing chest. The [field report](kw_window.py) now recognises observed upgrades and gives coordinates for the last one to three missing parts of a stamp.
+
+| At 1h50, measured from 1h30 | Full release trial | Early ore trial | Western supply first |
+|---|---:|---:|---:|
+| Record | `kw_expansion132` | `kw_fuelmain110` | `kw_supplyline110` |
+| Stone furnaces produced | 87 | 15 | 85 |
+| Steel plates produced | 543 | 318 | 562 |
+| Underground belts produced | 72 | 32 | 70 |
+| Drills produced | 27 | 26 | 36 |
+| AM1s produced | 29 | 20 | 30 |
+| Roboports produced | 5 | 2 | 2 |
+| Net additional buildings | 2,853 | 2,506 | 2,756 |
+
+At the cutoff 151 builders were busy and 940 jobs were outside construction range. FK accepted 4,214 distinct new sites and confirmed 2,611 built with zero paste or wire findings. Two missing coal belts at (−117,54) and (−117,64) broke the lower fuel line. The pit still had 17 belts and a splitter to install. The western iron row reported 16 furnaces without fuel and 16 without ore. All 12 steel furnaces lacked fuel. The two port assemblers had gears and red circuits but needed four and nine more steel plates respectively. The port at (98,40) and all 96 inserter wing sites remained ghosts. The ore districts opened at the 1h49 deadline.
+
+That replay also found iron plates on the lab conveyor in seven of eight surveys. The end belt at (27,36) now faces north into empty space. The long arm can lift plates while the crossing at (26,36) stays dedicated to science. In the corrected `kw_cleanfeed101` observation, all three lab-belt surveys were clean. At 1h39m45s the corner held five plates and the science tunnel held a green pack. At 1h41 military science pack research was at 95.7%, compared with Military 2 stalled at 20% in the previous version. The 1h50 measurements above precede this correction.
+
+### Earlier western supply observations
 
 | In-game observation | Evidence from the replay |
 |---|---|
@@ -84,8 +118,8 @@ Both replays recorded zero paste and wire findings and zero enemy losses. The fi
 
 * The [mine split](kw_infill.py) reserves 12 drill positions for later. All mine transport and electrical connections remain in their original groups. The [fuel bridge](kw_westmill_bridge.fk) moves coal over the ore belt with one long arm, saving four underground ends.
 * [Four belts](kw_steelstart.fk) take pit coal directly through the starter. The east branch retains its pickup. The west tap keeps its yellow arm so the starter steel and gear feeds keep receiving fuel.
-* The [chest press](kw_boxstart_cases.fk) takes steel from the furnace lane while fewer than three chest blanks are available. A [separate pickup](kw_boxstart_west.fk) uses the provider recovered from the spent-cell bin to deliver AM1s and AM2s. The local machine shop makes its own wire, boards and gears.
-* Bulk ore and power wait for 1,650 additional belts or 121m. The remaining bus waits for 3,000 additional belts and ten roboports or 130m. The [operating notes](KILNWAY.md) give the opening production totals and prerequisites.
+* The [chest press](kw_boxstart_cases.fk) takes steel from the furnace lane while fewer than three chest blanks are available. The [western pickup](kw_boxstart_west.fk) feeds iron into the machine shop, which makes its own wire, boards and gears and exports both machine tiers through the existing bin. The spent-cell provider now collects iron next to the starter workshop.
+* Both bus ore lines follow the third port, western quarry coverage and 78 new furnaces, by 109m. Power, the main shop and lab feed follow 1,650 additional belts and a built arm span and western mix, by 121m. The remaining bus waits for 3,000 additional belts and ten roboports or 130m. The [operating notes](KILNWAY.md) give the opening production totals and prerequisites.
 
 ### Drill priority at 1h45
 
@@ -202,10 +236,10 @@ The [additional labs](kw_supplement.plan) take red and green packs from seven an
 
 * [Eastern smelter](kw_firstmill.py) uses four relays to reach the lead drills. Eight drills and 14 stone furnaces start at 240 plates/min. The full row of 24 steel furnaces has a 900/min ceiling. The 32 drills cover 1,751,923 ore. Using 56 additional surface belts frees 28 underground ends.
 * [Shared output bins](kw_stores.py) remove 27 storage chests from the bill, saving 216 steel and 27 advanced circuits. The extra routes consume 77 belts and ten underground ends.
-* [Starter arm line](kw_foundryarms.py) takes iron from the paired return and boards from the swarm buffer. Its normal and fast arms flow back to that same chest. A filtered pickup at (−22,3) lets the frame assembler change to construction robots without putting stray frames onto the launch belt.
+* [Starter arm line](kw_foundryarms.py) takes iron from the paired return and boards from the swarm buffer. Its normal and fast arms flow back to that same chest. The [robot line](kw_hatchery.py) keeps four frame machines and two finishers in service with a dedicated circuit feed.
 * [Twin iron pickup](kw_twintap.py) retains the original circuit feed at x−3 and takes plates at x−2 through a second long inserter. Four local belts and one ordinary inserter bring them to the same circuit AM2. The second arm provides up to 50.4 plates/min. The first 24 finished inserters go toward construction before the fast inserter press joins the output belt.
 * [Quarry opening](kw_pitstart.py) reserves three of five stocked drills at 1h30. At 1h32m20s the other 81 placements follow. [Two extra drills](kw_nearstone.py) and the seven-piece [quarry head](kw_firebox.py) raise nominal capacity to 210 stone/min. Four kilns consume 150 stone/min at full output, producing 75 bricks/min. The 60 stone/min left over can supply 12 furnaces/min if all of it reaches the [quarry press](kw_stonepress.py). The press also needs frequent robot pickups. The 81-piece brick export waits for the shop port.
-* [Logistic robot press](kw_airlift.py) shares the frame belt and the live roboport at (−14,−23). The second shop at the bus mall commissions batches of ten of either type. Production throttles at 320 haulers on the starter line. The mall sends robots up to 500 haulers and 800 builders.
+* [Logistic robot press](kw_airlift.py) shares the frame belt and the live roboport at (−14,−23). One finisher switches to haulers at logistic robotics. The starter and mall orders target 500 haulers and 800 builders. The battery supply supports 7.5 robots per minute before expansion.
 
 ## Field measurements
 
@@ -239,7 +273,7 @@ The second run placed the inserter line ahead of 107 smelter arms. It completed 
 
 ## Uranium and flight
 
-The [launch service lines](kw_flightpath.py) bring iron ore and bricks to three concrete assemblers, return concrete and brick to the mall, and deliver steel and local copper wire to the platform equipment. Three additional refineries and a heavy oil cracker supply the rocket fuel header. The [static checks](kw_flightpath_check.py) verify five distinct fluid networks and 288 research trigger sequences within seven queue slots. The white science deck stays in place through the logistics unlock and Vulcanus discovery. The thruster refit then takes its space.
+The [launch service lines](kw_flightpath.py) bring iron ore and bricks to three concrete assemblers, return concrete and brick to the mall, and deliver steel and local copper wire to the platform equipment. The [starter equipment shop](kw_ignition_kit.py) orders two initial chemical plants, five pumpjacks, four tanks, nine refineries and another 13 chemical plants. The [refinery district](kw_ignition.py) gives lubricant priority for six motor machines, then feeds light oil to rocket fuel and cracks surplus. The layout is sized for 24 rocket fuel per minute at the surveyed initial oil yield with water, power and a petroleum outlet. The [static checks](kw_flightpath_check.py) cover six fluid networks and 288 research trigger sequences within seven queue slots. The white science deck stays in place through the logistics unlock and Vulcanus discovery. The thruster refit then takes its space.
 
 The [launch workshop](kw_flightready.py) has four independent orders for the silo, starter, landing pad and extra foundations. The silo gets two batches of 200 processors, 200 electric engines and 100 pipes. The mixed belt stops at the silo pickup until both crafts finish. The starter and pad have separate processor deliveries. The pumpjack press changes recipes on its fifth finished unit even if robots install every pumpjack immediately.
 

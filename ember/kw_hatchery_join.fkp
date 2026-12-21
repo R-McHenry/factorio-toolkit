@@ -1,0 +1,31 @@
+fkp 3 kw_hatchery_join
+inst returnLine module origin -58,16 rot 0 box 0,-6,24,1
+inst returnLine/parts literal origin -58,16 rot 0
+e returnLine/parts/1 inserter -58,16
+e returnLine/parts/2 transport-belt -58,17 E
+e returnLine/parts/3 underground-belt -57,17 E ug=in
+e returnLine/parts/4 underground-belt -52,17 E ug=out
+e returnLine/parts/5 underground-belt -51,17 E ug=in
+e returnLine/parts/6 underground-belt -48,17 E ug=out
+e returnLine/parts/7 transport-belt -47,17
+e returnLine/parts/8 transport-belt -47,16
+e returnLine/parts/9 transport-belt -47,15
+e returnLine/parts/10 transport-belt -47,14
+e returnLine/parts/11 transport-belt -47,13
+e returnLine/parts/12 transport-belt -47,12
+e returnLine/parts/13 transport-belt -47,11 W
+e returnLine/parts/14 transport-belt -48,11
+e returnLine/parts/15 transport-belt -48,10 E
+e returnLine/parts/16 underground-belt -47,10 E ug=in
+e returnLine/parts/17 underground-belt -45,10 E ug=out
+e returnLine/parts/18 transport-belt -44,10 E
+e returnLine/parts/19 transport-belt -43,10 E
+e returnLine/parts/20 transport-belt -42,10 E
+e returnLine/parts/21 transport-belt -41,10 E
+e returnLine/parts/22 transport-belt -40,10 E
+e returnLine/parts/23 transport-belt -39,10 E
+e returnLine/parts/24 transport-belt -38,10 E
+e returnLine/parts/25 transport-belt -37,10 E
+e returnLine/parts/26 transport-belt -36,10 E
+e returnLine/parts/27 transport-belt -35,10 E
+e returnLine/parts/28 transport-belt -34,10 E
