@@ -1,0 +1,5 @@
+fkp 3 kw_localsteel
+inst steel module origin 124,67 rot 0 box 0,0,0,1
+inst steel/tap literal origin 124,67 rot 0
+e steel/tap/1 inserter 124,67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":140,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel/tap/2 storage-chest 124,68

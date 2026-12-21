@@ -1,0 +1,4 @@
+module FuelCells box (-1,0) (3,6) {
+  shop = Literal<file="kw_leach_cells.ent"> @(0,0)
+}
+cells = FuelCells @(443,53)

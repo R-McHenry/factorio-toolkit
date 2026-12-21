@@ -1,0 +1,27 @@
+fkp 3 kw_coalspur
+inst reserve module origin 39,50 rot 0 box -3,0,5,19
+inst reserve/line literal origin 39,50 rot 0
+e reserve/line/1 fast-inserter 44,50 filters='[{"index":1,"name":"coal"}]' use_filters=true
+e reserve/line/2 transport-belt 44,51 W
+e reserve/line/3 transport-belt 43,51 W
+e reserve/line/4 transport-belt 42,51 W
+e reserve/line/5 transport-belt 41,51 W
+e reserve/line/6 transport-belt 40,51 W
+e reserve/line/7 transport-belt 39,51 S
+e reserve/line/8 transport-belt 39,52 S
+e reserve/line/9 transport-belt 39,53 S
+e reserve/line/10 transport-belt 39,54 S
+e reserve/line/11 transport-belt 39,55 S
+e reserve/line/12 transport-belt 39,56 S
+e reserve/line/13 transport-belt 39,57 S
+e reserve/line/14 transport-belt 39,58 S
+e reserve/line/15 underground-belt 39,59 S ug=in
+e reserve/line/16 underground-belt 39,64 S ug=out
+e reserve/line/17 transport-belt 39,65 S
+e reserve/line/18 transport-belt 39,66 S
+e reserve/line/19 transport-belt 39,67 S
+e reserve/line/20 transport-belt 39,68 S
+e reserve/line/21 transport-belt 39,69 W
+e reserve/line/22 transport-belt 38,69 W
+e reserve/line/23 transport-belt 37,69 W
+e reserve/line/24 transport-belt 36,69 W

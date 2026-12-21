@@ -1,0 +1,7 @@
+fkp 3 kw_pitfuel
+inst fork module origin -16,63 rot 0 box -2,-1,0,0
+inst fork/lines literal origin -16,63 rot 0
+e fork/lines/1 splitter -16,63
+e fork/lines/2 transport-belt -17,62 W
+e fork/lines/3 transport-belt -18,62 W
+e fork/lines/4 transport-belt -16,62 E

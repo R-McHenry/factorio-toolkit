@@ -1,0 +1,4 @@
+module IronReserve box (0,-2) (1,0) {
+  feed = Literal<file="kw_stocktap.ent"> @(0,0)
+}
+surplus = IronReserve @(8,67)

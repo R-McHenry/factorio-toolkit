@@ -1,0 +1,5 @@
+module ChargePlant box (-8,-2) (9,2) {
+  plant = Literal<file="kw_blast.ent"> @(0,0)
+  port feed: in water @(-8,-2,w)
+}
+supply = ChargePlant @(0,-34)

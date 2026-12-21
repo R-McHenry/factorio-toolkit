@@ -1,0 +1,13 @@
+module CopperPair box (-4,0) (4,1) {
+  cells = Literal<file="kw_ridge_pair.ent"> @(0,0)
+}
+module Tail box (100,46) (110,57) {
+  supply = Literal<file="kw_ridge_mill.ent"> @(0,0)
+  a = CopperPair @(105,46)
+  b = CopperPair @(105,52)
+  c = CopperPair @(105,54)
+  d = CopperPair @(105,56)
+  port oreL, coalL: in copper-ore | coal @(100,46,n)
+  port coalR, oreR: in coal | copper-ore @(110,46,n)
+}
+tail = Tail @(0,0)

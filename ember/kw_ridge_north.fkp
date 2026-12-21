@@ -1,0 +1,55 @@
+fkp 3 kw_ridge_north
+inst north module origin 0,0 rot 0 box 15,-221,35,-204
+inst north/site literal origin 0,0 rot 0
+w 0 copper north/site/46 north/site/47
+w 0 copper north/site/47 north/site/48
+w 0 copper north/site/48 north/site/49
+e north/site/1 electric-mining-drill 17,-219 S
+e north/site/2 electric-mining-drill 16,-215
+e north/site/3 electric-mining-drill 20,-219 S
+e north/site/4 electric-mining-drill 19,-215
+e north/site/5 electric-mining-drill 23,-219 S
+e north/site/6 electric-mining-drill 22,-215
+e north/site/7 electric-mining-drill 26,-219 S
+e north/site/8 electric-mining-drill 25,-215
+e north/site/9 electric-mining-drill 29,-219 S
+e north/site/10 electric-mining-drill 28,-215
+e north/site/11 electric-mining-drill 32,-219 S
+e north/site/12 electric-mining-drill 31,-215
+e north/site/13 transport-belt 16,-217 E
+e north/site/14 transport-belt 17,-217 E
+e north/site/15 transport-belt 18,-217 E
+e north/site/16 transport-belt 19,-217 E
+e north/site/17 transport-belt 20,-217 E
+e north/site/18 transport-belt 21,-217 E
+e north/site/19 transport-belt 22,-217 E
+e north/site/20 transport-belt 23,-217 E
+e north/site/21 transport-belt 24,-217 E
+e north/site/22 transport-belt 25,-217 E
+e north/site/23 transport-belt 26,-217 E
+e north/site/24 transport-belt 27,-217 E
+e north/site/25 transport-belt 28,-217 E
+e north/site/26 transport-belt 29,-217 E
+e north/site/27 transport-belt 30,-217 E
+e north/site/28 transport-belt 31,-217 E
+e north/site/29 transport-belt 32,-217 E
+e north/site/30 transport-belt 33,-217 E
+e north/site/31 transport-belt 34,-217 E
+e north/site/32 transport-belt 35,-217 S
+e north/site/33 transport-belt 35,-216 S
+e north/site/34 transport-belt 35,-215 S
+e north/site/35 transport-belt 35,-214 S
+e north/site/36 transport-belt 35,-213 S
+e north/site/37 transport-belt 35,-212 S
+e north/site/38 transport-belt 35,-211 S
+e north/site/39 transport-belt 35,-210 S
+e north/site/40 transport-belt 35,-209 S
+e north/site/41 transport-belt 35,-208 S
+e north/site/42 transport-belt 35,-207 S
+e north/site/43 transport-belt 35,-206 S
+e north/site/44 transport-belt 35,-205 S
+e north/site/45 transport-belt 35,-204 S
+e north/site/46 small-electric-pole 15,-217
+e north/site/47 small-electric-pole 19,-221
+e north/site/48 small-electric-pole 25,-221
+e north/site/49 small-electric-pole 31,-221

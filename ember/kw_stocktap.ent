@@ -1,0 +1,3 @@
+inserter 0,0 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":190,"first_signal":{"name":"iron-plate","type":"item"}}'
+storage-chest 0,-1
+small-electric-pole 1,-2

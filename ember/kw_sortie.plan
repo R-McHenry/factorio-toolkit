@@ -1,0 +1,42 @@
+[
+  when done northpit and built n3
+  northClaim: paste kw_sortie_point.fkp @0,0 ghosts strict
+  wire @25,-201 small-electric-pole @31,-198 small-electric-pole copper
+]
+[
+  when built northClaim
+  northTip: paste kw_sortie_tip.fkp @0,0 ghosts strict
+  wire @49,-198 small-electric-pole @49,-204 small-electric-pole copper
+]
+[
+  # First clear the fixed nests above the copper patch. The scout nests move.
+  # Wait for a free squad or 30 extra mines where construction never empties.
+  when built northClaim and free land-mine >= 50 and (robots construction idle >= 45 or free land-mine >= 80)
+  nearWave: paste kw_sortie_near.fkp @0,0 ghosts
+  at +130s
+  when free land-mine >= 50 and (robots construction idle >= 45 or ghosts land-mine <= 8)
+  scoutWave: paste kw_sortie_scout.fkp @0,0 ghosts
+  at +100s
+  when built northTip and free land-mine >= 50 and (robots construction idle >= 45 or ghosts land-mine <= 8)
+  farWave: paste kw_wave_far.fkp @0,0 ghosts
+]
+[
+  # Pass the second north relay before ordering the eastern line.
+  when built northTip and built east2 and built minePort
+  eastWatch: paste kw_sortie_watch.fkp @0,0 ghosts strict
+  wire @225,-19 small-electric-pole @225,-25 small-electric-pole copper
+  when built eastWatch
+  eastTip: paste kw_sortie_height.fkp @0,0 ghosts strict
+  wire @225,-67 small-electric-pole @225,-73 small-electric-pole copper
+  when built eastTip and done farWave
+  at +130s
+  when free land-mine >= 60 and (robots construction idle >= 50 or ghosts land-mine <= 8)
+  eastWave: paste kw_sortie_east.fkp @0,0 ghosts
+]
+[
+  # Keep a full eastern wave in reserve if its ports are still under construction.
+  when done farWave and built minePort
+  at +145s
+  when (done eastWave and free land-mine >= 105) or free land-mine >= 165
+  mineScreen: paste kw_sortie_screen.fkp @0,0 ghosts
+]

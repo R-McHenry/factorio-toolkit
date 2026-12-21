@@ -1,0 +1,2 @@
+inserter 0,0 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":140,"first_signal":{"name":"steel-plate","type":"item"}}'
+storage-chest 0,1

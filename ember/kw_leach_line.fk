@@ -1,0 +1,6 @@
+module EastAcid box (0,0) (143,32) {
+  path = Literal<file="kw_leach_line.ent"> @(0,0)
+  port input: in sulfuric-acid @(0,0,w)
+  port manifold: out sulfuric-acid @(143,32,s)
+}
+line = EastAcid @(274,69)

@@ -1,0 +1,5 @@
+module NorthBank box (15,-221) (35,-204) {
+  site = Literal<file="kw_ridge_north.ent"> @(0,0)
+  port ore: out copper-ore @(35,-204,s)
+}
+north = NorthBank @(0,0)

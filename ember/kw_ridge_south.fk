@@ -1,0 +1,6 @@
+module SouthBank box (15,-213) (35,-141) {
+  site = Literal<file="kw_ridge_south.ent"> @(0,0)
+  port second: in copper-ore @(35,-203,n)
+  port trunk: out copper-ore @(30,-141,s)
+}
+south = SouthBank @(0,0)

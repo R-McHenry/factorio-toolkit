@@ -1,0 +1,7 @@
+module Sulfur box (8,-36) (214,101) {
+  site = Literal<file="kw_sour.ent"> @(0,0)
+  port water: in water @(8,-36,w)
+  port gas: in petroleum-gas @(143,101,w)
+  port science: out sulfur @(212,51,w)
+}
+supply = Sulfur @(0,0)

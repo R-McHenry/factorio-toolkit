@@ -1,0 +1,97 @@
+fkp 3 kw_sour
+inst supply module origin 0,0 rot 0 box 8,-36,214,101
+inst supply/site literal origin 0,0 rot 0
+e supply/site/1 pipe 8,-36
+e supply/site/2 pipe 9,-36
+e supply/site/3 pipe 10,-36
+e supply/site/4 pipe 10,-35
+e supply/site/5 pipe-to-ground 11,-35 W
+e supply/site/6 pipe-to-ground 21,-35 E
+e supply/site/7 pipe-to-ground 22,-35 W
+e supply/site/8 pipe-to-ground 32,-35 E
+e supply/site/9 pipe-to-ground 33,-35 W
+e supply/site/10 pipe-to-ground 43,-35 E
+e supply/site/11 pipe-to-ground 44,-35 W
+e supply/site/12 pipe-to-ground 54,-35 E
+e supply/site/13 pipe-to-ground 55,-35 W
+e supply/site/14 pipe-to-ground 65,-35 E
+e supply/site/15 pipe-to-ground 66,-35 W
+e supply/site/16 pipe-to-ground 76,-35 E
+e supply/site/17 pipe-to-ground 77,-35 W
+e supply/site/18 pipe-to-ground 87,-35 E
+e supply/site/19 pipe-to-ground 88,-35 W
+e supply/site/20 pipe-to-ground 98,-35 E
+e supply/site/21 pipe-to-ground 99,-35 W
+e supply/site/22 pipe-to-ground 109,-35 E
+e supply/site/23 pipe-to-ground 110,-35 W
+e supply/site/24 pipe-to-ground 120,-35 E
+e supply/site/25 pipe-to-ground 121,-35 W
+e supply/site/26 pipe-to-ground 131,-35 E
+e supply/site/27 pipe-to-ground 132,-35 W
+e supply/site/28 pipe-to-ground 142,-35 E
+e supply/site/29 pipe-to-ground 143,-35 W
+e supply/site/30 pipe-to-ground 153,-35 E
+e supply/site/31 pipe-to-ground 154,-35 W
+e supply/site/32 pipe-to-ground 164,-35 E
+e supply/site/33 pipe-to-ground 165,-35 W
+e supply/site/34 pipe-to-ground 175,-35 E
+e supply/site/35 pipe-to-ground 176,-35 W
+e supply/site/36 pipe-to-ground 186,-35 E
+e supply/site/37 pipe-to-ground 187,-35 W
+e supply/site/38 pipe-to-ground 197,-35 E
+e supply/site/39 pipe-to-ground 198,-35 W
+e supply/site/40 pipe-to-ground 208,-35 E
+e supply/site/41 pipe-to-ground 209,-35 W
+e supply/site/42 pipe-to-ground 211,-35 E
+e supply/site/43 pipe 212,-35
+e supply/site/44 pipe-to-ground 212,-34
+e supply/site/45 pipe-to-ground 212,-24 S
+e supply/site/46 pipe-to-ground 212,-23
+e supply/site/47 pipe-to-ground 212,-13 S
+e supply/site/48 pipe-to-ground 212,-12
+e supply/site/49 pipe-to-ground 212,-2 S
+e supply/site/50 pipe-to-ground 212,-1
+e supply/site/51 pipe-to-ground 212,9 S
+e supply/site/52 pipe-to-ground 212,10
+e supply/site/53 pipe-to-ground 212,20 S
+e supply/site/54 pipe-to-ground 212,21
+e supply/site/55 pipe-to-ground 212,31 S
+e supply/site/56 pipe-to-ground 212,32
+e supply/site/57 pipe-to-ground 212,37 S
+e supply/site/58 pipe-to-ground 212,38
+e supply/site/59 pipe-to-ground 212,48 S
+e supply/site/60 pipe 143,101
+e supply/site/61 pipe 144,101
+e supply/site/62 pipe 145,101
+e supply/site/63 pipe 146,101
+e supply/site/64 pipe 147,101
+e supply/site/65 pipe 148,101
+e supply/site/66 pipe-to-ground 149,101 W
+e supply/site/67 pipe-to-ground 151,101 E
+e supply/site/68 pipe-to-ground 152,101 W
+e supply/site/69 pipe-to-ground 162,101 E
+e supply/site/70 pipe-to-ground 163,101 W
+e supply/site/71 pipe-to-ground 173,101 E
+e supply/site/72 pipe-to-ground 174,101 W
+e supply/site/73 pipe-to-ground 184,101 E
+e supply/site/74 pipe-to-ground 185,101 W
+e supply/site/75 pipe-to-ground 195,101 E
+e supply/site/76 pipe-to-ground 196,101 W
+e supply/site/77 pipe-to-ground 206,101 E
+e supply/site/78 pipe-to-ground 207,101 W
+e supply/site/79 pipe-to-ground 212,101 E
+e supply/site/80 pipe 213,101
+e supply/site/81 pipe-to-ground 213,48
+e supply/site/82 pipe-to-ground 213,58 S
+e supply/site/83 pipe-to-ground 213,59
+e supply/site/84 pipe-to-ground 213,67 S
+e supply/site/85 pipe-to-ground 213,68
+e supply/site/86 pipe-to-ground 213,78 S
+e supply/site/87 pipe-to-ground 213,79
+e supply/site/88 pipe-to-ground 213,89 S
+e supply/site/89 pipe-to-ground 213,90
+e supply/site/90 pipe-to-ground 213,100 S
+e supply/site/91 pipe 213,47
+e supply/site/92 pipe 214,47
+e supply/site/93 pipe 214,48
+e supply/site/94 chemical-plant 213,50 recipe=sulfur

@@ -1,0 +1,5 @@
+module QuarryFuel box (-3,0) (5,19) {
+  line = Literal<file="kw_coalspur.ent"> @(0,0)
+  port west: out coal @(-3,19,w)
+}
+reserve = QuarryFuel @(39,50)

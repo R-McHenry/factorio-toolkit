@@ -1,0 +1,133 @@
+fkp 3 kw_leach_mine
+inst mine module origin 417,66 rot 0 box 0,0,24,49
+inst mine/field literal origin 417,66 rot 0
+e mine/field/1 electric-mining-drill 422,102 S
+e mine/field/2 electric-mining-drill 422,106
+e mine/field/3 electric-mining-drill 422,110 S
+e mine/field/4 electric-mining-drill 422,114
+e mine/field/5 electric-mining-drill 425,102 S
+e mine/field/6 electric-mining-drill 425,106
+e mine/field/7 electric-mining-drill 425,110 S
+e mine/field/8 electric-mining-drill 425,114
+e mine/field/9 electric-mining-drill 428,102 S
+e mine/field/10 electric-mining-drill 428,106
+e mine/field/11 electric-mining-drill 428,110 S
+e mine/field/12 electric-mining-drill 428,114
+e mine/field/13 electric-mining-drill 431,102 S
+e mine/field/14 electric-mining-drill 431,106
+e mine/field/15 electric-mining-drill 431,110 S
+e mine/field/16 electric-mining-drill 431,114
+e mine/field/17 electric-mining-drill 434,102 S
+e mine/field/18 electric-mining-drill 434,106
+e mine/field/19 electric-mining-drill 434,110 S
+e mine/field/20 electric-mining-drill 434,114
+e mine/field/21 transport-belt 422,104 E
+e mine/field/22 transport-belt 423,104 E
+e mine/field/23 transport-belt 424,104 E
+e mine/field/24 transport-belt 425,104 E
+e mine/field/25 transport-belt 426,104 E
+e mine/field/26 transport-belt 427,104 E
+e mine/field/27 transport-belt 428,104 E
+e mine/field/28 transport-belt 429,104 E
+e mine/field/29 transport-belt 430,104 E
+e mine/field/30 transport-belt 431,104 E
+e mine/field/31 transport-belt 432,104 E
+e mine/field/32 transport-belt 433,104 E
+e mine/field/33 transport-belt 434,104 E
+e mine/field/34 transport-belt 435,104 E
+e mine/field/35 transport-belt 436,104 E
+e mine/field/36 transport-belt 437,104 E
+e mine/field/37 transport-belt 438,104 E
+e mine/field/38 transport-belt 439,104 E
+e mine/field/39 transport-belt 440,104 E
+e mine/field/40 transport-belt 422,112 E
+e mine/field/41 transport-belt 423,112 E
+e mine/field/42 transport-belt 424,112 E
+e mine/field/43 transport-belt 425,112 E
+e mine/field/44 transport-belt 426,112 E
+e mine/field/45 transport-belt 427,112 E
+e mine/field/46 transport-belt 428,112 E
+e mine/field/47 transport-belt 429,112 E
+e mine/field/48 transport-belt 430,112 E
+e mine/field/49 transport-belt 431,112 E
+e mine/field/50 transport-belt 432,112 E
+e mine/field/51 transport-belt 433,112 E
+e mine/field/52 transport-belt 434,112 E
+e mine/field/53 transport-belt 435,112 E
+e mine/field/54 transport-belt 436,112 E
+e mine/field/55 transport-belt 437,112 E
+e mine/field/56 transport-belt 438,112 E
+e mine/field/57 transport-belt 439,112 E
+e mine/field/58 transport-belt 440,112 E
+e mine/field/59 transport-belt 441,66
+e mine/field/60 transport-belt 441,67
+e mine/field/61 transport-belt 441,68
+e mine/field/62 transport-belt 441,69
+e mine/field/63 transport-belt 441,70
+e mine/field/64 transport-belt 441,71
+e mine/field/65 transport-belt 441,72
+e mine/field/66 transport-belt 441,73
+e mine/field/67 transport-belt 441,74
+e mine/field/68 transport-belt 441,75
+e mine/field/69 transport-belt 441,76
+e mine/field/70 transport-belt 441,77
+e mine/field/71 transport-belt 441,78
+e mine/field/72 transport-belt 441,79
+e mine/field/73 transport-belt 441,80
+e mine/field/74 transport-belt 441,81
+e mine/field/75 transport-belt 441,82
+e mine/field/76 transport-belt 441,83
+e mine/field/77 transport-belt 441,84
+e mine/field/78 transport-belt 441,85
+e mine/field/79 transport-belt 441,86
+e mine/field/80 transport-belt 441,87
+e mine/field/81 transport-belt 441,88
+e mine/field/82 transport-belt 441,89
+e mine/field/83 transport-belt 441,90
+e mine/field/84 transport-belt 441,91
+e mine/field/85 transport-belt 441,92
+e mine/field/86 transport-belt 441,93
+e mine/field/87 transport-belt 441,94
+e mine/field/88 transport-belt 441,95
+e mine/field/89 transport-belt 441,96
+e mine/field/90 transport-belt 441,97
+e mine/field/91 transport-belt 441,98
+e mine/field/92 transport-belt 441,99
+e mine/field/93 transport-belt 441,100
+e mine/field/94 transport-belt 441,101
+e mine/field/95 transport-belt 441,102
+e mine/field/96 transport-belt 441,103
+e mine/field/97 transport-belt 441,104
+e mine/field/98 transport-belt 441,105
+e mine/field/99 transport-belt 441,106
+e mine/field/100 transport-belt 441,107
+e mine/field/101 transport-belt 441,108
+e mine/field/102 transport-belt 441,109
+e mine/field/103 transport-belt 441,110
+e mine/field/104 transport-belt 441,111
+e mine/field/105 transport-belt 441,112
+e mine/field/106 pipe 417,102
+e mine/field/107 pipe 418,102
+e mine/field/108 pipe 419,102
+e mine/field/109 pipe 420,102
+e mine/field/110 pipe 417,103
+e mine/field/111 pipe 417,104
+e mine/field/112 pipe 417,105
+e mine/field/113 pipe 417,106
+e mine/field/114 pipe 418,106
+e mine/field/115 pipe 419,106
+e mine/field/116 pipe 420,106
+e mine/field/117 pipe 417,107
+e mine/field/118 pipe 417,108
+e mine/field/119 pipe 417,109
+e mine/field/120 pipe 417,110
+e mine/field/121 pipe 418,110
+e mine/field/122 pipe 419,110
+e mine/field/123 pipe 420,110
+e mine/field/124 pipe 417,111
+e mine/field/125 pipe 417,112
+e mine/field/126 pipe 417,113
+e mine/field/127 pipe 417,114
+e mine/field/128 pipe 418,114
+e mine/field/129 pipe 419,114
+e mine/field/130 pipe 420,114

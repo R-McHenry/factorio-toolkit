@@ -1,0 +1,7 @@
+module FuelFork box (-2,-1) (0,0) {
+  lines = Literal<file="kw_pitfuel.ent"> @(0,0)
+  port feed: in coal @(-1,0,s)
+  port west: out coal @(-2,-1,w)
+  port east: out coal @(0,-1,e)
+}
+fork = FuelFork @(-16,63)

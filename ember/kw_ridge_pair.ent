@@ -1,0 +1,6 @@
+inserter -4,1 W
+inserter -1,1 W
+inserter 1,1 E
+inserter 4,1 E
+steel-furnace -2,1
+steel-furnace 3,1

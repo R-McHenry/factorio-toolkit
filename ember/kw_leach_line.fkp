@@ -1,0 +1,37 @@
+fkp 3 kw_leach_line
+inst line module origin 274,69 rot 0 box 0,0,143,32
+inst line/path literal origin 274,69 rot 0
+e line/path/1 pump 274,69 E
+e line/path/2 pipe-to-ground 276,69 W
+e line/path/3 pipe-to-ground 286,69 E
+e line/path/4 pipe-to-ground 287,69 W
+e line/path/5 pipe-to-ground 297,69 E
+e line/path/6 pipe-to-ground 298,69 W
+e line/path/7 pipe-to-ground 308,69 E
+e line/path/8 pipe-to-ground 309,69 W
+e line/path/9 pipe-to-ground 319,69 E
+e line/path/10 pipe-to-ground 320,69 W
+e line/path/11 pipe-to-ground 330,69 E
+e line/path/12 pipe-to-ground 331,69 W
+e line/path/13 pipe-to-ground 341,69 E
+e line/path/14 pipe-to-ground 342,69 W
+e line/path/15 pipe-to-ground 352,69 E
+e line/path/16 pipe-to-ground 353,69 W
+e line/path/17 pipe-to-ground 363,69 E
+e line/path/18 pipe-to-ground 364,69 W
+e line/path/19 pipe-to-ground 374,69 E
+e line/path/20 pipe-to-ground 375,69 W
+e line/path/21 pipe-to-ground 385,69 E
+e line/path/22 pipe-to-ground 386,69 W
+e line/path/23 pipe-to-ground 396,69 E
+e line/path/24 pipe-to-ground 397,69 W
+e line/path/25 pipe-to-ground 407,69 E
+e line/path/26 pipe-to-ground 408,69 W
+e line/path/27 pipe-to-ground 416,69 E
+e line/path/28 pipe 417,69
+e line/path/29 pipe-to-ground 417,70
+e line/path/30 pipe-to-ground 417,80 S
+e line/path/31 pipe-to-ground 417,81
+e line/path/32 pipe-to-ground 417,91 S
+e line/path/33 pipe-to-ground 417,92
+e line/path/34 pipe-to-ground 417,101 S

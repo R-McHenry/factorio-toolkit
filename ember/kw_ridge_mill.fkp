@@ -1,0 +1,81 @@
+fkp 3 kw_ridge_mill
+inst tail module origin 0,0 rot 0 box 100,46,110,57
+inst tail/a module origin 105,46 rot 0 box -4,0,4,1
+inst tail/a/cells literal origin 105,46 rot 0
+inst tail/b module origin 105,52 rot 0 box -4,0,4,1
+inst tail/b/cells literal origin 105,52 rot 0
+inst tail/c module origin 105,54 rot 0 box -4,0,4,1
+inst tail/c/cells literal origin 105,54 rot 0
+inst tail/d module origin 105,56 rot 0 box -4,0,4,1
+inst tail/d/cells literal origin 105,56 rot 0
+inst tail/supply literal origin 0,0 rot 0
+w 0 copper tail/supply/24 tail/supply/25
+w 0 copper tail/supply/24 tail/supply/27
+w 0 copper tail/supply/25 tail/supply/26
+w 0 copper tail/supply/25 tail/supply/28
+w 0 copper tail/supply/26 tail/supply/29
+w 0 copper tail/supply/27 tail/supply/30
+w 0 copper tail/supply/28 tail/supply/31
+w 0 copper tail/supply/29 tail/supply/32
+w 0 copper tail/supply/30 tail/supply/33
+w 0 copper tail/supply/31 tail/supply/34
+w 0 copper tail/supply/32 tail/supply/35
+e tail/a/cells/1 inserter 101,47 W
+e tail/a/cells/2 inserter 104,47 W
+e tail/a/cells/3 inserter 106,47 E
+e tail/a/cells/4 inserter 109,47 E
+e tail/a/cells/5 steel-furnace 103,47
+e tail/a/cells/6 steel-furnace 108,47
+e tail/b/cells/1 inserter 101,53 W
+e tail/b/cells/2 inserter 104,53 W
+e tail/b/cells/3 inserter 106,53 E
+e tail/b/cells/4 inserter 109,53 E
+e tail/b/cells/5 steel-furnace 103,53
+e tail/b/cells/6 steel-furnace 108,53
+e tail/c/cells/1 inserter 101,55 W
+e tail/c/cells/2 inserter 104,55 W
+e tail/c/cells/3 inserter 106,55 E
+e tail/c/cells/4 inserter 109,55 E
+e tail/c/cells/5 steel-furnace 103,55
+e tail/c/cells/6 steel-furnace 108,55
+e tail/d/cells/1 inserter 101,57 W
+e tail/d/cells/2 inserter 104,57 W
+e tail/d/cells/3 inserter 106,57 E
+e tail/d/cells/4 inserter 109,57 E
+e tail/d/cells/5 steel-furnace 103,57
+e tail/d/cells/6 steel-furnace 108,57
+e tail/supply/1 transport-belt 100,46 S
+e tail/supply/2 transport-belt 100,47 S
+e tail/supply/3 transport-belt 100,48 S
+e tail/supply/4 transport-belt 100,49 S
+e tail/supply/5 transport-belt 100,50 S
+e tail/supply/6 transport-belt 100,51 S
+e tail/supply/7 transport-belt 100,52 S
+e tail/supply/8 transport-belt 100,53 S
+e tail/supply/9 transport-belt 100,54 S
+e tail/supply/10 transport-belt 100,55 S
+e tail/supply/11 transport-belt 100,56 S
+e tail/supply/12 transport-belt 100,57 S
+e tail/supply/13 transport-belt 110,46 S
+e tail/supply/14 transport-belt 110,47 S
+e tail/supply/15 transport-belt 110,48 S
+e tail/supply/16 underground-belt 110,49 S ug=in
+e tail/supply/17 underground-belt 110,51 S ug=out
+e tail/supply/18 transport-belt 110,52 S
+e tail/supply/19 transport-belt 110,53 S
+e tail/supply/20 transport-belt 110,54 S
+e tail/supply/21 transport-belt 110,55 S
+e tail/supply/22 transport-belt 110,56 S
+e tail/supply/23 transport-belt 110,57 E
+e tail/supply/24 small-electric-pole 101,46
+e tail/supply/25 small-electric-pole 101,52
+e tail/supply/26 small-electric-pole 101,56
+e tail/supply/27 small-electric-pole 104,46
+e tail/supply/28 small-electric-pole 104,52
+e tail/supply/29 small-electric-pole 104,56
+e tail/supply/30 small-electric-pole 106,46
+e tail/supply/31 small-electric-pole 106,52
+e tail/supply/32 small-electric-pole 106,56
+e tail/supply/33 small-electric-pole 109,46
+e tail/supply/34 small-electric-pole 109,52
+e tail/supply/35 small-electric-pole 109,56

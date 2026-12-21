@@ -1,0 +1,4 @@
+module PlateBin box (0,0) (0,1) {
+  tap = Literal<file="kw_localsteel.ent"> @(0,0)
+}
+steel = PlateBin @(124,67)

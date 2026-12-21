@@ -1,0 +1,23 @@
+chemical-plant 8,0 recipe=explosives
+requester-chest 5,1
+inserter 6,1 W
+small-electric-pole -3,1
+small-electric-pole 0,2
+small-electric-pole 5,2
+small-electric-pole 9,2
+pipe -8,-2
+pipe -7,-2
+pipe -6,-2
+pipe -5,-2
+pipe -4,-2
+pipe -3,-2
+pipe -2,-2
+pipe -1,-2
+pipe 0,-2
+pipe 1,-2
+pipe 2,-2
+pipe 3,-2
+pipe 4,-2
+pipe 5,-2
+pipe 6,-2
+pipe 7,-2

@@ -1,0 +1,6 @@
+fkp 3 kw_stocktap
+inst surplus module origin 8,67 rot 0 box 0,-2,1,0
+inst surplus/feed literal origin 8,67 rot 0
+e surplus/feed/1 inserter 8,67 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":190,"first_signal":{"name":"iron-plate","type":"item"}}'
+e surplus/feed/2 storage-chest 8,66
+e surplus/feed/3 small-electric-pole 9,65

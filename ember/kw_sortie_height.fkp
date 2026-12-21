@@ -1,0 +1,14 @@
+fkp 3 kw_sortie_height
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+e parts/1 small-electric-pole 225,-73
+e parts/2 small-electric-pole 225,-79
+e parts/3 small-electric-pole 225,-85
+e parts/4 small-electric-pole 225,-91
+e parts/5 small-electric-pole 225,-97
+e parts/6 small-electric-pole 225,-103
+e parts/7 roboport 222,-103

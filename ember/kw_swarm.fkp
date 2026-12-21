@@ -1,0 +1,11 @@
+fkp 3 kw_swarm
+inst shipment literal origin 0,0 rot 0
+e shipment/1 inserter -22,3
+e shipment/2 transport-belt -22,4 W
+e shipment/3 underground-belt -23,4 W ug=in
+e shipment/4 underground-belt -28,4 W ug=out
+e shipment/5 transport-belt -29,4 W
+e shipment/6 transport-belt -30,4 W
+e shipment/7 transport-belt -31,4
+e shipment/8 transport-belt -31,3
+e shipment/9 transport-belt -31,2

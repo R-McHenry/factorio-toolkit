@@ -1,0 +1,74 @@
+electric-mining-drill 16,-211 S
+electric-mining-drill 17,-207 N
+electric-mining-drill 19,-211 S
+electric-mining-drill 20,-207 N
+electric-mining-drill 22,-211 S
+electric-mining-drill 23,-207 N
+electric-mining-drill 25,-211 S
+electric-mining-drill 26,-207 N
+electric-mining-drill 28,-211 S
+electric-mining-drill 29,-207 N
+electric-mining-drill 31,-211 S
+electric-mining-drill 32,-207 N
+transport-belt 16,-209 E
+transport-belt 17,-209 E
+transport-belt 18,-209 E
+transport-belt 19,-209 E
+transport-belt 20,-209 E
+transport-belt 21,-209 E
+transport-belt 22,-209 E
+transport-belt 23,-209 E
+transport-belt 24,-209 E
+transport-belt 25,-209 E
+transport-belt 26,-209 E
+transport-belt 27,-209 E
+transport-belt 28,-209 E
+transport-belt 29,-209 E
+transport-belt 30,-209 E
+transport-belt 31,-209 E
+transport-belt 32,-209 E
+transport-belt 33,-209 E
+transport-belt 34,-209 S
+transport-belt 34,-208 S
+transport-belt 34,-207 S
+transport-belt 34,-206 S
+transport-belt 34,-205 S
+transport-belt 34,-204 S
+small-electric-pole 15,-209
+small-electric-pole 19,-213
+small-electric-pole 19,-205
+small-electric-pole 25,-213
+small-electric-pole 25,-205
+small-electric-pole 25,-201
+small-electric-pole 25,-194
+small-electric-pole 25,-187
+small-electric-pole 25,-180
+small-electric-pole 31,-213
+small-electric-pole 31,-205
+splitter 34,-203 S
+transport-belt 31,-202 W
+transport-belt 32,-202 W
+transport-belt 33,-202 W
+transport-belt 34,-202 W
+transport-belt 30,-202 S
+transport-belt 30,-201 S
+underground-belt 30,-200 S ug=in
+underground-belt 30,-195 S ug=out
+underground-belt 30,-194 S ug=in
+underground-belt 30,-189 S ug=out
+underground-belt 30,-188 S ug=in
+underground-belt 30,-183 S ug=out
+underground-belt 30,-182 S ug=in
+underground-belt 30,-177 S ug=out
+underground-belt 30,-176 S ug=in
+underground-belt 30,-171 S ug=out
+underground-belt 30,-170 S ug=in
+underground-belt 30,-165 S ug=out
+underground-belt 30,-164 S ug=in
+underground-belt 30,-159 S ug=out
+underground-belt 30,-158 S ug=in
+underground-belt 30,-153 S ug=out
+underground-belt 30,-152 S ug=in
+underground-belt 30,-147 S ug=out
+underground-belt 30,-146 S ug=in
+underground-belt 30,-141 S ug=out

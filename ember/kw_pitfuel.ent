@@ -1,0 +1,4 @@
+splitter 0,0 N
+transport-belt -1,-1 W
+transport-belt -2,-1 W
+transport-belt 0,-1 E

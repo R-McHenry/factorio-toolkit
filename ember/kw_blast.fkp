@@ -1,0 +1,29 @@
+fkp 3 kw_blast
+inst supply module origin 0,-34 rot 0 box -8,-2,9,2
+inst supply/plant literal origin 0,-34 rot 0
+w 0 copper supply/plant/4 supply/plant/5
+w 0 copper supply/plant/5 supply/plant/6
+w 0 copper supply/plant/6 supply/plant/7
+e supply/plant/1 chemical-plant 8,-34 recipe=explosives
+e supply/plant/2 requester-chest 5,-33
+e supply/plant/3 inserter 6,-33 W
+e supply/plant/4 small-electric-pole -3,-33
+e supply/plant/5 small-electric-pole 0,-32
+e supply/plant/6 small-electric-pole 5,-32
+e supply/plant/7 small-electric-pole 9,-32
+e supply/plant/8 pipe -8,-36
+e supply/plant/9 pipe -7,-36
+e supply/plant/10 pipe -6,-36
+e supply/plant/11 pipe -5,-36
+e supply/plant/12 pipe -4,-36
+e supply/plant/13 pipe -3,-36
+e supply/plant/14 pipe -2,-36
+e supply/plant/15 pipe -1,-36
+e supply/plant/16 pipe 0,-36
+e supply/plant/17 pipe 1,-36
+e supply/plant/18 pipe 2,-36
+e supply/plant/19 pipe 3,-36
+e supply/plant/20 pipe 4,-36
+e supply/plant/21 pipe 5,-36
+e supply/plant/22 pipe 6,-36
+e supply/plant/23 pipe 7,-36

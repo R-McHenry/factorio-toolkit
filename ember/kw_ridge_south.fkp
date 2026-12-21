@@ -1,0 +1,87 @@
+fkp 3 kw_ridge_south
+inst south module origin 0,0 rot 0 box 15,-213,35,-141
+inst south/site literal origin 0,0 rot 0
+w 0 copper south/site/37 south/site/38
+w 0 copper south/site/37 south/site/39
+w 0 copper south/site/38 south/site/40
+w 0 copper south/site/39 south/site/41
+w 0 copper south/site/40 south/site/46
+w 0 copper south/site/41 south/site/42
+w 0 copper south/site/41 south/site/47
+w 0 copper south/site/42 south/site/43
+w 0 copper south/site/43 south/site/44
+w 0 copper south/site/44 south/site/45
+e south/site/1 electric-mining-drill 16,-211 S
+e south/site/2 electric-mining-drill 17,-207
+e south/site/3 electric-mining-drill 19,-211 S
+e south/site/4 electric-mining-drill 20,-207
+e south/site/5 electric-mining-drill 22,-211 S
+e south/site/6 electric-mining-drill 23,-207
+e south/site/7 electric-mining-drill 25,-211 S
+e south/site/8 electric-mining-drill 26,-207
+e south/site/9 electric-mining-drill 28,-211 S
+e south/site/10 electric-mining-drill 29,-207
+e south/site/11 electric-mining-drill 31,-211 S
+e south/site/12 electric-mining-drill 32,-207
+e south/site/13 transport-belt 16,-209 E
+e south/site/14 transport-belt 17,-209 E
+e south/site/15 transport-belt 18,-209 E
+e south/site/16 transport-belt 19,-209 E
+e south/site/17 transport-belt 20,-209 E
+e south/site/18 transport-belt 21,-209 E
+e south/site/19 transport-belt 22,-209 E
+e south/site/20 transport-belt 23,-209 E
+e south/site/21 transport-belt 24,-209 E
+e south/site/22 transport-belt 25,-209 E
+e south/site/23 transport-belt 26,-209 E
+e south/site/24 transport-belt 27,-209 E
+e south/site/25 transport-belt 28,-209 E
+e south/site/26 transport-belt 29,-209 E
+e south/site/27 transport-belt 30,-209 E
+e south/site/28 transport-belt 31,-209 E
+e south/site/29 transport-belt 32,-209 E
+e south/site/30 transport-belt 33,-209 E
+e south/site/31 transport-belt 34,-209 S
+e south/site/32 transport-belt 34,-208 S
+e south/site/33 transport-belt 34,-207 S
+e south/site/34 transport-belt 34,-206 S
+e south/site/35 transport-belt 34,-205 S
+e south/site/36 transport-belt 34,-204 S
+e south/site/37 small-electric-pole 15,-209
+e south/site/38 small-electric-pole 19,-213
+e south/site/39 small-electric-pole 19,-205
+e south/site/40 small-electric-pole 25,-213
+e south/site/41 small-electric-pole 25,-205
+e south/site/42 small-electric-pole 25,-201
+e south/site/43 small-electric-pole 25,-194
+e south/site/44 small-electric-pole 25,-187
+e south/site/45 small-electric-pole 25,-180
+e south/site/46 small-electric-pole 31,-213
+e south/site/47 small-electric-pole 31,-205
+e south/site/48 splitter 34,-203 S
+e south/site/49 transport-belt 31,-202 W
+e south/site/50 transport-belt 32,-202 W
+e south/site/51 transport-belt 33,-202 W
+e south/site/52 transport-belt 34,-202 W
+e south/site/53 transport-belt 30,-202 S
+e south/site/54 transport-belt 30,-201 S
+e south/site/55 underground-belt 30,-200 S ug=in
+e south/site/56 underground-belt 30,-195 S ug=out
+e south/site/57 underground-belt 30,-194 S ug=in
+e south/site/58 underground-belt 30,-189 S ug=out
+e south/site/59 underground-belt 30,-188 S ug=in
+e south/site/60 underground-belt 30,-183 S ug=out
+e south/site/61 underground-belt 30,-182 S ug=in
+e south/site/62 underground-belt 30,-177 S ug=out
+e south/site/63 underground-belt 30,-176 S ug=in
+e south/site/64 underground-belt 30,-171 S ug=out
+e south/site/65 underground-belt 30,-170 S ug=in
+e south/site/66 underground-belt 30,-165 S ug=out
+e south/site/67 underground-belt 30,-164 S ug=in
+e south/site/68 underground-belt 30,-159 S ug=out
+e south/site/69 underground-belt 30,-158 S ug=in
+e south/site/70 underground-belt 30,-153 S ug=out
+e south/site/71 underground-belt 30,-152 S ug=in
+e south/site/72 underground-belt 30,-147 S ug=out
+e south/site/73 underground-belt 30,-146 S ug=in
+e south/site/74 underground-belt 30,-141 S ug=out

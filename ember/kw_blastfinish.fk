@@ -1,0 +1,4 @@
+module MineBench box (-1,-1) (5,1) {
+  bench = Literal<file="kw_blastfinish.ent"> @(0,0)
+}
+shop = MineBench @(0,-34)

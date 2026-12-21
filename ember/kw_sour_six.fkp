@@ -1,0 +1,3 @@
+fkp 3 kw_sour_six
+inst parts literal origin 0,0 rot 0
+e parts/1 oil-refinery 146,104 recipe=basic-oil-processing

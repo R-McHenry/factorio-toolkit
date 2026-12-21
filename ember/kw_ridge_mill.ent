@@ -1,0 +1,35 @@
+transport-belt 100,46 S
+transport-belt 100,47 S
+transport-belt 100,48 S
+transport-belt 100,49 S
+transport-belt 100,50 S
+transport-belt 100,51 S
+transport-belt 100,52 S
+transport-belt 100,53 S
+transport-belt 100,54 S
+transport-belt 100,55 S
+transport-belt 100,56 S
+transport-belt 100,57 S
+transport-belt 110,46 S
+transport-belt 110,47 S
+transport-belt 110,48 S
+underground-belt 110,49 S ug=in
+underground-belt 110,51 S ug=out
+transport-belt 110,52 S
+transport-belt 110,53 S
+transport-belt 110,54 S
+transport-belt 110,55 S
+transport-belt 110,56 S
+transport-belt 110,57 E
+small-electric-pole 101,46
+small-electric-pole 101,52
+small-electric-pole 101,56
+small-electric-pole 104,46
+small-electric-pole 104,52
+small-electric-pole 104,56
+small-electric-pole 106,46
+small-electric-pole 106,52
+small-electric-pole 106,56
+small-electric-pole 109,46
+small-electric-pole 109,52
+small-electric-pole 109,56

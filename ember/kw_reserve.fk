@@ -1,0 +1,10 @@
+module Pair box (-3,-1) (3,1) {
+  seam = Literal<file="kw_reserve.ent"> @(0,0)
+}
+module CoalReserve box (-3,-1) (3,7) {
+  first = Pair @(0,0)
+  second = Pair @(0,3)
+  third = Pair @(0,6)
+  poles = Literal<file="kw_reserve_posts.ent"> @(0,0)
+}
+pit = CoalReserve @(54,48)

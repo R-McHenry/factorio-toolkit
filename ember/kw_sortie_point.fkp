@@ -1,0 +1,12 @@
+fkp 3 kw_sortie_point
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+e parts/1 small-electric-pole 31,-198
+e parts/2 small-electric-pole 37,-198
+e parts/3 small-electric-pole 43,-198
+e parts/4 small-electric-pole 49,-198
+e parts/5 small-electric-pole 52,-198
+e parts/6 roboport 55,-198
