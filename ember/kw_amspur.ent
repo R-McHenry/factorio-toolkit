@@ -1,0 +1,28 @@
+inserter 26,51 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+transport-belt 26,50 E
+transport-belt 27,50 E
+transport-belt 28,50 N
+transport-belt 28,49 N
+transport-belt 28,48 N
+transport-belt 28,47 N
+transport-belt 28,46 N
+transport-belt 28,45 N
+transport-belt 28,44 N
+transport-belt 28,43 N
+transport-belt 28,42 N
+transport-belt 28,41 N
+transport-belt 28,40 E
+transport-belt 29,40 N
+transport-belt 29,39 N
+transport-belt 29,38 N
+splitter 29,37 N
+transport-belt 28,36 W
+underground-belt 27,36 W ug=in
+underground-belt 25,36 W ug=out
+transport-belt 24,36 W
+transport-belt 23,36 N
+transport-belt 23,35 N
+inserter 23,34 S
+transport-belt 29,36 N
+transport-belt 29,35 N
+inserter 29,34 S

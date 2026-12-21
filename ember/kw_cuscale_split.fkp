@@ -1,0 +1,6 @@
+fkp 3 kw_cuscale_split
+inst red module origin -6,-6 rot 0 box -1,-2,1,0
+inst red/take literal origin -6,-6 rot 0
+e red/take/1 splitter -6,-6
+e red/take/2 transport-belt -6,-7 E
+e red/take/3 splitter -5,-7 E

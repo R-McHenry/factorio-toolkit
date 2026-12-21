@@ -1,0 +1,10 @@
+module BankFeed box (106,8) (189,58) {
+  belts = Literal<file="kw_bankfeed.ent"> @(0,0)
+  port copper: in copper-plate @(106,50,n)
+  port iron: in iron-plate @(144,58,s)
+  port westCu: out copper-plate @(154,12,s)
+  port westFe: out iron-plate @(153,12,s)
+  port eastCu: out copper-plate @(189,12,s)
+  port eastFe: out iron-plate @(188,12,s)
+}
+lines = BankFeed @(0,0)

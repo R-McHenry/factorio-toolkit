@@ -1,0 +1,3 @@
+storage-chest 0,0
+inserter 0,1 N filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+small-electric-pole 1,1

@@ -1,0 +1,6 @@
+fkp 3 kw_cuscale_bin
+inst north module origin 10,-32 rot 0 box 0,0,1,1
+inst north/tap literal origin 10,-32 rot 0
+e north/tap/1 storage-chest 10,-32
+e north/tap/2 inserter 10,-31 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e north/tap/3 small-electric-pole 11,-31

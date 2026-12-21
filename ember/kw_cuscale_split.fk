@@ -1,0 +1,4 @@
+module ShareIron box (-1,-2) (1,0) {
+  take = Literal<file="kw_cuscale_split.ent"> @(0,0)
+}
+red = ShareIron @(-6,-6)

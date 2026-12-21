@@ -1,0 +1,30 @@
+fkp 3 kw_amspur
+inst spur literal origin 0,0 rot 0
+e spur/1 inserter 26,51 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e spur/2 transport-belt 26,50 E
+e spur/3 transport-belt 27,50 E
+e spur/4 transport-belt 28,50
+e spur/5 transport-belt 28,49
+e spur/6 transport-belt 28,48
+e spur/7 transport-belt 28,47
+e spur/8 transport-belt 28,46
+e spur/9 transport-belt 28,45
+e spur/10 transport-belt 28,44
+e spur/11 transport-belt 28,43
+e spur/12 transport-belt 28,42
+e spur/13 transport-belt 28,41
+e spur/14 transport-belt 28,40 E
+e spur/15 transport-belt 29,40
+e spur/16 transport-belt 29,39
+e spur/17 transport-belt 29,38
+e spur/18 splitter 29,37
+e spur/19 transport-belt 28,36 W
+e spur/20 underground-belt 27,36 W ug=in
+e spur/21 underground-belt 25,36 W ug=out
+e spur/22 transport-belt 24,36 W
+e spur/23 transport-belt 23,36
+e spur/24 transport-belt 23,35
+e spur/25 inserter 23,34 S
+e spur/26 transport-belt 29,36
+e spur/27 transport-belt 29,35
+e spur/28 inserter 29,34 S

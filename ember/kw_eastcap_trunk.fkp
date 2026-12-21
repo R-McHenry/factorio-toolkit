@@ -1,0 +1,43 @@
+fkp 3 kw_eastcap_trunk
+inst block literal origin 0,0 rot 0
+w 0 copper block/1 block/2
+w 0 copper block/2 block/3
+w 0 copper block/3 block/4
+w 0 copper block/4 block/5
+w 0 copper block/5 block/6
+w 0 copper block/6 block/7
+w 0 copper block/7 block/8
+e block/1 small-electric-pole 231,-19
+e block/2 small-electric-pole 237,-19
+e block/3 small-electric-pole 243,-19
+e block/4 small-electric-pole 249,-19
+e block/5 small-electric-pole 255,-19
+e block/6 small-electric-pole 261,-19
+e block/7 small-electric-pole 267,-19
+e block/8 small-electric-pole 273,-19
+e block/10 transport-belt 245,-53 S
+e block/11 underground-belt 245,-52 S ug=in
+e block/16 underground-belt 245,-47 S ug=out
+e block/17 underground-belt 245,-46 S ug=in
+e block/22 underground-belt 245,-41 S ug=out
+e block/23 underground-belt 245,-40 S ug=in
+e block/28 underground-belt 245,-35 S ug=out
+e block/29 underground-belt 245,-34 S ug=in
+e block/34 underground-belt 245,-29 S ug=out
+e block/35 underground-belt 245,-28 S ug=in
+e block/40 underground-belt 245,-23 S ug=out
+e block/41 underground-belt 245,-22 S ug=in
+e block/46 underground-belt 245,-17 S ug=out
+e block/47 underground-belt 245,-16 S ug=in
+e block/52 underground-belt 245,-11 S ug=out
+e block/53 underground-belt 245,-10 S ug=in
+e block/58 underground-belt 245,-5 S ug=out
+e block/59 transport-belt 245,-4 W
+e block/60 underground-belt 244,-4 W ug=in
+e block/65 underground-belt 239,-4 W ug=out
+e block/66 underground-belt 238,-4 W ug=in
+e block/71 underground-belt 233,-4 W ug=out
+e block/72 transport-belt 232,-4 W
+e block/73 transport-belt 231,-4 W
+e block/74 transport-belt 230,-4 W
+e block/75 transport-belt 229,-4 W

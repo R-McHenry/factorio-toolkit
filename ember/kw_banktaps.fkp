@@ -1,0 +1,4 @@
+fkp 3 kw_banktaps
+inst parts literal origin 0,0 rot 0
+e parts/1 splitter 105,49 S
+e parts/2 splitter 143,59 E

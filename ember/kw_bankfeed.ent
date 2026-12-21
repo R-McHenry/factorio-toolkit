@@ -1,0 +1,166 @@
+transport-belt 106,50 E
+transport-belt 107,50 E
+transport-belt 108,50 E
+transport-belt 109,50 E
+transport-belt 110,50 E
+underground-belt 111,50 E ug=in
+underground-belt 116,50 E ug=out
+transport-belt 117,50 E
+transport-belt 118,50 E
+transport-belt 119,50 E
+transport-belt 120,50 E
+transport-belt 121,50 E
+underground-belt 122,50 N ug=in
+underground-belt 122,45 N ug=out
+underground-belt 122,44 N ug=in
+underground-belt 122,39 N ug=out
+underground-belt 122,38 N ug=in
+underground-belt 122,33 N ug=out
+underground-belt 122,32 N ug=in
+underground-belt 122,27 N ug=out
+underground-belt 122,26 N ug=in
+underground-belt 122,21 N ug=out
+underground-belt 122,20 N ug=in
+underground-belt 122,15 N ug=out
+underground-belt 122,14 N ug=in
+underground-belt 122,9 N ug=out
+transport-belt 122,8 E
+transport-belt 123,8 E
+transport-belt 124,8 E
+transport-belt 125,8 E
+transport-belt 126,8 E
+transport-belt 127,8 E
+transport-belt 128,8 E
+transport-belt 129,8 E
+transport-belt 130,8 E
+underground-belt 131,8 E ug=in
+underground-belt 136,8 E ug=out
+transport-belt 137,8 E
+transport-belt 138,8 E
+transport-belt 139,8 E
+transport-belt 140,8 E
+transport-belt 141,8 E
+transport-belt 142,8 E
+transport-belt 143,8 E
+transport-belt 144,8 E
+transport-belt 145,8 E
+transport-belt 146,8 E
+transport-belt 147,8 E
+transport-belt 148,8 E
+transport-belt 149,8 E
+transport-belt 150,8 E
+transport-belt 151,8 E
+transport-belt 152,8 E
+splitter 153,9 E
+underground-belt 154,9 S ug=in
+underground-belt 154,12 S ug=out
+underground-belt 189,9 S ug=in
+underground-belt 189,12 S ug=out
+transport-belt 154,8 E
+transport-belt 155,8 E
+transport-belt 156,8 E
+transport-belt 157,8 E
+transport-belt 158,8 E
+transport-belt 159,8 E
+transport-belt 160,8 E
+transport-belt 161,8 E
+transport-belt 162,8 E
+transport-belt 163,8 E
+transport-belt 164,8 E
+transport-belt 165,8 E
+transport-belt 166,8 E
+transport-belt 167,8 E
+transport-belt 168,8 E
+transport-belt 169,8 E
+transport-belt 170,8 E
+transport-belt 171,8 E
+transport-belt 172,8 E
+transport-belt 173,8 E
+transport-belt 174,8 E
+transport-belt 175,8 E
+transport-belt 176,8 E
+transport-belt 177,8 E
+transport-belt 178,8 E
+transport-belt 179,8 E
+transport-belt 180,8 E
+transport-belt 181,8 E
+transport-belt 182,8 E
+transport-belt 183,8 E
+transport-belt 184,8 E
+transport-belt 185,8 E
+transport-belt 186,8 E
+transport-belt 187,8 E
+transport-belt 188,8 E
+transport-belt 189,8 S
+transport-belt 144,58 N
+underground-belt 144,57 N ug=in
+underground-belt 144,52 N ug=out
+transport-belt 142,51 W
+transport-belt 143,51 W
+transport-belt 144,51 W
+transport-belt 141,49 N
+transport-belt 141,50 N
+transport-belt 141,51 N
+underground-belt 141,48 N ug=in
+underground-belt 141,43 N ug=out
+underground-belt 141,42 N ug=in
+underground-belt 141,37 N ug=out
+underground-belt 141,36 N ug=in
+underground-belt 141,31 N ug=out
+underground-belt 141,30 N ug=in
+underground-belt 141,25 N ug=out
+underground-belt 141,24 N ug=in
+underground-belt 141,19 N ug=out
+underground-belt 141,18 N ug=in
+underground-belt 141,13 N ug=out
+transport-belt 141,12 N
+transport-belt 141,11 E
+transport-belt 142,11 E
+transport-belt 143,11 E
+transport-belt 144,11 E
+transport-belt 145,11 E
+transport-belt 146,11 E
+transport-belt 147,11 E
+transport-belt 148,11 E
+transport-belt 149,11 E
+transport-belt 150,11 E
+transport-belt 151,11 E
+splitter 152,12 E
+transport-belt 153,12 S
+transport-belt 153,11 E
+transport-belt 154,11 E
+transport-belt 155,11 E
+transport-belt 156,11 E
+transport-belt 157,11 E
+transport-belt 158,11 E
+transport-belt 159,11 E
+transport-belt 160,11 E
+transport-belt 161,11 E
+transport-belt 162,11 E
+transport-belt 163,11 E
+transport-belt 164,11 E
+transport-belt 165,11 E
+transport-belt 166,11 E
+transport-belt 167,11 E
+transport-belt 168,11 E
+transport-belt 169,11 E
+transport-belt 170,11 E
+transport-belt 171,11 E
+transport-belt 172,11 E
+transport-belt 173,11 E
+transport-belt 174,11 E
+transport-belt 175,11 E
+transport-belt 176,11 E
+transport-belt 177,11 E
+transport-belt 178,11 E
+transport-belt 179,11 E
+transport-belt 180,11 E
+transport-belt 181,11 E
+transport-belt 182,11 E
+transport-belt 183,11 E
+transport-belt 184,11 E
+transport-belt 185,11 E
+transport-belt 186,11 E
+transport-belt 187,11 E
+transport-belt 188,11 S
+transport-belt 188,12 S

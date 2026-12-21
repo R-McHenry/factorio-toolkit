@@ -1,0 +1,82 @@
+fkp 3 kw_eastcap_lead
+inst block literal origin 0,0 rot 0
+w 0 copper block/1 block/2
+w 0 copper block/2 block/3
+w 0 copper block/3 block/4
+w 0 copper block/4 block/5
+w 0 copper block/5 block/6
+w 0 copper block/5 block/11
+w 0 copper block/6 block/7
+w 0 copper block/7 block/8
+w 0 copper block/8 block/9
+w 0 copper block/9 block/10
+w 0 copper block/11 block/12
+w 0 copper block/12 block/13
+w 0 copper block/12 block/18
+w 0 copper block/13 block/14
+w 0 copper block/14 block/15
+w 0 copper block/15 block/16
+w 0 copper block/16 block/17
+w 0 copper block/18 block/19
+w 0 copper block/19 block/20
+w 0 copper block/20 block/21
+w 0 copper block/21 block/22
+w 0 copper block/22 block/23
+w 0 copper block/23 block/24
+e block/1 small-electric-pole 273,-25
+e block/2 small-electric-pole 273,-31
+e block/3 small-electric-pole 273,-37
+e block/4 small-electric-pole 273,-43
+e block/5 small-electric-pole 273,-49
+e block/6 small-electric-pole 276,-49
+e block/7 small-electric-pole 282,-49
+e block/8 small-electric-pole 288,-49
+e block/9 small-electric-pole 294,-49
+e block/10 small-electric-pole 300,-49
+e block/11 small-electric-pole 273,-54
+e block/12 small-electric-pole 273,-57
+e block/13 small-electric-pole 276,-57
+e block/14 small-electric-pole 282,-57
+e block/15 small-electric-pole 288,-57
+e block/16 small-electric-pole 294,-57
+e block/17 small-electric-pole 300,-57
+e block/18 small-electric-pole 273,-62
+e block/19 small-electric-pole 273,-65
+e block/20 small-electric-pole 276,-65
+e block/21 small-electric-pole 282,-65
+e block/22 small-electric-pole 288,-65
+e block/23 small-electric-pole 294,-65
+e block/24 small-electric-pole 300,-65
+e block/25 electric-mining-drill 278,-55 S
+e block/26 electric-mining-drill 278,-51
+e block/27 electric-mining-drill 281,-55 S
+e block/28 electric-mining-drill 281,-51
+e block/29 electric-mining-drill 284,-55 S
+e block/30 electric-mining-drill 284,-51
+e block/31 electric-mining-drill 287,-55 S
+e block/32 electric-mining-drill 287,-51
+e block/114 transport-belt 287,-53 W
+e block/115 transport-belt 286,-53 W
+e block/116 transport-belt 285,-53 W
+e block/117 transport-belt 284,-53 W
+e block/118 transport-belt 283,-53 W
+e block/119 transport-belt 282,-53 W
+e block/120 transport-belt 281,-53 W
+e block/121 transport-belt 280,-53 W
+e block/122 transport-belt 279,-53 W
+e block/123 transport-belt 278,-53 W
+e block/124 transport-belt 277,-53 W
+e block/125 transport-belt 276,-53 W
+e block/126 underground-belt 275,-53 W ug=in
+e block/131 underground-belt 270,-53 W ug=out
+e block/132 underground-belt 269,-53 W ug=in
+e block/137 underground-belt 264,-53 W ug=out
+e block/138 transport-belt 263,-53 W
+e block/139 transport-belt 262,-53 W
+e block/141 transport-belt 260,-53 W
+e block/142 underground-belt 259,-53 W ug=in
+e block/147 underground-belt 254,-53 W ug=out
+e block/148 underground-belt 253,-53 W ug=in
+e block/153 underground-belt 248,-53 W ug=out
+e block/154 transport-belt 247,-53 W
+e block/155 transport-belt 246,-53 W

@@ -1,0 +1,4 @@
+module PlateBin box (0,0) (1,1) {
+  tap = Literal<file="kw_cuscale_bin.ent"> @(0,0)
+}
+north = PlateBin @(10,-32)

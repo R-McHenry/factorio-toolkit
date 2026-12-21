@@ -1,0 +1,201 @@
+small-electric-pole 279,-43
+small-electric-pole 285,-41
+small-electric-pole 291,-41
+small-electric-pole 305,-49
+small-electric-pole 308,-54
+electric-mining-drill 283,-67 N
+electric-mining-drill 286,-67 N
+electric-mining-drill 289,-67 N
+electric-mining-drill 292,-67 N
+electric-mining-drill 295,-67 N
+electric-mining-drill 298,-67 N
+transport-belt 283,-69 W
+transport-belt 284,-69 W
+transport-belt 285,-69 W
+transport-belt 286,-69 W
+transport-belt 287,-69 W
+transport-belt 288,-69 W
+transport-belt 289,-69 W
+transport-belt 290,-69 W
+transport-belt 291,-69 W
+transport-belt 292,-69 W
+transport-belt 293,-69 W
+transport-belt 294,-69 W
+transport-belt 295,-69 W
+transport-belt 296,-69 W
+transport-belt 297,-69 W
+transport-belt 298,-69 W
+underground-belt 282,-69 W ug=in
+underground-belt 277,-69 W ug=out
+underground-belt 276,-69 W ug=in
+underground-belt 271,-69 W ug=out
+transport-belt 270,-69 W
+transport-belt 269,-69 S
+transport-belt 269,-68 S
+transport-belt 269,-67 S
+transport-belt 269,-66 S
+transport-belt 269,-65 S
+transport-belt 269,-64 S
+underground-belt 269,-63 S ug=in
+underground-belt 269,-58 S ug=out
+transport-belt 269,-57 S
+transport-belt 269,-56 S
+underground-belt 269,-55 S ug=in
+underground-belt 269,-50 S ug=out
+transport-belt 269,-49 S
+transport-belt 269,-48 S
+transport-belt 269,-47 S
+transport-belt 269,-46 W
+electric-mining-drill 302,-63 E
+electric-mining-drill 302,-60 E
+electric-mining-drill 302,-57 E
+electric-mining-drill 302,-54 E
+electric-mining-drill 302,-51 E
+electric-mining-drill 306,-57 W
+electric-mining-drill 306,-54 W
+electric-mining-drill 306,-51 W
+transport-belt 304,-63 S
+transport-belt 304,-62 S
+transport-belt 304,-61 S
+transport-belt 304,-60 S
+transport-belt 304,-59 S
+transport-belt 304,-58 S
+transport-belt 304,-57 S
+transport-belt 304,-56 S
+transport-belt 304,-55 S
+transport-belt 304,-54 S
+transport-belt 304,-53 S
+transport-belt 304,-52 S
+transport-belt 304,-51 S
+transport-belt 304,-50 S
+transport-belt 304,-49 S
+transport-belt 304,-48 S
+transport-belt 304,-47 S
+transport-belt 304,-46 S
+electric-mining-drill 275,-47 S
+electric-mining-drill 278,-47 S
+electric-mining-drill 281,-47 S
+electric-mining-drill 284,-47 S
+electric-mining-drill 287,-47 S
+electric-mining-drill 290,-47 S
+electric-mining-drill 293,-47 S
+electric-mining-drill 296,-47 S
+electric-mining-drill 299,-47 S
+electric-mining-drill 282,-43 N
+electric-mining-drill 285,-43 N
+electric-mining-drill 291,-43 N
+electric-mining-drill 294,-43 N
+transport-belt 269,-45 W
+transport-belt 270,-45 W
+transport-belt 271,-45 W
+transport-belt 272,-45 W
+transport-belt 273,-45 W
+transport-belt 274,-45 W
+transport-belt 275,-45 W
+transport-belt 276,-45 W
+transport-belt 277,-45 W
+transport-belt 278,-45 W
+transport-belt 279,-45 W
+transport-belt 280,-45 W
+transport-belt 281,-45 W
+transport-belt 282,-45 W
+transport-belt 283,-45 W
+transport-belt 284,-45 W
+transport-belt 285,-45 W
+transport-belt 286,-45 W
+transport-belt 287,-45 W
+transport-belt 288,-45 W
+transport-belt 289,-45 W
+transport-belt 290,-45 W
+transport-belt 291,-45 W
+transport-belt 292,-45 W
+transport-belt 293,-45 W
+transport-belt 294,-45 W
+transport-belt 295,-45 W
+transport-belt 296,-45 W
+transport-belt 297,-45 W
+transport-belt 298,-45 W
+transport-belt 299,-45 W
+transport-belt 300,-45 W
+transport-belt 301,-45 W
+transport-belt 302,-45 W
+transport-belt 303,-45 W
+transport-belt 304,-45 W
+splitter 268,-46 W
+underground-belt 267,-45 W ug=in
+underground-belt 262,-45 W ug=out
+underground-belt 261,-45 W ug=in
+underground-belt 256,-45 W ug=out
+underground-belt 255,-45 W ug=in
+underground-belt 250,-45 W ug=out
+transport-belt 247,-45 W
+transport-belt 248,-45 W
+transport-belt 249,-45 W
+transport-belt 246,-45 S
+underground-belt 246,-44 S ug=in
+underground-belt 246,-39 S ug=out
+underground-belt 246,-38 S ug=in
+underground-belt 246,-33 S ug=out
+underground-belt 246,-32 S ug=in
+underground-belt 246,-27 S ug=out
+underground-belt 246,-26 S ug=in
+underground-belt 246,-21 S ug=out
+underground-belt 246,-20 S ug=in
+underground-belt 246,-15 S ug=out
+underground-belt 246,-14 S ug=in
+underground-belt 246,-9 S ug=out
+underground-belt 246,-8 S ug=in
+underground-belt 246,-3 S ug=out
+transport-belt 246,-2 W
+underground-belt 245,-2 W ug=in
+underground-belt 240,-2 W ug=out
+underground-belt 239,-2 W ug=in
+underground-belt 234,-2 W ug=out
+underground-belt 233,-2 W ug=in
+underground-belt 228,-2 W ug=out
+underground-belt 227,-2 W ug=in
+underground-belt 222,-2 W ug=out
+underground-belt 221,-2 W ug=in
+underground-belt 216,-2 W ug=out
+underground-belt 215,-2 W ug=in
+underground-belt 210,-2 W ug=out
+underground-belt 209,-2 W ug=in
+underground-belt 204,-2 W ug=out
+underground-belt 203,-2 W ug=in
+underground-belt 198,-2 W ug=out
+underground-belt 197,-2 W ug=in
+underground-belt 192,-2 W ug=out
+underground-belt 191,-2 W ug=in
+underground-belt 186,-2 W ug=out
+underground-belt 185,-2 W ug=in
+underground-belt 180,-2 W ug=out
+underground-belt 179,-2 W ug=in
+underground-belt 174,-2 W ug=out
+underground-belt 173,-2 W ug=in
+underground-belt 168,-2 W ug=out
+underground-belt 167,-2 W ug=in
+underground-belt 162,-2 W ug=out
+underground-belt 161,-2 W ug=in
+underground-belt 156,-2 W ug=out
+underground-belt 155,-2 W ug=in
+underground-belt 150,-2 W ug=out
+underground-belt 149,-2 W ug=in
+underground-belt 144,-2 W ug=out
+underground-belt 143,-2 W ug=in
+underground-belt 138,-2 W ug=out
+transport-belt 134,-2 W
+transport-belt 135,-2 W
+transport-belt 136,-2 W
+transport-belt 137,-2 W
+transport-belt 133,-2 S
+underground-belt 133,-1 S ug=in
+underground-belt 133,4 S ug=out
+underground-belt 133,5 S ug=in
+underground-belt 133,10 S ug=out
+underground-belt 133,11 S ug=in
+underground-belt 133,16 S ug=out
+underground-belt 133,17 S ug=in
+underground-belt 133,22 S ug=out
+transport-belt 133,23 S
+transport-belt 133,24 S
+transport-belt 133,25 S
