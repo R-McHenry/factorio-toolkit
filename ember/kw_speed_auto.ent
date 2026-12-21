@@ -1,0 +1,8 @@
+requester-chest -2,25
+inserter -1,25 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+requester-chest 4,25
+inserter 5,25 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+requester-chest 10,25
+inserter 11,25 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"fast-splitter","type":"item"}}'
+requester-chest 10,31
+inserter 11,31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"express-splitter","type":"item"}}'

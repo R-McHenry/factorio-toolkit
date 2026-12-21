@@ -104,3 +104,29 @@ purple=check_axis('sb_modules kw_violetfeed kw_purple',{
     'speed-module':1,'productivity-module':3,'electric-furnace':1,'iron-stick':1,
     'rail':2,'production-science-pack':3})
 assert yellow==purple,('science rows',yellow,purple)
+
+# The early shops intersect the starter at their material taps. Compare the
+# three construction phases against all the other occupied cells in this plan.
+from kw_armfeed import check as check_spur
+from kw_armwing import check as check_arms, STEMS as ARM_STEMS
+from kw_speed import check as check_belts, STEMS as BELT_STEMS, plan as belt_orders
+from kw_prime import check as check_supply
+
+check_spur()
+check_supply()
+check_arms()
+check_belts()
+plan=Path('kilnway.plan').read_text()
+workshops=('kw_armfeed','kw_armbin','kw_prime',*ARM_STEMS,*BELT_STEMS)
+for stem in workshops:
+    l=read_layout(stem+'.fkp')
+    for e in l.entities.values():
+        for q in l.cells(cat,e):
+            assert q not in cells, (stem,e.name,q,cells.get(q))
+            cells[q]=stem
+    print(stem,len(l.entities),'clear')
+if 'speedBlue:' in plan:
+    assert belt_orders() in plan, 'The upgrade orders differ from the tested belt module'
+    for stem in workshops:
+        assert plan.count('paste '+stem+'.fkp ')==1, stem
+    print('Construction workshop placement and belt orders OK')

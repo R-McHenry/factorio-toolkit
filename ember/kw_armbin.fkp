@@ -1,0 +1,4 @@
+fkp 3 kw_armbin
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 20,59 W connect_to_logistic_network=true filters='[{"index":1,"name":"inserter"}]' logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}' use_filters=true
+e parts/2 storage-chest 21,59

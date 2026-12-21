@@ -1,0 +1,11 @@
+transport-belt -1,22 S
+transport-belt -1,23 S
+transport-belt -1,24 S
+transport-belt -1,25 S
+assembling-machine-1 -4,25 recipe=bulk-inserter
+inserter -4,23 N
+inserter -2,25 E
+inserter -6,25 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+storage-chest -7,25
+small-electric-pole -6,26
+small-electric-pole -2,26

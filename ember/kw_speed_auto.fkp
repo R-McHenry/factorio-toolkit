@@ -1,0 +1,11 @@
+fkp 3 kw_speed_auto
+inst kw_speed_auto module origin 99,89 rot 0 box -2,25,11,31
+inst kw_speed_auto/line literal origin 99,89 rot 0
+e kw_speed_auto/line/1 requester-chest 97,114
+e kw_speed_auto/line/2 inserter 98,114 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+e kw_speed_auto/line/3 requester-chest 103,114
+e kw_speed_auto/line/4 inserter 104,114 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+e kw_speed_auto/line/5 requester-chest 109,114
+e kw_speed_auto/line/6 inserter 110,114 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e kw_speed_auto/line/7 requester-chest 109,120
+e kw_speed_auto/line/8 inserter 110,120 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"express-splitter","type":"item"}}'

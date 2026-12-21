@@ -1,0 +1,15 @@
+fkp 3 kw_armwing_bulk
+inst arm module origin 99,60 rot 0 box -7,22,-1,26
+inst arm/line literal origin 99,60 rot 0
+w 0 copper arm/line/10 arm/line/11
+e arm/line/1 transport-belt 98,82 S
+e arm/line/2 transport-belt 98,83 S
+e arm/line/3 transport-belt 98,84 S
+e arm/line/4 transport-belt 98,85 S
+e arm/line/5 assembling-machine-1 95,85 recipe=bulk-inserter
+e arm/line/6 inserter 95,83
+e arm/line/7 inserter 97,85 E
+e arm/line/8 inserter 93,85 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+e arm/line/9 storage-chest 92,85
+e arm/line/10 small-electric-pole 93,86
+e arm/line/11 small-electric-pole 97,86

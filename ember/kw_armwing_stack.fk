@@ -1,0 +1,4 @@
+module ArmShop box (-9,27) (-3,30) {
+  line = Literal<file="kw_armwing_stack.ent"> @(0,0)
+}
+arm = ArmShop @(99,60)

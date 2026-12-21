@@ -1,0 +1,2 @@
+inserter 20,59 W use_filters=true filters='[{"index":1,"name":"inserter"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
+storage-chest 21,59

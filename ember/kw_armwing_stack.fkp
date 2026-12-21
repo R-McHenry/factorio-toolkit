@@ -1,0 +1,12 @@
+fkp 3 kw_armwing_stack
+inst arm module origin 99,60 rot 0 box -9,27,-3,30
+inst arm/line literal origin 99,60 rot 0
+e arm/line/1 assembling-machine-1 95,89 recipe=stack-inserter
+e arm/line/2 inserter 95,87
+e arm/line/3 inserter 93,89 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"stack-inserter","type":"item"}}'
+e arm/line/4 storage-chest 92,89
+e arm/line/5 small-electric-pole 93,90
+e arm/line/6 requester-chest 92,88
+e arm/line/7 inserter 93,88 W
+e arm/line/8 inserter 91,88 E filters='[{"index":1,"name":"spoilage"}]' use_filters=true
+e arm/line/9 active-provider-chest 90,88

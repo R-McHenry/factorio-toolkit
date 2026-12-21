@@ -1,0 +1,62 @@
+fkp 3 kw_speed_blue
+inst kw_speed_blue module origin 99,89 rot 0 box 0,0,101,34
+inst kw_speed_blue/line literal origin 99,89 rot 0
+w 0 copper kw_speed_blue/line/6 kw_speed_blue/line/12
+w 0 copper kw_speed_blue/line/12 kw_speed_blue/line/18
+e kw_speed_blue/line/1 assembling-machine-2 100,121 S recipe=express-transport-belt
+e kw_speed_blue/line/2 long-handed-inserter 99,119 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":24,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+e kw_speed_blue/line/3 inserter 100,119 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"express-transport-belt","type":"item"}}'
+e kw_speed_blue/line/4 inserter 102,121 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"express-transport-belt","type":"item"}}'
+e kw_speed_blue/line/5 storage-chest 103,121
+e kw_speed_blue/line/6 small-electric-pole 102,120
+e kw_speed_blue/line/7 assembling-machine-2 106,121 S recipe=express-underground-belt
+e kw_speed_blue/line/8 long-handed-inserter 105,119 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":4,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+e kw_speed_blue/line/9 inserter 106,119 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"express-underground-belt","type":"item"}}'
+e kw_speed_blue/line/10 inserter 108,121 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"express-underground-belt","type":"item"}}'
+e kw_speed_blue/line/11 storage-chest 109,121
+e kw_speed_blue/line/12 small-electric-pole 108,120
+e kw_speed_blue/line/13 assembling-machine-2 112,121 S recipe=express-splitter
+e kw_speed_blue/line/14 long-handed-inserter 111,119 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":2,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e kw_speed_blue/line/15 inserter 112,119 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"express-splitter","type":"item"}}'
+e kw_speed_blue/line/16 inserter 114,121 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"express-splitter","type":"item"}}'
+e kw_speed_blue/line/17 storage-chest 115,121
+e kw_speed_blue/line/18 small-electric-pole 114,120
+e kw_speed_blue/line/19 pipe 100,123
+e kw_speed_blue/line/20 pipe 101,123
+e kw_speed_blue/line/21 pipe 102,123
+e kw_speed_blue/line/22 pipe 103,123
+e kw_speed_blue/line/23 pipe 104,123
+e kw_speed_blue/line/24 pipe 105,123
+e kw_speed_blue/line/25 pipe 106,123
+e kw_speed_blue/line/26 pipe 107,123
+e kw_speed_blue/line/27 pipe 108,123
+e kw_speed_blue/line/28 pipe 109,123
+e kw_speed_blue/line/29 pipe 110,123
+e kw_speed_blue/line/30 pipe 111,123
+e kw_speed_blue/line/31 pipe 112,123
+e kw_speed_blue/line/32 pipe-to-ground 113,123 W
+e kw_speed_blue/line/33 pipe-to-ground 123,123 E
+e kw_speed_blue/line/34 pipe-to-ground 124,123 W
+e kw_speed_blue/line/35 pipe-to-ground 134,123 E
+e kw_speed_blue/line/36 pipe-to-ground 135,123 W
+e kw_speed_blue/line/37 pipe-to-ground 145,123 E
+e kw_speed_blue/line/38 pipe-to-ground 146,123 W
+e kw_speed_blue/line/39 pipe-to-ground 156,123 E
+e kw_speed_blue/line/40 pipe-to-ground 157,123 W
+e kw_speed_blue/line/41 pipe-to-ground 167,123 E
+e kw_speed_blue/line/42 pipe-to-ground 168,123 W
+e kw_speed_blue/line/43 pipe-to-ground 178,123 E
+e kw_speed_blue/line/44 pipe-to-ground 179,123 W
+e kw_speed_blue/line/45 pipe-to-ground 189,123 E
+e kw_speed_blue/line/46 pipe-to-ground 190,123 W
+e kw_speed_blue/line/47 pipe-to-ground 197,123 E
+e kw_speed_blue/line/48 pipe 198,123
+e kw_speed_blue/line/49 pipe-to-ground 198,90
+e kw_speed_blue/line/50 pipe-to-ground 198,100 S
+e kw_speed_blue/line/51 pipe-to-ground 198,101
+e kw_speed_blue/line/52 pipe-to-ground 198,111 S
+e kw_speed_blue/line/53 pipe-to-ground 198,112
+e kw_speed_blue/line/54 pipe-to-ground 198,122 S
+e kw_speed_blue/line/55 pipe 198,89
+e kw_speed_blue/line/56 pipe 199,89
+e kw_speed_blue/line/57 pipe 200,89

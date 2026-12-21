@@ -1,0 +1,9 @@
+assembling-machine-1 -4,29 recipe=stack-inserter
+inserter -4,27 N
+inserter -6,29 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"stack-inserter","type":"item"}}'
+storage-chest -7,29
+small-electric-pole -6,30
+requester-chest -7,28
+inserter -6,28 W
+inserter -8,28 E use_filters=true filters='[{"index":1,"name":"spoilage"}]'
+active-provider-chest -9,28

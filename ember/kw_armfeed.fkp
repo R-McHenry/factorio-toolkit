@@ -1,0 +1,42 @@
+fkp 3 kw_armfeed
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/38 parts/39
+e parts/1 inserter 8,56 S
+e parts/2 inserter 9,56 S
+e parts/3 transport-belt 8,55 E
+e parts/4 transport-belt 9,39
+e parts/5 transport-belt 9,40
+e parts/6 transport-belt 9,41
+e parts/7 transport-belt 9,42
+e parts/8 transport-belt 9,43
+e parts/9 transport-belt 9,44
+e parts/10 transport-belt 9,45
+e parts/11 transport-belt 9,46
+e parts/12 transport-belt 9,47
+e parts/13 transport-belt 9,48
+e parts/14 transport-belt 9,49
+e parts/15 transport-belt 9,50
+e parts/16 transport-belt 9,51
+e parts/17 transport-belt 9,52
+e parts/18 transport-belt 9,53
+e parts/19 transport-belt 9,54
+e parts/20 transport-belt 9,55
+e parts/21 transport-belt 9,38 E
+e parts/22 transport-belt 10,38 E
+e parts/23 transport-belt 11,38
+e parts/24 long-handed-inserter 11,36 S
+e parts/25 transport-belt 11,34
+e parts/26 inserter 11,33 S
+e parts/27 transport-belt 11,37 E
+e parts/28 transport-belt 12,37 E
+e parts/29 transport-belt 13,37 E
+e parts/30 transport-belt 14,37 E
+e parts/31 transport-belt 15,37 E
+e parts/32 transport-belt 16,37 E
+e parts/33 transport-belt 17,37
+e parts/34 underground-belt 17,36 ug=in
+e parts/35 underground-belt 17,31 ug=out
+e parts/36 inserter 18,31 W
+e parts/37 small-electric-pole 7,55
+e parts/38 small-electric-pole 10,34
+e parts/39 small-electric-pole 16,30

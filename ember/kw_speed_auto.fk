@@ -1,0 +1,4 @@
+module BeltRequests box (-2,25) (11,31) {
+  line = Literal<file="kw_speed_auto.ent"> @(0,0)
+}
+kw_speed_auto = BeltRequests @(99,89)

@@ -257,9 +257,23 @@ def verify(expansion=False,plan=None):
         trace((264,183),(277,183),4)
         shops=[a['recipe'] for name,n,_,_,a,_ in parts
                if name.startswith('sb_mid_') and n=='assembling-machine-2']
+        # The workshop ribs replace complete recipe groups from the old hall.
+        # Check each displaced recipe against the actual installed FK module.
+        for group,stem in (('automation','kw_armwing'),('fast_inserter','kw_armwing'),
+                           ('bulk_inserter','kw_armwing_bulk'),('logistics','kw_shopline'),
+                           ('logistics_2','kw_speed_red')):
+            old='sb_mid_'+group
+            if old in names:continue
+            assert 'paste '+stem+'.fkp ' in plan, stem
+            def products(source):
+                return {dict(e.attrs)['recipe'] for e in read_layout(source+'.fkp').entities.values()
+                        if e.name.startswith('assembling-machine')}
+            moved=products(old)
+            assert moved <= products(stem), (group,stem,moved-products(stem))
+            shops.extend(moved)
         assert len(shops)==49 and len(set(shops))==47
         assert {(310,159),(351,159),(310,125),(351,125)}<=connected
-        print('Mall power, stock coverage, three bus taps and 47 recipes OK')
+        print('Mall power, stock coverage, three bus taps and 47 recipes across shops OK')
     if 'sb_finish' in names:
         assert {(253,136),(276,179)}<=connected
         trace((232,60),(233,60),4)
@@ -286,3 +300,4 @@ def verify(expansion=False,plan=None):
 if __name__=='__main__':
     verify()
     verify(expansion=True)
+

@@ -1,0 +1,90 @@
+inserter -1,1 N
+inserter 0,1 N
+transport-belt -1,2 E
+transport-belt 0,2 S
+transport-belt 0,3 S
+transport-belt 0,4 S
+transport-belt 0,5 S
+transport-belt 0,6 S
+transport-belt 0,7 S
+transport-belt 0,8 S
+transport-belt 0,9 S
+underground-belt 0,10 S ug=in
+underground-belt 0,12 S ug=out
+transport-belt 0,13 S
+transport-belt 0,14 S
+transport-belt 0,15 S
+transport-belt 0,16 S
+transport-belt 0,17 S
+transport-belt 0,18 S
+transport-belt 0,19 S
+transport-belt 0,20 S
+transport-belt 0,21 S
+transport-belt 0,22 S
+transport-belt 0,23 S
+transport-belt 0,24 S
+transport-belt 0,25 S
+transport-belt 0,26 S
+transport-belt 0,27 S
+transport-belt 0,28 S
+inserter 6,4 N
+transport-belt 6,5 S
+transport-belt 6,6 S
+assembling-machine-1 -4,5 recipe=iron-gear-wheel
+long-handed-inserter -2,4 E
+inserter -4,7 N
+transport-belt -4,8 E
+transport-belt -3,8 E
+transport-belt -2,8 E
+transport-belt -1,7 S
+transport-belt -1,8 S
+transport-belt -1,9 S
+transport-belt -1,10 S
+transport-belt -1,11 S
+transport-belt -1,12 S
+transport-belt -1,13 S
+transport-belt -1,14 S
+transport-belt -1,15 S
+transport-belt -1,16 S
+transport-belt -1,17 S
+transport-belt -1,18 S
+transport-belt -1,19 S
+transport-belt -1,20 S
+transport-belt -1,21 S
+assembling-machine-1 3,6 recipe=copper-cable
+inserter 5,6 E
+inserter 3,8 N
+inserter 4,8 N
+assembling-machine-1 3,10 recipe=electronic-circuit
+inserter 1,9 W
+inserter 1,11 E
+transport-belt 0,11 W
+small-electric-pole -6,8
+small-electric-pole -2,6
+small-electric-pole -2,2
+small-electric-pole 4,4
+small-electric-pole 2,8
+small-electric-pole 2,12
+assembling-machine-1 -4,13 recipe=long-handed-inserter
+inserter -4,15 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+long-handed-inserter -2,12 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+inserter -2,13 E
+inserter -6,13 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+storage-chest -7,13
+small-electric-pole -6,14
+small-electric-pole -2,14
+assembling-machine-1 -4,17 recipe=inserter
+long-handed-inserter -2,16 E
+inserter -2,17 E
+inserter -6,17 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
+storage-chest -7,17
+small-electric-pole -6,18
+small-electric-pole -2,18
+assembling-machine-1 -4,21 recipe=fast-inserter
+inserter -4,19 N
+long-handed-inserter -2,20 E
+inserter -2,21 E
+inserter -6,21 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+storage-chest -7,21
+small-electric-pole -6,22
+small-electric-pole -2,22

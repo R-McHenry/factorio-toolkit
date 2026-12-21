@@ -1,0 +1,173 @@
+inserter 30,28 W filters='[{"index":1,"name":"copper-plate"}]' use_filters=true
+transport-belt 31,28 E
+transport-belt 32,28 E
+transport-belt 33,28 E
+transport-belt 34,28 E
+transport-belt 35,28 E
+transport-belt 36,28 E
+transport-belt 37,28 E
+transport-belt 38,28 E
+transport-belt 39,28 E
+transport-belt 40,28 E
+transport-belt 41,28 E
+transport-belt 42,28 E
+transport-belt 43,28 E
+transport-belt 44,28 E
+transport-belt 45,28 E
+transport-belt 46,28 E
+transport-belt 47,28 E
+transport-belt 48,28 E
+underground-belt 49,28 E ug=in
+underground-belt 53,28 E ug=out
+transport-belt 54,28 E
+transport-belt 55,28 E
+transport-belt 56,28 E
+transport-belt 57,28 E
+transport-belt 58,28 E
+transport-belt 59,28 E
+transport-belt 60,28 E
+transport-belt 61,28 E
+transport-belt 62,28 E
+transport-belt 63,28 E
+transport-belt 64,28 E
+transport-belt 65,28 E
+transport-belt 66,28 E
+transport-belt 67,28 E
+transport-belt 68,28 E
+transport-belt 69,28 E
+transport-belt 70,28 E
+transport-belt 71,28 E
+transport-belt 72,28 E
+transport-belt 73,28 E
+transport-belt 74,28 E
+transport-belt 75,28 E
+transport-belt 76,28 E
+transport-belt 77,28 E
+transport-belt 78,28 E
+underground-belt 79,28 E ug=in
+underground-belt 82,28 E ug=out
+transport-belt 83,28 S
+transport-belt 83,29 S
+transport-belt 83,30 S
+transport-belt 83,31 S
+transport-belt 83,32 S
+transport-belt 83,33 E
+transport-belt 84,33 S
+transport-belt 84,34 S
+transport-belt 84,35 S
+transport-belt 84,36 S
+transport-belt 84,37 S
+transport-belt 84,38 S
+transport-belt 84,39 S
+transport-belt 84,40 S
+transport-belt 84,41 S
+transport-belt 84,42 S
+transport-belt 84,43 S
+transport-belt 84,44 S
+transport-belt 84,45 S
+transport-belt 84,46 S
+transport-belt 84,47 S
+transport-belt 84,48 S
+transport-belt 84,49 S
+transport-belt 84,50 S
+transport-belt 84,51 S
+transport-belt 84,52 S
+transport-belt 84,53 S
+transport-belt 84,54 S
+transport-belt 84,55 S
+transport-belt 84,56 S
+underground-belt 84,57 S ug=in
+underground-belt 84,62 S ug=out
+transport-belt 84,63 E
+transport-belt 85,63 E
+transport-belt 86,63 E
+transport-belt 87,63 E
+transport-belt 88,63 E
+transport-belt 89,63 E
+transport-belt 90,63 E
+transport-belt 91,63 E
+transport-belt 92,63 E
+transport-belt 93,63 E
+transport-belt 94,63 E
+transport-belt 95,63 E
+transport-belt 96,63 E
+underground-belt 97,63 E ug=in
+underground-belt 101,63 E ug=out
+transport-belt 102,63 E
+transport-belt 103,63 E
+transport-belt 104,63 E
+inserter 27,52 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+transport-belt 28,52 E
+underground-belt 29,52 E ug=in
+underground-belt 31,52 E ug=out
+transport-belt 32,52 E
+transport-belt 33,52 E
+transport-belt 34,52 E
+transport-belt 35,52 E
+transport-belt 36,47 N
+transport-belt 36,48 N
+transport-belt 36,49 N
+transport-belt 36,50 N
+transport-belt 36,51 N
+transport-belt 36,52 N
+transport-belt 36,46 E
+transport-belt 37,46 E
+transport-belt 38,46 E
+transport-belt 39,46 E
+transport-belt 40,46 E
+transport-belt 41,46 E
+transport-belt 42,46 E
+transport-belt 43,46 E
+transport-belt 44,46 E
+transport-belt 45,46 E
+transport-belt 46,46 E
+transport-belt 47,46 E
+transport-belt 48,46 E
+underground-belt 49,46 E ug=in
+underground-belt 51,46 E ug=out
+transport-belt 52,46 E
+transport-belt 53,46 E
+transport-belt 54,46 E
+transport-belt 55,46 E
+transport-belt 56,46 E
+transport-belt 57,46 E
+transport-belt 58,46 E
+transport-belt 59,46 E
+transport-belt 60,46 E
+transport-belt 61,46 E
+transport-belt 62,46 E
+transport-belt 63,46 E
+transport-belt 64,46 E
+transport-belt 65,46 E
+transport-belt 66,46 E
+transport-belt 67,46 E
+transport-belt 68,46 E
+transport-belt 69,46 E
+transport-belt 70,46 E
+transport-belt 71,46 E
+transport-belt 72,46 E
+transport-belt 73,46 E
+transport-belt 74,46 E
+transport-belt 75,46 E
+transport-belt 76,46 E
+transport-belt 77,46 E
+transport-belt 78,46 E
+underground-belt 79,46 E ug=in
+underground-belt 82,46 E ug=out
+transport-belt 83,46 S
+transport-belt 83,47 S
+transport-belt 83,48 S
+transport-belt 83,49 S
+transport-belt 83,50 S
+transport-belt 83,51 S
+transport-belt 83,52 S
+transport-belt 83,53 S
+transport-belt 83,54 S
+transport-belt 83,55 S
+transport-belt 83,56 S
+transport-belt 83,57 S
+transport-belt 83,58 E
+underground-belt 84,58 E ug=in
+underground-belt 87,58 E ug=out
+transport-belt 88,58 E
+transport-belt 89,58 E

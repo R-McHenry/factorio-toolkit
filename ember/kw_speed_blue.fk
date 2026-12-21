@@ -1,0 +1,4 @@
+module BlueBelts box (0,0) (101,34) {
+  line = Literal<file="kw_speed_blue.ent"> @(0,0)
+}
+kw_speed_blue = BlueBelts @(99,89)

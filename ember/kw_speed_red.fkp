@@ -1,0 +1,91 @@
+fkp 3 kw_speed_red
+inst kw_speed_red module origin 99,89 rot 0 box -9,0,14,31
+inst kw_speed_red/line literal origin 99,89 rot 0
+w 0 copper kw_speed_red/line/58 kw_speed_red/line/59
+w 0 copper kw_speed_red/line/59 kw_speed_red/line/60
+w 0 copper kw_speed_red/line/60 kw_speed_red/line/61
+w 0 copper kw_speed_red/line/61 kw_speed_red/line/67
+w 0 copper kw_speed_red/line/66 kw_speed_red/line/67
+w 0 copper kw_speed_red/line/66 kw_speed_red/line/73
+w 0 copper kw_speed_red/line/72 kw_speed_red/line/73
+w 0 copper kw_speed_red/line/72 kw_speed_red/line/79
+w 0 copper kw_speed_red/line/78 kw_speed_red/line/79
+e kw_speed_red/line/1 transport-belt 99,89 S
+e kw_speed_red/line/2 transport-belt 99,90 S
+e kw_speed_red/line/3 transport-belt 99,91 S
+e kw_speed_red/line/4 transport-belt 91,92 W
+e kw_speed_red/line/5 transport-belt 92,92 W
+e kw_speed_red/line/6 transport-belt 93,92 W
+e kw_speed_red/line/7 transport-belt 94,92 W
+e kw_speed_red/line/8 transport-belt 95,92 W
+e kw_speed_red/line/9 transport-belt 96,92 W
+e kw_speed_red/line/10 transport-belt 97,92 W
+e kw_speed_red/line/11 transport-belt 98,92 W
+e kw_speed_red/line/12 transport-belt 99,92 W
+e kw_speed_red/line/13 transport-belt 90,92 S
+e kw_speed_red/line/14 transport-belt 90,93 S
+e kw_speed_red/line/15 transport-belt 90,94 S
+e kw_speed_red/line/16 transport-belt 90,95 S
+e kw_speed_red/line/17 transport-belt 90,96 S
+e kw_speed_red/line/18 transport-belt 90,97 S
+e kw_speed_red/line/19 underground-belt 90,98 S ug=in
+e kw_speed_red/line/20 underground-belt 90,100 S ug=out
+e kw_speed_red/line/21 transport-belt 90,101 S
+e kw_speed_red/line/22 transport-belt 90,102 S
+e kw_speed_red/line/23 transport-belt 90,103 S
+e kw_speed_red/line/24 transport-belt 90,104 S
+e kw_speed_red/line/25 transport-belt 90,105 S
+e kw_speed_red/line/26 transport-belt 90,106 S
+e kw_speed_red/line/27 underground-belt 90,107 S ug=in
+e kw_speed_red/line/28 underground-belt 90,110 S ug=out
+e kw_speed_red/line/29 transport-belt 90,111 E
+e kw_speed_red/line/30 transport-belt 91,111 E
+e kw_speed_red/line/31 transport-belt 92,111 E
+e kw_speed_red/line/32 transport-belt 93,111 E
+e kw_speed_red/line/33 transport-belt 94,111 E
+e kw_speed_red/line/34 transport-belt 95,111 E
+e kw_speed_red/line/35 assembling-machine-1 95,114 recipe=iron-gear-wheel
+e kw_speed_red/line/36 inserter 94,112
+e kw_speed_red/line/37 inserter 95,112
+e kw_speed_red/line/38 long-handed-inserter 95,116
+e kw_speed_red/line/39 transport-belt 95,118 E
+e kw_speed_red/line/40 transport-belt 96,118 E
+e kw_speed_red/line/41 transport-belt 97,118 E
+e kw_speed_red/line/42 transport-belt 98,118 E
+e kw_speed_red/line/43 transport-belt 99,118 E
+e kw_speed_red/line/44 transport-belt 100,118 E
+e kw_speed_red/line/45 transport-belt 101,118 E
+e kw_speed_red/line/46 transport-belt 102,118 E
+e kw_speed_red/line/47 transport-belt 103,118 E
+e kw_speed_red/line/48 transport-belt 104,118 E
+e kw_speed_red/line/49 transport-belt 105,118 E
+e kw_speed_red/line/50 transport-belt 106,118 E
+e kw_speed_red/line/51 transport-belt 107,118 E
+e kw_speed_red/line/52 transport-belt 108,118 E
+e kw_speed_red/line/53 transport-belt 109,118 E
+e kw_speed_red/line/54 transport-belt 110,118 E
+e kw_speed_red/line/55 transport-belt 111,118 E
+e kw_speed_red/line/56 transport-belt 112,118 E
+e kw_speed_red/line/57 roboport 92,119
+e kw_speed_red/line/58 small-electric-pole 94,104
+e kw_speed_red/line/59 small-electric-pole 94,110
+e kw_speed_red/line/60 small-electric-pole 93,112
+e kw_speed_red/line/61 small-electric-pole 93,116
+e kw_speed_red/line/62 assembling-machine-1 100,114 recipe=fast-transport-belt
+e kw_speed_red/line/63 long-handed-inserter 100,116 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+e kw_speed_red/line/64 inserter 99,116 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+e kw_speed_red/line/65 storage-chest 99,117
+e kw_speed_red/line/66 small-electric-pole 101,117
+e kw_speed_red/line/67 small-electric-pole 97,116
+e kw_speed_red/line/68 assembling-machine-1 106,114 recipe=fast-underground-belt
+e kw_speed_red/line/69 long-handed-inserter 106,116 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+e kw_speed_red/line/70 inserter 105,116 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+e kw_speed_red/line/71 storage-chest 105,117
+e kw_speed_red/line/72 small-electric-pole 107,117
+e kw_speed_red/line/73 small-electric-pole 103,116
+e kw_speed_red/line/74 assembling-machine-1 112,114 recipe=fast-splitter
+e kw_speed_red/line/75 long-handed-inserter 112,116 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e kw_speed_red/line/76 inserter 111,116 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e kw_speed_red/line/77 storage-chest 111,117
+e kw_speed_red/line/78 small-electric-pole 113,117
+e kw_speed_red/line/79 small-electric-pole 109,116
