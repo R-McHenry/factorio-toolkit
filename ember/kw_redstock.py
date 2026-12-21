@@ -32,6 +32,7 @@ def check():
     cells, outputs, belts, bill = set(), {}, {}, Counter()
     poles = {(-53,19), (-55,26), (-49,29), (-51,36)}
     anchors = {}
+    transfers={}
     for stem in ('starter90', 'forge2west', 'forge2cu', 'kw_stores_red',
                  'kw_steamfeed_iron', *STEMS):
         layout = stamp(stem)
@@ -44,6 +45,10 @@ def check():
         for e in layout.entities.values():
             p = layout.xy(e)
             d = layout.dir(e) or 0
+            if stem=='kw_steamfeed_iron' and e.name=='long-handed-inserter':
+                x,y=p
+                dx,dy=STEP[d]
+                transfers[x+2*dx,y+2*dy]=(x-2*dx,y-2*dy)
             if 'belt' in e.name:
                 belts[p] = d, dict(e.attrs).get('ug')
             if e.name.endswith('electric-pole'):
@@ -76,7 +81,9 @@ def check():
             x,y = p
             d,ug = belts[p]
             dx,dy = STEP[d]
-            if ug=='in':
+            if p in transfers:
+                p=transfers[p]
+            elif ug=='in':
                 ends = [(x+n*dx,y+n*dy) for n in range(2,6)]
                 p = next((q for q in ends if belts.get(q)==(d,'out')),None)
                 assert p,('underground gap',x,y)

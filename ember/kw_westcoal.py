@@ -37,12 +37,12 @@ def check():
     upstream = {l.xy(e):e for l in (feed,belts,steel) for e in l.entities.values()}
     assert upstream[-64,60].name == 'underground-belt'
     assert dict(upstream[-70,71].attrs)['recipe'] == 'transport-belt'
-    assert upstream[-73,71].name == 'passive-provider-chest'
+    assert upstream[-73,71].name == 'storage-chest'
     assert int(dict(upstream[-73,71].attrs)['bar']) == 16
     rule = json.loads(dict(machines[-73,73].attrs)['circuit_condition'])
     assert (rule['first_signal']['name'], rule['comparator'], rule['constant']) == ('underground-belt', '<', 180)
     for name in ('kilnway-open.plan', 'kilnway.plan'):
-        assert '  wire @-73,73 long-handed-inserter @-73,71 passive-provider-chest red' in Path(name).read_text()
+        assert '  wire @-73,73 long-handed-inserter @-73,71 storage-chest red' in Path(name).read_text()
     assert dict(machines[-72,75].attrs)['recipe'] == 'underground-belt'
     assert not shop.dir(machines[-64,61]) and not shop.dir(machines[-71,73])
     assert shop.dir(machines[-70,74]) == 4

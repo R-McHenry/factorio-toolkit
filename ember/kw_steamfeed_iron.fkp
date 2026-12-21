@@ -21,96 +21,93 @@ e parts/17 transport-belt -57,50 E
 e parts/18 transport-belt -56,50 E
 e parts/19 transport-belt -55,50 E
 e parts/20 transport-belt -53,50 W
-e parts/21 transport-belt -54,40
-e parts/22 transport-belt -54,41
-e parts/23 transport-belt -54,42
-e parts/24 transport-belt -54,43
-e parts/25 transport-belt -54,44
-e parts/26 transport-belt -54,45
-e parts/27 transport-belt -54,46
-e parts/28 transport-belt -54,47
-e parts/29 transport-belt -54,48
-e parts/30 transport-belt -54,49
-e parts/31 transport-belt -54,50
-e parts/32 transport-belt -54,32
-e parts/33 transport-belt -54,33
-e parts/34 transport-belt -54,34
-e parts/35 transport-belt -54,35
-e parts/36 transport-belt -54,36
-e parts/37 transport-belt -54,9
-e parts/38 transport-belt -54,10
-e parts/39 transport-belt -54,11
-e parts/40 transport-belt -54,12
-e parts/41 transport-belt -54,13
-e parts/42 transport-belt -54,14
-e parts/43 transport-belt -54,15
-e parts/44 transport-belt -54,16
-e parts/45 transport-belt -54,17
-e parts/46 transport-belt -54,18
-e parts/47 transport-belt -54,19
-e parts/48 transport-belt -54,20
-e parts/49 transport-belt -54,21
-e parts/50 transport-belt -54,22
-e parts/51 transport-belt -54,23
-e parts/52 transport-belt -54,24
-e parts/53 transport-belt -54,25
-e parts/54 transport-belt -54,26
-e parts/55 transport-belt -54,27
-e parts/56 transport-belt -54,28
-e parts/57 transport-belt -54,-25
-e parts/58 transport-belt -54,-24
-e parts/59 transport-belt -54,-23
-e parts/60 transport-belt -54,-22
-e parts/61 transport-belt -54,-21
-e parts/62 transport-belt -54,-20
-e parts/63 transport-belt -54,-19
-e parts/64 transport-belt -54,-18
-e parts/65 transport-belt -54,-17
-e parts/66 transport-belt -54,-16
-e parts/67 transport-belt -54,-15
-e parts/68 transport-belt -54,-14
-e parts/69 transport-belt -54,-13
-e parts/70 transport-belt -54,-12
-e parts/71 transport-belt -54,-11
-e parts/72 transport-belt -54,-10
-e parts/73 transport-belt -54,-9
-e parts/74 transport-belt -54,-8
-e parts/75 transport-belt -54,-7
-e parts/76 transport-belt -54,-6
-e parts/77 transport-belt -54,-5
-e parts/78 transport-belt -54,-4
-e parts/79 transport-belt -54,-3
-e parts/80 transport-belt -54,-2
-e parts/81 transport-belt -54,-1
-e parts/82 transport-belt -54,0
-e parts/83 transport-belt -54,1
-e parts/84 transport-belt -54,2
-e parts/85 transport-belt -54,3
-e parts/86 transport-belt -54,4
-e parts/87 transport-belt -54,5
-e parts/88 underground-belt -54,39 ug=in
-e parts/89 underground-belt -54,37 ug=out
-e parts/90 underground-belt -54,31 ug=in
-e parts/91 underground-belt -54,29 ug=out
-e parts/92 underground-belt -54,8 ug=in
-e parts/93 underground-belt -54,6 ug=out
-e parts/94 transport-belt -54,-26 E
-e parts/95 transport-belt -53,-26 E
-e parts/96 transport-belt -52,-26 E
-e parts/97 transport-belt -51,-26 E
-e parts/98 transport-belt -50,-26 E
-e parts/99 transport-belt -49,-26 E
-e parts/100 transport-belt -48,-26 E
-e parts/101 underground-belt -47,-26 E ug=in
-e parts/102 underground-belt -45,-26 E ug=out
-e parts/103 transport-belt -44,-26 E
-e parts/104 transport-belt -43,-26 E
-e parts/105 transport-belt -42,-26 E
-e parts/106 transport-belt -41,-26 E
-e parts/107 transport-belt -40,-26 E
-e parts/108 transport-belt -39,-26 E
-e parts/109 transport-belt -38,-26 E
-e parts/110 transport-belt -37,-26 E
-e parts/111 transport-belt -36,-26 E
-e parts/112 transport-belt -35,-26 E
-e parts/113 transport-belt -34,-26 E
+e parts/21 transport-belt -54,41
+e parts/22 transport-belt -54,42
+e parts/23 transport-belt -54,43
+e parts/24 transport-belt -54,44
+e parts/25 transport-belt -54,45
+e parts/26 transport-belt -54,46
+e parts/27 transport-belt -54,47
+e parts/28 transport-belt -54,48
+e parts/29 transport-belt -54,49
+e parts/30 transport-belt -54,50
+e parts/31 transport-belt -54,33
+e parts/32 transport-belt -54,34
+e parts/33 transport-belt -54,35
+e parts/34 transport-belt -54,36
+e parts/35 transport-belt -54,37
+e parts/36 transport-belt -54,10
+e parts/37 transport-belt -54,11
+e parts/38 transport-belt -54,12
+e parts/39 transport-belt -54,13
+e parts/40 transport-belt -54,14
+e parts/41 transport-belt -54,15
+e parts/42 transport-belt -54,16
+e parts/43 transport-belt -54,17
+e parts/44 transport-belt -54,18
+e parts/45 transport-belt -54,19
+e parts/46 transport-belt -54,20
+e parts/47 transport-belt -54,21
+e parts/48 transport-belt -54,22
+e parts/49 transport-belt -54,23
+e parts/50 transport-belt -54,24
+e parts/51 transport-belt -54,25
+e parts/52 transport-belt -54,26
+e parts/53 transport-belt -54,27
+e parts/54 transport-belt -54,28
+e parts/55 transport-belt -54,29
+e parts/56 transport-belt -54,-25
+e parts/57 transport-belt -54,-24
+e parts/58 transport-belt -54,-23
+e parts/59 transport-belt -54,-22
+e parts/60 transport-belt -54,-21
+e parts/61 transport-belt -54,-20
+e parts/62 transport-belt -54,-19
+e parts/63 transport-belt -54,-18
+e parts/64 transport-belt -54,-17
+e parts/65 transport-belt -54,-16
+e parts/66 transport-belt -54,-15
+e parts/67 transport-belt -54,-14
+e parts/68 transport-belt -54,-13
+e parts/69 transport-belt -54,-12
+e parts/70 transport-belt -54,-11
+e parts/71 transport-belt -54,-10
+e parts/72 transport-belt -54,-9
+e parts/73 transport-belt -54,-8
+e parts/74 transport-belt -54,-7
+e parts/75 transport-belt -54,-6
+e parts/76 transport-belt -54,-5
+e parts/77 transport-belt -54,-4
+e parts/78 transport-belt -54,-3
+e parts/79 transport-belt -54,-2
+e parts/80 transport-belt -54,-1
+e parts/81 transport-belt -54,0
+e parts/82 transport-belt -54,1
+e parts/83 transport-belt -54,2
+e parts/84 transport-belt -54,3
+e parts/85 transport-belt -54,4
+e parts/86 transport-belt -54,5
+e parts/87 transport-belt -54,6
+e parts/88 long-handed-inserter -54,39 S
+e parts/89 long-handed-inserter -54,31 S
+e parts/90 long-handed-inserter -54,8 S
+e parts/91 transport-belt -54,-26 E
+e parts/92 transport-belt -53,-26 E
+e parts/93 transport-belt -52,-26 E
+e parts/94 transport-belt -51,-26 E
+e parts/95 transport-belt -50,-26 E
+e parts/96 transport-belt -49,-26 E
+e parts/97 long-handed-inserter -47,-26 W
+e parts/98 transport-belt -45,-26 E
+e parts/99 transport-belt -44,-26 E
+e parts/100 transport-belt -43,-26 E
+e parts/101 transport-belt -42,-26 E
+e parts/102 transport-belt -41,-26 E
+e parts/103 transport-belt -40,-26 E
+e parts/104 transport-belt -39,-26 E
+e parts/105 transport-belt -38,-26 E
+e parts/106 transport-belt -37,-26 E
+e parts/107 transport-belt -36,-26 E
+e parts/108 transport-belt -35,-26 E
+e parts/109 transport-belt -34,-26 E
+e parts/110 small-electric-pole -45,-24

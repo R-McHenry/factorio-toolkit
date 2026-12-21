@@ -72,11 +72,11 @@ def physical():
             stations[p]=(e.name,l.dir(e) or 0,dict(e.attrs))
     assert stations[-51,10][2]['recipe']=='electronic-circuit'
     assert stations[-52,14][2]['recipe']=='copper-cable'
-    for y in (39,31):
-        assert stations[-54,y]==('underground-belt',0,{'ug':'in'})
-        assert stations[-54,y-2]==('underground-belt',0,{'ug':'out'})
+    for y in (39,31,8):
+        assert stations[-54,y][:2]==('long-handed-inserter',8)
+        assert stations[-54,y+2][:2]==stations[-54,y-2][:2]==('transport-belt',0)
     for y in range(10,51):
-        if y in (29,30,31,37,38,39):continue
+        if y in (30,31,32,38,39,40):continue
         assert stations[-54,y][:2]==('transport-belt',0),y
     assert stations[-53,10][:2]==('inserter',12)
     assert stations[-51,8][:2]==('long-handed-inserter',8)

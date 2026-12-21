@@ -108,7 +108,8 @@ def check(path='kilnway.plan'):
         at((96,57),'small-electric-pole')
     # Filter the mixed quarry bin. Cross the main iron return below grade.
     at((44,49),'storage-chest')
-    at((44,50),'fast-inserter',0)
+    at((44,50),'inserter',0)
+    assert 'upgrade @44,50 inserter fast-inserter' in plan
     attrs=additions[44,50][3]
     assert attrs['use_filters']=='true' and json.loads(attrs['filters'])[0]['name']=='coal'
     for x in range(40,45):at((x,51),'transport-belt',12)

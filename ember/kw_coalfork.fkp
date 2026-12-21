@@ -1,0 +1,5 @@
+fkp 3 kw_coalfork
+inst shop module origin -21,63 rot 0 box 0,0,0,1
+inst shop/feed literal origin -21,63 rot 0
+e shop/feed/1 inserter -21,63 S
+e shop/feed/2 steel-chest -21,64 bar=4

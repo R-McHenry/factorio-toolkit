@@ -23,11 +23,17 @@ if __name__=='__main__':
         parser.check(node)
         parser.check_names(node)
         cells=Counter()
+        gears=set()
         for stem,i,j in [('base',0,0)]+re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',body):
             l=read_reading('history90_layout.json').layout if stem=='base' else read_layout(stem+'.fkp')
             for e in l.entities.values():
                 x,y=l.xy(e)
                 cells[x+int(i),y+int(j),e.name]+=1
+                if dict(e.attrs).get('recipe')=='iron-gear-wheel':
+                    gears.add((x+int(i),y+int(j)))
+        for x,y in ((-75,40),(-67,65),(-66,71),(-8,50)):
+            assert (x,y) in gears,(x,y)
+            assert f'finished @{x},{y} >= 3 do carry iron-gear-wheel 2 out @{x},{y}' in body
         for x in (-58,-56,-54,-52):
             assert cells[x,53,'stone-furnace']
         for x,y in ((-72,75),(-71,65),(-70,71),(22,56),(17,65)):

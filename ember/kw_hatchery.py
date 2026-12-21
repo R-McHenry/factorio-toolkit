@@ -97,6 +97,12 @@ def check():
     assert (-33,10) in spill & west
     assert set(lanes)&pads == primary|spill|west
     arm((-18,10),(-20,10),(-16,10))
+    # At the starter's eastern port, only the chest is inside the orange area.
+    # The long arm must keep exporting even without a logistics connection.
+    export = dict(site[-18,10][0].attrs)
+    assert 'logistic_condition' not in export and 'connect_to_logistic_network' not in export
+    radius = cat.entity('roboport')['logistic_radius']
+    assert -18 < 8-radius <= -16 and site[8,8][0].name=='roboport'
     assert site[-16,10][0].name=='passive-provider-chest'
 
     # Preserve all four frame machines and both original AM2 finishers.

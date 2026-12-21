@@ -24,6 +24,8 @@ def check(path, build=False):
     cat = Catalog.load()
     stamp = compile_site(cat, build, NAME)
     plan = Path(path).read_text()
+    hopper = compile_site(cat, build, 'kw_coalfork')
+    assert Path('kw_coalfork.plan').read_text() in plan
     active = NAME+'.fkp' in plan
     if active:
         assert 'kw_coalbox.fkp' not in plan
@@ -57,9 +59,14 @@ def check(path, build=False):
         del cells[q], parts[q]
     placements = re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',plan)
     for stem,dx,dy in placements:
-        if stem not in {NAME, 'kw_coalbox'}:
+        if stem not in {NAME, 'kw_coalbox', 'kw_coalfork'}:
             put(read_layout(stem+'.fkp'),int(dx),int(dy))
     put(stamp,check_new=True)
+    put(hopper,check_new=True)
+    assert parts[-21,64][0]=='steel-chest'
+    assert parts[-20,64][0]=='medium-electric-pole'
+    assert parts[-7,54][0]=='roboport'
+    assert abs(-21-(-7)) < 25 and abs(64-54)<25
     assert len(stamp.entities)==4
     for q in OLD:
         assert parts[q][:2]==(BELT,0 if q==(-17,63) else 12)
@@ -102,6 +109,9 @@ def check(path, build=False):
     assert arm((-2,69),(-1,69),(-3,69),'coal')=='R'
     trunk,route = path((-3,69),(-31,55),{'R':{'coal'}})
     assert set(OLD) <= route and trunk.get('R')=={'coal'} and not trunk.get('L')
+    assert arm((-21,63),(-21,64),(-21,62))=='R'
+    topup,spur=path((-21,62),(-31,55),{'R':{'coal'}})
+    assert topup==trunk and spur <= route
     for x in (-32,-37):
         ore,feed = path((x,63),(-31,55),{'L':{'ore'},'R':{'ore'}})
         assert ore.get('L')=={'ore'} and not ore.get('R')
@@ -137,7 +147,7 @@ def check(path, build=False):
     path((-14,55),(-13,54),{'L':{'gear'},'R':{'gear'}})
     arm((-14,54),(-13,54),(-16,53))
     assert parts[-16,53][2]['recipe']=='roboport'
-    print('Verified four belts against history90 and',len(placements),'pastes.')
+    print('Verified the independent hopper and four belts against history90 and',len(placements),'pastes.')
     print('Right coal, left ore. East pickup, west pickup, eight steel pairs and 15 plate furnaces.')
     print('Both iron arms and the complete gear feed reach the roboport assembler.')
 

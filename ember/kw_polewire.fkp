@@ -1,0 +1,12 @@
+fkp 3 kw_polewire
+inst transfer module origin -53,14 rot 0 box -4,2,1,5
+inst transfer/parts literal origin -53,14 rot 0
+e transfer/parts/1 inserter -53,16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"copper-cable","type":"item"}}'
+e transfer/parts/2 small-electric-pole -52,16
+e transfer/parts/3 transport-belt -53,17 S
+e transfer/parts/4 transport-belt -53,18 S
+e transfer/parts/5 long-handed-inserter -55,18 E
+e transfer/parts/6 transport-belt -57,18 S
+e transfer/parts/7 transport-belt -57,19 E
+e transfer/parts/8 transport-belt -56,19
+e transfer/parts/9 inserter -56,18 S

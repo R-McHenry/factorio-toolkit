@@ -1,0 +1,6 @@
+long-handed-inserter 0,0 S
+transport-belt 0,-2 N
+transport-belt 0,-3 N
+transport-belt 0,-4 N
+inserter 0,-5 S
+inserter 1,-4 W

@@ -170,7 +170,7 @@ def compile_zones(save=False):
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 WAVES = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 108m', 'plantWorks'),
-    ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or time >= 109m)',
+    ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
      'busPort coal steelrow mill cuMill plantEastIron east2 plantCopper'),
     ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
      'shopPort shop plantUtilities labLine'),
@@ -312,7 +312,8 @@ def check_priority():
     assert not ready(1,108,ports=2,furnaces=78,built=['westQuarry'])
     assert not ready(1,108,ports=3,furnaces=77,built=['westQuarry'])
     assert ready(1,108,ports=3,furnaces=78,built=['westQuarry'])
-    assert ready(1,109) and not ready(1,109,previous=False)
+    assert not ready(1,109,ports=2) and ready(1,109,built=['westBooster'])
+    assert ready(1,114) and not ready(1,114,previous=False)
     shops=['westMix','armSpan']
     assert not ready(2,120,1649,built=shops) and ready(2,120,1650,built=shops)
     assert not any(ready(2,120,3000,built=[s]) for s in shops)

@@ -99,8 +99,8 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
-    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper westCoal westTunnels coalReserve westBelts',
-    'Power and robots':'prime campusWorkers campusHaulers upperCopper hiveFuel driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
+    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper bankFuel linePress labPush drillCircuits westCoal westTunnels coalReserve westBelts',
+    'Power and robots':'prime campusWorkers campusHaulers upperCopper hiveFuel driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip frameLift poleWire plateBuffer copperPass pipeShop oilKit boardBridge',
     'Construction':'pitCrew portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
     'Relay inputs':'steelLift steamIron redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',

@@ -71,8 +71,8 @@ on pressDispatch repeat 45s when finished @-16,53 >= 1 and ghosts roboport >= 1 
 [
   when done westPort and made fast-inserter >= 3
   westDraw: paste kw_portdrive.fkp @0,0 ghosts strict
-  # The temporary pickup drains the last five furnaces while their provider is missing.
-  when built relaySteel and built westDraw
+  # Once the steel bin has coverage, return the five nearest furnaces to the mall.
+  when built westBooster and done westDraw
   releaseWestSteel: decon -75,72,-75,72
 ]
 [
@@ -86,8 +86,16 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
 """
 
 
+def expected(text):
+    if 'labPush: paste ' in text:
+        from kw_labpush import BOOST,NEW
+        assert text.count(BOOST)==1 and NEW in text
+        return ORDERS.replace(BOOST,'')
+    return ORDERS
+
+
 def integrated(text):
-    if ORDERS in text:
+    if expected(text) in text:
         return text
     assert text.count(OLD)==1
     return text.replace(OLD,ORDERS)
@@ -123,14 +131,14 @@ def controls():
     assert ready() and not ready(0) and ready(0,minute=114)
     assert not ready(red=29) and not ready(ports=8)
     assert 'when done westPort and made fast-inserter >= 3' in ORDERS
-    assert 'when built relaySteel and built westDraw' in ORDERS
+    assert 'when built westBooster and done westDraw' in ORDERS
     assert 'carry advanced-circuit 45 in @-56,66 --slot 2' in ORDERS
     assert all(f'carry coal 12 in @{x},69 --inventory fuel' in ORDERS for x in CENTRES)
 
 
 def layout_check(text,pads):
     plan=integrated(text)
-    assert integrated(plan)==plan and plan.count(ORDERS)==1
+    assert integrated(plan)==plan and plan.count(expected(plan))==1
     parsed=parser.parse(plan)
     parser.check(parsed)
     parser.check_names(parsed)
@@ -177,7 +185,7 @@ def layout_check(text,pads):
         at((x,72),'inserter',0)
         for y in range(73,77):at((x,y),'transport-belt',8)
     at((-74,71),'inserter',12)
-    at((-73,71),'passive-provider-chest')
+    at((-73,71),'storage-chest')
     for x in range(-88,-56):at((x,77),'transport-belt',4)
     for y in range(69,78):at((-56,y),'transport-belt',0)
     at((-56,68),'inserter',8)

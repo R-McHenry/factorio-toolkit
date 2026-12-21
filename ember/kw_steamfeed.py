@@ -20,7 +20,7 @@ TAPS = (-59, -57, -55, -53)
 PLATES = (-42, -38, -34)
 STEP = {0:(0,-1), 4:(1,0), 8:(0,1), 12:(-1,0)}
 TIES = [((-60,56),(-58,51)), ((-56,56),(-54,51)),
-        ((-24,-16),(-29,-16)), ((-36,-24),(-40,-24))]
+        ((-24,-16),(-29,-16)), ((-36,-24),(-40,-24)), ((-40,-24),(-45,-24))]
 
 
 def output(p, x, y, d, item):
@@ -41,15 +41,16 @@ def build():
         p.pole(x, 51)
     p.row(-59, -55, 50)
     p.row(-53, -53, 50, 'W')
-    for a,b in ((40,50),(32,36),(9,28),(-25,5)):
+    # One arm spans the crossing and the gap on the pickup side. The
+    # northbound arms are powered from the relay, pit and board workshop.
+    for a,b in ((41,50),(33,37),(10,29),(-25,6)):
         p.col(-54, a, b, 'N')
-    for y in (38, 30, 7):
-        p.put(UG, -54, y+1, 'N ug=in')
-        p.put(UG, -54, y-1, 'N ug=out')
-    p.row(-54, -48, -26)
-    p.put(UG, -47, -26, 'E ug=in')
-    p.put(UG, -45, -26, 'E ug=out')
-    p.row(-44, -34, -26)
+    for y in (39,31,8):
+        p.put(LONG, -54, y, 'S')
+    p.row(-54, -49, -26)
+    p.put(LONG, -47, -26, 'W')
+    p.row(-45, -34, -26)
+    p.pole(-45,-24)
     p.save(FEED)
 
     p = Parts()
@@ -107,6 +108,7 @@ def orders():
   at 106m
   steamShop: paste {SHOP}.fkp @0,0 ghosts strict
   {wire(3)}
+  {wire(4)}
   carry stone 50 in @-38,-17
   at 110m
   carry stone 50 in @-38,-17
@@ -134,6 +136,9 @@ def check():
         for e in l.entities.values():
             for i,j in l.cells(cat,e):
                 old[i+int(x), j+int(y)] = (e.name,l.dir(e) or 0)
+            if e.name in (POLE, MEDIUM):
+                i,j=l.xy(e)
+                poles[i+int(x),j+int(y)]=2 if e.name==POLE else 3
     counts, routes, outputs = Counter(), {}, {}
     graph, electric = {}, []
     for stem in (FEED, PRESS, SHOP):
@@ -187,7 +192,9 @@ def check():
             path.add(p)
             name,d,end = routes[p]
             dx,dy = STEP[d]
-            if end == 'in':
+            if p in transfers:
+                p = transfers[p]
+            elif end == 'in':
                 choices = [(p[0]+dx*i,p[1]+dy*i) for i in range(2,6)]
                 p = next(q for q in choices if routes.get(q) == (UG,d,'out'))
             else:
@@ -206,6 +213,11 @@ def check():
                 return p
             return cells[p][-1]
         pairs[q] = endpoint(1),endpoint(-1)
+    lifts = [(-54,39),(-54,31),(-54,8),(-47,-26)]
+    assert all(cells[p][0]==LONG for p in lifts)
+    transfers = dict(pairs[p] for p in lifts)
+    assert transfers == {(-54,41):(-54,37), (-54,33):(-54,29), (-54,10):(-54,6), (-49,-26):(-45,-26)}
+    assert not counts[UG]
     for x in TAPS:
         assert pairs[x,54] == ((x,55),(x+1,53))
         assert pairs[x,51] == ((x+1,53),(x,50))

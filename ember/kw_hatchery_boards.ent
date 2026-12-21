@@ -40,7 +40,7 @@ transport-belt 29,0 E
 transport-belt 30,0 E
 transport-belt 31,0 E
 small-electric-pole 32,0
-long-handed-inserter 33,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":85,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+long-handed-inserter 33,0 W
 transport-belt 18,-5 N
 transport-belt 18,-6 N
 transport-belt 18,-7 N

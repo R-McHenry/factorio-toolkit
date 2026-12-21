@@ -14,3 +14,9 @@ on lowPickup repeat 20s when time >= 100m and done westBelts and ghosts transpor
 on starterPickup repeat 15s when time >= 100m and ghosts transport-belt >= 8 and finished @17,65 >= 6 and have transport-belt < 240 do carry transport-belt 8 out @17,65
 # Supply the red circuit bank at the far end of the iron line during construction.
 on boardDrop repeat 120s when time >= 101m and made roboport < 18 and flow advanced-circuit < 0.30/s do carry iron-plate 48 in @10,-32
+# Two spare gears per full western press. Leave the next local craft supplied.
+on machinesGearStock repeat 15s when time >= 101m and have iron-gear-wheel < 45 and ghosts electric-mining-drill >= 4 and finished @-75,40 >= 3 do carry iron-gear-wheel 2 out @-75,40
+on upperGearStock repeat 15s when time >= 101m and have iron-gear-wheel < 45 and ghosts electric-mining-drill >= 4 and finished @-67,65 >= 3 do carry iron-gear-wheel 2 out @-67,65
+on lowerGearStock repeat 15s when time >= 101m and have iron-gear-wheel < 45 and ghosts electric-mining-drill >= 4 and finished @-66,71 >= 3 do carry iron-gear-wheel 2 out @-66,71
+on armsGearStock repeat 15s when time >= 101m and have iron-gear-wheel < 45 and ghosts electric-mining-drill >= 4 and finished @-8,50 >= 3 do carry iron-gear-wheel 2 out @-8,50
+on drillGears repeat 90s when time >= 109m and ghosts electric-mining-drill >= 6 and have electric-mining-drill < 5 and have iron-gear-wheel >= 15 do carry iron-gear-wheel 20 in @28,32

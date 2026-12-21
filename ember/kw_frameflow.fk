@@ -1,0 +1,7 @@
+module FrameLift box (0,-5) (1,0) {
+  lift = Literal<file="kw_frameflow.ent"> @(0,0)
+  port circuits: in electronic-circuit @(0,0,s)
+  port west: out electronic-circuit @(0,-5,n)
+  port south: out electronic-circuit @(1,-4,e)
+}
+flow = FrameLift @(-22,8)

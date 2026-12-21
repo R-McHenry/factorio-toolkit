@@ -1,0 +1,9 @@
+inserter 0,2 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"copper-cable","type":"item"}}'
+small-electric-pole 1,2
+transport-belt 0,3 S
+transport-belt 0,4 S
+long-handed-inserter -2,4 E
+transport-belt -4,4 S
+transport-belt -4,5 E
+transport-belt -3,5 N
+inserter -3,4 S

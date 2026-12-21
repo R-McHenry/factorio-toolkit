@@ -41,8 +41,8 @@ on pressDispatch repeat 45s when finished @-16,53 >= 1 and ghosts roboport >= 1 
 [
   when done westPort and made fast-inserter >= 3
   westDraw: paste kw_portdrive.fkp @0,0 ghosts strict
-  # The temporary pickup drains the last five furnaces while their provider is missing.
-  when built relaySteel and built westDraw
+  # Once the steel bin has coverage, return the five nearest furnaces to the mall.
+  when built westBooster and done westDraw
   releaseWestSteel: decon -75,72,-75,72
 ]
 [

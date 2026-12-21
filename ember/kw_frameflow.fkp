@@ -1,0 +1,9 @@
+fkp 3 kw_frameflow
+inst flow module origin -22,8 rot 0 box 0,-5,1,0
+inst flow/lift literal origin -22,8 rot 0
+e flow/lift/1 long-handed-inserter -22,8 S
+e flow/lift/2 transport-belt -22,6
+e flow/lift/3 transport-belt -22,5
+e flow/lift/4 transport-belt -22,4
+e flow/lift/5 inserter -22,3 S
+e flow/lift/6 inserter -21,4 W

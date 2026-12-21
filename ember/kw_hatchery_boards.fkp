@@ -49,7 +49,7 @@ e shop/parts/39 transport-belt -22,10 E
 e shop/parts/40 transport-belt -21,10 E
 e shop/parts/41 transport-belt -20,10 E
 e shop/parts/42 small-electric-pole -19,10
-e shop/parts/43 long-handed-inserter -18,10 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":85,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e shop/parts/43 long-handed-inserter -18,10 W
 e shop/parts/44 transport-belt -33,5
 e shop/parts/45 transport-belt -33,4
 e shop/parts/46 transport-belt -33,3

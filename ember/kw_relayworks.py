@@ -85,7 +85,7 @@ def build():
     for x in range(-105,-74,5):
         for y in (67,70):p.pole(x,y)
     p.put('inserter',-74,71,'W'+cap('steel-plate',180))
-    p.put('passive-provider-chest',-73,71,'bar=16')
+    p.put('storage-chest',-73,71,'bar=16')
     p.save(STEEL,'''module RelaySteel box (-105,61) (-73,71) {
   row = Literal<file="kw_relayworks_steel.ent"> @(0,0)
   port plate: in iron-plate @(-75,61,n)

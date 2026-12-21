@@ -1,0 +1,5 @@
+module BankCoal box (0,0) (0,1) {
+  feed = Literal<file="kw_coalfork.ent"> @(0,0)
+  port burn: out coal @(0,0,n)
+}
+shop = BankCoal @(-21,63)

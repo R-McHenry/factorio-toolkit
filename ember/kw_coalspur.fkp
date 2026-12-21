@@ -1,7 +1,7 @@
 fkp 3 kw_coalspur
 inst reserve module origin 39,50 rot 0 box -3,0,5,19
 inst reserve/line literal origin 39,50 rot 0
-e reserve/line/1 fast-inserter 44,50 filters='[{"index":1,"name":"coal"}]' use_filters=true
+e reserve/line/1 inserter 44,50 filters='[{"index":1,"name":"coal"}]' use_filters=true
 e reserve/line/2 transport-belt 44,51 W
 e reserve/line/3 transport-belt 43,51 W
 e reserve/line/4 transport-belt 42,51 W
