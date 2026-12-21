@@ -1,0 +1,273 @@
+small-electric-pole 354,125
+small-electric-pole 360,125
+small-electric-pole 366,125
+small-electric-pole 372,125
+small-electric-pole 378,125
+small-electric-pole 378,119
+small-electric-pole 378,113
+small-electric-pole 378,107
+small-electric-pole 378,101
+small-electric-pole 378,95
+small-electric-pole 378,89
+small-electric-pole 378,83
+small-electric-pole 378,77
+small-electric-pole 378,71
+small-electric-pole 378,65
+small-electric-pole 384,65
+small-electric-pole 390,65
+small-electric-pole 396,65
+small-electric-pole 402,65
+small-electric-pole 408,65
+small-electric-pole 414,65
+small-electric-pole 420,65
+roboport 381,87
+roboport 423,78
+small-electric-pole 420,71
+small-electric-pole 420,77
+small-electric-pole 420,83
+small-electric-pole 420,89
+small-electric-pole 420,95
+small-electric-pole 420,101
+small-electric-pole 420,107
+small-electric-pole 420,113
+small-electric-pole 415,97
+small-electric-pole 411,97
+small-electric-pole 424,100
+small-electric-pole 424,108
+small-electric-pole 424,116
+small-electric-pole 428,100
+small-electric-pole 428,108
+small-electric-pole 428,116
+small-electric-pole 432,100
+small-electric-pole 432,108
+small-electric-pole 432,116
+small-electric-pole 436,100
+small-electric-pole 436,108
+small-electric-pole 436,116
+electric-mining-drill 422,102 S
+electric-mining-drill 422,106 N
+electric-mining-drill 422,110 S
+electric-mining-drill 422,114 N
+electric-mining-drill 425,102 S
+electric-mining-drill 425,106 N
+electric-mining-drill 425,110 S
+electric-mining-drill 425,114 N
+electric-mining-drill 428,102 S
+electric-mining-drill 428,106 N
+electric-mining-drill 428,110 S
+electric-mining-drill 428,114 N
+electric-mining-drill 431,102 S
+electric-mining-drill 431,106 N
+electric-mining-drill 431,110 S
+electric-mining-drill 431,114 N
+electric-mining-drill 434,102 S
+electric-mining-drill 434,106 N
+electric-mining-drill 434,110 S
+electric-mining-drill 434,114 N
+transport-belt 422,112 E
+transport-belt 423,112 E
+transport-belt 424,112 E
+transport-belt 425,112 E
+transport-belt 426,112 E
+transport-belt 427,112 E
+transport-belt 428,112 E
+transport-belt 429,112 E
+transport-belt 430,112 E
+transport-belt 431,112 E
+transport-belt 432,112 E
+transport-belt 433,112 E
+transport-belt 434,112 E
+transport-belt 435,112 E
+transport-belt 436,112 E
+transport-belt 437,112 E
+transport-belt 438,112 E
+transport-belt 439,112 E
+transport-belt 440,112 E
+transport-belt 441,105 N
+transport-belt 441,106 N
+transport-belt 441,107 N
+transport-belt 441,108 N
+transport-belt 441,109 N
+transport-belt 441,110 N
+transport-belt 441,111 N
+transport-belt 441,112 N
+transport-belt 422,104 E
+transport-belt 423,104 E
+transport-belt 424,104 E
+transport-belt 425,104 E
+transport-belt 426,104 E
+transport-belt 427,104 E
+transport-belt 428,104 E
+transport-belt 429,104 E
+transport-belt 430,104 E
+transport-belt 431,104 E
+transport-belt 432,104 E
+transport-belt 433,104 E
+transport-belt 434,104 E
+transport-belt 435,104 E
+transport-belt 436,104 E
+transport-belt 437,104 E
+transport-belt 438,104 E
+transport-belt 439,104 E
+transport-belt 440,104 E
+transport-belt 441,66 N
+transport-belt 441,67 N
+transport-belt 441,68 N
+transport-belt 441,69 N
+transport-belt 441,70 N
+transport-belt 441,71 N
+transport-belt 441,72 N
+transport-belt 441,73 N
+transport-belt 441,74 N
+transport-belt 441,75 N
+transport-belt 441,76 N
+transport-belt 441,77 N
+transport-belt 441,78 N
+transport-belt 441,79 N
+transport-belt 441,80 N
+transport-belt 441,81 N
+transport-belt 441,82 N
+transport-belt 441,83 N
+transport-belt 441,84 N
+transport-belt 441,85 N
+transport-belt 441,86 N
+transport-belt 441,87 N
+transport-belt 441,88 N
+transport-belt 441,89 N
+transport-belt 441,90 N
+transport-belt 441,91 N
+transport-belt 441,92 N
+transport-belt 441,93 N
+transport-belt 441,94 N
+transport-belt 441,95 N
+transport-belt 441,96 N
+transport-belt 441,97 N
+transport-belt 441,98 N
+transport-belt 441,99 N
+transport-belt 441,100 N
+transport-belt 441,101 N
+transport-belt 441,102 N
+transport-belt 441,103 N
+transport-belt 441,104 N
+pipe 417,102
+pipe 418,102
+pipe 419,102
+pipe 420,102
+pipe 417,106
+pipe 418,106
+pipe 419,106
+pipe 420,106
+pipe 417,110
+pipe 418,110
+pipe 419,110
+pipe 420,110
+pipe 417,114
+pipe 418,114
+pipe 419,114
+pipe 420,114
+pipe 417,103
+pipe 417,104
+pipe 417,105
+pipe 417,107
+pipe 417,108
+pipe 417,109
+pipe 417,111
+pipe 417,112
+pipe 417,113
+assembling-machine-2 413,99 recipe=empty-sulfuric-acid-barrel
+steel-chest 410,99
+inserter 411,99 W
+inserter 415,99 W
+storage-chest 416,99
+pipe 413,101
+pipe 414,101
+pipe 415,101
+pipe 416,101
+pipe 417,101
+pipe 416,104
+storage-tank 414,103
+transport-belt 421,65 W
+transport-belt 422,65 W
+transport-belt 423,65 W
+transport-belt 424,65 W
+transport-belt 425,65 W
+transport-belt 426,65 W
+transport-belt 427,65 W
+transport-belt 428,65 W
+transport-belt 429,65 W
+transport-belt 430,65 W
+transport-belt 431,65 W
+transport-belt 432,65 W
+transport-belt 433,65 W
+transport-belt 434,65 W
+transport-belt 435,65 W
+transport-belt 436,65 W
+transport-belt 437,65 W
+transport-belt 438,65 W
+transport-belt 439,65 W
+transport-belt 440,65 W
+transport-belt 441,65 W
+centrifuge 421,62 recipe=uranium-processing
+inserter 421,64 S
+inserter 421,60 S
+small-electric-pole 422,60
+small-electric-pole 422,64
+centrifuge 425,62 recipe=uranium-processing
+inserter 425,64 S
+inserter 425,60 S
+small-electric-pole 426,60
+small-electric-pole 426,64
+centrifuge 429,62 recipe=uranium-processing
+inserter 429,64 S
+inserter 429,60 S
+small-electric-pole 430,60
+small-electric-pole 430,64
+centrifuge 433,62 recipe=uranium-processing
+inserter 433,64 S
+inserter 433,60 S
+small-electric-pole 434,60
+small-electric-pole 434,64
+centrifuge 437,62 recipe=uranium-processing
+inserter 437,64 S
+inserter 437,60 S
+small-electric-pole 438,60
+small-electric-pole 438,64
+centrifuge 441,62 recipe=uranium-processing
+inserter 441,64 S
+inserter 441,60 S
+small-electric-pole 442,60
+small-electric-pole 442,64
+transport-belt 421,59 E
+transport-belt 422,59 E
+transport-belt 423,59 E
+transport-belt 424,59 E
+transport-belt 425,59 E
+transport-belt 426,59 E
+transport-belt 427,59 E
+transport-belt 428,59 E
+transport-belt 429,59 E
+transport-belt 430,59 E
+transport-belt 431,59 E
+transport-belt 432,59 E
+transport-belt 433,59 E
+transport-belt 434,59 E
+transport-belt 435,59 E
+transport-belt 436,59 E
+transport-belt 437,59 E
+transport-belt 438,59 E
+transport-belt 439,59 E
+transport-belt 440,59 E
+transport-belt 441,59 E
+transport-belt 442,59 E
+transport-belt 443,59 E
+transport-belt 444,59 E
+assembling-machine-2 443,56 recipe=uranium-fuel-cell
+inserter 443,58 S
+inserter 445,56 E
+steel-chest 446,56
+inserter 443,54 S
+storage-chest 443,53
+inserter 445,59 W filters='[{"index":1,"name":"uranium-238"}]' use_filters=true
+storage-chest 446,59
+small-electric-pole 445,58
+small-electric-pole 445,54

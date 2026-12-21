@@ -1,0 +1,4 @@
+fkp 3 kw_eastguard
+inst cover literal origin 0,0 rot 0
+e cover/1 gun-turret 61,-23
+e cover/2 gun-turret 66,-23

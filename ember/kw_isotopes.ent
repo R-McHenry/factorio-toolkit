@@ -1,0 +1,75 @@
+transport-belt 421,65 W
+transport-belt 422,65 W
+transport-belt 423,65 W
+transport-belt 424,65 W
+transport-belt 425,65 W
+transport-belt 426,65 W
+transport-belt 427,65 W
+transport-belt 428,65 W
+transport-belt 429,65 W
+transport-belt 430,65 W
+transport-belt 431,65 W
+transport-belt 432,65 W
+transport-belt 433,65 W
+transport-belt 434,65 W
+transport-belt 435,65 W
+transport-belt 436,65 W
+transport-belt 437,65 W
+transport-belt 438,65 W
+transport-belt 439,65 W
+transport-belt 440,65 W
+transport-belt 441,65 W
+centrifuge 421,62 recipe=uranium-processing
+inserter 421,64 S
+inserter 421,60 S
+small-electric-pole 422,60
+small-electric-pole 422,64
+centrifuge 425,62 recipe=uranium-processing
+inserter 425,64 S
+inserter 425,60 S
+small-electric-pole 426,60
+small-electric-pole 426,64
+centrifuge 429,62 recipe=uranium-processing
+inserter 429,64 S
+inserter 429,60 S
+small-electric-pole 430,60
+small-electric-pole 430,64
+centrifuge 433,62 recipe=uranium-processing
+inserter 433,64 S
+inserter 433,60 S
+small-electric-pole 434,60
+small-electric-pole 434,64
+centrifuge 437,62 recipe=uranium-processing
+inserter 437,64 S
+inserter 437,60 S
+small-electric-pole 438,60
+small-electric-pole 438,64
+centrifuge 441,62 recipe=uranium-processing
+inserter 441,64 S
+inserter 441,60 S
+small-electric-pole 442,60
+small-electric-pole 442,64
+transport-belt 421,59 E
+transport-belt 422,59 E
+transport-belt 423,59 E
+transport-belt 424,59 E
+transport-belt 425,59 E
+transport-belt 426,59 E
+transport-belt 427,59 E
+transport-belt 428,59 E
+transport-belt 429,59 E
+transport-belt 430,59 E
+transport-belt 431,59 E
+transport-belt 432,59 E
+transport-belt 433,59 E
+transport-belt 434,59 E
+transport-belt 435,59 E
+transport-belt 436,59 E
+transport-belt 437,59 E
+transport-belt 438,59 E
+transport-belt 439,59 E
+transport-belt 440,59 E
+transport-belt 441,59 E
+transport-belt 442,59 E
+transport-belt 443,59 E
+transport-belt 444,59 E

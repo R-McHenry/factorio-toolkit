@@ -1,0 +1,37 @@
+fkp 3 kw_chipfeed
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 264,50 E
+e parts/2 transport-belt 265,50 E
+e parts/3 transport-belt 266,50 S
+e parts/4 transport-belt 266,51 S
+e parts/5 transport-belt 266,52 S
+e parts/6 transport-belt 266,53 S
+e parts/7 underground-belt 266,54 S ug=in
+e parts/8 underground-belt 266,56 S ug=out
+e parts/9 transport-belt 266,57 S
+e parts/10 transport-belt 266,58 S
+e parts/11 transport-belt 266,59 S
+e parts/12 transport-belt 266,60 S
+e parts/13 transport-belt 266,61 S
+e parts/14 transport-belt 266,62 S
+e parts/15 transport-belt 266,63 S
+e parts/16 transport-belt 266,64 S
+e parts/17 transport-belt 264,55 E
+e parts/18 transport-belt 265,55 E
+e parts/19 transport-belt 266,55 E
+e parts/20 transport-belt 267,55 S
+e parts/21 transport-belt 267,56 S
+e parts/22 transport-belt 267,57 S
+e parts/23 transport-belt 267,58 S
+e parts/24 transport-belt 267,59 S
+e parts/25 transport-belt 267,60 S
+e parts/26 transport-belt 267,61 S
+e parts/27 transport-belt 267,62 S
+e parts/28 transport-belt 267,63 S
+e parts/29 transport-belt 267,64 S
+e parts/30 underground-belt 266,65 S ug=in
+e parts/31 underground-belt 266,67 S ug=out
+e parts/32 transport-belt 266,68 S
+e parts/33 underground-belt 267,65 S ug=in
+e parts/34 underground-belt 267,67 S ug=out
+e parts/35 transport-belt 267,68 S

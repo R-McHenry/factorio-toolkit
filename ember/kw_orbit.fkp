@@ -1,0 +1,99 @@
+fkp 3 kw_orbit
+inst row module origin 0,0 rot 0 box 0,-2,8,17
+inst row/bench0 module origin 4,3 rot 0 box -1,-1,1,1
+inst row/bench0/m literal origin 4,3 rot 0
+inst row/bench1 module origin 4,7 rot 0 box -1,-1,1,1
+inst row/bench1/m literal origin 4,7 rot 0
+inst row/bench2 module origin 4,11 rot 0 box -1,-1,1,1
+inst row/bench2/m literal origin 4,11 rot 0
+inst row/bench3 module origin 4,15 rot 0 box -1,-1,1,1
+inst row/bench3/m literal origin 4,15 rot 0
+inst row/line literal origin 0,0 rot 0
+net row/science
+net row/usefirst
+net row/usesecond
+net row/usethird
+e row/bench0/m/m assembling-machine-2 4,3 recipe=space-science-pack
+e row/bench1/m/m assembling-machine-2 4,7 recipe=space-science-pack
+e row/bench2/m/m assembling-machine-2 4,11 recipe=space-science-pack
+e row/bench3/m/m assembling-machine-2 4,15 recipe=space-science-pack
+e row/line/1 transport-belt 0,0 S
+e row/line/2 transport-belt 0,1 S
+e row/line/3 transport-belt 0,2 S
+e row/line/4 transport-belt 0,3 S
+e row/line/5 transport-belt 0,4 S
+e row/line/6 transport-belt 0,5 S
+e row/line/7 transport-belt 0,6 S
+e row/line/8 transport-belt 0,7 S
+e row/line/9 transport-belt 0,8 S
+e row/line/10 transport-belt 0,9 S
+e row/line/11 transport-belt 0,10 S
+e row/line/12 transport-belt 0,11 S
+e row/line/13 transport-belt 0,12 S
+e row/line/14 transport-belt 0,13 S
+e row/line/15 transport-belt 0,14 S
+e row/line/16 transport-belt 0,15 S
+e row/line/17 transport-belt 1,0 S
+e row/line/18 transport-belt 1,1 S
+e row/line/19 transport-belt 1,2 S
+e row/line/20 transport-belt 1,3 S
+e row/line/21 transport-belt 1,4 S
+e row/line/22 transport-belt 1,5 S
+e row/line/23 transport-belt 1,6 S
+e row/line/24 transport-belt 1,7 S
+e row/line/25 transport-belt 1,8 S
+e row/line/26 transport-belt 1,9 S
+e row/line/27 transport-belt 1,10 S
+e row/line/28 transport-belt 1,11 S
+e row/line/29 transport-belt 1,12 S
+e row/line/30 transport-belt 1,13 S
+e row/line/31 transport-belt 1,14 S
+e row/line/32 transport-belt 1,15 S
+e row/line/33 transport-belt 7,0 S
+e row/line/34 transport-belt 7,1 S
+e row/line/35 transport-belt 7,2 S
+e row/line/36 transport-belt 7,3 S
+e row/line/37 transport-belt 7,4 S
+e row/line/38 transport-belt 7,5 S
+e row/line/39 transport-belt 7,6 S
+e row/line/40 transport-belt 7,7 S
+e row/line/41 transport-belt 7,8 S
+e row/line/42 transport-belt 7,9 S
+e row/line/43 transport-belt 7,10 S
+e row/line/44 transport-belt 7,11 S
+e row/line/45 transport-belt 7,12 S
+e row/line/46 transport-belt 7,13 S
+e row/line/47 transport-belt 7,14 S
+e row/line/48 transport-belt 7,15 S
+e row/line/49 transport-belt 8,0 S
+e row/line/50 transport-belt 8,1 S
+e row/line/51 transport-belt 8,2 S
+e row/line/52 transport-belt 8,3 S
+e row/line/53 transport-belt 8,4 S
+e row/line/54 transport-belt 8,5 S
+e row/line/55 transport-belt 8,6 S
+e row/line/56 transport-belt 8,7 S
+e row/line/57 transport-belt 8,8 S
+e row/line/58 transport-belt 8,9 S
+e row/line/59 transport-belt 8,10 S
+e row/line/60 transport-belt 8,11 S
+e row/line/61 transport-belt 8,12 S
+e row/line/62 transport-belt 8,13 S
+e row/line/63 transport-belt 8,14 S
+e row/line/64 transport-belt 8,15 S
+e row/line/65 long-handed-inserter 2,2 W
+e row/line/66 inserter 2,3 W
+e row/line/67 long-handed-inserter 6,2 E
+e row/line/68 inserter 6,3 W
+e row/line/69 long-handed-inserter 2,6 W
+e row/line/70 inserter 2,7 W
+e row/line/71 long-handed-inserter 6,6 E
+e row/line/72 inserter 6,7 W
+e row/line/73 long-handed-inserter 2,10 W
+e row/line/74 inserter 2,11 W
+e row/line/75 long-handed-inserter 6,10 E
+e row/line/76 inserter 6,11 W
+e row/line/77 long-handed-inserter 2,14 W
+e row/line/78 inserter 2,15 W
+e row/line/79 long-handed-inserter 6,14 E
+e row/line/80 inserter 6,15 W

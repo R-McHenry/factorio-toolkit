@@ -1,0 +1,137 @@
+transport-belt 266,69 S
+transport-belt 266,70 S
+transport-belt 266,71 S
+transport-belt 266,72 S
+transport-belt 266,73 S
+transport-belt 266,74 S
+transport-belt 266,75 S
+transport-belt 266,76 S
+transport-belt 266,77 S
+transport-belt 266,78 S
+transport-belt 266,79 S
+transport-belt 266,80 S
+transport-belt 266,81 S
+transport-belt 266,82 S
+transport-belt 266,83 S
+transport-belt 266,84 S
+transport-belt 266,85 S
+transport-belt 266,86 S
+transport-belt 266,87 S
+transport-belt 266,88 S
+transport-belt 266,89 S
+transport-belt 266,90 S
+transport-belt 266,91 S
+transport-belt 267,69 S
+transport-belt 267,70 S
+transport-belt 267,71 S
+transport-belt 267,72 S
+transport-belt 267,73 S
+transport-belt 267,74 S
+transport-belt 267,75 S
+transport-belt 267,76 S
+transport-belt 267,77 S
+transport-belt 267,78 S
+transport-belt 267,79 S
+transport-belt 267,80 S
+transport-belt 267,81 S
+transport-belt 267,82 S
+transport-belt 267,83 S
+transport-belt 267,84 S
+transport-belt 267,85 S
+transport-belt 267,86 S
+transport-belt 267,87 S
+transport-belt 267,88 S
+transport-belt 267,89 S
+transport-belt 267,90 S
+transport-belt 267,91 S
+transport-belt 274,72 S
+transport-belt 274,73 S
+transport-belt 274,74 S
+transport-belt 274,75 S
+transport-belt 274,76 S
+transport-belt 274,77 S
+transport-belt 274,78 S
+transport-belt 274,79 S
+transport-belt 274,80 S
+transport-belt 274,81 S
+transport-belt 274,82 S
+transport-belt 274,83 S
+transport-belt 274,84 S
+transport-belt 274,85 S
+transport-belt 274,86 S
+transport-belt 274,87 S
+transport-belt 274,88 S
+transport-belt 274,89 S
+transport-belt 274,90 S
+transport-belt 274,91 S
+transport-belt 274,92 S
+transport-belt 274,93 S
+pipe 273,69
+pipe 273,70
+pipe 273,71
+pipe 273,72
+pipe 273,73
+pipe 273,74
+pipe 273,75
+pipe 273,76
+pipe 273,77
+pipe 273,78
+pipe 273,79
+pipe 273,80
+pipe 273,81
+pipe 273,82
+pipe 273,83
+pipe 273,84
+pipe 273,85
+pipe 273,86
+pipe 273,87
+pipe 273,88
+pipe 273,89
+pipe 273,90
+pipe 273,91
+assembling-machine-2 270,71 E recipe=processing-unit
+pipe 272,71
+fast-inserter 268,71 W
+long-handed-inserter 268,70 W
+long-handed-inserter 272,72 W
+small-electric-pole 268,72
+small-electric-pole 272,70
+assembling-machine-2 270,75 E recipe=processing-unit
+pipe 272,75
+fast-inserter 268,75 W
+long-handed-inserter 268,74 W
+long-handed-inserter 272,76 W
+small-electric-pole 268,76
+small-electric-pole 272,74
+assembling-machine-2 270,79 E recipe=processing-unit
+pipe 272,79
+fast-inserter 268,79 W
+long-handed-inserter 268,78 W
+long-handed-inserter 272,80 W
+small-electric-pole 268,80
+small-electric-pole 272,78
+assembling-machine-2 270,83 E recipe=processing-unit
+pipe 272,83
+fast-inserter 268,83 W
+long-handed-inserter 268,82 W
+long-handed-inserter 272,84 W
+small-electric-pole 268,84
+small-electric-pole 272,82
+assembling-machine-2 270,87 E recipe=processing-unit
+pipe 272,87
+fast-inserter 268,87 W
+long-handed-inserter 268,86 W
+long-handed-inserter 272,88 W
+small-electric-pole 268,88
+small-electric-pole 272,86
+assembling-machine-2 270,91 E recipe=processing-unit
+pipe 272,91
+fast-inserter 268,91 W
+long-handed-inserter 268,90 W
+long-handed-inserter 272,92 W
+small-electric-pole 268,92
+small-electric-pole 272,90
+inserter 274,94 N
+storage-chest 274,95
+small-electric-pole 272,93
+small-electric-pole 276,96

@@ -1,0 +1,35 @@
+transport-belt 264,50 E
+transport-belt 265,50 E
+transport-belt 266,50 S
+transport-belt 266,51 S
+transport-belt 266,52 S
+transport-belt 266,53 S
+underground-belt 266,54 S ug=in
+underground-belt 266,56 S ug=out
+transport-belt 266,57 S
+transport-belt 266,58 S
+transport-belt 266,59 S
+transport-belt 266,60 S
+transport-belt 266,61 S
+transport-belt 266,62 S
+transport-belt 266,63 S
+transport-belt 266,64 S
+transport-belt 264,55 E
+transport-belt 265,55 E
+transport-belt 266,55 E
+transport-belt 267,55 S
+transport-belt 267,56 S
+transport-belt 267,57 S
+transport-belt 267,58 S
+transport-belt 267,59 S
+transport-belt 267,60 S
+transport-belt 267,61 S
+transport-belt 267,62 S
+transport-belt 267,63 S
+transport-belt 267,64 S
+underground-belt 266,65 S ug=in
+underground-belt 266,67 S ug=out
+transport-belt 266,68 S
+underground-belt 267,65 S ug=in
+underground-belt 267,67 S ug=out
+transport-belt 267,68 S

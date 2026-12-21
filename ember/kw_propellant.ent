@@ -1,0 +1,176 @@
+pipe 285,69
+pipe 285,70
+pipe 285,71
+pipe 285,72
+pipe 285,73
+pipe 285,74
+pipe 285,75
+pipe 285,76
+pipe 285,77
+pipe 285,78
+pipe 285,79
+pipe 285,80
+pipe 285,81
+pipe 285,82
+pipe 285,83
+pipe 285,84
+pipe 285,85
+pipe 285,86
+pipe 285,87
+pipe 285,88
+pipe 285,89
+pipe 285,90
+pipe 285,91
+pipe 285,92
+pipe 285,93
+transport-belt 279,71 N
+transport-belt 279,72 N
+transport-belt 279,73 N
+transport-belt 279,74 N
+transport-belt 279,75 N
+transport-belt 279,76 N
+transport-belt 279,77 N
+transport-belt 279,78 N
+transport-belt 279,79 N
+transport-belt 279,80 N
+transport-belt 279,81 N
+transport-belt 279,82 N
+transport-belt 279,83 N
+transport-belt 279,84 N
+transport-belt 279,85 N
+transport-belt 279,86 N
+transport-belt 279,87 N
+transport-belt 279,88 N
+transport-belt 279,89 N
+transport-belt 279,90 N
+transport-belt 279,91 N
+transport-belt 279,92 N
+transport-belt 279,93 N
+transport-belt 278,73 S
+transport-belt 278,74 S
+transport-belt 278,75 S
+transport-belt 278,76 S
+transport-belt 278,77 S
+transport-belt 278,78 S
+transport-belt 278,79 S
+transport-belt 278,80 S
+transport-belt 278,81 S
+transport-belt 278,82 S
+transport-belt 278,83 S
+transport-belt 278,84 S
+transport-belt 278,85 S
+transport-belt 278,86 S
+transport-belt 278,87 S
+transport-belt 278,88 S
+transport-belt 278,89 S
+transport-belt 278,90 S
+transport-belt 278,91 S
+transport-belt 278,92 S
+transport-belt 278,93 S
+assembling-machine-2 282,72 E recipe=rocket-fuel
+pipe 284,72
+fast-inserter 280,72 W
+long-handed-inserter 280,73 E
+small-electric-pole 280,71
+assembling-machine-2 282,76 E recipe=rocket-fuel
+pipe 284,76
+fast-inserter 280,76 W
+long-handed-inserter 280,77 E
+small-electric-pole 280,75
+assembling-machine-2 282,80 E recipe=rocket-fuel
+pipe 284,80
+fast-inserter 280,80 W
+long-handed-inserter 280,81 E
+small-electric-pole 280,79
+assembling-machine-2 282,84 E recipe=rocket-fuel
+pipe 284,84
+fast-inserter 280,84 W
+long-handed-inserter 280,85 E
+small-electric-pole 280,83
+chemical-plant 282,89 E recipe=solid-fuel-from-light-oil
+pipe 284,88
+fast-inserter 280,89 E
+small-electric-pole 280,88
+chemical-plant 282,93 E recipe=solid-fuel-from-light-oil
+pipe 284,92
+fast-inserter 280,93 E
+small-electric-pole 280,92
+inserter 278,94 N
+storage-chest 278,95
+transport-belt 291,71 N
+transport-belt 291,72 N
+transport-belt 291,73 N
+transport-belt 291,74 N
+transport-belt 291,75 N
+transport-belt 291,76 N
+transport-belt 291,77 N
+transport-belt 291,78 N
+transport-belt 291,79 N
+transport-belt 291,80 N
+transport-belt 291,81 N
+transport-belt 291,82 N
+transport-belt 291,83 N
+transport-belt 291,84 N
+transport-belt 291,85 N
+transport-belt 291,86 N
+transport-belt 291,87 N
+transport-belt 291,88 N
+transport-belt 291,89 N
+transport-belt 291,90 N
+transport-belt 291,91 N
+transport-belt 291,92 N
+transport-belt 291,93 N
+transport-belt 292,73 S
+transport-belt 292,74 S
+transport-belt 292,75 S
+transport-belt 292,76 S
+transport-belt 292,77 S
+transport-belt 292,78 S
+transport-belt 292,79 S
+transport-belt 292,80 S
+transport-belt 292,81 S
+transport-belt 292,82 S
+transport-belt 292,83 S
+transport-belt 292,84 S
+transport-belt 292,85 S
+transport-belt 292,86 S
+transport-belt 292,87 S
+transport-belt 292,88 S
+transport-belt 292,89 S
+transport-belt 292,90 S
+transport-belt 292,91 S
+transport-belt 292,92 S
+transport-belt 292,93 S
+assembling-machine-2 288,72 W recipe=rocket-fuel
+pipe 286,72
+fast-inserter 290,72 E
+long-handed-inserter 290,73 W
+small-electric-pole 290,71
+assembling-machine-2 288,76 W recipe=rocket-fuel
+pipe 286,76
+fast-inserter 290,76 E
+long-handed-inserter 290,77 W
+small-electric-pole 290,75
+assembling-machine-2 288,80 W recipe=rocket-fuel
+pipe 286,80
+fast-inserter 290,80 E
+long-handed-inserter 290,81 W
+small-electric-pole 290,79
+assembling-machine-2 288,84 W recipe=rocket-fuel
+pipe 286,84
+fast-inserter 290,84 E
+long-handed-inserter 290,85 W
+small-electric-pole 290,83
+chemical-plant 288,89 W recipe=solid-fuel-from-light-oil
+pipe 286,88
+fast-inserter 290,89 W
+small-electric-pole 290,88
+chemical-plant 288,93 W recipe=solid-fuel-from-light-oil
+pipe 286,92
+fast-inserter 290,93 W
+small-electric-pole 290,92
+inserter 292,94 N
+storage-chest 292,95
+small-electric-pole 285,95
+small-electric-pole 281,95
+small-electric-pole 289,95

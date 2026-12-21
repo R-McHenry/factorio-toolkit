@@ -1,0 +1,13 @@
+fkp 3 kw_cells
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/9 parts/10
+e parts/1 assembling-machine-2 443,56 recipe=uranium-fuel-cell
+e parts/2 inserter 443,58 S
+e parts/3 inserter 445,56 E
+e parts/4 steel-chest 446,56
+e parts/5 inserter 443,54 S
+e parts/6 storage-chest 443,53
+e parts/7 inserter 445,59 W filters='[{"index":1,"name":"uranium-238"}]' use_filters=true
+e parts/8 storage-chest 446,59
+e parts/9 small-electric-pole 445,58
+e parts/10 small-electric-pole 445,54

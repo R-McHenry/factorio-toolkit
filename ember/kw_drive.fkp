@@ -1,0 +1,22 @@
+fkp 3 kw_drive
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter -3,4 filters='[{"index":1,"name":"carbon"}]' use_filters=true
+e parts/2 chemical-plant -3,6 recipe=thruster-fuel
+e parts/3 inserter 0,4 filters='[{"index":1,"name":"ice"}]' use_filters=true
+e parts/4 chemical-plant 0,6 S recipe=ice-melting
+e parts/5 inserter 3,4 filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e parts/6 chemical-plant 3,6 recipe=thruster-oxidizer
+e parts/7 pipe -2,4
+e parts/8 pipe -1,4
+e parts/9 pipe 1,4
+e parts/10 pipe 2,4
+e parts/11 pipe -3,9
+e parts/12 pipe -3,10
+e parts/13 pipe -3,11
+e parts/14 pipe 2,9
+e parts/15 pipe 2,10
+e parts/16 pipe 2,11
+e parts/17 pipe -2,8
+e parts/18 pipe -2,9
+e parts/19 pipe 2,8
+e parts/20 thruster 0,13

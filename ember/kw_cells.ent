@@ -1,0 +1,10 @@
+assembling-machine-2 443,56 recipe=uranium-fuel-cell
+inserter 443,58 S
+inserter 445,56 E
+steel-chest 446,56
+inserter 443,54 S
+storage-chest 443,53
+inserter 445,59 W filters='[{"index":1,"name":"uranium-238"}]' use_filters=true
+storage-chest 446,59
+small-electric-pole 445,58
+small-electric-pole 445,54

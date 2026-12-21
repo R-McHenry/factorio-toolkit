@@ -1,0 +1,88 @@
+fkp 3 kw_isotopes
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/25 parts/26
+w 0 copper parts/25 parts/30
+w 0 copper parts/26 parts/31
+w 0 copper parts/30 parts/35
+w 0 copper parts/31 parts/36
+w 0 copper parts/35 parts/40
+w 0 copper parts/36 parts/41
+w 0 copper parts/40 parts/45
+w 0 copper parts/41 parts/46
+w 0 copper parts/45 parts/50
+w 0 copper parts/46 parts/51
+e parts/1 transport-belt 421,65 W
+e parts/2 transport-belt 422,65 W
+e parts/3 transport-belt 423,65 W
+e parts/4 transport-belt 424,65 W
+e parts/5 transport-belt 425,65 W
+e parts/6 transport-belt 426,65 W
+e parts/7 transport-belt 427,65 W
+e parts/8 transport-belt 428,65 W
+e parts/9 transport-belt 429,65 W
+e parts/10 transport-belt 430,65 W
+e parts/11 transport-belt 431,65 W
+e parts/12 transport-belt 432,65 W
+e parts/13 transport-belt 433,65 W
+e parts/14 transport-belt 434,65 W
+e parts/15 transport-belt 435,65 W
+e parts/16 transport-belt 436,65 W
+e parts/17 transport-belt 437,65 W
+e parts/18 transport-belt 438,65 W
+e parts/19 transport-belt 439,65 W
+e parts/20 transport-belt 440,65 W
+e parts/21 transport-belt 441,65 W
+e parts/22 centrifuge 421,62 recipe=uranium-processing
+e parts/23 inserter 421,64 S
+e parts/24 inserter 421,60 S
+e parts/25 small-electric-pole 422,60
+e parts/26 small-electric-pole 422,64
+e parts/27 centrifuge 425,62 recipe=uranium-processing
+e parts/28 inserter 425,64 S
+e parts/29 inserter 425,60 S
+e parts/30 small-electric-pole 426,60
+e parts/31 small-electric-pole 426,64
+e parts/32 centrifuge 429,62 recipe=uranium-processing
+e parts/33 inserter 429,64 S
+e parts/34 inserter 429,60 S
+e parts/35 small-electric-pole 430,60
+e parts/36 small-electric-pole 430,64
+e parts/37 centrifuge 433,62 recipe=uranium-processing
+e parts/38 inserter 433,64 S
+e parts/39 inserter 433,60 S
+e parts/40 small-electric-pole 434,60
+e parts/41 small-electric-pole 434,64
+e parts/42 centrifuge 437,62 recipe=uranium-processing
+e parts/43 inserter 437,64 S
+e parts/44 inserter 437,60 S
+e parts/45 small-electric-pole 438,60
+e parts/46 small-electric-pole 438,64
+e parts/47 centrifuge 441,62 recipe=uranium-processing
+e parts/48 inserter 441,64 S
+e parts/49 inserter 441,60 S
+e parts/50 small-electric-pole 442,60
+e parts/51 small-electric-pole 442,64
+e parts/52 transport-belt 421,59 E
+e parts/53 transport-belt 422,59 E
+e parts/54 transport-belt 423,59 E
+e parts/55 transport-belt 424,59 E
+e parts/56 transport-belt 425,59 E
+e parts/57 transport-belt 426,59 E
+e parts/58 transport-belt 427,59 E
+e parts/59 transport-belt 428,59 E
+e parts/60 transport-belt 429,59 E
+e parts/61 transport-belt 430,59 E
+e parts/62 transport-belt 431,59 E
+e parts/63 transport-belt 432,59 E
+e parts/64 transport-belt 433,59 E
+e parts/65 transport-belt 434,59 E
+e parts/66 transport-belt 435,59 E
+e parts/67 transport-belt 436,59 E
+e parts/68 transport-belt 437,59 E
+e parts/69 transport-belt 438,59 E
+e parts/70 transport-belt 439,59 E
+e parts/71 transport-belt 440,59 E
+e parts/72 transport-belt 441,59 E
+e parts/73 transport-belt 442,59 E
+e parts/74 transport-belt 443,59 E
+e parts/75 transport-belt 444,59 E

@@ -1,0 +1,152 @@
+fkp 3 kw_processors
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/97 parts/104
+w 0 copper parts/98 parts/105
+w 0 copper parts/104 parts/111
+w 0 copper parts/105 parts/112
+w 0 copper parts/111 parts/118
+w 0 copper parts/112 parts/119
+w 0 copper parts/118 parts/125
+w 0 copper parts/119 parts/126
+w 0 copper parts/125 parts/132
+w 0 copper parts/126 parts/133
+w 0 copper parts/132 parts/136
+w 0 copper parts/133 parts/136
+w 0 copper parts/136 parts/137
+e parts/1 transport-belt 266,69 S
+e parts/2 transport-belt 266,70 S
+e parts/3 transport-belt 266,71 S
+e parts/4 transport-belt 266,72 S
+e parts/5 transport-belt 266,73 S
+e parts/6 transport-belt 266,74 S
+e parts/7 transport-belt 266,75 S
+e parts/8 transport-belt 266,76 S
+e parts/9 transport-belt 266,77 S
+e parts/10 transport-belt 266,78 S
+e parts/11 transport-belt 266,79 S
+e parts/12 transport-belt 266,80 S
+e parts/13 transport-belt 266,81 S
+e parts/14 transport-belt 266,82 S
+e parts/15 transport-belt 266,83 S
+e parts/16 transport-belt 266,84 S
+e parts/17 transport-belt 266,85 S
+e parts/18 transport-belt 266,86 S
+e parts/19 transport-belt 266,87 S
+e parts/20 transport-belt 266,88 S
+e parts/21 transport-belt 266,89 S
+e parts/22 transport-belt 266,90 S
+e parts/23 transport-belt 266,91 S
+e parts/24 transport-belt 267,69 S
+e parts/25 transport-belt 267,70 S
+e parts/26 transport-belt 267,71 S
+e parts/27 transport-belt 267,72 S
+e parts/28 transport-belt 267,73 S
+e parts/29 transport-belt 267,74 S
+e parts/30 transport-belt 267,75 S
+e parts/31 transport-belt 267,76 S
+e parts/32 transport-belt 267,77 S
+e parts/33 transport-belt 267,78 S
+e parts/34 transport-belt 267,79 S
+e parts/35 transport-belt 267,80 S
+e parts/36 transport-belt 267,81 S
+e parts/37 transport-belt 267,82 S
+e parts/38 transport-belt 267,83 S
+e parts/39 transport-belt 267,84 S
+e parts/40 transport-belt 267,85 S
+e parts/41 transport-belt 267,86 S
+e parts/42 transport-belt 267,87 S
+e parts/43 transport-belt 267,88 S
+e parts/44 transport-belt 267,89 S
+e parts/45 transport-belt 267,90 S
+e parts/46 transport-belt 267,91 S
+e parts/47 transport-belt 274,72 S
+e parts/48 transport-belt 274,73 S
+e parts/49 transport-belt 274,74 S
+e parts/50 transport-belt 274,75 S
+e parts/51 transport-belt 274,76 S
+e parts/52 transport-belt 274,77 S
+e parts/53 transport-belt 274,78 S
+e parts/54 transport-belt 274,79 S
+e parts/55 transport-belt 274,80 S
+e parts/56 transport-belt 274,81 S
+e parts/57 transport-belt 274,82 S
+e parts/58 transport-belt 274,83 S
+e parts/59 transport-belt 274,84 S
+e parts/60 transport-belt 274,85 S
+e parts/61 transport-belt 274,86 S
+e parts/62 transport-belt 274,87 S
+e parts/63 transport-belt 274,88 S
+e parts/64 transport-belt 274,89 S
+e parts/65 transport-belt 274,90 S
+e parts/66 transport-belt 274,91 S
+e parts/67 transport-belt 274,92 S
+e parts/68 transport-belt 274,93 S
+e parts/69 pipe 273,69
+e parts/70 pipe 273,70
+e parts/71 pipe 273,71
+e parts/72 pipe 273,72
+e parts/73 pipe 273,73
+e parts/74 pipe 273,74
+e parts/75 pipe 273,75
+e parts/76 pipe 273,76
+e parts/77 pipe 273,77
+e parts/78 pipe 273,78
+e parts/79 pipe 273,79
+e parts/80 pipe 273,80
+e parts/81 pipe 273,81
+e parts/82 pipe 273,82
+e parts/83 pipe 273,83
+e parts/84 pipe 273,84
+e parts/85 pipe 273,85
+e parts/86 pipe 273,86
+e parts/87 pipe 273,87
+e parts/88 pipe 273,88
+e parts/89 pipe 273,89
+e parts/90 pipe 273,90
+e parts/91 pipe 273,91
+e parts/92 assembling-machine-2 270,71 E recipe=processing-unit
+e parts/93 pipe 272,71
+e parts/94 fast-inserter 268,71 W
+e parts/95 long-handed-inserter 268,70 W
+e parts/96 long-handed-inserter 272,72 W
+e parts/97 small-electric-pole 268,72
+e parts/98 small-electric-pole 272,70
+e parts/99 assembling-machine-2 270,75 E recipe=processing-unit
+e parts/100 pipe 272,75
+e parts/101 fast-inserter 268,75 W
+e parts/102 long-handed-inserter 268,74 W
+e parts/103 long-handed-inserter 272,76 W
+e parts/104 small-electric-pole 268,76
+e parts/105 small-electric-pole 272,74
+e parts/106 assembling-machine-2 270,79 E recipe=processing-unit
+e parts/107 pipe 272,79
+e parts/108 fast-inserter 268,79 W
+e parts/109 long-handed-inserter 268,78 W
+e parts/110 long-handed-inserter 272,80 W
+e parts/111 small-electric-pole 268,80
+e parts/112 small-electric-pole 272,78
+e parts/113 assembling-machine-2 270,83 E recipe=processing-unit
+e parts/114 pipe 272,83
+e parts/115 fast-inserter 268,83 W
+e parts/116 long-handed-inserter 268,82 W
+e parts/117 long-handed-inserter 272,84 W
+e parts/118 small-electric-pole 268,84
+e parts/119 small-electric-pole 272,82
+e parts/120 assembling-machine-2 270,87 E recipe=processing-unit
+e parts/121 pipe 272,87
+e parts/122 fast-inserter 268,87 W
+e parts/123 long-handed-inserter 268,86 W
+e parts/124 long-handed-inserter 272,88 W
+e parts/125 small-electric-pole 268,88
+e parts/126 small-electric-pole 272,86
+e parts/127 assembling-machine-2 270,91 E recipe=processing-unit
+e parts/128 pipe 272,91
+e parts/129 fast-inserter 268,91 W
+e parts/130 long-handed-inserter 268,90 W
+e parts/131 long-handed-inserter 272,92 W
+e parts/132 small-electric-pole 268,92
+e parts/133 small-electric-pole 272,90
+e parts/134 inserter 274,94
+e parts/135 storage-chest 274,95
+e parts/136 small-electric-pole 272,93
+e parts/137 small-electric-pole 276,96

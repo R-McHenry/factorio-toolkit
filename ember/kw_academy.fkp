@@ -1,0 +1,26 @@
+fkp 3 kw_academy
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/5
+w 0 copper parts/3 parts/6
+w 0 copper parts/4 parts/5
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+w 0 copper parts/7 parts/10
+w 0 copper parts/8 parts/9
+w 0 copper parts/10 parts/11
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/13
+e parts/1 roboport 135,129
+e parts/2 small-electric-pole 143,105
+e parts/3 small-electric-pole 143,110
+e parts/4 small-electric-pole 146,115
+e parts/5 small-electric-pole 146,111
+e parts/6 small-electric-pole 141,111
+e parts/7 small-electric-pole 135,111
+e parts/8 small-electric-pole 129,111
+e parts/9 small-electric-pole 123,111
+e parts/10 small-electric-pole 133,116
+e parts/11 small-electric-pole 133,122
+e parts/12 small-electric-pole 133,126
+e parts/13 small-electric-pole 133,132

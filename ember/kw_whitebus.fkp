@@ -1,0 +1,42 @@
+fkp 3 kw_whitebus
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter -4,4 filters='[{"index":1,"name":"ice"}]' use_filters=true
+e parts/2 transport-belt -4,5 S
+e parts/3 inserter -3,4 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e parts/4 transport-belt -3,5 S
+e parts/5 inserter 3,4 filters='[{"index":1,"name":"carbon"}]' use_filters=true
+e parts/6 transport-belt 3,5 E
+e parts/7 transport-belt 4,5 S
+e parts/8 transport-belt 3,22 S
+e parts/9 transport-belt -5,23 W
+e parts/10 transport-belt -4,23 W
+e parts/11 transport-belt -3,23 W
+e parts/12 transport-belt -2,23 W
+e parts/13 transport-belt -1,23 W
+e parts/14 transport-belt 0,23 W
+e parts/15 transport-belt 1,23 W
+e parts/16 transport-belt 2,23 W
+e parts/17 transport-belt 3,23 W
+e parts/18 transport-belt -6,2
+e parts/19 transport-belt -6,3
+e parts/20 transport-belt -6,4
+e parts/21 transport-belt -6,5
+e parts/22 transport-belt -6,6
+e parts/23 transport-belt -6,7
+e parts/24 transport-belt -6,8
+e parts/25 transport-belt -6,9
+e parts/26 transport-belt -6,10
+e parts/27 transport-belt -6,11
+e parts/28 transport-belt -6,12
+e parts/29 transport-belt -6,13
+e parts/30 transport-belt -6,14
+e parts/31 transport-belt -6,15
+e parts/32 transport-belt -6,16
+e parts/33 transport-belt -6,17
+e parts/34 transport-belt -6,18
+e parts/35 transport-belt -6,19
+e parts/36 transport-belt -6,20
+e parts/37 transport-belt -6,21
+e parts/38 transport-belt -6,22
+e parts/39 transport-belt -6,23
+e parts/40 inserter -5,2 W filters='[{"index":1,"name":"space-science-pack"}]' use_filters=true

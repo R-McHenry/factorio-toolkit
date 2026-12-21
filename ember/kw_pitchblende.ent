@@ -1,0 +1,142 @@
+electric-mining-drill 422,102 S
+electric-mining-drill 422,106 N
+electric-mining-drill 422,110 S
+electric-mining-drill 422,114 N
+electric-mining-drill 425,102 S
+electric-mining-drill 425,106 N
+electric-mining-drill 425,110 S
+electric-mining-drill 425,114 N
+electric-mining-drill 428,102 S
+electric-mining-drill 428,106 N
+electric-mining-drill 428,110 S
+electric-mining-drill 428,114 N
+electric-mining-drill 431,102 S
+electric-mining-drill 431,106 N
+electric-mining-drill 431,110 S
+electric-mining-drill 431,114 N
+electric-mining-drill 434,102 S
+electric-mining-drill 434,106 N
+electric-mining-drill 434,110 S
+electric-mining-drill 434,114 N
+transport-belt 422,112 E
+transport-belt 423,112 E
+transport-belt 424,112 E
+transport-belt 425,112 E
+transport-belt 426,112 E
+transport-belt 427,112 E
+transport-belt 428,112 E
+transport-belt 429,112 E
+transport-belt 430,112 E
+transport-belt 431,112 E
+transport-belt 432,112 E
+transport-belt 433,112 E
+transport-belt 434,112 E
+transport-belt 435,112 E
+transport-belt 436,112 E
+transport-belt 437,112 E
+transport-belt 438,112 E
+transport-belt 439,112 E
+transport-belt 440,112 E
+transport-belt 441,105 N
+transport-belt 441,106 N
+transport-belt 441,107 N
+transport-belt 441,108 N
+transport-belt 441,109 N
+transport-belt 441,110 N
+transport-belt 441,111 N
+transport-belt 441,112 N
+transport-belt 422,104 E
+transport-belt 423,104 E
+transport-belt 424,104 E
+transport-belt 425,104 E
+transport-belt 426,104 E
+transport-belt 427,104 E
+transport-belt 428,104 E
+transport-belt 429,104 E
+transport-belt 430,104 E
+transport-belt 431,104 E
+transport-belt 432,104 E
+transport-belt 433,104 E
+transport-belt 434,104 E
+transport-belt 435,104 E
+transport-belt 436,104 E
+transport-belt 437,104 E
+transport-belt 438,104 E
+transport-belt 439,104 E
+transport-belt 440,104 E
+transport-belt 441,66 N
+transport-belt 441,67 N
+transport-belt 441,68 N
+transport-belt 441,69 N
+transport-belt 441,70 N
+transport-belt 441,71 N
+transport-belt 441,72 N
+transport-belt 441,73 N
+transport-belt 441,74 N
+transport-belt 441,75 N
+transport-belt 441,76 N
+transport-belt 441,77 N
+transport-belt 441,78 N
+transport-belt 441,79 N
+transport-belt 441,80 N
+transport-belt 441,81 N
+transport-belt 441,82 N
+transport-belt 441,83 N
+transport-belt 441,84 N
+transport-belt 441,85 N
+transport-belt 441,86 N
+transport-belt 441,87 N
+transport-belt 441,88 N
+transport-belt 441,89 N
+transport-belt 441,90 N
+transport-belt 441,91 N
+transport-belt 441,92 N
+transport-belt 441,93 N
+transport-belt 441,94 N
+transport-belt 441,95 N
+transport-belt 441,96 N
+transport-belt 441,97 N
+transport-belt 441,98 N
+transport-belt 441,99 N
+transport-belt 441,100 N
+transport-belt 441,101 N
+transport-belt 441,102 N
+transport-belt 441,103 N
+transport-belt 441,104 N
+pipe 417,102
+pipe 418,102
+pipe 419,102
+pipe 420,102
+pipe 417,106
+pipe 418,106
+pipe 419,106
+pipe 420,106
+pipe 417,110
+pipe 418,110
+pipe 419,110
+pipe 420,110
+pipe 417,114
+pipe 418,114
+pipe 419,114
+pipe 420,114
+pipe 417,103
+pipe 417,104
+pipe 417,105
+pipe 417,107
+pipe 417,108
+pipe 417,109
+pipe 417,111
+pipe 417,112
+pipe 417,113
+assembling-machine-2 413,99 recipe=empty-sulfuric-acid-barrel
+steel-chest 410,99
+inserter 411,99 W
+inserter 415,99 W
+storage-chest 416,99
+pipe 413,101
+pipe 414,101
+pipe 415,101
+pipe 416,101
+pipe 417,101
+pipe 416,104
+storage-tank 414,103

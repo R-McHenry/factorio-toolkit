@@ -2,6 +2,12 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Frontier and flight
+
+[2h11m50s field inspection](Kilnway-frontier.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
+
+The latest four-minute comparison is **kw_defend132**. At 2h12 explosives was 55% researched. The swarm had installed all 44 steel furnaces, 672 trunk entities and 600 shop entities. The ore supply is still missing. Do not project lab rates onto the save. The plan has been restored to a 135-minute inspection horizon. Extend that line to observe later work.
+
 ## Early construction from steady50_ninety
 
 [Field inspection at 1h51m55s](Kilnway-build.svg) · [Bus](Kilnway-spine.svg) · [South mall](Kilnway-mall.svg)

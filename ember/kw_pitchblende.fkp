@@ -1,0 +1,144 @@
+fkp 3 kw_pitchblende
+inst parts literal origin 0,0 rot 0
+e parts/1 electric-mining-drill 422,102 S
+e parts/2 electric-mining-drill 422,106
+e parts/3 electric-mining-drill 422,110 S
+e parts/4 electric-mining-drill 422,114
+e parts/5 electric-mining-drill 425,102 S
+e parts/6 electric-mining-drill 425,106
+e parts/7 electric-mining-drill 425,110 S
+e parts/8 electric-mining-drill 425,114
+e parts/9 electric-mining-drill 428,102 S
+e parts/10 electric-mining-drill 428,106
+e parts/11 electric-mining-drill 428,110 S
+e parts/12 electric-mining-drill 428,114
+e parts/13 electric-mining-drill 431,102 S
+e parts/14 electric-mining-drill 431,106
+e parts/15 electric-mining-drill 431,110 S
+e parts/16 electric-mining-drill 431,114
+e parts/17 electric-mining-drill 434,102 S
+e parts/18 electric-mining-drill 434,106
+e parts/19 electric-mining-drill 434,110 S
+e parts/20 electric-mining-drill 434,114
+e parts/21 transport-belt 422,112 E
+e parts/22 transport-belt 423,112 E
+e parts/23 transport-belt 424,112 E
+e parts/24 transport-belt 425,112 E
+e parts/25 transport-belt 426,112 E
+e parts/26 transport-belt 427,112 E
+e parts/27 transport-belt 428,112 E
+e parts/28 transport-belt 429,112 E
+e parts/29 transport-belt 430,112 E
+e parts/30 transport-belt 431,112 E
+e parts/31 transport-belt 432,112 E
+e parts/32 transport-belt 433,112 E
+e parts/33 transport-belt 434,112 E
+e parts/34 transport-belt 435,112 E
+e parts/35 transport-belt 436,112 E
+e parts/36 transport-belt 437,112 E
+e parts/37 transport-belt 438,112 E
+e parts/38 transport-belt 439,112 E
+e parts/39 transport-belt 440,112 E
+e parts/40 transport-belt 441,105
+e parts/41 transport-belt 441,106
+e parts/42 transport-belt 441,107
+e parts/43 transport-belt 441,108
+e parts/44 transport-belt 441,109
+e parts/45 transport-belt 441,110
+e parts/46 transport-belt 441,111
+e parts/47 transport-belt 441,112
+e parts/48 transport-belt 422,104 E
+e parts/49 transport-belt 423,104 E
+e parts/50 transport-belt 424,104 E
+e parts/51 transport-belt 425,104 E
+e parts/52 transport-belt 426,104 E
+e parts/53 transport-belt 427,104 E
+e parts/54 transport-belt 428,104 E
+e parts/55 transport-belt 429,104 E
+e parts/56 transport-belt 430,104 E
+e parts/57 transport-belt 431,104 E
+e parts/58 transport-belt 432,104 E
+e parts/59 transport-belt 433,104 E
+e parts/60 transport-belt 434,104 E
+e parts/61 transport-belt 435,104 E
+e parts/62 transport-belt 436,104 E
+e parts/63 transport-belt 437,104 E
+e parts/64 transport-belt 438,104 E
+e parts/65 transport-belt 439,104 E
+e parts/66 transport-belt 440,104 E
+e parts/67 transport-belt 441,66
+e parts/68 transport-belt 441,67
+e parts/69 transport-belt 441,68
+e parts/70 transport-belt 441,69
+e parts/71 transport-belt 441,70
+e parts/72 transport-belt 441,71
+e parts/73 transport-belt 441,72
+e parts/74 transport-belt 441,73
+e parts/75 transport-belt 441,74
+e parts/76 transport-belt 441,75
+e parts/77 transport-belt 441,76
+e parts/78 transport-belt 441,77
+e parts/79 transport-belt 441,78
+e parts/80 transport-belt 441,79
+e parts/81 transport-belt 441,80
+e parts/82 transport-belt 441,81
+e parts/83 transport-belt 441,82
+e parts/84 transport-belt 441,83
+e parts/85 transport-belt 441,84
+e parts/86 transport-belt 441,85
+e parts/87 transport-belt 441,86
+e parts/88 transport-belt 441,87
+e parts/89 transport-belt 441,88
+e parts/90 transport-belt 441,89
+e parts/91 transport-belt 441,90
+e parts/92 transport-belt 441,91
+e parts/93 transport-belt 441,92
+e parts/94 transport-belt 441,93
+e parts/95 transport-belt 441,94
+e parts/96 transport-belt 441,95
+e parts/97 transport-belt 441,96
+e parts/98 transport-belt 441,97
+e parts/99 transport-belt 441,98
+e parts/100 transport-belt 441,99
+e parts/101 transport-belt 441,100
+e parts/102 transport-belt 441,101
+e parts/103 transport-belt 441,102
+e parts/104 transport-belt 441,103
+e parts/105 transport-belt 441,104
+e parts/106 pipe 417,102
+e parts/107 pipe 418,102
+e parts/108 pipe 419,102
+e parts/109 pipe 420,102
+e parts/110 pipe 417,106
+e parts/111 pipe 418,106
+e parts/112 pipe 419,106
+e parts/113 pipe 420,106
+e parts/114 pipe 417,110
+e parts/115 pipe 418,110
+e parts/116 pipe 419,110
+e parts/117 pipe 420,110
+e parts/118 pipe 417,114
+e parts/119 pipe 418,114
+e parts/120 pipe 419,114
+e parts/121 pipe 420,114
+e parts/122 pipe 417,103
+e parts/123 pipe 417,104
+e parts/124 pipe 417,105
+e parts/125 pipe 417,107
+e parts/126 pipe 417,108
+e parts/127 pipe 417,109
+e parts/128 pipe 417,111
+e parts/129 pipe 417,112
+e parts/130 pipe 417,113
+e parts/131 assembling-machine-2 413,99 recipe=empty-sulfuric-acid-barrel
+e parts/132 steel-chest 410,99
+e parts/133 inserter 411,99 W
+e parts/134 inserter 415,99 W
+e parts/135 storage-chest 416,99
+e parts/136 pipe 413,101
+e parts/137 pipe 414,101
+e parts/138 pipe 415,101
+e parts/139 pipe 416,101
+e parts/140 pipe 417,101
+e parts/141 pipe 416,104
+e parts/142 storage-tank 414,103

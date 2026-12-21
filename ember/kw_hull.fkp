@@ -1,0 +1,108 @@
+fkp 3 kw_hull
+inst parts literal origin 0,0 rot 0
+e parts/1 asteroid-collector -3,-11
+e parts/2 inserter -3,-9 filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e parts/3 crusher -3,-7 recipe=oxide-asteroid-crushing
+e parts/4 inserter -3,-5
+e parts/5 asteroid-collector 0,-11
+e parts/6 inserter 0,-9 filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
+e parts/7 crusher 0,-7 recipe=metallic-asteroid-crushing
+e parts/8 inserter 0,-5
+e parts/9 asteroid-collector 3,-11
+e parts/10 inserter 3,-9 filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+e parts/11 crusher 3,-7 recipe=carbonic-asteroid-crushing
+e parts/12 inserter 3,-5
+e parts/13 electric-furnace -7,-1
+e parts/14 inserter -5,-2 E filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e parts/15 inserter -5,-1 W
+e parts/16 electric-furnace 6,-1
+e parts/17 inserter 4,-2 W filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e parts/18 inserter 4,-1 E
+e parts/19 assembling-machine-2 6,2 recipe=firearm-magazine
+e parts/20 inserter 4,1 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e parts/21 inserter 4,2 E
+e parts/22 inserter -5,-3 E filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e parts/23 inserter 4,-3 W filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+e parts/24 transport-belt -10,-3 W
+e parts/25 transport-belt -9,-3 W
+e parts/26 transport-belt -8,-3 W
+e parts/27 transport-belt -7,-3 W
+e parts/28 transport-belt -6,-3 W
+e parts/29 transport-belt 5,-3 E
+e parts/30 transport-belt 6,-3 E
+e parts/31 transport-belt 7,-3 E
+e parts/32 transport-belt 8,-3 E
+e parts/33 transport-belt 9,-3 E
+e parts/34 transport-belt -11,-11
+e parts/35 transport-belt -11,-10
+e parts/36 transport-belt -11,-9
+e parts/37 transport-belt -11,-8
+e parts/38 transport-belt -11,-7
+e parts/39 transport-belt -11,-6
+e parts/40 transport-belt -11,-5
+e parts/41 transport-belt -11,-4
+e parts/42 transport-belt -11,-3
+e parts/43 inserter -12,-11 E
+e parts/44 inserter -10,-11 W
+e parts/45 gun-turret -13,-11
+e parts/46 gun-turret -8,-11
+e parts/47 inserter -12,-8 E
+e parts/48 inserter -10,-8 W
+e parts/49 gun-turret -13,-8
+e parts/50 gun-turret -8,-8
+e parts/51 inserter -12,-5 E
+e parts/52 inserter -10,-5 W
+e parts/53 gun-turret -13,-5
+e parts/54 gun-turret -8,-5
+e parts/55 transport-belt 10,-11
+e parts/56 transport-belt 10,-10
+e parts/57 transport-belt 10,-9
+e parts/58 transport-belt 10,-8
+e parts/59 transport-belt 10,-7
+e parts/60 transport-belt 10,-6
+e parts/61 transport-belt 10,-5
+e parts/62 transport-belt 10,-4
+e parts/63 transport-belt 10,-3
+e parts/64 inserter 9,-11 E
+e parts/65 inserter 11,-11 W
+e parts/66 gun-turret 8,-11
+e parts/67 gun-turret 13,-11
+e parts/68 inserter 9,-8 E
+e parts/69 inserter 11,-8 W
+e parts/70 gun-turret 8,-8
+e parts/71 gun-turret 13,-8
+e parts/72 inserter 9,-5 E
+e parts/73 inserter 11,-5 W
+e parts/74 gun-turret 8,-5
+e parts/75 gun-turret 13,-5
+e parts/76 solar-panel -11,2
+e parts/77 solar-panel -11,5
+e parts/78 solar-panel -11,8
+e parts/79 solar-panel -11,11
+e parts/80 solar-panel -11,14
+e parts/81 solar-panel -11,17
+e parts/82 solar-panel -11,20
+e parts/83 solar-panel -8,2
+e parts/84 solar-panel -8,5
+e parts/85 solar-panel -8,8
+e parts/86 solar-panel -8,11
+e parts/87 solar-panel -8,14
+e parts/88 solar-panel -8,17
+e parts/89 solar-panel -8,20
+e parts/90 solar-panel 9,2
+e parts/91 solar-panel 9,5
+e parts/92 solar-panel 9,8
+e parts/93 solar-panel 9,11
+e parts/94 solar-panel 9,14
+e parts/95 solar-panel 9,17
+e parts/96 solar-panel 9,20
+e parts/97 solar-panel 12,2
+e parts/98 solar-panel 12,5
+e parts/99 solar-panel 12,8
+e parts/100 solar-panel 12,11
+e parts/101 solar-panel 12,14
+e parts/102 solar-panel 12,17
+e parts/103 solar-panel 12,20
+e parts/104 solar-panel -11,-1
+e parts/105 solar-panel 9,-1
+e parts/106 solar-panel 12,-1

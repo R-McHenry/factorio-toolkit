@@ -1,0 +1,332 @@
+fkp 3 lab_kw_ore
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+w 0 copper parts/8 parts/9
+w 0 copper parts/9 parts/10
+w 0 copper parts/10 parts/11
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/13
+w 0 copper parts/13 parts/14
+w 0 copper parts/14 parts/15
+w 0 copper parts/15 parts/16
+w 0 copper parts/16 parts/17
+w 0 copper parts/17 parts/18
+w 0 copper parts/18 parts/19
+w 0 copper parts/19 parts/20
+w 0 copper parts/20 parts/21
+w 0 copper parts/21 parts/22
+w 0 copper parts/22 parts/25
+w 0 copper parts/22 parts/214
+w 0 copper parts/25 parts/26
+w 0 copper parts/26 parts/27
+w 0 copper parts/27 parts/28
+w 0 copper parts/28 parts/29
+w 0 copper parts/29 parts/30
+w 0 copper parts/29 parts/33
+w 0 copper parts/30 parts/31
+w 0 copper parts/30 parts/35
+w 0 copper parts/31 parts/32
+w 0 copper parts/31 parts/36
+w 0 copper parts/32 parts/37
+w 0 copper parts/33 parts/34
+w 0 copper parts/35 parts/38
+w 0 copper parts/36 parts/39
+w 0 copper parts/37 parts/40
+w 0 copper parts/38 parts/41
+w 0 copper parts/39 parts/42
+w 0 copper parts/40 parts/43
+w 0 copper parts/41 parts/44
+w 0 copper parts/42 parts/45
+w 0 copper parts/43 parts/46
+w 0 copper parts/213 parts/214
+w 0 copper parts/213 parts/218
+w 0 copper parts/214 parts/219
+w 0 copper parts/218 parts/223
+w 0 copper parts/219 parts/224
+w 0 copper parts/223 parts/228
+w 0 copper parts/224 parts/229
+w 0 copper parts/228 parts/233
+w 0 copper parts/229 parts/234
+w 0 copper parts/233 parts/238
+w 0 copper parts/234 parts/239
+w 0 copper parts/238 parts/272
+w 0 copper parts/272 parts/273
+e parts/1 small-electric-pole 354,125
+e parts/2 small-electric-pole 360,125
+e parts/3 small-electric-pole 366,125
+e parts/4 small-electric-pole 372,125
+e parts/5 small-electric-pole 378,125
+e parts/6 small-electric-pole 378,119
+e parts/7 small-electric-pole 378,113
+e parts/8 small-electric-pole 378,107
+e parts/9 small-electric-pole 378,101
+e parts/10 small-electric-pole 378,95
+e parts/11 small-electric-pole 378,89
+e parts/12 small-electric-pole 378,83
+e parts/13 small-electric-pole 378,77
+e parts/14 small-electric-pole 378,71
+e parts/15 small-electric-pole 378,65
+e parts/16 small-electric-pole 384,65
+e parts/17 small-electric-pole 390,65
+e parts/18 small-electric-pole 396,65
+e parts/19 small-electric-pole 402,65
+e parts/20 small-electric-pole 408,65
+e parts/21 small-electric-pole 414,65
+e parts/22 small-electric-pole 420,65
+e parts/23 roboport 381,87
+e parts/24 roboport 423,78
+e parts/25 small-electric-pole 420,71
+e parts/26 small-electric-pole 420,77
+e parts/27 small-electric-pole 420,83
+e parts/28 small-electric-pole 420,89
+e parts/29 small-electric-pole 420,95
+e parts/30 small-electric-pole 420,101
+e parts/31 small-electric-pole 420,107
+e parts/32 small-electric-pole 420,113
+e parts/33 small-electric-pole 415,97
+e parts/34 small-electric-pole 411,97
+e parts/35 small-electric-pole 424,100
+e parts/36 small-electric-pole 424,108
+e parts/37 small-electric-pole 424,116
+e parts/38 small-electric-pole 428,100
+e parts/39 small-electric-pole 428,108
+e parts/40 small-electric-pole 428,116
+e parts/41 small-electric-pole 432,100
+e parts/42 small-electric-pole 432,108
+e parts/43 small-electric-pole 432,116
+e parts/44 small-electric-pole 436,100
+e parts/45 small-electric-pole 436,108
+e parts/46 small-electric-pole 436,116
+e parts/47 electric-mining-drill 422,102 S
+e parts/48 electric-mining-drill 422,106
+e parts/49 electric-mining-drill 422,110 S
+e parts/50 electric-mining-drill 422,114
+e parts/51 electric-mining-drill 425,102 S
+e parts/52 electric-mining-drill 425,106
+e parts/53 electric-mining-drill 425,110 S
+e parts/54 electric-mining-drill 425,114
+e parts/55 electric-mining-drill 428,102 S
+e parts/56 electric-mining-drill 428,106
+e parts/57 electric-mining-drill 428,110 S
+e parts/58 electric-mining-drill 428,114
+e parts/59 electric-mining-drill 431,102 S
+e parts/60 electric-mining-drill 431,106
+e parts/61 electric-mining-drill 431,110 S
+e parts/62 electric-mining-drill 431,114
+e parts/63 electric-mining-drill 434,102 S
+e parts/64 electric-mining-drill 434,106
+e parts/65 electric-mining-drill 434,110 S
+e parts/66 electric-mining-drill 434,114
+e parts/67 transport-belt 422,112 E
+e parts/68 transport-belt 423,112 E
+e parts/69 transport-belt 424,112 E
+e parts/70 transport-belt 425,112 E
+e parts/71 transport-belt 426,112 E
+e parts/72 transport-belt 427,112 E
+e parts/73 transport-belt 428,112 E
+e parts/74 transport-belt 429,112 E
+e parts/75 transport-belt 430,112 E
+e parts/76 transport-belt 431,112 E
+e parts/77 transport-belt 432,112 E
+e parts/78 transport-belt 433,112 E
+e parts/79 transport-belt 434,112 E
+e parts/80 transport-belt 435,112 E
+e parts/81 transport-belt 436,112 E
+e parts/82 transport-belt 437,112 E
+e parts/83 transport-belt 438,112 E
+e parts/84 transport-belt 439,112 E
+e parts/85 transport-belt 440,112 E
+e parts/86 transport-belt 441,105
+e parts/87 transport-belt 441,106
+e parts/88 transport-belt 441,107
+e parts/89 transport-belt 441,108
+e parts/90 transport-belt 441,109
+e parts/91 transport-belt 441,110
+e parts/92 transport-belt 441,111
+e parts/93 transport-belt 441,112
+e parts/94 transport-belt 422,104 E
+e parts/95 transport-belt 423,104 E
+e parts/96 transport-belt 424,104 E
+e parts/97 transport-belt 425,104 E
+e parts/98 transport-belt 426,104 E
+e parts/99 transport-belt 427,104 E
+e parts/100 transport-belt 428,104 E
+e parts/101 transport-belt 429,104 E
+e parts/102 transport-belt 430,104 E
+e parts/103 transport-belt 431,104 E
+e parts/104 transport-belt 432,104 E
+e parts/105 transport-belt 433,104 E
+e parts/106 transport-belt 434,104 E
+e parts/107 transport-belt 435,104 E
+e parts/108 transport-belt 436,104 E
+e parts/109 transport-belt 437,104 E
+e parts/110 transport-belt 438,104 E
+e parts/111 transport-belt 439,104 E
+e parts/112 transport-belt 440,104 E
+e parts/113 transport-belt 441,66
+e parts/114 transport-belt 441,67
+e parts/115 transport-belt 441,68
+e parts/116 transport-belt 441,69
+e parts/117 transport-belt 441,70
+e parts/118 transport-belt 441,71
+e parts/119 transport-belt 441,72
+e parts/120 transport-belt 441,73
+e parts/121 transport-belt 441,74
+e parts/122 transport-belt 441,75
+e parts/123 transport-belt 441,76
+e parts/124 transport-belt 441,77
+e parts/125 transport-belt 441,78
+e parts/126 transport-belt 441,79
+e parts/127 transport-belt 441,80
+e parts/128 transport-belt 441,81
+e parts/129 transport-belt 441,82
+e parts/130 transport-belt 441,83
+e parts/131 transport-belt 441,84
+e parts/132 transport-belt 441,85
+e parts/133 transport-belt 441,86
+e parts/134 transport-belt 441,87
+e parts/135 transport-belt 441,88
+e parts/136 transport-belt 441,89
+e parts/137 transport-belt 441,90
+e parts/138 transport-belt 441,91
+e parts/139 transport-belt 441,92
+e parts/140 transport-belt 441,93
+e parts/141 transport-belt 441,94
+e parts/142 transport-belt 441,95
+e parts/143 transport-belt 441,96
+e parts/144 transport-belt 441,97
+e parts/145 transport-belt 441,98
+e parts/146 transport-belt 441,99
+e parts/147 transport-belt 441,100
+e parts/148 transport-belt 441,101
+e parts/149 transport-belt 441,102
+e parts/150 transport-belt 441,103
+e parts/151 transport-belt 441,104
+e parts/152 pipe 417,102
+e parts/153 pipe 418,102
+e parts/154 pipe 419,102
+e parts/155 pipe 420,102
+e parts/156 pipe 417,106
+e parts/157 pipe 418,106
+e parts/158 pipe 419,106
+e parts/159 pipe 420,106
+e parts/160 pipe 417,110
+e parts/161 pipe 418,110
+e parts/162 pipe 419,110
+e parts/163 pipe 420,110
+e parts/164 pipe 417,114
+e parts/165 pipe 418,114
+e parts/166 pipe 419,114
+e parts/167 pipe 420,114
+e parts/168 pipe 417,103
+e parts/169 pipe 417,104
+e parts/170 pipe 417,105
+e parts/171 pipe 417,107
+e parts/172 pipe 417,108
+e parts/173 pipe 417,109
+e parts/174 pipe 417,111
+e parts/175 pipe 417,112
+e parts/176 pipe 417,113
+e parts/177 assembling-machine-2 413,99 recipe=empty-sulfuric-acid-barrel
+e parts/178 steel-chest 410,99
+e parts/179 inserter 411,99 W
+e parts/180 inserter 415,99 W
+e parts/181 storage-chest 416,99
+e parts/182 pipe 413,101
+e parts/183 pipe 414,101
+e parts/184 pipe 415,101
+e parts/185 pipe 416,101
+e parts/186 pipe 417,101
+e parts/187 pipe 416,104
+e parts/188 storage-tank 414,103
+e parts/189 transport-belt 421,65 W
+e parts/190 transport-belt 422,65 W
+e parts/191 transport-belt 423,65 W
+e parts/192 transport-belt 424,65 W
+e parts/193 transport-belt 425,65 W
+e parts/194 transport-belt 426,65 W
+e parts/195 transport-belt 427,65 W
+e parts/196 transport-belt 428,65 W
+e parts/197 transport-belt 429,65 W
+e parts/198 transport-belt 430,65 W
+e parts/199 transport-belt 431,65 W
+e parts/200 transport-belt 432,65 W
+e parts/201 transport-belt 433,65 W
+e parts/202 transport-belt 434,65 W
+e parts/203 transport-belt 435,65 W
+e parts/204 transport-belt 436,65 W
+e parts/205 transport-belt 437,65 W
+e parts/206 transport-belt 438,65 W
+e parts/207 transport-belt 439,65 W
+e parts/208 transport-belt 440,65 W
+e parts/209 transport-belt 441,65 W
+e parts/210 centrifuge 421,62 recipe=uranium-processing
+e parts/211 inserter 421,64 S
+e parts/212 inserter 421,60 S
+e parts/213 small-electric-pole 422,60
+e parts/214 small-electric-pole 422,64
+e parts/215 centrifuge 425,62 recipe=uranium-processing
+e parts/216 inserter 425,64 S
+e parts/217 inserter 425,60 S
+e parts/218 small-electric-pole 426,60
+e parts/219 small-electric-pole 426,64
+e parts/220 centrifuge 429,62 recipe=uranium-processing
+e parts/221 inserter 429,64 S
+e parts/222 inserter 429,60 S
+e parts/223 small-electric-pole 430,60
+e parts/224 small-electric-pole 430,64
+e parts/225 centrifuge 433,62 recipe=uranium-processing
+e parts/226 inserter 433,64 S
+e parts/227 inserter 433,60 S
+e parts/228 small-electric-pole 434,60
+e parts/229 small-electric-pole 434,64
+e parts/230 centrifuge 437,62 recipe=uranium-processing
+e parts/231 inserter 437,64 S
+e parts/232 inserter 437,60 S
+e parts/233 small-electric-pole 438,60
+e parts/234 small-electric-pole 438,64
+e parts/235 centrifuge 441,62 recipe=uranium-processing
+e parts/236 inserter 441,64 S
+e parts/237 inserter 441,60 S
+e parts/238 small-electric-pole 442,60
+e parts/239 small-electric-pole 442,64
+e parts/240 transport-belt 421,59 E
+e parts/241 transport-belt 422,59 E
+e parts/242 transport-belt 423,59 E
+e parts/243 transport-belt 424,59 E
+e parts/244 transport-belt 425,59 E
+e parts/245 transport-belt 426,59 E
+e parts/246 transport-belt 427,59 E
+e parts/247 transport-belt 428,59 E
+e parts/248 transport-belt 429,59 E
+e parts/249 transport-belt 430,59 E
+e parts/250 transport-belt 431,59 E
+e parts/251 transport-belt 432,59 E
+e parts/252 transport-belt 433,59 E
+e parts/253 transport-belt 434,59 E
+e parts/254 transport-belt 435,59 E
+e parts/255 transport-belt 436,59 E
+e parts/256 transport-belt 437,59 E
+e parts/257 transport-belt 438,59 E
+e parts/258 transport-belt 439,59 E
+e parts/259 transport-belt 440,59 E
+e parts/260 transport-belt 441,59 E
+e parts/261 transport-belt 442,59 E
+e parts/262 transport-belt 443,59 E
+e parts/263 transport-belt 444,59 E
+e parts/264 assembling-machine-2 443,56 recipe=uranium-fuel-cell
+e parts/265 inserter 443,58 S
+e parts/266 inserter 445,56 E
+e parts/267 steel-chest 446,56
+e parts/268 inserter 443,54 S
+e parts/269 storage-chest 443,53
+e parts/270 inserter 445,59 W filters='[{"index":1,"name":"uranium-238"}]' use_filters=true
+e parts/271 storage-chest 446,59
+e parts/272 small-electric-pole 445,58
+e parts/273 small-electric-pole 445,54

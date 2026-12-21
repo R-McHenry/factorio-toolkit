@@ -822,7 +822,7 @@ from steady50_ninety
 ]
 [
   when built bluePort and built blueBay
-  request @11,-1 requester-chest chemical-science-pack=20
+  request @11,-1 requester-chest chemical-science-pack=20 military-science-pack=12 production-science-pack=12 utility-science-pack=12 space-science-pack=30
 ]
 # The two earlier requesters both belong to kw_auto. Free the idle frame input.
 [
@@ -1183,6 +1183,227 @@ from steady50_ninety
   plateFeeds: paste sb_finish.fkp @0,0 ghosts strict
   wire @260,132 small-electric-pole @255,136 small-electric-pole copper
   wire @275,159 small-electric-pole @273,165 small-electric-pole copper
+]
+[
+  at 112m05s
+  game --file kw_range.lua
+  at 118m50s
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -22,-55,371,200
+]
+# Split the starter iron between circuits and the inserters that unlock research.
+[
+  at 119m
+  turn @12,29 inserter E
+  at +30s
+  turn @12,29 inserter N
+  at +30s
+  turn @12,29 inserter E
+  at +30s
+  turn @12,29 inserter N
+  at +30s
+  turn @12,29 inserter E
+  at +30s
+  turn @12,29 inserter N
+  at +30s
+  turn @12,29 inserter E
+  at +30s
+  turn @12,29 inserter N
+  at +30s
+  turn @12,29 inserter E
+  at +30s
+  turn @12,29 inserter N
+  at +30s
+  game --file deltastats.lua
+]
+[
+  at 123m50s
+  game --file kw_range.lua
+  game --file sb_watch.lua
+  game --file sb_flow.lua
+  read -22,-55,371,200
+]
+# Beyond the starter. Trigger research stays tied to the corresponding game event.
+[
+  when research low-density-structure
+  research uranium-mining advanced-material-processing-2 logistics-2 railway production-science-pack utility-science-pack solar-energy flammables rocket-fuel rocket-silo
+]
+[
+  when research uranium-processing
+  research nuclear-power
+]
+[
+  when research nuclear-power and made production-science-pack >= 50
+  research nuclear-fuel-reprocessing
+]
+[
+  when made utility-science-pack >= 150
+  research worker-robots-speed-2 worker-robots-speed-3
+]
+[
+  when research space-science-pack
+  research space-platform-thruster planet-discovery-vulcanus
+]
+# Extend power and construction coverage in parallel with technological work.
+[
+  when done shop and done shopPort
+  at 124m01s
+  school: paste kw_academy.fkp @0,0 ghosts strict
+  wire @143,99 small-electric-pole @143,105 small-electric-pole copper
+]
+[
+  when done school and research production-science-pack
+  violet: paste kw_purple.fkp @0,0 ghosts strict
+  wire @123,111 small-electric-pole @122,116 small-electric-pole copper
+  when built violet
+  carry stone 260 in @120,114
+  carry steel-plate 260 in @121,114
+  carry iron-plate 130 in @134,118
+  carry electric-furnace 17 in @121,127
+  carry productivity-module 17 in @120,127
+]
+[
+  when done school and research utility-science-pack
+  gold: paste kw_yellow.fkp @0,0 ghosts strict
+  wire @146,115 small-electric-pole @146,116 small-electric-pole copper
+  when built gold
+  carry flying-robot-frame 50 in @140,114
+  carry low-density-structure 150 in @141,114
+  carry processing-unit 100 in @148,114
+]
+[
+  when done midHall and research rocket-silo
+  launchPads: paste kw_berth.fkp @0,0 ghosts strict
+  wire @273,102 small-electric-pole @279,100 small-electric-pole copper
+  when built launchPads
+  carry processing-unit 50 in @297,76
+  carry rocket-fuel 50 in @297,76
+  carry low-density-structure 50 in @297,76
+  carry processing-unit 50 in @311,76
+  carry rocket-fuel 50 in @311,76
+  carry low-density-structure 50 in @311,76
+]
+[
+  when done midHall
+  at 124m01s
+  eastClaim: paste kw_ridgeway.fkp @0,0 ghosts strict
+  wire @348,125 small-electric-pole @354,125 small-electric-pole copper
+]
+[
+  when done eastClaim and research uranium-mining and research fluid-handling
+  uranium: paste kw_pitchblende.fkp @0,0 ghosts strict
+  when built uranium
+  carry sulfuric-acid-barrel 120 in @410,99
+]
+[
+  when done eastClaim and research uranium-processing
+  isotopes: paste kw_isotopes.fkp @0,0 ghosts strict
+  wire @420,65 small-electric-pole @422,64 small-electric-pole copper
+  when research nuclear-power
+  cellshop: paste kw_cells.fkp @0,0 ghosts strict
+  wire @442,60 small-electric-pole @445,58 small-electric-pole copper
+  when built cellshop
+  carry iron-plate 100 in @446,56
+]
+[
+  when done northpit
+  at 124m01s
+  northClaim: paste kw_northclaim.fkp @0,0 ghosts strict
+  wire @25,-167 small-electric-pole @31,-167 small-electric-pole copper
+  wire @19,-213 small-electric-pole @15,-213 small-electric-pole copper
+  wire @27,-216 small-electric-pole @27,-222 small-electric-pole copper
+]
+[
+  when built northClaim and research land-mine
+  when have land-mine >= 50
+  scoutWave: paste kw_wave_scout.fkp @0,0 ghosts
+  at +40s
+  when have land-mine >= 50
+  nearWave: paste kw_wave_near.fkp @0,0 ghosts
+  at +40s
+  when have land-mine >= 50
+  farWave: paste kw_wave_far.fkp @0,0 ghosts
+]
+[
+  at 127m50s
+  game --file kw_range.lua
+  game --file deltastats.lua
+  game --file sb_flow.lua
+  read -22,-55,450,200
+]
+# The AM2 request displaced the pole materials. Keep both recipes supplied.
+[
+  at 128m01s
+  # Redeploy three rear guns to cover the eastern coal pit.
+  decon 28,-49,28,-49
+  decon 32,-49,32,-49
+  decon 35,-49,35,-49
+  pitCover: paste kw_eastguard.fkp @0,0 ghosts strict
+  carry firearm-magazine 20 in @61,-23
+  carry firearm-magazine 20 in @66,-23
+  request @3,-1 requester-chest assembling-machine-1=3 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
+  carry wood 70 in @4,-4
+  carry copper-cable 140 in @4,-4
+  upgrade @-8,65 stone-furnace steel-furnace
+  upgrade @-5,65 stone-furnace steel-furnace
+  upgrade @-19,72 stone-furnace steel-furnace
+  upgrade @-19,77 stone-furnace steel-furnace
+  upgrade @1,66 stone-furnace steel-furnace
+  upgrade @3,66 stone-furnace steel-furnace
+  at 131m50s
+  game --file deltastats.lua
+  game --file sb_flow.lua
+  game --file kw_range.lua
+  game --file sb_watch.lua
+  read -22,-55,450,200
+]
+# Continue both circuit tails into the launch district, leaving the upper three rows clear.
+[
+  when done midHall and research processing-unit
+  chips: paste kw_chipfeed.fkp @0,0 ghosts strict
+  processors: paste kw_processors.fkp @0,0 ghosts strict
+  wire @273,102 small-electric-pole @276,96 small-electric-pole copper
+]
+[
+  when done processors and research rocket-fuel
+  propellant: paste kw_propellant.fkp @0,0 ghosts strict
+  wire @276,96 small-electric-pole @281,95 small-electric-pole copper
+]
+# Starter laboratories share a single input bin. Keep all pack types enabled together.
+[
+  when research production-science-pack
+  request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=20 production-science-pack=12 utility-science-pack=12 space-science-pack=30
+]
+# First platform. The native creation event unlocks the hull. Hub origin (0,0).
+[
+  when research space-platform
+  hull: paste kw_hull.fkp @0,0 ghosts strict on platform-1
+  when research space-science-pack
+  feedDeck: paste kw_whitebus.fkp @0,0 ghosts strict on platform-1
+  orbitScience: paste kw_orbit.fkp @-4,6 ghosts strict on platform-1
+  when built orbitScience and built feedDeck
+  read -15,-13,15,25 on platform-1
+]
+# Refill charges after the first 200 mines. Reserve the first three attack waves.
+[
+  when made land-mine >= 160
+  carry coal 60 in @7,-34
+  carry steel-plate 60 in @3,-34
+  when done farWave and have land-mine >= 96
+  northScreen: paste kw_screen.fkp @0,0 ghosts
+]
+# Refit the first platform once the destination research has consumed its white packs.
+# Both stamps use hub origin (0,0). This refit ends local white production.
+[
+  when research planet-discovery-vulcanus and built orbitScience and built feedDeck
+  decon -6,4,4,23 on platform-1
+  decon -6,2,-5,3 on platform-1
+  at +60s
+  propulsion: paste kw_drive.fkp @0,0 ghosts strict on platform-1
+  when built propulsion
+  read -15,-13,15,25 on platform-1
 ]
 )
 end 135m

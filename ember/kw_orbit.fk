@@ -1,0 +1,17 @@
+import Assembler, Chest from "machines.fk"
+module Pack box (0,-2) (8,17) {
+  line = Literal<file="kw_orbit.ent"> @(0,0)
+  port first: in ice @(0,0,n)
+  net usefirst: first -> bench0.feed, bench1.feed, bench2.feed, bench3.feed
+  port second: in iron-plate @(1,0,n)
+  net usesecond: second -> bench0.feed, bench1.feed, bench2.feed, bench3.feed
+  port third: in carbon @(8,0,n)
+  net usethird: third -> bench0.feed, bench1.feed, bench2.feed, bench3.feed
+  bench0 = Assembler<entity=assembling-machine-2,recipe=space-science-pack> @(4,3)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=space-science-pack> @(4,7)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=space-science-pack> @(4,11)
+  bench3 = Assembler<entity=assembling-machine-2,recipe=space-science-pack> @(4,15)
+  port white: out space-science-pack @(7,15,s)
+  net science: bench0.take, bench1.take, bench2.take, bench3.take -> white
+}
+row = Pack @(0,0)

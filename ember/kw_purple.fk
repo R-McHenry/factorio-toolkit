@@ -1,0 +1,41 @@
+import Assembler, Chest from "machines.fk"
+module Binrock box (0,0) (0,0) {
+  b = Literal<file="kw_packbin.ent"> @(0,0)
+  port take: out stone @cells (0,0)
+}
+module Binsteel box (0,0) (0,0) {
+  b = Literal<file="kw_packbin.ent"> @(0,0)
+  port take: out steel-plate @cells (0,0)
+}
+module BinmoduleIn box (0,0) (0,0) {
+  b = Literal<file="kw_packbin.ent"> @(0,0)
+  port take: out productivity-module @cells (0,0)
+}
+module Binkiln box (0,0) (0,0) {
+  b = Literal<file="kw_packbin.ent"> @(0,0)
+  port take: out electric-furnace @cells (0,0)
+}
+module Pack box (0,-2) (14,26) {
+  line = Literal<file="kw_purple.ent"> @(0,0)
+  rail0 = Assembler<entity=assembling-machine-2,recipe=rail> @(4,3)
+  rail1 = Assembler<entity=assembling-machine-2,recipe=rail> @(4,7)
+  rock = Binrock @(0,-2)
+  net userock: rock.take -> rail0.feed duty=0.525, rail1.feed duty=0.525
+  steel = Binsteel @(1,-2)
+  net usesteel: steel.take -> rail0.feed duty=0.525, rail1.feed duty=0.525
+  rods = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(11,2)
+  plate = Chest<entity=steel-chest> @(14,2)
+  net raw: plate.take -> rods.feed duty=0.525
+  net useRod: rods.take duty=0.525 -> rail0.feed duty=0.525, rail1.feed duty=0.525
+  net track: rail0.take duty=0.525, rail1.take duty=0.525 -> bench0.feed, bench1.feed, bench2.feed
+  moduleIn = BinmoduleIn @(0,11)
+  net usemoduleIn: moduleIn.take -> bench0.feed, bench1.feed, bench2.feed
+  kiln = Binkiln @(1,11)
+  net usekiln: kiln.take -> bench0.feed, bench1.feed, bench2.feed
+  bench0 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(4,16)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(4,20)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(4,24)
+  finished = Chest<entity=storage-chest> @(8,26)
+  net science: bench0.take, bench1.take, bench2.take -> finished.fill
+}
+row = Pack @(120,116)
