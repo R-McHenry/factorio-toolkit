@@ -1,4 +1,4 @@
-"""Relative FK science modules. The three science rows use the same four belt positions."""
+"""Relative FK science modules. The purple rail and pack machines share a column."""
 from pathlib import Path
 from collections import Counter
 import sys
@@ -25,59 +25,61 @@ def pack(color,origin):
     last=start+4*count-1
     users=[f'bench{i}' for i in range(count)]
     if purple:
-        # Two rail machines share a local stick press. Rails remain on the right belt.
-        for x in (0,1):p.col(x,0,8)
-        p.col(8,2,8)
-        for i,y in enumerate((3,7)):
-            machine(f'rail{i}','rail',4,y)
-            p.put('long-handed-inserter',2,y-1,'W')
-            p.put('fast-inserter',2,y,'W')
-            p.put('long-handed-inserter',6,y-1,'E')
-            p.put('fast-inserter',6,y,'W')
-            for a in (2,6):p.pole(a,y+1)
-        source('rock','stone',0,0,['rail0','rail1'])
-        source('steel','steel-plate',1,0,['rail0','rail1'])
-        machine('rods','iron-stick',11,2)
-        p.col(14,0,2)
-        source('plate','iron-plate',14,0,['rods'])
-        lines+=['net useRod: rods.take -> rail0.feed, rail1.feed']
-        p.put('fast-inserter',13,2,'E')
-        p.put('fast-inserter',9,2,'E')
-        p.pole(13,3)
-        p.pole(9,3)
+        # The left rail belt continues directly past all three pack machines.
+        # The right pair changes from steel + stone to modules + furnaces.
+        p.col(0,0,0)
+        p.put('fast-inserter',0,1,'N')
+        machine('rods','iron-stick',0,3)
+        p.pole(1,1)
+        p.put('fast-inserter',2,3,'W')
+        p.pole(2,4)
+        p.col(3,3,8)
+        p.col(4,4,last)
+        for x in (10,11):p.col(x,0,8)
+        for i,y in enumerate((4,8)):
+            machine(f'rail{i}','rail',7,y)
+            p.put('long-handed-inserter',5,y-1,'W')
+            p.put('fast-inserter',5,y,'E')
+            p.put('fast-inserter',9,y,'E')
+            p.put('long-handed-inserter',9,y-1,'E')
+            for x in (5,9):p.pole(x,y+1)
+        source('rock','stone',11,0,['rail0','rail1'])
+        source('steel','steel-plate',10,0,['rail0','rail1'])
+        source('plate','iron-plate',0,0,['rods'],'w')
+        lines.append('net useRod: rods.take -> rail0.feed, rail1.feed')
         lines.append('net track: rail0.take, rail1.take -> '+', '.join(a+'.feed' for a in users))
-        # Two independent westbound inputs go underneath the local rail belt.
-        for x,y,key,item in [(0,10,'moduleIn','productivity-module'),(1,12,'kiln','electric-furnace')]:
-            p.row(9,14,y,'W')
-            p.put('underground-belt',8,y,'W ug=in')
-            p.put('underground-belt',5,y,'W ug=out')
-            p.row(x+1,4,y,'W')
-            p.col(x,y,start-1)
-            source(key,item,14,y,users,'e')
-        for x in (2,6):p.pole(x,11)
+        for x,y,key,item in [(10,10,'moduleIn','productivity-module'),(11,11,'kiln','electric-furnace')]:
+            p.row(x+1,12,y,'W')
+            p.col(x,y,last)
+            source(key,item,12,y,users,'e')
+        p.col(3,start,last)
+        for x in (5,9):p.pole(x,start)
     else:
         for x,name,item in zip((0,1,8),('first','second','third'),
                 ('ice','iron-plate','carbon') if orbit else ('flying-robot-frame','low-density-structure','processing-unit')):
             source(name,item,x,0,users,'w' if x==0 and not orbit else 'n')
-    for x in (0,1):p.col(x,start,last)
-    p.col(7,3 if purple else 0,last)
-    p.col(8,start if purple else 0,last)
+        for x in (0,1):p.col(x,start,last)
+        p.col(7,0,last)
+        p.col(8,0,last)
+    mid=7 if purple else 4
     for i,name in enumerate(users):
         y=start+3+4*i
-        machine(name,{'purple':'production','yellow':'utility','orbit':'space'}[color]+'-science-pack',4,y)
-        p.put('long-handed-inserter',2,y-1,'W')
-        p.put('inserter',2,y,'W')
+        machine(name,{'purple':'production','yellow':'utility','orbit':'space'}[color]+'-science-pack',mid,y)
         if purple:
-            p.put('fast-inserter',6,y,'E')
-            p.put('long-handed-inserter',6,y-1,'W')
+            p.put('long-handed-inserter',mid-2,y-1,'E')
+            p.put('fast-inserter',mid-2,y,'W')
+            p.put('inserter',mid+2,y,'E')
+            p.put('long-handed-inserter',mid+2,y-1,'E')
         else:
+            p.put('long-handed-inserter',2,y-1,'W')
+            p.put('inserter',2,y,'W')
             p.put('long-handed-inserter',6,y-1,'E')
             p.put('inserter',6,y,'W')
         if not orbit:
-            for x in (2,6):p.pole(x,y+1)
-    if not orbit:
+            for x in (mid-2,mid+2):p.pole(x,y+1)
+    if color=='yellow':
         for x in (2,6):p.pole(x,0)
-    dest=8 if purple else 7
+    dest=3 if purple else 7
     if orbit:
         lines.append(f'port white: out space-science-pack @(7,{last},s)')
         out='white'
@@ -94,7 +96,7 @@ def pack(color,origin):
         lines=[re.sub(r'((?:rail[01]|rods)\.(?:take|feed))',r'\1 duty=0.525',l) if l.startswith('net ') else l for l in lines]
     Path(stem+'.ent').write_text('\n'.join(p.lines)+'\n')
     Path('lab_'+stem+'.fk').write_text(header+'\n'.join(lines)+'\n')
-    Path(stem+'.fk').write_text(header+f'module Pack box (0,{-2 if orbit else 0}) ({14 if purple else 8},{last+2}) {{\n  '+'\n  '.join(lines)+f'\n}}\nrow = Pack @({origin[0]},{origin[1]})\n')
+    Path(stem+'.fk').write_text(header+f'module Pack box ({-1 if purple else 0},{-2 if orbit else 0}) ({12 if purple else 8},{last+2}) {{\n  '+'\n  '.join(lines)+f'\n}}\nrow = Pack @({origin[0]},{origin[1]})\n')
     build(stem)
     return feeds,out
 
@@ -127,5 +129,5 @@ def test(color,at):
         if rate<17:print([(e.piece.xy(a.layout.node),a.seen[k].doing,a.seen[k].holds) for a in [o.reading(None)] for k,e in a.layout.entities.items() if 'assembling' in e.name])
 
 if __name__=='__main__':
-    for color,at in [('purple',(237,116)),('yellow',(218,132)),('orbit',(0,0))]:
+    for color,at in [('purple',(237,109)),('yellow',(222,122)),('orbit',(0,0))]:
         if len(sys.argv)==1 or '--check' in sys.argv or color in sys.argv:test(color,at)

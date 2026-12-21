@@ -13,4 +13,4 @@ module Pack box (0,0) (8,13) {
   finished = Chest<entity=storage-chest> @(7,13)
   net science: bench0.take, bench1.take, bench2.take -> finished.fill
 }
-row = Pack @(218,132)
+row = Pack @(222,122)

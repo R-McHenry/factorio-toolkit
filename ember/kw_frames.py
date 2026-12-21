@@ -6,13 +6,13 @@ from fk.api import Oracle, asks, elaborate, force, read_layout, standing_layout
 from make_kilnway import build
 from spine_build import Parts
 
-ORIGIN = (189, 122)
+ORIGIN = (189, 110)
 INPUTS = (
-    ('engines','engine-unit',5),
-    ('boards','electronic-circuit',6),
-    ('oil','lubricant',12),
-    ('steel','steel-plate',18),
-    ('cells','battery',20),
+    ('engines','engine-unit',22),
+    ('boards','electronic-circuit',21),
+    ('oil','lubricant',15),
+    ('steel','steel-plate',7),
+    ('cells','battery',9),
 )
 HEADER = '''import Assembler from "machines.fk"
 module Motor box (-1,-1) (1,1) {
@@ -28,48 +28,49 @@ def frames(origin=ORIGIN):
     lines = ['runs = Literal<file="kw_frames.ent"> @(0,0)']
     for name,item,x in INPUTS:
         lines.append(f'port {name}: in {item} @({x},0,n)')
-    lines.append('port frames: out flying-robot-frame @(26,10,e)')
+    lines.append('port frames: out flying-robot-frame @(26,12,e)')
 
-    # Through lane supplies the motors. Sideload the other branch onto the
-    # west lane of the center belt and drop motors onto its east lane.
-    p.col(5,0,7)
-    p.col(6,0,0)
-    p.put('splitter',6,1,'S')
-    p.col(6,2,7)
-    p.row(7,12,2)
-    p.col(13,1,14)
-    p.put('pipe',12,0)
-    p.put('pipe-to-ground',12,1,'N')
-    p.put('pipe-to-ground',12,3,'S')
+    # Green circuits split toward the frame benches while the other lane
+    # feeds the electric engines. Put engines onto the opposite lane.
+    p.col(22,0,7)
+    p.col(21,0,0)
+    p.put('splitter',20,1,'S')
+    p.col(21,2,7)
+    p.row(15,20,2,'W')
+    p.col(14,1,10)
+    p.put('pipe',15,0)
+    p.put('pipe-to-ground',15,1,'N')
+    p.put('pipe-to-ground',15,3,'S')
     for y in range(4,8):
-        p.put('pipe',12,y)
+        p.put('pipe',15,y)
     for i,y in enumerate((4,7)):
-        lines.append(f'motor{i} = Motor @(9,{y},rot 1)')
-        p.put('long-handed-inserter',7,y-1,'W')
-        p.put('inserter',7,y,'W')
-        p.put('long-handed-inserter',11,y-1,'W')
-        p.put('pipe',11,y)
-        for x in (7,11):
+        lines.append(f'motor{i} = Motor @(18,{y},rot 3)')
+        p.put('long-handed-inserter',20,y-1,'E')
+        p.put('inserter',20,y,'E')
+        p.put('long-handed-inserter',16,y-1,'E')
+        p.put('pipe',16,y)
+        for x in (16,20):
             p.pole(x,y+1)
 
-    # Steel and batteries share the inner right belt. Frames exit over it.
-    p.col(18,0,1)
-    p.col(20,0,1)
-    p.row(18,18,2)
-    p.row(20,20,2,'W')
-    p.col(19,2,13)
-    p.pole(15,0)
-    for i,y in enumerate((5,9,13)):
-        lines.append(f'bench{i} = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(16,{y})')
-        p.put('inserter',14,y+1,'W')
-        p.put('inserter',18,y,'E')
-        p.put('long-handed-inserter',18,y-1,'W')
-        p.pole(14,y-1)
-        p.pole(18,y+1)
-    p.col(20,4,11)
-    p.row(20,21,12)
-    p.col(22,11,12,'N')
-    p.row(22,26,10)
+    # Steel and batteries share a belt. Output turns once, under all three benches.
+    for x in (7,9):p.col(x,0,1)
+    p.row(7,7,2)
+    p.row(9,9,2,'W')
+    p.col(8,2,10)
+    p.pole(12,0)
+    for i,y in enumerate((5,8,11)):
+        lines.append(f'bench{i} = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(11,{y})')
+        # Collect the last inputs one tile higher so the belts stop short of export.
+        p.put('inserter',13,y+1 if i<2 else y-1,'E')
+        p.put('inserter',9,y if i<2 else y-1,'W')
+        p.put('long-handed-inserter',9,y-1 if i<2 else y,'E')
+        p.pole(13,y-1 if i<2 else y)
+        p.pole(9,y+1)
+    p.col(7,3,11)
+    p.row(7,7,12)
+    p.put('underground-belt',8,12,'E ug=in')
+    p.put('underground-belt',13,12,'E ug=out')
+    p.row(14,26,12)
     users = 'bench0.feed, bench1.feed, bench2.feed'
     lines.extend([
         'net drive: engines -> motor0.feed, motor1.feed',
@@ -82,7 +83,7 @@ def frames(origin=ORIGIN):
     ])
     Path('kw_frames.ent').write_text('\n'.join(p.lines)+'\n')
     Path('lab_kw_frames.fk').write_text(HEADER+'\n'.join(lines)+'\n')
-    Path('kw_frames.fk').write_text(HEADER+'module Frames box (0,0) (26,14) {\n  '+
+    Path('kw_frames.fk').write_text(HEADER+'module Frames box (0,0) (26,12) {\n  '+
         '\n  '.join(lines)+f'\n}}\nrow = Frames @({origin[0]},{origin[1]})\n')
     build('kw_frames')
 

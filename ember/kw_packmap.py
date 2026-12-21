@@ -44,7 +44,9 @@ for name,k,(x,y),direction,attrs,foot in parts:
     color={'kw_packsteel':steel,'kw_violetfeed':purple,'kw_purple':purple,
            'kw_goldfeed':gold,'kw_yellow':gold,'kw_processors':gold,'sb_structures':gold,
            'kw_quarryfeed':orange,'kw_framefeed':frame,'kw_frames':frame,'kw_chipacid':frame}.get(name,grey)
-    if name=='kw_violetfeed' and y in (106,107):color=orange
+    if name=='kw_violetfeed' and (y in (106,107) or x==256 and 107<=y<=114):color=orange
+    if name=='kw_framefeed' and x==198 and 67<=y<=100:color=steel
+    if name=='kw_purple' and y<=117 and x in (247,248):color=steel if x==247 else orange
     if k=='small-electric-pole':
         rect(X(x)-2,Y(y)-2,4,4,'#758a9b',2)
         continue
@@ -76,14 +78,18 @@ for name,k,(x,y),direction,attrs,foot in parts:
         label(xx+w/2,yy+h/2+4,abbr.get(recipe,''),12,color,650,'middle')
     out.append('</g>')
 
+# Name the aligned columns in the free space beneath the rows.
+for x,y,title,c in [(200,130,'FRAMES',frame),(226,142,'YELLOW',gold),(244,142,'PURPLE',purple)]:
+    label(X(x),Y(y),title,15,c,650,'middle')
+    label(X(x),Y(y)+21,f'x = {x}',14,muted,400,'middle')
 rect(1204,140,378,1068,'#192d3c',10)
 def panel(y,title,c,rows):
     label(1231,y,title,22,c,650)
     for i,t in enumerate(rows):label(1231,y+35+27*i,t,17,ink)
-panel(185,'Shared supply',steel,['Steel drops at the final splitter.','Stone and bricks enter from the','west on rows 106 and 107.','Grey shows neighbouring builds.'])
-panel(366,'Purple science',purple,['S     Iron sticks for local rails','R     Two rail presses','PM   Productivity modules','EF    Electric furnaces','P      Three pack assemblers','Output bin at (245, 142)'])
+panel(185,'Shared supply',steel,['Steel feeds three local branches.','Stone and bricks enter from the','west on rows 106 and 107.','Grey shows neighbouring builds.'])
+panel(366,'Purple science',purple,['S     Iron sticks for local rails','R     Two rail presses','PM   Productivity modules','EF    Electric furnaces','P      Three pack assemblers','Output bin at (240, 135)'])
 panel(601,'Flight components',frame,['BAT   Batteries from acid and plates','EE     Electric engines','FR     Flying robot frames','Frames go straight east to yellow.'])
-panel(778,'Yellow science',gold,['LDS   Low-density structures','CPU   Processing units','Y       Three pack assemblers','Output bin at (225, 145)','The two launch taps open above','50 of each item in network stock.'])
-panel(1015,'Joined lab test',ink,['Empty launch bins at startup.','Six minutes to warm up.','Next four minutes delivered','76 purple and 76 yellow packs.','Upstream inputs supplied.'])
+panel(778,'Yellow science',gold,['LDS   Low-density structures','CPU   Processing units','Y       Three pack assemblers','Output bin at (229, 135)','The two launch taps open above','50 of each item in network stock.'])
+panel(1015,'Joined lab test',ink,['Empty launch bins at startup.','Six minutes to warm up.','Next four minutes delivered','77 purple and 81 yellow packs.','Upstream inputs supplied.'])
 label(49,1248,'Arrowheads show flow. Dark centres mark underground endpoints. Hover for the source module, recipe and coordinates.',17,muted)
 Path('Kilnway-science.svg').write_text('\n'.join(out+['</svg>'])+'\n',encoding='utf8')

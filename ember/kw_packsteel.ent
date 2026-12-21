@@ -33,7 +33,7 @@ transport-belt 263,99 S
 transport-belt 263,100 S
 transport-belt 263,101 S
 transport-belt 263,102 S
-splitter 262,103 S
+transport-belt 263,103 S
 transport-belt 263,104 S
 transport-belt 263,105 S
 transport-belt 263,106 S
@@ -45,83 +45,19 @@ transport-belt 263,111 S
 transport-belt 263,112 S
 transport-belt 263,113 S
 transport-belt 263,114 S
-underground-belt 259,104 W ug=in
-underground-belt 254,104 W ug=out
-transport-belt 242,104 W
-transport-belt 243,104 W
-transport-belt 244,104 W
-transport-belt 245,104 W
-transport-belt 246,104 W
-transport-belt 247,104 W
-transport-belt 248,104 W
-transport-belt 249,104 W
-transport-belt 250,104 W
-transport-belt 251,104 W
-transport-belt 252,104 W
-transport-belt 253,104 W
-transport-belt 260,104 W
-transport-belt 261,104 W
-transport-belt 262,104 W
-splitter 241,103 W
-transport-belt 239,104 W
-transport-belt 240,104 W
-transport-belt 238,104 S
-transport-belt 238,105 S
-transport-belt 238,106 S
-transport-belt 238,107 S
-transport-belt 238,108 S
-transport-belt 238,109 S
-transport-belt 238,110 S
-transport-belt 238,111 S
-transport-belt 238,112 S
-transport-belt 238,113 S
-transport-belt 238,114 S
-transport-belt 238,115 S
-underground-belt 235,103 W ug=in
-underground-belt 232,103 W ug=out
-transport-belt 231,103 W
-transport-belt 236,103 W
-transport-belt 237,103 W
-transport-belt 238,103 W
-transport-belt 239,103 W
-transport-belt 240,103 W
-transport-belt 230,103 S
-transport-belt 230,104 S
-underground-belt 230,105 S ug=in
-underground-belt 230,108 S ug=out
-transport-belt 230,109 S
-transport-belt 230,110 S
-transport-belt 230,111 S
-transport-belt 230,112 S
-transport-belt 230,113 S
-transport-belt 230,114 S
-transport-belt 208,115 W
-transport-belt 209,115 W
-transport-belt 210,115 W
-transport-belt 211,115 W
-transport-belt 212,115 W
-transport-belt 213,115 W
-transport-belt 214,115 W
-transport-belt 215,115 W
-transport-belt 216,115 W
-transport-belt 217,115 W
-transport-belt 218,115 W
-transport-belt 219,115 W
-transport-belt 220,115 W
-transport-belt 221,115 W
-transport-belt 222,115 W
-transport-belt 223,115 W
-transport-belt 224,115 W
-transport-belt 225,115 W
-transport-belt 226,115 W
-transport-belt 227,115 W
-transport-belt 228,115 W
-transport-belt 229,115 W
-transport-belt 230,115 W
-transport-belt 207,115 S
-transport-belt 207,116 S
-transport-belt 207,117 S
-transport-belt 207,118 S
-transport-belt 207,119 S
-transport-belt 207,120 S
-transport-belt 207,121 S
+transport-belt 242,94 S
+transport-belt 242,95 S
+transport-belt 242,96 S
+transport-belt 242,97 S
+transport-belt 242,98 S
+transport-belt 242,99 S
+underground-belt 242,100 S ug=in
+underground-belt 242,103 S ug=out
+transport-belt 242,104 E
+transport-belt 243,104 E
+transport-belt 244,104 E
+transport-belt 245,104 E
+transport-belt 246,104 E
+transport-belt 247,104 S
+underground-belt 247,105 S ug=in
+underground-belt 247,108 S ug=out

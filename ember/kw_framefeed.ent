@@ -44,8 +44,10 @@ pipe-to-ground 179,-31 E
 pipe-to-ground 180,-31 W
 pipe-to-ground 190,-31 E
 pipe-to-ground 191,-31 W
-pipe-to-ground 200,-31 E
-pipe 201,-31
+pipe-to-ground 198,-31 E
+pipe-to-ground 199,-31 W
+pipe-to-ground 205,-31 E
+pipe 206,-31
 pipe 2,-32
 pipe-to-ground 3,-32 W
 pipe-to-ground 13,-32 E
@@ -83,24 +85,8 @@ pipe-to-ground 179,-32 W
 pipe-to-ground 189,-32 E
 pipe-to-ground 190,-32 W
 pipe-to-ground 200,-32 E
-pipe-to-ground 201,-32 W
-pipe-to-ground 205,-32 E
-pipe 206,-32
-pipe-to-ground 201,-30 N
-pipe-to-ground 201,-21 S
-pipe-to-ground 201,-20 N
-pipe-to-ground 201,-10 S
-pipe-to-ground 201,-9 N
-pipe-to-ground 201,1 S
-pipe-to-ground 201,2 N
-pipe-to-ground 201,12 S
-pipe-to-ground 201,13 N
-pipe-to-ground 201,23 S
-pipe-to-ground 201,24 N
-pipe-to-ground 201,34 S
-pipe-to-ground 201,35 N
-pipe-to-ground 201,40 S
-pipe-to-ground 206,-31 N
+pipe 201,-32
+pipe-to-ground 206,-30 N
 pipe-to-ground 206,-21 S
 pipe-to-ground 206,-20 N
 pipe-to-ground 206,-10 S
@@ -114,12 +100,35 @@ pipe-to-ground 206,24 N
 pipe-to-ground 206,34 S
 pipe-to-ground 206,35 N
 pipe-to-ground 206,40 S
-pipe 206,41
-pipe 206,42
-pipe-to-ground 207,42 W
-pipe-to-ground 213,42 E
+pipe-to-ground 201,-31 N
+pipe-to-ground 201,-21 S
+pipe-to-ground 201,-20 N
+pipe-to-ground 201,-10 S
+pipe-to-ground 201,-9 N
+pipe-to-ground 201,1 S
+pipe-to-ground 201,2 N
+pipe-to-ground 201,12 S
+pipe-to-ground 201,13 N
+pipe-to-ground 201,23 S
+pipe-to-ground 201,24 N
+pipe-to-ground 201,34 S
+pipe-to-ground 201,35 N
+pipe-to-ground 201,40 S
+pipe 201,41
+pipe 201,42
+pipe-to-ground 202,42 W
+pipe-to-ground 212,42 E
+pipe 213,42
 pipe 214,42
-pipe-to-ground 206,43 N
+pipe-to-ground 201,43 N
+pipe-to-ground 201,52 S
+pipe-to-ground 201,53 N
+pipe-to-ground 201,61 S
+pipe-to-ground 201,62 N
+pipe-to-ground 201,72 S
+pipe-to-ground 201,73 N
+pipe-to-ground 201,82 S
+pipe-to-ground 206,41 N
 pipe-to-ground 206,48 S
 pipe-to-ground 206,49 N
 pipe-to-ground 206,52 S
@@ -129,25 +138,15 @@ pipe-to-ground 206,62 N
 pipe-to-ground 206,70 S
 pipe-to-ground 206,71 N
 pipe-to-ground 206,80 S
-pipe 206,81
-pipe 206,82
-pipe 201,41
-pipe-to-ground 201,42 N
-pipe-to-ground 201,52 S
-pipe-to-ground 201,53 N
-pipe-to-ground 201,61 S
-pipe-to-ground 201,62 N
-pipe-to-ground 201,72 S
-pipe-to-ground 201,73 N
-pipe-to-ground 201,83 S
-pipe-to-ground 201,84 N
-pipe-to-ground 201,94 S
-pipe-to-ground 201,95 N
-pipe-to-ground 201,100 S
-pipe-to-ground 201,101 N
-pipe-to-ground 201,111 S
-pipe-to-ground 201,112 N
-pipe-to-ground 201,121 S
+pipe-to-ground 206,81 N
+pipe-to-ground 206,86 S
+pipe 204,87
+pipe 205,87
+pipe 206,87
+pipe-to-ground 204,88 N
+pipe-to-ground 204,98 S
+pipe-to-ground 204,99 N
+pipe-to-ground 204,109 S
 inserter 204,61 N
 underground-belt 204,62 S ug=in
 underground-belt 204,64 S ug=out
@@ -169,7 +168,6 @@ transport-belt 204,81 S
 transport-belt 204,82 S
 transport-belt 204,83 S
 transport-belt 204,84 S
-transport-belt 204,85 S
 inserter 203,64 N
 underground-belt 203,65 S ug=in
 underground-belt 203,69 S ug=out
@@ -188,52 +186,114 @@ transport-belt 203,81 S
 transport-belt 203,82 S
 transport-belt 203,83 S
 transport-belt 203,84 S
-transport-belt 203,85 S
-chemical-plant 207,84 N recipe=battery
-long-handed-inserter 205,83 W
-inserter 205,84 W
-inserter 207,86 N
-transport-belt 207,87 E
-transport-belt 208,87 E
-transport-belt 209,87 S
-transport-belt 209,88 S
-transport-belt 209,89 S
-transport-belt 209,90 S
-transport-belt 209,91 S
-transport-belt 209,92 S
-transport-belt 209,93 S
-transport-belt 209,94 S
-transport-belt 209,95 S
-transport-belt 209,96 S
-transport-belt 209,97 S
-transport-belt 209,98 S
-transport-belt 209,99 S
-transport-belt 209,100 S
-underground-belt 209,101 S ug=in
-underground-belt 209,104 S ug=out
-underground-belt 209,105 S ug=in
-underground-belt 209,108 S ug=out
-transport-belt 209,109 S
-transport-belt 209,110 S
-transport-belt 209,111 S
-transport-belt 209,112 S
-transport-belt 209,113 S
-underground-belt 209,114 S ug=in
-underground-belt 209,116 S ug=out
-transport-belt 209,117 S
-transport-belt 209,118 S
-transport-belt 209,119 S
-transport-belt 209,120 S
-transport-belt 209,121 S
-inserter 210,58 N
-underground-belt 210,59 S ug=in
-underground-belt 210,61 S ug=out
-underground-belt 210,62 S ug=in
-underground-belt 210,64 S ug=out
-underground-belt 210,65 S ug=in
-underground-belt 210,68 S ug=out
-transport-belt 210,69 S
-transport-belt 210,70 S
+chemical-plant 200,84 N recipe=battery
+long-handed-inserter 202,83 E
+inserter 202,84 E
+inserter 200,86 N
+inserter 198,67 N
+transport-belt 198,68 S
+transport-belt 198,69 S
+transport-belt 198,70 S
+transport-belt 198,71 S
+transport-belt 198,72 S
+transport-belt 198,73 S
+transport-belt 198,74 S
+transport-belt 198,75 S
+transport-belt 198,76 S
+transport-belt 198,77 S
+transport-belt 198,78 S
+transport-belt 198,79 S
+transport-belt 198,80 S
+transport-belt 198,81 S
+transport-belt 198,82 S
+transport-belt 198,83 S
+transport-belt 198,84 S
+transport-belt 198,85 S
+transport-belt 198,86 S
+transport-belt 198,87 S
+transport-belt 198,88 S
+transport-belt 198,89 S
+transport-belt 198,90 S
+transport-belt 198,91 S
+transport-belt 198,92 S
+transport-belt 198,93 S
+transport-belt 198,94 S
+transport-belt 198,95 S
+transport-belt 198,96 S
+transport-belt 198,97 S
+transport-belt 198,98 S
+transport-belt 198,99 S
+transport-belt 198,100 S
+transport-belt 197,101 W
+transport-belt 198,101 W
+transport-belt 196,101 S
+transport-belt 196,102 S
+transport-belt 196,103 S
+transport-belt 196,104 S
+transport-belt 200,87 S
+transport-belt 200,88 S
+transport-belt 200,89 S
+transport-belt 200,90 S
+transport-belt 200,91 S
+transport-belt 200,92 S
+transport-belt 200,93 S
+transport-belt 200,94 S
+transport-belt 200,95 S
+transport-belt 200,96 S
+transport-belt 200,97 S
+transport-belt 200,98 S
+transport-belt 200,99 S
+transport-belt 200,100 S
+transport-belt 200,101 S
+transport-belt 199,102 W
+transport-belt 200,102 W
+transport-belt 198,102 S
+transport-belt 198,103 S
+transport-belt 198,104 S
+inserter 211,58 N
+underground-belt 211,59 S ug=in
+underground-belt 211,61 S ug=out
+underground-belt 211,62 S ug=in
+underground-belt 211,64 S ug=out
+underground-belt 211,65 S ug=in
+underground-belt 211,68 S ug=out
+transport-belt 211,69 S
+transport-belt 211,70 S
+transport-belt 211,71 S
+transport-belt 211,72 S
+transport-belt 211,73 S
+transport-belt 211,74 S
+transport-belt 211,75 S
+transport-belt 211,76 S
+transport-belt 211,77 S
+transport-belt 211,78 S
+transport-belt 211,79 S
+transport-belt 211,80 S
+transport-belt 211,81 S
+transport-belt 211,82 S
+transport-belt 211,83 S
+transport-belt 211,84 S
+transport-belt 211,85 S
+transport-belt 211,86 S
+transport-belt 211,87 S
+transport-belt 211,88 S
+transport-belt 211,89 S
+transport-belt 211,90 S
+transport-belt 211,91 S
+transport-belt 211,92 S
+transport-belt 211,93 S
+transport-belt 211,94 S
+transport-belt 211,95 S
+transport-belt 211,96 S
+transport-belt 211,97 S
+transport-belt 211,98 S
+transport-belt 211,99 S
+transport-belt 211,100 S
+transport-belt 211,101 S
+transport-belt 211,102 S
+transport-belt 211,103 S
+transport-belt 211,104 S
+long-handed-inserter 212,71 E
 transport-belt 210,71 S
 transport-belt 210,72 S
 transport-belt 210,73 S
@@ -265,111 +325,29 @@ transport-belt 210,98 S
 transport-belt 210,99 S
 transport-belt 210,100 S
 transport-belt 210,101 S
-fast-inserter 213,71 E
-transport-belt 212,71 S
-transport-belt 212,72 S
-transport-belt 212,73 S
-transport-belt 212,74 S
-transport-belt 212,75 S
-transport-belt 212,76 S
-transport-belt 212,77 S
-transport-belt 212,78 S
-transport-belt 212,79 S
-transport-belt 212,80 S
-transport-belt 212,81 S
-transport-belt 212,82 S
-transport-belt 212,83 S
-transport-belt 212,84 S
-transport-belt 212,85 S
-transport-belt 212,86 S
-transport-belt 212,87 S
-transport-belt 212,88 S
-transport-belt 212,89 S
-transport-belt 212,90 S
-transport-belt 212,91 S
-transport-belt 212,92 S
-transport-belt 212,93 S
-transport-belt 212,94 S
-transport-belt 212,95 S
-transport-belt 212,96 S
-transport-belt 212,97 S
-transport-belt 212,98 S
-transport-belt 212,99 S
-transport-belt 212,100 S
-transport-belt 212,101 S
-transport-belt 212,102 S
-transport-belt 195,102 W
-transport-belt 196,102 W
-transport-belt 197,102 W
-transport-belt 198,102 W
-transport-belt 199,102 W
-transport-belt 200,102 W
-transport-belt 201,102 W
-transport-belt 202,102 W
-transport-belt 203,102 W
-transport-belt 204,102 W
-transport-belt 205,102 W
-transport-belt 206,102 W
-transport-belt 207,102 W
-transport-belt 208,102 W
-transport-belt 209,102 W
-transport-belt 210,102 W
-transport-belt 194,102 S
-transport-belt 194,103 S
-transport-belt 194,104 S
-underground-belt 194,105 S ug=in
-underground-belt 194,108 S ug=out
-transport-belt 194,109 S
-transport-belt 194,110 S
-transport-belt 194,111 S
-transport-belt 194,112 S
-transport-belt 194,113 S
-transport-belt 194,114 S
-transport-belt 194,115 S
-transport-belt 194,116 S
-transport-belt 194,117 S
-transport-belt 194,118 S
-transport-belt 194,119 S
-transport-belt 194,120 S
-transport-belt 194,121 S
-transport-belt 196,103 W
-transport-belt 197,103 W
-transport-belt 198,103 W
-transport-belt 199,103 W
-transport-belt 200,103 W
-transport-belt 201,103 W
-transport-belt 202,103 W
-transport-belt 203,103 W
-transport-belt 204,103 W
-transport-belt 205,103 W
-transport-belt 206,103 W
-transport-belt 207,103 W
-transport-belt 208,103 W
-transport-belt 209,103 W
-transport-belt 210,103 W
-transport-belt 211,103 W
-transport-belt 212,103 W
-transport-belt 195,103 S
-transport-belt 195,104 S
-underground-belt 195,105 S ug=in
-underground-belt 195,108 S ug=out
-transport-belt 195,109 S
-transport-belt 195,110 S
-transport-belt 195,111 S
-transport-belt 195,112 S
-transport-belt 195,113 S
-transport-belt 195,114 S
-transport-belt 195,115 S
-transport-belt 195,116 S
-transport-belt 195,117 S
-transport-belt 195,118 S
-transport-belt 195,119 S
-transport-belt 195,120 S
-transport-belt 195,121 S
-small-electric-pole 211,59
+transport-belt 210,102 S
+transport-belt 210,103 S
+transport-belt 210,104 S
+underground-belt 196,105 S ug=in
+underground-belt 196,108 S ug=out
+transport-belt 196,109 S
+underground-belt 198,105 S ug=in
+underground-belt 198,108 S ug=out
+transport-belt 198,109 S
+underground-belt 210,105 S ug=in
+underground-belt 210,108 S ug=out
+transport-belt 210,109 S
+underground-belt 211,105 S ug=in
+underground-belt 211,108 S ug=out
+transport-belt 211,109 S
+small-electric-pole 210,59
 small-electric-pole 205,62
 small-electric-pole 212,69
 small-electric-pole 205,69
+small-electric-pole 199,69
 small-electric-pole 205,76
-small-electric-pole 205,80
-small-electric-pole 205,85
+small-electric-pole 202,80
+small-electric-pole 202,85
+small-electric-pole 202,91
+small-electric-pole 202,97
+small-electric-pole 202,103

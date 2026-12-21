@@ -4,7 +4,7 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 ## Frontier and flight
 
-[2h11m50s field inspection](Kilnway-frontier.svg) · [Belted purple and yellow](Kilnway-science.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
+[2h11m50s field inspection](Kilnway-frontier.svg) · [Science layout comparison](Kilnway-columns.svg) · [Belted purple and yellow](Kilnway-science.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
 
 The latest four-minute comparison is **kw_defend132**. At 2h12 explosives was 55% researched. The swarm had installed all 44 steel furnaces, 672 trunk entities and 600 shop entities. The ore supply is still missing. Do not project lab rates onto the save. The plan has been restored to a 135-minute inspection horizon. Extend that line to observe later work.
 

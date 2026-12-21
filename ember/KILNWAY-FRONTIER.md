@@ -13,7 +13,7 @@ The plan starts once at steady50_ninety. The latest observation is kw_defend132 
 
 ## Advanced production
 
-The modules compile independently. Ground placement and power checks cover 210 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment predates the relocated academy and belted science rows. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
+The modules compile independently. Ground placement and power checks cover 211 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment predates the relocated academy and belted science rows. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
 
 | Supplied fixture | Result | Field connections |
 |---|---|---|
@@ -29,14 +29,18 @@ The circuit tails at y50 and y55 continue to the processor bank. The battery aci
 
 ## Belted science
 
-[Compiled layout](Kilnway-science.svg) · [Reusable pack rows](kw_packs.py) · [Launch and quarry connections](kw_packfeed.py) · [Joined test](kw_packtest.py)
+[Compare the two layouts](Kilnway-columns.svg) · [Compiled layout](Kilnway-science.svg) · [Reusable pack rows](kw_packs.py) · [Launch and quarry connections](kw_packfeed.py) · [Joined test](kw_packtest.py)
 
-The joined test starts with empty launch bins. The first packs of both colors reached storage in minute five. At six minutes the bins held 29 purple and 27 yellow packs. At ten minutes they held 105 and 103. That is **76 of each in the four-minute measurement window**. Use 18/min for sizing. Transfers arrive in batches, and the two dedicated productivity assemblers supply six modules/min.
+Both science rows have assemblers at y125, 129 and 133. The two output bins face the central plate lanes at y135. Batteries and frame assemblers share x200. Chemical and yellow science share x226. The two rail presses and three purple pack assemblers share x244.
 
-* Purple at (237,116) draws stone and bricks from the original quarry, steel from the last splitter, and iron for sticks from the mall drop. Red and green circuits continue past the module shop. Two productivity assemblers and one electric furnace assembler supply the row directly. The separate quarry test delivered 120 stone and 75 bricks/min against a budget of 90 and 60.
-* Yellow at (218,132) receives frames directly from the west. [The frame factory](kw_frames.py) includes electric engines. [Its supply line](kw_framefeed.py) taps motors and green circuits, produces batteries from plates and acid, and pipes lubricant from (−19,−15). The acid tap at (2,−22) feeds both batteries and [six processors](kw_chipacid.py). The frame test delivered 6.75/min.
+Compared with 1ad9969, the seven science and supply layouts use 791 ordinary belt tiles instead of 925. Horizontal tiles fell from 318 to 234, underground pairs from 34 to 27 and splitters from three to one. The counts exclude the unchanged bus and the upstream quarry. The two quarry lanes still run east together on y106 and 107.
+
+The joined test starts with empty launch bins. At six minutes the bins held 31 purple and 27 yellow packs. At ten minutes each held 108. That is **77 purple and 81 yellow in the four-minute measurement window**. Use 18/min for sizing. Transfers arrive in batches, and the two dedicated productivity assemblers supply six modules/min.
+
+* Purple at (237,109) draws stone and bricks from the original quarry and iron for sticks from the mall drop. The steel tail of the low-density structure presses feeds the rails. The final steel splitter feeds electric furnaces. Red and green circuits continue past the module shop. Two productivity assemblers and one electric furnace assembler supply the row directly. The separate quarry test delivered 120 stone and 75 bricks/min against a budget of 90 and 60.
+* Yellow at (222,122) receives frames from the west on y122. Steel enters the frame line at (198,66). [The frame factory](kw_frames.py) includes electric engines. [Its supply line](kw_framefeed.py) taps motors and green circuits, produces batteries from plates and acid, and pipes lubricant from (−19,−15). The acid tap at (2,−22) feeds both batteries and [six processors](kw_chipacid.py). The frame test delivered 6.75/min.
 * Two inserters feed yellow from the launch district when the network has more than 50 of the respective item. This gives the first rocket priority. Other consumers can still draw from those stocks. Allow 18 low-density structures and 12 processors/min for yellow at 18 packs/min. Both launch bins held 50 at minutes six and ten in the joined test.
-* The two output chests at (245,142) and (225,145) serve the existing laboratory requester. None of the eight ingredient ports requires a carry order. The ten layouts including supply routes and the academy need 1,367 straight or turning belts, 76 underground belt pieces and 160 underground pipe pieces, plus the launch spine changes.
+* The two output chests at (240,135) and (229,135) serve the existing laboratory requester. None of the eight ingredient ports requires a carry order. The ten layouts including supply routes and the academy need 1,231 straight or turning belts, 62 underground belt pieces and 158 underground pipe pieces, plus the launch spine changes.
 
 The test uses the surveyed quarry with coal, powered buildings, and supplied plates, steel, circuits, plastic, engine units, lubricant and sulfuric acid at the factory boundaries. It exercises actual acid and lubricant routes, batteries, electric engines, frames, rails, productivity modules, furnaces, low-density structures, processors and both science rows. It does not test upstream capacity, competing rocket launches, robot construction or pack consumption. The 135-minute inspection horizon still precedes these unlocks in the observed run.
 
@@ -62,6 +66,7 @@ python -B kw_launch.py --check
 python -B kw_chipacid.py --test
 python -B kw_packtest.py --debug
 python -B kw_packmap.py
+python -B kw_columns.py
 python -B kw_screen.py
 python -B kw_ship.py
 python -B kw_check.py

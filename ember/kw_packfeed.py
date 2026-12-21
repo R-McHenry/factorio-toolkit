@@ -14,21 +14,14 @@ def west(p,y,left,right,gaps=()):
 
 def steel():
     p=Parts()
-    # Continue south at the last steel splitter. First split to furnaces,
-    # then put the low-volume frame branch on the second westbound lane.
-    p.col(263,68,102)
-    p.put('splitter',262,103,'S')
-    p.col(263,104,114)
-    west(p,104,242,262,[(254,259)])
-    p.put('splitter',241,103,'W')
-    west(p,104,239,240)
-    p.col(238,104,115)
-    west(p,103,231,240,[(232,235)])
-    p.col(230,103,104)
-    p.under(230,105,108)
-    p.col(230,109,114)
-    west(p,115,208,230)
-    p.col(207,115,121)
+    # Each steel consumer uses its nearest drop. The structure presses
+    # return their unused steel straight into the rail column.
+    p.col(263,68,114)
+    p.col(242,94,99)
+    p.under(242,100,103)
+    p.row(242,246,104)
+    p.col(247,104,104)
+    p.under(247,105,108)
     p.save('kw_packsteel')
 
 def violet():
@@ -38,19 +31,17 @@ def violet():
         p.row(181,231,y)
         p.put('underground-belt',232,y,'E ug=in')
         p.put('underground-belt',235,y,'E ug=out')
-    p.row(236,236,106)
-    p.col(237,106,115)
-    p.put('underground-belt',236,107,'E ug=in')
-    p.put('underground-belt',239,107,'E ug=out')
-    p.row(240,255,107)
+    p.row(236,247,106)
+    p.col(248,106,108)
+    p.row(236,245,107)
+    p.put('underground-belt',246,107,'E ug=in')
+    p.put('underground-belt',249,107,'E ug=out')
+    p.row(250,255,107)
     p.col(256,107,114)
-    # The stick machine needs less than one plate a second.
-    p.put('fast-inserter',235,112,'W')
-    p.put('underground-belt',236,112,'E ug=in')
-    p.put('underground-belt',240,112,'E ug=out')
-    p.row(241,250,112)
-    p.col(251,112,115)
-    p.pole(236,111)
+    # The stick machine stands immediately beside the mall iron drop.
+    p.put('fast-inserter',235,109,'W')
+    p.row(236,236,109)
+    p.pole(236,110)
     # Extend the two circuit tails. Two additional module assemblers allow
     # the original speed and productivity bins to keep serving construction.
     p.col(249,76,84)
@@ -64,18 +55,15 @@ def violet():
     p.pole(251,80)
     p.col(256,79,91)
     p.under(256,92,94)
-    west(p,95,253,256)
-    p.col(252,95,99)
-    p.under(252,100,102)
-    p.under(252,103,108)
-    p.col(252,109,125)
-    west(p,126,252,252)
+    west(p,95,255,256)
+    p.col(254,95,104)
+    p.under(254,105,108)
+    p.col(254,109,118)
+    west(p,119,250,254)
     p.under(250,86,91)
     p.col(250,92,92)
     p.row(250,256,93)
-    p.col(257,93,99)
-    p.under(257,100,102)
-    p.col(257,103,114)
+    p.col(257,93,114)
     # A local electric furnace shop. The hall's building stock stays intact.
     p.put('assembling-machine-2',260,113,'recipe=electric-furnace')
     p.put('long-handed-inserter',258,112,'W')
@@ -84,8 +72,8 @@ def violet():
     p.put('inserter',260,115,'N')
     p.pole(258,114)
     p.pole(262,114)
-    p.col(260,116,127)
-    west(p,128,252,260)
+    p.col(260,116,119)
+    west(p,120,250,260)
     p.save('kw_violetfeed')
 
 def gold():
@@ -93,20 +81,18 @@ def gold():
     # Draw from the real launch bins only above the first-rocket reserve.
     for x,y,d,item in [(244,68,'W','low-density-structure'),(274,96,'N','processing-unit')]:
         p.put('inserter',x,y,d+' connect_to_logistic_network=true logistic_condition=\'{"comparator":">","constant":50,"first_signal":{"type":"item","name":"'+item+'"}}\'')
+    # One parallel westbound pair over the two north-south through lanes.
     p.col(245,68,101)
-    west(p,102,220,245,[(232,235),(224,228)])
-    p.col(219,102,103)
-    p.under(219,104,108)
+    west(p,102,224,245,[(232,235),(227,231)])
+    p.col(223,102,104)
     west(p,97,270,274)
     p.col(269,97,100)
-    west(p,101,227,269,[(262,266),(243,247),(232,235)])
-    p.col(226,101,102)
-    p.under(226,103,108)
-    for x in (219,226):
-        p.col(x,109,113)
-        p.under(x,114,116)
-        p.col(x,117,131)
-    p.row(216,217,132)
+    west(p,101,231,269,[(262,266),(253,258),(243,246),(232,235)])
+    p.col(230,101,104)
+    for x in (223,230):
+        p.under(x,105,108)
+        p.col(x,109,121)
+    p.row(216,221,122)
     p.save('kw_goldfeed')
 
 if __name__=='__main__':

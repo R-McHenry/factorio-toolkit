@@ -1,25 +1,25 @@
 import Assembler, Chest from "machines.fk"
-module Pack box (0,0) (14,26) {
+module Pack box (-1,0) (12,26) {
   line = Literal<file="kw_purple.ent"> @(0,0)
-  rail0 = Assembler<entity=assembling-machine-2,recipe=rail> @(4,3)
-  rail1 = Assembler<entity=assembling-machine-2,recipe=rail> @(4,7)
-  port rock: in stone @(0,0,n)
+  rods = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(0,3)
+  rail0 = Assembler<entity=assembling-machine-2,recipe=rail> @(7,4)
+  rail1 = Assembler<entity=assembling-machine-2,recipe=rail> @(7,8)
+  port rock: in stone @(11,0,n)
   net userock: rock -> rail0.feed duty=0.525, rail1.feed duty=0.525
-  port steel: in steel-plate @(1,0,n)
+  port steel: in steel-plate @(10,0,n)
   net usesteel: steel -> rail0.feed duty=0.525, rail1.feed duty=0.525
-  rods = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(11,2)
-  port plate: in iron-plate @(14,0,n)
+  port plate: in iron-plate @(0,0,w)
   net useplate: plate -> rods.feed duty=0.525
   net useRod: rods.take duty=0.525 -> rail0.feed duty=0.525, rail1.feed duty=0.525
   net track: rail0.take duty=0.525, rail1.take duty=0.525 -> bench0.feed, bench1.feed, bench2.feed
-  port moduleIn: in productivity-module @(14,10,e)
+  port moduleIn: in productivity-module @(12,10,e)
   net usemoduleIn: moduleIn -> bench0.feed, bench1.feed, bench2.feed
-  port kiln: in electric-furnace @(14,12,e)
+  port kiln: in electric-furnace @(12,11,e)
   net usekiln: kiln -> bench0.feed, bench1.feed, bench2.feed
-  bench0 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(4,16)
-  bench1 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(4,20)
-  bench2 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(4,24)
-  finished = Chest<entity=storage-chest> @(8,26)
+  bench0 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(7,16)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(7,20)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(7,24)
+  finished = Chest<entity=storage-chest> @(3,26)
   net science: bench0.take, bench1.take, bench2.take -> finished.fill
 }
-row = Pack @(237,116)
+row = Pack @(237,109)
