@@ -1,7 +1,7 @@
 """Bring the arm workshop online from the mill relay alone.
 
 The first mill and sprint generators use REACH and transfer_start. To render
-just those two stamps in memory, call sources(). Run python -B kw_shopreach.py
+the relay and transfer stamps in memory, call sources(). Run python -B kw_shopreach.py
 to verify coverage, early power and the undergrounds without starting a game.
 """
 from collections import defaultdict
@@ -16,13 +16,17 @@ from fk.api import Catalog, elaborate, force, read_layout, read_reading, standin
 from fk.circuits.copper import wires_of
 from fk.layout.text import dumps
 
-REACH = (98,47)
+REACH = (77,58)
+EAST = (148,40)
+EAST_STEM = 'kw_firstmill_east1'
+SPANS = {'reach': ((77,51),(77,55)),
+         'east1': ((130,27),(131,33),(137,33),(142,35),(144,38))}
 MILL = 'kw_firstmill_reach'
 FEED = 'kw_sprint_transfer'
 
 
 def transfer_start(t):
-    """Iron crosses under the four cells of the new mill relay at x96."""
+    """Keep the northbound transfer on x96 clear of the workshop."""
     for start,end in ((54,50),(49,44),(42,37)):
         t.put('underground-belt',96,start,'N ug=in')
         t.put('underground-belt',96,end,'N ug=out')
@@ -35,14 +39,18 @@ def _render():
     force(research='none')
     cat = Catalog.load()
     files, stamps = {}, {}
-    for name in (MILL,FEED):
+    for name in (MILL,EAST_STEM,FEED):
         filename = name+'.ent'
         lines = Path(filename).read_text().splitlines()
         p = Parts()
-        if name == MILL:
+        if name in (MILL,EAST_STEM):
             assert lines[-1].startswith('roboport ')
-            p.lines.extend(lines[:-1])
-            p.put('roboport',*REACH)
+            span = SPANS[name.rsplit('_',1)[1]]
+            additions = {f'small-electric-pole {x},{y}' for x,y in span}
+            p.lines.extend(line for line in lines[:-1] if line not in additions)
+            for x,y in span:
+                p.pole(x,y)
+            p.put('roboport',*(REACH if name == MILL else EAST))
         else:
             assert lines[0].startswith('long-handed-inserter 96,56 ')
             p.lines.append(lines[0])
@@ -107,31 +115,38 @@ def check():
         return all(-r<=a-b<r for a,b in zip(q,p))
     def linked(q,p):
         return max(abs(a-b) for a,b in zip(q,p))<=2*reach
-    for target in [(54,0),tags['busPort'],tags['shopPort'],tags['east1']]:
+    for target in [(33,41),tags['busPort'],tags['shopPort']]:
         assert linked(target,REACH), target
-    assert inside((92,77),tags['shopPort'],reach)
+    assert tags['east1'] == EAST and linked(EAST,tags['busPort']) and linked(EAST,(198,3))
+    wing = read_layout('kw_stores_arms.fkp')
+    for e in wing.entities.values():
+        if 'chest' in e.name or 'logistic_condition' in dict(e.attrs):
+            assert inside(wing.xy(e),REACH,reach), wing.xy(e)
+    ports -= {(-33,34),(-7,38)}
+    old = ((98,47),(148,18))
     # Protect every previously serviced requester, output and controlled arm.
-    lost = {q for q in zones if inside(q,(98,40),reach)
+    lost = {q for q in zones if any(inside(q,p,reach) for p in old)
             and not any(inside(q,p,reach) for p in ports)}
     assert not lost,lost
     for q in other:
-        if inside(q,(98,40),radius) and not inside(q,REACH,radius):
+        if any(inside(q,p,radius) for p in old) and not inside(q,REACH,radius):
             assert any(inside(q,p,radius) for p in ports),q
     # Only count poles buildable before this relay comes online.
-    grid = read_layout('kw_district_works.fkp')
     graph = defaultdict(set)
     def tie(a,b):
         if dist(a,b)<=7.5:
             graph[a].add(b)
             graph[b].add(a)
-    for w in grid.wires:
-        if w.colour=='copper':
-            tie(grid.xy(grid.entities[w.a]),grid.xy(grid.entities[w.b]))
+    for stem in ('kw_district_works','kw_district_eastiron','kw_armspan','kw_stores_arms','rangeeast'):
+        grid = read_layout(stem+'.fkp')
+        for w in grid.wires:
+            if w.colour=='copper':
+                tie(grid.xy(grid.entities[w.a]),grid.xy(grid.entities[w.b]))
     active = Path('kilnway-open.plan').read_text()
     for x,y,i,j in re.findall(r'wire @(-?\d+),(-?\d+) \S+ @(-?\d+),(-?\d+) \S+ copper',active):
         tie((int(x),int(y)),(int(i),int(j)))
-    live = {(42,44)}
-    for port in (REACH,tags['shopPort']):
+    live = {(42,44),(56,-6)}
+    for port in (REACH,tags['busPort'],EAST,tags['shopPort']):
         todo = list(live)
         while todo:
             for p in graph[todo.pop()]-live:
@@ -157,7 +172,7 @@ def check():
         else:
             assert kind=='transport-belt' or ug=='out'
         y -= 1
-    print('Upper arm shop reached without bus relay. No logistic or construction losses. One extra iron belt.')
+    print('First relay covers arm production and collection. Bus port links the east mine. No reach losses.')
 
 
 if __name__ == '__main__':

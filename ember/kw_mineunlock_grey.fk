@@ -1,0 +1,4 @@
+module MagazineRow box (-1,-1) (13,1) {
+  parts = Literal<file="kw_mineunlock_grey.ent"> @(0,0)
+}
+work = MagazineRow @(35,16)

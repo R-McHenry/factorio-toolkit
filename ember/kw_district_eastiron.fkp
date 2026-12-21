@@ -16,12 +16,17 @@ inst oreline/pathway literal origin 30,-140 rot 0
 inst spur module origin 0,0 rot 0
 inst spur/block literal origin 0,0 rot 0
 w 0 copper east1/parts/1 east1/parts/2
+w 0 copper east1/parts/1 east1/parts/59
 w 0 copper east1/parts/2 east1/parts/3
 w 0 copper east1/parts/3 east1/parts/4
 w 0 copper east1/parts/4 east1/parts/5
 w 0 copper east1/parts/5 east1/parts/6
 w 0 copper east1/parts/6 east1/parts/7
 w 0 copper east1/parts/7 east1/parts/8
+w 0 copper east1/parts/59 east1/parts/60
+w 0 copper east1/parts/60 east1/parts/61
+w 0 copper east1/parts/61 east1/parts/62
+w 0 copper east1/parts/62 east1/parts/63
 w 0 copper east3/parts/1 east3/parts/2
 w 0 copper east3/parts/2 east3/parts/3
 w 0 copper east3/parts/3 east3/parts/4
@@ -114,7 +119,12 @@ e east1/parts/55 transport-belt 134,-4 W
 e east1/parts/56 transport-belt 133,-4 W
 e east1/parts/57 transport-belt 132,-4 W
 e east1/parts/58 transport-belt 131,-4 W
-e east1/parts/59 roboport 148,18
+e east1/parts/59 small-electric-pole 130,27
+e east1/parts/60 small-electric-pole 131,33
+e east1/parts/61 small-electric-pole 137,33
+e east1/parts/62 small-electric-pole 142,35
+e east1/parts/63 small-electric-pole 144,38
+e east1/parts/64 roboport 148,40
 e east3/parts/1 small-electric-pole 231,-19
 e east3/parts/2 small-electric-pole 237,-19
 e east3/parts/3 small-electric-pole 243,-19

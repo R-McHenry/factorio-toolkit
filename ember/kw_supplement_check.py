@@ -204,13 +204,13 @@ assert 7*1.9*5 <= 60*rates.inserter_rate('fast-inserter',hand=1,bulk_hand=1)
 sources = {'production-science-pack':((254,138),12),
            'utility-science-pack':((242,134),12),
            'chemical-science-pack':((230,70),8),
-           'military-science-pack':((43,13),1)}
+           'military-science-pack':((43,19),1)}
 for recipe,(dest,total) in sources.items():
     assert props[dest][0] in ('storage-chest','passive-provider-chest')
     if recipe=='military-science-pack':
         # The five bodies are placed before their recipes unlock.
-        assert overlays[dest]=='kw_ordnance_arms'
-        benches=[q for q,(name,d,a) in props.items() if overlays.get(q)=='kw_ordnance_grey'
+        assert overlays[dest]=='kw_mineunlock_arms'
+        benches=[q for q,(name,d,a) in props.items() if overlays.get(q)=='kw_mineunlock_grey'
                  and f'  recipe @{q[0]},{q[1]} {name} {recipe}' in plan.splitlines()]
     else:
         benches = [q for q,(name,d,a) in props.items()

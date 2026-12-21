@@ -1,0 +1,7 @@
+# Coal can reach the mixing splitter before the western mine is powered.
+[
+  at 100m
+  when done westMix
+  coalHopper: paste kw_westhopper.fkp @0,0 ghosts strict
+]
+on millCoal repeat 120s when built coalHopper and have coal >= 350 do carry coal 100 in @-78,50

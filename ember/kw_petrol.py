@@ -72,7 +72,10 @@ def check():
     modules-= {(s,'0','0') for s in ('sb_chemfeed',LANE,LINK)}
     if LANE+'.fkp' in plan_text:
         assert 'sb_chemfeed.fkp' not in plan_text and LINK+'.fkp' in plan_text
-    occupied,belts,boxes,poles,ports={}, {}, {}, set(), {(8,8)}
+    from fk.api import read_reading
+    initial=read_reading('history90_layout.json').layout
+    ports={initial.xy(e) for e in initial.entities.values() if e.name=='roboport'}-{(-7,38),(-33,34)}
+    occupied,belts,boxes,poles={}, {}, {}, set()
     jacks=set()
     arms={}
     for stem,a,b in sorted(modules)+[(LANE,'0','0'),(LINK,'0','0')]:

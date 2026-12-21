@@ -1,0 +1,7 @@
+fkp 3 kw_mineunlock_grey
+inst work module origin 35,16 rot 0 box -1,-1,13,1
+inst work/parts literal origin 35,16 rot 0
+e work/parts/1 assembling-machine-1 35,16
+e work/parts/2 assembling-machine-1 39,16
+e work/parts/3 assembling-machine-2 43,16
+e work/parts/4 assembling-machine-2 47,16

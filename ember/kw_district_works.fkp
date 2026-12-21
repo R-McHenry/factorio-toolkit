@@ -3,8 +3,6 @@ inst batteryLine module origin 0,0 rot 0
 inst batteryLine/parts literal origin 0,0 rot 0
 inst bridge module origin 0,0 rot 0
 inst bridge/parts literal origin 0,0 rot 0
-inst busPort module origin 127,88 rot 0
-inst busPort/relay literal origin 127,88 rot 0
 inst coalPit module origin 0,0 rot 0
 inst coalPit/coal literal origin 96,94 rot 0
 inst feed module origin 0,0 rot 0
@@ -17,8 +15,6 @@ inst reach module origin 0,0 rot 0
 inst reach/parts literal origin 0,0 rot 0
 inst shopGrid module origin 0,0 rot 0
 inst shopGrid/block literal origin 0,0 rot 0
-inst shopPort module origin 88,97 rot 0
-inst shopPort/relay literal origin 88,97 rot 0
 inst south module origin 0,0 rot 0
 inst south/parts literal origin 0,0 rot 0
 w 0 copper bridge/parts/1 bridge/parts/2
@@ -27,6 +23,7 @@ w 0 copper bridge/parts/3 bridge/parts/4
 w 0 copper bridge/parts/4 bridge/parts/5
 w 0 copper bridge/parts/5 bridge/parts/6
 w 0 copper bridge/parts/6 feed/poles/25
+w 0 copper bridge/parts/6 reach/parts/10
 w 0 copper coalPit/coal/99 coalPit/coal/100
 w 0 copper coalPit/coal/100 coalPit/coal/101
 w 0 copper coalPit/coal/102 coalPit/coal/103
@@ -73,6 +70,8 @@ w 0 copper reach/parts/5 reach/parts/6
 w 0 copper reach/parts/6 reach/parts/7
 w 0 copper reach/parts/7 reach/parts/8
 w 0 copper reach/parts/8 reach/parts/9
+w 0 copper reach/parts/10 reach/parts/11
+w 0 copper reach/parts/11 shopGrid/block/9
 w 0 copper shopGrid/block/2 shopGrid/block/3
 w 0 copper shopGrid/block/3 shopGrid/block/4
 w 0 copper shopGrid/block/4 shopGrid/block/5
@@ -132,7 +131,6 @@ e bridge/parts/3 small-electric-pole 60,44
 e bridge/parts/4 small-electric-pole 66,44
 e bridge/parts/5 small-electric-pole 72,44
 e bridge/parts/6 small-electric-pole 78,44
-e busPort/relay/1 roboport 127,88
 e coalPit/coal/6 transport-belt 42,60 E
 e coalPit/coal/7 transport-belt 43,60 E
 e coalPit/coal/8 transport-belt 44,60 E
@@ -313,14 +311,15 @@ e reach/parts/6 small-electric-pole 109,21
 e reach/parts/7 small-electric-pole 115,21
 e reach/parts/8 small-electric-pole 121,21
 e reach/parts/9 small-electric-pole 127,21
-e reach/parts/10 roboport 98,47
+e reach/parts/10 small-electric-pole 77,51
+e reach/parts/11 small-electric-pole 77,55
+e reach/parts/12 roboport 77,58
 e shopGrid/block/2 small-electric-pole 87,83
 e shopGrid/block/3 small-electric-pole 87,78
 e shopGrid/block/4 small-electric-pole 87,72
 e shopGrid/block/5 small-electric-pole 87,68
 e shopGrid/block/6 small-electric-pole 87,62
 e shopGrid/block/9 small-electric-pole 76,60
-e shopPort/relay/1 roboport 88,97
 e south/parts/1 small-electric-pole 122,67
 e south/parts/2 small-electric-pole 128,67
 e south/parts/3 small-electric-pole 134,67

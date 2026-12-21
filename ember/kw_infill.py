@@ -1,4 +1,4 @@
-"""Give the first available drills to western iron while connecting all three mines.
+"""Feed the western iron and copper furnaces together from the first drill orders.
 
 python -B kw_infill.py --build regenerates the startup and reserve FK stamps.
 The district compiler uses split_coal to keep the power trunk in its first order.
@@ -62,12 +62,14 @@ def check(build=False):
             plan=Path(file).read_text()
             for l in split():
                 assert plan.count('paste '+l.name+'.fkp ')==1, l.name
+            assert plan.index('  copperInfill: paste') < plan.index('  wire @-56,21 small-electric-pole @-53,19')
             assert 'when built westDig or made electric-mining-drill >= 74 or time >= 116m' in plan
-            assert 'carry electronic-circuit 60 in @28,32 --slot 2' in plan
+            for count,x in ((30,28),(12,20),(18,24)):
+                assert f'carry electronic-circuit {count} in @{x},32' in plan
         for main,qty in [('works',0),('utilities',18)]:
             layout=read_layout('kw_district_'+main+'.fkp')
             assert Counter(e.name for e in layout.entities.values())[DRILL]==qty
-    print('Twelve drill positions move behind western iron. All belt and power placements remain early.')
+    print('Both copper feeds start with western iron. Four iron and five plastic drills follow.')
 
 
 if __name__=='__main__':

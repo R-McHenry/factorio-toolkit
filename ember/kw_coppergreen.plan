@@ -1,0 +1,18 @@
+# Use the full furnace by the copper field while the two plate pickup arms
+# are under construction. This first batch supplies 180 wire for 60 boards.
+[
+  at 97m
+  when done hatchery and finished @-44,33 >= 90
+  carry copper-plate 90 out @-44,33
+  carry copper-plate 90 in @-52,14 --slot 0
+]
+# Reserve one half of the copper split for the northern trunk. The other
+# half passes the wire press at y13 and y14 before returning surplus north.
+[
+  at 103m
+  when done hatchery and done scienceCopper and done sideLanes and done redOre
+  upperCopper: paste kw_blueshift.fkp @0,11 ghosts strict
+  wire @-53,19 small-electric-pole @-47,20 small-electric-pole copper
+  when built upperCopper
+  turn @-47,19 transport-belt E
+]

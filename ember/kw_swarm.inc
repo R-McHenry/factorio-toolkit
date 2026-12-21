@@ -15,19 +15,34 @@
 ]
 # Preserve the four frame presses. Feed the two original finishers from the west.
 [
-  at 93m05s
+  at 92m30s
   hatchery: paste kw_hatchery_boards.fkp @0,0 ghosts strict
-  hatchJoin: paste kw_hatchery_join.fkp @0,0 ghosts strict
   wire @-58,11 small-electric-pole @-53,8 small-electric-pole copper
   wire @-21,6 small-electric-pole @-19,10 small-electric-pole copper
+]
+[
+  at 93m05s
+  hatchJoin: paste kw_hatchery_join.fkp @0,0 ghosts strict
+]
+# The starter requester supplies both finishers until a west circuit batch
+# is on the belt. The steel lift frees the requester needed by explosives.
+[
+  at 99m
+  when (built hatchery and finished @-51,10 >= 48) or research logistic-robotics or (time >= 115m and research explosives and ghosts requester-chest >= 1 and have requester-chest < 1)
+  request @-28,-2 requester-chest electronic-circuit=0
+  at +10s
+  hatchDesk: decon -28,-2,-28,-2
 ]
 [
   when built hatchDesk
   hatchTip: paste kw_hatchery_tip.fkp @0,0 ghosts strict
 ]
 [
+  # Sixteen drills need 48 boards. Issue one batch before the frame buffer refills.
+  at 95m30s
+  carry electronic-circuit 48 in @28,32 --slot 2
   at 99m20s
-  request @-19,1 requester-chest battery=14 steel-plate=7 electric-engine-unit=6 electronic-circuit=36
+  request @-19,1 requester-chest battery=14 steel-plate=7 electric-engine-unit=6 electronic-circuit=12
   # The quarry and turret shops get their output chests first.
   at 111m
   swarmMotor: paste kw_longs.fkp @-14,-27 ghosts strict

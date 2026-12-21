@@ -99,7 +99,7 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
-    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
+    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper westCoal westTunnels coalReserve westBelts',
     'Power and robots':'prime campusWorkers campusHaulers upperCopper hiveFuel driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
     'Construction':'pitCrew portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
     'Relay inputs':'steelLift steamIron redOre redOverflow redSpur portChips',
@@ -248,6 +248,41 @@ def workshop_gaps(stem,end=None):
             print(f'    {t/3600:6.2f}m  {pos:11} {n:22} '+', '.join(f'{k} x{q}' for k,q in qty.most_common()))
 
 
+def supplies(stem,rows,end=None):
+    """Compare production with the actual hands at the two starter presses."""
+    hands={(20,30):'gear',(18,31):'board',(20,34):'pickup',(28,34):'drill',
+           (-8,42):'circuit out',(-8,44):'circuit in',(-8,48):'gears',(-10,46):'arm out'}
+    start=rows[min(rows)]
+    endtick=min(max(rows),end*3600) if end is not None else max(rows)
+    print(stem,'survey   totals | arms  long  drills  AM2  belts  steel  reds  ports  builders | absent hands')
+    seen=set()
+    def show(tick,status):
+        interval=max(t for t in rows if t<=tick)
+        b=rows[interval]
+        def made(k):
+            return b['made'].get(k,0)-start['made'].get(k,0)
+        values=[made(k) for k in ('inserter','long-handed-inserter','electric-mining-drill',
+                  'assembling-machine-2','transport-belt','steel-plate','advanced-circuit','roboport')]
+        print(f'{tick/3600:6.2f}  {interval/3600:6.2f}',*(f'{n:5d}' for n in values),f"{sum(b['robots']):6d}",' | ',status)
+    with record(stem,'.jsonl').open('rb') as stream:
+        for line in stream:
+            if b'"seen"' not in line:continue
+            r=json.loads(line)
+            if r.get('row')!='view' or r['tick']>endtick or r['tick'] in seen:continue
+            bounds=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])
+            if not bounds:continue
+            x,y,i,j=map(int,bounds.groups())
+            if not all(x<=a<=i and y<=b<=j for a,b in hands):continue
+            live=set()
+            for key,info in r['result']['seen'].items():
+                x,y,n=key.split('/')[-1].split(',')
+                if 'inserter' in n and info['state']=='standing':live.add((int(x),int(y)))
+            absent=[name for q,name in hands.items() if q not in live]
+            seen.add(r['tick'])
+            show(r['tick'],', '.join(absent) or 'all eight installed')
+    if endtick not in seen:show(endtick,'production through last interval')
+
+
 def starter(stem,end=None):
     """A converted assembler must never put construction parts into the science belt."""
     from collections import Counter
@@ -302,6 +337,7 @@ def main():
     ap.add_argument('--start',type=int)
     ap.add_argument('--end',type=int)
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
+    ap.add_argument('--supply',action='store_true',help='Compare construction output and both sets of starter inserters.')
     ap.add_argument('--starter',action='store_true',help='Check early build milestones and the original lab belt for misplaced items.')
     ap.add_argument('--workshops',action='store_true',help='Show full outputs and unfilled ingredient deliveries with coordinates.')
     ap.add_argument('--plan',choices=['kilnway.plan','kilnway-open.plan'],default='kilnway-open.plan')
@@ -340,6 +376,8 @@ def main():
         print('Stopped before a second interval. Check',record(args.play,'.log'))
         return code or 1
     report(rows,args.start,args.end)
+    if args.supply:
+        for name in args.names:supplies(name,rows[name],args.end)
     if args.fronts:
         for name in rows:fronts(name,args.end)
     if args.starter or args.play:

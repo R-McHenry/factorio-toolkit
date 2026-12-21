@@ -1,0 +1,60 @@
+fkp 3 kw_mineunlock_supply
+inst work module origin 36,18 rot 0 box 0,0,11,27
+inst work/parts literal origin 36,18 rot 0
+w 0 copper work/parts/52 work/parts/53
+w 0 copper work/parts/53 work/parts/54
+e work/parts/1 inserter 39,45 S
+e work/parts/2 transport-belt 39,44 W
+e work/parts/3 transport-belt 38,44 W
+e work/parts/4 transport-belt 37,44
+e work/parts/5 transport-belt 37,43
+e work/parts/6 transport-belt 37,42
+e work/parts/7 transport-belt 37,41
+e work/parts/8 transport-belt 37,40
+e work/parts/9 transport-belt 37,39
+e work/parts/10 transport-belt 37,38
+e work/parts/11 transport-belt 37,37
+e work/parts/12 transport-belt 37,36
+e work/parts/13 transport-belt 37,35
+e work/parts/14 transport-belt 37,34
+e work/parts/15 transport-belt 37,33
+e work/parts/16 transport-belt 37,32
+e work/parts/17 transport-belt 37,31
+e work/parts/18 long-handed-inserter 37,29 S
+e work/parts/19 transport-belt 37,27
+e work/parts/20 transport-belt 37,26
+e work/parts/21 transport-belt 37,25
+e work/parts/22 transport-belt 37,24
+e work/parts/23 transport-belt 37,23
+e work/parts/24 transport-belt 37,22
+e work/parts/25 transport-belt 37,21 W
+e work/parts/26 transport-belt 36,21
+e work/parts/27 transport-belt 36,20
+e work/parts/28 transport-belt 36,19 E
+e work/parts/29 transport-belt 37,19 E
+e work/parts/30 transport-belt 38,19 E
+e work/parts/31 transport-belt 39,19 E
+e work/parts/32 transport-belt 40,19 S
+e work/parts/33 transport-belt 40,20 E
+e work/parts/34 transport-belt 41,20 E
+e work/parts/35 transport-belt 42,20 E
+e work/parts/36 transport-belt 43,20 E
+e work/parts/37 transport-belt 44,20 E
+e work/parts/38 transport-belt 45,20 E
+e work/parts/39 transport-belt 46,20
+e work/parts/40 transport-belt 46,19 E
+e work/parts/41 inserter 36,18 S
+e work/parts/42 inserter 46,18 S
+e work/parts/43 inserter 38,27 S
+e work/parts/44 transport-belt 38,26
+e work/parts/45 transport-belt 38,25
+e work/parts/46 transport-belt 38,24
+e work/parts/47 transport-belt 38,23
+e work/parts/48 transport-belt 38,22
+e work/parts/49 transport-belt 38,21
+e work/parts/50 transport-belt 38,20 E
+e work/parts/51 long-handed-inserter 38,18 S
+e work/parts/52 small-electric-pole 37,18
+e work/parts/53 small-electric-pole 39,25
+e work/parts/54 small-electric-pole 39,27
+e work/parts/55 small-electric-pole 47,18

@@ -1,0 +1,7 @@
+fkp 3 kw_mineunlock_rapid
+inst work module origin 43,16 rot 0 box -6,-2,2,0
+inst work/parts literal origin 43,16 rot 0
+e work/parts/1 fast-inserter 37,16 W
+e work/parts/2 fast-inserter 41,16 W
+e work/parts/3 fast-inserter 45,16 E
+e work/parts/4 fast-inserter 43,14

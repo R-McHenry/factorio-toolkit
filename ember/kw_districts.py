@@ -35,7 +35,7 @@ ZONES={
 }
 # Operations such as replacing two occupied belts have to address exactly
 # their own footprint. Leave those stamps separately addressable in FK.
-INDIVIDUAL=set('steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midStarter midLandingPad midFoundations midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
+INDIVIDUAL=set('shopPort busPort steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midStarter midLandingPad midFoundations midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
 
 @lru_cache(None)
 def layout(name):
@@ -169,11 +169,11 @@ def compile_zones(save=False):
 # "made" covers the force's entire history. The starting factory has made
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 WAVES = [
-    ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 102m', 'plantWorks'),
+    ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 108m', 'plantWorks'),
     ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or time >= 109m)',
-     'coal steelrow mill cuMill plantEastIron east2 plantCopper'),
+     'busPort coal steelrow mill cuMill plantEastIron east2 plantCopper'),
     ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
-     'shop plantUtilities labLine'),
+     'shopPort shop plantUtilities labLine'),
     ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',
      'plantService bluePort plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
     ('Full bus and outlying districts', 'when done secondMill and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
@@ -256,9 +256,13 @@ def check_early_power(plan):
             tie(a,b)
     live={(42,44)}
     while (more:=live.union(*(graph[p] for p in live)))!=live:live=more
+    for tag in ('busPort','shopPort'):
+        m=re.search(r'^  '+tag+r': paste kw_port\.fkp @(-?\d+),(-?\d+) ',plan,re.M)
+        pos=tuple(map(int,m.groups()))
+        relays[pos]=cat.cells('roboport',pos,0)
     assert relays.keys()=={REACH,(88,97),(127,88)}
     # Each port is in logistics range of its predecessor when it comes up.
-    for a,b in [(REACH,(127,88)),(REACH,(88,97)),((54,0),REACH)]:
+    for a,b in [(REACH,(127,88)),(REACH,(88,97)),((33,41),REACH)]:
         assert max(abs(a[0]-b[0]),abs(a[1]-b[1]))<=50
     for q,tiles in relays.items():
         assert any(max(abs(x-i),abs(y-j))<=2 for x,y in tiles for i,j in live),q
@@ -299,8 +303,9 @@ def check_priority():
                   built=frozenset(built),done=frozenset([required[group]] if previous else []))
         return holds(gates[group],look)[0]
     assert WAVES[0][1].startswith('at 96m') and WAVES[0][2]=='plantWorks'
-    assert not ready(0,101,ports=1)
-    assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and ready(0,102)
+    # Keep the first new port on the western pit even when steel arrives after 102m.
+    assert not ready(0,107,ports=1)
+    assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and ready(0,108)
     # The 90-minute factory has made 47 furnaces. Deliver enough for the
     # western rows and a third relay before competing for ore infrastructure.
     assert not ready(1,108,ports=3,furnaces=78)

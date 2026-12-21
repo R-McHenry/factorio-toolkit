@@ -90,7 +90,10 @@ def check():
         assert 'sb_sulfur_in' not in plan_stems and 'request @212,51' not in source
     # Permit evaluating the replacement even before the plan is edited.
     cells={}
-    ports={(8,8)}
+    from fk.api import read_reading
+    base=read_reading('history90_layout.json').layout
+    ports={base.xy(e) for e in base.entities.values() if e.name=='roboport'}-{(-33,34),(-7,38)}
+    assert {(33,41),(8,8)}<=ports
     live={}
     anchors=set()
     cost=Counter()

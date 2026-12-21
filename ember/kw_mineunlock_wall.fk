@@ -1,0 +1,4 @@
+module WallBench box (-1,-1) (1,1) {
+  parts = Literal<file="kw_mineunlock_wall.ent"> @(0,0)
+}
+work = WallBench @(43,12)

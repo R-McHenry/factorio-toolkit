@@ -2,7 +2,7 @@
 
 Run from ember with PYTHONPATH=C:/fk. --build regenerates the four FK stamps.
 """
-from kw_shopreach import REACH
+from kw_shopreach import REACH, EAST
 from collections import defaultdict
 from math import dist
 from pathlib import Path
@@ -18,7 +18,7 @@ from kw_westbelts import compile_site
 
 SITES = {'feed':'iron', 'cuMill':'mill', 'coal':'coal', 'northpit':'copper'}
 SUPPLY = '''entry spur east1 east2 east3 oreReach eastOre oreline balanced bridge coal lead
-reach feed mill shopGrid steelrow cuMill n1 n2 n3 northpit armWing armSpan eastpit starterReach'''.split()
+reach feed mill shopGrid steelrow cuMill n1 n2 n3 northpit armWing armSpan south busPort eastpit starterReach'''.split()
 POLES = {(42,44), (56,-6), (25,-29)}
 PITS = {'copper-ore':'northpit', 'iron-ore':'eastOre'}
 
@@ -129,7 +129,7 @@ def check(build=False):
             assert any(max(abs(i-a),abs(j-b))<=2 for i,j in early.cells(cat,e)
                        for a,b in live), ('power',early.xy(e),n)
     for chain in [[(-14,-23),(22,-72),(22,-121),(22,-170)],
-                  [(54,0),REACH,(148,18),(198,3),(248,-23)]]:
+                  [(33,41),REACH,(127,88),EAST,(198,3),(248,-23)]]:
         for (i,j),(a,b) in zip(chain,chain[1:]):
             assert (a,b) in relays and max(abs(i-a),abs(j-b))<=50,('relay',a,b)
     print('Power and relay chains reach both pits, both mills and the arm shop.')

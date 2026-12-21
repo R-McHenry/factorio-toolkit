@@ -1,0 +1,7 @@
+fast-inserter 0,0 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+transport-belt 0,1 E
+inserter 1,11 N
+transport-belt 1,12 S
+transport-belt 1,13 S
+transport-belt 1,14 S
+transport-belt 1,15 S

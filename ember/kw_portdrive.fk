@@ -1,0 +1,6 @@
+module WesternSteelTap box (0,0) (1,15) {
+  parts = Literal<file="kw_portdrive.ent"> @(0,0)
+  port plate: in iron-plate @(0,0,n)
+  port steel: out steel-plate @(1,15,s)
+}
+inlet = WesternSteelTap @(-76,61)

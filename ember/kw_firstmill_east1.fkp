@@ -1,12 +1,17 @@
 fkp 3 kw_firstmill_east1
 inst parts literal origin 0,0 rot 0
 w 0 copper parts/1 parts/2
+w 0 copper parts/1 parts/59
 w 0 copper parts/2 parts/3
 w 0 copper parts/3 parts/4
 w 0 copper parts/4 parts/5
 w 0 copper parts/5 parts/6
 w 0 copper parts/6 parts/7
 w 0 copper parts/7 parts/8
+w 0 copper parts/59 parts/60
+w 0 copper parts/60 parts/61
+w 0 copper parts/61 parts/62
+w 0 copper parts/62 parts/63
 e parts/1 small-electric-pole 133,21
 e parts/2 small-electric-pole 139,21
 e parts/3 small-electric-pole 145,21
@@ -65,4 +70,9 @@ e parts/55 transport-belt 134,-4 W
 e parts/56 transport-belt 133,-4 W
 e parts/57 transport-belt 132,-4 W
 e parts/58 transport-belt 131,-4 W
-e parts/59 roboport 148,18
+e parts/59 small-electric-pole 130,27
+e parts/60 small-electric-pole 131,33
+e parts/61 small-electric-pole 137,33
+e parts/62 small-electric-pole 142,35
+e parts/63 small-electric-pole 144,38
+e parts/64 roboport 148,40

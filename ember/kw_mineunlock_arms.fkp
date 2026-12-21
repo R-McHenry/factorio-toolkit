@@ -1,0 +1,17 @@
+fkp 3 kw_mineunlock_arms
+inst work module origin 43,16 rot 0 box -6,-5,6,3
+inst work/parts literal origin 43,16 rot 0
+w 0 copper work/parts/4 work/parts/6
+w 0 copper work/parts/5 work/parts/6
+w 0 copper work/parts/5 work/parts/9
+w 0 copper work/parts/6 work/parts/7
+w 0 copper work/parts/6 work/parts/8
+e work/parts/1 inserter 43,18
+e work/parts/2 inserter 49,16 E
+e work/parts/3 storage-chest 43,19
+e work/parts/4 small-electric-pole 41,11
+e work/parts/5 small-electric-pole 45,15
+e work/parts/6 small-electric-pole 41,15
+e work/parts/7 small-electric-pole 37,15
+e work/parts/8 small-electric-pole 41,18
+e work/parts/9 small-electric-pole 49,15

@@ -36,6 +36,10 @@ def build():
             line=row.split(' ',2)[2]
             if line.startswith('inserter 3,-2 '):line='inserter 3,-2 S'+cap('small-electric-pole',260)
             if line.startswith('inserter 7,0 '):line='inserter 7,0 N'+cap('copper-cable',160)
+            for x,item,limit in [(20,'inserter',8),(28,'electric-mining-drill',7)]:
+                if line.startswith(f'inserter {x},34 '):
+                    rule=dict(comparator='<',constant=limit,first_signal=dict(name=item))
+                    line=f"inserter {x},34 connect_to_logistic_network=true logistic_condition='"+json.dumps(rule,separators=(',',':'))+"'"
             p.lines.append(line)
     p.save(PRIME)
     p=Parts()
@@ -208,6 +212,13 @@ def check(text=None):
     def positions(l):
         return {(e.name,l.xy(e),l.dir(e) or 0) for e in l.entities.values()}
     assert positions(a)==positions(b)
+    # Preserve both working pickups in place while the supply modules are ghosts.
+    for q in ((20,34),(28,34)):
+        def pickup(stamp):
+            e,=[e for e in stamp.entities.values() if stamp.xy(e)==q]
+            return e.name,stamp.dir(e) or 0,dict(e.attrs)
+        assert pickup(initial)==pickup(b)
+        assert f'decon {q[0]},34,{q[0]},34' not in p
     assert occupied[1,0][1:3]==('inserter',8)
     if not local:del occupied[1,0]
     small={q for q,(_,n,_,_) in occupied.items() if n=='small-electric-pole'}

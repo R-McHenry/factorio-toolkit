@@ -1,0 +1,9 @@
+# The starter requester supplies both finishers until a west circuit batch
+# is on the belt. The steel lift frees the requester needed by explosives.
+[
+  at 99m
+  when (built hatchery and finished @-51,10 >= 48) or research logistic-robotics or (time >= 115m and research explosives and ghosts requester-chest >= 1 and have requester-chest < 1)
+  request @-28,-2 requester-chest electronic-circuit=0
+  at +10s
+  hatchDesk: decon -28,-2,-28,-2
+]

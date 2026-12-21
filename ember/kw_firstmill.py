@@ -3,7 +3,7 @@
 integrate(text) is pure: old plan -> revised plan. The physical 24-furnace
 row remains interchangeable with kilnway_iron after its 14 upgrades.
 """
-from kw_shopreach import REACH
+from kw_shopreach import REACH, EAST, SPANS
 from collections import defaultdict
 from pathlib import Path
 import argparse, math, re
@@ -14,7 +14,7 @@ PREFIX = 'kw_firstmill_'
 REPLACE = dict(gantrybridge='bridge', gt_reach='reach', gt_east1='east1',
                gt_east2='east2', kw_eastcap_trunk='trunk',
                kw_eastcap_lead='lead', kilnway_iron='front')
-RELAYS = dict(reach=REACH, east1=(148,18), east2=(198,3), cross=(248,-23))
+RELAYS = dict(reach=REACH, east1=EAST, east2=(198,3), cross=(248,-23))
 
 
 def lines(stem):
@@ -36,6 +36,7 @@ def build():
                 if y>47: continue
                 if kind=='steel-furnace': row='stone-furnace '+coord
             p.lines.append(row)
+        for x,y in SPANS.get(tag,()): p.pole(x,y)
         if tag in RELAYS: p.put('roboport',*RELAYS[tag])
         if tag=='trunk':
             p.col(245,-52,-5)
@@ -64,6 +65,9 @@ def integrate(text):
         text=text.replace(before,after)
     for stem,tag in REPLACE.items():
         sub('paste '+stem+'.fkp','paste '+PREFIX+tag+'.fkp')
+    for tag,lead,first in [('reach','78,44','77,51'),('east1','127,21','130,27')]:
+        paste=f'  {tag}: paste {PREFIX}{tag}.fkp @0,0 ghosts strict'
+        sub(paste,paste+f'\n  wire @{lead} small-electric-pole @{first} small-electric-pole copper')
     sub('when done bridge and have transport-belt >= 220','when done bridge')
     sub('  wire @267,-19 small-electric-pole @273,-19 small-electric-pole copper',
         '''  wire @267,-19 small-electric-pole @273,-19 small-electric-pole copper
@@ -106,7 +110,7 @@ def integrate(text):
 
 def check(plan=None):
     from fk.planner import plan as parser
-    from kw_frontier_east import terrain
+    from kw_masonry import terrain
     from kw_eastcap import check as drill_test
     plan=integrate(Path('kilnway.plan').read_text() if plan is None else plan)
     assert plan.index('  millTail:') < plan.rindex('\n)\nend '), 'Mill orders must run in parallel'
@@ -144,7 +148,7 @@ def check(plan=None):
                     mine[q]=e.name,l.dir(e) or 0,dict(e.attrs).get('ug')
     conflict=old.keys() & own.keys()
     assert not conflict, [(q,own[q],old[q]) for q in conflict]
-    blocked,chunks,_=terrain()
+    _,blocked,_,chunks=terrain()
     assert not own.keys() & blocked, own.keys() & blocked
     previous={q for name in REPLACE for l in (read_layout(name+'.fkp'),)
               for e in l.entities.values() for q in l.cells(cat,e)}
@@ -155,13 +159,14 @@ def check(plan=None):
     # any of its own prerequisite poles. Use only ordered copper wires.
     links=defaultdict(set)
     # The fuel tap poles are tied inside the FK head instead of by plan wires.
-    l=allstamps[feed]
-    for w in l.wires:
-        if w.colour=='copper':
-            a,b=l.xy(l.entities[w.a]),l.xy(l.entities[w.b])
-            assert a in poles and b in poles and math.dist(a,b)<=7.5,(a,b)
-            links[a].add(b)
-            links[b].add(a)
+    for stem in (feed,'kw_stores_arms','kw_armspan','kw_poles','sb_grid',PREFIX+'east1',PREFIX+'reach'):
+        l=allstamps[stem]
+        for w in l.wires:
+            if w.colour=='copper':
+                a,b=l.xy(l.entities[w.a]),l.xy(l.entities[w.b])
+                assert a in poles and b in poles and math.dist(a,b)<=7.5,(a,b)
+                links[a].add(b)
+                links[b].add(a)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) [a-z]+-electric-pole @(-?\d+),(-?\d+) [a-z]+-electric-pole copper',plan):
         i,j=(int(a),int(b)),(int(c),int(d))
         if i in poles and j in poles and math.dist(i,j)<=7.5:
@@ -180,7 +185,7 @@ def check(plan=None):
                     stack.append(q)
         return {(x+i,y+j) for x,y in reached for i in range(-2,3) for j in range(-2,3)}
     assert base<=poles and roots<=ports.keys()
-    for q in [(54,0),*RELAYS.values()]:
+    for q in [(54,0),REACH,(127,88),EAST,RELAYS['east2'],RELAYS['cross']]:
         assert min(max(abs(q[0]-a),abs(q[1]-b)) for a,b in roots)<=50
         assert all(covered(t) for t in ports[q]),('unreachable port',q)
         assert power() & ports[q],('port lacks power',q)

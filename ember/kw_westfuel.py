@@ -1,6 +1,6 @@
 """Refuel the entire western iron bank independently of the explosives coal split."""
 from pathlib import Path
-import re
+import json,re,sys
 from fk.api import Catalog,read_layout,read_reading
 from kw_westbelts import compile_site
 NAME='kw_redpower_coal'
@@ -9,7 +9,7 @@ NAME='kw_redpower_coal'
 def orders():
     return """[
   at 93m
-  # Leave the copper requester on copper. The iron pit supplies the western trunk.
+  # Take any coal on the ore belt. The hopper at (-78,50) fuels the row independently.
   request @-50,30 requester-chest coal=120
   westFuel: paste kw_redpower_coal.fkp @0,0 ghosts strict
 ]
@@ -20,7 +20,8 @@ def orders():
 
 
 def build():
-    compile_site(Catalog.load(),True,NAME)
+    for name in (NAME,'kw_westhopper'):
+        compile_site(Catalog.load(),True,name)
 
 
 def check():
@@ -47,9 +48,37 @@ def check():
     assert all(cells[-63,y]==('transport-belt',0) for y in range(28,54))
     assert cells[-63,27]==cells[-62,27]==('transport-belt',4)
     assert allcells[-64,52]==('transport-belt',12)
-    print('Pit coal feeds western iron and backs up copper. No coal is pulled off copper.')
+    # The original belt can carry only iron ore for minutes at a time.
+    # Send fuel onto the westbound belt downstream of this pickup.
+    if 'kw_westhopper.fkp' in plan:
+        from fk.facts import rates
+        from kw_masonry import terrain
+        name='kw_westhopper'
+        hopper=compile_site(cat,False,name)
+        order=Path(name+'.plan').read_text()
+        for file in ('kilnway-open.plan','kilnway.plan'):
+            assert Path(file).read_text().count(order)==1
+        _,water,_,survey=terrain()
+        for e in hopper.entities.values():
+            x,y=hopper.xy(e)
+            assert (x,y) not in water and (x//32,y//32) in survey
+            assert all(-25<=a-b<25 for a,b in ((x,-56),(y,41)))
+        assert allcells[-78,49][0]=='small-electric-pole'
+        assert allcells[-78,50][0]=='iron-chest' and allcells[-78,51]==('inserter',0)
+        assert all(allcells[x,52]==('transport-belt',12) for x in range(-111,-77))
+        assert allcells[-112,52]==('transport-belt',8)
+        assert allcells[-112,53]==('splitter',8)
+        fuels=json.loads(Path('../fk/facts/data/facts.json').read_text())['fuels']
+        bank=read_layout('kw_westmill_bank.fkp')
+        ovens=[e.name for e in bank.entities.values() if 'furnace' in e.name]
+        assert len(ovens)==32
+        demand=sum(cat.entity(n)['energy']['usage_w'] for n in ovens)*60/float(fuels['coal']['fuel_value_j'])
+        interval,amount=map(int,re.search(r'on millCoal repeat (\d+)s [^\n]+carry coal (\d+) in @-78,50',order).groups())
+        transfer=60*rates.inserter_rate('inserter',hand=1,bulk_hand=1)
+        assert min(amount*60/interval,transfer)>=demand
+        print('Western coal bin reaches both furnace rows.',round(demand,2),'coal/min at full load.',amount*60/interval,'ordered per minute.')
 
 
 if __name__=='__main__':
-    build()
+    if '--check' not in sys.argv:build()
     check()

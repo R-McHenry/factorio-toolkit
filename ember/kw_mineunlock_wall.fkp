@@ -1,0 +1,4 @@
+fkp 3 kw_mineunlock_wall
+inst work module origin 43,12 rot 0 box -1,-1,1,1
+inst work/parts literal origin 43,12 rot 0
+e work/parts/1 assembling-machine-1 43,12

@@ -1,4 +1,9 @@
-"""One requester, two chemistry plants, four mine assemblers. Use integrate(plan)."""
+"""One requester, two chemistry plants, four mine assemblers.
+
+Run python -B kw_ordnance.py --check to audit both Kilnway plans. build()
+retains the original military shop for older plans. The current shop has its
+own FK sources and end-to-end feed checks in kw_mineunlock.py.
+"""
 from collections import Counter
 from math import dist
 from pathlib import Path
@@ -249,6 +254,13 @@ def integrate(plan):
 def check_queue(plan):
     ready = set(json.loads(next(l for l in Path('../.game/ember/plays/kw_foundry155.jsonl').open()
                                 if '"row": "interval"' in l))['research'][2])
+    # Use the selected order, including the mines-first option.
+    refills = {}
+    for trigger, names in re.findall(r'^  when research ([\w-]+)\n  research (.+)$',plan,re.M):
+        if trigger in dict(REFILLS):
+            assert trigger not in refills,trigger
+            refills[trigger]=names
+    assert refills.keys() == dict(REFILLS).keys(),refills
     t = technologies()
     queue = []
     def add(n):
@@ -266,21 +278,36 @@ def check_queue(plan):
         n = queue.pop(0)
         ready.add(n)
         order.append(n)
-        if n in dict(REFILLS):
-            for k in dict(REFILLS)[n].split():
+        if n in refills:
+            for k in refills[n].split():
                 add(k)
     assert {'bulk-inserter','uranium-mining','land-mine','processing-unit'} <= ready
-    print('Opening queue fits seven slots:',order)
+    print('Opening queue fits seven slots',order)
 
 
-def check():
-    plan = integrate(Path('kilnway.plan').read_text())
+def check_plan(plan,cat):
     parse_plan(plan)
-    assert hardware() in plan and grey() in plan
-    for slot,ing in enumerate(Catalog.load().recipe(CP)['ingredients']):
+    # District timing and the two pickup policies differ between plans. Both
+    # still need each plant, its feeds, commissioning recipes and power.
+    for line in hardware().splitlines():
+        if 'paste ' in line or line.startswith(('  wire ','  request ','  recipe ','  when research ')):
+            assert line in plan,line
+    modern = 'kw_mineunlock_grey.fkp' in plan
+    if modern:
+        import kw_mineunlock as unlock
+        assert not any(stem+'.fkp' in plan for stem in (GREY,HANDLING,'kw_studyboost'))
+        for line in (unlock.ORDERS+unlock.FEEDS).splitlines():
+            if 'recipe @' in line or 'paste ' in line or 'request @' in line:
+                assert line in plan,line
+        selected=(BAY,FEED,STORE,WEST,EAST,*unlock.STEMS)
+    else:
+        assert grey() in plan
+        selected=ALL
+    for stem in selected:
+        assert plan.count('paste '+stem+'.fkp @0,0 ghosts strict')==1,stem
+    for slot,ing in enumerate(cat.recipe(CP)['ingredients']):
         assert f"carry {ing['name']} {2*ing['amount']} in @-4,-42 --slot {slot}" in plan
     check_queue(plan)
-    cat = Catalog.load()
     world, ports, graph, placed, fluid, links = {},set(),{}, {}, {}, {}
     counts = Counter()
     l = read_reading('history90_layout.json').layout
@@ -290,7 +317,7 @@ def check():
         if e.name=='roboport':
             ports.add(l.xy(e))
     for stem,i,j,suffix in re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)([^\n]*)',plan):
-        if 'on platform-' in suffix or stem in ALL:
+        if 'on platform-' in suffix or stem in selected:
             continue
         other = read_layout(stem+'.fkp')
         for e in other.entities.values():
@@ -298,7 +325,7 @@ def check():
                 world[x+int(i),y+int(j)] = e.name
     assert world[-9,-36] == world[8,-36] == 'pipe'
     assert world[-50,30] == REQ and world[50,16]==B
-    for stem in ALL:
+    for stem in selected:
         l = read_layout(stem+'.fkp')
         for e in l.entities.values():
             pos = l.xy(e)
@@ -313,10 +340,11 @@ def check():
                 graph[pos]=set()
             if cat.has_fluid_boxes(n):
                 fluid[pos]=cat.fluid_boxes(n,pos,d)
-            if n==I:
+            if n.endswith('inserter'):
                 x,y=pos
                 dx,dy=STEP[d]
-                links[pos]=((x+dx,y+dy),(x-dx,y-dy))
+                reach=2 if n=='long-handed-inserter' else 1
+                links[pos]=((x+reach*dx,y+reach*dy),(x-reach*dx,y-reach*dy))
         for w in l.wires:
             if w.colour!='copper':
                 continue
@@ -338,9 +366,15 @@ def check():
     for _ in graph:
         powered.update(q for q in graph if powered&graph[q])
     assert set(graph)==powered,(set(graph)-powered)
-    for q,(n,d,a,pos) in placed.items():
-        if n in (CP,AM1,AM2,I):
-            assert any(max(abs(x-i),abs(y-j))<=2 for i,j in cat.cells(n,pos,d) for x,y in powered),pos
+    supply = [(x,y,2) for x,y in powered]
+    if modern:
+        # The distant plate pickup sits on the standing medium pole.
+        assert world[42,44]=='medium-electric-pole'
+        supply.append((42,44,3))
+    for n,d,a,pos in placed.values():
+        if n in (CP,AM1,AM2) or n.endswith('inserter'):
+            assert any(max(abs(x-i),abs(y-j))<=r for i,j in cat.cells(n,pos,d)
+                       for x,y,r in supply),pos
     def endpoints(pos):
         return tuple(placed[q][-1] for q in links[pos])
     def arm(a,src,dst):
@@ -366,6 +400,31 @@ def check():
         wet.update((x,y) for x,y in pipes if any((x+i,y+j) in wet for i,j in STEP.values()))
     assert pipes==wet
     assert links[49,16][0]==(50,16)
+    arm((37,16),(35,16),(39,16))
+    arm((41,16),(39,16),(43,16))
+    arm((45,16),(47,16),(43,16))
+    if modern:
+        arm((43,14),(43,12),(43,16))
+        arm((43,18),(43,16),unlock.OUTPUT)
+        assert placed[unlock.OUTPUT][0]==BIN
+        assert links[37,29]==((37,31),(37,27)) and world[37,28]==B
+        assert links[39,45][0]==(39,46) and world[39,46]==B
+        assert links[38,27][0]==(38,28) and world[38,28]==B
+        assert all(placed[q][0]=='fast-inserter' for q in ((37,16),(41,16),(45,16),(43,14)))
+    else:
+        arm((43,18),(43,20),(43,16))
+        arm((43,14),(43,16),(43,13))
+    print(counts)
+    return set(placed)
+
+
+def check():
+    cat=Catalog.load()
+    occupied=set()
+    for name in ('kilnway.plan','kilnway-open.plan'):
+        print(name)
+        plan=integrate(Path(name).read_text())
+        occupied.update(check_plan(plan,cat))
     old=set()
     for stem in OLD:
         l=read_layout(stem+'.fkp')
@@ -388,16 +447,15 @@ def check():
                     if (x,y)==(-9,-36):
                         wide=True
                     if (x,y,n) not in old:
-                        assert not set(cat.cells(n,(x,y),0)) & placed.keys(),(x,y,n)
+                        assert not set(cat.cells(n,(x,y),0)) & occupied,(x,y,n)
                 scans+=wide
         assert scans
         print(run,scans,'wide surveys fit')
-    print(counts)
     cap=lambda n,r,q:q*60*cat._entities[n]['crafting_speed']/cat.recipe(r)['energy']*cat.recipe(r)['products'][0]['amount']
     mines=cap(AM2,MINE,4)
     charged=cap(CP,'explosives',2)*2
     assert mines==144 and charged==120
-    print('Craft ceilings:',mines,'mines/min assembling,',charged,'mines/min from explosives')
+    print('Craft ceilings',mines,'mines/min assembling,',charged,'mines/min from explosives')
 
 
 if __name__=='__main__':

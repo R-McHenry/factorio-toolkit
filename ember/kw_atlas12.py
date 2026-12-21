@@ -64,7 +64,7 @@ def data():
             terrain['spans'].append([x,y,x+1])
     terrain['planned']=len(rows)
     # Use the same labels as the compiler. Keep independently ordered stamps
-    # (especially the western chain and uranium) separate from the four waves.
+    # (especially the western chain and uranium) separate from the five waves.
     owners={label:label if label in INDIVIDUAL else 'plant'+zone[0].upper()+zone[1:]
             for zone,labels in ZONES.items() for label in labels.split()}
     unopened=set(owners.values())-{'uranium'}
@@ -80,10 +80,10 @@ def data():
     assert not unopened and len(orders)==sum(group["count"] for group in terrain["waves"])
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
-    priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop'}
+    priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop','shopPort','busPort'}
     priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
-                     'foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed').split())
+                     'coalHopper westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed').split())
     terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
     # Keep the field layers useful around the inherited mall. Recipes in
     # the 90-minute save may have been reassigned, so use live inventory.
@@ -107,6 +107,7 @@ def data():
             rows.append((x,y,1+max(a for a,b in foot)-x,1+max(b for a,b in foot)-y,names.index(tag)))
             sites.append((u,v,n))
     terrain['surveys']=survey_layers(sites)
+    terrain['supply']=supply_rows()
     terrain['origins']={idx:(u,v) for idx,((x,y,*_),(u,v,n)) in enumerate(zip(rows,sites)) if (x,y)!=(u,v)}
     return names,rows,terrain
 
@@ -115,6 +116,38 @@ def scope():
     # All histories in one atlas use the identical set of present-day sites.
     from kw_acceptance import sites
     return sites()
+
+
+# New openings share the same views, production table and map labels.
+OPENINGS={
+    'kw_hotwest112':'Western coal feed',
+    'kw_pitbatch112':'Western drill batch',
+    'kw_westflow112':'Western ore junctions',
+    'kw_gearstart115':'Starter gears first',
+    'kw_lifeline126':'Retained pickups',
+    'kw_eastlift118':'Early robot circuits',
+    'kw_armdrive118':'Starter arm collection',
+}
+
+
+def supply_rows():
+    """Compare identical elapsed minutes. Blank cells are never forecast."""
+    from kw_window import read,record
+    table=[]
+    compare={**OPENINGS,'kw_supplyfirst105b':'Fast inserter allocation','kw_fullpower140':'Western quarry'}
+    for run,label in compare.items():
+        if not record(run,'.jsonl').exists():continue
+        series=read(run)
+        first=series.get(90*3600)
+        if first is None:continue
+        data={}
+        for t,b in series.items():
+            if t%3600 or t<=90*3600 or t>115*3600:continue
+            data[t//3600]=[sum(b['robots'])]+[b['made'].get(k,0)-first['made'].get(k,0)
+              for k in ('inserter','electric-mining-drill','assembling-machine-2','transport-belt',
+                        'steel-plate','advanced-circuit','roboport','military-science-pack')]
+        table.append(dict(label=label,run=run,data=data))
+    return table
 
 
 def history_layer(sites,run):
@@ -126,7 +159,7 @@ def history_layer(sites,run):
     index={q:i for i,q in enumerate(sites)}
     state={index[q]:1 if q in confirmed else 3 for q in approved}
     minute=tick//3600
-    title={'kw_supplyfirst105b':'Fast inserter allocation','kw_direct110':'Direct workshop supply','kw_fullpower140':'Western quarry and robot supply','kw_openworks110':'Parallel foundries','kw_drillarm110':'West mine first','kw_firstmill118':'Lower mill first','kw_speedway132':'Shop supply','kw_throughput131':'West works','kw_supplyline110':'Western supply first','kw_fuelmain110':'Straight coal line','kw_crossing112':'Workshop priority','kw_forgefirst118':'Pole and port supply','kw_expansion132':'Full release','kw_headwater118':'Early shop trial','kw_drillfirst105':'Drill priority','kw_foundries124':'Western workshops','kw_span124':'Arm wing','kw_fuel112':'Coal supply','kw_encore118':'Construction supply','kw_harvest118':'Mass deployment','kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
+    title={**OPENINGS,'kw_supplyfirst105b':'Fast inserter allocation','kw_direct110':'Direct workshop supply','kw_fullpower140':'Western quarry and robot supply','kw_openworks110':'Parallel foundries','kw_drillarm110':'West mine first','kw_firstmill118':'Lower mill first','kw_speedway132':'Shop supply','kw_throughput131':'West works','kw_supplyline110':'Western supply first','kw_fuelmain110':'Straight coal line','kw_crossing112':'Workshop priority','kw_forgefirst118':'Pole and port supply','kw_expansion132':'Full release','kw_headwater118':'Early shop trial','kw_drillfirst105':'Drill priority','kw_foundries124':'Western workshops','kw_span124':'Arm wing','kw_fuel112':'Coal supply','kw_encore118':'Construction supply','kw_harvest118':'Mass deployment','kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
     label=f'{minute//60}h{minute%60:02d}m · {title} · Orders and builds'
     from kw_window import read
     now=read(run)[tick]
@@ -138,7 +171,11 @@ def history_layer(sites,run):
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (history_layer(sites, 'kw_supplyfirst105b') +
+    recent=[]
+    for run in OPENINGS:
+        recent.extend(history_layer(sites,run))
+        recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430)))
+    return (recent + history_layer(sites, 'kw_supplyfirst105b') +
             read_layers(sites, 'kw_supplyfirst105b', (5985,6295)) +
             history_layer(sites, 'kw_direct110') +
             read_layers(sites, 'kw_direct110', (5985,6295,6595)) +
@@ -242,12 +279,13 @@ def read_layers(sites, run, times):
             if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
-            if run in ('kw_supplyfirst105b','kw_direct110','kw_fullpower140','kw_openworks110','kw_drillarm110','kw_firstmill118','kw_speedway132','kw_throughput131','kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
+            if run in OPENINGS or run in ('kw_supplyfirst105b','kw_direct110','kw_fullpower140','kw_openworks110','kw_drillarm110','kw_firstmill118','kw_speedway132','kw_throughput131','kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
                 zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7795:'First builds',7910:'Districts',8390:'Districts'}.get(seconds,'Starter mall')
             if run in ('kw_drive115','kw_reach110'):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run in OPENINGS:label += ' · '+OPENINGS[run]
             if run == 'kw_supplyfirst105b':label += ' · Fast inserter allocation'
             if run == 'kw_direct110':label += ' · Direct workshop supply'
             if run == 'kw_fullpower140':label += ' · Western quarry and robot supply'
@@ -293,8 +331,10 @@ PAGE="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#0b141e;color:#e1edf6;font:15px system-ui,sans-serif}header,footer{padding:16px 22px;background:#101e2b}h1{font-size:22px;margin:0 0 10px;letter-spacing:.2px}small{font-size:13px;color:#a4beda;font-weight:400}nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}button{background:#203345;color:#ccdeec;cursor:pointer;border:0;padding:8px 13px;border-radius:5px;font:inherit;font-size:14px}button[aria-pressed=true]{background:#69d9c0;color:#0b242e;font-weight:700}.legend{gap:14px;font-size:12px;margin-top:10px;color:#cdd8e5}.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px}main{flex:auto;position:relative;overflow:hidden}canvas{cursor:grab;touch-action:none;position:absolute;height:100%;width:100%}canvas:active{cursor:grabbing}footer{font-size:14px;padding:11px 21px;color:#b8cfe4;display:flex;gap:6px 20px;flex-wrap:wrap}strong{color:#73e4ce}#hint{margin-left:auto}#focus{font-variant-numeric:tabular-nums}
 select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;padding:4px 7px;border-radius:5px}section{font-size:13px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;color:#c3d9e8}input{accent-color:#69d9c0;vertical-align:middle}#rimStats{margin-left:auto;color:#75ddce;letter-spacing:.1px}label{cursor:pointer}header{padding:12px 19px}button{font-size:13px;padding:7px 12px}@media(max-width:790px){.legend,#hint{display:none}nav{gap:4px}button{padding:4px 7px}#rimStats{margin:0}section{font-size:11px;gap:5px}footer{font-size:11px}}
+dialog{width:min(1060px,95vw);border:1px solid #345572;border-radius:12px;color:#dcf0ff;background:#101e2b;padding:24px}dialog::backdrop{background:#02070eb8}dialog h2{font-size:20px;margin:0}dialog button{float:right}dialog p{font-size:13px;color:#b9cfe2}dialog table{font-size:14px;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}dialog th,dialog td{text-align:right;padding:10px 9px;border-bottom:1px solid #2b4455}dialog th:first-child{text-align:left;white-space:nowrap}dialog td.best{background:#19413e;color:#97f7de;font-weight:700}dialog thead{color:#9dbacc}dialog input{width:60%;vertical-align:middle}dialog output{font-weight:bold;margin-left:12px;color:#94f4dc}.comparison{overflow:auto}
 </style>
-<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><b id="rimStats"></b></section></header>
+<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="compare">Compare openings</button><b id="rimStats"></b></section></header>
+<dialog id="comparison"><button id="dismiss">Close</button><h2>Construction supply</h2><p>Each run begins at 1h30. Builders are deployed robots. Production counts start at zero. Shading marks the highest figure for this minute.</p><label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="115" value="105"><output id="moment" for="compareAt"></output></label><div class="comparison"><table><thead><tr><th>Opening</th><th>Builders</th><th>Inserters</th><th>Drills</th><th>AM2s</th><th>Belts</th><th>Steel</th><th>Red circuits</th><th>Ports</th><th>Military packs</th></tr></thead><tbody id="outcomes"></tbody></table></div></dialog>
 <main><canvas aria-label="Interactive construction plan"></canvas></main>
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
@@ -318,6 +358,14 @@ function select(j){ix=j;let [title,a,b,d,e]=tabs[j];z=Math.min((w-32)/(d-a),(h-3
 tabs.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v[0];b.onclick=()=>select(i);nav.append(b)});
 const toggle=id=>document.getElementById(id);
 let layer=null;
+function compareSupply(t){
+ const vals=field.supply.map(row=>row.data[t]), top=Array.from({length:9},(_,j)=>Math.max(0,...vals.map(a=>a?.[j]||0)));
+ toggle('moment').textContent=Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')+'m';
+ toggle('outcomes').innerHTML=field.supply.map(({label,run},i)=>'<tr><th scope="row" title="'+run+'">'+label+'</th>'+(vals[i]?vals[i].map((v,j)=>'<td'+(v&&v===top[j]?' class="best"':'')+'>'+v.toLocaleString()+'</td>').join(''):'<td colspan="9">No reading at this minute</td>')+'</tr>').join('')
+}
+toggle('compareAt').oninput=()=>compareSupply(Number(toggle('compareAt').value));
+toggle('compare').onclick=()=>{toggle('compareAt').oninput();toggle('comparison').showModal()};
+toggle('dismiss').onclick=()=>toggle('comparison').close();
 const survey=toggle('survey');
 field.surveys.forEach((r,i)=>{const o=document.createElement('option');o.textContent=r.label;o.value=String(i);survey.append(o)});
 survey.onchange=()=>{

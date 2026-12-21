@@ -1,0 +1,9 @@
+inserter 0,2 N
+inserter 6,0 E
+storage-chest 0,3
+small-electric-pole -2,-5
+small-electric-pole 2,-1
+small-electric-pole -2,-1
+small-electric-pole -6,-1
+small-electric-pole -2,2
+small-electric-pole 6,-1

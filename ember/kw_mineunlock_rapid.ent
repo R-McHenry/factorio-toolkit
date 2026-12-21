@@ -1,0 +1,4 @@
+fast-inserter -6,0 W
+fast-inserter -2,0 W
+fast-inserter 2,0 E
+fast-inserter 0,-2 N

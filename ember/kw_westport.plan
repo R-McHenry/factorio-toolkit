@@ -1,8 +1,55 @@
-# The seven western furnaces serve local roboports. The other five keep supplying the steel bin.
+# Keep the starter steel row hot while the coal lanes and their arms are going up.
+on portFuel repeat 1200s when time >= 90m30s and have coal >= 90 and have roboport < 8 do [
+  carry coal 30 in @-22,59 --inventory fuel
+  carry coal 30 in @-20,59 --inventory fuel
+  carry coal 30 in @-18,59 --inventory fuel
+]
 [
-  when done relaySteel and done westLink and done machineFeed and (made roboport >= 3 or time >= 115m)
+  when done steel
+  at 95m
+  carry coal 24 in @-24,59 --inventory fuel
+]
+# Give the western press its own gear maker and seven furnace outlets.
+[
+  when done relaySteel and done westLink and done machineFeed and (made roboport >= 2 or time >= 104m)
   westPort: paste kw_westport.fkp @0,0 ghosts strict
   wire @-60,59 small-electric-pole @-63,59 small-electric-pole copper
   wire @-85,70 small-electric-pole @-87,73 small-electric-pole copper
 ]
-on westPortBoards repeat 75s when built westPort and have advanced-circuit >= 50 and have roboport < 8 do carry advanced-circuit 45 in @-56,66
+# Prime the local steel furnaces as soon as the western pit can supply iron.
+[
+  when done relaySteel and have coal >= 144
+  at 106m
+  carry coal 12 in @-103,69 --inventory fuel
+  carry coal 12 in @-101,69 --inventory fuel
+  carry coal 12 in @-98,69 --inventory fuel
+  carry coal 12 in @-96,69 --inventory fuel
+  carry coal 12 in @-93,69 --inventory fuel
+  carry coal 12 in @-91,69 --inventory fuel
+  carry coal 12 in @-88,69 --inventory fuel
+  carry coal 12 in @-86,69 --inventory fuel
+  carry coal 12 in @-83,69 --inventory fuel
+  carry coal 12 in @-81,69 --inventory fuel
+  carry coal 12 in @-78,69 --inventory fuel
+  carry coal 12 in @-76,69 --inventory fuel
+]
+# The press can start without its output chest. Robots collect directly while the bin is missing.
+on westPortBoards repeat 60s when done westPort and (finished @-60,66 >= 1 or time >= 114m) and have advanced-circuit >= 30 and have roboport < 8 do carry advanced-circuit 45 in @-56,66 --slot 2
+on westDispatch repeat 45s when finished @-56,66 >= 1 and ghosts roboport >= 1 and have roboport < 2 do carry roboport 2 out @-56,66
+on pressDispatch repeat 45s when finished @-16,53 >= 1 and ghosts roboport >= 1 and have roboport < 2 do carry roboport 2 out @-16,53
+# Give the first two new fast arms to the other shops. The third inlet feeds all twelve furnaces.
+[
+  when done westPort and made fast-inserter >= 3
+  westDraw: paste kw_portdrive.fkp @0,0 ghosts strict
+  # The temporary pickup drains the last five furnaces while their provider is missing.
+  when built relaySteel and built westDraw
+  releaseWestSteel: decon -75,72,-75,72
+]
+[
+  when finished @-60,66 >= 1 and made fast-inserter >= 6 and have fast-inserter >= 4
+  upgrade @-63,60 inserter fast-inserter
+  upgrade @-62,66 inserter fast-inserter
+]
+# Recover backed-up output from the last furnaces if their belt or pickup is unfinished.
+on westSteel76 repeat 120s when finished @-76,69 >= 6 and have steel-plate < 40 and have roboport < 8 do carry steel-plate 30 out @-76,69
+on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 and have roboport < 8 do carry steel-plate 30 out @-78,69

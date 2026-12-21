@@ -56,4 +56,9 @@ transport-belt 134,-4 W
 transport-belt 133,-4 W
 transport-belt 132,-4 W
 transport-belt 131,-4 W
-roboport 148,18
+small-electric-pole 130,27
+small-electric-pole 131,33
+small-electric-pole 137,33
+small-electric-pole 142,35
+small-electric-pole 144,38
+roboport 148,40

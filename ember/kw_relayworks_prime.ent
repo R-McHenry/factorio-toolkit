@@ -5,7 +5,7 @@ inserter 3,-2 S connect_to_logistic_network=true logistic_condition='{"comparato
 inserter 5,0 S
 long-handed-inserter 29,30
 inserter 7,0 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"copper-cable","type":"item"}}'
-inserter 20,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"inserter","type":"item"}}'
-inserter 28,34 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":26,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+inserter 20,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"inserter"}}'
+inserter 28,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":7,"first_signal":{"name":"electric-mining-drill"}}'
 fast-inserter 17,63 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":640,"first_signal":{"name":"transport-belt","type":"item"}}'
 fast-inserter -10,77 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'

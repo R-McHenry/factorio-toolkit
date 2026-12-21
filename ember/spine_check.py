@@ -80,7 +80,7 @@ def verify(expansion=False,plan=None):
         if not footprint&coverage:raise ValueError(('unpowered',pos,name))
     # Roboport logistics is a 50 by 50 square. Construction range is larger.
     relays={pos for _,kind,pos,*_ in parts if kind=='roboport'}
-    connected={(54,0)} if 'kw_firstmill_trunk.fkp' in plan else {(78,41)}
+    connected={(33,41),(54,0)} if 'kw_firstmill_trunk.fkp' in plan else {(78,41)}
     for _ in relays:
         connected.update({p for p in relays if any(max(abs(p[i]-q[i]) for i in (0,1))<=50 for q in connected)})
     for name,kind,(x,y),_,attrs,_ in parts:

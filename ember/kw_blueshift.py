@@ -97,18 +97,24 @@ def check(plan):
         if f != NAME and 'on platform' not in tail:
             add(read_layout(f+'.fkp'),int(dx),int(dy))
     _,blocked,_,chunks = terrain()
+    dy = 11 if 'upperCopper: paste kw_blueshift.fkp @0,11 ' in plan else 0
     for e in stamp.entities.values():
-        for p in stamp.cells(cat,e):
+        for x,y in stamp.cells(cat,e):
+            p=(x,y+dy)
             assert p not in cells and p not in blocked and (p[0]//32,p[1]//32) in chunks,p
-    add(stamp)
-    assert cells[-53,8][0] == cells[-47,9][0] == 'small-electric-pole'
+    add(stamp,0,dy)
+    assert cells[-53,8+dy][0] == cells[-47,9+dy][0] == 'small-electric-pole'
     assert dist((-53,8),(-47,9)) < 7.5 and dist((-47,9),(-48,8)) < 2
     assert cells[-50,8][:2] == ('splitter',4)
-    assert cells[-49,8][:2] == ('transport-belt',8)
-    assert cells[-48,8][:2] == ('inserter',12)
-    assert cells[-47,8][:2] == ('transport-belt',0)
+    assert all(cells[-49,y][:2]==('transport-belt',8) for y in range(8,9+dy))
+    assert cells[-48,8+dy][:2] == ('inserter',12)
+    assert cells[-47,8+dy][:2] == ('transport-belt',0)
     assert cells[-47,7][:2] == ('transport-belt',4)
-    assert all(cells[-46,y][:2] == ('transport-belt',0) for y in range(-27,8))
+    if dy:
+        assert (-47,18) not in cells
+        assert 'when built upperCopper\n  turn @-47,19 transport-belt E' in plan
+        assert all(cells[-50,y][:2] == ('inserter',4) for y in (13,14))
+    assert all(cells[-46,y][:2] == ('transport-belt',0) for y in range(-27,20 if dy else 8))
     assert all(cells[x,-28][:2] == ('transport-belt',4) for x in range(-46,-10))
     # The original splitter feeds x9 at both y56 and y57. The upper belt
     # already runs north, so only the second outlet needs a turn.
