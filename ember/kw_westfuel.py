@@ -19,7 +19,7 @@ def orders():
   upgrade @-51,30 inserter fast-inserter
 ]
 [
-  when done westFuel and free fast-inserter >= 2
+  when built westFuel and free fast-inserter >= 2
   upgrade @-60,54 inserter fast-inserter
   upgrade @-62,27 inserter fast-inserter
 ]"""

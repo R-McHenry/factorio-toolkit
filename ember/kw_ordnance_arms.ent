@@ -1,0 +1,13 @@
+inserter 2,5 W
+inserter 6,5 W
+inserter 10,5 E
+inserter 14,5 E
+inserter 8,7 S
+inserter 8,3 S
+storage-chest 8,2
+small-electric-pole 8,0
+small-electric-pole 10,4
+small-electric-pole 6,4
+small-electric-pole 2,4
+small-electric-pole 6,8
+small-electric-pole 14,4

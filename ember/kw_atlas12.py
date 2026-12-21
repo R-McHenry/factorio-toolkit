@@ -9,6 +9,7 @@ def data():
     cat=Catalog.load()
     rows=[]
     names=[]
+    later={(int(x),int(y),kind):item for x,y,kind,item in re.findall(r'^  recipe @(-?\d+),(-?\d+) ([\w-]+) ([\w-]+)$',plan,re.M)}
     for label,stem,i,j,suffix in re.findall(r'^  (\w+): paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)$',plan,re.M):
         if 'on platform' in suffix:continue
         l=read_layout(stem+'.fkp')
@@ -18,7 +19,11 @@ def data():
             y=min(b for a,b in tiles)
             w=1+max(a for a,b in tiles)-x
             h=1+max(b for a,b in tiles)-y
-            key=(label,stem,e.name,dict(e.attrs).get('recipe',''),l.dir(e) or 0)
+            recipe=dict(e.attrs).get('recipe','')
+            if stem.startswith('kw_ordnance_') and not recipe:
+                u,v=l.xy(e)
+                recipe=later.get((u+int(i),v+int(j),e.name),'')
+            key=(label,stem,e.name,recipe,l.dir(e) or 0)
             if key not in names:names.append(key)
             rows.append((x+int(i),y+int(j),w,h,names.index(key)))
     assert sum(names[k][3]=='production-science-pack' for *_,k in rows)==12

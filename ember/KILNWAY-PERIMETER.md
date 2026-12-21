@@ -21,7 +21,13 @@ The perimeter runs from x −310 to 606 and y −332 to 266. Four chamfered corn
 | New ports | 56 | 2,520 each of steel, gears and advanced circuits |
 | Power line | 414 small poles | 207 wood and 414 cable |
 
-The [ordnance shop](kw_ordnance.py) has four AM2s and two explosives plants. Its 120 mines/min ceiling needs 30 each of steel, coal and sulfur and 300 water/min. The 1,200-mine inventory cap reopens as robots draw stock. All planned attacks, screens and rows total 4,982 mines before replacements, or 41.52 minutes of uninterrupted production. Port production and long robot journeys also determine the finish time.
+The [ordnance shop](kw_ordnance.py) has four AM2s and two explosives plants. In the [supplied production test](kw_ordnance_test.py), the west and east chests each gained 298 mines over minutes 2–7, giving **119.2 mines/min** together. Its 120 mines/min ceiling needs 30 each of steel, coal and sulfur and 300 water/min. The 1,200-mine inventory cap reopens as robots draw stock. All planned attacks, screens and rows total 4,982 mines before replacements, or 41.52 minutes of uninterrupted production. Port production and long robot journeys also determine the finish time.
+
+## Campaign commissioning
+
+The 2h05m replay `kw_supply125` finished with 147 builders, five new ports, 38 new drills and zero recorded player losses. The coal requester moved to (4,−42). The 2h03m50s survey found 54 coal and 10 steel in it. The chemical-plant press had 10 pipes, 10 steel, 10 gears and three of its ten circuits. The sulfur plant held 50 units behind a missing inserter. This replay had produced no mines. Worker robot speed 2 was still in progress ahead of land-mine research.
+
+The revised orders prebuild the five military-science machines at 1h38m20s and set their recipes after the unlock. The plant press uses explicit inventory slots for all four ingredients. Robots recover 13 spare pipes and ten circuits from (7,−1) at 1h40. They also collect sulfur directly from (8,−24) twice as the explosives shop starts. These changes pass the layout and plan checks. Use the patrol row counts in `kw_window.py` to measure campaign deployment.
 
 ## Verification
 
@@ -30,6 +36,7 @@ The isolated Factorio test powered the complete ring and five anchor ports. All 
 ```powershell
 python -B kw_rim.py
 python -B kw_rim_test.py
+python -B kw_ordnance_test.py
 python -B kw_atlas12.py
 ```
 

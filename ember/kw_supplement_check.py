@@ -207,8 +207,14 @@ sources = {'production-science-pack':((254,138),12),
            'military-science-pack':((43,13),1)}
 for recipe,(dest,total) in sources.items():
     assert props[dest][0] in ('storage-chest','passive-provider-chest')
-    benches = [q for q,(name,d,a) in props.items()
-               if a.get('recipe')==recipe and overlays.get(q)==overlays[dest]]
+    if recipe=='military-science-pack':
+        # The five bodies are placed before their recipes unlock.
+        assert overlays[dest]=='kw_ordnance_arms'
+        benches=[q for q,(name,d,a) in props.items() if overlays.get(q)=='kw_ordnance_grey'
+                 and f'  recipe @{q[0]},{q[1]} {name} {recipe}' in plan.splitlines()]
+    else:
+        benches = [q for q,(name,d,a) in props.items()
+                   if a.get('recipe')==recipe and overlays.get(q)==overlays[dest]]
     assert len(benches)==total, (recipe,benches)
     for q in benches:
         route(q,[dest])

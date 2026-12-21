@@ -1200,11 +1200,19 @@ from steady50_ninety
 
 # One land-mine unlock. The grenade machine draws coal from x50.
 [
-  when research military-science-pack
+  # Build the equipment on the early arm supply. The wall and magazine
+  # chains can start as soon as the five machine bodies and research exist.
+  at 98m20s
   gray: paste kw_ordnance_grey.fkp @0,0 ghosts strict
+  grayHandling: paste kw_ordnance_arms.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @43,11 small-electric-pole copper
+  when research military-science-pack and built gray
+  recipe @35,16 assembling-machine-1 firearm-magazine
+  recipe @39,16 assembling-machine-1 piercing-rounds-magazine
+  recipe @43,16 assembling-machine-2 military-science-pack
+  recipe @47,16 assembling-machine-2 grenade
+  recipe @43,20 assembling-machine-1 stone-wall
   request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=100
-  when built gray
   carry copper-plate 64 in @39,16
   carry steel-plate 32 in @39,16
   carry iron-plate 100 in @35,16
@@ -1257,19 +1265,43 @@ from steady50_ninety
   chargeTools: paste kw_ordnance_tools.fkp @0,0 ghosts strict
   wire @-3,-27 small-electric-pole @-3,-33 small-electric-pole copper
   when done chargeTools
-  carry steel-plate 10 in @-4,-42
-  carry pipe 10 in @-4,-42
-  carry electronic-circuit 10 in @-4,-42
-  carry iron-gear-wheel 10 in @-4,-42
+  # A ghost starts every unslotted order at slot zero. Specify all four.
+  carry steel-plate 10 in @-4,-42 --slot 0
+  carry iron-gear-wheel 10 in @-4,-42 --slot 1
+  carry electronic-circuit 10 in @-4,-42 --slot 2
+  carry pipe 10 in @-4,-42 --slot 3
+  # Draw the spare stock before underground pipe and storage orders.
+  at 100m
+  carry pipe 13 out @7,-1
+  carry electronic-circuit 10 out @7,-1
+  carry iron-gear-wheel 10 out @5,25 --inventory crafter_input
 ]
 [
-  # Keep the existing coal fork. Its recovered requester feeds this cell.
+  # The coal line keeps its arms. Its recovered requester feeds this cell.
   when research explosives and done pitFuel and done chargeTools
   blast: paste kw_ordnance_plant.fkp @0,0 ghosts strict
   wire @0,-42 small-electric-pole @2,-44 small-electric-pole copper
   wire @0,-42 small-electric-pole @2,-40 small-electric-pole copper
-  when done blast
+  blastStore: paste kw_ordnance_store.fkp @0,0 ghosts strict
+  when built blastStore
   request @4,-42 requester-chest coal=64 sulfur=36 steel-plate=48
+]
+[
+  when done blast
+  # Pull from the plant while the permanent sulfur pickup is going in.
+  carry sulfur 50 out @8,-24
+  # Collect directly from a full press while the storage chest is unbuilt.
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry sulfur 50 out @8,-24
 ]
 [
   when done chargeTools
@@ -1358,7 +1390,6 @@ from steady50_ninety
   turn @20,27 inserter W
   turn @9,27 inserter W
   request @7,-1 requester-chest iron-plate=18 copper-plate=15 copper-cable=24 electronic-circuit=0 inserter=0
-  carry electronic-circuit 9 out @7,-1
   carry electronic-circuit 24 in @-4,2
   carry copper-plate 70 out @-62,10
   carry steel-plate 10 out @-22,72
@@ -2802,7 +2833,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   upgrade @-51,30 inserter fast-inserter
 ]
 [
-  when done westFuel and free fast-inserter >= 2
+  when built westFuel and free fast-inserter >= 2
   upgrade @-60,54 inserter fast-inserter
   upgrade @-62,27 inserter fast-inserter
 ]
@@ -2836,6 +2867,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   at 91m
   when research fast-inserter and free long-handed-inserter >= 1
   boardBridge: paste kw_scholar_bridge.fkp @0,0 ghosts strict
+  when done study
   wire @16,30 small-electric-pole @14,31 small-electric-pole copper
   when built boardBridge and free underground-belt >= 2
   cogsClear: decon 12,35,14,35

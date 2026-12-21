@@ -48,12 +48,11 @@ e parts/41 small-electric-pole 6,-40
 e parts/42 small-electric-pole 8,-42
 e parts/43 chemical-plant 4,-45 recipe=explosives
 e parts/44 chemical-plant 4,-39 S recipe=explosives
-e parts/45 requester-chest 4,-42
-e parts/46 inserter 4,-43 S
-e parts/47 inserter 4,-41
-e parts/48 inserter 3,-42 E filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
-e parts/49 inserter 5,-42 W filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
-e parts/50 transport-belt 1,-42 W
-e parts/51 transport-belt 2,-42 W
-e parts/52 transport-belt 6,-42 E
-e parts/53 transport-belt 7,-42 E
+e parts/45 inserter 4,-43 S
+e parts/46 inserter 4,-41
+e parts/47 inserter 3,-42 E filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
+e parts/48 inserter 5,-42 W filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
+e parts/49 transport-belt 1,-42 W
+e parts/50 transport-belt 2,-42 W
+e parts/51 transport-belt 6,-42 E
+e parts/52 transport-belt 7,-42 E

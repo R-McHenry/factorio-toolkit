@@ -1,0 +1,20 @@
+fkp 3 kw_ordnance_arms
+inst block literal origin 35,11 rot 0
+w 0 copper block/8 block/9
+w 0 copper block/9 block/10
+w 0 copper block/9 block/13
+w 0 copper block/10 block/11
+w 0 copper block/10 block/12
+e block/1 inserter 37,16 W
+e block/2 inserter 41,16 W
+e block/3 inserter 45,16 E
+e block/4 inserter 49,16 E
+e block/5 inserter 43,18 S
+e block/6 inserter 43,14 S
+e block/7 storage-chest 43,13
+e block/8 small-electric-pole 43,11
+e block/9 small-electric-pole 45,15
+e block/10 small-electric-pole 41,15
+e block/11 small-electric-pole 37,15
+e block/12 small-electric-pole 41,19
+e block/13 small-electric-pole 49,15

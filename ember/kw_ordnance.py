@@ -18,7 +18,9 @@ SOURCE = (-3,-27)
 HUB = (4,-42)
 PRESSES = (0,8)
 ROWS = (-45,-39)
-ALL = (BAY, FEED, GREY, WEST, EAST)
+STORE='kw_ordnance_store'
+HANDLING='kw_ordnance_arms'
+ALL = (BAY, FEED, STORE, GREY, HANDLING, WEST, EAST)
 OLD = ('kw_blast','kw_blastfinish','kw_gray','kw_redtap')
 
 
@@ -51,7 +53,6 @@ def build():
         p.pole(x,y)
     p.put(CP,4,-45,'N recipe=explosives')
     p.put(CP,4,-39,'S recipe=explosives')
-    p.put(REQ,*HUB)
     p.put(I,4,-43,'S')
     p.put(I,4,-41,'N')
     for x,d in ((3,'E'),(5,'W')):
@@ -59,6 +60,9 @@ def build():
     p.row(1,2,-42,'W')
     p.row(6,7,-42,'E')
     p.save(FEED)
+    p=Parts()
+    p.put(REQ,*HUB)
+    p.save(STORE)
 
     # Relative mirrored wings. Empty machines can be built as soon as
     # automation-2 is available. Each wing is commissioned independently.
@@ -78,9 +82,16 @@ wing = MineWing @({x},-42)
 """)
 
     p = Parts()
-    p.lines = [line.replace(AM1,AM2) if line.endswith(('recipe=grenade','recipe=military-science-pack')) else line
-               for line in Path('kw_gray.ent').read_text().splitlines()]
-    p.save(GREY,Path('kw_gray.fk').read_text().replace('kw_gray.ent',GREY+'.ent'))
+    handling=Parts()
+    for row in Path('kw_gray.ent').read_text().splitlines():
+        if row.startswith(AM1):
+            machine=AM2 if row.endswith(('recipe=grenade','recipe=military-science-pack')) else AM1
+            p.lines.append(machine+' '+row.split()[1])
+        else:
+            handling.lines.append(row)
+    source=Path('kw_gray.fk').read_text()
+    p.save(GREY,source.replace('kw_gray.ent',GREY+'.ent'))
+    handling.save(HANDLING,source.replace('kw_gray.ent',HANDLING+'.ent'))
 
 
 def hardware():
@@ -95,19 +106,43 @@ def hardware():
   chargeTools: paste {BAY}.fkp @0,0 ghosts strict
   wire @-3,-27 {P} @-3,-33 {P} copper
   when done chargeTools
-  carry steel-plate 10 in @-4,-42
-  carry pipe 10 in @-4,-42
-  carry electronic-circuit 10 in @-4,-42
-  carry iron-gear-wheel 10 in @-4,-42
+  # A ghost starts every unslotted order at slot zero. Specify all four.
+  carry steel-plate 10 in @-4,-42 --slot 0
+  carry iron-gear-wheel 10 in @-4,-42 --slot 1
+  carry electronic-circuit 10 in @-4,-42 --slot 2
+  carry pipe 10 in @-4,-42 --slot 3
+  # Draw the spare stock before underground pipe and storage orders.
+  at 100m
+  carry pipe 13 out @7,-1
+  carry electronic-circuit 10 out @7,-1
+  carry iron-gear-wheel 10 out @5,25 --inventory crafter_input
 ]
 [
-  # Keep the existing coal fork. Its recovered requester feeds this cell.
+  # The coal line keeps its arms. Its recovered requester feeds this cell.
   when research explosives and done pitFuel and done chargeTools
   blast: paste {FEED}.fkp @0,0 ghosts strict
   wire @0,-42 {P} @2,-44 {P} copper
   wire @0,-42 {P} @2,-40 {P} copper
-  when done blast
+  blastStore: paste kw_ordnance_store.fkp @0,0 ghosts strict
+  when built blastStore
   request @4,-42 requester-chest coal=64 sulfur=36 steel-plate=48
+]
+[
+  when done blast
+  # Pull from the plant while the permanent sulfur pickup is going in.
+  carry sulfur 50 out @8,-24
+  # Collect directly from a full press while the storage chest is unbuilt.
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry pipe 4 out @-34,-23
+  at +20s
+  carry sulfur 50 out @8,-24
 ]
 [
   when done chargeTools
@@ -130,11 +165,19 @@ def grey():
     # Input capacities limit each brick or iron charge to one stack.
     return f"""# One land-mine unlock. The grenade machine draws coal from x50.
 [
-  when research military-science-pack
+  # Build the equipment on the early arm supply. The wall and magazine
+  # chains can start as soon as the five machine bodies and research exist.
+  at 98m20s
   gray: paste {GREY}.fkp @0,0 ghosts strict
+  grayHandling: paste {HANDLING}.fkp @0,0 ghosts strict
   wire @43,4 {P} @43,11 {P} copper
+  when research military-science-pack and built gray
+  recipe @35,16 assembling-machine-1 firearm-magazine
+  recipe @39,16 assembling-machine-1 piercing-rounds-magazine
+  recipe @43,16 assembling-machine-2 military-science-pack
+  recipe @47,16 assembling-machine-2 grenade
+  recipe @43,20 assembling-machine-1 stone-wall
   request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=100
-  when built gray
   carry copper-plate 64 in @39,16
   carry steel-plate 32 in @39,16
   carry iron-plate 100 in @35,16
@@ -232,6 +275,9 @@ def check_queue(plan):
 def check():
     plan = integrate(Path('kilnway.plan').read_text())
     parse_plan(plan)
+    assert hardware() in plan and grey() in plan
+    for slot,ing in enumerate(Catalog.load().recipe(CP)['ingredients']):
+        assert f"carry {ing['name']} {2*ing['amount']} in @-4,-42 --slot {slot}" in plan
     check_queue(plan)
     cat = Catalog.load()
     world, ports, graph, placed, fluid, links = {},set(),{}, {}, {}, {}
@@ -261,7 +307,7 @@ def check():
                 assert q not in placed and q not in world,(pos,q,world.get(q))
                 placed[q] = n,d,a,pos
             radius = 25 if n in (REQ,BIN) or 'logistic_condition' in a else 55
-            assert any(-radius<=pos[0]-x<radius and -radius<=pos[1]-y<radius for x,y in ports) or (stem==GREY and pos==(43,13) and world[54,0]=='roboport'),('reach',pos)
+            assert any(-radius<=pos[0]-x<radius and -radius<=pos[1]-y<radius for x,y in ports) or (stem==HANDLING and pos==(43,13) and world[54,0]=='roboport'),('reach',pos)
             if n==P:
                 graph[pos]=set()
             if cat.has_fluid_boxes(n):
