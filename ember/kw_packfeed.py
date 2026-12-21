@@ -14,14 +14,10 @@ def west(p,y,left,right,gaps=()):
 
 def steel():
     p=Parts()
-    # Each steel consumer uses its nearest drop. The structure presses
-    # return their unused steel straight into the rail column.
-    p.col(263,68,114)
-    p.col(242,94,99)
-    p.under(242,100,103)
-    p.row(242,246,104)
-    p.col(247,104,104)
-    p.under(247,105,108)
+    # One steel belt feeds the furnace and both rail presses.
+    p.col(263,68,93)
+    west(p,94,258,263)
+    p.col(257,94,104)
     p.save('kw_packsteel')
 
 def violet():
@@ -31,17 +27,16 @@ def violet():
         p.row(181,231,y)
         p.put('underground-belt',232,y,'E ug=in')
         p.put('underground-belt',235,y,'E ug=out')
-    p.row(236,247,106)
-    p.col(248,106,108)
+    p.row(236,246,106)
+    p.col(247,106,110)
+    p.under(247,111,113)
+    p.row(247,247,114)
     p.row(236,245,107)
     p.put('underground-belt',246,107,'E ug=in')
-    p.put('underground-belt',249,107,'E ug=out')
-    p.row(250,255,107)
-    p.col(256,107,114)
-    # The stick machine stands immediately beside the mall iron drop.
-    p.put('fast-inserter',235,109,'W')
-    p.row(236,236,109)
-    p.pole(236,110)
+    p.put('underground-belt',248,107,'E ug=out')
+    p.put('fast-inserter',235,112,'W')
+    p.row(236,247,112)
+    p.pole(236,113)
     # Extend the two circuit tails. Two additional module assemblers allow
     # the original speed and productivity bins to keep serving construction.
     p.col(249,76,84)
@@ -53,27 +48,10 @@ def violet():
         p.put('inserter',255,y,'W')
         p.pole(255,y+1)
     p.pole(251,80)
-    p.col(256,79,91)
-    p.under(256,92,94)
-    west(p,95,255,256)
-    p.col(254,95,104)
-    p.under(254,105,108)
-    p.col(254,109,118)
-    west(p,119,250,254)
+    # Carry modules and red circuits straight down the same column.
+    p.col(256,79,104)
     p.under(250,86,91)
-    p.col(250,92,92)
-    p.row(250,256,93)
-    p.col(257,93,114)
-    # A local electric furnace shop. The hall's building stock stays intact.
-    p.put('assembling-machine-2',260,113,'recipe=electric-furnace')
-    p.put('long-handed-inserter',258,112,'W')
-    p.put('fast-inserter',258,113,'W')
-    p.put('fast-inserter',262,113,'E')
-    p.put('inserter',260,115,'N')
-    p.pole(258,114)
-    p.pole(262,114)
-    p.col(260,116,119)
-    west(p,120,250,260)
+    p.col(250,92,104)
     p.save('kw_violetfeed')
 
 def gold():
@@ -81,18 +59,24 @@ def gold():
     # Draw from the real launch bins only above the first-rocket reserve.
     for x,y,d,item in [(244,68,'W','low-density-structure'),(274,96,'N','processing-unit')]:
         p.put('inserter',x,y,d+' connect_to_logistic_network=true logistic_condition=\'{"comparator":">","constant":50,"first_signal":{"type":"item","name":"'+item+'"}}\'')
-    # One parallel westbound pair over the two north-south through lanes.
-    p.col(245,68,101)
-    west(p,102,224,245,[(232,235),(227,231)])
-    p.col(223,102,104)
-    west(p,97,270,274)
-    p.col(269,97,100)
-    west(p,101,231,269,[(262,266),(253,258),(243,246),(232,235)])
-    p.col(230,101,104)
-    for x in (223,230):
+    # The returns descend on opposite sides of the structure press axis.
+    p.col(245,68,94)
+    west(p,95,238,245)
+    p.col(237,95,104)
+    west(p,97,274,274)
+    p.col(273,97,97)
+    west(p,98,244,273,[(262,266),(254,258),(249,251)])
+    p.col(243,98,104)
+    for x in (237,243):
         p.under(x,105,108)
-        p.col(x,109,121)
-    p.row(216,221,122)
+        p.col(x,109,110)
+        p.under(x,111,113)
+        p.col(x,114,121)
+    p.row(216,231,122)
+    p.put('underground-belt',232,122,'E ug=in')
+    p.put('underground-belt',235,122,'E ug=out')
+    p.col(236,122,122)
+    p.row(237,237,122,'W')
     p.save('kw_goldfeed')
 
 if __name__=='__main__':

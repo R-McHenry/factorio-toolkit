@@ -4,6 +4,7 @@ w 0 copper parts/2 parts/3
 w 0 copper parts/3 parts/4
 w 0 copper parts/3 parts/7
 w 0 copper parts/4 parts/5
+w 0 copper parts/4 parts/8
 w 0 copper parts/5 parts/6
 e parts/1 roboport 219,115
 e parts/2 small-electric-pole 228,105
@@ -12,3 +13,4 @@ e parts/4 small-electric-pole 228,117
 e parts/5 small-electric-pole 222,115
 e parts/6 small-electric-pole 215,115
 e parts/7 small-electric-pole 232,110
+e parts/8 small-electric-pole 232,118

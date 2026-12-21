@@ -1,172 +1,181 @@
 fkp 3 kw_purple
-inst row module origin 237,109 rot 0 box -1,0,12,26
-inst row/bench0 module origin 244,125 rot 0 box -1,-1,1,1
-inst row/bench0/m literal origin 244,125 rot 0
-inst row/bench1 module origin 244,129 rot 0 box -1,-1,1,1
-inst row/bench1/m literal origin 244,129 rot 0
-inst row/bench2 module origin 244,133 rot 0 box -1,-1,1,1
-inst row/bench2/m literal origin 244,133 rot 0
-inst row/finished module origin 240,135 rot 0 box 0,0,0,0
-inst row/finished/m literal origin 240,135 rot 0
-inst row/line literal origin 237,109 rot 0
-inst row/rail0 module origin 244,113 rot 0 box -1,-1,1,1
-inst row/rail0/m literal origin 244,113 rot 0
-inst row/rail1 module origin 244,117 rot 0 box -1,-1,1,1
-inst row/rail1/m literal origin 244,117 rot 0
-inst row/rods module origin 237,112 rot 0 box -1,-1,1,1
-inst row/rods/m literal origin 237,112 rot 0
+inst row module origin 248,105 rot 0 box 0,0,9,29
+inst row/bench0 module origin 253,124 rot 0 box -1,-1,1,1
+inst row/bench0/m literal origin 253,124 rot 0
+inst row/bench1 module origin 253,128 rot 0 box -1,-1,1,1
+inst row/bench1/m literal origin 253,128 rot 0
+inst row/bench2 module origin 253,132 rot 0 box -1,-1,1,1
+inst row/bench2/m literal origin 253,132 rot 0
+inst row/finished module origin 249,134 rot 0 box 0,0,0,0
+inst row/finished/m literal origin 249,134 rot 0
+inst row/kiln module origin 253,110 rot 0 box -1,-1,1,1
+inst row/kiln/m literal origin 253,110 rot 0
+inst row/line literal origin 248,105 rot 0
+inst row/rail0 module origin 253,116 rot 0 box -1,-1,1,1
+inst row/rail0/m literal origin 253,116 rot 0
+inst row/rail1 module origin 253,120 rot 0 box -1,-1,1,1
+inst row/rail1/m literal origin 253,120 rot 0
+inst row/rods module origin 253,113 rot 0 box -1,-1,1,1
+inst row/rods/m literal origin 253,113 rot 0
+net row/furnaces
 net row/science
 net row/track
 net row/useRod
-net row/usekiln
+net row/usebrick
 net row/usemoduleIn
 net row/useplate
+net row/usered
 net row/userock
 net row/usesteel
-w 0 copper row/line/3 row/line/5
-w 0 copper row/line/5 row/line/55
-w 0 copper row/line/55 row/line/56
-w 0 copper row/line/55 row/line/61
-w 0 copper row/line/56 row/line/62
-w 0 copper row/line/61 row/line/107
-w 0 copper row/line/62 row/line/108
-w 0 copper row/line/107 row/line/113
-w 0 copper row/line/108 row/line/114
-w 0 copper row/line/113 row/line/119
+w 0 copper row/line/112 row/line/113
+w 0 copper row/line/113 row/line/114
+w 0 copper row/line/114 row/line/115
 w 0 copper row/line/114 row/line/120
-w 0 copper row/line/119 row/line/125
-w 0 copper row/line/120 row/line/126
-e row/bench0/m/m assembling-machine-2 244,125 recipe=production-science-pack
-e row/bench1/m/m assembling-machine-2 244,129 recipe=production-science-pack
-e row/bench2/m/m assembling-machine-2 244,133 recipe=production-science-pack
-e row/finished/m/m storage-chest 240,135
-e row/line/1 transport-belt 237,109 S
-e row/line/2 fast-inserter 237,110
-e row/line/3 small-electric-pole 238,110
-e row/line/4 fast-inserter 239,112 W
-e row/line/5 small-electric-pole 239,113
-e row/line/6 transport-belt 240,112 S
-e row/line/7 transport-belt 240,113 S
-e row/line/8 transport-belt 240,114 S
-e row/line/9 transport-belt 240,115 S
-e row/line/10 transport-belt 240,116 S
-e row/line/11 transport-belt 240,117 S
-e row/line/12 transport-belt 241,113 S
-e row/line/13 transport-belt 241,114 S
-e row/line/14 transport-belt 241,115 S
-e row/line/15 transport-belt 241,116 S
-e row/line/16 transport-belt 241,117 S
-e row/line/17 transport-belt 241,118 S
-e row/line/18 transport-belt 241,119 S
-e row/line/19 transport-belt 241,120 S
-e row/line/20 transport-belt 241,121 S
-e row/line/21 transport-belt 241,122 S
-e row/line/22 transport-belt 241,123 S
-e row/line/23 transport-belt 241,124 S
-e row/line/24 transport-belt 241,125 S
-e row/line/25 transport-belt 241,126 S
-e row/line/26 transport-belt 241,127 S
-e row/line/27 transport-belt 241,128 S
-e row/line/28 transport-belt 241,129 S
-e row/line/29 transport-belt 241,130 S
-e row/line/30 transport-belt 241,131 S
-e row/line/31 transport-belt 241,132 S
-e row/line/32 transport-belt 241,133 S
-e row/line/33 transport-belt 247,109 S
-e row/line/34 transport-belt 247,110 S
-e row/line/35 transport-belt 247,111 S
-e row/line/36 transport-belt 247,112 S
-e row/line/37 transport-belt 247,113 S
-e row/line/38 transport-belt 247,114 S
-e row/line/39 transport-belt 247,115 S
-e row/line/40 transport-belt 247,116 S
-e row/line/41 transport-belt 247,117 S
-e row/line/42 transport-belt 248,109 S
-e row/line/43 transport-belt 248,110 S
-e row/line/44 transport-belt 248,111 S
-e row/line/45 transport-belt 248,112 S
-e row/line/46 transport-belt 248,113 S
-e row/line/47 transport-belt 248,114 S
-e row/line/48 transport-belt 248,115 S
-e row/line/49 transport-belt 248,116 S
-e row/line/50 transport-belt 248,117 S
-e row/line/51 long-handed-inserter 242,112 W
-e row/line/52 fast-inserter 242,113 E
-e row/line/53 fast-inserter 246,113 E
-e row/line/54 long-handed-inserter 246,112 E
-e row/line/55 small-electric-pole 242,114
-e row/line/56 small-electric-pole 246,114
-e row/line/57 long-handed-inserter 242,116 W
-e row/line/58 fast-inserter 242,117 E
-e row/line/59 fast-inserter 246,117 E
-e row/line/60 long-handed-inserter 246,116 E
-e row/line/61 small-electric-pole 242,118
-e row/line/62 small-electric-pole 246,118
-e row/line/63 transport-belt 248,119 W
-e row/line/64 transport-belt 249,119 W
-e row/line/65 transport-belt 247,119 S
-e row/line/66 transport-belt 247,120 S
-e row/line/67 transport-belt 247,121 S
-e row/line/68 transport-belt 247,122 S
-e row/line/69 transport-belt 247,123 S
-e row/line/70 transport-belt 247,124 S
-e row/line/71 transport-belt 247,125 S
-e row/line/72 transport-belt 247,126 S
-e row/line/73 transport-belt 247,127 S
-e row/line/74 transport-belt 247,128 S
-e row/line/75 transport-belt 247,129 S
-e row/line/76 transport-belt 247,130 S
-e row/line/77 transport-belt 247,131 S
-e row/line/78 transport-belt 247,132 S
-e row/line/79 transport-belt 247,133 S
-e row/line/80 transport-belt 249,120 W
-e row/line/81 transport-belt 248,120 S
-e row/line/82 transport-belt 248,121 S
-e row/line/83 transport-belt 248,122 S
-e row/line/84 transport-belt 248,123 S
-e row/line/85 transport-belt 248,124 S
-e row/line/86 transport-belt 248,125 S
-e row/line/87 transport-belt 248,126 S
-e row/line/88 transport-belt 248,127 S
-e row/line/89 transport-belt 248,128 S
-e row/line/90 transport-belt 248,129 S
-e row/line/91 transport-belt 248,130 S
-e row/line/92 transport-belt 248,131 S
-e row/line/93 transport-belt 248,132 S
-e row/line/94 transport-belt 248,133 S
-e row/line/95 transport-belt 240,122 S
-e row/line/96 transport-belt 240,123 S
-e row/line/97 transport-belt 240,124 S
-e row/line/98 transport-belt 240,125 S
-e row/line/99 transport-belt 240,126 S
-e row/line/100 transport-belt 240,127 S
-e row/line/101 transport-belt 240,128 S
-e row/line/102 transport-belt 240,129 S
-e row/line/103 transport-belt 240,130 S
-e row/line/104 transport-belt 240,131 S
-e row/line/105 transport-belt 240,132 S
-e row/line/106 transport-belt 240,133 S
-e row/line/107 small-electric-pole 242,122
-e row/line/108 small-electric-pole 246,122
-e row/line/109 long-handed-inserter 242,124 E
-e row/line/110 fast-inserter 242,125 W
-e row/line/111 inserter 246,125 E
-e row/line/112 long-handed-inserter 246,124 E
-e row/line/113 small-electric-pole 242,126
-e row/line/114 small-electric-pole 246,126
-e row/line/115 long-handed-inserter 242,128 E
-e row/line/116 fast-inserter 242,129 W
-e row/line/117 inserter 246,129 E
-e row/line/118 long-handed-inserter 246,128 E
-e row/line/119 small-electric-pole 242,130
-e row/line/120 small-electric-pole 246,130
-e row/line/121 long-handed-inserter 242,132 E
-e row/line/122 fast-inserter 242,133 W
-e row/line/123 inserter 246,133 E
-e row/line/124 long-handed-inserter 246,132 E
-e row/line/125 small-electric-pole 242,134
-e row/line/126 small-electric-pole 246,134
-e row/line/127 fast-inserter 240,134
-e row/rail0/m/m assembling-machine-2 244,113 recipe=rail
-e row/rail1/m/m assembling-machine-2 244,117 recipe=rail
-e row/rods/m/m assembling-machine-2 237,112 recipe=iron-stick
+w 0 copper row/line/115 row/line/116
+w 0 copper row/line/115 row/line/121
+w 0 copper row/line/116 row/line/117
+w 0 copper row/line/117 row/line/118
+w 0 copper row/line/117 row/line/122
+w 0 copper row/line/118 row/line/119
+w 0 copper row/line/118 row/line/123
+e row/bench0/m/m assembling-machine-2 253,124 recipe=production-science-pack
+e row/bench1/m/m assembling-machine-2 253,128 recipe=production-science-pack
+e row/bench2/m/m assembling-machine-2 253,132 recipe=production-science-pack
+e row/finished/m/m storage-chest 249,134
+e row/kiln/m/m assembling-machine-2 253,110 recipe=electric-furnace
+e row/line/1 transport-belt 256,105 W
+e row/line/2 transport-belt 255,105 S
+e row/line/3 transport-belt 255,106 S
+e row/line/4 transport-belt 255,107 S
+e row/line/5 transport-belt 255,108 E
+e row/line/6 transport-belt 256,107 S
+e row/line/7 transport-belt 256,108 S
+e row/line/8 transport-belt 256,109 S
+e row/line/9 transport-belt 256,110 S
+e row/line/10 transport-belt 256,111 S
+e row/line/11 transport-belt 256,112 S
+e row/line/12 transport-belt 256,113 S
+e row/line/13 transport-belt 256,114 S
+e row/line/14 transport-belt 256,115 S
+e row/line/15 transport-belt 256,116 S
+e row/line/16 transport-belt 256,117 S
+e row/line/17 transport-belt 256,118 S
+e row/line/18 transport-belt 256,119 S
+e row/line/19 transport-belt 256,120 S
+e row/line/20 transport-belt 256,121 S
+e row/line/21 transport-belt 256,122 S
+e row/line/22 transport-belt 256,123 S
+e row/line/23 transport-belt 256,124 S
+e row/line/24 transport-belt 256,125 S
+e row/line/25 transport-belt 256,126 S
+e row/line/26 transport-belt 256,127 S
+e row/line/27 transport-belt 256,128 S
+e row/line/28 transport-belt 256,129 S
+e row/line/29 transport-belt 256,130 S
+e row/line/30 transport-belt 256,131 S
+e row/line/31 transport-belt 256,132 S
+e row/line/32 transport-belt 257,105 S
+e row/line/33 transport-belt 257,106 S
+e row/line/34 transport-belt 257,107 S
+e row/line/35 transport-belt 257,108 S
+e row/line/36 transport-belt 257,109 S
+e row/line/37 transport-belt 257,110 S
+e row/line/38 transport-belt 257,111 S
+e row/line/39 transport-belt 257,112 S
+e row/line/40 transport-belt 257,113 S
+e row/line/41 transport-belt 257,114 S
+e row/line/42 transport-belt 257,115 S
+e row/line/43 transport-belt 257,116 S
+e row/line/44 transport-belt 257,117 S
+e row/line/45 transport-belt 257,118 S
+e row/line/46 transport-belt 257,119 S
+e row/line/47 transport-belt 257,120 S
+e row/line/48 transport-belt 249,107 S
+e row/line/49 transport-belt 249,108 S
+e row/line/50 transport-belt 249,109 S
+e row/line/51 transport-belt 250,105 S
+e row/line/52 transport-belt 250,106 S
+e row/line/53 transport-belt 250,107 S
+e row/line/54 transport-belt 250,108 S
+e row/line/55 transport-belt 250,109 S
+e row/line/56 transport-belt 250,110 S
+e row/line/57 long-handed-inserter 251,109 W
+e row/line/58 fast-inserter 251,110 W
+e row/line/59 long-handed-inserter 255,110 E
+e row/line/60 inserter 255,111 W
+e row/line/61 transport-belt 248,112 E
+e row/line/62 transport-belt 249,112 E
+e row/line/63 transport-belt 250,112 E
+e row/line/64 fast-inserter 251,112 W
+e row/line/65 fast-inserter 251,113 E
+e row/line/66 transport-belt 250,113 S
+e row/line/67 transport-belt 250,114 W
+e row/line/68 transport-belt 248,114 E
+e row/line/69 transport-belt 249,114 S
+e row/line/70 transport-belt 249,115 S
+e row/line/71 transport-belt 249,116 S
+e row/line/72 transport-belt 249,117 S
+e row/line/73 transport-belt 249,118 S
+e row/line/74 transport-belt 249,119 S
+e row/line/75 transport-belt 249,120 S
+e row/line/76 transport-belt 249,121 S
+e row/line/77 transport-belt 250,116 S
+e row/line/78 transport-belt 250,117 S
+e row/line/79 transport-belt 250,118 S
+e row/line/80 transport-belt 250,119 S
+e row/line/81 transport-belt 250,120 S
+e row/line/82 transport-belt 250,121 S
+e row/line/83 transport-belt 250,122 S
+e row/line/84 transport-belt 250,123 S
+e row/line/85 transport-belt 250,124 S
+e row/line/86 transport-belt 250,125 S
+e row/line/87 transport-belt 250,126 S
+e row/line/88 transport-belt 250,127 S
+e row/line/89 transport-belt 250,128 S
+e row/line/90 transport-belt 250,129 S
+e row/line/91 transport-belt 250,130 S
+e row/line/92 transport-belt 250,131 S
+e row/line/93 transport-belt 250,132 S
+e row/line/94 long-handed-inserter 251,115 W
+e row/line/95 long-handed-inserter 251,117 W
+e row/line/96 fast-inserter 251,116 E
+e row/line/97 long-handed-inserter 255,116 E
+e row/line/98 long-handed-inserter 251,119 W
+e row/line/99 long-handed-inserter 251,121 W
+e row/line/100 fast-inserter 251,120 E
+e row/line/101 long-handed-inserter 255,120 E
+e row/line/102 transport-belt 249,123 S
+e row/line/103 transport-belt 249,124 S
+e row/line/104 transport-belt 249,125 S
+e row/line/105 transport-belt 249,126 S
+e row/line/106 transport-belt 249,127 S
+e row/line/107 transport-belt 249,128 S
+e row/line/108 transport-belt 249,129 S
+e row/line/109 transport-belt 249,130 S
+e row/line/110 transport-belt 249,131 S
+e row/line/111 transport-belt 249,132 S
+e row/line/112 small-electric-pole 251,108
+e row/line/113 small-electric-pole 251,111
+e row/line/114 small-electric-pole 251,114
+e row/line/115 small-electric-pole 251,118
+e row/line/116 small-electric-pole 251,122
+e row/line/117 small-electric-pole 251,126
+e row/line/118 small-electric-pole 251,130
+e row/line/119 small-electric-pole 251,133
+e row/line/120 small-electric-pole 255,113
+e row/line/121 small-electric-pole 255,118
+e row/line/122 small-electric-pole 255,125
+e row/line/123 small-electric-pole 255,131
+e row/line/124 long-handed-inserter 251,123 E
+e row/line/125 fast-inserter 251,124 W
+e row/line/126 fast-inserter 255,124 E
+e row/line/127 long-handed-inserter 251,127 E
+e row/line/128 fast-inserter 251,128 W
+e row/line/129 fast-inserter 255,128 E
+e row/line/130 long-handed-inserter 251,131 E
+e row/line/131 fast-inserter 251,132 W
+e row/line/132 fast-inserter 255,132 E
+e row/line/133 fast-inserter 249,133
+e row/rail0/m/m assembling-machine-2 253,116 recipe=rail
+e row/rail1/m/m assembling-machine-2 253,120 recipe=rail
+e row/rods/m/m assembling-machine-2 253,113 recipe=iron-stick

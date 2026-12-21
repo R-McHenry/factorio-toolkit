@@ -26,40 +26,20 @@ e parts/23 transport-belt 263,90 S
 e parts/24 transport-belt 263,91 S
 e parts/25 transport-belt 263,92 S
 e parts/26 transport-belt 263,93 S
-e parts/27 transport-belt 263,94 S
-e parts/28 transport-belt 263,95 S
-e parts/29 transport-belt 263,96 S
-e parts/30 transport-belt 263,97 S
-e parts/31 transport-belt 263,98 S
-e parts/32 transport-belt 263,99 S
-e parts/33 transport-belt 263,100 S
-e parts/34 transport-belt 263,101 S
-e parts/35 transport-belt 263,102 S
-e parts/36 transport-belt 263,103 S
-e parts/37 transport-belt 263,104 S
-e parts/38 transport-belt 263,105 S
-e parts/39 transport-belt 263,106 S
-e parts/40 transport-belt 263,107 S
-e parts/41 transport-belt 263,108 S
-e parts/42 transport-belt 263,109 S
-e parts/43 transport-belt 263,110 S
-e parts/44 transport-belt 263,111 S
-e parts/45 transport-belt 263,112 S
-e parts/46 transport-belt 263,113 S
-e parts/47 transport-belt 263,114 S
-e parts/48 transport-belt 242,94 S
-e parts/49 transport-belt 242,95 S
-e parts/50 transport-belt 242,96 S
-e parts/51 transport-belt 242,97 S
-e parts/52 transport-belt 242,98 S
-e parts/53 transport-belt 242,99 S
-e parts/54 underground-belt 242,100 S ug=in
-e parts/55 underground-belt 242,103 S ug=out
-e parts/56 transport-belt 242,104 E
-e parts/57 transport-belt 243,104 E
-e parts/58 transport-belt 244,104 E
-e parts/59 transport-belt 245,104 E
-e parts/60 transport-belt 246,104 E
-e parts/61 transport-belt 247,104 S
-e parts/62 underground-belt 247,105 S ug=in
-e parts/63 underground-belt 247,108 S ug=out
+e parts/27 transport-belt 258,94 W
+e parts/28 transport-belt 259,94 W
+e parts/29 transport-belt 260,94 W
+e parts/30 transport-belt 261,94 W
+e parts/31 transport-belt 262,94 W
+e parts/32 transport-belt 263,94 W
+e parts/33 transport-belt 257,94 S
+e parts/34 transport-belt 257,95 S
+e parts/35 transport-belt 257,96 S
+e parts/36 transport-belt 257,97 S
+e parts/37 transport-belt 257,98 S
+e parts/38 transport-belt 257,99 S
+e parts/39 transport-belt 257,100 S
+e parts/40 transport-belt 257,101 S
+e parts/41 transport-belt 257,102 S
+e parts/42 transport-belt 257,103 S
+e parts/43 transport-belt 257,104 S

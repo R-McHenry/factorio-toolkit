@@ -3,8 +3,9 @@ from spine_check import verify
 from fk.api import Catalog,read_layout
 import json
 from pathlib import Path
-cat=Catalog.load()
 from sb_site import load_site
+from collections import Counter
+cat=Catalog.load()
 cells={}
 _,record=load_site('kw_defend132')
 observed={(x,y):n for x,y,n in record}
@@ -81,3 +82,23 @@ for stem in science:
         limit=radius if e.name=='storage-chest' or 'logistic_condition' in dict(e.attrs) else spec['construction_radius']
         assert min(distance(l.xy(e),q) for q in linked)<=limit,(stem,e.name,l.xy(e))
 print('Construction reach, launch stock controls and science bin coverage OK')
+
+# Compare actual machine centres across modules. Moving a whole column is fine.
+def check_axis(stems,expected):
+    centres=[]
+    for stem in stems.split():
+        layout=read_layout(stem+'.fkp')
+        for e in layout.entities.values():
+            if e.name in ('assembling-machine-2','chemical-plant'):
+                centres.append((*layout.xy(e),dict(e.attrs)['recipe']))
+    assert Counter(recipe for _,_,recipe in centres)==expected,(stems,centres)
+    xs={x for x,_,_ in centres}
+    assert len(xs)==1,('misaligned machines',stems,centres)
+    print(stems,'x',next(iter(xs)),len(centres),'centres aligned')
+    return sorted(y for _,y,r in centres if r.endswith('science-pack'))
+check_axis('kw_framefeed kw_frames',{'battery':1,'electric-engine-unit':2,'flying-robot-frame':3})
+yellow=check_axis('sb_structures kw_yellow',{'low-density-structure':8,'utility-science-pack':3})
+purple=check_axis('sb_modules kw_violetfeed kw_purple',{
+    'speed-module':1,'productivity-module':3,'electric-furnace':1,'iron-stick':1,
+    'rail':2,'production-science-pack':3})
+assert yellow==purple,('science rows',yellow,purple)

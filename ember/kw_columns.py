@@ -1,7 +1,7 @@
 """Compare two compiled drawings at one scale and count their actual science belts."""
 from pathlib import Path
 import re,subprocess
-BASE='1ad9969'
+BASE='3944b3b'
 def data(path,rev):
     if rev:
         return subprocess.check_output(['git','show',rev+':./'+path],encoding='utf-8')
@@ -19,7 +19,7 @@ def text(x,y,msg,size,color,weight=400):
     out.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}">{msg}</text>')
 text(44,53,'KILNWAY    /    SOUTH OF THE LAUNCH BUS',21,'#69dbc0',600)
 text(42,107,'Purple and yellow science',46,'#e8f1f6',650)
-for i,(rev,title) in enumerate([(BASE,'Previous layout'),(None,'Aligned columns')]):
+for i,(rev,title) in enumerate([(BASE,'Previous layout'),(None,'Shared machine centre lines')]):
     ox=42+976*i
     color=['#a7bdcc','#69dbc0'][i]
     text(ox,171,title,28,color,600)

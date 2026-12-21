@@ -1,15 +1,11 @@
 fkp 3 kw_framefeed
 inst parts literal origin 0,0 rot 0
-w 0 copper parts/343 parts/344
-w 0 copper parts/344 parts/346
-w 0 copper parts/345 parts/346
-w 0 copper parts/346 parts/347
-w 0 copper parts/346 parts/348
-w 0 copper parts/348 parts/349
-w 0 copper parts/349 parts/350
-w 0 copper parts/350 parts/351
-w 0 copper parts/351 parts/352
-w 0 copper parts/352 parts/353
+w 0 copper parts/275 parts/276
+w 0 copper parts/276 parts/278
+w 0 copper parts/277 parts/278
+w 0 copper parts/278 parts/279
+w 0 copper parts/279 parts/280
+w 0 copper parts/280 parts/281
 e parts/1 pipe-to-ground -19,-16 S
 e parts/2 pipe-to-ground -19,-25
 e parts/3 pipe-to-ground -19,-26 S
@@ -56,109 +52,109 @@ e parts/43 pipe-to-ground 179,-31 E
 e parts/44 pipe-to-ground 180,-31 W
 e parts/45 pipe-to-ground 190,-31 E
 e parts/46 pipe-to-ground 191,-31 W
-e parts/47 pipe-to-ground 198,-31 E
-e parts/48 pipe-to-ground 199,-31 W
-e parts/49 pipe-to-ground 205,-31 E
-e parts/50 pipe 206,-31
-e parts/51 pipe 2,-32
-e parts/52 pipe-to-ground 3,-32 W
-e parts/53 pipe-to-ground 13,-32 E
-e parts/54 pipe-to-ground 14,-32 W
-e parts/55 pipe-to-ground 24,-32 E
-e parts/56 pipe-to-ground 25,-32 W
-e parts/57 pipe-to-ground 35,-32 E
-e parts/58 pipe-to-ground 36,-32 W
-e parts/59 pipe-to-ground 46,-32 E
-e parts/60 pipe-to-ground 47,-32 W
-e parts/61 pipe-to-ground 57,-32 E
-e parts/62 pipe-to-ground 58,-32 W
-e parts/63 pipe-to-ground 68,-32 E
-e parts/64 pipe-to-ground 69,-32 W
-e parts/65 pipe-to-ground 79,-32 E
-e parts/66 pipe-to-ground 80,-32 W
-e parts/67 pipe-to-ground 90,-32 E
-e parts/68 pipe-to-ground 91,-32 W
-e parts/69 pipe-to-ground 101,-32 E
-e parts/70 pipe-to-ground 102,-32 W
-e parts/71 pipe-to-ground 112,-32 E
-e parts/72 pipe-to-ground 113,-32 W
-e parts/73 pipe-to-ground 123,-32 E
-e parts/74 pipe-to-ground 124,-32 W
-e parts/75 pipe-to-ground 134,-32 E
-e parts/76 pipe-to-ground 135,-32 W
-e parts/77 pipe-to-ground 145,-32 E
-e parts/78 pipe-to-ground 146,-32 W
-e parts/79 pipe-to-ground 156,-32 E
-e parts/80 pipe-to-ground 157,-32 W
-e parts/81 pipe-to-ground 167,-32 E
-e parts/82 pipe-to-ground 168,-32 W
-e parts/83 pipe-to-ground 178,-32 E
-e parts/84 pipe-to-ground 179,-32 W
-e parts/85 pipe-to-ground 189,-32 E
-e parts/86 pipe-to-ground 190,-32 W
-e parts/87 pipe-to-ground 200,-32 E
-e parts/88 pipe 201,-32
-e parts/89 pipe-to-ground 206,-30
-e parts/90 pipe-to-ground 206,-21 S
-e parts/91 pipe-to-ground 206,-20
-e parts/92 pipe-to-ground 206,-10 S
-e parts/93 pipe-to-ground 206,-9
-e parts/94 pipe-to-ground 206,1 S
-e parts/95 pipe-to-ground 206,2
-e parts/96 pipe-to-ground 206,12 S
-e parts/97 pipe-to-ground 206,13
-e parts/98 pipe-to-ground 206,23 S
-e parts/99 pipe-to-ground 206,24
-e parts/100 pipe-to-ground 206,34 S
-e parts/101 pipe-to-ground 206,35
-e parts/102 pipe-to-ground 206,40 S
-e parts/103 pipe-to-ground 201,-31
-e parts/104 pipe-to-ground 201,-21 S
-e parts/105 pipe-to-ground 201,-20
-e parts/106 pipe-to-ground 201,-10 S
-e parts/107 pipe-to-ground 201,-9
-e parts/108 pipe-to-ground 201,1 S
-e parts/109 pipe-to-ground 201,2
-e parts/110 pipe-to-ground 201,12 S
-e parts/111 pipe-to-ground 201,13
-e parts/112 pipe-to-ground 201,23 S
-e parts/113 pipe-to-ground 201,24
-e parts/114 pipe-to-ground 201,34 S
-e parts/115 pipe-to-ground 201,35
-e parts/116 pipe-to-ground 201,40 S
-e parts/117 pipe 201,41
-e parts/118 pipe 201,42
-e parts/119 pipe-to-ground 202,42 W
-e parts/120 pipe-to-ground 212,42 E
-e parts/121 pipe 213,42
-e parts/122 pipe 214,42
-e parts/123 pipe-to-ground 201,43
-e parts/124 pipe-to-ground 201,52 S
-e parts/125 pipe-to-ground 201,53
-e parts/126 pipe-to-ground 201,61 S
-e parts/127 pipe-to-ground 201,62
-e parts/128 pipe-to-ground 201,72 S
-e parts/129 pipe-to-ground 201,73
-e parts/130 pipe-to-ground 201,82 S
-e parts/131 pipe-to-ground 206,41
-e parts/132 pipe-to-ground 206,48 S
-e parts/133 pipe-to-ground 206,49
-e parts/134 pipe-to-ground 206,52 S
-e parts/135 pipe-to-ground 206,53
-e parts/136 pipe-to-ground 206,61 S
-e parts/137 pipe-to-ground 206,62
-e parts/138 pipe-to-ground 206,70 S
-e parts/139 pipe-to-ground 206,71
-e parts/140 pipe-to-ground 206,80 S
-e parts/141 pipe-to-ground 206,81
-e parts/142 pipe-to-ground 206,86 S
-e parts/143 pipe 204,87
-e parts/144 pipe 205,87
-e parts/145 pipe 206,87
-e parts/146 pipe-to-ground 204,88
-e parts/147 pipe-to-ground 204,98 S
-e parts/148 pipe-to-ground 204,99
-e parts/149 pipe-to-ground 204,109 S
+e parts/47 pipe-to-ground 200,-31 E
+e parts/48 pipe 201,-31
+e parts/49 pipe 2,-32
+e parts/50 pipe-to-ground 3,-32 W
+e parts/51 pipe-to-ground 13,-32 E
+e parts/52 pipe-to-ground 14,-32 W
+e parts/53 pipe-to-ground 24,-32 E
+e parts/54 pipe-to-ground 25,-32 W
+e parts/55 pipe-to-ground 35,-32 E
+e parts/56 pipe-to-ground 36,-32 W
+e parts/57 pipe-to-ground 46,-32 E
+e parts/58 pipe-to-ground 47,-32 W
+e parts/59 pipe-to-ground 57,-32 E
+e parts/60 pipe-to-ground 58,-32 W
+e parts/61 pipe-to-ground 68,-32 E
+e parts/62 pipe-to-ground 69,-32 W
+e parts/63 pipe-to-ground 79,-32 E
+e parts/64 pipe-to-ground 80,-32 W
+e parts/65 pipe-to-ground 90,-32 E
+e parts/66 pipe-to-ground 91,-32 W
+e parts/67 pipe-to-ground 101,-32 E
+e parts/68 pipe-to-ground 102,-32 W
+e parts/69 pipe-to-ground 112,-32 E
+e parts/70 pipe-to-ground 113,-32 W
+e parts/71 pipe-to-ground 123,-32 E
+e parts/72 pipe-to-ground 124,-32 W
+e parts/73 pipe-to-ground 134,-32 E
+e parts/74 pipe-to-ground 135,-32 W
+e parts/75 pipe-to-ground 145,-32 E
+e parts/76 pipe-to-ground 146,-32 W
+e parts/77 pipe-to-ground 156,-32 E
+e parts/78 pipe-to-ground 157,-32 W
+e parts/79 pipe-to-ground 167,-32 E
+e parts/80 pipe-to-ground 168,-32 W
+e parts/81 pipe-to-ground 178,-32 E
+e parts/82 pipe-to-ground 179,-32 W
+e parts/83 pipe-to-ground 189,-32 E
+e parts/84 pipe-to-ground 190,-32 W
+e parts/85 pipe-to-ground 200,-32 E
+e parts/86 pipe-to-ground 201,-32 W
+e parts/87 pipe-to-ground 205,-32 E
+e parts/88 pipe 206,-32
+e parts/89 pipe-to-ground 201,-30
+e parts/90 pipe-to-ground 201,-21 S
+e parts/91 pipe-to-ground 201,-20
+e parts/92 pipe-to-ground 201,-10 S
+e parts/93 pipe-to-ground 201,-9
+e parts/94 pipe-to-ground 201,1 S
+e parts/95 pipe-to-ground 201,2
+e parts/96 pipe-to-ground 201,12 S
+e parts/97 pipe-to-ground 201,13
+e parts/98 pipe-to-ground 201,23 S
+e parts/99 pipe-to-ground 201,24
+e parts/100 pipe-to-ground 201,34 S
+e parts/101 pipe-to-ground 201,35
+e parts/102 pipe-to-ground 201,40 S
+e parts/103 pipe-to-ground 206,-31
+e parts/104 pipe-to-ground 206,-21 S
+e parts/105 pipe-to-ground 206,-20
+e parts/106 pipe-to-ground 206,-10 S
+e parts/107 pipe-to-ground 206,-9
+e parts/108 pipe-to-ground 206,1 S
+e parts/109 pipe-to-ground 206,2
+e parts/110 pipe-to-ground 206,12 S
+e parts/111 pipe-to-ground 206,13
+e parts/112 pipe-to-ground 206,23 S
+e parts/113 pipe-to-ground 206,24
+e parts/114 pipe-to-ground 206,34 S
+e parts/115 pipe-to-ground 206,35
+e parts/116 pipe-to-ground 206,40 S
+e parts/117 pipe 206,41
+e parts/118 pipe 206,42
+e parts/119 pipe-to-ground 207,42 W
+e parts/120 pipe-to-ground 213,42 E
+e parts/121 pipe 214,42
+e parts/122 pipe-to-ground 206,43
+e parts/123 pipe-to-ground 206,48 S
+e parts/124 pipe-to-ground 206,49
+e parts/125 pipe-to-ground 206,52 S
+e parts/126 pipe-to-ground 206,53
+e parts/127 pipe-to-ground 206,61 S
+e parts/128 pipe-to-ground 206,62
+e parts/129 pipe-to-ground 206,70 S
+e parts/130 pipe-to-ground 206,71
+e parts/131 pipe-to-ground 206,80 S
+e parts/132 pipe 206,81
+e parts/133 pipe 206,82
+e parts/134 pipe 201,41
+e parts/135 pipe-to-ground 201,42
+e parts/136 pipe-to-ground 201,52 S
+e parts/137 pipe-to-ground 201,53
+e parts/138 pipe-to-ground 201,61 S
+e parts/139 pipe-to-ground 201,62
+e parts/140 pipe-to-ground 201,72 S
+e parts/141 pipe-to-ground 201,73
+e parts/142 pipe-to-ground 201,83 S
+e parts/143 pipe-to-ground 201,84
+e parts/144 pipe-to-ground 201,88 S
+e parts/145 pipe 201,89
+e parts/146 pipe 202,89
+e parts/147 pipe 203,89
+e parts/148 pipe 204,89
+e parts/149 pipe 204,90
 e parts/150 inserter 204,61
 e parts/151 underground-belt 204,62 S ug=in
 e parts/152 underground-belt 204,64 S ug=out
@@ -180,186 +176,114 @@ e parts/167 transport-belt 204,81 S
 e parts/168 transport-belt 204,82 S
 e parts/169 transport-belt 204,83 S
 e parts/170 transport-belt 204,84 S
-e parts/171 inserter 203,64
-e parts/172 underground-belt 203,65 S ug=in
-e parts/173 underground-belt 203,69 S ug=out
-e parts/174 transport-belt 203,70 S
-e parts/175 transport-belt 203,71 S
-e parts/176 transport-belt 203,72 S
-e parts/177 transport-belt 203,73 S
-e parts/178 transport-belt 203,74 S
-e parts/179 transport-belt 203,75 S
-e parts/180 transport-belt 203,76 S
-e parts/181 transport-belt 203,77 S
-e parts/182 transport-belt 203,78 S
-e parts/183 transport-belt 203,79 S
-e parts/184 transport-belt 203,80 S
-e parts/185 transport-belt 203,81 S
-e parts/186 transport-belt 203,82 S
-e parts/187 transport-belt 203,83 S
-e parts/188 transport-belt 203,84 S
-e parts/189 chemical-plant 200,84 recipe=battery
-e parts/190 long-handed-inserter 202,83 E
-e parts/191 inserter 202,84 E
-e parts/192 inserter 200,86
-e parts/193 inserter 198,67
-e parts/194 transport-belt 198,68 S
-e parts/195 transport-belt 198,69 S
-e parts/196 transport-belt 198,70 S
-e parts/197 transport-belt 198,71 S
-e parts/198 transport-belt 198,72 S
-e parts/199 transport-belt 198,73 S
-e parts/200 transport-belt 198,74 S
-e parts/201 transport-belt 198,75 S
-e parts/202 transport-belt 198,76 S
-e parts/203 transport-belt 198,77 S
-e parts/204 transport-belt 198,78 S
-e parts/205 transport-belt 198,79 S
-e parts/206 transport-belt 198,80 S
-e parts/207 transport-belt 198,81 S
-e parts/208 transport-belt 198,82 S
-e parts/209 transport-belt 198,83 S
-e parts/210 transport-belt 198,84 S
-e parts/211 transport-belt 198,85 S
-e parts/212 transport-belt 198,86 S
-e parts/213 transport-belt 198,87 S
-e parts/214 transport-belt 198,88 S
-e parts/215 transport-belt 198,89 S
-e parts/216 transport-belt 198,90 S
-e parts/217 transport-belt 198,91 S
-e parts/218 transport-belt 198,92 S
-e parts/219 transport-belt 198,93 S
-e parts/220 transport-belt 198,94 S
-e parts/221 transport-belt 198,95 S
-e parts/222 transport-belt 198,96 S
-e parts/223 transport-belt 198,97 S
-e parts/224 transport-belt 198,98 S
-e parts/225 transport-belt 198,99 S
-e parts/226 transport-belt 198,100 S
-e parts/227 transport-belt 197,101 W
-e parts/228 transport-belt 198,101 W
-e parts/229 transport-belt 196,101 S
-e parts/230 transport-belt 196,102 S
-e parts/231 transport-belt 196,103 S
-e parts/232 transport-belt 196,104 S
-e parts/233 transport-belt 200,87 S
-e parts/234 transport-belt 200,88 S
-e parts/235 transport-belt 200,89 S
-e parts/236 transport-belt 200,90 S
-e parts/237 transport-belt 200,91 S
-e parts/238 transport-belt 200,92 S
-e parts/239 transport-belt 200,93 S
-e parts/240 transport-belt 200,94 S
-e parts/241 transport-belt 200,95 S
-e parts/242 transport-belt 200,96 S
-e parts/243 transport-belt 200,97 S
-e parts/244 transport-belt 200,98 S
-e parts/245 transport-belt 200,99 S
-e parts/246 transport-belt 200,100 S
-e parts/247 transport-belt 200,101 S
-e parts/248 transport-belt 199,102 W
-e parts/249 transport-belt 200,102 W
-e parts/250 transport-belt 198,102 S
-e parts/251 transport-belt 198,103 S
-e parts/252 transport-belt 198,104 S
-e parts/253 inserter 211,58
-e parts/254 underground-belt 211,59 S ug=in
-e parts/255 underground-belt 211,61 S ug=out
-e parts/256 underground-belt 211,62 S ug=in
-e parts/257 underground-belt 211,64 S ug=out
-e parts/258 underground-belt 211,65 S ug=in
-e parts/259 underground-belt 211,68 S ug=out
-e parts/260 transport-belt 211,69 S
-e parts/261 transport-belt 211,70 S
-e parts/262 transport-belt 211,71 S
-e parts/263 transport-belt 211,72 S
-e parts/264 transport-belt 211,73 S
-e parts/265 transport-belt 211,74 S
-e parts/266 transport-belt 211,75 S
-e parts/267 transport-belt 211,76 S
-e parts/268 transport-belt 211,77 S
-e parts/269 transport-belt 211,78 S
-e parts/270 transport-belt 211,79 S
-e parts/271 transport-belt 211,80 S
-e parts/272 transport-belt 211,81 S
-e parts/273 transport-belt 211,82 S
-e parts/274 transport-belt 211,83 S
-e parts/275 transport-belt 211,84 S
-e parts/276 transport-belt 211,85 S
-e parts/277 transport-belt 211,86 S
-e parts/278 transport-belt 211,87 S
-e parts/279 transport-belt 211,88 S
-e parts/280 transport-belt 211,89 S
-e parts/281 transport-belt 211,90 S
-e parts/282 transport-belt 211,91 S
-e parts/283 transport-belt 211,92 S
-e parts/284 transport-belt 211,93 S
-e parts/285 transport-belt 211,94 S
-e parts/286 transport-belt 211,95 S
-e parts/287 transport-belt 211,96 S
-e parts/288 transport-belt 211,97 S
-e parts/289 transport-belt 211,98 S
-e parts/290 transport-belt 211,99 S
-e parts/291 transport-belt 211,100 S
-e parts/292 transport-belt 211,101 S
-e parts/293 transport-belt 211,102 S
-e parts/294 transport-belt 211,103 S
-e parts/295 transport-belt 211,104 S
-e parts/296 long-handed-inserter 212,71 E
-e parts/297 transport-belt 210,71 S
-e parts/298 transport-belt 210,72 S
-e parts/299 transport-belt 210,73 S
-e parts/300 transport-belt 210,74 S
-e parts/301 transport-belt 210,75 S
-e parts/302 transport-belt 210,76 S
-e parts/303 transport-belt 210,77 S
-e parts/304 transport-belt 210,78 S
-e parts/305 transport-belt 210,79 S
-e parts/306 transport-belt 210,80 S
-e parts/307 transport-belt 210,81 S
-e parts/308 transport-belt 210,82 S
-e parts/309 transport-belt 210,83 S
-e parts/310 transport-belt 210,84 S
-e parts/311 transport-belt 210,85 S
-e parts/312 transport-belt 210,86 S
-e parts/313 transport-belt 210,87 S
-e parts/314 transport-belt 210,88 S
-e parts/315 transport-belt 210,89 S
-e parts/316 transport-belt 210,90 S
-e parts/317 transport-belt 210,91 S
-e parts/318 transport-belt 210,92 S
-e parts/319 transport-belt 210,93 S
-e parts/320 transport-belt 210,94 S
-e parts/321 transport-belt 210,95 S
-e parts/322 transport-belt 210,96 S
-e parts/323 transport-belt 210,97 S
-e parts/324 transport-belt 210,98 S
-e parts/325 transport-belt 210,99 S
-e parts/326 transport-belt 210,100 S
-e parts/327 transport-belt 210,101 S
-e parts/328 transport-belt 210,102 S
-e parts/329 transport-belt 210,103 S
-e parts/330 transport-belt 210,104 S
-e parts/331 underground-belt 196,105 S ug=in
-e parts/332 underground-belt 196,108 S ug=out
-e parts/333 transport-belt 196,109 S
-e parts/334 underground-belt 198,105 S ug=in
-e parts/335 underground-belt 198,108 S ug=out
-e parts/336 transport-belt 198,109 S
-e parts/337 underground-belt 210,105 S ug=in
-e parts/338 underground-belt 210,108 S ug=out
-e parts/339 transport-belt 210,109 S
-e parts/340 underground-belt 211,105 S ug=in
-e parts/341 underground-belt 211,108 S ug=out
-e parts/342 transport-belt 211,109 S
-e parts/343 small-electric-pole 210,59
-e parts/344 small-electric-pole 205,62
-e parts/345 small-electric-pole 212,69
-e parts/346 small-electric-pole 205,69
-e parts/347 small-electric-pole 199,69
-e parts/348 small-electric-pole 205,76
-e parts/349 small-electric-pole 202,80
-e parts/350 small-electric-pole 202,85
-e parts/351 small-electric-pole 202,91
-e parts/352 small-electric-pole 202,97
-e parts/353 small-electric-pole 202,103
+e parts/171 transport-belt 204,85 S
+e parts/172 inserter 203,64
+e parts/173 underground-belt 203,65 S ug=in
+e parts/174 underground-belt 203,69 S ug=out
+e parts/175 transport-belt 203,70 S
+e parts/176 transport-belt 203,71 S
+e parts/177 transport-belt 203,72 S
+e parts/178 transport-belt 203,73 S
+e parts/179 transport-belt 203,74 S
+e parts/180 transport-belt 203,75 S
+e parts/181 transport-belt 203,76 S
+e parts/182 transport-belt 203,77 S
+e parts/183 transport-belt 203,78 S
+e parts/184 transport-belt 203,79 S
+e parts/185 transport-belt 203,80 S
+e parts/186 transport-belt 203,81 S
+e parts/187 transport-belt 203,82 S
+e parts/188 transport-belt 203,83 S
+e parts/189 transport-belt 203,84 S
+e parts/190 transport-belt 203,85 S
+e parts/191 chemical-plant 207,84 recipe=battery
+e parts/192 long-handed-inserter 205,83 W
+e parts/193 inserter 205,84 W
+e parts/194 inserter 207,86
+e parts/195 transport-belt 204,87 W
+e parts/196 transport-belt 205,87 W
+e parts/197 transport-belt 206,87 W
+e parts/198 transport-belt 207,87 W
+e parts/199 transport-belt 203,87 S
+e parts/200 inserter 202,67
+e parts/201 transport-belt 202,68 S
+e parts/202 transport-belt 202,69 S
+e parts/203 transport-belt 202,70 S
+e parts/204 transport-belt 202,71 S
+e parts/205 transport-belt 202,72 S
+e parts/206 transport-belt 202,73 S
+e parts/207 transport-belt 202,74 S
+e parts/208 transport-belt 202,75 S
+e parts/209 transport-belt 202,76 S
+e parts/210 transport-belt 202,77 S
+e parts/211 transport-belt 202,78 S
+e parts/212 transport-belt 202,79 S
+e parts/213 transport-belt 202,80 S
+e parts/214 transport-belt 202,81 S
+e parts/215 transport-belt 202,82 S
+e parts/216 transport-belt 202,83 S
+e parts/217 transport-belt 202,84 S
+e parts/218 transport-belt 202,85 S
+e parts/219 transport-belt 202,86 S
+e parts/220 transport-belt 202,87 S
+e parts/221 underground-belt 202,88 S ug=in
+e parts/222 underground-belt 202,90 S ug=out
+e parts/223 underground-belt 203,88 S ug=in
+e parts/224 underground-belt 203,90 S ug=out
+e parts/225 inserter 211,58
+e parts/226 underground-belt 211,59 S ug=in
+e parts/227 underground-belt 211,61 S ug=out
+e parts/228 underground-belt 211,62 S ug=in
+e parts/229 underground-belt 211,64 S ug=out
+e parts/230 underground-belt 211,65 S ug=in
+e parts/231 underground-belt 211,68 S ug=out
+e parts/232 transport-belt 211,69 S
+e parts/233 transport-belt 211,70 S
+e parts/234 transport-belt 211,71 S
+e parts/235 transport-belt 211,72 S
+e parts/236 transport-belt 211,73 S
+e parts/237 transport-belt 211,74 S
+e parts/238 transport-belt 211,75 S
+e parts/239 transport-belt 211,76 S
+e parts/240 transport-belt 211,77 S
+e parts/241 transport-belt 211,78 S
+e parts/242 transport-belt 211,79 S
+e parts/243 transport-belt 211,80 S
+e parts/244 transport-belt 211,81 S
+e parts/245 transport-belt 211,82 S
+e parts/246 transport-belt 211,83 S
+e parts/247 transport-belt 211,84 S
+e parts/248 transport-belt 211,85 S
+e parts/249 transport-belt 211,86 S
+e parts/250 transport-belt 211,87 S
+e parts/251 transport-belt 211,88 S
+e parts/252 transport-belt 211,89 S
+e parts/253 transport-belt 211,90 S
+e parts/254 long-handed-inserter 212,71 E
+e parts/255 transport-belt 210,71 S
+e parts/256 transport-belt 210,72 S
+e parts/257 transport-belt 210,73 S
+e parts/258 transport-belt 210,74 S
+e parts/259 transport-belt 210,75 S
+e parts/260 transport-belt 210,76 S
+e parts/261 transport-belt 210,77 S
+e parts/262 transport-belt 210,78 S
+e parts/263 transport-belt 210,79 S
+e parts/264 transport-belt 210,80 S
+e parts/265 transport-belt 210,81 S
+e parts/266 transport-belt 210,82 S
+e parts/267 transport-belt 210,83 S
+e parts/268 transport-belt 210,84 S
+e parts/269 transport-belt 210,85 S
+e parts/270 transport-belt 210,86 S
+e parts/271 transport-belt 210,87 S
+e parts/272 transport-belt 210,88 S
+e parts/273 transport-belt 210,89 S
+e parts/274 transport-belt 210,90 S
+e parts/275 small-electric-pole 210,59
+e parts/276 small-electric-pole 205,62
+e parts/277 small-electric-pole 212,69
+e parts/278 small-electric-pole 205,69
+e parts/279 small-electric-pole 205,76
+e parts/280 small-electric-pole 205,80
+e parts/281 small-electric-pole 205,85

@@ -5,19 +5,19 @@ module Motor box (-1,-1) (1,1) {
   port feed: in @cells box (-1,-1) (1,1)
   port take: out @cells box (-1,-1) (1,1)
 }
-module Frames box (0,0) (26,12) {
+module Frames box (0,0) (14,31) {
   runs = Literal<file="kw_frames.ent"> @(0,0)
-  port engines: in engine-unit @(22,0,n)
-  port boards: in electronic-circuit @(21,0,n)
-  port oil: in lubricant @(15,0,n)
-  port steel: in steel-plate @(7,0,n)
-  port cells: in battery @(9,0,n)
-  port frames: out flying-robot-frame @(26,12,e)
-  motor0 = Motor @(18,4,rot 3)
-  motor1 = Motor @(18,7,rot 3)
-  bench0 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(11,5)
-  bench1 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(11,8)
-  bench2 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(11,11)
+  port engines: in engine-unit @(10,0,n)
+  port boards: in electronic-circuit @(9,0,n)
+  port oil: in lubricant @(3,0,n)
+  port steel: in steel-plate @(1,0,n)
+  port cells: in battery @(2,0,n)
+  port frames: out flying-robot-frame @(14,31,e)
+  motor0 = Motor @(6,3,rot 3)
+  motor1 = Motor @(6,6,rot 3)
+  bench0 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,22)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,25)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,28)
   net drive: engines -> motor0.feed, motor1.feed
   net circuit: boards -> motor0.feed, motor1.feed, bench0.feed, bench1.feed, bench2.feed
   net fluid: oil rate=2.25/s -> motor0.in1, motor1.in1
@@ -26,4 +26,4 @@ module Frames box (0,0) (26,12) {
   net batteryIn: cells -> bench0.feed, bench1.feed, bench2.feed
   net result: bench0.take, bench1.take, bench2.take -> frames
 }
-row = Frames @(189,110)
+row = Frames @(201,91)

@@ -58,11 +58,11 @@ def flow():
             end
             local ok=0
             for y=71,91,4 do ok=ok+filled('assembling-machine-2',270,y) end
-            rcon.print(ok..' '..filled('chemical-plant',200,84))""").strip()
+            rcon.print(ok..' '..filled('chemical-plant',207,84))""").strip()
         if counts!='6 1':
             print(o._send("""local s=game.get_surface('oracle')
                 local t={}
-                for _,v in ipairs{{2,-22},{2,-32},{201,-32},{201,42},{214,42},{273,44},{273,69},{273,91}} do
+                for _,v in ipairs{{2,-22},{2,-32},{206,-32},{206,42},{214,42},{273,44},{273,69},{273,91}} do
                   local e=s.find_entity('pipe',{v[1]+.5,v[2]+.5})
                   table.insert(t,{v,e.get_fluid_count('sulfuric-acid'),e.status})
                 end

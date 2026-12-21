@@ -115,10 +115,14 @@ transport-belt 243,106 E
 transport-belt 244,106 E
 transport-belt 245,106 E
 transport-belt 246,106 E
-transport-belt 247,106 E
-transport-belt 248,106 S
-transport-belt 248,107 S
-transport-belt 248,108 S
+transport-belt 247,106 S
+transport-belt 247,107 S
+transport-belt 247,108 S
+transport-belt 247,109 S
+transport-belt 247,110 S
+underground-belt 247,111 S ug=in
+underground-belt 247,113 S ug=out
+transport-belt 247,114 E
 transport-belt 236,107 E
 transport-belt 237,107 E
 transport-belt 238,107 E
@@ -130,24 +134,21 @@ transport-belt 243,107 E
 transport-belt 244,107 E
 transport-belt 245,107 E
 underground-belt 246,107 E ug=in
-underground-belt 249,107 E ug=out
-transport-belt 250,107 E
-transport-belt 251,107 E
-transport-belt 252,107 E
-transport-belt 253,107 E
-transport-belt 254,107 E
-transport-belt 255,107 E
-transport-belt 256,107 S
-transport-belt 256,108 S
-transport-belt 256,109 S
-transport-belt 256,110 S
-transport-belt 256,111 S
-transport-belt 256,112 S
-transport-belt 256,113 S
-transport-belt 256,114 S
-fast-inserter 235,109 W
-transport-belt 236,109 E
-small-electric-pole 236,110
+underground-belt 248,107 E ug=out
+fast-inserter 235,112 W
+transport-belt 236,112 E
+transport-belt 237,112 E
+transport-belt 238,112 E
+transport-belt 239,112 E
+transport-belt 240,112 E
+transport-belt 241,112 E
+transport-belt 242,112 E
+transport-belt 243,112 E
+transport-belt 244,112 E
+transport-belt 245,112 E
+transport-belt 246,112 E
+transport-belt 247,112 E
+small-electric-pole 236,113
 transport-belt 249,76 S
 transport-belt 249,77 S
 transport-belt 249,78 S
@@ -191,88 +192,31 @@ transport-belt 256,88 S
 transport-belt 256,89 S
 transport-belt 256,90 S
 transport-belt 256,91 S
-underground-belt 256,92 S ug=in
-underground-belt 256,94 S ug=out
-transport-belt 255,95 W
-transport-belt 256,95 W
-transport-belt 254,95 S
-transport-belt 254,96 S
-transport-belt 254,97 S
-transport-belt 254,98 S
-transport-belt 254,99 S
-transport-belt 254,100 S
-transport-belt 254,101 S
-transport-belt 254,102 S
-transport-belt 254,103 S
-transport-belt 254,104 S
-underground-belt 254,105 S ug=in
-underground-belt 254,108 S ug=out
-transport-belt 254,109 S
-transport-belt 254,110 S
-transport-belt 254,111 S
-transport-belt 254,112 S
-transport-belt 254,113 S
-transport-belt 254,114 S
-transport-belt 254,115 S
-transport-belt 254,116 S
-transport-belt 254,117 S
-transport-belt 254,118 S
-transport-belt 250,119 W
-transport-belt 251,119 W
-transport-belt 252,119 W
-transport-belt 253,119 W
-transport-belt 254,119 W
+transport-belt 256,92 S
+transport-belt 256,93 S
+transport-belt 256,94 S
+transport-belt 256,95 S
+transport-belt 256,96 S
+transport-belt 256,97 S
+transport-belt 256,98 S
+transport-belt 256,99 S
+transport-belt 256,100 S
+transport-belt 256,101 S
+transport-belt 256,102 S
+transport-belt 256,103 S
+transport-belt 256,104 S
 underground-belt 250,86 S ug=in
 underground-belt 250,91 S ug=out
 transport-belt 250,92 S
-transport-belt 250,93 E
-transport-belt 251,93 E
-transport-belt 252,93 E
-transport-belt 253,93 E
-transport-belt 254,93 E
-transport-belt 255,93 E
-transport-belt 256,93 E
-transport-belt 257,93 S
-transport-belt 257,94 S
-transport-belt 257,95 S
-transport-belt 257,96 S
-transport-belt 257,97 S
-transport-belt 257,98 S
-transport-belt 257,99 S
-transport-belt 257,100 S
-transport-belt 257,101 S
-transport-belt 257,102 S
-transport-belt 257,103 S
-transport-belt 257,104 S
-transport-belt 257,105 S
-transport-belt 257,106 S
-transport-belt 257,107 S
-transport-belt 257,108 S
-transport-belt 257,109 S
-transport-belt 257,110 S
-transport-belt 257,111 S
-transport-belt 257,112 S
-transport-belt 257,113 S
-transport-belt 257,114 S
-assembling-machine-2 260,113 recipe=electric-furnace
-long-handed-inserter 258,112 W
-fast-inserter 258,113 W
-fast-inserter 262,113 E
-inserter 260,115 N
-small-electric-pole 258,114
-small-electric-pole 262,114
-transport-belt 260,116 S
-transport-belt 260,117 S
-transport-belt 260,118 S
-transport-belt 260,119 S
-transport-belt 250,120 W
-transport-belt 251,120 W
-transport-belt 252,120 W
-transport-belt 253,120 W
-transport-belt 254,120 W
-transport-belt 255,120 W
-transport-belt 256,120 W
-transport-belt 257,120 W
-transport-belt 258,120 W
-transport-belt 259,120 W
-transport-belt 260,120 W
+transport-belt 250,93 S
+transport-belt 250,94 S
+transport-belt 250,95 S
+transport-belt 250,96 S
+transport-belt 250,97 S
+transport-belt 250,98 S
+transport-belt 250,99 S
+transport-belt 250,100 S
+transport-belt 250,101 S
+transport-belt 250,102 S
+transport-belt 250,103 S
+transport-belt 250,104 S

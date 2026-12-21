@@ -27,7 +27,7 @@ def assembled():
         add('fast-inserter',x+dx,y+dy,{(0,1):0,(0,-1):8,(1,0):12,(-1,0):4}[dx,dy])
         fixtures.append((x,y,item))
     # Real launch and battery plants, empty bins, whole engine and plate connections.
-    for x,y,item in [(204,60,'iron-plate'),(203,63,'copper-plate'),(211,57,'engine-unit'),(198,66,'steel-plate'),(214,71,'electronic-circuit')]:
+    for x,y,item in [(204,60,'iron-plate'),(203,63,'copper-plate'),(211,57,'engine-unit'),(202,66,'steel-plate'),(214,71,'electronic-circuit')]:
         dx,dy=(0,1) if x==214 else (1,0)
         add('transport-belt',x,y,8 if dy else 4)
         supply(x-2*dx,y-2*dy,dx,dy,item)
@@ -71,7 +71,7 @@ def run():
           s.create_entity(spec)
         end""")
         def totals():
-            return tuple(map(int,lua("""rcon.print(at('steel-chest',240,135).get_item_count('production-science-pack')..' '..at('steel-chest',229,135).get_item_count('utility-science-pack')..' '..at('storage-chest',243,68).get_item_count('low-density-structure')..' '..at('storage-chest',274,95).get_item_count('processing-unit'))""").split()))
+            return tuple(map(int,lua("""rcon.print(at('steel-chest',249,134).get_item_count('production-science-pack')..' '..at('steel-chest',242,134).get_item_count('utility-science-pack')..' '..at('storage-chest',243,68).get_item_count('low-density-structure')..' '..at('storage-chest',274,95).get_item_count('processing-unit'))""").split()))
         for i in range(20):
             lua("at('pipe',-19,-15).insert_fluid{name='lubricant',amount=800} at('pipe',2,-22).insert_fluid{name='sulfuric-acid',amount=1000}")
             o.advance(1800)

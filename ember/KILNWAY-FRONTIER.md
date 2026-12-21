@@ -13,11 +13,11 @@ The plan starts once at steady50_ninety. The latest observation is kw_defend132 
 
 ## Advanced production
 
-The modules compile independently. Ground placement and power checks cover 211 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment predates the relocated academy and belted science rows. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
+The modules compile independently. Ground placement and power checks cover 208 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment predates the relocated academy and belted science rows. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
 
 | Supplied fixture | Result | Field connections |
 |---|---|---|
-| Purple | 18.75 packs/min | Isolated row with five belt inlets, local sticks and rails, and three pack assemblers. |
+| Purple | 18 packs/min | Isolated row with six belt inlets, local electric furnaces, sticks and rails, and three pack assemblers. |
 | Yellow | 20.25 packs/min | Isolated row with belts for frames, low-density structures and processors. |
 | White | 60 packs/min | Four AM2s tested at zero gravity and pressure with external ice, carbon and plates. Asteroid supply and the return to the ground still require a platform test. |
 | Launch | 27 processors and 24 rocket fuel/min | Six processor AM2s, eight fuel AM2s and four solid fuel plants. The test supplied both circuit types and kept fluid networks filled. Measured minutes 2 through 6. |
@@ -31,16 +31,22 @@ The circuit tails at y50 and y55 continue to the processor bank. The battery aci
 
 [Compare the two layouts](Kilnway-columns.svg) · [Compiled layout](Kilnway-science.svg) · [Reusable pack rows](kw_packs.py) · [Launch and quarry connections](kw_packfeed.py) · [Joined test](kw_packtest.py)
 
-Both science rows have assemblers at y125, 129 and 133. The two output bins face the central plate lanes at y135. Batteries and frame assemblers share x200. Chemical and yellow science share x226. The two rail presses and three purple pack assemblers share x244.
+The three columns keep all machine centres within each chain at the same x coordinate. [The layout check](kw_check.py) reads the compiled entities and compares both the recipe counts and their coordinates. The science assemblers form matching rows at y124, 128 and 132.
 
-Compared with 1ad9969, the seven science and supply layouts use 791 ordinary belt tiles instead of 925. Horizontal tiles fell from 318 to 234, underground pairs from 34 to 27 and splitters from three to one. The counts exclude the unchanged bus and the upstream quarry. The two quarry lanes still run east together on y106 and 107.
+| Column | Machines on this axis | Count |
+|---|---|---:|
+| x207 | Battery plant, two electric engine assemblers, three frame assemblers | 6 |
+| x239 | Eight low-density structure presses and three yellow science assemblers | 11 |
+| x253 | Four module assemblers, one electric furnace assembler, a stick press, two rail presses and three purple science assemblers | 11 |
 
-The joined test starts with empty launch bins. At six minutes the bins held 31 purple and 27 yellow packs. At ten minutes each held 108. That is **77 purple and 81 yellow in the four-minute measurement window**. Use 18/min for sizing. Transfers arrive in batches, and the two dedicated productivity assemblers supply six modules/min.
+Compared with 3944b3b, the seven science and supply layouts use 678 ordinary belt tiles instead of 791. Horizontal tiles fell from 234 to 206, underground pairs from 27 to 24 and splitters from one to zero. These counts exclude the unchanged bus and the upstream quarry. The two quarry lanes run east together on y106 and 107.
 
-* Purple at (237,109) draws stone and bricks from the original quarry and iron for sticks from the mall drop. The steel tail of the low-density structure presses feeds the rails. The final steel splitter feeds electric furnaces. Red and green circuits continue past the module shop. Two productivity assemblers and one electric furnace assembler supply the row directly. The separate quarry test delivered 120 stone and 75 bricks/min against a budget of 90 and 60.
-* Yellow at (222,122) receives frames from the west on y122. Steel enters the frame line at (198,66). [The frame factory](kw_frames.py) includes electric engines. [Its supply line](kw_framefeed.py) taps motors and green circuits, produces batteries from plates and acid, and pipes lubricant from (−19,−15). The acid tap at (2,−22) feeds both batteries and [six processors](kw_chipacid.py). The frame test delivered 6.75/min.
+The joined test starts with empty launch bins. At six minutes the science bins held 33 purple and 30 yellow packs. At ten minutes they held 114 and 108. That gives **81 purple and 78 yellow in the four-minute measurement window**. Use 18/min for sizing. Transfers arrive in batches, and the two dedicated productivity assemblers supply six modules/min.
+
+* The purple module starts at (248,105). A single branch of the launch steel line supplies both the furnace and the rail presses. The other belt beside them carries productivity modules and electric furnaces on separate lanes. Iron comes from the mall drop. Local sticks and quarry stone share the opposite belt at the rails. The separate quarry test delivered 120 stone and 75 bricks/min against a budget of 90 and 60.
+* Yellow starts at (236,122). Frames from the west and structures from the north share one input belt, with processors on the other side. Steel enters the frame line at (202,66). [The frame factory](kw_frames.py) makes its own electric engines. [Its supply line](kw_framefeed.py) taps motors and green circuits, produces batteries from plates and acid, and pipes lubricant from (−19,−15). The acid tap at (2,−22) feeds both batteries and [six processors](kw_chipacid.py). The frame test delivered 6.75/min.
 * Two inserters feed yellow from the launch district when the network has more than 50 of the respective item. This gives the first rocket priority. Other consumers can still draw from those stocks. Allow 18 low-density structures and 12 processors/min for yellow at 18 packs/min. Both launch bins held 50 at minutes six and ten in the joined test.
-* The two output chests at (240,135) and (229,135) serve the existing laboratory requester. None of the eight ingredient ports requires a carry order. The ten layouts including supply routes and the academy need 1,231 straight or turning belts, 62 underground belt pieces and 158 underground pipe pieces, plus the launch spine changes.
+* The two output chests at (249,134) and (242,134) serve the existing laboratory requester. All ingredients arrive on belts. The ten layouts including supply routes and the academy need 1,118 straight or turning belts, 56 underground belt pieces and 152 underground pipe pieces, plus the launch spine changes.
 
 The test uses the surveyed quarry with coal, powered buildings, and supplied plates, steel, circuits, plastic, engine units, lubricant and sulfuric acid at the factory boundaries. It exercises actual acid and lubricant routes, batteries, electric engines, frames, rails, productivity modules, furnaces, low-density structures, processors and both science rows. It does not test upstream capacity, competing rocket launches, robot construction or pack consumption. The 135-minute inspection horizon still precedes these unlocks in the observed run.
 

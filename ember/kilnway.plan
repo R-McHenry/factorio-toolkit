@@ -1265,27 +1265,26 @@ from steady50_ninety
 [
   when done packSteel and done moduleShop and done plateFeeds and research advanced-material-processing-2
   violetSupply: paste kw_violetfeed.fkp @0,0 ghosts strict
-  wire @232,110 small-electric-pole @236,110 small-electric-pole copper
+  wire @232,110 small-electric-pole @236,113 small-electric-pole copper
   wire @255,76 small-electric-pole @255,80 small-electric-pole copper
-  wire @255,115 small-electric-pole @258,114 small-electric-pole copper
   when research production-science-pack
   violet: paste kw_purple.fkp @0,0 ghosts strict
-  wire @236,110 small-electric-pole @238,110 small-electric-pole copper
+  wire @255,109 small-electric-pole @251,108 small-electric-pole copper
 ]
 [
   when done school and research robotics
   batteryLine: paste kw_framefeed.fkp @0,0 ghosts strict
   wire @203,67 small-electric-pole @205,69 small-electric-pole copper
   airframes: paste kw_frames.fkp @0,0 ghosts strict
-  wire @202,103 small-electric-pole @201,110 small-electric-pole copper
-  wire @209,115 small-electric-pole @215,115 small-electric-pole copper
+  wire @205,85 small-electric-pole @205,91 small-electric-pole copper
+  wire @209,114 small-electric-pole @215,115 small-electric-pole copper
 ]
 [
   when done processors and done structures and done school
   goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
   when research utility-science-pack
   gold: paste kw_yellow.fkp @0,0 ghosts strict
-  wire @228,117 small-electric-pole @228,122 small-electric-pole copper
+  wire @232,118 small-electric-pole @237,123 small-electric-pole copper
 ]
 [
   when done midHall and research rocket-silo

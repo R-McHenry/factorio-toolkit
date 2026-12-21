@@ -6,13 +6,13 @@ from fk.api import Oracle, asks, elaborate, force, read_layout, standing_layout
 from make_kilnway import build
 from spine_build import Parts
 
-ORIGIN = (189, 110)
+ORIGIN = (201, 91)
 INPUTS = (
-    ('engines','engine-unit',22),
-    ('boards','electronic-circuit',21),
-    ('oil','lubricant',15),
-    ('steel','steel-plate',7),
-    ('cells','battery',9),
+    ('engines','engine-unit',10),
+    ('boards','electronic-circuit',9),
+    ('oil','lubricant',3),
+    ('steel','steel-plate',1),
+    ('cells','battery',2),
 )
 HEADER = '''import Assembler from "machines.fk"
 module Motor box (-1,-1) (1,1) {
@@ -28,49 +28,51 @@ def frames(origin=ORIGIN):
     lines = ['runs = Literal<file="kw_frames.ent"> @(0,0)']
     for name,item,x in INPUTS:
         lines.append(f'port {name}: in {item} @({x},0,n)')
-    lines.append('port frames: out flying-robot-frame @(26,12,e)')
+    lines.append('port frames: out flying-robot-frame @(14,31,e)')
 
-    # Green circuits split toward the frame benches while the other lane
-    # feeds the electric engines. Put engines onto the opposite lane.
-    p.col(22,0,7)
-    p.col(21,0,0)
-    p.put('splitter',20,1,'S')
-    p.col(21,2,7)
-    p.row(15,20,2,'W')
-    p.col(14,1,10)
-    p.put('pipe',15,0)
-    p.put('pipe-to-ground',15,1,'N')
-    p.put('pipe-to-ground',15,3,'S')
-    for y in range(4,8):
-        p.put('pipe',15,y)
-    for i,y in enumerate((4,7)):
-        lines.append(f'motor{i} = Motor @(18,{y},rot 3)')
-        p.put('long-handed-inserter',20,y-1,'E')
-        p.put('inserter',20,y,'E')
-        p.put('long-handed-inserter',16,y-1,'E')
-        p.put('pipe',16,y)
-        for x in (16,20):
-            p.pole(x,y+1)
+    # Engines and boards enter on the right. The green belt runs all the
+    # way through both production steps, with no split or return loop.
+    p.col(10,0,6)
+    p.col(9,0,13)
+    p.under(9,14,17)
+    p.col(9,18,28)
+    for y in range(7):
+        p.put('pipe',3,y)
+    for i,y in enumerate((3,6)):
+        lines.append(f'motor{i} = Motor @(6,{y},rot 3)')
+        p.put('long-handed-inserter',8,y-1,'E')
+        p.put('inserter',8,y,'E')
+        p.put('long-handed-inserter',4,y-1,'E')
+        p.put('pipe',4,y)
+        for x in (4,8):p.pole(x,y+1)
 
-    # Steel and batteries share a belt. Output turns once, under all three benches.
-    for x in (7,9):p.col(x,0,1)
-    p.row(7,7,2)
-    p.row(9,9,2,'W')
-    p.col(8,2,10)
-    p.pole(12,0)
-    for i,y in enumerate((5,8,11)):
-        lines.append(f'bench{i} = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(11,{y})')
-        # Collect the last inputs one tile higher so the belts stop short of export.
-        p.put('inserter',13,y+1 if i<2 else y-1,'E')
-        p.put('inserter',9,y if i<2 else y-1,'W')
-        p.put('long-handed-inserter',9,y-1 if i<2 else y,'E')
-        p.pole(13,y-1 if i<2 else y)
-        p.pole(9,y+1)
-    p.col(7,3,11)
-    p.row(7,7,12)
-    p.put('underground-belt',8,12,'E ug=in')
-    p.put('underground-belt',13,12,'E ug=out')
-    p.row(14,26,12)
+    # Give batteries and steel separate lanes. Shift both input belts one
+    # tile right below the lubricant head, then cross under the quarry run.
+    p.row(1,1,0,'W')
+    p.col(0,0,0)
+    p.row(0,0,1)
+    p.col(2,0,0)
+    p.row(2,2,1,'W')
+    p.col(1,1,9)
+    p.col(2,2,8)
+    for x,y in [(3,9),(2,10)]:
+        p.row(x-1,x-1,y)
+        p.col(x,y,13)
+        p.under(x,14,17)
+        p.col(x,18,27 if x==2 else 28)
+    for y in (0,13,19):p.pole(4,y)
+
+    # The three frame benches sit directly below the electric engines.
+    # Their output occupies the same column once engine demand has ended.
+    for i,y in enumerate((22,25,28)):
+        lines.append(f'bench{i} = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,{y})')
+        p.put('long-handed-inserter',4,y-1,'W')
+        p.put('inserter',4,y,'W')
+        p.put('long-handed-inserter',8,y-1,'W')
+        p.put('inserter',8,y,'E')
+        for x in (4,8):p.pole(x,y+1)
+    p.col(10,21,30)
+    p.row(10,14,31)
     users = 'bench0.feed, bench1.feed, bench2.feed'
     lines.extend([
         'net drive: engines -> motor0.feed, motor1.feed',
@@ -83,7 +85,7 @@ def frames(origin=ORIGIN):
     ])
     Path('kw_frames.ent').write_text('\n'.join(p.lines)+'\n')
     Path('lab_kw_frames.fk').write_text(HEADER+'\n'.join(lines)+'\n')
-    Path('kw_frames.fk').write_text(HEADER+'module Frames box (0,0) (26,12) {\n  '+
+    Path('kw_frames.fk').write_text(HEADER+'module Frames box (0,0) (14,31) {\n  '+
         '\n  '.join(lines)+f'\n}}\nrow = Frames @({origin[0]},{origin[1]})\n')
     build('kw_frames')
 
@@ -107,11 +109,11 @@ def test():
         output = o.measured(d,t,paste=paste)
         rate = next(r.got*60 for r in output.rows if r.port=='.frames')
         print('frames/min:',rate,flush=True)
-        if rate<6:
+        if rate<6.5:
             a = o.reading(None)
             print([(e.piece.xy(a.layout.node),a.seen[k].doing,a.seen[k].holds)
                    for k,e in a.layout.entities.items() if 'assembling' in e.name])
-            raise AssertionError('Under 6 frames/min')
+            raise AssertionError('Under 6.5 frames/min')
 
 if __name__=='__main__':
     force(research='none')

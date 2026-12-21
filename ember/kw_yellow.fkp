@@ -1,95 +1,72 @@
 fkp 3 kw_yellow
-inst row module origin 222,122 rot 0 box 0,0,8,13
-inst row/bench0 module origin 226,125 rot 0 box -1,-1,1,1
-inst row/bench0/m literal origin 226,125 rot 0
-inst row/bench1 module origin 226,129 rot 0 box -1,-1,1,1
-inst row/bench1/m literal origin 226,129 rot 0
-inst row/bench2 module origin 226,133 rot 0 box -1,-1,1,1
-inst row/bench2/m literal origin 226,133 rot 0
-inst row/finished module origin 229,135 rot 0 box 0,0,0,0
-inst row/finished/m literal origin 229,135 rot 0
-inst row/line literal origin 222,122 rot 0
+inst row module origin 236,122 rot 0 box 0,0,7,12
+inst row/bench0 module origin 239,124 rot 0 box -1,-1,1,1
+inst row/bench0/m literal origin 239,124 rot 0
+inst row/bench1 module origin 239,128 rot 0 box -1,-1,1,1
+inst row/bench1/m literal origin 239,128 rot 0
+inst row/bench2 module origin 239,132 rot 0 box -1,-1,1,1
+inst row/bench2/m literal origin 239,132 rot 0
+inst row/finished module origin 242,134 rot 0 box 0,0,0,0
+inst row/finished/m literal origin 242,134 rot 0
+inst row/line literal origin 236,122 rot 0
 net row/science
-net row/usefirst
-net row/usesecond
-net row/usethird
-w 0 copper row/line/53 row/line/54
-w 0 copper row/line/53 row/line/59
-w 0 copper row/line/53 row/line/67
-w 0 copper row/line/54 row/line/60
-w 0 copper row/line/59 row/line/65
-w 0 copper row/line/60 row/line/66
-w 0 copper row/line/67 row/line/68
-e row/bench0/m/m assembling-machine-2 226,125 recipe=utility-science-pack
-e row/bench1/m/m assembling-machine-2 226,129 recipe=utility-science-pack
-e row/bench2/m/m assembling-machine-2 226,133 recipe=utility-science-pack
-e row/finished/m/m storage-chest 229,135
-e row/line/1 transport-belt 222,122 S
-e row/line/2 transport-belt 222,123 S
-e row/line/3 transport-belt 222,124 S
-e row/line/4 transport-belt 222,125 S
-e row/line/5 transport-belt 222,126 S
-e row/line/6 transport-belt 222,127 S
-e row/line/7 transport-belt 222,128 S
-e row/line/8 transport-belt 222,129 S
-e row/line/9 transport-belt 222,130 S
-e row/line/10 transport-belt 222,131 S
-e row/line/11 transport-belt 222,132 S
-e row/line/12 transport-belt 222,133 S
-e row/line/13 transport-belt 223,122 S
-e row/line/14 transport-belt 223,123 S
-e row/line/15 transport-belt 223,124 S
-e row/line/16 transport-belt 223,125 S
-e row/line/17 transport-belt 223,126 S
-e row/line/18 transport-belt 223,127 S
-e row/line/19 transport-belt 223,128 S
-e row/line/20 transport-belt 223,129 S
-e row/line/21 transport-belt 223,130 S
-e row/line/22 transport-belt 223,131 S
-e row/line/23 transport-belt 223,132 S
-e row/line/24 transport-belt 223,133 S
-e row/line/25 transport-belt 229,122 S
-e row/line/26 transport-belt 229,123 S
-e row/line/27 transport-belt 229,124 S
-e row/line/28 transport-belt 229,125 S
-e row/line/29 transport-belt 229,126 S
-e row/line/30 transport-belt 229,127 S
-e row/line/31 transport-belt 229,128 S
-e row/line/32 transport-belt 229,129 S
-e row/line/33 transport-belt 229,130 S
-e row/line/34 transport-belt 229,131 S
-e row/line/35 transport-belt 229,132 S
-e row/line/36 transport-belt 229,133 S
-e row/line/37 transport-belt 230,122 S
-e row/line/38 transport-belt 230,123 S
-e row/line/39 transport-belt 230,124 S
-e row/line/40 transport-belt 230,125 S
-e row/line/41 transport-belt 230,126 S
-e row/line/42 transport-belt 230,127 S
-e row/line/43 transport-belt 230,128 S
-e row/line/44 transport-belt 230,129 S
-e row/line/45 transport-belt 230,130 S
-e row/line/46 transport-belt 230,131 S
-e row/line/47 transport-belt 230,132 S
-e row/line/48 transport-belt 230,133 S
-e row/line/49 long-handed-inserter 224,124 W
-e row/line/50 inserter 224,125 W
-e row/line/51 long-handed-inserter 228,124 E
-e row/line/52 inserter 228,125 W
-e row/line/53 small-electric-pole 224,126
-e row/line/54 small-electric-pole 228,126
-e row/line/55 long-handed-inserter 224,128 W
-e row/line/56 inserter 224,129 W
-e row/line/57 long-handed-inserter 228,128 E
-e row/line/58 inserter 228,129 W
-e row/line/59 small-electric-pole 224,130
-e row/line/60 small-electric-pole 228,130
-e row/line/61 long-handed-inserter 224,132 W
-e row/line/62 inserter 224,133 W
-e row/line/63 long-handed-inserter 228,132 E
-e row/line/64 inserter 228,133 W
-e row/line/65 small-electric-pole 224,134
-e row/line/66 small-electric-pole 228,134
-e row/line/67 small-electric-pole 224,122
-e row/line/68 small-electric-pole 228,122
-e row/line/69 fast-inserter 229,134
+net row/usechips
+net row/useframes
+net row/usestructures
+w 0 copper row/line/31 row/line/35
+w 0 copper row/line/35 row/line/36
+w 0 copper row/line/35 row/line/40
+w 0 copper row/line/36 row/line/41
+w 0 copper row/line/40 row/line/45
+w 0 copper row/line/41 row/line/46
+e row/bench0/m/m assembling-machine-2 239,124 recipe=utility-science-pack
+e row/bench1/m/m assembling-machine-2 239,128 recipe=utility-science-pack
+e row/bench2/m/m assembling-machine-2 239,132 recipe=utility-science-pack
+e row/finished/m/m storage-chest 242,134
+e row/line/1 transport-belt 236,123 S
+e row/line/2 transport-belt 236,124 S
+e row/line/3 transport-belt 236,125 S
+e row/line/4 transport-belt 236,126 S
+e row/line/5 transport-belt 236,127 S
+e row/line/6 transport-belt 236,128 S
+e row/line/7 transport-belt 236,129 S
+e row/line/8 transport-belt 236,130 S
+e row/line/9 transport-belt 236,131 S
+e row/line/10 transport-belt 236,132 S
+e row/line/11 transport-belt 242,124 S
+e row/line/12 transport-belt 242,125 S
+e row/line/13 transport-belt 242,126 S
+e row/line/14 transport-belt 242,127 S
+e row/line/15 transport-belt 242,128 S
+e row/line/16 transport-belt 242,129 S
+e row/line/17 transport-belt 242,130 S
+e row/line/18 transport-belt 242,131 S
+e row/line/19 transport-belt 242,132 S
+e row/line/20 transport-belt 243,122 S
+e row/line/21 transport-belt 243,123 S
+e row/line/22 transport-belt 243,124 S
+e row/line/23 transport-belt 243,125 S
+e row/line/24 transport-belt 243,126 S
+e row/line/25 transport-belt 243,127 S
+e row/line/26 transport-belt 243,128 S
+e row/line/27 transport-belt 243,129 S
+e row/line/28 transport-belt 243,130 S
+e row/line/29 transport-belt 243,131 S
+e row/line/30 transport-belt 243,132 S
+e row/line/31 small-electric-pole 237,123
+e row/line/32 fast-inserter 237,124 W
+e row/line/33 long-handed-inserter 241,123 E
+e row/line/34 inserter 241,124 W
+e row/line/35 small-electric-pole 237,125
+e row/line/36 small-electric-pole 241,125
+e row/line/37 fast-inserter 237,128 W
+e row/line/38 long-handed-inserter 241,127 E
+e row/line/39 inserter 241,128 W
+e row/line/40 small-electric-pole 237,129
+e row/line/41 small-electric-pole 241,129
+e row/line/42 fast-inserter 237,132 W
+e row/line/43 long-handed-inserter 241,131 E
+e row/line/44 inserter 241,132 W
+e row/line/45 small-electric-pole 237,133
+e row/line/46 small-electric-pole 241,133
+e row/line/47 fast-inserter 242,133

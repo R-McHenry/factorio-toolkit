@@ -1,22 +1,26 @@
 import Assembler, Chest from "machines.fk"
 line = Literal<file="kw_purple.ent"> @(0,0)
-rods = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(0,3)
-rail0 = Assembler<entity=assembling-machine-2,recipe=rail> @(7,4)
-rail1 = Assembler<entity=assembling-machine-2,recipe=rail> @(7,8)
-port rock: in stone @(11,0,n)
+kiln = Assembler<entity=assembling-machine-2,recipe=electric-furnace> @(5,5)
+rods = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(5,8)
+port brick: in stone-brick @(1,2,w)
+net usebrick: brick -> kiln.feed
+port red: in advanced-circuit @(2,0,n)
+net usered: red -> kiln.feed
+port steel: in steel-plate @(9,0,n)
+net usesteel: steel -> kiln.feed, rail0.feed duty=0.525, rail1.feed duty=0.525
+port moduleIn: in productivity-module @(8,0,n)
+net usemoduleIn: moduleIn -> bench0.feed, bench1.feed, bench2.feed
+net furnaces: kiln.take -> bench0.feed, bench1.feed, bench2.feed
+rail0 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,11)
+rail1 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,15)
+port rock: in stone @(0,9,w)
 net userock: rock -> rail0.feed duty=0.525, rail1.feed duty=0.525
-port steel: in steel-plate @(10,0,n)
-net usesteel: steel -> rail0.feed duty=0.525, rail1.feed duty=0.525
-port plate: in iron-plate @(0,0,w)
+port plate: in iron-plate @(0,7,w)
 net useplate: plate -> rods.feed duty=0.525
 net useRod: rods.take duty=0.525 -> rail0.feed duty=0.525, rail1.feed duty=0.525
 net track: rail0.take duty=0.525, rail1.take duty=0.525 -> bench0.feed, bench1.feed, bench2.feed
-port moduleIn: in productivity-module @(12,10,e)
-net usemoduleIn: moduleIn -> bench0.feed, bench1.feed, bench2.feed
-port kiln: in electric-furnace @(12,11,e)
-net usekiln: kiln -> bench0.feed, bench1.feed, bench2.feed
-bench0 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(7,16)
-bench1 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(7,20)
-bench2 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(7,24)
-finished = Chest<entity=storage-chest> @(3,26)
+bench0 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(5,19)
+bench1 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(5,23)
+bench2 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(5,27)
+finished = Chest<entity=storage-chest> @(1,29)
 net science: bench0.take, bench1.take, bench2.take -> finished.fill
