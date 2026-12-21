@@ -27,7 +27,7 @@ def orders():
   drillMetal: paste kw_rivet.fkp @0,0 ghosts strict
 ]
 [
-  when done drillMetal and free fast-inserter >= 3
+  when built drillMetal and built pressFeed and free fast-inserter >= 3
   upgrade @14,38 inserter fast-inserter
   upgrade @23,34 inserter fast-inserter
   upgrade @29,34 inserter fast-inserter

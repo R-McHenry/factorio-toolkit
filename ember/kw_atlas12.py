@@ -5,6 +5,9 @@ from fk.api import Catalog,read_layout
 
 
 def data():
+    from kw_districts import ordered_sites,ZONES,INDIVIDUAL,WAVES
+    orders=ordered_sites()
+    components={tag for group in ZONES.values() for tag in group.split()}
     plan=Path("kilnway.plan").read_text()
     cat=Catalog.load()
     rows=[]
@@ -24,10 +27,12 @@ def data():
             if stem.startswith('kw_ordnance_') and not recipe:
                 u,v=l.xy(e)
                 recipe=later.get((u+int(i),v+int(j),e.name),'')
-            key=(label,stem,e.name,recipe,l.dir(e) or 0)
+            u,v=l.xy(e)
+            # The reserve stamp revisits four inserters after district construction.
+            order=orders.get((u+int(i),v+int(j),e.name)) if label in components else None
+            key=(label,stem,e.name,recipe,l.dir(e) or 0,order)
             if key not in names:names.append(key)
             rows.append((x+int(i),y+int(j),w,h,names.index(key)))
-            u,v=l.xy(e)
             sites.append((u+int(i),v+int(j),e.name))
     assert sum(names[k][3]=='production-science-pack' for *_,k in rows)==12
     assert sum(names[k][3]=='utility-science-pack' for *_,k in rows)==12
@@ -57,7 +62,6 @@ def data():
         else:
             terrain['spans'].append([x,y,x+1])
     terrain['planned']=len(rows)
-    from kw_districts import ZONES, INDIVIDUAL, WAVES
     # Use the same labels as the compiler. Keep independently ordered stamps
     # (especially the western chain and uranium) separate from the four waves.
     owners={label:label if label in INDIVIDUAL else 'plant'+zone[0].upper()+zone[1:]
@@ -68,18 +72,18 @@ def data():
         tags=set(unopened) if order=='*' else set(order.split())
         assert tags and tags<=unopened
         unopened-=tags
-        keys={k for k,key in enumerate(names) if owners.get(key[0]) in tags}
+        keys={k for k,key in enumerate(names) if key[5] in tags}
         count=sum(k in keys for *_,k in rows)
         assert count
         terrain['waves'].append(dict(label=caption,keys=sorted(keys),count=count))
-    assert not unopened
+    assert not unopened and len(orders)==sum(group["count"] for group in terrain["waves"])
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
     priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop'}
-    priority.update(('plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westDig westMix westRow westBins westLink westFuel westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westDig westMix westRow westBins westLink westFuel westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
                      'foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed').split())
-    terrain['priority']=[i for i,key in enumerate(names) if key[0] in priority]
+    terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
     # Keep the field layers useful around the inherited mall. Recipes in
     # the 90-minute save may have been reassigned, so use live inventory.
     known=set(sites)
@@ -114,7 +118,7 @@ def history_layer(sites,run):
     index={q:i for i,q in enumerate(sites)}
     state={index[q]:1 if q in confirmed else 3 for q in approved}
     minute=tick//3600
-    title={'kw_supplyline110':'Western supply first','kw_fuelmain110':'Straight coal line','kw_crossing112':'Workshop priority','kw_forgefirst118':'Pole and port supply','kw_expansion132':'Full release','kw_headwater118':'Early shop trial','kw_drillfirst105':'Drill priority','kw_foundries124':'Western workshops','kw_span124':'Arm wing','kw_fuel112':'Coal supply','kw_encore118':'Construction supply','kw_harvest118':'Mass deployment','kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
+    title={'kw_openworks110':'Parallel foundries','kw_drillarm110':'West mine first','kw_firstmill118':'Lower mill first','kw_speedway132':'Shop supply','kw_throughput131':'West works','kw_supplyline110':'Western supply first','kw_fuelmain110':'Straight coal line','kw_crossing112':'Workshop priority','kw_forgefirst118':'Pole and port supply','kw_expansion132':'Full release','kw_headwater118':'Early shop trial','kw_drillfirst105':'Drill priority','kw_foundries124':'Western workshops','kw_span124':'Arm wing','kw_fuel112':'Coal supply','kw_encore118':'Construction supply','kw_harvest118':'Mass deployment','kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
     label=f'{minute//60}h{minute%60:02d}m · {title} · Orders and builds'
     from kw_window import read
     now=read(run)[tick]
@@ -126,7 +130,17 @@ def history_layer(sites,run):
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (history_layer(sites, 'kw_supplyline110') +
+    return (history_layer(sites, 'kw_openworks110') +
+            read_layers(sites, 'kw_openworks110', (5985,6295,6595)) +
+            history_layer(sites, 'kw_drillarm110') +
+            read_layers(sites, 'kw_drillarm110', (5985,6295,6595)) +
+            history_layer(sites, 'kw_firstmill118') +
+            read_layers(sites, 'kw_firstmill118', (5985,6295,6595,6710,6715,7075)) +
+            history_layer(sites, 'kw_speedway132') +
+            read_layers(sites, 'kw_speedway132', (5985,6295,6595,6710,6715,7075,7430,7795,7910)) +
+            history_layer(sites, 'kw_throughput131') +
+            read_layers(sites, 'kw_throughput131', (5985,6295,6595,6710,6715,7075,7430,7795)) +
+            history_layer(sites, 'kw_supplyline110') +
             read_layers(sites, 'kw_supplyline110', (5985,6295,6595)) +
             history_layer(sites, 'kw_fuelmain110') +
             read_layers(sites, 'kw_fuelmain110', (5985,6295,6595)) +
@@ -214,12 +228,17 @@ def read_layers(sites, run, times):
             if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
-            if run in ('kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
-                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7910:'Districts'}.get(seconds,'Starter mall')
+            if run in ('kw_openworks110','kw_drillarm110','kw_firstmill118','kw_speedway132','kw_throughput131','kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
+                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7795:'First builds',7910:'Districts'}.get(seconds,'Starter mall')
             if run in ('kw_drive115','kw_reach110'):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run == 'kw_openworks110':label += ' · Parallel foundries'
+            if run == 'kw_drillarm110':label += ' · West mine first'
+            if run == 'kw_firstmill118':label += ' · Lower mill first'
+            if run == 'kw_speedway132':label += ' · Shop supply'
+            if run == 'kw_throughput131':label += ' · West works'
             if run == 'kw_supplyline110':label += ' · Western supply first'
             if run == 'kw_fuelmain110':label += ' · Straight coal line'
             if run == 'kw_crossing112':label += ' · Workshop priority'

@@ -6,6 +6,36 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) so both port presses can get red circuits.
 
+### Parallel foundries at 1h50
+
+The `kw_openworks110` play began at **steady50_ninety**. It released the port shop at 1h33, west mine at 1h34m40s, both western rows at 1h35 and the inserter wing at 1h37m55s. The last complete survey at 1h49m55s showed 221/228 west iron parts, 125/127 west steel parts, 17/20 port workshop parts and 88/96 inserter wing parts. The western belt, underground, machine and fuel shops and the steel feed to the engines were fully placed. All six inserter wing assemblers were still ghosts. Both (−81,47) and (98,40) had power. The port at (−130,54) was a ghost and the west mine still needed all 20 drills.
+
+| At 1h50 from the same start | Earlier `kw_throughput131` | `kw_openworks110` |
+|---|---:|---:|
+| New sites accepted | 4,211 | 5,013 |
+| New sites confirmed | 2,573 | 2,796 |
+| Belts made | 1,510 | 1,922 |
+| AM2s made | 5 | 8 |
+| Blue packs made | 36 | 60 |
+| Steel made | 565 | 443 |
+| Drills made | 27 | 13 |
+| Ports made | 3 | 2 |
+| Lowest sampled power satisfaction | 46% | 100% |
+
+Production counts cover the 20 minutes since 1h30. All 127 builders were busy at 1h50. The game accepted every paste and wire order. Two upgrade attempts reached ghosts. The plan now waits for the furnace at (−24,59) and the loading arms for the drill press before upgrading them. These two corrections passed offline checks after the play.
+
+### Construction supply and ship hardware
+
+The [first order](kw_districts.py) includes the bridge port at (127,88). Its links to (98,40) and (88,97) span at most 48 tiles per axis. Western iron, the inserter wing, the paired steel mill and the western steel row can build together. The [engine feed](kw_researchdrive.py) uses a long arm and 45 ordinary belts to supply ten engine assemblers. The previous route waited on four undergrounds.
+
+The [robot expansion](kw_swarmdrive.py) adds one battery plant, one electric motor assembler and two frame machines. Given the inputs, the line can make 13.5 frames per minute, up from 7.5. The [eastern foundation shop](kw_orbitpush.py) adds four presses and two local cable machines. Seven presses can manufacture the 668 foundations for the starter pack and ship in 21.2 minutes. The four new presses alone need up to 360 steel and 180 copper per minute. These are supplied-machine calculations.
+
+* In `kw_throughput131` all 32 western iron furnaces were working at 2h03m50s. Five of the 12 steel furnaces were working and the two feed arms were both busy. By 2h09m55s the inserter wing had 93 of 96 pieces. At 2h11 the game had accepted 22,462 positions on the current map and confirmed 4,547. This includes orders outside the current construction radius.
+* In `kw_speedway132` the upper ore crossing was dismantled before its replacement arrived. At 1h44m55s both undergrounds and four belts in the lower furnace feed were ghosts. The starter made just 826 belts between 1h30 and 1h48. The next revision places the lower mill at the opening, keeps the upper feed until two undergrounds are free, and gives the steam connection its pipes before building the western wall.
+* In `kw_firstmill118` all 49 parts of the lower mill were complete at 1h36. Both undergrounds were present at 1h44m55s. By 1h58 the factory had made 3,252 belts, 178 undergrounds and 92 blue packs since 1h30. At the same minute `kw_throughput131` had made 2,220 belts, 72 undergrounds and 44 blue packs. The newer order still lacked 26 inserters on the west iron bank and four at the port workshop. The western machine shop had all 146 pieces and the steel line to the engines had all 47.
+* In `kw_drillarm110` the original gear pickup stayed in service. The starter made 20 drills by 1h38 compared with two in `kw_firstmill118`. Three missing long arms in a different workshop held back the western bank, its two belt shops, port workshop and steel row. The operating plan releases those stamps independently. Run `kw_window.py RECORD --fronts` to identify any supply order still waiting for release.
+* The [shop delivery](kw_shoploads.py) now has 26 distinct slots across the 12 main mall machines. The new batch waits for the shop placement before requesting anything. Previously 11 orders in `kw_speedway132` reached empty sites at 1h56m45s and 1h59m01s. The game accepted the shop at 2h01.
+
 ### Measuring the full order
 
 The `kw_expansion132` replay from **steady50_ninety** submitted both 12-machine science rows. At 2h11m50s all 24 were still ghosts. The first 32 western iron furnaces were already standing by 1h49m55s, with 25 working. At 2h12 the factory had made 3,964 belts, 1,385 inserters, 42 drills, 1,909 steel plates and eight ports since the start. All 252 builders were active. FK reported 17,374 ghosts and 12,267 jobs outside construction range. No combat losses were recorded.
