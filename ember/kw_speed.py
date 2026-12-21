@@ -13,9 +13,11 @@ from unittest.mock import patch
 
 from fk.api import Catalog, Oracle, force, read_layout
 from spine_build import Parts
+from kw_armwing import SHOP_PORT
 
 # Local origin is the iron intake south of (99,88).
 ORIGIN = (99,89)
+FACULTY_PORT = (128,134)
 STEMS = ('kw_speed_red','kw_speed_blue','kw_speed_auto')
 # Yellow ingredient, red/blue network caps and red reserve at each transfer.
 COLUMNS = {1: ('transport-belt',48,20,24),
@@ -51,7 +53,6 @@ def build():
         p.put('inserter',x,23,'N')
     p.put('long-handed-inserter',-4,27,'N')
     p.row(-4,13,29)
-    p.put('roboport',-7,30)
     for xy in [(-5,15),(-5,21),(-6,23),(-6,27)]:
         p.pole(*xy)
     # Each bin sits one tile north of the gear belt. One long arm crosses
@@ -64,7 +65,7 @@ def build():
         p.put('storage-chest',x-1,28)
         p.pole(x+1,28)
         p.pole(x-3,27)
-    save(0,'RedBelts','(-9,0) (14,31)')
+    save(0,'RedBelts','(-9,0) (14,29)')
 
     p = Parts()
     for x,(part,_,blue,reserve) in COLUMNS.items():
@@ -114,22 +115,31 @@ def check():
     assert occupied[99,88] == ('kw_armwing','transport-belt',8)
     assert occupied[94,98][:2] == ('kw_generation_coal','small-electric-pole')
     assert occupied[201,89][:2] == ('kw_framefeed','pipe')
-    assert occupied[87,86][1]=='roboport'
+    assert occupied[91,95][:2]==('kw_generation_coal','small-electric-pole')
     tech = json.loads(Path('../fk/facts/data/research.json').read_text())['technologies']
     for part,*_ in COLUMNS.values():
         assert 'fast-'+part in tech['logistics-2']['unlocks']
         assert 'express-'+part in tech['logistics-3']['unlocks']
 
-    # The terrain survey covers this district, including the oil line.
-    with Path('../.game/ember/plays/kw_switch124.jsonl').open() as f:
-        rows = [json.loads(l) for l in f if 'kw_range.lua' in l and 'hostiles' in l]
-    survey = json.loads(rows[-1]['changed']['lines'][0])
-    wet = set(map(tuple,survey['wet']))
+    from kw_rim import terrain
+    chunks,blocked,_ = terrain()
+    def clear(q):
+        assert (q[0]//32,q[1]//32) in chunks and q not in blocked,q
+    for q in next(foot for _,kind,pos,_,_,foot in spine if kind=='roboport' and pos==SHOP_PORT):
+        clear(q)
     poles = {(94,98)}
     links = [((94,98),(94,104)),((101,117),(102,120))]
     layouts = [read_layout(stem+'.fkp') for stem in STEMS]
     relays = {pos for name,kind,pos,d,a,foot in spine if kind=='roboport'}
-    assert max(abs(92-87),abs(119-86))<=2*cat.entity('roboport')['logistic_radius']
+    # The bus lies in range of the mill, and the shop and campus link to the bus.
+    bus = (127,88)
+    assert {bus,SHOP_PORT,(98,40)} <= relays
+    faculty = read_layout('kw_supplement_port.fkp')
+    assert FACULTY_PORT in {faculty.xy(e) for e in faculty.entities.values() if e.name=='roboport'}
+    radius = cat.entity('roboport')['logistic_radius']
+    for q in ((98,40),SHOP_PORT,FACULTY_PORT):
+        assert max(abs(i-j) for i,j in zip(q,bus)) <= 2*radius,q
+    assert all(e.name!='roboport' for l in layouts for e in l.entities.values())
     assert len({k for l in layouts for k in l.entities})==sum(len(l.entities) for l in layouts)
     for stem,layout in zip(STEMS,layouts):
         loads = []
@@ -138,15 +148,16 @@ def check():
             x,y = pos
             for q in layout.cells(cat,e):
                 assert q not in occupied,(stem,q,occupied.get(q))
-                assert q not in wet and not any(max(abs(q[0]+.5-i),abs(q[1]+.5-j))<2
-                                               for i,j in survey['cliffs']),q
+                clear(q)
                 occupied[q] = (stem,e.name,layout.dir(e))
             if e.name=='small-electric-pole':poles.add(pos)
             if 'inserter' in e.name or 'assembling-machine' in e.name or e.name=='roboport':
                 loads.append((pos,layout.cells(cat,e)))
             if e.name.endswith('chest') or 'logistic_condition' in dict(e.attrs):
-                assert -25<=x-92<25 and -25<=y-119<25,pos
-            assert any(-55<=x-i<55 and -55<=y-j<55 for i,j in relays|{(92,119)}),pos
+                # Only the express splitter output needs the later campus port.
+                sources = (SHOP_PORT,) if stem==STEMS[0] else (SHOP_PORT,FACULTY_PORT)
+                assert any(-radius<=x-i<radius and -radius<=y-j<radius for i,j in sources),pos
+            assert any(-55<=x-i<55 and -55<=y-j<55 for i,j in relays),pos
         links.extend((layout.xy(layout.entities[w.a]),layout.xy(layout.entities[w.b]))
                      for w in layout.wires if w.colour=='copper')
         live = {(94,98)}
@@ -203,8 +214,11 @@ def test(layouts,requesters=False):
     fixture('fast-inserter',99,88,0)
     fixture('small-electric-pole',100,88)
     fixture('pipe',201,89)
+    for port,pole in ((SHOP_PORT,(91,95)),(FACULTY_PORT,(125,132))):
+        fixture('roboport',*port)
+        fixture('small-electric-pole',*pole)
     layout = layout.with_entities(add=add)._replace(wires=sum((l.wires for l in layouts),()))
-    assert len(layout.entities)==sum(len(l.entities) for l in layouts)+4
+    assert len(layout.entities)==sum(len(l.entities) for l in layouts)+8
     targets = {}
     for x,(part,red,blue,_) in COLUMNS.items():
         targets[98+x,117] = ('fast-'+part,red)

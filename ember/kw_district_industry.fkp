@@ -18,8 +18,6 @@ inst circuits/boards/greenA/m literal origin 147,71 rot 0
 inst circuits/boards/greenB module origin 147,77 rot 0 box -1,-1,1,1
 inst circuits/boards/greenB/m literal origin 147,77 rot 0
 inst circuits/boards/lanes literal origin 144,68 rot 0
-inst coalPit module origin 0,0 rot 0
-inst coalPit/coal literal origin 96,94 rot 0
 inst eastBus module origin 0,0 rot 0
 inst eastBus/parts literal origin 0,0 rot 0
 inst engineBay module origin 0,0 rot 0
@@ -80,11 +78,6 @@ w 0 copper circuits/boards/lanes/39 circuits/boards/lanes/41
 w 0 copper circuits/boards/lanes/40 circuits/boards/lanes/41
 w 0 copper circuits/boards/lanes/41 circuits/boards/lanes/44
 w 0 copper circuits/boards/lanes/41 moreBoards/second/lanes/43
-w 0 copper coalPit/coal/99 coalPit/coal/100
-w 0 copper coalPit/coal/100 coalPit/coal/101
-w 0 copper coalPit/coal/102 coalPit/coal/103
-w 0 copper coalPit/coal/103 coalPit/coal/104
-w 0 copper coalPit/coal/104 plastic/unit/runs/56
 w 0 copper eastBus/parts/170 eastBus/parts/171
 w 0 copper eastBus/parts/171 eastBus/parts/172
 w 0 copper eastBus/parts/172 eastBus/parts/173
@@ -306,110 +299,6 @@ e circuits/boards/lanes/41 small-electric-pole 149,79
 e circuits/boards/lanes/42 inserter 147,79 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e circuits/boards/lanes/43 small-electric-pole 149,69
 e circuits/boards/lanes/44 small-electric-pole 149,75
-e coalPit/coal/1 electric-mining-drill 42,58 S
-e coalPit/coal/2 electric-mining-drill 45,58 S
-e coalPit/coal/3 electric-mining-drill 48,58 S
-e coalPit/coal/4 electric-mining-drill 51,58 S
-e coalPit/coal/5 electric-mining-drill 54,58 S
-e coalPit/coal/6 transport-belt 42,60 E
-e coalPit/coal/7 transport-belt 43,60 E
-e coalPit/coal/8 transport-belt 44,60 E
-e coalPit/coal/9 transport-belt 45,60 E
-e coalPit/coal/10 transport-belt 46,60 E
-e coalPit/coal/11 transport-belt 47,60 E
-e coalPit/coal/12 transport-belt 48,60 E
-e coalPit/coal/13 transport-belt 49,60 E
-e coalPit/coal/14 transport-belt 50,60 E
-e coalPit/coal/15 transport-belt 51,60 E
-e coalPit/coal/16 transport-belt 52,60 E
-e coalPit/coal/17 transport-belt 53,60 E
-e coalPit/coal/18 transport-belt 54,60 E
-e coalPit/coal/19 transport-belt 55,60 E
-e coalPit/coal/20 transport-belt 56,60 S
-e coalPit/coal/21 transport-belt 56,61 S
-e coalPit/coal/22 transport-belt 56,62 S
-e coalPit/coal/23 transport-belt 56,63 S
-e coalPit/coal/24 transport-belt 56,64 S
-e coalPit/coal/25 transport-belt 56,65 S
-e coalPit/coal/26 transport-belt 56,66 S
-e coalPit/coal/27 transport-belt 56,67 S
-e coalPit/coal/28 transport-belt 56,68 S
-e coalPit/coal/29 transport-belt 56,69 S
-e coalPit/coal/30 transport-belt 56,70 S
-e coalPit/coal/31 splitter 55,71 S
-e coalPit/coal/32 transport-belt 56,72 S
-e coalPit/coal/33 transport-belt 56,73 S
-e coalPit/coal/34 transport-belt 56,74 S
-e coalPit/coal/35 transport-belt 56,75 S
-e coalPit/coal/36 transport-belt 56,76 S
-e coalPit/coal/37 transport-belt 56,77 S
-e coalPit/coal/38 transport-belt 56,78 S
-e coalPit/coal/39 transport-belt 56,79 S
-e coalPit/coal/40 transport-belt 56,80 S
-e coalPit/coal/41 transport-belt 56,81 S
-e coalPit/coal/42 transport-belt 56,82 S
-e coalPit/coal/43 transport-belt 56,83 S
-e coalPit/coal/44 transport-belt 56,84 S
-e coalPit/coal/45 transport-belt 56,85 S
-e coalPit/coal/46 transport-belt 56,86 S
-e coalPit/coal/47 transport-belt 56,87 S
-e coalPit/coal/48 transport-belt 56,88 S
-e coalPit/coal/49 transport-belt 56,89 S
-e coalPit/coal/50 transport-belt 56,90 S
-e coalPit/coal/51 transport-belt 56,91 S
-e coalPit/coal/52 transport-belt 56,92 S
-e coalPit/coal/53 transport-belt 56,93 S
-e coalPit/coal/54 transport-belt 56,94 S
-e coalPit/coal/55 transport-belt 56,95 S
-e coalPit/coal/56 transport-belt 56,96 S
-e coalPit/coal/57 transport-belt 56,97 S
-e coalPit/coal/58 transport-belt 56,98 S
-e coalPit/coal/59 transport-belt 56,99 E
-e coalPit/coal/60 transport-belt 57,99 E
-e coalPit/coal/61 transport-belt 58,99 E
-e coalPit/coal/62 transport-belt 59,99 E
-e coalPit/coal/63 transport-belt 60,99 E
-e coalPit/coal/64 transport-belt 61,99 E
-e coalPit/coal/65 transport-belt 62,99 E
-e coalPit/coal/66 transport-belt 63,99 E
-e coalPit/coal/67 transport-belt 64,99 E
-e coalPit/coal/68 transport-belt 65,99 E
-e coalPit/coal/69 transport-belt 66,99 E
-e coalPit/coal/70 transport-belt 67,99 E
-e coalPit/coal/71 transport-belt 68,99 E
-e coalPit/coal/72 transport-belt 69,99 E
-e coalPit/coal/73 transport-belt 70,99 E
-e coalPit/coal/74 transport-belt 71,99 E
-e coalPit/coal/75 transport-belt 72,99 E
-e coalPit/coal/76 transport-belt 73,99 E
-e coalPit/coal/77 transport-belt 74,99 E
-e coalPit/coal/78 transport-belt 75,99 E
-e coalPit/coal/79 transport-belt 76,99 E
-e coalPit/coal/80 transport-belt 77,99 E
-e coalPit/coal/81 transport-belt 78,99 E
-e coalPit/coal/82 transport-belt 79,99 E
-e coalPit/coal/83 transport-belt 80,99 E
-e coalPit/coal/84 transport-belt 81,99 E
-e coalPit/coal/85 transport-belt 82,99 E
-e coalPit/coal/86 transport-belt 83,99 E
-e coalPit/coal/87 transport-belt 84,99 E
-e coalPit/coal/88 transport-belt 85,99 E
-e coalPit/coal/89 transport-belt 86,99 E
-e coalPit/coal/90 transport-belt 87,99 E
-e coalPit/coal/91 transport-belt 88,99 E
-e coalPit/coal/92 transport-belt 89,99 E
-e coalPit/coal/93 transport-belt 90,99 E
-e coalPit/coal/94 transport-belt 91,99 E
-e coalPit/coal/95 transport-belt 92,99 E
-e coalPit/coal/96 transport-belt 93,99 E
-e coalPit/coal/97 transport-belt 94,99 E
-e coalPit/coal/98 transport-belt 95,99 E
-e coalPit/coal/99 small-electric-pole 43,56
-e coalPit/coal/100 small-electric-pole 48,56
-e coalPit/coal/101 small-electric-pole 53,56
-e coalPit/coal/102 small-electric-pole 87,90
-e coalPit/coal/103 small-electric-pole 91,95
-e coalPit/coal/104 small-electric-pole 94,98
 e eastBus/parts/1 transport-belt 209,53 E
 e eastBus/parts/2 transport-belt 210,53 E
 e eastBus/parts/3 transport-belt 211,53 E

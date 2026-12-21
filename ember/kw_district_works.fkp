@@ -1,0 +1,711 @@
+fkp 3 kw_district_works
+inst bridge module origin 0,0 rot 0
+inst bridge/parts literal origin 0,0 rot 0
+inst busPort module origin 127,88 rot 0
+inst busPort/relay literal origin 127,88 rot 0
+inst coal module origin 0,0 rot 0
+inst coal/parts literal origin 0,0 rot 0
+inst coalPit module origin 0,0 rot 0
+inst coalPit/coal literal origin 96,94 rot 0
+inst feed module origin 0,0 rot 0
+inst feed/feed literal origin 90,34 rot 0
+inst lead module origin 0,0 rot 0
+inst lead/block literal origin 0,0 rot 0
+inst reach module origin 0,0 rot 0
+inst reach/parts literal origin 0,0 rot 0
+inst shopGrid module origin 0,0 rot 0
+inst shopGrid/block literal origin 0,0 rot 0
+inst shopPort module origin 88,97 rot 0
+inst shopPort/relay literal origin 88,97 rot 0
+inst south module origin 0,0 rot 0
+inst south/parts literal origin 0,0 rot 0
+inst steelrow module origin 0,0 rot 0
+inst steelrow/feed literal origin 0,0 rot 0
+inst steelrow/row stack origin 116,34 rot 1
+inst steelrow/row/0 module origin 116,34 rot 1 box -1,-3,0,2
+inst steelrow/row/0/c literal origin 116,34 rot 1
+inst steelrow/row/0/m module origin 116,34 rot 1 box -1,-1,0,0
+inst steelrow/row/0/m/m literal origin 116,34 rot 1
+inst steelrow/row/1 module origin 116,36 rot 1 box -1,-3,0,2
+inst steelrow/row/1/c literal origin 116,36 rot 1
+inst steelrow/row/1/m module origin 116,36 rot 1 box -1,-1,0,0
+inst steelrow/row/1/m/m literal origin 116,36 rot 1
+inst steelrow/row/2 module origin 116,38 rot 1 box -1,-3,0,2
+inst steelrow/row/2/c literal origin 116,38 rot 1
+inst steelrow/row/2/m module origin 116,38 rot 1 box -1,-1,0,0
+inst steelrow/row/2/m/m literal origin 116,38 rot 1
+inst steelrow/row/3 module origin 116,40 rot 1 box -1,-3,0,2
+inst steelrow/row/3/c literal origin 116,40 rot 1
+inst steelrow/row/3/m module origin 116,40 rot 1 box -1,-1,0,0
+inst steelrow/row/3/m/m literal origin 116,40 rot 1
+inst steelrow/row/4 module origin 116,42 rot 1 box -1,-3,0,2
+inst steelrow/row/4/c literal origin 116,42 rot 1
+inst steelrow/row/4/m module origin 116,42 rot 1 box -1,-1,0,0
+inst steelrow/row/4/m/m literal origin 116,42 rot 1
+inst steelrow/row/5 module origin 116,44 rot 1 box -1,-3,0,2
+inst steelrow/row/5/c literal origin 116,44 rot 1
+inst steelrow/row/5/m module origin 116,44 rot 1 box -1,-1,0,0
+inst steelrow/row/5/m/m literal origin 116,44 rot 1
+inst steelrow/row/6 module origin 116,46 rot 1 box -1,-3,0,2
+inst steelrow/row/6/c literal origin 116,46 rot 1
+inst steelrow/row/6/m module origin 116,46 rot 1 box -1,-1,0,0
+inst steelrow/row/6/m/m literal origin 116,46 rot 1
+inst steelrow/row/7 module origin 116,48 rot 1 box -1,-3,0,2
+inst steelrow/row/7/c literal origin 116,48 rot 1
+inst steelrow/row/7/m module origin 116,48 rot 1 box -1,-1,0,0
+inst steelrow/row/7/m/m literal origin 116,48 rot 1
+net steelrow/row/0/fuel
+net steelrow/row/0/ore
+net steelrow/row/0/p
+net steelrow/row/1/fuel
+net steelrow/row/1/ore
+net steelrow/row/1/p
+net steelrow/row/2/fuel
+net steelrow/row/2/ore
+net steelrow/row/2/p
+net steelrow/row/3/fuel
+net steelrow/row/3/ore
+net steelrow/row/3/p
+net steelrow/row/4/fuel
+net steelrow/row/4/ore
+net steelrow/row/4/p
+net steelrow/row/5/fuel
+net steelrow/row/5/ore
+net steelrow/row/5/p
+net steelrow/row/6/fuel
+net steelrow/row/6/ore
+net steelrow/row/6/p
+net steelrow/row/7/fuel
+net steelrow/row/7/ore
+net steelrow/row/7/p
+net steelrow/row/mate0.0
+net steelrow/row/mate0.1
+net steelrow/row/mate0.2
+net steelrow/row/mate0.3
+net steelrow/row/mate0.4
+net steelrow/row/mate0.5
+net steelrow/row/mate0.6
+net steelrow/row/mate1.0
+net steelrow/row/mate1.1
+net steelrow/row/mate1.2
+net steelrow/row/mate1.3
+net steelrow/row/mate1.4
+net steelrow/row/mate1.5
+net steelrow/row/mate1.6
+net steelrow/row/mate2.0
+net steelrow/row/mate2.1
+net steelrow/row/mate2.2
+net steelrow/row/mate2.3
+net steelrow/row/mate2.4
+net steelrow/row/mate2.5
+net steelrow/row/mate2.6
+w 0 copper bridge/parts/1 bridge/parts/2
+w 0 copper bridge/parts/1 coal/parts/32
+w 0 copper bridge/parts/2 bridge/parts/3
+w 0 copper bridge/parts/3 bridge/parts/4
+w 0 copper bridge/parts/4 bridge/parts/5
+w 0 copper bridge/parts/5 bridge/parts/6
+w 0 copper bridge/parts/6 feed/feed/67
+w 0 copper coal/parts/32 coal/parts/33
+w 0 copper coal/parts/33 coal/parts/34
+w 0 copper coalPit/coal/99 coalPit/coal/100
+w 0 copper coalPit/coal/100 coalPit/coal/101
+w 0 copper coalPit/coal/102 coalPit/coal/103
+w 0 copper coalPit/coal/102 shopGrid/block/2
+w 0 copper coalPit/coal/103 coalPit/coal/104
+w 0 copper feed/feed/43 feed/feed/44
+w 0 copper feed/feed/43 feed/feed/47
+w 0 copper feed/feed/44 feed/feed/45
+w 0 copper feed/feed/45 feed/feed/46
+w 0 copper feed/feed/47 feed/feed/48
+w 0 copper feed/feed/47 feed/feed/51
+w 0 copper feed/feed/48 feed/feed/49
+w 0 copper feed/feed/49 feed/feed/50
+w 0 copper feed/feed/51 feed/feed/52
+w 0 copper feed/feed/51 feed/feed/55
+w 0 copper feed/feed/51 feed/feed/67
+w 0 copper feed/feed/52 feed/feed/53
+w 0 copper feed/feed/53 feed/feed/54
+w 0 copper feed/feed/55 feed/feed/56
+w 0 copper feed/feed/55 feed/feed/59
+w 0 copper feed/feed/56 feed/feed/57
+w 0 copper feed/feed/57 feed/feed/58
+w 0 copper feed/feed/59 feed/feed/60
+w 0 copper feed/feed/59 feed/feed/63
+w 0 copper feed/feed/60 feed/feed/61
+w 0 copper feed/feed/61 feed/feed/62
+w 0 copper feed/feed/63 feed/feed/64
+w 0 copper feed/feed/63 feed/feed/68
+w 0 copper feed/feed/64 feed/feed/65
+w 0 copper feed/feed/64 feed/feed/69
+w 0 copper feed/feed/65 feed/feed/66
+w 0 copper feed/feed/65 feed/feed/70
+w 0 copper feed/feed/66 feed/feed/71
+w 0 copper feed/feed/68 shopGrid/block/6
+w 0 copper lead/block/1 lead/block/2
+w 0 copper lead/block/2 reach/parts/1
+w 0 copper reach/parts/1 reach/parts/2
+w 0 copper reach/parts/2 reach/parts/3
+w 0 copper reach/parts/3 reach/parts/4
+w 0 copper reach/parts/4 reach/parts/5
+w 0 copper reach/parts/5 reach/parts/6
+w 0 copper reach/parts/6 reach/parts/7
+w 0 copper reach/parts/7 reach/parts/8
+w 0 copper reach/parts/8 reach/parts/9
+w 0 copper reach/parts/8 steelrow/feed/137
+w 0 copper shopGrid/block/2 shopGrid/block/3
+w 0 copper shopGrid/block/3 shopGrid/block/4
+w 0 copper shopGrid/block/4 shopGrid/block/5
+w 0 copper shopGrid/block/5 shopGrid/block/6
+w 0 copper south/parts/1 south/parts/2
+w 0 copper south/parts/1 south/parts/14
+w 0 copper south/parts/2 south/parts/3
+w 0 copper south/parts/3 south/parts/4
+w 0 copper south/parts/4 south/parts/5
+w 0 copper south/parts/5 south/parts/6
+w 0 copper south/parts/6 south/parts/7
+w 0 copper south/parts/7 south/parts/8
+w 0 copper south/parts/8 south/parts/9
+w 0 copper south/parts/9 south/parts/10
+w 0 copper south/parts/10 south/parts/11
+w 0 copper south/parts/10 south/parts/21
+w 0 copper south/parts/11 south/parts/12
+w 0 copper south/parts/12 south/parts/13
+w 0 copper south/parts/14 steelrow/feed/142
+w 0 copper south/parts/15 south/parts/16
+w 0 copper south/parts/15 south/parts/17
+w 0 copper south/parts/17 south/parts/18
+w 0 copper south/parts/18 south/parts/19
+w 0 copper south/parts/19 south/parts/20
+w 0 copper south/parts/21 south/parts/22
+w 0 copper south/parts/22 south/parts/23
+w 0 copper south/parts/23 south/parts/24
+w 0 copper south/parts/24 south/parts/25
+w 0 copper south/parts/25 south/parts/26
+w 0 copper south/parts/26 south/parts/27
+w 0 copper south/parts/27 south/parts/28
+w 0 copper south/parts/28 south/parts/29
+w 0 copper south/parts/29 south/parts/30
+w 0 copper south/parts/30 south/parts/31
+w 0 copper south/parts/31 south/parts/32
+w 0 copper south/parts/32 south/parts/33
+w 0 copper south/parts/33 south/parts/34
+w 0 copper south/parts/34 south/parts/35
+w 0 copper south/parts/35 south/parts/36
+w 0 copper south/parts/36 south/parts/37
+w 0 copper south/parts/37 south/parts/38
+w 0 copper south/parts/38 south/parts/39
+w 0 copper south/parts/39 south/parts/40
+w 0 copper south/parts/40 south/parts/41
+w 0 copper south/parts/41 south/parts/42
+w 0 copper south/parts/42 south/parts/43
+w 0 copper south/parts/43 south/parts/44
+w 0 copper south/parts/44 south/parts/45
+w 0 copper south/parts/45 south/parts/46
+w 0 copper south/parts/46 south/parts/47
+w 0 copper south/parts/47 south/parts/48
+w 0 copper steelrow/feed/106 steelrow/feed/107
+w 0 copper steelrow/feed/106 steelrow/feed/108
+w 0 copper steelrow/feed/107 steelrow/feed/109
+w 0 copper steelrow/feed/107 steelrow/feed/138
+w 0 copper steelrow/feed/108 steelrow/feed/110
+w 0 copper steelrow/feed/109 steelrow/feed/111
+w 0 copper steelrow/feed/110 steelrow/feed/112
+w 0 copper steelrow/feed/111 steelrow/feed/113
+w 0 copper steelrow/feed/111 steelrow/feed/139
+w 0 copper steelrow/feed/112 steelrow/feed/114
+w 0 copper steelrow/feed/113 steelrow/feed/115
+w 0 copper steelrow/feed/114 steelrow/feed/116
+w 0 copper steelrow/feed/115 steelrow/feed/117
+w 0 copper steelrow/feed/116 steelrow/feed/118
+w 0 copper steelrow/feed/117 steelrow/feed/119
+w 0 copper steelrow/feed/117 steelrow/feed/140
+w 0 copper steelrow/feed/118 steelrow/feed/120
+w 0 copper steelrow/feed/119 steelrow/feed/121
+w 0 copper steelrow/feed/121 steelrow/feed/143
+w 0 copper steelrow/feed/137 steelrow/feed/138
+w 0 copper steelrow/feed/141 steelrow/feed/143
+w 0 copper steelrow/feed/142 steelrow/feed/144
+w 0 copper steelrow/feed/143 steelrow/feed/144
+e bridge/parts/1 small-electric-pole 48,44
+e bridge/parts/2 small-electric-pole 54,44
+e bridge/parts/3 small-electric-pole 60,44
+e bridge/parts/4 small-electric-pole 66,44
+e bridge/parts/5 small-electric-pole 72,44
+e bridge/parts/6 small-electric-pole 78,44
+e busPort/relay/1 roboport 127,88
+e coal/parts/1 fast-inserter 51,26 W
+e coal/parts/2 transport-belt 52,26 E
+e coal/parts/3 transport-belt 53,26 E
+e coal/parts/4 transport-belt 54,26 E
+e coal/parts/5 transport-belt 55,26 E
+e coal/parts/6 transport-belt 56,26 E
+e coal/parts/7 transport-belt 57,26 E
+e coal/parts/8 transport-belt 58,26 E
+e coal/parts/9 transport-belt 59,26 E
+e coal/parts/10 transport-belt 60,26 E
+e coal/parts/11 transport-belt 61,26 E
+e coal/parts/12 transport-belt 62,26 E
+e coal/parts/13 transport-belt 63,26 E
+e coal/parts/14 transport-belt 64,26 E
+e coal/parts/15 transport-belt 65,26 E
+e coal/parts/16 transport-belt 66,26 E
+e coal/parts/17 transport-belt 67,26 E
+e coal/parts/18 transport-belt 68,26 E
+e coal/parts/19 transport-belt 69,26 E
+e coal/parts/20 transport-belt 70,26 E
+e coal/parts/21 transport-belt 71,26 E
+e coal/parts/22 transport-belt 72,26 E
+e coal/parts/23 transport-belt 73,26 E
+e coal/parts/24 transport-belt 74,26 E
+e coal/parts/25 transport-belt 75,26 E
+e coal/parts/26 transport-belt 76,26 E
+e coal/parts/27 transport-belt 77,26 E
+e coal/parts/28 transport-belt 78,26 E
+e coal/parts/29 transport-belt 79,26 E
+e coal/parts/30 transport-belt 80,26 E
+e coal/parts/31 transport-belt 81,26 E
+e coal/parts/32 small-electric-pole 48,39
+e coal/parts/33 small-electric-pole 48,33
+e coal/parts/34 small-electric-pole 52,28
+e coalPit/coal/1 electric-mining-drill 42,58 S
+e coalPit/coal/2 electric-mining-drill 45,58 S
+e coalPit/coal/3 electric-mining-drill 48,58 S
+e coalPit/coal/4 electric-mining-drill 51,58 S
+e coalPit/coal/5 electric-mining-drill 54,58 S
+e coalPit/coal/6 transport-belt 42,60 E
+e coalPit/coal/7 transport-belt 43,60 E
+e coalPit/coal/8 transport-belt 44,60 E
+e coalPit/coal/9 transport-belt 45,60 E
+e coalPit/coal/10 transport-belt 46,60 E
+e coalPit/coal/11 transport-belt 47,60 E
+e coalPit/coal/12 transport-belt 48,60 E
+e coalPit/coal/13 transport-belt 49,60 E
+e coalPit/coal/14 transport-belt 50,60 E
+e coalPit/coal/15 transport-belt 51,60 E
+e coalPit/coal/16 transport-belt 52,60 E
+e coalPit/coal/17 transport-belt 53,60 E
+e coalPit/coal/18 transport-belt 54,60 E
+e coalPit/coal/19 transport-belt 55,60 E
+e coalPit/coal/20 transport-belt 56,60 S
+e coalPit/coal/21 transport-belt 56,61 S
+e coalPit/coal/22 transport-belt 56,62 S
+e coalPit/coal/23 transport-belt 56,63 S
+e coalPit/coal/24 transport-belt 56,64 S
+e coalPit/coal/25 transport-belt 56,65 S
+e coalPit/coal/26 transport-belt 56,66 S
+e coalPit/coal/27 transport-belt 56,67 S
+e coalPit/coal/28 transport-belt 56,68 S
+e coalPit/coal/29 transport-belt 56,69 S
+e coalPit/coal/30 transport-belt 56,70 S
+e coalPit/coal/31 splitter 55,71 S
+e coalPit/coal/32 transport-belt 56,72 S
+e coalPit/coal/33 transport-belt 56,73 S
+e coalPit/coal/34 transport-belt 56,74 S
+e coalPit/coal/35 transport-belt 56,75 S
+e coalPit/coal/36 transport-belt 56,76 S
+e coalPit/coal/37 transport-belt 56,77 S
+e coalPit/coal/38 transport-belt 56,78 S
+e coalPit/coal/39 transport-belt 56,79 S
+e coalPit/coal/40 transport-belt 56,80 S
+e coalPit/coal/41 transport-belt 56,81 S
+e coalPit/coal/42 transport-belt 56,82 S
+e coalPit/coal/43 transport-belt 56,83 S
+e coalPit/coal/44 transport-belt 56,84 S
+e coalPit/coal/45 transport-belt 56,85 S
+e coalPit/coal/46 transport-belt 56,86 S
+e coalPit/coal/47 transport-belt 56,87 S
+e coalPit/coal/48 transport-belt 56,88 S
+e coalPit/coal/49 transport-belt 56,89 S
+e coalPit/coal/50 transport-belt 56,90 S
+e coalPit/coal/51 transport-belt 56,91 S
+e coalPit/coal/52 transport-belt 56,92 S
+e coalPit/coal/53 transport-belt 56,93 S
+e coalPit/coal/54 transport-belt 56,94 S
+e coalPit/coal/55 transport-belt 56,95 S
+e coalPit/coal/56 transport-belt 56,96 S
+e coalPit/coal/57 transport-belt 56,97 S
+e coalPit/coal/58 transport-belt 56,98 S
+e coalPit/coal/59 transport-belt 56,99 E
+e coalPit/coal/60 transport-belt 57,99 E
+e coalPit/coal/61 transport-belt 58,99 E
+e coalPit/coal/62 transport-belt 59,99 E
+e coalPit/coal/63 transport-belt 60,99 E
+e coalPit/coal/64 transport-belt 61,99 E
+e coalPit/coal/65 transport-belt 62,99 E
+e coalPit/coal/66 transport-belt 63,99 E
+e coalPit/coal/67 transport-belt 64,99 E
+e coalPit/coal/68 transport-belt 65,99 E
+e coalPit/coal/69 transport-belt 66,99 E
+e coalPit/coal/70 transport-belt 67,99 E
+e coalPit/coal/71 transport-belt 68,99 E
+e coalPit/coal/72 transport-belt 69,99 E
+e coalPit/coal/73 transport-belt 70,99 E
+e coalPit/coal/74 transport-belt 71,99 E
+e coalPit/coal/75 transport-belt 72,99 E
+e coalPit/coal/76 transport-belt 73,99 E
+e coalPit/coal/77 transport-belt 74,99 E
+e coalPit/coal/78 transport-belt 75,99 E
+e coalPit/coal/79 transport-belt 76,99 E
+e coalPit/coal/80 transport-belt 77,99 E
+e coalPit/coal/81 transport-belt 78,99 E
+e coalPit/coal/82 transport-belt 79,99 E
+e coalPit/coal/83 transport-belt 80,99 E
+e coalPit/coal/84 transport-belt 81,99 E
+e coalPit/coal/85 transport-belt 82,99 E
+e coalPit/coal/86 transport-belt 83,99 E
+e coalPit/coal/87 transport-belt 84,99 E
+e coalPit/coal/88 transport-belt 85,99 E
+e coalPit/coal/89 transport-belt 86,99 E
+e coalPit/coal/90 transport-belt 87,99 E
+e coalPit/coal/91 transport-belt 88,99 E
+e coalPit/coal/92 transport-belt 89,99 E
+e coalPit/coal/93 transport-belt 90,99 E
+e coalPit/coal/94 transport-belt 91,99 E
+e coalPit/coal/95 transport-belt 92,99 E
+e coalPit/coal/96 transport-belt 93,99 E
+e coalPit/coal/97 transport-belt 94,99 E
+e coalPit/coal/98 transport-belt 95,99 E
+e coalPit/coal/99 small-electric-pole 43,56
+e coalPit/coal/100 small-electric-pole 48,56
+e coalPit/coal/101 small-electric-pole 53,56
+e coalPit/coal/102 small-electric-pole 87,90
+e coalPit/coal/103 small-electric-pole 91,95
+e coalPit/coal/104 small-electric-pole 94,98
+e feed/feed/1 splitter 82,27 E
+e feed/feed/2 transport-belt 83,27 E
+e feed/feed/3 transport-belt 84,27 S
+e feed/feed/4 transport-belt 84,28 S
+e feed/feed/5 transport-belt 84,29 S
+e feed/feed/6 transport-belt 84,30 S
+e feed/feed/7 transport-belt 84,31 S
+e feed/feed/8 transport-belt 84,32 E
+e feed/feed/9 transport-belt 83,26 E
+e feed/feed/10 transport-belt 84,26 E
+e feed/feed/11 transport-belt 85,26 E
+e feed/feed/12 transport-belt 86,26 E
+e feed/feed/13 transport-belt 87,26 E
+e feed/feed/14 transport-belt 88,26 E
+e feed/feed/15 underground-belt 89,26 E ug=in
+e feed/feed/16 underground-belt 91,26 E ug=out
+e feed/feed/17 transport-belt 92,26 E
+e feed/feed/18 transport-belt 93,26 E
+e feed/feed/19 splitter 94,27 E
+e feed/feed/20 transport-belt 95,27 E
+e feed/feed/21 transport-belt 96,27 S
+e feed/feed/22 transport-belt 96,28 S
+e feed/feed/23 transport-belt 96,29 S
+e feed/feed/24 transport-belt 96,30 S
+e feed/feed/25 transport-belt 96,31 S
+e feed/feed/26 transport-belt 96,32 W
+e feed/feed/27 transport-belt 95,26 E
+e feed/feed/28 transport-belt 96,26 E
+e feed/feed/30 transport-belt 90,32 W
+e feed/feed/31 transport-belt 89,32 W
+e feed/feed/32 transport-belt 88,32 W
+e feed/feed/33 transport-belt 87,32 W
+e feed/feed/34 transport-belt 86,32 W
+e feed/feed/35 transport-belt 91,32 E
+e feed/feed/36 transport-belt 92,32 E
+e feed/feed/37 transport-belt 93,32 E
+e feed/feed/38 transport-belt 94,32 E
+e feed/feed/39 transport-belt 85,32 S
+e feed/feed/40 transport-belt 85,33 S
+e feed/feed/41 transport-belt 95,32 S
+e feed/feed/42 transport-belt 95,33 S
+e feed/feed/43 small-electric-pole 86,34
+e feed/feed/44 small-electric-pole 89,34
+e feed/feed/45 small-electric-pole 91,34
+e feed/feed/46 small-electric-pole 94,34
+e feed/feed/47 small-electric-pole 86,38
+e feed/feed/48 small-electric-pole 89,38
+e feed/feed/49 small-electric-pole 91,38
+e feed/feed/50 small-electric-pole 94,38
+e feed/feed/51 small-electric-pole 86,42
+e feed/feed/52 small-electric-pole 89,42
+e feed/feed/53 small-electric-pole 91,42
+e feed/feed/54 small-electric-pole 94,42
+e feed/feed/55 small-electric-pole 86,46
+e feed/feed/56 small-electric-pole 89,46
+e feed/feed/57 small-electric-pole 91,46
+e feed/feed/58 small-electric-pole 94,46
+e feed/feed/59 small-electric-pole 86,50
+e feed/feed/60 small-electric-pole 89,50
+e feed/feed/61 small-electric-pole 91,50
+e feed/feed/62 small-electric-pole 94,50
+e feed/feed/63 small-electric-pole 86,54
+e feed/feed/64 small-electric-pole 89,54
+e feed/feed/65 small-electric-pole 91,54
+e feed/feed/66 small-electric-pole 94,54
+e feed/feed/67 small-electric-pole 82,44
+e feed/feed/68 small-electric-pole 86,56
+e feed/feed/69 small-electric-pole 89,56
+e feed/feed/70 small-electric-pole 91,56
+e feed/feed/71 small-electric-pole 94,56
+e lead/block/1 small-electric-pole 77,13
+e lead/block/2 small-electric-pole 77,15
+e reach/parts/1 small-electric-pole 79,21
+e reach/parts/2 small-electric-pole 85,21
+e reach/parts/3 small-electric-pole 91,21
+e reach/parts/4 small-electric-pole 97,21
+e reach/parts/5 small-electric-pole 103,21
+e reach/parts/6 small-electric-pole 109,21
+e reach/parts/7 small-electric-pole 115,21
+e reach/parts/8 small-electric-pole 121,21
+e reach/parts/9 small-electric-pole 127,21
+e reach/parts/10 roboport 98,40
+e shopGrid/block/2 small-electric-pole 87,83
+e shopGrid/block/3 small-electric-pole 87,78
+e shopGrid/block/4 small-electric-pole 87,72
+e shopGrid/block/5 small-electric-pole 87,68
+e shopGrid/block/6 small-electric-pole 87,62
+e shopGrid/block/9 small-electric-pole 76,60
+e shopPort/relay/1 roboport 88,97
+e south/parts/1 small-electric-pole 122,67
+e south/parts/2 small-electric-pole 128,67
+e south/parts/3 small-electric-pole 134,67
+e south/parts/4 small-electric-pole 140,67
+e south/parts/5 small-electric-pole 146,67
+e south/parts/6 small-electric-pole 152,67
+e south/parts/7 small-electric-pole 156,67
+e south/parts/8 small-electric-pole 162,67
+e south/parts/9 small-electric-pole 169,67
+e south/parts/10 small-electric-pole 175,67
+e south/parts/11 small-electric-pole 181,67
+e south/parts/12 small-electric-pole 187,67
+e south/parts/13 small-electric-pole 191,67
+e south/parts/14 small-electric-pole 122,62
+e south/parts/15 small-electric-pole 127,85
+e south/parts/16 small-electric-pole 131,85
+e south/parts/17 small-electric-pole 127,91
+e south/parts/18 small-electric-pole 132,95
+e south/parts/19 small-electric-pole 137,98
+e south/parts/20 small-electric-pole 143,99
+e south/parts/21 small-electric-pole 175,73
+e south/parts/22 small-electric-pole 175,79
+e south/parts/23 small-electric-pole 175,85
+e south/parts/24 small-electric-pole 175,91
+e south/parts/25 small-electric-pole 175,97
+e south/parts/26 small-electric-pole 175,103
+e south/parts/27 small-electric-pole 175,109
+e south/parts/28 small-electric-pole 175,115
+e south/parts/29 small-electric-pole 175,121
+e south/parts/30 small-electric-pole 175,127
+e south/parts/31 small-electric-pole 171,130
+e south/parts/32 small-electric-pole 171,134
+e south/parts/33 small-electric-pole 171,140
+e south/parts/34 small-electric-pole 171,146
+e south/parts/35 small-electric-pole 171,152
+e south/parts/36 small-electric-pole 171,158
+e south/parts/37 small-electric-pole 171,164
+e south/parts/38 small-electric-pole 171,170
+e south/parts/39 small-electric-pole 171,176
+e south/parts/40 small-electric-pole 171,182
+e south/parts/41 small-electric-pole 171,188
+e south/parts/42 small-electric-pole 171,194
+e south/parts/43 small-electric-pole 171,200
+e south/parts/44 small-electric-pole 171,206
+e south/parts/45 small-electric-pole 171,212
+e south/parts/46 small-electric-pole 171,218
+e south/parts/47 small-electric-pole 171,224
+e south/parts/48 small-electric-pole 171,229
+e steelrow/feed/1 transport-belt 90,58 S
+e steelrow/feed/2 transport-belt 90,59 S
+e steelrow/feed/3 transport-belt 90,60 E
+e steelrow/feed/4 transport-belt 91,60 E
+e steelrow/feed/5 transport-belt 92,60 E
+e steelrow/feed/6 transport-belt 93,60 E
+e steelrow/feed/7 transport-belt 94,60 E
+e steelrow/feed/8 transport-belt 95,60 E
+e steelrow/feed/9 transport-belt 96,60 E
+e steelrow/feed/10 transport-belt 97,60 E
+e steelrow/feed/11 transport-belt 98,60 E
+e steelrow/feed/12 transport-belt 99,60 E
+e steelrow/feed/13 transport-belt 100,60 E
+e steelrow/feed/14 transport-belt 101,60 E
+e steelrow/feed/15 transport-belt 102,60 E
+e steelrow/feed/16 transport-belt 103,60 E
+e steelrow/feed/17 transport-belt 104,60 E
+e steelrow/feed/18 transport-belt 105,60 E
+e steelrow/feed/19 transport-belt 106,60 E
+e steelrow/feed/20 transport-belt 107,60 E
+e steelrow/feed/21 transport-belt 108,60 E
+e steelrow/feed/22 transport-belt 109,60 E
+e steelrow/feed/23 transport-belt 110,60 E
+e steelrow/feed/24 splitter 111,60 E
+e steelrow/feed/25 transport-belt 112,60 E
+e steelrow/feed/26 transport-belt 113,60 E
+e steelrow/feed/27 transport-belt 114,60 E
+e steelrow/feed/28 transport-belt 115,60 E
+e steelrow/feed/29 transport-belt 105,46 S
+e steelrow/feed/30 transport-belt 105,47 S
+e steelrow/feed/31 transport-belt 105,48 S
+e steelrow/feed/32 transport-belt 105,49 S
+e steelrow/feed/33 transport-belt 105,50 S
+e steelrow/feed/34 transport-belt 105,51 S
+e steelrow/feed/35 transport-belt 105,52 S
+e steelrow/feed/36 transport-belt 105,53 S
+e steelrow/feed/37 transport-belt 105,54 S
+e steelrow/feed/38 transport-belt 105,55 S
+e steelrow/feed/39 transport-belt 105,56 S
+e steelrow/feed/40 transport-belt 105,57 S
+e steelrow/feed/41 transport-belt 105,58 S
+e steelrow/feed/42 underground-belt 105,59 S ug=in
+e steelrow/feed/43 underground-belt 105,61 S ug=out
+e steelrow/feed/44 transport-belt 105,62 S
+e steelrow/feed/45 transport-belt 105,63 E
+e steelrow/feed/46 transport-belt 106,63 E
+e steelrow/feed/47 transport-belt 107,63 E
+e steelrow/feed/48 transport-belt 108,63 E
+e steelrow/feed/49 transport-belt 109,63 E
+e steelrow/feed/50 transport-belt 110,63 E
+e steelrow/feed/51 transport-belt 111,63 E
+e steelrow/feed/52 transport-belt 112,63 E
+e steelrow/feed/53 transport-belt 113,63 E
+e steelrow/feed/54 transport-belt 114,63 E
+e steelrow/feed/55 transport-belt 115,63 E
+e steelrow/feed/56 transport-belt 112,33
+e steelrow/feed/57 transport-belt 112,34
+e steelrow/feed/58 transport-belt 112,35
+e steelrow/feed/59 transport-belt 112,36
+e steelrow/feed/60 transport-belt 112,37
+e steelrow/feed/61 transport-belt 112,38
+e steelrow/feed/62 transport-belt 112,39
+e steelrow/feed/63 transport-belt 112,40
+e steelrow/feed/64 transport-belt 112,41
+e steelrow/feed/65 transport-belt 112,42
+e steelrow/feed/66 transport-belt 112,43
+e steelrow/feed/67 transport-belt 112,44
+e steelrow/feed/68 transport-belt 112,45
+e steelrow/feed/69 transport-belt 112,46
+e steelrow/feed/70 transport-belt 112,47
+e steelrow/feed/71 transport-belt 112,48
+e steelrow/feed/72 transport-belt 112,49
+e steelrow/feed/73 transport-belt 112,50
+e steelrow/feed/74 transport-belt 112,51
+e steelrow/feed/75 transport-belt 112,52
+e steelrow/feed/76 transport-belt 112,53
+e steelrow/feed/77 transport-belt 112,54
+e steelrow/feed/78 transport-belt 112,55
+e steelrow/feed/79 transport-belt 112,56
+e steelrow/feed/80 transport-belt 112,57
+e steelrow/feed/81 transport-belt 112,58
+e steelrow/feed/82 transport-belt 112,59
+e steelrow/feed/83 transport-belt 112,32 E
+e steelrow/feed/84 transport-belt 113,32 E
+e steelrow/feed/85 transport-belt 114,32 E
+e steelrow/feed/86 transport-belt 115,32 E
+e steelrow/feed/87 transport-belt 116,32 E
+e steelrow/feed/88 transport-belt 117,32 E
+e steelrow/feed/89 transport-belt 118,32 E
+e steelrow/feed/90 transport-belt 119,32 S
+e steelrow/feed/91 transport-belt 112,26 E
+e steelrow/feed/92 transport-belt 113,26 E
+e steelrow/feed/93 transport-belt 114,26 E
+e steelrow/feed/94 transport-belt 115,26 E
+e steelrow/feed/95 transport-belt 116,26 E
+e steelrow/feed/96 splitter 117,26 E
+e steelrow/feed/97 transport-belt 118,26 E
+e steelrow/feed/98 transport-belt 119,26 E
+e steelrow/feed/99 transport-belt 120,26 S
+e steelrow/feed/100 transport-belt 120,27 S
+e steelrow/feed/101 transport-belt 120,28 S
+e steelrow/feed/102 transport-belt 120,29 S
+e steelrow/feed/103 transport-belt 120,30 S
+e steelrow/feed/104 transport-belt 120,31 S
+e steelrow/feed/105 transport-belt 120,32 W
+e steelrow/feed/106 small-electric-pole 115,34
+e steelrow/feed/107 small-electric-pole 118,34
+e steelrow/feed/108 small-electric-pole 115,36
+e steelrow/feed/109 small-electric-pole 118,36
+e steelrow/feed/110 small-electric-pole 115,38
+e steelrow/feed/111 small-electric-pole 118,38
+e steelrow/feed/112 small-electric-pole 115,40
+e steelrow/feed/113 small-electric-pole 118,40
+e steelrow/feed/114 small-electric-pole 115,42
+e steelrow/feed/115 small-electric-pole 118,42
+e steelrow/feed/116 small-electric-pole 115,44
+e steelrow/feed/117 small-electric-pole 118,44
+e steelrow/feed/118 small-electric-pole 115,46
+e steelrow/feed/119 small-electric-pole 118,46
+e steelrow/feed/120 small-electric-pole 115,48
+e steelrow/feed/121 small-electric-pole 118,48
+e steelrow/feed/122 transport-belt 114,49 S
+e steelrow/feed/123 transport-belt 114,50 S
+e steelrow/feed/124 transport-belt 114,51 S
+e steelrow/feed/125 transport-belt 114,52 S
+e steelrow/feed/126 transport-belt 114,53 S
+e steelrow/feed/127 transport-belt 114,54 S
+e steelrow/feed/128 transport-belt 114,55 S
+e steelrow/feed/129 transport-belt 114,56 S
+e steelrow/feed/130 transport-belt 114,57 S
+e steelrow/feed/131 transport-belt 114,58 S
+e steelrow/feed/132 underground-belt 114,59 S ug=in
+e steelrow/feed/133 underground-belt 114,64 S ug=out
+e steelrow/feed/134 transport-belt 114,65 S
+e steelrow/feed/135 transport-belt 114,66 E
+e steelrow/feed/136 transport-belt 115,66 E
+e steelrow/feed/137 small-electric-pole 123,27
+e steelrow/feed/138 small-electric-pole 123,33
+e steelrow/feed/139 small-electric-pole 123,39
+e steelrow/feed/140 small-electric-pole 123,45
+e steelrow/feed/141 small-electric-pole 123,51
+e steelrow/feed/142 small-electric-pole 123,57
+e steelrow/feed/143 small-electric-pole 118,53
+e steelrow/feed/144 small-electric-pole 119,57
+e steelrow/row/0/c/3 transport-belt 119,33 S
+e steelrow/row/0/c/4 transport-belt 119,34 S
+e steelrow/row/0/c/5 transport-belt 114,33 S
+e steelrow/row/0/c/6 transport-belt 114,34 S
+e steelrow/row/0/c/feed inserter 118,33 E
+e steelrow/row/0/c/take inserter 115,33 E
+e steelrow/row/0/m/m/m steel-furnace 116,34 E recipe=steel-plate fuel=coal
+e steelrow/row/1/c/3 transport-belt 119,35 S
+e steelrow/row/1/c/4 transport-belt 119,36 S
+e steelrow/row/1/c/5 transport-belt 114,35 S
+e steelrow/row/1/c/6 transport-belt 114,36 S
+e steelrow/row/1/c/feed inserter 118,35 E
+e steelrow/row/1/c/take inserter 115,35 E
+e steelrow/row/1/m/m/m steel-furnace 116,36 E recipe=steel-plate fuel=coal
+e steelrow/row/2/c/3 transport-belt 119,37 S
+e steelrow/row/2/c/4 transport-belt 119,38 S
+e steelrow/row/2/c/5 transport-belt 114,37 S
+e steelrow/row/2/c/6 transport-belt 114,38 S
+e steelrow/row/2/c/feed inserter 118,37 E
+e steelrow/row/2/c/take inserter 115,37 E
+e steelrow/row/2/m/m/m steel-furnace 116,38 E recipe=steel-plate fuel=coal
+e steelrow/row/3/c/3 transport-belt 119,39 S
+e steelrow/row/3/c/4 transport-belt 119,40 S
+e steelrow/row/3/c/5 transport-belt 114,39 S
+e steelrow/row/3/c/6 transport-belt 114,40 S
+e steelrow/row/3/c/feed inserter 118,39 E
+e steelrow/row/3/c/take inserter 115,39 E
+e steelrow/row/3/m/m/m steel-furnace 116,40 E recipe=steel-plate fuel=coal
+e steelrow/row/4/c/3 transport-belt 119,41 S
+e steelrow/row/4/c/4 transport-belt 119,42 S
+e steelrow/row/4/c/5 transport-belt 114,41 S
+e steelrow/row/4/c/6 transport-belt 114,42 S
+e steelrow/row/4/c/feed inserter 118,41 E
+e steelrow/row/4/c/take inserter 115,41 E
+e steelrow/row/4/m/m/m steel-furnace 116,42 E recipe=steel-plate fuel=coal
+e steelrow/row/5/c/3 transport-belt 119,43 S
+e steelrow/row/5/c/4 transport-belt 119,44 S
+e steelrow/row/5/c/5 transport-belt 114,43 S
+e steelrow/row/5/c/6 transport-belt 114,44 S
+e steelrow/row/5/c/feed inserter 118,43 E
+e steelrow/row/5/c/take inserter 115,43 E
+e steelrow/row/5/m/m/m steel-furnace 116,44 E recipe=steel-plate fuel=coal
+e steelrow/row/6/c/3 transport-belt 119,45 S
+e steelrow/row/6/c/4 transport-belt 119,46 S
+e steelrow/row/6/c/5 transport-belt 114,45 S
+e steelrow/row/6/c/6 transport-belt 114,46 S
+e steelrow/row/6/c/feed inserter 118,45 E
+e steelrow/row/6/c/take inserter 115,45 E
+e steelrow/row/6/m/m/m steel-furnace 116,46 E recipe=steel-plate fuel=coal
+e steelrow/row/7/c/3 transport-belt 119,47 S
+e steelrow/row/7/c/4 transport-belt 119,48 S
+e steelrow/row/7/c/5 transport-belt 114,47 S
+e steelrow/row/7/c/6 transport-belt 114,48 S
+e steelrow/row/7/c/feed inserter 118,47 E
+e steelrow/row/7/c/take inserter 115,47 E
+e steelrow/row/7/m/m/m steel-furnace 116,48 E recipe=steel-plate fuel=coal

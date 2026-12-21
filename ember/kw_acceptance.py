@@ -10,7 +10,7 @@ from collections import Counter
 import json,re
 from fk.api import read_layout,read_reading
 from kw_window import record
-from kw_districts import ZONES
+from kw_districts import ZONES,furnace_readings
 
 def sites():
     base=read_reading('history90_layout.json').layout
@@ -31,6 +31,7 @@ def sites():
     return result
 
 def check(stem,site,report=True,end=None):
+    offsets=furnace_readings()
     sent=set()
     accepted=set()
     seen=set()
@@ -65,7 +66,7 @@ def check(stem,site,report=True,end=None):
             for k,b in result['seen'].items():
                 x,y,n=k.split('/')[-1].split(',')
                 q=(int(x),int(y),n.split('#')[0])
-                if b['state']=='standing':seen.add(q)
+                if b['state']=='standing':seen.add(offsets.get(q,q))
                 if q in site and n.startswith('assembling-machine-') and k in layout:
                     rec=dict(layout[k]['attrs']).get('recipe','')
                     if rec in ('production-science-pack','utility-science-pack'):

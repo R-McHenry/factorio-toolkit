@@ -99,7 +99,9 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving',
-    'Districts':'plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
+    'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel',
+    'Construction':'portWorks westBuffer bank primeMetals armWing plantWorks mill cuMill shop',
+    'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
     'Reinvestment':'starter study caseShop longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
@@ -112,6 +114,8 @@ FRONTS={
 
 def fronts(stem,end=None):
     from collections import Counter
+    from kw_districts import furnace_readings
+    offsets=furnace_readings()
     wanted=set(' '.join(FRONTS.values()).split())
     stamps={}
     readings={}
@@ -135,23 +139,37 @@ def fronts(stem,end=None):
             for key,b in r['result']['seen'].items():
                 i,j,name=key.split('/')[-1].split(',')
                 name=name.split('#')[0]
-                live[int(i),int(j),name]=b['state']
+                q=int(i),int(j),name
+                live[offsets.get(q,q)]=b
             for label,items in stamps.items():
                 if not all(x0<=x<=x1 and y0<=y<=y1 for (x,y),n in items):continue
                 gaps=Counter()
+                running=Counter()
+                cargo=Counter()
                 for (x,y),n in items:
-                    state=live.get((x,y,n))
-                    if state=='standing':continue
+                    obs=live.get((x,y,n),{})
+                    state=obs.get('state')
+                    if state=='standing':
+                        if n in ('stone-furnace','steel-furnace','electric-mining-drill','assembling-machine-1','assembling-machine-2'):
+                            running[obs.get('doing') or 'standing']+=1
+                        if 'belt' in n or n=='splitter':
+                            for _,kind,num in obs['holds']:cargo[kind]+=num
+                        continue
                     if state=='ghost':gaps[n]+=1
                     else:gaps['absent or changed']+=1
-                readings[label]=(at,len(items),gaps)
+                readings[label]=(at,len(items),gaps,running,cargo)
     print(f'\n{stem}   Standing / ordered in the last survey covering each entire stamp')
     for group,labels in FRONTS.items():
         for tag in labels.split():
             if tag not in readings:continue
-            t,count,gaps=readings[tag]
+            t,count,gaps,running,cargo=readings[tag]
             detail=', '.join(f'{n} {v}' for n,v in gaps.most_common(3))
             print(f'  {group:16} {tag:17} {t/3600:6.2f}m  {count-sum(gaps.values()):4d}/{count:<4d} {detail}')
+            if group in ('Western supply','Construction') and (running or cargo):
+                parts=[]
+                if running:parts.append('machines '+', '.join(f'{k} {v}' for k,v in running.most_common()))
+                if cargo:parts.append('belt contents '+', '.join(f'{k} {v}' for k,v in cargo.most_common()))
+                print(' '*38+' · '.join(parts))
     unseen=sorted(set(stamps)-readings.keys())
     if unseen:print('  Awaiting full survey    '+', '.join(unseen))
 
@@ -202,7 +220,7 @@ def starter(stem,end=None):
     from collections import Counter
     checks=0
     incidents=[]
-    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel'.split()
+    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel portWorks armWing'.split()
     stamps={}
     for line in record(stem,'.jsonl').open('rb'):
         if b'"view"' not in line and b'"action"' not in line:continue
@@ -224,7 +242,7 @@ def starter(stem,end=None):
             checks+=1
             if on_belt:incidents.append((r['tick']/3600,dict(on_belt)))
     print(stem,'   Starter orders and completion minute')
-    for row in (names[:7],names[7:]):
+    for row in (names[:7],names[7:14],names[14:]):
         print('  '+'    '.join(f'{name} {stamps.get(name,"pending")}' for name in row))
     print(f'  Lab belt at (12,-1) and (13,-1) surveyed {checks} times. Surveys with construction items {len(incidents)}.')
     if incidents:print('  First unexpected cargo at %.2fm'%incidents[0][0],incidents[0][1])

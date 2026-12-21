@@ -396,9 +396,6 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 [
   at 103m
-  decon -25,71,-25,71
-  decon -48,49,-48,49
-  decon -46,49,-46,49
   at +30s
   stockiron: paste kw_ironbin.fkp @0,0 ghosts
   wire @-50,51 small-electric-pole @-47,51 small-electric-pole copper
@@ -475,10 +472,9 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   at 99m10s
   decon -28,-2,-28,-2
   at +35s
-  auto: paste kw_pressrequests.fkp @0,0 ghosts strict
+  auto: paste kw_shopfeed.fkp @0,0 ghosts strict
   pressLinks: paste kw_presslinks.fkp @0,0 ghosts strict
   when built auto
-  request @-1,-1 requester-chest iron-plate=18 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
   request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
 ]
 [
@@ -569,9 +565,7 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
 
 [
   at 101m
-  # These two chests serve all seven workshop positions. Never let one
-  # missing output arm hold back both material requests and the defenses.
-  request @-1,-1 requester-chest iron-plate=18 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
+  # The northern shop shares a single requester across the furnace and storage benches.
   request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
   carry steel-plate 12 in @-4,-4
   carry stone-brick 20 in @-4,-4
@@ -1750,17 +1744,33 @@ on southIron7 repeat 240s when time >= 118m and time < 145m and finished @7,72 >
   read -80,-245,371,200
   game --file sb_flow.lua
 ]
-# Raise the port input rate while the new robot network branches.
+# Make spare circuits at the copper crossing. The thermal shop gets the rest of the iron.
 [
-  when built auto
-  upgrade @-1,0 inserter fast-inserter
+  at 95m30s
+  westBuffer: paste kw_westbuffer.fkp @0,0 ghosts strict
+  wire @-55,8 small-electric-pole @-58,11 small-electric-pole copper
+  when built steamIron and made steel-furnace >= 20
+  upgrade @-58,53 stone-furnace steel-furnace
+  upgrade @-56,53 stone-furnace steel-furnace
+  upgrade @-54,53 stone-furnace steel-furnace
+  upgrade @-52,53 stone-furnace steel-furnace
+]
+# The plant beside the western mills gets gears and steel locally.
+# Only red circuits cross the network. The starter finishes its first two kits.
+[
+  at 94m30s
+  portWorks: paste kw_portworks.fkp @0,0 ghosts strict
+  wire @-17,55 small-electric-pole @-17,57 small-electric-pole copper
+  when built portWorks
+  request @-19,53 requester-chest advanced-circuit=45
+  when have fast-inserter >= 1
+  upgrade @-14,60 inserter fast-inserter
 ]
 # Reach the mall from the east bridge as soon as the local power grid is ordered.
 [
   when built oreReach and done shopGrid
-  shopPort: paste kw_port.fkp @87,86 ghosts strict
-  when built shopPort
   busPort: paste kw_port.fkp @127,88 ghosts strict
+  shopPort: paste kw_port.fkp @88,97 ghosts strict
 ]
 [
   when built oreReach
@@ -2817,6 +2827,9 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   when done turbines
   at 118m
   steamWater: paste kw_generation_line.fkp @0,0 ghosts strict
+]
+[
+  when done steamWater
   carry iron-plate 32 in @-10,12
   carry pipe 80 in @-10,12
   at 121m
@@ -3373,7 +3386,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 [
   when done westBins and free underground-belt >= 2
-  decon -60,60,-60,60
+  westPlug: decon -60,60,-60,60
   at +50s
   westLink: paste kw_westmill_end.fkp @0,0 ghosts strict
 ]
@@ -3408,17 +3421,6 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   carry iron-plate 72 in @47,-27
   carry iron-plate 72 in @50,-27
   carry iron-plate 72 in @58,-27
-]
-[
-  # The two existing gear feeds remain active. The requester carries two
-  # batches of red circuits and steel as soon as the first relays are up.
-  when built auto and made roboport >= 3
-  at 110m
-  request @-1,-1 requester-chest iron-plate=18 advanced-circuit=90 steel-plate=90 iron-gear-wheel=24
-  when free inserter >= 2 and have roboport >= 2
-  portArmClear: decon 1,0,1,0
-  when built portArmClear
-  portArm: paste kw_relayworks_out.fkp @0,0 ghosts strict
 ]
 [
   when built prime and free fast-inserter >= 4
@@ -3929,6 +3931,22 @@ on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua
   when free steel-furnace >= 2
   upgrade @88,47 stone-furnace steel-furnace
   upgrade @93,47 stone-furnace steel-furnace
+]
+# Leave the frame pickup open and send steel to expansion until the network grows.
+[
+  turn @-14,11 transport-belt S
+  request @-36,21 requester-chest steel-plate=0
+  when made roboport >= 5 or research land-mine or time >= 112m
+  request @-36,21 requester-chest steel-plate=5
+  turn @-14,11 transport-belt N
+]
+on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engine-unit < 5 do carry steel-plate 4 in @-16,15
+# Power the bus relay through the inserter wing before the eastern shops fill in.
+[
+  when done armWing and done south
+  armSpan: paste kw_armspan.fkp @0,0 ghosts strict
+  wire @97,82 small-electric-pole @103,81 small-electric-pole copper
+  wire @123,82 small-electric-pole @127,85 small-electric-pole copper
 ]
 )
 end 240m

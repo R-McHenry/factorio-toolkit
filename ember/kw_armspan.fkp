@@ -1,0 +1,10 @@
+fkp 3 kw_armspan
+inst link module origin 103,81 rot 0 box 0,0,20,1
+inst link/span literal origin 103,81 rot 0
+w 0 copper link/span/1 link/span/2
+w 0 copper link/span/2 link/span/3
+w 0 copper link/span/3 link/span/4
+e link/span/1 small-electric-pole 103,81
+e link/span/2 small-electric-pole 110,81
+e link/span/3 small-electric-pole 117,81
+e link/span/4 small-electric-pole 123,82

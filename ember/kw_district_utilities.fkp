@@ -1,0 +1,401 @@
+fkp 3 kw_district_utilities
+inst boilerFuel module origin 0,0 rot 0
+inst boilerFuel/parts literal origin 0,0 rot 0
+inst ironToChips module origin 0,0 rot 0
+inst ironToChips/parts literal origin 0,0 rot 0
+inst steamOne module origin 0,0 rot 0
+inst steamOne/parts literal origin 0,0 rot 0
+inst steamTwo module origin 0,0 rot 0
+inst steamTwo/parts literal origin 0,0 rot 0
+inst steamWater module origin 0,0 rot 0
+inst steamWater/parts literal origin 0,0 rot 0
+w 0 copper boilerFuel/parts/143 boilerFuel/parts/144
+w 0 copper boilerFuel/parts/144 boilerFuel/parts/145
+w 0 copper boilerFuel/parts/145 boilerFuel/parts/146
+w 0 copper boilerFuel/parts/146 boilerFuel/parts/147
+w 0 copper boilerFuel/parts/146 boilerFuel/parts/148
+w 0 copper boilerFuel/parts/148 steamOne/parts/61
+w 0 copper boilerFuel/parts/151 boilerFuel/parts/152
+w 0 copper boilerFuel/parts/152 boilerFuel/parts/153
+w 0 copper steamOne/parts/51 steamOne/parts/53
+w 0 copper steamOne/parts/52 steamOne/parts/54
+w 0 copper steamOne/parts/53 steamOne/parts/55
+w 0 copper steamOne/parts/54 steamOne/parts/56
+w 0 copper steamOne/parts/55 steamOne/parts/57
+w 0 copper steamOne/parts/56 steamOne/parts/58
+w 0 copper steamOne/parts/57 steamOne/parts/59
+w 0 copper steamOne/parts/58 steamOne/parts/60
+w 0 copper steamOne/parts/59 steamOne/parts/61
+w 0 copper steamOne/parts/60 steamOne/parts/62
+w 0 copper steamOne/parts/61 steamOne/parts/63
+w 0 copper steamOne/parts/62 steamOne/parts/63
+w 0 copper steamOne/parts/63 steamTwo/parts/57
+w 0 copper steamTwo/parts/51 steamTwo/parts/52
+w 0 copper steamTwo/parts/52 steamTwo/parts/53
+w 0 copper steamTwo/parts/53 steamTwo/parts/54
+w 0 copper steamTwo/parts/54 steamTwo/parts/55
+w 0 copper steamTwo/parts/55 steamTwo/parts/56
+w 0 copper steamTwo/parts/56 steamTwo/parts/57
+e boilerFuel/parts/1 electric-mining-drill 41,63 S
+e boilerFuel/parts/2 electric-mining-drill 44,63 S
+e boilerFuel/parts/3 electric-mining-drill 47,63 S
+e boilerFuel/parts/4 electric-mining-drill 50,63 S
+e boilerFuel/parts/5 electric-mining-drill 53,63 S
+e boilerFuel/parts/6 transport-belt 41,65 E
+e boilerFuel/parts/7 transport-belt 42,65 E
+e boilerFuel/parts/8 transport-belt 43,65 E
+e boilerFuel/parts/9 transport-belt 44,65 E
+e boilerFuel/parts/10 transport-belt 45,65 E
+e boilerFuel/parts/11 transport-belt 46,65 E
+e boilerFuel/parts/12 transport-belt 47,65 E
+e boilerFuel/parts/13 transport-belt 48,65 E
+e boilerFuel/parts/14 transport-belt 49,65 E
+e boilerFuel/parts/15 transport-belt 50,65 E
+e boilerFuel/parts/16 transport-belt 51,65 E
+e boilerFuel/parts/17 transport-belt 52,65 E
+e boilerFuel/parts/18 transport-belt 53,65 E
+e boilerFuel/parts/19 transport-belt 54,65 S
+e boilerFuel/parts/20 transport-belt 54,66 S
+e boilerFuel/parts/21 transport-belt 54,67 S
+e boilerFuel/parts/22 transport-belt 54,68 S
+e boilerFuel/parts/23 transport-belt 54,69 S
+e boilerFuel/parts/24 transport-belt 54,70 S
+e boilerFuel/parts/25 transport-belt 54,71 S
+e boilerFuel/parts/26 transport-belt 54,72 S
+e boilerFuel/parts/27 electric-mining-drill 39,49
+e boilerFuel/parts/28 electric-mining-drill 44,42
+e boilerFuel/parts/29 electric-mining-drill 47,42
+e boilerFuel/parts/30 electric-mining-drill 56,44
+e boilerFuel/parts/31 transport-belt 39,47 W
+e boilerFuel/parts/32 underground-belt 38,47 ug=in
+e boilerFuel/parts/33 underground-belt 38,42 ug=out
+e boilerFuel/parts/34 transport-belt 38,41
+e boilerFuel/parts/35 transport-belt 38,40 E
+e boilerFuel/parts/36 transport-belt 39,40 E
+e boilerFuel/parts/37 transport-belt 40,40 E
+e boilerFuel/parts/38 transport-belt 41,40 E
+e boilerFuel/parts/39 transport-belt 42,40 E
+e boilerFuel/parts/40 transport-belt 43,40 E
+e boilerFuel/parts/41 transport-belt 44,40 E
+e boilerFuel/parts/42 transport-belt 45,40 E
+e boilerFuel/parts/43 transport-belt 46,40 E
+e boilerFuel/parts/44 transport-belt 47,40 E
+e boilerFuel/parts/45 transport-belt 48,40 E
+e boilerFuel/parts/46 underground-belt 49,40 E ug=in
+e boilerFuel/parts/47 underground-belt 54,40 E ug=out
+e boilerFuel/parts/48 transport-belt 55,40 E
+e boilerFuel/parts/49 transport-belt 56,40 E
+e boilerFuel/parts/50 transport-belt 57,40 E
+e boilerFuel/parts/51 transport-belt 58,40 E
+e boilerFuel/parts/52 transport-belt 59,40 E
+e boilerFuel/parts/53 transport-belt 60,40 E
+e boilerFuel/parts/54 transport-belt 56,42 E
+e boilerFuel/parts/55 transport-belt 57,42 E
+e boilerFuel/parts/56 transport-belt 58,42 E
+e boilerFuel/parts/57 transport-belt 59,42 E
+e boilerFuel/parts/58 transport-belt 60,42 E
+e boilerFuel/parts/59 transport-belt 61,40 S
+e boilerFuel/parts/60 transport-belt 61,41 S
+e boilerFuel/parts/61 transport-belt 61,42 S
+e boilerFuel/parts/62 transport-belt 61,43 S
+e boilerFuel/parts/63 underground-belt 61,44 S ug=in
+e boilerFuel/parts/64 underground-belt 61,47 S ug=out
+e boilerFuel/parts/65 electric-mining-drill 59,48 E
+e boilerFuel/parts/66 electric-mining-drill 59,51 E
+e boilerFuel/parts/67 electric-mining-drill 59,54 E
+e boilerFuel/parts/68 electric-mining-drill 59,57 E
+e boilerFuel/parts/69 transport-belt 61,48 S
+e boilerFuel/parts/70 transport-belt 61,49 S
+e boilerFuel/parts/71 transport-belt 61,50 S
+e boilerFuel/parts/72 transport-belt 61,51 S
+e boilerFuel/parts/73 transport-belt 61,52 S
+e boilerFuel/parts/74 transport-belt 61,53 S
+e boilerFuel/parts/75 transport-belt 61,54 S
+e boilerFuel/parts/76 transport-belt 61,55 S
+e boilerFuel/parts/77 transport-belt 61,56 S
+e boilerFuel/parts/78 transport-belt 61,57 S
+e boilerFuel/parts/79 transport-belt 61,58 S
+e boilerFuel/parts/80 underground-belt 61,59 S ug=in
+e boilerFuel/parts/81 underground-belt 61,63 S ug=out
+e boilerFuel/parts/82 transport-belt 61,64 S
+e boilerFuel/parts/83 transport-belt 61,65 S
+e boilerFuel/parts/84 transport-belt 61,66 S
+e boilerFuel/parts/85 transport-belt 61,67 W
+e boilerFuel/parts/86 underground-belt 60,67 W ug=in
+e boilerFuel/parts/87 underground-belt 55,67 W ug=out
+e boilerFuel/parts/88 transport-belt 55,72 S
+e boilerFuel/parts/89 splitter 54,73 S
+e boilerFuel/parts/90 transport-belt 54,74 W
+e boilerFuel/parts/91 transport-belt 53,74 S
+e boilerFuel/parts/92 transport-belt 53,75 S
+e boilerFuel/parts/93 transport-belt 53,76 E
+e boilerFuel/parts/94 transport-belt 55,74 S
+e boilerFuel/parts/95 transport-belt 55,75 S
+e boilerFuel/parts/96 transport-belt 55,76 W
+e boilerFuel/parts/97 transport-belt 54,76 S
+e boilerFuel/parts/98 transport-belt 54,77 S
+e boilerFuel/parts/99 transport-belt 54,78 S
+e boilerFuel/parts/100 transport-belt 54,79 S
+e boilerFuel/parts/101 transport-belt 54,80 S
+e boilerFuel/parts/102 transport-belt 54,81 S
+e boilerFuel/parts/103 transport-belt 54,82 S
+e boilerFuel/parts/104 transport-belt 54,83 S
+e boilerFuel/parts/105 transport-belt 17,84 W
+e boilerFuel/parts/106 transport-belt 18,84 W
+e boilerFuel/parts/107 transport-belt 19,84 W
+e boilerFuel/parts/108 transport-belt 20,84 W
+e boilerFuel/parts/109 transport-belt 21,84 W
+e boilerFuel/parts/110 transport-belt 22,84 W
+e boilerFuel/parts/111 transport-belt 23,84 W
+e boilerFuel/parts/112 transport-belt 24,84 W
+e boilerFuel/parts/113 transport-belt 25,84 W
+e boilerFuel/parts/114 transport-belt 26,84 W
+e boilerFuel/parts/115 transport-belt 27,84 W
+e boilerFuel/parts/116 transport-belt 28,84 W
+e boilerFuel/parts/117 transport-belt 29,84 W
+e boilerFuel/parts/118 transport-belt 30,84 W
+e boilerFuel/parts/119 transport-belt 31,84 W
+e boilerFuel/parts/120 transport-belt 32,84 W
+e boilerFuel/parts/121 transport-belt 33,84 W
+e boilerFuel/parts/122 transport-belt 34,84 W
+e boilerFuel/parts/123 transport-belt 35,84 W
+e boilerFuel/parts/124 transport-belt 36,84 W
+e boilerFuel/parts/125 transport-belt 37,84 W
+e boilerFuel/parts/126 transport-belt 38,84 W
+e boilerFuel/parts/127 transport-belt 39,84 W
+e boilerFuel/parts/128 transport-belt 40,84 W
+e boilerFuel/parts/129 transport-belt 41,84 W
+e boilerFuel/parts/130 transport-belt 42,84 W
+e boilerFuel/parts/131 transport-belt 43,84 W
+e boilerFuel/parts/132 transport-belt 44,84 W
+e boilerFuel/parts/133 transport-belt 45,84 W
+e boilerFuel/parts/134 transport-belt 46,84 W
+e boilerFuel/parts/135 transport-belt 47,84 W
+e boilerFuel/parts/136 transport-belt 48,84 W
+e boilerFuel/parts/137 transport-belt 49,84 W
+e boilerFuel/parts/138 transport-belt 50,84 W
+e boilerFuel/parts/139 transport-belt 51,84 W
+e boilerFuel/parts/140 transport-belt 52,84 W
+e boilerFuel/parts/141 transport-belt 53,84 W
+e boilerFuel/parts/142 transport-belt 54,84 W
+e boilerFuel/parts/143 small-electric-pole 40,56
+e boilerFuel/parts/144 small-electric-pole 40,59
+e boilerFuel/parts/145 small-electric-pole 40,66
+e boilerFuel/parts/146 small-electric-pole 46,66
+e boilerFuel/parts/147 small-electric-pole 52,66
+e boilerFuel/parts/148 small-electric-pole 46,69
+e boilerFuel/parts/149 small-electric-pole 40,47
+e boilerFuel/parts/150 small-electric-pole 45,39
+e boilerFuel/parts/151 small-electric-pole 62,48
+e boilerFuel/parts/152 small-electric-pole 62,54
+e boilerFuel/parts/153 small-electric-pole 62,57
+e ironToChips/parts/1 long-handed-inserter 96,56 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e ironToChips/parts/2 underground-belt 96,54 ug=in
+e ironToChips/parts/3 underground-belt 96,49 ug=out
+e ironToChips/parts/4 underground-belt 96,48 ug=in
+e ironToChips/parts/5 underground-belt 96,43 ug=out
+e ironToChips/parts/6 underground-belt 96,42 ug=in
+e ironToChips/parts/7 underground-belt 96,37 ug=out
+e ironToChips/parts/8 transport-belt 96,34
+e ironToChips/parts/9 transport-belt 96,35
+e ironToChips/parts/10 transport-belt 96,36
+e ironToChips/parts/11 transport-belt 96,33 E
+e ironToChips/parts/12 transport-belt 97,30
+e ironToChips/parts/13 transport-belt 97,31
+e ironToChips/parts/14 transport-belt 97,32
+e ironToChips/parts/15 transport-belt 97,33
+e ironToChips/parts/16 underground-belt 97,29 ug=in
+e ironToChips/parts/17 underground-belt 97,24 ug=out
+e ironToChips/parts/18 transport-belt 97,23 W
+e ironToChips/parts/19 transport-belt 96,23
+e ironToChips/parts/20 underground-belt 96,22 ug=in
+e ironToChips/parts/21 underground-belt 96,17 ug=out
+e ironToChips/parts/22 underground-belt 96,16 ug=in
+e ironToChips/parts/23 underground-belt 96,11 ug=out
+e ironToChips/parts/24 underground-belt 96,10 ug=in
+e ironToChips/parts/25 underground-belt 96,5 ug=out
+e ironToChips/parts/26 underground-belt 96,4 ug=in
+e ironToChips/parts/27 underground-belt 96,-1 ug=out
+e ironToChips/parts/28 underground-belt 96,-2 ug=in
+e ironToChips/parts/29 underground-belt 96,-7 ug=out
+e ironToChips/parts/30 underground-belt 96,-8 ug=in
+e ironToChips/parts/31 underground-belt 96,-13 ug=out
+e ironToChips/parts/32 underground-belt 96,-14 ug=in
+e ironToChips/parts/33 underground-belt 96,-19 ug=out
+e ironToChips/parts/34 underground-belt 96,-20 ug=in
+e ironToChips/parts/35 underground-belt 96,-25 ug=out
+e ironToChips/parts/36 transport-belt 96,-29
+e ironToChips/parts/37 transport-belt 96,-28
+e ironToChips/parts/38 transport-belt 96,-27
+e ironToChips/parts/39 transport-belt 96,-26
+e ironToChips/parts/40 transport-belt 96,-30 W
+e ironToChips/parts/41 underground-belt 95,-30 W ug=in
+e ironToChips/parts/42 underground-belt 90,-30 W ug=out
+e ironToChips/parts/43 underground-belt 89,-30 W ug=in
+e ironToChips/parts/44 underground-belt 84,-30 W ug=out
+e ironToChips/parts/45 underground-belt 83,-30 W ug=in
+e ironToChips/parts/46 underground-belt 78,-30 W ug=out
+e ironToChips/parts/47 underground-belt 77,-30 W ug=in
+e ironToChips/parts/48 underground-belt 72,-30 W ug=out
+e ironToChips/parts/49 underground-belt 71,-30 W ug=in
+e ironToChips/parts/50 underground-belt 66,-30 W ug=out
+e ironToChips/parts/51 underground-belt 65,-30 W ug=in
+e ironToChips/parts/52 underground-belt 60,-30 W ug=out
+e ironToChips/parts/53 transport-belt 59,-30 W
+e steamOne/parts/1 inserter 17,83 S
+e steamOne/parts/2 boiler 17,82
+e steamOne/parts/3 steam-engine 17,78
+e steamOne/parts/4 steam-engine 17,72
+e steamOne/parts/5 pipe 17,75
+e steamOne/parts/6 inserter 20,83 S
+e steamOne/parts/7 boiler 20,82
+e steamOne/parts/8 steam-engine 20,78
+e steamOne/parts/9 steam-engine 20,72
+e steamOne/parts/10 pipe 20,75
+e steamOne/parts/11 inserter 23,83 S
+e steamOne/parts/12 boiler 23,82
+e steamOne/parts/13 steam-engine 23,78
+e steamOne/parts/14 steam-engine 23,72
+e steamOne/parts/15 pipe 23,75
+e steamOne/parts/16 inserter 26,83 S
+e steamOne/parts/17 boiler 26,82
+e steamOne/parts/18 steam-engine 26,78
+e steamOne/parts/19 steam-engine 26,72
+e steamOne/parts/20 pipe 26,75
+e steamOne/parts/21 inserter 29,83 S
+e steamOne/parts/22 boiler 29,82
+e steamOne/parts/23 steam-engine 29,78
+e steamOne/parts/24 steam-engine 29,72
+e steamOne/parts/25 pipe 29,75
+e steamOne/parts/26 inserter 32,83 S
+e steamOne/parts/27 boiler 32,82
+e steamOne/parts/28 steam-engine 32,78
+e steamOne/parts/29 steam-engine 32,72
+e steamOne/parts/30 pipe 32,75
+e steamOne/parts/31 inserter 35,83 S
+e steamOne/parts/32 boiler 35,82
+e steamOne/parts/33 steam-engine 35,78
+e steamOne/parts/34 steam-engine 35,72
+e steamOne/parts/35 pipe 35,75
+e steamOne/parts/36 inserter 38,83 S
+e steamOne/parts/37 boiler 38,82
+e steamOne/parts/38 steam-engine 38,78
+e steamOne/parts/39 steam-engine 38,72
+e steamOne/parts/40 pipe 38,75
+e steamOne/parts/41 inserter 41,83 S
+e steamOne/parts/42 boiler 41,82
+e steamOne/parts/43 steam-engine 41,78
+e steamOne/parts/44 steam-engine 41,72
+e steamOne/parts/45 pipe 41,75
+e steamOne/parts/46 inserter 44,83 S
+e steamOne/parts/47 boiler 44,82
+e steamOne/parts/48 steam-engine 44,78
+e steamOne/parts/49 steam-engine 44,72
+e steamOne/parts/50 pipe 44,75
+e steamOne/parts/51 small-electric-pole 18,75
+e steamOne/parts/52 small-electric-pole 18,83
+e steamOne/parts/53 small-electric-pole 24,75
+e steamOne/parts/54 small-electric-pole 24,83
+e steamOne/parts/55 small-electric-pole 30,75
+e steamOne/parts/56 small-electric-pole 30,83
+e steamOne/parts/57 small-electric-pole 36,75
+e steamOne/parts/58 small-electric-pole 36,83
+e steamOne/parts/59 small-electric-pole 42,75
+e steamOne/parts/60 small-electric-pole 42,83
+e steamOne/parts/61 small-electric-pole 45,75
+e steamOne/parts/62 small-electric-pole 45,83
+e steamOne/parts/63 small-electric-pole 46,81
+e steamTwo/parts/1 inserter 17,85
+e steamTwo/parts/2 boiler 17,86 S
+e steamTwo/parts/3 steam-engine 17,90
+e steamTwo/parts/4 steam-engine 17,96
+e steamTwo/parts/5 pipe 17,93
+e steamTwo/parts/6 inserter 20,85
+e steamTwo/parts/7 boiler 20,86 S
+e steamTwo/parts/8 steam-engine 20,90
+e steamTwo/parts/9 steam-engine 20,96
+e steamTwo/parts/10 pipe 20,93
+e steamTwo/parts/11 inserter 23,85
+e steamTwo/parts/12 boiler 23,86 S
+e steamTwo/parts/13 steam-engine 23,90
+e steamTwo/parts/14 steam-engine 23,96
+e steamTwo/parts/15 pipe 23,93
+e steamTwo/parts/16 inserter 26,85
+e steamTwo/parts/17 boiler 26,86 S
+e steamTwo/parts/18 steam-engine 26,90
+e steamTwo/parts/19 steam-engine 26,96
+e steamTwo/parts/20 pipe 26,93
+e steamTwo/parts/21 inserter 29,85
+e steamTwo/parts/22 boiler 29,86 S
+e steamTwo/parts/23 steam-engine 29,90
+e steamTwo/parts/24 steam-engine 29,96
+e steamTwo/parts/25 pipe 29,93
+e steamTwo/parts/26 inserter 32,85
+e steamTwo/parts/27 boiler 32,86 S
+e steamTwo/parts/28 steam-engine 32,90
+e steamTwo/parts/29 steam-engine 32,96
+e steamTwo/parts/30 pipe 32,93
+e steamTwo/parts/31 inserter 35,85
+e steamTwo/parts/32 boiler 35,86 S
+e steamTwo/parts/33 steam-engine 35,90
+e steamTwo/parts/34 steam-engine 35,96
+e steamTwo/parts/35 pipe 35,93
+e steamTwo/parts/36 inserter 38,85
+e steamTwo/parts/37 boiler 38,86 S
+e steamTwo/parts/38 steam-engine 38,90
+e steamTwo/parts/39 steam-engine 38,96
+e steamTwo/parts/40 pipe 38,93
+e steamTwo/parts/41 inserter 41,85
+e steamTwo/parts/42 boiler 41,86 S
+e steamTwo/parts/43 steam-engine 41,90
+e steamTwo/parts/44 steam-engine 41,96
+e steamTwo/parts/45 pipe 41,93
+e steamTwo/parts/46 inserter 44,85
+e steamTwo/parts/47 boiler 44,86 S
+e steamTwo/parts/48 steam-engine 44,90
+e steamTwo/parts/49 steam-engine 44,96
+e steamTwo/parts/50 pipe 44,93
+e steamTwo/parts/51 small-electric-pole 18,93
+e steamTwo/parts/52 small-electric-pole 24,93
+e steamTwo/parts/53 small-electric-pole 30,93
+e steamTwo/parts/54 small-electric-pole 36,93
+e steamTwo/parts/55 small-electric-pole 42,93
+e steamTwo/parts/56 small-electric-pole 45,93
+e steamTwo/parts/57 small-electric-pole 46,87
+e steamWater/parts/1 pipe -17,-35
+e steamWater/parts/2 pipe-to-ground -17,-34
+e steamWater/parts/3 pipe-to-ground -17,-24 S
+e steamWater/parts/4 pipe-to-ground -17,-23
+e steamWater/parts/5 pipe-to-ground -17,-13 S
+e steamWater/parts/6 pipe-to-ground -17,-12
+e steamWater/parts/7 pipe-to-ground -17,-3 S
+e steamWater/parts/8 pipe-to-ground -17,-2
+e steamWater/parts/9 pipe-to-ground -17,8 S
+e steamWater/parts/10 pipe -17,9
+e steamWater/parts/11 pipe-to-ground -17,10
+e steamWater/parts/12 pipe-to-ground -17,20 S
+e steamWater/parts/13 pipe-to-ground -17,21
+e steamWater/parts/14 pipe-to-ground -17,27 S
+e steamWater/parts/15 pipe-to-ground -17,28
+e steamWater/parts/16 pipe-to-ground -17,38 S
+e steamWater/parts/17 pipe-to-ground -17,39
+e steamWater/parts/18 pipe-to-ground -17,47 S
+e steamWater/parts/19 pipe-to-ground -17,48
+e steamWater/parts/20 pipe-to-ground -17,58 S
+e steamWater/parts/21 pipe -17,59
+e steamWater/parts/22 pipe-to-ground -16,59 W
+e steamWater/parts/23 pipe-to-ground -8,59 E
+e steamWater/parts/24 pipe-to-ground -7,59 W
+e steamWater/parts/25 pipe-to-ground 3,59 E
+e steamWater/parts/26 pipe-to-ground 4,59 W
+e steamWater/parts/27 pipe-to-ground 14,59 E
+e steamWater/parts/28 pipe 15,59
+e steamWater/parts/29 pipe-to-ground 15,60
+e steamWater/parts/30 pipe-to-ground 15,70 S
+e steamWater/parts/31 pipe-to-ground 15,71
+e steamWater/parts/32 pipe-to-ground 15,81 S
+e steamWater/parts/33 pipe 15,82
+e steamWater/parts/34 pipe 15,83
+e steamWater/parts/35 pipe 15,84
+e steamWater/parts/36 pipe 15,85
+e steamWater/parts/37 pipe 15,86

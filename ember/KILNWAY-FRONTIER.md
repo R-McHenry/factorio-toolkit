@@ -4,9 +4,39 @@
 
 ## District deployment from 1h30
 
-The [operating plan](kilnway-open.plan) releases the surveyed works at 1h36. The [district compiler](kw_districts.py) places 165 original FK modules using their own coordinates. Fourteen district blueprints absorb 139 modules. The other 26 keep individual completion signals, including the uranium mine which waits for the mining unlock. The spider crosses the north rim, passes north of the eastern lake, cuts through the future bus and checks the metal deposits. Two fast underground ends carry copper across the cliff beside (338,−87).
+The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 171 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) so both port presses can get red circuits.
 
-### What actually went up
+### Building the western supply chain
+
+| In-game observation | Evidence from the replay |
+|---|---|
+| 1h33m10s | The recovered port and the red-circuit pickup finished. |
+| 1h34m | Both starter replacements were standing. The 20-drill mine and its coal and ore belts were ordered. |
+| 1h37m | All 18 pieces of [PortWorks](kw_portworks.fk) were installed. The requester takes red circuits. A short steel tap and local gear press provide the other 90 inputs per port. |
+| 1h37m50s | The six-machine belted inserter wing was ordered. |
+| 1h38m05s | The western relay at (−81,47) was complete. |
+| 1h41m55s | The quarry relay at (−130,54) connected every drill position. |
+| 1h42m05s | Both machines, the store and all transfers at the [western copper crossing](kw_westbuffer.fk) were installed. |
+
+**Why the order matters.** In `kw_port106`, the original press switched to the science line while the crucial circuit transfer at (−8,42) was still a ghost. In `kw_works110`, sending the recovered port to the western mill first disabled the red pickup. The starter port maker held 90 gears, 90 steel and only 12 red circuits. In `kw_supplyfirst110`, the pickup stayed in range. All 44 western furnaces were standing by 1h50 but 63 belt sites were still missing across the mine, mixed feed, iron rows and steel rows. The third port went to northern copper. The next revision leaves just the 482-piece construction district in the first large order, with the inserter wing and its plate feeds placed independently.
+
+**Western supply at 1h50.** In `kw_link110`, 2,751 distinct new sites were accepted and 2,336 were confirmed built. The survey at 1h49m55s found both western relays and the first eastern relay working. FK reported 84 jobs beyond construction range. There were no paste or wire findings. The 20-minute window produced 11,314 iron, 818 steel, 1,348 yellow belts and 632 ordinary inserters. Explosives research was at 47.2%. All eight lab-feed surveys were clean.
+
+| Last survey | Installed | Material flow |
+|---|---:|---|
+| Western mine | 98 / 114 | Six drills installed. Four working and two blocked. The belts held 50 ore. |
+| Western mixed feed | 92 / 93 | One belt missing at (−111,66). |
+| Western iron | 227 / 228 | Two furnaces working and 30 waiting for fuel. The belts held 101 ore and eight coal. One belt missing at (−103,60). |
+| Western steel | 128 / 130 | All 12 furnaces placed, waiting for fuel. Two belt gaps. |
+| Starter steel | 127 / 127 | Six furnaces working and ten waiting for materials. |
+| Feeds to the inserter wing | 167 / 173 | Four belt tiles and two underground ends missing. |
+| Inserter wing | 48 / 96 | The six assembly machines still need placement. |
+
+The [four-pole connection](kw_armspan.fk) from (97,82) to (127,85) was added after this replay. The district checker traces all three eastern ports without using the later mall. The bulk release now uses completion of the mixed feed and five ports produced, with an upper time of 111m. This avoids waiting on FK's live completion test for the rotated western furnace stamp. The replay stopped before this release and the 114m full order. The checks cover all 28,736 ground placements across the continuous plan, including late construction and replacements.
+
+Use **Early supply only** in the [atlas](Kilnway-atlas.html). Select **First builds**, **West iron**, **Port press** or **Arm wing**, then compare surveys with the view held fixed. The site counter matches a rotated furnace to the survey using all four occupied tiles. This recovered 32 missed furnaces in the west. Counts in older tables describe their original map revisions. Current overlays match the recorded sites against today's component list.
+
+### Earlier mass deployment
 
 | From the 90-minute start | Earlier districts at 110m | Twin inserter lines at 110m | Twin inserter lines at 115m |
 |---|---:|---:|---:|
@@ -54,7 +84,7 @@ At `ab3e09b`, `kw_supply110` released basic machines for direct construction whe
 
 ### Keep iron moving through the workshops
 
-The shared iron branch was full up to (11,36) while the long-handed inserter there was still missing at 109m55s. The [current schedule](kilnway-open.plan) claims a starter long arm for the branch as soon as its splitter site clears. A second outlet in the [AM1 and drill branch](kw_amspur.ent) turns unused plate west after the AM1 pickup. One belt and one inserter feed the existing storage chest at (20,35) up to a network stock of 120. These two placements bring the plan to 28,708 ground placements and 28,677 new sites.
+The shared iron branch was full up to (11,36) while the long-handed inserter there was still missing at 109m55s. The [current schedule](kilnway-open.plan) claims a starter long arm for the branch as soon as its splitter site clears. A second outlet in the [AM1 and drill branch](kw_amspur.ent) turns unused plate west after the AM1 pickup. One belt and one inserter feed the existing storage chest at (20,35) up to a network stock of 120. At that revision, the plan had 28,708 ground placements and 28,677 new sites.
 
 In `kw_iron96`, the bridge to the circuit press finished at 91m40s, the AM1 and drill branch at 94m30s and the copper crossing at 95m35s. At 95m55s the bridge held a plate, the circuit press had four iron plates, the new outlet was working, the shared chest held five plates and the AM1 maker had 32 plates. Two green pack machines, the western inserter press and the frame press were working during that survey.
 

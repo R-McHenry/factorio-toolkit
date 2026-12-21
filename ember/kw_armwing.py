@@ -17,6 +17,7 @@ from spine_build import Parts
 
 # Coordinates below are local to the end of the iron drop at world (99,60).
 ORIGIN = 99, 60
+SHOP_PORT = (88,97)
 BINS = {13: ('long-handed-inserter',60), 17: ('inserter',120),
         21: ('fast-inserter',120), 25: ('bulk-inserter',12), 29: ('stack-inserter',8)}
 STEMS = ('kw_armwing','kw_armwing_bulk','kw_armwing_stack')
@@ -117,7 +118,7 @@ def check():
             old[q] = (stem,kind,direction)
     for q in [(98,60),(99,60),(105,63)]:
         assert old[q]==('sb_head','transport-belt',4), (q,old[q])
-    assert old[87,68][1]=='small-electric-pole' and old[87,86][1]=='roboport'
+    assert old[87,68][1]=='small-electric-pole' and old[SHOP_PORT][1]=='roboport'
     tech = json.loads(Path('../fk/facts/data/research.json').read_text())['technologies']
     for y in (21,25,29):
         recipe = BINS[y][0]
@@ -139,7 +140,7 @@ def check():
                 loads.append((pos,footprint))
             if e.name.endswith('chest') or 'logistic_condition' in dict(e.attrs):
                 x,y = pos
-                assert -25<=x-87<25 and -25<=y-86<25, pos
+                assert -25<=x-SHOP_PORT[0]<25 and -25<=y-SHOP_PORT[1]<25, pos
         links.extend((l.xy(l.entities[w.a]),l.xy(l.entities[w.b])) for w in l.wires if w.colour=='copper')
         print(stem,len(l.entities),Counter(e.name for e in l.entities.values()))
     live = {(87,68)}
@@ -164,8 +165,8 @@ def test(layouts):
     for addon in layouts[1:]:
         for e in addon.entities.values():
             put(e.name,*addon.xy(e),addon.dir(e),e.attrs)
-    put('roboport',87,86)
-    put('small-electric-pole',87,83)
+    put('roboport',*SHOP_PORT)
+    put('small-electric-pole',91,95)
     for y,x in [(60,92),(63,105)]:
         for b in range(x,x+8):
             put('transport-belt',b,y,4)

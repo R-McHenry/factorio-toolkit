@@ -1,0 +1,4 @@
+module ArmSpan box (0,0) (20,1) {
+  span = Literal<file="kw_armspan.ent"> @(0,0)
+}
+link = ArmSpan @(103,81)

@@ -1,0 +1,4 @@
+fkp 3 kw_shopfeed
+inst shop literal origin 0,0 rot 0
+e shop/1 requester-chest -5,-1
+e shop/2 inserter -5,-2 S

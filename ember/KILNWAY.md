@@ -6,11 +6,23 @@ Edit [kilnway-open.plan](kilnway-open.plan) from **steady50_ninety**. The plan o
 
 ## Deploying the factory
 
-The spider scouts before the single 1h36m release. That block contains 14 FK districts and 25 independently addressable components. It orders east and west resources, the smelting rows, both halves of the bus, the mall, science, oil, nuclear supply and ground launch hardware. Only the uranium mine in this set waits for its mining technology. The robots can build wherever material and coverage coincide. Attacks, the mine loop and the orbital stages retain their own orders.
+The spider scouts while the starter takes over construction supply. The first recovered port goes to (54,0) to connect the red-circuit pickup. The first two new ports connect the western mining district. Its 20 drill sites feed 32 iron furnaces. A local branch supplies 12 steel furnaces. A separate eight-pair mill supplies the starter steel lane. The [port workshop](kw_portworks.fk) taps it ahead of two furnaces that keep supplying the mall. Preserve the working inserter press until both the replacement press and its circuit supply are built.
+
+The [district compiler](kw_districts.py) handles 18,643 placements across 171 FK modules. Sixteen district files contain 144 modules. The other 27 retain their own completion signals. The [atlas](Kilnway-atlas.html) has an **Early supply only** filter and close views of the port press, western iron and inserter wing.
+
+| Parallel order | Release in the continuous plan |
+|---|---|
+| Western supply | Order both western ports after the red pickup connects. Order the mine and fuel mix from 94m. Release both furnace banks once the starter replacements stand. |
+| Inserter wing | At 96m start both plate feeds. Add the six-machine wing on fast inserter research. |
+| Construction district | From 96m, release on west quarry coverage or two new ports. Release by 102m even if one is held up. |
+| Bulk ore, power and lab feed | After the western mixed feed is built and five ports have been made, or by 111m |
+| Remaining bus, science, oil, nuclear and flight hardware | After the bulk order, on ten ports made or by 114m |
+
+The clocks cap the lead given to construction supply. The early district can still be building when the next one starts. Uranium extraction, attacks, the perimeter and orbital orders have their own prerequisites.
 
 * Edit the operating schedule in [kilnway-open.plan](kilnway-open.plan). Keep the same map in [kilnway.plan](kilnway.plan), which doubles as the component placement list and reference schedule. Use `--plan kilnway.plan` for a reference replay.
 * Change an individual module in its own FK source and regenerate its layout. [kw_districts.py](kw_districts.py) uses FK placement, local names and copper links to rebuild the district files. `ZONES` assigns modules to districts. `INDIVIDUAL` keeps the completion signal for actions like replacing a live belt or delivering to one building.
-* Run `python -B kw_districts.py --build` after changing placements or a component. Running without `--build` checks the disk layouts, the deployment list and power links. Both schedules use the same surface geometry. The atlas retains the original module names.
+* Run `python -B kw_districts.py --build --orders` after changing placements or a component. Copy the marked district block into the matching region of the operating plan if it changed. Adjust `WAVES` to change priority. The compiler assigns external power links to the later endpoint. Running without `--build` checks the disk layouts, the deployment list and power links. Both schedules use the same surface geometry. The atlas retains the original module names.
 * Use `have` to check inventory for a small physical change while the factory builds. FK subtracts the entire outstanding bill from `free`. Keep that reservation for mine waves so the same mines cannot fund simultaneous attacks.
 
 ## Work in parallel
@@ -46,11 +58,11 @@ python -B kw_orbit_test.py
 python -B kw_atlas12.py
 ```
 
-The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science, steel, ship stores, nuclear station and orbital flight. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first two commands compare 10 minutes from the same start. The third starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
+The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science, steel, ship stores, nuclear station and orbital flight. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first two commands compare 20 minutes from the same start. The third starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
 
 ```powershell
-python -B kw_acceptance.py kw_cleanhand100 kw_reach110 --end 100
-python -B kw_window.py kw_cleanhand100 kw_reach110 --start 90 --end 100 --fronts
+python -B kw_acceptance.py kw_supplyfirst110 kw_link110 --end 110
+python -B kw_window.py kw_supplyfirst110 kw_link110 --start 90 --end 110 --fronts
 python -B kw_window.py --play kw_check_defense --end 108 --workshops
 ```
 

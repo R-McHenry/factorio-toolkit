@@ -14,10 +14,11 @@ from fk.geom.transform import Node
 from fk.layout.record import Layout, InstRec, WireRec
 
 ZONES={
-    'eastIron': 'bridge coal lead reach entry spur east1 east2 east3 oreReach feed mill eastOre shopGrid steelrow oreline cuMill bus south shop backhaul localSteel',
-    'service': 'shopPort busPort minePort steelPort shore halfway wellPorts bluePort',
+    'works': 'bridge coal lead reach feed mill shopGrid steelrow cuMill south shop shopPort busPort coalPit',
+    'eastIron': 'entry spur east1 east2 east3 oreReach eastOre oreline bus backhaul localSteel',
+    'service': 'minePort steelPort shore halfway wellPorts bluePort',
     'copper': 'n1 n2 n3 northpit extraCu extraCopperMill',
-    'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge coalPit plastic',
+    'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
     'bulk': 'balanced moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
@@ -28,15 +29,44 @@ ZONES={
     'heavy': 'frontGate frontMill frontFuel frontGap frontPit frontTip eastMillOne eastMillTwo basinFuel basinNorth basinSouth highIronReach highIronTrunks cokePit ferrousPort ferrousGrid ferrousNorth ferrousCentre ferrousSouth castHead castWest metalway',
     'flight': 'dockBins dockWire dockOre dockPaving dockRamp dockHoses launchPads rocketFeed portBoards',
     'stone': 'masonPost1 masonPost2 masonPost3 masonPost4 masonPost5 masonPit masonWest masonEast masonSouth masonKiln',
+    'utilities': 'steamWater boilerFuel steamOne steamTwo ironToChips labLine',
     'ridge': 'northClaim northTip',
 }
 # Operations such as replacing two occupied belts have to address exactly
 # their own footprint. Leave those stamps separately addressable in FK.
-INDIVIDUAL=set('uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
+INDIVIDUAL=set('labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
 
 @lru_cache(None)
 def layout(name):
     return read_layout(name+'.fkp')
+
+@lru_cache(None)
+def furnace_readings():
+    """Match a directionless game furnace to the FK stamp on the same four tiles.
+
+    FK rotates the origin with a cell. Surveys always read a furnace facing
+    north, so a quarter turn changes the key even though all tiles coincide.
+    """
+    cat=Catalog.load()
+    result={}
+    used=set()
+    plan=Path('kilnway.plan').read_text()
+    for stem,i,j,tail in re.findall(r'^  \w+: paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)$',plan,re.M):
+        if 'on platform' in tail:continue
+        l=layout(stem)
+        for e in l.entities.values():
+            if e.name not in ('steel-furnace','stone-furnace'):continue
+            q=(*l.xy(e),e.name)
+            target=(q[0]+int(i),q[1]+int(j),e.name)
+            used.add(target)
+            if not l.dir(e):continue
+            tiles=set(l.cells(cat,e))
+            anchor=next(p for p in tiles if set(cat.cells(e.name,p,0))==tiles)
+            source=(anchor[0]+int(i),anchor[1]+int(j),e.name)
+            if source!=target:
+                assert result.setdefault(source,target)==target
+    assert not used.intersection(result)
+    return result
 
 def directives(src):
     tags={name for group in ZONES.values() for name in group.split()}
@@ -110,11 +140,113 @@ def compile_zones(save=False):
     print(dict(count))
     return stamps,packs,which,external,blocks
 
+# Compile one list per supply group. A cross-district copper wire belongs with
+# the later of its two endpoints, including when a module moves between groups.
+WAVES = [
+    ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 102m', 'plantWorks'),
+    ('Bulk ores and power', 'when (built westMix and made roboport >= 5) or time >= 111m',
+     'mill cuMill shop plantEastIron east2 minePort plantService plantCopper plantUtilities labLine'),
+    ('Full bus and outlying districts', 'when done plantEastIron and (made roboport >= 10 or time >= 114m)', '*'),
+]
+BEGIN='# Begin district orders'
+END='# End district orders'
+
+def release(compiled):
+    stamps,packs,which,external,_=compiled
+    remaining=list(dict.fromkeys(which.values()))
+    remaining.remove('uranium')
+    parts=[]
+    poles={}
+    for ix,(caption,gate,labels) in enumerate(WAVES):
+        lines=['# '+caption, '[', '  '+gate]
+        for t in (remaining[:] if labels=='*' else labels.split()):
+            remaining.remove(t)
+            if t in packs:
+                l=packs[t]
+                name,x,y=l.name,0,0
+            else:
+                name,x,y=stamps[t]
+                l=layout(name)
+            lines.append(f'  {t}: paste {name}.fkp @{x},{y} ghosts strict')
+            for e in l.entities.values():
+                if e.name.endswith('electric-pole') or e.name=='substation':
+                    a,b=l.xy(e)
+                    poles[a+x,b+y]=ix
+        parts.append(lines)
+    assert not remaining
+    for line in external:
+        ends=re.findall(r'@(-?\d+),(-?\d+)',line)
+        # The arm shop and module shop have independent research requirements.
+        # Their three ties stay next to the named completion checks in the plan.
+        if any((int(x),int(y)) in {(103,64),(255,80),(258,75)} for x,y in ends):
+            continue
+        ix=max(poles.get((int(x),int(y)),0) for x,y in ends)
+        parts[ix].append('  '+line)
+    # Readiness events are independent, so a jump in output can release both.
+    return '\n'.join([BEGIN]+[line for lines in parts for line in lines+[']']]+[END])
+
+def check_early_power(plan):
+    """Trace the three eastern ports with only the initial supply stamps."""
+    from math import dist
+    import json
+    graph=defaultdict(set)
+    poles={(42,44)}
+    relays={}
+    cat=Catalog.load()
+    def tie(a,b):
+        graph[a].add(b)
+        graph[b].add(a)
+    for tag in ('plantWorks','armWing','armSpan'):
+        stem=re.search(r'^  '+tag+r': paste ([\w-]+)\.fkp @0,0 ',plan,re.M)[1]
+        l=layout(stem)
+        for e in l.entities.values():
+            if e.name.endswith('electric-pole'):poles.add(l.xy(e))
+            if e.name=='roboport':relays[l.xy(e)]=l.cells(cat,e)
+        for w in l.wires:
+            if w.colour=='copper':tie(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))
+    for line in plan.splitlines():
+        if not line.startswith('  wire ') or not line.endswith(' copper'):continue
+        a,b=[(int(x),int(y)) for x,y in re.findall(r'@(-?\d+),(-?\d+)',line)]
+        if a in poles and b in poles:
+            assert dist(a,b)<=7.5,line
+            tie(a,b)
+    live={(42,44)}
+    while (more:=live.union(*(graph[p] for p in live)))!=live:live=more
+    assert relays.keys()=={(98,40),(127,88),(88,97)}
+    for q,tiles in relays.items():
+        assert any(max(abs(x-i),abs(y-j))<=2 for x,y in tiles for i,j in live),q
+    span=layout('kw_armspan')
+    coords={span.xy(e) for e in span.entities.values()}
+    assert coords<=live
+    terrain=json.loads(Path('kw_rim_survey.json').read_text())
+    for x,y in coords:
+        assert [x//32,y//32] in terrain['chunks']
+        assert not any(i<=x<=k and j==y for i,j,k in terrain['water'])
+        assert not any(max(abs(x+.5-i),abs(y+.5-j))<2 for i,j,*_ in terrain['cliffs'])
+    # Verify against all planned construction, including the later express wing.
+    from fk.api import read_reading
+    def clear(l,i,j):
+        for e in l.entities.values():
+            x,y=l.xy(e)
+            if not (94<=i+x<=133 and 72<=j+y<=92):continue
+            assert not coords.intersection((a+i,b+j) for a,b in l.cells(cat,e)),(l.name,e.name,x,y)
+    clear(read_reading('history90_layout.json').layout,0,0)
+    for stem,i,j,tail in re.findall(r'^  \w+: paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)$',plan,re.M):
+        if stem!='kw_armspan' and 'on platform' not in tail:clear(layout(stem),int(i),int(j))
+    print('Early power reaches both shops and the bus relay before bulk construction.')
+
 def verify():
     """Expand campaign orders against the reference and verify field ties."""
-    stamps,packs,which,external,blocks=compile_zones('--build' in sys.argv)
+    compiled=compile_zones('--build' in sys.argv)
+    stamps,packs,which,external,blocks=compiled
     source=Path('kilnway.plan').read_text()
     current=Path('kilnway-open.plan').read_text()
+    block=release(compiled)
+    if '--orders' in sys.argv:
+        print(block)
+        return
+    check_early_power(current)
+    assert block in current, 'Regenerate the district orders with --orders'
     for block in blocks:
         source=source.replace(block,'',1)
     def lines(s,kind):
@@ -129,7 +261,9 @@ def verify():
     links=lines(source,'wire ')+Counter(external)
     active=lines(current,'wire ')
     assert links==active,(links-active,active-links)
-    assert not set(packs) & set(re.findall(r'\bbuilt (\w+)',current))
+    # FK's live built test compares raw origins. A rotated west furnace
+    # reports a different origin even when the same four cells are occupied.
+    assert not (set(packs)|{'westRow'}) & set(re.findall(r'\bbuilt (\w+)',current))
     for kind in (r'(?:\w+: )?research ',r'(?:\w+: )?(?:decon|upgrade|turn|recipe) '):
         assert lines(source,kind)==lines(current,kind),kind
     n=0

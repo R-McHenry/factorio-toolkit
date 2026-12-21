@@ -183,12 +183,17 @@ if 'kw_ore2.fkp' in plan:
     kw_bankfeed.check()
     for stem in ('kw_firstmill_trunk','kw_firstmill_lead','kw_eastcap_rest','kw_orepair',
                  'kw_ore2','kw_yard_mill','kw_bankfeed','kw_banktaps','kw_amspur',
-                 'kw_pressrequests','kw_pressarms','kw_cuscale_split','kw_cuscale_bin'):
+                 'kw_shopfeed','kw_portworks','kw_pressarms','kw_cuscale_split','kw_cuscale_bin'):
         assert plan.count('paste '+stem+'.fkp ')==1,stem
     def outlet_set(stem):
         l=read_layout(stem+'.fkp')
         return Counter((e.name,l.xy(e),l.dir(e),e.attrs) for e in l.entities.values())
-    assert outlet_set('kw_presscap')==outlet_set('kw_pressarms')+outlet_set('kw_pressrequests')
+    # One salvaged requester now supplies the remote port press.
+    old=outlet_set('kw_presscap')
+    moved=next(key for key in old if key[:2]==('requester-chest',(-1,-1)))
+    del old[moved]
+    assert old==outlet_set('kw_pressarms')+outlet_set('kw_shopfeed')
+    assert ('requester-chest',(-19,53),*moved[2:]) in outlet_set('kw_portworks')
     assert 'paste kw_firstore.fkp' not in plan
     assert 'when built steelrow' not in plan, 'The iron bypass replaces two tiles of steelrow'
     assert 'when made steel-furnace >= 148' in plan

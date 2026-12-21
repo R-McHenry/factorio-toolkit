@@ -57,6 +57,12 @@ def data():
         else:
             terrain['spans'].append([x,y,x+1])
     terrain['planned']=len(rows)
+    from kw_districts import ZONES
+    priority=set(ZONES['works'].split())
+    priority.update(('westRelay westQuarry westDig westMix westRow westBins westLink westFuel '
+                     'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
+                     'foundryArms foundryFast pressFeed starterReach').split())
+    terrain['priority']=[i for i,key in enumerate(names) if key[0] in priority]
     # Keep the field layers useful around the inherited mall. Recipes in
     # the 90-minute save may have been reassigned, so use live inventory.
     known=set(sites)
@@ -91,7 +97,7 @@ def history_layer(sites,run):
     index={q:i for i,q in enumerate(sites)}
     state={index[q]:1 if q in confirmed else 3 for q in approved}
     minute=tick//3600
-    title={'kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
+    title={'kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
     label=f'{minute//60}h{minute%60:02d}m · {title} · Orders and builds'
     from kw_window import read
     now=read(run)[tick]
@@ -103,7 +109,17 @@ def history_layer(sites,run):
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (history_layer(sites, 'kw_supply110') +
+    return (history_layer(sites, 'kw_link110') +
+            read_layers(sites, 'kw_link110', (5755,5800,5985,6295,6350,6595)) +
+            history_layer(sites, 'kw_supplyfirst110') +
+            read_layers(sites, 'kw_supplyfirst110', (5755,5800,5985,6295,6350,6595)) +
+            history_layer(sites, 'kw_works110') +
+            read_layers(sites, 'kw_works110', (5755,5800,5985,6295,6350,6595)) +
+            history_layer(sites, 'kw_surge110') +
+            read_layers(sites, 'kw_surge110', (5755,5985,6295,6595)) +
+            read_layers(sites, 'kw_port106', (5985,6295)) +
+            history_layer(sites, 'kw_iron110') +
+            history_layer(sites, 'kw_supply110') +
             read_layers(sites, 'kw_iron96', (5755,)) +
             read_layers(sites, 'kw_supply110', (5755,5800,5880,5985,6295,6350,6595)) +
             history_layer(sites, 'kw_drive115') +
@@ -123,6 +139,8 @@ def survey_layers(sites):
 def read_layers(sites, run, times):
     from collections import Counter
     from kw_window import record
+    from kw_districts import furnace_readings
+    offsets=furnace_readings()
     source=record(run,'.jsonl')
     if not source.exists():return []
     result=[]
@@ -136,7 +154,8 @@ def read_layers(sites, run, times):
             seen={}
             for k,b in r['result']['seen'].items():
                 i,j,n=k.split('/')[-1].split(',')
-                seen[int(i),int(j),n.split('#')[0]]=b
+                q=int(i),int(j),n.split('#')[0]
+                seen[offsets.get(q,q)]=b
             state={};detail={}
             ports=[(x,y,b['doing']) for (x,y,n),b in seen.items() if n=='roboport' and b['state']=='standing']
             for idx,q in enumerate(sites):
@@ -153,12 +172,17 @@ def read_layers(sites, run, times):
             if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
-            if run in ('kw_supply110','kw_iron96'):
+            if run in ('kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110'):
                 zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter'}.get(seconds,'Starter mall')
             if run in ('kw_drive115','kw_reach110'):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run == 'kw_link110':label += ' · Western supply'
+            if run == 'kw_supplyfirst110':label += ' · Red circuits first'
+            if run == 'kw_works110':label += ' · Construction first'
+            if run == 'kw_surge110':label += ' · Steel and supplies'
+            if run == 'kw_port106':label += ' · Port workshop'
             if run == 'kw_supply110':label += ' · Early copper'
             if run == 'kw_iron96':label += ' · Early iron'
             if run == 'kw_drive115':label += ' · Twin inserter lines'
@@ -180,12 +204,12 @@ PAGE="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 *{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#0b141e;color:#e1edf6;font:15px system-ui,sans-serif}header,footer{padding:16px 22px;background:#101e2b}h1{font-size:22px;margin:0 0 10px;letter-spacing:.2px}small{font-size:13px;color:#a4beda;font-weight:400}nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}button{background:#203345;color:#ccdeec;cursor:pointer;border:0;padding:8px 13px;border-radius:5px;font:inherit;font-size:14px}button[aria-pressed=true]{background:#69d9c0;color:#0b242e;font-weight:700}.legend{gap:14px;font-size:12px;margin-top:10px;color:#cdd8e5}.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px}main{flex:auto;position:relative;overflow:hidden}canvas{cursor:grab;touch-action:none;position:absolute;height:100%;width:100%}canvas:active{cursor:grabbing}footer{font-size:14px;padding:11px 21px;color:#b8cfe4;display:flex;gap:6px 20px;flex-wrap:wrap}strong{color:#73e4ce}#hint{margin-left:auto}#focus{font-variant-numeric:tabular-nums}
 select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;padding:4px 7px;border-radius:5px}section{font-size:13px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;color:#c3d9e8}input{accent-color:#69d9c0;vertical-align:middle}#rimStats{margin-left:auto;color:#75ddce;letter-spacing:.1px}label{cursor:pointer}header{padding:12px 19px}button{font-size:13px;padding:7px 12px}@media(max-width:790px){.legend,#hint{display:none}nav{gap:4px}button{padding:4px 7px}#rimStats{margin:0}section{font-size:11px;gap:5px}footer{font-size:11px}}
 </style>
-<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><b id="rimStats"></b></section></header>
+<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><b id="rimStats"></b></section></header>
 <main><canvas aria-label="Interactive construction plan"></canvas></main>
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
+const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -208,15 +232,16 @@ const survey=toggle('survey');
 field.surveys.forEach((r,i)=>{const o=document.createElement('option');o.textContent=r.label;o.value=String(i);survey.append(o)});
 survey.onchange=()=>{
  layer=survey.value===''?null:field.surveys[Number(survey.value)];
- if(layer){toggle('builds').checked=true;toggle('reach').disabled=!!layer.history;toggle('reach').checked=!!layer.ports&&layer.zone==='Perimeter';toggle('inland').checked=true;select(tabs.findIndex(t=>t[0]==layer.zone))}
+ if(layer){toggle('builds').checked=true;toggle('reach').disabled=!!layer.history;toggle('reach').checked=!!layer.ports&&layer.zone==='Perimeter';toggle('inland').checked=true;active=-1;draw()}
  else{toggle('reach').disabled=false;active=-1;draw()}
 };
 const posts=rows.filter(q=>names[q[4]][2]=='roboport');
 const interior=k=>names[k][1].startsWith('kw_rim_spur');
-const show=k=>interior(k)?toggle('inland').checked:toggle('builds').checked||names[k][1].startsWith('kw_rim_')||['roboport','land-mine','gun-turret'].includes(names[k][2]);
-for(const id of ['reach','targets','builds','inland'])toggle(id).onchange=()=>{active=-1;draw()};
+const early=new Set(field.priority);
+const show=k=>toggle('priority').checked?early.has(k):interior(k)?toggle('inland').checked:toggle('builds').checked||names[k][1].startsWith('kw_rim_')||['roboport','land-mine','gun-turret'].includes(names[k][2]);
+for(const id of ['reach','targets','builds','inland','priority'])toggle(id).onchange=()=>{active=-1;draw()};
 function statusLine(){
- if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.count.toLocaleString()+' accepted · Mint '+layer.built.toLocaleString()+' seen built · Blue awaiting confirmation · '+layer.bots+' builders · '+layer.outside.toLocaleString()+' jobs out of reach';return}
+ if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.count.toLocaleString()+' accepted at current sites · Mint '+layer.built.toLocaleString()+' seen built · Blue awaiting confirmation · '+layer.bots+' builders · '+layer.outside.toLocaleString()+' jobs out of reach';return}
  if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
  const filled=toggle('inland').checked;
  toggle('rimStats').textContent=field.ring.toLocaleString()+' perimeter mines · 4 rows · '+(field.posts-(filled?0:field.inland))+' new ports · '+(filled?field.ground.toLocaleString()+' land tiles in reach':field.blind.toLocaleString()+' land tiles out of reach in orange');
@@ -254,7 +279,7 @@ function mark(){
  for(const [s,i,j] of [['STONE',-218,-252],['WEST IRON',-138,109],['COPPER',6,-235],['STARTER',-32,112],['BUS',159,19],['LABS',144,182],['SCIENCE',243,175],['OIL',177,216],['URANIUM',421,148],['STEEL',473,-14],['EAST IRON',530,-105]]){
  const a=i*z+X,b=j*z+Y,d=c.measureText(s).width+13;c.fillStyle='#09131de8';c.fillRect(a-d/2,b-11,d,17);c.fillStyle='#d0dfea';c.fillText(s,a,b+1)}
 }
-function visibleRow(i,k){return i<field.planned?show(k):!!layer?.state[i]&&toggle('builds').checked}
+function visibleRow(i,k){return i<field.planned?show(k):!toggle('priority').checked&&!!layer?.state[i]&&toggle('builds').checked}
 function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,ghosts=0,orders=0;let gap=Math.min(z*.08,.9);
  for(let i=0;i<rows.length;i++){let [a,b,d,e,k]=rows[i],x=a*z+X,y=b*z+Y;if(!visibleRow(i,k)||x>w||x+d*z<0||y>h||y+e*z<0)continue;n++;
  const [tag,s,item,r,dir]=names[k];const code=layer?.state[i];if(code===1)standing++;else if(code===2)ghosts++;else if(code===3)orders++;c.fillStyle=i===active?'white':layer?(code===1?'#6fe5c3':code===2?'#ffa54f':code===3?'#609bd8':'#233541'):colours[k];c.fillRect(x+gap,y+gap,d*z-2*gap,e*z-2*gap);

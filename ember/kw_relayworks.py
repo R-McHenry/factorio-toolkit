@@ -176,7 +176,8 @@ def check(text=None):
     if text is None:text=Path('kilnway.plan').read_text()
     p=integrate(text)
     from kw_stores import alias
-    stamps=tuple(alias(name,p) for name in STAMPS)
+    local='portWorks:' in p
+    stamps=tuple(alias(name,p) for name in STAMPS if name!=OUT or not local)
     parse_plan(p)
     assert integrate(p)==p
     assert p.count('carry stone 50 in @-38,-17')==6
@@ -199,7 +200,7 @@ def check(text=None):
         return {(e.name,l.xy(e),l.dir(e) or 0) for e in l.entities.values()}
     assert positions(a)==positions(b)
     assert occupied[1,0][1:3]==('inserter',8)
-    del occupied[1,0]
+    if not local:del occupied[1,0]
     small={q for q,(_,n,_,_) in occupied.items() if n=='small-electric-pole'}
     medium={q for q,(_,n,_,_) in occupied.items() if n=='medium-electric-pole'}
     relays=[(-14,-23),(8,8),(-81,47),(270,-22),(54,0)]
@@ -238,11 +239,17 @@ def check(text=None):
         assert v['first_signal']['name']==item and v['constant']==n
     cap_at((3,-2),'small-electric-pole',260)
     cap_at((7,0),'copper-cable',160)
-    cap_at((1,0),'roboport',8)
+    if local:
+        cap_at((1,0),'roboport',3)
+        cap_at((-15,55),'roboport',8)
+        assert occupied[-16,53][3]['recipe']=='roboport'
+        assert occupied[-14,58][3]['recipe']=='iron-gear-wheel'
+        assert 'request @-19,53 requester-chest advanced-circuit=45' in p
+    else:cap_at((1,0),'roboport',8)
     for q,k,d in [((3,-2),'inserter',8),((5,-2),'inserter',0),((-1,0),'inserter',0),
                   ((0,-1),'long-handed-inserter',0),((1,0),'inserter',8),((267,-18),'inserter',12)]:
         assert occupied[q][1:3]==(k,d),(q,occupied[q])
-    for q in ((3,-1),(-1,-1),(7,-1)):assert occupied[q][1]=='requester-chest'
+    for q in ((3,-1),(-19,53) if local else (-1,-1),(7,-1)):assert occupied[q][1]=='requester-chest'
     for x in (27,29):assert occupied[x,-33][1:3]==('transport-belt',4)
     for x in range(27,31):assert occupied[x,-35][1:3]==('transport-belt',4)
     assert occupied[31,-35][1:3]==('transport-belt',8)

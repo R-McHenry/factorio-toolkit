@@ -177,7 +177,8 @@ def check(plan=None):
         assert covered(q),('reach',q)
     bins=(96,) if 'extraBin: paste kw_stores_post.' in plan else (95,96)
     for q in ((51,26),(89,60),*((x,59) for x in bins)): loads[q]={q}
-    for q in ((270,-22),(87,86),(222,-67)):
+    # The bus connects the mill to the shared shop and belt-upgrade port.
+    for q in ((270,-22),(127,88),(222,-67)):
         assert q in ports and min(max(abs(q[0]-a),abs(q[1]-b)) for a,b in roots)<=50
     grid=power()
     for q,foot in loads.items():

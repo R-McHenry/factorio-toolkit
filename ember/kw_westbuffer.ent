@@ -1,0 +1,9 @@
+assembling-machine-1 0,0 recipe=copper-cable
+inserter 0,-2 N
+small-electric-pole 1,-2
+inserter -1,2 N
+inserter 0,2 N
+assembling-machine-1 -1,4 recipe=electronic-circuit
+inserter 1,4 E
+inserter 0,6 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+storage-chest 0,7

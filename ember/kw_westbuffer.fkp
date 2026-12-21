@@ -1,0 +1,12 @@
+fkp 3 kw_westbuffer
+inst buffer module origin -56,10 rot 0 box -2,-2,1,7
+inst buffer/works literal origin -56,10 rot 0
+e buffer/works/1 assembling-machine-1 -56,10 recipe=copper-cable
+e buffer/works/2 inserter -56,8
+e buffer/works/3 small-electric-pole -55,8
+e buffer/works/4 inserter -57,12
+e buffer/works/5 inserter -56,12
+e buffer/works/6 assembling-machine-1 -57,14 recipe=electronic-circuit
+e buffer/works/7 inserter -55,14 E
+e buffer/works/8 inserter -56,16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e buffer/works/9 storage-chest -56,17

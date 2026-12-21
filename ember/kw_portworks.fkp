@@ -1,0 +1,22 @@
+fkp 3 kw_portworks
+inst press module origin -16,53 rot 0 box -5,-1,4,7
+inst press/cell literal origin -16,53 rot 0
+w 0 copper press/cell/17 press/cell/18
+e press/cell/1 assembling-machine-1 -16,53 recipe=roboport
+e press/cell/2 inserter -15,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"roboport","type":"item"}}'
+e press/cell/3 requester-chest -19,53
+e press/cell/4 inserter -18,53 W
+e press/cell/5 inserter -21,55 S
+e press/cell/6 transport-belt -21,54 E
+e press/cell/7 transport-belt -20,54 E
+e press/cell/8 transport-belt -19,54 E
+e press/cell/9 inserter -18,54 W
+e press/cell/10 assembling-machine-1 -14,58 recipe=iron-gear-wheel
+e press/cell/11 inserter -14,60 S
+e press/cell/12 inserter -14,56 S
+e press/cell/13 transport-belt -14,55 E
+e press/cell/14 transport-belt -13,55
+e press/cell/15 transport-belt -13,54
+e press/cell/16 inserter -14,54 E
+e press/cell/17 small-electric-pole -17,55
+e press/cell/18 small-electric-pole -12,55

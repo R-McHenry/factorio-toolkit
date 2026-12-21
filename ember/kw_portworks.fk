@@ -1,0 +1,7 @@
+module PortWorks box (-5,-1) (4,7) {
+  cell = Literal<file="kw_portworks.ent"> @(0,0)
+  port steel: in steel-plate @(-5,2,s)
+  port iron: in iron-plate @(2,7,s)
+  port relays: out roboport @(1,2,s)
+}
+press = PortWorks @(-16,53)

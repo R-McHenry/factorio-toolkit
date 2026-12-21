@@ -1,4 +1,4 @@
-module RedBelts box (-9,0) (14,31) {
+module RedBelts box (-9,0) (14,29) {
   line = Literal<file="kw_speed_red.ent"> @(0,0)
 }
 kw_speed_red = RedBelts @(99,89)

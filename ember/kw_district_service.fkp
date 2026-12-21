@@ -1,16 +1,10 @@
 fkp 3 kw_district_service
-inst busPort module origin 127,88 rot 0
-inst busPort/relay literal origin 127,88 rot 0
 inst halfway module origin 174,182 rot 0
 inst halfway/relay literal origin 174,182 rot 0
-inst shopPort module origin 87,86 rot 0
-inst shopPort/relay literal origin 87,86 rot 0
 inst shore module origin 174,134 rot 0
 inst shore/relay literal origin 174,134 rot 0
 inst steelPort module origin 175,88 rot 0
 inst steelPort/relay literal origin 175,88 rot 0
-e busPort/relay/1 roboport 127,88
 e halfway/relay/1 roboport 174,182
-e shopPort/relay/1 roboport 87,86
 e shore/relay/1 roboport 174,134
 e steelPort/relay/1 roboport 175,88

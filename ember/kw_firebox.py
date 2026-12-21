@@ -12,13 +12,14 @@ from math import dist
 from pathlib import Path
 from fk.api import Catalog,read_layout,read_reading
 from spine_build import Parts
+from kw_armwing import SHOP_PORT
 
 EARLY='kw_firebox_brick'
 TRANSFER='kw_firebox_transfer'
 LATE='kw_firebox_tail'
 PRESS='kw_firebox_press'
 TIES=[((64,-14),(69,-18)),((87,72),(83,72)),((103,64),(106,67))]
-STARTS=[(54,0),(98,40),(87,86),(127,88)]
+STARTS=[(54,0),(98,40),(127,88),SHOP_PORT]
 
 
 def plan():
