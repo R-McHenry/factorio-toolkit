@@ -10,6 +10,18 @@ from steady50_ninety
   eastpit: paste kw_pitstart_works.fkp @0,0 ghosts
 ]
 on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >= 1 and ghosts electric-mining-drill >= 1 do carry electric-mining-drill 2 out @28,32
+[
+  # Stock the builders first, then reopen the green science branch.
+  at 91m
+  turn @19,34 inserter S
+  at 94m40s
+  turn @19,34 inserter N
+  # The western arm shop supplies construction. Reserve this press for labs.
+  when finished @-8,46 >= 12 or time >= 97m
+  turn @20,34 inserter E
+  when research worker-robots-speed-2
+  turn @20,34 inserter N
+]
 # Install the four capped outputs from the first arm stock.
 [
   at 90m40s
@@ -344,11 +356,13 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   decon 23,30,23,30
   decon 2,8,2,8
   decon -14,-18,-14,-18
-  decon 24,53,26,53
-  decon 24,56,26,56
+  disconnectSplitters: decon 24,53,26,53
+  disconnectLabs: decon 24,56,24,56
+  decon 25,56,26,56
   at 93m
   sortOre: paste kw_sortore.fkp @0,0 ghosts strict
   amFeed: paste kw_amfeed.fkp @0,0 ghosts strict
+  when built disconnectSplitters and built disconnectLabs
   splitRecipe: recipe @22,53 assembling-machine-1 splitter
   tunnelRecipe: recipe @22,56 assembling-machine-1 underground-belt
   carry iron-plate 40 in @22,53

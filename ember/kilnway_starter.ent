@@ -24,7 +24,7 @@ transport-belt 4,2 N
 transport-belt 4,1 N
 transport-belt 4,0 N
 transport-belt 4,-1 N
-inserter 10,-24 W filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true
+inserter 10,-24 W filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"splitter","type":"item"}}'
 transport-belt 11,-24 S
 transport-belt 11,-23 S
 transport-belt 11,-22 S

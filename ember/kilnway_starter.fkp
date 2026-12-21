@@ -27,7 +27,7 @@ e tierOne/23 transport-belt 26,55
 e tierOne/24 transport-belt 26,54
 e tierOne/25 transport-belt 26,53
 e tierOne/26 transport-belt 26,52
-e tierOne/27 inserter 32,29 W filters='[{"index":1,"name":"electronic-circuit"}]' use_filters=true
+e tierOne/27 inserter 32,29 W connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit"}]' logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"splitter","type":"item"}}' use_filters=true
 e tierOne/28 transport-belt 33,29 S
 e tierOne/29 transport-belt 33,30 S
 e tierOne/30 transport-belt 33,31 S
