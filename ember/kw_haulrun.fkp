@@ -1,0 +1,5 @@
+fkp 3 kw_haulrun
+inst returnRed module origin 21,-13 rot 0 box -1,0,0,0
+inst returnRed/endTap literal origin 21,-13 rot 0
+e returnRed/endTap/1 inserter 21,-13 E connect_to_logistic_network=true filters='[{"index":1,"name":"advanced-circuit"}]' logistic_condition='{"comparator":"<","constant":90,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
+e returnRed/endTap/2 storage-chest 20,-13

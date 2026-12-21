@@ -240,7 +240,7 @@ def check_early_power(plan):
     def tie(a,b):
         graph[a].add(b)
         graph[b].add(a)
-    for tag in ('plantWorks','armWing','armSpan'):
+    for tag in ('plantWorks','armWing','armSpan','eastPower'):
         stem=re.search(r'^  '+tag+r': paste ([\w-]+)\.fkp @0,0 ',plan,re.M)[1]
         l=layout(stem)
         for e in l.entities.values():

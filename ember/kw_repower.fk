@@ -1,0 +1,4 @@
+module ShopPower box (0,0) (74,29) {
+  line = Literal<file="kw_repower.ent"> @(0,0)
+}
+route = ShopPower @(50,56)

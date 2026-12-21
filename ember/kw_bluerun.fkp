@@ -1,0 +1,7 @@
+fkp 3 kw_bluerun
+inst transfer module origin -5,20 rot 0 box -1,-2,0,1
+inst transfer/branch literal origin -5,20 rot 0
+e transfer/branch/1 splitter -5,20 W
+e transfer/branch/2 transport-belt -6,20
+e transfer/branch/3 transport-belt -6,19
+e transfer/branch/4 transport-belt -6,18

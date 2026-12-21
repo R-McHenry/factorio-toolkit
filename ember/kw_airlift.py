@@ -43,7 +43,9 @@ def check(plan):
     parse_plan(plan)
     if 'kw_hatchery_tip.fkp' in plan:
         import kw_hatchery
-        assert DUAL in plan and 'on releaseHaulers ' in plan and 'on releaseBuilders ' in plan
+        from kw_haulrun import ORDERS as HAUL
+        assert (HAUL if 'blueTail: paste' in plan else DUAL) in plan
+        assert 'on releaseHaulers ' in plan and 'on releaseBuilders ' in plan
         assert 'hatchDesk: decon -28,-2,-28,-2' in plan
         assert 'when built hatchDesk\n  hatchTip:' in plan
         kw_hatchery.check()

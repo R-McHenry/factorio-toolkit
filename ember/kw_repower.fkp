@@ -1,0 +1,23 @@
+fkp 3 kw_repower
+inst route module origin 50,56 rot 0 box 0,0,74,29
+inst route/line literal origin 50,56 rot 0
+w 0 copper route/line/1 route/line/2
+w 0 copper route/line/2 route/line/3
+w 0 copper route/line/3 route/line/4
+w 0 copper route/line/4 route/line/5
+w 0 copper route/line/5 route/line/6
+w 0 copper route/line/6 route/line/7
+w 0 copper route/line/7 route/line/8
+w 0 copper route/line/8 route/line/9
+w 0 copper route/line/9 route/line/10
+e route/line/1 small-electric-pole 50,56
+e route/line/2 small-electric-pole 56,59
+e route/line/3 small-electric-pole 62,59
+e route/line/4 small-electric-pole 68,59
+e route/line/5 small-electric-pole 75,60
+e route/line/6 small-electric-pole 82,59
+e route/line/7 small-electric-pole 85,62
+e route/line/8 small-electric-pole 89,66
+e route/line/9 small-electric-pole 94,71
+e route/line/10 small-electric-pole 100,75
+e route/line/11 small-electric-pole 124,85

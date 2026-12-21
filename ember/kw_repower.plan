@@ -1,0 +1,23 @@
+# The first six poles are inside the original construction area. They bring
+# power to the first eastern port independently of the mill and arm wing.
+[
+  at 100m
+  eastPower: paste kw_repower.fkp @0,0 ghosts strict
+  wire @45,51 medium-electric-pole @50,56 small-electric-pole copper
+  armSpan: paste kw_armspan.fkp @0,0 ghosts strict
+  wire @100,75 small-electric-pole @103,81 small-electric-pole copper
+  wire @123,82 small-electric-pole @124,85 small-electric-pole copper
+]
+[
+  when done eastPower and done plantWorks
+  wire @82,59 small-electric-pole @87,62 small-electric-pole copper
+]
+[
+  when done armSpan and done armWing
+  wire @89,66 small-electric-pole @93,68 small-electric-pole copper
+  wire @97,82 small-electric-pole @103,81 small-electric-pole copper
+]
+[
+  when done armSpan and done plantWorks
+  wire @123,82 small-electric-pole @127,85 small-electric-pole copper
+]
