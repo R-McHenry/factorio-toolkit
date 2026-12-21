@@ -1,0 +1,19 @@
+fkp 3 sb_mid_nuclear_power
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 328,30 recipe=heat-pipe
+e parts/2 storage-chest 331,30
+e parts/3 inserter 330,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+e parts/4 long-handed-inserter 327,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+e parts/5 fast-inserter 328,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"heat-pipe","type":"item"}}'
+e parts/6 assembling-machine-2 334,30 recipe=heat-exchanger
+e parts/7 storage-chest 337,30
+e parts/8 inserter 336,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+e parts/9 long-handed-inserter 333,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+e parts/10 fast-inserter 334,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+e parts/11 long-handed-inserter 333,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+e parts/12 assembling-machine-2 316,-14 recipe=steam-turbine
+e parts/13 storage-chest 319,-14
+e parts/14 inserter 318,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+e parts/15 long-handed-inserter 315,-16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+e parts/16 fast-inserter 316,-16 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'
+e parts/17 fast-inserter 316,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-turbine","type":"item"}}'

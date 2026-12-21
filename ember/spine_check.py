@@ -8,10 +8,10 @@ from spine_build import BAYS, ROWS
 def verify(expansion=False,plan=None):
     if plan is None:plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
-    names='gantrybridge gt_entry gt_spur gt_east1 gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly'.split()
+    names='gantrybridge gt_entry gt_spur gt_east1 gt_east2 kw_east gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly'.split()
     names+=re.findall(r'paste (sb_\w+)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
-    ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(\d+)',plan)]
+    ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
     parts=[]
     poles=set()
@@ -41,7 +41,7 @@ def verify(expansion=False,plan=None):
         add('sb_second',read_layout('sb_second.fkp'))
         wires.append(((123,39),(129,38)))
     for x,y in ports:
-        if x<250:add('relay',read_layout('kw_port.fkp'),x,y)
+        if x<=270:add('relay',read_layout('kw_port.fkp'),x,y)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',plan):
         p,q=(int(a),int(b)),(int(c),int(d))
         if p in poles and q in poles:wires.append((p,q))
@@ -66,7 +66,7 @@ def verify(expansion=False,plan=None):
     for _ in relays:
         connected.update({p for p in relays if any(max(abs(p[i]-q[i]) for i in (0,1))<=50 for q in connected)})
     for name,kind,(x,y),_,attrs,_ in parts:
-        if x<85 or y<30:continue
+        if x<85 or (y<30 and not name.startswith('sb_mid')):continue
         if kind in ('storage-chest','requester-chest') or attrs.get('connect_to_logistic_network'):
             if not any(-25<=x-a<25 and -25<=y-b<25 for a,b in connected):
                 raise ValueError(('no connected logistics coverage',name,kind,x,y))
@@ -240,6 +240,20 @@ def verify(expansion=False,plan=None):
         for x in (256,262):assert cells[x,71][1]=='storage-chest'
         assert cells[259,74][1]=='requester-chest'
         print('Launch through x263, bulk drops, red/green circuits and steel OK')
+    if 'sb_midhall' in names:
+        for x,y in ((253,66),(257,55),(260,50)):
+            assert cells[x,y][1]=='splitter' and (x,y-1) in cells[x,y][-1]
+        trace((254,65),(254,43),0)
+        trace((261,49),(261,43),0)
+        trace((258,54),(258,36),0)
+        trace((258,35),(285,35),4)
+        trace((256,42),(256,38),0)
+        trace((256,37),(277,37),4)
+        shops=[a['recipe'] for name,n,_,_,a,_ in parts
+               if name.startswith('sb_mid_') and n=='assembling-machine-2']
+        assert len(shops)==49 and len(set(shops))==47
+        assert {(310,13),(351,13),(310,-21),(351,-21)}<=connected
+        print('Mall power, stock coverage, three bus taps and 47 recipes OK')
     print('East extension to x232, six belts, four taps, chemistry and science handoffs OK')
     print('Corridor',116,end,'through rows',len(ROWS),'branch paths',len(checked),'powered loads',len(loads))
     return parts

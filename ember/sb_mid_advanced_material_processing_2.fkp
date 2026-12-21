@@ -1,0 +1,7 @@
+fkp 3 sb_mid_advanced_material_processing_2
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 310,20 recipe=electric-furnace
+e parts/2 storage-chest 313,20
+e parts/3 inserter 312,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e parts/4 fast-inserter 310,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e parts/5 long-handed-inserter 309,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"electric-furnace","type":"item"}}'

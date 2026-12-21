@@ -1,0 +1,6 @@
+assembling-machine-2 328,-14 recipe=small-lamp
+storage-chest 331,-14
+inserter 330,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+inserter 328,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+inserter 328,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'
+long-handed-inserter 327,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"small-lamp","type":"item"}}'

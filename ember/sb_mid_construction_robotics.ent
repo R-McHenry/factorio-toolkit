@@ -1,0 +1,15 @@
+assembling-machine-2 310,6 recipe=storage-chest
+storage-chest 313,6
+inserter 312,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"storage-chest","type":"item"}}'
+inserter 310,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"storage-chest","type":"item"}}'
+inserter 310,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"storage-chest","type":"item"}}'
+assembling-machine-2 316,6 recipe=passive-provider-chest
+storage-chest 319,6
+inserter 318,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+inserter 316,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+inserter 316,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+assembling-machine-2 340,6 recipe=construction-robot
+storage-chest 343,6
+inserter 342,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"construction-robot","type":"item"}}'
+inserter 340,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"construction-robot","type":"item"}}'
+long-handed-inserter 339,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"construction-robot","type":"item"}}'

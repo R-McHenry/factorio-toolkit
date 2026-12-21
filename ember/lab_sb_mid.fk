@@ -1,0 +1,197 @@
+import Assembler, Chest from "machines.fk"
+building = Literal<file="lab_sb_mid.ent"> @(-300,0)
+port millsteel: in steel-plate @(-48,66,w)
+port millred: in advanced-circuit @(-48,50,w)
+port feedB0: in iron-plate @(-19,37,s)
+port feedB1: in iron-gear-wheel @(-17,37,s)
+port millgreen: in electronic-circuit @(-48,55,w)
+port feedD0: in copper-plate @(-11,37,s)
+port feedD1: in copper-cable @(-9,37,s)
+port feedE0: in pipe @(-7,37,s)
+port feedE1: in iron-stick @(-5,37,s)
+port feedF0: in stone-brick @(-3,37,s)
+port feedF1: in concrete @(-1,37,s)
+m30sx0 = Assembler<entity=assembling-machine-2,recipe=medium-electric-pole> @(4,30)
+bm30sx0 = Chest<entity=storage-chest> @(7,30)
+net madem30sx0: m30sx0.take -> bm30sx0.fill
+m30sx1 = Assembler<entity=assembling-machine-2,recipe=big-electric-pole> @(10,30)
+bm30sx1 = Chest<entity=storage-chest> @(13,30)
+net madem30sx1: m30sx1.take -> bm30sx1.fill
+m30sx2 = Assembler<entity=assembling-machine-2,recipe=substation> @(16,30)
+bm30sx2 = Chest<entity=storage-chest> @(19,30)
+net madem30sx2: m30sx2.take -> bm30sx2.fill
+m30sx3 = Assembler<entity=assembling-machine-2,recipe=solar-panel> @(22,30)
+bm30sx3 = Chest<entity=storage-chest> @(25,30)
+net madem30sx3: m30sx3.take -> bm30sx3.fill
+m30sx4 = Assembler<entity=assembling-machine-2,recipe=heat-pipe> @(28,30)
+bm30sx4 = Chest<entity=storage-chest> @(31,30)
+net madem30sx4: m30sx4.take -> bm30sx4.fill
+m30sx5 = Assembler<entity=assembling-machine-2,recipe=heat-exchanger> @(34,30)
+bm30sx5 = Chest<entity=storage-chest> @(37,30)
+net madem30sx5: m30sx5.take -> bm30sx5.fill
+m30sx6 = Assembler<entity=assembling-machine-2,recipe=beacon> @(40,30)
+bm30sx6 = Chest<entity=storage-chest> @(43,30)
+net madem30sx6: m30sx6.take -> bm30sx6.fill
+m30sx7 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(46,30)
+bm30sx7 = Chest<entity=storage-chest> @(49,30)
+net madem30sx7: m30sx7.take -> bm30sx7.fill
+m30sx8 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(52,30)
+bm30sx8 = Chest<entity=storage-chest> @(55,30)
+net madem30sx8: m30sx8.take -> bm30sx8.fill
+m30sx9 = Assembler<entity=assembling-machine-2,recipe=pump> @(64,30)
+bm30sx9 = Chest<entity=storage-chest> @(61,30)
+net madem30sx9: m30sx9.take -> bm30sx9.fill
+port extram30sx9: in engine-unit @(69,30,e)
+m20sx0 = Assembler<entity=assembling-machine-2,recipe=steel-furnace> @(4,20)
+bm20sx0 = Chest<entity=storage-chest> @(7,20)
+net madem20sx0: m20sx0.take -> bm20sx0.fill
+m20sx1 = Assembler<entity=assembling-machine-2,recipe=electric-furnace> @(10,20)
+bm20sx1 = Chest<entity=storage-chest> @(13,20)
+net madem20sx1: m20sx1.take -> bm20sx1.fill
+m20sx2 = Assembler<entity=assembling-machine-2,recipe=roboport> @(16,20)
+bm20sx2 = Chest<entity=storage-chest> @(19,20)
+net madem20sx2: m20sx2.take -> bm20sx2.fill
+m20sx3 = Assembler<entity=assembling-machine-2,recipe=repair-pack> @(22,20)
+bm20sx3 = Chest<entity=storage-chest> @(25,20)
+net madem20sx3: m20sx3.take -> bm20sx3.fill
+m20sx4 = Assembler<entity=assembling-machine-2,recipe=radar> @(28,20)
+bm20sx4 = Chest<entity=storage-chest> @(31,20)
+net madem20sx4: m20sx4.take -> bm20sx4.fill
+m20sx5 = Assembler<entity=assembling-machine-2,recipe=centrifuge> @(34,20)
+bm20sx5 = Chest<entity=storage-chest> @(37,20)
+net madem20sx5: m20sx5.take -> bm20sx5.fill
+port feedI0: in flying-robot-frame @(57,9,e)
+port feedI1: in battery @(57,11,e)
+m6sx0 = Assembler<entity=assembling-machine-2,recipe=steel-chest> @(4,6)
+bm6sx0 = Chest<entity=storage-chest> @(7,6)
+net madem6sx0: m6sx0.take -> bm6sx0.fill, m6sx1.feed, m6sx2.feed, m6sx3.feed, m6sx4.feed, m6sx5.feed
+m6sx1 = Assembler<entity=assembling-machine-2,recipe=storage-chest> @(10,6)
+bm6sx1 = Chest<entity=storage-chest> @(13,6)
+net madem6sx1: m6sx1.take -> bm6sx1.fill
+m6sx2 = Assembler<entity=assembling-machine-2,recipe=passive-provider-chest> @(16,6)
+bm6sx2 = Chest<entity=storage-chest> @(19,6)
+net madem6sx2: m6sx2.take -> bm6sx2.fill
+m6sx3 = Assembler<entity=assembling-machine-2,recipe=requester-chest> @(22,6)
+bm6sx3 = Chest<entity=storage-chest> @(25,6)
+net madem6sx3: m6sx3.take -> bm6sx3.fill
+m6sx4 = Assembler<entity=assembling-machine-2,recipe=active-provider-chest> @(28,6)
+bm6sx4 = Chest<entity=storage-chest> @(31,6)
+net madem6sx4: m6sx4.take -> bm6sx4.fill
+m6sx5 = Assembler<entity=assembling-machine-2,recipe=buffer-chest> @(34,6)
+bm6sx5 = Chest<entity=storage-chest> @(37,6)
+net madem6sx5: m6sx5.take -> bm6sx5.fill
+m6sx6 = Assembler<entity=assembling-machine-2,recipe=construction-robot> @(40,6)
+bm6sx6 = Chest<entity=storage-chest> @(43,6)
+net madem6sx6: m6sx6.take -> bm6sx6.fill
+m6sx7 = Assembler<entity=assembling-machine-2,recipe=logistic-robot> @(46,6)
+bm6sx7 = Chest<entity=storage-chest> @(49,6)
+net madem6sx7: m6sx7.take -> bm6sx7.fill
+m6sx8 = Assembler<entity=assembling-machine-2,recipe=accumulator> @(52,6)
+bm6sx8 = Chest<entity=storage-chest> @(55,6)
+net madem6sx8: m6sx8.take -> bm6sx8.fill
+port feedJ0: in assembling-machine-1 @(27,-1,e)
+port feedJ1: in inserter @(27,1,e)
+m4nx0 = Assembler<entity=assembling-machine-2,recipe=assembling-machine-2> @(4,-4)
+bm4nx0 = Chest<entity=storage-chest> @(7,-4)
+net madem4nx0: m4nx0.take -> bm4nx0.fill
+m4nx1 = Assembler<entity=assembling-machine-2,recipe=long-handed-inserter> @(10,-4)
+bm4nx1 = Chest<entity=storage-chest> @(13,-4)
+net madem4nx1: m4nx1.take -> bm4nx1.fill
+m4nx2 = Assembler<entity=assembling-machine-2,recipe=fast-inserter> @(16,-4)
+bm4nx2 = Chest<entity=storage-chest> @(19,-4)
+net madem4nx2: m4nx2.take -> bm4nx2.fill, m4nx3.feed
+m4nx3 = Assembler<entity=assembling-machine-2,recipe=bulk-inserter> @(22,-4)
+bm4nx3 = Chest<entity=storage-chest> @(25,-4)
+net madem4nx3: m4nx3.take -> bm4nx3.fill
+m14nx0 = Assembler<entity=assembling-machine-2,recipe=offshore-pump> @(4,-14)
+bm14nx0 = Chest<entity=storage-chest> @(7,-14)
+net madem14nx0: m14nx0.take -> bm14nx0.fill
+m14nx1 = Assembler<entity=assembling-machine-2,recipe=steam-engine> @(10,-14)
+bm14nx1 = Chest<entity=storage-chest> @(13,-14)
+net madem14nx1: m14nx1.take -> bm14nx1.fill
+m14nx2 = Assembler<entity=assembling-machine-2,recipe=steam-turbine> @(16,-14)
+bm14nx2 = Chest<entity=storage-chest> @(19,-14)
+net madem14nx2: m14nx2.take -> bm14nx2.fill
+m14nx3 = Assembler<entity=assembling-machine-2,recipe=gun-turret> @(22,-14)
+bm14nx3 = Chest<entity=storage-chest> @(25,-14)
+net madem14nx3: m14nx3.take -> bm14nx3.fill
+m14nx4 = Assembler<entity=assembling-machine-2,recipe=small-lamp> @(28,-14)
+bm14nx4 = Chest<entity=storage-chest> @(31,-14)
+net madem14nx4: m14nx4.take -> bm14nx4.fill
+m14nx5 = Assembler<entity=assembling-machine-2,recipe=firearm-magazine> @(34,-14)
+bm14nx5 = Chest<entity=storage-chest> @(37,-14)
+net madem14nx5: m14nx5.take -> bm14nx5.fill
+m14nx6 = Assembler<entity=assembling-machine-2,recipe=boiler> @(46,-14)
+bm14nx6 = Chest<entity=storage-chest> @(43,-14)
+net madem14nx6: m14nx6.take -> bm14nx6.fill
+port extram14nx6: in stone-furnace @(51,-14,e)
+port feedK: in transport-belt @(32,-24,e)
+m28nx0 = Assembler<entity=assembling-machine-2,recipe=underground-belt> @(4,-28)
+bm28nx0 = Chest<entity=storage-chest> @(7,-28)
+net madem28nx0: m28nx0.take -> bm28nx0.fill, m28nx1.feed
+m28nx1 = Assembler<entity=assembling-machine-2,recipe=fast-underground-belt> @(10,-28)
+bm28nx1 = Chest<entity=storage-chest> @(13,-28)
+net madem28nx1: m28nx1.take -> bm28nx1.fill
+m28nx2 = Assembler<entity=assembling-machine-2,recipe=splitter> @(16,-28)
+bm28nx2 = Chest<entity=storage-chest> @(19,-28)
+net madem28nx2: m28nx2.take -> bm28nx2.fill, m28nx3.feed
+m28nx3 = Assembler<entity=assembling-machine-2,recipe=fast-splitter> @(22,-28)
+bm28nx3 = Chest<entity=storage-chest> @(25,-28)
+net madem28nx3: m28nx3.take -> bm28nx3.fill
+m28nx4 = Assembler<entity=assembling-machine-2,recipe=fast-transport-belt> @(28,-28)
+bm28nx4 = Chest<entity=storage-chest> @(31,-28)
+net madem28nx4: m28nx4.take -> bm28nx4.fill
+port feedG0: in processing-unit @(57,-43,e)
+port feedG1: in electric-engine-unit @(57,-41,e)
+port launchsteel: in steel-plate @(-2,-41,w)
+port feedH0: in low-density-structure @(57,-35,e)
+port feedH1: in copper-cable @(57,-33,e)
+m38nx0 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(4,-38)
+bm38nx0 = Chest<entity=storage-chest> @(7,-38)
+net madem38nx0: m38nx0.take -> bm38nx0.fill, m38nx1.feed
+m38nx1 = Assembler<entity=assembling-machine-2,recipe=space-platform-starter-pack> @(10,-38)
+bm38nx1 = Chest<entity=storage-chest> @(13,-38)
+net madem38nx1: m38nx1.take -> bm38nx1.fill
+m38nx2 = Assembler<entity=assembling-machine-2,recipe=cargo-landing-pad> @(16,-38)
+bm38nx2 = Chest<entity=storage-chest> @(19,-38)
+net madem38nx2: m38nx2.take -> bm38nx2.fill
+m38nx3 = Assembler<entity=assembling-machine-2,recipe=cargo-bay> @(22,-38)
+bm38nx3 = Chest<entity=storage-chest> @(25,-38)
+net madem38nx3: m38nx3.take -> bm38nx3.fill
+m38nx4 = Assembler<entity=assembling-machine-2,recipe=asteroid-collector> @(28,-38)
+bm38nx4 = Chest<entity=storage-chest> @(31,-38)
+net madem38nx4: m38nx4.take -> bm38nx4.fill
+m38nx5 = Assembler<entity=assembling-machine-2,recipe=crusher> @(34,-38)
+bm38nx5 = Chest<entity=storage-chest> @(37,-38)
+net madem38nx5: m38nx5.take -> bm38nx5.fill
+m38nx6 = Assembler<entity=assembling-machine-2,recipe=thruster> @(40,-38)
+bm38nx6 = Chest<entity=storage-chest> @(43,-38)
+net madem38nx6: m38nx6.take -> bm38nx6.fill
+m38nx7 = Assembler<entity=assembling-machine-2,recipe=rocket-silo> @(52,-38)
+bm38nx7 = Chest<entity=storage-chest> @(49,-38)
+net madem38nx7: m38nx7.take -> bm38nx7.fill
+port extram38nx7: in pipe @(57,-38,e)
+net supply5: extram14nx6 -> m14nx6.feed
+net supply6: extram30sx9 -> m30sx9.feed
+net supply7: extram38nx7 -> m38nx7.feed
+net supply8: feedB0 -> m20sx4.feed, m6sx8.feed, m4nx1.feed, m4nx2.feed, m14nx1.feed, m14nx3.feed, m14nx4.feed, m14nx5.feed, m28nx0.feed, m28nx2.feed
+net supply9: feedB1 -> m20sx2.feed, m20sx3.feed, m20sx4.feed, m20sx5.feed, m4nx0.feed, m4nx1.feed, m4nx3.feed, m14nx0.feed, m14nx1.feed, m14nx2.feed, m14nx3.feed, m28nx1.feed, m28nx3.feed, m28nx4.feed
+net supply10: feedD0 -> m30sx3.feed, m30sx4.feed, m30sx5.feed, m14nx2.feed, m14nx3.feed
+net supply11: feedD1 -> m30sx0.feed, m30sx1.feed, m30sx2.feed, m30sx6.feed, m30sx7.feed, m30sx8.feed, m14nx4.feed
+net supply12: feedE0 -> m30sx5.feed, m30sx9.feed, m14nx0.feed, m14nx1.feed, m14nx2.feed, m14nx6.feed
+net supply13: feedE1 -> m30sx0.feed, m30sx1.feed
+net supply14: feedF0 -> m20sx0.feed, m20sx1.feed
+net supply15: feedF1 -> m20sx5.feed, m38nx2.feed, m38nx7.feed
+net supply16: feedG0 -> m38nx1.feed, m38nx2.feed, m38nx3.feed, m38nx4.feed, m38nx6.feed, m38nx7.feed
+net supply17: feedG1 -> m38nx4.feed, m38nx5.feed, m38nx6.feed, m38nx7.feed
+net supply18: feedH0 -> m38nx3.feed, m38nx4.feed, m38nx5.feed
+net supply19: feedH1 -> m38nx0.feed
+net supply20: feedI0 -> m6sx6.feed, m6sx7.feed
+net supply21: feedI1 -> m6sx8.feed
+net supply22: feedJ0 -> m4nx0.feed
+net supply23: feedJ1 -> m4nx1.feed, m4nx2.feed
+net supply24: feedK -> m28nx0.feed, m28nx2.feed, m28nx4.feed
+net supply25: launchsteel -> m38nx0.feed, m38nx1.feed, m38nx2.feed, m38nx3.feed, m38nx5.feed, m38nx6.feed, m38nx7.feed
+net supply26: millgreen -> m30sx3.feed, m30sx6.feed, m20sx3.feed, m20sx4.feed, m6sx1.feed, m6sx2.feed, m6sx3.feed, m6sx4.feed, m6sx5.feed, m6sx6.feed, m4nx0.feed, m4nx2.feed, m4nx3.feed, m14nx4.feed, m28nx2.feed, m28nx3.feed
+net supply27: millred -> m30sx2.feed, m30sx6.feed, m20sx1.feed, m20sx2.feed, m20sx5.feed, m6sx1.feed, m6sx2.feed, m6sx3.feed, m6sx4.feed, m6sx5.feed, m6sx7.feed, m4nx3.feed
+net supply28: millsteel -> m30sx0.feed, m30sx1.feed, m30sx2.feed, m30sx3.feed, m30sx4.feed, m30sx5.feed, m30sx6.feed, m30sx7.feed, m30sx8.feed, m30sx9.feed, m20sx0.feed, m20sx1.feed, m20sx2.feed, m20sx5.feed, m6sx0.feed, m4nx0.feed

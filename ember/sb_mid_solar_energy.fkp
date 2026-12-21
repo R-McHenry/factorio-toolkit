@@ -1,0 +1,8 @@
+fkp 3 sb_mid_solar_energy
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 322,30 recipe=solar-panel
+e parts/2 storage-chest 325,30
+e parts/3 inserter 324,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+e parts/4 long-handed-inserter 321,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+e parts/5 inserter 322,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'
+e parts/6 fast-inserter 322,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"solar-panel","type":"item"}}'

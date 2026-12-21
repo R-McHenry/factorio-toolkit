@@ -1,0 +1,2235 @@
+fkp 3 sb_midhall
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/314 parts/315
+w 0 copper parts/314 parts/316
+w 0 copper parts/314 parts/521
+w 0 copper parts/316 parts/317
+w 0 copper parts/316 parts/318
+w 0 copper parts/317 parts/319
+w 0 copper parts/319 parts/320
+w 0 copper parts/319 parts/321
+w 0 copper parts/320 parts/322
+w 0 copper parts/322 parts/323
+w 0 copper parts/322 parts/324
+w 0 copper parts/323 parts/325
+w 0 copper parts/325 parts/326
+w 0 copper parts/325 parts/327
+w 0 copper parts/326 parts/328
+w 0 copper parts/328 parts/329
+w 0 copper parts/328 parts/330
+w 0 copper parts/329 parts/331
+w 0 copper parts/331 parts/332
+w 0 copper parts/331 parts/333
+w 0 copper parts/332 parts/334
+w 0 copper parts/334 parts/335
+w 0 copper parts/334 parts/336
+w 0 copper parts/335 parts/337
+w 0 copper parts/337 parts/338
+w 0 copper parts/337 parts/339
+w 0 copper parts/338 parts/340
+w 0 copper parts/340 parts/341
+w 0 copper parts/341 parts/342
+w 0 copper parts/342 parts/343
+w 0 copper parts/342 parts/344
+w 0 copper parts/520 parts/521
+w 0 copper parts/520 parts/522
+w 0 copper parts/520 parts/1951
+w 0 copper parts/522 parts/523
+w 0 copper parts/522 parts/524
+w 0 copper parts/523 parts/525
+w 0 copper parts/525 parts/526
+w 0 copper parts/525 parts/527
+w 0 copper parts/526 parts/528
+w 0 copper parts/528 parts/529
+w 0 copper parts/528 parts/530
+w 0 copper parts/529 parts/531
+w 0 copper parts/531 parts/532
+w 0 copper parts/531 parts/533
+w 0 copper parts/532 parts/534
+w 0 copper parts/534 parts/535
+w 0 copper parts/534 parts/536
+w 0 copper parts/535 parts/537
+w 0 copper parts/785 parts/786
+w 0 copper parts/785 parts/787
+w 0 copper parts/785 parts/940
+w 0 copper parts/786 parts/1951
+w 0 copper parts/787 parts/788
+w 0 copper parts/787 parts/789
+w 0 copper parts/788 parts/790
+w 0 copper parts/790 parts/791
+w 0 copper parts/790 parts/792
+w 0 copper parts/791 parts/793
+w 0 copper parts/793 parts/794
+w 0 copper parts/793 parts/795
+w 0 copper parts/794 parts/796
+w 0 copper parts/796 parts/797
+w 0 copper parts/796 parts/798
+w 0 copper parts/797 parts/799
+w 0 copper parts/798 parts/1952
+w 0 copper parts/799 parts/800
+w 0 copper parts/799 parts/801
+w 0 copper parts/800 parts/802
+w 0 copper parts/802 parts/803
+w 0 copper parts/802 parts/804
+w 0 copper parts/803 parts/805
+w 0 copper parts/805 parts/806
+w 0 copper parts/805 parts/807
+w 0 copper parts/806 parts/808
+w 0 copper parts/807 parts/1953
+w 0 copper parts/808 parts/809
+w 0 copper parts/808 parts/810
+w 0 copper parts/809 parts/811
+w 0 copper parts/939 parts/940
+w 0 copper parts/939 parts/941
+w 0 copper parts/939 parts/1168
+w 0 copper parts/941 parts/942
+w 0 copper parts/941 parts/943
+w 0 copper parts/942 parts/944
+w 0 copper parts/944 parts/945
+w 0 copper parts/944 parts/946
+w 0 copper parts/945 parts/947
+w 0 copper parts/947 parts/948
+w 0 copper parts/947 parts/949
+w 0 copper parts/948 parts/950
+w 0 copper parts/1167 parts/1168
+w 0 copper parts/1167 parts/1169
+w 0 copper parts/1167 parts/1958
+w 0 copper parts/1169 parts/1170
+w 0 copper parts/1169 parts/1171
+w 0 copper parts/1170 parts/1172
+w 0 copper parts/1172 parts/1173
+w 0 copper parts/1172 parts/1174
+w 0 copper parts/1173 parts/1175
+w 0 copper parts/1175 parts/1176
+w 0 copper parts/1175 parts/1177
+w 0 copper parts/1176 parts/1178
+w 0 copper parts/1178 parts/1179
+w 0 copper parts/1178 parts/1180
+w 0 copper parts/1179 parts/1181
+w 0 copper parts/1181 parts/1182
+w 0 copper parts/1181 parts/1183
+w 0 copper parts/1182 parts/1184
+w 0 copper parts/1184 parts/1185
+w 0 copper parts/1185 parts/1186
+w 0 copper parts/1186 parts/1187
+w 0 copper parts/1186 parts/1188
+w 0 copper parts/1186 parts/1960
+w 0 copper parts/1331 parts/1332
+w 0 copper parts/1331 parts/1333
+w 0 copper parts/1331 parts/1574
+w 0 copper parts/1332 parts/1958
+w 0 copper parts/1333 parts/1334
+w 0 copper parts/1333 parts/1335
+w 0 copper parts/1334 parts/1336
+w 0 copper parts/1336 parts/1337
+w 0 copper parts/1336 parts/1338
+w 0 copper parts/1337 parts/1339
+w 0 copper parts/1339 parts/1340
+w 0 copper parts/1339 parts/1341
+w 0 copper parts/1340 parts/1342
+w 0 copper parts/1342 parts/1343
+w 0 copper parts/1342 parts/1344
+w 0 copper parts/1343 parts/1345
+w 0 copper parts/1344 parts/1959
+w 0 copper parts/1573 parts/1574
+w 0 copper parts/1573 parts/1575
+w 0 copper parts/1575 parts/1576
+w 0 copper parts/1575 parts/1577
+w 0 copper parts/1576 parts/1578
+w 0 copper parts/1578 parts/1579
+w 0 copper parts/1578 parts/1580
+w 0 copper parts/1579 parts/1581
+w 0 copper parts/1581 parts/1582
+w 0 copper parts/1581 parts/1583
+w 0 copper parts/1582 parts/1584
+w 0 copper parts/1584 parts/1585
+w 0 copper parts/1584 parts/1586
+w 0 copper parts/1585 parts/1587
+w 0 copper parts/1587 parts/1588
+w 0 copper parts/1587 parts/1589
+w 0 copper parts/1588 parts/1590
+w 0 copper parts/1590 parts/1591
+w 0 copper parts/1590 parts/1592
+w 0 copper parts/1591 parts/1593
+w 0 copper parts/1593 parts/1594
+w 0 copper parts/1594 parts/1595
+w 0 copper parts/1595 parts/1596
+w 0 copper parts/1596 parts/1946
+w 0 copper parts/1597 parts/1946
+w 0 copper parts/1948 parts/1951
+w 0 copper parts/1950 parts/1953
+w 0 copper parts/1951 parts/1967
+w 0 copper parts/1955 parts/1958
+w 0 copper parts/1957 parts/1960
+w 0 copper parts/1961 parts/1962
+w 0 copper parts/1961 parts/1972
+w 0 copper parts/1962 parts/1963
+w 0 copper parts/1963 parts/1964
+w 0 copper parts/1964 parts/1965
+w 0 copper parts/1965 parts/1966
+w 0 copper parts/1966 parts/1967
+w 0 copper parts/1968 parts/1969
+w 0 copper parts/1969 parts/1970
+w 0 copper parts/1970 parts/1971
+w 0 copper parts/1971 parts/1972
+e parts/1 transport-belt 278,36
+e parts/2 transport-belt 278,37
+e parts/3 transport-belt 281,37
+e parts/4 transport-belt 281,36 E
+e parts/5 transport-belt 283,37
+e parts/6 transport-belt 283,36 W
+e parts/7 transport-belt 282,36
+e parts/8 transport-belt 286,36
+e parts/9 transport-belt 289,37
+e parts/10 transport-belt 289,36 E
+e parts/11 transport-belt 291,37
+e parts/12 transport-belt 291,36 W
+e parts/13 transport-belt 290,36
+e parts/14 transport-belt 293,37
+e parts/15 transport-belt 293,36 E
+e parts/16 transport-belt 295,37
+e parts/17 transport-belt 295,36 W
+e parts/18 transport-belt 294,36
+e parts/19 transport-belt 297,37
+e parts/20 transport-belt 297,36 E
+e parts/21 transport-belt 299,37
+e parts/22 transport-belt 299,36 W
+e parts/23 transport-belt 298,36
+e parts/24 transport-belt 291,26 E
+e parts/25 transport-belt 292,26 E
+e parts/26 underground-belt 293,26 E ug=in
+e parts/27 underground-belt 296,26 E ug=out
+e parts/28 underground-belt 297,26 E ug=in
+e parts/29 underground-belt 300,26 E ug=out
+e parts/30 transport-belt 301,26 E
+e parts/31 transport-belt 302,26 E
+e parts/32 transport-belt 303,26 E
+e parts/33 transport-belt 304,26 E
+e parts/34 transport-belt 305,26 E
+e parts/35 transport-belt 306,26 E
+e parts/36 transport-belt 307,26 E
+e parts/37 transport-belt 308,26 E
+e parts/38 transport-belt 309,26 E
+e parts/39 transport-belt 310,26 E
+e parts/40 transport-belt 311,26 E
+e parts/41 transport-belt 312,26 E
+e parts/42 transport-belt 313,26 E
+e parts/43 transport-belt 314,26 E
+e parts/44 transport-belt 315,26 E
+e parts/45 transport-belt 316,26 E
+e parts/46 transport-belt 317,26 E
+e parts/47 transport-belt 318,26 E
+e parts/48 transport-belt 319,26 E
+e parts/49 transport-belt 320,26 E
+e parts/50 transport-belt 321,26 E
+e parts/51 transport-belt 322,26 E
+e parts/52 transport-belt 323,26 E
+e parts/53 transport-belt 324,26 E
+e parts/54 transport-belt 325,26 E
+e parts/55 transport-belt 326,26 E
+e parts/56 transport-belt 327,26 E
+e parts/57 transport-belt 328,26 E
+e parts/58 transport-belt 329,26 E
+e parts/59 transport-belt 330,26 E
+e parts/60 transport-belt 331,26 E
+e parts/61 transport-belt 332,26 E
+e parts/62 transport-belt 333,26 E
+e parts/63 transport-belt 334,26 E
+e parts/64 transport-belt 335,26 E
+e parts/65 transport-belt 336,26 E
+e parts/66 transport-belt 337,26 E
+e parts/67 transport-belt 338,26 E
+e parts/68 transport-belt 339,26 E
+e parts/69 transport-belt 340,26 E
+e parts/70 transport-belt 341,26 E
+e parts/71 transport-belt 342,26 E
+e parts/72 transport-belt 343,26 E
+e parts/73 transport-belt 344,26 E
+e parts/74 transport-belt 345,26 E
+e parts/75 transport-belt 346,26 E
+e parts/76 transport-belt 347,26 E
+e parts/77 transport-belt 348,26 E
+e parts/78 transport-belt 349,26 E
+e parts/79 transport-belt 350,26 E
+e parts/80 transport-belt 351,26 E
+e parts/81 transport-belt 352,26 E
+e parts/82 transport-belt 353,26 E
+e parts/83 transport-belt 354,26 E
+e parts/84 transport-belt 355,26 E
+e parts/85 transport-belt 356,26 E
+e parts/86 transport-belt 357,26 E
+e parts/87 transport-belt 358,26 E
+e parts/88 transport-belt 359,26 E
+e parts/89 transport-belt 360,26 E
+e parts/90 transport-belt 361,26 E
+e parts/91 transport-belt 362,26 E
+e parts/92 transport-belt 363,26 E
+e parts/93 transport-belt 364,26 E
+e parts/94 transport-belt 365,26 E
+e parts/95 transport-belt 279,27 E
+e parts/96 transport-belt 280,27 E
+e parts/97 underground-belt 281,27 E ug=in
+e parts/98 underground-belt 284,27 E ug=out
+e parts/99 underground-belt 285,27 E ug=in
+e parts/100 underground-belt 288,27 E ug=out
+e parts/101 underground-belt 289,27 E ug=in
+e parts/102 underground-belt 292,27 E ug=out
+e parts/103 underground-belt 293,27 E ug=in
+e parts/104 underground-belt 296,27 E ug=out
+e parts/105 underground-belt 297,27 E ug=in
+e parts/106 underground-belt 300,27 E ug=out
+e parts/107 transport-belt 301,27 E
+e parts/108 transport-belt 302,27 E
+e parts/109 transport-belt 303,27 E
+e parts/110 transport-belt 304,27 E
+e parts/111 transport-belt 305,27 E
+e parts/112 transport-belt 306,27 E
+e parts/113 transport-belt 307,27 E
+e parts/114 transport-belt 308,27 E
+e parts/115 transport-belt 309,27 E
+e parts/116 transport-belt 310,27 E
+e parts/117 transport-belt 311,27 E
+e parts/118 transport-belt 312,27 E
+e parts/119 transport-belt 313,27 E
+e parts/120 transport-belt 314,27 E
+e parts/121 transport-belt 315,27 E
+e parts/122 transport-belt 316,27 E
+e parts/123 transport-belt 317,27 E
+e parts/124 transport-belt 318,27 E
+e parts/125 transport-belt 319,27 E
+e parts/126 transport-belt 320,27 E
+e parts/127 transport-belt 321,27 E
+e parts/128 transport-belt 322,27 E
+e parts/129 transport-belt 323,27 E
+e parts/130 transport-belt 324,27 E
+e parts/131 transport-belt 325,27 E
+e parts/132 transport-belt 326,27 E
+e parts/133 transport-belt 327,27 E
+e parts/134 transport-belt 328,27 E
+e parts/135 transport-belt 329,27 E
+e parts/136 transport-belt 330,27 E
+e parts/137 transport-belt 331,27 E
+e parts/138 transport-belt 332,27 E
+e parts/139 transport-belt 333,27 E
+e parts/140 transport-belt 334,27 E
+e parts/141 transport-belt 335,27 E
+e parts/142 transport-belt 336,27 E
+e parts/143 transport-belt 337,27 E
+e parts/144 transport-belt 338,27 E
+e parts/145 transport-belt 339,27 E
+e parts/146 transport-belt 340,27 E
+e parts/147 transport-belt 341,27 E
+e parts/148 transport-belt 342,27 E
+e parts/149 transport-belt 343,27 E
+e parts/150 transport-belt 344,27 E
+e parts/151 transport-belt 345,27 E
+e parts/152 transport-belt 346,27 E
+e parts/153 transport-belt 347,27 E
+e parts/154 transport-belt 348,27 E
+e parts/155 transport-belt 349,27 E
+e parts/156 transport-belt 350,27 E
+e parts/157 transport-belt 351,27 E
+e parts/158 transport-belt 352,27 E
+e parts/159 transport-belt 353,27 E
+e parts/160 transport-belt 354,27 E
+e parts/161 transport-belt 355,27 E
+e parts/162 transport-belt 356,27 E
+e parts/163 transport-belt 357,27 E
+e parts/164 transport-belt 358,27 E
+e parts/165 transport-belt 359,27 E
+e parts/166 transport-belt 360,27 E
+e parts/167 transport-belt 361,27 E
+e parts/168 transport-belt 362,27 E
+e parts/169 transport-belt 363,27 E
+e parts/170 transport-belt 364,27 E
+e parts/171 transport-belt 365,27 E
+e parts/172 transport-belt 287,33 E
+e parts/173 transport-belt 288,33 E
+e parts/174 underground-belt 289,33 E ug=in
+e parts/175 underground-belt 292,33 E ug=out
+e parts/176 underground-belt 293,33 E ug=in
+e parts/177 underground-belt 296,33 E ug=out
+e parts/178 underground-belt 297,33 E ug=in
+e parts/179 underground-belt 300,33 E ug=out
+e parts/180 transport-belt 301,33 E
+e parts/181 transport-belt 302,33 E
+e parts/182 transport-belt 303,33 E
+e parts/183 transport-belt 304,33 E
+e parts/184 transport-belt 305,33 E
+e parts/185 transport-belt 306,33 E
+e parts/186 transport-belt 307,33 E
+e parts/187 transport-belt 308,33 E
+e parts/188 transport-belt 309,33 E
+e parts/189 transport-belt 310,33 E
+e parts/190 transport-belt 311,33 E
+e parts/191 transport-belt 312,33 E
+e parts/192 transport-belt 313,33 E
+e parts/193 transport-belt 314,33 E
+e parts/194 transport-belt 315,33 E
+e parts/195 transport-belt 316,33 E
+e parts/196 transport-belt 317,33 E
+e parts/197 transport-belt 318,33 E
+e parts/198 transport-belt 319,33 E
+e parts/199 transport-belt 320,33 E
+e parts/200 transport-belt 321,33 E
+e parts/201 transport-belt 322,33 E
+e parts/202 transport-belt 323,33 E
+e parts/203 transport-belt 324,33 E
+e parts/204 transport-belt 325,33 E
+e parts/205 transport-belt 326,33 E
+e parts/206 transport-belt 327,33 E
+e parts/207 transport-belt 328,33 E
+e parts/208 transport-belt 329,33 E
+e parts/209 transport-belt 330,33 E
+e parts/210 transport-belt 331,33 E
+e parts/211 transport-belt 332,33 E
+e parts/212 transport-belt 333,33 E
+e parts/213 transport-belt 334,33 E
+e parts/214 transport-belt 335,33 E
+e parts/215 transport-belt 336,33 E
+e parts/216 transport-belt 337,33 E
+e parts/217 transport-belt 338,33 E
+e parts/218 transport-belt 339,33 E
+e parts/219 transport-belt 340,33 E
+e parts/220 transport-belt 341,33 E
+e parts/221 transport-belt 342,33 E
+e parts/222 transport-belt 343,33 E
+e parts/223 transport-belt 344,33 E
+e parts/224 transport-belt 345,33 E
+e parts/225 transport-belt 346,33 E
+e parts/226 transport-belt 347,33 E
+e parts/227 transport-belt 348,33 E
+e parts/228 transport-belt 349,33 E
+e parts/229 transport-belt 350,33 E
+e parts/230 transport-belt 351,33 E
+e parts/231 transport-belt 352,33 E
+e parts/232 transport-belt 353,33 E
+e parts/233 transport-belt 354,33 E
+e parts/234 transport-belt 355,33 E
+e parts/235 transport-belt 356,33 E
+e parts/236 transport-belt 357,33 E
+e parts/237 transport-belt 358,33 E
+e parts/238 transport-belt 359,33 E
+e parts/239 transport-belt 360,33 E
+e parts/240 transport-belt 361,33 E
+e parts/241 transport-belt 362,33 E
+e parts/242 transport-belt 363,33 E
+e parts/243 transport-belt 364,33 E
+e parts/244 transport-belt 365,33 E
+e parts/245 transport-belt 295,34 E
+e parts/246 transport-belt 296,34 E
+e parts/247 underground-belt 297,34 E ug=in
+e parts/248 underground-belt 300,34 E ug=out
+e parts/249 transport-belt 301,34 E
+e parts/250 transport-belt 302,34 E
+e parts/251 transport-belt 303,34 E
+e parts/252 transport-belt 304,34 E
+e parts/253 transport-belt 305,34 E
+e parts/254 transport-belt 306,34 E
+e parts/255 transport-belt 307,34 E
+e parts/256 transport-belt 308,34 E
+e parts/257 transport-belt 309,34 E
+e parts/258 transport-belt 310,34 E
+e parts/259 transport-belt 311,34 E
+e parts/260 transport-belt 312,34 E
+e parts/261 transport-belt 313,34 E
+e parts/262 transport-belt 314,34 E
+e parts/263 transport-belt 315,34 E
+e parts/264 transport-belt 316,34 E
+e parts/265 transport-belt 317,34 E
+e parts/266 transport-belt 318,34 E
+e parts/267 transport-belt 319,34 E
+e parts/268 transport-belt 320,34 E
+e parts/269 transport-belt 321,34 E
+e parts/270 transport-belt 322,34 E
+e parts/271 transport-belt 323,34 E
+e parts/272 transport-belt 324,34 E
+e parts/273 transport-belt 325,34 E
+e parts/274 transport-belt 326,34 E
+e parts/275 transport-belt 327,34 E
+e parts/276 transport-belt 328,34 E
+e parts/277 transport-belt 329,34 E
+e parts/278 transport-belt 330,34 E
+e parts/279 transport-belt 331,34 E
+e parts/280 transport-belt 332,34 E
+e parts/281 transport-belt 333,34 E
+e parts/282 transport-belt 334,34 E
+e parts/283 transport-belt 335,34 E
+e parts/284 transport-belt 336,34 E
+e parts/285 transport-belt 337,34 E
+e parts/286 transport-belt 338,34 E
+e parts/287 transport-belt 339,34 E
+e parts/288 transport-belt 340,34 E
+e parts/289 transport-belt 341,34 E
+e parts/290 transport-belt 342,34 E
+e parts/291 transport-belt 343,34 E
+e parts/292 transport-belt 344,34 E
+e parts/293 transport-belt 345,34 E
+e parts/294 transport-belt 346,34 E
+e parts/295 transport-belt 347,34 E
+e parts/296 transport-belt 348,34 E
+e parts/297 transport-belt 349,34 E
+e parts/298 transport-belt 350,34 E
+e parts/299 transport-belt 351,34 E
+e parts/300 transport-belt 352,34 E
+e parts/301 transport-belt 353,34 E
+e parts/302 transport-belt 354,34 E
+e parts/303 transport-belt 355,34 E
+e parts/304 transport-belt 356,34 E
+e parts/305 transport-belt 357,34 E
+e parts/306 transport-belt 358,34 E
+e parts/307 transport-belt 359,34 E
+e parts/308 transport-belt 360,34 E
+e parts/309 transport-belt 361,34 E
+e parts/310 transport-belt 362,34 E
+e parts/311 transport-belt 363,34 E
+e parts/312 transport-belt 364,34 E
+e parts/313 transport-belt 365,34 E
+e parts/314 small-electric-pole 302,28
+e parts/315 small-electric-pole 302,32
+e parts/316 small-electric-pole 306,29
+e parts/317 small-electric-pole 308,28
+e parts/318 small-electric-pole 308,32
+e parts/319 small-electric-pole 312,29
+e parts/320 small-electric-pole 314,28
+e parts/321 small-electric-pole 314,32
+e parts/322 small-electric-pole 318,29
+e parts/323 small-electric-pole 320,28
+e parts/324 small-electric-pole 320,32
+e parts/325 small-electric-pole 324,29
+e parts/326 small-electric-pole 326,28
+e parts/327 small-electric-pole 326,32
+e parts/328 small-electric-pole 330,29
+e parts/329 small-electric-pole 332,28
+e parts/330 small-electric-pole 332,32
+e parts/331 small-electric-pole 336,29
+e parts/332 small-electric-pole 338,28
+e parts/333 small-electric-pole 338,32
+e parts/334 small-electric-pole 342,29
+e parts/335 small-electric-pole 344,28
+e parts/336 small-electric-pole 344,32
+e parts/337 small-electric-pole 348,29
+e parts/338 small-electric-pole 350,28
+e parts/339 small-electric-pole 350,32
+e parts/340 small-electric-pole 354,29
+e parts/341 small-electric-pole 358,30
+e parts/342 small-electric-pole 362,28
+e parts/343 small-electric-pole 362,32
+e parts/344 small-electric-pole 366,29
+e parts/345 transport-belt 367,30 W
+e parts/346 transport-belt 368,30 W
+e parts/347 transport-belt 369,30 W
+e parts/348 transport-belt 283,16 E
+e parts/349 transport-belt 284,16 E
+e parts/350 underground-belt 285,16 E ug=in
+e parts/351 underground-belt 288,16 E ug=out
+e parts/352 underground-belt 289,16 E ug=in
+e parts/353 underground-belt 292,16 E ug=out
+e parts/354 underground-belt 293,16 E ug=in
+e parts/355 underground-belt 296,16 E ug=out
+e parts/356 underground-belt 297,16 E ug=in
+e parts/357 underground-belt 300,16 E ug=out
+e parts/358 transport-belt 301,16 E
+e parts/359 transport-belt 302,16 E
+e parts/360 transport-belt 303,16 E
+e parts/361 transport-belt 304,16 E
+e parts/362 transport-belt 305,16 E
+e parts/363 transport-belt 306,16 E
+e parts/364 transport-belt 307,16 E
+e parts/365 transport-belt 308,16 E
+e parts/366 transport-belt 309,16 E
+e parts/367 transport-belt 310,16 E
+e parts/368 transport-belt 311,16 E
+e parts/369 transport-belt 312,16 E
+e parts/370 transport-belt 313,16 E
+e parts/371 transport-belt 314,16 E
+e parts/372 transport-belt 315,16 E
+e parts/373 transport-belt 316,16 E
+e parts/374 transport-belt 317,16 E
+e parts/375 transport-belt 318,16 E
+e parts/376 transport-belt 319,16 E
+e parts/377 transport-belt 320,16 E
+e parts/378 transport-belt 321,16 E
+e parts/379 transport-belt 322,16 E
+e parts/380 transport-belt 323,16 E
+e parts/381 transport-belt 324,16 E
+e parts/382 transport-belt 325,16 E
+e parts/383 transport-belt 326,16 E
+e parts/384 transport-belt 327,16 E
+e parts/385 transport-belt 328,16 E
+e parts/386 transport-belt 329,16 E
+e parts/387 transport-belt 330,16 E
+e parts/388 transport-belt 331,16 E
+e parts/389 transport-belt 332,16 E
+e parts/390 transport-belt 333,16 E
+e parts/391 transport-belt 334,16 E
+e parts/392 transport-belt 335,16 E
+e parts/393 transport-belt 287,17 E
+e parts/394 transport-belt 288,17 E
+e parts/395 underground-belt 289,17 E ug=in
+e parts/396 underground-belt 292,17 E ug=out
+e parts/397 underground-belt 293,17 E ug=in
+e parts/398 underground-belt 296,17 E ug=out
+e parts/399 underground-belt 297,17 E ug=in
+e parts/400 underground-belt 300,17 E ug=out
+e parts/401 transport-belt 301,17 E
+e parts/402 transport-belt 302,17 E
+e parts/403 transport-belt 303,17 E
+e parts/404 transport-belt 304,17 E
+e parts/405 transport-belt 305,17 E
+e parts/406 transport-belt 306,17 E
+e parts/407 transport-belt 307,17 E
+e parts/408 transport-belt 308,17 E
+e parts/409 transport-belt 309,17 E
+e parts/410 transport-belt 310,17 E
+e parts/411 transport-belt 311,17 E
+e parts/412 transport-belt 312,17 E
+e parts/413 transport-belt 313,17 E
+e parts/414 transport-belt 314,17 E
+e parts/415 transport-belt 315,17 E
+e parts/416 transport-belt 316,17 E
+e parts/417 transport-belt 317,17 E
+e parts/418 transport-belt 318,17 E
+e parts/419 transport-belt 319,17 E
+e parts/420 transport-belt 320,17 E
+e parts/421 transport-belt 321,17 E
+e parts/422 transport-belt 322,17 E
+e parts/423 transport-belt 323,17 E
+e parts/424 transport-belt 324,17 E
+e parts/425 transport-belt 325,17 E
+e parts/426 transport-belt 326,17 E
+e parts/427 transport-belt 327,17 E
+e parts/428 transport-belt 328,17 E
+e parts/429 transport-belt 329,17 E
+e parts/430 transport-belt 330,17 E
+e parts/431 transport-belt 331,17 E
+e parts/432 transport-belt 332,17 E
+e parts/433 transport-belt 333,17 E
+e parts/434 transport-belt 334,17 E
+e parts/435 transport-belt 335,17 E
+e parts/436 transport-belt 279,23 E
+e parts/437 transport-belt 280,23 E
+e parts/438 underground-belt 281,23 E ug=in
+e parts/439 underground-belt 284,23 E ug=out
+e parts/440 underground-belt 285,23 E ug=in
+e parts/441 underground-belt 288,23 E ug=out
+e parts/442 underground-belt 289,23 E ug=in
+e parts/443 underground-belt 292,23 E ug=out
+e parts/444 underground-belt 293,23 E ug=in
+e parts/445 underground-belt 296,23 E ug=out
+e parts/446 underground-belt 297,23 E ug=in
+e parts/447 underground-belt 300,23 E ug=out
+e parts/448 transport-belt 301,23 E
+e parts/449 transport-belt 302,23 E
+e parts/450 transport-belt 303,23 E
+e parts/451 transport-belt 304,23 E
+e parts/452 transport-belt 305,23 E
+e parts/453 transport-belt 306,23 E
+e parts/454 transport-belt 307,23 E
+e parts/455 transport-belt 308,23 E
+e parts/456 transport-belt 309,23 E
+e parts/457 transport-belt 310,23 E
+e parts/458 transport-belt 311,23 E
+e parts/459 transport-belt 312,23 E
+e parts/460 transport-belt 313,23 E
+e parts/461 transport-belt 314,23 E
+e parts/462 transport-belt 315,23 E
+e parts/463 transport-belt 316,23 E
+e parts/464 transport-belt 317,23 E
+e parts/465 transport-belt 318,23 E
+e parts/466 transport-belt 319,23 E
+e parts/467 transport-belt 320,23 E
+e parts/468 transport-belt 321,23 E
+e parts/469 transport-belt 322,23 E
+e parts/470 transport-belt 323,23 E
+e parts/471 transport-belt 324,23 E
+e parts/472 transport-belt 325,23 E
+e parts/473 transport-belt 326,23 E
+e parts/474 transport-belt 327,23 E
+e parts/475 transport-belt 328,23 E
+e parts/476 transport-belt 329,23 E
+e parts/477 transport-belt 330,23 E
+e parts/478 transport-belt 331,23 E
+e parts/479 transport-belt 332,23 E
+e parts/480 transport-belt 333,23 E
+e parts/481 transport-belt 334,23 E
+e parts/482 transport-belt 335,23 E
+e parts/483 transport-belt 299,24 E
+e parts/484 transport-belt 300,24 E
+e parts/485 transport-belt 301,24 E
+e parts/486 transport-belt 302,24 E
+e parts/487 transport-belt 303,24 E
+e parts/488 transport-belt 304,24 E
+e parts/489 transport-belt 305,24 E
+e parts/490 transport-belt 306,24 E
+e parts/491 transport-belt 307,24 E
+e parts/492 transport-belt 308,24 E
+e parts/493 transport-belt 309,24 E
+e parts/494 transport-belt 310,24 E
+e parts/495 transport-belt 311,24 E
+e parts/496 transport-belt 312,24 E
+e parts/497 transport-belt 313,24 E
+e parts/498 transport-belt 314,24 E
+e parts/499 transport-belt 315,24 E
+e parts/500 transport-belt 316,24 E
+e parts/501 transport-belt 317,24 E
+e parts/502 transport-belt 318,24 E
+e parts/503 transport-belt 319,24 E
+e parts/504 transport-belt 320,24 E
+e parts/505 transport-belt 321,24 E
+e parts/506 transport-belt 322,24 E
+e parts/507 transport-belt 323,24 E
+e parts/508 transport-belt 324,24 E
+e parts/509 transport-belt 325,24 E
+e parts/510 transport-belt 326,24 E
+e parts/511 transport-belt 327,24 E
+e parts/512 transport-belt 328,24 E
+e parts/513 transport-belt 329,24 E
+e parts/514 transport-belt 330,24 E
+e parts/515 transport-belt 331,24 E
+e parts/516 transport-belt 332,24 E
+e parts/517 transport-belt 333,24 E
+e parts/518 transport-belt 334,24 E
+e parts/519 transport-belt 335,24 E
+e parts/520 small-electric-pole 302,18
+e parts/521 small-electric-pole 302,22
+e parts/522 small-electric-pole 306,19
+e parts/523 small-electric-pole 308,18
+e parts/524 small-electric-pole 308,22
+e parts/525 small-electric-pole 312,19
+e parts/526 small-electric-pole 314,18
+e parts/527 small-electric-pole 314,22
+e parts/528 small-electric-pole 318,19
+e parts/529 small-electric-pole 320,18
+e parts/530 small-electric-pole 320,22
+e parts/531 small-electric-pole 324,19
+e parts/532 small-electric-pole 326,18
+e parts/533 small-electric-pole 326,22
+e parts/534 small-electric-pole 330,19
+e parts/535 small-electric-pole 332,18
+e parts/536 small-electric-pole 332,22
+e parts/537 small-electric-pole 336,19
+e parts/538 transport-belt 283,2 E
+e parts/539 transport-belt 284,2 E
+e parts/540 underground-belt 285,2 E ug=in
+e parts/541 underground-belt 288,2 E ug=out
+e parts/542 underground-belt 289,2 E ug=in
+e parts/543 underground-belt 292,2 E ug=out
+e parts/544 underground-belt 293,2 E ug=in
+e parts/545 underground-belt 296,2 E ug=out
+e parts/546 underground-belt 297,2 E ug=in
+e parts/547 underground-belt 300,2 E ug=out
+e parts/548 transport-belt 301,2 E
+e parts/549 transport-belt 302,2 E
+e parts/550 transport-belt 303,2 E
+e parts/551 transport-belt 304,2 E
+e parts/552 transport-belt 305,2 E
+e parts/553 transport-belt 306,2 E
+e parts/554 transport-belt 307,2 E
+e parts/555 transport-belt 308,2 E
+e parts/556 transport-belt 309,2 E
+e parts/557 transport-belt 310,2 E
+e parts/558 transport-belt 311,2 E
+e parts/559 transport-belt 312,2 E
+e parts/560 transport-belt 313,2 E
+e parts/561 transport-belt 314,2 E
+e parts/562 transport-belt 315,2 E
+e parts/563 transport-belt 316,2 E
+e parts/564 transport-belt 317,2 E
+e parts/565 transport-belt 318,2 E
+e parts/566 transport-belt 319,2 E
+e parts/567 transport-belt 320,2 E
+e parts/568 transport-belt 321,2 E
+e parts/569 transport-belt 322,2 E
+e parts/570 transport-belt 323,2 E
+e parts/571 transport-belt 324,2 E
+e parts/572 transport-belt 325,2 E
+e parts/573 transport-belt 326,2 E
+e parts/574 transport-belt 327,2 E
+e parts/575 transport-belt 328,2 E
+e parts/576 transport-belt 329,2 E
+e parts/577 transport-belt 330,2 E
+e parts/578 transport-belt 331,2 E
+e parts/579 transport-belt 332,2 E
+e parts/580 transport-belt 333,2 E
+e parts/581 transport-belt 334,2 E
+e parts/582 transport-belt 335,2 E
+e parts/583 transport-belt 336,2 E
+e parts/584 transport-belt 337,2 E
+e parts/585 transport-belt 338,2 E
+e parts/586 transport-belt 339,2 E
+e parts/587 transport-belt 340,2 E
+e parts/588 transport-belt 341,2 E
+e parts/589 transport-belt 342,2 E
+e parts/590 transport-belt 343,2 E
+e parts/591 transport-belt 344,2 E
+e parts/592 transport-belt 345,2 E
+e parts/593 transport-belt 346,2 E
+e parts/594 transport-belt 347,2 E
+e parts/595 transport-belt 348,2 E
+e parts/596 transport-belt 349,2 E
+e parts/597 transport-belt 350,2 E
+e parts/598 transport-belt 351,2 E
+e parts/599 transport-belt 352,2 E
+e parts/600 transport-belt 353,2 E
+e parts/601 transport-belt 279,3 E
+e parts/602 transport-belt 280,3 E
+e parts/603 underground-belt 281,3 E ug=in
+e parts/604 underground-belt 284,3 E ug=out
+e parts/605 underground-belt 285,3 E ug=in
+e parts/606 underground-belt 288,3 E ug=out
+e parts/607 underground-belt 289,3 E ug=in
+e parts/608 underground-belt 292,3 E ug=out
+e parts/609 underground-belt 293,3 E ug=in
+e parts/610 underground-belt 296,3 E ug=out
+e parts/611 underground-belt 297,3 E ug=in
+e parts/612 underground-belt 300,3 E ug=out
+e parts/613 transport-belt 301,3 E
+e parts/614 transport-belt 302,3 E
+e parts/615 transport-belt 303,3 E
+e parts/616 transport-belt 304,3 E
+e parts/617 transport-belt 305,3 E
+e parts/618 transport-belt 306,3 E
+e parts/619 transport-belt 307,3 E
+e parts/620 transport-belt 308,3 E
+e parts/621 transport-belt 309,3 E
+e parts/622 transport-belt 310,3 E
+e parts/623 transport-belt 311,3 E
+e parts/624 transport-belt 312,3 E
+e parts/625 transport-belt 313,3 E
+e parts/626 transport-belt 314,3 E
+e parts/627 transport-belt 315,3 E
+e parts/628 transport-belt 316,3 E
+e parts/629 transport-belt 317,3 E
+e parts/630 transport-belt 318,3 E
+e parts/631 transport-belt 319,3 E
+e parts/632 transport-belt 320,3 E
+e parts/633 transport-belt 321,3 E
+e parts/634 transport-belt 322,3 E
+e parts/635 transport-belt 323,3 E
+e parts/636 transport-belt 324,3 E
+e parts/637 transport-belt 325,3 E
+e parts/638 transport-belt 326,3 E
+e parts/639 transport-belt 327,3 E
+e parts/640 transport-belt 328,3 E
+e parts/641 transport-belt 329,3 E
+e parts/642 transport-belt 330,3 E
+e parts/643 transport-belt 331,3 E
+e parts/644 transport-belt 332,3 E
+e parts/645 transport-belt 333,3 E
+e parts/646 transport-belt 334,3 E
+e parts/647 transport-belt 335,3 E
+e parts/648 transport-belt 336,3 E
+e parts/649 transport-belt 337,3 E
+e parts/650 transport-belt 338,3 E
+e parts/651 transport-belt 339,3 E
+e parts/652 transport-belt 340,3 E
+e parts/653 transport-belt 341,3 E
+e parts/654 transport-belt 342,3 E
+e parts/655 transport-belt 343,3 E
+e parts/656 transport-belt 344,3 E
+e parts/657 transport-belt 345,3 E
+e parts/658 transport-belt 346,3 E
+e parts/659 transport-belt 347,3 E
+e parts/660 transport-belt 348,3 E
+e parts/661 transport-belt 349,3 E
+e parts/662 transport-belt 350,3 E
+e parts/663 transport-belt 351,3 E
+e parts/664 transport-belt 352,3 E
+e parts/665 transport-belt 353,3 E
+e parts/666 transport-belt 287,9 E
+e parts/667 transport-belt 288,9 E
+e parts/668 underground-belt 289,9 E ug=in
+e parts/669 underground-belt 292,9 E ug=out
+e parts/670 underground-belt 293,9 E ug=in
+e parts/671 underground-belt 296,9 E ug=out
+e parts/672 underground-belt 297,9 E ug=in
+e parts/673 underground-belt 300,9 E ug=out
+e parts/674 transport-belt 301,9 E
+e parts/675 transport-belt 302,9 E
+e parts/676 transport-belt 303,9 E
+e parts/677 transport-belt 304,9 E
+e parts/678 transport-belt 305,9 E
+e parts/679 transport-belt 306,9 E
+e parts/680 transport-belt 307,9 E
+e parts/681 transport-belt 308,9 E
+e parts/682 transport-belt 309,9 E
+e parts/683 transport-belt 310,9 E
+e parts/684 transport-belt 311,9 E
+e parts/685 transport-belt 312,9 E
+e parts/686 transport-belt 313,9 E
+e parts/687 transport-belt 314,9 E
+e parts/688 transport-belt 315,9 E
+e parts/689 transport-belt 316,9 E
+e parts/690 transport-belt 317,9 E
+e parts/691 transport-belt 318,9 E
+e parts/692 transport-belt 319,9 E
+e parts/693 transport-belt 320,9 E
+e parts/694 transport-belt 321,9 E
+e parts/695 transport-belt 322,9 E
+e parts/696 transport-belt 323,9 E
+e parts/697 transport-belt 324,9 E
+e parts/698 transport-belt 325,9 E
+e parts/699 transport-belt 326,9 E
+e parts/700 transport-belt 327,9 E
+e parts/701 transport-belt 328,9 E
+e parts/702 transport-belt 329,9 E
+e parts/703 transport-belt 330,9 E
+e parts/704 transport-belt 331,9 E
+e parts/705 transport-belt 332,9 E
+e parts/706 transport-belt 333,9 E
+e parts/707 transport-belt 334,9 E
+e parts/708 transport-belt 335,9 E
+e parts/709 transport-belt 336,9 E
+e parts/710 transport-belt 337,9 E
+e parts/711 transport-belt 338,9 E
+e parts/712 transport-belt 339,9 E
+e parts/713 transport-belt 340,9 E
+e parts/714 transport-belt 341,9 E
+e parts/715 transport-belt 342,9 E
+e parts/716 transport-belt 343,9 E
+e parts/717 transport-belt 344,9 E
+e parts/718 transport-belt 345,9 E
+e parts/719 transport-belt 346,9 E
+e parts/720 transport-belt 347,9 E
+e parts/721 transport-belt 348,9 E
+e parts/722 transport-belt 349,9 E
+e parts/723 transport-belt 350,9 E
+e parts/724 transport-belt 351,9 E
+e parts/725 transport-belt 352,9 E
+e parts/726 transport-belt 353,9 E
+e parts/727 transport-belt 303,10 W
+e parts/728 transport-belt 304,10 W
+e parts/729 transport-belt 305,10 W
+e parts/730 transport-belt 306,10 W
+e parts/731 transport-belt 307,10 W
+e parts/732 transport-belt 308,10 W
+e parts/733 transport-belt 309,10 W
+e parts/734 transport-belt 310,10 W
+e parts/735 transport-belt 311,10 W
+e parts/736 transport-belt 312,10 W
+e parts/737 transport-belt 313,10 W
+e parts/738 transport-belt 314,10 W
+e parts/739 transport-belt 315,10 W
+e parts/740 transport-belt 316,10 W
+e parts/741 transport-belt 317,10 W
+e parts/742 transport-belt 318,10 W
+e parts/743 transport-belt 319,10 W
+e parts/744 transport-belt 320,10 W
+e parts/745 transport-belt 321,10 W
+e parts/746 transport-belt 322,10 W
+e parts/747 transport-belt 323,10 W
+e parts/748 transport-belt 324,10 W
+e parts/749 transport-belt 325,10 W
+e parts/750 transport-belt 326,10 W
+e parts/751 transport-belt 327,10 W
+e parts/752 transport-belt 328,10 W
+e parts/753 transport-belt 329,10 W
+e parts/754 transport-belt 330,10 W
+e parts/755 transport-belt 331,10 W
+e parts/756 transport-belt 332,10 W
+e parts/757 transport-belt 333,10 W
+e parts/758 transport-belt 334,10 W
+e parts/759 transport-belt 335,10 W
+e parts/760 transport-belt 336,10 W
+e parts/761 transport-belt 337,10 W
+e parts/762 transport-belt 338,10 W
+e parts/763 transport-belt 339,10 W
+e parts/764 transport-belt 340,10 W
+e parts/765 transport-belt 341,10 W
+e parts/766 transport-belt 342,10 W
+e parts/767 transport-belt 343,10 W
+e parts/768 transport-belt 344,10 W
+e parts/769 transport-belt 345,10 W
+e parts/770 transport-belt 346,10 W
+e parts/771 transport-belt 347,10 W
+e parts/772 transport-belt 348,10 W
+e parts/773 transport-belt 349,10 W
+e parts/774 transport-belt 350,10 W
+e parts/775 transport-belt 351,10 W
+e parts/776 transport-belt 352,10 W
+e parts/777 transport-belt 353,10 W
+e parts/778 transport-belt 354,10 W
+e parts/779 transport-belt 355,10 W
+e parts/780 transport-belt 356,10 W
+e parts/781 transport-belt 357,9 W
+e parts/782 transport-belt 356,9 S
+e parts/783 transport-belt 357,11 W
+e parts/784 transport-belt 356,11
+e parts/785 small-electric-pole 302,4
+e parts/786 small-electric-pole 302,8
+e parts/787 small-electric-pole 306,5
+e parts/788 small-electric-pole 308,4
+e parts/789 small-electric-pole 308,8
+e parts/790 small-electric-pole 312,5
+e parts/791 small-electric-pole 314,4
+e parts/792 small-electric-pole 314,8
+e parts/793 small-electric-pole 318,5
+e parts/794 small-electric-pole 320,4
+e parts/795 small-electric-pole 320,8
+e parts/796 small-electric-pole 324,5
+e parts/797 small-electric-pole 326,4
+e parts/798 small-electric-pole 326,8
+e parts/799 small-electric-pole 330,5
+e parts/800 small-electric-pole 332,4
+e parts/801 small-electric-pole 332,8
+e parts/802 small-electric-pole 336,5
+e parts/803 small-electric-pole 338,4
+e parts/804 small-electric-pole 338,8
+e parts/805 small-electric-pole 342,5
+e parts/806 small-electric-pole 344,4
+e parts/807 small-electric-pole 344,8
+e parts/808 small-electric-pole 348,5
+e parts/809 small-electric-pole 350,4
+e parts/810 small-electric-pole 350,8
+e parts/811 small-electric-pole 354,5
+e parts/812 transport-belt 283,-8 E
+e parts/813 transport-belt 284,-8 E
+e parts/814 underground-belt 285,-8 E ug=in
+e parts/815 underground-belt 288,-8 E ug=out
+e parts/816 underground-belt 289,-8 E ug=in
+e parts/817 underground-belt 292,-8 E ug=out
+e parts/818 underground-belt 293,-8 E ug=in
+e parts/819 underground-belt 296,-8 E ug=out
+e parts/820 underground-belt 297,-8 E ug=in
+e parts/821 underground-belt 300,-8 E ug=out
+e parts/822 transport-belt 301,-8 E
+e parts/823 transport-belt 302,-8 E
+e parts/824 transport-belt 303,-8 E
+e parts/825 transport-belt 304,-8 E
+e parts/826 transport-belt 305,-8 E
+e parts/827 transport-belt 306,-8 E
+e parts/828 transport-belt 307,-8 E
+e parts/829 transport-belt 308,-8 E
+e parts/830 transport-belt 309,-8 E
+e parts/831 transport-belt 310,-8 E
+e parts/832 transport-belt 311,-8 E
+e parts/833 transport-belt 312,-8 E
+e parts/834 transport-belt 313,-8 E
+e parts/835 transport-belt 314,-8 E
+e parts/836 transport-belt 315,-8 E
+e parts/837 transport-belt 316,-8 E
+e parts/838 transport-belt 317,-8 E
+e parts/839 transport-belt 318,-8 E
+e parts/840 transport-belt 319,-8 E
+e parts/841 transport-belt 320,-8 E
+e parts/842 transport-belt 321,-8 E
+e parts/843 transport-belt 322,-8 E
+e parts/844 transport-belt 323,-8 E
+e parts/845 transport-belt 287,-7 E
+e parts/846 transport-belt 288,-7 E
+e parts/847 underground-belt 289,-7 E ug=in
+e parts/848 underground-belt 292,-7 E ug=out
+e parts/849 underground-belt 293,-7 E ug=in
+e parts/850 underground-belt 296,-7 E ug=out
+e parts/851 underground-belt 297,-7 E ug=in
+e parts/852 underground-belt 300,-7 E ug=out
+e parts/853 transport-belt 301,-7 E
+e parts/854 transport-belt 302,-7 E
+e parts/855 transport-belt 303,-7 E
+e parts/856 transport-belt 304,-7 E
+e parts/857 transport-belt 305,-7 E
+e parts/858 transport-belt 306,-7 E
+e parts/859 transport-belt 307,-7 E
+e parts/860 transport-belt 308,-7 E
+e parts/861 transport-belt 309,-7 E
+e parts/862 transport-belt 310,-7 E
+e parts/863 transport-belt 311,-7 E
+e parts/864 transport-belt 312,-7 E
+e parts/865 transport-belt 313,-7 E
+e parts/866 transport-belt 314,-7 E
+e parts/867 transport-belt 315,-7 E
+e parts/868 transport-belt 316,-7 E
+e parts/869 transport-belt 317,-7 E
+e parts/870 transport-belt 318,-7 E
+e parts/871 transport-belt 319,-7 E
+e parts/872 transport-belt 320,-7 E
+e parts/873 transport-belt 321,-7 E
+e parts/874 transport-belt 322,-7 E
+e parts/875 transport-belt 323,-7 E
+e parts/876 transport-belt 279,-1 E
+e parts/877 transport-belt 280,-1 E
+e parts/878 underground-belt 281,-1 E ug=in
+e parts/879 underground-belt 284,-1 E ug=out
+e parts/880 underground-belt 285,-1 E ug=in
+e parts/881 underground-belt 288,-1 E ug=out
+e parts/882 underground-belt 289,-1 E ug=in
+e parts/883 underground-belt 292,-1 E ug=out
+e parts/884 underground-belt 293,-1 E ug=in
+e parts/885 underground-belt 296,-1 E ug=out
+e parts/886 underground-belt 297,-1 E ug=in
+e parts/887 underground-belt 300,-1 E ug=out
+e parts/888 transport-belt 301,-1 E
+e parts/889 transport-belt 302,-1 E
+e parts/890 transport-belt 303,-1 E
+e parts/891 transport-belt 304,-1 E
+e parts/892 transport-belt 305,-1 E
+e parts/893 transport-belt 306,-1 E
+e parts/894 transport-belt 307,-1 E
+e parts/895 transport-belt 308,-1 E
+e parts/896 transport-belt 309,-1 E
+e parts/897 transport-belt 310,-1 E
+e parts/898 transport-belt 311,-1 E
+e parts/899 transport-belt 312,-1 E
+e parts/900 transport-belt 313,-1 E
+e parts/901 transport-belt 314,-1 E
+e parts/902 transport-belt 315,-1 E
+e parts/903 transport-belt 316,-1 E
+e parts/904 transport-belt 317,-1 E
+e parts/905 transport-belt 318,-1 E
+e parts/906 transport-belt 319,-1 E
+e parts/907 transport-belt 320,-1 E
+e parts/908 transport-belt 321,-1 E
+e parts/909 transport-belt 322,-1 E
+e parts/910 transport-belt 323,-1 E
+e parts/911 transport-belt 303,0 W
+e parts/912 transport-belt 304,0 W
+e parts/913 transport-belt 305,0 W
+e parts/914 transport-belt 306,0 W
+e parts/915 transport-belt 307,0 W
+e parts/916 transport-belt 308,0 W
+e parts/917 transport-belt 309,0 W
+e parts/918 transport-belt 310,0 W
+e parts/919 transport-belt 311,0 W
+e parts/920 transport-belt 312,0 W
+e parts/921 transport-belt 313,0 W
+e parts/922 transport-belt 314,0 W
+e parts/923 transport-belt 315,0 W
+e parts/924 transport-belt 316,0 W
+e parts/925 transport-belt 317,0 W
+e parts/926 transport-belt 318,0 W
+e parts/927 transport-belt 319,0 W
+e parts/928 transport-belt 320,0 W
+e parts/929 transport-belt 321,0 W
+e parts/930 transport-belt 322,0 W
+e parts/931 transport-belt 323,0 W
+e parts/932 transport-belt 324,0 W
+e parts/933 transport-belt 325,0 W
+e parts/934 transport-belt 326,0 W
+e parts/935 transport-belt 327,-1 W
+e parts/936 transport-belt 326,-1 S
+e parts/937 transport-belt 327,1 W
+e parts/938 transport-belt 326,1
+e parts/939 small-electric-pole 302,-6
+e parts/940 small-electric-pole 302,-2
+e parts/941 small-electric-pole 306,-5
+e parts/942 small-electric-pole 308,-6
+e parts/943 small-electric-pole 308,-2
+e parts/944 small-electric-pole 312,-5
+e parts/945 small-electric-pole 314,-6
+e parts/946 small-electric-pole 314,-2
+e parts/947 small-electric-pole 318,-5
+e parts/948 small-electric-pole 320,-6
+e parts/949 small-electric-pole 320,-2
+e parts/950 small-electric-pole 324,-5
+e parts/951 transport-belt 295,-18 E
+e parts/952 transport-belt 296,-18 E
+e parts/953 underground-belt 297,-18 E ug=in
+e parts/954 underground-belt 300,-18 E ug=out
+e parts/955 transport-belt 301,-18 E
+e parts/956 transport-belt 302,-18 E
+e parts/957 transport-belt 303,-18 E
+e parts/958 transport-belt 304,-18 E
+e parts/959 transport-belt 305,-18 E
+e parts/960 transport-belt 306,-18 E
+e parts/961 transport-belt 307,-18 E
+e parts/962 transport-belt 308,-18 E
+e parts/963 transport-belt 309,-18 E
+e parts/964 transport-belt 310,-18 E
+e parts/965 transport-belt 311,-18 E
+e parts/966 transport-belt 312,-18 E
+e parts/967 transport-belt 313,-18 E
+e parts/968 transport-belt 314,-18 E
+e parts/969 transport-belt 315,-18 E
+e parts/970 transport-belt 316,-18 E
+e parts/971 transport-belt 317,-18 E
+e parts/972 transport-belt 318,-18 E
+e parts/973 transport-belt 319,-18 E
+e parts/974 transport-belt 320,-18 E
+e parts/975 transport-belt 321,-18 E
+e parts/976 transport-belt 322,-18 E
+e parts/977 transport-belt 323,-18 E
+e parts/978 transport-belt 324,-18 E
+e parts/979 transport-belt 325,-18 E
+e parts/980 transport-belt 326,-18 E
+e parts/981 transport-belt 327,-18 E
+e parts/982 transport-belt 328,-18 E
+e parts/983 transport-belt 329,-18 E
+e parts/984 transport-belt 330,-18 E
+e parts/985 transport-belt 331,-18 E
+e parts/986 transport-belt 332,-18 E
+e parts/987 transport-belt 333,-18 E
+e parts/988 transport-belt 334,-18 E
+e parts/989 transport-belt 335,-18 E
+e parts/990 transport-belt 336,-18 E
+e parts/991 transport-belt 337,-18 E
+e parts/992 transport-belt 338,-18 E
+e parts/993 transport-belt 339,-18 E
+e parts/994 transport-belt 340,-18 E
+e parts/995 transport-belt 341,-18 E
+e parts/996 transport-belt 342,-18 E
+e parts/997 transport-belt 343,-18 E
+e parts/998 transport-belt 344,-18 E
+e parts/999 transport-belt 345,-18 E
+e parts/1000 transport-belt 346,-18 E
+e parts/1001 transport-belt 347,-18 E
+e parts/1002 transport-belt 283,-17 E
+e parts/1003 transport-belt 284,-17 E
+e parts/1004 underground-belt 285,-17 E ug=in
+e parts/1005 underground-belt 288,-17 E ug=out
+e parts/1006 underground-belt 289,-17 E ug=in
+e parts/1007 underground-belt 292,-17 E ug=out
+e parts/1008 underground-belt 293,-17 E ug=in
+e parts/1009 underground-belt 296,-17 E ug=out
+e parts/1010 underground-belt 297,-17 E ug=in
+e parts/1011 underground-belt 300,-17 E ug=out
+e parts/1012 transport-belt 301,-17 E
+e parts/1013 transport-belt 302,-17 E
+e parts/1014 transport-belt 303,-17 E
+e parts/1015 transport-belt 304,-17 E
+e parts/1016 transport-belt 305,-17 E
+e parts/1017 transport-belt 306,-17 E
+e parts/1018 transport-belt 307,-17 E
+e parts/1019 transport-belt 308,-17 E
+e parts/1020 transport-belt 309,-17 E
+e parts/1021 transport-belt 310,-17 E
+e parts/1022 transport-belt 311,-17 E
+e parts/1023 transport-belt 312,-17 E
+e parts/1024 transport-belt 313,-17 E
+e parts/1025 transport-belt 314,-17 E
+e parts/1026 transport-belt 315,-17 E
+e parts/1027 transport-belt 316,-17 E
+e parts/1028 transport-belt 317,-17 E
+e parts/1029 transport-belt 318,-17 E
+e parts/1030 transport-belt 319,-17 E
+e parts/1031 transport-belt 320,-17 E
+e parts/1032 transport-belt 321,-17 E
+e parts/1033 transport-belt 322,-17 E
+e parts/1034 transport-belt 323,-17 E
+e parts/1035 transport-belt 324,-17 E
+e parts/1036 transport-belt 325,-17 E
+e parts/1037 transport-belt 326,-17 E
+e parts/1038 transport-belt 327,-17 E
+e parts/1039 transport-belt 328,-17 E
+e parts/1040 transport-belt 329,-17 E
+e parts/1041 transport-belt 330,-17 E
+e parts/1042 transport-belt 331,-17 E
+e parts/1043 transport-belt 332,-17 E
+e parts/1044 transport-belt 333,-17 E
+e parts/1045 transport-belt 334,-17 E
+e parts/1046 transport-belt 335,-17 E
+e parts/1047 transport-belt 336,-17 E
+e parts/1048 transport-belt 337,-17 E
+e parts/1049 transport-belt 338,-17 E
+e parts/1050 transport-belt 339,-17 E
+e parts/1051 transport-belt 340,-17 E
+e parts/1052 transport-belt 341,-17 E
+e parts/1053 transport-belt 342,-17 E
+e parts/1054 transport-belt 343,-17 E
+e parts/1055 transport-belt 344,-17 E
+e parts/1056 transport-belt 345,-17 E
+e parts/1057 transport-belt 346,-17 E
+e parts/1058 transport-belt 347,-17 E
+e parts/1059 transport-belt 291,-11 E
+e parts/1060 transport-belt 292,-11 E
+e parts/1061 underground-belt 293,-11 E ug=in
+e parts/1062 underground-belt 296,-11 E ug=out
+e parts/1063 underground-belt 297,-11 E ug=in
+e parts/1064 underground-belt 300,-11 E ug=out
+e parts/1065 transport-belt 301,-11 E
+e parts/1066 transport-belt 302,-11 E
+e parts/1067 transport-belt 303,-11 E
+e parts/1068 transport-belt 304,-11 E
+e parts/1069 transport-belt 305,-11 E
+e parts/1070 transport-belt 306,-11 E
+e parts/1071 transport-belt 307,-11 E
+e parts/1072 transport-belt 308,-11 E
+e parts/1073 transport-belt 309,-11 E
+e parts/1074 transport-belt 310,-11 E
+e parts/1075 transport-belt 311,-11 E
+e parts/1076 transport-belt 312,-11 E
+e parts/1077 transport-belt 313,-11 E
+e parts/1078 transport-belt 314,-11 E
+e parts/1079 transport-belt 315,-11 E
+e parts/1080 transport-belt 316,-11 E
+e parts/1081 transport-belt 317,-11 E
+e parts/1082 transport-belt 318,-11 E
+e parts/1083 transport-belt 319,-11 E
+e parts/1084 transport-belt 320,-11 E
+e parts/1085 transport-belt 321,-11 E
+e parts/1086 transport-belt 322,-11 E
+e parts/1087 transport-belt 323,-11 E
+e parts/1088 transport-belt 324,-11 E
+e parts/1089 transport-belt 325,-11 E
+e parts/1090 transport-belt 326,-11 E
+e parts/1091 transport-belt 327,-11 E
+e parts/1092 transport-belt 328,-11 E
+e parts/1093 transport-belt 329,-11 E
+e parts/1094 transport-belt 330,-11 E
+e parts/1095 transport-belt 331,-11 E
+e parts/1096 transport-belt 332,-11 E
+e parts/1097 transport-belt 333,-11 E
+e parts/1098 transport-belt 334,-11 E
+e parts/1099 transport-belt 335,-11 E
+e parts/1100 transport-belt 336,-11 E
+e parts/1101 transport-belt 337,-11 E
+e parts/1102 transport-belt 338,-11 E
+e parts/1103 transport-belt 339,-11 E
+e parts/1104 transport-belt 340,-11 E
+e parts/1105 transport-belt 341,-11 E
+e parts/1106 transport-belt 342,-11 E
+e parts/1107 transport-belt 343,-11 E
+e parts/1108 transport-belt 344,-11 E
+e parts/1109 transport-belt 345,-11 E
+e parts/1110 transport-belt 346,-11 E
+e parts/1111 transport-belt 347,-11 E
+e parts/1112 transport-belt 287,-10 E
+e parts/1113 transport-belt 288,-10 E
+e parts/1114 underground-belt 289,-10 E ug=in
+e parts/1115 underground-belt 292,-10 E ug=out
+e parts/1116 underground-belt 293,-10 E ug=in
+e parts/1117 underground-belt 296,-10 E ug=out
+e parts/1118 underground-belt 297,-10 E ug=in
+e parts/1119 underground-belt 300,-10 E ug=out
+e parts/1120 transport-belt 301,-10 E
+e parts/1121 transport-belt 302,-10 E
+e parts/1122 transport-belt 303,-10 E
+e parts/1123 transport-belt 304,-10 E
+e parts/1124 transport-belt 305,-10 E
+e parts/1125 transport-belt 306,-10 E
+e parts/1126 transport-belt 307,-10 E
+e parts/1127 transport-belt 308,-10 E
+e parts/1128 transport-belt 309,-10 E
+e parts/1129 transport-belt 310,-10 E
+e parts/1130 transport-belt 311,-10 E
+e parts/1131 transport-belt 312,-10 E
+e parts/1132 transport-belt 313,-10 E
+e parts/1133 transport-belt 314,-10 E
+e parts/1134 transport-belt 315,-10 E
+e parts/1135 transport-belt 316,-10 E
+e parts/1136 transport-belt 317,-10 E
+e parts/1137 transport-belt 318,-10 E
+e parts/1138 transport-belt 319,-10 E
+e parts/1139 transport-belt 320,-10 E
+e parts/1140 transport-belt 321,-10 E
+e parts/1141 transport-belt 322,-10 E
+e parts/1142 transport-belt 323,-10 E
+e parts/1143 transport-belt 324,-10 E
+e parts/1144 transport-belt 325,-10 E
+e parts/1145 transport-belt 326,-10 E
+e parts/1146 transport-belt 327,-10 E
+e parts/1147 transport-belt 328,-10 E
+e parts/1148 transport-belt 329,-10 E
+e parts/1149 transport-belt 330,-10 E
+e parts/1150 transport-belt 331,-10 E
+e parts/1151 transport-belt 332,-10 E
+e parts/1152 transport-belt 333,-10 E
+e parts/1153 transport-belt 334,-10 E
+e parts/1154 transport-belt 335,-10 E
+e parts/1155 transport-belt 336,-10 E
+e parts/1156 transport-belt 337,-10 E
+e parts/1157 transport-belt 338,-10 E
+e parts/1158 transport-belt 339,-10 E
+e parts/1159 transport-belt 340,-10 E
+e parts/1160 transport-belt 341,-10 E
+e parts/1161 transport-belt 342,-10 E
+e parts/1162 transport-belt 343,-10 E
+e parts/1163 transport-belt 344,-10 E
+e parts/1164 transport-belt 345,-10 E
+e parts/1165 transport-belt 346,-10 E
+e parts/1166 transport-belt 347,-10 E
+e parts/1167 small-electric-pole 302,-16
+e parts/1168 small-electric-pole 302,-12
+e parts/1169 small-electric-pole 306,-15
+e parts/1170 small-electric-pole 308,-16
+e parts/1171 small-electric-pole 308,-12
+e parts/1172 small-electric-pole 312,-15
+e parts/1173 small-electric-pole 314,-16
+e parts/1174 small-electric-pole 314,-12
+e parts/1175 small-electric-pole 318,-15
+e parts/1176 small-electric-pole 320,-16
+e parts/1177 small-electric-pole 320,-12
+e parts/1178 small-electric-pole 324,-15
+e parts/1179 small-electric-pole 326,-16
+e parts/1180 small-electric-pole 326,-12
+e parts/1181 small-electric-pole 330,-15
+e parts/1182 small-electric-pole 332,-16
+e parts/1183 small-electric-pole 332,-12
+e parts/1184 small-electric-pole 336,-15
+e parts/1185 small-electric-pole 340,-14
+e parts/1186 small-electric-pole 344,-16
+e parts/1187 small-electric-pole 344,-12
+e parts/1188 small-electric-pole 348,-15
+e parts/1189 transport-belt 349,-14 W
+e parts/1190 transport-belt 350,-14 W
+e parts/1191 transport-belt 351,-14 W
+e parts/1192 transport-belt 295,-32 E
+e parts/1193 transport-belt 296,-32 E
+e parts/1194 underground-belt 297,-32 E ug=in
+e parts/1195 underground-belt 300,-32 E ug=out
+e parts/1196 transport-belt 301,-32 E
+e parts/1197 transport-belt 302,-32 E
+e parts/1198 transport-belt 303,-32 E
+e parts/1199 transport-belt 304,-32 E
+e parts/1200 transport-belt 305,-32 E
+e parts/1201 transport-belt 306,-32 E
+e parts/1202 transport-belt 307,-32 E
+e parts/1203 transport-belt 308,-32 E
+e parts/1204 transport-belt 309,-32 E
+e parts/1205 transport-belt 310,-32 E
+e parts/1206 transport-belt 311,-32 E
+e parts/1207 transport-belt 312,-32 E
+e parts/1208 transport-belt 313,-32 E
+e parts/1209 transport-belt 314,-32 E
+e parts/1210 transport-belt 315,-32 E
+e parts/1211 transport-belt 316,-32 E
+e parts/1212 transport-belt 317,-32 E
+e parts/1213 transport-belt 318,-32 E
+e parts/1214 transport-belt 319,-32 E
+e parts/1215 transport-belt 320,-32 E
+e parts/1216 transport-belt 321,-32 E
+e parts/1217 transport-belt 322,-32 E
+e parts/1218 transport-belt 323,-32 E
+e parts/1219 transport-belt 324,-32 E
+e parts/1220 transport-belt 325,-32 E
+e parts/1221 transport-belt 326,-32 E
+e parts/1222 transport-belt 327,-32 E
+e parts/1223 transport-belt 328,-32 E
+e parts/1224 transport-belt 329,-32 E
+e parts/1225 transport-belt 287,-31 E
+e parts/1226 transport-belt 288,-31 E
+e parts/1227 underground-belt 289,-31 E ug=in
+e parts/1228 underground-belt 292,-31 E ug=out
+e parts/1229 underground-belt 293,-31 E ug=in
+e parts/1230 underground-belt 296,-31 E ug=out
+e parts/1231 underground-belt 297,-31 E ug=in
+e parts/1232 underground-belt 300,-31 E ug=out
+e parts/1233 transport-belt 301,-31 E
+e parts/1234 transport-belt 302,-31 E
+e parts/1235 transport-belt 303,-31 E
+e parts/1236 transport-belt 304,-31 E
+e parts/1237 transport-belt 305,-31 E
+e parts/1238 transport-belt 306,-31 E
+e parts/1239 transport-belt 307,-31 E
+e parts/1240 transport-belt 308,-31 E
+e parts/1241 transport-belt 309,-31 E
+e parts/1242 transport-belt 310,-31 E
+e parts/1243 transport-belt 311,-31 E
+e parts/1244 transport-belt 312,-31 E
+e parts/1245 transport-belt 313,-31 E
+e parts/1246 transport-belt 314,-31 E
+e parts/1247 transport-belt 315,-31 E
+e parts/1248 transport-belt 316,-31 E
+e parts/1249 transport-belt 317,-31 E
+e parts/1250 transport-belt 318,-31 E
+e parts/1251 transport-belt 319,-31 E
+e parts/1252 transport-belt 320,-31 E
+e parts/1253 transport-belt 321,-31 E
+e parts/1254 transport-belt 322,-31 E
+e parts/1255 transport-belt 323,-31 E
+e parts/1256 transport-belt 324,-31 E
+e parts/1257 transport-belt 325,-31 E
+e parts/1258 transport-belt 326,-31 E
+e parts/1259 transport-belt 327,-31 E
+e parts/1260 transport-belt 328,-31 E
+e parts/1261 transport-belt 329,-31 E
+e parts/1262 transport-belt 283,-25 E
+e parts/1263 transport-belt 284,-25 E
+e parts/1264 underground-belt 285,-25 E ug=in
+e parts/1265 underground-belt 288,-25 E ug=out
+e parts/1266 underground-belt 289,-25 E ug=in
+e parts/1267 underground-belt 292,-25 E ug=out
+e parts/1268 underground-belt 293,-25 E ug=in
+e parts/1269 underground-belt 296,-25 E ug=out
+e parts/1270 underground-belt 297,-25 E ug=in
+e parts/1271 underground-belt 300,-25 E ug=out
+e parts/1272 transport-belt 301,-25 E
+e parts/1273 transport-belt 302,-25 E
+e parts/1274 transport-belt 303,-25 E
+e parts/1275 transport-belt 304,-25 E
+e parts/1276 transport-belt 305,-25 E
+e parts/1277 transport-belt 306,-25 E
+e parts/1278 transport-belt 307,-25 E
+e parts/1279 transport-belt 308,-25 E
+e parts/1280 transport-belt 309,-25 E
+e parts/1281 transport-belt 310,-25 E
+e parts/1282 transport-belt 311,-25 E
+e parts/1283 transport-belt 312,-25 E
+e parts/1284 transport-belt 313,-25 E
+e parts/1285 transport-belt 314,-25 E
+e parts/1286 transport-belt 315,-25 E
+e parts/1287 transport-belt 316,-25 E
+e parts/1288 transport-belt 317,-25 E
+e parts/1289 transport-belt 318,-25 E
+e parts/1290 transport-belt 319,-25 E
+e parts/1291 transport-belt 320,-25 E
+e parts/1292 transport-belt 321,-25 E
+e parts/1293 transport-belt 322,-25 E
+e parts/1294 transport-belt 323,-25 E
+e parts/1295 transport-belt 324,-25 E
+e parts/1296 transport-belt 325,-25 E
+e parts/1297 transport-belt 326,-25 E
+e parts/1298 transport-belt 327,-25 E
+e parts/1299 transport-belt 328,-25 E
+e parts/1300 transport-belt 329,-25 E
+e parts/1301 transport-belt 303,-24 W
+e parts/1302 transport-belt 304,-24 W
+e parts/1303 transport-belt 305,-24 W
+e parts/1304 transport-belt 306,-24 W
+e parts/1305 transport-belt 307,-24 W
+e parts/1306 transport-belt 308,-24 W
+e parts/1307 transport-belt 309,-24 W
+e parts/1308 transport-belt 310,-24 W
+e parts/1309 transport-belt 311,-24 W
+e parts/1310 transport-belt 312,-24 W
+e parts/1311 transport-belt 313,-24 W
+e parts/1312 transport-belt 314,-24 W
+e parts/1313 transport-belt 315,-24 W
+e parts/1314 transport-belt 316,-24 W
+e parts/1315 transport-belt 317,-24 W
+e parts/1316 transport-belt 318,-24 W
+e parts/1317 transport-belt 319,-24 W
+e parts/1318 transport-belt 320,-24 W
+e parts/1319 transport-belt 321,-24 W
+e parts/1320 transport-belt 322,-24 W
+e parts/1321 transport-belt 323,-24 W
+e parts/1322 transport-belt 324,-24 W
+e parts/1323 transport-belt 325,-24 W
+e parts/1324 transport-belt 326,-24 W
+e parts/1325 transport-belt 327,-24 W
+e parts/1326 transport-belt 328,-24 W
+e parts/1327 transport-belt 329,-24 W
+e parts/1328 transport-belt 330,-24 W
+e parts/1329 transport-belt 331,-24 W
+e parts/1330 transport-belt 332,-24 W
+e parts/1331 small-electric-pole 302,-30
+e parts/1332 small-electric-pole 302,-26
+e parts/1333 small-electric-pole 306,-29
+e parts/1334 small-electric-pole 308,-30
+e parts/1335 small-electric-pole 308,-26
+e parts/1336 small-electric-pole 312,-29
+e parts/1337 small-electric-pole 314,-30
+e parts/1338 small-electric-pole 314,-26
+e parts/1339 small-electric-pole 318,-29
+e parts/1340 small-electric-pole 320,-30
+e parts/1341 small-electric-pole 320,-26
+e parts/1342 small-electric-pole 324,-29
+e parts/1343 small-electric-pole 326,-30
+e parts/1344 small-electric-pole 326,-26
+e parts/1345 small-electric-pole 330,-29
+e parts/1346 transport-belt 303,-42 W
+e parts/1347 transport-belt 304,-42 W
+e parts/1348 transport-belt 305,-42 W
+e parts/1349 transport-belt 306,-42 W
+e parts/1350 transport-belt 307,-42 W
+e parts/1351 transport-belt 308,-42 W
+e parts/1352 transport-belt 309,-42 W
+e parts/1353 transport-belt 310,-42 W
+e parts/1354 transport-belt 311,-42 W
+e parts/1355 transport-belt 312,-42 W
+e parts/1356 transport-belt 313,-42 W
+e parts/1357 transport-belt 314,-42 W
+e parts/1358 transport-belt 315,-42 W
+e parts/1359 transport-belt 316,-42 W
+e parts/1360 transport-belt 317,-42 W
+e parts/1361 transport-belt 318,-42 W
+e parts/1362 transport-belt 319,-42 W
+e parts/1363 transport-belt 320,-42 W
+e parts/1364 transport-belt 321,-42 W
+e parts/1365 transport-belt 322,-42 W
+e parts/1366 transport-belt 323,-42 W
+e parts/1367 transport-belt 324,-42 W
+e parts/1368 transport-belt 325,-42 W
+e parts/1369 transport-belt 326,-42 W
+e parts/1370 transport-belt 327,-42 W
+e parts/1371 transport-belt 328,-42 W
+e parts/1372 transport-belt 329,-42 W
+e parts/1373 transport-belt 330,-42 W
+e parts/1374 transport-belt 331,-42 W
+e parts/1375 transport-belt 332,-42 W
+e parts/1376 transport-belt 333,-42 W
+e parts/1377 transport-belt 334,-42 W
+e parts/1378 transport-belt 335,-42 W
+e parts/1379 transport-belt 336,-42 W
+e parts/1380 transport-belt 337,-42 W
+e parts/1381 transport-belt 338,-42 W
+e parts/1382 transport-belt 339,-42 W
+e parts/1383 transport-belt 340,-42 W
+e parts/1384 transport-belt 341,-42 W
+e parts/1385 transport-belt 342,-42 W
+e parts/1386 transport-belt 343,-42 W
+e parts/1387 transport-belt 344,-42 W
+e parts/1388 transport-belt 345,-42 W
+e parts/1389 transport-belt 346,-42 W
+e parts/1390 transport-belt 347,-42 W
+e parts/1391 transport-belt 348,-42 W
+e parts/1392 transport-belt 349,-42 W
+e parts/1393 transport-belt 350,-42 W
+e parts/1394 transport-belt 351,-42 W
+e parts/1395 transport-belt 352,-42 W
+e parts/1396 transport-belt 353,-42 W
+e parts/1397 transport-belt 354,-42 W
+e parts/1398 transport-belt 355,-42 W
+e parts/1399 transport-belt 356,-42 W
+e parts/1400 transport-belt 357,-43 W
+e parts/1401 transport-belt 356,-43 S
+e parts/1402 transport-belt 357,-41 W
+e parts/1403 transport-belt 356,-41
+e parts/1404 transport-belt 298,-41 E
+e parts/1405 transport-belt 299,-41 E
+e parts/1406 transport-belt 300,-41 E
+e parts/1407 transport-belt 301,-41 E
+e parts/1408 transport-belt 302,-41 E
+e parts/1409 transport-belt 303,-41 E
+e parts/1410 transport-belt 304,-41 E
+e parts/1411 transport-belt 305,-41 E
+e parts/1412 transport-belt 306,-41 E
+e parts/1413 transport-belt 307,-41 E
+e parts/1414 transport-belt 308,-41 E
+e parts/1415 transport-belt 309,-41 E
+e parts/1416 transport-belt 310,-41 E
+e parts/1417 transport-belt 311,-41 E
+e parts/1418 transport-belt 312,-41 E
+e parts/1419 transport-belt 313,-41 E
+e parts/1420 transport-belt 314,-41 E
+e parts/1421 transport-belt 315,-41 E
+e parts/1422 transport-belt 316,-41 E
+e parts/1423 transport-belt 317,-41 E
+e parts/1424 transport-belt 318,-41 E
+e parts/1425 transport-belt 319,-41 E
+e parts/1426 transport-belt 320,-41 E
+e parts/1427 transport-belt 321,-41 E
+e parts/1428 transport-belt 322,-41 E
+e parts/1429 transport-belt 323,-41 E
+e parts/1430 transport-belt 324,-41 E
+e parts/1431 transport-belt 325,-41 E
+e parts/1432 transport-belt 326,-41 E
+e parts/1433 transport-belt 327,-41 E
+e parts/1434 transport-belt 328,-41 E
+e parts/1435 transport-belt 329,-41 E
+e parts/1436 transport-belt 330,-41 E
+e parts/1437 transport-belt 331,-41 E
+e parts/1438 transport-belt 332,-41 E
+e parts/1439 transport-belt 333,-41 E
+e parts/1440 transport-belt 334,-41 E
+e parts/1441 transport-belt 335,-41 E
+e parts/1442 transport-belt 336,-41 E
+e parts/1443 transport-belt 337,-41 E
+e parts/1444 transport-belt 338,-41 E
+e parts/1445 transport-belt 339,-41 E
+e parts/1446 transport-belt 340,-41 E
+e parts/1447 transport-belt 341,-41 E
+e parts/1448 transport-belt 342,-41 E
+e parts/1449 transport-belt 343,-41 E
+e parts/1450 transport-belt 344,-41 E
+e parts/1451 transport-belt 345,-41 E
+e parts/1452 transport-belt 346,-41 E
+e parts/1453 transport-belt 347,-41 E
+e parts/1454 transport-belt 348,-41 E
+e parts/1455 transport-belt 349,-41 E
+e parts/1456 transport-belt 350,-41 E
+e parts/1457 transport-belt 351,-41 E
+e parts/1458 transport-belt 352,-41 E
+e parts/1459 transport-belt 353,-41 E
+e parts/1460 transport-belt 299,-35 E
+e parts/1461 transport-belt 300,-35 E
+e parts/1462 transport-belt 301,-35 E
+e parts/1463 transport-belt 302,-35 E
+e parts/1464 transport-belt 303,-35 E
+e parts/1465 transport-belt 304,-35 E
+e parts/1466 transport-belt 305,-35 E
+e parts/1467 transport-belt 306,-35 E
+e parts/1468 transport-belt 307,-35 E
+e parts/1469 transport-belt 308,-35 E
+e parts/1470 transport-belt 309,-35 E
+e parts/1471 transport-belt 310,-35 E
+e parts/1472 transport-belt 311,-35 E
+e parts/1473 transport-belt 312,-35 E
+e parts/1474 transport-belt 313,-35 E
+e parts/1475 transport-belt 314,-35 E
+e parts/1476 transport-belt 315,-35 E
+e parts/1477 transport-belt 316,-35 E
+e parts/1478 transport-belt 317,-35 E
+e parts/1479 transport-belt 318,-35 E
+e parts/1480 transport-belt 319,-35 E
+e parts/1481 transport-belt 320,-35 E
+e parts/1482 transport-belt 321,-35 E
+e parts/1483 transport-belt 322,-35 E
+e parts/1484 transport-belt 323,-35 E
+e parts/1485 transport-belt 324,-35 E
+e parts/1486 transport-belt 325,-35 E
+e parts/1487 transport-belt 326,-35 E
+e parts/1488 transport-belt 327,-35 E
+e parts/1489 transport-belt 328,-35 E
+e parts/1490 transport-belt 329,-35 E
+e parts/1491 transport-belt 330,-35 E
+e parts/1492 transport-belt 331,-35 E
+e parts/1493 transport-belt 332,-35 E
+e parts/1494 transport-belt 333,-35 E
+e parts/1495 transport-belt 334,-35 E
+e parts/1496 transport-belt 335,-35 E
+e parts/1497 transport-belt 336,-35 E
+e parts/1498 transport-belt 337,-35 E
+e parts/1499 transport-belt 338,-35 E
+e parts/1500 transport-belt 339,-35 E
+e parts/1501 transport-belt 340,-35 E
+e parts/1502 transport-belt 341,-35 E
+e parts/1503 transport-belt 342,-35 E
+e parts/1504 transport-belt 343,-35 E
+e parts/1505 transport-belt 344,-35 E
+e parts/1506 transport-belt 345,-35 E
+e parts/1507 transport-belt 346,-35 E
+e parts/1508 transport-belt 347,-35 E
+e parts/1509 transport-belt 348,-35 E
+e parts/1510 transport-belt 349,-35 E
+e parts/1511 transport-belt 350,-35 E
+e parts/1512 transport-belt 351,-35 E
+e parts/1513 transport-belt 352,-35 E
+e parts/1514 transport-belt 353,-35 E
+e parts/1515 transport-belt 303,-34 W
+e parts/1516 transport-belt 304,-34 W
+e parts/1517 transport-belt 305,-34 W
+e parts/1518 transport-belt 306,-34 W
+e parts/1519 transport-belt 307,-34 W
+e parts/1520 transport-belt 308,-34 W
+e parts/1521 transport-belt 309,-34 W
+e parts/1522 transport-belt 310,-34 W
+e parts/1523 transport-belt 311,-34 W
+e parts/1524 transport-belt 312,-34 W
+e parts/1525 transport-belt 313,-34 W
+e parts/1526 transport-belt 314,-34 W
+e parts/1527 transport-belt 315,-34 W
+e parts/1528 transport-belt 316,-34 W
+e parts/1529 transport-belt 317,-34 W
+e parts/1530 transport-belt 318,-34 W
+e parts/1531 transport-belt 319,-34 W
+e parts/1532 transport-belt 320,-34 W
+e parts/1533 transport-belt 321,-34 W
+e parts/1534 transport-belt 322,-34 W
+e parts/1535 transport-belt 323,-34 W
+e parts/1536 transport-belt 324,-34 W
+e parts/1537 transport-belt 325,-34 W
+e parts/1538 transport-belt 326,-34 W
+e parts/1539 transport-belt 327,-34 W
+e parts/1540 transport-belt 328,-34 W
+e parts/1541 transport-belt 329,-34 W
+e parts/1542 transport-belt 330,-34 W
+e parts/1543 transport-belt 331,-34 W
+e parts/1544 transport-belt 332,-34 W
+e parts/1545 transport-belt 333,-34 W
+e parts/1546 transport-belt 334,-34 W
+e parts/1547 transport-belt 335,-34 W
+e parts/1548 transport-belt 336,-34 W
+e parts/1549 transport-belt 337,-34 W
+e parts/1550 transport-belt 338,-34 W
+e parts/1551 transport-belt 339,-34 W
+e parts/1552 transport-belt 340,-34 W
+e parts/1553 transport-belt 341,-34 W
+e parts/1554 transport-belt 342,-34 W
+e parts/1555 transport-belt 343,-34 W
+e parts/1556 transport-belt 344,-34 W
+e parts/1557 transport-belt 345,-34 W
+e parts/1558 transport-belt 346,-34 W
+e parts/1559 transport-belt 347,-34 W
+e parts/1560 transport-belt 348,-34 W
+e parts/1561 transport-belt 349,-34 W
+e parts/1562 transport-belt 350,-34 W
+e parts/1563 transport-belt 351,-34 W
+e parts/1564 transport-belt 352,-34 W
+e parts/1565 transport-belt 353,-34 W
+e parts/1566 transport-belt 354,-34 W
+e parts/1567 transport-belt 355,-34 W
+e parts/1568 transport-belt 356,-34 W
+e parts/1569 transport-belt 357,-35 W
+e parts/1570 transport-belt 356,-35 S
+e parts/1571 transport-belt 357,-33 W
+e parts/1572 transport-belt 356,-33
+e parts/1573 small-electric-pole 302,-40
+e parts/1574 small-electric-pole 302,-36
+e parts/1575 small-electric-pole 306,-39
+e parts/1576 small-electric-pole 308,-40
+e parts/1577 small-electric-pole 308,-36
+e parts/1578 small-electric-pole 312,-39
+e parts/1579 small-electric-pole 314,-40
+e parts/1580 small-electric-pole 314,-36
+e parts/1581 small-electric-pole 318,-39
+e parts/1582 small-electric-pole 320,-40
+e parts/1583 small-electric-pole 320,-36
+e parts/1584 small-electric-pole 324,-39
+e parts/1585 small-electric-pole 326,-40
+e parts/1586 small-electric-pole 326,-36
+e parts/1587 small-electric-pole 330,-39
+e parts/1588 small-electric-pole 332,-40
+e parts/1589 small-electric-pole 332,-36
+e parts/1590 small-electric-pole 336,-39
+e parts/1591 small-electric-pole 338,-40
+e parts/1592 small-electric-pole 338,-36
+e parts/1593 small-electric-pole 342,-39
+e parts/1594 small-electric-pole 346,-38
+e parts/1595 small-electric-pole 350,-40
+e parts/1596 small-electric-pole 350,-36
+e parts/1597 small-electric-pole 354,-39
+e parts/1598 transport-belt 355,-38 W
+e parts/1599 transport-belt 356,-38 W
+e parts/1600 transport-belt 357,-38 W
+e parts/1601 splitter 279,0
+e parts/1602 transport-belt 278,1
+e parts/1603 transport-belt 278,2
+e parts/1604 transport-belt 278,3
+e parts/1605 splitter 279,4
+e parts/1606 transport-belt 278,5
+e parts/1607 transport-belt 278,6
+e parts/1608 transport-belt 278,7
+e parts/1609 transport-belt 278,8
+e parts/1610 transport-belt 278,9
+e parts/1611 transport-belt 278,10
+e parts/1612 transport-belt 278,11
+e parts/1613 transport-belt 278,12
+e parts/1614 transport-belt 278,13
+e parts/1615 transport-belt 278,14
+e parts/1616 transport-belt 278,15
+e parts/1617 transport-belt 278,16
+e parts/1618 transport-belt 278,17
+e parts/1619 transport-belt 278,18
+e parts/1620 transport-belt 278,19
+e parts/1621 transport-belt 278,20
+e parts/1622 transport-belt 278,21
+e parts/1623 transport-belt 278,22
+e parts/1624 transport-belt 278,23
+e parts/1625 splitter 279,24
+e parts/1626 transport-belt 278,25
+e parts/1627 transport-belt 278,26
+e parts/1628 transport-belt 278,27
+e parts/1629 splitter 279,28
+e parts/1630 transport-belt 278,29
+e parts/1631 transport-belt 278,30
+e parts/1632 transport-belt 278,31
+e parts/1633 transport-belt 278,32
+e parts/1634 transport-belt 278,33
+e parts/1635 transport-belt 278,34
+e parts/1636 transport-belt 278,35
+e parts/1637 splitter 283,-24
+e parts/1638 transport-belt 282,-23
+e parts/1639 transport-belt 282,-22
+e parts/1640 transport-belt 282,-21
+e parts/1641 transport-belt 282,-20
+e parts/1642 transport-belt 282,-19
+e parts/1643 transport-belt 282,-18
+e parts/1644 transport-belt 282,-17
+e parts/1645 splitter 283,-16
+e parts/1646 transport-belt 282,-15
+e parts/1647 transport-belt 282,-14
+e parts/1648 transport-belt 282,-13
+e parts/1649 transport-belt 282,-12
+e parts/1650 transport-belt 282,-11
+e parts/1651 transport-belt 282,-10
+e parts/1652 transport-belt 282,-9
+e parts/1653 transport-belt 282,-8
+e parts/1654 splitter 283,-7
+e parts/1655 transport-belt 282,-6
+e parts/1656 transport-belt 282,-5
+e parts/1657 transport-belt 282,-4
+e parts/1658 transport-belt 282,-3
+e parts/1659 transport-belt 282,-2
+e parts/1660 transport-belt 282,-1
+e parts/1661 transport-belt 282,0
+e parts/1662 transport-belt 282,1
+e parts/1663 transport-belt 282,2
+e parts/1664 splitter 283,3
+e parts/1665 transport-belt 282,4
+e parts/1666 transport-belt 282,5
+e parts/1667 transport-belt 282,6
+e parts/1668 transport-belt 282,7
+e parts/1669 transport-belt 282,8
+e parts/1670 transport-belt 282,9
+e parts/1671 transport-belt 282,10
+e parts/1672 transport-belt 282,11
+e parts/1673 transport-belt 282,12
+e parts/1674 transport-belt 282,13
+e parts/1675 transport-belt 282,14
+e parts/1676 transport-belt 282,15
+e parts/1677 transport-belt 282,16
+e parts/1678 splitter 283,17
+e parts/1679 transport-belt 282,18
+e parts/1680 transport-belt 282,19
+e parts/1681 transport-belt 282,20
+e parts/1682 transport-belt 282,21
+e parts/1683 transport-belt 282,22
+e parts/1684 transport-belt 282,23
+e parts/1685 transport-belt 282,24
+e parts/1686 transport-belt 282,25
+e parts/1687 transport-belt 282,26
+e parts/1688 transport-belt 282,27
+e parts/1689 transport-belt 282,28
+e parts/1690 transport-belt 282,29
+e parts/1691 transport-belt 282,30
+e parts/1692 transport-belt 282,31
+e parts/1693 transport-belt 282,32
+e parts/1694 transport-belt 282,33
+e parts/1695 transport-belt 282,34
+e parts/1696 transport-belt 282,35
+e parts/1697 splitter 287,-30
+e parts/1698 transport-belt 286,-29
+e parts/1699 transport-belt 286,-28
+e parts/1700 transport-belt 286,-27
+e parts/1701 transport-belt 286,-26
+e parts/1702 transport-belt 286,-25
+e parts/1703 transport-belt 286,-24
+e parts/1704 transport-belt 286,-23
+e parts/1705 transport-belt 286,-22
+e parts/1706 transport-belt 286,-21
+e parts/1707 transport-belt 286,-20
+e parts/1708 transport-belt 286,-19
+e parts/1709 transport-belt 286,-18
+e parts/1710 transport-belt 286,-17
+e parts/1711 transport-belt 286,-16
+e parts/1712 transport-belt 286,-15
+e parts/1713 transport-belt 286,-14
+e parts/1714 transport-belt 286,-13
+e parts/1715 transport-belt 286,-12
+e parts/1716 transport-belt 286,-11
+e parts/1717 transport-belt 286,-10
+e parts/1718 splitter 287,-9
+e parts/1719 transport-belt 286,-8
+e parts/1720 transport-belt 286,-7
+e parts/1721 splitter 287,-6
+e parts/1722 transport-belt 286,-5
+e parts/1723 transport-belt 286,-4
+e parts/1724 transport-belt 286,-3
+e parts/1725 transport-belt 286,-2
+e parts/1726 transport-belt 286,-1
+e parts/1727 transport-belt 286,0
+e parts/1728 transport-belt 286,1
+e parts/1729 transport-belt 286,2
+e parts/1730 transport-belt 286,3
+e parts/1731 transport-belt 286,4
+e parts/1732 transport-belt 286,5
+e parts/1733 transport-belt 286,6
+e parts/1734 transport-belt 286,7
+e parts/1735 transport-belt 286,8
+e parts/1736 transport-belt 286,9
+e parts/1737 splitter 287,10
+e parts/1738 transport-belt 286,11
+e parts/1739 transport-belt 286,12
+e parts/1740 transport-belt 286,13
+e parts/1741 transport-belt 286,14
+e parts/1742 transport-belt 286,15
+e parts/1743 transport-belt 286,16
+e parts/1744 transport-belt 286,17
+e parts/1745 splitter 287,18
+e parts/1746 transport-belt 286,19
+e parts/1747 transport-belt 286,20
+e parts/1748 transport-belt 286,21
+e parts/1749 transport-belt 286,22
+e parts/1750 transport-belt 286,23
+e parts/1751 transport-belt 286,24
+e parts/1752 transport-belt 286,25
+e parts/1753 transport-belt 286,26
+e parts/1754 transport-belt 286,27
+e parts/1755 transport-belt 286,28
+e parts/1756 transport-belt 286,29
+e parts/1757 transport-belt 286,30
+e parts/1758 transport-belt 286,31
+e parts/1759 transport-belt 286,32
+e parts/1760 transport-belt 286,33
+e parts/1761 splitter 287,34
+e parts/1762 transport-belt 286,35
+e parts/1763 splitter 291,-10
+e parts/1764 transport-belt 290,-9
+e parts/1765 transport-belt 290,-8
+e parts/1766 transport-belt 290,-7
+e parts/1767 transport-belt 290,-6
+e parts/1768 transport-belt 290,-5
+e parts/1769 transport-belt 290,-4
+e parts/1770 transport-belt 290,-3
+e parts/1771 transport-belt 290,-2
+e parts/1772 transport-belt 290,-1
+e parts/1773 transport-belt 290,0
+e parts/1774 transport-belt 290,1
+e parts/1775 transport-belt 290,2
+e parts/1776 transport-belt 290,3
+e parts/1777 transport-belt 290,4
+e parts/1778 transport-belt 290,5
+e parts/1779 transport-belt 290,6
+e parts/1780 transport-belt 290,7
+e parts/1781 transport-belt 290,8
+e parts/1782 transport-belt 290,9
+e parts/1783 transport-belt 290,10
+e parts/1784 transport-belt 290,11
+e parts/1785 transport-belt 290,12
+e parts/1786 transport-belt 290,13
+e parts/1787 transport-belt 290,14
+e parts/1788 transport-belt 290,15
+e parts/1789 transport-belt 290,16
+e parts/1790 transport-belt 290,17
+e parts/1791 transport-belt 290,18
+e parts/1792 transport-belt 290,19
+e parts/1793 transport-belt 290,20
+e parts/1794 transport-belt 290,21
+e parts/1795 transport-belt 290,22
+e parts/1796 transport-belt 290,23
+e parts/1797 transport-belt 290,24
+e parts/1798 transport-belt 290,25
+e parts/1799 transport-belt 290,26
+e parts/1800 splitter 291,27
+e parts/1801 transport-belt 290,28
+e parts/1802 transport-belt 290,29
+e parts/1803 transport-belt 290,30
+e parts/1804 transport-belt 290,31
+e parts/1805 transport-belt 290,32
+e parts/1806 transport-belt 290,33
+e parts/1807 transport-belt 290,34
+e parts/1808 transport-belt 290,35
+e parts/1809 splitter 295,-31
+e parts/1810 transport-belt 294,-30
+e parts/1811 transport-belt 294,-29
+e parts/1812 transport-belt 294,-28
+e parts/1813 transport-belt 294,-27
+e parts/1814 transport-belt 294,-26
+e parts/1815 transport-belt 294,-25
+e parts/1816 transport-belt 294,-24
+e parts/1817 transport-belt 294,-23
+e parts/1818 transport-belt 294,-22
+e parts/1819 transport-belt 294,-21
+e parts/1820 transport-belt 294,-20
+e parts/1821 transport-belt 294,-19
+e parts/1822 transport-belt 294,-18
+e parts/1823 splitter 295,-17
+e parts/1824 transport-belt 294,-16
+e parts/1825 transport-belt 294,-15
+e parts/1826 transport-belt 294,-14
+e parts/1827 transport-belt 294,-13
+e parts/1828 transport-belt 294,-12
+e parts/1829 transport-belt 294,-11
+e parts/1830 transport-belt 294,-10
+e parts/1831 transport-belt 294,-9
+e parts/1832 transport-belt 294,-8
+e parts/1833 transport-belt 294,-7
+e parts/1834 transport-belt 294,-6
+e parts/1835 transport-belt 294,-5
+e parts/1836 transport-belt 294,-4
+e parts/1837 transport-belt 294,-3
+e parts/1838 transport-belt 294,-2
+e parts/1839 transport-belt 294,-1
+e parts/1840 transport-belt 294,0
+e parts/1841 transport-belt 294,1
+e parts/1842 transport-belt 294,2
+e parts/1843 transport-belt 294,3
+e parts/1844 transport-belt 294,4
+e parts/1845 transport-belt 294,5
+e parts/1846 transport-belt 294,6
+e parts/1847 transport-belt 294,7
+e parts/1848 transport-belt 294,8
+e parts/1849 transport-belt 294,9
+e parts/1850 transport-belt 294,10
+e parts/1851 transport-belt 294,11
+e parts/1852 transport-belt 294,12
+e parts/1853 transport-belt 294,13
+e parts/1854 transport-belt 294,14
+e parts/1855 transport-belt 294,15
+e parts/1856 transport-belt 294,16
+e parts/1857 transport-belt 294,17
+e parts/1858 transport-belt 294,18
+e parts/1859 transport-belt 294,19
+e parts/1860 transport-belt 294,20
+e parts/1861 transport-belt 294,21
+e parts/1862 transport-belt 294,22
+e parts/1863 transport-belt 294,23
+e parts/1864 transport-belt 294,24
+e parts/1865 transport-belt 294,25
+e parts/1866 transport-belt 294,26
+e parts/1867 transport-belt 294,27
+e parts/1868 transport-belt 294,28
+e parts/1869 transport-belt 294,29
+e parts/1870 transport-belt 294,30
+e parts/1871 transport-belt 294,31
+e parts/1872 transport-belt 294,32
+e parts/1873 transport-belt 294,33
+e parts/1874 transport-belt 294,34
+e parts/1875 splitter 295,35
+e parts/1876 splitter 299,-34
+e parts/1877 transport-belt 298,-33
+e parts/1878 transport-belt 298,-32
+e parts/1879 transport-belt 298,-31
+e parts/1880 transport-belt 298,-30
+e parts/1881 transport-belt 298,-29
+e parts/1882 transport-belt 298,-28
+e parts/1883 transport-belt 298,-27
+e parts/1884 transport-belt 298,-26
+e parts/1885 transport-belt 298,-25
+e parts/1886 transport-belt 298,-24
+e parts/1887 transport-belt 298,-23
+e parts/1888 transport-belt 298,-22
+e parts/1889 transport-belt 298,-21
+e parts/1890 transport-belt 298,-20
+e parts/1891 transport-belt 298,-19
+e parts/1892 transport-belt 298,-18
+e parts/1893 transport-belt 298,-17
+e parts/1894 transport-belt 298,-16
+e parts/1895 transport-belt 298,-15
+e parts/1896 transport-belt 298,-14
+e parts/1897 transport-belt 298,-13
+e parts/1898 transport-belt 298,-12
+e parts/1899 transport-belt 298,-11
+e parts/1900 transport-belt 298,-10
+e parts/1901 transport-belt 298,-9
+e parts/1902 transport-belt 298,-8
+e parts/1903 transport-belt 298,-7
+e parts/1904 transport-belt 298,-6
+e parts/1905 transport-belt 298,-5
+e parts/1906 transport-belt 298,-4
+e parts/1907 transport-belt 298,-3
+e parts/1908 transport-belt 298,-2
+e parts/1909 transport-belt 298,-1
+e parts/1910 transport-belt 298,0
+e parts/1911 transport-belt 298,1
+e parts/1912 transport-belt 298,2
+e parts/1913 transport-belt 298,3
+e parts/1914 transport-belt 298,4
+e parts/1915 transport-belt 298,5
+e parts/1916 transport-belt 298,6
+e parts/1917 transport-belt 298,7
+e parts/1918 transport-belt 298,8
+e parts/1919 transport-belt 298,9
+e parts/1920 transport-belt 298,10
+e parts/1921 transport-belt 298,11
+e parts/1922 transport-belt 298,12
+e parts/1923 transport-belt 298,13
+e parts/1924 transport-belt 298,14
+e parts/1925 transport-belt 298,15
+e parts/1926 transport-belt 298,16
+e parts/1927 transport-belt 298,17
+e parts/1928 transport-belt 298,18
+e parts/1929 transport-belt 298,19
+e parts/1930 transport-belt 298,20
+e parts/1931 transport-belt 298,21
+e parts/1932 transport-belt 298,22
+e parts/1933 transport-belt 298,23
+e parts/1934 transport-belt 298,24
+e parts/1935 splitter 299,25
+e parts/1936 transport-belt 298,26
+e parts/1937 transport-belt 298,27
+e parts/1938 transport-belt 298,28
+e parts/1939 transport-belt 298,29
+e parts/1940 transport-belt 298,30
+e parts/1941 transport-belt 298,31
+e parts/1942 transport-belt 298,32
+e parts/1943 transport-belt 298,33
+e parts/1944 transport-belt 298,34
+e parts/1945 transport-belt 298,35
+e parts/1946 small-electric-pole 354,-36
+e parts/1947 roboport 310,13
+e parts/1948 small-electric-pole 307,13
+e parts/1949 roboport 351,13
+e parts/1950 small-electric-pole 348,13
+e parts/1951 small-electric-pole 302,13
+e parts/1952 small-electric-pole 326,13
+e parts/1953 small-electric-pole 344,13
+e parts/1954 roboport 310,-21
+e parts/1955 small-electric-pole 307,-21
+e parts/1956 roboport 351,-21
+e parts/1957 small-electric-pole 348,-21
+e parts/1958 small-electric-pole 302,-21
+e parts/1959 small-electric-pole 326,-21
+e parts/1960 small-electric-pole 344,-21
+e parts/1961 small-electric-pole 275,13
+e parts/1962 small-electric-pole 279,13
+e parts/1963 small-electric-pole 283,13
+e parts/1964 small-electric-pole 287,13
+e parts/1965 small-electric-pole 291,13
+e parts/1966 small-electric-pole 295,13
+e parts/1967 small-electric-pole 299,13
+e parts/1968 small-electric-pole 275,-14
+e parts/1969 small-electric-pole 275,-8
+e parts/1970 small-electric-pole 275,-2
+e parts/1971 small-electric-pole 275,4
+e parts/1972 small-electric-pole 275,10
+e parts/1973 underground-belt 254,65 ug=in
+e parts/1974 underground-belt 254,61 ug=out
+e parts/1975 underground-belt 254,60 ug=in
+e parts/1976 underground-belt 254,57 ug=out
+e parts/1977 underground-belt 254,56 ug=in
+e parts/1978 underground-belt 254,51 ug=out
+e parts/1979 underground-belt 258,54 ug=in
+e parts/1980 underground-belt 258,49 ug=out
+e parts/1981 underground-belt 258,44 ug=in
+e parts/1982 underground-belt 258,40 ug=out
+e parts/1983 underground-belt 258,39 ug=in
+e parts/1984 underground-belt 258,36 ug=out
+e parts/1985 transport-belt 254,43
+e parts/1986 transport-belt 254,44
+e parts/1987 transport-belt 254,45
+e parts/1988 transport-belt 254,46
+e parts/1989 transport-belt 254,47
+e parts/1990 transport-belt 254,48
+e parts/1991 transport-belt 254,49
+e parts/1992 transport-belt 254,50
+e parts/1993 transport-belt 254,42 E
+e parts/1994 transport-belt 255,42 E
+e parts/1995 transport-belt 261,43
+e parts/1996 transport-belt 261,44
+e parts/1997 transport-belt 261,45
+e parts/1998 transport-belt 261,46
+e parts/1999 transport-belt 261,47
+e parts/2000 transport-belt 261,48
+e parts/2001 transport-belt 261,49
+e parts/2002 transport-belt 257,42 W
+e parts/2003 transport-belt 258,42 W
+e parts/2004 transport-belt 259,42 W
+e parts/2005 transport-belt 260,42 W
+e parts/2006 transport-belt 261,42 W
+e parts/2007 transport-belt 256,38
+e parts/2008 transport-belt 256,39
+e parts/2009 transport-belt 256,40
+e parts/2010 transport-belt 256,41
+e parts/2011 transport-belt 256,42
+e parts/2012 transport-belt 256,37 E
+e parts/2013 transport-belt 257,37 E
+e parts/2014 transport-belt 258,37 E
+e parts/2015 transport-belt 259,37 E
+e parts/2016 transport-belt 260,37 E
+e parts/2017 transport-belt 261,37 E
+e parts/2018 transport-belt 262,37 E
+e parts/2019 transport-belt 263,37 E
+e parts/2020 transport-belt 264,37 E
+e parts/2021 transport-belt 265,37 E
+e parts/2022 transport-belt 266,37 E
+e parts/2023 transport-belt 267,37 E
+e parts/2024 transport-belt 268,37 E
+e parts/2025 transport-belt 269,37 E
+e parts/2026 transport-belt 270,37 E
+e parts/2027 transport-belt 271,37 E
+e parts/2028 transport-belt 272,37 E
+e parts/2029 transport-belt 273,37 E
+e parts/2030 transport-belt 274,37 E
+e parts/2031 transport-belt 275,37 E
+e parts/2032 transport-belt 276,37 E
+e parts/2033 transport-belt 277,37 E
+e parts/2034 transport-belt 258,45
+e parts/2035 transport-belt 258,46
+e parts/2036 transport-belt 258,47
+e parts/2037 transport-belt 258,48
+e parts/2038 transport-belt 258,35 E
+e parts/2039 transport-belt 259,35 E
+e parts/2040 transport-belt 260,35 E
+e parts/2041 transport-belt 261,35 E
+e parts/2042 transport-belt 262,35 E
+e parts/2043 transport-belt 263,35 E
+e parts/2044 transport-belt 264,35 E
+e parts/2045 transport-belt 265,35 E
+e parts/2046 transport-belt 266,35 E
+e parts/2047 transport-belt 267,35 E
+e parts/2048 transport-belt 268,35 E
+e parts/2049 transport-belt 269,35 E
+e parts/2050 transport-belt 270,35 E
+e parts/2051 transport-belt 271,35 E
+e parts/2052 transport-belt 272,35 E
+e parts/2053 transport-belt 273,35 E
+e parts/2054 transport-belt 274,35 E
+e parts/2055 transport-belt 275,35 E
+e parts/2056 transport-belt 276,35 E
+e parts/2057 underground-belt 277,35 E ug=in
+e parts/2058 underground-belt 280,35 E ug=out
+e parts/2059 underground-belt 281,35 E ug=in
+e parts/2060 underground-belt 284,35 E ug=out
+e parts/2061 transport-belt 285,35 E

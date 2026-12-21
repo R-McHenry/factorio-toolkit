@@ -1,0 +1,5 @@
+assembling-machine-2 322,-14 recipe=gun-turret
+storage-chest 325,-14
+inserter 324,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+fast-inserter 322,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'
+fast-inserter 322,-12 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"gun-turret","type":"item"}}'

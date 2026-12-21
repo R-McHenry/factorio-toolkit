@@ -1010,5 +1010,127 @@ from steady50_ninety
   when built upgrades
   request @259,74 requester-chest assembling-machine-2=4
 ]
+# Midgame mall. Build the common belts once, then release each unlocked group.
+[
+  when done launchSpine and built minePort
+  midHall: paste sb_midhall.fkp @0,0 ghosts strict
+  wire @273,-19 small-electric-pole @275,-14 small-electric-pole copper
+]
+[
+  when done midHall and research advanced-material-processing-2
+  midAdvancedMaterialProcessing2: paste sb_mid_advanced_material_processing_2.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research advanced-material-processing
+  midAdvancedMaterialProcessing: paste sb_mid_advanced_material_processing.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research automation-2
+  midAutomation2: paste sb_mid_automation_2.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research automation
+  midAutomation: paste sb_mid_automation.fkp @0,0 ghosts strict
+]
+[
+  when done midHall
+  midBase: paste sb_mid_base.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research bulk-inserter
+  midBulkInserter: paste sb_mid_bulk_inserter.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research construction-robotics
+  midConstructionRobotics: paste sb_mid_construction_robotics.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research effect-transmission
+  midEffectTransmission: paste sb_mid_effect_transmission.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research electric-energy-accumulators
+  midElectricEnergyAccumulators: paste sb_mid_electric_energy_accumulators.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research electric-energy-distribution-1
+  midElectricEnergyDistribution1: paste sb_mid_electric_energy_distribution_1.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research electric-energy-distribution-2
+  midElectricEnergyDistribution2: paste sb_mid_electric_energy_distribution_2.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research fast-inserter
+  midFastInserter: paste sb_mid_fast_inserter.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research fluid-handling
+  midFluidHandling: paste sb_mid_fluid_handling.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research gun-turret
+  midGunTurret: paste sb_mid_gun_turret.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research lamp
+  midLamp: paste sb_mid_lamp.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research logistic-robotics
+  midLogisticRobotics: paste sb_mid_logistic_robotics.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research logistic-system
+  midLogisticSystem: paste sb_mid_logistic_system.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research logistics-2
+  midLogistics2: paste sb_mid_logistics_2.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research logistics
+  midLogistics: paste sb_mid_logistics.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research nuclear-power
+  midNuclearPower: paste sb_mid_nuclear_power.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research radar
+  midRadar: paste sb_mid_radar.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research repair-pack
+  midRepairPack: paste sb_mid_repair_pack.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research rocket-silo
+  midRocketSilo: paste sb_mid_rocket_silo.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research solar-energy
+  midSolarEnergy: paste sb_mid_solar_energy.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research space-platform-thruster
+  midSpacePlatformThruster: paste sb_mid_space_platform_thruster.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research space-platform
+  midSpacePlatform: paste sb_mid_space_platform.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research steam-power
+  midSteamPower: paste sb_mid_steam_power.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research steel-processing
+  midSteelProcessing: paste sb_mid_steel_processing.fkp @0,0 ghosts strict
+]
+[
+  when done midHall and research uranium-processing
+  midUraniumProcessing: paste sb_mid_uranium_processing.fkp @0,0 ghosts strict
+]
 )
 end 135m

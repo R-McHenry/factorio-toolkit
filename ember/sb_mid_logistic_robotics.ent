@@ -1,0 +1,10 @@
+assembling-machine-2 316,20 recipe=roboport
+storage-chest 319,20
+inserter 318,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+long-handed-inserter 315,18 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+fast-inserter 316,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"roboport","type":"item"}}'
+assembling-machine-2 346,6 recipe=logistic-robot
+storage-chest 349,6
+inserter 348,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+inserter 346,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'
+long-handed-inserter 345,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"logistic-robot","type":"item"}}'

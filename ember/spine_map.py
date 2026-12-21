@@ -53,6 +53,8 @@ def draw():
     for x,w,t in [(235,9,'Structures'),(249,14,'Modules + AM3')]:
         box(X(x)-5,Y(68)-4,w*10,290,'#14263a',5)
         label(X(x+(w-1)/2),1018,t,16,'#ddedff','middle')
+    label(1860,63,'↑   Midgame mall    /    49 assemblers',21,'#74ded7')
+    label(1860,93,'Taps on y50, y55 and y66    •    See Kilnway-mall.svg',16,'#a9bfd4')
     label(1860,154,'Reserved land    /    x264–319',24)
     label(1860,188,'Dashed lines show future routes and footprints.',17,'#9db5cd')
     label(1860,217,'Silo feeds share the north edge. Fluids stay local.',17,'#9db5cd')
@@ -89,6 +91,7 @@ def draw():
                         for drop in drops:
                             row=ROWS[material]
                             if x==drop-1 and n=='splitter' and y==row+1 or x==drop and y>row and d==8:c=colors[material]
+            if name=='sb_midhall':c='#74ded7'
             if name in ('sb_launch','sb_structures','sb_modules'):
                 if x==235:c='#eacf75'
                 elif x==236:c=colors['copper']

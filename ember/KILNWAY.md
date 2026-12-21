@@ -2,6 +2,12 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Midgame mall
+
+[Seven-row layout and stock targets](Kilnway-mall.svg) · [Build order, inputs and lab results](KILNWAY-MALL.md)
+
+The mall draws steel and both circuit types from the bus. Its 49 machines cover 47 products across power, production, logistics, machine upgrades, steam, transport and space. The isolated stock test filled every output bin. The field plan still needs 21 additional feed connections and enough material supply to build the common layout.
+
 ## Green circuit capacity
 
 [Compiled district](Kilnway-spine.svg) · [Repeatable bank](sb_bank.fk) · [Load test](KILNWAY-LAB.md)

@@ -1,0 +1,4 @@
+assembling-machine-2 334,-14 recipe=firearm-magazine
+storage-chest 337,-14
+inserter 336,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+inserter 334,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'

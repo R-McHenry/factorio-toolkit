@@ -1,0 +1,8 @@
+fkp 3 sb_mid_effect_transmission
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 340,30 recipe=beacon
+e parts/2 storage-chest 343,30
+e parts/3 inserter 342,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+e parts/4 long-handed-inserter 339,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+e parts/5 fast-inserter 340,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+e parts/6 fast-inserter 340,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'

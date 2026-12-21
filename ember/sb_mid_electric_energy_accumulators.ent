@@ -1,0 +1,5 @@
+assembling-machine-2 352,6 recipe=accumulator
+storage-chest 355,6
+inserter 354,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"accumulator","type":"item"}}'
+long-handed-inserter 351,4 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"accumulator","type":"item"}}'
+long-handed-inserter 351,8 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"accumulator","type":"item"}}'

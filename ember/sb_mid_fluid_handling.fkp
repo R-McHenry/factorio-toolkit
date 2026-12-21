@@ -1,0 +1,8 @@
+fkp 3 sb_mid_fluid_handling
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 364,30 recipe=pump
+e parts/2 storage-chest 361,30
+e parts/3 inserter 362,30 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+e parts/4 fast-inserter 366,30 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+e parts/5 inserter 364,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'
+e parts/6 long-handed-inserter 363,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"pump","type":"item"}}'

@@ -108,14 +108,13 @@ transport-belt 250,67 S
 transport-belt 250,50 E
 transport-belt 251,50 E
 transport-belt 252,50 E
-transport-belt 253,50 E
-transport-belt 254,50 E
-transport-belt 255,50 E
+underground-belt 253,50 E ug=in
+underground-belt 255,50 E ug=out
 transport-belt 256,50 E
 transport-belt 257,50 E
 transport-belt 258,50 E
 transport-belt 259,50 E
-transport-belt 260,50 E
+splitter 260,50 E
 transport-belt 261,50 E
 transport-belt 262,50 E
 transport-belt 263,50 E
@@ -126,7 +125,7 @@ transport-belt 253,55 E
 transport-belt 254,55 E
 transport-belt 255,55 E
 transport-belt 256,55 E
-transport-belt 257,55 E
+splitter 257,55 E
 transport-belt 258,55 E
 transport-belt 259,55 E
 transport-belt 260,55 E
@@ -136,7 +135,7 @@ transport-belt 263,55 E
 underground-belt 248,66 E ug=in
 underground-belt 251,66 E ug=out
 transport-belt 252,66 E
-transport-belt 253,66 E
+splitter 253,66 E
 transport-belt 254,66 E
 transport-belt 255,66 E
 transport-belt 256,66 E

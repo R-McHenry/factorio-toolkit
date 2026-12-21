@@ -1,0 +1,7 @@
+fkp 3 sb_mid_space_platform_thruster
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 340,-38 recipe=thruster
+e parts/2 storage-chest 343,-38
+e parts/3 inserter 342,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+e parts/4 long-handed-inserter 339,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+e parts/5 fast-inserter 340,-40 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'

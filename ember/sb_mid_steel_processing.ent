@@ -1,0 +1,6 @@
+assembling-machine-2 304,6 recipe=steel-chest
+storage-chest 307,6
+inserter 306,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"steel-chest","type":"item"}}'
+fast-inserter 305,4 N
+inserter 304,4 N
+inserter 304,8 N

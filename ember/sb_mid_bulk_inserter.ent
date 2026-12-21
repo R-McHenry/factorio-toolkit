@@ -1,0 +1,7 @@
+assembling-machine-2 322,-4 recipe=bulk-inserter
+storage-chest 325,-4
+inserter 324,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+inserter 320,-4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+long-handed-inserter 321,-6 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+fast-inserter 322,-6 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+inserter 322,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"bulk-inserter","type":"item"}}'

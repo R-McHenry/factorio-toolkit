@@ -1,11 +1,11 @@
 fkp 3 sb_launch
 inst parts literal origin 0,0 rot 0
+w 0 copper parts/149 parts/150
 w 0 copper parts/150 parts/151
 w 0 copper parts/151 parts/152
 w 0 copper parts/152 parts/153
 w 0 copper parts/153 parts/154
 w 0 copper parts/154 parts/155
-w 0 copper parts/155 parts/156
 e parts/1 transport-belt 235,47 S
 e parts/2 transport-belt 235,48 S
 e parts/3 transport-belt 235,49 S
@@ -116,50 +116,49 @@ e parts/107 transport-belt 250,67 S
 e parts/108 transport-belt 250,50 E
 e parts/109 transport-belt 251,50 E
 e parts/110 transport-belt 252,50 E
-e parts/111 transport-belt 253,50 E
-e parts/112 transport-belt 254,50 E
-e parts/113 transport-belt 255,50 E
-e parts/114 transport-belt 256,50 E
-e parts/115 transport-belt 257,50 E
-e parts/116 transport-belt 258,50 E
-e parts/117 transport-belt 259,50 E
-e parts/118 transport-belt 260,50 E
-e parts/119 transport-belt 261,50 E
-e parts/120 transport-belt 262,50 E
-e parts/121 transport-belt 263,50 E
-e parts/122 underground-belt 249,55 E ug=in
-e parts/123 underground-belt 251,55 E ug=out
-e parts/124 transport-belt 252,55 E
-e parts/125 transport-belt 253,55 E
-e parts/126 transport-belt 254,55 E
-e parts/127 transport-belt 255,55 E
-e parts/128 transport-belt 256,55 E
-e parts/129 transport-belt 257,55 E
-e parts/130 transport-belt 258,55 E
-e parts/131 transport-belt 259,55 E
-e parts/132 transport-belt 260,55 E
-e parts/133 transport-belt 261,55 E
-e parts/134 transport-belt 262,55 E
-e parts/135 transport-belt 263,55 E
-e parts/136 underground-belt 248,66 E ug=in
-e parts/137 underground-belt 251,66 E ug=out
-e parts/138 transport-belt 252,66 E
-e parts/139 transport-belt 253,66 E
-e parts/140 transport-belt 254,66 E
-e parts/141 transport-belt 255,66 E
-e parts/142 transport-belt 256,66 E
-e parts/143 transport-belt 257,66 E
-e parts/144 transport-belt 258,66 E
-e parts/145 transport-belt 259,66 E
-e parts/146 transport-belt 260,66 E
-e parts/147 transport-belt 261,66 E
-e parts/148 transport-belt 262,66 E
-e parts/149 transport-belt 263,66 E
-e parts/150 small-electric-pole 232,71
-e parts/151 small-electric-pole 238,67
-e parts/152 small-electric-pole 244,67
-e parts/153 small-electric-pole 246,71
-e parts/154 small-electric-pole 247,76
-e parts/155 small-electric-pole 251,82
-e parts/156 small-electric-pole 251,86
-e parts/157 roboport 251,89
+e parts/111 underground-belt 253,50 E ug=in
+e parts/112 underground-belt 255,50 E ug=out
+e parts/113 transport-belt 256,50 E
+e parts/114 transport-belt 257,50 E
+e parts/115 transport-belt 258,50 E
+e parts/116 transport-belt 259,50 E
+e parts/117 splitter 260,50 E
+e parts/118 transport-belt 261,50 E
+e parts/119 transport-belt 262,50 E
+e parts/120 transport-belt 263,50 E
+e parts/121 underground-belt 249,55 E ug=in
+e parts/122 underground-belt 251,55 E ug=out
+e parts/123 transport-belt 252,55 E
+e parts/124 transport-belt 253,55 E
+e parts/125 transport-belt 254,55 E
+e parts/126 transport-belt 255,55 E
+e parts/127 transport-belt 256,55 E
+e parts/128 splitter 257,55 E
+e parts/129 transport-belt 258,55 E
+e parts/130 transport-belt 259,55 E
+e parts/131 transport-belt 260,55 E
+e parts/132 transport-belt 261,55 E
+e parts/133 transport-belt 262,55 E
+e parts/134 transport-belt 263,55 E
+e parts/135 underground-belt 248,66 E ug=in
+e parts/136 underground-belt 251,66 E ug=out
+e parts/137 transport-belt 252,66 E
+e parts/138 splitter 253,66 E
+e parts/139 transport-belt 254,66 E
+e parts/140 transport-belt 255,66 E
+e parts/141 transport-belt 256,66 E
+e parts/142 transport-belt 257,66 E
+e parts/143 transport-belt 258,66 E
+e parts/144 transport-belt 259,66 E
+e parts/145 transport-belt 260,66 E
+e parts/146 transport-belt 261,66 E
+e parts/147 transport-belt 262,66 E
+e parts/148 transport-belt 263,66 E
+e parts/149 small-electric-pole 232,71
+e parts/150 small-electric-pole 238,67
+e parts/151 small-electric-pole 244,67
+e parts/152 small-electric-pole 246,71
+e parts/153 small-electric-pole 247,76
+e parts/154 small-electric-pole 251,82
+e parts/155 small-electric-pole 251,86
+e parts/156 roboport 251,89

@@ -1,0 +1,5 @@
+assembling-machine-2 340,-38 recipe=thruster
+storage-chest 343,-38
+inserter 342,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+long-handed-inserter 339,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'
+fast-inserter 340,-40 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"thruster","type":"item"}}'

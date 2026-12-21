@@ -1,0 +1,13 @@
+fkp 3 sb_mid_logistics
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 304,-28 recipe=underground-belt
+e parts/2 storage-chest 307,-28
+e parts/3 inserter 306,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+e parts/4 fast-inserter 304,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+e parts/5 long-handed-inserter 303,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
+e parts/6 assembling-machine-2 316,-28 recipe=splitter
+e parts/7 storage-chest 319,-28
+e parts/8 inserter 318,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+e parts/9 inserter 316,-30 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+e parts/10 inserter 316,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'
+e parts/11 long-handed-inserter 315,-26 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"splitter","type":"item"}}'

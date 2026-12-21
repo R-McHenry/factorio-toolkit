@@ -1,0 +1,15 @@
+assembling-machine-2 304,-14 recipe=offshore-pump
+storage-chest 307,-14
+inserter 306,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"offshore-pump","type":"item"}}'
+long-handed-inserter 303,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"offshore-pump","type":"item"}}'
+inserter 304,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"offshore-pump","type":"item"}}'
+assembling-machine-2 310,-14 recipe=steam-engine
+storage-chest 313,-14
+inserter 312,-14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-engine","type":"item"}}'
+long-handed-inserter 309,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-engine","type":"item"}}'
+fast-inserter 310,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"steam-engine","type":"item"}}'
+assembling-machine-2 346,-14 recipe=boiler
+storage-chest 343,-14
+inserter 344,-14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"boiler","type":"item"}}'
+fast-inserter 348,-14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"boiler","type":"item"}}'
+long-handed-inserter 345,-16 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"boiler","type":"item"}}'

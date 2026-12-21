@@ -1,0 +1,7 @@
+fkp 3 sb_mid_radar
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 328,20 recipe=radar
+e parts/2 storage-chest 331,20
+e parts/3 inserter 330,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"radar","type":"item"}}'
+e parts/4 long-handed-inserter 327,18 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"radar","type":"item"}}'
+e parts/5 inserter 328,18 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"radar","type":"item"}}'

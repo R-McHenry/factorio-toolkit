@@ -1,0 +1,8 @@
+fkp 3 sb_mid_steel_processing
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-2 304,6 recipe=steel-chest
+e parts/2 storage-chest 307,6
+e parts/3 inserter 306,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"steel-chest","type":"item"}}'
+e parts/4 fast-inserter 305,4
+e parts/5 inserter 304,4
+e parts/6 inserter 304,8

@@ -1,0 +1,5 @@
+assembling-machine-2 304,20 recipe=steel-furnace
+storage-chest 307,20
+inserter 306,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"steel-furnace","type":"item"}}'
+inserter 304,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"steel-furnace","type":"item"}}'
+long-handed-inserter 303,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":96,"first_signal":{"name":"steel-furnace","type":"item"}}'

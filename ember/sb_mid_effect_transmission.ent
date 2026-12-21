@@ -1,0 +1,6 @@
+assembling-machine-2 340,30 recipe=beacon
+storage-chest 343,30
+inserter 342,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+long-handed-inserter 339,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+fast-inserter 340,28 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
+fast-inserter 340,32 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"beacon","type":"item"}}'
