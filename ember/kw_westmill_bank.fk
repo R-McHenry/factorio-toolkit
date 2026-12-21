@@ -1,0 +1,9 @@
+import StonePair from "kw_westmill_cell.fk"
+module StoneBank box (0,-5) (31,5) {
+  poles = Literal<file="kw_westmill_bank.ent"> @(0,0)
+  bank = Stack<cell=StonePair,ore=iron-ore,recipe=iron-plate,product=iron-plate,n=16,along=plates> @(0,0,rot 3)
+  port upper, coalUpper: in coal | iron-ore @(0,-5,w)
+  port lower, coalLower: in iron-ore | coal @(0,5,w)
+  port output: out iron-plate @(31,0,e)
+}
+site = StoneBank @(-108,60)

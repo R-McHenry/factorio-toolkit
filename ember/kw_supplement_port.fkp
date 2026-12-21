@@ -1,0 +1,12 @@
+fkp 3 kw_supplement_port
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+e parts/1 small-electric-pole 125,110
+e parts/2 small-electric-pole 125,116
+e parts/3 small-electric-pole 125,122
+e parts/4 small-electric-pole 125,128
+e parts/5 small-electric-pole 125,132
+e parts/6 roboport 128,134

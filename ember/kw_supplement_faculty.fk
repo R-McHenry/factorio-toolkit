@@ -1,0 +1,5 @@
+module Faculty box (-26,-7) (26,6) {
+  bank = Literal<file="kw_supplement_faculty.ent"> @(0,0)
+  port green, red: in logistic-science-pack | automation-science-pack @(-2,-7,n)
+}
+south = Faculty @(128,155)

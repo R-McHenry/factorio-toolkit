@@ -1,0 +1,3 @@
+fkp 3 kw_relayworks_out
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 1,0 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"roboport","type":"item"}}'

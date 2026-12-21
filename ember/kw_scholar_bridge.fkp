@@ -1,0 +1,4 @@
+fkp 3 kw_scholar_bridge
+inst parts literal origin 0,0 rot 0
+e parts/1 small-electric-pole 14,31
+e parts/2 long-handed-inserter 13,33 S

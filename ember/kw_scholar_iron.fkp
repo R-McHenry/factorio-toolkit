@@ -1,0 +1,6 @@
+fkp 3 kw_scholar_iron
+inst parts literal origin 0,0 rot 0
+e parts/1 underground-belt 12,35 E ug=in
+e parts/2 transport-belt 13,35 S
+e parts/3 fast-inserter 13,36 S
+e parts/4 underground-belt 14,35 E ug=out

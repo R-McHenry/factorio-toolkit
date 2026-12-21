@@ -1,0 +1,53 @@
+pipe -8,-36
+pipe -7,-36
+pipe -6,-36
+pipe -5,-36
+pipe -4,-36
+pipe -3,-36
+pipe -2,-36
+pipe -1,-36
+pipe 0,-36
+pipe 1,-36
+pipe 2,-36
+pipe 3,-36
+pipe 4,-36
+pipe 5,-36
+pipe 6,-36
+pipe 7,-36
+pipe -6,-47
+pipe -6,-46
+pipe -6,-45
+pipe -6,-44
+pipe -6,-43
+pipe -6,-42
+pipe -6,-41
+pipe -6,-40
+pipe -6,-39
+pipe -6,-38
+pipe -6,-37
+pipe -5,-47
+pipe -4,-47
+pipe -3,-47
+pipe -2,-47
+pipe -1,-47
+pipe 0,-47
+pipe 1,-47
+pipe 2,-47
+pipe 3,-47
+pipe 5,-37
+small-electric-pole 2,-44
+small-electric-pole 6,-44
+small-electric-pole 2,-40
+small-electric-pole 6,-40
+small-electric-pole 8,-42
+chemical-plant 4,-45 N recipe=explosives
+chemical-plant 4,-39 S recipe=explosives
+requester-chest 4,-42
+inserter 4,-43 S
+inserter 4,-41 N
+inserter 3,-42 E use_filters=true filters='[{"index":1,"name":"steel-plate"}]'
+inserter 5,-42 W use_filters=true filters='[{"index":1,"name":"steel-plate"}]'
+transport-belt 1,-42 W
+transport-belt 2,-42 W
+transport-belt 6,-42 E
+transport-belt 7,-42 E

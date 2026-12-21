@@ -1,0 +1,4 @@
+fkp 3 kw_relayworks_chips
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 267,-18 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e parts/2 storage-chest 268,-18 bar=1

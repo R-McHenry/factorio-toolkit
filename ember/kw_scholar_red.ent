@@ -1,0 +1,4 @@
+inserter 39,-18 N use_filters=true filters='[{"index":1,"name":"advanced-circuit"}]'
+small-electric-pole 40,-18
+inserter 47,-18 N use_filters=true filters='[{"index":1,"name":"advanced-circuit"}]'
+small-electric-pole 48,-18

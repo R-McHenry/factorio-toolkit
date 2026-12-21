@@ -1,0 +1,145 @@
+fkp 3 kw_scholar_steel
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/108 parts/109
+w 0 copper parts/108 parts/112
+w 0 copper parts/109 parts/110
+w 0 copper parts/110 parts/111
+w 0 copper parts/111 parts/124
+w 0 copper parts/112 parts/113
+w 0 copper parts/112 parts/116
+w 0 copper parts/113 parts/114
+w 0 copper parts/114 parts/115
+w 0 copper parts/116 parts/117
+w 0 copper parts/116 parts/120
+w 0 copper parts/117 parts/118
+w 0 copper parts/118 parts/119
+w 0 copper parts/120 parts/121
+w 0 copper parts/121 parts/122
+w 0 copper parts/122 parts/123
+e parts/1 stone-furnace -34,53
+e parts/2 inserter -34,54 S
+e parts/3 inserter -34,51 S
+e parts/4 inserter -34,49 S
+e parts/5 stone-furnace -34,48
+e parts/6 inserter -34,46 S
+e parts/7 stone-furnace -36,53
+e parts/8 inserter -36,54 S
+e parts/9 inserter -36,51 S
+e parts/10 inserter -36,49 S
+e parts/11 stone-furnace -36,48
+e parts/12 inserter -36,46 S
+e parts/13 stone-furnace -38,53
+e parts/14 inserter -38,54 S
+e parts/15 inserter -38,51 S
+e parts/16 inserter -38,49 S
+e parts/17 stone-furnace -38,48
+e parts/18 inserter -38,46 S
+e parts/19 stone-furnace -40,53
+e parts/20 inserter -40,54 S
+e parts/21 inserter -40,51 S
+e parts/22 inserter -40,49 S
+e parts/23 stone-furnace -40,48
+e parts/24 inserter -40,46 S
+e parts/25 stone-furnace -42,53
+e parts/26 inserter -42,54 S
+e parts/27 inserter -42,51 S
+e parts/28 inserter -42,49 S
+e parts/29 stone-furnace -42,48
+e parts/30 inserter -42,46 S
+e parts/31 stone-furnace -44,53
+e parts/32 inserter -44,54 S
+e parts/33 inserter -44,51 S
+e parts/34 inserter -44,49 S
+e parts/35 stone-furnace -44,48
+e parts/36 inserter -44,46 S
+e parts/37 stone-furnace -46,53
+e parts/38 inserter -46,54 S
+e parts/39 inserter -46,51 S
+e parts/40 inserter -46,49 S
+e parts/41 stone-furnace -46,48
+e parts/42 inserter -46,46 S
+e parts/43 stone-furnace -48,53
+e parts/44 inserter -48,54 S
+e parts/45 inserter -48,51 S
+e parts/46 inserter -48,49 S
+e parts/47 stone-furnace -48,48
+e parts/48 inserter -48,46 S
+e parts/49 transport-belt -48,50 W
+e parts/50 transport-belt -47,50 W
+e parts/51 transport-belt -46,50 W
+e parts/52 transport-belt -45,50 W
+e parts/53 transport-belt -44,50 W
+e parts/54 transport-belt -43,50 W
+e parts/55 transport-belt -42,50 W
+e parts/56 transport-belt -41,50 W
+e parts/57 transport-belt -40,50 W
+e parts/58 transport-belt -39,50 W
+e parts/59 transport-belt -38,50 W
+e parts/60 transport-belt -37,50 W
+e parts/61 transport-belt -36,50 W
+e parts/62 transport-belt -35,50 W
+e parts/63 transport-belt -34,50 W
+e parts/64 transport-belt -33,50 W
+e parts/65 transport-belt -32,50 W
+e parts/66 transport-belt -31,50 W
+e parts/67 transport-belt -30,50 W
+e parts/68 transport-belt -48,45 E
+e parts/69 transport-belt -47,45 E
+e parts/70 transport-belt -46,45 E
+e parts/71 transport-belt -45,45 E
+e parts/72 transport-belt -44,45 E
+e parts/73 transport-belt -43,45 E
+e parts/74 transport-belt -42,45 E
+e parts/75 transport-belt -41,45 E
+e parts/76 transport-belt -40,45 E
+e parts/77 transport-belt -39,45 E
+e parts/78 transport-belt -38,45 E
+e parts/79 transport-belt -37,45 E
+e parts/80 transport-belt -36,45 E
+e parts/81 transport-belt -35,45 E
+e parts/82 transport-belt -34,45 E
+e parts/83 transport-belt -33,45 E
+e parts/84 transport-belt -32,45 E
+e parts/85 transport-belt -31,45 E
+e parts/86 splitter -30,45 E
+e parts/87 transport-belt -29,45 E
+e parts/88 transport-belt -28,45 E
+e parts/89 transport-belt -27,45 E
+e parts/90 transport-belt -26,45 S
+e parts/91 transport-belt -26,46 S
+e parts/92 transport-belt -26,47 S
+e parts/93 transport-belt -26,48 S
+e parts/94 transport-belt -26,49 S
+e parts/95 transport-belt -26,50 S
+e parts/96 transport-belt -26,51 S
+e parts/97 transport-belt -26,52 S
+e parts/98 transport-belt -26,53 S
+e parts/99 transport-belt -26,54 S
+e parts/100 transport-belt -26,55 S
+e parts/101 transport-belt -26,56 E
+e parts/102 transport-belt -25,56 E
+e parts/103 inserter -30,55 W filters='[{"index":1,"name":"coal"}]' use_filters=true
+e parts/104 transport-belt -29,52
+e parts/105 transport-belt -29,53
+e parts/106 transport-belt -29,54
+e parts/107 transport-belt -29,55
+e parts/108 small-electric-pole -35,46
+e parts/109 small-electric-pole -35,49
+e parts/110 small-electric-pole -35,51
+e parts/111 small-electric-pole -35,54
+e parts/112 small-electric-pole -39,46
+e parts/113 small-electric-pole -39,49
+e parts/114 small-electric-pole -39,51
+e parts/115 small-electric-pole -39,54
+e parts/116 small-electric-pole -43,46
+e parts/117 small-electric-pole -43,49
+e parts/118 small-electric-pole -43,51
+e parts/119 small-electric-pole -43,54
+e parts/120 small-electric-pole -47,46
+e parts/121 small-electric-pole -47,49
+e parts/122 small-electric-pole -47,51
+e parts/123 small-electric-pole -47,54
+e parts/124 small-electric-pole -31,54
+e parts/125 transport-belt -29,51 W
+e parts/126 transport-belt -30,51 W
+e parts/127 transport-belt -31,51

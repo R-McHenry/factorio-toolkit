@@ -1,0 +1,9 @@
+assembling-machine-2 0,-3
+inserter -2,-3 W
+inserter -1,-1 S
+inserter 1,-1 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"land-mine","type":"item"}}'
+assembling-machine-2 0,3
+inserter -2,3 W
+inserter -1,1 N
+inserter 1,1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"land-mine","type":"item"}}'
+storage-chest 1,0

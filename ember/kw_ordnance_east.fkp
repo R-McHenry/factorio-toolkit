@@ -1,0 +1,12 @@
+fkp 3 kw_ordnance_east
+inst wing module origin 8,-42 rot 0 box -2,-4,2,4
+inst wing/machines literal origin 8,-42 rot 0
+e wing/machines/1 assembling-machine-2 8,-45
+e wing/machines/2 inserter 6,-45 W
+e wing/machines/3 inserter 7,-43 S
+e wing/machines/4 inserter 9,-43 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"land-mine","type":"item"}}'
+e wing/machines/5 assembling-machine-2 8,-39
+e wing/machines/6 inserter 6,-39 W
+e wing/machines/7 inserter 7,-41
+e wing/machines/8 inserter 9,-41 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"land-mine","type":"item"}}'
+e wing/machines/9 storage-chest 9,-42

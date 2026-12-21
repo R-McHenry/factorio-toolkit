@@ -1,0 +1,38 @@
+import Assembler from "machines.fk"
+module PairedScience box (0,0) (49,29) {
+  runs = Literal<file="kw_supplement_pair.ent"> @(0,0)
+  port iron: in iron-plate @(47,0,n)
+  port copper: in copper-plate @(49,0,n)
+  port logistic, automatic: out logistic-science-pack | automation-science-pack @(21,29,s)
+  gear0 = Assembler<entity=assembling-machine-2,recipe=iron-gear-wheel> @(31,9)
+  gear1 = Assembler<entity=assembling-machine-2,recipe=iron-gear-wheel> @(37,9)
+  cable = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(46,17)
+  board = Assembler<entity=assembling-machine-2,recipe=electronic-circuit> @(46,21)
+  arm = Assembler<entity=assembling-machine-2,recipe=inserter> @(42,21)
+  belt = Assembler<entity=assembling-machine-2,recipe=transport-belt> @(36,21)
+  red0 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(1,16)
+  red1 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(4,16)
+  red2 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(7,16)
+  red3 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(10,16)
+  red4 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(13,16)
+  red5 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(16,16)
+  red6 = Assembler<entity=assembling-machine-2,recipe=automation-science-pack> @(19,16)
+  green0 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(1,22)
+  green1 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(4,22)
+  green2 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(7,22)
+  green3 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(10,22)
+  green4 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(13,22)
+  green5 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(16,22)
+  green6 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(19,22)
+  green7 = Assembler<entity=assembling-machine-2,recipe=logistic-science-pack> @(22,22)
+  net metal: iron -> gear0.feed, gear1.feed, board.feed, belt.feed, arm.feed
+  net stock: copper -> cable.feed, red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, red6.feed
+  net gears: gear0.take, gear1.take -> belt.feed, arm.feed, red0.feed, red1.feed, red2.feed, red3.feed, red4.feed, red5.feed, red6.feed
+  net winding: cable.take -> board.feed
+  net chips: board.take -> arm.feed
+  net belts: belt.take -> green0.feed, green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed, green7.feed
+  net arms: arm.take -> green0.feed, green1.feed, green2.feed, green3.feed, green4.feed, green5.feed, green6.feed, green7.feed
+  net resultRed: red0.take, red1.take, red2.take, red3.take, red4.take, red5.take, red6.take -> automatic
+  net resultGreen: green0.take, green1.take, green2.take, green3.take, green4.take, green5.take, green6.take, green7.take -> logistic
+}
+rib = PairedScience @(105,118)

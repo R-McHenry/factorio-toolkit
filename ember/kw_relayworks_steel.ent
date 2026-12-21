@@ -1,0 +1,130 @@
+fast-inserter -75,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+fast-inserter -74,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+small-electric-pole -73,61
+transport-belt -74,62 W
+transport-belt -75,62 S
+transport-belt -75,63 S
+transport-belt -75,64 S
+transport-belt -75,65 S
+transport-belt -103,66 W
+transport-belt -102,66 W
+transport-belt -101,66 W
+transport-belt -100,66 W
+transport-belt -99,66 W
+transport-belt -98,66 W
+transport-belt -97,66 W
+transport-belt -96,66 W
+transport-belt -95,66 W
+transport-belt -94,66 W
+transport-belt -93,66 W
+transport-belt -92,66 W
+transport-belt -91,66 W
+transport-belt -90,66 W
+transport-belt -89,66 W
+transport-belt -88,66 W
+transport-belt -87,66 W
+transport-belt -86,66 W
+transport-belt -85,66 W
+transport-belt -84,66 W
+transport-belt -83,66 W
+transport-belt -82,66 W
+transport-belt -81,66 W
+transport-belt -80,66 W
+transport-belt -79,66 W
+transport-belt -78,66 W
+transport-belt -77,66 W
+transport-belt -76,66 W
+transport-belt -75,66 W
+transport-belt -103,71 E
+transport-belt -102,71 E
+transport-belt -101,71 E
+transport-belt -100,71 E
+transport-belt -99,71 E
+transport-belt -98,71 E
+transport-belt -97,71 E
+transport-belt -96,71 E
+transport-belt -95,71 E
+transport-belt -94,71 E
+transport-belt -93,71 E
+transport-belt -92,71 E
+transport-belt -91,71 E
+transport-belt -90,71 E
+transport-belt -89,71 E
+transport-belt -88,71 E
+transport-belt -87,71 E
+transport-belt -86,71 E
+transport-belt -85,71 E
+transport-belt -84,71 E
+transport-belt -83,71 E
+transport-belt -82,71 E
+transport-belt -81,71 E
+transport-belt -80,71 E
+transport-belt -79,71 E
+transport-belt -78,71 E
+transport-belt -77,71 E
+transport-belt -76,71 E
+transport-belt -75,71 E
+stone-furnace -76,69
+inserter -76,67 N
+long-handed-inserter -77,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -76,70 N
+stone-furnace -78,69
+inserter -78,67 N
+long-handed-inserter -79,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -78,70 N
+stone-furnace -81,69
+inserter -81,67 N
+long-handed-inserter -82,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -81,70 N
+stone-furnace -83,69
+inserter -83,67 N
+long-handed-inserter -84,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -83,70 N
+stone-furnace -86,69
+inserter -86,67 N
+long-handed-inserter -87,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -86,70 N
+stone-furnace -88,69
+inserter -88,67 N
+long-handed-inserter -89,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -88,70 N
+stone-furnace -91,69
+inserter -91,67 N
+long-handed-inserter -92,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -91,70 N
+stone-furnace -93,69
+inserter -93,67 N
+long-handed-inserter -94,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -93,70 N
+stone-furnace -96,69
+inserter -96,67 N
+long-handed-inserter -97,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -96,70 N
+stone-furnace -98,69
+inserter -98,67 N
+long-handed-inserter -99,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -98,70 N
+stone-furnace -101,69
+inserter -101,67 N
+long-handed-inserter -102,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -101,70 N
+stone-furnace -103,69
+inserter -103,67 N
+long-handed-inserter -104,67 N use_filters=true filters='[{"index":1,"name":"coal"}]'
+inserter -103,70 N
+small-electric-pole -105,67
+small-electric-pole -105,70
+small-electric-pole -100,67
+small-electric-pole -100,70
+small-electric-pole -95,67
+small-electric-pole -95,70
+small-electric-pole -90,67
+small-electric-pole -90,70
+small-electric-pole -85,67
+small-electric-pole -85,70
+small-electric-pole -80,67
+small-electric-pole -80,70
+small-electric-pole -75,67
+small-electric-pole -75,70
+inserter -74,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+storage-chest -73,71 bar=2

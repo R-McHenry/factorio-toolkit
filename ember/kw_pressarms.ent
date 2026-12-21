@@ -1,0 +1,4 @@
+inserter 1,-2 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+inserter 1,0 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"roboport","type":"item"}}'
+inserter -3,-2 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"steel-furnace","type":"item"}}'
+inserter 3,0 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":36,"first_signal":{"name":"assembling-machine-2","type":"item"}}'

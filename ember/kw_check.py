@@ -46,7 +46,7 @@ def join(a,b):
     assert math.dist(a,b)<=7.5,(a,b)
     links[a].add(b)
     links[b].add(a)
-for stem in science+'kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
+for stem in science+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='small-electric-pole':poles.add(l.xy(e))
@@ -58,8 +58,10 @@ for stem in science+'kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw
 armstamp=next(n for n in ('kw_crate_arm','kw_armwing') if f'paste {n}.fkp ' in Path('kilnway.plan').read_text())
 arms=read_layout(armstamp+'.fkp')
 assert any(e.name=='small-electric-pole' and arms.xy(e)==(103,64) for e in arms.entities.values())
-live=spine_poles|{(103,64)}|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}
-for vals in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',Path('kilnway.plan').read_text()):
+live=spine_poles|{(103,64),(85,21)}|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}
+# Ring roots and the complete return path are independently checked below.
+local_wires=Path('kilnway.plan').read_text().split('# Four connected mine rows.')[0]
+for vals in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',local_wires):
     x,y,i,j=map(int,vals)
     if (x,y) in poles or (i,j) in poles:
         assert {(x,y),(i,j)}<=live|poles,(x,y,i,j)
@@ -169,8 +171,12 @@ if 'kw_ore2.fkp' in plan:
     kw_bankfeed.check()
     for stem in ('kw_eastcap_trunk','kw_eastcap_lead','kw_eastcap_rest','kw_orepair',
                  'kw_ore2','kw_yard_mill','kw_bankfeed','kw_banktaps','kw_amspur',
-                 'kw_presscap','kw_cuscale_split','kw_cuscale_bin'):
+                 'kw_pressrequests','kw_pressarms','kw_cuscale_split','kw_cuscale_bin'):
         assert plan.count('paste '+stem+'.fkp ')==1,stem
+    def outlet_set(stem):
+        l=read_layout(stem+'.fkp')
+        return Counter((e.name,l.xy(e),l.dir(e),e.attrs) for e in l.entities.values())
+    assert outlet_set('kw_presscap')==outlet_set('kw_pressarms')+outlet_set('kw_pressrequests')
     assert 'paste kw_firstore.fkp' not in plan
     assert 'when built steelrow' not in plan, 'The iron bypass replaces two tiles of steelrow'
     assert 'when made steel-furnace >= 148' in plan
@@ -193,6 +199,15 @@ import kw_crate
 kw_crate.check()
 import kw_cargo
 kw_cargo.check()
+import kw_westfuel, kw_steamfeed, kw_masonry, kw_westmill
+for module in (kw_westfuel,kw_steamfeed,kw_masonry,kw_westmill):
+    module.check()
+import kw_rim,kw_relayworks,kw_ordnance,kw_rivet
+assert kw_rim.compile_rim() in plan
+kw_ordnance.check()
+kw_relayworks.check()
+kw_rivet.check()
+assert kw_rivet.orders() in plan
 kw_generation.check_shop()
 kw_generation.check_plant()
 verify_frames()

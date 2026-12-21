@@ -1,0 +1,451 @@
+fkp 3 kw_supplement_pair
+inst rib module origin 105,118 rot 0 box 0,0,49,29
+inst rib/arm module origin 147,139 rot 0 box -1,-1,1,1
+inst rib/arm/m literal origin 147,139 rot 0
+inst rib/belt module origin 141,139 rot 0 box -1,-1,1,1
+inst rib/belt/m literal origin 141,139 rot 0
+inst rib/board module origin 151,139 rot 0 box -1,-1,1,1
+inst rib/board/m literal origin 151,139 rot 0
+inst rib/cable module origin 151,135 rot 0 box -1,-1,1,1
+inst rib/cable/m literal origin 151,135 rot 0
+inst rib/gear0 module origin 136,127 rot 0 box -1,-1,1,1
+inst rib/gear0/m literal origin 136,127 rot 0
+inst rib/gear1 module origin 142,127 rot 0 box -1,-1,1,1
+inst rib/gear1/m literal origin 142,127 rot 0
+inst rib/green0 module origin 106,140 rot 0 box -1,-1,1,1
+inst rib/green0/m literal origin 106,140 rot 0
+inst rib/green1 module origin 109,140 rot 0 box -1,-1,1,1
+inst rib/green1/m literal origin 109,140 rot 0
+inst rib/green2 module origin 112,140 rot 0 box -1,-1,1,1
+inst rib/green2/m literal origin 112,140 rot 0
+inst rib/green3 module origin 115,140 rot 0 box -1,-1,1,1
+inst rib/green3/m literal origin 115,140 rot 0
+inst rib/green4 module origin 118,140 rot 0 box -1,-1,1,1
+inst rib/green4/m literal origin 118,140 rot 0
+inst rib/green5 module origin 121,140 rot 0 box -1,-1,1,1
+inst rib/green5/m literal origin 121,140 rot 0
+inst rib/green6 module origin 124,140 rot 0 box -1,-1,1,1
+inst rib/green6/m literal origin 124,140 rot 0
+inst rib/green7 module origin 127,140 rot 0 box -1,-1,1,1
+inst rib/green7/m literal origin 127,140 rot 0
+inst rib/red0 module origin 106,134 rot 0 box -1,-1,1,1
+inst rib/red0/m literal origin 106,134 rot 0
+inst rib/red1 module origin 109,134 rot 0 box -1,-1,1,1
+inst rib/red1/m literal origin 109,134 rot 0
+inst rib/red2 module origin 112,134 rot 0 box -1,-1,1,1
+inst rib/red2/m literal origin 112,134 rot 0
+inst rib/red3 module origin 115,134 rot 0 box -1,-1,1,1
+inst rib/red3/m literal origin 115,134 rot 0
+inst rib/red4 module origin 118,134 rot 0 box -1,-1,1,1
+inst rib/red4/m literal origin 118,134 rot 0
+inst rib/red5 module origin 121,134 rot 0 box -1,-1,1,1
+inst rib/red5/m literal origin 121,134 rot 0
+inst rib/red6 module origin 124,134 rot 0 box -1,-1,1,1
+inst rib/red6/m literal origin 124,134 rot 0
+inst rib/runs literal origin 105,118 rot 0
+net rib/arms
+net rib/belts
+net rib/chips
+net rib/gears
+net rib/metal
+net rib/resultGreen
+net rib/resultRed
+net rib/stock
+net rib/winding
+w 0 copper rib/runs/93 rib/runs/94
+w 0 copper rib/runs/93 rib/runs/98
+w 0 copper rib/runs/93 rib/runs/334
+w 0 copper rib/runs/98 rib/runs/99
+w 0 copper rib/runs/99 rib/runs/148
+w 0 copper rib/runs/148 rib/runs/149
+w 0 copper rib/runs/149 rib/runs/150
+w 0 copper rib/runs/150 rib/runs/151
+w 0 copper rib/runs/151 rib/runs/152
+w 0 copper rib/runs/151 rib/runs/153
+w 0 copper rib/runs/153 rib/runs/154
+w 0 copper rib/runs/260 rib/runs/262
+w 0 copper rib/runs/260 rib/runs/264
+w 0 copper rib/runs/262 rib/runs/266
+w 0 copper rib/runs/262 rib/runs/288
+w 0 copper rib/runs/264 rib/runs/268
+w 0 copper rib/runs/266 rib/runs/270
+w 0 copper rib/runs/266 rib/runs/292
+w 0 copper rib/runs/268 rib/runs/272
+w 0 copper rib/runs/270 rib/runs/274
+w 0 copper rib/runs/270 rib/runs/296
+w 0 copper rib/runs/272 rib/runs/276
+w 0 copper rib/runs/274 rib/runs/278
+w 0 copper rib/runs/274 rib/runs/300
+w 0 copper rib/runs/276 rib/runs/280
+w 0 copper rib/runs/278 rib/runs/282
+w 0 copper rib/runs/278 rib/runs/304
+w 0 copper rib/runs/280 rib/runs/284
+w 0 copper rib/runs/282 rib/runs/286
+w 0 copper rib/runs/282 rib/runs/308
+w 0 copper rib/runs/286 rib/runs/312
+w 0 copper rib/runs/288 rib/runs/290
+w 0 copper rib/runs/290 rib/runs/294
+w 0 copper rib/runs/294 rib/runs/298
+w 0 copper rib/runs/298 rib/runs/302
+w 0 copper rib/runs/302 rib/runs/306
+w 0 copper rib/runs/306 rib/runs/310
+w 0 copper rib/runs/310 rib/runs/314
+w 0 copper rib/runs/312 rib/runs/316
+w 0 copper rib/runs/314 rib/runs/318
+w 0 copper rib/runs/314 rib/runs/335
+e rib/arm/m/m assembling-machine-2 147,139 recipe=inserter
+e rib/belt/m/m assembling-machine-2 141,139 recipe=transport-belt
+e rib/board/m/m assembling-machine-2 151,139 recipe=electronic-circuit
+e rib/cable/m/m assembling-machine-2 151,135 recipe=copper-cable
+e rib/gear0/m/m assembling-machine-2 136,127 recipe=iron-gear-wheel
+e rib/gear1/m/m assembling-machine-2 142,127 recipe=iron-gear-wheel
+e rib/green0/m/m assembling-machine-2 106,140 recipe=logistic-science-pack
+e rib/green1/m/m assembling-machine-2 109,140 recipe=logistic-science-pack
+e rib/green2/m/m assembling-machine-2 112,140 recipe=logistic-science-pack
+e rib/green3/m/m assembling-machine-2 115,140 recipe=logistic-science-pack
+e rib/green4/m/m assembling-machine-2 118,140 recipe=logistic-science-pack
+e rib/green5/m/m assembling-machine-2 121,140 recipe=logistic-science-pack
+e rib/green6/m/m assembling-machine-2 124,140 recipe=logistic-science-pack
+e rib/green7/m/m assembling-machine-2 127,140 recipe=logistic-science-pack
+e rib/red0/m/m assembling-machine-2 106,134 recipe=automation-science-pack
+e rib/red1/m/m assembling-machine-2 109,134 recipe=automation-science-pack
+e rib/red2/m/m assembling-machine-2 112,134 recipe=automation-science-pack
+e rib/red3/m/m assembling-machine-2 115,134 recipe=automation-science-pack
+e rib/red4/m/m assembling-machine-2 118,134 recipe=automation-science-pack
+e rib/red5/m/m assembling-machine-2 121,134 recipe=automation-science-pack
+e rib/red6/m/m assembling-machine-2 124,134 recipe=automation-science-pack
+e rib/runs/1 transport-belt 152,118 S
+e rib/runs/2 transport-belt 152,119 S
+e rib/runs/3 transport-belt 152,120 S
+e rib/runs/4 splitter 151,121 S
+e rib/runs/5 transport-belt 151,122 S
+e rib/runs/6 transport-belt 151,123 S
+e rib/runs/7 transport-belt 150,124 W
+e rib/runs/8 transport-belt 151,124 W
+e rib/runs/9 splitter 149,124 W
+e rib/runs/10 transport-belt 135,124 W
+e rib/runs/11 transport-belt 136,124 W
+e rib/runs/12 transport-belt 137,124 W
+e rib/runs/13 transport-belt 138,124 W
+e rib/runs/14 transport-belt 139,124 W
+e rib/runs/15 transport-belt 140,124 W
+e rib/runs/16 transport-belt 141,124 W
+e rib/runs/17 transport-belt 142,124 W
+e rib/runs/18 transport-belt 143,124 W
+e rib/runs/19 transport-belt 144,124 W
+e rib/runs/20 transport-belt 145,124 W
+e rib/runs/21 transport-belt 146,124 W
+e rib/runs/22 transport-belt 147,124 W
+e rib/runs/23 transport-belt 148,124 W
+e rib/runs/24 transport-belt 148,125 S
+e rib/runs/25 transport-belt 148,126 S
+e rib/runs/26 transport-belt 148,127 S
+e rib/runs/27 transport-belt 148,128 S
+e rib/runs/28 underground-belt 148,129 S ug=in
+e rib/runs/29 underground-belt 148,133 S ug=out
+e rib/runs/30 transport-belt 148,134 S
+e rib/runs/31 transport-belt 148,135 S
+e rib/runs/32 transport-belt 148,136 S
+e rib/runs/33 transport-belt 148,137 W
+e rib/runs/34 transport-belt 147,137
+e rib/runs/35 transport-belt 152,122 E
+e rib/runs/36 transport-belt 153,122 E
+e rib/runs/37 transport-belt 154,122 S
+e rib/runs/38 transport-belt 154,123 S
+e rib/runs/39 transport-belt 154,124 S
+e rib/runs/40 transport-belt 154,125 S
+e rib/runs/41 transport-belt 154,126 S
+e rib/runs/42 transport-belt 154,127 S
+e rib/runs/43 transport-belt 154,128 S
+e rib/runs/44 transport-belt 154,129 S
+e rib/runs/45 transport-belt 154,130 S
+e rib/runs/46 transport-belt 154,131 S
+e rib/runs/47 transport-belt 154,132 S
+e rib/runs/48 transport-belt 154,133 S
+e rib/runs/49 transport-belt 154,134 S
+e rib/runs/50 transport-belt 154,135 S
+e rib/runs/51 transport-belt 154,136 S
+e rib/runs/52 transport-belt 154,137 S
+e rib/runs/53 transport-belt 154,138 S
+e rib/runs/54 transport-belt 154,139 S
+e rib/runs/55 transport-belt 154,118 S
+e rib/runs/56 transport-belt 154,119 W
+e rib/runs/57 transport-belt 153,119 S
+e rib/runs/58 underground-belt 153,120 S ug=in
+e rib/runs/59 underground-belt 153,124 S ug=out
+e rib/runs/60 transport-belt 153,125 S
+e rib/runs/61 transport-belt 153,126 S
+e rib/runs/62 transport-belt 153,127 S
+e rib/runs/63 transport-belt 153,128 S
+e rib/runs/64 transport-belt 153,129 S
+e rib/runs/65 transport-belt 153,130 S
+e rib/runs/66 transport-belt 153,131 S
+e rib/runs/67 transport-belt 136,132 W
+e rib/runs/68 transport-belt 137,132 W
+e rib/runs/69 transport-belt 138,132 W
+e rib/runs/70 transport-belt 139,132 W
+e rib/runs/71 transport-belt 140,132 W
+e rib/runs/72 transport-belt 141,132 W
+e rib/runs/73 transport-belt 142,132 W
+e rib/runs/74 transport-belt 143,132 W
+e rib/runs/75 transport-belt 144,132 W
+e rib/runs/76 transport-belt 145,132 W
+e rib/runs/77 transport-belt 146,132 W
+e rib/runs/78 transport-belt 147,132 W
+e rib/runs/79 transport-belt 148,132 W
+e rib/runs/80 transport-belt 149,132 W
+e rib/runs/81 transport-belt 150,132 W
+e rib/runs/82 transport-belt 151,132 W
+e rib/runs/83 transport-belt 152,132 W
+e rib/runs/84 transport-belt 153,132 W
+e rib/runs/85 underground-belt 135,132 W ug=in
+e rib/runs/86 underground-belt 133,132 W ug=out
+e rib/runs/87 transport-belt 131,132 W
+e rib/runs/88 transport-belt 132,132 W
+e rib/runs/89 transport-belt 130,132
+e rib/runs/90 fast-inserter 135,125
+e rib/runs/91 fast-inserter 137,125
+e rib/runs/92 fast-inserter 136,129
+e rib/runs/93 small-electric-pole 136,125
+e rib/runs/94 small-electric-pole 137,129
+e rib/runs/95 fast-inserter 141,125
+e rib/runs/96 fast-inserter 143,125
+e rib/runs/97 fast-inserter 142,129
+e rib/runs/98 small-electric-pole 142,125
+e rib/runs/99 small-electric-pole 143,129
+e rib/runs/100 transport-belt 136,130 W
+e rib/runs/101 transport-belt 137,130 W
+e rib/runs/102 transport-belt 138,130 W
+e rib/runs/103 transport-belt 139,130 W
+e rib/runs/104 transport-belt 140,130 W
+e rib/runs/105 transport-belt 141,130 W
+e rib/runs/106 transport-belt 142,130 W
+e rib/runs/107 splitter 135,130 W
+e rib/runs/108 transport-belt 131,130 W
+e rib/runs/109 transport-belt 132,130 W
+e rib/runs/110 transport-belt 133,130 W
+e rib/runs/111 transport-belt 134,130 W
+e rib/runs/112 transport-belt 130,130 S
+e rib/runs/113 transport-belt 134,131 S
+e rib/runs/114 transport-belt 134,132 S
+e rib/runs/115 transport-belt 134,133 S
+e rib/runs/116 transport-belt 134,134 E
+e rib/runs/117 transport-belt 135,134 E
+e rib/runs/118 transport-belt 136,134 E
+e rib/runs/119 transport-belt 137,134 E
+e rib/runs/120 transport-belt 138,134 E
+e rib/runs/121 transport-belt 139,134 E
+e rib/runs/122 transport-belt 140,134 E
+e rib/runs/123 transport-belt 141,134 E
+e rib/runs/124 transport-belt 142,134 E
+e rib/runs/125 transport-belt 143,134 E
+e rib/runs/126 transport-belt 144,134 E
+e rib/runs/127 transport-belt 145,134 E
+e rib/runs/128 transport-belt 146,134 E
+e rib/runs/129 transport-belt 147,134 S
+e rib/runs/130 transport-belt 147,135 S
+e rib/runs/131 transport-belt 140,136 W
+e rib/runs/132 transport-belt 141,136 W
+e rib/runs/133 transport-belt 142,136 W
+e rib/runs/134 transport-belt 143,136 W
+e rib/runs/135 transport-belt 144,136 W
+e rib/runs/136 transport-belt 145,136 W
+e rib/runs/137 transport-belt 146,136 W
+e rib/runs/138 transport-belt 147,136 W
+e rib/runs/139 fast-inserter 151,133
+e rib/runs/140 fast-inserter 150,137
+e rib/runs/141 fast-inserter 152,137
+e rib/runs/142 fast-inserter 153,139 E
+e rib/runs/143 fast-inserter 149,139 E
+e rib/runs/144 fast-inserter 146,137
+e rib/runs/145 fast-inserter 147,141
+e rib/runs/146 fast-inserter 141,137
+e rib/runs/147 fast-inserter 141,141
+e rib/runs/148 small-electric-pole 147,129
+e rib/runs/149 small-electric-pole 150,133
+e rib/runs/150 small-electric-pole 151,137
+e rib/runs/151 small-electric-pole 145,137
+e rib/runs/152 small-electric-pole 146,141
+e rib/runs/153 small-electric-pole 140,137
+e rib/runs/154 small-electric-pole 140,141
+e rib/runs/155 transport-belt 147,142 S
+e rib/runs/156 transport-belt 147,143 S
+e rib/runs/157 transport-belt 136,144 W
+e rib/runs/158 transport-belt 137,144 W
+e rib/runs/159 transport-belt 138,144 W
+e rib/runs/160 transport-belt 139,144 W
+e rib/runs/161 transport-belt 140,144 W
+e rib/runs/162 transport-belt 141,144 W
+e rib/runs/163 transport-belt 142,144 W
+e rib/runs/164 transport-belt 143,144 W
+e rib/runs/165 transport-belt 144,144 W
+e rib/runs/166 transport-belt 145,144 W
+e rib/runs/167 transport-belt 146,144 W
+e rib/runs/168 transport-belt 147,144 W
+e rib/runs/169 transport-belt 135,144
+e rib/runs/170 transport-belt 136,142 W
+e rib/runs/171 transport-belt 137,142 W
+e rib/runs/172 transport-belt 138,142 W
+e rib/runs/173 transport-belt 139,142 W
+e rib/runs/174 transport-belt 140,142 W
+e rib/runs/175 transport-belt 141,142 W
+e rib/runs/176 transport-belt 135,142 S
+e rib/runs/177 transport-belt 106,143 W
+e rib/runs/178 transport-belt 107,143 W
+e rib/runs/179 transport-belt 108,143 W
+e rib/runs/180 transport-belt 109,143 W
+e rib/runs/181 transport-belt 110,143 W
+e rib/runs/182 transport-belt 111,143 W
+e rib/runs/183 transport-belt 112,143 W
+e rib/runs/184 transport-belt 113,143 W
+e rib/runs/185 transport-belt 114,143 W
+e rib/runs/186 transport-belt 115,143 W
+e rib/runs/187 transport-belt 116,143 W
+e rib/runs/188 transport-belt 117,143 W
+e rib/runs/189 transport-belt 118,143 W
+e rib/runs/190 transport-belt 119,143 W
+e rib/runs/191 transport-belt 120,143 W
+e rib/runs/192 transport-belt 121,143 W
+e rib/runs/193 transport-belt 122,143 W
+e rib/runs/194 transport-belt 123,143 W
+e rib/runs/195 transport-belt 124,143 W
+e rib/runs/196 transport-belt 125,143 W
+e rib/runs/197 transport-belt 126,143 W
+e rib/runs/198 transport-belt 127,143 W
+e rib/runs/199 transport-belt 128,143 W
+e rib/runs/200 transport-belt 129,143 W
+e rib/runs/201 transport-belt 130,143 W
+e rib/runs/202 transport-belt 131,143 W
+e rib/runs/203 transport-belt 132,143 W
+e rib/runs/204 transport-belt 133,143 W
+e rib/runs/205 transport-belt 134,143 W
+e rib/runs/206 transport-belt 135,143 W
+e rib/runs/207 transport-belt 106,131 W
+e rib/runs/208 transport-belt 107,131 W
+e rib/runs/209 transport-belt 108,131 W
+e rib/runs/210 transport-belt 109,131 W
+e rib/runs/211 transport-belt 110,131 W
+e rib/runs/212 transport-belt 111,131 W
+e rib/runs/213 transport-belt 112,131 W
+e rib/runs/214 transport-belt 113,131 W
+e rib/runs/215 transport-belt 114,131 W
+e rib/runs/216 transport-belt 115,131 W
+e rib/runs/217 transport-belt 116,131 W
+e rib/runs/218 transport-belt 117,131 W
+e rib/runs/219 transport-belt 118,131 W
+e rib/runs/220 transport-belt 119,131 W
+e rib/runs/221 transport-belt 120,131 W
+e rib/runs/222 transport-belt 121,131 W
+e rib/runs/223 transport-belt 122,131 W
+e rib/runs/224 transport-belt 123,131 W
+e rib/runs/225 transport-belt 124,131 W
+e rib/runs/226 transport-belt 125,131 W
+e rib/runs/227 transport-belt 126,131 W
+e rib/runs/228 transport-belt 127,131 W
+e rib/runs/229 transport-belt 128,131 W
+e rib/runs/230 transport-belt 129,131 W
+e rib/runs/231 transport-belt 130,131 W
+e rib/runs/232 transport-belt 106,137 E
+e rib/runs/233 transport-belt 107,137 E
+e rib/runs/234 transport-belt 108,137 E
+e rib/runs/235 transport-belt 109,137 E
+e rib/runs/236 transport-belt 110,137 E
+e rib/runs/237 transport-belt 111,137 E
+e rib/runs/238 transport-belt 112,137 E
+e rib/runs/239 transport-belt 113,137 E
+e rib/runs/240 transport-belt 114,137 E
+e rib/runs/241 transport-belt 115,137 E
+e rib/runs/242 transport-belt 116,137 E
+e rib/runs/243 transport-belt 117,137 E
+e rib/runs/244 transport-belt 118,137 E
+e rib/runs/245 transport-belt 119,137 E
+e rib/runs/246 transport-belt 120,137 E
+e rib/runs/247 transport-belt 121,137 E
+e rib/runs/248 transport-belt 122,137 E
+e rib/runs/249 transport-belt 123,137 E
+e rib/runs/250 transport-belt 124,137 E
+e rib/runs/251 transport-belt 125,137 E
+e rib/runs/252 transport-belt 126,137 E
+e rib/runs/253 transport-belt 127,137 E
+e rib/runs/254 transport-belt 128,137 E
+e rib/runs/255 transport-belt 129,137 E
+e rib/runs/256 transport-belt 130,137 E
+e rib/runs/257 transport-belt 131,137 E
+e rib/runs/258 transport-belt 132,137 E
+e rib/runs/259 inserter 106,132
+e rib/runs/260 small-electric-pole 105,132
+e rib/runs/261 inserter 106,136
+e rib/runs/262 small-electric-pole 105,136
+e rib/runs/263 inserter 109,132
+e rib/runs/264 small-electric-pole 108,132
+e rib/runs/265 inserter 109,136
+e rib/runs/266 small-electric-pole 108,136
+e rib/runs/267 inserter 112,132
+e rib/runs/268 small-electric-pole 111,132
+e rib/runs/269 inserter 112,136
+e rib/runs/270 small-electric-pole 111,136
+e rib/runs/271 inserter 115,132
+e rib/runs/272 small-electric-pole 114,132
+e rib/runs/273 inserter 115,136
+e rib/runs/274 small-electric-pole 114,136
+e rib/runs/275 inserter 118,132
+e rib/runs/276 small-electric-pole 117,132
+e rib/runs/277 inserter 118,136
+e rib/runs/278 small-electric-pole 117,136
+e rib/runs/279 inserter 121,132
+e rib/runs/280 small-electric-pole 120,132
+e rib/runs/281 inserter 121,136
+e rib/runs/282 small-electric-pole 120,136
+e rib/runs/283 inserter 124,132
+e rib/runs/284 small-electric-pole 123,132
+e rib/runs/285 inserter 124,136
+e rib/runs/286 small-electric-pole 123,136
+e rib/runs/287 inserter 106,138 S
+e rib/runs/288 small-electric-pole 105,138
+e rib/runs/289 inserter 106,142 S
+e rib/runs/290 small-electric-pole 105,142
+e rib/runs/291 inserter 109,138 S
+e rib/runs/292 small-electric-pole 108,138
+e rib/runs/293 inserter 109,142 S
+e rib/runs/294 small-electric-pole 108,142
+e rib/runs/295 inserter 112,138 S
+e rib/runs/296 small-electric-pole 111,138
+e rib/runs/297 inserter 112,142 S
+e rib/runs/298 small-electric-pole 111,142
+e rib/runs/299 inserter 115,138 S
+e rib/runs/300 small-electric-pole 114,138
+e rib/runs/301 inserter 115,142 S
+e rib/runs/302 small-electric-pole 114,142
+e rib/runs/303 inserter 118,138 S
+e rib/runs/304 small-electric-pole 117,138
+e rib/runs/305 inserter 118,142 S
+e rib/runs/306 small-electric-pole 117,142
+e rib/runs/307 inserter 121,138 S
+e rib/runs/308 small-electric-pole 120,138
+e rib/runs/309 inserter 121,142 S
+e rib/runs/310 small-electric-pole 120,142
+e rib/runs/311 inserter 124,138 S
+e rib/runs/312 small-electric-pole 123,138
+e rib/runs/313 inserter 124,142 S
+e rib/runs/314 small-electric-pole 123,142
+e rib/runs/315 inserter 127,138 S
+e rib/runs/316 small-electric-pole 126,138
+e rib/runs/317 inserter 127,142 S
+e rib/runs/318 small-electric-pole 126,142
+e rib/runs/319 transport-belt 133,137 S
+e rib/runs/320 transport-belt 133,138 S
+e rib/runs/321 transport-belt 133,139 S
+e rib/runs/322 transport-belt 133,140 S
+e rib/runs/323 underground-belt 133,141 S ug=in
+e rib/runs/324 underground-belt 133,145 S ug=out
+e rib/runs/325 transport-belt 127,146 W
+e rib/runs/326 transport-belt 128,146 W
+e rib/runs/327 transport-belt 129,146 W
+e rib/runs/328 transport-belt 130,146 W
+e rib/runs/329 transport-belt 131,146 W
+e rib/runs/330 transport-belt 132,146 W
+e rib/runs/331 transport-belt 133,146 W
+e rib/runs/332 transport-belt 126,146 S
+e rib/runs/333 transport-belt 126,147 S
+e rib/runs/334 small-electric-pole 131,125
+e rib/runs/335 small-electric-pole 123,147

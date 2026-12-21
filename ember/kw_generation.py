@@ -96,7 +96,7 @@ def site(cat):
         for p in l.cells(cat,e):occupied[p]=e.name
     text=Path('kilnway.plan').read_text()
     for stem,a,b in set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',text)):
-        if stem.startswith('kw_generation_') or stem=='kw_crate_steam':continue
+        if stem.startswith(('kw_generation_','kw_steamfeed_')) or stem=='kw_crate_steam':continue
         old=read_layout(stem+'.fkp')
         for e in old.entities.values():
             for x,y in old.cells(cat,e):occupied[x+int(a),y+int(b)]=stem

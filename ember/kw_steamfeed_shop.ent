@@ -1,0 +1,15 @@
+assembling-machine-2 -42,-23 recipe=iron-gear-wheel
+assembling-machine-2 -38,-23 recipe=steam-engine
+assembling-machine-2 -38,-17 recipe=stone-furnace
+assembling-machine-2 -34,-17 recipe=boiler
+inserter -42,-25 N
+inserter -38,-25 N
+inserter -40,-23 W
+inserter -36,-23 E
+inserter -36,-17 W
+long-handed-inserter -34,-20 N
+inserter -35,-19 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"boiler","type":"item"}}'
+inserter -37,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"steam-engine","type":"item"}}'
+transport-belt -37,-20 E
+inserter -36,-20 W
+small-electric-pole -40,-24

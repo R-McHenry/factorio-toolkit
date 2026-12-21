@@ -1,0 +1,214 @@
+fkp 3 kw_masonry_kiln
+inst site module origin 0,0 rot 0 box 74,-21,95,25
+inst site/lines literal origin 0,0 rot 0
+w 0 copper site/lines/115 site/lines/116
+w 0 copper site/lines/115 site/lines/117
+w 0 copper site/lines/117 site/lines/118
+w 0 copper site/lines/117 site/lines/119
+w 0 copper site/lines/119 site/lines/120
+w 0 copper site/lines/119 site/lines/121
+w 0 copper site/lines/121 site/lines/122
+w 0 copper site/lines/121 site/lines/123
+w 0 copper site/lines/123 site/lines/124
+e site/lines/1 splitter 74,-21 S
+e site/lines/2 transport-belt 74,-20 S
+e site/lines/3 transport-belt 74,-19 S
+e site/lines/4 transport-belt 74,-18 S
+e site/lines/5 transport-belt 74,-17 S
+e site/lines/6 transport-belt 74,-16 S
+e site/lines/7 transport-belt 74,-15 S
+e site/lines/8 transport-belt 74,-14 S
+e site/lines/9 transport-belt 74,-13 S
+e site/lines/10 transport-belt 74,-12 S
+e site/lines/11 transport-belt 74,-11 S
+e site/lines/12 transport-belt 74,-10 S
+e site/lines/13 transport-belt 74,-9 S
+e site/lines/14 transport-belt 74,-8 S
+e site/lines/15 transport-belt 74,-7 S
+e site/lines/16 transport-belt 74,-6 S
+e site/lines/17 transport-belt 74,-5 S
+e site/lines/18 transport-belt 74,-4 S
+e site/lines/19 transport-belt 74,-3 S
+e site/lines/20 transport-belt 74,-2 S
+e site/lines/21 transport-belt 75,-20 S
+e site/lines/22 transport-belt 75,-19 E
+e site/lines/23 transport-belt 76,-19 E
+e site/lines/24 transport-belt 77,-19 E
+e site/lines/25 transport-belt 78,-19 E
+e site/lines/26 transport-belt 79,-19 E
+e site/lines/27 transport-belt 80,-19 E
+e site/lines/28 transport-belt 81,-19 E
+e site/lines/29 transport-belt 82,-19 E
+e site/lines/30 transport-belt 83,-19 E
+e site/lines/31 transport-belt 84,-19 E
+e site/lines/32 transport-belt 85,-19 E
+e site/lines/33 transport-belt 86,-19 E
+e site/lines/34 transport-belt 87,-19 E
+e site/lines/35 transport-belt 88,-19 E
+e site/lines/36 transport-belt 89,-19 E
+e site/lines/37 transport-belt 90,-19 E
+e site/lines/38 transport-belt 91,-19 E
+e site/lines/39 transport-belt 92,-19 E
+e site/lines/40 transport-belt 93,-19 E
+e site/lines/41 transport-belt 94,-19 S
+e site/lines/42 inserter 84,25 S
+e site/lines/43 small-electric-pole 85,24
+e site/lines/44 transport-belt 84,-5
+e site/lines/45 transport-belt 84,-4
+e site/lines/46 transport-belt 84,-3
+e site/lines/47 transport-belt 84,-2
+e site/lines/48 transport-belt 84,-1
+e site/lines/49 transport-belt 84,0
+e site/lines/50 transport-belt 84,1
+e site/lines/51 transport-belt 84,2
+e site/lines/52 transport-belt 84,3
+e site/lines/53 transport-belt 84,4
+e site/lines/54 transport-belt 84,5
+e site/lines/55 transport-belt 84,6
+e site/lines/56 transport-belt 84,7
+e site/lines/57 transport-belt 84,8
+e site/lines/58 transport-belt 84,9
+e site/lines/59 transport-belt 84,10
+e site/lines/60 transport-belt 84,11
+e site/lines/61 transport-belt 84,12
+e site/lines/62 transport-belt 84,13
+e site/lines/63 transport-belt 84,14
+e site/lines/64 transport-belt 84,15
+e site/lines/65 transport-belt 84,16
+e site/lines/66 transport-belt 84,17
+e site/lines/67 transport-belt 84,18
+e site/lines/68 transport-belt 84,19
+e site/lines/69 transport-belt 84,20
+e site/lines/70 transport-belt 84,21
+e site/lines/71 transport-belt 84,22
+e site/lines/72 transport-belt 84,23
+e site/lines/73 transport-belt 84,24
+e site/lines/74 transport-belt 84,-6 E
+e site/lines/75 transport-belt 85,-6 E
+e site/lines/76 transport-belt 86,-6 E
+e site/lines/77 transport-belt 87,-6 E
+e site/lines/78 transport-belt 88,-6 E
+e site/lines/79 transport-belt 89,-6 E
+e site/lines/80 transport-belt 90,-6 E
+e site/lines/81 transport-belt 91,-6 E
+e site/lines/82 transport-belt 92,-6 E
+e site/lines/83 transport-belt 93,-6 E
+e site/lines/84 transport-belt 94,-6 E
+e site/lines/85 transport-belt 95,-13
+e site/lines/86 transport-belt 95,-12
+e site/lines/87 transport-belt 95,-11
+e site/lines/88 transport-belt 95,-10
+e site/lines/89 transport-belt 95,-9
+e site/lines/90 transport-belt 95,-8
+e site/lines/91 transport-belt 95,-7
+e site/lines/92 transport-belt 95,-6
+e site/lines/93 underground-belt 95,-14 ug=in
+e site/lines/94 underground-belt 95,-19 ug=out
+e site/lines/95 transport-belt 77,-20 W
+e site/lines/96 transport-belt 78,-20 W
+e site/lines/97 transport-belt 79,-20 W
+e site/lines/98 transport-belt 80,-20 W
+e site/lines/99 transport-belt 81,-20 W
+e site/lines/100 transport-belt 82,-20 W
+e site/lines/101 transport-belt 83,-20 W
+e site/lines/102 transport-belt 84,-20 W
+e site/lines/103 transport-belt 85,-20 W
+e site/lines/104 transport-belt 86,-20 W
+e site/lines/105 transport-belt 87,-20 W
+e site/lines/106 transport-belt 88,-20 W
+e site/lines/107 transport-belt 89,-20 W
+e site/lines/108 transport-belt 90,-20 W
+e site/lines/109 transport-belt 91,-20 W
+e site/lines/110 transport-belt 92,-20 W
+e site/lines/111 transport-belt 93,-20 W
+e site/lines/112 transport-belt 94,-20 W
+e site/lines/113 transport-belt 95,-20 W
+e site/lines/114 transport-belt 76,-20
+e site/lines/115 small-electric-pole 75,-18
+e site/lines/116 small-electric-pole 75,-15
+e site/lines/117 small-electric-pole 80,-18
+e site/lines/118 small-electric-pole 80,-15
+e site/lines/119 small-electric-pole 85,-18
+e site/lines/120 small-electric-pole 85,-15
+e site/lines/121 small-electric-pole 90,-18
+e site/lines/122 small-electric-pole 90,-15
+e site/lines/123 small-electric-pole 95,-18
+e site/lines/124 small-electric-pole 95,-15
+e site/lines/125 steel-furnace 77,-16
+e site/lines/126 fast-inserter 77,-18
+e site/lines/127 long-handed-inserter 76,-18
+e site/lines/128 inserter 77,-15
+e site/lines/129 steel-furnace 79,-16
+e site/lines/130 fast-inserter 79,-18
+e site/lines/131 long-handed-inserter 78,-18
+e site/lines/132 inserter 79,-15
+e site/lines/133 steel-furnace 82,-16
+e site/lines/134 fast-inserter 82,-18
+e site/lines/135 long-handed-inserter 81,-18
+e site/lines/136 inserter 82,-15
+e site/lines/137 steel-furnace 84,-16
+e site/lines/138 fast-inserter 84,-18
+e site/lines/139 long-handed-inserter 83,-18
+e site/lines/140 inserter 84,-15
+e site/lines/141 steel-furnace 87,-16
+e site/lines/142 fast-inserter 87,-18
+e site/lines/143 long-handed-inserter 86,-18
+e site/lines/144 inserter 87,-15
+e site/lines/145 steel-furnace 89,-16
+e site/lines/146 fast-inserter 89,-18
+e site/lines/147 long-handed-inserter 88,-18
+e site/lines/148 inserter 89,-15
+e site/lines/149 steel-furnace 92,-16
+e site/lines/150 fast-inserter 92,-18
+e site/lines/151 long-handed-inserter 91,-18
+e site/lines/152 inserter 92,-15
+e site/lines/153 steel-furnace 94,-16
+e site/lines/154 fast-inserter 94,-18
+e site/lines/155 long-handed-inserter 93,-18
+e site/lines/156 inserter 94,-15
+e site/lines/157 transport-belt 76,-14 W
+e site/lines/158 transport-belt 77,-14 W
+e site/lines/159 transport-belt 78,-14 W
+e site/lines/160 transport-belt 79,-14 W
+e site/lines/161 transport-belt 80,-14 W
+e site/lines/162 transport-belt 81,-14 W
+e site/lines/163 transport-belt 82,-14 W
+e site/lines/164 transport-belt 83,-14 W
+e site/lines/165 transport-belt 84,-14 W
+e site/lines/166 transport-belt 85,-14 W
+e site/lines/167 transport-belt 86,-14 W
+e site/lines/168 transport-belt 87,-14 W
+e site/lines/169 transport-belt 88,-14 W
+e site/lines/170 transport-belt 89,-14 W
+e site/lines/171 transport-belt 90,-14 W
+e site/lines/172 transport-belt 91,-14 W
+e site/lines/173 transport-belt 92,-14 W
+e site/lines/174 transport-belt 93,-14 W
+e site/lines/175 transport-belt 94,-14 W
+e site/lines/176 transport-belt 75,-14 S
+e site/lines/177 transport-belt 75,-13 S
+e site/lines/178 transport-belt 75,-12 S
+e site/lines/179 transport-belt 75,-11 S
+e site/lines/180 transport-belt 75,-10 S
+e site/lines/181 transport-belt 75,-9 S
+e site/lines/182 transport-belt 75,-8 S
+e site/lines/183 transport-belt 75,-7 S
+e site/lines/184 transport-belt 75,-6 S
+e site/lines/185 transport-belt 75,-5 S
+e site/lines/186 transport-belt 75,-4 S
+e site/lines/187 transport-belt 75,-3 S
+e site/lines/188 underground-belt 75,-2 S ug=in
+e site/lines/189 underground-belt 75,0 S ug=out
+e site/lines/190 transport-belt 75,1 E
+e site/lines/191 transport-belt 76,1 E
+e site/lines/192 transport-belt 77,1 E
+e site/lines/193 transport-belt 78,1 E
+e site/lines/194 transport-belt 79,1 S
+e site/lines/195 transport-belt 79,2 S
+e site/lines/196 transport-belt 79,3 S
+e site/lines/197 transport-belt 79,4 S
+e site/lines/198 transport-belt 79,5 S
+e site/lines/199 transport-belt 79,6 S
+e site/lines/200 transport-belt 79,7 S
+e site/lines/201 transport-belt 79,8 S
+e site/lines/202 transport-belt 79,9 S

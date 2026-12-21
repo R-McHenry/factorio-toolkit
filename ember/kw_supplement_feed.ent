@@ -1,0 +1,44 @@
+transport-belt 144,93 E
+transport-belt 145,93 E
+underground-belt 146,93 E ug=in
+underground-belt 151,93 E ug=out
+transport-belt 152,93 S
+transport-belt 152,94 S
+transport-belt 152,95 S
+transport-belt 152,96 S
+transport-belt 152,97 S
+underground-belt 152,98 S ug=in
+underground-belt 152,103 S ug=out
+transport-belt 152,104 S
+transport-belt 152,105 S
+transport-belt 154,93 S
+transport-belt 154,94 S
+transport-belt 154,95 S
+transport-belt 154,96 S
+transport-belt 154,97 S
+transport-belt 154,98 S
+transport-belt 154,99 S
+transport-belt 154,100 S
+transport-belt 154,101 S
+transport-belt 154,102 S
+transport-belt 154,103 S
+transport-belt 154,104 S
+transport-belt 154,105 S
+underground-belt 152,106 S ug=in
+underground-belt 152,110 S ug=out
+transport-belt 152,111 S
+transport-belt 152,112 S
+transport-belt 152,113 S
+transport-belt 152,114 S
+transport-belt 152,115 S
+transport-belt 152,116 S
+transport-belt 152,117 S
+underground-belt 154,106 S ug=in
+underground-belt 154,110 S ug=out
+transport-belt 154,111 S
+transport-belt 154,112 S
+transport-belt 154,113 S
+transport-belt 154,114 S
+transport-belt 154,115 S
+transport-belt 154,116 S
+transport-belt 154,117 S

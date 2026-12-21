@@ -1,0 +1,95 @@
+fkp 3 kw_westmill_blend
+inst parts literal origin 0,0 rot 0
+e parts/1 splitter -116,60 E
+e parts/2 transport-belt -115,57
+e parts/3 transport-belt -115,58
+e parts/4 transport-belt -115,59
+e parts/5 transport-belt -115,56 E
+e parts/6 transport-belt -114,56 E
+e parts/7 transport-belt -113,56 E
+e parts/8 transport-belt -112,56 E
+e parts/9 transport-belt -111,56 E
+e parts/10 transport-belt -110,56 E
+e parts/11 transport-belt -109,56
+e parts/12 transport-belt -115,60 S
+e parts/13 transport-belt -115,61 S
+e parts/14 transport-belt -115,62 S
+e parts/15 transport-belt -115,63 S
+e parts/16 transport-belt -115,64 E
+e parts/17 transport-belt -114,64 E
+e parts/18 transport-belt -113,64 E
+e parts/19 transport-belt -112,64 E
+e parts/20 transport-belt -111,64 E
+e parts/21 transport-belt -110,64 E
+e parts/22 transport-belt -109,64 S
+e parts/23 transport-belt -111,52 W
+e parts/24 transport-belt -110,52 W
+e parts/25 transport-belt -109,52 W
+e parts/26 transport-belt -108,52 W
+e parts/27 transport-belt -107,52 W
+e parts/28 transport-belt -106,52 W
+e parts/29 transport-belt -105,52 W
+e parts/30 transport-belt -104,52 W
+e parts/31 transport-belt -103,52 W
+e parts/32 transport-belt -102,52 W
+e parts/33 transport-belt -101,52 W
+e parts/34 transport-belt -100,52 W
+e parts/35 transport-belt -99,52 W
+e parts/36 transport-belt -98,52 W
+e parts/37 transport-belt -97,52 W
+e parts/38 transport-belt -96,52 W
+e parts/39 transport-belt -95,52 W
+e parts/40 transport-belt -94,52 W
+e parts/41 transport-belt -93,52 W
+e parts/42 transport-belt -92,52 W
+e parts/43 transport-belt -91,52 W
+e parts/44 transport-belt -90,52 W
+e parts/45 transport-belt -89,52 W
+e parts/46 transport-belt -88,52 W
+e parts/47 transport-belt -87,52 W
+e parts/48 transport-belt -86,52 W
+e parts/49 transport-belt -85,52 W
+e parts/50 transport-belt -84,52 W
+e parts/51 transport-belt -83,52 W
+e parts/52 transport-belt -82,52 W
+e parts/53 transport-belt -81,52 W
+e parts/54 transport-belt -80,52 W
+e parts/55 transport-belt -79,52 W
+e parts/56 transport-belt -78,52 W
+e parts/57 transport-belt -77,52 W
+e parts/58 transport-belt -76,52 W
+e parts/59 transport-belt -75,52 W
+e parts/60 transport-belt -74,52 W
+e parts/61 transport-belt -73,52 W
+e parts/62 transport-belt -72,52 W
+e parts/63 transport-belt -71,52 W
+e parts/64 transport-belt -70,52 W
+e parts/65 transport-belt -69,52 W
+e parts/66 transport-belt -68,52 W
+e parts/67 transport-belt -67,52 W
+e parts/68 transport-belt -66,52 W
+e parts/69 transport-belt -65,52 W
+e parts/70 transport-belt -64,52 W
+e parts/71 transport-belt -112,52 S
+e parts/72 splitter -113,53 S
+e parts/73 transport-belt -112,54 E
+e parts/74 transport-belt -111,54 E
+e parts/75 transport-belt -110,54 E
+e parts/76 transport-belt -109,54 S
+e parts/77 transport-belt -113,54 S
+e parts/78 underground-belt -113,55 S ug=in
+e parts/79 underground-belt -113,57 S ug=out
+e parts/80 transport-belt -113,58 S
+e parts/81 transport-belt -113,59 S
+e parts/82 transport-belt -113,60 S
+e parts/83 transport-belt -113,61 S
+e parts/84 transport-belt -113,62 S
+e parts/85 underground-belt -113,63 S ug=in
+e parts/86 underground-belt -113,65 S ug=out
+e parts/87 transport-belt -113,66 E
+e parts/88 transport-belt -112,66 E
+e parts/89 transport-belt -111,66 E
+e parts/90 transport-belt -110,66 E
+e parts/91 transport-belt -109,66
+e parts/92 transport-belt -109,55 E
+e parts/93 transport-belt -109,65 E

@@ -1,0 +1,55 @@
+fkp 3 kw_masonry_south
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 74,-166 S
+e parts/2 transport-belt 74,-165 S
+e parts/3 transport-belt 74,-164 S
+e parts/4 transport-belt 74,-163 S
+e parts/5 transport-belt 74,-162 S
+e parts/6 transport-belt 74,-161 S
+e parts/7 underground-belt 74,-160 S ug=in
+e parts/8 underground-belt 74,-155 S ug=out
+e parts/9 underground-belt 74,-154 S ug=in
+e parts/10 underground-belt 74,-149 S ug=out
+e parts/11 underground-belt 74,-148 S ug=in
+e parts/12 underground-belt 74,-143 S ug=out
+e parts/13 underground-belt 74,-142 S ug=in
+e parts/14 underground-belt 74,-137 S ug=out
+e parts/15 underground-belt 74,-136 S ug=in
+e parts/16 underground-belt 74,-131 S ug=out
+e parts/17 underground-belt 74,-130 S ug=in
+e parts/18 underground-belt 74,-125 S ug=out
+e parts/19 underground-belt 74,-124 S ug=in
+e parts/20 underground-belt 74,-119 S ug=out
+e parts/21 underground-belt 74,-118 S ug=in
+e parts/22 underground-belt 74,-113 S ug=out
+e parts/23 underground-belt 74,-112 S ug=in
+e parts/24 underground-belt 74,-107 S ug=out
+e parts/25 underground-belt 74,-106 S ug=in
+e parts/26 underground-belt 74,-101 S ug=out
+e parts/27 underground-belt 74,-100 S ug=in
+e parts/28 underground-belt 74,-95 S ug=out
+e parts/29 underground-belt 74,-94 S ug=in
+e parts/30 underground-belt 74,-89 S ug=out
+e parts/31 underground-belt 74,-88 S ug=in
+e parts/32 underground-belt 74,-83 S ug=out
+e parts/33 underground-belt 74,-82 S ug=in
+e parts/34 underground-belt 74,-77 S ug=out
+e parts/35 underground-belt 74,-76 S ug=in
+e parts/36 underground-belt 74,-71 S ug=out
+e parts/37 underground-belt 74,-70 S ug=in
+e parts/38 underground-belt 74,-65 S ug=out
+e parts/39 underground-belt 74,-64 S ug=in
+e parts/40 underground-belt 74,-59 S ug=out
+e parts/41 underground-belt 74,-58 S ug=in
+e parts/42 underground-belt 74,-53 S ug=out
+e parts/43 underground-belt 74,-52 S ug=in
+e parts/44 underground-belt 74,-47 S ug=out
+e parts/45 underground-belt 74,-46 S ug=in
+e parts/46 underground-belt 74,-41 S ug=out
+e parts/47 underground-belt 74,-40 S ug=in
+e parts/48 underground-belt 74,-35 S ug=out
+e parts/49 underground-belt 74,-34 S ug=in
+e parts/50 underground-belt 74,-29 S ug=out
+e parts/51 underground-belt 74,-28 S ug=in
+e parts/52 underground-belt 74,-23 S ug=out
+e parts/53 transport-belt 74,-22 S

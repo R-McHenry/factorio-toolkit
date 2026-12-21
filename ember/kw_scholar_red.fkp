@@ -1,0 +1,6 @@
+fkp 3 kw_scholar_red
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 39,-18 filters='[{"index":1,"name":"advanced-circuit"}]' use_filters=true
+e parts/2 small-electric-pole 40,-18
+e parts/3 inserter 47,-18 filters='[{"index":1,"name":"advanced-circuit"}]' use_filters=true
+e parts/4 small-electric-pole 48,-18

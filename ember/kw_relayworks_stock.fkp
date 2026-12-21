@@ -1,0 +1,4 @@
+fkp 3 kw_relayworks_stock
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter -38,-15 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e parts/2 storage-chest -38,-14 bar=1

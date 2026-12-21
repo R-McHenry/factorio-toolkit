@@ -1,0 +1,5 @@
+module RelaySteel box (-105,61) (-73,71) {
+  row = Literal<file="kw_relayworks_steel.ent"> @(0,0)
+  port plate: in iron-plate @(-75,61,n)
+}
+site = RelaySteel @(0,0)

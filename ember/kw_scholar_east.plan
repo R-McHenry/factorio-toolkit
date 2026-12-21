@@ -1,0 +1,16 @@
+# East engine line. Extend it before electric engines and yellow begin drawing.
+[
+  when done motorReturn and done blueBay
+  engineReserve: paste kw_scholar_east.fkp @0,0 ghosts strict
+  wire @167,77 small-electric-pole @164,78 small-electric-pole copper
+  wire @167,104 small-electric-pole @167,110 small-electric-pole copper
+  wire @171,104 small-electric-pole @171,110 small-electric-pole copper
+]
+[
+  when built motorsLine and built motorReturn and free fast-inserter >= 5
+  upgrade @168,69 inserter fast-inserter
+  upgrade @170,69 inserter fast-inserter
+  upgrade @167,71 inserter fast-inserter
+  upgrade @172,72 inserter fast-inserter
+  upgrade @173,71 inserter fast-inserter
+]

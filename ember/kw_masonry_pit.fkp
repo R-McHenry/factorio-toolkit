@@ -1,0 +1,147 @@
+fkp 3 kw_masonry_pit
+inst site module origin 0,0 rot 0 box -246,-226,-218,-197
+inst site/drills literal origin 0,0 rot 0
+w 0 copper site/drills/110 site/drills/124
+w 0 copper site/drills/110 site/drills/125
+w 0 copper site/drills/111 site/drills/112
+w 0 copper site/drills/111 site/drills/125
+w 0 copper site/drills/112 site/drills/113
+w 0 copper site/drills/114 site/drills/115
+w 0 copper site/drills/114 site/drills/123
+w 0 copper site/drills/114 site/drills/124
+w 0 copper site/drills/115 site/drills/116
+w 0 copper site/drills/116 site/drills/117
+w 0 copper site/drills/118 site/drills/119
+w 0 copper site/drills/118 site/drills/123
+w 0 copper site/drills/119 site/drills/120
+w 0 copper site/drills/120 site/drills/121
+w 0 copper site/drills/121 site/drills/122
+w 0 copper site/drills/125 site/drills/126
+w 0 copper site/drills/126 site/drills/127
+e site/drills/1 electric-mining-drill -238,-224 S
+e site/drills/2 electric-mining-drill -238,-220
+e site/drills/3 electric-mining-drill -235,-224 S
+e site/drills/4 electric-mining-drill -235,-220
+e site/drills/5 electric-mining-drill -232,-224 S
+e site/drills/6 electric-mining-drill -232,-220
+e site/drills/7 electric-mining-drill -244,-216 S
+e site/drills/8 electric-mining-drill -244,-212
+e site/drills/9 electric-mining-drill -241,-216 S
+e site/drills/10 electric-mining-drill -241,-212
+e site/drills/11 electric-mining-drill -238,-216 S
+e site/drills/12 electric-mining-drill -238,-212
+e site/drills/13 electric-mining-drill -235,-216 S
+e site/drills/14 electric-mining-drill -235,-212
+e site/drills/15 electric-mining-drill -232,-216 S
+e site/drills/16 electric-mining-drill -232,-212
+e site/drills/17 electric-mining-drill -229,-216 S
+e site/drills/18 electric-mining-drill -229,-212
+e site/drills/19 electric-mining-drill -226,-216 S
+e site/drills/20 electric-mining-drill -226,-212
+e site/drills/21 electric-mining-drill -241,-208 S
+e site/drills/22 electric-mining-drill -241,-204
+e site/drills/23 electric-mining-drill -238,-208 S
+e site/drills/24 electric-mining-drill -238,-204
+e site/drills/25 electric-mining-drill -235,-208 S
+e site/drills/26 electric-mining-drill -235,-204
+e site/drills/27 electric-mining-drill -232,-208 S
+e site/drills/28 electric-mining-drill -232,-204
+e site/drills/29 electric-mining-drill -229,-208 S
+e site/drills/30 electric-mining-drill -229,-204
+e site/drills/31 transport-belt -238,-222 E
+e site/drills/32 transport-belt -237,-222 E
+e site/drills/33 transport-belt -236,-222 E
+e site/drills/34 transport-belt -235,-222 E
+e site/drills/35 transport-belt -234,-222 E
+e site/drills/36 transport-belt -233,-222 E
+e site/drills/37 transport-belt -232,-222 E
+e site/drills/38 transport-belt -231,-222 E
+e site/drills/39 transport-belt -230,-222 E
+e site/drills/40 transport-belt -229,-222 E
+e site/drills/41 transport-belt -228,-222 E
+e site/drills/42 transport-belt -227,-222 E
+e site/drills/43 transport-belt -226,-222 E
+e site/drills/44 transport-belt -225,-222 E
+e site/drills/45 transport-belt -224,-222 E
+e site/drills/46 transport-belt -223,-222 S
+e site/drills/47 transport-belt -223,-221 S
+e site/drills/48 transport-belt -223,-220 S
+e site/drills/49 transport-belt -223,-219 S
+e site/drills/50 transport-belt -223,-218 S
+e site/drills/51 transport-belt -223,-217 S
+e site/drills/52 transport-belt -223,-216 S
+e site/drills/53 transport-belt -223,-215 E
+e site/drills/54 transport-belt -244,-214 E
+e site/drills/55 transport-belt -243,-214 E
+e site/drills/56 transport-belt -242,-214 E
+e site/drills/57 transport-belt -241,-214 E
+e site/drills/58 transport-belt -240,-214 E
+e site/drills/59 transport-belt -239,-214 E
+e site/drills/60 transport-belt -238,-214 E
+e site/drills/61 transport-belt -237,-214 E
+e site/drills/62 transport-belt -236,-214 E
+e site/drills/63 transport-belt -235,-214 E
+e site/drills/64 transport-belt -234,-214 E
+e site/drills/65 transport-belt -233,-214 E
+e site/drills/66 transport-belt -232,-214 E
+e site/drills/67 transport-belt -231,-214 E
+e site/drills/68 transport-belt -230,-214 E
+e site/drills/69 transport-belt -229,-214 E
+e site/drills/70 transport-belt -228,-214 E
+e site/drills/71 transport-belt -227,-214 E
+e site/drills/72 transport-belt -226,-214 E
+e site/drills/73 transport-belt -225,-214 E
+e site/drills/74 transport-belt -224,-214 E
+e site/drills/75 transport-belt -223,-214 E
+e site/drills/76 splitter -222,-214 E
+e site/drills/77 transport-belt -221,-214 E
+e site/drills/78 transport-belt -220,-214 S
+e site/drills/79 transport-belt -220,-213 S
+e site/drills/80 transport-belt -220,-212 S
+e site/drills/81 transport-belt -220,-211 S
+e site/drills/82 transport-belt -220,-210 S
+e site/drills/83 transport-belt -220,-209 S
+e site/drills/84 transport-belt -220,-208 S
+e site/drills/85 transport-belt -220,-207 E
+e site/drills/86 transport-belt -241,-206 E
+e site/drills/87 transport-belt -240,-206 E
+e site/drills/88 transport-belt -239,-206 E
+e site/drills/89 transport-belt -238,-206 E
+e site/drills/90 transport-belt -237,-206 E
+e site/drills/91 transport-belt -236,-206 E
+e site/drills/92 transport-belt -235,-206 E
+e site/drills/93 transport-belt -234,-206 E
+e site/drills/94 transport-belt -233,-206 E
+e site/drills/95 transport-belt -232,-206 E
+e site/drills/96 transport-belt -231,-206 E
+e site/drills/97 transport-belt -230,-206 E
+e site/drills/98 transport-belt -229,-206 E
+e site/drills/99 transport-belt -228,-206 E
+e site/drills/100 transport-belt -227,-206 E
+e site/drills/101 transport-belt -226,-206 E
+e site/drills/102 transport-belt -225,-206 E
+e site/drills/103 transport-belt -224,-206 E
+e site/drills/104 transport-belt -223,-206 E
+e site/drills/105 transport-belt -222,-206 E
+e site/drills/106 transport-belt -221,-206 E
+e site/drills/107 transport-belt -220,-206 E
+e site/drills/108 splitter -219,-206 E
+e site/drills/109 transport-belt -218,-206 S
+e site/drills/110 small-electric-pole -243,-218
+e site/drills/111 small-electric-pole -237,-218
+e site/drills/112 small-electric-pole -231,-218
+e site/drills/113 small-electric-pole -225,-218
+e site/drills/114 small-electric-pole -243,-210
+e site/drills/115 small-electric-pole -237,-210
+e site/drills/116 small-electric-pole -231,-210
+e site/drills/117 small-electric-pole -225,-210
+e site/drills/118 small-electric-pole -243,-202
+e site/drills/119 small-electric-pole -237,-202
+e site/drills/120 small-electric-pole -231,-202
+e site/drills/121 small-electric-pole -225,-202
+e site/drills/122 small-electric-pole -226,-197
+e site/drills/123 small-electric-pole -245,-206
+e site/drills/124 small-electric-pole -246,-214
+e site/drills/125 small-electric-pole -240,-222
+e site/drills/126 small-electric-pole -237,-226
+e site/drills/127 small-electric-pole -231,-226

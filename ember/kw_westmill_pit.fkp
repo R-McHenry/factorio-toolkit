@@ -1,0 +1,130 @@
+fkp 3 kw_westmill_pit
+inst site module origin 0,0 rot 0 box -160,60,-117,88
+inst site/rows literal origin 0,0 rot 0
+w 0 copper site/rows/101 site/rows/102
+w 0 copper site/rows/102 site/rows/103
+w 0 copper site/rows/103 site/rows/112
+w 0 copper site/rows/104 site/rows/106
+w 0 copper site/rows/104 site/rows/107
+w 0 copper site/rows/105 site/rows/107
+w 0 copper site/rows/105 site/rows/108
+w 0 copper site/rows/106 site/rows/109
+w 0 copper site/rows/107 site/rows/110
+w 0 copper site/rows/108 site/rows/111
+w 0 copper site/rows/109 site/rows/112
+w 0 copper site/rows/110 site/rows/113
+w 0 copper site/rows/111 site/rows/114
+e site/rows/1 electric-mining-drill -157,74 S
+e site/rows/2 electric-mining-drill -157,78
+e site/rows/3 electric-mining-drill -154,74 S
+e site/rows/4 electric-mining-drill -154,78
+e site/rows/5 electric-mining-drill -151,74 S
+e site/rows/6 electric-mining-drill -151,78
+e site/rows/7 electric-mining-drill -148,74 S
+e site/rows/8 electric-mining-drill -148,78
+e site/rows/9 electric-mining-drill -145,74 S
+e site/rows/10 electric-mining-drill -145,78
+e site/rows/11 electric-mining-drill -156,82 S
+e site/rows/12 electric-mining-drill -156,86
+e site/rows/13 electric-mining-drill -153,82 S
+e site/rows/14 electric-mining-drill -153,86
+e site/rows/15 electric-mining-drill -150,82 S
+e site/rows/16 electric-mining-drill -150,86
+e site/rows/17 electric-mining-drill -147,82 S
+e site/rows/18 electric-mining-drill -147,86
+e site/rows/19 electric-mining-drill -144,82 S
+e site/rows/20 electric-mining-drill -144,86
+e site/rows/21 transport-belt -157,76 E
+e site/rows/22 transport-belt -156,76 E
+e site/rows/23 transport-belt -155,76 E
+e site/rows/24 transport-belt -154,76 E
+e site/rows/25 transport-belt -153,76 E
+e site/rows/26 transport-belt -152,76 E
+e site/rows/27 transport-belt -151,76 E
+e site/rows/28 transport-belt -150,76 E
+e site/rows/29 transport-belt -149,76 E
+e site/rows/30 transport-belt -148,76 E
+e site/rows/31 transport-belt -147,76 E
+e site/rows/32 transport-belt -146,76 E
+e site/rows/33 transport-belt -145,76 E
+e site/rows/34 transport-belt -144,76 E
+e site/rows/35 transport-belt -143,76 E
+e site/rows/36 transport-belt -142,76 E
+e site/rows/37 transport-belt -141,76 E
+e site/rows/38 transport-belt -156,84 E
+e site/rows/39 transport-belt -155,84 E
+e site/rows/40 transport-belt -154,84 E
+e site/rows/41 transport-belt -153,84 E
+e site/rows/42 transport-belt -152,84 E
+e site/rows/43 transport-belt -151,84 E
+e site/rows/44 transport-belt -150,84 E
+e site/rows/45 transport-belt -149,84 E
+e site/rows/46 transport-belt -148,84 E
+e site/rows/47 transport-belt -147,84 E
+e site/rows/48 transport-belt -146,84 E
+e site/rows/49 transport-belt -145,84 E
+e site/rows/50 transport-belt -144,84 E
+e site/rows/51 transport-belt -143,84 E
+e site/rows/52 transport-belt -142,84 E
+e site/rows/53 transport-belt -141,78
+e site/rows/54 transport-belt -141,79
+e site/rows/55 transport-belt -141,80
+e site/rows/56 transport-belt -141,81
+e site/rows/57 transport-belt -141,82
+e site/rows/58 transport-belt -141,83
+e site/rows/59 transport-belt -141,84
+e site/rows/60 transport-belt -141,77 E
+e site/rows/61 splitter -140,77 E
+e site/rows/62 transport-belt -139,61
+e site/rows/63 transport-belt -139,62
+e site/rows/64 transport-belt -139,63
+e site/rows/65 transport-belt -139,64
+e site/rows/66 transport-belt -139,65
+e site/rows/67 transport-belt -139,66
+e site/rows/68 transport-belt -139,67
+e site/rows/69 transport-belt -139,68
+e site/rows/70 transport-belt -139,69
+e site/rows/71 transport-belt -139,70
+e site/rows/72 transport-belt -139,71
+e site/rows/73 transport-belt -139,72
+e site/rows/74 transport-belt -139,73
+e site/rows/75 transport-belt -139,74
+e site/rows/76 transport-belt -139,75
+e site/rows/77 transport-belt -139,76
+e site/rows/78 transport-belt -139,60 E
+e site/rows/79 transport-belt -138,60 E
+e site/rows/80 transport-belt -137,60 E
+e site/rows/81 transport-belt -136,60 E
+e site/rows/82 transport-belt -135,60 E
+e site/rows/83 transport-belt -134,60 E
+e site/rows/84 transport-belt -133,60 E
+e site/rows/85 transport-belt -132,60 E
+e site/rows/86 transport-belt -131,60 E
+e site/rows/87 transport-belt -130,60 E
+e site/rows/88 transport-belt -129,60 E
+e site/rows/89 transport-belt -128,60 E
+e site/rows/90 transport-belt -127,60 E
+e site/rows/91 transport-belt -126,60 E
+e site/rows/92 transport-belt -125,60 E
+e site/rows/93 transport-belt -124,60 E
+e site/rows/94 transport-belt -123,60 E
+e site/rows/95 transport-belt -122,60 E
+e site/rows/96 transport-belt -121,60 E
+e site/rows/97 transport-belt -120,60 E
+e site/rows/98 transport-belt -119,60 E
+e site/rows/99 transport-belt -118,60 E
+e site/rows/100 transport-belt -117,60 E
+e site/rows/101 small-electric-pole -128,61
+e site/rows/102 small-electric-pole -130,68
+e site/rows/103 small-electric-pole -136,72
+e site/rows/104 small-electric-pole -160,76
+e site/rows/105 small-electric-pole -160,84
+e site/rows/106 small-electric-pole -154,72
+e site/rows/107 small-electric-pole -154,80
+e site/rows/108 small-electric-pole -154,88
+e site/rows/109 small-electric-pole -148,72
+e site/rows/110 small-electric-pole -148,80
+e site/rows/111 small-electric-pole -148,88
+e site/rows/112 small-electric-pole -142,72
+e site/rows/113 small-electric-pole -142,80
+e site/rows/114 small-electric-pole -142,88

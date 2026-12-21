@@ -1,0 +1,8 @@
+assembling-machine-2 -34,-23 recipe=pipe
+inserter -34,-25 N
+inserter -35,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+storage-chest -35,-20
+small-electric-pole -29,-16
+small-electric-pole -36,-16
+small-electric-pole -36,-19
+small-electric-pole -36,-24

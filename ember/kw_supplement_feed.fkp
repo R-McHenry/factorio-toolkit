@@ -1,0 +1,46 @@
+fkp 3 kw_supplement_feed
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 144,93 E
+e parts/2 transport-belt 145,93 E
+e parts/3 underground-belt 146,93 E ug=in
+e parts/4 underground-belt 151,93 E ug=out
+e parts/5 transport-belt 152,93 S
+e parts/6 transport-belt 152,94 S
+e parts/7 transport-belt 152,95 S
+e parts/8 transport-belt 152,96 S
+e parts/9 transport-belt 152,97 S
+e parts/10 underground-belt 152,98 S ug=in
+e parts/11 underground-belt 152,103 S ug=out
+e parts/12 transport-belt 152,104 S
+e parts/13 transport-belt 152,105 S
+e parts/14 transport-belt 154,93 S
+e parts/15 transport-belt 154,94 S
+e parts/16 transport-belt 154,95 S
+e parts/17 transport-belt 154,96 S
+e parts/18 transport-belt 154,97 S
+e parts/19 transport-belt 154,98 S
+e parts/20 transport-belt 154,99 S
+e parts/21 transport-belt 154,100 S
+e parts/22 transport-belt 154,101 S
+e parts/23 transport-belt 154,102 S
+e parts/24 transport-belt 154,103 S
+e parts/25 transport-belt 154,104 S
+e parts/26 transport-belt 154,105 S
+e parts/27 underground-belt 152,106 S ug=in
+e parts/28 underground-belt 152,110 S ug=out
+e parts/29 transport-belt 152,111 S
+e parts/30 transport-belt 152,112 S
+e parts/31 transport-belt 152,113 S
+e parts/32 transport-belt 152,114 S
+e parts/33 transport-belt 152,115 S
+e parts/34 transport-belt 152,116 S
+e parts/35 transport-belt 152,117 S
+e parts/36 underground-belt 154,106 S ug=in
+e parts/37 underground-belt 154,110 S ug=out
+e parts/38 transport-belt 154,111 S
+e parts/39 transport-belt 154,112 S
+e parts/40 transport-belt 154,113 S
+e parts/41 transport-belt 154,114 S
+e parts/42 transport-belt 154,115 S
+e parts/43 transport-belt 154,116 S
+e parts/44 transport-belt 154,117 S

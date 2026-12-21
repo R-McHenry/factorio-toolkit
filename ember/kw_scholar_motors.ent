@@ -1,0 +1,33 @@
+transport-belt -43,12 E
+transport-belt -42,12 E
+transport-belt -41,12 E
+transport-belt -40,12 E
+transport-belt -39,12 E
+transport-belt -38,12 E
+transport-belt -37,12 E
+transport-belt -43,18 W
+transport-belt -42,18 W
+transport-belt -41,18 W
+transport-belt -40,18 W
+transport-belt -39,18 W
+transport-belt -38,18 W
+small-electric-pole -44,13
+small-electric-pole -44,17
+small-electric-pole -38,13
+small-electric-pole -38,17
+assembling-machine-2 -43,15 recipe=engine-unit
+inserter -43,13 S
+inserter -43,17 S
+long-handed-inserter -42,17 S
+assembling-machine-2 -40,15 recipe=engine-unit
+inserter -40,13 S
+inserter -40,17 S
+long-handed-inserter -39,17 S
+assembling-machine-2 -37,15 recipe=engine-unit
+inserter -37,13 S
+inserter -37,17 S
+long-handed-inserter -36,17 S
+assembling-machine-2 -34,15 recipe=engine-unit
+inserter -34,13 S
+inserter -34,17 S
+long-handed-inserter -33,17 S

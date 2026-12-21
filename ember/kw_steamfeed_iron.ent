@@ -1,0 +1,113 @@
+inserter -59,54 S
+stone-furnace -58,53
+inserter -59,51 S
+inserter -57,54 S
+stone-furnace -56,53
+inserter -57,51 S
+inserter -55,54 S
+stone-furnace -54,53
+inserter -55,51 S
+inserter -53,54 S
+stone-furnace -52,53
+inserter -53,51 S
+small-electric-pole -58,51
+small-electric-pole -54,51
+transport-belt -59,50 E
+transport-belt -58,50 E
+transport-belt -57,50 E
+transport-belt -56,50 E
+transport-belt -55,50 E
+transport-belt -53,50 W
+transport-belt -54,40 N
+transport-belt -54,41 N
+transport-belt -54,42 N
+transport-belt -54,43 N
+transport-belt -54,44 N
+transport-belt -54,45 N
+transport-belt -54,46 N
+transport-belt -54,47 N
+transport-belt -54,48 N
+transport-belt -54,49 N
+transport-belt -54,50 N
+transport-belt -54,32 N
+transport-belt -54,33 N
+transport-belt -54,34 N
+transport-belt -54,35 N
+transport-belt -54,36 N
+transport-belt -54,9 N
+transport-belt -54,10 N
+transport-belt -54,11 N
+transport-belt -54,12 N
+transport-belt -54,13 N
+transport-belt -54,14 N
+transport-belt -54,15 N
+transport-belt -54,16 N
+transport-belt -54,17 N
+transport-belt -54,18 N
+transport-belt -54,19 N
+transport-belt -54,20 N
+transport-belt -54,21 N
+transport-belt -54,22 N
+transport-belt -54,23 N
+transport-belt -54,24 N
+transport-belt -54,25 N
+transport-belt -54,26 N
+transport-belt -54,27 N
+transport-belt -54,28 N
+transport-belt -54,-25 N
+transport-belt -54,-24 N
+transport-belt -54,-23 N
+transport-belt -54,-22 N
+transport-belt -54,-21 N
+transport-belt -54,-20 N
+transport-belt -54,-19 N
+transport-belt -54,-18 N
+transport-belt -54,-17 N
+transport-belt -54,-16 N
+transport-belt -54,-15 N
+transport-belt -54,-14 N
+transport-belt -54,-13 N
+transport-belt -54,-12 N
+transport-belt -54,-11 N
+transport-belt -54,-10 N
+transport-belt -54,-9 N
+transport-belt -54,-8 N
+transport-belt -54,-7 N
+transport-belt -54,-6 N
+transport-belt -54,-5 N
+transport-belt -54,-4 N
+transport-belt -54,-3 N
+transport-belt -54,-2 N
+transport-belt -54,-1 N
+transport-belt -54,0 N
+transport-belt -54,1 N
+transport-belt -54,2 N
+transport-belt -54,3 N
+transport-belt -54,4 N
+transport-belt -54,5 N
+underground-belt -54,39 N ug=in
+underground-belt -54,37 N ug=out
+underground-belt -54,31 N ug=in
+underground-belt -54,29 N ug=out
+underground-belt -54,8 N ug=in
+underground-belt -54,6 N ug=out
+transport-belt -54,-26 E
+transport-belt -53,-26 E
+transport-belt -52,-26 E
+transport-belt -51,-26 E
+transport-belt -50,-26 E
+transport-belt -49,-26 E
+transport-belt -48,-26 E
+underground-belt -47,-26 E ug=in
+underground-belt -45,-26 E ug=out
+transport-belt -44,-26 E
+transport-belt -43,-26 E
+transport-belt -42,-26 E
+transport-belt -41,-26 E
+transport-belt -40,-26 E
+transport-belt -39,-26 E
+transport-belt -38,-26 E
+transport-belt -37,-26 E
+transport-belt -36,-26 E
+transport-belt -35,-26 E
+transport-belt -34,-26 E

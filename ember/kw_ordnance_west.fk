@@ -1,0 +1,4 @@
+module MineWing box (-2,-4) (2,4) {
+  machines = Literal<file="kw_ordnance_west.ent"> @(0,0)
+}
+wing = MineWing @(0,-42)

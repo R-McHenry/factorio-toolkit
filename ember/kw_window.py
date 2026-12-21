@@ -9,8 +9,8 @@ import argparse,json,re,sys
 BASE=Path('../.game/ember')
 ITEMS=('iron-plate steel-plate copper-plate stone-brick transport-belt underground-belt splitter '
     'inserter long-handed-inserter fast-inserter assembling-machine-1 assembling-machine-2 '
-    'storage-chest roboport construction-robot electric-mining-drill steel-furnace pipe pipe-to-ground '
-    'steam-engine boiler firearm-magazine land-mine electronic-circuit advanced-circuit battery '
+    'storage-chest small-electric-pole roboport construction-robot electric-mining-drill steel-furnace pipe pipe-to-ground '
+    'steam-engine boiler firearm-magazine explosives land-mine electronic-circuit advanced-circuit battery '
     'automation-science-pack logistic-science-pack chemical-science-pack production-science-pack '
     'utility-science-pack space-science-pack processing-unit low-density-structure rocket-fuel '
     'uranium-ore uranium-fuel-cell rocket-part').split()
@@ -24,11 +24,18 @@ def record(stem,ext):
 
 def read(stem):
     rows={}
+    patrol=None
     with record(stem,'.jsonl').open(encoding='utf8') as f:
         for line in f:
+            if 'kw_patrol.lua' in line and 'patrol' in line:
+                action=json.loads(line)
+                for reply in (action.get('changed') or {}).get('lines',[]):
+                    if '"patrol"' in reply:
+                        patrol=json.loads(reply)
             if '"interval"' not in line:continue
             r=json.loads(line)
             if r.get('row')=='interval':
+                if patrol:r['patrol']=patrol
                 rows[r['tick']]=r
     if not rows:raise ValueError('No interval readings in '+stem)
     return rows
@@ -54,6 +61,11 @@ def report(series,start=None,end=None):
         print(f'\n{name}    {tech} {progress:.1%}    builders {sum(now["robots"])} '
               f'({now["robots"][1]} idle)    grid minimum {low:.1%} at {at/3600:g}m')
         print(f'  Kills {combat("kills")}    losses {combat("lost")}    open ghosts {sum(now["ghosts"].values())}')
+        patrol=now.get('patrol')
+        if patrol:
+            print(f'  Patrol at {patrol["at"]/3600:g}m    rows {patrol["rows"]}    missing {patrol["missing"]}    '
+                  f'nests {len(patrol["nests"])}    worms {len(patrol["worms"])}    units {patrol["units"]}    '
+                  f'volley {patrol["volley"]}    closed {patrol["closed"]}')
         def owed(k):return now['owed'].get(k,0)
         def missing(k):return now['ghosts'].get(k,0)
         paused=sorted((owed(k),k) for k in ITEMS if owed(k)>0 and change('made',k,last)==0)

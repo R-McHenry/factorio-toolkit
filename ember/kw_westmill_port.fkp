@@ -1,0 +1,10 @@
+fkp 3 kw_westmill_port
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+e parts/1 small-electric-pole -65,56
+e parts/2 small-electric-pole -71,56
+e parts/3 small-electric-pole -76,56
+e parts/4 small-electric-pole -78,49
+e parts/5 roboport -81,47

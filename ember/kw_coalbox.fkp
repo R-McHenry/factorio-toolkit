@@ -1,0 +1,3 @@
+fkp 3 kw_coalbox
+inst parts literal origin 0,0 rot 0
+e parts/1 iron-chest -17,62

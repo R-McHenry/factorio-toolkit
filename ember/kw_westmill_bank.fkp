@@ -1,0 +1,518 @@
+fkp 3 kw_westmill_bank
+inst site module origin -108,60 rot 0 box 0,-5,31,5
+inst site/bank stack origin -108,60 rot 3
+inst site/bank/0 module origin -108,60 rot 3 box -5,0,5,1
+inst site/bank/0/belts literal origin -108,60 rot 3
+inst site/bank/0/left module origin -107,62 rot 3 box -1,-1,0,0
+inst site/bank/0/left/m literal origin -107,62 rot 3
+inst site/bank/0/right module origin -107,57 rot 3 box -1,-1,0,0
+inst site/bank/0/right/m literal origin -107,57 rot 3
+inst site/bank/1 module origin -106,60 rot 3 box -5,0,5,1
+inst site/bank/1/belts literal origin -106,60 rot 3
+inst site/bank/1/left module origin -105,62 rot 3 box -1,-1,0,0
+inst site/bank/1/left/m literal origin -105,62 rot 3
+inst site/bank/1/right module origin -105,57 rot 3 box -1,-1,0,0
+inst site/bank/1/right/m literal origin -105,57 rot 3
+inst site/bank/2 module origin -104,60 rot 3 box -5,0,5,1
+inst site/bank/2/belts literal origin -104,60 rot 3
+inst site/bank/2/left module origin -103,62 rot 3 box -1,-1,0,0
+inst site/bank/2/left/m literal origin -103,62 rot 3
+inst site/bank/2/right module origin -103,57 rot 3 box -1,-1,0,0
+inst site/bank/2/right/m literal origin -103,57 rot 3
+inst site/bank/3 module origin -102,60 rot 3 box -5,0,5,1
+inst site/bank/3/belts literal origin -102,60 rot 3
+inst site/bank/3/left module origin -101,62 rot 3 box -1,-1,0,0
+inst site/bank/3/left/m literal origin -101,62 rot 3
+inst site/bank/3/right module origin -101,57 rot 3 box -1,-1,0,0
+inst site/bank/3/right/m literal origin -101,57 rot 3
+inst site/bank/4 module origin -100,60 rot 3 box -5,0,5,1
+inst site/bank/4/belts literal origin -100,60 rot 3
+inst site/bank/4/left module origin -99,62 rot 3 box -1,-1,0,0
+inst site/bank/4/left/m literal origin -99,62 rot 3
+inst site/bank/4/right module origin -99,57 rot 3 box -1,-1,0,0
+inst site/bank/4/right/m literal origin -99,57 rot 3
+inst site/bank/5 module origin -98,60 rot 3 box -5,0,5,1
+inst site/bank/5/belts literal origin -98,60 rot 3
+inst site/bank/5/left module origin -97,62 rot 3 box -1,-1,0,0
+inst site/bank/5/left/m literal origin -97,62 rot 3
+inst site/bank/5/right module origin -97,57 rot 3 box -1,-1,0,0
+inst site/bank/5/right/m literal origin -97,57 rot 3
+inst site/bank/6 module origin -96,60 rot 3 box -5,0,5,1
+inst site/bank/6/belts literal origin -96,60 rot 3
+inst site/bank/6/left module origin -95,62 rot 3 box -1,-1,0,0
+inst site/bank/6/left/m literal origin -95,62 rot 3
+inst site/bank/6/right module origin -95,57 rot 3 box -1,-1,0,0
+inst site/bank/6/right/m literal origin -95,57 rot 3
+inst site/bank/7 module origin -94,60 rot 3 box -5,0,5,1
+inst site/bank/7/belts literal origin -94,60 rot 3
+inst site/bank/7/left module origin -93,62 rot 3 box -1,-1,0,0
+inst site/bank/7/left/m literal origin -93,62 rot 3
+inst site/bank/7/right module origin -93,57 rot 3 box -1,-1,0,0
+inst site/bank/7/right/m literal origin -93,57 rot 3
+inst site/bank/8 module origin -92,60 rot 3 box -5,0,5,1
+inst site/bank/8/belts literal origin -92,60 rot 3
+inst site/bank/8/left module origin -91,62 rot 3 box -1,-1,0,0
+inst site/bank/8/left/m literal origin -91,62 rot 3
+inst site/bank/8/right module origin -91,57 rot 3 box -1,-1,0,0
+inst site/bank/8/right/m literal origin -91,57 rot 3
+inst site/bank/9 module origin -90,60 rot 3 box -5,0,5,1
+inst site/bank/9/belts literal origin -90,60 rot 3
+inst site/bank/9/left module origin -89,62 rot 3 box -1,-1,0,0
+inst site/bank/9/left/m literal origin -89,62 rot 3
+inst site/bank/9/right module origin -89,57 rot 3 box -1,-1,0,0
+inst site/bank/9/right/m literal origin -89,57 rot 3
+inst site/bank/10 module origin -88,60 rot 3 box -5,0,5,1
+inst site/bank/10/belts literal origin -88,60 rot 3
+inst site/bank/10/left module origin -87,62 rot 3 box -1,-1,0,0
+inst site/bank/10/left/m literal origin -87,62 rot 3
+inst site/bank/10/right module origin -87,57 rot 3 box -1,-1,0,0
+inst site/bank/10/right/m literal origin -87,57 rot 3
+inst site/bank/11 module origin -86,60 rot 3 box -5,0,5,1
+inst site/bank/11/belts literal origin -86,60 rot 3
+inst site/bank/11/left module origin -85,62 rot 3 box -1,-1,0,0
+inst site/bank/11/left/m literal origin -85,62 rot 3
+inst site/bank/11/right module origin -85,57 rot 3 box -1,-1,0,0
+inst site/bank/11/right/m literal origin -85,57 rot 3
+inst site/bank/12 module origin -84,60 rot 3 box -5,0,5,1
+inst site/bank/12/belts literal origin -84,60 rot 3
+inst site/bank/12/left module origin -83,62 rot 3 box -1,-1,0,0
+inst site/bank/12/left/m literal origin -83,62 rot 3
+inst site/bank/12/right module origin -83,57 rot 3 box -1,-1,0,0
+inst site/bank/12/right/m literal origin -83,57 rot 3
+inst site/bank/13 module origin -82,60 rot 3 box -5,0,5,1
+inst site/bank/13/belts literal origin -82,60 rot 3
+inst site/bank/13/left module origin -81,62 rot 3 box -1,-1,0,0
+inst site/bank/13/left/m literal origin -81,62 rot 3
+inst site/bank/13/right module origin -81,57 rot 3 box -1,-1,0,0
+inst site/bank/13/right/m literal origin -81,57 rot 3
+inst site/bank/14 module origin -80,60 rot 3 box -5,0,5,1
+inst site/bank/14/belts literal origin -80,60 rot 3
+inst site/bank/14/left module origin -79,62 rot 3 box -1,-1,0,0
+inst site/bank/14/left/m literal origin -79,62 rot 3
+inst site/bank/14/right module origin -79,57 rot 3 box -1,-1,0,0
+inst site/bank/14/right/m literal origin -79,57 rot 3
+inst site/bank/15 module origin -78,60 rot 3 box -5,0,5,1
+inst site/bank/15/belts literal origin -78,60 rot 3
+inst site/bank/15/left module origin -77,62 rot 3 box -1,-1,0,0
+inst site/bank/15/left/m literal origin -77,62 rot 3
+inst site/bank/15/right module origin -77,57 rot 3 box -1,-1,0,0
+inst site/bank/15/right/m literal origin -77,57 rot 3
+inst site/poles literal origin -108,60 rot 0
+net site/bank/0/fuelLeft
+net site/bank/0/fuelRight
+net site/bank/0/oreLeft
+net site/bank/0/oreRight
+net site/bank/0/output
+net site/bank/1/fuelLeft
+net site/bank/1/fuelRight
+net site/bank/1/oreLeft
+net site/bank/1/oreRight
+net site/bank/1/output
+net site/bank/2/fuelLeft
+net site/bank/2/fuelRight
+net site/bank/2/oreLeft
+net site/bank/2/oreRight
+net site/bank/2/output
+net site/bank/3/fuelLeft
+net site/bank/3/fuelRight
+net site/bank/3/oreLeft
+net site/bank/3/oreRight
+net site/bank/3/output
+net site/bank/4/fuelLeft
+net site/bank/4/fuelRight
+net site/bank/4/oreLeft
+net site/bank/4/oreRight
+net site/bank/4/output
+net site/bank/5/fuelLeft
+net site/bank/5/fuelRight
+net site/bank/5/oreLeft
+net site/bank/5/oreRight
+net site/bank/5/output
+net site/bank/6/fuelLeft
+net site/bank/6/fuelRight
+net site/bank/6/oreLeft
+net site/bank/6/oreRight
+net site/bank/6/output
+net site/bank/7/fuelLeft
+net site/bank/7/fuelRight
+net site/bank/7/oreLeft
+net site/bank/7/oreRight
+net site/bank/7/output
+net site/bank/8/fuelLeft
+net site/bank/8/fuelRight
+net site/bank/8/oreLeft
+net site/bank/8/oreRight
+net site/bank/8/output
+net site/bank/9/fuelLeft
+net site/bank/9/fuelRight
+net site/bank/9/oreLeft
+net site/bank/9/oreRight
+net site/bank/9/output
+net site/bank/10/fuelLeft
+net site/bank/10/fuelRight
+net site/bank/10/oreLeft
+net site/bank/10/oreRight
+net site/bank/10/output
+net site/bank/11/fuelLeft
+net site/bank/11/fuelRight
+net site/bank/11/oreLeft
+net site/bank/11/oreRight
+net site/bank/11/output
+net site/bank/12/fuelLeft
+net site/bank/12/fuelRight
+net site/bank/12/oreLeft
+net site/bank/12/oreRight
+net site/bank/12/output
+net site/bank/13/fuelLeft
+net site/bank/13/fuelRight
+net site/bank/13/oreLeft
+net site/bank/13/oreRight
+net site/bank/13/output
+net site/bank/14/fuelLeft
+net site/bank/14/fuelRight
+net site/bank/14/oreLeft
+net site/bank/14/oreRight
+net site/bank/14/output
+net site/bank/15/fuelLeft
+net site/bank/15/fuelRight
+net site/bank/15/oreLeft
+net site/bank/15/oreRight
+net site/bank/15/output
+net site/bank/mate0.0
+net site/bank/mate0.1
+net site/bank/mate0.2
+net site/bank/mate0.3
+net site/bank/mate0.4
+net site/bank/mate0.5
+net site/bank/mate0.6
+net site/bank/mate0.7
+net site/bank/mate0.8
+net site/bank/mate0.9
+net site/bank/mate0.10
+net site/bank/mate0.11
+net site/bank/mate0.12
+net site/bank/mate0.13
+net site/bank/mate0.14
+net site/bank/mate1.0
+net site/bank/mate1.1
+net site/bank/mate1.2
+net site/bank/mate1.3
+net site/bank/mate1.4
+net site/bank/mate1.5
+net site/bank/mate1.6
+net site/bank/mate1.7
+net site/bank/mate1.8
+net site/bank/mate1.9
+net site/bank/mate1.10
+net site/bank/mate1.11
+net site/bank/mate1.12
+net site/bank/mate1.13
+net site/bank/mate1.14
+net site/bank/mate2.0
+net site/bank/mate2.1
+net site/bank/mate2.2
+net site/bank/mate2.3
+net site/bank/mate2.4
+net site/bank/mate2.5
+net site/bank/mate2.6
+net site/bank/mate2.7
+net site/bank/mate2.8
+net site/bank/mate2.9
+net site/bank/mate2.10
+net site/bank/mate2.11
+net site/bank/mate2.12
+net site/bank/mate2.13
+net site/bank/mate2.14
+net site/bank/mate3.0
+net site/bank/mate3.1
+net site/bank/mate3.2
+net site/bank/mate3.3
+net site/bank/mate3.4
+net site/bank/mate3.5
+net site/bank/mate3.6
+net site/bank/mate3.7
+net site/bank/mate3.8
+net site/bank/mate3.9
+net site/bank/mate3.10
+net site/bank/mate3.11
+net site/bank/mate3.12
+net site/bank/mate3.13
+net site/bank/mate3.14
+net site/bank/mate4.0
+net site/bank/mate4.1
+net site/bank/mate4.2
+net site/bank/mate4.3
+net site/bank/mate4.4
+net site/bank/mate4.5
+net site/bank/mate4.6
+net site/bank/mate4.7
+net site/bank/mate4.8
+net site/bank/mate4.9
+net site/bank/mate4.10
+net site/bank/mate4.11
+net site/bank/mate4.12
+net site/bank/mate4.13
+net site/bank/mate4.14
+w 0 copper site/poles/1 site/poles/2
+w 0 copper site/poles/1 site/poles/5
+w 0 copper site/poles/2 site/poles/3
+w 0 copper site/poles/3 site/poles/4
+w 0 copper site/poles/5 site/poles/6
+w 0 copper site/poles/5 site/poles/9
+w 0 copper site/poles/6 site/poles/7
+w 0 copper site/poles/7 site/poles/8
+w 0 copper site/poles/9 site/poles/10
+w 0 copper site/poles/9 site/poles/13
+w 0 copper site/poles/10 site/poles/11
+w 0 copper site/poles/11 site/poles/12
+w 0 copper site/poles/13 site/poles/14
+w 0 copper site/poles/13 site/poles/17
+w 0 copper site/poles/14 site/poles/15
+w 0 copper site/poles/15 site/poles/16
+w 0 copper site/poles/17 site/poles/18
+w 0 copper site/poles/17 site/poles/21
+w 0 copper site/poles/18 site/poles/19
+w 0 copper site/poles/19 site/poles/20
+w 0 copper site/poles/21 site/poles/22
+w 0 copper site/poles/21 site/poles/25
+w 0 copper site/poles/22 site/poles/23
+w 0 copper site/poles/23 site/poles/24
+w 0 copper site/poles/25 site/poles/26
+w 0 copper site/poles/25 site/poles/29
+w 0 copper site/poles/26 site/poles/27
+w 0 copper site/poles/27 site/poles/28
+w 0 copper site/poles/29 site/poles/30
+w 0 copper site/poles/29 site/poles/33
+w 0 copper site/poles/30 site/poles/31
+w 0 copper site/poles/30 site/poles/34
+w 0 copper site/poles/31 site/poles/32
+w 0 copper site/poles/31 site/poles/35
+w 0 copper site/poles/32 site/poles/36
+e site/bank/0/belts/1 transport-belt -108,65 E
+e site/bank/0/belts/2 transport-belt -107,65 E
+e site/bank/0/belts/3 transport-belt -108,55 E
+e site/bank/0/belts/4 transport-belt -107,55 E
+e site/bank/0/belts/5 transport-belt -108,60 E
+e site/bank/0/belts/6 transport-belt -107,60 E
+e site/bank/0/belts/7 inserter -107,64 S
+e site/bank/0/belts/8 inserter -107,61 S
+e site/bank/0/belts/9 inserter -107,56
+e site/bank/0/belts/10 inserter -107,59
+e site/bank/0/left/m/m stone-furnace -107,62 W recipe=iron-plate fuel=coal
+e site/bank/0/right/m/m stone-furnace -107,57 W recipe=iron-plate fuel=coal
+e site/bank/1/belts/1 transport-belt -106,65 E
+e site/bank/1/belts/2 transport-belt -105,65 E
+e site/bank/1/belts/3 transport-belt -106,55 E
+e site/bank/1/belts/4 transport-belt -105,55 E
+e site/bank/1/belts/5 transport-belt -106,60 E
+e site/bank/1/belts/6 transport-belt -105,60 E
+e site/bank/1/belts/7 inserter -105,64 S
+e site/bank/1/belts/8 inserter -105,61 S
+e site/bank/1/belts/9 inserter -105,56
+e site/bank/1/belts/10 inserter -105,59
+e site/bank/1/left/m/m stone-furnace -105,62 W recipe=iron-plate fuel=coal
+e site/bank/1/right/m/m stone-furnace -105,57 W recipe=iron-plate fuel=coal
+e site/bank/2/belts/1 transport-belt -104,65 E
+e site/bank/2/belts/2 transport-belt -103,65 E
+e site/bank/2/belts/3 transport-belt -104,55 E
+e site/bank/2/belts/4 transport-belt -103,55 E
+e site/bank/2/belts/5 transport-belt -104,60 E
+e site/bank/2/belts/6 transport-belt -103,60 E
+e site/bank/2/belts/7 inserter -103,64 S
+e site/bank/2/belts/8 inserter -103,61 S
+e site/bank/2/belts/9 inserter -103,56
+e site/bank/2/belts/10 inserter -103,59
+e site/bank/2/left/m/m stone-furnace -103,62 W recipe=iron-plate fuel=coal
+e site/bank/2/right/m/m stone-furnace -103,57 W recipe=iron-plate fuel=coal
+e site/bank/3/belts/1 transport-belt -102,65 E
+e site/bank/3/belts/2 transport-belt -101,65 E
+e site/bank/3/belts/3 transport-belt -102,55 E
+e site/bank/3/belts/4 transport-belt -101,55 E
+e site/bank/3/belts/5 transport-belt -102,60 E
+e site/bank/3/belts/6 transport-belt -101,60 E
+e site/bank/3/belts/7 inserter -101,64 S
+e site/bank/3/belts/8 inserter -101,61 S
+e site/bank/3/belts/9 inserter -101,56
+e site/bank/3/belts/10 inserter -101,59
+e site/bank/3/left/m/m stone-furnace -101,62 W recipe=iron-plate fuel=coal
+e site/bank/3/right/m/m stone-furnace -101,57 W recipe=iron-plate fuel=coal
+e site/bank/4/belts/1 transport-belt -100,65 E
+e site/bank/4/belts/2 transport-belt -99,65 E
+e site/bank/4/belts/3 transport-belt -100,55 E
+e site/bank/4/belts/4 transport-belt -99,55 E
+e site/bank/4/belts/5 transport-belt -100,60 E
+e site/bank/4/belts/6 transport-belt -99,60 E
+e site/bank/4/belts/7 inserter -99,64 S
+e site/bank/4/belts/8 inserter -99,61 S
+e site/bank/4/belts/9 inserter -99,56
+e site/bank/4/belts/10 inserter -99,59
+e site/bank/4/left/m/m stone-furnace -99,62 W recipe=iron-plate fuel=coal
+e site/bank/4/right/m/m stone-furnace -99,57 W recipe=iron-plate fuel=coal
+e site/bank/5/belts/1 transport-belt -98,65 E
+e site/bank/5/belts/2 transport-belt -97,65 E
+e site/bank/5/belts/3 transport-belt -98,55 E
+e site/bank/5/belts/4 transport-belt -97,55 E
+e site/bank/5/belts/5 transport-belt -98,60 E
+e site/bank/5/belts/6 transport-belt -97,60 E
+e site/bank/5/belts/7 inserter -97,64 S
+e site/bank/5/belts/8 inserter -97,61 S
+e site/bank/5/belts/9 inserter -97,56
+e site/bank/5/belts/10 inserter -97,59
+e site/bank/5/left/m/m stone-furnace -97,62 W recipe=iron-plate fuel=coal
+e site/bank/5/right/m/m stone-furnace -97,57 W recipe=iron-plate fuel=coal
+e site/bank/6/belts/1 transport-belt -96,65 E
+e site/bank/6/belts/2 transport-belt -95,65 E
+e site/bank/6/belts/3 transport-belt -96,55 E
+e site/bank/6/belts/4 transport-belt -95,55 E
+e site/bank/6/belts/5 transport-belt -96,60 E
+e site/bank/6/belts/6 transport-belt -95,60 E
+e site/bank/6/belts/7 inserter -95,64 S
+e site/bank/6/belts/8 inserter -95,61 S
+e site/bank/6/belts/9 inserter -95,56
+e site/bank/6/belts/10 inserter -95,59
+e site/bank/6/left/m/m stone-furnace -95,62 W recipe=iron-plate fuel=coal
+e site/bank/6/right/m/m stone-furnace -95,57 W recipe=iron-plate fuel=coal
+e site/bank/7/belts/1 transport-belt -94,65 E
+e site/bank/7/belts/2 transport-belt -93,65 E
+e site/bank/7/belts/3 transport-belt -94,55 E
+e site/bank/7/belts/4 transport-belt -93,55 E
+e site/bank/7/belts/5 transport-belt -94,60 E
+e site/bank/7/belts/6 transport-belt -93,60 E
+e site/bank/7/belts/7 inserter -93,64 S
+e site/bank/7/belts/8 inserter -93,61 S
+e site/bank/7/belts/9 inserter -93,56
+e site/bank/7/belts/10 inserter -93,59
+e site/bank/7/left/m/m stone-furnace -93,62 W recipe=iron-plate fuel=coal
+e site/bank/7/right/m/m stone-furnace -93,57 W recipe=iron-plate fuel=coal
+e site/bank/8/belts/1 transport-belt -92,65 E
+e site/bank/8/belts/2 transport-belt -91,65 E
+e site/bank/8/belts/3 transport-belt -92,55 E
+e site/bank/8/belts/4 transport-belt -91,55 E
+e site/bank/8/belts/5 transport-belt -92,60 E
+e site/bank/8/belts/6 transport-belt -91,60 E
+e site/bank/8/belts/7 inserter -91,64 S
+e site/bank/8/belts/8 inserter -91,61 S
+e site/bank/8/belts/9 inserter -91,56
+e site/bank/8/belts/10 inserter -91,59
+e site/bank/8/left/m/m stone-furnace -91,62 W recipe=iron-plate fuel=coal
+e site/bank/8/right/m/m stone-furnace -91,57 W recipe=iron-plate fuel=coal
+e site/bank/9/belts/1 transport-belt -90,65 E
+e site/bank/9/belts/2 transport-belt -89,65 E
+e site/bank/9/belts/3 transport-belt -90,55 E
+e site/bank/9/belts/4 transport-belt -89,55 E
+e site/bank/9/belts/5 transport-belt -90,60 E
+e site/bank/9/belts/6 transport-belt -89,60 E
+e site/bank/9/belts/7 inserter -89,64 S
+e site/bank/9/belts/8 inserter -89,61 S
+e site/bank/9/belts/9 inserter -89,56
+e site/bank/9/belts/10 inserter -89,59
+e site/bank/9/left/m/m stone-furnace -89,62 W recipe=iron-plate fuel=coal
+e site/bank/9/right/m/m stone-furnace -89,57 W recipe=iron-plate fuel=coal
+e site/bank/10/belts/1 transport-belt -88,65 E
+e site/bank/10/belts/2 transport-belt -87,65 E
+e site/bank/10/belts/3 transport-belt -88,55 E
+e site/bank/10/belts/4 transport-belt -87,55 E
+e site/bank/10/belts/5 transport-belt -88,60 E
+e site/bank/10/belts/6 transport-belt -87,60 E
+e site/bank/10/belts/7 inserter -87,64 S
+e site/bank/10/belts/8 inserter -87,61 S
+e site/bank/10/belts/9 inserter -87,56
+e site/bank/10/belts/10 inserter -87,59
+e site/bank/10/left/m/m stone-furnace -87,62 W recipe=iron-plate fuel=coal
+e site/bank/10/right/m/m stone-furnace -87,57 W recipe=iron-plate fuel=coal
+e site/bank/11/belts/1 transport-belt -86,65 E
+e site/bank/11/belts/2 transport-belt -85,65 E
+e site/bank/11/belts/3 transport-belt -86,55 E
+e site/bank/11/belts/4 transport-belt -85,55 E
+e site/bank/11/belts/5 transport-belt -86,60 E
+e site/bank/11/belts/6 transport-belt -85,60 E
+e site/bank/11/belts/7 inserter -85,64 S
+e site/bank/11/belts/8 inserter -85,61 S
+e site/bank/11/belts/9 inserter -85,56
+e site/bank/11/belts/10 inserter -85,59
+e site/bank/11/left/m/m stone-furnace -85,62 W recipe=iron-plate fuel=coal
+e site/bank/11/right/m/m stone-furnace -85,57 W recipe=iron-plate fuel=coal
+e site/bank/12/belts/1 transport-belt -84,65 E
+e site/bank/12/belts/2 transport-belt -83,65 E
+e site/bank/12/belts/3 transport-belt -84,55 E
+e site/bank/12/belts/4 transport-belt -83,55 E
+e site/bank/12/belts/5 transport-belt -84,60 E
+e site/bank/12/belts/6 transport-belt -83,60 E
+e site/bank/12/belts/7 inserter -83,64 S
+e site/bank/12/belts/8 inserter -83,61 S
+e site/bank/12/belts/9 inserter -83,56
+e site/bank/12/belts/10 inserter -83,59
+e site/bank/12/left/m/m stone-furnace -83,62 W recipe=iron-plate fuel=coal
+e site/bank/12/right/m/m stone-furnace -83,57 W recipe=iron-plate fuel=coal
+e site/bank/13/belts/1 transport-belt -82,65 E
+e site/bank/13/belts/2 transport-belt -81,65 E
+e site/bank/13/belts/3 transport-belt -82,55 E
+e site/bank/13/belts/4 transport-belt -81,55 E
+e site/bank/13/belts/5 transport-belt -82,60 E
+e site/bank/13/belts/6 transport-belt -81,60 E
+e site/bank/13/belts/7 inserter -81,64 S
+e site/bank/13/belts/8 inserter -81,61 S
+e site/bank/13/belts/9 inserter -81,56
+e site/bank/13/belts/10 inserter -81,59
+e site/bank/13/left/m/m stone-furnace -81,62 W recipe=iron-plate fuel=coal
+e site/bank/13/right/m/m stone-furnace -81,57 W recipe=iron-plate fuel=coal
+e site/bank/14/belts/1 transport-belt -80,65 E
+e site/bank/14/belts/2 transport-belt -79,65 E
+e site/bank/14/belts/3 transport-belt -80,55 E
+e site/bank/14/belts/4 transport-belt -79,55 E
+e site/bank/14/belts/5 transport-belt -80,60 E
+e site/bank/14/belts/6 transport-belt -79,60 E
+e site/bank/14/belts/7 inserter -79,64 S
+e site/bank/14/belts/8 inserter -79,61 S
+e site/bank/14/belts/9 inserter -79,56
+e site/bank/14/belts/10 inserter -79,59
+e site/bank/14/left/m/m stone-furnace -79,62 W recipe=iron-plate fuel=coal
+e site/bank/14/right/m/m stone-furnace -79,57 W recipe=iron-plate fuel=coal
+e site/bank/15/belts/1 transport-belt -78,65 E
+e site/bank/15/belts/2 transport-belt -77,65 E
+e site/bank/15/belts/3 transport-belt -78,55 E
+e site/bank/15/belts/4 transport-belt -77,55 E
+e site/bank/15/belts/5 transport-belt -78,60 E
+e site/bank/15/belts/6 transport-belt -77,60 E
+e site/bank/15/belts/7 inserter -77,64 S
+e site/bank/15/belts/8 inserter -77,61 S
+e site/bank/15/belts/9 inserter -77,56
+e site/bank/15/belts/10 inserter -77,59
+e site/bank/15/left/m/m stone-furnace -77,62 W recipe=iron-plate fuel=coal
+e site/bank/15/right/m/m stone-furnace -77,57 W recipe=iron-plate fuel=coal
+e site/poles/1 small-electric-pole -108,56
+e site/poles/2 small-electric-pole -108,59
+e site/poles/3 small-electric-pole -108,61
+e site/poles/4 small-electric-pole -108,64
+e site/poles/5 small-electric-pole -104,56
+e site/poles/6 small-electric-pole -104,59
+e site/poles/7 small-electric-pole -104,61
+e site/poles/8 small-electric-pole -104,64
+e site/poles/9 small-electric-pole -100,56
+e site/poles/10 small-electric-pole -100,59
+e site/poles/11 small-electric-pole -100,61
+e site/poles/12 small-electric-pole -100,64
+e site/poles/13 small-electric-pole -96,56
+e site/poles/14 small-electric-pole -96,59
+e site/poles/15 small-electric-pole -96,61
+e site/poles/16 small-electric-pole -96,64
+e site/poles/17 small-electric-pole -92,56
+e site/poles/18 small-electric-pole -92,59
+e site/poles/19 small-electric-pole -92,61
+e site/poles/20 small-electric-pole -92,64
+e site/poles/21 small-electric-pole -88,56
+e site/poles/22 small-electric-pole -88,59
+e site/poles/23 small-electric-pole -88,61
+e site/poles/24 small-electric-pole -88,64
+e site/poles/25 small-electric-pole -84,56
+e site/poles/26 small-electric-pole -84,59
+e site/poles/27 small-electric-pole -84,61
+e site/poles/28 small-electric-pole -84,64
+e site/poles/29 small-electric-pole -80,56
+e site/poles/30 small-electric-pole -80,59
+e site/poles/31 small-electric-pole -80,61
+e site/poles/32 small-electric-pole -80,64
+e site/poles/33 small-electric-pole -78,56
+e site/poles/34 small-electric-pole -78,59
+e site/poles/35 small-electric-pole -78,61
+e site/poles/36 small-electric-pole -78,64

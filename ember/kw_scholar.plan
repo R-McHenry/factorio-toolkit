@@ -1,0 +1,65 @@
+# Replace westforgec.fkp with kw_scholar_steel.fkp on the existing bank order.
+[
+  when done bank
+  steelLift: paste kw_scholar_lift.fkp @0,0 ghosts strict
+  when done steelLift and made assembling-machine-2 >= 4
+  westMotors: paste kw_scholar_motors.fkp @0,0 ghosts strict
+  wire @-32,13 small-electric-pole @-38,13 small-electric-pole copper
+  wire @-32,17 small-electric-pole @-38,17 small-electric-pole copper
+]
+[
+  when done bank and free assembling-machine-2 >= 2
+  upgrade @-31,15 assembling-machine-1 assembling-machine-2
+  upgrade @-28,15 assembling-machine-1 assembling-machine-2
+]
+[
+  at 91m
+  when research fast-inserter and free long-handed-inserter >= 1
+  boardBridge: paste kw_scholar_bridge.fkp @0,0 ghosts strict
+  wire @16,30 small-electric-pole @14,31 small-electric-pole copper
+  when built boardBridge and free underground-belt >= 2
+  cogsClear: decon 12,35,14,35
+  when built cogsClear
+  greenIron: paste kw_scholar_iron.fkp @0,0 ghosts strict
+]
+[
+  when done portChips
+  directReds: paste kw_scholar_red.fkp @0,0 ghosts strict
+  wire @40,-21 small-electric-pole @40,-18 small-electric-pole copper
+  wire @46,-21 small-electric-pole @48,-18 small-electric-pole copper
+]
+# Upgrade the standing pairs only after the first 60 furnaces are made.
+[
+  when built bank and made steel-furnace >= 60
+  when free steel-furnace >= 2
+  upgrade @-40,53 stone-furnace steel-furnace
+  upgrade @-40,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-42,53 stone-furnace steel-furnace
+  upgrade @-42,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-44,53 stone-furnace steel-furnace
+  upgrade @-44,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-46,53 stone-furnace steel-furnace
+  upgrade @-46,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-48,53 stone-furnace steel-furnace
+  upgrade @-48,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-38,53 stone-furnace steel-furnace
+  upgrade @-38,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-36,53 stone-furnace steel-furnace
+  upgrade @-36,48 stone-furnace steel-furnace
+  at +15s
+  when free steel-furnace >= 2
+  upgrade @-34,53 stone-furnace steel-furnace
+  upgrade @-34,48 stone-furnace steel-furnace
+]

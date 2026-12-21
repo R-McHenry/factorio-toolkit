@@ -1,0 +1,4 @@
+underground-belt 12,35 E ug=in
+transport-belt 13,35 S
+fast-inserter 13,36 S
+underground-belt 14,35 E ug=out

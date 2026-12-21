@@ -1,0 +1,10 @@
+small-electric-pole -3,-33
+small-electric-pole 0,-32
+small-electric-pole 5,-32
+small-electric-pole 9,-32
+small-electric-pole -3,-39
+small-electric-pole -3,-44
+small-electric-pole 0,-42
+assembling-machine-1 -4,-42 recipe=chemical-plant
+inserter -2,-42 W
+storage-chest -1,-42

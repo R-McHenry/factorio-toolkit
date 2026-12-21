@@ -2,7 +2,7 @@
 
 Edit [kilnway.plan](kilnway.plan) from **steady50_ninety**. The plan owns the entire clock from 1h30. Change an earlier decision whenever that gives another factory more time to operate. Git preserves designs. The game renders the current design and FK can reuse a matching prefix automatically.
 
-[Interactive factory atlas](Kilnway-atlas.html) · [Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
+[Interactive factory atlas](Kilnway-atlas.html) · [Mine loop and patrol](KILNWAY-PERIMETER.md) · [Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
 
 ## Work in parallel
 
@@ -19,12 +19,15 @@ Work from C:/fk/ember with PYTHONPATH=C:/fk. The Python builders create FK sourc
 ```powershell
 python -B -m fk sim play kilnway.plan --check
 python -B kw_check.py
+python -B kw_scholar_check.py
+python -B kw_supplement_check.py
+python -B kw_rim_test.py
 python -B kw_dozen_test.py
 python -B kw_cast_test.py
 python -B kw_atlas12.py
 ```
 
-The first two commands check the schedule, placement, power and connections. The next two run isolated supplied tests for science and steel. The final command refreshes the seven district views directly from the FK stamps. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first command compares the same 17 minutes of two completed campaigns. The second starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
+The first four commands check the schedule, placement, power, belt paths and lab feeds. The next three run isolated supplied tests for the perimeter, science and steel. The final command refreshes ten atlas views directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first command compares the same 17 minutes of two completed campaigns. The second starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
 
 ```powershell
 python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132

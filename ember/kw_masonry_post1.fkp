@@ -1,0 +1,18 @@
+fkp 3 kw_masonry_post1
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+e parts/1 small-electric-pole 19,-177
+e parts/2 small-electric-pole 12,-177
+e parts/3 small-electric-pole 5,-177
+e parts/4 small-electric-pole -2,-177
+e parts/5 small-electric-pole -9,-177
+e parts/6 small-electric-pole -16,-177
+e parts/7 small-electric-pole -23,-177
+e parts/8 small-electric-pole -30,-177
+e parts/9 roboport -28,-174

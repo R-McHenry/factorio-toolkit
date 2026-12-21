@@ -1,0 +1,42 @@
+fkp 3 kw_scholar_lift
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt -29,39
+e parts/2 transport-belt -29,40
+e parts/3 transport-belt -29,41
+e parts/4 transport-belt -29,42
+e parts/5 transport-belt -29,43
+e parts/6 transport-belt -29,44
+e parts/7 underground-belt -29,38 ug=in
+e parts/8 underground-belt -29,33 ug=out
+e parts/9 underground-belt -29,32 ug=in
+e parts/10 underground-belt -29,27 ug=out
+e parts/11 transport-belt -29,26
+e parts/12 transport-belt -29,25
+e parts/13 transport-belt -29,24
+e parts/14 transport-belt -29,23
+e parts/15 transport-belt -43,22 W
+e parts/16 transport-belt -42,22 W
+e parts/17 transport-belt -41,22 W
+e parts/18 transport-belt -40,22 W
+e parts/19 transport-belt -39,22 W
+e parts/20 transport-belt -38,22 W
+e parts/21 transport-belt -37,22 W
+e parts/22 transport-belt -36,22 W
+e parts/23 transport-belt -35,22 W
+e parts/24 transport-belt -34,22 W
+e parts/25 transport-belt -33,22 W
+e parts/26 transport-belt -32,22 W
+e parts/27 transport-belt -31,22 W
+e parts/28 transport-belt -30,22 W
+e parts/29 transport-belt -29,22 W
+e parts/30 transport-belt -44,20
+e parts/31 transport-belt -44,21
+e parts/32 transport-belt -44,22
+e parts/33 transport-belt -44,19 E
+e parts/34 transport-belt -43,19 E
+e parts/35 transport-belt -42,19 E
+e parts/36 transport-belt -41,19 E
+e parts/37 transport-belt -40,19 E
+e parts/38 transport-belt -39,19 E
+e parts/39 transport-belt -38,19 E
+e parts/40 transport-belt -37,19 E

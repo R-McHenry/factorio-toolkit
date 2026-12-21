@@ -1,0 +1,31 @@
+fkp 3 kw_rim_rimwest9
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/9
+w 0 copper parts/9 parts/10
+w 0 copper parts/10 parts/11
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/13
+w 0 copper parts/13 parts/14
+w 0 copper parts/14 parts/15
+e parts/1 small-electric-pole -161,224
+e parts/2 small-electric-pole -154,224
+e parts/3 small-electric-pole -147,224
+e parts/4 small-electric-pole -140,224
+e parts/5 small-electric-pole -133,224
+e parts/6 small-electric-pole -126,224
+e parts/7 small-electric-pole -119,224
+e parts/8 roboport -115,228
+e parts/9 small-electric-pole -112,224
+e parts/10 small-electric-pole -105,224
+e parts/11 small-electric-pole -98,224
+e parts/12 small-electric-pole -91,224
+e parts/13 small-electric-pole -84,224
+e parts/14 small-electric-pole -77,224
+e parts/15 small-electric-pole -70,224
+e parts/16 roboport -66,228

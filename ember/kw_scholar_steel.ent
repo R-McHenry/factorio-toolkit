@@ -1,0 +1,127 @@
+stone-furnace -34,53
+inserter -34,54 S
+inserter -34,51 S
+inserter -34,49 S
+stone-furnace -34,48
+inserter -34,46 S
+stone-furnace -36,53
+inserter -36,54 S
+inserter -36,51 S
+inserter -36,49 S
+stone-furnace -36,48
+inserter -36,46 S
+stone-furnace -38,53
+inserter -38,54 S
+inserter -38,51 S
+inserter -38,49 S
+stone-furnace -38,48
+inserter -38,46 S
+stone-furnace -40,53
+inserter -40,54 S
+inserter -40,51 S
+inserter -40,49 S
+stone-furnace -40,48
+inserter -40,46 S
+stone-furnace -42,53
+inserter -42,54 S
+inserter -42,51 S
+inserter -42,49 S
+stone-furnace -42,48
+inserter -42,46 S
+stone-furnace -44,53
+inserter -44,54 S
+inserter -44,51 S
+inserter -44,49 S
+stone-furnace -44,48
+inserter -44,46 S
+stone-furnace -46,53
+inserter -46,54 S
+inserter -46,51 S
+inserter -46,49 S
+stone-furnace -46,48
+inserter -46,46 S
+stone-furnace -48,53
+inserter -48,54 S
+inserter -48,51 S
+inserter -48,49 S
+stone-furnace -48,48
+inserter -48,46 S
+transport-belt -48,50 W
+transport-belt -47,50 W
+transport-belt -46,50 W
+transport-belt -45,50 W
+transport-belt -44,50 W
+transport-belt -43,50 W
+transport-belt -42,50 W
+transport-belt -41,50 W
+transport-belt -40,50 W
+transport-belt -39,50 W
+transport-belt -38,50 W
+transport-belt -37,50 W
+transport-belt -36,50 W
+transport-belt -35,50 W
+transport-belt -34,50 W
+transport-belt -33,50 W
+transport-belt -32,50 W
+transport-belt -31,50 W
+transport-belt -30,50 W
+transport-belt -48,45 E
+transport-belt -47,45 E
+transport-belt -46,45 E
+transport-belt -45,45 E
+transport-belt -44,45 E
+transport-belt -43,45 E
+transport-belt -42,45 E
+transport-belt -41,45 E
+transport-belt -40,45 E
+transport-belt -39,45 E
+transport-belt -38,45 E
+transport-belt -37,45 E
+transport-belt -36,45 E
+transport-belt -35,45 E
+transport-belt -34,45 E
+transport-belt -33,45 E
+transport-belt -32,45 E
+transport-belt -31,45 E
+splitter -30,45 E
+transport-belt -29,45 E
+transport-belt -28,45 E
+transport-belt -27,45 E
+transport-belt -26,45 S
+transport-belt -26,46 S
+transport-belt -26,47 S
+transport-belt -26,48 S
+transport-belt -26,49 S
+transport-belt -26,50 S
+transport-belt -26,51 S
+transport-belt -26,52 S
+transport-belt -26,53 S
+transport-belt -26,54 S
+transport-belt -26,55 S
+transport-belt -26,56 E
+transport-belt -25,56 E
+inserter -30,55 W filters='[{"index":1,"name":"coal"}]' use_filters=true
+transport-belt -29,52
+transport-belt -29,53
+transport-belt -29,54
+transport-belt -29,55
+small-electric-pole -35,46
+small-electric-pole -35,49
+small-electric-pole -35,51
+small-electric-pole -35,54
+small-electric-pole -39,46
+small-electric-pole -39,49
+small-electric-pole -39,51
+small-electric-pole -39,54
+small-electric-pole -43,46
+small-electric-pole -43,49
+small-electric-pole -43,51
+small-electric-pole -43,54
+small-electric-pole -47,46
+small-electric-pole -47,49
+small-electric-pole -47,51
+small-electric-pole -47,54
+small-electric-pole -31,54
+transport-belt -29,51 W
+transport-belt -30,51 W
+transport-belt -31,51

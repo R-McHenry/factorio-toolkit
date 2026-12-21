@@ -1,0 +1,5 @@
+module WestQuarry box (-246,-226) (-218,-197) {
+  drills = Literal<file="kw_masonry_pit.ent"> @(0,0)
+  port ore: out stone @(-218,-206,s)
+}
+site = WestQuarry @(0,0)

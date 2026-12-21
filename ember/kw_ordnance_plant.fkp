@@ -1,0 +1,59 @@
+fkp 3 kw_ordnance_plant
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/38 parts/39
+w 0 copper parts/38 parts/40
+w 0 copper parts/39 parts/42
+w 0 copper parts/41 parts/42
+e parts/1 pipe -8,-36
+e parts/2 pipe -7,-36
+e parts/3 pipe -6,-36
+e parts/4 pipe -5,-36
+e parts/5 pipe -4,-36
+e parts/6 pipe -3,-36
+e parts/7 pipe -2,-36
+e parts/8 pipe -1,-36
+e parts/9 pipe 0,-36
+e parts/10 pipe 1,-36
+e parts/11 pipe 2,-36
+e parts/12 pipe 3,-36
+e parts/13 pipe 4,-36
+e parts/14 pipe 5,-36
+e parts/15 pipe 6,-36
+e parts/16 pipe 7,-36
+e parts/17 pipe -6,-47
+e parts/18 pipe -6,-46
+e parts/19 pipe -6,-45
+e parts/20 pipe -6,-44
+e parts/21 pipe -6,-43
+e parts/22 pipe -6,-42
+e parts/23 pipe -6,-41
+e parts/24 pipe -6,-40
+e parts/25 pipe -6,-39
+e parts/26 pipe -6,-38
+e parts/27 pipe -6,-37
+e parts/28 pipe -5,-47
+e parts/29 pipe -4,-47
+e parts/30 pipe -3,-47
+e parts/31 pipe -2,-47
+e parts/32 pipe -1,-47
+e parts/33 pipe 0,-47
+e parts/34 pipe 1,-47
+e parts/35 pipe 2,-47
+e parts/36 pipe 3,-47
+e parts/37 pipe 5,-37
+e parts/38 small-electric-pole 2,-44
+e parts/39 small-electric-pole 6,-44
+e parts/40 small-electric-pole 2,-40
+e parts/41 small-electric-pole 6,-40
+e parts/42 small-electric-pole 8,-42
+e parts/43 chemical-plant 4,-45 recipe=explosives
+e parts/44 chemical-plant 4,-39 S recipe=explosives
+e parts/45 requester-chest 4,-42
+e parts/46 inserter 4,-43 S
+e parts/47 inserter 4,-41
+e parts/48 inserter 3,-42 E filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
+e parts/49 inserter 5,-42 W filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
+e parts/50 transport-belt 1,-42 W
+e parts/51 transport-belt 2,-42 W
+e parts/52 transport-belt 6,-42 E
+e parts/53 transport-belt 7,-42 E

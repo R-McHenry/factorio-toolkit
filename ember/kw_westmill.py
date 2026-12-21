@@ -1,0 +1,266 @@
+"""A 600 iron/min parallel smelter and its western quarry.
+
+Run in ember with PYTHONPATH=C:/fk. Use --check to inspect existing stamps
+and --plan to print the orders. Requires kw_westfuel.orders() in the plan.
+"""
+from collections import Counter
+from math import dist
+from pathlib import Path
+import re
+import sys
+from fk.api import Catalog,read_layout,read_reading
+from spine_build import Parts
+from kw_eastmill import STEP
+from kw_westfuel import NAME as FUEL
+from kw_masonry import terrain
+import json
+
+PORT='kw_westmill_port'
+PITPORT='kw_westmill_relay'
+PIT='kw_westmill_pit'
+BLEND='kw_westmill_blend'
+BANK='kw_westmill_bank'
+BINS='kw_westmill_bins'
+END='kw_westmill_end'
+PORTS=[(-33,34),(-81,47),(-130,54)]
+LINKS={PORT:((-60,56),(-65,56)),PITPORT:((-78,49),(-84,49)),
+       PIT:((-127,54),(-128,61)),BANK:((-76,56),(-78,56)),BINS:((-71,56),(-71,61))}
+ROWS=[(-157,76),(-156,84)]
+OUT=(-60,60)
+
+
+def plan():
+    lines=[]
+    def track(label,stem,when):
+        lines.extend(['[','  when '+when,f'  {label}: paste {stem}.fkp @0,0 ghosts strict'])
+        if stem in LINKS:
+            a,b=LINKS[stem]
+            lines.append('  wire @%d,%d small-electric-pole @%d,%d small-electric-pole copper'%(*a,*b))
+        lines.append(']')
+    track('westRelay',PORT,'done westFuel\n  at 100m10s')
+    track('westQuarry',PITPORT,'done westRelay')
+    track('westDig',PIT,'done westQuarry')
+    track('westMix',BLEND,'done westRelay')
+    track('westRow',BANK,'done westRelay')
+    track('westBins',BINS,'done westRelay')
+    lines.extend(['[','  when done westBins and free underground-belt >= 2',
+                  '  decon -60,60,-60,60','  at +50s',
+                  '  westLink: paste kw_westmill_end.fkp @0,0 ghosts strict',']',
+                  '[','  when built westBins and free fast-inserter >= 12'])
+    for x in (-72,-69):
+        for y in (59,61):lines.append(f'  upgrade @{x},{y} inserter fast-inserter')
+    lines.append(']')
+    return '\n'.join(lines)
+
+
+def build():
+    p=Parts()
+    for q in [(-65,56),(-71,56),(-76,56),(-78,49)]:p.pole(*q)
+    p.put('roboport',*PORTS[1])
+    p.save(PORT)
+    p=Parts()
+    for x in range(-84,-127,-6):p.pole(x,49)
+    p.pole(-127,54)
+    p.put('roboport',*PORTS[2])
+    p.save(PITPORT)
+    p=Parts()
+    for x,y in ROWS:
+        for i in range(x,x+15,3):
+            p.put('electric-mining-drill',i,y-2,'S')
+            p.put('electric-mining-drill',i,y+2,'N')
+    p.row(-157,-141,76)
+    p.row(-156,-142,84)
+    p.col(-141,78,84,'N')
+    p.row(-141,-141,77)
+    p.put('splitter',-140,77,'E')
+    p.col(-139,61,76,'N')
+    p.row(-139,-117,60)
+    for q in [(-128,61),(-130,68),(-136,72),(-160,76),(-160,84)]:p.pole(*q)
+    for x in (-154,-148,-142):
+        for y in (72,80,88):p.pole(x,y)
+    p.save(PIT,'''module IronPit box (-160,60) (-117,88) {
+  rows = Literal<file="kw_westmill_pit.ent"> @(0,0)
+  port ore: out iron-ore @(-117,60,e)
+}
+site = IronPit @(0,0)
+''')
+    # Ore from the centre meets coal from outside at opposing T junctions.
+    p=Parts()
+    p.put('splitter',-116,60,'E')
+    p.col(-115,57,59,'N')
+    p.row(-115,-110,56)
+    p.col(-109,56,56,'N')
+    p.col(-115,60,63)
+    p.row(-115,-110,64)
+    p.col(-109,64,64)
+    p.row(-111,-64,52,'W')
+    p.col(-112,52,52)
+    p.put('splitter',-113,53,'S')
+    p.row(-112,-110,54)
+    p.col(-109,54,54)
+    p.col(-113,54,54)
+    p.under(-113,55,57)
+    p.col(-113,58,62)
+    p.under(-113,63,65)
+    p.row(-113,-110,66)
+    p.col(-109,66,66,'N')
+    for y in (55,65):p.row(-109,-109,y)
+    p.save(BLEND)
+    p=Parts()
+    for x in (*range(0,29,4),30):
+        for y in (-4,-1,1,4):p.pole(x,y)
+    p.save(BANK,'''import StonePair from "kw_westmill_cell.fk"
+module StoneBank box (0,-5) (31,5) {
+  poles = Literal<file="kw_westmill_bank.ent"> @(0,0)
+  bank = Stack<cell=StonePair,ore=iron-ore,recipe=iron-plate,product=iron-plate,n=16,along=plates> @(0,0,rot 3)
+  port upper, coalUpper: in coal | iron-ore @(0,-5,w)
+  port lower, coalLower: in iron-ore | coal @(0,5,w)
+  port output: out iron-plate @(31,0,e)
+}
+site = StoneBank @(-108,60)
+''')
+    p=Parts()
+    p.row(-76,-65,60)
+    p.pole(-71,61)
+    cap=' connect_to_logistic_network=true logistic_condition=\'{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}\''
+    for x in (-72,-69):
+        for sign in (-1,1):
+            p.put('inserter',x,60+sign,('S' if sign<0 else 'N')+cap)
+            p.put('storage-chest',x,60+2*sign,'bar=1')
+    p.save(BINS)
+    p=Parts()
+    p.put('underground-belt',-64,60,'E ug=in')
+    p.put('underground-belt',-60,60,'E ug=out')
+    p.save(END)
+
+
+def check():
+    cat=Catalog.load()
+    blocked=terrain()[1]
+    m=json.loads(Path('kw_masonry_survey.json').read_text())
+    ore={(x,y):n for x,y,k,n in m['ore'] if k=='iron-ore'}
+    chunks=set(map(tuple,m['chunks']))
+    occupied={}
+    belts={}
+    def collect(l,s,a=0,b=0):
+        for e in l.entities.values():
+            for x,y in l.cells(cat,e):
+                q=x+a,y+b
+                occupied[q]=s,e.name,l.dir(e) or 0
+                if e.name in ('transport-belt','underground-belt','splitter'):
+                    belts[q]=e.name,l.dir(e) or 0,dict(e.attrs).get('ug')
+    collect(read_reading('history90_layout.json').layout,'starter')
+    p=Path('kilnway.plan').read_text()
+    placements=set(re.findall(r'paste ([-\w]+)\.fkp @(-?\d+),(-?\d+)',p))
+    placements.add((FUEL,'0','0'))
+    for s,a,b in placements:
+        if not s.startswith('kw_westmill_'):collect(read_layout(s+'.fkp'),s,int(a),int(b))
+    assert occupied[PORTS[0]][1]=='roboport'
+    assert occupied[OUT][1:]==('transport-belt',4)
+    assert occupied[-59,60][1:]==('transport-belt',4)
+    assert occupied[-61,60][1:]==('transport-belt',0)
+    assert occupied[-64,51]==(FUEL,'splitter',8)
+    assert occupied[-60,56][1]=='small-electric-pole'
+    del occupied[OUT]
+    relays={PORTS[0]}
+    live={(-60,56)}
+    drills={}
+    amounts=[]
+    total=Counter()
+    seen=set()
+    def cheb(a,b):return max(abs(x-y) for x,y in zip(a,b))
+    for s in (PORT,PITPORT,PIT,BLEND,BANK,BINS,END):
+        l=read_layout(s+'.fkp')
+        poles=set()
+        use=[]
+        relay=None
+        for e in l.entities.values():
+            q=x,y=l.xy(e)
+            d=l.dir(e) or 0
+            total[e.name]+=1
+            if e.name=='electric-mining-drill':
+                drills[q]=d
+                veins={(i,j) for i in range(x-2,x+3) for j in range(y-2,y+3) if (i,j) in ore}
+                amounts.append(sum(ore[t] for t in veins))
+                seen.update(veins)
+            if e.name=='small-electric-pole':poles.add(q)
+            if e.name in ('inserter','electric-mining-drill','roboport'):
+                use.append((q,l.cells(cat,e)))
+            if e.name=='roboport':relay=q
+            if e.name=='storage-chest' or s==BINS and e.name=='inserter':
+                assert min(cheb(q,r) for r in relays)<25
+                if e.name=='inserter':
+                    cond=dict(e.attrs)['logistic_condition']
+                    if isinstance(cond,str):cond=json.loads(cond)
+                    assert cond['constant']==320 and cond['first_signal']['name']=='iron-plate'
+            for t in l.cells(cat,e):
+                assert t not in occupied,(t,s,occupied.get(t))
+                assert t not in blocked and (t[0]//32,t[1]//32) in chunks,('terrain',s,t)
+                assert min(cheb(t,r) for r in relays)<55,('reach',s,t)
+        if relay:
+            assert min(cheb(relay,r) for r in relays)<=50
+            relays.add(relay)
+        links=[(l.xy(l.entities[w.a]),l.xy(l.entities[w.b])) for w in l.wires if w.colour=='copper']
+        if s in LINKS:links.append(LINKS[s])
+        for _ in links:
+            for a,b in links:
+                assert dist(a,b)<=7.5
+                if a in live or b in live:live.update((a,b))
+        assert poles<=live,poles-live
+        for q,foot in use:
+            assert any(cheb(a,b)<=2 for a in live for b in foot),('power',s,q)
+        collect(l,s)
+    assert relays==set(PORTS)
+    assert min(amounts)>3500 and Counter(drills.values())=={0:10,8:10}
+    assert total['stone-furnace']==32
+    assert total['storage-chest']==4
+    def walk(start,goal):
+        q=start
+        visited=set()
+        while q!=goal:
+            assert q in belts and q not in visited,(q,goal)
+            visited.add(q)
+            kind,d,end=belts[q]
+            if kind=='splitter':
+                assert q[0]==-140 and d==4
+                q=(-139,76)
+                continue
+            dx,dy=STEP[d]
+            if end=='in':
+                choices=((q[0]+dx*i,q[1]+dy*i)for i in range(2,6))
+                peer=next((t for t in choices if belts.get(t)==(kind,d,'out')),None)
+                assert peer,q
+                q=peer
+            else:q=q[0]+dx,q[1]+dy
+        return visited|{goal}
+    for (x,y),d in drills.items():walk((x,y+2*STEP[d][1]),(-116,60))
+    walk((-64,52),(-112,53))
+    assert belts[-112,53]==belts[-113,53]==('splitter',8,None)
+    assert belts[-116,59]==belts[-116,60]==('splitter',4,None)
+    path=walk((-108,60),(-59,60))
+    for sign in (-1,1):
+        y=60+5*sign
+        walk((-115,59 if sign<0 else 60),(-109,y))
+        walk((-112 if sign<0 else -113,54),(-109,y))
+        assert belts[-109,y-sign][1]==(0 if sign<0 else 8)
+        assert belts[-109,y+sign][1]==(8 if sign<0 else 0)
+        feed=walk((-109,y),(-77,y))
+        for x in range(-107,-76,2):
+            assert (x,y) in feed and (x,60) in path
+            for k in (1,4):
+                assert occupied[x,60+k*sign][1:]==('inserter',0 if sign<0 else 8)
+            for k in (2,3):assert occupied[x,60+k*sign][1]=='stone-furnace'
+        for x in (-72,-69):
+            assert (x,60) in path and occupied[x,60+sign][1:]==('inserter',8 if sign<0 else 0)
+            assert occupied[x,60+2*sign][1]=='storage-chest'
+    nominal=total['stone-furnace']*60*cat.entity('stone-furnace')['crafting_speed']/cat.recipe('iron-plate')['energy']
+    assert nominal==len(drills)*60*cat.entity('electric-mining-drill')['mining_speed']==600
+    print(total)
+    print('Covered ore',sum(ore[t] for t in seen),'min/drill',min(amounts))
+    print('Both 300/min rows reach the four stock bins and starter. 43.2 coal/min at full fire.')
+
+
+if __name__=='__main__':
+    if '--check' not in sys.argv:build()
+    check()
+    if '--plan' in sys.argv:print(plan())

@@ -1,0 +1,18 @@
+fkp 3 kw_ordnance_tools
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/1 parts/5
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/5 parts/7
+w 0 copper parts/6 parts/7
+e parts/1 small-electric-pole -3,-33
+e parts/2 small-electric-pole 0,-32
+e parts/3 small-electric-pole 5,-32
+e parts/4 small-electric-pole 9,-32
+e parts/5 small-electric-pole -3,-39
+e parts/6 small-electric-pole -3,-44
+e parts/7 small-electric-pole 0,-42
+e parts/8 assembling-machine-1 -4,-42 recipe=chemical-plant
+e parts/9 inserter -2,-42 W
+e parts/10 storage-chest -1,-42

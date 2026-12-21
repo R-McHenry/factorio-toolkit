@@ -1,0 +1,21 @@
+transport-belt -76,60 E
+transport-belt -75,60 E
+transport-belt -74,60 E
+transport-belt -73,60 E
+transport-belt -72,60 E
+transport-belt -71,60 E
+transport-belt -70,60 E
+transport-belt -69,60 E
+transport-belt -68,60 E
+transport-belt -67,60 E
+transport-belt -66,60 E
+transport-belt -65,60 E
+small-electric-pole -71,61
+inserter -72,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+storage-chest -72,58 bar=1
+inserter -72,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+storage-chest -72,62 bar=1
+inserter -69,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+storage-chest -69,58 bar=1
+inserter -69,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+storage-chest -69,62 bar=1

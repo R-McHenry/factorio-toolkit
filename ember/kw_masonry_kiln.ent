@@ -1,0 +1,202 @@
+splitter 74,-21 S
+transport-belt 74,-20 S
+transport-belt 74,-19 S
+transport-belt 74,-18 S
+transport-belt 74,-17 S
+transport-belt 74,-16 S
+transport-belt 74,-15 S
+transport-belt 74,-14 S
+transport-belt 74,-13 S
+transport-belt 74,-12 S
+transport-belt 74,-11 S
+transport-belt 74,-10 S
+transport-belt 74,-9 S
+transport-belt 74,-8 S
+transport-belt 74,-7 S
+transport-belt 74,-6 S
+transport-belt 74,-5 S
+transport-belt 74,-4 S
+transport-belt 74,-3 S
+transport-belt 74,-2 S
+transport-belt 75,-20 S
+transport-belt 75,-19 E
+transport-belt 76,-19 E
+transport-belt 77,-19 E
+transport-belt 78,-19 E
+transport-belt 79,-19 E
+transport-belt 80,-19 E
+transport-belt 81,-19 E
+transport-belt 82,-19 E
+transport-belt 83,-19 E
+transport-belt 84,-19 E
+transport-belt 85,-19 E
+transport-belt 86,-19 E
+transport-belt 87,-19 E
+transport-belt 88,-19 E
+transport-belt 89,-19 E
+transport-belt 90,-19 E
+transport-belt 91,-19 E
+transport-belt 92,-19 E
+transport-belt 93,-19 E
+transport-belt 94,-19 S
+inserter 84,25 S
+small-electric-pole 85,24
+transport-belt 84,-5 N
+transport-belt 84,-4 N
+transport-belt 84,-3 N
+transport-belt 84,-2 N
+transport-belt 84,-1 N
+transport-belt 84,0 N
+transport-belt 84,1 N
+transport-belt 84,2 N
+transport-belt 84,3 N
+transport-belt 84,4 N
+transport-belt 84,5 N
+transport-belt 84,6 N
+transport-belt 84,7 N
+transport-belt 84,8 N
+transport-belt 84,9 N
+transport-belt 84,10 N
+transport-belt 84,11 N
+transport-belt 84,12 N
+transport-belt 84,13 N
+transport-belt 84,14 N
+transport-belt 84,15 N
+transport-belt 84,16 N
+transport-belt 84,17 N
+transport-belt 84,18 N
+transport-belt 84,19 N
+transport-belt 84,20 N
+transport-belt 84,21 N
+transport-belt 84,22 N
+transport-belt 84,23 N
+transport-belt 84,24 N
+transport-belt 84,-6 E
+transport-belt 85,-6 E
+transport-belt 86,-6 E
+transport-belt 87,-6 E
+transport-belt 88,-6 E
+transport-belt 89,-6 E
+transport-belt 90,-6 E
+transport-belt 91,-6 E
+transport-belt 92,-6 E
+transport-belt 93,-6 E
+transport-belt 94,-6 E
+transport-belt 95,-13 N
+transport-belt 95,-12 N
+transport-belt 95,-11 N
+transport-belt 95,-10 N
+transport-belt 95,-9 N
+transport-belt 95,-8 N
+transport-belt 95,-7 N
+transport-belt 95,-6 N
+underground-belt 95,-14 N ug=in
+underground-belt 95,-19 N ug=out
+transport-belt 77,-20 W
+transport-belt 78,-20 W
+transport-belt 79,-20 W
+transport-belt 80,-20 W
+transport-belt 81,-20 W
+transport-belt 82,-20 W
+transport-belt 83,-20 W
+transport-belt 84,-20 W
+transport-belt 85,-20 W
+transport-belt 86,-20 W
+transport-belt 87,-20 W
+transport-belt 88,-20 W
+transport-belt 89,-20 W
+transport-belt 90,-20 W
+transport-belt 91,-20 W
+transport-belt 92,-20 W
+transport-belt 93,-20 W
+transport-belt 94,-20 W
+transport-belt 95,-20 W
+transport-belt 76,-20 N
+small-electric-pole 75,-18
+small-electric-pole 75,-15
+small-electric-pole 80,-18
+small-electric-pole 80,-15
+small-electric-pole 85,-18
+small-electric-pole 85,-15
+small-electric-pole 90,-18
+small-electric-pole 90,-15
+small-electric-pole 95,-18
+small-electric-pole 95,-15
+steel-furnace 77,-16
+fast-inserter 77,-18 N
+long-handed-inserter 76,-18 N
+inserter 77,-15 N
+steel-furnace 79,-16
+fast-inserter 79,-18 N
+long-handed-inserter 78,-18 N
+inserter 79,-15 N
+steel-furnace 82,-16
+fast-inserter 82,-18 N
+long-handed-inserter 81,-18 N
+inserter 82,-15 N
+steel-furnace 84,-16
+fast-inserter 84,-18 N
+long-handed-inserter 83,-18 N
+inserter 84,-15 N
+steel-furnace 87,-16
+fast-inserter 87,-18 N
+long-handed-inserter 86,-18 N
+inserter 87,-15 N
+steel-furnace 89,-16
+fast-inserter 89,-18 N
+long-handed-inserter 88,-18 N
+inserter 89,-15 N
+steel-furnace 92,-16
+fast-inserter 92,-18 N
+long-handed-inserter 91,-18 N
+inserter 92,-15 N
+steel-furnace 94,-16
+fast-inserter 94,-18 N
+long-handed-inserter 93,-18 N
+inserter 94,-15 N
+transport-belt 76,-14 W
+transport-belt 77,-14 W
+transport-belt 78,-14 W
+transport-belt 79,-14 W
+transport-belt 80,-14 W
+transport-belt 81,-14 W
+transport-belt 82,-14 W
+transport-belt 83,-14 W
+transport-belt 84,-14 W
+transport-belt 85,-14 W
+transport-belt 86,-14 W
+transport-belt 87,-14 W
+transport-belt 88,-14 W
+transport-belt 89,-14 W
+transport-belt 90,-14 W
+transport-belt 91,-14 W
+transport-belt 92,-14 W
+transport-belt 93,-14 W
+transport-belt 94,-14 W
+transport-belt 75,-14 S
+transport-belt 75,-13 S
+transport-belt 75,-12 S
+transport-belt 75,-11 S
+transport-belt 75,-10 S
+transport-belt 75,-9 S
+transport-belt 75,-8 S
+transport-belt 75,-7 S
+transport-belt 75,-6 S
+transport-belt 75,-5 S
+transport-belt 75,-4 S
+transport-belt 75,-3 S
+underground-belt 75,-2 S ug=in
+underground-belt 75,0 S ug=out
+transport-belt 75,1 E
+transport-belt 76,1 E
+transport-belt 77,1 E
+transport-belt 78,1 E
+transport-belt 79,1 S
+transport-belt 79,2 S
+transport-belt 79,3 S
+transport-belt 79,4 S
+transport-belt 79,5 S
+transport-belt 79,6 S
+transport-belt 79,7 S
+transport-belt 79,8 S
+transport-belt 79,9 S

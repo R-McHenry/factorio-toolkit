@@ -1,0 +1,13 @@
+fkp 3 kw_steamfeed_press
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+e parts/1 assembling-machine-2 -34,-23 recipe=pipe
+e parts/2 inserter -34,-25
+e parts/3 inserter -35,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e parts/4 storage-chest -35,-20
+e parts/5 small-electric-pole -29,-16
+e parts/6 small-electric-pole -36,-16
+e parts/7 small-electric-pole -36,-19
+e parts/8 small-electric-pole -36,-24

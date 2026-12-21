@@ -1,0 +1,86 @@
+fast-inserter 160,69 N
+transport-belt 160,70 S
+underground-belt 160,71 S ug=in
+underground-belt 160,76 S ug=out
+transport-belt 160,77 E
+transport-belt 161,77 E
+transport-belt 162,77 E
+fast-inserter 162,78 N
+assembling-machine-2 162,80 recipe=pipe
+long-handed-inserter 164,80 W
+small-electric-pole 164,78
+transport-belt 165,103 S
+underground-belt 165,104 S ug=in
+underground-belt 165,108 S ug=out
+transport-belt 165,109 S
+transport-belt 165,110 S
+transport-belt 165,111 S
+transport-belt 165,112 S
+transport-belt 165,113 S
+transport-belt 165,114 S
+transport-belt 165,115 S
+transport-belt 165,116 S
+transport-belt 165,117 S
+transport-belt 165,118 S
+transport-belt 165,119 S
+transport-belt 165,120 S
+underground-belt 166,104 S ug=in
+underground-belt 166,108 S ug=out
+transport-belt 166,109 S
+transport-belt 166,110 S
+transport-belt 166,111 S
+transport-belt 166,112 S
+transport-belt 166,113 S
+transport-belt 166,114 S
+transport-belt 166,115 S
+transport-belt 166,116 S
+transport-belt 166,117 S
+transport-belt 166,118 S
+transport-belt 166,119 S
+transport-belt 166,120 S
+transport-belt 166,121 S
+underground-belt 172,108 N ug=in
+underground-belt 172,104 N ug=out
+transport-belt 172,109 N
+transport-belt 172,110 N
+transport-belt 172,111 N
+transport-belt 172,112 N
+transport-belt 172,113 N
+transport-belt 172,114 N
+transport-belt 172,115 N
+transport-belt 172,116 N
+transport-belt 172,117 N
+transport-belt 172,118 N
+transport-belt 172,119 N
+transport-belt 172,120 N
+transport-belt 172,121 N
+assembling-machine-2 169,109 recipe=engine-unit
+inserter 167,109 W
+long-handed-inserter 167,108 W
+inserter 171,109 W
+small-electric-pole 167,110
+small-electric-pole 171,110
+assembling-machine-2 169,112 recipe=engine-unit
+inserter 167,112 W
+long-handed-inserter 167,111 W
+inserter 171,112 W
+small-electric-pole 167,113
+small-electric-pole 171,113
+assembling-machine-2 169,115 recipe=engine-unit
+inserter 167,115 W
+long-handed-inserter 167,114 W
+inserter 171,115 W
+small-electric-pole 167,116
+small-electric-pole 171,116
+assembling-machine-2 169,118 recipe=engine-unit
+inserter 167,118 W
+long-handed-inserter 167,117 W
+inserter 171,118 W
+small-electric-pole 167,119
+small-electric-pole 171,119
+assembling-machine-2 169,121 recipe=engine-unit
+inserter 167,121 W
+long-handed-inserter 167,120 W
+inserter 171,121 W
+small-electric-pole 167,122
+small-electric-pole 171,122

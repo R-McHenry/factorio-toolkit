@@ -1,0 +1,30 @@
+# The board bay's surplus plates feed a second pair of science rows.
+[
+  when done moreBoards
+  facultyFeed: paste kw_supplement_feed.fkp @0,0 ghosts strict
+]
+[
+  when done distill and built busPort
+  facultyPort: paste kw_supplement_port.fkp @0,0 ghosts strict
+  wire @125,104 small-electric-pole @125,110 small-electric-pole copper
+]
+[
+  when done facultyFeed and built facultyPort and done shop
+  pairedPacks: paste kw_supplement_pair.fkp @0,0 ghosts strict
+  wire @125,132 small-electric-pole @123,132 small-electric-pole copper
+  wire @125,128 small-electric-pole @131,125 small-electric-pole copper
+]
+[
+  when done pairedPacks and built facultyPort
+  faculty: paste kw_supplement_faculty.fkp @0,0 ghosts strict
+  wire @123,147 small-electric-pole @126,153 small-electric-pole copper
+]
+# The steel lift makes one of the ten starting requesters redundant.
+[
+  when built steelLift and done faculty
+  oldSteelDesk: decon -36,20,-36,21
+  when built oldSteelDesk and free requester-chest >= 1
+  facultyDesk: paste kw_supplement_desk.fkp @0,0 ghosts strict
+  when built facultyDesk
+  request @128,155 requester-chest chemical-science-pack=64 military-science-pack=8 production-science-pack=40 utility-science-pack=40 space-science-pack=48
+]

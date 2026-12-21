@@ -1,0 +1,17 @@
+import Furnace from "machines.fk"
+module StonePair<ore,recipe,product> box (-5,0) (5,1) {
+  belts = Literal<file="kilnway_twin.ent"> @(0,0)
+  left = Furnace<entity=stone-furnace,recipe=$recipe,fuel=coal> @(-2,1)
+  right = Furnace<entity=stone-furnace,recipe=$recipe,fuel=coal> @(3,1)
+  port oreL, coalL: in $ore | coal @(-5,0,n)
+  port coalR, oreR: in coal | $ore @(5,0,n)
+  port plateIn: in $product @(0,0,n)
+  port nextOreL, nextCoalL: out $ore | coal @(-5,1,s)
+  port nextCoalR, nextOreR: out coal | $ore @(5,1,s)
+  port plates: out $product @(0,1,s)
+  net oreLeft: oreL -> nextOreL, left.feed
+  net oreRight: oreR -> nextOreR, right.feed
+  net fuelLeft: coalL -> nextCoalL, left.feed
+  net fuelRight: coalR -> nextCoalR, right.feed
+  net output: plateIn, left.take, right.take -> plates
+}

@@ -1,0 +1,10 @@
+fkp 3 kw_relayworks_copper
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 27,-34 S
+e parts/2 inserter 29,-34 S
+e parts/3 small-electric-pole 28,-34
+e parts/4 transport-belt 27,-35 E
+e parts/5 transport-belt 28,-35 E
+e parts/6 transport-belt 29,-35 E
+e parts/7 transport-belt 30,-35 E
+e parts/8 transport-belt 31,-35 S

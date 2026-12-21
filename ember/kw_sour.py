@@ -116,8 +116,8 @@ def check():
     # The starter line was observed full of water at this boundary.
     fluids[-9,-36]=cat.fluid_boxes('pipe',(-9,-36),0)
     assert live[8,-22]==('inserter',0) and live[8,-21][0]=='storage-chest'
-    assert all(cells[x,-36]=='kw_blast' for x in range(-8,8))
-    assert cells[7,-35]=='kw_blast' and cells[212,51]==SUPPLY
+    assert all(cells[x,-36]=='kw_ordnance_plant' for x in range(-8,8))
+    assert cells[5,-37]=='kw_ordnance_plant' and cells[212,51]==SUPPLY
     assert live[211,51]==('inserter',4) and live[210,51]==('transport-belt',12)
     assert live[208,51]==('transport-belt',4) and live[209,51]==('transport-belt',8)
     assert cells[211,51]=='kw_petrol_lane'
@@ -157,7 +157,7 @@ def check():
     water=system(213,50,'water')
     gas=system(213,50,'petroleum-gas')
     crude=system(146,104,'crude-oil')
-    assert {(-9,-36),(7,-36),(8,-34),(212,48)}<=water
+    assert {(-9,-36),(7,-36),(4,-39),(4,-45),(212,48)}<=water
     assert {(98,96),(102,96),(106,96),(116,100),(214,48)}<=gas
     assert {(x,104) for x in range(116,147,6)}<=gas&crude
     assert {(147,107),(158,107),(159,99)}<=crude
