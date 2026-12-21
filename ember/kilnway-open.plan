@@ -154,6 +154,17 @@ from steady50_ninety
   game --file spider.lua go 260,-43 365,-100 395,-141 536,-140 555,-146 537,-61 486,-46 440,-82 383,-128 359,-93 260,-43 14,4
 ]
 
+# Give one inherited long arm to the iron feed before the remote jobs compete.
+[
+  openIron: decon 8,57,8,57
+  at 90m30s
+  when built openIron
+  study: paste kw_armfeed.fkp @0,0 ghosts strict
+  wire @7,55 small-electric-pole @9,59 medium-electric-pole copper
+  wire @10,34 small-electric-pole @10,30 medium-electric-pole copper
+  wire @16,30 small-electric-pole @22,31 medium-electric-pole copper
+]
+
 # Give the two arm lines the first shared bin, starter belts and local robots.
 # Keep the west output bin on the electric engines. Reuse the rail-side bin.
 [
@@ -161,7 +172,6 @@ from steady50_ninety
   decon -7,38,-7,38
   decon 2,8,2,8
   decon -14,-18,-14,-18
-  decon 8,57,8,57
   builderOutput: paste kw_foundryarms_loader.fkp @0,0 ghosts strict
   swarmWing: paste kw_foundryarms_belt.fkp @0,0 ghosts strict
   foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
@@ -170,12 +180,6 @@ from steady50_ninety
   wire @-4,38 medium-electric-pole @-10,38 small-electric-pole copper
   wire @-10,38 small-electric-pole @-9,42 small-electric-pole copper
   wireAssist: paste kw_crate_wire.fkp @0,0 ghosts strict
-  study: paste kw_armfeed.fkp @0,0 ghosts strict
-  wire @7,55 small-electric-pole @9,59 medium-electric-pole copper
-  wire @10,34 small-electric-pole @10,30 medium-electric-pole copper
-  wire @16,30 small-electric-pole @22,31 medium-electric-pole copper
-  # Prime the existing circuit press until its new iron branch fills.
-  carry iron-plate 48 in @12,31
 ]
 
 # Reserve three of the five drills in stock. The starter takes the first inserters.

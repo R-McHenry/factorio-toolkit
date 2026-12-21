@@ -6,19 +6,57 @@
 
 The [operating plan](kilnway-open.plan) releases the surveyed works at 1h36. The [district compiler](kw_districts.py) places 165 original FK modules using their own coordinates. Fourteen district blueprints absorb 139 modules. The other 26 keep individual completion signals, including the uranium mine which waits for the mining unlock. The spider crosses the north rim, passes north of the eastern lake, cuts through the future bus and checks the metal deposits. Two fast underground ends carry copper across the cliff beside (338,−87).
 
-| Campaign evidence | Earlier opening at 1h40 | District run at 1h40 | District run at 1h50 |
+### What actually went up
+
+| From the 90-minute start | Earlier districts at 110m | Twin inserter lines at 110m | Twin inserter lines at 115m |
 |---|---:|---:|---:|
-| Distinct new sites accepted | 2,829 | 19,555 | 20,723 |
-| Matching sites confirmed built by that time | 732 | 718 | 2,270 |
-| Net change in standing buildings | +1,291 | +1,206 | +2,380 |
-| Underground belts made | 6 | 48 | 108 |
-| Roboports made | 0 | 1 | 3 |
+| Distinct new sites accepted | 20,723 | 20,942 | 21,001 |
+| New sites confirmed built | 2,270 | 2,472 | 2,771 |
+| Net increase in standing buildings | 2,380 | 2,610 | 3,254 |
+| Iron plates made | 9,479 | 10,530 | 13,776 |
+| Green circuits made | 1,262 | 1,985 | 2,243 |
+| Inserters made | 148 | 630 | 811 |
+| Net increase in standing basic inserters | 66 | 434 | 536 |
+| AM2s made | 16 | 22 | 22 |
+| Belts made | 1,820 | 1,700 | 2,100 |
+| Underground belts made | 108 | 120 | 148 |
+| Splitters made | 56 | 2 | 2 |
+| Roboports made | 3 | 3 | 4 |
+| Builders in the network | 128 | 144 | 149 |
 
-The earlier run is `kw_cleanhand100`. The district run is `kw_reach110`. Both start at `steady50_ninety`. The [site counter](kw_acceptance.py) excludes inherited equipment and counts the same prototype at the same position once. Net building growth includes replacements and removals. The atlas pairs the plan with survey evidence from each replay. New components added after a run stay dim.
+Compare `kw_reach110` with `kw_drive115` using the [site counter](kw_acceptance.py) and [window report](kw_window.py). Pass `--end 110` to both for equal elapsed time. The site counter excludes inherited equipment and counts each prototype at each location once. A completed stamp or a matching survey establishes construction. The net building count includes replacements and removals. The [atlas](Kilnway-atlas.html) shows both cumulative evidence and individual surveys.
 
-At 1h50 all 20,723 submissions were accepted with zero paste or wire findings. The 18,388 open ghosts included 11,699 yellow belts. The 1h49m55s survey and completed orders confirmed 650 eastern iron sites, 154 industrial sites, 120 bulk-supply sites, 177 brick sites and 151 stone sites. The three new roboports and the starter workshop support the expansion. The main mall, advanced rows and launch district still need builders to reach them. Both silos and all 24 advanced pack assemblers appeared as ghosts. Nuclear generation and flight stores were added after this replay.
+At 1h55 the game had accepted 73.2% of 28,675 new sites. The evidence confirmed 9.7% built. The 149 builders were all busy. FK reported 13,422 jobs outside the construction area and 4,460 waiting for robots inside it. The grid met demand at that reading after a dip to 24% at 94m. No enemy losses were recorded. The military pack recipe was unlocked and explosives research was at 17.8%. Both advanced science rows showed 12 ghosts each. The flight and nuclear districts had accepted orders. Their supplied production tests are separate from this campaign.
 
-The factory made 1,820 belts, 108 undergrounds, 148 inserters, 19 steel furnaces, 16 AM2s and 27 builders. It finished with 114 of 128 builders busy, four loaded turrets and no losses. Green packs slowed to one in the final five minutes. The inserter shop at (−8,46) had an empty circuit pickup, its shared chest was still a ghost and the circuit press at (−8,40) had three completed boards. The builder output arm at (−22,3) was also waiting for construction. Prioritize these physical connections as the large orders come up.
+### Open the starter connections together
+
+* Keep the electric-engine output at (−26,−18). Removing both outlets in `kw_wing106` left full engine assemblers, empty frame inputs and no new builders. The western inserter workshop, its circuit press and the robot loader finished before minute 93 in `kw_drive115`.
+* Make the replacement fuel bins while the initial plate stock is available. A later iron shortage blocked both requester transfers in `kw_drive115`. In `kw_heat105` the reactor bin was installed at 93m20s with 72 cells observed by 95m55s. Both starter requesters and the coal-bin swap were complete by 102m10s.
+* Connect the western copper and iron splitters before the district order. The previous combined branch condition waited for six underground ends, then found no spare splitter. The two taps were in place by 92m20s in `kw_heat105`.
+* Remove the two output arms before converting the lower green machines. The early conversion in `kw_heat105` sent eight underground belts down the lab lane. The corrected plan uses named deconstruction completions. The starter report inspects the lab feed on every survey that reaches it.
+
+### Direct copper feed
+
+The corrected opening, `kw_flows101`, cleared the underground output at 90m20s. The iron and copper bypass belts finished by 91m50s and both splitters by 92m10s. All three lab belt surveys were clean. The 99m45s survey showed copper moving through (−48,23), (−43,23) and (−37,37) to the starter, ten coils of wire at (8,31) and three green science machines working.
+
+| Made between 90m and 101m | Twin inserter lines | Early copper |
+|---|---:|---:|
+| Inserters | 278 | 415 |
+| Green packs | 7 | 71 |
+| AM2s | 14 | 23 |
+| Transport belts | 936 | 898 |
+| Underground belts | 48 | 36 |
+| Splitters | 1 | 4 |
+
+At 101m the run had 131 builders and 19,794 accepted new sites with no paste or wire findings. Military science pack research reached 90%. The new arm at (11,36) was still a ghost when the circuit press at (12,31) ran low on iron. Basic assembler demand reached 21 ghosts while the AM2 maker drew from the same supply.
+
+At `ab3e09b`, `kw_supply110` released basic machines for direct construction when the workshop requesters finished at 103m. The fast inserter assembler was standing at 109m55s. Three military assemblers were still ghosts. By 110m the factory had made 638 basic inserters, 25 AM2s, 60 construction robots and 131 green packs. All 163 builders were in use. Explosives research was 54.8% complete. FK counted 20,944 accepted orders at distinct new sites, 2,484 confirmed builds, a net gain of 2,647 buildings and zero paste or wire findings. The two new ports left 14,977 jobs beyond construction range. All eight lab belt surveys were clean.
+
+### Keep iron moving through the workshops
+
+The shared iron branch was full up to (11,36) while the long-handed inserter there was still missing at 109m55s. The [current schedule](kilnway-open.plan) claims a starter long arm for the branch as soon as its splitter site clears. A second outlet in the [AM1 and drill branch](kw_amspur.ent) turns unused plate west after the AM1 pickup. One belt and one inserter feed the existing storage chest at (20,35) up to a network stock of 120. These two placements bring the plan to 28,708 ground placements and 28,677 new sites.
+
+In `kw_iron96`, the bridge to the circuit press finished at 91m40s, the AM1 and drill branch at 94m30s and the copper crossing at 95m35s. At 95m55s the bridge held a plate, the circuit press had four iron plates, the new outlet was working, the shared chest held five plates and the AM1 maker had 32 plates. Two green pack machines, the western inserter press and the frame press were working during that survey.
 
 ## Twelve benches per advanced colour
 

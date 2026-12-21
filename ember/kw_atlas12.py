@@ -91,14 +91,24 @@ def history_layer(sites,run):
     index={q:i for i,q in enumerate(sites)}
     state={index[q]:1 if q in confirmed else 3 for q in approved}
     minute=tick//3600
-    label=f'{minute//60}h{minute%60:02d}m · All districts · Orders and builds'
+    title={'kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
+    label=f'{minute//60}h{minute%60:02d}m · {title} · Orders and builds'
+    from kw_window import read
+    now=read(run)[tick]
+    alerts=now['alerts']
     return [dict(label=label,run=run,history=True,zone='Perimeter',state=state,
+                 bots=sum(now['robots']),outside=sum(alerts['out-of-reach'].values()),
                  count=len(approved),built=len(confirmed),detail={})]
 
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (history_layer(sites, 'kw_reach110') +
+    return (history_layer(sites, 'kw_supply110') +
+            read_layers(sites, 'kw_iron96', (5755,)) +
+            read_layers(sites, 'kw_supply110', (5755,5800,5880,5985,6295,6350,6595)) +
+            history_layer(sites, 'kw_drive115') +
+            read_layers(sites, 'kw_drive115', (5755,5800,5985,6295,6595,6715)) +
+            history_layer(sites, 'kw_reach110') +
             read_layers(sites, 'kw_reach110', (5800,5880,5985,6350,6595)) +
             read_layers(sites, 'kw_cleanhand100', (5880,5985)) +
             read_layers(sites, 'kw_guarded105', (5880, 6295)) +
@@ -128,6 +138,7 @@ def read_layers(sites, run, times):
                 i,j,n=k.split('/')[-1].split(',')
                 seen[int(i),int(j),n.split('#')[0]]=b
             state={};detail={}
+            ports=[(x,y,b['doing']) for (x,y,n),b in seen.items() if n=='roboport' and b['state']=='standing']
             for idx,q in enumerate(sites):
                 b=seen.get(q)
                 if not b or b['state'] not in ('standing','ghost'):continue
@@ -142,8 +153,15 @@ def read_layers(sites, run, times):
             if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
-            if run == 'kw_reach110':zone={5800:'Districts',6350:'Main bus',6595:'Perimeter'}.get(seconds,'Starter mall')
+            if run in ('kw_supply110','kw_iron96'):
+                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter'}.get(seconds,'Starter mall')
+            if run in ('kw_drive115','kw_reach110'):
+                zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
+                      6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run == 'kw_supply110':label += ' · Early copper'
+            if run == 'kw_iron96':label += ' · Early iron'
+            if run == 'kw_drive115':label += ' · Twin inserter lines'
             if run == 'kw_reach110':label += ' · Mass order'
             if run == 'kw_cleanhand100':label += ' · Recipe first'
             if run == 'kw_guarded105':label += ' · Retained AM2 feeder'
@@ -152,7 +170,7 @@ def read_layers(sites, run, times):
             if run == 'kw_share121':label += ' · Shared supplies'
             if run == 'kw_transfer105':label += ' · First transfer test'
             if run == 'kw_lift105':label += ' · Direct pickups'
-            result.append(dict(label=label,run=run,zone=zone,state=state,detail=detail))
+            result.append(dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports))
     return result
 
 
@@ -167,7 +185,7 @@ select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;pa
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
+const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -190,16 +208,16 @@ const survey=toggle('survey');
 field.surveys.forEach((r,i)=>{const o=document.createElement('option');o.textContent=r.label;o.value=String(i);survey.append(o)});
 survey.onchange=()=>{
  layer=survey.value===''?null:field.surveys[Number(survey.value)];
- if(layer){toggle('builds').checked=true;toggle('reach').checked=false;toggle('inland').checked=true;select(tabs.findIndex(t=>t[0]==layer.zone))}
- else{active=-1;draw()}
+ if(layer){toggle('builds').checked=true;toggle('reach').disabled=!!layer.history;toggle('reach').checked=!!layer.ports&&layer.zone==='Perimeter';toggle('inland').checked=true;select(tabs.findIndex(t=>t[0]==layer.zone))}
+ else{toggle('reach').disabled=false;active=-1;draw()}
 };
 const posts=rows.filter(q=>names[q[4]][2]=='roboport');
 const interior=k=>names[k][1].startsWith('kw_rim_spur');
 const show=k=>interior(k)?toggle('inland').checked:toggle('builds').checked||names[k][1].startsWith('kw_rim_')||['roboport','land-mine','gun-turret'].includes(names[k][2]);
 for(const id of ['reach','targets','builds','inland'])toggle(id).onchange=()=>{active=-1;draw()};
 function statusLine(){
- if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.count.toLocaleString()+' accepted · Mint '+layer.built.toLocaleString()+' seen built · Blue awaiting confirmation · Dim outside order';return}
- if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · Planned footprints';return}
+ if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.count.toLocaleString()+' accepted · Mint '+layer.built.toLocaleString()+' seen built · Blue awaiting confirmation · '+layer.bots+' builders · '+layer.outside.toLocaleString()+' jobs out of reach';return}
+ if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
  const filled=toggle('inland').checked;
  toggle('rimStats').textContent=field.ring.toLocaleString()+' perimeter mines · 4 rows · '+(field.posts-(filled?0:field.inland))+' new ports · '+(filled?field.ground.toLocaleString()+' land tiles in reach':field.blind.toLocaleString()+' land tiles out of reach in orange');
 }
@@ -212,11 +230,19 @@ function ground(){
  for(let a=-350;a<=650;a+=50){c.moveTo(a,-365);c.lineTo(a,315)}
  for(let a=-350;a<=300;a+=50){c.moveTo(-350,a);c.lineTo(650,a)}
  c.stroke();
- if(toggle('reach').checked){
+ if(toggle('reach').checked&&layer?.ports){
+ c.lineWidth=1.4/z;
+ for (const [x,y,state] of layer.ports){
+ const good=state==='working';
+ c.fillStyle=good?'rgba(110,237,209,.07)':'rgba(255,170,74,.065)';
+ c.strokeStyle=good?'rgba(110,237,209,.62)':'rgba(255,170,74,.8)';
+ c.fillRect(x-55,y-55,110,110);c.strokeRect(x-55,y-55,110,110);
+ }
+ }else if(toggle('reach').checked&&!layer){
  c.fillStyle='rgba(110,237,209,.07)';c.strokeStyle='rgba(110,237,209,.30)';c.lineWidth=.9/z;
  for(const [x,y] of field.inherited){c.fillRect(x-55,y-55,110,110);c.strokeRect(x-55,y-55,110,110)}
  for(const [x,y,,,k] of posts){if(!show(k))continue;c.fillRect(x-53,y-53,110,110);c.strokeRect(x-53,y-53,110,110)}}
- if(!toggle('inland').checked){c.fillStyle='rgba(255,142,69,.51)';for(const [x,y,end] of field.spans)c.fillRect(x,y,end-x,1+.35/z)}
+ if(!layer&&!toggle('inland').checked){c.fillStyle='rgba(255,142,69,.51)';for(const [x,y,end] of field.spans)c.fillRect(x,y,end-x,1+.35/z)}
  c.restore()
 }
 function mark(){

@@ -15,7 +15,7 @@ def check(field=None):
     cat = Catalog.load()
     spur = read_layout('kw_amspur.fkp')
     footprint = {p: e for e in spur.entities.values() for p in spur.cells(cat, e)}
-    # The two machine taps, the iron source and all three power poles already exist.
+    # The two machine taps, the shared storage bin and power poles already exist.
     start = json.loads(Path('sprout90.json').read_text())['entities']
     site = {(e['x'], e['y']): e['name'] for e in start}
     for stem in ('gantryprime', 'kilnway_starter'):
@@ -65,14 +65,23 @@ def check(field=None):
             x,y = x+dx,y+dy
     trace(26,50,(29,37))
     for x,split_x in [(23,28),(29,29)]:
-        trace(split_x,36,(x,34))
+        trace(split_x,36,(21,35) if x==23 else (x,34))
         assert footprint[x,34].name == 'inserter' and spur.dir(footprint[x,34]) == 8
         seen.add((x,34))
+    # The AM1 arm still picks up at (23,35). Plates that pass it turn
+    # west into the same network bin as the starter inserter press.
+    assert spur.dir(footprint[23,35]) == 12 and site[20,35] == 'storage-chest'
+    outlet=footprint[21,35]
+    assert outlet.name == 'inserter' and spur.dir(outlet) == 4
+    condition=json.loads(dict(outlet.attrs)['logistic_condition'])
+    assert condition['first_signal']['name']=='iron-plate'
+    assert condition['constant']==120 and condition['comparator']=='<'
+    seen.add((21,35))
     assert seen == set(footprint)
     prior = Path('kw_auto_core.fkp').read_text()
     cap = prior.replace('kw_auto_core','kw_presscap').replace('"constant":12,','"constant":36,')
     assert cap == Path('kw_presscap.fkp').read_text()
-    print('Both outlets traced, three inserters in power coverage, AM2 cap change isolated')
+    print('AM1, drill and plate storage traced, four inserters in power coverage, AM2 cap change isolated')
     if field:
         surveys = 0
         with Path('../.game/ember/plays',field+'.jsonl').open() as f:

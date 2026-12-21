@@ -370,7 +370,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   carry iron-plate 60 in @22,56
   # Take half the iron return directly to the starter workshops.
   at 95m
-  decon 8,57,8,57
+  openIron: decon 8,57,8,57
   at 95m20s
   study: paste kw_armfeed.fkp @0,0 ghosts strict
   wire @7,55 small-electric-pole @9,59 medium-electric-pole copper
