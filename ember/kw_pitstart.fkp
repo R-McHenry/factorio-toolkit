@@ -1,0 +1,5 @@
+fkp 3 kw_pitstart
+inst parts literal origin 0,0 rot 0
+e parts/1 electric-mining-drill 66,-13 E
+e parts/2 electric-mining-drill 66,-10 E
+e parts/3 electric-mining-drill 66,-7 E

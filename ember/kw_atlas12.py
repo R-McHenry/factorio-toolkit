@@ -56,12 +56,40 @@ def data():
             terrain['spans'][-1][2]+=1
         else:
             terrain['spans'].append([x,y,x+1])
+    terrain['planned']=len(rows)
+    # Keep the field layers useful around the inherited mall. Recipes in
+    # the 90-minute save may have been reassigned, so use live inventory.
+    known=set(sites)
+    for e in base.entities.values():
+        u,v=base.xy(e)
+        if not (e.name.startswith('assembling-machine-') or e.name.endswith('-furnace')
+                or e.name.endswith('-chest') or e.name=='chemical-plant'):continue
+        kinds=[e.name]
+        if e.name=='assembling-machine-1':kinds.append('assembling-machine-2')
+        if e.name=='stone-furnace':kinds.append('steel-furnace')
+        for n in kinds:
+            if (u,v,n) in known:continue
+            known.add((u,v,n))
+            direction=base.dir(e) or 0
+            foot=list(cat.cells(n,(u,v),direction))
+            x=min(a for a,b in foot)
+            y=min(b for a,b in foot)
+            tag=('Existing site','history90_layout',n,'',direction)
+            if tag not in names:names.append(tag)
+            rows.append((x,y,1+max(a for a,b in foot)-x,1+max(b for a,b in foot)-y,names.index(tag)))
+            sites.append((u,v,n))
     terrain['surveys']=survey_layers(sites)
+    terrain['origins']={idx:(u,v) for idx,((x,y,*_),(u,v,n)) in enumerate(zip(rows,sites)) if (x,y)!=(u,v)}
     return names,rows,terrain
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (read_layers(sites, 'kw_lift105', (5985, 6210, 6295)) +
+    return (read_layers(sites, 'kw_cleanhand100', (5880,5985)) +
+            read_layers(sites, 'kw_guarded105', (5880, 6295)) +
+            read_layers(sites, 'kw_pilot105', (6295,)) +
+            read_layers(sites, 'kw_quarry105', (6295,)) +
+            read_layers(sites, 'kw_share121', (6715, 6955, 7130)) +
+            read_layers(sites, 'kw_lift105', (5985, 6210, 6295)) +
             read_layers(sites, 'kw_transfer105', (6210, 6295)) +
             read_layers(sites, 'kw_fortress116', (5985, 6210, 6300, 6715, 6955)))
 
@@ -92,10 +120,18 @@ def read_layers(sites, run, times):
                 inv=Counter()
                 for _,item,count in b['holds']:inv[item]+=count
                 info=[b['doing'].replace('_',' ')] if b['doing'] else []
-                info.extend(f'{count} × {item}' for item,count in inv.most_common(3))
+                info.extend(f'{count} × {item}' for item,count in inv.most_common(5))
                 if info:detail[idx]=' · '.join(info)
             zone='West gate' if seconds in (6210,6300) else 'Starter'
+            if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
+            if run == 'kw_share121':zone='Military science'
+            if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run == 'kw_cleanhand100':label += ' · Recipe first'
+            if run == 'kw_guarded105':label += ' · Retained AM2 feeder'
+            if run == 'kw_pilot105':label += ' · Drills first'
+            if run == 'kw_quarry105':label += ' · Early order test'
+            if run == 'kw_share121':label += ' · Shared supplies'
             if run == 'kw_transfer105':label += ' · First transfer test'
             if run == 'kw_lift105':label += ' · Direct pickups'
             result.append(dict(label=label,run=run,zone=zone,state=state,detail=detail))
@@ -113,7 +149,7 @@ select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;pa
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Military science',31,9,53,24],['Quarry',57,-24,83,13]];
+const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -173,22 +209,23 @@ function mark(){
  for(const [s,i,j] of [['STONE',-218,-252],['WEST IRON',-138,109],['COPPER',6,-235],['STARTER',-32,112],['BUS',159,19],['LABS',144,182],['SCIENCE',243,175],['OIL',177,216],['URANIUM',421,148],['STEEL',473,-14],['EAST IRON',530,-105]]){
  const a=i*z+X,b=j*z+Y,d=c.measureText(s).width+13;c.fillStyle='#09131de8';c.fillRect(a-d/2,b-11,d,17);c.fillStyle='#d0dfea';c.fillText(s,a,b+1)}
 }
-function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0;let gap=Math.min(z*.08,.9);
- for(let i=0;i<rows.length;i++){let [a,b,d,e,k]=rows[i],x=a*z+X,y=b*z+Y;if(!show(k)||x>w||x+d*z<0||y>h||y+e*z<0)continue;n++;
- const [tag,s,item,r,dir]=names[k];const code=layer?.state[i];c.fillStyle=i===active?'white':layer?(code===1?'#6fe5c3':code===2?'#ffa54f':'#233541'):colours[k];c.fillRect(x+gap,y+gap,d*z-2*gap,e*z-2*gap);
+function visibleRow(i,k){return i<field.planned?show(k):!!layer?.state[i]&&toggle('builds').checked}
+function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,ghosts=0;let gap=Math.min(z*.08,.9);
+ for(let i=0;i<rows.length;i++){let [a,b,d,e,k]=rows[i],x=a*z+X,y=b*z+Y;if(!visibleRow(i,k)||x>w||x+d*z<0||y>h||y+e*z<0)continue;n++;
+ const [tag,s,item,r,dir]=names[k];const code=layer?.state[i];if(code===1)standing++;else if(code===2)ghosts++;c.fillStyle=i===active?'white':layer?(code===1?'#6fe5c3':code===2?'#ffa54f':'#233541'):colours[k];c.fillRect(x+gap,y+gap,d*z-2*gap,e*z-2*gap);
  if(layer&&!code)continue;
  if(z>=6&&(item.includes('belt')||item.includes('inserter')||item=='splitter')){
  c.save();c.translate(x+z*d/2,y+z*e/2);c.rotate(Math.PI*dir/8+(item.includes('inserter')?Math.PI:0));c.beginPath();c.moveTo(-.25*z,.14*z);c.lineTo(0,-.17*z);c.lineTo(.25*z,.14*z);c.lineWidth=Math.max(1,z*.105);c.strokeStyle=item.includes('underground')?'#ffffff':'#162639';c.stroke();c.restore()}
  if(z>=10&&r&&d>=2){c.font='bold '+Math.min(16,z*.72)+'px system-ui';c.fillStyle='#0d2330';c.textAlign='center';c.fillText(r.split('-').map(a=>a[0].toUpperCase()).join(''),x+d*z/2,y+e*z/2+z*.2)}
  }
- mark();if(layer&&active<0){focusLabel.textContent=layer.label+' · Matches use position and building type. Point to a machine for its recorded inventory.';return}
+ mark();if(layer&&active<0){focusLabel.textContent=layer.label+' · In view '+standing+' standing, '+ghosts+' ghosts, '+(n-standing-ghosts)+' unconfirmed placements · Hover for inventory';return}
  if(active<0){focusLabel.textContent=tabs[ix][0]+' · '+n.toLocaleString()+' planned placements in view · Point to a machine for its recipe';return}
- const [a,b,d,e,k]=rows[active],[tag,s,item,r]=names[k];const status=layer?(['Unconfirmed','Standing','Ghost'][layer.state[active]||0]+' · '):'';
- focusLabel.textContent=status+(r?r+' · ':'')+item+' · '+s+'.fkp · '+tag+' · ('+a+', '+b+')'+(layer?.detail[active]?' · '+layer.detail[active]:'')}
+ const [a,b,d,e,k]=rows[active],[tag,s,item,r]=names[k],[u,v]=field.origins[active]||[a,b];const status=layer?(['Unconfirmed','Standing','Ghost'][layer.state[active]||0]+' · '):'';
+ focusLabel.textContent=status+(r?r+' · ':'')+item+' · '+(active>=field.planned?'Observed site':s+'.fkp · '+tag)+' · ('+u+', '+v+')'+(layer?.detail[active]?' · '+layer.detail[active]:'')}
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag=[e.clientX-X,e.clientY-Y]};
 can.onpointerup=can.onpointercancel=()=>drag=null;
 can.onpointermove=e=>{if(drag){X=e.clientX-drag[0];Y=e.clientY-drag[1];active=-1;draw();return}
- let x=(e.offsetX-X)/z,y=(e.offsetY-Y)/z,a=rows.findLastIndex(([i,j,d,f,k])=>show(k)&&i<=x&&x<i+d&&j<=y&&y<j+f);if(a!==active){active=a;draw()}};
+ let x=(e.offsetX-X)/z,y=(e.offsetY-Y)/z,a=rows.findLastIndex(([i,j,d,f,k],index)=>visibleRow(index,k)&&i<=x&&x<i+d&&j<=y&&y<j+f);if(a!==active){active=a;draw()}};
 can.onwheel=e=>{e.preventDefault();let q=Math.min(62,Math.max(.25,z*Math.exp(-e.deltaY*.0018)));X=e.offsetX-(e.offsetX-X)*q/z;Y=e.offsetY-(e.offsetY-Y)*q/z;z=q;active=-1;draw()};
 function resize(){const d=window.devicePixelRatio||1;w=can.clientWidth;h=can.clientHeight;can.width=w*d;can.height=h*d;c.setTransform(d,0,0,d,0,0);select(ix)}
 window.onresize=resize;resize()
@@ -197,5 +234,5 @@ window.onresize=resize;resize()
 
 if __name__=='__main__':
     entries=data()
-    print(len(entries[1]),'planned placements from FK stamps')
+    print(entries[2]['planned'],'planned placements from FK stamps')
     Path('Kilnway-atlas.html').write_text(PAGE.replace('__FK__',json.dumps(entries,separators=(',',':'))),encoding='utf8')

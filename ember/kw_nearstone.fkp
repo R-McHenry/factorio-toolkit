@@ -1,0 +1,13 @@
+fkp 3 kw_nearstone
+inst parts literal origin 0,0 rot 0
+e parts/1 electric-mining-drill 66,-4 E
+e parts/2 small-electric-pole 64,-4
+e parts/3 electric-mining-drill 63,-19
+e parts/4 small-electric-pole 64,-17
+e parts/5 transport-belt 63,-21 E
+e parts/6 transport-belt 64,-21 E
+e parts/7 transport-belt 65,-21 E
+e parts/8 transport-belt 66,-21 E
+e parts/9 transport-belt 67,-21 E
+e parts/10 transport-belt 68,-21 S
+e parts/11 transport-belt 68,-20 S

@@ -3,6 +3,13 @@ from steady50_ninety
 # The end time is an observation horizon. There are no intermediate stops.
 (
 
+# Reserve three of the five drills in stock. The starter takes the first inserters.
+[
+  pitDrills: paste kw_pitstart.fkp @0,0 ghosts strict
+  at 92m20s
+  eastpit: paste kw_pitstart_works.fkp @0,0 ghosts
+]
+on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >= 1 and ghosts electric-mining-drill >= 1 do carry electric-mining-drill 2 out @28,32
 # Install the four capped outputs from the first arm stock.
 [
   at 90m40s
@@ -11,6 +18,9 @@ from steady50_ninety
   decon -3,-2,-3,-2
   decon 3,0,3,0
   at +20s
+  # Set the next recipe while the feeder is out. The tank's iron plate
+  # would otherwise stay in its hand and jam the new recipe.
+  recipe @4,2 assembling-machine-1 assembling-machine-2
   pressArms: paste kw_pressarms.fkp @0,0 ghosts strict
 ]
 # Bootstrap, starter power and scouting
@@ -38,12 +48,12 @@ from steady50_ninety
   recipe @8,2 assembling-machine-1 copper-cable
   request @7,-1 requester-chest copper-plate=20 copper-cable=30 iron-plate=18
   prime: paste kw_relayworks_prime.fkp @0,0 ghosts
+  carry electronic-circuit 15 in @28,32 --slot 2
   motors: paste loftsteelbin.fkp @16,-39 ghosts
   tank: paste sprouttank.fkp @0,0 ghosts
   at +30s
   request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18
   at 91m20s
-  recipe @4,2 assembling-machine-1 assembling-machine-2
   request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   # Supply the AM1 maker while the starter circuit belt fills.
   carry electronic-circuit 24 in @24,32
@@ -59,7 +69,6 @@ from steady50_ninety
   decon -24,60,-24,60
   copper: paste forge2cu.fkp @0,0 ghosts
   at 92m30s
-  decon 3,0,3,0
   request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   wire @-19,-7 small-electric-pole @-15,-12 medium-electric-pole copper
   wire @-24,-7 small-electric-pole @-19,-7 small-electric-pole copper
@@ -71,8 +80,6 @@ from steady50_ninety
   wire @-50,41 small-electric-pole @-51,36 small-electric-pole copper
   wire @-44,42 small-electric-pole @-50,41 small-electric-pole copper
   wire @-38,42 small-electric-pole @-44,42 small-electric-pole copper
-  at +20s
-  hand: paste forge2hand.fkp @0,0 ghosts
 ]
 [
   game --file spider.lua go 110,0 288,-54 426,105 178,240 14,4
@@ -274,6 +281,14 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
   game --file sb_watch.lua
 ]
 
+[
+  when done nearStone
+  at 96m
+  stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
+  wire @69,4 small-electric-pole @71,2 small-electric-pole copper
+]
+on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts stone-furnace >= 1 and free stone-furnace < 8 do carry stone-furnace 4 out @70,0
+
 # Separate starter projects
 [
   at 96m
@@ -295,7 +310,10 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
   decon -11,65,-11,67
   decon -39,28,-39,28
   at +35s
-  eastpit: paste rangequarry.fkp @0,0 ghosts
+  when done eastpit
+  nearStone: paste kw_nearstone.fkp @0,0 ghosts strict
+  wire @61,-3 small-electric-pole @64,-4 small-electric-pole copper
+  wire @64,-14 small-electric-pole @64,-17 small-electric-pole copper
   at +35s
   wire @61,-3 small-electric-pole @55,-3 small-electric-pole copper
   wire @64,-8 small-electric-pole @61,-3 small-electric-pole copper
@@ -618,6 +636,39 @@ on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 
   at 119m
   carry iron-plate 65 out @3,72
   carry iron-plate 55 in @-8,40
+]
+# The four green assemblers have a belted base load. Use spare construction
+# stock when the first arm orders have cleared. Four lots leave 24 in reserve.
+on study41 repeat 120s when time > 105m and time < 149m and free inserter >= 64 do carry inserter 10 in @22,41 --slot 1
+on study44 repeat 120s when time > 105m and time < 149m and free inserter >= 64 do carry inserter 10 in @22,44 --slot 1
+on study47 repeat 120s when time > 105m and time < 149m and free inserter >= 64 do carry inserter 10 in @22,47 --slot 1
+on study50 repeat 120s when time > 105m and time < 149m and free inserter >= 64 do carry inserter 10 in @22,50 --slot 1
+# Both red assemblers were waiting on copper as the lower bank filled up.
+[
+  at 108m20s
+  carry copper-plate 36 in @5,25 --slot 0
+  carry copper-plate 36 in @13,25 --slot 0
+  at 115m
+  carry copper-plate 42 in @5,25 --slot 0
+  carry copper-plate 42 in @13,25 --slot 0
+]
+# The south row backed up with 300 iron while the grenade and magazine
+# machines were empty. Empty both other furnaces once per smelting cycle of 70 plates.
+on southIron5 repeat 240s when time >= 118m and time < 145m and finished @5,72 >= 70 and have iron-plate < 80 do carry iron-plate 70 out @5,72
+on southIron7 repeat 240s when time >= 118m and time < 145m and finished @7,72 >= 70 and have iron-plate < 80 do carry iron-plate 70 out @7,72
+# Recover surplus from the lower copper bank. Keep the upper circuit feed intact.
+[
+  at 108m
+  carry copper-plate 80 out @-64,10
+  carry copper-plate 80 out @-66,10
+  carry steel-plate 16 out @-22,72
+  at 112m
+  carry copper-plate 85 out @-68,10
+  carry copper-plate 75 out @-70,10
+  at 116m
+  carry copper-plate 78 out @-72,10
+  carry copper-plate 85 out @-62,10
+  carry steel-plate 15 out @-22,72
 ]
 # Drill and plastic support
 [
@@ -1009,7 +1060,7 @@ on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 
 
 # Eastern iron and the first shop
 [
-  when done eastpit
+  when done nearStone
   bridge: paste kw_firstmill_bridge.fkp @0,0 ghosts strict
   wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
   wire @48,44 small-electric-pole @54,44 small-electric-pole copper
@@ -2332,10 +2383,18 @@ on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 
   packSteel: paste kw_metalway_pack.fkp @0,0 ghosts strict
 ]
 [
-  when done eastpit and research fast-inserter
-  at 105m05s
-  fireBrick: paste kw_firebox_brick.fkp @0,0 ghosts strict
+  when done nearStone
+  quarryHead: paste kw_firebox_brick.fkp @0,0 ghosts strict
   wire @64,-14 small-electric-pole @69,-18 small-electric-pole copper
+]
+[
+  when built eastpit and research fast-inserter and free fast-inserter >= 1
+  upgrade @65,0 inserter fast-inserter
+]
+[
+  # Keep the early brick stream local until the first steel furnaces and walls.
+  when done quarryHead and built shopPort and research fast-inserter
+  fireBrick: paste kw_firebox_transfer.fkp @0,0 ghosts strict
 ]
 [
   when done fireBrick and done armWing and built busPort
@@ -2917,7 +2976,7 @@ on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 
   when done starterReach
   at 93m
   # Reserve circuit production for the swarm at the old plate crossing.
-  robotBoards: paste kw_crate_green.fkp @0,0 ghosts strict
+  robotBoards: paste kw_twintap.fkp @0,0 ghosts strict
   wire @-4,38 medium-electric-pole @-10,38 small-electric-pole copper
   wire @-10,38 small-electric-pole @-9,42 small-electric-pole copper
   wireAssist: paste kw_crate_wire.fkp @0,0 ghosts strict

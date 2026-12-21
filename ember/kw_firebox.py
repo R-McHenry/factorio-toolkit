@@ -1,8 +1,8 @@
 """One automatic furnace press off the stone-brick and steel lines.
 
-Replace the original stoneLine track with plan(). The quarry is still the
-same plant. The brick pickup and its first 69 tiles can be built well before
-the rail and production science strip. Run with --check or --plan in ember.
+The first stamp completes the seven-drill quarry with three short belts.
+The next stamp takes surplus brick toward the furnace press. The remaining
+rail and science feeds can follow on the same route. Run with --check or --plan in ember.
 """
 from collections import Counter
 import json
@@ -14,6 +14,7 @@ from fk.api import Catalog,read_layout,read_reading
 from spine_build import Parts
 
 EARLY='kw_firebox_brick'
+TRANSFER='kw_firebox_transfer'
 LATE='kw_firebox_tail'
 PRESS='kw_firebox_press'
 TIES=[((64,-14),(69,-18)),((87,72),(83,72)),((103,64),(106,67))]
@@ -22,10 +23,18 @@ STARTS=[(54,0),(98,40),(87,86),(127,88)]
 
 def plan():
     return '''[
-  when done eastpit and research fast-inserter
-  at 105m05s
-  fireBrick: paste kw_firebox_brick.fkp @0,0 ghosts strict
+  when done nearStone
+  quarryHead: paste kw_firebox_brick.fkp @0,0 ghosts strict
   wire @64,-14 small-electric-pole @69,-18 small-electric-pole copper
+]
+[
+  when built eastpit and research fast-inserter and free fast-inserter >= 1
+  upgrade @65,0 inserter fast-inserter
+]
+[
+  # Keep the early brick stream local until the first steel furnaces and walls.
+  when done quarryHead and built shopPort and research fast-inserter
+  fireBrick: paste kw_firebox_transfer.fkp @0,0 ghosts strict
 ]
 [
   when done fireBrick and done armWing and built busPort
@@ -45,22 +54,24 @@ def control(item,op,n):
 
 
 def build():
-    early,late=Parts(),Parts()
+    early,bus,late=Parts(),Parts(),Parts()
     for line in Path('kw_quarryfeed.ent').read_text().splitlines():
         kind,pos,*_=line.split()
         x,y=map(int,pos.split(','))
         if x in (80,81) and y in (60,61,62):
-            if y==60:(early if x==80 else late).under(x,60,62)
+            if y==60:(bus if x==80 else late).under(x,60,62)
             continue
         # Keep the three power poles together. They are also the ties for the
         # later rail drills. Both fast brick arms respect the starter reserve.
         feeder=(x==66 or x==68) and y<0 or kind=='small-electric-pole'
         brick=(y==10 and x<80) or (x==80 and 10<=y<=78)
         if kind=='fast-inserter':
-            early.lines.append(line+control('stone-brick','>',70))
-        elif feeder or brick:early.lines.append(line)
+            bus.lines.append(line+control('stone-brick','>',70))
+        elif feeder:early.lines.append(line)
+        elif brick:bus.lines.append(line)
         else:late.lines.append(line)
     early.save(EARLY)
+    bus.save(TRANSFER)
     late.save(LATE)
 
     p=Parts()
@@ -103,7 +114,7 @@ def check():
     collect(read_reading('history90_layout.json').layout,'bootstrap')
     text=Path('kilnway.plan').read_text()
     for stem,a,b in set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',text)):
-        if stem in (EARLY,LATE,PRESS,'kw_quarryfeed'):continue
+        if stem in (EARLY,TRANSFER,LATE,PRESS,'kw_quarryfeed'):continue
         collect(read_layout(stem+'.fkp'),stem,int(a),int(b))
     for q in STARTS:assert lookup[q][0]=='roboport',q
     assert lookup[114,66][:2]==('transport-belt',4)
@@ -118,7 +129,7 @@ def check():
     powered=[]
     total=Counter()
     reserve={}
-    for stem in (EARLY,PRESS,LATE):
+    for stem in (EARLY,TRANSFER,PRESS,LATE):
         l=read_layout(stem+'.fkp')
         ports=STARTS+([(175,88)] if stem==LATE else [])
         for e in l.entities.values():

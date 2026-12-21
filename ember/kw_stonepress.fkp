@@ -1,0 +1,5 @@
+fkp 3 kw_stonepress
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-1 70,0 recipe=stone-furnace
+e parts/2 inserter 70,2 S
+e parts/3 small-electric-pole 71,2

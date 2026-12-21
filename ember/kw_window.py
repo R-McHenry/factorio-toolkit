@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse,json,re,sys
 
 BASE=Path('../.game/ember')
-ITEMS=('iron-plate steel-plate copper-plate stone-brick transport-belt underground-belt splitter '
+ITEMS=('iron-plate steel-plate copper-plate stone stone-brick stone-furnace transport-belt underground-belt splitter '
     'inserter long-handed-inserter fast-inserter assembling-machine-1 assembling-machine-2 '
     'storage-chest small-electric-pole roboport construction-robot electric-mining-drill steel-furnace pipe pipe-to-ground '
     'steam-engine boiler gun-turret firearm-magazine steel-chest chemical-plant logistic-robot military-science-pack explosives land-mine electronic-circuit advanced-circuit battery '
@@ -97,7 +97,7 @@ FRONTS={
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
     'Reinvestment':'starter study caseShop longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
-    'Quarry':'eastpit preQuarry nearStone fireBrick',
+    'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
     'Explosives':'gray grayHandling chargeTools blast blastStore charges chargeEast',
     'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
     'Flight':'dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
@@ -118,7 +118,7 @@ def fronts(stem,end=None):
             tag=r.get('name')
             if r['row']=='action' and tag in wanted and r['words'].startswith('paste '):
                 # Strict stamps retain every intended tile. Ordinary construction
-                # logs only the entities whose ghosts were actually ordered.
+                # records use pasted, which includes matching standing buildings.
                 delta=r.get('changed') or {}
                 pieces=delta.get('intended') or delta.get('pasted') or []
                 if pieces:stamps[tag]=[(tuple(q),n) for q,n,*_ in pieces]
@@ -151,6 +151,47 @@ def fronts(stem,end=None):
     if unseen:print('  Awaiting full survey    '+', '.join(unseen))
 
 
+def workshop_gaps(stem,end=None):
+    """Find blocked machinery and its pending feeds in the latest individual site reads."""
+    from collections import Counter
+    last={}
+    # Give each read authority over its rectangle, even if a previous building
+    # has disappeared. The factory can change recipes while the replay runs.
+    with record(stem,'.jsonl').open(encoding='utf8') as stream:
+        for line in stream:
+            if 'seen' not in line or 'read ' not in line:continue
+            r=json.loads(line)
+            if r.get('row')!='view' or (end and r['tick']>end*3600):continue
+            box=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])
+            if not box:continue
+            x0,y0,x1,y1=map(int,box.groups())
+            for x,y in list(last):
+                if x0<=x<=x1 and y0<=y<=y1:del last[x,y]
+            for k,b in r['result']['seen'].items():
+                x,y,n=k.split('/')[-1].split(',')
+                n=n.split('#')[0]
+                if b['state']!='standing' or not (n.startswith('assembling-machine-') or n.endswith('-furnace') or n=='chemical-plant'):continue
+                last[int(x),int(y)]=r['tick'],n,b
+    print(f'\n{stem}   Latest machine readings by site')
+    groups=Counter(b.get('doing') or 'unknown' for t,n,b in last.values())
+    print('  '+', '.join(f'{k} {v}' for k,v in groups.most_common()))
+    for desc,kind in [('Blocked output','full_output'),('Unfilled deliveries','item_ingredient_shortage')]:
+        data=[]
+        for (x,y),(t,n,b) in last.items():
+            if b.get('doing')!=kind:continue
+            qty=Counter()
+            if kind=='full_output':
+                for slot,k,count in b['holds']:
+                    if slot=='crafter_output':qty[k]+=count
+            else:
+                for k,count in b.get('awaits',[]):qty[k]+=count
+            if qty:data.append((-sum(qty.values()),x,y,t,n,qty))
+        print(f'  {desc} at {len(data)} sites. Up to 12 largest shown.')
+        for _,x,y,t,n,qty in sorted(data)[:12]:
+            pos=f'({x},{y})'
+            print(f'    {t/3600:6.2f}m  {pos:11} {n:22} '+', '.join(f'{k} x{q}' for k,q in qty.most_common()))
+
+
 def window(minutes):
     source=Path('kilnway.plan').read_text(encoding='utf8')
     m=re.search(r'(?m)^end (\d+)m\s*\Z',source)
@@ -171,6 +212,7 @@ def main():
     ap.add_argument('--start',type=int)
     ap.add_argument('--end',type=int)
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
+    ap.add_argument('--workshops',action='store_true',help='Show full outputs and unfilled ingredient deliveries with coordinates.')
     ap.add_argument('--play',metavar='NEW_RECORD')
     args=ap.parse_args()
     code=0
@@ -199,6 +241,8 @@ def main():
     report(rows,args.start,args.end)
     if args.fronts:
         for name in rows:fronts(name,args.end)
+    if args.workshops:
+        for name in rows:workshop_gaps(name,args.end)
     if args.play:
         final=max(rows[args.play])
         print(f'Recorded through {final/3600:g}m. FK exit status {code}.')

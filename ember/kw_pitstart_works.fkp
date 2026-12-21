@@ -1,0 +1,93 @@
+fkp 3 kw_pitstart_works
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/59 parts/60
+w 0 copper parts/59 parts/62
+w 0 copper parts/60 parts/61
+w 0 copper parts/62 parts/63
+w 0 copper parts/62 parts/64
+w 0 copper parts/64 parts/65
+w 0 copper parts/64 parts/67
+w 0 copper parts/65 parts/66
+w 0 copper parts/65 parts/68
+w 0 copper parts/66 parts/69
+e parts/1 electric-mining-drill 66,-16 E
+e parts/2 transport-belt 68,-16 S
+e parts/3 transport-belt 68,-15 S
+e parts/4 transport-belt 68,-14 S
+e parts/5 transport-belt 68,-13 S
+e parts/6 transport-belt 68,-12 S
+e parts/7 transport-belt 68,-11 S
+e parts/8 transport-belt 68,-10 S
+e parts/9 transport-belt 68,-9 S
+e parts/10 transport-belt 68,-8 S
+e parts/11 transport-belt 68,-7 S
+e parts/12 transport-belt 68,-6 S
+e parts/13 transport-belt 68,-5 S
+e parts/14 transport-belt 68,-4 S
+e parts/15 transport-belt 68,-3 S
+e parts/16 transport-belt 68,-2 S
+e parts/17 transport-belt 68,-1 S
+e parts/18 transport-belt 68,0 S
+e parts/19 transport-belt 68,1 S
+e parts/20 transport-belt 68,2 S
+e parts/21 inserter 63,4 W
+e parts/22 transport-belt 66,4 E
+e parts/23 transport-belt 67,4
+e parts/24 transport-belt 67,3 E
+e parts/25 transport-belt 68,3 E
+e parts/26 transport-belt 69,3 E
+e parts/27 transport-belt 70,3 E
+e parts/28 transport-belt 71,3 E
+e parts/29 transport-belt 72,3 E
+e parts/30 transport-belt 73,3 E
+e parts/31 transport-belt 74,3 E
+e parts/32 transport-belt 75,3 E
+e parts/33 transport-belt 76,3 E
+e parts/34 inserter 70,4
+e parts/35 stone-furnace 70,6
+e parts/36 inserter 70,7
+e parts/37 inserter 72,4
+e parts/38 stone-furnace 72,6
+e parts/39 inserter 72,7
+e parts/40 inserter 74,4
+e parts/41 stone-furnace 74,6
+e parts/42 inserter 74,7
+e parts/43 inserter 76,4
+e parts/44 stone-furnace 76,6
+e parts/45 inserter 76,7
+e parts/46 transport-belt 66,8 W
+e parts/47 transport-belt 67,8 W
+e parts/48 transport-belt 68,8 W
+e parts/49 transport-belt 69,8 W
+e parts/50 transport-belt 70,8 W
+e parts/51 transport-belt 71,8 W
+e parts/52 transport-belt 72,8 W
+e parts/53 transport-belt 73,8 W
+e parts/54 transport-belt 74,8 W
+e parts/55 transport-belt 75,8 W
+e parts/56 transport-belt 76,8 W
+e parts/57 storage-chest 66,0
+e parts/58 inserter 65,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"stone-brick","type":"item"}}'
+e parts/59 small-electric-pole 61,-3
+e parts/60 small-electric-pole 64,-8
+e parts/61 small-electric-pole 64,-14
+e parts/62 small-electric-pole 65,1
+e parts/63 small-electric-pole 64,5
+e parts/64 small-electric-pole 69,4
+e parts/65 small-electric-pole 73,4
+e parts/66 small-electric-pole 77,4
+e parts/67 small-electric-pole 69,7
+e parts/68 small-electric-pole 73,7
+e parts/69 small-electric-pole 77,7
+e parts/70 inserter 67,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone","type":"item"}}'
+e parts/71 transport-belt 65,8 W
+e parts/72 transport-belt 64,4 E
+e parts/73 transport-belt 64,0
+e parts/74 transport-belt 64,1
+e parts/75 transport-belt 64,2
+e parts/76 transport-belt 64,8
+e parts/77 transport-belt 64,7
+e parts/78 underground-belt 64,6 ug=in
+e parts/79 underground-belt 64,3 ug=out
+e parts/80 transport-belt 65,4 E
+e parts/81 transport-belt 66,3 E

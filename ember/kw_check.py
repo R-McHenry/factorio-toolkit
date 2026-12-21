@@ -12,7 +12,7 @@ observed={(x,y):n for x,y,n in record}
 # The new layout replaces the old future academy relay.
 relays={p for p,n in observed.items() if n=='roboport'}-{(135,129)}
 spine_poles=set()
-science='kw_academy kw_firebox_brick kw_firebox_tail kw_firebox_press kw_metalway_pack kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_chip12_blue kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
+science='kw_academy kw_firebox_brick kw_firebox_transfer kw_firebox_tail kw_firebox_press kw_metalway_pack kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_chip12_blue kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
 flight=['kw_flightpath_'+tag for tag in ('metal','stock','wire','paving','refine','ramp','hoses','docks')
         if 'paste kw_flightpath_'+tag+'.fkp ' in Path('kilnway.plan').read_text()]
 for name,kind,pos,d,attrs,foot in verify(expansion=True):
@@ -218,6 +218,16 @@ import kw_rim,kw_relayworks,kw_ordnance,kw_rivet
 assert kw_rim.compile_rim() in plan
 import kw_foundryarms,kw_airlift,kw_inland
 kw_foundryarms.check()
+import kw_nearstone,kw_pitstart
+kw_pitstart.check()
+# The new arm must never pick up an unneeded plate for the previous tank recipe.
+assert plan.index('recipe @4,2 assembling-machine-1 assembling-machine-2')<plan.index('pressArms:')
+assert 'forge2hand.fkp' not in plan
+assert plan.count('decon 3,0,3,0')==1 and plan.index('decon 3,0,3,0')<plan.index('pressArms:')
+kw_nearstone.check(plan)
+import kw_twintap,kw_stonepress
+kw_twintap.check()
+kw_stonepress.check()
 kw_airlift.check(plan)
 assert kw_inland.compile_routes() in plan
 assert plan.startswith('from steady50_ninety\n') and plan.rstrip().endswith(')\nend 240m')

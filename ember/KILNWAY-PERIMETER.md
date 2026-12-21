@@ -38,6 +38,8 @@ The reinforced campaign run `kw_fortress116` reached **1h56**. In the [atlas](Ki
 
 In the next opening, `kw_transfer105`, the campaign recorded 12 small biter kills and zero losses by 1h45. At 1h44m55s all 33 pipes and four guns stood with 41 magazines. The [atlas](Kilnway-atlas.html) keeps this observation under **First transfer test**. The **Direct pickups** run reached 1h45 with the guard loaded with 44 magazines and no kills. All five military science machines and their 13 handling pieces were standing.
 
+The longer `kw_share121` run made four military packs by 2h01. The quarry had one active stone drill, and three other drill sites and the output chest were ghosts. Explosives research held at 54%. The [seven-drill quarry](kw_nearstone.py) and dedicated [furnace press](kw_stonepress.py) address that shortfall. The ring's campaign test requires all four patrol counts and an empty interior.
+
 ## Verification
 
 The [western approach test](kw_approach_test.py) challenged three guns with separate waves of 50 and 36 small biters. Both tests passed. The sustained test then sent three groups of 64 at all four guns. The fixture reloaded ammunition before each wave and left all damage in place. With one barrier layer the third wave destroyed a gun. With the reinforced barrier all 192 attackers died, all four guns and all 27 furnace and belt pieces survived, and 28 of 33 pipes remained. The lowest gun health was 386/400.
