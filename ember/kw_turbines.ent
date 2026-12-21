@@ -1,0 +1,51 @@
+heat-pipe -14,-14
+heat-pipe -15,-14
+heat-pipe -16,-14
+heat-pipe -17,-14
+heat-pipe -18,-14
+heat-pipe -19,-14
+heat-exchanger -19,-13 S
+pipe-to-ground -10,-26 E
+pipe-to-ground -20,-26 W
+pipe -21,-25
+pipe-to-ground -21,-24 N
+pipe-to-ground -21,-14 S
+pipe-to-ground -25,-11 E
+pipe-to-ground -33,-11 W
+pipe -21,-26
+pipe -21,-13
+pipe -19,-11
+pipe -20,-11
+pipe -21,-11
+pipe -22,-11
+pipe -23,-11
+pipe -24,-11
+steam-turbine -36,-11 E
+steam-turbine -41,-11 E
+small-electric-pole -30,-7
+small-electric-pole -35,-9
+small-electric-pole -40,-9
+pipe -28,-9
+pipe -29,-9
+pipe -34,-9
+pipe-to-ground -30,-9 E
+pipe-to-ground -33,-9 W
+pipe -34,-8
+pipe -34,-7
+pipe -34,-6
+pipe -34,-5
+pipe -34,-4
+pipe -34,-3
+storage-tank -33,-1
+steam-turbine -37,-2 E
+steam-turbine -37,2 E
+steam-turbine -42,-2 E
+steam-turbine -42,2 E
+pipe -32,1
+pipe -32,2
+pipe -33,2
+pipe -34,2
+small-electric-pole -36,-4
+small-electric-pole -41,-4
+small-electric-pole -41,0
+small-electric-pole -36,0

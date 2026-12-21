@@ -1,0 +1,59 @@
+fkp 3 kw_turbines
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/25 parts/26
+w 0 copper parts/26 parts/27
+w 0 copper parts/26 parts/48
+w 0 copper parts/48 parts/49
+w 0 copper parts/48 parts/51
+w 0 copper parts/49 parts/50
+e parts/1 heat-pipe -14,-14
+e parts/2 heat-pipe -15,-14
+e parts/3 heat-pipe -16,-14
+e parts/4 heat-pipe -17,-14
+e parts/5 heat-pipe -18,-14
+e parts/6 heat-pipe -19,-14
+e parts/7 heat-exchanger -19,-13 S
+e parts/8 pipe-to-ground -10,-26 E
+e parts/9 pipe-to-ground -20,-26 W
+e parts/10 pipe -21,-25
+e parts/11 pipe-to-ground -21,-24
+e parts/12 pipe-to-ground -21,-14 S
+e parts/13 pipe-to-ground -25,-11 E
+e parts/14 pipe-to-ground -33,-11 W
+e parts/15 pipe -21,-26
+e parts/16 pipe -21,-13
+e parts/17 pipe -19,-11
+e parts/18 pipe -20,-11
+e parts/19 pipe -21,-11
+e parts/20 pipe -22,-11
+e parts/21 pipe -23,-11
+e parts/22 pipe -24,-11
+e parts/23 steam-turbine -36,-11 E
+e parts/24 steam-turbine -41,-11 E
+e parts/25 small-electric-pole -30,-7
+e parts/26 small-electric-pole -35,-9
+e parts/27 small-electric-pole -40,-9
+e parts/28 pipe -28,-9
+e parts/29 pipe -29,-9
+e parts/30 pipe -34,-9
+e parts/31 pipe-to-ground -30,-9 E
+e parts/32 pipe-to-ground -33,-9 W
+e parts/33 pipe -34,-8
+e parts/34 pipe -34,-7
+e parts/35 pipe -34,-6
+e parts/36 pipe -34,-5
+e parts/37 pipe -34,-4
+e parts/38 pipe -34,-3
+e parts/39 storage-tank -33,-1
+e parts/40 steam-turbine -37,-2 E
+e parts/41 steam-turbine -37,2 E
+e parts/42 steam-turbine -42,-2 E
+e parts/43 steam-turbine -42,2 E
+e parts/44 pipe -32,1
+e parts/45 pipe -32,2
+e parts/46 pipe -33,2
+e parts/47 pipe -34,2
+e parts/48 small-electric-pole -36,-4
+e parts/49 small-electric-pole -41,-4
+e parts/50 small-electric-pole -41,0
+e parts/51 small-electric-pole -36,0
