@@ -1,0 +1,268 @@
+fkp 3 kw_stores_oil
+inst shop module origin 194,98 rot 2 box -1,0,16,29
+inst shop/buried module origin 189,93 rot 2 box -1,-1,1,1
+inst shop/buried/m literal origin 189,93 rot 2
+inst shop/buriedBox module origin 189,90 rot 2 box 0,0,0,0
+inst shop/buriedBox/m literal origin 189,90 rot 2
+inst shop/chem module origin 189,83 rot 2 box -1,-1,1,1
+inst shop/chem/m literal origin 189,83 rot 2
+inst shop/chemBox module origin 189,80 rot 2 box 0,0,0,0
+inst shop/chemBox/m literal origin 189,80 rot 2
+inst shop/cogs module origin 189,77 rot 2 box -1,-1,1,1
+inst shop/cogs/m literal origin 189,77 rot 2
+inst shop/green module origin 182,81 rot 2 box -1,-1,1,1
+inst shop/green/m literal origin 182,81 rot 2
+inst shop/jack module origin 189,88 rot 2 box -1,-1,1,1
+inst shop/jack/m literal origin 189,88 rot 2
+inst shop/jackBox module origin 189,85 rot 2 box 0,0,0,0
+inst shop/jackBox/m literal origin 189,85 rot 2
+inst shop/parts literal origin 194,98 rot 2
+inst shop/tank module origin 189,72 rot 2 box -1,-1,1,1
+inst shop/tank/m literal origin 189,72 rot 2
+inst shop/tankBox module origin 189,69 rot 2 box 0,0,0,0
+inst shop/tankBox/m literal origin 189,69 rot 2
+inst shop/tubes module origin 182,73 rot 2 box -1,-1,1,1
+inst shop/tubes/m literal origin 182,73 rot 2
+inst shop/tubesBox module origin 188,74 rot 2 box 0,0,0,0
+inst shop/tubesBox/m literal origin 188,74 rot 2
+inst shop/wind module origin 182,77 rot 2 box -1,-1,1,1
+inst shop/wind/m literal origin 182,77 rot 2
+net shop/alloy
+net shop/components
+net shop/copperFeed
+net shop/pipes
+net shop/productburied
+net shop/productchem
+net shop/productjack
+net shop/producttank
+net shop/second
+net shop/sheet
+net shop/wheel
+net shop/wireFeed
+w 0 copper shop/parts/136 shop/parts/137
+w 0 copper shop/parts/136 shop/parts/142
+w 0 copper shop/parts/137 shop/parts/138
+w 0 copper shop/parts/137 shop/parts/143
+w 0 copper shop/parts/137 shop/parts/collector_43
+w 0 copper shop/parts/138 shop/parts/144
+w 0 copper shop/parts/139 shop/parts/140
+w 0 copper shop/parts/139 shop/parts/145
+w 0 copper shop/parts/140 shop/parts/141
+w 0 copper shop/parts/140 shop/parts/146
+w 0 copper shop/parts/141 shop/parts/147
+w 0 copper shop/parts/143 shop/parts/154
+w 0 copper shop/parts/144 shop/parts/148
+w 0 copper shop/parts/145 shop/parts/149
+w 0 copper shop/parts/146 shop/parts/150
+w 0 copper shop/parts/148 shop/parts/149
+w 0 copper shop/parts/148 shop/parts/151
+w 0 copper shop/parts/149 shop/parts/152
+w 0 copper shop/parts/150 shop/parts/153
+w 0 copper shop/parts/154 shop/parts/155
+e shop/buried/m/m assembling-machine-2 189,93 S recipe=pipe-to-ground
+e shop/buriedBox/m/m transport-belt 189,90 E
+e shop/chem/m/m assembling-machine-2 189,83 S recipe=chemical-plant
+e shop/chemBox/m/m transport-belt 189,80 E
+e shop/cogs/m/m assembling-machine-2 189,77 S recipe=iron-gear-wheel
+e shop/green/m/m assembling-machine-2 182,81 S recipe=electronic-circuit
+e shop/jack/m/m assembling-machine-2 189,88 S recipe=pumpjack
+e shop/jackBox/m/m transport-belt 189,85 E
+e shop/parts/1 transport-belt 193,69 S
+e shop/parts/2 transport-belt 193,70 S
+e shop/parts/3 transport-belt 193,71 S
+e shop/parts/4 transport-belt 193,72 S
+e shop/parts/5 transport-belt 193,73 S
+e shop/parts/6 transport-belt 193,74 S
+e shop/parts/7 transport-belt 193,75 S
+e shop/parts/8 transport-belt 193,76 S
+e shop/parts/9 transport-belt 193,77 S
+e shop/parts/10 transport-belt 193,78 S
+e shop/parts/11 transport-belt 193,79 S
+e shop/parts/12 transport-belt 193,80 S
+e shop/parts/13 transport-belt 193,81 S
+e shop/parts/14 transport-belt 193,82 S
+e shop/parts/15 transport-belt 193,83 S
+e shop/parts/16 transport-belt 193,84 S
+e shop/parts/17 transport-belt 193,85 S
+e shop/parts/18 transport-belt 193,86 S
+e shop/parts/19 transport-belt 193,87 S
+e shop/parts/20 transport-belt 193,88 S
+e shop/parts/21 transport-belt 193,89 S
+e shop/parts/22 transport-belt 193,90 S
+e shop/parts/23 transport-belt 193,91 S
+e shop/parts/24 transport-belt 193,92 S
+e shop/parts/25 transport-belt 193,93 S
+e shop/parts/26 transport-belt 193,94 S
+e shop/parts/27 transport-belt 192,98
+e shop/parts/28 transport-belt 192,97
+e shop/parts/29 transport-belt 192,96
+e shop/parts/30 transport-belt 192,95
+e shop/parts/31 transport-belt 192,94
+e shop/parts/32 transport-belt 192,93
+e shop/parts/33 transport-belt 192,92
+e shop/parts/34 transport-belt 192,91
+e shop/parts/35 transport-belt 192,90
+e shop/parts/36 transport-belt 192,89
+e shop/parts/37 transport-belt 192,88
+e shop/parts/38 transport-belt 192,87
+e shop/parts/39 transport-belt 192,86
+e shop/parts/40 transport-belt 192,85
+e shop/parts/41 transport-belt 192,84
+e shop/parts/42 transport-belt 192,83
+e shop/parts/43 transport-belt 192,82
+e shop/parts/44 transport-belt 192,81
+e shop/parts/45 transport-belt 192,80
+e shop/parts/46 transport-belt 192,79
+e shop/parts/47 transport-belt 192,78
+e shop/parts/48 transport-belt 192,77
+e shop/parts/49 transport-belt 192,76
+e shop/parts/50 transport-belt 192,75
+e shop/parts/51 transport-belt 192,74
+e shop/parts/52 transport-belt 192,73
+e shop/parts/53 transport-belt 192,72
+e shop/parts/54 transport-belt 192,71
+e shop/parts/55 transport-belt 179,69 S
+e shop/parts/56 transport-belt 179,70 S
+e shop/parts/57 transport-belt 179,71 S
+e shop/parts/58 transport-belt 179,72 S
+e shop/parts/59 transport-belt 179,73 S
+e shop/parts/60 transport-belt 179,74 S
+e shop/parts/61 transport-belt 179,75 S
+e shop/parts/62 transport-belt 179,76 S
+e shop/parts/63 transport-belt 179,77 S
+e shop/parts/64 transport-belt 179,78 S
+e shop/parts/65 transport-belt 179,79 S
+e shop/parts/66 transport-belt 179,80 S
+e shop/parts/67 transport-belt 179,81 S
+e shop/parts/68 transport-belt 178,69 S
+e shop/parts/69 transport-belt 178,70 S
+e shop/parts/70 transport-belt 178,71 S
+e shop/parts/71 transport-belt 178,72 S
+e shop/parts/72 transport-belt 178,73 S
+e shop/parts/73 transport-belt 178,74 S
+e shop/parts/74 transport-belt 178,75 S
+e shop/parts/75 transport-belt 178,76 S
+e shop/parts/76 transport-belt 178,77 S
+e shop/parts/77 transport-belt 186,73 S
+e shop/parts/78 transport-belt 186,74 S
+e shop/parts/79 transport-belt 186,75 S
+e shop/parts/80 transport-belt 186,76 S
+e shop/parts/81 transport-belt 186,77 S
+e shop/parts/82 transport-belt 186,78 S
+e shop/parts/83 transport-belt 186,79 S
+e shop/parts/84 transport-belt 186,80 S
+e shop/parts/85 transport-belt 186,81 S
+e shop/parts/86 transport-belt 186,82 S
+e shop/parts/87 transport-belt 186,83 S
+e shop/parts/88 transport-belt 186,84 S
+e shop/parts/89 transport-belt 186,85 S
+e shop/parts/90 transport-belt 186,86 S
+e shop/parts/91 transport-belt 186,87 S
+e shop/parts/92 transport-belt 186,88 S
+e shop/parts/93 transport-belt 186,89 S
+e shop/parts/94 transport-belt 186,90 S
+e shop/parts/95 transport-belt 186,91 S
+e shop/parts/96 transport-belt 186,92 S
+e shop/parts/97 transport-belt 186,93 S
+e shop/parts/98 transport-belt 186,94 S
+e shop/parts/99 transport-belt 185,77 S
+e shop/parts/100 transport-belt 185,78 S
+e shop/parts/101 transport-belt 185,79 S
+e shop/parts/102 transport-belt 185,80 S
+e shop/parts/103 transport-belt 185,81 S
+e shop/parts/104 transport-belt 185,82 S
+e shop/parts/105 transport-belt 185,83 S
+e shop/parts/106 transport-belt 185,84 S
+e shop/parts/107 transport-belt 185,85 S
+e shop/parts/108 transport-belt 185,86 S
+e shop/parts/109 transport-belt 185,87 S
+e shop/parts/110 transport-belt 185,88 S
+e shop/parts/111 transport-belt 185,89 S
+e shop/parts/112 transport-belt 185,90 S
+e shop/parts/113 inserter 180,73 W
+e shop/parts/114 long-handed-inserter 184,73 W
+e shop/parts/115 long-handed-inserter 180,77 W
+e shop/parts/116 inserter 182,79
+e shop/parts/117 inserter 180,81 W
+e shop/parts/118 inserter 184,81 W
+e shop/parts/119 long-handed-inserter 191,77 E
+e shop/parts/120 long-handed-inserter 187,77 E
+e shop/parts/121 long-handed-inserter 191,92 E
+e shop/parts/122 inserter 187,93 W
+e shop/parts/123 inserter 189,91 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e shop/parts/124 inserter 191,88 E
+e shop/parts/125 inserter 187,88 W
+e shop/parts/126 long-handed-inserter 187,87 W
+e shop/parts/127 inserter 189,86 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"pumpjack","type":"item"}}'
+e shop/parts/128 inserter 191,83 E
+e shop/parts/129 inserter 187,83 W
+e shop/parts/130 long-handed-inserter 187,82 W
+e shop/parts/131 inserter 189,81 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"chemical-plant","type":"item"}}'
+e shop/parts/132 inserter 191,72 E
+e shop/parts/133 long-handed-inserter 191,71 E
+e shop/parts/134 inserter 189,70 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-tank","type":"item"}}'
+e shop/parts/135 inserter 187,74 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e shop/parts/136 small-electric-pole 191,94 S
+e shop/parts/137 small-electric-pole 191,89 S
+e shop/parts/138 small-electric-pole 191,84 S
+e shop/parts/139 small-electric-pole 191,79 S
+e shop/parts/140 small-electric-pole 191,75 S
+e shop/parts/141 small-electric-pole 191,70 S
+e shop/parts/142 small-electric-pole 187,94 S
+e shop/parts/143 small-electric-pole 187,89 S
+e shop/parts/144 small-electric-pole 187,84 S
+e shop/parts/145 small-electric-pole 187,79 S
+e shop/parts/146 small-electric-pole 187,75 S
+e shop/parts/147 small-electric-pole 187,70 S
+e shop/parts/148 small-electric-pole 184,82 S
+e shop/parts/149 small-electric-pole 184,78 S
+e shop/parts/150 small-electric-pole 184,74 S
+e shop/parts/151 small-electric-pole 180,82 S
+e shop/parts/152 small-electric-pole 180,78 S
+e shop/parts/153 small-electric-pole 180,74 S
+e shop/parts/154 small-electric-pole 184,88 S
+e shop/parts/155 small-electric-pole 180,93 S
+e shop/parts/collector_1 transport-belt 190,69 E
+e shop/parts/collector_2 underground-belt 191,69 E ug=in
+e shop/parts/collector_3 underground-belt 194,69 E ug=out
+e shop/parts/collector_5 transport-belt 189,74 E
+e shop/parts/collector_6 transport-belt 190,74 E
+e shop/parts/collector_7 underground-belt 191,74 E ug=in
+e shop/parts/collector_8 underground-belt 194,74 E ug=out
+e shop/parts/collector_10 transport-belt 190,80 E
+e shop/parts/collector_11 underground-belt 191,80 E ug=in
+e shop/parts/collector_12 underground-belt 194,80 E ug=out
+e shop/parts/collector_14 transport-belt 190,85 E
+e shop/parts/collector_15 underground-belt 191,85 E ug=in
+e shop/parts/collector_16 underground-belt 194,85 E ug=out
+e shop/parts/collector_18 transport-belt 190,90 E
+e shop/parts/collector_19 underground-belt 191,90 E ug=in
+e shop/parts/collector_20 underground-belt 194,90 E ug=out
+e shop/parts/collector_21 transport-belt 195,69 S
+e shop/parts/collector_22 transport-belt 195,70 S
+e shop/parts/collector_23 transport-belt 195,71 S
+e shop/parts/collector_24 transport-belt 195,72 S
+e shop/parts/collector_25 transport-belt 195,73 S
+e shop/parts/collector_26 transport-belt 195,74 S
+e shop/parts/collector_27 transport-belt 195,75 S
+e shop/parts/collector_28 transport-belt 195,76 S
+e shop/parts/collector_29 transport-belt 195,77 S
+e shop/parts/collector_30 transport-belt 195,78 S
+e shop/parts/collector_31 transport-belt 195,79 S
+e shop/parts/collector_32 transport-belt 195,80 S
+e shop/parts/collector_33 transport-belt 195,81 S
+e shop/parts/collector_34 transport-belt 195,82 S
+e shop/parts/collector_35 transport-belt 195,83 S
+e shop/parts/collector_36 transport-belt 195,84 S
+e shop/parts/collector_37 transport-belt 195,85 S
+e shop/parts/collector_38 transport-belt 195,86 S
+e shop/parts/collector_39 inserter 195,87
+e shop/parts/collector_40 storage-chest 195,88
+e shop/parts/collector_41 inserter 195,89 S
+e shop/parts/collector_42 transport-belt 195,90
+e shop/parts/collector_43 small-electric-pole 194,88
+e shop/tank/m/m assembling-machine-2 189,72 S recipe=storage-tank
+e shop/tankBox/m/m transport-belt 189,69 E
+e shop/tubes/m/m assembling-machine-2 182,73 S recipe=pipe
+e shop/tubesBox/m/m transport-belt 188,74 E
+e shop/wind/m/m assembling-machine-2 182,77 S recipe=copper-cable

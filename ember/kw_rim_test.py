@@ -5,7 +5,7 @@ from kw_rim import BRANCHES,loops
 import re,json
 
 def fixture():
-    files=re.findall(r'paste (kw_rim_(?:line|rim)\w+)\.fkp',Path('kilnway.plan').read_text())
+    files=re.findall(r'paste (kw_rim_(?:line|rim|spur)\w+)\.fkp',Path('kilnway.plan').read_text())
     assert len(set(files))==len(files)>20
     site=read_layout(files[0]+'.fkp')
     parts=[]
@@ -24,10 +24,12 @@ def run():
         fixture_result=game.paste(fixture())
         game.advance(1200)
         print('Supplied layout',fixture_result.revived,'entities. Dark',fixture_result.dark,flush=True)
-        print('Network',game._send("""local s=game.get_surface('oracle')
+        cells=json.loads(game._send("""local s=game.get_surface('oracle')
 local out={}
 for _,net in pairs(game.forces.oracle.logistic_networks[s.name] or {}) do out[#out+1]=#net.cells end
-rcon.print(helpers.table_to_json(out))"""),flush=True)
+rcon.print(helpers.table_to_json(out))"""))
+        print("Connected ports",cells,flush=True)
+        assert cells==[92],cells
         before=json.loads(game._send(patrol))
         print('Complete',before,flush=True)
         assert before['closed'] and before['rows']==list(map(len,loops()))
@@ -50,6 +52,24 @@ rcon.print(helpers.table_to_json{bots=n,mines=m,target=nest.valid,tech=game.forc
             print((k+1)*90,'seconds',reading,flush=True)
             if reading['closed']:break
         assert reading['closed']
+        # A detached biter in the meadow beyond the original ring's reach.
+        print(game._send("""local s=game.get_surface('oracle')
+local p=s.find_entity('roboport',{-70,124})
+local c=s.create_entity{name='storage-chest',position={-66.5,127.5},force='oracle'}
+local b=s.create_entity{name='small-biter',position={-50.5,131.5},force='enemy'}
+local n=p.get_inventory(defines.inventory.roboport_robot).insert{name='construction-robot',count=25}
+c.insert{name='land-mine',count=50}
+rcon.print(helpers.table_to_json{contact=b.valid,bots=n})"""),flush=True)
+        game.advance(60)
+        sighting=json.loads(game._send(patrol))
+        print('Meadow',sighting,flush=True)
+        assert sighting['units']>=1 and not sighting['closed'] and sighting['volley']==12
+        for k in range(3):
+            game.advance(90*60)
+            sweep=json.loads(game._send(patrol))
+            print('Meadow sweep',sweep,flush=True)
+            if sweep['closed']:break
+        assert sweep['closed']
         # Drive a contact on the west face. Supply a nearby port so the
         # replacement flight does not need the entire circuit of the base.
         print(game._send("""local s=game.get_surface('oracle')

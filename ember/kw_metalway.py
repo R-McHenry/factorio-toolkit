@@ -95,11 +95,12 @@ def read_survey():
 def check():
     cat=Catalog.load()
     text=Path('kilnway.plan').read_text()
-    if LINE+'.fkp' in text:
+    line='kw_flightpath_metal' if 'kw_flightpath_metal.fkp' in text else LINE
+    if line+'.fkp' in text:
         assert PACK+'.fkp' in text and 'paste kw_packsteel.fkp' not in text
     here,ports={},set()
     for name,u,v,suffix in re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)([^\n]*)',text):
-        if name in (LINE,PACK,'kw_packsteel') or 'on platform-' in suffix:continue
+        if name in (line,PACK,'kw_packsteel') or 'on platform-' in suffix:continue
         l=read_layout(name+'.fkp')
         for e in l.entities.values():
             if e.name=='roboport' and name not in ('kw_berth','kw_alloy_row'):
@@ -111,7 +112,7 @@ def check():
     def placed(k):
         l=read_layout(k+'.fkp')
         return {q:(e.name,l.dir(e) or 0,dict(e.attrs)) for e in l.entities.values() for q in l.cells(cat,e)}
-    grid=placed(LINE)
+    grid=placed(line)
     pack=placed(PACK)
     old=placed('kw_packsteel')
     assert not grid.keys()&pack.keys()
@@ -147,7 +148,10 @@ def check():
             n,d,a=grid[q]
             dx,dy=STEP[d]
             if n==S:
-                if y==-2:
+                if x==296 and y==103:
+                    assert d==12
+                    q=(295,104 if end==(298,105) else 103)
+                elif y==-2:
                     assert x==316
                     q=(315 if branch else 316,-1)
                 else:
@@ -164,9 +168,14 @@ def check():
     walk((410,-46),(257,105))
     walk((410,-46),(284,-1),True)
     walk((263,68),(257,105))
-    assert set(grid)-seen=={(315,-2)}
+    if line!=LINE:
+        assert here[298,105][:2]==(B,4)
+        walk((410,-46),(298,105))
+        assert set(grid)-seen=={(315,-2),(296,104)}
+    else:
+        assert set(grid)-seen=={(315,-2)}
     print('Eastern steel crosses both cliffs and joins the bus at violet. Alloy gets the surplus.')
-    print(Counter(e.name for e in read_layout(LINE+'.fkp').entities.values()),len(surveys),'east surveys')
+    print(Counter(e.name for e in read_layout(line+'.fkp').entities.values()),len(surveys),'east surveys')
 
 
 if __name__=='__main__':

@@ -1,0 +1,102 @@
+assembling-machine-2 278,110 recipe=concrete
+long-handed-inserter 277,108 N
+inserter 279,108 N
+fast-inserter 278,112 N
+small-electric-pole 276,108
+small-electric-pole 276,112
+pipe-to-ground 278,105 N
+pipe-to-ground 278,108 S
+assembling-machine-2 282,110 recipe=concrete
+long-handed-inserter 281,108 N
+inserter 283,108 N
+fast-inserter 282,112 N
+small-electric-pole 280,108
+small-electric-pole 280,112
+pipe-to-ground 282,105 N
+pipe-to-ground 282,108 S
+assembling-machine-2 286,110 recipe=concrete
+long-handed-inserter 285,108 N
+inserter 287,108 N
+fast-inserter 286,112 N
+small-electric-pole 284,108
+small-electric-pole 284,112
+pipe-to-ground 286,105 N
+pipe-to-ground 286,108 S
+pipe 278,104
+pipe 279,104
+pipe 280,104
+pipe 281,104
+pipe 282,104
+pipe 283,104
+pipe 284,104
+pipe 285,104
+pipe 286,104
+small-electric-pole 289,108
+transport-belt 274,106 E
+transport-belt 275,106 E
+transport-belt 276,106 E
+transport-belt 277,106 E
+transport-belt 278,106 E
+transport-belt 279,106 E
+transport-belt 280,106 E
+transport-belt 281,106 E
+transport-belt 282,106 E
+transport-belt 283,106 E
+transport-belt 284,106 E
+transport-belt 285,106 E
+transport-belt 286,106 E
+transport-belt 287,106 E
+transport-belt 274,107 E
+transport-belt 275,107 E
+transport-belt 276,107 E
+transport-belt 277,107 E
+transport-belt 278,107 E
+transport-belt 279,107 E
+transport-belt 280,107 E
+transport-belt 281,107 E
+transport-belt 282,107 E
+transport-belt 283,107 E
+transport-belt 284,107 E
+transport-belt 285,107 E
+transport-belt 286,107 E
+transport-belt 287,107 E
+transport-belt 270,113 W
+transport-belt 271,113 W
+transport-belt 272,113 W
+transport-belt 273,113 W
+transport-belt 274,113 W
+transport-belt 275,113 W
+transport-belt 276,113 W
+transport-belt 277,113 W
+transport-belt 278,113 W
+transport-belt 279,113 W
+transport-belt 280,113 W
+transport-belt 281,113 W
+transport-belt 282,113 W
+transport-belt 283,113 W
+transport-belt 284,113 W
+transport-belt 285,113 W
+transport-belt 286,113 W
+transport-belt 288,107 S
+transport-belt 288,108 S
+transport-belt 288,109 S
+transport-belt 288,110 S
+transport-belt 288,111 S
+transport-belt 288,112 S
+transport-belt 288,113 S
+transport-belt 275,114 W
+transport-belt 276,114 W
+transport-belt 277,114 W
+transport-belt 278,114 W
+transport-belt 279,114 W
+transport-belt 280,114 W
+transport-belt 281,114 W
+transport-belt 282,114 W
+transport-belt 283,114 W
+transport-belt 284,114 W
+transport-belt 285,114 W
+transport-belt 286,114 W
+transport-belt 287,114 W
+transport-belt 288,114 W
+underground-belt 274,114 W ug=in
+underground-belt 271,114 W ug=out

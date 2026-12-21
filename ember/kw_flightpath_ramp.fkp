@@ -1,0 +1,106 @@
+fkp 3 kw_flightpath_ramp
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 269,113 S
+e parts/2 transport-belt 269,114 S
+e parts/3 transport-belt 270,114 S
+e parts/4 transport-belt 304,183 W
+e parts/5 transport-belt 305,183 W
+e parts/6 transport-belt 304,184 W
+e parts/7 transport-belt 305,184 W
+e parts/8 underground-belt 269,115 S ug=in
+e parts/9 underground-belt 269,120 S ug=out
+e parts/10 underground-belt 269,121 S ug=in
+e parts/11 underground-belt 269,126 S ug=out
+e parts/12 underground-belt 269,127 S ug=in
+e parts/13 underground-belt 269,132 S ug=out
+e parts/14 transport-belt 269,133 E
+e parts/15 underground-belt 270,133 E ug=in
+e parts/16 underground-belt 275,133 E ug=out
+e parts/17 transport-belt 276,133 E
+e parts/18 transport-belt 277,133 E
+e parts/19 underground-belt 278,133 E ug=in
+e parts/20 underground-belt 283,133 E ug=out
+e parts/21 underground-belt 284,133 E ug=in
+e parts/22 underground-belt 289,133 E ug=out
+e parts/23 transport-belt 290,133 E
+e parts/24 transport-belt 291,133 S
+e parts/25 underground-belt 291,134 S ug=in
+e parts/26 underground-belt 291,139 S ug=out
+e parts/27 underground-belt 291,140 S ug=in
+e parts/28 underground-belt 291,145 S ug=out
+e parts/29 underground-belt 291,146 S ug=in
+e parts/30 underground-belt 291,151 S ug=out
+e parts/31 underground-belt 291,152 S ug=in
+e parts/32 underground-belt 291,157 S ug=out
+e parts/33 underground-belt 291,158 S ug=in
+e parts/34 underground-belt 291,163 S ug=out
+e parts/35 underground-belt 291,164 S ug=in
+e parts/36 underground-belt 291,169 S ug=out
+e parts/37 underground-belt 291,170 S ug=in
+e parts/38 underground-belt 291,175 S ug=out
+e parts/39 transport-belt 291,176 S
+e parts/40 transport-belt 291,177 S
+e parts/41 transport-belt 291,178 S
+e parts/42 transport-belt 291,179 S
+e parts/43 transport-belt 291,180 S
+e parts/44 transport-belt 291,181 E
+e parts/45 underground-belt 292,181 E ug=in
+e parts/46 underground-belt 296,181 E ug=out
+e parts/47 underground-belt 297,181 E ug=in
+e parts/48 underground-belt 302,181 E ug=out
+e parts/49 transport-belt 303,181 E
+e parts/50 transport-belt 304,181 E
+e parts/51 transport-belt 305,181 E
+e parts/52 transport-belt 306,181 S
+e parts/53 transport-belt 306,182 S
+e parts/54 transport-belt 306,183 W
+e parts/55 underground-belt 270,115 S ug=in
+e parts/56 underground-belt 270,120 S ug=out
+e parts/57 underground-belt 270,121 S ug=in
+e parts/58 underground-belt 270,126 S ug=out
+e parts/59 transport-belt 270,127 S
+e parts/60 transport-belt 270,128 S
+e parts/61 underground-belt 270,129 S ug=in
+e parts/62 underground-belt 270,134 S ug=out
+e parts/63 underground-belt 270,135 S ug=in
+e parts/64 underground-belt 270,140 S ug=out
+e parts/65 underground-belt 270,141 S ug=in
+e parts/66 underground-belt 270,146 S ug=out
+e parts/67 transport-belt 270,147 S
+e parts/68 underground-belt 270,148 S ug=in
+e parts/69 underground-belt 270,153 S ug=out
+e parts/70 underground-belt 270,154 S ug=in
+e parts/71 underground-belt 270,159 S ug=out
+e parts/72 underground-belt 270,160 S ug=in
+e parts/73 underground-belt 270,165 S ug=out
+e parts/74 underground-belt 270,166 S ug=in
+e parts/75 underground-belt 270,171 S ug=out
+e parts/76 transport-belt 270,172 S
+e parts/77 transport-belt 270,173 S
+e parts/78 transport-belt 270,174 S
+e parts/79 transport-belt 270,175 E
+e parts/80 transport-belt 271,175 E
+e parts/81 transport-belt 272,175 E
+e parts/82 transport-belt 273,175 E
+e parts/83 underground-belt 274,175 E ug=in
+e parts/84 underground-belt 279,175 E ug=out
+e parts/85 underground-belt 280,175 E ug=in
+e parts/86 underground-belt 284,175 E ug=out
+e parts/87 underground-belt 285,175 E ug=in
+e parts/88 underground-belt 288,175 E ug=out
+e parts/89 underground-belt 289,175 E ug=in
+e parts/90 underground-belt 292,175 E ug=out
+e parts/91 underground-belt 293,175 E ug=in
+e parts/92 underground-belt 296,175 E ug=out
+e parts/93 underground-belt 297,175 E ug=in
+e parts/94 underground-belt 301,175 E ug=out
+e parts/95 underground-belt 302,175 E ug=in
+e parts/96 underground-belt 307,175 E ug=out
+e parts/97 transport-belt 308,175 S
+e parts/98 underground-belt 308,176 S ug=in
+e parts/99 underground-belt 308,181 S ug=out
+e parts/100 transport-belt 308,182 S
+e parts/101 transport-belt 308,183 S
+e parts/102 transport-belt 308,184 W
+e parts/103 transport-belt 307,184 W
+e parts/104 transport-belt 306,184 W

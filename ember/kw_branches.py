@@ -18,6 +18,13 @@ def check():
     starter={(x,y):n for x,y,n in site}
     stems={'kw_ordnance_plant','kw_ordnance_store','kw_ordnance_tools','kw_ordnance_west','kw_ordnance_east','kw_coalspur','kw_crate_green','kw_localsteel',
            'kw_stocktap','kw_swarm','kw_coalbox','kw_reserve','kw_reclaim'}
+    if 'kw_foundryarms_belt.fkp' in plan:
+        stems.remove('kw_swarm')
+        stems.update(('kw_foundryarms_loader','kw_foundryarms_belt'))
+    merged='kw_stores_coal.fkp' in plan
+    if merged:
+        stems.remove('kw_reserve')
+        stems.update(('kw_stores_coal','kw_stores_post'))
     occupied={}
     additions={}
     counts=Counter()
@@ -40,7 +47,8 @@ def check():
     assert set(additions)&set(starter)=={(-17,62)}
     assert 'decon -17,62,-17,62' in plan
     assert set(counts)==stems
-    assert counts['kw_stocktap']==6
+    assert counts['kw_stocktap']==(3 if merged else 6)
+    if merged:assert counts['kw_stores_post']==1
     def at(q,n,d=None):
         if q in additions:
             _,name,facing,_=additions[q]
@@ -69,7 +77,13 @@ def check():
     for y in (48,51,54):
         at((52,y),'electric-mining-drill',4)
         at((56,y),'electric-mining-drill',12)
-        at((54,y),'storage-chest')
+        if merged and y!=51:at((54,y),'transport-belt',8)
+        else:at((54,y),'storage-chest')
+    if merged:
+        for y in (49,55):at((54,y),'transport-belt',8)
+        at((54,50),'inserter',0)
+        at((54,53),'long-handed-inserter',8)
+        at((96,57),'small-electric-pole')
     # Filter the mixed quarry bin. Cross the main iron return below grade.
     at((44,49),'storage-chest')
     at((44,50),'fast-inserter',0)
@@ -98,7 +112,7 @@ def check():
             assert 'recipe @%d,%d assembling-machine-2 land-mine'%(x,y) in plan
     for y in (-39,-45):at((4,y),'chemical-plant')
     for x in range(-9,8):at((x,-36),'pipe')
-    for x,y,d in ((8,67,8),(95,59,8),(124,67,0)):
+    for x,y,d in ((8,67,8),(96 if merged else 95,59,8),(124,67,0)):
         dy=1 if d else -1
         at((x,y),'inserter',d)
         at((x,y+dy),'transport-belt')
@@ -112,3 +126,5 @@ def check():
 
 
 if __name__=='__main__':check()
+
+# Shared stores

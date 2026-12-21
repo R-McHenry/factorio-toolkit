@@ -29,7 +29,7 @@
   turn @-25,-5 transport-belt S
   recipe @-22,1 assembling-machine-2 construction-robot
   turn @-24,1 inserter W
-  swarmWing: paste kw_swarm.fkp @0,0 ghosts strict
+  swarmWing: paste kw_foundryarms_belt.fkp @0,0 ghosts strict
   request @-19,1 requester-chest battery=14 steel-plate=7 electric-engine-unit=6 electronic-circuit=24
   # The quarry and turret shops get their output chests first.
   at 111m

@@ -7,12 +7,22 @@ from spine_build import BAYS, ROWS
 
 def verify(expansion=False,plan=None):
     if plan is None:plan=Path('kilnway.plan').read_text()
+    from kw_stores import alias, canonical
+    installed=plan
+    plan=canonical(plan)
     cat=Catalog.load()
     names='gantrybridge gt_entry gt_spur gt_east1 gt_east2 kw_east gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly'.split()
-    if 'kw_eastcap_trunk.fkp' in plan:
+    if 'kw_flightpath_crude.fkp' in plan:
+        names[names.index('kw_crude')]='kw_flightpath_crude'
+    if 'kw_firstmill_trunk.fkp' in plan:
+        from kw_firstmill import REPLACE, PREFIX
+        names[names.index('kw_east')]='kw_eastcap_trunk'
+        names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair','kw_firstmill_cross','kw_firstmill_back'])
+        names=[PREFIX+REPLACE[s] if s in REPLACE else s for s in names]
+    elif 'kw_eastcap_trunk.fkp' in plan:
         names[names.index('kw_east')] = 'kw_eastcap_trunk'
         names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
-    names+=re.findall(r'paste (sb_\w+|kw_shopline|kw_sour(?:_six)?|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
+    names+=re.findall(r'paste (sb_\w+|kw_shopline|kw_sour(?:_six)?|kw_flightpath_sour|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
@@ -39,7 +49,7 @@ def verify(expansion=False,plan=None):
             if w.colour=='copper': wires.append(tuple(xy(layout.entities[k]) for k in (w.a,w.b)))
     for name in names:
         if name+'.fkp' not in plan:raise ValueError(name)
-        add(name,read_layout(name+'.fkp'))
+        add(name,read_layout(alias(name,installed)+'.fkp'))
     if expansion and 'kw_yard_mill' not in names:
         add('kw_yard_mill',read_layout('kw_yard_mill.fkp'))
         wires.append(((123,39),(129,38)))
@@ -65,7 +75,7 @@ def verify(expansion=False,plan=None):
         if not footprint&coverage:raise ValueError(('unpowered',pos,name))
     # Roboport logistics is a 50 by 50 square. Construction range is larger.
     relays={pos for _,kind,pos,*_ in parts if kind=='roboport'}
-    connected={(78,41)}
+    connected={(54,0)} if 'kw_firstmill_trunk.fkp' in plan else {(78,41)}
     for _ in relays:
         connected.update({p for p in relays if any(max(abs(p[i]-q[i]) for i in (0,1))<=50 for q in connected)})
     for name,kind,(x,y),_,attrs,_ in parts:
@@ -138,7 +148,10 @@ def verify(expansion=False,plan=None):
             assert cells[x,k][4]['ug']==('in' if k in (67,61) else 'out')
     for x,y,d in [(146,74,4),(146,80,4),(173,71,12)]:
         assert cells[x,y][1:4]==('inserter',(x,y),d)
-        assert cells[x+(1 if d==4 else -1),y][1]=='storage-chest'
+        if (x,y)==(146,80) and 'kw_stores_boards.fkp' in installed:
+            direction((147,80),12)
+        else:
+            assert cells[x+(1 if d==4 else -1),y][1]=='storage-chest'
     for x in [143,144,145]:direction((x,80),12)
     for x in [143,145]:direction((x,74),12)
     assert cells[145,74][4]['ug']=='in' and cells[143,74][4]['ug']=='out'
@@ -188,7 +201,7 @@ def verify(expansion=False,plan=None):
     trace((209,51),(209,52),8)
     direction((210,51),12)
     assert cells[211,51][3]==4
-    if 'kw_sour' in names:
+    if 'kw_sour' in names or 'kw_flightpath_sour' in names:
         assert cells[212,51][1:3]==('chemical-plant',(213,50))
         assert cells[212,51][4]['recipe']=='sulfur'
     else:
@@ -209,7 +222,9 @@ def verify(expansion=False,plan=None):
         trace((142,94),(142,80),0)
         for y in (88,94):
             trace((145,y),(143,y),12)
-            assert cells[147,y][1]=='storage-chest' and cells[146,y][3]==4
+            assert cells[146,y][3]==4
+            if 'kw_stores_more.fkp' in installed:direction((147,y),12)
+            else:assert cells[147,y][1]=='storage-chest'
     if 'sb_bank' in names:
         for x in (154,189):
             trace((x,23),(x,53),8)
@@ -274,7 +289,7 @@ def verify(expansion=False,plan=None):
             if old in names:continue
             assert 'paste '+stem+'.fkp ' in plan, stem
             def products(source):
-                return {dict(e.attrs)['recipe'] for e in read_layout(source+'.fkp').entities.values()
+                return {dict(e.attrs)['recipe'] for e in read_layout(alias(source,installed)+'.fkp').entities.values()
                         if e.name.startswith('assembling-machine')}
             moved=products(old)
             assert moved <= products(stem), (group,stem,moved-products(stem))
@@ -308,3 +323,5 @@ def verify(expansion=False,plan=None):
 if __name__=='__main__':
     verify()
     verify(expansion=True)
+
+# Shared stores

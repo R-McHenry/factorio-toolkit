@@ -105,7 +105,9 @@ def site(cat):
 
 def check_shop():
     cat=Catalog.load()
-    occupied=site(cat)
+    # kw_stores_ovens belongs to the replacement steam workshop,
+    # checked separately with the rest of kw_steamfeed in kw_stores.
+    occupied={q:n for q,n in site(cat).items() if n!='kw_stores_ovens'}
     assert occupied[-24,-16]=='small-electric-pole'
     poles={(-24,-16)}
     for s in (PIPE,SHOP):
@@ -306,7 +308,7 @@ def check_plant():
             if w.colour=='copper':links.append((l.xy(l.entities[w.a]),l.xy(l.entities[w.b])))
     print('New equipment',total,'coal under 18 drills',sum(fuel[q]for q in coverage))
     live={a for a,b in TIES[:4]}
-    assert occupied[54,44]=='gantrybridge'
+    assert occupied[54,44]=='kw_firstmill_bridge'
     live.update([(54,44),(45,51),(87,83)])
     links.extend([((45,51),(43,56)),((87,83),(87,90))])
     for _ in links:
@@ -404,3 +406,5 @@ if __name__=='__main__':
     check_shop()
     check_plant()
     if '--plan' in sys.argv: print(early(),plant(),sep='\n')
+
+# Shared stores

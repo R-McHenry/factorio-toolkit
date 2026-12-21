@@ -2,42 +2,59 @@
 
 [Interactive map](Kilnway-atlas.html) · [Campaign](kilnway.plan) · [Layout generator](kw_rim.py) · [Patrol](kw_patrol.lua) · [Factorio test](kw_rim_test.py)
 
-The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
+The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to show the 50,523 land tiles that lose coverage in orange. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
 
 ## Geometry and clearance
 
 The perimeter runs from x −310 to 606 and y −332 to 266. Four chamfered corners form the octagon. The northern edge turns inland at the lake so all four rows stay on dry ground. The west iron and stone, northern copper, southern oil, eastern metals and uranium are inside. Every tile of every planned Nauvis stamp was checked for containment.
 
 * The four closed paths contain **979, 976, 968 and 964** positions. Rows are two tiles apart and staggered. The largest interval including a corner is √10 tiles. The paths contain 3,887 distinct mine tiles.
-* The perimeter adds **56 ports and 414 small poles**. Each port and its power approach fit in the previous port's construction range. Fifty-two charging stations form a closed logistic route using two existing anchors. The remaining ports connect the interior.
+* The ring and its western connection add **56 ports and 414 small poles**. Each port and its power approach fit in the previous port's construction range. Fifty-two charging stations form a closed logistic route using two existing anchors. The remaining ports connect the interior.
+* The [nine interior routes](kw_inland.py) bring **31 more ports and 233 poles** online behind the ring. Each starts from a powered perimeter branch and reserves one spare port. A tile-by-tile check excludes water and cliffs and removes the old port at (−7,38). The completed design covers **493,027 of 493,027 land tiles** inside the outline. A port's reach is a geometric prerequisite. Actual attacks also need power, stock and idle robots.
 * The design survey found 21 spawners and 17 worms inside. Every one has an attack position within seven tiles. The earlier north, quarry and eastern attacks are joined by 60 mines west of the starter, 64 on the north ridge, 100 by the lake and 50 outside the south edge. Each new attack orders a whole group together with 50 idle construction robots. Each section checks for its own bill plus 100 reserve mines.
-* Every 90 seconds after land-mine research, the patrol counts each row, remaining spawners, worms and mobile units inside. It orders one 50-mine wave against a surviving nest or worm when a powered port can reach all the sites and its network has the mines and idle bots. It places construction ghosts only. Ordinary construction robots deliver the materials. `closed` requires all 3,887 mines and zero hostile spawners, worms and units in the boundary.
+* Every 90 seconds after land-mine research, the patrol counts each row, remaining spawners, worms and mobile units inside. It orders one 50-mine wave against a surviving nest or worm when a powered port can reach all the sites and its network has the mines and idle bots. Spawners take priority over worms and stragglers. The patrol places twelve mine ghosts near a surviving mobile unit when higher priority targets are out of reach. Ordinary construction robots deliver the materials. `closed` requires all 3,887 mines and zero hostile spawners, worms and units in the boundary.
 
 ## Production
 
 | Order | Quantity | Resource demand |
 |---|---:|---|
 | Perimeter and four additional attacks | 4,161 mines | 1,041 steel, 1,041 coal, 1,041 sulfur, 10,410 water |
-| New ports | 56 | 2,520 each of steel, gears and advanced circuits |
-| Power line | 414 small poles | 207 wood and 414 cable |
+| Ring and interior ports | 87 | 3,915 each of steel, gears and advanced circuits |
+| Power lines | 647 small poles | 324 wood and 648 cable for 648 poles |
 
 The [ordnance shop](kw_ordnance.py) has four AM2s and two explosives plants. In the [supplied production test](kw_ordnance_test.py), the west and east chests each gained 298 mines over minutes 2–7, giving **119.2 mines/min** together. Its 120 mines/min ceiling needs 30 each of steel, coal and sulfur and 300 water/min. The 1,200-mine inventory cap reopens as robots draw stock. All planned attacks, screens and rows total 4,982 mines before replacements, or 41.52 minutes of uninterrupted production. Port production and long robot journeys also determine the finish time.
 
 ## Campaign commissioning
 
-The 2h05m replay `kw_supply125` finished with 147 builders, five new ports, 38 new drills and zero recorded player losses. The coal requester moved to (4,−42). The 2h03m50s survey found 54 coal and 10 steel in it. The chemical-plant press had 10 pipes, 10 steel, 10 gears and three of its ten circuits. The sulfur plant held 50 units behind a missing inserter. This replay had produced no mines. Worker robot speed 2 was still in progress ahead of land-mine research.
+The two western approaches are active before land-mine research. In `kw_freehand122`, a nest at (−138,−43) was absorbing pollution at 1h41. The reactor was lost by 1h48. In `kw_westwatch110`, guns on the upper approach killed 43 enemies and the reactor survived, but six furnaces in the western bank were gone at 1h43. In `kw_sentry111`, the group at (−160,−16) grew to 37 units plus others nearby. The spread-out guns killed 29 small biters before all three fell.
 
-The revised orders prebuild the five military-science machines at 1h38m20s and set their recipes after the unlock. The plant press uses explicit inventory slots for all four ingredients. Robots recover 13 spare pipes and ten circuits from (7,−1) at 1h40. They also collect sulfur directly from (8,−24) twice as the explosives shop starts. These changes pass the layout and plan checks. Use the patrol row counts in `kw_window.py` to measure campaign deployment.
+[The western guard](kw_approach_test.py) now has four adjacent mounts near (−75,−3) inside a 20-pipe square with 13 additional pipes on its western and northern faces. The engine line supplies these pipes while its input belt refills. The first pair gets 12 magazines apiece. The other two take ten each. This protects the furnaces during the research window. The mine rows and robot attacks handle the wider territory.
+
+In `kw_bastion112` the 1h45 survey found three guns loaded with 12, 12 and 10 magazines and 13 of 20 pipe positions occupied. The northwestern group reached 55 visible biters near the nest at 1h46. By 1h48 the force had killed 62 small biters. One gun was lost. No factory buildings, robots or belts were lost through 1h52. The extension to 2h02 in `kw_bastion122` exposed a second wave. The two remaining western guns fell at 1h53 and the attackers reached the factory. This led to reserving all four positions ahead of the northern guns and reinforcing the barrier.
+
+The [opening orders](kilnway.plan) collect rounds every 15 seconds and dispatch each gun separately. The military science equipment starts at 1h38m20s. The opening research queue puts military science, explosives and mines ahead of circuit networks and the second robot speed upgrade. Robots deliver four ingredients to separate slots at (−4,−42) and collect both explosives plants from the press. The plant press produced both in `kw_launchpad118` by 1h45m50s. Use the patrol's row counts and `closed` from a campaign record to verify live closure.
+
+The reinforced campaign run `kw_fortress116` reached **1h56**. In the [atlas](Kilnway-atlas.html), select **1h43m30s · West gate** under **View**. The four guns held 44 magazines and all 33 pipes were standing. At 1h55m55s the guns held 84 magazines with all 33 pipes intact. The run recorded zero kills and zero losses. This checks installation and resupply in a quiet window. The three-wave test below checks combat. At 1h56 explosives research was at 46% and mine production had yet to start.
 
 ## Verification
 
-The isolated Factorio test powered the complete ring and five anchor ports. All 61 joined one network. The patrol counted all four rows. One new spawner in the western hollow triggered 50 construction orders. The next observation 90 seconds later found no nest or units inside. A second test put a biter at (−310,26). The outer row fell from 979 to 978 and returned to 979 within 90 seconds. The test used a supplied lab surface and separate robot stock. Its inventory and research do not enter the campaign.
+The [western approach test](kw_approach_test.py) challenged three guns with separate waves of 50 and 36 small biters. Both tests passed. The sustained test then sent three groups of 64 at all four guns. The fixture reloaded ammunition before each wave and left all damage in place. With one barrier layer the third wave destroyed a gun. With the reinforced barrier all 192 attackers died, all four guns and all 27 furnace and belt pieces survived, and 28 of 33 pipes remained. The lowest gun health was 386/400.
+
+The [isolated Factorio test](kw_rim_test.py) placed 4,626 entities. All 87 new ports joined five anchors on one network. The patrol counted 3,887 mines and no enemies. The test then checked three events.
+
+1. A new spawner in the western hollow triggered a 50-mine wave. The next observation 90 seconds later found no spawner or units inside.
+2. A roaming biter appeared in the meadow beyond the original coverage. The patrol reported an open perimeter and sent two 12-mine waves. The second 90-second check found no survivors.
+3. A biter at (−310,26) tripped a mine. The outer row fell from 979 to 978 and returned to 979 within 90 seconds. All four rows were full again.
+
+The supplied lab has its own robots, stock and research. The campaign builds every port, pole and mine from the base economy.
 
 ```powershell
 python -B kw_rim.py
+python -B kw_inland.py
+python -B kw_approach_test.py
 python -B kw_rim_test.py
 python -B kw_ordnance_test.py
 python -B kw_atlas12.py
 ```
 
-To change the shape, edit `OUTLINE` and the named branches in `kw_rim.py`. Recompile with `--build --plan` and replace the final perimeter block in `kilnway.plan`. Rebuilding synchronizes the patrol’s coordinate runs. The checker verifies the compiled entities, pole chains, closed route, attack coverage, stock counts and exact plan fragment.
+Edit `OUTLINE` and the ring routes in `kw_rim.py`, then recompile with `--build --plan`. Rebuild the interior routes with `kw_inland.py --build` and replace both generated blocks in `kilnway.plan`. The checks verify placement, electrical joins, the closed route, interior coverage and the plan fragments.

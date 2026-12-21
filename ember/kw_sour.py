@@ -81,7 +81,8 @@ def check():
     source=Path('kilnway.plan').read_text()
     placements=set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',source))
     plan_stems={n for n,_,_ in placements}
-    if SUPPLY in plan_stems:
+    supply='kw_flightpath_sour' if 'kw_flightpath_sour' in plan_stems else SUPPLY
+    if supply in plan_stems:
         assert 'sb_sulfur_in' not in plan_stems and 'request @212,51' not in source
     # Permit evaluating the replacement even before the plan is edited.
     cells={}
@@ -92,18 +93,18 @@ def check():
     fluids={}
     own=set()
     for stem,a,b in sorted(placements-{
-        ('sb_sulfur_in','0','0'),(SUPPLY,'0','0'),(SIXTH,'0','0')
-    })+[(SUPPLY,'0','0'),(SIXTH,'0','0')]:
+        ('sb_sulfur_in','0','0'),(supply,'0','0'),(SIXTH,'0','0')
+    })+[(supply,'0','0'),(SIXTH,'0','0')]:
         l=read_layout(stem+'.fkp')
         for e in l.entities.values():
             i,j=l.xy(e)
             x,y=i+int(a),j+int(b)
-            if stem in (SUPPLY,SIXTH):
+            if stem in (supply,SIXTH):
                 cost[e.name]+=1
                 own.add((x,y))
             for i,j in l.cells(cat,e):
                 q=i+int(a),j+int(b)
-                if stem in (SUPPLY,SIXTH):
+                if stem in (supply,SIXTH):
                     assert q not in cells,(stem,q,cells.get(q))
                 cells[q]=stem
             kind=e.name
@@ -117,12 +118,12 @@ def check():
     fluids[-9,-36]=cat.fluid_boxes('pipe',(-9,-36),0)
     assert live[8,-22]==('inserter',0) and live[8,-21][0]=='storage-chest'
     assert all(cells[x,-36]=='kw_ordnance_plant' for x in range(-8,8))
-    assert cells[5,-37]=='kw_ordnance_plant' and cells[212,51]==SUPPLY
+    assert cells[5,-37]=='kw_ordnance_plant' and cells[212,51]==supply
     assert live[211,51]==('inserter',4) and live[210,51]==('transport-belt',12)
     assert live[208,51]==('transport-belt',4) and live[209,51]==('transport-belt',8)
     assert cells[211,51]=='kw_petrol_lane'
     assert (212,52) in anchors and (143,104) in anchors
-    assert cells[147,107]=='kw_refine' and cells[148,101]==SUPPLY
+    assert cells[147,107]=='kw_refine' and cells[148,101]==supply
 
     # Use the game's connector facts for both sides of every fluid joint.
     # Identify individual fluid boxes so crossing a refinery cannot join two fluids.
@@ -163,7 +164,14 @@ def check():
     assert {(147,107),(158,107),(159,99)}<=crude
     assert own<=water|gas
     assert system(213,50,'petroleum-gas',skip=(146,104))==gas-{(146,104)}
-    print('Water reaches explosives and sulfur. All six refineries share the crude header.')
+    if 'kw_flightpath_refine' in plan_stems:
+        heavy=system(167,145,'heavy-oil')
+        light=system(167,145,'light-oil')
+        assert {(x,154) for x in (175,182,189)}<=gas&crude&water&heavy&light
+        assert (167,145) in water and {(x,110) for x in (278,282,286)}<=water
+        assert {(x,y) for x in (282,288) for y in (72,76,80,84,89,93)}<=light
+        print('Three advanced refineries share water, crude, cracking and the launch feed.')
+    print('Water reaches explosives and sulfur. All six basic refineries share the crude header.')
     print('Petroleum reaches the tank, three plastic plants and the local sulfur plant.')
 
     relay={(8,8)}

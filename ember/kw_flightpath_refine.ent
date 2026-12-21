@@ -1,0 +1,168 @@
+oil-refinery 175,154 recipe=advanced-oil-processing
+pipe-to-ground 173,151 S
+pipe-to-ground 173,144 N
+pipe-to-ground 177,151 S
+pipe-to-ground 177,147 N
+pipe 175,151
+pipe 175,150
+pipe-to-ground 174,157 N
+pipe-to-ground 174,160 S
+pipe 176,157
+small-electric-pole 175,157
+small-electric-pole 174,151
+oil-refinery 182,154 recipe=advanced-oil-processing
+pipe-to-ground 180,151 S
+pipe-to-ground 180,144 N
+pipe-to-ground 184,151 S
+pipe-to-ground 184,147 N
+pipe 182,151
+pipe 182,150
+pipe-to-ground 181,157 N
+pipe-to-ground 181,160 S
+pipe 183,157
+small-electric-pole 182,157
+small-electric-pole 181,151
+oil-refinery 189,154 recipe=advanced-oil-processing
+pipe-to-ground 187,151 S
+pipe-to-ground 187,144 N
+pipe-to-ground 191,151 S
+pipe-to-ground 191,147 N
+pipe 189,151
+pipe 189,150
+pipe-to-ground 188,157 N
+pipe-to-ground 188,160 S
+pipe 190,157
+small-electric-pole 189,157
+small-electric-pole 188,151
+pipe 168,143
+pipe 169,143
+pipe 170,143
+pipe 171,143
+pipe 172,143
+pipe 173,143
+pipe 174,143
+pipe 175,143
+pipe 176,143
+pipe 177,143
+pipe 178,143
+pipe 179,143
+pipe 180,143
+pipe 181,143
+pipe 182,143
+pipe 183,143
+pipe 184,143
+pipe 185,143
+pipe 186,143
+pipe 187,143
+pipe 177,146
+pipe 178,146
+pipe 179,146
+pipe 180,146
+pipe 181,146
+pipe 182,146
+pipe 183,146
+pipe 184,146
+pipe 185,146
+pipe 186,146
+pipe 187,146
+pipe 188,146
+pipe 189,146
+pipe 190,146
+pipe 191,146
+pipe 192,146
+pipe 193,146
+pipe 194,146
+pipe 195,146
+pipe 168,149
+pipe 169,149
+pipe 170,149
+pipe 171,149
+pipe 172,149
+pipe 173,149
+pipe 174,149
+pipe 175,149
+pipe 176,149
+pipe 177,149
+pipe 178,149
+pipe 179,149
+pipe 180,149
+pipe 181,149
+pipe 182,149
+pipe 183,149
+pipe 184,149
+pipe 185,149
+pipe 186,149
+pipe 187,149
+pipe 188,149
+pipe 189,149
+pipe 190,149
+pipe 191,149
+pipe 160,158
+pipe 161,158
+pipe 162,158
+pipe 163,158
+pipe 164,158
+pipe 165,158
+pipe 166,158
+pipe 167,158
+pipe 168,158
+pipe 174,158
+pipe 175,158
+pipe 176,158
+pipe 177,158
+pipe 178,158
+pipe 179,158
+pipe 180,158
+pipe 181,158
+pipe 182,158
+pipe 183,158
+pipe 184,158
+pipe 185,158
+pipe 186,158
+pipe 187,158
+pipe 188,158
+pipe 189,158
+pipe 190,158
+pipe 166,161
+pipe 167,161
+pipe 168,161
+pipe 169,161
+pipe 170,161
+pipe 171,161
+pipe 172,161
+pipe 173,161
+pipe 174,161
+pipe 175,161
+pipe 176,161
+pipe 177,161
+pipe 178,161
+pipe 179,161
+pipe 180,161
+pipe 181,161
+pipe 182,161
+pipe 183,161
+pipe 184,161
+pipe 185,161
+pipe 186,161
+pipe 187,161
+pipe 188,161
+pipe-to-ground 169,158 W
+pipe-to-ground 173,158 E
+chemical-plant 167,145 recipe=heavy-oil-cracking
+small-electric-pole 169,145
+pipe 168,147
+pipe 168,148
+pipe 166,143
+pipe 165,143
+pipe-to-ground 165,144 N
+pipe-to-ground 165,153 S
+pipe-to-ground 165,154 N
+pipe-to-ground 165,160 S
+pipe 165,161
+pipe 160,159
+pipe 160,160
+pipe 160,161
+pipe 160,162
+pipe 160,163
+pipe 160,164
+pipe 160,165

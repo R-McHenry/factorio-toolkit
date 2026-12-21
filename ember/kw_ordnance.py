@@ -129,6 +129,7 @@ def hardware():
 ]
 [
   when done blast
+  carry chemical-plant 2 out @-4,-42
   # Pull from the plant while the permanent sulfur pickup is going in.
   carry sulfur 50 out @8,-24
   # Collect directly from a full press while the storage chest is unbuilt.
@@ -206,16 +207,17 @@ def grey():
 
 # The queue has seven slots. Add only as many names as completions.
 REFILLS = [
-    ('gun-turret','military-2'),
-    ('advanced-material-processing','military-science-pack'),
-    ('fast-inserter','explosives'),
-    ('circuit-network','worker-robots-storage-1 worker-robots-speed-2'),
-    ('radar','land-mine'),
-    ('military','concrete uranium-mining'),
-    ('military-2','processing-unit'),
-    ('explosives','advanced-material-processing-2 logistic-robotics'),
+    ('gun-turret','explosives'),
+    ('advanced-material-processing','radar'),
+    ('fast-inserter','land-mine'),
+    ('military','worker-robots-storage-1 worker-robots-speed-2'),
+    ('military-2','circuit-network'),
+    ('stone-wall','logistic-robotics'),
+    ('military-science-pack','concrete'),
+    ('explosives','uranium-mining'),
+    ('land-mine','processing-unit advanced-material-processing-2'),
     ('processing-unit','modules speed-module productivity-module low-density-structure logistics-2'),
-    ('logistic-robotics','railway bulk-inserter'),
+    ('advanced-material-processing-2','railway bulk-inserter'),
 ]
 
 

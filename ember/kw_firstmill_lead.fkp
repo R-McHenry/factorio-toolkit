@@ -1,0 +1,98 @@
+fkp 3 kw_firstmill_lead
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/5 parts/11
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+w 0 copper parts/8 parts/9
+w 0 copper parts/9 parts/10
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/13
+w 0 copper parts/12 parts/18
+w 0 copper parts/13 parts/14
+w 0 copper parts/14 parts/15
+w 0 copper parts/15 parts/16
+w 0 copper parts/16 parts/17
+w 0 copper parts/18 parts/19
+w 0 copper parts/19 parts/20
+w 0 copper parts/20 parts/21
+w 0 copper parts/21 parts/22
+w 0 copper parts/22 parts/23
+w 0 copper parts/23 parts/24
+e parts/1 small-electric-pole 273,-25
+e parts/2 small-electric-pole 273,-31
+e parts/3 small-electric-pole 273,-37
+e parts/4 small-electric-pole 273,-43
+e parts/5 small-electric-pole 273,-49
+e parts/6 small-electric-pole 276,-49
+e parts/7 small-electric-pole 282,-49
+e parts/8 small-electric-pole 288,-49
+e parts/9 small-electric-pole 294,-49
+e parts/10 small-electric-pole 300,-49
+e parts/11 small-electric-pole 273,-54
+e parts/12 small-electric-pole 273,-57
+e parts/13 small-electric-pole 276,-57
+e parts/14 small-electric-pole 282,-57
+e parts/15 small-electric-pole 288,-57
+e parts/16 small-electric-pole 294,-57
+e parts/17 small-electric-pole 300,-57
+e parts/18 small-electric-pole 273,-62
+e parts/19 small-electric-pole 273,-65
+e parts/20 small-electric-pole 276,-65
+e parts/21 small-electric-pole 282,-65
+e parts/22 small-electric-pole 288,-65
+e parts/23 small-electric-pole 294,-65
+e parts/24 small-electric-pole 300,-65
+e parts/25 electric-mining-drill 278,-55 S
+e parts/26 electric-mining-drill 278,-51
+e parts/27 electric-mining-drill 281,-55 S
+e parts/28 electric-mining-drill 281,-51
+e parts/29 electric-mining-drill 284,-55 S
+e parts/30 electric-mining-drill 284,-51
+e parts/31 electric-mining-drill 287,-55 S
+e parts/32 electric-mining-drill 287,-51
+e parts/33 transport-belt 287,-53 W
+e parts/34 transport-belt 286,-53 W
+e parts/35 transport-belt 285,-53 W
+e parts/36 transport-belt 284,-53 W
+e parts/37 transport-belt 283,-53 W
+e parts/38 transport-belt 282,-53 W
+e parts/39 transport-belt 281,-53 W
+e parts/40 transport-belt 280,-53 W
+e parts/41 transport-belt 279,-53 W
+e parts/42 transport-belt 278,-53 W
+e parts/43 transport-belt 277,-53 W
+e parts/44 transport-belt 276,-53 W
+e parts/45 transport-belt 263,-53 W
+e parts/46 transport-belt 262,-53 W
+e parts/47 transport-belt 260,-53 W
+e parts/48 transport-belt 247,-53 W
+e parts/49 transport-belt 246,-53 W
+e parts/50 transport-belt 248,-53 W
+e parts/51 transport-belt 249,-53 W
+e parts/52 transport-belt 250,-53 W
+e parts/53 transport-belt 251,-53 W
+e parts/54 transport-belt 252,-53 W
+e parts/55 transport-belt 253,-53 W
+e parts/56 transport-belt 254,-53 W
+e parts/57 transport-belt 255,-53 W
+e parts/58 transport-belt 256,-53 W
+e parts/59 transport-belt 257,-53 W
+e parts/60 transport-belt 258,-53 W
+e parts/61 transport-belt 259,-53 W
+e parts/62 transport-belt 264,-53 W
+e parts/63 transport-belt 265,-53 W
+e parts/64 transport-belt 266,-53 W
+e parts/65 transport-belt 267,-53 W
+e parts/66 transport-belt 268,-53 W
+e parts/67 transport-belt 269,-53 W
+e parts/68 transport-belt 270,-53 W
+e parts/69 transport-belt 271,-53 W
+e parts/70 transport-belt 272,-53 W
+e parts/71 transport-belt 273,-53 W
+e parts/72 transport-belt 274,-53 W
+e parts/73 transport-belt 275,-53 W

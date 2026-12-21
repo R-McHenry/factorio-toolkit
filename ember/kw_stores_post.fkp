@@ -1,0 +1,4 @@
+fkp 3 kw_stores_post
+inst surplus module origin 8,67 rot 0 box 0,-2,1,0
+inst surplus/feed literal origin 8,67 rot 0
+e surplus/feed/3 small-electric-pole 9,65

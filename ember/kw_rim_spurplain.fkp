@@ -1,0 +1,86 @@
+fkp 3 kw_rim_spurplain
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+w 0 copper parts/8 parts/9
+w 0 copper parts/9 parts/11
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/13
+w 0 copper parts/13 parts/14
+w 0 copper parts/14 parts/15
+w 0 copper parts/15 parts/16
+w 0 copper parts/16 parts/17
+w 0 copper parts/17 parts/18
+w 0 copper parts/18 parts/20
+w 0 copper parts/20 parts/21
+w 0 copper parts/21 parts/22
+w 0 copper parts/22 parts/23
+w 0 copper parts/23 parts/24
+w 0 copper parts/24 parts/25
+w 0 copper parts/25 parts/26
+w 0 copper parts/26 parts/27
+w 0 copper parts/27 parts/29
+w 0 copper parts/29 parts/30
+w 0 copper parts/30 parts/31
+w 0 copper parts/31 parts/32
+w 0 copper parts/32 parts/33
+w 0 copper parts/33 parts/34
+w 0 copper parts/34 parts/35
+w 0 copper parts/35 parts/36
+w 0 copper parts/36 parts/38
+w 0 copper parts/38 parts/39
+w 0 copper parts/39 parts/40
+w 0 copper parts/40 parts/41
+w 0 copper parts/41 parts/42
+w 0 copper parts/42 parts/43
+w 0 copper parts/43 parts/44
+e parts/1 small-electric-pole 559,-50
+e parts/2 small-electric-pole 554,-46
+e parts/3 small-electric-pole 551,-43
+e parts/4 small-electric-pole 546,-38
+e parts/5 small-electric-pole 541,-34
+e parts/6 small-electric-pole 536,-29
+e parts/7 small-electric-pole 531,-25
+e parts/8 small-electric-pole 526,-21
+e parts/9 small-electric-pole 521,-16
+e parts/10 roboport 518,-12
+e parts/11 small-electric-pole 514,-14
+e parts/12 small-electric-pole 507,-12
+e parts/13 small-electric-pole 500,-10
+e parts/14 small-electric-pole 494,-9
+e parts/15 small-electric-pole 488,-8
+e parts/16 small-electric-pole 481,-6
+e parts/17 small-electric-pole 476,-5
+e parts/18 small-electric-pole 471,-4
+e parts/19 roboport 468,0
+e parts/20 small-electric-pole 464,-4
+e parts/21 small-electric-pole 457,-4
+e parts/22 small-electric-pole 450,-4
+e parts/23 small-electric-pole 443,-4
+e parts/24 small-electric-pole 442,-4
+e parts/25 small-electric-pole 435,-4
+e parts/26 small-electric-pole 428,-4
+e parts/27 small-electric-pole 421,-4
+e parts/28 roboport 418,0
+e parts/29 small-electric-pole 414,-4
+e parts/30 small-electric-pole 407,-4
+e parts/31 small-electric-pole 400,-4
+e parts/32 small-electric-pole 393,-4
+e parts/33 small-electric-pole 392,-4
+e parts/34 small-electric-pole 385,-4
+e parts/35 small-electric-pole 378,-4
+e parts/36 small-electric-pole 371,-4
+e parts/37 roboport 368,0
+e parts/38 small-electric-pole 364,-2
+e parts/39 small-electric-pole 357,0
+e parts/40 small-electric-pole 351,2
+e parts/41 small-electric-pole 344,4
+e parts/42 small-electric-pole 338,6
+e parts/43 small-electric-pole 331,8
+e parts/44 small-electric-pole 325,10
+e parts/45 roboport 322,14

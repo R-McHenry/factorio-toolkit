@@ -175,6 +175,8 @@ def integrate(text):
 def check(text=None):
     if text is None:text=Path('kilnway.plan').read_text()
     p=integrate(text)
+    from kw_stores import alias
+    stamps=tuple(alias(name,p) for name in STAMPS)
     parse_plan(p)
     assert integrate(p)==p
     assert p.count('carry stone 50 in @-38,-17')==6
@@ -189,7 +191,7 @@ def check(text=None):
     initial=read_reading('history90_layout.json').layout
     collect(initial,'bootstrap')
     for stem,a,b,tail in re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)([^\n]*)',p):
-        if stem in STAMPS or 'on platform-' in tail:continue
+        if stem in stamps or 'on platform-' in tail:continue
         collect(read_layout(stem+'.fkp'),stem,int(a),int(b))
     a=read_layout('gantryprime.fkp')
     b=read_layout(PRIME+'.fkp')
@@ -209,7 +211,7 @@ def check(text=None):
     required=set()
     arms=[]
     total=Counter()
-    for stem in STAMPS:
+    for stem in stamps:
         l=read_layout(stem+'.fkp')
         for e in l.entities.values():
             q=x,y=l.xy(e)
@@ -273,3 +275,5 @@ def check(text=None):
 if __name__=='__main__':
     if '--check' not in sys.argv:build()
     check()
+
+# Shared stores

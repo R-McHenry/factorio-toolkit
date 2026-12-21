@@ -1,0 +1,4 @@
+fkp 3 kw_sentry_bank
+inst parts literal origin 0,0 rot 0
+e parts/1 gun-turret -76,-2
+e parts/2 gun-turret -74,-2

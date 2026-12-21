@@ -1,0 +1,125 @@
+fkp 3 kw_stores_yard
+inst yard module origin 158,47 rot 0 box 0,0,30,14
+inst yard/line literal origin 158,47 rot 0
+w 0 copper yard/line/95 yard/line/96
+w 0 copper yard/line/95 yard/line/102
+w 0 copper yard/line/96 yard/line/97
+w 0 copper yard/line/97 yard/line/98
+w 0 copper yard/line/97 yard/line/104
+w 0 copper yard/line/98 yard/line/99
+w 0 copper yard/line/98 yard/line/105
+w 0 copper yard/line/99 yard/line/100
+w 0 copper yard/line/99 yard/line/106
+w 0 copper yard/line/100 yard/line/107
+w 0 copper yard/line/101 yard/line/108
+w 0 copper yard/line/102 yard/line/109
+w 0 copper yard/line/103 yard/line/109
+w 0 copper yard/line/107 yard/line/108
+w 0 copper yard/line/109 yard/line/110
+e yard/line/1 transport-belt 158,58
+e yard/line/2 underground-belt 158,57 ug=in
+e yard/line/3 underground-belt 158,53 ug=out
+e yard/line/4 transport-belt 158,48
+e yard/line/5 transport-belt 158,49
+e yard/line/6 transport-belt 158,50
+e yard/line/7 transport-belt 158,51
+e yard/line/8 transport-belt 158,52
+e yard/line/9 transport-belt 158,47 E
+e yard/line/10 transport-belt 159,47 E
+e yard/line/11 transport-belt 160,47 E
+e yard/line/12 transport-belt 161,47 E
+e yard/line/13 transport-belt 162,47 E
+e yard/line/14 transport-belt 163,47 E
+e yard/line/15 transport-belt 164,47 E
+e yard/line/16 transport-belt 165,47 E
+e yard/line/17 transport-belt 166,47 E
+e yard/line/18 transport-belt 167,47 E
+e yard/line/19 transport-belt 168,47 E
+e yard/line/20 transport-belt 169,47 E
+e yard/line/21 transport-belt 170,47 E
+e yard/line/22 transport-belt 171,47 E
+e yard/line/23 transport-belt 172,47 E
+e yard/line/24 transport-belt 173,47 E
+e yard/line/25 transport-belt 174,47 E
+e yard/line/26 transport-belt 175,47 E
+e yard/line/27 transport-belt 176,47 E
+e yard/line/28 transport-belt 177,47 E
+e yard/line/29 transport-belt 178,47 E
+e yard/line/30 transport-belt 179,47 E
+e yard/line/31 transport-belt 180,47 E
+e yard/line/32 transport-belt 181,47 E
+e yard/line/33 transport-belt 182,47 E
+e yard/line/34 transport-belt 183,47 E
+e yard/line/35 transport-belt 184,47 E
+e yard/line/36 transport-belt 185,47 E
+e yard/line/37 transport-belt 186,47 E
+e yard/line/38 transport-belt 187,47 E
+e yard/line/39 assembling-machine-2 161,50 recipe=iron-gear-wheel
+e yard/line/40 assembling-machine-2 165,50 recipe=transport-belt
+e yard/line/41 fast-inserter 160,48
+e yard/line/42 fast-inserter 162,48
+e yard/line/43 fast-inserter 164,48
+e yard/line/44 fast-inserter 163,50 W
+e yard/line/45 fast-inserter 164,52
+e yard/line/46 fast-inserter 166,52
+e yard/line/47 assembling-machine-2 169,50 recipe=iron-gear-wheel
+e yard/line/48 assembling-machine-2 173,50 recipe=transport-belt
+e yard/line/49 fast-inserter 168,48
+e yard/line/50 fast-inserter 170,48
+e yard/line/51 fast-inserter 172,48
+e yard/line/52 fast-inserter 171,50 W
+e yard/line/53 fast-inserter 172,52
+e yard/line/54 fast-inserter 174,52
+e yard/line/55 transport-belt 164,53 E
+e yard/line/56 transport-belt 165,53 E
+e yard/line/57 transport-belt 166,53 E
+e yard/line/58 transport-belt 167,53 E
+e yard/line/59 transport-belt 168,53 E
+e yard/line/60 transport-belt 169,53 E
+e yard/line/61 transport-belt 170,53 E
+e yard/line/62 transport-belt 171,53 E
+e yard/line/63 transport-belt 172,53 E
+e yard/line/64 transport-belt 173,53 E
+e yard/line/65 transport-belt 174,53 E
+e yard/line/66 transport-belt 175,53 E
+e yard/line/67 transport-belt 176,53 E
+e yard/line/68 transport-belt 177,53 E
+e yard/line/69 transport-belt 178,53 E
+e yard/line/70 transport-belt 179,53 E
+e yard/line/71 transport-belt 180,53 E
+e yard/line/72 transport-belt 181,53 E
+e yard/line/73 transport-belt 182,53 E
+e yard/line/74 transport-belt 183,53 E
+e yard/line/75 transport-belt 184,53 E
+e yard/line/76 transport-belt 185,53 E
+e yard/line/77 transport-belt 186,53 E
+e yard/line/78 assembling-machine-2 180,50 recipe=underground-belt
+e yard/line/79 assembling-machine-2 187,50 recipe=splitter
+e yard/line/80 fast-inserter 180,48
+e yard/line/81 fast-inserter 180,52 S
+e yard/line/82 fast-inserter 186,48
+e yard/line/83 fast-inserter 186,52 S
+e yard/line/84 long-handed-inserter 188,53 S
+e yard/line/85 fast-inserter 182,49 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"underground-belt","type":"item"}}'
+e yard/line/86 storage-chest 183,49
+e yard/line/87 long-handed-inserter 185,49 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"splitter","type":"item"}}'
+e yard/line/89 fast-inserter 182,52 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1050,"first_signal":{"name":"transport-belt","type":"item"}}'
+e yard/line/90 storage-chest 182,51 bar=8
+e yard/line/91 fast-inserter 184,52 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1050,"first_signal":{"name":"transport-belt","type":"item"}}'
+e yard/line/92 storage-chest 184,51 bar=8
+e yard/line/95 small-electric-pole 161,48
+e yard/line/96 small-electric-pole 165,48
+e yard/line/97 small-electric-pole 169,48
+e yard/line/98 small-electric-pole 173,48
+e yard/line/99 small-electric-pole 178,48
+e yard/line/100 small-electric-pole 182,48
+e yard/line/101 small-electric-pole 187,48
+e yard/line/102 small-electric-pole 161,52
+e yard/line/103 small-electric-pole 165,52
+e yard/line/104 small-electric-pole 169,52
+e yard/line/105 small-electric-pole 173,52
+e yard/line/106 small-electric-pole 178,52
+e yard/line/107 small-electric-pole 183,52
+e yard/line/108 small-electric-pole 187,52
+e yard/line/109 small-electric-pole 162,54
+e yard/line/110 small-electric-pole 162,61

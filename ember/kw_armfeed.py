@@ -9,12 +9,9 @@ from spine_build import Parts
 
 def spur():
     p = Parts()
-    # Both pickups are upstream of the crossing shops and the belt press.
-    # The belt mill's new six-furnace row supplies the press independently.
-    for x in (8, 9):
-        p.put('inserter', x, 56, 'S')
-    p.row(8, 8, 55)
-    p.col(9, 39, 55, 'N')
+    # Split the return between the workshops and the downstream mill.
+    p.put('splitter', 8, 57, 'E')
+    p.col(9, 39, 56, 'N')
     # The bridge picks up at y38 before the turn towards the arm maker.
     p.row(9, 10, 38)
     p.col(11, 38, 38, 'N')
@@ -57,6 +54,7 @@ def check():
                 occupied[x+a,y+b] = n
     for pos in ((8,57), (9,57)):
         assert occupied[pos] == 'transport-belt'
+    del occupied[8,57]  # explicit removal before study
     for stem in ('kw_armfeed','kw_armbin'):
         layout = read_layout(stem + '.fkp')
         for e in layout.entities.values():

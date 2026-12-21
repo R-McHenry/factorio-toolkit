@@ -1,0 +1,7 @@
+fkp 3 kw_stores_guns
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-1 -14,6 recipe=gun-turret
+e parts/2 assembling-machine-1 -10,7 recipe=firearm-magazine
+e parts/3 inserter -8,7 E
+e parts/5 inserter -10,5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e parts/6 inserter -8,3 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"iron-plate","type":"item"}}'

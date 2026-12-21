@@ -15,7 +15,7 @@ from steady50_ninety
 ]
 # Bootstrap, starter power and scouting
 [
-  research gun-turret advanced-material-processing fast-inserter circuit-network radar stone-wall military
+  research gun-turret advanced-material-processing fast-inserter military military-2 stone-wall military-science-pack
   request @7,-1 requester-chest electronic-circuit=10 iron-plate=12 iron-gear-wheel=8
   decon 29,30,29,30
   request @-28,-2 requester-chest electronic-circuit=20
@@ -47,7 +47,7 @@ from steady50_ninety
   request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   # Supply the AM1 maker while the starter circuit belt fills.
   carry electronic-circuit 24 in @24,32
-  carry iron-gear-wheel 32 in @24,32
+  carry iron-gear-wheel 12 in @24,32
   carry iron-plate 48 in @24,32
   grid: paste forge2steamb.fkp @0,0 ghosts
   ridge: paste sproutridge.fkp @0,0 ghosts
@@ -83,7 +83,8 @@ from steady50_ninety
   upgrade @20,32 assembling-machine-1 assembling-machine-2
 ]
 [
-  when have stone-furnace >= 5
+  # Move the eastern relay independently of furnace deliveries.
+  at 92m10s
   west: paste forge2west.fkp @0,0 ghosts
   steel: paste forge2steel.fkp @0,0 ghosts
   decon -7,38,-7,38
@@ -110,66 +111,94 @@ from steady50_ninety
 ]
 [
   when research gun-turret
-  research military-2
-]
-[
-  when research advanced-material-processing
-  research military-science-pack
-]
-[
-  when research fast-inserter
   research explosives
 ]
 [
-  when research circuit-network
-  research worker-robots-storage-1 worker-robots-speed-2
+  when research advanced-material-processing
+  research radar
 ]
 [
-  when research radar
+  when research fast-inserter
   research land-mine
 ]
 [
   when research military
-  research concrete uranium-mining
+  research worker-robots-storage-1 worker-robots-speed-2
 ]
 [
   when research military-2
-  research processing-unit
+  research circuit-network
+]
+[
+  when research stone-wall
+  research logistic-robotics
+]
+[
+  when research military-science-pack
+  research concrete
 ]
 [
   when research explosives
-  research advanced-material-processing-2 logistic-robotics
+  research uranium-mining
+]
+[
+  when research land-mine
+  research processing-unit advanced-material-processing-2
 ]
 [
   when research processing-unit
   research modules speed-module productivity-module low-density-structure logistics-2
 ]
 [
-  when research logistic-robotics
+  when research advanced-material-processing-2
   research railway bulk-inserter
 ]
 
 # Cover the north approach while mine research is in progress.
 [
   when research gun-turret
+  at 90m50s
+  guardShop: paste kw_stores_guns.fkp @0,0 ghosts strict
+  # Western expansion groups hit the two copper belts before the reactor.
+  westGuard: paste kw_sentry_bank.fkp @0,0 ghosts strict
+  bankWall: paste kw_sentry_pipe.fkp @0,0 ghosts strict
+  carry firearm-magazine 12 in @-76,-2
+  carry firearm-magazine 12 in @-74,-2
+  # Four adjacent mounts share a pipe barrier ahead of the furnaces.
+  when made gun-turret >= 2
   at 93m
-  guardShop: paste sb_guardshop.fkp @0,0 ghosts strict
-  # Concentrate the first four turrets on the two routes into the starter.
-  innerGuard: paste kw_eastguard.fkp @-49,-15 ghosts strict
-  northGuard: paste kw_eastguard.fkp @-34,-26 ghosts strict
-  carry firearm-magazine 14 in @12,-38
-  carry firearm-magazine 14 in @17,-38
-  carry firearm-magazine 14 in @27,-49
-  carry firearm-magazine 14 in @32,-49
-  # Reserve the reclaimed chest for rangequarry at 66,0. Its bricks unlock steel.
-  when made steel-furnace >= 2
-  guardBins: paste sb_guardbins.fkp @0,0 ghosts strict
+  ridgeGuard: paste kw_sentry.fkp @-76,-4 ghosts strict
+  carry firearm-magazine 10 in @-76,-4
+  when made gun-turret >= 3
+  highGuard: paste kw_sentry.fkp @-74,-4 ghosts strict
+  carry firearm-magazine 10 in @-74,-4
 ]
 [
-  when built guardShop
-  carry iron-plate 80 in @-14,6
-  carry copper-plate 40 in @-14,6
-  carry iron-gear-wheel 40 in @-14,6
+  when built westGuard and built ridgeGuard and built highGuard
+  at 97m
+  innerGuard: paste kw_eastguard.fkp @-49,-15 ghosts strict
+  carry firearm-magazine 8 in @12,-38
+  carry firearm-magazine 8 in @17,-38
+  at 101m
+  northGuard: paste kw_eastguard.fkp @-34,-26 ghosts strict
+  carry firearm-magazine 8 in @27,-49
+  carry firearm-magazine 8 in @32,-49
+]
+[
+  when done guardShop
+  # Reserve the reclaimed chest for rangequarry at 66,0. Its bricks unlock steel.
+  when made gun-turret >= 4 and (made steel-furnace >= 2 or time >= 101m)
+  guardBins: paste kw_stores_guards.fkp @0,0 ghosts strict
+]
+[
+  when done guardShop
+  # The western reserve furnace holds the first copper charge.
+  carry iron-gear-wheel 40 in @-14,6 --slot 2
+  carry copper-plate 40 in @-14,6 --slot 1
+  carry iron-plate 80 in @-14,6 --slot 0
+  at 94m
+  carry copper-plate 72 out @-44,28
+  carry copper-plate 40 out @-44,33
   at 98m
   read -16,-6,78,9
   # Spread the second batch over the period with newly connected copper.
@@ -177,6 +206,72 @@ from steady50_ninety
   carry iron-plate 60 in @-14,6
   carry copper-plate 40 in @-14,6
   carry iron-gear-wheel 40 in @-14,6
+]
+
+# Take a single fill of the engine buffers for the temporary barrier.
+# Their shared pipe belt replenishes all six presses.
+[
+  when done bankWall
+  at 94m30s
+  carry pipe 13 out @7,-1
+  carry pipe 4 out @-16,15 --inventory crafter_input
+  carry pipe 4 out @-19,15 --inventory crafter_input
+  carry pipe 4 out @-22,15 --inventory crafter_input
+  carry pipe 4 out @-25,15 --inventory crafter_input
+  carry pipe 4 out @-28,15 --inventory crafter_input
+  carry pipe 4 out @-31,15 --inventory crafter_input
+  carry pipe 3 out @-10,16
+  at 96m
+  carry pipe 3 out @-10,16
+  at 97m
+  carry pipe 3 out @-10,16
+  carry pipe 4 out @-16,15 --inventory crafter_input
+  carry pipe 4 out @-19,15 --inventory crafter_input
+  carry pipe 4 out @-22,15 --inventory crafter_input
+  carry pipe 4 out @-25,15 --inventory crafter_input
+]
+# Dispatch the first guns individually while the output bins are building.
+[
+  when made gun-turret >= 1
+  at +10s
+  carry gun-turret 1 out @-14,6
+]
+[
+  when made gun-turret >= 2
+  at +10s
+  carry gun-turret 1 out @-14,6
+]
+[
+  when made gun-turret >= 3
+  at +10s
+  carry gun-turret 1 out @-14,6
+]
+[
+  when made gun-turret >= 4
+  at +10s
+  carry gun-turret 1 out @-14,6
+]
+[
+  when done guardShop
+  at 92m
+  carry iron-plate 48 in @-10,7
+]
+on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry firearm-magazine 4 out @-10,7
+[
+  at 102m20s
+  game --file sb_watch.lua
+  at 103m30s
+  game --file sb_watch.lua
+  read -87,-64,12,20
+  at 105m
+  game --file sb_watch.lua
+  read -87,-64,12,20
+  carry firearm-magazine 10 in @-76,-2
+  carry firearm-magazine 10 in @-74,-2
+  carry firearm-magazine 10 in @-74,-4
+  carry firearm-magazine 10 in @-76,-4
+  at 106m
+  game --file sb_watch.lua
 ]
 
 # Separate starter projects
@@ -241,7 +336,9 @@ from steady50_ninety
   carry iron-plate 40 in @22,53
   carry electronic-circuit 35 in @22,53
   carry iron-plate 60 in @22,56
-  # Bring the third western copper furnace into the cable line.
+  # Take half the iron return directly to the starter workshops.
+  at 95m
+  decon 8,57,8,57
   at 95m20s
   study: paste kw_armfeed.fkp @0,0 ghosts strict
   wire @7,55 small-electric-pole @9,59 medium-electric-pole copper
@@ -326,6 +423,8 @@ from steady50_ninety
   carry stone 100 in @-4,2
   at 101m30s
   recipe @-4,2 assembling-machine-1 storage-chest
+  carry electronic-circuit 16 in @-4,2
+  carry advanced-circuit 8 in @-4,2
 ]
 [
   at 93m
@@ -372,6 +471,29 @@ from steady50_ninety
   request @3,-1 requester-chest assembling-machine-1=1 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
 ]
 
+[
+  # Filter the new output arm before the frame press changes recipes.
+  at 91m45s
+  builderOutput: paste kw_foundryarms_loader.fkp @0,0 ghosts strict
+]
+[
+  # Iron from the paired return and boards direct from the swarm buffer.
+  when done robotBoards
+  at 94m
+  foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
+  wire @-9,42 small-electric-pole @-10,45 small-electric-pole copper
+]
+[
+  when research fast-inserter and done foundryArms
+  at 97m
+  foundryFast: paste kw_foundryarms_fast.fkp @0,0 ghosts strict
+  wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper
+  when done foundryFast
+  carry iron-plate 32 in @-14,46 --slot 0
+  carry electronic-circuit 32 in @-14,46 --slot 1
+]
+on fastStock repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 and have iron-plate >= 12 do carry iron-plate 12 in @-14,46 --slot 0
+on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 do carry electronic-circuit 12 in @-14,46 --slot 1
 # Reuse the fuel requester. The first 16 long arms are already underway.
 [
   at 93m30s
@@ -403,7 +525,7 @@ from steady50_ninety
   turn @-25,-5 transport-belt S
   recipe @-22,1 assembling-machine-2 construction-robot
   turn @-24,1 inserter W
-  swarmWing: paste kw_swarm.fkp @0,0 ghosts strict
+  swarmWing: paste kw_foundryarms_belt.fkp @0,0 ghosts strict
   request @-19,1 requester-chest battery=14 steel-plate=7 electric-engine-unit=6 electronic-circuit=24
   # The quarry and turret shops get their output chests first.
   at 111m
@@ -416,8 +538,6 @@ from steady50_ninety
   # missing output arm hold back both material requests and the defenses.
   request @-1,-1 requester-chest iron-plate=18 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
   request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
-  carry electronic-circuit 16 in @-4,2
-  carry advanced-circuit 8 in @-4,2
   carry steel-plate 12 in @-4,-4
   carry stone-brick 20 in @-4,-4
   at 104m
@@ -835,7 +955,7 @@ from steady50_ninety
 # Eastern iron and the first shop
 [
   when done eastpit
-  bridge: paste gantrybridge.fkp @0,0 ghosts strict
+  bridge: paste kw_firstmill_bridge.fkp @0,0 ghosts strict
   wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
   wire @48,44 small-electric-pole @54,44 small-electric-pole copper
   wire @54,44 small-electric-pole @60,44 small-electric-pole copper
@@ -844,7 +964,7 @@ from steady50_ninety
   wire @72,44 small-electric-pole @78,44 small-electric-pole copper
 ]
 [
-  when done bridge and have transport-belt >= 220
+  when done bridge
   coal: paste sb_coal.fkp @0,0 ghosts strict
   wire @48,44 small-electric-pole @48,39 small-electric-pole copper
   wire @48,39 small-electric-pole @48,33 small-electric-pole copper
@@ -852,7 +972,7 @@ from steady50_ninety
   lead: paste gt_lead.fkp @0,0 ghosts strict
   wire @77,7 small-electric-pole @77,13 small-electric-pole copper
   wire @77,13 small-electric-pole @77,15 small-electric-pole copper
-  reach: paste gt_reach.fkp @0,0 ghosts strict
+  reach: paste kw_firstmill_reach.fkp @0,0 ghosts strict
   wire @77,15 small-electric-pole @79,21 small-electric-pole copper
   wire @79,21 small-electric-pole @85,21 small-electric-pole copper
   wire @85,21 small-electric-pole @91,21 small-electric-pole copper
@@ -864,7 +984,7 @@ from steady50_ninety
   wire @121,21 small-electric-pole @127,21 small-electric-pole copper
   entry: paste gt_entry.fkp @0,0 ghosts strict
   spur: paste gt_spur.fkp @0,0 ghosts strict
-  east1: paste gt_east1.fkp @0,0 ghosts strict
+  east1: paste kw_firstmill_east1.fkp @0,0 ghosts strict
   wire @127,21 small-electric-pole @133,21 small-electric-pole copper
   wire @133,21 small-electric-pole @139,21 small-electric-pole copper
   wire @139,21 small-electric-pole @145,21 small-electric-pole copper
@@ -873,7 +993,7 @@ from steady50_ninety
   wire @157,21 small-electric-pole @163,21 small-electric-pole copper
   wire @163,21 small-electric-pole @169,21 small-electric-pole copper
   wire @169,21 small-electric-pole @175,21 small-electric-pole copper
-  east2: paste gt_east2.fkp @0,0 ghosts strict
+  east2: paste kw_firstmill_east2.fkp @0,0 ghosts strict
   wire @175,21 small-electric-pole @180,17 small-electric-pole copper
   wire @180,17 small-electric-pole @185,13 small-electric-pole copper
   wire @185,13 small-electric-pole @190,9 small-electric-pole copper
@@ -884,7 +1004,7 @@ from steady50_ninety
   wire @210,-7 small-electric-pole @215,-11 small-electric-pole copper
   wire @215,-11 small-electric-pole @220,-15 small-electric-pole copper
   wire @220,-15 small-electric-pole @225,-19 small-electric-pole copper
-  east3: paste kw_eastcap_trunk.fkp @0,0 ghosts strict
+  east3: paste kw_firstmill_trunk.fkp @0,0 ghosts strict
   wire @225,-19 small-electric-pole @231,-19 small-electric-pole copper
   wire @231,-19 small-electric-pole @237,-19 small-electric-pole copper
   wire @237,-19 small-electric-pole @243,-19 small-electric-pole copper
@@ -893,13 +1013,14 @@ from steady50_ninety
   wire @255,-19 small-electric-pole @261,-19 small-electric-pole copper
   wire @261,-19 small-electric-pole @267,-19 small-electric-pole copper
   wire @267,-19 small-electric-pole @273,-19 small-electric-pole copper
+  oreReach: paste kw_firstmill_cross.fkp @0,0 ghosts strict
+  wire @249,-19 small-electric-pole @248,-21 small-electric-pole copper
 ]
 [
-  when done bridge and done east3 and research advanced-material-processing
-  # Issue the mill with the retrofit. Let the first port determine physical reach.
-  when done auto
+  # The first fourteen stone furnaces can smelt all eight lead drills.
+  when done bridge and done east3
   feed: paste kw_firsthead.fkp @0,0 ghosts strict
-  mill: paste kilnway_iron.fkp @0,0 ghosts strict
+  mill: paste kw_firstmill_front.fkp @0,0 ghosts strict
   wire @86,34 small-electric-pole @89,34 small-electric-pole copper
   wire @89,34 small-electric-pole @91,34 small-electric-pole copper
   wire @91,34 small-electric-pole @94,34 small-electric-pole copper
@@ -931,8 +1052,8 @@ from steady50_ninety
   wire @94,54 small-electric-pole @94,56 small-electric-pole copper
 ]
 [
-  when done east3 and built lead
-  eastOre: paste kw_eastcap_lead.fkp @0,0 ghosts strict
+  when done east3 and done lead
+  eastOre: paste kw_firstmill_lead.fkp @0,0 ghosts strict
   wire @273,-19 small-electric-pole @273,-25 small-electric-pole copper
   wire @273,-25 small-electric-pole @273,-31 small-electric-pole copper
   wire @273,-31 small-electric-pole @273,-37 small-electric-pole copper
@@ -973,13 +1094,6 @@ from steady50_ninety
   wire @121,21 small-electric-pole @123,27 small-electric-pole copper
   when done shop and done armWing
   localSteel: paste kw_localsteel.fkp @0,0 ghosts strict
-  bins: paste sb_ironbin.fkp @0,0 ghosts strict
-  wire @94,56 small-electric-pole @97,58 small-electric-pole copper
-  extraBin: paste kw_stocktap.fkp @87,-8 ghosts strict
-  wire @94,56 small-electric-pole @96,57 small-electric-pole copper
-  when built bins and built extraBin
-  upgrade @96,59 inserter fast-inserter
-  upgrade @95,59 inserter fast-inserter
 ]
 
 # Northern copper, metal bus and workshop expansions
@@ -1066,7 +1180,7 @@ from steady50_ninety
 [
   when done bus and done south
   # Each machine can be built by the starter bench, including the AM2 maker.
-  shop: paste kw_shopline.fkp @0,0 ghosts strict
+  shop: paste kw_stores_shop.fkp @0,0 ghosts strict
   wire @122,67 small-electric-pole @122,72 small-electric-pole copper
   wire @134,67 small-electric-pole @134,71 small-electric-pole copper
   wire @126,79 small-electric-pole @127,85 small-electric-pole copper
@@ -1082,7 +1196,7 @@ from steady50_ninety
 [
   when done bus and done south and done busPort
   circuitBay: paste sb_boards_bus.fkp @0,0 ghosts strict
-  circuits: paste sb_boards.fkp @0,0 ghosts strict
+  circuits: paste kw_stores_boards.fkp @0,0 ghosts strict
   wire @146,67 small-electric-pole @145,72 small-electric-pole copper
 ]
 [
@@ -1093,7 +1207,7 @@ from steady50_ninety
 ]
 [
   when done oilBay and done south
-  refineryshop: paste sb_oil.fkp @0,0 ghosts strict
+  refineryshop: paste kw_stores_oil.fkp @0,0 ghosts strict
   wire @187,67 small-electric-pole @187,70 small-electric-pole copper
 ]
 [
@@ -1111,7 +1225,7 @@ from steady50_ninety
 # Southeast crude and the shared power line
 [
   when done south and done refineryshop
-  header: paste kw_crude.fkp @0,0 ghosts strict
+  header: paste kw_flightpath_crude.fkp @0,0 ghosts strict
 ]
 [
   when done south and have pumpjack >= 2
@@ -1140,16 +1254,11 @@ from steady50_ninety
   # A second, filtered pickup runs straight from the 44,49 coal bin.
   # Both coal feeds meet at 35,69 before crossing the ore lane.
   # Six drills serve robot orders. A seventh feeds the northbound coal belt.
-  quarrySeven: paste kw_reserve.fkp @0,0 ghosts strict
+  quarrySeven: paste kw_stores_coal.fkp @0,0 ghosts strict
   wire @54,44 small-electric-pole @54,47 small-electric-pole copper
   wire @54,47 small-electric-pole @54,52 small-electric-pole copper
   coalReserve: paste kw_coalspur.fkp @0,0 ghosts strict
   upgrade @-2,69 inserter fast-inserter
-  at 114m
-  # Reserve circuit production for the swarm at the old plate crossing.
-  robotBoards: paste kw_crate_green.fkp @0,0 ghosts strict
-  wire @-4,38 medium-electric-pole @-10,38 small-electric-pole copper
-  wire @-10,38 small-electric-pole @-9,42 small-electric-pole copper
   at 120m
   game --file deltastats.lua
   redIron: paste kw_cuscale_bin.fkp @0,0 ghosts strict
@@ -1191,6 +1300,13 @@ from steady50_ninety
   carry iron-gear-wheel 60 in @189,88
   carry electronic-circuit 60 in @189,88
   carry steel-plate 90 in @189,88
+  # Three more refineries supply the propellant line. Refill after the first batch draws down.
+  when made oil-refinery >= 5
+  carry steel-plate 45 in @189,88 --slot 0
+  carry iron-gear-wheel 30 in @189,88 --slot 1
+  carry electronic-circuit 30 in @189,88 --slot 2
+  carry pipe 30 in @189,88 --slot 3
+  carry stone-brick 30 in @189,88 --slot 4
 ]
 [
   when done header and done changeover
@@ -1288,6 +1404,7 @@ from steady50_ninety
 ]
 [
   when done blast
+  carry chemical-plant 2 out @-4,-42
   # Pull from the plant while the permanent sulfur pickup is going in.
   carry sulfur 50 out @8,-24
   # Collect directly from a full press while the storage chest is unbuilt.
@@ -1395,7 +1512,7 @@ from steady50_ninety
   carry steel-plate 10 out @-22,72
   # Six machines share the feeds west of the workshop.
   when done steelrow and done shopGrid and research fast-inserter
-  armWing: paste kw_crate_arm.fkp @0,0 ghosts strict
+  armWing: paste kw_stores_arms.fkp @0,0 ghosts strict
   wire @87,68 small-electric-pole @93,68 small-electric-pole copper
   game --file kw_mall_watch.lua
   at 112m
@@ -1520,13 +1637,13 @@ from steady50_ninety
 ]
 # Reach the mall from the east bridge as soon as the local power grid is ordered.
 [
-  when done east3 and done shopGrid
+  when built oreReach and done shopGrid
   shopPort: paste kw_port.fkp @87,86 ghosts strict
   when built shopPort
   busPort: paste kw_port.fkp @127,88 ghosts strict
 ]
 [
-  when done east3
+  when built oreReach
   minePort: paste kw_port.fkp @270,-22 ghosts strict
   when built minePort and done busPort
   steelPort: paste kw_port.fkp @175,88 ghosts strict
@@ -1574,7 +1691,7 @@ from steady50_ninety
 [
   when done greenReturn
   at 102m
-  moreBoards: paste sb_moreboards.fkp @0,0 ghosts strict
+  moreBoards: paste kw_stores_more.fkp @0,0 ghosts strict
   wire @149,79 small-electric-pole @149,83 small-electric-pole copper
 ]
 [
@@ -1619,7 +1736,7 @@ from steady50_ninety
   at 114m
   sulfurPickup: paste sb_sulfur_out.fkp @0,0 ghosts strict
   when done chemLane and done blast and done distill
-  sulfurDrop: paste kw_sour.fkp @0,0 ghosts strict
+  sulfurDrop: paste kw_flightpath_sour.fkp @0,0 ghosts strict
   when free oil-refinery >= 1
   sixthRefinery: paste kw_sour_six.fkp @0,0 ghosts strict
 ]
@@ -1655,7 +1772,7 @@ from steady50_ninety
   # Fit both ore junctions from the start. The first eight drills run
   # while the remaining twenty-four fill in behind them.
   balanced: paste kw_orepair.fkp @0,0 ghosts strict
-  when done east3 and done balanced and done eastOre
+  when done balanced and built eastOre
   moreOre: paste kw_eastcap_rest.fkp @0,0 ghosts strict
   # Set the second stack and the independent flanking drills in motion together.
   # The existing x139 splitter balances this lane with the original mill.
@@ -1664,6 +1781,7 @@ from steady50_ninety
   when done minePort and done steelrow
   secondMill: paste kw_yard_mill.fkp @0,0 ghosts strict
   wire @123,39 small-electric-pole @129,38 small-electric-pole copper
+  when built eastOre
   secondOre: paste kw_ore2.fkp @0,0 ghosts strict
   wire @273,-43 small-electric-pole @279,-43 small-electric-pole copper
   wire @279,-43 small-electric-pole @285,-41 small-electric-pole copper
@@ -1683,10 +1801,10 @@ from steady50_ninety
 ]
 # One shop for chest blanks and one for long arms. The old bench keeps the final recipe.
 [
-  at 97m
+  at 91m35s
   caseShop: paste kw_cases_core.fkp @0,0 ghosts strict
-  when built caseShop
-  at 99m
+  when done caseShop
+  at 98m
   carry steel-plate 40 in @-4,6
   when made steel-chest >= 4
   carry steel-plate 48 in @-4,6
@@ -1786,7 +1904,7 @@ from steady50_ninety
   moduleShop: paste sb_modules.fkp @0,0 ghosts strict
   wire @246,71 small-electric-pole @251,72 small-electric-pole copper
   when built moduleShop and research automation-3
-  when built facultyDesk or research logistic-system
+  when research logistic-system and free requester-chest >= 1
   upgrades: paste sb_upgrade.fkp @0,0 ghosts strict
   wire @255,72 small-electric-pole @257,73 small-electric-pole copper
   wire @257,73 small-electric-pole @261,73 small-electric-pole copper
@@ -1837,10 +1955,6 @@ from steady50_ninety
   request @109,120 requester-chest advanced-circuit=20
 ]
 # Purple packs unlock express belts. Stack production also needs Gleba imports.
-[
-  when research production-science-pack and research lubricant
-  research logistics-3
-]
 [
   when research bulk-inserter and research carbon-fiber and research production-science-pack and research utility-science-pack
   research stack-inserter
@@ -1997,6 +2111,18 @@ from steady50_ninety
 [
   at 112m05s
   game --file kw_range.lua
+  # Empty the blocked return furnaces while the permanent outlets go in.
+  carry steel-plate 72 out @-24,59
+  carry iron-plate 100 out @7,66
+  carry iron-plate 96 out @5,66
+  carry iron-plate 40 out @3,66
+  # Feed both circuit lines. Recover the surplus above a full relay's gears,
+  # eight fast-arm crafts and one underground pipe batch.
+  carry iron-plate 60 in @12,31
+  carry iron-plate 45 in @-8,40
+  carry iron-gear-wheel 24 out @0,2 --inventory crafter_input
+  carry electronic-circuit 16 out @-14,46 --inventory crafter_input
+  carry pipe 20 out @-10,12 --inventory crafter_input
   # Use the full western iron buffers to keep starter arms moving.
   carry iron-plate 94 out @-42,53
   carry iron-plate 94 out @-44,53
@@ -2018,6 +2144,11 @@ from steady50_ninety
   upgrade @12,33 inserter fast-inserter
   game --file kw_mall_watch.lua
   at 116m45s
+  carry steel-plate 20 out @-24,59
+  carry iron-plate 80 out @5,66
+  carry iron-plate 80 out @7,66
+  carry iron-plate 36 in @12,31
+  carry iron-plate 36 in @-8,40
   # The western iron and northern copper buffers cover the first shop cycles
   # while the feeder belts fill. Supply the local component makers first.
   carry iron-plate 32 out @-42,53
@@ -2092,7 +2223,9 @@ from steady50_ninety
   wire @15,65 medium-electric-pole @20,65 small-electric-pole copper
   # Export plates to the starter when the mine is running. This arm
   # leaves the main belt intact throughout construction of the return.
-  when built minePort and done mill and done shop
+]
+[
+  when done steelrow and done shopGrid
   backhaul: paste kw_iron_return.fkp @0,0 ghosts strict
 ]
 [
@@ -2103,47 +2236,39 @@ from steady50_ninety
   game --file kw_mall_watch.lua
   read -80,-55,371,200
 ]
-# Beyond the starter. Trigger research stays tied to the corresponding game event.
-[
-  when research railway and research low-density-structure
-  research production-science-pack utility-science-pack solar-energy flammables
-]
+# The queue is empty after bulk inserters. Keep purple and yellow consumers
+# behind the first silo. Do not let a purple-only unlock stall a trigger.
 [
   when research bulk-inserter
-  research research-speed-1 research-speed-2
+  research research-speed-1 research-speed-2 research-speed-3 production-science-pack utility-science-pack flammables
+  when research research-speed-2
+  research rocket-fuel rocket-silo
+  when research production-science-pack
+  research solar-energy repair-pack
 ]
 [
-  when research utility-science-pack
-  research research-speed-3 rocket-fuel
-]
-[
-  when research flammables
-  research rocket-silo
-]
-[
-  when research rocket-silo
-  research automation-3
-]
-[
-  when research uranium-processing
+  when research rocket-silo and research uranium-processing
   research nuclear-power
+]
+[
+  when research space-science-pack
+  research space-platform-thruster logistic-system planet-discovery-vulcanus
+]
+[
+  when research planet-discovery-vulcanus and made production-science-pack >= 850
+  research logistics-3 automation-3
 ]
 [
   when research nuclear-power and made production-science-pack >= 50
   research nuclear-fuel-reprocessing
 ]
 [
-  when made utility-science-pack >= 150
+  when research rocket-silo and made utility-science-pack >= 150
   research worker-robots-speed-3
-]
-[
-  when research space-science-pack
-  research space-platform-thruster planet-discovery-vulcanus logistic-system
 ]
 # Build shared access, then commission the two science lines independently.
 [
   when done blueBay and done bluePort
-  at 124m01s
   school: paste kw_academy.fkp @0,0 ghosts strict
   wire @228,100 small-electric-pole @228,105 small-electric-pole copper
 ]
@@ -2203,7 +2328,6 @@ from steady50_ninety
 ]
 [
   when done midHall
-  at 124m01s
   eastClaim: paste kw_ridgeway.fkp @0,0 ghosts strict
   wire @348,125 small-electric-pole @354,125 small-electric-pole copper
 ]
@@ -2212,12 +2336,12 @@ from steady50_ninety
   uranium: paste kw_leach_mine.fkp @0,0 ghosts strict
 ]
 [
-  when done eastClaim and done batteryLine and done processors and research fluid-handling
+  when done eastClaim and done batteryLine and done chipAcid and research fluid-handling
   uraniumAcid: paste kw_leach_line.fkp @0,0 ghosts strict
 ]
 [
   # The pump press has an open engine inlet on the far side of the mall.
-  when built midFluidHandling and have engine-unit >= 1 and have steel-plate >= 1 and have pipe >= 1
+  when built midFluidHandling
   carry engine-unit 1 in @364,176
   carry steel-plate 1 in @364,176
   carry pipe 1 in @364,176
@@ -2463,13 +2587,13 @@ from steady50_ninety
 [
   # Charge the yard before releasing the big eastern construction orders.
   when done secondMill and done south
-  yard: paste kw_yard.fkp @0,0 ghosts strict
+  yard: paste kw_stores_yard.fkp @0,0 ghosts strict
   wire @162,67 small-electric-pole @162,61 small-electric-pole copper
 ]
 # Give the reactor, turbine bank and chemical district their own pipe supply.
 [
   at 100m
-  pipeShop: paste kw_pipebench.fkp @0,0 ghosts strict
+  pipeShop: paste kw_stores_pipes.fkp @0,0 ghosts strict
   wire @-14,15 small-electric-pole @-12,14 small-electric-pole copper
   wire @-12,14 small-electric-pole @-9,14 small-electric-pole copper
 ]
@@ -2491,7 +2615,8 @@ from steady50_ninety
   wire @-56,56 small-electric-pole @-54,51 small-electric-pole copper
 ]
 [
-  at 97m30s
+  # Claim the shared pipe, engine, boiler and furnace store after the quarry.
+  at 94m20s
   pipePress: paste kw_steamfeed_press.fkp @0,0 ghosts strict
   wire @-24,-16 small-electric-pole @-29,-16 small-electric-pole copper
 ]
@@ -2518,7 +2643,7 @@ from steady50_ninety
 ]
 [
   when done gold and done alloy and free requester-chest >= 1
-  when built facultyDesk or research logistic-system
+  when research logistic-system and free requester-chest >= 1
   alloyReturn: paste kw_alloy_return.fkp @0,0 ghosts strict
   when built alloyReturn
   request @239,122 requester-chest low-density-structure=120
@@ -2578,7 +2703,7 @@ from steady50_ninety
   # The first two rows keep their old red feed. This second bank
   # supplies network stock and lets the blue packs draw more freely.
   at 103m
-  portChips: paste kw_sprint_red.fkp @0,0 ghosts strict
+  portChips: paste kw_stores_red.fkp @0,0 ghosts strict
   wire @37,-29 small-electric-pole @40,-29 small-electric-pole copper
   wire @36,-19 small-electric-pole @40,-21 small-electric-pole copper
 ]
@@ -2720,7 +2845,7 @@ from steady50_ninety
 [
   # The first bus branch serves science while the long line is built.
   when done frontMill and done launchSpine
-  metalway: paste kw_metalway.fkp @0,0 ghosts strict
+  metalway: paste kw_flightpath_metal.fkp @0,0 ghosts strict
 ]
 [
   at 101m
@@ -2733,7 +2858,12 @@ from steady50_ninety
   wire @27,56 medium-electric-pole @24,59 small-electric-pole copper
 ]
 [
-  when done robotBoards
+  when done starterReach
+  at 93m
+  # Reserve circuit production for the swarm at the old plate crossing.
+  robotBoards: paste kw_crate_green.fkp @0,0 ghosts strict
+  wire @-4,38 medium-electric-pole @-10,38 small-electric-pole copper
+  wire @-10,38 small-electric-pole @-9,42 small-electric-pole copper
   wireAssist: paste kw_crate_wire.fkp @0,0 ghosts strict
 ]
 [
@@ -2753,17 +2883,93 @@ from steady50_ninety
   carry iron-plate 80 out @-46,53
   carry iron-plate 72 in @24,32
 ]
+# Launch services. Existing rows and relays provide power and construction.
+[
+  when done midHall and done eastClaim
+  dockBins: paste kw_flightpath_docks.fkp @0,0 ghosts strict
+  wire @360,125 small-electric-pole @360,119 small-electric-pole copper
+]
+[
+  when done plateFeeds
+  dockWire: paste kw_flightpath_wire.fkp @0,0 ghosts strict
+  wire @295,191 small-electric-pole @298,193 small-electric-pole copper
+]
+[
+  when done school and done extraRed and done secondOre
+  dockOre: paste kw_flightpath_stock.fkp @0,0 ghosts strict
+  wire @249,0 small-electric-pole @246,0 small-electric-pole copper
+  wire @228,105 small-electric-pole @226,108 small-electric-pole copper
+]
+[
+  when done midHall and research concrete
+  dockPaving: paste kw_flightpath_paving.fkp @0,0 ghosts strict
+  wire @273,108 small-electric-pole @276,108 small-electric-pole copper
+]
+[
+  when done plateFeeds
+  dockRamp: paste kw_flightpath_ramp.fkp @0,0 ghosts strict
+]
+[
+  when done header and done shore and research advanced-oil-processing
+  dockRefining: paste kw_flightpath_refine.fkp @0,0 ghosts strict
+  wire @171,146 small-electric-pole @169,145 small-electric-pole copper
+  wire @171,152 small-electric-pole @174,151 small-electric-pole copper
+]
+[
+  when done sulfurDrop and done shore and done midHall
+  dockHoses: paste kw_flightpath_hoses.fkp @0,0 ghosts strict
+]
+# The four feed bins are ordinary steel chests. Construction robots can make
+# these finite deliveries before requester chests become craftable.
+[
+  when built dockBins and done processors
+  carry processing-unit 200 in @359,103
+  carry electric-engine-unit 200 in @359,105
+  carry pipe 100 in @359,108
+]
+[
+  when built dockBins and done structures
+  carry low-density-structure 240 in @359,111
+]
+[
+  # First access to the mixed belt goes to the silo. Reserve smaller bills
+  # separately so that a second silo cannot take the last boards.
+  when built midRocketSilo
+  carry processing-unit 20 in @310,108
+  carry processing-unit 10 in @316,108
+  when made space-platform-foundation >= 40
+  carry space-platform-foundation 40 in @310,108
+  when made space-platform-starter-pack >= 1
+  decon 308,108,308,108
+]
+[
+  when built midSpacePlatform
+  carry processing-unit 15 in @328,108
+  carry electric-engine-unit 24 in @328,108
+  carry electric-engine-unit 30 in @334,108
+]
+[
+  when built midSpacePlatformThruster
+  carry processing-unit 10 in @340,108
+  carry electric-engine-unit 5 in @340,108
+]
+[
+  when built dockBins and made rocket-silo >= 1
+  carry electric-engine-unit 200 in @359,105
+  carry processing-unit 200 in @359,103
+  carry pipe 100 in @359,108
+]
 # Automatic silo resupply, orbital lab, gun deck and flight to Vulcanus.
 # The first silo can work while the second silo and landing pad are under construction.
 [
-  when done launchPads and done processors and done propellant and done alloy and stands rocket-silo
+  when done launchPads and done processors and done propellant and done alloy
   rocketFeed: paste kw_cargo_ground.fkp @0,0 ghosts strict
   wire @303,82 small-electric-pole @303,80 small-electric-pole copper
   wire @295,95 small-electric-pole @293,96 small-electric-pole copper
   wire @297,-34 small-electric-pole @300,-35 small-electric-pole copper
 ]
 [
-  when research rocket-silo and stands rocket-silo and have space-platform-starter-pack >= 1
+  when research rocket-silo
   firstShip: game --file platform.lua create name=Kilnway planet=nauvis
 ]
 [
@@ -2798,13 +3004,13 @@ from steady50_ninety
 on intakeFilters repeat 30s when research space-science-pack do game --file kw_cargo.lua filters
 # Raise the gun wings and pack spares while discovery is in progress.
 [
-  when research space-platform-thruster
+  when research space-science-pack
   hull: paste kw_cargo_guard.fkp @0,0 ghosts strict on platform-1
   game --file kw_cargo.lua stores
 ]
-# Keep the white line until the last queued white technology has its packs.
+# Refit as soon as Vulcanus is discovered. Logistics is already funded.
 [
-  when research planet-discovery-vulcanus and built orbitScience and (research logistic-system or have space-science-pack >= 500)
+  when research planet-discovery-vulcanus and built orbitScience
   stripDeck: decon -6,4,4,23 on platform-1
   stripReturn: decon -6,2,-5,3 on platform-1
   when built stripDeck and built stripReturn
@@ -2969,7 +3175,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 [
   when done westFuel
-  at 100m10s
+  at 108m
   westRelay: paste kw_westmill_port.fkp @0,0 ghosts strict
   wire @-60,56 small-electric-pole @-65,56 small-electric-pole copper
 ]
@@ -2994,7 +3200,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 [
   when done westRelay
-  westBins: paste kw_westmill_bins.fkp @0,0 ghosts strict
+  westBins: paste kw_stores_west.fkp @0,0 ghosts strict
   wire @-71,56 small-electric-pole @-71,61 small-electric-pole copper
 ]
 [
@@ -3009,6 +3215,8 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   upgrade @-72,61 inserter fast-inserter
   upgrade @-69,59 inserter fast-inserter
   upgrade @-69,61 inserter fast-inserter
+  upgrade @-71,58 inserter fast-inserter
+  upgrade @-71,62 inserter fast-inserter
 ]
 # East engine line. Extend it before electric engines and yellow begin drawing.
 [
@@ -3067,7 +3275,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 [
   when done steamShop
-  spareOvens: paste kw_relayworks_stock.fkp @0,0 ghosts strict
+  spareOvens: paste kw_stores_ovens.fkp @0,0 ghosts strict
   when done spareOvens
   carry stone 50 in @-38,-17
   at +100s
@@ -3152,11 +3360,6 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   drillMetal: paste kw_rivet.fkp @0,0 ghosts strict
 ]
 [
-  when done drillMetal and free fast-inserter >= 2
-  upgrade @8,56 inserter fast-inserter
-  upgrade @9,56 inserter fast-inserter
-]
-[
   when done drillMetal and free fast-inserter >= 3
   upgrade @14,38 inserter fast-inserter
   upgrade @23,34 inserter fast-inserter
@@ -3191,6 +3394,61 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   facultyDesk: paste kw_supplement_desk.fkp @0,0 ghosts strict
   when built facultyDesk
   request @128,155 requester-chest chemical-science-pack=64 military-science-pack=8 production-science-pack=40 utility-science-pack=40 space-science-pack=48
+]
+[
+  when done swarmWing and research logistic-robotics
+  courier: paste kw_airlift.fkp @0,0 ghosts strict
+  when built courier
+  carry advanced-circuit 24 in @-28,1 --slot 0
+]
+on courierRed repeat 45s when built courier and robots logistic < 320 and free advanced-circuit >= 24 do carry advanced-circuit 24 in @-28,1 --slot 0
+on releaseHaulers repeat 30s when robots logistic < 500 and free logistic-robot >= 10 do carry logistic-robot 10 in @-14,-23
+on releaseBuilders repeat 30s when robots construction < 800 and free construction-robot >= 10 do carry construction-robot 10 in @-14,-23
+# Interior coverage. Let the outer loop claim the first available ports.
+[
+  when built rimHollow3 and free roboport >= 2 and free small-electric-pole >= 7
+  inlandGlen: paste kw_rim_spurglen.fkp @0,0 ghosts strict
+  wire @-153,-89 small-electric-pole @-158,-89 small-electric-pole copper
+]
+[
+  when built rimHollow3 and free roboport >= 4 and free small-electric-pole >= 18
+  inlandInlet: paste kw_rim_spurinlet.fkp @0,0 ghosts strict
+  wire @-153,-89 small-electric-pole @-146,-89 small-electric-pole copper
+]
+[
+  when built rimRidge3 and free roboport >= 6 and free small-electric-pole >= 39
+  inlandValley: paste kw_rim_spurvalley.fkp @0,0 ghosts strict
+  wire @123,-282 small-electric-pole @123,-275 small-electric-pole copper
+]
+[
+  when built rimRidge3 and free roboport >= 5 and free small-electric-pole >= 31
+  inlandPass: paste kw_rim_spurpass.fkp @0,0 ghosts strict
+  wire @172,-282 small-electric-pole @172,-275 small-electric-pole copper
+]
+[
+  when built rimWest5 and free roboport >= 7 and free small-electric-pole >= 47
+  inlandMeadow: paste kw_rim_spurmeadow.fkp @0,0 ghosts strict
+  wire @-267,120 small-electric-pole @-260,120 small-electric-pole copper
+]
+[
+  when built rimEast3 and free roboport >= 6 and free small-electric-pole >= 40
+  inlandPlain: paste kw_rim_spurplain.fkp @0,0 ghosts strict
+  wire @564,-55 small-electric-pole @559,-50 small-electric-pole copper
+]
+[
+  when built rimSouth5 and free roboport >= 4 and free small-electric-pole >= 23
+  inlandMarsh: paste kw_rim_spurmarsh.fkp @0,0 ghosts strict
+  wire @415,243 small-electric-pole @415,236 small-electric-pole copper
+]
+[
+  when built rimEast7 and free roboport >= 2 and free small-electric-pole >= 8
+  inlandCape: paste kw_rim_spurcape.fkp @0,0 ghosts strict
+  wire @571,188 small-electric-pole @566,184 small-electric-pole copper
+]
+[
+  when built rimQuarry3 and free roboport >= 4 and free small-electric-pole >= 20
+  inlandCrest: paste kw_rim_spurcrest.fkp @0,0 ghosts strict
+  wire @-170,-282 small-electric-pole @-166,-276 small-electric-pole copper
 ]
 # Four connected mine rows. Each section draws from the same logistic network.
 [
@@ -3459,5 +3717,50 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   wire @-153,-40 small-electric-pole @-153,-47 small-electric-pole copper
 ]
 on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua
+
+[
+  when done steelrow
+  bins: paste sb_ironbin.fkp @0,0 ghosts strict
+  wire @94,56 small-electric-pole @97,58 small-electric-pole copper
+  extraBin: paste kw_stores_post.fkp @87,-8 ghosts strict
+  wire @94,56 small-electric-pole @96,57 small-electric-pole copper
+  when built bins and built extraBin
+  upgrade @96,59 inserter fast-inserter
+]
+# Extra 16 ovens for the eastern starter row, from the steam shop.
+[
+  when done spareOvens
+  at 116m30s
+  carry stone 40 in @-38,-17
+  at 118m30s
+  carry stone 40 in @-38,-17
+]
+# Commission from the head down. Upgrade each pair in place.
+[
+  when built mill and research advanced-material-processing
+  millTail: paste kw_firstmill_back.fkp @0,0 ghosts strict
+  when made steel-furnace >= 36
+  when free steel-furnace >= 2
+  upgrade @88,35 stone-furnace steel-furnace
+  upgrade @93,35 stone-furnace steel-furnace
+  when free steel-furnace >= 2
+  upgrade @88,37 stone-furnace steel-furnace
+  upgrade @93,37 stone-furnace steel-furnace
+  when free steel-furnace >= 2
+  upgrade @88,39 stone-furnace steel-furnace
+  upgrade @93,39 stone-furnace steel-furnace
+  when free steel-furnace >= 2
+  upgrade @88,41 stone-furnace steel-furnace
+  upgrade @93,41 stone-furnace steel-furnace
+  when free steel-furnace >= 2
+  upgrade @88,43 stone-furnace steel-furnace
+  upgrade @93,43 stone-furnace steel-furnace
+  when free steel-furnace >= 2
+  upgrade @88,45 stone-furnace steel-furnace
+  upgrade @93,45 stone-furnace steel-furnace
+  when free steel-furnace >= 2
+  upgrade @88,47 stone-furnace steel-furnace
+  upgrade @93,47 stone-furnace steel-furnace
+]
 )
 end 240m

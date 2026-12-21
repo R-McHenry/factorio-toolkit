@@ -1,0 +1,32 @@
+fkp 3 kw_firstmill_back
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 86,49 W
+e parts/2 inserter 89,49 W
+e parts/3 inserter 94,49 E
+e parts/4 inserter 91,49 E
+e parts/5 steel-furnace 88,49
+e parts/6 steel-furnace 93,49
+e parts/7 inserter 86,51 W
+e parts/8 inserter 89,51 W
+e parts/9 inserter 94,51 E
+e parts/10 inserter 91,51 E
+e parts/11 steel-furnace 88,51
+e parts/12 steel-furnace 93,51
+e parts/13 inserter 86,53 W
+e parts/14 inserter 89,53 W
+e parts/15 inserter 94,53 E
+e parts/16 inserter 91,53 E
+e parts/17 steel-furnace 88,53
+e parts/18 steel-furnace 93,53
+e parts/19 inserter 86,55 W
+e parts/20 inserter 89,55 W
+e parts/21 inserter 94,55 E
+e parts/22 inserter 91,55 E
+e parts/23 steel-furnace 88,55
+e parts/24 steel-furnace 93,55
+e parts/25 inserter 86,57 W
+e parts/26 inserter 89,57 W
+e parts/27 inserter 94,57 E
+e parts/28 inserter 91,57 E
+e parts/29 steel-furnace 88,57
+e parts/30 steel-furnace 93,57

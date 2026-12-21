@@ -27,11 +27,6 @@ def orders():
   drillMetal: paste kw_rivet.fkp @0,0 ghosts strict
 ]
 [
-  when done drillMetal and free fast-inserter >= 2
-  upgrade @8,56 inserter fast-inserter
-  upgrade @9,56 inserter fast-inserter
-]
-[
   when done drillMetal and free fast-inserter >= 3
   upgrade @14,38 inserter fast-inserter
   upgrade @23,34 inserter fast-inserter
@@ -43,7 +38,8 @@ def check():
     cells,_=existing()
     l=read_layout('kw_rivet.fkp')
     d={l.xy(e):(e.name,l.dir(e) or 0)for e in l.entities.values()}
-    assert all(cells[q]=='transport-belt' for q in ((8,57),(9,57),(14,37),(29,39)))
+    assert all(cells[q]=='transport-belt' for q in ((9,56),(9,57),(14,37),(29,39)))
+    assert cells[8,57]==cells[8,56]=='splitter'
     assert cells[12,38]==cells[28,38]=='medium-electric-pole'
     assert d[14,38]==('inserter',0)
     assert all(d[x,38]==('underground-belt',4) for x in (17,22,23,26))

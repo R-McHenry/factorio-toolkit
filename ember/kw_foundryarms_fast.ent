@@ -1,0 +1,7 @@
+assembling-machine-1 -14,46 recipe=fast-inserter
+inserter -12,46 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"fast-inserter","type":"item"}}'
+inserter -14,44 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"fast-inserter","type":"item"}}'
+transport-belt -14,43 E
+transport-belt -13,43 E
+transport-belt -12,43 E
+small-electric-pole -13,44

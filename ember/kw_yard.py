@@ -106,7 +106,9 @@ def check():
     plan = Path('kilnway.plan').read_text()
     old = cells(cat,read_layout('sb_second.fkp'))
     mill = cells(cat,read_layout(MILL+'.fkp'))
-    yard = read_layout(SHOP+'.fkp')
+    from kw_stores import alias
+    active=alias(SHOP,plan)
+    yard = read_layout(active+'.fkp')
     grid = cells(cat,yard)
     assert old.pop((157,59))[:2]==(BELT,4)
     tee = {q:mill.pop(q) for q in ((157,58),(157,59))}
@@ -121,7 +123,7 @@ def check():
     assert not grid.keys() & (mill.keys()|tee.keys())
     installed = {}
     for stem,a,b in set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',plan)):
-        if stem in ('sb_second',MILL,SHOP):continue
+        if stem in ('sb_second',MILL,active):continue
         l = read_layout(stem+'.fkp')
         for e in l.entities.values():
             for i,j in l.cells(cat,e):
@@ -170,7 +172,7 @@ def check():
         else:
             assert n2==A
             inputs[a2['recipe']][item]+=1
-    assert totals=={UG:1,SPLIT:1,BELT:3}
+    assert totals=={UG:1,SPLIT:1,BELT:(3 if active==SHOP else 2)}
     for product in (BELT,GEAR,UG,SPLIT):
         assert set(inputs[product])=={i['name'] for i in cat.recipe(product)['ingredients']}
     assert inputs[GEAR][IRON]==4 and inputs[BELT][GEAR]==2
@@ -190,3 +192,5 @@ if __name__=='__main__':
     if '--build' in sys.argv:build()
     if '--plan' in sys.argv:print(orders())
     else:check()
+
+# Shared stores

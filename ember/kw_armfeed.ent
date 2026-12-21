@@ -1,6 +1,4 @@
-inserter 8,56 S
-inserter 9,56 S
-transport-belt 8,55 E
+splitter 8,57 E
 transport-belt 9,39 N
 transport-belt 9,40 N
 transport-belt 9,41 N
@@ -18,6 +16,7 @@ transport-belt 9,52 N
 transport-belt 9,53 N
 transport-belt 9,54 N
 transport-belt 9,55 N
+transport-belt 9,56 N
 transport-belt 9,38 E
 transport-belt 10,38 E
 transport-belt 11,38 N

@@ -19,6 +19,9 @@ Work from C:/fk/ember with PYTHONPATH=C:/fk. The Python builders create FK sourc
 ```powershell
 python -B -m fk sim play kilnway.plan --check
 python -B kw_check.py
+python -B kw_stores_checks.py
+python -B kw_flightpath_check.py
+python -B kw_approach_test.py
 python -B kw_scholar_check.py
 python -B kw_supplement_check.py
 python -B kw_rim_test.py
@@ -38,8 +41,11 @@ The runner preserves FK's exit status. Compare the recorded tick against the req
 
 ## Reading the field
 
-1. Read the production differences over the window and the installed count at both ends. Check the main grid's `met` ratio and the number of idle builders.
-2. Match ghost debt to the producers and to the inputs in the nearest full site read. Trace the first empty belt or disconnected pipe upstream. Apply that fix where the shortage begins.
-3. Pair the fix with additional consumers, territory and supply. Check the changed modules together and commit the plan, generators, compiled layouts and concise observations locally.
+Use **View** in the [atlas](Kilnway-atlas.html) to compare the construction plan with five timestamped surveys from `kw_fortress116`. Mint marks standing equipment and amber marks ghosts. Dim shapes have no confirmation in that survey.
+
+1. Run `python -B kw_window.py RECORD --fronts` for the latest complete survey of each construction order. Each row compares standing buildings with the exact items ordered in that replay. A partial map read never replaces a larger survey. Check the timestamps before comparing distant sites.
+2. Read the production differences over the window and the installed count at both ends. Check the main grid's `met` ratio and the number of idle builders.
+3. Match ghost debt to the producers and to the inputs in the nearest full site read. Trace the first empty belt or disconnected pipe upstream. Apply that fix where the shortage begins.
+4. Pair the fix with additional consumers, territory and supply. Check the changed modules together and commit the plan, generators, compiled layouts and concise observations locally.
 
 The earlier opening plans through kilnway_o are preserved at `a2cd3d6`. The earlier field record with three pack machines per colour is reproducible from `3a4d285`. The current design uses twelve per colour. Use the current generators for capacity decisions.

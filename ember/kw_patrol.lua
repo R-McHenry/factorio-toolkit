@@ -33,8 +33,8 @@ for _,e in pairs(s.find_entities_filtered{force="enemy",type={"unit-spawner","tu
     else
       local row=e.type=="turret" and out.worms or out.nests
       row[#row+1]={math.floor(p.x),math.floor(p.y)}
-      targets[#targets+1]=e
     end
+    targets[#targets+1]=e
   end
 end
 out.closed=out.missing==0 and #out.nests+#out.worms+out.units==0
@@ -42,18 +42,21 @@ local function finish() rcon.print(helpers.table_to_json(out)) end
 if #targets==0 or not f.technologies["land-mine"].researched then return finish() end
 if s.count_entities_filtered{ghost_name="land-mine",force=f,limit=11}>10 then return finish() end
 -- Dispatch one 50-bot strike on an expansion or a surviving nest. Require
--- observed construction reach, the physical mine stock and all 50 idle bots.
+-- observed construction reach, the physical mine stock and an idle bot per mine.
+-- Mop up stragglers only after higher priority reachable targets.
+local priority={["unit-spawner"]=1,turret=2,unit=3}
 table.sort(targets,function(a,b)
-  if a.type~=b.type then return a.type=="unit-spawner" end
+  if a.type~=b.type then return priority[a.type]<priority[b.type] end
   return key(a.position)<key(b.position)
 end)
 local ports=s.find_entities_filtered{force=f,type="roboport"}
 for _,target in ipairs(targets) do
   local t=target.position
+  local count=target.type=="unit" and 12 or 50
   for _,port in pairs(ports) do
     local c=port.logistic_cell
     local net=c and c.transmitting and c.logistic_network
-    if net and net.available_construction_robots>=50 and net.get_item_count("land-mine")>=50 and
+    if net and net.available_construction_robots>=count and net.get_item_count("land-mine")>=count and
        math.abs(port.position.x-t.x)<c.construction_radius+2 and math.abs(port.position.y-t.y)<c.construction_radius+2 then
       local spots={}
       for dx=-10,10 do for dy=-10,10 do
@@ -64,12 +67,13 @@ for _,target in ipairs(targets) do
           spots[#spots+1]={p=pos,r=dx*dx+dy*dy}
         end
       end end
-      if #spots>=50 then
+      if #spots>=count then
         table.sort(spots,function(a,b) if a.r==b.r then return key(a.p)<key(b.p) end return a.r<b.r end)
-        for i=1,50 do
+        for i=1,count do
           local g=s.create_entity{name="entity-ghost",inner_name="land-mine",position=spots[i].p,force=f,expires=false}
           if g then out.volley=out.volley+1 end
         end
+        out.kind=target.type
         out.target={t.x,t.y}
         return finish()
       end

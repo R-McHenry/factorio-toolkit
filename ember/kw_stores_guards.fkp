@@ -1,0 +1,10 @@
+fkp 3 kw_stores_guards
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt -14,3 E
+e parts/2 storage-chest -10,4
+e parts/3 storage-chest -9,3
+e parts/collector_0 inserter -14,4 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"gun-turret","type":"item"}}'
+e parts/collector_2 transport-belt -13,3 E
+e parts/collector_3 transport-belt -12,3 E
+e parts/collector_4 transport-belt -11,3 E
+e parts/collector_5 inserter -10,3 W

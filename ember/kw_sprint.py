@@ -175,7 +175,9 @@ def orders():
 
 def check(replay='kw_foundry155'):
     cat=Catalog.load()
-    own=(FE,CU,PATH,RED,SPOOLS,TRANSFER)
+    from kw_stores import alias
+    red=alias(RED,Path('kilnway.plan').read_text())
+    own=(FE,CU,PATH,red,SPOOLS,TRANSFER)
     starter=read_reading('kilnway123.json').layout
     core={q:(e.name,starter.dir(e) or 0) for e in starter.entities.values() for q in starter.cells(cat,e)}
     # Compare the new placements with the active surface, all planned
@@ -259,8 +261,16 @@ def check(replay='kw_foundry155'):
         dx,dy=STEP[d]
         a=2 if n==LONG else 1
         src,dst=(x+a*dx,y+a*dy),(x-a*dx,y-a*dy)
+        if red!=RED and p==(51,-19):
+            assert src==(52,-19) and cell[dst][0]=='storage-chest'
+            assert all(cell[x,-19][:2]==(BELT,12) for x in range(52,59))
+            continue
         item=items[src] if src in items else cell[src][2]['recipe']
-        if cell[dst][0]=='storage-chest':
+        if red!=RED and dst in ((39,-19),(47,-19),(58,-19)):
+            assert item==AC and json.loads(attrs['logistic_condition'])['first_signal']['name']==AC
+            assert cell[dst][:2]==(BELT,12 if dst[0]==58 else 8)
+            outputs.add(cell[src][3])
+        elif cell[dst][0]=='storage-chest':
             assert item==AC and -25<=x-54<25 and -25<=y<25
             assert json.loads(attrs['logistic_condition'])['first_signal']['name']==item
             outputs.add(cell[src][3])
@@ -299,3 +309,5 @@ if __name__=='__main__':
     if '--build' in sys.argv:build()
     if '--plan' in sys.argv:print(orders())
     else:check()
+
+# Shared stores

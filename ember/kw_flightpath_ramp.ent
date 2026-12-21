@@ -1,0 +1,104 @@
+transport-belt 269,113 S
+transport-belt 269,114 S
+transport-belt 270,114 S
+transport-belt 304,183 W
+transport-belt 305,183 W
+transport-belt 304,184 W
+transport-belt 305,184 W
+underground-belt 269,115 S ug=in
+underground-belt 269,120 S ug=out
+underground-belt 269,121 S ug=in
+underground-belt 269,126 S ug=out
+underground-belt 269,127 S ug=in
+underground-belt 269,132 S ug=out
+transport-belt 269,133 E
+underground-belt 270,133 E ug=in
+underground-belt 275,133 E ug=out
+transport-belt 276,133 E
+transport-belt 277,133 E
+underground-belt 278,133 E ug=in
+underground-belt 283,133 E ug=out
+underground-belt 284,133 E ug=in
+underground-belt 289,133 E ug=out
+transport-belt 290,133 E
+transport-belt 291,133 S
+underground-belt 291,134 S ug=in
+underground-belt 291,139 S ug=out
+underground-belt 291,140 S ug=in
+underground-belt 291,145 S ug=out
+underground-belt 291,146 S ug=in
+underground-belt 291,151 S ug=out
+underground-belt 291,152 S ug=in
+underground-belt 291,157 S ug=out
+underground-belt 291,158 S ug=in
+underground-belt 291,163 S ug=out
+underground-belt 291,164 S ug=in
+underground-belt 291,169 S ug=out
+underground-belt 291,170 S ug=in
+underground-belt 291,175 S ug=out
+transport-belt 291,176 S
+transport-belt 291,177 S
+transport-belt 291,178 S
+transport-belt 291,179 S
+transport-belt 291,180 S
+transport-belt 291,181 E
+underground-belt 292,181 E ug=in
+underground-belt 296,181 E ug=out
+underground-belt 297,181 E ug=in
+underground-belt 302,181 E ug=out
+transport-belt 303,181 E
+transport-belt 304,181 E
+transport-belt 305,181 E
+transport-belt 306,181 S
+transport-belt 306,182 S
+transport-belt 306,183 W
+underground-belt 270,115 S ug=in
+underground-belt 270,120 S ug=out
+underground-belt 270,121 S ug=in
+underground-belt 270,126 S ug=out
+transport-belt 270,127 S
+transport-belt 270,128 S
+underground-belt 270,129 S ug=in
+underground-belt 270,134 S ug=out
+underground-belt 270,135 S ug=in
+underground-belt 270,140 S ug=out
+underground-belt 270,141 S ug=in
+underground-belt 270,146 S ug=out
+transport-belt 270,147 S
+underground-belt 270,148 S ug=in
+underground-belt 270,153 S ug=out
+underground-belt 270,154 S ug=in
+underground-belt 270,159 S ug=out
+underground-belt 270,160 S ug=in
+underground-belt 270,165 S ug=out
+underground-belt 270,166 S ug=in
+underground-belt 270,171 S ug=out
+transport-belt 270,172 S
+transport-belt 270,173 S
+transport-belt 270,174 S
+transport-belt 270,175 E
+transport-belt 271,175 E
+transport-belt 272,175 E
+transport-belt 273,175 E
+underground-belt 274,175 E ug=in
+underground-belt 279,175 E ug=out
+underground-belt 280,175 E ug=in
+underground-belt 284,175 E ug=out
+underground-belt 285,175 E ug=in
+underground-belt 288,175 E ug=out
+underground-belt 289,175 E ug=in
+underground-belt 292,175 E ug=out
+underground-belt 293,175 E ug=in
+underground-belt 296,175 E ug=out
+underground-belt 297,175 E ug=in
+underground-belt 301,175 E ug=out
+underground-belt 302,175 E ug=in
+underground-belt 307,175 E ug=out
+transport-belt 308,175 S
+underground-belt 308,176 S ug=in
+underground-belt 308,181 S ug=out
+transport-belt 308,182 S
+transport-belt 308,183 S
+transport-belt 308,184 W
+transport-belt 307,184 W
+transport-belt 306,184 W

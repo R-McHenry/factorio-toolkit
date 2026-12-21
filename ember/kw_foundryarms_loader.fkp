@@ -1,0 +1,3 @@
+fkp 3 kw_foundryarms_loader
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter -22,3 filters='[{"index":1,"name":"construction-robot"}]' use_filters=true

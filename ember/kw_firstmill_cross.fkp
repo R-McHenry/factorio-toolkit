@@ -1,0 +1,4 @@
+fkp 3 kw_firstmill_cross
+inst parts literal origin 0,0 rot 0
+e parts/1 roboport 248,-23
+e parts/2 small-electric-pole 248,-21

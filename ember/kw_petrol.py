@@ -131,7 +131,9 @@ def check():
     assert {(x,104) for x in range(116,141,6)} <= crude&gas
     assert {(98,96),(102,96),(106,96),(213,50)}<=gas
     assert (146,104) in crude and (146,104) in reach((116,104),'petroleum-gas')
-    print('All seven pumpjacks reach all six refineries. Five feed sulfur and plastic without the tank.')
+    if 'kw_flightpath_refine.fkp' in plan_text:
+        assert {(x,154) for x in (175,182,189)}<=crude&gas
+    print('Seven pumpjacks feed the refinery header. Petroleum reaches sulfur and plastic without the tank.')
 
     # Mounting reach and pole overlap for the actual distant well sites.
     linked={(8,8)}
@@ -169,7 +171,7 @@ def check():
         for i in (x-1,x+1):
             assert (i,100) in plastic and arms[i,98]==('long-handed-inserter',0)
     walk((210,51),(212,53))
-    assert arms[211,51]==('inserter',4) and occupied[212,51]=='kw_sour'
+    assert arms[211,51]==('inserter',4) and occupied[212,51] in ('kw_sour','kw_flightpath_sour')
     for x,y in plastic:
         if (x,y) in ((107,100),(209,51)):continue
         k=belts[x,y][0]

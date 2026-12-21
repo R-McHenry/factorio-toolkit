@@ -88,7 +88,7 @@ def check():
                 ports.add((x+int(a),y+int(b)))
             if e.name == 'small-electric-pole':
                 poles.add((x+int(a),y+int(b)))
-    reach = {(78,41)}
+    reach = {(98,40)}
     for _ in ports:
         reach |= {p for p in ports if any(max(abs(p[i]-q[i]) for i in (0,1)) <= 50 for q in reach)}
     l = read_layout('kw_ore2.fkp')

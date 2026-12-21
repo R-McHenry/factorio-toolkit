@@ -1,0 +1,27 @@
+fkp 3 kw_stores_west
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt -76,60 E
+e parts/2 transport-belt -75,60 E
+e parts/3 transport-belt -74,60 E
+e parts/4 transport-belt -73,60 E
+e parts/5 transport-belt -72,60 E
+e parts/6 transport-belt -71,60 E
+e parts/7 transport-belt -70,60 E
+e parts/8 transport-belt -69,60 E
+e parts/9 transport-belt -68,60 E
+e parts/10 transport-belt -67,60 E
+e parts/11 transport-belt -66,60 E
+e parts/12 transport-belt -65,60 E
+e parts/13 small-electric-pole -71,61
+e parts/14 inserter -72,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e parts/15 storage-chest -72,58 bar=2
+e parts/16 inserter -72,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e parts/17 storage-chest -72,62 bar=2
+e parts/18 inserter -69,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e parts/19 transport-belt -69,58 W
+e parts/20 inserter -69,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e parts/21 transport-belt -69,62 W
+e parts/collector_2 transport-belt -70,58 W
+e parts/collector_3 inserter -71,58 E
+e parts/collector_6 transport-belt -70,62 W
+e parts/collector_7 inserter -71,62 E

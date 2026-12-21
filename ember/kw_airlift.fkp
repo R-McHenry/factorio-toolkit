@@ -1,0 +1,5 @@
+fkp 3 kw_airlift
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-1 -28,1 recipe=logistic-robot
+e parts/2 inserter -26,1 E
+e parts/3 inserter -28,3

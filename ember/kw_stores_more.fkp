@@ -1,0 +1,105 @@
+fkp 3 kw_stores_more
+inst joins literal origin 0,0 rot 0
+inst second module origin 144,82 rot 0 box 0,0,10,12
+inst second/a module origin 151,85 rot 0 box -1,-1,1,1
+inst second/a/m literal origin 151,85 rot 0
+inst second/b module origin 151,91 rot 0 box -1,-1,1,1
+inst second/b/m literal origin 151,91 rot 0
+inst second/binA module origin 147,88 rot 0 box 0,0,0,0
+inst second/binA/m literal origin 147,88 rot 0
+inst second/binB module origin 147,94 rot 0 box 0,0,0,0
+inst second/binB/m literal origin 147,94 rot 0
+inst second/greenA module origin 147,85 rot 0 box -1,-1,1,1
+inst second/greenA/m literal origin 147,85 rot 0
+inst second/greenB module origin 147,91 rot 0 box -1,-1,1,1
+inst second/greenB/m literal origin 147,91 rot 0
+inst second/lanes literal origin 144,82 rot 0
+net second/resultA
+net second/resultB
+net second/sheet
+net second/winding
+net second/wireA
+net second/wireB
+w 0 copper second/lanes/29 second/lanes/31
+w 0 copper second/lanes/30 second/lanes/31
+w 0 copper second/lanes/31 second/lanes/43
+w 0 copper second/lanes/31 second/lanes/44
+w 0 copper second/lanes/39 second/lanes/41
+w 0 copper second/lanes/40 second/lanes/41
+w 0 copper second/lanes/41 second/lanes/44
+e joins/1 underground-belt 144,79 S ug=in
+e joins/2 underground-belt 144,81 S ug=out
+e joins/3 transport-belt 154,79 S
+e joins/4 transport-belt 154,80 S
+e joins/5 transport-belt 154,81 S
+e joins/6 transport-belt 142,81
+e joins/7 transport-belt 142,82
+e joins/8 transport-belt 142,83
+e joins/9 transport-belt 142,84
+e joins/10 transport-belt 142,85
+e joins/11 transport-belt 142,86
+e joins/12 transport-belt 142,87
+e joins/13 transport-belt 142,88
+e joins/14 transport-belt 142,89
+e joins/15 transport-belt 142,90
+e joins/16 transport-belt 142,91
+e joins/17 transport-belt 142,92
+e joins/18 transport-belt 142,93
+e joins/19 transport-belt 142,94
+e joins/20 inserter 146,88 E
+e joins/21 inserter 146,94 E
+e joins/22 underground-belt 145,88 W ug=in
+e joins/23 underground-belt 143,88 W ug=out
+e joins/24 transport-belt 143,94 W
+e joins/25 transport-belt 144,94 W
+e joins/26 transport-belt 145,94 W
+e second/a/m/m assembling-machine-2 151,85 recipe=copper-cable
+e second/b/m/m assembling-machine-2 151,91 recipe=copper-cable
+e second/binA/m/m transport-belt 147,88 W
+e second/binB/m/m transport-belt 147,94 W
+e second/greenA/m/m assembling-machine-2 147,85 recipe=electronic-circuit
+e second/greenB/m/m assembling-machine-2 147,91 recipe=electronic-circuit
+e second/lanes/1 transport-belt 144,82 S
+e second/lanes/2 transport-belt 154,82 S
+e second/lanes/3 transport-belt 144,83 S
+e second/lanes/4 transport-belt 154,83 S
+e second/lanes/5 transport-belt 144,84 S
+e second/lanes/6 transport-belt 154,84 S
+e second/lanes/7 transport-belt 144,85 S
+e second/lanes/8 transport-belt 154,85 S
+e second/lanes/9 transport-belt 144,86 S
+e second/lanes/10 transport-belt 154,86 S
+e second/lanes/11 transport-belt 144,87 S
+e second/lanes/12 transport-belt 154,87 S
+e second/lanes/13 transport-belt 144,88 S
+e second/lanes/14 transport-belt 154,88 S
+e second/lanes/15 transport-belt 144,89 S
+e second/lanes/16 transport-belt 154,89 S
+e second/lanes/17 transport-belt 144,90 S
+e second/lanes/18 transport-belt 154,90 S
+e second/lanes/19 transport-belt 144,91 S
+e second/lanes/20 transport-belt 154,91 S
+e second/lanes/21 transport-belt 144,92 S
+e second/lanes/22 transport-belt 154,92 S
+e second/lanes/23 inserter 145,85 W
+e second/lanes/24 inserter 153,85 E
+e second/lanes/25 inserter 153,84 E
+e second/lanes/26 inserter 149,84 E
+e second/lanes/27 inserter 149,85 E
+e second/lanes/28 inserter 149,86 E
+e second/lanes/29 small-electric-pole 145,86
+e second/lanes/30 small-electric-pole 153,86
+e second/lanes/31 small-electric-pole 149,87
+e second/lanes/32 inserter 147,87 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e second/lanes/33 inserter 145,91 W
+e second/lanes/34 inserter 153,91 E
+e second/lanes/35 inserter 153,90 E
+e second/lanes/36 inserter 149,90 E
+e second/lanes/37 inserter 149,91 E
+e second/lanes/38 inserter 149,92 E
+e second/lanes/39 small-electric-pole 145,92
+e second/lanes/40 small-electric-pole 153,92
+e second/lanes/41 small-electric-pole 149,93
+e second/lanes/42 inserter 147,93 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e second/lanes/43 small-electric-pole 149,83
+e second/lanes/44 small-electric-pole 149,89

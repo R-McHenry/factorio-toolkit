@@ -215,7 +215,7 @@ def check():
         if stem.startswith('kw_masonry_'):continue
         collect(read_layout(stem+'.fkp'),stem,int(a),int(b))
     assert occupied[ROOT]=='reachn3'
-    assert occupied[73,-13]=='kw_firebox_brick' and occupied[85,21]=='gt_reach'
+    assert occupied[73,-13]=='kw_firebox_brick' and occupied[85,21]=='kw_firstmill_reach'
     assert occupied[84,26]=='kw_firsthead'
     assert belts[84,26][:2]==('transport-belt',4)
     total=Counter()

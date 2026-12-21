@@ -1,0 +1,10 @@
+fkp 3 kw_foundryarms_belt
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt -22,4 W
+e parts/2 underground-belt -23,4 W ug=in
+e parts/3 underground-belt -28,4 W ug=out
+e parts/4 transport-belt -29,4 W
+e parts/5 transport-belt -30,4 W
+e parts/6 transport-belt -31,4
+e parts/7 transport-belt -31,3
+e parts/8 transport-belt -31,2

@@ -1,0 +1,14 @@
+fkp 3 kw_stores_pipes
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/8 parts/9
+e parts/1 assembling-machine-1 -10,12 recipe=pipe-to-ground
+e parts/2 inserter -8,12 E
+e parts/3 inserter -10,14 S
+e parts/4 inserter -12,12 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e parts/5 storage-chest -13,12
+e parts/6 inserter -12,15 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"pipe","type":"item"}}'
+e parts/7 transport-belt -13,15
+e parts/8 small-electric-pole -12,14
+e parts/9 small-electric-pole -9,14
+e parts/collector_0 transport-belt -13,14
+e parts/collector_2 inserter -13,13 S

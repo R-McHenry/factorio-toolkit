@@ -1,0 +1,17 @@
+assembling-machine-1 -8,50 recipe=iron-gear-wheel
+assembling-machine-1 -8,46 recipe=inserter
+inserter -8,44 N
+inserter -8,48 S
+long-handed-inserter -5,46 E
+long-handed-inserter -5,49 E
+long-handed-inserter -5,50 E
+inserter -10,46 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
+transport-belt -11,44 N
+transport-belt -11,45 N
+transport-belt -11,46 N
+transport-belt -11,43 E
+transport-belt -10,43 E
+inserter -9,43 W
+small-electric-pole -10,45
+small-electric-pole -10,49
+small-electric-pole -6,49

@@ -17,7 +17,7 @@ EARLY='kw_firebox_brick'
 LATE='kw_firebox_tail'
 PRESS='kw_firebox_press'
 TIES=[((64,-14),(69,-18)),((87,72),(83,72)),((103,64),(106,67))]
-STARTS=[(54,0),(78,41),(87,86),(127,88)]
+STARTS=[(54,0),(98,40),(87,86),(127,88)]
 
 
 def plan():

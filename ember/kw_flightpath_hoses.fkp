@@ -1,0 +1,138 @@
+fkp 3 kw_flightpath_hoses
+inst parts literal origin 0,0 rot 0
+e parts/1 pipe-to-ground 195,102
+e parts/2 pipe-to-ground 195,112 S
+e parts/3 pipe-to-ground 195,113
+e parts/4 pipe-to-ground 195,123 S
+e parts/5 pipe-to-ground 195,124
+e parts/6 pipe-to-ground 195,134 S
+e parts/7 pipe-to-ground 195,135
+e parts/8 pipe-to-ground 195,144 S
+e parts/9 pipe 195,145
+e parts/10 pipe 191,148
+e parts/11 pipe-to-ground 192,148 W
+e parts/12 pipe-to-ground 200,148 E
+e parts/13 pipe-to-ground 201,148 W
+e parts/14 pipe-to-ground 208,148 E
+e parts/15 pipe-to-ground 209,148 W
+e parts/16 pipe-to-ground 219,148 E
+e parts/17 pipe-to-ground 220,148 W
+e parts/18 pipe-to-ground 230,148 E
+e parts/19 pipe 231,148
+e parts/20 pipe-to-ground 231,147 S
+e parts/21 pipe-to-ground 231,137
+e parts/22 pipe-to-ground 231,136 S
+e parts/23 pipe-to-ground 231,126
+e parts/24 pipe-to-ground 231,125 S
+e parts/25 pipe-to-ground 231,115
+e parts/26 pipe-to-ground 231,114 S
+e parts/27 pipe-to-ground 231,104
+e parts/28 pipe-to-ground 231,103 S
+e parts/29 pipe-to-ground 231,98
+e parts/30 pipe 231,97
+e parts/31 pipe-to-ground 232,97 W
+e parts/32 pipe-to-ground 242,97 E
+e parts/33 pipe 243,97
+e parts/34 pipe 244,97
+e parts/35 pipe 245,97
+e parts/36 pipe 246,97
+e parts/37 pipe 247,97
+e parts/38 pipe-to-ground 248,97 W
+e parts/39 pipe-to-ground 258,97 E
+e parts/40 pipe-to-ground 259,97 W
+e parts/41 pipe-to-ground 266,97 E
+e parts/42 pipe-to-ground 267,97 W
+e parts/43 pipe-to-ground 276,97 E
+e parts/44 pipe 277,97
+e parts/45 pipe-to-ground 277,96 S
+e parts/46 pipe-to-ground 277,86
+e parts/47 pipe-to-ground 277,85 S
+e parts/48 pipe-to-ground 277,75
+e parts/49 pipe 277,74
+e parts/50 pipe 277,73
+e parts/51 pipe 277,72
+e parts/52 pipe 277,71
+e parts/53 pipe 278,71
+e parts/54 pipe 278,70
+e parts/55 pipe 278,69
+e parts/56 pipe 279,69
+e parts/57 pipe 280,69
+e parts/58 pipe 281,69
+e parts/59 pipe 282,69
+e parts/60 pipe 283,69
+e parts/61 pipe 284,69
+e parts/62 pipe 213,37
+e parts/63 pipe-to-ground 213,38
+e parts/64 pipe-to-ground 213,44 S
+e parts/65 pipe 213,45
+e parts/66 pipe-to-ground 214,45 W
+e parts/67 pipe-to-ground 220,45 E
+e parts/68 pipe-to-ground 221,45 W
+e parts/69 pipe-to-ground 231,45 E
+e parts/70 pipe-to-ground 232,45 W
+e parts/71 pipe-to-ground 242,45 E
+e parts/72 pipe 243,45
+e parts/73 pipe 244,45
+e parts/74 pipe-to-ground 244,46
+e parts/75 pipe-to-ground 244,56 S
+e parts/76 pipe-to-ground 244,57
+e parts/77 pipe-to-ground 244,64 S
+e parts/78 pipe-to-ground 244,65
+e parts/79 pipe-to-ground 244,75 S
+e parts/80 pipe-to-ground 244,76
+e parts/81 pipe-to-ground 244,86 S
+e parts/82 pipe-to-ground 244,87
+e parts/83 pipe-to-ground 244,93 S
+e parts/84 pipe-to-ground 244,94
+e parts/85 pipe-to-ground 244,103 S
+e parts/86 pipe 244,104
+e parts/87 pipe-to-ground 245,104 W
+e parts/88 pipe-to-ground 251,104 E
+e parts/89 pipe-to-ground 252,104 W
+e parts/90 pipe-to-ground 262,104 E
+e parts/91 pipe-to-ground 263,104 W
+e parts/92 pipe-to-ground 273,104 E
+e parts/93 pipe 274,104
+e parts/94 pipe 275,104
+e parts/95 pipe 276,104
+e parts/96 pipe 277,104
+e parts/97 pipe 211,37
+e parts/98 pipe-to-ground 211,38
+e parts/99 pipe-to-ground 211,48 S
+e parts/100 pipe 211,49
+e parts/101 pipe 211,50
+e parts/102 pipe-to-ground 210,50 E
+e parts/103 pipe-to-ground 200,50 W
+e parts/104 pipe 199,50
+e parts/105 pipe-to-ground 199,51
+e parts/106 pipe-to-ground 199,61 S
+e parts/107 pipe-to-ground 199,62
+e parts/108 pipe-to-ground 199,72 S
+e parts/109 pipe-to-ground 199,73
+e parts/110 pipe-to-ground 199,83 S
+e parts/111 pipe-to-ground 199,84
+e parts/112 pipe-to-ground 199,94 S
+e parts/113 pipe-to-ground 199,95
+e parts/114 pipe-to-ground 199,104 S
+e parts/115 pipe-to-ground 199,105
+e parts/116 pipe-to-ground 199,115 S
+e parts/117 pipe-to-ground 199,116
+e parts/118 pipe-to-ground 199,126 S
+e parts/119 pipe-to-ground 199,127
+e parts/120 pipe-to-ground 199,137 S
+e parts/121 pipe-to-ground 199,138
+e parts/122 pipe-to-ground 199,148 S
+e parts/123 pipe-to-ground 199,149
+e parts/124 pipe-to-ground 199,159 S
+e parts/125 pipe 199,160
+e parts/126 pipe 199,161
+e parts/127 pipe 199,162
+e parts/128 pipe 199,163
+e parts/129 pipe-to-ground 198,163 E
+e parts/130 pipe-to-ground 188,163 W
+e parts/131 pipe-to-ground 187,163 E
+e parts/132 pipe-to-ground 177,163 W
+e parts/133 pipe-to-ground 176,163 E
+e parts/134 pipe-to-ground 167,163 W
+e parts/135 pipe 166,163
+e parts/136 pipe 166,162

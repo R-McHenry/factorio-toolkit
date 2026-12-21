@@ -10,7 +10,7 @@ BASE=Path('../.game/ember')
 ITEMS=('iron-plate steel-plate copper-plate stone-brick transport-belt underground-belt splitter '
     'inserter long-handed-inserter fast-inserter assembling-machine-1 assembling-machine-2 '
     'storage-chest small-electric-pole roboport construction-robot electric-mining-drill steel-furnace pipe pipe-to-ground '
-    'steam-engine boiler firearm-magazine explosives land-mine electronic-circuit advanced-circuit battery '
+    'steam-engine boiler gun-turret firearm-magazine steel-chest chemical-plant logistic-robot military-science-pack explosives land-mine electronic-circuit advanced-circuit battery '
     'automation-science-pack logistic-science-pack chemical-science-pack production-science-pack '
     'utility-science-pack space-science-pack processing-unit low-density-structure rocket-fuel '
     'uranium-ore uranium-fuel-cell rocket-part').split()
@@ -60,7 +60,17 @@ def report(series,start=None,end=None):
         tech,progress=now['research'][:2]
         print(f'\n{name}    {tech} {progress:.1%}    builders {sum(now["robots"])} '
               f'({now["robots"][1]} idle)    grid minimum {low:.1%} at {at/3600:g}m')
-        print(f'  Kills {combat("kills")}    losses {combat("lost")}    open ghosts {sum(now["ghosts"].values())}')
+        killed=now['alerts'].get('kills',{})
+        enemy=sum(n-prev['alerts'].get('kills',{}).get(k,0) for k,n in killed.items()
+                  if k.endswith(('-biter','-spitter','-spawner','-worm-turret')))
+        print(f'  Enemy kills {enemy}    losses {combat("lost")}    open ghosts {sum(now["ghosts"].values())}')
+        lost=prev['alerts'].get('lost',{})
+        first=next((t for t in times if d[t]['alerts'].get('lost',{})!=lost),None)
+        if first is not None:
+            damaged=sorted(((n-lost.get(k,0),k) for k,n in d[first]['alerts']['lost'].items() if n>lost.get(k,0)),reverse=True)
+            print(f'  First losses by {first/3600:g}m    '+', '.join(f'{k} {n}' for n,k in damaged[:6]))
+        print(f'  Haulers {sum(now["logistic"])} ({now["logistic"][1]} idle)    '
+              f'armed turrets {now["stands"].get("gun-turret",0)-now["alerts"].get("no-ammo",{}).get("gun-turret",0)}')
         patrol=now.get('patrol')
         if patrol:
             print(f'  Patrol at {patrol["at"]/3600:g}m    rows {patrol["rows"]}    missing {patrol["missing"]}    '
@@ -79,6 +89,62 @@ def report(series,start=None,end=None):
         print(f'{k:26}'+''.join(''.join(f'{n:6d}' for n in t[k]) for t in totals))
     print('Live is the net change in standing buildings. Stock, ghosts and orders are end values.')
     return a,b
+
+
+# Group the actual orders from each record, including older runs with a
+# different footprint. Read all pieces of one stamp from the same survey.
+FRONTS={
+    'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
+    'Reinvestment':'study caseShop robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
+    'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
+    'Explosives':'gray grayHandling chargeTools blast blastStore charges chargeEast',
+    'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
+    'Flight':'dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
+}
+
+
+def fronts(stem,end=None):
+    from collections import Counter
+    wanted=set(' '.join(FRONTS.values()).split())
+    stamps={}
+    readings={}
+    with record(stem,'.jsonl').open(encoding='utf8') as f:
+        for line in f:
+            if 'paste ' not in line and 'seen' not in line:continue
+            r=json.loads(line)
+            at=r.get('tick') or r.get('done')
+            if not at or (end and at>end*3600):continue
+            tag=r.get('name')
+            if r['row']=='action' and tag in wanted and r['words'].startswith('paste '):
+                pieces=(r.get('changed') or {}).get('intended') or []
+                if pieces:stamps[tag]=[(tuple(q),n) for q,n,*_ in pieces]
+            if r['row']!='view' or not r['words'].startswith('read '):continue
+            box=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])
+            if not box:continue
+            x0,y0,x1,y1=map(int,box.groups())
+            live={}
+            for key,b in r['result']['seen'].items():
+                i,j,name=key.split('/')[-1].split(',')
+                name=name.split('#')[0]
+                live[int(i),int(j),name]=b['state']
+            for label,items in stamps.items():
+                if not all(x0<=x<=x1 and y0<=y<=y1 for (x,y),n in items):continue
+                gaps=Counter()
+                for (x,y),n in items:
+                    state=live.get((x,y,n))
+                    if state=='standing':continue
+                    if state=='ghost':gaps[n]+=1
+                    else:gaps['absent or changed']+=1
+                readings[label]=(at,len(items),gaps)
+    print(f'\n{stem}   Standing / ordered in the last survey covering each entire stamp')
+    for group,labels in FRONTS.items():
+        for tag in labels.split():
+            if tag not in readings:continue
+            t,count,gaps=readings[tag]
+            detail=', '.join(f'{n} {v}' for n,v in gaps.most_common(3))
+            print(f'  {group:16} {tag:17} {t/3600:6.2f}m  {count-sum(gaps.values()):4d}/{count:<4d} {detail}')
+    unseen=sorted(set(stamps)-readings.keys())
+    if unseen:print('  Awaiting full survey    '+', '.join(unseen))
 
 
 def window(minutes):
@@ -100,6 +166,7 @@ def main():
     ap.add_argument('names',nargs='*')
     ap.add_argument('--start',type=int)
     ap.add_argument('--end',type=int)
+    ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
     ap.add_argument('--play',metavar='NEW_RECORD')
     args=ap.parse_args()
     code=0
@@ -126,6 +193,8 @@ def main():
         print('Stopped before a second interval. Check',record(args.play,'.log'))
         return code or 1
     report(rows,args.start,args.end)
+    if args.fronts:
+        for name in rows:fronts(name,args.end)
     if args.play:
         final=max(rows[args.play])
         print(f'Recorded through {final/3600:g}m. FK exit status {code}.')

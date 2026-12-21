@@ -1,0 +1,17 @@
+fkp 3 kw_flightpath_docks
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/9 parts/10
+w 0 copper parts/10 parts/11
+w 0 copper parts/11 parts/12
+e parts/1 steel-chest 359,103
+e parts/2 fast-inserter 358,103 E
+e parts/3 steel-chest 359,105
+e parts/4 fast-inserter 358,105 E
+e parts/5 steel-chest 359,108
+e parts/6 fast-inserter 358,108 E
+e parts/7 steel-chest 359,111
+e parts/8 fast-inserter 358,111 E
+e parts/9 small-electric-pole 360,103
+e parts/10 small-electric-pole 360,108
+e parts/11 small-electric-pole 360,112
+e parts/12 small-electric-pole 360,119

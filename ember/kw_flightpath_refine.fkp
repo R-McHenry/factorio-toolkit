@@ -1,0 +1,175 @@
+fkp 3 kw_flightpath_refine
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/11 parts/12
+w 0 copper parts/11 parts/23
+w 0 copper parts/23 parts/24
+w 0 copper parts/23 parts/35
+w 0 copper parts/35 parts/36
+e parts/1 oil-refinery 175,154 recipe=advanced-oil-processing
+e parts/2 pipe-to-ground 173,151 S
+e parts/3 pipe-to-ground 173,144
+e parts/4 pipe-to-ground 177,151 S
+e parts/5 pipe-to-ground 177,147
+e parts/6 pipe 175,151
+e parts/7 pipe 175,150
+e parts/8 pipe-to-ground 174,157
+e parts/9 pipe-to-ground 174,160 S
+e parts/10 pipe 176,157
+e parts/11 small-electric-pole 175,157
+e parts/12 small-electric-pole 174,151
+e parts/13 oil-refinery 182,154 recipe=advanced-oil-processing
+e parts/14 pipe-to-ground 180,151 S
+e parts/15 pipe-to-ground 180,144
+e parts/16 pipe-to-ground 184,151 S
+e parts/17 pipe-to-ground 184,147
+e parts/18 pipe 182,151
+e parts/19 pipe 182,150
+e parts/20 pipe-to-ground 181,157
+e parts/21 pipe-to-ground 181,160 S
+e parts/22 pipe 183,157
+e parts/23 small-electric-pole 182,157
+e parts/24 small-electric-pole 181,151
+e parts/25 oil-refinery 189,154 recipe=advanced-oil-processing
+e parts/26 pipe-to-ground 187,151 S
+e parts/27 pipe-to-ground 187,144
+e parts/28 pipe-to-ground 191,151 S
+e parts/29 pipe-to-ground 191,147
+e parts/30 pipe 189,151
+e parts/31 pipe 189,150
+e parts/32 pipe-to-ground 188,157
+e parts/33 pipe-to-ground 188,160 S
+e parts/34 pipe 190,157
+e parts/35 small-electric-pole 189,157
+e parts/36 small-electric-pole 188,151
+e parts/37 pipe 168,143
+e parts/38 pipe 169,143
+e parts/39 pipe 170,143
+e parts/40 pipe 171,143
+e parts/41 pipe 172,143
+e parts/42 pipe 173,143
+e parts/43 pipe 174,143
+e parts/44 pipe 175,143
+e parts/45 pipe 176,143
+e parts/46 pipe 177,143
+e parts/47 pipe 178,143
+e parts/48 pipe 179,143
+e parts/49 pipe 180,143
+e parts/50 pipe 181,143
+e parts/51 pipe 182,143
+e parts/52 pipe 183,143
+e parts/53 pipe 184,143
+e parts/54 pipe 185,143
+e parts/55 pipe 186,143
+e parts/56 pipe 187,143
+e parts/57 pipe 177,146
+e parts/58 pipe 178,146
+e parts/59 pipe 179,146
+e parts/60 pipe 180,146
+e parts/61 pipe 181,146
+e parts/62 pipe 182,146
+e parts/63 pipe 183,146
+e parts/64 pipe 184,146
+e parts/65 pipe 185,146
+e parts/66 pipe 186,146
+e parts/67 pipe 187,146
+e parts/68 pipe 188,146
+e parts/69 pipe 189,146
+e parts/70 pipe 190,146
+e parts/71 pipe 191,146
+e parts/72 pipe 192,146
+e parts/73 pipe 193,146
+e parts/74 pipe 194,146
+e parts/75 pipe 195,146
+e parts/76 pipe 168,149
+e parts/77 pipe 169,149
+e parts/78 pipe 170,149
+e parts/79 pipe 171,149
+e parts/80 pipe 172,149
+e parts/81 pipe 173,149
+e parts/82 pipe 174,149
+e parts/83 pipe 175,149
+e parts/84 pipe 176,149
+e parts/85 pipe 177,149
+e parts/86 pipe 178,149
+e parts/87 pipe 179,149
+e parts/88 pipe 180,149
+e parts/89 pipe 181,149
+e parts/90 pipe 182,149
+e parts/91 pipe 183,149
+e parts/92 pipe 184,149
+e parts/93 pipe 185,149
+e parts/94 pipe 186,149
+e parts/95 pipe 187,149
+e parts/96 pipe 188,149
+e parts/97 pipe 189,149
+e parts/98 pipe 190,149
+e parts/99 pipe 191,149
+e parts/100 pipe 160,158
+e parts/101 pipe 161,158
+e parts/102 pipe 162,158
+e parts/103 pipe 163,158
+e parts/104 pipe 164,158
+e parts/105 pipe 165,158
+e parts/106 pipe 166,158
+e parts/107 pipe 167,158
+e parts/108 pipe 168,158
+e parts/109 pipe 174,158
+e parts/110 pipe 175,158
+e parts/111 pipe 176,158
+e parts/112 pipe 177,158
+e parts/113 pipe 178,158
+e parts/114 pipe 179,158
+e parts/115 pipe 180,158
+e parts/116 pipe 181,158
+e parts/117 pipe 182,158
+e parts/118 pipe 183,158
+e parts/119 pipe 184,158
+e parts/120 pipe 185,158
+e parts/121 pipe 186,158
+e parts/122 pipe 187,158
+e parts/123 pipe 188,158
+e parts/124 pipe 189,158
+e parts/125 pipe 190,158
+e parts/126 pipe 166,161
+e parts/127 pipe 167,161
+e parts/128 pipe 168,161
+e parts/129 pipe 169,161
+e parts/130 pipe 170,161
+e parts/131 pipe 171,161
+e parts/132 pipe 172,161
+e parts/133 pipe 173,161
+e parts/134 pipe 174,161
+e parts/135 pipe 175,161
+e parts/136 pipe 176,161
+e parts/137 pipe 177,161
+e parts/138 pipe 178,161
+e parts/139 pipe 179,161
+e parts/140 pipe 180,161
+e parts/141 pipe 181,161
+e parts/142 pipe 182,161
+e parts/143 pipe 183,161
+e parts/144 pipe 184,161
+e parts/145 pipe 185,161
+e parts/146 pipe 186,161
+e parts/147 pipe 187,161
+e parts/148 pipe 188,161
+e parts/149 pipe-to-ground 169,158 W
+e parts/150 pipe-to-ground 173,158 E
+e parts/151 chemical-plant 167,145 recipe=heavy-oil-cracking
+e parts/152 small-electric-pole 169,145
+e parts/153 pipe 168,147
+e parts/154 pipe 168,148
+e parts/155 pipe 166,143
+e parts/156 pipe 165,143
+e parts/157 pipe-to-ground 165,144
+e parts/158 pipe-to-ground 165,153 S
+e parts/159 pipe-to-ground 165,154
+e parts/160 pipe-to-ground 165,160 S
+e parts/161 pipe 165,161
+e parts/162 pipe 160,159
+e parts/163 pipe 160,160
+e parts/164 pipe 160,161
+e parts/165 pipe 160,162
+e parts/166 pipe 160,163
+e parts/167 pipe 160,164
+e parts/168 pipe 160,165

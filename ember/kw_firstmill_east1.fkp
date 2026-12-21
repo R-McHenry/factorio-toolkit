@@ -1,0 +1,68 @@
+fkp 3 kw_firstmill_east1
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+e parts/1 small-electric-pole 133,21
+e parts/2 small-electric-pole 139,21
+e parts/3 small-electric-pole 145,21
+e parts/4 small-electric-pole 151,21
+e parts/5 small-electric-pole 157,21
+e parts/6 small-electric-pole 163,21
+e parts/7 small-electric-pole 169,21
+e parts/8 small-electric-pole 175,21
+e parts/9 transport-belt 180,-4 W
+e parts/10 transport-belt 179,-4 W
+e parts/11 transport-belt 178,-4 W
+e parts/12 transport-belt 177,-4 W
+e parts/13 transport-belt 176,-4 W
+e parts/14 transport-belt 175,-4 W
+e parts/15 transport-belt 174,-4 W
+e parts/16 transport-belt 173,-4 W
+e parts/17 transport-belt 172,-4 W
+e parts/18 transport-belt 171,-4 W
+e parts/19 transport-belt 170,-4 W
+e parts/20 transport-belt 169,-4 W
+e parts/21 transport-belt 168,-4 W
+e parts/22 transport-belt 167,-4 W
+e parts/23 transport-belt 166,-4 W
+e parts/24 transport-belt 165,-4 W
+e parts/25 transport-belt 164,-4 W
+e parts/26 transport-belt 163,-4 W
+e parts/27 transport-belt 162,-4 W
+e parts/28 transport-belt 161,-4 W
+e parts/29 transport-belt 160,-4 W
+e parts/30 transport-belt 159,-4 W
+e parts/31 transport-belt 158,-4 W
+e parts/32 transport-belt 157,-4 W
+e parts/33 transport-belt 156,-4 W
+e parts/34 transport-belt 155,-4 W
+e parts/35 transport-belt 154,-4 W
+e parts/36 transport-belt 153,-4 W
+e parts/37 transport-belt 152,-4 W
+e parts/38 transport-belt 151,-4 W
+e parts/39 transport-belt 150,-4 W
+e parts/40 transport-belt 149,-4 W
+e parts/41 transport-belt 148,-4 W
+e parts/42 transport-belt 147,-4 W
+e parts/43 transport-belt 146,-4 W
+e parts/44 transport-belt 145,-4 W
+e parts/45 transport-belt 144,-4 W
+e parts/46 transport-belt 143,-4 W
+e parts/47 transport-belt 142,-4 W
+e parts/48 transport-belt 141,-4 W
+e parts/49 transport-belt 140,-4 W
+e parts/50 transport-belt 139,-4 W
+e parts/51 transport-belt 138,-4 W
+e parts/52 transport-belt 137,-4 W
+e parts/53 transport-belt 136,-4 W
+e parts/54 transport-belt 135,-4 W
+e parts/55 transport-belt 134,-4 W
+e parts/56 transport-belt 133,-4 W
+e parts/57 transport-belt 132,-4 W
+e parts/58 transport-belt 131,-4 W
+e parts/59 roboport 148,18

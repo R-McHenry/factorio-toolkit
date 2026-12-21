@@ -1,0 +1,147 @@
+fkp 3 kw_stores_red
+inst shop module origin 39,-27 rot 0 box -8,-7,20,8
+inst shop/bank literal origin 39,-27 rot 0
+w 0 copper shop/bank/32 shop/bank/40
+w 0 copper shop/bank/32 shop/bank/41
+w 0 copper shop/bank/32 shop/bank/44
+w 0 copper shop/bank/44 shop/bank/52
+w 0 copper shop/bank/44 shop/bank/53
+w 0 copper shop/bank/52 shop/bank/69
+w 0 copper shop/bank/61 shop/bank/69
+w 0 copper shop/bank/61 shop/bank/70
+w 0 copper shop/bank/61 shop/bank/73
+w 0 copper shop/bank/73 shop/bank/81
+w 0 copper shop/bank/73 shop/bank/82
+e shop/bank/1 transport-belt 31,-34 E
+e shop/bank/2 transport-belt 32,-34 E
+e shop/bank/3 transport-belt 33,-34 E
+e shop/bank/4 transport-belt 34,-34 E
+e shop/bank/5 transport-belt 35,-34 E
+e shop/bank/6 transport-belt 36,-34 E
+e shop/bank/7 transport-belt 37,-34 E
+e shop/bank/8 transport-belt 38,-34 E
+e shop/bank/9 transport-belt 39,-34 E
+e shop/bank/10 transport-belt 40,-34 E
+e shop/bank/11 transport-belt 41,-34 E
+e shop/bank/12 splitter 42,-33 E
+e shop/bank/13 transport-belt 43,-34 E
+e shop/bank/14 transport-belt 44,-34 E
+e shop/bank/15 transport-belt 45,-34 E
+e shop/bank/16 transport-belt 46,-34 E
+e shop/bank/17 transport-belt 47,-34 E
+e shop/bank/18 transport-belt 48,-34 E
+e shop/bank/19 transport-belt 49,-34 E
+e shop/bank/20 transport-belt 50,-34 E
+e shop/bank/21 transport-belt 51,-34 E
+e shop/bank/22 transport-belt 52,-34 E
+e shop/bank/23 transport-belt 53,-34 E
+e shop/bank/24 transport-belt 54,-34 S
+e shop/bank/25 transport-belt 43,-33 S
+e shop/bank/26 underground-belt 43,-32 S ug=in
+e shop/bank/27 underground-belt 43,-28 S ug=out
+e shop/bank/28 inserter 43,-27
+e shop/bank/29 assembling-machine-2 43,-25 recipe=copper-cable
+e shop/bank/30 inserter 41,-26 E
+e shop/bank/31 inserter 41,-24 E
+e shop/bank/32 small-electric-pole 41,-25
+e shop/bank/33 assembling-machine-1 39,-27 recipe=electronic-circuit
+e shop/bank/34 assembling-machine-2 39,-23 recipe=advanced-circuit
+e shop/bank/35 inserter 39,-29
+e shop/bank/36 inserter 39,-25
+e shop/bank/37 inserter 38,-21 S
+e shop/bank/38 long-handed-inserter 39,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":130,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e shop/bank/39 transport-belt 39,-19 S
+e shop/bank/40 small-electric-pole 40,-29
+e shop/bank/41 small-electric-pole 40,-21
+e shop/bank/42 inserter 45,-26 W
+e shop/bank/43 inserter 45,-24 W
+e shop/bank/44 small-electric-pole 45,-25
+e shop/bank/45 assembling-machine-1 47,-27 recipe=electronic-circuit
+e shop/bank/46 assembling-machine-2 47,-23 recipe=advanced-circuit
+e shop/bank/47 inserter 47,-29
+e shop/bank/48 inserter 47,-25
+e shop/bank/49 inserter 48,-21 S
+e shop/bank/50 long-handed-inserter 47,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":130,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e shop/bank/51 transport-belt 47,-19 S
+e shop/bank/52 small-electric-pole 46,-29
+e shop/bank/53 small-electric-pole 46,-21
+e shop/bank/54 transport-belt 54,-33 S
+e shop/bank/55 underground-belt 54,-32 S ug=in
+e shop/bank/56 underground-belt 54,-28 S ug=out
+e shop/bank/57 inserter 54,-27
+e shop/bank/58 assembling-machine-2 54,-25 recipe=copper-cable
+e shop/bank/59 inserter 52,-26 E
+e shop/bank/60 inserter 52,-24 E
+e shop/bank/61 small-electric-pole 52,-25
+e shop/bank/62 assembling-machine-1 50,-27 recipe=electronic-circuit
+e shop/bank/63 assembling-machine-2 50,-23 recipe=advanced-circuit
+e shop/bank/64 inserter 50,-29
+e shop/bank/65 inserter 50,-25
+e shop/bank/66 inserter 49,-21 S
+e shop/bank/67 long-handed-inserter 50,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":130,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e shop/bank/68 storage-chest 50,-19 bar=2
+e shop/bank/69 small-electric-pole 51,-29
+e shop/bank/70 small-electric-pole 51,-21
+e shop/bank/71 inserter 56,-26 W
+e shop/bank/72 inserter 56,-24 W
+e shop/bank/73 small-electric-pole 56,-25
+e shop/bank/74 assembling-machine-1 58,-27 recipe=electronic-circuit
+e shop/bank/75 assembling-machine-2 58,-23 recipe=advanced-circuit
+e shop/bank/76 inserter 58,-29
+e shop/bank/77 inserter 58,-25
+e shop/bank/78 inserter 59,-21 S
+e shop/bank/79 long-handed-inserter 58,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":130,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e shop/bank/80 transport-belt 58,-19 W
+e shop/bank/81 small-electric-pole 57,-29
+e shop/bank/82 small-electric-pole 57,-21
+e shop/bank/83 transport-belt 36,-20 E
+e shop/bank/84 transport-belt 37,-20 E
+e shop/bank/85 transport-belt 38,-20 E
+e shop/bank/86 transport-belt 39,-20 E
+e shop/bank/87 transport-belt 40,-20 E
+e shop/bank/88 transport-belt 41,-20 E
+e shop/bank/89 transport-belt 42,-20 E
+e shop/bank/90 transport-belt 43,-20 E
+e shop/bank/91 transport-belt 44,-20 E
+e shop/bank/92 transport-belt 45,-20 E
+e shop/bank/93 transport-belt 46,-20 E
+e shop/bank/94 transport-belt 47,-20 E
+e shop/bank/95 transport-belt 48,-20 E
+e shop/bank/96 transport-belt 49,-20 E
+e shop/bank/97 transport-belt 50,-20 E
+e shop/bank/98 transport-belt 51,-20 E
+e shop/bank/99 transport-belt 52,-20 E
+e shop/bank/100 transport-belt 53,-20 E
+e shop/bank/101 transport-belt 54,-20 E
+e shop/bank/102 transport-belt 55,-20 E
+e shop/bank/103 transport-belt 56,-20 E
+e shop/bank/104 transport-belt 57,-20 E
+e shop/bank/105 transport-belt 58,-20 E
+e shop/bank/106 transport-belt 59,-20 E
+e shop/bank/107 transport-belt 39,-30 W
+e shop/bank/108 transport-belt 40,-30 W
+e shop/bank/109 transport-belt 41,-30 W
+e shop/bank/110 transport-belt 42,-30 W
+e shop/bank/111 transport-belt 43,-30 W
+e shop/bank/112 transport-belt 44,-30 W
+e shop/bank/113 transport-belt 45,-30 W
+e shop/bank/114 transport-belt 46,-30 W
+e shop/bank/115 transport-belt 47,-30 W
+e shop/bank/116 transport-belt 48,-30 W
+e shop/bank/117 transport-belt 49,-30 W
+e shop/bank/118 transport-belt 50,-30 W
+e shop/bank/119 transport-belt 51,-30 W
+e shop/bank/120 transport-belt 52,-30 W
+e shop/bank/121 transport-belt 53,-30 W
+e shop/bank/122 transport-belt 54,-30 W
+e shop/bank/123 transport-belt 55,-30 W
+e shop/bank/124 transport-belt 56,-30 W
+e shop/bank/125 transport-belt 57,-30 W
+e shop/bank/126 transport-belt 58,-30 W
+e shop/bank/collector_2 transport-belt 52,-19 W
+e shop/bank/collector_3 transport-belt 53,-19 W
+e shop/bank/collector_4 transport-belt 54,-19 W
+e shop/bank/collector_5 transport-belt 55,-19 W
+e shop/bank/collector_6 transport-belt 56,-19 W
+e shop/bank/collector_7 transport-belt 57,-19 W
+e shop/bank/collector_9 inserter 51,-19 E

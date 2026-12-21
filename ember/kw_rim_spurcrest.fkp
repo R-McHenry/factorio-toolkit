@@ -1,0 +1,44 @@
+fkp 3 kw_rim_spurcrest
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/8
+w 0 copper parts/8 parts/9
+w 0 copper parts/9 parts/10
+w 0 copper parts/10 parts/11
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/13
+w 0 copper parts/13 parts/15
+w 0 copper parts/15 parts/16
+w 0 copper parts/16 parts/17
+w 0 copper parts/17 parts/18
+w 0 copper parts/18 parts/19
+w 0 copper parts/19 parts/20
+w 0 copper parts/20 parts/21
+w 0 copper parts/21 parts/22
+e parts/1 small-electric-pole -166,-276
+e parts/2 small-electric-pole -162,-270
+e parts/3 small-electric-pole -159,-264
+e parts/4 small-electric-pole -155,-258
+e parts/5 roboport -151,-254
+e parts/6 small-electric-pole -149,-256
+e parts/7 small-electric-pole -142,-254
+e parts/8 small-electric-pole -135,-252
+e parts/9 small-electric-pole -129,-250
+e parts/10 small-electric-pole -123,-248
+e parts/11 small-electric-pole -117,-246
+e parts/12 small-electric-pole -111,-244
+e parts/13 small-electric-pole -105,-242
+e parts/14 roboport -101,-238
+e parts/15 small-electric-pole -98,-242
+e parts/16 small-electric-pole -91,-242
+e parts/17 small-electric-pole -84,-242
+e parts/18 small-electric-pole -77,-242
+e parts/19 small-electric-pole -76,-242
+e parts/20 small-electric-pole -69,-242
+e parts/21 small-electric-pole -62,-242
+e parts/22 small-electric-pole -55,-242
+e parts/23 roboport -51,-242

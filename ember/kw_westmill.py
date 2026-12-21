@@ -37,7 +37,7 @@ def plan():
             a,b=LINKS[stem]
             lines.append('  wire @%d,%d small-electric-pole @%d,%d small-electric-pole copper'%(*a,*b))
         lines.append(']')
-    track('westRelay',PORT,'done westFuel\n  at 100m10s')
+    track('westRelay',PORT,'done westFuel\n  at 108m')
     track('westQuarry',PITPORT,'done westRelay')
     track('westDig',PIT,'done westQuarry')
     track('westMix',BLEND,'done westRelay')
@@ -152,9 +152,11 @@ def check():
     collect(read_reading('history90_layout.json').layout,'starter')
     p=Path('kilnway.plan').read_text()
     placements=set(re.findall(r'paste ([-\w]+)\.fkp @(-?\d+),(-?\d+)',p))
+    from kw_stores import alias
+    bins=alias(BINS,p)
     placements.add((FUEL,'0','0'))
     for s,a,b in placements:
-        if not s.startswith('kw_westmill_'):collect(read_layout(s+'.fkp'),s,int(a),int(b))
+        if s!=bins and not s.startswith('kw_westmill_'):collect(read_layout(s+'.fkp'),s,int(a),int(b))
     assert occupied[PORTS[0]][1]=='roboport'
     assert occupied[OUT][1:]==('transport-belt',4)
     assert occupied[-59,60][1:]==('transport-belt',4)
@@ -170,7 +172,7 @@ def check():
     seen=set()
     def cheb(a,b):return max(abs(x-y) for x,y in zip(a,b))
     for s in (PORT,PITPORT,PIT,BLEND,BANK,BINS,END):
-        l=read_layout(s+'.fkp')
+        l=read_layout((bins if s==BINS else s)+'.fkp')
         poles=set()
         use=[]
         relay=None
@@ -189,7 +191,7 @@ def check():
             if e.name=='roboport':relay=q
             if e.name=='storage-chest' or s==BINS and e.name=='inserter':
                 assert min(cheb(q,r) for r in relays)<25
-                if e.name=='inserter':
+                if e.name=='inserter' and x!=-71:
                     cond=dict(e.attrs)['logistic_condition']
                     if isinstance(cond,str):cond=json.loads(cond)
                     assert cond['constant']==320 and cond['first_signal']['name']=='iron-plate'
@@ -213,7 +215,7 @@ def check():
     assert relays==set(PORTS)
     assert min(amounts)>3500 and Counter(drills.values())=={0:10,8:10}
     assert total['stone-furnace']==32
-    assert total['storage-chest']==4
+    assert total['storage-chest']==(4 if bins==BINS else 2)
     def walk(start,goal):
         q=start
         visited=set()
@@ -252,15 +254,21 @@ def check():
             for k in (2,3):assert occupied[x,60+k*sign][1]=='stone-furnace'
         for x in (-72,-69):
             assert (x,60) in path and occupied[x,60+sign][1:]==('inserter',8 if sign<0 else 0)
-            assert occupied[x,60+2*sign][1]=='storage-chest'
+            if bins!=BINS and x==-69:
+                y=60+2*sign
+                assert occupied[-71,y][1:]==('inserter',4)
+                assert all(occupied[i,y][1:]==('transport-belt',12) for i in (-70,-69))
+            else:assert occupied[x,60+2*sign][1]=='storage-chest'
     nominal=total['stone-furnace']*60*cat.entity('stone-furnace')['crafting_speed']/cat.recipe('iron-plate')['energy']
     assert nominal==len(drills)*60*cat.entity('electric-mining-drill')['mining_speed']==600
     print(total)
     print('Covered ore',sum(ore[t] for t in seen),'min/drill',min(amounts))
-    print('Both 300/min rows reach the four stock bins and starter. 43.2 coal/min at full fire.')
+    print('Both 300/min rows reach the stock bins and starter. 43.2 coal/min at full fire.')
 
 
 if __name__=='__main__':
     if '--check' not in sys.argv:build()
     check()
     if '--plan' in sys.argv:print(plan())
+
+# Shared stores

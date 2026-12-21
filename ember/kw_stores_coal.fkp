@@ -1,0 +1,27 @@
+fkp 3 kw_stores_coal
+inst pit module origin 54,48 rot 0 box -3,-5,3,7
+inst pit/first module origin 54,48 rot 0 box -3,-1,3,1
+inst pit/first/seam literal origin 54,48 rot 0
+inst pit/north literal origin 52,44 rot 0
+inst pit/poles literal origin 54,48 rot 0
+inst pit/second module origin 54,51 rot 0 box -3,-1,3,1
+inst pit/second/seam literal origin 54,51 rot 0
+inst pit/third module origin 54,54 rot 0 box -3,-1,3,1
+inst pit/third/seam literal origin 54,54 rot 0
+w 0 copper pit/poles/1 pit/poles/2
+e pit/first/seam/1 electric-mining-drill 52,48 E resource=coal
+e pit/first/seam/2 transport-belt 54,48 S
+e pit/first/seam/3 electric-mining-drill 56,48 W resource=coal
+e pit/north/1 electric-mining-drill 52,44 W resource=coal
+e pit/poles/1 small-electric-pole 54,47
+e pit/poles/2 small-electric-pole 54,52
+e pit/poles/collector_2 transport-belt 54,49 S
+e pit/poles/collector_3 inserter 54,50
+e pit/poles/collector_5 transport-belt 54,55 S
+e pit/poles/collector_6 long-handed-inserter 54,53 S
+e pit/second/seam/1 electric-mining-drill 52,51 E resource=coal
+e pit/second/seam/2 storage-chest 54,51 bar=42
+e pit/second/seam/3 electric-mining-drill 56,51 W resource=coal
+e pit/third/seam/1 electric-mining-drill 52,54 E resource=coal
+e pit/third/seam/2 transport-belt 54,54 S
+e pit/third/seam/3 electric-mining-drill 56,54 W resource=coal

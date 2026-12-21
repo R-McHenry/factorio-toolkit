@@ -189,10 +189,10 @@ def routes():
     for (x,y),(i,j) in zip([(-14,-23),*ports],ports):
         assert max(abs(x-i),abs(y-j))<=2*cat.entity('roboport')['logistic_radius']
     radius=cat.entity('roboport')['construction_radius']
-    assert occupied[78,41] and occupied[22,-170]=='reachn3'
+    assert occupied[98,40] and occupied[22,-170]=='reachn3'
     for x,y in own:
         assert any(-radius<=x-i<radius and -radius<=y-j<radius
-                   for i,j in [*ports,(78,41)]), ('reach',x,y)
+                   for i,j in [*ports,(98,40)]), ('reach',x,y)
 
     def walk(q,goal):
         seen=set()

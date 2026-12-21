@@ -1,0 +1,13 @@
+fkp 3 kw_firstmill_bridge
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+e parts/1 small-electric-pole 48,44
+e parts/2 small-electric-pole 54,44
+e parts/3 small-electric-pole 60,44
+e parts/4 small-electric-pole 66,44
+e parts/5 small-electric-pole 72,44
+e parts/6 small-electric-pole 78,44
