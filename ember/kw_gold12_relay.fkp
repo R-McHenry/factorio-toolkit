@@ -1,0 +1,19 @@
+fkp 3 kw_gold12_relay
+inst relay module origin 228,123 rot 0 box 0,0,4,42
+inst relay/supply literal origin 228,123 rot 0
+w 0 copper relay/supply/1 relay/supply/2
+w 0 copper relay/supply/2 relay/supply/3
+w 0 copper relay/supply/3 relay/supply/4
+w 0 copper relay/supply/4 relay/supply/5
+w 0 copper relay/supply/5 relay/supply/6
+w 0 copper relay/supply/6 relay/supply/7
+w 0 copper relay/supply/7 relay/supply/8
+e relay/supply/1 small-electric-pole 228,123
+e relay/supply/2 small-electric-pole 228,129
+e relay/supply/3 small-electric-pole 228,135
+e relay/supply/4 small-electric-pole 228,141
+e relay/supply/5 small-electric-pole 228,147
+e relay/supply/6 small-electric-pole 228,153
+e relay/supply/7 small-electric-pole 228,159
+e relay/supply/8 small-electric-pole 228,165
+e relay/supply/9 roboport 231,164

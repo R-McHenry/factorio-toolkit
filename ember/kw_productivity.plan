@@ -1,0 +1,6 @@
+[
+  when done violetSupply
+  productivityBank: paste kw_productivity.fkp @0,0 ghosts strict
+  wire @255,76 small-electric-pole @258,75 small-electric-pole copper
+  wire @251,86 small-electric-pole @251,93 small-electric-pole copper
+]

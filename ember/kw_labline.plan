@@ -1,0 +1,17 @@
+# Reuse the starter labs. Feed their gear and inserter machines from the iron return.
+[
+  when done mill and done study and done shop and built minePort
+  labLine: paste kw_labline.fkp @0,0 ghosts strict
+  wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
+  wire @2,24 medium-electric-pole @2,27 small-electric-pole copper
+  wire @12,38 medium-electric-pole @12,41 small-electric-pole copper
+  wire @87,62 small-electric-pole @89,61 small-electric-pole copper
+]
+[
+  # Four AM2s consume 30 inserters and 30 belts per minute at nominal speed.
+  when built labLine and have assembling-machine-2 >= 6
+  upgrade @22,41 assembling-machine-1 assembling-machine-2
+  upgrade @22,44 assembling-machine-1 assembling-machine-2
+  upgrade @22,47 assembling-machine-1 assembling-machine-2
+  upgrade @22,50 assembling-machine-1 assembling-machine-2
+]

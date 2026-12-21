@@ -120,7 +120,7 @@ def check():
     assert cells[7,-35]=='kw_blast' and cells[212,51]==SUPPLY
     assert live[211,51]==('inserter',4) and live[210,51]==('transport-belt',12)
     assert live[208,51]==('transport-belt',4) and live[209,51]==('transport-belt',8)
-    assert cells[211,51]=='sb_chemfeed'
+    assert cells[211,51]=='kw_petrol_lane'
     assert (212,52) in anchors and (143,104) in anchors
     assert cells[147,107]=='kw_refine' and cells[148,101]==SUPPLY
 

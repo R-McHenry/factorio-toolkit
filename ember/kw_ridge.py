@@ -225,7 +225,7 @@ def routes():
     path |= walk((105,34),(110,63))
     assert belts[110,57]==('transport-belt',4,None)
     assert (111,57) not in occupied and (111,57) not in own
-    assert occupied[110,58]=='sb_chemfeed'
+    assert occupied[110,58]=='kw_petrol_lane'
     assert all((x,y) in path for x in (100,105,110) for y in (47,53,55,57))
     for x,y in bank:
         assert x in (103,108)

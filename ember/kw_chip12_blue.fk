@@ -1,0 +1,8 @@
+module ProcessorBank box (-9,-1) (4,57) {
+  line = Literal<file="kw_chip12_blue.ent"> @(0,0)
+  port green: in electronic-circuit @(-9,37,w)
+  port red: in advanced-circuit @(-2,-1,w)
+  port acid: in sulfuric-acid @(3,29,s)
+  port units: out processing-unit @(4,57,s)
+}
+processors = ProcessorBank @(270,14)

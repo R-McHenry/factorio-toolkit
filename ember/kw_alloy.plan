@@ -1,0 +1,16 @@
+# Replace sb_resin.fkp in the original resinEast order with kw_alloy_resin.fkp.
+[
+  when done resinEast and done launchSpine and built minePort
+  alloyRoutes: paste kw_alloy_feed.fkp @0,0 ghosts strict
+]
+[
+  when done alloyRoutes and research low-density-structure
+  alloy: paste kw_alloy_row.fkp @0,0 ghosts strict
+  wire @273,-19 small-electric-pole @277,-18 small-electric-pole copper
+]
+[
+  when done gold and done alloy and free requester-chest >= 1
+  alloyReturn: paste kw_alloy_return.fkp @0,0 ghosts strict
+  when built alloyReturn
+  request @239,122 requester-chest low-density-structure=120
+]

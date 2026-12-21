@@ -1,0 +1,64 @@
+import Assembler, Chest from "machines.fk"
+module Production12 box (0,0) (13,82) {
+  line = Literal<file="kw_violet12.ent"> @(0,0)
+  kiln0 = Assembler<entity=assembling-machine-2,recipe=electric-furnace> @(9,2)
+  kiln1 = Assembler<entity=assembling-machine-2,recipe=electric-furnace> @(9,5)
+  kiln2 = Assembler<entity=assembling-machine-2,recipe=electric-furnace> @(9,8)
+  kiln3 = Assembler<entity=assembling-machine-2,recipe=electric-furnace> @(9,11)
+  rod0 = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(9,14)
+  rod1 = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(9,18)
+  rod2 = Assembler<entity=assembling-machine-2,recipe=iron-stick> @(9,22)
+  rail0 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,36)
+  rail1 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,40)
+  rail2 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,44)
+  rail3 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,48)
+  rail4 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,52)
+  rail5 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,56)
+  rail6 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,60)
+  rail7 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,64)
+  rail8 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,68)
+  rail9 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,72)
+  rail10 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,76)
+  rail11 = Assembler<entity=assembling-machine-2,recipe=rail> @(5,80)
+  pack0 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,36)
+  pack1 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,40)
+  pack2 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,44)
+  pack3 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,48)
+  pack4 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,52)
+  pack5 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,56)
+  pack6 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,60)
+  pack7 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,64)
+  pack8 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,68)
+  pack9 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,72)
+  pack10 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,76)
+  pack11 = Assembler<entity=assembling-machine-2,recipe=production-science-pack> @(9,80)
+  finished = Chest<entity=storage-chest> @(10,33)
+  port brick: in stone-brick @(5,2,w)
+  port red: in advanced-circuit @(6,0,n)
+  port steel: in steel-plate @(13,0,n)
+  port moduleIn: in productivity-module @(11,0,n)
+  port rock: in stone @(3,10,n)
+  port plate: in iron-plate @(4,7,w)
+  net usebrick: brick -> kiln0.feed duty=0.715, kiln1.feed duty=0.715, kiln2.feed duty=0.715, kiln3.feed duty=0.715
+  net usered: red -> kiln0.feed duty=0.715, kiln1.feed duty=0.715, kiln2.feed duty=0.715, kiln3.feed duty=0.715
+  net usesteel: steel -> kiln0.feed duty=0.715, kiln1.feed duty=0.715, kiln2.feed duty=0.715, kiln3.feed duty=0.715, rail0.feed duty=0.358, rail1.feed duty=0.358, rail2.feed duty=0.358, rail3.feed duty=0.358, rail4.feed duty=0.358, rail5.feed duty=0.358, rail6.feed duty=0.358, rail7.feed duty=0.358, rail8.feed duty=0.358, rail9.feed duty=0.358, rail10.feed duty=0.358, rail11.feed duty=0.358
+  net userock: rock -> rail0.feed duty=0.358, rail1.feed duty=0.358, rail2.feed duty=0.358, rail3.feed duty=0.358, rail4.feed duty=0.358, rail5.feed duty=0.358, rail6.feed duty=0.358, rail7.feed duty=0.358, rail8.feed duty=0.358, rail9.feed duty=0.358, rail10.feed duty=0.358, rail11.feed duty=0.358
+  net useplate: plate -> rod0.feed duty=0.716, rod1.feed duty=0.716, rod2.feed duty=0.716
+  net usemodule: moduleIn -> pack0.feed, pack1.feed, pack2.feed, pack3.feed, pack4.feed, pack5.feed, pack6.feed, pack7.feed, pack8.feed, pack9.feed, pack10.feed, pack11.feed
+  net sticks: rod0.take duty=0.716, rod1.take duty=0.716, rod2.take duty=0.716 -> rail0.feed duty=0.358, rail1.feed duty=0.358, rail2.feed duty=0.358, rail3.feed duty=0.358, rail4.feed duty=0.358, rail5.feed duty=0.358, rail6.feed duty=0.358, rail7.feed duty=0.358, rail8.feed duty=0.358, rail9.feed duty=0.358, rail10.feed duty=0.358, rail11.feed duty=0.358
+  net furnaces: kiln0.take duty=0.715, kiln1.take duty=0.715, kiln2.take duty=0.715, kiln3.take duty=0.715 -> pack0.feed, pack1.feed, pack2.feed, pack3.feed, pack4.feed, pack5.feed, pack6.feed, pack7.feed, pack8.feed, pack9.feed, pack10.feed, pack11.feed
+  net direct0: rail0.take duty=0.358 -> pack0.feed
+  net direct1: rail1.take duty=0.358 -> pack1.feed
+  net direct2: rail2.take duty=0.358 -> pack2.feed
+  net direct3: rail3.take duty=0.358 -> pack3.feed
+  net direct4: rail4.take duty=0.358 -> pack4.feed
+  net direct5: rail5.take duty=0.358 -> pack5.feed
+  net direct6: rail6.take duty=0.358 -> pack6.feed
+  net direct7: rail7.take duty=0.358 -> pack7.feed
+  net direct8: rail8.take duty=0.358 -> pack8.feed
+  net direct9: rail9.take duty=0.358 -> pack9.feed
+  net direct10: rail10.take duty=0.358 -> pack10.feed
+  net direct11: rail11.take duty=0.358 -> pack11.feed
+  net science: pack0.take, pack1.take, pack2.take, pack3.take, pack4.take, pack5.take, pack6.take, pack7.take, pack8.take, pack9.take, pack10.take, pack11.take -> finished.fill
+}
+row = Production12 @(244,105)

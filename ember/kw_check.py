@@ -12,7 +12,7 @@ observed={(x,y):n for x,y,n in record}
 # The new layout replaces the old future academy relay.
 relays={p for p,n in observed.items() if n=='roboport'}-{(135,129)}
 spine_poles=set()
-science='kw_academy kw_quarryfeed kw_packsteel kw_violetfeed kw_framefeed kw_chipacid kw_frames kw_goldfeed kw_purple kw_yellow'.split()
+science='kw_academy kw_quarryfeed kw_packsteel kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_chip12_blue kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
 for name,kind,pos,d,attrs,foot in verify(expansion=True):
     if kind=='roboport':relays.add(pos)
     if kind=='small-electric-pole':spine_poles.add(pos)
@@ -92,15 +92,17 @@ def check_axis(stems,expected):
             if e.name in ('assembling-machine-2','chemical-plant'):
                 centres.append((*layout.xy(e),dict(e.attrs)['recipe']))
     assert Counter(recipe for _,_,recipe in centres)==expected,(stems,centres)
-    xs={x for x,_,_ in centres}
+    xs={x for x,_,recipe in centres if recipe!='rail'}
+    rails=[(x,y) for x,y,recipe in centres if recipe=='rail']
+    if rails:assert sorted(rails)==sorted((x-4,y) for x,y,r in centres if r=='production-science-pack')
     assert len(xs)==1,('misaligned machines',stems,centres)
     print(stems,'x',next(iter(xs)),len(centres),'centres aligned')
     return sorted(y for _,y,r in centres if r.endswith('science-pack'))
-check_axis('kw_framefeed kw_frames',{'battery':1,'electric-engine-unit':2,'flying-robot-frame':3})
-yellow=check_axis('sb_structures kw_yellow',{'low-density-structure':8,'utility-science-pack':3})
-purple=check_axis('sb_modules kw_violetfeed kw_purple',{
-    'speed-module':1,'productivity-module':3,'electric-furnace':1,'iron-stick':1,
-    'rail':2,'production-science-pack':3})
+check_axis('kw_air12_feed kw_air12',{'battery':4,'electric-engine-unit':6,'flying-robot-frame':12})
+yellow=check_axis('sb_structures kw_gold12',{'low-density-structure':8,'utility-science-pack':12})
+purple=check_axis('sb_modules kw_violet12_feed kw_violet12',{
+    'speed-module':1,'productivity-module':3,'electric-furnace':4,'iron-stick':3,
+    'rail':12,'production-science-pack':12})
 assert yellow==purple,('science rows',yellow,purple)
 
 # The early shops intersect the starter at their material taps. Compare the
@@ -162,10 +164,25 @@ if 'kw_ore2.fkp' in plan:
     kw_cuscale.iron_branch()
     kw_bankfeed.check()
     for stem in ('kw_eastcap_trunk','kw_eastcap_lead','kw_eastcap_rest','kw_orepair',
-                 'kw_ore2','sb_second','kw_bankfeed','kw_banktaps','kw_amspur',
+                 'kw_ore2','kw_yard_mill','kw_bankfeed','kw_banktaps','kw_amspur',
                  'kw_presscap','kw_cuscale_split','kw_cuscale_bin'):
         assert plan.count('paste '+stem+'.fkp ')==1,stem
     assert 'paste kw_firstore.fkp' not in plan
     assert 'when built steelrow' not in plan, 'The iron bypass replaces two tiles of steelrow'
-    assert 'when made steel-furnace >= 100' in plan
+    assert 'when made steel-furnace >= 148' in plan
     print('Iron and copper routes and bank inputs OK')
+
+# Verify local interfaces as well as the global footprint above.
+from kw_air12 import verify as verify_frames
+from kw_air12 import supported
+import kw_boulevard, kw_chip12, kw_yard, kw_labline, kw_fleet, kw_petrol
+import kw_generation, kw_frontier_east, kw_basin, kw_eastmill
+from fk.api import force
+force(research="none")
+for module in (kw_boulevard,kw_chip12,kw_yard,kw_labline,kw_fleet,kw_petrol,kw_frontier_east,kw_basin,kw_eastmill):
+    module.check()
+kw_generation.check_shop()
+kw_generation.check_plant()
+verify_frames()
+assert math.isclose(supported("kw_violet12","Production12")["production-science-pack"],540/7)
+print('Expansion and 12+12 science checked')

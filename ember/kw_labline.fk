@@ -1,0 +1,12 @@
+module RedIron box (0,2) (1,35) {
+  feed = Literal<file="kw_labline_red.ent"> @(0,0)
+}
+module GreenBelts box (0,0) (5,21) {
+  cell = Literal<file="kw_labline_green.ent"> @(0,0)
+}
+module ReturnLoad box (0,0) (3,1) {
+  taps = Literal<file="kw_labline_load.ent"> @(0,0)
+}
+red = RedIron @(2,25)
+green = GreenBelts @(11,39)
+supply = ReturnLoad @(88,61)

@@ -1,0 +1,57 @@
+inserter 17,85 N
+boiler 17,86 S
+steam-engine 17,90
+steam-engine 17,96
+pipe 17,93
+inserter 20,85 N
+boiler 20,86 S
+steam-engine 20,90
+steam-engine 20,96
+pipe 20,93
+inserter 23,85 N
+boiler 23,86 S
+steam-engine 23,90
+steam-engine 23,96
+pipe 23,93
+inserter 26,85 N
+boiler 26,86 S
+steam-engine 26,90
+steam-engine 26,96
+pipe 26,93
+inserter 29,85 N
+boiler 29,86 S
+steam-engine 29,90
+steam-engine 29,96
+pipe 29,93
+inserter 32,85 N
+boiler 32,86 S
+steam-engine 32,90
+steam-engine 32,96
+pipe 32,93
+inserter 35,85 N
+boiler 35,86 S
+steam-engine 35,90
+steam-engine 35,96
+pipe 35,93
+inserter 38,85 N
+boiler 38,86 S
+steam-engine 38,90
+steam-engine 38,96
+pipe 38,93
+inserter 41,85 N
+boiler 41,86 S
+steam-engine 41,90
+steam-engine 41,96
+pipe 41,93
+inserter 44,85 N
+boiler 44,86 S
+steam-engine 44,90
+steam-engine 44,96
+pipe 44,93
+small-electric-pole 18,93
+small-electric-pole 24,93
+small-electric-pole 30,93
+small-electric-pole 36,93
+small-electric-pole 42,93
+small-electric-pole 45,93
+small-electric-pole 46,87

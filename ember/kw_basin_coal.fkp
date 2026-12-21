@@ -1,0 +1,65 @@
+fkp 3 kw_basin_coal
+inst site module origin 0,0 rot 0 box 393,-151,411,-82
+inst site/mine literal origin 0,0 rot 0
+w 0 copper site/mine/1 site/mine/3
+w 0 copper site/mine/2 site/mine/4
+w 0 copper site/mine/3 site/mine/16
+w 0 copper site/mine/4 site/mine/5
+w 0 copper site/mine/4 site/mine/16
+w 0 copper site/mine/5 site/mine/6
+w 0 copper site/mine/6 site/mine/7
+w 0 copper site/mine/7 site/mine/8
+w 0 copper site/mine/7 site/mine/17
+w 0 copper site/mine/8 site/mine/9
+w 0 copper site/mine/9 site/mine/10
+w 0 copper site/mine/10 site/mine/11
+w 0 copper site/mine/11 site/mine/12
+w 0 copper site/mine/12 site/mine/13
+w 0 copper site/mine/13 site/mine/14
+w 0 copper site/mine/14 site/mine/15
+e site/mine/1 small-electric-pole 397,-151
+e site/mine/2 small-electric-pole 397,-143
+e site/mine/3 small-electric-pole 403,-151
+e site/mine/4 small-electric-pole 403,-143
+e site/mine/5 small-electric-pole 405,-137
+e site/mine/6 small-electric-pole 405,-131
+e site/mine/7 small-electric-pole 405,-125
+e site/mine/8 small-electric-pole 405,-123
+e site/mine/9 small-electric-pole 405,-117
+e site/mine/10 small-electric-pole 405,-111
+e site/mine/11 small-electric-pole 405,-106
+e site/mine/12 small-electric-pole 405,-100
+e site/mine/13 small-electric-pole 405,-94
+e site/mine/14 small-electric-pole 405,-88
+e site/mine/15 small-electric-pole 405,-82
+e site/mine/16 small-electric-pole 407,-147
+e site/mine/17 small-electric-pole 411,-125
+e site/mine/18 electric-mining-drill 395,-149 S
+e site/mine/19 electric-mining-drill 395,-145
+e site/mine/20 electric-mining-drill 398,-149 S
+e site/mine/21 electric-mining-drill 398,-145
+e site/mine/22 electric-mining-drill 401,-149 S
+e site/mine/23 electric-mining-drill 401,-145
+e site/mine/24 electric-mining-drill 404,-149 S
+e site/mine/25 electric-mining-drill 404,-145
+e site/mine/26 transport-belt 394,-147 W
+e site/mine/27 transport-belt 395,-147 W
+e site/mine/28 transport-belt 396,-147 W
+e site/mine/29 transport-belt 397,-147 W
+e site/mine/30 transport-belt 398,-147 W
+e site/mine/31 transport-belt 399,-147 W
+e site/mine/32 transport-belt 400,-147 W
+e site/mine/33 transport-belt 401,-147 W
+e site/mine/34 transport-belt 402,-147 W
+e site/mine/35 transport-belt 403,-147 W
+e site/mine/36 transport-belt 404,-147 W
+e site/mine/37 transport-belt 393,-147 S
+e site/mine/38 underground-belt 393,-146 S ug=in
+e site/mine/39 underground-belt 393,-141 S ug=out
+e site/mine/40 underground-belt 393,-140 S ug=in
+e site/mine/41 underground-belt 393,-135 S ug=out
+e site/mine/42 transport-belt 393,-134 S
+e site/mine/43 transport-belt 393,-133 S
+e site/mine/44 transport-belt 393,-132 S
+e site/mine/45 transport-belt 393,-131 S
+e site/mine/46 transport-belt 393,-130 S

@@ -1,0 +1,4 @@
+import Alloy16 from "kw_alloy.fk"
+west = Alloy16 @(276,-36)
+east = Alloy16 @(292,-36)
+post = Literal<file="kw_alloy_post.ent"> @(307,-20)

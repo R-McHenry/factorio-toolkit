@@ -11,7 +11,7 @@ from fk.api import Catalog, force, read_layout
 from spine_build import Parts
 
 # Source tiles being converted to tees. Their ordinary outputs continue straight.
-TAPS = {(105,49):'sb_head', (143,59):'sb_second'}
+TAPS = {(105,49):'sb_head', (143,59):'kw_yard_mill'}
 STEP = {0:(0,-1), 4:(1,0), 8:(0,1), 12:(-1,0)}
 
 
@@ -77,7 +77,7 @@ def check():
     planned=Path('kilnway.plan').read_text()
     own=('kw_bankfeed','kw_banktaps')
     pastes=set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',planned))
-    pastes.update((stem,'0','0') for stem in ('sb_second','kw_ore2'))
+    pastes.update((stem,'0','0') for stem in ('kw_yard_mill','kw_ore2'))
     for stem,a,b in sorted(pastes):
         if stem in own:continue
         l=read_layout(stem+'.fkp')
@@ -125,7 +125,7 @@ def check():
         walk((143,59),(153+35*east,13),east)
     assert all(k in reached or v[0]=='splitter' for k,v in cells.items())
     assert occupied[105,50]==('sb_head','transport-belt',8)
-    assert occupied[144,59]==('sb_second','transport-belt',4)
+    assert occupied[144,59]==('kw_yard_mill','transport-belt',4)
     print('Both plate routes reach both bank inputs, both through lanes remain open')
     print(Counter(v[0] for v in cells.values()))
 

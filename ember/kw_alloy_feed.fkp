@@ -1,0 +1,186 @@
+fkp 3 kw_alloy_feed
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 310,-41 S
+e parts/2 transport-belt 292,-40 W
+e parts/3 transport-belt 293,-40 W
+e parts/4 transport-belt 294,-40 W
+e parts/5 transport-belt 295,-40 W
+e parts/6 transport-belt 296,-40 W
+e parts/7 transport-belt 297,-40 W
+e parts/8 transport-belt 298,-40 W
+e parts/9 transport-belt 299,-40 W
+e parts/10 transport-belt 300,-40 W
+e parts/11 transport-belt 301,-40 W
+e parts/12 transport-belt 302,-40 W
+e parts/13 transport-belt 303,-40 W
+e parts/14 transport-belt 304,-40 W
+e parts/15 transport-belt 305,-40 W
+e parts/16 transport-belt 306,-40 W
+e parts/17 transport-belt 307,-40 W
+e parts/18 transport-belt 308,-40 W
+e parts/19 transport-belt 309,-40 W
+e parts/20 transport-belt 310,-40 W
+e parts/21 splitter 291,-40 W
+e parts/22 transport-belt 277,-40 W
+e parts/23 transport-belt 278,-40 W
+e parts/24 transport-belt 279,-40 W
+e parts/25 transport-belt 280,-40 W
+e parts/26 transport-belt 281,-40 W
+e parts/27 transport-belt 282,-40 W
+e parts/28 transport-belt 283,-40 W
+e parts/29 transport-belt 284,-40 W
+e parts/30 transport-belt 285,-40 W
+e parts/31 transport-belt 286,-40 W
+e parts/32 transport-belt 287,-40 W
+e parts/33 transport-belt 288,-40 W
+e parts/34 transport-belt 289,-40 W
+e parts/35 transport-belt 290,-40 W
+e parts/36 transport-belt 276,-40 S
+e parts/37 transport-belt 276,-39 S
+e parts/38 transport-belt 276,-38 S
+e parts/39 transport-belt 276,-37 S
+e parts/40 transport-belt 290,-39 S
+e parts/41 transport-belt 290,-38 S
+e parts/42 transport-belt 290,-37 S
+e parts/43 transport-belt 311,-41 S
+e parts/44 transport-belt 311,-40 S
+e parts/45 transport-belt 311,-39 S
+e parts/46 transport-belt 308,-38 W
+e parts/47 transport-belt 309,-38 W
+e parts/48 transport-belt 310,-38 W
+e parts/49 transport-belt 311,-38 W
+e parts/50 splitter 307,-38 W
+e parts/51 transport-belt 293,-38 W
+e parts/52 transport-belt 294,-38 W
+e parts/53 transport-belt 295,-38 W
+e parts/54 transport-belt 296,-38 W
+e parts/55 transport-belt 297,-38 W
+e parts/56 transport-belt 298,-38 W
+e parts/57 transport-belt 299,-38 W
+e parts/58 transport-belt 300,-38 W
+e parts/59 transport-belt 301,-38 W
+e parts/60 transport-belt 302,-38 W
+e parts/61 transport-belt 303,-38 W
+e parts/62 transport-belt 304,-38 W
+e parts/63 transport-belt 305,-38 W
+e parts/64 transport-belt 306,-38 W
+e parts/65 transport-belt 292,-38 S
+e parts/66 transport-belt 292,-37 S
+e parts/67 transport-belt 306,-37 S
+e parts/68 transport-belt 224,43
+e parts/69 transport-belt 224,44
+e parts/70 transport-belt 224,45
+e parts/71 underground-belt 224,42 ug=in
+e parts/72 underground-belt 224,37 ug=out
+e parts/73 underground-belt 224,36 ug=in
+e parts/74 underground-belt 224,31 ug=out
+e parts/75 underground-belt 224,30 ug=in
+e parts/76 underground-belt 224,25 ug=out
+e parts/77 underground-belt 224,24 ug=in
+e parts/78 underground-belt 224,19 ug=out
+e parts/79 underground-belt 224,18 ug=in
+e parts/80 underground-belt 224,13 ug=out
+e parts/81 underground-belt 224,12 ug=in
+e parts/82 underground-belt 224,7 ug=out
+e parts/83 underground-belt 224,6 ug=in
+e parts/84 underground-belt 224,1 ug=out
+e parts/85 underground-belt 224,0 ug=in
+e parts/86 underground-belt 224,-5 ug=out
+e parts/87 underground-belt 224,-6 ug=in
+e parts/88 underground-belt 224,-11 ug=out
+e parts/89 underground-belt 224,-12 ug=in
+e parts/90 underground-belt 224,-17 ug=out
+e parts/91 transport-belt 224,-19
+e parts/92 transport-belt 224,-18
+e parts/93 transport-belt 224,-20 E
+e parts/94 underground-belt 225,-20 E ug=in
+e parts/95 underground-belt 230,-20 E ug=out
+e parts/96 underground-belt 231,-20 E ug=in
+e parts/97 underground-belt 236,-20 E ug=out
+e parts/98 underground-belt 237,-20 E ug=in
+e parts/99 underground-belt 242,-20 E ug=out
+e parts/100 underground-belt 243,-20 E ug=in
+e parts/101 underground-belt 248,-20 E ug=out
+e parts/102 underground-belt 249,-20 E ug=in
+e parts/103 underground-belt 254,-20 E ug=out
+e parts/104 underground-belt 255,-20 E ug=in
+e parts/105 underground-belt 260,-20 E ug=out
+e parts/106 underground-belt 261,-20 E ug=in
+e parts/107 underground-belt 266,-20 E ug=out
+e parts/108 underground-belt 267,-20 E ug=in
+e parts/109 underground-belt 272,-20 E ug=out
+e parts/110 transport-belt 273,-20 E
+e parts/111 transport-belt 274,-20 E
+e parts/112 transport-belt 275,-20 S
+e parts/113 underground-belt 275,-19 S ug=in
+e parts/114 underground-belt 275,-14 S ug=out
+e parts/115 underground-belt 275,-13 S ug=in
+e parts/116 underground-belt 275,-8 S ug=out
+e parts/117 transport-belt 275,-7 S
+e parts/118 transport-belt 275,-6 S
+e parts/119 transport-belt 275,-5 S
+e parts/120 transport-belt 275,-4 E
+e parts/121 transport-belt 276,-4 E
+e parts/122 transport-belt 277,-4 E
+e parts/123 transport-belt 278,-4 E
+e parts/124 transport-belt 279,-4 E
+e parts/125 transport-belt 280,-4 E
+e parts/126 transport-belt 281,-4 E
+e parts/127 transport-belt 282,-4 E
+e parts/128 underground-belt 264,66 E ug=in
+e parts/129 underground-belt 269,66 E ug=out
+e parts/130 underground-belt 270,66 E ug=in
+e parts/131 underground-belt 275,66 E ug=out
+e parts/132 underground-belt 276,66 E ug=in
+e parts/133 underground-belt 281,66 E ug=out
+e parts/134 transport-belt 282,66 E
+e parts/135 transport-belt 283,66 E
+e parts/136 transport-belt 284,66
+e parts/137 underground-belt 284,65 ug=in
+e parts/138 underground-belt 284,60 ug=out
+e parts/139 underground-belt 284,59 ug=in
+e parts/140 underground-belt 284,54 ug=out
+e parts/141 underground-belt 284,53 ug=in
+e parts/142 underground-belt 284,48 ug=out
+e parts/143 underground-belt 284,47 ug=in
+e parts/144 underground-belt 284,42 ug=out
+e parts/145 underground-belt 284,41 ug=in
+e parts/146 underground-belt 284,36 ug=out
+e parts/147 underground-belt 284,35 ug=in
+e parts/148 underground-belt 284,30 ug=out
+e parts/149 underground-belt 284,29 ug=in
+e parts/150 underground-belt 284,24 ug=out
+e parts/151 underground-belt 284,23 ug=in
+e parts/152 underground-belt 284,18 ug=out
+e parts/153 underground-belt 284,17 ug=in
+e parts/154 underground-belt 284,12 ug=out
+e parts/155 underground-belt 284,11 ug=in
+e parts/156 underground-belt 284,6 ug=out
+e parts/157 underground-belt 284,5 ug=in
+e parts/158 underground-belt 284,0 ug=out
+e parts/159 transport-belt 284,-3
+e parts/160 transport-belt 284,-2
+e parts/161 transport-belt 284,-1
+e parts/162 transport-belt 284,-4 W
+e parts/163 transport-belt 283,-5
+e parts/164 transport-belt 283,-4
+e parts/165 splitter 284,-6
+e parts/166 transport-belt 283,-8
+e parts/167 transport-belt 283,-7
+e parts/168 transport-belt 284,-7 E
+e parts/169 transport-belt 285,-7 E
+e parts/170 transport-belt 286,-7 E
+e parts/171 transport-belt 287,-7 E
+e parts/172 transport-belt 288,-7 E
+e parts/173 transport-belt 289,-7 E
+e parts/174 transport-belt 290,-7 E
+e parts/175 transport-belt 291,-7 E
+e parts/176 transport-belt 292,-7 E
+e parts/177 transport-belt 293,-7 E
+e parts/178 transport-belt 294,-7 E
+e parts/179 transport-belt 295,-7 E
+e parts/180 transport-belt 296,-7 E
+e parts/181 transport-belt 297,-7 E
+e parts/182 transport-belt 298,-7 E
+e parts/183 transport-belt 299,-8
+e parts/184 transport-belt 299,-7

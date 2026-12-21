@@ -1,0 +1,22 @@
+inserter 256,76 N use_filters=true filters='[{"index":1,"name":"productivity-module"}]'
+small-electric-pole 251,93
+fast-inserter 251,91 W
+fast-inserter 251,92 W
+transport-belt 252,91 S
+transport-belt 252,92 E
+transport-belt 253,92 S
+transport-belt 249,85 S
+underground-belt 249,86 S ug=in
+underground-belt 249,91 S ug=out
+transport-belt 249,92 S
+transport-belt 249,93 W
+transport-belt 248,93 S
+transport-belt 248,94 E
+underground-belt 249,94 E ug=in
+underground-belt 252,94 E ug=out
+transport-belt 253,94 N
+transport-belt 253,93 E
+underground-belt 254,93 E ug=in
+underground-belt 257,93 E ug=out
+transport-belt 258,93 N
+transport-belt 258,92 W

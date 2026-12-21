@@ -1,6 +1,10 @@
 # Kilnway factory tests
 
-Use **30 blue packs/min** as the sustained planning allowance for one supplied bay after startup. Reserve 90 green circuits, 90 copper plates, 90 plastic, 30 engines and 15 sulfur each minute at the eastern bus inputs. Supply these before counting any surplus for other consumers. Delivery and consumption upstream of those inputs still need a game check.
+The [paired 12-machine test](kw_dozen_test.py) supplies the six purple inputs and three yellow inputs together. It runs both real layouts in the Factorio Oracle with no research bonuses. From minutes 6 through 10 the bins received 308 purple and 306 yellow packs, or **77 and 76.5 per minute**. The acceptance check measures both bins and requires 72/min each. Run `python -B kw_dozen_test.py` after changing the inputs, the final red-circuit turn or the handoffs.
+
+## Shared supply
+
+Use **30 blue packs/min** as the sustained planning allowance for one supplied bay after startup. Reserve 90 green circuits, 90 copper plates, 90 plastic, 30 engines and 15 sulfur each minute at the eastern bus inputs. Supply these before counting any surplus for other consumers. Measure those five inputs at the bus taps in each field run.
 
 ## Green circuit reserve
 
@@ -55,7 +59,7 @@ FK Oracle, Factorio 2.1.28, no research bonuses, free power, no enemies or const
 
 The previous south-route test included the 283-entity bay, 181-entity bus extension, 175-entity chemical delivery route and both source chests. The original inserter at (92,101) extracted 51.5 plastic/min, which capped the recipe at about 17.2 packs/min. Replacing it with a fast inserter raised measured plastic delivery to 90/min. With the new pickup, windows starting at minute 6 produced 19.5, 24 and 30.5 packs/min as the belts filled. Engines also took time to fill their line. With the same input rates they averaged 30.17/min starting at minute 3 and 37.83/min starting at minute 10.
 
-Allow both board copies for science plus other consumers. One copy has essentially no surplus for the mall or electric engines. A second copy on shared belts is a capacity assumption. The test measures one. The engine line has roughly 8 engines/min available after blue science, before robot pickup and other uses.
+Allow both board copies for science plus other consumers. One copy has essentially no surplus for the mall or electric engines. The shared-belt test above measures both banks together. The engine line has roughly 8 engines/min available after blue science, before robot pickup and other uses.
 
 ## Ore, fuel and smelting
 
@@ -70,7 +74,7 @@ Allow both board copies for science plus other consumers. One copy has essential
 
 The original arm admitted 54.5 coal/min and left 14 furnaces without fuel at the last reading. The steel row consumed less iron while starved, inflating the original iron figure. With the fast pickup all 44 furnaces were working at the end. The 68-furnace fixture also finished with every furnace working. Coal enters faster during startup to fill the belts and burner inventories. An input allowance is not a measurement of steady fuel burn.
 
-The second ore connection remains a planning assumption. The main plan only builds the first stack and the common fuel takeoff. These tests do not certify the ore remaining on Nauvis, the initial temporary ore bypass, the live coal supply or construction timing.
+The field run `kw_wave187` built both eastern iron stacks and delivered 35,892 iron plates by 3h06m50s. The supplied tests above isolate the effect of the belt merge and furnace count. Read the [campaign notes](KILNWAY-FRONTIER.md) for ore coverage and real construction timing.
 
 ```powershell
 python -B sb_metals.py --arm inserter

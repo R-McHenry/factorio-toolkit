@@ -1,0 +1,8 @@
+import Twin from "kilnway_cells.fk"
+module WestMill<ore,recipe,product> box (0,-8) (31,6) {
+  lines = Literal<file="kw_eastmill_mix.ent"> @(0,0)
+  bank = Stack<cell=Twin,ore=$ore,recipe=$recipe,product=$product,n=12,along=plates> @(23,0,rot 1)
+  port bulk: in $ore @(31,0,e)
+  port fuel: in coal @(31,-8,n)
+  port export: out $product @(0,0,w)
+}

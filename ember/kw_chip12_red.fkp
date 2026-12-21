@@ -1,0 +1,586 @@
+fkp 3 kw_chip12_red
+inst north module origin 238,24 rot 0 box -1,-42,28,25
+inst north/line literal origin 238,24 rot 0
+w 0 copper north/line/172 north/line/173
+w 0 copper north/line/172 north/line/178
+w 0 copper north/line/172 north/line/323
+w 0 copper north/line/173 north/line/179
+w 0 copper north/line/178 north/line/221
+w 0 copper north/line/178 north/line/329
+w 0 copper north/line/179 north/line/222
+w 0 copper north/line/221 north/line/228
+w 0 copper north/line/221 north/line/372
+w 0 copper north/line/222 north/line/229
+w 0 copper north/line/228 north/line/235
+w 0 copper north/line/228 north/line/379
+w 0 copper north/line/229 north/line/236
+w 0 copper north/line/235 north/line/242
+w 0 copper north/line/235 north/line/386
+w 0 copper north/line/236 north/line/243
+w 0 copper north/line/242 north/line/249
+w 0 copper north/line/242 north/line/393
+w 0 copper north/line/243 north/line/250
+w 0 copper north/line/249 north/line/256
+w 0 copper north/line/249 north/line/400
+w 0 copper north/line/250 north/line/257
+w 0 copper north/line/256 north/line/263
+w 0 copper north/line/256 north/line/407
+w 0 copper north/line/257 north/line/264
+w 0 copper north/line/263 north/line/270
+w 0 copper north/line/263 north/line/414
+w 0 copper north/line/264 north/line/271
+w 0 copper north/line/270 north/line/277
+w 0 copper north/line/270 north/line/421
+w 0 copper north/line/271 north/line/278
+w 0 copper north/line/277 north/line/284
+w 0 copper north/line/277 north/line/428
+w 0 copper north/line/278 north/line/285
+w 0 copper north/line/284 north/line/435
+w 0 copper north/line/285 north/line/533
+w 0 copper north/line/323 north/line/324
+w 0 copper north/line/324 north/line/330
+w 0 copper north/line/330 north/line/373
+w 0 copper north/line/373 north/line/380
+w 0 copper north/line/380 north/line/387
+w 0 copper north/line/387 north/line/394
+w 0 copper north/line/394 north/line/401
+w 0 copper north/line/401 north/line/408
+w 0 copper north/line/408 north/line/415
+w 0 copper north/line/415 north/line/422
+w 0 copper north/line/422 north/line/429
+w 0 copper north/line/422 north/line/534
+w 0 copper north/line/429 north/line/436
+e north/line/1 fast-inserter 238,24 S
+e north/line/2 fast-inserter 239,24 S
+e north/line/3 fast-inserter 240,24 S
+e north/line/4 transport-belt 238,23 E
+e north/line/5 transport-belt 239,23 E
+e north/line/6 transport-belt 240,23 E
+e north/line/7 transport-belt 241,23 E
+e north/line/8 transport-belt 242,23 E
+e north/line/9 transport-belt 243,23 E
+e north/line/10 transport-belt 244,23 E
+e north/line/11 transport-belt 245,23 E
+e north/line/12 transport-belt 246,23 E
+e north/line/13 transport-belt 247,23 E
+e north/line/14 transport-belt 248,23 E
+e north/line/15 transport-belt 249,23 E
+e north/line/16 transport-belt 250,23 E
+e north/line/17 transport-belt 251,23 E
+e north/line/18 transport-belt 252,23 E
+e north/line/19 underground-belt 253,23 E ug=in
+e north/line/20 underground-belt 256,23 E ug=out
+e north/line/21 transport-belt 257,23 E
+e north/line/22 transport-belt 258,23 E
+e north/line/23 transport-belt 259,23 E
+e north/line/24 transport-belt 260,23 E
+e north/line/25 transport-belt 261,23 E
+e north/line/26 transport-belt 262,23 E
+e north/line/27 transport-belt 263,23
+e north/line/28 underground-belt 263,22 ug=in
+e north/line/29 underground-belt 263,17 ug=out
+e north/line/30 underground-belt 263,16 ug=in
+e north/line/31 underground-belt 263,11 ug=out
+e north/line/32 underground-belt 263,10 ug=in
+e north/line/33 underground-belt 263,5 ug=out
+e north/line/34 underground-belt 263,4 ug=in
+e north/line/35 underground-belt 263,-1 ug=out
+e north/line/36 underground-belt 263,-2 ug=in
+e north/line/37 underground-belt 263,-7 ug=out
+e north/line/38 underground-belt 263,-8 ug=in
+e north/line/39 underground-belt 263,-13 ug=out
+e north/line/40 transport-belt 263,-15
+e north/line/41 transport-belt 263,-14
+e north/line/42 transport-belt 258,-16 W
+e north/line/43 transport-belt 259,-16 W
+e north/line/44 transport-belt 260,-16 W
+e north/line/45 transport-belt 261,-16 W
+e north/line/46 transport-belt 262,-16 W
+e north/line/47 transport-belt 263,-16 W
+e north/line/48 transport-belt 257,-16
+e north/line/49 transport-belt 256,-17 W
+e north/line/50 transport-belt 257,-17 W
+e north/line/51 transport-belt 255,-17 S
+e north/line/52 splitter 254,-16 S
+e north/line/53 transport-belt 254,-15 S
+e north/line/54 transport-belt 254,-14 S
+e north/line/55 transport-belt 254,-13 S
+e north/line/56 transport-belt 254,-12 S
+e north/line/57 transport-belt 254,-11 S
+e north/line/58 transport-belt 255,-15 S
+e north/line/59 transport-belt 255,-14 S
+e north/line/60 transport-belt 255,-13 S
+e north/line/61 transport-belt 255,-12 S
+e north/line/62 transport-belt 255,-11 S
+e north/line/63 transport-belt 237,27
+e north/line/64 transport-belt 237,28
+e north/line/65 transport-belt 237,29
+e north/line/66 transport-belt 237,30
+e north/line/67 transport-belt 237,26 E
+e north/line/68 underground-belt 238,26 E ug=in
+e north/line/69 underground-belt 243,26 E ug=out
+e north/line/70 transport-belt 244,26 E
+e north/line/71 transport-belt 245,26 E
+e north/line/72 transport-belt 246,26 E
+e north/line/73 transport-belt 247,26 E
+e north/line/74 transport-belt 248,26 E
+e north/line/75 transport-belt 249,26 E
+e north/line/76 transport-belt 250,26 E
+e north/line/77 transport-belt 251,26 E
+e north/line/78 transport-belt 252,26 E
+e north/line/79 transport-belt 253,26 E
+e north/line/80 transport-belt 254,-8
+e north/line/81 transport-belt 254,-7
+e north/line/82 transport-belt 254,-6
+e north/line/83 transport-belt 254,-5
+e north/line/84 transport-belt 254,-4
+e north/line/85 transport-belt 254,-3
+e north/line/86 transport-belt 254,-2
+e north/line/87 transport-belt 254,-1
+e north/line/88 transport-belt 254,0
+e north/line/89 transport-belt 254,1
+e north/line/90 transport-belt 254,2
+e north/line/91 transport-belt 254,3
+e north/line/92 transport-belt 254,4
+e north/line/93 transport-belt 254,5
+e north/line/94 transport-belt 254,6
+e north/line/95 transport-belt 254,7
+e north/line/96 transport-belt 254,8
+e north/line/97 transport-belt 254,9
+e north/line/98 transport-belt 254,10
+e north/line/99 transport-belt 254,11
+e north/line/100 transport-belt 254,12
+e north/line/101 transport-belt 254,13
+e north/line/102 transport-belt 254,14
+e north/line/103 transport-belt 254,15
+e north/line/104 transport-belt 254,16
+e north/line/105 transport-belt 254,17
+e north/line/106 transport-belt 254,18
+e north/line/107 transport-belt 254,19
+e north/line/108 transport-belt 254,20
+e north/line/109 transport-belt 254,21
+e north/line/110 transport-belt 254,22
+e north/line/111 transport-belt 254,23
+e north/line/112 transport-belt 254,24
+e north/line/113 transport-belt 254,25
+e north/line/114 transport-belt 254,26
+e north/line/115 transport-belt 238,28
+e north/line/116 transport-belt 238,29
+e north/line/117 transport-belt 238,30
+e north/line/118 transport-belt 238,31
+e north/line/119 transport-belt 238,27 E
+e north/line/120 underground-belt 239,27 E ug=in
+e north/line/121 underground-belt 244,27 E ug=out
+e north/line/122 transport-belt 245,27 E
+e north/line/123 transport-belt 246,27 E
+e north/line/124 transport-belt 247,27 E
+e north/line/125 transport-belt 248,27 E
+e north/line/126 transport-belt 249,27 E
+e north/line/127 transport-belt 250,27 E
+e north/line/128 transport-belt 251,27 E
+e north/line/129 transport-belt 252,27 E
+e north/line/130 transport-belt 253,27 E
+e north/line/131 transport-belt 254,27 E
+e north/line/132 transport-belt 255,-8
+e north/line/133 transport-belt 255,-7
+e north/line/134 transport-belt 255,-6
+e north/line/135 transport-belt 255,-5
+e north/line/136 transport-belt 255,-4
+e north/line/137 transport-belt 255,-3
+e north/line/138 transport-belt 255,-2
+e north/line/139 transport-belt 255,-1
+e north/line/140 transport-belt 255,0
+e north/line/141 transport-belt 255,1
+e north/line/142 transport-belt 255,2
+e north/line/143 transport-belt 255,3
+e north/line/144 transport-belt 255,4
+e north/line/145 transport-belt 255,5
+e north/line/146 transport-belt 255,6
+e north/line/147 transport-belt 255,7
+e north/line/148 transport-belt 255,8
+e north/line/149 transport-belt 255,9
+e north/line/150 transport-belt 255,10
+e north/line/151 transport-belt 255,11
+e north/line/152 transport-belt 255,12
+e north/line/153 transport-belt 255,13
+e north/line/154 transport-belt 255,14
+e north/line/155 transport-belt 255,15
+e north/line/156 transport-belt 255,16
+e north/line/157 transport-belt 255,17
+e north/line/158 transport-belt 255,18
+e north/line/159 transport-belt 255,19
+e north/line/160 transport-belt 255,20
+e north/line/161 transport-belt 255,21
+e north/line/162 transport-belt 255,22
+e north/line/163 transport-belt 255,23
+e north/line/164 transport-belt 255,24
+e north/line/165 transport-belt 255,25
+e north/line/166 transport-belt 255,26
+e north/line/167 transport-belt 255,27
+e north/line/168 assembling-machine-2 251,-14 recipe=copper-cable
+e north/line/169 fast-inserter 253,-14 E
+e north/line/170 fast-inserter 249,-15 E
+e north/line/171 fast-inserter 249,-14 E
+e north/line/172 small-electric-pole 253,-13
+e north/line/173 small-electric-pole 249,-13
+e north/line/174 assembling-machine-2 251,-11 recipe=copper-cable
+e north/line/175 fast-inserter 253,-11 E
+e north/line/176 fast-inserter 249,-12 E
+e north/line/177 fast-inserter 249,-11 E
+e north/line/178 small-electric-pole 253,-10
+e north/line/179 small-electric-pole 249,-10
+e north/line/180 transport-belt 248,-15 S
+e north/line/181 transport-belt 248,-14 S
+e north/line/182 transport-belt 248,-13 S
+e north/line/183 transport-belt 248,-12 S
+e north/line/184 transport-belt 248,-11 S
+e north/line/185 transport-belt 248,-10 S
+e north/line/186 transport-belt 248,-9 S
+e north/line/187 transport-belt 248,-8 S
+e north/line/188 transport-belt 248,-7 S
+e north/line/189 transport-belt 248,-6 S
+e north/line/190 transport-belt 248,-5 S
+e north/line/191 transport-belt 248,-4 S
+e north/line/192 transport-belt 248,-3 S
+e north/line/193 transport-belt 248,-2 S
+e north/line/194 transport-belt 248,-1 S
+e north/line/195 transport-belt 248,0 S
+e north/line/196 transport-belt 248,1 S
+e north/line/197 transport-belt 248,2 S
+e north/line/198 transport-belt 248,3 S
+e north/line/199 transport-belt 248,4 S
+e north/line/200 transport-belt 248,5 S
+e north/line/201 transport-belt 248,6 S
+e north/line/202 transport-belt 248,7 S
+e north/line/203 transport-belt 248,8 S
+e north/line/204 transport-belt 248,9 S
+e north/line/205 transport-belt 248,10 S
+e north/line/206 transport-belt 248,11 S
+e north/line/207 transport-belt 248,12 S
+e north/line/208 transport-belt 248,13 S
+e north/line/209 transport-belt 248,14 S
+e north/line/210 transport-belt 248,15 S
+e north/line/211 transport-belt 248,16 S
+e north/line/212 transport-belt 248,17 S
+e north/line/213 transport-belt 248,18 S
+e north/line/214 transport-belt 248,19 S
+e north/line/215 transport-belt 248,20 S
+e north/line/216 assembling-machine-2 251,-7 recipe=advanced-circuit
+e north/line/217 inserter 253,-7 E
+e north/line/218 long-handed-inserter 253,-8 E
+e north/line/219 fast-inserter 249,-7 W
+e north/line/220 long-handed-inserter 249,-8 E
+e north/line/221 small-electric-pole 253,-6
+e north/line/222 small-electric-pole 249,-6
+e north/line/223 assembling-machine-2 251,-4 recipe=advanced-circuit
+e north/line/224 inserter 253,-4 E
+e north/line/225 long-handed-inserter 253,-5 E
+e north/line/226 fast-inserter 249,-4 W
+e north/line/227 long-handed-inserter 249,-5 E
+e north/line/228 small-electric-pole 253,-3
+e north/line/229 small-electric-pole 249,-3
+e north/line/230 assembling-machine-2 251,-1 recipe=advanced-circuit
+e north/line/231 inserter 253,-1 E
+e north/line/232 long-handed-inserter 253,-2 E
+e north/line/233 fast-inserter 249,-1 W
+e north/line/234 long-handed-inserter 249,-2 E
+e north/line/235 small-electric-pole 253,0
+e north/line/236 small-electric-pole 249,0
+e north/line/237 assembling-machine-2 251,2 recipe=advanced-circuit
+e north/line/238 inserter 253,2 E
+e north/line/239 long-handed-inserter 253,1 E
+e north/line/240 fast-inserter 249,2 W
+e north/line/241 long-handed-inserter 249,1 E
+e north/line/242 small-electric-pole 253,3
+e north/line/243 small-electric-pole 249,3
+e north/line/244 assembling-machine-2 251,5 recipe=advanced-circuit
+e north/line/245 inserter 253,5 E
+e north/line/246 long-handed-inserter 253,4 E
+e north/line/247 fast-inserter 249,5 W
+e north/line/248 long-handed-inserter 249,4 E
+e north/line/249 small-electric-pole 253,6
+e north/line/250 small-electric-pole 249,6
+e north/line/251 assembling-machine-2 251,8 recipe=advanced-circuit
+e north/line/252 inserter 253,8 E
+e north/line/253 long-handed-inserter 253,7 E
+e north/line/254 fast-inserter 249,8 W
+e north/line/255 long-handed-inserter 249,7 E
+e north/line/256 small-electric-pole 253,9
+e north/line/257 small-electric-pole 249,9
+e north/line/258 assembling-machine-2 251,11 recipe=advanced-circuit
+e north/line/259 inserter 253,11 E
+e north/line/260 long-handed-inserter 253,10 E
+e north/line/261 fast-inserter 249,11 W
+e north/line/262 long-handed-inserter 249,10 E
+e north/line/263 small-electric-pole 253,12
+e north/line/264 small-electric-pole 249,12
+e north/line/265 assembling-machine-2 251,14 recipe=advanced-circuit
+e north/line/266 inserter 253,14 E
+e north/line/267 long-handed-inserter 253,13 E
+e north/line/268 fast-inserter 249,14 W
+e north/line/269 long-handed-inserter 249,13 E
+e north/line/270 small-electric-pole 253,15
+e north/line/271 small-electric-pole 249,15
+e north/line/272 assembling-machine-2 251,17 recipe=advanced-circuit
+e north/line/273 inserter 253,17 E
+e north/line/274 long-handed-inserter 253,16 E
+e north/line/275 fast-inserter 249,17 W
+e north/line/276 long-handed-inserter 249,16 E
+e north/line/277 small-electric-pole 253,18
+e north/line/278 small-electric-pole 249,18
+e north/line/279 assembling-machine-2 251,20 recipe=advanced-circuit
+e north/line/280 inserter 253,20 E
+e north/line/281 long-handed-inserter 253,19 E
+e north/line/282 fast-inserter 249,20 W
+e north/line/283 long-handed-inserter 249,19 E
+e north/line/284 small-electric-pole 253,21
+e north/line/285 small-electric-pole 249,21
+e north/line/286 transport-belt 247,-11
+e north/line/287 transport-belt 247,-10
+e north/line/288 transport-belt 247,-9
+e north/line/289 transport-belt 247,-8
+e north/line/290 transport-belt 247,-7
+e north/line/291 transport-belt 247,-6
+e north/line/292 transport-belt 247,-5
+e north/line/293 transport-belt 247,-4
+e north/line/294 transport-belt 247,-3
+e north/line/295 transport-belt 247,-2
+e north/line/296 transport-belt 247,-1
+e north/line/297 transport-belt 247,0
+e north/line/298 transport-belt 247,1
+e north/line/299 transport-belt 247,2
+e north/line/300 transport-belt 247,3
+e north/line/301 transport-belt 247,4
+e north/line/302 transport-belt 247,5
+e north/line/303 transport-belt 247,6
+e north/line/304 transport-belt 247,7
+e north/line/305 transport-belt 247,8
+e north/line/306 transport-belt 247,9
+e north/line/307 transport-belt 247,10
+e north/line/308 transport-belt 247,11
+e north/line/309 transport-belt 247,12
+e north/line/310 transport-belt 247,13
+e north/line/311 transport-belt 247,14
+e north/line/312 transport-belt 247,15
+e north/line/313 transport-belt 247,16
+e north/line/314 transport-belt 247,17
+e north/line/315 transport-belt 247,18
+e north/line/316 transport-belt 247,19
+e north/line/317 underground-belt 247,-12 ug=in
+e north/line/318 underground-belt 247,-17 ug=out
+e north/line/319 assembling-machine-2 258,-14 recipe=copper-cable
+e north/line/320 fast-inserter 256,-14 W
+e north/line/321 fast-inserter 260,-15 W
+e north/line/322 fast-inserter 260,-14 W
+e north/line/323 small-electric-pole 256,-13
+e north/line/324 small-electric-pole 260,-13
+e north/line/325 assembling-machine-2 258,-11 recipe=copper-cable
+e north/line/326 fast-inserter 256,-11 W
+e north/line/327 fast-inserter 260,-12 W
+e north/line/328 fast-inserter 260,-11 W
+e north/line/329 small-electric-pole 256,-10
+e north/line/330 small-electric-pole 260,-10
+e north/line/331 transport-belt 261,-15 S
+e north/line/332 transport-belt 261,-14 S
+e north/line/333 transport-belt 261,-13 S
+e north/line/334 transport-belt 261,-12 S
+e north/line/335 transport-belt 261,-11 S
+e north/line/336 transport-belt 261,-10 S
+e north/line/337 transport-belt 261,-9 S
+e north/line/338 transport-belt 261,-8 S
+e north/line/339 transport-belt 261,-7 S
+e north/line/340 transport-belt 261,-6 S
+e north/line/341 transport-belt 261,-5 S
+e north/line/342 transport-belt 261,-4 S
+e north/line/343 transport-belt 261,-3 S
+e north/line/344 transport-belt 261,-2 S
+e north/line/345 transport-belt 261,-1 S
+e north/line/346 transport-belt 261,0 S
+e north/line/347 transport-belt 261,1 S
+e north/line/348 transport-belt 261,2 S
+e north/line/349 transport-belt 261,3 S
+e north/line/350 transport-belt 261,4 S
+e north/line/351 transport-belt 261,5 S
+e north/line/352 transport-belt 261,6 S
+e north/line/353 transport-belt 261,7 S
+e north/line/354 transport-belt 261,8 S
+e north/line/355 transport-belt 261,9 S
+e north/line/356 transport-belt 261,10 S
+e north/line/357 transport-belt 261,11 S
+e north/line/358 transport-belt 261,12 S
+e north/line/359 transport-belt 261,13 S
+e north/line/360 transport-belt 261,14 S
+e north/line/361 transport-belt 261,15 S
+e north/line/362 transport-belt 261,16 S
+e north/line/363 transport-belt 261,17 S
+e north/line/364 transport-belt 261,18 S
+e north/line/365 transport-belt 261,19 S
+e north/line/366 transport-belt 261,20 S
+e north/line/367 assembling-machine-2 258,-7 recipe=advanced-circuit
+e north/line/368 inserter 256,-7 W
+e north/line/369 long-handed-inserter 256,-8 W
+e north/line/370 fast-inserter 260,-7 E
+e north/line/371 long-handed-inserter 260,-8 W
+e north/line/372 small-electric-pole 256,-6
+e north/line/373 small-electric-pole 260,-6
+e north/line/374 assembling-machine-2 258,-4 recipe=advanced-circuit
+e north/line/375 inserter 256,-4 W
+e north/line/376 long-handed-inserter 256,-5 W
+e north/line/377 fast-inserter 260,-4 E
+e north/line/378 long-handed-inserter 260,-5 W
+e north/line/379 small-electric-pole 256,-3
+e north/line/380 small-electric-pole 260,-3
+e north/line/381 assembling-machine-2 258,-1 recipe=advanced-circuit
+e north/line/382 inserter 256,-1 W
+e north/line/383 long-handed-inserter 256,-2 W
+e north/line/384 fast-inserter 260,-1 E
+e north/line/385 long-handed-inserter 260,-2 W
+e north/line/386 small-electric-pole 256,0
+e north/line/387 small-electric-pole 260,0
+e north/line/388 assembling-machine-2 258,2 recipe=advanced-circuit
+e north/line/389 inserter 256,2 W
+e north/line/390 long-handed-inserter 256,1 W
+e north/line/391 fast-inserter 260,2 E
+e north/line/392 long-handed-inserter 260,1 W
+e north/line/393 small-electric-pole 256,3
+e north/line/394 small-electric-pole 260,3
+e north/line/395 assembling-machine-2 258,5 recipe=advanced-circuit
+e north/line/396 inserter 256,5 W
+e north/line/397 long-handed-inserter 256,4 W
+e north/line/398 fast-inserter 260,5 E
+e north/line/399 long-handed-inserter 260,4 W
+e north/line/400 small-electric-pole 256,6
+e north/line/401 small-electric-pole 260,6
+e north/line/402 assembling-machine-2 258,8 recipe=advanced-circuit
+e north/line/403 inserter 256,8 W
+e north/line/404 long-handed-inserter 256,7 W
+e north/line/405 fast-inserter 260,8 E
+e north/line/406 long-handed-inserter 260,7 W
+e north/line/407 small-electric-pole 256,9
+e north/line/408 small-electric-pole 260,9
+e north/line/409 assembling-machine-2 258,11 recipe=advanced-circuit
+e north/line/410 inserter 256,11 W
+e north/line/411 long-handed-inserter 256,10 W
+e north/line/412 fast-inserter 260,11 E
+e north/line/413 long-handed-inserter 260,10 W
+e north/line/414 small-electric-pole 256,12
+e north/line/415 small-electric-pole 260,12
+e north/line/416 assembling-machine-2 258,14 recipe=advanced-circuit
+e north/line/417 inserter 256,14 W
+e north/line/418 long-handed-inserter 256,13 W
+e north/line/419 fast-inserter 260,14 E
+e north/line/420 long-handed-inserter 260,13 W
+e north/line/421 small-electric-pole 256,15
+e north/line/422 small-electric-pole 260,15
+e north/line/423 assembling-machine-2 258,17 recipe=advanced-circuit
+e north/line/424 inserter 256,17 W
+e north/line/425 long-handed-inserter 256,16 W
+e north/line/426 fast-inserter 260,17 E
+e north/line/427 long-handed-inserter 260,16 W
+e north/line/428 small-electric-pole 256,18
+e north/line/429 small-electric-pole 260,18
+e north/line/430 assembling-machine-2 258,20 recipe=advanced-circuit
+e north/line/431 inserter 256,20 W
+e north/line/432 long-handed-inserter 256,19 W
+e north/line/433 fast-inserter 260,20 E
+e north/line/434 long-handed-inserter 260,19 W
+e north/line/435 small-electric-pole 256,21
+e north/line/436 small-electric-pole 260,21
+e north/line/437 transport-belt 262,-11
+e north/line/438 transport-belt 262,-10
+e north/line/439 transport-belt 262,-9
+e north/line/440 transport-belt 262,-8
+e north/line/441 transport-belt 262,-7
+e north/line/442 transport-belt 262,-6
+e north/line/443 transport-belt 262,-5
+e north/line/444 transport-belt 262,-4
+e north/line/445 transport-belt 262,-3
+e north/line/446 transport-belt 262,-2
+e north/line/447 transport-belt 262,-1
+e north/line/448 transport-belt 262,0
+e north/line/449 transport-belt 262,1
+e north/line/450 transport-belt 262,2
+e north/line/451 transport-belt 262,3
+e north/line/452 transport-belt 262,4
+e north/line/453 transport-belt 262,5
+e north/line/454 transport-belt 262,6
+e north/line/455 transport-belt 262,7
+e north/line/456 transport-belt 262,8
+e north/line/457 transport-belt 262,9
+e north/line/458 transport-belt 262,10
+e north/line/459 transport-belt 262,11
+e north/line/460 transport-belt 262,12
+e north/line/461 transport-belt 262,13
+e north/line/462 transport-belt 262,14
+e north/line/463 transport-belt 262,15
+e north/line/464 transport-belt 262,16
+e north/line/465 transport-belt 262,17
+e north/line/466 transport-belt 262,18
+e north/line/467 transport-belt 262,19
+e north/line/468 underground-belt 262,-12 ug=in
+e north/line/469 underground-belt 262,-17 ug=out
+e north/line/470 transport-belt 247,-18 E
+e north/line/471 transport-belt 248,-18 E
+e north/line/472 transport-belt 249,-18 E
+e north/line/473 transport-belt 250,-18 E
+e north/line/474 transport-belt 251,-18 E
+e north/line/475 transport-belt 252,-18 E
+e north/line/476 transport-belt 253,-18 E
+e north/line/477 transport-belt 254,-18 E
+e north/line/478 transport-belt 255,-18 E
+e north/line/479 transport-belt 256,-18 E
+e north/line/480 transport-belt 257,-18 E
+e north/line/481 transport-belt 258,-18 E
+e north/line/482 transport-belt 259,-18 E
+e north/line/483 transport-belt 260,-18 E
+e north/line/484 transport-belt 261,-18 E
+e north/line/485 transport-belt 262,-18 E
+e north/line/486 transport-belt 263,-18 E
+e north/line/487 transport-belt 264,-18 E
+e north/line/488 transport-belt 265,-18 E
+e north/line/489 transport-belt 266,-18 S
+e north/line/490 underground-belt 266,-17 S ug=in
+e north/line/491 underground-belt 266,-12 S ug=out
+e north/line/492 underground-belt 266,-11 S ug=in
+e north/line/493 underground-belt 266,-6 S ug=out
+e north/line/494 underground-belt 266,-5 S ug=in
+e north/line/495 underground-belt 266,0 S ug=out
+e north/line/496 underground-belt 266,1 S ug=in
+e north/line/497 underground-belt 266,6 S ug=out
+e north/line/498 underground-belt 266,7 S ug=in
+e north/line/499 underground-belt 266,12 S ug=out
+e north/line/500 transport-belt 266,13 S
+e north/line/501 transport-belt 266,14 S
+e north/line/502 transport-belt 266,15 S
+e north/line/503 transport-belt 266,16 S
+e north/line/504 transport-belt 266,17 S
+e north/line/505 transport-belt 266,18 S
+e north/line/506 transport-belt 266,19 S
+e north/line/507 transport-belt 266,20 S
+e north/line/508 transport-belt 266,21 S
+e north/line/509 transport-belt 266,22 S
+e north/line/510 transport-belt 266,23 S
+e north/line/511 transport-belt 266,24 S
+e north/line/512 transport-belt 266,25 S
+e north/line/513 transport-belt 266,26 S
+e north/line/514 transport-belt 266,27 S
+e north/line/515 transport-belt 266,28 S
+e north/line/516 transport-belt 266,29 S
+e north/line/517 transport-belt 266,30 S
+e north/line/518 transport-belt 266,31 S
+e north/line/519 transport-belt 266,32 S
+e north/line/520 transport-belt 266,33 S
+e north/line/521 transport-belt 266,34 S
+e north/line/522 transport-belt 266,35 S
+e north/line/523 transport-belt 266,36 S
+e north/line/524 transport-belt 266,37 S
+e north/line/525 transport-belt 266,38 S
+e north/line/526 transport-belt 266,39 S
+e north/line/527 transport-belt 266,40 S
+e north/line/528 transport-belt 266,41 S
+e north/line/529 underground-belt 266,42 S ug=in
+e north/line/530 underground-belt 266,47 S ug=out
+e north/line/531 transport-belt 266,48 S
+e north/line/532 transport-belt 266,49 S
+e north/line/533 small-electric-pole 248,28
+e north/line/534 small-electric-pole 264,15

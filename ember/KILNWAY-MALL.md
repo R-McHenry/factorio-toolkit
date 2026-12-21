@@ -20,7 +20,7 @@ The common layout is ordered when the launch spine is issued. The 29 recipe grou
 
 The seven rows and their bus junctions take 1,974 surface belts, 166 underground endpoints, 22 splitters, 188 small poles, five roboports, 85 regular arms, 50 long arms, 36 fast arms, 49 AM2s and 49 storage chests. Include this demand in the starter supply budget. Two parallel feeds run south at x264 and x265. Underground crossings leave y39, y42, y44, y50, y55 and y66 free. The extra roboport at (276,100) joins the launch district to the hall.
 
-Three live branches in the compiled layout draw steel at (253,66), green circuits at (257,55) and advanced circuits at (260,50). The y52 reserve reaches x263. Future extension across the two drops will need an underground crossing. Extra red circuit production is needed for sustained simultaneous module and mall demand. The original 30/min northern line was already allocated to modules.
+Three live branches in the compiled layout draw steel at (253,66), green circuits at (257,55) and advanced circuits at (260,50). The processor extension draws greens from y52 and y55. It expands the northern red line to 24 AM2s. Measure red supply to the module plant and the processor line separately because both use the same crossing.
 
 [Plate feeders](mall_feed.py) take the unused ends of y60 and y63 south at x234 and x233. The hall gets ordinary iron and copper on splitters. Two AM2s make gears and three more make cable, pipe and sticks from the same plate lanes. This adds 418 transport belts, eight underground endpoints, two splitters, 15 small poles, two roboports, 12 fast inserters and five AM2s. Brick and concrete enter from the east beside the stick assembler.
 

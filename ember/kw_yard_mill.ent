@@ -1,0 +1,156 @@
+transport-belt 118,25 E
+transport-belt 119,25 E
+transport-belt 120,25 E
+transport-belt 121,25 E
+transport-belt 122,25 E
+transport-belt 123,25 E
+transport-belt 124,25 S
+transport-belt 124,26 E
+transport-belt 133,26 S
+transport-belt 133,27 S
+transport-belt 133,28 S
+transport-belt 133,29 S
+transport-belt 133,30 S
+splitter 133,31 S
+transport-belt 129,32 W
+transport-belt 130,32 W
+transport-belt 131,32 W
+transport-belt 132,32 W
+transport-belt 133,32 W
+transport-belt 134,32 E
+transport-belt 135,32 E
+transport-belt 136,32 E
+transport-belt 137,32 E
+transport-belt 128,32 S
+transport-belt 128,33 S
+transport-belt 138,32 S
+transport-belt 138,33 S
+splitter 125,27 E
+transport-belt 126,27 E
+transport-belt 127,27 S
+transport-belt 127,28 S
+transport-belt 127,29 S
+transport-belt 127,30 S
+transport-belt 127,31 S
+transport-belt 127,32 E
+transport-belt 126,26 E
+transport-belt 127,26 E
+transport-belt 128,26 E
+transport-belt 129,26 E
+transport-belt 130,26 E
+transport-belt 131,26 E
+underground-belt 132,26 E ug=in
+underground-belt 134,26 E ug=out
+transport-belt 135,26 E
+transport-belt 136,26 E
+transport-belt 137,26 E
+transport-belt 138,26 E
+transport-belt 139,26 S
+transport-belt 139,27 S
+transport-belt 139,28 S
+transport-belt 139,29 S
+transport-belt 139,30 S
+transport-belt 139,31 S
+transport-belt 139,32 W
+small-electric-pole 129,34
+small-electric-pole 129,38
+small-electric-pole 129,42
+small-electric-pole 129,46
+small-electric-pole 129,50
+small-electric-pole 129,54
+small-electric-pole 129,56
+small-electric-pole 132,34
+small-electric-pole 132,38
+small-electric-pole 132,42
+small-electric-pole 132,46
+small-electric-pole 132,50
+small-electric-pole 132,54
+small-electric-pole 132,56
+small-electric-pole 134,34
+small-electric-pole 134,38
+small-electric-pole 134,42
+small-electric-pole 134,46
+small-electric-pole 134,50
+small-electric-pole 134,54
+small-electric-pole 134,56
+small-electric-pole 137,34
+small-electric-pole 137,38
+small-electric-pole 137,42
+small-electric-pole 137,46
+small-electric-pole 137,50
+small-electric-pole 137,54
+small-electric-pole 137,56
+transport-belt 133,58 S
+transport-belt 133,59 E
+transport-belt 134,59 E
+transport-belt 135,59 E
+transport-belt 136,59 E
+transport-belt 137,59 E
+transport-belt 138,59 E
+transport-belt 140,59 E
+transport-belt 141,59 E
+transport-belt 142,59 E
+transport-belt 143,59 E
+transport-belt 144,59 E
+transport-belt 145,59 E
+transport-belt 146,59 E
+transport-belt 147,59 E
+transport-belt 148,59 E
+transport-belt 149,59 E
+transport-belt 150,59 E
+transport-belt 151,59 E
+transport-belt 152,59 E
+transport-belt 153,59 E
+transport-belt 154,59 E
+transport-belt 155,59 E
+transport-belt 156,59 E
+splitter 157,59 E output_priority=right
+transport-belt 158,59 E
+transport-belt 159,59 E
+transport-belt 160,59 E
+transport-belt 161,59 E
+transport-belt 162,59 E
+transport-belt 163,59 E
+transport-belt 164,59 E
+transport-belt 165,59 E
+transport-belt 166,59 E
+transport-belt 167,59 E
+transport-belt 168,59 E
+transport-belt 169,59 E
+transport-belt 170,59 E
+transport-belt 171,59 E
+transport-belt 172,59 E
+transport-belt 173,59 E
+transport-belt 174,59 E
+transport-belt 175,59 E
+transport-belt 176,59 E
+transport-belt 177,59 E
+transport-belt 178,59 E
+transport-belt 179,59 E
+transport-belt 180,59 E
+transport-belt 181,59 E
+transport-belt 182,59 E
+transport-belt 183,59 E
+transport-belt 184,59 E
+transport-belt 185,59 E
+transport-belt 186,59 E
+transport-belt 187,59 E
+transport-belt 188,59 E
+transport-belt 189,59 E
+transport-belt 190,59 E
+transport-belt 191,59 E
+transport-belt 192,59 E
+transport-belt 193,59 E
+transport-belt 194,59 E
+transport-belt 195,59 E
+transport-belt 196,59 E
+transport-belt 197,59 E
+transport-belt 198,59 E
+transport-belt 199,59 E
+transport-belt 200,59 E
+transport-belt 201,59 E
+transport-belt 202,59 E
+transport-belt 203,59 E
+transport-belt 204,59 E
+transport-belt 205,59 E
+transport-belt 206,59 E

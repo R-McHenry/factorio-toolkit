@@ -1,0 +1,13 @@
+[
+  # One relay covers both 12-machine pack rows at the south end of the campus.
+  when done school
+  packRelay: paste kw_gold12_relay.fkp @0,0 ghosts strict
+  wire @228,117 small-electric-pole @228,123 small-electric-pole copper
+]
+[
+  when done processors and done structures and done school
+  goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
+  when research utility-science-pack
+  gold: paste kw_gold12.fkp @0,0 ghosts strict
+  wire @232,118 small-electric-pole @237,123 small-electric-pole copper
+]

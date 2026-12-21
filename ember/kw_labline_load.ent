@@ -1,0 +1,7 @@
+small-electric-pole 1,0
+fast-inserter 2,0 N
+fast-inserter 3,0 N
+transport-belt 3,1 W
+transport-belt 2,1 W
+transport-belt 1,1 W
+transport-belt 0,1 N

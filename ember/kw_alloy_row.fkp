@@ -1,0 +1,608 @@
+fkp 3 kw_alloy_row
+inst east module origin 292,-36 rot 0 box 0,0,14,27
+inst east/lane literal origin 292,-36 rot 0
+inst east/press0 module origin 295,-31 rot 0 box -1,-1,1,1
+inst east/press0/m literal origin 295,-31 rot 0
+inst east/press1 module origin 295,-28 rot 0 box -1,-1,1,1
+inst east/press1/m literal origin 295,-28 rot 0
+inst east/press2 module origin 295,-25 rot 0 box -1,-1,1,1
+inst east/press2/m literal origin 295,-25 rot 0
+inst east/press3 module origin 295,-22 rot 0 box -1,-1,1,1
+inst east/press3/m literal origin 295,-22 rot 0
+inst east/press4 module origin 295,-19 rot 0 box -1,-1,1,1
+inst east/press4/m literal origin 295,-19 rot 0
+inst east/press5 module origin 295,-16 rot 0 box -1,-1,1,1
+inst east/press5/m literal origin 295,-16 rot 0
+inst east/press6 module origin 295,-13 rot 0 box -1,-1,1,1
+inst east/press6/m literal origin 295,-13 rot 0
+inst east/press7 module origin 295,-10 rot 0 box -1,-1,1,1
+inst east/press7/m literal origin 295,-10 rot 0
+inst east/press8 module origin 303,-31 rot 0 box -1,-1,1,1
+inst east/press8/m literal origin 303,-31 rot 0
+inst east/press9 module origin 303,-28 rot 0 box -1,-1,1,1
+inst east/press9/m literal origin 303,-28 rot 0
+inst east/press10 module origin 303,-25 rot 0 box -1,-1,1,1
+inst east/press10/m literal origin 303,-25 rot 0
+inst east/press11 module origin 303,-22 rot 0 box -1,-1,1,1
+inst east/press11/m literal origin 303,-22 rot 0
+inst east/press12 module origin 303,-19 rot 0 box -1,-1,1,1
+inst east/press12/m literal origin 303,-19 rot 0
+inst east/press13 module origin 303,-16 rot 0 box -1,-1,1,1
+inst east/press13/m literal origin 303,-16 rot 0
+inst east/press14 module origin 303,-13 rot 0 box -1,-1,1,1
+inst east/press14/m literal origin 303,-13 rot 0
+inst east/press15 module origin 303,-10 rot 0 box -1,-1,1,1
+inst east/press15/m literal origin 303,-10 rot 0
+inst east/stock module origin 299,-36 rot 0 box 0,0,0,0
+inst east/stock/m literal origin 299,-36 rot 0
+inst post literal origin 307,-20 rot 0
+inst west module origin 276,-36 rot 0 box 0,0,14,27
+inst west/lane literal origin 276,-36 rot 0
+inst west/press0 module origin 279,-31 rot 0 box -1,-1,1,1
+inst west/press0/m literal origin 279,-31 rot 0
+inst west/press1 module origin 279,-28 rot 0 box -1,-1,1,1
+inst west/press1/m literal origin 279,-28 rot 0
+inst west/press2 module origin 279,-25 rot 0 box -1,-1,1,1
+inst west/press2/m literal origin 279,-25 rot 0
+inst west/press3 module origin 279,-22 rot 0 box -1,-1,1,1
+inst west/press3/m literal origin 279,-22 rot 0
+inst west/press4 module origin 279,-19 rot 0 box -1,-1,1,1
+inst west/press4/m literal origin 279,-19 rot 0
+inst west/press5 module origin 279,-16 rot 0 box -1,-1,1,1
+inst west/press5/m literal origin 279,-16 rot 0
+inst west/press6 module origin 279,-13 rot 0 box -1,-1,1,1
+inst west/press6/m literal origin 279,-13 rot 0
+inst west/press7 module origin 279,-10 rot 0 box -1,-1,1,1
+inst west/press7/m literal origin 279,-10 rot 0
+inst west/press8 module origin 287,-31 rot 0 box -1,-1,1,1
+inst west/press8/m literal origin 287,-31 rot 0
+inst west/press9 module origin 287,-28 rot 0 box -1,-1,1,1
+inst west/press9/m literal origin 287,-28 rot 0
+inst west/press10 module origin 287,-25 rot 0 box -1,-1,1,1
+inst west/press10/m literal origin 287,-25 rot 0
+inst west/press11 module origin 287,-22 rot 0 box -1,-1,1,1
+inst west/press11/m literal origin 287,-22 rot 0
+inst west/press12 module origin 287,-19 rot 0 box -1,-1,1,1
+inst west/press12/m literal origin 287,-19 rot 0
+inst west/press13 module origin 287,-16 rot 0 box -1,-1,1,1
+inst west/press13/m literal origin 287,-16 rot 0
+inst west/press14 module origin 287,-13 rot 0 box -1,-1,1,1
+inst west/press14/m literal origin 287,-13 rot 0
+inst west/press15 module origin 287,-10 rot 0 box -1,-1,1,1
+inst west/press15/m literal origin 287,-10 rot 0
+inst west/stock module origin 283,-36 rot 0 box 0,0,0,0
+inst west/stock/m literal origin 283,-36 rot 0
+net east/east
+net east/metal
+net east/resin
+net east/shells
+net east/west
+net west/east
+net west/metal
+net west/resin
+net west/shells
+net west/west
+w 0 copper east/lane/130 east/lane/136
+w 0 copper east/lane/135 east/lane/136
+w 0 copper east/lane/135 east/lane/140
+w 0 copper east/lane/135 west/lane/176
+w 0 copper east/lane/136 east/lane/141
+w 0 copper east/lane/136 east/lane/175
+w 0 copper east/lane/140 east/lane/145
+w 0 copper east/lane/141 east/lane/146
+w 0 copper east/lane/145 east/lane/150
+w 0 copper east/lane/146 east/lane/151
+w 0 copper east/lane/150 east/lane/155
+w 0 copper east/lane/151 east/lane/156
+w 0 copper east/lane/155 east/lane/160
+w 0 copper east/lane/156 east/lane/161
+w 0 copper east/lane/160 east/lane/165
+w 0 copper east/lane/161 east/lane/166
+w 0 copper east/lane/165 east/lane/170
+w 0 copper east/lane/166 east/lane/171
+w 0 copper east/lane/175 east/lane/176
+w 0 copper east/lane/175 east/lane/180
+w 0 copper east/lane/176 east/lane/181
+w 0 copper east/lane/180 east/lane/185
+w 0 copper east/lane/181 east/lane/186
+w 0 copper east/lane/185 east/lane/190
+w 0 copper east/lane/186 east/lane/191
+w 0 copper east/lane/190 east/lane/195
+w 0 copper east/lane/191 post/1
+w 0 copper east/lane/195 east/lane/200
+w 0 copper east/lane/196 east/lane/201
+w 0 copper east/lane/196 post/1
+w 0 copper east/lane/200 east/lane/205
+w 0 copper east/lane/201 east/lane/206
+w 0 copper east/lane/205 east/lane/210
+w 0 copper east/lane/206 east/lane/211
+w 0 copper west/lane/130 west/lane/136
+w 0 copper west/lane/135 west/lane/136
+w 0 copper west/lane/135 west/lane/140
+w 0 copper west/lane/136 west/lane/141
+w 0 copper west/lane/136 west/lane/175
+w 0 copper west/lane/140 west/lane/145
+w 0 copper west/lane/141 west/lane/146
+w 0 copper west/lane/145 west/lane/150
+w 0 copper west/lane/146 west/lane/151
+w 0 copper west/lane/150 west/lane/155
+w 0 copper west/lane/151 west/lane/156
+w 0 copper west/lane/155 west/lane/160
+w 0 copper west/lane/156 west/lane/161
+w 0 copper west/lane/160 west/lane/165
+w 0 copper west/lane/161 west/lane/166
+w 0 copper west/lane/165 west/lane/170
+w 0 copper west/lane/166 west/lane/171
+w 0 copper west/lane/175 west/lane/176
+w 0 copper west/lane/175 west/lane/180
+w 0 copper west/lane/176 west/lane/181
+w 0 copper west/lane/180 west/lane/185
+w 0 copper west/lane/181 west/lane/186
+w 0 copper west/lane/185 west/lane/190
+w 0 copper west/lane/186 west/lane/191
+w 0 copper west/lane/190 west/lane/195
+w 0 copper west/lane/191 west/lane/196
+w 0 copper west/lane/195 west/lane/200
+w 0 copper west/lane/196 west/lane/201
+w 0 copper west/lane/200 west/lane/205
+w 0 copper west/lane/201 west/lane/206
+w 0 copper west/lane/205 west/lane/210
+w 0 copper west/lane/206 west/lane/211
+e east/lane/1 transport-belt 292,-36 S
+e east/lane/2 transport-belt 292,-35 S
+e east/lane/3 transport-belt 292,-34 S
+e east/lane/4 transport-belt 292,-33 S
+e east/lane/5 transport-belt 292,-32 S
+e east/lane/6 transport-belt 292,-31 S
+e east/lane/7 transport-belt 292,-30 S
+e east/lane/8 transport-belt 292,-29 S
+e east/lane/9 transport-belt 292,-28 S
+e east/lane/10 transport-belt 292,-27 S
+e east/lane/11 transport-belt 292,-26 S
+e east/lane/12 transport-belt 292,-25 S
+e east/lane/13 transport-belt 292,-24 S
+e east/lane/14 transport-belt 292,-23 S
+e east/lane/15 transport-belt 292,-22 S
+e east/lane/16 transport-belt 292,-21 S
+e east/lane/17 transport-belt 292,-20 S
+e east/lane/18 transport-belt 292,-19 S
+e east/lane/19 transport-belt 292,-18 S
+e east/lane/20 transport-belt 292,-17 S
+e east/lane/21 transport-belt 292,-16 S
+e east/lane/22 transport-belt 292,-15 S
+e east/lane/23 transport-belt 292,-14 S
+e east/lane/24 transport-belt 292,-13 S
+e east/lane/25 transport-belt 292,-12 S
+e east/lane/26 transport-belt 292,-11 S
+e east/lane/27 transport-belt 292,-10 S
+e east/lane/28 transport-belt 306,-36 S
+e east/lane/29 transport-belt 306,-35 S
+e east/lane/30 transport-belt 306,-34 S
+e east/lane/31 transport-belt 306,-33 S
+e east/lane/32 transport-belt 306,-32 S
+e east/lane/33 transport-belt 306,-31 S
+e east/lane/34 transport-belt 306,-30 S
+e east/lane/35 transport-belt 306,-29 S
+e east/lane/36 transport-belt 306,-28 S
+e east/lane/37 transport-belt 306,-27 S
+e east/lane/38 transport-belt 306,-26 S
+e east/lane/39 transport-belt 306,-25 S
+e east/lane/40 transport-belt 306,-24 S
+e east/lane/41 transport-belt 306,-23 S
+e east/lane/42 transport-belt 306,-22 S
+e east/lane/43 transport-belt 306,-21 S
+e east/lane/44 transport-belt 306,-20 S
+e east/lane/45 transport-belt 306,-19 S
+e east/lane/46 transport-belt 306,-18 S
+e east/lane/47 transport-belt 306,-17 S
+e east/lane/48 transport-belt 306,-16 S
+e east/lane/49 transport-belt 306,-15 S
+e east/lane/50 transport-belt 306,-14 S
+e east/lane/51 transport-belt 306,-13 S
+e east/lane/52 transport-belt 306,-12 S
+e east/lane/53 transport-belt 306,-11 S
+e east/lane/54 transport-belt 306,-10 S
+e east/lane/55 transport-belt 299,-32
+e east/lane/56 transport-belt 299,-31
+e east/lane/57 transport-belt 299,-30
+e east/lane/58 transport-belt 299,-29
+e east/lane/59 transport-belt 299,-28
+e east/lane/60 transport-belt 299,-27
+e east/lane/61 transport-belt 299,-26
+e east/lane/62 transport-belt 299,-25
+e east/lane/63 transport-belt 299,-24
+e east/lane/64 transport-belt 299,-23
+e east/lane/65 transport-belt 299,-22
+e east/lane/66 transport-belt 299,-21
+e east/lane/67 transport-belt 299,-20
+e east/lane/68 transport-belt 299,-19
+e east/lane/69 transport-belt 299,-18
+e east/lane/70 transport-belt 299,-17
+e east/lane/71 transport-belt 299,-16
+e east/lane/72 transport-belt 299,-15
+e east/lane/73 transport-belt 299,-14
+e east/lane/74 transport-belt 299,-13
+e east/lane/75 transport-belt 299,-12
+e east/lane/76 transport-belt 299,-11
+e east/lane/77 transport-belt 299,-10
+e east/lane/78 transport-belt 299,-9
+e east/lane/79 transport-belt 298,-33
+e east/lane/80 transport-belt 298,-32
+e east/lane/81 transport-belt 298,-31
+e east/lane/82 transport-belt 298,-30
+e east/lane/83 transport-belt 298,-29
+e east/lane/84 transport-belt 298,-28
+e east/lane/85 transport-belt 298,-27
+e east/lane/86 transport-belt 298,-26
+e east/lane/87 transport-belt 298,-25
+e east/lane/88 transport-belt 298,-24
+e east/lane/89 transport-belt 298,-23
+e east/lane/90 transport-belt 298,-22
+e east/lane/91 transport-belt 298,-21
+e east/lane/92 transport-belt 298,-20
+e east/lane/93 transport-belt 298,-19
+e east/lane/94 transport-belt 298,-18
+e east/lane/95 transport-belt 298,-17
+e east/lane/96 transport-belt 298,-16
+e east/lane/97 transport-belt 298,-15
+e east/lane/98 transport-belt 298,-14
+e east/lane/99 transport-belt 298,-13
+e east/lane/100 transport-belt 298,-12
+e east/lane/101 transport-belt 298,-11
+e east/lane/102 transport-belt 298,-10
+e east/lane/103 transport-belt 300,-33
+e east/lane/104 transport-belt 300,-32
+e east/lane/105 transport-belt 300,-31
+e east/lane/106 transport-belt 300,-30
+e east/lane/107 transport-belt 300,-29
+e east/lane/108 transport-belt 300,-28
+e east/lane/109 transport-belt 300,-27
+e east/lane/110 transport-belt 300,-26
+e east/lane/111 transport-belt 300,-25
+e east/lane/112 transport-belt 300,-24
+e east/lane/113 transport-belt 300,-23
+e east/lane/114 transport-belt 300,-22
+e east/lane/115 transport-belt 300,-21
+e east/lane/116 transport-belt 300,-20
+e east/lane/117 transport-belt 300,-19
+e east/lane/118 transport-belt 300,-18
+e east/lane/119 transport-belt 300,-17
+e east/lane/120 transport-belt 300,-16
+e east/lane/121 transport-belt 300,-15
+e east/lane/122 transport-belt 300,-14
+e east/lane/123 transport-belt 300,-13
+e east/lane/124 transport-belt 300,-12
+e east/lane/125 transport-belt 300,-11
+e east/lane/126 transport-belt 300,-10
+e east/lane/127 transport-belt 298,-34 E
+e east/lane/128 transport-belt 300,-34 W
+e east/lane/129 transport-belt 299,-34
+e east/lane/130 small-electric-pole 297,-34
+e east/lane/131 fast-inserter 299,-35 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e east/lane/132 fast-inserter 293,-31 W
+e east/lane/133 long-handed-inserter 297,-32 E
+e east/lane/134 inserter 297,-31 W
+e east/lane/135 small-electric-pole 293,-30
+e east/lane/136 small-electric-pole 297,-30
+e east/lane/137 fast-inserter 293,-28 W
+e east/lane/138 long-handed-inserter 297,-29 E
+e east/lane/139 inserter 297,-28 W
+e east/lane/140 small-electric-pole 293,-27
+e east/lane/141 small-electric-pole 297,-27
+e east/lane/142 fast-inserter 293,-25 W
+e east/lane/143 long-handed-inserter 297,-26 E
+e east/lane/144 inserter 297,-25 W
+e east/lane/145 small-electric-pole 293,-24
+e east/lane/146 small-electric-pole 297,-24
+e east/lane/147 fast-inserter 293,-22 W
+e east/lane/148 long-handed-inserter 297,-23 E
+e east/lane/149 inserter 297,-22 W
+e east/lane/150 small-electric-pole 293,-21
+e east/lane/151 small-electric-pole 297,-21
+e east/lane/152 fast-inserter 293,-19 W
+e east/lane/153 long-handed-inserter 297,-20 E
+e east/lane/154 inserter 297,-19 W
+e east/lane/155 small-electric-pole 293,-18
+e east/lane/156 small-electric-pole 297,-18
+e east/lane/157 fast-inserter 293,-16 W
+e east/lane/158 long-handed-inserter 297,-17 E
+e east/lane/159 inserter 297,-16 W
+e east/lane/160 small-electric-pole 293,-15
+e east/lane/161 small-electric-pole 297,-15
+e east/lane/162 fast-inserter 293,-13 W
+e east/lane/163 long-handed-inserter 297,-14 E
+e east/lane/164 inserter 297,-13 W
+e east/lane/165 small-electric-pole 293,-12
+e east/lane/166 small-electric-pole 297,-12
+e east/lane/167 fast-inserter 293,-10 W
+e east/lane/168 long-handed-inserter 297,-11 E
+e east/lane/169 inserter 297,-10 W
+e east/lane/170 small-electric-pole 293,-9
+e east/lane/171 small-electric-pole 297,-9
+e east/lane/172 fast-inserter 305,-31 E
+e east/lane/173 long-handed-inserter 301,-32 W
+e east/lane/174 inserter 301,-31 E
+e east/lane/175 small-electric-pole 301,-30
+e east/lane/176 small-electric-pole 305,-30
+e east/lane/177 fast-inserter 305,-28 E
+e east/lane/178 long-handed-inserter 301,-29 W
+e east/lane/179 inserter 301,-28 E
+e east/lane/180 small-electric-pole 301,-27
+e east/lane/181 small-electric-pole 305,-27
+e east/lane/182 fast-inserter 305,-25 E
+e east/lane/183 long-handed-inserter 301,-26 W
+e east/lane/184 inserter 301,-25 E
+e east/lane/185 small-electric-pole 301,-24
+e east/lane/186 small-electric-pole 305,-24
+e east/lane/187 fast-inserter 305,-22 E
+e east/lane/188 long-handed-inserter 301,-23 W
+e east/lane/189 inserter 301,-22 E
+e east/lane/190 small-electric-pole 301,-21
+e east/lane/191 small-electric-pole 305,-21
+e east/lane/192 fast-inserter 305,-19 E
+e east/lane/193 long-handed-inserter 301,-20 W
+e east/lane/194 inserter 301,-19 E
+e east/lane/195 small-electric-pole 301,-18
+e east/lane/196 small-electric-pole 305,-18
+e east/lane/197 fast-inserter 305,-16 E
+e east/lane/198 long-handed-inserter 301,-17 W
+e east/lane/199 inserter 301,-16 E
+e east/lane/200 small-electric-pole 301,-15
+e east/lane/201 small-electric-pole 305,-15
+e east/lane/202 fast-inserter 305,-13 E
+e east/lane/203 long-handed-inserter 301,-14 W
+e east/lane/204 inserter 301,-13 E
+e east/lane/205 small-electric-pole 301,-12
+e east/lane/206 small-electric-pole 305,-12
+e east/lane/207 fast-inserter 305,-10 E
+e east/lane/208 long-handed-inserter 301,-11 W
+e east/lane/209 inserter 301,-10 E
+e east/lane/210 small-electric-pole 301,-9
+e east/lane/211 small-electric-pole 305,-9
+e east/press0/m/m assembling-machine-2 295,-31 recipe=low-density-structure
+e east/press1/m/m assembling-machine-2 295,-28 recipe=low-density-structure
+e east/press2/m/m assembling-machine-2 295,-25 recipe=low-density-structure
+e east/press3/m/m assembling-machine-2 295,-22 recipe=low-density-structure
+e east/press4/m/m assembling-machine-2 295,-19 recipe=low-density-structure
+e east/press5/m/m assembling-machine-2 295,-16 recipe=low-density-structure
+e east/press6/m/m assembling-machine-2 295,-13 recipe=low-density-structure
+e east/press7/m/m assembling-machine-2 295,-10 recipe=low-density-structure
+e east/press8/m/m assembling-machine-2 303,-31 recipe=low-density-structure
+e east/press9/m/m assembling-machine-2 303,-28 recipe=low-density-structure
+e east/press10/m/m assembling-machine-2 303,-25 recipe=low-density-structure
+e east/press11/m/m assembling-machine-2 303,-22 recipe=low-density-structure
+e east/press12/m/m assembling-machine-2 303,-19 recipe=low-density-structure
+e east/press13/m/m assembling-machine-2 303,-16 recipe=low-density-structure
+e east/press14/m/m assembling-machine-2 303,-13 recipe=low-density-structure
+e east/press15/m/m assembling-machine-2 303,-10 recipe=low-density-structure
+e east/stock/m/m storage-chest 299,-36
+e post/1 small-electric-pole 307,-20
+e post/2 roboport 310,-22
+e west/lane/1 transport-belt 276,-36 S
+e west/lane/2 transport-belt 276,-35 S
+e west/lane/3 transport-belt 276,-34 S
+e west/lane/4 transport-belt 276,-33 S
+e west/lane/5 transport-belt 276,-32 S
+e west/lane/6 transport-belt 276,-31 S
+e west/lane/7 transport-belt 276,-30 S
+e west/lane/8 transport-belt 276,-29 S
+e west/lane/9 transport-belt 276,-28 S
+e west/lane/10 transport-belt 276,-27 S
+e west/lane/11 transport-belt 276,-26 S
+e west/lane/12 transport-belt 276,-25 S
+e west/lane/13 transport-belt 276,-24 S
+e west/lane/14 transport-belt 276,-23 S
+e west/lane/15 transport-belt 276,-22 S
+e west/lane/16 transport-belt 276,-21 S
+e west/lane/17 transport-belt 276,-20 S
+e west/lane/18 transport-belt 276,-19 S
+e west/lane/19 transport-belt 276,-18 S
+e west/lane/20 transport-belt 276,-17 S
+e west/lane/21 transport-belt 276,-16 S
+e west/lane/22 transport-belt 276,-15 S
+e west/lane/23 transport-belt 276,-14 S
+e west/lane/24 transport-belt 276,-13 S
+e west/lane/25 transport-belt 276,-12 S
+e west/lane/26 transport-belt 276,-11 S
+e west/lane/27 transport-belt 276,-10 S
+e west/lane/28 transport-belt 290,-36 S
+e west/lane/29 transport-belt 290,-35 S
+e west/lane/30 transport-belt 290,-34 S
+e west/lane/31 transport-belt 290,-33 S
+e west/lane/32 transport-belt 290,-32 S
+e west/lane/33 transport-belt 290,-31 S
+e west/lane/34 transport-belt 290,-30 S
+e west/lane/35 transport-belt 290,-29 S
+e west/lane/36 transport-belt 290,-28 S
+e west/lane/37 transport-belt 290,-27 S
+e west/lane/38 transport-belt 290,-26 S
+e west/lane/39 transport-belt 290,-25 S
+e west/lane/40 transport-belt 290,-24 S
+e west/lane/41 transport-belt 290,-23 S
+e west/lane/42 transport-belt 290,-22 S
+e west/lane/43 transport-belt 290,-21 S
+e west/lane/44 transport-belt 290,-20 S
+e west/lane/45 transport-belt 290,-19 S
+e west/lane/46 transport-belt 290,-18 S
+e west/lane/47 transport-belt 290,-17 S
+e west/lane/48 transport-belt 290,-16 S
+e west/lane/49 transport-belt 290,-15 S
+e west/lane/50 transport-belt 290,-14 S
+e west/lane/51 transport-belt 290,-13 S
+e west/lane/52 transport-belt 290,-12 S
+e west/lane/53 transport-belt 290,-11 S
+e west/lane/54 transport-belt 290,-10 S
+e west/lane/55 transport-belt 283,-32
+e west/lane/56 transport-belt 283,-31
+e west/lane/57 transport-belt 283,-30
+e west/lane/58 transport-belt 283,-29
+e west/lane/59 transport-belt 283,-28
+e west/lane/60 transport-belt 283,-27
+e west/lane/61 transport-belt 283,-26
+e west/lane/62 transport-belt 283,-25
+e west/lane/63 transport-belt 283,-24
+e west/lane/64 transport-belt 283,-23
+e west/lane/65 transport-belt 283,-22
+e west/lane/66 transport-belt 283,-21
+e west/lane/67 transport-belt 283,-20
+e west/lane/68 transport-belt 283,-19
+e west/lane/69 transport-belt 283,-18
+e west/lane/70 transport-belt 283,-17
+e west/lane/71 transport-belt 283,-16
+e west/lane/72 transport-belt 283,-15
+e west/lane/73 transport-belt 283,-14
+e west/lane/74 transport-belt 283,-13
+e west/lane/75 transport-belt 283,-12
+e west/lane/76 transport-belt 283,-11
+e west/lane/77 transport-belt 283,-10
+e west/lane/78 transport-belt 283,-9
+e west/lane/79 transport-belt 282,-33
+e west/lane/80 transport-belt 282,-32
+e west/lane/81 transport-belt 282,-31
+e west/lane/82 transport-belt 282,-30
+e west/lane/83 transport-belt 282,-29
+e west/lane/84 transport-belt 282,-28
+e west/lane/85 transport-belt 282,-27
+e west/lane/86 transport-belt 282,-26
+e west/lane/87 transport-belt 282,-25
+e west/lane/88 transport-belt 282,-24
+e west/lane/89 transport-belt 282,-23
+e west/lane/90 transport-belt 282,-22
+e west/lane/91 transport-belt 282,-21
+e west/lane/92 transport-belt 282,-20
+e west/lane/93 transport-belt 282,-19
+e west/lane/94 transport-belt 282,-18
+e west/lane/95 transport-belt 282,-17
+e west/lane/96 transport-belt 282,-16
+e west/lane/97 transport-belt 282,-15
+e west/lane/98 transport-belt 282,-14
+e west/lane/99 transport-belt 282,-13
+e west/lane/100 transport-belt 282,-12
+e west/lane/101 transport-belt 282,-11
+e west/lane/102 transport-belt 282,-10
+e west/lane/103 transport-belt 284,-33
+e west/lane/104 transport-belt 284,-32
+e west/lane/105 transport-belt 284,-31
+e west/lane/106 transport-belt 284,-30
+e west/lane/107 transport-belt 284,-29
+e west/lane/108 transport-belt 284,-28
+e west/lane/109 transport-belt 284,-27
+e west/lane/110 transport-belt 284,-26
+e west/lane/111 transport-belt 284,-25
+e west/lane/112 transport-belt 284,-24
+e west/lane/113 transport-belt 284,-23
+e west/lane/114 transport-belt 284,-22
+e west/lane/115 transport-belt 284,-21
+e west/lane/116 transport-belt 284,-20
+e west/lane/117 transport-belt 284,-19
+e west/lane/118 transport-belt 284,-18
+e west/lane/119 transport-belt 284,-17
+e west/lane/120 transport-belt 284,-16
+e west/lane/121 transport-belt 284,-15
+e west/lane/122 transport-belt 284,-14
+e west/lane/123 transport-belt 284,-13
+e west/lane/124 transport-belt 284,-12
+e west/lane/125 transport-belt 284,-11
+e west/lane/126 transport-belt 284,-10
+e west/lane/127 transport-belt 282,-34 E
+e west/lane/128 transport-belt 284,-34 W
+e west/lane/129 transport-belt 283,-34
+e west/lane/130 small-electric-pole 281,-34
+e west/lane/131 fast-inserter 283,-35 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e west/lane/132 fast-inserter 277,-31 W
+e west/lane/133 long-handed-inserter 281,-32 E
+e west/lane/134 inserter 281,-31 W
+e west/lane/135 small-electric-pole 277,-30
+e west/lane/136 small-electric-pole 281,-30
+e west/lane/137 fast-inserter 277,-28 W
+e west/lane/138 long-handed-inserter 281,-29 E
+e west/lane/139 inserter 281,-28 W
+e west/lane/140 small-electric-pole 277,-27
+e west/lane/141 small-electric-pole 281,-27
+e west/lane/142 fast-inserter 277,-25 W
+e west/lane/143 long-handed-inserter 281,-26 E
+e west/lane/144 inserter 281,-25 W
+e west/lane/145 small-electric-pole 277,-24
+e west/lane/146 small-electric-pole 281,-24
+e west/lane/147 fast-inserter 277,-22 W
+e west/lane/148 long-handed-inserter 281,-23 E
+e west/lane/149 inserter 281,-22 W
+e west/lane/150 small-electric-pole 277,-21
+e west/lane/151 small-electric-pole 281,-21
+e west/lane/152 fast-inserter 277,-19 W
+e west/lane/153 long-handed-inserter 281,-20 E
+e west/lane/154 inserter 281,-19 W
+e west/lane/155 small-electric-pole 277,-18
+e west/lane/156 small-electric-pole 281,-18
+e west/lane/157 fast-inserter 277,-16 W
+e west/lane/158 long-handed-inserter 281,-17 E
+e west/lane/159 inserter 281,-16 W
+e west/lane/160 small-electric-pole 277,-15
+e west/lane/161 small-electric-pole 281,-15
+e west/lane/162 fast-inserter 277,-13 W
+e west/lane/163 long-handed-inserter 281,-14 E
+e west/lane/164 inserter 281,-13 W
+e west/lane/165 small-electric-pole 277,-12
+e west/lane/166 small-electric-pole 281,-12
+e west/lane/167 fast-inserter 277,-10 W
+e west/lane/168 long-handed-inserter 281,-11 E
+e west/lane/169 inserter 281,-10 W
+e west/lane/170 small-electric-pole 277,-9
+e west/lane/171 small-electric-pole 281,-9
+e west/lane/172 fast-inserter 289,-31 E
+e west/lane/173 long-handed-inserter 285,-32 W
+e west/lane/174 inserter 285,-31 E
+e west/lane/175 small-electric-pole 285,-30
+e west/lane/176 small-electric-pole 289,-30
+e west/lane/177 fast-inserter 289,-28 E
+e west/lane/178 long-handed-inserter 285,-29 W
+e west/lane/179 inserter 285,-28 E
+e west/lane/180 small-electric-pole 285,-27
+e west/lane/181 small-electric-pole 289,-27
+e west/lane/182 fast-inserter 289,-25 E
+e west/lane/183 long-handed-inserter 285,-26 W
+e west/lane/184 inserter 285,-25 E
+e west/lane/185 small-electric-pole 285,-24
+e west/lane/186 small-electric-pole 289,-24
+e west/lane/187 fast-inserter 289,-22 E
+e west/lane/188 long-handed-inserter 285,-23 W
+e west/lane/189 inserter 285,-22 E
+e west/lane/190 small-electric-pole 285,-21
+e west/lane/191 small-electric-pole 289,-21
+e west/lane/192 fast-inserter 289,-19 E
+e west/lane/193 long-handed-inserter 285,-20 W
+e west/lane/194 inserter 285,-19 E
+e west/lane/195 small-electric-pole 285,-18
+e west/lane/196 small-electric-pole 289,-18
+e west/lane/197 fast-inserter 289,-16 E
+e west/lane/198 long-handed-inserter 285,-17 W
+e west/lane/199 inserter 285,-16 E
+e west/lane/200 small-electric-pole 285,-15
+e west/lane/201 small-electric-pole 289,-15
+e west/lane/202 fast-inserter 289,-13 E
+e west/lane/203 long-handed-inserter 285,-14 W
+e west/lane/204 inserter 285,-13 E
+e west/lane/205 small-electric-pole 285,-12
+e west/lane/206 small-electric-pole 289,-12
+e west/lane/207 fast-inserter 289,-10 E
+e west/lane/208 long-handed-inserter 285,-11 W
+e west/lane/209 inserter 285,-10 E
+e west/lane/210 small-electric-pole 285,-9
+e west/lane/211 small-electric-pole 289,-9
+e west/press0/m/m assembling-machine-2 279,-31 recipe=low-density-structure
+e west/press1/m/m assembling-machine-2 279,-28 recipe=low-density-structure
+e west/press2/m/m assembling-machine-2 279,-25 recipe=low-density-structure
+e west/press3/m/m assembling-machine-2 279,-22 recipe=low-density-structure
+e west/press4/m/m assembling-machine-2 279,-19 recipe=low-density-structure
+e west/press5/m/m assembling-machine-2 279,-16 recipe=low-density-structure
+e west/press6/m/m assembling-machine-2 279,-13 recipe=low-density-structure
+e west/press7/m/m assembling-machine-2 279,-10 recipe=low-density-structure
+e west/press8/m/m assembling-machine-2 287,-31 recipe=low-density-structure
+e west/press9/m/m assembling-machine-2 287,-28 recipe=low-density-structure
+e west/press10/m/m assembling-machine-2 287,-25 recipe=low-density-structure
+e west/press11/m/m assembling-machine-2 287,-22 recipe=low-density-structure
+e west/press12/m/m assembling-machine-2 287,-19 recipe=low-density-structure
+e west/press13/m/m assembling-machine-2 287,-16 recipe=low-density-structure
+e west/press14/m/m assembling-machine-2 287,-13 recipe=low-density-structure
+e west/press15/m/m assembling-machine-2 287,-10 recipe=low-density-structure
+e west/stock/m/m storage-chest 283,-36

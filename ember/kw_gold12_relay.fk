@@ -1,0 +1,4 @@
+module PackRelay box (0,0) (4,42) {
+  supply = Literal<file="kw_gold12_relay.ent"> @(0,0)
+}
+relay = PackRelay @(228,123)

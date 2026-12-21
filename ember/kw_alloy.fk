@@ -1,0 +1,29 @@
+import Assembler, Chest from "machines.fk"
+module Alloy16 box (0,0) (14,27) {
+  lane = Literal<file="kw_alloy.ent"> @(0,0)
+  port copperW: in copper-plate @(0,0,n)
+  port copperE: in copper-plate @(14,0,n)
+  port plastic, steel: in plastic-bar | steel-plate @(7,27,s)
+  stock = Chest<entity=storage-chest> @(7,0)
+  press0 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,5)
+  press1 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,8)
+  press2 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,11)
+  press3 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,14)
+  press4 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,17)
+  press5 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,20)
+  press6 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,23)
+  press7 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(3,26)
+  press8 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,5)
+  press9 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,8)
+  press10 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,11)
+  press11 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,14)
+  press12 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,17)
+  press13 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,20)
+  press14 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,23)
+  press15 = Assembler<entity=assembling-machine-2,recipe=low-density-structure> @(11,26)
+  net west: copperW -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed
+  net east: copperE -> press8.feed, press9.feed, press10.feed, press11.feed, press12.feed, press13.feed, press14.feed, press15.feed
+  net resin: plastic -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed, press8.feed, press9.feed, press10.feed, press11.feed, press12.feed, press13.feed, press14.feed, press15.feed
+  net metal: steel -> press0.feed, press1.feed, press2.feed, press3.feed, press4.feed, press5.feed, press6.feed, press7.feed, press8.feed, press9.feed, press10.feed, press11.feed, press12.feed, press13.feed, press14.feed, press15.feed
+  net shells: press0.take, press1.take, press2.take, press3.take, press4.take, press5.take, press6.take, press7.take, press8.take, press9.take, press10.take, press11.take, press12.take, press13.take, press14.take, press15.take -> stock.fill
+}

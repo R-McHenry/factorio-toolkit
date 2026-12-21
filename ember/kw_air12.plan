@@ -1,0 +1,8 @@
+[
+  when done school and research robotics
+  batteryLine: paste kw_air12_feed.fkp @0,0 ghosts strict
+  wire @203,67 small-electric-pole @205,69 small-electric-pole copper
+  airframes: paste kw_air12.fkp @0,0 ghosts strict
+  wire @205,85 small-electric-pole @205,91 small-electric-pole copper
+  wire @215,120 small-electric-pole @215,115 small-electric-pole copper
+]

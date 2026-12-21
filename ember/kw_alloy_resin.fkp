@@ -1,0 +1,37 @@
+fkp 3 kw_alloy_resin
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 201,46 E
+e parts/2 transport-belt 202,46 E
+e parts/3 transport-belt 203,46 E
+e parts/4 transport-belt 204,46 E
+e parts/5 transport-belt 205,46 E
+e parts/6 transport-belt 206,46 E
+e parts/7 transport-belt 207,46 E
+e parts/8 transport-belt 208,46 E
+e parts/9 transport-belt 209,46 E
+e parts/10 transport-belt 210,46 E
+e parts/11 transport-belt 211,46 E
+e parts/12 transport-belt 212,46 E
+e parts/13 transport-belt 213,46 E
+e parts/14 transport-belt 214,46 E
+e parts/15 transport-belt 215,46 E
+e parts/16 transport-belt 216,46 E
+e parts/17 transport-belt 217,46 E
+e parts/18 transport-belt 218,46 E
+e parts/19 transport-belt 219,46 E
+e parts/20 transport-belt 220,46 E
+e parts/21 transport-belt 221,46 E
+e parts/22 transport-belt 222,46 E
+e parts/23 splitter 223,46 E
+e parts/24 transport-belt 224,46 E
+e parts/25 transport-belt 225,46 E
+e parts/26 transport-belt 226,46 E
+e parts/27 transport-belt 227,46 E
+e parts/28 transport-belt 228,46 E
+e parts/29 transport-belt 229,46 E
+e parts/30 transport-belt 230,46 E
+e parts/31 transport-belt 231,46 E
+e parts/32 transport-belt 232,46 E
+e parts/33 splitter 233,46 E
+e parts/34 transport-belt 234,46 E
+e parts/35 transport-belt 235,46 S

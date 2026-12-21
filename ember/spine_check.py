@@ -12,7 +12,7 @@ def verify(expansion=False,plan=None):
     if 'kw_eastcap_trunk.fkp' in plan:
         names[names.index('kw_east')] = 'kw_eastcap_trunk'
         names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
-    names+=re.findall(r'paste (sb_\w+|kw_shopline|kw_sour(?:_six)?|kw_localsteel)\.fkp',plan)
+    names+=re.findall(r'paste (sb_\w+|kw_shopline|kw_sour(?:_six)?|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
@@ -40,8 +40,8 @@ def verify(expansion=False,plan=None):
     for name in names:
         if name+'.fkp' not in plan:raise ValueError(name)
         add(name,read_layout(name+'.fkp'))
-    if expansion and 'sb_second' not in names:
-        add('sb_second',read_layout('sb_second.fkp'))
+    if expansion and 'kw_yard_mill' not in names:
+        add('kw_yard_mill',read_layout('kw_yard_mill.fkp'))
         wires.append(((123,39),(129,38)))
     for x,y in ports:
         if x<=270:add('relay',read_layout('kw_port.fkp'),x,y)
@@ -169,7 +169,7 @@ def verify(expansion=False,plan=None):
         for x in range(133,end+1):direction((x,59),4)
         assert cells[139,60][1]=='splitter'
         for y in range(34,59):direction((133,y),8)
-        assert sum(r[0]=='sb_second' and r[1]=='steel-furnace' for r in parts)==24
+        assert sum(r[0]=='kw_yard_mill' and r[1]=='steel-furnace' for r in parts)==24
     for y in (53,55,57,60,63,66):trace((209 if y==53 else 206,y),(232,y),4)
     for x,y in [(214,55),(218,63),(222,53),(228,57)]:
         assert cells[x-1,y+1][1]=='splitter'
@@ -193,9 +193,9 @@ def verify(expansion=False,plan=None):
         assert cells[212,51][4]['recipe']=='sulfur'
     else:
         assert cells[212,51][1]=='requester-chest'
-    assert not any(x>=116 and y>=68 and name in ('sb_chemfeed','sb_resin')
+    assert not any(x>=116 and y>=68 and name in ('kw_petrol_lane','kw_alloy_resin')
                    for name,_,(x,y),*_ in parts), 'blocked south extension'
-    if 'sb_resin' in names:
+    if 'kw_alloy_resin' in names:
         trace((201,46),(234,46),4)
         trace((235,46),(235,93),8)
     trace((221,77),(221,100),8)

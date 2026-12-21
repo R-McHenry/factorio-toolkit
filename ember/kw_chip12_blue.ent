@@ -1,0 +1,220 @@
+transport-belt -9,37 E
+underground-belt -8,37 E ug=in
+underground-belt -3,37 E ug=out
+transport-belt -2,37 N
+transport-belt -2,36 W
+transport-belt -3,0 N
+transport-belt -3,1 N
+transport-belt -3,2 N
+transport-belt -3,3 N
+transport-belt -3,4 N
+transport-belt -3,5 N
+transport-belt -3,6 N
+transport-belt -3,7 N
+transport-belt -3,8 N
+transport-belt -3,9 N
+transport-belt -3,10 N
+transport-belt -3,11 N
+transport-belt -3,12 N
+transport-belt -3,13 N
+transport-belt -3,14 N
+transport-belt -3,15 N
+transport-belt -3,16 N
+transport-belt -3,17 N
+transport-belt -3,18 N
+transport-belt -3,19 N
+transport-belt -3,20 N
+transport-belt -3,21 N
+transport-belt -3,22 N
+transport-belt -3,23 N
+transport-belt -3,24 N
+transport-belt -3,25 N
+transport-belt -3,26 N
+transport-belt -3,27 N
+transport-belt -3,28 N
+transport-belt -3,29 N
+transport-belt -3,30 N
+transport-belt -3,31 N
+transport-belt -3,32 N
+transport-belt -3,33 N
+transport-belt -3,34 N
+transport-belt -3,35 N
+transport-belt -3,36 N
+transport-belt 4,1 S
+transport-belt 4,2 S
+transport-belt 4,3 S
+transport-belt 4,4 S
+transport-belt 4,5 S
+transport-belt 4,6 S
+transport-belt 4,7 S
+transport-belt 4,8 S
+transport-belt 4,9 S
+transport-belt 4,10 S
+transport-belt 4,11 S
+transport-belt 4,12 S
+transport-belt 4,13 S
+transport-belt 4,14 S
+transport-belt 4,15 S
+transport-belt 4,16 S
+transport-belt 4,17 S
+transport-belt 4,18 S
+transport-belt 4,19 S
+transport-belt 4,20 S
+transport-belt 4,21 S
+transport-belt 4,22 S
+transport-belt 4,23 S
+transport-belt 4,24 S
+transport-belt 4,25 S
+transport-belt 4,26 S
+transport-belt 4,27 S
+transport-belt 4,28 S
+transport-belt 4,29 S
+transport-belt 4,30 S
+transport-belt 4,31 S
+transport-belt 4,32 S
+transport-belt 4,33 S
+transport-belt 4,34 S
+transport-belt 4,35 S
+transport-belt 4,36 S
+transport-belt 4,37 S
+transport-belt 4,38 S
+transport-belt 4,39 S
+transport-belt 4,40 S
+transport-belt 4,41 S
+transport-belt 4,42 S
+transport-belt 4,43 S
+transport-belt 4,44 S
+transport-belt 4,45 S
+transport-belt 4,46 S
+transport-belt 4,47 S
+transport-belt 4,48 S
+transport-belt 4,49 S
+transport-belt 4,50 S
+transport-belt 4,51 S
+transport-belt 4,52 S
+underground-belt 4,53 S ug=in
+underground-belt 4,57 S ug=out
+pipe 3,0
+pipe 3,1
+pipe 3,2
+pipe 3,3
+pipe 3,4
+pipe 3,5
+pipe 3,6
+pipe 3,7
+pipe 3,8
+pipe 3,9
+pipe 3,10
+pipe 3,11
+pipe 3,12
+pipe 3,13
+pipe 3,14
+pipe 3,15
+pipe 3,16
+pipe 3,17
+pipe 3,18
+pipe 3,19
+pipe 3,20
+pipe 3,21
+pipe 3,22
+pipe 3,23
+pipe 3,24
+pipe 3,25
+pipe 3,26
+pipe 3,27
+pipe 3,28
+pipe 3,29
+assembling-machine-2 0,0 E recipe=processing-unit
+pipe 2,0
+fast-inserter -2,0 W
+long-handed-inserter -2,-1 W
+long-handed-inserter 2,1 W
+small-electric-pole -2,1
+small-electric-pole 2,-1
+assembling-machine-2 0,3 E recipe=processing-unit
+pipe 2,3
+fast-inserter -2,3 W
+long-handed-inserter -2,2 W
+long-handed-inserter 2,4 W
+small-electric-pole -2,4
+small-electric-pole 2,2
+assembling-machine-2 0,6 E recipe=processing-unit
+pipe 2,6
+fast-inserter -2,6 W
+long-handed-inserter -2,5 W
+long-handed-inserter 2,7 W
+small-electric-pole -2,7
+small-electric-pole 2,5
+assembling-machine-2 0,9 E recipe=processing-unit
+pipe 2,9
+fast-inserter -2,9 W
+long-handed-inserter -2,8 W
+long-handed-inserter 2,10 W
+small-electric-pole -2,10
+small-electric-pole 2,8
+assembling-machine-2 0,12 E recipe=processing-unit
+pipe 2,12
+fast-inserter -2,12 W
+long-handed-inserter -2,11 W
+long-handed-inserter 2,13 W
+small-electric-pole -2,13
+small-electric-pole 2,11
+assembling-machine-2 0,15 E recipe=processing-unit
+pipe 2,15
+fast-inserter -2,15 W
+long-handed-inserter -2,14 W
+long-handed-inserter 2,16 W
+small-electric-pole -2,16
+small-electric-pole 2,14
+assembling-machine-2 0,18 E recipe=processing-unit
+pipe 2,18
+fast-inserter -2,18 W
+long-handed-inserter -2,17 W
+long-handed-inserter 2,19 W
+small-electric-pole -2,19
+small-electric-pole 2,17
+assembling-machine-2 0,21 E recipe=processing-unit
+pipe 2,21
+fast-inserter -2,21 W
+long-handed-inserter -2,20 W
+long-handed-inserter 2,22 W
+small-electric-pole -2,22
+small-electric-pole 2,20
+assembling-machine-2 0,24 E recipe=processing-unit
+pipe 2,24
+fast-inserter -2,24 W
+long-handed-inserter -2,23 W
+long-handed-inserter 2,25 W
+small-electric-pole -2,25
+small-electric-pole 2,23
+assembling-machine-2 0,27 E recipe=processing-unit
+pipe 2,27
+fast-inserter -2,27 W
+long-handed-inserter -2,26 W
+long-handed-inserter 2,28 W
+small-electric-pole -2,28
+small-electric-pole 2,26
+assembling-machine-2 0,43 E recipe=processing-unit
+pipe 2,43
+fast-inserter -2,43 W
+long-handed-inserter -2,42 W
+long-handed-inserter 2,44 W
+small-electric-pole -2,44
+small-electric-pole 2,42
+assembling-machine-2 0,46 E recipe=processing-unit
+pipe 2,46
+fast-inserter -2,46 W
+long-handed-inserter -2,45 W
+long-handed-inserter 2,47 W
+small-electric-pole -2,47
+small-electric-pole 2,45
+assembling-machine-2 0,49 E recipe=processing-unit
+pipe 2,49
+fast-inserter -2,49 W
+long-handed-inserter -2,48 W
+long-handed-inserter 2,50 W
+small-electric-pole -2,50
+small-electric-pole 2,48
+small-electric-pole 2,32
+small-electric-pole 2,37
+small-electric-pole 2,52

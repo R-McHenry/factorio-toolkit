@@ -1,0 +1,15 @@
+import Assembler from "machines.fk"
+module Productivity6 box (0,0) (5,17) {
+  line = Literal<file="kw_productivity.ent"> @(0,0)
+  port green, red: in electronic-circuit | advanced-circuit @(1,17,s)
+  p0 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,1)
+  p1 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,4)
+  p2 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,7)
+  p3 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,10)
+  p4 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,13)
+  p5 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,16)
+  net boards: green -> p0.feed, p1.feed, p2.feed, p3.feed, p4.feed, p5.feed
+  net circuits: red -> p0.feed, p1.feed, p2.feed, p3.feed, p4.feed, p5.feed
+}
+row = Productivity6 @(256,75)
+tap = Literal<file="kw_productivity_tap.ent"> @(0,0)

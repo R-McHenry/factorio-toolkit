@@ -1,0 +1,22 @@
+fast-inserter 1,21 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+transport-belt 1,20 W
+transport-belt 0,20 N
+underground-belt 0,19 N ug=in
+underground-belt 0,14 N ug=out
+underground-belt 0,13 N ug=in
+underground-belt 0,10 N ug=out
+transport-belt 0,9 N
+transport-belt 0,8 N
+transport-belt 0,7 N
+transport-belt 0,6 N
+transport-belt 0,5 N
+underground-belt 0,4 N ug=in
+underground-belt 0,0 N ug=out
+small-electric-pole 1,7
+small-electric-pole 1,2
+inserter 1,9 W
+assembling-machine-1 3,9 recipe=iron-gear-wheel
+inserter 3,7 S
+assembling-machine-1 3,5 recipe=transport-belt
+inserter 1,5 W
+inserter 5,5 W

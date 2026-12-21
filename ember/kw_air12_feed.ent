@@ -1,0 +1,269 @@
+pipe-to-ground -19,-16 S
+pipe-to-ground -19,-25 N
+pipe-to-ground -19,-26 S
+pipe-to-ground -19,-30 N
+pipe-to-ground 2,-23 S
+pipe-to-ground 2,-31 N
+pipe -19,-31
+pipe-to-ground -18,-31 W
+pipe-to-ground -8,-31 E
+pipe-to-ground -7,-31 W
+pipe-to-ground 3,-31 E
+pipe-to-ground 4,-31 W
+pipe-to-ground 14,-31 E
+pipe-to-ground 15,-31 W
+pipe-to-ground 25,-31 E
+pipe-to-ground 26,-31 W
+pipe-to-ground 36,-31 E
+pipe-to-ground 37,-31 W
+pipe-to-ground 47,-31 E
+pipe-to-ground 48,-31 W
+pipe-to-ground 58,-31 E
+pipe-to-ground 59,-31 W
+pipe-to-ground 69,-31 E
+pipe-to-ground 70,-31 W
+pipe-to-ground 80,-31 E
+pipe-to-ground 81,-31 W
+pipe-to-ground 91,-31 E
+pipe-to-ground 92,-31 W
+pipe-to-ground 102,-31 E
+pipe-to-ground 103,-31 W
+pipe-to-ground 113,-31 E
+pipe-to-ground 114,-31 W
+pipe-to-ground 124,-31 E
+pipe-to-ground 125,-31 W
+pipe-to-ground 135,-31 E
+pipe-to-ground 136,-31 W
+pipe-to-ground 146,-31 E
+pipe-to-ground 147,-31 W
+pipe-to-ground 157,-31 E
+pipe-to-ground 158,-31 W
+pipe-to-ground 168,-31 E
+pipe-to-ground 169,-31 W
+pipe-to-ground 179,-31 E
+pipe-to-ground 180,-31 W
+pipe-to-ground 190,-31 E
+pipe-to-ground 191,-31 W
+pipe-to-ground 200,-31 E
+pipe 201,-31
+pipe 2,-32
+pipe-to-ground 3,-32 W
+pipe-to-ground 13,-32 E
+pipe-to-ground 14,-32 W
+pipe-to-ground 24,-32 E
+pipe-to-ground 25,-32 W
+pipe-to-ground 35,-32 E
+pipe-to-ground 36,-32 W
+pipe-to-ground 46,-32 E
+pipe-to-ground 47,-32 W
+pipe-to-ground 57,-32 E
+pipe-to-ground 58,-32 W
+pipe-to-ground 68,-32 E
+pipe-to-ground 69,-32 W
+pipe-to-ground 79,-32 E
+pipe-to-ground 80,-32 W
+pipe-to-ground 90,-32 E
+pipe-to-ground 91,-32 W
+pipe-to-ground 101,-32 E
+pipe-to-ground 102,-32 W
+pipe-to-ground 112,-32 E
+pipe-to-ground 113,-32 W
+pipe-to-ground 123,-32 E
+pipe-to-ground 124,-32 W
+pipe-to-ground 134,-32 E
+pipe-to-ground 135,-32 W
+pipe-to-ground 145,-32 E
+pipe-to-ground 146,-32 W
+pipe-to-ground 156,-32 E
+pipe-to-ground 157,-32 W
+pipe-to-ground 167,-32 E
+pipe-to-ground 168,-32 W
+pipe-to-ground 178,-32 E
+pipe-to-ground 179,-32 W
+pipe-to-ground 189,-32 E
+pipe-to-ground 190,-32 W
+pipe-to-ground 200,-32 E
+pipe-to-ground 201,-32 W
+pipe-to-ground 205,-32 E
+pipe 206,-32
+pipe-to-ground 201,-30 N
+pipe-to-ground 201,-21 S
+pipe-to-ground 201,-20 N
+pipe-to-ground 201,-10 S
+pipe-to-ground 201,-9 N
+pipe-to-ground 201,1 S
+pipe-to-ground 201,2 N
+pipe-to-ground 201,12 S
+pipe-to-ground 201,13 N
+pipe-to-ground 201,23 S
+pipe-to-ground 201,24 N
+pipe-to-ground 201,34 S
+pipe-to-ground 201,35 N
+pipe-to-ground 201,40 S
+pipe-to-ground 206,-31 N
+pipe-to-ground 206,-21 S
+pipe-to-ground 206,-20 N
+pipe-to-ground 206,-10 S
+pipe-to-ground 206,-9 N
+pipe-to-ground 206,1 S
+pipe-to-ground 206,2 N
+pipe-to-ground 206,12 S
+pipe-to-ground 206,13 N
+pipe-to-ground 206,23 S
+pipe-to-ground 206,24 N
+pipe-to-ground 206,34 S
+pipe-to-ground 206,35 N
+pipe-to-ground 206,40 S
+pipe 206,41
+pipe 206,42
+pipe-to-ground 207,42 W
+pipe-to-ground 213,42 E
+pipe 214,42
+pipe-to-ground 206,43 N
+pipe-to-ground 206,48 S
+pipe-to-ground 206,49 N
+pipe-to-ground 206,52 S
+pipe-to-ground 206,53 N
+pipe-to-ground 206,61 S
+pipe-to-ground 206,62 N
+pipe-to-ground 206,70 S
+pipe-to-ground 206,71 N
+pipe-to-ground 206,80 S
+pipe 201,41
+pipe-to-ground 201,42 N
+pipe-to-ground 201,52 S
+pipe-to-ground 201,53 N
+pipe-to-ground 201,61 S
+pipe-to-ground 201,62 N
+pipe-to-ground 201,72 S
+pipe-to-ground 201,73 N
+pipe-to-ground 201,83 S
+pipe-to-ground 201,84 N
+pipe-to-ground 201,88 S
+fast-inserter 204,61 N
+underground-belt 204,62 S ug=in
+underground-belt 204,64 S ug=out
+underground-belt 204,65 S ug=in
+underground-belt 204,68 S ug=out
+transport-belt 204,69 S
+transport-belt 204,70 S
+transport-belt 204,71 S
+transport-belt 204,72 S
+transport-belt 204,73 S
+transport-belt 204,74 S
+transport-belt 204,75 S
+transport-belt 204,76 S
+transport-belt 204,77 S
+transport-belt 204,78 S
+transport-belt 204,79 S
+transport-belt 204,80 S
+transport-belt 204,81 S
+transport-belt 204,82 S
+transport-belt 204,83 S
+transport-belt 204,84 S
+transport-belt 204,85 S
+fast-inserter 203,64 N
+underground-belt 203,65 S ug=in
+underground-belt 203,69 S ug=out
+transport-belt 203,70 S
+transport-belt 203,71 S
+transport-belt 203,72 S
+transport-belt 203,73 S
+transport-belt 203,74 S
+transport-belt 203,75 S
+transport-belt 203,76 S
+transport-belt 203,77 S
+transport-belt 203,78 S
+transport-belt 203,79 S
+transport-belt 203,80 S
+transport-belt 203,81 S
+transport-belt 203,82 S
+transport-belt 203,83 S
+transport-belt 203,84 S
+transport-belt 203,85 S
+inserter 202,67 N
+transport-belt 202,68 S
+transport-belt 202,69 S
+transport-belt 202,70 S
+transport-belt 202,71 S
+transport-belt 202,72 S
+transport-belt 202,73 S
+transport-belt 202,74 S
+transport-belt 202,75 S
+transport-belt 202,76 S
+transport-belt 202,77 S
+transport-belt 202,78 S
+transport-belt 202,79 S
+transport-belt 202,80 S
+transport-belt 202,81 S
+transport-belt 202,82 S
+transport-belt 202,83 S
+transport-belt 202,84 S
+transport-belt 202,85 S
+transport-belt 202,86 S
+transport-belt 202,87 S
+transport-belt 202,88 S
+inserter 211,58 N
+underground-belt 211,59 S ug=in
+underground-belt 211,61 S ug=out
+underground-belt 211,62 S ug=in
+underground-belt 211,64 S ug=out
+underground-belt 211,65 S ug=in
+underground-belt 211,68 S ug=out
+transport-belt 211,69 S
+transport-belt 211,70 S
+transport-belt 211,71 S
+transport-belt 211,72 S
+transport-belt 211,73 S
+transport-belt 211,74 S
+transport-belt 211,75 S
+transport-belt 211,76 S
+transport-belt 211,77 S
+transport-belt 211,78 S
+transport-belt 211,79 S
+transport-belt 211,80 S
+transport-belt 211,81 S
+transport-belt 211,82 S
+transport-belt 211,83 S
+transport-belt 211,84 S
+transport-belt 211,85 S
+transport-belt 211,86 S
+transport-belt 211,87 S
+transport-belt 211,88 S
+long-handed-inserter 212,71 E
+transport-belt 210,71 S
+transport-belt 210,72 S
+transport-belt 210,73 S
+transport-belt 210,74 S
+transport-belt 210,75 S
+transport-belt 210,76 S
+transport-belt 210,77 S
+transport-belt 210,78 S
+transport-belt 210,79 S
+transport-belt 210,80 S
+transport-belt 210,81 S
+transport-belt 210,82 S
+transport-belt 210,83 S
+transport-belt 210,84 S
+transport-belt 210,85 S
+transport-belt 210,86 S
+transport-belt 210,87 S
+transport-belt 210,88 S
+small-electric-pole 210,59
+small-electric-pole 205,62
+small-electric-pole 212,69
+small-electric-pole 205,69
+small-electric-pole 205,76
+small-electric-pole 205,80
+small-electric-pole 205,85
+transport-belt 203,86 S
+transport-belt 203,87 S
+transport-belt 203,88 S
+transport-belt 204,86 S
+transport-belt 204,87 S
+transport-belt 204,88 S
+pipe-to-ground 206,81 N
+pipe-to-ground 206,88 S
+long-handed-inserter 212,72 E
+long-handed-inserter 212,73 E
+small-electric-pole 212,74

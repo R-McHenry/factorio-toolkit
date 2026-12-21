@@ -1,0 +1,153 @@
+electric-mining-drill 41,63 S
+electric-mining-drill 44,63 S
+electric-mining-drill 47,63 S
+electric-mining-drill 50,63 S
+electric-mining-drill 53,63 S
+transport-belt 41,65 E
+transport-belt 42,65 E
+transport-belt 43,65 E
+transport-belt 44,65 E
+transport-belt 45,65 E
+transport-belt 46,65 E
+transport-belt 47,65 E
+transport-belt 48,65 E
+transport-belt 49,65 E
+transport-belt 50,65 E
+transport-belt 51,65 E
+transport-belt 52,65 E
+transport-belt 53,65 E
+transport-belt 54,65 S
+transport-belt 54,66 S
+transport-belt 54,67 S
+transport-belt 54,68 S
+transport-belt 54,69 S
+transport-belt 54,70 S
+transport-belt 54,71 S
+transport-belt 54,72 S
+electric-mining-drill 39,49 N
+electric-mining-drill 44,42 N
+electric-mining-drill 47,42 N
+electric-mining-drill 56,44 N
+transport-belt 39,47 W
+underground-belt 38,47 N ug=in
+underground-belt 38,42 N ug=out
+transport-belt 38,41 N
+transport-belt 38,40 E
+transport-belt 39,40 E
+transport-belt 40,40 E
+transport-belt 41,40 E
+transport-belt 42,40 E
+transport-belt 43,40 E
+transport-belt 44,40 E
+transport-belt 45,40 E
+transport-belt 46,40 E
+transport-belt 47,40 E
+transport-belt 48,40 E
+underground-belt 49,40 E ug=in
+underground-belt 54,40 E ug=out
+transport-belt 55,40 E
+transport-belt 56,40 E
+transport-belt 57,40 E
+transport-belt 58,40 E
+transport-belt 59,40 E
+transport-belt 60,40 E
+transport-belt 56,42 E
+transport-belt 57,42 E
+transport-belt 58,42 E
+transport-belt 59,42 E
+transport-belt 60,42 E
+transport-belt 61,40 S
+transport-belt 61,41 S
+transport-belt 61,42 S
+transport-belt 61,43 S
+underground-belt 61,44 S ug=in
+underground-belt 61,47 S ug=out
+electric-mining-drill 59,48 E
+electric-mining-drill 59,51 E
+electric-mining-drill 59,54 E
+electric-mining-drill 59,57 E
+transport-belt 61,48 S
+transport-belt 61,49 S
+transport-belt 61,50 S
+transport-belt 61,51 S
+transport-belt 61,52 S
+transport-belt 61,53 S
+transport-belt 61,54 S
+transport-belt 61,55 S
+transport-belt 61,56 S
+transport-belt 61,57 S
+transport-belt 61,58 S
+underground-belt 61,59 S ug=in
+underground-belt 61,63 S ug=out
+transport-belt 61,64 S
+transport-belt 61,65 S
+transport-belt 61,66 S
+transport-belt 61,67 W
+underground-belt 60,67 W ug=in
+underground-belt 55,67 W ug=out
+transport-belt 55,72 S
+splitter 54,73 S
+transport-belt 54,74 W
+transport-belt 53,74 S
+transport-belt 53,75 S
+transport-belt 53,76 E
+transport-belt 55,74 S
+transport-belt 55,75 S
+transport-belt 55,76 W
+transport-belt 54,76 S
+transport-belt 54,77 S
+transport-belt 54,78 S
+transport-belt 54,79 S
+transport-belt 54,80 S
+transport-belt 54,81 S
+transport-belt 54,82 S
+transport-belt 54,83 S
+transport-belt 17,84 W
+transport-belt 18,84 W
+transport-belt 19,84 W
+transport-belt 20,84 W
+transport-belt 21,84 W
+transport-belt 22,84 W
+transport-belt 23,84 W
+transport-belt 24,84 W
+transport-belt 25,84 W
+transport-belt 26,84 W
+transport-belt 27,84 W
+transport-belt 28,84 W
+transport-belt 29,84 W
+transport-belt 30,84 W
+transport-belt 31,84 W
+transport-belt 32,84 W
+transport-belt 33,84 W
+transport-belt 34,84 W
+transport-belt 35,84 W
+transport-belt 36,84 W
+transport-belt 37,84 W
+transport-belt 38,84 W
+transport-belt 39,84 W
+transport-belt 40,84 W
+transport-belt 41,84 W
+transport-belt 42,84 W
+transport-belt 43,84 W
+transport-belt 44,84 W
+transport-belt 45,84 W
+transport-belt 46,84 W
+transport-belt 47,84 W
+transport-belt 48,84 W
+transport-belt 49,84 W
+transport-belt 50,84 W
+transport-belt 51,84 W
+transport-belt 52,84 W
+transport-belt 53,84 W
+transport-belt 54,84 W
+small-electric-pole 40,56
+small-electric-pole 40,59
+small-electric-pole 40,66
+small-electric-pole 46,66
+small-electric-pole 52,66
+small-electric-pole 46,69
+small-electric-pole 40,47
+small-electric-pole 45,39
+small-electric-pole 62,48
+small-electric-pole 62,54
+small-electric-pole 62,57

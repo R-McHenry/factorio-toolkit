@@ -1,0 +1,37 @@
+pipe -17,-35
+pipe-to-ground -17,-34 N
+pipe-to-ground -17,-24 S
+pipe-to-ground -17,-23 N
+pipe-to-ground -17,-13 S
+pipe-to-ground -17,-12 N
+pipe-to-ground -17,-3 S
+pipe-to-ground -17,-2 N
+pipe-to-ground -17,8 S
+pipe -17,9
+pipe-to-ground -17,10 N
+pipe-to-ground -17,20 S
+pipe-to-ground -17,21 N
+pipe-to-ground -17,27 S
+pipe-to-ground -17,28 N
+pipe-to-ground -17,38 S
+pipe-to-ground -17,39 N
+pipe-to-ground -17,47 S
+pipe-to-ground -17,48 N
+pipe-to-ground -17,58 S
+pipe -17,59
+pipe-to-ground -16,59 W
+pipe-to-ground -8,59 E
+pipe-to-ground -7,59 W
+pipe-to-ground 3,59 E
+pipe-to-ground 4,59 W
+pipe-to-ground 14,59 E
+pipe 15,59
+pipe-to-ground 15,60 N
+pipe-to-ground 15,70 S
+pipe-to-ground 15,71 N
+pipe-to-ground 15,81 S
+pipe 15,82
+pipe 15,83
+pipe 15,84
+pipe 15,85
+pipe 15,86

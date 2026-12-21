@@ -1,0 +1,28 @@
+fkp 3 kw_fleet_local
+inst north module origin -21,-31 rot 0 box -5,-3,14,2
+inst north/pair literal origin -21,-31 rot 0
+w 0 copper north/pair/17 north/pair/18
+w 0 copper north/pair/18 north/pair/19
+w 0 copper north/pair/19 north/pair/20
+w 0 copper north/pair/20 north/pair/21
+e north/pair/1 long-handed-inserter -7,-32 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e north/pair/2 transport-belt -7,-34 W
+e north/pair/3 underground-belt -8,-34 W ug=in
+e north/pair/4 underground-belt -13,-34 W ug=out
+e north/pair/5 underground-belt -14,-34 W ug=in
+e north/pair/6 underground-belt -19,-34 W ug=out
+e north/pair/7 transport-belt -20,-34 W
+e north/pair/8 transport-belt -21,-34 S
+e north/pair/9 assembling-machine-1 -25,-31 recipe=copper-cable
+e north/pair/10 assembling-machine-1 -21,-31 recipe=electronic-circuit
+e north/pair/11 inserter -25,-29 S
+e north/pair/12 inserter -23,-31 W
+e north/pair/13 inserter -23,-30 W
+e north/pair/14 inserter -21,-33
+e north/pair/15 inserter -22,-33 S
+e north/pair/16 storage-chest -22,-34 bar=1
+e north/pair/17 small-electric-pole -24,-29
+e north/pair/18 small-electric-pole -23,-33
+e north/pair/19 small-electric-pole -20,-33
+e north/pair/20 small-electric-pole -14,-33
+e north/pair/21 small-electric-pole -8,-32

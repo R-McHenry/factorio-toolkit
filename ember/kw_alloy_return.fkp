@@ -1,0 +1,4 @@
+fkp 3 kw_alloy_return
+inst parts literal origin 0,0 rot 0
+e parts/1 requester-chest 239,122
+e parts/2 fast-inserter 238,122 E

@@ -1,0 +1,77 @@
+fkp 3 kw_generation_first
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/51 parts/53
+w 0 copper parts/52 parts/54
+w 0 copper parts/53 parts/55
+w 0 copper parts/54 parts/56
+w 0 copper parts/55 parts/57
+w 0 copper parts/56 parts/58
+w 0 copper parts/57 parts/59
+w 0 copper parts/58 parts/60
+w 0 copper parts/59 parts/61
+w 0 copper parts/60 parts/62
+w 0 copper parts/61 parts/63
+w 0 copper parts/62 parts/63
+e parts/1 inserter 17,83 S
+e parts/2 boiler 17,82
+e parts/3 steam-engine 17,78
+e parts/4 steam-engine 17,72
+e parts/5 pipe 17,75
+e parts/6 inserter 20,83 S
+e parts/7 boiler 20,82
+e parts/8 steam-engine 20,78
+e parts/9 steam-engine 20,72
+e parts/10 pipe 20,75
+e parts/11 inserter 23,83 S
+e parts/12 boiler 23,82
+e parts/13 steam-engine 23,78
+e parts/14 steam-engine 23,72
+e parts/15 pipe 23,75
+e parts/16 inserter 26,83 S
+e parts/17 boiler 26,82
+e parts/18 steam-engine 26,78
+e parts/19 steam-engine 26,72
+e parts/20 pipe 26,75
+e parts/21 inserter 29,83 S
+e parts/22 boiler 29,82
+e parts/23 steam-engine 29,78
+e parts/24 steam-engine 29,72
+e parts/25 pipe 29,75
+e parts/26 inserter 32,83 S
+e parts/27 boiler 32,82
+e parts/28 steam-engine 32,78
+e parts/29 steam-engine 32,72
+e parts/30 pipe 32,75
+e parts/31 inserter 35,83 S
+e parts/32 boiler 35,82
+e parts/33 steam-engine 35,78
+e parts/34 steam-engine 35,72
+e parts/35 pipe 35,75
+e parts/36 inserter 38,83 S
+e parts/37 boiler 38,82
+e parts/38 steam-engine 38,78
+e parts/39 steam-engine 38,72
+e parts/40 pipe 38,75
+e parts/41 inserter 41,83 S
+e parts/42 boiler 41,82
+e parts/43 steam-engine 41,78
+e parts/44 steam-engine 41,72
+e parts/45 pipe 41,75
+e parts/46 inserter 44,83 S
+e parts/47 boiler 44,82
+e parts/48 steam-engine 44,78
+e parts/49 steam-engine 44,72
+e parts/50 pipe 44,75
+e parts/51 small-electric-pole 18,75
+e parts/52 small-electric-pole 18,83
+e parts/53 small-electric-pole 24,75
+e parts/54 small-electric-pole 24,83
+e parts/55 small-electric-pole 30,75
+e parts/56 small-electric-pole 30,83
+e parts/57 small-electric-pole 36,75
+e parts/58 small-electric-pole 36,83
+e parts/59 small-electric-pole 42,75
+e parts/60 small-electric-pole 42,83
+e parts/61 small-electric-pole 45,75
+e parts/62 small-electric-pole 45,83
+e parts/63 small-electric-pole 46,81

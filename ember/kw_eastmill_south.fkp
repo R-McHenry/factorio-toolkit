@@ -1,0 +1,481 @@
+fkp 3 kw_eastmill_south
+inst approach literal origin 0,0 rot 0
+inst metal module origin 360,-87 rot 0 box 0,-8,31,6
+inst metal/bank stack origin 383,-87 rot 1
+inst metal/bank/0 module origin 383,-87 rot 1 box -5,0,5,1
+inst metal/bank/0/belts literal origin 383,-87 rot 1
+inst metal/bank/0/left module origin 382,-89 rot 1 box -1,-1,0,0
+inst metal/bank/0/left/m literal origin 382,-89 rot 1
+inst metal/bank/0/right module origin 382,-84 rot 1 box -1,-1,0,0
+inst metal/bank/0/right/m literal origin 382,-84 rot 1
+inst metal/bank/1 module origin 381,-87 rot 1 box -5,0,5,1
+inst metal/bank/1/belts literal origin 381,-87 rot 1
+inst metal/bank/1/left module origin 380,-89 rot 1 box -1,-1,0,0
+inst metal/bank/1/left/m literal origin 380,-89 rot 1
+inst metal/bank/1/right module origin 380,-84 rot 1 box -1,-1,0,0
+inst metal/bank/1/right/m literal origin 380,-84 rot 1
+inst metal/bank/2 module origin 379,-87 rot 1 box -5,0,5,1
+inst metal/bank/2/belts literal origin 379,-87 rot 1
+inst metal/bank/2/left module origin 378,-89 rot 1 box -1,-1,0,0
+inst metal/bank/2/left/m literal origin 378,-89 rot 1
+inst metal/bank/2/right module origin 378,-84 rot 1 box -1,-1,0,0
+inst metal/bank/2/right/m literal origin 378,-84 rot 1
+inst metal/bank/3 module origin 377,-87 rot 1 box -5,0,5,1
+inst metal/bank/3/belts literal origin 377,-87 rot 1
+inst metal/bank/3/left module origin 376,-89 rot 1 box -1,-1,0,0
+inst metal/bank/3/left/m literal origin 376,-89 rot 1
+inst metal/bank/3/right module origin 376,-84 rot 1 box -1,-1,0,0
+inst metal/bank/3/right/m literal origin 376,-84 rot 1
+inst metal/bank/4 module origin 375,-87 rot 1 box -5,0,5,1
+inst metal/bank/4/belts literal origin 375,-87 rot 1
+inst metal/bank/4/left module origin 374,-89 rot 1 box -1,-1,0,0
+inst metal/bank/4/left/m literal origin 374,-89 rot 1
+inst metal/bank/4/right module origin 374,-84 rot 1 box -1,-1,0,0
+inst metal/bank/4/right/m literal origin 374,-84 rot 1
+inst metal/bank/5 module origin 373,-87 rot 1 box -5,0,5,1
+inst metal/bank/5/belts literal origin 373,-87 rot 1
+inst metal/bank/5/left module origin 372,-89 rot 1 box -1,-1,0,0
+inst metal/bank/5/left/m literal origin 372,-89 rot 1
+inst metal/bank/5/right module origin 372,-84 rot 1 box -1,-1,0,0
+inst metal/bank/5/right/m literal origin 372,-84 rot 1
+inst metal/bank/6 module origin 371,-87 rot 1 box -5,0,5,1
+inst metal/bank/6/belts literal origin 371,-87 rot 1
+inst metal/bank/6/left module origin 370,-89 rot 1 box -1,-1,0,0
+inst metal/bank/6/left/m literal origin 370,-89 rot 1
+inst metal/bank/6/right module origin 370,-84 rot 1 box -1,-1,0,0
+inst metal/bank/6/right/m literal origin 370,-84 rot 1
+inst metal/bank/7 module origin 369,-87 rot 1 box -5,0,5,1
+inst metal/bank/7/belts literal origin 369,-87 rot 1
+inst metal/bank/7/left module origin 368,-89 rot 1 box -1,-1,0,0
+inst metal/bank/7/left/m literal origin 368,-89 rot 1
+inst metal/bank/7/right module origin 368,-84 rot 1 box -1,-1,0,0
+inst metal/bank/7/right/m literal origin 368,-84 rot 1
+inst metal/bank/8 module origin 367,-87 rot 1 box -5,0,5,1
+inst metal/bank/8/belts literal origin 367,-87 rot 1
+inst metal/bank/8/left module origin 366,-89 rot 1 box -1,-1,0,0
+inst metal/bank/8/left/m literal origin 366,-89 rot 1
+inst metal/bank/8/right module origin 366,-84 rot 1 box -1,-1,0,0
+inst metal/bank/8/right/m literal origin 366,-84 rot 1
+inst metal/bank/9 module origin 365,-87 rot 1 box -5,0,5,1
+inst metal/bank/9/belts literal origin 365,-87 rot 1
+inst metal/bank/9/left module origin 364,-89 rot 1 box -1,-1,0,0
+inst metal/bank/9/left/m literal origin 364,-89 rot 1
+inst metal/bank/9/right module origin 364,-84 rot 1 box -1,-1,0,0
+inst metal/bank/9/right/m literal origin 364,-84 rot 1
+inst metal/bank/10 module origin 363,-87 rot 1 box -5,0,5,1
+inst metal/bank/10/belts literal origin 363,-87 rot 1
+inst metal/bank/10/left module origin 362,-89 rot 1 box -1,-1,0,0
+inst metal/bank/10/left/m literal origin 362,-89 rot 1
+inst metal/bank/10/right module origin 362,-84 rot 1 box -1,-1,0,0
+inst metal/bank/10/right/m literal origin 362,-84 rot 1
+inst metal/bank/11 module origin 361,-87 rot 1 box -5,0,5,1
+inst metal/bank/11/belts literal origin 361,-87 rot 1
+inst metal/bank/11/left module origin 360,-89 rot 1 box -1,-1,0,0
+inst metal/bank/11/left/m literal origin 360,-89 rot 1
+inst metal/bank/11/right module origin 360,-84 rot 1 box -1,-1,0,0
+inst metal/bank/11/right/m literal origin 360,-84 rot 1
+inst metal/lines literal origin 360,-87 rot 0
+net metal/bank/0/fuelLeft
+net metal/bank/0/fuelRight
+net metal/bank/0/oreLeft
+net metal/bank/0/oreRight
+net metal/bank/0/output
+net metal/bank/1/fuelLeft
+net metal/bank/1/fuelRight
+net metal/bank/1/oreLeft
+net metal/bank/1/oreRight
+net metal/bank/1/output
+net metal/bank/2/fuelLeft
+net metal/bank/2/fuelRight
+net metal/bank/2/oreLeft
+net metal/bank/2/oreRight
+net metal/bank/2/output
+net metal/bank/3/fuelLeft
+net metal/bank/3/fuelRight
+net metal/bank/3/oreLeft
+net metal/bank/3/oreRight
+net metal/bank/3/output
+net metal/bank/4/fuelLeft
+net metal/bank/4/fuelRight
+net metal/bank/4/oreLeft
+net metal/bank/4/oreRight
+net metal/bank/4/output
+net metal/bank/5/fuelLeft
+net metal/bank/5/fuelRight
+net metal/bank/5/oreLeft
+net metal/bank/5/oreRight
+net metal/bank/5/output
+net metal/bank/6/fuelLeft
+net metal/bank/6/fuelRight
+net metal/bank/6/oreLeft
+net metal/bank/6/oreRight
+net metal/bank/6/output
+net metal/bank/7/fuelLeft
+net metal/bank/7/fuelRight
+net metal/bank/7/oreLeft
+net metal/bank/7/oreRight
+net metal/bank/7/output
+net metal/bank/8/fuelLeft
+net metal/bank/8/fuelRight
+net metal/bank/8/oreLeft
+net metal/bank/8/oreRight
+net metal/bank/8/output
+net metal/bank/9/fuelLeft
+net metal/bank/9/fuelRight
+net metal/bank/9/oreLeft
+net metal/bank/9/oreRight
+net metal/bank/9/output
+net metal/bank/10/fuelLeft
+net metal/bank/10/fuelRight
+net metal/bank/10/oreLeft
+net metal/bank/10/oreRight
+net metal/bank/10/output
+net metal/bank/11/fuelLeft
+net metal/bank/11/fuelRight
+net metal/bank/11/oreLeft
+net metal/bank/11/oreRight
+net metal/bank/11/output
+net metal/bank/mate0.0
+net metal/bank/mate0.1
+net metal/bank/mate0.2
+net metal/bank/mate0.3
+net metal/bank/mate0.4
+net metal/bank/mate0.5
+net metal/bank/mate0.6
+net metal/bank/mate0.7
+net metal/bank/mate0.8
+net metal/bank/mate0.9
+net metal/bank/mate0.10
+net metal/bank/mate1.0
+net metal/bank/mate1.1
+net metal/bank/mate1.2
+net metal/bank/mate1.3
+net metal/bank/mate1.4
+net metal/bank/mate1.5
+net metal/bank/mate1.6
+net metal/bank/mate1.7
+net metal/bank/mate1.8
+net metal/bank/mate1.9
+net metal/bank/mate1.10
+net metal/bank/mate2.0
+net metal/bank/mate2.1
+net metal/bank/mate2.2
+net metal/bank/mate2.3
+net metal/bank/mate2.4
+net metal/bank/mate2.5
+net metal/bank/mate2.6
+net metal/bank/mate2.7
+net metal/bank/mate2.8
+net metal/bank/mate2.9
+net metal/bank/mate2.10
+net metal/bank/mate3.0
+net metal/bank/mate3.1
+net metal/bank/mate3.2
+net metal/bank/mate3.3
+net metal/bank/mate3.4
+net metal/bank/mate3.5
+net metal/bank/mate3.6
+net metal/bank/mate3.7
+net metal/bank/mate3.8
+net metal/bank/mate3.9
+net metal/bank/mate3.10
+net metal/bank/mate4.0
+net metal/bank/mate4.1
+net metal/bank/mate4.2
+net metal/bank/mate4.3
+net metal/bank/mate4.4
+net metal/bank/mate4.5
+net metal/bank/mate4.6
+net metal/bank/mate4.7
+net metal/bank/mate4.8
+net metal/bank/mate4.9
+net metal/bank/mate4.10
+w 0 copper approach/41 approach/42
+w 0 copper approach/42 metal/lines/47
+w 0 copper metal/lines/47 metal/lines/48
+w 0 copper metal/lines/47 metal/lines/51
+w 0 copper metal/lines/48 metal/lines/49
+w 0 copper metal/lines/48 metal/lines/52
+w 0 copper metal/lines/49 metal/lines/50
+w 0 copper metal/lines/49 metal/lines/53
+w 0 copper metal/lines/50 metal/lines/54
+w 0 copper metal/lines/51 metal/lines/55
+w 0 copper metal/lines/55 metal/lines/56
+w 0 copper metal/lines/55 metal/lines/59
+w 0 copper metal/lines/56 metal/lines/57
+w 0 copper metal/lines/57 metal/lines/58
+w 0 copper metal/lines/59 metal/lines/60
+w 0 copper metal/lines/59 metal/lines/63
+w 0 copper metal/lines/60 metal/lines/61
+w 0 copper metal/lines/61 metal/lines/62
+w 0 copper metal/lines/63 metal/lines/64
+w 0 copper metal/lines/63 metal/lines/67
+w 0 copper metal/lines/64 metal/lines/65
+w 0 copper metal/lines/65 metal/lines/66
+w 0 copper metal/lines/67 metal/lines/68
+w 0 copper metal/lines/67 metal/lines/71
+w 0 copper metal/lines/68 metal/lines/69
+w 0 copper metal/lines/69 metal/lines/70
+w 0 copper metal/lines/71 metal/lines/72
+w 0 copper metal/lines/72 metal/lines/73
+w 0 copper metal/lines/73 metal/lines/74
+e approach/1 underground-belt 393,-123 S ug=in
+e approach/2 underground-belt 393,-118 S ug=out
+e approach/3 transport-belt 393,-117 S
+e approach/4 transport-belt 393,-116 S
+e approach/5 transport-belt 393,-115 S
+e approach/6 transport-belt 393,-114 S
+e approach/7 underground-belt 393,-113 S ug=in
+e approach/8 underground-belt 393,-111 S ug=out
+e approach/9 underground-belt 393,-110 S ug=in
+e approach/10 underground-belt 393,-105 S ug=out
+e approach/11 underground-belt 393,-104 S ug=in
+e approach/12 underground-belt 393,-99 S ug=out
+e approach/13 transport-belt 392,-98 W
+e approach/14 transport-belt 393,-98 W
+e approach/15 transport-belt 391,-98 S
+e approach/16 transport-belt 391,-97 S
+e approach/17 transport-belt 391,-96 S
+e approach/18 transport-belt 392,-87 W
+e approach/19 transport-belt 393,-87 W
+e approach/20 transport-belt 394,-87 W
+e approach/21 transport-belt 395,-87 W
+e approach/22 transport-belt 396,-87 W
+e approach/23 transport-belt 397,-87 W
+e approach/24 transport-belt 398,-87 W
+e approach/25 transport-belt 399,-87 W
+e approach/26 underground-belt 359,-87 W ug=in
+e approach/27 underground-belt 354,-87 W ug=out
+e approach/28 underground-belt 353,-87 W ug=in
+e approach/29 underground-belt 348,-87 W ug=out
+e approach/30 underground-belt 347,-87 W ug=in
+e approach/31 underground-belt 342,-87 W ug=out
+e approach/32 transport-belt 339,-87 W
+e approach/33 transport-belt 340,-87 W
+e approach/34 transport-belt 341,-87 W
+e approach/35 underground-belt 338,-87 W ug=in
+e approach/36 underground-belt 333,-87 W ug=out
+e approach/37 underground-belt 332,-87 W ug=in
+e approach/38 underground-belt 327,-87 W ug=out
+e approach/39 transport-belt 325,-87 W
+e approach/40 transport-belt 326,-87 W
+e approach/41 small-electric-pole 361,-102
+e approach/42 small-electric-pole 361,-96
+e metal/bank/0/belts/1 transport-belt 383,-92 W
+e metal/bank/0/belts/2 transport-belt 382,-92 W
+e metal/bank/0/belts/3 transport-belt 383,-82 W
+e metal/bank/0/belts/4 transport-belt 382,-82 W
+e metal/bank/0/belts/5 transport-belt 383,-87 W
+e metal/bank/0/belts/6 transport-belt 382,-87 W
+e metal/bank/0/belts/7 inserter 382,-91
+e metal/bank/0/belts/8 inserter 382,-88
+e metal/bank/0/belts/9 inserter 382,-83 S
+e metal/bank/0/belts/10 inserter 382,-86 S
+e metal/bank/0/left/m/m steel-furnace 382,-89 E recipe=copper-plate fuel=coal
+e metal/bank/0/right/m/m steel-furnace 382,-84 E recipe=copper-plate fuel=coal
+e metal/bank/1/belts/1 transport-belt 381,-92 W
+e metal/bank/1/belts/2 transport-belt 380,-92 W
+e metal/bank/1/belts/3 transport-belt 381,-82 W
+e metal/bank/1/belts/4 transport-belt 380,-82 W
+e metal/bank/1/belts/5 transport-belt 381,-87 W
+e metal/bank/1/belts/6 transport-belt 380,-87 W
+e metal/bank/1/belts/7 inserter 380,-91
+e metal/bank/1/belts/8 inserter 380,-88
+e metal/bank/1/belts/9 inserter 380,-83 S
+e metal/bank/1/belts/10 inserter 380,-86 S
+e metal/bank/1/left/m/m steel-furnace 380,-89 E recipe=copper-plate fuel=coal
+e metal/bank/1/right/m/m steel-furnace 380,-84 E recipe=copper-plate fuel=coal
+e metal/bank/2/belts/1 transport-belt 379,-92 W
+e metal/bank/2/belts/2 transport-belt 378,-92 W
+e metal/bank/2/belts/3 transport-belt 379,-82 W
+e metal/bank/2/belts/4 transport-belt 378,-82 W
+e metal/bank/2/belts/5 transport-belt 379,-87 W
+e metal/bank/2/belts/6 transport-belt 378,-87 W
+e metal/bank/2/belts/7 inserter 378,-91
+e metal/bank/2/belts/8 inserter 378,-88
+e metal/bank/2/belts/9 inserter 378,-83 S
+e metal/bank/2/belts/10 inserter 378,-86 S
+e metal/bank/2/left/m/m steel-furnace 378,-89 E recipe=copper-plate fuel=coal
+e metal/bank/2/right/m/m steel-furnace 378,-84 E recipe=copper-plate fuel=coal
+e metal/bank/3/belts/1 transport-belt 377,-92 W
+e metal/bank/3/belts/2 transport-belt 376,-92 W
+e metal/bank/3/belts/3 transport-belt 377,-82 W
+e metal/bank/3/belts/4 transport-belt 376,-82 W
+e metal/bank/3/belts/5 transport-belt 377,-87 W
+e metal/bank/3/belts/6 transport-belt 376,-87 W
+e metal/bank/3/belts/7 inserter 376,-91
+e metal/bank/3/belts/8 inserter 376,-88
+e metal/bank/3/belts/9 inserter 376,-83 S
+e metal/bank/3/belts/10 inserter 376,-86 S
+e metal/bank/3/left/m/m steel-furnace 376,-89 E recipe=copper-plate fuel=coal
+e metal/bank/3/right/m/m steel-furnace 376,-84 E recipe=copper-plate fuel=coal
+e metal/bank/4/belts/1 transport-belt 375,-92 W
+e metal/bank/4/belts/2 transport-belt 374,-92 W
+e metal/bank/4/belts/3 transport-belt 375,-82 W
+e metal/bank/4/belts/4 transport-belt 374,-82 W
+e metal/bank/4/belts/5 transport-belt 375,-87 W
+e metal/bank/4/belts/6 transport-belt 374,-87 W
+e metal/bank/4/belts/7 inserter 374,-91
+e metal/bank/4/belts/8 inserter 374,-88
+e metal/bank/4/belts/9 inserter 374,-83 S
+e metal/bank/4/belts/10 inserter 374,-86 S
+e metal/bank/4/left/m/m steel-furnace 374,-89 E recipe=copper-plate fuel=coal
+e metal/bank/4/right/m/m steel-furnace 374,-84 E recipe=copper-plate fuel=coal
+e metal/bank/5/belts/1 transport-belt 373,-92 W
+e metal/bank/5/belts/2 transport-belt 372,-92 W
+e metal/bank/5/belts/3 transport-belt 373,-82 W
+e metal/bank/5/belts/4 transport-belt 372,-82 W
+e metal/bank/5/belts/5 transport-belt 373,-87 W
+e metal/bank/5/belts/6 transport-belt 372,-87 W
+e metal/bank/5/belts/7 inserter 372,-91
+e metal/bank/5/belts/8 inserter 372,-88
+e metal/bank/5/belts/9 inserter 372,-83 S
+e metal/bank/5/belts/10 inserter 372,-86 S
+e metal/bank/5/left/m/m steel-furnace 372,-89 E recipe=copper-plate fuel=coal
+e metal/bank/5/right/m/m steel-furnace 372,-84 E recipe=copper-plate fuel=coal
+e metal/bank/6/belts/1 transport-belt 371,-92 W
+e metal/bank/6/belts/2 transport-belt 370,-92 W
+e metal/bank/6/belts/3 transport-belt 371,-82 W
+e metal/bank/6/belts/4 transport-belt 370,-82 W
+e metal/bank/6/belts/5 transport-belt 371,-87 W
+e metal/bank/6/belts/6 transport-belt 370,-87 W
+e metal/bank/6/belts/7 inserter 370,-91
+e metal/bank/6/belts/8 inserter 370,-88
+e metal/bank/6/belts/9 inserter 370,-83 S
+e metal/bank/6/belts/10 inserter 370,-86 S
+e metal/bank/6/left/m/m steel-furnace 370,-89 E recipe=copper-plate fuel=coal
+e metal/bank/6/right/m/m steel-furnace 370,-84 E recipe=copper-plate fuel=coal
+e metal/bank/7/belts/1 transport-belt 369,-92 W
+e metal/bank/7/belts/2 transport-belt 368,-92 W
+e metal/bank/7/belts/3 transport-belt 369,-82 W
+e metal/bank/7/belts/4 transport-belt 368,-82 W
+e metal/bank/7/belts/5 transport-belt 369,-87 W
+e metal/bank/7/belts/6 transport-belt 368,-87 W
+e metal/bank/7/belts/7 inserter 368,-91
+e metal/bank/7/belts/8 inserter 368,-88
+e metal/bank/7/belts/9 inserter 368,-83 S
+e metal/bank/7/belts/10 inserter 368,-86 S
+e metal/bank/7/left/m/m steel-furnace 368,-89 E recipe=copper-plate fuel=coal
+e metal/bank/7/right/m/m steel-furnace 368,-84 E recipe=copper-plate fuel=coal
+e metal/bank/8/belts/1 transport-belt 367,-92 W
+e metal/bank/8/belts/2 transport-belt 366,-92 W
+e metal/bank/8/belts/3 transport-belt 367,-82 W
+e metal/bank/8/belts/4 transport-belt 366,-82 W
+e metal/bank/8/belts/5 transport-belt 367,-87 W
+e metal/bank/8/belts/6 transport-belt 366,-87 W
+e metal/bank/8/belts/7 inserter 366,-91
+e metal/bank/8/belts/8 inserter 366,-88
+e metal/bank/8/belts/9 inserter 366,-83 S
+e metal/bank/8/belts/10 inserter 366,-86 S
+e metal/bank/8/left/m/m steel-furnace 366,-89 E recipe=copper-plate fuel=coal
+e metal/bank/8/right/m/m steel-furnace 366,-84 E recipe=copper-plate fuel=coal
+e metal/bank/9/belts/1 transport-belt 365,-92 W
+e metal/bank/9/belts/2 transport-belt 364,-92 W
+e metal/bank/9/belts/3 transport-belt 365,-82 W
+e metal/bank/9/belts/4 transport-belt 364,-82 W
+e metal/bank/9/belts/5 transport-belt 365,-87 W
+e metal/bank/9/belts/6 transport-belt 364,-87 W
+e metal/bank/9/belts/7 inserter 364,-91
+e metal/bank/9/belts/8 inserter 364,-88
+e metal/bank/9/belts/9 inserter 364,-83 S
+e metal/bank/9/belts/10 inserter 364,-86 S
+e metal/bank/9/left/m/m steel-furnace 364,-89 E recipe=copper-plate fuel=coal
+e metal/bank/9/right/m/m steel-furnace 364,-84 E recipe=copper-plate fuel=coal
+e metal/bank/10/belts/1 transport-belt 363,-92 W
+e metal/bank/10/belts/2 transport-belt 362,-92 W
+e metal/bank/10/belts/3 transport-belt 363,-82 W
+e metal/bank/10/belts/4 transport-belt 362,-82 W
+e metal/bank/10/belts/5 transport-belt 363,-87 W
+e metal/bank/10/belts/6 transport-belt 362,-87 W
+e metal/bank/10/belts/7 inserter 362,-91
+e metal/bank/10/belts/8 inserter 362,-88
+e metal/bank/10/belts/9 inserter 362,-83 S
+e metal/bank/10/belts/10 inserter 362,-86 S
+e metal/bank/10/left/m/m steel-furnace 362,-89 E recipe=copper-plate fuel=coal
+e metal/bank/10/right/m/m steel-furnace 362,-84 E recipe=copper-plate fuel=coal
+e metal/bank/11/belts/1 transport-belt 361,-92 W
+e metal/bank/11/belts/2 transport-belt 360,-92 W
+e metal/bank/11/belts/3 transport-belt 361,-82 W
+e metal/bank/11/belts/4 transport-belt 360,-82 W
+e metal/bank/11/belts/5 transport-belt 361,-87 W
+e metal/bank/11/belts/6 transport-belt 360,-87 W
+e metal/bank/11/belts/7 inserter 360,-91
+e metal/bank/11/belts/8 inserter 360,-88
+e metal/bank/11/belts/9 inserter 360,-83 S
+e metal/bank/11/belts/10 inserter 360,-86 S
+e metal/bank/11/left/m/m steel-furnace 360,-89 E recipe=copper-plate fuel=coal
+e metal/bank/11/right/m/m steel-furnace 360,-84 E recipe=copper-plate fuel=coal
+e metal/lines/1 transport-belt 387,-87 W
+e metal/lines/2 transport-belt 388,-87 W
+e metal/lines/3 transport-belt 389,-87 W
+e metal/lines/4 transport-belt 390,-87 W
+e metal/lines/5 transport-belt 391,-87 W
+e metal/lines/6 splitter 386,-87 W
+e metal/lines/7 transport-belt 385,-91
+e metal/lines/8 transport-belt 385,-90
+e metal/lines/9 transport-belt 385,-89
+e metal/lines/10 transport-belt 385,-88
+e metal/lines/11 transport-belt 385,-87
+e metal/lines/12 transport-belt 385,-86 S
+e metal/lines/13 transport-belt 385,-85 S
+e metal/lines/14 transport-belt 385,-84 S
+e metal/lines/15 transport-belt 385,-83 S
+e metal/lines/16 transport-belt 384,-92 W
+e metal/lines/17 transport-belt 385,-92 W
+e metal/lines/18 transport-belt 384,-82 W
+e metal/lines/19 transport-belt 385,-82 W
+e metal/lines/20 splitter 390,-95 S
+e metal/lines/21 transport-belt 390,-94 S
+e metal/lines/22 transport-belt 386,-93 W
+e metal/lines/23 transport-belt 387,-93 W
+e metal/lines/24 transport-belt 388,-93 W
+e metal/lines/25 transport-belt 389,-93 W
+e metal/lines/26 transport-belt 390,-93 W
+e metal/lines/27 transport-belt 385,-93 S
+e metal/lines/28 transport-belt 391,-94 S
+e metal/lines/29 transport-belt 391,-93 S
+e metal/lines/30 transport-belt 391,-92 S
+e metal/lines/31 transport-belt 391,-91 S
+e metal/lines/32 transport-belt 391,-90 S
+e metal/lines/33 transport-belt 391,-89 S
+e metal/lines/34 underground-belt 391,-88 S ug=in
+e metal/lines/35 underground-belt 391,-86 S ug=out
+e metal/lines/36 transport-belt 391,-85 S
+e metal/lines/37 transport-belt 391,-84 S
+e metal/lines/38 transport-belt 391,-83 S
+e metal/lines/39 transport-belt 391,-82 S
+e metal/lines/40 transport-belt 386,-81 W
+e metal/lines/41 transport-belt 387,-81 W
+e metal/lines/42 transport-belt 388,-81 W
+e metal/lines/43 transport-belt 389,-81 W
+e metal/lines/44 transport-belt 390,-81 W
+e metal/lines/45 transport-belt 391,-81 W
+e metal/lines/46 transport-belt 385,-81
+e metal/lines/47 small-electric-pole 361,-91
+e metal/lines/48 small-electric-pole 361,-88
+e metal/lines/49 small-electric-pole 361,-86
+e metal/lines/50 small-electric-pole 361,-83
+e metal/lines/51 small-electric-pole 363,-91
+e metal/lines/52 small-electric-pole 363,-88
+e metal/lines/53 small-electric-pole 363,-86
+e metal/lines/54 small-electric-pole 363,-83
+e metal/lines/55 small-electric-pole 367,-91
+e metal/lines/56 small-electric-pole 367,-88
+e metal/lines/57 small-electric-pole 367,-86
+e metal/lines/58 small-electric-pole 367,-83
+e metal/lines/59 small-electric-pole 371,-91
+e metal/lines/60 small-electric-pole 371,-88
+e metal/lines/61 small-electric-pole 371,-86
+e metal/lines/62 small-electric-pole 371,-83
+e metal/lines/63 small-electric-pole 375,-91
+e metal/lines/64 small-electric-pole 375,-88
+e metal/lines/65 small-electric-pole 375,-86
+e metal/lines/66 small-electric-pole 375,-83
+e metal/lines/67 small-electric-pole 379,-91
+e metal/lines/68 small-electric-pole 379,-88
+e metal/lines/69 small-electric-pole 379,-86
+e metal/lines/70 small-electric-pole 379,-83
+e metal/lines/71 small-electric-pole 383,-91
+e metal/lines/72 small-electric-pole 383,-88
+e metal/lines/73 small-electric-pole 383,-86
+e metal/lines/74 small-electric-pole 383,-83

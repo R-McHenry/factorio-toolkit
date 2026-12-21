@@ -1,0 +1,65 @@
+fkp 3 kw_generation_second
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/51 parts/52
+w 0 copper parts/52 parts/53
+w 0 copper parts/53 parts/54
+w 0 copper parts/54 parts/55
+w 0 copper parts/55 parts/56
+w 0 copper parts/56 parts/57
+e parts/1 inserter 17,85
+e parts/2 boiler 17,86 S
+e parts/3 steam-engine 17,90
+e parts/4 steam-engine 17,96
+e parts/5 pipe 17,93
+e parts/6 inserter 20,85
+e parts/7 boiler 20,86 S
+e parts/8 steam-engine 20,90
+e parts/9 steam-engine 20,96
+e parts/10 pipe 20,93
+e parts/11 inserter 23,85
+e parts/12 boiler 23,86 S
+e parts/13 steam-engine 23,90
+e parts/14 steam-engine 23,96
+e parts/15 pipe 23,93
+e parts/16 inserter 26,85
+e parts/17 boiler 26,86 S
+e parts/18 steam-engine 26,90
+e parts/19 steam-engine 26,96
+e parts/20 pipe 26,93
+e parts/21 inserter 29,85
+e parts/22 boiler 29,86 S
+e parts/23 steam-engine 29,90
+e parts/24 steam-engine 29,96
+e parts/25 pipe 29,93
+e parts/26 inserter 32,85
+e parts/27 boiler 32,86 S
+e parts/28 steam-engine 32,90
+e parts/29 steam-engine 32,96
+e parts/30 pipe 32,93
+e parts/31 inserter 35,85
+e parts/32 boiler 35,86 S
+e parts/33 steam-engine 35,90
+e parts/34 steam-engine 35,96
+e parts/35 pipe 35,93
+e parts/36 inserter 38,85
+e parts/37 boiler 38,86 S
+e parts/38 steam-engine 38,90
+e parts/39 steam-engine 38,96
+e parts/40 pipe 38,93
+e parts/41 inserter 41,85
+e parts/42 boiler 41,86 S
+e parts/43 steam-engine 41,90
+e parts/44 steam-engine 41,96
+e parts/45 pipe 41,93
+e parts/46 inserter 44,85
+e parts/47 boiler 44,86 S
+e parts/48 steam-engine 44,90
+e parts/49 steam-engine 44,96
+e parts/50 pipe 44,93
+e parts/51 small-electric-pole 18,93
+e parts/52 small-electric-pole 24,93
+e parts/53 small-electric-pole 30,93
+e parts/54 small-electric-pole 36,93
+e parts/55 small-electric-pole 42,93
+e parts/56 small-electric-pole 45,93
+e parts/57 small-electric-pole 46,87

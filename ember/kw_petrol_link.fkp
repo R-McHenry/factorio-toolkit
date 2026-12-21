@@ -1,0 +1,9 @@
+fkp 3 kw_petrol_link
+inst parts literal origin 0,0 rot 0
+e parts/1 pipe 114,98
+e parts/2 pipe 115,98
+e parts/3 pipe 116,98
+e parts/4 pipe 117,98
+e parts/5 pipe 118,98
+e parts/6 pipe 118,99
+e parts/7 pipe 118,100

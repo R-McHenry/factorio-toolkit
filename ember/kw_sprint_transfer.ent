@@ -1,0 +1,53 @@
+long-handed-inserter 96,56 S use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
+underground-belt 96,54 N ug=in
+underground-belt 96,49 N ug=out
+underground-belt 96,48 N ug=in
+underground-belt 96,43 N ug=out
+underground-belt 96,42 N ug=in
+underground-belt 96,37 N ug=out
+transport-belt 96,34 N
+transport-belt 96,35 N
+transport-belt 96,36 N
+transport-belt 96,33 E
+transport-belt 97,30 N
+transport-belt 97,31 N
+transport-belt 97,32 N
+transport-belt 97,33 N
+underground-belt 97,29 N ug=in
+underground-belt 97,24 N ug=out
+transport-belt 97,23 W
+transport-belt 96,23 N
+underground-belt 96,22 N ug=in
+underground-belt 96,17 N ug=out
+underground-belt 96,16 N ug=in
+underground-belt 96,11 N ug=out
+underground-belt 96,10 N ug=in
+underground-belt 96,5 N ug=out
+underground-belt 96,4 N ug=in
+underground-belt 96,-1 N ug=out
+underground-belt 96,-2 N ug=in
+underground-belt 96,-7 N ug=out
+underground-belt 96,-8 N ug=in
+underground-belt 96,-13 N ug=out
+underground-belt 96,-14 N ug=in
+underground-belt 96,-19 N ug=out
+underground-belt 96,-20 N ug=in
+underground-belt 96,-25 N ug=out
+transport-belt 96,-29 N
+transport-belt 96,-28 N
+transport-belt 96,-27 N
+transport-belt 96,-26 N
+transport-belt 96,-30 W
+underground-belt 95,-30 W ug=in
+underground-belt 90,-30 W ug=out
+underground-belt 89,-30 W ug=in
+underground-belt 84,-30 W ug=out
+underground-belt 83,-30 W ug=in
+underground-belt 78,-30 W ug=out
+underground-belt 77,-30 W ug=in
+underground-belt 72,-30 W ug=out
+underground-belt 71,-30 W ug=in
+underground-belt 66,-30 W ug=out
+underground-belt 65,-30 W ug=in
+underground-belt 60,-30 W ug=out
+transport-belt 59,-30 W

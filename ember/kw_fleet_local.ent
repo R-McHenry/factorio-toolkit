@@ -1,0 +1,21 @@
+long-handed-inserter 14,-1 S use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
+transport-belt 14,-3 W
+underground-belt 13,-3 W ug=in
+underground-belt 8,-3 W ug=out
+underground-belt 7,-3 W ug=in
+underground-belt 2,-3 W ug=out
+transport-belt 1,-3 W
+transport-belt 0,-3 S
+assembling-machine-1 -4,0 recipe=copper-cable
+assembling-machine-1 0,0 recipe=electronic-circuit
+inserter -4,2 S
+inserter -2,0 W
+inserter -2,1 W
+inserter 0,-2 N
+inserter -1,-2 S
+storage-chest -1,-3 bar=1
+small-electric-pole -3,2
+small-electric-pole -2,-2
+small-electric-pole 1,-2
+small-electric-pole 7,-2
+small-electric-pole 13,-1

@@ -1,0 +1,57 @@
+import Assembler from "machines.fk"
+module Motor box (-1,-1) (1,1) {
+  a = Literal<file="wetmotor.ent"> @(0,0)
+  port in1: in @a.fluid1
+  port feed: in @cells box (-1,-1) (1,1)
+  port take: out @cells box (-1,-1) (1,1)
+}
+module Cell box (-1,-1) (1,1) {
+  a = Literal<file="kw_air12_cell.ent"> @(0,0)
+  port in1: in @a.fluid1
+  port feed: in @cells box (-1,-1) (1,1)
+  port take: out @cells box (-1,-1) (1,1)
+}
+module Air12 box (0,0) (14,96) {
+  runs = Literal<file="kw_air12.ent"> @(0,0)
+  port engines: in engine-unit @(10,0,n)
+  port boards: in electronic-circuit @(9,0,n)
+  port oil: in lubricant @(0,0,n)
+  port steel: in steel-plate @(1,0,n)
+  port copper: in copper-plate @(2,0,n)
+  port iron: in iron-plate @(3,0,n)
+  port acid: in sulfuric-acid @(5,0,n)
+  port frames: out flying-robot-frame @(14,33,e)
+  cell0 = Cell @(6,22,rot 1)
+  cell1 = Cell @(6,26,rot 1)
+  cell2 = Cell @(6,30,rot 1)
+  cell3 = Cell @(6,34,rot 1)
+  motor0 = Motor @(6,41,rot 3)
+  motor1 = Motor @(6,44,rot 3)
+  motor2 = Motor @(6,47,rot 3)
+  motor3 = Motor @(6,50,rot 3)
+  motor4 = Motor @(6,53,rot 3)
+  motor5 = Motor @(6,56,rot 3)
+  bench0 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,62)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,65)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,68)
+  bench3 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,71)
+  bench4 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,74)
+  bench5 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,77)
+  bench6 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,80)
+  bench7 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,83)
+  bench8 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,86)
+  bench9 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,89)
+  bench10 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,92)
+  bench11 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(6,95)
+  net drive: engines -> motor0.feed, motor1.feed, motor2.feed, motor3.feed, motor4.feed, motor5.feed
+  net circuit: boards -> motor0.feed, motor1.feed, motor2.feed, motor3.feed, motor4.feed, motor5.feed, bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  net fluid: oil rate=6.75/s -> motor0.in1, motor1.in1, motor2.in1, motor3.in1, motor4.in1, motor5.in1
+  net electric: motor0.take, motor1.take, motor2.take, motor3.take, motor4.take, motor5.take -> bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  net structure: steel -> bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  net acidFeed: acid rate=20/s -> cell0.in1, cell1.in1, cell2.in1, cell3.in1
+  net ironFeed: iron -> cell0.feed, cell1.feed, cell2.feed, cell3.feed
+  net copperFeed: copper -> cell0.feed, cell1.feed, cell2.feed, cell3.feed
+  net batteryIn: cell0.take, cell1.take, cell2.take, cell3.take -> bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  net result: bench0.take, bench1.take, bench2.take, bench3.take, bench4.take, bench5.take, bench6.take, bench7.take, bench8.take, bench9.take, bench10.take, bench11.take -> frames
+}
+row = Air12 @(201,89)

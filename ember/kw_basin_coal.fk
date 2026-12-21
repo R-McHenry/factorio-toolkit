@@ -1,0 +1,5 @@
+module Pit box (393,-151) (411,-82) {
+  mine = Literal<file="kw_basin_coal.ent"> @(0,0)
+  port ore: out coal @(393,-130,s)
+}
+site = Pit @(0,0)

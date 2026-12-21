@@ -1,0 +1,74 @@
+transport-belt 27,0 W
+transport-belt 28,0 W
+transport-belt 29,0 W
+transport-belt 30,0 W
+transport-belt 31,0 W
+splitter 26,0 W
+transport-belt 25,-4 N
+transport-belt 25,-3 N
+transport-belt 25,-2 N
+transport-belt 25,-1 N
+transport-belt 25,0 N
+transport-belt 25,1 S
+transport-belt 25,2 S
+transport-belt 25,3 S
+transport-belt 25,4 S
+transport-belt 24,-5 W
+transport-belt 25,-5 W
+transport-belt 24,5 W
+transport-belt 25,5 W
+splitter 30,-8 S
+transport-belt 30,-7 S
+transport-belt 26,-6 W
+transport-belt 27,-6 W
+transport-belt 28,-6 W
+transport-belt 29,-6 W
+transport-belt 30,-6 W
+transport-belt 25,-6 S
+transport-belt 31,-7 S
+transport-belt 31,-6 S
+transport-belt 31,-5 S
+transport-belt 31,-4 S
+transport-belt 31,-3 S
+transport-belt 31,-2 S
+underground-belt 31,-1 S ug=in
+underground-belt 31,1 S ug=out
+transport-belt 31,2 S
+transport-belt 31,3 S
+transport-belt 31,4 S
+transport-belt 31,5 S
+transport-belt 26,6 W
+transport-belt 27,6 W
+transport-belt 28,6 W
+transport-belt 29,6 W
+transport-belt 30,6 W
+transport-belt 31,6 W
+transport-belt 25,6 N
+small-electric-pole 1,-4
+small-electric-pole 1,-1
+small-electric-pole 1,1
+small-electric-pole 1,4
+small-electric-pole 3,-4
+small-electric-pole 3,-1
+small-electric-pole 3,1
+small-electric-pole 3,4
+small-electric-pole 7,-4
+small-electric-pole 7,-1
+small-electric-pole 7,1
+small-electric-pole 7,4
+small-electric-pole 11,-4
+small-electric-pole 11,-1
+small-electric-pole 11,1
+small-electric-pole 11,4
+small-electric-pole 15,-4
+small-electric-pole 15,-1
+small-electric-pole 15,1
+small-electric-pole 15,4
+small-electric-pole 19,-4
+small-electric-pole 19,-1
+small-electric-pole 19,1
+small-electric-pole 19,4
+small-electric-pole 23,-4
+small-electric-pole 23,-1
+small-electric-pole 23,1
+small-electric-pole 23,4

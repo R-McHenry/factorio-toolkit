@@ -112,7 +112,7 @@ def check():
         for e in prior.entities.values():
             for q in prior.cells(cat,e):occupied[q] = (stem,e.name,prior.dir(e))
     assert occupied[99,88] == ('kw_armwing','transport-belt',8)
-    assert occupied[94,98][:2] == ('sb_polyfeed','small-electric-pole')
+    assert occupied[94,98][:2] == ('kw_generation_coal','small-electric-pole')
     assert occupied[201,89][:2] == ('kw_framefeed','pipe')
     assert occupied[87,86][1]=='roboport'
     tech = json.loads(Path('../fk/facts/data/research.json').read_text())['technologies']

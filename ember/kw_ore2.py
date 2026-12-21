@@ -1,6 +1,6 @@
 """Second eastern iron trunk. Run from ember with the FK checkout on PYTHONPATH.
 
-Order after both original pit modules, with sb_second as its destination.
+Order after both original pit modules, with kw_yard_mill as its destination.
 Join the first pole of each spur to the existing mine at the links in LINKS.
 """
 from pathlib import Path
@@ -76,7 +76,7 @@ def check():
     existing, ports, poles = {}, set(), set()
     plan = Path('kilnway.plan').read_text()
     pastes = re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',plan)
-    for name,a,b in set(pastes + [('sb_second','0','0')]):
+    for name,a,b in set(pastes + [('kw_yard_mill','0','0')]):
         if name == 'kw_ore2':
             continue
         l = read_layout(name+'.fkp')
@@ -118,7 +118,7 @@ def check():
         yields = [sum(ore[q] for q in area) for area in patches]
         print('Minimum surveyed ore per drill',min(yields),'distinct ore',sum(ore[q] for q in set.union(*patches)))
         assert min(yields) > 1000
-    assert len(drills) == 27 and existing[133,26] == 'sb_second'
+    assert len(drills) == 27 and existing[133,26] == 'kw_yard_mill'
     lanes = Counter()
     for x,y,d in drills:
         assert any(max(abs(x-a),abs(y-b)) <= 3 for a,b in poles), ('power',x,y)

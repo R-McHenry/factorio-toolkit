@@ -1,0 +1,49 @@
+transport-belt 393,-129 S
+transport-belt 393,-128 S
+transport-belt 393,-127 S
+transport-belt 393,-126 S
+transport-belt 393,-125 S
+splitter 392,-124 S
+transport-belt 392,-123 W
+transport-belt 391,-123 S
+transport-belt 391,-122 S
+transport-belt 391,-121 S
+transport-belt 392,-112 W
+transport-belt 393,-112 W
+transport-belt 394,-112 W
+transport-belt 395,-112 W
+transport-belt 396,-112 W
+transport-belt 397,-112 W
+transport-belt 398,-112 W
+transport-belt 399,-112 W
+transport-belt 355,-112 W
+transport-belt 356,-112 W
+transport-belt 357,-112 W
+transport-belt 358,-112 W
+transport-belt 359,-112 W
+transport-belt 354,-112 S
+underground-belt 354,-111 S ug=in
+underground-belt 354,-106 S ug=out
+underground-belt 354,-105 S ug=in
+underground-belt 354,-100 S ug=out
+underground-belt 354,-99 S ug=in
+underground-belt 354,-94 S ug=out
+underground-belt 354,-93 S ug=in
+underground-belt 354,-89 S ug=out
+transport-belt 354,-88 W
+underground-belt 353,-88 W ug=in
+underground-belt 348,-88 W ug=out
+underground-belt 347,-88 W ug=in
+underground-belt 342,-88 W ug=out
+transport-belt 340,-88 W
+transport-belt 341,-88 W
+underground-belt 339,-88 W ug=in
+underground-belt 334,-88 W ug=out
+underground-belt 333,-88 W ug=in
+underground-belt 328,-88 W ug=out
+transport-belt 325,-88 W
+transport-belt 326,-88 W
+transport-belt 327,-88 W
+small-electric-pole 345,-108
+small-electric-pole 352,-108
+small-electric-pole 358,-108

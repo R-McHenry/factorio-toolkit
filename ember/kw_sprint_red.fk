@@ -1,0 +1,7 @@
+module PortChips box (-8,-7) (20,8) {
+  bank = Literal<file="kw_sprint_red.ent"> @(0,0)
+  port copper: in copper-plate @(-8,-7,w)
+  port iron: in iron-plate @(19,-3,e)
+  port plastic: in plastic-bar @(-3,7,w)
+}
+shop = PortChips @(39,-27)

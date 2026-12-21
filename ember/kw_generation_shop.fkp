@@ -1,0 +1,15 @@
+fkp 3 kw_generation_shop
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-1 -42,-23 recipe=iron-gear-wheel
+e parts/2 assembling-machine-1 -38,-23 recipe=steam-engine
+e parts/3 assembling-machine-1 -38,-17 recipe=stone-furnace
+e parts/4 assembling-machine-1 -34,-17 recipe=boiler
+e parts/5 inserter -40,-23 W
+e parts/6 inserter -36,-23 E
+e parts/7 inserter -38,-21
+e parts/8 storage-chest -38,-20 bar=2
+e parts/9 inserter -36,-17 W
+e parts/10 inserter -34,-19
+e parts/11 inserter -34,-15
+e parts/12 storage-chest -34,-14 bar=2
+e parts/13 small-electric-pole -40,-24

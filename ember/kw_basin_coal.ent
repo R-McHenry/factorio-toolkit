@@ -1,0 +1,46 @@
+small-electric-pole 397,-151
+small-electric-pole 397,-143
+small-electric-pole 403,-151
+small-electric-pole 403,-143
+small-electric-pole 405,-137
+small-electric-pole 405,-131
+small-electric-pole 405,-125
+small-electric-pole 405,-123
+small-electric-pole 405,-117
+small-electric-pole 405,-111
+small-electric-pole 405,-106
+small-electric-pole 405,-100
+small-electric-pole 405,-94
+small-electric-pole 405,-88
+small-electric-pole 405,-82
+small-electric-pole 407,-147
+small-electric-pole 411,-125
+electric-mining-drill 395,-149 S
+electric-mining-drill 395,-145 N
+electric-mining-drill 398,-149 S
+electric-mining-drill 398,-145 N
+electric-mining-drill 401,-149 S
+electric-mining-drill 401,-145 N
+electric-mining-drill 404,-149 S
+electric-mining-drill 404,-145 N
+transport-belt 394,-147 W
+transport-belt 395,-147 W
+transport-belt 396,-147 W
+transport-belt 397,-147 W
+transport-belt 398,-147 W
+transport-belt 399,-147 W
+transport-belt 400,-147 W
+transport-belt 401,-147 W
+transport-belt 402,-147 W
+transport-belt 403,-147 W
+transport-belt 404,-147 W
+transport-belt 393,-147 S
+underground-belt 393,-146 S ug=in
+underground-belt 393,-141 S ug=out
+underground-belt 393,-140 S ug=in
+underground-belt 393,-135 S ug=out
+transport-belt 393,-134 S
+transport-belt 393,-133 S
+transport-belt 393,-132 S
+transport-belt 393,-131 S
+transport-belt 393,-130 S

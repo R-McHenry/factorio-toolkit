@@ -1,0 +1,534 @@
+fast-inserter 0,0 S
+fast-inserter 1,0 S
+fast-inserter 2,0 S
+transport-belt 0,-1 E
+transport-belt 1,-1 E
+transport-belt 2,-1 E
+transport-belt 3,-1 E
+transport-belt 4,-1 E
+transport-belt 5,-1 E
+transport-belt 6,-1 E
+transport-belt 7,-1 E
+transport-belt 8,-1 E
+transport-belt 9,-1 E
+transport-belt 10,-1 E
+transport-belt 11,-1 E
+transport-belt 12,-1 E
+transport-belt 13,-1 E
+transport-belt 14,-1 E
+underground-belt 15,-1 E ug=in
+underground-belt 18,-1 E ug=out
+transport-belt 19,-1 E
+transport-belt 20,-1 E
+transport-belt 21,-1 E
+transport-belt 22,-1 E
+transport-belt 23,-1 E
+transport-belt 24,-1 E
+transport-belt 25,-1 N
+underground-belt 25,-2 N ug=in
+underground-belt 25,-7 N ug=out
+underground-belt 25,-8 N ug=in
+underground-belt 25,-13 N ug=out
+underground-belt 25,-14 N ug=in
+underground-belt 25,-19 N ug=out
+underground-belt 25,-20 N ug=in
+underground-belt 25,-25 N ug=out
+underground-belt 25,-26 N ug=in
+underground-belt 25,-31 N ug=out
+underground-belt 25,-32 N ug=in
+underground-belt 25,-37 N ug=out
+transport-belt 25,-39 N
+transport-belt 25,-38 N
+transport-belt 20,-40 W
+transport-belt 21,-40 W
+transport-belt 22,-40 W
+transport-belt 23,-40 W
+transport-belt 24,-40 W
+transport-belt 25,-40 W
+transport-belt 19,-40 N
+transport-belt 18,-41 W
+transport-belt 19,-41 W
+transport-belt 17,-41 S
+splitter 16,-40 S
+transport-belt 16,-39 S
+transport-belt 16,-38 S
+transport-belt 16,-37 S
+transport-belt 16,-36 S
+transport-belt 16,-35 S
+transport-belt 17,-39 S
+transport-belt 17,-38 S
+transport-belt 17,-37 S
+transport-belt 17,-36 S
+transport-belt 17,-35 S
+transport-belt -1,3 N
+transport-belt -1,4 N
+transport-belt -1,5 N
+transport-belt -1,6 N
+transport-belt -1,2 E
+underground-belt 0,2 E ug=in
+underground-belt 5,2 E ug=out
+transport-belt 6,2 E
+transport-belt 7,2 E
+transport-belt 8,2 E
+transport-belt 9,2 E
+transport-belt 10,2 E
+transport-belt 11,2 E
+transport-belt 12,2 E
+transport-belt 13,2 E
+transport-belt 14,2 E
+transport-belt 15,2 E
+transport-belt 16,-32 N
+transport-belt 16,-31 N
+transport-belt 16,-30 N
+transport-belt 16,-29 N
+transport-belt 16,-28 N
+transport-belt 16,-27 N
+transport-belt 16,-26 N
+transport-belt 16,-25 N
+transport-belt 16,-24 N
+transport-belt 16,-23 N
+transport-belt 16,-22 N
+transport-belt 16,-21 N
+transport-belt 16,-20 N
+transport-belt 16,-19 N
+transport-belt 16,-18 N
+transport-belt 16,-17 N
+transport-belt 16,-16 N
+transport-belt 16,-15 N
+transport-belt 16,-14 N
+transport-belt 16,-13 N
+transport-belt 16,-12 N
+transport-belt 16,-11 N
+transport-belt 16,-10 N
+transport-belt 16,-9 N
+transport-belt 16,-8 N
+transport-belt 16,-7 N
+transport-belt 16,-6 N
+transport-belt 16,-5 N
+transport-belt 16,-4 N
+transport-belt 16,-3 N
+transport-belt 16,-2 N
+transport-belt 16,-1 N
+transport-belt 16,0 N
+transport-belt 16,1 N
+transport-belt 16,2 N
+transport-belt 0,4 N
+transport-belt 0,5 N
+transport-belt 0,6 N
+transport-belt 0,7 N
+transport-belt 0,3 E
+underground-belt 1,3 E ug=in
+underground-belt 6,3 E ug=out
+transport-belt 7,3 E
+transport-belt 8,3 E
+transport-belt 9,3 E
+transport-belt 10,3 E
+transport-belt 11,3 E
+transport-belt 12,3 E
+transport-belt 13,3 E
+transport-belt 14,3 E
+transport-belt 15,3 E
+transport-belt 16,3 E
+transport-belt 17,-32 N
+transport-belt 17,-31 N
+transport-belt 17,-30 N
+transport-belt 17,-29 N
+transport-belt 17,-28 N
+transport-belt 17,-27 N
+transport-belt 17,-26 N
+transport-belt 17,-25 N
+transport-belt 17,-24 N
+transport-belt 17,-23 N
+transport-belt 17,-22 N
+transport-belt 17,-21 N
+transport-belt 17,-20 N
+transport-belt 17,-19 N
+transport-belt 17,-18 N
+transport-belt 17,-17 N
+transport-belt 17,-16 N
+transport-belt 17,-15 N
+transport-belt 17,-14 N
+transport-belt 17,-13 N
+transport-belt 17,-12 N
+transport-belt 17,-11 N
+transport-belt 17,-10 N
+transport-belt 17,-9 N
+transport-belt 17,-8 N
+transport-belt 17,-7 N
+transport-belt 17,-6 N
+transport-belt 17,-5 N
+transport-belt 17,-4 N
+transport-belt 17,-3 N
+transport-belt 17,-2 N
+transport-belt 17,-1 N
+transport-belt 17,0 N
+transport-belt 17,1 N
+transport-belt 17,2 N
+transport-belt 17,3 N
+assembling-machine-2 13,-38 recipe=copper-cable
+fast-inserter 15,-38 E
+fast-inserter 11,-39 E
+fast-inserter 11,-38 E
+small-electric-pole 15,-37
+small-electric-pole 11,-37
+assembling-machine-2 13,-35 recipe=copper-cable
+fast-inserter 15,-35 E
+fast-inserter 11,-36 E
+fast-inserter 11,-35 E
+small-electric-pole 15,-34
+small-electric-pole 11,-34
+transport-belt 10,-39 S
+transport-belt 10,-38 S
+transport-belt 10,-37 S
+transport-belt 10,-36 S
+transport-belt 10,-35 S
+transport-belt 10,-34 S
+transport-belt 10,-33 S
+transport-belt 10,-32 S
+transport-belt 10,-31 S
+transport-belt 10,-30 S
+transport-belt 10,-29 S
+transport-belt 10,-28 S
+transport-belt 10,-27 S
+transport-belt 10,-26 S
+transport-belt 10,-25 S
+transport-belt 10,-24 S
+transport-belt 10,-23 S
+transport-belt 10,-22 S
+transport-belt 10,-21 S
+transport-belt 10,-20 S
+transport-belt 10,-19 S
+transport-belt 10,-18 S
+transport-belt 10,-17 S
+transport-belt 10,-16 S
+transport-belt 10,-15 S
+transport-belt 10,-14 S
+transport-belt 10,-13 S
+transport-belt 10,-12 S
+transport-belt 10,-11 S
+transport-belt 10,-10 S
+transport-belt 10,-9 S
+transport-belt 10,-8 S
+transport-belt 10,-7 S
+transport-belt 10,-6 S
+transport-belt 10,-5 S
+transport-belt 10,-4 S
+assembling-machine-2 13,-31 recipe=advanced-circuit
+inserter 15,-31 E
+long-handed-inserter 15,-32 E
+fast-inserter 11,-31 W
+long-handed-inserter 11,-32 E
+small-electric-pole 15,-30
+small-electric-pole 11,-30
+assembling-machine-2 13,-28 recipe=advanced-circuit
+inserter 15,-28 E
+long-handed-inserter 15,-29 E
+fast-inserter 11,-28 W
+long-handed-inserter 11,-29 E
+small-electric-pole 15,-27
+small-electric-pole 11,-27
+assembling-machine-2 13,-25 recipe=advanced-circuit
+inserter 15,-25 E
+long-handed-inserter 15,-26 E
+fast-inserter 11,-25 W
+long-handed-inserter 11,-26 E
+small-electric-pole 15,-24
+small-electric-pole 11,-24
+assembling-machine-2 13,-22 recipe=advanced-circuit
+inserter 15,-22 E
+long-handed-inserter 15,-23 E
+fast-inserter 11,-22 W
+long-handed-inserter 11,-23 E
+small-electric-pole 15,-21
+small-electric-pole 11,-21
+assembling-machine-2 13,-19 recipe=advanced-circuit
+inserter 15,-19 E
+long-handed-inserter 15,-20 E
+fast-inserter 11,-19 W
+long-handed-inserter 11,-20 E
+small-electric-pole 15,-18
+small-electric-pole 11,-18
+assembling-machine-2 13,-16 recipe=advanced-circuit
+inserter 15,-16 E
+long-handed-inserter 15,-17 E
+fast-inserter 11,-16 W
+long-handed-inserter 11,-17 E
+small-electric-pole 15,-15
+small-electric-pole 11,-15
+assembling-machine-2 13,-13 recipe=advanced-circuit
+inserter 15,-13 E
+long-handed-inserter 15,-14 E
+fast-inserter 11,-13 W
+long-handed-inserter 11,-14 E
+small-electric-pole 15,-12
+small-electric-pole 11,-12
+assembling-machine-2 13,-10 recipe=advanced-circuit
+inserter 15,-10 E
+long-handed-inserter 15,-11 E
+fast-inserter 11,-10 W
+long-handed-inserter 11,-11 E
+small-electric-pole 15,-9
+small-electric-pole 11,-9
+assembling-machine-2 13,-7 recipe=advanced-circuit
+inserter 15,-7 E
+long-handed-inserter 15,-8 E
+fast-inserter 11,-7 W
+long-handed-inserter 11,-8 E
+small-electric-pole 15,-6
+small-electric-pole 11,-6
+assembling-machine-2 13,-4 recipe=advanced-circuit
+inserter 15,-4 E
+long-handed-inserter 15,-5 E
+fast-inserter 11,-4 W
+long-handed-inserter 11,-5 E
+small-electric-pole 15,-3
+small-electric-pole 11,-3
+transport-belt 9,-35 N
+transport-belt 9,-34 N
+transport-belt 9,-33 N
+transport-belt 9,-32 N
+transport-belt 9,-31 N
+transport-belt 9,-30 N
+transport-belt 9,-29 N
+transport-belt 9,-28 N
+transport-belt 9,-27 N
+transport-belt 9,-26 N
+transport-belt 9,-25 N
+transport-belt 9,-24 N
+transport-belt 9,-23 N
+transport-belt 9,-22 N
+transport-belt 9,-21 N
+transport-belt 9,-20 N
+transport-belt 9,-19 N
+transport-belt 9,-18 N
+transport-belt 9,-17 N
+transport-belt 9,-16 N
+transport-belt 9,-15 N
+transport-belt 9,-14 N
+transport-belt 9,-13 N
+transport-belt 9,-12 N
+transport-belt 9,-11 N
+transport-belt 9,-10 N
+transport-belt 9,-9 N
+transport-belt 9,-8 N
+transport-belt 9,-7 N
+transport-belt 9,-6 N
+transport-belt 9,-5 N
+underground-belt 9,-36 N ug=in
+underground-belt 9,-41 N ug=out
+assembling-machine-2 20,-38 recipe=copper-cable
+fast-inserter 18,-38 W
+fast-inserter 22,-39 W
+fast-inserter 22,-38 W
+small-electric-pole 18,-37
+small-electric-pole 22,-37
+assembling-machine-2 20,-35 recipe=copper-cable
+fast-inserter 18,-35 W
+fast-inserter 22,-36 W
+fast-inserter 22,-35 W
+small-electric-pole 18,-34
+small-electric-pole 22,-34
+transport-belt 23,-39 S
+transport-belt 23,-38 S
+transport-belt 23,-37 S
+transport-belt 23,-36 S
+transport-belt 23,-35 S
+transport-belt 23,-34 S
+transport-belt 23,-33 S
+transport-belt 23,-32 S
+transport-belt 23,-31 S
+transport-belt 23,-30 S
+transport-belt 23,-29 S
+transport-belt 23,-28 S
+transport-belt 23,-27 S
+transport-belt 23,-26 S
+transport-belt 23,-25 S
+transport-belt 23,-24 S
+transport-belt 23,-23 S
+transport-belt 23,-22 S
+transport-belt 23,-21 S
+transport-belt 23,-20 S
+transport-belt 23,-19 S
+transport-belt 23,-18 S
+transport-belt 23,-17 S
+transport-belt 23,-16 S
+transport-belt 23,-15 S
+transport-belt 23,-14 S
+transport-belt 23,-13 S
+transport-belt 23,-12 S
+transport-belt 23,-11 S
+transport-belt 23,-10 S
+transport-belt 23,-9 S
+transport-belt 23,-8 S
+transport-belt 23,-7 S
+transport-belt 23,-6 S
+transport-belt 23,-5 S
+transport-belt 23,-4 S
+assembling-machine-2 20,-31 recipe=advanced-circuit
+inserter 18,-31 W
+long-handed-inserter 18,-32 W
+fast-inserter 22,-31 E
+long-handed-inserter 22,-32 W
+small-electric-pole 18,-30
+small-electric-pole 22,-30
+assembling-machine-2 20,-28 recipe=advanced-circuit
+inserter 18,-28 W
+long-handed-inserter 18,-29 W
+fast-inserter 22,-28 E
+long-handed-inserter 22,-29 W
+small-electric-pole 18,-27
+small-electric-pole 22,-27
+assembling-machine-2 20,-25 recipe=advanced-circuit
+inserter 18,-25 W
+long-handed-inserter 18,-26 W
+fast-inserter 22,-25 E
+long-handed-inserter 22,-26 W
+small-electric-pole 18,-24
+small-electric-pole 22,-24
+assembling-machine-2 20,-22 recipe=advanced-circuit
+inserter 18,-22 W
+long-handed-inserter 18,-23 W
+fast-inserter 22,-22 E
+long-handed-inserter 22,-23 W
+small-electric-pole 18,-21
+small-electric-pole 22,-21
+assembling-machine-2 20,-19 recipe=advanced-circuit
+inserter 18,-19 W
+long-handed-inserter 18,-20 W
+fast-inserter 22,-19 E
+long-handed-inserter 22,-20 W
+small-electric-pole 18,-18
+small-electric-pole 22,-18
+assembling-machine-2 20,-16 recipe=advanced-circuit
+inserter 18,-16 W
+long-handed-inserter 18,-17 W
+fast-inserter 22,-16 E
+long-handed-inserter 22,-17 W
+small-electric-pole 18,-15
+small-electric-pole 22,-15
+assembling-machine-2 20,-13 recipe=advanced-circuit
+inserter 18,-13 W
+long-handed-inserter 18,-14 W
+fast-inserter 22,-13 E
+long-handed-inserter 22,-14 W
+small-electric-pole 18,-12
+small-electric-pole 22,-12
+assembling-machine-2 20,-10 recipe=advanced-circuit
+inserter 18,-10 W
+long-handed-inserter 18,-11 W
+fast-inserter 22,-10 E
+long-handed-inserter 22,-11 W
+small-electric-pole 18,-9
+small-electric-pole 22,-9
+assembling-machine-2 20,-7 recipe=advanced-circuit
+inserter 18,-7 W
+long-handed-inserter 18,-8 W
+fast-inserter 22,-7 E
+long-handed-inserter 22,-8 W
+small-electric-pole 18,-6
+small-electric-pole 22,-6
+assembling-machine-2 20,-4 recipe=advanced-circuit
+inserter 18,-4 W
+long-handed-inserter 18,-5 W
+fast-inserter 22,-4 E
+long-handed-inserter 22,-5 W
+small-electric-pole 18,-3
+small-electric-pole 22,-3
+transport-belt 24,-35 N
+transport-belt 24,-34 N
+transport-belt 24,-33 N
+transport-belt 24,-32 N
+transport-belt 24,-31 N
+transport-belt 24,-30 N
+transport-belt 24,-29 N
+transport-belt 24,-28 N
+transport-belt 24,-27 N
+transport-belt 24,-26 N
+transport-belt 24,-25 N
+transport-belt 24,-24 N
+transport-belt 24,-23 N
+transport-belt 24,-22 N
+transport-belt 24,-21 N
+transport-belt 24,-20 N
+transport-belt 24,-19 N
+transport-belt 24,-18 N
+transport-belt 24,-17 N
+transport-belt 24,-16 N
+transport-belt 24,-15 N
+transport-belt 24,-14 N
+transport-belt 24,-13 N
+transport-belt 24,-12 N
+transport-belt 24,-11 N
+transport-belt 24,-10 N
+transport-belt 24,-9 N
+transport-belt 24,-8 N
+transport-belt 24,-7 N
+transport-belt 24,-6 N
+transport-belt 24,-5 N
+underground-belt 24,-36 N ug=in
+underground-belt 24,-41 N ug=out
+transport-belt 9,-42 E
+transport-belt 10,-42 E
+transport-belt 11,-42 E
+transport-belt 12,-42 E
+transport-belt 13,-42 E
+transport-belt 14,-42 E
+transport-belt 15,-42 E
+transport-belt 16,-42 E
+transport-belt 17,-42 E
+transport-belt 18,-42 E
+transport-belt 19,-42 E
+transport-belt 20,-42 E
+transport-belt 21,-42 E
+transport-belt 22,-42 E
+transport-belt 23,-42 E
+transport-belt 24,-42 E
+transport-belt 25,-42 E
+transport-belt 26,-42 E
+transport-belt 27,-42 E
+transport-belt 28,-42 S
+underground-belt 28,-41 S ug=in
+underground-belt 28,-36 S ug=out
+underground-belt 28,-35 S ug=in
+underground-belt 28,-30 S ug=out
+underground-belt 28,-29 S ug=in
+underground-belt 28,-24 S ug=out
+underground-belt 28,-23 S ug=in
+underground-belt 28,-18 S ug=out
+underground-belt 28,-17 S ug=in
+underground-belt 28,-12 S ug=out
+transport-belt 28,-11 S
+transport-belt 28,-10 S
+transport-belt 28,-9 S
+transport-belt 28,-8 S
+transport-belt 28,-7 S
+transport-belt 28,-6 S
+transport-belt 28,-5 S
+transport-belt 28,-4 S
+transport-belt 28,-3 S
+transport-belt 28,-2 S
+transport-belt 28,-1 S
+transport-belt 28,0 S
+transport-belt 28,1 S
+transport-belt 28,2 S
+transport-belt 28,3 S
+transport-belt 28,4 S
+transport-belt 28,5 S
+transport-belt 28,6 S
+transport-belt 28,7 S
+transport-belt 28,8 S
+transport-belt 28,9 S
+transport-belt 28,10 S
+transport-belt 28,11 S
+transport-belt 28,12 S
+transport-belt 28,13 S
+transport-belt 28,14 S
+transport-belt 28,15 S
+transport-belt 28,16 S
+transport-belt 28,17 S
+underground-belt 28,18 S ug=in
+underground-belt 28,23 S ug=out
+transport-belt 28,24 S
+transport-belt 28,25 S
+small-electric-pole 10,4
+small-electric-pole 26,-9

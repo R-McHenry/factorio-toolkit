@@ -1,0 +1,42 @@
+underground-belt 393,-123 S ug=in
+underground-belt 393,-118 S ug=out
+transport-belt 393,-117 S
+transport-belt 393,-116 S
+transport-belt 393,-115 S
+transport-belt 393,-114 S
+underground-belt 393,-113 S ug=in
+underground-belt 393,-111 S ug=out
+underground-belt 393,-110 S ug=in
+underground-belt 393,-105 S ug=out
+underground-belt 393,-104 S ug=in
+underground-belt 393,-99 S ug=out
+transport-belt 392,-98 W
+transport-belt 393,-98 W
+transport-belt 391,-98 S
+transport-belt 391,-97 S
+transport-belt 391,-96 S
+transport-belt 392,-87 W
+transport-belt 393,-87 W
+transport-belt 394,-87 W
+transport-belt 395,-87 W
+transport-belt 396,-87 W
+transport-belt 397,-87 W
+transport-belt 398,-87 W
+transport-belt 399,-87 W
+underground-belt 359,-87 W ug=in
+underground-belt 354,-87 W ug=out
+underground-belt 353,-87 W ug=in
+underground-belt 348,-87 W ug=out
+underground-belt 347,-87 W ug=in
+underground-belt 342,-87 W ug=out
+transport-belt 339,-87 W
+transport-belt 340,-87 W
+transport-belt 341,-87 W
+underground-belt 338,-87 W ug=in
+underground-belt 333,-87 W ug=out
+underground-belt 332,-87 W ug=in
+underground-belt 327,-87 W ug=out
+transport-belt 325,-87 W
+transport-belt 326,-87 W
+small-electric-pole 361,-102
+small-electric-pole 361,-96

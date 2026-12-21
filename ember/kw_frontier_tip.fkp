@@ -1,0 +1,12 @@
+fkp 3 kw_frontier_tip
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+e parts/1 small-electric-pole 517,-128
+e parts/2 small-electric-pole 517,-134
+e parts/3 small-electric-pole 517,-140
+e parts/4 small-electric-pole 517,-146
+e parts/5 small-electric-pole 517,-152
+e parts/6 roboport 514,-152

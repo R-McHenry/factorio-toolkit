@@ -1,0 +1,3 @@
+import WestMill from "kw_eastmill_cell.fk"
+metal = WestMill<ore=copper-ore,recipe=copper-plate,product=copper-plate> @(360,-112)
+approach = Literal<file="kw_eastmill_north.ent"> @(0,0)

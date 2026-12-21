@@ -1,0 +1,8 @@
+module RedBank box (-1,-42) (28,25) {
+  line = Literal<file="kw_chip12_red.ent"> @(0,0)
+  port copper: in copper-plate @(0,0,s)
+  port green: in electronic-circuit @(-1,6,s)
+  port resin: in plastic-bar @(0,7,s)
+  port surplus: out advanced-circuit @(28,25,s)
+}
+north = RedBank @(238,24)

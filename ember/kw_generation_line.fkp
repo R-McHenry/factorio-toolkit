@@ -1,0 +1,39 @@
+fkp 3 kw_generation_line
+inst parts literal origin 0,0 rot 0
+e parts/1 pipe -17,-35
+e parts/2 pipe-to-ground -17,-34
+e parts/3 pipe-to-ground -17,-24 S
+e parts/4 pipe-to-ground -17,-23
+e parts/5 pipe-to-ground -17,-13 S
+e parts/6 pipe-to-ground -17,-12
+e parts/7 pipe-to-ground -17,-3 S
+e parts/8 pipe-to-ground -17,-2
+e parts/9 pipe-to-ground -17,8 S
+e parts/10 pipe -17,9
+e parts/11 pipe-to-ground -17,10
+e parts/12 pipe-to-ground -17,20 S
+e parts/13 pipe-to-ground -17,21
+e parts/14 pipe-to-ground -17,27 S
+e parts/15 pipe-to-ground -17,28
+e parts/16 pipe-to-ground -17,38 S
+e parts/17 pipe-to-ground -17,39
+e parts/18 pipe-to-ground -17,47 S
+e parts/19 pipe-to-ground -17,48
+e parts/20 pipe-to-ground -17,58 S
+e parts/21 pipe -17,59
+e parts/22 pipe-to-ground -16,59 W
+e parts/23 pipe-to-ground -8,59 E
+e parts/24 pipe-to-ground -7,59 W
+e parts/25 pipe-to-ground 3,59 E
+e parts/26 pipe-to-ground 4,59 W
+e parts/27 pipe-to-ground 14,59 E
+e parts/28 pipe 15,59
+e parts/29 pipe-to-ground 15,60
+e parts/30 pipe-to-ground 15,70 S
+e parts/31 pipe-to-ground 15,71
+e parts/32 pipe-to-ground 15,81 S
+e parts/33 pipe 15,82
+e parts/34 pipe 15,83
+e parts/35 pipe 15,84
+e parts/36 pipe 15,85
+e parts/37 pipe 15,86

@@ -1,0 +1,8 @@
+fkp 3 kw_frontier_gate
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+e parts/1 small-electric-pole 312,-60
+e parts/2 small-electric-pole 315,-65
+e parts/3 small-electric-pole 315,-70
+e parts/4 roboport 318,-70

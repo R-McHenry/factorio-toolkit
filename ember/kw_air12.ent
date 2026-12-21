@@ -1,0 +1,586 @@
+pipe 0,0
+pipe-to-ground 0,1 N
+pipe-to-ground 0,10 S
+pipe-to-ground 0,11 N
+pipe-to-ground 0,20 S
+pipe-to-ground 0,21 N
+pipe-to-ground 0,31 S
+pipe-to-ground 0,32 N
+pipe-to-ground 0,36 S
+pipe 5,0
+pipe-to-ground 5,1 N
+pipe-to-ground 5,9 S
+pipe-to-ground 5,10 N
+pipe-to-ground 5,19 S
+pipe 5,20
+pipe 6,20
+pipe 7,20
+pipe 8,20
+pipe 8,21
+pipe 8,22
+pipe 8,23
+pipe 8,24
+pipe 8,25
+pipe 8,26
+pipe 8,27
+pipe 8,28
+pipe 8,29
+pipe 8,30
+pipe 8,31
+pipe 8,32
+pipe 8,33
+pipe 8,34
+pipe 0,37
+pipe-to-ground 1,37 W
+pipe-to-ground 3,37 E
+pipe 4,37
+pipe 4,38
+pipe 3,38
+pipe 3,39
+pipe 3,40
+pipe 3,41
+pipe 3,42
+pipe 3,43
+pipe 3,44
+pipe 3,45
+pipe 3,46
+pipe 3,47
+pipe 3,48
+pipe 3,49
+pipe 3,50
+pipe 3,51
+pipe 3,52
+pipe 3,53
+pipe 3,54
+pipe 3,55
+pipe 3,56
+transport-belt 1,0 S
+transport-belt 1,1 S
+transport-belt 1,2 W
+transport-belt 0,2 S
+transport-belt 0,3 S
+transport-belt 0,4 S
+transport-belt 0,5 E
+transport-belt 2,0 S
+transport-belt 2,1 S
+transport-belt 2,2 S
+transport-belt 2,3 W
+transport-belt 1,3 S
+transport-belt 1,4 E
+transport-belt 3,0 S
+transport-belt 3,1 S
+transport-belt 3,2 S
+transport-belt 3,3 S
+transport-belt 3,4 W
+transport-belt 1,5 S
+transport-belt 1,6 S
+transport-belt 1,7 S
+transport-belt 1,8 S
+transport-belt 1,9 S
+transport-belt 1,10 S
+transport-belt 1,11 S
+transport-belt 1,12 S
+transport-belt 1,13 S
+transport-belt 1,14 S
+underground-belt 1,15 S ug=in
+underground-belt 1,19 S ug=out
+transport-belt 2,4 S
+transport-belt 2,5 S
+transport-belt 2,6 S
+transport-belt 2,7 S
+transport-belt 2,8 S
+transport-belt 2,9 S
+transport-belt 2,10 S
+transport-belt 2,11 S
+transport-belt 2,12 S
+transport-belt 2,13 S
+transport-belt 2,14 S
+underground-belt 2,15 S ug=in
+underground-belt 2,19 S ug=out
+transport-belt 9,0 S
+transport-belt 9,1 S
+transport-belt 9,2 S
+transport-belt 9,3 S
+transport-belt 9,4 S
+transport-belt 9,5 S
+transport-belt 9,6 S
+transport-belt 9,7 S
+transport-belt 9,8 S
+transport-belt 9,9 S
+transport-belt 9,10 S
+transport-belt 9,11 S
+transport-belt 9,12 S
+transport-belt 9,13 S
+transport-belt 9,14 S
+underground-belt 9,15 S ug=in
+underground-belt 9,19 S ug=out
+transport-belt 10,0 S
+transport-belt 10,1 S
+transport-belt 10,2 S
+transport-belt 10,3 S
+transport-belt 10,4 S
+transport-belt 10,5 S
+transport-belt 10,6 S
+transport-belt 10,7 S
+transport-belt 10,8 S
+transport-belt 10,9 S
+transport-belt 10,10 S
+transport-belt 10,11 S
+transport-belt 10,12 S
+transport-belt 10,13 S
+transport-belt 10,14 S
+underground-belt 10,15 S ug=in
+underground-belt 10,19 S ug=out
+transport-belt 1,20 S
+transport-belt 1,21 S
+transport-belt 1,22 S
+transport-belt 1,23 S
+transport-belt 1,24 S
+transport-belt 1,25 S
+transport-belt 1,26 S
+transport-belt 1,27 S
+transport-belt 1,28 S
+transport-belt 1,29 S
+transport-belt 1,30 S
+transport-belt 1,31 S
+transport-belt 1,32 S
+transport-belt 1,33 S
+transport-belt 2,20 S
+transport-belt 2,21 S
+transport-belt 2,22 S
+transport-belt 2,23 S
+transport-belt 2,24 S
+transport-belt 2,25 S
+transport-belt 2,26 S
+transport-belt 2,27 S
+transport-belt 2,28 S
+transport-belt 2,29 S
+transport-belt 2,30 S
+transport-belt 2,31 S
+transport-belt 2,32 S
+transport-belt 2,33 S
+transport-belt 9,20 S
+transport-belt 9,21 S
+transport-belt 9,22 S
+transport-belt 9,23 S
+transport-belt 9,24 S
+transport-belt 9,25 S
+transport-belt 9,26 S
+transport-belt 9,27 S
+transport-belt 9,28 S
+transport-belt 9,29 S
+transport-belt 9,30 S
+transport-belt 9,31 S
+transport-belt 9,32 S
+transport-belt 9,33 S
+transport-belt 9,34 S
+transport-belt 9,35 S
+transport-belt 9,36 S
+transport-belt 9,37 S
+transport-belt 9,38 S
+transport-belt 9,39 S
+transport-belt 9,40 S
+transport-belt 9,41 S
+transport-belt 9,42 S
+transport-belt 9,43 S
+transport-belt 9,44 S
+transport-belt 9,45 S
+transport-belt 9,46 S
+transport-belt 9,47 S
+transport-belt 9,48 S
+transport-belt 9,49 S
+transport-belt 9,50 S
+transport-belt 9,51 S
+transport-belt 9,52 S
+transport-belt 9,53 S
+transport-belt 9,54 S
+transport-belt 9,55 S
+transport-belt 9,56 S
+transport-belt 9,57 S
+transport-belt 9,58 S
+transport-belt 9,59 S
+transport-belt 9,60 S
+transport-belt 9,61 S
+transport-belt 9,62 S
+transport-belt 9,63 S
+transport-belt 9,64 S
+transport-belt 9,65 S
+transport-belt 9,66 S
+transport-belt 9,67 S
+transport-belt 9,68 S
+transport-belt 9,69 S
+transport-belt 9,70 S
+transport-belt 9,71 S
+transport-belt 9,72 S
+transport-belt 9,73 S
+transport-belt 9,74 S
+transport-belt 9,75 S
+transport-belt 9,76 S
+transport-belt 9,77 S
+transport-belt 9,78 S
+transport-belt 9,79 S
+transport-belt 9,80 S
+transport-belt 9,81 S
+transport-belt 9,82 S
+transport-belt 9,83 S
+transport-belt 9,84 S
+transport-belt 9,85 S
+transport-belt 9,86 S
+transport-belt 9,87 S
+transport-belt 9,88 S
+transport-belt 9,89 S
+transport-belt 9,90 S
+transport-belt 9,91 S
+transport-belt 9,92 S
+transport-belt 9,93 S
+transport-belt 9,94 S
+transport-belt 9,95 S
+transport-belt 10,20 S
+transport-belt 10,21 S
+transport-belt 10,22 S
+transport-belt 10,23 S
+transport-belt 10,24 S
+transport-belt 10,25 S
+transport-belt 10,26 S
+transport-belt 10,27 S
+transport-belt 10,28 S
+transport-belt 10,29 S
+transport-belt 10,30 S
+transport-belt 10,31 S
+transport-belt 10,32 S
+transport-belt 10,33 S
+transport-belt 10,34 S
+transport-belt 10,35 S
+transport-belt 10,36 S
+transport-belt 10,37 S
+transport-belt 10,38 S
+transport-belt 10,39 S
+transport-belt 10,40 S
+transport-belt 10,41 S
+transport-belt 10,42 S
+transport-belt 10,43 S
+transport-belt 10,44 S
+transport-belt 10,45 S
+transport-belt 10,46 S
+transport-belt 10,47 S
+transport-belt 10,48 S
+transport-belt 10,49 S
+transport-belt 10,50 S
+transport-belt 10,51 S
+transport-belt 10,52 S
+transport-belt 10,53 S
+transport-belt 10,54 S
+transport-belt 10,55 S
+transport-belt 10,56 S
+small-electric-pole 4,2
+small-electric-pole 4,8
+small-electric-pole 4,14
+small-electric-pole 4,20
+transport-belt 3,22 S
+transport-belt 3,23 S
+transport-belt 3,24 S
+transport-belt 3,25 S
+transport-belt 3,26 S
+transport-belt 3,27 S
+transport-belt 3,28 S
+transport-belt 3,29 S
+transport-belt 3,30 S
+transport-belt 3,31 S
+transport-belt 3,32 S
+transport-belt 3,33 S
+transport-belt 3,34 S
+long-handed-inserter 4,21 W
+inserter 4,22 E
+small-electric-pole 4,23
+long-handed-inserter 4,25 W
+inserter 4,26 E
+small-electric-pole 4,27
+long-handed-inserter 4,29 W
+inserter 4,30 E
+small-electric-pole 4,31
+long-handed-inserter 4,33 W
+inserter 4,34 E
+small-electric-pole 4,35
+transport-belt 1,34 W
+transport-belt 0,34 S
+transport-belt 0,35 E
+transport-belt 3,35 W
+transport-belt 2,35 W
+transport-belt 1,35 S
+underground-belt 1,36 S ug=in
+underground-belt 1,39 S ug=out
+underground-belt 1,40 S ug=in
+underground-belt 1,45 S ug=out
+underground-belt 1,46 S ug=in
+underground-belt 1,51 S ug=out
+underground-belt 1,52 S ug=in
+underground-belt 1,57 S ug=out
+transport-belt 1,58 S
+transport-belt 1,59 S
+transport-belt 1,60 E
+transport-belt 2,60 S
+transport-belt 2,61 S
+transport-belt 2,62 S
+transport-belt 2,63 S
+transport-belt 2,64 S
+transport-belt 2,65 S
+transport-belt 2,66 S
+transport-belt 2,67 S
+transport-belt 2,68 S
+transport-belt 2,69 S
+transport-belt 2,70 S
+transport-belt 2,71 S
+transport-belt 2,72 S
+transport-belt 2,73 S
+transport-belt 2,74 S
+transport-belt 2,75 S
+transport-belt 2,76 S
+transport-belt 2,77 S
+transport-belt 2,78 S
+transport-belt 2,79 S
+transport-belt 2,80 S
+transport-belt 2,81 S
+transport-belt 2,82 S
+transport-belt 2,83 S
+transport-belt 2,84 S
+transport-belt 2,85 S
+transport-belt 2,86 S
+transport-belt 2,87 S
+transport-belt 2,88 S
+transport-belt 2,89 S
+transport-belt 2,90 S
+transport-belt 2,91 S
+transport-belt 2,92 S
+transport-belt 2,93 S
+transport-belt 2,94 S
+small-electric-pole 8,36
+small-electric-pole 14,31
+small-electric-pole 14,36
+transport-belt 2,40 S
+transport-belt 2,41 S
+transport-belt 2,42 S
+transport-belt 2,43 S
+transport-belt 2,44 S
+transport-belt 2,45 S
+transport-belt 2,46 S
+transport-belt 2,47 S
+transport-belt 2,48 S
+transport-belt 2,49 S
+transport-belt 2,50 S
+transport-belt 2,51 S
+transport-belt 2,52 S
+transport-belt 2,53 S
+transport-belt 2,54 S
+transport-belt 2,55 S
+transport-belt 2,56 S
+transport-belt 2,57 S
+transport-belt 2,58 E
+transport-belt 3,58 S
+transport-belt 3,59 S
+transport-belt 3,60 S
+transport-belt 3,61 S
+transport-belt 3,62 S
+transport-belt 3,63 S
+transport-belt 3,64 S
+transport-belt 3,65 S
+transport-belt 3,66 S
+transport-belt 3,67 S
+transport-belt 3,68 S
+transport-belt 3,69 S
+transport-belt 3,70 S
+transport-belt 3,71 S
+transport-belt 3,72 S
+transport-belt 3,73 S
+transport-belt 3,74 S
+transport-belt 3,75 S
+transport-belt 3,76 S
+transport-belt 3,77 S
+transport-belt 3,78 S
+transport-belt 3,79 S
+transport-belt 3,80 S
+transport-belt 3,81 S
+transport-belt 3,82 S
+transport-belt 3,83 S
+transport-belt 3,84 S
+transport-belt 3,85 S
+transport-belt 3,86 S
+transport-belt 3,87 S
+transport-belt 3,88 S
+transport-belt 3,89 S
+transport-belt 3,90 S
+transport-belt 3,91 S
+transport-belt 3,92 S
+transport-belt 3,93 S
+transport-belt 3,94 S
+transport-belt 3,95 S
+long-handed-inserter 8,40 E
+inserter 8,41 E
+long-handed-inserter 4,40 E
+pipe 4,41
+small-electric-pole 4,42
+small-electric-pole 8,42
+long-handed-inserter 8,43 E
+inserter 8,44 E
+long-handed-inserter 4,43 E
+pipe 4,44
+small-electric-pole 4,45
+small-electric-pole 8,45
+long-handed-inserter 8,46 E
+inserter 8,47 E
+long-handed-inserter 4,46 E
+pipe 4,47
+small-electric-pole 4,48
+small-electric-pole 8,48
+long-handed-inserter 8,49 E
+inserter 8,50 E
+long-handed-inserter 4,49 E
+pipe 4,50
+small-electric-pole 4,51
+small-electric-pole 8,51
+long-handed-inserter 8,52 E
+inserter 8,53 E
+long-handed-inserter 4,52 E
+pipe 4,53
+small-electric-pole 4,54
+small-electric-pole 8,54
+long-handed-inserter 8,55 E
+inserter 8,56 E
+long-handed-inserter 4,55 E
+pipe 4,56
+small-electric-pole 4,57
+small-electric-pole 8,57
+long-handed-inserter 4,61 W
+inserter 4,62 W
+long-handed-inserter 8,61 W
+inserter 8,62 E
+small-electric-pole 4,63
+small-electric-pole 8,63
+long-handed-inserter 4,64 W
+inserter 4,65 W
+long-handed-inserter 8,64 W
+inserter 8,65 E
+small-electric-pole 4,66
+small-electric-pole 8,66
+long-handed-inserter 4,67 W
+inserter 4,68 W
+long-handed-inserter 8,67 W
+inserter 8,68 E
+small-electric-pole 4,69
+small-electric-pole 8,69
+long-handed-inserter 4,70 W
+inserter 4,71 W
+long-handed-inserter 8,70 W
+inserter 8,71 E
+small-electric-pole 4,72
+small-electric-pole 8,72
+long-handed-inserter 4,73 W
+inserter 4,74 W
+long-handed-inserter 8,73 W
+inserter 8,74 E
+small-electric-pole 4,75
+small-electric-pole 8,75
+long-handed-inserter 4,76 W
+inserter 4,77 W
+long-handed-inserter 8,76 W
+inserter 8,77 E
+small-electric-pole 4,78
+small-electric-pole 8,78
+long-handed-inserter 4,79 W
+inserter 4,80 W
+long-handed-inserter 8,79 W
+inserter 8,80 E
+small-electric-pole 4,81
+small-electric-pole 8,81
+long-handed-inserter 4,82 W
+inserter 4,83 W
+long-handed-inserter 8,82 W
+inserter 8,83 E
+small-electric-pole 4,84
+small-electric-pole 8,84
+long-handed-inserter 4,85 W
+inserter 4,86 W
+long-handed-inserter 8,85 W
+inserter 8,86 E
+small-electric-pole 4,87
+small-electric-pole 8,87
+long-handed-inserter 4,88 W
+inserter 4,89 W
+long-handed-inserter 8,88 W
+inserter 8,89 E
+small-electric-pole 4,90
+small-electric-pole 8,90
+long-handed-inserter 4,91 W
+inserter 4,92 W
+long-handed-inserter 8,91 W
+inserter 8,92 E
+small-electric-pole 4,93
+small-electric-pole 8,93
+long-handed-inserter 4,94 W
+inserter 4,95 W
+long-handed-inserter 8,94 W
+inserter 8,95 E
+small-electric-pole 4,96
+small-electric-pole 8,96
+transport-belt 10,61 S
+transport-belt 10,62 S
+transport-belt 10,63 S
+transport-belt 10,64 S
+transport-belt 10,65 S
+transport-belt 10,66 S
+transport-belt 10,67 S
+transport-belt 10,68 S
+transport-belt 10,69 S
+transport-belt 10,70 S
+transport-belt 10,71 S
+transport-belt 10,72 S
+transport-belt 10,73 S
+transport-belt 10,74 S
+transport-belt 10,75 S
+transport-belt 10,76 S
+transport-belt 10,77 S
+transport-belt 10,78 S
+transport-belt 10,79 S
+transport-belt 10,80 S
+transport-belt 10,81 S
+transport-belt 10,82 S
+transport-belt 10,83 S
+transport-belt 10,84 S
+transport-belt 10,85 S
+transport-belt 10,86 S
+transport-belt 10,87 S
+transport-belt 10,88 S
+transport-belt 10,89 S
+transport-belt 10,90 S
+transport-belt 10,91 S
+transport-belt 10,92 S
+transport-belt 10,93 S
+transport-belt 10,94 S
+transport-belt 10,95 S
+transport-belt 10,96 E
+transport-belt 11,96 N
+underground-belt 11,95 N ug=in
+underground-belt 11,90 N ug=out
+underground-belt 11,89 N ug=in
+underground-belt 11,84 N ug=out
+underground-belt 11,83 N ug=in
+underground-belt 11,78 N ug=out
+underground-belt 11,77 N ug=in
+underground-belt 11,72 N ug=out
+underground-belt 11,71 N ug=in
+underground-belt 11,66 N ug=out
+underground-belt 11,65 N ug=in
+underground-belt 11,60 N ug=out
+underground-belt 11,59 N ug=in
+underground-belt 11,54 N ug=out
+underground-belt 11,53 N ug=in
+underground-belt 11,48 N ug=out
+underground-belt 11,47 N ug=in
+underground-belt 11,42 N ug=out
+underground-belt 11,41 N ug=in
+underground-belt 11,36 N ug=out
+transport-belt 11,35 N
+transport-belt 11,34 N
+transport-belt 11,33 E
+transport-belt 12,33 E
+transport-belt 13,33 E
+transport-belt 14,33 E

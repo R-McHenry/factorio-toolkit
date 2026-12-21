@@ -1,0 +1,24 @@
+import Assembler, Chest from "machines.fk"
+module Utility12 box (0,0) (7,64) {
+  line = Literal<file="kw_gold12.ent"> @(0,0)
+  port frames, structures: in flying-robot-frame | low-density-structure @(0,1,n)
+  port chips: in processing-unit @(7,0,n)
+  net useframes: frames -> bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  net usestructures: structures -> bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  net usechips: chips -> bench0.feed, bench1.feed, bench2.feed, bench3.feed, bench4.feed, bench5.feed, bench6.feed, bench7.feed, bench8.feed, bench9.feed, bench10.feed, bench11.feed
+  bench0 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,19)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,23)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,27)
+  bench3 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,31)
+  bench4 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,35)
+  bench5 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,39)
+  bench6 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,43)
+  bench7 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,47)
+  bench8 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,51)
+  bench9 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,55)
+  bench10 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,59)
+  bench11 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(3,63)
+  finished = Chest<entity=storage-chest> @(6,12)
+  net science: bench0.take, bench1.take, bench2.take, bench3.take, bench4.take, bench5.take, bench6.take, bench7.take, bench8.take, bench9.take, bench10.take, bench11.take -> finished.fill
+}
+row = Utility12 @(236,122)

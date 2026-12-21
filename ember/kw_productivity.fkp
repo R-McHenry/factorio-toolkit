@@ -1,0 +1,87 @@
+fkp 3 kw_productivity
+inst row module origin 256,75 rot 0 box 0,0,5,17
+inst row/line literal origin 256,75 rot 0
+inst row/p0 module origin 260,76 rot 0 box -1,-1,1,1
+inst row/p0/m literal origin 260,76 rot 0
+inst row/p1 module origin 260,79 rot 0 box -1,-1,1,1
+inst row/p1/m literal origin 260,79 rot 0
+inst row/p2 module origin 260,82 rot 0 box -1,-1,1,1
+inst row/p2/m literal origin 260,82 rot 0
+inst row/p3 module origin 260,85 rot 0 box -1,-1,1,1
+inst row/p3/m literal origin 260,85 rot 0
+inst row/p4 module origin 260,88 rot 0 box -1,-1,1,1
+inst row/p4/m literal origin 260,88 rot 0
+inst row/p5 module origin 260,91 rot 0 box -1,-1,1,1
+inst row/p5/m literal origin 260,91 rot 0
+inst tap literal origin 0,0 rot 0
+net row/boards
+net row/circuits
+w 0 copper row/line/23 row/line/26
+w 0 copper row/line/26 row/line/29
+w 0 copper row/line/29 row/line/32
+w 0 copper row/line/32 row/line/35
+e row/line/1 transport-belt 256,77 S
+e row/line/2 transport-belt 256,78 S
+e row/line/3 transport-belt 257,75
+e row/line/4 transport-belt 257,76
+e row/line/5 transport-belt 257,77
+e row/line/6 transport-belt 257,78
+e row/line/7 transport-belt 257,79
+e row/line/8 transport-belt 257,80
+e row/line/9 transport-belt 257,81
+e row/line/10 transport-belt 257,82
+e row/line/11 transport-belt 257,83
+e row/line/12 transport-belt 257,84
+e row/line/13 transport-belt 257,85
+e row/line/14 transport-belt 257,86
+e row/line/15 transport-belt 257,87
+e row/line/16 transport-belt 257,88
+e row/line/17 transport-belt 257,89
+e row/line/18 transport-belt 257,90
+e row/line/19 transport-belt 257,91
+e row/line/20 transport-belt 257,92
+e row/line/21 long-handed-inserter 258,77 E
+e row/line/22 fast-inserter 258,76 W
+e row/line/23 small-electric-pole 258,75
+e row/line/24 long-handed-inserter 258,78 E
+e row/line/25 fast-inserter 258,79 W
+e row/line/26 small-electric-pole 258,80
+e row/line/27 long-handed-inserter 258,81 E
+e row/line/28 fast-inserter 258,82 W
+e row/line/29 small-electric-pole 258,83
+e row/line/30 long-handed-inserter 258,84 E
+e row/line/31 fast-inserter 258,85 W
+e row/line/32 small-electric-pole 258,86
+e row/line/33 long-handed-inserter 258,87 E
+e row/line/34 fast-inserter 258,88 W
+e row/line/35 small-electric-pole 258,89
+e row/line/36 long-handed-inserter 258,90 E
+e row/line/37 fast-inserter 258,91 W
+e row/p0/m/m assembling-machine-2 260,76 recipe=productivity-module
+e row/p1/m/m assembling-machine-2 260,79 recipe=productivity-module
+e row/p2/m/m assembling-machine-2 260,82 recipe=productivity-module
+e row/p3/m/m assembling-machine-2 260,85 recipe=productivity-module
+e row/p4/m/m assembling-machine-2 260,88 recipe=productivity-module
+e row/p5/m/m assembling-machine-2 260,91 recipe=productivity-module
+e tap/1 inserter 256,76 filters='[{"index":1,"name":"productivity-module"}]' use_filters=true
+e tap/2 small-electric-pole 251,93
+e tap/3 fast-inserter 251,91 W
+e tap/4 fast-inserter 251,92 W
+e tap/5 transport-belt 252,91 S
+e tap/6 transport-belt 252,92 E
+e tap/7 transport-belt 253,92 S
+e tap/8 transport-belt 249,85 S
+e tap/9 underground-belt 249,86 S ug=in
+e tap/10 underground-belt 249,91 S ug=out
+e tap/11 transport-belt 249,92 S
+e tap/12 transport-belt 249,93 W
+e tap/13 transport-belt 248,93 S
+e tap/14 transport-belt 248,94 E
+e tap/15 underground-belt 249,94 E ug=in
+e tap/16 underground-belt 252,94 E ug=out
+e tap/17 transport-belt 253,94
+e tap/18 transport-belt 253,93 E
+e tap/19 underground-belt 254,93 E ug=in
+e tap/20 underground-belt 257,93 E ug=out
+e tap/21 transport-belt 258,93
+e tap/22 transport-belt 258,92 W

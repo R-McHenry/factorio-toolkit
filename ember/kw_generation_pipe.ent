@@ -1,0 +1,7 @@
+assembling-machine-1 -34,-23 recipe=pipe
+inserter -34,-21 N
+storage-chest -34,-20 bar=2
+small-electric-pole -29,-16
+small-electric-pole -36,-16
+small-electric-pole -36,-20
+small-electric-pole -36,-24

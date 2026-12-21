@@ -1,0 +1,14 @@
+small-electric-pole 0,2
+small-electric-pole 1,35
+fast-inserter 0,35 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+fast-inserter 0,4 S
+underground-belt 0,34 N ug=in
+underground-belt 0,29 N ug=out
+underground-belt 0,28 N ug=in
+underground-belt 0,23 N ug=out
+underground-belt 0,22 N ug=in
+underground-belt 0,17 N ug=out
+underground-belt 0,16 N ug=in
+underground-belt 0,11 N ug=out
+underground-belt 0,10 N ug=in
+underground-belt 0,5 N ug=out
