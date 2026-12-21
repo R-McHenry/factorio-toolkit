@@ -1,4 +1,4 @@
-assembling-machine-1 2,0 recipe=land-mine
+assembling-machine-1 2,0
 inserter 4,1 E
 long-handed-inserter 5,0 E
 inserter 0,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"land-mine","type":"item"}}'

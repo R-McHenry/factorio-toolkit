@@ -1,12 +1,10 @@
 """Check cross-module footprints against the compiled bus, ore survey and cliff line."""
 from spine_check import verify
-from kw_minepost import check as check_minepost
 from fk.api import Catalog,read_layout
 import json
 from pathlib import Path
 from sb_site import load_site
 from collections import Counter
-check_minepost()
 cat=Catalog.load()
 cells={}
 _,record=load_site('kw_defend132')
@@ -23,11 +21,11 @@ rows=[json.loads(l) for l in Path('../.game/ember/plays/kw_switch124.jsonl').ope
 survey=json.loads(rows[-1]['changed']['lines'][0])
 ore={(x,y) for x,y,_ in survey['ore']}
 wet=set(map(tuple,survey['wet']))
-for stem in science+'kw_north cascademine reachn3 kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_pitchblende kw_isotopes kw_cells kw_northclaim kw_wave_scout kw_wave_near kw_wave_far kw_screen kw_eastguard'.split():
+for stem in science+'kw_ridge_south kw_ridge_north reachn3 kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='roboport':relays.add(l.xy(e))
-        if e.name=='electric-mining-drill' and stem=='kw_pitchblende':
+        if e.name=='electric-mining-drill' and stem=='kw_leach_mine':
             x,y=l.xy(e)
             assert sum((i,j) in ore for i in range(x-2,x+3) for j in range(y-2,y+3))>=15
         for q in l.cells(cat,e):
@@ -48,15 +46,15 @@ def join(a,b):
     assert math.dist(a,b)<=7.5,(a,b)
     links[a].add(b)
     links[b].add(a)
-for stem in science+'kw_processors kw_propellant kw_berth kw_ridgeway kw_pitchblende kw_isotopes kw_cells kw_northclaim'.split():
+for stem in science+'kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='small-electric-pole':poles.add(l.xy(e))
-        if 'inserter' in e.name or e.name in ('electric-mining-drill','centrifuge','assembling-machine-2','chemical-plant','rocket-silo','roboport'):
+        if 'inserter' in e.name or e.name in ('electric-mining-drill','centrifuge','pump','assembling-machine-2','chemical-plant','rocket-silo','roboport'):
             loads.append((e.name,l.xy(e),l.cells(cat,e)))
     for w in l.wires:
         if w.colour=='copper':join(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))
-live=spine_poles|{(64,-14),(69,7),(25,-167),(19,-213),(27,-216)}
+live=spine_poles|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}
 for vals in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',Path('kilnway.plan').read_text()):
     x,y,i,j=map(int,vals)
     if (x,y) in poles or (i,j) in poles:
@@ -144,7 +142,23 @@ if 'kw_ore2.fkp' in plan:
     for full in (False,True):
         kw_eastcap.check(stages,full)
     kw_ore2.check()
-    kw_cuscale.check(plan,kw_cuscale.routes()[0])
+    import kw_ridge, kw_sortie, kw_branches, kw_sour, kw_leach
+    kw_branches.check()
+    # Check both loads of the shared oil press against the live recipe costs.
+    oil=plan[plan.index('  carry steel-plate 25 in @189,88'):].split('\n]')[0]
+    pumps,refineries=oil.split('  changeover: recipe @189,88 assembling-machine-2 oil-refinery')
+    assert 'when have pumpjack >= 7' in pumps
+    for orders,recipe,count in ((pumps,'pumpjack',5),(refineries,'oil-refinery',6)):
+        for ing in cat.recipe(recipe)['ingredients']:
+            assert f"carry {ing['name']} {ing['amount']*count} in @189,88" in orders
+    kw_sour.check()
+    kw_leach.check()
+    assert kw_leach.orders() in plan
+    assert 'cellshop: paste kw_leach_cells.fkp' in plan and 'carry iron-plate 100 in @443,56' in plan
+    for fragment in ('kw_swarm.inc','kw_sortie.plan'):
+        assert Path(fragment).read_text().strip() in plan, fragment
+    kw_ridge.check()
+    kw_sortie.check()
     kw_cuscale.iron_branch()
     kw_bankfeed.check()
     for stem in ('kw_eastcap_trunk','kw_eastcap_lead','kw_eastcap_rest','kw_orepair',
@@ -153,5 +167,5 @@ if 'kw_ore2.fkp' in plan:
         assert plan.count('paste '+stem+'.fkp ')==1,stem
     assert 'paste kw_firstore.fkp' not in plan
     assert 'when built steelrow' not in plan, 'The iron bypass replaces two tiles of steelrow'
-    assert 'when made steel-furnace >= 80' in plan
+    assert 'when made steel-furnace >= 100' in plan
     print('Iron and copper routes and bank inputs OK')

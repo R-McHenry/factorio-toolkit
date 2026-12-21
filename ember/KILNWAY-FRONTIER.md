@@ -2,6 +2,59 @@
 
 [Continuous plan](kilnway.plan) · [Observed construction and future sites](Kilnway-frontier.svg) · [Science belt map](Kilnway-science.svg) · [Two platform configurations](Kilnway-orbit.svg)
 
+## Three northern sorties
+
+[Expansion survey](Kilnway-expansion.png) · [Metals and circuits](Kilnway-ridge.png) · [Current plan](kilnway.plan) · [Survey reader](kw_frontline.py)
+
+### Built in the game
+
+The `kw_wave187` record uses local commit `3a4d285` and starts at `steady50_ninety`. The plan ran on a single clock through 3h07. The 3h06m50s survey counts standing equipment and reads the furnaces' finished-product counters. Both eastern iron stacks and the copper stack were complete by 2h55m50s.
+
+| Line | Drills installed | Furnaces installed | Plates made | Drills working at the last survey |
+| --- | ---: | ---: | ---: | ---: |
+| East iron | 32 | 24 | 31,402 | |
+| East iron II | 27 | 24 | 4,490 | |
+| Both iron lines | 59 | 48 | 35,892 | 25 |
+| North copper | 24 | 20 | 5,466 | 4 |
+
+The eastern survey groups the two mines together. At the last reading, 34 iron drills and 20 copper drills were waiting for space to unload. The spare capacity can feed the next factories. The two circuit banks had 236/244 and 237/244 parts installed. The fifteen missing parts were all belts. The return to the starter had all 86 parts.
+
+The main and inserter workshops had all 375 parts. From 1h30 the factory produced 8,412 yellow belts, 518 underground ends, 93 splitters, 145 AM2s, 122 drills, 100 steel furnaces, 22 roboports and 102 construction robots. The fleet grew from 104 to 179 active construction robots. Four more remained in storage and 23 had been lost. At the end 1,401 yellow belts, 60 underground ends, 11 splitters and eight ports were still owed. Only two yellow belts were in stock.
+
+### What cleared the northern nests
+
+The [coal reserve](kw_reserve.fk) supplied grenades while the western furnace belts filled. The [shared explosives plant](kw_blast.fk) took over a requester freed by [belting the western coal junction](kw_pitfuel.fk). Supplying the four green pack assemblers with inserters unlocked mines at 2h45m30s. The output stalled at 16 mines because the storage chest was still a ghost. Direct collections from the assembler started at 2h56m01s. At 2h58 the network had 50 mines and 87 idle builders.
+
+| Target | 50 mines ordered | First survey showing the spawners gone | Spawners removed |
+| --- | --- | --- | ---: |
+| Above the copper mine | 2h58m00s | 2h59m50s | 3 |
+| Scout group | 3h00m30s | 3h02m00s | 2 |
+| Far north | 3h03m10s | 3h05m00s | 4 |
+
+The game recorded three biter spawners, six spitter spawners, four worms and 341 small biters killed across the run. The map marks vanished spawners using consecutive enemy surveys. One separate worm at (226,−255) was still visible. The mine workshop made 272 mines, with 88 in stock at the end. The eastern relay at (222,−67) was missing its roboport. The fourth attack and full perimeter remain open. Logistic robotics finished and logistics 2 reached 16.3%.
+
+### Changes after the field run
+
+* The starter's green-pack belt at (19,60) was spilling finished goods onto the new iron return. The temporary pickup recovered 296 belts at (36,−32) but displaced the two frame-supply pipe ends. The current plan removes that tail before building the crossing and puts the filtered pickup at (8,−31) inside the starter network. The nearby requester also sends iron to the four circuit machines.
+* The mine assembler, arms and output chest are ordered with the explosives plant. The land-mine unlock only switches the recipe. The chest shop gets more steel and circuits. The old emergency collections are recorded in version `3a4d285`.
+* Six of eight bus steel furnaces lacked fuel at the final survey. A seventh coal drill now drops directly onto the northbound belt. A 36-coal delivery per steel furnace covers the belt filling. All seven footprints were checked against [the local survey](kw_reserve_ore.csv).
+* Six missing belt tiles in the oil shop left the pumpjack maker empty. Stock stayed at two and the changeover required seven. The plan supplies five more pumpjacks and six refineries from the same press. The [sulfur plant](kw_sour.py) and [uranium works](kw_leach.py) use physical pipe routes. One pump and 32 underground ends carry acid to 20 uranium drills. The line to the uranium patch still lacked both ports in the field.
+* The updated plan passed parsing, placement, power coverage, module and recipe checks. These changes still need a field replay. Check the mine bench and the clean return before 2h30, then the seven pumpjacks, steel fuel and eastern relay. Purple, yellow and space science, new nuclear fuel and flight are still ahead.
+
+### Reproduce the survey
+
+From `C:/fk/ember` with `PYTHONPATH=C:/fk`, use the local FK play records for the field checks. The report uses the compiled modules on disk for its placement counts. Use the tested commit when comparing the old pickup and coal reserve.
+
+```powershell
+python -B kw_frontline.py kw_wave187 --map
+python -B kw_materials.py kw_wave187 --map --ridge --bill
+python -B kw_sortie.py kw_wave187
+python -B -m fk sim play kilnway.plan --check
+python -B kw_check.py
+```
+
+For new field trials, shorten the observation horizon in a working copy and run `python -B kw_looks.py kw_new_name` with a unique record name. The helper checks its construction observations against FK and falls back to FK on disagreement. The play still starts from the plan's declared origin. Only compatible prefixes are reused. FK reports future orders as unfinished at the horizon. Check the final tick and actual builds before interpreting an exit code of 1.
+
 ## Ore supply and the second iron line
 
 [Planned routes and field counts](Kilnway-materials.png) · [Continuous plan](kilnway.plan) · [Report generator](kw_materials.py)

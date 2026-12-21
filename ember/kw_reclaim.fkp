@@ -1,5 +1,5 @@
 fkp 3 kw_reclaim
-inst cleanup module origin 36,-31 rot 0 box 0,-1,0,0
-inst cleanup/outlet literal origin 36,-31 rot 0
-e cleanup/outlet/1 inserter 36,-31 S filters='[{"index":1,"name":"transport-belt"},{"index":2,"name":"inserter"}]' use_filters=true
-e cleanup/outlet/2 storage-chest 36,-32 bar=4
+inst cleanup module origin 8,-31 rot 0 box 0,-1,0,0
+inst cleanup/outlet literal origin 8,-31 rot 0
+e cleanup/outlet/1 inserter 8,-31 S filters='[{"index":1,"name":"transport-belt"},{"index":2,"name":"inserter"}]' use_filters=true
+e cleanup/outlet/2 storage-chest 8,-32 bar=4

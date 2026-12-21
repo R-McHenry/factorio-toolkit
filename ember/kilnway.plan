@@ -556,6 +556,11 @@ from steady50_ninety
   carry iron-gear-wheel 35 in @0,6
   request @3,-1 requester-chest assembling-machine-1=4 steel-plate=6 iron-gear-wheel=14 electronic-circuit=9 wood=40 copper-cable=80
   at 149m20s
+  # Keep the green-pack inserter line running while the mall consumes arms.
+  carry electronic-circuit 75 in @20,32
+  carry iron-plate 75 in @20,32
+  carry inserter 16 in @22,41
+  carry inserter 16 in @22,44
   carry coal 45 in @12,-17
   at 150m40s
   game --file sb_flow.lua
@@ -566,15 +571,13 @@ from steady50_ninety
   game --file deltastats.lua
   read -80,-245,450,250
   at 152m
+  # Keep storage bins ahead of the copper, circuit and mine benches.
+  carry steel-plate 96 in @-4,6
+  carry advanced-circuit 12 in @-4,2
+  carry electronic-circuit 35 in @-4,2
   # The grenade press eats five iron per round. Finish the first 50.
   carry iron-plate 100 in @47,16
   carry coal 50 in @47,16
-  # Do not let the mixed starter mall drain south onto the westbound return.
-  decon 19,60,19,60
-  recoverBelts: paste kw_reclaim.fkp @0,0 ghosts strict
-  # Use the explosives shop's requester to feed the four circuit assemblers.
-  redTap: paste kw_redtap.fkp @0,0 ghosts strict
-  request @5,-33 requester-chest coal=20 sulfur=20 steel-plate=20 iron-plate=30
   upgrade @13,-19 inserter fast-inserter
   carry iron-plate 75 in @16,-27
   carry iron-plate 75 in @24,-27
@@ -601,6 +604,15 @@ from steady50_ninety
   carry stone-brick 80 in @43,20
   game --file sb_flow.lua
   at 157m20s
+  # Cover the steel furnaces while the extended coal belt fills.
+  carry coal 36 in @117,34 --inventory fuel
+  carry coal 36 in @117,36 --inventory fuel
+  carry coal 36 in @117,38 --inventory fuel
+  carry coal 36 in @117,40 --inventory fuel
+  carry coal 36 in @117,42 --inventory fuel
+  carry coal 36 in @117,44 --inventory fuel
+  carry coal 36 in @117,46 --inventory fuel
+  carry coal 36 in @117,48 --inventory fuel
   carry coal 50 in @47,16
   carry coal 45 in @12,-17
   at 158m30s
@@ -612,6 +624,7 @@ from steady50_ninety
   game --file kw_range.lua
   read -80,-245,450,250
   at 160m01s
+  carry steel-plate 96 in @-4,6
   # Four green pack machines already receive belts in their own lane.
   carry inserter 24 in @22,41
   carry inserter 24 in @22,44
@@ -659,6 +672,7 @@ from steady50_ninety
   turn @-20,60 inserter E
   game --file deltastats.lua
   at 165m20s
+  carry electronic-circuit 75 in @20,32
   carry iron-plate 96 in @20,32
   game --file kw_range.lua
   carry coal 45 in @12,-17
@@ -690,6 +704,7 @@ from steady50_ninety
   request @3,-1 requester-chest assembling-machine-1=2 steel-plate=6 iron-gear-wheel=14 electronic-circuit=8 wood=40 copper-cable=80
   game --file sb_watch.lua
   at 173m
+  carry electronic-circuit 75 in @20,32
   carry iron-plate 80 in @20,32
   carry iron-plate 80 in @24,32
   game --file kw_range.lua
@@ -703,32 +718,18 @@ from steady50_ninety
   game --file kw_range.lua
   read -80,-280,450,250
   at 176m01s
-  # Pull the first wave directly if the output chest is still in transit.
-  carry land-mine 16 out @2,-34
   carry steel-plate 96 in @-4,6
   carry advanced-circuit 15 in @-4,2
   carry electronic-circuit 35 in @-4,2
   # The shop is short of plates upstream of the advanced circuit row.
   carry iron-plate 70 in @16,-27
   carry iron-plate 70 in @24,-27
-  at 176m30s
-  carry land-mine 16 out @2,-34
   at 177m
-  carry land-mine 16 out @2,-34
   game --file sb_watch.lua
-  at 177m30s
-  carry land-mine 16 out @2,-34
   at 178m
-  carry land-mine 16 out @2,-34
-  carry steel-plate 96 in @-4,6
+  game --file kw_range.lua
   game --file sb_flow.lua
   game --file deltastats.lua
-  at 178m30s
-  carry land-mine 16 out @2,-34
-  at 179m
-  carry land-mine 16 out @2,-34
-  at 179m30s
-  carry land-mine 16 out @2,-34
   at 179m50s
   game --file sb_flow.lua
   game --file deltastats.lua
@@ -736,7 +737,6 @@ from steady50_ninety
   game --file kw_range.lua
   read -80,-280,450,250
   at 180m01s
-  carry land-mine 16 out @2,-34
   # Feed four pack makers directly
   # while builders draw on the full iron bank for the construction shops.
   carry inserter 12 in @22,41
@@ -772,18 +772,11 @@ from steady50_ninety
   carry iron-plate 75 in @16,-27
   carry iron-plate 75 in @28,-27
   carry iron-plate 75 in @36,-27
-  at 181m
-  carry land-mine 16 out @2,-34
-  game --file kw_range.lua
   at 182m
-  carry land-mine 16 out @2,-34
   game --file kw_range.lua
   game --file sb_flow.lua
   game --file deltastats.lua
   game --file sb_watch.lua
-  at 183m
-  carry land-mine 16 out @2,-34
-  game --file kw_range.lua
   at 183m50s
   game --file sb_flow.lua
   game --file deltastats.lua
@@ -791,8 +784,6 @@ from steady50_ninety
   game --file kw_range.lua
   read -80,-280,450,250
   at 184m01s
-  carry land-mine 16 out @2,-34
-  game --file kw_range.lua
   carry iron-gear-wheel 65 in @4,2
   carry electronic-circuit 34 in @4,2
   carry steel-plate 16 in @4,2
@@ -806,10 +797,8 @@ from steady50_ninety
   carry inserter 12 in @22,44
   carry inserter 12 in @22,47
   carry inserter 12 in @22,50
-  at 185m
-  carry land-mine 16 out @2,-34
-  game --file kw_range.lua
   at 185m30s
+  game --file kw_range.lua
   game --file sb_flow.lua
   game --file deltastats.lua
   at 186m50s
@@ -1140,7 +1129,8 @@ from steady50_ninety
   game --file deltastats.lua
   # A second, filtered pickup runs straight from the 44,49 coal bin.
   # Both coal feeds meet at 35,69 before crossing the ore lane.
-  quarrySix: paste kw_reserve.fkp @0,0 ghosts strict
+  # Six drills serve robot orders. A seventh feeds the northbound coal belt.
+  quarrySeven: paste kw_reserve.fkp @0,0 ghosts strict
   wire @54,44 small-electric-pole @54,47 small-electric-pole copper
   wire @54,47 small-electric-pole @54,52 small-electric-pole copper
   coalReserve: paste kw_coalspur.fkp @0,0 ghosts strict
@@ -1174,11 +1164,23 @@ from steady50_ninety
   drillGate: paste kw_drill.fkp @0,0 ghosts strict
 ]
 
-# The pumpjack line already has gears, circuits, pipe and steel.
+# Two pumps are already in stock. Supply five more while the oil bay
+# waits for the last six pieces of its input belts.
 [
-  when done refineryshop and have pumpjack >= 7
+  when done refineryshop
+  at 155m
+  carry steel-plate 25 in @189,88
+  carry pipe 50 in @189,88
+  carry iron-gear-wheel 50 in @189,88
+  carry electronic-circuit 25 in @189,88
+  when have pumpjack >= 7
   changeover: recipe @189,88 assembling-machine-2 oil-refinery
-  carry stone-brick 50 in @189,88
+  # Five units for distill and one for the sulfur branch.
+  carry stone-brick 60 in @189,88
+  carry pipe 60 in @189,88
+  carry iron-gear-wheel 60 in @189,88
+  carry electronic-circuit 60 in @189,88
+  carry steel-plate 90 in @189,88
 ]
 [
   when done header and done changeover
@@ -1186,7 +1188,7 @@ from steady50_ninety
   wire @143,99 small-electric-pole @143,104 small-electric-pole copper
 ]
 
-# One land-mine unlock. Ten magazines per five piercing rounds.
+# One land-mine unlock. The grey pack workshop makes its own magazines.
 [
   when research military-science-pack
   gray: paste kw_gray.fkp @0,0 ghosts strict
@@ -1264,11 +1266,19 @@ from steady50_ninety
   wire @0,-32 small-electric-pole @5,-32 small-electric-pole copper
   wire @5,-32 small-electric-pole @9,-32 small-electric-pole copper
   when built blast
-  request @5,-33 requester-chest coal=20 sulfur=20 steel-plate=20
+  request @5,-33 requester-chest coal=20 sulfur=20 steel-plate=20 iron-plate=30
 ]
 [
-  when research land-mine and done blast
+  # Order the empty bench with the explosives plant while the first
+  # green and grey packs are still in production.
+  when done blast
+  # Filter out any finished goods still on the old circuit belt.
+  recoverBelts: paste kw_reclaim.fkp @0,0 ghosts strict
+  # Use the explosives shop's requester to feed the four circuit assemblers.
+  redTap: paste kw_redtap.fkp @0,0 ghosts strict
   charges: paste kw_blastfinish.fkp @0,0 ghosts strict
+  when built charges and research land-mine
+  recipe @2,-34 assembling-machine-1 land-mine
 ]
 [
   at 120m
@@ -2073,6 +2083,9 @@ from steady50_ninety
   # Export plates to the starter when the mine is running. This arm
   # leaves the main belt intact throughout construction of the return.
   when built minePort and done mill and done shop
+  # End the green pack feed at its final pickup. Leaving the tail at
+  # (19,60) side-loads finished belts onto the entire iron return.
+  decon 19,60,19,60
   backhaul: paste kw_iron_return.fkp @0,0 ghosts strict
 ]
 [
@@ -2163,20 +2176,29 @@ from steady50_ninety
   wire @348,125 small-electric-pole @354,125 small-electric-pole copper
 ]
 [
-  when done eastClaim and research uranium-mining and research fluid-handling
-  uranium: paste kw_pitchblende.fkp @0,0 ghosts strict
-  when built uranium
-  carry sulfuric-acid-barrel 120 in @410,99
+  when done eastClaim and research uranium-mining
+  uranium: paste kw_leach_mine.fkp @0,0 ghosts strict
+]
+[
+  when done eastClaim and done batteryLine and done processors and research fluid-handling
+  uraniumAcid: paste kw_leach_line.fkp @0,0 ghosts strict
+]
+[
+  # The pump press has an open engine inlet on the far side of the mall.
+  when built midFluidHandling and have engine-unit >= 1 and have steel-plate >= 1 and have pipe >= 1
+  carry engine-unit 1 in @364,176
+  carry steel-plate 1 in @364,176
+  carry pipe 1 in @364,176
 ]
 [
   when done eastClaim and research uranium-processing
   isotopes: paste kw_isotopes.fkp @0,0 ghosts strict
   wire @420,65 small-electric-pole @422,64 small-electric-pole copper
   when research nuclear-power
-  cellshop: paste kw_cells.fkp @0,0 ghosts strict
+  cellshop: paste kw_leach_cells.fkp @0,0 ghosts strict
   wire @442,60 small-electric-pole @445,58 small-electric-pole copper
   when built cellshop
-  carry iron-plate 100 in @446,56
+  carry iron-plate 100 in @443,56
 ]
 [
   when done northpit and built n3

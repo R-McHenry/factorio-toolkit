@@ -2,6 +2,14 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Expansion from steady50_ninety
+
+[Expansion survey](Kilnway-expansion.png) · [Metals and circuits](Kilnway-ridge.png) · [Field results and follow-up](KILNWAY-FRONTIER.md#three-northern-sorties)
+
+The tested plan is local commit `3a4d285` and the field record is `kw_wave187`. Its two eastern iron lines have 59 drills and 48 furnaces. The northern copper mine has 24 drills and a 20-furnace stack. Three 50-mine attacks cleared the nine spawners and four worms at the northern targets. The field report distinguishes placed machines from actual output.
+
+The working plan moves the mine bench and extra iron feed forward, separates the green pack line from the iron return before the crossing is built, and brings coal directly to the northbound belt. The uranium block has a direct acid pipe and pump. These follow-up changes have layout checks only. Use `python -B kw_check.py` for geometry and `python -B -m fk sim play kilnway.plan --check` for the plan. See the field results for the short replay process.
+
 ## Ore supply and the second iron line
 
 [Material routes](Kilnway-materials.png) · [Matched field runs and costs](KILNWAY-FRONTIER.md#ore-supply-and-the-second-iron-line) · [Field report](kw_materials.py)
