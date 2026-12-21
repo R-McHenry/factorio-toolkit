@@ -4,11 +4,11 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 ## Frontier and flight
 
-[2h11m50s field inspection](Kilnway-frontier.svg) · [Science layout comparison](Kilnway-columns.svg) · [Belted purple and yellow](Kilnway-science.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
+[Bus at 3h06m50s](Kilnway-bus-live.png) · [Frontier map](Kilnway-frontier.svg) · [Science layout comparison](Kilnway-columns.svg) · [Belted purple and yellow](Kilnway-science.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
 
-The latest four-minute comparison is **kw_defend132**. At 2h12 explosives was 55% researched. The swarm had installed all 44 steel furnaces, 672 trunk entities and 600 shop entities. The ore supply is still missing. Do not project lab rates onto the save. The plan has been restored to a 135-minute inspection horizon. Extend that line to observe later work.
+The private FK replay **kw_tap187** reached **3h07** from steady50_ninety. The new stacks made 12,439 iron, 2,813 copper and 1,195 steel plates by the last site inspection. All three crossed x142. The network grew from 104 to 169 construction robots, and 25 roboports were active. All six new turbines were working. Logistic robotics finished and concrete reached 11.7%. The first mine wave eliminated two spawners and one worm. All 72 positions on the three-row circuit screen were occupied. The aligned frame and supply blocks have 395 of 432 parts installed, with all five assemblers still missing. The advanced packs, fuel cycle and flight remain open. See [field evidence and outstanding work](KILNWAY-FRONTIER.md).
 
-## Early construction from steady50_ninety
+## Earlier construction trials from steady50_ninety
 
 [Field inspection at 1h51m55s](Kilnway-build.svg) · [Bus](Kilnway-spine.svg) · [South mall](Kilnway-mall.svg)
 

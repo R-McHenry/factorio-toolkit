@@ -1,10 +1,12 @@
 """Check cross-module footprints against the compiled bus, ore survey and cliff line."""
 from spine_check import verify
+from kw_minepost import check as check_minepost
 from fk.api import Catalog,read_layout
 import json
 from pathlib import Path
 from sb_site import load_site
 from collections import Counter
+check_minepost()
 cat=Catalog.load()
 cells={}
 _,record=load_site('kw_defend132')

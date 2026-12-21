@@ -303,7 +303,7 @@ from steady50_ninety
 [
   when built auto
   at 104m
-  request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6
+  request @3,-1 requester-chest assembling-machine-1=3 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
 ]
 
 # Drill and plastic support
@@ -331,8 +331,400 @@ from steady50_ninety
   carry coal 40 in @12,-17
   at 126m
   carry coal 45 in @12,-17
+  # Release iron from the two red science gear feeds. Put the second
+  # assembler on construction arms while the first one supplies science.
+  turn @9,27 inserter W
+  turn @20,27 inserter W
+  turn @12,29 inserter N
+  recipe @24,32 assembling-machine-2 inserter
+  carry inserter 7 out @7,-1
+  carry inserter 8 out @0,6 --inventory crafter_input
+  carry inserter 5 out @4,5 --inventory crafter_input
+  carry iron-plate 22 out @7,-1
+  carry steel-plate 24 out @-22,72
+  carry steel-plate 25 out @-44,48
+  carry steel-plate 22 out @-36,48
+  # Send iron round the belt shop to its two downstream underground/splitter arms.
+  turn @12,67 fast-inserter E
+  turn @16,67 fast-inserter E
+  at +70s
+  turn @12,67 fast-inserter S
+  turn @16,67 fast-inserter S
+  at 128m
+  turn @12,29 inserter E
+  carry electronic-circuit 32 in @22,53
+  at 130m
+  turn @20,27 inserter S
+  recipe @24,32 assembling-machine-2 assembling-machine-1
   at 132m
   carry coal 45 in @12,-17
+  # Let the circuit maker take iron until its independent spur is complete.
+  turn @12,29 inserter N
+  carry electronic-circuit 40 in @24,32
+  request @3,-1 requester-chest assembling-machine-1=0 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=25 copper-cable=50
+  carry iron-plate 40 out @-19,72
+  carry iron-plate 40 out @-19,77
+  carry steel-plate 25 out @-22,72
+  carry steel-plate 24 out @-44,48
+  carry steel-plate 26 out @-36,48
+  # Build ordinary construction arms directly into the fast arm output bin.
+  recipe @4,5 assembling-machine-1 inserter
+  carry iron-gear-wheel 45 out @0,6 --inventory crafter_input
+  carry inserter 18 out @0,6 --inventory crafter_input
+  carry iron-gear-wheel 50 in @4,5
+  carry electronic-circuit 50 in @4,5
+  carry iron-plate 50 in @4,5
+  upgrade @-26,65 stone-furnace steel-furnace
+  upgrade @-23,65 stone-furnace steel-furnace
+  at 135m
+  carry coal 45 in @12,-17
+  carry iron-plate 48 out @-19,72
+  carry iron-plate 48 out @-19,77
+  game --file sb_flow.lua
+  at 138m
+  carry coal 45 in @12,-17
+  carry steel-plate 21 out @-22,72
+  carry steel-plate 21 out @-44,48
+  carry steel-plate 21 out @-36,48
+  at 139m50s
+  game --file deltastats.lua
+  game --file sb_flow.lua
+  game --file kw_range.lua
+  game --file sb_watch.lua
+  read -80,-245,450,200
+  at 140m01s
+  # Reuse the furnace shop's permanent requesting feed for the swarm.
+  recipe @-4,-4 assembling-machine-1 inserter
+  request @-5,-1 requester-chest iron-plate=18 iron-gear-wheel=18 electronic-circuit=20 advanced-circuit=4 steel-plate=0 stone-brick=0
+  request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=20 copper-cable=40
+  request @7,-1 requester-chest iron-plate=12 copper-cable=24 copper-plate=16
+  carry coal 100 in @47,16
+  carry firearm-magazine 60 in @39,16
+  carry copper-plate 100 in @39,16
+  carry steel-plate 50 in @39,16
+  carry stone-brick 100 in @43,20
+  carry iron-plate 100 in @47,16
+  # Drain the loaded east bank directly while its belt pickup is still a ghost.
+  carry iron-plate 90 out @88,37
+  carry iron-plate 90 out @88,39
+  carry iron-plate 90 out @88,41
+  carry iron-plate 90 out @88,43
+  carry iron-plate 90 out @88,45
+  carry iron-plate 90 out @88,47
+  carry iron-plate 90 out @88,49
+  carry iron-plate 90 out @88,51
+  carry iron-plate 90 out @88,53
+  carry iron-plate 90 out @88,57
+  carry iron-plate 90 out @-19,72
+  carry iron-plate 90 out @-19,77
+  carry pipe-to-ground 6 out @-10,12
+  carry iron-plate 100 in @28,32
+  at 142m
+  carry coal 45 in @12,-17
+  game --file sb_flow.lua
+  at 144m
+  # The first northern raid reaches the drill line before military research.
+  # Use a pair of rear guards while the mine shop is locked.
+  decon 28,-46,28,-46
+  decon 32,-46,32,-46
+  copperCover: paste kw_eastguard.fkp @-27,-189 ghosts strict
+  carry firearm-magazine 24 in @34,-212
+  carry firearm-magazine 24 in @39,-212
+  game --file deltastats.lua
+  game --file sb_flow.lua
+  carry steel-plate 24 out @-22,72
+  carry steel-plate 24 out @-44,48
+  carry iron-plate 75 out @88,37
+  carry iron-plate 75 out @88,39
+  carry iron-plate 75 out @88,41
+  carry iron-plate 75 out @88,43
+  carry iron-plate 75 out @88,45
+  carry iron-plate 75 out @88,47
+  carry pipe-to-ground 6 out @-10,12
+  at 146m
+  carry coal 45 in @12,-17
+  carry coal 50 in @47,16
+  at 147m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-245,450,200
+  at 148m01s
+  # Stack size limits the grenade machine to five crafts of coal per delivery.
+  carry coal 50 in @47,16
+  carry iron-plate 95 out @-19,72
+  carry iron-plate 95 out @-19,77
+  carry iron-plate 80 out @88,47
+  carry iron-plate 80 out @88,49
+  carry iron-plate 80 out @88,51
+  carry iron-plate 80 out @88,53
+  carry iron-plate 80 out @88,55
+  carry iron-plate 80 out @88,57
+  carry steel-plate 15 out @-22,72
+  carry steel-plate 14 out @-44,48
+  carry iron-plate 80 in @28,32
+  # Two ordinary arm lines now work. Resume the two faster reach options.
+  recipe @4,5 assembling-machine-1 fast-inserter
+  carry inserter 48 in @4,5
+  carry electronic-circuit 96 in @4,5
+  carry iron-plate 96 in @4,5
+  carry inserter 36 in @0,6
+  carry iron-gear-wheel 35 in @0,6
+  request @3,-1 requester-chest assembling-machine-1=4 steel-plate=6 iron-gear-wheel=14 electronic-circuit=9 wood=40 copper-cable=80
+  at 149m20s
+  carry coal 50 in @47,16
+  carry coal 45 in @12,-17
+  at 150m40s
+  carry coal 50 in @47,16
+  game --file sb_flow.lua
+  at 151m50s
+  game --file sb_flow.lua
+  game --file kw_range.lua
+  game --file sb_watch.lua
+  game --file deltastats.lua
+  read -80,-245,450,250
+  at 152m
+  carry coal 50 in @47,16
+  carry firearm-magazine 20 in @37,-46
+  carry firearm-magazine 20 in @37,-49
+  # Send the western overflow to both gear makers and the AM1 input.
+  carry iron-plate 98 out @-19,72
+  carry iron-plate 98 out @-19,77
+  carry iron-plate 96 in @-10,0
+  carry iron-plate 96 in @0,-4
+  carry iron-plate 80 in @24,32
+  # Restart the original robot line using its intact output to the port.
+  carry electronic-circuit 20 in @-28,-5
+  carry electronic-circuit 20 in @-28,1
+  carry engine-unit 10 in @-23,-18
+  carry engine-unit 10 in @-17,-18
+  carry electronic-circuit 20 in @-23,-18
+  carry electronic-circuit 20 in @-17,-18
+  carry steel-plate 15 out @-22,72
+  carry steel-plate 15 out @-44,48
+  game --file deltastats.lua
+  at 153m20s
+  carry coal 50 in @47,16
+  carry coal 45 in @12,-17
+  at 154m40s
+  carry coal 50 in @47,16
+  carry electric-engine-unit 5 in @-22,1
+  carry electronic-circuit 15 in @-22,1
+  carry battery 10 in @-22,1
+  carry steel-plate 5 in @-22,1
+  carry electric-engine-unit 5 in @-19,-2
+  carry electronic-circuit 15 in @-19,-2
+  carry battery 10 in @-19,-2
+  carry steel-plate 5 in @-19,-2
+  carry electric-engine-unit 5 in @-19,4
+  carry electronic-circuit 15 in @-19,4
+  carry battery 10 in @-19,4
+  carry steel-plate 5 in @-19,4
+  carry electric-engine-unit 5 in @-16,1
+  carry electronic-circuit 15 in @-16,1
+  carry battery 10 in @-16,1
+  carry steel-plate 5 in @-16,1
+  game --file sb_flow.lua
+  at 156m
+  carry coal 50 in @47,16
+  at 157m20s
+  carry coal 50 in @47,16
+  carry coal 45 in @12,-17
+  at 158m40s
+  carry coal 50 in @47,16
+  at 159m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-245,450,250
+  at 160m01s
+  # The starter has several hundred yellow belts ready. Give its iron to
+  # the two crossing recipes and maintain their belt inputs from stock.
+  turn @12,67 fast-inserter E
+  turn @16,67 fast-inserter E
+  carry transport-belt 72 in @22,53
+  carry transport-belt 80 in @22,56
+  carry electronic-circuit 50 in @22,53
+  # The former turret shop shares its bin with three chemical plants.
+  recipe @-14,6 assembling-machine-1 chemical-plant
+  carry steel-plate 15 in @-14,6
+  carry iron-gear-wheel 15 in @-14,6
+  carry electronic-circuit 15 in @-14,6
+  carry pipe 15 in @-14,6
+  carry coal 50 in @47,16
+  at 161m20s
+  carry coal 50 in @47,16
+  carry coal 45 in @12,-17
+  at 162m40s
+  carry coal 50 in @47,16
+  game --file sb_flow.lua
+  at 164m
+  # The second raid came over the ore merge at x264. Keep a gun at
+  # the original line and move two to the north edge of the mine.
+  decon 34,-46,34,-46
+  decon 37,-49,37,-49
+  oreCover: paste kw_eastguard.fkp @199,-41 ghosts strict
+  carry firearm-magazine 15 in @260,-64
+  carry firearm-magazine 15 in @265,-64
+  # Leave one steel feed running. Send the remaining western plates
+  # north to restore circuit production as the oldest ore patch empties.
+  turn @-24,60 inserter E
+  turn @-22,60 inserter E
+  turn @-20,60 inserter E
+  carry coal 50 in @47,16
+  turn @12,67 fast-inserter S
+  turn @16,67 fast-inserter S
+  game --file deltastats.lua
+  at 165m20s
+  carry coal 50 in @47,16
+  carry coal 45 in @12,-17
+  at 166m40s
+  carry coal 50 in @47,16
+  carry stone-brick 100 in @43,20
+  at 167m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-280,450,250
+  at 168m01s
+  busStock: paste kw_bus_stock.fkp @0,0 ghosts strict
+  # The only required military unlock is complete. Use two workshop
+  # machines for the eastern gear shop and the land-mine assembler.
+  request @3,-1 requester-chest assembling-machine-1=0 steel-plate=5 iron-gear-wheel=12 electronic-circuit=8 wood=40 copper-cable=80
+  decon 35,16,37,16
+  decon 45,16,49,16
+  carry inserter 30 out @4,5 --inventory crafter_input
+  carry electronic-circuit 18 out @28,32 --inventory crafter_input
+  carry electronic-circuit 14 out @4,5 --inventory crafter_input
+  carry iron-plate 90 out @-19,72
+  carry iron-plate 90 out @-19,77
+  # Prime the explosives plant independently of the sulfur belt crossing.
+  carry sulfur 36 in @7,-34
+  carry coal 50 in @7,-34
+  carry steel-plate 40 in @3,-34
+  at 170m
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  at 172m
+  request @3,-1 requester-chest assembling-machine-1=4 steel-plate=6 iron-gear-wheel=14 electronic-circuit=8 wood=40 copper-cable=80
+  game --file sb_watch.lua
+  at 173m
+  carry sulfur 40 in @7,-34
+  game --file sb_flow.lua
+  game --file sb_watch.lua
+  game --file deltastats.lua
+  at 175m
+  carry sulfur 36 in @7,-34
+  at 175m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-280,450,250
+  at 176m01s
+  # The nearest nests are inside the existing (61,-170) port's reach.
+  # The far two waves still require the entire line to be connected.
+  when have land-mine >= 50
+  scoutWave: paste kw_wave_scout.fkp @0,0 ghosts
+  backhaul: paste kw_iron_return.fkp @0,0 ghosts strict
+  carry coal 50 in @7,-34
+  carry steel-plate 45 in @3,-34
+  # The shop is short of plates upstream of the advanced circuit row.
+  carry iron-plate 70 in @16,-27
+  carry iron-plate 70 in @24,-27
+  at 177m
+  bankScreen: paste kw_bank_screen.fkp @0,0 ghosts
+  game --file sb_watch.lua
+  at 178m
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  at 179m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-280,450,250
+  at 180m01s
+  # The first wave cleared both spawners. Feed four pack makers directly
+  # while builders draw on the full iron bank for the construction shops.
+  carry inserter 12 in @22,41
+  carry inserter 12 in @22,44
+  carry inserter 12 in @22,47
+  carry inserter 12 in @22,50
+  carry inserter 24 in @4,5
+  carry electronic-circuit 48 in @4,5
+  carry inserter 16 in @0,6
+  carry iron-gear-wheel 12 in @0,6
+  carry iron-plate 80 in @24,32
+  carry iron-gear-wheel 75 in @24,32
+  carry electronic-circuit 36 in @24,32
+  carry iron-plate 80 in @22,53
+  carry iron-plate 90 out @88,39
+  carry iron-plate 90 out @88,41
+  carry iron-plate 90 out @88,43
+  carry iron-plate 90 out @88,45
+  carry iron-plate 90 out @88,47
+  carry iron-plate 90 out @88,49
+  carry iron-plate 90 out @88,51
+  carry iron-plate 90 out @88,53
+  carry iron-plate 90 out @88,55
+  carry iron-plate 90 out @88,57
+  at 180m20s
+  carry iron-plate 90 in @22,56
+  carry iron-plate 80 in @20,32
+  carry pipe 60 in @-10,12
+  carry iron-plate 70 in @-10,12
+  carry iron-plate 90 in @17,65
+  carry iron-gear-wheel 60 in @17,65
+  carry iron-plate 85 in @12,31
+  carry iron-plate 75 in @16,-27
+  carry iron-plate 75 in @28,-27
+  carry iron-plate 75 in @36,-27
+  carry sulfur 40 in @7,-34
+  at 182m
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  at 183m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-280,450,250
+  at 184m01s
+  # The mine shop came first. Preserve its power and release the acid tap.
+  minePost: paste kw_minepost.fkp @0,0 ghosts strict
+  wire @-3,-33 small-electric-pole @1,-32 small-electric-pole copper
+  wire @1,-32 small-electric-pole @6,-32 small-electric-pole copper
+  carry iron-gear-wheel 65 in @4,2
+  carry electronic-circuit 34 in @4,2
+  carry steel-plate 16 in @4,2
+  carry iron-plate 80 in @24,32
+  carry iron-plate 80 in @22,53
+  carry electronic-circuit 25 in @22,53
+  carry iron-plate 84 in @22,56
+  carry pipe 60 in @-10,12
+  carry iron-plate 48 in @-10,12
+  carry inserter 12 in @22,41
+  carry inserter 12 in @22,44
+  carry inserter 12 in @22,47
+  carry inserter 12 in @22,50
+  when built minePost
+  decon 3,-32,3,-32
+  at +25s
+  acidTap: paste kw_acid_tap.fkp @0,0 ghosts strict
+  at 185m30s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  at 186m50s
+  game --file sb_flow.lua
+  game --file deltastats.lua
+  game --file sb_watch.lua
+  game --file kw_range.lua
+  read -80,-280,450,250
 ]
 
 # Eastern iron and the first shop
@@ -480,8 +872,8 @@ from steady50_ninety
 
 # Northern copper, metal bus and workshop expansions
 [
-  when done minePort and done eastOre
-  # The north gun line is within the original port. Give the bus first use of new ports.
+  when built minePort and done eastOre
+  # Keep the five eastern relays ahead of the northern and southern branches.
   when made roboport >= 4
   n1: paste reachn1.fkp @0,0 ghosts strict
   wire @25,-29 small-electric-pole @25,-35 small-electric-pole copper
@@ -779,7 +1171,7 @@ from steady50_ninety
 [
   when done east3
   minePort: paste kw_port.fkp @270,-22 ghosts strict
-  when done minePort
+  when built minePort
   shopPort: paste kw_port.fkp @87,86 ghosts strict
   busPort: paste kw_port.fkp @127,88 ghosts strict
   steelPort: paste kw_port.fkp @175,88 ghosts strict
@@ -1170,6 +1562,7 @@ from steady50_ninety
   carry coal 20 in @-40,53
   at 111m50s
   game --file deltastats.lua
+  read -80,-75,330,116
 ]
 # Also export gears through the ammunition bin, which came online first.
 [
@@ -1187,35 +1580,39 @@ from steady50_ninety
 [
   at 112m05s
   game --file kw_range.lua
+  decon 29,30,29,30
+  decon 20,34,20,34
+  study: paste kw_study.fkp @0,0 ghosts strict
+  turn @10,66 transport-belt S
+  turbines: paste kw_turbines.fkp @0,0 ghosts strict
+  wire @-24,-7 small-electric-pole @-30,-7 small-electric-pole copper
+  carry iron-plate 90 in @0,-4
+  carry iron-gear-wheel 45 in @0,2
+  carry steel-plate 28 out @-22,72
   at 118m50s
   game --file deltastats.lua
   game --file sb_watch.lua
   game --file kw_range.lua
-  read -22,-55,371,200
+  read -80,-80,371,200
 ]
-# Split the starter iron between circuits and the inserters that unlock research.
+# The iron spur now handles circuits full time.
 [
   at 119m
+  at 119m01s
+  # Run the inserter shop off its stock of green circuits while the spur is built.
   turn @12,29 inserter E
-  at +30s
-  turn @12,29 inserter N
-  at +30s
+  carry steel-plate 28 out @-22,72
+  pipeShop: paste kw_pipebench.fkp @0,0 ghosts strict
+  wire @-14,15 small-electric-pole @-12,14 small-electric-pole copper
+  wire @-12,14 small-electric-pole @-9,14 small-electric-pole copper
+  request @7,-1 requester-chest iron-plate=0 copper-cable=32 copper-plate=15 inserter=0
+  carry iron-plate 80 in @22,56
+  carry steel-plate 55 out @-44,48
+  carry steel-plate 50 out @-36,48
+  carry steel-plate 32 in @-4,6
+  carry underground-belt 2 out @22,56
+  when built study
   turn @12,29 inserter E
-  at +30s
-  turn @12,29 inserter N
-  at +30s
-  turn @12,29 inserter E
-  at +30s
-  turn @12,29 inserter N
-  at +30s
-  turn @12,29 inserter E
-  at +30s
-  turn @12,29 inserter N
-  at +30s
-  turn @12,29 inserter E
-  at +30s
-  turn @12,29 inserter N
-  at +30s
   game --file deltastats.lua
 ]
 [
@@ -1330,8 +1727,7 @@ from steady50_ninety
 ]
 [
   when built northClaim and research land-mine
-  when have land-mine >= 50
-  scoutWave: paste kw_wave_scout.fkp @0,0 ghosts
+  when done scoutWave
   at +40s
   when have land-mine >= 50
   nearWave: paste kw_wave_near.fkp @0,0 ghosts
@@ -1344,7 +1740,7 @@ from steady50_ninety
   game --file kw_range.lua
   game --file deltastats.lua
   game --file sb_flow.lua
-  read -22,-55,450,200
+  read -80,-80,450,200
 ]
 # The AM2 request displaced the pole materials. Keep both recipes supplied.
 [
@@ -1370,7 +1766,7 @@ from steady50_ninety
   game --file sb_flow.lua
   game --file kw_range.lua
   game --file sb_watch.lua
-  read -22,-55,450,200
+  read -80,-80,450,200
 ]
 # Continue both circuit tails into the launch district, leaving the upper three rows clear.
 [
@@ -1420,4 +1816,4 @@ from steady50_ninety
   read -15,-13,15,25 on platform-1
 ]
 )
-end 135m
+end 187m

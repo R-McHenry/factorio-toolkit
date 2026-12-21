@@ -4,16 +4,46 @@
 
 ## Field evidence
 
-The plan starts once at steady50_ninety. The latest observation is kw_defend132 at 2h12. Experiments use FK prefix caching. Check the first action time after a prefix change. An appended parallel track in kw_cover132 first executed at 132 instead of 128. That experiment was discarded. The replacement inserted the redeployment in the existing 128m01s track and verified its execution time.
+[Metal district at 3h06m50s](Kilnway-bus-live.png) · [Whole base and future orders](Kilnway-frontier.svg)
 
-* At 1h52 the green pack assemblers had belts but no inserters. The inserter maker was waiting on iron. Sharing starter iron with the circuit machine in 30-second intervals and replenishing the pole workshop got construction and research moving. Between 1h52 and 2h12 the pack count increased by just 67. All 18 labs were present. Explosives reached 55%. Research and the eastern iron supply remain the critical work.
-* The 2h11m50s read found 44 steel furnaces, 672/997 trunk entities, 600/728 shop entities, 261/483 circuit entities and 194/286 chemical science entities standing. The smelting district had coal but no ore flow. The port at (207,74) had power, (135,129) did not. The eastern pit, launch district and midgame hall were still ghosts. Check the pole chain and prioritize the east pit relays at (174,18), (222,-22) and (270,-22).
-* The comparison lost three drills, a pole and twelve belts in kw_surge132. Moving rear guns toward (61,-23) and (66,-23) in kw_defend132 reduced the losses to one drill and six belts. Seven loaded guns were standing. The active raid preceded land mines. No nest clear is confirmed.
-* The survey found seven spawners near (87,-251) and (90,-297), then a new one at (98,-162). The plan extends coverage from the copper corridor and orders three concentrated 50-mine waves from nearest to farthest. The four staggered rows covering the north approach use 234 mines. They leave a corridor for the copper line. The rest of the perimeter remains open. Check the next enemy survey after each engagement.
+The continuous [plan](kilnway.plan) starts at `steady50_ninety`. The current private FK record is `kw_tap187`. The last complete site survey is at 3h06m50s. The end at 3h07 is a measurement point. Change any part of the plan and let FK reuse only matching history.
+
+| Survey | What the game showed |
+|---|---|
+| 1h58m50s | The five eastern relay sites reached (270,-22). The far port was charging. |
+| 2h07m50s | Seven drills were working in the east. The first iron stack had finished 244 plates and iron was on the main bus at (142,60). |
+| 2h24m | The five-machine military block completed. Grenades needed separate coal deliveries. |
+| 2h31m50s | All three metals were on the bus at x115. Five northern drills were working. The construction mall had made 87 electronic circuits. |
+| 2h44m30s | Land mines unlocked and the plan issued the explosives and mine workshop. |
+| 2h59m50s | All three metals passed x142. New stacks had made 10,652 iron, 2,408 copper and 1,112 steel plates. The academy was installed. The frame block had 135 of 151 entities and its supplies had 207 of 281. |
+| 3h03m30s | Logistic robotics finished. During the four minutes from 3h to 3h04 the factory made 57 green packs, 292 belts, 12 underground belts, seven splitters, nine AM1s, six AM2s and 40 fast or long inserters. |
+| 3h06m50s | The new stacks had made 12,439 iron, 2,813 copper and 1,195 steel plates. All three metals were passing x142. The survey counted 25 active ports, 12 eastern and six northern drills working, and six working turbines in the extension. |
+
+### Changes that moved construction forward
+
+* Give the five eastern relays the first new roboports. The first westbound ore feed uses the installed underground belts in the head of the smelter. With the furnace outputs full and the bin arm still missing, construction robots can take stock directly from the furnace outputs. Once built, the pickup at (96,59) keeps supplying iron.
+* [Study](kw_study.py) supplies iron from (9,57) to the circuit assembler at (12,31). Inserters pass four green science machines before the overflow bin. [Pipe shop](kw_pipebench.py) takes pipe directly from the starter engine block. [Power extension](kw_turbines.py) shares the reactor and uses the spare heat exchanger and six turbines. All six added turbines were working at 3h06m50s.
+* [Bus stock](kw_bus_stock.py) uses free space between the iron and circuit lines. Its gear assembler takes plates from y71 and the upper pickup draws boards from y77. Both outputs have storage limits. At 2h40 the turret shop switches to chemical plants. After land mines unlock, the starter releases the basic magazine and grenade assemblers for construction. The military block would need those two assemblers and three arms back for sustained production.
+* In `kw_press158`, the northern raid at 2h29–2h31 cost six drills, nine poles and 60 belts. In the revised plan two rear turrets move to the copper drills at 2h24. Both were supplied by 2h29. The 2h32 comparison recorded no lost structures. Another raid reached the circuit banks around 2h52. The attempt to send guns to the ore merge did not protect those banks. By 3h the run had lost 101 ordinary belts, 24 poles and three AM2s, among other items.
+* At 2h56m01s, the relay at (61,−170) already covered the first target area. The plan issued [a concentrated wave](kw_frontier.py) of 50 mines, then a [three-row screen](kw_screen.py) of 72 at 2h57. The interval at 2h59 showed two spitter spawners and one worm killed with no further construction robot losses. The survey no longer showed the two spawners at (98,−148) and (105,−147). At 2h59m50s every mine position in both sets was filled. Seven northern and two northeastern spawners were still visible. The remaining two 50-mine waves wait for the extended northern relay line. The four rows of 234 mines behind the copper approach are only part of the planned perimeter.
+* The [iron return](kw_iron_return.py) starts on the outside of the smelter at (89,60). Six underground crossings bring plates back to the old base at (−2,61). At 2h59m50s it had just 11 of 86 entities installed. Ten furnaces at x88 held 100 plates each. The 3h order draws 90 per furnace and uses the existing stocks of gears, circuits and inserters to supply the starter mall and labs in parallel.
+
+* The mine workshop took the (3,−32) acid connection before the battery supply arrived. The [pole relocation](kw_minepost.py) keeps the mine assembler powered. At 3h05m10s the replacement pole stood at (1,−32). At 3h06m50s both (3,−32) and (13,−32) held acid and the mine assembler was working. The remaining 30 underground pipe ghosts on the frame supply still interrupt delivery to the east. The layout check now includes this overlap and the replacement pole's reach.
+
+### Open work
+
+* The 3h07 interval shows 169 construction robots, 50 logistic robots and concrete at 11.7%. Over the last seven minutes the factory made 502 belts, 22 underground belts, 15 splitters, 11 AM2s and 113 green packs. The game still reported outstanding demand for 1,209 belts, 146 underground belts, 21 splitters, 89 AM2s and 39 underground pipes. The main grid met demand at the final interval.
+* The iron return has 76 of 86 parts installed and needs ten underground belt pieces. The splitter at (143,61) is still a ghost. Restore this iron branch and the damaged circuit rows before counting their output. Finish the return to feed the old shops without relying on furnace pickups.
+* The aligned frame block has 144 of 151 parts, missing all five AM2s and two long inserters. Frame supply has 251 of 281 parts, and the steel feed 40 of 43. The two science rows await research. Purple, yellow, white, mined uranium, new fuel cells and launches have no field production yet.
+* The mine shop made 408 mines, with 278 in stock. The northern relay line has 22 of 23 parts. It needs one more roboport for the two remaining waves. Check the northeast spawners as well. Keep the campaign ahead of further expansion.
+
+### Replaying a field check
+
+From C:/fk/ember with PYTHONPATH=C:/fk, run `python -B -m fk sim play kilnway.plan --check` first. `python -B kw_field.py kw_new_name` runs the FK planner with a new record. The optional helper checks recently written checkpoint metadata with FK's own plan and file hashes. It rejects newly added tracks that would have started earlier. The construction status read omits inventory and blueprint fields and compares the result against a full FK observation on first use. Ordinary plan reads and the game clock are unchanged. The standard FK command remains available. Both leave future orders open at the observation horizon. Check the final tick and the action findings, including requests waiting on stock and requests for more than the target can hold. FK reports unfinished tracks with exit code 1 even when the requested observation time is reached.
 
 ## Advanced production
 
-The modules compile independently. Ground placement and power checks cover 208 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment predates the relocated academy and belted science rows. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
+The modules compile independently. Ground placement and power checks cover 208 new loads and compare the eastern footprints against the surveyed cliffs and water. The academy and part of the frame and steel supply are in the field. Late recipes, science delivery to labs, silo feeds, the outer mine screen and platform operations remain unverified. The following figures come from isolated tests.
 
 | Supplied fixture | Result | Field connections |
 |---|---|---|
@@ -48,7 +78,7 @@ The joined test starts with empty launch bins. At six minutes the science bins h
 * Two inserters feed yellow from the launch district when the network has more than 50 of the respective item. This gives the first rocket priority. Other consumers can still draw from those stocks. Allow 18 low-density structures and 12 processors/min for yellow at 18 packs/min. Both launch bins held 50 at minutes six and ten in the joined test.
 * The two output chests at (249,134) and (242,134) serve the existing laboratory requester. All ingredients arrive on belts. The ten layouts including supply routes and the academy need 1,118 straight or turning belts, 56 underground belt pieces and 152 underground pipe pieces, plus the launch spine changes.
 
-The test uses the surveyed quarry with coal, powered buildings, and supplied plates, steel, circuits, plastic, engine units, lubricant and sulfuric acid at the factory boundaries. It exercises actual acid and lubricant routes, batteries, electric engines, frames, rails, productivity modules, furnaces, low-density structures, processors and both science rows. It does not test upstream capacity, competing rocket launches, robot construction or pack consumption. The 135-minute inspection horizon still precedes these unlocks in the observed run.
+The test uses the surveyed quarry with coal, powered buildings, and supplied plates, steel, circuits, plastic, engine units, lubricant and sulfuric acid at the factory boundaries. It exercises actual acid and lubricant routes, batteries, electric engines, frames, rails, productivity modules, furnaces, low-density structures, processors and both science rows. It does not test upstream capacity, competing rocket launches, robot construction or pack consumption. The field run has yet to unlock either pack recipe.
 
 ## First flight
 
@@ -73,11 +103,18 @@ python -B kw_chipacid.py --test
 python -B kw_packtest.py --debug
 python -B kw_packmap.py
 python -B kw_columns.py
+python -B kw_study.py
+python -B kw_pipebench.py
+python -B kw_turbines.py
+python -B kw_bus_stock.py
+python -B kw_minepost.py
+python -B kw_iron_return.py kw_bore168 kw_relay176
 python -B kw_screen.py
 python -B kw_ship.py
 python -B kw_check.py
 python -B -m fk sim play kilnway.plan --check
-python -B kw_atlas.py kw_defend132
+python -B kw_atlas.py kw_tap187
+python -B kw_bus_report.py kw_tap187
 python -B kw_packs.py
 python -B kw_launch.py
 python -B kw_fueltest.py

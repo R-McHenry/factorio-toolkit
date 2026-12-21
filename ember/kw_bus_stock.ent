@@ -1,0 +1,6 @@
+assembling-machine-1 129,74 recipe=iron-gear-wheel
+inserter 128,72 N
+inserter 127,74 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+storage-chest 126,74
+inserter 127,76 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+storage-chest 127,75

@@ -89,7 +89,7 @@ def run():
     p.put('roboport',57,-261)
     p.save('kw_northclaim')
     # One stamp per target. Keep mines just outside the spawner footprints.
-    for label,cx,cy,targets in [('scout',98,-162,[(98,-162),(93,-161),(95,-150)]),
+    for label,cx,cy,targets in [('scout',101,-148,[(98,-148),(105,-147),(100,-160)]),
         ('near',87,-251,[(91,-255),(83,-253),(83,-249),(89,-248)]),
         ('far',90,-297,[(87,-300),(93,-300),(95,-296),(87,-294),(95,-290)])]:
         p=Parts()
