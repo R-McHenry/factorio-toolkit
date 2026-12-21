@@ -1,0 +1,11 @@
+medium-electric-pole 2,2
+inserter 1,2 S
+inserter 3,2 S
+inserter 2,0 E
+long-handed-inserter 0,2 N
+transport-belt 0,4 E
+transport-belt 1,4 E
+inserter 0,5 N
+inserter 2,-1 E
+inserter 2,1 E
+inserter 4,2 S

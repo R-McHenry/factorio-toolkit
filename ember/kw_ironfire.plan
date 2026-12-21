@@ -1,0 +1,16 @@
+# Keep four upstream smelters running on ore alone at the west corner.
+# A 36-coal charge covers 26m40s at 90 kW, even at full duty.
+on circuitCoal repeat 1440s when time >= 100m and have coal >= 340 do [
+  carry coal 36 in @-58,53 --inventory fuel
+  carry coal 36 in @-56,53 --inventory fuel
+  carry coal 36 in @-54,53 --inventory fuel
+  carry coal 36 in @-52,53 --inventory fuel
+]
+# Take finished undergrounds from both presses while the bin is a ghost.
+# The lower belt press still feeds its own tunnel input before exporting.
+on millPickup repeat 15s when time >= 100m and done westTunnels and ghosts underground-belt >= 1 and finished @-72,75 >= 1 and have underground-belt < 48 do carry underground-belt 6 out @-72,75
+on highPickup repeat 15s when time >= 100m and done westBelts and ghosts transport-belt >= 8 and finished @-71,65 >= 4 and have transport-belt < 240 do carry transport-belt 8 out @-71,65
+on lowPickup repeat 20s when time >= 100m and done westBelts and ghosts transport-belt >= 8 and finished @-70,71 >= 6 and have transport-belt < 240 do carry transport-belt 4 out @-70,71
+on starterPickup repeat 15s when time >= 100m and ghosts transport-belt >= 8 and finished @17,65 >= 6 and have transport-belt < 240 do carry transport-belt 8 out @17,65
+# Supply the red circuit bank at the far end of the iron line during construction.
+on boardDrop repeat 120s when time >= 101m and made roboport < 18 and flow advanced-circuit < 0.30/s do carry iron-plate 48 in @10,-32

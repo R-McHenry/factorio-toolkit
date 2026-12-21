@@ -1,0 +1,12 @@
+module ResearchLane box (0,0) (0,17) {
+  line = Literal<file="kw_labpush.ent"> @(0,0)
+  port mill: in iron-plate @(0,17,s)
+  port circuits: out iron-plate @(0,0,n)
+}
+module FeedBridge box (0,0) (2,0) {
+  lift = Literal<file="kw_labpush.west.ent"> @(0,0)
+  port west: in iron-plate @(0,0,w)
+  port east: out iron-plate @(2,0,n)
+}
+boards = ResearchLane @(10,39)
+bridge = FeedBridge @(-60,61)

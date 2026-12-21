@@ -1,0 +1,16 @@
+# Keep gears at the drill's west input. Cross the plate belt by long arm
+# and feed new circuits to its middle input. The existing filtered arm
+# at (30,29) exports all surplus into the shared storage chest.
+[
+  at 100m
+  turn @27,29 transport-belt S
+  gearTail: decon 28,29,29,29
+  when built gearTail
+  drillCircuits: paste kw_pitboards.fkp @0,0 ghosts strict
+  wire @26,31 medium-electric-pole @30,27 medium-electric-pole copper
+]
+# The copper export serves both the new wire press and the eastern bus.
+[
+  when built drillCircuits and done primeCore and research fast-inserter and free fast-inserter >= 1
+  upgrade @30,28 inserter fast-inserter
+]

@@ -625,7 +625,23 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
 # Ship both products while the starter's two output bins and arms are under construction.
 # Collect the western ore junctions while their shared output bin builds.
 on splitPickup repeat 20s when done splitRecipe and ghosts splitter >= 1 and finished @22,53 >= 1 and have splitter < 8 do carry splitter 4 out @22,53
-on tunnelPickup repeat 20s when time < 118m and done tunnelRecipe and finished @22,56 >= 1 and (ghosts underground-belt >= 2 or free underground-belt < 4) do carry underground-belt 6 out @22,56
+# Keep four upstream smelters running on ore alone at the west corner.
+# A 36-coal charge covers 26m40s at 90 kW, even at full duty.
+on circuitCoal repeat 1440s when time >= 100m and have coal >= 340 do [
+  carry coal 36 in @-58,53 --inventory fuel
+  carry coal 36 in @-56,53 --inventory fuel
+  carry coal 36 in @-54,53 --inventory fuel
+  carry coal 36 in @-52,53 --inventory fuel
+]
+# Take finished undergrounds from both presses while the bin is a ghost.
+# The lower belt press still feeds its own tunnel input before exporting.
+on millPickup repeat 15s when time >= 100m and done westTunnels and ghosts underground-belt >= 1 and finished @-72,75 >= 1 and have underground-belt < 48 do carry underground-belt 6 out @-72,75
+on highPickup repeat 15s when time >= 100m and done westBelts and ghosts transport-belt >= 8 and finished @-71,65 >= 4 and have transport-belt < 240 do carry transport-belt 8 out @-71,65
+on lowPickup repeat 20s when time >= 100m and done westBelts and ghosts transport-belt >= 8 and finished @-70,71 >= 6 and have transport-belt < 240 do carry transport-belt 4 out @-70,71
+on starterPickup repeat 15s when time >= 100m and ghosts transport-belt >= 8 and finished @17,65 >= 6 and have transport-belt < 240 do carry transport-belt 8 out @17,65
+# Supply the red circuit bank at the far end of the iron line during construction.
+on boardDrop repeat 120s when time >= 101m and made roboport < 18 and flow advanced-circuit < 0.30/s do carry iron-plate 48 in @10,-32
+on tunnelPickup repeat 20s when done tunnelRecipe and finished @22,56 >= 1 and (ghosts underground-belt >= 2 or free underground-belt < 4) do carry underground-belt 6 out @22,56
 # Take copper from the three reserves at the drill field. Keep the west belt
 # supplying circuits while both wire presses draw from buffered plates.
 [
@@ -4108,7 +4124,6 @@ on pressDispatch repeat 45s when finished @-16,53 >= 1 and ghosts roboport >= 1 
 ]
 [
   when finished @-60,66 >= 1 and made fast-inserter >= 6 and have fast-inserter >= 4
-  upgrade @-63,60 inserter fast-inserter
   upgrade @-62,66 inserter fast-inserter
 ]
 # Recover backed-up output from the last furnaces if their belt or pickup is unfinished.
@@ -4202,13 +4217,40 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
   when done machineFeed and done westQuarry
   wire @-78,49 small-electric-pole @-76,48 small-electric-pole copper
 ]
-# West iron can start feeding both presses before their local boards and cable are built.
+# The western gear shop starts from one delivery. That first craft calls in
+# two more iron pickups and a second gear output. Bridge the coal belt by arm
+# until the underground pair arrives. The two routes can then run together.
 [
-  at 112m
+  at 100m05s
   when done machineFeed
-  carry electronic-circuit 48 in @-74,46
-  carry electronic-circuit 27 in @-70,46
+  lineBasicOff: decon -73,48,-73,48
+  lineFastOff: decon -71,48,-71,48
+  linePress: paste kw_linepress.fkp @0,0 ghosts strict
+  carry iron-plate 12 in @-75,40
+  carry copper-plate 36 in @-70,35
+  at 104m
+  carry iron-plate 12 in @-70,39
+  carry iron-plate 27 in @-74,46
+  at 105m30s
+  carry steel-plate 8 in @4,2
+  at 108m
+  carry steel-plate 16 in @-70,46
 ]
+# Ship machines straight from the assemblers until the shared bin can take
+# them off the short conveyor. Leave the AM1 link to the AM2 maker running.
+[
+  when built lineBasicOff and built lineFastOff and built westBins
+  lineStore: paste kw_linepress_out.fkp @0,0 ghosts strict
+]
+on lineAM2 repeat 25s when done linePress and finished @-70,46 >= 1 and have assembling-machine-2 < 8 do carry assembling-machine-2 6 out @-70,46
+on lineAM1 repeat 35s when done linePress and finished @-74,46 >= 3 and have assembling-machine-1 < 4 do carry assembling-machine-1 4 out @-74,46
+# The western steel row has one slow outlet per furnace. Empty the three
+# remote furnaces while those arms are under construction.
+on lineSteel48 repeat 180s when time >= 104m and time < 145m and finished @-48,48 >= 8 and have steel-plate < 48 do carry steel-plate 20 out @-48,48
+on lineSteel46 repeat 180s when time >= 105m and time < 145m and finished @-46,48 >= 8 and have steel-plate < 48 do carry steel-plate 20 out @-46,48
+on lineSteel42 repeat 180s when time >= 106m and time < 145m and finished @-42,48 >= 8 and have steel-plate < 48 do carry steel-plate 20 out @-42,48
+on lineIron79 repeat 180s when time >= 108m and time < 145m and finished @-79,63 >= 40 and have iron-plate < 80 do carry iron-plate 60 out @-79,63
+on lineIron77 repeat 180s when time >= 108m and time < 145m and finished @-77,63 >= 40 and have iron-plate < 80 do carry iron-plate 60 out @-77,63
 # Two yellow hands feed only five steel furnaces. Fill the row as soon as it stands.
 [
   when built relaySteel and research fast-inserter
@@ -4396,12 +4438,20 @@ on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-t
 on hiveFrame repeat 60s when time >= 97m and have electric-engine-unit >= 4 and flow flying-robot-frame < 0.05/s and (robots construction < 800 or robots logistic < 500) do carry electric-engine-unit 4 in @-19,-2 --slot 3
 # Keep the eastern motor running even if its output chest is still a ghost.
 on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and have electric-engine-unit < 12 do carry electric-engine-unit 4 out @-17,-18
-# The second local iron row now feeds the belt press. Return its old
-# share of the split to the gears, boards and arms serving green science.
+# The first splitter outlet serves gears and red science on x9.
+# Bring its second outlet to the inserter circuit maker on x10.
+# The long arm feeds the plate return over ore while the tunnel is pending.
 [
-  at 103m
-  when built study and built beltMill and built pressCross
-  turn @9,57 transport-belt N
+  at 100m10s
+  labPush: paste kw_labpush.fkp @0,0 ghosts strict
+  at 102m
+  when built study and (built labPush or time >= 105m) and (built pressOre or built beltMill or time >= 106m)
+  turn @10,57 transport-belt N
+]
+[
+  at 108m
+  when done westPort and research fast-inserter and have fast-inserter >= 1
+  upgrade @-63,60 inserter fast-inserter
 ]
 # Use the full furnace by the copper field while the two plate pickup arms
 # are under construction. This first batch supplies 180 wire for 60 boards.
@@ -4470,5 +4520,22 @@ on hivePressIron repeat 120s when time >= 104m and time < 150m and done hatchery
 # output directly while the smelters and workshops need arms.
 on dispatchArms repeat 10s when time < 130m and finished @-8,46 >= 3 and ghosts inserter >= 20 and have inserter < 6 do carry inserter 4 out @-8,46
 on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made roboport < 6 and ghosts roboport >= 1 and have roboport < 1 do carry roboport 2 out @0,2
+# Keep gears at the drill's west input. Cross the plate belt by long arm
+# and feed new circuits to its middle input. The existing filtered arm
+# at (30,29) exports all surplus into the shared storage chest.
+[
+  at 100m
+  turn @27,29 transport-belt S
+  gearTail: decon 28,29,29,29
+  when built gearTail
+  drillCircuits: paste kw_pitboards.fkp @0,0 ghosts strict
+  wire @26,31 medium-electric-pole @30,27 medium-electric-pole copper
+]
+# The copper export serves both the new wire press and the eastern bus.
+[
+  when built drillCircuits and done primeCore and research fast-inserter and free fast-inserter >= 1
+  upgrade @30,28 inserter fast-inserter
+]
+
 )
 end 240m

@@ -1,0 +1,4 @@
+fkp 3 kw_linepress_out
+inst output literal origin -72,48 rot 0
+e output/1 inserter -73,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e output/2 inserter -71,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"assembling-machine-2","type":"item"}}'

@@ -1,0 +1,19 @@
+module PlateBridge box (0,-4) (1,0) {
+  jump = Literal<file="kw_linepress_iron.ent"> @(0,0)
+  port raw: in iron-plate @(0,0,s)
+  port press: out iron-plate @cells (1,-4)
+}
+module CopperPickup box (0,0) (0,1) {
+  tap = Literal<file="kw_linepress_copper.ent"> @(0,0)
+  port raw: in copper-plate @(0,0,n)
+  port south: out copper-plate @(0,1,w)
+}
+module SteelPickup box (0,-1) (0,0) {
+  tap = Literal<file="kw_linepress_steel.ent"> @(0,0)
+  port raw: in steel-plate @(0,0,s)
+  port west: out steel-plate @(0,-1,w)
+}
+iron = PlateBridge @(-75,53)
+copper = CopperPickup @(-59,8)
+steel = SteelPickup @(-43,44)
+wireHand = Literal<file="kw_linepress_wire.ent"> @(-69,37)

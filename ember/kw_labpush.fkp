@@ -1,0 +1,25 @@
+fkp 3 kw_labpush
+inst boards module origin 10,39 rot 0 box 0,0,0,17
+inst boards/line literal origin 10,39 rot 0
+inst bridge module origin -60,61 rot 0 box 0,0,2,0
+inst bridge/lift literal origin -60,61 rot 0
+e boards/line/1 transport-belt 10,39
+e boards/line/2 transport-belt 10,40
+e boards/line/3 transport-belt 10,41
+e boards/line/4 transport-belt 10,42
+e boards/line/5 transport-belt 10,43
+e boards/line/6 transport-belt 10,44
+e boards/line/7 transport-belt 10,45
+e boards/line/8 transport-belt 10,46
+e boards/line/9 transport-belt 10,47
+e boards/line/10 transport-belt 10,48
+e boards/line/11 transport-belt 10,49
+e boards/line/12 transport-belt 10,50
+e boards/line/13 transport-belt 10,51
+e boards/line/14 transport-belt 10,52
+e boards/line/15 transport-belt 10,53
+e boards/line/16 transport-belt 10,54
+e boards/line/17 transport-belt 10,55
+e boards/line/18 transport-belt 10,56
+e bridge/lift/1 long-handed-inserter -60,61 W
+e bridge/lift/2 transport-belt -58,61

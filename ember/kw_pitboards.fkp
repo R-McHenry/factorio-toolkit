@@ -1,0 +1,20 @@
+fkp 3 kw_pitboards
+inst booth module origin 28,25 rot 0 box -1,-1,5,5
+inst booth/arms literal origin 28,25 rot 0
+inst booth/green module origin 28,25 rot 0 box -1,-1,1,1
+inst booth/green/m literal origin 28,25 rot 0
+inst booth/spool module origin 32,25 rot 0 box -1,-1,1,1
+inst booth/spool/m literal origin 32,25 rot 0
+e booth/arms/1 medium-electric-pole 30,27
+e booth/arms/2 inserter 29,27 S
+e booth/arms/3 inserter 31,27 S
+e booth/arms/4 inserter 30,25 E
+e booth/arms/5 long-handed-inserter 28,27
+e booth/arms/6 transport-belt 28,29 E
+e booth/arms/7 transport-belt 29,29 E
+e booth/arms/8 inserter 28,30
+e booth/arms/9 inserter 30,24 E
+e booth/arms/10 inserter 30,26 E
+e booth/arms/11 inserter 32,27 S
+e booth/green/m/m assembling-machine-2 28,25 recipe=electronic-circuit
+e booth/spool/m/m assembling-machine-2 32,25 recipe=copper-cable
