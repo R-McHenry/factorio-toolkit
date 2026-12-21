@@ -12,11 +12,12 @@ import kw_westbelts
 def check():
     cat = Catalog.load()
     # Use the same compiler and canonical wire check as the adjacent workshop.
-    link = kw_westbelts.compile_site(cat, '--build' in sys.argv, 'kw_westcoal')
+    link = kw_westbelts.compile_site(cat, '--build' in sys.argv, 'kw_redpower_coal')
     at = {link.xy(e): e for e in link.entities.values()}
-    assert len(at) == 6
+    assert len(at) == 34
+    at[-64,54] = at[-63,54]
     arm = at[-62,56]
-    assert arm.name == 'fast-inserter' and link.dir(arm) == 4
+    assert arm.name == 'inserter' and link.dir(arm) == 4
     assert dict(arm.attrs)['use_filters'] == 'true'
     assert json.loads(dict(arm.attrs)['filters']) == [dict(index=1, name='coal')]
     starter = read_reading('history90_layout.json').layout
@@ -61,17 +62,19 @@ def check():
     clear(starter,0,0)
     plan = Path('kilnway.plan').read_text()
     for stem,i,j,tail in re.findall(r'^  \w+: paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)$',plan,re.M):
-        if 'on platform' not in tail and stem not in ('kw_westcoal','kw_westtunnel'):
+        if 'on platform' not in tail and stem not in ('kw_redpower_coal','kw_westtunnel'):
             clear(read_layout(stem+'.fkp'),int(i),int(j))
-    mix = read_layout('kw_westmill_blend.fkp')
+    mix = read_layout('kw_westmill_bridge.fkp')
     bank = {mix.xy(e):e for e in mix.entities.values()}
     assert link.dir(at[-63,56]) == 12
     assert all(not link.dir(at[-64,y]) for y in range(53,57))
     assert all(mix.dir(bank[x,52]) == 12 for x in range(-111,-63))
     assert mix.dir(bank[-112,52]) == 8 and bank[-113,53].name == 'splitter'
-    assert all(mix.dir(bank[-113,y]) == 8 for y in (54,55,57,58,59,60,61,62,63,65))
+    assert all(mix.dir(bank[x,54]) == 12 for x in range(-116,-112))
+    assert bank[-117,59].name=='long-handed-inserter' and not mix.dir(bank[-117,59])
+    assert all(mix.dir(bank[-117,y]) == 8 for y in (54,55,56,57,61,62,63,64,65))
     assert mix.dir(bank[-109,54]) == 8 and not mix.dir(bank[-109,66])
-    print('Five belts from starter coal to western fuel. Both iron rows reached. Western tunnel press checked.')
+    print('Split pit coal feeds the west and north. Both iron rows reached. Western tunnel press checked.')
 
 
 if __name__ == '__main__':

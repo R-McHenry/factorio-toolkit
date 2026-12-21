@@ -17,7 +17,7 @@ w 0 copper site/handling/30 site/handling/31
 e site/handling/1 inserter -68,61
 e site/handling/2 inserter -67,61
 e site/handling/3 small-electric-pole -66,61
-e site/handling/4 fast-inserter -65,61 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":60,"first_signal":{"name":"iron-plate","type":"item"}}'
+e site/handling/4 inserter -65,61 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":60,"first_signal":{"name":"iron-plate","type":"item"}}'
 e site/handling/5 transport-belt -68,62 E
 e site/handling/6 transport-belt -67,62 E
 e site/handling/7 transport-belt -66,62 E
@@ -34,14 +34,14 @@ e site/handling/17 transport-belt -68,68 W
 e site/handling/18 transport-belt -69,68 W
 e site/handling/19 transport-belt -70,68 W
 e site/handling/20 transport-belt -71,68 W
-e site/handling/21 fast-inserter -67,67 S
+e site/handling/21 inserter -67,67 S
 e site/handling/22 inserter -71,67 S
 e site/handling/23 inserter -69,65 E
-e site/handling/24 fast-inserter -72,63 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"transport-belt","type":"item"}}'
-e site/handling/25 fast-inserter -66,69
+e site/handling/24 inserter -72,63 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"transport-belt","type":"item"}}'
+e site/handling/25 inserter -66,69
 e site/handling/26 inserter -70,69
 e site/handling/27 inserter -68,71 E
-e site/handling/28 fast-inserter -72,71 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"transport-belt","type":"item"}}'
+e site/handling/28 inserter -72,71 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"transport-belt","type":"item"}}'
 e site/handling/29 small-electric-pole -68,67
 e site/handling/30 small-electric-pole -69,69
 e site/handling/31 small-electric-pole -72,69

@@ -1,0 +1,7 @@
+fkp 3 kw_turbinepair_south
+inst site module origin -13,-6 rot 0 box 0,0,3,0
+inst site/header literal origin -13,-6 rot 0
+e site/header/1 pipe -13,-6
+e site/header/2 pipe -12,-6
+e site/header/3 pipe -11,-6
+e site/header/4 pipe -10,-6

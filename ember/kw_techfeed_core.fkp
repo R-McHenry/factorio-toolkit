@@ -1,0 +1,29 @@
+fkp 3 kw_techfeed_core
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 30,28 W filters='[{"index":1,"name":"copper-plate"}]' use_filters=true
+e parts/2 transport-belt 31,28 E
+e parts/3 transport-belt 32,28 E
+e parts/4 transport-belt 33,28 E
+e parts/5 transport-belt 34,28 E
+e parts/6 transport-belt 35,28 E
+e parts/7 transport-belt 36,28 E
+e parts/8 transport-belt 37,28 E
+e parts/9 transport-belt 38,28 E
+e parts/99 inserter 27,52 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e parts/100 transport-belt 28,52 E
+e parts/101 underground-belt 29,52 E ug=in
+e parts/102 underground-belt 31,52 E ug=out
+e parts/103 transport-belt 32,52 E
+e parts/104 transport-belt 33,52 E
+e parts/105 transport-belt 34,52 E
+e parts/106 transport-belt 35,52 E
+e parts/107 transport-belt 36,47
+e parts/108 transport-belt 36,48
+e parts/109 transport-belt 36,49
+e parts/110 transport-belt 36,50
+e parts/111 transport-belt 36,51
+e parts/112 transport-belt 36,52
+e parts/113 transport-belt 36,46 E
+e parts/114 transport-belt 37,46 E
+e parts/115 transport-belt 38,46 E
+e parts/116 transport-belt 39,46 E

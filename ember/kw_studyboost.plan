@@ -1,7 +1,7 @@
 # Borrow iron and copper from the two eastward belts for the first mine research.
 [
-  at 103m
-  when done grayHandling and built robotBoards
+  at 96m05s
+  when done primeCore and done grayHandling and built robotBoards
   studyBoost: paste kw_studyboost.fkp @0,0 ghosts strict
   wire @37,15 small-electric-pole @37,18 small-electric-pole copper
   wire @41,19 small-electric-pole @39,25 small-electric-pole copper

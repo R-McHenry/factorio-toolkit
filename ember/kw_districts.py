@@ -21,7 +21,7 @@ ZONES={
     'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
     'bulk': 'balanced moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
-    'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
+    'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
     'campus': 'school packSteel batteryLine airframes packRelay facultyFeed facultyPort pairedPacks faculty',
     'brick': 'fireBrick firePress stoneLine',
     'advanced': 'structures violetSupply violet goldSupply gold chipAcid chips processors propellant extraRed extraBlue alloyCopper alloyRoutes alloy productivityBank',
@@ -34,7 +34,7 @@ ZONES={
 }
 # Operations such as replacing two occupied belts have to address exactly
 # their own footprint. Leave those stamps separately addressable in FK.
-INDIVIDUAL=set('steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
+INDIVIDUAL=set('steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midStarter midLandingPad midFoundations midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
 
 @lru_cache(None)
 def layout(name):
@@ -118,6 +118,27 @@ def compile_zones(save=False):
             if t not in INDIVIDUAL:
                 out=place_into(out,l,x,y,prefix=t)
         if out.entities:packs[group]=out
+    # Keep the coal field's trunk, poles and all electrical ties early. Its
+    # five plastic-feed drills go with the boiler field, after western ore.
+    from kw_infill import split_coal
+    early=packs['plantWorks']
+    _,drills=split_coal(layout(stamps['coalPit'][0]))
+    assert stamps['coalPit'][1:]==(0,0)
+    late=packs['plantUtilities']
+    ids={'coalPit/'+k for k in drills.entities}
+    assert ids<=early.entities.keys()
+    moved={k:e for k,e in early.entities.items() if k in ids}
+    assert not any(w.a in moved or w.b in moved for w in early.wires)
+    assert not set(moved)&late.entities.keys()
+    packs['plantWorks']=replace(early,entities={k:e for k,e in early.entities.items() if k not in ids})
+    packs['plantUtilities']=place_into(replace(late,insts={**late.insts,'coalPit':early.insts['coalPit']}),
+                                        drills,0,0,prefix='coalPit')
+    def signature(l,k):
+        e=l.entities[k]
+        return l.xy(e),l.dir(e),e.name,dict(e.attrs)
+    assert all(signature(packs['plantUtilities'],k)==signature(early,k) for k in moved)
+    count['works']-=len(moved)
+    count['utilities']+=len(moved)
     links=defaultdict(list)
     external=[]
     for line in ties:
@@ -142,11 +163,13 @@ def compile_zones(save=False):
 
 # Compile one list per supply group. A cross-district copper wire belongs with
 # the later of its two endpoints, including when a module moves between groups.
+# "made" covers the force's entire history. The starting factory has made
+# 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 WAVES = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 102m', 'plantWorks'),
-    ('Bulk ores and power', 'when (built westMix and built armSpan and made transport-belt >= 1650) or time >= 121m',
+    ('Bulk ores and power', 'when (built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m',
      'coal steelrow mill cuMill shop plantEastIron east2 minePort plantService plantCopper plantUtilities labLine'),
-    ('Full bus and outlying districts', 'when done plantEastIron and ((made roboport >= 10 and made transport-belt >= 3000) or time >= 130m)', '*'),
+    ('Full bus and outlying districts', 'when done plantEastIron and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 130m)', '*'),
 ]
 BEGIN='# Begin district orders'
 END='# End district orders'
@@ -235,6 +258,34 @@ def check_early_power(plan):
         if stem!='kw_armspan' and 'on platform' not in tail:clear(layout(stem),int(i),int(j))
     print('Early power reaches both shops and the bus relay before bulk construction.')
 
+def check_priority():
+    """Exercise the actual FK predicates on either side of each release."""
+    from fk.planner.conditions import Look, parse_cond, holds
+    gates=[]
+    for _,spec,_ in WAVES:
+        tokens=spec.split('when ')[1].replace('(', ' ( ').replace(')', ' ) ').split()
+        gate,n=parse_cond(tokens)
+        assert n==len(tokens)
+        gates.append(gate)
+    start=3574
+    def ready(group,minute,belts=0,ports=0,built=(),east=False):
+        look=Look(tick=minute*3600,
+                  made={'transport-belt':start+belts,'roboport':ports},
+                  built=frozenset(built),done=frozenset(['plantEastIron'] if east else []))
+        return holds(gates[group],look)[0]
+    assert WAVES[0][1].startswith('at 96m') and WAVES[0][2]=='plantWorks'
+    assert not ready(0,101,ports=1)
+    assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and ready(0,102)
+    shops=['westMix','armSpan']
+    assert not ready(1,120,1649,built=shops) and ready(1,120,1650,built=shops)
+    assert not any(ready(1,120,3000,built=[s]) for s in shops)
+    assert ready(1,121)
+    assert not ready(2,129,2999,10,east=True) and not ready(2,129,3000,9,east=True)
+    assert ready(2,129,3000,10,east=True)
+    assert not ready(2,130,3000,10) and ready(2,130,east=True)
+    print('District releases checked at the 90-minute baseline, production thresholds and time limits.')
+
+
 def verify():
     """Expand campaign orders against the reference and verify field ties."""
     compiled=compile_zones('--build' in sys.argv)
@@ -245,6 +296,7 @@ def verify():
     if '--orders' in sys.argv:
         print(block)
         return
+    check_priority()
     check_early_power(current)
     assert block in current, 'Regenerate the district orders with --orders'
     for block in blocks:

@@ -140,7 +140,18 @@ if 'ironShare:' in plan:
 if 'speedBlue:' in plan:
     assert belt_orders() in plan, 'The upgrade orders differ from the tested belt module'
     for stem in workshops:
-        assert plan.count('paste '+stem+'.fkp ')==1, stem
+        if stem == 'kw_prime' and 'primeCore:' in plan:
+            # Preserve the complete workshop check, including every pickup and filter.
+            from collections import Counter
+            def parts(name):
+                l=read_layout(name+'.fkp')
+                return Counter((l.xy(e),e.name,l.dir(e),e.attrs) for e in l.entities.values())
+            split=['kw_techfeed_core','kw_techfeed_prime']
+            assert all(plan.count('paste '+n+'.fkp ')==1 for n in split)
+            assert parts(stem)==parts(split[0])+parts(split[1])
+            assert 'paste kw_prime.fkp ' not in plan
+        else:
+            assert plan.count('paste '+stem+'.fkp ')==1, stem
     print('Construction workshop placement and belt orders OK')
 
 # Each supply line also has to survive adjacent edits and recipe changes.
@@ -159,12 +170,12 @@ if 'kw_ore2.fkp' in plan:
     # Check both loads of the shared oil press against the live recipe costs.
     oil=plan[plan.index('  carry steel-plate 25 in @189,88'):].split('\n]')[0]
     pumps,refineries=oil.split('  changeover: recipe @189,88 assembling-machine-2 oil-refinery')
-    assert 'when have pumpjack >= 7' in pumps
+    assert 'when finished @189,88 >= 5' in pumps
     for orders,recipe,count in ((pumps,'pumpjack',5),(refineries,'oil-refinery',6)):
-        for ing in cat.recipe(recipe)['ingredients']:
-            assert f"carry {ing['name']} {ing['amount']*count} in @189,88" in orders
+        for slot,ing in enumerate(cat.recipe(recipe)['ingredients']):
+            assert f"carry {ing['name']} {ing['amount']*count} in @189,88 --slot {slot}" in orders
     if 'kw_flightpath_refine.fkp' in plan:
-        refill=refineries.split('  when made oil-refinery >= 5')[1]
+        refill=refineries.split('  when made oil-refinery >= 7')[1]
         for slot,ing in enumerate(cat.recipe('oil-refinery')['ingredients']):
             assert f"carry {ing['name']} {ing['amount']*3} in @189,88 --slot {slot}" in refill
     kw_sour.check()

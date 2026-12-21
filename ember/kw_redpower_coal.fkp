@@ -1,0 +1,37 @@
+fkp 3 kw_redpower_coal
+inst west module origin -62,56 rot 0 box -2,-29,0,0
+inst west/tap literal origin -62,56 rot 0
+e west/tap/1 inserter -62,56 E filters='[{"index":1,"name":"coal"}]' use_filters=true
+e west/tap/2 transport-belt -63,56 W
+e west/tap/3 transport-belt -64,56
+e west/tap/4 transport-belt -64,55
+e west/tap/5 splitter -63,54
+e west/tap/6 transport-belt -64,53
+e west/tap/7 transport-belt -63,53
+e west/tap/8 transport-belt -63,52
+e west/tap/9 transport-belt -63,51
+e west/tap/10 transport-belt -63,50
+e west/tap/11 transport-belt -63,49
+e west/tap/12 transport-belt -63,48
+e west/tap/13 transport-belt -63,47
+e west/tap/14 transport-belt -63,46
+e west/tap/15 transport-belt -63,45
+e west/tap/16 transport-belt -63,44
+e west/tap/17 transport-belt -63,43
+e west/tap/18 transport-belt -63,42
+e west/tap/19 transport-belt -63,41
+e west/tap/20 transport-belt -63,40
+e west/tap/21 transport-belt -63,39
+e west/tap/22 transport-belt -63,38
+e west/tap/23 transport-belt -63,37
+e west/tap/24 transport-belt -63,36
+e west/tap/25 transport-belt -63,35
+e west/tap/26 transport-belt -63,34
+e west/tap/27 transport-belt -63,33
+e west/tap/28 transport-belt -63,32
+e west/tap/29 transport-belt -63,31
+e west/tap/30 transport-belt -63,30
+e west/tap/31 transport-belt -63,29
+e west/tap/32 transport-belt -63,28
+e west/tap/33 transport-belt -63,27 E
+e west/tap/34 transport-belt -62,27 E

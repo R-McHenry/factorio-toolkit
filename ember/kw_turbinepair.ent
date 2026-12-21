@@ -1,0 +1,57 @@
+heat-pipe 5,-1
+heat-pipe 4,-1
+heat-pipe 3,-1
+heat-pipe 2,-1
+heat-pipe 1,-1
+heat-pipe 0,-1
+heat-pipe -1,-1
+heat-pipe -2,-1
+heat-pipe -3,-1
+heat-exchanger 0,0 S
+heat-exchanger -3,0 S
+pipe-to-ground 9,-13 E
+pipe-to-ground -1,-13 W
+pipe -2,-13
+pipe -3,-13
+pipe -4,-13
+pipe -5,-13
+pipe -5,-12
+pipe-to-ground -5,-11 N
+pipe-to-ground -5,-1 S
+pipe -5,0
+pipe 0,2
+pipe -1,2
+pipe -2,2
+pipe -3,2
+pipe -4,2
+pipe -5,2
+pipe -6,2
+pipe -7,2
+pipe -8,2
+pipe -9,2
+pipe -9,3
+pipe -9,4
+pipe-to-ground -10,2 E
+pipe-to-ground -13,2 W
+pipe -14,2
+pipe -14,3
+pipe -14,4
+pipe -15,4
+pipe -15,5
+pipe -15,6
+pipe -15,7
+pipe -15,8
+pipe -15,9
+pipe -15,10
+pipe -15,11
+pipe -15,12
+pipe -15,13
+pipe -15,14
+pipe -15,15
+small-electric-pole -11,6
+small-electric-pole -16,4
+small-electric-pole -21,4
+small-electric-pole -17,9
+small-electric-pole -22,9
+small-electric-pole -22,13
+small-electric-pole -17,13

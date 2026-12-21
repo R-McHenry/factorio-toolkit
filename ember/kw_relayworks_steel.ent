@@ -1,5 +1,5 @@
-fast-inserter -75,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
-fast-inserter -74,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+inserter -75,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+inserter -74,61 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
 small-electric-pole -73,61
 transport-belt -74,62 W
 transport-belt -75,62 S

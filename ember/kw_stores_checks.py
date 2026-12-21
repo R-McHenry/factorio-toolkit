@@ -24,6 +24,12 @@ def check():
         manual=tuple(w for w in source.wires if w.colour!='copper')
         expected=replace(source,wires=manual+tuple(wires_of(source,cat)))
         assert signature(actual)==signature(expected),new
+        if old=='kw_sprint_red' and 'paste kw_redpower_bank.fkp ' in plan:
+            from kw_redpower import bank
+            assert 'paste '+new+'.fkp ' not in plan
+            new='kw_redpower_bank'
+            actual=read_layout(new+'.fkp')
+            assert signature(actual)==signature(bank()),new
         count=plan.count('paste '+new+'.fkp ')
         assert count>0,new
         if old=='kw_stocktap':

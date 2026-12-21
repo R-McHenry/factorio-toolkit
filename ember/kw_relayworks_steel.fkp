@@ -15,8 +15,8 @@ w 0 copper site/row/123 site/row/125
 w 0 copper site/row/125 site/row/126
 w 0 copper site/row/125 site/row/127
 w 0 copper site/row/127 site/row/128
-e site/row/1 fast-inserter -75,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
-e site/row/2 fast-inserter -74,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+e site/row/1 inserter -75,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
+e site/row/2 inserter -74,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
 e site/row/3 small-electric-pole -73,61
 e site/row/4 transport-belt -74,62 W
 e site/row/5 transport-belt -75,62 S

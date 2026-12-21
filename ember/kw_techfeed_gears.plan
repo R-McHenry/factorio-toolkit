@@ -1,0 +1,12 @@
+# Feed the inserter gear press and the red iron lane from the backed-up north branch.
+[
+  at 98m
+  when built robotBoards and built study
+  techGears: paste kw_techfeed_gears.fkp @0,0 ghosts strict
+  wire @4,38 medium-electric-pole @8,37 small-electric-pole copper
+  wire @2,24 medium-electric-pole @2,27 small-electric-pole copper
+  when built techGears
+  # Keep one original arm taking iron from the shared lane.
+  turn @3,29 inserter W
+  turn @4,29 inserter W
+]

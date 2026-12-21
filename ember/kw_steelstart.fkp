@@ -1,0 +1,7 @@
+fkp 3 kw_steelstart
+inst pit module origin -17,62 rot 0 box -13,0,0,1
+inst pit/through literal origin -17,62 rot 0
+e pit/through/1 transport-belt -17,63
+e pit/through/2 transport-belt -17,62 W
+e pit/through/3 transport-belt -18,62 W
+e pit/through/4 transport-belt -30,62 W

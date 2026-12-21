@@ -1,0 +1,16 @@
+module TurbineRow box (-7,-1) (2,1) {
+  row = Literal<file="kw_turbinepair.row.ent"> @(0,0)
+  port steam: in steam @(2,0,e)
+}
+
+module TurbinePair box (-25,-13) (9,16) {
+  plant = Literal<file="kw_turbinepair.ent"> @(0,0)
+  north = TurbineRow @(-17,2)
+  middle = TurbineRow @(-18,11)
+  south = TurbineRow @(-18,15)
+  port water: in water @(9,-13,e)
+  port heat: in heat @cells (5,-1)
+  port starterSteam: in steam @cells (-9,4)
+}
+
+site = TurbinePair @(-19,-13)

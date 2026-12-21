@@ -22,7 +22,7 @@ def verify(expansion=False,plan=None):
     elif 'kw_eastcap_trunk.fkp' in plan:
         names[names.index('kw_east')] = 'kw_eastcap_trunk'
         names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
-    names+=re.findall(r'paste (sb_\w+|kw_shopline|kw_sour(?:_six)?|kw_flightpath_sour|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
+    names+=re.findall(r'paste (sb_\w+|kw_flightready_\w+|kw_shopline|kw_sour(?:_six)?|kw_flightpath_sour|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
@@ -279,7 +279,7 @@ def verify(expansion=False,plan=None):
         trace((264,37),(264,182),8)
         trace((264,183),(277,183),4)
         shops=[a['recipe'] for name,n,_,_,a,_ in parts
-               if name.startswith('sb_mid_') and n=='assembling-machine-2']
+               if name.startswith(('sb_mid_', 'kw_flightready_')) and n=='assembling-machine-2']
         # The workshop ribs replace complete recipe groups from the old hall.
         # Check each displaced recipe against the actual installed FK module.
         for group,stem in (('automation','kw_crate_arm'),('fast_inserter','kw_crate_arm'),

@@ -1,0 +1,8 @@
+fkp 3 kw_flightready_pad
+inst parts literal origin 0,0 rot 0
+e parts/22 assembling-machine-2 316,108 recipe=cargo-landing-pad
+e parts/23 storage-chest 319,108
+e parts/24 inserter 318,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+e parts/25 long-handed-inserter 315,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+e parts/26 fast-inserter 316,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+e parts/27 fast-inserter 316,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'

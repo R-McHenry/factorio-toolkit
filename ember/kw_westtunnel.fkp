@@ -5,7 +5,7 @@ inst extension/machine/m literal origin -72,75 rot 0
 inst extension/parts literal origin -72,74 rot 0
 w 0 copper extension/parts/23 extension/parts/24
 e extension/machine/m/m assembling-machine-1 -72,75 recipe=underground-belt
-e extension/parts/1 fast-inserter -64,61 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e extension/parts/1 inserter -64,61 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e extension/parts/2 transport-belt -64,62 S
 e extension/parts/3 transport-belt -64,63 S
 e extension/parts/4 transport-belt -64,64 S
@@ -24,7 +24,7 @@ e extension/parts/16 transport-belt -66,74 W
 e extension/parts/17 transport-belt -67,74 W
 e extension/parts/18 transport-belt -68,74 W
 e extension/parts/19 transport-belt -69,74 W
-e extension/parts/20 fast-inserter -70,74 E
+e extension/parts/20 inserter -70,74 E
 e extension/parts/21 inserter -71,73
 e extension/parts/22 long-handed-inserter -73,73 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"underground-belt","type":"item"}}'
 e extension/parts/23 small-electric-pole -74,72

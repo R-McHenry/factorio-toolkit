@@ -1,0 +1,13 @@
+fkp 3 kw_flightready_starter
+inst parts literal origin 0,0 rot 0
+e parts/11 assembling-machine-2 304,108 recipe=space-platform-foundation
+e parts/12 storage-chest 307,108
+e parts/13 inserter 306,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e parts/14 fast-inserter 304,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e parts/15 long-handed-inserter 303,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e parts/16 assembling-machine-2 310,108 recipe=space-platform-starter-pack
+e parts/17 storage-chest 313,108
+e parts/18 inserter 312,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e parts/19 inserter 308,108 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e parts/20 long-handed-inserter 309,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e parts/21 fast-inserter 310,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'

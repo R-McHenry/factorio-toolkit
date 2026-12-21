@@ -1,0 +1,11 @@
+fkp 3 kw_flightready_silo
+inst parts literal origin 0,0 rot 0
+e parts/28 assembling-machine-2 352,108 recipe=rocket-silo
+e parts/29 storage-chest 349,108
+e parts/30 inserter 350,108 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e parts/31 fast-inserter 354,108 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e parts/32 long-handed-inserter 351,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e parts/33 fast-inserter 352,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e parts/34 fast-inserter 352,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e parts/35 fast-inserter 353,106 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e parts/36 fast-inserter 353,110 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"rocket-silo","type":"item"}}'

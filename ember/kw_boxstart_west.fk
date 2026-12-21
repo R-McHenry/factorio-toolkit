@@ -1,0 +1,7 @@
+module MachineStore box (0,0) (1,3) {
+  parts = Literal<file="kw_boxstart_west.ent"> @(0,0)
+  port machines: in assembling-machine-1, assembling-machine-2 @(1,0,e)
+  port iron: in iron-plate @(1,3,s)
+  port plates: out iron-plate @(0,2,w)
+}
+west = MachineStore @(-74,56)

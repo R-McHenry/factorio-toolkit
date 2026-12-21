@@ -18,13 +18,13 @@ import json
 PORT='kw_westmill_port'
 PITPORT='kw_westmill_relay'
 PIT='kw_westmill_pit'
-BLEND='kw_westmill_blend'
+BLEND='kw_westmill_bridge'
 BANK='kw_westmill_bank'
 BINS='kw_westmill_bins'
 END='kw_westmill_end'
 PORTS=[(-33,34),(-81,47),(-130,54)]
 LINKS={PORT:((-60,56),(-65,56)),PITPORT:((-78,49),(-84,49)),
-       PIT:((-127,54),(-128,61)),BANK:((-76,56),(-78,56)),BINS:((-71,56),(-71,61))}
+       PIT:((-127,54),(-128,61)),BLEND:((-120,49),(-118,55)),BANK:((-76,56),(-78,56)),BINS:((-71,56),(-71,61))}
 ROWS=[(-157,76),(-156,84)]
 OUT=(-60,60)
 
@@ -84,28 +84,10 @@ def build():
 }
 site = IronPit @(0,0)
 ''')
-    # Ore from the centre meets coal from outside at opposing T junctions.
-    p=Parts()
-    p.put('splitter',-116,60,'E')
-    p.col(-115,57,59,'N')
-    p.row(-115,-110,56)
-    p.col(-109,56,56,'N')
-    p.col(-115,60,63)
-    p.row(-115,-110,64)
-    p.col(-109,64,64)
-    p.row(-111,-64,52,'W')
-    p.col(-112,52,52)
-    p.put('splitter',-113,53,'S')
-    p.row(-112,-110,54)
-    p.col(-109,54,54)
-    p.col(-113,54,54)
-    p.under(-113,55,57)
-    p.col(-113,58,62)
-    p.under(-113,63,65)
-    p.row(-113,-110,66)
-    p.col(-109,66,66,'N')
-    for y in (55,65):p.row(-109,-109,y)
-    p.save(BLEND)
+    # The two ore lanes stay on the surface. A long arm carries only the
+    # lower row's coal over the incoming ore, upstream of the splitter.
+    from spine_build import build as compile_module
+    compile_module(BLEND)
     p=Parts()
     for x in (*range(0,29,4),30):
         for y in (-4,-1,1,4):p.pole(x,y)
@@ -161,7 +143,8 @@ def check():
     assert occupied[OUT][1:]==('transport-belt',4)
     assert occupied[-59,60][1:]==('transport-belt',4)
     assert occupied[-61,60][1:]==('transport-belt',0)
-    assert occupied[-64,51]==(FUEL,'splitter',8)
+    assert occupied[-64,54]==(FUEL,'splitter',0)
+    assert occupied[-64,53]==(FUEL,'transport-belt',0)
     assert occupied[-60,56][1]=='small-electric-pole'
     del occupied[OUT]
     relays={PORTS[0]}
@@ -186,7 +169,7 @@ def check():
                 amounts.append(sum(ore[t] for t in veins))
                 seen.update(veins)
             if e.name=='small-electric-pole':poles.add(q)
-            if e.name in ('inserter','electric-mining-drill','roboport'):
+            if e.name in ('inserter','long-handed-inserter','electric-mining-drill','roboport'):
                 use.append((q,l.cells(cat,e)))
             if e.name=='roboport':relay=q
             if e.name=='storage-chest' or s==BINS and e.name=='inserter':
@@ -243,7 +226,14 @@ def check():
     for sign in (-1,1):
         y=60+5*sign
         walk((-115,59 if sign<0 else 60),(-109,y))
-        walk((-112 if sign<0 else -113,54),(-109,y))
+        if sign<0:
+            walk((-112,54),(-109,y))
+        else:
+            walk((-113,54),(-117,57))
+            assert occupied[-117,59] == (BLEND,'long-handed-inserter',0)
+            assert occupied[-117,60] == (PIT,'transport-belt',4)
+            walk((-117,61),(-109,y))
+            assert not any(n == 'underground-belt' for m,n,_ in occupied.values() if m == BLEND)
         assert belts[-109,y-sign][1]==(0 if sign<0 else 8)
         assert belts[-109,y+sign][1]==(8 if sign<0 else 0)
         feed=walk((-109,y),(-77,y))

@@ -98,9 +98,9 @@ def report(series,start=None,end=None):
 # Group the actual orders from each record, including older runs with a
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
-    'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving',
+    'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
     'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
-    'Construction':'portWorks westBuffer bank beltMill primeMetals armWing armSpan plantWorks mill cuMill shop',
+    'Construction':'portWorks westBuffer bank beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
     'Relay inputs':'steamIron redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
@@ -109,7 +109,7 @@ FRONTS={
     'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
     'Explosives':'gray grayHandling studyBoost chargeTools blast blastStore charges chargeEast',
     'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
-    'Flight':'flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
+    'Flight':'flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses midRocketSilo midStarter midLandingPad midFoundations siloStop',
 }
 
 

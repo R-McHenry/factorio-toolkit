@@ -1,0 +1,6 @@
+fkp 3 kw_infill_iron_rest
+inst block literal origin 0,0 rot 0
+e block/2 electric-mining-drill -35,72 W
+e block/3 electric-mining-drill -35,75 W
+e block/4 electric-mining-drill -35,78 W
+e block/6 electric-mining-drill -39,78 E

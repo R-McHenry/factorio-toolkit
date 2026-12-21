@@ -6,7 +6,7 @@ e press/cell/1 assembling-machine-1 -16,53 recipe=roboport
 e press/cell/2 inserter -15,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"roboport","type":"item"}}'
 e press/cell/3 requester-chest -19,53
 e press/cell/4 inserter -18,53 W
-e press/cell/5 inserter -21,55 S
+e press/cell/5 inserter -21,55 S filters='[{"index":1,"name":"steel-plate"}]' use_filters=true
 e press/cell/6 transport-belt -21,54 E
 e press/cell/7 transport-belt -20,54 E
 e press/cell/8 transport-belt -19,54 E
@@ -20,3 +20,4 @@ e press/cell/15 transport-belt -13,54
 e press/cell/16 inserter -14,54 E
 e press/cell/17 small-electric-pole -17,55
 e press/cell/18 small-electric-pole -12,55
+e press/cell/19 inserter -15,60 S

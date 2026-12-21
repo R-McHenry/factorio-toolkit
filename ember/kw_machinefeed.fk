@@ -1,0 +1,17 @@
+import Assembler from "machines.fk"
+
+module MachineFeed<entity> box (-6,-38) (28,13) {
+  cable = Assembler<entity=$entity,recipe=copper-cable> @(2,-11)
+  boards = Assembler<entity=$entity,recipe=electronic-circuit> @(2,-7)
+  gears = Assembler<entity=$entity,recipe=iron-gear-wheel> @(-3,-6)
+  basic = Assembler<entity=$entity,recipe=assembling-machine-1> @(-2,0)
+  upgrade = Assembler<entity=$entity,recipe=assembling-machine-2> @(2,0)
+  feeds = Literal<file="kw_machinefeed.ent"> @(0,0)
+  port copper: in copper-plate @(12,-38,n)
+  port steel: in steel-plate @cells (28,-2)
+  port ironLeft: in iron-plate @(-4,13,s)
+  port ironRight: in iron-plate @(-3,13,s)
+  port machines: out assembling-machine-1, assembling-machine-2 @cells (0,11)
+}
+
+site = MachineFeed<entity=assembling-machine-1> @(-72,46)

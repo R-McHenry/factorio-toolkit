@@ -176,7 +176,8 @@ def orders():
 def check(replay='kw_foundry155'):
     cat=Catalog.load()
     from kw_stores import alias
-    red=alias(RED,Path('kilnway.plan').read_text())
+    plan=Path('kilnway.plan').read_text()
+    red='kw_redpower_bank' if 'paste kw_redpower_bank.fkp' in plan else alias(RED,plan)
     own=(FE,CU,PATH,red,SPOOLS,TRANSFER)
     starter=read_reading('kilnway123.json').layout
     core={q:(e.name,starter.dir(e) or 0) for e in starter.entities.values() for q in starter.cells(cat,e)}
@@ -251,7 +252,12 @@ def check(replay='kw_foundry155'):
     path((30,-33),(31,-33),'copper-plate')
     path((30,-34),(54,-28),'copper-plate')
     path((42,-33),(43,-28),'copper-plate')
-    path((96,54),(39,-30),IRON)
+    if red=='kw_redpower_bank':
+        # The two supply lines meet just behind the eastern pickup.
+        path((96,54),(47,-30),IRON)
+        path((38,-30),(47,-30),IRON)
+    else:
+        path((96,54),(39,-30),IRON)
     path((36,-20),(59,-20),'plastic-bar')
     deliveries=defaultdict(set)
     outputs=set()
@@ -261,6 +267,10 @@ def check(replay='kw_foundry155'):
         dx,dy=STEP[d]
         a=2 if n==LONG else 1
         src,dst=(x+a*dx,y+a*dy),(x-a*dx,y-a*dy)
+        if red=='kw_redpower_bank' and p==(49,-19):
+            assert src==(48,-19) and cell[dst][0]=='storage-chest'
+            assert all(cell[x,-19][:2]==(BELT,4) for x in range(39,49))
+            continue
         if red!=RED and p==(51,-19):
             assert src==(52,-19) and cell[dst][0]=='storage-chest'
             assert all(cell[x,-19][:2]==(BELT,12) for x in range(52,59))
@@ -268,7 +278,7 @@ def check(replay='kw_foundry155'):
         item=items[src] if src in items else cell[src][2]['recipe']
         if red!=RED and dst in ((39,-19),(47,-19),(58,-19)):
             assert item==AC and json.loads(attrs['logistic_condition'])['first_signal']['name']==AC
-            assert cell[dst][:2]==(BELT,12 if dst[0]==58 else 8)
+            assert cell[dst][:2]==(BELT,12 if dst[0]==58 else (4 if red=='kw_redpower_bank' else 8))
             outputs.add(cell[src][3])
         elif cell[dst][0]=='storage-chest':
             assert item==AC and -25<=x-54<25 and -25<=y<25

@@ -1,0 +1,9 @@
+import Assembler from "machines.fk"
+
+module Crates box (-1,-1) (1,2) {
+  press = Assembler<entity=assembling-machine-1,recipe=steel-chest> @(0,0)
+  hands = Literal<file="kw_crates.ent"> @(0,0)
+  port steel: in steel-plate @(0,2,s)
+  port blanks: out steel-chest @(1,2,s)
+}
+shop = Crates @(-23,53)

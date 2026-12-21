@@ -99,6 +99,22 @@ def check():
         plan = Path(name).read_text()
         orders = re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',plan)
         for stem,a,b in [('starter90',0,0),*orders]:
+            # The new bank includes its own version of the old overflow.
+            # kw_redpower checks the merged paths. Still check ore and steam here.
+            if stem == 'kw_redpower_bank':
+                old=stamp('kw_redstock_feed')
+                shared={p for e in old.entities.values() for p in old.cells(cat,e)}
+                assert not (cells-shared).intersection(
+                    p for e in stamp(stem).entities.values() for p in stamp(stem).cells(cat,e))
+                continue
+            if stem in ('kw_infill_red','kw_infill_red_rest'):
+                from kw_infill import split
+                source=next(l for l in split() if l.name==stem)
+                def fingerprint(l):
+                    return {k:(l.xy(e),l.dir(e),e.name,dict(e.attrs)) for k,e in l.entities.items()}
+                assert fingerprint(stamp(stem))==fingerprint(source)
+                assert (int(a),int(b))==(0,0)
+                continue
             if stem in STEMS:
                 assert (int(a),int(b))==(0,0)
                 continue
@@ -107,7 +123,7 @@ def check():
                 for x,y in layout.cells(cat,e):
                     p = x+int(a), y+int(b)
                     assert p not in cells,(name,stem,p)
-        if 'kw_redstock_ore.fkp' in plan:
+        if 'kw_redstock_ore.fkp' in plan or 'kw_infill_red.fkp' in plan:
             assert 'wire @-56,21 small-electric-pole @-53,19 small-electric-pole copper' in plan
         print(name, len(cells), 'clear cells')
     print('Four drill outlets, four iron sources, three steam taps and seven green feeds verified.')

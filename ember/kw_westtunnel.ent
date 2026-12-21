@@ -1,4 +1,4 @@
-fast-inserter 8,-13 N use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
+inserter 8,-13 N use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
 transport-belt 8,-12 S
 transport-belt 8,-11 S
 transport-belt 8,-10 S
@@ -17,7 +17,7 @@ transport-belt 6,0 W
 transport-belt 5,0 W
 transport-belt 4,0 W
 transport-belt 3,0 W
-fast-inserter 2,0 E
+inserter 2,0 E
 inserter 1,-1 N
 long-handed-inserter -1,-1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"underground-belt","type":"item"}}'
 small-electric-pole -2,-2

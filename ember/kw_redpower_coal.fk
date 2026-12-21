@@ -1,0 +1,7 @@
+module PitFuel box (-2,-29) (0,0) {
+  tap = Literal<file="kw_redpower_coal.ent"> @(0,0)
+  port mixed: in coal @(0,0,e)
+  port west: out coal @(-2,-3,n)
+  port copper: out coal @(0,-29,e)
+}
+west = PitFuel @(-62,56)

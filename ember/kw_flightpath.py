@@ -72,51 +72,13 @@ GROUND = '''# Launch services. Existing rows and relays provide power and constr
   when done sulfurDrop and done shore and done midHall
   dockHoses: paste kw_flightpath_hoses.fkp @0,0 ghosts strict
 ]
-# The four feed bins are ordinary steel chests. Construction robots can make
-# these finite deliveries before requester chests become craftable.
-[
-  when built dockBins and done processors
-  carry processing-unit 200 in @359,103
-  carry electric-engine-unit 200 in @359,105
-  carry pipe 100 in @359,108
-]
-[
-  when built dockBins and done structures
-  carry low-density-structure 240 in @359,111
-]
-[
-  # First access to the mixed belt goes to the silo. Reserve smaller bills
-  # separately so that a second silo cannot take the last boards.
-  when built midRocketSilo
-  carry processing-unit 20 in @310,108
-  carry processing-unit 10 in @316,108
-  when made space-platform-foundation >= 40
-  carry space-platform-foundation 40 in @310,108
-  when made space-platform-starter-pack >= 1
-  decon 308,108,308,108
-]
-[
-  when built midSpacePlatform
-  carry processing-unit 15 in @328,108
-  carry electric-engine-unit 24 in @328,108
-  carry electric-engine-unit 30 in @334,108
-]
-[
-  when built midSpacePlatformThruster
-  carry processing-unit 10 in @340,108
-  carry electric-engine-unit 5 in @340,108
-]
-[
-  when built dockBins and made rocket-silo >= 1
-  carry electric-engine-unit 200 in @359,105
-  carry processing-unit 200 in @359,103
-  carry pipe 100 in @359,108
-]
-'''
+''' + Path(__file__).with_name('kw_flightready.plan').read_text()
 
 def integrate(text):
+    from kw_flightready import integrated, OLD, stamps
+    text=text.replace(OLD+'\n',stamps())
     if 'dockBins: paste kw_flightpath_docks.fkp' in text:
-        return text
+        return integrated(text)
     def change(old,new):
         nonlocal text
         if text.count(old)!=1:

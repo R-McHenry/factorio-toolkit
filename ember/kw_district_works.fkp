@@ -124,11 +124,6 @@ e bridge/parts/4 small-electric-pole 66,44
 e bridge/parts/5 small-electric-pole 72,44
 e bridge/parts/6 small-electric-pole 78,44
 e busPort/relay/1 roboport 127,88
-e coalPit/coal/1 electric-mining-drill 42,58 S
-e coalPit/coal/2 electric-mining-drill 45,58 S
-e coalPit/coal/3 electric-mining-drill 48,58 S
-e coalPit/coal/4 electric-mining-drill 51,58 S
-e coalPit/coal/5 electric-mining-drill 54,58 S
 e coalPit/coal/6 transport-belt 42,60 E
 e coalPit/coal/7 transport-belt 43,60 E
 e coalPit/coal/8 transport-belt 44,60 E

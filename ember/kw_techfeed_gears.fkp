@@ -1,0 +1,24 @@
+fkp 3 kw_techfeed_gears
+inst tap module origin 2,27 rot 0 box 0,0,6,12
+inst tap/feed literal origin 2,27 rot 0
+e tap/feed/1 inserter 8,38 E
+e tap/feed/2 inserter 8,39 E
+e tap/feed/3 transport-belt 7,39
+e tap/feed/4 transport-belt 7,38 W
+e tap/feed/5 transport-belt 6,38 W
+e tap/feed/6 transport-belt 5,38
+e tap/feed/7 transport-belt 5,37
+e tap/feed/8 transport-belt 5,36 W
+e tap/feed/9 transport-belt 4,36 W
+e tap/feed/10 transport-belt 3,36
+e tap/feed/11 transport-belt 3,35
+e tap/feed/12 transport-belt 3,34 W
+e tap/feed/13 inserter 3,33 S
+e tap/feed/14 transport-belt 2,34
+e tap/feed/15 transport-belt 2,33
+e tap/feed/16 transport-belt 2,32
+e tap/feed/17 transport-belt 2,31
+e tap/feed/18 transport-belt 2,30
+e tap/feed/19 inserter 2,29 S
+e tap/feed/20 small-electric-pole 2,27
+e tap/feed/21 small-electric-pole 8,37

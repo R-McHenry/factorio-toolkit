@@ -61,7 +61,7 @@ def build():
     # arms reach across our plate belt to pick up only fuel.
     p=Parts()
     for x in (-75,-74):
-        p.put('fast-inserter',x,61,'N'+cap('steel-plate',180))
+        p.put('inserter',x,61,'N'+cap('steel-plate',180))
     p.pole(-73,61)
     p.row(-74,-74,62,'W')
     p.col(-75,62,65)

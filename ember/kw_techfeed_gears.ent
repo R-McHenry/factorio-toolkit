@@ -1,0 +1,21 @@
+inserter 6,11 E
+inserter 6,12 E
+transport-belt 5,12 N
+transport-belt 5,11 W
+transport-belt 4,11 W
+transport-belt 3,11 N
+transport-belt 3,10 N
+transport-belt 3,9 W
+transport-belt 2,9 W
+transport-belt 1,9 N
+transport-belt 1,8 N
+transport-belt 1,7 W
+inserter 1,6 S
+transport-belt 0,7 N
+transport-belt 0,6 N
+transport-belt 0,5 N
+transport-belt 0,4 N
+transport-belt 0,3 N
+inserter 0,2 S
+small-electric-pole 0,0
+small-electric-pole 6,10

@@ -23,6 +23,9 @@ def check(record=None):
     cat = Catalog.load()
     plan = Path('kilnway.plan').read_text()
     fragment = Path('kw_labline.plan').read_text()
+    if 'kw_techfeed_return.fkp' in plan:
+        from kw_techfeed_check import check_site
+        return check_site(record or 'kw_span124',6715,False)
     if 'kw_labline.fkp' not in plan:
         cut = plan.rindex('\n)\nend ')
         plan = plan[:cut]+'\n'+fragment+plan[cut:]

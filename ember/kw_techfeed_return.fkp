@@ -1,0 +1,59 @@
+fkp 3 kw_techfeed_return
+inst green module origin 11,39 rot 0 box 0,0,5,21
+inst green/cell literal origin 11,39 rot 0
+inst red module origin 2,35 rot 0 box 0,0,1,25
+inst red/feed literal origin 2,35 rot 0
+inst supply module origin 88,61 rot 0 box 0,0,3,1
+inst supply/taps literal origin 88,61 rot 0
+e green/cell/1 fast-inserter 12,60 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e green/cell/2 transport-belt 12,59 W
+e green/cell/3 transport-belt 11,59
+e green/cell/4 underground-belt 11,58 ug=in
+e green/cell/5 underground-belt 11,53 ug=out
+e green/cell/6 underground-belt 11,52 ug=in
+e green/cell/7 underground-belt 11,49 ug=out
+e green/cell/8 transport-belt 11,48
+e green/cell/9 transport-belt 11,47
+e green/cell/10 transport-belt 11,46
+e green/cell/11 transport-belt 11,45
+e green/cell/12 transport-belt 11,44
+e green/cell/13 underground-belt 11,43 ug=in
+e green/cell/14 underground-belt 11,39 ug=out
+e green/cell/15 small-electric-pole 12,46
+e green/cell/16 small-electric-pole 12,41
+e green/cell/17 inserter 12,48 W
+e green/cell/18 assembling-machine-1 14,48 recipe=iron-gear-wheel
+e green/cell/19 inserter 14,46 S
+e green/cell/20 assembling-machine-1 14,44 recipe=transport-belt
+e green/cell/21 inserter 12,44 W
+e green/cell/22 inserter 16,44 W
+e red/feed/1 small-electric-pole 3,60
+e red/feed/2 fast-inserter 2,60 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e red/feed/3 underground-belt 2,59 ug=in
+e red/feed/4 underground-belt 2,54 ug=out
+e red/feed/5 transport-belt 2,53
+e red/feed/6 transport-belt 2,52
+e red/feed/7 transport-belt 2,51
+e red/feed/8 transport-belt 2,50
+e red/feed/9 transport-belt 2,49
+e red/feed/10 transport-belt 2,48
+e red/feed/11 transport-belt 2,47
+e red/feed/12 transport-belt 2,46
+e red/feed/13 transport-belt 2,45
+e red/feed/14 transport-belt 2,44
+e red/feed/15 transport-belt 2,43
+e red/feed/16 transport-belt 2,42
+e red/feed/17 transport-belt 2,41
+e red/feed/18 transport-belt 2,40
+e red/feed/19 transport-belt 2,39
+e red/feed/20 transport-belt 2,38
+e red/feed/21 transport-belt 2,37
+e red/feed/22 transport-belt 2,36
+e red/feed/23 transport-belt 2,35
+e supply/taps/1 small-electric-pole 89,61
+e supply/taps/2 fast-inserter 90,61
+e supply/taps/3 fast-inserter 91,61
+e supply/taps/4 transport-belt 91,62 W
+e supply/taps/5 transport-belt 90,62 W
+e supply/taps/6 transport-belt 89,62 W
+e supply/taps/7 transport-belt 88,62

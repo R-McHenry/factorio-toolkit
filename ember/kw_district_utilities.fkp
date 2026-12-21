@@ -1,6 +1,8 @@
 fkp 3 kw_district_utilities
 inst boilerFuel module origin 0,0 rot 0
 inst boilerFuel/parts literal origin 0,0 rot 0
+inst coalPit module origin 0,0 rot 0
+inst coalPit/coal literal origin 96,94 rot 0
 inst ironToChips module origin 0,0 rot 0
 inst ironToChips/parts literal origin 0,0 rot 0
 inst steamOne module origin 0,0 rot 0
@@ -189,6 +191,11 @@ e boilerFuel/parts/150 small-electric-pole 45,39
 e boilerFuel/parts/151 small-electric-pole 62,48
 e boilerFuel/parts/152 small-electric-pole 62,54
 e boilerFuel/parts/153 small-electric-pole 62,57
+e coalPit/coal/1 electric-mining-drill 42,58 S
+e coalPit/coal/2 electric-mining-drill 45,58 S
+e coalPit/coal/3 electric-mining-drill 48,58 S
+e coalPit/coal/4 electric-mining-drill 51,58 S
+e coalPit/coal/5 electric-mining-drill 54,58 S
 e ironToChips/parts/1 long-handed-inserter 96,56 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e ironToChips/parts/2 underground-belt 96,54 ug=in
 e ironToChips/parts/3 underground-belt 96,49 ug=out

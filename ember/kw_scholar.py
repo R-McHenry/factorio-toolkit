@@ -62,11 +62,10 @@ def build():
     p.put('underground-belt',14,35,'E ug=out')
     p.save('kw_scholar_iron')
 
-    # The extra red-chip bank need not go through logistic robots before
-    # serving the laboratories. Retain two of four bins for construction.
+    # After a port reserve, feed the starter laboratories directly.
     p=Parts()
     for x in (39,47):
-        p.put('inserter',x,-18,'N use_filters=true filters=\'[{"index":1,"name":"advanced-circuit"}]\'')
+        p.put('inserter',x,-18,'N use_filters=true filters=\'[{"index":1,"name":"advanced-circuit"}]\'' + " connect_to_logistic_network=true logistic_condition='{\"comparator\":\">\",\"constant\":24,\"first_signal\":{\"name\":\"advanced-circuit\",\"type\":\"item\"}}'")
         p.pole(x+1,-18)
     p.save('kw_scholar_red')
 

@@ -1,0 +1,8 @@
+module GearTap box (0,0) (6,12) {
+  feed = Literal<file="kw_techfeed_gears.ent"> @(0,0)
+  port north: in iron-plate @(6,11,e)
+  port south: in iron-plate @(6,12,e)
+  port inserters: out iron-plate @(1,6,n)
+  port red: out iron-plate @(0,2,n)
+}
+tap = GearTap @(2,27)

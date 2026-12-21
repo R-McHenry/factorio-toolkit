@@ -2,40 +2,25 @@
 from pathlib import Path
 import re
 from fk.api import Catalog,read_layout,read_reading
-from spine_build import Parts
-NAME='kw_westfuel'
+from kw_westbelts import compile_site
+NAME='kw_redpower_coal'
 
 
 def orders():
     return """[
   at 93m
-  # The same requester supplies copper, iron and the new westward stack.
+  # Leave the copper requester on copper. The iron pit supplies the western trunk.
   request @-50,30 requester-chest coal=120
-  westFuel: paste kw_westfuel.fkp @0,0 ghosts strict
-  wire @-57,28 small-electric-pole @-62,29 small-electric-pole copper
+  westFuel: paste kw_redpower_coal.fkp @0,0 ghosts strict
 ]
 [
   when done westFuel and free fast-inserter >= 1
   upgrade @-51,30 inserter fast-inserter
-]
-[
-  when built westFuel and free fast-inserter >= 2
-  upgrade @-60,54 inserter fast-inserter
-  upgrade @-62,27 inserter fast-inserter
 ]"""
 
 
 def build():
-    p=Parts()
-    p.pole(-62,29)
-    for y in (27,28):p.put('inserter',-62,y,'E')
-    p.col(-63,27,50)
-    p.put('splitter',-64,51,'S')
-    p.col(-63,52,52)
-    p.row(-63,-61,53)
-    p.col(-60,53,53)
-    p.put('inserter',-60,54,'N')
-    p.save(NAME)
+    compile_site(Catalog.load(),True,NAME)
 
 
 def check():
@@ -54,14 +39,15 @@ def check():
     assert allcells[-50,30][0]=='requester-chest'
     assert allcells[-51,30]==('inserter',4)
     assert allcells[-57,28][0]==allcells[-60,56][0]=='small-electric-pole'
-    for y in (27,28):
-        assert allcells[-61,y]==('transport-belt',0)
-        assert cells[-62,y]==('inserter',4)
-    assert cells[-60,54]==('inserter',0)
-    assert allcells[-60,55]==('transport-belt',4)
-    assert cells[-64,51]==cells[-63,51]==('splitter',8)
-    assert all(cells[-63,y][1]==8 for y in range(27,53))
-    print('West fuel reserve taps copper requester and drops on the south lane of the iron feed.')
+    assert allcells[-61,56]==allcells[-61,27]==('transport-belt',0)
+    assert cells[-62,56]==('inserter',4)
+    assert cells[-63,56]==('transport-belt',12)
+    assert cells[-64,54]==cells[-63,54]==('splitter',0)
+    assert all(cells[-64,y][1]==0 for y in (53,55,56))
+    assert all(cells[-63,y]==('transport-belt',0) for y in range(28,54))
+    assert cells[-63,27]==cells[-62,27]==('transport-belt',4)
+    assert allcells[-64,52]==('transport-belt',12)
+    print('Pit coal feeds western iron and backs up copper. No coal is pulled off copper.')
 
 
 if __name__=='__main__':

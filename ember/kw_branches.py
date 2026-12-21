@@ -10,14 +10,18 @@ from fk.api import Catalog, read_layout
 from kw_materials import observe
 
 
-def check():
+def check(path='kilnway.plan'):
     cat=Catalog.load()
-    plan=Path('kilnway.plan').read_text()
+    plan=Path(path).read_text()
     _,_,sites,_=observe('kw_gear144')
     site=sites[-1][1]
     starter={(x,y):n for x,y,n in site}
     stems={'kw_ordnance_plant','kw_ordnance_store','kw_ordnance_tools','kw_ordnance_west','kw_ordnance_east','kw_coalspur','kw_twintap','kw_localsteel',
            'kw_stocktap','kw_swarm','kw_coalbox','kw_reserve','kw_reclaim'}
+    through='kw_steelstart.fkp' in plan
+    if through:
+        stems.remove('kw_coalbox')
+        stems.add('kw_steelstart')
     if 'kw_foundryarms_belt.fkp' in plan:
         stems.remove('kw_swarm')
         stems.update(('kw_foundryarms_loader','kw_foundryarms_belt'))
@@ -34,18 +38,28 @@ def check():
     for stem,a,b in placements:
         l=layout(stem)
         for e in l.entities.values():
+            # Open campaigns paste these two components inside the east district.
+            owner=stem
+            if stem=='kw_district_eastiron':
+                component=e.key.split('/',1)[0]
+                owner={'localSteel':'kw_localsteel','backhaul':'kw_iron_return'}.get(component,stem)
             for x,y in l.cells(cat,e):
                 q=x+int(a),y+int(b)
-                if stem in stems:
-                    assert q not in additions,(q,stem)
-                    additions[q]=(stem,e.name,l.dir(e) or 0,dict(e.attrs))
-                    counts[stem]+=1
-                else:occupied[q]=stem
+                if owner in stems:
+                    assert q not in additions,(q,owner)
+                    additions[q]=(owner,e.name,l.dir(e) or 0,dict(e.attrs))
+                    counts[owner]+=1
+                else:occupied[q]=owner
     overlaps=set(occupied)&set(additions)
     assert not overlaps,[(q,occupied[q],additions[q][0]) for q in overlaps]
-    # The pre-retrofit view contains the coal requester and its three arms. Leave all three in place.
-    assert set(additions)&set(starter)=={(-17,62)}
-    assert 'decon -17,62,-17,62' in plan
+    # The older retrofit changes only the chest. The direct belt keeps the east pickup.
+    if through:
+        assert set(additions)&set(starter)=={(-17,62),(-17,63),(-18,62),(-30,62)}
+        assert 'decon -18,62,-17,63' in plan and 'decon -30,62,-30,62' in plan
+        assert 'kw_coalbox.fkp' not in plan
+    else:
+        assert set(additions)&set(starter)=={(-17,62)}
+        assert 'decon -17,62,-17,62' in plan
     assert set(counts)==stems
     assert counts['kw_stocktap']==(3 if merged else 6)
     if merged:assert counts['kw_stores_post']==1
@@ -98,12 +112,20 @@ def check():
     assert occupied[39,61]=='kw_iron_return'
     at((35,69),'transport-belt')
     at((-17,64),'transport-belt')
-    at((-17,62),'iron-chest')
+    if through:
+        at((-17,63),'transport-belt',0)
+        for x in (-17,-18,-30):at((x,62),'transport-belt',12)
+        at((-16,62),'fast-inserter')
+    else:
+        at((-17,62),'iron-chest')
     for q in [(-18,62),(-17,63),(-16,62)]:assert 'inserter' in starter[q]
     at((8,-31),'inserter',8)
     at((8,-32),'storage-chest')
     assert {f['name'] for f in json.loads(additions[8,-31][3]['filters'])}=={'inserter','transport-belt'}
-    assert plan.index('decon 19,60,19,60') < plan.index('backhaul: paste kw_iron_return')
+    if 'kw_district_eastiron.fkp' in plan:
+        assert 'decon 19,60,19,60' in plan and occupied[19,61]=='kw_iron_return'
+    else:
+        assert plan.index('decon 19,60,19,60') < plan.index('backhaul: paste kw_iron_return')
     at((4,-42),'requester-chest')
     for x in (0,8):
         for y in (-39,-45):

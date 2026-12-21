@@ -1,0 +1,172 @@
+fkp 3 kw_machinefeed
+inst site module origin -72,46 rot 0 box -6,-38,28,13
+inst site/basic module origin -74,46 rot 0 box -1,-1,1,1
+inst site/basic/m literal origin -74,46 rot 0
+inst site/boards module origin -70,39 rot 0 box -1,-1,1,1
+inst site/boards/m literal origin -70,39 rot 0
+inst site/cable module origin -70,35 rot 0 box -1,-1,1,1
+inst site/cable/m literal origin -70,35 rot 0
+inst site/feeds literal origin -72,46 rot 0
+inst site/gears module origin -75,40 rot 0 box -1,-1,1,1
+inst site/gears/m literal origin -75,40 rot 0
+inst site/upgrade module origin -70,46 rot 0 box -1,-1,1,1
+inst site/upgrade/m literal origin -70,46 rot 0
+w 0 copper site/feeds/127 site/feeds/128
+w 0 copper site/feeds/129 site/feeds/130
+w 0 copper site/feeds/130 site/feeds/140
+w 0 copper site/feeds/131 site/feeds/132
+w 0 copper site/feeds/131 site/feeds/133
+w 0 copper site/feeds/131 site/feeds/140
+w 0 copper site/feeds/133 site/feeds/134
+w 0 copper site/feeds/134 site/feeds/135
+w 0 copper site/feeds/134 site/feeds/136
+w 0 copper site/feeds/134 site/feeds/141
+w 0 copper site/feeds/137 site/feeds/138
+w 0 copper site/feeds/137 site/feeds/140
+w 0 copper site/feeds/138 site/feeds/139
+e site/basic/m/m assembling-machine-1 -74,46 recipe=assembling-machine-1
+e site/boards/m/m assembling-machine-1 -70,39 recipe=electronic-circuit
+e site/cable/m/m assembling-machine-1 -70,35 recipe=copper-cable
+e site/feeds/1 inserter -60,8
+e site/feeds/2 transport-belt -60,9 S
+e site/feeds/3 transport-belt -60,10 S
+e site/feeds/4 underground-belt -60,11 S ug=in
+e site/feeds/5 underground-belt -60,14 S ug=out
+e site/feeds/6 transport-belt -60,15 S
+e site/feeds/7 long-handed-inserter -62,15 E
+e site/feeds/8 transport-belt -69,15 W
+e site/feeds/9 transport-belt -68,15 W
+e site/feeds/10 transport-belt -67,15 W
+e site/feeds/11 transport-belt -66,15 W
+e site/feeds/12 transport-belt -65,15 W
+e site/feeds/13 transport-belt -64,15 W
+e site/feeds/14 transport-belt -70,15 S
+e site/feeds/15 transport-belt -70,16 S
+e site/feeds/16 transport-belt -70,17 S
+e site/feeds/17 transport-belt -70,18 S
+e site/feeds/18 transport-belt -70,19 S
+e site/feeds/19 transport-belt -70,20 S
+e site/feeds/20 transport-belt -70,21 S
+e site/feeds/21 transport-belt -70,22 S
+e site/feeds/22 transport-belt -70,23 S
+e site/feeds/23 transport-belt -70,24 S
+e site/feeds/24 transport-belt -70,25 S
+e site/feeds/25 transport-belt -70,26 S
+e site/feeds/26 transport-belt -70,27 S
+e site/feeds/27 transport-belt -70,28 S
+e site/feeds/28 transport-belt -70,29 S
+e site/feeds/29 transport-belt -70,30 S
+e site/feeds/30 transport-belt -70,31 S
+e site/feeds/31 transport-belt -70,32 S
+e site/feeds/32 inserter -70,33
+e site/feeds/33 inserter -70,37
+e site/feeds/34 inserter -69,41
+e site/feeds/35 transport-belt -73,42 W
+e site/feeds/36 transport-belt -72,42 W
+e site/feeds/37 transport-belt -71,42 W
+e site/feeds/38 transport-belt -70,42 W
+e site/feeds/39 transport-belt -69,42 W
+e site/feeds/40 inserter -76,59 S
+e site/feeds/41 inserter -75,59 S
+e site/feeds/42 transport-belt -76,58 E
+e site/feeds/43 transport-belt -75,55
+e site/feeds/44 transport-belt -75,56
+e site/feeds/45 transport-belt -75,57
+e site/feeds/46 transport-belt -75,58
+e site/feeds/47 underground-belt -75,54 ug=in
+e site/feeds/48 underground-belt -75,50 ug=out
+e site/feeds/49 transport-belt -76,49 W
+e site/feeds/50 transport-belt -75,49 W
+e site/feeds/51 transport-belt -77,49
+e site/feeds/52 transport-belt -77,48 W
+e site/feeds/53 transport-belt -78,39
+e site/feeds/54 transport-belt -78,40
+e site/feeds/55 transport-belt -78,41
+e site/feeds/56 transport-belt -78,42
+e site/feeds/57 transport-belt -78,43
+e site/feeds/58 transport-belt -78,44
+e site/feeds/59 transport-belt -78,45
+e site/feeds/60 transport-belt -78,46
+e site/feeds/61 transport-belt -78,47
+e site/feeds/62 transport-belt -78,48
+e site/feeds/63 transport-belt -78,38 E
+e site/feeds/64 transport-belt -77,38 E
+e site/feeds/65 transport-belt -76,38 E
+e site/feeds/66 transport-belt -75,38 E
+e site/feeds/67 transport-belt -74,38 E
+e site/feeds/68 transport-belt -73,38 S
+e site/feeds/69 transport-belt -73,39 S
+e site/feeds/70 inserter -72,39 W
+e site/feeds/71 inserter -77,40 W
+e site/feeds/72 inserter -75,42
+e site/feeds/73 transport-belt -75,43 E
+e site/feeds/74 transport-belt -74,43 E
+e site/feeds/75 transport-belt -73,43 E
+e site/feeds/76 transport-belt -72,43 E
+e site/feeds/77 transport-belt -71,43 E
+e site/feeds/78 transport-belt -70,43 E
+e site/feeds/79 transport-belt -69,43 E
+e site/feeds/80 inserter -75,44
+e site/feeds/81 inserter -69,44
+e site/feeds/82 long-handed-inserter -73,44
+e site/feeds/83 long-handed-inserter -71,44
+e site/feeds/84 inserter -75,48 S
+e site/feeds/85 inserter -72,46 W
+e site/feeds/86 inserter -44,44 S
+e site/feeds/87 transport-belt -51,43 W
+e site/feeds/88 transport-belt -50,43 W
+e site/feeds/89 transport-belt -49,43 W
+e site/feeds/90 transport-belt -48,43 W
+e site/feeds/91 transport-belt -47,43 W
+e site/feeds/92 transport-belt -46,43 W
+e site/feeds/93 transport-belt -45,43 W
+e site/feeds/94 transport-belt -44,43 W
+e site/feeds/95 long-handed-inserter -53,43 E
+e site/feeds/96 transport-belt -60,43 W
+e site/feeds/97 transport-belt -59,43 W
+e site/feeds/98 transport-belt -58,43 W
+e site/feeds/99 transport-belt -57,43 W
+e site/feeds/100 transport-belt -56,43 W
+e site/feeds/101 transport-belt -55,43 W
+e site/feeds/102 long-handed-inserter -62,43 E
+e site/feeds/103 transport-belt -66,43 W
+e site/feeds/104 transport-belt -65,43 W
+e site/feeds/105 transport-belt -64,43 W
+e site/feeds/106 transport-belt -67,43 S
+e site/feeds/107 transport-belt -67,44 S
+e site/feeds/108 transport-belt -67,45 S
+e site/feeds/109 transport-belt -67,46 S
+e site/feeds/110 transport-belt -67,47 S
+e site/feeds/111 transport-belt -67,48 S
+e site/feeds/112 transport-belt -69,49 W
+e site/feeds/113 transport-belt -68,49 W
+e site/feeds/114 transport-belt -67,49 W
+e site/feeds/115 inserter -69,48 S
+e site/feeds/116 inserter -73,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e site/feeds/117 inserter -71,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e site/feeds/118 transport-belt -73,49 E
+e site/feeds/119 transport-belt -71,49 W
+e site/feeds/120 transport-belt -72,49 S
+e site/feeds/121 transport-belt -72,50 S
+e site/feeds/122 transport-belt -72,51 S
+e site/feeds/123 long-handed-inserter -72,53
+e site/feeds/124 transport-belt -72,55 S
+e site/feeds/125 transport-belt -72,56 S
+e site/feeds/126 inserter -72,57
+e site/feeds/127 small-electric-pole -61,8
+e site/feeds/128 small-electric-pole -62,14
+e site/feeds/129 small-electric-pole -68,33
+e site/feeds/130 small-electric-pole -68,37
+e site/feeds/131 small-electric-pole -72,41
+e site/feeds/132 small-electric-pole -76,42
+e site/feeds/133 small-electric-pole -72,44
+e site/feeds/134 small-electric-pole -72,48
+e site/feeds/135 small-electric-pole -68,48
+e site/feeds/136 small-electric-pole -74,53
+e site/feeds/137 small-electric-pole -62,44
+e site/feeds/138 small-electric-pole -57,44
+e site/feeds/139 small-electric-pole -52,44
+e site/feeds/140 small-electric-pole -68,42
+e site/feeds/141 small-electric-pole -76,48
+e site/gears/m/m assembling-machine-1 -75,40 recipe=iron-gear-wheel
+e site/upgrade/m/m assembling-machine-1 -70,46 recipe=assembling-machine-2

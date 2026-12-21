@@ -113,7 +113,7 @@ def variant(source):
         put(I,-10,3,12)
     elif source=='kw_westmill_bins':
         for y in (58,62):
-            put(C,-72,y,0,{'bar':'12' if y==62 else '2'})
+            put(C,-72,y,0,{'bar':'12'})
             belt(-69,y,12)
             belt(-70,y,12)
             put(I,-71,y,4)
@@ -214,7 +214,12 @@ def check(plan=None):
         collect(read_layout(stem+'.fkp'),new,int(i),int(j))
     other=set(new)
     changed=set()
+    has_bank=any(stem=="kw_redpower_bank" for stem,*_ in stamps)
     for k,v in NEW.items():
+        if k=="kw_sprint_red" and has_bank:
+            # kw_redpower checks the replacement assembly and both return paths.
+            assert "paste "+v+".fkp " not in plan
+            continue
         before=read_layout(k+'.fkp')
         after=read_layout(v+'.fkp')
         dx,dy=(87,-8) if k=='kw_stocktap' else (0,0)
@@ -290,6 +295,10 @@ def check(plan=None):
     follow((58,-19),(50,-19))
     follow((185,49),(183,49))
     for x,y,d in ((39,-19,8),(47,-19,8),(147,80,12),(147,88,12),(147,94,12)):
+        if has_bank and y==-19:
+            assert new[x,y][:2]==(B,4) and new[x,y+1][:2]==(I,0)
+            assert json.loads(new[x,y+1][2]['logistic_condition'])['constant']==24
+            continue
         assert new[x,y][:2]==(B,d)
         i,j=STEP[d]
         assert new[x+i,y+j][:2]==(I,(d+8)%16)

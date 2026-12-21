@@ -1,0 +1,4 @@
+  midRocketSilo: paste kw_flightready_silo.fkp @0,0 ghosts strict
+  midStarter: paste kw_flightready_starter.fkp @0,0 ghosts strict
+  midLandingPad: paste kw_flightready_pad.fkp @0,0 ghosts strict
+  midFoundations: paste kw_flightready_foundations.fkp @0,0 ghosts strict

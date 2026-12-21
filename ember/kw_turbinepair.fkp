@@ -1,0 +1,78 @@
+fkp 3 kw_turbinepair
+inst site module origin -19,-13 rot 0 box -25,-13,9,16
+inst site/middle module origin -37,-2 rot 0 box -7,-1,2,1
+inst site/middle/row literal origin -37,-2 rot 0
+inst site/north module origin -36,-11 rot 0 box -7,-1,2,1
+inst site/north/row literal origin -36,-11 rot 0
+inst site/plant literal origin -19,-13 rot 0
+inst site/south module origin -37,2 rot 0 box -7,-1,2,1
+inst site/south/row literal origin -37,2 rot 0
+w 0 copper site/plant/51 site/plant/52
+w 0 copper site/plant/52 site/plant/53
+w 0 copper site/plant/52 site/plant/54
+w 0 copper site/plant/54 site/plant/55
+w 0 copper site/plant/54 site/plant/57
+w 0 copper site/plant/55 site/plant/56
+e site/middle/row/1 steam-turbine -37,-2 E
+e site/middle/row/2 steam-turbine -42,-2 E
+e site/north/row/1 steam-turbine -36,-11 E
+e site/north/row/2 steam-turbine -41,-11 E
+e site/plant/1 heat-pipe -14,-14
+e site/plant/2 heat-pipe -15,-14
+e site/plant/3 heat-pipe -16,-14
+e site/plant/4 heat-pipe -17,-14
+e site/plant/5 heat-pipe -18,-14
+e site/plant/6 heat-pipe -19,-14
+e site/plant/7 heat-pipe -20,-14
+e site/plant/8 heat-pipe -21,-14
+e site/plant/9 heat-pipe -22,-14
+e site/plant/10 heat-exchanger -19,-13 S
+e site/plant/11 heat-exchanger -22,-13 S
+e site/plant/12 pipe-to-ground -10,-26 E
+e site/plant/13 pipe-to-ground -20,-26 W
+e site/plant/14 pipe -21,-26
+e site/plant/15 pipe -22,-26
+e site/plant/16 pipe -23,-26
+e site/plant/17 pipe -24,-26
+e site/plant/18 pipe -24,-25
+e site/plant/19 pipe-to-ground -24,-24
+e site/plant/20 pipe-to-ground -24,-14 S
+e site/plant/21 pipe -24,-13
+e site/plant/22 pipe -19,-11
+e site/plant/23 pipe -20,-11
+e site/plant/24 pipe -21,-11
+e site/plant/25 pipe -22,-11
+e site/plant/26 pipe -23,-11
+e site/plant/27 pipe -24,-11
+e site/plant/28 pipe -25,-11
+e site/plant/29 pipe -26,-11
+e site/plant/30 pipe -27,-11
+e site/plant/31 pipe -28,-11
+e site/plant/32 pipe -28,-10
+e site/plant/33 pipe -28,-9
+e site/plant/34 pipe-to-ground -29,-11 E
+e site/plant/35 pipe-to-ground -32,-11 W
+e site/plant/36 pipe -33,-11
+e site/plant/37 pipe -33,-10
+e site/plant/38 pipe -33,-9
+e site/plant/39 pipe -34,-9
+e site/plant/40 pipe -34,-8
+e site/plant/41 pipe -34,-7
+e site/plant/42 pipe -34,-6
+e site/plant/43 pipe -34,-5
+e site/plant/44 pipe -34,-4
+e site/plant/45 pipe -34,-3
+e site/plant/46 pipe -34,-2
+e site/plant/47 pipe -34,-1
+e site/plant/48 pipe -34,0
+e site/plant/49 pipe -34,1
+e site/plant/50 pipe -34,2
+e site/plant/51 small-electric-pole -30,-7
+e site/plant/52 small-electric-pole -35,-9
+e site/plant/53 small-electric-pole -40,-9
+e site/plant/54 small-electric-pole -36,-4
+e site/plant/55 small-electric-pole -41,-4
+e site/plant/56 small-electric-pole -41,0
+e site/plant/57 small-electric-pole -36,0
+e site/south/row/1 steam-turbine -37,2 E
+e site/south/row/2 steam-turbine -42,2 E

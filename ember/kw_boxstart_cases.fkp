@@ -1,0 +1,8 @@
+fkp 3 kw_boxstart_cases
+inst shop module origin -23,53 rot 0 box -1,-1,1,2
+inst shop/hands literal origin -23,53 rot 0
+inst shop/press module origin -23,53 rot 0 box -1,-1,1,1
+inst shop/press/m literal origin -23,53 rot 0
+e shop/hands/1 inserter -23,55 S connect_to_logistic_network=true filters='[{"index":1,"name":"steel-plate"}]' logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"steel-chest","type":"item"}}' use_filters=true
+e shop/hands/2 inserter -22,55
+e shop/press/m/m assembling-machine-1 -23,53 recipe=steel-chest

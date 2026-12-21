@@ -1,0 +1,7 @@
+module FuelTurn box (-13,0) (0,1) {
+  through = Literal<file="kw_steelstart.ent"> @(0,0)
+  port supply: in coal @(0,1,s)
+  port eastArm: out coal @(0,0,e)
+  port west: out coal @(-13,0,w)
+}
+pit = FuelTurn @(-17,62)

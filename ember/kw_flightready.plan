@@ -1,0 +1,47 @@
+# Each steel chest takes one material. End the mixed belt under the silo arm
+# until it takes both batches. The other machines get their own deliveries.
+[
+  when done dockBins and done midRocketSilo
+  siloStop: decon 350,104,350,104
+  when built siloStop and built midRocketSilo and research rocket-silo
+  carry processing-unit 200 in @359,103
+  carry electric-engine-unit 200 in @359,105
+  carry pipe 100 in @359,108
+]
+[
+  when done dockBins and research low-density-structure
+  carry low-density-structure 240 in @359,111
+]
+# The starter has a local foundation press and can draw from either remote press.
+[
+  when built midStarter and research rocket-silo
+  carry processing-unit 20 in @310,108
+  when made space-platform-foundation >= 60
+  carry space-platform-foundation 60 in @310,108
+  when made space-platform-starter-pack >= 1
+  decon 308,108,308,108
+]
+[
+  when built midLandingPad and research rocket-silo
+  carry processing-unit 10 in @316,108
+]
+[
+  when built midSpacePlatform and research space-platform
+  carry processing-unit 15 in @328,108
+  carry electric-engine-unit 24 in @328,108
+  carry electric-engine-unit 30 in @334,108
+  carry processing-unit 20 in @322,108
+]
+[
+  when built midSpacePlatformThruster and research space-platform-thruster
+  carry processing-unit 10 in @340,108
+  carry electric-engine-unit 5 in @340,108
+]
+[
+  when made rocket-silo >= 1 and done dockBins
+  carry electric-engine-unit 200 in @359,105
+  carry processing-unit 200 in @359,103
+  carry pipe 100 in @359,108
+  when made rocket-silo >= 2
+  paste transport-belt @350,104 W
+]
