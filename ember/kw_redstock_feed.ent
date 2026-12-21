@@ -1,0 +1,9 @@
+transport-belt 0,0 N
+transport-belt 0,-1 E
+underground-belt 1,-1 E ug=in
+underground-belt 6,-1 E ug=out
+underground-belt 7,-1 E ug=in
+underground-belt 12,-1 E ug=out
+underground-belt 13,-1 E ug=in
+underground-belt 18,-1 E ug=out
+transport-belt 19,-1 S

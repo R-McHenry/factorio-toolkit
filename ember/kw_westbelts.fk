@@ -1,0 +1,19 @@
+import Assembler from "machines.fk"
+
+module BeltPair<entity> box (-1,-1) (5,1) {
+  press = Assembler<entity=$entity,recipe=transport-belt> @(0,0)
+  gears = Assembler<entity=$entity,recipe=iron-gear-wheel> @(4,0)
+}
+
+module WestBelts<entity> box (-4,0) (3,11) {
+  rowNorth = BeltPair<entity=$entity> @(-3,4)
+  rowSouth = BeltPair<entity=$entity> @(-2,10)
+  handling = Literal<file="kw_westbelts.ent"> @(0,0)
+  port ironLeft: in iron-plate @(0,0,n)
+  port ironRight: in iron-plate @(1,0,n)
+  port ironSurplus: in iron-plate @(3,0,n)
+  port beltsNorth: out transport-belt @cells (-4,2)
+  port beltsWest: out transport-belt @(-4,10,w)
+}
+
+site = WestBelts<entity=assembling-machine-1> @(-68,61)

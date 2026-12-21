@@ -1,0 +1,6 @@
+module RedStockIron box (0,-9) (27,0) {
+  line = Literal<file="kw_redstock_iron.ent"> @(0,0)
+  port steam: in iron-plate @(0,0,w)
+  port circuits: out iron-plate @(27,-5,s)
+}
+overflow = RedStockIron @(-33,-26)

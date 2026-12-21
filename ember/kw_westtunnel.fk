@@ -1,0 +1,10 @@
+import Assembler from "machines.fk"
+
+module WestTunnels<entity> box (-2,-13) (8,2) {
+  machine = Assembler<entity=$entity,recipe=underground-belt> @(0,1)
+  parts = Literal<file="kw_westtunnel.ent"> @(0,0)
+  port belts: in transport-belt @(1,-1,n)
+  port iron: in iron-plate @(8,-13,n)
+  port tunnels: out underground-belt @cells (-1,-1)
+}
+extension = WestTunnels<entity=assembling-machine-1> @(-72,74)

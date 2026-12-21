@@ -1,0 +1,25 @@
+fkp 3 kw_polefeed
+inst spool module origin 3,-10 rot 0 box -16,-17,1,3
+inst spool/feed literal origin 3,-10 rot 0
+e spool/feed/1 inserter -13,-27 filters='[{"index":1,"name":"copper-plate"}]' use_filters=true
+e spool/feed/2 transport-belt -13,-26 E
+e spool/feed/3 transport-belt -12,-26 S
+e spool/feed/4 transport-belt -12,-25 E
+e spool/feed/5 underground-belt -11,-25 E ug=in
+e spool/feed/6 underground-belt -6,-25 E ug=out
+e spool/feed/7 transport-belt -5,-25 E
+e spool/feed/8 transport-belt -4,-25 S
+e spool/feed/9 underground-belt -4,-24 S ug=in
+e spool/feed/10 underground-belt -4,-20 S ug=out
+e spool/feed/11 underground-belt -4,-19 S ug=in
+e spool/feed/12 underground-belt -4,-15 S ug=out
+e spool/feed/13 underground-belt -4,-14 S ug=in
+e spool/feed/14 underground-belt -4,-10 S ug=out
+e spool/feed/15 transport-belt -4,-9 E
+e spool/feed/16 transport-belt -3,-9 E
+e spool/feed/17 transport-belt -2,-9 E
+e spool/feed/18 transport-belt -1,-9 E
+e spool/feed/19 transport-belt 0,-9 E
+e spool/feed/20 inserter 1,-9 W
+e spool/feed/21 assembling-machine-1 3,-10 recipe=copper-cable
+e spool/feed/22 long-handed-inserter 3,-7

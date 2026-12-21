@@ -99,14 +99,15 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving',
-    'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel',
-    'Construction':'portWorks westBuffer bank primeMetals armWing plantWorks mill cuMill shop',
+    'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
+    'Construction':'portWorks westBuffer bank beltMill primeMetals armWing armSpan plantWorks mill cuMill shop',
+    'Relay inputs':'steamIron redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
-    'Reinvestment':'starter study caseShop longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
+    'Reinvestment':'starter study caseShop caseFeed poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
     'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
-    'Explosives':'gray grayHandling chargeTools blast blastStore charges chargeEast',
+    'Explosives':'gray grayHandling studyBoost chargeTools blast blastStore charges chargeEast',
     'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
     'Flight':'flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
 }
@@ -220,7 +221,7 @@ def starter(stem,end=None):
     from collections import Counter
     checks=0
     incidents=[]
-    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel portWorks armWing'.split()
+    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel westBelts portWorks armWing armSpan redOre redOverflow redSpur studyBoost'.split()
     stamps={}
     for line in record(stem,'.jsonl').open('rb'):
         if b'"view"' not in line and b'"action"' not in line:continue

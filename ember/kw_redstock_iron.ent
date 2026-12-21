@@ -1,0 +1,29 @@
+transport-belt 0,0 N
+underground-belt 0,-1 N ug=in
+underground-belt 0,-6 N ug=out
+transport-belt 0,-7 E
+transport-belt 1,-7 E
+transport-belt 2,-7 E
+transport-belt 3,-7 E
+transport-belt 4,-7 N
+transport-belt 4,-8 N
+transport-belt 4,-9 E
+transport-belt 5,-9 E
+transport-belt 6,-9 E
+transport-belt 7,-9 E
+transport-belt 8,-9 E
+transport-belt 9,-9 E
+transport-belt 10,-9 E
+transport-belt 11,-9 E
+transport-belt 12,-9 E
+underground-belt 13,-9 E ug=in
+underground-belt 18,-9 E ug=out
+transport-belt 19,-9 E
+transport-belt 20,-9 E
+underground-belt 21,-9 E ug=in
+underground-belt 26,-9 E ug=out
+transport-belt 27,-9 S
+transport-belt 27,-8 S
+transport-belt 27,-7 S
+transport-belt 27,-6 S
+transport-belt 27,-5 S

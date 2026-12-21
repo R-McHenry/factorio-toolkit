@@ -8,15 +8,15 @@ Edit [kilnway-open.plan](kilnway-open.plan) from **steady50_ninety**. The plan o
 
 The spider scouts while the starter takes over construction supply. The first recovered port goes to (54,0) to connect the red-circuit pickup. The first two new ports connect the western mining district. Its 20 drill sites feed 32 iron furnaces. A local branch supplies 12 steel furnaces. A separate eight-pair mill supplies the starter steel lane. The [port workshop](kw_portworks.fk) taps it ahead of two furnaces that keep supplying the mall. Preserve the working inserter press until both the replacement press and its circuit supply are built.
 
-The [district compiler](kw_districts.py) handles 18,643 placements across 171 FK modules. Sixteen district files contain 144 modules. The other 27 retain their own completion signals. The [atlas](Kilnway-atlas.html) has an **Early supply only** filter and close views of the port press, western iron and inserter wing.
+The [district compiler](kw_districts.py) handles 18,643 placements across 171 FK modules. Sixteen district files contain 142 modules. The other 29 retain their own completion signals. The [atlas](Kilnway-atlas.html) has an **Early supply only** filter and close views of the port press, western iron and inserter wing.
 
 | Parallel order | Release in the continuous plan |
 |---|---|
-| Western supply | Order both western ports after the red pickup connects. Order the mine and fuel mix from 94m. Release both furnace banks once the starter replacements stand. |
-| Inserter wing | At 96m start both plate feeds. Add the six-machine wing on fast inserter research. |
-| Construction district | From 96m, release on west quarry coverage or two new ports. Release by 102m even if one is held up. |
-| Bulk ore, power and lab feed | After the western mixed feed is built and five ports have been made, or by 111m |
-| Remaining bus, science, oil, nuclear and flight hardware | After the bulk order, on ten ports made or by 114m |
+| Western supply | Order both western ports after the red pickup connects. Order the mine and fuel mix from 94m. Open both furnace banks, the belt workshop and the underground press. Tap the starter coal lane directly with a filtered fast arm. |
+| Inserter wing | Start both plate feeds at 96m. Add the six-machine wing on fast inserter research. Four poles tie it to the bus port. |
+| Construction district | From 96m, release on west quarry coverage or two new ports, by 102m. Keep the eastern coal pit with its shop power line. Leave the long steel row for the next order. |
+| Bulk ore, power and lab feed | After the west feed and arm wing power span are built and 1,650 belts are made, or by 121m |
+| Remaining bus, science, oil, nuclear and flight hardware | After the bulk order, on ten ports and 3,000 belts made, or by 130m |
 
 The clocks cap the lead given to construction supply. The early district can still be building when the next one starts. Uranium extraction, attacks, the perimeter and orbital orders have their own prerequisites.
 
@@ -40,6 +40,11 @@ Work from C:/fk/ember with PYTHONPATH=C:/fk. The Python builders create FK sourc
 ```powershell
 python -B -m fk sim play kilnway-open.plan --check
 python -B kw_districts.py
+python -B kw_westcoal.py
+python -B kw_westbelts.py
+python -B kw_polefeed.py
+python -B kw_casefeed.py
+python -B kw_redstock.py
 python -B kw_lakeside.py
 python -B kw_flightstores.py
 python -B kw_cargo.py
@@ -61,8 +66,10 @@ python -B kw_atlas12.py
 The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science, steel, ship stores, nuclear station and orbital flight. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first two commands compare 20 minutes from the same start. The third starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
 
 ```powershell
-python -B kw_acceptance.py kw_supplyfirst110 kw_link110 --end 110
-python -B kw_window.py kw_supplyfirst110 kw_link110 --start 90 --end 110 --fronts
+python -B kw_acceptance.py kw_harvest118 kw_encore118 --end 118
+python -B kw_acceptance.py kw_fuel112 --end 112
+python -B kw_window.py kw_harvest118 kw_encore118 --start 90 --end 118 --fronts
+python -B kw_window.py kw_fuel112 --end 112 --fronts
 python -B kw_window.py --play kw_check_defense --end 108 --workshops
 ```
 

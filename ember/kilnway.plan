@@ -80,6 +80,8 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
   wire @-21,57 medium-electric-pole @-25,64 medium-electric-pole copper
   decon -24,60,-24,60
   copper: paste forge2cu.fkp @0,0 ghosts
+  redOre: paste kw_redstock_ore.fkp @0,0 ghosts strict
+  wire @-56,21 small-electric-pole @-53,19 small-electric-pole copper
   at 92m30s
   request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   wire @-19,-7 small-electric-pole @-15,-12 medium-electric-pole copper
@@ -393,6 +395,10 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   upgrade @-20,59 stone-furnace steel-furnace
   upgrade @-18,59 stone-furnace steel-furnace
   upgrade @-24,59 stone-furnace steel-furnace
+  upgrade @1,66 stone-furnace steel-furnace
+  upgrade @3,66 stone-furnace steel-furnace
+  upgrade @5,66 stone-furnace steel-furnace
+  upgrade @7,66 stone-furnace steel-furnace
 ]
 [
   at 103m
@@ -475,7 +481,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   auto: paste kw_shopfeed.fkp @0,0 ghosts strict
   pressLinks: paste kw_presslinks.fkp @0,0 ghosts strict
   when built auto
-  request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
+  request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12 steel-chest=2
 ]
 [
   at 96m
@@ -485,9 +491,6 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   at 96m20s
   # A regular pickup leaves the remaining iron to the yellow belt press.
   crossFeed: paste kw_crossfeed.fkp @0,0 ghosts strict
-  at 97m05s
-  beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
-  wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
   at 99m45s
   game --file deltastats.lua
   read -60,-38,78,90
@@ -566,7 +569,7 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
 [
   at 101m
   # The northern shop shares a single requester across the furnace and storage benches.
-  request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
+  request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12 steel-chest=2
   carry steel-plate 12 in @-4,-4
   carry stone-brick 20 in @-4,-4
   at 104m
@@ -1365,14 +1368,10 @@ on southIron7 repeat 240s when time >= 118m and time < 145m and finished @7,72 >
   game --file sb_flow.lua
   at 110m
   game --file deltastats.lua
-  # A second, filtered pickup runs straight from the 44,49 coal bin.
-  # Both coal feeds meet at 35,69 before crossing the ore lane.
   # Six drills serve robot orders. A seventh feeds the northbound coal belt.
   quarrySeven: paste kw_stores_coal.fkp @0,0 ghosts strict
   wire @54,44 small-electric-pole @54,47 small-electric-pole copper
   wire @54,47 small-electric-pole @54,52 small-electric-pole copper
-  coalReserve: paste kw_coalspur.fkp @0,0 ghosts strict
-  upgrade @-2,69 inserter fast-inserter
   at 120m
   game --file deltastats.lua
   redIron: paste kw_cuscale_bin.fkp @0,0 ghosts strict
@@ -2585,7 +2584,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   when made steel-furnace >= 148
   # Reuse the furnace shop's permanent requesting feed for the swarm.
   recipe @-4,-4 assembling-machine-1 inserter
-  request @-5,-1 requester-chest iron-plate=18 iron-gear-wheel=18 electronic-circuit=20 advanced-circuit=4 steel-plate=0 stone-brick=0
+  request @-5,-1 requester-chest iron-plate=18 iron-gear-wheel=18 electronic-circuit=20 advanced-circuit=4 steel-plate=0 stone-brick=0 steel-chest=2
 ]
 # The AM2 request displaced the pole materials. Keep both recipes supplied.
 [
@@ -2601,8 +2600,6 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   upgrade @-5,65 stone-furnace steel-furnace
   upgrade @-19,72 stone-furnace steel-furnace
   upgrade @-19,77 stone-furnace steel-furnace
-  upgrade @1,66 stone-furnace steel-furnace
-  upgrade @3,66 stone-furnace steel-furnace
   at 131m50s
   game --file deltastats.lua
   game --file sb_flow.lua
@@ -2785,6 +2782,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   # Tap the mixed lane before the big bus orders. No plates in transit by bot.
   at 96m30s
   steamIron: paste kw_steamfeed_iron.fkp @0,0 ghosts strict
+  redSpur: paste kw_redstock_iron.fkp @0,0 ghosts strict
   wire @-60,56 small-electric-pole @-58,51 small-electric-pole copper
   wire @-56,56 small-electric-pole @-54,51 small-electric-pole copper
 ]
@@ -2881,6 +2879,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   # supplies network stock and lets the blue packs draw more freely.
   at 103m
   portChips: paste kw_stores_red.fkp @0,0 ghosts strict
+  redOverflow: paste kw_redstock_feed.fkp @0,0 ghosts strict
   wire @37,-29 small-electric-pole @40,-29 small-electric-pole copper
   wire @36,-19 small-electric-pole @40,-21 small-electric-pole copper
 ]
@@ -2919,6 +2918,8 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   upgrade @-70,10 stone-furnace steel-furnace
   upgrade @-68,5 stone-furnace steel-furnace
   upgrade @-68,10 stone-furnace steel-furnace
+  upgrade @-66,10 stone-furnace steel-furnace
+  upgrade @-64,10 stone-furnace steel-furnace
   upgrade @-44,33 stone-furnace steel-furnace
   upgrade @-39,33 stone-furnace steel-furnace
 ]
@@ -3947,6 +3948,67 @@ on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engin
   armSpan: paste kw_armspan.fkp @0,0 ghosts strict
   wire @97,82 small-electric-pole @103,81 small-electric-pole copper
   wire @123,82 small-electric-pole @127,85 small-electric-pole copper
+]
+# Second local ore feed for the starter construction presses.
+[
+  at 94m40s
+  beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
+  wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
+  when built beltMill and research fast-inserter
+  upgrade @0,76 inserter fast-inserter
+  upgrade @0,77 inserter fast-inserter
+  upgrade @3,72 stone-furnace steel-furnace
+  upgrade @5,72 stone-furnace steel-furnace
+  upgrade @7,72 stone-furnace steel-furnace
+  upgrade @9,72 stone-furnace steel-furnace
+  upgrade @11,72 stone-furnace steel-furnace
+  upgrade @13,72 stone-furnace steel-furnace
+]
+# Western iron goes to the relay works first. Turn the surplus into belts on site.
+[
+  when done relaySteel and done westBins
+  westBelts: paste kw_westbelts.fkp @0,0 ghosts strict
+  wire @-71,61 small-electric-pole @-66,61 small-electric-pole copper
+  when done westLink
+  westTunnels: paste kw_westtunnel.fkp @0,0 ghosts strict
+  wire @-72,69 small-electric-pole @-74,72 small-electric-pole copper
+]
+# Borrow iron and copper from the two eastward belts for the first mine research.
+[
+  at 103m
+  when done grayHandling and built robotBoards
+  studyBoost: paste kw_studyboost.fkp @0,0 ghosts strict
+  wire @37,15 small-electric-pole @37,18 small-electric-pole copper
+  wire @41,19 small-electric-pole @39,25 small-electric-pole copper
+  wire @49,15 small-electric-pole @47,18 small-electric-pole copper
+  when built studyBoost and made military-science-pack >= 104
+  turn @39,45 inserter E
+  turn @38,27 inserter E
+]
+# Use the steel already at the western bin for chest blanks.
+[
+  at 98m
+  caseFeed: paste kw_casefeed.fkp @0,0 ghosts strict
+  wire @-29,73 medium-electric-pole @-26,70 small-electric-pole copper
+]
+# Commission the direct cable line after the western ore crossing.
+[
+  when built westMix or time >= 120m
+  poleFeed: paste kw_polefeed.fkp @0,0 ghosts strict
+  when built poleFeed
+  request @3,-1 requester-chest copper-cable=0
+]
+# Supply both sides of the western coal trunk. The short tap takes only coal
+# from the starter ore belt, with the existing requester feeding the other lane.
+[
+  at 94m
+  coalReserve: paste kw_coalspur.fkp @0,0 ghosts strict
+  when done westMix
+  westCoal: paste kw_westcoal.fkp @0,0 ghosts strict
+  when research fast-inserter
+  upgrade @-2,69 inserter fast-inserter
+  upgrade @-18,62 inserter fast-inserter
+  upgrade @-30,62 inserter fast-inserter
 ]
 )
 end 240m

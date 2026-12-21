@@ -127,4 +127,4 @@ small-electric-pole -80,70
 small-electric-pole -75,67
 small-electric-pole -75,70
 inserter -74,71 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"steel-plate","type":"item"}}'
-storage-chest -73,71 bar=2
+storage-chest -73,71 bar=12

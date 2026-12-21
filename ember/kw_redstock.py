@@ -1,0 +1,118 @@
+"""Run python -B kw_redstock.py from ember to check the three circuit feeds offline."""
+
+from collections import Counter
+from dataclasses import replace
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+
+from fk.api import Catalog, asks, elaborate, force, judge, read_layout, read_reading, standing_layout
+from fk.circuits.copper import wires_of
+from fk.layout.text import dumps
+from kw_rim import terrain
+
+STEMS = ('kw_redstock_ore', 'kw_redstock_iron', 'kw_redstock_feed')
+STEP = {0: (0,-1), 4: (1,0), 8: (0,1), 12: (-1,0)}
+
+
+@lru_cache(None)
+def stamp(stem):
+    if stem == 'starter90':
+        return read_reading('history90_layout.json').layout
+    return read_layout(stem+'.fkp')
+
+
+def check():
+    force(research='none')
+    cat = Catalog.load()
+    chunks, blocked, _ = terrain()
+    survey = json.loads(Path('kw_masonry_survey.json').read_text())
+    ore = {(x,y): n for x,y,k,n in survey['ore'] if k=='copper-ore'}
+    cells, outputs, belts, bill = set(), {}, {}, Counter()
+    poles = {(-53,19), (-55,26), (-49,29), (-51,36)}
+    anchors = {}
+    for stem in ('starter90', 'forge2west', 'forge2cu', 'kw_stores_red',
+                 'kw_steamfeed_iron', *STEMS):
+        layout = stamp(stem)
+        if stem in STEMS:
+            design = elaborate(stem+'.fk')
+            expected = standing_layout(design)
+            assert judge(design,expected,asks(design)).verdict.complete,stem
+            wired = replace(expected,wires=tuple(wires_of(expected,cat)))
+            assert dumps(wired,cat)==Path(stem+'.fkp').read_text(),stem
+        for e in layout.entities.values():
+            p = layout.xy(e)
+            d = layout.dir(e) or 0
+            if 'belt' in e.name:
+                belts[p] = d, dict(e.attrs).get('ug')
+            if e.name.endswith('electric-pole'):
+                anchors[p] = cat.entity(e.name)['supply_area_distance']
+            if stem not in STEMS:
+                continue
+            footprint = set(layout.cells(cat,e))
+            assert not footprint & (cells|blocked),(stem,p)
+            assert {(x//32,y//32) for x,y in footprint} <= chunks,p
+            cells.update(footprint)
+            bill[e.name] += 1
+            if e.name=='electric-mining-drill':
+                x,y = p
+                dx,dy = STEP[d]
+                outputs[p] = (x+2*dx,y+2*dy), footprint
+                assert sum(ore.get((x+i,y+j),0) for i in range(-2,3) for j in range(-2,3))>0,p
+
+    assert len(outputs)==4 and poles <= anchors.keys()
+    for drill,(_,footprint) in outputs.items():
+        assert any(max(abs(x-i),abs(y-j))<anchors[i,j]
+                   for x,y in footprint for i,j in poles),drill
+    assert (-56,21) in anchors and 13 <= cat.entity('small-electric-pole')['max_wire_distance']**2
+
+    def walk(start,goal):
+        p = start
+        seen = set()
+        while p!=goal:
+            assert p not in seen,('belt cycle',p)
+            seen.add(p)
+            x,y = p
+            d,ug = belts[p]
+            dx,dy = STEP[d]
+            if ug=='in':
+                ends = [(x+n*dx,y+n*dy) for n in range(2,6)]
+                p = next((q for q in ends if belts.get(q)==(d,'out')),None)
+                assert p,('underground gap',x,y)
+            else:
+                p = x+dx,y+dy
+        assert goal in belts
+        return seen|{goal}
+
+    for outlet,_ in outputs.values():
+        walk(outlet,(-66,2))
+    # Steam pickups remain upstream. The east line can still enter the eighth bench.
+    taps = {(-42,-26),(-38,-26),(-34,-26),(-6,-30)}
+    greens = {(x,-30) for x in (16,24,28,36,39,47,50)}
+    for x in (-59,-57,-55,-53):
+        assert taps|greens <= walk((x,50),(39,-30))
+    assert belts[58,-30]==(12,None)
+    assert (50,-30) in walk((58,-30),(39,-30))
+
+    for name in ('kilnway.plan','kilnway-open.plan'):
+        plan = Path(name).read_text()
+        orders = re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',plan)
+        for stem,a,b in [('starter90',0,0),*orders]:
+            if stem in STEMS:
+                assert (int(a),int(b))==(0,0)
+                continue
+            layout = stamp(stem)
+            for e in layout.entities.values():
+                for x,y in layout.cells(cat,e):
+                    p = x+int(a), y+int(b)
+                    assert p not in cells,(name,stem,p)
+        if 'kw_redstock_ore.fkp' in plan:
+            assert 'wire @-56,21 small-electric-pole @-53,19 small-electric-pole copper' in plan
+        print(name, len(cells), 'clear cells')
+    print('Four drill outlets, four iron sources, three steam taps and seven green feeds verified.')
+    print(dict(bill))
+
+
+if __name__=='__main__':
+    check()

@@ -1,0 +1,52 @@
+fkp 3 kw_studyboost
+inst study module origin 36,18 rot 0 box 0,0,11,27
+inst study/feeds literal origin 36,18 rot 0
+e study/feeds/1 inserter 39,45 S
+e study/feeds/2 transport-belt 39,44 W
+e study/feeds/3 transport-belt 38,44 W
+e study/feeds/4 transport-belt 37,44
+e study/feeds/5 transport-belt 37,43
+e study/feeds/6 transport-belt 37,42
+e study/feeds/7 transport-belt 37,41
+e study/feeds/8 transport-belt 37,40
+e study/feeds/9 transport-belt 37,39
+e study/feeds/10 transport-belt 37,38
+e study/feeds/11 transport-belt 37,37
+e study/feeds/12 transport-belt 37,36
+e study/feeds/13 transport-belt 37,35
+e study/feeds/14 transport-belt 37,34
+e study/feeds/15 transport-belt 37,33
+e study/feeds/16 transport-belt 37,32
+e study/feeds/17 transport-belt 37,31
+e study/feeds/18 transport-belt 37,30
+e study/feeds/19 underground-belt 37,29 ug=in
+e study/feeds/20 underground-belt 37,27 ug=out
+e study/feeds/21 transport-belt 37,26
+e study/feeds/22 transport-belt 37,25
+e study/feeds/23 transport-belt 37,24
+e study/feeds/24 transport-belt 37,23
+e study/feeds/25 transport-belt 37,22
+e study/feeds/26 transport-belt 37,21 W
+e study/feeds/27 transport-belt 36,21
+e study/feeds/28 transport-belt 36,20
+e study/feeds/29 transport-belt 36,19 E
+e study/feeds/30 transport-belt 37,19 E
+e study/feeds/31 transport-belt 38,19 E
+e study/feeds/32 transport-belt 39,19 E
+e study/feeds/33 underground-belt 40,19 E ug=in
+e study/feeds/34 underground-belt 45,19 E ug=out
+e study/feeds/35 transport-belt 46,19 E
+e study/feeds/36 inserter 36,18 S
+e study/feeds/37 inserter 46,18 S
+e study/feeds/38 inserter 38,27 S
+e study/feeds/39 transport-belt 38,26
+e study/feeds/40 transport-belt 38,25
+e study/feeds/41 transport-belt 38,24
+e study/feeds/42 transport-belt 38,23
+e study/feeds/43 transport-belt 38,22
+e study/feeds/44 transport-belt 38,21
+e study/feeds/45 transport-belt 38,20 E
+e study/feeds/46 long-handed-inserter 38,18 S
+e study/feeds/47 small-electric-pole 37,18
+e study/feeds/48 small-electric-pole 39,25
+e study/feeds/49 small-electric-pole 47,18

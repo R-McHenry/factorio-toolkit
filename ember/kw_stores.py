@@ -113,7 +113,7 @@ def variant(source):
         put(I,-10,3,12)
     elif source=='kw_westmill_bins':
         for y in (58,62):
-            put(C,-72,y,0,{'bar':'2'})
+            put(C,-72,y,0,{'bar':'12' if y==62 else '2'})
             belt(-69,y,12)
             belt(-70,y,12)
             put(I,-71,y,4)

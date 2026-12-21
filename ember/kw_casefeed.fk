@@ -1,0 +1,10 @@
+import Assembler from "machines.fk"
+
+module CaseFeed box (-1,-1) (3,1) {
+  press = Assembler<entity=assembling-machine-1,recipe=steel-chest> @(0,0)
+  arms = Literal<file="kw_casefeed.ent"> @(0,0)
+  port steel: in steel-plate @cells (2,1)
+  port cases: out steel-chest @cells (3,0)
+}
+
+site = CaseFeed @(-28,70)

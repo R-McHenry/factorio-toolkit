@@ -1,0 +1,32 @@
+fkp 3 kw_redstock_iron
+inst overflow module origin -33,-26 rot 0 box 0,-9,27,0
+inst overflow/line literal origin -33,-26 rot 0
+e overflow/line/1 transport-belt -33,-26
+e overflow/line/2 underground-belt -33,-27 ug=in
+e overflow/line/3 underground-belt -33,-32 ug=out
+e overflow/line/4 transport-belt -33,-33 E
+e overflow/line/5 transport-belt -32,-33 E
+e overflow/line/6 transport-belt -31,-33 E
+e overflow/line/7 transport-belt -30,-33 E
+e overflow/line/8 transport-belt -29,-33
+e overflow/line/9 transport-belt -29,-34
+e overflow/line/10 transport-belt -29,-35 E
+e overflow/line/11 transport-belt -28,-35 E
+e overflow/line/12 transport-belt -27,-35 E
+e overflow/line/13 transport-belt -26,-35 E
+e overflow/line/14 transport-belt -25,-35 E
+e overflow/line/15 transport-belt -24,-35 E
+e overflow/line/16 transport-belt -23,-35 E
+e overflow/line/17 transport-belt -22,-35 E
+e overflow/line/18 transport-belt -21,-35 E
+e overflow/line/19 underground-belt -20,-35 E ug=in
+e overflow/line/20 underground-belt -15,-35 E ug=out
+e overflow/line/21 transport-belt -14,-35 E
+e overflow/line/22 transport-belt -13,-35 E
+e overflow/line/23 underground-belt -12,-35 E ug=in
+e overflow/line/24 underground-belt -7,-35 E ug=out
+e overflow/line/25 transport-belt -6,-35 S
+e overflow/line/26 transport-belt -6,-34 S
+e overflow/line/27 transport-belt -6,-33 S
+e overflow/line/28 transport-belt -6,-32 S
+e overflow/line/29 transport-belt -6,-31 S

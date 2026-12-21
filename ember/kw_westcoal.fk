@@ -1,0 +1,6 @@
+module WestCoal box (-2,-3) (0,0) {
+  tap = Literal<file="kw_westcoal.ent"> @(0,0)
+  port mixed: in coal @(0,0,e)
+  port fuel: out coal @(-2,-3,n)
+}
+west = WestCoal @(-62,56)

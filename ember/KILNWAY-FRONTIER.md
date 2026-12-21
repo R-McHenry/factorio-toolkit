@@ -32,9 +32,36 @@ The [operating plan](kilnway-open.plan) gives the construction supply chain the 
 | Feeds to the inserter wing | 167 / 173 | Four belt tiles and two underground ends missing. |
 | Inserter wing | 48 / 96 | The six assembly machines still need placement. |
 
-The [four-pole connection](kw_armspan.fk) from (97,82) to (127,85) was added after this replay. The district checker traces all three eastern ports without using the later mall. The bulk release now uses completion of the mixed feed and five ports produced, with an upper time of 111m. This avoids waiting on FK's live completion test for the rotated western furnace stamp. The replay stopped before this release and the 114m full order. The checks cover all 28,736 ground placements across the continuous plan, including late construction and replacements.
+The [four-pole connection](kw_armspan.fk) from (97,82) to (127,85) was added after this replay. The district checker traces all three eastern ports without using the later mall. The current plan checks the western feed and the power span before ordering bulk ore. The four tiles of a rotated furnace match the survey even when FK reports a different origin. The district check accounts for all 28,938 ground placements including late construction and replacements.
 
 Use **Early supply only** in the [atlas](Kilnway-atlas.html). Select **First builds**, **West iron**, **Port press** or **Arm wing**, then compare surveys with the view held fixed. The site counter matches a rotated furnace to the survey using all four occupied tiles. This recovered 32 missed furnaces in the west. Counts in older tables describe their original map revisions. Current overlays match the recorded sites against today's component list.
+
+### Construction supply first
+
+Both 28-minute observations run from `steady50_ninety`. The first released bulk construction at 111m and the rest at 114m. The second kept the six-machine inserter wing, both new western mills and their supply routes ahead of the eastern steel row. The second run also changed starter smelting, copper mining, iron feeds and the western belt workshop. The comparison measures those changes together.
+
+| At 1h58 | Mass deployment, kw_harvest118 | Construction supply, kw_encore118 |
+|---|---:|---:|
+| New sites accepted | 21,443 | 4,922 |
+| New sites confirmed built | 2,799 | 2,960 |
+| Iron plates produced | 15,407 | 18,731 |
+| Steel plates produced | 1,204 | 1,174 |
+| Yellow belts produced | 1,588 | 2,774 |
+| Underground belts produced | 60 | 80 |
+| Splitters produced | 7 | 22 |
+| Small poles produced | 276 | 720 |
+| Mining drills produced | 23 | 39 |
+| AM2s produced | 28 | 22 |
+| Roboports produced | 6 | 4 |
+| Builders idle / total | 118 / 167 | 0 / 169 |
+
+The construction order released bulk mining, steam and labs at 114m50s. The survey at 117m55s showed 13 western drills and 16 western iron furnaces working. All 35 pieces of the [belt workshop](kw_westbelts.fk) stood. Its lower bin held 130 belts. The eastern bus port was powered. The other iron row and all 12 western steel furnaces were waiting for fuel. The local roboport assembler held 90 gears, 90 steel and 21 of 45 red circuits.
+
+**Direct fuel and circuit supply.** In `kw_fuel112` the second coal pickup started at 94m. The [five-belt link](kw_westcoal.fk) draws coal from the mixed starter belt. The [iron branch](kw_redstock_iron.fk) continues after the steam works to the circuit line. The [steel chest press](kw_casefeed.fk) works directly from a furnace bin. The starter can supply additional chests while keeping 45 steel for a port. FK's `finished` counter records lifetime crafts, so the refill now follows pending chests and steel stock.
+
+At 112m the run had 2,574 confirmed out of 2,729 accepted new sites. The 111m55s readings showed 173/173 pieces of the plate feeds, 91/96 on the arm wing, 29/29 on the iron branch and 6/6 on the coal tap. Four AM2s and one bin remained on the wing. Three undergrounds still interrupted the western fuel crossing. The run made 92 undergrounds, 2,012 belts, 14 splitters, four ports and 16 military packs. Land mine research reached 6.9%. All three runs had zero paste or wire findings.
+
+**Next field check.** The [underground press](kw_westtunnel.fk) takes belts directly from the southern belt assembler and iron from the western return. It shares the bin at (−73,71) and stops exporting at 180 undergrounds. It joined the plan after the last observation. Inspect the coal crossing at x = −113, the steel outputs and the four missing assemblers in the next replay. Compare the two 1h58 surveys under **First builds** in the [atlas](Kilnway-atlas.html). The early filter highlights the workshops and their supplies.
 
 ### Earlier mass deployment
 

@@ -1,0 +1,9 @@
+module StudyBoost box (0,0) (11,27) {
+  feeds = Literal<file="kw_studyboost.ent"> @(0,0)
+  port iron: in iron-plate @(3,27,s)
+  port copper: in copper-plate @(2,9,s)
+  port magazines: out iron-plate @(0,0,n)
+  port piercing: out copper-plate @(2,0,n)
+  port grenades: out iron-plate @(10,0,n)
+}
+study = StudyBoost @(36,18)

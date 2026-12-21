@@ -58,10 +58,10 @@ def data():
             terrain['spans'].append([x,y,x+1])
     terrain['planned']=len(rows)
     from kw_districts import ZONES
-    priority=set(ZONES['works'].split())
-    priority.update(('westRelay westQuarry westDig westMix westRow westBins westLink westFuel '
+    priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop'}
+    priority.update(('westRelay westQuarry westDig westMix westRow westBins westLink westFuel westCoal westTunnels coalReserve '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
-                     'foundryArms foundryFast pressFeed starterReach').split())
+                     'foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed').split())
     terrain['priority']=[i for i,key in enumerate(names) if key[0] in priority]
     # Keep the field layers useful around the inherited mall. Recipes in
     # the 90-minute save may have been reassigned, so use live inventory.
@@ -97,7 +97,7 @@ def history_layer(sites,run):
     index={q:i for i,q in enumerate(sites)}
     state={index[q]:1 if q in confirmed else 3 for q in approved}
     minute=tick//3600
-    title={'kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
+    title={'kw_fuel112':'Coal supply','kw_encore118':'Construction supply','kw_harvest118':'Mass deployment','kw_link110':'Western supply','kw_supplyfirst110':'Red circuits first','kw_works110':'Construction first','kw_surge110':'Steel and supplies','kw_iron110':'Early iron','kw_port106':'Port workshop','kw_supply110':'Early copper','kw_drive115':'Twin inserter lines','kw_reach110':'Mass order'}[run]
     label=f'{minute//60}h{minute%60:02d}m · {title} · Orders and builds'
     from kw_window import read
     now=read(run)[tick]
@@ -109,7 +109,13 @@ def history_layer(sites,run):
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
-    return (history_layer(sites, 'kw_link110') +
+    return (history_layer(sites, 'kw_fuel112') +
+            read_layers(sites, 'kw_fuel112', (5985,6295,6595,6710,6715)) +
+            history_layer(sites, 'kw_encore118') +
+            read_layers(sites, 'kw_encore118', (5985,6295,6595,6715,7075)) +
+            history_layer(sites, 'kw_harvest118') +
+            read_layers(sites, 'kw_harvest118', (5985,6295,6595,6715,7075)) +
+            history_layer(sites, 'kw_link110') +
             read_layers(sites, 'kw_link110', (5755,5800,5985,6295,6350,6595)) +
             history_layer(sites, 'kw_supplyfirst110') +
             read_layers(sites, 'kw_supplyfirst110', (5755,5800,5985,6295,6350,6595)) +
@@ -172,12 +178,15 @@ def read_layers(sites, run, times):
             if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
-            if run in ('kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110'):
-                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter'}.get(seconds,'Starter mall')
+            if run in ('kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
+                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds'}.get(seconds,'Starter mall')
             if run in ('kw_drive115','kw_reach110'):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+            if run == 'kw_fuel112':label += ' · Coal supply'
+            if run == 'kw_encore118':label += ' · Construction supply'
+            if run == 'kw_harvest118':label += ' · Mass deployment'
             if run == 'kw_link110':label += ' · Western supply'
             if run == 'kw_supplyfirst110':label += ' · Red circuits first'
             if run == 'kw_works110':label += ' · Construction first'

@@ -1,0 +1,12 @@
+fkp 3 kw_redstock_feed
+inst overflow module origin 38,-30 rot 0 box 0,-1,19,0
+inst overflow/line literal origin 38,-30 rot 0
+e overflow/line/1 transport-belt 38,-30
+e overflow/line/2 transport-belt 38,-31 E
+e overflow/line/3 underground-belt 39,-31 E ug=in
+e overflow/line/4 underground-belt 44,-31 E ug=out
+e overflow/line/5 underground-belt 45,-31 E ug=in
+e overflow/line/6 underground-belt 50,-31 E ug=out
+e overflow/line/7 underground-belt 51,-31 E ug=in
+e overflow/line/8 underground-belt 56,-31 E ug=out
+e overflow/line/9 transport-belt 57,-31 S

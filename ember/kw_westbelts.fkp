@@ -1,0 +1,51 @@
+fkp 3 kw_westbelts
+inst site module origin -68,61 rot 0 box -4,0,3,11
+inst site/handling literal origin -68,61 rot 0
+inst site/rowNorth module origin -71,65 rot 0 box -1,-1,5,1
+inst site/rowNorth/gears module origin -67,65 rot 0 box -1,-1,1,1
+inst site/rowNorth/gears/m literal origin -67,65 rot 0
+inst site/rowNorth/press module origin -71,65 rot 0 box -1,-1,1,1
+inst site/rowNorth/press/m literal origin -71,65 rot 0
+inst site/rowSouth module origin -70,71 rot 0 box -1,-1,5,1
+inst site/rowSouth/gears module origin -66,71 rot 0 box -1,-1,1,1
+inst site/rowSouth/gears/m literal origin -66,71 rot 0
+inst site/rowSouth/press module origin -70,71 rot 0 box -1,-1,1,1
+inst site/rowSouth/press/m literal origin -70,71 rot 0
+w 0 copper site/handling/3 site/handling/29
+w 0 copper site/handling/29 site/handling/30
+w 0 copper site/handling/30 site/handling/31
+e site/handling/1 inserter -68,61
+e site/handling/2 inserter -67,61
+e site/handling/3 small-electric-pole -66,61
+e site/handling/4 fast-inserter -65,61 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":60,"first_signal":{"name":"iron-plate","type":"item"}}'
+e site/handling/5 transport-belt -68,62 E
+e site/handling/6 transport-belt -67,62 E
+e site/handling/7 transport-belt -66,62 E
+e site/handling/8 transport-belt -65,62 S
+e site/handling/9 transport-belt -65,63 S
+e site/handling/10 transport-belt -65,64 S
+e site/handling/11 transport-belt -65,65 S
+e site/handling/12 transport-belt -65,66 S
+e site/handling/13 transport-belt -65,67 S
+e site/handling/14 transport-belt -65,68 W
+e site/handling/15 transport-belt -66,68 W
+e site/handling/16 transport-belt -67,68 W
+e site/handling/17 transport-belt -68,68 W
+e site/handling/18 transport-belt -69,68 W
+e site/handling/19 transport-belt -70,68 W
+e site/handling/20 transport-belt -71,68 W
+e site/handling/21 fast-inserter -67,67 S
+e site/handling/22 inserter -71,67 S
+e site/handling/23 inserter -69,65 E
+e site/handling/24 fast-inserter -72,63 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"transport-belt","type":"item"}}'
+e site/handling/25 fast-inserter -66,69
+e site/handling/26 inserter -70,69
+e site/handling/27 inserter -68,71 E
+e site/handling/28 fast-inserter -72,71 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"transport-belt","type":"item"}}'
+e site/handling/29 small-electric-pole -68,67
+e site/handling/30 small-electric-pole -69,69
+e site/handling/31 small-electric-pole -72,69
+e site/rowNorth/gears/m/m assembling-machine-1 -67,65 recipe=iron-gear-wheel
+e site/rowNorth/press/m/m assembling-machine-1 -71,65 recipe=transport-belt
+e site/rowSouth/gears/m/m assembling-machine-1 -66,71 recipe=iron-gear-wheel
+e site/rowSouth/press/m/m assembling-machine-1 -70,71 recipe=transport-belt

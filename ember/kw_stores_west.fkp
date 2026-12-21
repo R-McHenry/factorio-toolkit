@@ -16,7 +16,7 @@ e parts/13 small-electric-pole -71,61
 e parts/14 inserter -72,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
 e parts/15 storage-chest -72,58 bar=2
 e parts/16 inserter -72,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
-e parts/17 storage-chest -72,62 bar=2
+e parts/17 storage-chest -72,62 bar=12
 e parts/18 inserter -69,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
 e parts/19 transport-belt -69,58 W
 e parts/20 inserter -69,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'

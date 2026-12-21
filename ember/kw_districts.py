@@ -34,7 +34,7 @@ ZONES={
 }
 # Operations such as replacing two occupied belts have to address exactly
 # their own footprint. Leave those stamps separately addressable in FK.
-INDIVIDUAL=set('labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
+INDIVIDUAL=set('steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
 
 @lru_cache(None)
 def layout(name):
@@ -144,9 +144,9 @@ def compile_zones(save=False):
 # the later of its two endpoints, including when a module moves between groups.
 WAVES = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 102m', 'plantWorks'),
-    ('Bulk ores and power', 'when (built westMix and made roboport >= 5) or time >= 111m',
-     'mill cuMill shop plantEastIron east2 minePort plantService plantCopper plantUtilities labLine'),
-    ('Full bus and outlying districts', 'when done plantEastIron and (made roboport >= 10 or time >= 114m)', '*'),
+    ('Bulk ores and power', 'when (built westMix and built armSpan and made transport-belt >= 1650) or time >= 121m',
+     'coal steelrow mill cuMill shop plantEastIron east2 minePort plantService plantCopper plantUtilities labLine'),
+    ('Full bus and outlying districts', 'when done plantEastIron and ((made roboport >= 10 and made transport-belt >= 3000) or time >= 130m)', '*'),
 ]
 BEGIN='# Begin district orders'
 END='# End district orders'
