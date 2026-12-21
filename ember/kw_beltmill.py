@@ -27,6 +27,16 @@ def mill():
     p.pole(0,75)
     p.save('kw_beltmill')
 
+    # Draw from the belt after both fast arms. Spare plates can now reach the
+    # other starter machines even when underground belt stock is full.
+    p=Parts()
+    p.pole(20,65)
+    p.put('inserter',22,65,'E connect_to_logistic_network=true '
+          'logistic_condition=\'{"comparator":"<","constant":160,'
+          '"first_signal":{"name":"iron-plate","type":"item"}}\'')
+    p.put('storage-chest',21,65)
+    p.save('kw_surplus')
+
 
 def independent_inputs():
     # Keep the cross-bench long inserters outside the two ready checks.
@@ -69,6 +79,23 @@ def check():
                 assert before[x,69]=='transport-belt'
                 if x:assert before[x,68]=='transport-belt'
             elif y>=76:assert before[-1,y]=='transport-belt'
+    assert before[15,65]=='medium-electric-pole'
+    for stem in ('kw_surplus','kw_crossfeed'):
+        layout=read_layout(stem+'.fkp')
+        for e in layout.entities.values():
+            for pos in layout.cells(cat,e):
+                assert pos not in before,(pos,before.get(pos))
+                before[pos]=e.name
+    retrofit=read_layout('kilnway_starter.fkp')
+    # The merge tile is iron from both branches. The bin and its arm must
+    # stay in the logistics square of the (33,41) starter roboport.
+    assert before[33,41]=='roboport'
+    assert all(-25<=x-33<25 and -25<=y-41<25 for x,y in [(21,65),(22,65)])
+    assert any(retrofit.xy(e)==(23,65) and e.name=='transport-belt'
+               and retrofit.dir(e)==4 for e in retrofit.entities.values())
+    for e in retrofit.entities.values():
+        for pos in retrofit.cells(cat,e):
+            assert pos not in {(20,65),(21,65),(22,65)},pos
     def entities(names):
         result=[]
         for name in names:

@@ -34,7 +34,11 @@ from steady50_ninety
   request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18
   at 91m20s
   recipe @4,2 assembling-machine-1 assembling-machine-2
-  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=7 electronic-circuit=10 assembling-machine-1=4 wood=20 copper-cable=32
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
+  # Supply the AM1 maker while the starter circuit belt fills.
+  carry electronic-circuit 24 in @24,32
+  carry iron-gear-wheel 32 in @24,32
+  carry iron-plate 48 in @24,32
   grid: paste forge2steamb.fkp @0,0 ghosts
   ridge: paste sproutridge.fkp @0,0 ghosts
   decon 2,71,2,71
@@ -46,7 +50,7 @@ from steady50_ninety
   copper: paste forge2cu.fkp @0,0 ghosts
   at 92m30s
   decon 3,0,3,0
-  request @3,-1 requester-chest copper-cable=30 electronic-circuit=20 wood=10
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   wire @-19,-7 small-electric-pole @-15,-12 medium-electric-pole copper
   wire @-24,-7 small-electric-pole @-19,-7 small-electric-pole copper
   wire @-4,85 small-electric-pole @-5,80 medium-electric-pole copper
@@ -133,7 +137,9 @@ from steady50_ninety
   carry iron-gear-wheel 40 in @-14,6
   at 98m
   read -16,-6,78,9
-  carry iron-plate 80 in @-14,6
+  # Spread the second batch over the period with newly connected copper.
+  at 100m30s
+  carry iron-plate 60 in @-14,6
   carry copper-plate 40 in @-14,6
   carry iron-gear-wheel 40 in @-14,6
 ]
@@ -148,9 +154,9 @@ from steady50_ninety
   at 96m
   turn @10,66 transport-belt S
   at 98m
-  request @3,-1 requester-chest wood=10 copper-cable=20 electronic-circuit=0 iron-plate=0
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=15 copper-cable=30 iron-plate=0
   at 99m
-  turn @10,66 transport-belt N
+  # Keep the southbound belt open to both shops.
   request @-28,-2 requester-chest electronic-circuit=0
   request @-20,-18 requester-chest engine-unit=0 electronic-circuit=0
   at 117m
@@ -188,20 +194,40 @@ from steady50_ninety
   wire @-38,80 small-electric-pole @-33,77 medium-electric-pole copper
 ]
 [
+  # Use the bottom two green assemblers as soon as the first belt stock exists.
+  # Reclaim idle stores for outputs before the expansion starts consuming bins.
+  at 92m35s
+  # A 5-tile plug of coal was choking the last two iron furnaces.
+  decon 3,63,7,63
+  decon 23,30,23,30
+  decon 2,8,2,8
+  decon -14,-18,-14,-18
+  decon 24,53,26,53
+  decon 24,56,26,56
+  at 93m
+  sortOre: paste kw_sortore.fkp @0,0 ghosts strict
+  amFeed: paste kw_amfeed.fkp @0,0 ghosts strict
+  splitRecipe: recipe @22,53 assembling-machine-1 splitter
+  tunnelRecipe: recipe @22,56 assembling-machine-1 underground-belt
+  carry iron-plate 40 in @22,53
+  carry electronic-circuit 35 in @22,53
+  carry iron-plate 60 in @22,56
+  # Bring the third western copper furnace into the cable line.
+  at 96m45s
+  decon -42,32,-42,32
+  at 97m15s
+  wirePlate: paste kw_wireplate.fkp @0,0 ghosts strict
   at 99m50s
   upgrade @5,25 assembling-machine-1 assembling-machine-2
   upgrade @13,25 assembling-machine-1 assembling-machine-2
-  # Set the recipes on the machines that are physically present.
-  recipe @22,53 assembling-machine-1 splitter
-  recipe @22,56 assembling-machine-1 underground-belt
   splitUpgrade: upgrade @22,53 assembling-machine-1 assembling-machine-2
   tunnelUpgrade: upgrade @22,56 assembling-machine-1 assembling-machine-2
 ]
 [
-  when have steel-furnace >= 2
+  # Have the four local upgrades waiting before the remote stacks are ordered.
+  when research advanced-material-processing
   upgrade @-22,59 stone-furnace steel-furnace
   upgrade @-20,59 stone-furnace steel-furnace
-  when have steel-furnace >= 2
   upgrade @-18,59 stone-furnace steel-furnace
   upgrade @-24,59 stone-furnace steel-furnace
 ]
@@ -227,15 +253,12 @@ from steady50_ninety
 
 # One queue per working position. Time windows reserve shared inputs.
 [
-  at 93m
+  # Make the bridge arms in the starter before the belt mill and remote shops compete.
+  at 91m05s
   recipe @-4,2 assembling-machine-1 long-handed-inserter
-  carry inserter 12 in @-4,2
-  carry iron-plate 12 in @-4,2
-  carry iron-gear-wheel 12 in @-4,2
-  at +90s
-  recipe @-4,2 assembling-machine-1 underground-belt
-  carry transport-belt 80 in @-4,2
-  carry iron-plate 100 in @-4,2
+  carry inserter 16 in @-4,2
+  carry iron-plate 16 in @-4,2
+  carry iron-gear-wheel 16 in @-4,2
   at 96m
   recipe @-4,2 assembling-machine-1 stone-furnace
   carry stone 5 in @-4,2
@@ -243,9 +266,9 @@ from steady50_ninety
   recipe @-4,2 assembling-machine-1 stone-furnace
   carry stone 20 in @-4,2
   at 98m
-  carry stone 40 in @-4,2
+  carry stone 55 in @-4,2
   at 99m
-  carry stone 30 in @-4,2
+  carry stone 50 in @-4,2
   at +50s
   bank: paste westforgec.fkp @0,0 ghosts
   at +10s
@@ -274,6 +297,8 @@ from steady50_ninety
   carry iron-gear-wheel 45 in @0,2
   at 94m
   carry advanced-circuit 45 in @0,2
+  # The first 24 steel go to the four furnace upgrades.
+  at 95m
   carry steel-plate 45 in @0,2
   game --file spider.lua go 290,-56 293,-58 236,84 14,4
   at 98m
@@ -288,22 +313,32 @@ from steady50_ninety
   decon -3,-2,-3,-2
   decon 3,0,3,0
   at +35s
-  auto: paste kw_auto.fkp @0,0 ghosts strict
+  auto: paste kw_auto_core.fkp @0,0 ghosts strict
+  pressLinks: paste kw_presslinks.fkp @0,0 ghosts strict
   when built auto
-  request @-1,-1 requester-chest iron-plate=80 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
+  request @-1,-1 requester-chest iron-plate=18 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
   request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
 ]
 [
   at 96m
   recipe @0,-4 assembling-machine-1 iron-gear-wheel
-  carry iron-plate 100 in @0,-4
-  at 99m
-  carry iron-plate 100 in @0,-4
+  gearFeed: paste kw_gearfeed.fkp @0,0 ghosts strict
+  carry iron-plate 32 in @0,-4
+  at 96m20s
+  # A regular pickup leaves the remaining iron to the yellow belt press.
+  crossFeed: paste kw_crossfeed.fkp @0,0 ghosts strict
+  at 97m05s
+  beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
+  wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
+  at 99m45s
+  game --file deltastats.lua
+  read -60,-38,78,90
 ]
 [
   when built auto
   at 104m
-  request @3,-1 requester-chest assembling-machine-1=3 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
+  # Keep a small request so that spare AM1s can go directly to bus construction.
+  request @3,-1 requester-chest assembling-machine-1=1 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
 ]
 
 # Drill and plastic support
@@ -320,7 +355,7 @@ from steady50_ninety
   at 113m
   carry coal 35 in @12,-17
   at 114m
-  carry iron-plate 96 in @0,-4
+  carry iron-plate 36 in @24,32
   at +75s
   carry coal 40 in @12,-17
   at 120m
@@ -331,12 +366,10 @@ from steady50_ninety
   carry coal 40 in @12,-17
   at 126m
   carry coal 45 in @12,-17
-  # Release iron from the two red science gear feeds. Put the second
-  # assembler on construction arms while the first one supplies science.
+  # Leave the AM1 and transport workshops on their own dedicated feeds.
   turn @9,27 inserter W
   turn @20,27 inserter W
   turn @12,29 inserter N
-  recipe @24,32 assembling-machine-2 inserter
   carry inserter 7 out @7,-1
   carry inserter 8 out @0,6 --inventory crafter_input
   carry inserter 5 out @4,5 --inventory crafter_input
@@ -344,24 +377,17 @@ from steady50_ninety
   carry steel-plate 24 out @-22,72
   carry steel-plate 25 out @-44,48
   carry steel-plate 22 out @-36,48
-  # Send iron round the belt shop to its two downstream underground/splitter arms.
-  turn @12,67 fast-inserter E
-  turn @16,67 fast-inserter E
-  at +70s
-  turn @12,67 fast-inserter S
-  turn @16,67 fast-inserter S
   at 128m
   turn @12,29 inserter E
   carry electronic-circuit 32 in @22,53
   at 130m
   turn @20,27 inserter S
-  recipe @24,32 assembling-machine-2 assembling-machine-1
   at 132m
   carry coal 45 in @12,-17
   # Let the circuit maker take iron until its independent spur is complete.
   turn @12,29 inserter N
   carry electronic-circuit 40 in @24,32
-  request @3,-1 requester-chest assembling-machine-1=0 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=25 copper-cable=50
+  request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=25 copper-cable=50
   carry iron-plate 40 out @-19,72
   carry iron-plate 40 out @-19,77
   carry steel-plate 25 out @-22,72
@@ -540,10 +566,7 @@ from steady50_ninety
   game --file kw_range.lua
   read -80,-245,450,250
   at 160m01s
-  # The starter has several hundred yellow belts ready. Give its iron to
-  # the two crossing recipes and maintain their belt inputs from stock.
-  turn @12,67 fast-inserter E
-  turn @16,67 fast-inserter E
+  # Supplement the two crossing recipes while the rest of the belts keep flowing.
   carry transport-belt 72 in @22,53
   carry transport-belt 80 in @22,56
   carry electronic-circuit 50 in @22,53
@@ -574,8 +597,6 @@ from steady50_ninety
   turn @-22,60 inserter E
   turn @-20,60 inserter E
   carry coal 50 in @47,16
-  turn @12,67 fast-inserter S
-  turn @16,67 fast-inserter S
   game --file deltastats.lua
   at 165m20s
   carry coal 50 in @47,16
@@ -609,7 +630,7 @@ from steady50_ninety
   game --file sb_flow.lua
   game --file deltastats.lua
   at 172m
-  request @3,-1 requester-chest assembling-machine-1=4 steel-plate=6 iron-gear-wheel=14 electronic-circuit=8 wood=40 copper-cable=80
+  request @3,-1 requester-chest assembling-machine-1=2 steel-plate=6 iron-gear-wheel=14 electronic-circuit=8 wood=40 copper-cable=80
   game --file sb_watch.lua
   at 173m
   carry sulfur 40 in @7,-34
@@ -866,6 +887,7 @@ from steady50_ninety
   when done mill and done feed
   steelrow: paste sb_head.fkp @0,0 ghosts strict
   wire @121,21 small-electric-pole @123,27 small-electric-pole copper
+  when built minePort
   bins: paste sb_ironbin.fkp @0,0 ghosts strict
   wire @94,56 small-electric-pole @97,58 small-electric-pole copper
 ]
@@ -928,17 +950,15 @@ from steady50_ninety
 ]
 [
   when done bus and done south
-  shop: paste sb_mall.fkp @0,0 ghosts strict
+  # Each machine can be built by the starter bench, including the AM2 maker.
+  shop: paste kw_shopline.fkp @0,0 ghosts strict
   wire @122,67 small-electric-pole @122,72 small-electric-pole copper
   wire @134,67 small-electric-pole @134,71 small-electric-pole copper
   wire @126,79 small-electric-pole @127,85 small-electric-pole copper
 ]
 [
-  when built splitUpgrade and built tunnelUpgrade and done mill
-  decon 24,53,26,53
-  decon 24,56,26,56
-  turn @10,66 transport-belt S
-  at +35s
+  when done splitRecipe and done tunnelRecipe
+  at 93m20s
   starter: paste kilnway_starter.fkp @0,0 ghosts strict
   wire @18,56 medium-electric-pole @27,56 medium-electric-pole copper
   wire @27,56 medium-electric-pole @27,53 medium-electric-pole copper
@@ -1120,7 +1140,7 @@ from steady50_ninety
   game --file sb_watch.lua
   at 111m55s
   game --file sb_flow.lua
-  read -22,-55,371,186
+  read -80,-55,371,186
   at 115m55s
   game --file sb_flow.lua
   at 119m55s
@@ -1273,14 +1293,15 @@ from steady50_ninety
 # Supply the starter even while the long feeder belts fill.
 [
   when built splitUpgrade
-  carry transport-belt 32 in @22,53
-  carry iron-plate 40 in @22,53
-  carry electronic-circuit 40 in @22,53
+  # The belt spur feeds both crossing makers. Supplement the green lane only.
+  carry electronic-circuit 35 in @22,53
 ]
 [
   at 100m
-  request @7,-1 requester-chest iron-plate=60 copper-cable=80 copper-plate=30
-  carry iron-plate 80 in @8,-4
+  request @7,-1 requester-chest iron-plate=40 copper-cable=50 copper-plate=30
+  carry electronic-circuit 24 in @24,32
+  carry iron-gear-wheel 36 in @24,32
+  carry iron-plate 32 in @8,-4
   at 116m
   carry electronic-circuit 32 in @28,32
 ]
@@ -1300,13 +1321,13 @@ from steady50_ninety
   carry copper-cable 84 in @4,-4
 ]
 [
-  when made splitter >= 2 and ghosts storage-chest >= 1
-  carry splitter 2 out @22,53
+  when made splitter >= 16 and have electronic-circuit >= 16
+  carry electronic-circuit 16 in @22,53
 ]
 # One shop for chest blanks and one for long arms. The old bench keeps the final recipe.
 [
   at 97m
-  caseShop: paste kw_cases.fkp @0,0 ghosts strict
+  caseShop: paste kw_cases_core.fkp @0,0 ghosts strict
   when built caseShop
   at 101m
   carry steel-plate 40 in @-4,6
@@ -1319,12 +1340,13 @@ from steady50_ninety
 ]
 [
   when built caseShop
-  at 100m
+  # The bin and the two inputs can be filled before the first chest is delivered.
+  at 99m
   longBin: paste kw_longs.fkp @0,0 ghosts strict
-  at 104m
-  carry inserter 16 in @0,6
-  carry iron-plate 16 in @0,6
-  carry iron-gear-wheel 16 in @0,6
+  at 100m05s
+  carry inserter 12 in @0,6
+  carry iron-plate 12 in @0,6
+  carry iron-gear-wheel 12 in @0,6
   at 112m
   carry inserter 16 in @0,6
   carry iron-plate 16 in @0,6
@@ -1580,35 +1602,54 @@ from steady50_ninety
 [
   at 112m05s
   game --file kw_range.lua
+  # Recover the plates backed up in the old belt bank. The outlet taps
+  # the belt after both fast arms, putting any further surplus on the network.
+  surplus: paste kw_surplus.fkp @0,0 ghosts strict
+  wire @15,65 medium-electric-pole @20,65 small-electric-pole copper
+  carry iron-plate 96 out @7,66
+  carry long-handed-inserter 8 out @0,6
+  carry iron-plate 72 in @24,32
+  # One steel input can release plates to the starter green and arm line.
+  turn @-24,60 inserter E
+  carry inserter 7 out @7,-1
+  carry electronic-circuit 10 out @7,-1
+  carry iron-plate 12 out @3,-1
   decon 29,30,29,30
   decon 20,34,20,34
   study: paste kw_study.fkp @0,0 ghosts strict
   turn @10,66 transport-belt S
   turbines: paste kw_turbines.fkp @0,0 ghosts strict
   wire @-24,-7 small-electric-pole @-30,-7 small-electric-pole copper
-  carry iron-plate 90 in @0,-4
-  carry iron-gear-wheel 45 in @0,2
+  # The geared input is belted. Leave plate deliveries to the AM1 and arm makers.
   carry steel-plate 28 out @-22,72
+  at 114m30s
+  game --file deltastats.lua
+  # The extra six furnaces keep the belt press fed. Empty the three north
+  # outputs while the new iron pickup and the eastern ports are built.
+  carry iron-plate 30 out @3,66
+  carry iron-plate 36 out @5,66
+  carry iron-plate 34 out @7,66
+  at 116m45s
+  turn @-24,60 inserter S
+  carry iron-plate 38 out @3,66
+  carry iron-plate 38 out @5,66
+  carry iron-plate 38 out @7,66
   at 118m50s
   game --file deltastats.lua
   game --file sb_watch.lua
   game --file kw_range.lua
   read -80,-80,371,200
 ]
-# The iron spur now handles circuits full time.
+# Hand off circuit iron only when its dedicated spur is complete.
 [
   at 119m
   at 119m01s
-  # Run the inserter shop off its stock of green circuits while the spur is built.
-  turn @12,29 inserter E
-  carry steel-plate 28 out @-22,72
+  carry steel-plate 22 out @-22,72
   pipeShop: paste kw_pipebench.fkp @0,0 ghosts strict
   wire @-14,15 small-electric-pole @-12,14 small-electric-pole copper
   wire @-12,14 small-electric-pole @-9,14 small-electric-pole copper
   request @7,-1 requester-chest iron-plate=0 copper-cable=32 copper-plate=15 inserter=0
   carry iron-plate 80 in @22,56
-  carry steel-plate 55 out @-44,48
-  carry steel-plate 50 out @-36,48
   carry steel-plate 32 in @-4,6
   carry underground-belt 2 out @22,56
   when built study

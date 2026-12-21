@@ -2,7 +2,13 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
-## Frontier and flight
+## Early construction mall
+
+[Matched field runs](Kilnway-mall-output.png) · [Starter and bus changes](KILNWAY-FRONTIER.md#early-construction-mall) · [Bus module](kw_shopline.py)
+
+The revised [plan](kilnway.plan) starts the AM1 feed at 1h31m20s and converts two green science machines to underground belts and splitters at 1h33. The new six-furnace row was working by 1h39m45s. In `kw_rush119` the factory made **34 AM2s, 2,830 belts, 214 underground ends and 45 splitters** between 1h30 and 1h59. Ordinary inserters lagged the earlier run by 43. At the last survey the bus workshop had 130 of 285 parts installed. The revised replay ends at 1h59. The 3h07 results below belong to the earlier plan.
+
+## Earlier frontier and flight run
 
 [Bus at 3h06m50s](Kilnway-bus-live.png) · [Frontier map](Kilnway-frontier.svg) · [Science layout comparison](Kilnway-columns.svg) · [Belted purple and yellow](Kilnway-science.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
 

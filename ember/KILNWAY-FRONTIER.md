@@ -2,11 +2,51 @@
 
 [Continuous plan](kilnway.plan) · [Observed construction and future sites](Kilnway-frontier.svg) · [Science belt map](Kilnway-science.svg) · [Two platform configurations](Kilnway-orbit.svg)
 
-## Field evidence
+## Early construction mall
+
+[Measured production](Kilnway-mall-output.png) · [Starter feeds](kw_gearfeed.py) · [Local smelting](kw_beltmill.py) · [Bus workshop](kw_shopline.py)
+
+`kw_rush119` and the previous `kw_tap187` start from the same 1h30m world. Each number is production since that start. A pair of underground belt ends counts as two items. Bots install equipment while the sites are being measured.
+
+| Elapsed game time | Plan | AM2s | Belts | Underground ends | Splitters |
+|---|---|---:|---:|---:|---:|
+| 1h40 | Previous | 2 | 826 | 20 | 0 |
+| 1h40 | Revised | 9 | 876 | 68 | 3 |
+| 1h52 | Previous | 9 | 1,812 | 22 | 2 |
+| 1h52 | Revised | 30 | 2,110 | 212 | 30 |
+| 1h59 | Previous | 16 | 2,228 | 22 | 2 |
+| 1h59 | Revised | 34 | 2,830 | 214 | 45 |
+
+In one-minute samples, the 30th AM2 arrived 61 minutes earlier, the 2,000th belt five minutes earlier, the 180th underground belt end 79 minutes earlier and the 30th splitter 72 minutes earlier.
+
+### How the starter supplies the swarm
+
+* The first long arms start at 1h31m05s. Two cross-bench arms have their own order. Their absence can no longer prevent the chest and long-arm makers from receiving materials.
+* The AM1 press at (24,32) gets its first materials at 1h31m20s. Both its input and output arms now allow a stock of 24. The old input arm shut off at four. The requester at (3,−1) supplies AM2s and poles together. A separate iron pickup feeds the gear maker at (0,−4).
+* At 1h33 two green science machines take splitter and underground belt recipes. Two reclaimed storage chests take their outputs. The four remaining green machines keep their recipes. An iron branch at (11,62) crosses beneath the belt bin and joins the crossing shops at (23,65).
+* Replacing five belts removes coal that was blocking two furnace inputs. The western copper furnace at (−44,28) now feeds the cable line through an underground crossing. All four local steel upgrades were installed by 1h39m45s.
+* The six-furnace row starts construction at 1h37m05s. It takes ore from x−1 and coal from y69. Long arms put plates onto y68. At 1h39m45s all six furnaces were working. The earlier 112-minute comparison without this row, `kw_mill112`, had made 1,654 ordinary belts. The revised comparison also changed the arm supply and startup orders.
+* By 1h51m55s the six-furnace row, both iron feeds, both starter benches and their two links were installed. The new bus workshop had 114 of 285 parts. All 28 splitter sites visible in the bus district (x80–262, y15–105) were occupied. At 1h52m05s the plan orders a pickup at (22,65) from the iron merge, with a network limit of 160 plates. The bin at (21,65) lies just inside the logistics area of the port at (33,41).
+
+### Bus workshop
+
+[Compiled module](kw_shopline.fk) at (132,69) needs 12 AM1s and no AM2s to build. It takes iron, copper and steel, makes cable, circuits and gears locally, and inserts AM1s directly into the AM2 machine. Its belt outlet supplies the splitter, underground and lab cells. Finished items stay in local bins. The steel pickup shares the main bus. The original shop remains available for older plans.
+
+The isolated supply test filled all eight bins by minute 15 with no withdrawals. It reached 24 AM2s, 160 belts, 40 underground belt ends, 16 splitters, 12 drills, 50 inserters, eight AM1s and two labs. The isolated furnace test delivered 106.5 iron plates/min from minute two to six. Both tests used supplied inputs.
+
+### Field limits
+
+The last survey at 1h58m50s found 130 of 285 parts standing in the bus workshop. The new plate bin was on network 3 with four plates. Its pickup inserter at (22,65) was still a ghost. The plan also draws plates directly from the three existing furnaces at (3,66), (5,66) and (7,66).
+
+By 1h59 the starter made 255 ordinary inserters, down from 298 in the earlier run. It made 73 in the last seven minutes but had none free and 354 on order. Steel production came to 914 plates against 1,064 previously. The next constraint is getting arms and iron to the construction sites. Keep the original circuit feed until the new iron spur is built.
+
+`kw_rush119` reached tick 428400 with future orders still open. The comparison ends here. Later construction, research and flight orders stay in the editable plan through 3h07 and need a fresh replay after the mall changes.
+
+## Earlier field evidence
 
 [Metal district at 3h06m50s](Kilnway-bus-live.png) · [Whole base and future orders](Kilnway-frontier.svg)
 
-The continuous [plan](kilnway.plan) starts at `steady50_ninety`. The current private FK record is `kw_tap187`. The last complete site survey is at 3h06m50s. The end at 3h07 is a measurement point. Change any part of the plan and let FK reuse only matching history.
+The continuous [plan](kilnway.plan) starts at `steady50_ninety`. The previous plan at 2c81c40 produced the private record `kw_tap187`. Its last complete site survey was at 3h06m50s. The end at 3h07 is a measurement point. Change any part of the plan and let FK reuse only matching history.
 
 | Survey | What the game showed |
 |---|---|
@@ -30,7 +70,7 @@ The continuous [plan](kilnway.plan) starts at `steady50_ninety`. The current pri
 
 * The mine workshop took the (3,−32) acid connection before the battery supply arrived. The [pole relocation](kw_minepost.py) keeps the mine assembler powered. At 3h05m10s the replacement pole stood at (1,−32). At 3h06m50s both (3,−32) and (13,−32) held acid and the mine assembler was working. The remaining 30 underground pipe ghosts on the frame supply still interrupt delivery to the east. The layout check now includes this overlap and the replacement pole's reach.
 
-### Open work
+### Open work at 3h07 on the previous plan
 
 * The 3h07 interval shows 169 construction robots, 50 logistic robots and concrete at 11.7%. Over the last seven minutes the factory made 502 belts, 22 underground belts, 15 splitters, 11 AM2s and 113 green packs. The game still reported outstanding demand for 1,209 belts, 146 underground belts, 21 splitters, 89 AM2s and 39 underground pipes. The main grid met demand at the final interval.
 * The iron return has 76 of 86 parts installed and needs ten underground belt pieces. The splitter at (143,61) is still a ghost. Restore this iron branch and the damaged circuit rows before counting their output. Finish the return to feed the old shops without relying on furnace pickups.
@@ -88,7 +128,7 @@ The plan waits for platform creation before placing the hull and for the collect
 
 ## Reproduction
 
-Run from C:/fk/ember with PYTHONPATH=C:/fk. Only the isolated Oracle tests modify test-world conditions. The fuel fixture uses the kw_range119 ore survey and the clearance check reads kw_switch124 and kw_defend132. The stone test reads ember2survey.txt.
+Run from C:/fk/ember with PYTHONPATH=C:/fk. To repeat the early comparison, temporarily set the final line of kilnway.plan to end 119m and run python -B kw_field.py kw_recheck119 with a fresh record name. Use that name as the input to kw_mall_report.py. The working plan retains its full 187-minute horizon. Only the isolated Oracle tests modify test-world conditions. The fuel fixture uses the kw_range119 ore survey and the clearance check reads kw_switch124 and kw_defend132. The stone test reads ember2survey.txt.
 
 ```
 python -B launch_build.py
@@ -103,6 +143,11 @@ python -B kw_chipacid.py --test
 python -B kw_packtest.py --debug
 python -B kw_packmap.py
 python -B kw_columns.py
+python -B kw_gearfeed.py --check
+python -B kw_beltmill.py
+python -B kw_beltmill_test.py
+python -B kw_shopline.py --test
+python -B kw_mall_report.py kw_rush119
 python -B kw_study.py
 python -B kw_pipebench.py
 python -B kw_turbines.py

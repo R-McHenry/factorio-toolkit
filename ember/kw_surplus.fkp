@@ -1,0 +1,5 @@
+fkp 3 kw_surplus
+inst parts literal origin 0,0 rot 0
+e parts/1 small-electric-pole 20,65
+e parts/2 inserter 22,65 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"iron-plate","type":"item"}}'
+e parts/3 storage-chest 21,65
