@@ -1,8 +1,8 @@
 """Faster FK construction observations for Kilnway. Run as kw_field.py.
 
-Only the three entity-set fields of a construction Look are projected from
-the position rows. All action, timing, scheduling and full view paths stay
-native. Every call rereads the game. Only geometric conversions are cached.
+Project construction geometry from position rows and reuse a paused
+observation until the next action. FK retains scheduling and recording.
+A command always invalidates the reading, even within one paused tick.
 """
 from dataclasses import replace
 from functools import lru_cache
@@ -106,12 +106,91 @@ def look(game, play, row):
     return result
 
 
+_native_look = field.driver.Play.look
+_native_unbuilt = field.driver.unbuilt
+_sample = field.record.sample
+
+
+class StampChecks:
+    """Give native unbuilt only the facings an individual stamp can query.
+
+    FK rebuilds a direction map for each strict paste. Index a frozen set
+    once per observation, keyed by the full cell (including any surface)
+    and name. Ghost, removal and upgrade checks still see all their rows.
+    """
+    def __init__(self):
+        self.rows = None
+        self.index = {}
+
+    def __call__(self, state, look):
+        rows = look.standing_facing
+        if not state.intended or not isinstance(rows, frozenset) or len(rows) <= len(state.intended):
+            return _native_unbuilt(state, look)
+
+        if rows is not self.rows:
+            index = {}
+            for row in rows:
+                key = row[:2]
+                index[key] = None if key in index else row
+            self.rows, self.index = rows, index
+
+        facing = set()
+        for pieces in (state.intended, state.turned or ()):
+            for cell, name, _ in pieces:
+                key = cell, name
+                if key in self.index:
+                    row = self.index[key]
+                    if row is None:
+                        # Conflicting directions. Preserve FK's original iteration order.
+                        return _native_unbuilt(state, look)
+                    facing.add(row)
+        return _native_unbuilt(state, replace(look, standing_facing=frozenset(facing)))
+
+
+class PendingSample:
+    """An action's post-command reading, used only if FK consults it."""
+    def __init__(self, game):
+        self.game = game
+        self.row = None
+
+    def __getattr__(self, attr):
+        if self.row is None:
+            self.row = _sample(self.game)
+        return getattr(self.row, attr)
+
+
+def same_tick(play, tick, read, act):
+    """One paused tick. Every command invalidates the preceding observation.
+
+    The driver replaces its private sample after each act. No time passes
+    between consecutive commands. Let the next condition or built check take
+    the sample it needs. Interval rows and recorded reads stay on native FK.
+    """
+    current = None
+
+    def observe():
+        nonlocal current
+        if current is None:
+            current = read()
+        return current
+
+    def perform(action):
+        nonlocal current
+        current = None
+        with patch.object(field.record, 'sample', PendingSample):
+            return act(action)
+
+    with patch.object(field.driver, 'unbuilt', StampChecks()):
+        return _native_look(play, tick, observe, perform)
+
+
 def install():
     _checked.clear()
     _cell.cache_clear()
     _catalog.cache_clear()
     field.driver._look_of = look
     field.cp.resume_point = field.recent
+    field.driver.Play.look = same_tick
 
 
 if __name__ == '__main__':

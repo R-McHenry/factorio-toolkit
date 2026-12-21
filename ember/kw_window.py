@@ -64,6 +64,10 @@ def report(series,start=None,end=None):
         enemy=sum(n-prev['alerts'].get('kills',{}).get(k,0) for k,n in killed.items()
                   if k.endswith(('-biter','-spitter','-spawner','-worm-turret')))
         print(f'  Enemy kills {enemy}    losses {combat("lost")}    open ghosts {sum(now["ghosts"].values())}')
+        alerts=now['alerts']
+        print('  FK reports',sum(alerts.get('out-of-reach',{}).values()),'jobs outside construction range,',
+              sum(alerts.get('no-robots',{}).values()),'in range waiting for builders,',
+              sum(alerts.get('no-material',{}).values()),'ghosts short of parts (may overlap).')
         lost=prev['alerts'].get('lost',{})
         first=next((t for t in times if d[t]['alerts'].get('lost',{})!=lost),None)
         if first is not None:
@@ -193,6 +197,40 @@ def workshop_gaps(stem,end=None):
             print(f'    {t/3600:6.2f}m  {pos:11} {n:22} '+', '.join(f'{k} x{q}' for k,q in qty.most_common()))
 
 
+def starter(stem,end=None):
+    """A converted assembler must never put construction parts into the science belt."""
+    from collections import Counter
+    checks=0
+    incidents=[]
+    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel'.split()
+    stamps={}
+    for line in record(stem,'.jsonl').open('rb'):
+        if b'"view"' not in line and b'"action"' not in line:continue
+        r=json.loads(line)
+        if r['row']=='action' and r.get('name') in names:
+            done,built=r.get('done'),r.get('built')
+            if not done or (end and done>3600*end):continue
+            if built and (not end or built<=3600*end):stamps[r['name']]=f'{built/3600:.2f}m'
+            else:stamps.setdefault(r['name'],'ordered')
+        if r['row']!='view' or not r['words'].startswith('read ') or (end and r['tick']>3600*end):continue
+        on_belt=Counter()
+        count=0
+        for k,b in r['result']['seen'].items():
+            if k.split('/')[-1] not in ('12,-1,transport-belt','13,-1,transport-belt') or b['state']!='standing':continue
+            count+=1
+            for _,item,n in b['holds']:
+                if not item.endswith('-science-pack'):on_belt[item]+=n
+        if count:
+            checks+=1
+            if on_belt:incidents.append((r['tick']/3600,dict(on_belt)))
+    print(stem,'   Starter orders and completion minute')
+    for row in (names[:7],names[7:]):
+        print('  '+'    '.join(f'{name} {stamps.get(name,"pending")}' for name in row))
+    print(f'  Lab belt at (12,-1) and (13,-1) surveyed {checks} times. Surveys with construction items {len(incidents)}.')
+    if incidents:print('  First unexpected cargo at %.2fm'%incidents[0][0],incidents[0][1])
+    return checks,incidents
+
+
 def window(minutes,planfile='kilnway-open.plan'):
     source=Path(planfile).read_text(encoding='utf8')
     m=re.search(r'(?m)^end (\d+)m\s*\Z',source)
@@ -213,6 +251,7 @@ def main():
     ap.add_argument('--start',type=int)
     ap.add_argument('--end',type=int)
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
+    ap.add_argument('--starter',action='store_true',help='Check early build milestones and the original lab belt for misplaced items.')
     ap.add_argument('--workshops',action='store_true',help='Show full outputs and unfilled ingredient deliveries with coordinates.')
     ap.add_argument('--plan',choices=['kilnway.plan','kilnway-open.plan'],default='kilnway-open.plan')
     ap.add_argument('--play',metavar='NEW_RECORD')
@@ -243,6 +282,8 @@ def main():
     report(rows,args.start,args.end)
     if args.fronts:
         for name in rows:fronts(name,args.end)
+    if args.starter or args.play:
+        for name in rows:starter(name,args.end)
     if args.workshops:
         for name in rows:workshop_gaps(name,args.end)
     if args.play:
