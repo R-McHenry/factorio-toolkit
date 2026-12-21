@@ -95,8 +95,9 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
-    'Reinvestment':'study caseShop robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
+    'Reinvestment':'starter study caseShop longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
+    'Quarry':'eastpit preQuarry nearStone fireBrick',
     'Explosives':'gray grayHandling chargeTools blast blastStore charges chargeEast',
     'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
     'Flight':'dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses',
@@ -116,7 +117,10 @@ def fronts(stem,end=None):
             if not at or (end and at>end*3600):continue
             tag=r.get('name')
             if r['row']=='action' and tag in wanted and r['words'].startswith('paste '):
-                pieces=(r.get('changed') or {}).get('intended') or []
+                # Strict stamps retain every intended tile. Ordinary construction
+                # logs only the entities whose ghosts were actually ordered.
+                delta=r.get('changed') or {}
+                pieces=delta.get('intended') or delta.get('pasted') or []
                 if pieces:stamps[tag]=[(tuple(q),n) for q,n,*_ in pieces]
             if r['row']!='view' or not r['words'].startswith('read '):continue
             box=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])

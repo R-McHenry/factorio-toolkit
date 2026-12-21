@@ -387,9 +387,9 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
   # Make the bridge arms in the starter before the belt mill and remote shops compete.
   at 91m05s
   recipe @-4,2 assembling-machine-1 long-handed-inserter
-  carry inserter 16 in @-4,2
-  carry iron-plate 16 in @-4,2
-  carry iron-gear-wheel 16 in @-4,2
+  carry inserter 10 in @-4,2
+  carry iron-plate 10 in @-4,2
+  carry iron-gear-wheel 10 in @-4,2
   at 96m
   recipe @-4,2 assembling-machine-1 stone-furnace
   carry stone 5 in @-4,2
@@ -478,13 +478,16 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
 ]
 [
   # Iron from the paired return and boards direct from the swarm buffer.
-  when done robotBoards
-  at 94m
+  at 91m20s
   foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
+]
+[
+  when done robotBoards and done foundryArms
   wire @-9,42 small-electric-pole @-10,45 small-electric-pole copper
 ]
 [
-  when research fast-inserter and done foundryArms
+  # Ship the first two dozen ordinary inserters before the fast press draws from the belt.
+  when research fast-inserter and done foundryArms and finished @-8,46 >= 24
   at 97m
   foundryFast: paste kw_foundryarms_fast.fkp @0,0 ghosts strict
   wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper
@@ -494,7 +497,7 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
 ]
 on fastStock repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 and have iron-plate >= 12 do carry iron-plate 12 in @-14,46 --slot 0
 on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 do carry electronic-circuit 12 in @-14,46 --slot 1
-# Reuse the fuel requester. The first 16 long arms are already underway.
+# Reuse the fuel requester. The first ten long arms are already underway.
 [
   at 93m30s
   recipe @-4,2 assembling-machine-1 iron-chest
@@ -563,6 +566,58 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
   carry firearm-magazine 12 in @17,-38
   at 119m
   request @-19,1 requester-chest battery=16 steel-plate=8 electric-engine-unit=8 electronic-circuit=18
+]
+# Ship both products while the starter's two output bins and arms are under construction.
+on tunnelPickup repeat 20s when time < 120m and done tunnelRecipe and finished @22,56 >= 1 and ghosts underground-belt >= 2 do carry underground-belt 6 out @22,56
+on splitPickup repeat 30s when time < 120m and done splitRecipe and finished @22,53 >= 1 and free splitter < 6 do carry splitter 2 out @22,53
+# Take copper from the three reserves at the drill field. Keep the west belt
+# supplying circuits while both wire presses draw from buffered plates.
+[
+  at 99m
+  carry copper-plate 50 out @-39,33
+  carry copper-plate 44 in @-12,40
+  at 100m
+  carry copper-plate 96 out @-44,28
+  carry copper-plate 80 in @8,2
+  at 103m30s
+  carry copper-plate 90 out @-44,33
+  carry copper-plate 54 in @-12,40
+  carry copper-plate 32 in @8,2
+  at 108m
+  carry copper-plate 84 out @-39,33
+  carry copper-plate 76 in @8,2
+  at 113m
+  carry copper-plate 90 out @-44,28
+  carry copper-plate 80 in @8,2
+]
+[
+  at 104m55s
+  read -80,-55,220,118
+]
+# Free the long-arm output while its collection box competes for steel.
+on longPickup repeat 30s when time > 105m and time < 130m and done longBin and finished @0,6 >= 1 and ghosts long-handed-inserter >= 1 do carry long-handed-inserter 10 out @0,6
+# Two existing green circuit assemblers can feed the network between red crafts.
+on shareEast repeat 15s when time > 105m and time < 134m and finished @36,-27 >= 1 and have electronic-circuit < 30 do carry electronic-circuit 3 out @36,-27
+on shareWest repeat 15s when time > 105m and time < 134m and finished @28,-27 >= 1 and have electronic-circuit < 30 do carry electronic-circuit 3 out @28,-27
+# Collect the kiln outputs directly when there is no stock in the quarry bin.
+on bricksOne repeat 60s when time > 105m and time < 140m and finished @70,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @70,6
+on bricksTwo repeat 60s when time > 105m and time < 140m and finished @72,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @72,6
+on bricksThree repeat 60s when time > 105m and time < 140m and finished @74,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @74,6
+on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @76,6
+[
+  at 105m05s
+  carry iron-plate 90 out @3,72
+  carry electronic-circuit 15 in @28,32
+  carry iron-plate 40 in @-8,40
+  at 109m
+  carry iron-plate 65 out @3,72
+  carry iron-plate 40 in @-8,40
+  at 114m
+  carry iron-plate 70 out @3,72
+  carry iron-plate 55 in @-8,40
+  at 119m
+  carry iron-plate 65 out @3,72
+  carry iron-plate 55 in @-8,40
 ]
 # Drill and plastic support
 [
@@ -1316,11 +1371,11 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
 
 # One land-mine unlock. The grenade machine draws coal from x50.
 [
-  # Build the equipment on the early arm supply. The wall and magazine
-  # chains can start as soon as the five machine bodies and research exist.
+  # Install the transfers before the smelter orders consume the first arm stock.
+  at 92m50s
+  grayHandling: paste kw_ordnance_arms.fkp @0,0 ghosts strict
   at 98m20s
   gray: paste kw_ordnance_grey.fkp @0,0 ghosts strict
-  grayHandling: paste kw_ordnance_arms.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @43,11 small-electric-pole copper
   when research military-science-pack and built gray
   recipe @35,16 assembling-machine-1 firearm-magazine
@@ -1703,9 +1758,9 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
   at 98m30s
   quickArms: paste sb_fast.fkp @0,0 ghosts strict
   when built quickArms
-  carry inserter 24 in @4,5
-  carry iron-plate 48 in @4,5
-  carry electronic-circuit 48 in @4,5
+  carry inserter 20 in @4,5
+  carry iron-plate 40 in @4,5
+  carry electronic-circuit 40 in @4,5
 ]
 # Paired red circuits and chemical science. The return belts feed this bus slice.
 [
@@ -2277,7 +2332,8 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
   packSteel: paste kw_metalway_pack.fkp @0,0 ghosts strict
 ]
 [
-  when done eastpit and built shopPort and research fast-inserter
+  when done eastpit and research fast-inserter
+  at 105m05s
   fireBrick: paste kw_firebox_brick.fkp @0,0 ghosts strict
   wire @64,-14 small-electric-pole @69,-18 small-electric-pole copper
 ]

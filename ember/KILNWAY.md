@@ -30,7 +30,7 @@ python -B kw_cast_test.py
 python -B kw_atlas12.py
 ```
 
-The first four commands check the schedule, placement, power, belt paths and lab feeds. The next three run isolated supplied tests for the perimeter, science and steel. The final command refreshes ten atlas views directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first command compares the same 17 minutes of two completed campaigns. The second starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
+The checks cover scheduling, placement, power, belt paths, research and lab feeds. The supplied tests cover the gate, perimeter, science and steel. The final command refreshes the atlas directly from the FK stamps and spider survey. The atlas shows planned placements including replacements and temporary attacks. Use [the observation runner](kw_window.py) to change just the end time on a separate copy. The original plan stays at four hours. The first command compares the same 17 minutes of two completed campaigns. The second starts a bounded replay and keeps a copy of the exact input beside its record. Give each new run a fresh name.
 
 ```powershell
 python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132
@@ -41,7 +41,7 @@ The runner preserves FK's exit status. Compare the recorded tick against the req
 
 ## Reading the field
 
-Use **View** in the [atlas](Kilnway-atlas.html) to compare the construction plan with five timestamped surveys from `kw_fortress116`. Mint marks standing equipment and amber marks ghosts. Dim shapes have no confirmation in that survey.
+Use **View** in the [atlas](Kilnway-atlas.html) to compare the construction plan with timestamped campaign surveys. Mint marks standing equipment and amber marks ghosts. Dim shapes have no confirmation in that survey.
 
 1. Run `python -B kw_window.py RECORD --fronts` for the latest complete survey of each construction order. Each row compares standing buildings with the exact items ordered in that replay. A partial map read never replaces a larger survey. Check the timestamps before comparing distant sites.
 2. Read the production differences over the window and the installed count at both ends. Check the main grid's `met` ratio and the number of idle builders.

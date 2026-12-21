@@ -61,9 +61,15 @@ def data():
 
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
+    return (read_layers(sites, 'kw_lift105', (5985, 6210, 6295)) +
+            read_layers(sites, 'kw_transfer105', (6210, 6295)) +
+            read_layers(sites, 'kw_fortress116', (5985, 6210, 6300, 6715, 6955)))
+
+
+def read_layers(sites, run, times):
     from collections import Counter
     from kw_window import record
-    source=record('kw_fortress116','.jsonl')
+    source=record(run,'.jsonl')
     if not source.exists():return []
     result=[]
     with source.open(encoding='utf8') as f:
@@ -72,7 +78,7 @@ def survey_layers(sites):
             r=json.loads(s)
             if r.get('row')!='view':continue
             seconds=int(r['tick']/60)
-            if seconds not in (5985,6210,6300,6715,6955):continue
+            if seconds not in times:continue
             seen={}
             for k,b in r['result']['seen'].items():
                 i,j,n=k.split('/')[-1].split(',')
@@ -90,7 +96,9 @@ def survey_layers(sites):
                 if info:detail[idx]=' · '.join(info)
             zone='West gate' if seconds in (6210,6300) else 'Starter'
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
-            result.append(dict(label=label,zone=zone,state=state,detail=detail))
+            if run == 'kw_transfer105':label += ' · First transfer test'
+            if run == 'kw_lift105':label += ' · Direct pickups'
+            result.append(dict(label=label,run=run,zone=zone,state=state,detail=detail))
     return result
 
 
@@ -105,7 +113,7 @@ select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;pa
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90]];
+const tabs=[['Perimeter',-340,-354,636,294],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Military science',31,9,53,24],['Quarry',57,-24,83,13]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -136,7 +144,7 @@ const interior=k=>names[k][1].startsWith('kw_rim_spur');
 const show=k=>interior(k)?toggle('inland').checked:toggle('builds').checked||names[k][1].startsWith('kw_rim_')||['roboport','land-mine','gun-turret'].includes(names[k][2]);
 for(const id of ['reach','targets','builds','inland'])toggle(id).onchange=()=>{active=-1;draw()};
 function statusLine(){
- if(layer){toggle('rimStats').textContent='kw_fortress116 · Mint standing · Amber ghost · Dim unconfirmed · Planned footprints';return}
+ if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · Planned footprints';return}
  const filled=toggle('inland').checked;
  toggle('rimStats').textContent=field.ring.toLocaleString()+' perimeter mines · 4 rows · '+(field.posts-(filled?0:field.inland))+' new ports · '+(filled?field.ground.toLocaleString()+' land tiles in reach':field.blind.toLocaleString()+' land tiles out of reach in orange');
 }

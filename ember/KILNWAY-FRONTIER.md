@@ -55,7 +55,17 @@ The [additional labs](kw_supplement.plan) take red and green packs from seven an
 
 The [perimeter test](KILNWAY-PERIMETER.md) verified a closed loop and self-replacement after contact in the supplied game lab. Commission the same design from real production by following `kw_window.py` and the patrol readings.
 
-* **kw_fortress116** ran from 1h30 to 1h56. Production included 107 construction robots, 2,346 belts, 295 inserters, 150 underground belts and 19 AM2s. At 1h55m55s the study had all 38 placements, the steel row had 174 of 200, and the western guard had four guns loaded with 84 magazines behind all 33 pipes. The eastern reach had 26 of its first 59 placements. The survey showed four missing inserters on the two new arm lines and three on the military science line. At 1h56 there were 209 builders with 202 idle. The base owed 144 small poles, 357 inserters and 24 steel furnaces. Supply the missing arm and power connections before adding more builders. Use `python -B kw_window.py kw_fortress116 --fronts` to compare each order with its latest complete survey.
+Compare the same opening from 1h30 to **1h45**. All three observations used the same four-gun guard.
+
+| Record | Inserters made | Underground belts made | Splitters made | Builders busy / total at 1h45 | Open ghosts |
+|---|---:|---:|---:|---:|---:|
+| kw_fortress116 | 156 | 90 | 13 | 12 / 159 | 1,357 |
+| kw_transfer105 | 196 | 6 | 1 | 5 / 134 | 1,399 |
+| kw_lift105 | 470 | 66 | 1 | 138 / 138 | 1,100 |
+
+The second run placed the inserter line ahead of 107 smelter arms. It completed the machine and stalled on the outlet for underground belts. In the third run, robots collected underground belts and splitters from the machines and carried copper from three reserve furnaces to the two wire presses. At 1h44m55s all 78 starter pieces, 17 ordinary and seven fast inserter line pieces, and 18 military science pieces stood. The splitter press held three circuits against a five-circuit recipe. The quarry had 80 of 84 pieces, with three drills and its storage chest missing. The long inserter machine held ten completed arms next to another chest ghost.
+
+* **kw_fortress116** ran from 1h30 to 1h56. Production included 107 construction robots, 2,346 belts, 295 inserters, 150 underground belts and 19 AM2s. At 1h55m55s the study had all 38 placements, the steel row had 174 of 200, and the western guard had four guns loaded with 84 magazines behind all 33 pipes. The eastern reach had 26 of its first 59 placements. The survey showed four missing inserters on the two new arm lines and three on the military science line. At 1h56 there were 209 builders with 202 idle. The base owed 144 small poles, 357 inserters and 24 steel furnaces. Use `python -B kw_window.py kw_fortress116 --fronts` to compare each order with its latest complete survey.
 
 * **kw_outlets106** moved the four press outlets to 1h31, ordered the western mine at 1h40m10s and fitted the second iron tap at 1h42. Against **kw_ring112** over minutes 90–106, inserters rose from 166 to 352, underground belts from 6 to 82, drills from 8 to 23 and green science from 82 to 168. All four capped arms were installed by 1h39m45s. At 1h46 all 133 builders were busy. The earlier trial had 123 of 129 idle. Yellow belts fell from 1,508 to 1,362, while total open construction orders rose from 2,404 to 4,094. The two eastern mine assemblers were waiting for the poles in the explosives order. The [opening orders](KILNWAY-PERIMETER.md) bring those inputs forward.
 

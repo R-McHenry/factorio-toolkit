@@ -1,4 +1,4 @@
-# Reuse the fuel requester. The first 16 long arms are already underway.
+# Reuse the fuel requester. The first ten long arms are already underway.
 [
   at 93m30s
   recipe @-4,2 assembling-machine-1 iron-chest

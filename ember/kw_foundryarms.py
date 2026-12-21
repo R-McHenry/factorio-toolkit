@@ -20,13 +20,16 @@ ORDERS="""[
 ]
 [
   # Iron from the paired return and boards direct from the swarm buffer.
-  when done robotBoards
-  at 94m
+  at 91m20s
   foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
+]
+[
+  when done robotBoards and done foundryArms
   wire @-9,42 small-electric-pole @-10,45 small-electric-pole copper
 ]
 [
-  when research fast-inserter and done foundryArms
+  # Ship the first two dozen ordinary inserters before the fast press draws from the belt.
+  when research fast-inserter and done foundryArms and finished @-8,46 >= 24
   at 97m
   foundryFast: paste kw_foundryarms_fast.fkp @0,0 ghosts strict
   wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper

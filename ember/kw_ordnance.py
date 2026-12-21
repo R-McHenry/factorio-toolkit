@@ -166,11 +166,11 @@ def grey():
     # Input capacities limit each brick or iron charge to one stack.
     return f"""# One land-mine unlock. The grenade machine draws coal from x50.
 [
-  # Build the equipment on the early arm supply. The wall and magazine
-  # chains can start as soon as the five machine bodies and research exist.
+  # Install the transfers before the smelter orders consume the first arm stock.
+  at 92m50s
+  grayHandling: paste {HANDLING}.fkp @0,0 ghosts strict
   at 98m20s
   gray: paste {GREY}.fkp @0,0 ghosts strict
-  grayHandling: paste {HANDLING}.fkp @0,0 ghosts strict
   wire @43,4 {P} @43,11 {P} copper
   when research military-science-pack and built gray
   recipe @35,16 assembling-machine-1 firearm-magazine

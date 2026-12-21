@@ -36,6 +36,8 @@ The [opening orders](kilnway.plan) collect rounds every 15 seconds and dispatch 
 
 The reinforced campaign run `kw_fortress116` reached **1h56**. In the [atlas](Kilnway-atlas.html), select **1h43m30s · West gate** under **View**. The four guns held 44 magazines and all 33 pipes were standing. At 1h55m55s the guns held 84 magazines with all 33 pipes intact. The run recorded zero kills and zero losses. This checks installation and resupply in a quiet window. The three-wave test below checks combat. At 1h56 explosives research was at 46% and mine production had yet to start.
 
+In the next opening, `kw_transfer105`, the campaign recorded 12 small biter kills and zero losses by 1h45. At 1h44m55s all 33 pipes and four guns stood with 41 magazines. The [atlas](Kilnway-atlas.html) keeps this observation under **First transfer test**. The **Direct pickups** run reached 1h45 with the guard loaded with 44 magazines and no kills. All five military science machines and their 13 handling pieces were standing.
+
 ## Verification
 
 The [western approach test](kw_approach_test.py) challenged three guns with separate waves of 50 and 36 small biters. Both tests passed. The sustained test then sent three groups of 64 at all four guns. The fixture reloaded ammunition before each wave and left all damage in place. With one barrier layer the third wave destroyed a gun. With the reinforced barrier all 192 attackers died, all four guns and all 27 furnace and belt pieces survived, and 28 of 33 pipes remained. The lowest gun health was 386/400.

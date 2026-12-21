@@ -22,7 +22,8 @@ STARTS=[(54,0),(98,40),(87,86),(127,88)]
 
 def plan():
     return '''[
-  when done eastpit and built shopPort and research fast-inserter
+  when done eastpit and research fast-inserter
+  at 105m05s
   fireBrick: paste kw_firebox_brick.fkp @0,0 ghosts strict
   wire @64,-14 small-electric-pole @69,-18 small-electric-pole copper
 ]
