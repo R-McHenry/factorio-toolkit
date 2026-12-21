@@ -1,0 +1,24 @@
+fkp 3 kw_chipacid
+inst parts literal origin 0,0 rot 0
+e parts/1 pipe-to-ground 215,42 W
+e parts/2 pipe-to-ground 221,42 E
+e parts/3 pipe-to-ground 223,44 W
+e parts/4 pipe-to-ground 232,44 E
+e parts/5 pipe-to-ground 233,44 W
+e parts/6 pipe-to-ground 242,44 E
+e parts/7 pipe-to-ground 243,44 W
+e parts/8 pipe-to-ground 252,44 E
+e parts/9 pipe-to-ground 253,44 W
+e parts/10 pipe-to-ground 263,44 E
+e parts/11 pipe-to-ground 264,44 W
+e parts/12 pipe-to-ground 272,44 E
+e parts/13 pipe 222,42
+e parts/14 pipe 222,43
+e parts/15 pipe 222,44
+e parts/16 pipe 273,44
+e parts/17 pipe-to-ground 273,45
+e parts/18 pipe-to-ground 273,53 S
+e parts/19 pipe-to-ground 273,54
+e parts/20 pipe-to-ground 273,61 S
+e parts/21 pipe-to-ground 273,62
+e parts/22 pipe-to-ground 273,68 S

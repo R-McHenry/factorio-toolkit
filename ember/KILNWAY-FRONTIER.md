@@ -1,6 +1,6 @@
 # Kilnway • frontier and flight
 
-[Continuous plan](kilnway.plan) · [Observed construction and future sites](Kilnway-frontier.svg) · [Two platform configurations](Kilnway-orbit.svg)
+[Continuous plan](kilnway.plan) · [Observed construction and future sites](Kilnway-frontier.svg) · [Science belt map](Kilnway-science.svg) · [Two platform configurations](Kilnway-orbit.svg)
 
 ## Field evidence
 
@@ -13,19 +13,32 @@ The plan starts once at steady50_ninety. The latest observation is kw_defend132 
 
 ## Advanced production
 
-The modules compile independently. Ground placement and power checks cover 166 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment exercised the new power and territory orders. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
+The modules compile independently. Ground placement and power checks cover 210 new loads and compare the eastern footprints against the surveyed cliffs and water. The 132-minute experiment predates the relocated academy and belted science rows. The late recipe releases, extended lab requests, launch feeds, screen and platform actions remain untested in the field.
 
 | Supplied fixture | Result | Field connections |
 |---|---|---|
-| Purple | 18.75 packs/min | Two rail machines and a stick press feed three AM2s. The starter batch orders enough material for 51 packs. Supply stone, steel, iron, modules and electric furnaces. |
-| Yellow | 20.25 packs/min | Three AM2s consume frames, lightweight structures and processors. The first order is for 150 packs. |
+| Purple | 18.75 packs/min | Isolated row with five belt inlets, local sticks and rails, and three pack assemblers. |
+| Yellow | 20.25 packs/min | Isolated row with belts for frames, low-density structures and processors. |
 | White | 60 packs/min | Four AM2s tested at zero gravity and pressure with external ice, carbon and plates. Asteroid supply and the return to the ground still require a platform test. |
 | Launch | 27 processors and 24 rocket fuel/min | Six processor AM2s, eight fuel AM2s and four solid fuel plants. The test supplied both circuit types and kept fluid networks filled. Measured minutes 2 through 6. |
 | Uranium | 271 ore processing cycles, 20 fuel cells in ten minutes | Actual surveyed patch reproduced in the lab. Twenty drills, six centrifuges, one unbarreler and one cell assembler. The test supplied 120 acid barrels and 100 iron. U-235 yield varies. |
 
 The uranium survey counted 1,943,313 ore across 484 tiles. The power line crosses north of the cliff. Sulfuric acid barrels enter at (410,99), iron at (446,56). The cell shop releases at nuclear power, independently of the earlier processing unlock. Acid barrel production, delivery and fuel reprocessing still need field work.
 
-The circuit tails at y50 and y55 continue to the processor bank. Connect acid at (273,69) and light oil at (285,69). At full speed budget 540 green and 54 red circuits plus 135 acid/min for the processors. The fuel machines need 2,640 light oil/min including solid fuel. The plan orders a first 50-part fill for each silo. Sustained reload, cargo delivery, starter-pack launch and creation of the platform remain open. The science inputs are initial batches from network stock. Their orders do not create the input materials.
+The circuit tails at y50 and y55 continue to the processor bank. The battery acid header continues to (273,69). Connect light oil at (285,69). At full speed budget 540 green and 54 red circuits plus 135 acid/min for the processors. The fuel machines need 2,640 light oil/min including solid fuel. The plan orders a first 50-part fill for each silo. Sustained reload, cargo delivery, starter-pack launch and creation of the platform remain open.
+
+## Belted science
+
+[Compiled layout](Kilnway-science.svg) · [Reusable pack rows](kw_packs.py) · [Launch and quarry connections](kw_packfeed.py) · [Joined test](kw_packtest.py)
+
+The joined test starts with empty launch bins. The first packs of both colors reached storage in minute five. At six minutes the bins held 29 purple and 27 yellow packs. At ten minutes they held 105 and 103. That is **76 of each in the four-minute measurement window**. Use 18/min for sizing. Transfers arrive in batches, and the two dedicated productivity assemblers supply six modules/min.
+
+* Purple at (237,116) draws stone and bricks from the original quarry, steel from the last splitter, and iron for sticks from the mall drop. Red and green circuits continue past the module shop. Two productivity assemblers and one electric furnace assembler supply the row directly. The separate quarry test delivered 120 stone and 75 bricks/min against a budget of 90 and 60.
+* Yellow at (218,132) receives frames directly from the west. [The frame factory](kw_frames.py) includes electric engines. [Its supply line](kw_framefeed.py) taps motors and green circuits, produces batteries from plates and acid, and pipes lubricant from (−19,−15). The acid tap at (2,−22) feeds both batteries and [six processors](kw_chipacid.py). The frame test delivered 6.75/min.
+* Two inserters feed yellow from the launch district when the network has more than 50 of the respective item. This gives the first rocket priority. Other consumers can still draw from those stocks. Allow 18 low-density structures and 12 processors/min for yellow at 18 packs/min. Both launch bins held 50 at minutes six and ten in the joined test.
+* The two output chests at (245,142) and (225,145) serve the existing laboratory requester. None of the eight ingredient ports requires a carry order. The ten layouts including supply routes and the academy need 1,367 straight or turning belts, 76 underground belt pieces and 160 underground pipe pieces, plus the launch spine changes.
+
+The test uses the surveyed quarry with coal, powered buildings, and supplied plates, steel, circuits, plastic, engine units, lubricant and sulfuric acid at the factory boundaries. It exercises actual acid and lubricant routes, batteries, electric engines, frames, rails, productivity modules, furnaces, low-density structures, processors and both science rows. It does not test upstream capacity, competing rocket launches, robot construction or pack consumption. The 135-minute inspection horizon still precedes these unlocks in the observed run.
 
 ## First flight
 
@@ -35,12 +48,20 @@ The plan waits for platform creation before placing the hull and for the collect
 
 ## Reproduction
 
-Run from C:/fk/ember with PYTHONPATH=C:/fk. Only the isolated Oracle tests modify test-world conditions. The fuel fixture uses the kw_range119 ore survey and the clearance check reads kw_switch124.
+Run from C:/fk/ember with PYTHONPATH=C:/fk. Only the isolated Oracle tests modify test-world conditions. The fuel fixture uses the kw_range119 ore survey and the clearance check reads kw_switch124 and kw_defend132. The stone test reads ember2survey.txt.
 
 ```
+python -B launch_build.py
 python -B kw_packs.py --check
+python -B kw_quarryfeed.py --lab
+python -B kw_frames.py --test
+python -B kw_framefeed.py --test
+python -B kw_packfeed.py
 python -B kw_frontier.py
 python -B kw_launch.py --check
+python -B kw_chipacid.py --test
+python -B kw_packtest.py --debug
+python -B kw_packmap.py
 python -B kw_screen.py
 python -B kw_ship.py
 python -B kw_check.py

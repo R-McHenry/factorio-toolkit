@@ -1,28 +1,16 @@
 import Assembler, Chest from "machines.fk"
-module Binfirst box (0,0) (0,0) {
-  b = Literal<file="kw_packbin.ent"> @(0,0)
-  port take: out flying-robot-frame @cells (0,0)
-}
-module Binsecond box (0,0) (0,0) {
-  b = Literal<file="kw_packbin.ent"> @(0,0)
-  port take: out low-density-structure @cells (0,0)
-}
-module Binthird box (0,0) (0,0) {
-  b = Literal<file="kw_packbin.ent"> @(0,0)
-  port take: out processing-unit @cells (0,0)
-}
-module Pack box (0,-2) (8,13) {
+module Pack box (0,0) (8,13) {
   line = Literal<file="kw_yellow.ent"> @(0,0)
-  first = Binfirst @(0,-2)
-  net usefirst: first.take -> bench0.feed, bench1.feed, bench2.feed
-  second = Binsecond @(1,-2)
-  net usesecond: second.take -> bench0.feed, bench1.feed, bench2.feed
-  third = Binthird @(8,-2)
-  net usethird: third.take -> bench0.feed, bench1.feed, bench2.feed
+  port first: in flying-robot-frame @(0,0,w)
+  net usefirst: first -> bench0.feed, bench1.feed, bench2.feed
+  port second: in low-density-structure @(1,0,n)
+  net usesecond: second -> bench0.feed, bench1.feed, bench2.feed
+  port third: in processing-unit @(8,0,n)
+  net usethird: third -> bench0.feed, bench1.feed, bench2.feed
   bench0 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(4,3)
   bench1 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(4,7)
   bench2 = Assembler<entity=assembling-machine-2,recipe=utility-science-pack> @(4,11)
   finished = Chest<entity=storage-chest> @(7,13)
   net science: bench0.take, bench1.take, bench2.take -> finished.fill
 }
-row = Pack @(140,116)
+row = Pack @(218,132)

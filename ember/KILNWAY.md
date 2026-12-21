@@ -4,7 +4,7 @@ Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from *
 
 ## Frontier and flight
 
-[2h11m50s field inspection](Kilnway-frontier.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
+[2h11m50s field inspection](Kilnway-frontier.svg) · [Belted purple and yellow](Kilnway-science.svg) · [Science platform and propulsion refit](Kilnway-orbit.svg) · [Tests and open connections](KILNWAY-FRONTIER.md)
 
 The latest four-minute comparison is **kw_defend132**. At 2h12 explosives was 55% researched. The swarm had installed all 44 steel furnaces, 672 trunk entities and 600 shop entities. The ore supply is still missing. Do not project lab rates onto the save. The plan has been restored to a 135-minute inspection horizon. Extend that line to observe later work.
 
@@ -94,7 +94,7 @@ Construction releases can now overlap. Shared workshop batches still have timed 
 
 [Compiled metal district](Kilnway-spine.svg) shows the current plan. Iron, copper and steel run east at y60, y63 and y66. An upstream iron split supplies eight steel furnaces. Ten branches supply the construction mall, circuit pairs, engine line and oil equipment shop. All three belts cross x116–232. Four circuit chests feed a common eastbound belt on y55 and the engine chest feeds y57. These are shared buffers. New downstream consumers compete with robot pickup. Both belts now continue through the science bay to x232.
 
-The science branch mixes plastic with sulfur at (209,51). The sulfur requester is at (212,51). The mixed belt turns east along y53 and feeds the paired rows at x222. The feed takes a requester from the old flying-frame block after the two earlier requesters have been used. Restore a requester or belt inputs when restarting frames. The dimmed sb_second overlay is a compiled optional 24-furnace stack. Supply a second full iron ore belt southbound at (133,26). The top output of the splitter at (117,26) now supplies its coal. Connect the poles at (123,39) and (129,38) when issuing it. Its belt at y59 shares the splitter at x139 with y60. The active plan includes the splitter and leaves the second stack off the construction queue until a second ore feed exists. One yellow belt of ore already matches 24 steel furnaces at base speed.
+The science branch mixes plastic with sulfur at (209,51). The sulfur requester is at (212,51). The mixed belt turns east along y53 and feeds the paired rows at x222. The feed takes a requester from the old flying-frame block after the two earlier requesters have been used. The new frame line at (189,122) uses belts and pipes, leaving the requester with chemical science. The dimmed sb_second overlay is a compiled optional 24-furnace stack. Supply a second full iron ore belt southbound at (133,26). The top output of the splitter at (117,26) now supplies its coal. Connect the poles at (123,39) and (129,38) when issuing it. Its belt at y59 shares the splitter at x139 with y60. The active plan includes the splitter and leaves the second stack off the construction queue until a second ore feed exists. One yellow belt of ore already matches 24 steel furnaces at base speed.
 
 ### Eastern bays beyond x206
 

@@ -1,0 +1,141 @@
+fkp 3 kw_frames
+inst row module origin 189,122 rot 0 box 0,0,26,14
+inst row/bench0 module origin 205,127 rot 0 box -1,-1,1,1
+inst row/bench0/m literal origin 205,127 rot 0
+inst row/bench1 module origin 205,131 rot 0 box -1,-1,1,1
+inst row/bench1/m literal origin 205,131 rot 0
+inst row/bench2 module origin 205,135 rot 0 box -1,-1,1,1
+inst row/bench2/m literal origin 205,135 rot 0
+inst row/motor0 module origin 198,126 rot 1 box -1,-1,1,1
+inst row/motor0/a literal origin 198,126 rot 1
+inst row/motor1 module origin 198,129 rot 1 box -1,-1,1,1
+inst row/motor1/a literal origin 198,129 rot 1
+inst row/runs literal origin 189,122 rot 0
+net row/batteryIn
+net row/circuit
+net row/drive
+net row/electric
+net row/fluid
+net row/result
+net row/structure
+w 0 copper row/runs/48 row/runs/49
+w 0 copper row/runs/48 row/runs/54
+w 0 copper row/runs/49 row/runs/55
+w 0 copper row/runs/49 row/runs/78
+w 0 copper row/runs/55 row/runs/83
+w 0 copper row/runs/74 row/runs/78
+w 0 copper row/runs/78 row/runs/79
+w 0 copper row/runs/79 row/runs/84
+w 0 copper row/runs/83 row/runs/88
+w 0 copper row/runs/84 row/runs/89
+e row/bench0/m/m assembling-machine-2 205,127 recipe=flying-robot-frame
+e row/bench1/m/m assembling-machine-2 205,131 recipe=flying-robot-frame
+e row/bench2/m/m assembling-machine-2 205,135 recipe=flying-robot-frame
+e row/motor0/a/1 assembling-machine-2 198,126 E recipe=electric-engine-unit
+e row/motor1/a/1 assembling-machine-2 198,129 E recipe=electric-engine-unit
+e row/runs/1 transport-belt 194,122 S
+e row/runs/2 transport-belt 194,123 S
+e row/runs/3 transport-belt 194,124 S
+e row/runs/4 transport-belt 194,125 S
+e row/runs/5 transport-belt 194,126 S
+e row/runs/6 transport-belt 194,127 S
+e row/runs/7 transport-belt 194,128 S
+e row/runs/8 transport-belt 194,129 S
+e row/runs/9 transport-belt 195,122 S
+e row/runs/10 splitter 195,123 S
+e row/runs/11 transport-belt 195,124 S
+e row/runs/12 transport-belt 195,125 S
+e row/runs/13 transport-belt 195,126 S
+e row/runs/14 transport-belt 195,127 S
+e row/runs/15 transport-belt 195,128 S
+e row/runs/16 transport-belt 195,129 S
+e row/runs/17 transport-belt 196,124 E
+e row/runs/18 transport-belt 197,124 E
+e row/runs/19 transport-belt 198,124 E
+e row/runs/20 transport-belt 199,124 E
+e row/runs/21 transport-belt 200,124 E
+e row/runs/22 transport-belt 201,124 E
+e row/runs/23 transport-belt 202,123 S
+e row/runs/24 transport-belt 202,124 S
+e row/runs/25 transport-belt 202,125 S
+e row/runs/26 transport-belt 202,126 S
+e row/runs/27 transport-belt 202,127 S
+e row/runs/28 transport-belt 202,128 S
+e row/runs/29 transport-belt 202,129 S
+e row/runs/30 transport-belt 202,130 S
+e row/runs/31 transport-belt 202,131 S
+e row/runs/32 transport-belt 202,132 S
+e row/runs/33 transport-belt 202,133 S
+e row/runs/34 transport-belt 202,134 S
+e row/runs/35 transport-belt 202,135 S
+e row/runs/36 transport-belt 202,136 S
+e row/runs/37 pipe 201,122
+e row/runs/38 pipe-to-ground 201,123
+e row/runs/39 pipe-to-ground 201,125 S
+e row/runs/40 pipe 201,126
+e row/runs/41 pipe 201,127
+e row/runs/42 pipe 201,128
+e row/runs/43 pipe 201,129
+e row/runs/44 long-handed-inserter 196,125 W
+e row/runs/45 inserter 196,126 W
+e row/runs/46 long-handed-inserter 200,125 W
+e row/runs/47 pipe 200,126
+e row/runs/48 small-electric-pole 196,127
+e row/runs/49 small-electric-pole 200,127
+e row/runs/50 long-handed-inserter 196,128 W
+e row/runs/51 inserter 196,129 W
+e row/runs/52 long-handed-inserter 200,128 W
+e row/runs/53 pipe 200,129
+e row/runs/54 small-electric-pole 196,130
+e row/runs/55 small-electric-pole 200,130
+e row/runs/56 transport-belt 207,122 S
+e row/runs/57 transport-belt 207,123 S
+e row/runs/58 transport-belt 209,122 S
+e row/runs/59 transport-belt 209,123 S
+e row/runs/60 transport-belt 207,124 E
+e row/runs/61 transport-belt 209,124 W
+e row/runs/62 transport-belt 208,124 S
+e row/runs/63 transport-belt 208,125 S
+e row/runs/64 transport-belt 208,126 S
+e row/runs/65 transport-belt 208,127 S
+e row/runs/66 transport-belt 208,128 S
+e row/runs/67 transport-belt 208,129 S
+e row/runs/68 transport-belt 208,130 S
+e row/runs/69 transport-belt 208,131 S
+e row/runs/70 transport-belt 208,132 S
+e row/runs/71 transport-belt 208,133 S
+e row/runs/72 transport-belt 208,134 S
+e row/runs/73 transport-belt 208,135 S
+e row/runs/74 small-electric-pole 204,122
+e row/runs/75 inserter 203,128 W
+e row/runs/76 inserter 207,127 E
+e row/runs/77 long-handed-inserter 207,126 W
+e row/runs/78 small-electric-pole 203,126
+e row/runs/79 small-electric-pole 207,128
+e row/runs/80 inserter 203,132 W
+e row/runs/81 inserter 207,131 E
+e row/runs/82 long-handed-inserter 207,130 W
+e row/runs/83 small-electric-pole 203,130
+e row/runs/84 small-electric-pole 207,132
+e row/runs/85 inserter 203,136 W
+e row/runs/86 inserter 207,135 E
+e row/runs/87 long-handed-inserter 207,134 W
+e row/runs/88 small-electric-pole 203,134
+e row/runs/89 small-electric-pole 207,136
+e row/runs/90 transport-belt 209,126 S
+e row/runs/91 transport-belt 209,127 S
+e row/runs/92 transport-belt 209,128 S
+e row/runs/93 transport-belt 209,129 S
+e row/runs/94 transport-belt 209,130 S
+e row/runs/95 transport-belt 209,131 S
+e row/runs/96 transport-belt 209,132 S
+e row/runs/97 transport-belt 209,133 S
+e row/runs/98 transport-belt 209,134 E
+e row/runs/99 transport-belt 210,134 E
+e row/runs/100 transport-belt 211,133
+e row/runs/101 transport-belt 211,134
+e row/runs/102 transport-belt 211,132 E
+e row/runs/103 transport-belt 212,132 E
+e row/runs/104 transport-belt 213,132 E
+e row/runs/105 transport-belt 214,132 E
+e row/runs/106 transport-belt 215,132 E

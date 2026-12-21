@@ -1,0 +1,22 @@
+pipe-to-ground 215,42 W
+pipe-to-ground 221,42 E
+pipe-to-ground 223,44 W
+pipe-to-ground 232,44 E
+pipe-to-ground 233,44 W
+pipe-to-ground 242,44 E
+pipe-to-ground 243,44 W
+pipe-to-ground 252,44 E
+pipe-to-ground 253,44 W
+pipe-to-ground 263,44 E
+pipe-to-ground 264,44 W
+pipe-to-ground 272,44 E
+pipe 222,42
+pipe 222,43
+pipe 222,44
+pipe 273,44
+pipe-to-ground 273,45 N
+pipe-to-ground 273,53 S
+pipe-to-ground 273,54 N
+pipe-to-ground 273,61 S
+pipe-to-ground 273,62 N
+pipe-to-ground 273,68 S

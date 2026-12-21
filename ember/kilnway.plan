@@ -1246,32 +1246,45 @@ from steady50_ninety
   when research space-science-pack
   research space-platform-thruster planet-discovery-vulcanus
 ]
-# Extend power and construction coverage in parallel with technological work.
+# Build shared access, then commission the two science lines independently.
 [
-  when done shop and done shopPort
+  when done blueBay and done bluePort
   at 124m01s
   school: paste kw_academy.fkp @0,0 ghosts strict
-  wire @143,99 small-electric-pole @143,105 small-electric-pole copper
+  wire @228,100 small-electric-pole @228,105 small-electric-pole copper
 ]
 [
-  when done school and research production-science-pack
+  when done school and done launchSpine
+  packSteel: paste kw_packsteel.fkp @0,0 ghosts strict
+]
+[
+  when done eastpit and done steelPort and research advanced-material-processing-2
+  stoneLine: paste kw_quarryfeed.fkp @0,0 ghosts strict
+  wire @64,-14 small-electric-pole @69,-18 small-electric-pole copper
+]
+[
+  when done packSteel and done moduleShop and done plateFeeds and research advanced-material-processing-2
+  violetSupply: paste kw_violetfeed.fkp @0,0 ghosts strict
+  wire @232,110 small-electric-pole @236,111 small-electric-pole copper
+  wire @255,76 small-electric-pole @255,80 small-electric-pole copper
+  wire @255,115 small-electric-pole @258,114 small-electric-pole copper
+  when research production-science-pack
   violet: paste kw_purple.fkp @0,0 ghosts strict
-  wire @123,111 small-electric-pole @122,116 small-electric-pole copper
-  when built violet
-  carry stone 260 in @120,114
-  carry steel-plate 260 in @121,114
-  carry iron-plate 130 in @134,118
-  carry electric-furnace 17 in @121,127
-  carry productivity-module 17 in @120,127
+  wire @236,111 small-electric-pole @239,116 small-electric-pole copper
 ]
 [
-  when done school and research utility-science-pack
+  when done school and research robotics
+  batteryLine: paste kw_framefeed.fkp @0,0 ghosts strict
+  wire @203,67 small-electric-pole @205,69 small-electric-pole copper
+  airframes: paste kw_frames.fkp @0,0 ghosts strict
+  wire @206,119 small-electric-pole @204,122 small-electric-pole copper
+]
+[
+  when done processors and done structures and done school
+  goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
+  when research utility-science-pack
   gold: paste kw_yellow.fkp @0,0 ghosts strict
-  wire @146,115 small-electric-pole @146,116 small-electric-pole copper
-  when built gold
-  carry flying-robot-frame 50 in @140,114
-  carry low-density-structure 150 in @141,114
-  carry processing-unit 100 in @148,114
+  wire @221,126 small-electric-pole @220,132 small-electric-pole copper
 ]
 [
   when done midHall and research rocket-silo
@@ -1362,6 +1375,7 @@ from steady50_ninety
 # Continue both circuit tails into the launch district, leaving the upper three rows clear.
 [
   when done midHall and research processing-unit
+  chipAcid: paste kw_chipacid.fkp @0,0 ghosts strict
   chips: paste kw_chipfeed.fkp @0,0 ghosts strict
   processors: paste kw_processors.fkp @0,0 ghosts strict
   wire @273,102 small-electric-pole @276,96 small-electric-pole copper

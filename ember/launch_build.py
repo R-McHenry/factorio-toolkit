@@ -80,7 +80,13 @@ def trunk():
         tap=257 if y==55 else 253
         p.row(252,tap-1,y)
         p.put('splitter',tap,y,'E')
-        p.row(tap+1,263,y)
+        if y==66:
+            # Preserve the steel through lane and drop a branch for science.
+            p.row(tap+1,261,y)
+            p.put('splitter',262,67,'E')
+            p.row(263,263,66)
+            p.col(263,67,67)
+        else:p.row(tap+1,263,y)
     for x,y in [(232,71),(238,67),(244,67),(246,71),(247,76),(251,82),(251,86)]:p.pole(x,y)
     p.put('roboport',251,89)
     p.save('sb_launch')

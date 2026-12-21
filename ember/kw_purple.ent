@@ -35,14 +35,40 @@ long-handed-inserter 6,6 E
 fast-inserter 6,7 W
 small-electric-pole 2,8
 small-electric-pole 6,8
-fast-inserter 0,-1 N
-fast-inserter 1,-1 N
+transport-belt 14,0 S
+transport-belt 14,1 S
+transport-belt 14,2 S
 fast-inserter 13,2 E
 fast-inserter 9,2 E
 small-electric-pole 13,3
 small-electric-pole 9,3
-fast-inserter 0,12 N
-fast-inserter 1,12 N
+transport-belt 9,10 W
+transport-belt 10,10 W
+transport-belt 11,10 W
+transport-belt 12,10 W
+transport-belt 13,10 W
+transport-belt 14,10 W
+underground-belt 8,10 W ug=in
+underground-belt 5,10 W ug=out
+transport-belt 1,10 W
+transport-belt 2,10 W
+transport-belt 3,10 W
+transport-belt 4,10 W
+transport-belt 0,10 S
+transport-belt 0,11 S
+transport-belt 0,12 S
+transport-belt 9,12 W
+transport-belt 10,12 W
+transport-belt 11,12 W
+transport-belt 12,12 W
+transport-belt 13,12 W
+transport-belt 14,12 W
+underground-belt 8,12 W ug=in
+underground-belt 5,12 W ug=out
+transport-belt 2,12 W
+transport-belt 3,12 W
+transport-belt 4,12 W
+transport-belt 1,12 S
 small-electric-pole 2,11
 small-electric-pole 6,11
 transport-belt 0,13 S

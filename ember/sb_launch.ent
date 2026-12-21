@@ -144,8 +144,9 @@ transport-belt 258,66 E
 transport-belt 259,66 E
 transport-belt 260,66 E
 transport-belt 261,66 E
-transport-belt 262,66 E
+splitter 262,67 E
 transport-belt 263,66 E
+transport-belt 263,67 S
 small-electric-pole 232,71
 small-electric-pole 238,67
 small-electric-pole 244,67

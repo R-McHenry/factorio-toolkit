@@ -1,0 +1,29 @@
+import Assembler from "machines.fk"
+module Motor box (-1,-1) (1,1) {
+  a = Literal<file="wetmotor.ent"> @(0,0)
+  port in1: in @a.fluid1
+  port feed: in @cells box (-1,-1) (1,1)
+  port take: out @cells box (-1,-1) (1,1)
+}
+module Frames box (0,0) (26,14) {
+  runs = Literal<file="kw_frames.ent"> @(0,0)
+  port engines: in engine-unit @(5,0,n)
+  port boards: in electronic-circuit @(6,0,n)
+  port oil: in lubricant @(12,0,n)
+  port steel: in steel-plate @(18,0,n)
+  port cells: in battery @(20,0,n)
+  port frames: out flying-robot-frame @(26,10,e)
+  motor0 = Motor @(9,4,rot 1)
+  motor1 = Motor @(9,7,rot 1)
+  bench0 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(16,5)
+  bench1 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(16,9)
+  bench2 = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(16,13)
+  net drive: engines -> motor0.feed, motor1.feed
+  net circuit: boards -> motor0.feed, motor1.feed, bench0.feed, bench1.feed, bench2.feed
+  net fluid: oil rate=2.25/s -> motor0.in1, motor1.in1
+  net electric: motor0.take, motor1.take -> bench0.feed, bench1.feed, bench2.feed
+  net structure: steel -> bench0.feed, bench1.feed, bench2.feed
+  net batteryIn: cells -> bench0.feed, bench1.feed, bench2.feed
+  net result: bench0.take, bench1.take, bench2.take -> frames
+}
+row = Frames @(189,122)

@@ -31,7 +31,7 @@ for x,y in survey['wet']:
 for x,y in survey['cliffs']:
     if y<204:dot(X(x)-5,Y(y)-5,'#7d5552',10,10)
 cat=Catalog.load()
-for n in ['kw_processors','kw_propellant','kw_chipfeed','kw_berth','kw_purple','kw_yellow','kw_pitchblende','kw_isotopes','kw_cells']:
+for n in ['kw_processors','kw_propellant','kw_chipfeed','kw_berth','kw_academy','kw_packsteel','kw_goldfeed','kw_quarryfeed','kw_framefeed','kw_chipacid','kw_frames','kw_violetfeed','kw_purple','kw_yellow','kw_pitchblende','kw_isotopes','kw_cells']:
     lay=read_layout(n+'.fkp')
     for e in lay.entities.values():
         for x,y in lay.cells(cat,e):dot(X(x),Y(y),'#edb667',2.6,2.6)
@@ -40,7 +40,7 @@ for (x,y,n),r in sorted(v.items(),key=lambda kv:kv[1]['state']=='standing'):
     w={'roboport':4,'steel-furnace':2,'stone-furnace':2,'lab':3,'electric-mining-drill':3,'gun-turret':2}.get(n,3 if 'assembling' in n else 1)
     c='#54d8b4' if r['state']=='standing' else '#4c657b'
     dot(X(x-w//2),Y(y-w//2),c,3*w-.4,3*w-.4)
-for x,y,t in [(3,108,'Starter'),(74,17,'Smelting'),(137,6,'Circuits'),(190,115,'Chemistry'),(103,156,'Purple + yellow'),(284,68,'Launch'),(315,96,'Mall'),(398,45,'Fuel cycle')]:
+for x,y,t in [(3,108,'Starter'),(74,17,'Smelting'),(137,6,'Circuits'),(139,115,'Quarry feeds'),(192,153,'Frames'),(216,163,'Yellow + purple'),(284,68,'Launch'),(315,96,'Mall'),(398,45,'Fuel cycle')]:
     label(X(x),Y(y),t,15)
 dot(1490,127,'#162b3a',195,822)
 label(1506,162,'North front',20)

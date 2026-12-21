@@ -1,11 +1,11 @@
 fkp 3 sb_launch
 inst parts literal origin 0,0 rot 0
-w 0 copper parts/149 parts/150
 w 0 copper parts/150 parts/151
 w 0 copper parts/151 parts/152
 w 0 copper parts/152 parts/153
 w 0 copper parts/153 parts/154
 w 0 copper parts/154 parts/155
+w 0 copper parts/155 parts/156
 e parts/1 transport-belt 235,47 S
 e parts/2 transport-belt 235,48 S
 e parts/3 transport-belt 235,49 S
@@ -152,13 +152,14 @@ e parts/143 transport-belt 258,66 E
 e parts/144 transport-belt 259,66 E
 e parts/145 transport-belt 260,66 E
 e parts/146 transport-belt 261,66 E
-e parts/147 transport-belt 262,66 E
+e parts/147 splitter 262,67 E
 e parts/148 transport-belt 263,66 E
-e parts/149 small-electric-pole 232,71
-e parts/150 small-electric-pole 238,67
-e parts/151 small-electric-pole 244,67
-e parts/152 small-electric-pole 246,71
-e parts/153 small-electric-pole 247,76
-e parts/154 small-electric-pole 251,82
-e parts/155 small-electric-pole 251,86
-e parts/156 roboport 251,89
+e parts/149 transport-belt 263,67 S
+e parts/150 small-electric-pole 232,71
+e parts/151 small-electric-pole 238,67
+e parts/152 small-electric-pole 244,67
+e parts/153 small-electric-pole 246,71
+e parts/154 small-electric-pole 247,76
+e parts/155 small-electric-pole 251,82
+e parts/156 small-electric-pole 251,86
+e parts/157 roboport 251,89

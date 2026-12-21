@@ -4,21 +4,32 @@ from fk.api import Catalog,read_layout
 import json
 from pathlib import Path
 cat=Catalog.load()
+from sb_site import load_site
 cells={}
+_,record=load_site('kw_defend132')
+observed={(x,y):n for x,y,n in record}
+# The new layout replaces the old future academy relay.
+relays={p for p,n in observed.items() if n=='roboport'}-{(135,129)}
+spine_poles=set()
+science='kw_academy kw_quarryfeed kw_packsteel kw_violetfeed kw_framefeed kw_chipacid kw_frames kw_goldfeed kw_purple kw_yellow'.split()
 for name,kind,pos,d,attrs,foot in verify(expansion=True):
+    if kind=='roboport':relays.add(pos)
+    if kind=='small-electric-pole':spine_poles.add(pos)
     for q in foot:cells[q]=name
 rows=[json.loads(l) for l in Path('../.game/ember/plays/kw_switch124.jsonl').open() if 'kw_range.lua' in l and 'hostiles' in l]
 survey=json.loads(rows[-1]['changed']['lines'][0])
 ore={(x,y) for x,y,_ in survey['ore']}
 wet=set(map(tuple,survey['wet']))
-for stem in 'kw_north cascademine reachn3 kw_academy kw_purple kw_yellow kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_pitchblende kw_isotopes kw_cells kw_northclaim kw_wave_scout kw_wave_near kw_wave_far kw_screen kw_eastguard'.split():
+for stem in science+'kw_north cascademine reachn3 kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_pitchblende kw_isotopes kw_cells kw_northclaim kw_wave_scout kw_wave_near kw_wave_far kw_screen kw_eastguard'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
+        if e.name=='roboport':relays.add(l.xy(e))
         if e.name=='electric-mining-drill' and stem=='kw_pitchblende':
             x,y=l.xy(e)
             assert sum((i,j) in ore for i in range(x-2,x+3) for j in range(y-2,y+3))>=15
         for q in l.cells(cat,e):
             x,y=q
+            if stem in science:assert q not in observed,(stem,q,observed.get(q))
             if q in cells:raise ValueError((stem,e.name,q,cells[q]))
             if q in wet or any(abs(x+.5-i)<2 and abs(y+.5-j)<2 for i,j in survey['cliffs']):raise ValueError(('terrain',q))
             cells[q]=stem
@@ -34,7 +45,7 @@ def join(a,b):
     assert math.dist(a,b)<=7.5,(a,b)
     links[a].add(b)
     links[b].add(a)
-for stem in 'kw_academy kw_purple kw_yellow kw_processors kw_propellant kw_berth kw_ridgeway kw_pitchblende kw_isotopes kw_cells kw_northclaim'.split():
+for stem in science+'kw_processors kw_propellant kw_berth kw_ridgeway kw_pitchblende kw_isotopes kw_cells kw_northclaim'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='small-electric-pole':poles.add(l.xy(e))
@@ -42,13 +53,31 @@ for stem in 'kw_academy kw_purple kw_yellow kw_processors kw_propellant kw_berth
             loads.append((e.name,l.xy(e),l.cells(cat,e)))
     for w in l.wires:
         if w.colour=='copper':join(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))
-live={(143,99),(273,102),(348,125),(25,-167),(19,-213),(27,-216)}
+live=spine_poles|{(64,-14),(69,7),(25,-167),(19,-213),(27,-216)}
 for vals in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',Path('kilnway.plan').read_text()):
     x,y,i,j=map(int,vals)
-    if (x,y) in poles or (i,j) in poles:join((x,y),(i,j))
+    if (x,y) in poles or (i,j) in poles:
+        assert {(x,y),(i,j)}<=live|poles,(x,y,i,j)
+        join((x,y),(i,j))
 for _ in poles:live.update(q for v in tuple(live) for q in links[v])
 assert not poles-live,poles-live
 coverage={(x+i,y+j) for x,y in live for i in range(-2,3) for j in range(-2,3)}
 missing=[(k,p) for k,p,f in loads if not set(f)&coverage]
 assert not missing,missing
 print('Power coverage checked for',len(loads),'new loads')
+
+# Construction and the science output chests must share the starter network.
+spec=cat.entity('roboport')
+radius=spec['logistic_radius']
+def distance(p,q):return max(abs(i-j) for i,j in zip(p,q))
+linked={(8,8)}
+while True:
+    more={p for p in relays-linked if any(distance(p,q)<=2*radius for q in linked)}
+    if not more:break
+    linked.update(more)
+for stem in science:
+    l=read_layout(stem+'.fkp')
+    for e in l.entities.values():
+        limit=radius if e.name=='storage-chest' or 'logistic_condition' in dict(e.attrs) else spec['construction_radius']
+        assert min(distance(l.xy(e),q) for q in linked)<=limit,(stem,e.name,l.xy(e))
+print('Construction reach, launch stock controls and science bin coverage OK')

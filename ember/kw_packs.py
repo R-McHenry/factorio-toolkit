@@ -13,18 +13,11 @@ def pack(color,origin):
     p=Parts()
     lines=['line = Literal<file="kw_'+color+'.ent"> @(0,0)']
     feeds={}
-    types=[]
     def machine(name,recipe,x,y):
         lines.append(f'{name} = Assembler<entity=assembling-machine-2,recipe={recipe}> @({x},{y})')
-    def source(name,item,x,y,targets):
-        if orbit:
-            lines.append(f'port {name}: in {item} @({x},{y},n)')
-            src=name
-        else:
-            types.append(f'module Bin{name} box (0,0) (0,0) {{\n  b = Literal<file="kw_packbin.ent"> @(0,0)\n  port take: out {item} @cells (0,0)\n}}\n')
-            lines.append(f'{name} = Bin{name} @({x},{y-2})')
-            p.put('fast-inserter',x,y-1,'N')
-            src=name+'.take'
+    def source(name,item,x,y,targets,side='n'):
+        lines.append(f'port {name}: in {item} @({x},{y},{side})')
+        src=name
         feeds[src]=item
         lines.append(f'net use{name}: {src} -> '+', '.join(a+'.feed' for a in targets))
     start=13 if purple else 0
@@ -45,21 +38,27 @@ def pack(color,origin):
         source('rock','stone',0,0,['rail0','rail1'])
         source('steel','steel-plate',1,0,['rail0','rail1'])
         machine('rods','iron-stick',11,2)
-        lines.append('plate = Chest<entity=steel-chest> @(14,2)')
-        feeds['plate.take']='iron-plate'
-        lines+=['net raw: plate.take -> rods.feed','net useRod: rods.take -> rail0.feed, rail1.feed']
+        p.col(14,0,2)
+        source('plate','iron-plate',14,0,['rods'])
+        lines+=['net useRod: rods.take -> rail0.feed, rail1.feed']
         p.put('fast-inserter',13,2,'E')
         p.put('fast-inserter',9,2,'E')
         p.pole(13,3)
         p.pole(9,3)
         lines.append('net track: rail0.take, rail1.take -> '+', '.join(a+'.feed' for a in users))
-        source('moduleIn','productivity-module',0,start,users)
-        source('kiln','electric-furnace',1,start,users)
+        # Two independent westbound inputs go underneath the local rail belt.
+        for x,y,key,item in [(0,10,'moduleIn','productivity-module'),(1,12,'kiln','electric-furnace')]:
+            p.row(9,14,y,'W')
+            p.put('underground-belt',8,y,'W ug=in')
+            p.put('underground-belt',5,y,'W ug=out')
+            p.row(x+1,4,y,'W')
+            p.col(x,y,start-1)
+            source(key,item,14,y,users,'e')
         for x in (2,6):p.pole(x,11)
     else:
         for x,name,item in zip((0,1,8),('first','second','third'),
                 ('ice','iron-plate','carbon') if orbit else ('flying-robot-frame','low-density-structure','processing-unit')):
-            source(name,item,x,0,users)
+            source(name,item,x,0,users,'w' if x==0 and not orbit else 'n')
     for x in (0,1):p.col(x,start,last)
     p.col(7,3 if purple else 0,last)
     p.col(8,start if purple else 0,last)
@@ -93,10 +92,9 @@ def pack(color,origin):
         # Each pair of rail machines serves one 18/min science row.
         import re
         lines=[re.sub(r'((?:rail[01]|rods)\.(?:take|feed))',r'\1 duty=0.525',l) if l.startswith('net ') else l for l in lines]
-    header+=''.join(types)
     Path(stem+'.ent').write_text('\n'.join(p.lines)+'\n')
     Path('lab_'+stem+'.fk').write_text(header+'\n'.join(lines)+'\n')
-    Path(stem+'.fk').write_text(header+f'module Pack box (0,-2) ({14 if purple else 8},{last+2}) {{\n  '+'\n  '.join(lines)+f'\n}}\nrow = Pack @({origin[0]},{origin[1]})\n')
+    Path(stem+'.fk').write_text(header+f'module Pack box (0,{-2 if orbit else 0}) ({14 if purple else 8},{last+2}) {{\n  '+'\n  '.join(lines)+f'\n}}\nrow = Pack @({origin[0]},{origin[1]})\n')
     build(stem)
     return feeds,out
 
@@ -117,7 +115,7 @@ def test(color,at):
             o._send("local s=game.get_surface('oracle');s.set_property('gravity',0);s.set_property('pressure',0)")
         paste=o.paste(l,design=d,table=t)
         for k,v in feeds.items():
-            o.supply(d,t,('.' if color=='orbit' else '')+k,item=v,rate=5,paste=paste)
+            o.supply(d,t,'.'+k,item=v,rate=5,paste=paste)
         port='.white' if color=='orbit' else out
         o.sink(d,t,port,rate=15,intermittent=False,paste=paste)
         o.advance(3600*2)
@@ -129,5 +127,5 @@ def test(color,at):
         if rate<17:print([(e.piece.xy(a.layout.node),a.seen[k].doing,a.seen[k].holds) for a in [o.reading(None)] for k,e in a.layout.entities.items() if 'assembling' in e.name])
 
 if __name__=='__main__':
-    for color,at in [('purple',(120,116)),('yellow',(140,116)),('orbit',(0,0))]:
+    for color,at in [('purple',(237,116)),('yellow',(218,132)),('orbit',(0,0))]:
         if len(sys.argv)==1 or '--check' in sys.argv or color in sys.argv:test(color,at)
