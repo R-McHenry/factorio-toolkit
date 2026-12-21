@@ -1,0 +1,58 @@
+fkp 3 kw_beltmill
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/42 parts/46
+w 0 copper parts/43 parts/46
+w 0 copper parts/43 parts/47
+w 0 copper parts/44 parts/47
+w 0 copper parts/44 parts/48
+w 0 copper parts/45 parts/48
+w 0 copper parts/46 parts/49
+e parts/1 inserter 0,70
+e parts/2 transport-belt 0,71 S
+e parts/3 transport-belt 0,72 E
+e parts/4 transport-belt 1,72 S
+e parts/5 transport-belt 1,73 S
+e parts/6 inserter 0,76 W
+e parts/7 inserter 0,77 W
+e parts/8 transport-belt 1,75
+e parts/9 transport-belt 1,76
+e parts/10 transport-belt 1,77
+e parts/11 transport-belt 1,74 E
+e parts/12 transport-belt 2,74 E
+e parts/13 transport-belt 3,74 E
+e parts/14 transport-belt 4,74 E
+e parts/15 transport-belt 5,74 E
+e parts/16 transport-belt 6,74 E
+e parts/17 transport-belt 7,74 E
+e parts/18 transport-belt 8,74 E
+e parts/19 transport-belt 9,74 E
+e parts/20 transport-belt 10,74 E
+e parts/21 transport-belt 11,74 E
+e parts/22 transport-belt 12,74 E
+e parts/23 transport-belt 13,74 E
+e parts/24 inserter 2,73 S
+e parts/25 stone-furnace 3,72
+e parts/26 long-handed-inserter 2,70 S
+e parts/27 inserter 4,73 S
+e parts/28 stone-furnace 5,72
+e parts/29 long-handed-inserter 4,70 S
+e parts/30 inserter 6,73 S
+e parts/31 stone-furnace 7,72
+e parts/32 long-handed-inserter 6,70 S
+e parts/33 inserter 8,73 S
+e parts/34 stone-furnace 9,72
+e parts/35 long-handed-inserter 8,70 S
+e parts/36 inserter 10,73 S
+e parts/37 stone-furnace 11,72
+e parts/38 long-handed-inserter 10,70 S
+e parts/39 inserter 12,73 S
+e parts/40 stone-furnace 13,72
+e parts/41 long-handed-inserter 12,70 S
+e parts/42 small-electric-pole 1,70
+e parts/43 small-electric-pole 5,70
+e parts/44 small-electric-pole 9,70
+e parts/45 small-electric-pole 13,70
+e parts/46 small-electric-pole 3,73
+e parts/47 small-electric-pole 7,73
+e parts/48 small-electric-pole 11,73
+e parts/49 small-electric-pole 0,75

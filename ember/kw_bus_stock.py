@@ -18,7 +18,7 @@ def build():
         p.put('storage-chest',cx,cy)
     p.save('kw_bus_stock')
     cat=Catalog.load()
-    old=read_layout('sb_mall.fkp')
+    old=read_layout('kw_shopline.fkp')
     add=read_layout('kw_bus_stock.fkp')
     occupied={cell:e.name for e in old.entities.values() for cell in old.cells(cat,e)}
     for e in add.entities.values():

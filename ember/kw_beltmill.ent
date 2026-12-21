@@ -1,0 +1,49 @@
+inserter 0,70 N
+transport-belt 0,71 S
+transport-belt 0,72 E
+transport-belt 1,72 S
+transport-belt 1,73 S
+inserter 0,76 W
+inserter 0,77 W
+transport-belt 1,75 N
+transport-belt 1,76 N
+transport-belt 1,77 N
+transport-belt 1,74 E
+transport-belt 2,74 E
+transport-belt 3,74 E
+transport-belt 4,74 E
+transport-belt 5,74 E
+transport-belt 6,74 E
+transport-belt 7,74 E
+transport-belt 8,74 E
+transport-belt 9,74 E
+transport-belt 10,74 E
+transport-belt 11,74 E
+transport-belt 12,74 E
+transport-belt 13,74 E
+inserter 2,73 S
+stone-furnace 3,72
+long-handed-inserter 2,70 S
+inserter 4,73 S
+stone-furnace 5,72
+long-handed-inserter 4,70 S
+inserter 6,73 S
+stone-furnace 7,72
+long-handed-inserter 6,70 S
+inserter 8,73 S
+stone-furnace 9,72
+long-handed-inserter 8,70 S
+inserter 10,73 S
+stone-furnace 11,72
+long-handed-inserter 10,70 S
+inserter 12,73 S
+stone-furnace 13,72
+long-handed-inserter 12,70 S
+small-electric-pole 1,70
+small-electric-pole 5,70
+small-electric-pole 9,70
+small-electric-pole 13,70
+small-electric-pole 3,73
+small-electric-pole 7,73
+small-electric-pole 11,73
+small-electric-pole 0,75

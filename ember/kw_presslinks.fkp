@@ -1,0 +1,4 @@
+fkp 3 kw_presslinks
+inst parts literal origin 0,0 rot 0
+e parts/1 long-handed-inserter 8,-1 S
+e parts/2 long-handed-inserter 0,-1

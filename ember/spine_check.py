@@ -9,7 +9,7 @@ def verify(expansion=False,plan=None):
     if plan is None:plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
     names='gantrybridge gt_entry gt_spur gt_east1 gt_east2 kw_east gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly'.split()
-    names+=re.findall(r'paste (sb_\w+)\.fkp',plan)
+    names+=re.findall(r'paste (sb_\w+|kw_shopline)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
@@ -119,7 +119,8 @@ def verify(expansion=False,plan=None):
                                 break
                         else:raise ValueError(('no exit',p))
                     else:p=p[0]+dx,p[1]+dy
-                if cells[p][0]!='sb_'+name:raise ValueError(('input',p))
+                expected='kw_shopline' if name=='mall' and 'kw_shopline' in names else 'sb_'+name
+                if cells[p][0]!=expected:raise ValueError(('input',p))
                 checked.add(x)
     if checked!=set(inputs):raise ValueError(checked)
     for x in range(142,end+1):

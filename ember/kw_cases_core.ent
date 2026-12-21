@@ -1,0 +1,5 @@
+assembling-machine-1 0,0 recipe=steel-chest
+inserter 0,-2 S
+inserter -1,-6 N
+assembling-machine-1 4,0 recipe=long-handed-inserter
+inserter 4,2 N

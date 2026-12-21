@@ -1,0 +1,20 @@
+fkp 3 kw_gearfeed
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter -6,-7 W
+e parts/2 transport-belt -5,-7 E
+e parts/3 transport-belt -4,-7 E
+e parts/4 transport-belt -3,-7 E
+e parts/5 transport-belt -2,-7 E
+e parts/6 transport-belt -1,-7 E
+e parts/7 transport-belt 0,-7 S
+e parts/8 inserter 0,-6
+e parts/9 inserter -6,-8 W
+e parts/10 transport-belt -5,-8 E
+e parts/11 transport-belt -4,-8 E
+e parts/12 transport-belt -3,-8 E
+e parts/13 transport-belt -2,-8 E
+e parts/14 transport-belt -1,-8 E
+e parts/15 transport-belt 0,-8 E
+e parts/16 transport-belt 1,-8 S
+e parts/17 transport-belt 1,-7 S
+e parts/18 inserter 1,-6

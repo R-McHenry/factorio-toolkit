@@ -1,0 +1,16 @@
+fkp 3 kw_crossfeed
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter 11,62 W
+e parts/2 transport-belt 12,62 E
+e parts/3 transport-belt 13,62 E
+e parts/4 transport-belt 14,62 E
+e parts/5 transport-belt 15,62 E
+e parts/6 underground-belt 16,62 E ug=in
+e parts/7 underground-belt 18,62 E ug=out
+e parts/8 transport-belt 19,62 E
+e parts/9 transport-belt 20,62 E
+e parts/10 transport-belt 21,62 E
+e parts/11 transport-belt 22,62 E
+e parts/12 transport-belt 23,62 S
+e parts/13 transport-belt 23,63 S
+e parts/14 transport-belt 23,64 S

@@ -1,0 +1,14 @@
+inserter 11,62 W
+transport-belt 12,62 E
+transport-belt 13,62 E
+transport-belt 14,62 E
+transport-belt 15,62 E
+underground-belt 16,62 E ug=in
+underground-belt 18,62 E ug=out
+transport-belt 19,62 E
+transport-belt 20,62 E
+transport-belt 21,62 E
+transport-belt 22,62 E
+transport-belt 23,62 S
+transport-belt 23,63 S
+transport-belt 23,64 S

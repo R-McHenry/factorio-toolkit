@@ -1,0 +1,7 @@
+fkp 3 kw_sortore
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 3,63 E
+e parts/2 transport-belt 4,63 E
+e parts/3 transport-belt 5,63 E
+e parts/4 transport-belt 6,63 E
+e parts/5 transport-belt 7,63 E

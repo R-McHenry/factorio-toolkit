@@ -1,0 +1,5 @@
+fkp 3 kw_wireplate
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt -42,27 S
+e parts/2 underground-belt -42,28 S ug=in
+e parts/3 underground-belt -42,32 S ug=out

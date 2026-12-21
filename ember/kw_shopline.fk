@@ -1,0 +1,4 @@
+module Workshop box (-18,-2) (9,28) {
+  line = Literal<file="kw_shopline.ent"> @(0,0)
+}
+shop = Workshop @(132,69)

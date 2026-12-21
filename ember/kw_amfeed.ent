@@ -1,0 +1,1 @@
+inserter 23,30 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
