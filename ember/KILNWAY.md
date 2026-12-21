@@ -2,6 +2,12 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
+## Ore supply and the second iron line
+
+[Material routes](Kilnway-materials.png) · [Matched field runs and costs](KILNWAY-FRONTIER.md#ore-supply-and-the-second-iron-line) · [Field report](kw_materials.py)
+
+The eight lead drills and their junctions were in place at 2h11m30s in `kw_supply141`. The first iron stack produced 1,616 plates by 2h20m45s and fed the bus past both workshops. Production reached 60 AM2s and 60 drills since the 1h30 start. At 2h21 the network still held 638 yellow belts with all 145 construction robots busy. The next work is finishing the collectors, the second iron line and northern copper. The final change to delay the northern iron junction passed the layout and plan checks and awaits a field run.
+
 ## Inserter supply and workshop commissioning
 
 [Workshop map](Kilnway-workshop.png) · [Field notes and supplied tests](KILNWAY-FRONTIER.md#inserter-supply-and-workshop-commissioning) · [Inserter cells](kw_armwing.py) · [Belt upgrades](kw_speed.py)

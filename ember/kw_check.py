@@ -134,3 +134,24 @@ if 'speedBlue:' in plan:
     for stem in workshops:
         assert plan.count('paste '+stem+'.fkp ')==1, stem
     print('Construction workshop placement and belt orders OK')
+
+# Each supply line also has to survive adjacent edits and recipe changes.
+if 'kw_ore2.fkp' in plan:
+    import kw_amspur, kw_bankfeed, kw_cuscale, kw_eastcap, kw_ore2
+    kw_amspur.check()
+    stages={stage:read_layout('kw_eastcap_'+stage+'.fkp')
+            for stage in ('lead','rest','trunk')}
+    for full in (False,True):
+        kw_eastcap.check(stages,full)
+    kw_ore2.check()
+    kw_cuscale.check(plan,kw_cuscale.routes()[0])
+    kw_cuscale.iron_branch()
+    kw_bankfeed.check()
+    for stem in ('kw_eastcap_trunk','kw_eastcap_lead','kw_eastcap_rest','kw_orepair',
+                 'kw_ore2','sb_second','kw_bankfeed','kw_banktaps','kw_amspur',
+                 'kw_presscap','kw_cuscale_split','kw_cuscale_bin'):
+        assert plan.count('paste '+stem+'.fkp ')==1,stem
+    assert 'paste kw_firstore.fkp' not in plan
+    assert 'when built steelrow' not in plan, 'The iron bypass replaces two tiles of steelrow'
+    assert 'when made steel-furnace >= 80' in plan
+    print('Iron and copper routes and bank inputs OK')

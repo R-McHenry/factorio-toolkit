@@ -2,6 +2,60 @@
 
 [Continuous plan](kilnway.plan) · [Observed construction and future sites](Kilnway-frontier.svg) · [Science belt map](Kilnway-science.svg) · [Two platform configurations](Kilnway-orbit.svg)
 
+## Ore supply and the second iron line
+
+[Planned routes and field counts](Kilnway-materials.png) · [Continuous plan](kilnway.plan) · [Report generator](kw_materials.py)
+
+### What limited construction
+
+The earlier play `kw_mall141` had 640 yellow belts, 120 underground ends and 48 splitters in network stock at 2h21. Those were the starter limits. The same minute still showed 3,866 belt orders and all 135 construction robots busy. A belt in the starter bin could be hundreds of tiles from its job. Raising the belt limit would have spent more iron in the same bin.
+
+The reason for waiting on AM2s changed during the run. First the output cap was 12. Later, the AM1 maker at (24,32) ran out of iron even with gears and circuits at the machine. The [new branch](kw_amspur.py) takes iron off the mixed line at (26,52) and divides it between that maker and the drill assembler. The AM2 reserve is now 36. The green machine at (8,−4) gets its iron request back as the pole reserve fills. The planned [iron junction](kw_cuscale.py) will share the starter's northbound plates between gear production and the green circuits for the roboport line.
+
+### Matched production counts
+
+All columns count products made since 1h30 in the field, including items already placed. The 2h21 rows include different orders. A smaller backlog alone cannot prove more production.
+
+| Time | Record | AM1 | AM2 | Drills | Furnaces | Ports | Basic arms | Yellow belts | Underground ends | Splitters |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1h59 | kw_mall141 | 39 | 18 | 23 | 23 | 4 | 611 | 2,752 | 172 | 39 |
+| 1h59 | kw_supply141 | 41 | 27 | 22 | 28 | 5 | 581 | 2,786 | 174 | 48 |
+| 2h21 | kw_mall141 | 43 | 29 | 26 | 76 | 9 | 1,074 | 4,370 | 240 | 76 |
+| 2h21 | kw_metals141 | 71 | 56 | 49 | 56 | 9 | 897 | 4,472 | 276 | 77 |
+| 2h21 | kw_supply141 | 106 | 60 | 60 | 66 | 9 | 917 | 4,078 | 252 | 71 |
+
+In `kw_metals141` all eight lead drills were standing, but six belt positions still broke the mine outlet at 2h20m45s. No iron reached the new furnaces. In `kw_supply141` the plan released the large bus extension once the first eight drills and both junctions were installed. At 2h11m30s the robots also got the orders for the remaining 24 drills on the first line, the separate 27-drill line and the second 24-furnace stack. All 375 workshop parts were in place.
+
+At 2h14m55s the first stack had made 216 plates. At 2h16m50s iron was on the bus at x=115 and x=142. The furnace count rose from 236 plates at 2h15 to 1,616 at 2h20m45s, averaging 240 plates per minute. The steel row had produced 112 steel plates by the last survey. Of 39 installed eastern drills, 12 were working and 27 were waiting for output space. The first collector still needed 37 belts. The second route had seven drills and nine furnaces. Two of the three northern relays were active. The 12 copper furnaces had no ore and none of the 15 northern drills were standing.
+
+At 2h21 there were 638 yellow belts in stock, 1,557 outstanding belt orders, 145 busy construction robots and no reported losses. Output rose by 236 yellow belts in the last three minutes while stock stayed within two of its cap at both endpoints. Keep the belt reserve at 640 and focus on delivery.
+
+The northern iron junction had two splitters and a belt still waiting for placement after the old line was removed. After this replay I changed the plan to keep the old belt intact until two splitters and one belt are free and at most 100 belt placements remain. This change passed the plan and geometry checks. Its timing in game is untested.
+
+An earlier trial, `kw_ore125`, lost oil and science buildings after the 1h55 raid. The guard assemblers had finished guns and magazines, but their output bins were still ghosts. The revised order requests chest materials earlier, takes the first turrets and magazines directly from the machines and spreads cover across the northern and western approaches. The four specific relocations avoid the copper belt at (30,−46). The later mine orders remain in place.
+
+### Material flow
+
+* [First eastern route](kw_eastcap.py) starts with four drills on each side of a collector. The first trunk and pit need 91 placements, plus two permanent splitters. Underground crossings replace long stretches of surface belt. The remaining 24 drills join the same line after the first eight are connected. Its yellow belt carries at most 900 ore per minute.
+* [Second eastern route](kw_ore2.py) adds 27 drills on the edges of the same patch. Its separate belt runs west along y=−2 to the [second stack](sb_second.fk) at x=133. The x=139 splitter balances the two iron lanes. At 30 ore per drill per minute the second line can supply 810 plates per minute. The two ore surveys overlap, so their resource totals cannot be added. Some edge drills cover as little as 1,130 ore.
+* Northern copper has 15 planned drills and 12 steel furnaces for 450 plates per minute. At full load the two circuit banks alone need 1,800 copper plates per minute. This remains a shared supply for commissioning. The [new branches](kw_bankfeed.py) take copper downstream of the furnaces at (105,49) and iron after the balancer at (143,59). They reach both banks from the north while preserving both through lanes. The plan builds the branches before cutting the two original belt tiles.
+
+### What it costs to order the next blocks
+
+The [recipe model](foundry_numbers.py) prices the actual compiled modules without salvage credits. Iron includes steel production. Figures round to the nearest whole plate, with half plates rounded up.
+
+| Group | Placements | Iron | Copper | Steel included |
+|---|---:|---:|---:|---:|
+| First eight drills, final trunk and two splitters | 93 | 496 | 67 | 0 |
+| Remaining 24 drills and belts | 81 | 638 | 108 | 0 |
+| Second mine line and stack | 501 | 2,667 | 233 | 144 |
+| Northern mine and relays | 176 | 1,743 | 761 | 135 |
+| Northern copper intake and stack | 376 | 1,013 | 67 | 72 |
+| Two plate branches and their taps | 168 | 571 | 30 | 0 |
+| Both green circuit banks and spare outlet | 557 | 3,290 | 810 | 80 |
+
+Run `python -B kw_check.py` for geometry and feed checks. Use `python -B kw_materials.py kw_supply141 --map --bill` to reproduce the map, field table and costs. The figure uses the planned layout above and installed counts below. Capacities are calculations. Field output comes from furnace counters in `sb_flow.lua`. The working plan continues to 3h07. The latest replay stops at 2h21 with future orders open.
+
 ## Inserter supply and workshop commissioning
 
 [Measured workshop map](Kilnway-workshop.png) · [Iron branch](kw_armfeed.py) · [Starter plate routes](kw_prime.py) · [Inserters](kw_armwing.py) · [Belt tiers](kw_speed.py)
@@ -28,7 +82,7 @@ The first complete field read at 2h03m50s counted all 285 parts of the main shop
 
 After the initial burst of production, the arm pickups left little iron for the main shop. The last test tried a [four-piece bypass](kw_share.py) around those pickups. Both splitters and one of the two belts were standing at 2h20m45s. The belt at (98,59) was still a ghost. The test does not establish sustained throughput. At 2h21 the construction queue still needed 3,866 belts and 92 AM2s. The interval reports recorded no losses in `kw_mall141`.
 
-The working plan extends to 3h07. The last short field run ends at 2h21. The old midgame hall still issued several duplicate orders from 2h15m20s in that test. The checked-in version replaces those groups with the tested upgrade modules. It also drops the rejected water placements and keeps the new observer in a separate file. Treat the measured times as evidence from the named experiment. Later orders and the final cleanup have been checked statically.
+The earlier workshop plan extended to 3h07. Its field run ended at 2h21. The old midgame hall still issued several duplicate orders from 2h15m20s in that test. The checked-in version replaces those groups with the tested upgrade modules. It also drops the rejected water placements and keeps the new observer in a separate file. Treat the measured times as evidence from the named experiment. Later orders and the final cleanup have been checked statically.
 
 The queue treats `made` as a lifetime count. The start had 1,743 basic inserters already made. Both shops were complete when the next circuit orders went out at 2h03m50s. The fallback checks that another 680 have been made and at most four basic arms remain as ghosts, or that another 800 have been made. The mine, metal stacks, coal route and two workshops build in parallel. The earlier `kw_bench125` had released the circuit orders at 1h53m30s and still had 28 basic inserters missing from the two shops at 2h04m50s.
 

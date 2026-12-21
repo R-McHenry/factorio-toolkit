@@ -318,7 +318,7 @@ from steady50_ninety
   decon -3,-2,-3,-2
   decon 3,0,3,0
   at +35s
-  auto: paste kw_auto_core.fkp @0,0 ghosts strict
+  auto: paste kw_presscap.fkp @0,0 ghosts strict
   pressLinks: paste kw_presslinks.fkp @0,0 ghosts strict
   when built auto
   request @-1,-1 requester-chest iron-plate=18 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
@@ -346,6 +346,66 @@ from steady50_ninety
   request @3,-1 requester-chest assembling-machine-1=1 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
 ]
 
+# Keep the four frame machines on their existing requester and belt to the port.
+# The electric engines and robot finishers lost their requesters to the new mall.
+# Supply them in parallel from the engine and circuit shops.
+[
+  at 101m
+  # These two chests serve all seven workshop positions. Never let one
+  # missing output arm hold back both material requests and the defenses.
+  request @-1,-1 requester-chest iron-plate=18 advanced-circuit=45 steel-plate=45 iron-gear-wheel=12
+  request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12
+  carry electronic-circuit 16 in @-4,2
+  carry advanced-circuit 8 in @-4,2
+  carry steel-plate 12 in @-4,-4
+  carry stone-brick 20 in @-4,-4
+  at 104m
+  # Draw straight from the assemblers until the guard bins fill.
+  carry gun-turret 4 out @-14,6
+  carry firearm-magazine 4 out @-10,7
+  at 107m
+  carry firearm-magazine 4 out @-10,7
+  carry gun-turret 4 out @-14,6
+  at 108m
+  carry iron-plate 70 in @-14,6
+  at 109m
+  carry firearm-magazine 6 out @-10,7
+  carry iron-plate 60 in @-10,7
+  at 110m
+  # The northern approach fans out before reaching the oil line.
+  decon 28,-46,28,-46
+  decon 32,-46,32,-46
+  decon 35,-46,35,-46
+  decon 38,-46,38,-46
+  oilGuard: paste kw_eastguard.fkp @-98,-7 ghosts strict
+  innerGuard: paste kw_eastguard.fkp @-49,-15 ghosts strict
+  carry firearm-magazine 12 in @12,-38
+  carry firearm-magazine 12 in @17,-38
+  carry firearm-magazine 12 in @-37,-30
+  carry firearm-magazine 12 in @-32,-30
+  at 113m
+  carry firearm-magazine 12 in @12,-38
+  carry firearm-magazine 12 in @17,-38
+  at 119m
+  request @-19,1 requester-chest battery=16 steel-plate=8 electric-engine-unit=8 electronic-circuit=18
+  # The east electric engine outlet lost its bin to the starter mall.
+  carry electric-engine-unit 15 out @-17,-18
+  at 119m30s
+  carry engine-unit 10 in @-23,-18
+  carry electronic-circuit 20 in @-23,-18
+  carry electronic-circuit 6 in @-28,-5
+  carry electronic-circuit 6 in @-28,1
+  at 126m30s
+  carry engine-unit 10 in @-23,-18
+  carry electronic-circuit 20 in @-23,-18
+  carry electronic-circuit 6 in @-28,-5
+  carry electronic-circuit 6 in @-28,1
+  at 134m30s
+  carry engine-unit 10 in @-23,-18
+  carry electronic-circuit 20 in @-23,-18
+  carry electronic-circuit 6 in @-28,-5
+  carry electronic-circuit 6 in @-28,1
+]
 # Drill and plastic support
 [
   at 105m
@@ -361,7 +421,9 @@ from steady50_ninety
   carry coal 35 in @12,-17
   at 114m
   carry iron-plate 36 in @24,32
-  at +75s
+  at 115m
+  carry iron-plate 64 in @28,32
+  at +15s
   carry coal 40 in @12,-17
   at 120m
   carry coal 40 in @12,-17
@@ -374,9 +436,8 @@ from steady50_ninety
   carry steel-plate 24 out @-22,72
   at 128m
   carry electronic-circuit 32 in @22,53
-  at 130m
+  at 133m
   turn @20,27 inserter S
-  at 132m
   carry coal 45 in @12,-17
   request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=25 copper-cable=50
   carry iron-plate 40 out @-19,72
@@ -401,11 +462,8 @@ from steady50_ninety
   game --file sb_watch.lua
   read -80,-245,450,200
   at 140m01s
-  # Reuse the furnace shop's permanent requesting feed for the swarm.
-  recipe @-4,-4 assembling-machine-1 inserter
-  request @-5,-1 requester-chest iron-plate=18 iron-gear-wheel=18 electronic-circuit=20 advanced-circuit=4 steel-plate=0 stone-brick=0
   request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=20 copper-cable=40
-  request @7,-1 requester-chest iron-plate=12 copper-cable=24 copper-plate=16
+  request @7,-1 requester-chest iron-plate=28 copper-cable=60 copper-plate=20
   carry coal 100 in @47,16
   carry firearm-magazine 60 in @39,16
   carry copper-plate 100 in @39,16
@@ -630,7 +688,6 @@ from steady50_ninety
   # The far two waves still require the entire line to be connected.
   when have land-mine >= 50
   scoutWave: paste kw_wave_scout.fkp @0,0 ghosts
-  backhaul: paste kw_iron_return.fkp @0,0 ghosts strict
   carry coal 50 in @7,-34
   carry steel-plate 45 in @3,-34
   # The shop is short of plates upstream of the advanced circuit row.
@@ -780,7 +837,7 @@ from steady50_ninety
   wire @210,-7 small-electric-pole @215,-11 small-electric-pole copper
   wire @215,-11 small-electric-pole @220,-15 small-electric-pole copper
   wire @220,-15 small-electric-pole @225,-19 small-electric-pole copper
-  east3: paste kw_east.fkp @0,0 ghosts strict
+  east3: paste kw_eastcap_trunk.fkp @0,0 ghosts strict
   wire @225,-19 small-electric-pole @231,-19 small-electric-pole copper
   wire @231,-19 small-electric-pole @237,-19 small-electric-pole copper
   wire @237,-19 small-electric-pole @243,-19 small-electric-pole copper
@@ -828,7 +885,7 @@ from steady50_ninety
 ]
 [
   when done east3 and built lead
-  eastOre: paste kw_firstpit.fkp @0,0 ghosts strict
+  eastOre: paste kw_eastcap_lead.fkp @0,0 ghosts strict
   wire @273,-19 small-electric-pole @273,-25 small-electric-pole copper
   wire @273,-25 small-electric-pole @273,-31 small-electric-pole copper
   wire @273,-31 small-electric-pole @273,-37 small-electric-pole copper
@@ -875,9 +932,8 @@ from steady50_ninety
 
 # Northern copper, metal bus and workshop expansions
 [
-  when built minePort and done eastOre
-  # Keep the five eastern relays ahead of the northern and southern branches.
-  when made roboport >= 4
+  # Give the northern copper line a port as the second shop comes online.
+  when done eastOre and built busPort and built east2 and made roboport >= 4
   n1: paste reachn1.fkp @0,0 ghosts strict
   wire @25,-29 small-electric-pole @25,-35 small-electric-pole copper
   wire @25,-35 small-electric-pole @25,-41 small-electric-pole copper
@@ -960,6 +1016,9 @@ from steady50_ninety
 ]
 [
   when done circuitBay
+  # The small board rib builds immediately. The 1,300-belt expansion
+  # needs the eight lead drills connected, including the final pickup tiles.
+  when done moreOre
   engineBay: paste sb_engines_bus.fkp @0,0 ghosts strict
   oilBay: paste sb_oil_bus.fkp @0,0 ghosts strict
   extension: paste sb_extension_bus.fkp @0,0 ghosts strict
@@ -1015,10 +1074,23 @@ from steady50_ninety
   at 134m55s
   game --file sb_flow.lua
   game --file deltastats.lua
+  redIron: paste kw_cuscale_bin.fkp @0,0 ghosts strict
+  wire @17,-29 small-electric-pole @11,-31 small-electric-pole copper
+  carry iron-plate 64 in @10,-32
+  # Share incoming iron at the junction. The northern green assemblers
+  # feed red circuits for roboports, the east branch makes their gears.
+  # Leave the original northbound belt intact during large construction waves.
+  when built gearFeed and free splitter >= 2 and free transport-belt >= 1 and ghosts transport-belt <= 100
+  decon -6,-8,-5,-7
+  decon -7,-6,-7,-6
+  at +50s
+  northSplit: paste kw_cuscale_split.fkp @0,0 ghosts strict
 ]
 # Raise the original input limit to the output limit.
 [
   at 107m
+  # Share the iron lane at the science crossing with the two starter presses.
+  pressFeed: paste kw_amspur.fkp @0,0 ghosts strict
   decon 27,30,27,30
   at +30s
   drillGate: paste kw_drill.fkp @0,0 ghosts strict
@@ -1095,11 +1167,7 @@ from steady50_ninety
   game --file sb_flow.lua
   game --file kw_mall_watch.lua
   read -80,-55,371,200
-  # Strained west approach. The ammunition comes back with the rear gun row.
-  decon 28,-46,38,-46
-  oilGuard: paste kw_eastguard.fkp @-98,-7 ghosts strict
-  carry firearm-magazine 12 in @-37,-30
-  carry firearm-magazine 12 in @-32,-30
+  # Replenish the spare turrets after both approaches are covered.
   carry copper-plate 40 in @-14,6
   carry iron-gear-wheel 40 in @-14,6
   carry iron-plate 80 in @-14,6
@@ -1131,6 +1199,7 @@ from steady50_ninety
   game --file kw_mall_watch.lua
   at 112m
   game --file kw_mall_watch.lua
+  # Keep one gear press for red packs while the other yields to construction.
   turn @9,27 inserter S
   at 118m55s
   game --file sb_flow.lua
@@ -1171,7 +1240,7 @@ from steady50_ninety
   game --file sb_flow.lua
   game --file sb_watch.lua
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  read -80,-245,371,200
   # Four spare guns are in stock by the time the east coal pit needs cover.
   pitCover: paste kw_eastguard.fkp @0,0 ghosts strict
   carry firearm-magazine 20 in @61,-23
@@ -1187,8 +1256,6 @@ from steady50_ninety
   carry iron-plate 30 in @136,88
   carry iron-plate 20 in @136,85
   carry iron-plate 18 in @136,82
-  carry electronic-circuit 48 out @28,32 --inventory crafter_input
-  carry electronic-circuit 28 out @24,32 --inventory crafter_input
   carry electronic-circuit 12 in @136,88
   carry electronic-circuit 10 in @136,92
   carry iron-plate 28 in @95,81
@@ -1198,19 +1265,20 @@ from steady50_ninety
   at 126m45s
   game --file kw_mall_watch.lua
   at 127m45s
+  game --file sb_flow.lua
   game --file kw_mall_watch.lua
   read -80,-55,371,200
   game --file sb_watch.lua
   at 129m55s
   game --file sb_flow.lua
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  read -80,-245,371,200
   game --file sb_watch.lua
   at 130m55s
   game --file kw_mall_watch.lua
   at 131m45s
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  read -80,-245,371,200
   # The two plate pickups can empty the belt at starter throughput.
   # Split it before them and return the unused share to the bus.
   when have splitter >= 2 and have transport-belt >= 2
@@ -1220,25 +1288,27 @@ from steady50_ninety
   carry iron-plate 76 in @8,-4
   carry iron-plate 24 in @95,81
   carry iron-plate 26 in @136,88
-  carry electronic-circuit 10 out @28,32 --inventory crafter_input
   carry electronic-circuit 8 in @118,83
   at +50s
   ironShare: paste kw_share.fkp @0,0 ghosts strict
   game --file kw_mall_watch.lua
   at 133m40s
   game --file kw_mall_watch.lua
+  game --file sb_flow.lua
   at 134m55s
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  read -80,-245,371,200
   at 136m50s
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  game --file sb_flow.lua
+  read -80,-245,371,200
   at 138m45s
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  game --file sb_flow.lua
+  read -80,-245,371,200
   at 140m45s
   game --file kw_mall_watch.lua
-  read -80,-55,371,200
+  read -80,-245,371,200
   game --file sb_flow.lua
 ]
 # Raise the port input rate while the new robot network branches.
@@ -1278,6 +1348,7 @@ from steady50_ninety
   when done east3
   minePort: paste kw_port.fkp @270,-22 ghosts strict
   when built minePort and built busPort
+  when done moreOre
   steelPort: paste kw_port.fkp @175,88 ghosts strict
 ]
 [
@@ -1292,6 +1363,14 @@ from steady50_ninety
   at 114m
   game --file kw_mall_watch.lua
   at 117m
+  carry iron-plate 48 in @24,32
+  # These four green machines supply the roboport red circuits.
+  at 118m20s
+  carry iron-plate 40 in @16,-27
+  carry iron-plate 40 in @24,-27
+  at 122m
+  carry iron-plate 40 in @28,-27
+  carry iron-plate 40 in @36,-27
   game --file kw_mall_watch.lua
 ]
 # Engine rib takes its two inputs on the north edge.
@@ -1320,10 +1399,11 @@ from steady50_ninety
   when built bluePort and built blueBay
   request @11,-1 requester-chest chemical-science-pack=20 military-science-pack=12 production-science-pack=12 utility-science-pack=12 space-science-pack=30
 ]
-# The two earlier requesters both belong to kw_auto. Free the idle frame input.
+# Supply the sulfur requester from the starter frame line after its first run.
 [
   when built auto and done sulfurDrop
-  at 103m
+  # Preserve the frame input through the swarm expansion.
+  at 143m
   decon -19,1,-19,1
 ]
 # Independent arm supply for the science rows and their feeders.
@@ -1391,12 +1471,22 @@ from steady50_ninety
 ]
 [
   when done eastOre and done feed
-  bypass: paste kw_firstore.fkp @0,0 ghosts strict
-  when built bypass and free splitter >= 2
-  decon 261,-54,261,-53
-  decon 90,31,90,31
-  at +35s
+  # Fit both ore junctions from the start. The first eight drills run
+  # while the remaining twenty-four fill in behind them.
   balanced: paste kw_orepair.fkp @0,0 ghosts strict
+  when built east3 and built balanced and built eastOre
+  moreOre: paste kw_eastcap_rest.fkp @0,0 ghosts strict
+  # Set the second stack and the independent flanking drills in motion together.
+  # The existing x139 splitter balances this lane with the original mill.
+  when built minePort and done steelrow
+  secondMill: paste sb_second.fkp @0,0 ghosts strict
+  wire @123,39 small-electric-pole @129,38 small-electric-pole copper
+  secondOre: paste kw_ore2.fkp @0,0 ghosts strict
+  wire @273,-43 small-electric-pole @279,-43 small-electric-pole copper
+  wire @279,-43 small-electric-pole @285,-41 small-electric-pole copper
+  wire @285,-41 small-electric-pole @291,-41 small-electric-pole copper
+  wire @300,-49 small-electric-pole @305,-49 small-electric-pole copper
+  wire @305,-49 small-electric-pole @308,-54 small-electric-pole copper
 ]
 [
   when done east3
@@ -1450,18 +1540,28 @@ from steady50_ninety
 ]
 # Belt-fed circuit reserve. Splitters are part of the first green return.
 [
-  when done greenReturn and done east1 and done minePort
+  when done greenReturn and done east1 and built minePort and built n2
+  when done moreOre
   westBoards: paste sb_bank.fkp @0,0 ghosts strict
   wire @145,21 small-electric-pole @144,25 small-electric-pole copper
 ]
 [
-  when done greenReturn and done east1 and done minePort
+  when done greenReturn and done east1 and built minePort and built n3
+  when done moreOre
   eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
   wire @175,21 small-electric-pole @179,25 small-electric-pole copper
 ]
 [
   when done westBoards and done eastBoards and done eastBus
   spareGreens: paste sb_surplus.fkp @0,0 ghosts strict
+  # Build the two headers before cutting either of the two straight belts.
+  when done secondMill and done westBoards and done eastBoards
+  bankFeeds: paste kw_bankfeed.fkp @0,0 ghosts strict
+  when built bankFeeds and built secondMill and built cuMill and free splitter >= 2
+  decon 105,49,105,49
+  decon 143,59,143,59
+  at +60s
+  bankTaps: paste kw_banktaps.fkp @0,0 ghosts strict
 ]
 # Two banks need 80 fast arms and 20 long arms. Refill the shared benches.
 [
@@ -1485,6 +1585,8 @@ from steady50_ninety
 # East expansion. Feed bulk copper at (236,22). The circuit row taps plastic and greens.
 [
   when done bluePort and done eastBus and done blueBay
+  # Let the swarm finish the northern relays and bring the first eight drills online.
+  when built n3 and done moreOre
   resinEast: paste sb_resin.fkp @0,0 ghosts strict
   launchSpine: paste sb_launch.fkp @0,0 ghosts strict
   redWorks: paste sb_redworks.fkp @0,0 ghosts strict
@@ -1767,7 +1869,8 @@ from steady50_ninety
   turn @24,55 long-handed-inserter N
   turn @24,52 long-handed-inserter N
   at 118m05s
-  turn @12,67 fast-inserter W
+  # Keep the gear press working through the crossing-shop diversion.
+  game --file sb_flow.lua
   at 118m50s
   game --file kw_mall_watch.lua
   game --file deltastats.lua
@@ -1778,7 +1881,6 @@ from steady50_ninety
 # Route spare iron through the crossing makers and on to the bus.
 [
   at 119m01s
-  turn @12,67 fast-inserter S
   carry iron-plate 64 out @-44,53
   carry iron-plate 48 out @-42,53
   carry iron-gear-wheel 12 in @136,79
@@ -1817,6 +1919,10 @@ from steady50_ninety
   at 130m
   surplus: paste kw_surplus.fkp @0,0 ghosts strict
   wire @15,65 medium-electric-pole @20,65 small-electric-pole copper
+  # Export plates to the starter when the mine is running. This arm
+  # leaves the main belt intact throughout construction of the return.
+  when done moreOre and built mill and done shop
+  backhaul: paste kw_iron_return.fkp @0,0 ghosts strict
 ]
 [
   at 123m50s
@@ -1922,7 +2028,7 @@ from steady50_ninety
   carry iron-plate 100 in @446,56
 ]
 [
-  when done northpit
+  when done northpit and built n3
   at 124m01s
   northClaim: paste kw_northclaim.fkp @0,0 ghosts strict
   wire @25,-167 small-electric-pole @31,-167 small-electric-pole copper
@@ -1945,10 +2051,21 @@ from steady50_ninety
   game --file deltastats.lua
   game --file sb_flow.lua
   read -80,-80,450,200
+  # 44 furnaces in the first district, 24 in the second stack and twelve
+  # starter upgrades. The old timer alone could leave the second stack empty.
+  at 140m01s
+  when made steel-furnace >= 80
+  # Reuse the furnace shop's permanent requesting feed for the swarm.
+  recipe @-4,-4 assembling-machine-1 inserter
+  request @-5,-1 requester-chest iron-plate=18 iron-gear-wheel=18 electronic-circuit=20 advanced-circuit=4 steel-plate=0 stone-brick=0
 ]
 # The AM2 request displaced the pole materials. Keep both recipes supplied.
 [
   at 128m01s
+  # Restore the green machine's plate request as soon as the pole stock fills.
+  request @7,-1 requester-chest iron-plate=28 copper-cable=60 copper-plate=20 inserter=0
+  carry iron-plate 80 in @8,-4
+  carry steel-plate 20 out @-22,72
   request @3,-1 requester-chest assembling-machine-1=3 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
   carry wood 70 in @4,-4
   carry copper-cable 140 in @4,-4

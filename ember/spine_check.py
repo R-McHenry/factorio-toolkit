@@ -9,6 +9,9 @@ def verify(expansion=False,plan=None):
     if plan is None:plan=Path('kilnway.plan').read_text()
     cat=Catalog.load()
     names='gantrybridge gt_entry gt_spur gt_east1 gt_east2 kw_east gt_reach kw_poles kw_firsthead kilnway_iron kilnway_copper kilnway_intake kw_refine kw_wells kw_crude kw_poly'.split()
+    if 'kw_eastcap_trunk.fkp' in plan:
+        names[names.index('kw_east')] = 'kw_eastcap_trunk'
+        names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
     names+=re.findall(r'paste (sb_\w+|kw_shopline)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
