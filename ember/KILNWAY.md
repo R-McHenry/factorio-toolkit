@@ -2,11 +2,17 @@
 
 Edit [kilnway.plan](kilnway.plan) for the next experiment. It starts once from **steady50_ninety**. All work runs on one game clock. Keep changes in the local C:/fk Git repository. The historical plans kilnway_a.plan through kilnway_o.plan and their build inputs are preserved at a2cd3d6.
 
-## Early construction mall
+## Inserter supply and workshop commissioning
+
+[Workshop map](Kilnway-workshop.png) · [Field notes and supplied tests](KILNWAY-FRONTIER.md#inserter-supply-and-workshop-commissioning) · [Inserter cells](kw_armwing.py) · [Belt upgrades](kw_speed.py)
+
+In `kw_mall141` the swarm installed all 375 parts of the main and inserter workshops by 2h03m50s. By 1h59 the factory had made 611 basic, 80 long and 12 fast inserters since the 1h30 start, up from 255, 27 and zero in `kw_rush119`. All 18 assemblers had finished a craft by 2h18m45s, although the iron bypass was still missing one belt at the last inspection and the expansion queue still needed 92 AM2s at 2h21.
+
+## Earlier construction mall trial
 
 [Matched field runs](Kilnway-mall-output.png) · [Starter and bus changes](KILNWAY-FRONTIER.md#early-construction-mall) · [Bus module](kw_shopline.py)
 
-The revised [plan](kilnway.plan) starts the AM1 feed at 1h31m20s and converts two green science machines to underground belts and splitters at 1h33. The new six-furnace row was working by 1h39m45s. In `kw_rush119` the factory made **34 AM2s, 2,830 belts, 214 underground ends and 45 splitters** between 1h30 and 1h59. Ordinary inserters lagged the earlier run by 43. At the last survey the bus workshop had 130 of 285 parts installed. The revised replay ends at 1h59. The 3h07 results below belong to the earlier plan.
+The earlier plan at 5dbd1b5 starts the AM1 feed at 1h31m20s and converts two green science machines to underground belts and splitters at 1h33. The new six-furnace row was working by 1h39m45s. In `kw_rush119` the factory made **34 AM2s, 2,830 belts, 214 underground ends and 45 splitters** between 1h30 and 1h59. Ordinary inserters lagged the earlier run by 43. At the last survey the bus workshop had 130 of 285 parts installed. That comparison ended at 1h59. The 3h07 results below belong to the earlier plan.
 
 ## Earlier frontier and flight run
 

@@ -1,0 +1,4 @@
+splitter 0,0 E
+transport-belt 1,-1 E
+transport-belt 2,-1 E
+splitter 3,0 E

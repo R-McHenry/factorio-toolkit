@@ -1,0 +1,7 @@
+fkp 3 kw_share
+inst branch module origin 97,60 rot 0 box 0,-1,3,0
+inst branch/lane literal origin 97,60 rot 0
+e branch/lane/1 splitter 97,60 E
+e branch/lane/2 transport-belt 98,59 E
+e branch/lane/3 transport-belt 99,59 E
+e branch/lane/4 splitter 100,60 E

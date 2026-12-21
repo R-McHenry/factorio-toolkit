@@ -2,6 +2,44 @@
 
 [Continuous plan](kilnway.plan) · [Observed construction and future sites](Kilnway-frontier.svg) · [Science belt map](Kilnway-science.svg) · [Two platform configurations](Kilnway-orbit.svg)
 
+## Inserter supply and workshop commissioning
+
+[Measured workshop map](Kilnway-workshop.png) · [Iron branch](kw_armfeed.py) · [Starter plate routes](kw_prime.py) · [Inserters](kw_armwing.py) · [Belt tiers](kw_speed.py)
+
+The comparison uses production since `steady50_ninety`. The two runs share the same 1h30 world. The counters below include machines and parts the bots have already installed.
+
+| Game time | Run | Basic | Long | Fast | Storage chests | AM2s | Belts | Underground ends | Splitters |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1h46 | kw_rush119 | 180 | 24 | 0 | 0 | 15 | 1,492 | 154 | 9 |
+| 1h46 | `kw_mall141` | 315 | 51 | 0 | 0 | 12 | 1,490 | 130 | 21 |
+| 1h59 | kw_rush119 | 255 | 27 | 0 | 5 | 34 | 2,830 | 214 | 45 |
+| 1h59 | `kw_mall141` | 611 | 80 | 12 | 36 | 18 | 2,752 | 172 | 39 |
+| 2h21 | `kw_mall141` | 1,074 | 128 | 78 | 54 | 29 | 4,370 | 240 | 76 |
+
+The original inserter assembler at (20,32) was waiting for iron in the middle of its production run. Two pickups at (8,56) and (9,56) now supply the green circuit maker and cross under the gear return directly to that assembler. By 1h39m45s all 39 components were standing. At 1h54m30s the plan orders two fast arms for the circuit output and the gear and circuit input. The new fast and long cells in the starter keep their recipes. The old late switch from fast back to basic inserters has gone.
+
+The bus shops now get early power and construction coverage from (87,86) and (127,88). The iron and copper pickups at (27,52) and (30,28) filter the mixed starter belts. They merge with the full smelter lines at (90,58) and (105,63). The plan briefly redirects iron from the belt shop and orders first batches from the western iron buffers and northern copper furnaces. The field runs use the base's own inputs.
+
+### What was built
+
+At 1h55m55s the two initial plate lines had all 173 components installed. At 1h58m50s the main shop had 276 of 285, the inserter shop had 80 of 90 and the mall section of the bus had all 94. The missing 19 parts were all basic inserters. The base had 12 AM2s in stock at its starter limit at 1h59. Delaying the larger circuit orders reduces AM2 demand in this interval.
+
+The first complete field read at 2h03m50s counted all 285 parts of the main shop and all 90 in the arm wing. By then the six arm machines and nine of the twelve main machines had produced at least once. The first AM1 and AM2 crafts in this block were recorded by 2h06m45s. The lab assembler completed the first lab by 2h18m45s and a second by 2h20m45s. All 18 machines had then completed a craft. These are observations of the individual machines in [the instrumented replay](kw_mall_watch.lua), separate from the factory-wide totals.
+
+After the initial burst of production, the arm pickups left little iron for the main shop. The last test tried a [four-piece bypass](kw_share.py) around those pickups. Both splitters and one of the two belts were standing at 2h20m45s. The belt at (98,59) was still a ghost. The test does not establish sustained throughput. At 2h21 the construction queue still needed 3,866 belts and 92 AM2s. The interval reports recorded no losses in `kw_mall141`.
+
+The working plan extends to 3h07. The last short field run ends at 2h21. The old midgame hall still issued several duplicate orders from 2h15m20s in that test. The checked-in version replaces those groups with the tested upgrade modules. It also drops the rejected water placements and keeps the new observer in a separate file. Treat the measured times as evidence from the named experiment. Later orders and the final cleanup have been checked statically.
+
+The queue treats `made` as a lifetime count. The start had 1,743 basic inserters already made. Both shops were complete when the next circuit orders went out at 2h03m50s. The fallback checks that another 680 have been made and at most four basic arms remain as ghosts, or that another 800 have been made. The mine, metal stacks, coal route and two workshops build in parallel. The earlier `kw_bench125` had released the circuit orders at 1h53m30s and still had 28 basic inserters missing from the two shops at 2h04m50s.
+
+A northwest attack in `kw_arms128` reached the oil and smelting lines. The revised plan moves the rear guns at 1h55m55s. Two emplacements at (−37,−30) and (−32,−30) were supplied before the raid. The game rejected a second row on water and its two ammunition orders. Those failed commands are removed from the working plan. The northern line also saw combat. The counters record 14 additional small biter kills between 2h00 and 2h01, without identifying which turrets made them. The eastern coal pit gets two of the spare turrets at 2h04m50s while mine research is pending.
+
+### What the supplied tests prove
+
+* The 90-part inserter shop at (99,60) makes gears, wire, circuits, basic arms, long arms and fast arms from the two plate belts. All six assemblers are AM1s. The test stocked 120 basic, 60 long and 120 fast arms by minute 24. The west side has two more cells for bulk and stack inserters. With 24 advanced circuits and regular fresh deliveries of jelly, carbon fiber and processors, the extension reached 12 bulk and eight stack arms by minute 39. Stack production needs the Gleba chain.
+* The iron tail continues to the red and blue workshop at (99,89). Three aligned columns serve belts, undergrounds and splitters. The red and blue machines share one gear belt. The first red batch uses yellow parts and green circuits delivered by the swarm. Blue machines draw from red bins above their reserves and branch lubricant off the frame supply at (201,89). The test stocked 48/10/6 red and 20/4/2 blue items in 30 minutes with both tiers enabled. A separate fixture checked the automatic requester feeds.
+* The plan orders logistics 2 and bulk inserters at 1h47, logistics 3 after the purple technology and lubricant, and the logistic system after space science. The bulk, stack and belt upgrades have separate build conditions. Eight recipe positions in the later hall are now supplied by the three western modules. The checks still cover the original 47 distinct products.
+
 ## Early construction mall
 
 [Measured production](Kilnway-mall-output.png) · [Starter feeds](kw_gearfeed.py) · [Local smelting](kw_beltmill.py) · [Bus workshop](kw_shopline.py)
@@ -128,7 +166,7 @@ The plan waits for platform creation before placing the hull and for the collect
 
 ## Reproduction
 
-Run from C:/fk/ember with PYTHONPATH=C:/fk. To repeat the early comparison, temporarily set the final line of kilnway.plan to end 119m and run python -B kw_field.py kw_recheck119 with a fresh record name. Use that name as the input to kw_mall_report.py. The working plan retains its full 187-minute horizon. Only the isolated Oracle tests modify test-world conditions. The fuel fixture uses the kw_range119 ore survey and the clearance check reads kw_switch124 and kw_defend132. The stone test reads ember2survey.txt.
+Run from C:/fk/ember with PYTHONPATH=C:/fk. For a short workshop replay, set the last line of kilnway.plan to the observation horizon and run python -B kw_field.py kw_recheck with a fresh record name. Pass that name to kw_workshop_report.py after a site read at 119 minutes or later. The two earlier reports use historical play records. The working plan retains its full 187-minute horizon. Only the isolated Oracle tests modify test-world conditions. The fuel fixture uses the kw_range119 ore survey and the clearance check reads kw_switch124 and kw_defend132. The stone test reads ember2survey.txt.
 
 ```
 python -B launch_build.py
@@ -149,6 +187,12 @@ python -B kw_beltmill_test.py
 python -B kw_shopline.py --test
 python -B kw_mall_report.py kw_rush119
 python -B kw_study.py
+python -B kw_armfeed.py
+python -B kw_armwing.py --test
+python -B kw_speed.py --test --test-requesters
+python -B kw_prime.py
+python -B kw_share.py
+python -B kw_workshop_report.py kw_mall141
 python -B kw_pipebench.py
 python -B kw_turbines.py
 python -B kw_bus_stock.py

@@ -125,6 +125,10 @@ for stem in workshops:
             assert q not in cells, (stem,e.name,q,cells.get(q))
             cells[q]=stem
     print(stem,len(l.entities),'clear')
+if 'ironShare:' in plan:
+    from kw_share import check as check_share
+    assert {q for q in check_share() if q in cells} == {(97,60),(100,60)}
+    assert 'decon 97,60,97,60' in plan and 'decon 100,60,100,60' in plan
 if 'speedBlue:' in plan:
     assert belt_orders() in plan, 'The upgrade orders differ from the tested belt module'
     for stem in workshops:
