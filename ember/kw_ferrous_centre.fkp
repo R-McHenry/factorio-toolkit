@@ -1,0 +1,73 @@
+fkp 3 kw_ferrous_centre
+inst field module origin 529,-77 rot 0 box -1,-3,28,3
+inst field/pairs literal origin 529,-77 rot 0
+inst lines literal origin 0,0 rot 0
+e field/pairs/1 electric-mining-drill 529,-79 S
+e field/pairs/2 electric-mining-drill 529,-75
+e field/pairs/3 electric-mining-drill 532,-79 S
+e field/pairs/4 electric-mining-drill 532,-75
+e field/pairs/5 electric-mining-drill 535,-79 S
+e field/pairs/6 electric-mining-drill 535,-75
+e field/pairs/7 electric-mining-drill 538,-79 S
+e field/pairs/8 electric-mining-drill 538,-75
+e field/pairs/9 electric-mining-drill 541,-79 S
+e field/pairs/10 electric-mining-drill 541,-75
+e field/pairs/11 electric-mining-drill 544,-79 S
+e field/pairs/12 electric-mining-drill 544,-75
+e field/pairs/13 electric-mining-drill 547,-79 S
+e field/pairs/14 electric-mining-drill 547,-75
+e field/pairs/15 electric-mining-drill 550,-79 S
+e field/pairs/16 electric-mining-drill 550,-75
+e field/pairs/17 electric-mining-drill 553,-79 S
+e field/pairs/18 electric-mining-drill 553,-75
+e field/pairs/19 electric-mining-drill 556,-79 S
+e field/pairs/20 electric-mining-drill 556,-75
+e field/pairs/21 transport-belt 528,-77 W
+e field/pairs/22 transport-belt 529,-77 W
+e field/pairs/23 transport-belt 530,-77 W
+e field/pairs/24 transport-belt 531,-77 W
+e field/pairs/25 transport-belt 532,-77 W
+e field/pairs/26 transport-belt 533,-77 W
+e field/pairs/27 transport-belt 534,-77 W
+e field/pairs/28 transport-belt 535,-77 W
+e field/pairs/29 transport-belt 536,-77 W
+e field/pairs/30 transport-belt 537,-77 W
+e field/pairs/31 transport-belt 538,-77 W
+e field/pairs/32 transport-belt 539,-77 W
+e field/pairs/33 transport-belt 540,-77 W
+e field/pairs/34 transport-belt 541,-77 W
+e field/pairs/35 transport-belt 542,-77 W
+e field/pairs/36 transport-belt 543,-77 W
+e field/pairs/37 transport-belt 544,-77 W
+e field/pairs/38 transport-belt 545,-77 W
+e field/pairs/39 transport-belt 546,-77 W
+e field/pairs/40 transport-belt 547,-77 W
+e field/pairs/41 transport-belt 548,-77 W
+e field/pairs/42 transport-belt 549,-77 W
+e field/pairs/43 transport-belt 550,-77 W
+e field/pairs/44 transport-belt 551,-77 W
+e field/pairs/45 transport-belt 552,-77 W
+e field/pairs/46 transport-belt 553,-77 W
+e field/pairs/47 transport-belt 554,-77 W
+e field/pairs/48 transport-belt 555,-77 W
+e field/pairs/49 transport-belt 556,-77 W
+e lines/1 transport-belt 526,-77 W
+e lines/2 transport-belt 527,-77 W
+e lines/3 splitter 525,-78 W
+e lines/4 transport-belt 524,-83
+e lines/5 transport-belt 524,-82
+e lines/6 transport-belt 524,-81
+e lines/7 transport-belt 524,-80
+e lines/8 transport-belt 524,-79
+e lines/9 transport-belt 524,-78
+e lines/10 transport-belt 523,-84 W
+e lines/11 transport-belt 524,-84 W
+e lines/12 transport-belt 524,-77 S
+e lines/13 transport-belt 524,-76 S
+e lines/14 transport-belt 524,-75 S
+e lines/15 transport-belt 524,-74 S
+e lines/16 transport-belt 524,-73 S
+e lines/17 transport-belt 524,-72 S
+e lines/18 transport-belt 524,-71 S
+e lines/19 transport-belt 523,-70 W
+e lines/20 transport-belt 524,-70 W

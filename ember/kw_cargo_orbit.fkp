@@ -1,0 +1,140 @@
+fkp 3 kw_cargo_orbit
+inst bus literal origin 0,0 rot 0
+inst white module origin -4,6 rot 0 box 0,-2,8,17
+inst white/bench0 module origin 0,9 rot 0 box -1,-1,1,1
+inst white/bench0/m literal origin 0,9 rot 0
+inst white/bench1 module origin 0,13 rot 0 box -1,-1,1,1
+inst white/bench1/m literal origin 0,13 rot 0
+inst white/bench2 module origin 0,17 rot 0 box -1,-1,1,1
+inst white/bench2/m literal origin 0,17 rot 0
+inst white/bench3 module origin 0,21 rot 0 box -1,-1,1,1
+inst white/bench3/m literal origin 0,21 rot 0
+inst white/line literal origin -4,6 rot 0
+net white/science
+net white/usefirst
+net white/usesecond
+net white/usethird
+e bus/1 inserter -4,4 filters='[{"index":1,"name":"ice"}]' use_filters=true
+e bus/2 transport-belt -4,5 S
+e bus/3 inserter -3,4 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e bus/4 transport-belt -3,5 S
+e bus/5 inserter 3,4 filters='[{"index":1,"name":"carbon"}]' use_filters=true
+e bus/6 transport-belt 3,5 E
+e bus/7 transport-belt 4,5 S
+e bus/8 transport-belt 3,22 S
+e bus/9 transport-belt -5,23 W
+e bus/10 transport-belt -4,23 W
+e bus/11 transport-belt -3,23 W
+e bus/12 transport-belt -2,23 W
+e bus/13 transport-belt -1,23 W
+e bus/14 transport-belt 0,23 W
+e bus/15 transport-belt 1,23 W
+e bus/16 transport-belt 2,23 W
+e bus/17 transport-belt 3,23 W
+e bus/18 transport-belt -6,2
+e bus/19 transport-belt -6,3
+e bus/20 transport-belt -6,4
+e bus/21 transport-belt -6,5
+e bus/22 transport-belt -6,6
+e bus/23 transport-belt -6,7
+e bus/24 transport-belt -6,8
+e bus/25 transport-belt -6,9
+e bus/26 transport-belt -6,10
+e bus/27 transport-belt -6,11
+e bus/28 transport-belt -6,12
+e bus/29 transport-belt -6,13
+e bus/30 transport-belt -6,14
+e bus/31 transport-belt -6,15
+e bus/32 transport-belt -6,16
+e bus/33 transport-belt -6,17
+e bus/34 transport-belt -6,18
+e bus/35 transport-belt -6,19
+e bus/36 transport-belt -6,20
+e bus/37 transport-belt -6,21
+e bus/38 transport-belt -6,22
+e bus/39 transport-belt -6,23
+e bus/40 inserter -5,2 W filters='[{"index":1,"name":"space-science-pack"}]' use_filters=true
+e white/bench0/m/m assembling-machine-2 0,9 recipe=space-science-pack
+e white/bench1/m/m assembling-machine-2 0,13 recipe=space-science-pack
+e white/bench2/m/m assembling-machine-2 0,17 recipe=space-science-pack
+e white/bench3/m/m assembling-machine-2 0,21 recipe=space-science-pack
+e white/line/1 transport-belt -4,6 S
+e white/line/2 transport-belt -4,7 S
+e white/line/3 transport-belt -4,8 S
+e white/line/4 transport-belt -4,9 S
+e white/line/5 transport-belt -4,10 S
+e white/line/6 transport-belt -4,11 S
+e white/line/7 transport-belt -4,12 S
+e white/line/8 transport-belt -4,13 S
+e white/line/9 transport-belt -4,14 S
+e white/line/10 transport-belt -4,15 S
+e white/line/11 transport-belt -4,16 S
+e white/line/12 transport-belt -4,17 S
+e white/line/13 transport-belt -4,18 S
+e white/line/14 transport-belt -4,19 S
+e white/line/15 transport-belt -4,20 S
+e white/line/16 transport-belt -4,21 S
+e white/line/17 transport-belt -3,6 S
+e white/line/18 transport-belt -3,7 S
+e white/line/19 transport-belt -3,8 S
+e white/line/20 transport-belt -3,9 S
+e white/line/21 transport-belt -3,10 S
+e white/line/22 transport-belt -3,11 S
+e white/line/23 transport-belt -3,12 S
+e white/line/24 transport-belt -3,13 S
+e white/line/25 transport-belt -3,14 S
+e white/line/26 transport-belt -3,15 S
+e white/line/27 transport-belt -3,16 S
+e white/line/28 transport-belt -3,17 S
+e white/line/29 transport-belt -3,18 S
+e white/line/30 transport-belt -3,19 S
+e white/line/31 transport-belt -3,20 S
+e white/line/32 transport-belt -3,21 S
+e white/line/33 transport-belt 3,6 S
+e white/line/34 transport-belt 3,7 S
+e white/line/35 transport-belt 3,8 S
+e white/line/36 transport-belt 3,9 S
+e white/line/37 transport-belt 3,10 S
+e white/line/38 transport-belt 3,11 S
+e white/line/39 transport-belt 3,12 S
+e white/line/40 transport-belt 3,13 S
+e white/line/41 transport-belt 3,14 S
+e white/line/42 transport-belt 3,15 S
+e white/line/43 transport-belt 3,16 S
+e white/line/44 transport-belt 3,17 S
+e white/line/45 transport-belt 3,18 S
+e white/line/46 transport-belt 3,19 S
+e white/line/47 transport-belt 3,20 S
+e white/line/48 transport-belt 3,21 S
+e white/line/49 transport-belt 4,6 S
+e white/line/50 transport-belt 4,7 S
+e white/line/51 transport-belt 4,8 S
+e white/line/52 transport-belt 4,9 S
+e white/line/53 transport-belt 4,10 S
+e white/line/54 transport-belt 4,11 S
+e white/line/55 transport-belt 4,12 S
+e white/line/56 transport-belt 4,13 S
+e white/line/57 transport-belt 4,14 S
+e white/line/58 transport-belt 4,15 S
+e white/line/59 transport-belt 4,16 S
+e white/line/60 transport-belt 4,17 S
+e white/line/61 transport-belt 4,18 S
+e white/line/62 transport-belt 4,19 S
+e white/line/63 transport-belt 4,20 S
+e white/line/64 transport-belt 4,21 S
+e white/line/65 long-handed-inserter -2,8 W
+e white/line/66 inserter -2,9 W
+e white/line/67 long-handed-inserter 2,8 E
+e white/line/68 inserter 2,9 W
+e white/line/69 long-handed-inserter -2,12 W
+e white/line/70 inserter -2,13 W
+e white/line/71 long-handed-inserter 2,12 E
+e white/line/72 inserter 2,13 W
+e white/line/73 long-handed-inserter -2,16 W
+e white/line/74 inserter -2,17 W
+e white/line/75 long-handed-inserter 2,16 E
+e white/line/76 inserter 2,17 W
+e white/line/77 long-handed-inserter -2,20 W
+e white/line/78 inserter -2,21 W
+e white/line/79 long-handed-inserter 2,20 E
+e white/line/80 inserter 2,21 W

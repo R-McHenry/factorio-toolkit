@@ -1,0 +1,219 @@
+small-electric-pole 464,-184
+small-electric-pole 464,-190
+small-electric-pole 464,-196
+small-electric-pole 464,-202
+small-electric-pole 464,-208
+small-electric-pole 464,-215
+small-electric-pole 464,-221
+small-electric-pole 471,-222
+small-electric-pole 477,-222
+small-electric-pole 483,-222
+small-electric-pole 489,-222
+small-electric-pole 495,-222
+small-electric-pole 471,-214
+small-electric-pole 477,-214
+small-electric-pole 483,-214
+small-electric-pole 489,-214
+small-electric-pole 495,-214
+small-electric-pole 471,-206
+small-electric-pole 477,-206
+small-electric-pole 483,-206
+small-electric-pole 489,-206
+small-electric-pole 471,-198
+small-electric-pole 477,-198
+small-electric-pole 483,-198
+small-electric-pole 489,-198
+small-electric-pole 471,-190
+small-electric-pole 477,-190
+small-electric-pole 483,-190
+small-electric-pole 489,-190
+electric-mining-drill 477,-220 S
+electric-mining-drill 477,-216 N
+electric-mining-drill 480,-220 S
+electric-mining-drill 480,-216 N
+electric-mining-drill 483,-220 S
+electric-mining-drill 483,-216 N
+electric-mining-drill 486,-220 S
+electric-mining-drill 486,-216 N
+electric-mining-drill 489,-220 S
+electric-mining-drill 489,-216 N
+electric-mining-drill 492,-220 S
+electric-mining-drill 492,-216 N
+electric-mining-drill 495,-220 S
+electric-mining-drill 495,-216 N
+transport-belt 469,-218 W
+transport-belt 470,-218 W
+transport-belt 471,-218 W
+transport-belt 472,-218 W
+transport-belt 473,-218 W
+transport-belt 474,-218 W
+transport-belt 475,-218 W
+transport-belt 476,-218 W
+transport-belt 477,-218 W
+transport-belt 478,-218 W
+transport-belt 479,-218 W
+transport-belt 480,-218 W
+transport-belt 481,-218 W
+transport-belt 482,-218 W
+transport-belt 483,-218 W
+transport-belt 484,-218 W
+transport-belt 485,-218 W
+transport-belt 486,-218 W
+transport-belt 487,-218 W
+transport-belt 488,-218 W
+transport-belt 489,-218 W
+transport-belt 490,-218 W
+transport-belt 491,-218 W
+transport-belt 492,-218 W
+transport-belt 493,-218 W
+transport-belt 494,-218 W
+transport-belt 495,-218 W
+transport-belt 468,-218 S
+transport-belt 468,-217 S
+transport-belt 468,-216 S
+transport-belt 468,-215 S
+transport-belt 468,-214 S
+transport-belt 468,-213 S
+transport-belt 468,-212 S
+transport-belt 468,-211 W
+electric-mining-drill 471,-212 S
+electric-mining-drill 471,-208 N
+electric-mining-drill 474,-212 S
+electric-mining-drill 474,-208 N
+electric-mining-drill 477,-212 S
+electric-mining-drill 477,-208 N
+electric-mining-drill 480,-212 S
+electric-mining-drill 480,-208 N
+electric-mining-drill 483,-212 S
+electric-mining-drill 483,-208 N
+electric-mining-drill 486,-212 S
+electric-mining-drill 486,-208 N
+electric-mining-drill 489,-212 S
+electric-mining-drill 489,-208 N
+electric-mining-drill 492,-212 S
+electric-mining-drill 492,-208 N
+transport-belt 468,-210 W
+transport-belt 469,-210 W
+transport-belt 470,-210 W
+transport-belt 471,-210 W
+transport-belt 472,-210 W
+transport-belt 473,-210 W
+transport-belt 474,-210 W
+transport-belt 475,-210 W
+transport-belt 476,-210 W
+transport-belt 477,-210 W
+transport-belt 478,-210 W
+transport-belt 479,-210 W
+transport-belt 480,-210 W
+transport-belt 481,-210 W
+transport-belt 482,-210 W
+transport-belt 483,-210 W
+transport-belt 484,-210 W
+transport-belt 485,-210 W
+transport-belt 486,-210 W
+transport-belt 487,-210 W
+transport-belt 488,-210 W
+transport-belt 489,-210 W
+transport-belt 490,-210 W
+transport-belt 491,-210 W
+transport-belt 492,-210 W
+splitter 467,-211 W
+transport-belt 461,-210 W
+transport-belt 462,-210 W
+transport-belt 463,-210 W
+transport-belt 464,-210 W
+transport-belt 465,-210 W
+transport-belt 466,-210 W
+electric-mining-drill 471,-204 S
+electric-mining-drill 471,-200 N
+electric-mining-drill 474,-204 S
+electric-mining-drill 474,-200 N
+electric-mining-drill 477,-204 S
+electric-mining-drill 477,-200 N
+electric-mining-drill 480,-204 S
+electric-mining-drill 480,-200 N
+electric-mining-drill 483,-204 S
+electric-mining-drill 483,-200 N
+electric-mining-drill 486,-204 S
+electric-mining-drill 486,-200 N
+electric-mining-drill 489,-204 S
+electric-mining-drill 489,-200 N
+electric-mining-drill 492,-204 S
+electric-mining-drill 492,-200 N
+transport-belt 469,-202 W
+transport-belt 470,-202 W
+transport-belt 471,-202 W
+transport-belt 472,-202 W
+transport-belt 473,-202 W
+transport-belt 474,-202 W
+transport-belt 475,-202 W
+transport-belt 476,-202 W
+transport-belt 477,-202 W
+transport-belt 478,-202 W
+transport-belt 479,-202 W
+transport-belt 480,-202 W
+transport-belt 481,-202 W
+transport-belt 482,-202 W
+transport-belt 483,-202 W
+transport-belt 484,-202 W
+transport-belt 485,-202 W
+transport-belt 486,-202 W
+transport-belt 487,-202 W
+transport-belt 488,-202 W
+transport-belt 489,-202 W
+transport-belt 490,-202 W
+transport-belt 491,-202 W
+transport-belt 492,-202 W
+transport-belt 468,-202 S
+transport-belt 468,-201 S
+transport-belt 468,-200 S
+transport-belt 468,-199 S
+transport-belt 468,-198 S
+transport-belt 468,-197 S
+transport-belt 468,-196 S
+transport-belt 468,-195 W
+electric-mining-drill 474,-196 S
+electric-mining-drill 474,-192 N
+electric-mining-drill 477,-196 S
+electric-mining-drill 477,-192 N
+electric-mining-drill 480,-196 S
+electric-mining-drill 480,-192 N
+electric-mining-drill 483,-196 S
+electric-mining-drill 483,-192 N
+electric-mining-drill 486,-196 S
+electric-mining-drill 486,-192 N
+electric-mining-drill 489,-196 S
+electric-mining-drill 489,-192 N
+electric-mining-drill 492,-196 S
+electric-mining-drill 492,-192 N
+transport-belt 468,-194 W
+transport-belt 469,-194 W
+transport-belt 470,-194 W
+transport-belt 471,-194 W
+transport-belt 472,-194 W
+transport-belt 473,-194 W
+transport-belt 474,-194 W
+transport-belt 475,-194 W
+transport-belt 476,-194 W
+transport-belt 477,-194 W
+transport-belt 478,-194 W
+transport-belt 479,-194 W
+transport-belt 480,-194 W
+transport-belt 481,-194 W
+transport-belt 482,-194 W
+transport-belt 483,-194 W
+transport-belt 484,-194 W
+transport-belt 485,-194 W
+transport-belt 486,-194 W
+transport-belt 487,-194 W
+transport-belt 488,-194 W
+transport-belt 489,-194 W
+transport-belt 490,-194 W
+transport-belt 491,-194 W
+transport-belt 492,-194 W
+splitter 467,-195 W
+transport-belt 462,-194 W
+transport-belt 463,-194 W
+transport-belt 464,-194 W
+transport-belt 465,-194 W
+transport-belt 466,-194 W

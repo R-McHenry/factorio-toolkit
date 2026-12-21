@@ -1,0 +1,4 @@
+module DrillRow<ore> box (-1,-3) (28,3) {
+  pairs = Literal<file="kw_ferrous_row.ent"> @(0,0)
+  port ore: out $ore @(-1,0,w)
+}

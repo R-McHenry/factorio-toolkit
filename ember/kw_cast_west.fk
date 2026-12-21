@@ -1,0 +1,3 @@
+import Steel24 from "kw_cast_cell.fk"
+row0 = Steel24 @(431,-71)
+row1 = Steel24 @(451,-71)

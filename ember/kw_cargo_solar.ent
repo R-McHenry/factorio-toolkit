@@ -1,0 +1,22 @@
+electric-furnace -7,-1
+inserter -5,-2 E filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+inserter -5,-1 W
+electric-furnace 6,-1
+inserter 4,-2 W filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+inserter 4,-1 E
+solar-panel 9,2
+solar-panel 9,5
+solar-panel 9,8
+solar-panel 9,11
+solar-panel 9,14
+solar-panel 9,17
+solar-panel 9,20
+solar-panel 12,2
+solar-panel 12,5
+solar-panel 12,8
+solar-panel 12,11
+solar-panel 12,14
+solar-panel 12,17
+solar-panel 12,20
+solar-panel 9,-1
+solar-panel 12,-1

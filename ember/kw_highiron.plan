@@ -1,0 +1,14 @@
+[
+  when done frontTip
+  highIronReach: paste kw_highiron_reach.fkp @0,0 ghosts strict
+  wire @517,-152 small-electric-pole @512,-157 small-electric-pole copper
+  highIronTrunks: paste kw_highiron_trunks.fkp @0,0 ghosts strict
+]
+[
+  # Give the concentrated wave time to arrive. The drills avoid every mine.
+  when done basinWave
+  at +130s
+  when built highIronReach
+  highIron: paste kw_highiron.fkp @0,0 ghosts strict
+  wire @464,-178 small-electric-pole @464,-184 small-electric-pole copper
+]

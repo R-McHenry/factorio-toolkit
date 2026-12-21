@@ -1,0 +1,4 @@
+module ArmShop box (-7,1) (6,28) {
+  line = Literal<file="kw_crate_arm.ent"> @(0,0)
+}
+arm = ArmShop @(99,60)

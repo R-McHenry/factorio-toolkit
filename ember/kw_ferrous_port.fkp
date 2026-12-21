@@ -1,0 +1,8 @@
+fkp 3 kw_ferrous_port
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/3
+e parts/1 small-electric-pole 511,-88
+e parts/2 small-electric-pole 511,-81
+e parts/3 small-electric-pole 511,-75
+e parts/4 roboport 514,-75

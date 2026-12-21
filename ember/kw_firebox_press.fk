@@ -1,0 +1,6 @@
+module FurnacePress box (82,67) (114,78) {
+  parts = Literal<file="kw_firebox_press.ent"> @(0,0)
+  port steel: in steel-plate @(114,67,n)
+  port brick: in stone-brick @(82,75,w)
+}
+site = FurnacePress @(0,0)

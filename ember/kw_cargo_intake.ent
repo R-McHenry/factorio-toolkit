@@ -1,0 +1,27 @@
+transport-belt -4,-11 E
+transport-belt -3,-11 E
+transport-belt -2,-11 E
+transport-belt -1,-11 E
+transport-belt 0,-11 E
+transport-belt 1,-11 E
+transport-belt 2,-11 E
+transport-belt 3,-11 E
+transport-belt 4,-11 E
+transport-belt -4,-10 E
+transport-belt -3,-10 E
+transport-belt -2,-10 E
+transport-belt -1,-10 E
+transport-belt 0,-10 E
+transport-belt 1,-10 E
+transport-belt 2,-10 E
+transport-belt 3,-10 E
+transport-belt 4,-10 E
+inserter -3,-9 N filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+crusher -3,-7 N recipe=oxide-asteroid-crushing
+inserter -3,-5 N
+inserter 0,-9 N filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
+crusher 0,-7 N recipe=metallic-asteroid-crushing
+inserter 0,-5 N
+inserter 3,-9 N filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+crusher 3,-7 N recipe=carbonic-asteroid-crushing
+inserter 3,-5 N

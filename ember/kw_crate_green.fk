@@ -1,0 +1,6 @@
+module LocalBoards box (-5,-2) (3,3) {
+  bench = Literal<file="kw_crate_green.ent"> @(0,0)
+  port copper: in copper-plate @(-4,-2,n)
+  port iron: in iron-plate @(3,0,e)
+}
+west = LocalBoards @(-8,40)

@@ -1,0 +1,978 @@
+fkp 3 kw_cast_east
+inst row0 module origin 471,-71 rot 0 box -9,-7,9,23
+inst row0/leftFe0 module origin 465,-70 rot 0 box -1,-1,0,0
+inst row0/leftFe0/m literal origin 465,-70 rot 0
+inst row0/leftFe1 module origin 465,-68 rot 0 box -1,-1,0,0
+inst row0/leftFe1/m literal origin 465,-68 rot 0
+inst row0/leftFe2 module origin 465,-66 rot 0 box -1,-1,0,0
+inst row0/leftFe2/m literal origin 465,-66 rot 0
+inst row0/leftFe3 module origin 465,-64 rot 0 box -1,-1,0,0
+inst row0/leftFe3/m literal origin 465,-64 rot 0
+inst row0/leftFe4 module origin 465,-62 rot 0 box -1,-1,0,0
+inst row0/leftFe4/m literal origin 465,-62 rot 0
+inst row0/leftFe5 module origin 465,-60 rot 0 box -1,-1,0,0
+inst row0/leftFe5/m literal origin 465,-60 rot 0
+inst row0/leftFe6 module origin 465,-58 rot 0 box -1,-1,0,0
+inst row0/leftFe6/m literal origin 465,-58 rot 0
+inst row0/leftFe7 module origin 465,-56 rot 0 box -1,-1,0,0
+inst row0/leftFe7/m literal origin 465,-56 rot 0
+inst row0/leftFe8 module origin 465,-54 rot 0 box -1,-1,0,0
+inst row0/leftFe8/m literal origin 465,-54 rot 0
+inst row0/leftFe9 module origin 465,-52 rot 0 box -1,-1,0,0
+inst row0/leftFe9/m literal origin 465,-52 rot 0
+inst row0/leftFe10 module origin 465,-50 rot 0 box -1,-1,0,0
+inst row0/leftFe10/m literal origin 465,-50 rot 0
+inst row0/leftFe11 module origin 465,-48 rot 0 box -1,-1,0,0
+inst row0/leftFe11/m literal origin 465,-48 rot 0
+inst row0/leftSt0 module origin 468,-70 rot 0 box -1,-1,0,0
+inst row0/leftSt0/m literal origin 468,-70 rot 0
+inst row0/leftSt1 module origin 468,-68 rot 0 box -1,-1,0,0
+inst row0/leftSt1/m literal origin 468,-68 rot 0
+inst row0/leftSt2 module origin 468,-66 rot 0 box -1,-1,0,0
+inst row0/leftSt2/m literal origin 468,-66 rot 0
+inst row0/leftSt3 module origin 468,-64 rot 0 box -1,-1,0,0
+inst row0/leftSt3/m literal origin 468,-64 rot 0
+inst row0/leftSt4 module origin 468,-62 rot 0 box -1,-1,0,0
+inst row0/leftSt4/m literal origin 468,-62 rot 0
+inst row0/leftSt5 module origin 468,-60 rot 0 box -1,-1,0,0
+inst row0/leftSt5/m literal origin 468,-60 rot 0
+inst row0/leftSt6 module origin 468,-58 rot 0 box -1,-1,0,0
+inst row0/leftSt6/m literal origin 468,-58 rot 0
+inst row0/leftSt7 module origin 468,-56 rot 0 box -1,-1,0,0
+inst row0/leftSt7/m literal origin 468,-56 rot 0
+inst row0/leftSt8 module origin 468,-54 rot 0 box -1,-1,0,0
+inst row0/leftSt8/m literal origin 468,-54 rot 0
+inst row0/leftSt9 module origin 468,-52 rot 0 box -1,-1,0,0
+inst row0/leftSt9/m literal origin 468,-52 rot 0
+inst row0/leftSt10 module origin 468,-50 rot 0 box -1,-1,0,0
+inst row0/leftSt10/m literal origin 468,-50 rot 0
+inst row0/leftSt11 module origin 468,-48 rot 0 box -1,-1,0,0
+inst row0/leftSt11/m literal origin 468,-48 rot 0
+inst row0/lines literal origin 471,-71 rot 0
+inst row0/rightFe0 module origin 478,-70 rot 0 box -1,-1,0,0
+inst row0/rightFe0/m literal origin 478,-70 rot 0
+inst row0/rightFe1 module origin 478,-68 rot 0 box -1,-1,0,0
+inst row0/rightFe1/m literal origin 478,-68 rot 0
+inst row0/rightFe2 module origin 478,-66 rot 0 box -1,-1,0,0
+inst row0/rightFe2/m literal origin 478,-66 rot 0
+inst row0/rightFe3 module origin 478,-64 rot 0 box -1,-1,0,0
+inst row0/rightFe3/m literal origin 478,-64 rot 0
+inst row0/rightFe4 module origin 478,-62 rot 0 box -1,-1,0,0
+inst row0/rightFe4/m literal origin 478,-62 rot 0
+inst row0/rightFe5 module origin 478,-60 rot 0 box -1,-1,0,0
+inst row0/rightFe5/m literal origin 478,-60 rot 0
+inst row0/rightFe6 module origin 478,-58 rot 0 box -1,-1,0,0
+inst row0/rightFe6/m literal origin 478,-58 rot 0
+inst row0/rightFe7 module origin 478,-56 rot 0 box -1,-1,0,0
+inst row0/rightFe7/m literal origin 478,-56 rot 0
+inst row0/rightFe8 module origin 478,-54 rot 0 box -1,-1,0,0
+inst row0/rightFe8/m literal origin 478,-54 rot 0
+inst row0/rightFe9 module origin 478,-52 rot 0 box -1,-1,0,0
+inst row0/rightFe9/m literal origin 478,-52 rot 0
+inst row0/rightFe10 module origin 478,-50 rot 0 box -1,-1,0,0
+inst row0/rightFe10/m literal origin 478,-50 rot 0
+inst row0/rightFe11 module origin 478,-48 rot 0 box -1,-1,0,0
+inst row0/rightFe11/m literal origin 478,-48 rot 0
+inst row0/rightSt0 module origin 475,-70 rot 0 box -1,-1,0,0
+inst row0/rightSt0/m literal origin 475,-70 rot 0
+inst row0/rightSt1 module origin 475,-68 rot 0 box -1,-1,0,0
+inst row0/rightSt1/m literal origin 475,-68 rot 0
+inst row0/rightSt2 module origin 475,-66 rot 0 box -1,-1,0,0
+inst row0/rightSt2/m literal origin 475,-66 rot 0
+inst row0/rightSt3 module origin 475,-64 rot 0 box -1,-1,0,0
+inst row0/rightSt3/m literal origin 475,-64 rot 0
+inst row0/rightSt4 module origin 475,-62 rot 0 box -1,-1,0,0
+inst row0/rightSt4/m literal origin 475,-62 rot 0
+inst row0/rightSt5 module origin 475,-60 rot 0 box -1,-1,0,0
+inst row0/rightSt5/m literal origin 475,-60 rot 0
+inst row0/rightSt6 module origin 475,-58 rot 0 box -1,-1,0,0
+inst row0/rightSt6/m literal origin 475,-58 rot 0
+inst row0/rightSt7 module origin 475,-56 rot 0 box -1,-1,0,0
+inst row0/rightSt7/m literal origin 475,-56 rot 0
+inst row0/rightSt8 module origin 475,-54 rot 0 box -1,-1,0,0
+inst row0/rightSt8/m literal origin 475,-54 rot 0
+inst row0/rightSt9 module origin 475,-52 rot 0 box -1,-1,0,0
+inst row0/rightSt9/m literal origin 475,-52 rot 0
+inst row0/rightSt10 module origin 475,-50 rot 0 box -1,-1,0,0
+inst row0/rightSt10/m literal origin 475,-50 rot 0
+inst row0/rightSt11 module origin 475,-48 rot 0 box -1,-1,0,0
+inst row0/rightSt11/m literal origin 475,-48 rot 0
+inst row1 module origin 490,-71 rot 0 box -9,-7,9,23
+inst row1/leftFe0 module origin 484,-70 rot 0 box -1,-1,0,0
+inst row1/leftFe0/m literal origin 484,-70 rot 0
+inst row1/leftFe1 module origin 484,-68 rot 0 box -1,-1,0,0
+inst row1/leftFe1/m literal origin 484,-68 rot 0
+inst row1/leftFe2 module origin 484,-66 rot 0 box -1,-1,0,0
+inst row1/leftFe2/m literal origin 484,-66 rot 0
+inst row1/leftFe3 module origin 484,-64 rot 0 box -1,-1,0,0
+inst row1/leftFe3/m literal origin 484,-64 rot 0
+inst row1/leftFe4 module origin 484,-62 rot 0 box -1,-1,0,0
+inst row1/leftFe4/m literal origin 484,-62 rot 0
+inst row1/leftFe5 module origin 484,-60 rot 0 box -1,-1,0,0
+inst row1/leftFe5/m literal origin 484,-60 rot 0
+inst row1/leftFe6 module origin 484,-58 rot 0 box -1,-1,0,0
+inst row1/leftFe6/m literal origin 484,-58 rot 0
+inst row1/leftFe7 module origin 484,-56 rot 0 box -1,-1,0,0
+inst row1/leftFe7/m literal origin 484,-56 rot 0
+inst row1/leftFe8 module origin 484,-54 rot 0 box -1,-1,0,0
+inst row1/leftFe8/m literal origin 484,-54 rot 0
+inst row1/leftFe9 module origin 484,-52 rot 0 box -1,-1,0,0
+inst row1/leftFe9/m literal origin 484,-52 rot 0
+inst row1/leftFe10 module origin 484,-50 rot 0 box -1,-1,0,0
+inst row1/leftFe10/m literal origin 484,-50 rot 0
+inst row1/leftFe11 module origin 484,-48 rot 0 box -1,-1,0,0
+inst row1/leftFe11/m literal origin 484,-48 rot 0
+inst row1/leftSt0 module origin 487,-70 rot 0 box -1,-1,0,0
+inst row1/leftSt0/m literal origin 487,-70 rot 0
+inst row1/leftSt1 module origin 487,-68 rot 0 box -1,-1,0,0
+inst row1/leftSt1/m literal origin 487,-68 rot 0
+inst row1/leftSt2 module origin 487,-66 rot 0 box -1,-1,0,0
+inst row1/leftSt2/m literal origin 487,-66 rot 0
+inst row1/leftSt3 module origin 487,-64 rot 0 box -1,-1,0,0
+inst row1/leftSt3/m literal origin 487,-64 rot 0
+inst row1/leftSt4 module origin 487,-62 rot 0 box -1,-1,0,0
+inst row1/leftSt4/m literal origin 487,-62 rot 0
+inst row1/leftSt5 module origin 487,-60 rot 0 box -1,-1,0,0
+inst row1/leftSt5/m literal origin 487,-60 rot 0
+inst row1/leftSt6 module origin 487,-58 rot 0 box -1,-1,0,0
+inst row1/leftSt6/m literal origin 487,-58 rot 0
+inst row1/leftSt7 module origin 487,-56 rot 0 box -1,-1,0,0
+inst row1/leftSt7/m literal origin 487,-56 rot 0
+inst row1/leftSt8 module origin 487,-54 rot 0 box -1,-1,0,0
+inst row1/leftSt8/m literal origin 487,-54 rot 0
+inst row1/leftSt9 module origin 487,-52 rot 0 box -1,-1,0,0
+inst row1/leftSt9/m literal origin 487,-52 rot 0
+inst row1/leftSt10 module origin 487,-50 rot 0 box -1,-1,0,0
+inst row1/leftSt10/m literal origin 487,-50 rot 0
+inst row1/leftSt11 module origin 487,-48 rot 0 box -1,-1,0,0
+inst row1/leftSt11/m literal origin 487,-48 rot 0
+inst row1/lines literal origin 490,-71 rot 0
+inst row1/rightFe0 module origin 497,-70 rot 0 box -1,-1,0,0
+inst row1/rightFe0/m literal origin 497,-70 rot 0
+inst row1/rightFe1 module origin 497,-68 rot 0 box -1,-1,0,0
+inst row1/rightFe1/m literal origin 497,-68 rot 0
+inst row1/rightFe2 module origin 497,-66 rot 0 box -1,-1,0,0
+inst row1/rightFe2/m literal origin 497,-66 rot 0
+inst row1/rightFe3 module origin 497,-64 rot 0 box -1,-1,0,0
+inst row1/rightFe3/m literal origin 497,-64 rot 0
+inst row1/rightFe4 module origin 497,-62 rot 0 box -1,-1,0,0
+inst row1/rightFe4/m literal origin 497,-62 rot 0
+inst row1/rightFe5 module origin 497,-60 rot 0 box -1,-1,0,0
+inst row1/rightFe5/m literal origin 497,-60 rot 0
+inst row1/rightFe6 module origin 497,-58 rot 0 box -1,-1,0,0
+inst row1/rightFe6/m literal origin 497,-58 rot 0
+inst row1/rightFe7 module origin 497,-56 rot 0 box -1,-1,0,0
+inst row1/rightFe7/m literal origin 497,-56 rot 0
+inst row1/rightFe8 module origin 497,-54 rot 0 box -1,-1,0,0
+inst row1/rightFe8/m literal origin 497,-54 rot 0
+inst row1/rightFe9 module origin 497,-52 rot 0 box -1,-1,0,0
+inst row1/rightFe9/m literal origin 497,-52 rot 0
+inst row1/rightFe10 module origin 497,-50 rot 0 box -1,-1,0,0
+inst row1/rightFe10/m literal origin 497,-50 rot 0
+inst row1/rightFe11 module origin 497,-48 rot 0 box -1,-1,0,0
+inst row1/rightFe11/m literal origin 497,-48 rot 0
+inst row1/rightSt0 module origin 494,-70 rot 0 box -1,-1,0,0
+inst row1/rightSt0/m literal origin 494,-70 rot 0
+inst row1/rightSt1 module origin 494,-68 rot 0 box -1,-1,0,0
+inst row1/rightSt1/m literal origin 494,-68 rot 0
+inst row1/rightSt2 module origin 494,-66 rot 0 box -1,-1,0,0
+inst row1/rightSt2/m literal origin 494,-66 rot 0
+inst row1/rightSt3 module origin 494,-64 rot 0 box -1,-1,0,0
+inst row1/rightSt3/m literal origin 494,-64 rot 0
+inst row1/rightSt4 module origin 494,-62 rot 0 box -1,-1,0,0
+inst row1/rightSt4/m literal origin 494,-62 rot 0
+inst row1/rightSt5 module origin 494,-60 rot 0 box -1,-1,0,0
+inst row1/rightSt5/m literal origin 494,-60 rot 0
+inst row1/rightSt6 module origin 494,-58 rot 0 box -1,-1,0,0
+inst row1/rightSt6/m literal origin 494,-58 rot 0
+inst row1/rightSt7 module origin 494,-56 rot 0 box -1,-1,0,0
+inst row1/rightSt7/m literal origin 494,-56 rot 0
+inst row1/rightSt8 module origin 494,-54 rot 0 box -1,-1,0,0
+inst row1/rightSt8/m literal origin 494,-54 rot 0
+inst row1/rightSt9 module origin 494,-52 rot 0 box -1,-1,0,0
+inst row1/rightSt9/m literal origin 494,-52 rot 0
+inst row1/rightSt10 module origin 494,-50 rot 0 box -1,-1,0,0
+inst row1/rightSt10/m literal origin 494,-50 rot 0
+inst row1/rightSt11 module origin 494,-48 rot 0 box -1,-1,0,0
+inst row1/rightSt11/m literal origin 494,-48 rot 0
+net row0/leftPair0
+net row0/leftPair1
+net row0/leftPair2
+net row0/leftPair3
+net row0/leftPair4
+net row0/leftPair5
+net row0/leftPair6
+net row0/leftPair7
+net row0/leftPair8
+net row0/leftPair9
+net row0/leftPair10
+net row0/leftPair11
+net row0/rightPair0
+net row0/rightPair1
+net row0/rightPair2
+net row0/rightPair3
+net row0/rightPair4
+net row0/rightPair5
+net row0/rightPair6
+net row0/rightPair7
+net row0/rightPair8
+net row0/rightPair9
+net row0/rightPair10
+net row0/rightPair11
+net row1/leftPair0
+net row1/leftPair1
+net row1/leftPair2
+net row1/leftPair3
+net row1/leftPair4
+net row1/leftPair5
+net row1/leftPair6
+net row1/leftPair7
+net row1/leftPair8
+net row1/leftPair9
+net row1/leftPair10
+net row1/leftPair11
+net row1/rightPair0
+net row1/rightPair1
+net row1/rightPair2
+net row1/rightPair3
+net row1/rightPair4
+net row1/rightPair5
+net row1/rightPair6
+net row1/rightPair7
+net row1/rightPair8
+net row1/rightPair9
+net row1/rightPair10
+net row1/rightPair11
+w 0 copper row0/lines/40 row0/lines/41
+w 0 copper row0/lines/40 row0/lines/48
+w 0 copper row0/lines/41 row0/lines/42
+w 0 copper row0/lines/42 row0/lines/43
+w 0 copper row0/lines/42 row0/lines/50
+w 0 copper row0/lines/43 row0/lines/44
+w 0 copper row0/lines/43 row0/lines/51
+w 0 copper row0/lines/44 row1/lines/40
+w 0 copper row0/lines/48 row0/lines/49
+w 0 copper row0/lines/48 row0/lines/56
+w 0 copper row0/lines/50 row0/lines/58
+w 0 copper row0/lines/51 row0/lines/52
+w 0 copper row0/lines/51 row0/lines/59
+w 0 copper row0/lines/52 row1/lines/48
+w 0 copper row0/lines/56 row0/lines/57
+w 0 copper row0/lines/56 row0/lines/64
+w 0 copper row0/lines/58 row0/lines/66
+w 0 copper row0/lines/59 row0/lines/60
+w 0 copper row0/lines/59 row0/lines/67
+w 0 copper row0/lines/60 row1/lines/56
+w 0 copper row0/lines/64 row0/lines/65
+w 0 copper row0/lines/64 row0/lines/72
+w 0 copper row0/lines/66 row0/lines/74
+w 0 copper row0/lines/67 row0/lines/68
+w 0 copper row0/lines/67 row0/lines/75
+w 0 copper row0/lines/68 row1/lines/64
+w 0 copper row0/lines/72 row0/lines/73
+w 0 copper row0/lines/72 row0/lines/79
+w 0 copper row0/lines/74 row0/lines/81
+w 0 copper row0/lines/75 row0/lines/76
+w 0 copper row0/lines/75 row0/lines/82
+w 0 copper row0/lines/76 row1/lines/72
+w 0 copper row0/lines/79 row0/lines/80
+w 0 copper row0/lines/82 row0/lines/83
+w 0 copper row0/lines/83 row1/lines/79
+w 0 copper row1/lines/40 row1/lines/41
+w 0 copper row1/lines/41 row1/lines/42
+w 0 copper row1/lines/42 row1/lines/43
+w 0 copper row1/lines/42 row1/lines/50
+w 0 copper row1/lines/43 row1/lines/44
+w 0 copper row1/lines/43 row1/lines/51
+w 0 copper row1/lines/48 row1/lines/49
+w 0 copper row1/lines/50 row1/lines/58
+w 0 copper row1/lines/51 row1/lines/52
+w 0 copper row1/lines/51 row1/lines/59
+w 0 copper row1/lines/56 row1/lines/57
+w 0 copper row1/lines/58 row1/lines/66
+w 0 copper row1/lines/59 row1/lines/60
+w 0 copper row1/lines/59 row1/lines/67
+w 0 copper row1/lines/64 row1/lines/65
+w 0 copper row1/lines/66 row1/lines/74
+w 0 copper row1/lines/67 row1/lines/68
+w 0 copper row1/lines/67 row1/lines/75
+w 0 copper row1/lines/72 row1/lines/73
+w 0 copper row1/lines/74 row1/lines/81
+w 0 copper row1/lines/75 row1/lines/76
+w 0 copper row1/lines/75 row1/lines/82
+w 0 copper row1/lines/79 row1/lines/80
+w 0 copper row1/lines/82 row1/lines/83
+e row0/leftFe0/m/m steel-furnace 465,-70 recipe=iron-plate fuel=coal
+e row0/leftFe1/m/m steel-furnace 465,-68 recipe=iron-plate fuel=coal
+e row0/leftFe2/m/m steel-furnace 465,-66 recipe=iron-plate fuel=coal
+e row0/leftFe3/m/m steel-furnace 465,-64 recipe=iron-plate fuel=coal
+e row0/leftFe4/m/m steel-furnace 465,-62 recipe=iron-plate fuel=coal
+e row0/leftFe5/m/m steel-furnace 465,-60 recipe=iron-plate fuel=coal
+e row0/leftFe6/m/m steel-furnace 465,-58 recipe=iron-plate fuel=coal
+e row0/leftFe7/m/m steel-furnace 465,-56 recipe=iron-plate fuel=coal
+e row0/leftFe8/m/m steel-furnace 465,-54 recipe=iron-plate fuel=coal
+e row0/leftFe9/m/m steel-furnace 465,-52 recipe=iron-plate fuel=coal
+e row0/leftFe10/m/m steel-furnace 465,-50 recipe=iron-plate fuel=coal
+e row0/leftFe11/m/m steel-furnace 465,-48 recipe=iron-plate fuel=coal
+e row0/leftSt0/m/m steel-furnace 468,-70 recipe=steel-plate fuel=coal
+e row0/leftSt1/m/m steel-furnace 468,-68 recipe=steel-plate fuel=coal
+e row0/leftSt2/m/m steel-furnace 468,-66 recipe=steel-plate fuel=coal
+e row0/leftSt3/m/m steel-furnace 468,-64 recipe=steel-plate fuel=coal
+e row0/leftSt4/m/m steel-furnace 468,-62 recipe=steel-plate fuel=coal
+e row0/leftSt5/m/m steel-furnace 468,-60 recipe=steel-plate fuel=coal
+e row0/leftSt6/m/m steel-furnace 468,-58 recipe=steel-plate fuel=coal
+e row0/leftSt7/m/m steel-furnace 468,-56 recipe=steel-plate fuel=coal
+e row0/leftSt8/m/m steel-furnace 468,-54 recipe=steel-plate fuel=coal
+e row0/leftSt9/m/m steel-furnace 468,-52 recipe=steel-plate fuel=coal
+e row0/leftSt10/m/m steel-furnace 468,-50 recipe=steel-plate fuel=coal
+e row0/leftSt11/m/m steel-furnace 468,-48 recipe=steel-plate fuel=coal
+e row0/lines/1 splitter 471,-77 S
+e row0/lines/2 transport-belt 464,-76 W
+e row0/lines/3 transport-belt 465,-76 W
+e row0/lines/4 transport-belt 466,-76 W
+e row0/lines/5 transport-belt 467,-76 W
+e row0/lines/6 transport-belt 468,-76 W
+e row0/lines/7 transport-belt 469,-76 W
+e row0/lines/8 transport-belt 470,-76 W
+e row0/lines/9 transport-belt 471,-76 W
+e row0/lines/10 transport-belt 472,-76 E
+e row0/lines/11 transport-belt 473,-76 E
+e row0/lines/12 transport-belt 474,-76 E
+e row0/lines/13 transport-belt 475,-76 E
+e row0/lines/14 transport-belt 476,-76 E
+e row0/lines/15 transport-belt 477,-76 E
+e row0/lines/16 transport-belt 478,-76 E
+e row0/lines/17 underground-belt 476,-78 S ug=in
+e row0/lines/18 underground-belt 476,-75 S ug=out
+e row0/lines/19 splitter 475,-74 S
+e row0/lines/20 transport-belt 473,-73 W
+e row0/lines/21 transport-belt 474,-73 W
+e row0/lines/22 transport-belt 475,-73 W
+e row0/lines/23 transport-belt 476,-73 E
+e row0/lines/24 transport-belt 477,-73 E
+e row0/lines/25 transport-belt 478,-73 E
+e row0/lines/26 splitter 472,-73 W
+e row0/lines/27 transport-belt 464,-73 W
+e row0/lines/28 transport-belt 465,-73 W
+e row0/lines/29 transport-belt 466,-73 W
+e row0/lines/30 transport-belt 467,-73 W
+e row0/lines/31 transport-belt 468,-73 W
+e row0/lines/32 transport-belt 469,-73 W
+e row0/lines/33 transport-belt 470,-73 W
+e row0/lines/34 transport-belt 471,-73 W
+e row0/lines/35 transport-belt 471,-72 S
+e row0/lines/36 transport-belt 471,-71 S
+e row0/lines/37 underground-belt 471,-70 S ug=in
+e row0/lines/38 underground-belt 471,-68 S ug=out
+e row0/lines/39 transport-belt 471,-67 S
+e row0/lines/40 small-electric-pole 463,-69
+e row0/lines/41 small-electric-pole 466,-69
+e row0/lines/42 small-electric-pole 471,-69
+e row0/lines/43 small-electric-pole 476,-69
+e row0/lines/44 small-electric-pole 479,-69
+e row0/lines/45 underground-belt 471,-66 S ug=in
+e row0/lines/46 underground-belt 471,-64 S ug=out
+e row0/lines/47 transport-belt 471,-63 S
+e row0/lines/48 small-electric-pole 463,-65
+e row0/lines/49 small-electric-pole 466,-65
+e row0/lines/50 small-electric-pole 471,-65
+e row0/lines/51 small-electric-pole 476,-65
+e row0/lines/52 small-electric-pole 479,-65
+e row0/lines/53 underground-belt 471,-62 S ug=in
+e row0/lines/54 underground-belt 471,-60 S ug=out
+e row0/lines/55 transport-belt 471,-59 S
+e row0/lines/56 small-electric-pole 463,-61
+e row0/lines/57 small-electric-pole 466,-61
+e row0/lines/58 small-electric-pole 471,-61
+e row0/lines/59 small-electric-pole 476,-61
+e row0/lines/60 small-electric-pole 479,-61
+e row0/lines/61 underground-belt 471,-58 S ug=in
+e row0/lines/62 underground-belt 471,-56 S ug=out
+e row0/lines/63 transport-belt 471,-55 S
+e row0/lines/64 small-electric-pole 463,-57
+e row0/lines/65 small-electric-pole 466,-57
+e row0/lines/66 small-electric-pole 471,-57
+e row0/lines/67 small-electric-pole 476,-57
+e row0/lines/68 small-electric-pole 479,-57
+e row0/lines/69 underground-belt 471,-54 S ug=in
+e row0/lines/70 underground-belt 471,-52 S ug=out
+e row0/lines/71 transport-belt 471,-51 S
+e row0/lines/72 small-electric-pole 463,-53
+e row0/lines/73 small-electric-pole 466,-53
+e row0/lines/74 small-electric-pole 471,-53
+e row0/lines/75 small-electric-pole 476,-53
+e row0/lines/76 small-electric-pole 479,-53
+e row0/lines/77 underground-belt 471,-50 S ug=in
+e row0/lines/78 underground-belt 471,-48 S ug=out
+e row0/lines/79 small-electric-pole 463,-49
+e row0/lines/80 small-electric-pole 466,-49
+e row0/lines/81 small-electric-pole 471,-49
+e row0/lines/82 small-electric-pole 476,-49
+e row0/lines/83 small-electric-pole 479,-49
+e row0/lines/84 transport-belt 463,-76 S
+e row0/lines/85 transport-belt 463,-75 S
+e row0/lines/86 transport-belt 463,-74 W
+e row0/lines/87 transport-belt 463,-73
+e row0/lines/88 transport-belt 462,-74 S
+e row0/lines/89 transport-belt 462,-73 S
+e row0/lines/90 transport-belt 462,-72 S
+e row0/lines/91 transport-belt 462,-71 S
+e row0/lines/92 transport-belt 462,-70 S
+e row0/lines/93 transport-belt 462,-69 S
+e row0/lines/94 transport-belt 462,-68 S
+e row0/lines/95 transport-belt 462,-67 S
+e row0/lines/96 transport-belt 462,-66 S
+e row0/lines/97 transport-belt 462,-65 S
+e row0/lines/98 transport-belt 462,-64 S
+e row0/lines/99 transport-belt 462,-63 S
+e row0/lines/100 transport-belt 462,-62 S
+e row0/lines/101 transport-belt 462,-61 S
+e row0/lines/102 transport-belt 462,-60 S
+e row0/lines/103 transport-belt 462,-59 S
+e row0/lines/104 transport-belt 462,-58 S
+e row0/lines/105 transport-belt 462,-57 S
+e row0/lines/106 transport-belt 462,-56 S
+e row0/lines/107 transport-belt 462,-55 S
+e row0/lines/108 transport-belt 462,-54 S
+e row0/lines/109 transport-belt 462,-53 S
+e row0/lines/110 transport-belt 462,-52 S
+e row0/lines/111 transport-belt 462,-51 S
+e row0/lines/112 transport-belt 462,-50 S
+e row0/lines/113 transport-belt 462,-49 S
+e row0/lines/114 transport-belt 462,-48 S
+e row0/lines/115 transport-belt 470,-71 S
+e row0/lines/116 transport-belt 470,-70 S
+e row0/lines/117 transport-belt 470,-69 S
+e row0/lines/118 transport-belt 470,-68 S
+e row0/lines/119 transport-belt 470,-67 S
+e row0/lines/120 transport-belt 470,-66 S
+e row0/lines/121 transport-belt 470,-65 S
+e row0/lines/122 transport-belt 470,-64 S
+e row0/lines/123 transport-belt 470,-63 S
+e row0/lines/124 transport-belt 470,-62 S
+e row0/lines/125 transport-belt 470,-61 S
+e row0/lines/126 transport-belt 470,-60 S
+e row0/lines/127 transport-belt 470,-59 S
+e row0/lines/128 transport-belt 470,-58 S
+e row0/lines/129 transport-belt 470,-57 S
+e row0/lines/130 transport-belt 470,-56 S
+e row0/lines/131 transport-belt 470,-55 S
+e row0/lines/132 transport-belt 470,-54 S
+e row0/lines/133 transport-belt 470,-53 S
+e row0/lines/134 transport-belt 470,-52 S
+e row0/lines/135 transport-belt 470,-51 S
+e row0/lines/136 transport-belt 470,-50 S
+e row0/lines/137 transport-belt 470,-49 S
+e row0/lines/138 transport-belt 470,-48 S
+e row0/lines/139 inserter 463,-70 W
+e row0/lines/140 inserter 466,-70 W
+e row0/lines/141 long-handed-inserter 469,-70 E
+e row0/lines/142 inserter 469,-71 W
+e row0/lines/143 inserter 463,-68 W
+e row0/lines/144 inserter 466,-68 W
+e row0/lines/145 long-handed-inserter 469,-68 E
+e row0/lines/146 inserter 469,-69 W
+e row0/lines/147 inserter 463,-66 W
+e row0/lines/148 inserter 466,-66 W
+e row0/lines/149 long-handed-inserter 469,-66 E
+e row0/lines/150 inserter 469,-67 W
+e row0/lines/151 inserter 463,-64 W
+e row0/lines/152 inserter 466,-64 W
+e row0/lines/153 long-handed-inserter 469,-64 E
+e row0/lines/154 inserter 469,-65 W
+e row0/lines/155 inserter 463,-62 W
+e row0/lines/156 inserter 466,-62 W
+e row0/lines/157 long-handed-inserter 469,-62 E
+e row0/lines/158 inserter 469,-63 W
+e row0/lines/159 inserter 463,-60 W
+e row0/lines/160 inserter 466,-60 W
+e row0/lines/161 long-handed-inserter 469,-60 E
+e row0/lines/162 inserter 469,-61 W
+e row0/lines/163 inserter 463,-58 W
+e row0/lines/164 inserter 466,-58 W
+e row0/lines/165 long-handed-inserter 469,-58 E
+e row0/lines/166 inserter 469,-59 W
+e row0/lines/167 inserter 463,-56 W
+e row0/lines/168 inserter 466,-56 W
+e row0/lines/169 long-handed-inserter 469,-56 E
+e row0/lines/170 inserter 469,-57 W
+e row0/lines/171 inserter 463,-54 W
+e row0/lines/172 inserter 466,-54 W
+e row0/lines/173 long-handed-inserter 469,-54 E
+e row0/lines/174 inserter 469,-55 W
+e row0/lines/175 inserter 463,-52 W
+e row0/lines/176 inserter 466,-52 W
+e row0/lines/177 long-handed-inserter 469,-52 E
+e row0/lines/178 inserter 469,-53 W
+e row0/lines/179 inserter 463,-50 W
+e row0/lines/180 inserter 466,-50 W
+e row0/lines/181 long-handed-inserter 469,-50 E
+e row0/lines/182 inserter 469,-51 W
+e row0/lines/183 inserter 463,-48 W
+e row0/lines/184 inserter 466,-48 W
+e row0/lines/185 long-handed-inserter 469,-48 E
+e row0/lines/186 inserter 469,-49 W
+e row0/lines/187 transport-belt 479,-76 S
+e row0/lines/188 transport-belt 479,-75 S
+e row0/lines/189 transport-belt 479,-74 E
+e row0/lines/190 transport-belt 479,-73
+e row0/lines/191 transport-belt 480,-74 S
+e row0/lines/192 transport-belt 480,-73 S
+e row0/lines/193 transport-belt 480,-72 S
+e row0/lines/194 transport-belt 480,-71 S
+e row0/lines/195 transport-belt 480,-70 S
+e row0/lines/196 transport-belt 480,-69 S
+e row0/lines/197 transport-belt 480,-68 S
+e row0/lines/198 transport-belt 480,-67 S
+e row0/lines/199 transport-belt 480,-66 S
+e row0/lines/200 transport-belt 480,-65 S
+e row0/lines/201 transport-belt 480,-64 S
+e row0/lines/202 transport-belt 480,-63 S
+e row0/lines/203 transport-belt 480,-62 S
+e row0/lines/204 transport-belt 480,-61 S
+e row0/lines/205 transport-belt 480,-60 S
+e row0/lines/206 transport-belt 480,-59 S
+e row0/lines/207 transport-belt 480,-58 S
+e row0/lines/208 transport-belt 480,-57 S
+e row0/lines/209 transport-belt 480,-56 S
+e row0/lines/210 transport-belt 480,-55 S
+e row0/lines/211 transport-belt 480,-54 S
+e row0/lines/212 transport-belt 480,-53 S
+e row0/lines/213 transport-belt 480,-52 S
+e row0/lines/214 transport-belt 480,-51 S
+e row0/lines/215 transport-belt 480,-50 S
+e row0/lines/216 transport-belt 480,-49 S
+e row0/lines/217 transport-belt 480,-48 S
+e row0/lines/218 transport-belt 472,-71 S
+e row0/lines/219 transport-belt 472,-70 S
+e row0/lines/220 transport-belt 472,-69 S
+e row0/lines/221 transport-belt 472,-68 S
+e row0/lines/222 transport-belt 472,-67 S
+e row0/lines/223 transport-belt 472,-66 S
+e row0/lines/224 transport-belt 472,-65 S
+e row0/lines/225 transport-belt 472,-64 S
+e row0/lines/226 transport-belt 472,-63 S
+e row0/lines/227 transport-belt 472,-62 S
+e row0/lines/228 transport-belt 472,-61 S
+e row0/lines/229 transport-belt 472,-60 S
+e row0/lines/230 transport-belt 472,-59 S
+e row0/lines/231 transport-belt 472,-58 S
+e row0/lines/232 transport-belt 472,-57 S
+e row0/lines/233 transport-belt 472,-56 S
+e row0/lines/234 transport-belt 472,-55 S
+e row0/lines/235 transport-belt 472,-54 S
+e row0/lines/236 transport-belt 472,-53 S
+e row0/lines/237 transport-belt 472,-52 S
+e row0/lines/238 transport-belt 472,-51 S
+e row0/lines/239 transport-belt 472,-50 S
+e row0/lines/240 transport-belt 472,-49 S
+e row0/lines/241 transport-belt 472,-48 S
+e row0/lines/242 inserter 479,-70 E
+e row0/lines/243 inserter 476,-70 E
+e row0/lines/244 long-handed-inserter 473,-70 W
+e row0/lines/245 inserter 473,-71 E
+e row0/lines/246 inserter 479,-68 E
+e row0/lines/247 inserter 476,-68 E
+e row0/lines/248 long-handed-inserter 473,-68 W
+e row0/lines/249 inserter 473,-69 E
+e row0/lines/250 inserter 479,-66 E
+e row0/lines/251 inserter 476,-66 E
+e row0/lines/252 long-handed-inserter 473,-66 W
+e row0/lines/253 inserter 473,-67 E
+e row0/lines/254 inserter 479,-64 E
+e row0/lines/255 inserter 476,-64 E
+e row0/lines/256 long-handed-inserter 473,-64 W
+e row0/lines/257 inserter 473,-65 E
+e row0/lines/258 inserter 479,-62 E
+e row0/lines/259 inserter 476,-62 E
+e row0/lines/260 long-handed-inserter 473,-62 W
+e row0/lines/261 inserter 473,-63 E
+e row0/lines/262 inserter 479,-60 E
+e row0/lines/263 inserter 476,-60 E
+e row0/lines/264 long-handed-inserter 473,-60 W
+e row0/lines/265 inserter 473,-61 E
+e row0/lines/266 inserter 479,-58 E
+e row0/lines/267 inserter 476,-58 E
+e row0/lines/268 long-handed-inserter 473,-58 W
+e row0/lines/269 inserter 473,-59 E
+e row0/lines/270 inserter 479,-56 E
+e row0/lines/271 inserter 476,-56 E
+e row0/lines/272 long-handed-inserter 473,-56 W
+e row0/lines/273 inserter 473,-57 E
+e row0/lines/274 inserter 479,-54 E
+e row0/lines/275 inserter 476,-54 E
+e row0/lines/276 long-handed-inserter 473,-54 W
+e row0/lines/277 inserter 473,-55 E
+e row0/lines/278 inserter 479,-52 E
+e row0/lines/279 inserter 476,-52 E
+e row0/lines/280 long-handed-inserter 473,-52 W
+e row0/lines/281 inserter 473,-53 E
+e row0/lines/282 inserter 479,-50 E
+e row0/lines/283 inserter 476,-50 E
+e row0/lines/284 long-handed-inserter 473,-50 W
+e row0/lines/285 inserter 473,-51 E
+e row0/lines/286 inserter 479,-48 E
+e row0/lines/287 inserter 476,-48 E
+e row0/lines/288 long-handed-inserter 473,-48 W
+e row0/lines/289 inserter 473,-49 E
+e row0/rightFe0/m/m steel-furnace 478,-70 recipe=iron-plate fuel=coal
+e row0/rightFe1/m/m steel-furnace 478,-68 recipe=iron-plate fuel=coal
+e row0/rightFe2/m/m steel-furnace 478,-66 recipe=iron-plate fuel=coal
+e row0/rightFe3/m/m steel-furnace 478,-64 recipe=iron-plate fuel=coal
+e row0/rightFe4/m/m steel-furnace 478,-62 recipe=iron-plate fuel=coal
+e row0/rightFe5/m/m steel-furnace 478,-60 recipe=iron-plate fuel=coal
+e row0/rightFe6/m/m steel-furnace 478,-58 recipe=iron-plate fuel=coal
+e row0/rightFe7/m/m steel-furnace 478,-56 recipe=iron-plate fuel=coal
+e row0/rightFe8/m/m steel-furnace 478,-54 recipe=iron-plate fuel=coal
+e row0/rightFe9/m/m steel-furnace 478,-52 recipe=iron-plate fuel=coal
+e row0/rightFe10/m/m steel-furnace 478,-50 recipe=iron-plate fuel=coal
+e row0/rightFe11/m/m steel-furnace 478,-48 recipe=iron-plate fuel=coal
+e row0/rightSt0/m/m steel-furnace 475,-70 recipe=steel-plate fuel=coal
+e row0/rightSt1/m/m steel-furnace 475,-68 recipe=steel-plate fuel=coal
+e row0/rightSt2/m/m steel-furnace 475,-66 recipe=steel-plate fuel=coal
+e row0/rightSt3/m/m steel-furnace 475,-64 recipe=steel-plate fuel=coal
+e row0/rightSt4/m/m steel-furnace 475,-62 recipe=steel-plate fuel=coal
+e row0/rightSt5/m/m steel-furnace 475,-60 recipe=steel-plate fuel=coal
+e row0/rightSt6/m/m steel-furnace 475,-58 recipe=steel-plate fuel=coal
+e row0/rightSt7/m/m steel-furnace 475,-56 recipe=steel-plate fuel=coal
+e row0/rightSt8/m/m steel-furnace 475,-54 recipe=steel-plate fuel=coal
+e row0/rightSt9/m/m steel-furnace 475,-52 recipe=steel-plate fuel=coal
+e row0/rightSt10/m/m steel-furnace 475,-50 recipe=steel-plate fuel=coal
+e row0/rightSt11/m/m steel-furnace 475,-48 recipe=steel-plate fuel=coal
+e row1/leftFe0/m/m steel-furnace 484,-70 recipe=iron-plate fuel=coal
+e row1/leftFe1/m/m steel-furnace 484,-68 recipe=iron-plate fuel=coal
+e row1/leftFe2/m/m steel-furnace 484,-66 recipe=iron-plate fuel=coal
+e row1/leftFe3/m/m steel-furnace 484,-64 recipe=iron-plate fuel=coal
+e row1/leftFe4/m/m steel-furnace 484,-62 recipe=iron-plate fuel=coal
+e row1/leftFe5/m/m steel-furnace 484,-60 recipe=iron-plate fuel=coal
+e row1/leftFe6/m/m steel-furnace 484,-58 recipe=iron-plate fuel=coal
+e row1/leftFe7/m/m steel-furnace 484,-56 recipe=iron-plate fuel=coal
+e row1/leftFe8/m/m steel-furnace 484,-54 recipe=iron-plate fuel=coal
+e row1/leftFe9/m/m steel-furnace 484,-52 recipe=iron-plate fuel=coal
+e row1/leftFe10/m/m steel-furnace 484,-50 recipe=iron-plate fuel=coal
+e row1/leftFe11/m/m steel-furnace 484,-48 recipe=iron-plate fuel=coal
+e row1/leftSt0/m/m steel-furnace 487,-70 recipe=steel-plate fuel=coal
+e row1/leftSt1/m/m steel-furnace 487,-68 recipe=steel-plate fuel=coal
+e row1/leftSt2/m/m steel-furnace 487,-66 recipe=steel-plate fuel=coal
+e row1/leftSt3/m/m steel-furnace 487,-64 recipe=steel-plate fuel=coal
+e row1/leftSt4/m/m steel-furnace 487,-62 recipe=steel-plate fuel=coal
+e row1/leftSt5/m/m steel-furnace 487,-60 recipe=steel-plate fuel=coal
+e row1/leftSt6/m/m steel-furnace 487,-58 recipe=steel-plate fuel=coal
+e row1/leftSt7/m/m steel-furnace 487,-56 recipe=steel-plate fuel=coal
+e row1/leftSt8/m/m steel-furnace 487,-54 recipe=steel-plate fuel=coal
+e row1/leftSt9/m/m steel-furnace 487,-52 recipe=steel-plate fuel=coal
+e row1/leftSt10/m/m steel-furnace 487,-50 recipe=steel-plate fuel=coal
+e row1/leftSt11/m/m steel-furnace 487,-48 recipe=steel-plate fuel=coal
+e row1/lines/1 splitter 490,-77 S
+e row1/lines/2 transport-belt 483,-76 W
+e row1/lines/3 transport-belt 484,-76 W
+e row1/lines/4 transport-belt 485,-76 W
+e row1/lines/5 transport-belt 486,-76 W
+e row1/lines/6 transport-belt 487,-76 W
+e row1/lines/7 transport-belt 488,-76 W
+e row1/lines/8 transport-belt 489,-76 W
+e row1/lines/9 transport-belt 490,-76 W
+e row1/lines/10 transport-belt 491,-76 E
+e row1/lines/11 transport-belt 492,-76 E
+e row1/lines/12 transport-belt 493,-76 E
+e row1/lines/13 transport-belt 494,-76 E
+e row1/lines/14 transport-belt 495,-76 E
+e row1/lines/15 transport-belt 496,-76 E
+e row1/lines/16 transport-belt 497,-76 E
+e row1/lines/17 underground-belt 495,-78 S ug=in
+e row1/lines/18 underground-belt 495,-75 S ug=out
+e row1/lines/19 splitter 494,-74 S
+e row1/lines/20 transport-belt 492,-73 W
+e row1/lines/21 transport-belt 493,-73 W
+e row1/lines/22 transport-belt 494,-73 W
+e row1/lines/23 transport-belt 495,-73 E
+e row1/lines/24 transport-belt 496,-73 E
+e row1/lines/25 transport-belt 497,-73 E
+e row1/lines/26 splitter 491,-73 W
+e row1/lines/27 transport-belt 483,-73 W
+e row1/lines/28 transport-belt 484,-73 W
+e row1/lines/29 transport-belt 485,-73 W
+e row1/lines/30 transport-belt 486,-73 W
+e row1/lines/31 transport-belt 487,-73 W
+e row1/lines/32 transport-belt 488,-73 W
+e row1/lines/33 transport-belt 489,-73 W
+e row1/lines/34 transport-belt 490,-73 W
+e row1/lines/35 transport-belt 490,-72 S
+e row1/lines/36 transport-belt 490,-71 S
+e row1/lines/37 underground-belt 490,-70 S ug=in
+e row1/lines/38 underground-belt 490,-68 S ug=out
+e row1/lines/39 transport-belt 490,-67 S
+e row1/lines/40 small-electric-pole 482,-69
+e row1/lines/41 small-electric-pole 485,-69
+e row1/lines/42 small-electric-pole 490,-69
+e row1/lines/43 small-electric-pole 495,-69
+e row1/lines/44 small-electric-pole 498,-69
+e row1/lines/45 underground-belt 490,-66 S ug=in
+e row1/lines/46 underground-belt 490,-64 S ug=out
+e row1/lines/47 transport-belt 490,-63 S
+e row1/lines/48 small-electric-pole 482,-65
+e row1/lines/49 small-electric-pole 485,-65
+e row1/lines/50 small-electric-pole 490,-65
+e row1/lines/51 small-electric-pole 495,-65
+e row1/lines/52 small-electric-pole 498,-65
+e row1/lines/53 underground-belt 490,-62 S ug=in
+e row1/lines/54 underground-belt 490,-60 S ug=out
+e row1/lines/55 transport-belt 490,-59 S
+e row1/lines/56 small-electric-pole 482,-61
+e row1/lines/57 small-electric-pole 485,-61
+e row1/lines/58 small-electric-pole 490,-61
+e row1/lines/59 small-electric-pole 495,-61
+e row1/lines/60 small-electric-pole 498,-61
+e row1/lines/61 underground-belt 490,-58 S ug=in
+e row1/lines/62 underground-belt 490,-56 S ug=out
+e row1/lines/63 transport-belt 490,-55 S
+e row1/lines/64 small-electric-pole 482,-57
+e row1/lines/65 small-electric-pole 485,-57
+e row1/lines/66 small-electric-pole 490,-57
+e row1/lines/67 small-electric-pole 495,-57
+e row1/lines/68 small-electric-pole 498,-57
+e row1/lines/69 underground-belt 490,-54 S ug=in
+e row1/lines/70 underground-belt 490,-52 S ug=out
+e row1/lines/71 transport-belt 490,-51 S
+e row1/lines/72 small-electric-pole 482,-53
+e row1/lines/73 small-electric-pole 485,-53
+e row1/lines/74 small-electric-pole 490,-53
+e row1/lines/75 small-electric-pole 495,-53
+e row1/lines/76 small-electric-pole 498,-53
+e row1/lines/77 underground-belt 490,-50 S ug=in
+e row1/lines/78 underground-belt 490,-48 S ug=out
+e row1/lines/79 small-electric-pole 482,-49
+e row1/lines/80 small-electric-pole 485,-49
+e row1/lines/81 small-electric-pole 490,-49
+e row1/lines/82 small-electric-pole 495,-49
+e row1/lines/83 small-electric-pole 498,-49
+e row1/lines/84 transport-belt 482,-76 S
+e row1/lines/85 transport-belt 482,-75 S
+e row1/lines/86 transport-belt 482,-74 W
+e row1/lines/87 transport-belt 482,-73
+e row1/lines/88 transport-belt 481,-74 S
+e row1/lines/89 transport-belt 481,-73 S
+e row1/lines/90 transport-belt 481,-72 S
+e row1/lines/91 transport-belt 481,-71 S
+e row1/lines/92 transport-belt 481,-70 S
+e row1/lines/93 transport-belt 481,-69 S
+e row1/lines/94 transport-belt 481,-68 S
+e row1/lines/95 transport-belt 481,-67 S
+e row1/lines/96 transport-belt 481,-66 S
+e row1/lines/97 transport-belt 481,-65 S
+e row1/lines/98 transport-belt 481,-64 S
+e row1/lines/99 transport-belt 481,-63 S
+e row1/lines/100 transport-belt 481,-62 S
+e row1/lines/101 transport-belt 481,-61 S
+e row1/lines/102 transport-belt 481,-60 S
+e row1/lines/103 transport-belt 481,-59 S
+e row1/lines/104 transport-belt 481,-58 S
+e row1/lines/105 transport-belt 481,-57 S
+e row1/lines/106 transport-belt 481,-56 S
+e row1/lines/107 transport-belt 481,-55 S
+e row1/lines/108 transport-belt 481,-54 S
+e row1/lines/109 transport-belt 481,-53 S
+e row1/lines/110 transport-belt 481,-52 S
+e row1/lines/111 transport-belt 481,-51 S
+e row1/lines/112 transport-belt 481,-50 S
+e row1/lines/113 transport-belt 481,-49 S
+e row1/lines/114 transport-belt 481,-48 S
+e row1/lines/115 transport-belt 489,-71 S
+e row1/lines/116 transport-belt 489,-70 S
+e row1/lines/117 transport-belt 489,-69 S
+e row1/lines/118 transport-belt 489,-68 S
+e row1/lines/119 transport-belt 489,-67 S
+e row1/lines/120 transport-belt 489,-66 S
+e row1/lines/121 transport-belt 489,-65 S
+e row1/lines/122 transport-belt 489,-64 S
+e row1/lines/123 transport-belt 489,-63 S
+e row1/lines/124 transport-belt 489,-62 S
+e row1/lines/125 transport-belt 489,-61 S
+e row1/lines/126 transport-belt 489,-60 S
+e row1/lines/127 transport-belt 489,-59 S
+e row1/lines/128 transport-belt 489,-58 S
+e row1/lines/129 transport-belt 489,-57 S
+e row1/lines/130 transport-belt 489,-56 S
+e row1/lines/131 transport-belt 489,-55 S
+e row1/lines/132 transport-belt 489,-54 S
+e row1/lines/133 transport-belt 489,-53 S
+e row1/lines/134 transport-belt 489,-52 S
+e row1/lines/135 transport-belt 489,-51 S
+e row1/lines/136 transport-belt 489,-50 S
+e row1/lines/137 transport-belt 489,-49 S
+e row1/lines/138 transport-belt 489,-48 S
+e row1/lines/139 inserter 482,-70 W
+e row1/lines/140 inserter 485,-70 W
+e row1/lines/141 long-handed-inserter 488,-70 E
+e row1/lines/142 inserter 488,-71 W
+e row1/lines/143 inserter 482,-68 W
+e row1/lines/144 inserter 485,-68 W
+e row1/lines/145 long-handed-inserter 488,-68 E
+e row1/lines/146 inserter 488,-69 W
+e row1/lines/147 inserter 482,-66 W
+e row1/lines/148 inserter 485,-66 W
+e row1/lines/149 long-handed-inserter 488,-66 E
+e row1/lines/150 inserter 488,-67 W
+e row1/lines/151 inserter 482,-64 W
+e row1/lines/152 inserter 485,-64 W
+e row1/lines/153 long-handed-inserter 488,-64 E
+e row1/lines/154 inserter 488,-65 W
+e row1/lines/155 inserter 482,-62 W
+e row1/lines/156 inserter 485,-62 W
+e row1/lines/157 long-handed-inserter 488,-62 E
+e row1/lines/158 inserter 488,-63 W
+e row1/lines/159 inserter 482,-60 W
+e row1/lines/160 inserter 485,-60 W
+e row1/lines/161 long-handed-inserter 488,-60 E
+e row1/lines/162 inserter 488,-61 W
+e row1/lines/163 inserter 482,-58 W
+e row1/lines/164 inserter 485,-58 W
+e row1/lines/165 long-handed-inserter 488,-58 E
+e row1/lines/166 inserter 488,-59 W
+e row1/lines/167 inserter 482,-56 W
+e row1/lines/168 inserter 485,-56 W
+e row1/lines/169 long-handed-inserter 488,-56 E
+e row1/lines/170 inserter 488,-57 W
+e row1/lines/171 inserter 482,-54 W
+e row1/lines/172 inserter 485,-54 W
+e row1/lines/173 long-handed-inserter 488,-54 E
+e row1/lines/174 inserter 488,-55 W
+e row1/lines/175 inserter 482,-52 W
+e row1/lines/176 inserter 485,-52 W
+e row1/lines/177 long-handed-inserter 488,-52 E
+e row1/lines/178 inserter 488,-53 W
+e row1/lines/179 inserter 482,-50 W
+e row1/lines/180 inserter 485,-50 W
+e row1/lines/181 long-handed-inserter 488,-50 E
+e row1/lines/182 inserter 488,-51 W
+e row1/lines/183 inserter 482,-48 W
+e row1/lines/184 inserter 485,-48 W
+e row1/lines/185 long-handed-inserter 488,-48 E
+e row1/lines/186 inserter 488,-49 W
+e row1/lines/187 transport-belt 498,-76 S
+e row1/lines/188 transport-belt 498,-75 S
+e row1/lines/189 transport-belt 498,-74 E
+e row1/lines/190 transport-belt 498,-73
+e row1/lines/191 transport-belt 499,-74 S
+e row1/lines/192 transport-belt 499,-73 S
+e row1/lines/193 transport-belt 499,-72 S
+e row1/lines/194 transport-belt 499,-71 S
+e row1/lines/195 transport-belt 499,-70 S
+e row1/lines/196 transport-belt 499,-69 S
+e row1/lines/197 transport-belt 499,-68 S
+e row1/lines/198 transport-belt 499,-67 S
+e row1/lines/199 transport-belt 499,-66 S
+e row1/lines/200 transport-belt 499,-65 S
+e row1/lines/201 transport-belt 499,-64 S
+e row1/lines/202 transport-belt 499,-63 S
+e row1/lines/203 transport-belt 499,-62 S
+e row1/lines/204 transport-belt 499,-61 S
+e row1/lines/205 transport-belt 499,-60 S
+e row1/lines/206 transport-belt 499,-59 S
+e row1/lines/207 transport-belt 499,-58 S
+e row1/lines/208 transport-belt 499,-57 S
+e row1/lines/209 transport-belt 499,-56 S
+e row1/lines/210 transport-belt 499,-55 S
+e row1/lines/211 transport-belt 499,-54 S
+e row1/lines/212 transport-belt 499,-53 S
+e row1/lines/213 transport-belt 499,-52 S
+e row1/lines/214 transport-belt 499,-51 S
+e row1/lines/215 transport-belt 499,-50 S
+e row1/lines/216 transport-belt 499,-49 S
+e row1/lines/217 transport-belt 499,-48 S
+e row1/lines/218 transport-belt 491,-71 S
+e row1/lines/219 transport-belt 491,-70 S
+e row1/lines/220 transport-belt 491,-69 S
+e row1/lines/221 transport-belt 491,-68 S
+e row1/lines/222 transport-belt 491,-67 S
+e row1/lines/223 transport-belt 491,-66 S
+e row1/lines/224 transport-belt 491,-65 S
+e row1/lines/225 transport-belt 491,-64 S
+e row1/lines/226 transport-belt 491,-63 S
+e row1/lines/227 transport-belt 491,-62 S
+e row1/lines/228 transport-belt 491,-61 S
+e row1/lines/229 transport-belt 491,-60 S
+e row1/lines/230 transport-belt 491,-59 S
+e row1/lines/231 transport-belt 491,-58 S
+e row1/lines/232 transport-belt 491,-57 S
+e row1/lines/233 transport-belt 491,-56 S
+e row1/lines/234 transport-belt 491,-55 S
+e row1/lines/235 transport-belt 491,-54 S
+e row1/lines/236 transport-belt 491,-53 S
+e row1/lines/237 transport-belt 491,-52 S
+e row1/lines/238 transport-belt 491,-51 S
+e row1/lines/239 transport-belt 491,-50 S
+e row1/lines/240 transport-belt 491,-49 S
+e row1/lines/241 transport-belt 491,-48 S
+e row1/lines/242 inserter 498,-70 E
+e row1/lines/243 inserter 495,-70 E
+e row1/lines/244 long-handed-inserter 492,-70 W
+e row1/lines/245 inserter 492,-71 E
+e row1/lines/246 inserter 498,-68 E
+e row1/lines/247 inserter 495,-68 E
+e row1/lines/248 long-handed-inserter 492,-68 W
+e row1/lines/249 inserter 492,-69 E
+e row1/lines/250 inserter 498,-66 E
+e row1/lines/251 inserter 495,-66 E
+e row1/lines/252 long-handed-inserter 492,-66 W
+e row1/lines/253 inserter 492,-67 E
+e row1/lines/254 inserter 498,-64 E
+e row1/lines/255 inserter 495,-64 E
+e row1/lines/256 long-handed-inserter 492,-64 W
+e row1/lines/257 inserter 492,-65 E
+e row1/lines/258 inserter 498,-62 E
+e row1/lines/259 inserter 495,-62 E
+e row1/lines/260 long-handed-inserter 492,-62 W
+e row1/lines/261 inserter 492,-63 E
+e row1/lines/262 inserter 498,-60 E
+e row1/lines/263 inserter 495,-60 E
+e row1/lines/264 long-handed-inserter 492,-60 W
+e row1/lines/265 inserter 492,-61 E
+e row1/lines/266 inserter 498,-58 E
+e row1/lines/267 inserter 495,-58 E
+e row1/lines/268 long-handed-inserter 492,-58 W
+e row1/lines/269 inserter 492,-59 E
+e row1/lines/270 inserter 498,-56 E
+e row1/lines/271 inserter 495,-56 E
+e row1/lines/272 long-handed-inserter 492,-56 W
+e row1/lines/273 inserter 492,-57 E
+e row1/lines/274 inserter 498,-54 E
+e row1/lines/275 inserter 495,-54 E
+e row1/lines/276 long-handed-inserter 492,-54 W
+e row1/lines/277 inserter 492,-55 E
+e row1/lines/278 inserter 498,-52 E
+e row1/lines/279 inserter 495,-52 E
+e row1/lines/280 long-handed-inserter 492,-52 W
+e row1/lines/281 inserter 492,-53 E
+e row1/lines/282 inserter 498,-50 E
+e row1/lines/283 inserter 495,-50 E
+e row1/lines/284 long-handed-inserter 492,-50 W
+e row1/lines/285 inserter 492,-51 E
+e row1/lines/286 inserter 498,-48 E
+e row1/lines/287 inserter 495,-48 E
+e row1/lines/288 long-handed-inserter 492,-48 W
+e row1/lines/289 inserter 492,-49 E
+e row1/rightFe0/m/m steel-furnace 497,-70 recipe=iron-plate fuel=coal
+e row1/rightFe1/m/m steel-furnace 497,-68 recipe=iron-plate fuel=coal
+e row1/rightFe2/m/m steel-furnace 497,-66 recipe=iron-plate fuel=coal
+e row1/rightFe3/m/m steel-furnace 497,-64 recipe=iron-plate fuel=coal
+e row1/rightFe4/m/m steel-furnace 497,-62 recipe=iron-plate fuel=coal
+e row1/rightFe5/m/m steel-furnace 497,-60 recipe=iron-plate fuel=coal
+e row1/rightFe6/m/m steel-furnace 497,-58 recipe=iron-plate fuel=coal
+e row1/rightFe7/m/m steel-furnace 497,-56 recipe=iron-plate fuel=coal
+e row1/rightFe8/m/m steel-furnace 497,-54 recipe=iron-plate fuel=coal
+e row1/rightFe9/m/m steel-furnace 497,-52 recipe=iron-plate fuel=coal
+e row1/rightFe10/m/m steel-furnace 497,-50 recipe=iron-plate fuel=coal
+e row1/rightFe11/m/m steel-furnace 497,-48 recipe=iron-plate fuel=coal
+e row1/rightSt0/m/m steel-furnace 494,-70 recipe=steel-plate fuel=coal
+e row1/rightSt1/m/m steel-furnace 494,-68 recipe=steel-plate fuel=coal
+e row1/rightSt2/m/m steel-furnace 494,-66 recipe=steel-plate fuel=coal
+e row1/rightSt3/m/m steel-furnace 494,-64 recipe=steel-plate fuel=coal
+e row1/rightSt4/m/m steel-furnace 494,-62 recipe=steel-plate fuel=coal
+e row1/rightSt5/m/m steel-furnace 494,-60 recipe=steel-plate fuel=coal
+e row1/rightSt6/m/m steel-furnace 494,-58 recipe=steel-plate fuel=coal
+e row1/rightSt7/m/m steel-furnace 494,-56 recipe=steel-plate fuel=coal
+e row1/rightSt8/m/m steel-furnace 494,-54 recipe=steel-plate fuel=coal
+e row1/rightSt9/m/m steel-furnace 494,-52 recipe=steel-plate fuel=coal
+e row1/rightSt10/m/m steel-furnace 494,-50 recipe=steel-plate fuel=coal
+e row1/rightSt11/m/m steel-furnace 494,-48 recipe=steel-plate fuel=coal

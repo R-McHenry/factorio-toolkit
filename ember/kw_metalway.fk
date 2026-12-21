@@ -1,0 +1,7 @@
+module SteelDelivery box (-58,0) (94,149) {
+  feed = Literal<file="kw_metalway.ent"> @(0,0)
+  port metal: in steel-plate @(94,0,e)
+  port alloy: out steel-plate @(-31,45,w)
+  port science: out steel-plate @(-58,149,s)
+}
+east = SteelDelivery @(316,-46)

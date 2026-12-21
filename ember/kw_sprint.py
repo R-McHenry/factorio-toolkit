@@ -130,7 +130,7 @@ def orders():
   portChips: paste kw_sprint_red.fkp @0,0 ghosts strict
   wire @37,-29 small-electric-pole @40,-29 small-electric-pole copper
   wire @36,-19 small-electric-pole @40,-21 small-electric-pole copper
-  when built portChips and free splitter >= 1
+  when done portChips and free splitter >= 1
   decon 30,-33,30,-33
   at +40s
   spoolTap: paste kw_sprint_tap.fkp @0,0 ghosts strict

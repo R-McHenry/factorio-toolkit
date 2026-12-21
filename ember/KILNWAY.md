@@ -2,7 +2,7 @@
 
 Edit [kilnway.plan](kilnway.plan) from **steady50_ninety**. The plan owns the entire clock from 1h30. Change an earlier decision whenever that gives another factory more time to operate. Git preserves designs. The game renders the current design and FK can reuse a matching prefix automatically.
 
-[Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
+[Interactive factory atlas](Kilnway-atlas.html) · [Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
 
 ## Work in parallel
 
@@ -20,9 +20,11 @@ Work from C:/fk/ember with PYTHONPATH=C:/fk. The Python builders create FK sourc
 python -B -m fk sim play kilnway.plan --check
 python -B kw_check.py
 python -B kw_dozen_test.py
+python -B kw_cast_test.py
+python -B kw_atlas12.py
 ```
 
-The first two commands check the schedule and placement. The third runs an isolated supplied test. In the field, vary the last `end` line in a working copy, keep every later order, and give each trial a unique record under ../.game/ember/plays. Use the last recorded game tick and the order log to distinguish future actions at the horizon from a failed command. Restore the full campaign horizon in the tracked plan.
+The first two commands check the schedule, placement, power and connections. The next two run isolated supplied tests for science and steel. The final command refreshes the seven district views directly from the FK stamps. The atlas shows planned placements including replacements and temporary attacks. In the field, vary the last `end` line in a working copy, keep every later order, and give each trial a unique record under ../.game/ember/plays. Use the last recorded game tick and the order log to distinguish future actions at the horizon from a failed command. Restore the full campaign horizon in the tracked plan.
 
 ## Reading the field
 

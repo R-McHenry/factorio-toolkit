@@ -1,0 +1,72 @@
+assembling-machine-2 6,2 recipe=firearm-magazine
+inserter 4,1 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+inserter 4,2 E
+inserter -5,-3 E filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+inserter 4,-3 W filters='[{"index":1,"name":"firearm-magazine"}]' use_filters=true
+transport-belt -10,-3 W
+transport-belt -9,-3 W
+transport-belt -8,-3 W
+transport-belt -7,-3 W
+transport-belt -6,-3 W
+transport-belt 5,-3 E
+transport-belt 6,-3 E
+transport-belt 7,-3 E
+transport-belt 8,-3 E
+transport-belt 9,-3 E
+transport-belt -11,-11 N
+transport-belt -11,-10 N
+transport-belt -11,-9 N
+transport-belt -11,-8 N
+transport-belt -11,-7 N
+transport-belt -11,-6 N
+transport-belt -11,-5 N
+transport-belt -11,-4 N
+transport-belt -11,-3 N
+inserter -12,-11 E
+inserter -10,-11 W
+gun-turret -13,-11
+gun-turret -8,-11
+inserter -12,-8 E
+inserter -10,-8 W
+gun-turret -13,-8
+gun-turret -8,-8
+inserter -12,-5 E
+inserter -10,-5 W
+gun-turret -13,-5
+gun-turret -8,-5
+transport-belt 10,-11 N
+transport-belt 10,-10 N
+transport-belt 10,-9 N
+transport-belt 10,-8 N
+transport-belt 10,-7 N
+transport-belt 10,-6 N
+transport-belt 10,-5 N
+transport-belt 10,-4 N
+transport-belt 10,-3 N
+inserter 9,-11 E
+inserter 11,-11 W
+gun-turret 8,-11
+gun-turret 13,-11
+inserter 9,-8 E
+inserter 11,-8 W
+gun-turret 8,-8
+gun-turret 13,-8
+inserter 9,-5 E
+inserter 11,-5 W
+gun-turret 8,-5
+gun-turret 13,-5
+solar-panel -11,2
+solar-panel -11,5
+solar-panel -11,8
+solar-panel -11,11
+solar-panel -11,14
+solar-panel -11,17
+solar-panel -11,20
+solar-panel -8,2
+solar-panel -8,5
+solar-panel -8,8
+solar-panel -8,11
+solar-panel -8,14
+solar-panel -8,17
+solar-panel -8,20
+solar-panel -11,-1

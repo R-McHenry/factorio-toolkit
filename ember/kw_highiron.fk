@@ -1,0 +1,6 @@
+module HighIron box (461,-222) (496,-184) {
+  field = Literal<file="kw_highiron.ent"> @(0,0)
+  port west: out iron-ore @(461,-210,w)
+  port east: out iron-ore @(462,-194,w)
+}
+site = HighIron @(0,0)

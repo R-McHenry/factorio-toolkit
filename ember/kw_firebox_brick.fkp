@@ -1,0 +1,92 @@
+fkp 3 kw_firebox_brick
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+e parts/1 electric-mining-drill 66,-19 E
+e parts/2 transport-belt 68,-19 S
+e parts/3 transport-belt 68,-18 S
+e parts/4 transport-belt 68,-17 S
+e parts/5 small-electric-pole 69,-18
+e parts/6 small-electric-pole 73,-13
+e parts/7 small-electric-pole 73,-8
+e parts/8 fast-inserter 68,9 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":70,"first_signal":{"name":"stone-brick","type":"item"}}'
+e parts/9 fast-inserter 69,9 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":70,"first_signal":{"name":"stone-brick","type":"item"}}'
+e parts/10 transport-belt 68,10 E
+e parts/11 transport-belt 69,10 E
+e parts/12 transport-belt 70,10 E
+e parts/13 transport-belt 71,10 E
+e parts/14 transport-belt 72,10 E
+e parts/15 transport-belt 73,10 E
+e parts/16 transport-belt 74,10 E
+e parts/17 transport-belt 75,10 E
+e parts/18 transport-belt 76,10 E
+e parts/19 transport-belt 77,10 E
+e parts/20 transport-belt 78,10 E
+e parts/21 transport-belt 79,10 E
+e parts/22 transport-belt 80,10 S
+e parts/23 transport-belt 80,11 S
+e parts/24 transport-belt 80,12 S
+e parts/25 transport-belt 80,13 S
+e parts/26 transport-belt 80,14 S
+e parts/27 transport-belt 80,15 S
+e parts/28 transport-belt 80,16 S
+e parts/29 transport-belt 80,17 S
+e parts/30 transport-belt 80,18 S
+e parts/31 transport-belt 80,19 S
+e parts/32 transport-belt 80,20 S
+e parts/33 transport-belt 80,21 S
+e parts/34 transport-belt 80,22 S
+e parts/35 transport-belt 80,23 S
+e parts/36 transport-belt 80,24 S
+e parts/37 underground-belt 80,25 S ug=in
+e parts/38 underground-belt 80,27 S ug=out
+e parts/39 transport-belt 80,28 S
+e parts/40 transport-belt 80,29 S
+e parts/41 transport-belt 80,30 S
+e parts/42 transport-belt 80,31 S
+e parts/43 transport-belt 80,32 S
+e parts/44 transport-belt 80,33 S
+e parts/45 transport-belt 80,34 S
+e parts/46 transport-belt 80,35 S
+e parts/47 transport-belt 80,36 S
+e parts/48 transport-belt 80,37 S
+e parts/49 transport-belt 80,38 S
+e parts/50 transport-belt 80,39 S
+e parts/51 transport-belt 80,40 S
+e parts/52 transport-belt 80,41 S
+e parts/53 transport-belt 80,42 S
+e parts/54 transport-belt 80,43 S
+e parts/55 transport-belt 80,44 S
+e parts/56 transport-belt 80,45 S
+e parts/57 transport-belt 80,46 S
+e parts/58 transport-belt 80,47 S
+e parts/59 transport-belt 80,48 S
+e parts/60 transport-belt 80,49 S
+e parts/61 transport-belt 80,50 S
+e parts/62 transport-belt 80,51 S
+e parts/63 transport-belt 80,52 S
+e parts/64 transport-belt 80,53 S
+e parts/65 transport-belt 80,54 S
+e parts/66 transport-belt 80,55 S
+e parts/67 transport-belt 80,56 S
+e parts/68 transport-belt 80,57 S
+e parts/69 transport-belt 80,58 S
+e parts/70 transport-belt 80,59 S
+e parts/71 underground-belt 80,60 S ug=in
+e parts/72 underground-belt 80,62 S ug=out
+e parts/73 transport-belt 80,63 S
+e parts/74 transport-belt 80,64 S
+e parts/75 transport-belt 80,65 S
+e parts/76 transport-belt 80,66 S
+e parts/77 transport-belt 80,67 S
+e parts/78 transport-belt 80,68 S
+e parts/79 transport-belt 80,69 S
+e parts/80 transport-belt 80,70 S
+e parts/81 transport-belt 80,71 S
+e parts/82 transport-belt 80,72 S
+e parts/83 transport-belt 80,73 S
+e parts/84 transport-belt 80,74 S
+e parts/85 transport-belt 80,75 S
+e parts/86 transport-belt 80,76 S
+e parts/87 transport-belt 80,77 S
+e parts/88 transport-belt 80,78 S

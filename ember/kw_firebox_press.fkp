@@ -1,0 +1,45 @@
+fkp 3 kw_firebox_press
+inst site module origin 0,0 rot 0 box 82,67,114,78
+inst site/parts literal origin 0,0 rot 0
+w 0 copper site/parts/35 site/parts/36
+w 0 copper site/parts/36 site/parts/37
+w 0 copper site/parts/38 site/parts/39
+e site/parts/1 inserter 114,67 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":24,"first_signal":{"name":"steel-plate","type":"item"}}'
+e site/parts/2 transport-belt 114,68 S
+e site/parts/3 transport-belt 114,69 S
+e site/parts/4 transport-belt 114,70 S
+e site/parts/5 transport-belt 114,71 S
+e site/parts/6 transport-belt 114,72 S
+e site/parts/7 transport-belt 114,73 S
+e site/parts/8 transport-belt 114,74 S
+e site/parts/9 transport-belt 112,75 W
+e site/parts/10 transport-belt 113,75 W
+e site/parts/11 transport-belt 114,75 W
+e site/parts/12 underground-belt 111,75 W ug=in
+e site/parts/13 underground-belt 109,75 W ug=out
+e site/parts/14 transport-belt 102,75 W
+e site/parts/15 transport-belt 103,75 W
+e site/parts/16 transport-belt 104,75 W
+e site/parts/17 transport-belt 105,75 W
+e site/parts/18 transport-belt 106,75 W
+e site/parts/19 transport-belt 107,75 W
+e site/parts/20 transport-belt 108,75 W
+e site/parts/21 underground-belt 101,75 W ug=in
+e site/parts/22 underground-belt 97,75 W ug=out
+e site/parts/23 underground-belt 96,75 W ug=in
+e site/parts/24 underground-belt 91,75 W ug=out
+e site/parts/25 transport-belt 87,75 W
+e site/parts/26 transport-belt 88,75 W
+e site/parts/27 transport-belt 89,75 W
+e site/parts/28 transport-belt 90,75 W
+e site/parts/29 inserter 86,75 E
+e site/parts/30 long-handed-inserter 82,74 W
+e site/parts/31 long-handed-inserter 82,75 W
+e site/parts/32 assembling-machine-2 84,75 recipe=steel-furnace
+e site/parts/33 inserter 84,77 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":54,"first_signal":{"name":"steel-furnace","type":"item"}}'
+e site/parts/34 storage-chest 84,78 bar=2
+e site/parts/35 small-electric-pole 83,72
+e site/parts/36 small-electric-pole 83,77
+e site/parts/37 small-electric-pole 86,77
+e site/parts/38 small-electric-pole 106,67
+e site/parts/39 small-electric-pole 112,67

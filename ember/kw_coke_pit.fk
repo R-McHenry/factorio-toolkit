@@ -1,0 +1,5 @@
+module CoalField box (383,-159) (419,-86) {
+  mine = Literal<file="kw_coke_pit.ent"> @(0,0)
+  port fuel: out coal @(419,-86,e)
+}
+site = CoalField @(0,0)

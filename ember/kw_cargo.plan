@@ -1,0 +1,59 @@
+# The first silo can work while the second silo and landing pad are under construction.
+[
+  when done launchPads and done processors and done propellant and done alloy and stands rocket-silo
+  rocketFeed: paste kw_cargo_ground.fkp @0,0 ghosts strict
+  wire @303,82 small-electric-pole @303,80 small-electric-pole copper
+  wire @295,95 small-electric-pole @293,96 small-electric-pole copper
+  wire @297,-34 small-electric-pole @300,-35 small-electric-pole copper
+]
+[
+  when research rocket-silo and stands rocket-silo and have space-platform-starter-pack >= 1
+  firstShip: game --file platform.lua create name=Kilnway planet=nauvis
+]
+[
+  when stands cargo-landing-pad and research space-science-pack
+  request @311,91 cargo-landing-pad space-science-pack=600
+  request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=20 production-science-pack=12 utility-science-pack=12 space-science-pack=60
+]
+# A collector only needs two rows of foundation. Its third row must be open.
+# Place two rows of temporary belts, recover them, then use single-entity ghosts.
+[
+  when research space-platform
+  game --file platform.lua state name=Kilnway
+  game --file kw_cargo.lua supply
+  intake: paste kw_cargo_intake.fkp @0,0 ghosts strict on platform-1
+  when built intake
+  rimClear: decon -4,-11,4,-10 on platform-1
+  when built rimClear
+  metalCollector: paste asteroid-collector @0,-11 N on platform-1
+  iceCollector: paste asteroid-collector @-3,-11 N on platform-1
+  carbonCollector: paste asteroid-collector @3,-11 N on platform-1
+]
+[
+  when done intake
+  solarWing: paste kw_cargo_solar.fkp @0,0 ghosts strict on platform-1
+]
+[
+  when research space-science-pack
+  orbitScience: paste kw_cargo_orbit.fkp @0,0 ghosts strict on platform-1
+  when built orbitScience
+  read -15,-13,15,25 on platform-1
+]
+on intakeFilters repeat 30s when research space-science-pack do game --file kw_cargo.lua filters
+# Raise the gun wings and pack spares while discovery is in progress.
+[
+  when research space-platform-thruster
+  hull: paste kw_cargo_guard.fkp @0,0 ghosts strict on platform-1
+  game --file kw_cargo.lua stores
+]
+# Keep the white line until the last queued white technology has its packs.
+[
+  when research planet-discovery-vulcanus and built orbitScience and (research logistic-system or have space-science-pack >= 500)
+  stripDeck: decon -6,4,4,23 on platform-1
+  stripReturn: decon -6,2,-5,3 on platform-1
+  when built stripDeck and built stripReturn
+  propulsion: paste kw_cargo_drive.fkp @0,0 ghosts strict on platform-1
+  when built propulsion
+  read -15,-13,15,25 on platform-1
+]
+on departure repeat 20s when built propulsion and built hull and built solarWing do game --file kw_cargo.lua depart

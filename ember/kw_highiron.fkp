@@ -1,0 +1,250 @@
+fkp 3 kw_highiron
+inst site module origin 0,0 rot 0 box 461,-222,496,-184
+inst site/field literal origin 0,0 rot 0
+w 0 copper site/field/1 site/field/2
+w 0 copper site/field/2 site/field/3
+w 0 copper site/field/2 site/field/26
+w 0 copper site/field/3 site/field/4
+w 0 copper site/field/3 site/field/22
+w 0 copper site/field/4 site/field/5
+w 0 copper site/field/5 site/field/6
+w 0 copper site/field/5 site/field/18
+w 0 copper site/field/6 site/field/7
+w 0 copper site/field/6 site/field/13
+w 0 copper site/field/7 site/field/8
+w 0 copper site/field/8 site/field/9
+w 0 copper site/field/9 site/field/10
+w 0 copper site/field/10 site/field/11
+w 0 copper site/field/11 site/field/12
+w 0 copper site/field/13 site/field/14
+w 0 copper site/field/14 site/field/15
+w 0 copper site/field/15 site/field/16
+w 0 copper site/field/16 site/field/17
+w 0 copper site/field/18 site/field/19
+w 0 copper site/field/19 site/field/20
+w 0 copper site/field/20 site/field/21
+w 0 copper site/field/22 site/field/23
+w 0 copper site/field/23 site/field/24
+w 0 copper site/field/24 site/field/25
+w 0 copper site/field/26 site/field/27
+w 0 copper site/field/27 site/field/28
+w 0 copper site/field/28 site/field/29
+e site/field/1 small-electric-pole 464,-184
+e site/field/2 small-electric-pole 464,-190
+e site/field/3 small-electric-pole 464,-196
+e site/field/4 small-electric-pole 464,-202
+e site/field/5 small-electric-pole 464,-208
+e site/field/6 small-electric-pole 464,-215
+e site/field/7 small-electric-pole 464,-221
+e site/field/8 small-electric-pole 471,-222
+e site/field/9 small-electric-pole 477,-222
+e site/field/10 small-electric-pole 483,-222
+e site/field/11 small-electric-pole 489,-222
+e site/field/12 small-electric-pole 495,-222
+e site/field/13 small-electric-pole 471,-214
+e site/field/14 small-electric-pole 477,-214
+e site/field/15 small-electric-pole 483,-214
+e site/field/16 small-electric-pole 489,-214
+e site/field/17 small-electric-pole 495,-214
+e site/field/18 small-electric-pole 471,-206
+e site/field/19 small-electric-pole 477,-206
+e site/field/20 small-electric-pole 483,-206
+e site/field/21 small-electric-pole 489,-206
+e site/field/22 small-electric-pole 471,-198
+e site/field/23 small-electric-pole 477,-198
+e site/field/24 small-electric-pole 483,-198
+e site/field/25 small-electric-pole 489,-198
+e site/field/26 small-electric-pole 471,-190
+e site/field/27 small-electric-pole 477,-190
+e site/field/28 small-electric-pole 483,-190
+e site/field/29 small-electric-pole 489,-190
+e site/field/30 electric-mining-drill 477,-220 S
+e site/field/31 electric-mining-drill 477,-216
+e site/field/32 electric-mining-drill 480,-220 S
+e site/field/33 electric-mining-drill 480,-216
+e site/field/34 electric-mining-drill 483,-220 S
+e site/field/35 electric-mining-drill 483,-216
+e site/field/36 electric-mining-drill 486,-220 S
+e site/field/37 electric-mining-drill 486,-216
+e site/field/38 electric-mining-drill 489,-220 S
+e site/field/39 electric-mining-drill 489,-216
+e site/field/40 electric-mining-drill 492,-220 S
+e site/field/41 electric-mining-drill 492,-216
+e site/field/42 electric-mining-drill 495,-220 S
+e site/field/43 electric-mining-drill 495,-216
+e site/field/44 transport-belt 469,-218 W
+e site/field/45 transport-belt 470,-218 W
+e site/field/46 transport-belt 471,-218 W
+e site/field/47 transport-belt 472,-218 W
+e site/field/48 transport-belt 473,-218 W
+e site/field/49 transport-belt 474,-218 W
+e site/field/50 transport-belt 475,-218 W
+e site/field/51 transport-belt 476,-218 W
+e site/field/52 transport-belt 477,-218 W
+e site/field/53 transport-belt 478,-218 W
+e site/field/54 transport-belt 479,-218 W
+e site/field/55 transport-belt 480,-218 W
+e site/field/56 transport-belt 481,-218 W
+e site/field/57 transport-belt 482,-218 W
+e site/field/58 transport-belt 483,-218 W
+e site/field/59 transport-belt 484,-218 W
+e site/field/60 transport-belt 485,-218 W
+e site/field/61 transport-belt 486,-218 W
+e site/field/62 transport-belt 487,-218 W
+e site/field/63 transport-belt 488,-218 W
+e site/field/64 transport-belt 489,-218 W
+e site/field/65 transport-belt 490,-218 W
+e site/field/66 transport-belt 491,-218 W
+e site/field/67 transport-belt 492,-218 W
+e site/field/68 transport-belt 493,-218 W
+e site/field/69 transport-belt 494,-218 W
+e site/field/70 transport-belt 495,-218 W
+e site/field/71 transport-belt 468,-218 S
+e site/field/72 transport-belt 468,-217 S
+e site/field/73 transport-belt 468,-216 S
+e site/field/74 transport-belt 468,-215 S
+e site/field/75 transport-belt 468,-214 S
+e site/field/76 transport-belt 468,-213 S
+e site/field/77 transport-belt 468,-212 S
+e site/field/78 transport-belt 468,-211 W
+e site/field/79 electric-mining-drill 471,-212 S
+e site/field/80 electric-mining-drill 471,-208
+e site/field/81 electric-mining-drill 474,-212 S
+e site/field/82 electric-mining-drill 474,-208
+e site/field/83 electric-mining-drill 477,-212 S
+e site/field/84 electric-mining-drill 477,-208
+e site/field/85 electric-mining-drill 480,-212 S
+e site/field/86 electric-mining-drill 480,-208
+e site/field/87 electric-mining-drill 483,-212 S
+e site/field/88 electric-mining-drill 483,-208
+e site/field/89 electric-mining-drill 486,-212 S
+e site/field/90 electric-mining-drill 486,-208
+e site/field/91 electric-mining-drill 489,-212 S
+e site/field/92 electric-mining-drill 489,-208
+e site/field/93 electric-mining-drill 492,-212 S
+e site/field/94 electric-mining-drill 492,-208
+e site/field/95 transport-belt 468,-210 W
+e site/field/96 transport-belt 469,-210 W
+e site/field/97 transport-belt 470,-210 W
+e site/field/98 transport-belt 471,-210 W
+e site/field/99 transport-belt 472,-210 W
+e site/field/100 transport-belt 473,-210 W
+e site/field/101 transport-belt 474,-210 W
+e site/field/102 transport-belt 475,-210 W
+e site/field/103 transport-belt 476,-210 W
+e site/field/104 transport-belt 477,-210 W
+e site/field/105 transport-belt 478,-210 W
+e site/field/106 transport-belt 479,-210 W
+e site/field/107 transport-belt 480,-210 W
+e site/field/108 transport-belt 481,-210 W
+e site/field/109 transport-belt 482,-210 W
+e site/field/110 transport-belt 483,-210 W
+e site/field/111 transport-belt 484,-210 W
+e site/field/112 transport-belt 485,-210 W
+e site/field/113 transport-belt 486,-210 W
+e site/field/114 transport-belt 487,-210 W
+e site/field/115 transport-belt 488,-210 W
+e site/field/116 transport-belt 489,-210 W
+e site/field/117 transport-belt 490,-210 W
+e site/field/118 transport-belt 491,-210 W
+e site/field/119 transport-belt 492,-210 W
+e site/field/120 splitter 467,-211 W
+e site/field/121 transport-belt 461,-210 W
+e site/field/122 transport-belt 462,-210 W
+e site/field/123 transport-belt 463,-210 W
+e site/field/124 transport-belt 464,-210 W
+e site/field/125 transport-belt 465,-210 W
+e site/field/126 transport-belt 466,-210 W
+e site/field/127 electric-mining-drill 471,-204 S
+e site/field/128 electric-mining-drill 471,-200
+e site/field/129 electric-mining-drill 474,-204 S
+e site/field/130 electric-mining-drill 474,-200
+e site/field/131 electric-mining-drill 477,-204 S
+e site/field/132 electric-mining-drill 477,-200
+e site/field/133 electric-mining-drill 480,-204 S
+e site/field/134 electric-mining-drill 480,-200
+e site/field/135 electric-mining-drill 483,-204 S
+e site/field/136 electric-mining-drill 483,-200
+e site/field/137 electric-mining-drill 486,-204 S
+e site/field/138 electric-mining-drill 486,-200
+e site/field/139 electric-mining-drill 489,-204 S
+e site/field/140 electric-mining-drill 489,-200
+e site/field/141 electric-mining-drill 492,-204 S
+e site/field/142 electric-mining-drill 492,-200
+e site/field/143 transport-belt 469,-202 W
+e site/field/144 transport-belt 470,-202 W
+e site/field/145 transport-belt 471,-202 W
+e site/field/146 transport-belt 472,-202 W
+e site/field/147 transport-belt 473,-202 W
+e site/field/148 transport-belt 474,-202 W
+e site/field/149 transport-belt 475,-202 W
+e site/field/150 transport-belt 476,-202 W
+e site/field/151 transport-belt 477,-202 W
+e site/field/152 transport-belt 478,-202 W
+e site/field/153 transport-belt 479,-202 W
+e site/field/154 transport-belt 480,-202 W
+e site/field/155 transport-belt 481,-202 W
+e site/field/156 transport-belt 482,-202 W
+e site/field/157 transport-belt 483,-202 W
+e site/field/158 transport-belt 484,-202 W
+e site/field/159 transport-belt 485,-202 W
+e site/field/160 transport-belt 486,-202 W
+e site/field/161 transport-belt 487,-202 W
+e site/field/162 transport-belt 488,-202 W
+e site/field/163 transport-belt 489,-202 W
+e site/field/164 transport-belt 490,-202 W
+e site/field/165 transport-belt 491,-202 W
+e site/field/166 transport-belt 492,-202 W
+e site/field/167 transport-belt 468,-202 S
+e site/field/168 transport-belt 468,-201 S
+e site/field/169 transport-belt 468,-200 S
+e site/field/170 transport-belt 468,-199 S
+e site/field/171 transport-belt 468,-198 S
+e site/field/172 transport-belt 468,-197 S
+e site/field/173 transport-belt 468,-196 S
+e site/field/174 transport-belt 468,-195 W
+e site/field/175 electric-mining-drill 474,-196 S
+e site/field/176 electric-mining-drill 474,-192
+e site/field/177 electric-mining-drill 477,-196 S
+e site/field/178 electric-mining-drill 477,-192
+e site/field/179 electric-mining-drill 480,-196 S
+e site/field/180 electric-mining-drill 480,-192
+e site/field/181 electric-mining-drill 483,-196 S
+e site/field/182 electric-mining-drill 483,-192
+e site/field/183 electric-mining-drill 486,-196 S
+e site/field/184 electric-mining-drill 486,-192
+e site/field/185 electric-mining-drill 489,-196 S
+e site/field/186 electric-mining-drill 489,-192
+e site/field/187 electric-mining-drill 492,-196 S
+e site/field/188 electric-mining-drill 492,-192
+e site/field/189 transport-belt 468,-194 W
+e site/field/190 transport-belt 469,-194 W
+e site/field/191 transport-belt 470,-194 W
+e site/field/192 transport-belt 471,-194 W
+e site/field/193 transport-belt 472,-194 W
+e site/field/194 transport-belt 473,-194 W
+e site/field/195 transport-belt 474,-194 W
+e site/field/196 transport-belt 475,-194 W
+e site/field/197 transport-belt 476,-194 W
+e site/field/198 transport-belt 477,-194 W
+e site/field/199 transport-belt 478,-194 W
+e site/field/200 transport-belt 479,-194 W
+e site/field/201 transport-belt 480,-194 W
+e site/field/202 transport-belt 481,-194 W
+e site/field/203 transport-belt 482,-194 W
+e site/field/204 transport-belt 483,-194 W
+e site/field/205 transport-belt 484,-194 W
+e site/field/206 transport-belt 485,-194 W
+e site/field/207 transport-belt 486,-194 W
+e site/field/208 transport-belt 487,-194 W
+e site/field/209 transport-belt 488,-194 W
+e site/field/210 transport-belt 489,-194 W
+e site/field/211 transport-belt 490,-194 W
+e site/field/212 transport-belt 491,-194 W
+e site/field/213 transport-belt 492,-194 W
+e site/field/214 splitter 467,-195 W
+e site/field/215 transport-belt 462,-194 W
+e site/field/216 transport-belt 463,-194 W
+e site/field/217 transport-belt 464,-194 W
+e site/field/218 transport-belt 465,-194 W
+e site/field/219 transport-belt 466,-194 W

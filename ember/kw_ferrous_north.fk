@@ -1,0 +1,3 @@
+import DrillRow from "kw_ferrous_row.fk"
+field = DrillRow<ore=iron-ore> @(529,-85)
+lines = Literal<file="kw_ferrous_north.ent"> @(0,0)

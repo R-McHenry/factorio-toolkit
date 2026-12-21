@@ -1,0 +1,14 @@
+fkp 3 kw_crate_green
+inst west module origin -8,40 rot 0 box -5,-2,3,3
+inst west/bench literal origin -8,40 rot 0
+w 0 copper west/bench/9 west/bench/10
+e west/bench/1 assembling-machine-2 -12,40 recipe=copper-cable
+e west/bench/2 assembling-machine-2 -8,40 recipe=electronic-circuit
+e west/bench/3 inserter -12,38
+e west/bench/4 inserter -10,39 W
+e west/bench/5 inserter -10,40 W
+e west/bench/6 long-handed-inserter -5,40 E
+e west/bench/7 inserter -8,42 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e west/bench/8 storage-chest -8,43
+e west/bench/9 small-electric-pole -10,38
+e west/bench/10 small-electric-pole -9,42

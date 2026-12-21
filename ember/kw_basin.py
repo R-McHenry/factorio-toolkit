@@ -115,7 +115,7 @@ def check():
     deposits={(x,y):(k,n) for x,y,k,n in survey['ore']}
     occupied={}
     belts={}
-    ports=[(318,-70),(364,-75),(414,-125),(464,-75),(514,-125)]
+    ports=[(318,-70),(364,-75),(414,-125),(464,-84),(514,-125)]
     for (x,y),(i,j) in zip(ports,ports[1:]):
         assert max(abs(x-i),abs(y-j))<=50
     for x,y in ports:

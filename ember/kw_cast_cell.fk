@@ -1,0 +1,80 @@
+import Furnace from "machines.fk"
+module Steel24 box (-9,-7) (9,23) {
+  lines = Literal<file="kw_cast_cell.ent"> @(0,0)
+  port ore: in iron-ore @(0,-6,n)
+  port fuel: in coal @(5,-7,n)
+  leftFe0 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,1)
+  leftSt0 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,1)
+  leftFe1 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,3)
+  leftSt1 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,3)
+  leftFe2 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,5)
+  leftSt2 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,5)
+  leftFe3 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,7)
+  leftSt3 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,7)
+  leftFe4 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,9)
+  leftSt4 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,9)
+  leftFe5 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,11)
+  leftSt5 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,11)
+  leftFe6 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,13)
+  leftSt6 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,13)
+  leftFe7 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,15)
+  leftSt7 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,15)
+  leftFe8 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,17)
+  leftSt8 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,17)
+  leftFe9 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,19)
+  leftSt9 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,19)
+  leftFe10 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,21)
+  leftSt10 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,21)
+  leftFe11 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(-6,23)
+  leftSt11 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(-3,23)
+  port leftExit: out steel-plate @(-1,23,s)
+  rightFe0 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,1)
+  rightSt0 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,1)
+  rightFe1 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,3)
+  rightSt1 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,3)
+  rightFe2 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,5)
+  rightSt2 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,5)
+  rightFe3 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,7)
+  rightSt3 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,7)
+  rightFe4 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,9)
+  rightSt4 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,9)
+  rightFe5 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,11)
+  rightSt5 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,11)
+  rightFe6 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,13)
+  rightSt6 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,13)
+  rightFe7 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,15)
+  rightSt7 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,15)
+  rightFe8 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,17)
+  rightSt8 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,17)
+  rightFe9 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,19)
+  rightSt9 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,19)
+  rightFe10 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,21)
+  rightSt10 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,21)
+  rightFe11 = Furnace<entity=steel-furnace,recipe=iron-plate,fuel=coal> @(7,23)
+  rightSt11 = Furnace<entity=steel-furnace,recipe=steel-plate,fuel=coal> @(4,23)
+  port rightExit: out steel-plate @(1,23,s)
+  net leftPair0: leftFe0.take -> leftSt0.feed
+  net leftPair1: leftFe1.take -> leftSt1.feed
+  net leftPair2: leftFe2.take -> leftSt2.feed
+  net leftPair3: leftFe3.take -> leftSt3.feed
+  net leftPair4: leftFe4.take -> leftSt4.feed
+  net leftPair5: leftFe5.take -> leftSt5.feed
+  net leftPair6: leftFe6.take -> leftSt6.feed
+  net leftPair7: leftFe7.take -> leftSt7.feed
+  net leftPair8: leftFe8.take -> leftSt8.feed
+  net leftPair9: leftFe9.take -> leftSt9.feed
+  net leftPair10: leftFe10.take -> leftSt10.feed
+  net leftPair11: leftFe11.take -> leftSt11.feed
+  net rightPair0: rightFe0.take -> rightSt0.feed
+  net rightPair1: rightFe1.take -> rightSt1.feed
+  net rightPair2: rightFe2.take -> rightSt2.feed
+  net rightPair3: rightFe3.take -> rightSt3.feed
+  net rightPair4: rightFe4.take -> rightSt4.feed
+  net rightPair5: rightFe5.take -> rightSt5.feed
+  net rightPair6: rightFe6.take -> rightSt6.feed
+  net rightPair7: rightFe7.take -> rightSt7.feed
+  net rightPair8: rightFe8.take -> rightSt8.feed
+  net rightPair9: rightFe9.take -> rightSt9.feed
+  net rightPair10: rightFe10.take -> rightSt10.feed
+  net rightPair11: rightFe11.take -> rightSt11.feed
+}

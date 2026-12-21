@@ -58,7 +58,7 @@ def early():
   # Leave the first local output for the thermal lines.
   when done pipePress
   at 114m
-  steamShop: paste kw_generation_shop.fkp @0,0 ghosts strict
+  steamShop: paste kw_crate_steam.fkp @0,0 ghosts strict
   wire @-36,-24 small-electric-pole @-40,-24 small-electric-pole copper
   carry stone 50 in @-38,-17
   carry iron-plate 96 in @-42,-23
@@ -96,7 +96,7 @@ def site(cat):
         for p in l.cells(cat,e):occupied[p]=e.name
     text=Path('kilnway.plan').read_text()
     for stem,a,b in set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',text)):
-        if stem.startswith('kw_generation_'):continue
+        if stem.startswith('kw_generation_') or stem=='kw_crate_steam':continue
         old=read_layout(stem+'.fkp')
         for e in old.entities.values():
             for x,y in old.cells(cat,e):occupied[x+int(a),y+int(b)]=stem

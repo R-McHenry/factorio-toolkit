@@ -1,0 +1,4 @@
+fkp 3 kw_crate_wire
+inst parts literal origin 0,0 rot 0
+e parts/1 inserter -11,38
+e parts/2 inserter -10,41 W

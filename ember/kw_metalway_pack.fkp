@@ -1,0 +1,45 @@
+fkp 3 kw_metalway_pack
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt 263,68 S
+e parts/2 transport-belt 263,69 S
+e parts/3 transport-belt 263,70 S
+e parts/4 transport-belt 263,71 S
+e parts/5 transport-belt 263,72 S
+e parts/6 transport-belt 263,73 S
+e parts/7 transport-belt 263,74 S
+e parts/8 transport-belt 263,75 S
+e parts/9 transport-belt 263,76 S
+e parts/10 transport-belt 263,77 S
+e parts/11 transport-belt 263,78 S
+e parts/12 transport-belt 263,79 S
+e parts/13 transport-belt 263,80 S
+e parts/14 transport-belt 263,81 S
+e parts/15 transport-belt 263,82 S
+e parts/16 transport-belt 263,83 S
+e parts/17 transport-belt 263,84 S
+e parts/18 transport-belt 263,85 S
+e parts/19 transport-belt 263,86 S
+e parts/20 transport-belt 263,87 S
+e parts/21 transport-belt 263,88 S
+e parts/22 transport-belt 263,89 S
+e parts/23 transport-belt 263,90 S
+e parts/24 transport-belt 263,91 S
+e parts/25 transport-belt 263,92 S
+e parts/26 transport-belt 263,93 S
+e parts/27 transport-belt 258,94 W
+e parts/28 transport-belt 259,94 W
+e parts/29 transport-belt 260,94 W
+e parts/30 transport-belt 261,94 W
+e parts/31 transport-belt 262,94 W
+e parts/32 transport-belt 263,94 W
+e parts/33 transport-belt 257,94 S
+e parts/34 transport-belt 257,95 S
+e parts/35 transport-belt 257,96 S
+e parts/36 transport-belt 257,97 S
+e parts/37 transport-belt 257,98 S
+e parts/38 transport-belt 257,99 S
+e parts/39 transport-belt 257,100 S
+e parts/40 transport-belt 257,101 S
+e parts/41 transport-belt 257,102 S
+e parts/42 transport-belt 257,103 S
+e parts/43 splitter 257,104 S output_priority=right

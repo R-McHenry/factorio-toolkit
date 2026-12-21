@@ -1,0 +1,51 @@
+fkp 3 kw_ferrous_grid
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/1 parts/2
+w 0 copper parts/2 parts/8
+w 0 copper parts/3 parts/4
+w 0 copper parts/4 parts/5
+w 0 copper parts/5 parts/6
+w 0 copper parts/6 parts/7
+w 0 copper parts/7 parts/23
+w 0 copper parts/8 parts/9
+w 0 copper parts/9 parts/10
+w 0 copper parts/10 parts/11
+w 0 copper parts/11 parts/12
+w 0 copper parts/12 parts/23
+w 0 copper parts/12 parts/24
+w 0 copper parts/13 parts/14
+w 0 copper parts/14 parts/15
+w 0 copper parts/15 parts/16
+w 0 copper parts/16 parts/17
+w 0 copper parts/17 parts/24
+w 0 copper parts/17 parts/25
+w 0 copper parts/18 parts/19
+w 0 copper parts/19 parts/20
+w 0 copper parts/20 parts/21
+w 0 copper parts/21 parts/22
+w 0 copper parts/22 parts/25
+e parts/1 small-electric-pole 518,-81
+e parts/2 small-electric-pole 525,-81
+e parts/3 small-electric-pole 531,-89
+e parts/4 small-electric-pole 537,-89
+e parts/5 small-electric-pole 543,-89
+e parts/6 small-electric-pole 549,-89
+e parts/7 small-electric-pole 555,-89
+e parts/8 small-electric-pole 531,-81
+e parts/9 small-electric-pole 537,-81
+e parts/10 small-electric-pole 543,-81
+e parts/11 small-electric-pole 549,-81
+e parts/12 small-electric-pole 555,-81
+e parts/13 small-electric-pole 531,-73
+e parts/14 small-electric-pole 537,-73
+e parts/15 small-electric-pole 543,-73
+e parts/16 small-electric-pole 549,-73
+e parts/17 small-electric-pole 555,-73
+e parts/18 small-electric-pole 531,-65
+e parts/19 small-electric-pole 537,-65
+e parts/20 small-electric-pole 543,-65
+e parts/21 small-electric-pole 549,-65
+e parts/22 small-electric-pole 555,-65
+e parts/23 small-electric-pole 558,-85
+e parts/24 small-electric-pole 558,-77
+e parts/25 small-electric-pole 558,-69

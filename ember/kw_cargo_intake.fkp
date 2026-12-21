@@ -1,0 +1,29 @@
+fkp 3 kw_cargo_intake
+inst parts literal origin 0,0 rot 0
+e parts/1 transport-belt -4,-11 E
+e parts/2 transport-belt -3,-11 E
+e parts/3 transport-belt -2,-11 E
+e parts/4 transport-belt -1,-11 E
+e parts/5 transport-belt 0,-11 E
+e parts/6 transport-belt 1,-11 E
+e parts/7 transport-belt 2,-11 E
+e parts/8 transport-belt 3,-11 E
+e parts/9 transport-belt 4,-11 E
+e parts/10 transport-belt -4,-10 E
+e parts/11 transport-belt -3,-10 E
+e parts/12 transport-belt -2,-10 E
+e parts/13 transport-belt -1,-10 E
+e parts/14 transport-belt 0,-10 E
+e parts/15 transport-belt 1,-10 E
+e parts/16 transport-belt 2,-10 E
+e parts/17 transport-belt 3,-10 E
+e parts/18 transport-belt 4,-10 E
+e parts/19 inserter -3,-9 filters='[{"index":1,"name":"oxide-asteroid-chunk"}]' use_filters=true
+e parts/20 crusher -3,-7 recipe=oxide-asteroid-crushing
+e parts/21 inserter -3,-5
+e parts/22 inserter 0,-9 filters='[{"index":1,"name":"metallic-asteroid-chunk"}]' use_filters=true
+e parts/23 crusher 0,-7 recipe=metallic-asteroid-crushing
+e parts/24 inserter 0,-5
+e parts/25 inserter 3,-9 filters='[{"index":1,"name":"carbonic-asteroid-chunk"}]' use_filters=true
+e parts/26 crusher 3,-7 recipe=carbonic-asteroid-crushing
+e parts/27 inserter 3,-5

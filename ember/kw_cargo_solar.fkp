@@ -1,0 +1,24 @@
+fkp 3 kw_cargo_solar
+inst parts literal origin 0,0 rot 0
+e parts/1 electric-furnace -7,-1
+e parts/2 inserter -5,-2 E filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e parts/3 inserter -5,-1 W
+e parts/4 electric-furnace 6,-1
+e parts/5 inserter 4,-2 W filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e parts/6 inserter 4,-1 E
+e parts/7 solar-panel 9,2
+e parts/8 solar-panel 9,5
+e parts/9 solar-panel 9,8
+e parts/10 solar-panel 9,11
+e parts/11 solar-panel 9,14
+e parts/12 solar-panel 9,17
+e parts/13 solar-panel 9,20
+e parts/14 solar-panel 12,2
+e parts/15 solar-panel 12,5
+e parts/16 solar-panel 12,8
+e parts/17 solar-panel 12,11
+e parts/18 solar-panel 12,14
+e parts/19 solar-panel 12,17
+e parts/20 solar-panel 12,20
+e parts/21 solar-panel 9,-1
+e parts/22 solar-panel 12,-1

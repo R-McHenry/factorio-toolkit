@@ -12,7 +12,7 @@ observed={(x,y):n for x,y,n in record}
 # The new layout replaces the old future academy relay.
 relays={p for p,n in observed.items() if n=='roboport'}-{(135,129)}
 spine_poles=set()
-science='kw_academy kw_quarryfeed kw_packsteel kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_chip12_blue kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
+science='kw_academy kw_firebox_brick kw_firebox_tail kw_firebox_press kw_metalway_pack kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_chip12_blue kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
 for name,kind,pos,d,attrs,foot in verify(expansion=True):
     if kind=='roboport':relays.add(pos)
     if kind=='small-electric-pole':spine_poles.add(pos)
@@ -21,7 +21,7 @@ rows=[json.loads(l) for l in Path('../.game/ember/plays/kw_switch124.jsonl').ope
 survey=json.loads(rows[-1]['changed']['lines'][0])
 ore={(x,y) for x,y,_ in survey['ore']}
 wet=set(map(tuple,survey['wet']))
-for stem in science+'kw_ridge_south kw_ridge_north reachn3 kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
+for stem in science+'kw_ridge_south kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='roboport':relays.add(l.xy(e))
@@ -46,7 +46,7 @@ def join(a,b):
     assert math.dist(a,b)<=7.5,(a,b)
     links[a].add(b)
     links[b].add(a)
-for stem in science+'kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
+for stem in science+'kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='small-electric-pole':poles.add(l.xy(e))
@@ -54,7 +54,11 @@ for stem in science+'kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_l
             loads.append((e.name,l.xy(e),l.cells(cat,e)))
     for w in l.wires:
         if w.colour=='copper':join(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))
-live=spine_poles|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}
+# The belt-fed brick press also taps the independently verified arm workshop.
+armstamp=next(n for n in ('kw_crate_arm','kw_armwing') if f'paste {n}.fkp ' in Path('kilnway.plan').read_text())
+arms=read_layout(armstamp+'.fkp')
+assert any(e.name=='small-electric-pole' and arms.xy(e)==(103,64) for e in arms.entities.values())
+live=spine_poles|{(103,64)}|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}
 for vals in re.findall(r'wire @(-?\d+),(-?\d+) small-electric-pole @(-?\d+),(-?\d+) small-electric-pole copper',Path('kilnway.plan').read_text()):
     x,y,i,j=map(int,vals)
     if (x,y) in poles or (i,j) in poles:
@@ -117,7 +121,7 @@ check_supply()
 check_arms()
 check_belts()
 plan=Path('kilnway.plan').read_text()
-workshops=('kw_armfeed','kw_armbin','kw_prime',*ARM_STEMS,*BELT_STEMS)
+workshops=('kw_armfeed','kw_armbin','kw_prime','kw_crate_arm',*ARM_STEMS[1:],*BELT_STEMS)
 for stem in workshops:
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
@@ -181,6 +185,14 @@ from fk.api import force
 force(research="none")
 for module in (kw_boulevard,kw_chip12,kw_yard,kw_labline,kw_fleet,kw_petrol,kw_frontier_east,kw_basin,kw_eastmill):
     module.check()
+import kw_firebox,kw_cast,kw_highiron,kw_ferrous,kw_coke,kw_metalway,kw_productivity,kw_sprint
+for module in (kw_firebox,kw_cast,kw_highiron,kw_ferrous,kw_coke,kw_metalway,kw_sprint):
+    module.check()
+kw_productivity.check('kw_wave187')
+import kw_crate
+kw_crate.check()
+import kw_cargo
+kw_cargo.check()
 kw_generation.check_shop()
 kw_generation.check_plant()
 verify_frames()

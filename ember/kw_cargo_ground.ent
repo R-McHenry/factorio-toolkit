@@ -1,0 +1,174 @@
+fast-inserter 300,-36 W use_filters=true filters='[{"index":1,"name":"low-density-structure"}]'
+small-electric-pole 300,-35
+transport-belt 301,-36 E
+transport-belt 302,-36 E
+transport-belt 303,-36 E
+underground-belt 304,-36 E ug=in
+underground-belt 309,-36 E ug=out
+transport-belt 310,-36 E
+transport-belt 311,-36 E
+transport-belt 312,-36 S
+underground-belt 312,-35 S ug=in
+underground-belt 312,-30 S ug=out
+underground-belt 312,-29 S ug=in
+underground-belt 312,-24 S ug=out
+underground-belt 312,-23 S ug=in
+underground-belt 312,-18 S ug=out
+underground-belt 312,-17 S ug=in
+underground-belt 312,-12 S ug=out
+underground-belt 312,-11 S ug=in
+underground-belt 312,-6 S ug=out
+transport-belt 312,-5 S
+transport-belt 312,-4 S
+underground-belt 312,-3 S ug=in
+underground-belt 312,2 S ug=out
+transport-belt 312,3 S
+transport-belt 312,4 S
+transport-belt 312,5 S
+transport-belt 312,6 S
+underground-belt 312,7 S ug=in
+underground-belt 312,12 S ug=out
+underground-belt 312,13 S ug=in
+underground-belt 312,18 S ug=out
+underground-belt 312,19 S ug=in
+underground-belt 312,24 S ug=out
+underground-belt 312,25 S ug=in
+underground-belt 312,30 S ug=out
+underground-belt 312,31 S ug=in
+underground-belt 312,36 S ug=out
+underground-belt 312,37 S ug=in
+underground-belt 312,42 S ug=out
+underground-belt 312,43 S ug=in
+underground-belt 312,48 S ug=out
+underground-belt 312,49 S ug=in
+underground-belt 312,54 S ug=out
+underground-belt 312,55 S ug=in
+underground-belt 312,60 S ug=out
+transport-belt 312,61 S
+transport-belt 312,62 S
+transport-belt 312,63 S
+transport-belt 312,64 S
+transport-belt 308,65 W
+transport-belt 309,65 W
+transport-belt 310,65 W
+transport-belt 311,65 W
+transport-belt 312,65 W
+underground-belt 307,65 W ug=in
+underground-belt 302,65 W ug=out
+transport-belt 292,65 W
+transport-belt 293,65 W
+transport-belt 294,65 W
+transport-belt 295,65 W
+transport-belt 296,65 W
+transport-belt 297,65 W
+transport-belt 298,65 W
+transport-belt 299,65 W
+transport-belt 300,65 W
+transport-belt 301,65 W
+transport-belt 291,65 S
+transport-belt 291,66 S
+fast-inserter 275,95 W use_filters=true filters='[{"index":1,"name":"processing-unit"}]'
+underground-belt 276,95 N ug=in
+underground-belt 276,90 N ug=out
+underground-belt 276,89 N ug=in
+underground-belt 276,84 N ug=out
+underground-belt 276,83 N ug=in
+underground-belt 276,78 N ug=out
+underground-belt 276,77 N ug=in
+underground-belt 276,72 N ug=out
+transport-belt 276,71 N
+transport-belt 276,70 E
+transport-belt 277,69 N
+transport-belt 277,70 N
+transport-belt 277,68 E
+transport-belt 278,68 E
+transport-belt 279,68 E
+transport-belt 280,68 E
+transport-belt 281,68 E
+transport-belt 282,68 E
+transport-belt 283,68 E
+transport-belt 284,68 E
+transport-belt 285,68 E
+transport-belt 286,68 E
+transport-belt 287,68 E
+transport-belt 288,68 E
+transport-belt 289,68 E
+transport-belt 290,68 E
+transport-belt 291,68 N
+transport-belt 291,67 E
+transport-belt 292,67 E
+transport-belt 293,67 E
+transport-belt 294,67 E
+transport-belt 295,67 S
+transport-belt 295,68 S
+transport-belt 295,69 S
+transport-belt 295,70 E
+transport-belt 296,70 E
+transport-belt 297,70 E
+transport-belt 298,70 E
+transport-belt 299,70 E
+transport-belt 300,70 E
+transport-belt 301,70 E
+transport-belt 302,70 E
+underground-belt 303,70 E ug=in
+underground-belt 308,70 E ug=out
+transport-belt 309,70 E
+transport-belt 310,70 E
+fast-inserter 295,71 N
+fast-inserter 310,71 N
+small-electric-pole 297,71
+small-electric-pole 303,74
+small-electric-pole 303,80
+small-electric-pole 309,71
+fast-inserter 278,96 N use_filters=true filters='[{"index":1,"name":"rocket-fuel"}]'
+fast-inserter 292,96 N use_filters=true filters='[{"index":1,"name":"rocket-fuel"}]'
+small-electric-pole 293,96
+transport-belt 278,97 E
+transport-belt 279,97 E
+transport-belt 280,97 E
+transport-belt 281,97 E
+transport-belt 282,97 E
+transport-belt 283,97 E
+transport-belt 284,97 E
+transport-belt 285,97 E
+transport-belt 286,97 E
+transport-belt 287,97 E
+transport-belt 288,97 E
+transport-belt 289,97 E
+transport-belt 290,97 E
+transport-belt 291,97 E
+transport-belt 292,97 E
+transport-belt 293,97 E
+transport-belt 294,85 N
+transport-belt 294,86 N
+transport-belt 294,87 N
+transport-belt 294,88 N
+transport-belt 294,89 N
+transport-belt 294,90 N
+transport-belt 294,91 N
+transport-belt 294,92 N
+transport-belt 294,93 N
+transport-belt 294,94 N
+transport-belt 294,95 N
+transport-belt 294,96 N
+transport-belt 294,97 N
+transport-belt 294,84 E
+transport-belt 295,84 E
+transport-belt 296,84 N
+transport-belt 296,83 E
+transport-belt 297,83 E
+transport-belt 298,83 E
+transport-belt 299,83 E
+transport-belt 300,83 E
+transport-belt 301,83 E
+transport-belt 302,83 E
+transport-belt 303,83 E
+transport-belt 304,83 E
+transport-belt 305,83 E
+transport-belt 306,83 E
+transport-belt 307,83 E
+transport-belt 308,83 E
+transport-belt 309,83 E
+transport-belt 310,83 E
+long-handed-inserter 296,81 S
+long-handed-inserter 310,81 S

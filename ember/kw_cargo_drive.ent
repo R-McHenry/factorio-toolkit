@@ -1,0 +1,36 @@
+inserter -3,4 N filters='[{"index":1,"name":"carbon"}]' use_filters=true
+chemical-plant -3,6 N recipe=thruster-fuel
+inserter 0,4 N filters='[{"index":1,"name":"ice"}]' use_filters=true
+chemical-plant 0,6 S recipe=ice-melting
+inserter 3,4 N filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+chemical-plant 3,6 N recipe=thruster-oxidizer
+pipe -2,4
+pipe -1,4
+pipe 1,4
+pipe 2,4
+pipe -3,9
+pipe -3,10
+pipe -3,11
+pipe 2,9
+pipe 2,10
+pipe 2,11
+pipe -2,8
+pipe -2,9
+pipe 2,8
+pipe -3,12
+pipe -3,13
+pipe -3,14
+pipe -3,15
+pipe -3,16
+pipe -3,17
+pipe -3,18
+pipe -3,19
+pipe 2,12
+pipe 2,13
+pipe 2,14
+pipe 2,15
+pipe 2,16
+pipe 2,17
+pipe 2,18
+pipe 2,19
+thruster 0,21 N

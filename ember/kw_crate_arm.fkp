@@ -1,0 +1,104 @@
+fkp 3 kw_crate_arm
+inst arm module origin 99,60 rot 0 box -7,1,6,28
+inst arm/line literal origin 99,60 rot 0
+w 0 copper arm/line/62 arm/line/63
+w 0 copper arm/line/63 arm/line/64
+w 0 copper arm/line/63 arm/line/66
+w 0 copper arm/line/65 arm/line/66
+w 0 copper arm/line/66 arm/line/67
+w 0 copper arm/line/67 arm/line/75
+w 0 copper arm/line/74 arm/line/75
+w 0 copper arm/line/74 arm/line/81
+w 0 copper arm/line/75 arm/line/82
+w 0 copper arm/line/81 arm/line/89
+w 0 copper arm/line/82 arm/line/90
+e arm/line/1 inserter 98,61
+e arm/line/2 inserter 99,61
+e arm/line/3 transport-belt 98,62 E
+e arm/line/4 transport-belt 99,62 S
+e arm/line/5 transport-belt 99,63 S
+e arm/line/6 transport-belt 99,64 S
+e arm/line/7 transport-belt 99,65 S
+e arm/line/8 transport-belt 99,66 S
+e arm/line/9 transport-belt 99,67 S
+e arm/line/10 transport-belt 99,68 S
+e arm/line/11 transport-belt 99,69 S
+e arm/line/12 underground-belt 99,70 S ug=in
+e arm/line/13 underground-belt 99,72 S ug=out
+e arm/line/14 transport-belt 99,73 S
+e arm/line/15 transport-belt 99,74 S
+e arm/line/16 transport-belt 99,75 S
+e arm/line/17 transport-belt 99,76 S
+e arm/line/18 transport-belt 99,77 S
+e arm/line/19 transport-belt 99,78 S
+e arm/line/20 transport-belt 99,79 S
+e arm/line/21 transport-belt 99,80 S
+e arm/line/22 transport-belt 99,81 S
+e arm/line/23 transport-belt 99,82 S
+e arm/line/24 transport-belt 99,83 S
+e arm/line/25 transport-belt 99,84 S
+e arm/line/26 transport-belt 99,85 S
+e arm/line/27 transport-belt 99,86 S
+e arm/line/28 transport-belt 99,87 S
+e arm/line/29 transport-belt 99,88 S
+e arm/line/30 inserter 105,64
+e arm/line/31 transport-belt 105,65 S
+e arm/line/32 transport-belt 105,66 S
+e arm/line/33 assembling-machine-2 95,65 recipe=iron-gear-wheel
+e arm/line/34 long-handed-inserter 97,64 E
+e arm/line/35 inserter 95,67
+e arm/line/36 transport-belt 95,68 E
+e arm/line/37 transport-belt 96,68 E
+e arm/line/38 transport-belt 97,68 E
+e arm/line/39 transport-belt 98,67 S
+e arm/line/40 transport-belt 98,68 S
+e arm/line/41 transport-belt 98,69 S
+e arm/line/42 transport-belt 98,70 S
+e arm/line/43 transport-belt 98,71 S
+e arm/line/44 transport-belt 98,72 S
+e arm/line/45 transport-belt 98,73 S
+e arm/line/46 transport-belt 98,74 S
+e arm/line/47 transport-belt 98,75 S
+e arm/line/48 transport-belt 98,76 S
+e arm/line/49 transport-belt 98,77 S
+e arm/line/50 transport-belt 98,78 S
+e arm/line/51 transport-belt 98,79 S
+e arm/line/52 transport-belt 98,80 S
+e arm/line/53 transport-belt 98,81 S
+e arm/line/54 assembling-machine-2 102,66 recipe=copper-cable
+e arm/line/55 inserter 104,66 E
+e arm/line/56 inserter 102,68
+e arm/line/57 inserter 103,68
+e arm/line/58 assembling-machine-2 102,70 recipe=electronic-circuit
+e arm/line/59 inserter 100,69 W
+e arm/line/60 inserter 100,71 E
+e arm/line/61 transport-belt 99,71 W
+e arm/line/62 small-electric-pole 93,68
+e arm/line/63 small-electric-pole 97,66
+e arm/line/64 small-electric-pole 97,62
+e arm/line/65 small-electric-pole 103,64
+e arm/line/66 small-electric-pole 101,68
+e arm/line/67 small-electric-pole 101,72
+e arm/line/68 assembling-machine-2 95,73 recipe=long-handed-inserter
+e arm/line/69 inserter 95,75 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e arm/line/70 long-handed-inserter 97,72 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e arm/line/71 inserter 97,73 E
+e arm/line/72 inserter 93,73 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e arm/line/73 storage-chest 92,73
+e arm/line/74 small-electric-pole 93,74
+e arm/line/75 small-electric-pole 97,74
+e arm/line/76 assembling-machine-2 95,77 recipe=inserter
+e arm/line/77 long-handed-inserter 97,76 E
+e arm/line/78 inserter 97,77 E
+e arm/line/79 inserter 93,77 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
+e arm/line/80 storage-chest 92,77
+e arm/line/81 small-electric-pole 93,78
+e arm/line/82 small-electric-pole 97,78
+e arm/line/83 assembling-machine-2 95,81 recipe=fast-inserter
+e arm/line/84 inserter 95,79
+e arm/line/85 long-handed-inserter 97,80 E
+e arm/line/86 inserter 97,81 E
+e arm/line/87 inserter 93,81 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e arm/line/88 storage-chest 92,81
+e arm/line/89 small-electric-pole 93,82
+e arm/line/90 small-electric-pole 97,82

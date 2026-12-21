@@ -1,0 +1,39 @@
+inserter 114,67 N connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":24,"first_signal":{"name":"steel-plate","type":"item"}}'
+transport-belt 114,68 S
+transport-belt 114,69 S
+transport-belt 114,70 S
+transport-belt 114,71 S
+transport-belt 114,72 S
+transport-belt 114,73 S
+transport-belt 114,74 S
+transport-belt 112,75 W
+transport-belt 113,75 W
+transport-belt 114,75 W
+underground-belt 111,75 W ug=in
+underground-belt 109,75 W ug=out
+transport-belt 102,75 W
+transport-belt 103,75 W
+transport-belt 104,75 W
+transport-belt 105,75 W
+transport-belt 106,75 W
+transport-belt 107,75 W
+transport-belt 108,75 W
+underground-belt 101,75 W ug=in
+underground-belt 97,75 W ug=out
+underground-belt 96,75 W ug=in
+underground-belt 91,75 W ug=out
+transport-belt 87,75 W
+transport-belt 88,75 W
+transport-belt 89,75 W
+transport-belt 90,75 W
+inserter 86,75 E
+long-handed-inserter 82,74 W
+long-handed-inserter 82,75 W
+assembling-machine-2 84,75 recipe=steel-furnace
+inserter 84,77 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":54,"first_signal":{"name":"steel-furnace","type":"item"}}'
+storage-chest 84,78 bar=2
+small-electric-pole 83,72
+small-electric-pole 83,77
+small-electric-pole 86,77
+small-electric-pole 106,67
+small-electric-pole 112,67

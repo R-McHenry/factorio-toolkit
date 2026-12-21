@@ -1,0 +1,6 @@
+long-handed-inserter 24,58 E use_filters=true filters='[{"index":1,"name":"electronic-circuit"}]' connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":7,"first_signal":{"name":"splitter","type":"item"}}'
+transport-belt 22,58 E
+transport-belt 23,58 S
+transport-belt 23,59 W
+inserter 22,59 E
+small-electric-pole 24,59

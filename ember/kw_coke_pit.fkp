@@ -1,0 +1,83 @@
+fkp 3 kw_coke_pit
+inst site module origin 0,0 rot 0 box 383,-159,419,-86
+inst site/mine literal origin 0,0 rot 0
+w 0 copper site/mine/31 site/mine/32
+w 0 copper site/mine/32 site/mine/33
+w 0 copper site/mine/33 site/mine/34
+w 0 copper site/mine/34 site/mine/35
+w 0 copper site/mine/35 site/mine/36
+e site/mine/1 electric-mining-drill 386,-157 S
+e site/mine/2 electric-mining-drill 386,-153
+e site/mine/3 electric-mining-drill 389,-157 S
+e site/mine/4 electric-mining-drill 389,-153
+e site/mine/5 electric-mining-drill 392,-157 S
+e site/mine/6 electric-mining-drill 392,-153
+e site/mine/7 electric-mining-drill 395,-157 S
+e site/mine/8 electric-mining-drill 395,-153
+e site/mine/9 electric-mining-drill 398,-157 S
+e site/mine/10 electric-mining-drill 398,-153
+e site/mine/11 transport-belt 386,-155 E
+e site/mine/12 transport-belt 387,-155 E
+e site/mine/13 transport-belt 388,-155 E
+e site/mine/14 transport-belt 389,-155 E
+e site/mine/15 transport-belt 390,-155 E
+e site/mine/16 transport-belt 391,-155 E
+e site/mine/17 transport-belt 392,-155 E
+e site/mine/18 transport-belt 393,-155 E
+e site/mine/19 transport-belt 394,-155 E
+e site/mine/20 transport-belt 395,-155 E
+e site/mine/21 transport-belt 396,-155 E
+e site/mine/22 transport-belt 397,-155 E
+e site/mine/23 transport-belt 398,-155 E
+e site/mine/24 transport-belt 399,-155 E
+e site/mine/25 transport-belt 400,-155 E
+e site/mine/26 transport-belt 401,-155 E
+e site/mine/27 transport-belt 402,-155 E
+e site/mine/28 transport-belt 403,-155 E
+e site/mine/29 transport-belt 404,-155 E
+e site/mine/30 transport-belt 405,-155 E
+e site/mine/31 small-electric-pole 391,-151
+e site/mine/32 small-electric-pole 385,-151
+e site/mine/33 small-electric-pole 383,-155
+e site/mine/34 small-electric-pole 385,-159
+e site/mine/35 small-electric-pole 391,-159
+e site/mine/36 small-electric-pole 397,-159
+e site/mine/37 transport-belt 406,-155 S
+e site/mine/38 transport-belt 406,-154 S
+e site/mine/39 underground-belt 406,-153 S ug=in
+e site/mine/40 underground-belt 406,-148 S ug=out
+e site/mine/41 underground-belt 406,-147 S ug=in
+e site/mine/42 underground-belt 406,-142 S ug=out
+e site/mine/43 underground-belt 406,-141 S ug=in
+e site/mine/44 underground-belt 406,-136 S ug=out
+e site/mine/45 underground-belt 406,-135 S ug=in
+e site/mine/46 underground-belt 406,-130 S ug=out
+e site/mine/47 underground-belt 406,-129 S ug=in
+e site/mine/48 underground-belt 406,-124 S ug=out
+e site/mine/49 underground-belt 406,-123 S ug=in
+e site/mine/50 underground-belt 406,-118 S ug=out
+e site/mine/51 underground-belt 406,-117 S ug=in
+e site/mine/52 underground-belt 406,-112 S ug=out
+e site/mine/53 underground-belt 406,-111 S ug=in
+e site/mine/54 underground-belt 406,-106 S ug=out
+e site/mine/55 underground-belt 406,-105 S ug=in
+e site/mine/56 underground-belt 406,-100 S ug=out
+e site/mine/57 underground-belt 406,-99 S ug=in
+e site/mine/58 underground-belt 406,-94 S ug=out
+e site/mine/59 underground-belt 406,-93 S ug=in
+e site/mine/60 underground-belt 406,-88 S ug=out
+e site/mine/61 transport-belt 406,-87 S
+e site/mine/62 transport-belt 406,-86 E
+e site/mine/63 transport-belt 407,-86 E
+e site/mine/64 transport-belt 408,-86 E
+e site/mine/65 transport-belt 409,-86 E
+e site/mine/66 transport-belt 410,-86 E
+e site/mine/67 transport-belt 411,-86 E
+e site/mine/68 transport-belt 412,-86 E
+e site/mine/69 transport-belt 413,-86 E
+e site/mine/70 transport-belt 414,-86 E
+e site/mine/71 transport-belt 415,-86 E
+e site/mine/72 transport-belt 416,-86 E
+e site/mine/73 transport-belt 417,-86 E
+e site/mine/74 transport-belt 418,-86 E
+e site/mine/75 transport-belt 419,-86 E

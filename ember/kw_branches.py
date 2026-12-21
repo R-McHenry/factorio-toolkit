@@ -16,7 +16,7 @@ def check():
     _,_,sites,_=observe('kw_gear144')
     site=sites[-1][1]
     starter={(x,y):n for x,y,n in site}
-    stems={'kw_blast','kw_blastfinish','kw_coalspur','kw_greenpair','kw_localsteel',
+    stems={'kw_blast','kw_blastfinish','kw_coalspur','kw_crate_green','kw_localsteel',
            'kw_stocktap','kw_swarm','kw_pitfuel','kw_reserve','kw_redtap','kw_reclaim'}
     occupied={}
     additions={}

@@ -1,6 +1,6 @@
 # Kilnway | science, expansion and flight
 
-[Continuous plan](kilnway.plan) · [Working method](KILNWAY.md) · [Eastern survey](kw_prospect.json) · [Production tests](KILNWAY-LAB.md) · [Flight arithmetic](FOUNDRY-SCOUT.md)
+[Interactive factory atlas](Kilnway-atlas.html) · [Continuous plan](kilnway.plan) · [Working method](KILNWAY.md) · [Eastern survey](kw_prospect.json) · [Production tests](KILNWAY-LAB.md) · [Flight arithmetic](FOUNDRY-SCOUT.md)
 
 ## Twelve benches per advanced colour
 
@@ -21,19 +21,32 @@ The eight original structure machines add another 24/min. With those feeds fille
 
 ## Eastern district
 
-The spider's [survey](kw_prospect.lua) found 3,092,828 copper, 4,865,371 coal and 12,173,305 iron in the observed eastern region. Reuse [the mine layouts](kw_basin.py) and [the westbound smelter](kw_eastmill.py). Sixty copper drills cover 3,005,022 copper. Eight coal drills supply two 24-furnace stacks. [Two dedicated belts](kw_boulevard.py) cross under the mine screen and supply the four alloy rows through a pair of splitters.
+The spider's [survey](kw_prospect.lua) found 3,092,828 copper, 4,865,371 coal and 15,977,954 iron in the observed eastern region. Reuse [the mine layouts](kw_basin.py) and [the westbound smelter](kw_eastmill.py). Sixty copper drills cover 3,005,022 copper. Eight coal drills supply two 24-furnace stacks. [Two dedicated belts](kw_boulevard.py) cross under the mine screen and supply the four alloy rows through a pair of splitters.
 
 The [relay chain](kw_frontier_east.py) joins the mill, fuel, pit and attack sites. Place the 60 mines together at the two spawners and five worms above the deposit. Survey after impact, then extend the perimeter to enclose the working pits. Apply the same concentrated attack to each nearby group. Keep the defense rows separate from the stock reserved for a sortie.
 
+### Steel for both science and launch
+
+The [southern iron mine](kw_ferrous.py) and [northern iron mine](kw_highiron.py) each supply two yellow belts of ore. Their 120 drills feed [96 pairs of steel furnaces](kw_cast.py). The first furnace in each pair smelts ore. One arm feeds iron plates directly to the second furnace. Ten further coal drills supply these four blocks independently of copper. The [export line](kw_metalway.py) gives priority to purple and carries surplus to alloy. Feed the balance through the original steel bus.
+
+In the [isolated steel test](kw_cast_test.py), the export chests gained **2,830 plates over minutes 5 to 9**, or 707.5/min, from supplied ore and coal. The last three minutes delivered 716, 724 and 716. This result includes both ore splits, all 192 furnaces and the final merger. The first trial exposed a full ore belt blocking the coal sideload. The current design uses opposing feeds at each turn. Before deploying the east pair, the plan sends 90 mines at the five spawners and three worms along the southern edge of the new works.
+
+### Remaining supply requirements
+
+* Feed both colours from the active quarry. The first four dedicated stone drills provide 120/min and the four brick kilns provide 75/min before other withdrawals. Full purple consumes 385.71 raw stone and 257.14 bricks/min. At 30 ore/min per drill and two stone per brick, the two branches together need 30 dedicated drills and at least 14 steel furnaces. Include the furnace workshop and concrete as additional demand.
+* The two supplied circuit outlets are shared with other consumers. Split off further iron and copper capacity for local green and red production before budgeting spare circuits for launch.
+* Give the lab and red circuit branches sustained plate supply. Count working drills, backed-up furnaces and network stock separately. A full furnace output can sit beside an empty requester when a plate pickup is missing.
+
 ## Field measurements
 
+* **kw_watch132** tested the first raid from 1h30 through 2h12. The previous trial, `kw_spring136`, lost its front turrets, starter machines, labs and turbine bank. At 1h55m55s, the magazine assembler held 17 rounds while the storage chest was a ghost. The revised plan collected rounds directly, limited the first turret group to four, and supplied both approaches. The four guns held 44 magazines at 1h55m55s. By 2h12, 16 small biters were dead, no losses were recorded, the fleet was 166 and the factory had produced 111 magazines. Of 30 AM2s made, 20 were in storage while 23 AM1 orders were open. The current plan spends 12 AM2s on those jobs in steam, robot boards and arm production. That substitution and the later steel and cargo orders postdate this trial.
 * **kw_foundry155** ran from 1h30 to 2h35. The base manufactured 149 construction bots and the fleet grew from 104 to 249. Production included 5,324 yellow belts, 100 steel furnaces, 49 AM2s, 13 roboports, 591 green packs and 288 blue packs. At 2h28 the main grid served 21% of demand. Seven straight pipe positions were empty on the turbine feed at 2h27m50s. All six added turbines worked by 2h31m50s. The revised plan moves the pipe shop to 1h40 and turbine orders to 1h44, adds a dedicated pipe press and orders two more 18 MW steam rows.
 * **kw_wave187** used commit `3a4d285`. By 3h06m50s, the two eastern iron lines had 59 drills, 48 furnaces and 35,892 plates produced. The northern copper line had 24 drills, 20 furnaces and 5,466 plates. Three concentrated 50-mine sorties cleared three, two and four spawners respectively. Four worms also died during that run. [Expansion survey](Kilnway-expansion.png) · [Metals and circuits](Kilnway-ridge.png)
 
 ## Uranium and flight
 
-The uranium site holds 1,943,313 ore across 484 surveyed tiles. In an isolated ten-minute test with 120 acid barrels and 100 iron, 20 drills and six centrifuges completed 271 processing cycles and produced enough material for 20 fuel cells. Isotope yield varies. Deliver acid at (410,99), feed iron at (446,56), and track fuel cells and depleted cells independently. Route the returned barrels back to the acid plant.
+The uranium site holds 1,943,313 ore across 484 surveyed tiles. The earlier isolated test with 120 acid barrels and 100 iron completed 271 processing cycles and produced 20 fuel cells in ten minutes. Isotope yield varies. The [current acid pipeline](kw_leach.py) takes sulfuric acid from the processor header through a pump at (274,69) to all 20 drills. The first mined ore unlocks centrifuges. The six centrifuges feed the cell assembler at (443,56) after nuclear power research.
 
-[Two platform configurations](Kilnway-orbit.svg) share 31 solar panels, three forward collectors, three crushers, two furnaces, one magazine machine and 12 guns. The orbit layout uses 594 additional tiles and the transit layout 498. Four supplied orbital AM2s delivered 60 white packs/min in the zero-gravity test. The propulsion fixture delivered both fluids to the engine inlets.
+The [cargo orders](kw_cargo.plan) connect four output bins to both silos by belt. A 50-part load consumes 50 each of processors, low-density structures and rocket fuel. The eight original rocket-fuel machines deliver 24/min with 2,640 light oil/min. The first starter pack creates Kilnway over Nauvis. Automatic construction requests supply the hull. The cargo landing pad requests white science for the ground labs.
 
-Keep the silo and platform construction lines operating alongside science. A 50-part load consumes 50 each of processors, low-density structures and rocket fuel. The eight original rocket-fuel machines deliver 24/min with a 2,640/min light oil supply. Verify the actual cargo manifest, hub requests and return of white packs at launch. Check ammunition on both belts, collector overflow, propellant, power and repair stocks on the transit deck. The plan includes the orbit deck and Vulcanus refit. Departure and orbital science delivery still require a live flight.
+The orbital sequence builds the intake, solar wing, white science deck and gun wings, then refits the aft deck. The [geometry test](kw_cargo.py) counted 611 additional foundation tiles across the stages, with open collector mouths and thruster exhaust. The earlier four-machine zero-gravity fixture delivered 60 white packs/min from supplied ingredients. The [departure order](kw_cargo.lua) checks Vulcanus discovery, 12 loaded guns, 40 spare magazines, five repair packs, three collectors, 31 panels, and 100 units of each propellant. The game still has to demonstrate cargo throughput, white pack returns, ammunition delivery and the voyage.
