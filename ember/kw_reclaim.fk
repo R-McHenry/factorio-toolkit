@@ -1,0 +1,4 @@
+module Reclaim box (0,-1) (0,0) {
+  outlet = Literal<file="kw_reclaim.ent"> @(0,0)
+}
+cleanup = Reclaim @(36,-31)

@@ -1,6 +1,6 @@
 """Read construction and production independently. No game is started.
 
-Run python -B kw_materials.py kw_relief132 [--map] in ember.
+Run python -B kw_materials.py kw_supply141 [--map] [--bill] [--ridge] in ember.
 The field table and counters use the named play. The map uses the whole plan.
 """
 import json
@@ -66,7 +66,7 @@ def summary(name):
     return rows,metal,surveys,work
 
 
-def draw(name):
+def draw(name,ridge=False):
     from PIL import Image, ImageDraw, ImageFont
     rows,metal,surveys,work=observe(name)
     last=rows[-1]
@@ -99,7 +99,10 @@ def draw(name):
     stems=('gt_east1 gt_entry gt_spur kilnway_intake kw_firsthead kw_orepair kilnway_iron kilnway_copper '
            'sb_head sb_second sb_mall_bus sb_boards_bus sb_engines_bus sb_oil_bus sb_extension_bus '
            'sb_bank sb_bank2 sb_green_return sb_surplus kw_bankfeed kw_banktaps kw_ore2 kw_share').split()
+    if ridge:stems+=['kw_ridge_mill','kw_localsteel']
     def colour(s,x,y):
+        if s=='kw_ridge_mill':return cu
+        if s=='kw_localsteel':return steel
         if s in ('sb_green_return','sb_surplus'):return chip
         if s=='kw_bankfeed':return cu if (x<130 or y<=9 or x in (154,189) and y==12) else fe
         if s=='kw_banktaps':return cu if x<120 else fe
@@ -154,7 +157,7 @@ def draw(name):
                     (154,1,'West circuits',chip),(189,1,'East circuits',chip)):
         a,b=xy(x,y)
         label(a,b,t,20,c,True,'mm')
-    for x,y,t,c in ((94,17,'24',fe),(110,17,'12',cu),(116,17,'8',steel),(137,17,'24',fe)):
+    for x,y,t,c in ((94,17,'24',fe),(110,17,'20' if ridge else '12',cu),(116,17,'8',steel),(137,17,'24',fe)):
         a,b=xy(x,y)
         d.rounded_rectangle((a-21,b-16,a+21,b+16),6,'#0a1722',outline=c,width=1)
         label(a,b,str(t),17,c,True,'mm')
@@ -165,8 +168,8 @@ def draw(name):
     label(1676,1099,name,19,low,True,'rt')
     entries=[('East drills','kw_eastcap_lead kw_eastcap_rest','electric-mining-drill'),
              ('Iron I furnaces','kilnway_iron','steel-furnace'),('Extra drills','kw_ore2','electric-mining-drill'),
-             ('Iron II furnaces','sb_second','steel-furnace'),('North drills','cascademine kw_north','electric-mining-drill'),
-             ('Cu furnaces','kilnway_copper','steel-furnace'),('Mall parts','kw_shopline kw_armwing',None)]
+             ('Iron II furnaces','sb_second','steel-furnace'),('North drills','kw_ridge_south kw_ridge_north' if ridge else 'cascademine kw_north','electric-mining-drill'),
+             ('Cu furnaces','kilnway_copper kw_ridge_mill' if ridge else 'kilnway_copper','steel-furnace'),('Mall parts','kw_shopline kw_armwing',None)]
     for i,(title,stems,kind) in enumerate(entries):
         a,b=progress(stems,site,kind)
         x=60+234*i
@@ -174,10 +177,10 @@ def draw(name):
         label(x,1191,f'{a} / {b}',32,text)
         d.rounded_rectangle((x,1252,x+197,1262),4,'#32495C')
         if a:d.rounded_rectangle((x,1252,x+round(197*a/b),1262),4,chip)
-    image.save('Kilnway-materials.png')
+    image.save('Kilnway-ridge.png' if ridge else 'Kilnway-materials.png')
 
 
-def bill():
+def bill(ridge=False):
     # Gross cost to build each group from scratch. No salvage credit.
     from collections import Counter
     from foundry_numbers import bill as price
@@ -190,6 +193,16 @@ def bill():
         'Copper stack': 'kilnway_intake kilnway_copper',
         'Circuit banks': 'sb_bank sb_bank2 sb_surplus',
     }
+    if ridge:
+        groups.update({
+            'Copper mine': 'reachn1 reachn2 reachn3 kw_ridge_south kw_ridge_north',
+            'Copper stack': 'kilnway_intake kilnway_copper kw_ridge_mill',
+            'Supply branches': 'kw_reserve kw_coalspur kw_stocktap kw_stocktap kw_pitfuel kw_localsteel kw_greenpair kw_redtap kw_reclaim',
+            'Explosives and land mines': 'kw_blast kw_blastfinish',
+            'North and east relays': 'kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height',
+            'Uranium and cells': 'kw_ridgeway kw_leach_mine kw_leach_line kw_isotopes kw_leach_cells',
+            'Four attacks': 'kw_sortie_near kw_sortie_scout kw_wave_far kw_sortie_east',
+        })
     for title,stems in groups.items():
         orders=Counter(e.name for stem in stems.split() for e in layout(stem).entities.values())
         amount=price(orders)
@@ -200,5 +213,5 @@ def bill():
 
 if __name__=='__main__':
     summary(sys.argv[1])
-    if '--map' in sys.argv:draw(sys.argv[1])
-    if '--bill' in sys.argv:bill()
+    if '--map' in sys.argv:draw(sys.argv[1],'--ridge' in sys.argv)
+    if '--bill' in sys.argv:bill('--ridge' in sys.argv)

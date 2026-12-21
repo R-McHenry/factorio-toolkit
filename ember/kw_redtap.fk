@@ -1,0 +1,5 @@
+module IronForChips box (0,2) (1,4) {
+  bridge = Literal<file="kw_redtap.ent"> @(0,0)
+  port plates: out iron-plate @(1,4,n)
+}
+taps = IronForChips @(5,-33)

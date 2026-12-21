@@ -13,10 +13,10 @@ from collections import defaultdict
 from fk.api import Catalog, read_layout
 from spine_build import Parts
 
-# Three surveyed locations of the same wandering scout group. Keep both nests in
+# Surveyed locations of the same wandering scout group. Keep both nests in
 # each case inside the same 50-mine stamp. The eastern group has six worms.
 SCOUT = [(96,-156), (102,-157), (98,-148), (105,-147), (95,-160),
-         (106,-150), (100,-160), (105,-150), (106,-147)]
+         (106,-150), (100,-160), (105,-150), (106,-147), (91,-149), (102,-163), (108,-164)]
 NEAR = [(91,-255), (83,-253), (89,-248), (83,-249)]
 FAR = [(87,-300), (93,-300), (87,-294), (95,-290), (95,-296)]
 EAST = [(195,-131), (201,-128), (197,-127), (190,-138), (193,-137),

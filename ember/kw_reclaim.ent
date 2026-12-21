@@ -1,0 +1,2 @@
+inserter 0,0 S use_filters=true filters='[{"index":1,"name":"transport-belt"},{"index":2,"name":"inserter"}]'
+storage-chest 0,-1 bar=4

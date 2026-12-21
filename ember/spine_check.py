@@ -12,7 +12,7 @@ def verify(expansion=False,plan=None):
     if 'kw_eastcap_trunk.fkp' in plan:
         names[names.index('kw_east')] = 'kw_eastcap_trunk'
         names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
-    names+=re.findall(r'paste (sb_\w+|kw_shopline)\.fkp',plan)
+    names+=re.findall(r'paste (sb_\w+|kw_shopline|kw_sour(?:_six)?|kw_localsteel)\.fkp',plan)
     names.remove('sb_reserve') # intentional arm replacements
     ports=[tuple(map(int,p)) for p in re.findall(r'paste kw_port.fkp @(\d+),(-?\d+)',plan)]
     cells={}
@@ -187,7 +187,12 @@ def verify(expansion=False,plan=None):
     trace((201,51),(208,51),4)
     trace((209,51),(209,52),8)
     direction((210,51),12)
-    assert cells[212,51][1]=='requester-chest' and cells[211,51][3]==4
+    assert cells[211,51][3]==4
+    if 'kw_sour' in names:
+        assert cells[212,51][1:3]==('chemical-plant',(213,50))
+        assert cells[212,51][4]['recipe']=='sulfur'
+    else:
+        assert cells[212,51][1]=='requester-chest'
     assert not any(x>=116 and y>=68 and name in ('sb_chemfeed','sb_resin')
                    for name,_,(x,y),*_ in parts), 'blocked south extension'
     if 'sb_resin' in names:

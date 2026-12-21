@@ -1,0 +1,6 @@
+fkp 3 kw_redtap
+inst taps module origin 5,-33 rot 0 box 0,2,1,4
+inst taps/bridge literal origin 5,-33 rot 0
+e taps/bridge/1 long-handed-inserter 5,-31 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e taps/bridge/2 transport-belt 5,-29 E
+e taps/bridge/3 transport-belt 6,-29
