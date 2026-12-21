@@ -6,15 +6,21 @@ Counts are distinct Nauvis (x,y,prototype) triples. A live survey confirms
 one building. FK's built event confirms a stamp. Neither proves throughput.
 """
 from pathlib import Path
+from functools import lru_cache
 from collections import Counter
 import json,re
 from fk.api import read_layout,read_reading
 from kw_window import record
 from kw_districts import ZONES,furnace_readings,ordered_sites
 
-def sites():
+@lru_cache(None)
+def inherited():
     base=read_reading('history90_layout.json').layout
-    old={(*base.xy(e),e.name) for e in base.entities.values()}
+    return frozenset((*base.xy(e),e.name) for e in base.entities.values())
+
+
+def sites():
+    old=inherited()
     zones={t:k for k,v in ZONES.items() for t in v.split()}
     orders=ordered_sites()
     zones.update({'plant'+z[0].upper()+z[1:]:z for z in ZONES})
@@ -73,11 +79,16 @@ def check(stem,site,report=True,end=None):
                 x,y,n=k.split('/')[-1].split(',')
                 q=(int(x),int(y),n.split('#')[0])
                 if b['state']=='standing':seen.add(offsets.get(q,q))
-                if q in site and n.startswith('assembling-machine-') and k in layout:
+                if (site is None or q in site) and n.startswith('assembling-machine-') and k in layout:
                     rec=dict(layout[k]['attrs']).get('recipe','')
                     if rec in ('production-science-pack','utility-science-pack'):
                         recipes[q]=rec,b['state']
     if not first or not last:raise ValueError(stem+' has no intervals')
+    # Replaying a historical order after moving a belt or replacing AM2s
+    # with AM1s must retain the prototype the robots actually received.
+    historical=site is None
+    if historical:
+        site=dict.fromkeys(sent-inherited())
     approved=accepted & site.keys()
     confirmed=approved & (seen | finished)
     assert confirmed <= approved <= sent
@@ -91,6 +102,8 @@ def check(stem,site,report=True,end=None):
         for (code,action),count in failures.most_common(8):
             print(f'    {count} × {code}  {action}')
     print('  Latest science recipe observations',dict(Counter(recipes.values())))
+    if historical:
+        return approved,confirmed,last['tick']
     print('  District             planned    accepted   confirmed')
     groups=[Counter(site[q] for q in keys) for keys in (site,approved,confirmed)]
     for name in [*ZONES,'other','defence']:
@@ -98,10 +111,12 @@ def check(stem,site,report=True,end=None):
     return approved,confirmed,last['tick']
 
 if __name__=='__main__':
-    site=sites()
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--end',type=int)
+    p.add_argument('--as-issued',action='store_true',
+                   help='Count each play against its own orders, including sites later revised.')
     args=p.parse_args()
+    site=None if args.as_issued else sites()
     for stem in args.names:check(stem,site,end=args.end)

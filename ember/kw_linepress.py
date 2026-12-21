@@ -77,15 +77,26 @@ def topology(rows,missing):
     entities={key:src.entity(key,rows[p][0],*p,rows[p][1],rows[p][2]) for p,key in at.items()}
     layout=replace(src,entities=entities,wires=())
     graph=lanes.build(carriers.graph(layout,CAT),CAT)
-    def path(a,b,item):
+    def path(a,b,item,expected=True):
         start=[s for s in graph.nodes if s[0]==at[a]]
         reached=lanes.reach(graph,start,items=(item,))
-        assert any(k==at[b] for k,_ in reached),(a,b,item,len(reached))
+        assert any(k==at[b] for k,_ in reached)==expected,(a,b,item,expected,len(reached))
     for p in [(-75,40),(-74,46),(-70,39)]:
         path((-75,60),p,'iron-plate')
     path((-59,7),(-70,35),'copper-plate')
     path((-70,35),(-70,39),'copper-cable')
-    path((-44,48),(-70,46),'steel-plate')
+    # The first three furnaces can be waiting for arms while the next
+    # two run. Verify the entire working chain including the new pickup.
+    for x in (-42,-40):
+        path((x,53),(x,48),'iron-plate')
+        path((x,48),(-40,44),'steel-plate')
+        path((x,48),(-70,46),'steel-plate')
+    if (-44,49) not in missing:
+        path((-44,48),(-70,46),'steel-plate')
+    # Preserve the east end for the mall.
+    for x in (-38,-36,-34):
+        path((x,48),(-70,46),'steel-plate',expected=False)
+        path((x,48),(-34,45),'steel-plate')
     for q in [(-74,46),(-70,46)]:
         path((-75,40),q,'iron-gear-wheel')
         path((-70,39),q,'electronic-circuit')
@@ -115,10 +126,10 @@ def campaign(file):
         for e in l.entities.values():
             x,y=l.xy(e)
             q=(x+int(a),y+int(b))
-            if not (-85<=q[0]<=-38 and 1<=q[1]<=65):continue
+            if not (-85<=q[0]<=-32 and 1<=q[1]<=65):continue
             if name!=STEM:
                 assert not pads & {(i+int(a),j+int(b)) for i,j in l.cells(CAT,e)},(name,q)
-            if name in (SHOP,STEM,OUT,'kw_presslift_gears','kw_boxstart_west','kw_stores_west','kw_scholar_steel') or q in [(-59,7),(-60,7),(-44,42)]:
+            if name in (SHOP,STEM,OUT,'kw_presslift_gears','kw_boxstart_west','kw_stores_west','kw_scholar_steel') or q in [(-59,7),(-60,7),(-44,42),(-38,42)]:
                 rows[q]=(e.name,l.dir(e) or 0,dict(e.attrs))
     for p,v in placed(STEM).items():
         if 'inserter' in v[0]:
@@ -128,6 +139,8 @@ def campaign(file):
         assert not any(int(a)<=x<=int(c) and int(b)<=y<=int(d) for x,y in pads)
     # District 123m50s had all these ghosts, including both original tunnel ends.
     topology(rows,{(-75,54),(-75,50),(-60,8),(-77,40),(-44,44),(-72,58),(-73,48),(-71,48)})
+    # Lift 117m55s. No plates entered the three westernmost steel furnaces.
+    topology(rows,{(-48,49),(-46,49),(-44,49),(-48,46),(-46,51),(-48,54)})
     topology(rows,set())
 
 
@@ -135,7 +148,7 @@ def check():
     force(research='none')
     for stem in (STEM,OUT):assert dumps(compiled(stem),CAT)==Path(stem+'.fkp').read_text()
     for file in ('kilnway-open.plan','kilnway.plan'):campaign(file)
-    print('Both plans passed FK lane tests with missing inputs and with the complete output conveyor.')
+    print('Both plans passed FK lane tests for District and Lift missing inputs, east steel and complete output.')
 
 
 if __name__=='__main__':

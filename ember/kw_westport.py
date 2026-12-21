@@ -57,7 +57,9 @@ def stamp(name):
 
 def campaign(text,pad):
     plan=integrated(text)
-    assert plan.count(orders())==1 and integrated(plan)==plan
+    from kw_portdrive import expected,ORDERS
+    assert orders()==ORDERS
+    assert plan.count(expected(plan))==1 and integrated(plan)==plan
     parsed=parser.parse(plan)
     parser.check(parsed)
     parser.check_names(parsed)

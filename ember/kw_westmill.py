@@ -50,8 +50,8 @@ def plan():
     track('westMix',BLEND,'done westRoad')
     track('westRow',BANK,'done westRelay')
     track('westBins',BINS,'done westRelay')
-    lines.extend(['[','  when done westBins and free underground-belt >= 2',
-                  '  decon -60,60,-60,60','  at +50s',
+    lines.extend(['[','  # Join the western return before the long belt orders compete for tunnels.',
+                  '  westPlug: decon -60,60,-60,60','  when built westPlug',
                   '  westLink: paste kw_westmill_end.fkp @0,0 ghosts strict',']',
                   '[','  when built westBins and free fast-inserter >= 12'])
     for x in (-72,-69):

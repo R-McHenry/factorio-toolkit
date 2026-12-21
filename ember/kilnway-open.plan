@@ -185,6 +185,16 @@ from steady50_ninety
   carry iron-plate 8 in @95,73
   carry iron-plate 12 in @95,81
 ]
+# The wing starts with six AM1s. Upgrade all six once the mall has the replacements.
+[
+  when built armWing and have assembling-machine-2 >= 6
+  upgrade @95,65 assembling-machine-1 assembling-machine-2
+  upgrade @102,66 assembling-machine-1 assembling-machine-2
+  upgrade @102,70 assembling-machine-1 assembling-machine-2
+  upgrade @95,77 assembling-machine-1 assembling-machine-2
+  upgrade @95,73 assembling-machine-1 assembling-machine-2
+  upgrade @95,81 assembling-machine-1 assembling-machine-2
+]
 [
   when done plantNuclear and research uranium-mining
   uranium: paste kw_leach_mine.fkp @0,0 ghosts strict
@@ -1470,8 +1480,7 @@ on recoverPipe repeat 15s when done pipePress and finished @-34,-23 >= 1 and gho
 ]
 # Make spare circuits at the copper crossing. The thermal shop gets the rest of the iron.
 [
-  at 99m
-  when done robotBoards
+  when done robotBoards and done hatchery
   westBuffer: paste kw_westbuffer.fkp @0,0 ghosts strict
   wire @-55,8 small-electric-pole @-58,11 small-electric-pole copper
   when built steamIron and made steel-furnace >= 20
@@ -2547,7 +2556,7 @@ on millCoal repeat 120s when built coalHopper and have coal >= 350 do carry coal
   wire @-71,56 small-electric-pole @-71,61 small-electric-pole copper
 ]
 [
-  when done westBins
+  # Join the western return before the long belt orders compete for tunnels.
   westPlug: decon -60,60,-60,60
   when built westPlug
   westLink: paste kw_westmill_end.fkp @0,0 ghosts strict
@@ -3104,7 +3113,7 @@ on portFuel repeat 1200s when time >= 90m30s and have coal >= 90 and have robopo
 ]
 # Give the western press its own gear maker and seven furnace outlets.
 [
-  when done relaySteel and done westLink and done machineFeed and (made roboport >= 2 or time >= 104m)
+  when done relaySteel and done westLink and done machineFeed
   westPort: paste kw_westport.fkp @0,0 ghosts strict
   wire @-60,59 small-electric-pole @-63,59 small-electric-pole copper
   wire @-85,70 small-electric-pole @-87,73 small-electric-pole copper
@@ -3200,7 +3209,6 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
 # Keep the north lane of the westbound belt full before both ore feeds.
 # The eastern coal pickup, the local steel furnaces and the main pit stay connected.
 [
-  at 102m
   when done pitFuel
   bankFuel: paste kw_coalfork.fkp @0,0 ghosts strict
 ]
@@ -3468,7 +3476,7 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
 # Bring its second outlet to the inserter circuit maker on x10.
 # The long arm feeds the plate return over ore while the tunnel is pending.
 [
-  at 100m10s
+  when done steamIron
   labPush: paste kw_labpush.fkp @0,0 ghosts strict
   at 102m
   when built study and (built labPush or time >= 105m) and (built pressOre or built beltMill or time >= 106m)
@@ -3565,18 +3573,18 @@ on dispatchArms repeat 10s when time < 130m and finished @-8,46 >= 3 and ghosts 
 # Use the hatchery cable reserve for poles. The long arm crosses iron.
 # One AM2 can supply all three ordinary output arms at a time.
 [
-  at 101m
   when done westBuffer and done hatchery and done redOre
   poleWire: paste kw_polewire.fkp @0,0 ghosts strict
   wire @-53,19 small-electric-pole @-52,16 small-electric-pole copper
   when research automation-2 and finished @-52,14 >= 1 and (have assembling-machine-2 >= 2 or time >= 108m)
   upgrade @-52,14 assembling-machine-1 assembling-machine-2
 ]
+# Collect only a backed-up batch. The circuit inserters keep the first twelve.
+on wireOverflow repeat 20s when done hatchery and have copper-cable < 48 and ghosts small-electric-pole >= 4 and finished @-52,14 >= 24 do carry copper-cable 12 out @-52,14
 
 # Lift green circuits over the frame return into the two nearest machines.
 # The next arm on the green belt supplies the engine and frame requesters.
 [
-  at 100m
   when done hatchery
   frameLift: paste kw_frameflow.fkp @0,0 ghosts strict
 ]

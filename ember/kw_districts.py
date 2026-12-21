@@ -396,6 +396,8 @@ def verify():
                      ('when done westRow and done westBins','relaySteel'),
                      ('at 93m\n  when done robotBoards and done foundryArms','portWorks')]:
         assert f'  {gate}\n  {tag}: paste ' in current,tag
+    assert re.search(r'\[\n(?:  #.*\n)*  westPlug: decon -60,60,-60,60\n  when built westPlug\n  westLink: paste ',current)
+    assert '  when done relaySteel and done westLink and done machineFeed\n  westPort: paste ' in current
     assert '  when built steel\n  upgrade @-24,59 ' in current
     assert '  when done bank\n  wire @-50,51 ' in current
     assert '  when built westDig and free inserter >= 1\n  clearDrillArm: decon ' in current

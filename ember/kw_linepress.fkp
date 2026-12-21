@@ -3,8 +3,8 @@ inst copper module origin -59,8 rot 0 box 0,0,0,1
 inst copper/tap literal origin -59,8 rot 0
 inst iron module origin -75,53 rot 0 box 0,-4,1,0
 inst iron/jump literal origin -75,53 rot 0
-inst steel module origin -43,44 rot 0 box 0,-1,0,0
-inst steel/tap literal origin -43,44 rot 0
+inst steel module origin -40,44 rot 0 box -3,-1,0,0
+inst steel/tap literal origin -40,44 rot 0
 inst wireHand literal origin -69,37 rot 0
 e copper/tap/1 inserter -59,8
 e copper/tap/2 transport-belt -59,9 W
@@ -13,6 +13,9 @@ e iron/jump/2 transport-belt -75,51 E
 e iron/jump/3 transport-belt -74,51
 e iron/jump/4 transport-belt -74,50
 e iron/jump/5 transport-belt -74,49 W
-e steel/tap/1 inserter -43,44 S
-e steel/tap/2 transport-belt -43,43 W
+e steel/tap/1 inserter -40,44 S
+e steel/tap/2 transport-belt -40,43 W
+e steel/tap/3 transport-belt -41,43 W
+e steel/tap/4 transport-belt -42,43 W
+e steel/tap/5 transport-belt -43,43 W
 e wireHand/1 inserter -69,37
