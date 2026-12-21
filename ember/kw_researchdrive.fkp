@@ -1,0 +1,50 @@
+fkp 3 kw_researchdrive
+inst motor module origin -29,36 rot 0 box -15,-17,1,8
+inst motor/lift literal origin -29,36 rot 0
+e motor/lift/1 transport-belt -29,44
+e motor/lift/2 transport-belt -29,43
+e motor/lift/3 transport-belt -29,42
+e motor/lift/4 transport-belt -29,41
+e motor/lift/5 transport-belt -29,40
+e motor/lift/6 transport-belt -29,39
+e motor/lift/7 transport-belt -29,38 W
+e motor/lift/8 long-handed-inserter -29,36 S
+e motor/lift/9 small-electric-pole -28,35
+e motor/lift/10 transport-belt -29,34
+e motor/lift/11 transport-belt -29,33
+e motor/lift/12 transport-belt -29,32
+e motor/lift/13 transport-belt -29,31
+e motor/lift/14 transport-belt -29,30
+e motor/lift/15 transport-belt -29,29
+e motor/lift/16 transport-belt -29,28
+e motor/lift/17 transport-belt -29,27
+e motor/lift/18 transport-belt -29,26
+e motor/lift/19 transport-belt -29,25
+e motor/lift/20 transport-belt -29,24
+e motor/lift/21 transport-belt -29,23
+e motor/lift/22 transport-belt -29,22 W
+e motor/lift/23 transport-belt -30,22 W
+e motor/lift/24 transport-belt -31,22 W
+e motor/lift/25 transport-belt -32,22 W
+e motor/lift/26 transport-belt -33,22 W
+e motor/lift/27 transport-belt -34,22 W
+e motor/lift/28 transport-belt -35,22 W
+e motor/lift/29 transport-belt -36,22 W
+e motor/lift/30 transport-belt -37,22 W
+e motor/lift/31 transport-belt -38,22 W
+e motor/lift/32 transport-belt -39,22 W
+e motor/lift/33 transport-belt -40,22 W
+e motor/lift/34 transport-belt -41,22 W
+e motor/lift/35 transport-belt -42,22 W
+e motor/lift/36 transport-belt -43,22 W
+e motor/lift/37 transport-belt -44,22
+e motor/lift/38 transport-belt -44,21
+e motor/lift/39 transport-belt -44,20
+e motor/lift/40 transport-belt -44,19 E
+e motor/lift/41 transport-belt -43,19 E
+e motor/lift/42 transport-belt -42,19 E
+e motor/lift/43 transport-belt -41,19 E
+e motor/lift/44 transport-belt -40,19 E
+e motor/lift/45 transport-belt -39,19 E
+e motor/lift/46 transport-belt -38,19 E
+e motor/lift/47 transport-belt -37,19 E

@@ -14,9 +14,9 @@ from fk.geom.transform import Node
 from fk.layout.record import Layout, InstRec, WireRec
 
 ZONES={
-    'works': 'bridge coal lead reach feed mill shopGrid steelrow cuMill south shop shopPort coalPit',
+    'works': 'bridge coal lead reach feed mill shopGrid steelrow cuMill south shop shopPort busPort coalPit',
     'eastIron': 'entry spur east1 east2 east3 oreReach eastOre oreline balanced',
-    'service': 'busPort minePort steelPort shore halfway wellPorts bluePort',
+    'service': 'minePort steelPort shore halfway wellPorts bluePort',
     'copper': 'n1 n2 n3 northpit',
     'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
@@ -139,6 +139,8 @@ def compile_zones(save=False):
     assert all(signature(packs['plantUtilities'],k)==signature(early,k) for k in moved)
     count['works']-=len(moved)
     count['utilities']+=len(moved)
+    from kw_swarmdrive import advance
+    advance(packs,count)
     links=defaultdict(list)
     external=[]
     for line in ties:
@@ -176,6 +178,20 @@ WAVES = [
 BEGIN='# Begin district orders'
 END='# End district orders'
 
+@lru_cache(None)
+def ordered_sites():
+    """Actual order by site, including partial transfers between districts."""
+    section=Path('kilnway-open.plan').read_text().split(BEGIN)[1].split(END)[0]
+    orders={}
+    for label,stem,i,j in re.findall(r'^  (\w+): paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',section,re.M):
+        stamp=layout(stem)
+        for entity in stamp.entities.values():
+            x,y=stamp.xy(entity)
+            key=(x+int(i),y+int(j),entity.name)
+            assert key not in orders,key
+            orders[key]=label
+    return orders
+
 def release(compiled):
     stamps,packs,which,external,_=compiled
     remaining=list(dict.fromkeys(which.values()))
@@ -211,7 +227,7 @@ def release(compiled):
     return '\n'.join([BEGIN]+[line for lines in parts for line in lines+[']']]+[END])
 
 def check_early_power(plan):
-    """Power both workshop ports and the future bus port from the initial stamps."""
+    """Power both workshop ports and the bus port from the initial stamps."""
     from math import dist
     import json
     graph=defaultdict(set)
@@ -237,10 +253,10 @@ def check_early_power(plan):
             tie(a,b)
     live={(42,44)}
     while (more:=live.union(*(graph[p] for p in live)))!=live:live=more
-    assert relays.keys()=={(98,40),(88,97)}
-    service=layout('kw_district_service')
-    future=next(e for e in service.entities.values() if e.name=='roboport' and service.xy(e)==(127,88))
-    relays[127,88]=service.cells(cat,future)
+    assert relays.keys()=={(98,40),(88,97),(127,88)}
+    # Each port is in logistics range of its predecessor when it comes up.
+    for a,b in [((98,40),(127,88)),((127,88),(88,97))]:
+        assert max(abs(a[0]-b[0]),abs(a[1]-b[1]))<=50
     for q,tiles in relays.items():
         assert any(max(abs(x-i),abs(y-j))<=2 for x,y in tiles for i,j in live),q
     span=layout('kw_armspan')
@@ -311,6 +327,14 @@ def verify():
         return
     check_priority()
     check_early_power(current)
+    # Do not let a missing long arm hold the iron or port workshops.
+    for gate,tag in [('at 95m\n  when done westRelay','westRow'),
+                     ('when done westRow and done westBins','relaySteel'),
+                     ('at 93m\n  when done robotBoards and done foundryArms','portWorks')]:
+        assert f'  {gate}\n  {tag}: paste ' in current,tag
+    assert '  when built steel\n  upgrade @-24,59 ' in current
+    assert '  when done bank\n  wire @-50,51 ' in current
+    assert '  when built westDig and free inserter >= 1\n  clearDrillArm: decon ' in current
     assert block in current, 'Regenerate the district orders with --orders'
     for block in blocks:
         source=source.replace(block,'',1)

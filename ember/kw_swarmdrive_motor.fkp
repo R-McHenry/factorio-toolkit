@@ -1,0 +1,6 @@
+fkp 3 kw_swarmdrive_motor
+inst extra module origin -27,-15 rot 0 box -1,-2,1,1
+inst extra/motor literal origin -27,-15 rot 1
+inst extra/pickup literal origin -27,-15 rot 0
+e extra/motor/1 assembling-machine-2 -27,-15 E recipe=electric-engine-unit
+e extra/pickup/1 inserter -26,-17 S

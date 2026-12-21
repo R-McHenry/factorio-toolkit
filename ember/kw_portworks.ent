@@ -17,3 +17,4 @@ inserter 2,1 E
 small-electric-pole -1,2
 small-electric-pole 4,2
 inserter 1,7 S
+inserter -3,2 S use_filters=true filters='[{"index":1,"name":"steel-plate"}]'

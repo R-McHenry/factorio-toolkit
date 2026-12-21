@@ -1,0 +1,6 @@
+# Feed the spare input of the hatchery's priority splitter from the west shop.
+[
+  when done hatchJoin
+  driveRelay: paste kw_swarmdrive_relay.fkp @0,0 ghosts strict
+  wire @-32,13 small-electric-pole @-35,9 small-electric-pole copper
+]

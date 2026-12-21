@@ -21,3 +21,4 @@ e press/cell/16 inserter -14,54 E
 e press/cell/17 small-electric-pole -17,55
 e press/cell/18 small-electric-pole -12,55
 e press/cell/19 inserter -15,60 S
+e press/cell/20 inserter -19,55 S filters='[{"index":1,"name":"steel-plate"}]' use_filters=true

@@ -10,14 +10,16 @@ from collections import Counter
 import json,re
 from fk.api import read_layout,read_reading
 from kw_window import record
-from kw_districts import ZONES,furnace_readings
+from kw_districts import ZONES,furnace_readings,ordered_sites
 
 def sites():
     base=read_reading('history90_layout.json').layout
     old={(*base.xy(e),e.name) for e in base.entities.values()}
     zones={t:k for k,v in ZONES.items() for t in v.split()}
+    orders=ordered_sites()
+    zones.update({'plant'+z[0].upper()+z[1:]:z for z in ZONES})
     zones.update(dict.fromkeys(('isotopes','cellshop','reactorTools','lakeside','lakePaving'),'nuclear'))
-    zones['flightStores']='flight'
+    zones['flightStores']=zones['deckShop']='flight'
     plan=Path('kilnway.plan').read_text()
     result={}
     for tag,stem,i,j,end in re.findall(r'^  (\w+): paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)$',plan,re.M):
@@ -27,7 +29,7 @@ def sites():
             x,y=layout.xy(e)
             q=(int(i)+x,int(j)+y,e.name)
             if q in old:continue
-            result[q]=zones.get(tag,'defence' if tag.startswith(('rim','line','inland')) or e.name=='land-mine' else 'other')
+            result[q]=zones.get(orders.get(q,tag),'defence' if tag.startswith(('rim','line','inland')) or e.name=='land-mine' else 'other')
     return result
 
 def check(stem,site,report=True,end=None):
@@ -38,6 +40,7 @@ def check(stem,site,report=True,end=None):
     finished=set()
     recipes={}
     issues=Counter()
+    failures=Counter()
     first=last=None
     for line in record(stem,'.jsonl').open('rb'):
         if not any(k in line for k in (b'"interval"',b'"action"',b'"view"')):continue
@@ -51,6 +54,9 @@ def check(stem,site,report=True,end=None):
             c=r.get('changed') or {}
             words=r.get('words','')
             if 'on platform' in words:continue
+            for issue in c.get('findings',[]):
+                if not issue.get('warning') and not words.startswith(('paste ','wire ')):
+                    failures[issue['code'],words]+=1
             if words.startswith(('paste ','wire ')):
                 issues.update(f['code'] for f in c.get('findings',[]))
             if not words.startswith('paste '):continue
@@ -80,6 +86,10 @@ def check(stem,site,report=True,end=None):
     print('  New sites submitted / accepted / confirmed by this time',len(sent & site.keys()),len(approved),len(confirmed))
     print('  Net buildings',sum(last['stands'].values())-sum(first['stands'].values()),
           '  Outstanding ghosts',sum(last['ghosts'].values()),'  Paste/wire findings',dict(issues))
+    if failures:
+        print('  Other rejected actions',sum(failures.values()))
+        for (code,action),count in failures.most_common(8):
+            print(f'    {count} × {code}  {action}')
     print('  Latest science recipe observations',dict(Counter(recipes.values())))
     print('  District             planned    accepted   confirmed')
     groups=[Counter(site[q] for q in keys) for keys in (site,approved,confirmed)]

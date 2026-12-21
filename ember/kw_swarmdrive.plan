@@ -1,0 +1,29 @@
+# Add three frame-line presses and a second cell plant on the original headers.
+# Clear the blocked eastern electric motor before the permanent bin arrives.
+on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
+[
+  when done chargeTools and ((made chemical-plant >= 8 and made roboport >= 3) or time >= 116m)
+  driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict
+]
+[
+  when (made roboport >= 3 and made assembling-machine-2 >= 31) or time >= 114m
+  driveMotor: paste kw_swarmdrive_motor.fkp @0,0 ghosts strict
+  driveFrames: paste kw_swarmdrive_frames.fkp @0,0 ghosts strict
+]
+# Small loads leave the original requester in front until it has caught up.
+on driveExtra repeat 90s when built driveMotor and have engine-unit >= 2 and have electric-engine-unit < 32 and (robots construction < 800 or robots logistic < 500) do (
+  carry electronic-circuit 14 in @-27,-15 --slot 0
+  carry engine-unit 7 in @-27,-15 --slot 1
+)
+on driveUpper repeat 180s when built driveFrames and have electric-engine-unit >= 6 and have battery >= 14 and (robots construction < 800 or robots logistic < 500) do (
+  carry steel-plate 7 in @-23,-2 --slot 0
+  carry battery 14 in @-23,-2 --slot 1
+  carry electronic-circuit 21 in @-23,-2 --slot 2
+  carry electric-engine-unit 7 in @-23,-2 --slot 3
+)
+on driveLower repeat 180s when built driveFrames and have electric-engine-unit >= 13 and have battery >= 28 and (robots construction < 800 or robots logistic < 500) do (
+  carry steel-plate 7 in @-28,4 --slot 0
+  carry battery 14 in @-28,4 --slot 1
+  carry electronic-circuit 21 in @-28,4 --slot 2
+  carry electric-engine-unit 7 in @-28,4 --slot 3
+)

@@ -1,0 +1,5 @@
+long-handed-inserter 1,2 S
+long-handed-inserter -1,3 S
+pipe 2,1
+inserter -2,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":108,"first_signal":{"name":"battery","type":"item"}}'
+storage-chest -3,0 bar=3

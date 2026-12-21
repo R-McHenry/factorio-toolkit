@@ -1,0 +1,5 @@
+import FoundationPair from "kw_orbitpush_pair.fk"
+
+first = FoundationPair @(319,-36)
+second = FoundationPair @(319,-26)
+feed = Literal<file="kw_orbitpush_line.ent"> @(319,-36)

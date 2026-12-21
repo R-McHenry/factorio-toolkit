@@ -1,0 +1,8 @@
+fkp 3 kw_speedway
+inst starter module origin 13,64 rot 0 box 0,0,7,3
+inst starter/hands literal origin 13,64 rot 0
+e starter/hands/1 inserter 13,67 S
+e starter/hands/2 inserter 15,66 W
+e starter/hands/3 inserter 19,64 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":640,"first_signal":{"name":"transport-belt","type":"item"}}'
+e starter/hands/4 passive-provider-chest 20,64 bar=3
+e starter/hands/5 small-electric-pole 19,66

@@ -60,7 +60,8 @@ for w in before['wires']:
         wires.add(tuple(point(before['entities'][w[k]])[:2] for k in ('a','b')))
 
 plan = Path('kilnway.plan').read_text().replace('westforgec.fkp','kw_scholar_steel.fkp')
-for check,file in [('kw_scholar_lift.fkp','kw_scholar.plan'), ('kw_scholar_east.fkp','kw_scholar_east.plan')]:
+lift = 'kw_researchdrive.fkp' if 'kw_researchdrive.fkp' in plan else 'kw_scholar_lift.fkp'
+for check,file in [(lift,'kw_scholar.plan'), ('kw_scholar_east.fkp','kw_scholar_east.plan')]:
     if check not in plan:
         i = plan.rindex('\n)\nend ')
         plan = plan[:i] + '\n' + Path(file).read_text() + plan[i:]

@@ -1,0 +1,6 @@
+# Take copper and steel off the east trunks for four more foundation presses.
+[
+  when research rocket-silo and done plantBulk and done plantAdvanced and done plantHeavy
+  deckShop: paste kw_orbitpush.fkp @0,0 ghosts strict
+  wire @305,-49 small-electric-pole @309,-46 small-electric-pole copper
+]

@@ -1,0 +1,9 @@
+module LoopBattery box (-3,-1) (2,3) {
+  plant = Literal<file="kw_air12_cell.ent"> @(0,0,rot 1)
+  pickup = Literal<file="kw_swarmdrive_cell.ent"> @(0,0)
+  port iron: in iron-plate @(1,2,s)
+  port copper: in copper-plate @(-1,3,s)
+  port acid: in sulfuric-acid @(2,1,s)
+  port product: out battery @(-3,0,w)
+}
+cells = LoopBattery @(0,-34)

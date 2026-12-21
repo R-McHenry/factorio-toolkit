@@ -1,0 +1,8 @@
+# Second set of hands around the original paired presses.
+module Speedway box (0,0) (7,3) {
+  hands = Literal<file="kw_speedway.ent"> @(0,0)
+  port plate: in iron-plate @(0,3,s)
+  port gears: in iron-gear-wheel @(2,2,w)
+  port belts: out transport-belt @cells (7,0)
+}
+starter = Speedway @(13,64)

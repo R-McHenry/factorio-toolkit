@@ -1,0 +1,41 @@
+fkp 3 kw_pressore
+inst reserve module origin -18,82 rot 0 box -1,-1,17,9
+inst reserve/pit literal origin -18,82 rot 0
+e reserve/pit/1 electric-mining-drill -18,82 E
+e reserve/pit/2 electric-mining-drill -18,85 E
+e reserve/pit/3 small-electric-pole -16,81
+e reserve/pit/4 transport-belt -16,82 S
+e reserve/pit/5 transport-belt -16,85
+e reserve/pit/6 transport-belt -16,84
+e reserve/pit/7 transport-belt -16,83 E
+e reserve/pit/8 electric-mining-drill -16,89 S
+e reserve/pit/9 electric-mining-drill -13,88 E
+e reserve/pit/10 electric-mining-drill -8,88 E
+e reserve/pit/11 transport-belt -11,88 S
+e reserve/pit/12 transport-belt -11,89 S
+e reserve/pit/13 transport-belt -11,90 S
+e reserve/pit/14 transport-belt -6,88 S
+e reserve/pit/15 transport-belt -6,89 S
+e reserve/pit/16 transport-belt -6,90 S
+e reserve/pit/17 transport-belt -16,91 E
+e reserve/pit/18 transport-belt -15,91 E
+e reserve/pit/19 transport-belt -14,91 E
+e reserve/pit/20 transport-belt -13,91 E
+e reserve/pit/21 transport-belt -12,91 E
+e reserve/pit/22 transport-belt -11,91 E
+e reserve/pit/23 transport-belt -10,91 E
+e reserve/pit/24 transport-belt -9,91 E
+e reserve/pit/25 transport-belt -8,91 E
+e reserve/pit/26 transport-belt -7,91 E
+e reserve/pit/27 transport-belt -6,91 E
+e reserve/pit/28 transport-belt -5,91 E
+e reserve/pit/29 transport-belt -4,91 E
+e reserve/pit/30 transport-belt -3,91 E
+e reserve/pit/31 transport-belt -2,91 E
+e reserve/pit/32 transport-belt -1,91
+e reserve/pit/33 transport-belt -1,90
+e reserve/pit/34 transport-belt -1,89
+e reserve/pit/35 transport-belt -1,88
+e reserve/pit/36 transport-belt -1,87
+e reserve/pit/37 transport-belt -1,86
+e reserve/pit/38 transport-belt -1,85

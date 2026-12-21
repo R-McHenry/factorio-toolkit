@@ -65,8 +65,8 @@ from steady50_ninety
 # Full bus and outlying districts
 [
   when done plantUtilities and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 130m)
-  plantService: paste kw_district_service.fkp @0,0 ghosts strict
   minePort: paste kw_port.fkp @270,-22 ghosts strict
+  plantService: paste kw_district_service.fkp @0,0 ghosts strict
   wellPorts: paste kw_port.fkp @174,229 ghosts strict
   bluePort: paste sb_blueport.fkp @0,0 ghosts strict
   plantIndustry: paste kw_district_industry.fkp @0,0 ghosts strict
@@ -271,7 +271,11 @@ from steady50_ninety
   request @7,-1 requester-chest electronic-circuit=10 iron-plate=12 iron-gear-wheel=8
   decon 29,30,29,30
   request @-28,-2 requester-chest electronic-circuit=20
+  # Secure the steam feed before the western wall takes the remaining pipes.
+  grid: paste forge2steamb.fkp @0,0 ghosts
+  carry pipe 13 out @7,-1
   quarry: paste forge2rock.fkp @0,0 ghosts
+  millClear: decon 2,71,2,71
   decon 28,34,28,34
   decon 17,63,17,63
   decon -10,77,-10,77
@@ -302,9 +306,7 @@ from steady50_ninety
   carry electronic-circuit 24 in @24,32
   carry iron-gear-wheel 12 in @24,32
   carry iron-plate 48 in @24,32
-  grid: paste forge2steamb.fkp @0,0 ghosts
   ridge: paste sproutridge.fkp @0,0 ghosts
-  decon 2,71,2,71
   recipe @0,2 assembling-machine-1 stone-furnace
   carry stone 25 in @0,2
   decon -5,72,-5,72
@@ -313,9 +315,7 @@ from steady50_ninety
   copper: paste forge2cu.fkp @0,0 ghosts
   redOre: paste kw_infill_red.fkp @0,0 ghosts strict
   wire @-56,21 small-electric-pole @-53,19 small-electric-pole copper
-  # The first upgrades supply robot boards and drills. Send the next AM1s to the workshops.
   at 92m30s
-  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=0 wood=20 copper-cable=32
   wire @-19,-7 small-electric-pole @-15,-12 medium-electric-pole copper
   wire @-24,-7 small-electric-pole @-19,-7 small-electric-pole copper
   wire @-4,85 small-electric-pole @-5,80 medium-electric-pole copper
@@ -463,7 +463,6 @@ from steady50_ninety
 [
   when done bankWall
   at 94m30s
-  carry pipe 13 out @7,-1
   carry pipe 4 out @-16,15 --inventory crafter_input
   carry pipe 4 out @-19,15 --inventory crafter_input
   carry pipe 4 out @-22,15 --inventory crafter_input
@@ -535,13 +534,10 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 [
   at 96m
   turn @10,66 transport-belt S
-  # Release AM1s to the field as soon as the first robot-board machines stand.
-  at 95m
+  # The robot-board line can finish after the upgrade press reopens.
   when built robotBoards
-  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=0 wood=15 copper-cable=30 iron-plate=0
-  at 99m
-  # Keep the southbound belt open to both shops.
-  request @-28,-2 requester-chest electronic-circuit=0
+  request @3,-1 requester-chest iron-plate=0
+  carry iron-plate 32 out @3,-1
   at 117m
   turn @10,66 transport-belt S
   # Keep the iron supply open for splitter and underground production.
@@ -584,7 +580,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   disconnectLabs: decon 24,56,24,56
   when built disconnectLabs
   tunnelRecipe: recipe @22,56 assembling-machine-1 underground-belt
-  carry iron-plate 70 in @22,56
+  carry iron-plate 100 in @22,56
   carry transport-belt 35 in @22,56
   # Clear the splitter output and restore iron to the bottom furnaces.
   at 92m35s
@@ -617,15 +613,17 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   upgrade @-22,59 stone-furnace steel-furnace
   upgrade @-20,59 stone-furnace steel-furnace
   upgrade @-18,59 stone-furnace steel-furnace
-  upgrade @-24,59 stone-furnace steel-furnace
   upgrade @1,66 stone-furnace steel-furnace
   upgrade @3,66 stone-furnace steel-furnace
   upgrade @5,66 stone-furnace steel-furnace
   upgrade @7,66 stone-furnace steel-furnace
+  when built steel
+  upgrade @-24,59 stone-furnace steel-furnace
 ]
 [
   at 103m30s
   stockiron: paste kw_ironbin.fkp @0,0 ghosts
+  when done bank
   wire @-50,51 small-electric-pole @-47,51 small-electric-pole copper
 ]
 [
@@ -713,6 +711,8 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   carry iron-gear-wheel 45 in @0,2
   carry advanced-circuit 45 in @0,2
   carry steel-plate 45 in @0,2
+  at 99m
+  request @-28,-2 requester-chest electronic-circuit=0
   at 99m10s
   hatchDesk: decon -28,-2,-28,-2
   at +35s
@@ -740,7 +740,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   request @3,-1 requester-chest assembling-machine-1=0 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
   carry electronic-circuit 30 in @24,32
   carry iron-plate 40 in @0,6
-  when (built portWorks and built gray and built foundryFast) or ghosts assembling-machine-1 <= 3 or time >= 109m
+  when (built machineFeed and built portWorks and built gray and built foundryFast) or ghosts assembling-machine-1 <= 2 or made assembling-machine-1 >= 111 or time >= 116m
   request @3,-1 requester-chest assembling-machine-1=1 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
 ]
 
@@ -825,8 +825,8 @@ on fastGreen repeat 60s when built foundryFast and have fast-inserter < 18 and h
   request @-19,1 requester-chest battery=16 steel-plate=8 electric-engine-unit=8 electronic-circuit=36
 ]
 # Ship both products while the starter's two output bins and arms are under construction.
-on tunnelPickup repeat 20s when time < 120m and done tunnelRecipe and (time >= 96m or have underground-belt < 4) and finished @22,56 >= 1 and ghosts underground-belt >= 2 do carry underground-belt 6 out @22,56
-on splitPickup repeat 30s when time < 120m and done splitRecipe and finished @22,53 >= 1 and free splitter < 6 do carry splitter 2 out @22,53
+on tunnelPickup repeat 20s when done tunnelRecipe and (time >= 96m or have underground-belt < 4) and finished @22,56 >= 1 and (ghosts underground-belt >= 2 or free underground-belt < 4) do carry underground-belt 6 out @22,56
+on splitPickup repeat 30s when done splitRecipe and finished @22,53 >= 1 and free splitter < 6 do carry splitter 2 out @22,53
 # Take copper from the three reserves at the drill field. Keep the west belt
 # supplying circuits while both wire presses draw from buffered plates.
 [
@@ -1060,10 +1060,6 @@ on crossBoards repeat 120s when time >= 130m and have electronic-circuit >= 40 a
   game --file sb_flow.lua
   at 110m
   game --file deltastats.lua
-  # Six drills serve robot orders. A seventh feeds the northbound coal belt.
-  quarrySeven: paste kw_stores_coal.fkp @0,0 ghosts strict
-  wire @54,44 small-electric-pole @54,47 small-electric-pole copper
-  wire @54,47 small-electric-pole @54,52 small-electric-pole copper
   at 120m
   game --file deltastats.lua
   carry iron-plate 24 in @24,-27
@@ -1077,13 +1073,14 @@ on crossBoards repeat 120s when time >= 130m and have electronic-circuit >= 40 a
   at +50s
   northSplit: paste kw_cuscale_split.fkp @0,0 ghosts strict
 ]
-# Raise the original input limit to the output limit.
+# Leave the working drill pickup in place while the west mine builds.
 [
   at 94m
   # Share the iron lane at the science crossing with the two starter presses.
   pressFeed: paste kw_amspur.fkp @0,0 ghosts strict
-  decon 27,30,27,30
-  at +30s
+  when built westDig and free inserter >= 1
+  clearDrillArm: decon 27,30,27,30
+  when built clearDrillArm
   drillGate: paste kw_drill.fkp @0,0 ghosts strict
 ]
 
@@ -1354,7 +1351,6 @@ on recoverPipe repeat 15s when done pipePress and finished @-34,-23 >= 1 and gho
   at 124m50s
   # Supply excess gears and circuits to the network close to the eastern builds.
   busStock: paste kw_bus_stock.fkp @0,0 ghosts strict
-  carry copper-plate 90 in @124,73
   carry copper-plate 82 in @102,66
   game --file sb_flow.lua
   game --file sb_watch.lua
@@ -1364,19 +1360,9 @@ on recoverPipe repeat 15s when done pipePress and finished @-34,-23 >= 1 and gho
   pitCover: paste kw_eastguard.fkp @0,0 ghosts strict
   carry firearm-magazine 20 in @61,-23
   carry firearm-magazine 20 in @66,-23
-  # The first iron taps run flat out. Start the second chip line with
-  # plate from the west while the eastern mine and long ore belt finish.
-  carry iron-plate 96 in @124,77
+  # Export surplus western iron while the eastern mine and belt finish.
   carry iron-plate 88 out @-46,53
   carry iron-plate 84 out @-48,53
-  carry iron-plate 42 in @136,72
-  carry iron-plate 42 in @136,75
-  carry iron-plate 30 in @136,79
-  carry iron-plate 30 in @136,88
-  carry iron-plate 20 in @136,85
-  carry iron-plate 18 in @136,82
-  carry electronic-circuit 12 in @136,88
-  carry electronic-circuit 10 in @136,92
   carry iron-plate 28 in @95,81
   at 125m55s
   game --file sb_flow.lua
@@ -1403,11 +1389,8 @@ on recoverPipe repeat 15s when done pipePress and finished @-34,-23 >= 1 and gho
   when have splitter >= 2 and have transport-belt >= 2
   decon 97,60,97,60
   decon 100,60,100,60
-  carry iron-plate 94 in @124,77
   carry iron-plate 76 in @8,-4
   carry iron-plate 24 in @95,81
-  carry iron-plate 26 in @136,88
-  carry electronic-circuit 8 in @118,83
   at +50s
   ironShare: paste kw_share.fkp @0,0 ghosts strict
   game --file kw_mall_watch.lua
@@ -1444,13 +1427,14 @@ on recoverPipe repeat 15s when done pipePress and finished @-34,-23 >= 1 and gho
 ]
 # The plant beside the western mills gets gears and steel locally.
 # The belted press takes red circuits by robot. The original press supplies four ports.
+on portIron repeat 75s when time >= 104m and made roboport < 10 and have iron-plate >= 150 do carry iron-plate 75 in @0,-4
 [
   at 93m
-  when built robotBoards and built foundryArms
+  when done robotBoards and done foundryArms
   portWorks: paste kw_portworks.fkp @0,0 ghosts strict
   wire @-17,55 small-electric-pole @-17,57 small-electric-pole copper
   when built portWorks
-  request @-19,53 requester-chest advanced-circuit=45
+  request @-19,53 requester-chest advanced-circuit=45 steel-plate=24
   when have fast-inserter >= 1
   upgrade @-14,60 inserter fast-inserter
 ]
@@ -1727,20 +1711,12 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
   carry iron-plate 80 out @7,66
   carry iron-plate 36 in @12,31
   carry iron-plate 36 in @-8,40
-  # The western iron and northern copper buffers cover the first shop cycles
-  # while the feeder belts fill. Supply the local component makers first.
+  # Make spare materials available for the first shop cycles.
   carry iron-plate 32 out @-42,53
   carry iron-plate 32 out @-44,53
   carry copper-plate 60 out @-64,10
   carry steel-plate 15 out @-22,72
   carry inserter 7 out @7,-1
-  carry copper-plate 48 in @124,73
-  carry iron-plate 16 in @124,77
-  carry iron-plate 12 in @136,72
-  carry iron-plate 12 in @136,75
-  carry iron-plate 8 in @136,79
-  carry iron-plate 8 in @136,85
-  carry steel-plate 6 in @136,92
   game --file kw_mall_watch.lua
   # Pass a share of the belt press iron to both bus workshops.
   turn @24,55 long-handed-inserter N
@@ -1755,17 +1731,43 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
   game --file kw_range.lua
   read -80,-80,371,200
 ]
+# Send one starter kit when the main workshop has a place to receive it.
+[
+  when done shop
+  carry copper-plate 65 in @124,73 --slot 0
+  carry iron-plate 42 in @124,77 --slot 0
+  carry iron-plate 32 in @136,72 --slot 0
+  carry iron-plate 32 in @136,75 --slot 0
+  carry iron-plate 12 in @136,79 --slot 0
+  carry iron-gear-wheel 12 in @136,79 --slot 1
+  carry iron-plate 20 in @136,82 --slot 0
+  carry iron-gear-wheel 12 in @136,82 --slot 1
+  carry electronic-circuit 6 in @136,82 --slot 2
+  carry iron-plate 12 in @136,85 --slot 0
+  carry iron-gear-wheel 12 in @136,85 --slot 1
+  carry electronic-circuit 12 in @136,85 --slot 2
+  carry iron-plate 36 in @136,88 --slot 0
+  carry iron-gear-wheel 20 in @136,88 --slot 1
+  carry electronic-circuit 12 in @136,88 --slot 2
+  carry steel-plate 6 in @136,92 --slot 0
+  carry iron-gear-wheel 10 in @136,92 --slot 1
+  carry electronic-circuit 6 in @136,92 --slot 2
+  carry iron-gear-wheel 24 in @118,83 --slot 0
+  carry electronic-circuit 12 in @118,83 --slot 1
+  carry transport-belt 8 in @118,83 --slot 2
+  carry iron-plate 10 in @118,87 --slot 0
+  carry electronic-circuit 10 in @118,87 --slot 1
+  carry transport-belt 8 in @118,87 --slot 2
+  carry iron-plate 20 in @118,91 --slot 0
+  carry transport-belt 10 in @118,91 --slot 1
+]
 # Route spare iron through the crossing makers and on to the bus.
 [
   at 119m01s
   carry iron-plate 64 out @-44,53
   carry iron-plate 48 out @-42,53
-  carry iron-gear-wheel 12 in @136,79
-  carry iron-gear-wheel 12 in @136,85
-  carry iron-gear-wheel 12 in @95,77
-  carry iron-gear-wheel 12 in @95,73
-  carry iron-gear-wheel 20 in @136,88
-  carry iron-gear-wheel 10 in @136,92
+  carry iron-gear-wheel 12 in @95,77 --slot 1
+  carry iron-gear-wheel 12 in @95,73 --slot 1
   request @7,-1 requester-chest iron-plate=0 copper-cable=32 copper-plate=15 inserter=0
   when built study
   game --file deltastats.lua
@@ -1774,18 +1776,6 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
   carry steel-plate 15 out @-22,72
   game --file kw_mall_watch.lua
   at 122m
-  carry transport-belt 8 in @118,83
-  carry transport-belt 8 in @118,87
-  carry transport-belt 10 in @118,91
-  carry iron-plate 20 in @118,91
-  carry iron-plate 10 in @118,87
-  carry iron-plate 12 in @136,82
-  carry iron-plate 18 in @136,88
-  carry iron-gear-wheel 24 in @118,83
-  carry electronic-circuit 12 in @118,83
-  carry electronic-circuit 10 in @118,87
-  carry electronic-circuit 8 in @136,92
-  carry iron-gear-wheel 12 in @136,82
   game --file kw_mall_watch.lua
   at 123m20s
   turn @24,55 long-handed-inserter E
@@ -2112,6 +2102,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   # The first two rows keep their old red feed. This second bank
   # supplies network stock and lets the blue packs draw more freely.
   at 103m
+  when (built machineFeed and built gray) or time >= 117m
   portChips: paste kw_redpower_bank.fkp @0,0 ghosts strict
   wire @37,-29 small-electric-pole @40,-29 small-electric-pole copper
   wire @36,-19 small-electric-pole @40,-21 small-electric-pole copper
@@ -2140,7 +2131,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   carry iron-plate 72 in @58,-27
 ]
 [
-  when made steel-furnace >= 16
+  when made steel-furnace >= 32
   upgrade @-70,5 stone-furnace steel-furnace
   upgrade @-70,10 stone-furnace steel-furnace
   upgrade @-68,5 stone-furnace steel-furnace
@@ -2152,7 +2143,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
 ]
 [
   at 108m
-  when done portChips and have fast-inserter >= 2
+  when built portChips and have fast-inserter >= 2
   upgrade @43,-27 inserter fast-inserter
   upgrade @54,-27 inserter fast-inserter
 ]
@@ -2229,6 +2220,12 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   at 130m
   carry iron-plate 80 out @-46,53
   carry iron-plate 72 in @24,32
+]
+# Take copper and steel off the east trunks for four more foundation presses.
+[
+  when research rocket-silo and done plantBulk and done plantAdvanced and done plantHeavy
+  deckShop: paste kw_orbitpush.fkp @0,0 ghosts strict
+  wire @305,-49 small-electric-pole @309,-46 small-electric-pole copper
 ]
 # Launch services. Existing rows and relays provide power and construction.
 
@@ -2367,9 +2364,10 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   carry coal 20 in @-24,59 --inventory fuel
 ]
 [
-  at 110m
-  when done bank
-  steelLift: paste kw_scholar_lift.fkp @0,0 ghosts strict
+  # Share the paired bank with the engines after the first western ports.
+  when done bank and (made roboport >= 2 or time >= 108m)
+  steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
+  wire @-28,30 medium-electric-pole @-28,35 small-electric-pole copper
   when done steelLift and made assembling-machine-2 >= 26
   westMotors: paste kw_scholar_motors.fkp @0,0 ghosts strict
   wire @-32,13 small-electric-pole @-38,13 small-electric-pole copper
@@ -2388,38 +2386,23 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done study
   wire @16,30 small-electric-pole @14,31 small-electric-pole copper
 ]
-# Upgrade the standing pairs only after the first 60 furnaces are made.
+# Place both halves of all eight steel pairs once the first two ports have shipped.
 [
-  when built bank and made steel-furnace >= 60
-  when have steel-furnace >= 2
+  when built bank and made roboport >= 2
   upgrade @-40,53 stone-furnace steel-furnace
   upgrade @-40,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-42,53 stone-furnace steel-furnace
   upgrade @-42,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-44,53 stone-furnace steel-furnace
   upgrade @-44,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-46,53 stone-furnace steel-furnace
   upgrade @-46,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-48,53 stone-furnace steel-furnace
   upgrade @-48,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-38,53 stone-furnace steel-furnace
   upgrade @-38,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-36,53 stone-furnace steel-furnace
   upgrade @-36,48 stone-furnace steel-furnace
-  at +15s
-  when have steel-furnace >= 2
   upgrade @-34,53 stone-furnace steel-furnace
   upgrade @-34,48 stone-furnace steel-furnace
 ]
@@ -2455,7 +2438,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 [
   at 95m
-  when done westRelay and built robotBoards and built foundryArms
+  when done westRelay
   westRow: paste kw_westmill_bank.fkp @0,0 ghosts strict
   wire @-76,56 small-electric-pole @-78,56 small-electric-pole copper
 ]
@@ -2957,9 +2940,46 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
   wire @97,82 small-electric-pole @103,81 small-electric-pole copper
   wire @123,82 small-electric-pole @127,85 small-electric-pole copper
 ]
+# Recover backed-up iron only while construction needs plate. Keep each steel pair supplied.
+on pairStock34 repeat 90s when done bank and time < 145m and finished @-34,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-34,53
+on pairStock36 repeat 90s when done bank and time < 145m and finished @-36,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-36,53
+on pairStock38 repeat 90s when done bank and time < 145m and finished @-38,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-38,53
+on pairStock40 repeat 90s when done bank and time < 145m and finished @-40,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-40,53
+on pairStock42 repeat 90s when done bank and time < 145m and finished @-42,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-42,53
+on pairStock44 repeat 90s when done bank and time < 145m and finished @-44,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-44,53
+on pairStock46 repeat 90s when done bank and time < 145m and finished @-46,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-46,53
+on pairStock48 repeat 90s when done bank and time < 145m and finished @-48,53 >= 60 and have iron-plate < 80 do carry iron-plate 50 out @-48,53
+# Double the hands on the existing gear and belt presses while west iron is building.
+[
+  at 91m55s
+  speedway: paste kw_speedway.fkp @0,0 ghosts strict
+  wire @15,65 medium-electric-pole @19,66 small-electric-pole copper
+  when built robotBoards and research automation-2
+  upgrade @13,65 assembling-machine-1 assembling-machine-2
+  upgrade @17,65 assembling-machine-1 assembling-machine-2
+]
+[
+  # Give the presses two upgrades, then release basic machines for the new workshops.
+  when made assembling-machine-2 >= 29 or time >= 97m
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=0 wood=20 copper-cable=32
+]
+# Feed both belt-press rows from eleven drills on the starter patch.
+[
+  at 93m30s
+  pressOre: paste kw_pressore.fkp @0,0 ghosts strict
+  wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
+]
+# Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
+[
+  when built beltMill and free underground-belt >= 2
+  pressNorth: decon -1,68,-1,68
+  pressSouth: decon -1,70,-1,70
+  when built pressNorth and built pressSouth
+  pressCross: paste kw_pressore_cross.fkp @0,0 ghosts strict
+]
 # Second local ore feed for the starter construction presses.
 [
-  at 94m40s
+  when built millClear
   beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
   when built beltMill and research fast-inserter
@@ -3007,6 +3027,14 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
   when built poleFeed
   request @3,-1 requester-chest copper-cable=0
 ]
+# Reserve the first batch of drills for west iron.
+[
+  at 105m
+  # Six drills serve robot orders. A seventh feeds the northbound coal belt.
+  quarrySeven: paste kw_stores_coal.fkp @0,0 ghosts strict
+  wire @54,44 small-electric-pole @54,47 small-electric-pole copper
+  wire @54,47 small-electric-pole @54,52 small-electric-pole copper
+]
 # Feed pit coal into the mixed belt before the western arm starts drawing.
 [
   at 93m
@@ -3034,11 +3062,21 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
   wire @-63,8 small-electric-pole @-61,8 small-electric-pole copper
   wire @-78,49 small-electric-pole @-76,48 small-electric-pole copper
 ]
-# Start on yellow arms. Speed up the machines after both workshops have their hands.
+# West iron can start feeding both presses before their local boards and cable are built.
 [
-  when built westBelts and built westTunnels and built relaySteel and have fast-inserter >= 9
+  at 112m
+  when done machineFeed
+  carry electronic-circuit 48 in @-74,46
+  carry electronic-circuit 27 in @-70,46
+]
+# Two yellow hands feed only five steel furnaces. Fill the row as soon as it stands.
+[
+  when built relaySteel and research fast-inserter
   upgrade @-75,61 inserter fast-inserter
   upgrade @-74,61 inserter fast-inserter
+]
+[
+  when built westBelts and built westTunnels and built relaySteel and have fast-inserter >= 7
   upgrade @-65,61 inserter fast-inserter
   upgrade @-67,67 inserter fast-inserter
   upgrade @-72,63 inserter fast-inserter
@@ -3164,5 +3202,42 @@ on polePickup repeat 20s when time < 104m and finished @4,-4 >= 1 and have small
   when built copperBinOff
   copperPass: paste braidbin.fkp @-30,43 ghosts strict
 ]
+# Feed the spare input of the hatchery's priority splitter from the west shop.
+[
+  when done hatchJoin
+  driveRelay: paste kw_swarmdrive_relay.fkp @0,0 ghosts strict
+  wire @-32,13 small-electric-pole @-35,9 small-electric-pole copper
+]
+# Keep the original finisher busy during gaps in the belt of green circuits.
+on keepBuilders repeat 90s when time >= 97m and robots construction < 800 and have electronic-circuit >= 12 and flow construction-robot < 0.05/s do carry electronic-circuit 12 in @-28,-5 --slot 0
+# Add three frame-line presses and a second cell plant on the original headers.
+# Clear the blocked eastern electric motor before the permanent bin arrives.
+on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
+[
+  when done chargeTools and ((made chemical-plant >= 8 and made roboport >= 3) or time >= 116m)
+  driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict
+]
+[
+  when (made roboport >= 3 and made assembling-machine-2 >= 31) or time >= 114m
+  driveMotor: paste kw_swarmdrive_motor.fkp @0,0 ghosts strict
+  driveFrames: paste kw_swarmdrive_frames.fkp @0,0 ghosts strict
+]
+# Small loads leave the original requester in front until it has caught up.
+on driveExtra repeat 90s when built driveMotor and have engine-unit >= 2 and have electric-engine-unit < 32 and (robots construction < 800 or robots logistic < 500) do (
+  carry electronic-circuit 14 in @-27,-15 --slot 0
+  carry engine-unit 7 in @-27,-15 --slot 1
+)
+on driveUpper repeat 180s when built driveFrames and have electric-engine-unit >= 6 and have battery >= 14 and (robots construction < 800 or robots logistic < 500) do (
+  carry steel-plate 7 in @-23,-2 --slot 0
+  carry battery 14 in @-23,-2 --slot 1
+  carry electronic-circuit 21 in @-23,-2 --slot 2
+  carry electric-engine-unit 7 in @-23,-2 --slot 3
+)
+on driveLower repeat 180s when built driveFrames and have electric-engine-unit >= 13 and have battery >= 28 and (robots construction < 800 or robots logistic < 500) do (
+  carry steel-plate 7 in @-28,4 --slot 0
+  carry battery 14 in @-28,4 --slot 1
+  carry electronic-circuit 21 in @-28,4 --slot 2
+  carry electric-engine-unit 7 in @-28,4 --slot 3
+)
 )
 end 240m

@@ -882,8 +882,6 @@ e batteryLine/parts/1 pipe-to-ground -19,-16 S
 e batteryLine/parts/2 pipe-to-ground -19,-25
 e batteryLine/parts/3 pipe-to-ground -19,-26 S
 e batteryLine/parts/4 pipe-to-ground -19,-30
-e batteryLine/parts/5 pipe-to-ground 2,-23 S
-e batteryLine/parts/6 pipe-to-ground 2,-31
 e batteryLine/parts/7 pipe -19,-31
 e batteryLine/parts/8 pipe-to-ground -18,-31 W
 e batteryLine/parts/9 pipe-to-ground -8,-31 E
@@ -926,7 +924,6 @@ e batteryLine/parts/45 pipe-to-ground 190,-31 E
 e batteryLine/parts/46 pipe-to-ground 191,-31 W
 e batteryLine/parts/47 pipe-to-ground 200,-31 E
 e batteryLine/parts/48 pipe 201,-31
-e batteryLine/parts/49 pipe 2,-32
 e batteryLine/parts/50 pipe-to-ground 3,-32 W
 e batteryLine/parts/51 pipe-to-ground 13,-32 E
 e batteryLine/parts/52 pipe-to-ground 14,-32 W

@@ -100,9 +100,9 @@ def report(series,start=None,end=None):
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
     'Western supply':'westRelay westQuarry westDig westMix westRow westBins westLink relaySteel westFuel westCoal westTunnels coalReserve westBelts',
-    'Power and robots':'prime hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
-    'Construction':'portWorks westBuffer bank beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
-    'Relay inputs':'steamIron redOre redOverflow redSpur portChips',
+    'Power and robots':'prime driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip plateBuffer copperPass pipeShop oilKit boardBridge',
+    'Construction':'portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
+    'Relay inputs':'steelLift steamIron redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
     'Reinvestment':'starter study caseShop caseFeed poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
@@ -110,7 +110,7 @@ FRONTS={
     'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
     'Explosives':'gray grayHandling studyBoost chargeTools blast blastStore charges chargeEast',
     'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
-    'Flight':'flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses midRocketSilo midStarter midLandingPad midFoundations siloStop',
+    'Flight':'deckShop flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses midRocketSilo midStarter midLandingPad midFoundations siloStop',
 }
 
 
@@ -120,6 +120,7 @@ def fronts(stem,end=None):
     offsets=furnace_readings()
     wanted=set(' '.join(FRONTS.values()).split())
     stamps={}
+    submitted={}
     readings={}
     upgrades={}
     with record(stem,'.jsonl').open(encoding='utf8') as f:
@@ -138,7 +139,9 @@ def fronts(stem,end=None):
                 # Count accepted sites only. A held paste still carries intentions.
                 delta=r.get('changed') or {}
                 pieces=delta.get('pasted') or []
-                if pieces:stamps[tag]=[(tuple(q),n) for q,n,*_ in pieces]
+                if pieces:
+                    stamps[tag]=[(tuple(q),n) for q,n,*_ in pieces]
+                    submitted.setdefault(tag,at)
             if r['row']!='view' or not r['words'].startswith('read '):continue
             box=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])
             if not box:continue
@@ -177,6 +180,16 @@ def fronts(stem,end=None):
                     else:gaps['absent or changed']+=1
                 readings[label]=(at,len(items),gaps,running,cargo,changed,missing)
     print(f'\n{stem}   Standing / ordered in the last survey covering each entire stamp')
+    # Use the archived plan for this replay. A missing row can mean the order
+    # never went out, even when the workshop that supplies it was already built.
+    source=record(stem,'.plan')
+    if source.exists():
+        planned=set(re.findall(r'^  (\w+): paste ',source.read_text(encoding='utf8'),re.M))
+        critical=('westQuarry westDig westMix westRow relaySteel portWorks machineFeed '
+                  'armWing armSpan beltMill pressOre speedway bank robotBoards foundryArms '
+                  'westBelts westTunnels steelLift').split()
+        waiting=[t for t in critical if t in planned and t not in submitted]
+        print('  Construction supply orders still to issue    '+(', '.join(waiting) or 'none'))
     for group,labels in FRONTS.items():
         for tag in labels.split():
             if tag not in readings:continue
@@ -184,7 +197,7 @@ def fronts(stem,end=None):
             detail=', '.join(f'{n} {v}' for n,v in gaps.most_common(3))
             if 0<len(missing)<=3:detail+=' at '+', '.join(f'({x},{y})' for x,y in missing)
             if changed:detail+=f'  upgraded {changed}'
-            print(f'  {group:16} {tag:17} {t/3600:6.2f}m  {count-sum(gaps.values()):4d}/{count:<4d} {detail}')
+            print(f'  {group:16} {tag:17} {t/3600:6.2f}m  {count-sum(gaps.values()):4d}/{count:<4d} ordered {submitted[tag]/3600:.2f}m  {detail}')
             if group in ('Western supply','Construction') and (running or cargo):
                 parts=[]
                 if running:parts.append('machines '+', '.join(f'{k} {v}' for k,v in running.most_common()))

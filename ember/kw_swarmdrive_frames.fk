@@ -1,0 +1,10 @@
+import Assembler from "machines.fk"
+
+module LoopFrame box (-1,-2) (1,1) {
+  frame = Assembler<entity=assembling-machine-2,recipe=flying-robot-frame> @(0,0)
+  pickup = Literal<file="kw_ignition_kit.ent"> @(0,0)
+  port feed: in @cells box (-1,-1) (1,1)
+  port product: out flying-robot-frame @(0,-2,n)
+}
+upper = LoopFrame @(-23,-2)
+lower = LoopFrame @(-28,4,rot 1)

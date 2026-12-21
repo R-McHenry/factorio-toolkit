@@ -1,0 +1,10 @@
+fkp 3 kw_swarmdrive_cell
+inst cells module origin 0,-34 rot 0 box -3,-1,2,3
+inst cells/pickup literal origin 0,-34 rot 0
+inst cells/plant literal origin 0,-34 rot 1
+e cells/pickup/1 long-handed-inserter 1,-32 S
+e cells/pickup/2 long-handed-inserter -1,-31 S
+e cells/pickup/3 pipe 2,-33
+e cells/pickup/4 inserter -2,-34 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":108,"first_signal":{"name":"battery","type":"item"}}'
+e cells/pickup/5 storage-chest -3,-34 bar=3
+e cells/plant/1 chemical-plant 0,-34 E recipe=battery

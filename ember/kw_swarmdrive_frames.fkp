@@ -1,0 +1,13 @@
+fkp 3 kw_swarmdrive_frames
+inst lower module origin -28,4 rot 1 box -1,-2,1,1
+inst lower/frame module origin -28,4 rot 1 box -1,-1,1,1
+inst lower/frame/m literal origin -28,4 rot 1
+inst lower/pickup literal origin -28,4 rot 1
+inst upper module origin -23,-2 rot 0 box -1,-2,1,1
+inst upper/frame module origin -23,-2 rot 0 box -1,-1,1,1
+inst upper/frame/m literal origin -23,-2 rot 0
+inst upper/pickup literal origin -23,-2 rot 0
+e lower/frame/m/m assembling-machine-2 -28,4 E recipe=flying-robot-frame
+e lower/pickup/1 inserter -26,4 W
+e upper/frame/m/m assembling-machine-2 -23,-2 recipe=flying-robot-frame
+e upper/pickup/1 inserter -23,-4 S

@@ -1,0 +1,13 @@
+import Assembler from "machines.fk"
+
+module FoundationPair box (-2,-4) (6,4) {
+  spool = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(4,0)
+  north = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(0,-2)
+  south = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(0,2)
+  hands = Literal<file="kw_orbitpush_pair.ent"> @(0,0)
+  port steelNorth: in steel-plate @(-2,-2,w)
+  port steelSouth: in steel-plate @(-2,2,w)
+  port copper: in copper-plate @(6,0,e)
+  port top: out space-platform-foundation @(0,-4,n)
+  port bottom: out space-platform-foundation @(0,4,s)
+}

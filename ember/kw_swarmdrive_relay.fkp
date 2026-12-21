@@ -1,0 +1,6 @@
+fkp 3 kw_swarmdrive_relay
+inst relay module origin -35,8 rot 0 box 0,-2,0,1
+inst relay/feed literal origin -35,8 rot 0
+e relay/feed/1 long-handed-inserter -35,8 S
+e relay/feed/2 transport-belt -35,6 E
+e relay/feed/3 small-electric-pole -35,9

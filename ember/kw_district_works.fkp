@@ -1,6 +1,10 @@
 fkp 3 kw_district_works
+inst batteryLine module origin 0,0 rot 0
+inst batteryLine/parts literal origin 0,0 rot 0
 inst bridge module origin 0,0 rot 0
 inst bridge/parts literal origin 0,0 rot 0
+inst busPort module origin 127,88 rot 0
+inst busPort/relay literal origin 127,88 rot 0
 inst coalPit module origin 0,0 rot 0
 inst coalPit/coal literal origin 96,94 rot 0
 inst feed module origin 0,0 rot 0
@@ -119,12 +123,16 @@ w 0 copper south/parts/44 south/parts/45
 w 0 copper south/parts/45 south/parts/46
 w 0 copper south/parts/46 south/parts/47
 w 0 copper south/parts/47 south/parts/48
+e batteryLine/parts/5 pipe-to-ground 2,-23 S
+e batteryLine/parts/6 pipe-to-ground 2,-31
+e batteryLine/parts/49 pipe 2,-32
 e bridge/parts/1 small-electric-pole 48,44
 e bridge/parts/2 small-electric-pole 54,44
 e bridge/parts/3 small-electric-pole 60,44
 e bridge/parts/4 small-electric-pole 66,44
 e bridge/parts/5 small-electric-pole 72,44
 e bridge/parts/6 small-electric-pole 78,44
+e busPort/relay/1 roboport 127,88
 e coalPit/coal/6 transport-belt 42,60 E
 e coalPit/coal/7 transport-belt 43,60 E
 e coalPit/coal/8 transport-belt 44,60 E

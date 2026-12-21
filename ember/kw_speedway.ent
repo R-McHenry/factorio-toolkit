@@ -1,0 +1,5 @@
+inserter 0,3 S
+inserter 2,2 W
+inserter 6,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":640,"first_signal":{"name":"transport-belt","type":"item"}}'
+passive-provider-chest 7,0 bar=3
+small-electric-pole 6,2

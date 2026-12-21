@@ -1,0 +1,8 @@
+module LoopMotor box (-1,-2) (1,1) {
+  motor = Literal<file="wetmotor.ent"> @(0,0,rot 1)
+  pickup = Literal<file="kw_swarmdrive_motor.ent"> @(0,0)
+  port oil: in @motor.fluid1
+  port feed: in @cells box (-1,-1) (1,1)
+  port product: out electric-engine-unit @(1,-2,n)
+}
+extra = LoopMotor @(-27,-15)
