@@ -308,7 +308,7 @@ def check_plan(plan,cat):
     for line in hardware().splitlines():
         if 'paste ' in line or line.startswith(('  wire ','  request ','  recipe ','  when research ')):
             assert line in plan,line
-    modern = 'kw_mineunlock_grey.fkp' in plan
+    modern = 'kw_mineunlock_start.fkp' in plan
     if modern:
         import kw_mineunlock as unlock
         assert not any(stem+'.fkp' in plan for stem in (GREY,HANDLING,'kw_studyboost'))

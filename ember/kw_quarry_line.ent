@@ -1,0 +1,77 @@
+electric-mining-drill 66,-16 E
+transport-belt 68,-16 S
+transport-belt 68,-15 S
+transport-belt 68,-14 S
+transport-belt 68,-13 S
+transport-belt 68,-12 S
+transport-belt 68,-11 S
+transport-belt 68,-10 S
+transport-belt 68,-9 S
+transport-belt 68,-8 S
+transport-belt 68,-7 S
+transport-belt 68,-6 S
+transport-belt 68,-5 S
+transport-belt 68,-4 S
+transport-belt 68,-3 S
+transport-belt 68,-2 S
+transport-belt 68,-1 S
+transport-belt 68,0 S
+transport-belt 68,1 S
+transport-belt 68,2 S
+inserter 63,4 W
+transport-belt 66,4 E
+transport-belt 67,4
+transport-belt 67,3 E
+transport-belt 68,3 E
+transport-belt 69,3 E
+transport-belt 70,3 E
+transport-belt 71,3 E
+transport-belt 72,3 E
+transport-belt 73,3 E
+transport-belt 74,3 E
+transport-belt 75,3 E
+transport-belt 76,3 E
+inserter 70,4
+inserter 70,7
+inserter 72,4
+inserter 72,7
+inserter 74,4
+inserter 74,7
+inserter 76,4
+inserter 76,7
+transport-belt 66,8 W
+transport-belt 67,8 W
+transport-belt 68,8 W
+transport-belt 69,8 W
+transport-belt 70,8 W
+transport-belt 71,8 W
+transport-belt 72,8 W
+transport-belt 73,8 W
+transport-belt 74,8 W
+transport-belt 75,8 W
+transport-belt 76,8 W
+storage-chest 66,0
+inserter 65,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"stone-brick","type":"item"}}'
+small-electric-pole 61,-3
+small-electric-pole 64,-8
+small-electric-pole 64,-14
+small-electric-pole 65,1
+small-electric-pole 64,5
+small-electric-pole 69,4
+small-electric-pole 73,4
+small-electric-pole 77,4
+small-electric-pole 69,7
+small-electric-pole 73,7
+small-electric-pole 77,7
+inserter 67,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone","type":"item"}}'
+transport-belt 65,8 W
+transport-belt 64,4 E
+transport-belt 64,0
+transport-belt 64,1
+transport-belt 64,2
+transport-belt 64,8
+transport-belt 64,7
+underground-belt 64,6 N ug=in
+underground-belt 64,3 N ug=out
+transport-belt 65,4 E
+transport-belt 66,3 E

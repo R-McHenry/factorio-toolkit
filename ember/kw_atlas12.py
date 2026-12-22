@@ -126,10 +126,12 @@ def scope():
 # New openings share the same views, production table and map labels.
 TIMELINE='kw_mainworks150'
 REVISED='kw_shift120'
-TRACKED=(TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118')
+TRACKED=(TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
     TIMELINE:'Quarry, west bank and bus',
     REVISED:'Original AM2 feeder and early arms',
+    'kw_presscrew124':'Direct machine collection',
+    'kw_fastarms132':'Fast inserters before steel furnaces',
     'kw_portpair118':'Early starter port orders',
     'kw_pitworks124':'Western mine first',
     'kw_westcrew136':'Western mine after scouting',
@@ -192,7 +194,7 @@ def district_progress(names,rows,sites,world):
             title='Machine and chest production'
         elif label in ('frameSteel','frameIron','enginePipe','motorQueue','motorSteelLine','steelLift','westMotors','wingBridge','hatchery','hatchJoin','hatchTip','frameLift','driveMotor','driveCell','driveFrames'):
             title='Engines and robot supply'
-        elif label in ('copperExport','siegeFeed','kilnPair','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','pitGuard'):
+        elif label in ('copperExport','siegeFeed','kilnPair','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','grayWall','brickOvens','wallFeed','pitGuard'):
             title='Mine supply and pit defence'
         elif zone=='defence' or q[2]=='land-mine':
             title='Defence and perimeter'
@@ -233,13 +235,17 @@ def supply_rows():
         series=read(run)
         first=series.get(90*3600)
         if first is None:continue
-        data={}; flow={}; construction={}
+        data={}; flow={}; construction={}; workshop={}
         for t,b in series.items():
             if t%3600 or t<=90*3600 or t>160*3600:continue
             data[t//3600]=[sum(b['robots'])]+[b['made'].get(k,0)-first['made'].get(k,0)
               for k in ('inserter','electric-mining-drill','assembling-machine-2','transport-belt',
                         'underground-belt','steel-plate','advanced-circuit','roboport','logistic-science-pack','military-science-pack')]
             m=t//3600
+            workshop[m]=[b['made'].get(k,0)-first['made'].get(k,0) for k in
+                ('assembling-machine-1','assembling-machine-2','stone-furnace','steel-furnace',
+                 'storage-chest','long-handed-inserter','fast-inserter','stone-brick',
+                 'stone-wall','grenade','military-science-pack')]
             # Count actual crafts in a common trailing window. If a minute was
             # skipped, omit the rate instead of assuming a zero or a future value.
             prev=series.get(max(90,m-5)*3600)
@@ -254,7 +260,7 @@ def supply_rows():
                  sum(b['stands'].values())-sum(first['stands'].values()),sum(b['ghosts'].values()),
                  flag('out-of-reach'),flag('no-material'),flag('no-fuel'),flag('no-power'),
                  b['stands'].get('roboport',0)]
-        table.append(dict(label=label,run=run,data=data,flow=flow,construction=construction))
+        table.append(dict(label=label,run=run,data=data,flow=flow,construction=construction,workshop=workshop))
     return table
 
 
@@ -513,7 +519,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <div class="comparison"><table><thead><tr><th>District</th><th>Planned</th><th>Accepted</th><th>Confirmed</th><th>Unissued</th><th>Confirmed share</th></tr></thead><tbody id="progressRows"></tbody></table></div></dialog>
 <dialog id="comparison"><button id="dismiss">Close</button><h2>Compare openings</h2>
 <p id="measure">Each run begins at 1h30.</p>
-<div class="metrics"><select aria-label="Compare by" id="compareMode"><option value="data">Production since 1h30</option><option value="flow">Items per minute</option><option value="construction">Construction and reach</option></select>
+<div class="metrics"><select aria-label="Compare by" id="compareMode"><option value="data">Production since 1h30</option><option value="flow">Items per minute</option><option value="workshop">Workshop and mine supplies</option><option value="construction">Construction and reach</option></select>
 <label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="150" value="124"><output id="moment" for="compareAt"></output></label></div>
 <div class="comparison"><table><thead><tr id="quantity"></tr></thead><tbody id="outcomes"></tbody></table></div></dialog>
 <main><canvas aria-label="Interactive construction plan"></canvas></main>
@@ -569,6 +575,8 @@ const measures={
        'Each run begins at 1h30. Builders are deployed robots. The other columns count production since then. Shading marks the highest value.'],
  flow:[['Iron','Copper','Steel','Circuits','Red circuits','Frames','Inserters','AM2s','Ports','Green packs','Blue packs'],
        'Each column shows items made per game minute over the last five minutes, or since 1h30 if sooner. Shading marks the highest rate.'],
+ workshop:[['AM1s','AM2s','Stone furnaces','Steel furnaces','Storage chests','Long inserters','Fast inserters','Bricks','Walls','Grenades','Military packs'],
+       'Production since 1h30. A machine counted here can still be awaiting collection, in transit or used in another recipe. Use Build progress for installed equipment.'],
  construction:[['Busy builders','Idle builders','Haulers','Net buildings','Ghosts','Out of reach','Missing parts','No fuel','No power','Ports built'],
        'Net buildings counts the change since 1h30. The other values are current totals. A ghost can have several alerts. Shading marks the largest gain in buildings and the most ports standing.']
 };

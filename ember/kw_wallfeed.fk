@@ -1,0 +1,7 @@
+module WallFeed box (0,0) (22,3) {
+  parts = Literal<file="kw_wallfeed.ent"> @(0,0)
+  port quarryWest: in stone-brick @(20,0,n)
+  port quarryEast: in stone-brick @(21,0,n)
+  port wall: out stone-brick @(0,3,w)
+}
+tap = WallFeed @(45,9)

@@ -1,0 +1,32 @@
+fkp 3 kw_wallfeed
+inst tap module origin 45,9 rot 0 box 0,0,22,3
+inst tap/parts literal origin 45,9 rot 0
+e tap/parts/1 small-electric-pole 67,9
+e tap/parts/2 small-electric-pole 45,11
+e tap/parts/3 inserter 45,12 E
+e tap/parts/4 inserter 65,9
+e tap/parts/5 transport-belt 65,10 S
+e tap/parts/6 transport-belt 65,11 S
+e tap/parts/7 inserter 66,9
+e tap/parts/8 transport-belt 66,10 S
+e tap/parts/9 transport-belt 66,11 S
+e tap/parts/10 transport-belt 66,12 W
+e tap/parts/11 transport-belt 65,12 W
+e tap/parts/12 transport-belt 64,12 W
+e tap/parts/13 underground-belt 63,12 W ug=in
+e tap/parts/14 underground-belt 61,12 W ug=out
+e tap/parts/15 transport-belt 60,12 W
+e tap/parts/16 transport-belt 59,12 W
+e tap/parts/17 transport-belt 58,12 W
+e tap/parts/18 transport-belt 57,12 W
+e tap/parts/19 transport-belt 56,12 W
+e tap/parts/20 transport-belt 55,12 W
+e tap/parts/21 transport-belt 54,12 W
+e tap/parts/22 transport-belt 53,12 W
+e tap/parts/23 transport-belt 52,12 W
+e tap/parts/24 transport-belt 51,12 W
+e tap/parts/25 transport-belt 50,12 W
+e tap/parts/26 transport-belt 49,12 W
+e tap/parts/27 transport-belt 48,12 W
+e tap/parts/28 transport-belt 47,12 W
+e tap/parts/29 transport-belt 46,12 W

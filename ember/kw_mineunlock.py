@@ -16,7 +16,7 @@ from fk.planner import plan as parser
 from kw_masonry import terrain
 from kw_westbelts import compile_site, DIRECTIONS
 
-STEMS = ['kw_mineunlock_'+part for part in ('grey','wall','arms','direct','supply')]
+STEMS = ['kw_mineunlock_'+part for part in ('start','wall','arms','direct','supply')]
 OUTPUT = (43,19)
 PICKUP = (11,-1)
 PACK = 'military-science-pack'
@@ -29,11 +29,11 @@ ORDERS = """# Direct transfers for the first land-mine research and a separate w
 ]
 [
   at 92m20s
-  gray: paste kw_mineunlock_grey.fkp @0,0 ghosts strict
+  gray: paste kw_mineunlock_start.fkp @0,0 ghosts strict
   when research military-2 and built gray
   recipe @35,16 assembling-machine-1 firearm-magazine
   recipe @39,16 assembling-machine-1 piercing-rounds-magazine
-  recipe @47,16 assembling-machine-2 grenade
+  recipe @47,16 assembling-machine-1 grenade
   carry steel-plate 32 in @39,16
   carry copper-plate 50 in @39,16
   carry iron-plate 80 in @35,16
@@ -41,18 +41,50 @@ ORDERS = """# Direct transfers for the first land-mine research and a separate w
   carry coal 40 in @47,16
 ]
 [
-  at 92m40s
+  at 90m55s
   grayWall: paste kw_mineunlock_wall.fkp @0,0 ghosts strict
   when research stone-wall and built grayWall
   wallRecipe: recipe @43,12 assembling-machine-1 stone-wall
   carry stone-brick 100 in @43,12
 ]
-# Refill from the stone kilns until there are enough walls for 120 packs.
-on grayBrick repeat 100s when done wallRecipe and made stone-wall < 120 and time < 155m and (have stone-brick >= 12 or finished @43,12 < 4) do carry stone-brick 100 in @43,12
+# Tap both brick outputs below the quarry. The west end feeds the wall
+# press directly, leaving the line to the starter storage bin intact.
+[
+  at 101m
+  when done grayHandling and done eastpit and (research stone-wall or made steel-furnace >= 4 or time >= 111m)
+  wallFeed: paste kw_wallfeed.fkp @0,0 ghosts strict
+  wire @41,11 small-electric-pole @45,11 small-electric-pole copper
+  wire @69,7 small-electric-pole @67,9 small-electric-pole copper
+]
+# One starter stack, then at most five refills if brick delivery slows.
+# The running belt alone can supply the wall press after construction.
+[
+  when done wallRecipe and finished @43,12 >= 10 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 30 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 50 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 70 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 90 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+]
 [
   when research military-science-pack and built gray
-  recipe @43,16 assembling-machine-2 military-science-pack
+  recipe @43,16 assembling-machine-1 military-science-pack
   request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100
+]
+# Run the entire chain on basic machines. Improve its two slowest steps
+# once the first packs prove all five recipes are running.
+[
+  when made military-science-pack >= 2 and have assembling-machine-2 >= 2
+  upgrade @43,16 assembling-machine-1 assembling-machine-2
+  upgrade @47,16 assembling-machine-1 assembling-machine-2
 ]
 # Ship directly while the output arm or storage chest is outstanding.
 on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
@@ -74,7 +106,7 @@ FEEDS = """# Bridge the live copper belt with a long arm. The wall press sits no
 
 
 def integrated(plan, early_mines=False):
-    if 'kw_mineunlock_grey.fkp' not in plan:
+    if 'kw_mineunlock_start.fkp' not in plan:
         for marker,replacement in [('# One land-mine unlock.',ORDERS),
                                    ('# Borrow iron and copper from the two eastward belts',FEEDS)]:
             start = plan.index(marker)
@@ -97,7 +129,7 @@ def rate_check(cat):
     # Derive demand from this install's recipes, including the two-round batch.
     tech = json.loads(Path('../fk/facts/data/research.json').read_text())['technologies']['land-mine']
     count = tech['unit']['count'] * tech['unit']['ingredients'][PACK]
-    presses = {PACK:'assembling-machine-2','grenade':'assembling-machine-2',
+    presses = {PACK:'assembling-machine-1','grenade':'assembling-machine-1',
                'firearm-magazine':'assembling-machine-1','piercing-rounds-magazine':'assembling-machine-1',
                'stone-wall':'assembling-machine-1'}
     base,seconds=Counter(),{}
@@ -154,7 +186,7 @@ def check(plan):
     for stem,x,y,tail in re.findall(r'^  (?:\w+: )?paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)',plan,re.M):
         if stem not in pieces and 'on platform' not in tail:add(read_layout(stem+'.fkp'),int(x),int(y))
     for stem,layout in pieces.items():
-        assert plan.count('paste '+stem+'.fkp @0,0 ghosts strict')==1
+        assert plan.count('paste '+stem+'.fkp @0,0 ghosts strict')==1,stem
         add(layout,new=True)
     for a,b,c,d in re.findall(r'wire @(-?\d+),(-?\d+) \S+ @(-?\d+),(-?\d+) \S+ copper',plan):
         x,y=map(int,(a,b))

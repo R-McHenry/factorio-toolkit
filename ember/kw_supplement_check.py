@@ -210,7 +210,7 @@ for recipe,(dest,total) in sources.items():
     if recipe=='military-science-pack':
         # The five bodies are placed before their recipes unlock.
         assert overlays[dest]=='kw_mineunlock_arms'
-        benches=[q for q,(name,d,a) in props.items() if overlays.get(q)=='kw_mineunlock_grey'
+        benches=[q for q,(name,d,a) in props.items() if overlays.get(q)=='kw_mineunlock_start'
                  and f'  recipe @{q[0]},{q[1]} {name} {recipe}' in plan.splitlines()]
     else:
         benches = [q for q,(name,d,a) in props.items()

@@ -28,12 +28,12 @@ ORDERS = """# Two western drills join the north belt. Four remain at the coal st
   carry pipe 37 out @-10,12 --inventory crafter_input
 ]
 # Cover an unfinished drill pair from the reserve until the belt takes over.
-on siegeCoal repeat 120s when time >= 118m and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
+on siegeCoal repeat 120s when time >= 118m and built gray and research military-2 and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
 """
 
 
 def integrated(text):
-    text=unlock(text,early_mines=True)
+    text=unlock(text,early_mines=False)
     if 'turn @52,48 electric-mining-drill W' in text:
         return text
     assert text.count(OLD)==1
@@ -50,7 +50,7 @@ def check(text):
     parser.check(ast)
     parser.check_names(ast)
     check_queue(text)
-    assert text.index('  research land-mine\n')<text.index('  research logistic-robotics\n')
+    assert text.index('  research logistic-robotics\n')<text.index('  research land-mine\n')
     assert 'on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua' in text
     assert 'request @11,-1 requester-chest military-science-pack=20' in text
     assert 'request @4,-42 requester-chest coal=64 sulfur=36 steel-plate=48' in text

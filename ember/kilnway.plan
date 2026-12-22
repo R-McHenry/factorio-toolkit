@@ -7,8 +7,20 @@ from steady50_ninety
 [
   pitDrills: paste kw_pitstart.fkp @0,0 ghosts strict
   at 92m20s
-  eastpit: paste kw_pitstart_works.fkp @0,0 ghosts
+  brickOvens: paste kw_quarry_fire.fkp @0,0 ghosts strict
+  eastpit: paste kw_quarry_line.fkp @0,0 ghosts
 ]
+# Fire the kilns independently of the chests and of the long coal crossing.
+[
+  when built brickOvens
+  carry coal 24 in @70,6 --inventory fuel
+  carry coal 24 in @72,6 --inventory fuel
+  carry coal 24 in @74,6 --inventory fuel
+  carry coal 24 in @76,6 --inventory fuel
+]
+# The original machine makes its own expansion stock. Empty it even if the
+# output chest at (24,35) and its inserter are still under construction.
+on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts assembling-machine-1 >= 1 and have assembling-machine-1 < 8 do carry assembling-machine-1 10 out @24,32
 on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >= 1 and ghosts electric-mining-drill >= 1 do carry electric-mining-drill 2 out @28,32
 [
   # Stock the builders first, then reopen the green science branch.
@@ -161,11 +173,11 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
 ]
 [
   when research advanced-material-processing
-  research land-mine
+  research logistic-robotics
 ]
 [
   when research military
-  research logistic-robotics
+  research land-mine
 ]
 [
   when research military-2
@@ -275,33 +287,14 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
   carry pipe 4 out @-22,15 --inventory crafter_input
   carry pipe 4 out @-25,15 --inventory crafter_input
 ]
-# Dispatch the first guns individually while the output bins are building.
-[
-  when made gun-turret >= 1
-  at +10s
-  carry gun-turret 1 out @-14,6
-]
-[
-  when made gun-turret >= 2
-  at +10s
-  carry gun-turret 1 out @-14,6
-]
-[
-  when made gun-turret >= 3
-  at +10s
-  carry gun-turret 1 out @-14,6
-]
-[
-  when made gun-turret >= 4
-  at +10s
-  carry gun-turret 1 out @-14,6
-]
+# Collect from working guard presses even if their chests are unfinished.
+on readyGuns repeat 25s when time < 150m and finished @-14,6 >= 1 and have gun-turret < 4 do carry gun-turret 4 out @-14,6
 [
   when done guardShop
   at 92m
   carry iron-plate 48 in @-10,7
 ]
-on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry firearm-magazine 4 out @-10,7
+on earlyRounds repeat 25s when time < 150m and finished @-10,7 >= 1 and have firearm-magazine < 80 do carry firearm-magazine 12 out @-10,7
 [
   at 102m20s
   game --file sb_watch.lua
@@ -625,17 +618,9 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
   request @-5,-1 requester-chest stone-brick=20 steel-plate=12 advanced-circuit=5 electronic-circuit=12 steel-chest=2
   carry steel-plate 12 in @-4,-4
   carry stone-brick 20 in @-4,-4
-  at 104m
-  # Draw straight from the assemblers until the guard bins fill.
-  carry gun-turret 4 out @-14,6
-  carry firearm-magazine 4 out @-10,7
-  at 107m
-  carry firearm-magazine 4 out @-10,7
-  carry gun-turret 4 out @-14,6
   at 108m
   carry iron-plate 70 in @-14,6
   at 109m
-  carry firearm-magazine 6 out @-10,7
   carry iron-plate 60 in @-10,7
   at 110m
   oilGuard: paste kw_eastguard.fkp @-98,-7 ghosts strict
@@ -1527,11 +1512,11 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
 ]
 [
   at 92m20s
-  gray: paste kw_mineunlock_grey.fkp @0,0 ghosts strict
+  gray: paste kw_mineunlock_start.fkp @0,0 ghosts strict
   when research military-2 and built gray
   recipe @35,16 assembling-machine-1 firearm-magazine
   recipe @39,16 assembling-machine-1 piercing-rounds-magazine
-  recipe @47,16 assembling-machine-2 grenade
+  recipe @47,16 assembling-machine-1 grenade
   carry steel-plate 32 in @39,16
   carry copper-plate 50 in @39,16
   carry iron-plate 80 in @35,16
@@ -1539,18 +1524,50 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   carry coal 40 in @47,16
 ]
 [
-  at 92m40s
+  at 90m55s
   grayWall: paste kw_mineunlock_wall.fkp @0,0 ghosts strict
   when research stone-wall and built grayWall
   wallRecipe: recipe @43,12 assembling-machine-1 stone-wall
   carry stone-brick 100 in @43,12
 ]
-# Refill from the stone kilns until there are enough walls for 120 packs.
-on grayBrick repeat 100s when done wallRecipe and made stone-wall < 120 and time < 155m and (have stone-brick >= 12 or finished @43,12 < 4) do carry stone-brick 100 in @43,12
+# Tap both brick outputs below the quarry. The west end feeds the wall
+# press directly, leaving the line to the starter storage bin intact.
+[
+  at 101m
+  when done grayHandling and done eastpit and (research stone-wall or made steel-furnace >= 4 or time >= 111m)
+  wallFeed: paste kw_wallfeed.fkp @0,0 ghosts strict
+  wire @41,11 small-electric-pole @45,11 small-electric-pole copper
+  wire @69,7 small-electric-pole @67,9 small-electric-pole copper
+]
+# One starter stack, then at most five refills if brick delivery slows.
+# The running belt alone can supply the wall press after construction.
+[
+  when done wallRecipe and finished @43,12 >= 10 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 30 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 50 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 70 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+  at +80s
+  when finished @43,12 >= 90 and flow stone-wall < 6/min and made military-science-pack < 100
+  carry stone-brick 100 in @43,12
+]
 [
   when research military-science-pack and built gray
-  recipe @43,16 assembling-machine-2 military-science-pack
+  recipe @43,16 assembling-machine-1 military-science-pack
   request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100
+]
+# Run the entire chain on basic machines. Improve its two slowest steps
+# once the first packs prove all five recipes are running.
+[
+  when made military-science-pack >= 2 and have assembling-machine-2 >= 2
+  upgrade @43,16 assembling-machine-1 assembling-machine-2
+  upgrade @47,16 assembling-machine-1 assembling-machine-2
 ]
 # Ship directly while the output arm or storage chest is outstanding.
 on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
@@ -2037,7 +2054,7 @@ on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115
 ]
 # One shop for chest blanks and one for long arms. The old bench keeps the final recipe.
 [
-  at 91m35s
+  at 90m45s
   caseShop: paste kw_cases_core.fkp @0,0 ghosts strict
 ]
 on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-plate >= 69 and have steel-chest < 2 do carry steel-plate 24 in @-4,6
@@ -3043,31 +3060,6 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
   upgrade @43,-27 inserter fast-inserter
   upgrade @54,-27 inserter fast-inserter
 ]
-[
-  # Collect finished magazines directly while storage chests are in production.
-  when done guardShop
-  at 96m
-  carry iron-plate 80 in @-10,7
-  at 99m
-  carry firearm-magazine 12 out @-10,7
-  at 102m
-  carry firearm-magazine 12 out @-10,7
-  at 106m
-  carry iron-plate 88 in @-10,7
-  at 108m
-  carry firearm-magazine 12 out @-10,7
-  at 111m
-  carry firearm-magazine 16 out @-10,7
-  at 113m
-  carry firearm-magazine 16 out @-10,7
-  carry iron-plate 80 in @-10,7
-  at 115m
-  carry firearm-magazine 16 out @-10,7
-  at 117m
-  carry firearm-magazine 16 out @-10,7
-  at 121m
-  carry firearm-magazine 16 out @-10,7
-]
 # The new iron lines feed four 24-pair, direct-transfer steel blocks.
 [
   when done frontTip
@@ -3728,31 +3720,31 @@ on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or b
   when built facultyDesk
   request @128,155 requester-chest chemical-science-pack=64 military-science-pack=8 production-science-pack=40 utility-science-pack=40 space-science-pack=48
 ]
-# Only red circuits left after the final blue science pickup reach this bin.
-# The engine lane stays on the belt. The first ten ports have first claim.
+# Collect advanced circuits beyond the last blue science pickup. Leave the
+# engine lane intact and connect both the western mine and main workshop.
 [
-  # Collect the full belt before the explosives research completes.
   when made roboport >= 2 or time >= 106m
   blueTail: paste kw_haulrun.fkp @0,0 ghosts strict
 ]
-# The north press keeps its two frame sources and makes builders. Feed
-# the south press by deployments, one 20-hauler batch at a time. Give
-# the next two ports a turn unless a full port's red stock would remain.
+# Keep the north press making builders. The south press can divert a batch
+# once there are enough red circuits for 20 haulers and another port.
 [
-  when built hatchTip and research logistic-robotics and made roboport >= 10
+  when built hatchTip and research logistic-robotics and made roboport >= 4 and (have advanced-circuit >= 85 or made roboport >= 10)
   recipe @-28,1 assembling-machine-2 logistic-robot
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 70 and (made roboport >= 11 or free advanced-circuit >= 85)
+  when made logistic-robot >= 20 and (made roboport >= 11 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 90
+  when made logistic-robot >= 40 and (made roboport >= 11 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 110 and (made roboport >= 12 or free advanced-circuit >= 85)
+  when made logistic-robot >= 60 and (made roboport >= 12 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 130
+  when made logistic-robot >= 80 and (made roboport >= 12 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
 ]
-on courierRed repeat 160s when research logistic-robotics and built hatchTip and made roboport >= 10 and robots logistic >= 150 and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0
-on releaseHaulers repeat 30s when robots logistic < 500 and free logistic-robot >= 10 do carry logistic-robot 10 in @-14,-23
+on courierRed repeat 160s when research logistic-robotics and built hatchTip and made roboport >= 10 and made logistic-robot >= 100 and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0
+# A moved port can leave fewer than ten idle haulers in storage.
+on rejoinHaulers repeat 20s when robots logistic < 50 and free logistic-robot >= 1 and free logistic-robot < 5 do carry logistic-robot 1 in @-14,-23
+on releaseHaulers repeat 30s when robots logistic < 500 and free logistic-robot >= 5 do carry logistic-robot 5 in @-14,-23
 on releaseBuilders repeat 30s when robots construction < 800 and free construction-robot >= 10 do carry construction-robot 10 in @-14,-23
 # Interior coverage. Let the outer loop claim the first available ports.
 [
@@ -4156,7 +4148,7 @@ on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engin
 ]
 [
   # Leave basic machines for the new workshops until the first batch has shipped.
-  when made assembling-machine-2 >= 29 or time >= 97m
+  when made assembling-machine-2 >= 26 or time >= 95m
   request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=0 wood=20 copper-cable=32
 ]
 # Feed both belt-press rows from eleven drills on the starter patch.
@@ -4759,7 +4751,7 @@ on steamEnds repeat 120s when done steamShop and ghosts pipe-to-ground >= 2 and 
   carry pipe 37 out @-10,12 --inventory crafter_input
 ]
 # Cover an unfinished drill pair from the reserve until the belt takes over.
-on siegeCoal repeat 120s when time >= 118m and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
+on siegeCoal repeat 120s when time >= 118m and built gray and research military-2 and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
 
 # Keep the first 50 mines for the offensive. A single district order
 # wraps the west, north and south approaches to the 20-drill pit.

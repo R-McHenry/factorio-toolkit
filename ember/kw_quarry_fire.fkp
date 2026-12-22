@@ -1,0 +1,6 @@
+fkp 3 kw_quarry_fire
+inst parts literal origin 0,0 rot 0
+e parts/1 stone-furnace 70,6
+e parts/2 stone-furnace 72,6
+e parts/3 stone-furnace 74,6
+e parts/4 stone-furnace 76,6

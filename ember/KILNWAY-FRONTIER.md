@@ -6,6 +6,44 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Direct machine collection and military science
+
+In the [atlas](Kilnway-atlas.html), select **Compare openings** and **Workshop and mine supplies**. Compare `kw_fastarms132` (**Fast inserters before steel furnaces**) with `kw_presscrew124` (**Direct machine collection**) at 1h35, 1h48 and 2h04. Both started at 1h30 with the red-only fast inserter opening. The second run also changed kiln fuel orders, basic machine pickup, chest and wall shop timing, and when AM2 assembly can draw on the first AM1s.
+
+| Field measurement since 1h30 | Fast inserters first | Direct machine collection |
+|---|---:|---:|
+| AM1s made by 1h35 | 4 | 19 |
+| Stone furnaces made by 1h48 | 10 | 144 |
+| AM1s made by 2h04 | 7 | 41 |
+| AM2s made by 2h04 | 2 | 27 |
+| Steel furnaces made by 2h04 | 4 | 18 |
+| New ports made by 2h04 | 4 | 4 |
+| Inserters made by 2h04 | 562 | 650 |
+| Construction robots at 2h04 | 157 | 180 |
+| Drills made by 2h04 | 82 | 38 |
+| Green packs made by 2h04 | 205 | 84 |
+| Blue packs made by 2h04 | 152 | 84 |
+| Net buildings added by 2h04 | 4,095 | 3,844 |
+
+The first run found seven finished AM1s at (24,32) with the output chest still a ghost at 1h35m55s. Ten finished machines were still sitting there at 1h44m55s and 2h03m50s. By 2h12 all 7,699 new sites had been accepted, 4,695 confirmed and 4,805 added on net. The factory produced 302 green and 232 blue packs and reached land mines with no military packs. Thirteen scheduled pickups at two unbuilt gun and ammunition machines were refused. The current plan collects both products only after the corresponding machine completes a craft.
+
+In the second run, at 1h39m45s the quarry press, steel chest machine, long and fast inserter benches, wall press and both magazine machines stood. At 2h04 all 5,653 sites had been accepted, 3,674 confirmed, and 201 of 1,970 ghosts were outside construction range. Both runs met electrical demand at every interval and reported no combat losses. The second run supplied more machinery at a cost to drill production and research. The earlier western mine run still leads these trials on net construction at the same minute.
+
+### A working route from stone to military packs
+
+The 2h03m50s survey of `kw_presscrew124` found 88 walls in the wall assembler and both AM2s missing. No military packs had been produced. The new [five-machine shop](kw_mineunlock.py) starts entirely on AM1s. Logistics research now comes before land mines, so that labs can use red, green and blue packs while the military ingredients arrive. The [hauler orders](kw_haulrun.py) use production counts. A field with 41 active haulers and nine in storage can now recover all nine and proceed through every batch of new haulers.
+
+The 1h39m45s survey in `kw_basicshop100` showed all five AM1s in place, alongside the furnace press, steel chest assembler, and fast and long inserter assemblers. At 1h40, 129 construction robots and 50 haulers served seven ports. All 2,528 new sites had been accepted, 1,151 were confirmed and the net building count had risen by 1,283. Power held at 100% and there were no combat losses. The labs were still researching advanced material processing. The survey proves the machines were installed. Military pack production depends on the subsequent recipe unlocks and feeds.
+
+Run `python -B kw_wallfeed.py --lab` to measure the [new brick route](kw_wallfeed.fk) in a private Factorio fixture. The original four quarry kilns get 24 coal each. Stone, iron, copper, and grenade coal arrive from supply chests. The piercing magazine press receives 25 steel. All subsequent transfers use the installed belts and inserters. A separate chest collects excess bricks that continue toward the original storage outlet.
+
+| Supplied fixture | At 2 min | At 8 min | At 14 min | At 18 min | At 21 min | Bricks past the tap at the last reading |
+|---|---:|---:|---:|---:|---:|---:|
+| Five AM1s | 2 | 38 | 74 | 98 | 100 | 572 |
+| AM2s for grenades and packs | 4 | 54 | 98 | 100 | — | 551 |
+
+Both fixtures delivered 100 military packs into the output chest. The field must supply 1,000 stone, 450 iron plates, 50 copper plates, 25 steel and 500 coal for the grenade recipe, plus kiln fuel. Verify the operating factory by checking pack delivery to the labs, completion of land mines, and the first live mine orders. The first four ports can now open the hauler line when at least 85 advanced circuits are available.
+
 ### Western mine first
 
 Use **Western mine first** in the [atlas](Kilnway-atlas.html) for `kw_pitworks124`, revision `f5521de`. The same orders run from 1h30 through 2h04. **West iron** shows the drill count, the two ore feeds and working furnaces at each survey. Select **Construction range** to see both spider stops.

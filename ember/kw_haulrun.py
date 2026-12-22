@@ -18,30 +18,28 @@ OLD="""[
 ]
 on courierRed repeat 160s when research logistic-robotics and built hatchTip and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0
 """
-ORDERS="""# Only red circuits left after the final blue science pickup reach this bin.
-# The engine lane stays on the belt. The first ten ports have first claim.
+ORDERS="""# Collect advanced circuits beyond the last blue science pickup. Leave the
+# engine lane intact and connect both the western mine and main workshop.
 [
-  # Collect the full belt before the explosives research completes.
   when made roboport >= 2 or time >= 106m
   blueTail: paste kw_haulrun.fkp @0,0 ghosts strict
 ]
-# The north press keeps its two frame sources and makes builders. Feed
-# the south press by deployments, one 20-hauler batch at a time. Give
-# the next two ports a turn unless a full port's red stock would remain.
+# Keep the north press making builders. The south press can divert a batch
+# once there are enough red circuits for 20 haulers and another port.
 [
-  when built hatchTip and research logistic-robotics and made roboport >= 10
+  when built hatchTip and research logistic-robotics and made roboport >= 4 and (have advanced-circuit >= 85 or made roboport >= 10)
   recipe @-28,1 assembling-machine-2 logistic-robot
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 70 and (made roboport >= 11 or free advanced-circuit >= 85)
+  when made logistic-robot >= 20 and (made roboport >= 11 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 90
+  when made logistic-robot >= 40 and (made roboport >= 11 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 110 and (made roboport >= 12 or free advanced-circuit >= 85)
+  when made logistic-robot >= 60 and (made roboport >= 12 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
-  when robots logistic >= 130
+  when made logistic-robot >= 80 and (made roboport >= 12 or have advanced-circuit >= 85)
   carry advanced-circuit 40 in @-28,1 --slot 0
 ]
-on courierRed repeat 160s when research logistic-robotics and built hatchTip and made roboport >= 10 and robots logistic >= 150 and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0
+on courierRed repeat 160s when research logistic-robotics and built hatchTip and made roboport >= 10 and made logistic-robot >= 100 and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0
 """
 
 
@@ -52,9 +50,35 @@ def integrated(text):
     return text.replace(OLD,ORDERS)
 
 
+def check_batches(text):
+    from fk.planner.conditions import parse_cond, holds, Look
+    first,*refills=[s.strip()[5:] for s in ORDERS.splitlines() if '  when ' in s][1:]
+    assert len(refills)==4
+    def accepts(clause,ports,stock,made,live=41,tech=True):
+        words=clause.replace('(', ' ( ').replace(')', ' ) ').split()
+        gate,n=parse_cond(words)
+        assert n==len(words)
+        state=Look(made={'roboport':ports,'logistic-robot':made},
+                   stock={'advanced-circuit':stock}, built=frozenset({'hatchTip'}),
+                   researched=frozenset({'logistic-robotics'} if tech else ()),
+                   robots={'logistic':(live,0)})
+        return holds(gate,state)[0]
+    assert not accepts(first,3,500,0) and not accepts(first,4,84,0)
+    assert not accepts(first,4,85,0,tech=False)
+    assert accepts(first,4,85,0) and accepts(first,10,0,0)
+    for i,rule in enumerate(refills,1):
+        assert not accepts(rule,4,84,i*20)
+        assert not accepts(rule,12,85,i*20-1)
+        assert accepts(rule,4,85,i*20) and accepts(rule,12,0,i*20)
+    assert 'on rejoinHaulers repeat 20s' in text
+    assert 'free logistic-robot >= 5 do carry logistic-robot 5 in @-14,-23' in text
+    assert 'when research advanced-material-processing\n  research logistic-robotics' in text
+
+
 def check(file,cat,base,tap):
     text=integrated(Path(file).read_text())
     assert integrated(text)==text
+    check_batches(text)
     p=parser.parse(text)
     parser.check(p)
     parser.check_names(p)
@@ -119,4 +143,4 @@ if __name__=='__main__':
     assert ORDERS.count('carry advanced-circuit 40 in @-28,1 --slot 0')*40==100*red['amount']
     assert next(x['amount'] for x in cat.recipe('roboport')['ingredients']
                 if x['name']=='advanced-circuit')==45
-    print('Five 40-board orders supply 100 haulers. The first ten ports precede the recipe switch.')
+    print('Five 40-board orders supply 100 haulers. The first four ports precede the recipe switch.')
