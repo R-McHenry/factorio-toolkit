@@ -1,12 +1,18 @@
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
---   pad=X,Y trip=N           the planet's landing pad asks what flies over for it
+--   pad=X,Y trip=N           the planet's landing pad asks what flies over for it, and still for what trips 1 to N-1 brought: what is
+--                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
 -- N may be a word: trip=keep is what the planet goes on needing.
 local kv = ARGS.kv
 local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
 if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
+if kv.pad and tonumber(kv.trip) then
+  local all = {}
+  for n = 1, tonumber(kv.trip) do for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end end
+  list = all
+end
 local e
 if kv.hub then
   for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end

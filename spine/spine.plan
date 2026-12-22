@@ -169,6 +169,19 @@ paste out/plant.fkp @0,0 ghosts
       paste out/strip2.fkp @0,0 ghosts
       paste out/spine_b3.fkp @0,0 ghosts
       blue: paste out/blue.fkp @0,0 ghosts
+      # the packs' way over the bus lies where no port reaches, and the mall makes no port before blue science: the spider builds that stretch
+      game --file spider.lua go 62,160
+      when arrived kit-spider
+      game --file spider.lua requests transport-belt=360 underground-belt=32 splitter=16 small-electric-pole=10 inserter=4
+      at +5m
+      game --file spider.lua go 113,217
+      when research advanced-oil-processing
+      game --file spider.lua go 62,160
+      when arrived kit-spider
+      game --file spider.lua requests clear
+      game --file spider.lua trash unrequested=yes
+      at +3m
+      game --file spider.lua trash unrequested=no
     ]
     [ # the bank's roboport has nothing left to build: it goes south for the military rib, and mines before the nests wake
       when built rest1 and built rest2 and built rest3 and built rest4 and built rest5 and built rest6 and built rest7      # it is the last port that reaches the starter
