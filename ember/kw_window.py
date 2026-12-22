@@ -99,13 +99,13 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
-    'Western supply':'westRelay westQuarry westRoad quarrySeven portBend westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper rowFuel bankFuel linePress labPush drillCircuits westCoal westTunnels coalReserve westBelts',
+    'Western supply':'westRelay westQuarry westRoad quarrySeven steelExport portBend westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper rowFuel bankFuel linePress labPush drillCircuits westCoal westTunnels coalReserve westBelts',
     'Power and robots':'prime campusWorkers campusHaulers upperCopper hiveFuel driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip wingBridge frameLift poleWire plateBuffer copperPass pipeShop oilKit boardBridge',
     'Construction':'pitCrew portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan eastPower plantWorks mill cuMill shop',
     'Relay inputs':'steelLift motorSteelLine motorQueue motorIron blueTail drillMetal steamIron northCopperRow redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
-    'Reinvestment':'starter study caseShop caseFeed westBlanks poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
+    'Reinvestment':'starter study scienceBoards frameSteel frameIron caseShop caseFeed westBlanks poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
     'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
     'Explosives':'gray grayHandling grayTransfers grayRapid studyBoost chargeTools kilnPair siegeFeed blast blastStore charges chargeEast',
@@ -185,7 +185,7 @@ def fronts(stem,end=None):
     source=record(stem,'.plan')
     if source.exists():
         planned=set(re.findall(r'^  (\w+): paste ',source.read_text(encoding='utf8'),re.M))
-        critical=('westRelay westQuarry westRoad westBooster westPort hiveFuel upperCopper westDig westMix westRow relaySteel portWorks machineFeed '
+        critical=('westRelay westQuarry westRoad westBooster westPort steelExport frameSteel frameIron scienceBoards hiveFuel upperCopper westDig westMix westRow relaySteel portWorks machineFeed '
                   'armWing armSpan beltMill pressOre speedway bank robotBoards foundryArms '
                   'westBelts westTunnels steelLift').split()
         waiting=[t for t in critical if t in planned and t not in submitted]
@@ -304,6 +304,10 @@ def furnace_supply(stem,endtick):
     monitored=set.union(*districts.values(),*(set(pair) for pair in bins.values()))
     tools={(-56,66):'west',(-16,53):'row',(0,2):'starter'}
     reserve=(54,51)
+    input_belts={(x,y) for x in range(-108,-76) for y in (55,65)}
+    paired={(x,53) for x in range(-48,-33,2)}
+    blanks={(-23,53),(-28,70),(-4,6),(-65,46)}
+    extras=input_belts|paired|blanks|{(-49,63),(-73,71),(-8,43),(-80,50)}
     print('Survey  Coal in bins and pickup status  |  Working / installed / planned machines')
     with record(stem,'.jsonl').open('rb') as stream:
         for line in stream:
@@ -320,7 +324,7 @@ def furnace_supply(stem,endtick):
                 x,y,name=key.split('/')[-1].split(',')
                 point=int(x),int(y),name.split('#')[0]
                 q=offsets.get(point,point)[:2]
-                if (q in monitored or q in tools or q==reserve) and info['state']=='standing':
+                if (q in monitored or q in tools or q in extras or q==reserve) and info['state']=='standing':
                     at[q]=(point[2],info)
                     keys_at[q]=key
             line=[]
@@ -350,6 +354,26 @@ def furnace_supply(stem,endtick):
                 presses.append(key+' '+'/'.join(str(stock[item]) for item in
                                ('steel-plate','iron-gear-wheel','advanced-circuit')))
             if presses:print('       Port presses, steel/gears/red circuits (45 each)  '+', '.join(presses))
+            def stored(group,item):
+                return sum(n for q in group if q in at
+                           for _,k,n in at[q][1].get('holds',[]) if k==item)
+            def bin_state(q):
+                name,obs=at.get(q,('',{}))
+                if not name.endswith('chest'):return 'missing'
+                return obs.get('doing','unknown').replace('out_of_logistic_network','out of range')
+            mixed=[]
+            for q in sorted(input_belts & at.keys()):
+                lanes={}
+                for lane,k,n in at[q][1].get('holds',[]):
+                    if n:lanes.setdefault(lane,set()).add(k)
+                if any(len(v)>1 for v in lanes.values()) or sum('coal' in v for v in lanes.values())>1:
+                    mixed.append(q)
+            print('       Furnace outputs  iron',stored(paired,'iron-plate'),
+                  'steel',stored(districts['steel'],'steel-plate'),
+                  '  Chest blanks in presses',stored(blanks,'steel-chest'))
+            print('       Steel bin',bin_state((-73,71)),'  Export',bin_state((-49,63)),
+                  '  Inserter bin',bin_state((-8,43)),'  Mixed lanes',len(mixed),
+                  'of',len(input_belts & at.keys()),'observed',mixed[:2] if mixed else '')
 
 
 def starter(stem,end=None):
@@ -357,7 +381,7 @@ def starter(stem,end=None):
     from collections import Counter
     checks=0
     incidents=[]
-    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel westBelts portWorks coalHopper rowFuel bankFuel armWing armSpan eastPower northCopperRow motorIron grayTransfers redOre redOverflow redSpur studyBoost'.split()
+    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel westBelts portWorks frameSteel frameIron motorQueue scienceBoards steelExport coalHopper rowFuel bankFuel armWing armSpan eastPower northCopperRow motorIron grayTransfers redOre redOverflow redSpur studyBoost'.split()
     stamps={}
     for line in record(stem,'.jsonl').open('rb'):
         if b'"view"' not in line and b'"action"' not in line:continue

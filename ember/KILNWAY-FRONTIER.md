@@ -6,11 +6,38 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin in that order.
 
+### Independent western ore lines at 2h04
+
+Select **Independent ore lines and steel exports** and **Mixed inserter workshop** in the [atlas](Kilnway-atlas.html). Both replays started at 1h30. These are production totals for the following 34 minutes, except for the building and robot counts. The [acceptance report](kw_acceptance.py) with `--as-issued` compares each run with the orders issued in that run. The atlas compares both with the current plan's 30,314 distinct surface sites.
+
+| At 2h04 | Mixed workshop · `f2a7b4d` | Independent ore lines · `9eaa0c1` |
+|---|---:|---:|
+| Accepted sites | 5,434 | 5,637 |
+| Confirmed built from those orders | 4,055 | 4,316 |
+| Net buildings added | 4,207 | 4,497 |
+| Construction robots deployed | 147 | 173 |
+| Iron / copper plates | 19,188 / 6,820 | 21,183 / 8,825 |
+| Steel / new roboports | 643 / 2 | 819 / 3 |
+| Storage chests / splitters | 0 / 2 | 22 / 25 |
+| Basic / long / fast inserters | 621 / 76 / 0 | 856 / 81 / 22 |
+| AM2s / belts | 32 / 3,424 | 50 / 3,480 |
+| Red circuits / robot frames | 431 / 44 | 517 / 70 |
+| Engines / chemical packs | 132 / 102 | 89 / 40 |
+| Logistic / military packs | 165 / 6 | 126 / 22 |
+
+**What came online.** Three unbuilt splitters had left all 20 drills and both western furnace banks idle in the first replay. Each group of ten drills now feeds 16 iron furnaces directly. With ore and coal supplied, the [mill test](kw_westmill_test.py) sustained 600 plates per minute for nine minutes after warm-up. The field replay at 2h03m50s showed all 20 drills, 32 iron furnaces and 12 steel furnaces installed. Ten drills, 16 iron furnaces and eight steel furnaces were working. The missing pit belt at (−142,84) held up the second row. The new steel outlet at (−49,63) was in place.
+
+**What the three ports reached.** All three were operating at (−106,47), (77,58) and (−81,47). The inserter wing rose from 82 to 89 of 96 sites. It needed a gear assembler, four belts and two underground ends. The belted port shop had all 20 sites, 90 gears, 90 red circuits and 42 of the 45 steel for another port. Of 1,306 remaining ghosts, 672 were outside construction range. The first districts were close to complete while the remainder of the bus still needed coverage.
+
+**Recovering science and materials.** Explosives research reached 49.8%, down from 85.1%. The new engine split was built, but 35 steel plates sat behind missing belts at (−42,22) and (−39,19). The north copper row held 500 plates in five furnaces and 186 on belts with gaps at (−50,−28), (−62,2) and (−59,2). One copper upgrade targeted a furnace before construction. All paste and wire orders passed.
+
+**Changes after this comparison.** Order the engine steel lift as soon as the paired bank is ordered, about 12 minutes earlier in this opening. Require both copper furnaces to stand before upgrading. Supply long inserters in batches against outstanding demand. A [two-assembler circuit cell](kw_scienceboards.py) takes plates after the military and ammunition pickups. In its supplied lab test it delivered 77 circuits in two minutes and filled the 120-circuit buffer by minute four. Measure the effect on chemical packs, the fourth port and the wing in the next replay.
+
 ### Western works in production at 2h30
 
 Select **Coal reserve and military supply** in the [atlas](Kilnway-atlas.html). The continuous `kw_milldrive150` replay of `70bd910` began at 1h30. FK accepted all 22,850 distinct sites submitted. It confirmed 6,592 of those built. The base gained 6,759 buildings overall. The two counts cover different sets of placements and removals. Of 16,244 remaining ghosts, 15,879 lay outside construction range. Six ammo refills targeted turrets before their ghosts existed. All paste and wire orders passed.
 
-The atlas matches historical records to the editable plan by position and prototype. Its 30,142 sites include the replacement iron feed and the three cheaper machines in the wing. Use `kw_acceptance.py --as-issued` to measure an older plan against its own orders.
+The atlas matches historical records to the editable plan by position and prototype. The 30,142 sites in revision `f2a7b4d` included the replacement iron feed and the three cheaper machines in the wing. Use `kw_acceptance.py --as-issued` to measure an older plan against its own orders.
 
 | Group | Evidence from the replay |
 |---|---|
@@ -40,7 +67,7 @@ The 22-minute `kw_prioritybridge112` replay of `2b4467c` used the same 1h30 star
 
 The first order covers the pit, steel and inserter workshop. Construction supplies can follow on quarry completion, two new ports or 1h52. The bus port precedes the extra workshop port. A shared anchor at (−156,7) brings western construction and the mine loop into one network. The supplied [perimeter test](KILNWAY-PERIMETER.md) covered all 3,887 mines on four rows and restored the mine lost to a western attack.
 
-The following changes have separate checks and await a combined field replay.
+The following changes first ran together in `kw_mixedworks124`.
 
 * At 2h19m50s the western port press held 90 steel and 220 red circuits with no gears. The [second iron feed](kw_portbend.py) supplies its gear maker from the starter furnace at (−59,60). FK checks the return and the ore path after the turn.
 * The 51 idle storage chests at 2h30 cost 408 steel. Stop both inputs at six available boxes and supply blanks against outstanding demand. The difference of 45 chests represents 360 steel, enough for the steel portion of eight ports. This measures the opportunity before in-flight crafts and deliveries.

@@ -1,0 +1,18 @@
+fkp 3 kw_scienceboards
+inst spares module origin 40,23 rot 0 box -1,-4,8,3
+inst spares/cell literal origin 40,23 rot 0
+w 0 copper spares/cell/6 spares/cell/7
+e spares/cell/1 assembling-machine-1 40,23 recipe=copper-cable
+e spares/cell/2 assembling-machine-1 44,23 recipe=electronic-circuit
+e spares/cell/3 long-handed-inserter 40,26 S
+e spares/cell/4 long-handed-inserter 42,22 W
+e spares/cell/5 inserter 42,24 W
+e spares/cell/6 small-electric-pole 42,23
+e spares/cell/7 small-electric-pole 46,23
+e spares/cell/8 transport-belt 47,19 E
+e spares/cell/9 transport-belt 48,19 S
+e spares/cell/10 transport-belt 48,20 S
+e spares/cell/11 transport-belt 48,21 S
+e spares/cell/12 transport-belt 48,22 S
+e spares/cell/13 long-handed-inserter 46,22 E
+e spares/cell/14 long-handed-inserter 43,21 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"electronic-circuit","type":"item"}}'

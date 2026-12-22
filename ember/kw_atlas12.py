@@ -121,6 +121,8 @@ def scope():
 
 # New openings share the same views, production table and map labels.
 OPENINGS={
+    'kw_twostream124':'Independent ore lines and steel exports',
+    'kw_mixedworks124':'Mixed inserter workshop',
     'kw_prioritybridge112':'Early red pickup and iron lifts',
     'kw_milldrive150':'Coal reserve and military supply',
     'kw_directarms118':'Direct inserter supply',
@@ -156,15 +158,15 @@ def district_progress(names,rows,sites,world):
         label=names[k][0]
         if label in ('westDig','westMix','westRow','westRoad','westFuel','coalHopper'):
             title='West iron'
-        elif label in ('bank','relaySteel','rowFuel','bankFuel','westDraw'):
+        elif label in ('bank','relaySteel','rowFuel','bankFuel','westDraw','steelExport'):
             title='Steel for construction'
         elif label in ('westPort','portBend','portWorks','portChips','northCopperRow','redSpur','portGears','westGearHands','redOre','redOverflow','blueTail'):
             title='Roboports and red circuits'
         elif label in ('armWing','armSpan','eastPower'):
             title='Inserter wing and power'
-        elif label in ('westBlanks','caseShop','caseFeed','cratePress','machineFeed','machineStore','lineStore','westBins'):
+        elif label in ('scienceBoards','westBlanks','caseShop','caseFeed','cratePress','machineFeed','machineStore','lineStore','westBins'):
             title='Machine and chest production'
-        elif label in ('motorQueue','motorSteelLine','steelLift','westMotors','wingBridge','hatchery','hatchJoin','hatchTip','frameLift','driveMotor','driveCell','driveFrames'):
+        elif label in ('frameSteel','frameIron','motorQueue','motorSteelLine','steelLift','westMotors','wingBridge','hatchery','hatchJoin','hatchTip','frameLift','driveMotor','driveCell','driveFrames'):
             title='Engines and robot supply'
         elif label in ('siegeFeed','kilnPair','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','pitGuard'):
             title='Mine supply and pit defence'
@@ -429,7 +431,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <dialog id="comparison"><button id="dismiss">Close</button><h2>Compare openings</h2>
 <p id="measure">Each run begins at 1h30.</p>
 <div class="metrics"><select aria-label="Compare by" id="compareMode"><option value="data">Production since 1h30</option><option value="flow">Items per minute</option><option value="construction">Construction and reach</option></select>
-<label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="150" value="112"><output id="moment" for="compareAt"></output></label></div>
+<label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="150" value="124"><output id="moment" for="compareAt"></output></label></div>
 <div class="comparison"><table><thead><tr id="quantity"></tr></thead><tbody id="outcomes"></tbody></table></div></dialog>
 <main><canvas aria-label="Interactive construction plan"></canvas></main>
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>

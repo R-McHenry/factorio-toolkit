@@ -759,7 +759,6 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   request @3,-1 requester-chest assembling-machine-1=3 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=45 copper-cable=90
   at 101m10s
   carry electronic-circuit 30 in @24,32
-  carry iron-plate 40 in @0,6
 ]
 
 [
@@ -1011,7 +1010,6 @@ on relayGears repeat 30s when time >= 93m and made roboport < 4 do [
   at 100m
   carry iron-plate 60 out @5,66
   carry iron-plate 60 out @7,66
-  carry iron-plate 30 in @0,6
   carry iron-plate 80 in @22,56
   at 104m30s
   carry iron-plate 70 out @3,66
@@ -1666,12 +1664,11 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
   carry iron-plate 80 in @4,5
   carry electronic-circuit 80 in @4,5
 ]
-[
-  when done plantBulk and built caseShop
-  when made long-handed-inserter >= 75
-  carry inserter 20 in @0,6
-  carry iron-plate 20 in @0,6
-  carry iron-gear-wheel 20 in @0,6
+# Keep supplying long arms whenever the builds have used the starter batches.
+on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and ghosts long-handed-inserter >= 6 and have long-handed-inserter < 10 and have inserter >= 8 do [
+  carry inserter 12 in @0,6
+  carry iron-plate 12 in @0,6
+  carry iron-gear-wheel 12 in @0,6
 ]
 # East expansion. Feed bulk copper at (236,22). The circuit row taps plastic and greens.
 
@@ -2250,7 +2247,7 @@ on redRunPlate repeat 120s when time >= 113m and time < 185m and have advanced-c
 on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit >= 0.35/s do carry copper-plate 40 in @43,-25
 [
   at 110m
-  when made steel-furnace >= 5
+  when made steel-furnace >= 5 and finished @-70,5 >= 1 and finished @-68,5 >= 1
   upgrade @-70,5 stone-furnace steel-furnace
   upgrade @-70,10 stone-furnace steel-furnace
   upgrade @-68,5 stone-furnace steel-furnace
@@ -2469,11 +2466,11 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   carry coal 20 in @-24,59 --inventory fuel
 ]
 [
-  # Share the paired bank with the engines after the first western ports.
-  when done bank and (made roboport >= 2 or time >= 108m)
+  # Build the engine belt with its steel bank, before the bus consumes belts.
+  when done bank
   steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
   wire @-28,30 medium-electric-pole @-28,35 small-electric-pole copper
-  when done steelLift and made assembling-machine-2 >= 26
+  when done steelLift and made assembling-machine-2 >= 26 and (made roboport >= 2 or time >= 108m)
   westMotors: paste kw_scholar_motors.fkp @0,0 ghosts strict
   wire @-32,13 small-electric-pole @-38,13 small-electric-pole copper
   wire @-32,17 small-electric-pole @-38,17 small-electric-pole copper
@@ -3280,7 +3277,7 @@ on westRecovery repeat 150s when done relaySteel and finished @-81,69 >= 8 and h
   wire @37,15 small-electric-pole @37,18 small-electric-pole copper
   wire @49,15 small-electric-pole @47,18 small-electric-pole copper
   when built studyBoost and made military-science-pack >= 108
-  turn @39,45 inserter E
+  # Keep iron flowing through the science line to the circuit shop.
   turn @38,27 inserter E
 ]
 # Use the steel already at the western bin for chest blanks.
@@ -3930,6 +3927,14 @@ on chargeBoards repeat 15s when time >= 100m and time < 135m and done robotBoard
   frameIron: paste kw_boostiron.fkp @0,0 ghosts strict
   wire @-58,51 small-electric-pole @-61,51 small-electric-pole copper
 ]
+
+# Recover iron after the final military pickup and copper after the ammo shop.
+[
+  when done primeMetals and done studyBoost
+  scienceBoards: paste kw_scienceboards.fkp @0,0 ghosts strict
+  wire @39,25 small-electric-pole @42,23 small-electric-pole copper
+]
+on boardReserve repeat 15s when done scienceBoards and finished @44,23 >= 2 and have electronic-circuit < 12 do carry electronic-circuit 4 out @44,23
 
 )
 end 240m

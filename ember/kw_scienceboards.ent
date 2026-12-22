@@ -1,0 +1,14 @@
+assembling-machine-1 0,0 recipe=copper-cable
+assembling-machine-1 4,0 recipe=electronic-circuit
+long-handed-inserter 0,3 S
+long-handed-inserter 2,-1 W
+inserter 2,1 W
+small-electric-pole 2,0
+small-electric-pole 6,0
+transport-belt 7,-4 E
+transport-belt 8,-4 S
+transport-belt 8,-3 S
+transport-belt 8,-2 S
+transport-belt 8,-1 S
+long-handed-inserter 6,-1 E
+long-handed-inserter 3,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"electronic-circuit","type":"item"}}'

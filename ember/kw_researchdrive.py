@@ -13,8 +13,8 @@ from kw_masonry import terrain
 from kw_westbelts import compile_site
 
 NAME = 'kw_researchdrive'
-ORDER = """  # Share the paired bank with the engines after the first western ports.
-  when done bank and (made roboport >= 2 or time >= 108m)
+ORDER = """  # Build the engine belt with its steel bank, before the bus consumes belts.
+  when done bank
   steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
   wire @-28,30 medium-electric-pole @-28,35 small-electric-pole copper
 """
@@ -36,7 +36,8 @@ def check(plan):
     parser.check(parsed)
     parser.check_names(parsed)
     assert plan.count('steelLift: paste ') == 1 and 'kw_scholar_lift.fkp' not in plan
-    assert ORDER.splitlines()[-1] in plan
+    assert plan.count(ORDER)==1
+    assert 'when done steelLift and made assembling-machine-2 >= 26 and (made roboport >= 2 or time >= 108m)' in plan
     cat = Catalog.load()
     lift = compile_site(cat, False, NAME)
     bill = Counter(e.name for e in lift.entities.values())
