@@ -51,10 +51,9 @@ works = [  # the north row: what goes from machine to machine, the loop's side, 
     "assembling-machine-2 -66,-285 recipe=biochamber", "inserter -64,-285 E", "inserter -64,-286 W",
     "requester-chest -63,-285 " + ask({"iron-plate": 40, "electronic-circuit": 10, "landfill": 10}), "passive-provider-chest -63,-286",
     "assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage", "inserter -55,-285 E", "spoil: requester-chest -54,-285 " + ask({"spoilage": 100}),
-    "inserter -58,-314 W" + under("spoilage", 4000, ">"),            # what stock has too much of goes to the fire
-    # heat
-    "fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}),
-    "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
+    "inserter -58,-306 W" + under("spoilage", 4000, ">"),            # what stock has too much of goes to the fire
+    ]
+heat = ["fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}), "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
 
 
 def chop():
@@ -69,6 +68,7 @@ def chop():
 if __name__ == "__main__":
     ent("gleba_yard", yard)
     ent("gleba", works)
+    ent("gleba_heat", heat)
     ring("ringgleba", 0, 21, 0, 6, (0, 5))
     force(research="all")
     works_at = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk")))) | rect(-80, -302, -56, -299) | rect(-58, -309, -57, -299)     # and where its own belts go
@@ -79,8 +79,9 @@ if __name__ == "__main__":
     # three that need each other: bioflux, nutrients of it, and the breeder beside those; and only from then on the spoilage goes to nutrients: ten of it make
     # one, which rots in five minutes if nobody eats it. Then rocket fuel, which eats the jelly nobody else wants, and a second breeder; then packs and
     # fibre. The hands that fetch eggs for a chamber come with it: before it stands they would take the eggs and keep them till they hatch
-    SITES["gleba"] = SITE - {(-55, -300), (-59, -314)} - rect(-97, -300, -80, -300)          # filled for the two lines, and one cell for a chest
+    SITES["gleba"] = SITE - {(-55, -300)} - rect(-97, -300, -80, -300)          # filled for the two lines
     d, lay = district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_jelly", "gleba_yumako"],
              later={"gleba_first": ["flux/", "food/", "egg1/", "hands/spoil"], "gleba_more": ["fuel/", "egg2/", "egg2_in/"], "gleba_cells": ["fiber/", "pack/", "pack_in/"]}, but=("sushi-end",))      # the ash belt gets only what burns
+    part("gleba_heat", d, lay, ["heat"])
     fill("gleba", lay)
     chop()

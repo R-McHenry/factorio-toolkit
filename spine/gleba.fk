@@ -26,6 +26,28 @@ module Ash box (0, -18) (3, 0) {
   port feed: in spoilage, yumako-seed, jellynut-seed @(0, 0, w)
 }
 
+# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them, by a hand
+# that needs no power: from cold it takes thirty (a tower and its exchangers hold some 13 MJ a degree)
+# It stands first of all: the ports of the fields hang on it, and the yard's panels feed one port, no more.
+module Heat box (-56, -316) (-35, -306) {
+  l = Literal<file="ents/gleba_heat.ent"> @(0, 0)
+  hot1 = Tower @(-54, -310)
+  hot0 = Tower @(-54, -314)
+  spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-54, -308, rot 2)
+  nuts = Spark<below=650, fuel=[{index: 1, name: spoilage, quality: normal, comparator: "="}], hand=inserter> @(-56, -310, rot 3)      # the other tower lives on the same ash
+  wire temp red: hot1.temp -> spark.gate, nuts.gate
+  x1 = HeatExchanger @(-51, -310, rot 1)
+  x0 = HeatExchanger @(-51, -314, rot 1)
+  t1 = SteamTurbine @(-47, -310, rot 1)
+  t2 = SteamTurbine @(-42, -310, rot 1)
+  t3 = SteamTurbine @(-47, -314, rot 1)
+  t4 = SteamTurbine @(-42, -314, rot 1)
+  lake = FluidPump<fluid=water> @(-36, -312)
+  net cool: lake.out -> x1.water, x0.water
+  net steam1: x1.steam -> t1.steam, t2.steam
+  net steam0: x0.steam -> t3.steam, t4.steam
+}
+
 hands = Literal<file="ents/gleba.ent"> @(0, 0)
 ring = Ring<belt=$belt> @(-79, -294)
 ash = Ash @(-60, -296)
@@ -95,23 +117,7 @@ wire loop red: count.count -> flux_out.gate, food_out.gate, egg1_in.gate, egg2_i
 shore = FluidPump<fluid=water> @(-55, -303, rot 1)
 net water: shore.out -> egg1.in2, egg2.in2, fuel.in2
 
-# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them, by a hand
-# that needs no power: from cold it takes thirty (a tower and its exchangers hold some 13 MJ a degree)
-hot1 = Tower @(-54, -310)
-hot0 = Tower @(-54, -314)
-spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-54, -308, rot 2)
-nuts = Spark<below=650, fuel=[{index: 1, name: spoilage, quality: normal, comparator: "="}], hand=inserter> @(-56, -310, rot 3)      # the other tower lives on the same ash
-wire temp red: hot1.temp -> spark.gate, nuts.gate
-x1 = HeatExchanger @(-51, -310, rot 1)
-x0 = HeatExchanger @(-51, -314, rot 1)
-t1 = SteamTurbine @(-47, -310, rot 1)
-t2 = SteamTurbine @(-42, -310, rot 1)
-t3 = SteamTurbine @(-47, -314, rot 1)
-t4 = SteamTurbine @(-42, -314, rot 1)
-lake = FluidPump<fluid=water> @(-36, -312)
-net cool: lake.out -> x1.water, x0.water
-net steam1: x1.steam -> t1.steam, t2.steam
-net steam0: x0.steam -> t3.steam, t4.steam
+heat = Heat @(0, 0)
 
 # into stock: seeds for the towers, what the works export
 seeds = Buffer<entity=passive-provider-chest> @(-81, -291)
@@ -119,7 +125,7 @@ fibre = Buffer<entity=passive-provider-chest> @(-81, -293)
 tins = Buffer<entity=passive-provider-chest> @(-68, -286)
 
 # rubbish in stock beyond what the works may want to start again on goes into the fire too
-rot = Requester<item=spoilage, count=200> @(-59, -314)
+rot = Requester<item=spoilage, count=200> @(-59, -306)
 
 port yumako: in yumako @(-81, -300, w)
 port jellynut: in jellynut @(-55, -300, e)

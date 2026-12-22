@@ -1,0 +1,6 @@
+# written by make_lantern.py
+fast-inserter -56,-314 W
+requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+heat-pipe -54,-312 N
+heat-pipe -52,-310 N
+heat-pipe -52,-314 N
