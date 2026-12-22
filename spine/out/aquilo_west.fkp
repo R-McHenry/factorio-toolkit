@@ -5,6 +5,8 @@ inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
+inst grind module origin 16,3 rot 0 box -1,-2,0,1
+inst grind/m literal origin 16,3 rot 0
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
@@ -14,6 +16,10 @@ inst hot1 module origin -20,-23 rot 0 box -1,-1,1,1
 inst hot1/m literal origin -20,-23 rot 0
 inst jack module origin -16,-30 rot 3 box -1,-1,1,1
 inst jack/m literal origin -16,-30 rot 3
+inst k1 module origin -9,3 rot 0 box -1,-1,1,1
+inst k1/m literal origin -9,3 rot 0
+inst k2 module origin -2,3 rot 0 box -1,-1,1,1
+inst k2/m literal origin -2,3 rot 0
 inst ket module origin 4,7 rot 1 box -2,-2,2,2
 inst ket/m literal origin 4,7 rot 1
 inst li1 module origin -9,7 rot 2 box -1,-1,1,1
@@ -53,6 +59,7 @@ inst x0/m literal origin -17,-19 rot 1
 inst x1 module origin -17,-23 rot 1 box -1,-1,1,0
 inst x1/m literal origin -17,-23 rot 1
 net ammonia
+net belt
 net brine
 net cold
 net crude
@@ -129,17 +136,17 @@ e hands/71 heat-pipe -20,-25
 e hands/72 heat-pipe -20,-21
 e hands/73 heat-pipe -18,-23
 e hands/74 heat-pipe -18,-19
-e hands/139 solar-panel -29,-7
-e hands/140 solar-panel -26,-7
-e hands/141 solar-panel -29,-4
-e hands/142 solar-panel -26,-4
-e hands/143 solar-panel -23,-4
-e hands/144 solar-panel -17,-4
-e hands/145 solar-panel -14,-4
-e hands/146 solar-panel -29,4
-e hands/147 solar-panel -26,4
-e hands/148 solar-panel -23,4
-e hands/149 solar-panel -20,4
+e hands/136 solar-panel -29,-7
+e hands/137 solar-panel -26,-7
+e hands/138 solar-panel -29,-4
+e hands/139 solar-panel -26,-4
+e hands/140 solar-panel -23,-4
+e hands/141 solar-panel -17,-4
+e hands/142 solar-panel -14,-4
+e hands/143 solar-panel -29,4
+e hands/144 solar-panel -26,4
+e hands/145 solar-panel -23,4
+e hands/146 solar-panel -20,4
 e hands/port roboport -20,-7
 e hands/port_s-6 storage-chest -23,-6
 e hands/port_s-7 storage-chest -23,-7

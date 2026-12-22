@@ -73,8 +73,6 @@ heat-pipe -20,-25 N
 heat-pipe -20,-21 N
 heat-pipe -18,-23 N
 heat-pipe -18,-19 N
-electric-furnace -9,3
-electric-furnace -2,3
 inserter -9,5 S
 inserter -2,5 S
 inserter -9,1 S
@@ -99,7 +97,6 @@ passive-provider-chest 3,-8
 passive-provider-chest 11,-8
 passive-provider-chest 12,8
 fast-inserter 17,3 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
-recycler 16,3 N
 inserter 4,1 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
 passive-provider-chest 4,2
 assembling-machine-2 -14,2 recipe=cryogenic-plant

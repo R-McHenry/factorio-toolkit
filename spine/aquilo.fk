@@ -7,10 +7,18 @@ import ChemPlant, Pumpjack from "machines.fk"
 import HeatExchanger, SteamTurbine from "power.fk"
 
 hands = Literal<file="ents/aquilo.ent"> @(0, 0)
+module Parter box (-1, -1) (1, 1) {              # a plant with two products: one leaves by pipe, one by hand
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=ammoniacal-solution-separation> @(0, 0)
+  port ice: out ice @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+}
 
 # the ocean parted, ice melted, fuel made
 sea = FluidPump<fluid=ammoniacal-solution> @(-34, -11, rot 3)
-part = ChemPlant<recipe=ammoniacal-solution-separation> @(-29, -14)
+part = Parter @(-29, -14)
 melt = ChemPlant<recipe=ice-melting> @(-24, -14)
 fuel = ChemPlant<recipe=solid-fuel-from-ammonia> @(-24, -21)
 jack = Pumpjack @(-16, -30, rot 3)
@@ -45,6 +53,18 @@ net brine: brine -> li1.in1, li2.in1
 net fluor: fluor -> ket.in1
 net ammonia: part.out1 -> fuel.in1, li1.in2, li2.in2, ket.in3
 
+module Smelt box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=electric-furnace> @(0, 0)
+  port plate: out lithium-plate @cells box (-1, -1) (1, 1)
+}
+module Grind box (-1, -2) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
+  port ice: in ice @cells box (-1, -2) (0, 1)
+}
+k1 = Smelt @(-9, 3)
+k2 = Smelt @(-2, 3)
+grind = Grind @(16, 3)
+
 # the packs, and the coolers their fluoroketone comes back to
 pk1 = Cryo<recipe=cryogenic-science-pack> @(-5, -4, rot 1)
 pk2 = Cryo<recipe=cryogenic-science-pack> @(3, -4, rot 1)
@@ -58,3 +78,5 @@ quant = EMPlant<recipe=quantum-processor> @(-5, -14)
 gun = Cryo<recipe=railgun-turret> @(-1, -20, rot 1)
 net hot: ket.out1, quant.out1, pk1.out1, pk2.out1, pk3.out1, pk4.out1 -> cool1.in1, cool2.in1
 net cold: cool1.out1, cool2.out1 -> pk1.in1, pk2.in1, pk3.in1, pk4.in1, quant.in1, gun.in1
+# the second furnace drops its plates past the first pack maker, which lives off the first one
+net belt limited "plates stand on their lane until a pack maker takes one, ice runs through to the recycler": part.ice, k1.plate -> melt.feed, pk1.feed, pk2.feed, pk3.feed, pk4.feed, grind.ice

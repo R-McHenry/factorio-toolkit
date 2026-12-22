@@ -17,7 +17,7 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "requester-chest -23,-24 " + ask({"rocket-fuel": 20}), "requester-chest -23,-18 " + ask({"rocket-fuel": 20}),
     "heat-pipe -20,-25 N", "heat-pipe -20,-21 N", "heat-pipe -18,-23 N", "heat-pipe -18,-19 N",
     # lithium by way of two furnaces onto the north lane, and into the fluoroketone
-    "electric-furnace -9,3", "electric-furnace -2,3", "inserter -9,5 S", "inserter -2,5 S", "inserter -9,1 S", "inserter -2,1 S",
+    "inserter -9,5 S", "inserter -2,5 S", "inserter -9,1 S", "inserter -2,1 S",
     "inserter -11,7 W", "requester-chest -12,7 " + ask({"holmium-plate": 50}), "inserter -4,7 W", "requester-chest -5,7 " + ask({"holmium-plate": 50}),
     "long-handed-inserter 1,8 W", "inserter 4,10 S", "requester-chest 4,11 " + ask({"solid-fuel": 20}),
     # packs in from the belt, out to stock
@@ -25,7 +25,7 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "inserter -5,-7 S", "inserter 3,-7 S", "inserter 11,-7 S", "inserter 12,7 N",
     "passive-provider-chest -5,-8", "passive-provider-chest 3,-8", "passive-provider-chest 11,-8", "passive-provider-chest 12,8",
     # ice nobody took
-    "fast-inserter 17,3 E" + pick("ice"), "recycler 16,3 N",
+    "fast-inserter 17,3 E" + pick("ice"),
     # lithium plates into stock, and the cryogenic plants made of them
     "inserter 4,1 N" + under("lithium-plate", 300), "passive-provider-chest 4,2",
     "assembling-machine-2 -14,2 recipe=cryogenic-plant", "inserter -14,4 S", "inserter -16,2 E" + under("cryogenic-plant", 4), "passive-provider-chest -17,2",
@@ -338,7 +338,7 @@ if __name__ == "__main__":
     BOX = (-35, -33, 25, 17)
     sea = hard("aquilo")
     SITES["aquilo"] = sea - {(18, 0), (1, -22), (20, -21), (20, -20)}    # cells of sea filled for a corner of a machine
-    d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo") | rect(-35, 15, 12, 17), [(-20, -17), (-20, -21), (-20, -25)], LANES))
+    d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo") | rect(-35, 15, 12, 17), [(-20, -17), (-20, -21), (-20, -25)], LANES), but=("sushi-end",))     # plates stand on their lane till a maker takes one: the end is the recycler, for ice
     # the west corner by itself: what makes the heat and the power, warm before the rest is built
     keep = {k for k, e in lay.entities.items() if e.name == "solar-panel" or is_pole(e) and lay.xy(e)[0] <= 0 or k.startswith(("hands/pad", "hands/port", "hands/robots")) or lay.xy(e)[0] <= -11 and lay.xy(e)[1] <= -6}
     west = lay.with_entities(remove=[k for k in lay.entities if k not in keep])

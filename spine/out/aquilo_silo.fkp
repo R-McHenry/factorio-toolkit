@@ -5,6 +5,8 @@ inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
+inst grind module origin 16,3 rot 0 box -1,-2,0,1
+inst grind/m literal origin 16,3 rot 0
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
@@ -14,6 +16,10 @@ inst hot1 module origin -20,-23 rot 0 box -1,-1,1,1
 inst hot1/m literal origin -20,-23 rot 0
 inst jack module origin -16,-30 rot 3 box -1,-1,1,1
 inst jack/m literal origin -16,-30 rot 3
+inst k1 module origin -9,3 rot 0 box -1,-1,1,1
+inst k1/m literal origin -9,3 rot 0
+inst k2 module origin -2,3 rot 0 box -1,-1,1,1
+inst k2/m literal origin -2,3 rot 0
 inst ket module origin 4,7 rot 1 box -2,-2,2,2
 inst ket/m literal origin 4,7 rot 1
 inst li1 module origin -9,7 rot 2 box -1,-1,1,1
@@ -53,6 +59,7 @@ inst x0/m literal origin -17,-19 rot 1
 inst x1 module origin -17,-23 rot 1 box -1,-1,1,0
 inst x1/m literal origin -17,-23 rot 1
 net ammonia
+net belt
 net brine
 net cold
 net crude
