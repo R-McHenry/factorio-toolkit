@@ -908,8 +908,8 @@ e +stands/p191_140 small-electric-pole 191,140
 e +stands/p191_152 small-electric-pole 191,152
 e +stands/p194_150 small-electric-pole 194,150
 e corner/p/1 roboport 147,29
-e east1/p/1 roboport 137,143
-e east2/p/1 roboport 184,181
+e east1/p/1 roboport 137,125
+e east2/p/1 roboport 184,175
 e east2/p/2 small-electric-pole 187,158
 e east2/p/3 small-electric-pole 187,165
 e east2/p/4 small-electric-pole 187,172

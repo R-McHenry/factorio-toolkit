@@ -18,9 +18,13 @@ module Hull box (-17, -18) (16, 31) {
   port mag_: wire mag.circuit
   port ore_: wire ore.circuit
   port plate_: wire plate.circuit
+  port ox_: wire ox.circuit
+  port fu_: wire fu.circuit
   port src1_: wire src1.circuit
   port src2_: wire src2.circuit
   port ring: wire read.circuit
+  port me_: wire me.circuit
+  port mw_: wire mw.circuit
   port cell_: wire cell.circuit
 }
 # What the ring should hold, against what it holds: the hands' filters are the items it is short of.
@@ -33,10 +37,10 @@ module Want<bill> box (0, -1) (1, 0) {
   port short: wire d.out
 }
 hull = Hull @(0, 0)
-want = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 40}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 30}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 12}, {index: 4, type: item, name: ice, quality: normal, comparator: "=", count: 24}, {index: 5, type: item, name: iron-ore, quality: normal, comparator: "=", count: 16}, {index: 6, type: item, name: carbon, quality: normal, comparator: "=", count: 16}]> @(9, 2)
-metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=1000> @(-3, 0)
-coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=800> @(0, 0)
-ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=500> @(3, 0)
+want = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 60}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 12}, {index: 4, type: item, name: ice, quality: normal, comparator: "=", count: 24}, {index: 5, type: item, name: iron-ore, quality: normal, comparator: "=", count: 100}, {index: 6, type: item, name: carbon, quality: normal, comparator: "=", count: 16}]> @(9, 2)
+metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=500> @(-3, 0)
+coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=300> @(0, 0)
+ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=300> @(3, 0)
 # fluids: each side melts its own ice
 w1 = ChemPlant<recipe=ice-melting> @(-9, 6)
 w2 = ChemPlant<recipe=ice-melting> @(8, 6)
@@ -59,7 +63,7 @@ net stw: xw.steam -> sw1.steam, sw2.steam
 net ste: xe.steam -> se1.steam, se2.steam
 net ox: oxid.out1, oxid.out2 -> tox.fill, t1.ox, t2.ox
 net fu: fuel.out1, fuel.out2 -> tfu.fill, t1.fuel, t2.fuel
-wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, metal.stock, coal.stock, ice.stock
-wire have green: hull.ring -> want.have
+wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, hull.ox_, hull.fu_, metal.stock, coal.stock, ice.stock
+wire have green: hull.ring -> want.have, hull.me_, hull.mw_
 wire short green: want.short -> hull.src1_, hull.src2_
 wire heat red: r.temp -> hull.cell_

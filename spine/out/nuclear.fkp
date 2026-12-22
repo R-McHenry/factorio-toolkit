@@ -17,8 +17,8 @@ inst p4 module origin 485,71 rot 1 box 0,0,0,0
 inst p4/m literal origin 485,71 rot 1
 inst p5 module origin 484,73 rot 1 box 0,0,0,0
 inst p5/m literal origin 484,73 rot 1
-inst port_ module origin 461,93 rot 0 box -2,-2,1,1
-inst port_/p literal origin 461,93 rot 0
+inst port_ module origin 463,84 rot 0 box -2,-2,1,1
+inst port_/p literal origin 463,84 rot 0
 inst r1 module origin 443,63 rot 0 box -2,-2,2,2
 inst r1/m literal origin 443,63 rot 0
 inst r2 module origin 448,63 rot 0 box -2,-2,2,2
@@ -56,7 +56,7 @@ w 0 copper +power/p8 north/a/84
 w 0 copper +power/p8 west/a/93
 w 0 copper +power/p10 +power/p11
 w 0 copper +power/p10 south/a/83
-w 0 copper +stands/p414_84 +stands/p416_89
+w 0 copper +stands/p416_84 +stands/p420_86
 w 0 copper +stands/p416_89 +stands/p416_95
 w 0 copper +stands/p416_89 +stands/p420_86
 w 0 copper +stands/p420_86 +stands/p424_86
@@ -85,7 +85,7 @@ e +power/p8 medium-electric-pole 432,52 power=0
 e +power/p9 medium-electric-pole 436,58 power=0
 e +power/p10 medium-electric-pole 432,79 power=0
 e +power/p11 medium-electric-pole 435,71 power=0
-e +stands/p414_84 big-electric-pole 414,84
+e +stands/p416_84 big-electric-pole 416,84
 e +stands/p416_89 medium-electric-pole 416,89
 e +stands/p416_95 medium-electric-pole 416,95
 e +stands/p420_86 medium-electric-pole 420,86
@@ -288,7 +288,7 @@ e p2/m/m offshore-pump 485,67 E
 e p3/m/m offshore-pump 485,69 E
 e p4/m/m offshore-pump 485,71 E
 e p5/m/m offshore-pump 484,73 E
-e port_/p/m roboport 461,93
+e port_/p/m roboport 463,84
 e r1/m/m nuclear-reactor 443,63 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e r2/m/m nuclear-reactor 448,63 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e r3/m/m nuclear-reactor 443,68 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'

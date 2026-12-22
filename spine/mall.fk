@@ -38,7 +38,7 @@ late = Late<belt=$belt> @(0, 0)
 br = Onto<item=stone-brick, limit=40, hand=$hand> @(87, 153, rot 1)
 st = Onto<item=steel-plate, limit=60, hand=$hand> @(82, 154, rot 2)
 so = Onto<item=stone, limit=30, hand=$hand> @(80, 154, rot 2)
-rc = OntoAsk<item=advanced-circuit, limit=45, count=50, hand=$hand> @(45, 150, rot 3)      # robots bring it: a few roboports
+rc = OntoAsk<item=advanced-circuit, limit=45, count=50, hand=$hand> @(85, 150, rot 3)      # robots bring it: a few roboports
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=60, m=$m, hand=$hand> @(49, 150)

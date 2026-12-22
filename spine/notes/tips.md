@@ -68,3 +68,13 @@
 - A demolisher heals 2400 a second and ignores mines, chests and a walking spider until something shoots or it runs into it. Piercing
   rounds in 78 turrets were not enough; uranium rounds in 30 turrets (10 a turret, built in 20 s by 40 robots) killed a small
   one in seconds. So uranium ammo comes before tungsten.
+- A loop or ring with wants: one tile reads the whole belt, a constant combinator holds the bill, and the hands that fill it take their
+  filters from the difference. Adding an item is one line of the bill, and no kind can crowd out another.
+- Every closed store has a budget of slots, and the budget is written where the limits are set. A ship with a thousand ore, eight hundred
+  carbon and five hundred explosives was full, and a full hub looks like a dozen different shortages at once.
+- Guns want target lists. Bullets do nothing to a big asteroid and a rocket is wasted on a small one; without lists one leg
+  took a hundred rockets.
+- Before a wait is written, ask who can end it: is the ghost within a port's reach, does the network hold its item, does the thing
+  that frees the item come later in the plan. A chest that only came free after the refinery, and that the refinery needed, stopped everything.
+- Cold sites, sushi loops and reactors boot in stages: what makes the heat or the fuel first, and it alone. The rest is let in when
+  the first stands on its own.

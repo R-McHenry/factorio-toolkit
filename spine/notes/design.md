@@ -4,8 +4,10 @@ One district = one `NAME.fk` + one `make_NAME.py` -> `out/NAME.fkp`; `make_all.p
 pasted in, and every district is compiled around the ones before it. All cells are map cells; every paste is `@0,0`.
 
 ## Ore side (north and west of the smelters)
-- Ore trunk, rows 34-39, running east: 34 Cu2, 35 Cu1, 36 Fe1, 37 Fe2, 38 Fe3, 39 Fe4. Copper takes the north rows
-  and turns off furthest east, so no drop crosses a standing row. Rows 28-33 are free for the far patches' trunks.
+- Ore trunk, rows 34-39, running east: 34 Cu2, 35 Cu1, 36 Fe1, 37 Fe2, 38 Fe3. Copper takes the north rows
+  and turns off furthest east, so no drop crosses a standing row.
+- The far iron field (`iron2.fk`, 275..306, -67..-40, sixty drills) comes west on rows 28-31, a belt to each column: three join the
+  near ore through a splitter at the column's head, the last feeds Fe4 (`fe4.fk`) alone.
 - Pole trunk along y=40. Coal row y=41 passes over the head of every smelter column; stone runs along row 33.
 - Patches: iron W (-38..-2, 65..89) rows of drills up x 0, 1, 2; copper W down x -32; coal up x 56; stone down x 66.
 
@@ -15,7 +17,7 @@ pasted in, and every district is compiled around the ones before it. All cells a
 
 ## Spine (from y 97, open end south). `make_spine.py` holds the table and is the one place it is written.
 - Lanes: iron 100-103 | copper 106-109 | circuits 112-113 | plastic 116 | steel 119 | coal 122 | stone 125 |
-  brick 128 | red circuits 131 | blue circuits 134 | sulfur 137. Two free cells beside every group, so one
+  brick 128 (coal, stone and brick turn into their lanes on rows 100, 101, 102) | red circuits 131 | blue circuits 134 | sulfur 137. Two free cells beside every group, so one
   underground pair passes a group. A lane starts where its maker's rib is.
 - A tap is a staircase of splitters across the group with priority to the rib, then a straight row under
   everything; a load is the same backwards. A rib gives the row it wants; the line ends at x 93 (W) or x 140 (E).
@@ -33,6 +35,9 @@ pasted in, and every district is compiled around the ones before it. All cells a
 | 212-235 | military science, landmines | robot frames, construction and logistic robots |
 | 236-259 | production science (packs join the loop at 95,254) | blue circuits, batteries |
 | 260-283 | the second mall (platform parts, silo, modules, reactors) | structures (LDS), utility science (packs along row 278) |
+| 296-319 | the third mall (fast belts, chests, turrets, boilers, what the planets' yards take) | - |
+
+The east lanes end above the cliff that runs from (130,298) to (139,318): a rib below row 296 stands in the west.
 
 South of row 212 the labs' loop goes on to row 296 (`packs.fk`): the landing pad and the hands for the packs that
 come from space stand at its south end. East of the ribs, x 204-255: the silo yard (`silo.fk`), rows 252-300.
@@ -51,6 +56,7 @@ patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them;
 below its set temperature.
 
 ## Roboports
+A store belongs to the network only while it lies within 25 cells of a port: a port that moves drops the chests it covered.
 The kit has six. Later ones come from the mall (red circuits by its one requester) and hang on `ports.fk`.
 F (-30,52), B (47,28), C (97,50), D (97,100), E (73,150) in the mall loop. When the west patches are complete F
 moves to (147,150) for the east ribs. Further ones come from the mall after blue science.
@@ -74,3 +80,14 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
   nutrients, bioflux, eggs, seeds; spoilage and spare seeds leave it for a second heating tower. Yumako is never burnt: only
   chopped fruit gives seeds back. The start wants, in this order: seeds in the towers, fruit on the belt (6 min), 400
   spoilage, and eggs once nutrients are on the loop.
+- **Aquilo** (`make_aquilo.py`): works on the main island round one heating tower's heat, 5 cryogenic packs, quantum processors and
+  railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
+  (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
+
+## Ships
+A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's make script. A full hub stops every maker on it.
+- **Lantern** (`lantern.fk`): stands over Nauvis and makes space science out of the hub, no belts.
+- **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row.
+- **Albatross** (`albatross.fk`): Aquilo and the edge. One ring belt round the whole ship carries three kinds of ammunition and the
+  fluids' ice, ore and carbon; two hands fill it with whatever a constant combinator's bill says it is short of. Guns shoot at small and
+  medium, rockets at big, railguns at huge and big, by target list. Power is one reactor, its water ahead of the engines' in the ice.

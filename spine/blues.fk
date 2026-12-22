@@ -5,7 +5,7 @@ import WetTwin from "twin.fk"
 import Port from "mall.fk"
 param n = 4
 param m = assembling-machine-2
-port_ = Port @(171, 250)          # carries the network on to the slot below
+port_ = Port @(169, 250)          # carries the network on to the slot below; its store reaches the robots' chest at (144,233)
 row = Stack<cell=WetTwin, recipe=processing-unit, a=advanced-circuit, c=electronic-circuit, wet=sulfuric-acid, m=$m, n=$n, along=na_o> @(156, 238)
 b1 = ChemPlant<recipe=battery> @(178, 243, rot 2)
 b2 = ChemPlant<recipe=battery> @(184, 243, rot 2)

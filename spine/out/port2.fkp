@@ -8,7 +8,7 @@ w 0 copper east2/p/2 east2/p/3
 w 0 copper east2/p/3 east2/p/4
 w 0 copper east2/p/4 east2/p/5
 e +stands/p184_152 small-electric-pole 184,152
-e east2/p/1 roboport 184,181
+e east2/p/1 roboport 184,175
 e east2/p/2 small-electric-pole 187,158
 e east2/p/3 small-electric-pole 187,165
 e east2/p/4 small-electric-pole 187,172

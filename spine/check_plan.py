@@ -126,3 +126,9 @@ for f, far in waits.items():
     if far:
         print(f"{f}: no roboport ever reaches {sorted(far)[:5]} ({len(far)})")
 print(len(at), "entities at the end")
+
+# every logistic chest within some port's store, at the end
+PORTS = {v[1] for v in stand.values() if v[0] == "roboport"}
+for n, (x, y), f in sorted({v[:3] for v in stand.values() if v[0] in ("requester-chest", "passive-provider-chest", "storage-chest", "buffer-chest")}):
+    if not any(px - 25 <= x < px + 25 and py - 25 <= y < py + 25 for px, py in PORTS):
+        print(f"{f}: {n} ({x},{y}) lies in no roboport's store")

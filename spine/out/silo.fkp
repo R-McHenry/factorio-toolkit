@@ -17,8 +17,8 @@ inst f4 module origin 248,263 rot 0 box -1,-1,1,1
 inst f4/m literal origin 248,263 rot 0
 inst pole module origin 0,0 rot 0 box 221,266,221,266
 inst pole/p literal origin 0,0 rot 0
-inst port_ module origin 221,284 rot 0 box -2,-2,1,1
-inst port_/p literal origin 221,284 rot 0
+inst port_ module origin 219,284 rot 0 box -2,-2,1,1
+inst port_/p literal origin 219,284 rot 0
 inst silo module origin 230,276 rot 0 box -4,-4,4,4
 inst silo/m literal origin 230,276 rot 0
 net lds
@@ -34,8 +34,9 @@ w 0 copper +power/p1 +power/p5
 w 0 copper +power/p2 +power/p4
 w 0 copper +power/p3 +power/p5
 w 0 copper +power/p3 +power/p6
-w 0 copper +power/p3 pole/p/1
-w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 +power/p8
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 pole/p/1
 w 0 copper +stands/p205_266 +stands/p213_266
 w 0 copper +stands/p213_266 pole/p/1
 e +power/p0 medium-electric-pole 238,264 power=0
@@ -45,7 +46,8 @@ e +power/p3 medium-electric-pole 229,269 power=0
 e +power/p4 medium-electric-pole 244,264 power=0
 e +power/p5 medium-electric-pole 234,264 power=0
 e +power/p6 medium-electric-pole 228,271 power=0
-e +power/p7 medium-electric-pole 225,279 power=0
+e +power/p7 medium-electric-pole 223,279 power=0
+e +power/p8 medium-electric-pole 223,270 power=0
 e +stands/p205_266 medium-electric-pole 205,266
 e +stands/p213_266 medium-electric-pole 213,266
 e c1/m/m chemical-plant 230,256 recipe=solid-fuel-from-light-oil
@@ -57,7 +59,7 @@ e f2/m/m assembling-machine-2 236,263 recipe=rocket-fuel
 e f3/m/m assembling-machine-2 242,263 recipe=rocket-fuel
 e f4/m/m assembling-machine-2 248,263 recipe=rocket-fuel
 e pole/p/1 medium-electric-pole 221,266
-e port_/p/m roboport 221,284
+e port_/p/m roboport 219,284
 e silo/m/m rocket-silo 230,276 recipe=rocket-part use_transitional_requests=true
 e ~lds/b0 transport-belt 215,262 E net=lds
 e ~lds/b1 transport-belt 216,262 E net=lds

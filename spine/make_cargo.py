@@ -1,0 +1,75 @@
+"""What each planet is sent, trip by trip: out/cargo_PLANET.lua, which writes the list into a platform's hub (to be brought from
+Nauvis) or a planet's landing pad. The lists are counted off the layouts: every piece, every chest's own request, and what is
+named here besides. python make_cargo.py [PLANET ...] also says how many launches a trip is, how many of the hub's slots it
+fills, and which items nobody on Nauvis makes."""
+import json, re, sys
+from collections import Counter
+from base import *
+
+ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
+AS = {"curved-rail-a": "rail"}
+SLOTS = 36           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
+ROBOTS = {"construction-robot": 50, "logistic-robot": 50, "repair-pack": 50}
+MAKER = {"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000}   # of the silo
+ROCKET = {"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50}
+SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
+# planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
+TRIPS = {
+    "vulcanus": ([(["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], {}), ([], SILO)],
+                 ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
+    "fulgora": ([(["fulgora_base"], ROBOTS), (["fulgora"], {}), (["scrap"], {}), ([], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
+    "gleba": ([(["gleba_yard"], ROBOTS), (["gleba"], {}), (["gleba_line"], {}), ([], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage"]),
+    "aquilo": ([(["aquilo"], ROBOTS), (["aquilo_lines"], {}), ([], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
+}
+
+
+def floor(name):
+    """{tile item: count} of a layout's floor script, or nothing"""
+    p, c = os.path.join(OUT, name + "_floor.lua"), Counter()
+    if os.path.exists(p):
+        for tile, x0, y0, x1, y1 in re.findall(r'\{"([\w-]+)", (-?\d+), (-?\d+)(?:, (-?\d+), (-?\d+))?\}', open(p).read()):
+            c[tile] += (int(x1) - int(x0) + 1) * (int(y1) - int(y0) + 1) if x1 else 1
+    return c
+
+
+def load(files, more, made):
+    c = Counter()
+    for f in files:
+        for e in read_layout(os.path.join(OUT, f + ".fkp")).entities.values():
+            c[AS.get(e.name, e.name)] += 1
+            v = dict(e.attrs).get("request_filters")
+            for sec in (json.loads(v) if isinstance(v, str) else v or {"sections": []})["sections"]:
+                ask = {q["name"]: q["count"] for q in sec["filters"]}
+                if ask not in (MAKER, ROCKET):       # those go with the last trip
+                    c.update(ask)
+        c.update(floor(f))
+    c.pop("rocket-silo", None)                       # made on the spot
+    c.update(more)
+    for k in made:
+        c.pop(k, None)
+    return +c
+
+
+def makers():
+    """what some machine on Nauvis makes, from every district's recipes"""
+    from make_all import ORDER
+    got = {"wood", "coal", "stone", "iron-ore", "copper-ore", "iron-plate", "copper-plate", "steel-plate", "stone-brick", "uranium-ore"}
+    for f in ORDER:
+        p = os.path.join(OUT, f + ".fkp")
+        if os.path.exists(p):
+            got |= {dict(e.attrs).get("recipe") for e in read_layout(p).entities.values()}
+    return got
+
+
+if __name__ == "__main__":
+    known = makers()
+    for planet in sys.argv[1:] or TRIPS:
+        rows = []
+        trips, made = TRIPS[planet]
+        for i, (files, more) in enumerate(trips, 1):
+            c = load(files, more, made)
+            slots = sum(-(-n // ITEMS[k][0]) for k, n in c.items())
+            lifts = sum(n / ITEMS[k][1] for k, n in c.items())
+            print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {SLOTS}" if slots > SLOTS else ""))
+            print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known))
+            rows.append("{" + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")

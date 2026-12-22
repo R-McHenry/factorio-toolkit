@@ -5,8 +5,8 @@ inst b2 module origin 184,243 rot 2 box -1,-1,1,1
 inst b2/m literal origin 184,243 rot 2
 inst b3 module origin 190,243 rot 2 box -1,-1,1,1
 inst b3/m literal origin 190,243 rot 2
-inst port_ module origin 171,250 rot 0 box -2,-2,1,1
-inst port_/p literal origin 171,250 rot 0
+inst port_ module origin 169,250 rot 0 box -2,-2,1,1
+inst port_/p literal origin 169,250 rot 0
 inst row stack origin 156,238 rot 0
 inst row/0 module origin 156,238 rot 0 box -1,0,1,18
 inst row/0/l literal origin 156,238 rot 0
@@ -140,7 +140,7 @@ e +stands/p194_231 medium-electric-pole 194,231
 e b1/m/m chemical-plant 178,243 S recipe=battery
 e b2/m/m chemical-plant 184,243 S recipe=battery
 e b3/m/m chemical-plant 190,243 S recipe=battery
-e port_/p/m roboport 171,250
+e port_/p/m roboport 169,250
 e row/0/l/1 pipe 155,238
 e row/0/l/2 pipe 155,256
 e row/0/l/3 transport-belt 155,240 E

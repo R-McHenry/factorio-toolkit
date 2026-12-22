@@ -5,6 +5,13 @@ HERE_E = os.path.join(HERE, "ents")
 def ent(name, lines):
     with open(os.path.join(HERE_E, name + ".ent"), "w", newline="\n") as f:
         f.write("# written by make_lantern.py\n" + "\n".join(lines) + "\n")
+def aim(*sizes):
+    """a turret's target list: asteroids of these sizes and nothing else. Bullets do nothing to a big one, and a rocket is
+    wasted on anything less. (Plain names: the form of the version fk writes.)"""
+    names = [f"{s}-{k}-asteroid" for s in sizes for k in ("metallic", "carbonic", "oxide")]
+    return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{n}"' for n in names) + "]'"
+
+
 ent("crush", ["crusher 0,-7 N recipe=$recipe", "in: inserter -1,-5 S", "inserter 0,-5 N"])
 ent("bench", ["in: inserter -1,4 N", "inserter 0,4 S"])
 ent("catch", ["c: asteroid-collector 2,0 E", "o: inserter 0,0 E"])

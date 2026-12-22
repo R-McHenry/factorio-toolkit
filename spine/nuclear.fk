@@ -21,7 +21,7 @@ module Arm box (-15, -32) (14, -6) {
   a = Literal<file="ents/nuclear_armb.ent"> @(0, 0)
   port water: in water @(1, -32, n)
 }
-port_ = Port @(461, 93)
+port_ = Port @(463, 84)      # its store reaches the fuel hands' chests at y 59
 r1 = Reactor @(443, 63)
 r2 = Reactor @(448, 63)
 r3 = Reactor @(443, 68)

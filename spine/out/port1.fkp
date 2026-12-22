@@ -4,25 +4,29 @@ inst east1/p literal origin 0,0 rot 0
 inst east2/p literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p139_140 +stands/p139_147
-w 0 copper +stands/p139_140 +stands/p140_139
-w 0 copper +stands/p139_147 +stands/p140_145
-w 0 copper +stands/p139_147 +stands/p140_151
-w 0 copper +stands/p140_151 +stands/p145_152
-w 0 copper +stands/p145_134 +stands/p145_138
-w 0 copper +stands/p145_138 +stands/p145_142
-w 0 copper +stands/p145_142 +stands/p145_146
-w 0 copper +stands/p145_146 +stands/p145_150
-w 0 copper +stands/p145_150 +stands/p145_152
-e +stands/p139_140 small-electric-pole 139,140
-e +stands/p139_147 small-electric-pole 139,147
-e +stands/p140_139 small-electric-pole 140,139
-e +stands/p140_145 small-electric-pole 140,145
-e +stands/p140_151 small-electric-pole 140,151
+w 0 copper +stands/p139_119 +stands/p139_126
+w 0 copper +stands/p139_119 +stands/p140_117
+w 0 copper +stands/p139_119 +stands/p140_121
+w 0 copper +stands/p139_126 +stands/p139_133
+w 0 copper +stands/p139_126 +stands/p140_127
+w 0 copper +stands/p139_133 +stands/p140_133
+w 0 copper +stands/p140_133 +stands/p145_134
+w 0 copper +stands/p145_116 +stands/p145_118
+w 0 copper +stands/p145_118 +stands/p145_122
+w 0 copper +stands/p145_122 +stands/p145_126
+w 0 copper +stands/p145_126 +stands/p145_130
+w 0 copper +stands/p145_130 +stands/p145_134
+e +stands/p139_119 small-electric-pole 139,119
+e +stands/p139_126 small-electric-pole 139,126
+e +stands/p139_133 small-electric-pole 139,133
+e +stands/p140_117 small-electric-pole 140,117
+e +stands/p140_121 small-electric-pole 140,121
+e +stands/p140_127 small-electric-pole 140,127
+e +stands/p140_133 small-electric-pole 140,133
+e +stands/p145_116 small-electric-pole 145,116
+e +stands/p145_118 small-electric-pole 145,118
+e +stands/p145_122 small-electric-pole 145,122
+e +stands/p145_126 small-electric-pole 145,126
+e +stands/p145_130 small-electric-pole 145,130
 e +stands/p145_134 small-electric-pole 145,134
-e +stands/p145_138 small-electric-pole 145,138
-e +stands/p145_142 small-electric-pole 145,142
-e +stands/p145_146 small-electric-pole 145,146
-e +stands/p145_150 small-electric-pole 145,150
-e +stands/p145_152 small-electric-pole 145,152
-e east1/p/1 roboport 137,143
+e east1/p/1 roboport 137,125

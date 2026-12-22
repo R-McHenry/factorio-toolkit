@@ -170,7 +170,7 @@ e posts/p/2 roboport 240,86
 e posts/p/3 roboport 285,62
 e posts/p/4 roboport 333,62
 e posts/p/5 roboport 381,62
-e posts/p/6 roboport 411,84
+e posts/p/6 roboport 413,84
 e posts/p/7 big-electric-pole 200,149
 e posts/p/8 big-electric-pole 225,133
 e posts/p/9 big-electric-pole 234,110
@@ -182,7 +182,7 @@ e posts/p/14 big-electric-pole 336,62
 e posts/p/15 big-electric-pole 360,62
 e posts/p/16 big-electric-pole 384,62
 e posts/p/17 big-electric-pole 399,73
-e posts/p/18 big-electric-pole 414,84
+e posts/p/18 big-electric-pole 416,84
 e ~a/p0 pipe 226,143 W net=a
 e ~a/p1 pipe 226,144 W net=a
 e ~a/p1.p0 pipe 228,66 W net=a

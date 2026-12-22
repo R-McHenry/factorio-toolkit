@@ -77,3 +77,13 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `sim play`: a paste the game refuses in part (three pumpjacks one cell off their wells) says so only in the play's `.jsonl`, and
   only once the rest is built; the log shows a clean `paste` line and `when built` fires. Expected: the refusal in the log at the
   paste. Also expected of the compiler: a pumpjack that stands on no well is a finding.
+- `priority-list='[{"index":1,"name":...}]'` on a turret, the form the game's documentation gives, compiles and is then refused with
+  the whole blueprint ("0 ghosts built over N entities"): at the version fk writes (2.0.10) the game wants plain names. Expected: the
+  paste to name the field the game refused, or fk to write the current version.
+- A free paste (no `ghosts`) on a platform lays floor under every piece's box, the open mouth of an asteroid collector included, and the
+  game then refuses the collector ("3 pieces the game refuses a player"). Ghosts do not. Expected: no floor in cells that must be empty.
+- A belt that runs into the side of a splitter compiles clean and blocks its lane for good (128,103). Expected: a finding, as for a net
+  with no way out.
+- `compare out/X.fkp @0,0 | head` ends in an OSError traceback on Windows when head closes the pipe.
+- `game --file X.lua` inside a play: a Lua error stands only in the `.jsonl`; the log's line looks like any other.
+- A word with `=` in it always becomes a key: `route.lua "nauvis:ice>60"` works, `ice>=60` does not. The comment of `game` does not say so.

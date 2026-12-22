@@ -2,7 +2,7 @@
 # bash lab/albatross.sh
 cd /c/fk/spine; export PYTHONPATH=C:/fk L='C:\fk\.game\spine-lab'
 B="--sim --folder $L"
-P=$(python -m fk game --file lab/orbit.lua name=albatross planet=nauvis space-platform-foundation=1400 uranium-fuel-cell=20 explosives=400 steel-plate=300 copper-cable=600 iron-plate=300 iron-ore=300 carbon=300 ice=200 firearm-magazine=200 rocket=200 $B | grep -o "platform-[0-9]*" | head -1)
+[ -n "$1" ] && P=$1 || P=$(python -m fk game --file lab/orbit.lua name=albatross planet=nauvis utility=1 space-platform-foundation=1300 uranium-fuel-cell=20 explosives=500 steel-plate=200 copper-cable=200 iron-plate=200 iron-ore=300 carbon=200 ice=200 firearm-magazine=300 rocket=200 $B | grep -o "platform-[0-9]*" | head -1)
 echo "$P"; echo "$P" > "$TMP/ship"
 python -m fk game --file out/albatross_floor.lua surface=$P $B
 python -m fk sim run 6m --folder $L | tail -1 | cut -c1-120
