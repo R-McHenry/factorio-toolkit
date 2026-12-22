@@ -36,7 +36,12 @@ pasted in, and every district is compiled around the ones before it. All cells a
 Every belt between two things is a net from port to port, long lines and the lines off the bus too: the router lays them, the judge follows them, and moving
 a rib moves its lines. What is placed by hand is a tile in a module with ports: a lane, a loop's ring, a shelf, a reader. Those belts are on a net as well
 (`limited` on the loops), so `compile` says `unchecked=0`; anything else is a belt nobody has looked at. Big poles follow a routed line (`lines.py`).
-`lab/nets.py` counts net against hand, `lab/clash.py` finds cells two files want, `lab/cut.py` undergrounds that cut each other.
+A hand between a belt and a machine stands with the belt's last tile and the machine in one module (`Chopper`, `Ash` in `gleba.fk`), or the net has nowhere
+to end. A rib's `in` ports lie one cell short of the spine's last one (x 92 for 93; 141 in the east), or its first tile lies over the spine's way up.
+
+What no single compile sees, over all that the plan pastes, in seconds: `lab/clash.py` cells two files want; `lab/cut.py` undergrounds that cut each other;
+`lab/fed.py` ribs pasted before the belt that feeds them; `lab/idle.py` hands with nothing before or behind them; `lab/whole.py` poles and ports with no
+power when they are pasted; `lab/reach.py` ground no port covers; `lab/nets.py` net belts against placed ones.
 
 ## Ribs: slots of 24 rows. W x 45..92, E from x 141.
 | slot | west | east |
@@ -81,7 +86,7 @@ them by one belt. 50 logistic robots carry about one item each a trip, so what c
 ## Planets
 Each planet is compiled with `planet=`, over its own `ground-PLANET.txt` (Gleba's wetland is in `ground-gleba-wet.txt`), in
 the order yard, lines, works. The yard holds the pad, a roboport, the maker of the silo and the silo. A line is a field or a
-farm tower with a belt (`trail.py`) and big poles beside it; the works take the lines' ends.
+farm tower with a net for its belt and big poles beside it; the works take the lines' ends.
 
 - **Vulcanus** (`make_vulcanus.py`): works at (4,-85) south of a lava lake; tungsten from (-47,-236) in a demolisher's
   ground, coal (-12,76), calcite (150,82), acid geysers in the east; 35 metallurgic packs a minute. Two worms make their rounds through
@@ -89,17 +94,17 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
   The first tungsten is loose rock the spider's robots clear, 192 ore a field; two foundries come first (`vulcanus_first`: molten iron, and the maker
   of big drills), then the drills, and the other four when the ore runs by belt (`vulcanus_cast`).
 - **Fulgora** (`make_fulgora.py`): scrap island (-46,-104), yard on the spawn island. Drills drop into recyclers, everything
-  rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. A 25k tank
+  rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. Loop and works are one design
+  (`fulgora.fk`: one net round the loop with every taker on it) and two pastes, `scrap` first. A 25k tank
   keeps the night's ice water for the day's boilers.
-- **Gleba** (`make_gleba.py`): works at (-68,-291), 30 agricultural packs a minute. Yumako from made soil beside the works,
-  jellynut from its own soil at (-10,-240), one lane each on one belt that ends at a heating tower. One loop carries
-  nutrients, bioflux, eggs, seeds; spoilage and spare seeds leave it for a second heating tower. Yumako is never burnt: only
-  chopped fruit gives seeds back, so the towers burn nothing but spoilage and wood. Every hand that faces a chamber or a chopper is told what
-  it eats. The start runs against three clocks (fruit an hour, an egg a quarter of one, a nutrient five minutes): nuts early, to lie till they are
-  spoilage, whose first ten nutrients unlock the chamber; then fresh nuts, eggs and yumako in two rounds of the spider, and `gleba_first` (bioflux,
-  nutrients, one breeder of eggs, spoilage); two of its chambers become choppers with modules (`gleba_chop`), for half as many seeds again; a
-  second round to a nest and a grove for the first field, whose soil the plan lays (`out/gleba_soil.lua`); and `gleba_cells` (packs, fibre, more
-  eggs) only when the fields bear.
+- **Gleba** (`make_gleba.py`, `make_gleba_lines.py`): works at (-68,-291), 30 agricultural packs a minute. Both fruits grow on the soil that is there: yumako
+  round a tower at (-166,-432), jellynut round one at (-10,-240), a line and its ports to each (`gleba_yumako.fk`, `gleba_jelly.fk`, the `Farm` in `field.fk`).
+  Each line ends at its chopper; what has rotted on it goes into stock. One loop carries nutrients, bioflux, eggs, seeds; spoilage and spare seeds
+  leave it for the heating towers. No fruit is burnt, for only chopped fruit gives seeds. Every hand onto the loop is told what it carries and how many.
+  The order is the point: fields, lines and choppers first, on assemblers that eat nothing, so seeds come back for an hour while no clock runs.
+  Wild fruit left to lie gives the spoilage for the towers and the first ten nutrients, which unlock the chamber. Only then one nest is emptied
+  for its eggs (a quarter of an hour), and `gleba_first` (bioflux, nutrients, a breeder), `gleba_more`, `gleba_chop`, `gleba_cells` follow each other.
+  Where a line crosses wet ground its cells are listed for landfill (`out/NAME_fill.lua`); `lab/dryway.py` finds the way that wants least.
 - **Aquilo** (`make_aquilo.py`): works on the main island round one heating tower's heat, 5 cryogenic packs, quantum processors and
   railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
@@ -127,7 +132,7 @@ holds), the row of small makers by the lubricant main (`wares.fk`). Freight and 
 ## Ships
 A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's make script. A full hub stops every maker on it.
 - **Lantern** (`lantern.fk`): stands over Nauvis and makes space science out of the hub, no belts.
-- **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row. The hub and three cargo bays hold 119 slots; its own
+- **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row, all three upstream of the crushers. The hub and three cargo bays hold 119 slots; its own
   stores take some 56 of them (20 magazines, 20 plates, ore, ice, carbon, floor), so a trip and what stands of other planets' `keep` stay under 63
   (`make_cargo.py` counts). A leg eats 400 to 550 magazines; 700 come up as they are and the rest are pressed aboard from plates, a rocket of which is
   250 rounds. Its timetable is the guard: no stop is left with less than the next leg eats.

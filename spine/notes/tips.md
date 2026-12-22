@@ -166,3 +166,13 @@
   waited behind it. When a count stands still, open the last chest before the thing that is counted.
 - A play runs from a copy of the folder; then the design can be taken apart while it runs.
 - What a run found is worth more than its save: a slip found at ten hours costs three quarters of an hour to play again from nothing, and the plan is right.
+- The order of the pastes is a design too. Steel's tap for the mall came with the red circuits, the red circuits after the oil, the oil after pumpjacks, which are
+  steel: each file was right and the base stood still for good. `lab/fed.py` reads the plan and names every rib whose feed comes after it.
+- Two limits on one stock want an overlap. The furnaces stopped at 200 plates and the press began at 250: with 248 aboard and 400 ore the ship made no round
+  ever again. Whatever fills stops above where whatever takes begins.
+- Where a row passes its takers, count who stands upstream of them. One collector in three dropped its chunks behind the last crusher, on both ships, for
+  weeks, and it drew well. The net asked at once: "no carrier joins c1 to metal".
+- What is taken out goes to the nearest chest with room, and the nearest may be one the plan forgets. Two hundred poles lay in a scaffold chest that no port
+  reached any more, and a rib stood dark for want of thirty. A chest that must stay gets a filter for what it is there for.
+- With living things the first thing to run is what multiplies: seeds go back to the ground before anything that rots is asked for.
+- A spider sees its first stand done before it walks on (`when built`, by name), and that stand is chosen from the farthest cell of what must be done there.

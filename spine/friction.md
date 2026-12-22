@@ -133,3 +133,9 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - The judge's `unchecked` found a reader's tile that faced against its belt, which had been in the design for a week. More of that.
 - A roboport's own `request` for construction robots brings none; a hand beside it does.
 - `made`, `have`, `used`, `stands`, `ghosts`, `finished` and the alerts see Nauvis only, and nothing says so when a plan asks them of another planet.
+- A resume with 780 checkpoints in the folder took three minutes before the first line ran. Expected: the newest valid one found by its name, or old ones pruned.
+- A sushi loop's net with one more driver on it (the belt that takes rubbish off the loop, a hand between) never came back from the router; as one placed module with
+  a consuming port it takes seconds. Expected: a finding after some time, with the pair it is working on.
+- A collector or a turret as `ents/single.ent` in a module with an `@cells` port joins a net by a hand of another module: the best news of the week. It is not in the help.
+- "cannot reach ['g0']" for a consumer that stands *upstream* of the only driver of its item, on a belt that is already placed. Expected: "ice.feed lies upstream of c1".
+- A port called `field` or `rounds` at a placed loop's tile works as its driver; that a loop may be driven at any tile is not in the help either.
