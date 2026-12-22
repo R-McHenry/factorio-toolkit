@@ -3,7 +3,7 @@ inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_
 passive-provider-chest -17,-75
 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
 inserter -16,-74 W
-requester-chest 18,-75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
+requester-chest 18,-75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
 inserter 17,-75 E
 inserter 17,-76 W
 passive-provider-chest 18,-76

@@ -48,7 +48,7 @@ if __name__ == "__main__":
          "inserter -16,-75 E" + FEW, "passive-provider-chest -17,-75",
          "requester-chest -17,-74 " + ask({"tungsten-ore": 200}), "inserter -16,-74 W",
          # big drills and foundries
-         "requester-chest 18,-75 " + ask({"advanced-circuit": 20, "electric-engine-unit": 20, "tungsten-carbide": 40, "electric-mining-drill": 2}),
+         "requester-chest 18,-75 " + ask({"advanced-circuit": 20, "electric-engine-unit": 20, "tungsten-carbide": 20, "electric-mining-drill": 2}),
          "inserter 17,-75 E", "inserter 17,-76 W", "passive-provider-chest 18,-76",
          "requester-chest 25,-66 " + ask({"steel-plate": 50, "electronic-circuit": 30, "tungsten-carbide": 50, "refined-concrete": 20}),
          "inserter 24,-66 E", "inserter 24,-67 W", "passive-provider-chest 25,-67",

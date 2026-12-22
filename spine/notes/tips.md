@@ -97,3 +97,11 @@
   `do` may change until it has fired.
 - Three things a free-built bench never shows, so a checker looks for them (`lab/whole.py`, files in the order they are pasted): a pole whose
   wires lead to poles not there yet, a port whose power comes after it, a chest outside every port's 25 cells.
+- A fight spends its own weapons. The first worm took 13 of 30 turrets and 100 of 150 rounds, so the same set moved on to the second worm was
+  half a set, and lost everything with the spider. One full set for each fight, counted from what the last one left.
+- A patrol's ground is not the question, its round is (`lab/rounds.lua`): of six worms with ground under or beside the works, one walked through them.
+- A planet's first techs want its wild things picked, in the order of the tree, and robots' picking counts. The spider can do the whole round
+  in ten minutes (`lua/pick.lua`), and the same fruit is the first seeds and spoilage.
+- What travels a ring arrives at its count per lap, whatever the makers could take. The far ship's fuel stood at the end of a 55 second lap with
+  16 carbon under way, an eighth of what it burnt; it stopped half way out, and a ship that stops out there is lost.
+- When a bench takes an hour, make it resume: a save at its start and the plan's own checkpoints turn a change in the middle into minutes.

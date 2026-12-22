@@ -312,7 +312,7 @@ paste out/plant.fkp @0,0 ghosts
       acid1v: paste out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       paste out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
       ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
-      game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
+      game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret uranium-rounds-magazine
       when built ore1v and built coal1v and built acid1v and built lime1v
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
       game --file out/cargo_vulcanus.lua hub=swallow trip=4

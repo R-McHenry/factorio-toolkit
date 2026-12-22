@@ -33,6 +33,7 @@ module Hull box (-18, -18) (17, 47) {
   port mw2_: wire mw2.circuit
   port cell_: wire cell.circuit
 }
+# A lap takes 40 s and the fuel's makers stand at its end: two crafts a second want 100 carbon under way.
 # What the ring should hold, against what it holds: the hands' filters are the items it is short of.
 module Want<bill> box (0, -1) (1, 0) {
   l = Literal<file="ents/want.ent"> @(0, 0)
@@ -43,7 +44,7 @@ module Want<bill> box (0, -1) (1, 0) {
   port short: wire d.out
 }
 hull = Hull @(0, 0)
-want = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 60}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 12}, {index: 4, type: item, name: ice, quality: normal, comparator: "=", count: 40}, {index: 5, type: item, name: iron-ore, quality: normal, comparator: "=", count: 100}, {index: 6, type: item, name: carbon, quality: normal, comparator: "=", count: 40}]> @(9, 2)
+want = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 60}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 12}, {index: 4, type: item, name: ice, quality: normal, comparator: "=", count: 60}, {index: 5, type: item, name: iron-ore, quality: normal, comparator: "=", count: 100}, {index: 6, type: item, name: carbon, quality: normal, comparator: "=", count: 100}]> @(9, 2)
 metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=500> @(-3, 0)
 coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=300> @(0, 0)
 ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=300> @(3, 0)

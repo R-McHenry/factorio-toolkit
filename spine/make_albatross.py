@@ -27,8 +27,8 @@ def hand(key, x, y, d, item, limit="", kind="inserter"):
 READ = (E, 3)
 ring = [(E, y, "N") for y in range(FOOT, TOP, -1)] + [(x, TOP, "W") for x in range(E, W, -1)] \
     + [(W, y, "S") for y in range(TOP, FOOT)] + [(x, FOOT, "E") for x in range(W, E)]
-L += [("read: " if (x, y) == READ else "") + f"transport-belt {x},{y} {d}" + (" circuit_read_hand_contents=true circuit_contents_read_mode=2" if (x, y) == READ else "") for x, y, d in ring]
-L += ["transport-belt 5,0 N"] + [f"transport-belt {x},-1 E" for x in range(5, E)]
+L += [("read: " if (x, y) == READ else "") + f"fast-transport-belt {x},{y} {d}" + (" circuit_read_hand_contents=true circuit_contents_read_mode=2" if (x, y) == READ else "") for x, y, d in ring]
+L += ["fast-transport-belt 5,0 N"] + [f"fast-transport-belt {x},-1 E" for x in range(5, E)]
 L += [f"src{i}: bulk-inserter 4,{y} W use_filters=true circuit_set_filters=true" for i, y in ((1, -1), (2, 0))]
 # the bow, from the west: guns, railguns' places, collectors; the chunks' row runs under it and overboard
 for x in (-7, 1, 9):

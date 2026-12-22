@@ -36,13 +36,18 @@ PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agri
 HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())} | {"carbon-fiber": 100}}
 HOME["gleba"]["carbon-fiber"] = 100              # the rocket turrets are made on Nauvis
 SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
+# what a machine made on its planet still takes from Nauvis: it comes along for each of them that is pasted
+MAKES = {"foundry": {"steel-plate": 50, "electronic-circuit": 30, "refined-concrete": 20, "lubricant-barrel": 1},
+         "big-mining-drill": {"advanced-circuit": 10, "electric-engine-unit": 10, "electric-mining-drill": 1},
+         "biochamber": {"iron-plate": 20, "electronic-circuit": 5, "landfill": 1}, "agricultural-tower": {"steel-plate": 10, "electronic-circuit": 3, "landfill": 1},
+         "cryogenic-plant": {"processing-unit": 20, "refined-concrete": 40, "superconductor": 20}}
 # planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
 TRIPS = {
-    "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], {}), (["vulcanus_silo"], SILO)],
+    "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore", "vulcanus_cast"], {}), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], ROBOTS), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
-    "aquilo": ([(["aquilo_west"], {**LAND, "rocket-fuel": 100}), (["aquilo", "-aquilo_west"], ROBOTS), (["aquilo_lines"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
+    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba", "gleba_cells"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
+    "aquilo": ([(["aquilo_west"], {**LAND, "rocket-fuel": 100}), (["aquilo", "-aquilo_west"], ROBOTS), (["aquilo_lines", "aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 
 
@@ -72,7 +77,8 @@ def load(files, more, made):
     c.pop("rocket-silo", None)                       # made on the spot
     c.update(more)
     for k in made:
-        c.pop(k, None)
+        n = c.pop(k, 0)
+        c.update({i: m * n for i, m in MAKES.get(k, {}).items()})
     return +c
 
 
