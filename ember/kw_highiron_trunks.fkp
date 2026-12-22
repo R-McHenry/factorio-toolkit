@@ -35,63 +35,65 @@ e drops/routes/31 underground-belt 460,-120 S ug=out
 e drops/routes/32 underground-belt 460,-119 S ug=in
 e drops/routes/33 underground-belt 460,-114 S ug=out
 e drops/routes/34 underground-belt 460,-113 S ug=in
-e drops/routes/35 underground-belt 460,-108 S ug=out
-e drops/routes/36 transport-belt 455,-107 W
-e drops/routes/37 transport-belt 456,-107 W
-e drops/routes/38 transport-belt 457,-107 W
-e drops/routes/39 transport-belt 458,-107 W
-e drops/routes/40 transport-belt 459,-107 W
-e drops/routes/41 transport-belt 460,-107 W
-e drops/routes/42 transport-belt 454,-107 S
-e drops/routes/43 transport-belt 454,-106 S
-e drops/routes/44 underground-belt 454,-105 S ug=in
-e drops/routes/45 underground-belt 454,-100 S ug=out
-e drops/routes/46 transport-belt 454,-99 S
-e drops/routes/47 transport-belt 454,-98 S
-e drops/routes/48 transport-belt 454,-97 S
-e drops/routes/49 transport-belt 454,-96 S
-e drops/routes/50 transport-belt 461,-194 S
-e drops/routes/51 underground-belt 461,-193 S ug=in
-e drops/routes/52 underground-belt 461,-188 S ug=out
-e drops/routes/53 underground-belt 461,-187 S ug=in
-e drops/routes/54 underground-belt 461,-182 S ug=out
-e drops/routes/55 underground-belt 461,-181 S ug=in
-e drops/routes/56 underground-belt 461,-176 S ug=out
-e drops/routes/57 underground-belt 461,-175 S ug=in
-e drops/routes/58 underground-belt 461,-170 S ug=out
-e drops/routes/59 underground-belt 461,-169 S ug=in
-e drops/routes/60 underground-belt 461,-164 S ug=out
-e drops/routes/61 underground-belt 461,-163 S ug=in
-e drops/routes/62 underground-belt 461,-158 S ug=out
-e drops/routes/63 underground-belt 461,-157 S ug=in
-e drops/routes/64 underground-belt 461,-152 S ug=out
-e drops/routes/65 underground-belt 461,-151 S ug=in
-e drops/routes/66 underground-belt 461,-146 S ug=out
-e drops/routes/67 underground-belt 461,-145 S ug=in
-e drops/routes/68 underground-belt 461,-140 S ug=out
-e drops/routes/69 underground-belt 461,-139 S ug=in
-e drops/routes/70 underground-belt 461,-134 S ug=out
-e drops/routes/71 underground-belt 461,-133 S ug=in
-e drops/routes/72 underground-belt 461,-128 S ug=out
-e drops/routes/73 underground-belt 461,-127 S ug=in
-e drops/routes/74 underground-belt 461,-122 S ug=out
-e drops/routes/75 underground-belt 461,-121 S ug=in
-e drops/routes/76 underground-belt 461,-116 S ug=out
-e drops/routes/77 underground-belt 461,-115 S ug=in
-e drops/routes/78 underground-belt 461,-110 S ug=out
-e drops/routes/79 transport-belt 461,-109 S
-e drops/routes/80 transport-belt 461,-108 S
-e drops/routes/81 transport-belt 461,-107 S
-e drops/routes/82 transport-belt 456,-106 W
-e drops/routes/83 transport-belt 457,-106 W
-e drops/routes/84 transport-belt 458,-106 W
-e drops/routes/85 transport-belt 459,-106 W
-e drops/routes/86 transport-belt 460,-106 W
-e drops/routes/87 transport-belt 461,-106 W
-e drops/routes/88 transport-belt 455,-106 S
-e drops/routes/89 underground-belt 455,-105 S ug=in
-e drops/routes/90 underground-belt 455,-100 S ug=out
-e drops/routes/91 transport-belt 455,-99 S
-e drops/routes/92 transport-belt 455,-98 S
-e drops/routes/93 transport-belt 455,-97 S
-e drops/routes/94 transport-belt 455,-96 S
+e drops/routes/35 underground-belt 460,-110 S ug=out
+e drops/routes/36 transport-belt 455,-109 W
+e drops/routes/37 transport-belt 456,-109 W
+e drops/routes/38 transport-belt 457,-109 W
+e drops/routes/39 transport-belt 458,-109 W
+e drops/routes/40 transport-belt 459,-109 W
+e drops/routes/41 transport-belt 460,-109 W
+e drops/routes/42 transport-belt 454,-109 S
+e drops/routes/43 transport-belt 454,-108 S
+e drops/routes/44 underground-belt 454,-107 S ug=in
+e drops/routes/45 underground-belt 454,-102 S ug=out
+e drops/routes/46 transport-belt 454,-101 S
+e drops/routes/47 transport-belt 454,-100 S
+e drops/routes/48 transport-belt 454,-99 S
+e drops/routes/49 transport-belt 454,-98 S
+e drops/routes/50 transport-belt 454,-97 S
+e drops/routes/51 transport-belt 454,-96 S
+e drops/routes/52 transport-belt 461,-194 S
+e drops/routes/53 underground-belt 461,-193 S ug=in
+e drops/routes/54 underground-belt 461,-188 S ug=out
+e drops/routes/55 underground-belt 461,-187 S ug=in
+e drops/routes/56 underground-belt 461,-182 S ug=out
+e drops/routes/57 underground-belt 461,-181 S ug=in
+e drops/routes/58 underground-belt 461,-176 S ug=out
+e drops/routes/59 underground-belt 461,-175 S ug=in
+e drops/routes/60 underground-belt 461,-170 S ug=out
+e drops/routes/61 underground-belt 461,-169 S ug=in
+e drops/routes/62 underground-belt 461,-164 S ug=out
+e drops/routes/63 underground-belt 461,-163 S ug=in
+e drops/routes/64 underground-belt 461,-158 S ug=out
+e drops/routes/65 underground-belt 461,-157 S ug=in
+e drops/routes/66 underground-belt 461,-152 S ug=out
+e drops/routes/67 underground-belt 461,-151 S ug=in
+e drops/routes/68 underground-belt 461,-146 S ug=out
+e drops/routes/69 underground-belt 461,-145 S ug=in
+e drops/routes/70 underground-belt 461,-140 S ug=out
+e drops/routes/71 underground-belt 461,-139 S ug=in
+e drops/routes/72 underground-belt 461,-134 S ug=out
+e drops/routes/73 underground-belt 461,-133 S ug=in
+e drops/routes/74 underground-belt 461,-128 S ug=out
+e drops/routes/75 underground-belt 461,-127 S ug=in
+e drops/routes/76 underground-belt 461,-122 S ug=out
+e drops/routes/77 underground-belt 461,-121 S ug=in
+e drops/routes/78 underground-belt 461,-116 S ug=out
+e drops/routes/79 underground-belt 461,-115 S ug=in
+e drops/routes/80 underground-belt 461,-110 S ug=out
+e drops/routes/81 transport-belt 461,-109 S
+e drops/routes/82 transport-belt 456,-108 W
+e drops/routes/83 transport-belt 457,-108 W
+e drops/routes/84 transport-belt 458,-108 W
+e drops/routes/85 transport-belt 459,-108 W
+e drops/routes/86 transport-belt 460,-108 W
+e drops/routes/87 transport-belt 461,-108 W
+e drops/routes/88 transport-belt 455,-108 S
+e drops/routes/89 underground-belt 455,-107 S ug=in
+e drops/routes/90 underground-belt 455,-102 S ug=out
+e drops/routes/91 transport-belt 455,-101 S
+e drops/routes/92 transport-belt 455,-100 S
+e drops/routes/93 transport-belt 455,-99 S
+e drops/routes/94 transport-belt 455,-98 S
+e drops/routes/95 transport-belt 455,-97 S
+e drops/routes/96 transport-belt 455,-96 S

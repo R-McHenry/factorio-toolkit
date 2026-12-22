@@ -16,13 +16,13 @@ OLD = """  # Use the original press to open the bus even while the belted press 
   carry steel-plate 90 in @0,2
   carry iron-gear-wheel 90 in @0,2
   carry advanced-circuit 90 in @0,2"""
-PAIR = """  # Let the belted press start as soon as it has gears and spare chips.
-  when done portWorks and (made roboport >= 2 or (finished @-14,58 >= 45 and have advanced-circuit >= 45))
-  carry advanced-circuit 90 in @-16,53 --slot 2
-  when made roboport >= 3
-  carry steel-plate 45 in @0,2
-  carry iron-gear-wheel 45 in @0,2
-  carry advanced-circuit 45 in @0,2"""
+PAIR = """  # Keep the working press funded while the western assembly bench builds.
+  when made roboport >= 2
+  carry advanced-circuit 90 in @0,2 --slot 2
+  carry steel-plate 90 in @0,2 --slot 0
+  carry iron-gear-wheel 90 in @0,2 --slot 1
+  when done portWorks and (made roboport >= 3 or (finished @-14,58 >= 45 and have advanced-circuit >= 45))
+  carry advanced-circuit 90 in @-16,53 --slot 2"""
 EXPORT = """# Use the steel lift as a second outlet inside the first relay.
 [
   when done motorSteelLine
@@ -41,7 +41,26 @@ def integrated(text):
 
 def check(plan, cat, site):
     assert integrated(plan)==plan and plan.count(PAIR)==plan.count(EXPORT)==1
+    # Explicit input slots let each robot order reserve its own ingredient.
+    assert [(i['name'],i['amount']) for i in cat.recipe('roboport')['ingredients']]==[
+        ('steel-plate',45),('iron-gear-wheel',45),('advanced-circuit',45)]
+    assert plan.index('recipe @0,2 assembling-machine-1 roboport')>0
     assert plan.count('portWorks: paste kw_portworks.fkp @0,0 ghosts strict')==1
+    # Check both the unopened shared bin and the independent workshop cutoff.
+    from fk.planner.conditions import Look, holds, parse_cond
+    orders=re.findall(r'^  when (made steel-furnace .*)\n  carry steel-plate 48 in @-4,-4$',plan,re.M)
+    assert len(orders)==2
+    for clause,ports,deadline,furnaces,steel in zip(orders,(3,4),(124,128),(3,16),(850,1275)):
+        tokens=clause.replace('(', ' ( ').replace(')', ' ) ').split()
+        gate,n=parse_cond(tokens)
+        assert n==len(tokens)
+        def may_send(t,p,s=steel,f=furnaces):
+            return holds(gate,Look(tick=t*3600,made={'roboport':p,'steel-plate':s,'steel-furnace':f}))[0]
+        assert not may_send(deadline-1,ports-1)
+        assert may_send(deadline-1,ports) and may_send(deadline,ports-1)
+        assert not may_send(deadline,ports,s=steel-1) and not may_send(deadline,ports,f=furnaces-1)
+    if 'plantWorks: paste kw_district_works.fkp' in plan:
+        assert 'when research advanced-material-processing and (made roboport >= 3 or time >= 124m)\n  carry steel-plate 24 in @-4,-4' in plan
     cells={}
     pos={}
     def add(layout, dx=0, dy=0):

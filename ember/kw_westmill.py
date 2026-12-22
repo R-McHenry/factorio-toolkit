@@ -45,7 +45,7 @@ def plan():
     track('westRelay',PORT,'done moveWest')
     track('westQuarry',PITPORT,'done westRelay and done westFuel')
     track('westRoad',ROAD,'done westQuarry')
-    lines.extend(['[','  when done westQuarry and made roboport >= 2',
+    lines.extend(['[','  when done westQuarry and stands roboport >= 8',
                   '  westBooster: paste kw_port.fkp @-81,47 ghosts strict',']'])
     track('westAnchor',ANCHOR,'done westRoad and stands roboport >= 13 and (made roboport >= 10 or research land-mine)')
     track('westDig',PIT,'done westRoad')

@@ -171,8 +171,30 @@ def check(text, cat, stamp):
     print('Verified 19 belts and 1 long arm, four green machines, mixed red/green route and both lab rows.')
 
 
+def check_green_supply(plan, cat):
+    """Run the actual plan condition against production and stock boundaries."""
+    from fk.planner.conditions import Look, holds, parse_cond
+    orders=plan.split('on greenSupply repeat 180s when ')[1].split(']')[0]
+    condition, body=orders.split(' do [')
+    tokens=condition.replace('(', ' ( ').replace(')', ' ) ').split()
+    gate,n=parse_cond(tokens)
+    assert n==len(tokens)
+    assert cat.recipe('logistic-science-pack')['ingredients'][1]['name']=='inserter'
+    assert body.splitlines()[1:]==[f'  carry inserter 5 in @22,{y} --slot 1' for y in (41,44,47,50)]
+    def need(t, made, arms, packs, stock):
+        return holds(gate,Look(tick=t*3600,stock={'inserter':stock},
+            made={'inserter':made,'logistic-science-pack':1600+packs},
+            earlier=(((t-1)*3600,{'inserter':made-arms,'logistic-science-pack':1600}),)))[0]
+    assert need(115,2163,20,7,24) and need(115,2000,0,8,64)
+    assert not need(115,2163,20,7,23)
+    assert not need(115,2162,20,7,24) and not need(115,2163,19,7,24)
+    assert not need(115,2163,20,8,24) and not need(149,2163,20,7,64)
+    print('Four batches of five inserters verified, including the production and expiry limits.')
+
+
 if __name__ == '__main__':
     cat = Catalog.load()
+    check_green_supply(Path('kilnway-open.plan').read_text(),cat)
     stamp = compile_site(cat,False,NAME)
     for file in ('kilnway-open.plan','kilnway.plan'):
         print(file)

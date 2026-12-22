@@ -310,6 +310,9 @@ def furnace_supply(stem,endtick):
     bins={'west':((-78,50),(-78,51)), 'row':((-60,53),(-60,54)), 'bank':((-21,64),(-21,63))}
     monitored=set.union(*districts.values(),*(set(pair) for pair in bins.values()))
     tools={(-56,66):'west',(-16,53):'row',(0,2):'starter'}
+    ports={(-106,47):'mine',(77,58):'arms',(-81,47):'steel',(127,88):'bus'}
+    wing=read_layout('kw_stores_arms.fkp')
+    wing_sites={wing.xy(e):e.name for e in wing.entities.values()}
     reserve=(54,51)
     input_belts={(x,y) for x in range(-108,-76) for y in (55,65)}
     paired={(x,53) for x in range(-48,-33,2)}
@@ -327,11 +330,14 @@ def furnace_supply(stem,endtick):
             if not all(x0<=x<=x1 and y0<=y<=y1 for x,y in monitored):continue
             at={}
             keys_at={}
+            coverage={q:'absent' for q in ports if x0<=q[0]<=x1 and y0<=q[1]<=y1}
             for key,info in r['result']['seen'].items():
                 x,y,name=key.split('/')[-1].split(',')
                 point=int(x),int(y),name.split('#')[0]
                 q=offsets.get(point,point)[:2]
-                if (q in monitored or q in tools or q in extras or q==reserve) and info['state']=='standing':
+                if point[2]=='roboport' and q in coverage:
+                    coverage[q]=info['doing'] if info['state']=='standing' else info['state']
+                if (q in monitored or q in tools or q in extras or q in wing_sites or q==reserve) and info['state']=='standing':
                     at[q]=(point[2],info)
                     keys_at[q]=key
             line=[]
@@ -361,6 +367,13 @@ def furnace_supply(stem,endtick):
                 presses.append(key+' '+'/'.join(str(stock[item]) for item in
                                ('steel-plate','iron-gear-wheel','advanced-circuit')))
             if presses:print('       Port presses, steel/gears/red circuits (45 each)  '+', '.join(presses))
+            if coverage:
+                print('       Port sites  '+', '.join(ports[q]+' '+v for q,v in coverage.items()))
+            if all(x0<=x<=x1 and y0<=y<=y1 for x,y in wing_sites):
+                built=sum(q in at and (at[q][0]==name or
+                          (name=='assembling-machine-1' and at[q][0]=='assembling-machine-2'))
+                          for q,name in wing_sites.items())
+                print(f'       Inserter wing installed  {built}/{len(wing_sites)}')
             def stored(group,item):
                 return sum(n for q in group if q in at
                            for _,k,n in at[q][1].get('holds',[]) if k==item)

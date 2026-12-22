@@ -82,7 +82,11 @@ def integrated(plan, early_mines=False):
             plan = plan[:start]+replacement+plan[end:]
         # Preserve other early pickups in the same area of the active plan.
         plan = re.sub(r'(?m)^on grayPickup repeat 25s when [^\n]*< 112 [^\n]*\n','',plan)
-    current = '  when research fast-inserter\n  research logistic-robotics\n]\n[\n  when research military\n  research land-mine\n'
+    # A red-only opening moves fast inserters to slot two. Refill slot three
+    # with mines or logistics in either ordering of the opening technologies.
+    third = next(l.split()[3] for l in plan.splitlines() if l.startswith('  research gun-turret '))
+    assert third in ('advanced-material-processing','fast-inserter')
+    current = f'  when research {third}\n  research logistic-robotics\n]\n[\n  when research military\n  research land-mine\n'
     alternate = current.replace('research logistic-robotics','research reserve').replace(
         'research land-mine','research logistic-robotics').replace('research reserve','research land-mine')
     assert plan.count(current) + plan.count(alternate) == 1

@@ -435,7 +435,8 @@ on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter <
 ]
 # Bootstrap, starter power and scouting
 [
-  research gun-turret advanced-material-processing fast-inserter military military-2 stone-wall military-science-pack
+  # Both opening technologies use red packs only. Refill radar second and mines third.
+  research gun-turret fast-inserter advanced-material-processing military military-2 stone-wall military-science-pack
   decon 29,30,29,30
   request @-28,-2 requester-chest electronic-circuit=12
   # Secure the steam feed before the western wall takes the remaining pipes.
@@ -542,11 +543,11 @@ on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter <
   research explosives
 ]
 [
-  when research advanced-material-processing
+  when research fast-inserter
   research radar
 ]
 [
-  when research fast-inserter
+  when research advanced-material-processing
   research land-mine
 ]
 [
@@ -883,13 +884,13 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   carry advanced-circuit 8 in @-4,2
 ]
 [
-  # Let the belted press start as soon as it has gears and spare chips.
-  when done portWorks and (made roboport >= 2 or (finished @-14,58 >= 45 and have advanced-circuit >= 45))
+  # Keep the working press funded while the western assembly bench builds.
+  when made roboport >= 2
+  carry advanced-circuit 90 in @0,2 --slot 2
+  carry steel-plate 90 in @0,2 --slot 0
+  carry iron-gear-wheel 90 in @0,2 --slot 1
+  when done portWorks and (made roboport >= 3 or (finished @-14,58 >= 45 and have advanced-circuit >= 45))
   carry advanced-circuit 90 in @-16,53 --slot 2
-  when made roboport >= 3
-  carry steel-plate 45 in @0,2
-  carry iron-gear-wheel 45 in @0,2
-  carry advanced-circuit 45 in @0,2
 ]
 [
   at 93m
@@ -1097,13 +1098,13 @@ on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 
   carry iron-plate 65 out @3,72
   carry iron-plate 55 in @-8,40
 ]
-# The four green assemblers have a belted base load. Use spare construction
-# stock when the first arm orders have cleared. Four lots leave 24 in reserve.
-on greenSupply repeat 120s when time > 105m and time < 149m and have inserter >= 64 do [
-  carry inserter 10 in @22,41 --slot 1
-  carry inserter 10 in @22,44 --slot 1
-  carry inserter 10 in @22,47 --slot 1
-  carry inserter 10 in @22,50 --slot 1
+# Keep the four green assemblers belted. Once 420 inserters have been made
+# since the opening, a line making 20/min can send 20 from stock every three minutes.
+on greenSupply repeat 180s when time > 105m and time < 149m and (have inserter >= 64 or (made inserter >= 2163 and have inserter >= 24 and flow inserter >= 20/min and flow logistic-science-pack < 8/min)) do [
+  carry inserter 5 in @22,41 --slot 1
+  carry inserter 5 in @22,44 --slot 1
+  carry inserter 5 in @22,47 --slot 1
+  carry inserter 5 in @22,50 --slot 1
 ]
 # A filtered top-up joins the northern circuit line without cutting its feed.
 [
@@ -1159,7 +1160,7 @@ on relayGears repeat 30s when time >= 93m and made roboport < 4 do [
 ]
 [
   # The first two ports support the western mine and eastern arm line.
-  when research advanced-material-processing and (made roboport >= 2 or time >= 104m)
+  when research advanced-material-processing and (made roboport >= 3 or time >= 124m)
   carry steel-plate 24 in @-4,-4
 ]
 [
@@ -2670,13 +2671,13 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done study
   wire @16,30 small-electric-pole @14,31 small-electric-pole copper
 ]
-# Complete the copper upgrades alongside the first two ports. The steel presses
-# at the starter and west mill already have fuel and production under way.
+# Give the port connecting the shared steel bin first call on the next 48 steel.
+# Follow the workshop port with the second copper upgrade batch.
 [
   at 116m
-  when made steel-furnace >= 3 and made steel-plate >= 850
+  when made steel-furnace >= 3 and made steel-plate >= 850 and (made roboport >= 3 or time >= 124m)
   carry steel-plate 48 in @-4,-4
-  when made steel-furnace >= 16 and made steel-plate >= 1275
+  when made steel-furnace >= 16 and made steel-plate >= 1275 and (made roboport >= 4 or time >= 128m)
   carry steel-plate 48 in @-4,-4
 ]
 # Upgrade all eight steel pairs after the first seventeen steel furnaces.
@@ -2728,10 +2729,10 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   westRoad: paste kw_westmill_road.fkp @0,0 ghosts strict
   wire @-108,49 small-electric-pole @-114,49 small-electric-pole copper
 ]
-# Give the first two new ports to the mine and arm wing. The next port
-# covers the southern steel bin. Add the outer charging stop for the perimeter.
+# Wait for six original ports plus the mine and arm wing to stand. A finished
+# port still in transit can otherwise be diverted to the closer steel bin.
 [
-  when done westQuarry and made roboport >= 2
+  when done westQuarry and stands roboport >= 8
   westBooster: paste kw_port.fkp @-81,47 ghosts strict
 ]
 [

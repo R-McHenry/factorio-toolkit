@@ -6,6 +6,52 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Western mine first
+
+Use **Western mine first** in the [atlas](Kilnway-atlas.html) for `kw_pitworks124`, revision `f5521de`. The same orders run from 1h30 through 2h04. **West iron** shows the drill count, the two ore feeds and working furnaces at each survey. Select **Construction range** to see both spider stops.
+
+| At 2h, counting from the 1h30 start | Earlier starter | Coal pickups first | Early drill shop | Western mine first |
+|---|---:|---:|---:|---:|
+| Net buildings added | 2,972 | 3,857 | 3,445 | 3,982 |
+| Builders deployed | 160 | 149 | 150 | 198 |
+| Belts made | 1,510 | 2,874 | 2,594 | 2,878 |
+| Inserters made | 556 | 713 | 615 | 637 |
+| Drills made | 24 | 11 | 44 | 37 |
+| AM2s made | 23 | 20 | 28 | 31 |
+| New roboports made | 5 | 6 | 3 | 2 |
+| Iron plates made | 11,031 | 14,307 | 14,201 | 16,536 |
+| Copper plates made | 4,160 | 4,542 | 4,290 | 6,157 |
+
+These columns use `kw_shift120`, `kw_firelane128`, `kw_drillshop122` and `kw_pitworks124`. Production counts include material still in stock or in flight. Net building counts include removals. The [coal fixture](kw_firelane.py) delivered 187.5 plates per minute from ten furnaces and 131.25 with the central pickup missing. In the field the dedicated circuit pair for drills now takes two of the starting AM2s.
+
+The spider left with six builders, five drills, 87 belts, one splitter and 36 poles. The 1h35m10s western survey found 79 belts, eight poles and all five drills standing. At 1h39m45s eight drills were working. After scouting, the [dock](kw_dock.lua) located the spider at (15.68,3.99). By the second departure it had five drills, 31 belts, a splitter and 45 poles. At 2h03m50s the eastern ore line had 163 of 349 sites built. The isolated [dock test](kw_dockcheck.plan) received 225 belts within 68 seconds, and an immediate duplicate order added zero requests.
+
+| Western survey | Pit | Junction | Furnace bank | Drills working | Furnaces working | Missing belts across the three stamps |
+|---|---:|---:|---:|---:|---:|---:|
+| 1h49m55s | 137/157 | 97/110 | 191/228 | 0 | 0 | 38 |
+| 1h57m55s | 145/157 | 110/110 | 228/228 | 7 | 16 | 1 |
+| 2h03m50s | 147/157 | 110/110 | 228/228 | 10 | 16 | 0 |
+
+At the last survey, the two rows had ten and six furnaces working. Only ten drill positions remained unbuilt. Between 1h57 and 2h04 the factory made 6,469 iron plates, an average of 924 per minute across the base. At 2h04 the run had accepted all 5,638 submitted sites, confirmed 4,158 through orders and surveys, and gained 4,187 standing structures. Of 228 builders, 160 were idle. Of 1,478 ghosts, 1,103 lay outside construction range. The starter press held 50 gears. Its next red circuits and steel were waiting for port number three, and both other port presses were still ghosts.
+
+### Which port the bots built
+
+In `kw_pitworks124` the second new port was made by 1h42. Seven ports stood at that instant. At 1h43 the eighth was up. The survey showed it at (−81,47), the steel bin, with (77,58) still a ghost. The west order had been released while the new port was in transit.
+
+**Early starter port orders** in the atlas shows `kw_portpair118`. Both extra sets of circuits reached the original press. At 1h57m55s it had 90 circuits, 110 gears, 22 steel and 68 steel on order. The furnace assembler had another 62 steel on order. At 1h58 the factory had made two new ports, the same count as the western run. Net construction was 3,850 compared with 3,932 in that run. All 4,794 sites were accepted and 3,677 confirmed. Power met demand and the run recorded no losses. All 96 sites in the eastern inserter wing were still ghosts.
+
+Give the western storage port an order when eight ports **stand**. That leaves the arm wing as the only new port in the first construction district. Hold 72 plates of furnace upgrades for port three or 124m, then another 48 for port four or 128m. These [steel checks](kw_steelexport.py) exercise the production and time thresholds on both plans.
+
+The delivery test `kw_eastport105` ran from 1h30 to 1h45 with the previous research queue. At 1h42 the second new port was ready and seven stood. The eastern district went out at 1h43, then the storage port order at 1h43m35s. At 1h44m55s the port at (77,58) was standing and working, the pit at (−106,47) had power and (−81,47) was a ghost. This verifies the eastern connection before the wing goes up. Run `python -B kw_window.py kw_portpair118 kw_eastport105 --supply --end 105` to compare the port sites and installed wing pieces. The new 124m and 128m limits still need a field observation.
+
+The 1h58 trial waited until 1h51m10s to place the wing. Its red-only technology sat behind advanced material processing, which stayed at 69% through 1h42. The current plan spends ten red packs on gun turrets and 30 on fast inserters before asking for green packs. Radar now refills the second queue slot and land mines the third, preserving the later research order. The seven-slot queue check passes for both plans. The earlier run consumed 49 red packs by 1h32. The new research order has yet to run in the field. The first wing order is scheduled for 96m as soon as the technology is ready.
+
+### Full order with the later western visit
+
+`kw_westcrew136` sent the spider west after the perimeter survey. It left the western pit with its five drills and 50 belts still aboard. At 2h15 all seven district orders had gone out. At 2h16 there were 23,129 distinct submissions, 23,128 accepted and 4,093 confirmed by a survey or completion event. The net gain was 4,477 buildings with 179 builders and 11 standing ports. Of 18,810 ghosts, 12,991 were beyond construction range. The grid met demand at every interval. The run recorded no combat losses. Research reached 59% of explosives. Military, purple, yellow and space science, uranium mining and flight still had zero output.
+
+A small worm at (456.52,−104.15) blocked the northern iron tunnel at (455,−105). The [revised crossing](kw_highiron.py) uses two southbound tunnels from y = −107 to −102. Run `python -B kw_highiron.py --lab` to reproduce the old obstruction and check all 49 belt sites with both the worm and the spawner in place. Both rows of copper still pass west. The new route adds two surface belts to the heavy district.
+
 ### Full deployment at 2h30
 
 Select **Quarry, west bank and bus** in the [atlas](Kilnway-atlas.html) for `kw_mainworks150`, the run of `d100860`. It starts at 1h30, orders all seven district groups and runs to 2h30. The 13th port was standing at 2h10m30s. The full order went out at 2h15. All 2,973 sites in the advanced production stamp and 821 in the flight stamp were accepted. The two twelve-machine science lines remained ghosts.

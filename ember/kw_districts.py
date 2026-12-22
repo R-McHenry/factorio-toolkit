@@ -399,6 +399,16 @@ def check_supply(plan):
     bank = track('bank: paste kw_scholar_steel.')
     assert bank[0]=='at 94m15s' and bank[1].startswith('bank: paste ')
     assert track('moveWest: decon')[:2]==['at 94m15s','when done starterReach and done copper']
+    # At 101m30s the second fresh port is made but its delivery is still open.
+    tokens=track('westBooster: paste')[0].split()[1:]
+    gate,n=parse_cond(tokens)
+    assert n==len(tokens)
+    for standing,ordered,ok in [(7,True,False),(8,True,True),(8,False,False)]:
+        state=Look(tick=101*3600+1800,made={'roboport':2},stands={'roboport':standing},
+                   done=frozenset(['westQuarry'] if ordered else []))
+        assert holds(gate,state)[0]==ok
+    works=read_layout('kw_district_works.fkp')
+    assert [works.xy(e) for e in works.entities.values() if e.name=='roboport']==[REACH]
     # A partially built red pickup, steel mill or shop has no bearing on the
     # electric feed from the standing starter grid.
     shop = track('machineFeed: paste')
@@ -466,7 +476,7 @@ def verify():
         assert f'  {gate}\n  {tag}: paste ' in current,tag
     assert 'when done westBins\n  westPlug: decon -60,60,-60,60\n  when built westPlug\n  westLink: paste ' in current
     assert 'when research fast-inserter\n  armWing: paste kw_stores_arms.fkp ' in current
-    assert 'when done westQuarry and made roboport >= 2\n  westBooster: paste ' in current
+    assert 'when done westQuarry and stands roboport >= 8\n  westBooster: paste ' in current
     assert 'when built westBooster and done westDraw\n  releaseWestSteel: decon ' in current
     assert '  when built steel\n  upgrade @-24,59 ' in current
     assert '  when done bank\n  wire @-50,51 ' in current

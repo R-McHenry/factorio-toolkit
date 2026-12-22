@@ -32,17 +32,19 @@ underground-belt 460,-120 S ug=out
 underground-belt 460,-119 S ug=in
 underground-belt 460,-114 S ug=out
 underground-belt 460,-113 S ug=in
-underground-belt 460,-108 S ug=out
-transport-belt 455,-107 W
-transport-belt 456,-107 W
-transport-belt 457,-107 W
-transport-belt 458,-107 W
-transport-belt 459,-107 W
-transport-belt 460,-107 W
-transport-belt 454,-107 S
-transport-belt 454,-106 S
-underground-belt 454,-105 S ug=in
-underground-belt 454,-100 S ug=out
+underground-belt 460,-110 S ug=out
+transport-belt 455,-109 W
+transport-belt 456,-109 W
+transport-belt 457,-109 W
+transport-belt 458,-109 W
+transport-belt 459,-109 W
+transport-belt 460,-109 W
+transport-belt 454,-109 S
+transport-belt 454,-108 S
+underground-belt 454,-107 S ug=in
+underground-belt 454,-102 S ug=out
+transport-belt 454,-101 S
+transport-belt 454,-100 S
 transport-belt 454,-99 S
 transport-belt 454,-98 S
 transport-belt 454,-97 S
@@ -77,17 +79,17 @@ underground-belt 461,-116 S ug=out
 underground-belt 461,-115 S ug=in
 underground-belt 461,-110 S ug=out
 transport-belt 461,-109 S
-transport-belt 461,-108 S
-transport-belt 461,-107 S
-transport-belt 456,-106 W
-transport-belt 457,-106 W
-transport-belt 458,-106 W
-transport-belt 459,-106 W
-transport-belt 460,-106 W
-transport-belt 461,-106 W
-transport-belt 455,-106 S
-underground-belt 455,-105 S ug=in
-underground-belt 455,-100 S ug=out
+transport-belt 456,-108 W
+transport-belt 457,-108 W
+transport-belt 458,-108 W
+transport-belt 459,-108 W
+transport-belt 460,-108 W
+transport-belt 461,-108 W
+transport-belt 455,-108 S
+underground-belt 455,-107 S ug=in
+underground-belt 455,-102 S ug=out
+transport-belt 455,-101 S
+transport-belt 455,-100 S
 transport-belt 455,-99 S
 transport-belt 455,-98 S
 transport-belt 455,-97 S

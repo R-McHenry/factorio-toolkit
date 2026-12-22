@@ -13,7 +13,7 @@ import sys
 from fk.api import Catalog, read_layout
 from fk.planner import plan as parser
 from kw_frontier_east import terrain
-from kw_basin import trunk
+from kw_basin import EXCLUDE, trunk
 from kw_eastmill import STEP
 from spine_build import Parts
 
@@ -39,13 +39,19 @@ def build():
     # The cliffs are five tiles thick at x454-455. Tunnel under their narrow
     # section at 460-461 before returning west and crossing both copper belts.
     p = Parts()
-    for x,y,out,bend in ((460,-210,454,-107),(461,-194,455,-106)):
+    # The 135m survey found a worm at (456.52,-104.148). Pass under
+    # its footprint and the two copper lanes. Keep straight approaches.
+    for x,y,out,bend in ((460,-210,454,-109),(461,-194,455,-108)):
         p.col(x,y,y)
-        trunk(p,x,y+1,'S',bend-y-1)
+        if x==460:
+            trunk(p,x,y+1,'S',-113-y-1)
+            p.under(x,-113,-110)
+        else:
+            trunk(p,x,y+1,'S',bend-y-1)
         p.row(out+1,x,bend,'W')
-        p.col(out,bend,-106)
-        p.under(out,-105,-100)
-        p.col(out,-99,-96)
+        p.col(out,bend,-108)
+        p.under(out,-107,-102)
+        p.col(out,-101,-96)
     p.save(TRUNKS,f'''module IronDrops box (454,-210) (461,-96) {{
   routes = Literal<file="{TRUNKS}.ent"> @(0,0)
   port west: out iron-ore @(454,-96,s)
@@ -108,6 +114,8 @@ def check():
                 pt = x+int(a),y+int(b)
                 occupied[pt] = name
                 ext[pt] = e.name
+    worm={(x,y) for x in range(455,458) for y in range(-106,-102)}
+    assert not (worm & occupied.keys()), worm & occupied.keys()
     assert ext[ANCHOR]=='small-electric-pole'
     assert all(ext[pt]=='roboport' for pt in ports)
     assert sum(1 for n in occupied.values() if n=='kw_frontier_wave')==60
@@ -130,6 +138,7 @@ def check():
             total[e.name]+=1
             for q in area:
                 assert q[1]<=-96 and q not in occupied,(q,occupied.get(q))
+                assert q not in worm and q not in EXCLUDE, ('expansion',q)
                 assert q not in blocked and (q[0]//32,q[1]//32) in chunks,('terrain',q)
                 assert all(max(abs(q[0]-i),abs(q[1]-j))>=3 for i,j in nests),('nest',q)
                 assert any(max(abs(q[0]-i),abs(q[1]-j))<55 for i,j in ports),('reach',q)
@@ -179,6 +188,7 @@ def check():
                 assert d==12 and pt[0]==467
                 pt = 466,-210 if pt[1]<=-210 else -194
             elif ug=='in':
+                assert belts[pt[0]-dx,pt[1]-dy][1]==d, ('side feed',pt)
                 pt = next(((pt[0]+k*dx,pt[1]+k*dy) for k in range(2,6)
                            if belts.get((pt[0]+k*dx,pt[1]+k*dy))==(kind,d,'out')),None)
                 assert pt,('missing tunnel',x,y)
@@ -191,7 +201,42 @@ def check():
     print('Equipment',total)
 
 
+def check_crossing():
+    """Exercise the compiled iron and copper crossing with both observed enemies."""
+    from fk.api import Oracle
+    lane=read_layout('kw_district_heavy.fkp')
+    tiles=[]
+    for k,e in lane.entities.items():
+        x,y=lane.xy(e)
+        if 449<=x<=468 and -115<=y<=-96:
+            assert e.name in ('transport-belt','underground-belt')
+            tiles.append([e.name,x,y,lane.dir(e) or 0])
+    assert len(tiles)==49
+    # Isolated lab. The negative control is the exact tile rejected at 135m.
+    with Oracle(name='kw-crossing',research='all') as game:
+        result=json.loads(game._send("""
+local s=game.get_surface('oracle')
+local f=game.forces.oracle
+s.request_to_generate_chunks({456,-104},1)
+s.force_generate_chunk_requests()
+local worm=s.create_entity{name='small-worm-turret',force='enemy',position={456.52,-104.148}}
+local nest=s.create_entity{name='spitter-spawner',force='enemy',position={461.5,-99.5}}
+local function fits(n,x,y,d)
+  return s.can_place_entity{name=n,force=f,position={x+0.5,y+0.5},direction=d}
+end
+local report={enemies=worm~=nil and nest~=nil,old=fits('underground-belt',455,-105,8),clear=0,blocked={}}
+for _,p in ipairs(helpers.json_to_table([=[%s]=])) do
+  if fits(p[1],p[2],p[3],p[4]) then report.clear=report.clear+1
+  else report.blocked[#report.blocked+1]=p end
+end
+rcon.print(helpers.table_to_json(report))""" % json.dumps(tiles)))
+        assert result['enemies'] and not result['old'],result
+        assert result['clear']==len(tiles),result
+    print('Oracle reproduced the blocked old entrance and cleared all 49 revised belt sites.')
+
+
 if __name__=='__main__':
     if '--build' in sys.argv:
         build()
     check()
+    if '--lab' in sys.argv:check_crossing()

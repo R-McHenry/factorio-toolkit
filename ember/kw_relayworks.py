@@ -196,10 +196,12 @@ def check(text=None):
         from kw_steelexport import PAIR
         assert p.count(PAIR)==1
         assert p.count('carry advanced-circuit 90 in @-16,53 --slot 2')==1
-    for item in ('steel-plate','advanced-circuit','iron-gear-wheel'):
-        assert p.count(f'carry {item} 45 in @0,2')==(3 if paired else 2)
+    for slot,item in enumerate(('steel-plate','iron-gear-wheel','advanced-circuit')):
+        assert p.count(f'carry {item} 45 in @0,2')==2
         if local:
-            assert p.count(f'carry {item} 90 in @0,2')==(0 if paired else 1)
+            assert p.count(f'carry {item} 90 in @0,2')==1
+        if paired:
+            assert f'carry {item} 90 in @0,2 --slot {slot}' in PAIR
     assert 'when done portChips\n  carry iron-plate 72 in @39,-27' in p
     cat=Catalog.load()
     occupied={}

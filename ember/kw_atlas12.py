@@ -68,8 +68,10 @@ def data():
     owners={label:label if label in INDIVIDUAL else 'plant'+zone[0].upper()+zone[1:]
             for zone,labels in ZONES.items() for label in labels.split()}
     unopened=set(owners.values())-{'uranium'}
-    from kw_outrider import stops
-    terrain['shuttle']=stops(Path('kilnway-open.plan').read_text())
+    from kw_outrider import stops,west_stops
+    campaign=Path('kilnway-open.plan').read_text()
+    terrain['shuttle']=stops(campaign)
+    terrain['pitRoute']=west_stops(campaign)
     terrain['waves']=[]
     for caption,_,order in WAVES:
         tags=set(unopened) if order=='*' else set(order.split())
@@ -124,9 +126,15 @@ def scope():
 # New openings share the same views, production table and map labels.
 TIMELINE='kw_mainworks150'
 REVISED='kw_shift120'
+TRACKED=(TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118')
 OPENINGS={
     TIMELINE:'Quarry, west bank and bus',
     REVISED:'Original AM2 feeder and early arms',
+    'kw_portpair118':'Early starter port orders',
+    'kw_pitworks124':'Western mine first',
+    'kw_westcrew136':'Western mine after scouting',
+    'kw_drillshop122':'Early circuit shop for drills',
+    'kw_firelane128':'Direct coal for the belt mill',
     'kw_westworks119':'Direct furnace feed trial',
     'kw_shuttle113':'Mobile mine and reload',
     'kw_prospector100':'Mobile mine crew and AM2 feed',
@@ -294,8 +302,8 @@ def survey_layers(sites):
     for run in OPENINGS:
         recent.extend(history_layer(sites,run))
         recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430,7490,7670,7795,7905,7910,8390,8990,9590)))
-    add_timeline(recent, TIMELINE)
-    add_timeline(recent, REVISED)
+    for run in TRACKED:
+        add_timeline(recent,run)
     return (recent + history_layer(sites, 'kw_supplyfirst105b') +
             read_layers(sites, 'kw_supplyfirst105b', (5985,6295)) +
             history_layer(sites, 'kw_direct110') +
@@ -363,6 +371,30 @@ def survey_layers(sites):
             read_layers(sites, 'kw_fortress116', (5985, 6210, 6300, 6715, 6955)))
 
 
+@lru_cache(None)
+def west_sites():
+    maps=[]
+    for name in ('pit','bridge','bank'):
+        l=read_layout('kw_westmill_'+name+'.fkp')
+        maps.append([(*l.xy(e),e.name) for e in l.entities.values()])
+    assert list(map(len,maps))==[157,110,228]
+    return maps
+
+
+def west_summary(seen):
+    """Only show the three counts together where all sites were surveyed."""
+    stats=[]
+    for sites in west_sites():
+        if any(q not in seen for q in sites):
+            return None
+        standing=sum(seen[q]['state']=='standing' for q in sites)
+        working=sum(seen[q]['state']=='standing' and seen[q]['doing']=='working'
+                    for q in sites if q[2] in ('electric-mining-drill','stone-furnace'))
+        gaps=sum(seen[q]['state']=='ghost' for q in sites if q[2]=='transport-belt')
+        stats.append([standing,len(sites),working,gaps])
+    return stats
+
+
 def read_layers(sites, run, times):
     from collections import Counter
     from kw_window import record
@@ -378,7 +410,8 @@ def read_layers(sites, run, times):
             if r.get('row')!='view':continue
             seconds=int(r['tick']/60)
             expedition=r.get('words','').startswith(('read 220,-70,306,-1','read 84,-70,304,42'))
-            if seconds not in times and not expedition:continue
+            on_pit=r.get('words','').startswith('read -162,46,-73,92')
+            if seconds not in times and not (expedition or on_pit):continue
             # A narrower read shares the timestamp with the district sweep.
             if seconds==7910 and r.get('words','').startswith('read -80,-80,'):continue
             seen={}
@@ -408,6 +441,7 @@ def read_layers(sites, run, times):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
             if expedition:zone='Ore shuttle'
+            if on_pit:zone='West iron'
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
             if run in OPENINGS:label += ' · '+OPENINGS[run]
             if run == 'kw_supplyfirst105b':label += ' · Fast inserter allocation'
@@ -448,7 +482,8 @@ def read_layers(sites, run, times):
             if run == 'kw_lift105':label += ' · Direct pickups'
             layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
             match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
-            if run in (TIMELINE,REVISED) and match:
+            if run in TRACKED and match:
+                layer['west']=west_summary(seen)
                 a,b,c,d=map(int,match.groups())
                 if a<=-167 and b<=-38 and c>=142 and d>=100:
                     layer.update(second=seconds,area=[a,b,c,d])
@@ -661,6 +696,13 @@ function statusLine(){
    }
    toggle('rimStats').textContent=parts.join(' · ');return
  }
+ if(tabs[ix]?.[0]==='West iron'&&layer?.west){
+   const lines=layer.west.map(([built,total,active,belts],i)=>{
+     const title=['Pit','Junction','Furnaces'][i];
+     return title+' '+built+'/'+total+(i===1?'':' · '+active+' working')+(belts?' · '+belts+' belt ghost'+(belts===1?'':'s'):'');
+   });
+   toggle('rimStats').textContent=lines.join('    /    ');return
+ }
  if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.issued.toLocaleString()+' accepted · '+layer.seen.toLocaleString()+' confirmed in this run · '+layer.count.toLocaleString()+' orders match this plan · '+layer.bots+' builders · '+layer.outside.toLocaleString()+' jobs out of reach';return}
  if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
  const filled=toggle('inland').checked;
@@ -701,8 +743,9 @@ function mark(){
 }
 function visibleRow(i,k){return i<field.planned?show(k):!waveKeys&&!toggle('priority').checked&&!!layer?.state[i]&&toggle('builds').checked}
 function route(){
- if(!(tabs[ix]?.[0]==='Ore shuttle'||(waveKeys&&waveBox.value==='0')))return;
- const pts=field.shuttle.map(([i,j])=>[i*z+X,j*z+Y]);
+ const pit=tabs[ix]?.[0]==='West iron';
+ if(!(pit||tabs[ix]?.[0]==='Ore shuttle'||(waveKeys&&waveBox.value==='0')))return;
+ const pts=(pit?field.pitRoute:field.shuttle).map(([i,j])=>[i*z+X,j*z+Y]);
  c.save();c.setLineDash([5,4]);c.strokeStyle='#ffd485';c.lineWidth=1.6;
  c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);
  c.textAlign='center';c.textBaseline='middle';c.font='bold 11px system-ui';
