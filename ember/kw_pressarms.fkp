@@ -3,4 +3,4 @@ inst core literal origin 0,0 rot 0
 e core/1 inserter 1,-2 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e core/2 inserter 1,0 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"roboport","type":"item"}}'
 e core/3 inserter -3,-2 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":32,"first_signal":{"name":"steel-furnace","type":"item"}}'
-e core/4 fast-inserter 3,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":36,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e core/4 inserter 3,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":36,"first_signal":{"name":"assembling-machine-2","type":"item"}}'

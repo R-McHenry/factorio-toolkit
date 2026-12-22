@@ -6,6 +6,36 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Mobile construction reaches eastern iron before the fixed relays
+
+Run `python -B kw_outrider.py kw_shuttle113` from this directory with FK on the Python path. In the [atlas](Kilnway-atlas.html), choose **Ore shuttle** and **Construction range**. The numbered sites are the return route from the mine. Choose **Mobile mine and reload** in the view menu to compare it to construction. The field surveys and the lab fixture measure different things.
+
+The spider started with ten coal, no robots and vehicle logistics locked. In the two-minute [spur test](kw_spider_trial.plan), the home network loaded 12 robots, 40 belts and four drills using ordinary inventory orders. All 40 belts left the trunk. All 31 positions in the inspected part of the spur stood. The exact surveyed area matters because the spur continues west beyond it.
+
+The opening now separates northern copper from eastern iron. This removes three unexplored chunks from the first paste's bounding box. The [priority order](kw_firstshift.py) sets aside the first two long arms and the copper crossing for construction supply. During the main run eight of the 16 requested builders boarded by 92m40s. The first cargo held 87 belts, 38 poles, one splitter and five drills. At the first return, network robots reclaimed 28 fuel cells, six heat pipes, a pump and a storage chest picked up during teardown. At 103m03s the spider left again with 31 belts, 54 poles and the remaining drill. The belt order had asked for 225.
+
+| Survey in `kw_shuttle113` | Confirmed ore line | Drills | Belts | Poles | Splitters | Eastern relays |
+|---|---:|---:|---:|---:|---:|---:|
+| 1h36m40s | 91 / 349 | 4 | 57 | 29 | 1 | 0 |
+| 1h50m29s | 177 / 349 | 5 | 118 | 53 | 1 | 0 |
+
+At 1h50m29s the output belt held 58 iron ore. All five drills were waiting for belt space. These counts combine the spider and any work in range of permanent robots. The mine needs a continuous belt to the mill. The next load asks for 170 belts, one splitter and three drills to cover the measured gaps. The new repeat order checks for 120 stocked belts, 80 outstanding belt sites and fewer than 13 ports at 15-minute intervals after docking. That repeat was added after the measurement. The [route check](kw_outrider.py) puts every mine, ore belt, splitter and trunk power pole within 18 tiles per axis of a stop. The three future ports and their five spur poles are separate.
+
+At 1h53 the field record showed 4,659 accepted sites, 2,317 confirmed sites and 2,408 net additions. No paste or wire errors occurred. The 20-piece port workshop stood. The western pit survey at 1h51m50s showed nine of 20 drills, all waiting for output space. The standard inserter at (3,0) was working and the AM2 count reached 15.
+
+| Production since 1h30 through 1h53 | `kw_mainline128` | `kw_workshop140` | `kw_shuttle113` |
+|---|---:|---:|---:|
+| Drills | 25 | 12 | 35 |
+| Roboports | 2 | 2 | 3 |
+| AM2s | 31 | 31 | 15 |
+| Iron plates | 11,871 | 11,359 | 8,512 |
+| Belts | 2,222 | 2,280 | 1,286 |
+| Net buildings | 3,459 | 3,039 | 2,408 |
+
+The mobile run gained mining reach and lost early iron and construction throughput. Finish the western ore and fuel connections in parallel with the shuttle. At 1h51m50s the starter belt press at (17,65) held gears but lacked plates. The [integrated arm test](KILNWAY-LAB.md) measures what the connected iron and copper feeds deliver.
+
+The earlier `kw_workshop140` preview of the plate feeds reached 2h20 with 5,497 net buildings, 203 construction robots, six new ports, 53 drills and 1,414 steel. It made 155 green, 94 military and 156 blue packs. Of 7,602 accepted positions it had confirmed 5,295. At 2h04 two missing underground ends at (−48,23) and (−43,23) still blocked the copper route. Both stood by 1h39m45s in the mobile run.
+
 ### The bus workshop comes within reach at 2h08
 
 Select **Bus workshop and eastern iron first** in the [atlas](Kilnway-atlas.html). The `kw_mainline128` field replay started at 1h30. At 2h07m50s the (127,88) port was working. The survey counted **262 of 298 workshop positions**, **88 of 94 metal lane connections**, and **90 of 96 inserter wing positions**. This measures construction. Only the cable assembler stood in the 12-machine workshop. Three of the six arm machines were missing. No plates were on the surveyed bus section. The gaps there were three splitters and three underground ends. The progress table removes inherited sites and matches exact entity types. That gives 348 of 390 new sites across the bus, shop and port.

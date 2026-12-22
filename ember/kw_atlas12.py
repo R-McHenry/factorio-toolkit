@@ -64,10 +64,12 @@ def data():
             terrain['spans'].append([x,y,x+1])
     terrain['planned']=len(rows)
     # Use the same labels as the compiler. Keep independently ordered stamps
-    # (especially the western chain and uranium) separate from the six waves.
+    # (especially the western chain and uranium) separate from the district orders.
     owners={label:label if label in INDIVIDUAL else 'plant'+zone[0].upper()+zone[1:]
             for zone,labels in ZONES.items() for label in labels.split()}
     unopened=set(owners.values())-{'uranium'}
+    from kw_outrider import stops
+    terrain['shuttle']=stops(Path('kilnway-open.plan').read_text())
     terrain['waves']=[]
     for caption,_,order in WAVES:
         tags=set(unopened) if order=='*' else set(order.split())
@@ -121,6 +123,11 @@ def scope():
 
 # New openings share the same views, production table and map labels.
 OPENINGS={
+    'kw_shuttle113':'Mobile mine and reload',
+    'kw_prospector100':'Mobile mine crew and AM2 feed',
+    'kw_trestle111':'Belt shuttle with late boarding',
+    'kw_trailhead101':'First mobile mine',
+    'kw_workshop140':'Plate feeds and workshop',
     'kw_mainline128':'Bus workshop and eastern iron first',
     'kw_ironflight141':'Engine lift and science circuits',
     'kw_twostream124':'Independent ore lines and steel exports',
@@ -346,7 +353,8 @@ def read_layers(sites, run, times):
             r=json.loads(s)
             if r.get('row')!='view':continue
             seconds=int(r['tick']/60)
-            if seconds not in times:continue
+            expedition=r.get('words','').startswith(('read 220,-70,306,-1','read 84,-70,304,42'))
+            if seconds not in times and not expedition:continue
             # A narrower read shares the timestamp with the district sweep.
             if seconds==7910 and r.get('words','').startswith('read -80,-80,'):continue
             seen={}
@@ -375,6 +383,7 @@ def read_layers(sites, run, times):
             if run in ('kw_drive115','kw_reach110'):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
+            if expedition:zone='Ore shuttle'
             label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
             if run in OPENINGS:label += ' · '+OPENINGS[run]
             if run == 'kw_supplyfirst105b':label += ' · Fast inserter allocation'
@@ -441,7 +450,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8]];
+const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -535,6 +544,7 @@ waveBox.onchange=()=>{
    box[0]=Math.min(box[0],x-4);box[1]=Math.min(box[1],y-4);
    box[2]=Math.max(box[2],x+width+4);box[3]=Math.max(box[3],y+height+4)
  }
+ if(Number(waveBox.value)===0)box.splice(0,4,64,-81,317,50);
  tabs[waveView]=[group.label,...box];
  select(waveView)
 };
@@ -600,6 +610,22 @@ function mark(){
  const a=i*z+X,b=j*z+Y,d=c.measureText(s).width+13;c.fillStyle='#09131de8';c.fillRect(a-d/2,b-11,d,17);c.fillStyle='#d0dfea';c.fillText(s,a,b+1)}
 }
 function visibleRow(i,k){return i<field.planned?show(k):!waveKeys&&!toggle('priority').checked&&!!layer?.state[i]&&toggle('builds').checked}
+function route(){
+ if(!(tabs[ix]?.[0]==='Ore shuttle'||(waveKeys&&waveBox.value==='0')))return;
+ const pts=field.shuttle.map(([i,j])=>[i*z+X,j*z+Y]);
+ c.save();c.setLineDash([5,4]);c.strokeStyle='#ffd485';c.lineWidth=1.6;
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);
+ c.textAlign='center';c.textBaseline='middle';c.font='bold 11px system-ui';
+ for(const [i,[x,y]] of pts.entries()){
+   if(toggle('reach').checked){
+     const r=21.21*z;c.fillStyle='rgba(255,212,133,.044)';c.fillRect(x-r,y-r,2*r,2*r);
+     c.strokeStyle='rgba(255,212,133,.44)';c.strokeRect(x-r,y-r,2*r,2*r);
+   }
+   c.beginPath();c.arc(x,y,9,0,Math.PI*2);c.fillStyle='#ffd485';c.fill();
+   c.fillStyle='#192631';c.fillText(String(i+1),x,y+.4);
+ }
+ c.restore()
+}
 function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,ghosts=0,orders=0;let gap=Math.min(z*.08,.9);
  for(let i=0;i<rows.length;i++){let [a,b,d,e,k]=rows[i],x=a*z+X,y=b*z+Y;if(!visibleRow(i,k)||x>w||x+d*z<0||y>h||y+e*z<0)continue;n++;
  const [tag,s,item,r,dir]=names[k];const code=layer?.state[i];if(code===1)standing++;else if(code===2)ghosts++;else if(code===3)orders++;c.fillStyle=i===active?'white':layer?(code===1?'#6fe5c3':code===2?'#ffa54f':code===3?'#609bd8':'#233541'):colours[k];c.fillRect(x+gap,y+gap,d*z-2*gap,e*z-2*gap);
@@ -608,7 +634,7 @@ function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,gh
  c.save();c.translate(x+z*d/2,y+z*e/2);c.rotate(Math.PI*dir/8+(item.includes('inserter')?Math.PI:0));c.beginPath();c.moveTo(-.25*z,.14*z);c.lineTo(0,-.17*z);c.lineTo(.25*z,.14*z);c.lineWidth=Math.max(1,z*.105);c.strokeStyle=item.includes('underground')?'#ffffff':'#162639';c.stroke();c.restore()}
  if(z>=10&&r&&d>=2){c.font='bold '+Math.min(16,z*.72)+'px system-ui';c.fillStyle='#0d2330';c.textAlign='center';c.fillText(r.split('-').map(a=>a[0].toUpperCase()).join(''),x+d*z/2,y+e*z/2+z*.2)}
  }
- mark();if(layer?.history&&active<0){focusLabel.textContent=layer.label+' · In view '+standing.toLocaleString()+' seen built, '+orders.toLocaleString()+' accepted without confirmation · Counted once per position and item';return}
+ route();mark();if(layer?.history&&active<0){focusLabel.textContent=layer.label+' · In view '+standing.toLocaleString()+' seen built, '+orders.toLocaleString()+' accepted without confirmation · Counted once per position and item';return}
  if(layer&&active<0){focusLabel.textContent=layer.label+' · In view '+standing+' standing, '+ghosts+' ghosts, '+(n-standing-ghosts)+' unconfirmed placements · Hover for inventory';return}
  if(active<0){focusLabel.textContent=tabs[ix][0]+' · '+n.toLocaleString()+' planned placements in view · Point to a machine for its recipe';return}
  const [a,b,d,e,k]=rows[active],[tag,s,item,r]=names[k],[u,v]=field.origins[active]||[a,b];const status=layer?(['Unconfirmed',layer.history?'Seen built':'Standing','Ghost','Order accepted'][layer.state[active]||0]+' · '):'';

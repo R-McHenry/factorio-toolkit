@@ -2,33 +2,143 @@ from steady50_ninety
 # Kilnway. Deploy the works, then let the network build wherever it can.
 # Each district contains named FK modules. Independent stamps provide precise
 # completion signals for the few steps that touch standing machinery.
-(
-# Begin district orders
-# Construction supplies
+# Load a mobile construction crew at the original parking spot.
+# Robot and drill transfers begin before the first distribution of jobs.
 [
-  at 96m
-  when built westQuarry or made roboport >= 2 or time >= 112m
-  plantWorks: paste kw_district_works.fkp @0,0 ghosts strict
-  wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
-  wire @77,7 small-electric-pole @77,13 small-electric-pole copper
-  wire @45,51 medium-electric-pole @43,56 small-electric-pole copper
+  game --file spider.lua requests clear
+  carry construction-robot 16 out @-14,-23 --inventory roboport_robot
+  carry electric-mining-drill 5 in @14,4 --name spidertron --inventory spider_trunk
+  at +12s
+  carry transport-belt 90 in @14,4 --name spidertron --inventory spider_trunk
+  at 90m52s
+  carry splitter 1 in @14,4 --name spidertron --inventory spider_trunk
+  at 91m05s
+  carry small-electric-pole 38 in @14,4 --name spidertron --inventory spider_trunk
+  at 91m24s
+  # Board the crew last so it stays clear of the starter teardown.
+  carry construction-robot 16 in @14,4 --name spidertron --inventory spider_trunk
+  at 92m40s
+  game --file spider.lua state
+  game --file spider.lua go 165,-3 282,-53
+  when done east2
+  at +32s
+  game --file spider.lua state
+  game --file spider.lua go 259,-39
+  at +34s
+  game --file spider.lua go 250,-12
+  at +28s
+  read 220,-70,306,-1
+  game --file spider.lua state
+  game --file spider.lua go 260,-43 365,-100 395,-141 536,-140 555,-146 537,-61 486,-46 440,-82 383,-128 359,-93 260,-43 14,4
+  at +95s
+  game --file spider.lua go -105,-80 -240,-51 -197,-205 -238,-238 -90,-225 90,-238 260,-235 420,-227 552,-200 560,-20 552,38 446,18 407,97 302,91 235,104 405,229 292,218 112,210 -78,224 -178,218 -160,60 14,4
+  at +210s
+  when arrived kit-spider
+  game --file spider.lua state
+  # Return the starter's recovered reactor supplies before loading the ore line.
+  carry storage-chest 1 out @15,3 --name spidertron --inventory spider_trunk
+  carry offshore-pump 1 out @15,3 --name spidertron --inventory spider_trunk
+  carry heat-pipe 6 out @15,3 --name spidertron --inventory spider_trunk
+  carry uranium-fuel-cell 28 out @15,3 --name spidertron --inventory spider_trunk
+  # Approach the loading spot from the west. Collect the ore line in bulk.
+  carry transport-belt 225 in @15,3 --name spidertron --inventory spider_trunk
+  at +45s
+  carry small-electric-pole 45 in @15,3 --name spidertron --inventory spider_trunk
+  at +20s
+  carry splitter 2 in @15,3 --name spidertron --inventory spider_trunk
+  at +105s
+  game --file spider.lua state
+  game --file spider.lua go 165,-3 283,-53
+  when arrived kit-spider
+  at +38s
+  game --file spider.lua go 269,-25
+  when arrived kit-spider
+  at +21s
+  game --file spider.lua go 249,-41
+  when arrived kit-spider
+  at +48s
+  game --file spider.lua go 246,-10
+  when arrived kit-spider
+  at +48s
+  game --file spider.lua go 213,-9
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 180,8
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 147,9
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 114,9
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 92,14
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua state
+  read 84,-70,304,42
+  game --file spider.lua go -32,4 14,4
+  when arrived kit-spider
+  shuttleDock: game --file spider.lua state
 ]
-# Eastern iron and bus relay
+# A loaded spider can close the gaps before the fixed eastern chain reaches the mine.
+on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands roboport < 13 and ghosts transport-belt >= 80 and have transport-belt >= 120 do [
+  carry transport-belt 170 in @15,4 --name spidertron --inventory spider_trunk
+  at +90s
+  carry splitter 1 in @15,4 --name spidertron --inventory spider_trunk
+  at +30s
+  carry electric-mining-drill 3 in @15,4 --name spidertron --inventory spider_trunk
+  at +60s
+  game --file spider.lua state
+  game --file spider.lua go 165,-3 283,-53
+  when arrived kit-spider
+  at +38s
+  game --file spider.lua go 269,-25
+  when arrived kit-spider
+  at +21s
+  game --file spider.lua go 249,-41
+  when arrived kit-spider
+  at +48s
+  game --file spider.lua go 246,-10
+  when arrived kit-spider
+  at +48s
+  game --file spider.lua go 213,-9
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 180,8
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 147,9
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 114,9
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 92,14
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua state
+  read 84,-70,304,42
+  game --file spider.lua go -32,4 14,4
+  when arrived kit-spider
+  game --file spider.lua state
+]
 [
-  at 99m
-  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)
-  busPort: paste kw_port.fkp @127,88 ghosts strict
-  coal: paste kw_headwater_coal.fkp @0,0 ghosts strict
-  steelrow: paste sb_head.fkp @0,0 ghosts strict
-  mill: paste kw_firstmill_front.fkp @0,0 ghosts strict
-  cuMill: paste kw_headwater_mill.fkp @0,0 ghosts strict
+  restore: paste sproutarms.fkp @0,0 ghosts
+  at 90m18s
+(
+# The first two long arms transfer boards and finished arms. The first
+# tunnel takes western copper under the northbound belt to both cable shops.
+[
+  firstShift: paste kw_firstshift.fkp @0,0 ghosts strict
+]
+# Begin district orders
+# Spider construction on the eastern ore line
+[
+  at 92m55s
+  when arrived kit-spider or time >= 93m30s
   plantEastIron: paste kw_district_eastiron.fkp @0,0 ghosts strict
   east2: paste kw_firstmill_east2.fkp @0,0 ghosts strict
-  wire @48,44 small-electric-pole @48,39 small-electric-pole copper
-  wire @48,39 small-electric-pole @48,33 small-electric-pole copper
-  wire @48,33 small-electric-pole @52,28 small-electric-pole copper
-  wire @127,21 small-electric-pole @130,27 small-electric-pole copper
-  wire @127,21 small-electric-pole @133,21 small-electric-pole copper
   wire @175,21 small-electric-pole @180,17 small-electric-pole copper
   wire @180,17 small-electric-pole @185,13 small-electric-pole copper
   wire @185,13 small-electric-pole @190,9 small-electric-pole copper
@@ -40,6 +150,31 @@ from steady50_ninety
   wire @215,-11 small-electric-pole @220,-15 small-electric-pole copper
   wire @220,-15 small-electric-pole @225,-19 small-electric-pole copper
   wire @225,-19 small-electric-pole @231,-19 small-electric-pole copper
+]
+# Construction supplies
+[
+  at 96m
+  when built westQuarry or made roboport >= 2 or time >= 112m
+  plantWorks: paste kw_district_works.fkp @0,0 ghosts strict
+  wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
+  wire @77,7 small-electric-pole @77,13 small-electric-pole copper
+  wire @127,21 small-electric-pole @130,27 small-electric-pole copper
+  wire @127,21 small-electric-pole @133,21 small-electric-pole copper
+  wire @45,51 medium-electric-pole @43,56 small-electric-pole copper
+]
+# Eastern iron and bus relay
+[
+  at 99m
+  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)
+  busPort: paste kw_port.fkp @127,88 ghosts strict
+  coal: paste kw_headwater_coal.fkp @0,0 ghosts strict
+  steelrow: paste sb_head.fkp @0,0 ghosts strict
+  mill: paste kw_firstmill_front.fkp @0,0 ghosts strict
+  cuMill: paste kw_headwater_mill.fkp @0,0 ghosts strict
+  oreline: paste kilnway_intake.fkp @0,0 ghosts strict
+  wire @48,44 small-electric-pole @48,39 small-electric-pole copper
+  wire @48,39 small-electric-pole @48,33 small-electric-pole copper
+  wire @48,33 small-electric-pole @52,28 small-electric-pole copper
   wire @121,21 small-electric-pole @123,27 small-electric-pole copper
   wire @94,42 small-electric-pole @98,42 small-electric-pole copper
   wire @98,42 small-electric-pole @101,42 small-electric-pole copper
@@ -47,7 +182,7 @@ from steady50_ninety
 ]
 # Power, lab feed and main workshop
 [
-  when done east2 and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)
+  when done mill and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)
   shop: paste kw_stores_shop.fkp @0,0 ghosts strict
   plantUtilities: paste kw_district_utilities.fkp @0,0 ghosts strict
   labLine: paste kw_techfeed_return.fkp @0,0 ghosts strict
@@ -212,17 +347,13 @@ from steady50_ninety
 ]
 
 # The spider opens the entire district footprint ahead of the builders.
-[
-  game --file spider.lua go -105,-80 -240,-51 -197,-205 -238,-238 -90,-225 90,-238 260,-235 420,-227 552,-200 560,-20 552,38 446,18 407,97 302,91 235,104 405,229 292,218 112,210 -78,224 -178,218 -160,60 14,4
-  at 93m30s
-  game --file spider.lua go 260,-43 365,-100 395,-141 536,-140 555,-146 537,-61 486,-46 440,-82 383,-128 359,-93 260,-43 14,4
-]
+# The spider surveys the northern and eastern fields after the ore run.
 
 # Give one inherited long arm to the iron feed before the remote jobs compete.
 [
   openIron: decon 8,57,8,57
   at 90m30s
-  when built openIron
+  when built openIron and (built firstShift or time >= 91m45s)
   study: paste kw_armfeed.fkp @0,0 ghosts strict
   wire @7,55 small-electric-pole @9,59 medium-electric-pole copper
   wire @10,34 small-electric-pole @10,30 medium-electric-pole copper
@@ -232,11 +363,12 @@ from steady50_ninety
 # Give the two arm lines the first shared bin, starter belts and local robots.
 # Keep the west output bin on the electric engines. Reuse the rail-side bin.
 [
+  at 90m20s
+  foundryArms: paste kw_foundryarms_bench.fkp @0,0 ghosts strict
   at 91m20s
   decon -7,38,-7,38
   decon 2,8,2,8
   decon -14,-18,-14,-18
-  foundryArms: paste kw_foundryarms_link.fkp @0,0 ghosts strict
   # Reserve one of the three spare fast inserters for the circuit maker.
   wireAssist: paste kw_crate_wire.fkp @0,0 ghosts strict
   at 91m55s
@@ -251,6 +383,7 @@ from steady50_ninety
 
 # Reserve three of the five drills in stock. The starter takes the first inserters.
 [
+  at 92m55s
   pitDrills: paste kw_pitstart.fkp @0,0 ghosts strict
   at 92m20s
   eastpit: paste kw_pitstart_works.fkp @0,0 ghosts
@@ -262,7 +395,7 @@ from steady50_ninety
   when made inserter >= 1923 or time >= 100m
   turn @19,34 inserter N
   # The western arm shop supplies construction. Reserve this press for labs.
-  when built robotBoards and built foundryArms
+  when built robotBoards and built foundryArms and built firstShift
   turn @20,34 inserter E
   when research worker-robots-speed-2 and built armWing and time >= 135m
   turn @20,34 inserter N
@@ -281,6 +414,10 @@ from steady50_ninety
   when built tank
   recipe @4,2 assembling-machine-1 assembling-machine-2
   pressArms: paste kw_pressarms.fkp @0,0 ghosts strict
+]
+[
+  when built pressArms and have fast-inserter >= 3
+  upgrade @3,0 inserter fast-inserter
 ]
 # Bootstrap, starter power and scouting
 [
@@ -301,7 +438,6 @@ from steady50_ninety
   # Keep the existing tank output arm at (5,0).
   recipe @4,-4 assembling-machine-1 small-electric-pole
   # Let this press build its own gear pickup and the first wave of arms.
-  restore: paste sproutarms.fkp @0,0 ghosts
   carry iron-gear-wheel 20 in @20,32
   carry electronic-circuit 12 in @20,32
   decon -1,-1,-1,-1
@@ -776,7 +912,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 [
   # Stage both arm types at their own circuit and gear supply.
-  when research fast-inserter and done foundryArms
+  when research fast-inserter and done foundryArms and built firstShift
   foundryFast: paste kw_foundryarms_boost.fkp @0,0 ghosts strict
   wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper
   when done foundryFast
@@ -1535,8 +1671,8 @@ on pressIron repeat 240s when done frameIron and finished @-58,47 >= 80 and free
 ]
 on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115m or free iron-plate >= 100) and have iron-plate >= 150 do carry iron-plate 75 in @0,-4
 [
-  at 93m
-  when done robotBoards and done foundryArms
+  # This press has its own connection to a standing pole at (-17,57).
+  at 90m05s
   portWorks: paste kw_portworks.fkp @0,0 ghosts strict
   wire @-17,55 small-electric-pole @-17,57 small-electric-pole copper
   when built portWorks
@@ -2194,9 +2330,11 @@ on wetHeader repeat 25s when done turbines and finished @-10,16 >= 1 and ghosts 
 ]
 
 [
-  # Join the full western copper belt to both wire presses.
-  at 90m30s
-  sideLanes: paste kw_sprint_bypass.fkp @0,0 ghosts strict
+  # Western copper has its own crossing from the opening stamp.
+  # The four northbound tunnel ends follow the first pair.
+  at 91m
+  when built firstShift or time >= 91m45s
+  sideLanes: paste kw_sprint_north.fkp @0,0 ghosts strict
   # Keep both trunks moving straight through the junctions. Their branches
   # fill independently as the undergrounds arrive.
   at 91m
@@ -2761,7 +2899,7 @@ on plantWood repeat 420s when time >= 125m and free wood < 110 do game --file kw
 ]
 on courierRed repeat 160s when research logistic-robotics and built hatchTip and made roboport >= 10 and robots logistic >= 150 and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @-28,1 --slot 0
 on releaseHaulers repeat 30s when robots logistic < 500 and free logistic-robot >= 10 do carry logistic-robot 10 in @-14,-23
-on releaseBuilders repeat 30s when robots construction < 800 and free construction-robot >= 3 do carry construction-robot 8 in @-14,-23
+on releaseBuilders repeat 30s when time >= 93m and robots construction < 800 and free construction-robot >= 3 do carry construction-robot 8 in @-14,-23
 # Interior coverage. Let the outer loop claim the first available ports.
 [
   when built rimHollow3 and have roboport >= 2 and have small-electric-pole >= 7
@@ -3077,7 +3215,7 @@ on releaseBuilders repeat 30s when robots construction < 800 and free constructi
 on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua
 
 [
-  when done plantEastIron
+  when done plantWorks
   bins: paste sb_ironbin.fkp @0,0 ghosts strict
   wire @94,56 small-electric-pole @97,58 small-electric-pole copper
   extraBin: paste kw_stores_post.fkp @87,-8 ghosts strict
@@ -3183,7 +3321,10 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
 ]
 # Second local ore feed for the starter construction presses.
 [
-  when built millClear
+  # The six additional belt furnaces draw six long arms.
+  # Let the starter's first circuit and gear transfers stand before that draw.
+  at 94m
+  when built millClear and (built firstShift or time >= 95m)
   beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
   when built beltMill and research fast-inserter
@@ -4005,4 +4146,5 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
 ]
 
 )
+]
 end 240m

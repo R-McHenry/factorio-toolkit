@@ -1,0 +1,25 @@
+fkp 3 kw_firstshift
+inst foundryArms module origin 0,0 rot 0
+inst foundryArms/parts literal origin 0,0 rot 0
+inst sideLanes module origin 0,0 rot 0
+inst sideLanes/parts literal origin 0,0 rot 0
+e foundryArms/parts/14 long-handed-inserter -10,43 W
+e foundryArms/parts/15 long-handed-inserter -9,43
+e sideLanes/parts/15 transport-belt -49,8 S
+e sideLanes/parts/16 transport-belt -49,9 S
+e sideLanes/parts/17 transport-belt -49,10 S
+e sideLanes/parts/18 transport-belt -49,11 S
+e sideLanes/parts/19 transport-belt -49,12 S
+e sideLanes/parts/20 transport-belt -49,13 S
+e sideLanes/parts/21 transport-belt -49,14 S
+e sideLanes/parts/22 transport-belt -49,15 S
+e sideLanes/parts/23 transport-belt -49,16 S
+e sideLanes/parts/24 transport-belt -49,17 S
+e sideLanes/parts/25 transport-belt -49,18 S
+e sideLanes/parts/26 transport-belt -49,19 S
+e sideLanes/parts/27 transport-belt -49,20 S
+e sideLanes/parts/28 transport-belt -49,21 S
+e sideLanes/parts/29 transport-belt -49,22 S
+e sideLanes/parts/30 transport-belt -49,23 E
+e sideLanes/parts/31 underground-belt -48,23 E ug=in
+e sideLanes/parts/32 underground-belt -43,23 E ug=out

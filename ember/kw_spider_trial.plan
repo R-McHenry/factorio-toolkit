@@ -1,0 +1,28 @@
+from steady50_ninety
+(
+[
+  game --file spider.lua requests clear
+  carry construction-robot 12 out @-14,-23 --inventory roboport_robot
+  at +12s
+  carry construction-robot 12 in @14,4 --name spidertron --inventory spider_trunk
+  at +20s
+  game --file spider.lua state
+  carry transport-belt 40 in @14,4 --name spidertron --inventory spider_trunk
+  at +15s
+  game --file spider.lua state
+  carry small-electric-pole 3 in @14,4 --name spidertron --inventory spider_trunk
+  at +12s
+  game --file spider.lua state
+  carry electric-mining-drill 4 in @14,4 --name spidertron --inventory spider_trunk
+  at +12s
+  game --file spider.lua state
+  game --file spider.lua go 132,-4
+  at +12s
+  spur: paste gt_spur.fkp @0,0 ghosts strict
+  game --file spider.lua go 111,-4
+  at +30s
+  game --file spider.lua state
+  read 100,-24,152,14
+]
+)
+end 92m

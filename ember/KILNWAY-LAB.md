@@ -2,6 +2,17 @@
 
 The [paired 12-machine test](kw_dozen_test.py) supplies the six purple inputs and three yellow inputs together. It runs both real layouts in the Factorio Oracle with no research bonuses. From minutes 6 through 10 the bins received 308 purple and 306 yellow packs, or **77 and 76.5 per minute**. The acceptance check measures both bins and requires 72/min each. Run `python -B kw_dozen_test.py` after changing the inputs, the final red-circuit turn or the handoffs.
 
+## Ore to finished inserters
+
+[The full arm workshop fixture](kw_orearms_test.py) joins 1,401 entities in Factorio. Eight iron drills and twelve copper drills feed the long belts. Their outputs pass through the 14 iron and 12 copper furnaces, the eight-furnace steel branch and the six assembly machines. Three eastern roboports are absent from the fixture. The arm relay remains for the workshop’s storage limits. The lab supplies electrical power, ore deposits and 2,000 coal in a chest at the original belt intake. No plates, circuits, gears or starter kits are supplied.
+
+| Coal pickup at (51,26) | First sample with all 34 furnaces fueled | Normal, long and fast arms stored at 12 min | Stored at 24 min |
+|---|---|---|---|
+| Standard | 20 min | 17 / 16 / 17 | 108 / 107 / 60 |
+| Fast | 8 min | 51 / 51 / 19 | 140 / 140 / 51 |
+
+The samples are four minutes apart. These are bin contents with output limits and no external withdrawals. Earlier field measurements in [the military supply test](kw_siegeline.py) found the fast arm emptying the coal belt upstream of grenades. Keep the normal pickup for the first 110 military packs. Upgrade with three fast inserters available. Reproduce with `python -B kw_orearms_test.py` and `python -B kw_orearms_test.py --fast`.
+
 ## Shared supply
 
 Use **30 blue packs/min** as the sustained planning allowance for one supplied bay after startup. Reserve 90 green circuits, 90 copper plates, 90 plastic, 30 engines and 15 sulfur each minute at the eastern bus inputs. Supply these before counting any surplus for other consumers. Measure those five inputs at the bus taps in each field run.

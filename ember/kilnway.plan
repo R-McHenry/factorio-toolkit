@@ -37,6 +37,10 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
   recipe @4,2 assembling-machine-1 assembling-machine-2
   pressArms: paste kw_pressarms.fkp @0,0 ghosts strict
 ]
+[
+  when built pressArms and have fast-inserter >= 3
+  upgrade @3,0 inserter fast-inserter
+]
 # Bootstrap, starter power and scouting
 [
   research gun-turret advanced-material-processing fast-inserter military military-2 stone-wall military-science-pack

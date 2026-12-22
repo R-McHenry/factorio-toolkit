@@ -35,7 +35,7 @@ ZONES={
 }
 # Operations such as replacing two occupied belts have to address exactly
 # their own footprint. Leave those stamps separately addressable in FK.
-INDIVIDUAL=set('shopPort busPort steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midStarter midLandingPad midFoundations midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
+INDIVIDUAL=set('shopPort busPort steelrow coal labLine uranium refineryshop shop bluePort blueBay secondMill cuMill midFluidHandling northClaim northTip east2 oreline minePort frontTip processors goldSupply highIronReach frontGap dockBins midRocketSilo midStarter midLandingPad midFoundations midSpacePlatform midSpacePlatformThruster masonPost5 motorsLine motorReturn wellPorts mill'.split())
 
 @lru_cache(None)
 def layout(name):
@@ -153,7 +153,7 @@ def compile_zones(save=False):
     for group,out in packs.items():
         out=replace(out,wires=out.wires+tuple(links[group]))
         path=out.name+'.fkp'
-        if save:write_layout(out,path)
+        if save or (group=='plantEastIron' and '--outpost' in sys.argv):write_layout(out,path)
         from fk.layout.text import dumps
         # FK also connects adjacent power networks across module boundaries.
         placed=read_layout(path)
@@ -168,11 +168,12 @@ def compile_zones(save=False):
 # the later of its two endpoints, including when a module moves between groups.
 # "made" covers the force's entire history. The starting factory has made
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
-WAVES = [
+SCOUT = ('Spider construction on the eastern ore line', 'at 92m55s\n  when arrived kit-spider or time >= 93m30s', 'plantEastIron east2')
+FACTORY = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 112m', 'plantWorks'),
     ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
-     'busPort coal steelrow mill cuMill plantEastIron east2'),
-    ('Power, lab feed and main workshop', 'when done east2 and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
+     'busPort coal steelrow mill cuMill oreline'),
+    ('Power, lab feed and main workshop', 'when done mill and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
      'shop plantUtilities labLine'),
     ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',
      'plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
@@ -182,6 +183,7 @@ WAVES = [
      'plantCopper northClaim plantService bluePort'),
     ('Full bus and outlying districts', 'when done secondMill and done bluePort and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
 ]
+WAVES = [SCOUT, *FACTORY]
 BEGIN='# Begin district orders'
 END='# End district orders'
 
@@ -294,20 +296,25 @@ def check_priority():
     """Exercise the actual FK predicates on either side of each release."""
     from fk.planner.conditions import Look, parse_cond, holds
     gates=[]
-    for _,spec,_ in WAVES:
+    tokens=SCOUT[1].split('when ')[1].split()
+    gate,n=parse_cond(tokens)
+    assert n==len(tokens)
+    for m,home,ok in [(93,False,False),(93,True,True),(94,False,True)]:
+        assert holds(gate,Look(tick=m*3600,arrived={'kit-spider':home}))[0]==ok
+    for _,spec,_ in FACTORY:
         tokens=spec.split('when ')[1].replace('(', ' ( ').replace(')', ' ) ').split()
         gate,n=parse_cond(tokens)
         assert n==len(tokens)
         gates.append(gate)
     start=3574
     def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6):
-        required=('', 'plantWorks', 'east2', 'plantUtilities', 'secondMill', 'secondMill bluePort')
+        required=('', 'plantWorks', 'mill', 'plantUtilities', 'secondMill', 'secondMill bluePort')
         look=Look(tick=minute*3600,
                   made={'transport-belt':start+belts,'roboport':ports,'stone-furnace':47+furnaces},
                   stands={'roboport':standing},built=frozenset(built),
                   done=frozenset(required[group].split() if previous else []))
         return holds(gates[group],look)[0]
-    assert WAVES[0][1].startswith('at 96m') and WAVES[0][2]=='plantWorks'
+    assert FACTORY[0][1].startswith('at 96m') and FACTORY[0][2]=='plantWorks'
     # (88,97) is useful to the belt upgrade lines. The first east port and bus
     # relay already cover all of the early workshop and lab feed between them.
     assert not any("shopPort" in row[2].split() for row in WAVES[:-1])
@@ -342,7 +349,7 @@ def check_backbone(compiled):
     """Check what the robots can actually reach before the northern branch."""
     stamps,packs,_,_,_=compiled
     sites=defaultdict(set)
-    for _,_,wave in WAVES[:4]:
+    for _,_,wave in WAVES[:5]:
         for tag in wave.split():
             l,x,y=(packs[tag],0,0) if tag in packs else (layout(stamps[tag][0]),*stamps[tag][1:])
             for k,e in l.entities.items():
@@ -437,7 +444,7 @@ def verify():
     # Do not let a missing long arm hold the iron or port workshops.
     for gate,tag in [('at 95m\n  when done westRelay','westRow'),
                      ('when done westRow and done westBins','relaySteel'),
-                     ('at 93m\n  when done robotBoards and done foundryArms','portWorks')]:
+                     ('at 90m05s','portWorks')]:
         assert f'  {gate}\n  {tag}: paste ' in current,tag
     assert 'when done westBins\n  westPlug: decon -60,60,-60,60\n  when built westPlug\n  westLink: paste ' in current
     assert 'when research fast-inserter\n  armWing: paste kw_stores_arms.fkp ' in current
@@ -456,6 +463,8 @@ def verify():
     for t in INDIVIDUAL:
         name,x,y=stamps[t]
         expect[f'{t}: paste {name}.fkp @{x},{y} ghosts strict']+=1
+    from kw_firstshift import orders
+    orders(expect,current)
     actual=lines(current,r'\w+: paste ')
     assert actual==expect,(expect-actual,actual-expect)
     links=lines(source,'wire ')+Counter(external)

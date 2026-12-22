@@ -1,0 +1,120 @@
+"""Check the eastern construction route or count what the spider actually built.
+
+    python -B kw_outrider.py [kw_trestle111 ...]
+"""
+from collections import Counter
+from pathlib import Path
+import json
+import sys
+
+from fk.api import read_layout
+from kw_window import record
+
+STAMP = ('kw_district_eastiron','kw_firstmill_east2')
+CARGO = ('electric-mining-drill','transport-belt','splitter','small-electric-pole')
+
+
+def manifest():
+    result = {}
+    for stamp in STAMP:
+        view = read_layout(stamp+'.fkp')
+        for e in view.entities.values():
+            pt = view.xy(e)
+            assert pt not in result
+            result[pt] = e.name
+    return result
+
+
+ROUTE = ((283,-53,38),(269,-25,21),(249,-41,48),(246,-10,48),(213,-9,46),
+         (180,8,46),(147,9,46),(114,9,46),(92,14,46))
+
+
+def circuit(dock=False):
+    lines=[]
+    for i,(x,y,seconds) in enumerate(ROUTE):
+        via='' if i else '165,-3 '
+        lines.extend([f'  game --file spider.lua go {via}{x},{y}',
+                      '  when arrived kit-spider', f'  at +{seconds}s'])
+    lines+=['  game --file spider.lua state','  read 84,-70,304,42',
+            '  game --file spider.lua go -32,4 14,4','  when arrived kit-spider',
+            '  '+('shuttleDock: ' if dock else '')+'game --file spider.lua state']
+    return '\n'.join(lines)
+
+
+def orders():
+    """Second pass after scouting, then load again while the pit lacks fixed ports."""
+    return circuit(True)+"""
+]
+# A loaded spider can close the gaps before the fixed eastern chain reaches the mine.
+on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands roboport < 13 and ghosts transport-belt >= 80 and have transport-belt >= 120 do [
+  carry transport-belt 170 in @15,4 --name spidertron --inventory spider_trunk
+  at +90s
+  carry splitter 1 in @15,4 --name spidertron --inventory spider_trunk
+  at +30s
+  carry electric-mining-drill 3 in @15,4 --name spidertron --inventory spider_trunk
+  at +60s
+  game --file spider.lua state
+"""+circuit()
+
+
+def stops(plan):
+    assert orders() in plan
+    return [(x,y) for x,y,t in ROUTE]
+
+
+def audit():
+    plan=Path('kilnway-open.plan').read_text()
+    goals=manifest()
+    path=stops(plan)
+    def gap(x,y):
+        return min(max(abs(x-i),abs(y-j)) for i,j in path)
+    # The spider reported 21.213 tiles of construction reach on both personal
+    # ports. Leave 3 tiles for where it actually parks. Spur poles at y33-38
+    # serve the permanent relay at (148,40), off the mining power line.
+    fixed = {(130,27),(131,33),(137,33),(142,35),(144,38)}
+    exposed={p:n for p,n in goals.items() if n!='roboport' and p not in fixed}
+    misses=[p for p in exposed if gap(*p)>18]
+    assert not misses,misses
+    assert all(goals[p]=='small-electric-pole' for p in fixed)
+    assert Counter(goals.values())==dict(zip((*CARGO,'roboport'),(8,280,2,56,3)))
+    print(len(path),'stops reach',len(exposed),'ore sites including every belt, drill and junction.')
+    print('Furthest planned stop distance',max(gap(*p) for p in exposed),'tiles per axis.')
+    assert 'oreline: paste kilnway_intake.fkp' in plan
+    assert 'when done plantWorks\n  bins: paste ' in plan
+
+
+def inspect(name):
+    jobs=manifest()
+    print(name,'| drills, belts, splitters, poles | builders in crew, idle')
+    with record(name,'.jsonl').open('rb') as stream:
+        for line in stream:
+            try:
+                r=json.loads(line)
+            except ValueError:
+                continue
+            w=r.get('words','')
+            if w.endswith('spider.lua state'):
+                state=json.loads(r['changed']['lines'][0])['unit']
+                xy=tuple(round(q,1) for q in state['position'].values())
+                hold=[state['cargo'].get(k,0) for k in CARGO]
+                fleet=state['robots']
+                print(f"{r['started']/3600:6.2f}",xy,hold,fleet['all'],fleet['available'])
+            elif 'spider_trunk' in w:
+                for f in r['changed']['findings']:
+                    if not f['warning']: print('Dock:',f['msg'])
+            elif r['row']=='view' and 'seen' in r['result']:
+                live=Counter()
+                total=0
+                for k,v in r['result']['seen'].items():
+                    x,y,n=k.split('/')[-1].split(',')
+                    if jobs.get((int(x),int(y)))!=n.split('#')[0]:continue
+                    total+=1
+                    if v['state']=='standing':live[n.split('#')[0]]+=1
+                if total>=40:
+                    print(f"{r['tick']/3600:6.2f}",'survey',live.total(),'standing of',total,
+                          'visible jobs',dict(live))
+
+
+if __name__=='__main__':
+    for name in sys.argv[1:]:inspect(name)
+    audit()

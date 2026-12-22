@@ -209,10 +209,9 @@ if 'kw_ore2.fkp' in plan:
     old=outlet_set('kw_presscap')
     moved=next(key for key in old if key[:2]==('requester-chest',(-1,-1)))
     del old[moved]
-    # The first recovered fast arm goes to the AM2 input. Keep its cap,
-    # orientation and all three other limits intact.
-    loader=next(k for k in old if k[:2]==('inserter',(3,0)))
-    old['fast-inserter',*loader[1:]]=old.pop(loader)
+    # The starter works on the yellow arm. Upgrade with a spare after AM2s ship.
+    assert 'when built pressArms and have fast-inserter >= 3' in plan
+    assert 'upgrade @3,0 inserter fast-inserter' in plan
     assert old==outlet_set('kw_pressarms')+outlet_set('kw_shopfeed')
     assert ('requester-chest',(-19,53),*moved[2:]) in outlet_set('kw_portworks')
     assert 'paste kw_firstore.fkp' not in plan

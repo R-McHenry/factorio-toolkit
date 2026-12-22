@@ -24,11 +24,11 @@ PITS = {'copper-ore':'northpit', 'iron-ore':'eastOre'}
 
 
 def check_campaign(early, commands, required):
-    """Ensure the two ore orders already contain every mine and both ore junctions."""
+    """Check the expedition, both ore junctions and the north mine together."""
     plan=Path('kilnway-open.plan').read_text()
     blocks=re.findall(r'^\[\n([\s\S]*?)^\]',plan,re.M)
     district=[block for block in blocks if any(f'{t}: paste ' in block for t in
-                                             ('plantWorks','plantEastIron','plantCopper'))]
+                                             ('plantWorks','plantEastIron','oreline','plantCopper'))]
     assert district
     prep='\n'.join(district)
     # Include independently scheduled starter equipment and its external ties.
