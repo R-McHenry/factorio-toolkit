@@ -2696,14 +2696,14 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
 ]
 [
   # First clear the fixed nests above the copper patch. The scout nests move.
-  # Wait for a free squad or 30 extra mines where construction never empties.
-  when built northClaim and free land-mine >= 50 and (robots construction idle >= 45 or free land-mine >= 80)
+  # Wait for the full squad. Keep the volley together even when mines are abundant.
+  when built northClaim and free land-mine >= 50 and robots construction idle >= 50
   nearWave: paste kw_sortie_near.fkp @0,0 ghosts
   at +130s
-  when free land-mine >= 50 and (robots construction idle >= 45 or ghosts land-mine <= 8)
+  when free land-mine >= 50 and robots construction idle >= 50
   scoutWave: paste kw_sortie_scout.fkp @0,0 ghosts
   at +100s
-  when built northTip and free land-mine >= 50 and (robots construction idle >= 45 or ghosts land-mine <= 8)
+  when built northTip and free land-mine >= 50 and robots construction idle >= 50
   farWave: paste kw_wave_far.fkp @0,0 ghosts
 ]
 [
@@ -2716,7 +2716,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   wire @225,-67 small-electric-pole @225,-73 small-electric-pole copper
   when built eastTip and done farWave
   at +130s
-  when free land-mine >= 60 and (robots construction idle >= 50 or ghosts land-mine <= 8)
+  when free land-mine >= 60 and robots construction idle >= 50
   eastWave: paste kw_sortie_east.fkp @0,0 ghosts
 ]
 [
@@ -2812,7 +2812,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   wire @514,-122 small-electric-pole @517,-128 small-electric-pole copper
 ]
 [
-  when built frontTip and free land-mine >= 60 and (robots construction idle >= 50 or free land-mine >= 120)
+  when built frontTip and free land-mine >= 60 and robots construction idle >= 50
   basinWave: paste kw_frontier_wave.fkp @0,0 ghosts
 ]
 [
@@ -3150,7 +3150,7 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
   when built frontGap and free land-mine >= 50 and robots construction idle >= 50 and ghosts land-mine <= 8
   crossingWave: paste kw_basin_guard.fkp @0,0 ghosts
   at +130s
-  when free land-mine >= 90 and ghosts land-mine <= 8 and (robots construction idle >= 60 or free land-mine >= 150)
+  when free land-mine >= 90 and ghosts land-mine <= 8 and robots construction idle >= 60
   castWave: paste kw_cast_wave.fkp @0,0 ghosts
 ]
 [
@@ -3466,7 +3466,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   wire @-177,-177 small-electric-pole @-184,-177 small-electric-pole copper
 ]
 [
-  when built masonPost5 and free land-mine >= 50 and (robots construction idle >= 50 or free land-mine >= 110)
+  when built masonPost5 and free land-mine >= 50 and robots construction idle >= 50
   masonWave: paste kw_masonry_wave.fkp @0,0 ghosts
 ]
 [

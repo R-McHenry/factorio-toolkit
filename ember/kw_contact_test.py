@@ -7,6 +7,10 @@ combat tests with fresh squads, not copies of the entire campaigns.
 import json
 from fk.api import Oracle,read_layout
 from kw_cleanup_test import patrol_text
+from kw_fights import follow
+from dataclasses import replace
+import re
+from pathlib import Path
 
 # kw_orebridge300 in the west and kw_ironshield300 along the ridge and east.
 PORTS=[(-166,-285),(49,-248),(414,-125)]
@@ -26,11 +30,18 @@ def fixture():
     parts=[]
     for name,coords in [('roboport',PORTS),('land-mine',WEST+RIDGE)]:
         for x,y in coords:parts.append(site.entity('field'+str(len(parts)),name,x,y))
-    from dataclasses import replace
     return replace(site,entities={e.key:e for e in parts},wires=())
 
 
 def test():
+    for path in ('kilnway.plan','kilnway-open.plan'):
+        s=Path(path).read_text()
+        assert 'on perimeter repeat 15s when research land-mine do game --file kw_patrol.lua' in s
+        lines=s.splitlines()
+        waves=[lines[i-1] for i,l in enumerate(lines) if re.match(r'  (\w+Wave|raid\w+): paste ',l)]
+        assert len(waves)==12
+        for gate in waves:
+            assert ' or ' not in gate and int(re.search(r'robots construction idle >= (\d+)',gate)[1])>=50,gate
     patrol=patrol_text()
     with Oracle(name='kw-contacts',research='none') as lab:
         field=lab.paste(fixture())
@@ -62,8 +73,10 @@ rcon.print(n)""")
 local total=0
 for _,net in pairs(game.forces.oracle.logistic_networks[s.name] or {}) do total=total+net.all_construction_robots end
 rcon.print(total)"""))
+        rows=[]
         for tick in range(0,360,15):
             action=json.loads(lab._send(patrol))
+            rows.append(action)
             left=len(action['worms'])+len(action['nests'])
             if tick==0:
                 assert left==5 and action['priority']==1 and action['kind']=='turret',action
@@ -72,6 +85,8 @@ rcon.print(total)"""))
             if not left:break
             lab.advance(15*60)
         assert not left,action
+        cleared,pending=follow(rows)
+        assert not pending and sum(r['worm'] for r in cleared)==4,(cleared,pending)
         assert alive()>=340,alive()
 
 
