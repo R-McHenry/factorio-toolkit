@@ -1,15 +1,17 @@
-# down the west service strip
+# down the west service strip, on small poles: the kit's 93 medium ones have to last till steel
 roboport 97,100
-medium-electric-pole 97,54
-medium-electric-pole 97,62
-medium-electric-pole 97,70
-medium-electric-pole 97,78
-medium-electric-pole 97,86
-medium-electric-pole 97,94
-medium-electric-pole 94,102
-medium-electric-pole 94,110
-medium-electric-pole 94,118
-medium-electric-pole 94,125
-medium-electric-pole 94,133
-medium-electric-pole 94,141
-medium-electric-pole 94,149
+small-electric-pole 97,54
+small-electric-pole 97,61
+small-electric-pole 97,68
+small-electric-pole 97,75
+small-electric-pole 97,82
+small-electric-pole 97,89
+small-electric-pole 97,96
+small-electric-pole 94,102
+small-electric-pole 94,109
+small-electric-pole 94,116
+small-electric-pole 94,123
+small-electric-pole 94,130
+small-electric-pole 94,137
+small-electric-pole 94,144
+small-electric-pole 94,151

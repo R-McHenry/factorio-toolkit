@@ -177,7 +177,7 @@ net row/mate5.7
 cover power
 cover stands
 w 0 copper +power/p0 +power/p10
-w 0 copper +power/p0 +power/p16
+w 0 copper +power/p0 +power/p18
 w 0 copper +power/p1 +power/p2
 w 0 copper +power/p1 +power/p3
 w 0 copper +power/p1 +power/p6
@@ -186,24 +186,25 @@ w 0 copper +power/p2 +power/p12
 w 0 copper +power/p3 +power/p4
 w 0 copper +power/p3 +power/p8
 w 0 copper +power/p3 +power/p13
-w 0 copper +power/p4 +power/p9
 w 0 copper +power/p4 +power/p15
 w 0 copper +power/p5 +power/p10
 w 0 copper +power/p5 +power/p14
 w 0 copper +power/p6 +power/p7
 w 0 copper +power/p7 +power/p14
-w 0 copper +power/p9 +power/p19
-w 0 copper +power/p17 +power/p18
-w 0 copper +power/p17 +stands/p86_181
-w 0 copper +power/p18 +stands/p94_181
-w 0 copper +power/p19 +stands/p94_189
+w 0 copper +power/p9 +power/p17
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p16 +stands/p94_200
+w 0 copper +power/p17 +stands/p93_194
 w 0 copper +stands/p78_181 +stands/p84_181
-w 0 copper +stands/p84_181 +stands/p86_181
-w 0 copper +stands/p94_181 +stands/p94_189
-w 0 copper +stands/p94_189 +stands/p94_197
-w 0 copper +stands/p94_197 +stands/p94_205
-w 0 copper +stands/p94_205 +stands/p94_213
-w 0 copper +stands/p94_205 +stands/p98_206
+w 0 copper +stands/p84_181 +stands/p89_181
+w 0 copper +stands/p89_181 +stands/p94_179
+w 0 copper +stands/p93_194 +stands/p94_193
+w 0 copper +stands/p93_194 +stands/p94_200
+w 0 copper +stands/p94_179 +stands/p94_186
+w 0 copper +stands/p94_186 +stands/p94_193
+w 0 copper +stands/p94_200 +stands/p94_207
+w 0 copper +stands/p94_207 +stands/p94_214
+w 0 copper +stands/p94_207 +stands/p98_206
 e +power/p0 small-electric-pole 55,194 power=0
 e +power/p1 small-electric-pole 74,196 power=0
 e +power/p2 small-electric-pole 69,196 power=0
@@ -220,18 +221,19 @@ e +power/p12 small-electric-pole 69,200 power=0
 e +power/p13 small-electric-pole 80,200 power=0
 e +power/p14 small-electric-pole 62,192 power=0
 e +power/p15 small-electric-pole 86,200 power=0
-e +power/p16 small-electric-pole 55,193 power=0
-e +power/p17 small-electric-pole 87,174 power=0
-e +power/p18 small-electric-pole 92,174 power=0
-e +power/p19 small-electric-pole 93,189 power=0
+e +power/p16 small-electric-pole 89,200 power=0
+e +power/p17 small-electric-pole 89,190 power=0
+e +power/p18 small-electric-pole 55,193 power=0
 e +stands/p78_181 small-electric-pole 78,181
 e +stands/p84_181 small-electric-pole 84,181
-e +stands/p86_181 small-electric-pole 86,181
-e +stands/p94_181 medium-electric-pole 94,181
-e +stands/p94_189 medium-electric-pole 94,189
-e +stands/p94_197 medium-electric-pole 94,197
-e +stands/p94_205 medium-electric-pole 94,205
-e +stands/p94_213 medium-electric-pole 94,213
+e +stands/p89_181 small-electric-pole 89,181
+e +stands/p93_194 small-electric-pole 93,194
+e +stands/p94_179 small-electric-pole 94,179
+e +stands/p94_186 small-electric-pole 94,186
+e +stands/p94_193 small-electric-pole 94,193
+e +stands/p94_200 small-electric-pole 94,200
+e +stands/p94_207 small-electric-pole 94,207
+e +stands/p94_214 small-electric-pole 94,214
 e +stands/p98_206 small-electric-pole 98,206
 e blt/m/m assembling-machine-1 58,195 recipe=transport-belt
 e ge1/m/m assembling-machine-1 58,191 recipe=iron-gear-wheel

@@ -46,12 +46,13 @@ w 0 copper +power/p3 +power/p6
 w 0 copper +power/p4 +power/p8
 w 0 copper +power/p5 +power/p9
 w 0 copper +power/p9 +power/p10
-w 0 copper +power/p11 +stands/p94_213
-w 0 copper +stands/p94_205 +stands/p94_213
-w 0 copper +stands/p94_205 +stands/p98_206
-w 0 copper +stands/p94_213 +stands/p94_221
-w 0 copper +stands/p94_221 +stands/p94_229
-w 0 copper +stands/p94_229 +stands/p95_237
+w 0 copper +power/p11 +stands/p94_214
+w 0 copper +stands/p94_207 +stands/p94_214
+w 0 copper +stands/p94_207 +stands/p98_206
+w 0 copper +stands/p94_214 +stands/p94_221
+w 0 copper +stands/p94_221 +stands/p94_228
+w 0 copper +stands/p94_228 +stands/p95_228
+w 0 copper +stands/p95_228 +stands/p95_237
 e +power/p0 small-electric-pole 78,221 power=0
 e +power/p1 small-electric-pole 81,216 power=0
 e +power/p2 small-electric-pole 84,222 power=0
@@ -64,10 +65,11 @@ e +power/p8 small-electric-pole 84,227 power=0
 e +power/p9 small-electric-pole 70,219 power=0
 e +power/p10 small-electric-pole 74,214 power=0
 e +power/p11 small-electric-pole 87,212 power=0
-e +stands/p94_205 medium-electric-pole 94,205
-e +stands/p94_213 medium-electric-pole 94,213
-e +stands/p94_221 medium-electric-pole 94,221
-e +stands/p94_229 medium-electric-pole 94,229
+e +stands/p94_207 small-electric-pole 94,207
+e +stands/p94_214 small-electric-pole 94,214
+e +stands/p94_221 small-electric-pole 94,221
+e +stands/p94_228 small-electric-pole 94,228
+e +stands/p95_228 medium-electric-pole 95,228
 e +stands/p95_237 medium-electric-pole 95,237
 e +stands/p98_206 small-electric-pole 98,206
 e gr1/m/m assembling-machine-2 84,224 recipe=grenade

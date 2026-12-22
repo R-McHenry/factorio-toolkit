@@ -3,14 +3,16 @@ inst shop module origin 0,0 rot 0 box 99,108,105,114
 inst shop/h literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p94_102 +stands/p94_110
-w 0 copper +stands/p94_110 +stands/p94_118
-w 0 copper +stands/p94_110 shop/h/1
+w 0 copper +stands/p94_102 +stands/p94_109
+w 0 copper +stands/p94_109 +stands/p94_116
+w 0 copper +stands/p94_109 shop/h/1
+w 0 copper +stands/p94_116 +stands/p94_123
 w 0 copper shop/h/1 shop/h/2
 w 0 copper shop/h/2 shop/h/3
-e +stands/p94_102 medium-electric-pole 94,102
-e +stands/p94_110 medium-electric-pole 94,110
-e +stands/p94_118 medium-electric-pole 94,118
+e +stands/p94_102 small-electric-pole 94,102
+e +stands/p94_109 small-electric-pole 94,109
+e +stands/p94_116 small-electric-pole 94,116
+e +stands/p94_123 small-electric-pole 94,123
 e shop/h/1 small-electric-pole 99,110
 e shop/h/2 small-electric-pole 104,112
 e shop/h/3 small-electric-pole 104,108

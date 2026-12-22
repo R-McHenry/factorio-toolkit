@@ -16,7 +16,7 @@ w 0 copper two/e/6 two/e/7
 w 0 copper two/e/7 two/e/8
 e one/e/14 medium-electric-pole 48,40
 e one/e/15 medium-electric-pole 46,32
-e three/e/2 medium-electric-pole 97,54
+e three/e/2 small-electric-pole 97,54
 e two/e/1 roboport 97,50
 e two/e/2 medium-electric-pole 54,40
 e two/e/3 medium-electric-pole 62,40

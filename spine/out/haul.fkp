@@ -73,7 +73,7 @@ e haul/h/43 transport-belt 32,17
 e haul/h/44 transport-belt 32,16
 e haul/h/45 transport-belt 32,15
 e haul/h/46 transport-belt 32,14
+e haul/h/47 fast-inserter 31,14 E
 e haul/h/48 storage-chest 30,14
+e haul/h/49 fast-inserter 31,15 E
 e haul/h/50 storage-chest 30,15
-e haul/h/a fast-inserter 31,14 E connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
-e haul/h/b fast-inserter 31,15 E connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true

@@ -37,7 +37,7 @@ paste out/plant.fkp @0,0 ghosts
   when built copper
   haul: paste out/haul.fkp @0,0 ghosts   # the plates on to the hubs by belt
   when built haul
-  decon 40,44,42,45
+  decon 40,44,42,44                     # its old chests stay till they are used up
   decon 23,-11,24,-7                    # the ovens: their furnaces go on to the bank
   decon 25,-7,29,-6
   decon 24,-5,25,-1
@@ -65,7 +65,8 @@ paste out/plant.fkp @0,0 ghosts
   decon -4,-2,1,-1                      # red science's chest goes to the mall
   mall: paste out/mall1.fkp @0,0 ghosts
   when built mall and have stone-furnace >= 64
-  # the bank and the haul come out, round the poles and the roboport that stay
+  # the bank and the haul come out, round the poles and the roboport that stay; the two chests at the haul's end
+  # stay too, as the depot's plates (what a chest holds goes with it, a few items a trip)
   decon 3,37,50,39
   decon 3,41,50,43
   decon 3,44,47,45
@@ -80,7 +81,6 @@ paste out/plant.fkp @0,0 ghosts
   decon 31,14,44,34
   decon 45,30,50,31
   decon 49,32,50,34
-  decon 30,14,30,15
   decon 66,4,66,5
   paste out/depot1.fkp @0,0 ghosts
   ( [ # the patches whole, by the mall's drills; then their roboport goes to the east ribs
@@ -124,7 +124,8 @@ paste out/plant.fkp @0,0 ghosts
   decon -9,8,-4,12
   decon -10,17,-2,26
   decon 18,-13,30,12
-  decon 22,13,30,24
+  decon 22,13,29,24
+  decon 30,16,30,24
   decon 23,25,30,30
   decon 18,20,21,24
   decon 19,25,21,25

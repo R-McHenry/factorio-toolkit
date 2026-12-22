@@ -1,11 +1,12 @@
 # written by make_labs.py: the pole trunk down the strip
-medium-electric-pole 94,157
-medium-electric-pole 94,165
-medium-electric-pole 94,173
-medium-electric-pole 94,181
-medium-electric-pole 94,189
-medium-electric-pole 94,197
-medium-electric-pole 94,205
-medium-electric-pole 94,213
-medium-electric-pole 94,221
-medium-electric-pole 94,229
+small-electric-pole 94,158
+small-electric-pole 94,165
+small-electric-pole 94,172
+small-electric-pole 94,179
+small-electric-pole 94,186
+small-electric-pole 94,193
+small-electric-pole 94,200
+small-electric-pole 94,207
+small-electric-pole 94,214
+small-electric-pole 94,221
+small-electric-pole 94,228

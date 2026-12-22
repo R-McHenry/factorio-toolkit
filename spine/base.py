@@ -167,6 +167,9 @@ def part(name, d, lay, paths, near=None, nets=None):
         own = [lay.xy(e) for k, e in s.entities.items() if any(k.startswith(p) for p in paths)]
         far = [k for k in s.entities if k in poles and not any(k.startswith(p) for p in paths)
                and min(max(abs(lay.xy(s.entities[k])[0] - x), abs(lay.xy(s.entities[k])[1] - y)) for x, y in own) > near]
+        kept = {k for k in s.entities if k in poles} - set(far)
+        tied = {a for w in s.wires if w.colour == "copper" for a, b in ((w.a, w.b), (w.b, w.a)) if b in kept and not b.startswith("+stands")}
+        far = [k for k in far if not (k.startswith("+stands") and k in tied)]      # what the kept poles hang on stays
         s = s.with_entities(remove=far)
         s = dataclasses.replace(s, wires=tuple(w for w in s.wires if w.a in s.entities and w.b in s.entities))
     w = write_layout(s, os.path.join(OUT, name + ".fkp"))

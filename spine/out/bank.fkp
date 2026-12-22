@@ -146,12 +146,12 @@ e c2/h/fa long-handed-inserter 4,37
 e c2/h/fb long-handed-inserter 8,37
 e c2/h/oa inserter 5,39 W
 e c2/h/ob inserter 7,39 E
+e end/h/1 fast-inserter 40,44
 e end/h/2 storage-chest 40,45
+e end/h/3 fast-inserter 41,44
 e end/h/4 storage-chest 41,45
+e end/h/5 fast-inserter 42,44
 e end/h/6 storage-chest 42,45
-e end/h/a fast-inserter 40,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
-e end/h/b fast-inserter 41,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
-e end/h/c fast-inserter 42,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true
 e haul/h/1 underground-belt 43,43 E ug=in
 e haul/h/2 underground-belt 47,43 E ug=out
 e haul/h/3 transport-belt 48,43 E
@@ -198,10 +198,10 @@ e haul/h/43 transport-belt 32,17
 e haul/h/44 transport-belt 32,16
 e haul/h/45 transport-belt 32,15
 e haul/h/46 transport-belt 32,14
+e haul/h/47 fast-inserter 31,14 E
 e haul/h/48 storage-chest 30,14
+e haul/h/49 fast-inserter 31,15 E
 e haul/h/50 storage-chest 30,15
-e haul/h/a fast-inserter 31,14 E connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
-e haul/h/b fast-inserter 31,15 E connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true
 e p1/a/m/m stone-furnace 39,39 recipe=iron-plate fuel=coal
 e p1/b/m/m stone-furnace 44,39 recipe=iron-plate fuel=coal
 e p1/h/7 underground-belt 41,39 S ug=in

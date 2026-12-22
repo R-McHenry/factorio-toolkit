@@ -1,0 +1,3 @@
+# written by make_lantern.py
+c: asteroid-collector 2,0 E
+o: inserter 0,0 E

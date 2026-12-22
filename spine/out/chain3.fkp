@@ -18,18 +18,22 @@ w 0 copper three/e/10 three/e/11
 w 0 copper three/e/11 three/e/12
 w 0 copper three/e/12 three/e/13
 w 0 copper three/e/13 three/e/14
+w 0 copper three/e/14 three/e/15
+w 0 copper three/e/15 three/e/16
 e three/e/1 roboport 97,100
-e three/e/2 medium-electric-pole 97,54
-e three/e/3 medium-electric-pole 97,62
-e three/e/4 medium-electric-pole 97,70
-e three/e/5 medium-electric-pole 97,78
-e three/e/6 medium-electric-pole 97,86
-e three/e/7 medium-electric-pole 97,94
-e three/e/8 medium-electric-pole 94,102
-e three/e/9 medium-electric-pole 94,110
-e three/e/10 medium-electric-pole 94,118
-e three/e/11 medium-electric-pole 94,125
-e three/e/12 medium-electric-pole 94,133
-e three/e/13 medium-electric-pole 94,141
-e three/e/14 medium-electric-pole 94,149
+e three/e/2 small-electric-pole 97,54
+e three/e/3 small-electric-pole 97,61
+e three/e/4 small-electric-pole 97,68
+e three/e/5 small-electric-pole 97,75
+e three/e/6 small-electric-pole 97,82
+e three/e/7 small-electric-pole 97,89
+e three/e/8 small-electric-pole 97,96
+e three/e/9 small-electric-pole 94,102
+e three/e/10 small-electric-pole 94,109
+e three/e/11 small-electric-pole 94,116
+e three/e/12 small-electric-pole 94,123
+e three/e/13 small-electric-pole 94,130
+e three/e/14 small-electric-pole 94,137
+e three/e/15 small-electric-pole 94,144
+e three/e/16 small-electric-pole 94,151
 e two/e/8 medium-electric-pole 97,47

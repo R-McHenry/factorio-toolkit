@@ -1,0 +1,16 @@
+# the ship on the bench: built over Nauvis, stocked, then sent to Vulcanus and back. platform-1 is its orbit.lua name=swallow
+[ game --file ../out/swallow_floor.lua surface=platform-1
+  at +2m
+  ship: paste ../out/swallow.fkp @0,0 ghosts on platform-1
+  at +3m
+  wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
+  at +20m
+  game --file platform.lua go name=swallow to=vulcanus
+  at +15m
+  game --file platform.lua go name=swallow to=nauvis
+  at +15m
+  game --file platform.lua go name=swallow to=gleba
+  at +15m
+  game --file platform.lua go name=swallow to=nauvis
+]
+end +75m

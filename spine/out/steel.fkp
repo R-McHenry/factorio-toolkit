@@ -366,7 +366,7 @@ w 0 copper +power/p19 strip/p/8
 w 0 copper +power/p19 strip/p/9
 w 0 copper +power/p22 strip/p/3
 w 0 copper +power/p22 strip/p/4
-w 0 copper +stands/p139_94 strip/p/1
+w 0 copper +stands/p139_92 strip/p/1
 w 0 copper strip/p/1 strip/p/2
 w 0 copper strip/p/2 strip/p/3
 e +power/p0 small-electric-pole 145,134 power=0
@@ -394,7 +394,7 @@ e +power/p21 small-electric-pole 145,116 power=0
 e +power/p22 small-electric-pole 140,117 power=0
 e +power/p23 small-electric-pole 152,117 power=0
 e +power/p24 small-electric-pole 145,152 power=0
-e +stands/p139_94 medium-electric-pole 139,94
+e +stands/p139_92 small-electric-pole 139,92
 e col/h/b/1 underground-belt 146,107 S ug=in
 e col/h/b/2 underground-belt 146,109 S ug=out
 e col/h/b/3 transport-belt 146,110 S

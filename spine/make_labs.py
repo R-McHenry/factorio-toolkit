@@ -17,6 +17,6 @@ with open(os.path.join(HERE, "ents", "labbelts.ent"), "w") as f:
         f.write(f"transport-belt 94,{r} S\ntransport-belt 94,{r + 1} S\n")
 with open(os.path.join(HERE, "ents", "labpoles.ent"), "w") as f:
     f.write("# written by make_labs.py: the pole trunk down the strip\n")
-    for y in range(157, END, 8):
-        f.write(f"medium-electric-pole 94,{y}\n")
+    for y in range(158, END, 7):
+        f.write(f"small-electric-pole 94,{y}\n")
 d, lay = district("labs", pole=WOOD, box=(45, 157, 98, END), params={"n": N})

@@ -649,14 +649,15 @@ w 0 copper +stands/p70_40 +stands/p78_40
 w 0 copper +stands/p78_40 +stands/p86_40
 w 0 copper +stands/p86_40 +stands/p94_40
 w 0 copper +stands/p94_40 +stands/p97_47
-w 0 copper +stands/p94_102 +stands/p97_94
+w 0 copper +stands/p94_102 +stands/p97_96
 w 0 copper +stands/p97_47 +stands/p97_54
-w 0 copper +stands/p97_54 +stands/p97_62
-w 0 copper +stands/p97_54 +stands/p101_55
-w 0 copper +stands/p97_62 +stands/p97_70
-w 0 copper +stands/p97_70 +stands/p97_78
-w 0 copper +stands/p97_78 +stands/p97_86
-w 0 copper +stands/p97_86 +stands/p97_94
+w 0 copper +stands/p97_54 +stands/p97_61
+w 0 copper +stands/p97_61 +stands/p97_68
+w 0 copper +stands/p97_68 +stands/p97_75
+w 0 copper +stands/p97_75 +stands/p97_82
+w 0 copper +stands/p97_75 +stands/p101_75
+w 0 copper +stands/p97_82 +stands/p97_89
+w 0 copper +stands/p97_89 +stands/p97_96
 w 0 copper +stands/p101_49 +stands/p101_51
 w 0 copper +stands/p101_51 +stands/p104_51
 w 0 copper +stands/p101_55 +stands/p104_55
@@ -759,14 +760,15 @@ e +stands/p70_40 medium-electric-pole 70,40
 e +stands/p78_40 medium-electric-pole 78,40
 e +stands/p86_40 medium-electric-pole 86,40
 e +stands/p94_40 medium-electric-pole 94,40
-e +stands/p94_102 medium-electric-pole 94,102
+e +stands/p94_102 small-electric-pole 94,102
 e +stands/p97_47 medium-electric-pole 97,47
-e +stands/p97_54 medium-electric-pole 97,54
-e +stands/p97_62 medium-electric-pole 97,62
-e +stands/p97_70 medium-electric-pole 97,70
-e +stands/p97_78 medium-electric-pole 97,78
-e +stands/p97_86 medium-electric-pole 97,86
-e +stands/p97_94 medium-electric-pole 97,94
+e +stands/p97_54 small-electric-pole 97,54
+e +stands/p97_61 small-electric-pole 97,61
+e +stands/p97_68 small-electric-pole 97,68
+e +stands/p97_75 small-electric-pole 97,75
+e +stands/p97_82 small-electric-pole 97,82
+e +stands/p97_89 small-electric-pole 97,89
+e +stands/p97_96 small-electric-pole 97,96
 e +stands/p101_49 small-electric-pole 101,49
 e +stands/p101_51 small-electric-pole 101,51
 e +stands/p101_55 small-electric-pole 101,55
@@ -1105,9 +1107,9 @@ e run2/66/b/b transport-belt 133,33 E
 e run2/67/b/b transport-belt 134,33 E
 e run2/68/b/b transport-belt 135,33 E
 e run2/69/b/b transport-belt 136,33 E
-e strip/p/1 medium-electric-pole 139,78
-e strip/p/2 medium-electric-pole 139,86
-e strip/p/3 medium-electric-pole 139,94
+e strip/p/1 small-electric-pole 139,78
+e strip/p/2 small-electric-pole 139,85
+e strip/p/3 small-electric-pole 139,92
 e trunk/p/1 medium-electric-pole 104,40
 e trunk/p/2 medium-electric-pole 112,40
 e trunk/p/3 medium-electric-pole 120,40

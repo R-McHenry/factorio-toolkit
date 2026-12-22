@@ -11,15 +11,15 @@ cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +stands/p139_98
 w 0 copper +stands/p135_88 +stands/p135_92
-w 0 copper +stands/p135_92 +stands/p139_94
-w 0 copper +stands/p139_94 +stands/p139_98
+w 0 copper +stands/p135_92 +stands/p139_92
+w 0 copper +stands/p139_92 +stands/p139_98
 w 0 copper +stands/p139_98 +stands/p139_105
 w 0 copper +stands/p139_105 +stands/p139_112
 e +power/p0 small-electric-pole 145,101 power=0
 e +power/p1 small-electric-pole 147,103 power=0
 e +stands/p135_88 small-electric-pole 135,88
 e +stands/p135_92 small-electric-pole 135,92
-e +stands/p139_94 medium-electric-pole 139,94
+e +stands/p139_92 small-electric-pole 139,92
 e +stands/p139_98 small-electric-pole 139,98
 e +stands/p139_105 small-electric-pole 139,105
 e +stands/p139_112 small-electric-pole 139,112

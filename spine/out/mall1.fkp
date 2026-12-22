@@ -152,9 +152,12 @@ w 0 copper +stands/p78_136 +stands/p81_136
 w 0 copper +stands/p79_131 +stands/p83_130
 w 0 copper +stands/p81_136 +stands/p86_136
 w 0 copper +stands/p83_130 +stands/p88_130
-w 0 copper +stands/p88_130 +stands/p94_133
-w 0 copper +stands/p94_133 +stands/p94_141
-w 0 copper +stands/p94_141 +stands/p94_149
+w 0 copper +stands/p86_136 +stands/p89_136
+w 0 copper +stands/p88_130 +stands/p92_130
+w 0 copper +stands/p92_130 +stands/p94_130
+w 0 copper +stands/p94_130 +stands/p94_137
+w 0 copper +stands/p94_137 +stands/p94_144
+w 0 copper +stands/p94_144 +stands/p94_151
 w counts red =counts/p1 i7/l/out
 w counts red =counts/p1 i8/l/out
 w counts red cu1/l/h gc2/l/h
@@ -213,9 +216,12 @@ e +stands/p81_136 small-electric-pole 81,136
 e +stands/p83_130 small-electric-pole 83,130
 e +stands/p86_136 small-electric-pole 86,136
 e +stands/p88_130 small-electric-pole 88,130
-e +stands/p94_133 medium-electric-pole 94,133
-e +stands/p94_141 medium-electric-pole 94,141
-e +stands/p94_149 medium-electric-pole 94,149
+e +stands/p89_136 small-electric-pole 89,136
+e +stands/p92_130 small-electric-pole 92,130
+e +stands/p94_130 small-electric-pole 94,130
+e +stands/p94_137 small-electric-pole 94,137
+e +stands/p94_144 small-electric-pole 94,144
+e +stands/p94_151 small-electric-pole 94,151
 e =counts/p1 small-electric-pole 71,152
 e =late/p1 small-electric-pole 76,152
 e =late/p2 small-electric-pole 70,150

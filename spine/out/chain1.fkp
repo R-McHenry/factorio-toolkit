@@ -5,6 +5,7 @@ inst three/e literal origin 0,0 rot 0
 inst two/e literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/p0 +stands/p14_18
 w 0 copper +power/p0 one/e/3
 w 0 copper one/e/3 one/e/4
 w 0 copper one/e/4 one/e/5
@@ -20,6 +21,7 @@ w 0 copper one/e/13 one/e/14
 w 0 copper one/e/14 one/e/15
 w 0 copper one/e/14 two/e/2
 e +power/p0 medium-electric-pole 18,25 power=0
+e +stands/p14_18 medium-electric-pole 14,18
 e one/e/1 roboport -30,52
 e one/e/2 roboport 47,28
 e one/e/3 medium-electric-pole 22,33

@@ -2,21 +2,9 @@ fkp 3 lantern
 inst coal module origin 0,0 rot 0 box -1,-8,0,-5
 inst coal/l literal origin 0,0 rot 0
 inst e1 module origin 4,-3 rot 0 box 0,-1,3,1
-inst e1/c literal origin 6,-3 rot 0
-inst e1/k module origin 4,-3 rot 1 box 0,0,0,0
-inst e1/k/l literal origin 4,-3 rot 1
-inst e1/m module origin 4,-4 rot 1 box 0,0,0,0
-inst e1/m/l literal origin 4,-4 rot 1
-inst e1/o module origin 4,-2 rot 1 box 0,0,0,0
-inst e1/o/l literal origin 4,-2 rot 1
+inst e1/l literal origin 4,-3 rot 0
 inst e2 module origin 4,2 rot 0 box 0,-1,3,1
-inst e2/c literal origin 6,2 rot 0
-inst e2/k module origin 4,2 rot 1 box 0,0,0,0
-inst e2/k/l literal origin 4,2 rot 1
-inst e2/m module origin 4,1 rot 1 box 0,0,0,0
-inst e2/m/l literal origin 4,1 rot 1
-inst e2/o module origin 4,3 rot 1 box 0,0,0,0
-inst e2/o/l literal origin 4,3 rot 1
+inst e2/l literal origin 4,2 rot 0
 inst ice module origin 3,0 rot 0 box -1,-8,0,-5
 inst ice/l literal origin 3,0 rot 0
 inst kiln module origin 3,0 rot 0 box -1,4,1,7
@@ -34,21 +22,9 @@ inst p2/l literal origin 0,0 rot 0
 inst rest module origin 0,0 rot 0 box -11,-8,10,10
 inst rest/l literal origin 0,0 rot 0
 inst w1 module origin -5,-3 rot 2 box 0,-1,3,1
-inst w1/c literal origin -7,-3 rot 2
-inst w1/k module origin -5,-3 rot 3 box 0,0,0,0
-inst w1/k/l literal origin -5,-3 rot 3
-inst w1/m module origin -5,-2 rot 3 box 0,0,0,0
-inst w1/m/l literal origin -5,-2 rot 3
-inst w1/o module origin -5,-4 rot 3 box 0,0,0,0
-inst w1/o/l literal origin -5,-4 rot 3
+inst w1/l literal origin -5,-3 rot 2
 inst w2 module origin -5,2 rot 2 box 0,-1,3,1
-inst w2/c literal origin -7,2 rot 2
-inst w2/k module origin -5,2 rot 3 box 0,0,0,0
-inst w2/k/l literal origin -5,2 rot 3
-inst w2/m module origin -5,3 rot 3 box 0,0,0,0
-inst w2/m/l literal origin -5,3 rot 3
-inst w2/o module origin -5,1 rot 3 box 0,0,0,0
-inst w2/o/l literal origin -5,1 rot 3
+inst w2/l literal origin -5,2 rot 2
 w 0 copper rest/l/12 rest/l/19
 w 0 copper rest/l/12 rest/l/post
 w 0 copper rest/l/13 rest/l/14
@@ -59,31 +35,25 @@ w 0 copper rest/l/15 rest/l/17
 w 0 copper rest/l/16 rest/l/18
 w 0 copper rest/l/16 rest/l/20
 w 0 copper rest/l/20 rest/l/post
-w e1/w red e1/k/l/h e1/m/l/h
-w e1/w red e1/k/l/h e1/o/l/h
-w e2/w red e2/k/l/h e2/m/l/h
-w e2/w red e2/k/l/h e2/o/l/h
 w stock red coal/l/in ice/l/in
-w stock red coal/l/in p2/l/in
 w stock red coal/l/in rest/l/post
+w stock red e1/l/k e1/l/m
+w stock red e1/l/k e2/l/o
+w stock red e1/l/m ice/l/in
+w stock red e2/l/o kiln/l/in
 w stock red kiln/l/in p2/l/in
 w stock red metal/l/in rest/l/post
+w stock red metal/l/in w1/l/o
 w stock red p1/l/in p2/l/in
-w w1/w red w1/k/l/h w1/m/l/h
-w w1/w red w1/k/l/h w1/o/l/h
-w w2/w red w2/k/l/h w2/m/l/h
-w w2/w red w2/k/l/h w2/o/l/h
+w stock red p1/l/in w2/l/o
 e coal/l/1 crusher 0,-7 recipe=carbonic-asteroid-crushing
 e coal/l/3 inserter 0,-5
 e coal/l/in inserter -1,-5 S circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e1/c/1 asteroid-collector 6,-3 E
-e e1/k/l/h inserter 4,-3 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e1/m/l/h inserter 4,-4 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e1/o/l/h inserter 4,-2 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e2/c/1 asteroid-collector 6,2 E
-e e2/k/l/h inserter 4,2 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e2/m/l/h inserter 4,1 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e2/o/l/h inserter 4,3 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e1/l/c asteroid-collector 6,-3 E chunk-filter='["metallic-asteroid-chunk","carbonic-asteroid-chunk"]'
+e e1/l/k inserter 4,-2 E circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e1/l/m inserter 4,-4 E circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e2/l/c asteroid-collector 6,2 E chunk-filter='["oxide-asteroid-chunk"]'
+e e2/l/o inserter 4,2 E circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
 e ice/l/1 crusher 3,-7 recipe=oxide-asteroid-crushing
 e ice/l/3 inserter 3,-5
 e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
@@ -120,11 +90,7 @@ e rest/l/19 medium-electric-pole 4,-5
 e rest/l/20 medium-electric-pole -5,-5
 e rest/l/21 medium-electric-pole 0,8
 e rest/l/post medium-electric-pole -2,-5
-e w1/c/1 asteroid-collector -7,-3 W
-e w1/k/l/h inserter -5,-3 W circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e w1/m/l/h inserter -5,-2 W circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e w1/o/l/h inserter -5,-4 W circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
-e w2/c/1 asteroid-collector -7,2 W
-e w2/k/l/h inserter -5,2 W circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e w2/m/l/h inserter -5,3 W circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e w2/o/l/h inserter -5,1 W circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w1/l/c asteroid-collector -7,-3 W chunk-filter='["oxide-asteroid-chunk"]'
+e w1/l/o inserter -5,-3 W circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e w2/l/c asteroid-collector -7,2 W chunk-filter='["oxide-asteroid-chunk"]'
+e w2/l/o inserter -5,2 W circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true

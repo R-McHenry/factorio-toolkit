@@ -30,3 +30,26 @@
 
 # My words
 (reconciled as the run teaches; newest last)
+
+- Count robots' trips before anything else. A chest ordered out goes with all it holds: 4,000 plates in a scaffold
+  chest cost more trips than the 700 machines round it. So full chests stay, as the
+  depot's. A build is slow because of what the robots carry, not of how many there are (`lua/robots.lua`).
+- A limit on one item of a mixed belt stops the belt: whatever has reached its limit stands at the end and blocks the
+  rest. Limit where the item gets on, or let the end take everything.
+- A take-out is drawn as carefully as a paste. Rectangles go round what stays; `check_plan.py` walks the plan on
+  paper and names each piece that a take-out removes and a later paste puts back as it was, each paste that lands on
+  something, and each pole with no way back to the plant. Four belts of trunk under one rectangle starved the
+  smelters for a quarter of an hour, twice, before I looked.
+- When something does not come, follow the item up its belt one district at a time. The cause was each time upstream
+  of where it showed: a missing pole, a cut wire, a cut belt, a full loop.
+- Watch one number of the whole (plates a minute, ghosts left), and look when it stands still for two looks.
+  "Ghosts falling" hid that nothing was smelted.
+- A mall on one loop is as good as its count wire. Every hand onto the loop must read it; a part of a wire net with
+  its middle missing reads nothing, and nothing means "short". One item over its limit fills the loop for all.
+- A pasted pole that has any wire in its file gets only those. Each stage of a district carries the poles it hangs on.
+- What a stage waits for must be buildable from what the base has then: medium poles before there is steel stopped a
+  whole track behind one ghost.
+- Steps are cheap when each district is one file and one script: a full recompile is two minutes, a replay to the mall
+  ten. Changing the design and replaying beats mending the game every time.
+- In orbit a chunk takes a whole slot of the hub, and a collector fills with the common kinds: filter collectors for
+  the rare one, and hold a handful of each.

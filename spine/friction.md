@@ -32,3 +32,22 @@ lane; the layout still read complete, since a Literal without nets promises noth
 branch that passed through a later part, so half the hands had `circuit_enabled` and no network, which the game reads
 as "0 < limit": they never stopped and flooded the loop. Expected: a finding when a selected wire net is no longer
 one piece. What I do: the later parts hang on a wire of the other colour.
+
+## An asteroid collector's `chunk-filter` in the game's own form is refused by the import, and the play says nothing
+`set c: chunk-filter = [{index: 1, name: oxide-asteroid-chunk}]` is what a blueprint made in the game holds, and what
+`fk` writes; but fk writes blueprints at version 2.0.10, where the game reads that field as a plain list of names, and
+the whole import fails (`import failed -1`, 0 ghosts). `[oxide-asteroid-chunk]` is read. The finding `paste-failed` is
+in the play's record only: the log's line for the paste looks like any other. Expected: the play stops, or says it.
+
+## A paste on a platform with a hole in it stops short, and nothing says why
+`paste swallow.fkp @0,0 ghosts on platform-6` (a ship with belts round it) left 38 tile ghosts and the 26 pieces on them
+for good, with floor in the hub to spare. Each of those tiles would have closed a ring of floor round empty space: the
+hub builds none that does (measured, 2.1; the same 38 every time, and all built within 40 s once the holes had tile
+ghosts too). Expected: the paste pastes floor in the holes as well, or a finding names them (`check_ground` was clean).
+What I do: the make script prints the holes as rectangles and `lua/floor.lua` puts floor ghosts there.
+
+## A collector that stands while floor is laid round it can jam for good; an underground on a platform needs floor over its span
+Two more of the same paste: collectors built among floor that was still going down stayed `no_path` with nothing caught
+in 40 min (one taken out and built again in its place worked at once), and pipes-to-ground whose span crossed empty
+space did not join (`layers = {empty_space}` in the prototype). `judge` and `check_ground` were clean on both. What I
+do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the mouths), played before the paste.

@@ -45,7 +45,8 @@ w 0 copper +stands/p82_268 +stands/p82_271
 w 0 copper +stands/p82_271 +stands/p82_276
 w 0 copper +stands/p83_249 +stands/p85_248
 w 0 copper +stands/p87_238 +stands/p95_237
-w 0 copper +stands/p94_229 +stands/p95_237
+w 0 copper +stands/p94_228 +stands/p95_228
+w 0 copper +stands/p95_228 +stands/p95_237
 w c1 red purple/l/h r1/r/b
 w c2 red r2/r/b yellow/l/h
 w c3 red charge/l/h farm/l/h
@@ -73,7 +74,8 @@ e +stands/p83_249 medium-electric-pole 83,249
 e +stands/p84_227 small-electric-pole 84,227
 e +stands/p85_248 medium-electric-pole 85,248
 e +stands/p87_238 medium-electric-pole 87,238
-e +stands/p94_229 medium-electric-pole 94,229
+e +stands/p94_228 small-electric-pole 94,228
+e +stands/p95_228 medium-electric-pole 95,228
 e +stands/p95_237 medium-electric-pole 95,237
 e charge/l/h inserter 95,289 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electromagnetic-science-pack","quality":"normal"}]' use_filters=true
 e cryo/l/h inserter 95,291 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"cryogenic-science-pack","quality":"normal"}]' use_filters=true

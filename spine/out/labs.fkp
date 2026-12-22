@@ -85,22 +85,23 @@ net row/mate0.3
 net row/mate0.4
 cover power
 cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p4
 w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0 +power/p7
-w 0 copper +power/p1 +power/p11
-w 0 copper +power/p2 +power/p9
-w 0 copper +power/p3 +power/p12
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p3 +power/p11
 w 0 copper +power/p3 +power/p14
-w 0 copper +power/p4 +power/p5
-w 0 copper +power/p4 +power/p6
-w 0 copper +power/p4 +power/p10
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p4 strip/p/4
 w 0 copper +power/p5 +power/p9
-w 0 copper +power/p7 +power/p8
-w 0 copper +power/p7 +power/p11
-w 0 copper +power/p8 +power/p12
-w 0 copper +power/p10 strip/p/3
-w 0 copper +power/p10 strip/p/4
-w 0 copper +power/p13 strip/p/7
+w 0 copper +power/p5 strip/p/3
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p12 strip/p/6
+w 0 copper +power/p12 strip/p/7
+w 0 copper +power/p13 strip/p/8
 w 0 copper +power/p14 +stands/p76_158
 w 0 copper +stands/p47_152 +stands/p51_154
 w 0 copper +stands/p50_158 +stands/p51_154
@@ -123,15 +124,15 @@ w 0 copper +stands/p76_152 +stands/p80_152
 w 0 copper +stands/p80_152 +stands/p85_152
 w 0 copper +stands/p85_148 +stands/p85_152
 w 0 copper +stands/p85_152 +stands/p85_157
-w 0 copper +stands/p94_149 strip/p/1
+w 0 copper +stands/p94_151 strip/p/1
 w 0 copper strip/p/1 strip/p/2
 w 0 copper strip/p/2 strip/p/3
 w 0 copper strip/p/4 strip/p/5
 w 0 copper strip/p/5 strip/p/6
-w 0 copper strip/p/6 strip/p/7
 w 0 copper strip/p/7 strip/p/8
 w 0 copper strip/p/8 strip/p/9
 w 0 copper strip/p/9 strip/p/10
+w 0 copper strip/p/10 strip/p/11
 w c1 red green/l/h red/l/h
 w c1 red r1/r/b red/l/h
 w c2 red blue/l/h r2/r/b
@@ -140,15 +141,15 @@ e +power/p0 small-electric-pole 84,181 power=0
 e +power/p1 small-electric-pole 78,181 power=0
 e +power/p2 small-electric-pole 84,170 power=0
 e +power/p3 small-electric-pole 78,170 power=0
-e +power/p4 small-electric-pole 86,177 power=0
-e +power/p5 small-electric-pole 86,174 power=0
-e +power/p6 small-electric-pole 86,181 power=0
-e +power/p7 small-electric-pole 81,177 power=0
-e +power/p8 small-electric-pole 81,174 power=0
-e +power/p9 small-electric-pole 86,170 power=0
-e +power/p10 small-electric-pole 89,177 power=0
-e +power/p11 small-electric-pole 78,177 power=0
-e +power/p12 small-electric-pole 78,174 power=0
+e +power/p4 small-electric-pole 89,181 power=0
+e +power/p5 small-electric-pole 89,170 power=0
+e +power/p6 small-electric-pole 84,177 power=0
+e +power/p7 small-electric-pole 84,174 power=0
+e +power/p8 small-electric-pole 89,177 power=0
+e +power/p9 small-electric-pole 89,174 power=0
+e +power/p10 small-electric-pole 78,177 power=0
+e +power/p11 small-electric-pole 78,174 power=0
+e +power/p12 small-electric-pole 93,194 power=0
 e +power/p13 small-electric-pole 98,206 power=0
 e +power/p14 small-electric-pole 76,163 power=0
 e +stands/p47_152 small-electric-pole 47,152
@@ -173,7 +174,7 @@ e +stands/p80_152 small-electric-pole 80,152
 e +stands/p85_148 small-electric-pole 85,148
 e +stands/p85_152 small-electric-pole 85,152
 e +stands/p85_157 small-electric-pole 85,157
-e +stands/p94_149 medium-electric-pole 94,149
+e +stands/p94_151 small-electric-pole 94,151
 e blue/l/h inserter 98,208 E circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"chemical-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"chemical-science-pack","quality":"normal"}]' use_filters=true
 e green/l/h inserter 95,196 W circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"logistic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"logistic-science-pack","quality":"normal"}]' use_filters=true
 e loop/l/1 transport-belt 96,176 S
@@ -396,13 +397,14 @@ e row/5/n1/m/m lab 76,172
 e row/5/n2/m/m lab 76,168
 e row/5/s1/m/m lab 76,179
 e row/5/s2/m/m lab 76,183
-e strip/p/1 medium-electric-pole 94,157
-e strip/p/2 medium-electric-pole 94,165
-e strip/p/3 medium-electric-pole 94,173
-e strip/p/4 medium-electric-pole 94,181
-e strip/p/5 medium-electric-pole 94,189
-e strip/p/6 medium-electric-pole 94,197
-e strip/p/7 medium-electric-pole 94,205
-e strip/p/8 medium-electric-pole 94,213
-e strip/p/9 medium-electric-pole 94,221
-e strip/p/10 medium-electric-pole 94,229
+e strip/p/1 small-electric-pole 94,158
+e strip/p/2 small-electric-pole 94,165
+e strip/p/3 small-electric-pole 94,172
+e strip/p/4 small-electric-pole 94,179
+e strip/p/5 small-electric-pole 94,186
+e strip/p/6 small-electric-pole 94,193
+e strip/p/7 small-electric-pole 94,200
+e strip/p/8 small-electric-pole 94,207
+e strip/p/9 small-electric-pole 94,214
+e strip/p/10 small-electric-pole 94,221
+e strip/p/11 small-electric-pole 94,228

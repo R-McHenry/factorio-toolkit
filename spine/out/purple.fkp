@@ -104,10 +104,11 @@ w 0 copper +power/p15 +power/p16
 w 0 copper +power/p15 +stands/p63_227
 w 0 copper +power/p16 +stands/p81_227
 w 0 copper +power/p17 +stands/p84_227
-w 0 copper +power/p17 +stands/p94_229
+w 0 copper +power/p17 +stands/p95_228
 w 0 copper +power/p19 +stands/p95_237
 w 0 copper +stands/p81_227 +stands/p84_227
-w 0 copper +stands/p94_229 +stands/p95_237
+w 0 copper +stands/p94_228 +stands/p95_228
+w 0 copper +stands/p95_228 +stands/p95_237
 e +power/p0 medium-electric-pole 46,246 power=0
 e +power/p1 medium-electric-pole 63,242 power=0
 e +power/p2 medium-electric-pole 76,245 power=0
@@ -131,7 +132,8 @@ e +power/p19 medium-electric-pole 87,238 power=0
 e +stands/p63_227 small-electric-pole 63,227
 e +stands/p81_227 small-electric-pole 81,227
 e +stands/p84_227 small-electric-pole 84,227
-e +stands/p94_229 medium-electric-pole 94,229
+e +stands/p94_228 small-electric-pole 94,228
+e +stands/p95_228 medium-electric-pole 95,228
 e +stands/p95_237 medium-electric-pole 95,237
 e f1/m/m assembling-machine-2 74,240 recipe=electric-furnace
 e f2/m/m assembling-machine-2 74,248 recipe=electric-furnace

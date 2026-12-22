@@ -40,8 +40,9 @@ def put(f):
             again.setdefault(e.name, []).append(me[1])
     for n, cs in again.items():
         print(f"{f}: puts back what a decon took, as it was: {n} {sorted(cs)[:6]} ({len(cs)})")
-    for a, n in mine.items():        # a new pole joins the poles in reach that its file does not list
-        if a not in old:
+    wired = {tuple(lay.xy(lay.entities[k])) for w in lay.wires if w.colour == "copper" for k in (w.a, w.b)}
+    for a, n in mine.items():        # a new pole with no wire in its file joins the poles in reach
+        if a not in old and a not in wired:
             joined.update((a, b) for b, m in old.items() if b not in mine
                           and (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 <= min(REACHES[n], REACHES[m]) ** 2)
     for k, e in lay.entities.items():
