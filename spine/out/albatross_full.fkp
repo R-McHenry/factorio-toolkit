@@ -57,5 +57,6 @@ net ste
 net stw
 net water
 e hull/l/mag inserter 4,-4 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":5000}' circuit_enabled=true
-e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":10000}' circuit_enabled=true
+e hull/l/rail inserter -5,1 E circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":700}' circuit_enabled=true
+e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":12000}' circuit_enabled=true
 e slow/p/m pump -2,46 W circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"signal-S","type":"virtual"}}' circuit_enabled=true

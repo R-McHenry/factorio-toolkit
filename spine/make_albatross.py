@@ -47,7 +47,8 @@ L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "
 # rockets 100, magazines 50, railgun rounds 60 (ten a slot), explosives 16 and plates 15 for what it shoots on the way, ore 10, carbon 6, ice 6,
 # and steel, cable, cells, floor 10: 273 of 299.
 # The last leg by the game's own tables (count = probability x km x 3.8, measured to Aquilo): 680 big and 400 huge asteroids, which break into 1200 big
-# and 5600 medium. Flown, it takes 2200 rockets to Aquilo and 900 for each tenth of the last leg, 300 magazines a tenth, 220 railgun rounds to seven tenths and as many again after.
+# and 5600 medium. Flown, it takes 2200 rockets to Aquilo and 900 for each tenth of the last leg, 300 magazines a tenth, 220 railgun rounds to seven tenths and as many again after. At half speed 10,000 rockets, 600 rounds and 5000
+# magazines reached the edge with 356, 73 and 1877 left and nothing lost.
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # behind it, over the chunks' row
@@ -95,7 +96,7 @@ if __name__ == "__main__":
     # was broken at 97 of 100): the same three pieces under other limits, pasted over them
     lay = read_layout(os.path.join(OUT, "albatross.fkp"))
     new = []
-    for k, was, n in (("hull/l/rocket", 2000, 10000), ("hull/l/mag", 2000, 5000), ("slow/p/m", 30, 15)):
+    for k, was, n in (("hull/l/rocket", 2000, 12000), ("hull/l/mag", 2000, 5000), ("hull/l/rail", 600, 700), ("slow/p/m", 30, 15)):
         a = dict(lay.entities[k].attrs)
         a["circuit_condition"] = a["circuit_condition"].replace(f'"constant":{was}', f'"constant":{n}')
         assert a["circuit_condition"] != dict(lay.entities[k].attrs)["circuit_condition"], k

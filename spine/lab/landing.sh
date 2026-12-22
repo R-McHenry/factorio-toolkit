@@ -1,13 +1,14 @@
 # A planet's block of spine.plan on the survey bench, from nothing: the silo yard with every trip in chests, the real swallow over it.
 # AGAIN=1 goes on from the newest checkpoint the changed block still has.
-# bash lab/landing.sh PLANET[,PLANET] END [LINES]      END: the plan's end, 1h12m35s (the game's clock) or 5h (from the start)
-export PYTHONPATH=C:/fk; cd /c/fk/spine; D='C:\fk\.game\spine-survey'; B="--sim --folder $D"
+# Any planet may come first: the ones before it get a bench yard (lab/dock.lua).
+# bash lab/landing.sh PLANET[,PLANET] END [LINES] [BENCH]      BENCH: the game folder, C:\fk\.game\spine-BENCH (survey); END: the plan's end, 1h12m35s (the game's clock) or 5h (from the start)
+export PYTHONPATH=C:/fk; cd /c/fk/spine; N=spine-${4:-survey}; D="C:\\fk\\.game\\$N"; B="--sim --folder $D"
 python lab/block.py $1 ${2:-5h}; P=${1%%,*}
 if [ -z "$AGAIN" ]; then
-rm -f /c/fk/.game/spine-survey/checkpoints/play-*.json      # those of another dock
-python -m fk sim stop --folder $D > /dev/null; python -m fk sim start --folder $D | tail -1 | cut -c1-100
-python lab/freight.py > lab/.dock.lua; cat lab/dock.lua >> lab/.dock.lua
-python -m fk game --file lab/.dock.lua $B
+rm -f /c/fk/.game/$N/checkpoints/play-*.json      # those of another dock
+python -m fk sim stop --folder $D > /dev/null; python -m fk sim start $([ -f /c/fk/.game/$N/planner/world.json ] || echo --kickoff) --folder $D | tail -1 | cut -c1-100
+python lab/freight.py $P > lab/.dock-$P.lua; cat lab/dock.lua >> lab/.dock-$P.lua
+python -m fk game --file lab/.dock-$P.lua $B
 for S in platform-1:swallow platform-2:martin; do
 python -m fk game --file lab/stock.lua name=${S#*:} space-platform-foundation=1000 firearm-magazine=350 iron-plate=400 ice=100 carbon=100 $B
 python -m fk game --file out/swallow_floor.lua surface=${S%:*} $B; done
