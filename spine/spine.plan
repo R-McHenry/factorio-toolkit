@@ -177,28 +177,26 @@ paste out/plant.fkp @0,0 ghosts
       when built below
       loop: paste out/labs.fkp @0,0 ghosts   # the labs' loop its whole length, past the blue packs and the military ones
       paste out/spine_a4.fkp @0,0 ghosts
+      paste out/spine_b4.fkp @0,0 ghosts     # its coal, steel and bricks
+      paste out/strip3.fkp @0,0 ghosts
       guard: paste out/military.fkp @0,0 ghosts
-      when made military-science-pack >= 20 and research explosives and research military-2
-      research land-mine
     ]
     [ # the bus from x 98 to 128 lies where no port reaches, and the mall makes none before blue science: the spider builds that stretch,
       # for the military rib and for the blue packs on their way to the labs
       when built below
       game --file spider.lua go 62,160
       when arrived kit-spider
-      game --file spider.lua requests transport-belt=500 underground-belt=50 splitter=20 small-electric-pole=10 inserter=4
+      game --file spider.lua requests transport-belt=600 underground-belt=80 splitter=25 small-electric-pole=10 inserter=4
       at +5m
-      game --file spider.lua go 108,216      # it still throws out what it does not ask for, so its requests stay until the mines
+      game --file spider.lua go 118,226      # it still throws out what it does not ask for, so its requests stay until the mines
       at +7m
-      game --file spider.lua go 110,192
+      game --file spider.lua go 120,200
     ]
   )
   when built blue and built guard
   when have roboport >= 1               # the mall makes them, a red circuit at a time
   far: paste out/port4.fkp @0,0 ghosts
   when built far and research robotics
-  paste out/strip3.fkp @0,0 ghosts
-  paste out/spine_b4.fkp @0,0 ghosts
   mains: paste out/mains.fkp @0,0 ghosts
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
@@ -359,7 +357,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=0
       at +40m
       game --file spider.lua board x=0 y=-42
-      game --file spider.lua launch x=0 y=-42 platform=swallow
+      game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
       at +3m
       game --file platform.lua go name=swallow to=nauvis
       at +40m
@@ -409,7 +407,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=swallow trip=0
       at +40m
       game --file spider.lua board x=6 y=-10
-      game --file spider.lua launch x=6 y=-10 platform=swallow
+      game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
       at +3m
       game --file platform.lua go name=swallow to=gleba
       at +40m
@@ -504,7 +502,7 @@ paste out/plant.fkp @0,0 ghosts
       at +8h
       game --file spider.lua trash unrequested=no
       game --file spider.lua board x=-65 y=-279
-      game --file spider.lua launch x=-65 y=-279 platform=albatross
+      game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
       at +10m
       game --file platform.lua go name=albatross to=fulgora
       at +1h
@@ -690,9 +688,9 @@ on keep repeat 5m when alert no-research and built copper do research logistics 
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on armed repeat 1m when alert no-research and built guard do research military-science-pack land-mine stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4
+on armed repeat 1m when alert no-research and built guard do research military-science-pack advanced-oil-processing lubricant land-mine electric-engine robotics construction-robotics
 on fence when built lake and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # mines on every side, set again by the ports
-on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
+on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
 on rich repeat 1m when alert no-research and built purple and built yellow do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
 on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
 on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
