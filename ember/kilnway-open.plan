@@ -280,19 +280,53 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @-226,-191 small-electric-pole @-226,-197 small-electric-pole copper
   wire @73,-13 small-electric-pole @75,-15 small-electric-pole copper
 ]
-# Eastern smelting and mines
+# Eastern construction relays
 [
   when done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850
   northTip: paste kw_sortie_tip.fkp @0,0 ghosts strict
-  plantHeavy: paste kw_district_heavy.fkp @0,0 ghosts strict
+  plantHeavy: paste kw_supply_heavy.fkp @0,0 ghosts strict
+  frontFuel: paste kw_frontier_fuel.fkp @0,0 ghosts strict
   frontGap: paste kw_frontier_gap.fkp @0,0 ghosts strict
+  frontPit: paste kw_frontier_pit.fkp @0,0 ghosts strict
   frontTip: paste kw_frontier_tip.fkp @0,0 ghosts strict
   highIronReach: paste kw_highiron_reach.fkp @0,0 ghosts strict
-  wire @405,-94 small-electric-pole @411,-94 small-electric-pole copper
+  ferrousPort: paste kw_ferrous_port.fkp @0,0 ghosts strict
+  ferrousGrid: paste kw_ferrous_grid.fkp @0,0 ghosts strict
+  wire @361,-76 small-electric-pole @367,-76 small-electric-pole copper
   wire @465,-94 small-electric-pole @471,-94 small-electric-pole copper
   wire @514,-122 small-electric-pole @517,-128 small-electric-pole copper
   wire @517,-152 small-electric-pole @512,-157 small-electric-pole copper
-  wire @467,-82 small-electric-pole @469,-78 small-electric-pole copper
+  wire @507,-94 small-electric-pole @511,-88 small-electric-pole copper
+  wire @511,-81 small-electric-pole @518,-81 small-electric-pole copper
+]
+# Eastern copper mills and coal
+[
+  when done plantHeavy and built frontFuel and ghosts transport-belt <= 650
+  eastMillOne: paste kw_eastmill_north.fkp @0,0 ghosts strict
+  eastMillTwo: paste kw_eastmill_south.fkp @0,0 ghosts strict
+  basinFuel: paste kw_basin_coal.fkp @0,0 ghosts strict
+  cokePit: paste kw_coke_pit.fkp @0,0 ghosts strict
+  metalway: paste kw_flightpath_metal.fkp @0,0 ghosts strict
+  wire @361,-108 small-electric-pole @361,-102 small-electric-pole copper
+  wire @397,-151 small-electric-pole @391,-151 small-electric-pole copper
+]
+# Eastern ore and copper supply
+[
+  when done plantHeavy and built frontPit and built frontGap and built ferrousPort and ghosts transport-belt <= 650
+  basinNorth: paste kw_basin_north.fkp @0,0 ghosts strict
+  basinSouth: paste kw_basin_south.fkp @0,0 ghosts strict
+  ferrousNorth: paste kw_ferrous_north.fkp @0,0 ghosts strict
+  ferrousCentre: paste kw_ferrous_centre.fkp @0,0 ghosts strict
+  ferrousSouth: paste kw_ferrous_south.fkp @0,0 ghosts strict
+  wire @558,-133 small-electric-pole @553,-135 small-electric-pole copper
+]
+# Outer iron and casting
+[
+  when done plantHeavy and built highIronReach and built ferrousPort and built frontGap and ghosts transport-belt <= 650
+  highIronTrunks: paste kw_highiron_trunks.fkp @0,0 ghosts strict
+  castHead: paste kw_cast_header.fkp @0,0 ghosts strict
+  castWest: paste kw_cast_west.fkp @0,0 ghosts strict
+  wire @464,-72 small-electric-pole @459,-69 small-electric-pole copper
 ]
 # Circuit banks
 [
@@ -609,6 +643,22 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @308,-54 small-electric-pole @312,-60 small-electric-pole copper
 ]
 [
+  when done frontGap and done basinFuel
+  wire @405,-94 small-electric-pole @411,-94 small-electric-pole copper
+]
+[
+  when done plantHeavy and done eastMillOne
+  wire @339,-108 small-electric-pole @345,-108 small-electric-pole copper
+]
+[
+  when done frontFuel and done basinFuel
+  wire @405,-76 small-electric-pole @405,-82 small-electric-pole copper
+]
+[
+  when done frontPit and done basinNorth
+  wire @514,-119 small-electric-pole @517,-125 small-electric-pole copper
+]
+[
   when done redWorks and done extraRed
   wire @243,29 small-electric-pole @248,28 small-electric-pole copper
 ]
@@ -631,6 +681,10 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done launchSpine and done productivityBank
   wire @251,86 small-electric-pole @251,93 small-electric-pole copper
+]
+[
+  when done frontGap and done castHead
+  wire @467,-82 small-electric-pole @469,-78 small-electric-pole copper
 ]
 [
   when done plantNuclear and done dockBins
@@ -1405,11 +1459,12 @@ on tunnelPickup repeat 20s when done tunnelRecipe and (time >= 96m or have under
 ]
 # Free the long-arm output while its collection box competes for steel.
 on longPickup repeat 30s when time > 95m and time < 130m and done longBin and finished @0,6 >= 1 and ghosts long-handed-inserter >= 1 do carry long-handed-inserter 10 out @0,6
-# Collect the kiln outputs directly when there is no stock in the quarry bin.
-on bricksOne repeat 60s when time > 105m and time < 140m and finished @70,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @70,6
-on bricksTwo repeat 60s when time > 105m and time < 140m and finished @72,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @72,6
-on bricksThree repeat 60s when time > 105m and time < 140m and finished @74,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @74,6
-on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @76,6
+# The wall shop needs 500 bricks for the first 100 military packs.
+# Keep all four kiln outlets usable even with an unfinished belt.
+on bricksOne repeat 60s when time > 105m and finished @70,6 >= 1 and ((made stone-wall < 110 and have stone-brick < 100) or (ghosts steel-furnace >= 1 and have stone-brick < 20)) do carry stone-brick 18 out @70,6
+on bricksTwo repeat 60s when time > 105m and finished @72,6 >= 1 and ((made stone-wall < 110 and have stone-brick < 100) or (ghosts steel-furnace >= 1 and have stone-brick < 20)) do carry stone-brick 18 out @72,6
+on bricksThree repeat 60s when time > 105m and finished @74,6 >= 1 and ((made stone-wall < 110 and have stone-brick < 100) or (ghosts steel-furnace >= 1 and have stone-brick < 20)) do carry stone-brick 18 out @74,6
+on bricksFour repeat 60s when time > 105m and finished @76,6 >= 1 and ((made stone-wall < 110 and have stone-brick < 100) or (ghosts steel-furnace >= 1 and have stone-brick < 20)) do carry stone-brick 18 out @76,6
 [
   at 105m05s
   carry iron-plate 90 out @3,72
@@ -2774,17 +2829,23 @@ on wetHeader repeat 25s when done turbines and finished @-10,16 >= 1 and ghosts 
   at 114m
   carry iron-plate 80 in @-10,16
 ]
-# Supply the live chip presses directly from surplus western boards.
-# Thirty-six red crafts use 72 boards. Leave at least 16 for the mall.
-on redRunGreen repeat 120s when time >= 113m and time < 185m and have advanced-circuit < 90 and free electronic-circuit >= 88 and flow advanced-circuit < 0.48/s do [
-  carry electronic-circuit 18 in @28,-23 --slot 2
-  carry electronic-circuit 18 in @36,-23 --slot 2
-  carry electronic-circuit 18 in @16,-23 --slot 2
-  carry electronic-circuit 18 in @24,-23 --slot 2
+# Feed each red bank from its own greens and use idle workshop stock
+# when red demand outruns the belts. Leave 120 boards after each trip.
+on redRunGreen repeat 120s when time >= 113m and have advanced-circuit < 180 and free electronic-circuit >= 240 and flow advanced-circuit < 1/s do [
+  carry electronic-circuit 30 in @28,-23 --slot 2
+  carry electronic-circuit 30 in @36,-23 --slot 2
+  carry electronic-circuit 30 in @16,-23 --slot 2
+  carry electronic-circuit 30 in @24,-23 --slot 2
+]
+on redRunExtension repeat 120s when done portChips and have advanced-circuit < 180 and free electronic-circuit >= 240 and flow advanced-circuit < 1/s do [
+  carry electronic-circuit 30 in @39,-23 --slot 2
+  carry electronic-circuit 30 in @47,-23 --slot 2
+  carry electronic-circuit 30 in @50,-23 --slot 2
+  carry electronic-circuit 30 in @58,-23 --slot 2
 ]
 # Leave the pole press its normal cable allocation and draw down only
 # the excess. These transfers leave both existing blue science paths live.
-on redRunWire repeat 120s when time >= 115m and time < 185m and have advanced-circuit < 90 and free copper-cable >= 186 and flow advanced-circuit < 0.48/s do [
+on redRunWire repeat 120s when time >= 115m and have advanced-circuit < 90 and free copper-cable >= 186 and flow advanced-circuit < 0.48/s do [
   carry copper-cable 24 in @28,-23 --slot 1
   carry copper-cable 24 in @36,-23 --slot 1
   carry copper-cable 24 in @16,-23 --slot 1
@@ -2792,8 +2853,8 @@ on redRunWire repeat 120s when time >= 115m and time < 185m and have advanced-ci
 ]
 # Boost the remote cable press first when the red rate drops below
 # 21/min. Once the first pairs run well, use that copper for the new bank.
-on redRunPlate repeat 120s when time >= 113m and time < 185m and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit < 0.35/s do carry copper-plate 40 in @32,-25
-on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit >= 0.35/s do carry copper-plate 40 in @43,-25
+on redRunPlate repeat 120s when time >= 113m and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit < 0.35/s do carry copper-plate 40 in @32,-25
+on redRunBank repeat 120s when time >= 115m and done portChips and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit >= 0.35/s do carry copper-plate 40 in @43,-25
 [
   at 110m
   when made steel-furnace >= 5 and finished @-70,5 >= 1 and finished @-68,5 >= 1

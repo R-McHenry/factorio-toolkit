@@ -23,9 +23,10 @@ def record(stem,ext):
     # Read a recorded comparison from the independent field by the same name.
     # New records stay in BASE. A primary record always wins as one unit.
     if BASE.name=='ember' and not (BASE/'plays'/(stem+'.jsonl')).exists():
-        other=BASE.with_name('ember-parallel')/'plays'/(stem+ext)
-        # Keep new surveys next to the record, including live previews.
-        if (other.parent/(stem+'.jsonl')).exists():return other
+        for folder in ('ember-parallel','ember-reach'):
+            other=BASE.with_name(folder)/'plays'/(stem+ext)
+            # Keep new surveys next to the record, including live previews.
+            if (other.parent/(stem+'.jsonl')).exists():return other
     return path
 
 

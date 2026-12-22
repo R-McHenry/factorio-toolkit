@@ -217,8 +217,14 @@ LATER = [
      'blueBay labLine'),
     ('Brick and stone works', 'done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700',
      'plantBrick plantStone masonPost5'),
-    ('Eastern smelting and mines', 'done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850',
-     'northTip plantHeavy frontGap frontTip highIronReach'),
+    ('Eastern construction relays', 'done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850',
+     'northTip plantHeavy frontFuel frontGap frontPit frontTip highIronReach ferrousPort ferrousGrid'),
+    ('Eastern copper mills and coal', 'done plantHeavy and built frontFuel and ghosts transport-belt <= 650',
+     'eastMillOne eastMillTwo basinFuel cokePit metalway'),
+    ('Eastern ore and copper supply', 'done plantHeavy and built frontPit and built frontGap and built ferrousPort and ghosts transport-belt <= 650',
+     'basinNorth basinSouth ferrousNorth ferrousCentre ferrousSouth'),
+    ('Outer iron and casting', 'done plantHeavy and built highIronReach and built ferrousPort and built frontGap and ghosts transport-belt <= 650',
+     'highIronTrunks castHead castWest'),
     ('Circuit banks', 'done plantOil and stands roboport >= 20 and ghosts transport-belt <= 700 and ghosts assembling-machine-2 <= 30',
      'westBoards eastBoards resinEast redWorks launchSpine'),
     ('Robots and batteries', 'done bluePort and research logistic-robotics and ghosts assembling-machine-2 <= 35', 'plantCampus'),
@@ -445,6 +451,14 @@ def check_releases(compiled):
                 if i<7:
                     assert recipe!='lab' and not recipe.endswith('-science-pack'),(label,recipe)
                     assert not unlocks[recipe] or starting & unlocks[recipe],(label,recipe)
+    # Keep distant belt demand off the active queue until the relay chain
+    # reaches that section. Building a remote relay still needs a local crew.
+    late={k:g for _,g,labels in WAVES for k in labels.split()}
+    assert len(packs['plantHeavy'].entities)==22
+    for job,relay in (('eastMillOne','frontFuel'),('metalway','frontFuel'),
+                      ('basinNorth','frontPit'),('ferrousCentre','ferrousPort'),
+                      ('highIronTrunks','highIronReach'),('castWest','frontGap')):
+        assert 'built '+relay in late[job] and late[job]!=late['plantHeavy']
     print(first,'construction placements across the first seven orders. All district recipe unlocks checked.')
 
 
@@ -559,6 +573,17 @@ def check_supply(plan):
                               made={'assembling-machine-1':made}))[0]
     assert not open_press(99,4,102)
     assert open_press(99,5,102) and open_press(99,0,103) and open_press(101,0,73)
+    kiln=[line for line in plan.splitlines() if line.startswith('on bricks')]
+    assert len(kiln)==4
+    for line,x in zip(kiln,(70,72,74,76)):
+        test=line.split(' when ')[1].split(' do ')[0].replace('(',' ( ').replace(')',' ) ').split()
+        cond,n=parse_cond(test)
+        assert n==len(test) and line.endswith(f'carry stone-brick 18 out @{x},6')
+        # The 2h39 survey had four full kilns and only 43 walls.
+        for walls,stock,orders,ok in [(43,0,0,True),(43,100,0,False),(110,0,0,False),(110,0,1,True)]:
+            actual=Look(tick=159*3600,finished={(x,6):100},stock={'stone-brick':stock},
+                        made={'stone-wall':walls},ghosts={'steel-furnace':orders})
+            assert holds(cond,actual)[0]==ok
     print('Both steel rows, AM2 supply and western shop power are independent of missing arms.')
 
 

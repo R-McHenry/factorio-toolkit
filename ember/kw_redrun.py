@@ -1,8 +1,8 @@
-"""Supplement the two original red pairs from actual surplus in the swarm.
+"""Supply both red circuit banks from surplus in the swarm.
 
-The four original AM2s make 30 reds/minute at full speed. One lot of 72
-green circuits replaces 108 copper plates' worth of local cable. A lot
-of 96 cable supplies another 24 red crafts. Both feeds are stock-gated.
+Each bank has four AM2s and can make 30 red circuits/minute. A delivery
+of 120 electronic circuits covers two minutes of full production.
+The reference orders retain the four-machine supplement.
 Run from ember with PYTHONPATH=C:/fk python -B kw_redrun.py.
 """
 from dataclasses import replace
@@ -44,6 +44,35 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
 """
 
 
+SUPPLY="""# Feed each red bank from its own greens and use idle workshop stock
+# when red demand outruns the belts. Leave 120 boards after each trip.
+on redRunGreen repeat 120s when time >= 113m and have advanced-circuit < 180 and free electronic-circuit >= 240 and flow advanced-circuit < 1/s do [
+  carry electronic-circuit 30 in @28,-23 --slot 2
+  carry electronic-circuit 30 in @36,-23 --slot 2
+  carry electronic-circuit 30 in @16,-23 --slot 2
+  carry electronic-circuit 30 in @24,-23 --slot 2
+]
+on redRunExtension repeat 120s when done portChips and have advanced-circuit < 180 and free electronic-circuit >= 240 and flow advanced-circuit < 1/s do [
+  carry electronic-circuit 30 in @39,-23 --slot 2
+  carry electronic-circuit 30 in @47,-23 --slot 2
+  carry electronic-circuit 30 in @50,-23 --slot 2
+  carry electronic-circuit 30 in @58,-23 --slot 2
+]
+# Leave the pole press its normal cable allocation and draw down only
+# the excess. These transfers leave both existing blue science paths live.
+on redRunWire repeat 120s when time >= 115m and have advanced-circuit < 90 and free copper-cable >= 186 and flow advanced-circuit < 0.48/s do [
+  carry copper-cable 24 in @28,-23 --slot 1
+  carry copper-cable 24 in @36,-23 --slot 1
+  carry copper-cable 24 in @16,-23 --slot 1
+  carry copper-cable 24 in @24,-23 --slot 1
+]
+# Boost the remote cable press first when the red rate drops below
+# 21/min. Once the first pairs run well, use that copper for the new bank.
+on redRunPlate repeat 120s when time >= 113m and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit < 0.35/s do carry copper-plate 40 in @32,-25
+on redRunBank repeat 120s when time >= 115m and done portChips and have advanced-circuit < 90 and free copper-plate >= 52 and flow advanced-circuit >= 0.35/s do carry copper-plate 40 in @43,-25
+"""
+
+
 def integrated(text):
     if 'on redRunGreen ' in text:
         return text
@@ -59,8 +88,16 @@ def integrated(text):
 
 def verify(path):
     text=integrated(Path(path).read_text())
-    assert integrated(text)==text and text.count(ORDERS)==1
-    assert text.count(GATE)==text.count(NEW_COPPER)==1
+    orders=SUPPLY if path=='kilnway-open.plan' else ORDERS
+    assert integrated(text)==text and text.count(orders)==1
+    if orders==SUPPLY:
+        assert 'time <' not in orders
+        assert orders.count('free electronic-circuit >= 240')==2
+        points=re.findall(r'carry electronic-circuit 30 in @(\d+),-23 --slot 2',orders)
+        assert sorted(map(int,points))==[16,24,28,36,39,47,50,58]
+        assert CAT.recipe('advanced-circuit')['ingredients'][2]['name']=='electronic-circuit'
+    gate='  when done machineFeed and ((built machineFeed and built gray) or time >= 105m)\n  portChips:' if orders==SUPPLY else GATE
+    assert text.count(gate)==text.count(NEW_COPPER)==1
     assert text.count('  when done portChips\n  carry iron-plate 72 in @39,-27')==1
     plan=parser.parse(text)
     parser.check(plan)
@@ -75,7 +112,7 @@ def verify(path):
             q=(x+int(a),y+int(b))
             if 10<=q[0]<=60 and -36<=q[1]<=-8:
                 rows[q]=(e.name,l.dir(e) or 0,dict(e.attrs))
-    for n,x,y in re.findall(r'carry ([\w-]+) \d+ in @(\d+),(-?\d+)',ORDERS):
+    for n,x,y in re.findall(r'carry ([\w-]+) \d+ in @(\d+),(-?\d+)',orders):
         recipe=rows[int(x),int(y)][2]['recipe']
         assert recipe==('copper-cable' if n=='copper-plate' else 'advanced-circuit')
     assert {k['name']:k['amount'] for k in CAT.recipe('advanced-circuit')['ingredients']}=={
