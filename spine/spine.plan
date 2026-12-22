@@ -216,12 +216,17 @@ paste out/plant.fkp @0,0 ghosts
   decon 105,38,105,38
   decon 75,39,75,39
   join: paste out/iron2_join.fkp @0,0 ghosts
-  when built join and research robotics
+  # the mines of the north and east before any more ribs: a raid of three that got in ate four hundred pieces in half an hour
+  paste out/guard_north.fkp @0,0 ghosts
+  paste out/guard_east.fkp @0,0 ghosts
+  at +2m
+  when ghosts land-mine <= 10 and built join and research robotics
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
   request @182,218 roboport construction-robot=50      # the ports send for robots as the rib makes them: the swarm grows for as long as it is busy
   request @97,100 roboport construction-robot=50
   request @73,150 roboport construction-robot=50
+  paste out/guard_inner.fkp @0,0 ghosts               # the ribs' south, from these ports
   ( [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
       when done cleared and robots construction >= 70
       wide: paste out/copper2_lines.fkp @0,0 ghosts
@@ -245,6 +250,7 @@ paste out/plant.fkp @0,0 ghosts
       turn @96,235 transport-belt S
     ]
     [ # the second mall, and lasting power before the kit's fuel runs out: the road east, the uranium and the reactors by the lake
+      when robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
       paste out/spine_a5.fkp @0,0 ghosts
       paste out/spine_a6.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
@@ -295,7 +301,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=1
       game --file spider.lua requests clear
-      game --file spider.lua go 222,268 222,287
+      game --file spider.lua go 190,172 222,268 222,287
       game --file lua/route.lua name=swallow nauvis:firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
       at +3h                             # some 28 rockets, one silo; then the ship leaves the moment the spider is aboard
       game --file lua/launchers.lua off
@@ -692,10 +698,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
     ]
-    [ # mines on the sides the west's fence leaves open, each as soon as ports reach it: raids come in where there are none
-      when have land-mine >= 200
-      paste out/guard_north.fkp @0,0 ghosts
-      paste out/guard_east.fkp @0,0 ghosts
+    [ # mines on the two last sides, each as soon as ports reach it
       when built wide
       paste out/guard_copper.fkp @0,0 ghosts
       when built yard
@@ -839,7 +842,7 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +30s
-  game --file spider.lua go 85,104 190,172
+  game --file spider.lua go 85,104 120,52                # its place from now on: among the smelters, for whatever gets past the mines
   at +5s
   when arrived kit-spider
   cleared: game --file spider.lua list
@@ -849,7 +852,11 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 290,320 312,343
+    game --file spider.lua go 300,180 385,195
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 330,240 290,320 312,343
     at +5s
     when arrived kit-spider
     at +30s
@@ -885,7 +892,7 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 200,60 190,172
+    game --file spider.lua go 200,60 120,52
   ]
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
