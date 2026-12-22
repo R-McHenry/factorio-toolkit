@@ -58,3 +58,19 @@ moves to (147,150) for the east ribs. Further ones come from the mall after blue
 ## The starter (scaffolding, out when the mall runs)
 Hubs of a requester chest and makers round the kit's roboport; the bank's 12 furnaces under the ore trunk feed
 them by one belt. 50 logistic robots carry about one item each a trip, so what comes in bulk comes by belt.
+
+## Planets
+Each planet is compiled with `planet=`, over its own `ground-PLANET.txt` (Gleba's wetland is in `ground-gleba-wet.txt`), in
+the order yard, lines, works. The yard holds the pad, a roboport, the maker of the silo and the silo. A line is a field or a
+farm tower with a belt (`trail.py`) and big poles beside it; the works take the lines' ends.
+
+- **Vulcanus** (`make_vulcanus.py`): works at (4,-85) south of a lava lake; tungsten from (-47,-236) in a demolisher's
+  ground, coal (-12,76), calcite (150,82), acid geysers in the east; 35 metallurgic packs a minute.
+- **Fulgora** (`make_fulgora.py`): scrap island (-46,-104), yard on the spawn island. Drills drop into recyclers, everything
+  rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. A 25k tank
+  keeps the night's ice water for the day's boilers.
+- **Gleba** (`make_gleba.py`): works at (-68,-291), 30 agricultural packs a minute. Yumako from made soil beside the works,
+  jellynut from its own soil at (-10,-240), one lane each on one belt that ends at a heating tower. One loop carries
+  nutrients, bioflux, eggs, seeds; spoilage and spare seeds leave it for a second heating tower. Yumako is never burnt: only
+  chopped fruit gives seeds back. The start wants, in this order: seeds in the towers, fruit on the belt (6 min), 400
+  spoilage, and eggs once nutrients are on the loop.

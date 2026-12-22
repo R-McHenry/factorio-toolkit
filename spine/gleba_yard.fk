@@ -1,0 +1,2 @@
+# Gleba's yard: the landing pad, the maker of the silo and the silo, a roboport, panels for the first day's power.
+all = Literal<file="ents/gleba_yard.ent"> @(0, 0)

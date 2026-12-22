@@ -1,8 +1,8 @@
-"""Where a farm tower stands best: python lab/farmsite.py y|j X0 Y0 X1 Y1 [N] over lab/gleba-tiles.txt (lua/farm.lua at step 1).
+"""Where a farm tower stands best: python lab/farmsite.py y|j X0 Y0 X1 Y1 [N] over ground-gleba-wet.txt (lua/farm.lua at step 1).
 A plot is a whole 3x3 of soil (Y, J) or of the wetland that takes made soil (y, j); the tower's body wants dry ground."""
 import sys
 rows, X = {}, -130
-for l in open(__file__.replace("farmsite.py", "gleba-tiles.txt")):
+for l in open("ground-gleba-wet.txt"):
     p = l.split()
     if len(p) == 2 and p[0].lstrip("-").isdigit():
         rows[int(p[0])] = p[1]

@@ -46,3 +46,12 @@ module Burner<fuel, hand = inserter> box (-1, -11) (1, 1) {
   port water: in water @cells box (-1, -1) (1, 0)
   net steam: b.steam -> e1.steam, e2.steam
 }
+
+# 3x3, burns nutrients: fluids in at the north edge, out at the south, as a chemical plant.
+module Biochamber<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/burner_crafter.ent", entity=biochamber, recipe=$recipe, fuel=nutrients> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+}

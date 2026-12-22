@@ -1,0 +1,48 @@
+fkp 3 gleba_yard
+inst all literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p9
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p1 +power/p9
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p5 +power/p7
+w 0 copper +power/p6 +power/p8
+e +power/p0 medium-electric-pole -89,-275 power=0
+e +power/p1 medium-electric-pole -72,-274 power=0
+e +power/p2 medium-electric-pole -98,-270 power=0
+e +power/p3 medium-electric-pole -107,-274 power=0
+e +power/p4 medium-electric-pole -60,-276 power=0
+e +power/p5 medium-electric-pole -94,-278 power=0
+e +power/p6 medium-electric-pole -71,-282 power=0
+e +power/p7 medium-electric-pole -102,-281 power=0
+e +power/p8 medium-electric-pole -64,-284 power=0
+e +power/p9 medium-electric-pole -80,-275 power=0
+e all/3 requester-chest -59,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e all/4 fast-inserter -60,-279 E
+e all/5 assembling-machine-2 -75,-273 recipe=rocket-silo
+e all/6 requester-chest -72,-273 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
+e all/7 fast-inserter -73,-273 E
+e all/8 fast-inserter -73,-272 W
+e all/9 passive-provider-chest -72,-272
+e all/10 roboport -70,-285
+e all/11 storage-chest -80,-279
+e all/12 storage-chest -80,-278
+e all/13 storage-chest -80,-277
+e all/14 storage-chest -80,-276
+e all/15 solar-panel -92,-279
+e all/16 solar-panel -92,-276
+e all/17 solar-panel -111,-272
+e all/18 solar-panel -108,-272
+e all/19 solar-panel -105,-272
+e all/20 solar-panel -102,-272
+e all/21 solar-panel -99,-272
+e all/22 solar-panel -96,-272
+e all/23 solar-panel -93,-272
+e all/24 solar-panel -90,-272
+e all/25 solar-panel -87,-272
+e all/pad cargo-landing-pad -85,-279
+e all/silo rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true

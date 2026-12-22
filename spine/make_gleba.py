@@ -1,0 +1,84 @@
+"""Gleba: the yard, the jellynut line, then the works round one loop."""
+from base import *
+from trail import *
+from make_lantern import ent
+from make_landfall import ask
+
+T, B, LX, RX = -294, -288, -79, -58                     # the loop's rows and columns
+TOWER, JELLY = (-83, -297), (-10, -240)                 # the farm towers: made soil for the yumako, the jellynut's own
+LINE = "fast-transport-belt"
+
+
+def under(item, n):
+    return (" connect_to_logistic_network=true logistic_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"" + item
+            + "\"},\"comparator\":\"<\",\"constant\":" + str(n) + "}'")
+
+
+def pick(*items):
+    f = [{"index": i, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items, 1)]
+    return " use_filters=true filters='" + json.dumps(f, separators=(",", ":")) + "'"
+
+
+yard = ["pad: cargo-landing-pad -85,-279", "silo: rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true",
+        "requester-chest -59,-279 " + ask({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50}), "fast-inserter -60,-279 E",
+        "assembling-machine-2 -75,-273 recipe=rocket-silo",
+        "requester-chest -72,-273 " + ask({"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000}),
+        "fast-inserter -73,-273 E", "fast-inserter -73,-272 W", "passive-provider-chest -72,-272", "roboport -70,-285"]
+yard += [f"storage-chest -80,{y}" for y in range(-279, -275)]
+yard += [f"solar-panel {x},{y}" for x, y in [(-92, -279), (-92, -276)] + [(x, -272) for x in range(-111, -86, 3)]]
+
+fruit = [(LX - 1, y, "N") for y in range(-297, -300, -1)] + [(x, -300, "E") for x in range(LX - 1, RX)] + [(RX, y, "N") for y in range(-300, -312, -1)]
+waste = [(-60, -296, "E"), (-59, -296, "E")] + [(-58, y, "N") for y in (-296, -297, -298)] + [(-58, -299, "E")] + [(-57, y, "N") for y in range(-299, -315, -1)]
+loop = [(x, T, "E") for x in range(LX, RX)] + [(RX, y, "S") for y in range(T, B)] + [(x, B, "W") for x in range(RX, LX, -1)] + [(LX, y, "N") for y in range(B, T, -1) if y != -289]
+works = [f"{LINE} {x},{y} {d}" for x, y, d in fruit + waste + loop]
+works += [  # the north row: what goes from machine to machine, the loop's side, the fruit's side
+    "fast-inserter -76,-297 E", "bulk-inserter -72,-297 W", "bulk-inserter -68,-297 E", "fast-inserter -64,-297 W",
+    "fast-inserter -74,-299 N", "fast-inserter -66,-299 N",
+    "fast-inserter -79,-295 S", "inserter -77,-295 N" + under("carbon-fiber", 400),
+    "inserter -75,-295 S", "fast-inserter -73,-295 N" + pick("yumako-seed", "spoilage"),
+    "inserter -71,-295 S",
+    "inserter -67,-295 S", "fast-inserter -65,-295 N" + pick("jellynut-seed", "spoilage"),
+    "inserter -63,-295 S", "inserter -61,-295 N" + under("rocket-fuel", 200),
+    "fast-inserter -60,-295 S" + pick("spoilage"),
+    # the inner row
+    "inserter -77,-289 N", "bulk-inserter -75,-291 E", "fast-inserter -73,-293 N", "bulk-inserter -71,-291 W", "inserter -69,-289 N",
+    "fast-inserter -61,-291 W", "passive-provider-chest -60,-291", "inserter -59,-291 W" + pick("spoilage"),
+    # off the loop into stock, and robots' things onto it
+    "inserter -80,-293 E" + pick("carbon-fiber"), "passive-provider-chest -81,-293",
+    "requester-chest -81,-292 " + ask({"pentapod-egg": 10}),
+    "inserter -80,-291 E" + pick("yumako-seed", "jellynut-seed"), "passive-provider-chest -81,-291",
+    "inserter -80,-290 E" + pick("spoilage") + under("spoilage", 400), "passive-provider-chest -81,-290",      # to start again on
+    "requester-chest -56,-290 " + ask({"carbon": 50}),
+    "inserter -68,-287 N" + pick("rocket-fuel"), "passive-provider-chest -68,-286",
+    # biochambers and soil, their parts by robot
+    "assembling-machine-2 -66,-285 recipe=biochamber", "inserter -64,-285 E", "inserter -64,-286 W",
+    "requester-chest -63,-285 " + ask({"iron-plate": 40, "electronic-circuit": 10, "landfill": 10, "yumako-seed": 4}), "passive-provider-chest -63,-286",
+    "assembling-machine-2 -60,-285 recipe=artificial-yumako-soil", "inserter -62,-285 W", "inserter -62,-286 E",
+    "assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage", "inserter -55,-285 E", "requester-chest -54,-285 " + ask({"spoilage": 100}),
+    # the yumako tower
+    f"agricultural-tower {TOWER[0]},{TOWER[1]}", "fast-inserter -81,-297 W", "inserter -83,-295 S", "requester-chest -83,-294 " + ask({"yumako-seed": 10}),
+    # heat: fruit to the one tower, waste to the other
+    "fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}),
+    "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
+
+if __name__ == "__main__":
+    ent("gleba_yard", yard)
+    ent("gleba", works)
+    district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[])
+    force(research="all")
+    mine = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk")))) | cells(read_layout(os.path.join(OUT, "gleba_yard.fkp")))
+    ground = hard("gleba")
+    body = rect(JELLY[0] - 1, JELLY[1] - 1, JELLY[0] + 1, JELLY[1] + 1)
+    shore = rect(-66, -303, -61, -302) | {(-56, -303)} | rect(-66, -301, -63, -301)      # the water's way to the works
+    way = trail((JELLY[0] + 3, JELLY[1]), (-61, -301), ground | mine | body | shore | rect(-81, -300, -57, -283), None, "W", reach=7)
+    way += [((-62, -301), "W", "in"), ((-67, -301), "W", "out"), ((-68, -301), "S", "belt")]
+    bad = ground | mine | body | {c for c, _, _ in way}
+    port = next((x, y) for r in range(20) for x, y in sorted(rect(-24 - r, -262 - r, -24 + r, -262 + r)) if not rect(x - 2, y - 2, x + 1, y + 1) & bad)
+    line = belts(way, LINE) + [f"agricultural-tower {JELLY[0]},{JELLY[1]}", f"fast-inserter {JELLY[0] + 2},{JELLY[1]} W", f"roboport {port[0]},{port[1]}",
+                               f"inserter {JELLY[0]},{JELLY[1] - 2} N", f"requester-chest {JELLY[0]},{JELLY[1] - 3} " + ask({"jellynut-seed": 10})]
+    bad |= rect(port[0] - 2, port[1] - 2, port[0] + 1, port[1] + 1) | {(JELLY[0] + 2, JELLY[1]), (JELLY[0], JELLY[1] - 2), (JELLY[0], JELLY[1] - 3)} | shore
+    line += [f"big-electric-pole {x},{y}" for x, y in poles(way[:-8], bad)]
+    ent("gleba_line", line)
+    print(f"jellynut: {len(way)} belts, roboport {port}")
+    district("gleba_line", src="gleba_line.fk", box=(-70, -305, 0, -238), planet="gleba", before=["gleba_yard"], keep=mine | shore)
+    district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"])

@@ -1,0 +1,366 @@
+fkp 3 gleba
+inst carbon_in module origin -57,-290 rot 1 box 0,0,0,0
+inst carbon_in/l literal origin -57,-290 rot 1
+inst chamber_in module origin -66,-287 rot 0 box 0,0,0,0
+inst chamber_in/l literal origin -66,-287 rot 0
+inst count module origin -79,-289 rot 2 box 0,0,0,0
+inst count/r literal origin -79,-289 rot 2
+inst egg1 module origin -77,-291 rot 0 box -1,-1,1,1
+inst egg1/m literal origin -77,-291 rot 0
+inst egg1_in module origin -78,-293 rot 0 box 0,0,0,0
+inst egg1_in/l literal origin -78,-293 rot 0
+inst egg2 module origin -69,-291 rot 0 box -1,-1,1,1
+inst egg2/m literal origin -69,-291 rot 0
+inst egg2_in module origin -70,-293 rot 0 box 0,0,0,0
+inst egg2_in/l literal origin -70,-293 rot 0
+inst egg_in module origin -80,-292 rot 3 box 0,0,0,0
+inst egg_in/l literal origin -80,-292 rot 3
+inst fiber module origin -78,-297 rot 0 box -1,-1,1,1
+inst fiber/m literal origin -78,-297 rot 0
+inst first_in module origin -58,-287 rot 2 box 0,0,0,0
+inst first_in/l literal origin -58,-287 rot 2
+inst flux module origin -70,-297 rot 0 box -1,-1,1,1
+inst flux/m literal origin -70,-297 rot 0
+inst flux_out module origin -69,-295 rot 0 box 0,0,0,0
+inst flux_out/l literal origin -69,-295 rot 0
+inst food module origin -73,-291 rot 0 box -1,-1,1,1
+inst food/m literal origin -73,-291 rot 0
+inst food_out module origin -73,-289 rot 0 box 0,0,0,0
+inst food_out/l literal origin -73,-289 rot 0
+inst fuel module origin -62,-297 rot 0 box -1,-1,1,1
+inst fuel/m literal origin -62,-297 rot 0
+inst hands literal origin 0,0 rot 0
+inst hot0 module origin -54,-314 rot 0 box -1,-1,1,1
+inst hot0/m literal origin -54,-314 rot 0
+inst hot1 module origin -54,-310 rot 0 box -1,-1,1,1
+inst hot1/m literal origin -54,-310 rot 0
+inst jelly module origin -66,-297 rot 0 box -1,-1,1,1
+inst jelly/m literal origin -66,-297 rot 0
+inst lake module origin -36,-312 rot 0 box 0,0,0,0
+inst lake/m literal origin -36,-312 rot 0
+inst mash module origin -74,-297 rot 0 box -1,-1,1,1
+inst mash/m literal origin -74,-297 rot 0
+inst nuts module origin -56,-310 rot 3 box 0,0,0,0
+inst nuts/l literal origin -56,-310 rot 3
+inst pack module origin -63,-291 rot 0 box -1,-1,1,1
+inst pack/m literal origin -63,-291 rot 0
+inst pack_in module origin -63,-293 rot 0 box 0,0,0,0
+inst pack_in/l literal origin -63,-293 rot 0
+inst seeds1 module origin -59,-295 rot 2 box 0,0,0,0
+inst seeds1/l literal origin -59,-295 rot 2
+inst seeds2 module origin -58,-295 rot 2 box 0,0,0,0
+inst seeds2/l literal origin -58,-295 rot 2
+inst shore module origin -55,-303 rot 1 box 0,0,0,0
+inst shore/m literal origin -55,-303 rot 1
+inst soil_in module origin -60,-287 rot 0 box 0,0,0,0
+inst soil_in/l literal origin -60,-287 rot 0
+inst spark module origin -54,-308 rot 2 box 0,0,0,0
+inst spark/l literal origin -54,-308 rot 2
+inst t1 module origin -47,-310 rot 1 box -1,-2,1,2
+inst t1/m literal origin -47,-310 rot 1
+inst t2 module origin -42,-310 rot 1 box -1,-2,1,2
+inst t2/m literal origin -42,-310 rot 1
+inst t3 module origin -47,-314 rot 1 box -1,-2,1,2
+inst t3/m literal origin -47,-314 rot 1
+inst t4 module origin -42,-314 rot 1 box -1,-2,1,2
+inst t4/m literal origin -42,-314 rot 1
+inst x0 module origin -51,-314 rot 1 box -1,-1,1,0
+inst x0/m literal origin -51,-314 rot 1
+inst x1 module origin -51,-310 rot 1 box -1,-1,1,0
+inst x1/m literal origin -51,-310 rot 1
+net cool
+net steam0
+net steam1
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +power/p9
+w 0 copper +power/p0 +power/p11
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p8
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +stands/p-60_-297
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p4 +stands/p-48_-303
+w 0 copper +power/p5 +power/p11
+w 0 copper +power/p6 +stands/p-55_-304
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p10 +stands/p-57_-289
+w 0 copper +stands/p-48_-303 +stands/p-55_-304
+w 0 copper +stands/p-55_-304 +stands/p-60_-297
+w 0 copper +stands/p-57_-289 +stands/p-60_-297
+w 0 copper +stands/p-57_-289 +stands/p-64_-284
+w 0 copper +stands/p-60_-276 +stands/p-64_-284
+w 0 copper +stands/p-64_-284 +stands/p-71_-282
+w 0 copper +stands/p-71_-282 +stands/p-72_-274
+w 0 copper +stands/p-72_-274 +stands/p-80_-275
+w 0 copper +stands/p-80_-275 +stands/p-89_-275
+w 0 copper +stands/p-89_-275 +stands/p-94_-278
+w loop red carbon_in/l/h first_in/l/h
+w loop red carbon_in/l/h seeds2/l/h
+w loop red chamber_in/l/h soil_in/l/h
+w loop red count/r/b egg_in/l/h
+w loop red count/r/b food_out/l/h
+w loop red egg1_in/l/h egg_in/l/h
+w loop red egg2_in/l/h flux_out/l/h
+w loop red egg2_in/l/h food_out/l/h
+w loop red first_in/l/h soil_in/l/h
+w loop red flux_out/l/h pack_in/l/h
+w loop red pack_in/l/h seeds1/l/h
+w loop red seeds1/l/h seeds2/l/h
+w temp red hot1/m/m nuts/l/h
+w temp red hot1/m/m spark/l/h
+e +power/p0 medium-electric-pole -77,-293 power=0
+e +power/p1 medium-electric-pole -70,-295 power=0
+e +power/p2 medium-electric-pole -64,-296 power=0
+e +power/p3 medium-electric-pole -71,-290 power=0
+e +power/p4 medium-electric-pole -47,-312 power=0
+e +power/p5 medium-electric-pole -79,-299 power=0
+e +power/p6 medium-electric-pole -56,-311 power=0
+e +power/p7 medium-electric-pole -64,-293 power=0
+e +power/p8 medium-electric-pole -72,-296 power=0
+e +power/p9 medium-electric-pole -75,-292 power=0
+e +power/p10 medium-electric-pole -57,-288 power=0
+e +power/p11 medium-electric-pole -80,-294 power=0
+e +stands/p-48_-303 big-electric-pole -48,-303
+e +stands/p-55_-304 big-electric-pole -55,-304
+e +stands/p-57_-289 medium-electric-pole -57,-289
+e +stands/p-60_-276 medium-electric-pole -60,-276
+e +stands/p-60_-297 medium-electric-pole -60,-297
+e +stands/p-64_-284 medium-electric-pole -64,-284
+e +stands/p-71_-282 medium-electric-pole -71,-282
+e +stands/p-72_-274 medium-electric-pole -72,-274
+e +stands/p-80_-275 medium-electric-pole -80,-275
+e +stands/p-89_-275 medium-electric-pole -89,-275
+e +stands/p-94_-278 medium-electric-pole -94,-278
+e carbon_in/l/h inserter -57,-290 E circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
+e chamber_in/l/h inserter -66,-287 circuit_condition='{"comparator":">","constant":12,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"biochamber","type":"item"}}'
+e count/r/b fast-transport-belt -79,-289 circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e egg1/m/m biochamber -77,-291 recipe=pentapod-egg fuel=nutrients
+e egg1_in/l/h inserter -78,-293 circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
+e egg2/m/m biochamber -69,-291 recipe=pentapod-egg fuel=nutrients
+e egg2_in/l/h inserter -70,-293 circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
+e egg_in/l/h inserter -80,-292 W circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
+e fiber/m/m biochamber -78,-297 recipe=carbon-fiber fuel=nutrients
+e first_in/l/h inserter -58,-287 S circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true
+e flux/m/m biochamber -70,-297 recipe=bioflux fuel=nutrients
+e flux_out/l/h fast-inserter -69,-295 circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"bioflux","type":"item"}}' circuit_enabled=true
+e food/m/m biochamber -73,-291 recipe=nutrients-from-bioflux fuel=nutrients
+e food_out/l/h bulk-inserter -73,-289 circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true
+e fuel/m/m biochamber -62,-297 recipe=rocket-fuel-from-jelly fuel=nutrients
+e hands/1 fast-transport-belt -80,-297
+e hands/2 fast-transport-belt -80,-298
+e hands/3 fast-transport-belt -80,-299
+e hands/4 fast-transport-belt -80,-300 E
+e hands/5 fast-transport-belt -79,-300 E
+e hands/6 fast-transport-belt -78,-300 E
+e hands/7 fast-transport-belt -77,-300 E
+e hands/8 fast-transport-belt -76,-300 E
+e hands/9 fast-transport-belt -75,-300 E
+e hands/10 fast-transport-belt -74,-300 E
+e hands/11 fast-transport-belt -73,-300 E
+e hands/12 fast-transport-belt -72,-300 E
+e hands/13 fast-transport-belt -71,-300 E
+e hands/14 fast-transport-belt -70,-300 E
+e hands/15 fast-transport-belt -69,-300 E
+e hands/16 fast-transport-belt -68,-300 E
+e hands/17 fast-transport-belt -67,-300 E
+e hands/18 fast-transport-belt -66,-300 E
+e hands/19 fast-transport-belt -65,-300 E
+e hands/20 fast-transport-belt -64,-300 E
+e hands/21 fast-transport-belt -63,-300 E
+e hands/22 fast-transport-belt -62,-300 E
+e hands/23 fast-transport-belt -61,-300 E
+e hands/24 fast-transport-belt -60,-300 E
+e hands/25 fast-transport-belt -59,-300 E
+e hands/26 fast-transport-belt -58,-300
+e hands/27 fast-transport-belt -58,-301
+e hands/28 fast-transport-belt -58,-302
+e hands/29 fast-transport-belt -58,-303
+e hands/30 fast-transport-belt -58,-304
+e hands/31 fast-transport-belt -58,-305
+e hands/32 fast-transport-belt -58,-306
+e hands/33 fast-transport-belt -58,-307
+e hands/34 fast-transport-belt -58,-308
+e hands/35 fast-transport-belt -58,-309
+e hands/36 fast-transport-belt -58,-310
+e hands/37 fast-transport-belt -58,-311
+e hands/38 fast-transport-belt -60,-296 E
+e hands/39 fast-transport-belt -59,-296 E
+e hands/40 fast-transport-belt -58,-296
+e hands/41 fast-transport-belt -58,-297
+e hands/42 fast-transport-belt -58,-298
+e hands/43 fast-transport-belt -58,-299 E
+e hands/44 fast-transport-belt -57,-299
+e hands/45 fast-transport-belt -57,-300
+e hands/46 fast-transport-belt -57,-301
+e hands/47 fast-transport-belt -57,-302
+e hands/48 fast-transport-belt -57,-303
+e hands/49 fast-transport-belt -57,-304
+e hands/50 fast-transport-belt -57,-305
+e hands/51 fast-transport-belt -57,-306
+e hands/52 fast-transport-belt -57,-307
+e hands/53 fast-transport-belt -57,-308
+e hands/54 fast-transport-belt -57,-309
+e hands/55 fast-transport-belt -57,-310
+e hands/56 fast-transport-belt -57,-311
+e hands/57 fast-transport-belt -57,-312
+e hands/58 fast-transport-belt -57,-313
+e hands/59 fast-transport-belt -57,-314
+e hands/60 fast-transport-belt -79,-294 E
+e hands/61 fast-transport-belt -78,-294 E
+e hands/62 fast-transport-belt -77,-294 E
+e hands/63 fast-transport-belt -76,-294 E
+e hands/64 fast-transport-belt -75,-294 E
+e hands/65 fast-transport-belt -74,-294 E
+e hands/66 fast-transport-belt -73,-294 E
+e hands/67 fast-transport-belt -72,-294 E
+e hands/68 fast-transport-belt -71,-294 E
+e hands/69 fast-transport-belt -70,-294 E
+e hands/70 fast-transport-belt -69,-294 E
+e hands/71 fast-transport-belt -68,-294 E
+e hands/72 fast-transport-belt -67,-294 E
+e hands/73 fast-transport-belt -66,-294 E
+e hands/74 fast-transport-belt -65,-294 E
+e hands/75 fast-transport-belt -64,-294 E
+e hands/76 fast-transport-belt -63,-294 E
+e hands/77 fast-transport-belt -62,-294 E
+e hands/78 fast-transport-belt -61,-294 E
+e hands/79 fast-transport-belt -60,-294 E
+e hands/80 fast-transport-belt -59,-294 E
+e hands/81 fast-transport-belt -58,-294 S
+e hands/82 fast-transport-belt -58,-293 S
+e hands/83 fast-transport-belt -58,-292 S
+e hands/84 fast-transport-belt -58,-291 S
+e hands/85 fast-transport-belt -58,-290 S
+e hands/86 fast-transport-belt -58,-289 S
+e hands/87 fast-transport-belt -58,-288 W
+e hands/88 fast-transport-belt -59,-288 W
+e hands/89 fast-transport-belt -60,-288 W
+e hands/90 fast-transport-belt -61,-288 W
+e hands/91 fast-transport-belt -62,-288 W
+e hands/92 fast-transport-belt -63,-288 W
+e hands/93 fast-transport-belt -64,-288 W
+e hands/94 fast-transport-belt -65,-288 W
+e hands/95 fast-transport-belt -66,-288 W
+e hands/96 fast-transport-belt -67,-288 W
+e hands/97 fast-transport-belt -68,-288 W
+e hands/98 fast-transport-belt -69,-288 W
+e hands/99 fast-transport-belt -70,-288 W
+e hands/100 fast-transport-belt -71,-288 W
+e hands/101 fast-transport-belt -72,-288 W
+e hands/102 fast-transport-belt -73,-288 W
+e hands/103 fast-transport-belt -74,-288 W
+e hands/104 fast-transport-belt -75,-288 W
+e hands/105 fast-transport-belt -76,-288 W
+e hands/106 fast-transport-belt -77,-288 W
+e hands/107 fast-transport-belt -78,-288 W
+e hands/108 fast-transport-belt -79,-288
+e hands/109 fast-transport-belt -79,-290
+e hands/110 fast-transport-belt -79,-291
+e hands/111 fast-transport-belt -79,-292
+e hands/112 fast-transport-belt -79,-293
+e hands/113 fast-inserter -76,-297 E
+e hands/114 bulk-inserter -72,-297 W
+e hands/115 bulk-inserter -68,-297 E
+e hands/116 fast-inserter -64,-297 W
+e hands/117 fast-inserter -74,-299
+e hands/118 fast-inserter -66,-299
+e hands/119 fast-inserter -79,-295 S
+e hands/120 inserter -77,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"carbon-fiber"},"comparator":"<","constant":400}'
+e hands/121 inserter -75,-295 S
+e hands/122 fast-inserter -73,-295 filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/123 inserter -71,-295 S
+e hands/124 inserter -67,-295 S
+e hands/125 fast-inserter -65,-295 filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/126 inserter -63,-295 S
+e hands/127 inserter -61,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
+e hands/128 fast-inserter -60,-295 S filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/129 inserter -77,-289
+e hands/130 bulk-inserter -75,-291 E
+e hands/131 fast-inserter -73,-293
+e hands/132 bulk-inserter -71,-291 W
+e hands/133 inserter -69,-289
+e hands/134 fast-inserter -61,-291 W
+e hands/135 passive-provider-chest -60,-291
+e hands/136 inserter -59,-291 W filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/137 inserter -80,-293 E filters='[{"index":1,"name":"carbon-fiber","quality":"normal","comparator":"="}]' use_filters=true
+e hands/138 passive-provider-chest -81,-293
+e hands/139 requester-chest -81,-292 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"pentapod-egg","quality":"normal"}],"index":1}]}'
+e hands/140 inserter -80,-291 E filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]' use_filters=true
+e hands/141 passive-provider-chest -81,-291
+e hands/142 inserter -80,-290 E connect_to_logistic_network=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":400}' use_filters=true
+e hands/143 passive-provider-chest -81,-290
+e hands/144 requester-chest -56,-290 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"carbon","quality":"normal"}],"index":1}]}'
+e hands/145 inserter -68,-287 filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e hands/146 passive-provider-chest -68,-286
+e hands/147 assembling-machine-2 -66,-285 recipe=biochamber
+e hands/148 inserter -64,-285 E
+e hands/149 inserter -64,-286 W
+e hands/150 requester-chest -63,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"landfill","quality":"normal"},{"comparator":"=","count":4,"index":4,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
+e hands/151 passive-provider-chest -63,-286
+e hands/152 assembling-machine-2 -60,-285 recipe=artificial-yumako-soil
+e hands/153 inserter -62,-285 W
+e hands/154 inserter -62,-286 E
+e hands/155 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
+e hands/156 inserter -55,-285 E
+e hands/157 requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
+e hands/158 agricultural-tower -83,-297
+e hands/159 fast-inserter -81,-297 W
+e hands/160 inserter -83,-295 S
+e hands/161 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
+e hands/162 fast-inserter -56,-314 W
+e hands/163 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/164 heat-pipe -54,-312
+e hands/165 heat-pipe -52,-310
+e hands/166 heat-pipe -52,-314
+e hot0/m/m heating-tower -54,-314 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e hot1/m/m heating-tower -54,-310 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e jelly/m/m biochamber -66,-297 recipe=jellynut-processing fuel=nutrients
+e lake/m/m offshore-pump -36,-312
+e mash/m/m biochamber -74,-297 recipe=yumako-processing fuel=nutrients
+e nuts/l/h long-handed-inserter -56,-310 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","index":2,"name":"spoilage","quality":"normal"}]' use_filters=true
+e pack/m/m biochamber -63,-291 recipe=agricultural-science-pack fuel=nutrients
+e pack_in/l/h fast-inserter -63,-293 circuit_condition='{"comparator":">","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true
+e seeds1/l/h inserter -59,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"yumako-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true
+e seeds2/l/h inserter -58,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"jellynut-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut-seed","quality":"normal"}]' use_filters=true
+e shore/m/m offshore-pump -55,-303 E
+e soil_in/l/h fast-inserter -60,-287 circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"artificial-yumako-soil","type":"item"}}'
+e spark/l/h inserter -54,-308 S circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
+e t1/m/m steam-turbine -47,-310 E
+e t2/m/m steam-turbine -42,-310 E
+e t3/m/m steam-turbine -47,-314 E
+e t4/m/m steam-turbine -42,-314 E
+e x0/m/m heat-exchanger -51,-314 E
+e x1/m/m heat-exchanger -51,-310 E
+e ~cool/g0 pipe-to-ground -50,-312 W net=cool
+e ~cool/g1 pipe-to-ground -40,-312 E net=cool
+e ~cool/p0 pipe -51,-312 E net=cool
+e ~cool/p1 pipe -39,-312 E net=cool
+e ~cool/p2 pipe -38,-312 E net=cool
+e ~cool/p3 pipe -37,-312 E net=cool
+e ~cool/p4 pipe -37,-311 E net=cool
+e ~cool/p5 pipe -36,-311 E net=cool
+e ~water/g0 pipe-to-ground -69,-293 E net=water
+e ~water/g1 pipe-to-ground -75,-293 W net=water
+e ~water/g2 pipe-to-ground -60,-298 net=water
+e ~water/g3 pipe-to-ground -60,-293 S net=water
+e ~water/g4 pipe-to-ground -61,-292 E net=water
+e ~water/g5 pipe-to-ground -66,-292 W net=water
+e ~water/g6 pipe-to-ground -56,-303 E net=water
+e ~water/g7 pipe-to-ground -63,-303 W net=water
+e ~water/g8 pipe-to-ground -65,-301 net=water
+e ~water/g9 pipe-to-ground -65,-292 S net=water
+e ~water/p0 pipe -68,-293 E net=water
+e ~water/p1 pipe -76,-293 E net=water
+e ~water/p2 pipe -61,-299 E net=water
+e ~water/p3 pipe -60,-299 E net=water
+e ~water/p4 pipe -60,-292 E net=water
+e ~water/p5 pipe -67,-292 E net=water
+e ~water/p6 pipe -67,-293 E net=water
+e ~water/p7 pipe -64,-303 E net=water
+e ~water/p8 pipe -64,-302 E net=water
+e ~water/p9 pipe -65,-302 E net=water
+e ~water/p10 pipe -65,-291 E net=water
+e ~water/p11 pipe -66,-291 E net=water
+e ~water/p12 pipe -67,-291 E net=water

@@ -1,0 +1,98 @@
+# Gleba: agricultural science round one loop of what spoils: nutrients, bioflux, eggs, seeds. Fruit comes on one belt,
+# yumako and jellynut a lane each, past the two choppers and on to a heating tower, so it never stands. Chopped fruit goes
+# from machine to machine by hand; the nutrient maker feeds the two egg chambers at its sides. Every hand onto the loop
+# stops at its item's limit, and spoilage and spare seeds leave the loop for a second heating tower.
+import Biochamber, FluidPump from "cast.fk"
+import OffshorePump, HeatExchanger, SteamTurbine from "power.fk"
+import Reader, Onto from "sushi.fk"
+
+hands = Literal<file="ents/gleba.ent"> @(0, 0)
+
+# A hand that takes anything, and works while the loop's count of `item` is under (or over) `limit`.
+module Gate<item, limit, op = "<", hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: $op, constant: $limit}
+  port gate: wire h.circuit
+}
+module Drain<item, limit> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=inserter> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: ">", constant: $limit}
+  port gate: wire h.circuit
+}
+# The same for a maker's parts, while the network also has fewer than `stock` of its product.
+module Spare<makes, stock, over, hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: nutrients}, comparator: ">", constant: $over}
+  set h: connect_to_logistic_network = true
+  set h: logistic_condition = {first_signal: {type: item, name: $makes}, comparator: "<", constant: $stock}
+  port gate: wire h.circuit
+}
+module Tower box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=heating-tower> @(0, 0)
+  set m: read_temperature = true
+  set m: temperature_signal = {type: virtual, name: signal-T}
+  port temp: wire m.circuit
+}
+# A hand that fuels a tower while it is cooler than `below`: only what is not chopped gives no seed, so no yumako burns.
+module Spark<below, fuel, hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = $fuel
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
+  port gate: wire h.circuit
+}
+
+# the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel
+fiber = Biochamber<recipe=carbon-fiber> @(-78, -297)
+mash = Biochamber<recipe=yumako-processing> @(-74, -297)
+flux = Biochamber<recipe=bioflux> @(-70, -297)
+jelly = Biochamber<recipe=jellynut-processing> @(-66, -297)
+fuel = Biochamber<recipe=rocket-fuel-from-jelly> @(-62, -297)
+
+# inside the loop: eggs, nutrients, eggs, packs
+egg1 = Biochamber<recipe=pentapod-egg> @(-77, -291)
+food = Biochamber<recipe=nutrients-from-bioflux> @(-73, -291)
+egg2 = Biochamber<recipe=pentapod-egg> @(-69, -291)
+pack = Biochamber<recipe=agricultural-science-pack> @(-63, -291)
+
+count = Reader<belt=fast-transport-belt> @(-79, -289, rot 2)
+flux_out = Gate<item=bioflux, limit=40, hand=fast-inserter> @(-69, -295)
+food_out = Gate<item=nutrients, limit=80, hand=bulk-inserter> @(-73, -289)
+egg1_in = Onto<item=pentapod-egg, limit=8> @(-78, -293)
+egg2_in = Onto<item=pentapod-egg, limit=8> @(-70, -293)
+pack_in = Gate<item=pentapod-egg, limit=3, op=">", hand=fast-inserter> @(-63, -293)
+first_in = Gate<item=nutrients, limit=20> @(-58, -287, rot 2)
+egg_in = Onto<item=pentapod-egg, limit=6> @(-80, -292, rot 3)
+carbon_in = Onto<item=carbon, limit=4> @(-57, -290, rot 1)
+chamber_in = Spare<makes=biochamber, stock=2, over=12> @(-66, -287)
+soil_in = Spare<makes=artificial-yumako-soil, stock=60, over=40, hand=fast-inserter> @(-60, -287)
+seeds1 = Drain<item=yumako-seed, limit=8> @(-59, -295, rot 2)
+seeds2 = Drain<item=jellynut-seed, limit=8> @(-58, -295, rot 2)
+wire loop red: count.count -> flux_out.gate, food_out.gate, egg1_in.gate, egg2_in.gate, pack_in.gate, first_in.gate, egg_in.gate, carbon_in.gate, seeds1.gate, seeds2.gate, chamber_in.gate, soil_in.gate
+
+# water off the shore in the north-east
+shore = FluidPump<fluid=water> @(-55, -303, rot 1)
+net water: shore.out -> egg1.in2, egg2.in2, fuel.in2
+
+# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them
+hot1 = Tower @(-54, -310)
+hot0 = Tower @(-54, -314)
+spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}]> @(-54, -308, rot 2)
+nuts = Spark<below=650, fuel=[{index: 1, name: jellynut, quality: normal, comparator: "="}, {index: 2, name: spoilage, quality: normal, comparator: "="}], hand=long-handed-inserter> @(-56, -310, rot 3)
+wire temp red: hot1.temp -> spark.gate, nuts.gate
+x1 = HeatExchanger @(-51, -310, rot 1)
+x0 = HeatExchanger @(-51, -314, rot 1)
+t1 = SteamTurbine @(-47, -310, rot 1)
+t2 = SteamTurbine @(-42, -310, rot 1)
+t3 = SteamTurbine @(-47, -314, rot 1)
+t4 = SteamTurbine @(-42, -314, rot 1)
+lake = FluidPump<fluid=water> @(-36, -312)
+net cool: lake.out -> x1.water, x0.water
+net steam1: x1.steam -> t1.steam, t2.steam
+net steam0: x0.steam -> t3.steam, t4.steam

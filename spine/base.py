@@ -33,6 +33,10 @@ def hard(planet):
         g = read_terrain(os.path.join(HERE, f"ground-{planet}.txt"))
         SITES[planet] = frozenset(g.blocking()) | frozenset(g.cliffs)
         SITES[planet, "wet"] = frozenset(g.blocking())
+        f = os.path.join(HERE, f"ground-{planet}-wet.txt")      # wetland, which the survey does not count as blocked
+        if os.path.exists(f):
+            rows = [l.split() for l in open(f) if len(l.split()) == 2 and l.split()[0].lstrip("-").isdigit()]
+            SITES[planet] |= {(x, int(y)) for y, r in rows for x, c in enumerate(r, -130) if c in "wyj~"}
     return SITES[planet]
 
 

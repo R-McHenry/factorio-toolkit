@@ -1,0 +1,126 @@
+# written by make_lantern.py
+fast-transport-belt -7,-240 E
+fast-transport-belt -6,-240 E
+fast-transport-belt -5,-240 E
+fast-transport-belt -4,-240 E
+fast-transport-belt -3,-240 E
+fast-transport-belt -2,-240 E
+fast-transport-belt -1,-240 E
+fast-transport-belt 0,-240 N
+fast-transport-belt 0,-241 N
+fast-transport-belt 0,-242 N
+fast-transport-belt 0,-243 N
+fast-transport-belt 0,-244 N
+fast-transport-belt 0,-245 N
+fast-transport-belt 0,-246 N
+fast-transport-belt 0,-247 N
+fast-transport-belt 0,-248 N
+fast-transport-belt 0,-249 N
+fast-transport-belt 0,-250 N
+fast-transport-belt 0,-251 N
+fast-transport-belt 0,-252 N
+fast-transport-belt 0,-253 N
+fast-transport-belt 0,-254 N
+fast-transport-belt 0,-255 N
+fast-transport-belt 0,-256 N
+fast-transport-belt 0,-257 N
+fast-transport-belt 0,-258 N
+fast-transport-belt 0,-259 N
+fast-transport-belt 0,-260 N
+fast-transport-belt 0,-261 N
+fast-transport-belt 0,-262 N
+fast-transport-belt 0,-263 N
+fast-transport-belt 0,-264 N
+fast-transport-belt 0,-265 N
+fast-transport-belt 0,-266 N
+fast-transport-belt 0,-267 N
+fast-transport-belt 0,-268 N
+fast-transport-belt 0,-269 N
+fast-transport-belt 0,-270 N
+fast-transport-belt 0,-271 N
+fast-transport-belt 0,-272 N
+fast-transport-belt 0,-273 N
+fast-transport-belt 0,-274 N
+fast-transport-belt 0,-275 N
+fast-transport-belt 0,-276 N
+fast-transport-belt 0,-277 N
+fast-transport-belt 0,-278 N
+fast-transport-belt 0,-279 N
+fast-transport-belt 0,-280 N
+fast-transport-belt 0,-281 N
+fast-transport-belt 0,-282 N
+fast-transport-belt 0,-283 W
+fast-transport-belt -1,-283 W
+fast-transport-belt -2,-283 W
+fast-transport-belt -3,-283 W
+fast-transport-belt -4,-283 W
+fast-transport-belt -5,-283 W
+fast-transport-belt -6,-283 W
+fast-transport-belt -7,-283 W
+fast-transport-belt -8,-283 W
+fast-transport-belt -9,-283 W
+fast-underground-belt -10,-283 W ug=in
+fast-underground-belt -17,-283 W ug=out
+fast-transport-belt -18,-283 W
+fast-transport-belt -19,-283 W
+fast-transport-belt -20,-283 W
+fast-transport-belt -21,-283 W
+fast-transport-belt -22,-283 W
+fast-transport-belt -23,-283 W
+fast-transport-belt -24,-283 W
+fast-transport-belt -25,-283 W
+fast-transport-belt -26,-283 W
+fast-transport-belt -27,-283 W
+fast-transport-belt -28,-283 N
+fast-transport-belt -28,-284 N
+fast-transport-belt -28,-285 N
+fast-transport-belt -28,-286 N
+fast-transport-belt -28,-287 N
+fast-transport-belt -28,-288 N
+fast-underground-belt -28,-289 N ug=in
+fast-underground-belt -28,-296 N ug=out
+fast-transport-belt -28,-297 N
+fast-transport-belt -28,-298 N
+fast-transport-belt -28,-299 N
+fast-transport-belt -28,-300 N
+fast-transport-belt -28,-301 N
+fast-transport-belt -28,-302 W
+fast-transport-belt -29,-302 W
+fast-transport-belt -30,-302 W
+fast-transport-belt -31,-302 W
+fast-transport-belt -32,-302 W
+fast-transport-belt -33,-302 W
+fast-transport-belt -34,-302 W
+fast-transport-belt -35,-302 W
+fast-transport-belt -36,-302 W
+fast-transport-belt -37,-302 W
+fast-transport-belt -38,-302 W
+fast-transport-belt -39,-302 W
+fast-transport-belt -40,-302 W
+fast-transport-belt -41,-302 W
+fast-transport-belt -42,-302 W
+fast-transport-belt -43,-302 W
+fast-transport-belt -44,-302 W
+fast-transport-belt -45,-302 W
+fast-transport-belt -46,-302 W
+fast-transport-belt -47,-302 W
+fast-underground-belt -48,-302 W ug=in
+fast-underground-belt -55,-302 W ug=out
+fast-underground-belt -56,-302 W ug=in
+fast-underground-belt -59,-302 W ug=out
+fast-transport-belt -60,-302 S
+fast-transport-belt -60,-301 W
+fast-transport-belt -61,-301 W
+fast-underground-belt -62,-301 W ug=in
+fast-underground-belt -67,-301 W ug=out
+fast-transport-belt -68,-301 S
+agricultural-tower -10,-240
+fast-inserter -8,-240 W
+roboport -24,-262
+inserter -10,-242 N
+requester-chest -10,-243 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}]}'
+big-electric-pole -7,-241
+big-electric-pole -1,-269
+big-electric-pole -23,-290
+big-electric-pole -48,-303
+big-electric-pole -55,-304

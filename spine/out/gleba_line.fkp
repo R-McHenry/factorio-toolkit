@@ -1,0 +1,163 @@
+fkp 3 gleba_line
+inst all literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p0 all/121
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p8 +stands/p-64_-284
+w 0 copper +power/p9 all/125
+w 0 copper +stands/p-60_-276 +stands/p-64_-284
+w 0 copper +stands/p-64_-284 +stands/p-71_-282
+w 0 copper +stands/p-71_-282 +stands/p-72_-274
+w 0 copper +stands/p-72_-274 +stands/p-80_-275
+w 0 copper all/121 all/122
+w 0 copper all/122 all/123
+w 0 copper all/123 all/124
+w 0 copper all/124 all/125
+e +power/p0 medium-electric-pole -13,-245 power=0
+e +power/p1 medium-electric-pole -28,-262 power=0
+e +power/p2 medium-electric-pole -37,-262 power=0
+e +power/p3 medium-electric-pole -37,-254 power=0
+e +power/p4 medium-electric-pole -41,-246 power=0
+e +power/p5 medium-electric-pole -36,-244 power=0
+e +power/p6 medium-electric-pole -27,-244 power=0
+e +power/p7 medium-electric-pole -18,-244 power=0
+e +power/p8 medium-electric-pole -57,-289 power=0
+e +power/p9 medium-electric-pole -60,-297 power=0
+e +stands/p-60_-276 medium-electric-pole -60,-276
+e +stands/p-64_-284 medium-electric-pole -64,-284
+e +stands/p-71_-282 medium-electric-pole -71,-282
+e +stands/p-72_-274 medium-electric-pole -72,-274
+e +stands/p-80_-275 medium-electric-pole -80,-275
+e all/1 fast-transport-belt -7,-240 E
+e all/2 fast-transport-belt -6,-240 E
+e all/3 fast-transport-belt -5,-240 E
+e all/4 fast-transport-belt -4,-240 E
+e all/5 fast-transport-belt -3,-240 E
+e all/6 fast-transport-belt -2,-240 E
+e all/7 fast-transport-belt -1,-240 E
+e all/8 fast-transport-belt 0,-240
+e all/9 fast-transport-belt 0,-241
+e all/10 fast-transport-belt 0,-242
+e all/11 fast-transport-belt 0,-243
+e all/12 fast-transport-belt 0,-244
+e all/13 fast-transport-belt 0,-245
+e all/14 fast-transport-belt 0,-246
+e all/15 fast-transport-belt 0,-247
+e all/16 fast-transport-belt 0,-248
+e all/17 fast-transport-belt 0,-249
+e all/18 fast-transport-belt 0,-250
+e all/19 fast-transport-belt 0,-251
+e all/20 fast-transport-belt 0,-252
+e all/21 fast-transport-belt 0,-253
+e all/22 fast-transport-belt 0,-254
+e all/23 fast-transport-belt 0,-255
+e all/24 fast-transport-belt 0,-256
+e all/25 fast-transport-belt 0,-257
+e all/26 fast-transport-belt 0,-258
+e all/27 fast-transport-belt 0,-259
+e all/28 fast-transport-belt 0,-260
+e all/29 fast-transport-belt 0,-261
+e all/30 fast-transport-belt 0,-262
+e all/31 fast-transport-belt 0,-263
+e all/32 fast-transport-belt 0,-264
+e all/33 fast-transport-belt 0,-265
+e all/34 fast-transport-belt 0,-266
+e all/35 fast-transport-belt 0,-267
+e all/36 fast-transport-belt 0,-268
+e all/37 fast-transport-belt 0,-269
+e all/38 fast-transport-belt 0,-270
+e all/39 fast-transport-belt 0,-271
+e all/40 fast-transport-belt 0,-272
+e all/41 fast-transport-belt 0,-273
+e all/42 fast-transport-belt 0,-274
+e all/43 fast-transport-belt 0,-275
+e all/44 fast-transport-belt 0,-276
+e all/45 fast-transport-belt 0,-277
+e all/46 fast-transport-belt 0,-278
+e all/47 fast-transport-belt 0,-279
+e all/48 fast-transport-belt 0,-280
+e all/49 fast-transport-belt 0,-281
+e all/50 fast-transport-belt 0,-282
+e all/51 fast-transport-belt 0,-283 W
+e all/52 fast-transport-belt -1,-283 W
+e all/53 fast-transport-belt -2,-283 W
+e all/54 fast-transport-belt -3,-283 W
+e all/55 fast-transport-belt -4,-283 W
+e all/56 fast-transport-belt -5,-283 W
+e all/57 fast-transport-belt -6,-283 W
+e all/58 fast-transport-belt -7,-283 W
+e all/59 fast-transport-belt -8,-283 W
+e all/60 fast-transport-belt -9,-283 W
+e all/61 fast-underground-belt -10,-283 W ug=in
+e all/62 fast-underground-belt -17,-283 W ug=out
+e all/63 fast-transport-belt -18,-283 W
+e all/64 fast-transport-belt -19,-283 W
+e all/65 fast-transport-belt -20,-283 W
+e all/66 fast-transport-belt -21,-283 W
+e all/67 fast-transport-belt -22,-283 W
+e all/68 fast-transport-belt -23,-283 W
+e all/69 fast-transport-belt -24,-283 W
+e all/70 fast-transport-belt -25,-283 W
+e all/71 fast-transport-belt -26,-283 W
+e all/72 fast-transport-belt -27,-283 W
+e all/73 fast-transport-belt -28,-283
+e all/74 fast-transport-belt -28,-284
+e all/75 fast-transport-belt -28,-285
+e all/76 fast-transport-belt -28,-286
+e all/77 fast-transport-belt -28,-287
+e all/78 fast-transport-belt -28,-288
+e all/79 fast-underground-belt -28,-289 ug=in
+e all/80 fast-underground-belt -28,-296 ug=out
+e all/81 fast-transport-belt -28,-297
+e all/82 fast-transport-belt -28,-298
+e all/83 fast-transport-belt -28,-299
+e all/84 fast-transport-belt -28,-300
+e all/85 fast-transport-belt -28,-301
+e all/86 fast-transport-belt -28,-302 W
+e all/87 fast-transport-belt -29,-302 W
+e all/88 fast-transport-belt -30,-302 W
+e all/89 fast-transport-belt -31,-302 W
+e all/90 fast-transport-belt -32,-302 W
+e all/91 fast-transport-belt -33,-302 W
+e all/92 fast-transport-belt -34,-302 W
+e all/93 fast-transport-belt -35,-302 W
+e all/94 fast-transport-belt -36,-302 W
+e all/95 fast-transport-belt -37,-302 W
+e all/96 fast-transport-belt -38,-302 W
+e all/97 fast-transport-belt -39,-302 W
+e all/98 fast-transport-belt -40,-302 W
+e all/99 fast-transport-belt -41,-302 W
+e all/100 fast-transport-belt -42,-302 W
+e all/101 fast-transport-belt -43,-302 W
+e all/102 fast-transport-belt -44,-302 W
+e all/103 fast-transport-belt -45,-302 W
+e all/104 fast-transport-belt -46,-302 W
+e all/105 fast-transport-belt -47,-302 W
+e all/106 fast-underground-belt -48,-302 W ug=in
+e all/107 fast-underground-belt -55,-302 W ug=out
+e all/108 fast-underground-belt -56,-302 W ug=in
+e all/109 fast-underground-belt -59,-302 W ug=out
+e all/110 fast-transport-belt -60,-302 S
+e all/111 fast-transport-belt -60,-301 W
+e all/112 fast-transport-belt -61,-301 W
+e all/113 fast-underground-belt -62,-301 W ug=in
+e all/114 fast-underground-belt -67,-301 W ug=out
+e all/115 fast-transport-belt -68,-301 S
+e all/116 agricultural-tower -10,-240
+e all/117 fast-inserter -8,-240 W
+e all/118 roboport -24,-262
+e all/119 inserter -10,-242
+e all/120 requester-chest -10,-243 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}]}'
+e all/121 big-electric-pole -7,-241
+e all/122 big-electric-pole -1,-269
+e all/123 big-electric-pole -23,-290
+e all/124 big-electric-pole -48,-303
+e all/125 big-electric-pole -55,-304

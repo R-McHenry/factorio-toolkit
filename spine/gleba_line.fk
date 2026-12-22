@@ -1,0 +1,2 @@
+# Gleba's jellynut tower and its line to the works, written by make_gleba.py.
+all = Literal<file="ents/gleba_line.ent"> @(0, 0)

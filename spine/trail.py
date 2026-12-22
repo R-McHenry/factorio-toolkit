@@ -66,18 +66,21 @@ def belts(way, belt="transport-belt"):
 
 
 def poles(way, bad, each=28, kind="big-electric-pole"):
-    """Big poles (2x2, wires 32 long) along a trail, each on free ground beside it."""
-    cells, out, last = {c for c, _, _ in way}, [], None
-    for i, (c, _, _) in enumerate(way):
-        if last is not None and max(abs(c[0] - last[0]), abs(c[1] - last[1])) < each and i < len(way) - 1:
-            continue
-        spots = sorted(((abs(x) + abs(y), c[0] + x, c[1] + y) for x in range(-6, 7) for y in range(-6, 7)))
-        for _, x, y in spots:
-            body = {(x, y), (x - 1, y), (x, y - 1), (x - 1, y - 1)}
-            if not body & (bad | cells) and (last is None or (x - last[0]) ** 2 + (y - last[1]) ** 2 <= 31 ** 2):
-                out.append((x, y))
-                last = (x, y)
+    """Big poles (2x2, wires 32 long) along a trail, each on free ground beside it, as far on as the last one's wire goes."""
+    cells, out, last, i = {c for c, _, _ in way}, [], None, 0
+
+    def room(c):
+        for _, x, y in sorted(((abs(x) + abs(y), c[0] + x, c[1] + y) for x in range(-6, 7) for y in range(-6, 7))):
+            if not {(x, y), (x - 1, y), (x, y - 1), (x - 1, y - 1)} & (bad | cells) and (last is None or (x - last[0]) ** 2 + (y - last[1]) ** 2 <= 31 ** 2):
+                return x, y
+    while i < len(way):
+        ahead = [j for j in range(i, len(way)) if last is None or max(abs(way[j][0][0] - last[0]), abs(way[j][0][1] - last[1])) <= each]
+        for j in ([0] if last is None else sorted(ahead, reverse=True)):
+            p = room(way[j][0])
+            if p:
+                out.append(p)
+                last, i = p, j + 1
                 break
         else:
-            raise SystemExit(f"no room for a pole near {c}")
+            raise SystemExit(f"no room for a pole near {way[i][0]}")
     return out
