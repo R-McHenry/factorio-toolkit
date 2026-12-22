@@ -264,9 +264,9 @@ net z3
 net z4
 cover power
 cover stands
+w 0 copper +power/b103_38 +power/b120_25
 w 0 copper +power/b103_38 +stands/p104_40
 w 0 copper +power/b120_25 +power/b148_25
-w 0 copper +power/b120_25 +stands/p122_32
 w 0 copper +power/b148_25 +power/b176_19
 w 0 copper +power/b148_25 +power/p15
 w 0 copper +power/b176_19 +power/b193_13

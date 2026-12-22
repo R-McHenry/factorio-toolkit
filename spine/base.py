@@ -67,6 +67,16 @@ def is_pole(e):
     return e.name.endswith("electric-pole") or e.name == "substation"
 
 
+def apart(n, p, m, q):
+    """How far a wire between two poles is: from middle to middle, and the middle of a pole of one or three cells is half a cell off its cell."""
+    half = lambda name: 0 if name in ("big-electric-pole", "substation") else .5
+    return math.hypot(p[0] + half(n) - q[0] - half(m), p[1] + half(n) - q[1] - half(m))
+
+
+def joins_to(n, p, m, q):
+    return apart(n, p, m, q) <= min(REACHES[n], REACHES[m])
+
+
 SCAFFOLD = {"starter", "ovens", "bank", "beltry"}       # comes out again
 
 
@@ -263,17 +273,17 @@ def bridge(name, *others, planet=None):
     medium poles on free ground between."""
     p = os.path.join(OUT, name + ".fkp")
     lay, rest = read_layout(p), [read_layout(os.path.join(OUT, o + ".fkp")) for o in others]
-    mine = {tuple(lay.xy(e)): (REACHES[e.name], k) for k, e in lay.entities.items() if is_pole(e) and not k.startswith("+stands")}
+    mine = {tuple(lay.xy(e)): (e.name, k) for k, e in lay.entities.items() if is_pole(e) and not k.startswith("+stands")}
     there = {tuple(l.xy(e)): e.name for l in rest for k, e in l.entities.items() if is_pole(e) and not k.startswith("+stands")}
     a, b = min(((a, b) for a in mine for b in there), key=lambda ab: math.dist(*ab))
     bad = set(hard(planet)).union(cells(lay), *(cells(l) for l in rest))
     free = rect(min(a[0], b[0]) - 6, min(a[1], b[1]) - 6, max(a[0], b[0]) + 6, max(a[1], b[1]) + 6) - bad
-    M = REACHES["medium-electric-pole"]
+    N = "medium-electric-pole"
     came, ring, end = {a: None}, [a], None
     while ring and not end:
-        end = min(((math.dist(c, q), c, q) for c in ring for q in there if math.dist(c, q) <= min(REACHES[there[q]], mine[c][0] if c in mine else M)), default=None)
-        nxt = [c for c in sorted(free, key=lambda c: math.dist(c, b)) if c not in came and any(math.dist(c, r) <= M for r in ring)]
-        came |= {c: next(r for r in ring if math.dist(c, r) <= M) for c in nxt} if not end else {}
+        end = min(((math.dist(c, q), c, q) for c in ring for q in there if joins_to(mine[c][0] if c in mine else N, c, there[q], q)), default=None)
+        nxt = [c for c in sorted(free, key=lambda c: math.dist(c, b)) if c not in came and any(joins_to(N, c, mine[r][0] if r in mine else N, r) for r in ring)]
+        came |= {c: next(r for r in ring if joins_to(N, c, mine[r][0] if r in mine else N, r)) for c in nxt} if not end else {}
         ring = nxt
     if not end:
         return print(f"  ISLAND: no way from {name} to the poles of {others}")
@@ -298,10 +308,10 @@ def held(name, pieces):
 
 def tie(lay):
     """The design's own poles that no copper reaches (a signal's poles) joined to the nearest pole that has it."""
-    ps = {k: (tuple(lay.xy(e)), REACHES[e.name]) for k, e in lay.entities.items() if is_pole(e)}
+    ps = {k: (tuple(lay.xy(e)), e.name) for k, e in lay.entities.items() if is_pole(e)}
     lone, more = set(islands(lay)), []
     for k in sorted(k for k, (p, _) in ps.items() if p in lone):
-        near = sorted((math.dist(ps[k][0], p), q) for q, (p, r) in ps.items() if p not in lone and math.dist(ps[k][0], p) <= min(r, ps[k][1]))
+        near = sorted((math.dist(ps[k][0], p), q) for q, (p, n) in ps.items() if p not in lone and joins_to(ps[k][1], ps[k][0], n, p))
         if near:
             more.append(WireRec("0", "copper", *sorted((k, near[0][1]))))
             lone.discard(ps[k][0])
