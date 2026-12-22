@@ -50,11 +50,12 @@ w 0 copper bow/l/202 bow/l/204
 w stock red bow/l/cc bow/l/cm
 w stock red bow/l/cc bow/l/co
 w stock red bow/l/cc coal/l/in
+w stock red bow/l/made bow/l/plate2
+w stock red bow/l/made bow/l/plates
 w stock red bow/l/ore bow/l/plate
 w stock red bow/l/ore ff/l/h
 w stock red bow/l/ore2 bow/l/plate
 w stock red bow/l/ore2 bow/l/plate2
-w stock red bow/l/plate2 bow/l/plates
 w stock red bow/l/plates fw1/l/h
 w stock red bow/l/post coal/l/in
 w stock red bow/l/post metal/l/in
@@ -214,7 +215,6 @@ e bow/l/154 gun-turret 10,24
 e bow/l/155 inserter 10,22
 e bow/l/156 gun-turret -10,24
 e bow/l/157 inserter -10,22
-e bow/l/159 inserter -3,4 S
 e bow/l/167 cargo-bay -6,4
 e bow/l/168 cargo-bay -6,8
 e bow/l/169 cargo-bay -10,8
@@ -261,12 +261,13 @@ e bow/l/gun1 inserter 4,-1 W filters='[{"index":1,"name":"firearm-magazine","qua
 e bow/l/gun2 inserter 4,0 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/kiln electric-furnace 3,6
 e bow/l/kiln2 electric-furnace 0,6
+e bow/l/made inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}' circuit_enabled=true
 e bow/l/mag assembling-machine-2 -3,6 recipe=firearm-magazine
 e bow/l/ore inserter 3,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/ore2 inserter 0,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/plate inserter 2,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
 e bow/l/plate2 inserter -1,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
-e bow/l/plates inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e bow/l/plates inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/post medium-electric-pole -2,-5
 e coal/l/1 crusher 0,-7 recipe=carbonic-asteroid-crushing
 e coal/l/3 inserter 0,-5

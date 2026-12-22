@@ -221,12 +221,12 @@ paste out/plant.fkp @0,0 ghosts
   paste out/guard_east.fkp @0,0 ghosts
   at +2m
   when ghosts land-mine <= 10 and built join and research robotics
+  paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
   request @182,218 roboport construction-robot=50      # the ports send for robots as the rib makes them: the swarm grows for as long as it is busy
   request @97,100 roboport construction-robot=50
   request @73,150 roboport construction-robot=50
-  paste out/guard_inner.fkp @0,0 ghosts               # the ribs' south, from these ports
   ( [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
       when done cleared and robots construction >= 70
       wide: paste out/copper2_lines.fkp @0,0 ghosts
@@ -501,6 +501,7 @@ paste out/plant.fkp @0,0 ghosts
       works1g: paste out/gleba.fkp @0,0 ghosts on gleba
       when built works1g
       mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
+      carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
       when research biochamber               # the first ten nutrients, out of nuts gone bad: an egg that comes sooner has nowhere to go
       # all that wakes it up has a clock running: fruit lasts an hour, an egg a quarter of one, a nutrient five minutes. So first a fresh load of
       # jellynuts, then one round for eggs and yumako, whose trees stand behind the two nests north of the works, then the chambers
@@ -728,6 +729,7 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua trash unrequested=yes
   at +2m
   game --file spider.lua trash unrequested=no
+  carry construction-robot 14 in @97,100 --name roboport      # its own builders, thrown out to ride light, work for the base from now on
   game --file spider.lua requests rocket=300:300
   at +3m                                                # nineteen carriers
   game --file spider.lua go 240,195 265,212             # beside the oil rib, where they settle first
@@ -786,11 +788,11 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 190,360
+  game --file spider.lua go 120,440 45,440              # south-west, where the raids on the ribs come from
   at +5s
   when arrived kit-spider
-  at +30s
-  game --file spider.lua go 190,172
+  at +90s
+  game --file spider.lua go 60,300 190,172
   at +5s
   when arrived kit-spider
   at +2m
@@ -864,7 +866,11 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 190,172
+    game --file spider.lua go 120,440 45,440
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 60,300 190,172
     at +5s
     when arrived kit-spider
     at +3m

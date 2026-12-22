@@ -12,6 +12,7 @@ module Bow box (-17, -16) (15, 28) {
   port cc_: wire cc.circuit
   port co_: wire co.circuit
   port plates_: wire plates.circuit
+  port made_: wire made.circuit
   port ore_: wire ore.circuit
   port plate_: wire plate.circuit
   port ore2_: wire ore2.circuit
@@ -49,4 +50,4 @@ net wa: w1.out1, w1.out2 -> oxid.in1, oxid.in2
 net wb: w2.out2 -> fuel.in2
 net ox: oxid.out1, oxid.out2 -> t1.ox, t2.ox
 net fu: fuel.out1, fuel.out2 -> t1.fuel, t2.fuel
-wire stock red: bow.stock -> bow.cm_, bow.cc_, bow.co_, bow.plates_, bow.ore_, bow.plate_, bow.ore2_, bow.plate2_, metal.stock, coal.stock, ice.stock, fw1.stock, fw2.stock, fo.stock, ff.stock
+wire stock red: bow.stock -> bow.cm_, bow.cc_, bow.co_, bow.made_, bow.plates_, bow.ore_, bow.plate_, bow.ore2_, bow.plate2_, metal.stock, coal.stock, ice.stock, fw1.stock, fw2.stock, fo.stock, ff.stock

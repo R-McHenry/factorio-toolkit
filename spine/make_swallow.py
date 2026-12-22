@@ -39,8 +39,9 @@ L += [f"transport-belt 10,{y} S" for y in range(0, 21)] + [f"transport-belt {x},
 for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8, 11, -8, "W"), (-14, -8, -13, -8, "E"), (10, 24, 10, 22, "N"), (-10, 24, -10, 22, "N")):
     L += [f"gun-turret {x},{y}", f"inserter {hx},{hy} {d}"]
 # south of the hub: magazines and plates
-L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "inserter -3,4 S", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
-hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 1700))
+L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
+L += ["made: inserter -3,4 S" + when("firearm-magazine", "<", 1700)]       # enough aboard, and the press fills up and stops
+hand("plates", -4, 4, "N", "iron-plate", when("iron-plate", ">", 250))     # the last plates are freight: Gleba's chambers are made of them
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]

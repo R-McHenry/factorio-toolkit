@@ -1,5 +1,5 @@
 """The fence of mines round the standing base, and the west's roboports. A file a side, so that each goes up as soon as ports reach it:
-guard_west (the first ports of the mall), guard_north (the far iron's), guard_east (the oil's and the robots'), guard_inner (the ribs' south, from the robots' and blue circuits' ports), guard_copper (the far
+guard_west (the first ports of the mall), guard_north (the far iron's), guard_east (the oil's and the robots'), guard_inner (the ribs' west and south, from their own ports), guard_copper (the far
 copper's), guard_south (the silo's), and guard, what is left, round the uranium and the reactors."""
 from base import *
 from make_lantern import ent
@@ -10,9 +10,10 @@ ROWS = [((-90, -26), (-90, 142)),                                 # west
         ((94, -33), (198, -33)),                                  # north
         ((214, -104), (318, -104)), ((318, -100), (318, 0)),      # the far iron
         ((400, -179), (576, -179)), ((578, -177), (578, -74)),    # the far copper
-        ((36, 294), (222, 294)), ((236, 232), (236, 272)),        # the ribs' south, till the silo's port reaches further
+        ((-88, 146), (-12, 146)), ((-10, 148), (-10, 248)), ((-8, 250), (34, 250)), ((37, 252), (37, 290)),      # the ribs' west and south, from the
+        ((36, 294), (222, 294)), ((236, 232), (236, 272)),        # ports that stand with them; the silo's port reaches further
         ((412, 32), (496, 32)), ((412, 136), (500, 136)),         # the uranium and the reactors, the lake on their east
-        ((26, 256), (26, 334)), ((28, 336), (270, 336)), ((270, 236), (270, 332)), ((236, 150), (236, 230))]
+        ((26, 298), (26, 334)), ((28, 336), (270, 336)), ((270, 236), (270, 332)), ((236, 150), (236, 230))]
 stand = Stands([n for n in order() if n not in ("guard", "lantern", "swallow")])
 bad = stand.cells | HARD | SOFT
 near = lambda x, y: any(px - 55 <= x < px + 55 and py - 55 <= y < py + 55 for px, py in list(stand.ports) + PORTS)
@@ -28,5 +29,5 @@ ent("guard", [f"roboport {x},{y}" for x, y in PORTS] + [f"land-mine {x},{y}" for
 print(len(mines), "mines")
 if __name__ == "__main__":
     d, lay = district("guard", box=(-100, -190, 590, 340), joins=(-60, -10, 105, 130), later={
-        "guard_west": (-100, -31, 93, 150), "guard_copper": (380, -190, 590, 0), "guard_north": (94, -110, 330, 10),
-        "guard_east": (230, 140, 240, 231), "guard_inner": (30, 232, 240, 298), "guard_south": (0, 233, 280, 340)})
+        "guard_west": (-100, -31, 93, 143), "guard_copper": (380, -190, 590, 0), "guard_north": (94, -110, 330, 10),
+        "guard_east": (230, 140, 240, 231), "guard_inner": (-100, 144, 240, 297), "guard_south": (0, 233, 280, 340)})
