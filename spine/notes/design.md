@@ -7,7 +7,10 @@ pasted in, and every district is compiled around the ones before it. All cells a
 - Ore trunk, rows 34-39, running east: 34 Cu2, 35 Cu1, 36 Fe1, 37 Fe2, 38 Fe3. Copper takes the north rows
   and turns off furthest east, so no drop crosses a standing row.
 - The far iron field (`iron2.fk`, 275..306, -67..-40, sixty drills) comes west on rows 28-31, a belt to each column: three join the
-  near ore through a splitter at the column's head, the last feeds Fe4 (`fe4.fk`) alone.
+  near ore through a splitter at the column's head, the last feeds Fe4 (`fe4.fk`) alone. The four rows of drills are not worth the same, so the
+  four belts pass a balancer at x 160.
+- The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes on rows 32 and 33, a belt to each copper column. The near field
+  feeds one column and gives out at some twelve hours; this one holds three million.
 - Pole trunk along y=40. Coal row y=41 passes over the head of every smelter column; stone runs along row 33.
 - Patches: iron W (-38..-2, 65..89) rows of drills up x 0, 1, 2; copper W down x -32; coal up x 56; stone down x 66.
 
@@ -73,15 +76,18 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
 - **Vulcanus** (`make_vulcanus.py`): works at (4,-85) south of a lava lake; tungsten from (-47,-236) in a demolisher's
   ground, coal (-12,76), calcite (150,82), acid geysers in the east; 35 metallurgic packs a minute. Two worms make their rounds through
   the ore: a first stand of 30 turrets at (-62,-138) kills one and comes down, a second at (-46,-222) kills the other and stays.
-  The first tungsten is loose rock the spider's robots clear, 192 ore a field; the first carbide goes to the first foundry and drill.
+  The first tungsten is loose rock the spider's robots clear, 192 ore a field; two foundries come first (`vulcanus_first`: molten iron, and the maker
+  of big drills), then the drills, and the other four when the ore runs by belt (`vulcanus_cast`).
 - **Fulgora** (`make_fulgora.py`): scrap island (-46,-104), yard on the spawn island. Drills drop into recyclers, everything
   rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. A 25k tank
   keeps the night's ice water for the day's boilers.
 - **Gleba** (`make_gleba.py`): works at (-68,-291), 30 agricultural packs a minute. Yumako from made soil beside the works,
   jellynut from its own soil at (-10,-240), one lane each on one belt that ends at a heating tower. One loop carries
   nutrients, bioflux, eggs, seeds; spoilage and spare seeds leave it for a second heating tower. Yumako is never burnt: only
-  chopped fruit gives seeds back. The start wants, in this order: seeds in the towers, fruit on the belt (6 min), 400
-  spoilage, and eggs once nutrients are on the loop.
+  chopped fruit gives seeds back. The choppers are assemblers, which eat no nutrients. The start runs against three clocks (fruit an hour, an egg a
+  quarter of one, a nutrient five minutes), so the plan does it in this order: jellynuts early, to lie till they are spoilage; the works without
+  their chambers; fresh jellynuts, then eggs and yumako in one round of the spider; and only then `gleba_first`, the bioflux maker, the
+  nutrient maker, one breeder of eggs and the chest that sends spoilage to nutrients. The other chambers (`gleba_cells`) live on those.
 - **Aquilo** (`make_aquilo.py`): works on the main island round one heating tower's heat, 5 cryogenic packs, quantum processors and
   railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
@@ -92,7 +98,8 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
 (the silo and the chests that ask for its parts, last, for they take the yard's steel). Machines the planet makes itself (foundries, chambers, cryogenic
 plants) are a file of their own, `PLANET_cast`, `PLANET_cells`, pasted when their makers stand; the freight carries what they are made of (`MAKES`). What goes along is counted off the files into trips
 (`make_cargo.py`, `out/cargo_PLANET.lua`): 1 the yard, 2 the works, 3 the lines, 4 the silo, `keep` what the planet goes on needing. The same list
-is written on the ship's hub (each item from the planet that makes it) and on the landing pad. The blocks `# vulcanus {` ... `# vulcanus }` of
+is written on the ship's hub (each item from the planet that makes it, with a minimum payload, or the silo waits till its stock holds a whole
+rocket of the item) and on the landing pad. The blocks `# vulcanus {` ... `# vulcanus }` of
 `spine.plan` play on the bench as they stand: `bash lab/landing.sh vulcanus 9h`.
 
 **Modules and beacons.** `mods_RIB.fkp` is the rib's own machines again, with their modules as requests: pasted over the standing rib, it changes nothing
