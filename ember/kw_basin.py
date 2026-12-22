@@ -61,7 +61,29 @@ def trunk(p,x,y,d,length):
         p.put('transport-belt',x+k*dx,y+k*dy,d)
 
 
+# The 2h15 field order met a spitter spawner centred at 461.5,-99.5.
+# Leave all 25 cells free. Both ore lanes clear the footprint even if the
+# mining order arrives before the land mines.
+GUARD = 'kw_basin_guard'
+COLONY = (461,-100)
+EXCLUDE = {(x,y) for x in range(459,464) for y in range(-102,-97)}
+
+
+def targets():
+    # The new lane positions and the two vertical iron belts bound the attack.
+    choices = ((x,y) for x in range(456,467) for y in range(-102,-94)
+               if (x,y) not in EXCLUDE)
+    return sorted(choices,key=lambda q:(dist(q,COLONY),q))[:50]
+
+
+def attack():
+    p=Parts()
+    for x,y in targets():p.put('land-mine',x,y)
+    p.save(GUARD)
+
+
 def build():
+    attack()
     for stem,rows in PITS.items():
         p=Parts()
         for x,y in sorted({q for line in LINKS[stem] for q in line[1:]}):
@@ -82,7 +104,7 @@ def build():
                 p.row(bend,bend,y,'W')
                 p.put('splitter',bend-1,y-1,'W')
                 drop=501 if stem==TOP else 502
-                lane=-102 if stem==TOP else -101
+                lane=-104 if stem==TOP else -103
                 end=-112 if stem==TOP else -87
                 trunk(p,bend-2,y,'W',bend-2-drop)
                 p.col(drop,y,y)
@@ -95,7 +117,7 @@ def build():
                 p.row(414,414,end,'W')
                 trunk(p,413,end,'W',14)
         box,port={FUEL:('(393,-151) (411,-82)','coal @(393,-130,s)'),
-                  TOP:('(400,-159) (558,-102)','copper-ore @(400,-112,w)'),
+                  TOP:('(400,-159) (558,-104)','copper-ore @(400,-112,w)'),
                   BASE:('(400,-142) (558,-87)','copper-ore @(400,-87,w)')}[stem]
         p.save(stem,f'''module Pit box {box} {{
   mine = Literal<file="{stem}.ent"> @(0,0)
@@ -124,13 +146,21 @@ def check():
     placements=set(re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)',Path('kilnway.plan').read_text()))
     placements|={(NORTH,'0','0'),(SOUTH,'0','0')}
     for stem,a,b in placements:
-        if stem in PITS:continue
+        if stem in PITS or stem==GUARD:continue
         l=read_layout(stem+'.fkp')
         for e in l.entities.values():
             for i,j in l.cells(cat,e):
                 q=i+int(a),j+int(b)
                 occupied[q]=stem
                 if stem in (NORTH,SOUTH):belts[q]=e.name,l.dir(e) or 0
+    guard=read_layout(GUARD+'.fkp')
+    assert len(guard.entities)==50
+    assert {guard.xy(e) for e in guard.entities.values() if e.name=='land-mine'}==set(targets())
+    for q in targets():
+        assert q not in occupied and q not in wet and q not in EXCLUDE, (q,occupied.get(q))
+        assert max(abs(q[0]-464),abs(q[1]+84))<=54 and dist(q,COLONY)<7
+        occupied[q]=GUARD
+    print('Crossing clear of the spawner. All 50 attack sites within seven tiles and in range of frontGap.')
     served=set()
     all_copper=set()
     total=Counter()
@@ -153,7 +183,7 @@ def check():
                 covered|=deposit
             if e.name=='small-electric-pole':poles.add((x,y))
             for p in l.cells(cat,e):
-                assert p not in occupied,(stem,p,occupied.get(p))
+                assert p not in occupied and p not in EXCLUDE,(stem,p,occupied.get(p))
                 assert p not in wet and (p[0]//32,p[1]//32) in chunks,(stem,p)
                 assert any(max(abs(p[0]-i),abs(p[1]-j))<=54 for i,j in ports),('reach',p)
                 occupied[p]=stem

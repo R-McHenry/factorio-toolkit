@@ -1,5 +1,5 @@
 fkp 3 kw_basin_north
-inst site module origin 0,0 rot 0 box 400,-159,558,-102
+inst site module origin 0,0 rot 0 box 400,-159,558,-104
 inst site/mine literal origin 0,0 rot 0
 w 0 copper site/mine/1 site/mine/2
 w 0 copper site/mine/2 site/mine/5
@@ -171,49 +171,45 @@ e site/mine/141 underground-belt 501,-116 S ug=in
 e site/mine/142 underground-belt 501,-111 S ug=out
 e site/mine/143 underground-belt 501,-110 S ug=in
 e site/mine/144 underground-belt 501,-105 S ug=out
-e site/mine/145 transport-belt 501,-104 S
-e site/mine/146 transport-belt 501,-103 S
-e site/mine/147 transport-belt 501,-102 W
-e site/mine/148 underground-belt 500,-102 W ug=in
-e site/mine/149 underground-belt 495,-102 W ug=out
-e site/mine/150 underground-belt 494,-102 W ug=in
-e site/mine/151 underground-belt 489,-102 W ug=out
-e site/mine/152 underground-belt 488,-102 W ug=in
-e site/mine/153 underground-belt 483,-102 W ug=out
-e site/mine/154 underground-belt 482,-102 W ug=in
-e site/mine/155 underground-belt 477,-102 W ug=out
-e site/mine/156 underground-belt 476,-102 W ug=in
-e site/mine/157 underground-belt 471,-102 W ug=out
-e site/mine/158 underground-belt 470,-102 W ug=in
-e site/mine/159 underground-belt 465,-102 W ug=out
-e site/mine/160 underground-belt 464,-102 W ug=in
-e site/mine/161 underground-belt 459,-102 W ug=out
-e site/mine/162 underground-belt 458,-102 W ug=in
-e site/mine/163 underground-belt 453,-102 W ug=out
-e site/mine/164 underground-belt 452,-102 W ug=in
-e site/mine/165 underground-belt 447,-102 W ug=out
-e site/mine/166 underground-belt 446,-102 W ug=in
-e site/mine/167 underground-belt 441,-102 W ug=out
-e site/mine/168 underground-belt 440,-102 W ug=in
-e site/mine/169 underground-belt 435,-102 W ug=out
-e site/mine/170 underground-belt 434,-102 W ug=in
-e site/mine/171 underground-belt 429,-102 W ug=out
-e site/mine/172 underground-belt 428,-102 W ug=in
-e site/mine/173 underground-belt 423,-102 W ug=out
-e site/mine/174 underground-belt 422,-102 W ug=in
-e site/mine/175 underground-belt 417,-102 W ug=out
-e site/mine/176 transport-belt 416,-102 W
-e site/mine/177 transport-belt 415,-102 W
-e site/mine/178 transport-belt 414,-102
-e site/mine/179 underground-belt 414,-103 ug=in
-e site/mine/180 underground-belt 414,-108 ug=out
-e site/mine/181 transport-belt 414,-109
-e site/mine/182 transport-belt 414,-110
-e site/mine/183 transport-belt 414,-111
-e site/mine/184 transport-belt 414,-112 W
-e site/mine/185 underground-belt 413,-112 W ug=in
-e site/mine/186 underground-belt 408,-112 W ug=out
-e site/mine/187 underground-belt 407,-112 W ug=in
-e site/mine/188 underground-belt 402,-112 W ug=out
-e site/mine/189 transport-belt 401,-112 W
-e site/mine/190 transport-belt 400,-112 W
+e site/mine/145 transport-belt 501,-104 W
+e site/mine/146 underground-belt 500,-104 W ug=in
+e site/mine/147 underground-belt 495,-104 W ug=out
+e site/mine/148 underground-belt 494,-104 W ug=in
+e site/mine/149 underground-belt 489,-104 W ug=out
+e site/mine/150 underground-belt 488,-104 W ug=in
+e site/mine/151 underground-belt 483,-104 W ug=out
+e site/mine/152 underground-belt 482,-104 W ug=in
+e site/mine/153 underground-belt 477,-104 W ug=out
+e site/mine/154 underground-belt 476,-104 W ug=in
+e site/mine/155 underground-belt 471,-104 W ug=out
+e site/mine/156 underground-belt 470,-104 W ug=in
+e site/mine/157 underground-belt 465,-104 W ug=out
+e site/mine/158 underground-belt 464,-104 W ug=in
+e site/mine/159 underground-belt 459,-104 W ug=out
+e site/mine/160 underground-belt 458,-104 W ug=in
+e site/mine/161 underground-belt 453,-104 W ug=out
+e site/mine/162 underground-belt 452,-104 W ug=in
+e site/mine/163 underground-belt 447,-104 W ug=out
+e site/mine/164 underground-belt 446,-104 W ug=in
+e site/mine/165 underground-belt 441,-104 W ug=out
+e site/mine/166 underground-belt 440,-104 W ug=in
+e site/mine/167 underground-belt 435,-104 W ug=out
+e site/mine/168 underground-belt 434,-104 W ug=in
+e site/mine/169 underground-belt 429,-104 W ug=out
+e site/mine/170 underground-belt 428,-104 W ug=in
+e site/mine/171 underground-belt 423,-104 W ug=out
+e site/mine/172 underground-belt 422,-104 W ug=in
+e site/mine/173 underground-belt 417,-104 W ug=out
+e site/mine/174 transport-belt 416,-104 W
+e site/mine/175 transport-belt 415,-104 W
+e site/mine/176 transport-belt 414,-104
+e site/mine/177 underground-belt 414,-105 ug=in
+e site/mine/178 underground-belt 414,-110 ug=out
+e site/mine/179 transport-belt 414,-111
+e site/mine/180 transport-belt 414,-112 W
+e site/mine/181 underground-belt 413,-112 W ug=in
+e site/mine/182 underground-belt 408,-112 W ug=out
+e site/mine/183 underground-belt 407,-112 W ug=in
+e site/mine/184 underground-belt 402,-112 W ug=out
+e site/mine/185 transport-belt 401,-112 W
+e site/mine/186 transport-belt 400,-112 W

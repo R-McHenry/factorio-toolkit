@@ -22,18 +22,16 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
   when research worker-robots-speed-2 and built armWing and time >= 135m
   turn @20,34 inserter N
 ]
-# Reserve a fast inserter for the AM2 input and keep all four caps.
+# Keep the original AM2 press, gear outlet, roboport outlet and steel furnace
+# outlet running until replacements are affordable. Install their stock caps together.
 [
-  at 90m40s
+  when have assembling-machine-2 >= 12 and have inserter >= 4
   decon 1,-2,1,-2
   decon 1,0,1,0
   decon -3,-2,-3,-2
-  decon 3,0,3,0
+  swapFeed: decon 3,0,3,0
+  when built swapFeed
   at +20s
-  # Set the next recipe while the feeder is out. The tank's iron plate
-  # would otherwise stay in its hand and jam the new recipe.
-  # Confirm delivery of the one local light-oil tank before changing recipes.
-  when built tank
   recipe @4,2 assembling-machine-1 assembling-machine-2
   pressArms: paste kw_pressarms.fkp @0,0 ghosts strict
 ]
@@ -61,18 +59,21 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
   recipe @4,-4 assembling-machine-1 small-electric-pole
   # Let this press build its own gear pickup and the first wave of arms.
   restore: paste sproutarms.fkp @0,0 ghosts
+  carry iron-plate 40 in @20,32
   carry iron-gear-wheel 20 in @20,32
   carry electronic-circuit 12 in @20,32
   decon -1,-1,-1,-1
   # Reserve the first 48 gears before the turret shop takes iron.
   recipe @0,-4 assembling-machine-1 iron-gear-wheel
   carry iron-plate 96 in @0,-4
-  recipe @4,2 assembling-machine-1 storage-tank
-  request @3,-1 requester-chest iron-plate=32 steel-plate=7 wood=20 copper-cable=32
+  # Use the cable bench for one light-oil tank while the original AM2 feeder runs.
+  recipe @8,2 assembling-machine-1 storage-tank
+  carry iron-plate 20 in @8,2 --slot 0
+  carry steel-plate 5 in @8,2 --slot 1
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   at +20s
   request @7,-1 requester-chest copper-cable=30 iron-plate=18 iron-gear-wheel=8
   decon 7,0,7,0
-  recipe @8,2 assembling-machine-1 copper-cable
   request @7,-1 requester-chest copper-plate=20 copper-cable=30 iron-plate=18
   prime: paste kw_relayworks_prime.fkp @0,0 ghosts
   # Give the first drills, AM1s and inserters their own circuit allotments.
@@ -3106,7 +3107,11 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
   ferrousSouth: paste kw_ferrous_south.fkp @0,0 ghosts strict
 ]
 [
-  when built frontGap and free land-mine >= 90 and (robots construction idle >= 60 or free land-mine >= 150)
+  # Clear the colony beside the copper crossing in one concentrated sortie.
+  when built frontGap and free land-mine >= 50 and robots construction idle >= 50 and ghosts land-mine <= 8
+  crossingWave: paste kw_basin_guard.fkp @0,0 ghosts
+  at +130s
+  when free land-mine >= 90 and ghosts land-mine <= 8 and (robots construction idle >= 60 or free land-mine >= 150)
   castWave: paste kw_cast_wave.fkp @0,0 ghosts
 ]
 [
@@ -4563,13 +4568,19 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   hiveFuel: paste kw_hivefeed.fkp @0,0 ghosts strict
   wire @-20,-17 small-electric-pole @-22,-21 small-electric-pole copper
 ]
-# Feed the tank press directly if the starter requester is waiting for iron.
+# The survey starts with two tanks made. Give the cable bench back after the third.
+[
+  when made storage-tank >= 3
+  at +5s
+  recipe @8,2 assembling-machine-1 copper-cable
+]
+# Feed the tank press directly while the first materials are in transit.
 on hiveIron repeat 45s when time >= 91m05s and made storage-tank < 3 do (
-  carry iron-plate 20 in @4,2 --slot 0
-  carry steel-plate 5 in @4,2 --slot 1
+  carry iron-plate 20 in @8,2 --slot 0
+  carry steel-plate 5 in @8,2 --slot 1
 )
 # The arm normally removes this tank. A construction pickup covers a blocked exit.
-on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-tank >= 3 and ghosts storage-tank >= 1 do carry storage-tank 1 out @4,2
+on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-tank >= 3 and ghosts storage-tank >= 1 do carry storage-tank 1 out @8,2
 # Leave the first four frame presses on their requester. If deliveries stall,
 # feed one press directly from the electric motor bins.
 on hiveFrame repeat 60s when time >= 97m and have electric-engine-unit >= 4 and flow flying-robot-frame < 0.05/s and (robots construction < 800 or robots logistic < 500) do carry electric-engine-unit 4 in @-19,-2 --slot 3

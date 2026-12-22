@@ -19,7 +19,13 @@ ITEMS=('iron-plate steel-plate copper-plate stone stone-brick stone-furnace tran
 def record(stem,ext):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+',stem):
         raise ValueError('Pass a record name without path or extension.')
-    return BASE/'plays'/(stem+ext)
+    path=BASE/'plays'/(stem+ext)
+    # Read a recorded comparison from the independent field by the same name.
+    # New records stay in BASE. A primary record always wins as one unit.
+    if BASE.name=='ember' and not (BASE/'plays'/(stem+'.jsonl')).exists():
+        other=BASE.with_name('ember-parallel')/'plays'/(stem+ext)
+        if not path.exists() and other.is_file():return other
+    return path
 
 
 def read(stem):
@@ -107,7 +113,7 @@ FRONTS={
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
     'Reinvestment':'starter study scienceBoards frameSteel frameIron caseShop caseFeed westBlanks poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
-    'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
+    'Quarry':'pitDrills eastpit nearStone pitFace quarryHead stonePress fireBrick',
     'Explosives':'gray grayHandling grayTransfers grayRapid studyBoost chargeTools kilnPair siegeFeed blast blastStore charges chargeEast',
     'Perimeter':'pitGuard rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
     'Flight':'deckShop flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses midRocketSilo midStarter midLandingPad midFoundations siloStop',

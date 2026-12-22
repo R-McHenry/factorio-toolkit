@@ -245,7 +245,10 @@ import kw_foundryarms,kw_airlift,kw_inland
 kw_foundryarms.check()
 import kw_nearstone,kw_pitstart
 kw_pitstart.check()
-# The new arm must never pick up an unneeded plate for the previous tank recipe.
+# Run the original AM2 input while the neighbouring cable bench makes a tank.
+assert 'recipe @4,2 assembling-machine-1 storage-tank' not in plan
+assert plan.index('recipe @8,2 assembling-machine-1 storage-tank') < plan.index('recipe @8,2 assembling-machine-1 copper-cable')
+assert plan.index('when have assembling-machine-2 >= 12 and have inserter >= 4') < plan.index('decon 3,0,3,0')
 assert plan.index('recipe @4,2 assembling-machine-1 assembling-machine-2')<plan.index('pressArms:')
 assert 'forge2hand.fkp' not in plan
 assert plan.count('decon 3,0,3,0')==1 and plan.index('decon 3,0,3,0')<plan.index('pressArms:')

@@ -69,7 +69,13 @@ def check(stem,site,report=True,end=None):
             def coords(pieces):
                 return {(*p,n) for p,n,*_ in pieces if p is not None}
             ok=coords(c.get('pasted') or [])
-            sent.update(coords(c.get('intended') or []) | ok)
+            # Intended rows can name the north-facing origin of a rotated
+            # furnace. Count the four-tile machine once, only if the matching
+            # address is among this same paste's accepted positions.
+            for q in coords(c.get('intended') or []):
+                shifted=offsets.get(q)
+                sent.add(shifted if shifted in ok else q)
+            sent.update(ok)
             accepted.update(ok)
             if r.get('built') is not None and (end is None or r['built']<=end*3600):finished.update(ok)
         if r.get('row')=='view' and r.get('words','').startswith('read '):

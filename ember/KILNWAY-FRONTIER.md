@@ -6,6 +6,62 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Full deployment at 2h30
+
+Select **Quarry, west bank and bus** in the [atlas](Kilnway-atlas.html) for `kw_mainworks150`, the run of `d100860`. It starts at 1h30, orders all seven district groups and runs to 2h30. The 13th port was standing at 2h10m30s. The full order went out at 2h15. All 2,973 sites in the advanced production stamp and 821 in the flight stamp were accepted. The two twelve-machine science lines remained ghosts.
+
+| Field reading | Result |
+| --- | ---: |
+| Distinct new sites ordered | 23,102 |
+| Accepted | 23,099 |
+| Confirmed built by a survey or completion event | 5,972 |
+| Net gain in standing buildings across the map | 6,038 |
+| Outstanding ghosts | 17,111 |
+| Outside construction range | 11,811 |
+| Construction robots / logistics robots | 185 / 50 |
+| Standing ports | 13 |
+
+The counts use each stamp's actual orders. The [site check](kw_acceptance.py) matches rotated furnaces to their accepted positions within the same paste. This removes 88 duplicate position labels. Net growth includes construction and removal outside the set of new sites. Electricity demand was met at every interval. The run recorded no combat losses. Research reached explosives, still in progress. No military science, land mines, uranium ore or advanced science packs came off the lines.
+
+| Survey | Western pit | Ore and coal junction | Iron bank | Inserter wing | Eastern ore line |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1h49m55s | 94 | 90 | 185 | 0 | 195 |
+| 1h57m55s | 124 | 101 | 189 | 40 | 202 |
+| 2h11m50s | 147 | 108 | 191 | 65 | 335 |
+| 2h19m50s | 149 | 108 | 191 | 71 | 339 |
+| 2h29m50s | 152 | 108 | 191 | 73 | 346 |
+| Planned | 157 | 110 | 228 | 96 | 349 |
+
+The last eastern survey found 280 belts, 56 poles, both splitters, all three relays and five operating drills. The remaining three jobs were drills. The western bank had all 32 furnaces but lacked 37 inserters. Neither new belts nor power could move plates through that gap. The original AM2 input never returned after being removed to install a cap. The long run made 4,652 belts, 154 stone furnaces, 1,092 red circuits and zero AM2s.
+
+The spitter spawner at (461.5,−99.5) blocked three underground belts. The revised [copper lanes](kw_basin.py) pass two tiles north of their old route. The checker follows all 60 drills to their outlets, avoids the nest footprint and checks 50 attack positions within range of the relay at (464,−84). A single wave precedes the casting attack. The new route and combat order have passed layout and plan checks. The 2h30 record shows the earlier crossing. The only other rejection was a pipe shop upgrade before the inserter stood. The upgrade now waits for the shop and a spare fast arm.
+
+### Revised construction supply from 1h30
+
+Select **Original AM2 feeder and early arms** for `kw_shift120`. The [continuous plan](kilnway-open.plan) recovers seven inserters from (7,−1) during spider loading. Both the circuit input and engine pickup were installed at 1h30m28s. The light-oil tank came from the cable bench. The original AM2 assembler kept its feeder. The western booster was standing at 1h44m03s and the bus workshop port at 1h48m53s. That workshop came online for construction 6m52s earlier than in the 2h30 run.
+
+| First 30 minutes after robotics | Full deployment at 2h | Revised starter at 2h |
+| --- | ---: | ---: |
+| Net buildings added | 3,471 | 2,972 |
+| Construction robots | 161 | 160 |
+| Ports built since 1h30 | 5 | 5 |
+| Standard inserters made | 267 | 556 |
+| AM2s made | 0 | 23 |
+| Drills made | 50 | 24 |
+| Belts made | 2,380 | 1,510 |
+| Steel plates made | 624 | 645 |
+| Green science made | 50 | 70 |
+
+All 4,813 orders for distinct new sites in the revised run were accepted. FK confirmed 2,808 of these by 2h. The revised starter keeps the AM2 feeder and more than doubles arm production. It also makes 870 fewer belts and 26 fewer drills. At 1h57m55s its western iron bank had 203 of 228 buildings, up from 189 at the same time. The western pit had 95 of 157, down from 124. The starter and western iron supply lines still have gaps. Four missing belts still interrupted the starter arm feed. The belt mill lacked three belts and one arm. The western pit lacked 47 belts and 15 drills. Open **West iron** and **First builds** at this survey to see those positions.
+
+The [plan](kilnway-open.plan) carries the revised starter forward. The two histories share the 1h30 starting state. Each records a different opening. The revised run ends at 2h. The full deployment records what the preceding opening reached at 2h30.
+
+```
+python -B kw_window.py kw_mainworks150 kw_shift120 --start 90 --end 120 --fronts
+python -B kw_acceptance.py --as-issued kw_mainworks150 kw_shift120
+python -B kw_outrider.py kw_mainworks150 kw_shift120
+```
+
 ### Mobile construction reaches eastern iron before the fixed relays
 
 Run `python -B kw_outrider.py kw_shuttle113` from this directory with FK on the Python path. In the [atlas](Kilnway-atlas.html), choose **Ore shuttle** and **Construction range**. The numbered sites are the return route from the mine. Choose **Mobile mine and reload** in the view menu to compare it to construction. The field surveys and the lab fixture measure different things.

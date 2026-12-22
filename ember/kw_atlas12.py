@@ -122,7 +122,12 @@ def scope():
 
 
 # New openings share the same views, production table and map labels.
+TIMELINE='kw_mainworks150'
+REVISED='kw_shift120'
 OPENINGS={
+    TIMELINE:'Quarry, west bank and bus',
+    REVISED:'Original AM2 feeder and early arms',
+    'kw_westworks119':'Direct furnace feed trial',
     'kw_shuttle113':'Mobile mine and reload',
     'kw_prospector100':'Mobile mine crew and AM2 feed',
     'kw_trestle111':'Belt shuttle with late boarding',
@@ -266,12 +271,31 @@ def history_layer(sites,run):
                  count=len(approved),built=len(confirmed),issued=len(issued),seen=len(seen),detail={})]
 
 
+def add_timeline(layers, run):
+    """Attach the last measured totals at or before each wide field survey."""
+    from kw_window import read
+    frames = [s for s in layers if s['run'] == run and s.get('area')]
+    if not frames: return
+    rows = read(run)
+    start = rows[min(rows)]
+    for frame in frames:
+        tick = max(t for t in rows if t <= frame['second']*60)
+        at = rows[tick]
+        frame['totals'] = dict(second=tick//60,
+            growth=sum(at['stands'].values()) - sum(start['stands'].values()),
+            crew=sum(at['robots']), ports=at['stands'].get('roboport',0),
+            queue=sum(at['ghosts'].values()),
+            outside=sum(at['alerts'].get('out-of-reach',{}).values()))
+
+
 def survey_layers(sites):
     """Only match the recorded centre and prototype. Unseen sites stay dim."""
     recent=[]
     for run in OPENINGS:
         recent.extend(history_layer(sites,run))
         recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430,7490,7670,7795,7905,7910,8390,8990,9590)))
+    add_timeline(recent, TIMELINE)
+    add_timeline(recent, REVISED)
     return (recent + history_layer(sites, 'kw_supplyfirst105b') +
             read_layers(sites, 'kw_supplyfirst105b', (5985,6295)) +
             history_layer(sites, 'kw_direct110') +
@@ -422,7 +446,13 @@ def read_layers(sites, run, times):
             if run == 'kw_share121':label += ' · Shared supplies'
             if run == 'kw_transfer105':label += ' · First transfer test'
             if run == 'kw_lift105':label += ' · Direct pickups'
-            result.append(dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports))
+            layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
+            match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
+            if run in (TIMELINE,REVISED) and match:
+                a,b,c,d=map(int,match.groups())
+                if a<=-167 and b<=-38 and c>=142 and d>=100:
+                    layer.update(second=seconds,area=[a,b,c,d])
+            result.append(layer)
     return result
 
 
@@ -433,8 +463,13 @@ PAGE="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;padding:4px 7px;border-radius:5px}section{font-size:13px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;color:#c3d9e8}input{accent-color:#69d9c0;vertical-align:middle}#rimStats{margin-left:auto;color:#75ddce;letter-spacing:.1px}label{cursor:pointer}header{padding:12px 19px}button{font-size:13px;padding:7px 12px}@media(max-width:790px){.legend,#hint{display:none}nav{gap:4px}button{padding:4px 7px}#rimStats{margin:0}section{font-size:11px;gap:5px}footer{font-size:11px}}
 dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:#dcf0ff;background:#101e2b;padding:24px}dialog::backdrop{background:#02070eb8}dialog h2{font-size:20px;margin:0}dialog button{float:right}dialog p{font-size:13px;color:#b9cfe2}dialog table{font-size:14px;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}dialog th,dialog td{text-align:right;padding:10px 9px;border-bottom:1px solid #2b4455}dialog th:first-child{text-align:left;white-space:nowrap}dialog td.best{background:#19413e;color:#97f7de;font-weight:700}dialog thead{color:#9dbacc}dialog input{width:60%;vertical-align:middle}dialog output{font-weight:bold;margin-left:12px;color:#94f4dc}.comparison{overflow:auto;max-height:60vh;margin-top:12px}dialog thead th{position:sticky;top:0;background:#16283b}dialog select{font:inherit;padding:.34em .6em}dialog .metrics{display:flex;align-items:center;gap:18px;flex-wrap:wrap}dialog .metrics label{flex:1;min-width:260px}
 .kBar{display:inline-block;width:.85em;height:.85em;border-radius:2px}.seenBuild{background:#54dac0}.sentOrder{background:#dbab54}.laterOrder{background:#374d61}.barTrack{display:inline-flex;min-width:110px;width:66%;height:.85em;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:12px}.percent{display:inline-block;width:48px}#progressRows tr:first-child{font-weight:700;background:#142f45}#progressRows td:last-child{white-space:nowrap}#progressPanel .metrics{font-size:13px}#progressPanel th:last-child{min-width:200px}#progressRows tr:hover{background:#193751}
+#buildLog{font-size:13px;font-variant-numeric:tabular-nums;border-top:1px solid #284251;padding-top:8px;gap:8px}
+#buildLog[hidden]{display:none} #buildLog button{padding:4px 10px}
+#asOf{color:#79e2c9;min-width:95px}#buildTime{min-width:148px;flex:1;margin:0 5px;cursor:pointer}
+#runTotals{color:#b4cedf}#buildLog button:disabled{opacity:.46;cursor:default}
 </style>
-<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section></header>
+<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
+<section id="buildLog" aria-label="Construction timeline"><select id="buildRun" aria-label="Timeline campaign"></select><b id="asOf"></b><button id="backOne" aria-label="Previous field survey">‹</button><input type="range" step="1" id="buildTime" aria-label="Survey time"><button id="nextOne" aria-label="Next field survey">›</button><button id="lastSurvey">Latest survey</button><span id="runTotals" aria-live="polite"></span></section></header>
 <dialog id="progressPanel"><button id="hideProgress">Close</button><h2>Build progress</h2>
 <p>Each site is one building type at one location in the current plan. A survey or a completed order confirms construction at least once. Counts exclude inherited buildings and orbit.</p>
 <div class="metrics"><select aria-label="Recorded run" id="progressRun"></select>
@@ -517,8 +552,63 @@ toggle('compare').onclick=()=>{toggle('compareAt').oninput();toggle('comparison'
 toggle('dismiss').onclick=()=>toggle('comparison').close();
 const survey=toggle('survey');
 field.surveys.forEach((r,i)=>{const o=document.createElement('option');o.textContent=r.label;o.value=String(i);survey.append(o)});
+const scrub=toggle('buildTime'), runLog=toggle('buildRun');
+const runs=new Map();
+for(const frame of field.surveys.filter(s=>s.totals)){
+ if(!runs.has(frame.run))runs.set(frame.run,[]);
+ runs.get(frame.run).push(frame);
+}
+for(const [id,series] of runs){
+ series.sort((a,b)=>a.second-b.second);
+ const option=document.createElement('option');option.value=id;
+ option.textContent=field.supply.find(r=>r.run===id)?.label||id;
+ runLog.append(option);
+}
+let currentFrames=[];
+function chooseLog(id){
+ currentFrames=runs.get(id)||[];
+ runLog.value=id;
+ scrub.max=String(Math.max(0,currentFrames.length-1));
+}
+chooseLog(runs.keys().next().value||'');
+runLog.onchange=()=>{chooseLog(runLog.value);visitFrame(currentFrames.length-1)};
+const hms=s=>Math.floor(s/3600)+'h'+String(Math.floor(s/60)%60).padStart(2,'0')+'m'+String(s%60).padStart(2,'0')+'s';
+function updateClock(){
+ if(layer?.totals&&layer.run!==runLog.value)chooseLog(layer.run);
+ const at=currentFrames.indexOf(layer);
+ toggle('asOf').textContent=at<0?'Field surveys':hms(layer.second);
+ toggle('backOne').disabled=at===0;
+ toggle('nextOne').disabled=at===currentFrames.length-1;
+ if(at<0){
+   scrub.setAttribute('aria-valuetext','No survey selected');
+   toggle('runTotals').textContent='Choose a district and drag the slider to see it under construction.';
+   return;
+ }
+ scrub.value=String(at);
+ scrub.setAttribute('aria-valuetext',hms(layer.second));
+ const t=layer.totals;
+ toggle('runTotals').textContent='Base at '+hms(t.second)+'   ·   '+t.growth.toLocaleString()+' net additions   ·   '+t.crew+' builders   ·   '+t.ports+' ports   ·   '+t.outside.toLocaleString()+' of '+t.queue.toLocaleString()+' ghosts out of reach';
+}
+function visitFrame(i){
+ const target=currentFrames[Math.min(currentFrames.length-1,Math.max(0,i))];
+ if(!target)return;
+ // Preserve the user's pan, zoom, highlighted district and range overlay.
+ const show=toggle('reach').checked;
+ survey.value=String(field.surveys.indexOf(target));
+ survey.onchange();
+ toggle('reach').checked=show;
+ draw();
+}
+scrub.min='0';scrub.value=scrub.max;
+scrub.oninput=()=>visitFrame(Number(scrub.value));
+toggle('backOne').onclick=()=>visitFrame(layer?.totals?currentFrames.indexOf(layer)-1:currentFrames.length-1);
+toggle('nextOne').onclick=()=>visitFrame(layer?.totals?currentFrames.indexOf(layer)+1:0);
+toggle('lastSurvey').onclick=()=>visitFrame(currentFrames.length-1);
+toggle('buildLog').hidden=!currentFrames.length;
+updateClock();
 survey.onchange=()=>{
  layer=survey.value===''?null:field.surveys[Number(survey.value)];
+ updateClock();
  if(layer){toggle('builds').checked=true;toggle('reach').disabled=!!layer.history;toggle('reach').checked=!!layer.ports&&layer.zone==='Perimeter';toggle('inland').checked=true;active=-1;draw()}
  else{toggle('reach').disabled=false;active=-1;draw()}
 };
@@ -634,7 +724,13 @@ function draw(){statusLine();c.clearRect(0,0,w,h);ground();let n=0,standing=0,gh
  c.save();c.translate(x+z*d/2,y+z*e/2);c.rotate(Math.PI*dir/8+(item.includes('inserter')?Math.PI:0));c.beginPath();c.moveTo(-.25*z,.14*z);c.lineTo(0,-.17*z);c.lineTo(.25*z,.14*z);c.lineWidth=Math.max(1,z*.105);c.strokeStyle=item.includes('underground')?'#ffffff':'#162639';c.stroke();c.restore()}
  if(z>=10&&r&&d>=2){c.font='bold '+Math.min(16,z*.72)+'px system-ui';c.fillStyle='#0d2330';c.textAlign='center';c.fillText(r.split('-').map(a=>a[0].toUpperCase()).join(''),x+d*z/2,y+e*z/2+z*.2)}
  }
+ if(layer?.area){
+   const [l,t,r,b]=layer.area;
+   c.save();c.strokeStyle='#aedcf4';c.lineWidth=1;c.setLineDash([4,6]);
+   c.strokeRect(X+l*z,Y+t*z,(r-l+1)*z,(b-t+1)*z);c.restore();
+ }
  route();mark();if(layer?.history&&active<0){focusLabel.textContent=layer.label+' · In view '+standing.toLocaleString()+' seen built, '+orders.toLocaleString()+' accepted without confirmation · Counted once per position and item';return}
+ if(layer?.area&&active<0){focusLabel.textContent='In view   ·   '+standing.toLocaleString()+' standing   ·   '+ghosts.toLocaleString()+' ghosts   ·   Dashed outline shows surveyed area. Dim sites have no matching reading.';return}
  if(layer&&active<0){focusLabel.textContent=layer.label+' · In view '+standing+' standing, '+ghosts+' ghosts, '+(n-standing-ghosts)+' unconfirmed placements · Hover for inventory';return}
  if(active<0){focusLabel.textContent=tabs[ix][0]+' · '+n.toLocaleString()+' planned placements in view · Point to a machine for its recipe';return}
  const [a,b,d,e,k]=rows[active],[tag,s,item,r]=names[k],[u,v]=field.origins[active]||[a,b];const status=layer?(['Unconfirmed',layer.history?'Seen built':'Standing','Ghost','Order accepted'][layer.state[active]||0]+' · '):'';

@@ -383,6 +383,15 @@ def check_supply(plan):
         block, = [s for s in re.findall(r'^\[\n([\s\S]*?)^\]',plan,re.M) if line in s]
         return [q.strip() for q in block.splitlines() if q.strip() and not q.strip().startswith('#')]
 
+    restore = plan.index('restore: paste sproutarms.fkp')
+    wave = plan.index('firstShift: paste ')
+    assert plan.index('turn @19,34 inserter S') < plan.index('carry inserter 7 out @7,-1') < restore
+    assert restore < plan.index('carry electronic-circuit 12 in @20,32') < wave
+    assert 'when built restore or time >= 90m38s' in plan[restore:wave]
+    assert track('pressArms: paste')[0]=='when have assembling-machine-2 >= 12 and have inserter >= 4'
+    assert track('upgrade @-10,14 inserter')[1]=='when built pipeShop and have fast-inserter >= 1'
+    assert 'recipe @8,2 assembling-machine-1 storage-tank' in plan
+    assert 'recipe @4,2 assembling-machine-1 storage-tank' not in plan
     pickup = track('starterReach: paste')
     assert pickup[:2] == ['at 90m05s', 'starterReach: paste rangeeast.fkp @0,0 ghosts']
     assert len([s for s in pickup if s.startswith('wire ')]) == 2

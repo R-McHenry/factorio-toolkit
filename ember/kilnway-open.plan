@@ -130,8 +130,16 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   carry iron-plate 72 in @-4,2
 ]
 [
+  # Reclaim the seven idle arms before sending any to upgrades or long arms.
+  turn @19,34 inserter S
+  request @7,-1 requester-chest electronic-circuit=10 iron-plate=12 iron-gear-wheel=8 inserter=0
+  carry inserter 7 out @7,-1
   restore: paste sproutarms.fkp @0,0 ghosts
+  # Both presses start with three plates and three gears. The first two
+  # inserters put circuits on this press and engines in robot storage.
+  carry electronic-circuit 12 in @20,32
   at 90m18s
+  when built restore or time >= 90m38s
 (
 # The first two long arms transfer boards and finished arms. The first
 # tunnel takes western copper under the northbound belt to both cable shops.
@@ -358,11 +366,13 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # The spider opens the entire district footprint ahead of the builders.
 # The spider surveys the northern and eastern fields after the ore run.
 
+# Use whole packs of boards to supply the starter while its belt arm is in flight.
+on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter < 1823 and have electronic-circuit >= 20 and ghosts inserter >= 5 do carry electronic-circuit 20 in @20,32
 # Give one inherited long arm to the iron feed before the remote jobs compete.
 [
   openIron: decon 8,57,8,57
   at 90m30s
-  when built openIron and (built firstShift or time >= 91m45s)
+  when built openIron
   study: paste kw_armfeed.fkp @0,0 ghosts strict
   wire @7,55 small-electric-pole @9,59 medium-electric-pole copper
   wire @10,34 small-electric-pole @10,30 medium-electric-pole copper
@@ -398,7 +408,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 [
   # Stock the builders first, then reopen the green science branch.
-  turn @19,34 inserter S
   at 94m40s
   when made inserter >= 1923 or time >= 100m
   turn @19,34 inserter N
@@ -408,18 +417,16 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   when research worker-robots-speed-2 and built armWing and time >= 135m
   turn @20,34 inserter N
 ]
-# Reserve a fast inserter for the AM2 input and keep all four caps.
+# Keep the original AM2 press, gear outlet, roboport outlet and steel furnace
+# outlet running until replacements are affordable. Install their stock caps together.
 [
-  at 90m40s
+  when have assembling-machine-2 >= 12 and have inserter >= 4
   decon 1,-2,1,-2
   decon 1,0,1,0
   decon -3,-2,-3,-2
-  decon 3,0,3,0
+  swapFeed: decon 3,0,3,0
+  when built swapFeed
   at +20s
-  # Set the next recipe while the feeder is out. The tank's iron plate
-  # would otherwise stay in its hand and jam the new recipe.
-  # Confirm delivery of the one local light-oil tank before changing recipes.
-  when built tank
   recipe @4,2 assembling-machine-1 assembling-machine-2
   pressArms: paste kw_pressarms.fkp @0,0 ghosts strict
 ]
@@ -430,7 +437,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Bootstrap, starter power and scouting
 [
   research gun-turret advanced-material-processing fast-inserter military military-2 stone-wall military-science-pack
-  request @7,-1 requester-chest electronic-circuit=10 iron-plate=12 iron-gear-wheel=8
   decon 29,30,29,30
   request @-28,-2 requester-chest electronic-circuit=12
   # Secure the steam feed before the western wall takes the remaining pipes.
@@ -446,18 +452,20 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   # Keep the existing tank output arm at (5,0).
   recipe @4,-4 assembling-machine-1 small-electric-pole
   # Let this press build its own gear pickup and the first wave of arms.
+  carry iron-plate 40 in @20,32
   carry iron-gear-wheel 20 in @20,32
-  carry electronic-circuit 12 in @20,32
   decon -1,-1,-1,-1
   # Reserve the first 48 gears before the turret shop takes iron.
   recipe @0,-4 assembling-machine-1 iron-gear-wheel
   carry iron-plate 96 in @0,-4
-  recipe @4,2 assembling-machine-1 storage-tank
-  request @3,-1 requester-chest iron-plate=32 steel-plate=7 wood=20 copper-cable=32
+  # Use the cable bench for one light-oil tank while the original AM2 feeder runs.
+  recipe @8,2 assembling-machine-1 storage-tank
+  carry iron-plate 20 in @8,2 --slot 0
+  carry steel-plate 5 in @8,2 --slot 1
+  request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   at +20s
   request @7,-1 requester-chest copper-cable=30 iron-plate=18 iron-gear-wheel=8
   decon 7,0,7,0
-  recipe @8,2 assembling-machine-1 copper-cable
   request @7,-1 requester-chest copper-plate=20 copper-cable=30 iron-plate=18
   prime: paste kw_relayworks_prime.fkp @0,0 ghosts
   # Give the first drills, AM1s and inserters their own circuit allotments.
@@ -849,6 +857,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   carry iron-gear-wheel 10 in @-4,2
   # Cover the iron crossing and western steel arms before the second press is up.
   at 93m20s
+  when made inserter >= 1813 or time >= 95m
   carry inserter 40 in @-4,2
   carry iron-gear-wheel 40 in @-4,2
   carry iron-plate 40 in @-4,2
@@ -1199,7 +1208,6 @@ on relayGears repeat 30s when time >= 93m and made roboport < 4 do [
   at 128m
   carry electronic-circuit 32 in @22,53
   at 133m
-  upgrade @-10,14 inserter fast-inserter
   request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=25 copper-cable=50
   at 140m01s
   request @3,-1 requester-chest assembling-machine-1=2 steel-plate=4 iron-gear-wheel=10 electronic-circuit=6 wood=20 copper-cable=40
@@ -1971,7 +1979,6 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   # Make spare materials available for the first shop cycles.
   carry copper-plate 60 out @-64,10
   carry steel-plate 15 out @-22,72
-  carry inserter 7 out @7,-1
   game --file kw_mall_watch.lua
   # Pass a share of the belt press iron to both bus workshops.
   turn @24,55 long-handed-inserter N
@@ -2277,6 +2284,11 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   wire @-12,14 small-electric-pole @-9,14 small-electric-pole copper
 ]
 [
+  at 133m
+  when built pipeShop and have fast-inserter >= 1
+  upgrade @-10,14 inserter fast-inserter
+]
+[
   at 98m
   turbines: paste kw_turbinepair.fkp @0,0 ghosts strict
   wire @-24,-7 small-electric-pole @-30,-7 small-electric-pole copper
@@ -2458,7 +2470,11 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
 ]
 
 [
-  when built frontGap and free land-mine >= 90 and (robots construction idle >= 60 or free land-mine >= 150)
+  # Clear the colony beside the copper crossing in one concentrated sortie.
+  when built frontGap and free land-mine >= 50 and robots construction idle >= 50 and ghosts land-mine <= 8
+  crossingWave: paste kw_basin_guard.fkp @0,0 ghosts
+  at +130s
+  when free land-mine >= 90 and ghosts land-mine <= 8 and (robots construction idle >= 60 or free land-mine >= 150)
   castWave: paste kw_cast_wave.fkp @0,0 ghosts
 ]
 
@@ -3739,13 +3755,19 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   hiveFuel: paste kw_hivefeed.fkp @0,0 ghosts strict
   wire @-20,-17 small-electric-pole @-22,-21 small-electric-pole copper
 ]
-# Feed the tank press directly if the starter requester is waiting for iron.
+# The survey starts with two tanks made. Give the cable bench back after the third.
+[
+  when made storage-tank >= 3
+  at +5s
+  recipe @8,2 assembling-machine-1 copper-cable
+]
+# Feed the tank press directly while the first materials are in transit.
 on hiveIron repeat 45s when time >= 91m05s and made storage-tank < 3 do (
-  carry iron-plate 20 in @4,2 --slot 0
-  carry steel-plate 5 in @4,2 --slot 1
+  carry iron-plate 20 in @8,2 --slot 0
+  carry steel-plate 5 in @8,2 --slot 1
 )
 # The arm normally removes this tank. A construction pickup covers a blocked exit.
-on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-tank >= 3 and ghosts storage-tank >= 1 do carry storage-tank 1 out @4,2
+on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-tank >= 3 and ghosts storage-tank >= 1 do carry storage-tank 1 out @8,2
 # Leave the first four frame presses on their requester. If deliveries stall,
 # feed one press directly from the electric motor bins.
 on hiveFrame repeat 60s when time >= 97m and have electric-engine-unit >= 4 and flow flying-robot-frame < 0.05/s and (robots construction < 800 or robots logistic < 500) do carry electric-engine-unit 4 in @-19,-2 --slot 3

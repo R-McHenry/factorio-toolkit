@@ -119,45 +119,45 @@ underground-belt 502,-107 S ug=out
 transport-belt 502,-106 S
 transport-belt 502,-105 S
 transport-belt 502,-104 S
-transport-belt 502,-103 S
-transport-belt 502,-102 S
-transport-belt 502,-101 W
-underground-belt 501,-101 W ug=in
-underground-belt 496,-101 W ug=out
-underground-belt 495,-101 W ug=in
-underground-belt 490,-101 W ug=out
-underground-belt 489,-101 W ug=in
-underground-belt 484,-101 W ug=out
-underground-belt 483,-101 W ug=in
-underground-belt 478,-101 W ug=out
-underground-belt 477,-101 W ug=in
-underground-belt 472,-101 W ug=out
-underground-belt 471,-101 W ug=in
-underground-belt 466,-101 W ug=out
-underground-belt 465,-101 W ug=in
-underground-belt 460,-101 W ug=out
-underground-belt 459,-101 W ug=in
-underground-belt 454,-101 W ug=out
-underground-belt 453,-101 W ug=in
-underground-belt 448,-101 W ug=out
-underground-belt 447,-101 W ug=in
-underground-belt 442,-101 W ug=out
-underground-belt 441,-101 W ug=in
-underground-belt 436,-101 W ug=out
-underground-belt 435,-101 W ug=in
-underground-belt 430,-101 W ug=out
-underground-belt 429,-101 W ug=in
-underground-belt 424,-101 W ug=out
-underground-belt 423,-101 W ug=in
-underground-belt 418,-101 W ug=out
-transport-belt 417,-101 W
-transport-belt 416,-101 W
-transport-belt 415,-101 W
-transport-belt 414,-101 S
-underground-belt 414,-100 S ug=in
-underground-belt 414,-95 S ug=out
-underground-belt 414,-94 S ug=in
-underground-belt 414,-89 S ug=out
+transport-belt 502,-103 W
+underground-belt 501,-103 W ug=in
+underground-belt 496,-103 W ug=out
+underground-belt 495,-103 W ug=in
+underground-belt 490,-103 W ug=out
+underground-belt 489,-103 W ug=in
+underground-belt 484,-103 W ug=out
+underground-belt 483,-103 W ug=in
+underground-belt 478,-103 W ug=out
+underground-belt 477,-103 W ug=in
+underground-belt 472,-103 W ug=out
+underground-belt 471,-103 W ug=in
+underground-belt 466,-103 W ug=out
+underground-belt 465,-103 W ug=in
+underground-belt 460,-103 W ug=out
+underground-belt 459,-103 W ug=in
+underground-belt 454,-103 W ug=out
+underground-belt 453,-103 W ug=in
+underground-belt 448,-103 W ug=out
+underground-belt 447,-103 W ug=in
+underground-belt 442,-103 W ug=out
+underground-belt 441,-103 W ug=in
+underground-belt 436,-103 W ug=out
+underground-belt 435,-103 W ug=in
+underground-belt 430,-103 W ug=out
+underground-belt 429,-103 W ug=in
+underground-belt 424,-103 W ug=out
+underground-belt 423,-103 W ug=in
+underground-belt 418,-103 W ug=out
+transport-belt 417,-103 W
+transport-belt 416,-103 W
+transport-belt 415,-103 W
+transport-belt 414,-103 S
+underground-belt 414,-102 S ug=in
+underground-belt 414,-97 S ug=out
+underground-belt 414,-96 S ug=in
+underground-belt 414,-91 S ug=out
+transport-belt 414,-90 S
+transport-belt 414,-89 S
 transport-belt 414,-88 S
 transport-belt 414,-87 W
 underground-belt 413,-87 W ug=in

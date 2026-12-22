@@ -152,7 +152,11 @@ def assault():
 
 def plan():
     return """[
-  when built frontGap and free land-mine >= 90 and (robots construction idle >= 60 or free land-mine >= 150)
+  # Clear the colony beside the copper crossing in one concentrated sortie.
+  when built frontGap and free land-mine >= 50 and robots construction idle >= 50 and ghosts land-mine <= 8
+  crossingWave: paste kw_basin_guard.fkp @0,0 ghosts
+  at +130s
+  when free land-mine >= 90 and ghosts land-mine <= 8 and (robots construction idle >= 60 or free land-mine >= 150)
   castWave: paste kw_cast_wave.fkp @0,0 ghosts
 ]
 [
