@@ -47,7 +47,7 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p2
 w 0 copper +power/p0 +power/p12
-w 0 copper +power/p0 +power/p29
+w 0 copper +power/p0 +power/p28
 w 0 copper +power/p1 +power/p12
 w 0 copper +power/p1 +power/p21
 w 0 copper +power/p1 +power/p24
@@ -55,26 +55,26 @@ w 0 copper +power/p2 +power/p3
 w 0 copper +power/p2 +power/p19
 w 0 copper +power/p3 +power/p4
 w 0 copper +power/p4 +power/p13
-w 0 copper +power/p4 +power/p26
+w 0 copper +power/p4 +power/p25
 w 0 copper +power/p5 +power/p6
 w 0 copper +power/p5 +power/p15
 w 0 copper +power/p6 +power/p17
 w 0 copper +power/p6 +power/p20
 w 0 copper +power/p7 +power/p29
+w 0 copper +power/p8 +power/p26
 w 0 copper +power/p8 +power/p28
-w 0 copper +power/p8 +power/p29
 w 0 copper +power/p9 +power/p17
-w 0 copper +power/p9 +power/p25
+w 0 copper +power/p9 +power/p27
+w 0 copper +power/p9 +power/p29
 w 0 copper +power/p10 +power/p24
-w 0 copper +power/p11 +power/p26
+w 0 copper +power/p11 +power/p14
+w 0 copper +power/p11 +power/p23
 w 0 copper +power/p11 +power/p27
 w 0 copper +power/p13 +power/p22
-w 0 copper +power/p14 +power/p27
-w 0 copper +power/p16 +power/p26
+w 0 copper +power/p16 +power/p25
 w 0 copper +power/p18 +power/p19
-w 0 copper +power/p23 +power/p27
-w 0 copper +power/p25 +power/p27
-w 0 copper +power/p28 loop/334
+w 0 copper +power/p26 +power/p29
+w 0 copper +power/p26 loop/336
 e +power/p0 medium-electric-pole -34,-112 power=0
 e +power/p1 medium-electric-pole -34,-122 power=0
 e +power/p2 medium-electric-pole -34,-104 power=0
@@ -86,7 +86,7 @@ e +power/p7 medium-electric-pole -46,-105 power=0
 e +power/p8 medium-electric-pole -46,-114 power=0
 e +power/p9 medium-electric-pole -57,-99 power=0
 e +power/p10 medium-electric-pole -46,-124 power=0
-e +power/p11 medium-electric-pole -47,-85 power=0
+e +power/p11 medium-electric-pole -51,-85 power=0
 e +power/p12 medium-electric-pole -34,-114 power=0
 e +power/p13 medium-electric-pole -32,-86 power=0
 e +power/p14 medium-electric-pole -59,-82 power=0
@@ -100,11 +100,11 @@ e +power/p21 medium-electric-pole -26,-121 power=0
 e +power/p22 medium-electric-pole -26,-91 power=0
 e +power/p23 medium-electric-pole -51,-76 power=0
 e +power/p24 medium-electric-pole -40,-128 power=0
-e +power/p25 medium-electric-pole -52,-92 power=0
-e +power/p26 medium-electric-pole -39,-84 power=0
-e +power/p27 medium-electric-pole -51,-85 power=0
-e +power/p28 medium-electric-pole -54,-111 power=0
-e +power/p29 medium-electric-pole -42,-113 power=0
+e +power/p25 medium-electric-pole -39,-84 power=0
+e +power/p26 medium-electric-pole -54,-111 power=0
+e +power/p27 medium-electric-pole -55,-93 power=0
+e +power/p28 medium-electric-pole -42,-113 power=0
+e +power/p29 medium-electric-pole -54,-107 power=0
 e ice/m/m chemical-plant -62,-78 S recipe=ice-melting
 e loop/1 big-mining-drill -51,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/2 recycler -47,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
@@ -432,59 +432,61 @@ e loop/323 assembling-machine-2 -49,-84 recipe=recycler
 e loop/324 fast-inserter -49,-82 S
 e loop/325 inserter -49,-86 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"recycler"},"comparator":"<","constant":10}'
 e loop/326 passive-provider-chest -49,-87
-e loop/327 fast-inserter -66,-91 W connect_to_logistic_network=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":300}' use_filters=true
-e loop/328 passive-provider-chest -65,-91
-e loop/329 fast-inserter -66,-89 W connect_to_logistic_network=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":150}' use_filters=true
-e loop/330 passive-provider-chest -65,-89
-e loop/331 fast-inserter -62,-80
-e loop/332 roboport -36,-73
-e loop/333 roboport -70,-103
-e loop/334 substation -60,-116
-e loop/335 accumulator -64,-122
-e loop/336 accumulator -64,-120
-e loop/337 accumulator -64,-118
-e loop/338 accumulator -64,-116
-e loop/339 accumulator -64,-114
-e loop/340 accumulator -64,-112
-e loop/341 accumulator -62,-122
-e loop/342 accumulator -62,-120
-e loop/343 accumulator -62,-118
-e loop/344 accumulator -62,-116
-e loop/345 accumulator -62,-114
-e loop/346 accumulator -62,-112
-e loop/347 accumulator -60,-122
-e loop/348 accumulator -60,-120
-e loop/349 accumulator -60,-118
-e loop/350 accumulator -60,-114
-e loop/351 accumulator -60,-112
-e loop/352 accumulator -58,-122
-e loop/353 accumulator -58,-120
-e loop/354 accumulator -58,-118
-e loop/355 accumulator -58,-116
-e loop/356 accumulator -58,-114
-e loop/357 accumulator -58,-112
-e loop/358 accumulator -56,-122
-e loop/359 accumulator -56,-120
-e loop/360 accumulator -56,-118
-e loop/361 accumulator -56,-116
-e loop/362 accumulator -56,-114
-e loop/363 accumulator -56,-112
-e loop/364 accumulator -54,-122
-e loop/365 accumulator -54,-120
-e loop/366 accumulator -54,-118
-e loop/367 accumulator -54,-116
-e loop/368 accumulator -54,-114
-e loop/369 accumulator -54,-112
-e loop/370 lightning-rod -54,-125
-e loop/371 lightning-rod -54,-110
-e loop/372 lightning-rod -24,-124
-e loop/373 lightning-rod -24,-112
-e loop/374 lightning-rod -24,-100
-e loop/375 lightning-rod -24,-88
-e loop/376 lightning-rod -72,-99
-e loop/377 lightning-rod -54,-73
-e loop/378 lightning-rod -32,-73
-e loop/379 lightning-rod -66,-114
+e loop/327 requester-chest -52,-84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":72,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":240,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":480,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":240,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+e loop/328 inserter -51,-84 W
+e loop/329 fast-inserter -66,-91 W connect_to_logistic_network=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":300}' use_filters=true
+e loop/330 passive-provider-chest -65,-91
+e loop/331 fast-inserter -66,-89 W connect_to_logistic_network=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":150}' use_filters=true
+e loop/332 passive-provider-chest -65,-89
+e loop/333 fast-inserter -62,-80
+e loop/334 roboport -36,-73
+e loop/335 roboport -70,-103
+e loop/336 substation -60,-116
+e loop/337 accumulator -64,-122
+e loop/338 accumulator -64,-120
+e loop/339 accumulator -64,-118
+e loop/340 accumulator -64,-116
+e loop/341 accumulator -64,-114
+e loop/342 accumulator -64,-112
+e loop/343 accumulator -62,-122
+e loop/344 accumulator -62,-120
+e loop/345 accumulator -62,-118
+e loop/346 accumulator -62,-116
+e loop/347 accumulator -62,-114
+e loop/348 accumulator -62,-112
+e loop/349 accumulator -60,-122
+e loop/350 accumulator -60,-120
+e loop/351 accumulator -60,-118
+e loop/352 accumulator -60,-114
+e loop/353 accumulator -60,-112
+e loop/354 accumulator -58,-122
+e loop/355 accumulator -58,-120
+e loop/356 accumulator -58,-118
+e loop/357 accumulator -58,-116
+e loop/358 accumulator -58,-114
+e loop/359 accumulator -58,-112
+e loop/360 accumulator -56,-122
+e loop/361 accumulator -56,-120
+e loop/362 accumulator -56,-118
+e loop/363 accumulator -56,-116
+e loop/364 accumulator -56,-114
+e loop/365 accumulator -56,-112
+e loop/366 accumulator -54,-122
+e loop/367 accumulator -54,-120
+e loop/368 accumulator -54,-118
+e loop/369 accumulator -54,-116
+e loop/370 accumulator -54,-114
+e loop/371 accumulator -54,-112
+e loop/372 lightning-rod -54,-125
+e loop/373 lightning-rod -54,-110
+e loop/374 lightning-rod -24,-124
+e loop/375 lightning-rod -24,-112
+e loop/376 lightning-rod -24,-100
+e loop/377 lightning-rod -24,-88
+e loop/378 lightning-rod -72,-99
+e loop/379 lightning-rod -54,-73
+e loop/380 lightning-rod -32,-73
+e loop/381 lightning-rod -66,-114
 e refined/m/m assembling-machine-2 -70,-92 W recipe=refined-concrete
 e s1/b/m/m boiler -65,-100 fuel=solid-fuel
 e s1/e1/m/m steam-engine -65,-104

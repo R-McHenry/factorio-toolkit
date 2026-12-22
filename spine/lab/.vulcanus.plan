@@ -84,5 +84,206 @@ from dock
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
       game --file ../out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
+      # its yard comes aboard over Nauvis; the spider rides up from Vulcanus
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=1
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:quiet>36000
+      game --file spider.lua go -2,-32
+      game --file spider.lua trash unrequested=yes
+      at +4h                             # the ship leaves when it is full, the margin is for the silo
+      game --file spider.lua trash unrequested=no
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=0
+      game --file spider.lua board x=0 y=-42
+      game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
+      at +3m
+      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 fulgora:quiet>36000
+      at +2h
+      game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+      at +1m
+      game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
+      at +5s
+      game --file spider.lua empty x=-12 y=-4 radius=12
+      at +40s
+      yard1f: paste ../out/fulgora_base.fkp @0,0 ghosts on fulgora
+      at +1m
+      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+      when built yard1f
+      carry logistic-robot 10 in @14,-6 --name roboport on fulgora
+      game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=2
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=2
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
+      scrap1: paste ../out/scrap.fkp @0,0 ghosts on fulgora
+      when built scrap1
+      game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=3
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=3
+      works1f: paste ../out/fulgora.fkp @0,0 ghosts on fulgora
+      when built works1f
+      game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=4
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=4
+      silo1f: paste ../out/fulgora_silo.fkp @0,0 ghosts on fulgora
+      when built silo1f
+      game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=keep
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=0
+      game --file ../out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
+      game --file ../out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
+      twin: paste ../out/swallow.fkp @0,0 ghosts on platform-2
+      when built twin
+      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
+      game --file ../out/cargo_gleba.lua hub=martin trip=own as=own
+      # the same once more; the nests north of the works fall to mines before the works' spores reach them
+      game --file ../out/cargo_gleba.lua hub=swallow trip=1
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 fulgora:quiet>36000
+      game --file spider.lua go -5,-3
+      game --file spider.lua trash unrequested=yes
+      at +4h
+      game --file spider.lua trash unrequested=no
+      game --file ../out/cargo_gleba.lua hub=swallow trip=0
+      game --file spider.lua board x=6 y=-10
+      game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
+      at +3m
+      game --file platform.lua go name=swallow to=gleba
+      at +40m
+      game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10 gun-turret=30 uranium-rounds-magazine=150 land-mine=150
+      game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=22 requester-chest=4 inserter=5 assembling-machine-2=1 passive-provider-chest=1
+      at +1m
+      game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=kit-spider
+      at +5s
+      game --file spider.lua empty x=-102 y=-286 radius=12
+      at +40s
+      yard1g: paste ../out/gleba_yard.fkp @0,0 ghosts on gleba
+      game --file spider.lua go -90,-290
+      when built yard1g
+      carry logistic-robot 10 in @-70,-285 --name roboport on gleba
+      game --file ../out/cargo_gleba.lua pad=-84,-278 trip=2
+      game --file ../out/cargo_gleba.lua hub=martin trip=2
+      game --file ../lua/route.lua name=martin nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
+      line1g: paste ../out/gleba_line.fkp @0,0 ghosts on gleba
+      game --file spider.lua go -70,-318
+      at +5s
+      when arrived kit-spider
+      paste ../out/guns.fkp @-68,-328 ghosts on gleba          # it stands for good
+      at +20s
+      game --file ../lua/arm.lua surface=gleba -76,-336,-60,-320 uranium-rounds-magazine=5
+      # a planet's first techs are the first of each wild thing picked, in this order; the fruit is the first seeds and spoilage
+      at +2m
+      game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250
+      at +5s
+      when arrived kit-spider
+      game --file ../lua/pick.lua gleba 16,-247 iron-stromatolite
+      at +2m
+      game --file spider.lua go 12,-212
+      at +5s
+      when arrived kit-spider
+      game --file ../lua/pick.lua gleba 12,-212 jellystem most=12
+      at +2m
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312
+      at +5s
+      when arrived kit-spider
+      game --file ../lua/pick.lua gleba -105,-314 copper-stromatolite cuttlepop
+      at +2m
+      game --file spider.lua go -90,-290
+      at +5s
+      when arrived kit-spider
+      game --file ../lua/pick.lua gleba -92,-291 yumako-tree most=15
+      at +2m
+      game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone
+      when built line1g
+      game --file ../out/cargo_gleba.lua pad=-84,-278 trip=3
+      game --file ../out/cargo_gleba.lua hub=martin trip=3
+      works1g: paste ../out/gleba.fkp @0,0 ghosts on gleba
+      when built works1g
+      # the nests beside the works: their eggs make the chambers, and hatch if nobody takes them
+      cells1g: paste ../out/gleba_cells.fkp @0,0 ghosts on gleba
+      game --file spider.lua go -100,-300 -100,-338
+      at +5s
+      when arrived kit-spider
+      paste ../out/mines.fkp @-100,-357 ghosts on gleba
+      at +30s
+      paste ../out/mines.fkp @-100,-357 ghosts on gleba
+      at +30s
+      paste ../out/mines.fkp @-100,-357 ghosts on gleba
+      at +1m
+      game --file ../lua/pick.lua gleba -100,-350 item-on-ground
+      at +1m
+      game --file spider.lua go -100,-300 -90,-290
+      at +5s
+      when arrived kit-spider
+      game --file spider.lua trash pentapod-egg
+      when built cells1g
+      game --file ../out/cargo_gleba.lua pad=-84,-278 trip=4
+      game --file ../out/cargo_gleba.lua hub=martin trip=4
+      silo1g: paste ../out/gleba_silo.fkp @0,0 ghosts on gleba
+      when built silo1g
+      game --file ../out/cargo_gleba.lua pad=-84,-278 trip=keep
+      game --file ../out/cargo_gleba.lua hub=martin trip=0
+      game --file ../out/cargo_gleba.lua hub=martin trip=keep as=gleba
+      game --file ../out/cargo_nauvis.lua hub=martin trip=gleba as=home
+      # the far ship: rockets for the big asteroids, made aboard. It takes the spider up from Gleba and calls everywhere on the way
+      when research rocket-turret
+      game --file platform.lua create name=albatross
+      at +30m
+      game --file ../out/albatross_floor.lua surface=platform-3
+      at +3h
+      hull: paste ../out/albatross.fkp @0,0 ghosts on platform-3
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=far as=own
+      when built hull
+      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-3
+      when research planet-discovery-aquilo
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=1 as=west
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=2
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=3 as=lines
+      game --file ../lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded,quiet>7200 fulgora:loaded aquilo:quiet>7200
+      game --file spider.lua trash unrequested=yes
+      at +8h
+      game --file spider.lua trash unrequested=no
+      game --file spider.lua board x=-65 y=-279
+      game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
+      at +10m
+      game --file platform.lua go name=albatross to=fulgora
+      at +1h
+      game --file platform.lua go name=albatross to=aquilo
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=0 as=west
+      at +1h
+      game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=117 rocket-fuel=40
+      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=7 underground-belt=6 fast-inserter=4 inserter=4 storage-chest=4 requester-chest=5
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=1 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=41
+      at +1m
+      game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
+      at +5s
+      game --file spider.lua empty x=-17 y=6 radius=10
+      at +2m
+      game --file spider.lua go -18,-8
+      game --file ../out/aquilo_west_floor.lua
+      at +3m
+      west1a: paste ../out/aquilo_west.fkp @0,0 ghosts on aquilo
+      when built west1a
+      carry rocket-fuel 10 in @-20,-23 --name heating-tower on aquilo
+      carry rocket-fuel 10 in @-20,-19 --name heating-tower on aquilo
+      carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
+      at +15m                            # warm, and it makes its own fuel
+      game --file spider.lua trash unrequested=yes
+      game --file ../out/cargo_aquilo.lua pad=-28,10 trip=2
+      game --file ../out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+      game --file ../out/aquilo_floor.lua
+      game --file ../out/aquilo_lines_floor.lua
+      works1a: paste ../out/aquilo.fkp @0,0 ghosts on aquilo
+      at +30m                            # concrete goes on the platforms when they lie
+      game --file ../out/aquilo_floor.lua
+      game --file ../out/aquilo_lines_floor.lua
+      line1a: paste ../out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      when built works1a and built line1a
+      cells1a: paste ../out/aquilo_cells.fkp @0,0 ghosts on aquilo
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=0 as=lines
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=4
+      game --file ../out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
+      game --file ../out/cargo_aquilo.lua pad=-28,10 trip=4
+      game --file ../out/cargo_nauvis.lua hub=albatross trip=aquilo as=home
+      game --file ../lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      silo1a: paste ../out/aquilo_silo.fkp @0,0 ghosts on aquilo
+      when built silo1a
+      game --file ../out/cargo_aquilo.lua pad=-28,10 trip=keep
+      game --file ../out/cargo_aquilo.lua hub=albatross trip=keep
 ]
-end +4h12m45s
+end +90h

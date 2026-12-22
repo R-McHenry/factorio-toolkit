@@ -408,7 +408,6 @@ e lines/241 transport-belt 107,31 W
 e lines/242 transport-belt 106,31 W
 e lines/243 transport-belt 105,31 W
 e lines/244 transport-belt 104,31 S
-e lines/245 splitter 104,38 S
 e lines/246 underground-belt 104,32 S ug=in
 e lines/247 underground-belt 104,37 S ug=out
 e lines/248 transport-belt 273,-50 W
@@ -670,7 +669,6 @@ e lines/503 transport-belt 90,30 W
 e lines/504 transport-belt 89,30 W
 e lines/505 transport-belt 88,30 S
 e lines/506 transport-belt 88,31 S
-e lines/507 splitter 87,38 S
 e lines/508 underground-belt 88,32 S ug=in
 e lines/509 underground-belt 88,37 S ug=out
 e lines/510 transport-belt 273,-57 W
@@ -955,7 +953,6 @@ e lines/788 transport-belt 77,29 W
 e lines/789 transport-belt 76,29 S
 e lines/790 transport-belt 76,30 S
 e lines/791 transport-belt 76,31 S
-e lines/792 splitter 75,39 S
 e lines/793 transport-belt 273,-64 W
 e lines/794 transport-belt 272,-64 W
 e lines/795 transport-belt 271,-64 W

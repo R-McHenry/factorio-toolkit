@@ -21,7 +21,7 @@ for y, row, x, out in ROWS:
     dive = 32 if x > 63 else 33           # under the ore trunk, and into the column's own ore at a splitter
     L += belts(way) + [f"transport-belt {x},{r} S" for r in range(row + 1, dive)]
     if out:
-        L += [f"splitter {x if x > 100 else x - 1},{out + 1} S"]
+        L += [f"join{out}{x}: splitter {x if x > 100 else x - 1},{out + 1} S"]
     if out == 37:                           # the longer dives are fast ones, pasted with the fourth column
         L += [f"underground-belt {x},{dive} S ug=in", f"underground-belt {x},{out} S ug=out"]
     bad = bad | rect(x, row, x, 39)
@@ -34,5 +34,5 @@ for p in PORTS:
 L += [f"roboport {x},{y}" for x, y in stop] + [f"big-electric-pole {x},{y}" for x, y in poles(way, bad)]
 print("roboports", stop)
 ent("iron2", L)
-d, lay = district("iron2", box=(60, -72, 312, 40), edit=worked_out())
+d, lay = district("iron2", box=(60, -72, 312, 40), edit=worked_out(), later={"iron2_join": ["lines/join"]})
 part("iron2_lines", d, lay, ["lines"])       # its roboports show the ground the field stands on

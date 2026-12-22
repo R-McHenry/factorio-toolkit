@@ -42,7 +42,9 @@ L += ["assembling-machine-2 -70,-96 recipe=iron-stick", "inserter -68,-96 E", "i
       "requester-chest -70,-85 " + ask({"holmium-plate": 150}), "inserter -70,-86 S",
       "inserter -72,-88 E" + under("electromagnetic-plant", 5), "passive-provider-chest -73,-88",
       f"assembling-machine-2 -49,{B - 3} recipe=recycler", f"fast-inserter -49,{B - 1} S",
-      f"inserter -49,{B - 5} S" + under("recycler", 10), f"passive-provider-chest -49,{B - 6}"]
+      f"inserter -49,{B - 5} S" + under("recycler", 10), f"passive-provider-chest -49,{B - 6}",
+      # the first dozen are made of what comes along, for scrap gives nothing before a recycler stands; later the chest fills from the works' own stock
+      f"requester-chest -52,{B - 3} " + ask({"processing-unit": 72, "steel-plate": 240, "iron-gear-wheel": 480, "concrete": 240}), f"inserter -51,{B - 3} W"]
 # circuits and structures for the rocket, into stock; ice for the boilers
 for y, item, n in ((-91, "processing-unit", 300), (-89, "low-density-structure", 150)):
     L += [f"fast-inserter -66,{y} W" + pick(item) + under(item, n), f"passive-provider-chest -65,{y}"]

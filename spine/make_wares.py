@@ -12,6 +12,7 @@ WARES = [("lubricant-barrel", {"barrel": 5}, 10),
          ("firearm-magazine", {"iron-plate": 40}, 600),
          ("piercing-rounds-magazine", {"firearm-magazine": 10, "steel-plate": 5, "copper-plate": 10}, 100),
          ("uranium-rounds-magazine", {"piercing-rounds-magazine": 5, "uranium-238": 5}, 300),
+         ("rocket", {"iron-plate": 20, "explosives": 10}, 400),       # the spider's four launchers full: it goes to the planets armed
          # for the far ship
          ("rocket-turret", {"steel-plate": 40, "iron-gear-wheel": 40, "processing-unit": 8, "carbon-fiber": 40, "rocket-launcher": 8}, 4),
          ("decider-combinator", {"copper-cable": 10, "electronic-circuit": 10}, 2),

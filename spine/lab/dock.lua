@@ -48,6 +48,9 @@ local function yard(s, X, Y, mine)          -- mine(name): how many of an item o
   rcon.print("silo on " .. s.name .. " at " .. silo.position.x .. "," .. silo.position.y .. ", " .. i .. " chests")
 end
 yard(game.surfaces.nauvis, 230, 276, nil)
+local nauvis = game.surfaces.nauvis       -- what the spider is armed with there
+nauvis.find_entities_filtered{name = "roboport", position = {219, 284}, radius = 3}[1].insert{name = "construction-robot", count = 10}
+nauvis.find_entities_filtered{name = "storage-chest", position = {214, 290}, radius = 5}[1].insert{name = "rocket", count = 400}
 for _, p in ipairs(before) do
   local s = game.planets[p].surface or game.planets[p].create_surface()
   f.unlock_space_location(p)
@@ -56,6 +59,7 @@ end
 if #before > 0 then
   local e = game.surfaces.nauvis.find_entities_filtered{type = "spider-vehicle"}[1]
   local p = before[#before]
+  e.get_inventory(defines.inventory.spider_ammo).insert{name = "rocket", count = 400}
   rcon.print("spider to " .. p .. " " .. tostring(e.teleport({SILO[p][1], SILO[p][2] + 12}, game.planets[p].surface)))
 end
 for _, name in ipairs{"swallow", "martin"} do

@@ -28,8 +28,8 @@ KEEP = {
     "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
 }
 # what a freighter itself wants aboard over Nauvis (trip=own): a leg eats 400 to 550 magazines, a round 1500, and a rocket lifts a hundred of them or
-# the plates for 250, made up aboard
-OWN = {"firearm-magazine": 700, "iron-plate": 2000, "repair-pack": 20}
+# the plates for 250, made up aboard (more plates took the slots the last trip's concrete needed)
+OWN = {"firearm-magazine": 700, "iron-plate": 1000, "repair-pack": 20}
 FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable": 200, "uranium-fuel-cell": 20, "speed-module": 8, "repair-pack": 50}
 # the far ship makes its own rounds: what they are made of (trip=far of Aquilo's), and more of it when it arms for the edge
 WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 800, "iron-plate": 1500, "steel-plate": 300, "copper-cable": 600, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
@@ -48,7 +48,7 @@ TRIPS = {
     "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore", "vulcanus_cast"], {}), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], ROBOTS), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba", "gleba_cells"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
+    "gleba": ([(["gleba_yard"], LAND), (["gleba_line"], ROBOTS), (["gleba", "gleba_cells"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
     "aquilo": ([(["aquilo_west"], {**LAND, "rocket-fuel": 100}), (["aquilo", "-aquilo_west"], ROBOTS), (["aquilo_lines", "aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 

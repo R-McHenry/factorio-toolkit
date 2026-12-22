@@ -325,6 +325,8 @@ assembling-machine-2 -49,-84 recipe=recycler
 fast-inserter -49,-82 S
 inserter -49,-86 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"recycler"},"comparator":"<","constant":10}'
 passive-provider-chest -49,-87
+requester-chest -52,-84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":72,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":240,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":480,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":240,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+inserter -51,-84 W
 fast-inserter -66,-91 W use_filters=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":300}'
 passive-provider-chest -65,-91
 fast-inserter -66,-89 W use_filters=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":150}'
