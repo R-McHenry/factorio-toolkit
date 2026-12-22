@@ -28,9 +28,6 @@ yard = ["pad: cargo-landing-pad -84,-278", "silo: rocket-silo -65,-279 recipe=ro
 # the farm towers want spoilage, which only Gleba has: they are made here
 yard += ["assembling-machine-2 -90,-286 recipe=agricultural-tower", "requester-chest -87,-286 " + ask({"steel-plate": 20, "electronic-circuit": 6, "spoilage": 40, "landfill": 2}),
          "inserter -88,-286 E", "inserter -90,-284 N" + under("agricultural-tower", 3), "passive-provider-chest -90,-283"]
-# rockets for the spider's launchers: explosives weigh a twentieth of the rockets they make, and nothing but the empty spider rides
-yard += ["assembling-machine-2 -76,-269 recipe=rocket", "requester-chest -73,-269 " + ask({"iron-plate": 100, "explosives": 50}),
-         "inserter -74,-269 E", "inserter -74,-268 W" + under("rocket", 400), "passive-provider-chest -73,-268"]
 yard += [f"storage-chest -80,{y}" for y in range(-279, -275)]
 yard += [f"solar-panel {x},{y}" for x, y in [(-92, -279), (-92, -276)] + [(x, -272) for x in range(-111, -86, 3)]]
 
@@ -75,7 +72,7 @@ if __name__ == "__main__":
     ent("gleba", works)
     force(research="all")
     works_at = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk"))))
-    district("gleba_yard", box=(-113, -288, -55, -266), planet="gleba", before=[], later={"gleba_silo": ["all/silo"]}, keep=works_at)
+    district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[], later={"gleba_silo": ["all/silo"]}, keep=works_at)
     force(research="all")
     mine = works_at | cells(read_layout(os.path.join(OUT, "gleba_yard.fkp")))
     ground = hard("gleba")

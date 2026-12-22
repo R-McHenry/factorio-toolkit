@@ -16,11 +16,6 @@ requester-chest -87,-286 request_filters='{"sections":[{"filters":[{"comparator"
 inserter -88,-286 E
 inserter -90,-284 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"agricultural-tower"},"comparator":"<","constant":3}'
 passive-provider-chest -90,-283
-assembling-machine-2 -76,-269 recipe=rocket
-requester-chest -73,-269 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"explosives","quality":"normal"}],"index":1}]}'
-inserter -74,-269 E
-inserter -74,-268 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":400}'
-passive-provider-chest -73,-268
 storage-chest -80,-279
 storage-chest -80,-278
 storage-chest -80,-277

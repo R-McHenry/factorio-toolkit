@@ -419,8 +419,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file platform.lua go name=swallow to=gleba
       at +40m
       game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10
-      game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=21 requester-chest=5 inserter=7 assembling-machine-2=2 passive-provider-chest=2
-      game --file spider.lua drop platform=swallow x=-100 y=-286 spiders=0 iron-plate=800 explosives=400
+      game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=22 requester-chest=4 inserter=5 assembling-machine-2=1 passive-provider-chest=1
+      game --file spider.lua drop platform=swallow x=-100 y=-286 spiders=0 rocket=100
       at +1m
       game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=kit-spider
       at +5s
@@ -433,14 +433,14 @@ paste out/plant.fkp @0,0 ghosts
       when built yard1g
       carry logistic-robot 10 in @-70,-285 --name roboport on gleba
       carry construction-robot 10 in @-70,-285 --name roboport on gleba
-      game --file spider.lua trash iron-plate explosives      # for the bench by the silo: it makes the rockets of them
-      game --file lua/launchers.lua rocket                    # 400 into its launchers: it shoots by itself what comes within 36 cells, nests too
+      game --file spider.lua trash rocket                  # it cannot ride armed: the port's robots take them from the store into its launchers,
+      game --file lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
       game --file out/cargo_gleba.lua pad=-84,-278 trip=2
       game --file out/cargo_gleba.lua hub=martin trip=2
       game --file lua/route.lua name=martin nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
       game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
       line1g: paste out/gleba_line.fkp @0,0 ghosts on gleba
-      at +40m
+      at +2m
       # a planet's first techs are the first of each wild thing picked, in this order; the fruit is the first seeds and spoilage
       game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250
       at +5s
@@ -463,12 +463,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/pick.lua gleba -84,-316 yumako-tree      # the yard took the trees round itself, too early to count for the tech; their fruit serves
       at +2m
       game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone
-      game --file spider.lua go -126,-276 -120,-214          # the nests west and east of the works, a minute for each
-      at +90s
-      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 12,-300 12,-326
-      at +2m
-      game --file spider.lua go 12,-300 -20,-262 -60,-275 -76,-284
-      game --file lua/launchers.lua rocket
+      game --file spider.lua go -76,-284
       when built line1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=3
       game --file out/cargo_gleba.lua hub=martin trip=3
@@ -476,6 +471,8 @@ paste out/plant.fkp @0,0 ghosts
       when built works1g
       # the two nests north of the works were left till now: their eggs make the chambers, and hatch if nobody takes them
       cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
+      game --file lua/launchers.lua rocket 75
+      at +4m
       game --file spider.lua go -100,-300 -100,-338
       at +5s
       when arrived kit-spider
@@ -486,6 +483,13 @@ paste out/plant.fkp @0,0 ghosts
       at +5s
       when arrived kit-spider
       game --file spider.lua trash pentapod-egg
+      game --file lua/launchers.lua rocket 75
+      at +4m
+      game --file spider.lua go -126,-276 -120,-214          # then the nests west and east of the works, a minute or two for each
+      at +90s
+      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 12,-300 12,-326
+      at +2m
+      game --file spider.lua go 12,-300 -20,-262 -60,-275 -76,-284
       when built cells1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=4
       game --file out/cargo_gleba.lua hub=martin trip=4
@@ -705,28 +709,6 @@ paste out/plant.fkp @0,0 ghosts
   paste out/mines.fkp @487,-41 ghosts
   at +20s
   decon 478,-50,496,-32
-  at +10s
-  game --file spider.lua go 470,-120 482,-192
-  when arrived kit-spider
-  paste out/mines.fkp @503,-188 ghosts
-  at +20s
-  paste out/mines.fkp @503,-188 ghosts
-  at +20s
-  paste out/mines.fkp @498,-197 ghosts
-  at +20s
-  paste out/mines.fkp @498,-197 ghosts
-  at +20s
-  decon 489,-206,507,-188
-  at +10s
-  game --file spider.lua go 460,-230 460,-256
-  when arrived kit-spider
-  paste out/mines.fkp @477,-258 ghosts
-  at +20s
-  paste out/mines.fkp @477,-258 ghosts
-  at +20s
-  paste out/mines.fkp @477,-258 ghosts
-  at +20s
-  decon 468,-267,486,-249
   at +10s
   game --file spider.lua go 85,104
   game --file spider.lua list

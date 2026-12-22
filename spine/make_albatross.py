@@ -76,8 +76,8 @@ L += ["plate: inserter 4,3 E" + when("iron-plate", "<", 200)]
 # the reactor: a cell in while it is cool, the spent one out
 # between the rows of bays, from the hub by a long hand and a belt
 L += [f"cargo-bay {x},{6 + 4 * i}" for i in range(BAYS) for x in (-2, 4)]
-hand("cells", 0, 5, "N", "uranium-fuel-cell", kind="long-handed-inserter")
-L += [f"transport-belt 0,{y} S" for y in range(7, 8 + D)] + [f"cell: inserter 0,{8 + D} N" + when("signal-T", "<", 600, "virtual")]
+hand("cells", 0, 5, "N", "uranium-fuel-cell", when("uranium-fuel-cell", "<", 3), "long-handed-inserter")       # by what lies on that belt, which would hold eighty
+L += [("way: " if y == 7 else "") + f"transport-belt 0,{y} S" + (" circuit_read_hand_contents=true circuit_contents_read_mode=2" if y == 7 else "") for y in range(7, 8 + D)] + [f"cell: inserter 0,{8 + D} N" + when("signal-T", "<", 600, "virtual")]
 L += [f"inserter 1,{8 + D} S"] + [f"transport-belt 1,{y} N" for y in range(7 + D, 6, -1)] + ["long-handed-inserter 1,5 S"]
 # the fluids' makers, off the ring; the reactor's water comes first, so thruster fluids are made of spare ice only
 L += [f"inserter {x},6 {d}" for x, d in ((-11, "W"), (10, "E"))]

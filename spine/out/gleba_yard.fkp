@@ -2,27 +2,29 @@ fkp 3 gleba_yard
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +power/p0 +power/p7
-w 0 copper +power/p0 +power/p9
-w 0 copper +power/p1 +power/p2
-w 0 copper +power/p1 +power/p10
-w 0 copper +power/p2 +power/p7
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p10
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p2 +power/p11
 w 0 copper +power/p3 +power/p8
 w 0 copper +power/p4 +power/p8
 w 0 copper +power/p5 +power/p7
 w 0 copper +power/p6 +power/p9
+w 0 copper +power/p7 +power/p9
+w 0 copper +power/p7 +power/p11
 w 0 copper +power/p8 +power/p10
-e +power/p0 medium-electric-pole -76,-271 power=0
-e +power/p1 medium-electric-pole -89,-276 power=0
+e +power/p0 medium-electric-pole -89,-276 power=0
+e +power/p1 medium-electric-pole -72,-274 power=0
 e +power/p2 medium-electric-pole -87,-283 power=0
 e +power/p3 medium-electric-pole -98,-270 power=0
 e +power/p4 medium-electric-pole -107,-276 power=0
 e +power/p5 medium-electric-pole -75,-287 power=0
-e +power/p6 medium-electric-pole -60,-276 power=0
-e +power/p7 medium-electric-pole -79,-279 power=0
+e +power/p6 medium-electric-pole -60,-277 power=0
+e +power/p7 medium-electric-pole -71,-282 power=0
 e +power/p8 medium-electric-pole -102,-278 power=0
-e +power/p9 medium-electric-pole -68,-274 power=0
+e +power/p9 medium-electric-pole -64,-284 power=0
 e +power/p10 medium-electric-pole -94,-278 power=0
+e +power/p11 medium-electric-pole -79,-279 power=0
 e all/10 roboport -70,-285
 e all/11 requester-chest -74,-287 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
 e all/12 inserter -73,-287 W
@@ -31,24 +33,19 @@ e all/14 requester-chest -87,-286 request_filters='{"sections":[{"filters":[{"co
 e all/15 inserter -88,-286 E
 e all/16 inserter -90,-284 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"agricultural-tower"},"comparator":"<","constant":3}'
 e all/17 passive-provider-chest -90,-283
-e all/18 assembling-machine-2 -76,-269 recipe=rocket
-e all/19 requester-chest -73,-269 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"explosives","quality":"normal"}],"index":1}]}'
-e all/20 inserter -74,-269 E
-e all/21 inserter -74,-268 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":400}'
-e all/22 passive-provider-chest -73,-268
-e all/23 storage-chest -80,-279
-e all/24 storage-chest -80,-278
-e all/25 storage-chest -80,-277
-e all/26 storage-chest -80,-276
-e all/27 solar-panel -92,-279
-e all/28 solar-panel -92,-276
-e all/29 solar-panel -111,-272
-e all/30 solar-panel -108,-272
-e all/31 solar-panel -105,-272
-e all/32 solar-panel -102,-272
-e all/33 solar-panel -99,-272
-e all/34 solar-panel -96,-272
-e all/35 solar-panel -93,-272
-e all/36 solar-panel -90,-272
-e all/37 solar-panel -87,-272
+e all/18 storage-chest -80,-279
+e all/19 storage-chest -80,-278
+e all/20 storage-chest -80,-277
+e all/21 storage-chest -80,-276
+e all/22 solar-panel -92,-279
+e all/23 solar-panel -92,-276
+e all/24 solar-panel -111,-272
+e all/25 solar-panel -108,-272
+e all/26 solar-panel -105,-272
+e all/27 solar-panel -102,-272
+e all/28 solar-panel -99,-272
+e all/29 solar-panel -96,-272
+e all/30 solar-panel -93,-272
+e all/31 solar-panel -90,-272
+e all/32 solar-panel -87,-272
 e all/pad cargo-landing-pad -84,-278

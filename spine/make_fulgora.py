@@ -72,4 +72,4 @@ if __name__ == "__main__":
     force(research="all")
     works = cells(standing_layout(elaborate(os.path.join(HERE, "fulgora.fk"))))
     district("scrap", box=BOX, planet="fulgora", before=[], keep=works)
-    district("fulgora", box=BOX[:3] + (-68,), planet="fulgora", before=["scrap"])
+    district("fulgora", box=(-77,) + BOX[1:], planet="fulgora", before=["scrap"])

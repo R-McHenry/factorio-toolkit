@@ -111,6 +111,7 @@ w 0 copper hull/l/418 hull/l/422
 w 0 copper hull/l/421 hull/l/423
 w 0 copper hull/l/422 hull/l/424
 w arms/bill red arms/l/d.in arms/l/k
+w fed red hull/l/cells hull/l/way
 w have green =have/p1 hull/l/me1
 w have green =have/p1 hull/l/me2
 w have green =have/p2 hull/l/mw1
@@ -461,7 +462,6 @@ e hull/l/309 cargo-bay -2,22
 e hull/l/310 cargo-bay 4,22
 e hull/l/311 cargo-bay -2,26
 e hull/l/312 cargo-bay 4,26
-e hull/l/314 transport-belt 0,7 S
 e hull/l/315 transport-belt 0,8 S
 e hull/l/316 transport-belt 0,9 S
 e hull/l/317 transport-belt 0,10 S
@@ -568,7 +568,7 @@ e hull/l/423 medium-electric-pole -11,24
 e hull/l/424 medium-electric-pole 10,24
 e hull/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e hull/l/cell inserter 0,28 circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}' circuit_enabled=true
-e hull/l/cells long-handed-inserter 0,5 filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' use_filters=true
+e hull/l/cells long-handed-inserter 0,5 circuit_condition='{"first_signal":{"type":"item","name":"uranium-fuel-cell"},"comparator":"<","constant":3}' circuit_enabled=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' use_filters=true
 e hull/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":500}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e hull/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e hull/l/fu inserter 10,31 E circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}' circuit_enabled=true
@@ -590,6 +590,7 @@ e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"ite
 e hull/l/rocketm assembling-machine-3 -7,-3 recipe=rocket items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e hull/l/src1 bulk-inserter 4,-1 W circuit_set_filters=true use_filters=true
 e hull/l/src2 bulk-inserter 4,0 W circuit_set_filters=true use_filters=true
+e hull/l/way transport-belt 0,7 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e ice/l/1 crusher 3,-7 recipe=oxide-asteroid-crushing
 e ice/l/3 inserter 3,-5
 e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true

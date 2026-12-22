@@ -32,7 +32,7 @@ local function yard(s, X, Y, mine)          -- mine(name): how many of an item o
     if name:find("%-own$") then trip = name == FIRST .. "-own" and {["firearm-magazine"] = 6000, ["iron-plate"] = 9000, ["repair-pack"] = 100} or {} end
     local any = false
     for item, n in pairs(trip) do if FROM[item] == mine then
-      n, any = 2 * n, true                     -- the ship fetches a trip once more while the last of it is being built
+      n, any = (mine and 4 or 2) * n, true     -- the ship fetches a trip once more while the last of it is being built; a planet goes on making its own
       while n > 0 do
         n = n - chest().insert{name = item, count = n}
         if n > 0 then i = i + 1 end

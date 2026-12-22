@@ -32,6 +32,8 @@ module Hull box (-18, -18) (17, 55) {
   port mw1_: wire mw1.circuit
   port mw2_: wire mw2.circuit
   port cell_: wire cell.circuit
+  port cells_: wire cells.circuit
+  port way_: wire way.circuit
 }
 # Ammunition rides the inner lane, what the fluids are made of the outer one, so neither waits for a gap in the other. A lap takes 40 s:
 # the fuel's makers at its end want 100 carbon under way, the bow in the thick of it four rockets a second.
@@ -93,3 +95,4 @@ wire have green: hull.ring -> arms.have, stuff.have, hull.me1_, hull.me2_, hull.
 wire short green: arms.short -> hull.src1_
 wire short2 green: stuff.short -> hull.src2_
 wire heat red: r.temp -> hull.cell_
+wire fed red: hull.way_ -> hull.cells_

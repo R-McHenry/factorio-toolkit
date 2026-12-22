@@ -27,7 +27,7 @@ lyte2 = EMPlant<recipe=electrolyte, mods=$three> @(-56, -77)
 pack1 = EMPlant<recipe=electromagnetic-science-pack, mods=$three> @(-48, -77)
 pack2 = EMPlant<recipe=electromagnetic-science-pack, mods=$three> @(-40, -77)
 fuel = Wet<recipe=rocket-fuel> @(-33, -78, rot 1)
-ocean = FluidPump<fluid=heavy-oil> @(-46, -68, rot 2)
+ocean = FluidPump<fluid=heavy-oil> @(-72, -86, rot 3)      # the shore free of cliffs
 
 net heavy: ocean.out -> lyte1.in1, lyte2.in1, crack.in2
 net water: ice.out1 -> hol1.in1, hol2.in1, crack.in1

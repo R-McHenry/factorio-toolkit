@@ -311,8 +311,8 @@ cargo-bay -2,22
 cargo-bay 4,22
 cargo-bay -2,26
 cargo-bay 4,26
-cells: long-handed-inserter 0,5 N use_filters=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]'
-transport-belt 0,7 S
+cells: long-handed-inserter 0,5 N use_filters=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"uranium-fuel-cell"},"comparator":"<","constant":3}'
+way: transport-belt 0,7 S circuit_read_hand_contents=true circuit_contents_read_mode=2
 transport-belt 0,8 S
 transport-belt 0,9 S
 transport-belt 0,10 S
