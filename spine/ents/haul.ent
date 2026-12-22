@@ -46,6 +46,7 @@ transport-belt 32,16 N
 transport-belt 32,15 N
 transport-belt 32,14 N
 fast-inserter 31,14 E
-storage-chest 30,14
+# nothing but plates is sent here later: no port reaches these two once the bank's has moved
+storage-chest 30,14 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":0}]}]}'
 fast-inserter 31,15 E
-storage-chest 30,15
+storage-chest 30,15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":0}]}]}'

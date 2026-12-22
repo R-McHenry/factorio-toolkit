@@ -3,10 +3,11 @@ out/albatross.fkp flies with rockets; out/albatross_rail.fkp adds the railguns o
 from base import *
 from make_lantern import aim, ent, ship
 
+# hands, belts, bays and poles; what the hands serve stands in albatross.fk
 L, RAIL = [], []
+
 # a rocket (two plates and an explosive) kills a medium asteroid that eats ten plates' worth of bullets, and a launch lifts 500
 # explosives: rockets take the big and the medium, far out, and bullets what comes through
-GUN, BIG = aim("medium", "small"), aim("big", "medium")
 BAYS = 6                                   # rows of two cargo bays, 40 slots each, between the hub and the reactor
 D = 4 * (BAYS - 1)                         # so far everything behind them stands further aft (albatross.fk has it in its numbers)
 TOP, FOOT, W, E = -11, 29 + D, -12, 11     # the ring's rows and columns
@@ -31,16 +32,13 @@ L += [("read: " if (x, y) == READ else "") + f"fast-transport-belt {x},{y} {d}" 
 L += [f"fast-transport-belt {x},-1 E" for x in range(5, E)] + [f"fast-transport-belt {x},0 E" for x in range(5, E - 1)] + [f"bulk-inserter {E - 1},0 W"]      # a belt from inside loads the inner lane, a hand the outer
 L += [f"src{i}: bulk-inserter 4,{y} W use_filters=true circuit_set_filters=true" for i, y in ((1, -1), (2, 0))]
 # the bow, from the west: guns, railguns' places, collectors; the chunks' row runs under it and overboard
-for x in (-7, 1, 9):
-    L += [f"asteroid-collector {x},-14 N", f"long-handed-inserter {x},-12 N"]
-for x in (-12, -4, 4, 12):
-    L += [f"gun-turret {x},-13" + GUN, f"inserter {min(x, E)},-12 S"]
-for x in (-10, -2, 6):
-    RAIL += [f"rail{x}: railgun-turret {x},-15 N" + aim("huge"), f"railhand{x}: inserter {x},-12 S"]
+L += [f"long-handed-inserter {x},-12 N" for x in (1, 4, 9)]       # the collectors', upstream of the crushers: what falls on the row behind them is lost
+L += [f"inserter {x},-12 S" for x in (-12, -7, -6, E)]            # the guns'
+for x in (-10, -3, 6):
+    RAIL.append(f"railhand{x}: inserter {x},-12 S")
 # a railgun turns 36 degrees either way: what drifts in from the side is the flanks' to stop. One huge asteroid takes the hub at a blow
 for y in (-3, 35 + D // 12 * 3):
-    RAIL += [f"railw{y}: railgun-turret -16,{y} W" + aim("huge"), f"railhandw{y}: inserter -13,{y} E",
-             f"raile{y}: railgun-turret 15,{y} E" + aim("huge"), f"railhande{y}: inserter 12,{y} W"]
+    RAIL += [f"railhandw{y}: inserter -13,{y} E", f"railhande{y}: inserter 12,{y} W"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
 # the hub has 59 slots, a bay 20 more, and a full hub stops everything. It leaves for the edge with its ammunition made:
@@ -52,20 +50,19 @@ L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # behind it, over the chunks' row
-L += ["rocket-turret -7,-7" + BIG, "long-handed-inserter -7,-9 N", "gun-turret -9,-7" + GUN, "long-handed-inserter -9,-9 N",
-      "rocket-turret 7,-7" + BIG, "long-handed-inserter 7,-9 N", "gun-turret 10,-7" + GUN, "long-handed-inserter 9,-9 N"]
+L += [f"long-handed-inserter {x},-9 N" for x in (-9, -7, 7, 9)]
 # the sides and the stern
-L += ["rocket-turret -15,-6" + BIG, "inserter -13,-6 E", "rocket-turret 14,-6" + BIG, "inserter 12,-6 W"]        # none astern: they only shoot at what has passed
+L += ["inserter -13,-6 E", "inserter 12,-6 W"]        # none astern: they only shoot at what has passed
 for y in (1, 16, 31, 31 + D // 2, FOOT - 1):
-    L += [f"gun-turret -14,{y}" + GUN, f"inserter -13,{y} E", f"gun-turret 14,{y}" + GUN, f"inserter 12,{y} W"]
+    L += [f"inserter -13,{y} E", f"inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.
 # A medium asteroid takes 27 plain bullets, so a leg burns half a magazine a second: two plates, more than the hub's furnace makes
 for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
     for n, c in ((1, 8), (2, 23)):
-        L += [f"electric-furnace {x},{y}" for y in (c - 4, c + 4)] + [f"inserter {hx},{y} {a}" for y in (c - 4, c + 4)]
+        L += [f"inserter {hx},{y} {a}" for y in (c - 4, c + 4)]
         L += [f"inserter {x},{c - 2} N", f"inserter {x},{c + 2} S", f"assembling-machine-2 {x},{c} recipe=firearm-magazine",
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
-L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
+L += [f"inserter -9,{30 + D} N", f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
 for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 4500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 600), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 2000)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
@@ -89,9 +86,12 @@ L += [f"medium-electric-pole {x},{y}" for x, y in ((-11, -12), (-5, -12), (0, -1
 L += [f"medium-electric-pole {x},{y + D}" for x, y in ((-13, 30), (12, 30), (-3, 15), (3, 15), (3, 19), (-7, 19), (-11, 14), (10, 14), (-11, 25), (10, 25), (0, 24), (-7, 30), (7, 30))]
 L += [f"medium-electric-pole {x},{y}" for y in range(12, 8 + D, 6) for x in (-6, 6, -11, 10)]      # past the bays
 ent("albatross", L + RAIL)
+ent("gun", ["m: gun-turret 0,0 N" + aim("medium", "small")])
+ent("rocketgun", ["m: rocket-turret 0,0 N" + aim("big", "medium")])
+ent("railgun", ["m: railgun-turret 0,0 N" + aim("huge")])
 
 if __name__ == "__main__":
-    ship("albatross", box=(-18, -18, 17, 35 + D), keep=rect(12, -18, 17, 35 + D) | rect(-18, -18, -13, 35 + D) | rect(-18, -18, 17, -5) | rect(-18, 35 + D, 17, 35 + D), later={"albatross_rail": [f"hull/l/rail{c}" for c in "mhwe-6"]})
+    ship("albatross", box=(-18, -18, 17, 35 + D), keep=rect(12, -18, 17, 35 + D) | rect(-18, -18, -13, 35 + D) | rect(-18, -18, 17, -5) | rect(-18, 35 + D, 17, 35 + D), later={"albatross_rail": ["hull/l/railm", "hull/l/railh", "rail"]})
     # for the edge its hands fill the hold and it cruises at half the speed, so half as many huge ones come at a time (flown at 35 the bow
     # was broken at 97 of 100): the same three pieces under other limits, pasted over them
     lay = read_layout(os.path.join(OUT, "albatross.fkp"))

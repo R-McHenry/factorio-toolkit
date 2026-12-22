@@ -258,6 +258,7 @@ paste out/plant.fkp @0,0 ghosts
     ]
     [ # the second mall, and lasting power before the kit's fuel runs out: the road east, the uranium and the reactors by the lake
       when robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
+      decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
       paste out/spine_a6.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
@@ -614,7 +615,7 @@ paste out/plant.fkp @0,0 ghosts
       at +30s
       game --file spider.lua empty x=-17 y=6 radius=10
       at +2m
-      game --file spider.lua go -18,-10
+      game --file spider.lua go -18,-2          # reaches both the pad's far side and the port
       game --file out/aquilo_west_floor.lua
       at +3m
       pad1a: paste out/aquilo_pad.fkp @0,0 ghosts on aquilo

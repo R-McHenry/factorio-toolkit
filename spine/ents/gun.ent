@@ -1,0 +1,2 @@
+# written by make_lantern.py
+m: gun-turret 0,0 N ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'

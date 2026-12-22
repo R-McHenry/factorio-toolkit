@@ -3,7 +3,7 @@
 # kinds of ammunition, and ice, ore and carbon for the fluids. Two hands top it up with whatever it is short of (`arms`, `stuff`).
 # Rockets and railgun rounds are made aboard: a launch lifts 500 explosives but 25 rockets. Power is one reactor.
 import Crush from "lantern.fk"
-import Thrust from "swallow.fk"
+import Thrust, Collector, Low from "swallow.fk"
 import ChemPlant from "machines.fk"
 import Reactor, HeatExchanger, SteamTurbine, Tank, Pump from "power.fk"
 
@@ -46,7 +46,63 @@ module Want<bill> box (0, -1) (1, 0) {
   port have: wire d.in
   port short: wire d.out
 }
+module Gun box (-1, -1) (0, 0) {
+  l = Literal<file="ents/gun.ent"> @(0, 0)
+  port ammo: in firearm-magazine @cells box (-1, -1) (0, 0)
+}
+module Rocket box (-1, -1) (1, 1) {
+  l = Literal<file="ents/rocketgun.ent"> @(0, 0)
+  port ammo: in rocket @cells box (-1, -1) (1, 1)
+}
+module Rail box (-1, -2) (1, 2) {
+  l = Literal<file="ents/railgun.ent"> @(0, 0)
+  port ammo: in railgun-ammo @cells box (-1, -2) (1, 2)
+}
+module Kiln box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=electric-furnace> @(0, 0)
+  port ore: in iron-ore @cells box (-1, -1) (1, 1)
+}
 hull = Hull @(0, 0)
+c1 = Low @(0, -14)
+c2 = Collector @(3, -14)
+c3 = Collector @(9, -14)
+gun1 = Gun @(-12, -13)
+gun2 = Gun @(-7, -13)
+gun3 = Gun @(-5, -13)
+gun4 = Gun @(12, -13)
+rail1 = Rail @(-10, -15)
+rail2 = Rail @(-3, -15)
+rail3 = Rail @(6, -15)
+rail4 = Rail @(-16, -3, rot 3)
+rail5 = Rail @(15, -3, rot 1)
+rail6 = Rail @(-16, 38, rot 3)
+rail7 = Rail @(15, 38, rot 1)
+tube1 = Rocket @(-7, -7)
+gun5 = Gun @(-9, -7)
+tube2 = Rocket @(7, -7)
+gun6 = Gun @(10, -7)
+tube3 = Rocket @(-15, -6)
+tube4 = Rocket @(14, -6)
+gun7 = Gun @(-14, 1)
+gun8 = Gun @(14, 1)
+gun9 = Gun @(-14, 16)
+gun10 = Gun @(14, 16)
+gun11 = Gun @(-14, 31)
+gun12 = Gun @(14, 31)
+gun13 = Gun @(-14, 41)
+gun14 = Gun @(14, 41)
+gun15 = Gun @(-14, 48)
+gun16 = Gun @(14, 48)
+kiln1 = Kiln @(14, 4)
+kiln2 = Kiln @(14, 12)
+kiln3 = Kiln @(14, 19)
+kiln4 = Kiln @(14, 27)
+kiln5 = Kiln @(-15, 4)
+kiln6 = Kiln @(-15, 12)
+kiln7 = Kiln @(-15, 19)
+kiln8 = Kiln @(-15, 27)
+gun17 = Gun @(-8, 52)
+gun18 = Gun @(9, 52)
 arms = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 80}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 140}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 14}]> @(9, 2)
 stuff = Want<bill=[{index: 1, type: item, name: ice, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: iron-ore, quality: normal, comparator: "=", count: 80}, {index: 3, type: item, name: carbon, quality: normal, comparator: "=", count: 100}]> @(9, 4)
 metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=500> @(-3, 0)
@@ -83,6 +139,14 @@ sw1 = SteamTurbine @(-5, 36)
 sw2 = SteamTurbine @(-5, 41)
 se1 = SteamTurbine @(5, 36)
 se2 = SteamTurbine @(5, 41)
+port rounds: in firearm-magazine, rocket, railgun-ammo @(5, -1, w)         # two hands from the hub, each told by `arms` or `stuff` what is short
+port loose: in ice, iron-ore, carbon @(5, 0, w)
+net ring limited "the hands from the hub stop at what `arms` and `stuff` want on it": rounds, loose -> gun1.ammo, gun2.ammo, gun3.ammo, gun4.ammo, gun5.ammo, gun6.ammo, gun7.ammo, gun8.ammo, gun9.ammo, gun10.ammo, gun11.ammo, gun12.ammo, gun13.ammo, gun14.ammo, gun15.ammo, gun16.ammo, gun17.ammo, gun18.ammo, tube1.ammo, tube2.ammo, tube3.ammo, tube4.ammo, rail1.ammo, rail2.ammo, rail3.ammo, rail4.ammo, rail5.ammo, rail6.ammo, rail7.ammo, kiln1.ore, kiln2.ore, kiln3.ore, kiln4.ore, kiln5.ore, kiln6.ore, kiln7.ore, kiln8.ore, w1.feed, w2.feed, oxid.feed, oxid2.feed, fuel.feed, fuel2.feed
+port cell: in uranium-fuel-cell @(0, 7, n)          # one belt down between the bays for cells, one back up for the spent
+port spent: out depleted-uranium-fuel-cell @(1, 7, n)
+net cells: cell -> r.fuel
+net spents: r.spent -> spent
+net chunks limited "what no crusher takes goes overboard at the row's end": c1.out, c2.out, c3.out -> metal.feed, coal.feed, ice.feed
 net water: w1.out1, w1.out2, w2.out1, w2.out2 -> oxid.in1, fuel.in2, oxid2.in1, fuel2.in2, xw.water, xe.water
 net stw: xw.steam -> sw1.steam, sw2.steam
 net ste: xe.steam -> se1.steam, se2.steam
