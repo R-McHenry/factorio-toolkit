@@ -135,7 +135,8 @@ paste out/plant.fkp @0,0 ghosts
   west4: decon 2,8,4,9
   when built west1 and built west2 and built west3 and built west4
   decon 24,-12,24,-12                    # the store of wooden poles, which no port's logistic area holds from here on
-  decon 30,6,30,6                        # three of the starter's provider chests: the ore tap, the concrete and the oil works want them
+  decon 30,6,30,6                        # four of the starter's provider chests: the ore tap, the concrete and the oil works want them
+  decon 18,23,18,23
   decon 30,23,30,23
   decon 24,17,24,17
   decon 6,6,9,9
@@ -561,20 +562,16 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
       game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded,quiet>7200 fulgora:loaded aquilo:quiet>7200
-      at +8h
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded,spidertron>0 fulgora:loaded aquilo:quiet>7200      # there and back takes 2200 rockets each way, and it waits for the spider
+      at +10h
       game --file lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes
       at +5m
       game --file spider.lua trash unrequested=no
       game --file spider.lua board x=-65 y=-279
       game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
-      at +10m
-      game --file platform.lua go name=albatross to=fulgora
-      at +1h
-      game --file platform.lua go name=albatross to=aquilo
+      at +2h                             # two legs of ten minutes and what Fulgora loads; over Aquilo it waits till nobody has touched its hold for two hours
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
-      at +1h
       game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=117 rocket-fuel=40
       game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=7 underground-belt=6 fast-inserter=4 inserter=4 storage-chest=4 requester-chest=5
       game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=1 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
@@ -610,7 +607,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file out/cargo_nauvis.lua hub=albatross trip=aquilo as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
       silo1a: paste out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built silo1a
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
@@ -634,7 +631,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_labs.fkp @0,0 ghosts
       when built lake and have beacon >= 18 and have speed-module >= 36
       paste out/beacons.fkp @0,0 ghosts
-      when have speed-module >= 3
+      when have speed-module >= 6
       paste out/mods_oil.fkp @0,0 ghosts
       when have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
       paste out/mods_blues.fkp @0,0 ghosts

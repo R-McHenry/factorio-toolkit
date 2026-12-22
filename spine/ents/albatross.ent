@@ -288,7 +288,7 @@ inserter -9,50 N
 gun-turret 9,52 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 9,50 N
 rocketm: assembling-machine-3 -7,-3 recipe=rocket
-rocket: inserter -5,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":2000}'
+rocket: inserter -5,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":4500}'
 inserter -5,-2 W
 railm: assembling-machine-3 -7,2 recipe=railgun-ammo
 rail: inserter -5,1 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":600}'
