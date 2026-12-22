@@ -94,8 +94,8 @@ paste out/plant.fkp @0,0 ghosts
     [ # stone, brick and steel down the east side, then the mall's other half
       paste out/stoneworks.fkp @0,0 ghosts
       paste out/spine_b0.fkp @0,0 ghosts
-      b1: paste out/spine_b1.fkp @0,0 ghosts
-      when built b1 and built east
+      paste out/spine_b1.fkp @0,0 ghosts
+      when built east                    # steel's poles bring the moved roboport its power, and it builds the rest
       steel: paste out/steel.fkp @0,0 ghosts
       whole: paste out/mall.fkp @0,0 ghosts
     ]
@@ -215,10 +215,93 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua trash wood unrequested=yes
   game --file spider.lua go 38,46
   game --file spider.lua requests construction-robot=10 # thrown out with the wood
+  at 30m
+  game --file spider.lua go 30,110      # parked where nothing is built and no decon sweeps it up
+]
+[ # the spider clears the nests before the cloud finds them: rounds of 21 mines, set by its robots all at once
+  when research land-mine and have land-mine >= 100
+  game --file spider.lua go 85,104
+  when arrived kit-spider
+  game --file spider.lua requests land-mine=200 construction-robot=20 repair-pack=20
+  at +6m                                # north
+  game --file spider.lua go 87,-200 87,-234
+  when arrived kit-spider
+  paste out/mines.fkp @87,-251 ghosts
+  at +20s
+  paste out/mines.fkp @87,-251 ghosts
+  at +20s
+  paste out/mines.fkp @87,-251 ghosts
+  at +20s
+  game --file spider.lua go 70,-262 91,-278
+  when arrived kit-spider
+  paste out/mines.fkp @91,-296 ghosts
+  at +20s
+  paste out/mines.fkp @91,-296 ghosts
+  at +20s
+  paste out/mines.fkp @91,-296 ghosts
+  at +20s
+  game --file spider.lua go 150,-240 224,-244
+  when arrived kit-spider
+  paste out/mines.fkp @224,-262 ghosts
+  at +20s
+  paste out/mines.fkp @224,-262 ghosts
+  at +20s
+  paste out/mines.fkp @224,-262 ghosts
+  at +20s
+  game --file spider.lua go 85,104
+  when arrived kit-spider
+  at +6m                                # west
+  game --file spider.lua go -130,-20 -224,-150
+  when arrived kit-spider
+  paste out/mines.fkp @-240,-150 ghosts
+  at +20s
+  paste out/mines.fkp @-240,-150 ghosts
+  at +20s
+  paste out/mines.fkp @-240,-150 ghosts
+  at +20s
+  game --file spider.lua go -300,-60 -339,-17
+  when arrived kit-spider
+  paste out/mines.fkp @-357,-17 ghosts
+  at +20s
+  paste out/mines.fkp @-357,-17 ghosts
+  at +20s
+  paste out/mines.fkp @-357,-17 ghosts
+  at +20s
+  game --file spider.lua go 85,104
+  when arrived kit-spider
+  at +6m                                # east
+  game --file spider.lua go 300,-20 469,-41
+  when arrived kit-spider
+  paste out/mines.fkp @487,-41 ghosts
+  at +20s
+  paste out/mines.fkp @487,-41 ghosts
+  at +20s
+  paste out/mines.fkp @487,-41 ghosts
+  at +20s
+  game --file spider.lua go 470,-120 482,-192
+  when arrived kit-spider
+  paste out/mines.fkp @503,-188 ghosts
+  at +20s
+  paste out/mines.fkp @503,-188 ghosts
+  at +20s
+  paste out/mines.fkp @498,-197 ghosts
+  at +20s
+  paste out/mines.fkp @498,-197 ghosts
+  at +20s
+  game --file spider.lua go 460,-230 460,-256
+  when arrived kit-spider
+  paste out/mines.fkp @477,-258 ghosts
+  at +20s
+  paste out/mines.fkp @477,-258 ghosts
+  at +20s
+  paste out/mines.fkp @477,-258 ghosts
+  at +20s
+  game --file spider.lua go 85,104
+  game --file spider.lua list
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics land-mine processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 uranium-mining nuclear-power rocket-fuel rocket-silo
+on later repeat 1m when alert no-research and built blue do research land-mine advanced-oil-processing lubricant electric-engine robotics construction-robotics processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 uranium-mining nuclear-power rocket-fuel rocket-silo
 end 480m

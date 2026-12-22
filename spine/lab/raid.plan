@@ -1,0 +1,71 @@
+[ at +1s
+  # north
+  game --file spider.lua go 87,-200 87,-234
+  when arrived kit-spider
+  paste ../out/mines.fkp @87,-251 ghosts
+  at +20s
+  paste ../out/mines.fkp @87,-251 ghosts
+  at +20s
+  paste ../out/mines.fkp @87,-251 ghosts
+  at +20s
+  game --file spider.lua go 70,-262 91,-278
+  when arrived kit-spider
+  paste ../out/mines.fkp @91,-296 ghosts
+  at +20s
+  paste ../out/mines.fkp @91,-296 ghosts
+  at +20s
+  paste ../out/mines.fkp @91,-296 ghosts
+  at +20s
+  game --file spider.lua go 150,-240 224,-244
+  when arrived kit-spider
+  paste ../out/mines.fkp @224,-262 ghosts
+  at +20s
+  paste ../out/mines.fkp @224,-262 ghosts
+  at +20s
+  paste ../out/mines.fkp @224,-262 ghosts
+  at +20s
+  # west
+  game --file spider.lua go -130,-20 -224,-150
+  when arrived kit-spider
+  paste ../out/mines.fkp @-240,-150 ghosts
+  at +20s
+  paste ../out/mines.fkp @-240,-150 ghosts
+  at +20s
+  paste ../out/mines.fkp @-240,-150 ghosts
+  at +20s
+  game --file spider.lua go -300,-60 -339,-17
+  when arrived kit-spider
+  paste ../out/mines.fkp @-357,-17 ghosts
+  at +20s
+  paste ../out/mines.fkp @-357,-17 ghosts
+  at +20s
+  paste ../out/mines.fkp @-357,-17 ghosts
+  at +20s
+  # east
+  game --file spider.lua go 300,-20 469,-41
+  when arrived kit-spider
+  paste ../out/mines.fkp @487,-41 ghosts
+  at +20s
+  paste ../out/mines.fkp @487,-41 ghosts
+  at +20s
+  paste ../out/mines.fkp @487,-41 ghosts
+  at +20s
+  game --file spider.lua go 470,-120 482,-192
+  when arrived kit-spider
+  paste ../out/mines.fkp @500,-192 ghosts
+  at +20s
+  paste ../out/mines.fkp @500,-192 ghosts
+  at +20s
+  paste ../out/mines.fkp @500,-192 ghosts
+  at +20s
+  game --file spider.lua go 460,-230 460,-256
+  when arrived kit-spider
+  paste ../out/mines.fkp @477,-258 ghosts
+  at +20s
+  paste ../out/mines.fkp @477,-258 ghosts
+  at +20s
+  paste ../out/mines.fkp @477,-258 ghosts
+  at +20s
+  game --file spider.lua go 85,104
+]
+end +25m

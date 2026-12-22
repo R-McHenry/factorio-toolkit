@@ -1,0 +1,2 @@
+# One round of mines round a point: pasted on a nest, its robots set them all at once and what comes at them dies.
+round = Literal<file="ents/mines.ent"> @(0, 0)

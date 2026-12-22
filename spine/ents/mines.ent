@@ -1,0 +1,22 @@
+# written by make_lantern.py
+land-mine -4,-8
+land-mine 0,-8
+land-mine 4,-8
+land-mine -8,-4
+land-mine -4,-4
+land-mine 0,-4
+land-mine 4,-4
+land-mine 8,-4
+land-mine -8,0
+land-mine -4,0
+land-mine 0,0
+land-mine 4,0
+land-mine 8,0
+land-mine -8,4
+land-mine -4,4
+land-mine 0,4
+land-mine 4,4
+land-mine 8,4
+land-mine -4,8
+land-mine 0,8
+land-mine 4,8

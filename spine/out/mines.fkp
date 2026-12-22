@@ -1,0 +1,23 @@
+fkp 3 mines
+inst round literal origin 0,0 rot 0
+e round/1 land-mine -4,-8
+e round/2 land-mine 0,-8
+e round/3 land-mine 4,-8
+e round/4 land-mine -8,-4
+e round/5 land-mine -4,-4
+e round/6 land-mine 0,-4
+e round/7 land-mine 4,-4
+e round/8 land-mine 8,-4
+e round/9 land-mine -8,0
+e round/10 land-mine -4,0
+e round/11 land-mine 0,0
+e round/12 land-mine 4,0
+e round/13 land-mine 8,0
+e round/14 land-mine -8,4
+e round/15 land-mine -4,4
+e round/16 land-mine 0,4
+e round/17 land-mine 4,4
+e round/18 land-mine 8,4
+e round/19 land-mine -4,8
+e round/20 land-mine 0,8
+e round/21 land-mine 4,8

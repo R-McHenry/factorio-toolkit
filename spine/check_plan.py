@@ -10,6 +10,9 @@ taken = {}                       # (name, origin) a decon has taken -> its direc
 lost = set()                     # poles already reported as joined to nothing
 
 
+dim = set()          # roboports told of already
+
+
 def dark():
     """The poles that no copper path joins to the plant's."""
     poles = {stand[c][1] for c in stand if stand[c][0] in REACHES}
@@ -75,9 +78,17 @@ def take(x0, y0, x1, y1):
 put("kit.fkp")
 for line in open(os.path.join(HERE, "spine.plan")):
     line = line.split("#")[0]
+    if " on platform-" in line:
+        continue
     if re.match(r"\s*(when|at|on|\]|\))", line) and dark() - lost:
         print(f"before `{line.strip()[:60]}`: no power at the poles {sorted(dark() - lost)[:8]} ({len(dark() - lost)})")
         lost |= dark()
-    for m in re.finditer(r"paste out/(\S+\.fkp)|decon (-?\d+),(-?\d+),(-?\d+),(-?\d+)", line):
+        for (x, y) in sorted({v[1] for v in stand.values() if v[0] == "roboport"}):
+            near = [(p, REACHES[n]) for n, p in {v[:2] for v in stand.values()} if n in REACHES]
+            fed = [p for p, r in near if abs(p[0] - x) <= 6 and abs(p[1] - y) <= 6]
+            if fed and all(p in lost for p in fed) and (x, y) not in dim:
+                dim.add((x, y))
+                print(f"before `{line.strip()[:60]}`: ROBOPORT WITH NO POWER at {(x, y)}")
+    for m in re.finditer(r"paste out/(\S+\.fkp) @0,0|decon (-?\d+),(-?\d+),(-?\d+),(-?\d+)", line):
         put(m[1]) if m[1] else take(*map(int, m.groups()[1:]))
 print(len(at), "entities at the end")
