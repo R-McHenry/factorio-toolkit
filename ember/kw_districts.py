@@ -20,7 +20,7 @@ ZONES={
     'eastIron': 'entry spur east1 east2 east3 oreReach eastOre oreline balanced',
     'service': 'minePort steelPort shore halfway wellPorts bluePort',
     'copper': 'n1 n2 n3 northpit',
-    'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge plastic',
+    'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus bayPower blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
     'bulk': 'backhaul localSteel extraCu extraCopperMill moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
@@ -217,7 +217,7 @@ LATER = [
     ('Robots and batteries', 'done bluePort and stands roboport >= 14 and ghosts assembling-machine-2 <= 38',
      'plantCampus goldSupply'),
     ('Circuit banks', 'done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100',
-     'westBoards eastBoards resinEast redWorks launchSpine'),
+     'bayPower westBoards eastBoards resinEast redWorks launchSpine'),
     ('Red circuit expansion', 'done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36',
      'extraRed'),
     ('Boiler field', 'done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160', 'steamWater boilerFuel steamOne steamTwo'),
@@ -470,6 +470,7 @@ def check_releases(compiled):
     for tag in ('plantCampus','goldSupply','redWorks','extraRed'):
         assert not re.search(r'\bresearch |\b(?:blueBay|plantAdvanced|gold|structures|plantMall)\b',late[tag]),tag
         assert ready[tag] <= starting | {'advanced-material-processing'},tag
+    assert late['bayPower']==late['redWorks'] and 'blueBay' not in late['bayPower']
     assert late['goldSupply']==late['plantCampus']
     assert all('done '+tag in late['blueBay'] for tag in ('plantCampus','redWorks'))
     assert 'research processing-unit' in late['processors'] and 'research utility-science-pack' in late['gold']

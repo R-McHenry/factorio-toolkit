@@ -264,12 +264,14 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Circuit banks
 [
   when done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100
+  bayPower: paste kw_bay_power.fkp @0,0 ghosts strict
   westBoards: paste sb_bank.fkp @0,0 ghosts strict
   eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
   resinEast: paste kw_alloy_resin.fkp @0,0 ghosts strict
   redWorks: paste sb_redworks.fkp @0,0 ghosts strict
   launchSpine: paste sb_launch.fkp @0,0 ghosts strict
   wire @246,71 small-electric-pole @246,65 small-electric-pole copper
+  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
   wire @232,71 small-electric-pole @238,67 small-electric-pole copper
   wire @238,67 small-electric-pole @244,67 small-electric-pole copper
   wire @244,67 small-electric-pole @246,71 small-electric-pole copper
@@ -298,7 +300,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Chemical science and labs
 [
   when done plantOil and done westResearch and done plantCampus and done redWorks and ghosts assembling-machine-2 <= 32
-  blueBay: paste sb_science.fkp @0,0 ghosts strict
+  blueBay: paste kw_bay_science.fkp @0,0 ghosts strict
   labLine: paste kw_supply_labline.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
   wire @12,38 medium-electric-pole @12,41 small-electric-pole copper
@@ -561,7 +563,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @162,67 small-electric-pole @161,70 small-electric-pole copper
 ]
 [
-  when done plantIndustry and done blueBay
+  when done plantIndustry and done bayPower
   wire @212,67 small-electric-pole @216,69 small-electric-pole copper
 ]
 [
@@ -590,10 +592,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @175,21 small-electric-pole @179,25 small-electric-pole copper
 ]
 [
-  when done launchSpine and done blueBay
-  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
-]
-[
   when done launchSpine and done structures
   wire @238,67 small-electric-pole @237,72 small-electric-pole copper
   wire @244,67 small-electric-pole @241,70 small-electric-pole copper
@@ -603,7 +601,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @251,86 small-electric-pole @255,91 small-electric-pole copper
 ]
 [
-  when done plantCampus and done blueBay
+  when done plantCampus and done bayPower
   wire @228,100 small-electric-pole @228,105 small-electric-pole copper
 ]
 [

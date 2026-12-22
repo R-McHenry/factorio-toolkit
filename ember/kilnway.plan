@@ -1973,7 +1973,8 @@ on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115
 ]
 [
   when done eastBus
-  blueBay: paste sb_science.fkp @0,0 ghosts strict
+  bayPower: paste kw_bay_power.fkp @0,0 ghosts strict
+  blueBay: paste kw_bay_science.fkp @0,0 ghosts strict
   wire @212,67 small-electric-pole @216,69 small-electric-pole copper
 ]
 [
