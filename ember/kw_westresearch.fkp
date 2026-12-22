@@ -1,0 +1,548 @@
+fkp 3 kw_westresearch
+inst west module origin -120,19 rot 0 box -8,-16,49,38
+inst west/shop literal origin -120,19 rot 0
+w 0 copper west/shop/460 west/shop/486
+w 0 copper west/shop/462 west/shop/503
+w 0 copper west/shop/463 west/shop/478
+w 0 copper west/shop/463 west/shop/493
+w 0 copper west/shop/463 west/shop/494
+w 0 copper west/shop/464 west/shop/465
+w 0 copper west/shop/464 west/shop/495
+w 0 copper west/shop/465 west/shop/497
+w 0 copper west/shop/466 west/shop/467
+w 0 copper west/shop/466 west/shop/488
+w 0 copper west/shop/467 west/shop/469
+w 0 copper west/shop/467 west/shop/489
+w 0 copper west/shop/468 west/shop/490
+w 0 copper west/shop/468 west/shop/497
+w 0 copper west/shop/468 west/shop/498
+w 0 copper west/shop/469 west/shop/491
+w 0 copper west/shop/470 west/shop/492
+w 0 copper west/shop/470 west/shop/498
+w 0 copper west/shop/471 west/shop/499
+w 0 copper west/shop/471 west/shop/500
+w 0 copper west/shop/472 west/shop/500
+w 0 copper west/shop/473 west/shop/494
+w 0 copper west/shop/473 west/shop/495
+w 0 copper west/shop/474 west/shop/475
+w 0 copper west/shop/475 west/shop/476
+w 0 copper west/shop/476 west/shop/477
+w 0 copper west/shop/477 west/shop/486
+w 0 copper west/shop/478 west/shop/479
+w 0 copper west/shop/479 west/shop/480
+w 0 copper west/shop/480 west/shop/481
+w 0 copper west/shop/481 west/shop/487
+w 0 copper west/shop/482 west/shop/483
+w 0 copper west/shop/482 west/shop/484
+w 0 copper west/shop/483 west/shop/485
+w 0 copper west/shop/483 west/shop/502
+w 0 copper west/shop/485 west/shop/503
+w 0 copper west/shop/486 west/shop/487
+w 0 copper west/shop/488 west/shop/501
+w 0 copper west/shop/490 west/shop/496
+w 0 copper west/shop/492 west/shop/499
+w 0 copper west/shop/493 west/shop/501
+w 0 copper west/shop/498 west/shop/502
+e west/shop/1 inserter -126,57 S
+e west/shop/2 inserter -125,57 S
+e west/shop/3 inserter -124,57 S
+e west/shop/4 inserter -123,57 S
+e west/shop/5 inserter -122,57 S
+e west/shop/6 transport-belt -122,56 W
+e west/shop/7 transport-belt -123,56 W
+e west/shop/8 transport-belt -124,56 W
+e west/shop/9 transport-belt -125,56 W
+e west/shop/10 transport-belt -126,56 W
+e west/shop/11 transport-belt -127,56 W
+e west/shop/12 transport-belt -128,56
+e west/shop/13 transport-belt -128,55
+e west/shop/14 transport-belt -128,54
+e west/shop/15 transport-belt -128,53
+e west/shop/16 transport-belt -128,52
+e west/shop/17 transport-belt -128,51
+e west/shop/18 transport-belt -128,50 E
+e west/shop/19 transport-belt -127,50 E
+e west/shop/20 transport-belt -126,50 E
+e west/shop/21 inserter -111,51 S filters='[{"index":1,"name":"coal"}]' use_filters=true
+e west/shop/22 transport-belt -111,50 W
+e west/shop/23 transport-belt -112,50 W
+e west/shop/24 transport-belt -113,50 W
+e west/shop/25 transport-belt -114,50 W
+e west/shop/26 transport-belt -115,50 W
+e west/shop/27 transport-belt -116,50 W
+e west/shop/28 transport-belt -117,50 W
+e west/shop/29 transport-belt -118,50 W
+e west/shop/30 transport-belt -119,50 W
+e west/shop/31 transport-belt -120,50 W
+e west/shop/32 transport-belt -121,50 W
+e west/shop/33 transport-belt -122,50 W
+e west/shop/34 transport-belt -123,50 W
+e west/shop/35 transport-belt -124,50 W
+e west/shop/36 transport-belt -125,50
+e west/shop/37 transport-belt -125,49
+e west/shop/38 transport-belt -125,48
+e west/shop/39 transport-belt -125,47
+e west/shop/40 transport-belt -125,46
+e west/shop/41 transport-belt -125,45
+e west/shop/42 transport-belt -125,44
+e west/shop/43 transport-belt -125,43
+e west/shop/44 transport-belt -125,42
+e west/shop/45 transport-belt -125,41
+e west/shop/46 transport-belt -125,40
+e west/shop/47 transport-belt -125,39
+e west/shop/48 transport-belt -125,38
+e west/shop/49 transport-belt -125,37
+e west/shop/50 transport-belt -125,36
+e west/shop/51 transport-belt -125,35
+e west/shop/52 transport-belt -125,34
+e west/shop/53 transport-belt -125,33
+e west/shop/54 transport-belt -125,32
+e west/shop/55 transport-belt -125,31
+e west/shop/56 transport-belt -125,30
+e west/shop/57 transport-belt -125,29
+e west/shop/58 transport-belt -125,28
+e west/shop/59 transport-belt -125,27
+e west/shop/60 transport-belt -125,26
+e west/shop/61 transport-belt -125,25
+e west/shop/62 transport-belt -125,24
+e west/shop/63 transport-belt -125,23
+e west/shop/64 transport-belt -125,22
+e west/shop/65 transport-belt -125,21
+e west/shop/66 transport-belt -125,20
+e west/shop/67 transport-belt -125,19
+e west/shop/68 stone-furnace -122,20
+e west/shop/69 inserter -124,19 W
+e west/shop/70 inserter -121,19 W
+e west/shop/71 stone-furnace -122,22
+e west/shop/72 inserter -124,21 W
+e west/shop/73 inserter -121,21 W
+e west/shop/74 stone-furnace -122,24
+e west/shop/75 inserter -124,23 W
+e west/shop/76 inserter -121,23 W
+e west/shop/77 stone-furnace -122,26
+e west/shop/78 inserter -124,25 W
+e west/shop/79 inserter -121,25 W
+e west/shop/80 stone-furnace -122,28
+e west/shop/81 inserter -124,27 W
+e west/shop/82 inserter -121,27 W
+e west/shop/83 stone-furnace -122,30
+e west/shop/84 inserter -124,29 W
+e west/shop/85 inserter -121,29 W
+e west/shop/86 stone-furnace -122,32
+e west/shop/87 inserter -124,31 W
+e west/shop/88 inserter -121,31 W
+e west/shop/89 stone-furnace -122,34
+e west/shop/90 inserter -124,33 W
+e west/shop/91 inserter -121,33 W
+e west/shop/92 stone-furnace -122,36
+e west/shop/93 inserter -124,35 W
+e west/shop/94 inserter -121,35 W
+e west/shop/95 stone-furnace -122,38
+e west/shop/96 inserter -124,37 W
+e west/shop/97 inserter -121,37 W
+e west/shop/98 stone-furnace -122,40
+e west/shop/99 inserter -124,39 W
+e west/shop/100 inserter -121,39 W
+e west/shop/101 stone-furnace -122,42
+e west/shop/102 inserter -124,41 W
+e west/shop/103 inserter -121,41 W
+e west/shop/104 stone-furnace -122,44
+e west/shop/105 inserter -124,43 W
+e west/shop/106 inserter -121,43 W
+e west/shop/107 stone-furnace -122,46
+e west/shop/108 inserter -124,45 W
+e west/shop/109 inserter -121,45 W
+e west/shop/110 transport-belt -120,46
+e west/shop/111 transport-belt -120,45
+e west/shop/112 transport-belt -120,44
+e west/shop/113 transport-belt -120,43
+e west/shop/114 transport-belt -120,42
+e west/shop/115 transport-belt -120,41
+e west/shop/116 transport-belt -120,40
+e west/shop/117 transport-belt -120,39
+e west/shop/118 transport-belt -120,38
+e west/shop/119 transport-belt -120,37
+e west/shop/120 transport-belt -120,36
+e west/shop/121 transport-belt -120,35
+e west/shop/122 transport-belt -120,34
+e west/shop/123 transport-belt -120,33
+e west/shop/124 transport-belt -120,32
+e west/shop/125 transport-belt -120,31
+e west/shop/126 transport-belt -120,30
+e west/shop/127 transport-belt -120,29
+e west/shop/128 transport-belt -120,28
+e west/shop/129 transport-belt -120,27
+e west/shop/130 transport-belt -120,26
+e west/shop/131 transport-belt -120,25
+e west/shop/132 transport-belt -120,24
+e west/shop/133 transport-belt -120,23
+e west/shop/134 transport-belt -120,22
+e west/shop/135 transport-belt -120,21
+e west/shop/136 transport-belt -120,20
+e west/shop/137 transport-belt -120,19 E
+e west/shop/138 transport-belt -119,19 E
+e west/shop/139 transport-belt -118,19 E
+e west/shop/140 transport-belt -117,19 E
+e west/shop/141 transport-belt -116,19 E
+e west/shop/142 transport-belt -115,19 E
+e west/shop/143 transport-belt -114,19 E
+e west/shop/144 transport-belt -113,19 E
+e west/shop/145 transport-belt -112,19 E
+e west/shop/146 transport-belt -111,19 E
+e west/shop/147 transport-belt -110,19 E
+e west/shop/148 transport-belt -109,19 E
+e west/shop/149 transport-belt -108,19 E
+e west/shop/150 transport-belt -107,19 E
+e west/shop/151 transport-belt -106,19 E
+e west/shop/152 transport-belt -105,19 E
+e west/shop/153 transport-belt -104,19 E
+e west/shop/154 transport-belt -103,19 E
+e west/shop/155 transport-belt -102,19 E
+e west/shop/156 transport-belt -101,19 E
+e west/shop/157 transport-belt -100,19 E
+e west/shop/158 transport-belt -99,19 E
+e west/shop/159 inserter -74,13 filters='[{"index":1,"name":"copper-ore"}]' use_filters=true
+e west/shop/160 inserter -73,13 filters='[{"index":1,"name":"copper-ore"}]' use_filters=true
+e west/shop/161 inserter -72,13 filters='[{"index":1,"name":"copper-ore"}]' use_filters=true
+e west/shop/162 inserter -71,13 filters='[{"index":1,"name":"coal"}]' use_filters=true
+e west/shop/163 transport-belt -72,14 W
+e west/shop/164 transport-belt -73,14 W
+e west/shop/165 transport-belt -74,14 W
+e west/shop/166 transport-belt -75,14 W
+e west/shop/167 transport-belt -76,14 S
+e west/shop/168 transport-belt -71,14 S
+e west/shop/169 transport-belt -71,15 S
+e west/shop/170 transport-belt -71,16 W
+e west/shop/171 transport-belt -72,16 W
+e west/shop/172 transport-belt -73,16 W
+e west/shop/173 transport-belt -74,16 W
+e west/shop/174 transport-belt -75,16 W
+e west/shop/175 transport-belt -76,16
+e west/shop/176 transport-belt -76,15 W
+e west/shop/177 transport-belt -77,15 W
+e west/shop/178 transport-belt -78,15 W
+e west/shop/179 transport-belt -79,15 W
+e west/shop/180 transport-belt -80,15 W
+e west/shop/181 transport-belt -81,15 W
+e west/shop/182 transport-belt -82,15 W
+e west/shop/183 transport-belt -83,15 W
+e west/shop/184 transport-belt -84,15 W
+e west/shop/185 transport-belt -85,15 W
+e west/shop/186 transport-belt -86,15 W
+e west/shop/187 transport-belt -87,15 W
+e west/shop/188 transport-belt -88,15 W
+e west/shop/189 transport-belt -89,15 W
+e west/shop/190 transport-belt -90,15 W
+e west/shop/191 stone-furnace -88,13
+e west/shop/192 inserter -89,14 S
+e west/shop/193 inserter -89,11 S
+e west/shop/194 stone-furnace -86,13
+e west/shop/195 inserter -87,14 S
+e west/shop/196 inserter -87,11 S
+e west/shop/197 stone-furnace -84,13
+e west/shop/198 inserter -85,14 S
+e west/shop/199 inserter -85,11 S
+e west/shop/200 stone-furnace -82,13
+e west/shop/201 inserter -83,14 S
+e west/shop/202 inserter -83,11 S
+e west/shop/203 stone-furnace -80,13
+e west/shop/204 inserter -81,14 S
+e west/shop/205 inserter -81,11 S
+e west/shop/206 stone-furnace -78,13
+e west/shop/207 inserter -79,14 S
+e west/shop/208 inserter -79,11 S
+e west/shop/209 transport-belt -78,10 W
+e west/shop/210 transport-belt -79,10 W
+e west/shop/211 transport-belt -80,10 W
+e west/shop/212 transport-belt -81,10 W
+e west/shop/213 transport-belt -82,10 W
+e west/shop/214 transport-belt -83,10 W
+e west/shop/215 transport-belt -84,10 W
+e west/shop/216 transport-belt -85,10 W
+e west/shop/217 transport-belt -86,10 W
+e west/shop/218 transport-belt -87,10 W
+e west/shop/219 transport-belt -88,10 W
+e west/shop/220 transport-belt -89,10 W
+e west/shop/221 transport-belt -90,10 W
+e west/shop/222 transport-belt -91,10 W
+e west/shop/223 transport-belt -92,10
+e west/shop/224 transport-belt -92,9
+e west/shop/225 transport-belt -92,8
+e west/shop/226 transport-belt -92,7
+e west/shop/227 transport-belt -92,6
+e west/shop/228 transport-belt -92,5
+e west/shop/229 transport-belt -92,4
+e west/shop/230 transport-belt -92,3 W
+e west/shop/231 transport-belt -93,3 W
+e west/shop/232 transport-belt -94,3 W
+e west/shop/233 transport-belt -95,3 W
+e west/shop/234 transport-belt -96,3 W
+e west/shop/235 transport-belt -97,3 W
+e west/shop/236 transport-belt -98,3 W
+e west/shop/237 transport-belt -99,3 W
+e west/shop/238 transport-belt -100,3 W
+e west/shop/239 transport-belt -101,3 W
+e west/shop/240 transport-belt -102,3 W
+e west/shop/241 transport-belt -103,3 W
+e west/shop/242 transport-belt -104,3 W
+e west/shop/243 transport-belt -105,3 W
+e west/shop/244 transport-belt -106,3 W
+e west/shop/245 transport-belt -107,3 W
+e west/shop/246 transport-belt -108,3 W
+e west/shop/247 transport-belt -109,3 W
+e west/shop/248 transport-belt -110,3 W
+e west/shop/249 transport-belt -111,3 W
+e west/shop/250 transport-belt -112,3 W
+e west/shop/251 transport-belt -113,3 W
+e west/shop/252 transport-belt -114,3 W
+e west/shop/253 transport-belt -115,3 W
+e west/shop/254 transport-belt -116,3 W
+e west/shop/255 transport-belt -117,3 W
+e west/shop/256 transport-belt -118,3 S
+e west/shop/257 transport-belt -118,4 S
+e west/shop/258 transport-belt -118,5 S
+e west/shop/259 transport-belt -118,6 S
+e west/shop/260 transport-belt -118,7 S
+e west/shop/261 transport-belt -118,8 S
+e west/shop/262 transport-belt -118,9 S
+e west/shop/263 transport-belt -118,10 S
+e west/shop/264 transport-belt -118,11 S
+e west/shop/265 transport-belt -118,12 S
+e west/shop/266 transport-belt -118,13 S
+e west/shop/267 transport-belt -118,14 S
+e west/shop/268 transport-belt -118,15 S
+e west/shop/269 transport-belt -118,16 S
+e west/shop/270 transport-belt -118,17 S
+e west/shop/271 transport-belt -118,18 S
+e west/shop/272 assembling-machine-1 -116,16 recipe=iron-gear-wheel
+e west/shop/273 inserter -117,18 S
+e west/shop/274 inserter -116,18 S
+e west/shop/275 inserter -115,18 S
+e west/shop/276 inserter -116,14 S
+e west/shop/277 transport-belt -116,13 E
+e west/shop/278 transport-belt -115,13 E
+e west/shop/279 transport-belt -114,13 E
+e west/shop/280 inserter -112,18 S filters='[{"index":1,"name":"copper-plate"}]' use_filters=true
+e west/shop/281 transport-belt -112,17
+e west/shop/282 transport-belt -112,16
+e west/shop/283 transport-belt -112,15
+e west/shop/284 transport-belt -112,14
+e west/shop/285 transport-belt -112,13 W
+e west/shop/286 transport-belt -113,13
+e west/shop/287 transport-belt -113,12 E
+e west/shop/288 transport-belt -112,12 E
+e west/shop/289 transport-belt -111,12 E
+e west/shop/290 transport-belt -110,12 E
+e west/shop/291 transport-belt -109,12 E
+e west/shop/292 transport-belt -108,12 E
+e west/shop/293 transport-belt -107,12 E
+e west/shop/294 transport-belt -106,12 E
+e west/shop/295 transport-belt -105,12 E
+e west/shop/296 transport-belt -104,12 E
+e west/shop/297 transport-belt -103,12 E
+e west/shop/298 transport-belt -102,12 E
+e west/shop/299 transport-belt -101,12 E
+e west/shop/300 transport-belt -100,12 E
+e west/shop/301 transport-belt -99,12 E
+e west/shop/302 transport-belt -98,12 E
+e west/shop/303 transport-belt -97,12 E
+e west/shop/304 transport-belt -96,12 E
+e west/shop/305 transport-belt -95,12 E
+e west/shop/306 assembling-machine-1 -110,9 recipe=automation-science-pack
+e west/shop/307 inserter -110,11 S
+e west/shop/308 inserter -110,7 S
+e west/shop/309 assembling-machine-1 -107,9 recipe=automation-science-pack
+e west/shop/310 inserter -107,11 S
+e west/shop/311 inserter -107,7 S
+e west/shop/312 assembling-machine-1 -104,9 recipe=automation-science-pack
+e west/shop/313 inserter -104,11 S
+e west/shop/314 inserter -104,7 S
+e west/shop/315 assembling-machine-1 -101,9 recipe=automation-science-pack
+e west/shop/316 inserter -101,11 S
+e west/shop/317 inserter -101,7 S
+e west/shop/318 assembling-machine-1 -98,9 recipe=automation-science-pack
+e west/shop/319 inserter -98,11 S
+e west/shop/320 inserter -98,7 S
+e west/shop/321 assembling-machine-1 -95,9 recipe=automation-science-pack
+e west/shop/322 inserter -95,11 S
+e west/shop/323 inserter -95,7 S
+e west/shop/324 transport-belt -110,6 E
+e west/shop/325 transport-belt -109,6 E
+e west/shop/326 transport-belt -108,6 E
+e west/shop/327 transport-belt -107,6 E
+e west/shop/328 transport-belt -106,6 E
+e west/shop/329 transport-belt -105,6 E
+e west/shop/330 transport-belt -104,6 E
+e west/shop/331 transport-belt -103,6 E
+e west/shop/332 transport-belt -102,6 E
+e west/shop/333 transport-belt -101,6 E
+e west/shop/334 transport-belt -100,6 E
+e west/shop/335 transport-belt -99,6 E
+e west/shop/336 transport-belt -98,6 E
+e west/shop/337 transport-belt -97,6 E
+e west/shop/338 transport-belt -96,6 E
+e west/shop/339 transport-belt -95,6 E
+e west/shop/340 transport-belt -94,6 E
+e west/shop/341 transport-belt -93,6 S
+e west/shop/342 transport-belt -93,7 S
+e west/shop/343 transport-belt -93,8 S
+e west/shop/344 transport-belt -93,9 S
+e west/shop/345 transport-belt -93,10 S
+e west/shop/346 transport-belt -93,11 S
+e west/shop/347 transport-belt -93,12 S
+e west/shop/348 transport-belt -93,13 S
+e west/shop/349 transport-belt -93,14 S
+e west/shop/350 transport-belt -93,15 S
+e west/shop/351 transport-belt -93,16 S
+e west/shop/352 transport-belt -93,17 S
+e west/shop/353 transport-belt -93,18 S
+e west/shop/354 transport-belt -93,19 S
+e west/shop/355 transport-belt -93,20 S
+e west/shop/356 transport-belt -93,21 S
+e west/shop/357 transport-belt -93,22 S
+e west/shop/358 inserter -93,23
+e west/shop/359 storage-chest -93,24 bar=3
+e west/shop/360 assembling-machine-1 -116,22 recipe=copper-cable
+e west/shop/361 inserter -116,20
+e west/shop/362 assembling-machine-1 -112,22 recipe=electronic-circuit
+e west/shop/363 inserter -112,20
+e west/shop/364 assembling-machine-1 -108,22 recipe=inserter
+e west/shop/365 inserter -108,20
+e west/shop/366 assembling-machine-1 -104,22 recipe=iron-gear-wheel
+e west/shop/367 inserter -104,20
+e west/shop/368 assembling-machine-1 -100,22 recipe=transport-belt
+e west/shop/369 inserter -100,20
+e west/shop/370 inserter -117,20
+e west/shop/371 inserter -105,20
+e west/shop/372 inserter -103,20
+e west/shop/373 inserter -114,21 W
+e west/shop/374 inserter -114,23 W
+e west/shop/375 inserter -110,22 W
+e west/shop/376 inserter -106,22 E
+e west/shop/377 inserter -102,22 W
+e west/shop/378 inserter -108,24
+e west/shop/379 inserter -100,24
+e west/shop/380 transport-belt -108,25 E
+e west/shop/381 transport-belt -107,25 E
+e west/shop/382 transport-belt -106,25 E
+e west/shop/383 transport-belt -105,25 E
+e west/shop/384 transport-belt -100,25 W
+e west/shop/385 transport-belt -101,25 W
+e west/shop/386 transport-belt -102,25 W
+e west/shop/387 transport-belt -103,25 W
+e west/shop/388 transport-belt -104,25 S
+e west/shop/389 transport-belt -104,26 E
+e west/shop/390 transport-belt -103,26 E
+e west/shop/391 transport-belt -102,26 E
+e west/shop/392 transport-belt -101,26 E
+e west/shop/393 transport-belt -100,26 E
+e west/shop/394 transport-belt -99,26 E
+e west/shop/395 transport-belt -98,26 E
+e west/shop/396 transport-belt -97,26 E
+e west/shop/397 transport-belt -96,26 E
+e west/shop/398 transport-belt -95,26 E
+e west/shop/399 transport-belt -94,26 E
+e west/shop/400 transport-belt -93,26 E
+e west/shop/401 transport-belt -92,26 E
+e west/shop/402 transport-belt -91,26 E
+e west/shop/403 transport-belt -90,26 E
+e west/shop/404 transport-belt -89,26 E
+e west/shop/405 transport-belt -88,26 E
+e west/shop/406 transport-belt -87,26 E
+e west/shop/407 transport-belt -86,26 E
+e west/shop/408 transport-belt -85,26 E
+e west/shop/409 transport-belt -84,26 E
+e west/shop/410 transport-belt -83,26 E
+e west/shop/411 transport-belt -82,26 E
+e west/shop/412 transport-belt -81,26 E
+e west/shop/413 transport-belt -80,26 E
+e west/shop/414 assembling-machine-1 -99,29 recipe=logistic-science-pack
+e west/shop/415 inserter -99,27
+e west/shop/416 inserter -99,31
+e west/shop/417 assembling-machine-1 -96,29 recipe=logistic-science-pack
+e west/shop/418 inserter -96,27
+e west/shop/419 inserter -96,31
+e west/shop/420 assembling-machine-1 -93,29 recipe=logistic-science-pack
+e west/shop/421 inserter -93,27
+e west/shop/422 inserter -93,31
+e west/shop/423 assembling-machine-1 -90,29 recipe=logistic-science-pack
+e west/shop/424 inserter -90,27
+e west/shop/425 inserter -90,31
+e west/shop/426 assembling-machine-1 -87,29 recipe=logistic-science-pack
+e west/shop/427 inserter -87,27
+e west/shop/428 inserter -87,31
+e west/shop/429 assembling-machine-1 -84,29 recipe=logistic-science-pack
+e west/shop/430 inserter -84,27
+e west/shop/431 inserter -84,31
+e west/shop/432 assembling-machine-1 -81,29 recipe=logistic-science-pack
+e west/shop/433 inserter -81,27
+e west/shop/434 inserter -81,31
+e west/shop/435 transport-belt -81,32 W
+e west/shop/436 transport-belt -82,32 W
+e west/shop/437 transport-belt -83,32 W
+e west/shop/438 transport-belt -84,32 W
+e west/shop/439 transport-belt -85,32 W
+e west/shop/440 transport-belt -86,32 W
+e west/shop/441 transport-belt -87,32 W
+e west/shop/442 transport-belt -88,32 W
+e west/shop/443 transport-belt -89,32 W
+e west/shop/444 transport-belt -90,32 W
+e west/shop/445 transport-belt -91,32 W
+e west/shop/446 transport-belt -92,32 W
+e west/shop/447 transport-belt -93,32 W
+e west/shop/448 transport-belt -94,32 W
+e west/shop/449 transport-belt -95,32 W
+e west/shop/450 transport-belt -96,32 W
+e west/shop/451 transport-belt -97,32 W
+e west/shop/452 transport-belt -98,32 W
+e west/shop/453 transport-belt -99,32 W
+e west/shop/454 transport-belt -100,32 W
+e west/shop/455 transport-belt -101,32 W
+e west/shop/456 transport-belt -102,32 W
+e west/shop/457 inserter -103,32 E
+e west/shop/458 storage-chest -104,32 bar=3
+e west/shop/459 small-electric-pole -124,55
+e west/shop/460 small-electric-pole -127,47
+e west/shop/461 small-electric-pole -111,49
+e west/shop/462 small-electric-pole -72,15
+e west/shop/463 small-electric-pole -115,20
+e west/shop/464 small-electric-pole -106,21
+e west/shop/465 small-electric-pole -102,21
+e west/shop/466 small-electric-pole -109,7
+e west/shop/467 small-electric-pole -103,7
+e west/shop/468 small-electric-pole -98,27
+e west/shop/469 small-electric-pole -97,7
+e west/shop/470 small-electric-pole -92,27
+e west/shop/471 small-electric-pole -86,27
+e west/shop/472 small-electric-pole -82,31
+e west/shop/473 small-electric-pole -111,20
+e west/shop/474 small-electric-pole -126,21
+e west/shop/475 small-electric-pole -126,27
+e west/shop/476 small-electric-pole -126,33
+e west/shop/477 small-electric-pole -126,39
+e west/shop/478 small-electric-pole -119,21
+e west/shop/479 small-electric-pole -119,27
+e west/shop/480 small-electric-pole -119,33
+e west/shop/481 small-electric-pole -119,39
+e west/shop/482 small-electric-pole -87,9
+e west/shop/483 small-electric-pole -87,16
+e west/shop/484 small-electric-pole -81,9
+e west/shop/485 small-electric-pole -81,16
+e west/shop/486 small-electric-pole -124,44
+e west/shop/487 small-electric-pole -121,44
+e west/shop/488 small-electric-pole -109,11
+e west/shop/489 small-electric-pole -103,11
+e west/shop/490 small-electric-pole -98,31
+e west/shop/491 small-electric-pole -97,11
+e west/shop/492 small-electric-pole -92,31
+e west/shop/493 small-electric-pole -117,14
+e west/shop/494 small-electric-pole -114,22
+e west/shop/495 small-electric-pole -109,24
+e west/shop/496 small-electric-pole -103,31
+e west/shop/497 small-electric-pole -101,24
+e west/shop/498 small-electric-pole -94,23
+e west/shop/499 small-electric-pole -88,31
+e west/shop/500 small-electric-pole -82,27
+e west/shop/501 small-electric-pole -111,11
+e west/shop/502 small-electric-pole -89,18
+e west/shop/503 small-electric-pole -74,15

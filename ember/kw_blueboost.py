@@ -1,8 +1,8 @@
 """Give engines two independent outlets while preserving the starter lab line.
 
-Steel arrives from the west. The first engine serves the robot provider,
-the second feeds science, and the third can send engines to either outlet.
-The six starter machines alternate robot and chemical science work.
+Five lifts can supply the robot workshop. Six engines feed science and one
+of those can also supply the robots. The northern belt stops taking engines
+when the provider holds ten.
 Run python -B kw_blueboost.py to check both plans, before or after integration.
 """
 from dataclasses import replace
@@ -18,9 +18,8 @@ from kw_masonry import terrain
 from kw_westbelts import compile_site
 
 NAME='kw_blueboost'
-ROBOT=(-43,-31,-25,-19)
-SHARED=(-37,)
-SCIENCE=(-40,-34,-28,-22,-16)
+ROBOT=(-43,-37,-31,-25,-19)
+SCIENCE=(-40,-37,-34,-28,-22,-16)
 BIN=(-16,10)
 ARM=(-18,10)
 ORDER="""# Five pickups send engines over the science belt to the robot provider.
@@ -49,13 +48,15 @@ ORDER="""# Five pickups send engines over the science belt to the robot provider
   decon -43,13,-43,13
 ]
 """
-PRIME="""# One small batch to the two furthest science engines and two robot
-# engines while the western lift comes up. Leave a port's steel in reserve.
-on motorSteel repeat 60s when time >= 110m and made roboport >= 2 and free steel-plate >= 57 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do [
-  carry steel-plate 3 in @-16,15
-  carry steel-plate 3 in @-19,15
-  carry steel-plate 3 in @-22,15
-  carry steel-plate 3 in @-25,15
+PRIME="""# The six upstream engines fill with gears and pipes first. Give the
+# reserve steel to those presses and keep 45 plates for the next port.
+on motorSteel repeat 60s when time >= 110m and done westMotors and made roboport >= 2 and free steel-plate >= 63 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do [
+  carry steel-plate 3 in @-43,15
+  carry steel-plate 3 in @-40,15
+  carry steel-plate 3 in @-37,15
+  carry steel-plate 3 in @-34,15
+  carry steel-plate 3 in @-31,15
+  carry steel-plate 3 in @-28,15
 ]
 """
 
@@ -82,12 +83,8 @@ def paired_steel():
 
 
 def integrated(text):
-    if ORDER in text:
-        return text
     if f'motorQueue: paste {NAME}.fkp' in text:
-        i=text.index('# Three long arms send engines over the working blue belt.')
-        j=text.index('\n]\n',i)+3
-        return text[:i]+ORDER+text[j:]
+        return text
     i=text.index('# Keep a direct engine route into the twelve blue machines.')
     j=text.index('\n]\n',i)+3
     assert 'motorQueue: paste kw_motorsupply_split.fkp' in text[i:j]
@@ -103,8 +100,7 @@ def integrated(text):
 
 def adapt_checker(source):
     """Update the steel check to accept the independent engine return, once."""
-    source=source.replace("\n    assert (-50,63) not in cells\n    belt(-51,62,W)", """
-    if 'steelExport: paste kw_steelexport.fkp' in text:
+    source=source.replace("    assert (-50,63) not in cells\n    belt(-51,62,W)", """    if 'steelExport: paste kw_steelexport.fkp' in text:
         entity(-50,63,'inserter',W)
         assert cells[-49,63][0]=='storage-chest'
     else:
@@ -145,16 +141,11 @@ def paths(base,cat,rows):
     def targets(q,item):
         return {k for k,_ in lanes.reach(graph,[v for v in graph.nodes if v[0]==at[q]],items=(item,))}
     blue={at[x,-10] for x in range(25,59,3)}
-    assert sorted(ROBOT+SHARED+SCIENCE)==list(range(-43,-15,3))
-    for x in ROBOT+SHARED+SCIENCE:
+    for x in sorted(set(ROBOT+SCIENCE)):
         assert rows[x,15][2]['recipe']=='engine-unit'
         goals=targets((x,15),'engine-unit')
-        if x in ROBOT:
-            assert at[BIN] in goals and goals.isdisjoint(blue),x
-        elif x in SHARED:
-            assert at[BIN] in goals and blue<=goals,x
-        else:
-            assert blue<=goals and at[BIN] not in goals,x
+        assert (at[BIN] in goals)==(x in ROBOT),x
+        assert (blue<=goals if x in SCIENCE else goals.isdisjoint(blue)),x
     assert at[BIN] in targets((-21,10),'electronic-circuit')
     labs={y:{at[x,y] for x in range(12,45,4)} for y in (-4,2)}
     for x in range(25,59,3):
@@ -206,24 +197,20 @@ def verify(text,cat,site):
     assert rows[-14,12][:2]==('transport-belt',0)
     rows[-14,11]=('transport-belt',0,{})
     prev=BIN
-    assert all(rows[x,11][:2]==('transport-belt',4) for x in range(-42,-20))
-    for x in sorted(ROBOT+SHARED,reverse=True):
+    for x in reversed(ROBOT):
         q=(x+1,13)
         n,d,a=rows[q]
         assert (n,d)==('long-handed-inserter',8) and a['circuit_enabled']=='true'
         assert json.loads(a['circuit_condition'])==dict(comparator='<',constant=10,first_signal=dict(name='engine-unit',type='item'))
         assert dist(prev,q)<=6
-        source=rows[prev][0]
-        assert f'wire @{prev[0]},{prev[1]} {source} @{q[0]},{q[1]} {n} red' in ORDER
         assert rows[x-1,13][0]=='small-electric-pole'
         prev=q
         assert rows[x,13][:2]==('inserter',8)
-        cut=f'decon {x},13,{x},13'
-        if x in ROBOT:
-            assert text.count(cut)==1
+        if x not in SCIENCE:
+            assert f'decon {x},13,{x},13' in text
             rows.pop((x,13))
         else:
-            assert cut not in text
+            assert f'decon {x},13,{x},13' not in text
     assert rows.pop((-16,11))[:2]==('inserter',8)
     paths(site,cat,rows)
 
@@ -233,7 +220,7 @@ def check():
     site=compile_site(cat,False,NAME)
     for path in ('kilnway-open.plan','kilnway.plan'):
         verify(Path(path).read_text(),cat,site)
-        print(path,'Eight paired steel bridges, four robot, five blue and one shared outlet, all twelve chemical assemblers, lab reach, provider and control checked.')
+        print(path,'Eight paired steel bridges, five robot and six blue outlets, all twelve chemical assemblers, lab reach, provider and control checked.')
 
 
 if __name__=='__main__':

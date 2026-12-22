@@ -77,7 +77,7 @@ ORDERS = """# Direct transfers for the first land-mine research and a separate w
 [
   when research military-science-pack and built gray
   recipe @43,16 assembling-machine-1 military-science-pack
-  request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100
+  request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100 automation-science-pack=40 logistic-science-pack=40
 ]
 # Run the entire chain on basic machines. Improve its two slowest steps
 # once the first packs prove all five recipes are running.

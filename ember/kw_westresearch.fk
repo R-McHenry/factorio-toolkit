@@ -1,0 +1,16 @@
+module WestResearch box (-8,-16) (49,38) {
+  shop = Literal<file="kw_westresearch.ent"> @(0,0)
+  port oreA: in iron-ore @(-6,38,s)
+  port oreB: in iron-ore @(-5,38,s)
+  port oreC: in iron-ore @(-4,38,s)
+  port oreD: in iron-ore @(-3,38,s)
+  port oreE: in iron-ore @(-2,38,s)
+  port ironFuel: in coal @(9,32,s)
+  port copperA: in copper-ore @(46,-6,n)
+  port copperB: in copper-ore @(47,-6,n)
+  port copperC: in copper-ore @(48,-6,n)
+  port copperFuel: in coal @(49,-6,n)
+  port green: out logistic-science-pack @(16,13,w)
+  port red: out automation-science-pack @(27,5,s)
+}
+west = WestResearch @(-120,19)
