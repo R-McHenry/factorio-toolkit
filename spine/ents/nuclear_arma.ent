@@ -1,0 +1,91 @@
+# written by make_nuclear.py
+heat-pipe -1,-26 N
+heat-pipe 0,-26 N
+heat-pipe -1,-25 N
+heat-pipe 0,-25 N
+heat-pipe -1,-24 N
+heat-pipe 0,-24 N
+heat-pipe -1,-23 N
+heat-pipe 0,-23 N
+heat-pipe -1,-22 N
+heat-pipe 0,-22 N
+heat-pipe -1,-21 N
+heat-pipe 0,-21 N
+heat-pipe -1,-20 N
+heat-pipe 0,-20 N
+heat-pipe -1,-19 N
+heat-pipe 0,-19 N
+heat-pipe -1,-18 N
+heat-pipe 0,-18 N
+heat-pipe -1,-17 N
+heat-pipe 0,-17 N
+heat-pipe -1,-16 N
+heat-pipe 0,-16 N
+heat-pipe -1,-15 N
+heat-pipe 0,-15 N
+heat-pipe -1,-14 N
+heat-pipe 0,-14 N
+heat-pipe -1,-13 N
+heat-pipe 0,-13 N
+heat-pipe -1,-12 N
+heat-pipe 0,-12 N
+heat-pipe -1,-11 N
+heat-pipe 0,-11 N
+heat-pipe -1,-10 N
+heat-pipe 0,-10 N
+heat-pipe -1,-9 N
+heat-pipe 0,-9 N
+heat-pipe -1,-8 N
+heat-pipe 0,-8 N
+heat-pipe -1,-7 N
+heat-pipe 0,-7 N
+heat-pipe -1,-6 N
+heat-pipe 0,-6 N
+heat-exchanger 1,-25 E
+heat-exchanger -2,-25 W
+steam-turbine 5,-25 E
+steam-turbine 10,-25 E
+steam-turbine -6,-25 W
+steam-turbine -11,-25 W
+heat-exchanger 1,-22 E
+heat-exchanger -2,-22 W
+steam-turbine 5,-22 E
+steam-turbine 10,-22 E
+steam-turbine -6,-22 W
+steam-turbine -11,-22 W
+heat-exchanger 1,-19 E
+heat-exchanger -2,-19 W
+steam-turbine 5,-19 E
+steam-turbine 10,-19 E
+steam-turbine -6,-19 W
+steam-turbine -11,-19 W
+heat-exchanger 1,-16 E
+heat-exchanger -2,-16 W
+steam-turbine 5,-16 E
+steam-turbine 10,-16 E
+steam-turbine -6,-16 W
+steam-turbine -11,-16 W
+heat-exchanger 1,-13 E
+heat-exchanger -2,-13 W
+steam-turbine 5,-13 E
+steam-turbine 10,-13 E
+steam-turbine -6,-13 W
+steam-turbine -11,-13 W
+heat-exchanger 1,-10 E
+heat-exchanger -2,-10 W
+steam-turbine 5,-10 E
+steam-turbine 10,-10 E
+steam-turbine -6,-10 W
+steam-turbine -11,-10 W
+pipe -2,-27
+pipe -1,-27
+pipe 0,-27
+pipe 1,-27
+substation 14,-17
+substation -14,-17
+f1: fast-inserter -3,-6 N
+f2: fast-inserter 2,-6 N
+fast-inserter -5,-6 S
+fast-inserter 4,-6 S
+steel-chest -5,-7
+steel-chest 4,-7

@@ -1,0 +1,19 @@
+# written by make_road.py
+roboport 222,133
+roboport 240,86
+roboport 285,62
+roboport 333,62
+roboport 381,62
+roboport 410,84
+big-electric-pole 200,149
+big-electric-pole 225,133
+big-electric-pole 234,110
+big-electric-pole 243,86
+big-electric-pole 266,74
+big-electric-pole 288,62
+big-electric-pole 312,62
+big-electric-pole 336,62
+big-electric-pole 360,62
+big-electric-pole 384,62
+big-electric-pole 399,73
+big-electric-pole 413,84

@@ -31,6 +31,29 @@ inst l1/5 module origin 219,190 rot 1 box 0,0,10,0
 inst l1/5/p literal origin 219,190 rot 1
 inst l1/6 module origin 219,201 rot 1 box 0,0,10,0
 inst l1/6/p literal origin 219,201 rot 1
+inst o1 stack origin 222,129 rot 1
+inst o1/0 module origin 222,129 rot 1 box 0,0,10,0
+inst o1/0/p literal origin 222,129 rot 1
+inst o1/1 module origin 222,140 rot 1 box 0,0,10,0
+inst o1/1/p literal origin 222,140 rot 1
+inst o1/2 module origin 222,151 rot 1 box 0,0,10,0
+inst o1/2/p literal origin 222,151 rot 1
+inst o1/3 module origin 222,162 rot 1 box 0,0,10,0
+inst o1/3/p literal origin 222,162 rot 1
+inst o1/4 module origin 222,173 rot 1 box 0,0,10,0
+inst o1/4/p literal origin 222,173 rot 1
+inst o1/5 module origin 222,184 rot 1 box 0,0,10,0
+inst o1/5/p literal origin 222,184 rot 1
+inst o1/6 module origin 222,195 rot 1 box 0,0,10,0
+inst o1/6/p literal origin 222,195 rot 1
+inst o1/7 module origin 222,206 rot 1 box 0,0,10,0
+inst o1/7/p literal origin 222,206 rot 1
+inst o1/8 module origin 222,217 rot 1 box 0,0,10,0
+inst o1/8/p literal origin 222,217 rot 1
+inst o1/9 module origin 222,228 rot 1 box 0,0,10,0
+inst o1/9/p literal origin 222,228 rot 1
+inst o1/10 module origin 222,239 rot 1 box 0,0,10,0
+inst o1/10/p literal origin 222,239 rot 1
 net a1/0/a
 net a1/1/a
 net a1/2/a
@@ -63,6 +86,29 @@ net l1/mate0.4
 net l1/mate0.5
 net la
 net lb
+net o1/0/a
+net o1/1/a
+net o1/2/a
+net o1/3/a
+net o1/4/a
+net o1/5/a
+net o1/6/a
+net o1/7/a
+net o1/8/a
+net o1/9/a
+net o1/10/a
+net o1/mate0.0
+net o1/mate0.1
+net o1/mate0.2
+net o1/mate0.3
+net o1/mate0.4
+net o1/mate0.5
+net o1/mate0.6
+net o1/mate0.7
+net o1/mate0.8
+net o1/mate0.9
+net oa
+net ob
 e a1/0/p/a pipe-to-ground 216,153
 e a1/0/p/b pipe-to-ground 216,163 S
 e a1/1/p/a pipe-to-ground 216,164
@@ -93,33 +139,71 @@ e l1/5/p/a pipe-to-ground 219,190
 e l1/5/p/b pipe-to-ground 219,200 S
 e l1/6/p/a pipe-to-ground 219,201
 e l1/6/p/b pipe-to-ground 219,211 S
-e ~aa/g0 pipe-to-ground 215,147 E net=aa
-e ~aa/g1 pipe-to-ground 205,147 W net=aa
-e ~aa/p0 pipe 216,152 W net=aa
-e ~aa/p1 pipe 216,151 W net=aa
-e ~aa/p1.p0 pipe 215,242 W net=aa
-e ~aa/p1.p1 pipe 216,242 W net=aa
-e ~aa/p1.p2 pipe 216,241 W net=aa
-e ~aa/p2 pipe 216,150 W net=aa
-e ~aa/p3 pipe 216,149 W net=aa
-e ~aa/p4 pipe 216,148 W net=aa
-e ~aa/p5 pipe 216,147 W net=aa
-e ~aa/p6 pipe 204,147 W net=aa
-e ~aa/p7 pipe 203,147 W net=aa
-e ~aa/p8 pipe 203,146 W net=aa
-e ~la/g0 pipe-to-ground 218,133 E net=la
-e ~la/g1 pipe-to-ground 208,133 W net=la
-e ~la/p0 pipe 219,134 W net=la
-e ~la/p1 pipe 219,133 W net=la
-e ~la/p1.p0 pipe 215,213 W net=la
-e ~la/p1.p1 pipe 216,213 W net=la
-e ~la/p1.p2 pipe 217,213 W net=la
-e ~la/p1.p3 pipe 218,213 W net=la
-e ~la/p1.p4 pipe 219,213 W net=la
-e ~la/p1.p5 pipe 219,212 W net=la
-e ~la/p2 pipe 207,133 W net=la
-e ~la/p3 pipe 206,133 W net=la
-e ~la/p4 pipe 205,133 W net=la
-e ~la/p5 pipe 204,133 W net=la
-e ~la/p6 pipe 203,133 W net=la
-e ~la/p7 pipe 203,132 W net=la
+e o1/0/p/a pipe-to-ground 222,129
+e o1/0/p/b pipe-to-ground 222,139 S
+e o1/1/p/a pipe-to-ground 222,140
+e o1/1/p/b pipe-to-ground 222,150 S
+e o1/2/p/a pipe-to-ground 222,151
+e o1/2/p/b pipe-to-ground 222,161 S
+e o1/3/p/a pipe-to-ground 222,162
+e o1/3/p/b pipe-to-ground 222,172 S
+e o1/4/p/a pipe-to-ground 222,173
+e o1/4/p/b pipe-to-ground 222,183 S
+e o1/5/p/a pipe-to-ground 222,184
+e o1/5/p/b pipe-to-ground 222,194 S
+e o1/6/p/a pipe-to-ground 222,195
+e o1/6/p/b pipe-to-ground 222,205 S
+e o1/7/p/a pipe-to-ground 222,206
+e o1/7/p/b pipe-to-ground 222,216 S
+e o1/8/p/a pipe-to-ground 222,217
+e o1/8/p/b pipe-to-ground 222,227 S
+e o1/9/p/a pipe-to-ground 222,228
+e o1/9/p/b pipe-to-ground 222,238 S
+e o1/10/p/a pipe-to-ground 222,239
+e o1/10/p/b pipe-to-ground 222,249 S
+e ~aa/g0 pipe-to-ground 215,146 E net=aa
+e ~aa/g1 pipe-to-ground 205,146 W net=aa
+e ~aa/g2 pipe-to-ground 223,146 E net=aa
+e ~aa/g3 pipe-to-ground 217,146 W net=aa
+e ~aa/p0 pipe 216,152 E net=aa
+e ~aa/p1 pipe 216,151 E net=aa
+e ~aa/p1.p0 pipe 215,242 E net=aa
+e ~aa/p1.p1 pipe 216,242 E net=aa
+e ~aa/p1.p2 pipe 216,241 E net=aa
+e ~aa/p2 pipe 216,150 E net=aa
+e ~aa/p3 pipe 216,149 E net=aa
+e ~aa/p4 pipe 216,148 E net=aa
+e ~aa/p5 pipe 216,147 E net=aa
+e ~aa/p6 pipe 216,146 E net=aa
+e ~aa/p7 pipe 204,146 E net=aa
+e ~aa/p8 pipe 203,146 E net=aa
+e ~aa/p9 pipe 224,146 E net=aa
+e ~la/g0 pipe-to-ground 218,132 E net=la
+e ~la/g1 pipe-to-ground 208,132 W net=la
+e ~la/p0 pipe 219,134 E net=la
+e ~la/p1 pipe 219,133 E net=la
+e ~la/p1.p0 pipe 215,213 E net=la
+e ~la/p1.p1 pipe 216,213 E net=la
+e ~la/p1.p2 pipe 217,213 E net=la
+e ~la/p1.p3 pipe 218,213 E net=la
+e ~la/p1.p4 pipe 219,213 E net=la
+e ~la/p1.p5 pipe 219,212 E net=la
+e ~la/p2 pipe 219,132 E net=la
+e ~la/p3 pipe 207,132 E net=la
+e ~la/p4 pipe 206,132 E net=la
+e ~la/p5 pipe 205,132 E net=la
+e ~la/p6 pipe 204,132 E net=la
+e ~la/p7 pipe 203,132 E net=la
+e ~oa/g0 pipe-to-ground 221,126 E net=oa
+e ~oa/g1 pipe-to-ground 211,126 W net=oa
+e ~oa/g2 pipe-to-ground 210,126 E net=oa
+e ~oa/g3 pipe-to-ground 204,126 W net=oa
+e ~oa/p0 pipe 222,128 E net=oa
+e ~oa/p1 pipe 222,127 E net=oa
+e ~oa/p1.p0 pipe 224,252 E net=oa
+e ~oa/p1.p1 pipe 223,252 E net=oa
+e ~oa/p1.p2 pipe 223,251 E net=oa
+e ~oa/p1.p3 pipe 223,250 E net=oa
+e ~oa/p1.p4 pipe 222,250 E net=oa
+e ~oa/p2 pipe 222,126 E net=oa
+e ~oa/p3 pipe 203,126 E net=oa

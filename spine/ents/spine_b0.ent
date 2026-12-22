@@ -42,8 +42,7 @@ transport-belt 137,102 W
 transport-belt 138,102 S
 transport-belt 122,103 S
 transport-belt 125,103 S
-transport-belt 128,103 S
-transport-belt 129,103 W
+splitter 128,103 S input_priority=right output_priority=left
 transport-belt 130,103 W
 transport-belt 131,103 W
 transport-belt 132,103 W
@@ -56,6 +55,18 @@ transport-belt 138,103 W
 transport-belt 122,104 S
 transport-belt 125,104 S
 transport-belt 128,104 S
+transport-belt 129,104 E
+transport-belt 130,104 E
+transport-belt 131,104 E
+transport-belt 132,104 E
+transport-belt 133,104 E
+transport-belt 134,104 E
+transport-belt 135,104 E
+transport-belt 136,104 E
+transport-belt 137,104 E
+transport-belt 138,104 E
+transport-belt 139,104 E
+transport-belt 140,104 E
 splitter 103,105 S
 transport-belt 122,105 S
 transport-belt 125,105 S

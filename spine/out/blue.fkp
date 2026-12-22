@@ -306,7 +306,6 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p11
 w 0 copper +power/p0 +power/p21
-w 0 copper +power/p0 +power/p35
 w 0 copper +power/p1 +power/p22
 w 0 copper +power/p1 +power/p27
 w 0 copper +power/p2 +power/p12
@@ -337,14 +336,16 @@ w 0 copper +power/p16 +power/p30
 w 0 copper +power/p18 +power/p20
 w 0 copper +power/p18 +power/p33
 w 0 copper +power/p20 +power/p30
-w 0 copper +power/p26 +power/p37
-w 0 copper +power/p28 +power/p37
-w 0 copper +power/p33 +power/p36
+w 0 copper +power/p26 +power/p38
+w 0 copper +power/p28 +power/p38
+w 0 copper +power/p33 +power/p37
 w 0 copper +power/p34 +stands/p148_182
 w 0 copper +power/p34 +stands/p156_179
-w 0 copper +power/p35 +stands/p179_185
-w 0 copper +power/p36 +stands/p139_189
-w 0 copper +power/p36 +stands/p148_182
+w 0 copper +power/p35 +power/p36
+w 0 copper +power/p35 +stands/p187_179
+w 0 copper +power/p36 +stands/p171_179
+w 0 copper +power/p37 +stands/p139_189
+w 0 copper +power/p37 +stands/p148_182
 w 0 copper +stands/p132_205 +stands/p139_203
 w 0 copper +stands/p139_182 +stands/p139_189
 w 0 copper +stands/p139_189 +stands/p139_196
@@ -389,9 +390,10 @@ e +power/p31 small-electric-pole 209,195 power=0
 e +power/p32 small-electric-pole 209,205 power=0
 e +power/p33 small-electric-pole 147,194 power=0
 e +power/p34 small-electric-pole 150,175 power=0
-e +power/p35 small-electric-pole 173,188 power=0
-e +power/p36 small-electric-pole 144,188 power=0
-e +power/p37 small-electric-pole 184,195 power=0
+e +power/p35 small-electric-pole 181,175 power=0
+e +power/p36 small-electric-pole 174,173 power=0
+e +power/p37 small-electric-pole 144,188 power=0
+e +power/p38 small-electric-pole 184,195 power=0
 e +stands/p132_205 medium-electric-pole 132,205
 e +stands/p139_182 small-electric-pole 139,182
 e +stands/p139_189 small-electric-pole 139,189
@@ -404,7 +406,7 @@ e +stands/p156_179 small-electric-pole 156,179
 e +stands/p162_179 small-electric-pole 162,179
 e +stands/p168_179 small-electric-pole 168,179
 e +stands/p171_179 small-electric-pole 171,179
-e +stands/p179_185 medium-electric-pole 179,185
+e +stands/p187_179 small-electric-pole 187,179
 e eng/0/l/1 transport-belt 155,193 E
 e eng/0/l/2 transport-belt 156,193 E
 e eng/0/l/3 transport-belt 157,193 E

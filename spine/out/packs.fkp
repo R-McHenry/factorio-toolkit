@@ -1,0 +1,211 @@
+fkp 3 packs
+inst charge module origin 95,289 rot 3 box 0,0,0,0
+inst charge/l literal origin 95,289 rot 3
+inst cryo module origin 95,291 rot 3 box 0,0,0,0
+inst cryo/l literal origin 95,291 rot 3
+inst farm module origin 95,290 rot 3 box 0,0,0,0
+inst farm/l literal origin 95,290 rot 3
+inst loop module origin 0,0 rot 0 box 94,236,99,296
+inst loop/l literal origin 0,0 rot 0
+inst metal module origin 95,288 rot 3 box 0,0,0,0
+inst metal/l literal origin 95,288 rot 3
+inst pad module origin 91,291 rot 0 box -4,-4,3,3
+inst pad/m literal origin 91,291 rot 0
+inst purple module origin 95,254 rot 3 box 0,0,0,0
+inst purple/l literal origin 95,254 rot 3
+inst r1 module origin 96,254 rot 0 box 0,0,0,0
+inst r1/r literal origin 96,254 rot 0
+inst r2 module origin 97,278 rot 0 box 0,0,0,0
+inst r2/r literal origin 97,278 rot 0
+inst r3 module origin 96,289 rot 0 box 0,0,0,0
+inst r3/r literal origin 96,289 rot 0
+inst space module origin 95,287 rot 3 box 0,0,0,0
+inst space/l literal origin 95,287 rot 3
+inst yellow module origin 98,278 rot 1 box 0,0,0,0
+inst yellow/l literal origin 98,278 rot 1
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p3 +stands/p85_248
+w 0 copper +power/p4 +stands/p82_276
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p5 +stands/p81_227
+w 0 copper +power/p6 +stands/p79_241
+w 0 copper +power/p7 +stands/p82_262
+w 0 copper +stands/p79_241 +stands/p80_242
+w 0 copper +stands/p79_262 +stands/p82_262
+w 0 copper +stands/p79_271 +stands/p82_270
+w 0 copper +stands/p79_271 +stands/p82_276
+w 0 copper +stands/p80_242 +stands/p83_249
+w 0 copper +stands/p80_242 +stands/p87_238
+w 0 copper +stands/p81_227 +stands/p84_227
+w 0 copper +stands/p82_262 +stands/p82_268
+w 0 copper +stands/p82_268 +stands/p82_270
+w 0 copper +stands/p83_249 +stands/p85_248
+w 0 copper +stands/p87_238 +stands/p95_237
+w 0 copper +stands/p94_229 +stands/p95_237
+w c1 red purple/l/h r1/r/b
+w c2 red r2/r/b yellow/l/h
+w c3 red charge/l/h farm/l/h
+w c3 red charge/l/h metal/l/h
+w c3 red charge/l/h r3/r/b
+w c3 red cryo/l/h farm/l/h
+w c3 red metal/l/h space/l/h
+e +power/p0 medium-electric-pole 98,288 power=0
+e +power/p1 medium-electric-pole 95,281 power=0
+e +power/p2 medium-electric-pole 95,257 power=0
+e +power/p3 medium-electric-pole 90,250 power=0
+e +power/p4 medium-electric-pole 90,274 power=0
+e +power/p5 medium-electric-pole 74,229 power=0
+e +power/p6 medium-electric-pole 74,234 power=0
+e +power/p7 medium-electric-pole 87,259 power=0
+e +stands/p79_241 medium-electric-pole 79,241
+e +stands/p79_262 medium-electric-pole 79,262
+e +stands/p79_271 medium-electric-pole 79,271
+e +stands/p80_242 medium-electric-pole 80,242
+e +stands/p81_227 small-electric-pole 81,227
+e +stands/p82_262 medium-electric-pole 82,262
+e +stands/p82_268 medium-electric-pole 82,268
+e +stands/p82_270 medium-electric-pole 82,270
+e +stands/p82_276 medium-electric-pole 82,276
+e +stands/p83_249 medium-electric-pole 83,249
+e +stands/p84_227 small-electric-pole 84,227
+e +stands/p85_248 medium-electric-pole 85,248
+e +stands/p87_238 medium-electric-pole 87,238
+e +stands/p94_229 medium-electric-pole 94,229
+e +stands/p95_237 medium-electric-pole 95,237
+e charge/l/h inserter 95,289 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electromagnetic-science-pack","quality":"normal"}]' use_filters=true
+e cryo/l/h inserter 95,291 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"cryogenic-science-pack","quality":"normal"}]' use_filters=true
+e farm/l/h inserter 95,290 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"agricultural-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"agricultural-science-pack","quality":"normal"}]' use_filters=true
+e loop/l/1 transport-belt 96,236 S
+e loop/l/2 transport-belt 96,237 S
+e loop/l/3 transport-belt 96,238 S
+e loop/l/4 transport-belt 96,239 S
+e loop/l/5 transport-belt 96,240 S
+e loop/l/6 transport-belt 96,241 S
+e loop/l/7 transport-belt 96,242 S
+e loop/l/8 transport-belt 96,243 S
+e loop/l/9 transport-belt 96,244 S
+e loop/l/10 transport-belt 96,245 S
+e loop/l/11 transport-belt 96,246 S
+e loop/l/12 transport-belt 96,247 S
+e loop/l/13 transport-belt 96,248 S
+e loop/l/14 transport-belt 96,249 S
+e loop/l/15 transport-belt 96,250 S
+e loop/l/16 transport-belt 96,251 S
+e loop/l/17 transport-belt 96,252 S
+e loop/l/18 transport-belt 96,253 S
+e loop/l/19 transport-belt 96,255 S
+e loop/l/20 transport-belt 96,256 S
+e loop/l/21 transport-belt 96,257 S
+e loop/l/22 transport-belt 96,258 S
+e loop/l/23 transport-belt 96,259 S
+e loop/l/24 transport-belt 96,260 S
+e loop/l/25 transport-belt 96,261 S
+e loop/l/26 transport-belt 96,262 S
+e loop/l/27 transport-belt 96,263 S
+e loop/l/28 transport-belt 96,264 S
+e loop/l/29 transport-belt 96,265 S
+e loop/l/30 transport-belt 96,266 S
+e loop/l/31 transport-belt 96,267 S
+e loop/l/32 transport-belt 96,268 S
+e loop/l/33 transport-belt 96,269 S
+e loop/l/34 transport-belt 96,270 S
+e loop/l/35 transport-belt 96,271 S
+e loop/l/36 transport-belt 96,272 S
+e loop/l/37 transport-belt 96,273 S
+e loop/l/38 transport-belt 96,274 S
+e loop/l/39 transport-belt 96,275 S
+e loop/l/40 transport-belt 96,276 S
+e loop/l/41 transport-belt 96,277 S
+e loop/l/42 transport-belt 96,278 S
+e loop/l/43 transport-belt 96,279 S
+e loop/l/44 transport-belt 96,280 S
+e loop/l/45 transport-belt 96,281 S
+e loop/l/46 transport-belt 96,282 S
+e loop/l/47 transport-belt 96,283 S
+e loop/l/48 transport-belt 96,284 S
+e loop/l/49 transport-belt 96,285 S
+e loop/l/50 transport-belt 96,286 S
+e loop/l/51 transport-belt 96,287 S
+e loop/l/52 transport-belt 96,288 S
+e loop/l/53 transport-belt 96,290 S
+e loop/l/54 transport-belt 96,291 S
+e loop/l/55 transport-belt 96,292 S
+e loop/l/56 transport-belt 96,293 S
+e loop/l/57 transport-belt 96,294 S
+e loop/l/58 transport-belt 96,295 S
+e loop/l/59 transport-belt 96,296 E
+e loop/l/60 transport-belt 97,296
+e loop/l/61 transport-belt 97,295
+e loop/l/62 transport-belt 97,294
+e loop/l/63 transport-belt 97,293
+e loop/l/64 transport-belt 97,292
+e loop/l/65 transport-belt 97,291
+e loop/l/66 transport-belt 97,290
+e loop/l/67 transport-belt 97,289
+e loop/l/68 transport-belt 97,288
+e loop/l/69 transport-belt 97,287
+e loop/l/70 transport-belt 97,286
+e loop/l/71 transport-belt 97,285
+e loop/l/72 transport-belt 97,284
+e loop/l/73 transport-belt 97,283
+e loop/l/74 transport-belt 97,282
+e loop/l/75 transport-belt 97,281
+e loop/l/76 transport-belt 97,280
+e loop/l/77 transport-belt 97,279
+e loop/l/78 transport-belt 97,277
+e loop/l/79 transport-belt 97,276
+e loop/l/80 transport-belt 97,275
+e loop/l/81 transport-belt 97,274
+e loop/l/82 transport-belt 97,273
+e loop/l/83 transport-belt 97,272
+e loop/l/84 transport-belt 97,271
+e loop/l/85 transport-belt 97,270
+e loop/l/86 transport-belt 97,269
+e loop/l/87 transport-belt 97,268
+e loop/l/88 transport-belt 97,267
+e loop/l/89 transport-belt 97,266
+e loop/l/90 transport-belt 97,265
+e loop/l/91 transport-belt 97,264
+e loop/l/92 transport-belt 97,263
+e loop/l/93 transport-belt 97,262
+e loop/l/94 transport-belt 97,261
+e loop/l/95 transport-belt 97,260
+e loop/l/96 transport-belt 97,259
+e loop/l/97 transport-belt 97,258
+e loop/l/98 transport-belt 97,257
+e loop/l/99 transport-belt 97,256
+e loop/l/100 transport-belt 97,255
+e loop/l/101 transport-belt 97,254
+e loop/l/102 transport-belt 97,253
+e loop/l/103 transport-belt 97,252
+e loop/l/104 transport-belt 97,251
+e loop/l/105 transport-belt 97,250
+e loop/l/106 transport-belt 97,249
+e loop/l/107 transport-belt 97,248
+e loop/l/108 transport-belt 97,247
+e loop/l/109 transport-belt 97,246
+e loop/l/110 transport-belt 97,245
+e loop/l/111 transport-belt 97,244
+e loop/l/112 transport-belt 97,243
+e loop/l/113 transport-belt 97,242
+e loop/l/114 transport-belt 97,241
+e loop/l/115 transport-belt 97,240
+e loop/l/116 transport-belt 97,239
+e loop/l/117 transport-belt 97,238
+e loop/l/118 transport-belt 97,237
+e loop/l/119 transport-belt 97,236
+e loop/l/120 transport-belt 94,254 S
+e loop/l/121 transport-belt 94,255 S
+e metal/l/h inserter 95,288 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"metallurgic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallurgic-science-pack","quality":"normal"}]' use_filters=true
+e pad/m/m cargo-landing-pad 91,291
+e purple/l/h inserter 95,254 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"production-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"production-science-pack","quality":"normal"}]' use_filters=true
+e r1/r/b transport-belt 96,254 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e r2/r/b transport-belt 97,278 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e r3/r/b transport-belt 96,289 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e space/l/h inserter 95,287 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"space-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' use_filters=true
+e yellow/l/h inserter 98,278 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"utility-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"utility-science-pack","quality":"normal"}]' use_filters=true

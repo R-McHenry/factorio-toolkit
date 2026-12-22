@@ -1,0 +1,202 @@
+fkp 3 road
+inst e1 stack origin 229,66 rot 0
+inst e1/0 module origin 229,66 rot 0 box 0,0,10,0
+inst e1/0/p literal origin 229,66 rot 0
+inst e1/1 module origin 240,66 rot 0 box 0,0,10,0
+inst e1/1/p literal origin 240,66 rot 0
+inst e1/2 module origin 251,66 rot 0 box 0,0,10,0
+inst e1/2/p literal origin 251,66 rot 0
+inst e1/3 module origin 262,66 rot 0 box 0,0,10,0
+inst e1/3/p literal origin 262,66 rot 0
+inst e1/4 module origin 273,66 rot 0 box 0,0,10,0
+inst e1/4/p literal origin 273,66 rot 0
+inst e1/5 module origin 284,66 rot 0 box 0,0,10,0
+inst e1/5/p literal origin 284,66 rot 0
+inst e1/6 module origin 295,66 rot 0 box 0,0,10,0
+inst e1/6/p literal origin 295,66 rot 0
+inst e1/7 module origin 306,66 rot 0 box 0,0,10,0
+inst e1/7/p literal origin 306,66 rot 0
+inst e1/8 module origin 317,66 rot 0 box 0,0,10,0
+inst e1/8/p literal origin 317,66 rot 0
+inst e1/9 module origin 328,66 rot 0 box 0,0,10,0
+inst e1/9/p literal origin 328,66 rot 0
+inst e1/10 module origin 339,66 rot 0 box 0,0,10,0
+inst e1/10/p literal origin 339,66 rot 0
+inst e1/11 module origin 350,66 rot 0 box 0,0,10,0
+inst e1/11/p literal origin 350,66 rot 0
+inst e1/12 module origin 361,66 rot 0 box 0,0,10,0
+inst e1/12/p literal origin 361,66 rot 0
+inst e1/13 module origin 372,66 rot 0 box 0,0,10,0
+inst e1/13/p literal origin 372,66 rot 0
+inst e1/14 module origin 383,66 rot 0 box 0,0,10,0
+inst e1/14/p literal origin 383,66 rot 0
+inst e1/15 module origin 394,66 rot 0 box 0,0,10,0
+inst e1/15/p literal origin 394,66 rot 0
+inst n1 stack origin 226,142 rot 3
+inst n1/0 module origin 226,142 rot 3 box 0,0,10,0
+inst n1/0/p literal origin 226,142 rot 3
+inst n1/1 module origin 226,131 rot 3 box 0,0,10,0
+inst n1/1/p literal origin 226,131 rot 3
+inst n1/2 module origin 226,120 rot 3 box 0,0,10,0
+inst n1/2/p literal origin 226,120 rot 3
+inst n1/3 module origin 226,109 rot 3 box 0,0,10,0
+inst n1/3/p literal origin 226,109 rot 3
+inst n1/4 module origin 226,98 rot 3 box 0,0,10,0
+inst n1/4/p literal origin 226,98 rot 3
+inst n1/5 module origin 226,87 rot 3 box 0,0,10,0
+inst n1/5/p literal origin 226,87 rot 3
+inst n1/6 module origin 226,76 rot 3 box 0,0,10,0
+inst n1/6/p literal origin 226,76 rot 3
+inst posts module origin 0,0 rot 0 box 199,60,460,149
+inst posts/p literal origin 0,0 rot 0
+net a
+net b
+net c
+net e1/0/a
+net e1/1/a
+net e1/2/a
+net e1/3/a
+net e1/4/a
+net e1/5/a
+net e1/6/a
+net e1/7/a
+net e1/8/a
+net e1/9/a
+net e1/10/a
+net e1/11/a
+net e1/12/a
+net e1/13/a
+net e1/14/a
+net e1/15/a
+net e1/mate0.0
+net e1/mate0.1
+net e1/mate0.2
+net e1/mate0.3
+net e1/mate0.4
+net e1/mate0.5
+net e1/mate0.6
+net e1/mate0.7
+net e1/mate0.8
+net e1/mate0.9
+net e1/mate0.10
+net e1/mate0.11
+net e1/mate0.12
+net e1/mate0.13
+net e1/mate0.14
+net n1/0/a
+net n1/1/a
+net n1/2/a
+net n1/3/a
+net n1/4/a
+net n1/5/a
+net n1/6/a
+net n1/mate0.0
+net n1/mate0.1
+net n1/mate0.2
+net n1/mate0.3
+net n1/mate0.4
+net n1/mate0.5
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p191_140
+w 0 copper +power/p1 +stands/p191_152
+w 0 copper +stands/p191_152 +stands/p194_150
+w 0 copper +stands/p194_150 posts/p/7
+w 0 copper posts/p/7 posts/p/8
+w 0 copper posts/p/8 posts/p/9
+w 0 copper posts/p/9 posts/p/10
+w 0 copper posts/p/10 posts/p/11
+w 0 copper posts/p/11 posts/p/12
+w 0 copper posts/p/12 posts/p/13
+w 0 copper posts/p/13 posts/p/14
+w 0 copper posts/p/14 posts/p/15
+w 0 copper posts/p/15 posts/p/16
+w 0 copper posts/p/16 posts/p/17
+w 0 copper posts/p/17 posts/p/18
+e +power/p0 medium-electric-pole 186,140 power=0
+e +power/p1 medium-electric-pole 186,147 power=0
+e +stands/p191_140 small-electric-pole 191,140
+e +stands/p191_152 small-electric-pole 191,152
+e +stands/p194_150 small-electric-pole 194,150
+e e1/0/p/a pipe-to-ground 229,66 W
+e e1/0/p/b pipe-to-ground 239,66 E
+e e1/1/p/a pipe-to-ground 240,66 W
+e e1/1/p/b pipe-to-ground 250,66 E
+e e1/2/p/a pipe-to-ground 251,66 W
+e e1/2/p/b pipe-to-ground 261,66 E
+e e1/3/p/a pipe-to-ground 262,66 W
+e e1/3/p/b pipe-to-ground 272,66 E
+e e1/4/p/a pipe-to-ground 273,66 W
+e e1/4/p/b pipe-to-ground 283,66 E
+e e1/5/p/a pipe-to-ground 284,66 W
+e e1/5/p/b pipe-to-ground 294,66 E
+e e1/6/p/a pipe-to-ground 295,66 W
+e e1/6/p/b pipe-to-ground 305,66 E
+e e1/7/p/a pipe-to-ground 306,66 W
+e e1/7/p/b pipe-to-ground 316,66 E
+e e1/8/p/a pipe-to-ground 317,66 W
+e e1/8/p/b pipe-to-ground 327,66 E
+e e1/9/p/a pipe-to-ground 328,66 W
+e e1/9/p/b pipe-to-ground 338,66 E
+e e1/10/p/a pipe-to-ground 339,66 W
+e e1/10/p/b pipe-to-ground 349,66 E
+e e1/11/p/a pipe-to-ground 350,66 W
+e e1/11/p/b pipe-to-ground 360,66 E
+e e1/12/p/a pipe-to-ground 361,66 W
+e e1/12/p/b pipe-to-ground 371,66 E
+e e1/13/p/a pipe-to-ground 372,66 W
+e e1/13/p/b pipe-to-ground 382,66 E
+e e1/14/p/a pipe-to-ground 383,66 W
+e e1/14/p/b pipe-to-ground 393,66 E
+e e1/15/p/a pipe-to-ground 394,66 W
+e e1/15/p/b pipe-to-ground 404,66 E
+e n1/0/p/a pipe-to-ground 226,142 S
+e n1/0/p/b pipe-to-ground 226,132
+e n1/1/p/a pipe-to-ground 226,131 S
+e n1/1/p/b pipe-to-ground 226,121
+e n1/2/p/a pipe-to-ground 226,120 S
+e n1/2/p/b pipe-to-ground 226,110
+e n1/3/p/a pipe-to-ground 226,109 S
+e n1/3/p/b pipe-to-ground 226,99
+e n1/4/p/a pipe-to-ground 226,98 S
+e n1/4/p/b pipe-to-ground 226,88
+e n1/5/p/a pipe-to-ground 226,87 S
+e n1/5/p/b pipe-to-ground 226,77
+e n1/6/p/a pipe-to-ground 226,76 S
+e n1/6/p/b pipe-to-ground 226,66
+e posts/p/1 roboport 222,133
+e posts/p/2 roboport 240,86
+e posts/p/3 roboport 285,62
+e posts/p/4 roboport 333,62
+e posts/p/5 roboport 381,62
+e posts/p/6 roboport 410,84
+e posts/p/7 big-electric-pole 200,149
+e posts/p/8 big-electric-pole 225,133
+e posts/p/9 big-electric-pole 234,110
+e posts/p/10 big-electric-pole 243,86
+e posts/p/11 big-electric-pole 266,74
+e posts/p/12 big-electric-pole 288,62
+e posts/p/13 big-electric-pole 312,62
+e posts/p/14 big-electric-pole 336,62
+e posts/p/15 big-electric-pole 360,62
+e posts/p/16 big-electric-pole 384,62
+e posts/p/17 big-electric-pole 399,73
+e posts/p/18 big-electric-pole 413,84
+e ~a/p0 pipe 226,143 W net=a
+e ~a/p1 pipe 226,144 W net=a
+e ~a/p1.p0 pipe 228,66 W net=a
+e ~a/p1.p1 pipe 227,66 W net=a
+e ~a/p1.p2 pipe 227,65 W net=a
+e ~a/p1.p3 pipe 226,65 W net=a
+e ~a/p2 pipe 226,145 W net=a
+e ~a/p2.g0 pipe-to-ground 405,98 S net=a
+e ~a/p2.g1 pipe-to-ground 405,88 net=a
+e ~a/p2.g2 pipe-to-ground 405,87 S net=a
+e ~a/p2.g3 pipe-to-ground 405,77 net=a
+e ~a/p2.g4 pipe-to-ground 405,76 S net=a
+e ~a/p2.g5 pipe-to-ground 405,67 net=a
+e ~a/p2.p0 pipe 405,99 W net=a
+e ~a/p2.p1 pipe 405,66 W net=a
+e ~a/p3 pipe 226,146 W net=a
+e ~a/p4 pipe 225,146 W net=a

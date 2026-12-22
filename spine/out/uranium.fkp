@@ -1,0 +1,218 @@
+fkp 3 uranium
+inst iron module origin 417,84 rot 0 box 0,0,0,0
+inst iron/m literal origin 417,84 rot 0
+inst row stack origin 441,104 rot 2
+inst row/0 module origin 441,104 rot 2 box 0,-3,6,3
+inst row/0/b literal origin 441,104 rot 2
+inst row/0/n1 module origin 440,106 rot 0 box -1,-1,1,1
+inst row/0/n1/m literal origin 440,106 rot 0
+inst row/0/n2 module origin 437,106 rot 0 box -1,-1,1,1
+inst row/0/n2/m literal origin 437,106 rot 0
+inst row/0/p literal origin 441,104 rot 2
+inst row/0/s1 module origin 440,102 rot 2 box -1,-1,1,1
+inst row/0/s1/m literal origin 440,102 rot 2
+inst row/0/s2 module origin 437,102 rot 2 box -1,-1,1,1
+inst row/0/s2/m literal origin 437,102 rot 2
+inst row/1 module origin 434,104 rot 2 box 0,-3,6,3
+inst row/1/b literal origin 434,104 rot 2
+inst row/1/n1 module origin 433,106 rot 0 box -1,-1,1,1
+inst row/1/n1/m literal origin 433,106 rot 0
+inst row/1/n2 module origin 430,106 rot 0 box -1,-1,1,1
+inst row/1/n2/m literal origin 430,106 rot 0
+inst row/1/p literal origin 434,104 rot 2
+inst row/1/s1 module origin 433,102 rot 2 box -1,-1,1,1
+inst row/1/s1/m literal origin 433,102 rot 2
+inst row/1/s2 module origin 430,102 rot 2 box -1,-1,1,1
+inst row/1/s2/m literal origin 430,102 rot 2
+inst row/2 module origin 427,104 rot 2 box 0,-3,6,3
+inst row/2/b literal origin 427,104 rot 2
+inst row/2/n1 module origin 426,106 rot 0 box -1,-1,1,1
+inst row/2/n1/m literal origin 426,106 rot 0
+inst row/2/n2 module origin 423,106 rot 0 box -1,-1,1,1
+inst row/2/n2/m literal origin 423,106 rot 0
+inst row/2/p literal origin 427,104 rot 2
+inst row/2/s1 module origin 426,102 rot 2 box -1,-1,1,1
+inst row/2/s1/m literal origin 426,102 rot 2
+inst row/2/s2 module origin 423,102 rot 2 box -1,-1,1,1
+inst row/2/s2/m literal origin 423,102 rot 2
+inst works module origin 0,0 rot 0 box 412,83,431,104
+inst works/l literal origin 0,0 rot 0
+net acid
+net row/0/a
+net row/1/a
+net row/2/a
+net row/mate0.0
+net row/mate0.1
+cover power
+cover stands
+w 0 copper +power/p0 +power/p9
+w 0 copper +power/p0 +power/p10
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p3 +power/p10
+w 0 copper +power/p3 +stands/p413_84
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +power/p6
+w 0 copper +power/p5 +power/p7
+w 0 copper +power/p6 +power/p8
+w 0 copper +stands/p399_73 +stands/p413_84
+e +power/p0 medium-electric-pole 424,86 power=0
+e +power/p1 medium-electric-pole 416,95 power=0
+e +power/p2 medium-electric-pole 427,94 power=0
+e +power/p3 medium-electric-pole 416,89 power=0
+e +power/p4 medium-electric-pole 428,103 power=0
+e +power/p5 medium-electric-pole 435,103 power=0
+e +power/p6 medium-electric-pole 421,103 power=0
+e +power/p7 medium-electric-pole 442,102 power=0
+e +power/p8 medium-electric-pole 423,95 power=0
+e +power/p9 medium-electric-pole 428,88 power=0
+e +power/p10 medium-electric-pole 420,86 power=0
+e +stands/p399_73 big-electric-pole 399,73
+e +stands/p413_84 big-electric-pole 413,84
+e iron/m/m requester-chest 417,84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e row/0/b/1 transport-belt 441,104 W
+e row/0/b/2 transport-belt 440,104 W
+e row/0/b/3 transport-belt 439,104 W
+e row/0/b/4 transport-belt 438,104 W
+e row/0/b/5 transport-belt 437,104 W
+e row/0/b/6 transport-belt 436,104 W
+e row/0/b/7 transport-belt 435,104 W
+e row/0/n1/m/m electric-mining-drill 440,106 resource=uranium-ore
+e row/0/n2/m/m electric-mining-drill 437,106 resource=uranium-ore
+e row/0/p/1 pipe 435,106 S
+e row/0/p/2 pipe 435,102 S
+e row/0/s1/m/m electric-mining-drill 440,102 S resource=uranium-ore
+e row/0/s2/m/m electric-mining-drill 437,102 S resource=uranium-ore
+e row/1/b/1 transport-belt 434,104 W
+e row/1/b/2 transport-belt 433,104 W
+e row/1/b/3 transport-belt 432,104 W
+e row/1/b/4 transport-belt 431,104 W
+e row/1/b/5 transport-belt 430,104 W
+e row/1/b/6 transport-belt 429,104 W
+e row/1/b/7 transport-belt 428,104 W
+e row/1/n1/m/m electric-mining-drill 433,106 resource=uranium-ore
+e row/1/n2/m/m electric-mining-drill 430,106 resource=uranium-ore
+e row/1/p/1 pipe 428,106 S
+e row/1/p/2 pipe 428,102 S
+e row/1/s1/m/m electric-mining-drill 433,102 S resource=uranium-ore
+e row/1/s2/m/m electric-mining-drill 430,102 S resource=uranium-ore
+e row/2/b/1 transport-belt 427,104 W
+e row/2/b/2 transport-belt 426,104 W
+e row/2/b/3 transport-belt 425,104 W
+e row/2/b/4 transport-belt 424,104 W
+e row/2/b/5 transport-belt 423,104 W
+e row/2/b/6 transport-belt 422,104 W
+e row/2/b/7 transport-belt 421,104 W
+e row/2/n1/m/m electric-mining-drill 426,106 resource=uranium-ore
+e row/2/n2/m/m electric-mining-drill 423,106 resource=uranium-ore
+e row/2/p/1 pipe 421,106 S
+e row/2/p/2 pipe 421,102 S
+e row/2/s1/m/m electric-mining-drill 426,102 S resource=uranium-ore
+e row/2/s2/m/m electric-mining-drill 423,102 S resource=uranium-ore
+e works/l/1 transport-belt 419,104
+e works/l/2 transport-belt 419,103
+e works/l/3 transport-belt 419,102
+e works/l/4 transport-belt 419,101
+e works/l/5 transport-belt 419,100
+e works/l/6 transport-belt 419,99
+e works/l/7 transport-belt 419,98
+e works/l/8 transport-belt 419,97
+e works/l/9 transport-belt 419,96
+e works/l/10 transport-belt 419,95
+e works/l/11 transport-belt 419,94
+e works/l/12 transport-belt 420,104 W
+e works/l/13 transport-belt 419,93 E
+e works/l/14 transport-belt 420,93 E
+e works/l/15 transport-belt 421,93 E
+e works/l/16 transport-belt 422,93 E
+e works/l/17 transport-belt 423,93 E
+e works/l/18 transport-belt 424,93 E
+e works/l/19 transport-belt 425,93 E
+e works/l/20 transport-belt 426,93 E
+e works/l/21 transport-belt 427,93 E
+e works/l/22 transport-belt 428,93 E
+e works/l/23 transport-belt 429,93 E
+e works/l/24 transport-belt 430,93 E
+e works/l/25 transport-belt 431,93 E
+e works/l/26 centrifuge 421,90 recipe=uranium-processing
+e works/l/28 inserter 421,88 S
+e works/l/29 centrifuge 424,90 recipe=uranium-processing
+e works/l/31 inserter 424,88 S
+e works/l/32 centrifuge 427,90 recipe=uranium-processing
+e works/l/34 inserter 427,88 S
+e works/l/35 centrifuge 430,90 recipe=uranium-processing
+e works/l/37 inserter 430,88 S
+e works/l/38 transport-belt 431,87 W
+e works/l/39 transport-belt 430,87 W
+e works/l/40 transport-belt 429,87 W
+e works/l/41 transport-belt 428,87 W
+e works/l/42 transport-belt 427,87 W
+e works/l/43 transport-belt 426,87 W
+e works/l/44 transport-belt 425,87 W
+e works/l/45 transport-belt 424,87 W
+e works/l/46 transport-belt 423,87 W
+e works/l/47 transport-belt 422,87 W
+e works/l/48 transport-belt 421,87 W
+e works/l/49 transport-belt 420,87 W
+e works/l/50 transport-belt 419,87 W
+e works/l/51 transport-belt 418,87 W
+e works/l/52 transport-belt 417,87 W
+e works/l/53 transport-belt 416,87 W
+e works/l/54 transport-belt 415,87 W
+e works/l/55 transport-belt 414,87 S
+e works/l/56 transport-belt 414,88 S
+e works/l/57 transport-belt 414,89 S
+e works/l/58 transport-belt 414,90 S
+e works/l/59 transport-belt 414,91 S
+e works/l/60 transport-belt 414,92 S
+e works/l/61 transport-belt 414,93 S
+e works/l/62 transport-belt 414,94 S
+e works/l/63 transport-belt 414,95 S
+e works/l/64 transport-belt 414,96 S
+e works/l/65 transport-belt 414,97 S
+e works/l/66 transport-belt 414,98 S
+e works/l/67 inserter 413,89 E
+e works/l/68 steel-chest 412,89
+e works/l/69 inserter 413,90 E
+e works/l/70 steel-chest 412,90
+e works/l/71 inserter 413,91 E
+e works/l/72 steel-chest 412,91
+e works/l/73 inserter 413,92 E
+e works/l/74 steel-chest 412,92
+e works/l/75 inserter 413,93 E
+e works/l/76 steel-chest 412,93
+e works/l/77 inserter 413,94 E
+e works/l/78 steel-chest 412,94
+e works/l/79 inserter 413,95 E
+e works/l/80 steel-chest 412,95
+e works/l/81 inserter 413,96 E
+e works/l/82 steel-chest 412,96
+e works/l/83 inserter 413,97 E
+e works/l/84 steel-chest 412,97
+e works/l/85 inserter 413,98 E
+e works/l/86 steel-chest 412,98
+e works/l/90 inserter 418,84 W
+e works/l/91 inserter 422,84 W
+e works/l/92 passive-provider-chest 423,84
+e works/l/a assembling-machine-2 420,84 recipe=uranium-fuel-cell
+e works/l/h0 inserter 421,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
+e works/l/h1 inserter 424,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
+e works/l/h2 inserter 427,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
+e works/l/h3 inserter 430,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
+e works/l/u5 inserter 419,86 S filters='[{"comparator":"=","index":1,"name":"uranium-235","quality":"normal"}]' use_filters=true
+e works/l/u8 inserter 421,86 S filters='[{"comparator":"=","index":1,"name":"uranium-238","quality":"normal"}]' use_filters=true
+e ~acid/g0 pipe-to-ground 420,99 E net=acid
+e ~acid/g1 pipe-to-ground 410,99 W net=acid
+e ~acid/g2 pipe-to-ground 420,105 S net=acid
+e ~acid/g3 pipe-to-ground 420,103 net=acid
+e ~acid/p0 pipe 420,102 S net=acid
+e ~acid/p1 pipe 420,101 S net=acid
+e ~acid/p2 pipe 420,100 S net=acid
+e ~acid/p3 pipe 421,100 S net=acid
+e ~acid/p4 pipe 421,99 S net=acid
+e ~acid/p5 pipe 409,99 S net=acid
+e ~acid/p6 pipe 408,99 S net=acid
+e ~acid/p7 pipe 407,99 S net=acid
+e ~acid/p8 pipe 406,99 S net=acid
+e ~acid/p9 pipe 420,106 S net=acid

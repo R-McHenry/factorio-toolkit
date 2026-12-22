@@ -1,8 +1,4 @@
 fkp 3 mall2
-inst am module origin 76,274 rot 2 box 0,-1,0,0
-inst am/c module origin 76,275 rot 2 box 0,0,0,0
-inst am/c/m literal origin 76,275 rot 2
-inst am/l literal origin 76,274 rot 2
 inst br module origin 85,272 rot 1 box 0,-1,0,0
 inst br/b literal origin 86,272 rot 1
 inst br/l literal origin 85,272 rot 1
@@ -166,7 +162,7 @@ w 0 copper +power/p1 +power/p10
 w 0 copper +power/p1 +power/p16
 w 0 copper +power/p2 +power/p13
 w 0 copper +power/p2 +power/p19
-w 0 copper +power/p3 +power/p17
+w 0 copper +power/p3 +power/p6
 w 0 copper +power/p3 +power/p21
 w 0 copper +power/p4 +power/p5
 w 0 copper +power/p4 +power/p7
@@ -174,21 +170,20 @@ w 0 copper +power/p4 +power/p12
 w 0 copper +power/p4 =counts/p1
 w 0 copper +power/p5 +power/p9
 w 0 copper +power/p5 +power/p14
-w 0 copper +power/p6 +power/p14
-w 0 copper +power/p6 +power/p17
+w 0 copper +power/p6 +power/p18
 w 0 copper +power/p6 +power/p20
-w 0 copper +power/p8 +power/p18
+w 0 copper +power/p8 +power/p17
 w 0 copper +power/p11 +power/p19
-w 0 copper +power/p12 +power/p18
-w 0 copper +power/p14 =counts/p1
+w 0 copper +power/p12 +power/p17
+w 0 copper +power/p14 +power/p18
 w 0 copper +power/p15 +power/p21
 w 0 copper +power/p16 +power/p22
+w 0 copper +power/p17 =counts/p1
 w 0 copper +power/p18 =counts/p1
 w 0 copper +power/p22 +stands/p44_255
 w 0 copper +stands/p44_255 +stands/p46_255
-w counts red =counts/p1 am/l/h
 w counts red =counts/p1 i5/l/out
-w counts red am/l/h ld/l/h
+w counts red =counts/p1 ld/l/h
 w counts red br/l/h cu/l/h
 w counts red br/l/h pu/l/h
 w counts red co/l/h cu/l/h
@@ -209,7 +204,7 @@ e +power/p2 medium-electric-pole 50,272 power=0
 e +power/p3 medium-electric-pole 82,268 power=0
 e +power/p4 medium-electric-pole 65,268 power=0
 e +power/p5 medium-electric-pole 72,266 power=0
-e +power/p6 medium-electric-pole 79,271 power=0
+e +power/p6 medium-electric-pole 82,271 power=0
 e +power/p7 medium-electric-pole 63,260 power=0
 e +power/p8 medium-electric-pole 63,280 power=0
 e +power/p9 medium-electric-pole 72,260 power=0
@@ -220,8 +215,8 @@ e +power/p13 medium-electric-pole 57,272 power=0
 e +power/p14 medium-electric-pole 75,269 power=0
 e +power/p15 medium-electric-pole 79,262 power=0
 e +power/p16 medium-electric-pole 46,265 power=0
-e +power/p17 medium-electric-pole 82,270 power=0
-e +power/p18 medium-electric-pole 67,278 power=0
+e +power/p17 medium-electric-pole 67,278 power=0
+e +power/p18 medium-electric-pole 75,271 power=0
 e +power/p19 medium-electric-pole 50,278 power=0
 e +power/p20 medium-electric-pole 82,276 power=0
 e +power/p21 medium-electric-pole 82,262 power=0
@@ -229,8 +224,6 @@ e +power/p22 medium-electric-pole 45,260 power=0
 e +stands/p44_255 medium-electric-pole 44,255
 e +stands/p46_255 medium-electric-pole 46,255
 e =counts/p1 medium-electric-pole 70,272
-e am/c/m/m requester-chest 76,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"assembling-machine-2","quality":"normal"}],"index":1}]}'
-e am/l/h fast-inserter 76,274 S circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"assembling-machine-2","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"assembling-machine-2","quality":"normal"}]' use_filters=true
 e br/b/b transport-belt 86,272 W
 e br/l/h fast-inserter 85,272 E circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
 e co/c/m/m requester-chest 82,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
@@ -452,10 +445,10 @@ e n6/a/m/m assembling-machine-2 63,264 recipe=beacon
 e n6/l/in1 fast-inserter 62,266 S
 e n6/l/in2 fast-inserter 64,266 S
 e n6/l/out fast-inserter 63,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"beacon","type":"item"}}'
-e n7/a/m/m assembling-machine-2 66,264 recipe=assembling-machine-3
+e n7/a/m/m assembling-machine-2 66,264 recipe=solar-panel
 e n7/l/in1 fast-inserter 65,266 S
 e n7/l/in2 fast-inserter 67,266 S
-e n7/l/out fast-inserter 66,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-3","type":"item"}}'
+e n7/l/out fast-inserter 66,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"solar-panel","type":"item"}}'
 e n8/a/m/m assembling-machine-2 69,264 recipe=heat-exchanger
 e n8/l/in1 fast-inserter 68,266 S
 e n8/l/in2 fast-inserter 70,266 S

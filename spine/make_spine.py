@@ -26,6 +26,7 @@ HEAD = {                         # the smelter columns' outlets and the east str
     "stone": [[(137, 98), (137, 102), (125, 102)]], "brick": [[(138, 98), (138, 103), (128, 103)]]}
 TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),                        # circuits
         ("fe1", 106, "E"), ("coal", 108, "E"), ("coal", 157, "E"), ("iron", 158, "E"), ("steel", 164, "E"),   # steel, oil
+        ("brick", 104, "E"),                                                                   # concrete
         ("iron", 150, "W"), ("circuit", 151, "W"), ("brick", 153, "W"), ("copper", 161, "W"),
         ("steel", 162, "W"), ("stone", 163, "W"),                                              # mall
         ("copper", 188, "W"), ("iron", 203, "W"), ("circuit", 204, "W"),                       # red and green

@@ -18,8 +18,9 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 CAT = Catalog.load()
 GROUND = read_terrain(os.path.join(HERE, "ground.txt"))
-HARD = frozenset(GROUND.blocking()) | frozenset(GROUND.cliffs)
-SOFT = frozenset(GROUND.trees) | frozenset(c for v in GROUND.rocks.values() for c in v)
+EAST = read_terrain(os.path.join(HERE, "ground-east.txt"))         # x 150..560, for the uranium site
+HARD = frozenset().union(*(frozenset(g.blocking()) | frozenset(g.cliffs) for g in (GROUND, EAST)))
+SOFT = frozenset().union(*(frozenset(g.trees) | frozenset(c for v in g.rocks.values() for c in v) for g in (GROUND, EAST)))
 WOOD, IRON = "small-electric-pole", "medium-electric-pole"
 REACH = 9
 
@@ -40,10 +41,15 @@ def is_pole(e):
     return e.name.endswith("electric-pole") or e.name == "substation"
 
 
+SCAFFOLD = {"starter", "ovens", "bank", "beltry", "kiosk"}       # comes out again
+
+
 class Stands:
-    """The layouts compiled before `name`: the cells they take, their poles and the copper between them."""
-    def __init__(self, before):
+    """The layouts compiled before `name`: the cells they take, their poles and the copper between them.
+    With `lasting`, the poles of the scaffolding are not among them (its cells still are)."""
+    def __init__(self, before, lasting=False):
         self.cells, self.poles, self.wires, self.ports = set(), {}, set(), {}
+        brief = set()
         for n in before:
             f = os.path.join(OUT, n + ".fkp")
             if not os.path.exists(f):
@@ -56,11 +62,15 @@ class Stands:
                 if is_pole(e):
                     self.poles[p] = e.name
                     at[k] = p
+                    if not k.startswith("+stands"):
+                        (brief.add if n in SCAFFOLD else brief.discard)(p)
                 if e.name == "roboport":
                     self.ports[p] = n
             for w in l.wires:
                 if w.colour == "copper" and w.a in at and w.b in at:
                     self.wires.add(frozenset((at[w.a], at[w.b])))
+        if lasting:
+            self.poles = {p: n for p, n in self.poles.items() if p not in brief}
 
     def near(self, lay, box, reach=REACH + 1):
         x0, y0, x1, y1 = box
@@ -87,7 +97,7 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     longer stand when this one is pasted."""
     force(research=research)
     before = ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
-    stands = Stands([b for b in before if b not in gone])
+    stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]
     t = asks(d)

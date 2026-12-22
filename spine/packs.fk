@@ -1,0 +1,27 @@
+# The labs' loop, second length (rows 236-296): purple and yellow science join it beside their ribs, and what
+# comes down from orbit joins it off the landing pad at its south end. The tile at (96,235) turns south.
+import Reader, Onto from "sushi.fk"
+param hand = inserter
+param some = 60
+
+module Belts box (94, 236) (99, 296) {
+  l = Literal<file="ents/packbelts.ent"> @(0, 0)
+}
+module Pad box (-4, -4) (3, 3) {
+  m = Literal<file="ents/single.ent", entity=cargo-landing-pad> @(0, 0)
+}
+loop = Belts @(0, 0)
+r1 = Reader @(96, 254)
+purple = Onto<item=production-science-pack, limit=$some, hand=$hand> @(95, 254, rot 3)
+wire c1 red: r1.count -> purple.gate
+r2 = Reader @(97, 278)
+yellow = Onto<item=utility-science-pack, limit=$some, hand=$hand> @(98, 278, rot 1)
+wire c2 red: r2.count -> yellow.gate
+pad = Pad @(91, 291)
+r3 = Reader @(96, 289)
+space = Onto<item=space-science-pack, limit=$some, hand=$hand> @(95, 287, rot 3)
+metal = Onto<item=metallurgic-science-pack, limit=$some, hand=$hand> @(95, 288, rot 3)
+charge = Onto<item=electromagnetic-science-pack, limit=$some, hand=$hand> @(95, 289, rot 3)
+farm = Onto<item=agricultural-science-pack, limit=$some, hand=$hand> @(95, 290, rot 3)
+cryo = Onto<item=cryogenic-science-pack, limit=$some, hand=$hand> @(95, 291, rot 3)
+wire c3 red: r3.count -> space.gate, metal.gate, charge.gate, farm.gate, cryo.gate

@@ -1,0 +1,198 @@
+fkp 3 silo
+inst c1 module origin 230,256 rot 0 box -1,-1,1,1
+inst c1/m literal origin 230,256 rot 0
+inst c2 module origin 236,256 rot 0 box -1,-1,1,1
+inst c2/m literal origin 236,256 rot 0
+inst c3 module origin 242,256 rot 0 box -1,-1,1,1
+inst c3/m literal origin 242,256 rot 0
+inst c4 module origin 248,256 rot 0 box -1,-1,1,1
+inst c4/m literal origin 248,256 rot 0
+inst f1 module origin 230,263 rot 0 box -1,-1,1,1
+inst f1/m literal origin 230,263 rot 0
+inst f2 module origin 236,263 rot 0 box -1,-1,1,1
+inst f2/m literal origin 236,263 rot 0
+inst f3 module origin 242,263 rot 0 box -1,-1,1,1
+inst f3/m literal origin 242,263 rot 0
+inst f4 module origin 248,263 rot 0 box -1,-1,1,1
+inst f4/m literal origin 248,263 rot 0
+inst pole module origin 0,0 rot 0 box 221,266,221,266
+inst pole/p literal origin 0,0 rot 0
+inst port_ module origin 222,284 rot 0 box -2,-2,1,1
+inst port_/p literal origin 222,284 rot 0
+inst silo module origin 230,276 rot 0 box -4,-4,4,4
+inst silo/m literal origin 230,276 rot 0
+net lds
+net light
+net pu
+net rf
+net solid
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p6
+w 0 copper +power/p3 pole/p/1
+w 0 copper +power/p6 +power/p7
+w 0 copper +stands/p205_266 +stands/p213_266
+w 0 copper +stands/p213_266 pole/p/1
+e +power/p0 medium-electric-pole 238,264 power=0
+e +power/p1 medium-electric-pole 234,258 power=0
+e +power/p2 medium-electric-pole 244,258 power=0
+e +power/p3 medium-electric-pole 229,269 power=0
+e +power/p4 medium-electric-pole 244,264 power=0
+e +power/p5 medium-electric-pole 234,264 power=0
+e +power/p6 medium-electric-pole 228,271 power=0
+e +power/p7 medium-electric-pole 225,279 power=0
+e +stands/p205_266 medium-electric-pole 205,266
+e +stands/p213_266 medium-electric-pole 213,266
+e c1/m/m chemical-plant 230,256 recipe=solid-fuel-from-light-oil
+e c2/m/m chemical-plant 236,256 recipe=solid-fuel-from-light-oil
+e c3/m/m chemical-plant 242,256 recipe=solid-fuel-from-light-oil
+e c4/m/m chemical-plant 248,256 recipe=solid-fuel-from-light-oil
+e f1/m/m assembling-machine-2 230,263 recipe=rocket-fuel
+e f2/m/m assembling-machine-2 236,263 recipe=rocket-fuel
+e f3/m/m assembling-machine-2 242,263 recipe=rocket-fuel
+e f4/m/m assembling-machine-2 248,263 recipe=rocket-fuel
+e pole/p/1 medium-electric-pole 221,266
+e port_/p/m roboport 222,284
+e silo/m/m rocket-silo 230,276 recipe=rocket-part
+e ~lds/b0 transport-belt 215,262 E net=lds
+e ~lds/b1 transport-belt 216,262 E net=lds
+e ~lds/b2 transport-belt 217,262 E net=lds
+e ~lds/b3 transport-belt 218,262 E net=lds
+e ~lds/b4 transport-belt 219,262 E net=lds
+e ~lds/b5 transport-belt 220,262 E net=lds
+e ~lds/b6 transport-belt 221,262 E net=lds
+e ~lds/b7 transport-belt 222,262 E net=lds
+e ~lds/b8 transport-belt 223,262 E net=lds
+e ~lds/b9 transport-belt 224,262 E net=lds
+e ~lds/b10 transport-belt 225,262 E net=lds
+e ~lds/b11 transport-belt 226,262 S net=lds
+e ~lds/b12 transport-belt 226,263 S net=lds
+e ~lds/b13 transport-belt 226,264 S net=lds
+e ~lds/b14 transport-belt 226,265 S net=lds
+e ~lds/b15 transport-belt 226,266 S net=lds
+e ~lds/b16 transport-belt 226,267 S net=lds
+e ~lds/b17 transport-belt 226,268 S net=lds
+e ~lds/b18 transport-belt 226,269 S net=lds
+e ~lds/i0 long-handed-inserter 226,271 net=lds
+e ~light/g0 pipe-to-ground 234,254 E net=light
+e ~light/g1 pipe-to-ground 230,254 W net=light
+e ~light/g2 pipe-to-ground 240,254 E net=light
+e ~light/g3 pipe-to-ground 236,254 W net=light
+e ~light/g4 pipe-to-ground 246,254 E net=light
+e ~light/g5 pipe-to-ground 242,254 W net=light
+e ~light/g6 pipe-to-ground 230,260 S net=light
+e ~light/g7 pipe-to-ground 230,253 net=light
+e ~light/g8 pipe-to-ground 239,261 S net=light
+e ~light/g9 pipe-to-ground 239,254 net=light
+e ~light/g10 pipe-to-ground 244,262 E net=light
+e ~light/g11 pipe-to-ground 240,262 W net=light
+e ~light/g12 pipe-to-ground 248,260 S net=light
+e ~light/g13 pipe-to-ground 248,254 net=light
+e ~light/p0 pipe 229,254 E net=light
+e ~light/p1 pipe 229,253 E net=light
+e ~light/p2 pipe 229,252 E net=light
+e ~light/p3 pipe 228,252 E net=light
+e ~light/p4 pipe 227,252 E net=light
+e ~light/p5 pipe 226,252 E net=light
+e ~light/p6 pipe 225,252 E net=light
+e ~light/p7 pipe 235,254 E net=light
+e ~light/p8 pipe 241,254 E net=light
+e ~light/p9 pipe 247,254 E net=light
+e ~light/p10 pipe 230,261 E net=light
+e ~light/p11 pipe 230,252 E net=light
+e ~light/p12 pipe 236,261 E net=light
+e ~light/p13 pipe 237,261 E net=light
+e ~light/p14 pipe 238,261 E net=light
+e ~light/p15 pipe 238,262 E net=light
+e ~light/p16 pipe 239,262 E net=light
+e ~light/p17 pipe 239,253 E net=light
+e ~light/p18 pipe 240,253 E net=light
+e ~light/p19 pipe 241,253 E net=light
+e ~light/p20 pipe 242,261 E net=light
+e ~light/p21 pipe 243,261 E net=light
+e ~light/p22 pipe 244,261 E net=light
+e ~light/p23 pipe 245,261 E net=light
+e ~light/p24 pipe 245,262 E net=light
+e ~light/p25 pipe 248,261 E net=light
+e ~light/p26 pipe 248,253 E net=light
+e ~light/p27 pipe 247,253 E net=light
+e ~pu/b0 transport-belt 215,274 E net=pu
+e ~pu/b1 transport-belt 216,274 E net=pu
+e ~pu/b2 transport-belt 217,274 E net=pu
+e ~pu/b3 transport-belt 218,274 E net=pu
+e ~pu/b4 transport-belt 219,274 E net=pu
+e ~pu/b5 transport-belt 220,274 E net=pu
+e ~pu/b6 transport-belt 221,274 E net=pu
+e ~pu/b7 transport-belt 222,274 E net=pu
+e ~pu/b8 transport-belt 223,274 E net=pu
+e ~pu/i0 long-handed-inserter 225,274 W net=pu
+e ~rf/b0 transport-belt 247,268 W net=rf
+e ~rf/b1 transport-belt 246,268 W net=rf
+e ~rf/b2 transport-belt 245,268 W net=rf
+e ~rf/b3 transport-belt 244,268 W net=rf
+e ~rf/b4 transport-belt 243,268 W net=rf
+e ~rf/b5 transport-belt 242,268 W net=rf
+e ~rf/b6 transport-belt 241,268 W net=rf
+e ~rf/b7 transport-belt 240,268 W net=rf
+e ~rf/b8 transport-belt 239,268 W net=rf
+e ~rf/b9 transport-belt 238,268 W net=rf
+e ~rf/b10 transport-belt 237,268 W net=rf
+e ~rf/b11 transport-belt 236,268 W net=rf
+e ~rf/b12 transport-belt 235,268 W net=rf
+e ~rf/b13 transport-belt 234,268 W net=rf
+e ~rf/b14 transport-belt 233,268 W net=rf
+e ~rf/b15 transport-belt 232,268 W net=rf
+e ~rf/b16 transport-belt 231,268 S net=rf
+e ~rf/b17 transport-belt 231,269 S net=rf
+e ~rf/i0 long-handed-inserter 231,271 net=rf
+e ~rf/i1 long-handed-inserter 231,266 net=rf
+e ~rf/i2 long-handed-inserter 235,266 net=rf
+e ~rf/i3 long-handed-inserter 241,266 net=rf
+e ~rf/i4 long-handed-inserter 247,266 net=rf
+e ~solid/b0 transport-belt 231,259 E net=solid
+e ~solid/b1 transport-belt 232,259 E net=solid
+e ~solid/b2 transport-belt 233,259 E net=solid
+e ~solid/b3 transport-belt 234,259 E net=solid
+e ~solid/b4 transport-belt 235,259 E net=solid
+e ~solid/b5 transport-belt 236,259 E net=solid
+e ~solid/b6 transport-belt 237,259 E net=solid
+e ~solid/b7 transport-belt 238,259 E net=solid
+e ~solid/b8 transport-belt 239,259 E net=solid
+e ~solid/b9 transport-belt 240,259 E net=solid
+e ~solid/b10 transport-belt 241,259 E net=solid
+e ~solid/b11 transport-belt 242,259 E net=solid
+e ~solid/b12 transport-belt 243,259 E net=solid
+e ~solid/b13 transport-belt 244,259 E net=solid
+e ~solid/b14 transport-belt 245,259 E net=solid
+e ~solid/b15 transport-belt 246,259 E net=solid
+e ~solid/b16 transport-belt 247,259 E net=solid
+e ~solid/b17 transport-belt 247,260 W net=solid
+e ~solid/b18 transport-belt 246,260 W net=solid
+e ~solid/b19 transport-belt 245,260 W net=solid
+e ~solid/b20 transport-belt 244,260 W net=solid
+e ~solid/b21 transport-belt 243,260 W net=solid
+e ~solid/b22 transport-belt 242,260 W net=solid
+e ~solid/b23 transport-belt 241,260 W net=solid
+e ~solid/b24 transport-belt 240,260 W net=solid
+e ~solid/b25 transport-belt 239,260 W net=solid
+e ~solid/b26 transport-belt 238,260 W net=solid
+e ~solid/b27 transport-belt 237,260 W net=solid
+e ~solid/b28 transport-belt 236,260 W net=solid
+e ~solid/b29 transport-belt 235,260 W net=solid
+e ~solid/b30 transport-belt 234,260 W net=solid
+e ~solid/b31 transport-belt 233,260 W net=solid
+e ~solid/b32 transport-belt 232,260 W net=solid
+e ~solid/b33 transport-belt 231,260 net=solid
+e ~solid/i0 long-handed-inserter 231,261 net=solid
+e ~solid/i1 long-handed-inserter 235,261 net=solid
+e ~solid/i2 long-handed-inserter 241,261 net=solid
+e ~solid/i3 long-handed-inserter 247,261 net=solid
+e ~solid/i4 fast-inserter 231,258 net=solid
+e ~solid/i5 long-handed-inserter 235,258 net=solid
+e ~solid/i6 long-handed-inserter 241,258 net=solid
+e ~solid/i7 long-handed-inserter 247,258 net=solid

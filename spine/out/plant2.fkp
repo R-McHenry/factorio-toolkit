@@ -19,8 +19,8 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p1 +stands/p-13_-11
-e +power/p0 medium-electric-pole -12,-24 power=0
-e +power/p1 medium-electric-pole -16,-19 power=0
+e +power/p0 small-electric-pole -12,-24 power=0
+e +power/p1 small-electric-pole -12,-18 power=0
 e +stands/p-13_-11 medium-electric-pole -13,-11
 e e1/m/m heat-exchanger -10,-17
 e e2/m/m heat-exchanger -14,-17

@@ -1,0 +1,7 @@
+# Spent fuel cells out of the plant's reactor: at 50 it would stop burning.
+import Chest from "machines.fk"
+module Spent box (-16, -12) (-15, -12) {
+  h = Literal<file="ents/spent.ent"> @(0, 0)
+  c = Chest @(-16, -12)
+}
+spent = Spent @(0, 0)

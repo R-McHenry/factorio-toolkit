@@ -1,0 +1,39 @@
+# 480 MW beside the eastern lake: four reactors, an arm of twelve exchangers and twenty-four turbines on each
+# side. Every hand that fuels reads one reactor's temperature, so the four burn together and only when cooler
+# than `below`. The cells come by robot from the makers beside the uranium.
+import Reactor, OffshorePump from "power.fk"
+import Requester from "machines.fk"
+import Port from "mall.fk"
+
+module Fuelled<below = 620> box (-15, -27) (14, -6) {
+  a = Literal<file="ents/nuclear_arma.ent"> @(0, 0)
+  c1 = Requester<item=uranium-fuel-cell, count=5> @(-3, -7)
+  c2 = Requester<item=uranium-fuel-cell, count=5> @(2, -7)
+  set f1: circuit_enabled = true
+  set f1: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
+  set f2: circuit_enabled = true
+  set f2: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
+  port t1: wire f1.circuit
+  port t2: wire f2.circuit
+  port water: in water @(1, -27, n)
+}
+module Arm box (-15, -32) (14, -6) {
+  a = Literal<file="ents/nuclear_armb.ent"> @(0, 0)
+  port water: in water @(1, -32, n)
+}
+port_ = Port @(462, 95)
+r1 = Reactor @(443, 63)
+r2 = Reactor @(448, 63)
+r3 = Reactor @(443, 68)
+r4 = Reactor @(448, 68)
+north = Fuelled @(446, 66)
+south = Fuelled @(445, 65, rot 2)
+east = Arm @(445, 66, rot 1)
+west = Arm @(446, 65, rot 3)
+p1 = OffshorePump @(485, 65, rot 1)
+p2 = OffshorePump @(485, 67, rot 1)
+p3 = OffshorePump @(485, 69, rot 1)
+p4 = OffshorePump @(485, 71, rot 1)
+p5 = OffshorePump @(484, 73, rot 1)
+wire temp red: r1.temp -> north.t1, north.t2, south.t1, south.t2
+net water: p1.out, p2.out, p3.out, p4.out, p5.out -> north.water, south.water, east.water, west.water

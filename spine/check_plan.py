@@ -1,14 +1,46 @@
 """Walks spine.plan's pastes and decons in the order they are written, on paper, and says where a paste lands on
-something else that still stands, and which of a paste's poles would join nothing.
+something else that still stands, and where the poles of the plan so far lose the plant.
     python check_plan.py"""
 import re
 from base import *
 stand = {}                       # cell -> (name, origin, file)
 at = {}                          # (name, origin) -> cells
+joined = set()                   # pole pairs, by origin
+taken = set()                    # poles a decon has taken
+lost = set()                     # poles already reported as joined to nothing
+
+
+def dark():
+    """The poles that no copper path joins to the plant's."""
+    poles = {stand[c][1] for c in stand if stand[c][0] in REACHES}
+    seen, todo = set(), [(-12, -4)]
+    near = {}
+    for a, b in joined:
+        near.setdefault(a, []).append(b)
+        near.setdefault(b, []).append(a)
+    while todo:
+        q = todo.pop()
+        if q in poles and q not in seen:
+            seen.add(q)
+            todo += near.get(q, [])
+    return poles - seen
+
+
+REACHES = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 
 
 def put(f):
     lay, hits = read_layout(os.path.join(HERE, "out", f)), {}
+    mine = {tuple(lay.xy(e)): e.name for e in lay.entities.values() if is_pole(e)}
+    old = {v[1]: v[0] for v in stand.values() if v[0] in REACHES}
+    again = sorted(set(mine) & taken)
+    if again:
+        print(f"{f}: puts back the poles {again} that a decon took")
+    taken.difference_update(mine)
+    for a, n in mine.items():        # a new pole joins the poles in reach that its file does not list
+        if a not in old:
+            joined.update((a, b) for b, m in old.items() if b not in mine
+                          and (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 <= min(REACHES[n], REACHES[m]) ** 2)
     for k, e in lay.entities.items():
         me = (e.name, tuple(lay.xy(e)))
         cs = [tuple(c) for c in lay.cells(CAT, e)]
@@ -19,12 +51,17 @@ def put(f):
         for c in cs:
             stand[c] = me + (stand[c][2] if c in stand and stand[c][:2] == me else f,)
         at[me] = cs
+    joined.update((tuple(lay.xy(lay.entities[w.a])), tuple(lay.xy(lay.entities[w.b]))) for w in lay.wires
+                  if w.colour == "copper" and is_pole(lay.entities[w.a]) and is_pole(lay.entities[w.b]))
     for (src, old, new), cs in hits.items():
         print(f"{f}: {new} on {old} of {src} at {sorted(set(cs))[:4]} ({len(set(cs))} cells)")
 
 
 def take(x0, y0, x1, y1):
     gone = {stand[c][:2] for c in rect(x0, y0, x1, y1) if c in stand}
+    poles = {xy for n, xy in gone if n.endswith("electric-pole")}
+    taken.update(poles)
+    joined.difference_update([(a, b) for a, b in joined if a in poles or b in poles])
     for me in gone:
         for c in at[me]:
             if c in stand and stand[c][:2] == me:
@@ -34,6 +71,9 @@ def take(x0, y0, x1, y1):
 put("kit.fkp")
 for line in open(os.path.join(HERE, "spine.plan")):
     line = line.split("#")[0]
+    if re.match(r"\s*(when|at|on|\]|\))", line) and dark() - lost:
+        print(f"before `{line.strip()[:60]}`: no power at the poles {sorted(dark() - lost)[:8]} ({len(dark() - lost)})")
+        lost |= dark()
     for m in re.finditer(r"paste out/(\S+\.fkp)|decon (-?\d+),(-?\d+),(-?\d+),(-?\d+)", line):
         put(m[1]) if m[1] else take(*map(int, m.groups()[1:]))
 print(len(at), "entities at the end")

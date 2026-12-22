@@ -1,13 +1,19 @@
 # The fluid mains: from the oil complex's east side down past the east ends of the ribs. Acid x 216, lubricant
-# x 219, light oil x 222; a rib takes its fluid at its own east end.
+# x 219, light oil x 222; a rib takes its fluid at its own east end. Acid also leaves east for the uranium.
 import Dive from "pipes.fk"
 a1 = Stack<cell=Dive, fluid=sulfuric-acid, n=8> @(216, 153, rot 1)
 l1 = Stack<cell=Dive, fluid=lubricant, n=7> @(219, 135, rot 1)
+o1 = Stack<cell=Dive, fluid=light-oil, n=11> @(222, 129, rot 1)
 port acid: in sulfuric-acid @(203, 146, w) rate=30/s
 port lube: in lubricant @(203, 132, w) rate=10/s
+port light: in light-oil @(203, 126, w) rate=30/s
+port light_silo: out light-oil @(224, 252, e) rate=25/s
 port acid_blues: out sulfuric-acid @(215, 242, w) rate=30/s
 port lube_robots: out lubricant @(215, 213, w) rate=10/s
-net aa: acid -> a1[0].i
+port acid_road: out sulfuric-acid @(224, 146, e) rate=12/s
+net aa: acid -> a1[0].i, acid_road
 net ab: a1[-1].o -> acid_blues
 net la: lube -> l1[0].i
 net lb: l1[-1].o -> lube_robots
+net oa: light -> o1[0].i
+net ob: o1[-1].o -> light_silo

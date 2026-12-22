@@ -1,0 +1,41 @@
+# The uranium works, between the plant's south-west corner and the patch: twelve drills on one belt, four
+# centrifuges, a maker of fuel cells. The ore stops when the network holds enough cells; what uranium-238 is
+# over goes into chests.
+import Requester from "machines.fk"
+module UDrill box (-1, -1) (1, 1) {
+  m = Literal<file="ents/udrill.ent"> @(0, 0)
+  port out: out uranium-ore @cells box (-1, -1) (1, 1)
+}
+module UraniumCell box (0, -3) (6, 3) {
+  b = Literal<file="ents/orecell.ent", belt=transport-belt> @(0, 0)
+  p = Literal<file="ents/uraniumcell.ent"> @(0, 0)       # the acid across the poles' gap
+  n1 = UDrill @(1, -2, rot 2)
+  n2 = UDrill @(4, -2, rot 2)
+  s1 = UDrill @(1, 2)
+  s2 = UDrill @(4, 2)
+  port i: in uranium-ore @(0, 0, w)
+  port o: out uranium-ore @(6, 0, e)
+  port w1: in sulfuric-acid @(6, 2, e)
+  port w2: in sulfuric-acid @(6, -2, e)
+  net a: i, n1.out, n2.out, s1.out, s2.out -> o
+}
+row = Stack<cell=UraniumCell, n=3> @(441, 104, rot 2)
+module Works box (412, 83) (431, 104) {
+  l = Literal<file="ents/uranium.ent"> @(0, 0)
+  set h0: connect_to_logistic_network = true
+  set h0: logistic_condition = {first_signal: {type: item, name: uranium-fuel-cell}, comparator: "<", constant: 200}
+  set h1: connect_to_logistic_network = true
+  set h1: logistic_condition = {first_signal: {type: item, name: uranium-fuel-cell}, comparator: "<", constant: 200}
+  set h2: connect_to_logistic_network = true
+  set h2: logistic_condition = {first_signal: {type: item, name: uranium-fuel-cell}, comparator: "<", constant: 200}
+  set h3: connect_to_logistic_network = true
+  set h3: logistic_condition = {first_signal: {type: item, name: uranium-fuel-cell}, comparator: "<", constant: 200}
+  set u5: use_filters = true
+  set u5: filters = [{index: 1, name: uranium-235, quality: normal, comparator: "="}]
+  set u8: use_filters = true
+  set u8: filters = [{index: 1, name: uranium-238, quality: normal, comparator: "="}]
+}
+works = Works @(0, 0)
+iron = Requester<item=iron-plate, count=50> @(417, 84)
+port acid: in sulfuric-acid @(406, 99, w) rate=6/s
+net acid: acid -> row[2].w1, row[2].w2

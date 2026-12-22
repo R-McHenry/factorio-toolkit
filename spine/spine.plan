@@ -55,21 +55,32 @@ paste out/plant.fkp @0,0 ghosts
   when built fe1
   s0: paste out/spine_a0.fkp @0,0 ghosts
   paste out/kiosk.fkp @0,0 ghosts
-  when built s0
+  half: paste out/plant2.fkp @0,0 ghosts          # the reactor's other half
+  when built s0 and built half
   cu1: paste out/cu1.fkp @0,0 ghosts
   when built cu1
   gc: paste out/circuits.fkp @0,0 ghosts
   s1: paste out/spine_a1.fkp @0,0 ghosts
   when built gc                         # s1 waits for the mall's roboport
-  decon -4,-2,1,0                       # red science's chest goes to the mall
+  decon -4,-2,1,-1                      # red science's chest goes to the mall
   mall: paste out/mall1.fkp @0,0 ghosts
   when built mall and have stone-furnace >= 64
-  # the bank comes out; chain1 over it keeps the poles that stand among it
-  decon 3,37,50,45
-  decon 31,14,49,34
+  # the bank and the haul come out, round the poles and the roboport that stay
+  decon 3,37,50,39
+  decon 3,41,50,45
+  decon 3,40,5,40
+  decon 7,40,12,40
+  decon 14,40,19,40
+  decon 21,40,26,40
+  decon 28,40,33,40
+  decon 35,40,40,40
+  decon 42,40,47,40
+  decon 49,40,50,40
+  decon 31,14,44,34
+  decon 45,30,50,31
+  decon 49,32,50,36
   decon 30,14,30,15
   decon 66,4,66,5
-  paste out/chain1.fkp @0,0 ghosts
   paste out/depot1.fkp @0,0 ghosts
   ( [ # the patches whole, by the mall's drills; then their roboport goes to the east ribs
       far1: paste out/iron1.fkp @0,0 ghosts
@@ -103,21 +114,19 @@ paste out/plant.fkp @0,0 ghosts
   decon 124,41,134,41
   cu2: paste out/cu2.fkp @0,0 ghosts
   when built fe2 and built fe3 and built cu2
-  # the starter comes out; plant and chain1 over it keep the poles that stay
-  half: paste out/plant2.fkp @0,0 ghosts
-  when built half
+  # the starter comes out, round the poles that stay
   request @-16,-14 requester-chest uranium-fuel-cell=90
+  paste out/spent.fkp @0,0 ghosts
   decon 104,108,105,114
   decon 99,108,99,114
-  decon -5,-2,2,0
+  decon -5,-2,2,-1
   decon -9,8,-4,12
   decon -10,17,-2,26
   decon 18,-13,30,12
-  decon 22,13,30,30
+  decon 22,13,30,24
+  decon 23,25,30,30
   decon 18,20,21,30
   decon 2,8,4,9
-  paste out/plant.fkp @0,0 ghosts
-  paste out/chain1.fkp @0,0 ghosts
   paste out/depot.fkp @0,0 ghosts
   at +4m                                 # the last loads out of its chests, then its roboport goes east
   decon 6,6,9,9
@@ -126,6 +135,7 @@ paste out/plant.fkp @0,0 ghosts
   wells: paste out/pipes.fkp @0,0 ghosts
   oil: paste out/oil.fkp @0,0 ghosts
   paste out/oil_basic.fkp @0,0 ghosts
+  paste out/concrete.fkp @0,0 ghosts
   when built oil
   paste out/strip1.fkp @0,0 ghosts
   paste out/spine_b2.fkp @0,0 ghosts
@@ -158,9 +168,22 @@ paste out/plant.fkp @0,0 ghosts
   paste out/spine_b6.fkp @0,0 ghosts
   purple: paste out/purple.fkp @0,0 ghosts
   yellow: paste out/yellow.fkp @0,0 ghosts
+  paste out/packs.fkp @0,0 ghosts       # the labs' loop goes on south; its pad waits for the second mall
+  turn @96,235 transport-belt S
   when built purple and built yellow
   paste out/spine_a6.fkp @0,0 ghosts
   heavy: paste out/mall2.fkp @0,0 ghosts
+  when built heavy
+  ( [ yard: paste out/silo.fkp @0,0 ghosts
+    ]
+    [ # lasting power: the road east, then the reactors and their uranium by the lake
+      road: paste out/road.fkp @0,0 ghosts
+      when built road and research uranium-mining
+      works: paste out/uranium.fkp @0,0 ghosts
+      when built works and research nuclear-power
+      lake: paste out/nuclear.fkp @0,0 ghosts
+    ]
+  )
 ]
 [ game --file spider.lua go 38,62       # wood for poles: a stand of trees beside the coal patch
   at 7m
@@ -173,5 +196,5 @@ on keep repeat 5m when alert no-research and built copper do research logistics 
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics land-mine processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 rocket-fuel rocket-silo
+on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics land-mine processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 uranium-mining nuclear-power rocket-fuel rocket-silo
 end 300m
