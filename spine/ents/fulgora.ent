@@ -1,0 +1,25 @@
+# written by make_lantern.py
+fast-inserter -63,-97 N
+fast-inserter -62,-97 N
+fast-inserter -58,-97 N
+fast-inserter -57,-97 N
+fast-inserter -53,-97 N
+fast-inserter -52,-97 N
+fast-inserter -46,-97 N
+fast-inserter -40,-97 N
+fast-inserter -36,-97 N
+fast-inserter -64,-82 S
+fast-inserter -63,-82 S
+fast-inserter -56,-82 S
+fast-inserter -57,-80 N
+fast-inserter -33,-80 N
+inserter -60,-96 E
+inserter -55,-96 W
+inserter -33,-76 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":100}'
+passive-provider-chest -33,-75
+inserter -49,-75 N
+passive-provider-chest -49,-74
+inserter -41,-75 N
+passive-provider-chest -41,-74
+inserter -39,-85 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"holmium-plate"},"comparator":"<","constant":600}'
+passive-provider-chest -38,-85

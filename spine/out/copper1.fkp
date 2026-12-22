@@ -432,9 +432,9 @@ w 0 copper +stands/p14_14 +stands/p21_13
 w 0 copper +stands/p14_18 +stands/p18_25
 w 0 copper +stands/p14_18 +stands/p21_17
 w 0 copper +stands/p18_25 +stands/p22_33
-w 0 copper +stands/p20_40 +stands/p22_33
 w 0 copper +stands/p20_40 +stands/p27_40
 w 0 copper +stands/p21_13 +stands/p21_17
+w 0 copper +stands/p22_33 +stands/p27_40
 w 0 copper +stands/p27_40 +stands/p34_40
 w 0 copper +stands/p34_40 +stands/p41_40
 w 0 copper +stands/p41_40 +stands/p48_40

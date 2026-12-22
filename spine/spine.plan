@@ -97,12 +97,14 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_b1.fkp @0,0 ghosts
       when built east                    # steel's poles bring the moved roboport its power, and it builds the rest
       steel: paste out/steel.fkp @0,0 ghosts
+      decon -3,24,-3,24                  # the splitters' chest: the mall makes them now, and wants a tenth chest
       whole: paste out/mall.fkp @0,0 ghosts
     ]
     [ # red and green science on the labs' loop
       paste out/spine_a2.fkp @0,0 ghosts
       paste out/spine_a3.fkp @0,0 ghosts
       science: paste out/redgreen.fkp @0,0 ghosts
+      research radar
       when made radar >= 1
       view: paste out/radar.fkp @0,0 ghosts     # ground nobody has seen takes no ghosts
       when built view

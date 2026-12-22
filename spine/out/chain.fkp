@@ -11,7 +11,7 @@ w 0 copper +power/p0 +stands/p14_18
 w 0 copper +power/p0 one/e/3
 w 0 copper +stands/p10_18 +stands/p14_18
 w 0 copper +stands/p14_18 +stands/p21_17
-w 0 copper one/e/3 one/e/4
+w 0 copper one/e/3 one/e/11
 w 0 copper one/e/4 one/e/5
 w 0 copper one/e/4 one/e/11
 w 0 copper one/e/5 one/e/6

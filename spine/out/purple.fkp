@@ -213,7 +213,6 @@ e row/2/l/21 transport-belt 41,240 W
 e row/2/n/m/m assembling-machine-2 42,250 S recipe=production-science-pack
 e row/2/s/m/m assembling-machine-2 42,244 S recipe=production-science-pack
 e sk/m/m assembling-machine-2 87,253 recipe=iron-stick
-e ~br/b0 transport-belt 93,245 W net=br
 e ~br/b1 transport-belt 92,245 W net=br
 e ~br/b2 transport-belt 91,245 W net=br
 e ~br/b3 transport-belt 90,245 W net=br
@@ -227,7 +226,6 @@ e ~br/u0 underground-belt 85,245 W net=br ug=in
 e ~br/u1 underground-belt 80,245 W net=br ug=out
 e ~br/u2 underground-belt 79,245 W net=br ug=in
 e ~br/u3 underground-belt 74,245 W net=br ug=out
-e ~fe/b0 transport-belt 93,249 W net=fe
 e ~fe/b1 transport-belt 92,249 W net=fe
 e ~fe/b2 transport-belt 91,249 W net=fe
 e ~fe/b3 transport-belt 90,249 W net=fe
@@ -283,7 +281,6 @@ e ~fu|pm/ri2 fast-inserter 63,241 W net=pm
 e ~fu|pm/ri3 long-handed-inserter 62,245 S net=pm
 e ~fu|pm/s0 splitter 61,242 W net=fu|pm
 e ~fu|pm/s1 splitter 52,242 W net=fu|pm
-e ~gc/b0 transport-belt 93,258 W net=gc
 e ~gc/b1 transport-belt 92,258 W net=gc
 e ~gc/b2 transport-belt 91,258 W net=gc
 e ~gc/b3 transport-belt 90,258 W net=gc
@@ -401,7 +398,6 @@ e ~ra/u10 underground-belt 53,253 W net=ra ug=in
 e ~ra/u11 underground-belt 50,253 W net=ra ug=out
 e ~ra/u12 underground-belt 77,246 net=ra ug=in
 e ~ra/u13 underground-belt 77,241 net=ra ug=out
-e ~rc/b0 transport-belt 93,251 W net=rc
 e ~rc/b1 transport-belt 92,251 W net=rc
 e ~rc/b2 transport-belt 91,251 W net=rc
 e ~rc/b3 transport-belt 90,251 W net=rc
@@ -452,7 +448,6 @@ e ~sk/i1 long-handed-inserter 82,242 S net=sk
 e ~sk/i2 long-handed-inserter 84,252 E net=sk
 e ~sk/u0 underground-belt 82,251 net=sk ug=in
 e ~sk/u1 underground-belt 82,246 net=sk ug=out
-e ~so/b0 transport-belt 93,237 W net=so
 e ~so/b1 transport-belt 92,237 W net=so
 e ~so/b2 transport-belt 91,237 W net=so
 e ~so/b3 transport-belt 90,237 W net=so
@@ -470,7 +465,6 @@ e ~so/i0 fast-inserter 82,238 net=so
 e ~so/i1 long-handed-inserter 81,246 net=so
 e ~so/u0 underground-belt 81,238 S net=so ug=in
 e ~so/u1 underground-belt 81,243 S net=so ug=out
-e ~st/b0 transport-belt 93,239 W net=st
 e ~st/b1 transport-belt 92,239 W net=st
 e ~st/b2 transport-belt 91,239 W net=st
 e ~st/b3 transport-belt 90,239 W net=st

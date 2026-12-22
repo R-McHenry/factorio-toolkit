@@ -1,0 +1,530 @@
+fkp 3 scrap
+inst ice module origin -62,-78 rot 2 box -1,-1,1,1
+inst ice/m literal origin -62,-78 rot 2
+inst loop literal origin 0,0 rot 0
+inst refined module origin -70,-92 rot 3 box -1,-1,1,1
+inst refined/m literal origin -70,-92 rot 3
+inst s1 module origin -65,-100 rot 0 box -1,-11,1,1
+inst s1/b module origin -65,-100 rot 0 box -1,-1,1,0
+inst s1/b/m literal origin -65,-100 rot 0
+inst s1/e1 module origin -65,-104 rot 0 box -1,-2,1,2
+inst s1/e1/m literal origin -65,-104 rot 0
+inst s1/e2 module origin -65,-109 rot 0 box -1,-2,1,2
+inst s1/e2/m literal origin -65,-109 rot 0
+inst s1/h literal origin -65,-99 rot 2
+inst s2 module origin -62,-100 rot 0 box -1,-11,1,1
+inst s2/b module origin -62,-100 rot 0 box -1,-1,1,0
+inst s2/b/m literal origin -62,-100 rot 0
+inst s2/e1 module origin -62,-104 rot 0 box -1,-2,1,2
+inst s2/e1/m literal origin -62,-104 rot 0
+inst s2/e2 module origin -62,-109 rot 0 box -1,-2,1,2
+inst s2/e2/m literal origin -62,-109 rot 0
+inst s2/h literal origin -62,-99 rot 2
+inst s3 module origin -59,-100 rot 0 box -1,-11,1,1
+inst s3/b module origin -59,-100 rot 0 box -1,-1,1,0
+inst s3/b/m literal origin -59,-100 rot 0
+inst s3/e1 module origin -59,-104 rot 0 box -1,-2,1,2
+inst s3/e1/m literal origin -59,-104 rot 0
+inst s3/e2 module origin -59,-109 rot 0 box -1,-2,1,2
+inst s3/e2/m literal origin -59,-109 rot 0
+inst s3/h literal origin -59,-99 rot 2
+inst s4 module origin -56,-100 rot 0 box -1,-11,1,1
+inst s4/b module origin -56,-100 rot 0 box -1,-1,1,0
+inst s4/b/m literal origin -56,-100 rot 0
+inst s4/e1 module origin -56,-104 rot 0 box -1,-2,1,2
+inst s4/e1/m literal origin -56,-104 rot 0
+inst s4/e2 module origin -56,-109 rot 0 box -1,-2,1,2
+inst s4/e2/m literal origin -56,-109 rot 0
+inst s4/h literal origin -56,-99 rot 2
+inst store module origin -69,-108 rot 0 box -1,-1,1,1
+inst store/m literal origin -69,-108 rot 0
+net s1/steam
+net s2/steam
+net s3/steam
+net s4/steam
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p12
+w 0 copper +power/p0 +power/p29
+w 0 copper +power/p1 +power/p12
+w 0 copper +power/p1 +power/p21
+w 0 copper +power/p1 +power/p24
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p19
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p13
+w 0 copper +power/p4 +power/p26
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p5 +power/p15
+w 0 copper +power/p6 +power/p17
+w 0 copper +power/p6 +power/p20
+w 0 copper +power/p7 +power/p29
+w 0 copper +power/p8 +power/p28
+w 0 copper +power/p8 +power/p29
+w 0 copper +power/p9 +power/p17
+w 0 copper +power/p9 +power/p25
+w 0 copper +power/p10 +power/p24
+w 0 copper +power/p11 +power/p26
+w 0 copper +power/p11 +power/p27
+w 0 copper +power/p13 +power/p22
+w 0 copper +power/p14 +power/p27
+w 0 copper +power/p16 +power/p26
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p23 +power/p27
+w 0 copper +power/p25 +power/p27
+w 0 copper +power/p28 loop/334
+e +power/p0 medium-electric-pole -34,-112 power=0
+e +power/p1 medium-electric-pole -34,-122 power=0
+e +power/p2 medium-electric-pole -34,-104 power=0
+e +power/p3 medium-electric-pole -34,-96 power=0
+e +power/p4 medium-electric-pole -34,-88 power=0
+e +power/p5 medium-electric-pole -68,-91 power=0
+e +power/p6 medium-electric-pole -66,-99 power=0
+e +power/p7 medium-electric-pole -46,-105 power=0
+e +power/p8 medium-electric-pole -46,-114 power=0
+e +power/p9 medium-electric-pole -57,-99 power=0
+e +power/p10 medium-electric-pole -46,-124 power=0
+e +power/p11 medium-electric-pole -47,-85 power=0
+e +power/p12 medium-electric-pole -34,-114 power=0
+e +power/p13 medium-electric-pole -32,-86 power=0
+e +power/p14 medium-electric-pole -59,-82 power=0
+e +power/p15 medium-electric-pole -69,-86 power=0
+e +power/p16 medium-electric-pole -35,-76 power=0
+e +power/p17 medium-electric-pole -60,-99 power=0
+e +power/p18 medium-electric-pole -26,-109 power=0
+e +power/p19 medium-electric-pole -26,-103 power=0
+e +power/p20 medium-electric-pole -69,-101 power=0
+e +power/p21 medium-electric-pole -26,-121 power=0
+e +power/p22 medium-electric-pole -26,-91 power=0
+e +power/p23 medium-electric-pole -51,-76 power=0
+e +power/p24 medium-electric-pole -40,-128 power=0
+e +power/p25 medium-electric-pole -52,-92 power=0
+e +power/p26 medium-electric-pole -39,-84 power=0
+e +power/p27 medium-electric-pole -51,-85 power=0
+e +power/p28 medium-electric-pole -54,-111 power=0
+e +power/p29 medium-electric-pole -42,-113 power=0
+e ice/m/m chemical-plant -62,-78 S recipe=ice-melting
+e loop/1 big-mining-drill -51,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/2 recycler -47,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/3 big-mining-drill -37,-127 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/4 recycler -41,-127 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/5 big-mining-drill -51,-122 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/6 recycler -47,-122 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/7 big-mining-drill -37,-122 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/8 recycler -41,-122 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/9 big-mining-drill -51,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/10 recycler -47,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/11 big-mining-drill -37,-117 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/12 recycler -41,-117 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/13 big-mining-drill -51,-112 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/14 recycler -47,-112 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/15 big-mining-drill -37,-112 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/16 recycler -41,-112 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/17 big-mining-drill -51,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/18 recycler -47,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/19 big-mining-drill -37,-107 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/20 recycler -41,-107 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/21 big-mining-drill -51,-102 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/22 recycler -47,-102 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/23 big-mining-drill -37,-102 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/24 recycler -41,-102 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/25 fast-transport-belt -44,-130 S
+e loop/26 fast-transport-belt -44,-129 S
+e loop/27 fast-transport-belt -44,-128 S
+e loop/28 fast-transport-belt -44,-127 S
+e loop/29 fast-transport-belt -44,-126 S
+e loop/30 fast-transport-belt -44,-125 S
+e loop/31 fast-transport-belt -44,-124 S
+e loop/32 fast-transport-belt -44,-123 S
+e loop/33 fast-transport-belt -44,-122 S
+e loop/34 fast-transport-belt -44,-121 S
+e loop/35 fast-transport-belt -44,-120 S
+e loop/36 fast-transport-belt -44,-119 S
+e loop/37 fast-transport-belt -44,-118 S
+e loop/38 fast-transport-belt -44,-117 S
+e loop/39 fast-transport-belt -44,-116 S
+e loop/40 fast-transport-belt -44,-115 S
+e loop/41 fast-transport-belt -44,-114 S
+e loop/42 fast-transport-belt -44,-113 S
+e loop/43 fast-transport-belt -44,-112 S
+e loop/44 fast-transport-belt -44,-111 S
+e loop/45 fast-transport-belt -44,-110 S
+e loop/46 fast-transport-belt -44,-109 S
+e loop/47 fast-transport-belt -44,-108 S
+e loop/48 fast-transport-belt -44,-107 S
+e loop/49 fast-transport-belt -44,-106 S
+e loop/50 fast-transport-belt -44,-105 S
+e loop/51 fast-transport-belt -44,-104 S
+e loop/52 fast-transport-belt -44,-103 S
+e loop/53 fast-transport-belt -44,-102 S
+e loop/54 fast-transport-belt -44,-101 S
+e loop/55 fast-transport-belt -44,-100 S
+e loop/56 fast-transport-belt -44,-99 E
+e loop/57 fast-transport-belt -43,-99 E
+e loop/58 fast-transport-belt -42,-99 E
+e loop/59 fast-transport-belt -41,-99 E
+e loop/60 fast-transport-belt -40,-99 E
+e loop/61 fast-transport-belt -39,-99 E
+e loop/62 fast-transport-belt -38,-99 E
+e loop/63 fast-transport-belt -37,-99 E
+e loop/64 fast-transport-belt -36,-99 E
+e loop/65 fast-transport-belt -35,-99 E
+e loop/66 fast-transport-belt -34,-99 S
+e loop/67 fast-transport-belt -34,-98 W
+e loop/68 fast-transport-belt -35,-98 W
+e loop/69 fast-transport-belt -36,-98 W
+e loop/70 fast-transport-belt -37,-98 W
+e loop/71 fast-transport-belt -38,-98 W
+e loop/72 fast-transport-belt -39,-98 W
+e loop/73 fast-transport-belt -40,-98 W
+e loop/74 fast-transport-belt -41,-98 W
+e loop/75 fast-transport-belt -42,-98 W
+e loop/76 fast-transport-belt -43,-98 W
+e loop/77 fast-transport-belt -44,-98 W
+e loop/78 fast-transport-belt -45,-98 W
+e loop/79 fast-transport-belt -46,-98 W
+e loop/80 fast-transport-belt -47,-98 W
+e loop/81 fast-transport-belt -48,-98 W
+e loop/82 fast-transport-belt -49,-98 W
+e loop/83 fast-transport-belt -50,-98 W
+e loop/84 fast-transport-belt -51,-98 W
+e loop/85 fast-transport-belt -52,-98 W
+e loop/86 fast-transport-belt -53,-98 W
+e loop/87 fast-transport-belt -54,-98 W
+e loop/88 fast-transport-belt -55,-98 W
+e loop/89 fast-transport-belt -56,-98 W
+e loop/90 fast-transport-belt -57,-98 W
+e loop/91 fast-transport-belt -58,-98 W
+e loop/92 fast-transport-belt -59,-98 W
+e loop/93 fast-transport-belt -60,-98 W
+e loop/94 fast-transport-belt -61,-98 W
+e loop/95 fast-transport-belt -62,-98 W
+e loop/96 fast-transport-belt -63,-98 W
+e loop/97 fast-transport-belt -64,-98 W
+e loop/98 fast-transport-belt -65,-98 W
+e loop/99 fast-transport-belt -66,-98 W
+e loop/100 fast-transport-belt -67,-98 S
+e loop/101 fast-transport-belt -67,-97 S
+e loop/102 fast-transport-belt -67,-96 S
+e loop/103 fast-transport-belt -67,-95 S
+e loop/104 fast-transport-belt -67,-94 S
+e loop/105 fast-transport-belt -67,-93 S
+e loop/106 fast-transport-belt -67,-92 S
+e loop/107 fast-transport-belt -67,-91 S
+e loop/108 fast-transport-belt -67,-90 S
+e loop/109 fast-transport-belt -67,-89 S
+e loop/110 fast-transport-belt -67,-88 S
+e loop/111 fast-transport-belt -67,-87 S
+e loop/112 fast-transport-belt -67,-86 S
+e loop/113 fast-transport-belt -67,-85 S
+e loop/114 fast-transport-belt -67,-84 S
+e loop/115 fast-transport-belt -67,-83 S
+e loop/116 fast-transport-belt -67,-82 S
+e loop/117 fast-transport-belt -67,-81 E
+e loop/118 fast-transport-belt -66,-81 E
+e loop/119 fast-transport-belt -65,-81 E
+e loop/120 fast-transport-belt -64,-81 E
+e loop/121 fast-transport-belt -63,-81 E
+e loop/122 fast-transport-belt -62,-81 E
+e loop/123 fast-transport-belt -61,-81 E
+e loop/124 fast-transport-belt -60,-81 E
+e loop/125 fast-transport-belt -59,-81 E
+e loop/126 fast-transport-belt -58,-81 E
+e loop/127 fast-transport-belt -57,-81 E
+e loop/128 fast-transport-belt -56,-81 E
+e loop/129 fast-transport-belt -55,-81 E
+e loop/130 fast-transport-belt -54,-81 E
+e loop/131 fast-transport-belt -53,-81 E
+e loop/132 fast-transport-belt -52,-81 E
+e loop/133 fast-transport-belt -51,-81 E
+e loop/134 fast-transport-belt -50,-81 E
+e loop/135 fast-transport-belt -49,-81 E
+e loop/136 fast-transport-belt -48,-81 E
+e loop/137 fast-transport-belt -47,-81 E
+e loop/138 fast-transport-belt -46,-81 E
+e loop/139 fast-transport-belt -45,-81 E
+e loop/140 fast-transport-belt -44,-81 E
+e loop/141 fast-transport-belt -43,-81 E
+e loop/142 fast-transport-belt -42,-81 E
+e loop/143 fast-transport-belt -41,-81 E
+e loop/144 fast-transport-belt -40,-81 E
+e loop/145 fast-transport-belt -39,-81 E
+e loop/146 fast-transport-belt -38,-81 E
+e loop/147 fast-transport-belt -37,-81 E
+e loop/148 fast-transport-belt -36,-81 E
+e loop/149 fast-transport-belt -35,-81 E
+e loop/150 fast-transport-belt -34,-81 E
+e loop/151 fast-transport-belt -33,-81
+e loop/152 fast-transport-belt -33,-82
+e loop/153 fast-transport-belt -33,-83
+e loop/154 fast-transport-belt -33,-84
+e loop/155 fast-transport-belt -33,-85
+e loop/156 fast-transport-belt -33,-86
+e loop/157 fast-transport-belt -33,-87
+e loop/158 fast-transport-belt -33,-88
+e loop/159 fast-transport-belt -33,-89
+e loop/160 fast-transport-belt -33,-90
+e loop/161 fast-transport-belt -33,-91
+e loop/162 fast-transport-belt -33,-92
+e loop/163 fast-transport-belt -33,-93
+e loop/164 fast-transport-belt -33,-94
+e loop/165 fast-transport-belt -33,-95
+e loop/166 fast-transport-belt -33,-96
+e loop/167 fast-transport-belt -33,-97
+e loop/168 fast-transport-belt -33,-98
+e loop/169 fast-transport-belt -33,-99
+e loop/170 fast-transport-belt -33,-100
+e loop/171 fast-transport-belt -33,-101
+e loop/172 fast-transport-belt -33,-102
+e loop/173 fast-transport-belt -33,-103
+e loop/174 fast-transport-belt -33,-104
+e loop/175 fast-transport-belt -33,-105
+e loop/176 fast-transport-belt -33,-106
+e loop/177 fast-transport-belt -33,-107
+e loop/178 fast-transport-belt -33,-108
+e loop/179 fast-transport-belt -33,-109
+e loop/180 fast-transport-belt -33,-110
+e loop/181 fast-transport-belt -33,-111
+e loop/182 fast-transport-belt -33,-112
+e loop/183 fast-transport-belt -33,-113
+e loop/184 fast-transport-belt -33,-114
+e loop/185 fast-transport-belt -33,-115
+e loop/186 fast-transport-belt -33,-116
+e loop/187 fast-transport-belt -33,-117
+e loop/188 fast-transport-belt -33,-118
+e loop/189 fast-transport-belt -33,-119
+e loop/190 fast-transport-belt -33,-120
+e loop/191 fast-transport-belt -33,-121
+e loop/192 fast-transport-belt -33,-122
+e loop/193 fast-transport-belt -33,-123
+e loop/194 fast-transport-belt -33,-124
+e loop/195 fast-transport-belt -33,-125
+e loop/196 fast-transport-belt -33,-126
+e loop/197 fast-transport-belt -27,-82
+e loop/198 fast-transport-belt -27,-83
+e loop/199 fast-transport-belt -27,-84
+e loop/200 fast-transport-belt -27,-85
+e loop/201 fast-transport-belt -27,-86
+e loop/202 fast-transport-belt -27,-87
+e loop/203 fast-transport-belt -27,-88
+e loop/204 fast-transport-belt -27,-89
+e loop/205 fast-transport-belt -27,-90
+e loop/206 fast-transport-belt -27,-91
+e loop/207 fast-transport-belt -27,-92
+e loop/208 fast-transport-belt -27,-93
+e loop/209 fast-transport-belt -27,-94
+e loop/210 fast-transport-belt -27,-95
+e loop/211 fast-transport-belt -27,-96
+e loop/212 fast-transport-belt -27,-97
+e loop/213 fast-transport-belt -27,-98
+e loop/214 fast-transport-belt -27,-99
+e loop/215 fast-transport-belt -27,-100
+e loop/216 fast-transport-belt -27,-101
+e loop/217 fast-transport-belt -27,-102
+e loop/218 fast-transport-belt -27,-103
+e loop/219 fast-transport-belt -27,-104
+e loop/220 fast-transport-belt -27,-105
+e loop/221 fast-transport-belt -27,-106
+e loop/222 fast-transport-belt -27,-107
+e loop/223 fast-transport-belt -27,-108
+e loop/224 fast-transport-belt -27,-109
+e loop/225 fast-transport-belt -27,-110
+e loop/226 fast-transport-belt -27,-111
+e loop/227 fast-transport-belt -27,-112
+e loop/228 fast-transport-belt -27,-113
+e loop/229 fast-transport-belt -27,-114
+e loop/230 fast-transport-belt -27,-115
+e loop/231 fast-transport-belt -27,-116
+e loop/232 fast-transport-belt -27,-117
+e loop/233 fast-transport-belt -27,-118
+e loop/234 fast-transport-belt -27,-119
+e loop/235 fast-transport-belt -27,-120
+e loop/236 fast-transport-belt -27,-121
+e loop/237 fast-transport-belt -27,-122
+e loop/238 fast-transport-belt -27,-123
+e loop/239 fast-transport-belt -27,-124
+e loop/240 fast-transport-belt -27,-125
+e loop/241 fast-transport-belt -27,-126
+e loop/242 fast-transport-belt -27,-127
+e loop/243 fast-transport-belt -27,-128
+e loop/244 fast-transport-belt -27,-129
+e loop/245 fast-transport-belt -27,-130 W
+e loop/246 fast-transport-belt -28,-130 W
+e loop/247 fast-transport-belt -29,-130 W
+e loop/248 fast-transport-belt -30,-130 W
+e loop/249 fast-transport-belt -31,-130 W
+e loop/250 fast-transport-belt -32,-130 W
+e loop/251 fast-transport-belt -33,-130 W
+e loop/252 fast-transport-belt -34,-130 W
+e loop/253 fast-transport-belt -35,-130 W
+e loop/254 fast-transport-belt -36,-130 W
+e loop/255 fast-transport-belt -37,-130 W
+e loop/256 fast-transport-belt -38,-130 W
+e loop/257 fast-transport-belt -39,-130 W
+e loop/258 fast-transport-belt -41,-130 W
+e loop/259 fast-transport-belt -42,-130 W
+e loop/260 fast-transport-belt -43,-130 W
+e loop/261 fast-transport-belt -41,-131 W
+e loop/262 fast-transport-belt -42,-131 W
+e loop/263 fast-transport-belt -43,-131 W
+e loop/264 fast-transport-belt -44,-131 W
+e loop/265 fast-transport-belt -45,-131 S
+e loop/266 fast-transport-belt -45,-130 E
+e loop/267 fast-splitter -40,-131 W
+e loop/268 bulk-inserter -32,-83 W
+e loop/269 recycler -30,-83 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/270 bulk-inserter -32,-85 W
+e loop/271 recycler -30,-85 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/272 bulk-inserter -32,-87 W
+e loop/273 recycler -30,-87 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/274 bulk-inserter -32,-89 W
+e loop/275 recycler -30,-89 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/276 bulk-inserter -32,-91 W
+e loop/277 recycler -30,-91 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/278 bulk-inserter -32,-93 W
+e loop/279 recycler -30,-93 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/280 bulk-inserter -32,-95 W
+e loop/281 recycler -30,-95 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/282 bulk-inserter -32,-97 W
+e loop/283 recycler -30,-97 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/284 bulk-inserter -32,-99 W
+e loop/285 recycler -30,-99 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/286 bulk-inserter -32,-101 W
+e loop/287 recycler -30,-101 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/288 bulk-inserter -32,-103 W
+e loop/289 recycler -30,-103 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/290 bulk-inserter -32,-105 W
+e loop/291 recycler -30,-105 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/292 bulk-inserter -32,-107 W
+e loop/293 recycler -30,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/294 bulk-inserter -32,-109 W
+e loop/295 recycler -30,-109 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/296 bulk-inserter -32,-111 W
+e loop/297 recycler -30,-111 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/298 bulk-inserter -32,-113 W
+e loop/299 recycler -30,-113 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/300 bulk-inserter -32,-115 W
+e loop/301 recycler -30,-115 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/302 bulk-inserter -32,-117 W
+e loop/303 recycler -30,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/304 bulk-inserter -32,-119 W
+e loop/305 recycler -30,-119 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/306 bulk-inserter -32,-121 W
+e loop/307 recycler -30,-121 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/308 bulk-inserter -32,-123 W
+e loop/309 recycler -30,-123 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/310 bulk-inserter -32,-125 W
+e loop/311 recycler -30,-125 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e loop/312 assembling-machine-2 -70,-96 recipe=iron-stick
+e loop/313 inserter -68,-96 E
+e loop/314 inserter -70,-94
+e loop/315 inserter -68,-92 E
+e loop/316 inserter -70,-90
+e loop/317 assembling-machine-2 -70,-88 recipe=electromagnetic-plant
+e loop/318 fast-inserter -68,-88 E
+e loop/319 requester-chest -70,-85 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e loop/320 inserter -70,-86 S
+e loop/321 inserter -72,-88 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-plant"},"comparator":"<","constant":5}'
+e loop/322 passive-provider-chest -73,-88
+e loop/323 assembling-machine-2 -49,-84 recipe=recycler
+e loop/324 fast-inserter -49,-82 S
+e loop/325 inserter -49,-86 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"recycler"},"comparator":"<","constant":10}'
+e loop/326 passive-provider-chest -49,-87
+e loop/327 fast-inserter -66,-91 W connect_to_logistic_network=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":300}' use_filters=true
+e loop/328 passive-provider-chest -65,-91
+e loop/329 fast-inserter -66,-89 W connect_to_logistic_network=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":150}' use_filters=true
+e loop/330 passive-provider-chest -65,-89
+e loop/331 fast-inserter -62,-80
+e loop/332 roboport -36,-73
+e loop/333 roboport -70,-103
+e loop/334 substation -60,-116
+e loop/335 accumulator -64,-122
+e loop/336 accumulator -64,-120
+e loop/337 accumulator -64,-118
+e loop/338 accumulator -64,-116
+e loop/339 accumulator -64,-114
+e loop/340 accumulator -64,-112
+e loop/341 accumulator -62,-122
+e loop/342 accumulator -62,-120
+e loop/343 accumulator -62,-118
+e loop/344 accumulator -62,-116
+e loop/345 accumulator -62,-114
+e loop/346 accumulator -62,-112
+e loop/347 accumulator -60,-122
+e loop/348 accumulator -60,-120
+e loop/349 accumulator -60,-118
+e loop/350 accumulator -60,-114
+e loop/351 accumulator -60,-112
+e loop/352 accumulator -58,-122
+e loop/353 accumulator -58,-120
+e loop/354 accumulator -58,-118
+e loop/355 accumulator -58,-116
+e loop/356 accumulator -58,-114
+e loop/357 accumulator -58,-112
+e loop/358 accumulator -56,-122
+e loop/359 accumulator -56,-120
+e loop/360 accumulator -56,-118
+e loop/361 accumulator -56,-116
+e loop/362 accumulator -56,-114
+e loop/363 accumulator -56,-112
+e loop/364 accumulator -54,-122
+e loop/365 accumulator -54,-120
+e loop/366 accumulator -54,-118
+e loop/367 accumulator -54,-116
+e loop/368 accumulator -54,-114
+e loop/369 accumulator -54,-112
+e loop/370 lightning-rod -54,-125
+e loop/371 lightning-rod -54,-110
+e loop/372 lightning-rod -24,-124
+e loop/373 lightning-rod -24,-112
+e loop/374 lightning-rod -24,-100
+e loop/375 lightning-rod -24,-88
+e loop/376 lightning-rod -72,-99
+e loop/377 lightning-rod -54,-73
+e loop/378 lightning-rod -32,-73
+e loop/379 lightning-rod -66,-114
+e refined/m/m assembling-machine-2 -70,-92 W recipe=refined-concrete
+e s1/b/m/m boiler -65,-100 fuel=solid-fuel
+e s1/e1/m/m steam-engine -65,-104
+e s1/e2/m/m steam-engine -65,-109
+e s1/h/h inserter -65,-99 S
+e s2/b/m/m boiler -62,-100 fuel=solid-fuel
+e s2/e1/m/m steam-engine -62,-104
+e s2/e2/m/m steam-engine -62,-109
+e s2/h/h inserter -62,-99 S
+e s3/b/m/m boiler -59,-100 fuel=solid-fuel
+e s3/e1/m/m steam-engine -59,-104
+e s3/e2/m/m steam-engine -59,-109
+e s3/h/h inserter -59,-99 S
+e s4/b/m/m boiler -56,-100 fuel=solid-fuel
+e s4/e1/m/m steam-engine -56,-104
+e s4/e2/m/m steam-engine -56,-109
+e s4/h/h inserter -56,-99 S
+e store/m/m storage-tank -69,-108
+e ~water/g0 pipe-to-ground -71,-90 W net=water
+e ~water/g1 pipe-to-ground -61,-90 E net=water
+e ~water/g2 pipe-to-ground -59,-89 net=water
+e ~water/g3 pipe-to-ground -59,-80 S net=water
+e ~water/g4 pipe-to-ground -54,-99 net=water
+e ~water/g5 pipe-to-ground -54,-91 S net=water
+e ~water/g6 pipe-to-ground -67,-106 net=water
+e ~water/g7 pipe-to-ground -67,-101 S net=water
+e ~water/p0 pipe -72,-92 S net=water
+e ~water/p1 pipe -72,-91 S net=water
+e ~water/p2 pipe -72,-90 S net=water
+e ~water/p3 pipe -60,-90 S net=water
+e ~water/p4 pipe -59,-90 S net=water
+e ~water/p5 pipe -59,-79 S net=water
+e ~water/p6 pipe -60,-79 S net=water
+e ~water/p7 pipe -60,-80 S net=water
+e ~water/p8 pipe -61,-80 S net=water
+e ~water/p9 pipe -54,-100 S net=water
+e ~water/p10 pipe -54,-90 S net=water
+e ~water/p11 pipe -55,-90 S net=water
+e ~water/p12 pipe -56,-90 S net=water
+e ~water/p13 pipe -57,-90 S net=water
+e ~water/p14 pipe -58,-90 S net=water
+e ~water/p15 pipe -67,-107 S net=water
+e ~water/p16 pipe -67,-100 S net=water

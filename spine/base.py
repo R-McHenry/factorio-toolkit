@@ -8,7 +8,7 @@ A district routes and puts its poles inside its own box and keeps off the ground
 every layout compiled before it (ORDER in make_all.py). Its poles join the poles of those layouts: the
 file carries the near ones with their wires, since a pasted pole gets only the wires its file lists.
 """
-import dataclasses, glob, os, sys
+import dataclasses, glob, json, math, os, sys
 from fk.api import *
 from fk.layout.record import WireRec
 from scripts.bill import bill_of
@@ -23,6 +23,7 @@ HARD = frozenset().union(*(frozenset(g.blocking()) | frozenset(g.cliffs) for g i
 SOFT = frozenset().union(*(frozenset(g.trees) | frozenset(c for v in g.rocks.values() for c in v) for g in (GROUND, EAST)))
 WOOD, IRON = "small-electric-pole", "medium-electric-pole"
 REACH = 9
+REACHES = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 SITES = {}
 
 
@@ -47,6 +48,11 @@ def cells(layout, but=()):
     return out
 
 
+def fit(entity, *modules):
+    """The attribute of an .ent line that has robots put these modules into the machine."""
+    return " items='" + json.dumps(CAT.module_requests(entity, modules), separators=(",", ":")) + "'"
+
+
 def is_pole(e):
     return e.name.endswith("electric-pole") or e.name == "substation"
 
@@ -58,7 +64,7 @@ class Stands:
     """The layouts compiled before `name`: the cells they take, their poles and the copper between them.
     With `lasting`, the poles of the scaffolding are not among them (its cells still are)."""
     def __init__(self, before, lasting=False):
-        self.cells, self.poles, self.wires, self.ports = set(), {}, set(), {}
+        self.cells, self.poles, self.wires, self.ports, self.under = set(), {}, set(), {}, set()
         brief = set()
         for n in before:
             f = os.path.join(OUT, n + ".fkp")
@@ -76,6 +82,8 @@ class Stands:
                         (brief.add if n in SCAFFOLD else brief.discard)(p)
                 if e.name == "roboport":
                     self.ports[p] = n
+                if "underground-belt" in e.name:
+                    self.under.add(p)
             for w in l.wires:
                 if w.colour == "copper" and w.a in at and w.b in at:
                     self.wires.add(frozenset((at[w.a], at[w.b])))
@@ -140,7 +148,9 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
         own = [k for k, e in lay.entities.items() if is_pole(e) and k not in keys]
         c = place_poles(lay, targets, pole=pole, standing=keys + own, keep_off=off)
         say += [f for f in c.findings if not f.warning]
-        lay = merge(lay, c.layout)
+        lay = tie(merge(lay, c.layout))
+    # a port's own belt on the cell where a standing line comes up would take the underground's place
+    lay = lay.with_entities(remove=[k for k, e in lay.entities.items() if e.name.endswith("transport-belt") and tuple(lay.xy(e)) in stands.under])
     w = write_layout(lay, os.path.join(OUT, name + ".fkp"))
     lone = islands(read_layout(os.path.join(OUT, name + ".fkp")))
     if lone:
@@ -154,6 +164,18 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     return d, lay
 
 
+def tie(lay):
+    """The design's own poles that no copper reaches (a signal's poles) joined to the nearest pole that has it."""
+    ps = {k: (tuple(lay.xy(e)), REACHES[e.name]) for k, e in lay.entities.items() if is_pole(e)}
+    lone, more = set(islands(lay)), []
+    for k in sorted(k for k, (p, _) in ps.items() if p in lone):
+        near = sorted((math.dist(ps[k][0], p), q) for q, (p, r) in ps.items() if p not in lone and math.dist(ps[k][0], p) <= min(r, ps[k][1]))
+        if near:
+            more.append(WireRec("0", "copper", *sorted((k, near[0][1]))))
+            lone.discard(ps[k][0])
+    return dataclasses.replace(lay, wires=tuple(lay.wires) + tuple(more)) if more else lay
+
+
 def islands(lay):
     """The poles of a layout no copper path joins to a pole that stood before it."""
     at = {k: k for k, e in lay.entities.items() if is_pole(e)}
@@ -165,7 +187,7 @@ def islands(lay):
     for w in lay.wires:
         if w.colour == "copper" and w.a in at and w.b in at:
             at[root(w.a)] = root(w.b)
-    good = {root(k) for k in at if k.startswith("+stands")}
+    good = {root(k) for k in at if k.startswith("+stands")} or {root(k) for k in list(at)[:1]}      # the first site of a planet
     return sorted(tuple(lay.xy(lay.entities[k])) for k in at if root(k) not in good)
 
 

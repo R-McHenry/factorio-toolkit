@@ -1,0 +1,73 @@
+"""Fulgora: the scrap field with the belt it feeds and the bank of recyclers at its end, then the works along the belt."""
+from base import *
+from make_lantern import ent
+from make_landfall import ask
+
+BOX = (-73, -131, -24, -72)
+X, OUT_X, BACK_X = -44, -33, -27                       # the field's belt, the bank's, the way back
+ROWS = range(-127, -101, 5)                             # the drills' rows
+A, B = -98, -81                                        # the belt's rows, out and back
+S = "scrap"
+CALM = ("efficiency-module",) * 3                      # a fifth of the power; the steam and the lightning carry that
+DRILL, RECYCLER = fit("big-mining-drill", *CALM), fit("recycler", *CALM)
+
+
+def under(item, n):
+    return (" connect_to_logistic_network=true logistic_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"" + item
+            + "\"},\"comparator\":\"<\",\"constant\":" + str(n) + "}'")
+
+
+def pick(item):
+    return " use_filters=true filters='[{\"index\":1,\"name\":\"" + item + "\",\"quality\":\"normal\",\"comparator\":\"=\"}]'"
+
+
+L = []
+for y in ROWS:
+    L += [f"big-mining-drill {X - 7},{y} E resource={S}{DRILL}", f"recycler {X - 3},{y} E{RECYCLER}",
+          f"big-mining-drill {X + 7},{y} W resource={S}{DRILL}", f"recycler {X + 3},{y} W{RECYCLER}"]
+top = min(ROWS) - 3
+belt = [(X, y, "S") for y in range(top, A - 1)] + [(x, A - 1, "E") for x in range(X, OUT_X - 1)] + [(OUT_X - 1, A - 1, "S")] \
+    + [(x, A, "W") for x in range(OUT_X - 1, -67, -1)] + [(-67, y, "S") for y in range(A, B)] \
+    + [(x, B, "E") for x in range(-67, OUT_X)] + [(OUT_X, y, "N") for y in range(B, min(ROWS), -1)] \
+    + [(BACK_X, y, "N") for y in range(B - 1, top, -1)] + [(x, top, "W") for x in range(BACK_X, -40, -1)] \
+    + [(x, top, "W") for x in range(-41, X, -1)] + [(x, top - 1, "W") for x in range(-41, X - 1, -1)] + [(X - 1, top - 1, "S"), (X - 1, top, "E")]
+L += [f"$belt {x},{y} {d}" for x, y, d in belt] + [f"$split -40,{top - 1} W"]
+# the bank: a hand and a recycler every two cells
+for y in range(B - 2, min(ROWS) + 1, -2):
+    L += [f"$hand {OUT_X + 1},{y} W", f"recycler {OUT_X + 3},{y} E{RECYCLER}"]
+# electromagnetic plants for the works, and recyclers for the bank
+L += ["assembling-machine-2 -70,-96 recipe=iron-stick", "inserter -68,-96 E", "inserter -70,-94 N",
+      "inserter -68,-92 E", "inserter -70,-90 N",
+      "assembling-machine-2 -70,-88 recipe=electromagnetic-plant", "fast-inserter -68,-88 E",
+      "requester-chest -70,-85 " + ask({"holmium-plate": 150}), "inserter -70,-86 S",
+      "inserter -72,-88 E" + under("electromagnetic-plant", 5), "passive-provider-chest -73,-88",
+      f"assembling-machine-2 -49,{B - 3} recipe=recycler", f"fast-inserter -49,{B - 1} S",
+      f"inserter -49,{B - 5} S" + under("recycler", 10), f"passive-provider-chest -49,{B - 6}"]
+# circuits and structures for the rocket, into stock; ice for the boilers
+for y, item, n in ((-91, "processing-unit", 300), (-89, "low-density-structure", 150)):
+    L += [f"fast-inserter -66,{y} W" + pick(item) + under(item, n), f"passive-provider-chest -65,{y}"]
+L.append(f"fast-inserter -62,{B + 1} N")
+L += ["roboport -36,-73", "roboport -70,-103", "substation -60,-116"]
+L += [f"accumulator {x},{y}" for x in range(-64, -53, 2) for y in range(-122, -111, 2) if (x, y) != (-60, -116)]
+L += [f"lightning-rod {x},{y}" for x, y in ((-54, -125), (-54, -110), (-24, -124), (-24, -112), (-24, -100), (-24, -88), (-72, -99), (-54, -73), (-32, -73), (-66, -114))]
+ent("scrap", L)
+
+# the works: a machine's own hand takes only what its recipe wants
+L = [f"fast-inserter {x},{A + 1} N" for x in (-63, -62, -58, -57, -53, -52, -46, -40, -36)]
+L += [f"fast-inserter {x},{B - 1} S" for x in (-64, -63, -56)]
+L += [f"fast-inserter {x},{B + 1} N" for x in (-57, -33)]
+L += ["inserter -60,-96 E", "inserter -55,-96 W"]           # superconductor
+L += ["inserter -33,-76 N" + under("rocket-fuel", 100), "passive-provider-chest -33,-75",
+      "inserter -49,-75 N", "passive-provider-chest -49,-74", "inserter -41,-75 N", "passive-provider-chest -41,-74",
+      "inserter -39,-85 W" + under("holmium-plate", 600), "passive-provider-chest -38,-85"]
+ent("fulgora", L)
+
+ent("fulgora_base", ["roboport -5,-28", "substation 5,-28", "substation 5,-20"]
+    + [f"accumulator {x},{y}" for y in range(-34, -21, 2) for x in range(-1, 14, 2) if (x, y) != (5, -28)]
+    + [f"lightning-rod {x},{y}" for x, y in ((-9, -30), (-14, -14), (16, -30), (22, -14), (18, 0), (2, 2), (-12, -2))])
+if __name__ == "__main__":
+    district("fulgora_base", box=(-20, -38, 26, 6), planet="fulgora", before=[])
+    force(research="all")
+    works = cells(standing_layout(elaborate(os.path.join(HERE, "fulgora.fk"))))
+    district("scrap", box=BOX, planet="fulgora", before=[], keep=works)
+    district("fulgora", box=BOX[:3] + (-68,), planet="fulgora", before=["scrap"])

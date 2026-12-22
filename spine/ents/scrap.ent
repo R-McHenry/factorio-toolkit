@@ -1,0 +1,380 @@
+# written by make_lantern.py
+big-mining-drill -51,-127 E resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -47,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -37,-127 W resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -41,-127 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -51,-122 E resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -47,-122 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -37,-122 W resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -41,-122 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -51,-117 E resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -47,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -37,-117 W resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -41,-117 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -51,-112 E resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -47,-112 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -37,-112 W resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -41,-112 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -51,-107 E resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -47,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -37,-107 W resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -41,-107 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -51,-102 E resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -47,-102 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+big-mining-drill -37,-102 W resource=scrap items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]'
+recycler -41,-102 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$belt -44,-130 S
+$belt -44,-129 S
+$belt -44,-128 S
+$belt -44,-127 S
+$belt -44,-126 S
+$belt -44,-125 S
+$belt -44,-124 S
+$belt -44,-123 S
+$belt -44,-122 S
+$belt -44,-121 S
+$belt -44,-120 S
+$belt -44,-119 S
+$belt -44,-118 S
+$belt -44,-117 S
+$belt -44,-116 S
+$belt -44,-115 S
+$belt -44,-114 S
+$belt -44,-113 S
+$belt -44,-112 S
+$belt -44,-111 S
+$belt -44,-110 S
+$belt -44,-109 S
+$belt -44,-108 S
+$belt -44,-107 S
+$belt -44,-106 S
+$belt -44,-105 S
+$belt -44,-104 S
+$belt -44,-103 S
+$belt -44,-102 S
+$belt -44,-101 S
+$belt -44,-100 S
+$belt -44,-99 E
+$belt -43,-99 E
+$belt -42,-99 E
+$belt -41,-99 E
+$belt -40,-99 E
+$belt -39,-99 E
+$belt -38,-99 E
+$belt -37,-99 E
+$belt -36,-99 E
+$belt -35,-99 E
+$belt -34,-99 S
+$belt -34,-98 W
+$belt -35,-98 W
+$belt -36,-98 W
+$belt -37,-98 W
+$belt -38,-98 W
+$belt -39,-98 W
+$belt -40,-98 W
+$belt -41,-98 W
+$belt -42,-98 W
+$belt -43,-98 W
+$belt -44,-98 W
+$belt -45,-98 W
+$belt -46,-98 W
+$belt -47,-98 W
+$belt -48,-98 W
+$belt -49,-98 W
+$belt -50,-98 W
+$belt -51,-98 W
+$belt -52,-98 W
+$belt -53,-98 W
+$belt -54,-98 W
+$belt -55,-98 W
+$belt -56,-98 W
+$belt -57,-98 W
+$belt -58,-98 W
+$belt -59,-98 W
+$belt -60,-98 W
+$belt -61,-98 W
+$belt -62,-98 W
+$belt -63,-98 W
+$belt -64,-98 W
+$belt -65,-98 W
+$belt -66,-98 W
+$belt -67,-98 S
+$belt -67,-97 S
+$belt -67,-96 S
+$belt -67,-95 S
+$belt -67,-94 S
+$belt -67,-93 S
+$belt -67,-92 S
+$belt -67,-91 S
+$belt -67,-90 S
+$belt -67,-89 S
+$belt -67,-88 S
+$belt -67,-87 S
+$belt -67,-86 S
+$belt -67,-85 S
+$belt -67,-84 S
+$belt -67,-83 S
+$belt -67,-82 S
+$belt -67,-81 E
+$belt -66,-81 E
+$belt -65,-81 E
+$belt -64,-81 E
+$belt -63,-81 E
+$belt -62,-81 E
+$belt -61,-81 E
+$belt -60,-81 E
+$belt -59,-81 E
+$belt -58,-81 E
+$belt -57,-81 E
+$belt -56,-81 E
+$belt -55,-81 E
+$belt -54,-81 E
+$belt -53,-81 E
+$belt -52,-81 E
+$belt -51,-81 E
+$belt -50,-81 E
+$belt -49,-81 E
+$belt -48,-81 E
+$belt -47,-81 E
+$belt -46,-81 E
+$belt -45,-81 E
+$belt -44,-81 E
+$belt -43,-81 E
+$belt -42,-81 E
+$belt -41,-81 E
+$belt -40,-81 E
+$belt -39,-81 E
+$belt -38,-81 E
+$belt -37,-81 E
+$belt -36,-81 E
+$belt -35,-81 E
+$belt -34,-81 E
+$belt -33,-81 N
+$belt -33,-82 N
+$belt -33,-83 N
+$belt -33,-84 N
+$belt -33,-85 N
+$belt -33,-86 N
+$belt -33,-87 N
+$belt -33,-88 N
+$belt -33,-89 N
+$belt -33,-90 N
+$belt -33,-91 N
+$belt -33,-92 N
+$belt -33,-93 N
+$belt -33,-94 N
+$belt -33,-95 N
+$belt -33,-96 N
+$belt -33,-97 N
+$belt -33,-98 N
+$belt -33,-99 N
+$belt -33,-100 N
+$belt -33,-101 N
+$belt -33,-102 N
+$belt -33,-103 N
+$belt -33,-104 N
+$belt -33,-105 N
+$belt -33,-106 N
+$belt -33,-107 N
+$belt -33,-108 N
+$belt -33,-109 N
+$belt -33,-110 N
+$belt -33,-111 N
+$belt -33,-112 N
+$belt -33,-113 N
+$belt -33,-114 N
+$belt -33,-115 N
+$belt -33,-116 N
+$belt -33,-117 N
+$belt -33,-118 N
+$belt -33,-119 N
+$belt -33,-120 N
+$belt -33,-121 N
+$belt -33,-122 N
+$belt -33,-123 N
+$belt -33,-124 N
+$belt -33,-125 N
+$belt -33,-126 N
+$belt -27,-82 N
+$belt -27,-83 N
+$belt -27,-84 N
+$belt -27,-85 N
+$belt -27,-86 N
+$belt -27,-87 N
+$belt -27,-88 N
+$belt -27,-89 N
+$belt -27,-90 N
+$belt -27,-91 N
+$belt -27,-92 N
+$belt -27,-93 N
+$belt -27,-94 N
+$belt -27,-95 N
+$belt -27,-96 N
+$belt -27,-97 N
+$belt -27,-98 N
+$belt -27,-99 N
+$belt -27,-100 N
+$belt -27,-101 N
+$belt -27,-102 N
+$belt -27,-103 N
+$belt -27,-104 N
+$belt -27,-105 N
+$belt -27,-106 N
+$belt -27,-107 N
+$belt -27,-108 N
+$belt -27,-109 N
+$belt -27,-110 N
+$belt -27,-111 N
+$belt -27,-112 N
+$belt -27,-113 N
+$belt -27,-114 N
+$belt -27,-115 N
+$belt -27,-116 N
+$belt -27,-117 N
+$belt -27,-118 N
+$belt -27,-119 N
+$belt -27,-120 N
+$belt -27,-121 N
+$belt -27,-122 N
+$belt -27,-123 N
+$belt -27,-124 N
+$belt -27,-125 N
+$belt -27,-126 N
+$belt -27,-127 N
+$belt -27,-128 N
+$belt -27,-129 N
+$belt -27,-130 W
+$belt -28,-130 W
+$belt -29,-130 W
+$belt -30,-130 W
+$belt -31,-130 W
+$belt -32,-130 W
+$belt -33,-130 W
+$belt -34,-130 W
+$belt -35,-130 W
+$belt -36,-130 W
+$belt -37,-130 W
+$belt -38,-130 W
+$belt -39,-130 W
+$belt -41,-130 W
+$belt -42,-130 W
+$belt -43,-130 W
+$belt -41,-131 W
+$belt -42,-131 W
+$belt -43,-131 W
+$belt -44,-131 W
+$belt -45,-131 S
+$belt -45,-130 E
+$split -40,-131 W
+$hand -32,-83 W
+recycler -30,-83 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-85 W
+recycler -30,-85 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-87 W
+recycler -30,-87 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-89 W
+recycler -30,-89 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-91 W
+recycler -30,-91 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-93 W
+recycler -30,-93 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-95 W
+recycler -30,-95 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-97 W
+recycler -30,-97 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-99 W
+recycler -30,-99 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-101 W
+recycler -30,-101 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-103 W
+recycler -30,-103 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-105 W
+recycler -30,-105 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-107 W
+recycler -30,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-109 W
+recycler -30,-109 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-111 W
+recycler -30,-111 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-113 W
+recycler -30,-113 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-115 W
+recycler -30,-115 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-117 W
+recycler -30,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-119 W
+recycler -30,-119 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-121 W
+recycler -30,-121 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-123 W
+recycler -30,-123 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-125 W
+recycler -30,-125 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+assembling-machine-2 -70,-96 recipe=iron-stick
+inserter -68,-96 E
+inserter -70,-94 N
+inserter -68,-92 E
+inserter -70,-90 N
+assembling-machine-2 -70,-88 recipe=electromagnetic-plant
+fast-inserter -68,-88 E
+requester-chest -70,-85 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+inserter -70,-86 S
+inserter -72,-88 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-plant"},"comparator":"<","constant":5}'
+passive-provider-chest -73,-88
+assembling-machine-2 -49,-84 recipe=recycler
+fast-inserter -49,-82 S
+inserter -49,-86 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"recycler"},"comparator":"<","constant":10}'
+passive-provider-chest -49,-87
+fast-inserter -66,-91 W use_filters=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":300}'
+passive-provider-chest -65,-91
+fast-inserter -66,-89 W use_filters=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":150}'
+passive-provider-chest -65,-89
+fast-inserter -62,-80 N
+roboport -36,-73
+roboport -70,-103
+substation -60,-116
+accumulator -64,-122
+accumulator -64,-120
+accumulator -64,-118
+accumulator -64,-116
+accumulator -64,-114
+accumulator -64,-112
+accumulator -62,-122
+accumulator -62,-120
+accumulator -62,-118
+accumulator -62,-116
+accumulator -62,-114
+accumulator -62,-112
+accumulator -60,-122
+accumulator -60,-120
+accumulator -60,-118
+accumulator -60,-114
+accumulator -60,-112
+accumulator -58,-122
+accumulator -58,-120
+accumulator -58,-118
+accumulator -58,-116
+accumulator -58,-114
+accumulator -58,-112
+accumulator -56,-122
+accumulator -56,-120
+accumulator -56,-118
+accumulator -56,-116
+accumulator -56,-114
+accumulator -56,-112
+accumulator -54,-122
+accumulator -54,-120
+accumulator -54,-118
+accumulator -54,-116
+accumulator -54,-114
+accumulator -54,-112
+lightning-rod -54,-125
+lightning-rod -54,-110
+lightning-rod -24,-124
+lightning-rod -24,-112
+lightning-rod -24,-100
+lightning-rod -24,-88
+lightning-rod -72,-99
+lightning-rod -54,-73
+lightning-rod -32,-73
+lightning-rod -66,-114

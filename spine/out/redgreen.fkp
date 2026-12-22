@@ -199,9 +199,9 @@ w 0 copper +stands/p78_181 +stands/p84_181
 w 0 copper +stands/p84_181 +stands/p89_181
 w 0 copper +stands/p89_181 +stands/p94_179
 w 0 copper +stands/p93_194 +stands/p94_193
-w 0 copper +stands/p93_194 +stands/p94_200
 w 0 copper +stands/p94_179 +stands/p94_186
 w 0 copper +stands/p94_186 +stands/p94_193
+w 0 copper +stands/p94_193 +stands/p94_200
 w 0 copper +stands/p94_200 +stands/p94_207
 w 0 copper +stands/p94_207 +stands/p94_214
 w 0 copper +stands/p94_207 +stands/p98_206
@@ -375,7 +375,6 @@ e row/8/b/12 transport-belt 91,201 E
 e row/8/b/13 transport-belt 92,201 E
 e row/8/g/m/m assembling-machine-1 91,198 recipe=logistic-science-pack
 e row/8/r/m/m assembling-machine-1 91,192 recipe=automation-science-pack
-e ~fe/b0 transport-belt 93,203 W net=fe
 e ~fe/b1 transport-belt 92,203 W net=fe
 e ~fe/b2 transport-belt 91,203 W net=fe
 e ~fe/b3 transport-belt 90,203 W net=fe
@@ -425,7 +424,6 @@ e ~fe/u0 underground-belt 65,203 W net=fe ug=in
 e ~fe/u1 underground-belt 60,203 W net=fe ug=out
 e ~fe/u2 underground-belt 53,202 net=fe ug=in
 e ~fe/u3 underground-belt 53,197 net=fe ug=out
-e ~gc/b0 transport-belt 93,204 W net=gc
 e ~gc/b1 transport-belt 92,204 W net=gc
 e ~gc/b2 transport-belt 91,204 W net=gc
 e ~gc/b3 transport-belt 90,204 W net=gc
@@ -494,7 +492,6 @@ e ~gears|cu/lu0 underground-belt 55,190 E net=gears ug=in
 e ~gears|cu/lu1 underground-belt 60,190 E net=gears ug=out
 e ~gears|cu/lu2 underground-belt 52,195 net=gears ug=in
 e ~gears|cu/lu3 underground-belt 52,190 net=gears ug=out
-e ~gears|cu/rb0 transport-belt 93,188 W net=cu
 e ~gears|cu/rb1 transport-belt 92,188 W net=cu
 e ~gears|cu/rb2 transport-belt 91,188 W net=cu
 e ~gears|cu/rb3 transport-belt 90,188 W net=cu

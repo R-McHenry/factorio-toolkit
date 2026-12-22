@@ -29,9 +29,6 @@ def dark():
     return poles - seen
 
 
-REACHES = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
-
-
 def put(f):
     lay, hits = read_layout(os.path.join(HERE, "out", f)), {}
     mine = {tuple(lay.xy(e)): e.name for e in lay.entities.values() if is_pole(e)}
@@ -53,7 +50,8 @@ def put(f):
         cs = [tuple(c) for c in lay.cells(CAT, e)]
         for c in cs:
             old = stand.get(c)
-            if old and old[:2] != me and not (CAT.size(e.name) == CAT.size(old[0]) and "belt" in e.name + "x" and "belt" in old[0]):
+            if old and old[:2] != me and not ("belt" in e.name and "belt" in old[0] and CAT.size(e.name) == CAT.size(old[0])
+                                              and not ("underground" in old[0] and "underground" not in e.name)):
                 hits.setdefault((old[2], old[0], e.name), []).append(c)
         for c in cs:
             stand[c] = me + (stand[c][2] if c in stand and stand[c][:2] == me else f, lay.dir(e))

@@ -261,7 +261,3 @@ e row/1/g1/m/m assembling-machine-1 77,123 recipe=electronic-circuit
 e row/1/g2/m/m assembling-machine-1 81,123 recipe=electronic-circuit
 e row/1/g3/m/m assembling-machine-1 77,130 recipe=electronic-circuit
 e row/1/g4/m/m assembling-machine-1 81,130 recipe=electronic-circuit
-e ~a/b0 transport-belt 93,116 W net=a
-e ~b/b0 transport-belt 93,137 W net=b
-e ~c/b0 transport-belt 93,126 W net=c
-e ~d/b0 transport-belt 93,127 E net=d

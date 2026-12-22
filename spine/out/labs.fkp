@@ -100,7 +100,6 @@ w 0 copper +power/p6 +power/p7
 w 0 copper +power/p8 +power/p9
 w 0 copper +power/p10 +power/p11
 w 0 copper +power/p12 strip/p/6
-w 0 copper +power/p12 strip/p/7
 w 0 copper +power/p13 strip/p/8
 w 0 copper +power/p14 +stands/p76_158
 w 0 copper +stands/p41_155 +stands/p42_162
@@ -117,11 +116,11 @@ w 0 copper +stands/p63_152 +stands/p64_148
 w 0 copper +stands/p63_152 +stands/p66_154
 w 0 copper +stands/p65_158 +stands/p66_154
 w 0 copper +stands/p65_158 +stands/p67_158
-w 0 copper +stands/p66_154 +stands/p71_152
 w 0 copper +stands/p67_158 +stands/p73_158
 w 0 copper +stands/p70_150 +stands/p71_152
 w 0 copper +stands/p71_152 +stands/p76_152
 w 0 copper +stands/p73_158 +stands/p76_158
+w 0 copper +stands/p76_152 +stands/p76_158
 w 0 copper +stands/p76_152 +stands/p80_152
 w 0 copper +stands/p80_152 +stands/p85_152
 w 0 copper +stands/p85_148 +stands/p85_152
@@ -131,6 +130,7 @@ w 0 copper strip/p/1 strip/p/2
 w 0 copper strip/p/2 strip/p/3
 w 0 copper strip/p/4 strip/p/5
 w 0 copper strip/p/5 strip/p/6
+w 0 copper strip/p/6 strip/p/7
 w 0 copper strip/p/7 strip/p/8
 w 0 copper strip/p/8 strip/p/9
 w 0 copper strip/p/9 strip/p/10

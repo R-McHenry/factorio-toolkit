@@ -100,7 +100,6 @@ e row/0/l/21 transport-belt 62,215 W
 e row/0/n/m/m assembling-machine-2 63,225 S recipe=military-science-pack
 e row/0/s/m/m assembling-machine-2 63,219 S recipe=military-science-pack
 e wal/m/m assembling-machine-2 84,230 recipe=stone-wall
-e ~brick/b0 transport-belt 93,223 W net=brick
 e ~brick/b1 transport-belt 92,223 W net=brick
 e ~brick/b2 transport-belt 91,223 W net=brick
 e ~brick/b3 transport-belt 90,223 W net=brick
@@ -113,7 +112,6 @@ e ~brick/b9 transport-belt 89,228 S net=brick
 e ~brick/b10 transport-belt 89,229 W net=brick
 e ~brick/b11 transport-belt 88,229 W net=brick
 e ~brick/i0 long-handed-inserter 86,229 E net=brick
-e ~coal/b0 transport-belt 93,214 W net=coal
 e ~coal/b1 transport-belt 92,214 W net=coal
 e ~coal/b2 transport-belt 91,214 W net=coal
 e ~coal/b3 transport-belt 90,214 W net=coal
@@ -133,13 +131,11 @@ e ~coal/i0 long-handed-inserter 85,222 net=coal
 e ~coal/i1 fast-inserter 79,222 net=coal
 e ~coal/u0 underground-belt 85,215 S net=coal ug=in
 e ~coal/u1 underground-belt 85,220 S net=coal ug=out
-e ~cu/b0 transport-belt 93,218 W net=cu
 e ~cu/i0 fast-inserter 80,218 E net=cu
 e ~cu/u0 underground-belt 92,218 W net=cu ug=in
 e ~cu/u1 underground-belt 87,218 W net=cu ug=out
 e ~cu/u2 underground-belt 86,218 W net=cu ug=in
 e ~cu/u3 underground-belt 81,218 W net=cu ug=out
-e ~fe/b0 transport-belt 93,217 W net=fe
 e ~fe/b1 transport-belt 92,217 W net=fe
 e ~fe/b2 transport-belt 91,217 W net=fe
 e ~fe/b3 transport-belt 90,217 W net=fe
@@ -221,7 +217,6 @@ e ~prc|gr/rb5 transport-belt 78,220 W net=gr
 e ~prc|gr/ri0 long-handed-inserter 83,222 S net=gr
 e ~prc|gr/ri1 long-handed-inserter 78,222 S net=gr
 e ~prc|gr/s0 splitter 69,220 W net=prc|gr
-e ~st/b0 transport-belt 93,215 W net=st
 e ~st/b1 transport-belt 92,215 W net=st
 e ~st/b2 transport-belt 91,215 W net=st
 e ~st/b3 transport-belt 90,215 W net=st

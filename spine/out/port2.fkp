@@ -3,9 +3,11 @@ inst east2 module origin 0,0 rot 0 box 41,148,190,283
 inst east2/p literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +stands/p184_152 east2/p/2
 w 0 copper east2/p/2 east2/p/3
 w 0 copper east2/p/3 east2/p/4
 w 0 copper east2/p/4 east2/p/5
+e +stands/p184_152 small-electric-pole 184,152
 e east2/p/1 roboport 184,181
 e east2/p/2 small-electric-pole 187,158
 e east2/p/3 small-electric-pole 187,165

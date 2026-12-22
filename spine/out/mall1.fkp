@@ -120,6 +120,7 @@ w 0 copper +power/p3 +power/p28
 w 0 copper +power/p4 +power/p14
 w 0 copper +power/p4 +power/p17
 w 0 copper +power/p4 =late/p2
+w 0 copper +power/p4 =late/p3
 w 0 copper +power/p5 +power/p10
 w 0 copper +power/p5 +power/p13
 w 0 copper +power/p6 +power/p10
@@ -137,11 +138,13 @@ w 0 copper +power/p11 =late/p3
 w 0 copper +power/p12 +power/p22
 w 0 copper +power/p12 +power/p27
 w 0 copper +power/p13 +power/p23
+w 0 copper +power/p14 +power/p17
 w 0 copper +power/p14 +power/p19
 w 0 copper +power/p15 +power/p17
 w 0 copper +power/p15 +power/p26
 w 0 copper +power/p16 +power/p18
 w 0 copper +power/p16 +power/p25
+w 0 copper +power/p20 =late/p1
 w 0 copper +power/p21 +power/p28
 w 0 copper +power/p23 +power/p30
 w 0 copper +power/p23 +stands/p81_136
@@ -158,6 +161,10 @@ w 0 copper +stands/p92_130 +stands/p94_130
 w 0 copper +stands/p94_130 +stands/p94_137
 w 0 copper +stands/p94_137 +stands/p94_144
 w 0 copper +stands/p94_144 +stands/p94_151
+w 0 copper =counts/p1 =late/p1
+w 0 copper =counts/p1 =late/p2
+w 0 copper =late/p3 =late/p4
+w 0 copper =late/p4 =late/p5
 w counts red =counts/p1 i7/l/out
 w counts red =counts/p1 i8/l/out
 w counts red cu1/l/h gc2/l/h

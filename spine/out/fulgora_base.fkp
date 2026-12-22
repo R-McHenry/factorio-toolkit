@@ -1,0 +1,113 @@
+fkp 3 fulgora_base
+inst storm literal origin 0,0 rot 0
+inst yard module origin -4,-10 rot 0 box -4,-5,22,8
+inst yard/l literal origin -4,-10 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p1 +power/p13
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p2 +power/p10
+w 0 copper +power/p3 +power/p11
+w 0 copper +power/p3 storm/3
+w 0 copper +power/p4 +power/p13
+w 0 copper +power/p5 +power/p10
+w 0 copper +power/p5 +power/p12
+w 0 copper +power/p7 +power/p11
+w 0 copper +power/p8 +power/p12
+w 0 copper +power/p9 storm/2
+w 0 copper +power/p13 storm/3
+w 0 copper storm/2 storm/3
+e +power/p0 medium-electric-pole 13,-11 power=0
+e +power/p1 medium-electric-pole 14,-27 power=0
+e +power/p2 medium-electric-pole -6,-31 power=0
+e +power/p3 medium-electric-pole 1,-13 power=0
+e +power/p4 medium-electric-pole 19,-17 power=0
+e +power/p5 medium-electric-pole -11,-17 power=0
+e +power/p6 medium-electric-pole 15,-3 power=0
+e +power/p7 medium-electric-pole 5,-1 power=0
+e +power/p8 medium-electric-pole -9,-5 power=0
+e +power/p9 medium-electric-pole 0,-36 power=0
+e +power/p10 medium-electric-pole -11,-26 power=0
+e +power/p11 medium-electric-pole 1,-9 power=0
+e +power/p12 medium-electric-pole -9,-14 power=0
+e +power/p13 medium-electric-pole 13,-20 power=0
+e storm/1 roboport -5,-28
+e storm/2 substation 5,-28
+e storm/3 substation 5,-20
+e storm/4 accumulator -1,-34
+e storm/5 accumulator 1,-34
+e storm/6 accumulator 3,-34
+e storm/7 accumulator 5,-34
+e storm/8 accumulator 7,-34
+e storm/9 accumulator 9,-34
+e storm/10 accumulator 11,-34
+e storm/11 accumulator 13,-34
+e storm/12 accumulator -1,-32
+e storm/13 accumulator 1,-32
+e storm/14 accumulator 3,-32
+e storm/15 accumulator 5,-32
+e storm/16 accumulator 7,-32
+e storm/17 accumulator 9,-32
+e storm/18 accumulator 11,-32
+e storm/19 accumulator 13,-32
+e storm/20 accumulator -1,-30
+e storm/21 accumulator 1,-30
+e storm/22 accumulator 3,-30
+e storm/23 accumulator 5,-30
+e storm/24 accumulator 7,-30
+e storm/25 accumulator 9,-30
+e storm/26 accumulator 11,-30
+e storm/27 accumulator 13,-30
+e storm/28 accumulator -1,-28
+e storm/29 accumulator 1,-28
+e storm/30 accumulator 3,-28
+e storm/31 accumulator 7,-28
+e storm/32 accumulator 9,-28
+e storm/33 accumulator 11,-28
+e storm/34 accumulator 13,-28
+e storm/35 accumulator -1,-26
+e storm/36 accumulator 1,-26
+e storm/37 accumulator 3,-26
+e storm/38 accumulator 5,-26
+e storm/39 accumulator 7,-26
+e storm/40 accumulator 9,-26
+e storm/41 accumulator 11,-26
+e storm/42 accumulator 13,-26
+e storm/43 accumulator -1,-24
+e storm/44 accumulator 1,-24
+e storm/45 accumulator 3,-24
+e storm/46 accumulator 5,-24
+e storm/47 accumulator 7,-24
+e storm/48 accumulator 9,-24
+e storm/49 accumulator 11,-24
+e storm/50 accumulator 13,-24
+e storm/51 accumulator -1,-22
+e storm/52 accumulator 1,-22
+e storm/53 accumulator 3,-22
+e storm/54 accumulator 5,-22
+e storm/55 accumulator 7,-22
+e storm/56 accumulator 9,-22
+e storm/57 accumulator 11,-22
+e storm/58 accumulator 13,-22
+e storm/59 lightning-rod -9,-30
+e storm/60 lightning-rod -14,-14
+e storm/61 lightning-rod 16,-30
+e storm/62 lightning-rod 22,-14
+e storm/63 lightning-rod 18,0
+e storm/64 lightning-rod 2,2
+e storm/65 lightning-rod -12,-2
+e yard/l/3 requester-chest 0,-10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e yard/l/4 fast-inserter 1,-10 W
+e yard/l/6 requester-chest 14,-10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
+e yard/l/7 fast-inserter 14,-11 S
+e yard/l/8 fast-inserter 16,-13 W
+e yard/l/9 passive-provider-chest 17,-13
+e yard/l/11 storage-chest 17,-7
+e yard/l/12 storage-chest 17,-6
+e yard/l/13 storage-chest 17,-5
+e yard/l/maker assembling-machine-2 14,-13 recipe=rocket-silo
+e yard/l/pad cargo-landing-pad -4,-10
+e yard/l/port roboport 14,-6
+e yard/l/silo rocket-silo 6,-10 recipe=rocket-part use_transitional_requests=true

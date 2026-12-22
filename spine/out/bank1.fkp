@@ -27,8 +27,8 @@ w 0 copper +power/p0 +stands/p41_40
 w 0 copper +stands/p6_40 +stands/p13_40
 w 0 copper +stands/p6_40 +stands/p-2_40
 w 0 copper +stands/p13_40 +stands/p20_40
-w 0 copper +stands/p20_40 +stands/p22_33
 w 0 copper +stands/p20_40 +stands/p27_40
+w 0 copper +stands/p22_33 +stands/p27_40
 w 0 copper +stands/p27_40 +stands/p34_40
 w 0 copper +stands/p34_40 +stands/p41_40
 w 0 copper +stands/p41_40 +stands/p48_40

@@ -1,0 +1,5 @@
+# Fulgora's landing: the common yard on the open island south-east of the scrap, with lightning of its own. The deep
+# oil between the two takes no poles, so only robots cross it: packs one way, parts for the works the other.
+import Landfall from "landfall.fk"
+yard = Landfall @(-4, -10)
+storm = Literal<file="ents/fulgora_base.ent"> @(0, 0)

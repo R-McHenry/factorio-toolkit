@@ -1,0 +1,40 @@
+# Fulgora: electromagnetic science beside the scrap's belt (scrap.fk). Hands take each plant's circuits, batteries,
+# plates and stone off the belt; what is made of holmium stays off it, on belts and pipes of its own.
+# Oil comes from the ocean, water from ice.
+import ChemPlant from "machines.fk"
+import EMPlant, FluidPump, Foundry from "cast.fk"
+import Wet from "twin.fk"
+param three = [efficiency-module, efficiency-module, efficiency-module]
+
+hands = Literal<file="ents/fulgora.ent"> @(0, 0)
+
+# along the belt's way out: capacitors, the superconductor handed straight to them, holmium
+cap1 = EMPlant<recipe=supercapacitor, mods=$three> @(-62, -94)
+super = EMPlant<recipe=superconductor, mods=$three> @(-57, -94)
+cap2 = EMPlant<recipe=supercapacitor, mods=$three> @(-53, -95, rot 2)
+hol1 = ChemPlant<recipe=holmium-solution> @(-46, -95, rot 1)
+hol2 = ChemPlant<recipe=holmium-solution> @(-40, -95, rot 1)
+ice = ChemPlant<recipe=ice-melting> @(-36, -95)
+
+# along its way back
+accu = EMPlant<recipe=accumulator, mods=$three> @(-63, -84)
+lyte1 = EMPlant<recipe=electrolyte, mods=$three> @(-57, -85, rot 2)
+plate = Foundry<recipe=holmium-plate, mods=$three> @(-42, -85, rot 2)
+crack = ChemPlant<recipe=heavy-oil-cracking> @(-35, -85, rot 2)
+
+# south of it: the packs with electrolyte of their own, and fuel for the rocket
+lyte2 = EMPlant<recipe=electrolyte, mods=$three> @(-56, -77)
+pack1 = EMPlant<recipe=electromagnetic-science-pack, mods=$three> @(-48, -77)
+pack2 = EMPlant<recipe=electromagnetic-science-pack, mods=$three> @(-40, -77)
+fuel = Wet<recipe=rocket-fuel> @(-33, -78, rot 1)
+ocean = FluidPump<fluid=heavy-oil> @(-46, -68, rot 2)
+
+net heavy: ocean.out -> lyte1.in1, lyte2.in1, crack.in2
+net water: ice.out1 -> hol1.in1, hol2.in1, crack.in1
+net light: crack.out1 -> super.in1, fuel.wet
+net solution: hol1.out1, hol2.out1 -> plate.in1, lyte1.in2, lyte2.in2, pack1.in2, pack2.in2
+net lyte: lyte1.out1 -> cap1.in1, cap2.in1
+net lyte_s: lyte2.out1 -> pack1.in1, pack2.in1
+net plate: plate.take -> super.feed, cap1.feed, cap2.feed
+net caps: cap1.take, cap2.take -> pack1.feed, pack2.feed
+net accu: accu.take -> pack1.feed, pack2.feed

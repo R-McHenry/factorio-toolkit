@@ -7,7 +7,7 @@ cover power
 cover stands
 w 0 copper +power/p0 +stands/p14_18
 w 0 copper +power/p0 one/e/3
-w 0 copper one/e/3 one/e/4
+w 0 copper one/e/3 one/e/11
 w 0 copper one/e/4 one/e/5
 w 0 copper one/e/4 one/e/11
 w 0 copper one/e/5 one/e/6

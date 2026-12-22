@@ -4,10 +4,9 @@ inst east1/p literal origin 0,0 rot 0
 inst east2/p literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +stands/p139_147 +stands/p139_154
 w 0 copper +stands/p139_147 +stands/p140_145
-w 0 copper +stands/p139_147 +stands/p140_151
 w 0 copper +stands/p139_154 +stands/p140_151
-w 0 copper +stands/p140_145 +stands/p145_146
 w 0 copper +stands/p140_151 +stands/p145_152
 w 0 copper +stands/p145_142 +stands/p145_146
 w 0 copper +stands/p145_146 +stands/p145_150

@@ -1,9 +1,11 @@
 # The planets' machines, one module each, as the library's machines.fk has the earlier ones: ports on the machine's
 # cells for items, at the game's fluid boxes for fluids.
+import Boiler, SteamEngine from "power.fk"
 
 # 5x5: fluids in at the south edge, out at the north.
-module Foundry<recipe> box (-2, -2) (2, 2) {
+module Foundry<recipe, mods = []> box (-2, -2) (2, 2) {
   m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  set m: modules = $mods
   port feed: in @cells box (-2, -2) (2, 2)
   port take: out @cells box (-2, -2) (2, 2)
   port in1: in @m.fluid1
@@ -22,4 +24,25 @@ module FluidPump<entity = offshore-pump, fluid> box (0, 0) (0, 0) {
 module Dump box (-2, 0) (0, 0) {
   l = Literal<file="ents/dump.ent"> @(0, 0)
   port i: in stone @(-2, 0, w)
+}
+
+# 4x4: the first fluid in at the west side, the second at the east, a fluid product out at the south.
+module EMPlant<recipe, mods = []> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  set m: modules = $mods
+  port feed: in @cells box (-2, -2) (1, 1)
+  port take: out @cells box (-2, -2) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+
+# A boiler and two engines north of a passing belt that also carries its fuel.
+module Burner<fuel, hand = inserter> box (-1, -11) (1, 1) {
+  h = Literal<file="ents/hand.ent", hand=$hand> @(0, 1, rot 2)
+  b = Boiler<fuel=$fuel> @(0, 0)
+  e1 = SteamEngine @(0, -4)
+  e2 = SteamEngine @(0, -9)
+  port water: in water @cells box (-1, -1) (1, 0)
+  net steam: b.steam -> e1.steam, e2.steam
 }
