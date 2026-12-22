@@ -74,18 +74,18 @@ net steam1
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p9
-w 0 copper +power/p0 +power/p11
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p0 +power/p10
 w 0 copper +power/p1 +power/p2
 w 0 copper +power/p1 +power/p8
 w 0 copper +power/p2 +power/p7
 w 0 copper +power/p2 +stands/p-60_-297
-w 0 copper +power/p3 +power/p9
-w 0 copper +power/p4 +stands/p-48_-303
-w 0 copper +power/p5 +power/p11
+w 0 copper +power/p3 +stands/p-48_-303
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p5 +power/p10
 w 0 copper +power/p6 +stands/p-55_-304
-w 0 copper +power/p8 +power/p9
-w 0 copper +power/p10 +stands/p-57_-289
+w 0 copper +power/p9 +stands/p-57_-289
+w 0 copper +stands/p-26_-289 +stands/p-48_-303
 w 0 copper +stands/p-48_-303 +stands/p-55_-304
 w 0 copper +stands/p-55_-304 +stands/p-60_-297
 w 0 copper +stands/p-57_-289 +stands/p-60_-297
@@ -93,6 +93,7 @@ w 0 copper +stands/p-57_-289 +stands/p-64_-284
 w 0 copper +stands/p-60_-276 +stands/p-64_-284
 w 0 copper +stands/p-64_-284 +stands/p-71_-282
 w 0 copper +stands/p-71_-282 +stands/p-72_-274
+w 0 copper +stands/p-71_-282 +stands/p-75_-287
 w 0 copper +stands/p-72_-274 +stands/p-80_-275
 w 0 copper +stands/p-80_-275 +stands/p-89_-275
 w 0 copper +stands/p-89_-275 +stands/p-94_-278
@@ -113,15 +114,15 @@ w temp red hot1/m/m spark/l/h
 e +power/p0 medium-electric-pole -77,-293 power=0
 e +power/p1 medium-electric-pole -70,-295 power=0
 e +power/p2 medium-electric-pole -64,-296 power=0
-e +power/p3 medium-electric-pole -71,-290 power=0
-e +power/p4 medium-electric-pole -47,-312 power=0
+e +power/p3 medium-electric-pole -47,-312 power=0
+e +power/p4 medium-electric-pole -68,-289 power=0
 e +power/p5 medium-electric-pole -79,-299 power=0
 e +power/p6 medium-electric-pole -56,-311 power=0
 e +power/p7 medium-electric-pole -64,-293 power=0
 e +power/p8 medium-electric-pole -72,-296 power=0
-e +power/p9 medium-electric-pole -75,-292 power=0
-e +power/p10 medium-electric-pole -57,-288 power=0
-e +power/p11 medium-electric-pole -80,-294 power=0
+e +power/p9 medium-electric-pole -57,-288 power=0
+e +power/p10 medium-electric-pole -80,-294 power=0
+e +stands/p-26_-289 big-electric-pole -26,-289
 e +stands/p-48_-303 big-electric-pole -48,-303
 e +stands/p-55_-304 big-electric-pole -55,-304
 e +stands/p-57_-289 medium-electric-pole -57,-289
@@ -130,6 +131,7 @@ e +stands/p-60_-297 medium-electric-pole -60,-297
 e +stands/p-64_-284 medium-electric-pole -64,-284
 e +stands/p-71_-282 medium-electric-pole -71,-282
 e +stands/p-72_-274 medium-electric-pole -72,-274
+e +stands/p-75_-287 medium-electric-pole -75,-287
 e +stands/p-80_-275 medium-electric-pole -80,-275
 e +stands/p-89_-275 medium-electric-pole -89,-275
 e +stands/p-94_-278 medium-electric-pole -94,-278

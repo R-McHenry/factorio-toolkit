@@ -7,32 +7,39 @@ inst j3 module origin 102,-49 rot 0 box -1,-1,1,1
 inst j3/m literal origin 102,-49 rot 0
 inst j4 module origin 96,-49 rot 0 box -1,-1,1,1
 inst j4/m literal origin 96,-49 rot 0
+inst port_ module origin 84,-44 rot 0 box -2,-2,1,1
+inst port_/p literal origin 84,-44 rot 0
 net acid
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p1 +power/p2
+w 0 copper +power/p0 +power/p3
 w 0 copper +power/p2 +power/p3
-w 0 copper +power/p3 +power/p4
+w 0 copper +power/p2 +power/p9
 w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +stands/p36_-57
 w 0 copper +power/p5 +power/p6
-w 0 copper +power/p6 +stands/p51_-37
-w 0 copper +stands/p36_-57 +stands/p51_-37
-w 0 copper +stands/p51_-32 +stands/p51_-37
-e +power/p0 medium-electric-pole 102,-54 power=0
-e +power/p1 medium-electric-pole 100,-52 power=0
-e +power/p2 medium-electric-pole 91,-52 power=0
-e +power/p3 medium-electric-pole 83,-48 power=0
-e +power/p4 medium-electric-pole 74,-48 power=0
-e +power/p5 medium-electric-pole 67,-44 power=0
-e +power/p6 medium-electric-pole 59,-40 power=0
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 +power/p9
+w 0 copper +stands/p36_-57 +stands/p47_-30
+e +power/p0 medium-electric-pole 98,-50 power=0
+e +power/p1 medium-electric-pole 102,-54 power=0
+e +power/p2 medium-electric-pole 88,-49 power=0
+e +power/p3 medium-electric-pole 92,-56 power=0
+e +power/p4 medium-electric-pole 44,-55 power=0
+e +power/p5 medium-electric-pole 53,-55 power=0
+e +power/p6 medium-electric-pole 62,-55 power=0
+e +power/p7 medium-electric-pole 70,-51 power=0
+e +power/p8 medium-electric-pole 77,-50 power=0
+e +power/p9 medium-electric-pole 83,-56 power=0
 e +stands/p36_-57 big-electric-pole 36,-57
-e +stands/p51_-32 medium-electric-pole 51,-32
-e +stands/p51_-37 big-electric-pole 51,-37
+e +stands/p47_-30 big-electric-pole 47,-30
 e j1/m/m pumpjack 104,-58
 e j2/m/m pumpjack 106,-53
 e j3/m/m pumpjack 102,-49
 e j4/m/m pumpjack 96,-49
+e port_/p/m roboport 84,-44
 e ~acid/g0 pipe-to-ground 36,-60 W net=acid
 e ~acid/g1 pipe-to-ground 46,-60 E net=acid
 e ~acid/g2 pipe-to-ground 49,-60 W net=acid

@@ -254,13 +254,13 @@ gun-turret -8,40 ignore-unprioritised=true priority-list='["medium-metallic-aste
 inserter -9,38 N
 gun-turret 9,40 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 9,38 N
-assembling-machine-2 -7,-3 recipe=rocket
-rocket: inserter -5,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":1500}'
+rocketm: assembling-machine-3 -7,-3 recipe=rocket
+rocket: inserter -5,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":2500}'
 inserter -5,-2 W
-assembling-machine-2 -7,2 recipe=railgun-ammo
+railm: assembling-machine-2 -7,2 recipe=railgun-ammo
 rail: inserter -5,1 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":60}'
 inserter -5,3 W
-assembling-machine-2 6,-3 recipe=firearm-magazine
+magm: assembling-machine-2 6,-3 recipe=firearm-magazine
 mag: inserter 4,-4 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":600}'
 inserter 4,-2 E
 electric-furnace 6,2
@@ -298,6 +298,8 @@ inserter -11,6 W
 inserter 10,6 E
 ox: inserter -11,19 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
 fu: inserter 10,19 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
+ox2: inserter -11,13 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
+fu2: inserter 10,13 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
 solar-panel -2,25
 solar-panel -2,28
 solar-panel 1,25

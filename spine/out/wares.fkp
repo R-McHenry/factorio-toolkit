@@ -12,6 +12,10 @@ w 0 copper +stands/p200_225 w/l/12
 w 0 copper w/l/6 w/l/12
 w 0 copper w/l/12 w/l/18
 w 0 copper w/l/18 w/l/24
+w 0 copper w/l/24 w/l/30
+w 0 copper w/l/30 w/l/36
+w 0 copper w/l/36 w/l/42
+w 0 copper w/l/42 w/l/48
 e +stands/p194_215 medium-electric-pole 194,215
 e +stands/p194_224 medium-electric-pole 194,224
 e +stands/p194_231 medium-electric-pole 194,231
@@ -40,6 +44,30 @@ e w/l/21 inserter 207,228 W
 e w/l/22 inserter 207,230 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":100}'
 e w/l/23 passive-provider-chest 206,230
 e w/l/24 medium-electric-pole 207,229
+e w/l/25 assembling-machine-2 209,232 recipe=assembling-machine-3
+e w/l/26 requester-chest 206,231 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"speed-module","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"assembling-machine-2","quality":"normal"}],"index":1}]}'
+e w/l/27 inserter 207,231 W
+e w/l/28 inserter 207,233 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-3"},"comparator":"<","constant":5}'
+e w/l/29 passive-provider-chest 206,233
+e w/l/30 medium-electric-pole 207,232
+e w/l/31 assembling-machine-2 209,235 recipe=firearm-magazine
+e w/l/32 requester-chest 206,234 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e w/l/33 inserter 207,234 W
+e w/l/34 inserter 207,236 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}'
+e w/l/35 passive-provider-chest 206,236
+e w/l/36 medium-electric-pole 207,235
+e w/l/37 assembling-machine-2 209,238 recipe=piercing-rounds-magazine
+e w/l/38 requester-chest 206,237 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e w/l/39 inserter 207,237 W
+e w/l/40 inserter 207,239 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":100}'
+e w/l/41 passive-provider-chest 206,239
+e w/l/42 medium-electric-pole 207,238
+e w/l/43 assembling-machine-2 209,241 recipe=uranium-rounds-magazine
+e w/l/44 requester-chest 206,240 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"uranium-238","quality":"normal"}],"index":1}]}'
+e w/l/45 inserter 207,240 W
+e w/l/46 inserter 207,242 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"uranium-rounds-magazine"},"comparator":"<","constant":300}'
+e w/l/47 passive-provider-chest 206,242
+e w/l/48 medium-electric-pole 207,241
 e w/l/fill assembling-machine-2 209,220 recipe=lubricant-barrel
 e ~l/p0 pipe 209,218 net=l
 e ~l/p1 pipe 209,217 net=l

@@ -1,0 +1,94 @@
+fkp 3 vulcanus
+inst by_hand literal origin 0,0 rot 0
+inst carbide1 module origin -14,-75 rot 0 box -1,-1,1,1
+inst carbide1/m literal origin -14,-75 rot 0
+inst carbide2 module origin -8,-75 rot 0 box -1,-1,1,1
+inst carbide2/m literal origin -8,-75 rot 0
+inst carbon1 module origin -14,-66 rot 0 box -1,-1,1,1
+inst carbon1/m literal origin -14,-66 rot 0
+inst carbon2 module origin -8,-66 rot 0 box -1,-1,1,1
+inst carbon2/m literal origin -8,-66 rot 0
+inst copper module origin 4,-104 rot 0 box -2,-2,2,2
+inst copper/m literal origin 4,-104 rot 0
+inst drills module origin 14,-75 rot 0 box -2,-2,2,2
+inst drills/m literal origin 14,-75 rot 0
+inst founder module origin 22,-66 rot 0 box -1,-1,1,1
+inst founder/m literal origin 22,-66 rot 0
+inst iron module origin 4,-93 rot 2 box -2,-2,2,2
+inst iron/m literal origin 4,-93 rot 2
+inst lube module origin 22,-72 rot 0 box -1,-1,1,1
+inst lube/m literal origin 22,-72 rot 0
+inst packs module origin 1,-75 rot 0 box -2,-2,2,2
+inst packs/m literal origin 1,-75 rot 0
+inst plate1 module origin -14,-86 rot 0 box -2,-2,2,2
+inst plate1/m literal origin -14,-86 rot 0
+inst plate2 module origin -5,-86 rot 0 box -2,-2,2,2
+inst plate2/m literal origin -5,-86 rot 0
+inst pump module origin 18,-101 rot 1 box 0,0,0,0
+inst pump/m literal origin 18,-101 rot 1
+inst steam module origin 16,-56 rot 0 box -1,-1,1,1
+inst steam/m literal origin 16,-56 rot 0
+inst stone module origin 14,-105 rot 0 box -2,0,0,0
+inst stone/l literal origin 14,-105 rot 0
+inst t1 module origin 14,-48 rot 0 box -1,-2,1,2
+inst t1/m literal origin 14,-48 rot 0
+inst t2 module origin 18,-48 rot 0 box -1,-2,1,2
+inst t2/m literal origin 18,-48 rot 0
+inst t3 module origin 22,-48 rot 0 box -1,-2,1,2
+inst t3/m literal origin 22,-48 rot 0
+inst t4 module origin 26,-48 rot 0 box -1,-2,1,2
+inst t4/m literal origin 26,-48 rot 0
+inst t5 module origin 30,-48 rot 0 box -1,-2,1,2
+inst t5/m literal origin 30,-48 rot 0
+inst yard module origin -10,-42 rot 0 box -4,-5,22,8
+inst yard/l literal origin -10,-42 rot 0
+net acid
+net calcite
+net carbide
+net carbon
+net coal
+net copper
+net iron
+net lava
+net ore
+net plate
+net steam
+net stone
+cover power
+cover stands
+w 0 copper +power/p2 +power/p35
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p8 +power/p11
+w 0 copper +power/p8 +power/p35
+w 0 copper +power/p9 +power/p26
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p16 +power/p26
+e +power/p2 medium-electric-pole 7,-43 power=0
+e +power/p8 medium-electric-pole 2,-35 power=0
+e +power/p9 medium-electric-pole -6,-35 power=0
+e +power/p11 medium-electric-pole 2,-26 power=0
+e +power/p12 medium-electric-pole -6,-26 power=0
+e +power/p16 medium-electric-pole -15,-32 power=0
+e +power/p26 medium-electric-pole -14,-38 power=0
+e +power/p35 medium-electric-pole 5,-43 power=0
+e by_hand/23 solar-panel -13,-31
+e by_hand/24 solar-panel -10,-31
+e by_hand/25 solar-panel -7,-31
+e by_hand/26 solar-panel -4,-31
+e by_hand/27 solar-panel -1,-31
+e by_hand/28 solar-panel 2,-31
+e by_hand/29 solar-panel 5,-31
+e by_hand/30 solar-panel -13,-28
+e by_hand/31 solar-panel -10,-28
+e by_hand/32 solar-panel -7,-28
+e by_hand/33 solar-panel -4,-28
+e by_hand/34 solar-panel -1,-28
+e by_hand/35 solar-panel 2,-28
+e by_hand/36 solar-panel 5,-28
+e yard/l/3 requester-chest 11,-40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
+e yard/l/4 inserter 10,-40 E
+e yard/l/5 storage-chest 11,-39
+e yard/l/6 storage-chest 11,-38
+e yard/l/7 storage-chest 11,-37
+e yard/l/pad cargo-landing-pad -10,-42
+e yard/l/port roboport 8,-38

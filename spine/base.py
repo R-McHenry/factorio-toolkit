@@ -66,7 +66,7 @@ def is_pole(e):
     return e.name.endswith("electric-pole") or e.name == "substation"
 
 
-SCAFFOLD = {"starter", "ovens", "bank", "beltry", "kiosk"}       # comes out again
+SCAFFOLD = {"starter", "ovens", "bank", "beltry"}       # comes out again
 
 
 class Stands:
@@ -118,11 +118,12 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=()):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `hold`: pieces (by the start of their key) left out of the
-    file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp. `gone`: earlier districts (scaffolding) that no
+    file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp.
+    `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research)
     HARD = hard(planet) if planet else globals()["HARD"]
@@ -162,6 +163,8 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
         lay = tie(merge(lay, c.layout))
     # a port's own belt on the cell where a standing line comes up would take the underground's place
     lay = lay.with_entities(remove=[k for k, e in lay.entities.items() if e.name.endswith("transport-belt") and tuple(lay.xy(e)) in stands.under])
+    for file, which in (later or {}).items():
+        lay = split(lay, which, os.path.join(OUT, file + ".fkp"))
     if hold:
         held(name, [(e.name, *lay.xy(e)) for k, e in lay.entities.items() if k.startswith(tuple(hold))])
         lay = lay.with_entities(remove=[k for k in lay.entities if k.startswith(tuple(hold))])
@@ -176,6 +179,21 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     if not quiet:
         print("  bill", bill(lay))
     return d, lay
+
+
+def split(lay, which, path):
+    """`lay` without the pieces `which` (a list of how their keys start, or a box) picks: those are written to `path`."""
+    if isinstance(which, tuple):
+        x0, y0, x1, y1 = which
+        mine = {k for k, e in lay.entities.items() if x0 <= lay.xy(e)[0] <= x1 and y0 <= lay.xy(e)[1] <= y1}
+    else:
+        mine = {k for k in lay.entities if k.startswith(tuple(which))}
+    piece, rest = (dataclasses.replace(lay.with_entities(remove=[k for k in lay.entities if (k in mine) != has]),
+                                       wires=tuple(w for w in lay.wires if (w.a in mine) == has == (w.b in mine))) for has in (True, False))
+    write_layout(piece, path)
+    lone = islands(read_layout(path))
+    print(f"  {os.path.basename(path)}: {len(piece.entities)} entities" + (f", poles joined to nothing: {lone[:4]}" if lone else ""))
+    return rest
 
 
 def held(name, pieces):

@@ -2,16 +2,8 @@ fkp 3 vulcan_calcite
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 all/268
-w 0 copper +power/p1 all/268
-w 0 copper +power/p2 +power/p5
-w 0 copper +power/p3 +power/p6
-w 0 copper +power/p4 +power/p7
-w 0 copper +power/p5 all/270
-w 0 copper +power/p7 all/272
-w 0 copper +power/p8 all/273
-w 0 copper +power/p9 all/275
 w 0 copper all/268 all/269
 w 0 copper all/269 all/270
 w 0 copper all/270 all/271
@@ -20,16 +12,9 @@ w 0 copper all/272 all/273
 w 0 copper all/273 all/274
 w 0 copper all/274 all/275
 w 0 copper all/275 all/276
-e +power/p0 medium-electric-pole 148,76 power=0
-e +power/p1 medium-electric-pole 148,86 power=0
-e +power/p2 medium-electric-pole 99,73 power=0
-e +power/p3 medium-electric-pole 135,76 power=0
-e +power/p4 medium-electric-pole 59,59 power=0
-e +power/p5 medium-electric-pole 94,66 power=0
-e +power/p6 medium-electric-pole 142,71 power=0
-e +power/p7 medium-electric-pole 55,51 power=0
-e +power/p8 medium-electric-pole 55,14 power=0
-e +power/p9 medium-electric-pole 51,-32 power=0
+w 0 copper all/276 all/277
+e +power/p0 medium-electric-pole 145,80 power=0
+e +power/p1 medium-electric-pole 154,80 power=0
 e all/1 electric-mining-drill 149,80 S resource=calcite
 e all/2 electric-mining-drill 149,84 resource=calcite
 e all/3 electric-mining-drill 152,80 S resource=calcite
@@ -297,12 +282,13 @@ e all/264 roboport 95,78
 e all/265 roboport 55,63
 e all/266 roboport 55,18
 e all/267 roboport 47,-27
-e all/268 big-electric-pole 146,81
-e all/269 big-electric-pole 118,74
-e all/270 big-electric-pole 90,74
-e all/271 big-electric-pole 62,74
-e all/272 big-electric-pole 51,47
-e all/273 big-electric-pole 48,19
-e all/274 big-electric-pole 51,-9
-e all/275 big-electric-pole 51,-37
-e all/276 big-electric-pole 36,-57
+e all/268 big-electric-pole 137,78
+e all/269 big-electric-pole 109,74
+e all/270 big-electric-pole 92,78
+e all/271 big-electric-pole 64,74
+e all/272 big-electric-pole 55,60
+e all/273 big-electric-pole 51,35
+e all/274 big-electric-pole 55,15
+e all/275 big-electric-pole 51,-13
+e all/276 big-electric-pole 47,-30
+e all/277 big-electric-pole 36,-57

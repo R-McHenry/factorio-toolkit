@@ -7,7 +7,11 @@ from make_concrete import keep
 WARES = [("lubricant-barrel", {"barrel": 5}, 10),
          ("barrel", {"steel-plate": 10}, 10),
          ("logistic-robot", {"flying-robot-frame": 4, "advanced-circuit": 8}, 60),
-         ("accumulator", {"iron-plate": 10, "battery": 25}, 100)]
+         ("accumulator", {"iron-plate": 10, "battery": 25}, 100),
+         ("assembling-machine-3", {"speed-module": 8, "assembling-machine-2": 4}, 5),
+         ("firearm-magazine", {"iron-plate": 20}, 400),
+         ("piercing-rounds-magazine", {"firearm-magazine": 10, "steel-plate": 5, "copper-plate": 10}, 100),
+         ("uranium-rounds-magazine", {"piercing-rounds-magazine": 5, "uranium-238": 5}, 300)]
 X, Y = 209, 220
 if __name__ == "__main__":
     L = []

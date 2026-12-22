@@ -25,7 +25,7 @@ def line(name, drills, belt, to, end, kind="electric-mining-drill", ports=()):
     L += [f"roboport {x},{y}" for x, y in stop]
     for x, y in stop:
         bad = bad | rect(x - 2, y - 2, x + 1, y + 1)
-    L += [f"big-electric-pole {x},{y}" for x, y in poles(way, bad)]
+    L += [f"big-electric-pole {x},{y}" for x, y in poles(way, bad, ports=stop)]
     ent(name, L)
     with open(os.path.join(HERE, name + ".fk"), "w", newline="\n") as f:
         f.write(f"# written by make_vulcanus.py: a field on Vulcanus and its line to the works\nall = Literal<file=\"ents/{name}.ent\"> @(0, 0)\n")
@@ -37,7 +37,7 @@ def line(name, drills, belt, to, end, kind="electric-mining-drill", ports=()):
 if __name__ == "__main__":
     T = "tungsten-ore"
     line("vulcan_ore", [(x, -239, "S", T) for x in range(-57, -36, 5)] + [(x, -233, "N", T) for x in range(-57, -36, 5)],
-         [((x, -236), "E") for x in range(-59, -33)], (-26, -90), "E", "big-mining-drill", [(-33, -228), (-32, -182), (-30, -136)])
+         [((x, -236), "E") for x in range(-59, -33)], (-26, -90), "E", "big-mining-drill", [(-33, -228), (-32, -182), (-32, -155), (-30, -136), (-30, -98)])
     line("vulcan_coal", [(x, y, d, "coal") for y in (72, 75, 78, 81) for x, d in ((-14, "E"), (-10, "W"))],
          [((-12, y), "N") for y in range(82, 69, -1)], (-22, -20), "N", ports=[(-12, 62), (-14, 14)])
     line("vulcan_calcite", [(x, y, d, "calcite") for x in (149, 152) for y, d in ((80, "S"), (84, "N"))],
@@ -59,4 +59,4 @@ if __name__ == "__main__":
          "roboport 9,-64"]
     H += [f"solar-panel {x},{y}" for y in (-31, -28) for x in range(-13, 6, 3)]
     ent("vulcanus", H)
-    district("vulcanus", box=BOX, planet="vulcanus", before=before + ["vulcan_acid"])
+    district("vulcanus", box=BOX, planet="vulcanus", before=before + ["vulcan_acid"], later={"vulcanus_silo": ["yard/l/silo"], "vulcanus_cast": ["copper/", "iron/", "plate1/", "plate2/", "packs/", "drills/"], "vulcanus_yard": (-15, -44, 13, -26)})

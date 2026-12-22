@@ -2,34 +2,30 @@ fkp 3 vulcan_ore
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +power/p0 +power/p9
-w 0 copper +power/p0 +power/p10
-w 0 copper +power/p1 +power/p5
-w 0 copper +power/p2 +power/p6
-w 0 copper +power/p2 +power/p10
-w 0 copper +power/p3 +power/p6
-w 0 copper +power/p4 +power/p7
-w 0 copper +power/p5 all/202
-w 0 copper +power/p7 all/203
-w 0 copper +power/p8 all/206
-w 0 copper +power/p9 all/202
-w 0 copper all/202 all/203
-w 0 copper all/203 all/204
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 all/204
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p7 all/204
 w 0 copper all/204 all/205
 w 0 copper all/205 all/206
 w 0 copper all/206 all/207
 w 0 copper all/207 all/208
+w 0 copper all/208 all/209
+w 0 copper all/209 all/210
+w 0 copper all/210 all/211
+w 0 copper all/211 all/212
 e +power/p0 medium-electric-pole -42,-228 power=0
-e +power/p1 medium-electric-pole -47,-242 power=0
+e +power/p1 medium-electric-pole -42,-242 power=0
 e +power/p2 medium-electric-pole -52,-228 power=0
-e +power/p3 medium-electric-pole -60,-234 power=0
-e +power/p4 medium-electric-pole -38,-192 power=0
-e +power/p5 medium-electric-pole -39,-244 power=0
-e +power/p6 medium-electric-pole -60,-232 power=0
-e +power/p7 medium-electric-pole -38,-201 power=0
-e +power/p8 medium-electric-pole -31,-134 power=0
-e +power/p9 medium-electric-pole -34,-232 power=0
-e +power/p10 medium-electric-pole -50,-230 power=0
+e +power/p3 medium-electric-pole -52,-242 power=0
+e +power/p4 medium-electric-pole -47,-249 power=0
+e +power/p5 medium-electric-pole -50,-230 power=0
+e +power/p6 medium-electric-pole -34,-238 power=0
+e +power/p7 medium-electric-pole -34,-234 power=0
 e all/1 big-mining-drill -57,-239 S resource=tungsten-ore
 e all/2 big-mining-drill -52,-239 S resource=tungsten-ore
 e all/3 big-mining-drill -47,-239 S resource=tungsten-ore
@@ -230,11 +226,15 @@ e all/197 transport-belt -27,-90 E
 e all/198 transport-belt -26,-90 E
 e all/199 roboport -36,-228
 e all/200 roboport -33,-187
-e all/201 roboport -33,-133
-e all/202 big-electric-pole -33,-237
-e all/203 big-electric-pole -37,-209
-e all/204 big-electric-pole -30,-181
-e all/205 big-electric-pole -25,-153
-e all/206 big-electric-pole -28,-125
-e all/207 big-electric-pole -29,-97
-e all/208 big-electric-pole -27,-88
+e all/201 roboport -31,-156
+e all/202 roboport -33,-133
+e all/203 roboport -33,-101
+e all/204 big-electric-pole -36,-225
+e all/205 big-electric-pole -37,-197
+e all/206 big-electric-pole -30,-186
+e all/207 big-electric-pole -28,-157
+e all/208 big-electric-pole -32,-153
+e all/209 big-electric-pole -33,-130
+e all/210 big-electric-pole -29,-102
+e all/211 big-electric-pole -33,-98
+e all/212 big-electric-pole -27,-88

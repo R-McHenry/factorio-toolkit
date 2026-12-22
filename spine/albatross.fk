@@ -9,6 +9,7 @@ import Reactor, HeatExchanger, SteamTurbine, Tank, Pump from "power.fk"
 
 module Hull box (-17, -18) (16, 43) {
   l = Literal<file="ents/albatross.ent"> @(0, 0)
+  set rocketm: modules = [speed-module * 4]        # a rocket in two seconds: a leg to Aquilo takes a thousand
   port stock: wire post.circuit
   port cm_: wire cm.circuit
   port cc_: wire cc.circuit
@@ -20,6 +21,8 @@ module Hull box (-17, -18) (16, 43) {
   port plate_: wire plate.circuit
   port ox_: wire ox.circuit
   port fu_: wire fu.circuit
+  port ox2_: wire ox2.circuit
+  port fu2_: wire fu2.circuit
   port src1_: wire src1.circuit
   port src2_: wire src2.circuit
   port ring: wire read.circuit
@@ -48,6 +51,8 @@ w1 = ChemPlant<recipe=ice-melting> @(-9, 6)
 w2 = ChemPlant<recipe=ice-melting> @(8, 6)
 oxid = ChemPlant<recipe=thruster-oxidizer> @(-9, 19)
 fuel = ChemPlant<recipe=thruster-fuel> @(8, 19)
+oxid2 = ChemPlant<recipe=thruster-oxidizer> @(-9, 13)
+fuel2 = ChemPlant<recipe=thruster-fuel> @(8, 13)
 tox = Tank<fluid=thruster-oxidizer> @(-6, 34)
 tfu = Tank<fluid=thruster-fuel> @(5, 34)
 t1 = Thrust @(-4, 40)
@@ -72,14 +77,14 @@ sw1 = SteamTurbine @(-5, 24)
 sw2 = SteamTurbine @(-5, 29)
 se1 = SteamTurbine @(5, 24)
 se2 = SteamTurbine @(5, 29)
-net water: w1.out1, w1.out2, w2.out1, w2.out2 -> oxid.in1, fuel.in2, xw.water, xe.water
+net water: w1.out1, w1.out2, w2.out1, w2.out2 -> oxid.in1, fuel.in2, oxid2.in1, fuel2.in2, xw.water, xe.water
 net stw: xw.steam -> sw1.steam, sw2.steam
 net ste: xe.steam -> se1.steam, se2.steam
-net ox: oxid.out1, oxid.out2 -> tox.fill, t1.ox, t2.ox
-net fu: fuel.out1, fuel.out2 -> tfu.fill, enough.back rate=10/s
+net ox: oxid.out1, oxid.out2, oxid2.out1, oxid2.out2 -> tox.fill, t1.ox, t2.ox
+net fu: fuel.out1, fuel.out2, fuel2.out1, fuel2.out2 -> tfu.fill, enough.back rate=20/s
 net fu2: enough.front -> slow.back
 net fu3: slow.front -> t1.fuel, t2.fuel
-wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, hull.ox_, hull.fu_, metal.stock, coal.stock, ice.stock, enough.stock, slow.stock
+wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, hull.ox_, hull.fu_, hull.ox2_, hull.fu2_, metal.stock, coal.stock, ice.stock, enough.stock, slow.stock
 wire have green: hull.ring -> want.have, hull.me1_, hull.me2_, hull.mw1_, hull.mw2_
 wire short green: want.short -> hull.src1_, hull.src2_
 wire heat red: r.temp -> hull.cell_

@@ -2,20 +2,21 @@ fkp 3 vulcan_coal
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +power/p3
-w 0 copper +power/p0 all/124
-w 0 copper +power/p1 all/124
-w 0 copper +power/p2 all/124
-w 0 copper +power/p4 all/126
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 all/124
 w 0 copper all/124 all/125
 w 0 copper all/125 all/126
 w 0 copper all/126 all/127
-w 0 copper all/127 all/128
-e +power/p0 medium-electric-pole -8,74 power=0
-e +power/p1 medium-electric-pole -16,77 power=0
-e +power/p2 medium-electric-pole -13,63 power=0
-e +power/p3 medium-electric-pole -8,77 power=0
-e +power/p4 medium-electric-pole -13,15 power=0
+e +power/p0 medium-electric-pole -16,74 power=0
+e +power/p1 medium-electric-pole -8,74 power=0
+e +power/p2 medium-electric-pole -13,83 power=0
+e +power/p3 medium-electric-pole -17,75 power=0
+e +power/p4 medium-electric-pole -16,65 power=0
+e +power/p5 medium-electric-pole -20,57 power=0
 e all/1 electric-mining-drill -14,72 E resource=coal
 e all/2 electric-mining-drill -10,72 W resource=coal
 e all/3 electric-mining-drill -14,75 E resource=coal
@@ -139,8 +140,7 @@ e all/120 transport-belt -22,-19
 e all/121 transport-belt -22,-20
 e all/122 roboport -15,59
 e all/123 roboport -17,11
-e all/124 big-electric-pole -13,70
-e all/125 big-electric-pole -13,42
-e all/126 big-electric-pole -13,14
-e all/127 big-electric-pole -13,-14
-e all/128 big-electric-pole -23,-18
+e all/124 big-electric-pole -15,56
+e all/125 big-electric-pole -13,28
+e all/126 big-electric-pole -17,8
+e all/127 big-electric-pole -23,-18

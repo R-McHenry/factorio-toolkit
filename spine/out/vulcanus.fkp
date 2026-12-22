@@ -59,61 +59,47 @@ cover stands
 w 0 copper +power/p0 +power/p5
 w 0 copper +power/p0 +power/p6
 w 0 copper +power/p1 +power/p6
-w 0 copper +power/p2 +power/p15
-w 0 copper +power/p2 +power/p24
+w 0 copper +power/p3 +power/p15
 w 0 copper +power/p3 +power/p24
-w 0 copper +power/p3 +power/p35
 w 0 copper +power/p4 +power/p20
 w 0 copper +power/p5 +power/p21
 w 0 copper +power/p5 +power/p34
 w 0 copper +power/p7 +power/p20
 w 0 copper +power/p7 +power/p36
-w 0 copper +power/p8 +power/p9
-w 0 copper +power/p8 +power/p11
-w 0 copper +power/p8 +power/p35
-w 0 copper +power/p9 +power/p26
 w 0 copper +power/p10 +power/p25
 w 0 copper +power/p10 +power/p33
-w 0 copper +power/p11 +power/p12
 w 0 copper +power/p13 +power/p23
 w 0 copper +power/p13 +power/p25
 w 0 copper +power/p14 +power/p18
 w 0 copper +power/p14 +power/p27
-w 0 copper +power/p15 +power/p29
-w 0 copper +power/p16 +power/p26
-w 0 copper +power/p16 +power/p30
+w 0 copper +power/p15 +power/p30
 w 0 copper +power/p17 +power/p27
 w 0 copper +power/p18 +power/p34
 w 0 copper +power/p18 +power/p36
 w 0 copper +power/p19 +power/p28
-w 0 copper +power/p20 +power/p32
+w 0 copper +power/p20 +power/p31
 w 0 copper +power/p21 +power/p22
 w 0 copper +power/p21 +power/p33
-w 0 copper +power/p22 +power/p31
-w 0 copper +power/p28 +power/p35
-w 0 copper +power/p29 +power/p32
-w 0 copper +power/p29 +stands/p36_-57
-w 0 copper +power/p30 +stands/p-13_-14
-w 0 copper +power/p31 +stands/p-27_-88
-w 0 copper +stands/p-13_-14 +stands/p-23_-18
-w 0 copper +stands/p-27_-88 +stands/p-29_-97
+w 0 copper +power/p22 +power/p32
+w 0 copper +power/p24 +power/p28
+w 0 copper +power/p29 +stands/p-23_-18
+w 0 copper +power/p30 +power/p31
+w 0 copper +power/p30 +stands/p36_-57
+w 0 copper +power/p32 +stands/p-27_-88
+w 0 copper +stands/p36_-57 +stands/p44_-55
+w 0 copper +stands/p-27_-88 +stands/p-33_-98
+w 0 copper +stands/p-29_-102 +stands/p-33_-98
 e +power/p0 medium-electric-pole -10,-75 power=0
 e +power/p1 medium-electric-pole -12,-66 power=0
-e +power/p2 medium-electric-pole 18,-53 power=0
-e +power/p3 medium-electric-pole 7,-43 power=0
+e +power/p3 medium-electric-pole 18,-53 power=0
 e +power/p4 medium-electric-pole 21,-69 power=0
 e +power/p5 medium-electric-pole -9,-81 power=0
 e +power/p6 medium-electric-pole -13,-73 power=0
 e +power/p7 medium-electric-pole 17,-73 power=0
-e +power/p8 medium-electric-pole 2,-35 power=0
-e +power/p9 medium-electric-pole -6,-35 power=0
 e +power/p10 medium-electric-pole 8,-93 power=0
-e +power/p11 medium-electric-pole 2,-26 power=0
-e +power/p12 medium-electric-pole -6,-26 power=0
 e +power/p13 medium-electric-pole 7,-102 power=0
 e +power/p14 medium-electric-pole 1,-71 power=0
 e +power/p15 medium-electric-pole 26,-53 power=0
-e +power/p16 medium-electric-pole -15,-32 power=0
 e +power/p17 medium-electric-pole 4,-62 power=0
 e +power/p18 medium-electric-pole 2,-72 power=0
 e +power/p19 medium-electric-pole -5,-45 power=0
@@ -123,22 +109,21 @@ e +power/p22 medium-electric-pole -17,-86 power=0
 e +power/p23 medium-electric-pole 11,-102 power=0
 e +power/p24 medium-electric-pole 10,-51 power=0
 e +power/p25 medium-electric-pole 5,-101 power=0
-e +power/p26 medium-electric-pole -14,-38 power=0
 e +power/p27 medium-electric-pole 0,-70 power=0
 e +power/p28 medium-electric-pole 1,-51 power=0
-e +power/p29 medium-electric-pole 28,-61 power=0
-e +power/p30 medium-electric-pole -15,-23 power=0
-e +power/p31 medium-electric-pole -21,-94 power=0
-e +power/p32 medium-electric-pole 28,-70 power=0
+e +power/p29 medium-electric-pole -21,-27 power=0
+e +power/p30 medium-electric-pole 28,-61 power=0
+e +power/p31 medium-electric-pole 28,-70 power=0
+e +power/p32 medium-electric-pole -21,-94 power=0
 e +power/p33 medium-electric-pole 0,-90 power=0
 e +power/p34 medium-electric-pole -3,-79 power=0
-e +power/p35 medium-electric-pole 5,-43 power=0
 e +power/p36 medium-electric-pole 9,-75 power=0
 e +stands/p36_-57 big-electric-pole 36,-57
-e +stands/p-13_-14 big-electric-pole -13,-14
+e +stands/p44_-55 medium-electric-pole 44,-55
 e +stands/p-23_-18 big-electric-pole -23,-18
 e +stands/p-27_-88 big-electric-pole -27,-88
-e +stands/p-29_-97 big-electric-pole -29,-97
+e +stands/p-29_-102 big-electric-pole -29,-102
+e +stands/p-33_-98 big-electric-pole -33,-98
 e by_hand/1 inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
 e by_hand/2 passive-provider-chest -17,-75
 e by_hand/3 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
@@ -161,32 +146,12 @@ e by_hand/19 pipe 22,-68
 e by_hand/20 inserter 4,-75 W
 e by_hand/21 passive-provider-chest 5,-75
 e by_hand/22 roboport 9,-64
-e by_hand/23 solar-panel -13,-31
-e by_hand/24 solar-panel -10,-31
-e by_hand/25 solar-panel -7,-31
-e by_hand/26 solar-panel -4,-31
-e by_hand/27 solar-panel -1,-31
-e by_hand/28 solar-panel 2,-31
-e by_hand/29 solar-panel 5,-31
-e by_hand/30 solar-panel -13,-28
-e by_hand/31 solar-panel -10,-28
-e by_hand/32 solar-panel -7,-28
-e by_hand/33 solar-panel -4,-28
-e by_hand/34 solar-panel -1,-28
-e by_hand/35 solar-panel 2,-28
-e by_hand/36 solar-panel 5,-28
 e carbide1/m/m assembling-machine-2 -14,-75 recipe=tungsten-carbide
 e carbide2/m/m assembling-machine-2 -8,-75 recipe=tungsten-carbide
 e carbon1/m/m chemical-plant -14,-66 recipe=carbon
 e carbon2/m/m chemical-plant -8,-66 recipe=carbon
-e copper/m/m foundry 4,-104 recipe=molten-copper-from-lava
-e drills/m/m foundry 14,-75 recipe=big-mining-drill
 e founder/m/m assembling-machine-2 22,-66 recipe=foundry
-e iron/m/m foundry 4,-93 S recipe=molten-iron-from-lava
 e lube/m/m assembling-machine-2 22,-72 recipe=empty-lubricant-barrel
-e packs/m/m foundry 1,-75 recipe=metallurgic-science-pack
-e plate1/m/m foundry -14,-86 recipe=tungsten-plate
-e plate2/m/m foundry -5,-86 recipe=tungsten-plate
 e pump/m/m offshore-pump 18,-101 E
 e steam/m/m chemical-plant 16,-56 recipe=acid-neutralisation
 e stone/l/1 transport-belt 12,-105 E
@@ -197,19 +162,6 @@ e t2/m/m steam-turbine 18,-48
 e t3/m/m steam-turbine 22,-48
 e t4/m/m steam-turbine 26,-48
 e t5/m/m steam-turbine 30,-48
-e yard/l/3 requester-chest -6,-42 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e yard/l/4 fast-inserter -5,-42 W
-e yard/l/6 requester-chest 8,-42 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
-e yard/l/7 fast-inserter 8,-43 S
-e yard/l/8 fast-inserter 10,-45 W
-e yard/l/9 passive-provider-chest 11,-45
-e yard/l/11 storage-chest 11,-39
-e yard/l/12 storage-chest 11,-38
-e yard/l/13 storage-chest 11,-37
-e yard/l/maker assembling-machine-2 8,-45 recipe=rocket-silo
-e yard/l/pad cargo-landing-pad -10,-42
-e yard/l/port roboport 8,-38
-e yard/l/silo rocket-silo 0,-42 recipe=rocket-part use_transitional_requests=true
 e ~acid/g0 pipe-to-ground 16,-59 W net=acid
 e ~acid/g1 pipe-to-ground 26,-59 E net=acid
 e ~acid/g2 pipe-to-ground 27,-59 W net=acid

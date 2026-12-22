@@ -1,0 +1,12 @@
+fkp 3 gleba_yard
+inst all literal origin 0,0 rot 0
+cover power
+cover stands
+e all/silo rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true
+e all/silo_hand1 fast-inserter -60,-279 E
+e all/silo_hand2 fast-inserter -73,-273 E
+e all/silo_hand3 fast-inserter -73,-272 W
+e all/silo_load requester-chest -59,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e all/silo_maker assembling-machine-2 -75,-273 recipe=rocket-silo
+e all/silo_out passive-provider-chest -72,-272
+e all/silo_parts requester-chest -72,-273 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'

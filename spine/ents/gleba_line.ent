@@ -119,8 +119,7 @@ fast-inserter -8,-240 W
 roboport -24,-262
 inserter -10,-242 N
 requester-chest -10,-243 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}]}'
-big-electric-pole -7,-241
-big-electric-pole -1,-269
-big-electric-pole -23,-290
+big-electric-pole -27,-264
+big-electric-pole -26,-289
 big-electric-pole -48,-303
 big-electric-pole -55,-304

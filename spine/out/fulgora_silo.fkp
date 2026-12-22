@@ -1,0 +1,14 @@
+fkp 3 fulgora_base
+inst storm literal origin 0,0 rot 0
+inst yard module origin -4,-10 rot 0 box -4,-5,22,8
+inst yard/l literal origin -4,-10 rot 0
+cover power
+cover stands
+e yard/l/silo rocket-silo 6,-10 recipe=rocket-part use_transitional_requests=true
+e yard/l/silo_hand1 fast-inserter 1,-10 W
+e yard/l/silo_hand2 fast-inserter 14,-11 S
+e yard/l/silo_hand3 fast-inserter 16,-13 W
+e yard/l/silo_load requester-chest 0,-10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e yard/l/silo_maker assembling-machine-2 14,-13 recipe=rocket-silo
+e yard/l/silo_out passive-provider-chest 17,-13
+e yard/l/silo_parts requester-chest 14,-10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'

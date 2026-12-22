@@ -66,7 +66,7 @@ ent("fulgora_base", ["roboport -5,-28", "substation 5,-28", "substation 5,-20"]
     + [f"accumulator {x},{y}" for y in range(-32, -19, 2) for x in range(-1, 14, 2) if (x, y) not in ((5, -28), (5, -20))]
     + [f"lightning-rod {x},{y}" for x, y in ((-9, -30), (-14, -14), (16, -30), (22, -14), (16, 0), (2, 2), (-12, -2))])
 if __name__ == "__main__":
-    district("fulgora_base", box=(-20, -38, 26, 6), planet="fulgora", before=[])
+    district("fulgora_base", box=(-20, -38, 26, 6), planet="fulgora", before=[], later={"fulgora_silo": ["yard/l/silo"]})
     force(research="all")
     works = cells(standing_layout(elaborate(os.path.join(HERE, "fulgora.fk"))))
     district("scrap", box=BOX, planet="fulgora", before=[], keep=works)

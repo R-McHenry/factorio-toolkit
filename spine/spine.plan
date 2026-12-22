@@ -149,15 +149,13 @@ paste out/plant.fkp @0,0 ghosts
       paste out/oretap.fkp @0,0 ghosts   # its iron ore, one for ten, off the first iron column
     ]
     [ when built oil                     # the rest of the starter, its chests' loads to the store by the mall
-      decon 18,-13,30,12
-      decon 22,13,29,24
-      decon 30,16,30,24
-      decon 23,25,30,30
-      decon 18,20,21,24
-      decon 19,25,21,25
-      decon 18,26,21,30
-      decon 104,108,105,114
-      decon 99,108,99,114
+      rest1: decon 18,-13,30,12
+      rest2: decon 22,13,29,24
+      rest3: decon 30,16,30,24
+      rest4: decon 23,25,30,30
+      rest5: decon 18,20,21,24
+      rest6: decon 19,25,21,25
+      rest7: decon 18,26,21,30
       paste out/depot.fkp @0,0 ghosts
     ]
   )
@@ -172,6 +170,7 @@ paste out/plant.fkp @0,0 ghosts
       blue: paste out/blue.fkp @0,0 ghosts
     ]
     [ # the bank's roboport has nothing left to build: it goes south for the military rib, and mines before the nests wake
+      when built rest1 and built rest2 and built rest3 and built rest4 and built rest5 and built rest6 and built rest7      # it is the last port that reaches the starter
       decon 45,26,48,29
       below: paste out/port3.fkp @0,0 ghosts
       when built below
@@ -254,6 +253,67 @@ paste out/plant.fkp @0,0 ghosts
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
       when built ship
       wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
+      # vulcanus {
+      # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
+      game --file out/cargo_vulcanus.lua hub=swallow trip=1
+      game --file spider.lua requests clear
+      game --file spider.lua go 222,268 222,287
+      at +45m
+      game --file out/cargo_vulcanus.lua hub=swallow trip=0
+      game --file spider.lua trash unrequested=yes
+      at +3m
+      game --file spider.lua trash unrequested=no
+      game --file spider.lua board x=230 y=276
+      game --file spider.lua launch x=230 y=276 platform=swallow
+      at +3m
+      game --file platform.lua go name=swallow to=vulcanus
+      at +20m
+      game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=30 uranium-rounds-magazine=150
+      game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
+      at +1m
+      game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+      at +5s
+      game --file spider.lua empty x=0 y=-10 radius=6
+      at +30s                            # the worm of this ground sleeps at (-24,-183): turrets beside it, loaded as they are set
+      game --file spider.lua go 0,-60 -24,-146
+      when arrived kit-spider
+      paste out/guns.fkp @-24,-166 ghosts on vulcanus
+      game --file lua/arm.lua surface=vulcanus -33,-174,-15,-158 uranium-rounds-magazine=5
+      at +1m
+      decon -33,-174,-15,-158 on vulcanus
+      at +1m
+      game --file spider.lua go 0,-60 -2,-32
+      when arrived kit-spider
+      game --file spider.lua empty x=-2 y=-20 radius=6
+      at +20s
+      yard1: paste out/vulcanus_yard.fkp @0,0 ghosts on vulcanus
+      when built yard1
+      carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
+      game --file out/cargo_vulcanus.lua hub=swallow trip=2
+      game --file lua/route.lua name=swallow "nauvis:loaded,firearm-magazine>300,ice>100" "vulcanus:quiet>60,ice>100"
+      works1: paste out/vulcanus.fkp @0,0 ghosts on vulcanus
+      game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
+      when built works1
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
+      game --file out/cargo_vulcanus.lua hub=swallow trip=3
+      coal1v: paste out/vulcan_coal.fkp @0,0 ghosts on vulcanus
+      acid1v: paste out/vulcan_acid.fkp @0,0 ghosts on vulcanus
+      lime1v: paste out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
+      paste out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
+      # the ore: turrets stand over the drills for good, for the worm whose ground it is comes round
+      game --file spider.lua go -2,-32 -33,-133 -36,-215
+      when arrived kit-spider
+      ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
+      paste out/guns.fkp @-40,-222 ghosts on vulcanus
+      game --file lua/arm.lua surface=vulcanus -48,-228,-32,-216 uranium-rounds-magazine=4
+      at +1m
+      game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
+      at +2m
+      game --file spider.lua go -33,-133 -10,-70
+      when arrived kit-spider
+      game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
+      # vulcanus }
     ]
   )
 ]
@@ -349,8 +409,11 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua list
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
-on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway
+on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 uranium-mining nuclear-power processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-2 rocket-fuel rocket-silo
+on armed repeat 1m when alert no-research and built guard do research military-science-pack stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4
+on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
+on rich repeat 1m when alert no-research and built purple and built yellow do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
+on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba
 end 480m

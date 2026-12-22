@@ -23,3 +23,27 @@ inserter 207,228 W
 inserter 207,230 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":100}'
 passive-provider-chest 206,230
 medium-electric-pole 207,229
+assembling-machine-2 209,232 recipe=assembling-machine-3
+requester-chest 206,231 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"speed-module","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"assembling-machine-2","quality":"normal"}],"index":1}]}'
+inserter 207,231 W
+inserter 207,233 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-3"},"comparator":"<","constant":5}'
+passive-provider-chest 206,233
+medium-electric-pole 207,232
+assembling-machine-2 209,235 recipe=firearm-magazine
+requester-chest 206,234 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+inserter 207,234 W
+inserter 207,236 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}'
+passive-provider-chest 206,236
+medium-electric-pole 207,235
+assembling-machine-2 209,238 recipe=piercing-rounds-magazine
+requester-chest 206,237 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+inserter 207,237 W
+inserter 207,239 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":100}'
+passive-provider-chest 206,239
+medium-electric-pole 207,238
+assembling-machine-2 209,241 recipe=uranium-rounds-magazine
+requester-chest 206,240 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"uranium-238","quality":"normal"}],"index":1}]}'
+inserter 207,240 W
+inserter 207,242 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"uranium-rounds-magazine"},"comparator":"<","constant":300}'
+passive-provider-chest 206,242
+medium-electric-pole 207,241

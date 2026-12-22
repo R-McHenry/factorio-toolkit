@@ -2,7 +2,7 @@
 from base import *
 from trail import *
 from make_lantern import ent
-from make_landfall import ask
+from make_landfall import MAKER, ROCKET, ask, robots
 from make_gleba import pick, under
 import heapq
 import fk
@@ -36,11 +36,11 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "inserter -4,-20 W", "requester-chest -5,-20 " + ask({"tungsten-plate": 60, "superconductor": 100, "carbon-fiber": 40, "quantum-processor": 100}),
     "inserter -1,-17 N", "passive-provider-chest -1,-16",
     # the yard: pad, roboport, the maker of the silo and the silo
-    "cargo-landing-pad 20,12", "roboport -14,12", "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
-    "rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true",
-    "fast-inserter 8,-23 W", "requester-chest 7,-23 " + ask({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50}),
-    "assembling-machine-2 20,-24 recipe=rocket-silo", "fast-inserter 19,-22 S", "fast-inserter 20,-26 S", "passive-provider-chest 20,-27",
-    "requester-chest 19,-21 " + ask({"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000})]
+    "cargo-landing-pad 20,12", "roboport -14,12", *robots(-11, 12, -12, "E"), "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
+    "silo: rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true",
+    "silo_hand1: fast-inserter 8,-23 W", "silo_load: requester-chest 7,-23 " + ask(ROCKET),
+    "silo_maker: assembling-machine-2 20,-24 recipe=rocket-silo", "silo_hand2: fast-inserter 19,-22 S", "silo_hand3: fast-inserter 20,-26 S", "silo_out: passive-provider-chest 20,-27",
+    "silo_parts: requester-chest 19,-21 " + ask(MAKER)]
 works += [f"solar-panel {x},{y}" for x, y in     # a few kilowatts, enough to melt the first ice
           [(x, -7) for x in range(-29, -13, 3)] + [(x, -4) for x in (-29, -26, -23, -17, -14)] + [(x, 4) for x in range(-29, -19, 3)]]
 

@@ -1,14 +1,16 @@
 # written by make_lantern.py
 pad: cargo-landing-pad -84,-278
 silo: rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true
-requester-chest -59,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-fast-inserter -60,-279 E
-assembling-machine-2 -75,-273 recipe=rocket-silo
-requester-chest -72,-273 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
-fast-inserter -73,-273 E
-fast-inserter -73,-272 W
-passive-provider-chest -72,-272
+silo_load: requester-chest -59,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+silo_hand1: fast-inserter -60,-279 E
+silo_maker: assembling-machine-2 -75,-273 recipe=rocket-silo
+silo_parts: requester-chest -72,-273 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
+silo_hand2: fast-inserter -73,-273 E
+silo_hand3: fast-inserter -73,-272 W
+silo_out: passive-provider-chest -72,-272
 roboport -70,-285
+requester-chest -74,-287 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
+inserter -73,-287 W
 storage-chest -80,-279
 storage-chest -80,-278
 storage-chest -80,-277

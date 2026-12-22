@@ -1,0 +1,62 @@
+[
+      # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=1
+      game --file spider.lua requests clear
+      game --file spider.lua go 222,268 222,287
+      at +45m
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
+      game --file spider.lua trash unrequested=yes
+      at +3m
+      game --file spider.lua trash unrequested=no
+      game --file spider.lua board x=230 y=276
+      game --file spider.lua launch x=230 y=276 platform=swallow
+      at +3m
+      game --file ../lab/jump.lua name=swallow to=vulcanus
+      at +20m
+      game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=30 uranium-rounds-magazine=150
+      game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
+      at +1m
+      game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+      at +5s
+      game --file spider.lua empty x=0 y=-10 radius=6
+      at +30s                            # the worm of this ground sleeps at (-24,-183): turrets beside it, loaded as they are set
+      game --file spider.lua go 0,-60 -24,-146
+      when arrived kit-spider
+      paste ../out/guns.fkp @-24,-166 ghosts on vulcanus
+      game --file ../lua/arm.lua surface=vulcanus -33,-174,-15,-158 uranium-rounds-magazine=5
+      at +1m
+      decon -33,-174,-15,-158 on vulcanus
+      at +1m
+      game --file spider.lua go 0,-60 -2,-32
+      when arrived kit-spider
+      game --file spider.lua empty x=-2 y=-20 radius=6
+      at +20s
+      yard1: paste ../out/vulcanus_yard.fkp @0,0 ghosts on vulcanus
+      when built yard1
+      carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
+      game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=2
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=2
+      game --file ../lua/route.lua name=swallow "nauvis:loaded,firearm-magazine>300,ice>100" "vulcanus:quiet>60,ice>100"
+      works1: paste ../out/vulcanus.fkp @0,0 ghosts on vulcanus
+      game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
+      when built works1
+      game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=3
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=3
+      coal1v: paste ../out/vulcan_coal.fkp @0,0 ghosts on vulcanus
+      acid1v: paste ../out/vulcan_acid.fkp @0,0 ghosts on vulcanus
+      lime1v: paste ../out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
+      paste ../out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
+      # the ore: turrets stand over the drills for good, for the worm whose ground it is comes round
+      game --file spider.lua go -2,-32 -33,-133 -36,-215
+      when arrived kit-spider
+      ore1v: paste ../out/vulcan_ore.fkp @0,0 ghosts on vulcanus
+      paste ../out/guns.fkp @-40,-222 ghosts on vulcanus
+      game --file ../lua/arm.lua surface=vulcanus -48,-228,-32,-216 uranium-rounds-magazine=4
+      at +1m
+      game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
+      at +2m
+      game --file spider.lua go -33,-133 -10,-70
+      when arrived kit-spider
+      game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
+]
+end +5h

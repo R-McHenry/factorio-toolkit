@@ -96,7 +96,7 @@ def reach(ps):
 put("kit.fkp")
 for line in open(os.path.join(HERE, "spine.plan")):
     line = line.split("#")[0]
-    if " on platform-" in line:
+    if re.search(r" on (platform-\d+|vulcanus|fulgora|gleba|aquilo)\b", line):
         continue
     if re.match(r"\s*(when|at|on|\]|\))", line) and dark() - lost:
         print(f"before `{line.strip()[:60]}`: no power at the poles {sorted(dark() - lost)[:8]} ({len(dark() - lost)})")

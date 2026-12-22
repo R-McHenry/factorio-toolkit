@@ -47,12 +47,9 @@ inst i6 module origin 64,306 rot 0 box -1,-2,1,2
 inst i6/a module origin 64,306 rot 0 box -1,-1,1,1
 inst i6/a/m literal origin 64,306 rot 0
 inst i6/l literal origin 64,306 rot 0
-inst k1 module origin 70,304 rot 0 box 0,0,0,1
-inst k1/c literal origin 70,305 rot 0
-inst k1/l literal origin 70,304 rot 0
-inst k2 module origin 72,304 rot 0 box 0,0,0,1
-inst k2/c literal origin 72,305 rot 0
-inst k2/l literal origin 72,304 rot 0
+inst k1 module origin 72,304 rot 0 box 0,0,0,1
+inst k1/c literal origin 72,305 rot 0
+inst k1/l literal origin 72,304 rot 0
 inst loop module origin 0,0 rot 0 box 45,296,85,316
 inst loop/l literal origin 0,0 rot 0
 inst n1 module origin 48,303 rot 0 box -1,-5,1,-1
@@ -278,10 +275,8 @@ e i6/a/m/m assembling-machine-2 64,306 recipe=boiler
 e i6/l/in1 fast-inserter 63,304
 e i6/l/in2 fast-inserter 65,304
 e i6/l/out fast-inserter 64,308 circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"boiler","type":"item"}}' circuit_enabled=true
-e k1/c/m passive-provider-chest 70,305
-e k1/l/h fast-inserter 70,304 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
-e k2/c/m passive-provider-chest 72,305
-e k2/l/h fast-inserter 72,304 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}' use_filters=true
+e k1/c/m passive-provider-chest 72,305
+e k1/l/h fast-inserter 72,304 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}' use_filters=true
 e loop/l/1 transport-belt 46,303 E
 e loop/l/2 transport-belt 47,303 E
 e loop/l/3 transport-belt 48,303 E

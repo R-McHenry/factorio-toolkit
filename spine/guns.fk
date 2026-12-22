@@ -1,0 +1,2 @@
+# Thirty gun turrets, side by side: with uranium rounds they outshoot what a small demolisher heals.
+block = Literal<file="ents/guns.ent"> @(0, 0)

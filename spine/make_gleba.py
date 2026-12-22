@@ -2,7 +2,7 @@
 from base import *
 from trail import *
 from make_lantern import ent
-from make_landfall import ask
+from make_landfall import MAKER, ROCKET, ask, robots
 
 T, B, LX, RX = -294, -288, -79, -58                     # the loop's rows and columns
 TOWER, JELLY = (-83, -297), (-10, -240)                 # the farm towers: made soil for the yumako, the jellynut's own
@@ -20,10 +20,11 @@ def pick(*items):
 
 
 yard = ["pad: cargo-landing-pad -84,-278", "silo: rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true",
-        "requester-chest -59,-279 " + ask({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50}), "fast-inserter -60,-279 E",
-        "assembling-machine-2 -75,-273 recipe=rocket-silo",
-        "requester-chest -72,-273 " + ask({"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000}),
-        "fast-inserter -73,-273 E", "fast-inserter -73,-272 W", "passive-provider-chest -72,-272", "roboport -70,-285"]
+        "silo_load: requester-chest -59,-279 " + ask(ROCKET), "silo_hand1: fast-inserter -60,-279 E",
+        "silo_maker: assembling-machine-2 -75,-273 recipe=rocket-silo",
+        "silo_parts: requester-chest -72,-273 " + ask(MAKER),
+        "silo_hand2: fast-inserter -73,-273 E", "silo_hand3: fast-inserter -73,-272 W", "silo_out: passive-provider-chest -72,-272",
+        "roboport -70,-285", *robots(-74, -287, -73, "W")]
 yard += [f"storage-chest -80,{y}" for y in range(-279, -275)]
 yard += [f"solar-panel {x},{y}" for x, y in [(-92, -279), (-92, -276)] + [(x, -272) for x in range(-111, -86, 3)]]
 
@@ -64,7 +65,7 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
 if __name__ == "__main__":
     ent("gleba_yard", yard)
     ent("gleba", works)
-    district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[])
+    district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[], later={"gleba_silo": ["all/silo"]})
     force(research="all")
     mine = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk")))) | cells(read_layout(os.path.join(OUT, "gleba_yard.fkp")))
     ground = hard("gleba")
@@ -77,7 +78,7 @@ if __name__ == "__main__":
     line = belts(way, LINE) + [f"agricultural-tower {JELLY[0]},{JELLY[1]}", f"fast-inserter {JELLY[0] + 2},{JELLY[1]} W", f"roboport {port[0]},{port[1]}",
                                f"inserter {JELLY[0]},{JELLY[1] - 2} N", f"requester-chest {JELLY[0]},{JELLY[1] - 3} " + ask({"jellynut-seed": 10})]
     bad |= rect(port[0] - 2, port[1] - 2, port[0] + 1, port[1] + 1) | {(JELLY[0] + 2, JELLY[1]), (JELLY[0], JELLY[1] - 2), (JELLY[0], JELLY[1] - 3)} | shore
-    line += [f"big-electric-pole {x},{y}" for x, y in poles(way[:-8], bad)]
+    line += [f"big-electric-pole {x},{y}" for x, y in poles(way[:-8], bad, ports=[port])]
     ent("gleba_line", line)
     print(f"jellynut: {len(way)} belts, roboport {port}")
     district("gleba_line", src="gleba_line.fk", box=(-70, -305, 0, -238), planet="gleba", before=["gleba_yard"], keep=mine | shore)

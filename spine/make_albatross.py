@@ -39,8 +39,8 @@ for x in (-10, -2, 6):
     RAIL += [f"railgun-turret {x},-15 N" + aim("huge", "big"), f"inserter {x},-12 S"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
-# the hub has 59 slots, a bay 20 more, and a full hub stops everything. In slots: ore 10, carbon 6, ice 6, plate 2, rockets 38 (forty a
-# slot), magazines 6, railgun rounds 6 (ten a slot), and from the ground explosives 60, steel 3, cable 2, cells 2, floor 2: 143 of 179
+# the hub has 59 slots, a bay 20 more, and a full hub stops everything. In slots: ore 10, carbon 6, ice 6, rockets 25,
+# magazines 6, railgun rounds 6 (ten a slot), and from the ground explosives 50, plates 40, steel 3, cable 2, cells 2, floor 2: 158 of 179
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # behind it, over the chunks' row
@@ -59,9 +59,9 @@ for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
 L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
-for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 1500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 60), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 600)):
+for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 60), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 600)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
-    L += [f"assembling-machine-2 {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
+    L += [f"{key}m: assembling-machine-{3 if key == 'rocket' else 2} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]
 hand("ore", 4, 1, "W", "iron-ore", when("iron-ore", ">", 200))       # the oxidizer's ore first
 L += ["plate: inserter 4,3 E" + when("iron-plate", "<", 200)]
@@ -73,7 +73,7 @@ L += [f"transport-belt 0,{y} S" for y in range(7, 8 + D)] + [f"cell: inserter 0,
 L += [f"inserter 1,{8 + D} S"] + [f"transport-belt 1,{y} N" for y in range(7 + D, 6, -1)] + ["long-handed-inserter 1,5 S"]
 # the fluids' makers, off the ring; the reactor's water comes first, so thruster fluids are made of spare ice only
 L += [f"inserter {x},6 {d}" for x, d in ((-11, "W"), (10, "E"))]
-L += [f"{k}: inserter {x},{11 + D} {d}" + when("ice", ">", 120) for k, x, d in (("ox", -11, "W"), ("fu", 10, "E"))]
+L += [f"{k}: inserter {x},{y} {d}" + when("ice", ">", 120) for k, x, y, d in (("ox", -11, 11 + D, "W"), ("fu", 10, 11 + D, "E"), ("ox2", -11, 13, "W"), ("fu2", 10, 13, "E"))]
 L += [f"solar-panel {x},{y}" for x in (-2, 1) for y in (17 + D, 20 + D)]     # enough to start the reactor
 L += ["post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
 L += [f"medium-electric-pole {x},{y}" for x, y in ((-11, -12), (-5, -12), (0, -12), (5, -12), (10, -12), (-11, -9), (-5, -9), (1, -9), (5, -9), (8, -9),

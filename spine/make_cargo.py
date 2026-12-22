@@ -5,20 +5,22 @@ fills, and which items nobody on Nauvis makes."""
 import json, re, sys
 from collections import Counter
 from base import *
+from make_landfall import MAKER, ROCKET
 
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
-SLOTS = 36           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
-ROBOTS = {"construction-robot": 50, "logistic-robot": 50, "repair-pack": 50}
-MAKER = {"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000}   # of the silo
-ROCKET = {"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50}
+SLOTS = 40           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
+# the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
+LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
+GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
+ROBOTS = {"construction-robot": 50, "logistic-robot": 50, "repair-pack": 50}       # the port's own: its chest's, aboard since the first trip
 SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
 # planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
 TRIPS = {
-    "vulcanus": ([(["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], {}), ([], SILO)],
+    "vulcanus": ([(["vulcanus_yard"], {**LAND, **GUNS}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], {}), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
-    "fulgora": ([(["fulgora_base"], ROBOTS), (["fulgora"], {}), (["scrap"], {}), ([], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], ROBOTS), (["gleba"], {}), (["gleba_line"], {}), ([], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage"]),
+    "fulgora": ([(["fulgora_base"], LAND), (["fulgora"], ROBOTS), (["scrap"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
+    "gleba": ([(["gleba_yard"], {**LAND, **GUNS}), (["gleba"], ROBOTS), (["gleba_line"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage"]),
     "aquilo": ([(["aquilo"], ROBOTS), (["aquilo_lines"], {}), ([], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 
@@ -73,3 +75,5 @@ if __name__ == "__main__":
             print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {SLOTS}" if slots > SLOTS else ""))
             print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known))
             rows.append("{" + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")
+        with open(os.path.join(OUT, f"cargo_{planet}.lua"), "w", newline="\n") as f:
+            f.write(f'local PLANET = "{planet}"\nlocal TRIPS = {{\n  ' + ",\n  ".join(rows) + "}\n" + open(os.path.join(HERE, "lua", "cargo.lua")).read())

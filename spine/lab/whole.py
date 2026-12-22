@@ -1,0 +1,66 @@
+"""A planet's files put together: python lab/whole.py FILE ... Are its poles one grid, its roboports one network, and can each piece be
+set by a port that already has its power (walking out from the first file's port)?"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base import *
+REACH = {"big-electric-pole": (2, 32), "medium-electric-pole": (3.5, 9), "small-electric-pole": (2.5, 7.5), "substation": (9, 18)}
+at, link, ports, things = {}, {}, [], []
+for f in sys.argv[1:]:
+    l = read_layout(os.path.join(OUT, f + ".fkp"))
+    key = {}
+    for k, e in l.entities.items():
+        p = tuple(l.xy(e))
+        key[k] = (e.name, p)
+        things.append((e.name, p, l.cells(CAT, e)))
+        if is_pole(e):
+            at[(e.name, p)] = f
+            link.setdefault((e.name, p), set())
+        if e.name == "roboport":
+            ports.append(p)
+    for w in l.wires:
+        a, b = key.get(w.a), key.get(w.b)
+        if a in at and b in at:
+            link[a].add(b); link[b].add(a)
+for a in at:                                   # a pole pasted beside another file's poles joins them by itself
+    for b in at:
+        if at[a] != at[b] and (a[1][0] - b[1][0]) ** 2 + (a[1][1] - b[1][1]) ** 2 <= min(REACH[a[0]][1], REACH[b[0]][1]) ** 2:
+            link[a].add(b); link[b].add(a)
+todo, nets = set(at), []
+while todo:
+    seen, go = set(), [next(iter(todo))]
+    while go:
+        c = go.pop()
+        if c not in seen:
+            seen.add(c); go += link[c]
+    nets.append(seen); todo -= seen
+nets.sort(key=len, reverse=True)
+print(len(nets), "grids:", *[f"{len(n)} poles" + (f" ({', '.join(sorted({at[p] for p in n}))} at {sorted(p for _, p in n)[:2]})" if i else "") for i, n in enumerate(nets)])
+def feeds(p, port):
+    r = REACH[p[0]][0]
+    (px, py), even = p[1], p[0] in ("big-electric-pole", "substation")
+    x0, y0, x1, y1 = (px - r, py - r, px + r, py + r) if even else (px + .5 - r, py + .5 - r, px + .5 + r, py + .5 + r)
+    return x0 < port[0] + 2 and x1 > port[0] - 2 and y0 < port[1] + 2 and y1 > port[1] - 2
+SOURCE = [p for n, p, _ in things if n in ("solar-panel", "accumulator", "lightning-rod")]
+live, poles = {ports[0]}, set()
+near = lambda p, q: p[0] - 55 <= q[0] < p[0] + 55 and p[1] - 55 <= q[1] < p[1] + 55
+poles = {p for p in at if near(ports[0], p[1])}
+grew = True
+while grew:
+    grew = False
+    grid = set()
+    go = [p for p in poles if feeds(p, ports[0]) or any(max(abs(p[1][0] - q[0]), abs(p[1][1] - q[1])) <= REACH[p[0]][0] for q in SOURCE)]
+    while go:
+        c = go.pop()
+        if c not in grid:
+            grid.add(c); go += [q for q in link[c] if q in poles]
+    for q in ports:
+        if q not in live and any(feeds(p, q) for p in grid) and any(near(a, q) for a in live):
+            live.add(q); poles |= {p for p in at if near(q, p[1])}; grew = True
+print("ports that never get power:", sorted(set(ports) - live))
+one, go = set(), [ports[0]]
+while go:
+    c = go.pop()
+    if c not in one:
+        one.add(c); go += [q for q in ports if max(abs(q[0] - c[0]), abs(q[1] - c[1])) <= 50]
+print("ports outside the first one's network:", sorted(set(ports) - one))
+print("out of every port's reach:", sorted({(n, p) for n, p, _ in things if not any(near(a, p) for a in live)})[:12])

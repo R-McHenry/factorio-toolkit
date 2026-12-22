@@ -117,18 +117,20 @@ inserter -1,-17 N
 passive-provider-chest -1,-16
 cargo-landing-pad 20,12
 roboport -14,12
+requester-chest -11,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
+inserter -12,12 E
 storage-chest 13,10
 storage-chest 13,11
 storage-chest 13,12
 storage-chest 13,13
-rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true
-fast-inserter 8,-23 W
-requester-chest 7,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-assembling-machine-2 20,-24 recipe=rocket-silo
-fast-inserter 19,-22 S
-fast-inserter 20,-26 S
-passive-provider-chest 20,-27
-requester-chest 19,-21 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
+silo: rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true
+silo_hand1: fast-inserter 8,-23 W
+silo_load: requester-chest 7,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+silo_maker: assembling-machine-2 20,-24 recipe=rocket-silo
+silo_hand2: fast-inserter 19,-22 S
+silo_hand3: fast-inserter 20,-26 S
+silo_out: passive-provider-chest 20,-27
+silo_parts: requester-chest 19,-21 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
 solar-panel -29,-7
 solar-panel -26,-7
 solar-panel -23,-7

@@ -122,8 +122,7 @@ transport-belt -22,-19 N
 transport-belt -22,-20 N
 roboport -15,59
 roboport -17,11
-big-electric-pole -13,70
-big-electric-pole -13,42
-big-electric-pole -13,14
-big-electric-pole -13,-14
+big-electric-pole -15,56
+big-electric-pole -13,28
+big-electric-pole -17,8
 big-electric-pole -23,-18
