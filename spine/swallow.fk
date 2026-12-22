@@ -5,7 +5,7 @@
 import Crush from "lantern.fk"
 import ChemPlant, Assembler from "machines.fk"
 
-module Bow box (-17, -16) (15, 26) {
+module Bow box (-17, -16) (15, 28) {
   l = Literal<file="ents/swallow.ent"> @(0, 0)
   port stock: wire post.circuit
   port cm_: wire cm.circuit
@@ -35,17 +35,17 @@ bow = Bow @(0, 0)
 metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=400> @(-3, 0)
 coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=100> @(0, 0)
 ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=200> @(3, 0)
-w1 = ChemPlant<recipe=ice-melting> @(-7, -3)
+w1 = ChemPlant<recipe=ice-melting> @(-7, 1, rot 2)      # the wrong way up: the bays stand where its water would come out
 w2 = ChemPlant<recipe=ice-melting> @(6, -3)
-oxid = ChemPlant<recipe=thruster-oxidizer> @(-7, 2)
+oxid = ChemPlant<recipe=thruster-oxidizer> @(-7, -3, rot 2)
 fuel = ChemPlant<recipe=thruster-fuel> @(6, 2)
-fw1 = Feed<item=ice, keep=0> @(-5, -3, rot 1)
+fw1 = Feed<item=ice, keep=0> @(-5, 2, rot 1)
 fw2 = Feed<item=ice, keep=0> @(4, -3, rot 3)
-fo = Feed<item=iron-ore, keep=0> @(-5, 2, rot 1)
+fo = Feed<item=iron-ore, keep=0> @(-5, -3, rot 1)
 ff = Feed<item=carbon, keep=0> @(4, 2, rot 3)
-t1 = Thrust @(-4, 22)
-t2 = Thrust @(4, 22)
-net wa: w1.out1 -> oxid.in1
+t1 = Thrust @(-4, 24)
+t2 = Thrust @(4, 24)
+net wa: w1.out1, w1.out2 -> oxid.in1, oxid.in2
 net wb: w2.out2 -> fuel.in2
 net ox: oxid.out1, oxid.out2 -> t1.ox, t2.ox
 net fu: fuel.out1, fuel.out2 -> t1.fuel, t2.fuel

@@ -120,28 +120,30 @@ transport-belt 10,15 S
 transport-belt 10,16 S
 transport-belt 10,17 S
 transport-belt 10,18 S
-transport-belt 10,19 W
-transport-belt 9,19 W
-transport-belt 8,19 W
-transport-belt 7,19 W
-transport-belt 6,19 W
-transport-belt 5,19 W
-transport-belt 4,19 W
-transport-belt 3,19 W
-transport-belt 2,19 W
-transport-belt 1,19 W
-transport-belt 0,19 W
-transport-belt -1,19 W
-transport-belt -2,19 W
-transport-belt -3,19 W
-transport-belt -4,19 W
-transport-belt -5,19 W
-transport-belt -6,19 W
-transport-belt -7,19 W
-transport-belt -8,19 W
-transport-belt -9,19 W
-transport-belt -10,19 W
-transport-belt -11,19 W
+transport-belt 10,19 S
+transport-belt 10,20 S
+transport-belt 10,21 W
+transport-belt 9,21 W
+transport-belt 8,21 W
+transport-belt 7,21 W
+transport-belt 6,21 W
+transport-belt 5,21 W
+transport-belt 4,21 W
+transport-belt 3,21 W
+transport-belt 2,21 W
+transport-belt 1,21 W
+transport-belt 0,21 W
+transport-belt -1,21 W
+transport-belt -2,21 W
+transport-belt -3,21 W
+transport-belt -4,21 W
+transport-belt -5,21 W
+transport-belt -6,21 W
+transport-belt -7,21 W
+transport-belt -8,21 W
+transport-belt -9,21 W
+transport-belt -10,21 W
+transport-belt -11,21 W
 gun-turret 13,-5
 inserter 11,-5 W
 gun-turret -14,-5
@@ -150,10 +152,10 @@ gun-turret 13,-8
 inserter 11,-8 W
 gun-turret -14,-8
 inserter -13,-8 E
-gun-turret 10,22
-inserter 10,20 N
-gun-turret -10,22
-inserter -10,20 N
+gun-turret 10,24
+inserter 10,22 N
+gun-turret -10,24
+inserter -10,22 N
 mag: assembling-machine-2 -3,6 recipe=firearm-magazine
 inserter -3,4 S
 kiln: electric-furnace 3,6
@@ -163,25 +165,27 @@ ore: inserter 3,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","qua
 ore2: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
 plate2: inserter -1,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
-solar-panel -9,10
-solar-panel -6,10
-solar-panel -3,10
-solar-panel 2,10
-solar-panel 5,10
-solar-panel 8,10
-solar-panel -9,13
-solar-panel -6,13
-solar-panel -3,13
-solar-panel 2,13
-solar-panel 5,13
-solar-panel 8,13
-solar-panel -9,16
-solar-panel -6,16
-solar-panel -3,16
-solar-panel 2,16
-solar-panel 5,16
-solar-panel 8,16
-substation 0,13
+cargo-bay -6,5
+cargo-bay -6,9
+solar-panel -9,12
+solar-panel -6,12
+solar-panel -3,12
+solar-panel 2,12
+solar-panel 5,12
+solar-panel 8,12
+solar-panel -9,15
+solar-panel -6,15
+solar-panel -3,15
+solar-panel 2,15
+solar-panel 5,15
+solar-panel 8,15
+solar-panel -9,18
+solar-panel -6,18
+solar-panel -3,18
+solar-panel 2,18
+solar-panel 5,18
+solar-panel 8,18
+substation 0,15
 post: medium-electric-pole -2,-5
 medium-electric-pole 1,-5
 medium-electric-pole 4,1
@@ -198,5 +202,5 @@ medium-electric-pole 9,-4
 medium-electric-pole -9,-4
 medium-electric-pole 11,-7
 medium-electric-pole -11,-8
-medium-electric-pole 8,20
-medium-electric-pole -8,20
+medium-electric-pole 8,22
+medium-electric-pole -8,22

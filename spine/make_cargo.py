@@ -9,7 +9,7 @@ from make_landfall import MAKER, ROCKET
 
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
-SLOTS = {"aquilo": 90}           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
+SLOTS = {"aquilo": 90}           # of a ship's slots (the freighters' 99), what its own ammunition, ore and fuel leave free
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
 GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     for planet in sys.argv[1:] or [*TRIPS, "nauvis"]:
         rows = []
         trips, made = TRIPS.get(planet, ((), ()))
-        room = SLOTS.get(planet, 40)
+        room = SLOTS.get(planet, 71)
         for i, (files, more) in [(k, ([], v)) for k, v in HOME.items()] if planet == "nauvis" else \
                 list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))] + [(k, ([], v)) for k, v in WAYS.get(planet, {}).items()]:
             c = load(files, more, made if type(i) is int else [])

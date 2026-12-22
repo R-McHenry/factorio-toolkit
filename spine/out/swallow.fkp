@@ -1,52 +1,52 @@
 fkp 3 swallow
-inst bow module origin 0,0 rot 0 box -17,-16,15,26
+inst bow module origin 0,0 rot 0 box -17,-16,15,28
 inst bow/l literal origin 0,0 rot 0
 inst coal module origin 0,0 rot 0 box -1,-8,0,-5
 inst coal/l literal origin 0,0 rot 0
 inst ff module origin 4,2 rot 3 box 0,0,0,0
 inst ff/l literal origin 4,2 rot 3
-inst fo module origin -5,2 rot 1 box 0,0,0,0
-inst fo/l literal origin -5,2 rot 1
+inst fo module origin -5,-3 rot 1 box 0,0,0,0
+inst fo/l literal origin -5,-3 rot 1
 inst fuel module origin 6,2 rot 0 box -1,-1,1,1
 inst fuel/m literal origin 6,2 rot 0
-inst fw1 module origin -5,-3 rot 1 box 0,0,0,0
-inst fw1/l literal origin -5,-3 rot 1
+inst fw1 module origin -5,2 rot 1 box 0,0,0,0
+inst fw1/l literal origin -5,2 rot 1
 inst fw2 module origin 4,-3 rot 3 box 0,0,0,0
 inst fw2/l literal origin 4,-3 rot 3
 inst ice module origin 3,0 rot 0 box -1,-8,0,-5
 inst ice/l literal origin 3,0 rot 0
 inst metal module origin -3,0 rot 0 box -1,-8,0,-5
 inst metal/l literal origin -3,0 rot 0
-inst oxid module origin -7,2 rot 0 box -1,-1,1,1
-inst oxid/m literal origin -7,2 rot 0
-inst t1 module origin -4,22 rot 0 box -2,-2,1,2
-inst t1/l literal origin -4,22 rot 0
-inst t2 module origin 4,22 rot 0 box -2,-2,1,2
-inst t2/l literal origin 4,22 rot 0
-inst w1 module origin -7,-3 rot 0 box -1,-1,1,1
-inst w1/m literal origin -7,-3 rot 0
+inst oxid module origin -7,-3 rot 2 box -1,-1,1,1
+inst oxid/m literal origin -7,-3 rot 2
+inst t1 module origin -4,24 rot 0 box -2,-2,1,2
+inst t1/l literal origin -4,24 rot 0
+inst t2 module origin 4,24 rot 0 box -2,-2,1,2
+inst t2/l literal origin 4,24 rot 0
+inst w1 module origin -7,1 rot 2 box -1,-1,1,1
+inst w1/m literal origin -7,1 rot 2
 inst w2 module origin 6,-3 rot 0 box -1,-1,1,1
 inst w2/m literal origin 6,-3 rot 0
 net fu
 net ox
 net wa
 net wb
-w 0 copper bow/l/183 bow/l/189
-w 0 copper bow/l/185 bow/l/186
-w 0 copper bow/l/185 bow/l/194
-w 0 copper bow/l/185 bow/l/post
-w 0 copper bow/l/186 bow/l/188
-w 0 copper bow/l/187 bow/l/197
-w 0 copper bow/l/188 bow/l/189
-w 0 copper bow/l/190 bow/l/193
-w 0 copper bow/l/190 bow/l/199
-w 0 copper bow/l/191 bow/l/194
-w 0 copper bow/l/192 bow/l/195
-w 0 copper bow/l/193 bow/l/post
-w 0 copper bow/l/194 bow/l/195
+w 0 copper bow/l/187 bow/l/193
+w 0 copper bow/l/189 bow/l/190
+w 0 copper bow/l/189 bow/l/198
+w 0 copper bow/l/189 bow/l/post
+w 0 copper bow/l/190 bow/l/192
+w 0 copper bow/l/191 bow/l/201
+w 0 copper bow/l/192 bow/l/193
+w 0 copper bow/l/194 bow/l/197
+w 0 copper bow/l/194 bow/l/203
 w 0 copper bow/l/195 bow/l/198
-w 0 copper bow/l/196 bow/l/198
-w 0 copper bow/l/197 bow/l/199
+w 0 copper bow/l/196 bow/l/199
+w 0 copper bow/l/197 bow/l/post
+w 0 copper bow/l/198 bow/l/199
+w 0 copper bow/l/199 bow/l/202
+w 0 copper bow/l/200 bow/l/202
+w 0 copper bow/l/201 bow/l/203
 w stock red bow/l/cc bow/l/cm
 w stock red bow/l/cc bow/l/co
 w stock red bow/l/cc coal/l/in
@@ -55,12 +55,12 @@ w stock red bow/l/ore ff/l/h
 w stock red bow/l/ore2 bow/l/plate
 w stock red bow/l/ore2 bow/l/plate2
 w stock red bow/l/plate2 bow/l/plates
-w stock red bow/l/plates fo/l/h
+w stock red bow/l/plates fw1/l/h
 w stock red bow/l/post coal/l/in
 w stock red bow/l/post metal/l/in
 w stock red coal/l/in ice/l/in
 w stock red fo/l/h fw1/l/h
-w stock red fw1/l/h metal/l/in
+w stock red fo/l/h metal/l/in
 w stock red fw2/l/h ice/l/in
 e bow/l/1 asteroid-collector -6,-14
 e bow/l/2 long-handed-inserter -6,-12
@@ -178,77 +178,81 @@ e bow/l/118 transport-belt 10,15 S
 e bow/l/119 transport-belt 10,16 S
 e bow/l/120 transport-belt 10,17 S
 e bow/l/121 transport-belt 10,18 S
-e bow/l/122 transport-belt 10,19 W
-e bow/l/123 transport-belt 9,19 W
-e bow/l/124 transport-belt 8,19 W
-e bow/l/125 transport-belt 7,19 W
-e bow/l/126 transport-belt 6,19 W
-e bow/l/127 transport-belt 5,19 W
-e bow/l/128 transport-belt 4,19 W
-e bow/l/129 transport-belt 3,19 W
-e bow/l/130 transport-belt 2,19 W
-e bow/l/131 transport-belt 1,19 W
-e bow/l/132 transport-belt 0,19 W
-e bow/l/133 transport-belt -1,19 W
-e bow/l/134 transport-belt -2,19 W
-e bow/l/135 transport-belt -3,19 W
-e bow/l/136 transport-belt -4,19 W
-e bow/l/137 transport-belt -5,19 W
-e bow/l/138 transport-belt -6,19 W
-e bow/l/139 transport-belt -7,19 W
-e bow/l/140 transport-belt -8,19 W
-e bow/l/141 transport-belt -9,19 W
-e bow/l/142 transport-belt -10,19 W
-e bow/l/143 transport-belt -11,19 W
-e bow/l/144 gun-turret 13,-5
-e bow/l/145 inserter 11,-5 W
-e bow/l/146 gun-turret -14,-5
-e bow/l/147 inserter -13,-5 E
-e bow/l/148 gun-turret 13,-8
-e bow/l/149 inserter 11,-8 W
-e bow/l/150 gun-turret -14,-8
-e bow/l/151 inserter -13,-8 E
-e bow/l/152 gun-turret 10,22
-e bow/l/153 inserter 10,20
-e bow/l/154 gun-turret -10,22
-e bow/l/155 inserter -10,20
-e bow/l/157 inserter -3,4 S
-e bow/l/165 solar-panel -9,10
-e bow/l/166 solar-panel -6,10
-e bow/l/167 solar-panel -3,10
-e bow/l/168 solar-panel 2,10
-e bow/l/169 solar-panel 5,10
-e bow/l/170 solar-panel 8,10
-e bow/l/171 solar-panel -9,13
-e bow/l/172 solar-panel -6,13
-e bow/l/173 solar-panel -3,13
-e bow/l/174 solar-panel 2,13
-e bow/l/175 solar-panel 5,13
-e bow/l/176 solar-panel 8,13
-e bow/l/177 solar-panel -9,16
-e bow/l/178 solar-panel -6,16
-e bow/l/179 solar-panel -3,16
-e bow/l/180 solar-panel 2,16
-e bow/l/181 solar-panel 5,16
-e bow/l/182 solar-panel 8,16
-e bow/l/183 substation 0,13
-e bow/l/185 medium-electric-pole 1,-5
-e bow/l/186 medium-electric-pole 4,1
-e bow/l/187 medium-electric-pole -5,0
-e bow/l/188 medium-electric-pole 1,4
-e bow/l/189 medium-electric-pole 1,8
-e bow/l/190 medium-electric-pole -7,-12
-e bow/l/191 medium-electric-pole 0,-12
-e bow/l/192 medium-electric-pole 6,-12
-e bow/l/193 medium-electric-pole -5,-9
-e bow/l/194 medium-electric-pole 1,-9
-e bow/l/195 medium-electric-pole 5,-9
-e bow/l/196 medium-electric-pole 9,-4
-e bow/l/197 medium-electric-pole -9,-4
-e bow/l/198 medium-electric-pole 11,-7
-e bow/l/199 medium-electric-pole -11,-8
-e bow/l/200 medium-electric-pole 8,20
-e bow/l/201 medium-electric-pole -8,20
+e bow/l/122 transport-belt 10,19 S
+e bow/l/123 transport-belt 10,20 S
+e bow/l/124 transport-belt 10,21 W
+e bow/l/125 transport-belt 9,21 W
+e bow/l/126 transport-belt 8,21 W
+e bow/l/127 transport-belt 7,21 W
+e bow/l/128 transport-belt 6,21 W
+e bow/l/129 transport-belt 5,21 W
+e bow/l/130 transport-belt 4,21 W
+e bow/l/131 transport-belt 3,21 W
+e bow/l/132 transport-belt 2,21 W
+e bow/l/133 transport-belt 1,21 W
+e bow/l/134 transport-belt 0,21 W
+e bow/l/135 transport-belt -1,21 W
+e bow/l/136 transport-belt -2,21 W
+e bow/l/137 transport-belt -3,21 W
+e bow/l/138 transport-belt -4,21 W
+e bow/l/139 transport-belt -5,21 W
+e bow/l/140 transport-belt -6,21 W
+e bow/l/141 transport-belt -7,21 W
+e bow/l/142 transport-belt -8,21 W
+e bow/l/143 transport-belt -9,21 W
+e bow/l/144 transport-belt -10,21 W
+e bow/l/145 transport-belt -11,21 W
+e bow/l/146 gun-turret 13,-5
+e bow/l/147 inserter 11,-5 W
+e bow/l/148 gun-turret -14,-5
+e bow/l/149 inserter -13,-5 E
+e bow/l/150 gun-turret 13,-8
+e bow/l/151 inserter 11,-8 W
+e bow/l/152 gun-turret -14,-8
+e bow/l/153 inserter -13,-8 E
+e bow/l/154 gun-turret 10,24
+e bow/l/155 inserter 10,22
+e bow/l/156 gun-turret -10,24
+e bow/l/157 inserter -10,22
+e bow/l/159 inserter -3,4 S
+e bow/l/167 cargo-bay -6,5
+e bow/l/168 cargo-bay -6,9
+e bow/l/169 solar-panel -9,12
+e bow/l/170 solar-panel -6,12
+e bow/l/171 solar-panel -3,12
+e bow/l/172 solar-panel 2,12
+e bow/l/173 solar-panel 5,12
+e bow/l/174 solar-panel 8,12
+e bow/l/175 solar-panel -9,15
+e bow/l/176 solar-panel -6,15
+e bow/l/177 solar-panel -3,15
+e bow/l/178 solar-panel 2,15
+e bow/l/179 solar-panel 5,15
+e bow/l/180 solar-panel 8,15
+e bow/l/181 solar-panel -9,18
+e bow/l/182 solar-panel -6,18
+e bow/l/183 solar-panel -3,18
+e bow/l/184 solar-panel 2,18
+e bow/l/185 solar-panel 5,18
+e bow/l/186 solar-panel 8,18
+e bow/l/187 substation 0,15
+e bow/l/189 medium-electric-pole 1,-5
+e bow/l/190 medium-electric-pole 4,1
+e bow/l/191 medium-electric-pole -5,0
+e bow/l/192 medium-electric-pole 1,4
+e bow/l/193 medium-electric-pole 1,8
+e bow/l/194 medium-electric-pole -7,-12
+e bow/l/195 medium-electric-pole 0,-12
+e bow/l/196 medium-electric-pole 6,-12
+e bow/l/197 medium-electric-pole -5,-9
+e bow/l/198 medium-electric-pole 1,-9
+e bow/l/199 medium-electric-pole 5,-9
+e bow/l/200 medium-electric-pole 9,-4
+e bow/l/201 medium-electric-pole -9,-4
+e bow/l/202 medium-electric-pole 11,-7
+e bow/l/203 medium-electric-pole -11,-8
+e bow/l/204 medium-electric-pole 8,22
+e bow/l/205 medium-electric-pole -8,22
 e bow/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
@@ -267,9 +271,9 @@ e coal/l/1 crusher 0,-7 recipe=carbonic-asteroid-crushing
 e coal/l/3 inserter 0,-5
 e coal/l/in inserter -1,-5 S circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e ff/l/h inserter 4,2 W circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
-e fo/l/h inserter -5,2 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e fo/l/h inserter -5,-3 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
 e fuel/m/m chemical-plant 6,2 recipe=thruster-fuel
-e fw1/l/h inserter -5,-3 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e fw1/l/h inserter -5,2 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
 e fw2/l/h inserter 4,-3 W circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
 e ice/l/1 crusher 3,-7 recipe=oxide-asteroid-crushing
 e ice/l/3 inserter 3,-5
@@ -277,54 +281,74 @@ e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":200,"
 e metal/l/1 crusher -3,-7 recipe=metallic-asteroid-crushing
 e metal/l/3 inserter -3,-5
 e metal/l/in inserter -4,-5 S circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e oxid/m/m chemical-plant -7,2 recipe=thruster-oxidizer
-e t1/l/t thruster -4,22
-e t2/l/t thruster 4,22
-e w1/m/m chemical-plant -7,-3 recipe=ice-melting
+e oxid/m/m chemical-plant -7,-3 S recipe=thruster-oxidizer
+e t1/l/t thruster -4,24
+e t2/l/t thruster 4,24
+e w1/m/m chemical-plant -7,1 S recipe=ice-melting
 e w2/m/m chemical-plant 6,-3 recipe=ice-melting
-e ~fu/g0 pipe-to-ground 6,21 E net=fu
-e ~fu/g1 pipe-to-ground 0,21 W net=fu
-e ~fu/g2 pipe-to-ground -1,20 S net=fu
-e ~fu/g3 pipe-to-ground -1,10 net=fu
-e ~fu/g4 pipe-to-ground 0,8 W net=fu
-e ~fu/g5 pipe-to-ground 4,8 E net=fu
+e ~fu/g0 pipe-to-ground 6,23 E net=fu
+e ~fu/g1 pipe-to-ground 0,23 W net=fu
+e ~fu/g2 pipe-to-ground -1,22 S net=fu
+e ~fu/g3 pipe-to-ground -1,12 net=fu
 e ~fu/p0 pipe 7,4 W net=fu
 e ~fu/p1 pipe 6,4 W net=fu
 e ~fu/p2 pipe 5,4 W net=fu
-e ~fu/p3 pipe 6,22 W net=fu
-e ~fu/p4 pipe 7,22 W net=fu
-e ~fu/p5 pipe 7,21 W net=fu
-e ~fu/p6 pipe -1,21 W net=fu
-e ~fu/p7 pipe -1,9 W net=fu
-e ~fu/p8 pipe -1,8 W net=fu
-e ~fu/p9 pipe 5,8 W net=fu
-e ~fu/p10 pipe 5,7 W net=fu
-e ~fu/p11 pipe 5,6 W net=fu
-e ~fu/p12 pipe 5,5 W net=fu
-e ~fu/p13 pipe -2,22 W net=fu
-e ~fu/p14 pipe -1,22 W net=fu
-e ~ox/g0 pipe-to-ground -11,23 S net=ox
-e ~ox/g1 pipe-to-ground -11,13 net=ox
-e ~ox/g2 pipe-to-ground -11,12 S net=ox
-e ~ox/g3 pipe-to-ground -11,5 net=ox
-e ~ox/g4 pipe-to-ground 0,23 E net=ox
-e ~ox/g5 pipe-to-ground -8,23 W net=ox
-e ~ox/p0 pipe -6,4 W net=ox
-e ~ox/p1 pipe -7,4 W net=ox
-e ~ox/p2 pipe -8,4 W net=ox
-e ~ox/p3 pipe -7,22 W net=ox
-e ~ox/p4 pipe -8,22 W net=ox
-e ~ox/p5 pipe -9,22 W net=ox
-e ~ox/p6 pipe -9,23 W net=ox
-e ~ox/p7 pipe -9,24 W net=ox
-e ~ox/p8 pipe -10,24 W net=ox
-e ~ox/p9 pipe -11,24 W net=ox
-e ~ox/p10 pipe -11,4 W net=ox
-e ~ox/p11 pipe -10,4 W net=ox
-e ~ox/p12 pipe -9,4 W net=ox
-e ~ox/p13 pipe 1,22 W net=ox
-e ~ox/p14 pipe 1,23 W net=ox
-e ~wa/p0 pipe -8,0 W net=wa
+e ~fu/p3 pipe 6,24 W net=fu
+e ~fu/p4 pipe 7,24 W net=fu
+e ~fu/p5 pipe 7,23 W net=fu
+e ~fu/p6 pipe -1,23 W net=fu
+e ~fu/p7 pipe -1,11 W net=fu
+e ~fu/p8 pipe -1,10 W net=fu
+e ~fu/p9 pipe -1,9 W net=fu
+e ~fu/p10 pipe 0,9 W net=fu
+e ~fu/p11 pipe 1,9 W net=fu
+e ~fu/p12 pipe 2,9 W net=fu
+e ~fu/p13 pipe 3,9 W net=fu
+e ~fu/p14 pipe 4,9 W net=fu
+e ~fu/p15 pipe 5,9 W net=fu
+e ~fu/p16 pipe 5,8 W net=fu
+e ~fu/p17 pipe 5,7 W net=fu
+e ~fu/p18 pipe 5,6 W net=fu
+e ~fu/p19 pipe 5,5 W net=fu
+e ~fu/p20 pipe -2,24 W net=fu
+e ~fu/p21 pipe -1,24 W net=fu
+e ~ox/g0 pipe-to-ground -11,25 S net=ox
+e ~ox/g1 pipe-to-ground -11,16 net=ox
+e ~ox/g2 pipe-to-ground -11,15 S net=ox
+e ~ox/g3 pipe-to-ground -11,6 net=ox
+e ~ox/g4 pipe-to-ground -11,5 S net=ox
+e ~ox/g5 pipe-to-ground -11,-4 net=ox
+e ~ox/g6 pipe-to-ground -11,-5 S net=ox
+e ~ox/g7 pipe-to-ground -11,-15 net=ox
+e ~ox/g8 pipe-to-ground -9,-15 net=ox
+e ~ox/g9 pipe-to-ground -9,-9 S net=ox
+e ~ox/g10 pipe-to-ground 0,25 E net=ox
+e ~ox/g11 pipe-to-ground -8,25 W net=ox
+e ~ox/p0 pipe -8,-5 W net=ox
+e ~ox/p1 pipe -7,-5 W net=ox
+e ~ox/p2 pipe -6,-5 W net=ox
+e ~ox/p3 pipe -7,24 W net=ox
+e ~ox/p4 pipe -8,24 W net=ox
+e ~ox/p5 pipe -9,24 W net=ox
+e ~ox/p6 pipe -9,25 W net=ox
+e ~ox/p7 pipe -9,26 W net=ox
+e ~ox/p8 pipe -10,26 W net=ox
+e ~ox/p9 pipe -11,26 W net=ox
+e ~ox/p10 pipe -11,-16 W net=ox
+e ~ox/p11 pipe -10,-16 W net=ox
+e ~ox/p12 pipe -9,-16 W net=ox
+e ~ox/p13 pipe -9,-8 W net=ox
+e ~ox/p14 pipe -8,-8 W net=ox
+e ~ox/p15 pipe -7,-8 W net=ox
+e ~ox/p16 pipe -6,-8 W net=ox
+e ~ox/p17 pipe -5,-8 W net=ox
+e ~ox/p18 pipe -5,-7 W net=ox
+e ~ox/p19 pipe -5,-6 W net=ox
+e ~ox/p20 pipe -5,-5 W net=ox
+e ~ox/p21 pipe 1,24 W net=ox
+e ~ox/p22 pipe 1,25 W net=ox
+e ~wa/p0 pipe -6,-1 W net=wa
 e ~wa/p1 pipe -8,-1 W net=wa
+e ~wa/p2 pipe -7,-1 W net=wa
 e ~wb/p0 pipe 7,0 W net=wb
 e ~wb/p1 pipe 7,-1 W net=wb

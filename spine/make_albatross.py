@@ -44,8 +44,8 @@ for y in (-3, 35 + D // 12 * 3):
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
 # the hub has 59 slots, a bay 20 more, and a full hub stops everything. It leaves for the edge with its ammunition made:
-# rockets 120, magazines 35, railgun rounds 60 (ten a slot), explosives 16 and plates 15 for what it shoots on the way, ore 10, carbon 6, ice 6,
-# and steel, cable, cells, floor 10: 278 of 299.
+# rockets 100, magazines 50, railgun rounds 60 (ten a slot), explosives 16 and plates 15 for what it shoots on the way, ore 10, carbon 6, ice 6,
+# and steel, cable, cells, floor 10: 273 of 299.
 # The last leg by the game's own tables (count = probability x km x 3.8, measured to Aquilo): 680 big and 400 huge asteroids, which break into 1200 big
 # and 5600 medium. Flown, it takes 2200 rockets to Aquilo and 900 for each tenth of the last leg, 300 magazines a tenth, 220 railgun rounds to seven tenths and as many again after.
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
@@ -91,11 +91,13 @@ ent("albatross", L + RAIL)
 
 if __name__ == "__main__":
     ship("albatross", box=(-18, -18, 17, 35 + D), keep=rect(12, -18, 17, 35 + D) | rect(-18, -18, -13, 35 + D) | rect(-18, -18, 17, -5) | rect(-18, 35 + D, 17, 35 + D), later={"albatross_rail": [f"hull/l/rail{c}" for c in "mhwe-6"]})
-    # for the edge its hands fill the hold: the same two under other limits, pasted over them
+    # for the edge its hands fill the hold and it cruises at half the speed, so half as many huge ones come at a time (flown at 35 the bow
+    # was broken at 97 of 100): the same three pieces under other limits, pasted over them
     lay = read_layout(os.path.join(OUT, "albatross.fkp"))
     new = []
-    for k, n in (("hull/l/rocket", 12000), ("hull/l/mag", 3500)):
+    for k, was, n in (("hull/l/rocket", 2000, 10000), ("hull/l/mag", 2000, 5000), ("slow/p/m", 30, 15)):
         a = dict(lay.entities[k].attrs)
-        a["circuit_condition"] = a["circuit_condition"].replace('"constant":2000', f'"constant":{n}')
+        a["circuit_condition"] = a["circuit_condition"].replace(f'"constant":{was}', f'"constant":{n}')
+        assert a["circuit_condition"] != dict(lay.entities[k].attrs)["circuit_condition"], k
         new.append(dataclasses.replace(lay.entities[k], attrs=tuple(sorted(a.items()))))
     write_layout(dataclasses.replace(lay.with_entities(remove=list(lay.entities), add=new), wires=()), os.path.join(OUT, "albatross_full.fkp"))

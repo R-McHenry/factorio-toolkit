@@ -35,8 +35,8 @@ for y in (-1, 0):
     L += [f"transport-belt 5,{y} E", f"underground-belt 6,{y} E ug=in", f"underground-belt 8,{y} E ug=out", f"transport-belt 9,{y} E"]
 L += [f"transport-belt 10,{y} N" for y in range(-1, -11, -1)] + [f"transport-belt {x},-11 W" for x in range(10, -12, -1)]
 L += [f"transport-belt -12,{y} S" for y in range(-11, -3)]
-L += [f"transport-belt 10,{y} S" for y in range(0, 19)] + [f"transport-belt {x},19 W" for x in range(10, -12, -1)]
-for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8, 11, -8, "W"), (-14, -8, -13, -8, "E"), (10, 22, 10, 20, "N"), (-10, 22, -10, 20, "N")):
+L += [f"transport-belt 10,{y} S" for y in range(0, 21)] + [f"transport-belt {x},21 W" for x in range(10, -12, -1)]
+for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8, 11, -8, "W"), (-14, -8, -13, -8, "E"), (10, 24, 10, 22, "N"), (-10, 24, -10, 22, "N")):
     L += [f"gun-turret {x},{y}", f"inserter {hx},{hy} {d}"]
 # south of the hub: magazines and plates
 L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "inserter -3,4 S", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
@@ -44,13 +44,15 @@ hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 400))
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]
+# two bays, one behind the other off the hub's south-west corner: with its own ice, ore and rounds aboard the hub alone has 31 slots free
+L += ["cargo-bay -6,5", "cargo-bay -6,9"]
 # power
-for y in (10, 13, 16):
+for y in (12, 15, 18):
     L += [f"solar-panel {x},{y}" for x in (-9, -6, -3, 2, 5, 8)]
-L += ["substation 0,13", "post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
+L += ["substation 0,15", "post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
 L += [f"medium-electric-pole {x},{y}" for x, y in ((4, 1), (-5, 0), (1, 4), (1, 8), (-7, -12), (0, -12), (6, -12), (-5, -9), (1, -9), (5, -9),
-                                                  (9, -4), (-9, -4), (11, -7), (-11, -8), (8, 20), (-8, 20))]
+                                                  (9, -4), (-9, -4), (11, -7), (-11, -8), (8, 22), (-8, 22))]
 ent("swallow", L)
 
 if __name__ == "__main__":
-    ship("swallow", box=(-17, -16, 15, 26), keep=rect(12, -16, 15, 26) | rect(-17, -16, -12, 26))
+    ship("swallow", box=(-17, -16, 15, 28), keep=rect(12, -16, 15, 28) | rect(-17, -16, -12, 28))

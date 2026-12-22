@@ -8,7 +8,7 @@ python -m fk sim stop --folder $D > /dev/null; python -m fk sim start --folder $
 python lab/freight.py > lab/.dock.lua; cat lab/dock.lua >> lab/.dock.lua
 python -m fk game --file lab/.dock.lua $B
 for S in platform-1:swallow platform-2:martin; do
-python -m fk game --file lab/stock.lua name=${S#*:} space-platform-foundation=900 firearm-magazine=350 iron-plate=400 ice=100 carbon=100 $B
+python -m fk game --file lab/stock.lua name=${S#*:} space-platform-foundation=1000 firearm-magazine=350 iron-plate=400 ice=100 carbon=100 $B
 python -m fk game --file out/swallow_floor.lua surface=${S%:*} $B; done
 python -m fk sim run 4m --folder $D > /dev/null
 for S in platform-1 platform-2; do

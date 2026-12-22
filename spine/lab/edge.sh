@@ -8,7 +8,8 @@ bash lab/albatross.sh > $TMP/alb.txt 2>&1
 python -m fk game --file lab/stock.lua name=albatross railgun-turret=7 $B >> $TMP/alb.txt
 python -m fk sim run 10m --folder $L > /dev/null
 python -m fk game "for _,p in pairs(game.forces.player.platforms) do for _,i in pairs{'explosives','iron-plate','steel-plate','copper-cable'} do p.hub.get_inventory(1).remove{name=i,count=9999} end end" $B
-python -m fk game --file lab/stock.lua name=albatross rocket=12000 firearm-magazine=3500 railgun-ammo=600 steel-plate=50 iron-plate=1500 explosives=800 $B >> $TMP/alb.txt
+python -m fk game --file lab/stock.lua name=albatross rocket=10000 firearm-magazine=5000 railgun-ammo=600 steel-plate=50 iron-plate=1500 explosives=800 $B >> $TMP/alb.txt
 python -m fk game --file lua/route.lua name=albatross "nauvis:carbon>200" "fulgora:ice>110,carbon>200,thruster-fuel>10000" "aquilo:ice>110,thruster-fuel>15000" "solar-system-edge:quiet>60" $B >> $TMP/alb.txt 2>&1
+python -m fk paste out/albatross_full.fkp @0,0 on $(cat $TMP/ship) $B >> $TMP/alb.txt 2>&1
 python -m fk game --file lab/levels.lua explosives=8 $B >> $TMP/alb.txt
 bash lab/voyage.sh $1 > $TMP/voyage.txt 2>&1
