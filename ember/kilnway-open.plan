@@ -1035,16 +1035,19 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
     carry copper-plate 36 out @103,41
     carry copper-plate 36 out @103,43
     carry copper-plate 36 out @103,45
-    carry copper-plate 36 out @103,47
-    carry copper-plate 36 out @103,53
-    carry copper-plate 36 out @103,55
-    carry copper-plate 36 out @103,57
     carry copper-plate 36 out @108,35
     carry copper-plate 36 out @108,37
     carry copper-plate 36 out @108,39
     carry copper-plate 36 out @108,41
     carry copper-plate 36 out @108,43
     carry copper-plate 36 out @108,45
+  )
+  # The eight steel furnaces arrive separately. Wait for the actual machines.
+  on exportRidgeCopper repeat 120s when built extraCopperMill and finished @103,47 >= 32 and have copper-plate < 480 do (
+    carry copper-plate 36 out @103,47
+    carry copper-plate 36 out @103,53
+    carry copper-plate 36 out @103,55
+    carry copper-plate 36 out @103,57
     carry copper-plate 36 out @108,47
     carry copper-plate 36 out @108,53
     carry copper-plate 36 out @108,55
