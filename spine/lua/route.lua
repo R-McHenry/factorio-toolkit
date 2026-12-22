@@ -1,6 +1,7 @@
 -- A platform's timetable, as its schedule screen sets it: ARGS name=P then a stop each, PLANET or
 -- PLANET:ITEM>N,ITEM<N,...,quiet>SECONDS,loaded (the hub holds all it asks for; no = in them; all of them hold before it leaves). It repeats for ever.
--- home=ITEM<N: with fewer than that aboard it waits two minutes at most wherever it is, to unload, and goes straight to the first stop.
+-- home=ITEM<N: with fewer than that aboard it waits three minutes at most wherever it is, to unload, and goes straight to the first stop. N is two legs' worth: a
+-- far stop never waits for rounds, since nothing there makes any.
 local kv, p = ARGS.kv, nil
 for _, q in pairs(game.forces.player.platforms) do if q.name == kv.name then p = q end end
 local records, low = {}, nil
@@ -23,7 +24,7 @@ for _, w in ipairs(ARGS.words) do
       conds[#conds + 1] = {type = "inactivity", compare_type = "and", ticks = 60 * tonumber(n)}
     end
   end
-  if low and #records > 0 then conds[#conds + 1] = low("or") conds[#conds + 1] = {type = "time", compare_type = "and", ticks = 7200} end
+  if low and #records > 0 then conds[#conds + 1] = low("or") conds[#conds + 1] = {type = "time", compare_type = "and", ticks = 10800} end
   records[#records + 1] = {station = planet, wait_conditions = conds}
 end
 p.schedule = {current = tonumber(kv.at or 1), records = records}
