@@ -137,15 +137,9 @@ w 0 copper +power/p4 +power/p8
 w 0 copper +power/p6 +power/p11
 w 0 copper +power/p7 +power/p10
 w 0 copper +power/p9 +power/p13
-w 0 copper +power/p9 +power/p18
+w 0 copper +power/p9 +power/p14
 w 0 copper +power/p10 +power/p13
-w 0 copper +power/p14 +power/p15
-w 0 copper +power/p14 +stands/p163_154
-w 0 copper +power/p15 +power/p16
-w 0 copper +power/p16 +power/p17
-w 0 copper +power/p17 +stands/p139_154
-w 0 copper +power/p18 +stands/p139_161
-w 0 copper +stands/p139_154 +stands/p139_161
+w 0 copper +power/p14 +stands/p139_168
 w 0 copper +stands/p139_161 +stands/p139_168
 w 0 copper +stands/p139_168 +stands/p139_175
 w 0 copper +stands/p139_175 +stands/p139_182
@@ -165,19 +159,13 @@ e +power/p10 small-electric-pole 152,177 power=0
 e +power/p11 small-electric-pole 171,169 power=0
 e +power/p12 small-electric-pole 171,179 power=0
 e +power/p13 small-electric-pole 150,174 power=0
-e +power/p14 small-electric-pole 157,151 power=0
-e +power/p15 small-electric-pole 154,151 power=0
-e +power/p16 small-electric-pole 147,150 power=0
-e +power/p17 small-electric-pole 140,148 power=0
-e +power/p18 small-electric-pole 144,164 power=0
-e +stands/p139_154 small-electric-pole 139,154
+e +power/p14 small-electric-pole 143,166 power=0
 e +stands/p139_161 small-electric-pole 139,161
 e +stands/p139_168 small-electric-pole 139,168
 e +stands/p139_175 small-electric-pole 139,175
 e +stands/p139_182 small-electric-pole 139,182
 e +stands/p139_189 small-electric-pole 139,189
 e +stands/p139_196 small-electric-pole 139,196
-e +stands/p163_154 small-electric-pole 163,154
 e k1/m/m assembling-machine-2 149,170 recipe=copper-cable
 e k2/m/m assembling-machine-2 149,178 recipe=copper-cable
 e row/0/l/1 transport-belt 155,167 E

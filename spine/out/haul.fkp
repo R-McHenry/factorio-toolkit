@@ -1,0 +1,79 @@
+fkp 3 bank
+inst haul module origin 0,0 rot 0 box 30,14,49,43
+inst haul/h literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p41_40
+w 0 copper +power/p1 +stands/p26_20
+w 0 copper +stands/p21_13 +stands/p21_17
+w 0 copper +stands/p21_13 +stands/p26_9
+w 0 copper +stands/p21_17 +stands/p26_20
+w 0 copper +stands/p27_40 +stands/p34_40
+w 0 copper +stands/p34_40 +stands/p41_40
+w 0 copper +stands/p41_40 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p53_28
+w 0 copper +stands/p48_40 +stands/p54_40
+e +power/p0 medium-electric-pole 39,42 power=0
+e +power/p1 medium-electric-pole 28,17 power=0
+e +stands/p21_13 medium-electric-pole 21,13
+e +stands/p21_17 medium-electric-pole 21,17
+e +stands/p26_9 medium-electric-pole 26,9
+e +stands/p26_20 medium-electric-pole 26,20
+e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p34_40 medium-electric-pole 34,40
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p46_32 medium-electric-pole 46,32
+e +stands/p48_40 medium-electric-pole 48,40
+e +stands/p53_28 medium-electric-pole 53,28
+e +stands/p54_40 medium-electric-pole 54,40
+e haul/h/1 underground-belt 43,43 E ug=in
+e haul/h/2 underground-belt 47,43 E ug=out
+e haul/h/3 transport-belt 48,43 E
+e haul/h/4 transport-belt 49,43
+e haul/h/5 transport-belt 49,42
+e haul/h/6 transport-belt 49,41
+e haul/h/7 transport-belt 49,40
+e haul/h/8 underground-belt 49,39 ug=in
+e haul/h/9 underground-belt 49,34 ug=out
+e haul/h/10 transport-belt 49,33
+e haul/h/11 transport-belt 49,32
+e haul/h/12 transport-belt 49,31 W
+e haul/h/13 transport-belt 48,31 W
+e haul/h/14 transport-belt 47,31 W
+e haul/h/15 transport-belt 46,31 W
+e haul/h/16 transport-belt 45,31 W
+e haul/h/17 transport-belt 44,31 W
+e haul/h/18 transport-belt 43,31 W
+e haul/h/19 transport-belt 42,31 W
+e haul/h/20 transport-belt 41,31 W
+e haul/h/21 transport-belt 40,31 W
+e haul/h/22 transport-belt 39,31 W
+e haul/h/23 transport-belt 38,31 W
+e haul/h/24 transport-belt 37,31 W
+e haul/h/25 transport-belt 36,31 W
+e haul/h/26 transport-belt 35,31 W
+e haul/h/27 transport-belt 34,31 W
+e haul/h/28 transport-belt 33,31 W
+e haul/h/29 transport-belt 32,31
+e haul/h/30 transport-belt 32,30
+e haul/h/31 transport-belt 32,29
+e haul/h/32 transport-belt 32,28
+e haul/h/33 transport-belt 32,27
+e haul/h/34 transport-belt 32,26
+e haul/h/35 transport-belt 32,25
+e haul/h/36 transport-belt 32,24
+e haul/h/37 transport-belt 32,23
+e haul/h/38 transport-belt 32,22
+e haul/h/39 transport-belt 32,21
+e haul/h/40 transport-belt 32,20
+e haul/h/41 transport-belt 32,19
+e haul/h/42 transport-belt 32,18
+e haul/h/43 transport-belt 32,17
+e haul/h/44 transport-belt 32,16
+e haul/h/45 transport-belt 32,15
+e haul/h/46 transport-belt 32,14
+e haul/h/47 fast-inserter 31,14 E
+e haul/h/48 storage-chest 30,14
+e haul/h/49 fast-inserter 31,15 E
+e haul/h/50 storage-chest 30,15

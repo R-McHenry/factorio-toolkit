@@ -27,4 +27,7 @@ r1 = Reader @(96, 195)
 red = Onto<item=automation-science-pack, limit=120, hand=$hand> @(95, 195, rot 3)
 green = Onto<item=logistic-science-pack, limit=120, hand=$hand> @(95, 196, rot 3)
 wire c1 red: r1.count -> red.gate, green.gate
+r2 = Reader @(96, 208)
+blue = Onto<item=chemical-science-pack, limit=120, hand=$hand> @(98, 208, rot 1)      # off the spine's row of packs
+wire c2 red: r2.count -> blue.gate
 row = Stack<cell=LabCell, hand=$hand, n=$n, along=west_o> @(91, 175)

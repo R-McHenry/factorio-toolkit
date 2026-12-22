@@ -140,6 +140,8 @@ inst run/37 module origin 96,41 rot 0 box 0,0,0,0
 inst run/37/b literal origin 96,41 rot 0
 inst run/38 module origin 97,41 rot 0 box 0,0,0,0
 inst run/38/b literal origin 97,41 rot 0
+inst run/39 module origin 98,41 rot 0 box 0,0,0,0
+inst run/39/b literal origin 98,41 rot 0
 inst up stack origin 56,52 rot 3
 inst up/0 module origin 56,52 rot 3 box 0,0,0,0
 inst up/0/b literal origin 56,52 rot 3
@@ -213,6 +215,7 @@ net run/35/a
 net run/36/a
 net run/37/a
 net run/38/a
+net run/39/a
 net run/mate0.0
 net run/mate0.1
 net run/mate0.2
@@ -251,6 +254,7 @@ net run/mate0.34
 net run/mate0.35
 net run/mate0.36
 net run/mate0.37
+net run/mate0.38
 net up/0/a
 net up/1/a
 net up/2/a
@@ -273,14 +277,14 @@ net up/mate0.8
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
 w 0 copper +power/p0 +power/p3
-w 0 copper +power/p0 +power/p5
 w 0 copper +power/p1 +power/p4
 w 0 copper +power/p2 +power/p5
-w 0 copper +power/p2 +stands/p48_40
+w 0 copper +power/p5 +stands/p54_40
 w 0 copper +stands/p27_40 +stands/p34_40
 w 0 copper +stands/p34_40 +stands/p41_40
-w 0 copper +stands/p38_42 +stands/p41_40
+w 0 copper +stands/p39_42 +stands/p41_40
 w 0 copper +stands/p41_40 +stands/p48_40
 w 0 copper +stands/p46_32 +stands/p48_40
 w 0 copper +stands/p48_40 +stands/p54_40
@@ -294,13 +298,13 @@ w 0 copper +stands/p97_47 +stands/p97_54
 w 0 copper +stands/p97_54 +stands/p97_62
 e +power/p0 medium-electric-pole 47,52 power=0
 e +power/p1 medium-electric-pole 40,52 power=0
-e +power/p2 medium-electric-pole 48,43 power=0
-e +power/p3 medium-electric-pole 54,52 power=0
+e +power/p2 medium-electric-pole 54,52 power=0
+e +power/p3 medium-electric-pole 47,49 power=0
 e +power/p4 medium-electric-pole 33,52 power=0
-e +power/p5 medium-electric-pole 47,45 power=0
+e +power/p5 medium-electric-pole 54,49 power=0
 e +stands/p27_40 medium-electric-pole 27,40
 e +stands/p34_40 medium-electric-pole 34,40
-e +stands/p38_42 medium-electric-pole 38,42
+e +stands/p39_42 medium-electric-pole 39,42
 e +stands/p41_40 medium-electric-pole 41,40
 e +stands/p46_32 medium-electric-pole 46,32
 e +stands/p48_40 medium-electric-pole 48,40
@@ -415,6 +419,7 @@ e run/35/b/b transport-belt 94,41 E
 e run/36/b/b transport-belt 95,41 E
 e run/37/b/b transport-belt 96,41 E
 e run/38/b/b transport-belt 97,41 E
+e run/39/b/b transport-belt 98,41 E
 e up/0/b/b transport-belt 56,52
 e up/1/b/b transport-belt 56,51
 e up/2/b/b transport-belt 56,50

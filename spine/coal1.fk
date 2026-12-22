@@ -6,8 +6,8 @@ import Lane from "lanes.fk"
 r1 = Stack<cell=OreCell, item=coal, n=3> @(34, 47)
 r2 = Stack<cell=OreCell, item=coal, n=3> @(34, 54)
 up = Stack<cell=Lane, item=coal, n=10> @(56, 52, rot 3)
-run = Stack<cell=Lane, item=coal, n=39> @(59, 41)
-port coal: out coal @(97, 41, e)
+run = Stack<cell=Lane, item=coal, n=40> @(59, 41)
+port coal: out coal @(98, 41, e)
 net a: r1[-1].o, r2[-1].o -> up[0].i
 net b: up[-1].o -> run[0].i
 net c: run[-1].o -> coal

@@ -11,7 +11,7 @@ paste out/plant.fkp @0,0 ghosts
   when made stone-furnace >= 10
   decon 23,24,25,29
   paste out/starter_gear.fkp @0,0 ghosts
-  when made iron-gear-wheel >= 36
+  when made iron-gear-wheel >= 70
   decon 23,0,25,5
   lab: paste out/starter_lab.fkp @0,0 ghosts
   when made lab >= 1
@@ -34,8 +34,11 @@ paste out/plant.fkp @0,0 ghosts
   paste out/starter_belt.fkp @0,0 ghosts
   bank: paste out/bank2.fkp @0,0 ghosts
   copper: paste out/copper1a.fkp @0,0 ghosts
-  when built copper and built bank
-  decon 23,-11,24,-7                    # the ovens: the bank smelts now
+  when built copper
+  haul: paste out/haul.fkp @0,0 ghosts   # the plates on to the hubs by belt
+  when built haul
+  decon 40,44,42,45
+  decon 23,-11,24,-7                    # the ovens: their furnaces go on to the bank
   decon 25,-7,29,-6
   decon 24,-5,25,-1
   decon 19,-6,23,-5
@@ -59,6 +62,77 @@ paste out/plant.fkp @0,0 ghosts
   when built gc and built s1
   decon -4,-2,1,0                       # red science's chest goes to the mall
   mall: paste out/mall1.fkp @0,0 ghosts
+  when built mall and have stone-furnace >= 64
+  # the bank comes out; chain1 over it keeps the poles that stand among it
+  decon 3,37,50,45
+  decon 31,14,49,34
+  decon 30,14,30,15
+  decon 66,4,66,5
+  paste out/chain1.fkp @0,0 ghosts
+  paste out/depot1.fkp @0,0 ghosts
+  ( [ # the patches whole, by the mall's drills; then their roboport goes to the east ribs
+      far1: paste out/iron1.fkp @0,0 ghosts
+      far2: paste out/copper1.fkp @0,0 ghosts
+      paste out/coal1.fkp @0,0 ghosts
+      when built far1 and built far2
+      decon -32,50,-29,53
+      east: paste out/port1.fkp @0,0 ghosts
+    ]
+    [ # stone, brick and steel down the east side, then the mall's other half
+      paste out/stoneworks.fkp @0,0 ghosts
+      paste out/spine_b0.fkp @0,0 ghosts
+      b1: paste out/spine_b1.fkp @0,0 ghosts
+      when built b1 and built east
+      steel: paste out/steel.fkp @0,0 ghosts
+      whole: paste out/mall.fkp @0,0 ghosts
+    ]
+    [ # red and green science on the labs' loop
+      paste out/spine_a2.fkp @0,0 ghosts
+      paste out/spine_a3.fkp @0,0 ghosts
+      science: paste out/redgreen.fkp @0,0 ghosts
+      labs: paste out/labs.fkp @0,0 ghosts
+    ]
+  )
+  when built steel and built whole and built labs and built science
+  # the smelters' second half; each new head takes the place of its piece of the coal row
+  decon 82,41,92,41
+  fe2: paste out/fe2.fkp @0,0 ghosts
+  decon 70,41,80,41
+  fe3: paste out/fe3.fkp @0,0 ghosts
+  decon 124,41,134,41
+  cu2: paste out/cu2.fkp @0,0 ghosts
+  when built fe2 and built fe3 and built cu2
+  # the starter comes out; plant and chain1 over it keep the poles that stay
+  half: paste out/plant2.fkp @0,0 ghosts
+  when built half
+  request @-16,-14 requester-chest uranium-fuel-cell=90
+  decon 104,109,105,114
+  decon 99,109,99,114
+  decon -5,-2,2,0
+  decon -9,8,-4,12
+  decon -10,17,-2,26
+  decon 18,-13,30,12
+  decon 22,13,30,30
+  decon 18,20,21,30
+  decon 2,8,4,9
+  paste out/plant.fkp @0,0 ghosts
+  paste out/chain1.fkp @0,0 ghosts
+  paste out/depot.fkp @0,0 ghosts
+  at +4m                                 # the last loads out of its chests, then its roboport goes east
+  decon 6,6,9,9
+  south: paste out/port2.fkp @0,0 ghosts
+  when built south and research oil-gathering
+  wells: paste out/pipes.fkp @0,0 ghosts
+  oil: paste out/oil.fkp @0,0 ghosts
+  paste out/oil_basic.fkp @0,0 ghosts
+  when built oil
+  paste out/strip1.fkp @0,0 ghosts
+  paste out/spine_b2.fkp @0,0 ghosts
+  red: paste out/red.fkp @0,0 ghosts
+  when built red
+  paste out/strip2.fkp @0,0 ghosts
+  paste out/spine_b3.fkp @0,0 ghosts
+  blue: paste out/blue.fkp @0,0 ghosts
 ]
 [ game --file spider.lua go 38,62       # wood for poles: a stand of trees beside the coal patch
   at 7m
@@ -68,4 +142,6 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua go 38,46
 ]
 on keep repeat 1m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
-end 150m
+on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
+on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
+end 300m

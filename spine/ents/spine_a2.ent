@@ -6,7 +6,7 @@ transport-belt 103,164 S
 transport-belt 106,164 S
 transport-belt 107,164 S
 transport-belt 108,164 S
-transport-belt 109,164 S
+splitter 109,164 S input_priority=right output_priority=left
 transport-belt 112,164 S
 transport-belt 113,164 S
 transport-belt 100,165 S
@@ -17,8 +17,21 @@ transport-belt 106,165 S
 transport-belt 107,165 S
 transport-belt 108,165 S
 transport-belt 109,165 S
+transport-belt 110,165 E
+underground-belt 111,165 E ug=in
 transport-belt 112,165 S
 transport-belt 113,165 S
+underground-belt 114,165 E ug=out
+underground-belt 115,165 E ug=in
+underground-belt 120,165 E ug=out
+underground-belt 121,165 E ug=in
+underground-belt 126,165 E ug=out
+underground-belt 127,165 E ug=in
+underground-belt 132,165 E ug=out
+underground-belt 133,165 E ug=in
+underground-belt 138,165 E ug=out
+transport-belt 139,165 E
+transport-belt 140,165 E
 transport-belt 100,166 S
 transport-belt 101,166 S
 transport-belt 102,166 S
@@ -47,8 +60,7 @@ transport-belt 106,168 S
 transport-belt 107,168 S
 transport-belt 108,168 S
 transport-belt 109,168 S
-transport-belt 112,168 S
-transport-belt 113,168 S
+splitter 112,168 S input_priority=right output_priority=left
 transport-belt 100,169 S
 transport-belt 101,169 S
 transport-belt 102,169 S
@@ -58,7 +70,7 @@ transport-belt 107,169 S
 transport-belt 108,169 S
 transport-belt 109,169 S
 transport-belt 112,169 S
-transport-belt 113,169 S
+splitter 113,169 S input_priority=right output_priority=left
 transport-belt 100,170 S
 transport-belt 101,170 S
 transport-belt 102,170 S
@@ -69,6 +81,17 @@ transport-belt 108,170 S
 transport-belt 109,170 S
 transport-belt 112,170 S
 transport-belt 113,170 S
+transport-belt 114,170 E
+underground-belt 115,170 E ug=in
+underground-belt 120,170 E ug=out
+underground-belt 121,170 E ug=in
+underground-belt 126,170 E ug=out
+underground-belt 127,170 E ug=in
+underground-belt 132,170 E ug=out
+underground-belt 133,170 E ug=in
+underground-belt 138,170 E ug=out
+transport-belt 139,170 E
+transport-belt 140,170 E
 transport-belt 100,171 S
 transport-belt 101,171 S
 transport-belt 102,171 S

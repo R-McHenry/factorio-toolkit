@@ -59,7 +59,7 @@ e +power/p4 medium-electric-pole 26,9 power=0
 e +power/p5 medium-electric-pole 26,20 power=0
 e +power/p6 medium-electric-pole -5,12 power=0
 e +power/p7 medium-electric-pole 4,2 power=0
-e +power/p8 medium-electric-pole 22,-5 power=0
+e +power/p8 medium-electric-pole 18,-4 power=0
 e +power/p9 medium-electric-pole 0,15 power=0
 e +stands/p4_3 medium-electric-pole 4,3
 e +stands/p8_11 medium-electric-pole 8,11

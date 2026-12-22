@@ -1,121 +1,184 @@
 # written by make_spine.py: the spine's rows 164 to 187, steel to brick
 transport-belt 116,164 S
 transport-belt 119,164 S
+transport-belt 120,164 E
+underground-belt 121,164 E ug=in
 transport-belt 122,164 S
 transport-belt 125,164 S
+underground-belt 126,164 E ug=out
+underground-belt 127,164 E ug=in
 transport-belt 128,164 S
+underground-belt 132,164 E ug=out
+underground-belt 133,164 E ug=in
+transport-belt 137,164 S
+underground-belt 138,164 E ug=out
+transport-belt 139,164 E
+transport-belt 140,164 E
+transport-belt 141,164 E
+transport-belt 142,164 E
+transport-belt 143,164 E
+transport-belt 144,164 E
+transport-belt 145,164 E
+transport-belt 146,164 E
+transport-belt 147,164 E
+transport-belt 148,164 E
+transport-belt 149,164 E
+transport-belt 150,164 E
+transport-belt 151,164 E
+transport-belt 152,164 E
 transport-belt 116,165 S
 transport-belt 119,165 S
 transport-belt 122,165 S
 transport-belt 125,165 S
 transport-belt 128,165 S
+transport-belt 137,165 S
 transport-belt 116,166 S
 transport-belt 119,166 S
 transport-belt 122,166 S
 transport-belt 125,166 S
 transport-belt 128,166 S
+transport-belt 137,166 S
 transport-belt 116,167 S
 transport-belt 119,167 S
 transport-belt 122,167 S
 transport-belt 125,167 S
 transport-belt 128,167 S
+transport-belt 137,167 S
 transport-belt 116,168 S
 transport-belt 119,168 S
 transport-belt 122,168 S
 transport-belt 125,168 S
 transport-belt 128,168 S
+transport-belt 137,168 S
 transport-belt 116,169 S
 transport-belt 119,169 S
 transport-belt 122,169 S
 transport-belt 125,169 S
 transport-belt 128,169 S
+transport-belt 137,169 S
 transport-belt 116,170 S
 transport-belt 119,170 S
 transport-belt 122,170 S
 transport-belt 125,170 S
 transport-belt 128,170 S
-transport-belt 116,171 S
+transport-belt 137,170 S
+splitter 116,171 S input_priority=right output_priority=left
 transport-belt 119,171 S
 transport-belt 122,171 S
 transport-belt 125,171 S
 transport-belt 128,171 S
+transport-belt 137,171 S
 transport-belt 116,172 S
+transport-belt 117,172 E
+underground-belt 118,172 E ug=in
 transport-belt 119,172 S
 transport-belt 122,172 S
+underground-belt 123,172 E ug=out
+underground-belt 124,172 E ug=in
 transport-belt 125,172 S
 transport-belt 128,172 S
+underground-belt 129,172 E ug=out
+underground-belt 130,172 E ug=in
+underground-belt 135,172 E ug=out
+underground-belt 136,172 E ug=in
+transport-belt 137,172 S
+underground-belt 138,172 E ug=out
+transport-belt 139,172 E
+transport-belt 140,172 E
 transport-belt 116,173 S
 transport-belt 119,173 S
 transport-belt 122,173 S
 transport-belt 125,173 S
 transport-belt 128,173 S
+transport-belt 137,173 S
 transport-belt 116,174 S
 transport-belt 119,174 S
 transport-belt 122,174 S
 transport-belt 125,174 S
 transport-belt 128,174 S
+transport-belt 137,174 S
 transport-belt 116,175 S
 transport-belt 119,175 S
 transport-belt 122,175 S
 transport-belt 125,175 S
 transport-belt 128,175 S
+transport-belt 137,175 S
 transport-belt 116,176 S
 transport-belt 119,176 S
 transport-belt 122,176 S
 transport-belt 125,176 S
 transport-belt 128,176 S
+transport-belt 137,176 S
 transport-belt 116,177 S
 transport-belt 119,177 S
 transport-belt 122,177 S
 transport-belt 125,177 S
 transport-belt 128,177 S
+transport-belt 137,177 S
 transport-belt 116,178 S
 transport-belt 119,178 S
 transport-belt 122,178 S
 transport-belt 125,178 S
 transport-belt 128,178 S
+transport-belt 137,178 S
 transport-belt 116,179 S
 transport-belt 119,179 S
 transport-belt 122,179 S
 transport-belt 125,179 S
 transport-belt 128,179 S
+transport-belt 137,179 S
 transport-belt 116,180 S
 transport-belt 119,180 S
 transport-belt 122,180 S
 transport-belt 125,180 S
 transport-belt 128,180 S
+transport-belt 137,180 S
 transport-belt 116,181 S
 transport-belt 119,181 S
 transport-belt 122,181 S
 transport-belt 125,181 S
 transport-belt 128,181 S
+transport-belt 137,181 S
 transport-belt 116,182 S
 transport-belt 119,182 S
 transport-belt 122,182 S
 transport-belt 125,182 S
 transport-belt 128,182 S
+transport-belt 137,182 S
 transport-belt 116,183 S
 transport-belt 119,183 S
 transport-belt 122,183 S
 transport-belt 125,183 S
 transport-belt 128,183 S
+transport-belt 137,183 S
 transport-belt 116,184 S
 transport-belt 119,184 S
 transport-belt 122,184 S
 transport-belt 125,184 S
 transport-belt 128,184 S
+transport-belt 137,184 S
 transport-belt 116,185 S
 transport-belt 119,185 S
 transport-belt 122,185 S
 transport-belt 125,185 S
 transport-belt 128,185 S
+transport-belt 137,185 S
 transport-belt 116,186 S
 transport-belt 119,186 S
 transport-belt 122,186 S
 transport-belt 125,186 S
 transport-belt 128,186 S
+transport-belt 131,186 S
+transport-belt 132,186 W
+underground-belt 133,186 W ug=out
+transport-belt 137,186 S
+underground-belt 138,186 W ug=in
+transport-belt 139,186 W
+transport-belt 140,186 W
 transport-belt 116,187 S
 transport-belt 119,187 S
 transport-belt 122,187 S
 transport-belt 125,187 S
 transport-belt 128,187 S
+transport-belt 131,187 S
+transport-belt 137,187 S

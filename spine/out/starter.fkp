@@ -119,7 +119,7 @@ e +power/p4 medium-electric-pole 26,9 power=0
 e +power/p5 medium-electric-pole 26,20 power=0
 e +power/p6 medium-electric-pole -5,12 power=0
 e +power/p7 medium-electric-pole 4,2 power=0
-e +power/p8 medium-electric-pole 22,-5 power=0
+e +power/p8 medium-electric-pole 18,-4 power=0
 e +power/p9 medium-electric-pole 0,15 power=0
 e +stands/p4_3 medium-electric-pole 4,3
 e +stands/p8_11 medium-electric-pole 8,11
@@ -150,7 +150,7 @@ e drill/h/out fast-inserter 19,23 E connect_to_logistic_network=true logistic_co
 e drill/m/m/m assembling-machine-1 21,23 S recipe=electric-mining-drill
 e gear/c/m/m passive-provider-chest 24,0 W
 e gear/h/feed fast-inserter 24,5 S
-e gear/h/out fast-inserter 24,1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear/h/out fast-inserter 24,1 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e gear/m/m/m assembling-machine-1 24,3 W recipe=iron-gear-wheel
 e hand/c/m/m passive-provider-chest 24,17 W
 e hand/h/feed fast-inserter 24,22 S
@@ -159,7 +159,7 @@ e hand/m/m/m assembling-machine-1 24,20 W recipe=inserter
 e joints/h/req requester-chest -9,24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e kiln/c/m/m passive-provider-chest 24,29 E
 e kiln/h/feed inserter 24,24
-e kiln/h/out inserter 24,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e kiln/h/out inserter 24,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"stone-furnace","type":"item"}}'
 e kiln/m/m/m assembling-machine-1 24,26 E recipe=stone-furnace
 e l1/h/feed inserter -8,10 W
 e l1/m/m/m lab -6,10
@@ -181,7 +181,7 @@ e split/m/m/m assembling-machine-1 -6,24 recipe=splitter
 e tools/h/req requester-chest 24,23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"stone","quality":"normal"},{"comparator":"=","count":20,"index":5,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e twig/c/m/m storage-chest 24,-12 W
 e twig/h/feed inserter 24,-7 S
-e twig/h/out inserter 24,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"small-electric-pole","type":"item"}}'
+e twig/h/out inserter 24,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"small-electric-pole","type":"item"}}'
 e twig/m/m/m assembling-machine-1 24,-9 W recipe=small-electric-pole
 e under/c/m/m active-provider-chest -9,18 W
 e under/h/feed inserter -9,23 S

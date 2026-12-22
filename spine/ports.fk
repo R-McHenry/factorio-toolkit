@@ -1,0 +1,6 @@
+# Roboports freed by the finished patches, stood again for the east ribs, each within 50 of the last.
+module Port<n> box (135, 148) (190, 183) {
+  p = Literal<file="ents/port$n.ent"> @(0, 0)
+}
+east1 = Port<n=1> @(0, 0)
+east2 = Port<n=2> @(0, 0)

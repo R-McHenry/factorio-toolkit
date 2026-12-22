@@ -81,12 +81,12 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=()):
+             quiet=False, options=None, targets=None, gone=(), before=None):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted."""
     force(research=research)
-    before = ["kit"] + (order()[:order().index(name)] if name in order() else order())
+    before = ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
     stands = Stands([b for b in before if b not in gone])
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]

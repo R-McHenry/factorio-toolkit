@@ -1,0 +1,19 @@
+fkp 3 ports
+inst east2 module origin 0,0 rot 0 box 135,148,190,183
+inst east2/p literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p171_169
+w 0 copper +stands/p168_169 +stands/p169_173
+w 0 copper +stands/p168_169 +stands/p171_169
+w 0 copper +stands/p168_179 +stands/p169_173
+w 0 copper +stands/p168_179 +stands/p171_179
+e +power/p0 small-electric-pole 180,177 power=0
+e +power/p1 small-electric-pole 178,170 power=0
+e +stands/p168_169 small-electric-pole 168,169
+e +stands/p168_179 small-electric-pole 168,179
+e +stands/p169_173 small-electric-pole 169,173
+e +stands/p171_169 small-electric-pole 171,169
+e +stands/p171_179 small-electric-pole 171,179
+e east2/p/1 roboport 184,181

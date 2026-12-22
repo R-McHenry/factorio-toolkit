@@ -9,12 +9,12 @@ from base import *
 
 GROUPS = {                       # name: (first column, belts, first row of each belt)
     "iron": (100, 4, [107, 105, 103, 98]), "copper": (106, 4, [98, 100, 102, 104]), "circuit": (112, 2, [128, 128]),
-    "plastic": (116, 1, [160]),  # plastic | sulfur, a lane each
+    "plastic": (116, 1, [160]), "sulfur": (137, 1, [159]), "red": (131, 1, [186]),
     "steel": (119, 1, [155]), "coal": (122, 1, [101]), "stone": (125, 1, [102]), "brick": (128, 1, [103]),
     "fe1": (103, 1, [])}         # the iron belt right under the first column, for the steel column
 STRIP = {94, 95, 96, 97}         # the service strip
-SPARE = {131, 134, 137}          # lanes still to come, from row 108 on
-FAR = {157, 160}                 # rows that run on to x 152, past the steel column
+SPARE = {131, 134, 137}          # kept free for lanes that start further down (134 blue circuits), from row 108 on
+FAR = {157, 158, 159, 160, 164}                 # rows that run on to x 152, past the steel column
 WEST, EAST = 93, 140             # where a rib's line starts or ends
 SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211)]   # the first section holds the manifold under the smelters
 HEAD = {                         # the smelter columns' outlets and the east strip, each to its lane
@@ -23,12 +23,15 @@ HEAD = {                         # the smelter columns' outlets and the east str
     "coal": [[(136, 98), (136, 101), (122, 101)]],
     "stone": [[(137, 98), (137, 102), (125, 102)]], "brick": [[(138, 98), (138, 103), (128, 103)]]}
 TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),                        # circuits
-        ("fe1", 106, "E"), ("coal", 108, "E"), ("coal", 157, "E"),                              # steel, oil
+        ("fe1", 106, "E"), ("coal", 108, "E"), ("coal", 157, "E"), ("iron", 158, "E"), ("steel", 164, "E"),   # steel, oil
         ("iron", 150, "W"), ("circuit", 151, "W"), ("brick", 153, "W"), ("copper", 161, "W"),
         ("steel", 162, "W"), ("stone", 163, "W"),                                              # mall
-        ("copper", 188, "W"), ("iron", 203, "W"), ("circuit", 204, "W")]                       # red and green
-LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("plastic", 160, "E")]
-LATER = {"plastic", "steel", "coal", "stone", "brick", "fe1"}   # pasted with the east side, after the mall
+        ("copper", 188, "W"), ("iron", 203, "W"), ("circuit", 204, "W"),                       # red and green
+        ("copper", 165, "E"), ("circuit", 170, "E"), ("plastic", 172, "E"),                     # red circuits
+        ("iron", 194, "E"), ("steel", 199, "E"), ("red", 201, "E"), ("sulfur", 206, "E")]       # blue science
+LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E")]
+PACKS = [208]                    # rows of packs from an east rib to column 99, where a hand puts them on the labs' loop
+LATER = {"plastic", "sulfur", "red", "packs", "steel", "coal", "stone", "brick", "fe1"}   # pasted with the east side, after the mall
 
 D = {(0, 1): "S", (0, -1): "N", (1, 0): "E", (-1, 0): "W"}
 E = {}                           # cell -> (kind, dir, extra words, group)
@@ -128,6 +131,9 @@ for t in TAPS:
 for l in LOADS:
     now = l[0]
     load(*l)
+now = "packs"
+for row in PACKS:
+    cross(EAST, row, 99)
 
 NAME = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 for i, (y0, y1) in enumerate(SLOTS):

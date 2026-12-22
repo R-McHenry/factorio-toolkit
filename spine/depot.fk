@@ -1,0 +1,6 @@
+# The network's store: a row of storage chests between the circuits and the mall, for what is taken out.
+module Row<n> box (60, 139) (75, 139) {
+  c = Literal<file="ents/depot$n.ent"> @(0, 0)
+}
+one = Row<n=1> @(0, 0)
+two = Row<n=2> @(0, 0)

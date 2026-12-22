@@ -1,0 +1,19 @@
+fkp 3 depot
+inst one module origin 0,0 rot 0 box 60,139,75,139
+inst one/c literal origin 0,0 rot 0
+inst two module origin 0,0 rot 0 box 60,139,75,139
+inst two/c literal origin 0,0 rot 0
+e one/c/1 storage-chest 60,139
+e one/c/2 storage-chest 61,139
+e one/c/3 storage-chest 62,139
+e two/c/1 storage-chest 63,139
+e two/c/2 storage-chest 64,139
+e two/c/3 storage-chest 65,139
+e two/c/4 storage-chest 66,139
+e two/c/5 storage-chest 67,139
+e two/c/6 storage-chest 68,139
+e two/c/7 storage-chest 69,139
+e two/c/8 storage-chest 70,139
+e two/c/9 storage-chest 71,139
+e two/c/10 storage-chest 72,139
+e two/c/11 storage-chest 73,139

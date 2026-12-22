@@ -1,5 +1,5 @@
 from base import *
-END, READS = 211, [195]                  # the strip's south end; the rows of the counting tiles
+END, READS = 211, [195, 208]                 # the strip's south end; the rows of the counting tiles
 ENDS = [195]                             # rows where a science rib's belt ends beside the strip
 N = 6                                    # lab columns, four labs each
 TOP = 175

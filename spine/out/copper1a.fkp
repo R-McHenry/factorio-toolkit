@@ -233,9 +233,10 @@ w 0 copper +stands/p21_13 +stands/p21_17
 w 0 copper +stands/p21_17 +stands/p26_20
 w 0 copper +stands/p22_25 +stands/p22_33
 w 0 copper +stands/p22_25 +stands/p26_20
+w 0 copper +stands/p26_20 +stands/p28_17
 w 0 copper +stands/p27_40 +stands/p34_40
 w 0 copper +stands/p34_40 +stands/p41_40
-w 0 copper +stands/p38_42 +stands/p41_40
+w 0 copper +stands/p39_42 +stands/p41_40
 w 0 copper +stands/p41_40 +stands/p48_40
 w 0 copper +stands/p46_32 +stands/p48_40
 w 0 copper +stands/p46_32 +stands/p53_28
@@ -268,8 +269,9 @@ e +stands/p22_25 medium-electric-pole 22,25
 e +stands/p22_33 medium-electric-pole 22,33
 e +stands/p26_20 medium-electric-pole 26,20
 e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p28_17 medium-electric-pole 28,17
 e +stands/p34_40 medium-electric-pole 34,40
-e +stands/p38_42 medium-electric-pole 38,42
+e +stands/p39_42 medium-electric-pole 39,42
 e +stands/p41_40 medium-electric-pole 41,40
 e +stands/p46_32 medium-electric-pole 46,32
 e +stands/p48_40 medium-electric-pole 48,40

@@ -1,4 +1,6 @@
 fkp 3 bank
+inst end module origin 0,0 rot 0 box 40,44,42,45
+inst end/h literal origin 0,0 rot 0
 inst p1 module origin 38,36 rot 0 box 0,1,6,6
 inst p1/a module origin 39,39 rot 0 box -1,-1,0,0
 inst p1/a/m literal origin 39,39 rot 0
@@ -17,7 +19,7 @@ inst p3/a/m literal origin 25,39 rot 0
 inst p3/b module origin 30,39 rot 0 box -1,-1,0,0
 inst p3/b/m literal origin 30,39 rot 0
 inst p3/h literal origin 24,36 rot 0
-inst row module origin 0,0 rot 0 box 3,41,46,45
+inst row module origin 0,0 rot 0 box 3,41,46,44
 inst row/h literal origin 0,0 rot 0
 cover power
 cover stands
@@ -32,7 +34,7 @@ w 0 copper +stands/p34_40 +stands/p41_40
 w 0 copper +stands/p41_40 +stands/p48_40
 w 0 copper +stands/p46_32 +stands/p48_40
 w 0 copper +stands/p48_40 +stands/p54_40
-e +power/p0 medium-electric-pole 38,42 power=0
+e +power/p0 medium-electric-pole 39,42 power=0
 e +stands/p6_40 medium-electric-pole 6,40
 e +stands/p13_40 medium-electric-pole 13,40
 e +stands/p20_40 medium-electric-pole 20,40
@@ -44,6 +46,12 @@ e +stands/p46_32 medium-electric-pole 46,32
 e +stands/p48_40 medium-electric-pole 48,40
 e +stands/p54_40 medium-electric-pole 54,40
 e +stands/p-2_40 medium-electric-pole -2,40
+e end/h/1 fast-inserter 40,44
+e end/h/2 storage-chest 40,45
+e end/h/3 fast-inserter 41,44
+e end/h/4 storage-chest 41,45
+e end/h/5 fast-inserter 42,44
+e end/h/6 storage-chest 42,45
 e p1/a/m/m stone-furnace 39,39 recipe=iron-plate fuel=coal
 e p1/b/m/m stone-furnace 44,39 recipe=iron-plate fuel=coal
 e p1/h/7 underground-belt 41,39 S ug=in
@@ -153,10 +161,5 @@ e row/h/77 transport-belt 38,43 E
 e row/h/78 transport-belt 39,43 E
 e row/h/79 transport-belt 40,43 E
 e row/h/80 transport-belt 41,43 E
-e row/h/81 fast-inserter 42,43 W
-e row/h/82 fast-inserter 41,44
-e row/h/83 fast-inserter 40,44
-e row/h/84 storage-chest 43,43
-e row/h/85 storage-chest 41,45
-e row/h/86 storage-chest 40,45
+e row/h/81 transport-belt 42,43 E
 e row/h/drill electric-mining-drill 45,43 resource=coal

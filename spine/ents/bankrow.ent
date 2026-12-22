@@ -1,4 +1,4 @@
-# the coal belt off its own drill (row 41, west), the plate row (43, east) and the hands at its end
+# the coal belt off its own drill (row 41, west) and the plate row (43, east)
 drill: electric-mining-drill 45,43 N resource=coal
 transport-belt 45,41 W
 transport-belt 44,41 W
@@ -79,9 +79,4 @@ transport-belt 38,43 E
 transport-belt 39,43 E
 transport-belt 40,43 E
 transport-belt 41,43 E
-fast-inserter 42,43 W
-fast-inserter 41,44 N
-fast-inserter 40,44 N
-storage-chest 43,43
-storage-chest 41,45
-storage-chest 40,45
+transport-belt 42,43 E

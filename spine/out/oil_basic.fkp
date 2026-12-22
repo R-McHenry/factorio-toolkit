@@ -1,0 +1,13 @@
+fkp 3 oil
+inst r1 module origin 164,112 rot 2 box -2,-2,2,2
+inst r1/m literal origin 164,112 rot 2
+inst r2 module origin 172,112 rot 2 box -2,-2,2,2
+inst r2/m literal origin 172,112 rot 2
+inst r3 module origin 180,112 rot 2 box -2,-2,2,2
+inst r3/m literal origin 180,112 rot 2
+inst r4 module origin 188,112 rot 2 box -2,-2,2,2
+inst r4/m literal origin 188,112 rot 2
+e r1/m/m oil-refinery 164,112 S recipe=basic-oil-processing
+e r2/m/m oil-refinery 172,112 S recipe=basic-oil-processing
+e r3/m/m oil-refinery 180,112 S recipe=basic-oil-processing
+e r4/m/m oil-refinery 188,112 S recipe=basic-oil-processing

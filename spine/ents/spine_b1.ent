@@ -111,6 +111,22 @@ transport-belt 119,159 S
 transport-belt 122,159 S
 transport-belt 125,159 S
 transport-belt 128,159 S
+transport-belt 137,159 S
+transport-belt 138,159 W
+transport-belt 139,159 W
+transport-belt 140,159 W
+transport-belt 141,159 W
+transport-belt 142,159 W
+transport-belt 143,159 W
+transport-belt 144,159 W
+transport-belt 145,159 W
+transport-belt 146,159 W
+transport-belt 147,159 W
+transport-belt 148,159 W
+transport-belt 149,159 W
+transport-belt 150,159 W
+transport-belt 151,159 W
+transport-belt 152,159 W
 transport-belt 116,160 S
 transport-belt 117,160 W
 underground-belt 118,160 W ug=out
@@ -124,6 +140,7 @@ underground-belt 127,160 W ug=out
 transport-belt 128,160 S
 underground-belt 132,160 W ug=in
 underground-belt 133,160 W ug=out
+transport-belt 137,160 S
 underground-belt 138,160 W ug=in
 transport-belt 139,160 W
 transport-belt 140,160 W
@@ -144,6 +161,7 @@ splitter 118,161 S input_priority=left output_priority=right
 transport-belt 122,161 S
 transport-belt 125,161 S
 transport-belt 128,161 S
+transport-belt 137,161 S
 underground-belt 93,162 W ug=out
 underground-belt 98,162 W ug=in
 underground-belt 99,162 W ug=out
@@ -160,6 +178,7 @@ transport-belt 119,162 S
 transport-belt 122,162 S
 splitter 124,162 S input_priority=left output_priority=right
 transport-belt 128,162 S
+transport-belt 137,162 S
 underground-belt 93,163 W ug=out
 underground-belt 98,163 W ug=in
 underground-belt 99,163 W ug=out
@@ -172,9 +191,10 @@ underground-belt 115,163 W ug=out
 transport-belt 116,163 S
 underground-belt 117,163 W ug=in
 underground-belt 118,163 W ug=out
-transport-belt 119,163 S
+splitter 119,163 S input_priority=right output_priority=left
 transport-belt 122,163 S
 underground-belt 123,163 W ug=in
 transport-belt 124,163 W
 transport-belt 125,163 S
 transport-belt 128,163 S
+transport-belt 137,163 S

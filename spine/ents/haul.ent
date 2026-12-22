@@ -1,0 +1,51 @@
+# the plates from the bank to two chests between the hubs, under its coal drill and the ore lines
+underground-belt 43,43 E ug=in
+underground-belt 47,43 E ug=out
+transport-belt 48,43 E
+transport-belt 49,43 N
+transport-belt 49,42 N
+transport-belt 49,41 N
+transport-belt 49,40 N
+underground-belt 49,39 N ug=in
+underground-belt 49,34 N ug=out
+transport-belt 49,33 N
+transport-belt 49,32 N
+transport-belt 49,31 W
+transport-belt 48,31 W
+transport-belt 47,31 W
+transport-belt 46,31 W
+transport-belt 45,31 W
+transport-belt 44,31 W
+transport-belt 43,31 W
+transport-belt 42,31 W
+transport-belt 41,31 W
+transport-belt 40,31 W
+transport-belt 39,31 W
+transport-belt 38,31 W
+transport-belt 37,31 W
+transport-belt 36,31 W
+transport-belt 35,31 W
+transport-belt 34,31 W
+transport-belt 33,31 W
+transport-belt 32,31 N
+transport-belt 32,30 N
+transport-belt 32,29 N
+transport-belt 32,28 N
+transport-belt 32,27 N
+transport-belt 32,26 N
+transport-belt 32,25 N
+transport-belt 32,24 N
+transport-belt 32,23 N
+transport-belt 32,22 N
+transport-belt 32,21 N
+transport-belt 32,20 N
+transport-belt 32,19 N
+transport-belt 32,18 N
+transport-belt 32,17 N
+transport-belt 32,16 N
+transport-belt 32,15 N
+transport-belt 32,14 N
+fast-inserter 31,14 E
+storage-chest 30,14
+fast-inserter 31,15 E
+storage-chest 30,15
