@@ -10,7 +10,7 @@ from functools import lru_cache
 from collections import Counter
 import json,re
 from fk.api import read_layout,read_reading
-from kw_window import record
+from kw_window import record,structures
 from kw_districts import ZONES,furnace_readings,ordered_sites
 
 @lru_cache(None)
@@ -100,7 +100,7 @@ def check(stem,site,report=True,end=None):
     if not report:return approved,confirmed,last['tick']
     print(f"\n{stem} at {last['tick']/3600:g} min   {len(site)} new sites")
     print('  New sites submitted / accepted / confirmed by this time',len(sent & site.keys()),len(approved),len(confirmed))
-    print('  Net buildings',sum(last['stands'].values())-sum(first['stands'].values()),
+    print('  Net buildings',structures(last)-structures(first),
           '  Outstanding ghosts',sum(last['ghosts'].values()),'  Paste/wire findings',dict(issues))
     if failures:
         print('  Other rejected actions',sum(failures.values()))

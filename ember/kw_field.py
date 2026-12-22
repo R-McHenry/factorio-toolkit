@@ -9,22 +9,27 @@ from fk.game import read as gread
 from fk.planner import checkpoints as cp,record
 from fk.cli import main
 
-def compatible(leaves,snapshot,tick):
+def compatible(leaves,snapshot,tick,plan=None):
     """Reject additions that should already have started before this tick.
 
-    Kilnway has one enclosing parallel block with sequential tracks. FK
-    checks already-started statements. A new track or a new tail on a
-    finished sequence also needs checking since the old file had no such
-    statement to hash.
+    FK checks already-started statements. An appended sequence tail
+    cannot have acted if its original predecessor is still pending. A
+    new parallel track has no such guarantee, regardless of nesting.
     """
     states={tuple(e['place']):e for e in snapshot}
     for place in leaves:
         if place in states:
             continue
-        if len(place)!=3 or not place[-1]:
+        if not place or not place[-1] or plan is None:
             return False
-        prior=states.get(place[:-1]+(place[-1]-1,))
-        if prior is not None and prior['done'] is not None and prior['done']<tick:
+        parent=place[:-1]
+        block,_=cp.item_at(plan,parent)
+        if getattr(block,'kind',None)!='seq':
+            return False
+        # For several new siblings, look back to the last original one.
+        prior=next((states[parent+(i,)] for i in range(place[-1]-1,-1,-1)
+                    if parent+(i,) in states),None)
+        if prior is None or prior['done'] is not None:
             return False
     return True
 
@@ -50,7 +55,7 @@ def recent(plan,folder,*,base_dir='.'):
             with path.open(encoding='utf8') as f:data=json.load(f)
         except (OSError,ValueError):
             continue
-        if not compatible(leaves,data['snapshot'],tick):continue
+        if not compatible(leaves,data['snapshot'],tick,plan):continue
         entries=[(tuple(e['place']),e['started'] is not None,e['done'] is not None)
                  for e in data['snapshot']]
         if cp._key(plan,entries,base_dir)!=data['key']:continue

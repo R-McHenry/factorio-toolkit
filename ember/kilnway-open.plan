@@ -984,6 +984,41 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
 [
   when research processing-unit
   research modules speed-module productivity-module low-density-structure logistics-2
+  # The eastern copper furnaces can feed the original circuit banks
+  # through the logistics network while the full processor line fills.
+  on exportCopper repeat 120s when done plantAdvanced and have copper-plate < 480 do (
+    carry copper-plate 36 out @103,35
+    carry copper-plate 36 out @103,37
+    carry copper-plate 36 out @103,39
+    carry copper-plate 36 out @103,41
+    carry copper-plate 36 out @103,43
+    carry copper-plate 36 out @103,45
+    carry copper-plate 36 out @103,47
+    carry copper-plate 36 out @103,53
+    carry copper-plate 36 out @103,55
+    carry copper-plate 36 out @103,57
+    carry copper-plate 36 out @108,35
+    carry copper-plate 36 out @108,37
+    carry copper-plate 36 out @108,39
+    carry copper-plate 36 out @108,41
+    carry copper-plate 36 out @108,43
+    carry copper-plate 36 out @108,45
+    carry copper-plate 36 out @108,47
+    carry copper-plate 36 out @108,53
+    carry copper-plate 36 out @108,55
+    carry copper-plate 36 out @108,57
+  )
+  on windCopper repeat 90s when have advanced-circuit < 200 and flow advanced-circuit < 1/s and have copper-plate >= 192 do (
+    carry copper-plate 48 in @20,-25 --slot 0
+    carry copper-plate 48 in @32,-25 --slot 0
+    carry copper-plate 48 in @43,-25 --slot 0
+    carry copper-plate 48 in @54,-25 --slot 0
+  )
+  on exportSteel repeat 90s when ghosts roboport >= 2 and have steel-plate >= 140 do (
+    carry steel-plate 45 in @0,2 --slot 0
+    carry steel-plate 45 in @-56,66 --slot 0
+  )
+  on exportPorts repeat 45s when ghosts roboport >= 1 and finished @0,2 >= 1 and have roboport < 2 do carry roboport 2 out @0,2
 ]
 [
   when research advanced-material-processing-2

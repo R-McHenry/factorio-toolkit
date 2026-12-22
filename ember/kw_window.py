@@ -30,9 +30,16 @@ def record(stem,ext):
     return path
 
 
+def structures(row):
+    """Count fixed Nauvis structures on the same basis as a paused field survey."""
+    return sum(n for name,n in row['stands'].items()
+               if name not in ('construction-robot','logistic-robot','item-request-proxy','spidertron')
+               and not name.startswith('spidertron-leg-'))
+
+
 def read(stem):
     rows={}
-    patrol=None
+    patrols={}
     with record(stem,'.jsonl').open(encoding='utf8') as f:
         for line in f:
             if 'kw_patrol.lua' in line and 'patrol' in line:
@@ -40,11 +47,19 @@ def read(stem):
                 for reply in (action.get('changed') or {}).get('lines',[]):
                     if '"patrol"' in reply:
                         patrol=json.loads(reply)
+                        patrols[patrol['at']]=patrol
             if '"interval"' not in line:continue
             r=json.loads(line)
             if r.get('row')=='interval':
-                if patrol:r['patrol']=patrol
                 rows[r['tick']]=r
+    # A reused prefix stores actions before the interval readings. Associate
+    # patrols by game tick so no reading inherits a future combat report.
+    if patrols:
+        times=sorted(patrols,reverse=True)
+        patrol=None
+        for t in sorted(rows):
+            while times and times[-1]<=t:patrol=patrols[times.pop()]
+            if patrol is not None:rows[t]['patrol']=patrol
     if not rows:raise ValueError('No interval readings in '+stem)
     return rows
 

@@ -124,6 +124,17 @@ def events(stem,markers,through=None):
     from collections import deque
     saved={}
     if prior:saved[max(prior)]=(prefix,None)
+    # The extra copper deliveries start with the processor order. FK reused
+    # the first four hours, including three surveyed points in this run.
+    if stem=='kw_copperlink300':
+        base='kw_reach300'
+        end=min(through or 864000,864000)
+        ref=read(base)
+        shared=read(stem)
+        assert all(shared.get(t)==v for t,v in ref.items() if t<=end)
+        for m in (180,210,240):
+            if m*3600<=end and record(base,suffix(m)).exists():
+                saved[m*3600]=(base,m)
     for path in record(stem,'.jsonl').parent.glob(stem+'.at-*.json'):
         match=re.fullmatch(re.escape(stem)+r'\.at-(\d+)\.json',path.name)
         if not match:continue
