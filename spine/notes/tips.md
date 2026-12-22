@@ -105,3 +105,13 @@
 - What travels a ring arrives at its count per lap, whatever the makers could take. The far ship's fuel stood at the end of a 55 second lap with
   16 carbon under way, an eighth of what it burnt; it stopped half way out, and a ship that stops out there is lost.
 - When a bench takes an hour, make it resume: a save at its start and the plan's own checkpoints turn a change in the middle into minutes.
+- Reach is a list too. Six ports covered everything pasted but one strip of the bus, and through that strip ran the blue packs and the military rib's
+  feed; the seventh port needed blue packs. The base stood still for an hour looking complete, and the nests came first. `lab/reach.py` reads
+  the plan and names what of each paste no port reaches when it is pasted.
+- Nests spread. The ground cleared in the survey had a new nest on it four hours later, half as far away. Look for them again
+  (`lab/foes.lua`) before each tour, and put mines on the near side of the base as soon as there are any.
+- A ship's hold is its freight and its own stores together. The freighter kept 28 slots of ice, ore, plates and rounds for itself, so a trip of
+  39 slots never loaded in a hub of 59, and "all requests satisfied" waits for ever. Two cargo bays cost less than any sorting.
+- What a trip leaves over stays aboard and takes the next trip's room, unless the pad goes on asking for it.
+- Speed is a weapon's worst enemy out there. The same ship with the same rounds meets half as many huge asteroids at a time at half the speed.
+- On a platform the floor is the grid: nothing there needs a power pole, only wires do.
