@@ -9,22 +9,22 @@ inst fo module origin -5,-3 rot 1 box 0,0,0,0
 inst fo/l literal origin -5,-3 rot 1
 inst fuel module origin 6,2 rot 0 box -1,-1,1,1
 inst fuel/m literal origin 6,2 rot 0
-inst fw1 module origin -5,2 rot 1 box 0,0,0,0
-inst fw1/l literal origin -5,2 rot 1
+inst fw1 module origin -5,0 rot 1 box 0,0,0,0
+inst fw1/l literal origin -5,0 rot 1
 inst fw2 module origin 4,-3 rot 3 box 0,0,0,0
 inst fw2/l literal origin 4,-3 rot 3
 inst ice module origin 3,0 rot 0 box -1,-8,0,-5
 inst ice/l literal origin 3,0 rot 0
 inst metal module origin -3,0 rot 0 box -1,-8,0,-5
 inst metal/l literal origin -3,0 rot 0
-inst oxid module origin -7,-3 rot 2 box -1,-1,1,1
-inst oxid/m literal origin -7,-3 rot 2
+inst oxid module origin -7,-4 rot 2 box -1,-1,1,1
+inst oxid/m literal origin -7,-4 rot 2
 inst t1 module origin -4,24 rot 0 box -2,-2,1,2
 inst t1/l literal origin -4,24 rot 0
 inst t2 module origin 4,24 rot 0 box -2,-2,1,2
 inst t2/l literal origin 4,24 rot 0
-inst w1 module origin -7,1 rot 2 box -1,-1,1,1
-inst w1/m literal origin -7,1 rot 2
+inst w1 module origin -7,0 rot 2 box -1,-1,1,1
+inst w1/m literal origin -7,0 rot 2
 inst w2 module origin 6,-3 rot 0 box -1,-1,1,1
 inst w2/m literal origin 6,-3 rot 0
 net fu
@@ -103,9 +103,9 @@ e bow/l/41 gun-turret 7,-13
 e bow/l/42 inserter 7,-12 S
 e bow/l/43 gun-turret 10,-13
 e bow/l/44 inserter 10,-12 S
-e bow/l/45 gun-turret -8,-6
+e bow/l/45 gun-turret -8,-7
 e bow/l/46 long-handed-inserter -8,-9
-e bow/l/47 gun-turret -6,-6
+e bow/l/47 gun-turret -6,-7
 e bow/l/48 long-handed-inserter -6,-9
 e bow/l/49 gun-turret 6,-6
 e bow/l/50 long-handed-inserter 6,-9
@@ -215,8 +215,8 @@ e bow/l/155 inserter 10,22
 e bow/l/156 gun-turret -10,24
 e bow/l/157 inserter -10,22
 e bow/l/159 inserter -3,4 S
-e bow/l/167 cargo-bay -6,5
-e bow/l/168 cargo-bay -6,9
+e bow/l/167 cargo-bay -6,4
+e bow/l/168 cargo-bay -6,8
 e bow/l/169 solar-panel -9,12
 e bow/l/170 solar-panel -6,12
 e bow/l/171 solar-panel -3,12
@@ -238,7 +238,7 @@ e bow/l/186 solar-panel 8,18
 e bow/l/187 substation 0,15
 e bow/l/189 medium-electric-pole 1,-5
 e bow/l/190 medium-electric-pole 4,1
-e bow/l/191 medium-electric-pole -5,0
+e bow/l/191 medium-electric-pole -5,1
 e bow/l/192 medium-electric-pole 1,4
 e bow/l/193 medium-electric-pole 1,8
 e bow/l/194 medium-electric-pole -7,-12
@@ -273,7 +273,7 @@ e coal/l/in inserter -1,-5 S circuit_condition='{"comparator":"<","constant":100
 e ff/l/h inserter 4,2 W circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
 e fo/l/h inserter -5,-3 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
 e fuel/m/m chemical-plant 6,2 recipe=thruster-fuel
-e fw1/l/h inserter -5,2 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
+e fw1/l/h inserter -5,0 E circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
 e fw2/l/h inserter 4,-3 W circuit_condition='{"comparator":">","constant":0,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
 e ice/l/1 crusher 3,-7 recipe=oxide-asteroid-crushing
 e ice/l/3 inserter 3,-5
@@ -281,10 +281,10 @@ e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":200,"
 e metal/l/1 crusher -3,-7 recipe=metallic-asteroid-crushing
 e metal/l/3 inserter -3,-5
 e metal/l/in inserter -4,-5 S circuit_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e oxid/m/m chemical-plant -7,-3 S recipe=thruster-oxidizer
+e oxid/m/m chemical-plant -7,-4 S recipe=thruster-oxidizer
 e t1/l/t thruster -4,24
 e t2/l/t thruster 4,24
-e w1/m/m chemical-plant -7,1 S recipe=ice-melting
+e w1/m/m chemical-plant -7,0 S recipe=ice-melting
 e w2/m/m chemical-plant 6,-3 recipe=ice-melting
 e ~fu/g0 pipe-to-ground 6,23 E net=fu
 e ~fu/g1 pipe-to-ground 0,23 W net=fu
@@ -316,17 +316,13 @@ e ~ox/g0 pipe-to-ground -11,25 S net=ox
 e ~ox/g1 pipe-to-ground -11,16 net=ox
 e ~ox/g2 pipe-to-ground -11,15 S net=ox
 e ~ox/g3 pipe-to-ground -11,6 net=ox
-e ~ox/g4 pipe-to-ground -11,5 S net=ox
-e ~ox/g5 pipe-to-ground -11,-4 net=ox
-e ~ox/g6 pipe-to-ground -11,-5 S net=ox
-e ~ox/g7 pipe-to-ground -11,-15 net=ox
-e ~ox/g8 pipe-to-ground -9,-15 net=ox
-e ~ox/g9 pipe-to-ground -9,-9 S net=ox
-e ~ox/g10 pipe-to-ground 0,25 E net=ox
-e ~ox/g11 pipe-to-ground -8,25 W net=ox
-e ~ox/p0 pipe -8,-5 W net=ox
-e ~ox/p1 pipe -7,-5 W net=ox
-e ~ox/p2 pipe -6,-5 W net=ox
+e ~ox/g4 pipe-to-ground -9,4 S net=ox
+e ~ox/g5 pipe-to-ground -9,-5 net=ox
+e ~ox/g6 pipe-to-ground 0,25 E net=ox
+e ~ox/g7 pipe-to-ground -8,25 W net=ox
+e ~ox/p0 pipe -8,-6 W net=ox
+e ~ox/p1 pipe -7,-6 W net=ox
+e ~ox/p2 pipe -6,-6 W net=ox
 e ~ox/p3 pipe -7,24 W net=ox
 e ~ox/p4 pipe -8,24 W net=ox
 e ~ox/p5 pipe -9,24 W net=ox
@@ -334,21 +330,14 @@ e ~ox/p6 pipe -9,25 W net=ox
 e ~ox/p7 pipe -9,26 W net=ox
 e ~ox/p8 pipe -10,26 W net=ox
 e ~ox/p9 pipe -11,26 W net=ox
-e ~ox/p10 pipe -11,-16 W net=ox
-e ~ox/p11 pipe -10,-16 W net=ox
-e ~ox/p12 pipe -9,-16 W net=ox
-e ~ox/p13 pipe -9,-8 W net=ox
-e ~ox/p14 pipe -8,-8 W net=ox
-e ~ox/p15 pipe -7,-8 W net=ox
-e ~ox/p16 pipe -6,-8 W net=ox
-e ~ox/p17 pipe -5,-8 W net=ox
-e ~ox/p18 pipe -5,-7 W net=ox
-e ~ox/p19 pipe -5,-6 W net=ox
-e ~ox/p20 pipe -5,-5 W net=ox
-e ~ox/p21 pipe 1,24 W net=ox
-e ~ox/p22 pipe 1,25 W net=ox
-e ~wa/p0 pipe -6,-1 W net=wa
-e ~wa/p1 pipe -8,-1 W net=wa
-e ~wa/p2 pipe -7,-1 W net=wa
+e ~ox/p10 pipe -11,5 W net=ox
+e ~ox/p11 pipe -10,5 W net=ox
+e ~ox/p12 pipe -9,5 W net=ox
+e ~ox/p13 pipe -9,-6 W net=ox
+e ~ox/p14 pipe 1,24 W net=ox
+e ~ox/p15 pipe 1,25 W net=ox
+e ~wa/p0 pipe -6,-2 W net=wa
+e ~wa/p1 pipe -8,-2 W net=wa
+e ~wa/p2 pipe -7,-2 W net=wa
 e ~wb/p0 pipe 7,0 W net=wb
 e ~wb/p1 pipe 7,-1 W net=wb

@@ -100,3 +100,7 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `read_terrain(...).cliffs` gives a cliff's cells one short to the south and east: a cliff whose box is 131.3,71.6..142.3,75.1 comes back as x 130..141,
   y 70..74, and a belt compiled along y 75 is pasted, marks the cliff and waits for ever for explosives. Nothing says so: the paste line is clean and
   `alerts` calls the ghosts "no robots". Expected: every cell the box touches, and the paste to name a cliff it cannot clear.
+
+- A `.lua` beside a plan is found before the library's, and nothing says so: a reading script of mine called `spider.lua` in the plan's folder
+  took every `game --file spider.lua go ...` line, which then counted as done, and the play ran on for two game hours with the spider standing at
+  the start. Expected: a word that a file of the library's name is being used from elsewhere (the record does not name the file that ran).

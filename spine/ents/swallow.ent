@@ -43,9 +43,9 @@ gun-turret 7,-13
 inserter 7,-12 S
 gun-turret 10,-13
 inserter 10,-12 S
-gun-turret -8,-6
+gun-turret -8,-7
 long-handed-inserter -8,-9 N
-gun-turret -6,-6
+gun-turret -6,-7
 long-handed-inserter -6,-9 N
 gun-turret 6,-6
 long-handed-inserter 6,-9 N
@@ -165,8 +165,8 @@ ore: inserter 3,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","qua
 ore2: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
 plate2: inserter -1,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
-cargo-bay -6,5
-cargo-bay -6,9
+cargo-bay -6,4
+cargo-bay -6,8
 solar-panel -9,12
 solar-panel -6,12
 solar-panel -3,12
@@ -189,7 +189,7 @@ substation 0,15
 post: medium-electric-pole -2,-5
 medium-electric-pole 1,-5
 medium-electric-pole 4,1
-medium-electric-pole -5,0
+medium-electric-pole -5,1
 medium-electric-pole 1,4
 medium-electric-pole 1,8
 medium-electric-pole -7,-12

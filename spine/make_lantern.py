@@ -94,6 +94,8 @@ def ship(name, box, keep=(), later=None):
     d = elaborate(os.path.join(HERE, name + ".fk"))
     say, base = [f for f in d.findings if not f.warning], standing_layout(d)
     hub = rect(-4, -4, 3, 3)
+    for e in base.entities.values():          # they stand on even cells, whatever the file says
+        assert e.name != "cargo-bay" or not (base.xy(e)[0] % 2 or base.xy(e)[1] % 2), f"bay at {base.xy(e)}"
     if d.nets:
         x0, y0, x1, y1 = box
         ring = rect(x0 - 12, y0 - 12, x1 + 12, y1 + 12) - rect(*box)

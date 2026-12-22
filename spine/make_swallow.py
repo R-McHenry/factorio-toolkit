@@ -28,7 +28,7 @@ for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 400), ("cc"
 for x in (-10, -8, -3, 2, 7, 10):
     L += [f"gun-turret {x},-13", f"inserter {x},-12 S"]
 for x in (-8, -6, 6, 8):
-    L += [f"gun-turret {x},-6", f"long-handed-inserter {x},-9 N"]
+    L += [f"gun-turret {x},{-7 if x < 0 else -6}", f"long-handed-inserter {x},-9 N"]
 hand("gun1", 4, -1, "W", "firearm-magazine")
 hand("gun2", 4, 0, "W", "firearm-magazine")
 for y in (-1, 0):
@@ -44,13 +44,13 @@ hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 400))
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]
-# two bays, one behind the other off the hub's south-west corner: with its own ice, ore and rounds aboard the hub alone has 31 slots free
-L += ["cargo-bay -6,5", "cargo-bay -6,9"]
+# two bays, one behind the other off the hub's south-west corner (they stand on even cells only, and count only where they touch): with its own ice, ore and rounds aboard the hub alone has 31 slots free
+L += ["cargo-bay -6,4", "cargo-bay -6,8"]
 # power
 for y in (12, 15, 18):
     L += [f"solar-panel {x},{y}" for x in (-9, -6, -3, 2, 5, 8)]
 L += ["substation 0,15", "post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
-L += [f"medium-electric-pole {x},{y}" for x, y in ((4, 1), (-5, 0), (1, 4), (1, 8), (-7, -12), (0, -12), (6, -12), (-5, -9), (1, -9), (5, -9),
+L += [f"medium-electric-pole {x},{y}" for x, y in ((4, 1), (-5, 1), (1, 4), (1, 8), (-7, -12), (0, -12), (6, -12), (-5, -9), (1, -9), (5, -9),
                                                   (9, -4), (-9, -4), (11, -7), (-11, -8), (8, 22), (-8, 22))]
 ent("swallow", L)
 
