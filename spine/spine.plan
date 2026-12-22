@@ -602,7 +602,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
       game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded fulgora:loaded gleba:spidertron>0 aquilo:quiet>36000      # there and back takes 2200 rockets each way, and it waits for the spider
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded fulgora:loaded gleba:spidertron>0 aquilo:quiet>36000,or-rocket<2300      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
       at +6h
       game --file lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes
@@ -617,6 +617,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=7 underground-belt=6 fast-inserter=4 inserter=4 storage-chest=4 requester-chest=5
       game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=1 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
       game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=41
+      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200      # two towers, the exchangers and 117 heat pipes: 130 MJ a degree,
+      game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200      # 250 fuel till the turbines run
       at +30s
       game --file spider.lua empty x=-17 y=6 radius=10
       at +2m
@@ -624,14 +626,21 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/aquilo_west_floor.lua
       at +3m
       west1a: paste out/aquilo_west.fkp @0,0 ghosts on aquilo
+      at +5m
+      game --file spider.lua go -18,-16      # its north end, a cell past the spider's reach from the first stand
       when built west1a
-      carry rocket-fuel 10 in @-20,-23 --name heating-tower on aquilo
-      carry rocket-fuel 10 in @-20,-19 --name heating-tower on aquilo
+      carry rocket-fuel 40 in @-20,-23 --name heating-tower on aquilo
+      carry rocket-fuel 40 in @-20,-19 --name heating-tower on aquilo
+      carry rocket-fuel 180 in @-23,-24 --name requester-chest on aquilo      # a hand feeds each tower from its chest
+      carry rocket-fuel 180 in @-23,-18 --name requester-chest on aquilo
       carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
-      at +15m                            # warm, and it makes its own fuel
-      game --file spider.lua trash unrequested=yes
       game --file out/cargo_aquilo.lua pad=-28,10 trip=2
       game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+      at +10m                            # the hold is empty: home, for the last trip once the works ask for it
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200,low-density-structure>0 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000,or-rocket<2300
+      at +25m                            # warm, and it makes its own fuel
+      game --file spider.lua requests construction-robot=0:50
+      game --file spider.lua trash unrequested=yes
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
       works1a: paste out/aquilo.fkp @0,0 ghosts on aquilo
@@ -646,7 +655,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file out/cargo_nauvis.lua hub=albatross trip=aquilo as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000,or-rocket<2300
       silo1a: paste out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built silo1a
       decon 19,-25,21,-23 on aquilo

@@ -1,5 +1,6 @@
 -- A platform's timetable, as its schedule screen sets it: ARGS name=P then a stop each, PLANET or
--- PLANET:ITEM>N,ITEM<N,...,quiet>SECONDS,loaded (the hub holds all it asks for; no = in them; all of them hold before it leaves). It repeats for ever.
+-- PLANET:ITEM>N,ITEM<N,...,quiet>SECONDS,loaded (the hub holds all it asks for; no = in them; all of them hold before it leaves), and last
+-- or-ITEM<N, on which it leaves whatever the others say. It repeats for ever.
 local kv, p = ARGS.kv, nil
 for _, q in pairs(game.forces.player.platforms) do if q.name == kv.name then p = q end end
 local records = {}
@@ -7,6 +8,8 @@ for _, w in ipairs(ARGS.words) do
   local planet, rest = w:gsub('"', ""):match("^([%w-]+):?(.*)$")     -- a plan line keeps its quotes, a shell drops them
   local conds = {}
   for c in rest:gmatch("[^,]+") do
+    local either = c:sub(1, 3) == "or-"
+    if either then c = c:sub(4) end
     local item, op, n = c:match("^([%w-]+)([<>])(%d+)$")
     if c == "loaded" then
       conds[#conds + 1] = {type = "all_requests_satisfied", compare_type = "and"}
@@ -17,6 +20,7 @@ for _, w in ipairs(ARGS.words) do
     else
       conds[#conds + 1] = {type = "inactivity", compare_type = "and", ticks = 60 * tonumber(n)}
     end
+    if either then conds[#conds].compare_type = "or" end
   end
   records[#records + 1] = {station = planet, wait_conditions = conds}
 end
