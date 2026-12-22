@@ -1,6 +1,6 @@
 """Every district in the order they are pasted; each keeps off what comes before it.
 
-    python make_all.py            compile them all
+    python make_all.py            compile them all, then look at the whole (lab/checks.py)
     python make_all.py mall       compile one
 """
 import os, subprocess, sys
@@ -19,3 +19,5 @@ if __name__ == "__main__":
             continue                    # make_concrete.py writes it
         args = [n] if n in SCRIPT else []
         subprocess.run([sys.executable, os.path.join(here, f"make_{SCRIPT.get(n, n)}.py"), *args], check=True)
+    if not sys.argv[1:]:
+        subprocess.run([sys.executable, os.path.join(here, "lab", "checks.py")], check=True)

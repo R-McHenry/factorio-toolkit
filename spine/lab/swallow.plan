@@ -1,9 +1,0 @@
-# the ship on the bench (platform-1 is its orbit.lua name=swallow): built over Nauvis, then its own timetable
-[ game --file ../out/swallow_floor.lua surface=platform-1
-  at +3m
-  ship: paste ../out/swallow.fkp @0,0 ghosts on platform-1
-  when built ship
-  wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
-  game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>300,ice>100 vulcanus:firearm-magazine>300,ice>100
-]
-end +4h

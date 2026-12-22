@@ -1,2 +1,10 @@
-Bench for parts that the run cannot test yet, in a game folder of its own (`C:\fk\.game\spine-lab`): things are made
-from nothing there. Nothing from it goes into the run but what it measured.
+Tools for looking, and for benches: game folders of their own (`C:\fk\.game\spine-lab` and the like) where things may be made from nothing. Nothing of a bench
+goes into the run but what it taught. The first line of each file says what it does and how it is called.
+
+- the design, on paper: `checks.py` (runs `clash` `cut` `fed` `idle` `whole` `reach`), `nets.py`, `grid.py` and `ground.py` (letters), `cargo.py`, `dryway.py`,
+  `farmsite.py`, `footing.py`
+- a game as it stands: `all.sh`, `last.py`, `said.py`, `lacks.lua`, `short.lua`, `find.lua`, `stores.lua`, `ports.lua`, `power.lua`, `columns.lua`, `ores.lua`, `nests.lua`,
+  `units.lua`, `onbelt.lua`, `gleba_now.lua`
+- ships: `ship.lua`, `sched.lua`, `hold.lua`, `crush.lua`, `flight.lua`, `toll.lua`, `watch_ship.sh`
+- benches only: `landing.sh` (a planet's block from nothing), `block.py`, `splice.py`, `freight.py`, `dock.lua`, `stock.lua`, `restock.lua`, `levels.lua`, `albatross.sh`,
+  `far.sh`, `edge.sh`
