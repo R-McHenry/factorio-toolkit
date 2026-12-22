@@ -10,9 +10,9 @@ module Dive<fluid> box (0, 0) (10, 0) {
 }
 w2 = Stack<cell=Dive, fluid=water, n=15> @(-7, -25)
 w3 = Stack<cell=Dive, fluid=water, n=11> @(158, -21, rot 1)
-j1 = Pumpjack @(6, -9)
-j2 = Pumpjack @(11, -9)
-j3 = Pumpjack @(16, -9)
+j1 = Pumpjack @(6, -10)
+j2 = Pumpjack @(11, -10)
+j3 = Pumpjack @(16, -10)
 c2 = Stack<cell=Dive, fluid=crude-oil, n=12> @(22, -23)
 c3 = Stack<cell=Dive, fluid=crude-oil, n=11> @(155, -21, rot 1)
 port water: out water @(158, 99, s)

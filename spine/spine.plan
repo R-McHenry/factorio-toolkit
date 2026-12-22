@@ -133,9 +133,10 @@ paste out/plant.fkp @0,0 ghosts
   west2: decon -9,8,-4,12
   west3: decon -10,17,-2,26
   west4: decon 2,8,4,9
-  research research-speed-1 concrete landfill research-speed-2 railway
   when built west1 and built west2 and built west3 and built west4
   decon 24,-12,24,-12                    # the store of wooden poles, which no port's logistic area holds from here on
+  decon 30,6,30,6                        # two of the starter's provider chests: the oil works and the concrete want them
+  decon 30,23,30,23
   decon 6,6,9,9
   corner: paste out/port0.fkp @0,0 ghosts   # the starter's roboport goes to the corner the long pipes turn
   wells: paste out/pipes.fkp @0,0 ghosts
@@ -344,7 +345,7 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua list
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
-on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
+on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 uranium-mining nuclear-power processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-2 rocket-fuel rocket-silo

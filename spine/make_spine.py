@@ -11,19 +11,19 @@ GROUPS = {                       # name: (first column, belts, first row of each
     "iron": (100, 4, [107, 105, 103, 98]), "copper": (106, 4, [98, 100, 102, 104]), "circuit": (112, 2, [128, 128]),
     "plastic": (116, 1, [160]), "sulfur": (137, 1, [159]), "red": (131, 1, [186]),
     "blue": (134, 1, [247]), "frame": (137, 1, [229]),        # blue circuits; robot frames, where sulfur has ended
-    "steel": (119, 1, [155]), "coal": (122, 1, [101]), "stone": (125, 1, [102]), "brick": (128, 1, [103]),
+    "steel": (119, 1, [155]), "coal": (122, 1, [100]), "stone": (125, 1, [101]), "brick": (128, 1, [102]),
     "fe1": (103, 1, [])}         # the iron belt right under the first column, for the steel column
 STRIP = {94, 95, 96, 97}         # the service strip
 SPARE = {131, 134, 137}          # kept free for lanes that start further down, from row 108 on
-ENDS = {"sulfur": 208, "blue": 304, "frame": 304}           # lanes that end before the spine does
+ENDS = {"sulfur": 208, "red": 296, "blue": 296, "frame": 296, "brick": 299}           # lanes that end before the spine does
 FAR = {157, 158, 159, 160, 164}                 # rows that run on to x 152, past the steel column
 WEST, EAST = 93, 140             # where a rib's line starts or ends
 SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211), (212, 235), (236, 259), (260, 283), (284, 319)]   # the first section holds the manifold under the smelters
 HEAD = {                         # the smelter columns' outlets and the east strip, each to its lane
     "iron": [[(105, 97), (103, 97), (103, 98)], [(87, 97), (87, 103), (102, 103)], [(75, 97), (75, 105), (101, 105)]],
     "copper": [[(117, 97), (106, 97), (106, 98)], [(129, 97), (129, 99), (107, 99), (107, 100)]],
-    "coal": [[(136, 98), (136, 101), (122, 101)]],
-    "stone": [[(137, 98), (137, 102), (125, 102)]], "brick": [[(138, 98), (138, 103), (128, 103)]]}
+    "coal": [[(136, 98), (136, 100), (122, 100)]],
+    "stone": [[(137, 98), (137, 101), (125, 101)]], "brick": [[(138, 98), (138, 102), (128, 102)]]}
 TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),                        # circuits
         ("fe1", 106, "E"), ("coal", 108, "E"), ("coal", 157, "E"), ("iron", 158, "E"), ("steel", 164, "E"),   # steel, oil
         ("brick", 104, "E"),                                                                   # concrete
@@ -38,7 +38,7 @@ TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),         
         ("plastic", 262, "E"), ("steel", 264, "E"), ("copper", 269, "E"), ("frame", 271, "E"), ("blue", 274, "E"),   # structures, utility science
         ("stone", 237, "W"), ("steel", 239, "W"), ("brick", 245, "W"), ("iron", 249, "W"), ("red", 251, "W"), ("circuit", 258, "W"),  # production science
         ("steel", 265, "W"), ("circuit", 262, "W"), ("red", 266, "W"), ("iron", 264, "W"), ("blue", 267, "W"), ("copper", 273, "W"), ("brick", 271, "W"),  # second mall
-        ("circuit", 297, "W"), ("iron", 299, "W"), ("steel", 300, "W"), ("red", 301, "W"), ("stone", 303, "W"), ("brick", 304, "W"), ("copper", 306, "W")]  # third mall
+        ("circuit", 297, "W"), ("iron", 299, "W"), ("steel", 300, "W"), ("red", 294, "W"), ("stone", 303, "W"), ("brick", 295, "W"), ("copper", 306, "W")]  # third mall
 LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E"),
          ("frame", 229, "E"), ("blue", 247, "E")]
 PACKS = [208, 278]                    # rows of packs from an east rib to column 99, where a hand puts them on the labs' loop
@@ -178,6 +178,9 @@ if sys.argv[1:]:                 # python make_spine.py "copper W 260 283" ...
     find(sys.argv[1:])
     sys.exit()
 draw()
+for (x, y), (k, *_) in E.items():        # a belt turning on the row above would run into the splitter's side
+    if k == "splitter" and not any(E.get((c, y - 1), ("",))[0] in ("belt", "splitter", "half") and E[c, y - 1][1] in ("S", "") for c in (x, x + 1)):
+        sys.exit(f"spine: nothing runs into the splitter at {x},{y}")
 NAME = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 for i, (y0, y1) in enumerate(SLOTS):
     for side, late in (("a", False), ("b", True)):

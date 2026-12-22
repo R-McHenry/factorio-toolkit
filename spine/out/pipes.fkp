@@ -47,12 +47,12 @@ inst c3/9 module origin 155,78 rot 1 box 0,0,10,0
 inst c3/9/p literal origin 155,78 rot 1
 inst c3/10 module origin 155,89 rot 1 box 0,0,10,0
 inst c3/10/p literal origin 155,89 rot 1
-inst j1 module origin 6,-9 rot 0 box -1,-1,1,1
-inst j1/m literal origin 6,-9 rot 0
-inst j2 module origin 11,-9 rot 0 box -1,-1,1,1
-inst j2/m literal origin 11,-9 rot 0
-inst j3 module origin 16,-9 rot 0 box -1,-1,1,1
-inst j3/m literal origin 16,-9 rot 0
+inst j1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst j1/m literal origin 6,-10 rot 0
+inst j2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst j2/m literal origin 11,-10 rot 0
+inst j3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst j3/m literal origin 16,-10 rot 0
 inst w2 stack origin -7,-25 rot 0
 inst w2/0 module origin -7,-25 rot 0 box 0,0,10,0
 inst w2/0/p literal origin -7,-25 rot 0
@@ -248,9 +248,9 @@ w 0 copper +stands/p-4_0 +stands/p-12_-4
 w 0 copper +stands/p-12_-4 +stands/p-13_-11
 w 0 copper +stands/p-12_-18 +stands/p-12_-24
 w 0 copper +stands/p-12_-18 +stands/p-13_-11
-e +power/p0 small-electric-pole 9,-9 power=0
-e +power/p1 small-electric-pole 13,-9 power=0
-e +power/p2 small-electric-pole 4,-4 power=0
+e +power/p0 small-electric-pole 9,-10 power=0
+e +power/p1 small-electric-pole 13,-10 power=0
+e +power/p2 small-electric-pole 5,-4 power=0
 e +stands/p4_3 medium-electric-pole 4,3
 e +stands/p6_40 medium-electric-pole 6,40
 e +stands/p8_11 medium-electric-pole 8,11
@@ -332,9 +332,9 @@ e c3/9/p/a pipe-to-ground 155,78
 e c3/9/p/b pipe-to-ground 155,88 S
 e c3/10/p/a pipe-to-ground 155,89
 e c3/10/p/b pipe-to-ground 155,99 S
-e j1/m/m pumpjack 6,-9
-e j2/m/m pumpjack 11,-9
-e j3/m/m pumpjack 16,-9
+e j1/m/m pumpjack 6,-10
+e j2/m/m pumpjack 11,-10
+e j3/m/m pumpjack 16,-10
 e w2/0/p/a pipe-to-ground -7,-25 W
 e w2/0/p/b pipe-to-ground 3,-25 E
 e w2/1/p/a pipe-to-ground 4,-25 W
@@ -388,21 +388,21 @@ e w3/9/p/b pipe-to-ground 158,88 S
 e w3/10/p/a pipe-to-ground 158,89
 e w3/10/p/b pipe-to-ground 158,99 S
 e ~ca/g0 pipe-to-ground 17,-22 net=ca
-e ~ca/g1 pipe-to-ground 17,-12 S net=ca
-e ~ca/p0 pipe 12,-11 net=ca
-e ~ca/p1 pipe 11,-11 net=ca
+e ~ca/g1 pipe-to-ground 17,-13 S net=ca
+e ~ca/p0 pipe 12,-12 net=ca
+e ~ca/p1 pipe 11,-12 net=ca
 e ~ca/p1.p0 pipe 155,-22 net=ca
 e ~ca/p1.p1 pipe 155,-23 net=ca
 e ~ca/p1.p2 pipe 154,-23 net=ca
-e ~ca/p2 pipe 10,-11 net=ca
-e ~ca/p3 pipe 9,-11 net=ca
-e ~ca/p4 pipe 8,-11 net=ca
-e ~ca/p5 pipe 7,-11 net=ca
-e ~ca/p6 pipe 17,-11 net=ca
-e ~ca/p7 pipe 16,-11 net=ca
-e ~ca/p8 pipe 15,-11 net=ca
-e ~ca/p9 pipe 14,-11 net=ca
-e ~ca/p10 pipe 13,-11 net=ca
+e ~ca/p2 pipe 10,-12 net=ca
+e ~ca/p3 pipe 9,-12 net=ca
+e ~ca/p4 pipe 8,-12 net=ca
+e ~ca/p5 pipe 7,-12 net=ca
+e ~ca/p6 pipe 17,-12 net=ca
+e ~ca/p7 pipe 16,-12 net=ca
+e ~ca/p8 pipe 15,-12 net=ca
+e ~ca/p9 pipe 14,-12 net=ca
+e ~ca/p10 pipe 13,-12 net=ca
 e ~ca/p11 pipe 21,-23 net=ca
 e ~ca/p12 pipe 20,-23 net=ca
 e ~ca/p13 pipe 19,-23 net=ca

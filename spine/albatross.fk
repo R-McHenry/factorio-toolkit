@@ -1,0 +1,65 @@
+# The ship for the far side: big asteroids take rockets, huge ones railguns, and the sun is weak there. The hub's 32 edge
+# cells are what is scarce, so one ring belt runs round the whole ship with everything the outer machines ask for: three
+# kinds of ammunition, and ice, ore and carbon for the fluids. Two hands top it up with whatever it is short of (`want`).
+# Rockets and railgun rounds are made aboard: a launch lifts 500 explosives but 25 rockets. Power is one reactor.
+import Crush from "lantern.fk"
+import Thrust from "swallow.fk"
+import ChemPlant from "machines.fk"
+import Reactor, HeatExchanger, SteamTurbine, Tank from "power.fk"
+
+module Hull box (-17, -18) (16, 31) {
+  l = Literal<file="ents/albatross.ent"> @(0, 0)
+  port stock: wire post.circuit
+  port cm_: wire cm.circuit
+  port cc_: wire cc.circuit
+  port co_: wire co.circuit
+  port rocket_: wire rocket.circuit
+  port rail_: wire rail.circuit
+  port mag_: wire mag.circuit
+  port ore_: wire ore.circuit
+  port plate_: wire plate.circuit
+  port src1_: wire src1.circuit
+  port src2_: wire src2.circuit
+  port ring: wire read.circuit
+  port cell_: wire cell.circuit
+}
+# What the ring should hold, against what it holds: the hands' filters are the items it is short of.
+module Want<bill> box (0, -1) (1, 0) {
+  l = Literal<file="ents/want.ent"> @(0, 0)
+  set k: sections = {sections: [{index: 1, filters: $bill}]}
+  set d: decider_conditions = {conditions: [{first_signal: {type: virtual, name: signal-each}, comparator: ">", second_signal: {type: virtual, name: signal-each}, first_signal_networks: {red: true, green: false}, second_signal_networks: {red: false, green: true}}], outputs: [{signal: {type: virtual, name: signal-each}, copy_count_from_input: false}]}
+  wire bill red: k -> d.in
+  port have: wire d.in
+  port short: wire d.out
+}
+hull = Hull @(0, 0)
+want = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 40}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 30}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 12}, {index: 4, type: item, name: ice, quality: normal, comparator: "=", count: 24}, {index: 5, type: item, name: iron-ore, quality: normal, comparator: "=", count: 16}, {index: 6, type: item, name: carbon, quality: normal, comparator: "=", count: 16}]> @(9, 2)
+metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=1000> @(-3, 0)
+coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=800> @(0, 0)
+ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=500> @(3, 0)
+# fluids: each side melts its own ice
+w1 = ChemPlant<recipe=ice-melting> @(-9, 6)
+w2 = ChemPlant<recipe=ice-melting> @(8, 6)
+oxid = ChemPlant<recipe=thruster-oxidizer> @(-9, 11)
+fuel = ChemPlant<recipe=thruster-fuel> @(8, 11)
+tox = Tank<fluid=thruster-oxidizer> @(-6, 22)
+tfu = Tank<fluid=thruster-fuel> @(5, 22)
+t1 = Thrust @(-4, 28)
+t2 = Thrust @(4, 28)
+# power: an exchanger touching each side of the reactor, two turbines end to end below each
+r = Reactor @(0, 7)
+xw = HeatExchanger @(-3, 7, rot 3)
+xe = HeatExchanger @(3, 7, rot 1)
+sw1 = SteamTurbine @(-5, 12)
+sw2 = SteamTurbine @(-5, 17)
+se1 = SteamTurbine @(5, 12)
+se2 = SteamTurbine @(5, 17)
+net water: w1.out1, w1.out2, w2.out1, w2.out2 -> oxid.in1, fuel.in2, xw.water, xe.water
+net stw: xw.steam -> sw1.steam, sw2.steam
+net ste: xe.steam -> se1.steam, se2.steam
+net ox: oxid.out1, oxid.out2 -> tox.fill, t1.ox, t2.ox
+net fu: fuel.out1, fuel.out2 -> tfu.fill, t1.fuel, t2.fuel
+wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, metal.stock, coal.stock, ice.stock
+wire have green: hull.ring -> want.have
+wire short green: want.short -> hull.src1_, hull.src2_
+wire heat red: r.temp -> hull.cell_

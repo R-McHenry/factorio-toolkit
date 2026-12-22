@@ -67,9 +67,9 @@ wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, sn.gate, br.g
 port gc_: in electronic-circuit @(93, 297, e) rate=2/s
 port fe_: in iron-plate @(93, 299, e) rate=5/s
 port st_: in steel-plate @(93, 300, e) rate=2/s
-port rc_: in advanced-circuit @(93, 301, e) rate=1/s
+port rc_: in advanced-circuit @(93, 294, e) rate=1/s
 port sn_: in stone @(93, 303, e) rate=1/s
-port br_: in stone-brick @(93, 304, e) rate=0.5/s
+port br_: in stone-brick @(93, 295, e) rate=0.5/s
 port cu_: in copper-plate @(93, 306, e) rate=2/s
 net gc: gc_ -> gc.feed
 net fe: fe_ -> fe.feed

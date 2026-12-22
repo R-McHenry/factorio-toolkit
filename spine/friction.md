@@ -74,3 +74,6 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 
 - A cargo landing pad stands on even cells only: `cargo-landing-pad 19,11` is pasted at (20,12) by the game, one cell off
   in x and y, and the pieces drawn beside it are refused. Neither compile nor paste says so. (Build grid of two, like rails.)
+- `sim play`: a paste the game refuses in part (three pumpjacks one cell off their wells) says so only in the play's `.jsonl`, and
+  only once the rest is built; the log shows a clean `paste` line and `when built` fires. Expected: the refusal in the log at the
+  paste. Also expected of the compiler: a pumpjack that stands on no well is a finding.
