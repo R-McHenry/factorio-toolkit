@@ -188,8 +188,7 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider
       game --file spider.lua requests transport-belt=360 underground-belt=32 splitter=16 small-electric-pole=10 inserter=4
       at +5m
-      game --file spider.lua go 113,217
-      game --file spider.lua requests clear
+      game --file spider.lua go 113,217      # it still throws out what it does not ask for, so its requests stay until the mines
     ]
   )
   when built blue and built guard
@@ -595,7 +594,7 @@ paste out/plant.fkp @0,0 ghosts
   when research land-mine and have land-mine >= 100
   game --file spider.lua go 85,104
   when arrived kit-spider
-  game --file spider.lua requests land-mine=200 construction-robot=20 repair-pack=20
+  game --file spider.lua requests clear land-mine=200 construction-robot=20 repair-pack=20
   game --file spider.lua trash unrequested=yes
   at +6m                                # the nest that spreads nearest, west of the lake
   game --file spider.lua trash unrequested=no

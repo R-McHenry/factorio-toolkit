@@ -4,6 +4,7 @@
 export PYTHONPATH=C:/fk; cd /c/fk/spine; D='C:\fk\.game\spine-survey'; B="--sim --folder $D"
 python lab/block.py $1 ${2:-5h}; P=${1%%,*}
 if [ -z "$AGAIN" ]; then
+rm -f /c/fk/.game/spine-survey/checkpoints/play-*.json      # those of another dock
 python -m fk sim stop --folder $D > /dev/null; python -m fk sim start --folder $D | tail -1 | cut -c1-100
 python lab/freight.py > lab/.dock.lua; cat lab/dock.lua >> lab/.dock.lua
 python -m fk game --file lab/.dock.lua $B
