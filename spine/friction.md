@@ -94,3 +94,5 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `sim play` keeps no checkpoint a shorter plan can resume at: with the `end` line set earlier than the game's clock it stops with "the end
   line's tick is past" before it looks for one.
 - `game: every piece ... short: foundation 22` on Vulcanus: a paste over lava says how many tiles are short, not where.
+- In a plan's `game --file X.lua WORD` line quotes are part of the word; on the command line the shell drops them. The same line works by hand
+  and fails in the plan (and the Lua error stands only in the `.jsonl`). Expected: one reading of words, and the error in the log.

@@ -1,0 +1,6 @@
+# The fence: two staggered rows of land mines on every side enemies can come from, as far out as robots reach, so that they set each
+# spent mine again; and four roboports in the west, where the patches' own had moved on. `make_guard.py` lists rows and ports.
+module Fence box (-100, -110) (520, 340) {
+  p = Literal<file="ents/guard.ent"> @(0, 0)
+}
+fence = Fence @(0, 0)

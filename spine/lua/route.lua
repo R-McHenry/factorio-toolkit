@@ -4,7 +4,7 @@ local kv, p = ARGS.kv, nil
 for _, q in pairs(game.forces.player.platforms) do if q.name == kv.name then p = q end end
 local records = {}
 for _, w in ipairs(ARGS.words) do
-  local planet, rest = w:match("^([%w-]+):?(.*)$")
+  local planet, rest = w:gsub('"', ""):match("^([%w-]+):?(.*)$")     -- a plan line keeps its quotes, a shell drops them
   local conds = {}
   for c in rest:gmatch("[^,]+") do
     local item, op, n = c:match("^([%w-]+)([<>])(%d+)$")

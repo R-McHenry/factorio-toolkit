@@ -36,7 +36,7 @@
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
       game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=2
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file ../lua/route.lua name=swallow "nauvis:loaded,firearm-magazine>300,ice>100" "vulcanus:quiet>60,ice>100"
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:quiet>60,ice>100
       works1: paste ../out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built works1
@@ -58,5 +58,14 @@
       game --file spider.lua go -33,-133 -10,-70
       when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
+      when built ore1v and built coal1v and built acid1v and built lime1v
+      game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=4
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=4
+      silo1v: paste ../out/vulcanus_silo.fkp @0,0 ghosts on vulcanus
+      when built silo1v
+      # and what the works go on needing; what they make for the other planets waits in their chests
+      game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=keep
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
 ]
 end +9h

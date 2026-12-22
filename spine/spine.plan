@@ -291,7 +291,7 @@ paste out/plant.fkp @0,0 ghosts
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
       game --file out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file lua/route.lua name=swallow "nauvis:loaded,firearm-magazine>300,ice>100" "vulcanus:quiet>60,ice>100"
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:quiet>60,ice>100
       works1: paste out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built works1
@@ -353,7 +353,7 @@ paste out/plant.fkp @0,0 ghosts
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
       game --file out/cargo_fulgora.lua hub=swallow trip=2
-      game --file lua/route.lua name=swallow "nauvis:loaded,firearm-magazine>300,ice>100" "vulcanus:loaded,firearm-magazine>200" "fulgora:quiet>60,firearm-magazine>200"
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:loaded,firearm-magazine>200 fulgora:quiet>60,firearm-magazine>200
       # fulgora }
     ]
   )
@@ -454,6 +454,7 @@ on green repeat 1m when alert no-research and built science do research automati
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on armed repeat 1m when alert no-research and built guard do research military-science-pack stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4
+on fence when built lake and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # mines on every side, set again by the ports
 on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
 on rich repeat 1m when alert no-research and built purple and built yellow do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
 on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba

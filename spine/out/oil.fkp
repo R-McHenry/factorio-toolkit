@@ -180,7 +180,7 @@ e lu1/m/m chemical-plant 194,137 recipe=lubricant
 e lube/m/m storage-tank 197,131
 e mines/a/m/m assembling-machine-2 194,152 recipe=land-mine
 e mines/h/2 passive-provider-chest 197,152
-e mines/h/out inserter 196,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"land-mine","type":"item"}}'
+e mines/h/out inserter 196,152 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"land-mine","type":"item"}}'
 e pl1/m/m chemical-plant 160,152 recipe=plastic-bar
 e pl2/m/m chemical-plant 165,152 recipe=plastic-bar
 e pl3/m/m chemical-plant 170,152 recipe=plastic-bar

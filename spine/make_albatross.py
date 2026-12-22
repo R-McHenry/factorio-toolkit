@@ -36,11 +36,14 @@ for x in (-7, 1, 9):
 for x in (-12, -4, 4, 12):
     L += [f"gun-turret {x},-13" + GUN, f"inserter {min(x, E)},-12 S"]
 for x in (-10, -2, 6):
-    RAIL += [f"railgun-turret {x},-15 N" + aim("huge", "big"), f"inserter {x},-12 S"]
+    RAIL += [f"railgun-turret {x},-15 N" + aim("huge"), f"inserter {x},-12 S"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
-# the hub has 59 slots, a bay 20 more, and a full hub stops everything. In slots as it leaves: ore 10, carbon 6, ice 6, rockets 25,
-# magazines 6, railgun rounds 26 (ten a slot), and from the ground explosives 80, plates 20, steel 3, cable 2, cells 2, floor 2: 188 of 219
+# the hub has 59 slots, a bay 20 more, and a full hub stops everything. It leaves for the edge with its ammunition made:
+# rockets 80, magazines 40, railgun rounds 50 (ten a slot), ore 10, carbon 6, ice 6, and steel, cable, cells, floor 10: 202 of 219. While they are
+# made the hold has explosives and plates in their stead, a few thousand at a time.
+# The last leg by the game's own tables (count = probability x km x 3.8, measured to Aquilo): 680 big and 400 huge asteroids, which break into 1200 big
+# and 5600 medium. The first quarter took 950 rockets and 200 railgun rounds (on huge and big); railguns leave the big to the rockets now.
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # behind it, over the chunks' row
@@ -59,7 +62,7 @@ for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
 L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
-for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 260), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 600)):
+for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 8000), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 500), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 4000)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
     L += [f"{key}m: assembling-machine-{2 if key == 'mag' else 3} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]

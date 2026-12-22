@@ -52,7 +52,7 @@ module Mines box (-1, -1) (3, 1) {
   port steel: in steel-plate @cells box (-1, -1) (1, 1)
   port boom: in explosives @cells box (-1, -1) (1, 1)
   set out: connect_to_logistic_network = true
-  set out: logistic_condition = {first_signal: {type: item, name: land-mine}, comparator: "<", constant: 400}
+  set out: logistic_condition = {first_signal: {type: item, name: land-mine}, comparator: "<", constant: 500}
 }
 mines = Mines @(194, 152)
 
