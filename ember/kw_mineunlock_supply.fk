@@ -2,8 +2,8 @@ module MagazineInputs box (0,0) (11,27) {
   parts = Literal<file="kw_mineunlock_supply.ent"> @(0,0)
   port iron: in iron-plate @(3,27,s)
   port copper: in copper-plate @(2,9,s)
-  port rounds: out iron-plate @(0,0,n)
+  port rounds: out iron-plate @(0,1,n)
   port pierce: out copper-plate @(2,0,n)
-  port grenade: out iron-plate @(10,0,n)
+  port grenade: out iron-plate @(10,1,n)
 }
 work = MagazineInputs @(36,18)

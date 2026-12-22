@@ -38,8 +38,6 @@ transport-belt 8,2 E
 transport-belt 9,2 E
 transport-belt 10,2 N
 transport-belt 10,1 E
-inserter 0,0 S
-inserter 10,0 S
 inserter 2,9 S
 transport-belt 2,8 N
 transport-belt 2,7 N

@@ -1,0 +1,9 @@
+module CircuitFurnaces box (0,-1) (7,9) {
+  line = Literal<file="kw_boostiron.ent"> @(0,0)
+  port ore: in iron-ore @(1,9,s)
+  port fuel: in coal @(1,8,e)
+  port north: out iron-plate @(6,0,e)
+  port middle: out iron-plate @(6,2,e)
+  port south: out iron-plate @(6,4,e)
+}
+extra = CircuitFurnaces @(-62,45)

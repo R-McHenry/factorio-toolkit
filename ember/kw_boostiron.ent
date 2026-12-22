@@ -1,0 +1,24 @@
+long-handed-inserter 1,9 S use_filters=true filters='[{"index":1,"name":"iron-ore"}]'
+transport-belt 1,7 W
+inserter 1,8 E
+small-electric-pole 1,6
+small-electric-pole 1,2
+small-electric-pole 7,2
+transport-belt 0,8 N
+transport-belt 0,7 N
+transport-belt 0,6 N
+transport-belt 0,5 N
+transport-belt 0,4 N
+transport-belt 0,3 N
+transport-belt 0,2 N
+transport-belt 0,1 N
+transport-belt 0,0 N
+long-handed-inserter 2,4 W
+stone-furnace 4,4 recipe=iron-plate fuel=coal
+long-handed-inserter 6,4 W
+long-handed-inserter 2,2 W
+stone-furnace 4,2 recipe=iron-plate fuel=coal
+long-handed-inserter 6,2 W
+long-handed-inserter 2,0 W
+stone-furnace 4,0 recipe=iron-plate fuel=coal
+long-handed-inserter 6,0 W

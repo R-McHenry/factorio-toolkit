@@ -1,0 +1,5 @@
+fkp 3 kw_minepush_tap
+inst tap module origin 36,18 rot 0 box 0,0,10,0
+inst tap/parts literal origin 36,18 rot 0
+e tap/parts/1 inserter 36,18 S
+e tap/parts/2 inserter 46,18 S

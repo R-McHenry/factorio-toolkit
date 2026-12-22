@@ -67,7 +67,8 @@ def check():
         assert allcells[-78,50][0]=='iron-chest' and allcells[-78,51]==('inserter',0)
         assert all(allcells[x,52]==('transport-belt',12) for x in range(-111,-77))
         assert allcells[-112,52]==('transport-belt',8)
-        assert allcells[-112,53]==('splitter',8)
+        assert allcells[-112,53]==('transport-belt',8)
+        assert allcells[-113,52]==allcells[-80,50]==('long-handed-inserter',4)
         fuels=json.loads(Path('../fk/facts/data/facts.json').read_text())['fuels']
         bank=read_layout('kw_westmill_bank.fkp')
         ovens=[e.name for e in bank.entities.values() if 'furnace' in e.name]

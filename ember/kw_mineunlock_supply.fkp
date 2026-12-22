@@ -1,8 +1,8 @@
 fkp 3 kw_mineunlock_supply
 inst work module origin 36,18 rot 0 box 0,0,11,27
 inst work/parts literal origin 36,18 rot 0
-w 0 copper work/parts/52 work/parts/53
-w 0 copper work/parts/53 work/parts/54
+w 0 copper work/parts/50 work/parts/51
+w 0 copper work/parts/51 work/parts/52
 e work/parts/1 inserter 39,45 S
 e work/parts/2 transport-belt 39,44 W
 e work/parts/3 transport-belt 38,44 W
@@ -43,18 +43,16 @@ e work/parts/37 transport-belt 44,20 E
 e work/parts/38 transport-belt 45,20 E
 e work/parts/39 transport-belt 46,20
 e work/parts/40 transport-belt 46,19 E
-e work/parts/41 inserter 36,18 S
-e work/parts/42 inserter 46,18 S
-e work/parts/43 inserter 38,27 S
-e work/parts/44 transport-belt 38,26
-e work/parts/45 transport-belt 38,25
-e work/parts/46 transport-belt 38,24
-e work/parts/47 transport-belt 38,23
-e work/parts/48 transport-belt 38,22
-e work/parts/49 transport-belt 38,21
-e work/parts/50 transport-belt 38,20 E
-e work/parts/51 long-handed-inserter 38,18 S
-e work/parts/52 small-electric-pole 37,18
-e work/parts/53 small-electric-pole 39,25
-e work/parts/54 small-electric-pole 39,27
-e work/parts/55 small-electric-pole 47,18
+e work/parts/41 inserter 38,27 S
+e work/parts/42 transport-belt 38,26
+e work/parts/43 transport-belt 38,25
+e work/parts/44 transport-belt 38,24
+e work/parts/45 transport-belt 38,23
+e work/parts/46 transport-belt 38,22
+e work/parts/47 transport-belt 38,21
+e work/parts/48 transport-belt 38,20 E
+e work/parts/49 long-handed-inserter 38,18 S
+e work/parts/50 small-electric-pole 37,18
+e work/parts/51 small-electric-pole 39,25
+e work/parts/52 small-electric-pole 39,27
+e work/parts/53 small-electric-pole 47,18

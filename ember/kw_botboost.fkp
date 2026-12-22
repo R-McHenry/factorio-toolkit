@@ -1,0 +1,77 @@
+fkp 3 kw_botboost
+inst steel module origin -53,-7 rot 0 box 0,-1,33,16
+inst steel/works literal origin -53,-7 rot 0
+w 0 copper steel/works/4 steel/works/8
+w 0 copper steel/works/4 steel/works/11
+e steel/works/1 inserter -53,-7 W
+e steel/works/2 stone-furnace -51,-7
+e steel/works/3 inserter -50,-7 W
+e steel/works/4 small-electric-pole -52,-6
+e steel/works/5 inserter -53,0 W
+e steel/works/6 stone-furnace -51,0
+e steel/works/7 inserter -50,0 W
+e steel/works/8 small-electric-pole -52,1
+e steel/works/9 transport-belt -49,-7 E
+e steel/works/10 long-handed-inserter -47,-7 W
+e steel/works/11 small-electric-pole -47,-6
+e steel/works/12 transport-belt -45,-7 E
+e steel/works/13 transport-belt -44,-7 E
+e steel/works/14 transport-belt -43,-7 E
+e steel/works/15 transport-belt -42,-7 E
+e steel/works/16 transport-belt -41,-7 E
+e steel/works/17 transport-belt -40,-7 E
+e steel/works/18 transport-belt -39,-7 E
+e steel/works/19 transport-belt -38,-7 E
+e steel/works/20 transport-belt -37,-7 E
+e steel/works/21 long-handed-inserter -35,-7 W
+e steel/works/22 transport-belt -33,-7
+e steel/works/23 transport-belt -33,-8 E
+e steel/works/24 transport-belt -32,-8
+e steel/works/25 long-handed-inserter -30,-8 W
+e steel/works/26 transport-belt -28,-8 S
+e steel/works/27 transport-belt -28,-7 E
+e steel/works/28 transport-belt -27,-7 E
+e steel/works/29 long-handed-inserter -25,-7 W
+e steel/works/30 transport-belt -23,-7 S
+e steel/works/31 transport-belt -23,-6 E
+e steel/works/32 transport-belt -22,-6 E
+e steel/works/33 transport-belt -21,-6 E
+e steel/works/34 transport-belt -20,-6 E
+e steel/works/35 long-handed-inserter -20,-4
+e steel/works/36 transport-belt -49,0 E
+e steel/works/37 transport-belt -48,0 S
+e steel/works/38 transport-belt -48,1 S
+e steel/works/39 transport-belt -48,2 S
+e steel/works/40 long-handed-inserter -48,4
+e steel/works/41 transport-belt -48,6 W
+e steel/works/42 transport-belt -49,6 W
+e steel/works/43 long-handed-inserter -47,6 W
+e steel/works/44 transport-belt -45,6 S
+e steel/works/45 transport-belt -45,7 E
+e steel/works/46 transport-belt -44,7 E
+e steel/works/47 transport-belt -43,7 E
+e steel/works/48 transport-belt -42,7 E
+e steel/works/49 transport-belt -41,7 E
+e steel/works/50 transport-belt -40,7 E
+e steel/works/51 transport-belt -39,7 E
+e steel/works/52 transport-belt -38,7 E
+e steel/works/53 transport-belt -37,7 E
+e steel/works/54 transport-belt -36,7 E
+e steel/works/55 long-handed-inserter -34,7 W
+e steel/works/56 transport-belt -32,7 S
+e steel/works/57 transport-belt -32,8 S
+e steel/works/58 transport-belt -32,9 E
+e steel/works/59 transport-belt -31,9 E
+e steel/works/60 transport-belt -30,9 E
+e steel/works/61 transport-belt -29,9 E
+e steel/works/62 transport-belt -28,9 E
+e steel/works/63 transport-belt -27,9 E
+e steel/works/64 transport-belt -26,9 E
+e steel/works/65 transport-belt -25,9 E
+e steel/works/66 transport-belt -24,9 E
+e steel/works/67 transport-belt -23,9 E
+e steel/works/68 transport-belt -22,9 E
+e steel/works/69 transport-belt -21,9
+e steel/works/70 transport-belt -21,8 E
+e steel/works/71 transport-belt -20,8 E
+e steel/works/72 long-handed-inserter -20,6 S

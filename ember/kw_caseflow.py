@@ -11,11 +11,16 @@ from kw_masonry import terrain
 from kw_westbelts import compile_site
 
 NAME = 'kw_caseflow'
-ORDERS = """# Free the first full stack of blanks if the starter press lacks its output arm.
+ORDERS = """# The two belted blank presses can finish before their outlet arms.
+# Collect directly so the first storage chests can unlock the other shops.
 [
-  when time >= 106m15s and done cratePress and made roboport >= 3 and finished @-23,53 >= 3 and ghosts storage-chest >= 3
+  at 98m
+  when done caseShop and ghosts storage-chest >= 1
+  carry steel-plate 24 in @-4,6
+]
+on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and (finished @-23,53 >= 1 or finished @-28,70 >= 1) do [
   carry steel-chest 3 out @-23,53
-  carry steel-chest 3 in @-4,2 --slot 2
+  carry steel-chest 3 out @-28,70
 ]
 # The machine shop shares its steel belt and return bin with a second blank press.
 # Leave the early port orders alone and shut off at three network blanks.
@@ -89,6 +94,10 @@ def check(file, cat, base, tap):
         assert cond['first_signal']['name'] == 'storage-chest'
     assert 'on caseStock' in text and 'and have storage-chest < 6 and have steel-plate >= 69' in text
     assert cells[-4,2][0] == 'assembling-machine-1'
+    assert cells[-28,70][2]['recipe']=='steel-chest'
+    assert 'steel-chest=2' in text
+    assert 'on boxShuttle' in text
+    assert 'made roboport' not in next(line for line in text.splitlines() if line.startswith('on boxShuttle '))
     assert cat.recipe('storage-chest')['ingredients'][2]['name'] == 'steel-chest'
     assert 'recipe @-4,2 assembling-machine-1 storage-chest' in text
     print(file, 'checked western supply, cap and bin, starter press and final chest slot.')

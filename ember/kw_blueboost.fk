@@ -1,0 +1,5 @@
+module EngineBranch box (0,0) (12,2) {
+  lifts = Literal<file="kw_blueboost.ent"> @(0,0)
+  port engines: out engine-unit @(10,0,n)
+}
+branch = EngineBranch @(-30,11)

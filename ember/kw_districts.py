@@ -171,7 +171,7 @@ def compile_zones(save=False):
 WAVES = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 112m', 'plantWorks'),
     ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
-     'busPort coal steelrow mill cuMill plantEastIron east2 plantCopper'),
+     'busPort coal steelrow mill cuMill plantEastIron east2 plantCopper northClaim'),
     ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
      'shop plantUtilities labLine'),
     ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',

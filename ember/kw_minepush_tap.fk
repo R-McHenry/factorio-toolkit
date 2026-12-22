@@ -1,0 +1,6 @@
+module MineIron box (0,0) (10,0) {
+  parts = Literal<file="kw_minepush_tap.ent"> @(0,0)
+  port rounds: in iron-plate @(0,0,s)
+  port grenade: in iron-plate @(10,0,s)
+}
+tap = MineIron @(36,18)

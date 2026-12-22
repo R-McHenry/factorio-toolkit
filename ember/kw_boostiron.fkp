@@ -1,0 +1,29 @@
+fkp 3 kw_boostiron
+inst extra module origin -62,45 rot 0 box 0,-1,7,9
+inst extra/line literal origin -62,45 rot 0
+w 0 copper extra/line/4 extra/line/5
+w 0 copper extra/line/5 extra/line/6
+e extra/line/1 long-handed-inserter -61,54 S filters='[{"index":1,"name":"iron-ore"}]' use_filters=true
+e extra/line/2 transport-belt -61,52 W
+e extra/line/3 inserter -61,53 E
+e extra/line/4 small-electric-pole -61,51
+e extra/line/5 small-electric-pole -61,47
+e extra/line/6 small-electric-pole -55,47
+e extra/line/7 transport-belt -62,53
+e extra/line/8 transport-belt -62,52
+e extra/line/9 transport-belt -62,51
+e extra/line/10 transport-belt -62,50
+e extra/line/11 transport-belt -62,49
+e extra/line/12 transport-belt -62,48
+e extra/line/13 transport-belt -62,47
+e extra/line/14 transport-belt -62,46
+e extra/line/15 transport-belt -62,45
+e extra/line/16 long-handed-inserter -60,49 W
+e extra/line/17 stone-furnace -58,49 recipe=iron-plate fuel=coal
+e extra/line/18 long-handed-inserter -56,49 W
+e extra/line/19 long-handed-inserter -60,47 W
+e extra/line/20 stone-furnace -58,47 recipe=iron-plate fuel=coal
+e extra/line/21 long-handed-inserter -56,47 W
+e extra/line/22 long-handed-inserter -60,45 W
+e extra/line/23 stone-furnace -58,45 recipe=iron-plate fuel=coal
+e extra/line/24 long-handed-inserter -56,45 W

@@ -1,4 +1,6 @@
-module DirectTransfers box (-6,-2) (2,0) {
+import MineIron from "kw_minepush_tap.fk"
+module DirectTransfers box (-7,-2) (3,2) {
+  iron = MineIron @(-7,2)
   parts = Literal<file="kw_mineunlock_direct.ent"> @(0,0)
 }
 work = DirectTransfers @(43,16)

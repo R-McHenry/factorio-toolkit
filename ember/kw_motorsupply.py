@@ -76,7 +76,14 @@ def check(text,cat,stamps):
     p=parser.parse(text)
     parser.check(p)
     parser.check_names(p)
-    assert ORDERS in text and upgrades() in text
+    direct='motorQueue: paste kw_blueboost.fkp' in text
+    if direct:
+        from kw_blueboost import ORDER
+        assert ORDERS.split('# Keep a direct engine route')[0]+ORDER in text
+        stamps={k:v for k,v in stamps.items() if k!=SPLIT}
+    else:
+        assert ORDERS in text
+    assert upgrades() in text
     assert 'turn @-14,11 transport-belt N' in text
     assert 'westBlanks: paste kw_caseflow.fkp' in text
     cells={}
@@ -94,7 +101,7 @@ def check(text,cat,stamps):
 
     _,blocked,_,chunks=terrain()
     bill=Counter()
-    for x in (-20,-19,-15):
+    for x in (() if direct else (-20,-19,-15)):
         assert cells.pop((x,12))[:2]==('transport-belt',4)
     for stamp in stamps.values():
         for e in stamp.entities.values():
@@ -146,7 +153,11 @@ def check(text,cat,stamps):
     row(-53,-52,63,E)
     # Stop at an empty cell. A north-facing belt would dump steel onto ore.
     belt(-51,63,E)
-    assert (-50,63) not in cells
+    if 'steelExport: paste kw_steelexport.fkp' in text:
+        entity(-50,63,'inserter',W)
+        assert cells[-49,63][0]=='storage-chest'
+    else:
+        assert (-50,63) not in cells
     belt(-51,62,W)
     entity(-51,61,'long-handed-inserter',S)
     tunnel(-51,59,-51,54,N)
@@ -172,14 +183,24 @@ def check(text,cat,stamps):
         entity(x+1,17,'long-handed-inserter',S)
         belt(x,18,W)
         entity(x,13,'inserter',S)
-    row(-43,-21,12,E)
-    for y in (11,12):entity(-20,y,'splitter',E)
-    row(-19,-18,11,E)
-    belt(-17,11,S)
-    row(-17,-16,12,E)
-    entity(-16,11,'inserter',S)
-    assert cells[-16,10][0]=='passive-provider-chest'
-    tunnel(-19,12,-15,12,E)
+    if direct:
+        row(-43,-15,12,E)
+        for x in (-30,-24,-18):entity(x,13,'long-handed-inserter',S)
+        row(-30,-21,11,E)
+        row(-19,-18,11,W)
+        belt(-20,11,N)
+        belt(-20,10,E)
+        entity(-18,10,'long-handed-inserter',W)
+        assert cells[-16,10][0]=='passive-provider-chest'
+    else:
+        row(-43,-21,12,E)
+        for y in (11,12):entity(-20,y,'splitter',E)
+        row(-19,-18,11,E)
+        belt(-17,11,S)
+        row(-17,-16,12,E)
+        entity(-16,11,'inserter',S)
+        assert cells[-16,10][0]=='passive-provider-chest'
+        tunnel(-19,12,-15,12,E)
     col(-14,11,12,N)
     belt(-14,10,E)
     for x in range(25,59,3):

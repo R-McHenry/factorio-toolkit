@@ -191,10 +191,15 @@ def check(text=None):
     parse_plan(p)
     assert integrate(p)==p
     assert p.count('carry stone 50 in @-38,-17')==6
+    paired='steelExport: paste kw_steelexport.fkp' in p
+    if paired:
+        from kw_steelexport import PAIR
+        assert p.count(PAIR)==1
+        assert p.count('carry advanced-circuit 90 in @-16,53 --slot 2')==1
     for item in ('steel-plate','advanced-circuit','iron-gear-wheel'):
-        assert p.count(f'carry {item} 45 in @0,2')==2
+        assert p.count(f'carry {item} 45 in @0,2')==(3 if paired else 2)
         if local:
-            assert p.count(f'carry {item} 90 in @0,2')==1
+            assert p.count(f'carry {item} 90 in @0,2')==(0 if paired else 1)
     assert 'when done portChips\n  carry iron-plate 72 in @39,-27' in p
     cat=Catalog.load()
     occupied={}

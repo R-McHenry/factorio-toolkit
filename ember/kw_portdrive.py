@@ -64,7 +64,12 @@ on portFuel repeat 1200s when time >= 90m30s and have coal >= 90 and have robopo
   carry coal 12 in @-76,69 --inventory fuel
 ]
 # The press can start without its output chest. Robots collect directly while the bin is missing.
-on westPortBoards repeat 60s when done westPort and (finished @-60,66 >= 1 or time >= 114m) and have advanced-circuit >= 30 and have roboport < 8 do carry advanced-circuit 45 in @-56,66 --slot 2
+# Reserve a single set of reds until the first gear delivery becomes a port.
+[
+  when done westPort and (finished @-60,66 >= 12 or time >= 119m) and have advanced-circuit >= 45
+  carry advanced-circuit 45 in @-56,66 --slot 2
+]
+on westPortBoards repeat 90s when done westPort and finished @-56,66 >= 1 and have advanced-circuit >= 45 and have roboport < 8 do carry advanced-circuit 45 in @-56,66 --slot 2
 on westDispatch repeat 45s when finished @-56,66 >= 1 and ghosts roboport >= 1 and have roboport < 2 do carry roboport 2 out @-56,66
 on pressDispatch repeat 45s when finished @-16,53 >= 1 and ghosts roboport >= 1 and have roboport < 2 do carry roboport 2 out @-16,53
 # Give the first two new fast arms to the other shops. The third inlet feeds all twelve furnaces.
@@ -80,9 +85,22 @@ on pressDispatch repeat 45s when finished @-16,53 >= 1 and ghosts roboport >= 1 
   upgrade @-63,60 inserter fast-inserter
   upgrade @-62,66 inserter fast-inserter
 ]
-# Recover backed-up output from the last furnaces if their belt or pickup is unfinished.
-on westSteel76 repeat 120s when finished @-76,69 >= 6 and have steel-plate < 40 and have roboport < 8 do carry steel-plate 30 out @-76,69
-on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 and have roboport < 8 do carry steel-plate 30 out @-78,69
+# Recover output left in the furnaces while the steel bin or return is blocked.
+# All twelve are in construction range of the first pit relay.
+on westRecovery repeat 150s when done relaySteel and finished @-81,69 >= 8 and have steel-plate < 90 do [
+  carry steel-plate 32 out @-81,69
+  carry steel-plate 32 out @-83,69
+  carry steel-plate 32 out @-86,69
+  carry steel-plate 32 out @-88,69
+  carry steel-plate 32 out @-91,69
+  carry steel-plate 32 out @-93,69
+  carry steel-plate 32 out @-96,69
+  carry steel-plate 32 out @-98,69
+  carry steel-plate 32 out @-101,69
+  carry steel-plate 32 out @-103,69
+  carry steel-plate 32 out @-78,69
+  carry steel-plate 32 out @-76,69
+]
 """
 
 
@@ -125,15 +143,16 @@ CENTRES=(-103,-101,-98,-96,-93,-91,-88,-86,-83,-81,-78,-76)
 def controls():
     line=next(s for s in ORDERS.splitlines() if s.startswith('on westPortBoards '))
     test=parse_cond(line.split(' when ')[1].split(' do ')[0].replace('(', '( ').replace(')', ' )').split())[0]
-    def ready(made=1,red=30,ports=0,minute=108):
+    def ready(made=1,red=45,ports=0,minute=108):
         return holds(test,Look(tick=minute*3600,done=frozenset({'westPort'}),
-                               finished={(-60,66):made},stock={'advanced-circuit':red,'roboport':ports}))[0]
-    assert ready() and not ready(0) and ready(0,minute=114)
-    assert not ready(red=29) and not ready(ports=8)
+                               finished={(-56,66):made},stock={'advanced-circuit':red,'roboport':ports}))[0]
+    assert ready() and not ready(0) and not ready(0,minute=145)
+    assert not ready(red=44) and not ready(ports=8)
     assert 'when done westPort and made fast-inserter >= 3' in ORDERS
     assert 'when built westBooster and done westDraw' in ORDERS
     assert 'carry advanced-circuit 45 in @-56,66 --slot 2' in ORDERS
     assert all(f'carry coal 12 in @{x},69 --inventory fuel' in ORDERS for x in CENTRES)
+    assert all(ORDERS.count(f'carry steel-plate 32 out @{x},69')==1 for x in CENTRES)
 
 
 def layout_check(text,pads):

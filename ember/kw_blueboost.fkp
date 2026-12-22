@@ -1,0 +1,19 @@
+fkp 3 kw_blueboost
+inst branch module origin -30,11 rot 0 box 0,0,12,2
+inst branch/lifts literal origin -30,11 rot 0
+e branch/lifts/1 transport-belt -30,11 E
+e branch/lifts/2 transport-belt -29,11 E
+e branch/lifts/3 transport-belt -28,11 E
+e branch/lifts/4 transport-belt -27,11 E
+e branch/lifts/5 transport-belt -26,11 E
+e branch/lifts/6 transport-belt -25,11 E
+e branch/lifts/7 transport-belt -24,11 E
+e branch/lifts/8 transport-belt -23,11 E
+e branch/lifts/9 transport-belt -22,11 E
+e branch/lifts/10 transport-belt -21,11 E
+e branch/lifts/11 transport-belt -20,11
+e branch/lifts/12 transport-belt -19,11 W
+e branch/lifts/13 transport-belt -18,11 W
+e branch/lifts/14 long-handed-inserter -30,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/15 long-handed-inserter -24,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/16 long-handed-inserter -18,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true

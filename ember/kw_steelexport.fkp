@@ -1,0 +1,5 @@
+fkp 3 kw_steelexport
+inst overflow module origin -50,63 rot 0 box 0,0,1,0
+inst overflow/tap literal origin -50,63 rot 0
+e overflow/tap/1 inserter -50,63 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":135,"first_signal":{"name":"steel-plate","type":"item"}}'
+e overflow/tap/2 storage-chest -49,63 bar=3

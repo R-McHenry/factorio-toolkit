@@ -76,10 +76,13 @@ def check():
     assert link.dir(at[-63,56]) == 12
     assert all(not link.dir(at[-64,y]) for y in range(53,57))
     assert all(mix.dir(bank[x,52]) == 12 for x in range(-111,-63))
-    assert mix.dir(bank[-112,52]) == 8 and bank[-113,53].name == 'splitter'
-    assert all(mix.dir(bank[x,54]) == 12 for x in range(-116,-112))
+    assert mix.dir(bank[-112,52]) == mix.dir(bank[-112,53]) == 8
+    assert bank[-113,52].name=='long-handed-inserter' and mix.dir(bank[-113,52])==4
+    assert all(mix.dir(bank[-115,y])==8 for y in (52,53))
+    assert all(mix.dir(bank[x,54]) == 12 for x in range(-116,-114))
     assert bank[-117,59].name=='long-handed-inserter' and not mix.dir(bank[-117,59])
-    assert all(mix.dir(bank[-117,y]) == 8 for y in (54,55,56,57,61,62,63,64,65))
+    assert all(mix.dir(bank[-117,y]) == 8 for y in (54,55,56,61,62,63,64,65))
+    assert mix.dir(bank[-117,57])==12 and (-118,57) not in bank
     assert mix.dir(bank[-109,54]) == 8 and not mix.dir(bank[-109,66])
     print('Split pit coal feeds the west and north. Both iron rows reached. Western tunnel press checked.')
 

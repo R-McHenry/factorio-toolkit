@@ -91,21 +91,25 @@ def build():
     p.row(-157,-141,76)
     p.row(-156,-142,84)
     p.col(-141,78,84,'N')
-    p.row(-141,-141,77)
-    p.put('splitter',-140,77,'E')
-    p.col(-139,61,76,'N')
-    p.row(-139,-117,60)
+    # Each ten-drill row has its own route all the way to the furnaces.
+    p.row(-141,-139,77)
+    p.row(-140,-140,76)
+    p.col(-139,59,76,'N')
+    p.row(-139,-117,58)
+    p.col(-138,61,77,'N')
+    p.row(-138,-117,60)
     for q in [(-128,61),(-130,68),(-136,72),(-160,76),(-160,84)]:p.pole(*q)
     for x in (-154,-148,-142):
         for y in (72,80,88):p.pole(x,y)
-    p.save(PIT,'''module IronPit box (-160,60) (-117,88) {
+    p.save(PIT,'''module IronPit box (-160,58) (-117,88) {
   rows = Literal<file="kw_westmill_pit.ent"> @(0,0)
-  port ore: out iron-ore @(-117,60,e)
+  port upper: out iron-ore @(-117,58,e)
+  port lower: out iron-ore @(-117,60,e)
 }
 site = IronPit @(0,0)
 ''')
     # The two ore lanes stay on the surface. A long arm carries only the
-    # lower row's coal over the incoming ore, upstream of the splitter.
+    # lower row's coal over both ore lines. No shared splitter is required.
     from spine_build import build as compile_module
     compile_module(BLEND)
     p=Parts()
@@ -241,10 +245,7 @@ def check(p=None):
             assert q in belts and q not in visited,(q,goal)
             visited.add(q)
             kind,d,end=belts[q]
-            if kind=='splitter':
-                assert q[0]==-140 and d==4
-                q=(-139,76)
-                continue
+            assert kind!='splitter',q
             dx,dy=STEP[d]
             if end=='in':
                 choices=((q[0]+dx*i,q[1]+dy*i)for i in range(2,6))
@@ -253,22 +254,27 @@ def check(p=None):
                 q=peer
             else:q=q[0]+dx,q[1]+dy
         return visited|{goal}
-    for (x,y),d in drills.items():walk((x,y+2*STEP[d][1]),(-116,60))
-    walk((-64,52),(-112,53))
-    assert belts[-112,53]==belts[-113,53]==('splitter',8,None)
-    assert belts[-116,59]==belts[-116,60]==('splitter',4,None)
+    assert total['splitter']==0
+    for (x,y),d in drills.items():
+        walk((x,y+2*STEP[d][1]),(-109,55 if y<80 else 65))
+    walk((-64,52),(-109,55))
+    assert occupied[-113,52]==(BLEND,'long-handed-inserter',4)
+    assert (-111,52) in walk((-64,52),(-112,53))
+    walk((-115,52),(-117,57))
+    # Direct the pickup away from the ore running immediately below it.
+    assert belts[-117,57][1]==12 and (-118,57) not in belts
+    assert belts[-110,55]==belts[-110,65]==('transport-belt',4,None)
+    assert occupied[-117,59] == (BLEND,'long-handed-inserter',0)
+    for y in (58,60):
+        assert occupied[-117,y] == (PIT,'transport-belt',4)
+    walk((-117,61),(-109,65))
+    assert occupied[-80,50]==(BLEND,'long-handed-inserter',4)
+    assert occupied[-78,50][1]=='iron-chest'
+    walk((-82,50),(-109,55))
+    assert not any(n == 'underground-belt' for m,n,_ in occupied.values() if m == BLEND)
     path=walk((-108,60),(-59,60))
     for sign in (-1,1):
         y=60+5*sign
-        walk((-115,59 if sign<0 else 60),(-109,y))
-        if sign<0:
-            walk((-112,54),(-109,y))
-        else:
-            walk((-113,54),(-117,57))
-            assert occupied[-117,59] == (BLEND,'long-handed-inserter',0)
-            assert occupied[-117,60] == (PIT,'transport-belt',4)
-            walk((-117,61),(-109,y))
-            assert not any(n == 'underground-belt' for m,n,_ in occupied.values() if m == BLEND)
         assert belts[-109,y-sign][1]==(0 if sign<0 else 8)
         assert belts[-109,y+sign][1]==(8 if sign<0 else 0)
         feed=walk((-109,y),(-77,y))
