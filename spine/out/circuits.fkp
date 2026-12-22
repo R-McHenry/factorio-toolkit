@@ -87,6 +87,7 @@ w 0 copper +power/p13 +stands/p94_130
 w 0 copper +power/p14 +power/p16
 w 0 copper +power/p15 +power/p18
 w 0 copper +stands/p94_109 +stands/p94_116
+w 0 copper +stands/p94_109 +stands/p99_110
 w 0 copper +stands/p94_116 +stands/p94_123
 w 0 copper +stands/p94_123 +stands/p94_130
 w 0 copper +stands/p94_130 +stands/p94_137
@@ -117,6 +118,7 @@ e +stands/p94_123 small-electric-pole 94,123
 e +stands/p94_130 small-electric-pole 94,130
 e +stands/p94_137 small-electric-pole 94,137
 e +stands/p94_144 small-electric-pole 94,144
+e +stands/p99_110 small-electric-pole 99,110
 e row/0/a1/m/m assembling-machine-1 85,119 recipe=copper-cable
 e row/0/a2/m/m assembling-machine-1 88,119 recipe=copper-cable
 e row/0/a3/m/m assembling-machine-1 91,119 recipe=copper-cable

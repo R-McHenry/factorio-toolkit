@@ -64,11 +64,12 @@ wire loop red: count.count -> flux_out.gate, food_out.gate, egg1_in.gate, egg2_i
 shore = FluidPump<fluid=water> @(-55, -303, rot 1)
 net water: shore.out -> egg1.in2, egg2.in2, fuel.in2
 
-# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them
+# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them, by a hand
+# that needs no power: from cold it takes thirty (a tower and its exchangers hold some 13 MJ a degree)
 hot1 = Tower @(-54, -310)
 hot0 = Tower @(-54, -314)
-spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}]> @(-54, -308, rot 2)
-nuts = Spark<below=650, fuel=[{index: 1, name: jellynut, quality: normal, comparator: "="}, {index: 2, name: spoilage, quality: normal, comparator: "="}], hand=long-handed-inserter> @(-56, -310, rot 3)
+spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-54, -308, rot 2)
+nuts = Spark<below=650, fuel=[{index: 1, name: jellynut, quality: normal, comparator: "="}, {index: 2, name: spoilage, quality: normal, comparator: "="}, {index: 3, name: wood, quality: normal, comparator: "="}], hand=long-handed-inserter> @(-56, -310, rot 3)      # the jellynut's tower cuts wild trees too
 wire temp red: hot1.temp -> spark.gate, nuts.gate
 x1 = HeatExchanger @(-51, -310, rot 1)
 x0 = HeatExchanger @(-51, -314, rot 1)

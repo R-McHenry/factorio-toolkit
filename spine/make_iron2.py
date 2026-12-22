@@ -26,12 +26,24 @@ for y, row, x, out in ROWS:
         L += [f"underground-belt {x},{dive} S ug=in", f"underground-belt {x},{out} S ug=out"]
     bad = bad | rect(x, row, x, 39)
     print(f"row {y}: {len(way)} belts")
+# the four rows are not worth the same (the southern one is a third of the others), and steel lives on one column alone: a balancer where
+# they run side by side, Rory's (ents/rory4.ent, C:/fk/corpus), turned to run west: its cell (x, y) comes to (BX + y, 31 - x)
+BX, WEST = 160, dict(zip("NESW", "WNES"))
+over = rect(BX, 28, BX + 14, 31)
+at = lambda l: tuple(map(int, l.split(": ")[-1].split()[1].split(",")))
+L = [l for l in L if at(l) not in over]
+for l in open(os.path.join(HERE, "ents", "rory4.ent"), encoding="utf8"):
+    w = l.split()
+    if w and w[0][0] != "#":
+        x, y = map(int, w[1].split(","))
+        L.append(" ".join([w[0], f"{BX + y},{31 - x}", WEST[w[2]]] + w[3:]))
 stop = []
 for p in PORTS:
     q = next((x, y) for r in range(0, 20) for x, y in sorted(rect(p[0] - r, p[1] - r, p[0] + r, p[1] + r)) if not rect(x - 2, y - 2, x + 1, y + 1) & bad)
     stop.append(q)
     bad = bad | rect(q[0] - 2, q[1] - 2, q[0] + 1, q[1] + 1)
 L += [f"roboport {x},{y}" for x, y in stop] + [f"big-electric-pole {x},{y}" for x, y in poles(way, bad)]
+L += ["big-electric-pole 193,13"]            # the second port's power, from where the first port's robots reach (up to x 199)
 print("roboports", stop)
 ent("iron2", L)
 d, lay = district("iron2", box=(60, -72, 312, 40), edit=worked_out(), later={"iron2_join": ["lines/join"]})

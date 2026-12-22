@@ -172,21 +172,6 @@ transport-belt 178,31 W
 transport-belt 177,31 W
 transport-belt 176,31 W
 transport-belt 175,31 W
-transport-belt 174,31 W
-transport-belt 173,31 W
-transport-belt 172,31 W
-transport-belt 171,31 W
-transport-belt 170,31 W
-transport-belt 169,31 W
-transport-belt 168,31 W
-transport-belt 167,31 W
-transport-belt 166,31 W
-transport-belt 165,31 W
-transport-belt 164,31 W
-transport-belt 163,31 W
-transport-belt 162,31 W
-transport-belt 161,31 W
-transport-belt 160,31 W
 transport-belt 159,31 W
 transport-belt 158,31 W
 transport-belt 157,31 W
@@ -425,21 +410,6 @@ transport-belt 178,30 W
 transport-belt 177,30 W
 transport-belt 176,30 W
 transport-belt 175,30 W
-transport-belt 174,30 W
-transport-belt 173,30 W
-transport-belt 172,30 W
-transport-belt 171,30 W
-transport-belt 170,30 W
-transport-belt 169,30 W
-transport-belt 168,30 W
-transport-belt 167,30 W
-transport-belt 166,30 W
-transport-belt 165,30 W
-transport-belt 164,30 W
-transport-belt 163,30 W
-transport-belt 162,30 W
-transport-belt 161,30 W
-transport-belt 160,30 W
 transport-belt 159,30 W
 transport-belt 158,30 W
 transport-belt 157,30 W
@@ -693,21 +663,6 @@ transport-belt 178,29 W
 transport-belt 177,29 W
 transport-belt 176,29 W
 transport-belt 175,29 W
-transport-belt 174,29 W
-transport-belt 173,29 W
-transport-belt 172,29 W
-transport-belt 171,29 W
-transport-belt 170,29 W
-transport-belt 169,29 W
-transport-belt 168,29 W
-transport-belt 167,29 W
-transport-belt 166,29 W
-transport-belt 165,29 W
-transport-belt 164,29 W
-transport-belt 163,29 W
-transport-belt 162,29 W
-transport-belt 161,29 W
-transport-belt 160,29 W
 transport-belt 159,29 W
 transport-belt 158,29 W
 transport-belt 157,29 W
@@ -982,21 +937,6 @@ transport-belt 178,28 W
 transport-belt 177,28 W
 transport-belt 176,28 W
 transport-belt 175,28 W
-transport-belt 174,28 W
-transport-belt 173,28 W
-transport-belt 172,28 W
-transport-belt 171,28 W
-transport-belt 170,28 W
-transport-belt 169,28 W
-transport-belt 168,28 W
-transport-belt 167,28 W
-transport-belt 166,28 W
-transport-belt 165,28 W
-transport-belt 164,28 W
-transport-belt 163,28 W
-transport-belt 162,28 W
-transport-belt 161,28 W
-transport-belt 160,28 W
 transport-belt 159,28 W
 transport-belt 158,28 W
 transport-belt 157,28 W
@@ -1086,6 +1026,58 @@ transport-belt 63,29 S
 transport-belt 63,30 S
 transport-belt 63,31 S
 transport-belt 63,32 S
+transport-belt 160,31 W
+transport-belt 160,30 W
+transport-belt 160,29 W
+transport-belt 160,28 W
+transport-belt 161,31 W
+transport-belt 161,30 W
+transport-belt 161,29 W
+transport-belt 161,28 W
+transport-belt 162,31 W
+transport-belt 162,30 W
+transport-belt 162,29 W
+transport-belt 162,28 W
+splitter 163,30 W
+splitter 163,28 W
+transport-belt 164,31 W
+underground-belt 164,30 W ug=out
+underground-belt 164,29 W ug=out
+transport-belt 164,28 W
+transport-belt 165,31 W
+transport-belt 165,30 S
+transport-belt 165,29 N
+transport-belt 165,28 W
+splitter 166,29 W
+transport-belt 167,31 N
+transport-belt 167,30 W
+transport-belt 167,29 W
+transport-belt 167,28 S
+transport-belt 168,31 W
+underground-belt 168,30 W ug=in
+underground-belt 168,29 W ug=in
+transport-belt 168,28 W
+transport-belt 169,31 W
+splitter 169,29 W
+transport-belt 169,28 W
+splitter 170,30 W
+splitter 170,28 W
+transport-belt 171,31 W
+transport-belt 171,30 W
+transport-belt 171,29 W
+transport-belt 171,28 W
+transport-belt 172,31 W
+transport-belt 172,30 W
+transport-belt 172,29 W
+transport-belt 172,28 W
+transport-belt 173,31 W
+transport-belt 173,30 W
+transport-belt 173,29 W
+transport-belt 173,28 W
+transport-belt 174,31 W
+transport-belt 174,30 W
+transport-belt 174,29 W
+transport-belt 174,28 W
 roboport 145,20
 roboport 190,10
 roboport 232,-20
@@ -1102,3 +1094,4 @@ big-electric-pole 122,27
 big-electric-pole 96,27
 big-electric-pole 68,28
 big-electric-pole 62,28
+big-electric-pole 193,13
