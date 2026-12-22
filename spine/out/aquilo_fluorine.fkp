@@ -1,0 +1,288 @@
+fkp 3 aquilo
+inst cool1 module origin 10,-14 rot 1 box -2,-2,2,2
+inst cool1/m literal origin 10,-14 rot 1
+inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
+inst cool2/m literal origin 18,-11 rot 3
+inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
+inst fuel/m literal origin -24,-21 rot 0
+inst gun module origin -1,-20 rot 1 box -2,-2,2,2
+inst gun/m literal origin -1,-20 rot 1
+inst hands literal origin 0,0 rot 0
+inst hot0 module origin -20,-19 rot 0 box -1,-1,1,1
+inst hot0/m literal origin -20,-19 rot 0
+inst hot1 module origin -20,-23 rot 0 box -1,-1,1,1
+inst hot1/m literal origin -20,-23 rot 0
+inst jack module origin -16,-30 rot 3 box -1,-1,1,1
+inst jack/m literal origin -16,-30 rot 3
+inst ket module origin 4,7 rot 1 box -2,-2,2,2
+inst ket/m literal origin 4,7 rot 1
+inst li1 module origin -9,7 rot 2 box -1,-1,1,1
+inst li1/m literal origin -9,7 rot 2
+inst li2 module origin -2,7 rot 2 box -1,-1,1,1
+inst li2/m literal origin -2,7 rot 2
+inst melt module origin -24,-14 rot 0 box -1,-1,1,1
+inst melt/m literal origin -24,-14 rot 0
+inst part module origin -29,-14 rot 0 box -1,-1,1,1
+inst part/m literal origin -29,-14 rot 0
+inst pk1 module origin -5,-4 rot 1 box -2,-2,2,2
+inst pk1/m literal origin -5,-4 rot 1
+inst pk2 module origin 3,-4 rot 1 box -2,-2,2,2
+inst pk2/m literal origin 3,-4 rot 1
+inst pk3 module origin 11,-4 rot 1 box -2,-2,2,2
+inst pk3/m literal origin 11,-4 rot 1
+inst pk4 module origin 12,4 rot 3 box -2,-2,2,2
+inst pk4/m literal origin 12,4 rot 3
+inst quant module origin -5,-14 rot 0 box -2,-2,1,1
+inst quant/m literal origin -5,-14 rot 0
+inst sea module origin -34,-11 rot 3 box 0,0,0,0
+inst sea/m literal origin -34,-11 rot 3
+inst spark0 module origin -22,-18 rot 3 box 0,0,0,0
+inst spark0/l literal origin -22,-18 rot 3
+inst spark1 module origin -22,-24 rot 3 box 0,0,0,0
+inst spark1/l literal origin -22,-24 rot 3
+inst t1 module origin -13,-23 rot 1 box -1,-2,1,2
+inst t1/m literal origin -13,-23 rot 1
+inst t2 module origin -8,-23 rot 1 box -1,-2,1,2
+inst t2/m literal origin -8,-23 rot 1
+inst t3 module origin -13,-19 rot 1 box -1,-2,1,2
+inst t3/m literal origin -13,-19 rot 1
+inst t4 module origin -8,-19 rot 1 box -1,-2,1,2
+inst t4/m literal origin -8,-19 rot 1
+inst x0 module origin -17,-19 rot 1 box -1,-1,1,0
+inst x0/m literal origin -17,-19 rot 1
+inst x1 module origin -17,-23 rot 1 box -1,-1,1,0
+inst x1/m literal origin -17,-23 rot 1
+net ammonia
+net brine
+net cold
+net crude
+net fluor
+net hot
+net sol
+net steam0
+net steam1
+net water
+cover power
+cover stands
+w 0 copper hands/fluorine_pole0 hands/fluorine_pole1
+w 0 copper hands/fluorine_pole1 hands/fluorine_pole2
+w 0 copper hands/fluorine_pole2 hands/fluorine_pole3
+w 0 copper hands/fluorine_pole3 hands/fluorine_pole4
+w 0 copper hands/fluorine_pole4 hands/fluorine_pole5
+w 0 copper hands/fluorine_pole5 hands/fluorine_pole6
+w 0 copper hands/fluorine_pole6 hands/fluorine_pole7
+w 0 copper hands/fluorine_pole7 hands/fluorine_pole8
+w 0 copper hands/fluorine_pole8 hands/fluorine_pole9
+w 0 copper hands/fluorine_pole9 hands/fluorine_pole10
+e hands/fluorine_jack pumpjack -50,63
+e hands/fluorine_pole0 medium-electric-pole -5,14
+e hands/fluorine_pole1 medium-electric-pole -7,21
+e hands/fluorine_pole2 medium-electric-pole -6,29
+e hands/fluorine_pole3 medium-electric-pole -9,37
+e hands/fluorine_pole4 medium-electric-pole -9,46
+e hands/fluorine_pole5 medium-electric-pole -14,53
+e hands/fluorine_pole6 medium-electric-pole -22,55
+e hands/fluorine_pole7 medium-electric-pole -31,55
+e hands/fluorine_pole8 medium-electric-pole -40,55
+e hands/fluorine_pole9 medium-electric-pole -46,61
+e hands/fluorine_pole10 medium-electric-pole -51,61
+e hands/fluorine_warm0_14 heat-pipe 0,14
+e hands/fluorine_warm0_15 heat-pipe 0,15
+e hands/fluorine_warm-1_15 heat-pipe -1,15
+e hands/fluorine_warm-3_16 heat-pipe -3,16
+e hands/fluorine_warm-4_16 heat-pipe -4,16
+e hands/fluorine_warm-5_16 heat-pipe -5,16
+e hands/fluorine_warm-6_16 heat-pipe -6,16
+e hands/fluorine_warm-7_16 heat-pipe -7,16
+e hands/fluorine_warm-8_16 heat-pipe -8,16
+e hands/fluorine_warm-9_16 heat-pipe -9,16
+e hands/fluorine_warm-9_25 heat-pipe -9,25
+e hands/fluorine_warm-9_26 heat-pipe -9,26
+e hands/fluorine_warm-9_27 heat-pipe -9,27
+e hands/fluorine_warm-9_28 heat-pipe -9,28
+e hands/fluorine_warm-9_29 heat-pipe -9,29
+e hands/fluorine_warm-9_30 heat-pipe -9,30
+e hands/fluorine_warm-9_31 heat-pipe -9,31
+e hands/fluorine_warm-9_32 heat-pipe -9,32
+e hands/fluorine_warm-10_12 heat-pipe -10,12
+e hands/fluorine_warm-10_13 heat-pipe -10,13
+e hands/fluorine_warm-10_14 heat-pipe -10,14
+e hands/fluorine_warm-10_15 heat-pipe -10,15
+e hands/fluorine_warm-10_16 heat-pipe -10,16
+e hands/fluorine_warm-10_17 heat-pipe -10,17
+e hands/fluorine_warm-10_18 heat-pipe -10,18
+e hands/fluorine_warm-10_19 heat-pipe -10,19
+e hands/fluorine_warm-10_20 heat-pipe -10,20
+e hands/fluorine_warm-10_21 heat-pipe -10,21
+e hands/fluorine_warm-10_22 heat-pipe -10,22
+e hands/fluorine_warm-10_23 heat-pipe -10,23
+e hands/fluorine_warm-10_24 heat-pipe -10,24
+e hands/fluorine_warm-10_25 heat-pipe -10,25
+e hands/fluorine_warm-10_32 heat-pipe -10,32
+e hands/fluorine_warm-10_33 heat-pipe -10,33
+e hands/fluorine_warm-11_33 heat-pipe -11,33
+e hands/fluorine_warm-11_34 heat-pipe -11,34
+e hands/fluorine_warm-12_34 heat-pipe -12,34
+e hands/fluorine_warm-12_35 heat-pipe -12,35
+e hands/fluorine_warm-12_36 heat-pipe -12,36
+e hands/fluorine_warm-12_37 heat-pipe -12,37
+e hands/fluorine_warm-12_38 heat-pipe -12,38
+e hands/fluorine_warm-12_39 heat-pipe -12,39
+e hands/fluorine_warm-12_40 heat-pipe -12,40
+e hands/fluorine_warm-12_41 heat-pipe -12,41
+e hands/fluorine_warm-12_42 heat-pipe -12,42
+e hands/fluorine_warm-12_43 heat-pipe -12,43
+e hands/fluorine_warm-12_44 heat-pipe -12,44
+e hands/fluorine_warm-12_45 heat-pipe -12,45
+e hands/fluorine_warm-12_46 heat-pipe -12,46
+e hands/fluorine_warm-12_47 heat-pipe -12,47
+e hands/fluorine_warm-12_48 heat-pipe -12,48
+e hands/fluorine_warm-12_49 heat-pipe -12,49
+e hands/fluorine_warm-13_49 heat-pipe -13,49
+e hands/fluorine_warm-13_50 heat-pipe -13,50
+e hands/fluorine_warm-13_51 heat-pipe -13,51
+e hands/fluorine_warm-14_49 heat-pipe -14,49
+e hands/fluorine_warm-14_51 heat-pipe -14,51
+e hands/fluorine_warm-14_52 heat-pipe -14,52
+e hands/fluorine_warm-15_52 heat-pipe -15,52
+e hands/fluorine_warm-15_53 heat-pipe -15,53
+e hands/fluorine_warm-16_53 heat-pipe -16,53
+e hands/fluorine_warm-16_54 heat-pipe -16,54
+e hands/fluorine_warm-17_54 heat-pipe -17,54
+e hands/fluorine_warm-17_55 heat-pipe -17,55
+e hands/fluorine_warm-17_56 heat-pipe -17,56
+e hands/fluorine_warm-17_57 heat-pipe -17,57
+e hands/fluorine_warm-17_58 heat-pipe -17,58
+e hands/fluorine_warm-18_58 heat-pipe -18,58
+e hands/fluorine_warm-19_58 heat-pipe -19,58
+e hands/fluorine_warm-20_58 heat-pipe -20,58
+e hands/fluorine_warm-21_58 heat-pipe -21,58
+e hands/fluorine_warm-22_58 heat-pipe -22,58
+e hands/fluorine_warm-23_58 heat-pipe -23,58
+e hands/fluorine_warm-24_58 heat-pipe -24,58
+e hands/fluorine_warm-25_58 heat-pipe -25,58
+e hands/fluorine_warm-26_58 heat-pipe -26,58
+e hands/fluorine_warm-27_58 heat-pipe -27,58
+e hands/fluorine_warm-28_58 heat-pipe -28,58
+e hands/fluorine_warm-29_58 heat-pipe -29,58
+e hands/fluorine_warm-30_58 heat-pipe -30,58
+e hands/fluorine_warm-31_58 heat-pipe -31,58
+e hands/fluorine_warm-32_58 heat-pipe -32,58
+e hands/fluorine_warm-33_58 heat-pipe -33,58
+e hands/fluorine_warm-34_58 heat-pipe -34,58
+e hands/fluorine_warm-35_58 heat-pipe -35,58
+e hands/fluorine_warm-36_58 heat-pipe -36,58
+e hands/fluorine_warm-37_58 heat-pipe -37,58
+e hands/fluorine_warm-38_58 heat-pipe -38,58
+e hands/fluorine_warm-39_58 heat-pipe -39,58
+e hands/fluorine_warm-40_58 heat-pipe -40,58
+e hands/fluorine_warm-41_58 heat-pipe -41,58
+e hands/fluorine_warm-42_58 heat-pipe -42,58
+e hands/fluorine_warm-43_58 heat-pipe -43,58
+e hands/fluorine_warm-44_58 heat-pipe -44,58
+e hands/fluorine_warm-45_58 heat-pipe -45,58
+e hands/fluorine_warm-46_58 heat-pipe -46,58
+e hands/fluorine_warm-47_58 heat-pipe -47,58
+e hands/fluorine_warm-47_59 heat-pipe -47,59
+e hands/fluorine_warm-47_60 heat-pipe -47,60
+e hands/fluorine_warm-47_61 heat-pipe -47,61
+e hands/fluorine_warm-47_62 heat-pipe -47,62
+e hands/fluorine_warm-48_62 heat-pipe -48,62
+e ~fluor/line0 pipe -49,61 net=fluor
+e ~fluor/line1 pipe -48,61 net=fluor
+e ~fluor/line2 pipe -48,60 net=fluor
+e ~fluor/line3 pipe -48,59 net=fluor
+e ~fluor/line4 pipe -48,58 net=fluor
+e ~fluor/line5 pipe -48,57 net=fluor
+e ~fluor/line6 pipe -47,57 net=fluor
+e ~fluor/line7 pipe -46,57 net=fluor
+e ~fluor/line8 pipe -45,57 net=fluor
+e ~fluor/line9 pipe -44,57 net=fluor
+e ~fluor/line10 pipe -43,57 net=fluor
+e ~fluor/line11 pipe -42,57 net=fluor
+e ~fluor/line12 pipe -41,57 net=fluor
+e ~fluor/line13 pipe -40,57 net=fluor
+e ~fluor/line14 pipe -39,57 net=fluor
+e ~fluor/line15 pipe -38,57 net=fluor
+e ~fluor/line16 pipe -37,57 net=fluor
+e ~fluor/line17 pipe -36,57 net=fluor
+e ~fluor/line18 pipe -35,57 net=fluor
+e ~fluor/line19 pipe -34,57 net=fluor
+e ~fluor/line20 pipe -33,57 net=fluor
+e ~fluor/line21 pipe -32,57 net=fluor
+e ~fluor/line22 pipe -31,57 net=fluor
+e ~fluor/line23 pipe -30,57 net=fluor
+e ~fluor/line24 pipe -29,57 net=fluor
+e ~fluor/line25 pipe -28,57 net=fluor
+e ~fluor/line26 pipe -27,57 net=fluor
+e ~fluor/line27 pipe -26,57 net=fluor
+e ~fluor/line28 pipe -25,57 net=fluor
+e ~fluor/line29 pipe -24,57 net=fluor
+e ~fluor/line30 pipe -23,57 net=fluor
+e ~fluor/line31 pipe -22,57 net=fluor
+e ~fluor/line32 pipe -21,57 net=fluor
+e ~fluor/line33 pipe -20,57 net=fluor
+e ~fluor/line34 pipe -19,57 net=fluor
+e ~fluor/line35 pipe -18,57 net=fluor
+e ~fluor/line36 pipe -18,56 net=fluor
+e ~fluor/line37 pipe -18,55 net=fluor
+e ~fluor/line38 pipe -18,54 net=fluor
+e ~fluor/line39 pipe -18,53 net=fluor
+e ~fluor/line40 pipe -17,53 net=fluor
+e ~fluor/line41 pipe -17,52 net=fluor
+e ~fluor/line42 pipe -16,52 net=fluor
+e ~fluor/line43 pipe -16,51 net=fluor
+e ~fluor/line44 pipe -15,51 net=fluor
+e ~fluor/line45 pipe -15,50 net=fluor
+e ~fluor/line46 pipe-to-ground -14,50 W net=fluor
+e ~fluor/line48 pipe-to-ground -12,50 E net=fluor
+e ~fluor/line49 pipe -11,50 net=fluor
+e ~fluor/line50 pipe -11,49 net=fluor
+e ~fluor/line51 pipe -11,48 net=fluor
+e ~fluor/line52 pipe -11,47 net=fluor
+e ~fluor/line53 pipe -11,46 net=fluor
+e ~fluor/line54 pipe -11,45 net=fluor
+e ~fluor/line55 pipe -11,44 net=fluor
+e ~fluor/line56 pipe -11,43 net=fluor
+e ~fluor/line57 pipe -11,42 net=fluor
+e ~fluor/line58 pipe -11,41 net=fluor
+e ~fluor/line59 pipe -11,40 net=fluor
+e ~fluor/line60 pipe -11,39 net=fluor
+e ~fluor/line61 pipe -11,38 net=fluor
+e ~fluor/line62 pipe -11,37 net=fluor
+e ~fluor/line63 pipe -11,36 net=fluor
+e ~fluor/line64 pipe -11,35 net=fluor
+e ~fluor/line65 pipe -10,35 net=fluor
+e ~fluor/line66 pipe -10,34 net=fluor
+e ~fluor/line67 pipe -9,34 net=fluor
+e ~fluor/line68 pipe -9,33 net=fluor
+e ~fluor/line69 pipe -8,33 net=fluor
+e ~fluor/line70 pipe -8,32 net=fluor
+e ~fluor/line71 pipe -8,31 net=fluor
+e ~fluor/line72 pipe -8,30 net=fluor
+e ~fluor/line73 pipe -8,29 net=fluor
+e ~fluor/line74 pipe -8,28 net=fluor
+e ~fluor/line75 pipe -8,27 net=fluor
+e ~fluor/line76 pipe -8,26 net=fluor
+e ~fluor/line77 pipe -8,25 net=fluor
+e ~fluor/line78 pipe -8,24 net=fluor
+e ~fluor/line79 pipe -9,24 net=fluor
+e ~fluor/line80 pipe -9,23 net=fluor
+e ~fluor/line81 pipe -9,22 net=fluor
+e ~fluor/line82 pipe -9,21 net=fluor
+e ~fluor/line83 pipe -9,20 net=fluor
+e ~fluor/line84 pipe -9,19 net=fluor
+e ~fluor/line85 pipe -9,18 net=fluor
+e ~fluor/line86 pipe -9,17 net=fluor
+e ~fluor/line87 pipe -8,17 net=fluor
+e ~fluor/line88 pipe -7,17 net=fluor
+e ~fluor/line89 pipe -6,17 net=fluor
+e ~fluor/line90 pipe -5,17 net=fluor
+e ~fluor/line91 pipe -4,17 net=fluor
+e ~fluor/line92 pipe -3,17 net=fluor
+e ~fluor/line93 pipe -2,17 net=fluor
+e ~fluor/line94 pipe -2,16 net=fluor
+e ~fluor/line95 pipe -1,16 net=fluor
+e ~fluor/line96 pipe 0,16 net=fluor
+e ~fluor/line97 pipe 1,16 net=fluor
+e ~fluor/line98 pipe 1,15 net=fluor

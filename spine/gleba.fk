@@ -2,7 +2,7 @@
 # yumako and jellynut a lane each, past the two choppers and on to a heating tower, so it never stands. Chopped fruit goes
 # from machine to machine by hand; the nutrient maker feeds the two egg chambers at its sides. Every hand onto the loop
 # stops at its item's limit, and spoilage and spare seeds leave the loop for a second heating tower.
-import Biochamber, FluidPump from "cast.fk"
+import Biochamber, FluidPump, Spark, Tower from "cast.fk"
 import OffshorePump, HeatExchanger, SteamTurbine from "power.fk"
 import Reader, Onto from "sushi.fk"
 
@@ -32,22 +32,6 @@ module Spare<makes, stock, over, hand = inserter> box (0, 0) (0, 0) {
   set h: logistic_condition = {first_signal: {type: item, name: $makes}, comparator: "<", constant: $stock}
   port gate: wire h.circuit
 }
-module Tower box (-1, -1) (1, 1) {
-  m = Literal<file="ents/single.ent", entity=heating-tower> @(0, 0)
-  set m: read_temperature = true
-  set m: temperature_signal = {type: virtual, name: signal-T}
-  port temp: wire m.circuit
-}
-# A hand that fuels a tower while it is cooler than `below`: only what is not chopped gives no seed, so no yumako burns.
-module Spark<below, fuel, hand = inserter> box (0, 0) (0, 0) {
-  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
-  set h: use_filters = true
-  set h: filters = $fuel
-  set h: circuit_enabled = true
-  set h: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
-  port gate: wire h.circuit
-}
-
 # the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel
 fiber = Biochamber<recipe=carbon-fiber> @(-78, -297)
 mash = Biochamber<recipe=yumako-processing> @(-74, -297)

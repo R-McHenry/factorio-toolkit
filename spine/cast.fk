@@ -55,3 +55,31 @@ module Biochamber<recipe> box (-1, -1) (1, 1) {
   port in1: in @m.fluid1
   port in2: in @m.fluid2
 }
+
+# 5x5: three fluids in at the south edge, three out at the north (a recipe of two fluids takes the first and the third); west and east of a belt's plants with rot 1.
+module Cryo<recipe, mods = []> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=cryogenic-plant, recipe=$recipe> @(0, 0)
+  set m: modules = $mods
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port in3: in @m.fluid3
+  port out1: out @m.fluid4
+}
+# A heating tower that says how hot it is, as T.
+module Tower box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=heating-tower> @(0, 0)
+  set m: read_temperature = true
+  set m: temperature_signal = {type: virtual, name: signal-T}
+  port temp: wire m.circuit
+}
+# A hand that fuels a tower while it is cooler than `below`: only what is not chopped gives no seed, so no yumako burns.
+module Spark<below, fuel, hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = $fuel
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
+  port gate: wire h.circuit
+}

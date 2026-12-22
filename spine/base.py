@@ -33,10 +33,14 @@ def hard(planet):
         g = read_terrain(os.path.join(HERE, f"ground-{planet}.txt"))
         SITES[planet] = frozenset(g.blocking()) | frozenset(g.cliffs)
         SITES[planet, "wet"] = frozenset(g.blocking())
-        f = os.path.join(HERE, f"ground-{planet}-wet.txt")      # wetland, which the survey does not count as blocked
+        f = os.path.join(HERE, f"ground-{planet}-wet.txt")      # wetland and ice, which the survey does not count as blocked
         if os.path.exists(f):
             rows = [l.split() for l in open(f) if len(l.split()) == 2 and l.split()[0].lstrip("-").isdigit()]
-            SITES[planet] |= {(x, int(y)) for y, r in rows for x, c in enumerate(r, -130) if c in "wyj~"}
+            wet = {(x, int(y)): c for y, r in rows for x, c in enumerate(r, -130)}
+            if planet == "aquilo":                              # there ice bears machines on concrete, and only the sea is hard
+                SITES[planet], SITES[planet, "ice"] = frozenset(c for c in wet if wet[c] == "~"), frozenset(c for c in wet if wet[c] in "i%clf")
+            else:
+                SITES[planet] |= {c for c in wet if wet[c] in "wyj~"}
     return SITES[planet]
 
 

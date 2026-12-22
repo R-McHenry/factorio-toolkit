@@ -9,8 +9,8 @@ inst loop module origin 0,0 rot 0 box 94,236,99,296
 inst loop/l literal origin 0,0 rot 0
 inst metal module origin 95,288 rot 3 box 0,0,0,0
 inst metal/l literal origin 95,288 rot 3
-inst pad module origin 91,291 rot 0 box -4,-4,3,3
-inst pad/m literal origin 91,291 rot 0
+inst pad module origin 90,290 rot 0 box -4,-4,3,3
+inst pad/m literal origin 90,290 rot 0
 inst purple module origin 95,254 rot 3 box 0,0,0,0
 inst purple/l literal origin 95,254 rot 3
 inst r1 module origin 96,254 rot 0 box 0,0,0,0
@@ -26,15 +26,15 @@ inst yellow/l literal origin 98,278 rot 1
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p1 +power/p4
-w 0 copper +power/p2 +power/p3
-w 0 copper +power/p2 +power/p7
-w 0 copper +power/p3 +stands/p85_248
-w 0 copper +power/p4 +stands/p82_276
-w 0 copper +power/p5 +power/p6
-w 0 copper +power/p5 +stands/p81_227
-w 0 copper +power/p6 +stands/p79_241
-w 0 copper +power/p7 +stands/p82_262
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p3 +stands/p82_276
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +stands/p84_227
+w 0 copper +power/p5 +stands/p95_228
+w 0 copper +power/p6 +stands/p82_262
+w 0 copper +power/p6 +stands/p83_249
+w 0 copper +stands/p76_245 +stands/p79_241
 w 0 copper +stands/p79_241 +stands/p80_242
 w 0 copper +stands/p79_262 +stands/p82_262
 w 0 copper +stands/p80_242 +stands/p83_249
@@ -54,14 +54,14 @@ w c3 red charge/l/h metal/l/h
 w c3 red charge/l/h r3/r/b
 w c3 red cryo/l/h farm/l/h
 w c3 red metal/l/h space/l/h
-e +power/p0 medium-electric-pole 98,288 power=0
+e +power/p0 medium-electric-pole 94,288 power=0
 e +power/p1 medium-electric-pole 95,281 power=0
 e +power/p2 medium-electric-pole 95,257 power=0
-e +power/p3 medium-electric-pole 90,250 power=0
-e +power/p4 medium-electric-pole 90,274 power=0
-e +power/p5 medium-electric-pole 74,229 power=0
-e +power/p6 medium-electric-pole 74,234 power=0
-e +power/p7 medium-electric-pole 87,259 power=0
+e +power/p3 medium-electric-pole 90,280 power=0
+e +power/p4 medium-electric-pole 86,222 power=0
+e +power/p5 medium-electric-pole 91,220 power=0
+e +power/p6 medium-electric-pole 86,257 power=0
+e +stands/p76_245 medium-electric-pole 76,245
 e +stands/p79_241 medium-electric-pole 79,241
 e +stands/p79_262 medium-electric-pole 79,262
 e +stands/p80_242 medium-electric-pole 80,242
@@ -77,9 +77,9 @@ e +stands/p87_238 medium-electric-pole 87,238
 e +stands/p94_228 small-electric-pole 94,228
 e +stands/p95_228 medium-electric-pole 95,228
 e +stands/p95_237 medium-electric-pole 95,237
-e charge/l/h inserter 95,289 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electromagnetic-science-pack","quality":"normal"}]' use_filters=true
-e cryo/l/h inserter 95,291 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"cryogenic-science-pack","quality":"normal"}]' use_filters=true
-e farm/l/h inserter 95,290 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"agricultural-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"agricultural-science-pack","quality":"normal"}]' use_filters=true
+e charge/l/h long-handed-inserter 95,289 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electromagnetic-science-pack","quality":"normal"}]' use_filters=true
+e cryo/l/h long-handed-inserter 95,291 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"cryogenic-science-pack","quality":"normal"}]' use_filters=true
+e farm/l/h long-handed-inserter 95,290 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"agricultural-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"agricultural-science-pack","quality":"normal"}]' use_filters=true
 e loop/l/1 transport-belt 96,236 S
 e loop/l/2 transport-belt 96,237 S
 e loop/l/3 transport-belt 96,238 S
@@ -201,11 +201,11 @@ e loop/l/118 transport-belt 97,237
 e loop/l/119 transport-belt 97,236
 e loop/l/120 transport-belt 94,254 S
 e loop/l/121 transport-belt 94,255 S
-e metal/l/h inserter 95,288 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"metallurgic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallurgic-science-pack","quality":"normal"}]' use_filters=true
-e pad/m/m cargo-landing-pad 91,291
+e metal/l/h long-handed-inserter 95,288 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"metallurgic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallurgic-science-pack","quality":"normal"}]' use_filters=true
+e pad/m/m cargo-landing-pad 90,290
 e purple/l/h inserter 95,254 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"production-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"production-science-pack","quality":"normal"}]' use_filters=true
 e r1/r/b transport-belt 96,254 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e r2/r/b transport-belt 97,278 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e r3/r/b transport-belt 96,289 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e space/l/h inserter 95,287 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"space-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' use_filters=true
+e space/l/h long-handed-inserter 95,287 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"space-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' use_filters=true
 e yellow/l/h inserter 98,278 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"utility-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"utility-science-pack","quality":"normal"}]' use_filters=true

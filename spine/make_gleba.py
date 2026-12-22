@@ -19,7 +19,7 @@ def pick(*items):
     return " use_filters=true filters='" + json.dumps(f, separators=(",", ":")) + "'"
 
 
-yard = ["pad: cargo-landing-pad -85,-279", "silo: rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true",
+yard = ["pad: cargo-landing-pad -84,-278", "silo: rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true",
         "requester-chest -59,-279 " + ask({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50}), "fast-inserter -60,-279 E",
         "assembling-machine-2 -75,-273 recipe=rocket-silo",
         "requester-chest -72,-273 " + ask({"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000}),

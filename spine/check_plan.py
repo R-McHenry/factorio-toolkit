@@ -42,7 +42,7 @@ def put(f):
         if me in taken and taken.pop(me) == lay.dir(e):
             again.setdefault(e.name, []).append(me[1])
     for n, cs in again.items():
-        print(f"{f}: puts back what a decon took, as it was: {n} {sorted(cs)[:6]} ({len(cs)})")
+        print(f"{f}: puts back what a decon took, as it was (`when built` on it waits for good): {n} {sorted(cs)[:6]} ({len(cs)})")
     wired = {tuple(lay.xy(lay.entities[k])) for w in lay.wires if w.colour == "copper" for k in (w.a, w.b)}
     for a, n in mine.items():        # a new pole with no wire in its file joins the poles in reach
         if a not in old and a not in wired:

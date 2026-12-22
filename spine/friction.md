@@ -59,3 +59,18 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
   space). trail.py keeps its own rule.
 - `fk compare` and `fk look` have no word for the surface, so a paste on a planet or platform cannot be compared.
 - `pump_places` finds the shores of lava as well as water, but nothing in the compile says so when an offshore pump stands inland.
+- `decon` of a belt followed at once by a paste that puts the same belt back: the robots leave a standing belt there, and
+  `when built` waits for good ("9 ordered out still standing: transport-belt at 82,41"). It says so only once the play is stopped;
+  `sim status` and the log of the running play show nothing of what a wait is waiting for. I expected the belt to count as
+  built (it stands, facing the right way), and the wait's reason to be readable while it waits. What works: ordering out
+  only the pieces that really change.
+- `when built X` where X's file carries poles that stand but were left out of the paste: the wait hangs on a pole nobody can
+  reach. `joins=` in base.py keeps the carried poles to those near.
+- The reader of Gleba's ground (`read_terrain`) does not count wetland as ground nothing stands on.
+
+- `filters = [rocket-fuel]` on an inserter compiles and writes; the game then takes nothing of the whole blueprint, and
+  `fk paste` says only "0 ghosts built over 885 entities". Expected: the compiler naming the shape a filter has
+  (`{index, name, quality, comparator}`), or the paste saying the blueprint did not import.
+
+- A cargo landing pad stands on even cells only: `cargo-landing-pad 19,11` is pasted at (20,12) by the game, one cell off
+  in x and y, and the pieces drawn beside it are refused. Neither compile nor paste says so. (Build grid of two, like rails.)

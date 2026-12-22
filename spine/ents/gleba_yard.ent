@@ -1,5 +1,5 @@
 # written by make_lantern.py
-pad: cargo-landing-pad -85,-279
+pad: cargo-landing-pad -84,-278
 silo: rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true
 requester-chest -59,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 fast-inserter -60,-279 E

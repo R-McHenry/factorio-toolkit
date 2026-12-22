@@ -44,5 +44,5 @@ e all/22 solar-panel -96,-272
 e all/23 solar-panel -93,-272
 e all/24 solar-panel -90,-272
 e all/25 solar-panel -87,-272
-e all/pad cargo-landing-pad -85,-279
+e all/pad cargo-landing-pad -84,-278
 e all/silo rocket-silo -65,-279 recipe=rocket-part use_transitional_requests=true

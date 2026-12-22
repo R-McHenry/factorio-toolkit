@@ -113,57 +113,73 @@ paste out/plant.fkp @0,0 ghosts
     ]
   )
   when built steel and built whole and built labs and built science
-  # the smelters' second half; each new head takes the place of its piece of the coal row
-  decon 82,41,92,41
+  # the smelters' second half; each new head's two splitters go where the coal row's belts were
+  decon 83,41,83,41
+  decon 89,41,89,41
   fe2: paste out/fe2.fkp @0,0 ghosts
-  decon 70,41,80,41
+  decon 71,41,71,41
+  decon 77,41,77,41
   fe3: paste out/fe3.fkp @0,0 ghosts
-  decon 124,41,134,41
+  decon 125,41,125,41
+  decon 131,41,131,41
   cu2: paste out/cu2.fkp @0,0 ghosts
   when built fe2 and built fe3 and built cu2
-  # the starter comes out, round the poles that stay
+  # the starter comes out, round the poles that stay: first what only its own roboport reaches
   request @-16,-14 requester-chest uranium-fuel-cell=90
-  paste out/spent.fkp @0,0 ghosts
-  decon 104,108,105,114
-  decon 99,108,99,114
-  decon -5,-2,2,-1
-  decon -9,8,-4,12
-  decon -10,17,-2,26
-  decon 18,-13,30,12
-  decon 22,13,29,24
-  decon 30,16,30,24
-  decon 23,25,30,30
-  decon 18,20,21,24
-  decon 19,25,21,25
-  decon 18,26,21,30
-  decon 2,8,4,9
-  paste out/depot.fkp @0,0 ghosts
-  at +4m                                 # the last loads out of its chests, then its roboport goes east
+  used: paste out/spent.fkp @0,0 ghosts
+  at +4m                                 # the plant's fuel goes into its chest before the store it lies in is taken out
+  when built used
+  west1: decon -5,-2,2,-1
+  west2: decon -9,8,-4,12
+  west3: decon -10,17,-2,26
+  west4: decon 2,8,4,9
+  research research-speed-1 concrete landfill research-speed-2 railway
+  when built west1 and built west2 and built west3 and built west4
   decon 6,6,9,9
-  corner: paste out/port0.fkp @0,0 ghosts   # by way of the corner the long pipes turn
+  corner: paste out/port0.fkp @0,0 ghosts   # the starter's roboport goes to the corner the long pipes turn
   wells: paste out/pipes.fkp @0,0 ghosts
-  when built corner and built wells
-  decon 142,27,148,33
-  south: paste out/port2.fkp @0,0 ghosts
-  oil: paste out/oil.fkp @0,0 ghosts
-  paste out/oil_basic.fkp @0,0 ghosts
-  paste out/concrete.fkp @0,0 ghosts
+  ( [ when built corner and built wells
+      decon 142,27,148,33                # and on to the oil
+      south: paste out/port2.fkp @0,0 ghosts
+      oil: paste out/oil.fkp @0,0 ghosts
+      paste out/oil_basic.fkp @0,0 ghosts
+      paste out/concrete.fkp @0,0 ghosts
+    ]
+    [ when built corner                  # the rest of the starter, its chests' loads to the store by the mall
+      decon 18,-13,30,12
+      decon 22,13,29,24
+      decon 30,16,30,24
+      decon 23,25,30,30
+      decon 18,20,21,24
+      decon 19,25,21,25
+      decon 18,26,21,30
+      decon 104,108,105,114
+      decon 99,108,99,114
+      paste out/depot.fkp @0,0 ghosts
+    ]
+  )
   when built oil
-  paste out/strip1.fkp @0,0 ghosts
-  paste out/spine_b2.fkp @0,0 ghosts
-  red: paste out/red.fkp @0,0 ghosts
-  when built red
-  paste out/strip2.fkp @0,0 ghosts
-  paste out/spine_b3.fkp @0,0 ghosts
-  blue: paste out/blue.fkp @0,0 ghosts
-  when built blue
-  # the bank's roboport has nothing left to build: it goes south for the military rib
-  decon 45,26,48,29
-  below: paste out/port3.fkp @0,0 ghosts
-  when built below
-  loop: paste out/labs.fkp @0,0 ghosts   # the labs' loop its whole length, past the blue packs and the military ones
-  paste out/spine_a4.fkp @0,0 ghosts
-  guard: paste out/military.fkp @0,0 ghosts
+  ( [ # red circuits and blue science
+      paste out/strip1.fkp @0,0 ghosts
+      paste out/spine_b2.fkp @0,0 ghosts
+      red: paste out/red.fkp @0,0 ghosts
+      when built red
+      paste out/strip2.fkp @0,0 ghosts
+      paste out/spine_b3.fkp @0,0 ghosts
+      blue: paste out/blue.fkp @0,0 ghosts
+    ]
+    [ # the bank's roboport has nothing left to build: it goes south for the military rib, and mines before the nests wake
+      decon 45,26,48,29
+      below: paste out/port3.fkp @0,0 ghosts
+      when built below
+      loop: paste out/labs.fkp @0,0 ghosts   # the labs' loop its whole length, past the blue packs and the military ones
+      paste out/spine_a4.fkp @0,0 ghosts
+      guard: paste out/military.fkp @0,0 ghosts
+      when made military-science-pack >= 20 and research explosives and research military-2
+      research land-mine
+    ]
+  )
+  when built blue and built guard
   when have roboport >= 1               # the mall makes them, a red circuit at a time
   far: paste out/port4.fkp @0,0 ghosts
   when built far and research robotics
@@ -172,22 +188,31 @@ paste out/plant.fkp @0,0 ghosts
   mains: paste out/mains.fkp @0,0 ghosts
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
-  paste out/strip4.fkp @0,0 ghosts
-  paste out/spine_b5.fkp @0,0 ghosts
-  blues: paste out/blues.fkp @0,0 ghosts
-  when built blues
-  paste out/strip5.fkp @0,0 ghosts
-  paste out/spine_a5.fkp @0,0 ghosts
-  paste out/spine_b6.fkp @0,0 ghosts
-  purple: paste out/purple.fkp @0,0 ghosts
-  yellow: paste out/yellow.fkp @0,0 ghosts
-  paste out/packs.fkp @0,0 ghosts       # the labs' loop goes on south; its pad waits for the second mall
-  turn @96,235 transport-belt S
-  when built purple and built yellow
-  paste out/spine_a6.fkp @0,0 ghosts
-  heavy: paste out/mall2.fkp @0,0 ghosts
-  when built heavy
-  ( [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
+  ( [ # blue circuits, then purple and yellow science
+      paste out/strip4.fkp @0,0 ghosts
+      paste out/spine_b5.fkp @0,0 ghosts
+      blues: paste out/blues.fkp @0,0 ghosts
+      when built blues
+      paste out/strip5.fkp @0,0 ghosts
+      paste out/spine_b6.fkp @0,0 ghosts
+      purple: paste out/purple.fkp @0,0 ghosts
+      yellow: paste out/yellow.fkp @0,0 ghosts
+      paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
+      turn @96,235 transport-belt S
+    ]
+    [ # the second mall, and lasting power before the kit's fuel runs out: the road east, the uranium and the reactors by the lake
+      paste out/spine_a5.fkp @0,0 ghosts
+      paste out/spine_a6.fkp @0,0 ghosts
+      heavy: paste out/mall2.fkp @0,0 ghosts
+      when built heavy
+      road: paste out/road.fkp @0,0 ghosts
+      when built road and research uranium-mining
+      works: paste out/uranium.fkp @0,0 ghosts
+      when built works and research nuclear-power
+      lake: paste out/nuclear.fkp @0,0 ghosts
+    ]
+    [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
+      when built heavy and built purple and built yellow
       yard: paste out/silo.fkp @0,0 ghosts
       when built yard
       game --file platform.lua create name=lantern
@@ -197,7 +222,7 @@ paste out/plant.fkp @0,0 ghosts
       orbit: paste out/lantern.fkp @0,0 ghosts on platform-1
       when built orbit
       wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
-      request @91,291 cargo-landing-pad space-science-pack=400
+      request @90,290 cargo-landing-pad space-science-pack=400
       when research space-platform-thruster
       game --file platform.lua create name=swallow
       when made space-platform-starter-pack >= 2
@@ -207,13 +232,6 @@ paste out/plant.fkp @0,0 ghosts
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
       when built ship
       wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
-    ]
-    [ # lasting power: the road east, then the reactors and their uranium by the lake
-      road: paste out/road.fkp @0,0 ghosts
-      when built road and research uranium-mining
-      works: paste out/uranium.fkp @0,0 ghosts
-      when built works and research nuclear-power
-      lake: paste out/nuclear.fkp @0,0 ghosts
     ]
   )
 ]
@@ -312,5 +330,5 @@ on keep repeat 5m when alert no-research and built copper do research logistics 
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on later repeat 1m when alert no-research and built blue do research land-mine advanced-oil-processing lubricant electric-engine robotics construction-robotics processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 uranium-mining nuclear-power rocket-fuel rocket-silo
+on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 uranium-mining nuclear-power processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-2 rocket-fuel rocket-silo
 end 480m

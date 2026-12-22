@@ -1,8 +1,10 @@
--- the state of an outpost's machines. ARGS: surface
+-- the state of an outpost's machines. ARGS: surface, or surface x0 y0 x1 y1
 local s = game.surfaces[ARGS.words[1]]
 local st = {} for k, v in pairs(defines.entity_status) do st[v] = k end
 local r = {}
-for _, e in pairs(s.find_entities_filtered{force = "player", type = {"assembling-machine", "mining-drill", "furnace", "generator", "rocket-silo", "offshore-pump", "agricultural-tower", "fusion-generator", "fusion-reactor"}}) do
+local w = ARGS.words
+local box = w[5] and {{tonumber(w[2]), tonumber(w[3])}, {tonumber(w[4]) + 1, tonumber(w[5]) + 1}} or nil
+for _, e in pairs(s.find_entities_filtered{area = box, force = "player", type = {"lab", "assembling-machine", "mining-drill", "furnace", "generator", "rocket-silo", "offshore-pump", "agricultural-tower", "fusion-generator", "fusion-reactor"}}) do
   local rc = (e.type == "assembling-machine" or e.type == "furnace") and e.get_recipe()
   local k = e.name .. (rc and " " .. rc.name or "") .. ": " .. (st[e.status] or "?")
   r[k] = r[k] or {} table.insert(r[k], math.floor(e.position.x) .. "," .. math.floor(e.position.y))
