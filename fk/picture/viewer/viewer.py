@@ -2,7 +2,7 @@
 
 The client runs under Frida with its own config and write-data folder (the viewer's folder),
 shows no window and talks to no account or outside service (the agent stubs the Steam API).
-Addresses come from ``factorio.pdb`` beside the exe (``pdb``), cached per exe build.
+Addresses come from ``factorio.pdb`` beside the exe (``fk.game.pdb``), cached per exe build.
 
     v = Viewer(folder)
     v.start()
@@ -71,7 +71,7 @@ def resolve(exe, cache_dir):
         have = json.loads(cache.read_text())
         if set(have) >= set(WANTED):
             return have
-    from .pdb import Pdb
+    from ...game.pdb import Pdb
     p = Pdb(exe)
     have = {}
     for key, (sym, want) in WANTED.items():

@@ -5453,3 +5453,30 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   only `ghosts` and `strict` after it. The command `fk paste FILE X,Y` still takes the cell
   either way.
 - The version stays 0.4.0: no compile result changes, and a new one drops saved steps (U1).
+
+## Reads from the game's memory (2026-12-22)
+
+- X23: a play's `built` test read every entity in the box round all the pastes waited for, at
+  each look. Two pastes at opposite corners of a 14,483-entity factory made that box the whole
+  factory: about 9 s a look on a busy laptop. The same two pastes over one game minute took 143 s
+  through Lua and 13 s from memory (looks 127.7 s and under 0.1 s).
+- Tern's plan from its start to 0h16m, both ways: 406 s and 194 s, looks 198 s and 9 s. All 189
+  actions with their ticks, 18 interval rows and 18 capital rows were equal.
+- `fk.game.memory_map` takes offsets from `factorio.pdb` through `fk.game.pdb` (the picture
+  viewer's symbol reader, moved there: V9), 2 to 4 s once a build, kept in `.game/memory/`.
+  `fk.game.memory` opens the process with read rights only. Time is paused at a look; a look
+  during which the tick moved is no answer (`Moved`) and is read again through Lua.
+- Ghost counts stay with Lua: a ghost a robot is on its way to leaves the game's own list of
+  ghosts to build, so that list counts short while robots work. `built` is not affected, as it
+  reads the entities on the cells.
+- Robots: Lua's `available_*` figures are the stationed counts, and a stock can be -1.
+- Compared equal besides: every placeable entity but rails, in the ways it can face, standing,
+  as a ghost and ordered out (5,847 entities, 126 names); a save with six surfaces, two of them
+  platforms; items of quality; infinite research.
+- Still through Lua: whole readings (`fk look`, `inspect`, `compare`), interval rows, capital
+  rows, most alerts and what is owed, and any game on Linux or another machine.
+- `Look`, `_look_of(game, play, row)` and the row's field names keep their shape, as overlays in
+  `ember/`, `spine/` and `tern/` build on them. All three ran on this with the same outcome. A
+  look names the cells waited for and no others, so `ember/kw_looks.py`, which compares its whole
+  box, prints "Construction projection differed, using stock FK." once and goes on with fk's own
+  look.

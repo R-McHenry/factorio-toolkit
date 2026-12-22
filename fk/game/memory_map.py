@@ -1,0 +1,172 @@
+"""Where the game keeps its data in memory (X23), read from the symbols shipped with it.
+
+Factorio on Windows comes with ``factorio.pdb`` beside its executable. It names every class, its
+members and their places. ``of(exe)`` turns the ones ``fk.game.memory`` reads into one flat
+table of numbers for that build:
+
+- ``"Class.member"``: the member's offset in its class, bases included;
+- ``"sizeof Class"``: the class's size;
+- a symbol's name (``global``, a prototype list, a virtual table): its offset in the module;
+- ``"Class.CONSTANT"``: a constant's value;
+- ``"slot Class::method"``: the method's place in the class's virtual table.
+
+The table is worked out once for a build, in about two seconds, and kept in
+``<fk>/.game/memory/<build>.json``; another build of the game gets its own. A build with no symbols
+has no table, and says so (``Unmapped``).
+"""
+from __future__ import annotations
+
+import json
+import os
+import struct
+import zlib
+
+__all__ = ["Unmapped", "build_of", "of", "derive"]
+
+
+class Unmapped(RuntimeError):
+    """No table for this build of the game."""
+
+
+_FLOW = "FlowStatistics<IDWithQuality<ID<%s,unsigned short> >,unsigned __int64,void>"
+#: a long type name -> the short one its members are kept under
+_SHORT = {
+    _FLOW % "ItemPrototype": "ItemFlow",
+    _FLOW % "EntityPrototype": "EntityFlow",
+    "InfiniteVector<Chunk *>": "ChunkRow",
+}
+_LONG = {v: k for k, v in _SHORT.items()}
+
+#: class -> the members read (``@Base``: where that base class begins)
+_MEMBERS = {
+    "GlobalContext": ("map", "scenario"),
+    "Scenario": ("map",),
+    "Map": ("entityTick", "surfaces", "forceManager"),
+    "ForceManager": ("allForces",),
+    "Surface": ("@InfiniteRectangle<Chunk *>", "index", "name"),
+    "ChunkRow": ("data", "lowIndex", "highIndex"),
+    "Chunk": ("advancedTiles",),
+    "EntityConnector": ("nextOnTile", "entity"),
+    "Entity": ("prototype", "position", "usageBitMask"),
+    "EntityWithOwner": ("forceID",),
+    "EntityGhost": ("innerEntity",),
+    "Turret": ("baseDirection", "orientation"),
+    "CargoBay": ("direction",),
+    "CargoBayPrototype": ("hasDirection",),
+    "EntityPrototype": ("flags",),
+    "PrototypeBase": ("name",),
+    "ForceData": ("id", "name", "technologies", "researchManager", "logisticManagers",
+                  "statistics"),
+    "ForceStatistics": ("itemProductionStatistics", "killCountStatistics"),
+    "ItemFlow": ("inputRunningCounts", "outputRunningCounts"),
+    "EntityFlow": ("inputRunningCounts", "outputRunningCounts"),
+    "LogisticManager": ("surfaceIndex", "networks"),
+    "LogisticNetwork": ("supply", "stationedLogisticRobots", "stationedConstructionRobots",
+                        "allLogisticRobotCount", "allConstructionRobotCount"),
+    "LogisticSupply": ("itemStates",),
+    "LogisticSupplyItemState": ("availableInStorages", "availableInProviders"),
+    "Technologies": ("indexToInstance",),
+    "Technology": ("prototype", "researchCount"),
+    "TechnologyPrototype": ("level", "maxLevel"),
+    "ResearchManager": ("researchProgress", "numResearchUnits", "technologyInResearch"),
+}
+_SIZES = ("Technology", "ForceStatistics", "ChunkRow")
+_SYMBOLS = ("global", "PrototypeList<ItemPrototype>::indexToPrototype",
+            "PrototypeList<EntityPrototype>::indexToPrototype",
+            "PrototypeList<QualityPrototype>::indexToPrototype",
+            "EntityGhost::`vftable'", "TileGhost::`vftable'",
+            "EntityGhost::getDirection", "Turret::getDirection", "CargoBay::getDirection")
+_CONSTANTS = {
+    "EntityUsageBitMask": ("TO_BE_DECONSTRUCTED",),
+    "EntityPrototypeFlags": ("BUILDING_DIRECTION_8_WAY", "BUILDING_DIRECTION_16_WAY"),
+}
+#: what is listed above, as a number: a table made from another list is not this one's
+_LIST = zlib.crc32(repr((_SHORT, _MEMBERS, _SIZES, _SYMBOLS, _CONSTANTS)).encode())
+
+
+def build_of(header: bytes) -> str:
+    """The build an executable is, from the first bytes of its file or of its module in memory:
+    its link stamp and its size in memory."""
+    if header[:2] != b"MZ":
+        raise Unmapped("not a Windows executable")
+    pe, = struct.unpack_from("<I", header, 0x3C)
+    if header[pe:pe + 4] != b"PE\0\0":
+        raise Unmapped("not a Windows executable")
+    stamp, = struct.unpack_from("<I", header, pe + 8)
+    size, = struct.unpack_from("<I", header, pe + 24 + 56)
+    return f"{stamp:08x}-{size:x}"
+
+
+def _image(exe: str):
+    """``read(rva, n)`` over the executable's file as it is laid out in memory, and the address
+    its pointers are written for."""
+    with open(exe, "rb") as f:
+        head = f.read(4096)
+    pe, = struct.unpack_from("<I", head, 0x3C)
+    count, = struct.unpack_from("<H", head, pe + 6)
+    opt, = struct.unpack_from("<H", head, pe + 20)
+    base, = struct.unpack_from("<Q", head, pe + 24 + 24)
+    parts = [struct.unpack_from("<IIII", head, pe + 24 + opt + 40 * i + 8) for i in range(count)]
+
+    def read(rva, n):
+        for _vsize, at, size, raw in parts:
+            if at <= rva and rva + n <= at + size:
+                with open(exe, "rb") as f:
+                    f.seek(raw + rva - at)
+                    return f.read(n)
+        raise Unmapped(f"nothing of the file at {rva:#x}")
+    return read, base
+
+
+def derive(exe: str) -> dict:
+    """The table of the build ``exe`` is, from the symbols beside it."""
+    if not os.path.exists(os.path.splitext(exe)[0] + ".pdb"):
+        raise Unmapped(f"no symbols (factorio.pdb) beside {exe}")
+    from .pdb import Pdb
+    pdb = Pdb(exe)
+    out = {}
+    try:
+        for short, names in _MEMBERS.items():
+            for name in names:
+                out[f"{short}.{name}"] = pdb.offset(_LONG.get(short, short), name)
+        for short in _SIZES:
+            out[f"sizeof {short}"] = pdb.size(pdb.type_index(_LONG.get(short, short)))
+        for name in _SYMBOLS:
+            out[name] = pdb.symbol(name)
+        for cls, names in _CONSTANTS.items():
+            for name in names:
+                out[f"{cls}.{name}"] = pdb.constant(cls, name)
+    except KeyError as exc:
+        raise Unmapped(f"this build's symbols have no {exc.args[0]}") from None
+    read, base = _image(exe)
+    table = read(out["EntityGhost::`vftable'"], 8 * 600)
+    want = struct.pack("<Q", base + out["EntityGhost::getDirection"])
+    slots = [i for i in range(0, len(table), 8) if table[i:i + 8] == want]
+    if len(slots) != 1:
+        raise Unmapped(f"getDirection stands {len(slots)} times in a ghost's virtual table")
+    out["slot Entity::getDirection"] = slots[0]
+    return out
+
+
+def _path(build: str) -> str:
+    from .server import game_root
+    return os.path.join(game_root(), "memory", f"{build}-{_LIST:08x}.json")
+
+
+def of(exe: str) -> dict:
+    """The table of the build ``exe`` is, kept from the first time it was asked for."""
+    with open(exe, "rb") as f:
+        build = build_of(f.read(4096))
+    path = _path(build)
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    table = dict(derive(exe), build=build)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    part = f"{path}.{os.getpid()}"
+    with open(part, "w", encoding="utf-8") as f:
+        json.dump(table, f, indent=1)
+    os.replace(part, path)
+    return table

@@ -392,7 +392,7 @@ class Play:
         # a paste's build state is noticed at every look while it is pending
         if not self.stopped and any(s.kind == "action" and s.done is not None and s.built is None
                                     for s in self.walk()):
-            self._enrich(read(), now)
+            fresh()
         return self.ended(now)
 
     def _act(self, s, now, act):
@@ -742,36 +742,22 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     raise ValueError(f"{w}: not an action word")
 
 
-def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
-    """A ``Look`` from a sample and, for what actions pasted and is not built yet, the ghosts at
-    those cells."""
+def _look_of(game, play_: Play, row) -> C.Look:
+    """A ``Look`` from the game's figures (``glance.of``, or a sample) and, for what actions pasted
+    and is not built yet, what there is of it at its cells (K16). A figure is read when a
+    condition asks for it."""
+    from . import glance
     ghosts, standing, facing = frozenset(), frozenset(), frozenset()
-    pend = play_.pending_built()
     by_surface = {}
-    for c, _n in pend:
-        by_surface.setdefault(c[2] if len(c) > 2 else None, []).append(c)
-    for surface, cells in by_surface.items():
-        from ..game import read as gread
-        xs = [c[0] for c in cells]
-        ys = [c[1] for c in cells]
-        reading = gread.read(on_surface(game, surface),
-                             (min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1))
-        from ..game.reading import GHOST, STANDING
-        lay = reading.layout
-        tag = (surface,) if surface else ()
-        ghosts |= frozenset((tuple(lay.xy(e)) + tag, e.name) for k, e in lay.entities.items()
-                            if reading.seen.get(k) is not None
-                            and reading.seen[k].state == GHOST)
-        # what stands that is not a ghost: an entity ordered out is not gone until a robot
-        # has taken it
-        standing |= frozenset((tuple(lay.xy(e)) + tag, e.name) for k, e in lay.entities.items()
-                              if reading.seen.get(k) is None or reading.seen[k].state != GHOST)
-        # what stands as built, with its direction: a piece a paste turned where it stood is
-        # built when it stands this way, neither a ghost nor ordered out (X10, K16)
-        facing |= frozenset((tuple(lay.xy(e)) + tag, e.name, int(lay.dir(e) or 0))
-                            for k, e in lay.entities.items()
-                            if reading.seen.get(k) is None or reading.seen[k].state == STANDING)
-    done_techs = frozenset(row.research[2]) if row.research and len(row.research) > 2 else frozenset()
+    for c, n in play_.pending_built():
+        by_surface.setdefault(c[2] if len(c) > 2 else None, set()).add((tuple(c[:2]), n))
+    for surface, wanted in by_surface.items():
+        got = glance.pieces(on_surface(game, surface), wanted)
+        if surface:
+            got = [_tag(part, surface) for part in got]
+        ghosts, standing, facing = ghosts | got[0], standing | got[1], facing | got[2]
+    research = row.research
+    done_techs = frozenset(research[2]) if research and len(research) > 2 else frozenset()
     # what the plan's conditions ask of single places: a machine's finished crafts at a cell,
     # a named spidertron having arrived (K34); read only where a condition names one
     cells, spiders = set(), set()
@@ -785,13 +771,15 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
     if cells or spiders:
         from . import record as rec
         finished, arrived = rec.probe(game, cells, spiders)
-    return C.Look(tick=row.tick, made=row.made, used=row.used, stands=row.stands,
-                  ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts,
-                  standing_cells=standing, standing_facing=facing,
-                  stock=dict(row.stock or {}), alerts=dict(row.alerts or {}),
-                  owed=dict(getattr(row, "owed", None) or {}),
-                  robots={"construction": tuple(row.robots or (0, 0)),
-                          "logistic": tuple(getattr(row, "logistic", None) or (0, 0))},
+    later = glance.Later
+    return C.Look(tick=row.tick, made=later(lambda: row.made), used=later(lambda: row.used),
+                  stands=row.stands, ghosts=later(lambda: row.ghosts), researched=done_techs,
+                  ghost_cells=ghosts, standing_cells=standing, standing_facing=facing,
+                  stock=later(lambda: row.stock), alerts=row.alerts or {},
+                  owed=later(lambda: getattr(row, "owed", None)),
+                  robots=later(lambda: {
+                      "construction": tuple(row.robots or (0, 0)),
+                      "logistic": tuple(getattr(row, "logistic", None) or (0, 0))}),
                   finished=finished, arrived=arrived)
 
 
@@ -831,7 +819,9 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
                      f"{capital}")
     from . import capital as cap
     from . import checkpoints
+    from . import glance
     from . import record as rec
+    from ..game import memory
     if isinstance(plan, str):
         plan = parse_plan(plan)
     _plan.check_names(plan)                     # K31: before anything runs
@@ -865,9 +855,23 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     acting = [None]             # the action being performed, for a failure's reason (K27)
     failed = ""
 
+    by_lua = [False]            # whether the play has said that it reads through Lua (X23)
+
+    def say_how():
+        """Once, where a game that runs here is not read from its memory: why (X23)."""
+        why = memory.why_not(game)
+        if why and not by_lua[0]:
+            by_lua[0] = True
+            say(f"play: this game is read through Lua, not from its memory: {why}")
+
     def sample_now():
         nonlocal last_sample
         row = rec.sample(game)
+        # the memory's figures are held against the game's own at every row (X23)
+        wrong = glance.differs(game, row)
+        if wrong:
+            memory.drop(game.pid, f"at tick {row.tick} {wrong}")
+        say_how()
         # one row each game minute: the first sample past each boundary (K19)
         if last_sample is None or row.tick // interval > last_sample // interval \
                 or not intervals:
@@ -919,19 +923,23 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         return bool(why)
 
     def look_at(t):
-        row = rec.sample(game)
-        if last_sample is None or t // interval > last_sample // interval:
-            sample_now()
-        cur = [row]
+        # a row is due: the look reads the row's own sample. Else what its conditions ask
+        due = last_sample is None or t // interval > last_sample // interval
+        cur = [sample_now() if due else None]
 
         def read():
-            return _look_of(game, p, cur[0])
+            if cur[0] is None:
+                cur[0] = glance.of(game)
+            try:
+                return _look_of(game, p, cur[0])
+            finally:
+                say_how()
 
         def act(a):
             acting[0] = a
             res = perform(game, a, base_dir=base_dir, echo=say)
             acting[0] = None
-            cur[0] = rec.sample(game)
+            cur[0] = None               # what it did is there for what is read after it
             say(f"[{a.line:>3}] {hm(t):>9} tick {t:>8}  {a.text}")
             return res
         n = len(p.actions) + len(p.views)

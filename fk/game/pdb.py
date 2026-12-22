@@ -1,6 +1,6 @@
 """factorio.pdb through the system dbghelp.dll: symbols, function signatures, struct layouts.
 
-    from fk.picture.viewer.pdb import Pdb
+    from fk.game.pdb import Pdb
     p = Pdb()
     p.find("RenderUtil::takeScreenshot")      # [(rva, size, type_index, name)]
     print(p.signature("RenderUtil::takeScreenshot"))
@@ -76,6 +76,7 @@ class Pdb:
                                           ctypes.c_void_p]
         d.SymFromAddrW.argtypes = [wt.HANDLE, ctypes.c_uint64, ctypes.POINTER(ctypes.c_uint64),
                                    ctypes.c_void_p]
+        d.SymFromNameW.argtypes = [wt.HANDLE, wt.LPCWSTR, ctypes.c_void_p]
         self.h = wt.HANDLE(0xF00D + id(self) % 4096)
         d.SymSetOptions(SYMOPT_UNDNAME | SYMOPT_FAIL_CRITICAL_ERRORS | SYMOPT_EXACT_SYMBOLS)
         if not d.SymInitializeW(self.h, os.path.dirname(exe), False):
@@ -104,6 +105,17 @@ class Pdb:
         if len(hits) != 1:
             raise KeyError(f"{name}: {len(hits)} matches")
         return hits[0][0]
+
+    def symbol(self, name):
+        """The rva of one symbol by its exact name: looked up, where ``find`` goes through them
+        all."""
+        buf = ctypes.create_string_buffer(ctypes.sizeof(SYMBOL_INFOW) + 2000 * 2)
+        si = SYMBOL_INFOW.from_buffer(buf)
+        si.SizeOfStruct = ctypes.sizeof(SYMBOL_INFOW)
+        si.MaxNameLen = 2000
+        if not self.dbg.SymFromNameW(self.h, name, buf) or not si.Address:
+            raise KeyError(name)
+        return si.Address - self.base
 
     def at(self, rva):
         buf = ctypes.create_string_buffer(ctypes.sizeof(SYMBOL_INFOW) + 2000 * 2)
@@ -212,6 +224,39 @@ class Pdb:
                 out["virtual"] = True
         out["fields"].sort()
         return out
+
+    def offset(self, cls, name):
+        """Where member ``name`` of class ``cls`` is, its bases' members included; ``@Base``:
+        where that base class begins."""
+        def look(idx):
+            for c in self.children(idx):
+                t = self.tag(c)
+                if t == 7 and DATAKIND.get(self._ti(c, TI_GET_DATAKIND)) == "member" \
+                        and self._name(c) == name:
+                    return self._ti(c, TI_GET_OFFSET)
+                if t == 18:
+                    base, at = self._ti(c, TI_GET_TYPEID), self._ti(c, TI_GET_OFFSET)
+                    if name == "@" + self.type_name(base):
+                        return at
+                    got = look(base)
+                    if got is not None:
+                        return at + got
+            return None
+        got = look(self.type_index(cls))
+        if got is None:
+            raise KeyError(f"{cls}.{name}")
+        return got
+
+    def constant(self, cls, name):
+        """The value of a class's constant."""
+        for c in self.children(self.type_index(cls)):
+            if self.tag(c) == 7 and self._name(c) == name:
+                var = (ctypes.c_ubyte * 24)()
+                if self.dbg.SymGetTypeInfo(self.h, self.base, c, TI_GET_VALUE, ctypes.byref(var)):
+                    width = {2: 2, 3: 4, 16: 1, 17: 1, 18: 2, 19: 4, 22: 4, 23: 4}.get(
+                        var[0] | var[1] << 8, 8)
+                    return int.from_bytes(bytes(var[8:8 + width]), "little")
+        raise KeyError(f"{cls}.{name}")
 
     def enum_values(self, name_or_idx):
         """{name: value} of an enum, or of the enum nested in a UDT (e.g. a BitField's Enum)."""

@@ -95,6 +95,12 @@ class PlannerGame(Game):
     def proc(self):
         return self.server.proc
 
+    @property
+    def pid(self):
+        """The game's process, or None while there is none: what it holds can be read there
+        (X23)."""
+        return (self.server.state or self._state() or {}).get("pid")
+
     # -- paths ----------------------------------------------------------------------------------
 
     @property

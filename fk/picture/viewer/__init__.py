@@ -5,7 +5,6 @@ drawn; it never reads or writes a real game, and nothing in it is kept except th
 
 - ``viewer``  start the client, send one picture's Lua, take the screenshot, clear
 - ``server``  the viewer kept running between pictures, on a local port
-- ``pdb``     the game's symbols, for the calls the viewer makes into the client
 - ``lua/``    ground, build, paint, state, clear
 
 The client runs under Frida (the ``frida`` package; Pillow joins a picture drawn in tiles).

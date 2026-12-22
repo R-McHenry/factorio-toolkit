@@ -756,7 +756,8 @@ commands on the live game (K17).
   condition, and at each `at` time; when nothing waits, time runs on without a look. At a look,
   the started statements are read in the file's order until none more is done, so what a look
   does starts what waits on it in the same look; after an action the game is read again for the
-  statements read after it. The time between looks is a parameter of
+  statements read after it. A look reads what the conditions it comes to ask, and no more
+  (X23). The time between looks is a parameter of
   the play, 10 game seconds unless the script names another, one tick at least. A condition
   that comes true between two looks is acted on at the later one, so a play that looks every
   game second goes on within a second of what it waits for.
@@ -868,7 +869,8 @@ commands on the live game (K17).
   The result lists per-item supplies and sink rates, free ingredients outside the design,
   and depletion under declared inventory and refill assumptions. Physical delivery is separate.
 - **K25.** A headless game has no player to hold the game's alerts, so a play reads its own from
-  what stands, at each interval and each look: the force's entities destroyed and what it
+  what stands, at each interval and, the kinds a condition asks, at each look: the force's
+  entities destroyed and what it
   destroyed since the map began (`lost`, `kills`), its entities not at full health (`damaged`),
   ghosts whose item no logistic network of the force holds (`no-material`), ammo turrets
   with none (`no-ammo`), and the kinds of K32. A condition reads them: `alert KIND [NAME]
@@ -1297,6 +1299,19 @@ poles, roboports and beacons.
   map of the chunks drawn a character a chunk. It says when the force has no player: on a
   headless game such a force charts nothing, whatever stands. `fk chart` prints it and takes the
   words a view command takes for its game.
+- **X23.** What a play's look asks (K7) of a game that runs on this machine under Windows is read
+  where the game keeps it, in its own memory, and not through Lua: the tick, what was made and
+  used, the logistic networks' stock and robots, research, what the force has destroyed and
+  lost, and, for a wait on a paste being built (K16), what stands, is a ghost or is ordered out
+  on the cells waited for and which way it faces. A count of ghosts or of what stands is one
+  short call; the other alerts and what is owed are a whole sample (K19). So a look costs what
+  it asks, not what the factory holds. The memory is only read. Where each thing is comes from
+  the symbols shipped with the game, worked out once for each build of it. The answers are the
+  ones Lua gives, and are held against them: two of each kind of entity when a game is first
+  read, and the figures at every interval row. A game with no symbols, on another system or
+  another machine, or whose memory does not agree, is read through Lua, with the same answers;
+  where it could have been read, the play says so, with the reason. `FK_MEMORY=0` reads every
+  game through Lua.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.
