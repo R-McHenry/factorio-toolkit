@@ -607,7 +607,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes
       at +5m
-      game --file spider.lua trash unrequested=no
+      game --file spider.lua requests clear trash=no         # an order to throw robots out would ride along
       folda: game --file spider.lua board x=-65 y=-279
       at +5m
       latea: game --file spider.lua list

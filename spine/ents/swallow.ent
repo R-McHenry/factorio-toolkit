@@ -160,7 +160,7 @@ mag: assembling-machine-2 -3,6 recipe=firearm-magazine
 inserter -3,4 S
 kiln: electric-furnace 3,6
 kiln2: electric-furnace 0,6
-plates: inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":2000}'
+plates: inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}'
 ore: inserter 3,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 ore2: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'

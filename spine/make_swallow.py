@@ -40,7 +40,7 @@ for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8,
     L += [f"gun-turret {x},{y}", f"inserter {hx},{hy} {d}"]
 # south of the hub: magazines and plates
 L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "inserter -3,4 S", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
-hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 2000))
+hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 1700))
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]
