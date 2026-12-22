@@ -1,0 +1,14 @@
+# The two long arms in the starting inventory can do both jobs.
+module ArmExchange box (-2,0) (0,0) {
+  parts = Literal<file="kw_doublehand.ent"> @(0,0)
+  port boards: in electronic-circuit @(-1,0,n)
+  port press: out electronic-circuit @(-1,0,s)
+  port stock: in inserter @cells (-2,0)
+  port store: out inserter @cells (0,0)
+  port fast: in fast-inserter @cells (-2,0)
+  port fastStore: out fast-inserter @cells (0,0)
+  net direct: boards -> press
+  net collect: stock -> store
+  net upgrades: fast -> fastStore
+}
+exchange = ArmExchange @(-8,43)

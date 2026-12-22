@@ -1,0 +1,9 @@
+fkp 3 kw_doublehand
+inst exchange module origin -8,43 rot 0 box -2,0,0,0
+inst exchange/parts literal origin -8,43 rot 0
+net exchange/collect
+net exchange/direct
+net exchange/upgrades
+e exchange/parts/1 long-handed-inserter -10,43 W
+e exchange/parts/2 long-handed-inserter -9,43
+e exchange/parts/3 storage-chest -8,43

@@ -128,6 +128,12 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   when arrived kit-spider
   game --file spider.lua state
 ]
+# Give the only two long arms in storage to the western inserter press.
+# One reaches the circuits directly. The other empties both arm outputs.
+[
+  decon -14,-18,-14,-18
+  armExchange: paste kw_doublehand.fkp @0,0 ghosts strict
+]
 # Reserve the western coal hopper and the other eight bins during loading.
 [
   at 90m06s
@@ -146,8 +152,8 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   at 90m18s
   when built restore or time >= 90m38s
 (
-# The first two long arms transfer boards and finished arms. The first
-# tunnel takes western copper under the northbound belt to both cable shops.
+# Follow the two exchange arms with the three plate feeds and the
+# western copper crossing to both cable shops.
 [
   firstShift: paste kw_firstshift_iron.fkp @0,0 ghosts strict
 ]
@@ -824,14 +830,14 @@ on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter <
 [
   at 90m20s
   foundryArms: paste kw_foundryarms_iron.fkp @0,0 ghosts strict
+  at 90m42s
+  boardFootprint: decon -7,38,-7,38
   at 91m20s
-  decon -7,38,-7,38
   decon 2,8,2,8
-  decon -14,-18,-14,-18
   # Reserve one of the three spare fast inserters for the circuit maker.
   wireAssist: paste kw_crate_wire.fkp @0,0 ghosts strict
-  at 91m55s
-  robotBoards: paste kw_twintap.fkp @0,0 ghosts strict
+  when built boardFootprint
+  robotBoards: paste kw_twintap_run.fkp @0,0 ghosts strict
   wire @-4,38 medium-electric-pole @-10,38 small-electric-pole copper
   wire @-10,38 small-electric-pole @-9,42 small-electric-pole copper
   # Bridge the two iron pickups while the long-arm press spins up.
@@ -1414,7 +1420,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 [
   # Stage both arm types at their own circuit and gear supply.
-  when research fast-inserter and done foundryArms and built firstShift
+  when research fast-inserter and done foundryArms and built armExchange and finished @-8,46 >= 24
   foundryFast: paste kw_foundryarms_boost.fkp @0,0 ghosts strict
   wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper
   when done foundryFast
@@ -4425,7 +4431,7 @@ on campusRed repeat 120s when built campusHaulers and robots logistic < 500 and 
 on hivePressIron repeat 120s when time >= 104m and time < 115m and done hatchery and finished @-51,10 < 48 and free iron-plate >= 40 do carry iron-plate 32 in @-51,10 --slot 0
 # The belt can fill before its final pickup is built. Collect the
 # output directly while the smelters and workshops need arms.
-on dispatchArms repeat 10s when time < 130m and finished @-8,46 >= 3 and ghosts inserter >= 20 and have inserter < 6 do carry inserter 4 out @-8,46
+on dispatchArms repeat 5s when done foundryArms and finished @-8,46 >= 3 and ghosts inserter >= 20 and have inserter < 6 do carry inserter 4 out @-8,46
 # Keep gears at the drill's west input. Cross the plate belt by long arm
 # and feed new circuits to its middle input. The existing filtered arm
 # at (30,29) exports all surplus into the shared storage chest.

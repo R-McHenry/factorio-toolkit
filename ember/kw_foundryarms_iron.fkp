@@ -1,17 +1,21 @@
 fkp 3 kw_foundryarms_iron
-inst parts literal origin 0,0 rot 0
-w 0 copper parts/16 parts/17
-w 0 copper parts/17 parts/18
-e parts/1 assembling-machine-1 -8,50 recipe=iron-gear-wheel
-e parts/2 assembling-machine-1 -8,46 recipe=inserter
-e parts/3 inserter -8,44
-e parts/4 inserter -8,48 S
-e parts/8 inserter -10,46 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
-e parts/9 transport-belt -11,44
-e parts/10 transport-belt -11,45
-e parts/11 transport-belt -11,46
-e parts/12 transport-belt -11,43 W
-e parts/13 transport-belt -12,43
-e parts/16 small-electric-pole -10,45
-e parts/17 small-electric-pole -10,49
-e parts/18 small-electric-pole -6,49
+inst press module origin 0,0 rot 0 box -12,43,-6,51
+inst press/shop literal origin 0,0 rot 0
+net press/boards
+net press/export
+net press/wheels
+w 0 copper press/shop/11 press/shop/12
+w 0 copper press/shop/12 press/shop/13
+e press/shop/1 assembling-machine-1 -8,50 recipe=iron-gear-wheel
+e press/shop/2 assembling-machine-1 -8,46 recipe=inserter
+e press/shop/3 inserter -8,44
+e press/shop/4 inserter -8,48 S
+e press/shop/5 inserter -10,46 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
+e press/shop/6 transport-belt -11,44
+e press/shop/7 transport-belt -11,45
+e press/shop/8 transport-belt -11,46
+e press/shop/9 transport-belt -11,43 W
+e press/shop/10 transport-belt -12,43
+e press/shop/11 small-electric-pole -10,45
+e press/shop/12 small-electric-pole -10,49
+e press/shop/13 small-electric-pole -6,49

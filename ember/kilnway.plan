@@ -3191,7 +3191,7 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
 ]
 [
   at 91m20s
-  decon -7,38,-7,38
+  boardFootprint: decon -7,38,-7,38
   at 91m55s
   # Reserve circuit production for the swarm at the old plate crossing.
   robotBoards: paste kw_twintap.fkp @0,0 ghosts strict
