@@ -3,10 +3,10 @@ import json
 from make_lantern import ent
 
 
-def ask(items):
-    """The attribute that has a requester chest ask for {item: count}."""
+def ask(items, only=False):
+    """The attribute that has a requester chest ask for {item: count}; only: and send off whatever else is in it (what rots)."""
     f = [{"comparator": "=", "count": n, "index": i, "name": k, "quality": "normal"} for i, (k, n) in enumerate(items.items(), 1)]
-    return "request_filters='" + json.dumps({"sections": [{"filters": f, "index": 1}]}, separators=(",", ":")) + "'"
+    return "request_filters='" + json.dumps({"sections": [{"filters": f, "index": 1}]} | ({"trash_not_requested": True} if only else {}), separators=(",", ":")) + "'"
 
 
 MAKER = {"steel-plate": 1000, "processing-unit": 200, "electric-engine-unit": 200, "pipe": 100, "concrete": 1000}

@@ -136,3 +136,21 @@
 - A belt is a store. Twenty cells of belt to the reactor swallowed the twenty fuel cells it was to burn over fifty hours.
 - When a play is slow, measure it: nine tenths of the time went into reading ten thousand pieces that nobody waited for (`lab/run.py`).
 - A bench's yard is stocked for the plan it was made from. Change a trip, and the yard has to be stocked again (`lab/landing.sh` from its dock).
+- What must be made in a chain that rots is started from its end: first the works, then fruit, then eggs, and last the thing that turns stock into
+  nutrients. Anything pasted early that takes from stock takes all of it (the nutrient hand, the soil maker's landfill, breeders that hold eggs).
+- A belt that is meant to flow for ever stops the day its last taker is full. Something that always takes what has rotted, whatever the rest does, keeps it honest.
+- "It waits until it has enough" is a trap where there is no more to be had: a ship over a planet that makes no rounds waits, shooting, until it has none.
+  The guard belongs at the stop that can fill it.
+- Fuel for the way there is half the bill. The far ship reached Aquilo on 2200 rockets and had none to come home with.
+- A silo sends whole rockets unless each request says how little it may bring. Set it on every list, or one foundry holds up a planet.
+- After a change to a rib that stands early, look at what it takes that was counted out by hand (one more chest from the starter): the play waits for it in silence.
+- Batteries are also the mouth of the lightning: what they cannot swallow in the second of the stroke is gone.
+- Two designs that each compile clean can still cut each other below ground. Check the whole site at once, not file by file.
+- A hand that faces a place where nothing stands yet picks up whatever passes and lays it on the ground, or holds it for good. The chambers of Gleba stood
+  hungry for an hour beside hands full of carbon. Whatever serves a machine that comes later gets a filter, or comes with the machine.
+- A spider loads its launchers out of its own trunk, once each has a first round in it. So carriers fill the trunk beside the store, and it goes
+  round all the nests in one go; builders are always busy just when it matters.
+- Nests move: expansions land elsewhere in every replay. Before a tour, list what stands (`lab/units.lua`, the nests by cluster), nearest first. The one beside the
+  oil rib was on nobody's list, and its twenty biters ate a thousand pieces in a quarter of an hour.
+- A field where every tree gives one seed back on the average never grows, and dies of bad luck. Productivity goes into the choppers first.
+- A ship's hold is a budget: what the timetable asks for in ammunition takes slots from the freight. Ask for what the next legs eat, not for a full rack.

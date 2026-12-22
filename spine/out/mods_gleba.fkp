@@ -1,0 +1,78 @@
+fkp 3 gleba
+inst carbon_in module origin -57,-290 rot 1 box 0,0,0,0
+inst carbon_in/l literal origin -57,-290 rot 1
+inst chamber_in module origin -66,-287 rot 0 box 0,0,0,0
+inst chamber_in/l literal origin -66,-287 rot 0
+inst count module origin -79,-289 rot 2 box 0,0,0,0
+inst count/r literal origin -79,-289 rot 2
+inst egg1 module origin -77,-291 rot 0 box -1,-1,1,1
+inst egg1/m literal origin -77,-291 rot 0
+inst egg1_in module origin -78,-293 rot 0 box 0,0,0,0
+inst egg1_in/l literal origin -78,-293 rot 0
+inst egg2 module origin -69,-291 rot 0 box -1,-1,1,1
+inst egg2/m literal origin -69,-291 rot 0
+inst egg2_in module origin -70,-293 rot 0 box 0,0,0,0
+inst egg2_in/l literal origin -70,-293 rot 0
+inst egg_in module origin -80,-292 rot 3 box 0,0,0,0
+inst egg_in/l literal origin -80,-292 rot 3
+inst fiber module origin -78,-297 rot 0 box -1,-1,1,1
+inst fiber/m literal origin -78,-297 rot 0
+inst first_in module origin -58,-287 rot 2 box 0,0,0,0
+inst first_in/l literal origin -58,-287 rot 2
+inst flux module origin -70,-297 rot 0 box -1,-1,1,1
+inst flux/m literal origin -70,-297 rot 0
+inst flux_out module origin -69,-295 rot 0 box 0,0,0,0
+inst flux_out/l literal origin -69,-295 rot 0
+inst food module origin -73,-291 rot 0 box -1,-1,1,1
+inst food/m literal origin -73,-291 rot 0
+inst food_out module origin -73,-289 rot 0 box 0,0,0,0
+inst food_out/l literal origin -73,-289 rot 0
+inst fuel module origin -62,-297 rot 0 box -1,-1,1,1
+inst fuel/m literal origin -62,-297 rot 0
+inst hands literal origin 0,0 rot 0
+inst hot0 module origin -54,-314 rot 0 box -1,-1,1,1
+inst hot0/m literal origin -54,-314 rot 0
+inst hot1 module origin -54,-310 rot 0 box -1,-1,1,1
+inst hot1/m literal origin -54,-310 rot 0
+inst jelly module origin -66,-297 rot 0 box -1,-1,1,1
+inst jelly/m literal origin -66,-297 rot 0
+inst lake module origin -36,-312 rot 0 box 0,0,0,0
+inst lake/m literal origin -36,-312 rot 0
+inst mash module origin -74,-297 rot 0 box -1,-1,1,1
+inst mash/m literal origin -74,-297 rot 0
+inst nuts module origin -56,-310 rot 3 box 0,0,0,0
+inst nuts/l literal origin -56,-310 rot 3
+inst pack module origin -63,-291 rot 0 box -1,-1,1,1
+inst pack/m literal origin -63,-291 rot 0
+inst pack_in module origin -63,-293 rot 0 box 0,0,0,0
+inst pack_in/l literal origin -63,-293 rot 0
+inst seeds1 module origin -59,-295 rot 2 box 0,0,0,0
+inst seeds1/l literal origin -59,-295 rot 2
+inst seeds2 module origin -58,-295 rot 2 box 0,0,0,0
+inst seeds2/l literal origin -58,-295 rot 2
+inst shore module origin -55,-303 rot 1 box 0,0,0,0
+inst shore/m literal origin -55,-303 rot 1
+inst soil_in module origin -60,-287 rot 0 box 0,0,0,0
+inst soil_in/l literal origin -60,-287 rot 0
+inst spark module origin -54,-308 rot 2 box 0,0,0,0
+inst spark/l literal origin -54,-308 rot 2
+inst t1 module origin -47,-310 rot 1 box -1,-2,1,2
+inst t1/m literal origin -47,-310 rot 1
+inst t2 module origin -42,-310 rot 1 box -1,-2,1,2
+inst t2/m literal origin -42,-310 rot 1
+inst t3 module origin -47,-314 rot 1 box -1,-2,1,2
+inst t3/m literal origin -47,-314 rot 1
+inst t4 module origin -42,-314 rot 1 box -1,-2,1,2
+inst t4/m literal origin -42,-314 rot 1
+inst x0 module origin -51,-314 rot 1 box -1,-1,1,0
+inst x0/m literal origin -51,-314 rot 1
+inst x1 module origin -51,-310 rot 1 box -1,-1,1,0
+inst x1/m literal origin -51,-310 rot 1
+net cool
+net steam0
+net steam1
+net water
+cover power
+cover stands
+e jelly/m/m assembling-machine-3 -66,-297 recipe=jellynut-processing items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e mash/m/m assembling-machine-3 -74,-297 recipe=yumako-processing items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'

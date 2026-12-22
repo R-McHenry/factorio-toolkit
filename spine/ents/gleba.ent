@@ -111,25 +111,25 @@ fast-transport-belt -79,-290 N
 fast-transport-belt -79,-291 N
 fast-transport-belt -79,-292 N
 fast-transport-belt -79,-293 N
-fast-inserter -76,-297 E
-bulk-inserter -72,-297 W
-bulk-inserter -68,-297 E
-fast-inserter -64,-297 W
+fast-inserter -76,-297 E use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
+bulk-inserter -72,-297 W use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
+bulk-inserter -68,-297 E use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
+fast-inserter -64,-297 W use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
 fast-inserter -74,-299 N
 fast-inserter -66,-299 N
-fast-inserter -79,-295 S
+fast-inserter -79,-295 S use_filters=true filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
 inserter -77,-295 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"carbon-fiber"},"comparator":"<","constant":400}'
-inserter -75,-295 S
 fast-inserter -73,-295 N use_filters=true filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
-inserter -71,-295 S
-inserter -67,-295 S
+inserter -75,-295 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+inserter -67,-295 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+inserter -71,-295 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 fast-inserter -65,-295 N use_filters=true filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
-inserter -63,-295 S
+inserter -63,-295 S use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
 inserter -61,-295 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
 fast-inserter -60,-295 S use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 inserter -77,-289 N
 bulk-inserter -75,-291 E
-fast-inserter -73,-293 N
+fast-inserter -73,-293 N use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
 bulk-inserter -71,-291 W
 inserter -69,-289 N
 fast-inserter -61,-291 W
@@ -140,7 +140,7 @@ passive-provider-chest -81,-293
 requester-chest -81,-292 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"pentapod-egg","quality":"normal"}],"index":1}]}'
 inserter -80,-291 E use_filters=true filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
 passive-provider-chest -81,-291
-inserter -80,-290 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":400}'
+inserter -80,-290 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":3000}'
 passive-provider-chest -81,-290
 requester-chest -56,-290 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"carbon","quality":"normal"}],"index":1}]}'
 inserter -68,-287 N use_filters=true filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
@@ -160,9 +160,9 @@ agricultural-tower -83,-297
 fast-inserter -81,-297 W
 inserter -83,-295 S
 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-inserter -77,-301 N
-requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
-fast-inserter -59,-305 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+inserter -77,-301 N use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
+requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+fast-inserter -59,-305 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="}]'
 passive-provider-chest -60,-305
 fast-inserter -56,-314 W
 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'

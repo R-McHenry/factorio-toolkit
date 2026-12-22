@@ -9,6 +9,7 @@ WANT = {  # rib: {recipe or machine: modules}
     "purple": {"production-science-pack": [P] * 2},
     "yellow": {"low-density-structure": [P] * 2, "utility-science-pack": [P] * 2},
     "oil": {"explosives": ["speed-module"] * 3},              # one plant for all the far ship's rockets
+    "gleba": {"yumako-processing": [P] * 4, "jellynut-processing": [P] * 4},      # fifty fruit give one seed back on the average: without them a field never grows
     "silo": {"rocket-silo": [P] * 4, "rocket-fuel": [P] * 2},
 }
 for rib, want in WANT.items():

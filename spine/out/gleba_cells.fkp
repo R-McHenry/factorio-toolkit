@@ -76,5 +76,4 @@ cover power
 cover stands
 e egg2/m/m biochamber -69,-291 recipe=pentapod-egg fuel=nutrients
 e fiber/m/m biochamber -78,-297 recipe=carbon-fiber fuel=nutrients
-e fuel/m/m biochamber -62,-297 recipe=rocket-fuel-from-jelly fuel=nutrients
 e pack/m/m biochamber -63,-291 recipe=agricultural-science-pack fuel=nutrients

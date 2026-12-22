@@ -9,7 +9,7 @@ from steady50_ninety
   carry construction-robot 16 out @-14,-23 --inventory roboport_robot
   carry electric-mining-drill 5 in @14,4 --name spidertron --inventory spider_trunk
   at +12s
-  carry transport-belt 90 in @14,4 --name spidertron --inventory spider_trunk
+  carry transport-belt 140 in @14,4 --name spidertron --inventory spider_trunk
   at 90m52s
   carry splitter 1 in @14,4 --name spidertron --inventory spider_trunk
   at 91m05s
@@ -19,6 +19,12 @@ from steady50_ninety
   carry construction-robot 16 in @14,4 --name spidertron --inventory spider_trunk
   at 92m40s
   game --file spider.lua state
+  # Put the first crew on the copper drill pads and the two furnace
+  # feeds while the western iron approach is still being powered.
+  game --file spider.lua go -57,17
+  when arrived kit-spider
+  copperCrew: game --file spider.lua state
+  at +48s
   game --file spider.lua go -143,75
   when arrived kit-spider
   when done westDig
@@ -850,7 +856,9 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
   when made inserter >= 1923 or time >= 100m
   turn @19,34 inserter N
   # The western arm shop supplies construction. Reserve this press for labs.
-  when built robotBoards and built foundryArms and built firstShift
+  # Hand off once the western press itself is delivering. Two remote
+  # copper belt tiles can still be outstanding while this press works.
+  when built foundryArms and finished @-8,46 >= 48 and flow inserter >= 16/min
   turn @20,34 inserter E
   when research worker-robots-speed-2 and built armWing and time >= 135m
   turn @20,34 inserter N
@@ -1509,20 +1517,29 @@ on tunnelPickup repeat 20s when done tunnelRecipe and (time >= 96m or have under
   at 99m
   carry copper-plate 50 out @-39,33
   carry copper-plate 44 in @-12,40
+  # Share the original cable budget between the pole press and the
+  # green circuit press feeding the starter's inserters and AM1s.
   at 100m
   carry copper-plate 96 out @-44,28
-  carry copper-plate 80 in @8,2
+  carry copper-plate 60 in @8,31
+  carry copper-plate 20 in @8,2
   at 103m30s
   carry copper-plate 90 out @-44,33
   carry copper-plate 54 in @-12,40
   carry copper-plate 32 in @8,2
   at 108m
   carry copper-plate 84 out @-39,33
-  carry copper-plate 76 in @8,2
+  carry copper-plate 48 in @8,31
+  carry copper-plate 28 in @8,2
   at 113m
   carry copper-plate 90 out @-44,28
-  carry copper-plate 80 in @8,2
+  carry copper-plate 48 in @8,31
+  carry copper-plate 32 in @8,2
 ]
+# Both drill-fed furnaces can fill up while the copper outlet and
+# undergrounds are being installed. Free the full output during assembly.
+on liftWestCopper repeat 150s when time >= 116m and finished @-44,28 >= 80 and have copper-plate < 120 and flow logistic-science-pack < 20/min do carry copper-plate 72 out @-44,28
+on liftEastCopper repeat 150s when time >= 116m and finished @-39,33 >= 80 and have copper-plate < 120 and flow logistic-science-pack < 20/min do carry copper-plate 72 out @-39,33
 [
   at 104m55s
   read -167,-55,220,118

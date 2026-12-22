@@ -260,25 +260,25 @@ e hands/109 fast-transport-belt -79,-290
 e hands/110 fast-transport-belt -79,-291
 e hands/111 fast-transport-belt -79,-292
 e hands/112 fast-transport-belt -79,-293
-e hands/113 fast-inserter -76,-297 E
-e hands/114 bulk-inserter -72,-297 W
-e hands/115 bulk-inserter -68,-297 E
-e hands/116 fast-inserter -64,-297 W
+e hands/113 fast-inserter -76,-297 E filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]' use_filters=true
+e hands/114 bulk-inserter -72,-297 W filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]' use_filters=true
+e hands/115 bulk-inserter -68,-297 E filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]' use_filters=true
+e hands/116 fast-inserter -64,-297 W filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]' use_filters=true
 e hands/117 fast-inserter -74,-299
 e hands/118 fast-inserter -66,-299
-e hands/119 fast-inserter -79,-295 S
+e hands/119 fast-inserter -79,-295 S filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/120 inserter -77,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"carbon-fiber"},"comparator":"<","constant":400}'
-e hands/121 inserter -75,-295 S
-e hands/122 fast-inserter -73,-295 filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/123 inserter -71,-295 S
-e hands/124 inserter -67,-295 S
+e hands/121 fast-inserter -73,-295 filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/122 inserter -75,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/123 inserter -67,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/124 inserter -71,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/125 fast-inserter -65,-295 filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/126 inserter -63,-295 S
+e hands/126 inserter -63,-295 S filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/127 inserter -61,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
 e hands/128 fast-inserter -60,-295 S filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
 e hands/129 inserter -77,-289
 e hands/130 bulk-inserter -75,-291 E
-e hands/131 fast-inserter -73,-293
+e hands/131 fast-inserter -73,-293 filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/132 bulk-inserter -71,-291 W
 e hands/133 inserter -69,-289
 e hands/134 fast-inserter -61,-291 W
@@ -289,7 +289,7 @@ e hands/138 passive-provider-chest -81,-293
 e hands/139 requester-chest -81,-292 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"pentapod-egg","quality":"normal"}],"index":1}]}'
 e hands/140 inserter -80,-291 E filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]' use_filters=true
 e hands/141 passive-provider-chest -81,-291
-e hands/142 inserter -80,-290 E connect_to_logistic_network=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":400}' use_filters=true
+e hands/142 inserter -80,-290 E connect_to_logistic_network=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":3000}' use_filters=true
 e hands/143 passive-provider-chest -81,-290
 e hands/144 requester-chest -56,-290 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"carbon","quality":"normal"}],"index":1}]}'
 e hands/145 inserter -68,-287 filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]' use_filters=true
@@ -308,9 +308,9 @@ e hands/158 agricultural-tower -83,-297
 e hands/159 fast-inserter -81,-297 W
 e hands/160 inserter -83,-295 S
 e hands/161 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-e hands/162 inserter -77,-301
-e hands/163 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
-e hands/164 fast-inserter -59,-305 E filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/162 inserter -77,-301 filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]' use_filters=true
+e hands/163 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e hands/164 fast-inserter -59,-305 E filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="}]' use_filters=true
 e hands/165 passive-provider-chest -60,-305
 e hands/166 fast-inserter -56,-314 W
 e hands/167 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
@@ -322,8 +322,8 @@ e hot1/m/m heating-tower -54,-310 read_temperature=true temperature_signal='{"na
 e jelly/m/m assembling-machine-3 -66,-297 recipe=jellynut-processing
 e lake/m/m offshore-pump -36,-312
 e mash/m/m assembling-machine-3 -74,-297 recipe=yumako-processing
-e nuts/l/h long-handed-inserter -56,-310 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","index":3,"name":"wood","quality":"normal"}]' use_filters=true
-e pack_in/l/h fast-inserter -63,-293 circuit_condition='{"comparator":">","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true
+e nuts/l/h long-handed-inserter -56,-310 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"spoilage","quality":"normal"},{"comparator":"=","index":2,"name":"wood","quality":"normal"}]' use_filters=true
+e pack_in/l/h fast-inserter -63,-293 circuit_condition='{"comparator":">","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","index":2,"name":"bioflux","quality":"normal"},{"comparator":"=","index":3,"name":"nutrients","quality":"normal"}]' use_filters=true
 e seeds1/l/h inserter -59,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"yumako-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true
 e seeds2/l/h inserter -58,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"jellynut-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut-seed","quality":"normal"}]' use_filters=true
 e shore/m/m offshore-pump -55,-303 E
