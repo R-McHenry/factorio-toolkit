@@ -54,8 +54,7 @@ for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc"
 L += ["rocket-turret -7,-7" + BIG, "long-handed-inserter -7,-9 N", "gun-turret -9,-7" + GUN, "long-handed-inserter -9,-9 N",
       "rocket-turret 7,-7" + BIG, "long-handed-inserter 7,-9 N", "gun-turret 10,-7" + GUN, "long-handed-inserter 9,-9 N"]
 # the sides and the stern
-for y in (-6, 34):
-    L += [f"rocket-turret -15,{y}" + BIG, f"inserter -13,{y} E", f"rocket-turret 14,{y}" + BIG, f"inserter 12,{y} W"]
+L += ["rocket-turret -15,-6" + BIG, "inserter -13,-6 E", "rocket-turret 14,-6" + BIG, "inserter 12,-6 W"]        # none astern: they only shoot at what has passed
 for y in (1, 16, 31, 31 + D):
     L += [f"gun-turret -14,{y}" + GUN, f"inserter -13,{y} E", f"gun-turret 14,{y}" + GUN, f"inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.
