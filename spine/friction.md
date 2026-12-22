@@ -26,3 +26,9 @@ routed at once. Expected: the router to give up the share itself.
 ## A Literal that breaks its own belt line is "complete"
 make_spine.py writes the spine as one Literal. A line's underground exit was overwritten by a splitter of another
 lane; the layout still read complete, since a Literal without nets promises nothing. Now make_spine.py refuses it.
+
+## `part()`/`select` of a wire net keeps the wires between the parts it has, and says nothing of the break
+`wire counts red: read.count -> 17 gates` is laid as a tree. The mall's first stage (`mall1`, 12 of the 17) lost the
+branch that passed through a later part, so half the hands had `circuit_enabled` and no network, which the game reads
+as "0 < limit": they never stopped and flooded the loop. Expected: a finding when a selected wire net is no longer
+one piece. What I do: the later parts hang on a wire of the other colour.

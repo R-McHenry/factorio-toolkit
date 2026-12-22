@@ -14,4 +14,5 @@ SCRIPT = dict.fromkeys(("fe1", "fe2", "fe3", "cu1", "cu2"), "columns")      # a 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     for n in sys.argv[1:] or ORDER:
-        subprocess.run([sys.executable, os.path.join(here, f"make_{SCRIPT.get(n, n)}.py"), n], check=True)
+        args = [n] if n in SCRIPT else []
+        subprocess.run([sys.executable, os.path.join(here, f"make_{SCRIPT.get(n, n)}.py"), *args], check=True)

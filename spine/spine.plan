@@ -67,7 +67,8 @@ paste out/plant.fkp @0,0 ghosts
   when built mall and have stone-furnace >= 64
   # the bank and the haul come out, round the poles and the roboport that stay
   decon 3,37,50,39
-  decon 3,41,50,45
+  decon 3,41,50,43
+  decon 3,44,47,45
   decon 3,40,5,40
   decon 7,40,12,40
   decon 14,40,19,40
@@ -78,7 +79,7 @@ paste out/plant.fkp @0,0 ghosts
   decon 49,40,50,40
   decon 31,14,44,34
   decon 45,30,50,31
-  decon 49,32,50,36
+  decon 49,32,50,34
   decon 30,14,30,15
   decon 66,4,66,5
   paste out/depot1.fkp @0,0 ghosts
@@ -125,7 +126,9 @@ paste out/plant.fkp @0,0 ghosts
   decon 18,-13,30,12
   decon 22,13,30,24
   decon 23,25,30,30
-  decon 18,20,21,30
+  decon 18,20,21,24
+  decon 19,25,21,25
+  decon 18,26,21,30
   decon 2,8,4,9
   paste out/depot.fkp @0,0 ghosts
   at +4m                                 # the last loads out of its chests, then its roboport goes east
@@ -191,10 +194,11 @@ paste out/plant.fkp @0,0 ghosts
   at 10m
   game --file spider.lua trash wood unrequested=yes
   game --file spider.lua go 38,46
+  game --file spider.lua requests construction-robot=10 # thrown out with the wood
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics land-mine processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 uranium-mining nuclear-power rocket-fuel rocket-silo
-end 300m
+end 480m

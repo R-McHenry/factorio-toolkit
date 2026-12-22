@@ -1,0 +1,65 @@
+# The first platform, over Nauvis: space science. Everything stands round the hub and is handed in and out of it;
+# the hub's own count is the stock wire. The hub is at 0,0 (x -4..3, y -4..3). No belts, no thrusters.
+import Assembler from "machines.fk"
+
+# A crusher north of the hub: a chunk in while its product is short, product and spare chunk out.
+module Crush<chunk, recipe, product, short> box (-1, -8) (0, -5) {
+  l = Literal<file="ents/crush.ent", recipe=$recipe> @(0, 0)
+  set in: use_filters = true
+  set in: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}]
+  set in: circuit_enabled = true
+  set in: circuit_condition = {first_signal: {type: item, name: $product}, comparator: "<", constant: $short}
+  port stock: wire in.circuit
+}
+# A maker on the hub's south side: it takes what its recipe asks while the product is short.
+module Bench<recipe, product, short, m = assembling-machine-2> box (-1, 4) (1, 7) {
+  l = Literal<file="ents/bench.ent"> @(0, 0)
+  a = Assembler<entity=$m, recipe=$recipe> @(0, 6)
+  set in: circuit_enabled = true
+  set in: circuit_condition = {first_signal: {type: item, name: $product}, comparator: "<", constant: $short}
+  port stock: wire in.circuit
+}
+# A collector on the hub's east side (turned: its west side) with a hand for each kind of chunk, each until the
+# hub holds a few.
+module Pick<item, short> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=inserter> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $short}
+  port gate: wire h.circuit
+}
+module Catch<short = 10> box (0, -1) (3, 1) {
+  c = Literal<file="ents/collector.ent"> @(2, 0)
+  m = Pick<item=metallic-asteroid-chunk, short=$short> @(0, -1, rot 1)
+  k = Pick<item=carbonic-asteroid-chunk, short=$short> @(0, 0, rot 1)
+  o = Pick<item=oxide-asteroid-chunk, short=$short> @(0, 1, rot 1)
+  port stock: wire m.gate
+  wire w red: m.gate -> k.gate, o.gate
+}
+# Panels and poles; a wire from the hub to `post` (a line of the plan) joins the hub to the stock wire.
+module Rest box (-11, -8) (10, 10) {
+  l = Literal<file="ents/lantern.ent"> @(0, 0)
+  port hub: wire post.circuit
+}
+# The furnace, on the south side too.
+module Kiln<short> box (-1, 4) (1, 7) {
+  l = Literal<file="ents/kiln.ent"> @(0, 0)
+  set in: use_filters = true
+  set in: filters = [{index: 1, name: iron-ore, quality: normal, comparator: "="}]
+  set in: circuit_enabled = true
+  set in: circuit_condition = {first_signal: {type: item, name: iron-plate}, comparator: "<", constant: $short}
+  port stock: wire in.circuit
+}
+metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=100> @(-3, 0)
+coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=100> @(0, 0)
+ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=100> @(3, 0)
+p1 = Bench<recipe=space-science-pack, product=space-science-pack, short=1000> @(-3, 0)
+p2 = Bench<recipe=space-science-pack, product=space-science-pack, short=1000> @(0, 0)
+kiln = Kiln<short=100> @(3, 0)
+e1 = Catch @(4, -3)
+e2 = Catch @(4, 2)
+w1 = Catch @(-5, -3, rot 2)
+w2 = Catch @(-5, 2, rot 2)
+rest = Rest @(0, 0)
+wire stock red: rest.hub -> metal.stock, coal.stock, ice.stock, p1.stock, p2.stock, kiln.stock, e1.stock, e2.stock, w1.stock, w2.stock

@@ -1,5 +1,6 @@
 # The first plates: furnaces in pairs between the ore trunk and a coal belt, all on one plate row that runs
 # to chests between the starter's hubs; and stone for its furnace maker. Scaffolding.
+# The chests keep a few hundred: whatever they hold when they come out is robots' trips.
 import Furnace from "machines.fk"
 
 module BankPair<plate = iron-plate, hand = inserter> box (0, 1) (6, 6) {
@@ -12,9 +13,29 @@ module Row box (3, 41) (46, 44) {
 }
 module End box (40, 44) (42, 45) {
   h = Literal<file="ents/bankend.ent"> @(0, 0)
+  set a: use_filters = true
+  set a: filters = [{index: 1, name: iron-plate, quality: normal, comparator: "="}]
+  set a: connect_to_logistic_network = true
+  set a: logistic_condition = {first_signal: {type: item, name: iron-plate}, comparator: "<", constant: 400}
+  set b: use_filters = true
+  set b: filters = [{index: 1, name: iron-plate, quality: normal, comparator: "="}]
+  set b: connect_to_logistic_network = true
+  set b: logistic_condition = {first_signal: {type: item, name: iron-plate}, comparator: "<", constant: 400}
+  set c: use_filters = true
+  set c: filters = [{index: 1, name: copper-plate, quality: normal, comparator: "="}]
+  set c: connect_to_logistic_network = true
+  set c: logistic_condition = {first_signal: {type: item, name: copper-plate}, comparator: "<", constant: 300}
 }
 module Haul box (30, 14) (49, 43) {
   h = Literal<file="ents/haul.ent"> @(0, 0)
+  set a: use_filters = true
+  set a: filters = [{index: 1, name: iron-plate, quality: normal, comparator: "="}]
+  set a: connect_to_logistic_network = true
+  set a: logistic_condition = {first_signal: {type: item, name: iron-plate}, comparator: "<", constant: 400}
+  set b: use_filters = true
+  set b: filters = [{index: 1, name: copper-plate, quality: normal, comparator: "="}]
+  set b: connect_to_logistic_network = true
+  set b: logistic_condition = {first_signal: {type: item, name: copper-plate}, comparator: "<", constant: 300}
 }
 module Stone box (66, 4) (66, 5) {
   h = Literal<file="ents/stonechest.ent"> @(0, 0)

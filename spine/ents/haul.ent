@@ -45,7 +45,7 @@ transport-belt 32,17 N
 transport-belt 32,16 N
 transport-belt 32,15 N
 transport-belt 32,14 N
-fast-inserter 31,14 E
+a: fast-inserter 31,14 E
 storage-chest 30,14
-fast-inserter 31,15 E
+b: fast-inserter 31,15 E
 storage-chest 30,15

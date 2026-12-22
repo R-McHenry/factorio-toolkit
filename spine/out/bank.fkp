@@ -47,14 +47,12 @@ cover power
 cover stands
 w 0 copper +power/p0 +stands/p41_40
 w 0 copper +power/p1 +stands/p26_20
-w 0 copper +stands/p0_15 +stands/p6_10
 w 0 copper +stands/p0_15 +stands/p8_11
 w 0 copper +stands/p0_15 +stands/p-5_12
 w 0 copper +stands/p0_15 +stands/p-6_21
 w 0 copper +stands/p4_2 +stands/p4_3
 w 0 copper +stands/p4_3 +stands/p8_11
 w 0 copper +stands/p4_3 +stands/p-4_0
-w 0 copper +stands/p6_10 +stands/p10_18
 w 0 copper +stands/p6_40 +stands/p13_40
 w 0 copper +stands/p6_40 +stands/p-2_40
 w 0 copper +stands/p8_11 +stands/p10_14
@@ -64,7 +62,9 @@ w 0 copper +stands/p10_18 +stands/p14_18
 w 0 copper +stands/p13_40 +stands/p20_40
 w 0 copper +stands/p14_14 +stands/p14_18
 w 0 copper +stands/p14_14 +stands/p21_13
+w 0 copper +stands/p14_18 +stands/p18_25
 w 0 copper +stands/p14_18 +stands/p21_17
+w 0 copper +stands/p18_25 +stands/p22_33
 w 0 copper +stands/p18_-4 +stands/p22_4
 w 0 copper +stands/p20_40 +stands/p22_33
 w 0 copper +stands/p20_40 +stands/p27_40
@@ -72,7 +72,6 @@ w 0 copper +stands/p21_13 +stands/p21_17
 w 0 copper +stands/p21_13 +stands/p26_9
 w 0 copper +stands/p21_17 +stands/p26_20
 w 0 copper +stands/p22_4 +stands/p26_9
-w 0 copper +stands/p22_25 +stands/p22_33
 w 0 copper +stands/p22_25 +stands/p26_20
 w 0 copper +stands/p27_40 +stands/p34_40
 w 0 copper +stands/p34_40 +stands/p41_40
@@ -92,7 +91,6 @@ e +power/p1 medium-electric-pole 28,17 power=0
 e +stands/p0_15 medium-electric-pole 0,15
 e +stands/p4_2 medium-electric-pole 4,2
 e +stands/p4_3 medium-electric-pole 4,3
-e +stands/p6_10 medium-electric-pole 6,10
 e +stands/p6_40 medium-electric-pole 6,40
 e +stands/p8_11 medium-electric-pole 8,11
 e +stands/p10_14 medium-electric-pole 10,14
@@ -100,6 +98,7 @@ e +stands/p10_18 medium-electric-pole 10,18
 e +stands/p13_40 medium-electric-pole 13,40
 e +stands/p14_14 medium-electric-pole 14,14
 e +stands/p14_18 medium-electric-pole 14,18
+e +stands/p18_25 medium-electric-pole 18,25
 e +stands/p18_-4 medium-electric-pole 18,-4
 e +stands/p20_40 medium-electric-pole 20,40
 e +stands/p21_13 medium-electric-pole 21,13
@@ -147,12 +146,12 @@ e c2/h/fa long-handed-inserter 4,37
 e c2/h/fb long-handed-inserter 8,37
 e c2/h/oa inserter 5,39 W
 e c2/h/ob inserter 7,39 E
-e end/h/1 fast-inserter 40,44
 e end/h/2 storage-chest 40,45
-e end/h/3 fast-inserter 41,44
 e end/h/4 storage-chest 41,45
-e end/h/5 fast-inserter 42,44
 e end/h/6 storage-chest 42,45
+e end/h/a fast-inserter 40,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
+e end/h/b fast-inserter 41,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
+e end/h/c fast-inserter 42,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true
 e haul/h/1 underground-belt 43,43 E ug=in
 e haul/h/2 underground-belt 47,43 E ug=out
 e haul/h/3 transport-belt 48,43 E
@@ -199,10 +198,10 @@ e haul/h/43 transport-belt 32,17
 e haul/h/44 transport-belt 32,16
 e haul/h/45 transport-belt 32,15
 e haul/h/46 transport-belt 32,14
-e haul/h/47 fast-inserter 31,14 E
 e haul/h/48 storage-chest 30,14
-e haul/h/49 fast-inserter 31,15 E
 e haul/h/50 storage-chest 30,15
+e haul/h/a fast-inserter 31,14 E connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
+e haul/h/b fast-inserter 31,15 E connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true
 e p1/a/m/m stone-furnace 39,39 recipe=iron-plate fuel=coal
 e p1/b/m/m stone-furnace 44,39 recipe=iron-plate fuel=coal
 e p1/h/7 underground-belt 41,39 S ug=in

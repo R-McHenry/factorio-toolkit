@@ -1,0 +1,6 @@
+# the bench's copy of the first platform: built from the hub, then watched
+[ paste ../out/lantern.fkp @0,0 ghosts on platform-1
+  at +2m
+  wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
+]
+end 1h

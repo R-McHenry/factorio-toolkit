@@ -1253,9 +1253,9 @@ w 0 copper +power/p15 +stands/p-18_45
 w 0 copper +stands/p6_40 +stands/p13_40
 w 0 copper +stands/p6_40 +stands/p-2_40
 w 0 copper +stands/p13_40 +stands/p20_40
+w 0 copper +stands/p18_25 +stands/p22_33
 w 0 copper +stands/p20_40 +stands/p22_33
 w 0 copper +stands/p20_40 +stands/p27_40
-w 0 copper +stands/p22_25 +stands/p22_33
 w 0 copper +stands/p27_40 +stands/p34_40
 w 0 copper +stands/p34_40 +stands/p41_40
 w 0 copper +stands/p41_40 +stands/p48_40
@@ -1282,8 +1282,8 @@ e +power/p14 medium-electric-pole -18,63 power=0
 e +power/p15 medium-electric-pole -18,54 power=0
 e +stands/p6_40 medium-electric-pole 6,40
 e +stands/p13_40 medium-electric-pole 13,40
+e +stands/p18_25 medium-electric-pole 18,25
 e +stands/p20_40 medium-electric-pole 20,40
-e +stands/p22_25 medium-electric-pole 22,25
 e +stands/p22_33 medium-electric-pole 22,33
 e +stands/p27_40 medium-electric-pole 27,40
 e +stands/p34_40 medium-electric-pole 34,40

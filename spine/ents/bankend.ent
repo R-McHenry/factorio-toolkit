@@ -1,7 +1,7 @@
 # where the plates wait until the haul is built
-fast-inserter 40,44 N
+a: fast-inserter 40,44 N
 storage-chest 40,45
-fast-inserter 41,44 N
+b: fast-inserter 41,44 N
 storage-chest 41,45
-fast-inserter 42,44 N
+c: fast-inserter 42,44 N
 storage-chest 42,45

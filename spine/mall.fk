@@ -79,4 +79,6 @@ s9 = Make<recipe=radar, limit=5, m=$m, hand=$hand> @(72, 153, rot 2)
 s10 = Make<recipe=roboport, limit=2, m=$m, hand=$hand> @(75, 153, rot 2)
 s11 = Make<recipe=pump, limit=5, m=$m, hand=$hand> @(78, 153, rot 2)
 
-wire counts red: read.count -> fe1.gate, fe2.gate, fe3.gate, fe4.gate, gc1.gate, gc2.gate, cu1.gate, br.gate, st.gate, so.gate, rc.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, i7.gate, i8.gate, i9.gate
+# a red wire for what the mall starts with, a green one for the later parts, so that each is whole by itself
+wire counts red: read.count -> fe1.gate, fe2.gate, fe3.gate, fe4.gate, gc1.gate, gc2.gate, cu1.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, i7.gate, i8.gate
+wire late green: read.count -> br.gate, st.gate, so.gate, rc.gate, i9.gate

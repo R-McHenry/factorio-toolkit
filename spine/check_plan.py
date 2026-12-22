@@ -1,12 +1,12 @@
 """Walks spine.plan's pastes and decons in the order they are written, on paper, and says where a paste lands on
-something else that still stands, and where the poles of the plan so far lose the plant.
+something else that still stands, puts back what a decon took, or leaves poles with no way to the plant.
     python check_plan.py"""
 import re
 from base import *
 stand = {}                       # cell -> (name, origin, file)
 at = {}                          # (name, origin) -> cells
 joined = set()                   # pole pairs, by origin
-taken = set()                    # poles a decon has taken
+taken = {}                       # (name, origin) a decon has taken -> its direction
 lost = set()                     # poles already reported as joined to nothing
 
 
@@ -33,10 +33,13 @@ def put(f):
     lay, hits = read_layout(os.path.join(HERE, "out", f)), {}
     mine = {tuple(lay.xy(e)): e.name for e in lay.entities.values() if is_pole(e)}
     old = {v[1]: v[0] for v in stand.values() if v[0] in REACHES}
-    again = sorted(set(mine) & taken)
-    if again:
-        print(f"{f}: puts back the poles {again} that a decon took")
-    taken.difference_update(mine)
+    again = {}
+    for e in lay.entities.values():
+        me = (e.name, tuple(lay.xy(e)))
+        if me in taken and taken.pop(me) == lay.dir(e):
+            again.setdefault(e.name, []).append(me[1])
+    for n, cs in again.items():
+        print(f"{f}: puts back what a decon took, as it was: {n} {sorted(cs)[:6]} ({len(cs)})")
     for a, n in mine.items():        # a new pole joins the poles in reach that its file does not list
         if a not in old:
             joined.update((a, b) for b, m in old.items() if b not in mine
@@ -49,7 +52,7 @@ def put(f):
             if old and old[:2] != me and not (CAT.size(e.name) == CAT.size(old[0]) and "belt" in e.name + "x" and "belt" in old[0]):
                 hits.setdefault((old[2], old[0], e.name), []).append(c)
         for c in cs:
-            stand[c] = me + (stand[c][2] if c in stand and stand[c][:2] == me else f,)
+            stand[c] = me + (stand[c][2] if c in stand and stand[c][:2] == me else f, lay.dir(e))
         at[me] = cs
     joined.update((tuple(lay.xy(lay.entities[w.a])), tuple(lay.xy(lay.entities[w.b]))) for w in lay.wires
                   if w.colour == "copper" and is_pole(lay.entities[w.a]) and is_pole(lay.entities[w.b]))
@@ -60,7 +63,7 @@ def put(f):
 def take(x0, y0, x1, y1):
     gone = {stand[c][:2] for c in rect(x0, y0, x1, y1) if c in stand}
     poles = {xy for n, xy in gone if n.endswith("electric-pole")}
-    taken.update(poles)
+    taken.update({stand[c][:2]: stand[c][3] for c in rect(x0, y0, x1, y1) if c in stand})
     joined.difference_update([(a, b) for a, b in joined if a in poles or b in poles])
     for me in gone:
         for c in at[me]:

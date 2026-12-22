@@ -1,0 +1,22 @@
+# written by make_lantern.py
+solar-panel -6,-7
+solar-panel 5,-7
+solar-panel -9,-7
+solar-panel 8,-7
+solar-panel -6,6
+solar-panel -9,6
+solar-panel 6,6
+solar-panel 9,6
+solar-panel -2,9
+solar-panel 2,9
+post: medium-electric-pole -2,-5
+medium-electric-pole 1,-5
+medium-electric-pole -2,4
+medium-electric-pole 1,4
+medium-electric-pole 4,0
+medium-electric-pole -5,-1
+medium-electric-pole 5,4
+medium-electric-pole -5,4
+medium-electric-pole 4,-5
+medium-electric-pole -5,-5
+medium-electric-pole 0,8

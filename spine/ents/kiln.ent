@@ -1,0 +1,4 @@
+# written by make_lantern.py
+electric-furnace 0,6
+in: inserter -1,4 N
+inserter 0,4 S

@@ -46,12 +46,12 @@ e +stands/p46_32 medium-electric-pole 46,32
 e +stands/p48_40 medium-electric-pole 48,40
 e +stands/p54_40 medium-electric-pole 54,40
 e +stands/p-2_40 medium-electric-pole -2,40
-e end/h/1 fast-inserter 40,44
 e end/h/2 storage-chest 40,45
-e end/h/3 fast-inserter 41,44
 e end/h/4 storage-chest 41,45
-e end/h/5 fast-inserter 42,44
 e end/h/6 storage-chest 42,45
+e end/h/a fast-inserter 40,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
+e end/h/b fast-inserter 41,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}' use_filters=true
+e end/h/c fast-inserter 42,44 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true
 e p1/a/m/m stone-furnace 39,39 recipe=iron-plate fuel=coal
 e p1/b/m/m stone-furnace 44,39 recipe=iron-plate fuel=coal
 e p1/h/7 underground-belt 41,39 S ug=in

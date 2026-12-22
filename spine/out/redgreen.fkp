@@ -202,6 +202,7 @@ w 0 copper +stands/p84_181 +stands/p86_181
 w 0 copper +stands/p94_181 +stands/p94_189
 w 0 copper +stands/p94_189 +stands/p94_197
 w 0 copper +stands/p94_197 +stands/p94_205
+w 0 copper +stands/p94_205 +stands/p94_213
 w 0 copper +stands/p94_205 +stands/p98_206
 e +power/p0 small-electric-pole 55,194 power=0
 e +power/p1 small-electric-pole 74,196 power=0
@@ -230,6 +231,7 @@ e +stands/p94_181 medium-electric-pole 94,181
 e +stands/p94_189 medium-electric-pole 94,189
 e +stands/p94_197 medium-electric-pole 94,197
 e +stands/p94_205 medium-electric-pole 94,205
+e +stands/p94_213 medium-electric-pole 94,213
 e +stands/p98_206 small-electric-pole 98,206
 e blt/m/m assembling-machine-1 58,195 recipe=transport-belt
 e ge1/m/m assembling-machine-1 58,191 recipe=iron-gear-wheel

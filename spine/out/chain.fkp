@@ -7,14 +7,10 @@ inst two module origin 0,0 rot 0 box -32,25,141,152
 inst two/e literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +power/p0 +stands/p0_15
-w 0 copper +power/p0 +stands/p10_18
-w 0 copper +stands/p0_15 +stands/p-6_21
+w 0 copper +power/p0 +stands/p14_18
+w 0 copper +power/p0 one/e/3
 w 0 copper +stands/p10_18 +stands/p14_18
 w 0 copper +stands/p14_18 +stands/p21_17
-w 0 copper +stands/p21_17 +stands/p26_20
-w 0 copper +stands/p22_25 +stands/p26_20
-w 0 copper +stands/p22_25 one/e/3
 w 0 copper one/e/3 one/e/4
 w 0 copper one/e/4 one/e/5
 w 0 copper one/e/4 one/e/11
@@ -47,14 +43,10 @@ w 0 copper two/e/4 two/e/5
 w 0 copper two/e/5 two/e/6
 w 0 copper two/e/6 two/e/7
 w 0 copper two/e/7 two/e/8
-e +power/p0 medium-electric-pole 6,10 power=0
-e +stands/p0_15 medium-electric-pole 0,15
+e +power/p0 medium-electric-pole 18,25 power=0
 e +stands/p10_18 medium-electric-pole 10,18
 e +stands/p14_18 medium-electric-pole 14,18
 e +stands/p21_17 medium-electric-pole 21,17
-e +stands/p22_25 medium-electric-pole 22,25
-e +stands/p26_20 medium-electric-pole 26,20
-e +stands/p-6_21 medium-electric-pole -6,21
 e one/e/1 roboport -30,52
 e one/e/2 roboport 47,28
 e one/e/3 medium-electric-pole 22,33

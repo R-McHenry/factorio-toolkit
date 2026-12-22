@@ -30,11 +30,28 @@ pasted in, and every district is compiled around the ones before it. All cells a
 | 140-163 | mall on a sushi loop | (oil, steel) |
 | 164-187 | labs, on the loop of all packs | red circuits |
 | 188-211 | red and green science | blue science |
+| 212-235 | military science, landmines | robot frames, construction and logistic robots |
+| 236-259 | production science (packs join the loop at 95,254) | blue circuits, batteries |
+| 260-283 | the second mall (platform parts, silo, modules, reactors) | structures (LDS), utility science (packs along row 278) |
+
+South of row 212 the labs' loop goes on to row 296 (`packs.fk`): the landing pad and the hands for the packs that
+come from space stand at its south end. East of the ribs, x 204-255: the silo yard (`silo.fk`), rows 252-300.
 
 An east rib's packs run west along one row to column 99, where a hand puts them on the loop beside a counting tile.
 Rows of makers are `Twin` cells (twin.fk): two makers over and under one product belt, two feeds on each side.
 
+## Fluids beside the bus
+`mains.fk`: acid x 216, lubricant x 219, light oil x 222, from the oil complex south past the east ribs; a rib takes
+its fluid at its own east end. Acid also leaves east at row 146 for the uranium.
+
+## East: the lasting power
+`road.fk`: six roboports 48 apart, big poles and one acid pipe, from (199,149) to (413,84). `uranium.fk`: drills on the
+patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them; the hands stop at 200 cells held.
+`nuclear.fk`: four reactors, 480 MW, on the lake's west shore (410..490, 36..97). Each reactor takes a cell at a time
+below its set temperature.
+
 ## Roboports
+The kit has six. Later ones come from the mall (red circuits by its one requester) and hang on `ports.fk`.
 F (-30,52), B (47,28), C (97,50), D (97,100), E (73,150) in the mall loop. When the west patches are complete F
 moves to (147,150) for the east ribs. Further ones come from the mall after blue science.
 

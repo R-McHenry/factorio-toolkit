@@ -1,0 +1,3 @@
+# written by make_lantern.py
+in: inserter -1,4 N
+inserter 0,4 S
