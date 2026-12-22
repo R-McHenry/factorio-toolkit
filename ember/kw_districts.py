@@ -488,6 +488,26 @@ def check_backbone(compiled):
         assert target in sites['plantUtilities'] and min(gap(target,q) for q in chain[1:3])<=55,target
     print('The arm and bus relays cover all 294 shop positions and 94 bus connections.')
 
+    # Neither the late mall nor a completed northern perimeter supplies
+    # construction coverage for the acid line or the uranium drills.
+    bridge=layout('kw_orebridge')
+    def positions(l,kind):return {l.xy(e) for e in l.entities.values() if e.name==kind}
+    posts=[(251,42),(298,56),(340,56),(381,87),(423,78)]
+    assert positions(bridge,'roboport')==set(posts[1:3])
+    assert positions(packs['plantNuclear'],'roboport')==set(posts[3:])
+    assert all(gap(a,b)<=50 for a,b in zip(posts,posts[1:]))
+    for l in [bridge,packs['plantNuclear'],layout(stamps['uranium'][0])]:
+        for e in l.entities.values():
+            assert min(gap(l.xy(e),p) for p in posts+[(251,89)])<55,l.xy(e)
+    assert gap((148,40),(127,18))<=50
+    for x in range(109,143):
+        assert gap((127,18),(x,-35))<55
+    poles=positions(bridge,'small-electric-pole')
+    assert poles=={(x,59) for x in range(279,378,7)}
+    assert len(bridge.wires)==14 and (272,59) in positions(packs['plantAdvanced'],'small-electric-pole')
+    assert (378,65) in positions(packs['plantNuclear'],'small-electric-pole')
+    print('The acid feeds and all 130 mine sites have construction coverage before the late mall.')
+
 
 def check_supply(plan):
     """Test startup with all the nearby consumer workshops still incomplete."""

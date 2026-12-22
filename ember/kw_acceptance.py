@@ -24,7 +24,7 @@ def sites():
     zones={t:k for k,v in ZONES.items() for t in v.split()}
     orders=ordered_sites()
     zones.update({'plant'+z[0].upper()+z[1:]:z for z in ZONES})
-    zones.update(dict.fromkeys(('isotopes','cellshop','reactorTools','lakeside','lakePaving'),'nuclear'))
+    zones.update(dict.fromkeys(('isotopes','cellshop','reactorTools','lakeside','lakePaving','acidReach','oreBridge'),'nuclear'))
     zones['flightStores']=zones['deckShop']='flight'
     plan=Path('kilnway.plan').read_text()
     result={}

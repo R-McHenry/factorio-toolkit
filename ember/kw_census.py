@@ -124,11 +124,12 @@ def events(stem,markers,through=None):
     from collections import deque
     saved={}
     if prior:saved[max(prior)]=(prefix,None)
-    # The extra copper deliveries start with the processor order. FK reused
-    # the first four hours, including three surveyed points in this run.
-    if stem=='kw_copperlink300':
+    # Reuse only surveys on the common prefix of the three supply runs.
+    matched={'kw_copperlink300':240,'kw_orebridge300':230}
+    if stem in matched:
         base='kw_reach300'
-        end=min(through or 864000,864000)
+        end=matched[stem]*3600
+        if through is not None:end=min(through,end)
         ref=read(base)
         shared=read(stem)
         assert all(shared.get(t)==v for t,v in ref.items() if t<=end)

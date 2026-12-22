@@ -737,6 +737,12 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done plantNuclear and research uranium-mining
   uranium: paste kw_leach_mine.fkp @0,0 ghosts strict
+  # Close the acid line's construction gap at the northern smelter.
+  acidReach: paste kw_port.fkp @127,18 ghosts strict
+  when done plantAdvanced
+  oreBridge: paste kw_orebridge.fkp @0,0 ghosts strict
+  wire @272,59 small-electric-pole @279,59 small-electric-pole copper
+  wire @377,59 small-electric-pole @378,65 small-electric-pole copper
 ]
 [
   at 95m55s
