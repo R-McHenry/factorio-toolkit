@@ -8,20 +8,24 @@ cells of such chunks are listed as ``ungenerated`` (Z1). The read goes one chunk
 kind of thing at a time, and a reply that would be too long for the link is taken in slices.
 
 The Lua answers in game positions; every position is turned into a cell here, through
-``fk.geom.boundary`` (G7). Nothing here draws a conclusion from the ground (Z4): which tiles
+``fk.geom.boundary`` (G7). A game that runs beside the toolkit has the same ground read straight
+from its memory (X23, ``fk.terrain.memory``). Nothing here draws a conclusion from the ground (Z4): which tiles
 block is the game's own collision mask, the rest is what the game lists.
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 
 from ..facts import cliffs as _cliffs
+from ..game import memory
 from ..geom import boundary
 from ..report import Broken, Misuse
 from .file import Terrain
+from .memory import ground
 
-__all__ = ["read_terrain", "lua_read", "KINDS", "REFERENCE", "CHUNK", "SLICE"]
+__all__ = ["read_terrain", "read_with_ground", "lua_read", "KINDS", "REFERENCE", "CHUNK", "SLICE"]
 
 #: tiles per chunk side
 CHUNK = 32
@@ -38,6 +42,17 @@ def _q(s) -> str:
     return json.dumps(str(s))
 
 
+#: Lua: ``names``, the tiles that block what factories are built of
+BLOCKING = f"""local ref, names = {{}}, {{}}
+  for _, n in pairs({{{", ".join(_q(n) for n in REFERENCE)}}}) do
+    local p = prototypes.entity[n]
+    if p then for l in pairs(p.collision_mask.layers) do ref[l] = true end end
+  end
+  for name, tp in pairs(prototypes.tile) do
+    for l in pairs(tp.collision_mask.layers) do if ref[l] then names[#names + 1] = name break end end
+  end"""
+
+
 def lua_read(surface: str, box, kind: str = "blocked", start: int = 0) -> str:
     """The Lua that reads one ``kind`` of thing in ``box`` (cells, first and last, inside one
     chunk), from item ``start`` on. It prints ``ungenerated`` and nothing else for a chunk that
@@ -47,7 +62,6 @@ def lua_read(surface: str, box, kind: str = "blocked", start: int = 0) -> str:
         raise Misuse(f"terrain kind {kind!r}: one of {', '.join(KINDS)}")
     x0, y0, x1, y1 = (int(v) for v in box)
     # the game's area: its far corner is the far edge of the last cell
-    refs = ", ".join(_q(n) for n in REFERENCE)
     reach = _cliffs.reach() + 1
     return f"""
 local s = game.get_surface({_q(surface)})
@@ -69,15 +83,7 @@ local function ent(types, extra, fmt)
 end
 local function pos(e) return string.format('%.4f %.4f', e.position.x, e.position.y) end
 if kind == 'blocked' then
-  local ref = {{}}
-  for _, n in pairs({{{refs}}}) do
-    local p = prototypes.entity[n]
-    if p then for l in pairs(p.collision_mask.layers) do ref[l] = true end end
-  end
-  local names = {{}}
-  for name, tp in pairs(prototypes.tile) do
-    for l in pairs(tp.collision_mask.layers) do if ref[l] then names[#names + 1] = name break end end
-  end
+  {BLOCKING}
   local found = {{}}
   if #names > 0 then
     for _, t in pairs(s.find_tiles_filtered{{area = A, name = names}}) do
@@ -186,6 +192,16 @@ def read_terrain(game, area, surface: str | None = None) -> Terrain:
     # TEST: Z1 a chunk not generated has all its cells in the result's ungenerated
     surface = surface or getattr(game, "surface", None) or "nauvis"
     ax0, ay0, ax1, ay1 = box = _box(area)
+    cells = (ax1 - ax0 + 1) * (ay1 - ay0 + 1)
+    mem = memory.of(game)
+    if mem is not None:
+        try:
+            with mem.look():
+                t = ground(mem, game, box, surface)
+            return t if len(t.ungenerated) >= cells else \
+                dataclasses.replace(t, properties=_properties(game, surface))
+        except memory.Unreadable as exc:
+            memory.failed(mem, exc)
     blocked, resources, rocks, nests = {}, {}, {}, {}
     cliffs, trees, ungen = set(), set(), set()
     for cy in range(ay0 // CHUNK, ay1 // CHUNK + 1):
@@ -217,7 +233,26 @@ def read_terrain(game, area, surface: str | None = None) -> Terrain:
     return Terrain(surface, box, blocked, resources, frozenset(cliffs), frozenset(trees),
                    rocks, nests, frozenset(ungen),
                    # nothing more is asked of a game where no chunk of the box is generated (Z2)
-                   _properties(game, surface) if len(ungen) < (ax1 - ax0 + 1) * (ay1 - ay0 + 1) else {})
+                   _properties(game, surface) if len(ungen) < cells else {})
+
+
+def read_with_ground(game, area, box_of, **parts) -> tuple:
+    """``(reading, terrain)`` of an area, both of one moment and in one pass where the game is
+    read from its memory (X23). ``box_of(reading)`` is the box of the ground; ``parts`` are the
+    ones ``fk.game.read.read`` takes."""
+    from ..game.read import read
+
+    def both():
+        got = read(game, area, **parts)
+        return got, read_terrain(game, box_of(got))
+    mem = memory.of(game)
+    if mem is not None:
+        try:
+            with mem.look():
+                return both()
+        except memory.Unreadable as exc:
+            memory.failed(mem, exc)
+    return both()
 
 
 def _properties(game, surface) -> dict:

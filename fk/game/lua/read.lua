@@ -31,7 +31,7 @@ if not AREA then
   end
 end
 local BELT = {['transport-belt'] = true, ['underground-belt'] = true, splitter = true,
-  loader = true, ['loader-1x1'] = true, ['linked-belt'] = true}
+  ['lane-splitter'] = true, loader = true, ['loader-1x1'] = true, ['linked-belt'] = true}
 local CRAFT = {['assembling-machine'] = true, furnace = true, ['rocket-silo'] = true, lab = true}
 local status = {}
 for k, v in pairs(defines.entity_status) do status[v] = k end

@@ -1,16 +1,20 @@
-"""X23: what a play's look reads comes straight from the game's memory, and is what Lua gives.
+"""X23: what a play's look, a reading and the ground of an area take comes straight from the
+game's memory, and is what Lua gives.
 
 The offline tests hold ``fk.planner.glance`` with a stand-in for the memory. ``Live`` reads a real
 headless game both ways: skipped unless env ``FK_FACTORIO`` names the game's executable and
 ``FK_LIVE=1`` (Windows, with the symbols shipped beside it); one server for the class, about 20 s.
 """
 import contextlib
+import dataclasses
 import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from fk.game import memory, memory_map
+from fk.game.reading import Seen
 from fk.planner import conditions as C, glance, play as pplay, record as R
 from fk.planner.plan import parse
 from tests._fake_planner import FakePlanner
@@ -18,6 +22,13 @@ from tests._fake_planner import FakePlanner
 EXE = os.environ.get("FK_FACTORIO")
 LIVE = os.name == "nt" and os.environ.get("FK_LIVE") == "1" and bool(EXE) \
     and os.path.exists(EXE or "")
+
+
+def flat(r) -> tuple:
+    """All a reading says, to compare."""
+    lay = r.layout
+    return (r.area, r.tick, r.surface, sorted(r.skipped), lay.wires, list(r.seen.items()),
+            [(k, e.name, lay.xy(e), lay.dir(e), e.attrs) for k, e in lay.entities.items()])
 
 
 class StandIn(memory.Memory):
@@ -109,6 +120,18 @@ class GlanceTest(unittest.TestCase):
         self.assertIsInstance(glance.of(g), R.IntervalRow)
 
 
+class PartsTest(unittest.TestCase):
+    def test_X23_X7_a_comparison_asks_the_contents_of_what_it_asks_items_of(self):
+        from fk.game import read as gread
+        from fk.geom import Node
+        from fk.layout import Layout
+        lay = Layout(node=Node("l"))
+        lay = dataclasses.replace(lay, entities={
+            "a": lay.entity("a", "lab", 0, 0, 0, (("items", "speed-module:2"),)),
+            "b": lay.entity("b", "iron-chest", 5, 0, 0, ())})
+        self.assertEqual(gread.for_compare(lay), {"live": {"lab"}})
+
+
 @unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
 class Live(unittest.TestCase):
     @classmethod
@@ -132,6 +155,23 @@ class Live(unittest.TestCase):
         made = int(g.lua("""
 local s, f = game.get_surface('lab'), game.forces['lab']
 local n, x, y, row = 0, -200, -200, 0
+local some = {'coal', 'iron-ore', 'copper-plate', 'speed-module', 'firearm-magazine',
+  'construction-robot', 'repair-pack', 'automation-science-pack'}
+-- something of each kind it takes in every inventory, on every lane and in the hand
+local function hold(e)
+  local ok, top = pcall(function() return e.get_max_inventory_index() end)
+  for i = 1, ok and top or 0 do
+    local iv = e.get_inventory(i)
+    for k, item in pairs(some) do
+      if iv then iv.insert{name = item, count = k, quality = k % 2 == 0 and 'rare' or 'normal'} end
+    end
+  end
+  local okl, lanes = pcall(function() return e.get_max_transport_line_index() end)
+  for i = 1, okl and lanes or 0 do
+    e.get_transport_line(i).insert_at_back{name = some[i % 3 + 1], count = 1}
+  end
+  if e.type == 'inserter' then e.held_stack.set_stack{name = 'coal', count = 1} end
+end
 s.request_to_generate_chunks({0, 0}, 8) s.force_generate_chunk_requests()
 for name, p in pairs(prototypes.entity) do
   if p.items_to_place_this and #p.items_to_place_this > 0 and not name:find('rail') then
@@ -146,27 +186,75 @@ for name, p in pairs(prototypes.entity) do
       if ok and e then
         n = n + 1
         if kind == 3 then e.order_deconstruction(f) end
+        if kind == 1 then hold(e) end
       end
       x = x + w
     end end
   end
 end
+local ghost = s.create_entity{name = 'entity-ghost', inner_name = 'requester-chest',
+  position = {190.5, 210.5}, force = f}
+ghost.get_logistic_sections().get_section(1).set_slot(1,
+  {value = {type = 'item', name = 'coal', quality = 'rare', comparator = '='}, min = 40})
 rcon.print(n)""").strip())
         self.assertGreater(made, 900)
         m = memory.of(g)
         self.assertIsNotNone(m, memory.why_not(g))
         rd = gread.read(g)
         lay = rd.layout
+        self.assertIsNotNone(memory.of(g), memory.why_not(g))
+        box = (rd.area[0] + 40, rd.area[1] + 3, rd.area[0] + 71, rd.area[1] + 30)
+        part = gread.read(g, box)
+        with mock.patch.dict(os.environ, FK_MEMORY="0"):
+            self.assertEqual(flat(rd), flat(gread.read(g)))
+            self.assertEqual(flat(part), flat(gread.read(g, box)))
+        self.assertIn((("coal@rare", 40),), {s.requests for s in rd.seen.values()})
+        held = {h[0] for s in rd.seen.values() for h in s.holds}
+        self.assertLess({"hand", "lane1", "lane8", "chest", "fuel", "crafter_modules",
+                         "lab_input", "beacon_modules", "roboport_robot", "turret_ammo"}, held)
+        # the parts a view does not use are left out, and nothing else
+        bare = gread.read(g, **gread.FOR_LOOK)
+        self.assertEqual([(k, bare.layout.xy(e), s.state) for (k, e), s in zip(
+            bare.layout.entities.items(), bare.seen.values())],
+            [(k, lay.xy(e), s.state) for (k, e), s in zip(lay.entities.items(),
+                                                          rd.seen.values())])
+        chests = gread.read(g, live=frozenset({"iron-chest"}))
+        for k, s in chests.seen.items():
+            name = lay.entities[k].name
+            self.assertEqual(s, rd.seen[k] if name == "iron-chest" else Seen(state=s.state))
         want = {(tuple(lay.xy(e)), e.name, int(lay.dir(e) or 0), rd.seen[k].state)
                 for k, e in lay.entities.items()}
         self.assertEqual({s for *_x, s in want}, {"standing", "ghost", "ordered-out"})
         with m.look():
-            self.assertEqual(m.everything(g.surface, g.force), want)
             ghosts, standing, facing = m.built_cells(g.surface, g.force,
                                                      {(c, n) for c, n, _d, _s in want})
         self.assertEqual(ghosts, {(c, n) for c, n, _d, s in want if s == "ghost"})
         self.assertEqual(standing, {(c, n) for c, n, _d, s in want if s != "ghost"})
         self.assertEqual(facing, {(c, n, d) for c, n, d, s in want if s == "standing"})
+
+    def test_X23_Z2_the_ground_is_what_lua_reads(self):
+        from fk.terrain.read import read_terrain
+        g = self.game
+        g.lua("""
+local s = game.surfaces.nauvis
+s.request_to_generate_chunks({0, 0}, 3) s.force_generate_chunk_requests()
+s.create_entity{name = 'cliff', position = {33, 40}, cliff_orientation = 'west-to-south', force = 'neutral'}
+s.create_entity{name = 'biter-spawner', position = {50, 50}, force = 'enemy'}
+s.create_entity{name = 'big-rock', position = {-20, 50}}
+s.create_entity{name = 'tree-01', position = {-24, 52}}
+s.create_entity{name = 'iron-ore', position = {-30.5, 52.5}, amount = 321}
+s.set_tiles{{name = 'water', position = {-33, 60}}, {name = 'deepwater', position = {-32, 60}}}""")
+        for box in ((-70, -70, 90, 90), (34, 38, 60, 61), (-33, 60, -33, 60),
+                    (4000, 4000, 4040, 4001)):
+            got = read_terrain(g, box, "nauvis")
+            with mock.patch.dict(os.environ, FK_MEMORY="0"):
+                self.assertEqual(got, read_terrain(g, box, "nauvis"))
+            if box[0] == -70:
+                self.assertEqual([], [k for k in ("cliffs", "trees", "rocks", "nests", "blocked",
+                                                  "properties") if not getattr(got, k)])
+                self.assertEqual(got.resources["iron-ore"][-31, 52], 321)
+        self.assertEqual(len(got.ungenerated), 82)
+        self.assertEqual(memory.why_not(g), "")
 
     def test_X23_the_figures_are_the_games_own(self):
         g = self.game
@@ -174,7 +262,7 @@ rcon.print(n)""").strip())
 local s, f = game.get_surface('lab'), game.forces['lab']
 local st = f.get_item_production_statistics(s)
 st.on_flow('iron-plate', 70) st.on_flow({name = 'iron-plate', quality = 'rare'}, 7)
-st.on_flow('iron-ore', -71)
+st.on_flow('uranium-ore', -71)
 s.create_entity{name = 'roboport', position = {230, 230}, force = f}.insert('construction-robot')
 s.create_entity{name = 'storage-chest', position = {226.5, 230.5}, force = f}.insert{
   name = 'copper-plate', quality = 'epic', count = 12}
@@ -187,7 +275,7 @@ s.create_entity{name = 'wooden-chest', position = {220.5, 230.5}, force = 'enemy
         self.assertIsNotNone(memory.of(g), memory.why_not(g))
         row, got = R.sample(g), glance.of(g)
         self.assertEqual(glance.differs(g, row), "")
-        self.assertEqual((row.made["iron-plate"], row.used["iron-ore"]), (77, 71))
+        self.assertEqual((row.made["iron-plate"], row.used["uranium-ore"]), (77, 71))
         self.assertEqual(got.stock["copper-plate:epic"], 12)
         self.assertGreater(sum(got.robots), 0)
         self.assertEqual((got.alerts.get("lost"), got.alerts.get("kills")),

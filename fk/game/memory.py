@@ -11,9 +11,10 @@ It cannot write: the process is opened with no right to.
         m.made_used("nauvis", "player")
         m.built_cells("nauvis", "player", {((3, 4), "inserter")})
 
-What is read here is what a play asks at every look (K7). It is the same data as Lua gives, by
-the same names; what is not read here (most alerts, what is owed, power, how many of a thing there
-are) stays with ``fk.planner.record``, and whole readings with ``fk.game.read``.
+What is read here is what a play asks at every look (K7); an area's entities, what they hold and
+its ground are read by ``fk.game.memory_area``. It is the same data as Lua gives, by the same names;
+what is not read here (most alerts, what is owed, power, how many of a thing there are) stays with
+``fk.planner.record``.
 
 ``look()`` holds the copy to one tick: where the game moved meanwhile, or something is not where
 the table says, it raises ``Unreadable`` and the caller reads through Lua.
@@ -110,6 +111,37 @@ class _Process:
             return have[off:off + n]
         return have[off:] + self.read((page + 1) << 12, n - (_PAGE - off))
 
+    def _fill(self, pages):
+        """Those of ``pages`` that are not here yet, neighbours in one copy."""
+        have, need = self._pages, sorted(pages - self._pages.keys())
+        i = 0
+        while i < len(need):
+            j = i + 1
+            while j < len(need) and need[j] == need[j - 1] + 1 and j - i < 256:
+                j += 1
+            try:
+                b = self.copy(need[i] << 12, (j - i) << 12)
+                for k in range(j - i):
+                    have[need[i] + k] = b[k << 12:(k + 1) << 12]
+            except Unreadable:
+                if j - i == 1:
+                    raise
+                for k in need[i:j]:
+                    have[k] = self.copy(k << 12, _PAGE)
+            i = j
+
+    def gather(self, places, n: int) -> bytes:
+        """``n`` bytes from each of ``places``, end to end: what a thousand reads would give, in
+        a few copies. ``n`` is at most a page."""
+        need = {a >> 12 for a in places}
+        need.update([a + n - 1 >> 12 for a in places])
+        self._fill(need)
+        pages, room = self._pages, _PAGE - n
+        return b"".join([
+            pages[a >> 12][a & 4095:(a & 4095) + n] if a & 4095 <= room
+            else pages[a >> 12][a & 4095:] + pages[(a >> 12) + 1][:(a & 4095) - room]
+            for a in places])
+
     def u64(self, at):
         return _U64.unpack(self.read(at, 8))[0]
 
@@ -165,6 +197,10 @@ class _Process:
         return out
 
 
+#: what comes of data that is not what it was taken for
+_MISREAD = (struct.error, UnicodeDecodeError, IndexError, KeyError, ZeroDivisionError)
+
+
 class Memory:
     """One running game's data. Every answer is of the moment ``look()`` was entered."""
 
@@ -186,6 +222,11 @@ class Memory:
         self._cells: dict = {}
         from ..facts.catalog import Catalog
         self._catalog = Catalog.load()
+        self._classes: dict = {}
+        #: what is so of the game for as long as it runs: its prototypes' kinds
+        self.fixed: dict = {}
+        #: what a reading of one moment keeps for the next one of the same moment
+        self.kept: dict = {}
         self._inside = 0
         self.tick = 0
 
@@ -199,18 +240,22 @@ class Memory:
         """One moment of the game: nothing read before counts, and the game's tick is the same
         when it is left as when it was entered, else what was read is not used."""
         if self._inside:
-            yield self
+            try:
+                yield self
+            except _MISREAD as exc:
+                raise Unreadable(f"the game's data does not read: {exc!r}") from exc
             return
         self._inside = 1
         try:
             self.p.clear()
+            self.kept.clear()
             self.map = self._map()
             self._tick_at = self.map + self.at["Map.entityTick"]
             self.tick = _U64.unpack(self.p.copy(self._tick_at, 8))[0]
             self._surfaces = self._forces = None
             try:
                 yield self
-            except (struct.error, UnicodeDecodeError, IndexError, KeyError) as exc:
+            except _MISREAD as exc:
                 raise Unreadable(f"the game's data does not read: {exc!r}") from exc
             now = _U64.unpack(self.p.copy(self._tick_at, 8))[0]
             if now != self.tick:
@@ -253,6 +298,36 @@ class Memory:
         if got is None:
             got = self._names[prototype] = self.p.text(prototype + self.at["PrototypeBase.name"])
         return got
+
+    def class_of(self, table: int) -> tuple:
+        """The class whose virtual table is at ``table`` and its bases, by name, nearest first:
+        what the compiler wrote beside the table for the game's own casts."""
+        got = self._classes.get(table)
+        if got is None:
+            p, base = self.p, self.p.base
+
+            def name(rva):
+                b = p.read(base + rva + 16, 256)
+                return b[4:b.index(b"@@")].decode("ascii")          # .?AV<name>@@
+            _sig, _off, _cd, _type, chain = struct.unpack("<IIIii", p.read(p.u64(table - 8), 20))
+            count, bases = struct.unpack("<Ii", p.read(base + chain + 8, 8))
+            if not 0 < count < 200:
+                raise Unreadable(f"no class at {table:#x}")
+            got = self._classes[table] = tuple(
+                name(p.i32(base + p.i32(base + bases + 4 * i))) for i in range(count))
+        return got
+
+    def form(self, *fields) -> tuple:
+        """``(Struct, size)`` that takes ``fields``, ``("Class.member", format)`` each, out of the
+        bytes of one object, in the order they stand in it."""
+        text, at = "<", 0
+        for name, fmt in fields:
+            to = self.at.get(name, 0)
+            if to < at:
+                raise Unreadable(f"{name} is not where it was")
+            text += f"{to - at}x{fmt}"
+            at = to + struct.calcsize("<" + fmt)
+        return struct.Struct(text), at
 
     def _of_list(self, kind: str, index: int) -> str:
         """The name of prototype ``index`` of a list the game keeps by number."""
@@ -376,10 +451,10 @@ class Memory:
             yield p.u64(node + entity)
             node = p.u64(node + after)
 
-    def _direction(self, e: int, prototype: int) -> int:
-        """An entity's direction: its class's own ``getDirection``, followed by its code."""
+    def _turn(self, table: int, prototype: int):
+        """How the class of a virtual table keeps its direction, from its own ``getDirection``:
+        the offset it stands at, -1 where there is none, or a word for the two that work it out."""
         p, at = self.p, self.at
-        table = p.u64(e)
         turn = self._turns.get(table)
         if turn is None:
             code_at = p.u64(table + at["slot Entity::getDirection"])
@@ -397,6 +472,13 @@ class Memory:
             else:
                 raise Unreadable(f"{self._name(prototype)} keeps its direction in a way not known")
             self._turns[table] = turn
+        return turn
+
+    def _direction(self, e: int, prototype: int, turn=None) -> int:
+        """An entity's direction: its class's own ``getDirection``, followed by its code."""
+        p, at = self.p, self.at
+        if turn is None:
+            turn = self._turn(p.u64(e), prototype)
         if turn == -1:
             return 0
         if turn == "bay":
@@ -483,29 +565,6 @@ class Memory:
                         facing.add((cell, name, d))
         return frozenset(ghosts), frozenset(standing), frozenset(facing)
 
-    def everything(self, surface: str, force: str) -> set:
-        """``{(cell, name, direction, state)}`` of all the force has on the surface that a
-        reading lists."""
-        p, at = self.p, self.at
-        s, fid = self.surface(surface), self._force_id(force)
-        seen, out = set(), set()
-
-        def reach(row):
-            return range(p.i32(row + at["ChunkRow.lowIndex"]),
-                         p.i32(row + at["ChunkRow.highIndex"]))
-        rows = s + at["Surface.@InfiniteRectangle<Chunk *>"]
-        for cx in reach(rows):
-            for cy in reach(p.u64(rows + at["ChunkRow.data"])
-                            + (cx - reach(rows)[0]) * at["sizeof ChunkRow"]):
-                for head in self._heads(s, cx, cy):
-                    for e in self._chain(head):
-                        if e not in seen:
-                            seen.add(e)
-                            got = self._seen(e, fid)
-                            if got is not None:
-                                out.add(got)
-        return out
-
 
 # -- a game's memory -------------------------------------------------------------------------------
 
@@ -586,6 +645,11 @@ def of(game):
             drop(old)
         _OPEN[pid] = got
     return got if isinstance(got, Memory) else None
+
+
+def opened(game) -> bool:
+    """Whether this process has the game's memory open: the first ``of`` takes 0.2 to 0.3 s."""
+    return isinstance(_OPEN.get(getattr(game, "pid", None)), Memory)
 
 
 def why_not(game) -> str:

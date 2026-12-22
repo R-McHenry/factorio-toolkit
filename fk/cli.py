@@ -139,6 +139,14 @@ def _game(opts):
     return open_game(folder)
 
 
+def _say_lua(word, game):
+    """Say why a game that runs here was not read from its memory (X23), if it was not."""
+    from .game.memory import why_not
+    why = why_not(game)
+    if why:
+        print(f"fk {word}: read through Lua, which is slower: {why}", file=sys.stderr)
+
+
 def _game_args(p, sim: bool = True, saves: bool = False):
     """The words that say which game a command talks to. An installation that names what it
     serves (B25) gives the game itself, so a command's help says nothing of them there."""
@@ -415,14 +423,18 @@ def cmd_view(word, args) -> int:
         raise _misuse(f"fk {word} takes one area, got {' '.join(words)}")
     area = _area(words[0]) if words else None
     game = _game(o)
-    reading = gread.read(game, area)
     layout = ltext.load(o.layout) if o.layout else None
     at = _at(o.at)
     if word == "look":
-        from .terrain.read import read_terrain
-        box = area or _look_box(reading, layout, at)
-        v = views.look(reading, read_terrain(game, box), layout, at=at, scale=o.scale)
-        return _print(v)
+        from .terrain.read import read_with_ground
+        reading, ground = read_with_ground(
+            game, area, lambda r: area or _look_box(r, layout, at), **gread.FOR_LOOK)
+        _say_lua(word, game)
+        return _print(views.look(reading, ground, layout, at=at, scale=o.scale))
+    # --closed-lanes and a kept reading have the wires too
+    reading = gread.read(game, area, **({} if word == "read" or getattr(o, "closed_lanes", False)
+                                        else gread.FOR_VIEW))
+    _say_lua(word, game)
     if word == "read":
         n = len(reading.layout.entities)
         if o.editable:
@@ -509,8 +521,9 @@ def cmd_compare(args) -> int:
         area = (box[0] + at[0], box[1] + at[1], box[2] + at[0], box[3] + at[1])
     game = _game(o)
     from .game import record as grecord
-    c = gcompare.compare(gread.read(game, area), layout, at=at,
+    c = gcompare.compare(gread.read(game, area, **gread.for_compare(layout)), layout, at=at,
                          record=grecord.load(game.folder).on(game.surface))  # X7: is a game-only row ours
+    _say_lua("compare", game)
     got = (len(c.game_only), len(c.layout_only), len(c.differs))
     code = _print(c, f"compare: {got[0]} only in the game, {got[1]} only in the layout, "
                      f"{got[2]} differ")

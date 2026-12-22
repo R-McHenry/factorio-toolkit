@@ -7,6 +7,7 @@ own and the toolkit draws no conclusion from one (Z4): no module of ``fk`` outsi
 
 - ``file``  the terrain file: its data and its plain text (Z1, Z3)
 - ``read``  a game's map -> a terrain file; changes nothing and generates no chunk (Z2)
+- ``memory``  the same out of the memory of a game that runs beside the toolkit (X23)
 """
 from .file import Terrain, load, loads, dumps, save
 

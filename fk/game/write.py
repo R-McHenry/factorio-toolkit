@@ -234,7 +234,7 @@ def _with_pole_set(game, layout, at, want, catalog):
                     for k in poles)
         b = want.box(catalog)
         around = (b[0] - reach, b[1] - reach, b[2] + reach, b[3] + reach)
-        rd = _match.match(_read.read(game, around, catalog=catalog), layout, at=at,
+        rd = _match.match(_read.read(game, around, catalog=catalog, live=False), layout, at=at,
                           catalog=catalog)
         ps = copper.paste_set(layout, poles, rd, catalog, at=at)
     except NotImplementedError:
@@ -665,7 +665,8 @@ def _poles_in_reach(game, name, cell, catalog):
     from . import read as _read
     reach = float(rates.wire_reach(name, catalog) or 0)
     r = math.ceil(reach)
-    rd = _read.read(game, (cell[0] - r, cell[1] - r, cell[0] + r, cell[1] + r), catalog=catalog)
+    rd = _read.read(game, (cell[0] - r, cell[1] - r, cell[0] + r, cell[1] + r), catalog=catalog,
+                    **_read.FOR_LOOK)
     here = boundary.to_game(cell, catalog.size(name))
     out = []
     lay = rd.layout

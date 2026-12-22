@@ -33,6 +33,8 @@ WRITES = re.compile(r"create_entity|order_deconstruction|cancel_deconstruction|o
 ALLOWED = {"game/write.py", "game/lua/paste.lua", "game/lua/remove.lua",
            "game/lua/paste_entity.lua", "game/lua/edit.lua", "game/lua/carry.lua",
            "game/lua/research.lua", "game/lua/foundation.lua"}
+#: the Lua of the one read, which has the game write a blueprint into an inventory of its own
+READS = ("game/lua/read.lua", "game/lua/said.lua")
 #: Lua files of the library, run only by the generic Lua call (X14: `game --file`, the kickoff),
 #: which W1 names: the kit, the spider's calls, the platform's calls
 X14_FILES = ("library/kit/", "library/spider.lua", "library/platform.lua")
@@ -69,12 +71,13 @@ class Source(unittest.TestCase):
         self.assertEqual(bad, [])
 
     def test_W1_the_read_lua_writes_only_its_own_script_inventory(self):
-        with open(os.path.join(ROOT, "game", "lua", "read.lua"), encoding="utf-8") as f:
-            lines = [ln for ln in f if WRITES.search(ln)]
-        self.assertTrue(lines)
-        self.assertTrue(all(re.match(r"\s*inv\.", ln) for ln in lines), lines)
-        with open(os.path.join(ROOT, "game", "lua", "read.lua"), encoding="utf-8") as f:
-            self.assertIn("game.create_inventory", f.read())
+        for name in READS:
+            with open(os.path.join(ROOT, *name.split("/")), encoding="utf-8") as f:
+                text = f.read()
+            lines = [ln for ln in text.splitlines() if WRITES.search(ln)]
+            self.assertTrue(lines)
+            self.assertTrue(all(re.match(r"\s*inv\.", ln) for ln in lines), lines)
+            self.assertIn("game.create_inventory", text)
 
     def test_W1_the_play_writes_through_fk_game_write(self):
         with open(os.path.join(ROOT, "planner", "play.py"), encoding="utf-8") as f:
@@ -88,7 +91,7 @@ def _harmless(rel, line):
     """A line that names a write verb without sending it: Python docstrings and comments of
     fk.game that describe the write calls, and the read's own script inventory."""
     s = line.strip()
-    if rel == "game/lua/read.lua" and s.startswith("inv."):
+    if rel in READS and s.startswith("inv."):
         return True
     if rel.endswith(".py") and (s.startswith("#") or "``" in s or s.startswith('"""')):
         return True

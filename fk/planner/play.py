@@ -721,7 +721,8 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         return gread.read(game, _area(args[0]) if args else None)
     if w == "walk":
         from ..game import views
-        return views.walk(gread.read(game, _area(args[1]) if len(args) > 1 else None), args[0])
+        return views.walk(gread.read(game, _area(args[1]) if len(args) > 1 else None,
+                                     **gread.FOR_VIEW), args[0])
     if w == "compare":
         from ..game import compare as gcompare
         from ..game import record as grecord
@@ -737,7 +738,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
             if box is None:
                 raise Misuse(f"{args[0]} has no entities to compare")
             area = (box[0] + x, box[1] + y, box[2] + x, box[3] + y)
-        return gcompare.compare(gread.read(game, area), lay,
+        return gcompare.compare(gread.read(game, area, **gread.for_compare(lay)), lay,
                                 at=(x, y, 0), record=grecord.load(game.folder).on(game.surface))
     raise ValueError(f"{w}: not an action word")
 

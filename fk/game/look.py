@@ -211,21 +211,28 @@ def look(reading, terrain, layout=None, *, at=(0, 0, 0), scale=None, catalog=Non
         cls, name = ground.get(c, ("free", "free"))
         return _ground_ch(cls, name), 3 + order[cls]
 
+    # most of a wide area is free ground: only the cells with something on them are gone through
+    free = _ground_ch("free", "free"), 3 + order["free"]
+    ground = {c: v for c, v in ground.items() if inside(c)}
+    blocks = {}                     # (row, column) -> {char: (cells, rank)}
+    for c in {*ground, *stands, *planned, *clash}:
+        ch, rank = cell_ch(c)
+        b = blocks.setdefault(((c[1] - y0) // scale, (c[0] - x0) // scale), {})
+        b[ch] = (b[ch][0] + 1 if ch in b else 1, rank)
     grid = []
     for r in range(rows):
         line = []
         for q in range(cols):
-            if scale == 1:
-                line.append(cell_ch((x0 + q, y0 + r))[0])
+            b = blocks.get((r, q))
+            if b is None:
+                line.append(free[0])
                 continue
-            best = {}
-            for yy in range(y0 + r * scale, min(y1, y0 + r * scale + scale - 1) + 1):
-                for xx in range(x0 + q * scale, min(x1, x0 + q * scale + scale - 1) + 1):
-                    ch, rank = cell_ch((xx, yy))
-                    n, _ = best.get(ch, (0, rank))
-                    best[ch] = (n + 1, rank)
-            ch = min(best, key=lambda k: (best[k][1], -best[k][0], k))
-            line.append(ch)
+            left = min(scale, h - r * scale) * min(scale, w - q * scale) \
+                - sum(n for n, _rank in b.values())
+            if left:
+                b[free[0]] = left, free[1]
+            line.append(min(b, key=lambda k: (b[k][1], -b[k][0], k)) if len(b) > 1 else
+                        next(iter(b)))
         grid.append("".join(line))
 
     # the legend: each character that appears, with the names it stands for and a count
@@ -251,11 +258,11 @@ def look(reading, terrain, layout=None, *, at=(0, 0, 0), scale=None, catalog=Non
             ents.setdefault(ch, {}).setdefault(nm, 0)
             ents[ch][nm] += 1
     gcount = {}                     # (class, char) -> {name: cells}
-    for yy in range(y0, y1 + 1):
-        for xx in range(x0, x1 + 1):
-            cls, name = ground.get((xx, yy), ("free", "free"))
-            d = gcount.setdefault((cls, _ground_ch(cls, name)), {})
-            d[name] = d.get(name, 0) + 1
+    if len(ground) < w * h:
+        gcount["free", free[0]] = {"free": w * h - len(ground)}
+    for cls, name in ground.values():
+        d = gcount.setdefault((cls, _ground_ch(cls, name)), {})
+        d[name] = d.get(name, 0) + 1
 
     def names(d, unit=""):
         one = unit[:-1] if unit.endswith("s") else unit

@@ -5473,10 +5473,34 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - Compared equal besides: every placeable entity but rails, in the ways it can face, standing,
   as a ghost and ordered out (5,847 entities, 126 names); a save with six surfaces, two of them
   platforms; items of quality; infinite research.
-- Still through Lua: whole readings (`fk look`, `inspect`, `compare`), interval rows, capital
-  rows, most alerts and what is owed, and any game on Linux or another machine.
+- Still through Lua: interval rows, capital rows, most alerts and what is owed, and any game on
+  Linux or another machine.
 - `Look`, `_look_of(game, play, row)` and the row's field names keep their shape, as overlays in
   `ember/`, `spine/` and `tern/` build on them. All three ran on this with the same outcome. A
   look names the cells waited for and no others, so `ember/kw_looks.py`, which compares its whole
   box, prints "Construction projection differed, using stock FK." once and goes on with fk's own
   look.
+- Readings and ground (`fk.game.memory_area`, `fk.terrain.memory`), on a 14,485-entity factory, a
+  laptop at 100% load, memory and Lua in seconds: look 5.0 and 29.1 (with a layout 2.8 to 3.7 and
+  25 to 28; as a command of its own 5.0 and 22.8), inspect 6.7 and 10.7, census 6.2 and 9.2, stock
+  5.5 and 10.3, a terrain read of the same area 2.1 and 13.4, a look at 131 by 121 cells 0.35 and
+  2.0, a comparison 0.3 to 1.6 and 0.3 to 3.4 by the size of its layout. Each printed the same text.
+  What is left of `inspect` is mostly the nets it finds and the 1.1 MB of lines it writes.
+- Tern's plan to 0h07m from one start save, both ways: 47 actions, 8 interval rows, 8 capital rows
+  and 1,679 statements not done were equal.
+- One pass over the area's chunks gives all entities on them; each further step takes one field of
+  thousands of objects in a few copies (`gather`). The ground had cost six calls a chunk.
+- Belts joined end to end share one line of items in memory; each has a range of it, its start in
+  and its end out.
+- An inventory lists its items by the item's number, then by quality, as `get_contents` does.
+- What a kind not in `memory_area.KEPT` holds is asked in the one call (`lua/said.lua`): loaders,
+  lane splitters, vehicles, silos, landing pads, platform hubs.
+- An area takes in what its box overlaps, and a turret, a car or a rail at an angle has a turned
+  box: memory keeps the box unturned, with the way its top points. An old curved rail has a second
+  box that is not read, so one that only touches an area's edge can be missing (7 of 300 random
+  areas of a surface with every kind in every direction; nothing else differed).
+- Compared equal besides: 14,485 entities with upgrades ordered, modules on their way, items of
+  quality on belts and in chests; 5,847 of every placeable kind with something in each inventory.
+- A small area that a command reads first goes through Lua (`read.SMALL`): opening the memory
+  takes 0.2 to 0.3 s, most of it the check of two entities of each kind.
+- `lua/read.lua` lists a lane splitter's lanes too; it had left them out.

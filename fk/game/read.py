@@ -1,6 +1,10 @@
 """The one read of a game: an area in, a reading out (X1, G7). With no area it is everything
 the force has on the surface.
 
+A paused game on this machine is read from its own memory (X23, ``fk.game.memory_area``), with one
+short call for what only the game can say (``lua/said.lua``); any other through ``lua/read.lua``.
+The two give the same reading.
+
 Every view is a function of what this returns (X2); no view makes a game call of its own. The
 Lua (``lua/read.lua``) lists each entity of the area as a blueprint lists it (the blueprint's own
 fields), plus its live state and every player wire; positions cross through ``fk.geom.boundary``
@@ -9,18 +13,24 @@ fields), plus its live state and every player wire; positions cross through ``fk
 from __future__ import annotations
 
 import dataclasses
+import json
 import math
 import os
 
 from ..geom import Node, cells as _cells, boundary
 from ..layout import Layout, WireRec
 from ..layout.text import natural_key
-from . import link
+from . import link, memory
 from .reading import Reading, Seen, STANDING, GHOST, ORDERED_OUT
 
-__all__ = ["read", "lua_read", "game_area", "area_of", "attrs_of", "from_rows", "KEY_FORMAT"]
+__all__ = ["read", "lua_read", "game_area", "area_of", "attrs_of", "from_rows", "KEY_FORMAT",
+           "for_compare", "FOR_LOOK", "FOR_VIEW"]
 
 KEY_FORMAT = "?/{x},{y},{name}"
+
+#: cells of an area that is read through Lua where the game's memory is not open yet: up to some
+#: 1,000 entities Lua takes less time than opening it
+SMALL = 4000
 
 #: a wire connector of the game -> (colour, suffix of the key's connector)
 _CONNECTORS = {
@@ -61,15 +71,177 @@ def lua_read(surface: str, box=None, *, force: str = "player", tag: str = "read"
                          AREA=area)
 
 
-def read(game, area=None, *, catalog=None) -> Reading:
+def read(game, area=None, *, catalog=None, settings=True, wires=True, live=True) -> Reading:
     """Read an area (a box or ``X0,Y0,X1,Y1``) of a game; with no area, everything the force
-    has on the surface (X1). The reading's ``area`` is then the box that holds it all."""
+    has on the surface (X1). The reading's ``area`` is then the box that holds it all.
+
+    A view that needs no settings, no wires or no live state says so, and is spared the time
+    (X23): the parts it did not ask for are not to be used. ``live`` may name the entities whose
+    live state is asked. Whether an entity stands, is a ghost or is ordered out is always there."""
     # TEST: X1 tests/test_runner_pass_views.py a read with no area sends none and takes the
     #       box the game answers with
     box = area_of(area) if area is not None else None
+    # one small area is there through Lua before the memory is open
+    small = box is not None and (box[2] - box[0] + 1) * (box[3] - box[1] + 1) <= SMALL
+    mem = None if small and not memory.opened(game) else memory.of(game)
+    if mem is not None:
+        try:
+            with mem.look():
+                return _of_memory(mem, game, box, catalog, settings, wires, live)
+        except memory.Unreadable as exc:
+            memory.failed(mem, exc)
     tag = f"read-{os.getpid()}"
     dump = game.read_output(lua_read(game.surface, box, force=game.force, tag=tag), tag, "read")
     return from_rows(dump, box, catalog=catalog)
+
+
+#: what the views of a reading do not use of it (X2, X7, X19)
+FOR_LOOK = {"settings": False, "wires": False, "live": False}
+FOR_VIEW = {"wires": False}
+
+
+def for_compare(layout) -> dict:
+    """The parts a comparison with ``layout`` uses (X7): settings, wires, and the contents of
+    the entities it asks items of."""
+    return {"live": frozenset(e.name for e in layout.entities.values()
+                              if any(a[0] == "items" for a in e.attrs))}
+
+
+def _of_memory(mem, game, box, catalog, settings, wires, live) -> Reading:
+    """The same reading as ``from_rows`` gives, from the game's memory (X23): what stands and
+    what it holds from there, and in one short call what only the game can say: settings as a
+    blueprint has them, the wires, and the live state it works out."""
+    from . import memory_area
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    area, found = memory_area.pieces(mem, game, box)
+    found.sort(key=lambda p: (p.y, p.x, p.name, p.state == GHOST))
+    names = live if isinstance(live, (set, frozenset)) else None
+    live = bool(live)
+    settings = settings or live         # what a ghost requests is among its settings
+    said, strung, told_live = _said(game, area, settings, wires, live, names) \
+        if settings or wires or live else ({}, (), {})
+    usable, skipped, origin = [], [], {}
+    for p in found:
+        name, gx, gy = p.name, p.x, p.y
+        # an entity of a kind is as far from its origin cell wherever it is on the grid
+        rel = origin.get((name, p.d, gx & 255, gy & 255))
+        if rel is None:
+            rel = _origin(catalog, name, _number(gx), _number(gy), p.d)
+            if isinstance(rel, tuple):
+                rel = rel[0] - (gx >> 8), rel[1] - (gy >> 8)
+                origin[(name, p.d, gx & 255, gy & 255)] = rel
+        if isinstance(rel, tuple):
+            usable.append((p, (gx >> 8) + rel[0], (gy >> 8) + rel[1]))
+        else:
+            skipped.append((name, _number(gx), _number(gy), rel))
+    attrs, wanted = {}, {}
+    if said:
+        told = [(p, said.get(p.unit) or said.get((p.name, p.x, p.y, p.state == GHOST)))
+                for p, _x, _y in usable]
+        told = [(p, bp) for p, bp in told if bp]
+        attrs = dict(zip([p.at for p, _bp in told], attrs_of(
+            [({"n": p.name, "x": p.x / 256, "y": p.y / 256, "bp": bp}, None, p.d)
+             for p, bp in told], catalog)))
+        wanted = {p.at: _requests({"g": True, "bp": bp}) for p, bp in told
+                  if p.state == GHOST and "request_filters" in bp}
+    layout = Layout(name="reading", node=Node("reading"))
+    ents, seen, at_pos, alike = {}, {}, {}, {}
+    states = {s: Seen(state=s) for s in (STANDING, GHOST, ORDERED_OUT)}
+    holds, hand, reach = memory_area.contents(mem, [
+        p for p, _x, _y in usable if names is None or p.name in names]) if live else ({}, {}, {})
+    for p, x, y in usable:
+        base = key = KEY_FORMAT.format(x=x, y=y, name=p.name)
+        n = 1
+        while key in ents:
+            n += 1
+            key = f"{base}#{n}"
+        ents[key] = layout.entity(key, p.name, x, y, p.d, attrs.get(p.at, ()))
+        if not live or names is not None and p.name not in names:
+            seen[key] = states[p.state]
+        elif p.state == GHOST:
+            seen[key] = Seen(state=GHOST, requests=wanted[p.at]) if p.at in wanted \
+                else states[GHOST]
+        else:
+            row = told_live.get(p.unit) or told_live.get((p.name, p.x, p.y, False)) or {}
+            have = tuple(holds.get(p.at, ()))
+            if p.type != "inserter" and (not row or len(row) == 1 and "st" in row):
+                # thousands of belts are one of a few values
+                same = p.state, have, row.get("st") or ""
+                got = alike.get(same)
+                if got is None:
+                    got = alike[same] = Seen(state=p.state, holds=have, doing=same[2])
+                seen[key] = got
+            else:
+                seen[key] = _seen_live(p, row, have, hand.get(p.at), reach.get(p.at))
+        if strung:
+            at_pos[(p.name, round(p.x / 256, 2), round(p.y / 256, 2))] = key
+    layout = dataclasses.replace(layout, entities=ents, wires=_wires(strung, at_pos))
+    if box is None:
+        box = _box_read({"area": area}, layout, catalog)
+    return Reading(tuple(box), mem.tick, game.surface, layout, seen, (), tuple(skipped))
+
+
+def _seen_live(p, row, holds, hand, reach) -> Seen:
+    """An entity's live state (X1) out of what memory and what the game said of it."""
+    up = row.get("up")
+    holds = [*holds, *(tuple(h) for h in row.get("hold") or ()),
+             *(tuple(h) for h in row.get("fluid") or ())]
+    if hand:
+        holds.append(hand)
+    pickup, drop = ((t and (t[0], _number(t[1]), _number(t[2]))) for t in reach or ((), ()))
+    return Seen(state=p.state, holds=tuple(holds), pickup=pickup, drop=drop,
+                network=row.get("network"), grid=row.get("grid"), doing=row.get("st") or "",
+                progress=row.get("pg"),
+                upgrade=(up if isinstance(up, str) else "?") if up else None,
+                requests=_requests(row),
+                awaits=tuple((a[0], a[1]) for a in row.get("aw") or ()))
+
+
+def _number(v):
+    """A length in 256ths of a tile as the game's own answer has it: a whole one is an integer."""
+    return v >> 8 if not v & 255 else v / 256
+
+
+def _origin(catalog, name, gx, gy, d):
+    """An entity's origin cell (G7), or why a reading passes over it."""
+    if not catalog.has_entity(name):
+        return "not in the catalog"
+    if catalog.is_rail(name):
+        return "rails are not read"
+    size = catalog.size(name)
+    try:
+        return boundary.from_game(gx, gy, size, d if size != (1, 1) else None)
+    except ValueError as exc:
+        return str(exc)
+
+
+def _said(game, area, settings, wires, live, names) -> tuple:
+    """What the game says itself of an area: ``({unit number: blueprint fields}, wire rows,
+    {unit number: live state})``, by ``(name, x, y, is it a ghost)`` for an entity with no
+    number."""
+    from .memory_area import KEPT, SKIP
+    tag = f"said-{os.getpid()}"
+
+    def words(these):
+        return link.q(json.dumps(dict.fromkeys(sorted(these), True)))
+
+    def who(r):
+        return r["u"] if r.get("u") else (r["n"], round(r["x"] * 256), round(r["y"] * 256),
+                                          bool(r.get("g")))
+    yes = {True: "true", False: "false"}
+    x0, y0, x1, y1 = area
+    dump = game.read_output(link.lua_text(
+        "said", SURFACE=link.q(game.surface), FORCE=link.q(game.force), TAG=tag,
+        AREA=f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}", PLAIN=link.q(json.dumps(_CB_DEFAULT)),
+        SETTINGS=yes[settings], WIRES=yes[wires], LIVE=yes[live], SKIP=words(SKIP),
+        KEPT=words(KEPT), NAMES=words(names or ())), tag, "read")
+    states = {who(r): r for r in dump.get("live") or ()}
+    for word, units in (dump.get("words") or {}).items():
+        for unit in units:
+            states.setdefault(unit, {})["st"] = word
+    return {who(r): r["b"] for r in dump.get("rows") or ()}, dump.get("wires") or (), states
 
 
 def _box_read(dump: dict, layout, catalog) -> tuple:

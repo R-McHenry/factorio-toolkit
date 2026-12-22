@@ -7,7 +7,7 @@ table of numbers for that build:
 - ``"Class.member"``: the member's offset in its class, bases included;
 - ``"sizeof Class"``: the class's size;
 - a symbol's name (``global``, a prototype list, a virtual table): its offset in the module;
-- ``"Class.CONSTANT"``: a constant's value;
+- ``"Class.CONSTANT"``: a constant's value, or an enumeration's;
 - ``"slot Class::method"``: the method's place in the class's virtual table.
 
 The table is worked out once for a build, in about two seconds, and kept in
@@ -45,11 +45,38 @@ _MEMBERS = {
     "ForceManager": ("allForces",),
     "Surface": ("@InfiniteRectangle<Chunk *>", "index", "name"),
     "ChunkRow": ("data", "lowIndex", "highIndex"),
-    "Chunk": ("advancedTiles",),
+    "Chunk": ("tiles", "advancedTiles", "generatedStatus"),
     "EntityConnector": ("nextOnTile", "entity"),
-    "Entity": ("prototype", "position", "usageBitMask"),
-    "EntityWithOwner": ("forceID",),
+    "Entity": ("prototype", "position", "boundingBox", "usageBitMask"),
+    "EntityWithOwner": ("forceID", "unitNumber"),
+    "ResourceEntity": ("resourceAmount",),
+    "Cliff": ("cliffOrientation",),
+    "Ghost": ("unitNumber",),
     "EntityGhost": ("innerEntity",),
+    "TransportBeltConnectable": ("leftLine", "rightLine"),
+    "UndergroundBelt": ("leftUndergroundLine", "rightUndergroundLine"),
+    "Splitter": ("secondaryLeftLine", "secondaryRightLine", "leftSplitLine", "rightSplitLine",
+                 "secondaryLeftSplitLine", "secondaryRightSplitLine"),
+    "TransportLineConnector": ("line", "range"),
+    "TransportLine": ("distanceToFirst", "distanceAfterLast", "length", "items"),
+    "CompactDeque<ItemOnTransportLine>": ("_data", "_capacity", "_head", "_size"),
+    "ItemOnTransportLine": ("distanceToNext", "stack"),
+    "ItemStack": ("count", "itemID", "qualityID"),
+    "Inventory": ("data", "dataSize"),
+    "ContainerEntity": ("inventory",),
+    "LogisticContainer": ("trashInventory",),
+    "CraftingMachine": ("sourceInventory", "resultInventory", "moduleInventory",
+                        "trashInventory", "energySource"),
+    "Lab": ("inputInventory", "moduleInventory", "trashInventory", "energySource"),
+    "MiningDrill": ("moduleInventory", "energySource"),
+    "Boiler": ("energySource",),
+    "Reactor": ("energySource",),
+    "Beacon": ("broadcastModuleInventory",),
+    "Roboport": ("robotInventory", "materialInventory"),
+    "AmmoTurret": ("inventory",),
+    "Inserter": ("heldStack", "pickupTarget", "dropTarget", "energySource"),
+    "TargeterBase": ("target",),
+    "Burner": ("fuelInventory", "burntResultInventory"),
     "Turret": ("baseDirection", "orientation"),
     "CargoBay": ("direction",),
     "CargoBayPrototype": ("hasDirection",),
@@ -70,18 +97,21 @@ _MEMBERS = {
     "TechnologyPrototype": ("level", "maxLevel"),
     "ResearchManager": ("researchProgress", "numResearchUnits", "technologyInResearch"),
 }
-_SIZES = ("Technology", "ForceStatistics", "ChunkRow")
+_SIZES = ("ItemOnTransportLine", "ItemStack", "Technology", "ForceStatistics", "ChunkRow")
 _SYMBOLS = ("global", "PrototypeList<ItemPrototype>::indexToPrototype",
             "PrototypeList<EntityPrototype>::indexToPrototype",
             "PrototypeList<QualityPrototype>::indexToPrototype",
+            "PrototypeList<TilePrototype>::indexToPrototype",
             "EntityGhost::`vftable'", "TileGhost::`vftable'",
             "EntityGhost::getDirection", "Turret::getDirection", "CargoBay::getDirection")
 _CONSTANTS = {
     "EntityUsageBitMask": ("TO_BE_DECONSTRUCTED",),
     "EntityPrototypeFlags": ("BUILDING_DIRECTION_8_WAY", "BUILDING_DIRECTION_16_WAY"),
 }
+#: enumerations read whole: ``"Name.VALUE"`` for each value
+_ENUMS = ("CliffOrientation", "ChunkGeneratedStatus::Enum")
 #: what is listed above, as a number: a table made from another list is not this one's
-_LIST = zlib.crc32(repr((_SHORT, _MEMBERS, _SIZES, _SYMBOLS, _CONSTANTS)).encode())
+_LIST = zlib.crc32(repr((_SHORT, _MEMBERS, _SIZES, _SYMBOLS, _CONSTANTS, _ENUMS)).encode())
 
 
 def build_of(header: bytes) -> str:
@@ -136,6 +166,9 @@ def derive(exe: str) -> dict:
         for cls, names in _CONSTANTS.items():
             for name in names:
                 out[f"{cls}.{name}"] = pdb.constant(cls, name)
+        for name in _ENUMS:
+            for value, n in pdb.enum_values(name).items():
+                out[f"{name}.{value}"] = n
     except KeyError as exc:
         raise Unmapped(f"this build's symbols have no {exc.args[0]}") from None
     read, base = _image(exe)
