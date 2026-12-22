@@ -30,7 +30,7 @@ KEEP = {
 OWN = {"firearm-magazine": 500, "repair-pack": 20}      # what the ship itself wants aboard over Nauvis (trip=own)
 FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable": 200, "uranium-fuel-cell": 20, "speed-module": 8, "repair-pack": 50}
 # the far ship makes its own rounds: what they are made of (trip=far of Aquilo's), and more of it when it arms for the edge
-WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 1500, "iron-plate": 4000, "steel-plate": 500, "copper-cable": 1000, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
+WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 800, "iron-plate": 1500, "steel-plate": 300, "copper-cable": 600, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
 PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agricultural", "aquilo": "cryogenic"}
 # what flies home, in the ship's hold (trip=PLANET) and down to the pad by the labs (trip=all)
 HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())} | {"carbon-fiber": 100}}

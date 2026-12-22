@@ -96,3 +96,7 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `game: every piece ... short: foundation 22` on Vulcanus: a paste over lava says how many tiles are short, not where.
 - In a plan's `game --file X.lua WORD` line quotes are part of the word; on the command line the shell drops them. The same line works by hand
   and fails in the plan (and the Lua error stands only in the `.jsonl`). Expected: one reading of words, and the error in the log.
+
+- `read_terrain(...).cliffs` gives a cliff's cells one short to the south and east: a cliff whose box is 131.3,71.6..142.3,75.1 comes back as x 130..141,
+  y 70..74, and a belt compiled along y 75 is pasted, marks the cliff and waits for ever for explosives. Nothing says so: the paste line is clean and
+  `alerts` calls the ghosts "no robots". Expected: every cell the box touches, and the paste to name a cliff it cannot clear.

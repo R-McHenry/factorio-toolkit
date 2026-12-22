@@ -32,7 +32,7 @@ def hard(planet):
     """The cells of a planet's ground nothing stands on."""
     if planet not in SITES:
         g = read_terrain(os.path.join(HERE, f"ground-{planet}.txt"))
-        SITES[planet] = frozenset(g.blocking()) | frozenset(g.cliffs)
+        SITES[planet] = frozenset(g.blocking()) | {(x + a, y + b) for x, y in g.cliffs for a in (0, 1) for b in (0, 1)}      # a cliff's box reaches a cell further than the survey says
         SITES[planet, "wet"] = frozenset(g.blocking())
         f = os.path.join(HERE, f"ground-{planet}-wet.txt")      # wetland and ice, which the survey does not count as blocked
         if os.path.exists(f):

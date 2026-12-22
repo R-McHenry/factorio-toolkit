@@ -28,7 +28,7 @@ READ = (E, 3)
 ring = [(E, y, "N") for y in range(FOOT, TOP, -1)] + [(x, TOP, "W") for x in range(E, W, -1)] \
     + [(W, y, "S") for y in range(TOP, FOOT)] + [(x, FOOT, "E") for x in range(W, E)]
 L += [("read: " if (x, y) == READ else "") + f"fast-transport-belt {x},{y} {d}" + (" circuit_read_hand_contents=true circuit_contents_read_mode=2" if (x, y) == READ else "") for x, y, d in ring]
-L += ["fast-transport-belt 5,0 N"] + [f"fast-transport-belt {x},-1 E" for x in range(5, E)]
+L += [f"fast-transport-belt {x},-1 E" for x in range(5, E)] + [f"fast-transport-belt {x},0 E" for x in range(5, E - 1)] + [f"bulk-inserter {E - 1},0 W"]      # a belt from inside loads the inner lane, a hand the outer
 L += [f"src{i}: bulk-inserter 4,{y} W use_filters=true circuit_set_filters=true" for i, y in ((1, -1), (2, 0))]
 # the bow, from the west: guns, railguns' places, collectors; the chunks' row runs under it and overboard
 for x in (-7, 1, 9):
@@ -44,8 +44,8 @@ for y in (-3, 35 + D // 12 * 3):
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
 # the hub has 59 slots, a bay 20 more, and a full hub stops everything. It leaves for the edge with its ammunition made:
-# rockets 80, magazines 40, railgun rounds 50 (ten a slot), ore 10, carbon 6, ice 6, and steel, cable, cells, floor 10: 202 of 219. While they are
-# made the hold has explosives and plates in their stead, a few thousand at a time.
+# rockets 80, magazines 35, railgun rounds 30 (ten a slot), explosives 16 and plates 15 for what it shoots on the way, ore 10, carbon 6, ice 6,
+# and steel, cable, cells, floor 10: 208 of 219.
 # The last leg by the game's own tables (count = probability x km x 3.8, measured to Aquilo): 680 big and 400 huge asteroids, which break into 1200 big
 # and 5600 medium. The first quarter took 950 rockets and 200 railgun rounds (on huge and big); railguns leave the big to the rockets now.
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
@@ -66,7 +66,7 @@ for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
 L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
-for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2000), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 500), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 2000)):
+for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2000), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 300), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 2000)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
     L += [f"{key}m: assembling-machine-{2 if key == 'mag' else 3} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]
@@ -94,7 +94,7 @@ if __name__ == "__main__":
     # for the edge its hands fill the hold: the same two under other limits, pasted over them
     lay = read_layout(os.path.join(OUT, "albatross.fkp"))
     new = []
-    for k, n in (("hull/l/rocket", 8000), ("hull/l/mag", 4000)):
+    for k, n in (("hull/l/rocket", 8000), ("hull/l/mag", 3500)):
         a = dict(lay.entities[k].attrs)
         a["circuit_condition"] = a["circuit_condition"].replace('"constant":2000', f'"constant":{n}')
         new.append(dataclasses.replace(lay.entities[k], attrs=tuple(sorted(a.items()))))

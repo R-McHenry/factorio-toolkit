@@ -1,6 +1,6 @@
 # The ship for the far side: big and medium asteroids take rockets, huge ones railguns, and the sun is weak there. The hub's 32 edge
 # cells are what is scarce, so one ring belt runs round the whole ship with everything the outer machines ask for: three
-# kinds of ammunition, and ice, ore and carbon for the fluids. Two hands top it up with whatever it is short of (`want`).
+# kinds of ammunition, and ice, ore and carbon for the fluids. Two hands top it up with whatever it is short of (`arms`, `stuff`).
 # Rockets and railgun rounds are made aboard: a launch lifts 500 explosives but 25 rockets. Power is one reactor.
 import Crush from "lantern.fk"
 import Thrust from "swallow.fk"
@@ -33,7 +33,8 @@ module Hull box (-18, -18) (17, 47) {
   port mw2_: wire mw2.circuit
   port cell_: wire cell.circuit
 }
-# A lap takes 40 s and the fuel's makers stand at its end: two crafts a second want 100 carbon under way.
+# Ammunition rides the inner lane, what the fluids are made of the outer one, so neither waits for a gap in the other. A lap takes 40 s:
+# the fuel's makers at its end want 100 carbon under way, the bow in the thick of it four rockets a second.
 # What the ring should hold, against what it holds: the hands' filters are the items it is short of.
 module Want<bill> box (0, -1) (1, 0) {
   l = Literal<file="ents/want.ent"> @(0, 0)
@@ -44,7 +45,8 @@ module Want<bill> box (0, -1) (1, 0) {
   port short: wire d.out
 }
 hull = Hull @(0, 0)
-want = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 60}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 12}, {index: 4, type: item, name: ice, quality: normal, comparator: "=", count: 60}, {index: 5, type: item, name: iron-ore, quality: normal, comparator: "=", count: 100}, {index: 6, type: item, name: carbon, quality: normal, comparator: "=", count: 100}]> @(9, 2)
+arms = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 80}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 140}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 14}]> @(9, 2)
+stuff = Want<bill=[{index: 1, type: item, name: ice, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: iron-ore, quality: normal, comparator: "=", count: 80}, {index: 3, type: item, name: carbon, quality: normal, comparator: "=", count: 100}]> @(9, 4)
 metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=500> @(-3, 0)
 coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=300> @(0, 0)
 ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=300> @(3, 0)
@@ -87,6 +89,7 @@ net fu: fuel.out1, fuel.out2, fuel2.out1, fuel2.out2 -> tfu.fill, enough.back ra
 net fu2: enough.front -> slow.back
 net fu3: slow.front -> t1.fuel, t2.fuel
 wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, hull.ox_, hull.fu_, hull.ox2_, hull.fu2_, metal.stock, coal.stock, ice.stock, enough.stock, slow.stock, tfu.read      # the hub knows its fuel: it leaves with a full tank
-wire have green: hull.ring -> want.have, hull.me1_, hull.me2_, hull.mw1_, hull.mw2_
-wire short green: want.short -> hull.src1_, hull.src2_
+wire have green: hull.ring -> arms.have, stuff.have, hull.me1_, hull.me2_, hull.mw1_, hull.mw2_
+wire short green: arms.short -> hull.src1_
+wire short2 green: stuff.short -> hull.src2_
 wire heat red: r.temp -> hull.cell_
