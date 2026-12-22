@@ -535,7 +535,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file out/cargo_nauvis.lua hub=albatross trip=aquilo as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>200,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>200,thruster-fuel>15000
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
       silo1a: paste out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built silo1a
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
@@ -550,7 +550,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/albatross_full.fkp @0,0 ghosts on platform-4
       game --file out/cargo_aquilo.lua hub=albatross trip=0
       game --file out/cargo_nauvis.lua hub=albatross trip=0 as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>7800,firearm-magazine>3400,railgun-ammo>290,carbon>200 fulgora:ice>200,carbon>200,thruster-fuel>10000 aquilo:ice>200,thruster-fuel>15000 solar-system-edge:quiet>60
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>7800,firearm-magazine>3400,railgun-ammo>290,carbon>200 fulgora:ice>110,carbon>200,thruster-fuel>10000 aquilo:ice>110,thruster-fuel>15000 solar-system-edge:quiet>60
       # edge }
     ]
     [ # modules into machines that stand, where the thing made is dear: the second mall holds fifty and makes more as they go
