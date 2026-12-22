@@ -66,32 +66,34 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p4
 w 0 copper +power/p0 +power/p15
-w 0 copper +power/p0 +power/p20
+w 0 copper +power/p0 +power/p21
 w 0 copper +power/p1 +power/p14
-w 0 copper +power/p2 +power/p20
-w 0 copper +power/p3 +power/p25
-w 0 copper +power/p3 +power/p28
+w 0 copper +power/p1 +power/p16
+w 0 copper +power/p2 +power/p21
+w 0 copper +power/p3 +power/p26
+w 0 copper +power/p3 +power/p29
 w 0 copper +power/p5 +power/p13
-w 0 copper +power/p5 +power/p22
-w 0 copper +power/p6 +power/p24
-w 0 copper +power/p6 +power/p28
-w 0 copper +power/p7 +power/p25
-w 0 copper +power/p8 +power/p17
-w 0 copper +power/p8 +power/p19
-w 0 copper +power/p9 +power/p17
-w 0 copper +power/p9 +power/p28
-w 0 copper +power/p10 +power/p26
-w 0 copper +power/p10 +power/p27
-w 0 copper +power/p11 +power/p22
-w 0 copper +power/p12 +power/p23
-w 0 copper +power/p12 +power/p26
-w 0 copper +power/p13 +power/p19
-w 0 copper +power/p13 +power/p27
-w 0 copper +power/p14 +power/p18
-w 0 copper +power/p16 +power/p24
-w 0 copper +power/p17 +power/p18
-w 0 copper +power/p19 +power/p20
-w 0 copper +power/p21 +power/p26
+w 0 copper +power/p5 +power/p27
+w 0 copper +power/p6 +power/p25
+w 0 copper +power/p6 +power/p29
+w 0 copper +power/p7 +power/p26
+w 0 copper +power/p8 +power/p18
+w 0 copper +power/p8 +power/p20
+w 0 copper +power/p9 +power/p18
+w 0 copper +power/p10 +power/p28
+w 0 copper +power/p10 +power/p30
+w 0 copper +power/p11 +power/p27
+w 0 copper +power/p12 +power/p24
+w 0 copper +power/p12 +power/p28
+w 0 copper +power/p13 +power/p20
+w 0 copper +power/p13 +power/p30
+w 0 copper +power/p14 +power/p19
+w 0 copper +power/p16 +power/p23
+w 0 copper +power/p17 +power/p27
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p20 +power/p21
+w 0 copper +power/p22 +power/p28
+w 0 copper +power/p23 +power/p25
 w heat0 red hot0/m/m spark0/l/h
 w heat1 red hot1/m/m spark1/l/h
 e +power/p0 medium-electric-pole -11,4 power=0
@@ -110,19 +112,21 @@ e +power/p12 medium-electric-pole 19,-20 power=0
 e +power/p13 medium-electric-pole 0,-4 power=0
 e +power/p14 medium-electric-pole -8,-15 power=0
 e +power/p15 medium-electric-pole -13,9 power=0
-e +power/p16 medium-electric-pole -12,-26 power=0
-e +power/p17 medium-electric-pole -10,-7 power=0
-e +power/p18 medium-electric-pole -5,-11 power=0
-e +power/p19 medium-electric-pole -2,-2 power=0
-e +power/p20 medium-electric-pole -7,4 power=0
-e +power/p21 medium-electric-pole 5,-20 power=0
-e +power/p22 medium-electric-pole 9,4 power=0
-e +power/p23 medium-electric-pole 19,-26 power=0
-e +power/p24 medium-electric-pole -20,-27 power=0
-e +power/p25 medium-electric-pole -30,-9 power=0
-e +power/p26 medium-electric-pole 11,-17 power=0
-e +power/p27 medium-electric-pole 4,-10 power=0
-e +power/p28 medium-electric-pole -21,-16 power=0
+e +power/p16 medium-electric-pole -8,-26 power=0
+e +power/p17 medium-electric-pole 11,10 power=0
+e +power/p18 medium-electric-pole -10,-7 power=0
+e +power/p19 medium-electric-pole -5,-11 power=0
+e +power/p20 medium-electric-pole -2,-2 power=0
+e +power/p21 medium-electric-pole -7,4 power=0
+e +power/p22 medium-electric-pole 5,-20 power=0
+e +power/p23 medium-electric-pole -12,-26 power=0
+e +power/p24 medium-electric-pole 19,-26 power=0
+e +power/p25 medium-electric-pole -20,-27 power=0
+e +power/p26 medium-electric-pole -30,-9 power=0
+e +power/p27 medium-electric-pole 9,2 power=0
+e +power/p28 medium-electric-pole 11,-17 power=0
+e +power/p29 medium-electric-pole -25,-19 power=0
+e +power/p30 medium-electric-pole 4,-10 power=0
 e cool1/m/m cryogenic-plant 10,-14 E recipe=fluoroketone-cooling items=[]
 e cool2/m/m cryogenic-plant 18,-11 W recipe=fluoroketone-cooling items=[]
 e fuel/m/m chemical-plant -24,-21 recipe=solid-fuel-from-ammonia
@@ -239,27 +243,29 @@ e hands/115 inserter -1,-17
 e hands/116 passive-provider-chest -1,-16
 e hands/117 cargo-landing-pad 20,12
 e hands/118 roboport -14,12
-e hands/119 requester-chest -11,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
-e hands/120 inserter -12,12 E
-e hands/121 storage-chest 13,10
-e hands/122 storage-chest 13,11
-e hands/123 storage-chest 13,12
-e hands/124 storage-chest 13,13
-e hands/133 solar-panel -29,-7
-e hands/134 solar-panel -26,-7
-e hands/135 solar-panel -23,-7
-e hands/136 solar-panel -20,-7
-e hands/137 solar-panel -17,-7
-e hands/138 solar-panel -14,-7
-e hands/139 solar-panel -29,-4
-e hands/140 solar-panel -26,-4
-e hands/141 solar-panel -23,-4
-e hands/142 solar-panel -17,-4
-e hands/143 solar-panel -14,-4
-e hands/144 solar-panel -29,4
-e hands/145 solar-panel -26,4
-e hands/146 solar-panel -23,4
-e hands/147 solar-panel -20,4
+e hands/119 roboport -3,-27
+e hands/120 roboport 10,15
+e hands/121 requester-chest -11,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
+e hands/122 inserter -12,12 E
+e hands/123 storage-chest 13,10
+e hands/124 storage-chest 13,11
+e hands/125 storage-chest 13,12
+e hands/126 storage-chest 13,13
+e hands/135 solar-panel -29,-7
+e hands/136 solar-panel -26,-7
+e hands/137 solar-panel -23,-7
+e hands/138 solar-panel -20,-7
+e hands/139 solar-panel -17,-7
+e hands/140 solar-panel -14,-7
+e hands/141 solar-panel -29,-4
+e hands/142 solar-panel -26,-4
+e hands/143 solar-panel -23,-4
+e hands/144 solar-panel -17,-4
+e hands/145 solar-panel -14,-4
+e hands/146 solar-panel -29,4
+e hands/147 solar-panel -26,4
+e hands/148 solar-panel -23,4
+e hands/149 solar-panel -20,4
 e hands/silo rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true
 e hands/silo_hand1 fast-inserter 8,-23 W
 e hands/silo_hand2 fast-inserter 19,-22 S

@@ -1,0 +1,322 @@
+fkp 3 blue
+inst eng stack origin 156,193 rot 0
+inst eng/0 module origin 156,193 rot 0 box -1,0,1,14
+inst eng/0/l literal origin 156,193 rot 0
+inst eng/0/n module origin 156,197 rot 0 box -1,-1,1,1
+inst eng/0/n/m literal origin 156,197 rot 0
+inst eng/0/s module origin 156,203 rot 0 box -1,-1,1,1
+inst eng/0/s/m literal origin 156,203 rot 0
+inst eng/1 module origin 159,193 rot 0 box -1,0,1,14
+inst eng/1/l literal origin 159,193 rot 0
+inst eng/1/n module origin 159,197 rot 0 box -1,-1,1,1
+inst eng/1/n/m literal origin 159,197 rot 0
+inst eng/1/s module origin 159,203 rot 0 box -1,-1,1,1
+inst eng/1/s/m literal origin 159,203 rot 0
+inst eng/2 module origin 162,193 rot 0 box -1,0,1,14
+inst eng/2/l literal origin 162,193 rot 0
+inst eng/2/n module origin 162,197 rot 0 box -1,-1,1,1
+inst eng/2/n/m literal origin 162,197 rot 0
+inst eng/2/s module origin 162,203 rot 0 box -1,-1,1,1
+inst eng/2/s/m literal origin 162,203 rot 0
+inst eng/3 module origin 165,193 rot 0 box -1,0,1,14
+inst eng/3/l literal origin 165,193 rot 0
+inst eng/3/n module origin 165,197 rot 0 box -1,-1,1,1
+inst eng/3/n/m literal origin 165,197 rot 0
+inst eng/3/s module origin 165,203 rot 0 box -1,-1,1,1
+inst eng/3/s/m literal origin 165,203 rot 0
+inst eng/4 module origin 168,193 rot 0 box -1,0,1,14
+inst eng/4/l literal origin 168,193 rot 0
+inst eng/4/n module origin 168,197 rot 0 box -1,-1,1,1
+inst eng/4/n/m literal origin 168,197 rot 0
+inst eng/4/s module origin 168,203 rot 0 box -1,-1,1,1
+inst eng/4/s/m literal origin 168,203 rot 0
+inst eng/5 module origin 171,193 rot 0 box -1,0,1,14
+inst eng/5/l literal origin 171,193 rot 0
+inst eng/5/n module origin 171,197 rot 0 box -1,-1,1,1
+inst eng/5/n/m literal origin 171,197 rot 0
+inst eng/5/s module origin 171,203 rot 0 box -1,-1,1,1
+inst eng/5/s/m literal origin 171,203 rot 0
+inst eng/6 module origin 174,193 rot 0 box -1,0,1,14
+inst eng/6/l literal origin 174,193 rot 0
+inst eng/6/n module origin 174,197 rot 0 box -1,-1,1,1
+inst eng/6/n/m literal origin 174,197 rot 0
+inst eng/6/s module origin 174,203 rot 0 box -1,-1,1,1
+inst eng/6/s/m literal origin 174,203 rot 0
+inst g module origin 147,196 rot 0 box -1,-1,1,1
+inst g/m literal origin 147,196 rot 0
+inst p1 module origin 147,200 rot 0 box -1,-1,1,1
+inst p1/m literal origin 147,200 rot 0
+inst p2 module origin 147,204 rot 0 box -1,-1,1,1
+inst p2/m literal origin 147,204 rot 0
+inst row stack origin 188,193 rot 0
+inst row/0 module origin 188,193 rot 0 box -1,0,1,14
+inst row/0/l literal origin 188,193 rot 0
+inst row/0/n module origin 188,197 rot 0 box -1,-1,1,1
+inst row/0/n/m literal origin 188,197 rot 0
+inst row/0/s module origin 188,203 rot 0 box -1,-1,1,1
+inst row/0/s/m literal origin 188,203 rot 0
+inst row/1 module origin 191,193 rot 0 box -1,0,1,14
+inst row/1/l literal origin 191,193 rot 0
+inst row/1/n module origin 191,197 rot 0 box -1,-1,1,1
+inst row/1/n/m literal origin 191,197 rot 0
+inst row/1/s module origin 191,203 rot 0 box -1,-1,1,1
+inst row/1/s/m literal origin 191,203 rot 0
+inst row/2 module origin 194,193 rot 0 box -1,0,1,14
+inst row/2/l literal origin 194,193 rot 0
+inst row/2/n module origin 194,197 rot 0 box -1,-1,1,1
+inst row/2/n/m literal origin 194,197 rot 0
+inst row/2/s module origin 194,203 rot 0 box -1,-1,1,1
+inst row/2/s/m literal origin 194,203 rot 0
+inst row/3 module origin 197,193 rot 0 box -1,0,1,14
+inst row/3/l literal origin 197,193 rot 0
+inst row/3/n module origin 197,197 rot 0 box -1,-1,1,1
+inst row/3/n/m literal origin 197,197 rot 0
+inst row/3/s module origin 197,203 rot 0 box -1,-1,1,1
+inst row/3/s/m literal origin 197,203 rot 0
+inst row/4 module origin 200,193 rot 0 box -1,0,1,14
+inst row/4/l literal origin 200,193 rot 0
+inst row/4/n module origin 200,197 rot 0 box -1,-1,1,1
+inst row/4/n/m literal origin 200,197 rot 0
+inst row/4/s module origin 200,203 rot 0 box -1,-1,1,1
+inst row/4/s/m literal origin 200,203 rot 0
+inst row/5 module origin 203,193 rot 0 box -1,0,1,14
+inst row/5/l literal origin 203,193 rot 0
+inst row/5/n module origin 203,197 rot 0 box -1,-1,1,1
+inst row/5/n/m literal origin 203,197 rot 0
+inst row/5/s module origin 203,203 rot 0 box -1,-1,1,1
+inst row/5/s/m literal origin 203,203 rot 0
+inst row/6 module origin 206,193 rot 0 box -1,0,1,14
+inst row/6/l literal origin 206,193 rot 0
+inst row/6/n module origin 206,197 rot 0 box -1,-1,1,1
+inst row/6/n/m literal origin 206,197 rot 0
+inst row/6/s module origin 206,203 rot 0 box -1,-1,1,1
+inst row/6/s/m literal origin 206,203 rot 0
+inst row/7 module origin 209,193 rot 0 box -1,0,1,14
+inst row/7/l literal origin 209,193 rot 0
+inst row/7/n module origin 209,197 rot 0 box -1,-1,1,1
+inst row/7/n/m literal origin 209,197 rot 0
+inst row/7/s module origin 209,203 rot 0 box -1,-1,1,1
+inst row/7/s/m literal origin 209,203 rot 0
+net en
+net eng/0/na
+net eng/0/nb
+net eng/0/nc
+net eng/0/p
+net eng/0/sa
+net eng/0/sb
+net eng/0/sc
+net eng/1/na
+net eng/1/nb
+net eng/1/nc
+net eng/1/p
+net eng/1/sa
+net eng/1/sb
+net eng/1/sc
+net eng/2/na
+net eng/2/nb
+net eng/2/nc
+net eng/2/p
+net eng/2/sa
+net eng/2/sb
+net eng/2/sc
+net eng/3/na
+net eng/3/nb
+net eng/3/nc
+net eng/3/p
+net eng/3/sa
+net eng/3/sb
+net eng/3/sc
+net eng/4/na
+net eng/4/nb
+net eng/4/nc
+net eng/4/p
+net eng/4/sa
+net eng/4/sb
+net eng/4/sc
+net eng/5/na
+net eng/5/nb
+net eng/5/nc
+net eng/5/p
+net eng/5/sa
+net eng/5/sb
+net eng/5/sc
+net eng/6/na
+net eng/6/nb
+net eng/6/nc
+net eng/6/p
+net eng/6/sa
+net eng/6/sb
+net eng/6/sc
+net eng/mate0.0
+net eng/mate0.1
+net eng/mate0.2
+net eng/mate0.3
+net eng/mate0.4
+net eng/mate0.5
+net eng/mate1.0
+net eng/mate1.1
+net eng/mate1.2
+net eng/mate1.3
+net eng/mate1.4
+net eng/mate1.5
+net eng/mate2.0
+net eng/mate2.1
+net eng/mate2.2
+net eng/mate2.3
+net eng/mate2.4
+net eng/mate2.5
+net eng/mate3.0
+net eng/mate3.1
+net eng/mate3.2
+net eng/mate3.3
+net eng/mate3.4
+net eng/mate3.5
+net eng/mate4.0
+net eng/mate4.1
+net eng/mate4.2
+net eng/mate4.3
+net eng/mate4.4
+net eng/mate4.5
+net eng/mate5.0
+net eng/mate5.1
+net eng/mate5.2
+net eng/mate5.3
+net eng/mate5.4
+net eng/mate5.5
+net eng/mate6.0
+net eng/mate6.1
+net eng/mate6.2
+net eng/mate6.3
+net eng/mate6.4
+net eng/mate6.5
+net fe
+net g
+net packs
+net pn
+net ps
+net rc
+net row/0/na
+net row/0/nb
+net row/0/nc
+net row/0/p
+net row/0/sa
+net row/0/sb
+net row/0/sc
+net row/1/na
+net row/1/nb
+net row/1/nc
+net row/1/p
+net row/1/sa
+net row/1/sb
+net row/1/sc
+net row/2/na
+net row/2/nb
+net row/2/nc
+net row/2/p
+net row/2/sa
+net row/2/sb
+net row/2/sc
+net row/3/na
+net row/3/nb
+net row/3/nc
+net row/3/p
+net row/3/sa
+net row/3/sb
+net row/3/sc
+net row/4/na
+net row/4/nb
+net row/4/nc
+net row/4/p
+net row/4/sa
+net row/4/sb
+net row/4/sc
+net row/5/na
+net row/5/nb
+net row/5/nc
+net row/5/p
+net row/5/sa
+net row/5/sb
+net row/5/sc
+net row/6/na
+net row/6/nb
+net row/6/nc
+net row/6/p
+net row/6/sa
+net row/6/sb
+net row/6/sc
+net row/7/na
+net row/7/nb
+net row/7/nc
+net row/7/p
+net row/7/sa
+net row/7/sb
+net row/7/sc
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+net row/mate0.5
+net row/mate0.6
+net row/mate1.0
+net row/mate1.1
+net row/mate1.2
+net row/mate1.3
+net row/mate1.4
+net row/mate1.5
+net row/mate1.6
+net row/mate2.0
+net row/mate2.1
+net row/mate2.2
+net row/mate2.3
+net row/mate2.4
+net row/mate2.5
+net row/mate2.6
+net row/mate3.0
+net row/mate3.1
+net row/mate3.2
+net row/mate3.3
+net row/mate3.4
+net row/mate3.5
+net row/mate3.6
+net row/mate4.0
+net row/mate4.1
+net row/mate4.2
+net row/mate4.3
+net row/mate4.4
+net row/mate4.5
+net row/mate4.6
+net row/mate5.0
+net row/mate5.1
+net row/mate5.2
+net row/mate5.3
+net row/mate5.4
+net row/mate5.5
+net row/mate5.6
+net row/mate6.0
+net row/mate6.1
+net row/mate6.2
+net row/mate6.3
+net row/mate6.4
+net row/mate6.5
+net row/mate6.6
+net st
+net su
+cover power
+cover stands
+e row/0/n/m/m assembling-machine-2 188,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/0/s/m/m assembling-machine-2 188,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/1/n/m/m assembling-machine-2 191,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/1/s/m/m assembling-machine-2 191,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/2/n/m/m assembling-machine-2 194,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/2/s/m/m assembling-machine-2 194,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/3/n/m/m assembling-machine-2 197,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/3/s/m/m assembling-machine-2 197,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/4/n/m/m assembling-machine-2 200,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/4/s/m/m assembling-machine-2 200,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/5/n/m/m assembling-machine-2 203,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/5/s/m/m assembling-machine-2 203,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/6/n/m/m assembling-machine-2 206,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/6/s/m/m assembling-machine-2 206,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/7/n/m/m assembling-machine-2 209,197 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/7/s/m/m assembling-machine-2 209,203 recipe=chemical-science-pack items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

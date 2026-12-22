@@ -21,6 +21,7 @@ local function chest() return s.find_entity("passive-provider-chest", {206.5 + i
 for name, trip in pairs(TRIPS) do
   if name == "own" then trip = {["firearm-magazine"] = 2000, ["repair-pack"] = 100} end
   for item, n in pairs(trip) do
+    n = 2 * n                     -- the ship fetches a trip once more while the last of it is being built
     while n > 0 do
       n = n - chest().insert{name = item, count = n}
       if n > 0 then i = i + 1 end

@@ -1,0 +1,104 @@
+fkp 3 blues
+inst b1 module origin 178,243 rot 2 box -1,-1,1,1
+inst b1/m literal origin 178,243 rot 2
+inst b2 module origin 184,243 rot 2 box -1,-1,1,1
+inst b2/m literal origin 184,243 rot 2
+inst b3 module origin 190,243 rot 2 box -1,-1,1,1
+inst b3/m literal origin 190,243 rot 2
+inst kept module origin 195,238 rot 0 box 0,0,0,2
+inst kept/b literal origin 195,238 rot 0
+inst kept/c literal origin 195,240 rot 0
+inst kept/l literal origin 195,239 rot 0
+inst port_ module origin 169,250 rot 0 box -2,-2,1,1
+inst port_/p literal origin 169,250 rot 0
+inst row stack origin 156,238 rot 0
+inst row/0 module origin 156,238 rot 0 box -1,0,1,18
+inst row/0/l literal origin 156,238 rot 0
+inst row/0/n module origin 156,244 rot 0 box -1,-1,1,1
+inst row/0/n/m literal origin 156,244 rot 0
+inst row/0/s module origin 156,250 rot 2 box -1,-1,1,1
+inst row/0/s/m literal origin 156,250 rot 2
+inst row/1 module origin 159,238 rot 0 box -1,0,1,18
+inst row/1/l literal origin 159,238 rot 0
+inst row/1/n module origin 159,244 rot 0 box -1,-1,1,1
+inst row/1/n/m literal origin 159,244 rot 0
+inst row/1/s module origin 159,250 rot 2 box -1,-1,1,1
+inst row/1/s/m literal origin 159,250 rot 2
+inst row/2 module origin 162,238 rot 0 box -1,0,1,18
+inst row/2/l literal origin 162,238 rot 0
+inst row/2/n module origin 162,244 rot 0 box -1,-1,1,1
+inst row/2/n/m literal origin 162,244 rot 0
+inst row/2/s module origin 162,250 rot 2 box -1,-1,1,1
+inst row/2/s/m literal origin 162,250 rot 2
+inst row/3 module origin 165,238 rot 0 box -1,0,1,18
+inst row/3/l literal origin 165,238 rot 0
+inst row/3/n module origin 165,244 rot 0 box -1,-1,1,1
+inst row/3/n/m literal origin 165,244 rot 0
+inst row/3/s module origin 165,250 rot 2 box -1,-1,1,1
+inst row/3/s/m literal origin 165,250 rot 2
+net acid
+net ba
+net cu
+net fe
+net gc
+net pu
+net rc
+net row/0/na
+net row/0/nc
+net row/0/nw
+net row/0/p
+net row/0/sa
+net row/0/sc
+net row/0/sw
+net row/1/na
+net row/1/nc
+net row/1/nw
+net row/1/p
+net row/1/sa
+net row/1/sc
+net row/1/sw
+net row/2/na
+net row/2/nc
+net row/2/nw
+net row/2/p
+net row/2/sa
+net row/2/sc
+net row/2/sw
+net row/3/na
+net row/3/nc
+net row/3/nw
+net row/3/p
+net row/3/sa
+net row/3/sc
+net row/3/sw
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate1.0
+net row/mate1.1
+net row/mate1.2
+net row/mate2.0
+net row/mate2.1
+net row/mate2.2
+net row/mate3.0
+net row/mate3.1
+net row/mate3.2
+net row/mate4.0
+net row/mate4.1
+net row/mate4.2
+net row/mate5.0
+net row/mate5.1
+net row/mate5.2
+net row/mate6.0
+net row/mate6.1
+net row/mate6.2
+cover power
+cover stands
+e row/0/n/m/m assembling-machine-2 156,244 recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/0/s/m/m assembling-machine-2 156,250 S recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/1/n/m/m assembling-machine-2 159,244 recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/1/s/m/m assembling-machine-2 159,250 S recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/2/n/m/m assembling-machine-2 162,244 recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/2/s/m/m assembling-machine-2 162,250 S recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/3/n/m/m assembling-machine-2 165,244 recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e row/3/s/m/m assembling-machine-2 165,250 S recipe=processing-unit items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

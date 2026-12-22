@@ -1,0 +1,29 @@
+"""Modules for machines that stand: out/mods_RIB.fkp is the rib's machines alone, where they stand, with modules in them. Pasted over the rib,
+the game asks robots for the modules and leaves the rest. Productivity where the thing made is dear, and in the labs."""
+from base import *
+P = "productivity-module"
+WANT = {  # rib: {recipe or machine: modules}
+    "labs": {"lab": [P] * 2},
+    "blue": {"chemical-science-pack": [P] * 2},
+    "blues": {"processing-unit": [P] * 2},
+    "purple": {"production-science-pack": [P] * 2},
+    "yellow": {"low-density-structure": [P] * 2, "utility-science-pack": [P] * 2},
+    "silo": {"rocket-silo": [P] * 4, "rocket-fuel": [P] * 2},
+}
+for rib, want in WANT.items():
+    lay, n = read_layout(os.path.join(OUT, rib + ".fkp")), 0
+    keep = {}
+    for k, e in lay.entities.items():
+        a = dict(e.attrs)
+        mods = want.get(e.name) or want.get(a.get("recipe"))
+        if mods and not k.startswith("+stands"):
+            keep[k] = mods
+    lay = lay.with_entities(remove=[k for k in lay.entities if k not in keep])
+    out = []
+    for k, e in lay.entities.items():
+        a = dict(e.attrs) | {"items": json.dumps(CAT.module_requests(e.name, keep[k]), separators=(",", ":"))}
+        out.append(dataclasses.replace(e, attrs=a if isinstance(e.attrs, dict) else type(e.attrs)(a.items())))
+        n += len(keep[k])
+    lay = dataclasses.replace(lay.with_entities(remove=list(keep), add=out), wires=())
+    write_layout(lay, os.path.join(OUT, f"mods_{rib}.fkp"))
+    print(rib, len(keep), "machines", n, "modules")

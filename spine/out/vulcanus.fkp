@@ -61,34 +61,28 @@ w 0 copper +power/p0 +power/p6
 w 0 copper +power/p1 +power/p6
 w 0 copper +power/p3 +power/p15
 w 0 copper +power/p3 +power/p24
+w 0 copper +power/p3 +power/p29
 w 0 copper +power/p4 +power/p20
+w 0 copper +power/p4 +power/p29
 w 0 copper +power/p5 +power/p21
-w 0 copper +power/p5 +power/p34
+w 0 copper +power/p5 +power/p31
 w 0 copper +power/p7 +power/p20
-w 0 copper +power/p7 +power/p36
+w 0 copper +power/p7 +power/p33
 w 0 copper +power/p10 +power/p25
-w 0 copper +power/p10 +power/p33
+w 0 copper +power/p10 +power/p30
 w 0 copper +power/p13 +power/p23
 w 0 copper +power/p13 +power/p25
-w 0 copper +power/p14 +power/p18
 w 0 copper +power/p14 +power/p27
-w 0 copper +power/p15 +power/p30
 w 0 copper +power/p17 +power/p27
-w 0 copper +power/p18 +power/p34
-w 0 copper +power/p18 +power/p36
+w 0 copper +power/p18 +power/p27
+w 0 copper +power/p18 +power/p31
+w 0 copper +power/p18 +power/p33
 w 0 copper +power/p19 +power/p28
-w 0 copper +power/p20 +power/p31
 w 0 copper +power/p21 +power/p22
-w 0 copper +power/p21 +power/p33
-w 0 copper +power/p22 +power/p32
-w 0 copper +power/p24 +power/p28
-w 0 copper +power/p29 +stands/p-23_-18
-w 0 copper +power/p30 +power/p31
-w 0 copper +power/p30 +stands/p36_-57
-w 0 copper +power/p32 +stands/p-27_-88
-w 0 copper +stands/p36_-57 +stands/p44_-55
-w 0 copper +stands/p-27_-88 +stands/p-33_-98
-w 0 copper +stands/p-29_-102 +stands/p-33_-98
+w 0 copper +power/p21 +power/p30
+w 0 copper +power/p24 +stands/p7_-43
+w 0 copper +power/p28 +stands/p5_-43
+w 0 copper +stands/p5_-43 +stands/p7_-43
 e +power/p0 medium-electric-pole -10,-75 power=0
 e +power/p1 medium-electric-pole -12,-66 power=0
 e +power/p3 medium-electric-pole 18,-53 power=0
@@ -100,7 +94,7 @@ e +power/p10 medium-electric-pole 8,-93 power=0
 e +power/p13 medium-electric-pole 7,-102 power=0
 e +power/p14 medium-electric-pole 1,-71 power=0
 e +power/p15 medium-electric-pole 26,-53 power=0
-e +power/p17 medium-electric-pole 4,-62 power=0
+e +power/p17 medium-electric-pole 2,-62 power=0
 e +power/p18 medium-electric-pole 2,-72 power=0
 e +power/p19 medium-electric-pole -5,-45 power=0
 e +power/p20 medium-electric-pole 21,-70 power=0
@@ -109,21 +103,14 @@ e +power/p22 medium-electric-pole -17,-86 power=0
 e +power/p23 medium-electric-pole 11,-102 power=0
 e +power/p24 medium-electric-pole 10,-51 power=0
 e +power/p25 medium-electric-pole 5,-101 power=0
-e +power/p27 medium-electric-pole 0,-70 power=0
+e +power/p27 medium-electric-pole 2,-71 power=0
 e +power/p28 medium-electric-pole 1,-51 power=0
-e +power/p29 medium-electric-pole -21,-27 power=0
-e +power/p30 medium-electric-pole 28,-61 power=0
-e +power/p31 medium-electric-pole 28,-70 power=0
-e +power/p32 medium-electric-pole -21,-94 power=0
-e +power/p33 medium-electric-pole 0,-90 power=0
-e +power/p34 medium-electric-pole -3,-79 power=0
-e +power/p36 medium-electric-pole 9,-75 power=0
-e +stands/p36_-57 big-electric-pole 36,-57
-e +stands/p44_-55 medium-electric-pole 44,-55
-e +stands/p-23_-18 big-electric-pole -23,-18
-e +stands/p-27_-88 big-electric-pole -27,-88
-e +stands/p-29_-102 big-electric-pole -29,-102
-e +stands/p-33_-98 big-electric-pole -33,-98
+e +power/p29 medium-electric-pole 18,-62 power=0
+e +power/p30 medium-electric-pole 0,-90 power=0
+e +power/p31 medium-electric-pole -3,-79 power=0
+e +power/p33 medium-electric-pole 9,-75 power=0
+e +stands/p5_-43 medium-electric-pole 5,-43
+e +stands/p7_-43 medium-electric-pole 7,-43
 e by_hand/1 inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
 e by_hand/2 passive-provider-chest -17,-75
 e by_hand/3 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
@@ -145,7 +132,7 @@ e by_hand/18 pipe 22,-69
 e by_hand/19 pipe 22,-68
 e by_hand/20 inserter 4,-75 W
 e by_hand/21 passive-provider-chest 5,-75
-e by_hand/22 roboport 9,-64
+e by_hand/22 roboport 2,-64
 e carbide1/m/m assembling-machine-2 -14,-75 recipe=tungsten-carbide
 e carbide2/m/m assembling-machine-2 -8,-75 recipe=tungsten-carbide
 e carbon1/m/m chemical-plant -14,-66 recipe=carbon

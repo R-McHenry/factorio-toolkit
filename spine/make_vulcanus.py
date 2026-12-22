@@ -56,7 +56,9 @@ if __name__ == "__main__":
          "pipe 22,-70", "pipe 22,-69", "pipe 22,-68",
          # the packs, for the silo's robots
          "inserter 4,-75 W", "passive-provider-chest 5,-75",
-         "roboport 9,-64"]
+         "roboport 2,-64"]
     H += [f"solar-panel {x},{y}" for y in (-31, -28) for x in range(-13, 6, 3)]
     ent("vulcanus", H)
-    district("vulcanus", box=BOX, planet="vulcanus", before=before + ["vulcan_acid"], later={"vulcanus_silo": ["yard/l/silo"], "vulcanus_cast": ["copper/", "iron/", "plate1/", "plate2/", "packs/", "drills/"], "vulcanus_yard": (-15, -44, 13, -26)})
+    district("vulcanus", box=BOX, planet="vulcanus", before=before + ["vulcan_acid"], joins=(999, 999, 999, 999), later={"vulcanus_silo": ["yard/l/silo"], "vulcanus_cast": ["copper/", "iron/", "plate1/", "plate2/", "packs/", "drills/"], "vulcanus_yard": (-15, -44, 13, -26)})
+    for name in before:                        # the works stand first
+        bridge(name, "vulcanus", "vulcanus_yard", planet="vulcanus")

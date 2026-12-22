@@ -117,6 +117,8 @@ inserter -1,-17 N
 passive-provider-chest -1,-16
 cargo-landing-pad 20,12
 roboport -14,12
+roboport -3,-27
+roboport 10,15
 requester-chest -11,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
 inserter -12,12 E
 storage-chest 13,10

@@ -44,8 +44,8 @@
       game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=3
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=3
       coal1v: paste ../out/vulcan_coal.fkp @0,0 ghosts on vulcanus
-      acid1v: paste ../out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       lime1v: paste ../out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
+      acid1v: paste ../out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       paste ../out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
       # the ore: turrets stand over the drills for good, for the worm whose ground it is comes round
       game --file spider.lua go -2,-32 -33,-133 -36,-215
@@ -69,4 +69,4 @@
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
 ]
-end +9h
+end +14h

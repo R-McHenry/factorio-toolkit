@@ -1,6 +1,12 @@
-"""A planet's files put together: python lab/whole.py FILE ... Are its poles one grid, its roboports one network, and can each piece be
-set by a port that already has its power (walking out from the first file's port)?"""
-import sys, os
+"""A planet's files in the order the plan pastes them: python lab/whole.py FILE ... After each: are its poles one grid, its roboports one network,
+and can each piece be set by a port that already has its power (walking out from the first file's port)?"""
+import sys, os, subprocess
+if "--one" not in sys.argv:
+    for n in range(1, len(sys.argv)):
+        print(sys.argv[n], flush=True)
+        subprocess.run([sys.executable, __file__, "--one", *sys.argv[1:n + 1]])
+    sys.exit()
+sys.argv.remove("--one")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 REACH = {"big-electric-pole": (2, 32), "medium-electric-pole": (3.5, 9), "small-electric-pole": (2.5, 7.5), "substation": (9, 18)}
@@ -20,10 +26,6 @@ for f in sys.argv[1:]:
     for w in l.wires:
         a, b = key.get(w.a), key.get(w.b)
         if a in at and b in at:
-            link[a].add(b); link[b].add(a)
-for a in at:                                   # a pole pasted beside another file's poles joins them by itself
-    for b in at:
-        if at[a] != at[b] and (a[1][0] - b[1][0]) ** 2 + (a[1][1] - b[1][1]) ** 2 <= min(REACH[a[0]][1], REACH[b[0]][1]) ** 2:
             link[a].add(b); link[b].add(a)
 todo, nets = set(at), []
 while todo:
@@ -64,3 +66,5 @@ while go:
         one.add(c); go += [q for q in ports if max(abs(q[0] - c[0]), abs(q[1] - c[1])) <= 50]
 print("ports outside the first one's network:", sorted(set(ports) - one))
 print("out of every port's reach:", sorted({(n, p) for n, p, _ in things if not any(near(a, p) for a in live)})[:12])
+box = [(n, p) for n, p, _ in things if n.endswith(("requester-chest", "passive-provider-chest", "storage-chest")) or n in ("cargo-landing-pad", "rocket-silo")]
+print("chests no port's robots serve:", sorted({(n, p) for n, p in box if not any(q[0] - 25 <= p[0] < q[0] + 25 and q[1] - 25 <= p[1] < q[1] + 25 for q in live)}))

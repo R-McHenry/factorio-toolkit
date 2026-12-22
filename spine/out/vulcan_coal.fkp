@@ -2,6 +2,8 @@ fkp 3 vulcan_coal
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/b-19_-26 +stands/p-15_-32
+w 0 copper +power/b-19_-26 all/127
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +power/p3
 w 0 copper +power/p0 +power/p4
@@ -11,12 +13,14 @@ w 0 copper +power/p5 all/124
 w 0 copper all/124 all/125
 w 0 copper all/125 all/126
 w 0 copper all/126 all/127
+e +power/b-19_-26 medium-electric-pole -19,-26
 e +power/p0 medium-electric-pole -16,74 power=0
 e +power/p1 medium-electric-pole -8,74 power=0
 e +power/p2 medium-electric-pole -13,83 power=0
 e +power/p3 medium-electric-pole -17,75 power=0
 e +power/p4 medium-electric-pole -16,65 power=0
 e +power/p5 medium-electric-pole -20,57 power=0
+e +stands/p-15_-32 medium-electric-pole -15,-32
 e all/1 electric-mining-drill -14,72 E resource=coal
 e all/2 electric-mining-drill -10,72 W resource=coal
 e all/3 electric-mining-drill -14,75 E resource=coal

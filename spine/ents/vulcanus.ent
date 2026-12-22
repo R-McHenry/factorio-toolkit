@@ -20,7 +20,7 @@ pipe 22,-69
 pipe 22,-68
 inserter 4,-75 W
 passive-provider-chest 5,-75
-roboport 9,-64
+roboport 2,-64
 solar-panel -13,-31
 solar-panel -10,-31
 solar-panel -7,-31

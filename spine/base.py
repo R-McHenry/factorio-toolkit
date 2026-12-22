@@ -182,7 +182,8 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
 
 
 def split(lay, which, path):
-    """`lay` without the pieces `which` (a list of how their keys start, or a box) picks: those are written to `path`."""
+    """`lay` without the pieces `which` (a list of how their keys start, or a box) picks: those are written to `path`.
+    A box is what is pasted first, a list what is pasted later; the later of the two carries the poles its wires lead to in the other."""
     if isinstance(which, tuple):
         x0, y0, x1, y1 = which
         mine = {k for k, e in lay.entities.items() if x0 <= lay.xy(e)[0] <= x1 and y0 <= lay.xy(e)[1] <= y1}
@@ -190,10 +191,48 @@ def split(lay, which, path):
         mine = {k for k in lay.entities if k.startswith(tuple(which))}
     piece, rest = (dataclasses.replace(lay.with_entities(remove=[k for k in lay.entities if (k in mine) != has]),
                                        wires=tuple(w for w in lay.wires if (w.a in mine) == has == (w.b in mine))) for has in (True, False))
+    cross = [w for w in lay.wires if w.colour == "copper" and (w.a in mine) != (w.b in mine)]
+    first = mine if isinstance(which, tuple) else set(lay.entities) - mine
+    name = {k: k if k.startswith("+stands") else "+stands/p%d_%d" % tuple(lay.xy(lay.entities[k])) for w in cross for k in (w.a, w.b) if k in first}
+    late = rest if isinstance(which, tuple) else piece
+    late = late.with_entities(add=[late.entity(n, lay.entities[k].name, *lay.xy(lay.entities[k])) for k, n in name.items()])
+    late = dataclasses.replace(late, covers=tuple(dict.fromkeys(tuple(late.covers) + ("stands",))),
+                               wires=tuple(late.wires) + tuple(WireRec("0", "copper", *sorted((name.get(w.a, w.a), name.get(w.b, w.b)))) for w in cross))
+    piece, rest = (piece, late) if isinstance(which, tuple) else (late, rest)
     write_layout(piece, path)
     lone = islands(read_layout(path))
     print(f"  {os.path.basename(path)}: {len(piece.entities)} entities" + (f", poles joined to nothing: {lone[:4]}" if lone else ""))
     return rest
+
+
+def bridge(name, *others, planet=None):
+    """Joins out/NAME.fkp to the poles of files compiled after it but pasted before it: a wire if one reaches, else the fewest
+    medium poles on free ground between."""
+    p = os.path.join(OUT, name + ".fkp")
+    lay, rest = read_layout(p), [read_layout(os.path.join(OUT, o + ".fkp")) for o in others]
+    mine = {tuple(lay.xy(e)): (REACHES[e.name], k) for k, e in lay.entities.items() if is_pole(e) and not k.startswith("+stands")}
+    there = {tuple(l.xy(e)): e.name for l in rest for k, e in l.entities.items() if is_pole(e) and not k.startswith("+stands")}
+    a, b = min(((a, b) for a in mine for b in there), key=lambda ab: math.dist(*ab))
+    bad = set(hard(planet)).union(cells(lay), *(cells(l) for l in rest))
+    free = rect(min(a[0], b[0]) - 6, min(a[1], b[1]) - 6, max(a[0], b[0]) + 6, max(a[1], b[1]) + 6) - bad
+    M = REACHES["medium-electric-pole"]
+    came, ring, end = {a: None}, [a], None
+    while ring and not end:
+        end = min(((math.dist(c, q), c, q) for c in ring for q in there if math.dist(c, q) <= min(REACHES[there[q]], mine[c][0] if c in mine else M)), default=None)
+        nxt = [c for c in sorted(free, key=lambda c: math.dist(c, b)) if c not in came and any(math.dist(c, r) <= M for r in ring)]
+        came |= {c: next(r for r in ring if math.dist(c, r) <= M) for c in nxt} if not end else {}
+        ring = nxt
+    if not end:
+        return print(f"  ISLAND: no way from {name} to the poles of {others}")
+    way = [end[1]]
+    while came[way[0]]:
+        way.insert(0, came[way[0]])
+    keys = [mine[a][1]] + [f"+power/b{x}_{y}" for x, y in way[1:]] + ["+stands/p%d_%d" % end[2]]
+    lay = lay.with_entities(add=[lay.entity(k, "medium-electric-pole", *c) for k, c in zip(keys[1:-1], way[1:])]
+                            + ([lay.entity(keys[-1], there[end[2]], *end[2])] if keys[-1] not in lay.entities else []))
+    write_layout(dataclasses.replace(lay, covers=tuple(dict.fromkeys(tuple(lay.covers) + ("power", "stands"))),
+                                     wires=tuple(lay.wires) + tuple(WireRec("0", "copper", *sorted(ab)) for ab in zip(keys, keys[1:]))), p)
+    print(f"  {name}: joined to the pole at {end[2]}" + (f" by way of {way[1:]}" if way[1:] else ""))
 
 
 def held(name, pieces):

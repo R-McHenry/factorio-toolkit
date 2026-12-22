@@ -36,7 +36,7 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "inserter -4,-20 W", "requester-chest -5,-20 " + ask({"tungsten-plate": 60, "superconductor": 100, "carbon-fiber": 40, "quantum-processor": 100}),
     "inserter -1,-17 N", "passive-provider-chest -1,-16",
     # the yard: pad, roboport, the maker of the silo and the silo
-    "cargo-landing-pad 20,12", "roboport -14,12", *robots(-11, 12, -12, "E"), "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
+    "cargo-landing-pad 20,12", "roboport -14,12", "roboport -3,-27", "roboport 10,15", *robots(-11, 12, -12, "E"), "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
     "silo: rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true",
     "silo_hand1: fast-inserter 8,-23 W", "silo_load: requester-chest 7,-23 " + ask(ROCKET),
     "silo_maker: assembling-machine-2 20,-24 recipe=rocket-silo", "silo_hand2: fast-inserter 19,-22 S", "silo_hand3: fast-inserter 20,-26 S", "silo_out: passive-provider-chest 20,-27",

@@ -1,5 +1,5 @@
 """What each planet is sent, trip by trip: out/cargo_PLANET.lua, which writes the list into a platform's hub (to be brought from
-Nauvis) or a planet's landing pad. The lists are counted off the layouts: every piece, every chest's own request, and what is
+Nauvis) or a planet's landing pad; out/cargo_nauvis.lua is the way back. The lists are counted off the layouts: every piece, every chest's own request, and what is
 named here besides. python make_cargo.py [PLANET ...] also says how many launches a trip is, how many of the hub's slots it
 fills, and which items nobody on Nauvis makes."""
 import json, re, sys
@@ -28,13 +28,16 @@ KEEP = {
     "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
 }
 OWN = {"firearm-magazine": 500, "repair-pack": 20}      # what the ship itself wants aboard over Nauvis (trip=own)
+PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agricultural", "aquilo": "cryogenic"}
+# what flies home, in the ship's hold (trip=PLANET) and down to the pad by the labs (trip=all)
+HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())}}
 SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
 # planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
 TRIPS = {
     "vulcanus": ([(["vulcanus_yard"], {**LAND, **GUNS}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], GUNS), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], ROBOTS), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba"], ROBOTS), (["gleba_line"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower"]),
+    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower"]),
     "aquilo": ([(["aquilo"], ROBOTS), (["aquilo_lines"], {}), ([], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 
@@ -79,10 +82,11 @@ def makers():
 
 if __name__ == "__main__":
     known = makers()
-    for planet in sys.argv[1:] or TRIPS:
+    for planet in sys.argv[1:] or [*TRIPS, "nauvis"]:
         rows = []
-        trips, made = TRIPS[planet]
-        for i, (files, more) in list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))]:
+        trips, made = TRIPS.get(planet, ((), ()))
+        for i, (files, more) in [(k, ([], v)) for k, v in HOME.items()] if planet == "nauvis" else \
+                list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))]:
             c = load(files, more, made if type(i) is int else [])
             slots = sum(-(-n // ITEMS[k][0]) for k, n in c.items())
             lifts = sum(n / ITEMS[k][1] for k, n in c.items())

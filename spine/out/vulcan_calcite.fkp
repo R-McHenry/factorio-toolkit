@@ -2,6 +2,8 @@ fkp 3 vulcan_calcite
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/b28_-53 +stands/p26_-53
+w 0 copper +power/b28_-53 all/277
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 all/268
 w 0 copper all/268 all/269
@@ -13,8 +15,10 @@ w 0 copper all/273 all/274
 w 0 copper all/274 all/275
 w 0 copper all/275 all/276
 w 0 copper all/276 all/277
+e +power/b28_-53 medium-electric-pole 28,-53
 e +power/p0 medium-electric-pole 145,80 power=0
 e +power/p1 medium-electric-pole 154,80 power=0
+e +stands/p26_-53 medium-electric-pole 26,-53
 e all/1 electric-mining-drill 149,80 S resource=calcite
 e all/2 electric-mining-drill 149,84 resource=calcite
 e all/3 electric-mining-drill 152,80 S resource=calcite

@@ -1,0 +1,111 @@
+fkp 3 labs
+inst blue module origin 98,208 rot 1 box 0,0,0,0
+inst blue/l literal origin 98,208 rot 1
+inst green module origin 95,196 rot 3 box 0,0,0,0
+inst green/l literal origin 95,196 rot 3
+inst loop module origin 0,0 rot 0 box 45,175,97,235
+inst loop/l literal origin 0,0 rot 0
+inst mil module origin 95,226 rot 3 box 0,0,0,0
+inst mil/l literal origin 95,226 rot 3
+inst r1 module origin 96,195 rot 0 box 0,0,0,0
+inst r1/r literal origin 96,195 rot 0
+inst r2 module origin 96,208 rot 0 box 0,0,0,0
+inst r2/r literal origin 96,208 rot 0
+inst r3 module origin 96,226 rot 0 box 0,0,0,0
+inst r3/r literal origin 96,226 rot 0
+inst red module origin 95,195 rot 3 box 0,0,0,0
+inst red/l literal origin 95,195 rot 3
+inst row stack origin 91,175 rot 0
+inst row/0 module origin 91,175 rot 0 box -1,-8,1,9
+inst row/0/h literal origin 91,175 rot 0
+inst row/0/n1 module origin 91,172 rot 0 box -1,-1,1,1
+inst row/0/n1/m literal origin 91,172 rot 0
+inst row/0/n2 module origin 91,168 rot 0 box -1,-1,1,1
+inst row/0/n2/m literal origin 91,168 rot 0
+inst row/0/s1 module origin 91,179 rot 0 box -1,-1,1,1
+inst row/0/s1/m literal origin 91,179 rot 0
+inst row/0/s2 module origin 91,183 rot 0 box -1,-1,1,1
+inst row/0/s2/m literal origin 91,183 rot 0
+inst row/1 module origin 88,175 rot 0 box -1,-8,1,9
+inst row/1/h literal origin 88,175 rot 0
+inst row/1/n1 module origin 88,172 rot 0 box -1,-1,1,1
+inst row/1/n1/m literal origin 88,172 rot 0
+inst row/1/n2 module origin 88,168 rot 0 box -1,-1,1,1
+inst row/1/n2/m literal origin 88,168 rot 0
+inst row/1/s1 module origin 88,179 rot 0 box -1,-1,1,1
+inst row/1/s1/m literal origin 88,179 rot 0
+inst row/1/s2 module origin 88,183 rot 0 box -1,-1,1,1
+inst row/1/s2/m literal origin 88,183 rot 0
+inst row/2 module origin 85,175 rot 0 box -1,-8,1,9
+inst row/2/h literal origin 85,175 rot 0
+inst row/2/n1 module origin 85,172 rot 0 box -1,-1,1,1
+inst row/2/n1/m literal origin 85,172 rot 0
+inst row/2/n2 module origin 85,168 rot 0 box -1,-1,1,1
+inst row/2/n2/m literal origin 85,168 rot 0
+inst row/2/s1 module origin 85,179 rot 0 box -1,-1,1,1
+inst row/2/s1/m literal origin 85,179 rot 0
+inst row/2/s2 module origin 85,183 rot 0 box -1,-1,1,1
+inst row/2/s2/m literal origin 85,183 rot 0
+inst row/3 module origin 82,175 rot 0 box -1,-8,1,9
+inst row/3/h literal origin 82,175 rot 0
+inst row/3/n1 module origin 82,172 rot 0 box -1,-1,1,1
+inst row/3/n1/m literal origin 82,172 rot 0
+inst row/3/n2 module origin 82,168 rot 0 box -1,-1,1,1
+inst row/3/n2/m literal origin 82,168 rot 0
+inst row/3/s1 module origin 82,179 rot 0 box -1,-1,1,1
+inst row/3/s1/m literal origin 82,179 rot 0
+inst row/3/s2 module origin 82,183 rot 0 box -1,-1,1,1
+inst row/3/s2/m literal origin 82,183 rot 0
+inst row/4 module origin 79,175 rot 0 box -1,-8,1,9
+inst row/4/h literal origin 79,175 rot 0
+inst row/4/n1 module origin 79,172 rot 0 box -1,-1,1,1
+inst row/4/n1/m literal origin 79,172 rot 0
+inst row/4/n2 module origin 79,168 rot 0 box -1,-1,1,1
+inst row/4/n2/m literal origin 79,168 rot 0
+inst row/4/s1 module origin 79,179 rot 0 box -1,-1,1,1
+inst row/4/s1/m literal origin 79,179 rot 0
+inst row/4/s2 module origin 79,183 rot 0 box -1,-1,1,1
+inst row/4/s2/m literal origin 79,183 rot 0
+inst row/5 module origin 76,175 rot 0 box -1,-8,1,9
+inst row/5/h literal origin 76,175 rot 0
+inst row/5/n1 module origin 76,172 rot 0 box -1,-1,1,1
+inst row/5/n1/m literal origin 76,172 rot 0
+inst row/5/n2 module origin 76,168 rot 0 box -1,-1,1,1
+inst row/5/n2/m literal origin 76,168 rot 0
+inst row/5/s1 module origin 76,179 rot 0 box -1,-1,1,1
+inst row/5/s1/m literal origin 76,179 rot 0
+inst row/5/s2 module origin 76,183 rot 0 box -1,-1,1,1
+inst row/5/s2/m literal origin 76,183 rot 0
+inst strip module origin 0,0 rot 0 box 94,157,94,235
+inst strip/p literal origin 0,0 rot 0
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+cover power
+cover stands
+e row/0/n1/m/m lab 91,172 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/0/n2/m/m lab 91,168 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/0/s1/m/m lab 91,179 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/0/s2/m/m lab 91,183 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/1/n1/m/m lab 88,172 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/1/n2/m/m lab 88,168 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/1/s1/m/m lab 88,179 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/1/s2/m/m lab 88,183 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/2/n1/m/m lab 85,172 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/2/n2/m/m lab 85,168 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/2/s1/m/m lab 85,179 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/2/s2/m/m lab 85,183 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/3/n1/m/m lab 82,172 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/3/n2/m/m lab 82,168 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/3/s1/m/m lab 82,179 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/3/s2/m/m lab 82,183 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/4/n1/m/m lab 79,172 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/4/n2/m/m lab 79,168 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/4/s1/m/m lab 79,179 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/4/s2/m/m lab 79,183 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/5/n1/m/m lab 76,172 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/5/n2/m/m lab 76,168 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/5/s1/m/m lab 76,179 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e row/5/s2/m/m lab 76,183 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'

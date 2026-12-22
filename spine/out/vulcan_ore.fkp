@@ -2,6 +2,8 @@ fkp 3 vulcan_ore
 inst all literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/b-19_-86 +stands/p-17_-86
+w 0 copper +power/b-19_-86 all/212
 w 0 copper +power/p0 +power/p5
 w 0 copper +power/p0 all/204
 w 0 copper +power/p1 +power/p4
@@ -18,6 +20,7 @@ w 0 copper all/208 all/209
 w 0 copper all/209 all/210
 w 0 copper all/210 all/211
 w 0 copper all/211 all/212
+e +power/b-19_-86 medium-electric-pole -19,-86
 e +power/p0 medium-electric-pole -42,-228 power=0
 e +power/p1 medium-electric-pole -42,-242 power=0
 e +power/p2 medium-electric-pole -52,-228 power=0
@@ -26,6 +29,7 @@ e +power/p4 medium-electric-pole -47,-249 power=0
 e +power/p5 medium-electric-pole -50,-230 power=0
 e +power/p6 medium-electric-pole -34,-238 power=0
 e +power/p7 medium-electric-pole -34,-234 power=0
+e +stands/p-17_-86 medium-electric-pole -17,-86
 e all/1 big-mining-drill -57,-239 S resource=tungsten-ore
 e all/2 big-mining-drill -52,-239 S resource=tungsten-ore
 e all/3 big-mining-drill -47,-239 S resource=tungsten-ore

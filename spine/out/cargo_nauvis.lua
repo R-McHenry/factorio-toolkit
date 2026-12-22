@@ -1,0 +1,40 @@
+local PLANET = "nauvis"
+local TRIPS = {
+  ["vulcanus"] = {["metallurgic-science-pack"] = 800},
+  ["fulgora"] = {["electromagnetic-science-pack"] = 800},
+  ["gleba"] = {["agricultural-science-pack"] = 800},
+  ["aquilo"] = {["cryogenic-science-pack"] = 800},
+  ["all"] = {["agricultural-science-pack"] = 1000, ["cryogenic-science-pack"] = 1000, ["electromagnetic-science-pack"] = 1000, ["metallurgic-science-pack"] = 1000, ["space-science-pack"] = 1000}}
+local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
+-- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
+--   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
+--   pad=X,Y trip=N           the planet's landing pad asks what flies over for it
+--   trip=0                   and for nothing
+--   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
+-- N may be a word: trip=keep is what the planet goes on needing.
+local kv = ARGS.kv
+local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
+if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
+local e
+if kv.hub then
+  for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end
+else
+  local x, y = kv.pad:match("^(-?%d+),(-?%d+)$")
+  e = game.surfaces[PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
+end
+if not e then rcon.print("no " .. (kv.hub or "pad " .. kv.pad)) return end
+local point, name = e.get_logistic_sections(), "cargo-" .. (kv.hub or PLANET) .. "-" .. (kv.as or "trip")
+local sec
+for _, s in pairs(point.sections) do if s.is_manual and s.group == name then sec = s end end
+sec = sec or point.add_section(name)
+for i = sec.filters_count, 1, -1 do sec.clear_slot(i) end
+local i = 0
+for item, count in pairs(list) do
+  if not (kv.hub and FROM[item] == "aboard") then
+    i = i + 1
+    local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
+    if kv.hub then f.import_from = FROM[item] or "nauvis" end
+    sec.set_slot(i, f)
+  end
+end
+rcon.print((kv.hub or "pad") .. " asks for " .. (kv.trip == "0" and "nothing" or kv.trip .. " to " .. PLANET) .. ": " .. i .. " items")

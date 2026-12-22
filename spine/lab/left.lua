@@ -1,12 +1,12 @@
--- the bench only: on ARGS surface=S, each ghost's nearest roboport of the network (chebyshev), those out of its reach apart; ports and their charge
-local s = game.surfaces[ARGS.kv.surface]
-local ports = {}
-for _, r in pairs(s.find_entities_filtered{name = "roboport"}) do ports[#ports + 1] = r rcon.print("port " .. r.position.x .. "," .. r.position.y .. " " .. math.floor(r.energy / 1e6) .. " MJ status " .. r.status .. " robots " .. r.logistic_cell.stationed_construction_robot_count .. " net " .. tostring(r.logistic_network and r.logistic_network.network_id)) end
-local inr, out = {}, {}
-for _, g in pairs(s.find_entities_filtered{name = "entity-ghost"}) do
-  local ok = false
-  for _, r in pairs(ports) do if math.max(math.abs(g.position.x - r.position.x), math.abs(g.position.y - r.position.y)) <= 55 then ok = true end end
-  local t = ok and inr or out
-  local k = g.ghost_name t[k] = t[k] or {} t[k][#t[k] + 1] = math.floor(g.position.x) .. "," .. math.floor(g.position.y)
+-- what is still to be built on a surface, and whether its robots can: ARGS SURFACE
+local s = game.surfaces[ARGS.words[1]] local f = game.forces.player
+local n, at = {}, {}
+for _, g in pairs(s.find_entities_filtered{type = {"entity-ghost", "tile-ghost"}}) do n[g.ghost_name] = (n[g.ghost_name] or 0) + 1 at[g.ghost_name] = at[g.ghost_name] or g.position end
+local net for _, p in pairs(s.find_entities_filtered{name = "roboport"}) do net = net or p.logistic_network rcon.print(string.format("roboport %d,%d energy %d robots %d", p.position.x, p.position.y, p.energy / 1e6, p.logistic_network and p.logistic_network.all_construction_robots or -1)) end
+for k, v in pairs(n) do
+  local p = prototypes.entity[k] or prototypes.tile[k]
+  local item = p.items_to_place_this and p.items_to_place_this[1] and p.items_to_place_this[1].name or k
+  rcon.print(string.format("%s %d, first at %d,%d, held %d, in reach %s", k, v, at[k].x, at[k].y, net and net.get_item_count(item) or -1, tostring(#s.find_logistic_networks_by_construction_area(at[k], f) > 0)))
 end
-for n, t in pairs{["in reach"] = inr, out = out} do for k, l in pairs(t) do rcon.print(n .. " " .. k .. " " .. #l .. ": " .. table.concat(l, " "):sub(1, 90)) end end
+for _, p in pairs(s.find_entities_filtered{name = "cargo-landing-pad"}) do local o = {} for _, i in pairs(p.get_inventory(defines.inventory.cargo_landing_pad_main).get_contents()) do o[#o + 1] = i.name .. " " .. i.count end rcon.print("pad: " .. table.concat(o, ", ")) end
+for _, v in pairs(s.find_entities_filtered{type = "spider-vehicle"}) do rcon.print(string.format("spider at %d,%d", v.position.x, v.position.y)) end
