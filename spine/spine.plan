@@ -286,22 +286,25 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
       at +5s
       game --file spider.lua empty x=0 y=-10 radius=6
-      at +40s                            # the worm of this ground wakes as the spider comes, and goes its round: the turrets stand loaded on its way
-      game --file spider.lua go -12,-100 -50,-122
+      at +40s                            # the worm of this ground wakes as the spider lands and goes its round, and a spider that stands still is no
+      game --file spider.lua go -12,-100 -50,-122      # concern of it: it goes by. Turrets draw it at once, so they go up when it is farthest
+      at +5s
       when arrived kit-spider
-      paste out/guns.fkp @-62,-138 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -70,-146,-54,-130 uranium-rounds-magazine=5
+      at +275s
+      paste out/guns.fkp @-51,-138 ghosts on vulcanus
+      game --file lua/arm.lua surface=vulcanus -60,-146,-42,-130 uranium-rounds-magazine=5
       at +8m                             # a lap and more: it comes by while the spider stays for bait
-      decon -70,-146,-54,-130 on vulcanus
+      decon -60,-146,-42,-130 on vulcanus
       at +1m                             # the next ground's worm comes through the ore field: the same turrets meet it there, and stay
       game --file spider.lua go -33,-133 -42,-212
+      at +5s
       when arrived kit-spider
       paste out/guns.fkp @-46,-222 ghosts on vulcanus
-      at +20s
       game --file lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=5      # a stand costs a dozen turrets and 100 rounds
       game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
       at +3m
       game --file spider.lua go -33,-133 -12,-100 -2,-32
+      at +5s
       when arrived kit-spider
       game --file spider.lua empty x=-2 y=-20 radius=6
       at +20s
@@ -323,14 +326,17 @@ paste out/plant.fkp @0,0 ghosts
       ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
       # two more fields of rocks: the first foundry and the first big drill take 70 carbide between them, and the packs' belt fills first
       game --file spider.lua go -33,-133 -42,-212 -72,-226
+      at +5s
       when arrived kit-spider
       game --file spider.lua clear radius=20
       at +2m
       game --file spider.lua go -42,-212 -33,-133 4,-238
+      at +5s
       when arrived kit-spider
       game --file spider.lua clear radius=20
       at +2m
       game --file spider.lua go -33,-133 -10,-70
+      at +5s
       when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret uranium-rounds-magazine
       when built ore1v and built coal1v and built acid1v and built lime1v
@@ -424,6 +430,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
       line1g: paste out/gleba_line.fkp @0,0 ghosts on gleba
       game --file spider.lua go -70,-318
+      at +5s
       when arrived kit-spider
       paste out/guns.fkp @-68,-328 ghosts on gleba          # it stands for good
       at +20s
@@ -431,18 +438,22 @@ paste out/plant.fkp @0,0 ghosts
       # a planet's first techs are the first of each wild thing picked, in this order; the fruit is the first seeds and spoilage
       at +2m
       game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250
+      at +5s
       when arrived kit-spider
       game --file lua/pick.lua gleba 16,-247 iron-stromatolite
       at +2m
       game --file spider.lua go 12,-212
+      at +5s
       when arrived kit-spider
       game --file lua/pick.lua gleba 12,-212 jellystem most=12
       at +2m
       game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312
+      at +5s
       when arrived kit-spider
       game --file lua/pick.lua gleba -105,-314 copper-stromatolite cuttlepop
       at +2m
       game --file spider.lua go -90,-290
+      at +5s
       when arrived kit-spider
       game --file lua/pick.lua gleba -92,-291 yumako-tree most=15
       at +2m
@@ -455,6 +466,7 @@ paste out/plant.fkp @0,0 ghosts
       # the nests beside the works: their eggs make the chambers, and hatch if nobody takes them
       cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
       game --file spider.lua go -100,-300 -100,-338
+      at +5s
       when arrived kit-spider
       paste out/mines.fkp @-100,-357 ghosts on gleba
       at +30s
@@ -465,6 +477,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/pick.lua gleba -100,-350 item-on-ground
       at +1m
       game --file spider.lua go -100,-300 -90,-290
+      at +5s
       when arrived kit-spider
       game --file spider.lua trash pentapod-egg
       when built cells1g

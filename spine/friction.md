@@ -104,3 +104,7 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - A `.lua` beside a plan is found before the library's, and nothing says so: a reading script of mine called `spider.lua` in the plan's folder
   took every `game --file spider.lua go ...` line, which then counted as done, and the play ran on for two game hours with the spider standing at
   the start. Expected: a word that a file of the library's name is being used from elsewhere (the record does not name the file that ran).
+
+- `when arrived kit-spider` right after `game --file spider.lua go ...` is sometimes true at once, sometimes after the walk: at once when another line was
+  already watching that spider, because the look it reads is from before the order. One bench run won a fight on the first and lost it on the
+  second. Expected: a condition after an action reads a look taken after it. `at +5s` between the two settles it.

@@ -104,8 +104,11 @@ holds), the row of small makers by the lubricant main (`wares.fk`). Freight and 
 ## Ships
 A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's make script. A full hub stops every maker on it.
 - **Lantern** (`lantern.fk`): stands over Nauvis and makes space science out of the hub, no belts.
-- **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row.
-- **Albatross** (`albatross.fk`): Aquilo and the edge; four rows of cargo bays, 219 slots, their budget in its make script. One ring belt round the whole ship carries three kinds of ammunition and the
+- **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row. The hub and three cargo bays hold 119 slots; its own
+  stores take some 56 of them (20 magazines, 20 plates, ore, ice, carbon, floor), so a trip and what stands of other planets' `keep` stay under 63
+  (`make_cargo.py` counts). A leg eats 400 to 550 magazines; 700 come up as they are and the rest are pressed aboard from plates, a rocket of which is
+  250 rounds. Its timetable is the guard: no stop is left with less than the next leg eats.
+- **Albatross** (`albatross.fk`): Aquilo and the edge; six rows of cargo bays, 299 slots, their budget in its make script. One ring belt round the whole ship carries three kinds of ammunition and the
   fluids' ice, ore and carbon; two hands fill it with whatever a constant combinator's bill says it is short of. Guns shoot at small and
   medium, rockets at medium and big, railguns at huge and big, by target list. Ammunition rides the ring's inner lane, the fluids' stuff the outer one.
-  Railguns turn 36 degrees either way, so four stand on the flanks beside the three at the bow. What the ship starts to the edge with is the route's own condition. Power is one reactor, its water ahead of the engines' in the ice.
+  Railguns turn 36 degrees either way, so four stand on the flanks beside the three at the bow. What the ship starts to the edge with is the route's own condition (12,000 rockets, 5000 magazines, 700 rounds), and it goes there at half its speed: flown so, it arrived with nothing lost. Power is one reactor, its water ahead of the engines' in the ice.
