@@ -31,6 +31,7 @@ import dataclasses
 import os
 from dataclasses import dataclass, field
 
+from ..geom.cells import area as _area
 from ..report import Misuse
 from . import conditions as C
 from .plan import (Action, Block, Plan, Trigger, Wait, VIEW_WORDS, ON_WORDS, split_on,
@@ -77,6 +78,8 @@ class State:
                                     # marked was done (the old name gone from its cell), and
                                     # every piece it turned stood facing the paste's way
     intended: tuple = ()
+    moved: tuple = ()               # of the intended, (cell it stands on, name, cell it was
+                                    # pasted on) where the two differ
     holding: tuple = ()             # what kept it from being built at the last look (K9)
 
     @property
@@ -111,11 +114,14 @@ def unbuilt(s, look: C.Look) -> tuple:
     if s.intended:
         facing = {(c, n): d for c, n, d in look.standing_facing}
         waiting = {(c, n) for _, c, n in out}
+        # a furnace pasted facing east has its ghost on one cell and stands on another
+        pasted_on = {(c, n): tuple(p) + tuple(c[2:]) for c, n, p in s.moved}
         for c, n, d in s.intended:
-            if (c, n) in waiting:
+            p = pasted_on.get((c, n), c)
+            if (p, n) in waiting:
                 continue
             if (c, n) not in facing:
-                out.append(("missing" if (c, n) in s.pasted else "refused", c, n))
+                out.append(("missing" if (p, n) in s.pasted else "refused", p, n))
             elif d >= 0 and facing[c, n] != d:
                 out.append(("direction", c, n))
     return tuple(sorted(out))
@@ -410,10 +416,11 @@ class Play:
             s.turned = frozenset((tuple(c), n, int(d)) for c, n, _f, d in turned) if turned \
                 else frozenset()
             # what an action pasted on another surface is read there (K26)
-            s.intended = getattr(res, "intended", ())
+            s.intended, s.moved = getattr(res, "intended", ()), getattr(res, "moved", ())
             surface = split_on(a.word, a.args)[1]
             if surface:
                 s.intended = tuple(sorted(_tag(s.intended, surface)))
+                s.moved = tuple(sorted(_tag(s.moved, surface)))
                 s.pasted, s.ordered = _tag(s.pasted, surface), _tag(s.ordered, surface)
                 s.upgrading, s.turned = _tag(s.upgrading, surface), _tag(s.turned, surface)
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
@@ -443,6 +450,7 @@ class Play:
             out.append({"place": list(s.place), "started": s.started, "done": s.done,
                         "fired": s.fired, "next_at": s.next_at, "built": s.built,
                         "intended": [[list(c), n, d] for c, n, d in s.intended],
+                        "moved": [[list(c), n, list(p)] for c, n, p in s.moved],
                         "pasted": None if s.pasted is None else sorted(
                             [list(c), n] for c, n in s.pasted),
                         "ordered": None if s.ordered is None else sorted(
@@ -465,6 +473,7 @@ class Play:
             s.started, s.done, s.fired = e["started"], e["done"], e.get("fired", 0)
             s.next_at, s.built = e.get("next_at"), e.get("built")
             s.intended = tuple((tuple(c), n, d) for c, n, d in e.get("intended", ()))
+            s.moved = tuple((tuple(c), n, tuple(p)) for c, n, p in e.get("moved", ()))
             pd = e.get("pasted")
             s.pasted = None if pd is None else frozenset((tuple(c), n) for c, n in pd)
             od = e.get("ordered")
@@ -591,13 +600,6 @@ def _cell(word):
     return int(x), int(y)
 
 
-def _area(word):
-    p = [int(v) for v in word.split(",")]
-    if len(p) != 4:
-        raise ValueError(f"an area is X0,Y0,X1,Y1, got {word!r}")
-    return tuple(p)
-
-
 def perform(game, a: Action, *, base_dir: str = ".", echo=None):
     """One action on a game, by the words it is written with (K17): the write calls of
     ``fk.game.write.ACTIONS``, ``save``, ``speed``, ``warn``, ``stop`` and the views ``read``,
@@ -637,8 +639,9 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
                               ghosts=True if "ghosts" in args[1:] else None,
                               forced=bool({"force", "--force"} & set(args[1:])))
         if "strict" in args[1:]:
-            from ..game.inspection import intention
-            result = dataclasses.replace(result, intended=intention(layout, at=(x, y, 0)))
+            from ..game import inspection
+            result = dataclasses.replace(result, intended=inspection.intention(layout, at=(x, y, 0)),
+                                         moved=inspection.moved(layout, at=(x, y, 0)))
         return result
     if w == "remove":
         if args[0] == "--dropped":

@@ -15,7 +15,7 @@ from ..layout import Layout, key_owner
 from ..layout.record import owner_kind
 from .reading import Seen, with_seen
 
-__all__ = ["match", "placed", "cells_of", "path_of", "net_of"]
+__all__ = ["match", "placed", "footprint", "cells_of", "path_of", "net_of"]
 
 
 def placed(layout, at=(0, 0, 0)) -> Layout:
@@ -37,6 +37,13 @@ def placed(layout, at=(0, 0, 0)) -> Layout:
             d = ((d or 0) + rot * _cells.QUARTER) % _cells.DIR_STEPS
         ents[k] = out.entity(k, e.name, x + x0, y + y0, d, e.attrs)
     return dataclasses.replace(out, entities=ents)
+
+
+def footprint(lay, e, catalog) -> tuple:
+    """The box of cells an entity covers. The game may stand a piece facing another way than it
+    was pasted (a furnace, a roboport: always north), and the origin cell of one with an even
+    side moves with its direction. The box does not."""
+    return tuple(catalog.box(e.name, lay.xy(e), lay.dir(e)))
 
 
 def cells_of(layout, catalog, at=(0, 0, 0)) -> dict:

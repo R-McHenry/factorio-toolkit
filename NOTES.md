@@ -5425,3 +5425,26 @@ capacity follows from a connected belt. I1 accepts the shared hand spelling alre
 by the router and read by the judge. The routegreen fixture failed before that change.
 X3 exposes the existing judge lane calculation over physical readings. See docs/ASTRA.md.
 Version 0.4.0 invalidates cached pre-Astra results (U1).
+
+## Three frictions from Ember's and Tern's play (2026-12-21)
+
+- K16, X7: the game (2.1.28) stands a furnace, roboport, substation, big pole, accumulator or
+  electromagnetic plant pasted facing E, S or W facing north. An even-sided piece's origin cell
+  moves with its direction, so a pairing by origin cell and name lost it: strict built never
+  held, and `fk compare` listed it twice. Compare now pairs such a piece by the cells it covers,
+  and a strict target names the cell the piece will stand on. A steam engine, turbine, storage
+  tank, fusion reactor and rail support keep two directions (S reads N, W reads E). Measured
+  over every even-sided entity and the odd-sided ones.
+- K16: Ember's `kw_looks.py` builds its own `Look` and unpacks `State.intended` in threes, so
+  both keep their shape; where a target's ghost is on another cell is in `moved`. A strict paste
+  still waiting in a checkpoint from before this keeps its old cells and still waits.
+- X4, not changed: `match` (views, the paste's copper wires) still pairs by origin cell.
+- K10: a play that attached to a planner restarts the game at each save it loads. The game was
+  then the play's child, and a kill of the play with its children (`timeout`, an agent's command
+  limit) took it. A short launcher process now starts it. A planner a play starts for itself
+  stays its child, so a killed play leaves no game running. Killed 0.8 to 4 s into a play, the
+  planner stayed up and paused each time; at 0.5 s, between the old game's stop and the new
+  one's start, it was gone, and `fk sim start` brings it back.
+- K29: area words are checked as the plan is read. A name after the area of a `remove` or a
+  `decon` was passed over and the whole area taken; it is refused. No plan in the repo has one.
+- The version stays 0.4.0: no compile result changes, and a new one drops saved steps (U1).

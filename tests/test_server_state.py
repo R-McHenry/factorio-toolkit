@@ -7,6 +7,7 @@ killed by a stop. No game: this test's own process stands in for "another progra
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -46,6 +47,46 @@ class StateFile(unittest.TestCase):
         img = S.image_of(os.getpid())
         self.assertIsNotNone(img)
         self.assertEqual(os.path.basename(img).lower(), os.path.basename(sys.executable).lower())
+
+    def test_K10_a_game_started_apart_outlives_a_kill_of_its_starter_and_its_children(self):
+        """K10: a planner that was up before a play is still up after the play is killed. The
+        "game" here is a python that sleeps; the "play" starts it, then sleeps too."""
+        repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        code = ("import sys, time; from fk.game import server as S\n"
+                "S._launch_apart([sys.executable, '-c', 'import time; time.sleep(60)'], "
+                "sys.argv[1], {'exe': sys.executable, 'port': 1}, sys.argv[2])\n"
+                "print('up', flush=True); time.sleep(60)")
+        starter = subprocess.Popen([sys.executable, "-c", code,
+                                    os.path.join(self.root, "log"), self.srv.state_path],
+                                   stdout=subprocess.PIPE, text=True, cwd=repo,
+                                   creationflags=S.NO_WINDOW)
+        self.addCleanup(starter.stdout.close)
+        try:
+            self.assertEqual(starter.stdout.readline().strip(), "up")
+        finally:
+            S.kill(starter.pid)
+            starter.wait(10)
+        pid = self.srv.read_state()["pid"]
+        try:
+            self.assertTrue(S.alive(pid))
+            self.assertIsNone(S._Apart(pid).poll())
+        finally:
+            S.kill(pid)
+        self.assertIsNotNone(S._Apart(pid).wait(10))
+
+    def test_K10_a_planner_attached_to_is_started_apart(self):
+        """K10: what `attach` gives starts the game apart; a planner a play starts is its own."""
+        from unittest import mock
+        from fk.planner import game as pgame
+        planner = os.path.join(self.root, "planner")
+        os.makedirs(planner)
+        with open(os.path.join(planner, "state.json"), "w", encoding="utf-8") as f:
+            json.dump({"pid": os.getpid(), "exe": sys.executable, "rcon_port": 1}, f)
+        with open(os.path.join(planner, "rcon.pw"), "w", encoding="utf-8") as f:
+            f.write("x")
+        with mock.patch.object(pgame.link, "connect"):
+            self.assertTrue(pgame.attach(self.root).server.apart)
+        self.assertFalse(self.srv.apart)
 
 
 if __name__ == "__main__":

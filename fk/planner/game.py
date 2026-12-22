@@ -525,6 +525,7 @@ def attach(folder: str, *, factorio=None, surface: str | None = None,
                     force or world.get("force", "lab"), root=root,
                     exe=factorio or default_factorio())
     g.kickoff_report = (world.get("kickoff") or {}).get("report")
+    g.server.apart = True           # it was up before this process and outlives it (K10)
     st = g._state()
     if st is None:
         raise Misuse(f"the planner of {folder} is not running (start it)")

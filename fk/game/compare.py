@@ -14,7 +14,7 @@ import json
 import os
 import re
 import shlex
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..layout import Layout, WireRec
 from ..layout.text import DIR_NAMES, natural_key
@@ -36,7 +36,12 @@ _GAME_WRITES = {"electric-energy-interface": ("buffer_size", "power_production",
 _NO_DIRECTION = ("pipe", "container", "logistic-container", "infinity-container",
                  "electric-pole", "lamp", "wall", "accumulator", "solar-panel", "lab", "beacon",
                  "radar", "roboport", "reactor", "heat-pipe", "electric-energy-interface",
-                 "gate", "simple-entity-with-owner")
+                 "gate", "simple-entity-with-owner", "power-switch", "land-mine", "rocket-silo",
+                 "agricultural-tower", "programmable-speaker", "linked-container",
+                 "proxy-container", "infinity-pipe", "heat-interface")
+#: kinds the game keeps two directions of: pasted facing south one stands facing north, and west
+#: stands facing east (measured, 2.1.28)
+_HALF_TURN = ("generator", "storage-tank", "fusion-reactor", "rail-support")
 _CONNECTOR_SUFFIX = ("in", "out", "left", "right")
 
 
@@ -160,6 +165,21 @@ def _direction_counts(catalog, want, kind) -> bool:
     return True
 
 
+def kept_direction(kind, d) -> int:
+    """The direction the game keeps for a standing entity of ``kind`` pasted facing ``d``, where
+    its direction means something."""
+    return int(d or 0) % (8 if kind in _HALF_TURN else 16)
+
+
+def stands_north(catalog, want, kind) -> bool:
+    """Whether the game stands ``want`` facing north whichever way it was pasted: a square piece
+    whose direction means nothing (a furnace, a roboport, a substation). One that is not square
+    (a recycler) and the energy interface keep theirs (measured, 2.1.28)."""
+    w, h = catalog.size(want.name)
+    return w == h and kind != "electric-energy-interface" \
+        and not _direction_counts(catalog, want, kind)
+
+
 def _field_diffs(want, have, catalog, layout_dir, game_dir, holds=()) -> list:
     """The settings of a layout entity and the game's that differ. Decided per attribute (X7):
     toolkit attributes and the ground's are never compared; a furnace's recipe is the game's own
@@ -169,7 +189,7 @@ def _field_diffs(want, have, catalog, layout_dir, game_dir, holds=()) -> list:
     out = []
     kind = catalog.kind(want.name)
     if _direction_counts(catalog, want, kind):
-        a, b = (layout_dir or 0) % 16, (game_dir or 0) % 16
+        a, b = kept_direction(kind, layout_dir), kept_direction(kind, game_dir)
         if a != b:
             out.append(("direction", a, b))
     wa, ha = _game_attrs(want.attrs), _game_attrs(have.attrs)
@@ -194,10 +214,32 @@ def _field_diffs(want, have, catalog, layout_dir, game_dir, holds=()) -> list:
     return out
 
 
+def _as_standing(reading, want, catalog) -> Layout:
+    """``want`` (a layout placed where it was pasted) with each entity the reading has under its
+    name on the same cells, but at another origin cell, written with the reading's origin: the
+    two then pair by cell and name (L2). It keeps its own direction where that means something,
+    so a boiler standing the other way round on its cells still differs."""
+    lay = reading.layout
+    here = {(tuple(lay.xy(e)), e.name) for e in lay.entities.values()}
+    moved = {k: e for k, e in want.entities.items() if (tuple(want.xy(e)), e.name) not in here}
+    if not moved:
+        return want
+    names = {e.name for e in moved.values()}
+    have = {(_match.footprint(lay, e, catalog), e.name): e for e in lay.entities.values()
+            if e.name in names}
+    ents = dict(want.entities)
+    for k, e in moved.items():
+        got = have.get((_match.footprint(want, e, catalog), e.name))
+        if got is not None:
+            d = want.dir(e) if _direction_counts(catalog, e, catalog.kind(e.name)) else lay.dir(got)
+            ents[k] = want.entity(k, e.name, *lay.xy(got), d, e.attrs)
+    return replace(want, entities=ents)
+
+
 def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comparison:
     """The three lists."""
     catalog = _catalog(catalog)
-    want = _match.placed(layout, at)
+    want = _as_standing(reading, _match.placed(layout, at), catalog)
     rl = reading.layout
     area = reading.area
     inside = lambda c: area[0] <= c[0] <= area[2] and area[1] <= c[1] <= area[3]
@@ -236,8 +278,8 @@ def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comp
     try:
         from ..circuits import copper
         # Y17: the copper wires of the reading the layout lacks, as the copper module names them
-        matched = _match.match(reading, layout, at=at, record=record, catalog=catalog)
-        gw.update(_wire_set(rl, copper.extra_wires(layout, matched, catalog)))
+        matched = _match.match(reading, want, record=record, catalog=catalog)
+        gw.update(_wire_set(rl, copper.extra_wires(want, matched, catalog)))
     except (NotImplementedError, ImportError, AttributeError):
         pass                            # the reading's own copper rows above say the same
     standing = set(stands)

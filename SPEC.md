@@ -737,7 +737,9 @@ commands on the live game (K17).
   no cell (`@X,Y`) where the action takes one, is refused before anything runs. The refusal
   names the line and writes the action with its words (`recipe @X,Y MACHINE RECIPE`). A wire's
   end is a cell and the entity on it (`wire @X,Y NAME @X,Y NAME red`), with its connector
-  after a dot where it has several (`decider-combinator.out`).
+  after a dot where it has several (`decider-combinator.out`). A word that is no area
+  (`X0,Y0,X1,Y1`) where the action takes one is refused the same way, and so is a word after
+  the area of a `remove` or a `decon`: they take all that stands there.
 - **K30.** Where an action takes a direction it reads `N`, `E`, `S`, `W` as a layout writes
   them, as well as `0`, `4`, `8`, `12`; any other word there is refused as K29 has it.
 - **K31.** An action that names an entity, item, recipe or technology the game does not have is
@@ -768,7 +770,10 @@ commands on the live game (K17).
 
 - **K10.** The planner is a private game on the player's machine, started from the run's own map
   at its first tick, or with no map from the planner's own scenario: a lab surface with no
-  cliffs on a force of its own, everything researched. It never touches the live game. Or it
+  cliffs on a force of its own, everything researched. It never touches the live game. A
+  planner that was up before a play is up after it, a kill of the play included, but for a
+  kill in the moment the play restarts it on a save; one the play started for itself ends with
+  it. Or it
   begins fresh from a kickoff: a new map made from map-gen settings and a seed, with nothing
   researched, kept as save state `bare`; the kit is then set up on it by one generic Lua call
   (X14) from a file the player can copy and change, and the result kept as save state `start`,
@@ -802,7 +807,9 @@ commands on the live game (K17).
   `have ITEM` is what the force's logistic networks hold of the item now, as the game counts
   it.
   On a layout paste marked `strict`, built checks every originally requested name and cell
-  for a standing entity with the meaningful facing (X7), including any the game refused.
+  for a standing entity with the meaningful facing (X7), including any the game refused. A
+  piece whose facing has no meaning may stand facing another way than it was pasted, on the
+  same cells.
   Otherwise it tracks the accepted work as before. Straight pipe has no meaningful facing.
   Recipe, wiring and settings are checked separately by comparison.
 - **K17.** Each action of a plan is also a command, written with the same words, that acts on
@@ -1305,7 +1312,9 @@ poles, roboports and beacons.
 
 - **X7.** A comparison lists three things as data: what is in the game and not in the layout,
   what is in the layout and not in the game, and what stands in both with other settings or
-  wires. A difference in the game and not in the layout says whether the record (X17) has it.
+  wires. A piece the game stands facing another way than it was pasted (a furnace, a roboport
+  and a substation always north, a steam engine one of two ways) is the same piece. A
+  difference in the game and not in the layout says whether the record (X17) has it.
 - **X8.** Each difference can be resolved either way, and each way is a call: the game's side
   written into source, or the layout's side written into the game.
 - **X9.** A reading converts to a Literal file and back without change (L4). With its found nets

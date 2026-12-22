@@ -2,34 +2,59 @@
 from collections import defaultdict
 from dataclasses import replace
 
-from .compare import _catalog, _direction_counts, compare
-from .match import placed
+from .compare import _catalog, _direction_counts, compare, kept_direction, stands_north
+from .match import footprint, placed
 from .reading import STANDING, GHOST
 from ..layout.text import split_end
 
 
-def intention(layout, *, at=(0, 0, 0), catalog=None):
-    """Strict construction targets. -1 means direction is immaterial."""
-    cat = _catalog(catalog)
+def _targets(layout, at, cat) -> list:
+    """(cell it is pasted on, name, direction or -1, cell it will stand on, footprint) of each
+    entity. The origin cell of a piece with an even side moves with its direction, so a furnace
+    pasted facing east and stood facing north by the game is on another cell, over the same
+    ones."""
     lay = placed(layout, at)
-    return tuple(sorted((tuple(lay.xy(e)), e.name, int(lay.dir(e) or 0)
-                         if _direction_counts(cat, e, cat.kind(e.name)) else -1)
-                        for e in lay.entities.values()))
+    rows = []
+    for e in lay.entities.values():
+        kind, cell, box = cat.kind(e.name), tuple(lay.xy(e)), footprint(lay, e, cat)
+        d = kept_direction(kind, lay.dir(e)) if _direction_counts(cat, e, kind) else -1
+        stands = cell
+        if stands_north(cat, e, kind):
+            north = cat.box(e.name, (0, 0), 0)
+            stands = (box[0] - north[0], box[1] - north[1])
+        rows.append((cell, e.name, d, stands, box))
+    return sorted(rows)
+
+
+def intention(layout, *, at=(0, 0, 0), catalog=None):
+    """Strict construction targets: (cell the piece will stand on, name, direction the game
+    keeps). -1 means direction is immaterial."""
+    return tuple(sorted((stands, n, d) for _c, n, d, stands, _b in
+                        _targets(layout, at, _catalog(catalog))))
+
+
+def moved(layout, *, at=(0, 0, 0), catalog=None):
+    """(cell the piece will stand on, name, cell it is pasted on) of the strict targets where
+    the two differ: its ghost is on the second until it is built."""
+    return tuple(sorted((stands, n, c) for c, n, _d, stands, _b in
+                        _targets(layout, at, _catalog(catalog)) if stands != c))
 
 
 def construction(reading, layout, *, at=(0, 0, 0), change=None, catalog=None):
     """One row per intended entity. Keep paste acceptance separate from current state."""
-    diff = compare(reading, layout, at=at, catalog=catalog)
-    fields = {(d.cell, d.name): d.fields for d in diff.differs}
-    accepted = {(tuple(c), n) for c, n, *_ in change.pasted} if change is not None else None
+    cat = _catalog(catalog)
+    diff = compare(reading, layout, at=at, catalog=cat)
     lay = reading.layout
+    boxes = {(tuple(lay.xy(e)), e.name): footprint(lay, e, cat) for e in lay.entities.values()}
+    fields = {(boxes[d.cell, d.name], d.name): d.fields for d in diff.differs}
+    accepted = {(tuple(c), n) for c, n, *_ in change.pasted} if change is not None else None
     seen = defaultdict(list)
     for k, e in lay.entities.items():
-        seen[tuple(lay.xy(e)), e.name].append(reading.seen[k].state)
+        seen[boxes[tuple(lay.xy(e)), e.name], e.name].append(reading.seen[k].state)
     rows = []
-    for c, n, d in intention(layout, at=at, catalog=catalog):
-        states = seen[c, n]
-        delta = fields.get((c, n), ())
+    for c, n, d, _stands, box in _targets(layout, at, cat):
+        states = seen[box, n]
+        delta = fields.get((box, n), ())
         state = ("outside" if not _inside(c, reading.area) else
                  "ghost" if GHOST in states else "missing" if not states else
                  "incorrect" if delta or STANDING not in states else "built")

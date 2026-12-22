@@ -58,6 +58,55 @@ class Astra(unittest.TestCase):
         self.assertEqual(unbuilt(state, Look()), (("refused",c,name),))
         self.assertFalse(unbuilt(state, Look(standing_facing=frozenset([(c,name,0)]))))
 
+    def test_K16_X7_a_turned_furnace_is_built_where_the_game_stands_it(self):
+        """K16 X7: the game stands a furnace pasted facing east facing north, on the same cells
+        with another origin cell. Strict built and the comparison both take it as the piece."""
+        name, cell = "stone-furnace", (6, 3)
+        turned = fixtures.L(("p/f", name, *cell, 4, {}))
+        stands = fixtures.rd(at(name, (7, 3), 0))
+        # the two origins are of the same four cells
+        self.assertEqual(turned.box(fixtures.CAT), stands.layout.box(fixtures.CAT))
+        self.assertEqual(compare.compare(stands, turned).lines,
+                         ("compare: 0 only in the game, 0 only in the layout, 0 differ",))
+        self.assertEqual([r["state"] for r in inspection.construction(stands, turned)], ["built"])
+        rows = inspection.intention(turned)
+        self.assertEqual(rows, (((7, 3), name, -1),))
+        p = Play("b: paste f.fkp strict\n[when built b, warn built]", 0)
+        p.look(0, Look, lambda a: Changed(call="paste", pasted=((cell, name, "p/f"),),
+                                          intended=rows, moved=inspection.moved(turned)))
+        q = Play("b: paste f.fkp strict\n[when built b, warn built]", 0)
+        q.restore(p.snapshot())
+        self.assertEqual(q.names["b"].intended, rows)
+        self.assertEqual(q.names["b"].moved, (((7, 3), name, cell),))
+        self.assertIn(((7, 3), name), q.pending_built())        # the look reads that cell
+        for look, left in ((Look(ghost_cells=frozenset({(cell, name)})), (("ghost", cell, name),)),
+                           (Look(standing_facing=frozenset({((9, 3), name, 0)})),
+                            (("missing", cell, name),)),
+                           (Look(standing_facing=frozenset({((7, 3), name, 0)})), ())):
+            self.assertEqual(unbuilt(q.names["b"], look), left)
+
+    def test_X7_a_boiler_standing_the_other_way_on_the_same_cells_differs(self):
+        """X7: a direction that means something is a difference, whatever cell is the origin."""
+        lay = fixtures.L(("p/b", "boiler", 5, 3, 0, {}))
+        x0, y0, x1, y1 = lay.box(fixtures.CAT)
+        cell = next((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
+                    if fixtures.CAT.box("boiler", (x, y), 8) == (x0, y0, x1, y1))
+        self.assertNotEqual(cell, (5, 3))
+        stands = fixtures.rd(at("boiler", cell, 8))
+        c = compare.compare(stands, lay)
+        self.assertEqual([(d.name, d.fields) for d in c.differs],
+                         [("boiler", (("direction", 0, 8),))])
+        self.assertEqual([r["state"] for r in inspection.construction(stands, lay)], ["incorrect"])
+
+    def test_K16_X7_an_engine_keeps_two_directions_and_an_inserter_four(self):
+        """K16 X7: a steam engine pasted facing south stands facing north; an inserter does not."""
+        lay = fixtures.L(("p/e", "steam-engine", 5, 0, 8, {}), ("p/i", "inserter", 10, 0, 8, {}))
+        stands = fixtures.rd(at("steam-engine", (5, 0), 0), at("inserter", (10, 0), 0))
+        c = compare.compare(stands, lay)
+        self.assertEqual([d.name for d in c.differs], ["inserter"])
+        self.assertEqual({n: d for _c, n, d in inspection.intention(lay)},
+                         {"steam-engine": 0, "inserter": 8})
+
     def test_K16_pipe_and_belt(self):
         c = (5,-26)
         for name in ("pipe","transport-belt"):

@@ -25,6 +25,7 @@ import secrets
 import shutil
 import socket
 import subprocess
+import sys
 import threading
 import time
 
@@ -155,6 +156,53 @@ def kill(pid, wait_s: float = 10.0) -> bool:
     return not alive(pid)
 
 
+#: starts the game and exits, so the game is no child of the process that asked for it; writes
+#: the state file with the game's pid itself, so a game that started is always one a stop finds
+_LAUNCH = """
+import json, subprocess, sys
+ask = json.load(sys.stdin)
+with open(ask["log"], "w", encoding="utf-8") as log:
+    p = subprocess.Popen(ask["args"], stdout=log, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, **ask["flags"])
+with open(ask["state_path"], "w", encoding="utf-8") as f:
+    json.dump(dict(ask["state"], pid=p.pid), f)
+print(p.pid, flush=True)
+p.returncode = 0
+"""
+
+
+class _Apart:
+    """A process that is not this one's child: what ``Server`` asks of a ``Popen``, by pid."""
+
+    def __init__(self, pid: int):
+        self.pid, self.returncode = pid, None
+
+    def poll(self):
+        if self.returncode is None and not alive(self.pid):
+            self.returncode = "exit code unknown"
+        return self.returncode
+
+    def wait(self, timeout: float | None = None):
+        t0 = time.time()
+        while self.poll() is None:
+            if timeout is not None and time.time() - t0 > timeout:
+                raise subprocess.TimeoutExpired(f"pid {self.pid}", timeout)
+            time.sleep(0.05)
+        return self.returncode
+
+
+def _launch_apart(args, log: str, state: dict, state_path: str) -> _Apart:
+    """Start ``args`` through a process that exits at once. A kill of the caller with its
+    children (a shell's ``timeout``, an agent's command limit) does not reach it."""
+    flags = {"creationflags": NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
+    ask = {"args": args, "log": log, "state": state, "state_path": state_path, "flags": flags}
+    got = subprocess.run([sys.executable, "-I", "-S", "-c", _LAUNCH], input=json.dumps(ask),
+                         capture_output=True, text=True, creationflags=NO_WINDOW)
+    if got.returncode or not got.stdout.strip().isdigit():
+        raise ServerError(f"the game could not be started: {got.stderr.strip()[-400:]}")
+    return _Apart(int(got.stdout))
+
+
 def write_config(path: str, write_dir: str, extra: str = ""):
     """A game ``config.ini`` that reads the install's data and writes under ``write_dir``;
     ``extra`` is more sections (a client's graphics and sound)."""
@@ -171,6 +219,9 @@ class Server:
     folder first (a mod-list.json there is kept). ``scenario_dir``: a folder holding the
     scenario to run as ``<write>/scenarios/<scenario>``. ``map_gen``: map-gen settings, written
     when given. ``password``: kept in ``rcon.pw`` and reused when that file exists.
+
+    ``apart``: False, the game is this process's child. True, it is started outside this
+    process's children, so it outlives a kill of them (a planner a play only attached to).
     """
 
     def __init__(self, root: str, *, name: str = "fk", description: str = "private game",
@@ -185,6 +236,7 @@ class Server:
         self.scenario_dir, self.scenario = scenario_dir, scenario
         self.map_gen, self.keep_password = map_gen, keep_password
         self.settings = settings or {}
+        self.apart = False
         self.proc = None
         self.rcon = None
         self.state: dict = {}
@@ -302,14 +354,15 @@ class Server:
             args += ["--map-gen-settings", os.path.join(self.root, "map-gen-settings.json")]
         args += (["--start-server-load-scenario", scenario] if scenario
                  else ["--start-server", save])
-        log = open(self.log_path, "w", encoding="utf-8")
-        try:
-            self.proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
-                                         stdin=subprocess.DEVNULL, creationflags=NO_WINDOW)
-        finally:
-            log.close()
-        self.state = {"pid": self.proc.pid, "exe": self.exe, "port": port, "rcon_port": rcon_port,
-                      "save": os.path.splitext(os.path.basename(save))[0] if save else None}
+        state = {"exe": self.exe, "port": port, "rcon_port": rcon_port,
+                 "save": os.path.splitext(os.path.basename(save))[0] if save else None}
+        if self.apart:
+            self.proc = _launch_apart(args, self.log_path, state, self.state_path)
+        else:
+            with open(self.log_path, "w", encoding="utf-8") as log:
+                self.proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
+                                             stdin=subprocess.DEVNULL, creationflags=NO_WINDOW)
+        self.state = {"pid": self.proc.pid, **state}
         with open(self.state_path, "w", encoding="utf-8") as f:
             json.dump(self.state, f)
         t0 = time.time()

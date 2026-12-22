@@ -52,6 +52,23 @@ class FewWordsTest(unittest.TestCase):
         e = refused(self, "paste iron-chest 3,4")
         self.assertIn("a cell is written @X,Y, got '3,4'", str(e))
 
+    def test_K29_a_word_that_is_no_area_where_the_action_takes_one(self):
+        """K29: `decon @X,Y NAME` is refused when the plan is read, not when the play gets there."""
+        e = refused(self, "save a\n[\nat 10s\ndecon @-2,34 fast-inserter\n]\n")
+        self.assertEqual(e.line, 4)
+        self.assertIn("the one cell is -2,34,-2,34", str(e))
+        self.assertIn("decon X0,Y0,X1,Y1", e.advice)
+        for line in ("decon -2,34", "remove 3,3,0,0", "read 0,0,3", "walk iron @0,0",
+                     "compare a.fkp @1,1 0,0", "compare a.fkp @1 0,0,3,3"):
+            refused(self, line)
+        # a name after the area would be passed over and the whole area taken
+        self.assertIn("'inserter' after it has no meaning",
+                      str(refused(self, "remove 0,0,3,3 inserter")))
+        for line in ("decon -2,34,-2,34", "remove 0,0,3,3 on lab", "read on lab",
+                     "decon --dropped a.fkp @0,0 --of a", "walk iron 0,0,3,3",
+                     "compare a.fkp @1,1 0,0,3,3"):
+            P.parse(line)
+
     def test_K29_K17_a_command_short_of_its_words_is_refused_before_a_game_is_asked_for(self):
         """K29 K17: the command says the action with its words, and needs no game to say it."""
         out = io.StringIO()

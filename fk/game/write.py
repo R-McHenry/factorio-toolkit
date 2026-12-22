@@ -63,7 +63,9 @@ class Changed(Result):
                                     # logistic networks hold of each now; ``technology`` names what
                                     # unlocks a short item the force cannot make yet, else "" (X20)
 
-    intended: tuple = ()           # strict layout paste (cell, name, relevant direction or -1)
+    intended: tuple = ()           # strict layout paste (cell, name, relevant direction or -1),
+                                   # the cell the one each piece will stand on
+    moved: tuple = ()              # (that cell, name, the cell it was pasted on) where they differ
 
     @property
     def short(self) -> tuple:

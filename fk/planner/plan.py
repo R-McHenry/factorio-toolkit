@@ -81,6 +81,9 @@ PLACE_REFUSED = ("place is done in a design; in the game an entity is pasted",
                  "paste NAME @X,Y [DIR]")
 _CELL = re.compile(r"@-?\d+,-?\d+")
 
+#: the word of an action that is an area: what stands there is acted on or read
+_AREAS = {"remove": 0, "decon": 0, "read": 0, "walk": 1, "compare": 1}
+
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
 _ON_FORM = "on NAME [repeat TIME] when CONDITION do ACTION"
 
@@ -196,8 +199,8 @@ def _own_words(word: str, args) -> list:
 def misfit(word: str, args) -> tuple | None:
     """Why an action's words do not fit it, as ``(what is wrong, the action with its words)``,
     or None (K29, K30): fewer words than the action takes, a word that is no cell where it
-    takes one, a word that is no direction where it takes one. ``place`` is no action word and
-    is answered with the paste to write (X12)."""
+    takes one, a word that is no area where it takes one, a word that is no direction where it
+    takes one. ``place`` is no action word and is answered with the paste to write (X12)."""
     # TEST: K29 tests/test_runner_pass_plan.py each action short of its words is refused
     if word == "place":
         return PLACE_REFUSED
@@ -219,11 +222,37 @@ def misfit(word: str, args) -> tuple | None:
     for k in _CELLS.get(word, ()):
         if not _CELL.fullmatch(own[k]):
             return (f"{word}: a cell is written @X,Y, got {own[k]!r}", usage)
+    if word in _AREAS and not dropped:
+        k = _AREAS[word]
+        if word == "compare" and own[k:] and own[k].startswith("@"):
+            if not _CELL.fullmatch(own[k]):
+                return (f"compare: a cell is written @X,Y, got {own[k]!r}", usage)
+            k += 1
+        if own[k:]:
+            why = _no_area(own[k])
+            if why:
+                return (f"{word}: {why}", usage)
+        # the words after it would be passed over, and everything in the area taken
+        if word in ("remove", "decon") and own[k + 1:]:
+            return (f"{word} takes all that stands in its area: {own[k + 1]!r} after it has no "
+                    "meaning", usage)
     if word in ("paste", "turn") and len(own) > 2:
         try:
             dir_of(own[2])
         except ValueError as exc:
             return (f"{word}: {exc}", usage)
+    return None
+
+
+def _no_area(text: str) -> str | None:
+    """What is wrong with a word that should be an area, or None."""
+    from ..geom import cells
+    try:
+        cells.area(text)
+    except ValueError as exc:
+        c = str(text).lstrip("@")
+        one = f"; the one cell is {c},{c}" if _CELL.fullmatch("@" + c) else ""
+        return f"{exc}{one}"
     return None
 
 
