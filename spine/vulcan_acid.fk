@@ -1,0 +1,8 @@
+# The geysers east of the works, and the acid's pipe to them.
+import Pumpjack from "machines.fk"
+j1 = Pumpjack<fluid=sulfuric-acid> @(104, -58)
+j2 = Pumpjack<fluid=sulfuric-acid> @(106, -53)
+j3 = Pumpjack<fluid=sulfuric-acid> @(102, -49)
+j4 = Pumpjack<fluid=sulfuric-acid> @(96, -49)
+port out: out sulfuric-acid @(35, -60, w) rate=80/s
+net acid: j1.out, j2.out, j3.out, j4.out -> out

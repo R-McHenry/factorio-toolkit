@@ -6,7 +6,7 @@
 import os, subprocess, sys
 
 ORDER = ["plant", "starter", "chain", "iron1", "stone1", "bank", "beltry", "copper1", "coal1", "fe1", "cu1", "spine", "kiosk", "circuits",
-         "mall", "stoneworks", "steel", "labs", "redgreen", "plant2", "spent", "fe2", "fe3", "cu2", "pipes", "oil", "concrete", "strip", "red", "ports", "blue", "military",
+         "mall", "stoneworks", "steel", "radar", "labs", "redgreen", "plant2", "spent", "fe2", "fe3", "cu2", "pipes", "oil", "concrete", "strip", "red", "ports", "blue", "military",
          "robots", "blues", "mains", "purple", "yellow", "mall2", "packs", "silo",
          "road", "uranium", "nuclear", "lantern", "swallow"]
 SCRIPT = dict.fromkeys(("fe1", "fe2", "fe3", "cu1", "cu2"), "columns")      # a script that makes several

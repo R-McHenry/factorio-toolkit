@@ -1,0 +1,14 @@
+# written by make_lantern.py
+pad: cargo-landing-pad 0,0
+silo: rocket-silo 10,0 recipe=rocket-part use_transitional_requests=true
+requester-chest 4,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+fast-inserter 5,0 W
+maker: assembling-machine-2 18,-3 recipe=rocket-silo
+requester-chest 18,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
+fast-inserter 18,-1 S
+fast-inserter 20,-3 W
+passive-provider-chest 21,-3
+port: roboport 18,4
+storage-chest 21,3
+storage-chest 21,4
+storage-chest 21,5

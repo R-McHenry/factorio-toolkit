@@ -51,3 +51,11 @@ Two more of the same paste: collectors built among floor that was still going do
 in 40 min (one taken out and built again in its place worked at once), and pipes-to-ground whose span crossed empty
 space did not join (`layers = {empty_space}` in the prototype). `judge` and `check_ground` were clean on both. What I
 do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the mouths), played before the paste.
+
+- `paste out/labs.fkp @0,0 ghosts` inside a play: "not pasted, 3 chunks under it not generated". The play went on and the refusal
+  stands only in the play's jsonl; `when built labs` then waited for good. I expected the play to say it in its log, or stop.
+  What works: a radar pasted before what goes on unseen ground (radar.fk).
+- The router and `check_ground` let an underground belt or pipe pass under lava; the game does not join them there (nor over empty
+  space). trail.py keeps its own rule.
+- `fk compare` and `fk look` have no word for the surface, so a paste on a planet or platform cannot be compared.
+- `pump_places` finds the shores of lava as well as water, but nothing in the compile says so when an offshore pump stands inland.

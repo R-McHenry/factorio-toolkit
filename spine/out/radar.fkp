@@ -1,0 +1,20 @@
+fkp 3 radar
+inst r literal origin 42,164 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p47_152
+w 0 copper +stands/p47_152 +stands/p48_146
+w 0 copper +stands/p47_152 +stands/p51_154
+w 0 copper +stands/p48_146 +stands/p52_148
+w 0 copper +stands/p50_158 +stands/p51_154
+w 0 copper +stands/p50_158 +stands/p53_158
+e +power/p0 small-electric-pole 42,162 power=0
+e +power/p1 small-electric-pole 41,155 power=0
+e +stands/p47_152 small-electric-pole 47,152
+e +stands/p48_146 small-electric-pole 48,146
+e +stands/p50_158 small-electric-pole 50,158
+e +stands/p51_154 small-electric-pole 51,154
+e +stands/p52_148 small-electric-pole 52,148
+e +stands/p53_158 small-electric-pole 53,158
+e r/m radar 42,164

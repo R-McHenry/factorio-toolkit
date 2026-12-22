@@ -1,0 +1,2 @@
+# A radar west of the mall: it keeps the ground of the ribs to come charted, so they can be pasted.
+r = Literal<file="ents/single.ent", entity=radar> @(42, 164)

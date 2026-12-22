@@ -23,6 +23,16 @@ HARD = frozenset().union(*(frozenset(g.blocking()) | frozenset(g.cliffs) for g i
 SOFT = frozenset().union(*(frozenset(g.trees) | frozenset(c for v in g.rocks.values() for c in v) for g in (GROUND, EAST)))
 WOOD, IRON = "small-electric-pole", "medium-electric-pole"
 REACH = 9
+SITES = {}
+
+
+def hard(planet):
+    """The cells of a planet's ground nothing stands on."""
+    if planet not in SITES:
+        g = read_terrain(os.path.join(HERE, f"ground-{planet}.txt"))
+        SITES[planet] = frozenset(g.blocking()) | frozenset(g.cliffs)
+        SITES[planet, "wet"] = frozenset(g.blocking())
+    return SITES[planet]
 
 
 def rect(x0, y0, x1, y1):
@@ -91,12 +101,13 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `gone`: earlier districts (scaffolding) that no
-    longer stand when this one is pasted."""
+    longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research)
-    before = ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
+    HARD = hard(planet) if planet else globals()["HARD"]
+    before = list(before or ()) if planet else ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
     stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]

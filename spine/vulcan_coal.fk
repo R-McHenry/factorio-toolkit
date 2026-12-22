@@ -1,0 +1,2 @@
+# written by make_vulcanus.py: a field on Vulcanus and its line to the works
+all = Literal<file="ents/vulcan_coal.ent"> @(0, 0)

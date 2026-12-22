@@ -1,0 +1,146 @@
+fkp 3 vulcan_coal
+inst all literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 all/124
+w 0 copper +power/p1 all/124
+w 0 copper +power/p2 all/124
+w 0 copper +power/p4 all/126
+w 0 copper all/124 all/125
+w 0 copper all/125 all/126
+w 0 copper all/126 all/127
+w 0 copper all/127 all/128
+e +power/p0 medium-electric-pole -8,74 power=0
+e +power/p1 medium-electric-pole -16,77 power=0
+e +power/p2 medium-electric-pole -13,63 power=0
+e +power/p3 medium-electric-pole -8,77 power=0
+e +power/p4 medium-electric-pole -13,15 power=0
+e all/1 electric-mining-drill -14,72 E resource=coal
+e all/2 electric-mining-drill -10,72 W resource=coal
+e all/3 electric-mining-drill -14,75 E resource=coal
+e all/4 electric-mining-drill -10,75 W resource=coal
+e all/5 electric-mining-drill -14,78 E resource=coal
+e all/6 electric-mining-drill -10,78 W resource=coal
+e all/7 electric-mining-drill -14,81 E resource=coal
+e all/8 electric-mining-drill -10,81 W resource=coal
+e all/9 transport-belt -12,82
+e all/10 transport-belt -12,81
+e all/11 transport-belt -12,80
+e all/12 transport-belt -12,79
+e all/13 transport-belt -12,78
+e all/14 transport-belt -12,77
+e all/15 transport-belt -12,76
+e all/16 transport-belt -12,75
+e all/17 transport-belt -12,74
+e all/18 transport-belt -12,73
+e all/19 transport-belt -12,72
+e all/20 transport-belt -12,71
+e all/21 transport-belt -12,70
+e all/22 transport-belt -12,69
+e all/23 transport-belt -12,68
+e all/24 transport-belt -12,67
+e all/25 transport-belt -12,66
+e all/26 transport-belt -12,65
+e all/27 transport-belt -12,64
+e all/28 transport-belt -12,63
+e all/29 transport-belt -12,62
+e all/30 transport-belt -12,61
+e all/31 transport-belt -12,60
+e all/32 transport-belt -12,59
+e all/33 transport-belt -12,58
+e all/34 transport-belt -12,57
+e all/35 transport-belt -12,56
+e all/36 transport-belt -12,55
+e all/37 transport-belt -12,54
+e all/38 transport-belt -12,53
+e all/39 transport-belt -12,52
+e all/40 transport-belt -12,51
+e all/41 transport-belt -12,50
+e all/42 transport-belt -12,49
+e all/43 transport-belt -12,48
+e all/44 transport-belt -12,47
+e all/45 transport-belt -12,46
+e all/46 transport-belt -12,45
+e all/47 transport-belt -12,44
+e all/48 transport-belt -12,43
+e all/49 transport-belt -12,42
+e all/50 transport-belt -12,41
+e all/51 transport-belt -12,40
+e all/52 transport-belt -12,39
+e all/53 transport-belt -12,38
+e all/54 transport-belt -12,37
+e all/55 transport-belt -12,36
+e all/56 transport-belt -12,35
+e all/57 transport-belt -12,34
+e all/58 transport-belt -12,33
+e all/59 transport-belt -12,32
+e all/60 transport-belt -12,31
+e all/61 transport-belt -12,30
+e all/62 transport-belt -12,29
+e all/63 transport-belt -12,28
+e all/64 transport-belt -12,27
+e all/65 transport-belt -12,26
+e all/66 transport-belt -12,25
+e all/67 transport-belt -12,24
+e all/68 transport-belt -12,23
+e all/69 transport-belt -12,22
+e all/70 transport-belt -12,21
+e all/71 transport-belt -12,20
+e all/72 transport-belt -12,19
+e all/73 transport-belt -12,18
+e all/74 transport-belt -12,17
+e all/75 transport-belt -12,16
+e all/76 transport-belt -12,15
+e all/77 transport-belt -12,14
+e all/78 transport-belt -12,13
+e all/79 transport-belt -12,12
+e all/80 transport-belt -12,11
+e all/81 transport-belt -12,10
+e all/82 transport-belt -12,9
+e all/83 transport-belt -12,8
+e all/84 transport-belt -12,7
+e all/85 transport-belt -12,6
+e all/86 transport-belt -12,5
+e all/87 transport-belt -12,4
+e all/88 transport-belt -12,3
+e all/89 transport-belt -12,2
+e all/90 transport-belt -12,1
+e all/91 transport-belt -12,0
+e all/92 transport-belt -12,-1
+e all/93 transport-belt -12,-2
+e all/94 transport-belt -12,-3
+e all/95 transport-belt -12,-4
+e all/96 transport-belt -12,-5
+e all/97 transport-belt -12,-6
+e all/98 transport-belt -12,-7
+e all/99 transport-belt -12,-8
+e all/100 transport-belt -12,-9
+e all/101 transport-belt -12,-10
+e all/102 transport-belt -12,-11
+e all/103 transport-belt -12,-12
+e all/104 transport-belt -12,-13
+e all/105 transport-belt -12,-14
+e all/106 transport-belt -12,-15
+e all/107 transport-belt -12,-16
+e all/108 transport-belt -12,-17
+e all/109 transport-belt -12,-18
+e all/110 transport-belt -12,-19 W
+e all/111 transport-belt -13,-19 W
+e all/112 transport-belt -14,-19 W
+e all/113 transport-belt -15,-19 W
+e all/114 transport-belt -16,-19 W
+e all/115 transport-belt -17,-19 W
+e all/116 transport-belt -18,-19 W
+e all/117 transport-belt -19,-19 W
+e all/118 transport-belt -20,-19 W
+e all/119 transport-belt -21,-19 W
+e all/120 transport-belt -22,-19
+e all/121 transport-belt -22,-20
+e all/122 roboport -15,59
+e all/123 roboport -17,11
+e all/124 big-electric-pole -13,70
+e all/125 big-electric-pole -13,42
+e all/126 big-electric-pole -13,14
+e all/127 big-electric-pole -13,-14
+e all/128 big-electric-pole -23,-18

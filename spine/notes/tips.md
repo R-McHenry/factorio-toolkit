@@ -63,3 +63,8 @@
   only asks for the platform and pastes it. Packs come down on the pad's own request.
 - Count the kit's scarce parts over the whole plan up to where they can be made. 116 medium poles before steel, with 93
   in the kit, was a stall two hours in.
+- Nests fall to rounds of 21 mines pasted on them, three rounds each, set by the spider's twenty robots: eight nests in twelve
+  minutes for 240 mines. The robots must have nothing else to build near by.
+- A demolisher heals 2400 a second and ignores mines, chests and a walking spider until something shoots or it runs into it. Piercing
+  rounds in 78 turrets were not enough; uranium rounds in 30 turrets (10 a turret, built in 20 s by 40 robots) killed a small
+  one in seconds. So uranium ammo comes before tungsten.

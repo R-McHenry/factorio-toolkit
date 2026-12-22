@@ -1,0 +1,129 @@
+# written by make_lantern.py
+electric-mining-drill -14,72 E resource=coal
+electric-mining-drill -10,72 W resource=coal
+electric-mining-drill -14,75 E resource=coal
+electric-mining-drill -10,75 W resource=coal
+electric-mining-drill -14,78 E resource=coal
+electric-mining-drill -10,78 W resource=coal
+electric-mining-drill -14,81 E resource=coal
+electric-mining-drill -10,81 W resource=coal
+transport-belt -12,82 N
+transport-belt -12,81 N
+transport-belt -12,80 N
+transport-belt -12,79 N
+transport-belt -12,78 N
+transport-belt -12,77 N
+transport-belt -12,76 N
+transport-belt -12,75 N
+transport-belt -12,74 N
+transport-belt -12,73 N
+transport-belt -12,72 N
+transport-belt -12,71 N
+transport-belt -12,70 N
+transport-belt -12,69 N
+transport-belt -12,68 N
+transport-belt -12,67 N
+transport-belt -12,66 N
+transport-belt -12,65 N
+transport-belt -12,64 N
+transport-belt -12,63 N
+transport-belt -12,62 N
+transport-belt -12,61 N
+transport-belt -12,60 N
+transport-belt -12,59 N
+transport-belt -12,58 N
+transport-belt -12,57 N
+transport-belt -12,56 N
+transport-belt -12,55 N
+transport-belt -12,54 N
+transport-belt -12,53 N
+transport-belt -12,52 N
+transport-belt -12,51 N
+transport-belt -12,50 N
+transport-belt -12,49 N
+transport-belt -12,48 N
+transport-belt -12,47 N
+transport-belt -12,46 N
+transport-belt -12,45 N
+transport-belt -12,44 N
+transport-belt -12,43 N
+transport-belt -12,42 N
+transport-belt -12,41 N
+transport-belt -12,40 N
+transport-belt -12,39 N
+transport-belt -12,38 N
+transport-belt -12,37 N
+transport-belt -12,36 N
+transport-belt -12,35 N
+transport-belt -12,34 N
+transport-belt -12,33 N
+transport-belt -12,32 N
+transport-belt -12,31 N
+transport-belt -12,30 N
+transport-belt -12,29 N
+transport-belt -12,28 N
+transport-belt -12,27 N
+transport-belt -12,26 N
+transport-belt -12,25 N
+transport-belt -12,24 N
+transport-belt -12,23 N
+transport-belt -12,22 N
+transport-belt -12,21 N
+transport-belt -12,20 N
+transport-belt -12,19 N
+transport-belt -12,18 N
+transport-belt -12,17 N
+transport-belt -12,16 N
+transport-belt -12,15 N
+transport-belt -12,14 N
+transport-belt -12,13 N
+transport-belt -12,12 N
+transport-belt -12,11 N
+transport-belt -12,10 N
+transport-belt -12,9 N
+transport-belt -12,8 N
+transport-belt -12,7 N
+transport-belt -12,6 N
+transport-belt -12,5 N
+transport-belt -12,4 N
+transport-belt -12,3 N
+transport-belt -12,2 N
+transport-belt -12,1 N
+transport-belt -12,0 N
+transport-belt -12,-1 N
+transport-belt -12,-2 N
+transport-belt -12,-3 N
+transport-belt -12,-4 N
+transport-belt -12,-5 N
+transport-belt -12,-6 N
+transport-belt -12,-7 N
+transport-belt -12,-8 N
+transport-belt -12,-9 N
+transport-belt -12,-10 N
+transport-belt -12,-11 N
+transport-belt -12,-12 N
+transport-belt -12,-13 N
+transport-belt -12,-14 N
+transport-belt -12,-15 N
+transport-belt -12,-16 N
+transport-belt -12,-17 N
+transport-belt -12,-18 N
+transport-belt -12,-19 W
+transport-belt -13,-19 W
+transport-belt -14,-19 W
+transport-belt -15,-19 W
+transport-belt -16,-19 W
+transport-belt -17,-19 W
+transport-belt -18,-19 W
+transport-belt -19,-19 W
+transport-belt -20,-19 W
+transport-belt -21,-19 W
+transport-belt -22,-19 N
+transport-belt -22,-20 N
+roboport -15,59
+roboport -17,11
+big-electric-pole -13,70
+big-electric-pole -13,42
+big-electric-pole -13,14
+big-electric-pole -13,-14
+big-electric-pole -23,-18

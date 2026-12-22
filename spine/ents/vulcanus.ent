@@ -1,0 +1,37 @@
+# written by make_lantern.py
+inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
+passive-provider-chest -17,-75
+requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
+inserter -16,-74 W
+requester-chest 18,-75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
+inserter 17,-75 E
+inserter 17,-76 W
+passive-provider-chest 18,-76
+requester-chest 25,-66 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+inserter 24,-66 E
+inserter 24,-67 W
+passive-provider-chest 25,-67
+requester-chest 25,-72 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"lubricant-barrel","quality":"normal"}],"index":1}]}'
+inserter 24,-72 E
+inserter 24,-73 W
+passive-provider-chest 25,-73
+pipe 22,-70
+pipe 22,-69
+pipe 22,-68
+inserter 4,-75 W
+passive-provider-chest 5,-75
+roboport 9,-64
+solar-panel -13,-31
+solar-panel -10,-31
+solar-panel -7,-31
+solar-panel -4,-31
+solar-panel -1,-31
+solar-panel 2,-31
+solar-panel 5,-31
+solar-panel -13,-28
+solar-panel -10,-28
+solar-panel -7,-28
+solar-panel -4,-28
+solar-panel -1,-28
+solar-panel 2,-28
+solar-panel 5,-28

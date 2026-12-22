@@ -7,7 +7,7 @@ run1 = Stack<cell=Lane, item=stone, n=29> @(66, 4, rot 1)
 run2 = Stack<cell=Lane, item=stone, n=70> @(67, 33)
 col = SmeltCol<plate=stone-brick, ore=stone, n=12, on=0.1> @(141, 41)
 port stone: in stone @(66, 4, n) rate=15/s
-port coal: in coal @(124, 41, w) rate=5/s
+port coal: in coal @(123, 41, w) rate=5/s
 port coal_s: out coal @(136, 97, s) rate=3/s
 port stone_s: out stone @(137, 97, s) rate=2/s
 port brick_s: out stone-brick @(138, 97, s) rate=3/s

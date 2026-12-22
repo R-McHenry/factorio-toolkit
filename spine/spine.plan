@@ -103,6 +103,10 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a2.fkp @0,0 ghosts
       paste out/spine_a3.fkp @0,0 ghosts
       science: paste out/redgreen.fkp @0,0 ghosts
+      when made radar >= 1
+      view: paste out/radar.fkp @0,0 ghosts     # ground nobody has seen takes no ghosts
+      when built view
+      at +1m
       labs: paste out/labs.fkp @0,0 ghosts
     ]
   )

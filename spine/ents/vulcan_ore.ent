@@ -1,0 +1,209 @@
+# written by make_lantern.py
+big-mining-drill -57,-239 S resource=tungsten-ore
+big-mining-drill -52,-239 S resource=tungsten-ore
+big-mining-drill -47,-239 S resource=tungsten-ore
+big-mining-drill -42,-239 S resource=tungsten-ore
+big-mining-drill -37,-239 S resource=tungsten-ore
+big-mining-drill -57,-233 N resource=tungsten-ore
+big-mining-drill -52,-233 N resource=tungsten-ore
+big-mining-drill -47,-233 N resource=tungsten-ore
+big-mining-drill -42,-233 N resource=tungsten-ore
+big-mining-drill -37,-233 N resource=tungsten-ore
+transport-belt -59,-236 E
+transport-belt -58,-236 E
+transport-belt -57,-236 E
+transport-belt -56,-236 E
+transport-belt -55,-236 E
+transport-belt -54,-236 E
+transport-belt -53,-236 E
+transport-belt -52,-236 E
+transport-belt -51,-236 E
+transport-belt -50,-236 E
+transport-belt -49,-236 E
+transport-belt -48,-236 E
+transport-belt -47,-236 E
+transport-belt -46,-236 E
+transport-belt -45,-236 E
+transport-belt -44,-236 E
+transport-belt -43,-236 E
+transport-belt -42,-236 E
+transport-belt -41,-236 E
+transport-belt -40,-236 E
+transport-belt -39,-236 E
+transport-belt -38,-236 E
+transport-belt -37,-236 E
+transport-belt -36,-236 E
+transport-belt -35,-236 E
+transport-belt -34,-236 E
+transport-belt -33,-236 S
+transport-belt -33,-235 S
+transport-belt -33,-234 S
+transport-belt -33,-233 S
+transport-belt -33,-232 S
+transport-belt -33,-231 S
+transport-belt -33,-230 S
+transport-belt -33,-229 S
+transport-belt -33,-228 S
+transport-belt -33,-227 S
+transport-belt -33,-226 S
+transport-belt -33,-225 S
+transport-belt -33,-224 S
+transport-belt -33,-223 S
+transport-belt -33,-222 W
+transport-belt -34,-222 W
+transport-belt -35,-222 W
+transport-belt -36,-222 S
+transport-belt -36,-221 S
+transport-belt -36,-220 S
+transport-belt -36,-219 S
+transport-belt -36,-218 S
+transport-belt -36,-217 S
+transport-belt -36,-216 S
+transport-belt -36,-215 S
+transport-belt -36,-214 S
+transport-belt -36,-213 S
+transport-belt -36,-212 S
+transport-belt -36,-211 S
+transport-belt -36,-210 S
+transport-belt -36,-209 S
+transport-belt -36,-208 S
+transport-belt -36,-207 S
+transport-belt -36,-206 S
+transport-belt -36,-205 S
+transport-belt -36,-204 S
+transport-belt -36,-203 S
+transport-belt -36,-202 S
+transport-belt -36,-201 S
+transport-belt -36,-200 S
+transport-belt -36,-199 S
+transport-belt -36,-198 S
+transport-belt -36,-197 S
+transport-belt -36,-196 S
+transport-belt -36,-195 S
+transport-belt -36,-194 S
+transport-belt -36,-193 S
+transport-belt -36,-192 S
+transport-belt -36,-191 S
+transport-belt -36,-190 S
+transport-belt -36,-189 S
+transport-belt -36,-188 S
+transport-belt -36,-187 S
+transport-belt -36,-186 S
+transport-belt -36,-185 E
+transport-belt -35,-185 E
+transport-belt -34,-185 E
+transport-belt -33,-185 E
+transport-belt -32,-185 E
+transport-belt -31,-185 E
+transport-belt -30,-185 E
+transport-belt -29,-185 S
+transport-belt -29,-184 S
+transport-belt -29,-183 S
+transport-belt -29,-182 S
+transport-belt -29,-181 S
+transport-belt -29,-180 S
+transport-belt -29,-179 S
+transport-belt -29,-178 S
+transport-belt -29,-177 S
+transport-belt -29,-176 S
+transport-belt -29,-175 S
+transport-belt -29,-174 S
+transport-belt -29,-173 S
+transport-belt -29,-172 S
+transport-belt -29,-171 S
+transport-belt -29,-170 S
+transport-belt -29,-169 S
+transport-belt -29,-168 S
+transport-belt -29,-167 S
+transport-belt -29,-166 S
+transport-belt -29,-165 S
+transport-belt -29,-164 S
+transport-belt -29,-163 S
+transport-belt -29,-162 S
+transport-belt -29,-161 E
+transport-belt -28,-161 E
+transport-belt -27,-161 S
+transport-belt -27,-160 S
+transport-belt -27,-159 S
+transport-belt -27,-158 S
+transport-belt -27,-157 S
+transport-belt -27,-156 S
+transport-belt -27,-155 S
+transport-belt -27,-154 S
+transport-belt -27,-153 S
+transport-belt -27,-152 S
+transport-belt -27,-151 S
+transport-belt -27,-150 S
+transport-belt -27,-149 S
+transport-belt -27,-148 S
+transport-belt -27,-147 S
+transport-belt -27,-146 S
+transport-belt -27,-145 S
+transport-belt -27,-144 S
+transport-belt -27,-143 S
+transport-belt -27,-142 S
+transport-belt -27,-141 S
+transport-belt -27,-140 S
+transport-belt -27,-139 S
+transport-belt -27,-138 S
+transport-belt -27,-137 S
+transport-belt -27,-136 S
+transport-belt -27,-135 S
+transport-belt -27,-134 S
+transport-belt -27,-133 S
+transport-belt -27,-132 S
+transport-belt -27,-131 S
+transport-belt -27,-130 S
+transport-belt -27,-129 S
+transport-belt -27,-128 S
+transport-belt -27,-127 S
+transport-belt -27,-126 S
+transport-belt -27,-125 S
+transport-belt -27,-124 S
+transport-belt -27,-123 S
+transport-belt -27,-122 S
+transport-belt -27,-121 S
+transport-belt -27,-120 S
+transport-belt -27,-119 S
+transport-belt -27,-118 S
+transport-belt -27,-117 S
+transport-belt -27,-116 S
+transport-belt -27,-115 S
+transport-belt -27,-114 S
+transport-belt -27,-113 W
+transport-belt -28,-113 S
+transport-belt -28,-112 S
+transport-belt -28,-111 S
+transport-belt -28,-110 S
+transport-belt -28,-109 S
+transport-belt -28,-108 S
+transport-belt -28,-107 S
+transport-belt -28,-106 S
+transport-belt -28,-105 S
+transport-belt -28,-104 S
+transport-belt -28,-103 S
+transport-belt -28,-102 S
+transport-belt -28,-101 S
+transport-belt -28,-100 S
+transport-belt -28,-99 S
+transport-belt -28,-98 S
+transport-belt -28,-97 S
+transport-belt -28,-96 S
+transport-belt -28,-95 S
+transport-belt -28,-94 S
+transport-belt -28,-93 S
+transport-belt -28,-92 S
+transport-belt -28,-91 S
+transport-belt -28,-90 E
+transport-belt -27,-90 E
+transport-belt -26,-90 E
+roboport -36,-228
+roboport -33,-187
+roboport -33,-133
+big-electric-pole -33,-237
+big-electric-pole -37,-209
+big-electric-pole -30,-181
+big-electric-pole -25,-153
+big-electric-pole -28,-125
+big-electric-pole -29,-97
+big-electric-pole -27,-88

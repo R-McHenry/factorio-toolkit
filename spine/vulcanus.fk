@@ -1,0 +1,57 @@
+# Vulcanus: metallurgic science from the tungsten in the north. The works stand on the open ground south of a lava lake
+# at (16, -104), the common yard south of them. Four lines come in: tungsten ore from the north-west, coal from the
+# south, calcite from the south-east, acid from the geysers in the east. One foundry makes the packs, 36 a minute.
+import ChemPlant from "machines.fk"
+import SteamTurbine from "power.fk"
+import Dump, Foundry, FluidPump from "cast.fk"
+import Wet from "twin.fk"
+import Landfall from "landfall.fk"
+
+yard = Landfall @(-10, -42)
+by_hand = Literal<file="ents/vulcanus.ent"> @(0, 0)
+stone = Dump @(14, -105)
+
+# lava to metal: the stone goes back into the lava
+pump = FluidPump<fluid=lava> @(18, -101, rot 1)
+copper = Foundry<recipe=molten-copper-from-lava> @(4, -104)
+iron = Foundry<recipe=molten-iron-from-lava> @(4, -93, rot 2)
+
+# tungsten
+carbon1 = ChemPlant<recipe=carbon> @(-14, -66)
+carbon2 = ChemPlant<recipe=carbon> @(-8, -66)
+carbide1 = Wet<recipe=tungsten-carbide> @(-14, -75)
+carbide2 = Wet<recipe=tungsten-carbide> @(-8, -75)
+plate1 = Foundry<recipe=tungsten-plate> @(-14, -86)
+plate2 = Foundry<recipe=tungsten-plate> @(-5, -86)
+packs = Foundry<recipe=metallurgic-science-pack> @(1, -75)
+
+# what is made here a few at a time: robots bring the parts
+drills = Foundry<recipe=big-mining-drill> @(14, -75)
+founder = Wet<recipe=foundry> @(22, -66)
+lube = Wet<recipe=empty-lubricant-barrel> @(22, -72)
+
+# power: acid and calcite make steam
+steam = ChemPlant<recipe=acid-neutralisation> @(16, -56)
+t1 = SteamTurbine @(14, -48)
+t2 = SteamTurbine @(18, -48)
+t3 = SteamTurbine @(22, -48)
+t4 = SteamTurbine @(26, -48)
+t5 = SteamTurbine @(30, -48)
+
+port ore: in tungsten-ore @(-26, -90, w) rate=5/s
+port coal: in coal @(-22, -20, s) rate=3/s
+port calcite: in calcite @(34, -56, e) rate=1/s
+port acid: in sulfuric-acid @(34, -60, e) rate=80/s
+
+net lava: pump.out -> copper.in1, iron.in1
+net stone: copper.take, iron.take -> stone.i
+net calcite: calcite -> copper.feed, iron.feed, steam.feed
+net acid: acid -> carbon1.in1, carbon2.in1, carbide1.wet, carbide2.wet, steam.in1
+net coal: coal -> carbon1.feed, carbon2.feed
+net carbon: carbon1.take, carbon2.take -> carbide1.feed, carbide2.feed
+net ore: ore -> carbide1.feed, carbide2.feed, plate1.feed, plate2.feed
+net carbide: carbide1.take, carbide2.take -> packs.feed
+net plate: plate1.take, plate2.take -> packs.feed
+net iron: iron.out1 -> plate1.in1, plate2.in1, drills.in1
+net copper: copper.out1 -> packs.in1
+net steam: steam.out1 -> t1.steam, t2.steam, t3.steam, t4.steam, t5.steam

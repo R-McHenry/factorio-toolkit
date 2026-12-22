@@ -1,0 +1,25 @@
+# The planets' machines, one module each, as the library's machines.fk has the earlier ones: ports on the machine's
+# cells for items, at the game's fluid boxes for fluids.
+
+# 5x5: fluids in at the south edge, out at the north.
+module Foundry<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+}
+
+# An offshore pump on any liquid (rot 1: the liquid is east, its pipe leaves west).
+module FluidPump<entity = offshore-pump, fluid> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port out: out $fluid @m.fluid1
+}
+
+# What is over goes into the lava east of it.
+module Dump box (-2, 0) (0, 0) {
+  l = Literal<file="ents/dump.ent"> @(0, 0)
+  port i: in stone @(-2, 0, w)
+}

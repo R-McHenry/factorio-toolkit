@@ -103,6 +103,8 @@ w 0 copper +power/p12 strip/p/6
 w 0 copper +power/p12 strip/p/7
 w 0 copper +power/p13 strip/p/8
 w 0 copper +power/p14 +stands/p76_158
+w 0 copper +stands/p41_155 +stands/p42_162
+w 0 copper +stands/p41_155 +stands/p47_152
 w 0 copper +stands/p47_152 +stands/p51_154
 w 0 copper +stands/p50_158 +stands/p51_154
 w 0 copper +stands/p50_158 +stands/p53_158
@@ -152,6 +154,8 @@ e +power/p11 small-electric-pole 78,174 power=0
 e +power/p12 small-electric-pole 93,194 power=0
 e +power/p13 small-electric-pole 98,206 power=0
 e +power/p14 small-electric-pole 76,163 power=0
+e +stands/p41_155 small-electric-pole 41,155
+e +stands/p42_162 small-electric-pole 42,162
 e +stands/p47_152 small-electric-pole 47,152
 e +stands/p50_158 small-electric-pole 50,158
 e +stands/p51_154 small-electric-pole 51,154

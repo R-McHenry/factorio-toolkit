@@ -1,0 +1,5 @@
+# What every planet starts from: the landing pad, a roboport, the maker of the silo and the silo it makes. Everything
+# comes down on the pad; robots carry what the silo's parts and its load need, a few hundred items a rocket.
+module Landfall box (-4, -5) (22, 8) {
+  l = Literal<file="ents/landfall.ent"> @(0, 0)
+}
