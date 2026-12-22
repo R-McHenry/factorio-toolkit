@@ -203,7 +203,8 @@ Rails are left out.
   than one lane carries takes as many lanes, and belts, as its flow needs: the width is its
   total over what one belt of the tier it is placed at (P2) carries, rounded up. The drivers
   gathered onto one belt fill its two lanes evenly, each lane counted at what a lane of that
-  tier carries.
+  tier carries. A net that ends on one lane of several belts splits while it is on both lanes,
+  and each branch goes onto its one lane after the split.
 - **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
   `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
   consumer; a net of more than one belt under it has its belts joined by a balancer, tried from
@@ -386,8 +387,11 @@ Rails are left out.
   net's items that go no further (what a line's consumers left over), the router stops that lane
   where the net starts, by a piece that passes one lane (F1), so those items stay where their
   own net ends. That piece is never placed where the game would link it with another underground
-  end (F1). A net on one lane may end at several belt ends, each shared with a different net
-  on the other lane; each still meets its own asks there.
+  end (F1). A net may end at several belt ends, each shared with another net on the other lane,
+  the same net at each or a different one; each still meets its own asks there. The lane is
+  each end's own (G14): an ore net may end on the left lane of one furnace belt and on the
+  right lane of the next. Two nets share a belt only from where one lane carries all that the
+  rider's ends past it ask.
 - **H2.** A rider records its host. When the router places a host's route again, a rider whose
   pieces stood on the host's keeps them where the judge, reading the new layout, still finds
   them meeting its asks, and is placed again only where they do not. The judge reads only the

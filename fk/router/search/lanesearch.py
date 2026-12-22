@@ -665,6 +665,13 @@ class LaneJob:
     #: be, in the order they are tried (``route._link_hands``: the net's allowed kinds, the one
     #: that carries the link's flow first); a pair not listed takes ``hands``
     link_hands = {}
+    #: {belt end tile: items/s} what each belt end asks, where the design works it out
+    #: (``NetJob.goal_flow``): a leg starts where the lanes above it carry the ends below
+    #: (``_lane_room``)
+    end_flow = {}
+    #: the net pays ``LATE`` for every tile it runs on one lane, so it is put onto one lane near
+    #: the end that asks it (``_route_net``: a tree that went onto one lane too early)
+    late = False
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
@@ -748,6 +755,7 @@ class LaneJob:
         new.ug_side = self.ug_side
         new.any_ids = self.any_ids
         new.link_hands = self.link_hands
+        new.end_flow, new.late = self.end_flow, self.late
         return new
 
     def rungs(self, key=None):
@@ -2178,10 +2186,11 @@ def _down_bad(hosts, me, goals, met):
 def _host_entries(hosts, me, goals, met, taken):
     """Entries into the hosts: {(tile, src heading): (hn, ex, via, ug, (L, R), down_ok bits,
     kind 1)} for every side of every host tile a belt may enter (an unfed empty belt turns; a
-    curve is never entered: a second feed would turn it into a side-load and move the host's
-    own items)."""
+    curve is entered only where a second feed, which makes the host's own a side-load, leaves
+    the host's items on the lane they are on)."""
     out = {}
     bad = _down_bad(hosts, me, goals, met)
+    stops = _shared_ends(goals)
     for t, host in hosts.items():
         if t in taken or host.kind == "splitter":
             continue
@@ -2190,21 +2199,26 @@ def _host_entries(hosts, me, goals, met, taken):
             # a curve is not entered: a second feed would make it a side-load and move the
             # host's own items. At a chain's end of the job's own nets that is the point
             # (``LaneTree.meet_end``): the entry from the other flank puts the host's items on
-            # its lane alone (the table), and nothing downstream changes.
-            if host.next or host.kind != "belt" or len(host.feeds) != 1 \
-                    or not all(v == EMPTY or 0 < v < FOREIGN for v in host.lanes):
+            # its lane alone (the table), and nothing downstream changes. A shared end
+            # (F1, H1) is one too: the other net turned onto it with its items on its own lane,
+            # and this net joins from the other flank or from behind, a T junction
+            # TEST: F1 H1 tests/test_router_end_lanes.py (four tiles apart in a small box)
+            shared = t in stops
+            if host.kind != "belt" or len(host.feeds) != 1 or not shared and (
+                    host.next or not all(v == EMPTY or 0 < v < FOREIGN for v in host.lanes)):
                 continue
             fh, fl = host.feeds[0]
             for src in range(4):
-                if src in (fh, host.heading, (host.heading + 2) % 4):
+                if src in (fh, (host.heading + 2) % 4) or src == host.heading and not shared:
                     continue
                 via = host.via_of(src, [src])
-                if via != "side":
+                if via != "side" and not (shared and via == "straight"):
                     continue
                 out_, lost = phys.fed("belt", host.heading * 4, [(fh * 4, _lane_sets(fl)),
                                                                (src * 4, _lane_sets((EMPTY, EMPTY)))])
                 content = _ids({ln: frozenset(v) for ln, v in out_.items()})
-                if lost or content is None:
+                if lost or content is None or shared and any(
+                        c != EMPTY and c != was for c, was in zip(content, host.lanes)):
                     continue
                 ok = sum(1 << ln for ln in (0, 1)
                          if _down_ok(hosts, t, ln, me, goals, met, content))
@@ -2576,6 +2590,11 @@ def _leg_py(sp, starts, targets, limit):
     refused_at = None
     jumps = range(2, int(k["max_ug"]) + 1)
     ug_open = bool(k.get("ug_open"))         # 4.0.17 route --cost: tunnels over open ground too
+    late = k["belt"] * LATE if getattr(sp, "late", False) else 0.0
+
+    def thin(L, R, tiles=1):
+        """What ``tiles`` tiles with the net on one lane pay (``LaneJob.late``)."""
+        return late * tiles if late and (L == me) != (R == me) else 0.0
     # 5.2.1: a long hand's hop over open ground too, where it is cheaper than the belts
     hop_open = sp.hop is not None and carry_open(k, 2)
     while heap:
@@ -2641,7 +2660,7 @@ def _leg_py(sp, starts, targets, limit):
                 if lanes is None:
                     continue
                 _push(heap, g, parent, (nt[0], nt[1], hn, nex, lanes[0], lanes[1]), st, RIDE,
-                      gs + k["ride"], hh)
+                      gs + k["ride"] + thin(*lanes), hh)
             continue
         if riding:
             if L not in (EMPTY, me) or R not in (EMPTY, me):
@@ -2675,7 +2694,7 @@ def _leg_py(sp, starts, targets, limit):
                 # net's items on
                 if lanes is not None and all(ok >> b & 1 for b in
                                              _received(sp.moves, via, nd, hn, ug, (L, R), me)):
-                    cost = gs + (0.0 if kind == 0 else k["ride"])
+                    cost = gs + (0.0 if kind == 0 else k["ride"]) + thin(*lanes)
                     _push(heap, g, parent, (nx, ny, hn, nex, lanes[0], lanes[1]), st,
                           ATTACH if kind == 0 else ENTER, cost, hh)
             elif not blocked(n) and fronts.get(n, (x, y)) == (x, y):
@@ -2683,6 +2702,8 @@ def _leg_py(sp, starts, targets, limit):
                 cost = gs + step
                 if soft:
                     cost += soft.get(n, 0.0)
+                if late:
+                    cost += thin(L, R)
                 _push(heap, g, parent, (nx, ny, nd, 0, L, R), st, STEP, cost, hh)
                 # a stub: the next belt across, with an empty belt behind it, so this one
                 # side-loads it (both lanes onto the near lane)
@@ -2751,6 +2772,8 @@ def _leg_py(sp, starts, targets, limit):
                         ss = sspans[d % 2]
                         for q in sorted(span):
                             cost += ss.get(q, 0.0)
+                    if late:
+                        cost += thin(L, R, j)
                     _push(heap, g, parent, (tx, ty, d, 1, L, R), st, JUMP, cost, hh)
         # 5.2.1: a long hand's hop (``HOP``): the belt here ends, its front stays empty, and a
         # long hand two tiles on carries the net over what lies between onto a new belt
@@ -3060,7 +3083,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
 
 def _leg(sp, starts, targets, limit=60000):
     mode = os.environ.get("FK_NATIVE", "1")
-    if native_on() and not sp.ug_side:
+    if native_on() and not sp.ug_side and not getattr(sp, "late", False):
         try:
             got = _leg_native(sp, starts, targets, limit)
         except (TypeError, OverflowError):
@@ -3394,6 +3417,71 @@ def _carry_room(tree, job, skip=None):
     return room
 
 
+def _end_need(job, i):
+    """What belt end ``i`` asks, items/s; 0.0 where it is not worked out, or for a machine."""
+    g = job.goals[i]
+    return job.end_flow.get(g.tile, 0.0) if isinstance(g, Fixed) else 0.0
+
+
+def _downstream(tree):
+    """The tree's states, each before every state its items flow on to (a side-loaded belt comes
+    after the stub behind it and after the belt that side-loads it)."""
+    out, seen = [], set()
+    for root in tree.roots:
+        stack = [(root, False)]
+        while stack:
+            s, done = stack.pop()
+            if done:
+                out.append(s)
+            elif s not in seen:
+                seen.add(s)
+                stack.append((s, True))
+                mv = tree.succ.get(s)
+                stack += [(c, False) for c in (_children(mv) if mv else ()) if c not in seen]
+    return out[::-1]
+
+
+def _lane_loads(tree, job):
+    """[(own state, items/s the belt ends below it ask, items/s its lanes carry)], each before
+    what it flows on to; [] for a net of one belt end, or one whose ends ask nothing known. A
+    state holds the net on one lane or on both, ``job.cap`` each (a stub's empty belt carries
+    nothing on to what it stands behind: INF)."""
+    if not job.cap or sum(1 for r in job.end_flow.values() if r > 0) < 2:
+        return []
+    at = {}
+    for s, i in list(tree.sink_at.items()) + [(s, i) for i, s in tree.also.items()]:
+        at[s] = at.get(s, 0.0) + _end_need(job, i)
+    below, out = {}, []
+    for s in reversed(_downstream(tree)):
+        mv = tree.succ.get(s)
+        below[s] = at.get(s, 0.0) + sum(below.get(c, 0.0) for c in (_children(mv) if mv else ()))
+        lanes = sum(1 for n in tree.lanes.get(s, ()) if n == tree.me)
+        out.append((s, below[s], lanes * job.cap if lanes else INF))
+    return out[::-1]
+
+
+def _lane_room(tree, job):
+    """{own state: items/s} what the net's lanes at each state and above it still carry (N2,
+    F1): what they hold less what the belt ends below ask (``_lane_loads``); a state has the
+    least room of all above it. An ore belt of 15/s that a side-load has put onto one lane has
+    none left for a second furnace belt: the branch to it is cut in above the side-load, where
+    both lanes are full."""
+    # TEST: N2 F1 tests/test_router_end_lanes.py (both belts take the ore on the same lane)
+    room = {}
+    for s, below, holds in _lane_loads(tree, job):
+        room[s] = min(room.get(s, INF), holds - below)
+        mv = tree.succ.get(s)
+        for c in (_children(mv) if mv else ()):
+            room[c] = min(room.get(c, INF), room[s])
+    return room
+
+
+def lane_lack(tree, job):
+    """The most any lane of the tree is asked above what it carries, items/s (0.0: none)."""
+    lack = max([below - holds for _s, below, holds in _lane_loads(tree, job)] or [0.0])
+    return lack if lack > 1e-6 else 0.0
+
+
 def _leg_room(sp, starts, hows, targets, limit, job):
     """``_leg_clear`` with the carry hop's room asked per target (review, sink-driver 2). A
     start below a hop, and a hop's own start, has room for so many items/s (``sp.room``, from
@@ -3403,22 +3491,38 @@ def _leg_room(sp, starts, hows, targets, limit, job):
     the first of equals. Asked once with the least need of the targets, as it was, one small
     machine anywhere in the net opened the hop for every leg, and a belt end that takes the
     net's whole flow was fed through one hand with nothing said. No hop in the tree and none
-    offered: one search, as before."""
+    offered: one search, as before.
+
+    The lanes' room (``_lane_room``) is asked the same way, of the belt ends. Where no start has
+    it the leg goes from any (the net is placed, and the judge says what it is short of)."""
     try:
+        sp.late = job.late
+        over = _lane_room(sp.tree, job)
+        sp.lane_room = {how: over[how[1]] for how in hows.values()
+                        if len(how) > 1 and how[1] in over}
+        if sp.lane_room:
+            got = _leg_room_(sp, starts, hows, targets, limit, job)
+            if got is not None:
+                return got
+            sp.lane_room = {}
         return _leg_room_(sp, starts, hows, targets, limit, job)
     finally:
         sp.hop = None
 
 
 def _leg_room_(sp, starts, hows, targets, limit, job):
-    room = getattr(sp, "room", None)
-    if not room:
+    room, lane_room = getattr(sp, "room", None) or {}, sp.lane_room
+
+    def fits(i, how):
+        return _goal_need(job, i) <= room.get(how, INF) + 1e-9 \
+            and _end_need(job, i) <= lane_room.get(how, INF) + 1e-6
+    if not room and not lane_room:
         sp.hop = _hop_for(sp, job, targets)
         return _leg_clear(sp, starts, hows, targets, limit)
     groups = {}
     for st, g0 in starts:
-        r = room.get(hows.get(st), INF)
-        ok = tuple(i for i in targets if _goal_need(job, i) <= r + 1e-9)
+        how = hows.get(st)
+        ok = tuple(i for i in targets if fits(i, how))
         if ok:
             groups.setdefault(ok, []).append((st, g0))
     if len(groups) > 1:
@@ -3432,7 +3536,7 @@ def _leg_room_(sp, starts, hows, targets, limit, job):
         got = _leg_clear(sp, some, hows, union, limit)
         if got is None:
             return None
-        if got[1] < 0 or _goal_need(job, got[1]) <= room.get(hows.get(got[0][0][0]), INF) + 1e-9:
+        if got[1] < 0 or fits(got[1], hows.get(got[0][0][0])):
             return got
     best = None
     for ok, some in groups.items():
@@ -4302,6 +4406,9 @@ def _unstick(tree, order, left, job, hosts, met, tapped, table, limit, no_stub):
         _NO_CARRY[0] -= 1
 
 
+#: what a tile with the net on one lane pays above its own, in belts (``LaneJob.late``): a
+#: side-load and the two turns it takes are worth six tiles of it
+LATE = 0.5
 #: 5.2.1: the problems of a net whose goals a search left unreached: searched again without
 #: the hands as carriers (``route``)
 _UNREACHED = ("cannot reach", "nowhere to start from", "no way out", "cannot join")
@@ -4358,6 +4465,8 @@ def _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub):
                     continue               # fewer hands there: not a cheaper way of the same
             if new is None or new.cost() >= tree.cost() - 1e-9:
                 continue
+            if lane_lack(new, job) > lane_lack(tree, job) + 1e-6:
+                continue                   # cheaper on a lane that does not carry its ends
             if not job.rates and _starves(tree, new, job):
                 continue                   # (the finish, W10) cheaper by a splitter that
                 #                            halves what a machine's hands had: not the same
@@ -5307,6 +5416,17 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     log1 = []
     tree, problems = _route_tree(grid, job, me, hosts, met, costs, limit, log1, table, blocked,
                                  tapped, no_stub, later, extend, ranked=ranked)
+    if not problems and not job.late and lane_lack(tree, job):
+        # N2, F1: a lane of the tree is asked more than it carries: the net went onto one lane
+        # above where it branches. Once more with the tiles on one lane priced
+        late, log2 = job.with_goals(job.goals), []
+        late.late = True
+        tree2, probs2 = _route_net(grid, late, me, hosts, met, costs, limit, log2, table,
+                                   blocked, tapped, no_stub, later, extend, ranked)
+        if not probs2 and lane_lack(tree2, job) < lane_lack(tree, job) - 1e-6:
+            log.extend(log2 + [f"{job.nets[me - 1]}: onto one lane near its ends (a lane was "
+                               f"asked {lane_lack(tree, job):.2f}/s more than it carries)"])
+            return tree2, probs2
     if problems and tree.ordered:
         log2 = []
         tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,

@@ -5531,3 +5531,29 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - `spine/make_aquilo.py` gives its undergrounds `type` `input` and `output`, the game's own words.
   The judge reads `ug=in` and `ug=out` only, so to it such an underground joins nothing; the
   finding says so.
+
+## Two nets across belts that each carry both (F1, H1, N2)
+
+- A furnace head (ore and coal, each to two belts, a lane each) had no route when the two belts
+  want the ore on opposite lanes, which is what a column and its mirror image give. The net has no
+  one lane there, so each belt end asks its own (`lanes.end_lanes`). `ember/kilnway_head.ent` is
+  such a head placed by hand: 42 pieces, and the router's is 40.
+- With the lanes in one order the two nets were placed as one pair on one belt, which gives the
+  ore 7.5/s of its 15. Two nets that share several belt ends and start apart are a pair only where
+  each fits a lane (`_outgrows`); where they start on one edge they stay a pair, since the belt
+  they start on is what limits them.
+- A side-load early in a tree leaves one lane for every branch after it. The tree is built first
+  at the usual price. Where one of its lanes is asked more than it carries, it is built once more
+  with one-lane tiles at half a tile extra (`lanesearch.LATE`), which moves the side-loads to the
+  ends; the better of the two is kept. That second search runs in Python: the kernel has no such
+  price, and it is needed for few nets.
+- A tree that is still over its lanes is placed and judged short, with the figure, not refused.
+- A shared end that the first net turns onto may be entered from its other flank or from behind,
+  where that leaves the first net's items on the lane they are on (`_host_entries`). Before, the
+  second net was shut out of a low box.
+- 400 random heads (two to four belts, both lane orders, yellow and red, three sides): 71 routed
+  complete before, 390 after, and none of the 71 lost. In the ten left the belts stand three tiles
+  apart (one: six) and the net placed first closes the way for the second.
+- In the game's engine, a 24 furnace head makes 15.0 plates/s of the 15 asked with the lanes
+  mirrored and with them in one order, and 14.97 to 15.0 with its ports in four
+  other places; sixteen furnaces make the 10 asked.

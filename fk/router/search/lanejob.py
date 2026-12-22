@@ -288,6 +288,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
     lj.any_ids = frozenset({me}) if getattr(job, "any", False) else frozenset()
     lj.link_hands = {p: n for p, (_k, n) in links_of.items() if n}
+    lj.end_flow = dict(getattr(job, "goal_flow", None) or {})
     if start_lane:
         lj.ug_side = True            # the search may place the connector that stops that lane
     if not both and standing is None and needs is None and tap_need is None \
