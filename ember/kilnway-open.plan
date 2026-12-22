@@ -2660,7 +2660,9 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   upgrade @-10,14 inserter fast-inserter
 ]
 [
-  when research nuclear-power
+  # Fit the stockpiled steam bank to the starter reactor. All nuclear
+  # parts for the extension are already in storage at the opening.
+  at 98m
   turbines: paste kw_turbinepair.fkp @0,0 ghosts strict
   wire @-24,-7 small-electric-pole @-30,-7 small-electric-pole copper
 ]

@@ -484,6 +484,15 @@ def check_supply(plan):
         block, = [s for s in re.findall(r'^\[\n([\s\S]*?)^\]',plan,re.M) if line in s]
         return [q.strip() for q in block.splitlines() if q.strip() and not q.strip().startswith('#')]
 
+    # A manufacturing unlock must never block equipment already in storage.
+    from kw_window import read
+    supply=read('kw_foundry155')[90*3600]['stock']
+    turbines=track('turbines: paste kw_turbinepair.fkp')
+    assert turbines[:2]==['at 98m','turbines: paste kw_turbinepair.fkp @0,0 ghosts strict']
+    bank=Counter(e.name for e in layout('kw_turbinepair').entities.values())
+    for name in ['steam-turbine','heat-exchanger','heat-pipe']:
+        assert 0<bank[name]<=supply[name],(name,bank[name],supply[name])
+    print('The first reactor extension can use the opening stock of nuclear equipment.')
     restore = plan.index('restore: paste sproutarms.fkp')
     wave = plan.index('firstShift: paste ')
     assert plan.index('turn @19,34 inserter S') < plan.index('carry inserter 7 out @7,-1') < restore
