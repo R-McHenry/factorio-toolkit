@@ -71,7 +71,9 @@ the order yard, lines, works. The yard holds the pad, a roboport, the maker of t
 farm tower with a belt (`trail.py`) and big poles beside it; the works take the lines' ends.
 
 - **Vulcanus** (`make_vulcanus.py`): works at (4,-85) south of a lava lake; tungsten from (-47,-236) in a demolisher's
-  ground, coal (-12,76), calcite (150,82), acid geysers in the east; 35 metallurgic packs a minute.
+  ground, coal (-12,76), calcite (150,82), acid geysers in the east; 35 metallurgic packs a minute. Two worms make their rounds through
+  the ore: a first stand of 30 turrets at (-62,-138) kills one and comes down, a second at (-46,-222) kills the other and stays.
+  The first tungsten is loose rock the spider's robots clear, 192 ore a field; the first carbide goes to the first foundry and drill.
 - **Fulgora** (`make_fulgora.py`): scrap island (-46,-104), yard on the spawn island. Drills drop into recyclers, everything
   rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. A 25k tank
   keeps the night's ice water for the day's boilers.
@@ -83,12 +85,18 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
 - **Aquilo** (`make_aquilo.py`): works on the main island round one heating tower's heat, 5 cryogenic packs, quantum processors and
   railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
+  Robots freeze slow there and nothing works cold, so it goes up from the west corner (`aquilo_west`: pad, port, a heating tower and the rocket
+  fuel for it, carried in pods), then the works, then the lines with a port each, then the cryogenic plants, then the silo.
 
 **Landing.** A planet has three files beside its lines: `PLANET_yard` (what the spider's robots build out of the pods), the works, and `PLANET_silo`
-(the silo and the chests that ask for its parts, last, for they take the yard's steel). What goes along is counted off the files into trips
+(the silo and the chests that ask for its parts, last, for they take the yard's steel). Machines the planet makes itself (foundries, chambers, cryogenic
+plants) are a file of their own, `PLANET_cast`, `PLANET_cells`, pasted when their makers stand; the freight carries what they are made of (`MAKES`). What goes along is counted off the files into trips
 (`make_cargo.py`, `out/cargo_PLANET.lua`): 1 the yard, 2 the works, 3 the lines, 4 the silo, `keep` what the planet goes on needing. The same list
 is written on the ship's hub (each item from the planet that makes it) and on the landing pad. The blocks `# vulcanus {` ... `# vulcanus }` of
 `spine.plan` play on the bench as they stand: `bash lab/landing.sh vulcanus 9h`.
+
+**Modules and beacons.** `mods_RIB.fkp` is the rib's own machines again, with their modules as requests: pasted over the standing rib, it changes nothing
+but the slots (`make_modules.py`). `beacons.fkp` stands in ground the labs and the silo have kept free. Both wait on what the mall has in stock.
 
 **Stores.** What robots carry a few of comes from chests: the kiosk's plates, each rib's hand into a chest (`stores.fk`, bounded by what the network
 holds), the row of small makers by the lubricant main (`wares.fk`). Freight and repairs live off these.
@@ -99,4 +107,5 @@ A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's
 - **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row.
 - **Albatross** (`albatross.fk`): Aquilo and the edge; four rows of cargo bays, 219 slots, their budget in its make script. One ring belt round the whole ship carries three kinds of ammunition and the
   fluids' ice, ore and carbon; two hands fill it with whatever a constant combinator's bill says it is short of. Guns shoot at small and
-  medium, rockets at medium and big, railguns at huge and big, by target list. Power is one reactor, its water ahead of the engines' in the ice.
+  medium, rockets at medium and big, railguns at huge and big, by target list. Ammunition rides the ring's inner lane, the fluids' stuff the outer one.
+  Railguns turn 36 degrees either way, so four stand on the flanks beside the three at the bow. What the ship starts to the edge with is the route's own condition. Power is one reactor, its water ahead of the engines' in the ice.
