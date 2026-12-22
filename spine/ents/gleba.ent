@@ -155,7 +155,7 @@ inserter -62,-285 W
 inserter -62,-286 E
 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
 inserter -55,-285 E
-requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
+spoil: requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
 agricultural-tower -83,-297
 fast-inserter -81,-297 W
 inserter -83,-295 S

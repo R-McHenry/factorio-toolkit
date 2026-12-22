@@ -14,7 +14,7 @@ paste out/plant.fkp @0,0 ghosts
   when made iron-gear-wheel >= 70
   decon 23,0,25,5
   lab: paste out/starter_lab.fkp @0,0 ghosts
-  when made lab >= 1
+  when made lab >= 1 and research automation-science-pack      # the lab made is the tech, a moment later
   decon 23,17,25,22
   paste out/starter_red.fkp @0,0 ghosts
   research automation electric-mining-drill
@@ -342,7 +342,7 @@ paste out/plant.fkp @0,0 ghosts
       coal1v: paste out/vulcan_coal.fkp @0,0 ghosts on vulcanus
       lime1v: paste out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
       acid1v: paste out/vulcan_acid.fkp @0,0 ghosts on vulcanus
-      paste out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
+      paste out/vulcanus_first.fkp @0,0 ghosts on vulcanus      # iron and the drills' maker: the rocks' ore goes no further than two foundries and a drill or three
       ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
       # two more fields of rocks: the first foundry and the first big drill take 70 carbide between them, and the packs' belt fills first
       game --file spider.lua go -33,-133 -42,-212 -72,-226
@@ -359,7 +359,9 @@ paste out/plant.fkp @0,0 ghosts
       at +5s
       when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret uranium-rounds-magazine
-      when built ore1v and built coal1v and built acid1v and built lime1v
+      when built ore1v
+      cast1v: paste out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
+      when built coal1v and built acid1v and built lime1v and built cast1v
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
       game --file out/cargo_vulcanus.lua hub=swallow trip=4
       silo1v: paste out/vulcanus_silo.fkp @0,0 ghosts on vulcanus
@@ -488,8 +490,17 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=martin trip=3
       works1g: paste out/gleba.fkp @0,0 ghosts on gleba
       when built works1g
-      # the two nests north of the works were left till now: their eggs make the chambers, and hatch if nobody takes them
-      cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
+      # all that wakes it up has a clock running: fruit lasts an hour, an egg a quarter of one, a nutrient five minutes. So first a fresh load of
+      # jellynuts, then one round for eggs and yumako, whose trees stand behind the two nests north of the works, then the chambers
+      game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212
+      at +5s
+      when arrived kit-spider
+      game --file lua/pick.lua gleba 28,-208 jellystem most=20
+      at +90s
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
+      at +5s
+      when arrived kit-spider
+      game --file spider.lua trash jellynut
       game --file lua/launchers.lua rocket 75
       at +4m
       game --file spider.lua go -100,-300 -100,-338
@@ -497,15 +508,8 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider
       at +30s
       game --file lua/pick.lua gleba -100,-350 item-on-ground
-      at +1m
-      game --file spider.lua go -100,-300 -90,-290
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash pentapod-egg              # a quarter of an hour, then they hatch
-      game --file lua/launchers.lua rocket 75
-      at +2m
-      # fresh fruit for the belts, the first seeds: one in fifty has one. The yumako's trees stand behind those nests
-      game --file spider.lua go -100,-300 -100,-338 -78,-360
+      at +20s
+      game --file spider.lua go -78,-360
       at +5s
       when arrived kit-spider
       game --file lua/pick.lua gleba -72,-372 yumako-tree
@@ -515,15 +519,13 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider
       game --file lua/pick.lua gleba -96,-390 yumako-tree
       at +40s
-      game --file spider.lua go -100,-338 -100,-300 -60,-275 -20,-262 12,-250 26,-212
+      game --file spider.lua go -100,-338 -100,-300 -90,-290
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba 28,-208 jellystem
-      at +90s
-      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash yumako jellynut
+      game --file spider.lua trash pentapod-egg yumako jellynut
+      first1g: paste out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
+      when built first1g
+      cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
       game --file lua/launchers.lua rocket 75
       at +4m
       game --file spider.lua go -126,-276 -120,-214          # then the nests west and east of the works, a minute or two for each

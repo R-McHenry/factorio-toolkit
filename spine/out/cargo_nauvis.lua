@@ -39,7 +39,10 @@ for item, count in pairs(list) do
   if not (kv.hub and FROM[item] == "aboard") then
     i = i + 1
     local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
-    if kv.hub then f.import_from = FROM[item] or "nauvis" end
+    if kv.hub then      -- left alone, a silo sends an item only when its stock holds a whole rocket of it: the last few of a count never come
+      local whole = math.floor(1e6 / prototypes.item[item].weight)
+      f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2))
+    end
     sec.set_slot(i, f)
   end
 end

@@ -120,3 +120,4 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
   runs, stop, play again: it resumes after the old paste as if it had been the new one (`iron2_lines.fkp`, an hour of game before it showed). Expected: the text it pasted.
 - A roboport or pole that no standing port reaches with power is not told by `--check` nor by the paste ("631 ghosts out of reach" in `alerts` is the first word of
   it): the pole that was to feed the second far port stood six cells beyond the first one's robots. `lab/reach.py` works it out from the plan.
+- A silo loads what a ship asks only when a whole rocket load of the item is in stock (one foundry of five never comes, and the ship waits for ever); the request slot's custom minimum payload (minimum_delivery_count) sends what there is. fk's platform words and docs say nothing of it.

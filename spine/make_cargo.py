@@ -45,10 +45,10 @@ MAKES = {"foundry": {"steel-plate": 50, "electronic-circuit": 30, "refined-concr
          "cryogenic-plant": {"processing-unit": 20, "refined-concrete": 40, "superconductor": 20}}
 # planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
 TRIPS = {
-    "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore", "vulcanus_cast"], {}), (["vulcanus_silo"], SILO)],
+    "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore", "vulcanus_first", "vulcanus_cast"], {}), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], {**ROBOTS, "accumulator": 5}), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], {**LAND, "rocket": 100}), (["gleba_line"], ROBOTS), (["gleba", "gleba_cells"], {"rocket": 200, "rocket-fuel": 40}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
+    "gleba": ([(["gleba_yard"], {**LAND, "rocket": 100}), (["gleba_line"], ROBOTS), (["gleba", "gleba_first", "gleba_cells"], {"rocket": 200, "rocket-fuel": 40}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
     "aquilo": ([(["aquilo_west"], {**LAND, "rocket-fuel": 100}), (["aquilo", "-aquilo_west"], ROBOTS), (["aquilo_lines", "aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 

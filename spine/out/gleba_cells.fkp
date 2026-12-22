@@ -74,12 +74,7 @@ net steam1
 net water
 cover power
 cover stands
-e egg1/m/m biochamber -77,-291 recipe=pentapod-egg fuel=nutrients
 e egg2/m/m biochamber -69,-291 recipe=pentapod-egg fuel=nutrients
 e fiber/m/m biochamber -78,-297 recipe=carbon-fiber fuel=nutrients
-e flux/m/m biochamber -70,-297 recipe=bioflux fuel=nutrients
-e food/m/m biochamber -73,-291 recipe=nutrients-from-bioflux fuel=nutrients
 e fuel/m/m biochamber -62,-297 recipe=rocket-fuel-from-jelly fuel=nutrients
-e jelly/m/m biochamber -66,-297 recipe=jellynut-processing fuel=nutrients
-e mash/m/m biochamber -74,-297 recipe=yumako-processing fuel=nutrients
 e pack/m/m biochamber -63,-291 recipe=agricultural-science-pack fuel=nutrients

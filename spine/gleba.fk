@@ -4,6 +4,7 @@
 # stops at its item's limit, and spoilage and spare seeds leave the loop for a second heating tower.
 import Biochamber, FluidPump, Spark, Tower from "cast.fk"
 import OffshorePump, HeatExchanger, SteamTurbine from "power.fk"
+import Assembler from "machines.fk"
 import Reader, Onto from "sushi.fk"
 
 hands = Literal<file="ents/gleba.ent"> @(0, 0)
@@ -32,11 +33,12 @@ module Spare<makes, stock, over, hand = inserter> box (0, 0) (0, 0) {
   set h: logistic_condition = {first_signal: {type: item, name: $makes}, comparator: "<", constant: $stock}
   port gate: wire h.circuit
 }
-# the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel
+# the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel. The choppers are assemblers, which burn no nutrients: they
+# give seeds and chopped fruit before anything lives here, and the first nutrients of all go to bioflux and to the maker of more
 fiber = Biochamber<recipe=carbon-fiber> @(-78, -297)
-mash = Biochamber<recipe=yumako-processing> @(-74, -297)
+mash = Assembler<entity=assembling-machine-3, recipe=yumako-processing> @(-74, -297)
 flux = Biochamber<recipe=bioflux> @(-70, -297)
-jelly = Biochamber<recipe=jellynut-processing> @(-66, -297)
+jelly = Assembler<entity=assembling-machine-3, recipe=jellynut-processing> @(-66, -297)
 fuel = Biochamber<recipe=rocket-fuel-from-jelly> @(-62, -297)
 
 # inside the loop: eggs, nutrients, eggs, packs

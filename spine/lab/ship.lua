@@ -1,10 +1,10 @@
--- each platform in a line: where, which stop, its magazines, how many of its requests are short
-for _, p in pairs(game.forces.player.platforms) do
-  if p.hub then
-    local o, sh, n = {}, 0, 0
-    for _, i in pairs(p.hub.get_inventory(1).get_contents()) do o[i.name] = i.count end
-    for _, s in pairs(p.hub.get_logistic_sections().sections) do for _, f in pairs(s.filters) do if f.value then n = n + 1 if (o[f.value.name] or 0) < (f.min or 0) then sh = sh + 1 end end end end
-    rcon.print(string.format("%.1f min %s state %d at %s stop %s dist %s speed %.0f mags %d ice %d short %d of %d", game.tick / 3600, p.name, p.state, tostring(p.space_location and p.space_location.name),
-      tostring(p.schedule and p.schedule.current), tostring(p.distance and math.floor(p.distance * 100)), p.speed * 60, o["firearm-magazine"] or 0, o.ice or 0, sh, n))
-  end
-end
+-- game --file lab/ship.lua NAME: where a ship is, how fast, what it holds of its rounds, and how much of it stands
+local p for _, q in pairs(game.forces.player.platforms) do if q.name == ARGS.words[1] then p = q end end
+if not p then rcon.print(string.format("%.3f h: no ship %s", game.tick / 216000, ARGS.words[1])) return end
+local o = {}
+if p.hub then for _, n in pairs{"rocket", "firearm-magazine", "uranium-rounds-magazine", "railgun-ammo", "carbon", "ice", "iron-plate", "explosives", "uranium-fuel-cell", "repair-pack"} do local c = p.hub.get_item_count(n) if c > 0 then o[#o + 1] = n .. " " .. c end end end
+local s, hurt = p.surface, 0
+for _, e in pairs(s.find_entities_filtered{force = "player"}) do if e.health and e.health < e.max_health then hurt = hurt + 1 end end
+local c = p.schedule and p.schedule.records[p.schedule.current]
+rcon.print(string.format("%.3f h: %s at %s for %s, speed %.0f, %.2f way, pieces %d hurt %d ghosts %d tiles %d | %s", game.tick / 216000, p.name, p.space_location and p.space_location.name or "way", c and c.station or "-",
+  (p.speed or 0) * 60, p.distance or 0, #s.find_entities_filtered{force = "player"}, hurt, #s.find_entities_filtered{type = "entity-ghost"}, s.count_tiles_filtered{name = "space-platform-foundation"}, table.concat(o, " ")))
