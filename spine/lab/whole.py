@@ -1,6 +1,6 @@
 """A planet's files in the order the plan pastes them: python lab/whole.py FILE ... After each: are its poles one grid, its roboports one network,
 and can each piece be set by a port that already has its power (walking out from the first file's port)?
-python lab/whole.py nauvis: the same for all that spine.plan pastes there, at once, walking out from the ports by the smelters and the mall."""
+python lab/whole.py PLANET: the same for all that spine.plan pastes there, at once and again by the time of each port, on Nauvis walking out from the ports by the smelters and the mall."""
 import sys, os, subprocess
 if "--one" not in sys.argv:
     for n in range(1, len(sys.argv)):
@@ -8,12 +8,14 @@ if "--one" not in sys.argv:
         subprocess.run([sys.executable, __file__, "--one", *sys.argv[1:n + 1]])
     sys.exit()
 sys.argv.remove("--one")
-HOME = ()
-if sys.argv[1:] == ["nauvis"]:
+HOME, ALL = (), sys.argv[1:] and sys.argv[1] in ("nauvis", "vulcanus", "fulgora", "gleba", "aquilo") and len(sys.argv) == 2
+if ALL:
     import re
-    HOME = ((97, 50), (97, 100), (73, 150), (137, 125), (-60, 5))        # the last beside the plant the game begins with, whose poles are in no file
+    on = "" if sys.argv[1] == "nauvis" else " on " + sys.argv[1]
+    if not on:
+        HOME = ((97, 50), (97, 100), (73, 150), (137, 125), (-60, 5))        # the last beside the plant the game begins with, whose poles are in no file
     text = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "spine.plan"), encoding="utf8").read()
-    sys.argv[1:] = dict.fromkeys(m for l in text.splitlines() for m in re.findall(r"paste out/([\w.]+)\.fkp @0,0 ghosts\s*$", l.split("#")[0]))
+    sys.argv[1:] = dict.fromkeys(m for l in text.splitlines() for m in re.findall(r"paste out/([\w.]+)\.fkp @0,0 ghosts" + on + r"\s*$", l.split("#")[0]))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 REACH = {"big-electric-pole": (2, 32), "medium-electric-pole": (3.5, 9), "small-electric-pole": (2.5, 7.5), "substation": (9, 18)}
@@ -73,9 +75,9 @@ def lit(link, ports):
 near = lambda p, q: p[0] - 55 <= q[0] < p[0] + 55 and p[1] - 55 <= q[1] < p[1] + 55
 first = {p for p in at if any(feeds(p, q) for q in HOME or ports[:1]) or any(max(abs(p[1][0] - q[0]), abs(p[1][1] - q[1])) <= REACH[p[0]][0] for q in SOURCE)}
 ports = list(dict.fromkeys(ports))
-live = lit(link, ports)
-for n, f in enumerate(sys.argv[1:], 1) if HOME else ():         # and with no more than what is pasted by then
-    if any(born[q] == f for q in ports):
+live = lit(link, ports) if ports else set()
+for n, f in enumerate(sys.argv[1:], 1) if ALL else ():         # and with no more than what is pasted by then
+    if ports and any(born[q] == f for q in ports):
         by = set(sys.argv[1:n + 1])
         dark = [q for q in ports if born[q] in by and q not in lit({p: {q for q in l if tied[frozenset((p, q))] in by} for p, l in link.items() if at[p] in by}, [q for q in ports if born[q] in by])]
         print(f"   with {f}: no power yet at {dark}" if dark else "", end="\n" if dark else "")

@@ -176,3 +176,12 @@
   reached any more, and a rib stood dark for want of thirty. A chest that must stay gets a filter for what it is there for.
 - With living things the first thing to run is what multiplies: seeds go back to the ground before anything that rots is asked for.
 - A spider sees its first stand done before it walks on (`when built`, by name), and that stand is chosen from the farthest cell of what must be done there.
+- Power goes before what lives on it, at every scale. A port sets the pole that gives the next port its power, so each of a line's ports is fed from the side of the
+  one before; and a new port is a load: six of them on eleven panels, and for nine hours no robot flew. Walk a district paste by paste and ask at each: is it lit now?
+- A wire is measured from middle to middle. My joining code counted cells, and one wire in nine hundred was 7.9 long where 7.5 is allowed: the game says nothing.
+- The edge of a robot's square is not for building. A tree stands on a quarter of a cell more than its own, just outside, and the belt beside it never comes: keep two
+  cells inside. When one ghost of a thousand holds a plan up, look at what else is ordered out around it.
+- Where one machine makes two things, the one nobody takes stops the other. Aquilo's ice stopped the ammonia, that the fuel, that the heat, and what was warm froze.
+  Give the second product an end of its own that works from the first minute, not one that comes with the next stage.
+- A cold start is a chain with one missing link, and the link is often a handful of something that travels easily: fifty pieces of ice are a gigajoule of steam.
+- A scratch copy swapped into the folder for a test is a trap when anything else reads the folder meanwhile. Test on a copy elsewhere.

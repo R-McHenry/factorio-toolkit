@@ -52,8 +52,8 @@ net r/mate0.2
 net r/mate0.3
 cover power
 cover stands
-w 0 copper +power/b-18_-87 +power/b-26_-91
-w 0 copper +power/b-18_-87 +stands/p-17_-86
+w 0 copper +power/b-19_-87 +power/b-26_-91
+w 0 copper +power/b-19_-87 +stands/p-17_-86
 w 0 copper +power/b-26_-91 +power/b-33_-98
 w 0 copper +power/b-28_-157 +power/b-30_-186
 w 0 copper +power/b-28_-157 +power/b-32_-153
@@ -70,7 +70,7 @@ w 0 copper +power/p1 +power/p6
 w 0 copper +power/p2 +power/p5
 w 0 copper +power/p3 +power/p4
 w 0 copper +power/p6 +power/p7
-e +power/b-18_-87 medium-electric-pole -18,-87
+e +power/b-19_-87 medium-electric-pole -19,-87
 e +power/b-26_-91 big-electric-pole -26,-91
 e +power/b-28_-157 big-electric-pole -28,-157
 e +power/b-29_-102 big-electric-pole -29,-102

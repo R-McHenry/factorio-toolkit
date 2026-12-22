@@ -139,3 +139,8 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - A collector or a turret as `ents/single.ent` in a module with an `@cells` port joins a net by a hand of another module: the best news of the week. It is not in the help.
 - "cannot reach ['g0']" for a consumer that stands *upstream* of the only driver of its item, on a belt that is already placed. Expected: "ice.feed lies upstream of c1".
 - A port called `field` or `rounds` at a placed loop's tile works as its driver; that a loop may be driven at any tile is not in the help either.
+- `fk alerts` lists ghosts out of reach, not trees: a belt's ghost stood on under a tree that was ordered out but stood a quarter cell outside the port's square. Expected:
+  the tree under `out-of-reach`, or the ghost with what blocks it.
+- `write_layout`, `complete` and `fk paste` take a copper wire longer than its poles allow (big to small, 7.9 of 7.5) without a word, and the game drops it. Expected: a finding at
+  the compile, or a line in the paste's table.
+- `when built NAME` that waits for long says nothing on the play's log or in `sim status`; what holds it (one ghost, its cell) is known to the play. Expected: a line after ten minutes.
