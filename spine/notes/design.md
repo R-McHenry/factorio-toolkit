@@ -84,10 +84,12 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
 - **Gleba** (`make_gleba.py`): works at (-68,-291), 30 agricultural packs a minute. Yumako from made soil beside the works,
   jellynut from its own soil at (-10,-240), one lane each on one belt that ends at a heating tower. One loop carries
   nutrients, bioflux, eggs, seeds; spoilage and spare seeds leave it for a second heating tower. Yumako is never burnt: only
-  chopped fruit gives seeds back. The choppers are assemblers, which eat no nutrients. The start runs against three clocks (fruit an hour, an egg a
-  quarter of one, a nutrient five minutes), so the plan does it in this order: jellynuts early, to lie till they are spoilage; the works without
-  their chambers; fresh jellynuts, then eggs and yumako in one round of the spider; and only then `gleba_first`, the bioflux maker, the
-  nutrient maker, one breeder of eggs and the chest that sends spoilage to nutrients. The other chambers (`gleba_cells`) live on those.
+  chopped fruit gives seeds back, so the towers burn nothing but spoilage and wood. Every hand that faces a chamber or a chopper is told what
+  it eats. The start runs against three clocks (fruit an hour, an egg a quarter of one, a nutrient five minutes): nuts early, to lie till they are
+  spoilage, whose first ten nutrients unlock the chamber; then fresh nuts, eggs and yumako in two rounds of the spider, and `gleba_first` (bioflux,
+  nutrients, one breeder of eggs, spoilage); two of its chambers become choppers with modules (`gleba_chop`), for half as many seeds again; a
+  second round to a nest and a grove for the first field, whose soil the plan lays (`out/gleba_soil.lua`); and `gleba_cells` (packs, fibre, more
+  eggs) only when the fields bear.
 - **Aquilo** (`make_aquilo.py`): works on the main island round one heating tower's heat, 5 cryogenic packs, quantum processors and
   railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
@@ -100,7 +102,11 @@ plants) are a file of their own, `PLANET_cast`, `PLANET_cells`, pasted when thei
 (`make_cargo.py`, `out/cargo_PLANET.lua`): 1 the yard, 2 the works, 3 the lines, 4 the silo, `keep` what the planet goes on needing. The same list
 is written on the ship's hub (each item from the planet that makes it, with a minimum payload, or the silo waits till its stock holds a whole
 rocket of the item) and on the landing pad. The blocks `# vulcanus {` ... `# vulcanus }` of
-`spine.plan` play on the bench as they stand: `bash lab/landing.sh vulcanus 9h`.
+`spine.plan` play on the bench as they stand: `bash lab/landing.sh vulcanus 9h`. The spider rides by three beats at the plan's end (launch, drop, deploy,
+each said again till it takes), which stop when a planet's radar (`marks.fk`) stands beside Nauvis's silo. A silo's maker comes out once the silo stands.
+
+**Defence.** The spider clears every nest near enough to matter, trunk full, home between two sides, then goes round once an hour while it is on
+Nauvis. The mines go up a side at a time, as ports reach it: `guard_west`, `guard_north`, `guard_east`, `guard_copper`, `guard_south`, `guard` (the lake).
 
 **Modules and beacons.** `mods_RIB.fkp` is the rib's own machines again, with their modules as requests: pasted over the standing rib, it changes nothing
 but the slots (`make_modules.py`). `beacons.fkp` stands in ground the labs and the silo have kept free. Both wait on what the mall has in stock.

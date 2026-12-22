@@ -154,3 +154,8 @@
   oil rib was on nobody's list, and its twenty biters ate a thousand pieces in a quarter of an hour.
 - A field where every tree gives one seed back on the average never grows, and dies of bad luck. Productivity goes into the choppers first.
 - A ship's hold is a budget: what the timetable asks for in ammunition takes slots from the freight. Ask for what the next legs eat, not for a full rack.
+- A side without mines is the side they come in by. A ring that waits to be whole is no ring for two hours; a file a side, each when its ports stand.
+- Two things that wait on each other look like two things that are merely slow. When a count stands still (36 robots for an hour), follow its
+  ingredients down to the first machine that has never finished anything: batteries, whose rib waited for copper, which waited for robots.
+- Before something that rots is fetched, ask what must be known, stand and be powered to use it, and wait for all of that by name.
+- Robots of a port or a spider reach a square; count the farthest cell of what is pasted before choosing where it stands.
