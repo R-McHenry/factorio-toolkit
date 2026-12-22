@@ -284,6 +284,9 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36
   extraRed: paste kw_chip12_red.fkp @0,0 ghosts strict
+  oreService: paste kw_ore_service.fkp @0,0 ghosts strict
+  chipAcid: paste kw_chip12_acid.fkp @0,0 ghosts strict
+  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
 ]
 # Boiler field
 [
@@ -300,7 +303,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Chemical science and labs
 [
-  when done plantOil and done westResearch and done plantCampus and done redWorks and ghosts assembling-machine-2 <= 32
+  when done plantOil and done westResearch and done plantCampus and done redWorks
   blueBay: paste kw_bay_science.fkp @0,0 ghosts strict
   labLine: paste kw_supply_labline.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
@@ -377,15 +380,14 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Uranium supply
 [
-  when done plantOil and research uranium-mining
+  when done plantOil and done plantCampus and done oreService and research uranium-mining
   plantNuclear: paste kw_district_nuclear.fkp @0,0 ghosts strict
 ]
 # Processing units
 [
-  when done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40
-  plantAdvanced: paste kw_supply_advanced.fkp @0,0 ghosts strict
-  processors: paste kw_processors.fkp @0,0 ghosts strict
-  wire @272,66 small-electric-pole @272,70 small-electric-pole copper
+  when done launchSpine and done oreService and research processing-unit
+  plantAdvanced: paste kw_supply_processing.fkp @0,0 ghosts strict
+  processors: paste kw_chip_assembly.fkp @0,0 ghosts strict
 ]
 # Mall feeders
 [
@@ -639,11 +641,11 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @49,-198 small-electric-pole @49,-204 small-electric-pole copper
 ]
 [
-  when done processors and done plantMall
+  when done oreService and done plantMall
   wire @273,102 small-electric-pole @276,96 small-electric-pole copper
 ]
 [
-  when done processors and done propellant
+  when done oreService and done propellant
   wire @276,96 small-electric-pole @281,95 small-electric-pole copper
 ]
 [
@@ -669,10 +671,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done redWorks and done extraRed
   wire @243,29 small-electric-pole @248,28 small-electric-pole copper
-]
-[
-  when done extraRed and done plantAdvanced
-  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
 ]
 [
   when done plantWorks and done labLine
@@ -770,7 +768,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done plantNuclear and research uranium-mining
   uranium: paste kw_leach_mine.fkp @0,0 ghosts strict
-  when done plantAdvanced
+  when done oreService
   oreBridge: paste kw_orebridge.fkp @0,0 ghosts strict
   wire @272,59 small-electric-pole @279,59 small-electric-pole copper
   wire @377,59 small-electric-pole @378,65 small-electric-pole copper
@@ -998,31 +996,31 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
 ]
 [
   when research military
-  research logistic-robotics
-]
-[
-  when research military-2
-  research circuit-network
-]
-[
-  when research stone-wall
-  research worker-robots-storage-1 worker-robots-speed-2
-]
-[
-  when research military-science-pack
   research concrete
 ]
 [
-  when research explosives
+  when research military-2
   research uranium-mining
 ]
 [
+  when research stone-wall
+  research logistic-robotics
+]
+[
+  when research military-science-pack
+  research worker-robots-speed-2
+]
+[
+  when research explosives
+  research logistics-2
+]
+[
   when research land-mine
-  research processing-unit advanced-material-processing-2
+  research processing-unit railway
 ]
 [
   when research processing-unit
-  research modules speed-module productivity-module low-density-structure logistics-2
+  research modules speed-module productivity-module circuit-network advanced-material-processing-2
 ]
 [
   # Copper, cable and port steel start with the workshops. Refill from the
@@ -1067,7 +1065,7 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
 ]
 [
   when research advanced-material-processing-2
-  research railway bulk-inserter
+  research low-density-structure bulk-inserter
 ]
 
 # Cover the north approach while mine research is in progress.
@@ -4743,7 +4741,7 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
 # The robots only have to carry finished science packs to the starter labs.
 [
   when done shop and done westRoad and done westMix and done westDig
-  when stands roboport >= 11 and ghosts transport-belt <= 900 and ghosts assembling-machine-1 <= 16
+  # The western mill has independent furnaces, ore and robot coverage.
   westResearch: paste kw_westresearch.fkp @0,0 ghosts strict
   wire @-126,49 small-electric-pole @-127,47 small-electric-pole copper
   wire @-120,49 small-electric-pole @-121,44 small-electric-pole copper

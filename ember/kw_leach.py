@@ -34,14 +34,14 @@ def build():
   path = Literal<file="kw_leach_line.ent"> @(0,0)
   port input: in sulfuric-acid @(0,0,w)
   port manifold: out sulfuric-acid @(143,32,s)
+  net acid: input -> manifold
 }
 line = EastAcid @(274,69)
 ''')
     p = Parts()
-    for x in range(5,18,3):
-        for y in (36,44):
-            p.put('electric-mining-drill', x, y, 'S')
-            p.put('electric-mining-drill', x, y+4, 'N')
+    drills=[(x,y) for x in range(5,18,3) for y in (36,40,44,48)]
+    for x,y in drills:
+        p.put('electric-mining-drill',x,y,'S' if y%8==4 else 'N')
     for y in (38,46):
         p.row(5,23,y)
     # Belts leave at x=441 to meet the existing centrifuges.
@@ -51,8 +51,11 @@ line = EastAcid @(274,69)
             p.put('pipe', x, y)
     p.save(MINE, '''module UraniumBank box (0,0) (24,49) {
   field = Literal<file="kw_leach_mine.ent"> @(0,0)
-  port acid: in sulfuric-acid @(0,36,n)
+  port acid: in sulfuric-acid @cells (0,36)
   port ore: out uranium-ore @(24,0,n)
+''' + '\n'.join(f'  port drill{i}: out uranium-ore @cells ({x},{y})'
+                 for i,(x,y) in enumerate(drills)) + '\n  net extraction: ' + ', '.join(
+                 f'drill{i}' for i in range(len(drills))) + ''' -> ore
 }
 mine = UraniumBank @(417,66)
 ''')

@@ -26,7 +26,7 @@ ZONES={
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
     'campus': 'school packSteel batteryLine airframes packRelay facultyFeed facultyPort pairedPacks faculty',
     'brick': 'fireBrick firePress stoneLine',
-    'advanced': 'structures violetSupply violet goldSupply gold chipAcid chips processors propellant extraRed extraBlue alloyCopper alloyRoutes alloy productivityBank',
+    'advanced': 'structures violetSupply violet goldSupply gold oreService chipAcid chips processors propellant extraRed extraBlue alloyCopper alloyRoutes alloy productivityBank',
     'nuclear': 'eastClaim uranium uraniumAcid',
     'heavy': 'frontGate frontMill frontFuel frontGap frontPit frontTip eastMillOne eastMillTwo basinFuel basinNorth basinSouth highIronReach highIronTrunks cokePit ferrousPort ferrousGrid ferrousNorth ferrousCentre ferrousSouth castHead castWest metalway',
     'flight': 'dockBins dockWire dockOre dockPaving dockRamp dockHoses launchPads rocketFeed portBoards',
@@ -104,6 +104,7 @@ def compile_zones(save=False):
         # Keep the older compiled districts usable while an earlier field runs.
         changed=EXTRACT.intersection(part.split())
         name=('kw_supply_' if changed else 'kw_district_')+zone.lower()
+        if zone=='advanced':name='kw_supply_processing'
         insts={t:InstRec(t,'module',stamps[t][1],stamps[t][2],0) for t in part.split() if t not in INDIVIDUAL}
         out=Layout(name,Node(name),insts=insts)
         for t in part.split():
@@ -229,9 +230,9 @@ LATER = [
     ('Circuit banks', 'done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100',
      'bayPower westBoards eastBoards resinEast redWorks launchSpine'),
     ('Red circuit expansion', 'done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36',
-     'extraRed'),
+     'extraRed oreService chipAcid'),
     ('Boiler field', 'done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160', 'steamWater boilerFuel steamOne steamTwo'),
-    ('Chemical science and labs', 'done plantOil and done westResearch and done plantCampus and done redWorks and ghosts assembling-machine-2 <= 32',
+    ('Chemical science and labs', 'done plantOil and done westResearch and done plantCampus and done redWorks',
      'blueBay labLine'),
     ('Brick and stone works', 'done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700',
      'plantBrick plantStone masonPost5'),
@@ -245,8 +246,8 @@ LATER = [
      'highIronTrunks castHead castWest'),
     ('Extended laboratory', 'done blueBay and done plantCampus and flow chemical-science-pack >= 12/min and ghosts transport-belt <= 600',
      'facultyFeed facultyPort pairedPacks faculty'),
-    ('Uranium supply', 'done plantOil and research uranium-mining', 'plantNuclear'),
-    ('Processing units', 'done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40', 'plantAdvanced processors'),
+    ('Uranium supply', 'done plantOil and done plantCampus and done oreService and research uranium-mining', 'plantNuclear'),
+    ('Processing units', 'done launchSpine and done oreService and research processing-unit', 'plantAdvanced processors'),
     ('Mall feeders', 'done launchSpine and research railway and research advanced-material-processing and ghosts transport-belt <= 600 and ghosts underground-belt <= 120',
      'plateFeeds plantMall midFluidHandling'),
     ('Modules', 'done plantAdvanced and research productivity-module', 'productivityBank violetSupply'),
@@ -482,6 +483,8 @@ def check_releases(compiled):
         assert ready[tag] <= starting | {'advanced-material-processing'},tag
     assert late['bayPower']==late['redWorks'] and 'blueBay' not in late['bayPower']
     assert late['goldSupply']==late['plantCampus']
+    assert late['oreService']==late['chipAcid']==late['extraRed']
+    assert 'done oreService' in late['plantNuclear'] and 'processing-unit' not in late['plantNuclear']
     assert all('done '+tag in late['blueBay'] for tag in ('plantCampus','redWorks'))
     assert 'research processing-unit' in late['processors'] and 'research utility-science-pack' in late['gold']
     assert len(packs['plantHeavy'].entities)==22
@@ -534,7 +537,7 @@ def check_backbone(compiled):
         assert gap((127,18),(x,-35))<55
     poles=positions(bridge,'small-electric-pole')
     assert poles=={(x,59) for x in range(279,378,7)}
-    assert len(bridge.wires)==14 and (272,59) in positions(packs['plantAdvanced'],'small-electric-pole')
+    assert len(bridge.wires)==14 and (272,59) in positions(layout(stamps['oreService'][0]),'small-electric-pole')
     assert (378,65) in positions(packs['plantNuclear'],'small-electric-pole')
     print('The acid feeds and all 130 mine sites have construction coverage before the late mall.')
 

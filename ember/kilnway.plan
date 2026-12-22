@@ -177,35 +177,35 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
 ]
 [
   when research military
-  research logistic-robotics
-]
-[
-  when research military-2
-  research circuit-network
-]
-[
-  when research stone-wall
-  research worker-robots-storage-1 worker-robots-speed-2
-]
-[
-  when research military-science-pack
   research concrete
 ]
 [
-  when research explosives
+  when research military-2
   research uranium-mining
 ]
 [
+  when research stone-wall
+  research logistic-robotics
+]
+[
+  when research military-science-pack
+  research worker-robots-speed-2
+]
+[
+  when research explosives
+  research logistics-2
+]
+[
   when research land-mine
-  research processing-unit advanced-material-processing-2
+  research processing-unit railway
 ]
 [
   when research processing-unit
-  research modules speed-module productivity-module low-density-structure logistics-2
+  research modules speed-module productivity-module circuit-network advanced-material-processing-2
 ]
 [
   when research advanced-material-processing-2
-  research railway bulk-inserter
+  research low-density-structure bulk-inserter
 ]
 
 # Cover the north approach while mine research is in progress.
@@ -2595,7 +2595,7 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   when done uranium
   # Close the acid line's construction gap at the northern smelter.
   acidReach: paste kw_port.fkp @127,18 ghosts strict
-  when done chips and done extraBlue
+  when done oreService
   oreBridge: paste kw_orebridge.fkp @0,0 ghosts strict
   wire @272,59 small-electric-pole @279,59 small-electric-pole copper
   wire @377,59 small-electric-pole @378,65 small-electric-pole copper
@@ -2767,9 +2767,8 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
 # Continue both circuit tails into the launch district, leaving the upper three rows clear.
 [
   when done midHall and research processing-unit
-  chipAcid: paste kw_chip12_acid.fkp @0,0 ghosts strict
   chips: paste kw_chipfeed.fkp @0,0 ghosts strict
-  processors: paste kw_processors.fkp @0,0 ghosts strict
+  processors: paste kw_chip_assembly.fkp @0,0 ghosts strict
   wire @273,102 small-electric-pole @276,96 small-electric-pole copper
 ]
 [
@@ -2850,13 +2849,14 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   # Extend both northern red inputs before placing the processor banks.
   when done redWorks
   extraRed: paste kw_chip12_red.fkp @0,0 ghosts strict
+  oreService: paste kw_ore_service.fkp @0,0 ghosts strict
+  chipAcid: paste kw_chip12_acid.fkp @0,0 ghosts strict
+  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
   wire @243,29 small-electric-pole @248,28 small-electric-pole copper
 ]
 [
   when done extraRed and done spareGreens and done processors
-  extraBlue: paste kw_chip12_blue.fkp @0,0 ghosts strict
-  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
-  wire @272,66 small-electric-pole @272,70 small-electric-pole copper
+  extraBlue: paste kw_blue_assembly.fkp @0,0 ghosts strict
 ]
 [
   when built processors
