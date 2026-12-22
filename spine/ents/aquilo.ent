@@ -96,6 +96,8 @@ passive-provider-chest -5,-8
 passive-provider-chest 3,-8
 passive-provider-chest 11,-8
 passive-provider-chest 12,8
+fast-inserter -23,-10 N use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+passive-provider-chest -23,-9
 fast-inserter 17,3 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
 inserter 4,1 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
 passive-provider-chest 4,2
@@ -114,7 +116,6 @@ inserter -1,-17 N
 passive-provider-chest -1,-16
 pad: cargo-landing-pad -28,10
 port: roboport -20,-7
-port_s-9: storage-chest -23,-9
 port_s-8: storage-chest -23,-8
 port_s-7: storage-chest -23,-7
 port_s-6: storage-chest -23,-6

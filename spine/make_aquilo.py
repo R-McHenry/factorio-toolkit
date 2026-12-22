@@ -24,7 +24,9 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "inserter -6,-1 S", "inserter 2,-1 S", "inserter 10,-1 S", "inserter 11,1 N",
     "inserter -5,-7 S", "inserter 3,-7 S", "inserter 11,-7 S", "inserter 12,7 N",
     "passive-provider-chest -5,-8", "passive-provider-chest 3,-8", "passive-provider-chest 11,-8", "passive-provider-chest 12,8",
-    # ice nobody took
+    # ice nobody took: the belt's far end grinds it, and till that stands and is warm a chest at the near end holds 2400, or the ice stops the
+    # ammonia, that the fuel, and that the heat
+    "fast-inserter -23,-10 N" + pick("ice"), "passive-provider-chest -23,-9",
     "fast-inserter 17,3 E" + pick("ice"),
     # lithium plates into stock, and the cryogenic plants made of them
     "inserter 4,1 N" + under("lithium-plate", 300), "passive-provider-chest 4,2",
@@ -36,7 +38,7 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "inserter -4,-20 W", "requester-chest -5,-20 " + ask({"tungsten-plate": 60, "superconductor": 100, "carbon-fiber": 40, "quantum-processor": 100}),
     "inserter -1,-17 N", "passive-provider-chest -1,-16",
     # the yard: pad and first port stand with the west corner, warm from the start; then the other ports, the maker of the silo and the silo
-    "pad: cargo-landing-pad -28,10", "port: roboport -20,-7", *[f"port_s{y}: storage-chest -23,{y}" for y in range(-9, -5)], *[f"robots{i}: {r}" for i, r in enumerate(robots(-17, -7, -18, "E"))], "roboport -3,-27", "roboport 10,15", "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
+    "pad: cargo-landing-pad -28,10", "port: roboport -20,-7", *[f"port_s{y}: storage-chest -23,{y}" for y in range(-8, -5)], *[f"robots{i}: {r}" for i, r in enumerate(robots(-17, -7, -18, "E"))], "roboport -3,-27", "roboport 10,15", "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
     "silo: rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true",
     "silo_hand1: fast-inserter 8,-23 W", "silo_load: requester-chest 7,-23 " + ask(ROCKET),
     "silo_maker: assembling-machine-2 20,-24 recipe=rocket-silo", "silo_hand2: fast-inserter 19,-22 S", "silo_hand3: fast-inserter 20,-26 S", "silo_out: passive-provider-chest 20,-27",

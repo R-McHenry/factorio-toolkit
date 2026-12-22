@@ -72,51 +72,51 @@ net water
 cover power
 cover stands
 w 0 copper +power/p0 +power/p19
-w 0 copper +power/p1 +power/p13
+w 0 copper +power/p1 +power/p14
 w 0 copper +power/p1 +power/p15
 w 0 copper +power/p2 +power/p19
-w 0 copper +power/p3 +power/p21
-w 0 copper +power/p3 +power/p28
-w 0 copper +power/p4 +power/p14
-w 0 copper +power/p5 +power/p12
-w 0 copper +power/p5 +power/p26
-w 0 copper +power/p6 +power/p24
-w 0 copper +power/p6 +power/p28
+w 0 copper +power/p3 +power/p13
+w 0 copper +power/p4 +power/p12
+w 0 copper +power/p4 +power/p26
+w 0 copper +power/p5 +power/p21
+w 0 copper +power/p5 +power/p28
+w 0 copper +power/p6 +power/p22
 w 0 copper +power/p7 +power/p25
-w 0 copper +power/p8 +power/p14
+w 0 copper +power/p8 +power/p13
 w 0 copper +power/p8 +power/p17
 w 0 copper +power/p8 +power/p18
 w 0 copper +power/p9 +power/p27
 w 0 copper +power/p9 +power/p29
 w 0 copper +power/p10 +power/p26
-w 0 copper +power/p11 +power/p23
+w 0 copper +power/p11 +power/p24
 w 0 copper +power/p11 +power/p27
 w 0 copper +power/p12 +power/p18
 w 0 copper +power/p12 +power/p29
-w 0 copper +power/p13 +power/p17
-w 0 copper +power/p15 +power/p22
+w 0 copper +power/p13 +power/p28
+w 0 copper +power/p14 +power/p17
+w 0 copper +power/p15 +power/p23
 w 0 copper +power/p16 +power/p26
 w 0 copper +power/p18 +power/p19
 w 0 copper +power/p20 +power/p27
 w 0 copper +power/p21 +power/p25
-w 0 copper +power/p22 +power/p24
+w 0 copper +power/p22 +power/p28
 w heat0 red hot0/m/m spark0/l/h
 w heat1 red hot1/m/m spark1/l/h
 e +power/p0 medium-electric-pole -11,4 power=0
 e +power/p1 medium-electric-pole -4,-19 power=0
 e +power/p2 medium-electric-pole 1,7 power=0
-e +power/p3 medium-electric-pole -25,-10 power=0
-e +power/p4 medium-electric-pole -19,0 power=0
-e +power/p5 medium-electric-pole 7,0 power=0
-e +power/p6 medium-electric-pole -23,-19 power=0
+e +power/p3 medium-electric-pole -19,0 power=0
+e +power/p4 medium-electric-pole 7,0 power=0
+e +power/p5 medium-electric-pole -25,-9 power=0
+e +power/p6 medium-electric-pole -25,-18 power=0
 e +power/p7 medium-electric-pole -30,0 power=0
 e +power/p8 medium-electric-pole -8,-4 power=0
 e +power/p9 medium-electric-pole 13,-10 power=0
 e +power/p10 medium-electric-pole 14,1 power=0
 e +power/p11 medium-electric-pole 19,-20 power=0
 e +power/p12 medium-electric-pole 0,-4 power=0
-e +power/p13 medium-electric-pole -8,-15 power=0
-e +power/p14 medium-electric-pole -15,-7 power=0
+e +power/p13 medium-electric-pole -15,-7 power=0
+e +power/p14 medium-electric-pole -8,-15 power=0
 e +power/p15 medium-electric-pole -8,-26 power=0
 e +power/p16 medium-electric-pole 11,10 power=0
 e +power/p17 medium-electric-pole -5,-11 power=0
@@ -124,13 +124,13 @@ e +power/p18 medium-electric-pole -2,-2 power=0
 e +power/p19 medium-electric-pole -7,4 power=0
 e +power/p20 medium-electric-pole 5,-20 power=0
 e +power/p21 medium-electric-pole -26,-9 power=0
-e +power/p22 medium-electric-pole -12,-26 power=0
-e +power/p23 medium-electric-pole 19,-26 power=0
-e +power/p24 medium-electric-pole -20,-27 power=0
+e +power/p22 medium-electric-pole -22,-19 power=0
+e +power/p23 medium-electric-pole -12,-26 power=0
+e +power/p24 medium-electric-pole 19,-26 power=0
 e +power/p25 medium-electric-pole -34,-8 power=0
 e +power/p26 medium-electric-pole 9,2 power=0
 e +power/p27 medium-electric-pole 11,-17 power=0
-e +power/p28 medium-electric-pole -25,-19 power=0
+e +power/p28 medium-electric-pole -19,-15 power=0
 e +power/p29 medium-electric-pole 4,-10 power=0
 e fuel/m/m chemical-plant -24,-21 recipe=solid-fuel-from-ammonia
 e grind/m/m recycler 16,3
@@ -138,10 +138,12 @@ e hands/1 transport-belt -29,-11 E
 e hands/2 underground-belt -28,-11 E type=input
 e hands/5 underground-belt -25,-11 E type=output
 e hands/6 transport-belt -24,-11 E
-e hands/7 underground-belt -23,-11 E type=input
-e hands/10 underground-belt -20,-11 E type=output
-e hands/11 underground-belt -19,-11 E type=input
-e hands/14 underground-belt -16,-11 E type=output
+e hands/7 transport-belt -23,-11 E
+e hands/8 underground-belt -22,-11 E type=input
+e hands/11 underground-belt -19,-11 E type=output
+e hands/12 transport-belt -18,-11 E
+e hands/13 transport-belt -17,-11 E
+e hands/14 transport-belt -16,-11 E
 e hands/15 transport-belt -15,-11 E
 e hands/16 transport-belt -14,-11 E
 e hands/17 transport-belt -13,-11 E
@@ -218,45 +220,46 @@ e hands/94 passive-provider-chest -5,-8
 e hands/95 passive-provider-chest 3,-8
 e hands/96 passive-provider-chest 11,-8
 e hands/97 passive-provider-chest 12,8
-e hands/98 fast-inserter 17,3 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e hands/99 inserter 4,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
-e hands/100 passive-provider-chest 4,2
-e hands/101 assembling-machine-2 -14,2 recipe=cryogenic-plant
-e hands/102 inserter -14,4 S
-e hands/103 inserter -16,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cryogenic-plant"},"comparator":"<","constant":4}'
-e hands/104 passive-provider-chest -17,2
-e hands/105 requester-chest -14,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"lithium-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
-e hands/106 inserter -8,-16 W
-e hands/107 requester-chest -9,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"superconductor","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"lithium-plate","quality":"normal"}],"index":1}]}'
-e hands/108 inserter -3,-14 W
-e hands/109 passive-provider-chest -2,-14
-e hands/110 inserter -4,-20 W
-e hands/111 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
-e hands/112 inserter -1,-17
-e hands/113 passive-provider-chest -1,-16
-e hands/122 roboport -3,-27
-e hands/123 roboport 10,15
-e hands/124 storage-chest 13,10
-e hands/125 storage-chest 13,11
-e hands/126 storage-chest 13,12
-e hands/127 storage-chest 13,13
-e hands/136 solar-panel -29,-7
-e hands/137 solar-panel -26,-7
-e hands/138 solar-panel -29,-4
-e hands/139 solar-panel -26,-4
-e hands/140 solar-panel -23,-4
-e hands/141 solar-panel -17,-4
-e hands/142 solar-panel -14,-4
-e hands/143 solar-panel -29,4
-e hands/144 solar-panel -26,4
-e hands/145 solar-panel -23,4
-e hands/146 solar-panel -20,4
+e hands/98 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/99 passive-provider-chest -23,-9
+e hands/100 fast-inserter 17,3 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/101 inserter 4,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
+e hands/102 passive-provider-chest 4,2
+e hands/103 assembling-machine-2 -14,2 recipe=cryogenic-plant
+e hands/104 inserter -14,4 S
+e hands/105 inserter -16,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cryogenic-plant"},"comparator":"<","constant":4}'
+e hands/106 passive-provider-chest -17,2
+e hands/107 requester-chest -14,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"lithium-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e hands/108 inserter -8,-16 W
+e hands/109 requester-chest -9,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"superconductor","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"lithium-plate","quality":"normal"}],"index":1}]}'
+e hands/110 inserter -3,-14 W
+e hands/111 passive-provider-chest -2,-14
+e hands/112 inserter -4,-20 W
+e hands/113 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
+e hands/114 inserter -1,-17
+e hands/115 passive-provider-chest -1,-16
+e hands/123 roboport -3,-27
+e hands/124 roboport 10,15
+e hands/125 storage-chest 13,10
+e hands/126 storage-chest 13,11
+e hands/127 storage-chest 13,12
+e hands/128 storage-chest 13,13
+e hands/137 solar-panel -29,-7
+e hands/138 solar-panel -26,-7
+e hands/139 solar-panel -29,-4
+e hands/140 solar-panel -26,-4
+e hands/141 solar-panel -23,-4
+e hands/142 solar-panel -17,-4
+e hands/143 solar-panel -14,-4
+e hands/144 solar-panel -29,4
+e hands/145 solar-panel -26,4
+e hands/146 solar-panel -23,4
+e hands/147 solar-panel -20,4
 e hands/pad cargo-landing-pad -28,10
 e hands/port roboport -20,-7
 e hands/port_s-6 storage-chest -23,-6
 e hands/port_s-7 storage-chest -23,-7
 e hands/port_s-8 storage-chest -23,-8
-e hands/port_s-9 storage-chest -23,-9
 e hands/robots0 requester-chest -17,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
 e hands/robots1 inserter -18,-7 E
 e hands/warm0_0 heat-pipe 0,0
@@ -641,7 +644,6 @@ e hands/warm-17_-25 heat-pipe -17,-25
 e hands/warm-18_-8 heat-pipe -18,-8
 e hands/warm-18_-9 heat-pipe -18,-9
 e hands/warm-18_-10 heat-pipe -18,-10
-e hands/warm-18_-11 heat-pipe -18,-11
 e hands/warm-18_-12 heat-pipe -18,-12
 e hands/warm-18_-17 heat-pipe -18,-17
 e hands/warm-18_-21 heat-pipe -18,-21
@@ -651,20 +653,23 @@ e hands/warm-18_-27 heat-pipe -18,-27
 e hands/warm-18_-28 heat-pipe -18,-28
 e hands/warm-18_-29 heat-pipe -18,-29
 e hands/warm-18_-30 heat-pipe -18,-30
+e hands/warm-19_-10 heat-pipe -19,-10
 e hands/warm-19_-12 heat-pipe -19,-12
 e hands/warm-19_-17 heat-pipe -19,-17
 e hands/warm-19_-21 heat-pipe -19,-21
 e hands/warm-19_-25 heat-pipe -19,-25
 e hands/warm-19_-30 heat-pipe -19,-30
+e hands/warm-20_-10 heat-pipe -20,-10
+e hands/warm-20_-11 heat-pipe -20,-11
 e hands/warm-20_-12 heat-pipe -20,-12
 e hands/warm-20_-17 heat-pipe -20,-17
 e hands/warm-20_-30 heat-pipe -20,-30
+e hands/warm-21_-11 heat-pipe -21,-11
 e hands/warm-21_-12 heat-pipe -21,-12
 e hands/warm-21_-17 heat-pipe -21,-17
 e hands/warm-21_-21 heat-pipe -21,-21
 e hands/warm-21_-25 heat-pipe -21,-25
 e hands/warm-21_-30 heat-pipe -21,-30
-e hands/warm-22_-11 heat-pipe -22,-11
 e hands/warm-22_-12 heat-pipe -22,-12
 e hands/warm-22_-13 heat-pipe -22,-13
 e hands/warm-22_-14 heat-pipe -22,-14
@@ -677,10 +682,13 @@ e hands/warm-22_-30 heat-pipe -22,-30
 e hands/warm-23_-12 heat-pipe -23,-12
 e hands/warm-23_-17 heat-pipe -23,-17
 e hands/warm-23_-25 heat-pipe -23,-25
+e hands/warm-24_-10 heat-pipe -24,-10
 e hands/warm-24_-17 heat-pipe -24,-17
 e hands/warm-24_-24 heat-pipe -24,-24
 e hands/warm-24_-25 heat-pipe -24,-25
+e hands/warm-25_-10 heat-pipe -25,-10
 e hands/warm-25_-17 heat-pipe -25,-17
+e hands/warm-26_-10 heat-pipe -26,-10
 e hands/warm-26_-11 heat-pipe -26,-11
 e hands/warm-26_-17 heat-pipe -26,-17
 e hands/warm-26_-22 heat-pipe -26,-22
