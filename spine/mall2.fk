@@ -2,17 +2,25 @@
 # The same loop as mall.fk; robots bring only what comes a few at a time.
 import Reader, OntoLine, OntoAsk, Inner, Make, Off from "sushi.fk"
 import Out, Port from "mall.fk"
+import Buffer from "buffer.fk"
 param m = assembling-machine-2
 param hand = fast-inserter
 param belt = transport-belt
 
-module Belts<belt> box (45, 260) (85, 280) {
-  l = Literal<file="ents/mall2belts.ent", belt=$belt, product=transport-belt> @(0, 0)
+module Ring<belt> box (0, 0) (38, 6) {
+  l = Literal<file="ents/ring38.ent", belt=$belt> @(0, 0)       # clockwise, the reader its third tile down the east side
 }
-loop = Belts<belt=$belt> @(0, 0)
+module Shelf box (0, 0) (37, 0) {
+  l = Literal<file="ents/shelf38.ent", belt=transport-belt> @(0, 0)       # the belt a side's products leave on
+}
+loop = Ring<belt=$belt> @(46, 267)
+shelfn = Shelf @(47, 261)
+shelfs = Shelf @(47, 279)
 read = Reader<belt=$belt> @(84, 269)
 outn = Out @(85, 261)
 outs = Out @(85, 279)
+storen = Buffer<entity=passive-provider-chest> @(86, 261)
+stores = Buffer<entity=passive-provider-chest> @(86, 279)
 port_ = Port @(73, 270)
 
 # parts off the bus
@@ -82,3 +90,6 @@ net rc: rc_ -> rc.feed
 net pu: pu_ -> pu.feed
 net br: br_ -> br.feed
 net cu: cu_ -> cu.feed
+net loop limited "a hand onto the loop stops while the reader counts its limit": i1.take, i2.take, i3.take, i4.take, i5.take, i6.take -> i1.feed, i2.feed, i3.feed, i4.feed, i5.feed, i6.feed, n1.feed, n2.feed, n3.feed, n4.feed, n5.feed, n6.feed, n7.feed, n8.feed, n9.feed, n10.feed, n11.feed, n12.feed, s1.feed, s2.feed, s3.feed, s4.feed, s5.feed, s6.feed, s7.feed, s8.feed, s9.feed
+net north limited "a maker stops while the network holds its limit": n1.take, n2.take, n3.take, n4.take, n5.take, n6.take, n7.take, n8.take, n9.take, n10.take, n11.take, n12.take -> storen.fill
+net south limited "a maker stops while the network holds its limit": s1.take, s2.take, s3.take, s4.take, s5.take, s6.take, s7.take, s8.take, s9.take -> stores.fill

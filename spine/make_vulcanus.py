@@ -1,6 +1,7 @@
 """Vulcanus: the lines that come in (ore, coal, calcite, acid), then the works."""
+import re
 from base import *
-from trail import *
+from lines import *
 from make_lantern import ent
 from make_landfall import ask
 
@@ -10,38 +11,23 @@ FEW = (" connect_to_logistic_network=true logistic_condition='{\"first_signal\":
        "\"comparator\":\"<\",\"constant\":300}'")
 
 
-def line(name, drills, belt, to, end, kind="electric-mining-drill", ports=()):
-    """A field and its line: `drills` [(x, y, side it drops on)] along the cells of `belt`, whose last cell the trail to
-    `to` runs on from; big poles and roboports all along. -> ents/NAME.ent, out/NAME.fkp"""
-    size = 2 if kind == "big-mining-drill" else 1
-    body = {c for x, y, _, _ in drills for c in rect(x - size, y - size, x + size, y + size)}
-    row = [c for c, _ in belt[:-1]]
-    bad = BAD | body | set(row) | set(rect(*BOX)) - {to}
-    way = trail(belt[-1][0], to, bad, belt[-1][1], end, wet=SITES["vulcanus", "wet"])
-    cells = {c for c, _, _ in way}
-    L = [f"{kind} {x},{y} {d} resource={r}" for x, y, d, r in drills] + [f"transport-belt {x},{y} {d}" for (x, y), d in belt[:-1]] + belts(way)
-    stop = [p for p in ports for p in [next((x, y) for r in range(3, 14) for x, y in sorted(rect(p[0] - r, p[1] - r, p[0] + r, p[1] + r))
-                                            if not rect(x - 2, y - 2, x + 1, y + 1) & (bad | cells))]]
-    L += [f"roboport {x},{y}" for x, y in stop]
-    for x, y in stop:
-        bad = bad | rect(x - 2, y - 2, x + 1, y + 1)
-    L += [f"big-electric-pole {x},{y}" for x, y in poles(way, bad, ports=stop)]
-    ent(name, L)
-    with open(os.path.join(HERE, name + ".fk"), "w", newline="\n") as f:
-        f.write(f"# written by make_vulcanus.py: a field on Vulcanus and its line to the works\nall = Literal<file=\"ents/{name}.ent\"> @(0, 0)\n")
-    xs, ys = [c[0] for c in cells | body], [c[1] for c in cells | body]
-    print(f"{name}: {len(way)} belts, {len(stop)} roboports at {stop}")
-    district(name, box=(min(xs) - 8, min(ys) - 8, max(xs) + 8, max(ys) + 8), planet="vulcanus")
+def line(name, start):
+    """A field and its line to the works, NAME.fk: the net lays the belt from the row's end at `start`, big poles go up along it, one at every port."""
+    src = open(os.path.join(HERE, name + ".fk"), encoding="utf8").read()
+    ports = [tuple(map(int, p)) for p in re.findall(r"= Port @\((-?\d+), (-?\d+)\)", src)]
+    ends = [tuple(map(int, p)) for p in re.findall(r"@\((-?\d+), (-?\d+)", src)]
+    xs, ys = [x for x, _ in ends], [y for _, y in ends]
+
+    def edit(d, lay):
+        return d, stood(lay, poles(way(lay, start), BAD | cells(lay), ports=ports))
+    district(name, box=(min(xs) - 25, min(ys) - 25, max(xs) + 25, max(ys) + 25), planet="vulcanus", edit=edit, keep=rect(*BOX),
+             options=dict(work=3_000_000, obstacles=Obstacles(no_underground=SITES["vulcanus", "wet"])))
 
 
 if __name__ == "__main__":
-    T = "tungsten-ore"
-    line("vulcan_ore", [(x, -239, "S", T) for x in range(-57, -36, 5)] + [(x, -233, "N", T) for x in range(-57, -36, 5)],
-         [((x, -236), "E") for x in range(-59, -33)], (-26, -90), "E", "big-mining-drill", [(-33, -228), (-32, -182), (-32, -155), (-30, -136), (-30, -98)])
-    line("vulcan_coal", [(x, y, d, "coal") for y in (72, 75, 78, 81) for x, d in ((-14, "E"), (-10, "W"))],
-         [((-12, y), "N") for y in range(82, 69, -1)], (-22, -20), "N", ports=[(-12, 62), (-14, 14)])
-    line("vulcan_calcite", [(x, y, d, "calcite") for x in (149, 152) for y, d in ((80, "S"), (84, "N"))],
-         [((x, 82), "W") for x in range(153, 145, -1)], (34, -56), "W", ports=[(143, 78), (98, 80), (56, 66), (52, 22), (50, -24)])
+    line("vulcan_ore", (-38, -236))
+    line("vulcan_coal", (-12, 73))
+    line("vulcan_calcite", (146, 82))
     before = ["vulcan_ore", "vulcan_coal", "vulcan_calcite"]
     district("vulcan_acid", box=(35, -72, 112, -40), planet="vulcanus", before=before)
     H = [  # carbide for the makers; the rocks' ore starts it

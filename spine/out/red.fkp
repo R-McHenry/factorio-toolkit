@@ -165,7 +165,7 @@ e +power/p11 small-electric-pole 163,183 power=0
 e +power/p12 small-electric-pole 171,179 power=0
 e +power/p13 small-electric-pole 171,169 power=0
 e +power/p14 small-electric-pole 150,174 power=0
-e +power/p15 small-electric-pole 143,166 power=0
+e +power/p15 small-electric-pole 144,165 power=0
 e +stands/p139_161 small-electric-pole 139,161
 e +stands/p139_168 small-electric-pole 139,168
 e +stands/p139_175 small-electric-pole 139,175
@@ -315,67 +315,65 @@ e row/5/s/m/m assembling-machine-2 171,177 recipe=advanced-circuit
 e some/b/b transport-belt 162,184 S
 e some/c/m passive-provider-chest 162,186
 e some/l/h inserter 162,185 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}'
-e ~cu/b0 transport-belt 141,165 E net=cu
-e ~cu/b1 transport-belt 142,165 E net=cu
-e ~cu/b2 transport-belt 143,165 E net=cu
-e ~cu/b3 transport-belt 144,165 E net=cu
-e ~cu/b4 transport-belt 145,165 E net=cu
-e ~cu/b5 transport-belt 146,165 E net=cu
-e ~cu/b6 transport-belt 147,165 E net=cu
-e ~cu/b7 transport-belt 148,165 S net=cu
-e ~cu/b8 transport-belt 148,166 S net=cu
-e ~cu/b9 transport-belt 148,173 S net=cu
-e ~cu/b10 transport-belt 148,174 S net=cu
+e ~cu/b0 transport-belt 141,166 E net=cu
+e ~cu/b1 transport-belt 142,166 E net=cu
+e ~cu/b2 transport-belt 143,166 E net=cu
+e ~cu/b3 transport-belt 144,166 E net=cu
+e ~cu/b4 transport-belt 145,166 E net=cu
+e ~cu/b5 transport-belt 147,166 E net=cu
+e ~cu/b6 transport-belt 148,166 E net=cu
+e ~cu/b7 transport-belt 147,167 S net=cu
+e ~cu/b8 transport-belt 147,168 S net=cu
+e ~cu/b9 transport-belt 147,175 E net=cu
+e ~cu/b10 transport-belt 148,175 E net=cu
 e ~cu/i0 long-handed-inserter 148,168 net=cu
-e ~cu/i1 long-handed-inserter 148,176 net=cu
-e ~cu/u0 underground-belt 148,167 S net=cu ug=in
-e ~cu/u1 underground-belt 148,172 S net=cu ug=out
+e ~cu/i1 fast-inserter 148,176 net=cu
+e ~cu/s0 splitter 146,167 E net=cu
+e ~cu/u0 underground-belt 147,169 S net=cu ug=in
+e ~cu/u1 underground-belt 147,174 S net=cu ug=out
 e ~kn/b0 transport-belt 154,169 net=kn
 e ~kn/b1 transport-belt 154,168 E net=kn
 e ~kn/i0 long-handed-inserter 152,169 W net=kn
 e ~ks/b0 transport-belt 154,179 S net=ks
 e ~ks/b1 transport-belt 154,180 E net=ks
 e ~ks/i0 long-handed-inserter 152,179 W net=ks
-e ~pl|gc/b0 transport-belt 145,171 S net=pl|gc
-e ~pl|gc/b1 transport-belt 145,172 E net=pl|gc
-e ~pl|gc/b2 transport-belt 153,172 net=pl|gc
-e ~pl|gc/b3 transport-belt 153,171 net=pl|gc
-e ~pl|gc/b4 transport-belt 153,170 net=pl|gc
-e ~pl|gc/b5 transport-belt 153,169 net=pl|gc
-e ~pl|gc/b6 transport-belt 153,168 net=pl|gc
-e ~pl|gc/b7 transport-belt 153,167 E net=pl|gc
-e ~pl|gc/b8 transport-belt 154,167 E net=pl|gc
-e ~pl|gc/b9 transport-belt 153,173 S net=pl|gc
-e ~pl|gc/b10 transport-belt 153,174 S net=pl|gc
-e ~pl|gc/b11 transport-belt 153,175 S net=pl|gc
-e ~pl|gc/b12 transport-belt 153,176 S net=pl|gc
-e ~pl|gc/b13 transport-belt 153,177 S net=pl|gc
-e ~pl|gc/b14 transport-belt 153,178 S net=pl|gc
-e ~pl|gc/b15 transport-belt 153,179 S net=pl|gc
-e ~pl|gc/b16 transport-belt 153,180 S net=pl|gc
-e ~pl|gc/b17 transport-belt 153,181 E net=pl|gc
-e ~pl|gc/b18 transport-belt 154,181 E net=pl|gc
+e ~pl|gc/b0 transport-belt 148,173 E net=pl|gc
+e ~pl|gc/b1 transport-belt 149,173 E net=pl|gc
+e ~pl|gc/b2 transport-belt 150,173 E net=pl|gc
+e ~pl|gc/b3 transport-belt 151,173 E net=pl|gc
+e ~pl|gc/b4 transport-belt 153,173 net=pl|gc
+e ~pl|gc/b5 transport-belt 153,172 net=pl|gc
+e ~pl|gc/b6 transport-belt 153,171 net=pl|gc
+e ~pl|gc/b7 transport-belt 153,170 net=pl|gc
+e ~pl|gc/b8 transport-belt 153,169 net=pl|gc
+e ~pl|gc/b9 transport-belt 153,168 net=pl|gc
+e ~pl|gc/b10 transport-belt 153,167 E net=pl|gc
+e ~pl|gc/b11 transport-belt 154,167 E net=pl|gc
+e ~pl|gc/b12 transport-belt 153,174 S net=pl|gc
+e ~pl|gc/b13 transport-belt 153,175 S net=pl|gc
+e ~pl|gc/b14 transport-belt 153,176 S net=pl|gc
+e ~pl|gc/b15 transport-belt 153,177 S net=pl|gc
+e ~pl|gc/b16 transport-belt 153,178 S net=pl|gc
+e ~pl|gc/b17 transport-belt 153,179 S net=pl|gc
+e ~pl|gc/b18 transport-belt 153,180 S net=pl|gc
+e ~pl|gc/b19 transport-belt 153,181 E net=pl|gc
+e ~pl|gc/b20 transport-belt 154,181 E net=pl|gc
 e ~pl|gc/lb0 transport-belt 141,172 E net=pl
-e ~pl|gc/lb1 transport-belt 142,172 E net=pl
-e ~pl|gc/lb2 transport-belt 143,172 E net=pl
-e ~pl|gc/lb3 transport-belt 144,172 S net=pl
-e ~pl|gc/lb4 transport-belt 144,173 E net=pl
-e ~pl|gc/lb5 transport-belt 145,173 E net=pl
-e ~pl|gc/lb6 transport-belt 146,173 E net=pl
-e ~pl|gc/lb7 transport-belt 147,173 net=pl
-e ~pl|gc/lb8 transport-belt 147,172 net=pl
-e ~pl|gc/lb9 transport-belt 147,171 W net=pl
-e ~pl|gc/lb10 transport-belt 146,171 W net=pl
-e ~pl|gc/rb0 transport-belt 145,170 S net=gc
-e ~pl|gc/rb1 transport-belt 141,170 E net=gc
-e ~pl|gc/rb2 transport-belt 142,170 E net=gc
-e ~pl|gc/rb3 transport-belt 143,170 E net=gc
-e ~pl|gc/rb4 transport-belt 144,170 E net=gc
-e ~pl|gc/s0 splitter 152,173 E net=pl|gc
-e ~pl|gc/u0 underground-belt 146,172 E net=pl|gc ug=in
-e ~pl|gc/u1 underground-belt 151,172 E net=pl|gc ug=out
-e ~pl|gc/z0 transport-belt 143,173 E net=pl
-e ~pl|gc/z1 transport-belt 145,169 S net=gc
+e ~pl|gc/lb1 transport-belt 148,172 S net=pl
+e ~pl|gc/lu0 underground-belt 142,172 E net=pl ug=in
+e ~pl|gc/lu1 underground-belt 147,172 E net=pl ug=out
+e ~pl|gc/rb0 transport-belt 146,170 S net=gc
+e ~pl|gc/rb1 transport-belt 146,171 S net=gc
+e ~pl|gc/rb2 transport-belt 146,172 S net=gc
+e ~pl|gc/rb3 transport-belt 146,173 E net=gc
+e ~pl|gc/rb4 transport-belt 147,173 E net=gc
+e ~pl|gc/rb5 transport-belt 141,170 E net=gc
+e ~pl|gc/rb6 transport-belt 142,170 E net=gc
+e ~pl|gc/rb7 transport-belt 143,170 E net=gc
+e ~pl|gc/rb8 transport-belt 144,170 E net=gc
+e ~pl|gc/rb9 transport-belt 145,170 E net=gc
+e ~pl|gc/s0 splitter 152,174 E net=pl|gc
+e ~pl|gc/z0 transport-belt 146,169 S net=gc
 e ~rc/b0 transport-belt 154,174 S net=rc
 e ~rc/b1 transport-belt 154,175 S net=rc
 e ~rc/b2 transport-belt 154,176 S net=rc

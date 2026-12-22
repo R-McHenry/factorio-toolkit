@@ -11,7 +11,7 @@ ROWS = [((-90, -26), (-90, 142)),                                 # west
         ((214, -104), (318, -104)), ((318, -100), (318, 0)),      # the far iron
         ((400, -179), (576, -179)), ((578, -177), (578, -74)),    # the far copper
         ((-88, 146), (-12, 146)), ((-10, 148), (-10, 248)), ((-8, 250), (34, 250)), ((37, 252), (37, 290)),      # the ribs' west and south, from the
-        ((36, 294), (222, 294)), ((236, 232), (236, 272)),        # ports that stand with them; the silo's port reaches further
+        ((36, 294), (222, 294)), ((236, 232), (236, 268)),        # ports that stand with them; the silo's port reaches further
         ((412, 32), (496, 32)), ((412, 136), (500, 136)),         # the uranium and the reactors, the lake on their east
         ((26, 298), (26, 334)), ((28, 336), (270, 336)), ((270, 236), (270, 332)), ((236, 150), (236, 230))]
 stand = Stands([n for n in order() if n not in ("guard", "lantern", "swallow")])

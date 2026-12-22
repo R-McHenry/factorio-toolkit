@@ -28,7 +28,7 @@ rob = Robots @(147, 233, rot 2)
 # (a port's own request brought none)
 module Nest<swarm> box (-2, -2) (2, 1) {
   p = Literal<file="ents/single.ent", entity=roboport> @(0, 0)
-  l = Literal<file="ents/hand.ent", hand=inserter> @(2, 0, rot 1)
+  l = Literal<file="ents/hand.ent", hand=inserter> @(2, -1, rot 1)
   set m: read_robot_stats = true
   set h: circuit_enabled = true
   set h: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $swarm}

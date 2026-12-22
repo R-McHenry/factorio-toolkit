@@ -69,16 +69,18 @@ def is_pole(e):
 SCAFFOLD = {"starter", "ovens", "bank", "beltry"}       # comes out again
 
 
+def files(name):
+    """the layouts of a district: out/NAME.fkp with what is pasted later or in parts, out/NAME_*.fkp"""
+    return [f for p in (name, name + "_*") for f in sorted(glob.glob(os.path.join(OUT, p + ".fkp")))]
+
+
 class Stands:
     """The layouts compiled before `name`: the cells they take, their poles and the copper between them.
     With `lasting`, the poles of the scaffolding are not among them (its cells still are)."""
     def __init__(self, before, lasting=False):
         self.cells, self.poles, self.wires, self.ports, self.under = set(), {}, set(), {}, set()
         brief = set()
-        for n in before:
-            f = os.path.join(OUT, n + ".fkp")
-            if not os.path.exists(f):
-                continue
+        for n, f in ((n, f) for n in before for f in files(n)):
             l = read_layout(f)
             self.cells |= cells(l)
             at = {}
@@ -118,23 +120,23 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=()):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `hold`: pieces (by the start of their key) left out of the
     file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp.
-    `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
+    `over`: cells the plan clears before it pastes this. `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research)
     HARD = hard(planet) if planet else globals()["HARD"]
     before = list(before or ()) if planet else ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
     stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
-    say = [f for f in d.findings if not f.warning]
+    say = [f for f in d.findings if not f.warning and not (f.code == "sushi-end" and "no end of" in f.msg)]       # a ring that is counted has no end
     t = asks(d)
     base = standing_layout(d)
     mine = cells(base)
-    hit = mine & (stands.cells | HARD)
+    hit = mine & (stands.cells | HARD) - set(over)
     out = mine - rect(*box)
     if hit:
         print(f"  OVERLAP {len(hit)} cells: {sorted(hit)[:10]}")
@@ -151,7 +153,12 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     j = judge(d, lay, t, routed=routed)
     say += [f for f in j.findings if not f.warning]
     if edit:
-        d, lay = edit(d, lay)
+        try:
+            d, lay = edit(d, lay)
+        except Exception:                       # what the router could not do says more than what the edit missed
+            for f in say[:20]:
+                print("  ", f.code, f.where, f.msg[:400])
+            raise
     wired = place_wires(d, lay, keep_off=off, pole=pole or IRON)
     say += [f for f in wired.findings if not f.warning]
     lay = wired.layout
@@ -213,14 +220,14 @@ def joined(lay, rest, mine):
 
 
 def split(lay, which, path):
-    """`lay` without the pieces `which` (a list of how their keys start, or a box) picks: those are written to `path`.
-    A box is what is pasted first, a list what is pasted later; the later of the two carries what its wires lead to in the other: a pole, or a hand
+    """`lay` without the pieces `which` (a list of how their keys start, a test of key and cell, or a box) picks: those are written to `path`.
+    A box is what is pasted first, a list or a test what is pasted later; the later of the two carries what its wires lead to in the other: a pole, or a hand
     as it is set."""
     if isinstance(which, tuple):
         x0, y0, x1, y1 = which
         mine = {k for k, e in lay.entities.items() if x0 <= lay.xy(e)[0] <= x1 and y0 <= lay.xy(e)[1] <= y1}
     else:
-        mine = {k for k in lay.entities if k.startswith(tuple(which))}
+        mine = {k for k, e in lay.entities.items() if (which(k, lay.xy(e)) if callable(which) else k.startswith(tuple(which)))}
     piece, rest = (dataclasses.replace(lay.with_entities(remove=[k for k in lay.entities if (k in mine) != has]),
                                        wires=tuple(w for w in lay.wires if (w.a in mine) == has == (w.b in mine))) for has in (True, False))
     cross = [w for w in lay.wires if (w.a in mine) != (w.b in mine)]

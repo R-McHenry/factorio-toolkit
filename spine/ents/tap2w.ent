@@ -1,0 +1,7 @@
+# 2 belts running south, a splitter a row: the far belt is tapped first, the stub leaves on the W side
+splitter 0,0 S input_priority=left output_priority=right
+splitter -1,1 S input_priority=left output_priority=right
+transport-belt 1,1 S
+transport-belt 0,2 S
+transport-belt 1,2 S
+stub: transport-belt -1,2 W

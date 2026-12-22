@@ -122,3 +122,14 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
   it): the pole that was to feed the second far port stood six cells beyond the first one's robots. `lab/reach.py` works it out from the plan.
 - A silo loads what a ship asks only when a whole rocket load of the item is in stock (one foundry of five never comes, and the ship waits for ever); the request slot's custom minimum payload (minimum_delivery_count) sends what there is. fk's platform words and docs say nothing of it.
 - Two layouts compiled one round the other can cut each other's underground pipes: a pipe that goes down in the column under which a standing pair runs takes its partner, and both lines are dead. Neither compile, judge nor paste says so (Fulgora's boilers had no water for six hours). `lab/cut.py` looks for it in all the plan pastes.
+- One net's search stops at 60,000 cells and says so as "cannot reach ['g0']; it is shut out of the area of ...", which sent me looking for a wall for two hours: a
+  field 440 cells away simply needs `Options(work=3_000_000)`. SPEC U5 has it reported as *limited by setting*. Expected: that, with the setting's name.
+- The router measures every dive at the plain belt's reach, whatever tier the net is given (`problem.py`, `ug="yellow"`): with `tier="fast-transport-belt"`
+  four rows are crossed and five are not, though the fast pair spans six. Expected: the reach of the tier.
+- An output port on the bare half of a splitter is "nowhere to start from": a tap needs a row of belt behind it before the router can take it on.
+- A module's box is shut to nets written outside it unless `cross` names it: right, but a staircase of splitters among lanes needs `cross=("*",)` for every net.
+- The whole bus as one design takes the router over seven minutes, a section of 24 rows ten seconds. Expected: a word on it in `help compile`.
+- A loop that is counted by a tile has no end, and N9 asks every sushi net for one: the finding stands on every ring. (N11 has loops only by way of a buffer.)
+- The judge's `unchecked` found a reader's tile that faced against its belt, which had been in the design for a week. More of that.
+- A roboport's own `request` for construction robots brings none; a hand beside it does.
+- `made`, `have`, `used`, `stands`, `ghosts`, `finished` and the alerts see Nauvis only, and nothing says so when a plan asks them of another planet.

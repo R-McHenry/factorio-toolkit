@@ -106,18 +106,17 @@ w 0 copper +power/p3 +power/p12
 w 0 copper +power/p4 +power/p7
 w 0 copper +power/p5 +power/p8
 w 0 copper +power/p5 +power/p9
+w 0 copper +power/p6 +power/p13
 w 0 copper +power/p6 +stands/p159_231
 w 0 copper +power/p11 +stands/p194_231
 w 0 copper +power/p12 +stands/p173_231
-w 0 copper +power/p13 +stands/p139_238
-w 0 copper +power/p13 +stands/p148_230
+w 0 copper +power/p13 +stands/p146_231
 w 0 copper +stands/p139_231 +stands/p139_238
+w 0 copper +stands/p139_231 +stands/p146_231
 w 0 copper +stands/p139_238 +stands/p139_245
 w 0 copper +stands/p139_245 +stands/p139_252
 w 0 copper +stands/p139_252 +stands/p139_259
 w 0 copper +stands/p139_259 +stands/p139_266
-w 0 copper +stands/p148_230 +stands/p152_231
-w 0 copper +stands/p152_231 +stands/p159_231
 w 0 copper +stands/p173_231 +stands/p178_230
 e +power/p0 medium-electric-pole 163,246 power=0
 e +power/p1 medium-electric-pole 186,243 power=0
@@ -132,15 +131,14 @@ e +power/p9 medium-electric-pole 179,246 power=0
 e +power/p10 medium-electric-pole 192,242 power=0
 e +power/p11 medium-electric-pole 187,236 power=0
 e +power/p12 medium-electric-pole 166,236 power=0
-e +power/p13 medium-electric-pole 142,236 power=0
+e +power/p13 medium-electric-pole 150,236 power=0
 e +stands/p139_231 small-electric-pole 139,231
 e +stands/p139_238 small-electric-pole 139,238
 e +stands/p139_245 small-electric-pole 139,245
 e +stands/p139_252 small-electric-pole 139,252
 e +stands/p139_259 small-electric-pole 139,259
 e +stands/p139_266 small-electric-pole 139,266
-e +stands/p148_230 medium-electric-pole 148,230
-e +stands/p152_231 medium-electric-pole 152,231
+e +stands/p146_231 medium-electric-pole 146,231
 e +stands/p159_231 medium-electric-pole 159,231
 e +stands/p173_231 medium-electric-pole 173,231
 e +stands/p178_230 medium-electric-pole 178,230

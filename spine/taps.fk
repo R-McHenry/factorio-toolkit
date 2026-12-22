@@ -1,0 +1,77 @@
+# Where a rib's line leaves a group of the spine, or joins it: a staircase of splitters, one row a belt, running south, and under a tap's one more row
+# with the stub (a port on the bare half of a splitter is nowhere for the router to start from). The pool inside is one net, so what comes in on any
+# belt reaches every belt below and the stub. Origin: the first belt's top cell.
+module Tap4W<item> box (-1, 0) (3, 4) {
+  s = Literal<file="ents/tap4w.ent"> @(0, 0)
+  port i0: in $item @(0, 0, n)
+  port i1: in $item @(1, 0, n)
+  port i2: in $item @(2, 0, n)
+  port i3: in $item @(3, 0, n)
+  port o0: out $item @(0, 4, s)
+  port o1: out $item @(1, 4, s)
+  port o2: out $item @(2, 4, s)
+  port o3: out $item @(3, 4, s)
+  port tap: out $item @(-1, 4, w)
+  net pool any: i0, i1, i2, i3 -> o0, o1, o2, o3, tap
+}
+module Tap4E<item> box (0, 0) (4, 4) {
+  s = Literal<file="ents/tap4e.ent"> @(0, 0)
+  port i0: in $item @(0, 0, n)
+  port i1: in $item @(1, 0, n)
+  port i2: in $item @(2, 0, n)
+  port i3: in $item @(3, 0, n)
+  port o0: out $item @(0, 4, s)
+  port o1: out $item @(1, 4, s)
+  port o2: out $item @(2, 4, s)
+  port o3: out $item @(3, 4, s)
+  port tap: out $item @(4, 4, e)
+  net pool any: i0, i1, i2, i3 -> o0, o1, o2, o3, tap
+}
+module Tap2W<item> box (-1, 0) (1, 2) {
+  s = Literal<file="ents/tap2w.ent"> @(0, 0)
+  port i0: in $item @(0, 0, n)
+  port i1: in $item @(1, 0, n)
+  port o0: out $item @(0, 2, s)
+  port o1: out $item @(1, 2, s)
+  port tap: out $item @(-1, 2, w)
+  net pool any: i0, i1 -> o0, o1, tap
+}
+module Tap2E<item> box (0, 0) (2, 2) {
+  s = Literal<file="ents/tap2e.ent"> @(0, 0)
+  port i0: in $item @(0, 0, n)
+  port i1: in $item @(1, 0, n)
+  port o0: out $item @(0, 2, s)
+  port o1: out $item @(1, 2, s)
+  port tap: out $item @(2, 2, e)
+  net pool any: i0, i1 -> o0, o1, tap
+}
+module Load2W<item> box (-1, 0) (1, 1) {
+  s = Literal<file="ents/load2w.ent"> @(0, 0)
+  port load: in $item @(-1, 0, n)
+  port i0: in $item @(0, 0, n)
+  port i1: in $item @(1, 0, n)
+  port o0: out $item @(0, 1, s)
+  port o1: out $item @(1, 1, s)
+  net pool any: load, i0, i1 -> o0, o1
+}
+module Tap1W<item> box (-1, 0) (0, 1) {
+  s = Literal<file="ents/tap1w.ent"> @(0, 0)
+  port i0: in $item @(0, 0, n)
+  port o0: out $item @(0, 1, s)
+  port tap: out $item @(-1, 1, w)
+  net pool any: i0 -> o0, tap
+}
+module Tap1E<item> box (0, 0) (1, 1) {
+  s = Literal<file="ents/tap1e.ent"> @(0, 0)
+  port i0: in $item @(0, 0, n)
+  port o0: out $item @(0, 1, s)
+  port tap: out $item @(1, 1, e)
+  net pool any: i0 -> o0, tap
+}
+module Load1E<item> box (0, 0) (1, 0) {
+  s = Literal<file="ents/load1e.ent"> @(0, 0)
+  port load: in $item @(1, 0, n)
+  port i0: in $item @(0, 0, n)
+  port o0: out $item @(0, 0, s)
+  net pool any: load, i0 -> o0
+}

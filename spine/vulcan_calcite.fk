@@ -1,2 +1,11 @@
-# written by make_vulcanus.py: a field on Vulcanus and its line to the works
-all = Literal<file="ents/vulcan_calcite.ent"> @(0, 0)
+# Vulcanus: the calcite field and its line to the works.
+import DrillPair from "field.fk"
+import Port from "mall.fk"
+r = Stack<cell=DrillPair, item=calcite, n=2> @(153, 82, rot 2)
+p1 = Port @(140, 78)
+p2 = Port @(95, 77)
+p3 = Port @(53, 63)
+p4 = Port @(54, 19)
+p5 = Port @(47, -27)
+port on: out calcite @(34, -56, w) rate=2/s
+net a: r[-1].o -> on

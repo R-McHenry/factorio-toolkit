@@ -215,7 +215,6 @@ paste out/plant.fkp @0,0 ghosts
   when built dig
   decon 87,38,87,38
   decon 105,38,105,38
-  decon 75,39,75,39
   join: paste out/iron2_join.fkp @0,0 ghosts
   # the mines of the north and east before any more ribs: a raid of three that got in ate four hundred pieces in half an hour
   paste out/guard_north.fkp @0,0 ghosts
@@ -225,7 +224,15 @@ paste out/plant.fkp @0,0 ghosts
   paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
-  ( [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
+  ( [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
+      decon 59,41,59,41
+      decon 65,41,65,41
+      decon 75,39,75,39
+      fe4: paste out/fe4.fkp @0,0 ghosts
+      when built fe4 and built wide
+      paste out/circuits_more.fkp @0,0 ghosts
+    ]
+    [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
       when done cleared and robots construction >= 70
       wide: paste out/copper2_lines.fkp @0,0 ghosts
       when built wide
@@ -264,12 +271,6 @@ paste out/plant.fkp @0,0 ghosts
       works: paste out/uranium.fkp @0,0 ghosts
       when built works and research nuclear-power
       lake: paste out/nuclear.fkp @0,0 ghosts
-    ]
-    [ # the fourth iron column, on the far iron's last line
-      when have fast-underground-belt >= 4      # the third mall's
-      decon 59,41,59,41
-      decon 65,41,65,41
-      fe4: paste out/fe4.fkp @0,0 ghosts
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
       when built heavy and built purple and built yellow
@@ -633,9 +634,11 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go -18,-10
       game --file out/aquilo_west_floor.lua
       at +3m
+      pad1a: paste out/aquilo_pad.fkp @0,0 ghosts on aquilo
       west1a: paste out/aquilo_west.fkp @0,0 ghosts on aquilo
       at +5m
-      game --file spider.lua go -18,-16      # its north end, a cell past the spider's reach from the first stand
+      when built pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
+      game --file spider.lua go -18,-16
       when built west1a
       carry rocket-fuel 40 in @-20,-23 --name heating-tower on aquilo
       carry rocket-fuel 40 in @-20,-19 --name heating-tower on aquilo

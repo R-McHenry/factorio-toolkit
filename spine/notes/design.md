@@ -6,10 +6,11 @@ pasted in, and every district is compiled around the ones before it. All cells a
 ## Ore side (north and west of the smelters)
 - Ore trunk, rows 34-39, running east: 34 Cu2, 35 Cu1, 36 Fe1, 37 Fe2, 38 Fe3. Copper takes the north rows
   and turns off furthest east, so no drop crosses a standing row.
-- The far iron field (`iron2.fk`, 275..306, -67..-40, sixty drills) comes west on rows 28-31, a belt to each column: three join the
-  near ore through a splitter at the column's head, the last feeds Fe4 (`fe4.fk`) alone. The four rows of drills are not worth the same, so the
+- The far iron field (`iron2.fk`, 275..306, -67..-40, sixty drills) comes west on rows 27-30, a belt to each column: three join the
+  near ore through a splitter at the column's head (`joins.fk`), the last feeds Fe4 (`fe4.fk`) alone. Rows 31 and 32 stay free: what crosses to the columns
+  comes up there and goes down again. The four rows of drills are not worth the same, so the
   four belts pass a balancer at x 160.
-- The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes on rows 32 and 33, a belt to each copper column. The near field
+- The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes from the north over the iron's four rows, a belt to each copper column. The near field
   feeds one column and gives out at some twelve hours; this one holds three million.
 - Pole trunk along y=40. Coal row y=41 passes over the head of every smelter column; stone runs along row 33.
 - Patches: iron W (-38..-2, 65..89) rows of drills up x 0, 1, 2; copper W down x -32; coal up x 56; stone down x 66.
@@ -22,11 +23,20 @@ pasted in, and every district is compiled around the ones before it. All cells a
 - Lanes: iron 100-103 | copper 106-109 | circuits 112-113 | plastic 116 | steel 119 | coal 122 | stone 125 |
   brick 128 (coal, stone and brick turn into their lanes on rows 100, 101, 102) | red circuits 131 | blue circuits 134 | sulfur 137. Two free cells beside every group, so one
   underground pair passes a group. A lane starts where its maker's rib is.
-- A tap is a staircase of splitters across the group with priority to the rib, then a straight row under
-  everything; a load is the same backwards. A rib gives the row it wants; the line ends at x 93 (W) or x 140 (E).
+- A lane is a stack of tiles; a tap or a load is a staircase of splitters, one row a belt and one to run out on (`taps.fk`). Between them everything is a
+  net, and the router lays the line under the lanes to the rib. A rib gives the row it wants; the line ends at x 93 (W) or x 140 (E; 139 for steel).
+- `make_spine.py` reads what a line must carry off the rib's own port. A rib without a tap says so, and the table it prints sets what the ribs ask against
+  what comes in: copper and green circuits are the short ones (copper: thirty a second, two columns; a third wants a patch of its own).
+- It is compiled in eight sections, one a slot (whole it takes the router seven minutes, a section ten seconds); `a` is what the first ribs need, `b` the east's.
 - One item a lane where a tap takes it: two items on one belt block a rib that uses only one of them.
 - Strips: W x 94-98 (poles 94, the science loop 96 south and 97 north, hands 95 and 98); E x 139 poles every 7
   rows from 98, so east lines keep off rows 161, 168, 175, 182, 189, 196, 203, 210, ...
+
+## Belts are nets
+Every belt between two things is a net from port to port, long lines and the lines off the bus too: the router lays them, the judge follows them, and moving
+a rib moves its lines. What is placed by hand is a tile in a module with ports: a lane, a loop's ring, a shelf, a reader. Those belts are on a net as well
+(`limited` on the loops), so `compile` says `unchecked=0`; anything else is a belt nobody has looked at. Big poles follow a routed line (`lines.py`).
+`lab/nets.py` counts net against hand, `lab/clash.py` finds cells two files want, `lab/cut.py` undergrounds that cut each other.
 
 ## Ribs: slots of 24 rows. W x 45..92, E from x 141.
 | slot | west | east |

@@ -1,371 +1,1677 @@
-fkp 3 spine
-inst a7 module origin 0,0 rot 0 box 74,96,152,470
-inst a7/b literal origin 0,0 rot 0
-e a7/b/1 transport-belt 100,284 S
-e a7/b/2 transport-belt 101,284 S
-e a7/b/3 transport-belt 102,284 S
-e a7/b/4 transport-belt 103,284 S
-e a7/b/5 transport-belt 106,284 S
-e a7/b/6 transport-belt 107,284 S
-e a7/b/7 transport-belt 108,284 S
-e a7/b/8 transport-belt 109,284 S
-e a7/b/9 transport-belt 112,284 S
-e a7/b/10 transport-belt 113,284 S
-e a7/b/11 transport-belt 100,285 S
-e a7/b/12 transport-belt 101,285 S
-e a7/b/13 transport-belt 102,285 S
-e a7/b/14 transport-belt 103,285 S
-e a7/b/15 transport-belt 106,285 S
-e a7/b/16 transport-belt 107,285 S
-e a7/b/17 transport-belt 108,285 S
-e a7/b/18 transport-belt 109,285 S
-e a7/b/19 transport-belt 112,285 S
-e a7/b/20 transport-belt 113,285 S
-e a7/b/21 transport-belt 100,286 S
-e a7/b/22 transport-belt 101,286 S
-e a7/b/23 transport-belt 102,286 S
-e a7/b/24 transport-belt 103,286 S
-e a7/b/25 transport-belt 106,286 S
-e a7/b/26 transport-belt 107,286 S
-e a7/b/27 transport-belt 108,286 S
-e a7/b/28 transport-belt 109,286 S
-e a7/b/29 transport-belt 112,286 S
-e a7/b/30 transport-belt 113,286 S
-e a7/b/31 transport-belt 100,287 S
-e a7/b/32 transport-belt 101,287 S
-e a7/b/33 transport-belt 102,287 S
-e a7/b/34 transport-belt 103,287 S
-e a7/b/35 transport-belt 106,287 S
-e a7/b/36 transport-belt 107,287 S
-e a7/b/37 transport-belt 108,287 S
-e a7/b/38 transport-belt 109,287 S
-e a7/b/39 transport-belt 112,287 S
-e a7/b/40 transport-belt 113,287 S
-e a7/b/41 transport-belt 100,288 S
-e a7/b/42 transport-belt 101,288 S
-e a7/b/43 transport-belt 102,288 S
-e a7/b/44 transport-belt 103,288 S
-e a7/b/45 transport-belt 106,288 S
-e a7/b/46 transport-belt 107,288 S
-e a7/b/47 transport-belt 108,288 S
-e a7/b/48 transport-belt 109,288 S
-e a7/b/49 transport-belt 112,288 S
-e a7/b/50 transport-belt 113,288 S
-e a7/b/51 transport-belt 100,289 S
-e a7/b/52 transport-belt 101,289 S
-e a7/b/53 transport-belt 102,289 S
-e a7/b/54 transport-belt 103,289 S
-e a7/b/55 transport-belt 106,289 S
-e a7/b/56 transport-belt 107,289 S
-e a7/b/57 transport-belt 108,289 S
-e a7/b/58 transport-belt 109,289 S
-e a7/b/59 transport-belt 112,289 S
-e a7/b/60 transport-belt 113,289 S
-e a7/b/61 transport-belt 100,290 S
-e a7/b/62 transport-belt 101,290 S
-e a7/b/63 transport-belt 102,290 S
-e a7/b/64 transport-belt 103,290 S
-e a7/b/65 transport-belt 106,290 S
-e a7/b/66 transport-belt 107,290 S
-e a7/b/67 transport-belt 108,290 S
-e a7/b/68 transport-belt 109,290 S
-e a7/b/69 transport-belt 112,290 S
-e a7/b/70 transport-belt 113,290 S
-e a7/b/71 transport-belt 100,291 S
-e a7/b/72 transport-belt 101,291 S
-e a7/b/73 transport-belt 102,291 S
-e a7/b/74 transport-belt 103,291 S
-e a7/b/75 transport-belt 106,291 S
-e a7/b/76 transport-belt 107,291 S
-e a7/b/77 transport-belt 108,291 S
-e a7/b/78 transport-belt 109,291 S
-e a7/b/79 transport-belt 112,291 S
-e a7/b/80 transport-belt 113,291 S
-e a7/b/81 transport-belt 100,292 S
-e a7/b/82 transport-belt 101,292 S
-e a7/b/83 transport-belt 102,292 S
-e a7/b/84 transport-belt 103,292 S
-e a7/b/85 transport-belt 106,292 S
-e a7/b/86 transport-belt 107,292 S
-e a7/b/87 transport-belt 108,292 S
-e a7/b/88 transport-belt 109,292 S
-e a7/b/89 transport-belt 112,292 S
-e a7/b/90 transport-belt 113,292 S
-e a7/b/91 transport-belt 100,293 S
-e a7/b/92 transport-belt 101,293 S
-e a7/b/93 transport-belt 102,293 S
-e a7/b/94 transport-belt 103,293 S
-e a7/b/95 transport-belt 106,293 S
-e a7/b/96 transport-belt 107,293 S
-e a7/b/97 transport-belt 108,293 S
-e a7/b/98 transport-belt 109,293 S
-e a7/b/99 transport-belt 112,293 S
-e a7/b/100 transport-belt 113,293 S
-e a7/b/101 transport-belt 100,294 S
-e a7/b/102 transport-belt 101,294 S
-e a7/b/103 transport-belt 102,294 S
-e a7/b/104 transport-belt 103,294 S
-e a7/b/105 transport-belt 106,294 S
-e a7/b/106 transport-belt 107,294 S
-e a7/b/107 transport-belt 108,294 S
-e a7/b/108 transport-belt 109,294 S
-e a7/b/109 transport-belt 112,294 S
-e a7/b/110 transport-belt 113,294 S
-e a7/b/111 transport-belt 100,295 S
-e a7/b/112 transport-belt 101,295 S
-e a7/b/113 splitter 102,295 S input_priority=left output_priority=right
-e a7/b/114 transport-belt 106,295 S
-e a7/b/115 transport-belt 107,295 S
-e a7/b/116 transport-belt 108,295 S
-e a7/b/117 transport-belt 109,295 S
-e a7/b/118 splitter 112,295 S input_priority=left output_priority=right
-e a7/b/119 transport-belt 100,296 S
-e a7/b/120 splitter 101,296 S input_priority=left output_priority=right
-e a7/b/121 transport-belt 103,296 S
-e a7/b/122 transport-belt 106,296 S
-e a7/b/123 transport-belt 107,296 S
-e a7/b/124 transport-belt 108,296 S
-e a7/b/125 transport-belt 109,296 S
-e a7/b/126 splitter 111,296 S input_priority=left output_priority=right
-e a7/b/127 transport-belt 113,296 S
-e a7/b/128 underground-belt 93,297 W ug=out
-e a7/b/129 underground-belt 98,297 W ug=in
-e a7/b/130 underground-belt 99,297 W ug=out
-e a7/b/131 splitter 100,297 S input_priority=left output_priority=right
-e a7/b/132 transport-belt 102,297 S
-e a7/b/133 transport-belt 103,297 S
-e a7/b/134 underground-belt 104,297 W ug=in
-e a7/b/135 underground-belt 105,297 W ug=out
-e a7/b/136 transport-belt 106,297 S
-e a7/b/137 transport-belt 107,297 S
-e a7/b/138 transport-belt 108,297 S
-e a7/b/139 transport-belt 109,297 S
-e a7/b/140 underground-belt 110,297 W ug=in
-e a7/b/141 transport-belt 111,297 W
-e a7/b/142 transport-belt 112,297 S
-e a7/b/143 transport-belt 113,297 S
-e a7/b/144 splitter 99,298 S input_priority=left output_priority=right
-e a7/b/145 transport-belt 101,298 S
-e a7/b/146 transport-belt 102,298 S
-e a7/b/147 transport-belt 103,298 S
-e a7/b/148 transport-belt 106,298 S
-e a7/b/149 transport-belt 107,298 S
-e a7/b/150 transport-belt 108,298 S
-e a7/b/151 transport-belt 109,298 S
-e a7/b/152 transport-belt 112,298 S
-e a7/b/153 transport-belt 113,298 S
-e a7/b/154 underground-belt 93,299 W ug=out
-e a7/b/155 underground-belt 98,299 W ug=in
-e a7/b/156 transport-belt 99,299 W
-e a7/b/157 transport-belt 100,299 S
-e a7/b/158 transport-belt 101,299 S
-e a7/b/159 transport-belt 102,299 S
-e a7/b/160 transport-belt 103,299 S
-e a7/b/161 transport-belt 106,299 S
-e a7/b/162 transport-belt 107,299 S
-e a7/b/163 transport-belt 108,299 S
-e a7/b/164 transport-belt 109,299 S
-e a7/b/165 transport-belt 112,299 S
-e a7/b/166 transport-belt 113,299 S
-e a7/b/167 transport-belt 100,300 S
-e a7/b/168 transport-belt 101,300 S
-e a7/b/169 transport-belt 102,300 S
-e a7/b/170 transport-belt 103,300 S
-e a7/b/171 transport-belt 106,300 S
-e a7/b/172 transport-belt 107,300 S
-e a7/b/173 transport-belt 108,300 S
-e a7/b/174 transport-belt 109,300 S
-e a7/b/175 transport-belt 112,300 S
-e a7/b/176 transport-belt 113,300 S
-e a7/b/177 transport-belt 100,301 S
-e a7/b/178 transport-belt 101,301 S
-e a7/b/179 transport-belt 102,301 S
-e a7/b/180 transport-belt 103,301 S
-e a7/b/181 transport-belt 106,301 S
-e a7/b/182 transport-belt 107,301 S
-e a7/b/183 transport-belt 108,301 S
-e a7/b/184 transport-belt 109,301 S
-e a7/b/185 transport-belt 112,301 S
-e a7/b/186 transport-belt 113,301 S
-e a7/b/187 transport-belt 100,302 S
-e a7/b/188 transport-belt 101,302 S
-e a7/b/189 transport-belt 102,302 S
-e a7/b/190 transport-belt 103,302 S
-e a7/b/191 transport-belt 106,302 S
-e a7/b/192 transport-belt 107,302 S
-e a7/b/193 splitter 108,302 S input_priority=left output_priority=right
-e a7/b/194 transport-belt 112,302 S
-e a7/b/195 transport-belt 113,302 S
-e a7/b/196 transport-belt 100,303 S
-e a7/b/197 transport-belt 101,303 S
-e a7/b/198 transport-belt 102,303 S
-e a7/b/199 transport-belt 103,303 S
-e a7/b/200 transport-belt 106,303 S
-e a7/b/201 splitter 107,303 S input_priority=left output_priority=right
-e a7/b/202 transport-belt 109,303 S
-e a7/b/203 transport-belt 112,303 S
-e a7/b/204 transport-belt 113,303 S
-e a7/b/205 transport-belt 100,304 S
-e a7/b/206 transport-belt 101,304 S
-e a7/b/207 transport-belt 102,304 S
-e a7/b/208 transport-belt 103,304 S
-e a7/b/209 splitter 106,304 S input_priority=left output_priority=right
-e a7/b/210 transport-belt 108,304 S
-e a7/b/211 transport-belt 109,304 S
-e a7/b/212 transport-belt 112,304 S
-e a7/b/213 transport-belt 113,304 S
-e a7/b/214 transport-belt 100,305 S
-e a7/b/215 transport-belt 101,305 S
-e a7/b/216 transport-belt 102,305 S
-e a7/b/217 transport-belt 103,305 S
-e a7/b/218 splitter 105,305 S input_priority=left output_priority=right
-e a7/b/219 transport-belt 107,305 S
-e a7/b/220 transport-belt 108,305 S
-e a7/b/221 transport-belt 109,305 S
-e a7/b/222 transport-belt 112,305 S
-e a7/b/223 transport-belt 113,305 S
-e a7/b/224 underground-belt 93,306 W ug=out
-e a7/b/225 underground-belt 98,306 W ug=in
-e a7/b/226 underground-belt 99,306 W ug=out
-e a7/b/227 transport-belt 100,306 S
-e a7/b/228 transport-belt 101,306 S
-e a7/b/229 transport-belt 102,306 S
-e a7/b/230 transport-belt 103,306 S
-e a7/b/231 underground-belt 104,306 W ug=in
-e a7/b/232 transport-belt 105,306 W
-e a7/b/233 transport-belt 106,306 S
-e a7/b/234 transport-belt 107,306 S
-e a7/b/235 transport-belt 108,306 S
-e a7/b/236 transport-belt 109,306 S
-e a7/b/237 transport-belt 112,306 S
-e a7/b/238 transport-belt 113,306 S
-e a7/b/239 transport-belt 100,307 S
-e a7/b/240 transport-belt 101,307 S
-e a7/b/241 transport-belt 102,307 S
-e a7/b/242 transport-belt 103,307 S
-e a7/b/243 transport-belt 106,307 S
-e a7/b/244 transport-belt 107,307 S
-e a7/b/245 transport-belt 108,307 S
-e a7/b/246 transport-belt 109,307 S
-e a7/b/247 transport-belt 112,307 S
-e a7/b/248 transport-belt 113,307 S
-e a7/b/249 transport-belt 100,308 S
-e a7/b/250 transport-belt 101,308 S
-e a7/b/251 transport-belt 102,308 S
-e a7/b/252 transport-belt 103,308 S
-e a7/b/253 transport-belt 106,308 S
-e a7/b/254 transport-belt 107,308 S
-e a7/b/255 transport-belt 108,308 S
-e a7/b/256 transport-belt 109,308 S
-e a7/b/257 transport-belt 112,308 S
-e a7/b/258 transport-belt 113,308 S
-e a7/b/259 transport-belt 100,309 S
-e a7/b/260 transport-belt 101,309 S
-e a7/b/261 transport-belt 102,309 S
-e a7/b/262 transport-belt 103,309 S
-e a7/b/263 transport-belt 106,309 S
-e a7/b/264 transport-belt 107,309 S
-e a7/b/265 transport-belt 108,309 S
-e a7/b/266 transport-belt 109,309 S
-e a7/b/267 transport-belt 112,309 S
-e a7/b/268 transport-belt 113,309 S
-e a7/b/269 transport-belt 100,310 S
-e a7/b/270 transport-belt 101,310 S
-e a7/b/271 transport-belt 102,310 S
-e a7/b/272 transport-belt 103,310 S
-e a7/b/273 transport-belt 106,310 S
-e a7/b/274 transport-belt 107,310 S
-e a7/b/275 transport-belt 108,310 S
-e a7/b/276 transport-belt 109,310 S
-e a7/b/277 transport-belt 112,310 S
-e a7/b/278 transport-belt 113,310 S
-e a7/b/279 transport-belt 100,311 S
-e a7/b/280 transport-belt 101,311 S
-e a7/b/281 transport-belt 102,311 S
-e a7/b/282 transport-belt 103,311 S
-e a7/b/283 transport-belt 106,311 S
-e a7/b/284 transport-belt 107,311 S
-e a7/b/285 transport-belt 108,311 S
-e a7/b/286 transport-belt 109,311 S
-e a7/b/287 transport-belt 112,311 S
-e a7/b/288 transport-belt 113,311 S
-e a7/b/289 transport-belt 100,312 S
-e a7/b/290 transport-belt 101,312 S
-e a7/b/291 transport-belt 102,312 S
-e a7/b/292 transport-belt 103,312 S
-e a7/b/293 transport-belt 106,312 S
-e a7/b/294 transport-belt 107,312 S
-e a7/b/295 transport-belt 108,312 S
-e a7/b/296 transport-belt 109,312 S
-e a7/b/297 transport-belt 112,312 S
-e a7/b/298 transport-belt 113,312 S
-e a7/b/299 transport-belt 100,313 S
-e a7/b/300 transport-belt 101,313 S
-e a7/b/301 transport-belt 102,313 S
-e a7/b/302 transport-belt 103,313 S
-e a7/b/303 transport-belt 106,313 S
-e a7/b/304 transport-belt 107,313 S
-e a7/b/305 transport-belt 108,313 S
-e a7/b/306 transport-belt 109,313 S
-e a7/b/307 transport-belt 112,313 S
-e a7/b/308 transport-belt 113,313 S
-e a7/b/309 transport-belt 100,314 S
-e a7/b/310 transport-belt 101,314 S
-e a7/b/311 transport-belt 102,314 S
-e a7/b/312 transport-belt 103,314 S
-e a7/b/313 transport-belt 106,314 S
-e a7/b/314 transport-belt 107,314 S
-e a7/b/315 transport-belt 108,314 S
-e a7/b/316 transport-belt 109,314 S
-e a7/b/317 transport-belt 112,314 S
-e a7/b/318 transport-belt 113,314 S
-e a7/b/319 transport-belt 100,315 S
-e a7/b/320 transport-belt 101,315 S
-e a7/b/321 transport-belt 102,315 S
-e a7/b/322 transport-belt 103,315 S
-e a7/b/323 transport-belt 106,315 S
-e a7/b/324 transport-belt 107,315 S
-e a7/b/325 transport-belt 108,315 S
-e a7/b/326 transport-belt 109,315 S
-e a7/b/327 transport-belt 112,315 S
-e a7/b/328 transport-belt 113,315 S
-e a7/b/329 transport-belt 100,316 S
-e a7/b/330 transport-belt 101,316 S
-e a7/b/331 transport-belt 102,316 S
-e a7/b/332 transport-belt 103,316 S
-e a7/b/333 transport-belt 106,316 S
-e a7/b/334 transport-belt 107,316 S
-e a7/b/335 transport-belt 108,316 S
-e a7/b/336 transport-belt 109,316 S
-e a7/b/337 transport-belt 112,316 S
-e a7/b/338 transport-belt 113,316 S
-e a7/b/339 transport-belt 100,317 S
-e a7/b/340 transport-belt 101,317 S
-e a7/b/341 transport-belt 102,317 S
-e a7/b/342 transport-belt 103,317 S
-e a7/b/343 transport-belt 106,317 S
-e a7/b/344 transport-belt 107,317 S
-e a7/b/345 transport-belt 108,317 S
-e a7/b/346 transport-belt 109,317 S
-e a7/b/347 transport-belt 112,317 S
-e a7/b/348 transport-belt 113,317 S
-e a7/b/349 transport-belt 100,318 S
-e a7/b/350 transport-belt 101,318 S
-e a7/b/351 transport-belt 102,318 S
-e a7/b/352 transport-belt 103,318 S
-e a7/b/353 transport-belt 106,318 S
-e a7/b/354 transport-belt 107,318 S
-e a7/b/355 transport-belt 108,318 S
-e a7/b/356 transport-belt 109,318 S
-e a7/b/357 transport-belt 112,318 S
-e a7/b/358 transport-belt 113,318 S
-e a7/b/359 transport-belt 100,319 S
-e a7/b/360 transport-belt 101,319 S
-e a7/b/361 transport-belt 102,319 S
-e a7/b/362 transport-belt 103,319 S
-e a7/b/363 transport-belt 106,319 S
-e a7/b/364 transport-belt 107,319 S
-e a7/b/365 transport-belt 108,319 S
-e a7/b/366 transport-belt 109,319 S
-e a7/b/367 transport-belt 112,319 S
-e a7/b/368 transport-belt 113,319 S
+fkp 3 spine_7
+inst circuit0_284 stack origin 112,284 rot 1
+inst circuit0_284/0 module origin 112,284 rot 1 box 0,0,0,0
+inst circuit0_284/0/b literal origin 112,284 rot 1
+inst circuit0_284/1 module origin 112,285 rot 1 box 0,0,0,0
+inst circuit0_284/1/b literal origin 112,285 rot 1
+inst circuit0_284/2 module origin 112,286 rot 1 box 0,0,0,0
+inst circuit0_284/2/b literal origin 112,286 rot 1
+inst circuit0_284/3 module origin 112,287 rot 1 box 0,0,0,0
+inst circuit0_284/3/b literal origin 112,287 rot 1
+inst circuit0_284/4 module origin 112,288 rot 1 box 0,0,0,0
+inst circuit0_284/4/b literal origin 112,288 rot 1
+inst circuit0_284/5 module origin 112,289 rot 1 box 0,0,0,0
+inst circuit0_284/5/b literal origin 112,289 rot 1
+inst circuit0_284/6 module origin 112,290 rot 1 box 0,0,0,0
+inst circuit0_284/6/b literal origin 112,290 rot 1
+inst circuit0_284/7 module origin 112,291 rot 1 box 0,0,0,0
+inst circuit0_284/7/b literal origin 112,291 rot 1
+inst circuit0_284/8 module origin 112,292 rot 1 box 0,0,0,0
+inst circuit0_284/8/b literal origin 112,292 rot 1
+inst circuit0_284/9 module origin 112,293 rot 1 box 0,0,0,0
+inst circuit0_284/9/b literal origin 112,293 rot 1
+inst circuit0_284/10 module origin 112,294 rot 1 box 0,0,0,0
+inst circuit0_284/10/b literal origin 112,294 rot 1
+inst circuit0_298 stack origin 112,298 rot 1
+inst circuit0_298/0 module origin 112,298 rot 1 box 0,0,0,0
+inst circuit0_298/0/b literal origin 112,298 rot 1
+inst circuit0_298/1 module origin 112,299 rot 1 box 0,0,0,0
+inst circuit0_298/1/b literal origin 112,299 rot 1
+inst circuit0_298/2 module origin 112,300 rot 1 box 0,0,0,0
+inst circuit0_298/2/b literal origin 112,300 rot 1
+inst circuit0_298/3 module origin 112,301 rot 1 box 0,0,0,0
+inst circuit0_298/3/b literal origin 112,301 rot 1
+inst circuit0_298/4 module origin 112,302 rot 1 box 0,0,0,0
+inst circuit0_298/4/b literal origin 112,302 rot 1
+inst circuit0_298/5 module origin 112,303 rot 1 box 0,0,0,0
+inst circuit0_298/5/b literal origin 112,303 rot 1
+inst circuit0_298/6 module origin 112,304 rot 1 box 0,0,0,0
+inst circuit0_298/6/b literal origin 112,304 rot 1
+inst circuit0_298/7 module origin 112,305 rot 1 box 0,0,0,0
+inst circuit0_298/7/b literal origin 112,305 rot 1
+inst circuit0_298/8 module origin 112,306 rot 1 box 0,0,0,0
+inst circuit0_298/8/b literal origin 112,306 rot 1
+inst circuit0_298/9 module origin 112,307 rot 1 box 0,0,0,0
+inst circuit0_298/9/b literal origin 112,307 rot 1
+inst circuit0_298/10 module origin 112,308 rot 1 box 0,0,0,0
+inst circuit0_298/10/b literal origin 112,308 rot 1
+inst circuit0_298/11 module origin 112,309 rot 1 box 0,0,0,0
+inst circuit0_298/11/b literal origin 112,309 rot 1
+inst circuit0_298/12 module origin 112,310 rot 1 box 0,0,0,0
+inst circuit0_298/12/b literal origin 112,310 rot 1
+inst circuit0_298/13 module origin 112,311 rot 1 box 0,0,0,0
+inst circuit0_298/13/b literal origin 112,311 rot 1
+inst circuit0_298/14 module origin 112,312 rot 1 box 0,0,0,0
+inst circuit0_298/14/b literal origin 112,312 rot 1
+inst circuit0_298/15 module origin 112,313 rot 1 box 0,0,0,0
+inst circuit0_298/15/b literal origin 112,313 rot 1
+inst circuit0_298/16 module origin 112,314 rot 1 box 0,0,0,0
+inst circuit0_298/16/b literal origin 112,314 rot 1
+inst circuit0_298/17 module origin 112,315 rot 1 box 0,0,0,0
+inst circuit0_298/17/b literal origin 112,315 rot 1
+inst circuit0_298/18 module origin 112,316 rot 1 box 0,0,0,0
+inst circuit0_298/18/b literal origin 112,316 rot 1
+inst circuit0_298/19 module origin 112,317 rot 1 box 0,0,0,0
+inst circuit0_298/19/b literal origin 112,317 rot 1
+inst circuit0_298/20 module origin 112,318 rot 1 box 0,0,0,0
+inst circuit0_298/20/b literal origin 112,318 rot 1
+inst circuit0_298/21 module origin 112,319 rot 1 box 0,0,0,0
+inst circuit0_298/21/b literal origin 112,319 rot 1
+inst circuit1_284 stack origin 113,284 rot 1
+inst circuit1_284/0 module origin 113,284 rot 1 box 0,0,0,0
+inst circuit1_284/0/b literal origin 113,284 rot 1
+inst circuit1_284/1 module origin 113,285 rot 1 box 0,0,0,0
+inst circuit1_284/1/b literal origin 113,285 rot 1
+inst circuit1_284/2 module origin 113,286 rot 1 box 0,0,0,0
+inst circuit1_284/2/b literal origin 113,286 rot 1
+inst circuit1_284/3 module origin 113,287 rot 1 box 0,0,0,0
+inst circuit1_284/3/b literal origin 113,287 rot 1
+inst circuit1_284/4 module origin 113,288 rot 1 box 0,0,0,0
+inst circuit1_284/4/b literal origin 113,288 rot 1
+inst circuit1_284/5 module origin 113,289 rot 1 box 0,0,0,0
+inst circuit1_284/5/b literal origin 113,289 rot 1
+inst circuit1_284/6 module origin 113,290 rot 1 box 0,0,0,0
+inst circuit1_284/6/b literal origin 113,290 rot 1
+inst circuit1_284/7 module origin 113,291 rot 1 box 0,0,0,0
+inst circuit1_284/7/b literal origin 113,291 rot 1
+inst circuit1_284/8 module origin 113,292 rot 1 box 0,0,0,0
+inst circuit1_284/8/b literal origin 113,292 rot 1
+inst circuit1_284/9 module origin 113,293 rot 1 box 0,0,0,0
+inst circuit1_284/9/b literal origin 113,293 rot 1
+inst circuit1_284/10 module origin 113,294 rot 1 box 0,0,0,0
+inst circuit1_284/10/b literal origin 113,294 rot 1
+inst circuit1_298 stack origin 113,298 rot 1
+inst circuit1_298/0 module origin 113,298 rot 1 box 0,0,0,0
+inst circuit1_298/0/b literal origin 113,298 rot 1
+inst circuit1_298/1 module origin 113,299 rot 1 box 0,0,0,0
+inst circuit1_298/1/b literal origin 113,299 rot 1
+inst circuit1_298/2 module origin 113,300 rot 1 box 0,0,0,0
+inst circuit1_298/2/b literal origin 113,300 rot 1
+inst circuit1_298/3 module origin 113,301 rot 1 box 0,0,0,0
+inst circuit1_298/3/b literal origin 113,301 rot 1
+inst circuit1_298/4 module origin 113,302 rot 1 box 0,0,0,0
+inst circuit1_298/4/b literal origin 113,302 rot 1
+inst circuit1_298/5 module origin 113,303 rot 1 box 0,0,0,0
+inst circuit1_298/5/b literal origin 113,303 rot 1
+inst circuit1_298/6 module origin 113,304 rot 1 box 0,0,0,0
+inst circuit1_298/6/b literal origin 113,304 rot 1
+inst circuit1_298/7 module origin 113,305 rot 1 box 0,0,0,0
+inst circuit1_298/7/b literal origin 113,305 rot 1
+inst circuit1_298/8 module origin 113,306 rot 1 box 0,0,0,0
+inst circuit1_298/8/b literal origin 113,306 rot 1
+inst circuit1_298/9 module origin 113,307 rot 1 box 0,0,0,0
+inst circuit1_298/9/b literal origin 113,307 rot 1
+inst circuit1_298/10 module origin 113,308 rot 1 box 0,0,0,0
+inst circuit1_298/10/b literal origin 113,308 rot 1
+inst circuit1_298/11 module origin 113,309 rot 1 box 0,0,0,0
+inst circuit1_298/11/b literal origin 113,309 rot 1
+inst circuit1_298/12 module origin 113,310 rot 1 box 0,0,0,0
+inst circuit1_298/12/b literal origin 113,310 rot 1
+inst circuit1_298/13 module origin 113,311 rot 1 box 0,0,0,0
+inst circuit1_298/13/b literal origin 113,311 rot 1
+inst circuit1_298/14 module origin 113,312 rot 1 box 0,0,0,0
+inst circuit1_298/14/b literal origin 113,312 rot 1
+inst circuit1_298/15 module origin 113,313 rot 1 box 0,0,0,0
+inst circuit1_298/15/b literal origin 113,313 rot 1
+inst circuit1_298/16 module origin 113,314 rot 1 box 0,0,0,0
+inst circuit1_298/16/b literal origin 113,314 rot 1
+inst circuit1_298/17 module origin 113,315 rot 1 box 0,0,0,0
+inst circuit1_298/17/b literal origin 113,315 rot 1
+inst circuit1_298/18 module origin 113,316 rot 1 box 0,0,0,0
+inst circuit1_298/18/b literal origin 113,316 rot 1
+inst circuit1_298/19 module origin 113,317 rot 1 box 0,0,0,0
+inst circuit1_298/19/b literal origin 113,317 rot 1
+inst circuit1_298/20 module origin 113,318 rot 1 box 0,0,0,0
+inst circuit1_298/20/b literal origin 113,318 rot 1
+inst circuit1_298/21 module origin 113,319 rot 1 box 0,0,0,0
+inst circuit1_298/21/b literal origin 113,319 rot 1
+inst circuit_297t module origin 112,295 rot 0 box -1,0,1,2
+inst circuit_297t/s literal origin 112,295 rot 0
+inst copper0_284 stack origin 106,284 rot 1
+inst copper0_284/0 module origin 106,284 rot 1 box 0,0,0,0
+inst copper0_284/0/b literal origin 106,284 rot 1
+inst copper0_284/1 module origin 106,285 rot 1 box 0,0,0,0
+inst copper0_284/1/b literal origin 106,285 rot 1
+inst copper0_284/2 module origin 106,286 rot 1 box 0,0,0,0
+inst copper0_284/2/b literal origin 106,286 rot 1
+inst copper0_284/3 module origin 106,287 rot 1 box 0,0,0,0
+inst copper0_284/3/b literal origin 106,287 rot 1
+inst copper0_284/4 module origin 106,288 rot 1 box 0,0,0,0
+inst copper0_284/4/b literal origin 106,288 rot 1
+inst copper0_284/5 module origin 106,289 rot 1 box 0,0,0,0
+inst copper0_284/5/b literal origin 106,289 rot 1
+inst copper0_284/6 module origin 106,290 rot 1 box 0,0,0,0
+inst copper0_284/6/b literal origin 106,290 rot 1
+inst copper0_284/7 module origin 106,291 rot 1 box 0,0,0,0
+inst copper0_284/7/b literal origin 106,291 rot 1
+inst copper0_284/8 module origin 106,292 rot 1 box 0,0,0,0
+inst copper0_284/8/b literal origin 106,292 rot 1
+inst copper0_284/9 module origin 106,293 rot 1 box 0,0,0,0
+inst copper0_284/9/b literal origin 106,293 rot 1
+inst copper0_284/10 module origin 106,294 rot 1 box 0,0,0,0
+inst copper0_284/10/b literal origin 106,294 rot 1
+inst copper0_284/11 module origin 106,295 rot 1 box 0,0,0,0
+inst copper0_284/11/b literal origin 106,295 rot 1
+inst copper0_284/12 module origin 106,296 rot 1 box 0,0,0,0
+inst copper0_284/12/b literal origin 106,296 rot 1
+inst copper0_284/13 module origin 106,297 rot 1 box 0,0,0,0
+inst copper0_284/13/b literal origin 106,297 rot 1
+inst copper0_284/14 module origin 106,298 rot 1 box 0,0,0,0
+inst copper0_284/14/b literal origin 106,298 rot 1
+inst copper0_284/15 module origin 106,299 rot 1 box 0,0,0,0
+inst copper0_284/15/b literal origin 106,299 rot 1
+inst copper0_284/16 module origin 106,300 rot 1 box 0,0,0,0
+inst copper0_284/16/b literal origin 106,300 rot 1
+inst copper0_284/17 module origin 106,301 rot 1 box 0,0,0,0
+inst copper0_284/17/b literal origin 106,301 rot 1
+inst copper0_307 stack origin 106,307 rot 1
+inst copper0_307/0 module origin 106,307 rot 1 box 0,0,0,0
+inst copper0_307/0/b literal origin 106,307 rot 1
+inst copper0_307/1 module origin 106,308 rot 1 box 0,0,0,0
+inst copper0_307/1/b literal origin 106,308 rot 1
+inst copper0_307/2 module origin 106,309 rot 1 box 0,0,0,0
+inst copper0_307/2/b literal origin 106,309 rot 1
+inst copper0_307/3 module origin 106,310 rot 1 box 0,0,0,0
+inst copper0_307/3/b literal origin 106,310 rot 1
+inst copper0_307/4 module origin 106,311 rot 1 box 0,0,0,0
+inst copper0_307/4/b literal origin 106,311 rot 1
+inst copper0_307/5 module origin 106,312 rot 1 box 0,0,0,0
+inst copper0_307/5/b literal origin 106,312 rot 1
+inst copper0_307/6 module origin 106,313 rot 1 box 0,0,0,0
+inst copper0_307/6/b literal origin 106,313 rot 1
+inst copper0_307/7 module origin 106,314 rot 1 box 0,0,0,0
+inst copper0_307/7/b literal origin 106,314 rot 1
+inst copper0_307/8 module origin 106,315 rot 1 box 0,0,0,0
+inst copper0_307/8/b literal origin 106,315 rot 1
+inst copper0_307/9 module origin 106,316 rot 1 box 0,0,0,0
+inst copper0_307/9/b literal origin 106,316 rot 1
+inst copper0_307/10 module origin 106,317 rot 1 box 0,0,0,0
+inst copper0_307/10/b literal origin 106,317 rot 1
+inst copper0_307/11 module origin 106,318 rot 1 box 0,0,0,0
+inst copper0_307/11/b literal origin 106,318 rot 1
+inst copper0_307/12 module origin 106,319 rot 1 box 0,0,0,0
+inst copper0_307/12/b literal origin 106,319 rot 1
+inst copper1_284 stack origin 107,284 rot 1
+inst copper1_284/0 module origin 107,284 rot 1 box 0,0,0,0
+inst copper1_284/0/b literal origin 107,284 rot 1
+inst copper1_284/1 module origin 107,285 rot 1 box 0,0,0,0
+inst copper1_284/1/b literal origin 107,285 rot 1
+inst copper1_284/2 module origin 107,286 rot 1 box 0,0,0,0
+inst copper1_284/2/b literal origin 107,286 rot 1
+inst copper1_284/3 module origin 107,287 rot 1 box 0,0,0,0
+inst copper1_284/3/b literal origin 107,287 rot 1
+inst copper1_284/4 module origin 107,288 rot 1 box 0,0,0,0
+inst copper1_284/4/b literal origin 107,288 rot 1
+inst copper1_284/5 module origin 107,289 rot 1 box 0,0,0,0
+inst copper1_284/5/b literal origin 107,289 rot 1
+inst copper1_284/6 module origin 107,290 rot 1 box 0,0,0,0
+inst copper1_284/6/b literal origin 107,290 rot 1
+inst copper1_284/7 module origin 107,291 rot 1 box 0,0,0,0
+inst copper1_284/7/b literal origin 107,291 rot 1
+inst copper1_284/8 module origin 107,292 rot 1 box 0,0,0,0
+inst copper1_284/8/b literal origin 107,292 rot 1
+inst copper1_284/9 module origin 107,293 rot 1 box 0,0,0,0
+inst copper1_284/9/b literal origin 107,293 rot 1
+inst copper1_284/10 module origin 107,294 rot 1 box 0,0,0,0
+inst copper1_284/10/b literal origin 107,294 rot 1
+inst copper1_284/11 module origin 107,295 rot 1 box 0,0,0,0
+inst copper1_284/11/b literal origin 107,295 rot 1
+inst copper1_284/12 module origin 107,296 rot 1 box 0,0,0,0
+inst copper1_284/12/b literal origin 107,296 rot 1
+inst copper1_284/13 module origin 107,297 rot 1 box 0,0,0,0
+inst copper1_284/13/b literal origin 107,297 rot 1
+inst copper1_284/14 module origin 107,298 rot 1 box 0,0,0,0
+inst copper1_284/14/b literal origin 107,298 rot 1
+inst copper1_284/15 module origin 107,299 rot 1 box 0,0,0,0
+inst copper1_284/15/b literal origin 107,299 rot 1
+inst copper1_284/16 module origin 107,300 rot 1 box 0,0,0,0
+inst copper1_284/16/b literal origin 107,300 rot 1
+inst copper1_284/17 module origin 107,301 rot 1 box 0,0,0,0
+inst copper1_284/17/b literal origin 107,301 rot 1
+inst copper1_307 stack origin 107,307 rot 1
+inst copper1_307/0 module origin 107,307 rot 1 box 0,0,0,0
+inst copper1_307/0/b literal origin 107,307 rot 1
+inst copper1_307/1 module origin 107,308 rot 1 box 0,0,0,0
+inst copper1_307/1/b literal origin 107,308 rot 1
+inst copper1_307/2 module origin 107,309 rot 1 box 0,0,0,0
+inst copper1_307/2/b literal origin 107,309 rot 1
+inst copper1_307/3 module origin 107,310 rot 1 box 0,0,0,0
+inst copper1_307/3/b literal origin 107,310 rot 1
+inst copper1_307/4 module origin 107,311 rot 1 box 0,0,0,0
+inst copper1_307/4/b literal origin 107,311 rot 1
+inst copper1_307/5 module origin 107,312 rot 1 box 0,0,0,0
+inst copper1_307/5/b literal origin 107,312 rot 1
+inst copper1_307/6 module origin 107,313 rot 1 box 0,0,0,0
+inst copper1_307/6/b literal origin 107,313 rot 1
+inst copper1_307/7 module origin 107,314 rot 1 box 0,0,0,0
+inst copper1_307/7/b literal origin 107,314 rot 1
+inst copper1_307/8 module origin 107,315 rot 1 box 0,0,0,0
+inst copper1_307/8/b literal origin 107,315 rot 1
+inst copper1_307/9 module origin 107,316 rot 1 box 0,0,0,0
+inst copper1_307/9/b literal origin 107,316 rot 1
+inst copper1_307/10 module origin 107,317 rot 1 box 0,0,0,0
+inst copper1_307/10/b literal origin 107,317 rot 1
+inst copper1_307/11 module origin 107,318 rot 1 box 0,0,0,0
+inst copper1_307/11/b literal origin 107,318 rot 1
+inst copper1_307/12 module origin 107,319 rot 1 box 0,0,0,0
+inst copper1_307/12/b literal origin 107,319 rot 1
+inst copper2_284 stack origin 108,284 rot 1
+inst copper2_284/0 module origin 108,284 rot 1 box 0,0,0,0
+inst copper2_284/0/b literal origin 108,284 rot 1
+inst copper2_284/1 module origin 108,285 rot 1 box 0,0,0,0
+inst copper2_284/1/b literal origin 108,285 rot 1
+inst copper2_284/2 module origin 108,286 rot 1 box 0,0,0,0
+inst copper2_284/2/b literal origin 108,286 rot 1
+inst copper2_284/3 module origin 108,287 rot 1 box 0,0,0,0
+inst copper2_284/3/b literal origin 108,287 rot 1
+inst copper2_284/4 module origin 108,288 rot 1 box 0,0,0,0
+inst copper2_284/4/b literal origin 108,288 rot 1
+inst copper2_284/5 module origin 108,289 rot 1 box 0,0,0,0
+inst copper2_284/5/b literal origin 108,289 rot 1
+inst copper2_284/6 module origin 108,290 rot 1 box 0,0,0,0
+inst copper2_284/6/b literal origin 108,290 rot 1
+inst copper2_284/7 module origin 108,291 rot 1 box 0,0,0,0
+inst copper2_284/7/b literal origin 108,291 rot 1
+inst copper2_284/8 module origin 108,292 rot 1 box 0,0,0,0
+inst copper2_284/8/b literal origin 108,292 rot 1
+inst copper2_284/9 module origin 108,293 rot 1 box 0,0,0,0
+inst copper2_284/9/b literal origin 108,293 rot 1
+inst copper2_284/10 module origin 108,294 rot 1 box 0,0,0,0
+inst copper2_284/10/b literal origin 108,294 rot 1
+inst copper2_284/11 module origin 108,295 rot 1 box 0,0,0,0
+inst copper2_284/11/b literal origin 108,295 rot 1
+inst copper2_284/12 module origin 108,296 rot 1 box 0,0,0,0
+inst copper2_284/12/b literal origin 108,296 rot 1
+inst copper2_284/13 module origin 108,297 rot 1 box 0,0,0,0
+inst copper2_284/13/b literal origin 108,297 rot 1
+inst copper2_284/14 module origin 108,298 rot 1 box 0,0,0,0
+inst copper2_284/14/b literal origin 108,298 rot 1
+inst copper2_284/15 module origin 108,299 rot 1 box 0,0,0,0
+inst copper2_284/15/b literal origin 108,299 rot 1
+inst copper2_284/16 module origin 108,300 rot 1 box 0,0,0,0
+inst copper2_284/16/b literal origin 108,300 rot 1
+inst copper2_284/17 module origin 108,301 rot 1 box 0,0,0,0
+inst copper2_284/17/b literal origin 108,301 rot 1
+inst copper2_307 stack origin 108,307 rot 1
+inst copper2_307/0 module origin 108,307 rot 1 box 0,0,0,0
+inst copper2_307/0/b literal origin 108,307 rot 1
+inst copper2_307/1 module origin 108,308 rot 1 box 0,0,0,0
+inst copper2_307/1/b literal origin 108,308 rot 1
+inst copper2_307/2 module origin 108,309 rot 1 box 0,0,0,0
+inst copper2_307/2/b literal origin 108,309 rot 1
+inst copper2_307/3 module origin 108,310 rot 1 box 0,0,0,0
+inst copper2_307/3/b literal origin 108,310 rot 1
+inst copper2_307/4 module origin 108,311 rot 1 box 0,0,0,0
+inst copper2_307/4/b literal origin 108,311 rot 1
+inst copper2_307/5 module origin 108,312 rot 1 box 0,0,0,0
+inst copper2_307/5/b literal origin 108,312 rot 1
+inst copper2_307/6 module origin 108,313 rot 1 box 0,0,0,0
+inst copper2_307/6/b literal origin 108,313 rot 1
+inst copper2_307/7 module origin 108,314 rot 1 box 0,0,0,0
+inst copper2_307/7/b literal origin 108,314 rot 1
+inst copper2_307/8 module origin 108,315 rot 1 box 0,0,0,0
+inst copper2_307/8/b literal origin 108,315 rot 1
+inst copper2_307/9 module origin 108,316 rot 1 box 0,0,0,0
+inst copper2_307/9/b literal origin 108,316 rot 1
+inst copper2_307/10 module origin 108,317 rot 1 box 0,0,0,0
+inst copper2_307/10/b literal origin 108,317 rot 1
+inst copper2_307/11 module origin 108,318 rot 1 box 0,0,0,0
+inst copper2_307/11/b literal origin 108,318 rot 1
+inst copper2_307/12 module origin 108,319 rot 1 box 0,0,0,0
+inst copper2_307/12/b literal origin 108,319 rot 1
+inst copper3_284 stack origin 109,284 rot 1
+inst copper3_284/0 module origin 109,284 rot 1 box 0,0,0,0
+inst copper3_284/0/b literal origin 109,284 rot 1
+inst copper3_284/1 module origin 109,285 rot 1 box 0,0,0,0
+inst copper3_284/1/b literal origin 109,285 rot 1
+inst copper3_284/2 module origin 109,286 rot 1 box 0,0,0,0
+inst copper3_284/2/b literal origin 109,286 rot 1
+inst copper3_284/3 module origin 109,287 rot 1 box 0,0,0,0
+inst copper3_284/3/b literal origin 109,287 rot 1
+inst copper3_284/4 module origin 109,288 rot 1 box 0,0,0,0
+inst copper3_284/4/b literal origin 109,288 rot 1
+inst copper3_284/5 module origin 109,289 rot 1 box 0,0,0,0
+inst copper3_284/5/b literal origin 109,289 rot 1
+inst copper3_284/6 module origin 109,290 rot 1 box 0,0,0,0
+inst copper3_284/6/b literal origin 109,290 rot 1
+inst copper3_284/7 module origin 109,291 rot 1 box 0,0,0,0
+inst copper3_284/7/b literal origin 109,291 rot 1
+inst copper3_284/8 module origin 109,292 rot 1 box 0,0,0,0
+inst copper3_284/8/b literal origin 109,292 rot 1
+inst copper3_284/9 module origin 109,293 rot 1 box 0,0,0,0
+inst copper3_284/9/b literal origin 109,293 rot 1
+inst copper3_284/10 module origin 109,294 rot 1 box 0,0,0,0
+inst copper3_284/10/b literal origin 109,294 rot 1
+inst copper3_284/11 module origin 109,295 rot 1 box 0,0,0,0
+inst copper3_284/11/b literal origin 109,295 rot 1
+inst copper3_284/12 module origin 109,296 rot 1 box 0,0,0,0
+inst copper3_284/12/b literal origin 109,296 rot 1
+inst copper3_284/13 module origin 109,297 rot 1 box 0,0,0,0
+inst copper3_284/13/b literal origin 109,297 rot 1
+inst copper3_284/14 module origin 109,298 rot 1 box 0,0,0,0
+inst copper3_284/14/b literal origin 109,298 rot 1
+inst copper3_284/15 module origin 109,299 rot 1 box 0,0,0,0
+inst copper3_284/15/b literal origin 109,299 rot 1
+inst copper3_284/16 module origin 109,300 rot 1 box 0,0,0,0
+inst copper3_284/16/b literal origin 109,300 rot 1
+inst copper3_284/17 module origin 109,301 rot 1 box 0,0,0,0
+inst copper3_284/17/b literal origin 109,301 rot 1
+inst copper3_307 stack origin 109,307 rot 1
+inst copper3_307/0 module origin 109,307 rot 1 box 0,0,0,0
+inst copper3_307/0/b literal origin 109,307 rot 1
+inst copper3_307/1 module origin 109,308 rot 1 box 0,0,0,0
+inst copper3_307/1/b literal origin 109,308 rot 1
+inst copper3_307/2 module origin 109,309 rot 1 box 0,0,0,0
+inst copper3_307/2/b literal origin 109,309 rot 1
+inst copper3_307/3 module origin 109,310 rot 1 box 0,0,0,0
+inst copper3_307/3/b literal origin 109,310 rot 1
+inst copper3_307/4 module origin 109,311 rot 1 box 0,0,0,0
+inst copper3_307/4/b literal origin 109,311 rot 1
+inst copper3_307/5 module origin 109,312 rot 1 box 0,0,0,0
+inst copper3_307/5/b literal origin 109,312 rot 1
+inst copper3_307/6 module origin 109,313 rot 1 box 0,0,0,0
+inst copper3_307/6/b literal origin 109,313 rot 1
+inst copper3_307/7 module origin 109,314 rot 1 box 0,0,0,0
+inst copper3_307/7/b literal origin 109,314 rot 1
+inst copper3_307/8 module origin 109,315 rot 1 box 0,0,0,0
+inst copper3_307/8/b literal origin 109,315 rot 1
+inst copper3_307/9 module origin 109,316 rot 1 box 0,0,0,0
+inst copper3_307/9/b literal origin 109,316 rot 1
+inst copper3_307/10 module origin 109,317 rot 1 box 0,0,0,0
+inst copper3_307/10/b literal origin 109,317 rot 1
+inst copper3_307/11 module origin 109,318 rot 1 box 0,0,0,0
+inst copper3_307/11/b literal origin 109,318 rot 1
+inst copper3_307/12 module origin 109,319 rot 1 box 0,0,0,0
+inst copper3_307/12/b literal origin 109,319 rot 1
+inst copper_306t module origin 106,302 rot 0 box -1,0,3,4
+inst copper_306t/s literal origin 106,302 rot 0
+inst iron0_284 stack origin 100,284 rot 1
+inst iron0_284/0 module origin 100,284 rot 1 box 0,0,0,0
+inst iron0_284/0/b literal origin 100,284 rot 1
+inst iron0_284/1 module origin 100,285 rot 1 box 0,0,0,0
+inst iron0_284/1/b literal origin 100,285 rot 1
+inst iron0_284/2 module origin 100,286 rot 1 box 0,0,0,0
+inst iron0_284/2/b literal origin 100,286 rot 1
+inst iron0_284/3 module origin 100,287 rot 1 box 0,0,0,0
+inst iron0_284/3/b literal origin 100,287 rot 1
+inst iron0_284/4 module origin 100,288 rot 1 box 0,0,0,0
+inst iron0_284/4/b literal origin 100,288 rot 1
+inst iron0_284/5 module origin 100,289 rot 1 box 0,0,0,0
+inst iron0_284/5/b literal origin 100,289 rot 1
+inst iron0_284/6 module origin 100,290 rot 1 box 0,0,0,0
+inst iron0_284/6/b literal origin 100,290 rot 1
+inst iron0_284/7 module origin 100,291 rot 1 box 0,0,0,0
+inst iron0_284/7/b literal origin 100,291 rot 1
+inst iron0_284/8 module origin 100,292 rot 1 box 0,0,0,0
+inst iron0_284/8/b literal origin 100,292 rot 1
+inst iron0_284/9 module origin 100,293 rot 1 box 0,0,0,0
+inst iron0_284/9/b literal origin 100,293 rot 1
+inst iron0_284/10 module origin 100,294 rot 1 box 0,0,0,0
+inst iron0_284/10/b literal origin 100,294 rot 1
+inst iron0_300 stack origin 100,300 rot 1
+inst iron0_300/0 module origin 100,300 rot 1 box 0,0,0,0
+inst iron0_300/0/b literal origin 100,300 rot 1
+inst iron0_300/1 module origin 100,301 rot 1 box 0,0,0,0
+inst iron0_300/1/b literal origin 100,301 rot 1
+inst iron0_300/2 module origin 100,302 rot 1 box 0,0,0,0
+inst iron0_300/2/b literal origin 100,302 rot 1
+inst iron0_300/3 module origin 100,303 rot 1 box 0,0,0,0
+inst iron0_300/3/b literal origin 100,303 rot 1
+inst iron0_300/4 module origin 100,304 rot 1 box 0,0,0,0
+inst iron0_300/4/b literal origin 100,304 rot 1
+inst iron0_300/5 module origin 100,305 rot 1 box 0,0,0,0
+inst iron0_300/5/b literal origin 100,305 rot 1
+inst iron0_300/6 module origin 100,306 rot 1 box 0,0,0,0
+inst iron0_300/6/b literal origin 100,306 rot 1
+inst iron0_300/7 module origin 100,307 rot 1 box 0,0,0,0
+inst iron0_300/7/b literal origin 100,307 rot 1
+inst iron0_300/8 module origin 100,308 rot 1 box 0,0,0,0
+inst iron0_300/8/b literal origin 100,308 rot 1
+inst iron0_300/9 module origin 100,309 rot 1 box 0,0,0,0
+inst iron0_300/9/b literal origin 100,309 rot 1
+inst iron0_300/10 module origin 100,310 rot 1 box 0,0,0,0
+inst iron0_300/10/b literal origin 100,310 rot 1
+inst iron0_300/11 module origin 100,311 rot 1 box 0,0,0,0
+inst iron0_300/11/b literal origin 100,311 rot 1
+inst iron0_300/12 module origin 100,312 rot 1 box 0,0,0,0
+inst iron0_300/12/b literal origin 100,312 rot 1
+inst iron0_300/13 module origin 100,313 rot 1 box 0,0,0,0
+inst iron0_300/13/b literal origin 100,313 rot 1
+inst iron0_300/14 module origin 100,314 rot 1 box 0,0,0,0
+inst iron0_300/14/b literal origin 100,314 rot 1
+inst iron0_300/15 module origin 100,315 rot 1 box 0,0,0,0
+inst iron0_300/15/b literal origin 100,315 rot 1
+inst iron0_300/16 module origin 100,316 rot 1 box 0,0,0,0
+inst iron0_300/16/b literal origin 100,316 rot 1
+inst iron0_300/17 module origin 100,317 rot 1 box 0,0,0,0
+inst iron0_300/17/b literal origin 100,317 rot 1
+inst iron0_300/18 module origin 100,318 rot 1 box 0,0,0,0
+inst iron0_300/18/b literal origin 100,318 rot 1
+inst iron0_300/19 module origin 100,319 rot 1 box 0,0,0,0
+inst iron0_300/19/b literal origin 100,319 rot 1
+inst iron1_284 stack origin 101,284 rot 1
+inst iron1_284/0 module origin 101,284 rot 1 box 0,0,0,0
+inst iron1_284/0/b literal origin 101,284 rot 1
+inst iron1_284/1 module origin 101,285 rot 1 box 0,0,0,0
+inst iron1_284/1/b literal origin 101,285 rot 1
+inst iron1_284/2 module origin 101,286 rot 1 box 0,0,0,0
+inst iron1_284/2/b literal origin 101,286 rot 1
+inst iron1_284/3 module origin 101,287 rot 1 box 0,0,0,0
+inst iron1_284/3/b literal origin 101,287 rot 1
+inst iron1_284/4 module origin 101,288 rot 1 box 0,0,0,0
+inst iron1_284/4/b literal origin 101,288 rot 1
+inst iron1_284/5 module origin 101,289 rot 1 box 0,0,0,0
+inst iron1_284/5/b literal origin 101,289 rot 1
+inst iron1_284/6 module origin 101,290 rot 1 box 0,0,0,0
+inst iron1_284/6/b literal origin 101,290 rot 1
+inst iron1_284/7 module origin 101,291 rot 1 box 0,0,0,0
+inst iron1_284/7/b literal origin 101,291 rot 1
+inst iron1_284/8 module origin 101,292 rot 1 box 0,0,0,0
+inst iron1_284/8/b literal origin 101,292 rot 1
+inst iron1_284/9 module origin 101,293 rot 1 box 0,0,0,0
+inst iron1_284/9/b literal origin 101,293 rot 1
+inst iron1_284/10 module origin 101,294 rot 1 box 0,0,0,0
+inst iron1_284/10/b literal origin 101,294 rot 1
+inst iron1_300 stack origin 101,300 rot 1
+inst iron1_300/0 module origin 101,300 rot 1 box 0,0,0,0
+inst iron1_300/0/b literal origin 101,300 rot 1
+inst iron1_300/1 module origin 101,301 rot 1 box 0,0,0,0
+inst iron1_300/1/b literal origin 101,301 rot 1
+inst iron1_300/2 module origin 101,302 rot 1 box 0,0,0,0
+inst iron1_300/2/b literal origin 101,302 rot 1
+inst iron1_300/3 module origin 101,303 rot 1 box 0,0,0,0
+inst iron1_300/3/b literal origin 101,303 rot 1
+inst iron1_300/4 module origin 101,304 rot 1 box 0,0,0,0
+inst iron1_300/4/b literal origin 101,304 rot 1
+inst iron1_300/5 module origin 101,305 rot 1 box 0,0,0,0
+inst iron1_300/5/b literal origin 101,305 rot 1
+inst iron1_300/6 module origin 101,306 rot 1 box 0,0,0,0
+inst iron1_300/6/b literal origin 101,306 rot 1
+inst iron1_300/7 module origin 101,307 rot 1 box 0,0,0,0
+inst iron1_300/7/b literal origin 101,307 rot 1
+inst iron1_300/8 module origin 101,308 rot 1 box 0,0,0,0
+inst iron1_300/8/b literal origin 101,308 rot 1
+inst iron1_300/9 module origin 101,309 rot 1 box 0,0,0,0
+inst iron1_300/9/b literal origin 101,309 rot 1
+inst iron1_300/10 module origin 101,310 rot 1 box 0,0,0,0
+inst iron1_300/10/b literal origin 101,310 rot 1
+inst iron1_300/11 module origin 101,311 rot 1 box 0,0,0,0
+inst iron1_300/11/b literal origin 101,311 rot 1
+inst iron1_300/12 module origin 101,312 rot 1 box 0,0,0,0
+inst iron1_300/12/b literal origin 101,312 rot 1
+inst iron1_300/13 module origin 101,313 rot 1 box 0,0,0,0
+inst iron1_300/13/b literal origin 101,313 rot 1
+inst iron1_300/14 module origin 101,314 rot 1 box 0,0,0,0
+inst iron1_300/14/b literal origin 101,314 rot 1
+inst iron1_300/15 module origin 101,315 rot 1 box 0,0,0,0
+inst iron1_300/15/b literal origin 101,315 rot 1
+inst iron1_300/16 module origin 101,316 rot 1 box 0,0,0,0
+inst iron1_300/16/b literal origin 101,316 rot 1
+inst iron1_300/17 module origin 101,317 rot 1 box 0,0,0,0
+inst iron1_300/17/b literal origin 101,317 rot 1
+inst iron1_300/18 module origin 101,318 rot 1 box 0,0,0,0
+inst iron1_300/18/b literal origin 101,318 rot 1
+inst iron1_300/19 module origin 101,319 rot 1 box 0,0,0,0
+inst iron1_300/19/b literal origin 101,319 rot 1
+inst iron2_284 stack origin 102,284 rot 1
+inst iron2_284/0 module origin 102,284 rot 1 box 0,0,0,0
+inst iron2_284/0/b literal origin 102,284 rot 1
+inst iron2_284/1 module origin 102,285 rot 1 box 0,0,0,0
+inst iron2_284/1/b literal origin 102,285 rot 1
+inst iron2_284/2 module origin 102,286 rot 1 box 0,0,0,0
+inst iron2_284/2/b literal origin 102,286 rot 1
+inst iron2_284/3 module origin 102,287 rot 1 box 0,0,0,0
+inst iron2_284/3/b literal origin 102,287 rot 1
+inst iron2_284/4 module origin 102,288 rot 1 box 0,0,0,0
+inst iron2_284/4/b literal origin 102,288 rot 1
+inst iron2_284/5 module origin 102,289 rot 1 box 0,0,0,0
+inst iron2_284/5/b literal origin 102,289 rot 1
+inst iron2_284/6 module origin 102,290 rot 1 box 0,0,0,0
+inst iron2_284/6/b literal origin 102,290 rot 1
+inst iron2_284/7 module origin 102,291 rot 1 box 0,0,0,0
+inst iron2_284/7/b literal origin 102,291 rot 1
+inst iron2_284/8 module origin 102,292 rot 1 box 0,0,0,0
+inst iron2_284/8/b literal origin 102,292 rot 1
+inst iron2_284/9 module origin 102,293 rot 1 box 0,0,0,0
+inst iron2_284/9/b literal origin 102,293 rot 1
+inst iron2_284/10 module origin 102,294 rot 1 box 0,0,0,0
+inst iron2_284/10/b literal origin 102,294 rot 1
+inst iron2_300 stack origin 102,300 rot 1
+inst iron2_300/0 module origin 102,300 rot 1 box 0,0,0,0
+inst iron2_300/0/b literal origin 102,300 rot 1
+inst iron2_300/1 module origin 102,301 rot 1 box 0,0,0,0
+inst iron2_300/1/b literal origin 102,301 rot 1
+inst iron2_300/2 module origin 102,302 rot 1 box 0,0,0,0
+inst iron2_300/2/b literal origin 102,302 rot 1
+inst iron2_300/3 module origin 102,303 rot 1 box 0,0,0,0
+inst iron2_300/3/b literal origin 102,303 rot 1
+inst iron2_300/4 module origin 102,304 rot 1 box 0,0,0,0
+inst iron2_300/4/b literal origin 102,304 rot 1
+inst iron2_300/5 module origin 102,305 rot 1 box 0,0,0,0
+inst iron2_300/5/b literal origin 102,305 rot 1
+inst iron2_300/6 module origin 102,306 rot 1 box 0,0,0,0
+inst iron2_300/6/b literal origin 102,306 rot 1
+inst iron2_300/7 module origin 102,307 rot 1 box 0,0,0,0
+inst iron2_300/7/b literal origin 102,307 rot 1
+inst iron2_300/8 module origin 102,308 rot 1 box 0,0,0,0
+inst iron2_300/8/b literal origin 102,308 rot 1
+inst iron2_300/9 module origin 102,309 rot 1 box 0,0,0,0
+inst iron2_300/9/b literal origin 102,309 rot 1
+inst iron2_300/10 module origin 102,310 rot 1 box 0,0,0,0
+inst iron2_300/10/b literal origin 102,310 rot 1
+inst iron2_300/11 module origin 102,311 rot 1 box 0,0,0,0
+inst iron2_300/11/b literal origin 102,311 rot 1
+inst iron2_300/12 module origin 102,312 rot 1 box 0,0,0,0
+inst iron2_300/12/b literal origin 102,312 rot 1
+inst iron2_300/13 module origin 102,313 rot 1 box 0,0,0,0
+inst iron2_300/13/b literal origin 102,313 rot 1
+inst iron2_300/14 module origin 102,314 rot 1 box 0,0,0,0
+inst iron2_300/14/b literal origin 102,314 rot 1
+inst iron2_300/15 module origin 102,315 rot 1 box 0,0,0,0
+inst iron2_300/15/b literal origin 102,315 rot 1
+inst iron2_300/16 module origin 102,316 rot 1 box 0,0,0,0
+inst iron2_300/16/b literal origin 102,316 rot 1
+inst iron2_300/17 module origin 102,317 rot 1 box 0,0,0,0
+inst iron2_300/17/b literal origin 102,317 rot 1
+inst iron2_300/18 module origin 102,318 rot 1 box 0,0,0,0
+inst iron2_300/18/b literal origin 102,318 rot 1
+inst iron2_300/19 module origin 102,319 rot 1 box 0,0,0,0
+inst iron2_300/19/b literal origin 102,319 rot 1
+inst iron3_284 stack origin 103,284 rot 1
+inst iron3_284/0 module origin 103,284 rot 1 box 0,0,0,0
+inst iron3_284/0/b literal origin 103,284 rot 1
+inst iron3_284/1 module origin 103,285 rot 1 box 0,0,0,0
+inst iron3_284/1/b literal origin 103,285 rot 1
+inst iron3_284/2 module origin 103,286 rot 1 box 0,0,0,0
+inst iron3_284/2/b literal origin 103,286 rot 1
+inst iron3_284/3 module origin 103,287 rot 1 box 0,0,0,0
+inst iron3_284/3/b literal origin 103,287 rot 1
+inst iron3_284/4 module origin 103,288 rot 1 box 0,0,0,0
+inst iron3_284/4/b literal origin 103,288 rot 1
+inst iron3_284/5 module origin 103,289 rot 1 box 0,0,0,0
+inst iron3_284/5/b literal origin 103,289 rot 1
+inst iron3_284/6 module origin 103,290 rot 1 box 0,0,0,0
+inst iron3_284/6/b literal origin 103,290 rot 1
+inst iron3_284/7 module origin 103,291 rot 1 box 0,0,0,0
+inst iron3_284/7/b literal origin 103,291 rot 1
+inst iron3_284/8 module origin 103,292 rot 1 box 0,0,0,0
+inst iron3_284/8/b literal origin 103,292 rot 1
+inst iron3_284/9 module origin 103,293 rot 1 box 0,0,0,0
+inst iron3_284/9/b literal origin 103,293 rot 1
+inst iron3_284/10 module origin 103,294 rot 1 box 0,0,0,0
+inst iron3_284/10/b literal origin 103,294 rot 1
+inst iron3_300 stack origin 103,300 rot 1
+inst iron3_300/0 module origin 103,300 rot 1 box 0,0,0,0
+inst iron3_300/0/b literal origin 103,300 rot 1
+inst iron3_300/1 module origin 103,301 rot 1 box 0,0,0,0
+inst iron3_300/1/b literal origin 103,301 rot 1
+inst iron3_300/2 module origin 103,302 rot 1 box 0,0,0,0
+inst iron3_300/2/b literal origin 103,302 rot 1
+inst iron3_300/3 module origin 103,303 rot 1 box 0,0,0,0
+inst iron3_300/3/b literal origin 103,303 rot 1
+inst iron3_300/4 module origin 103,304 rot 1 box 0,0,0,0
+inst iron3_300/4/b literal origin 103,304 rot 1
+inst iron3_300/5 module origin 103,305 rot 1 box 0,0,0,0
+inst iron3_300/5/b literal origin 103,305 rot 1
+inst iron3_300/6 module origin 103,306 rot 1 box 0,0,0,0
+inst iron3_300/6/b literal origin 103,306 rot 1
+inst iron3_300/7 module origin 103,307 rot 1 box 0,0,0,0
+inst iron3_300/7/b literal origin 103,307 rot 1
+inst iron3_300/8 module origin 103,308 rot 1 box 0,0,0,0
+inst iron3_300/8/b literal origin 103,308 rot 1
+inst iron3_300/9 module origin 103,309 rot 1 box 0,0,0,0
+inst iron3_300/9/b literal origin 103,309 rot 1
+inst iron3_300/10 module origin 103,310 rot 1 box 0,0,0,0
+inst iron3_300/10/b literal origin 103,310 rot 1
+inst iron3_300/11 module origin 103,311 rot 1 box 0,0,0,0
+inst iron3_300/11/b literal origin 103,311 rot 1
+inst iron3_300/12 module origin 103,312 rot 1 box 0,0,0,0
+inst iron3_300/12/b literal origin 103,312 rot 1
+inst iron3_300/13 module origin 103,313 rot 1 box 0,0,0,0
+inst iron3_300/13/b literal origin 103,313 rot 1
+inst iron3_300/14 module origin 103,314 rot 1 box 0,0,0,0
+inst iron3_300/14/b literal origin 103,314 rot 1
+inst iron3_300/15 module origin 103,315 rot 1 box 0,0,0,0
+inst iron3_300/15/b literal origin 103,315 rot 1
+inst iron3_300/16 module origin 103,316 rot 1 box 0,0,0,0
+inst iron3_300/16/b literal origin 103,316 rot 1
+inst iron3_300/17 module origin 103,317 rot 1 box 0,0,0,0
+inst iron3_300/17/b literal origin 103,317 rot 1
+inst iron3_300/18 module origin 103,318 rot 1 box 0,0,0,0
+inst iron3_300/18/b literal origin 103,318 rot 1
+inst iron3_300/19 module origin 103,319 rot 1 box 0,0,0,0
+inst iron3_300/19/b literal origin 103,319 rot 1
+inst iron_299t module origin 100,295 rot 0 box -1,0,3,4
+inst iron_299t/s literal origin 100,295 rot 0
+net circuit0_284/0/a
+net circuit0_284/1/a
+net circuit0_284/2/a
+net circuit0_284/3/a
+net circuit0_284/4/a
+net circuit0_284/5/a
+net circuit0_284/6/a
+net circuit0_284/7/a
+net circuit0_284/8/a
+net circuit0_284/9/a
+net circuit0_284/10/a
+net circuit0_284/mate0.0
+net circuit0_284/mate0.1
+net circuit0_284/mate0.2
+net circuit0_284/mate0.3
+net circuit0_284/mate0.4
+net circuit0_284/mate0.5
+net circuit0_284/mate0.6
+net circuit0_284/mate0.7
+net circuit0_284/mate0.8
+net circuit0_284/mate0.9
+net circuit0_298
+net circuit0_298/0/a
+net circuit0_298/1/a
+net circuit0_298/2/a
+net circuit0_298/3/a
+net circuit0_298/4/a
+net circuit0_298/5/a
+net circuit0_298/6/a
+net circuit0_298/7/a
+net circuit0_298/8/a
+net circuit0_298/9/a
+net circuit0_298/10/a
+net circuit0_298/11/a
+net circuit0_298/12/a
+net circuit0_298/13/a
+net circuit0_298/14/a
+net circuit0_298/15/a
+net circuit0_298/16/a
+net circuit0_298/17/a
+net circuit0_298/18/a
+net circuit0_298/19/a
+net circuit0_298/20/a
+net circuit0_298/21/a
+net circuit0_298/mate0.0
+net circuit0_298/mate0.1
+net circuit0_298/mate0.2
+net circuit0_298/mate0.3
+net circuit0_298/mate0.4
+net circuit0_298/mate0.5
+net circuit0_298/mate0.6
+net circuit0_298/mate0.7
+net circuit0_298/mate0.8
+net circuit0_298/mate0.9
+net circuit0_298/mate0.10
+net circuit0_298/mate0.11
+net circuit0_298/mate0.12
+net circuit0_298/mate0.13
+net circuit0_298/mate0.14
+net circuit0_298/mate0.15
+net circuit0_298/mate0.16
+net circuit0_298/mate0.17
+net circuit0_298/mate0.18
+net circuit0_298/mate0.19
+net circuit0_298/mate0.20
+net circuit0_at284
+net circuit0_on319
+net circuit1_284/0/a
+net circuit1_284/1/a
+net circuit1_284/2/a
+net circuit1_284/3/a
+net circuit1_284/4/a
+net circuit1_284/5/a
+net circuit1_284/6/a
+net circuit1_284/7/a
+net circuit1_284/8/a
+net circuit1_284/9/a
+net circuit1_284/10/a
+net circuit1_284/mate0.0
+net circuit1_284/mate0.1
+net circuit1_284/mate0.2
+net circuit1_284/mate0.3
+net circuit1_284/mate0.4
+net circuit1_284/mate0.5
+net circuit1_284/mate0.6
+net circuit1_284/mate0.7
+net circuit1_284/mate0.8
+net circuit1_284/mate0.9
+net circuit1_298
+net circuit1_298/0/a
+net circuit1_298/1/a
+net circuit1_298/2/a
+net circuit1_298/3/a
+net circuit1_298/4/a
+net circuit1_298/5/a
+net circuit1_298/6/a
+net circuit1_298/7/a
+net circuit1_298/8/a
+net circuit1_298/9/a
+net circuit1_298/10/a
+net circuit1_298/11/a
+net circuit1_298/12/a
+net circuit1_298/13/a
+net circuit1_298/14/a
+net circuit1_298/15/a
+net circuit1_298/16/a
+net circuit1_298/17/a
+net circuit1_298/18/a
+net circuit1_298/19/a
+net circuit1_298/20/a
+net circuit1_298/21/a
+net circuit1_298/mate0.0
+net circuit1_298/mate0.1
+net circuit1_298/mate0.2
+net circuit1_298/mate0.3
+net circuit1_298/mate0.4
+net circuit1_298/mate0.5
+net circuit1_298/mate0.6
+net circuit1_298/mate0.7
+net circuit1_298/mate0.8
+net circuit1_298/mate0.9
+net circuit1_298/mate0.10
+net circuit1_298/mate0.11
+net circuit1_298/mate0.12
+net circuit1_298/mate0.13
+net circuit1_298/mate0.14
+net circuit1_298/mate0.15
+net circuit1_298/mate0.16
+net circuit1_298/mate0.17
+net circuit1_298/mate0.18
+net circuit1_298/mate0.19
+net circuit1_298/mate0.20
+net circuit1_at284
+net circuit1_on319
+net circuit_297
+net circuit_297_0
+net circuit_297_1
+net circuit_297t/pool
+net copper0_284/0/a
+net copper0_284/1/a
+net copper0_284/2/a
+net copper0_284/3/a
+net copper0_284/4/a
+net copper0_284/5/a
+net copper0_284/6/a
+net copper0_284/7/a
+net copper0_284/8/a
+net copper0_284/9/a
+net copper0_284/10/a
+net copper0_284/11/a
+net copper0_284/12/a
+net copper0_284/13/a
+net copper0_284/14/a
+net copper0_284/15/a
+net copper0_284/16/a
+net copper0_284/17/a
+net copper0_284/mate0.0
+net copper0_284/mate0.1
+net copper0_284/mate0.2
+net copper0_284/mate0.3
+net copper0_284/mate0.4
+net copper0_284/mate0.5
+net copper0_284/mate0.6
+net copper0_284/mate0.7
+net copper0_284/mate0.8
+net copper0_284/mate0.9
+net copper0_284/mate0.10
+net copper0_284/mate0.11
+net copper0_284/mate0.12
+net copper0_284/mate0.13
+net copper0_284/mate0.14
+net copper0_284/mate0.15
+net copper0_284/mate0.16
+net copper0_307
+net copper0_307/0/a
+net copper0_307/1/a
+net copper0_307/2/a
+net copper0_307/3/a
+net copper0_307/4/a
+net copper0_307/5/a
+net copper0_307/6/a
+net copper0_307/7/a
+net copper0_307/8/a
+net copper0_307/9/a
+net copper0_307/10/a
+net copper0_307/11/a
+net copper0_307/12/a
+net copper0_307/mate0.0
+net copper0_307/mate0.1
+net copper0_307/mate0.2
+net copper0_307/mate0.3
+net copper0_307/mate0.4
+net copper0_307/mate0.5
+net copper0_307/mate0.6
+net copper0_307/mate0.7
+net copper0_307/mate0.8
+net copper0_307/mate0.9
+net copper0_307/mate0.10
+net copper0_307/mate0.11
+net copper0_at284
+net copper0_on319
+net copper1_284/0/a
+net copper1_284/1/a
+net copper1_284/2/a
+net copper1_284/3/a
+net copper1_284/4/a
+net copper1_284/5/a
+net copper1_284/6/a
+net copper1_284/7/a
+net copper1_284/8/a
+net copper1_284/9/a
+net copper1_284/10/a
+net copper1_284/11/a
+net copper1_284/12/a
+net copper1_284/13/a
+net copper1_284/14/a
+net copper1_284/15/a
+net copper1_284/16/a
+net copper1_284/17/a
+net copper1_284/mate0.0
+net copper1_284/mate0.1
+net copper1_284/mate0.2
+net copper1_284/mate0.3
+net copper1_284/mate0.4
+net copper1_284/mate0.5
+net copper1_284/mate0.6
+net copper1_284/mate0.7
+net copper1_284/mate0.8
+net copper1_284/mate0.9
+net copper1_284/mate0.10
+net copper1_284/mate0.11
+net copper1_284/mate0.12
+net copper1_284/mate0.13
+net copper1_284/mate0.14
+net copper1_284/mate0.15
+net copper1_284/mate0.16
+net copper1_307
+net copper1_307/0/a
+net copper1_307/1/a
+net copper1_307/2/a
+net copper1_307/3/a
+net copper1_307/4/a
+net copper1_307/5/a
+net copper1_307/6/a
+net copper1_307/7/a
+net copper1_307/8/a
+net copper1_307/9/a
+net copper1_307/10/a
+net copper1_307/11/a
+net copper1_307/12/a
+net copper1_307/mate0.0
+net copper1_307/mate0.1
+net copper1_307/mate0.2
+net copper1_307/mate0.3
+net copper1_307/mate0.4
+net copper1_307/mate0.5
+net copper1_307/mate0.6
+net copper1_307/mate0.7
+net copper1_307/mate0.8
+net copper1_307/mate0.9
+net copper1_307/mate0.10
+net copper1_307/mate0.11
+net copper1_at284
+net copper1_on319
+net copper2_284/0/a
+net copper2_284/1/a
+net copper2_284/2/a
+net copper2_284/3/a
+net copper2_284/4/a
+net copper2_284/5/a
+net copper2_284/6/a
+net copper2_284/7/a
+net copper2_284/8/a
+net copper2_284/9/a
+net copper2_284/10/a
+net copper2_284/11/a
+net copper2_284/12/a
+net copper2_284/13/a
+net copper2_284/14/a
+net copper2_284/15/a
+net copper2_284/16/a
+net copper2_284/17/a
+net copper2_284/mate0.0
+net copper2_284/mate0.1
+net copper2_284/mate0.2
+net copper2_284/mate0.3
+net copper2_284/mate0.4
+net copper2_284/mate0.5
+net copper2_284/mate0.6
+net copper2_284/mate0.7
+net copper2_284/mate0.8
+net copper2_284/mate0.9
+net copper2_284/mate0.10
+net copper2_284/mate0.11
+net copper2_284/mate0.12
+net copper2_284/mate0.13
+net copper2_284/mate0.14
+net copper2_284/mate0.15
+net copper2_284/mate0.16
+net copper2_307
+net copper2_307/0/a
+net copper2_307/1/a
+net copper2_307/2/a
+net copper2_307/3/a
+net copper2_307/4/a
+net copper2_307/5/a
+net copper2_307/6/a
+net copper2_307/7/a
+net copper2_307/8/a
+net copper2_307/9/a
+net copper2_307/10/a
+net copper2_307/11/a
+net copper2_307/12/a
+net copper2_307/mate0.0
+net copper2_307/mate0.1
+net copper2_307/mate0.2
+net copper2_307/mate0.3
+net copper2_307/mate0.4
+net copper2_307/mate0.5
+net copper2_307/mate0.6
+net copper2_307/mate0.7
+net copper2_307/mate0.8
+net copper2_307/mate0.9
+net copper2_307/mate0.10
+net copper2_307/mate0.11
+net copper2_at284
+net copper2_on319
+net copper3_284/0/a
+net copper3_284/1/a
+net copper3_284/2/a
+net copper3_284/3/a
+net copper3_284/4/a
+net copper3_284/5/a
+net copper3_284/6/a
+net copper3_284/7/a
+net copper3_284/8/a
+net copper3_284/9/a
+net copper3_284/10/a
+net copper3_284/11/a
+net copper3_284/12/a
+net copper3_284/13/a
+net copper3_284/14/a
+net copper3_284/15/a
+net copper3_284/16/a
+net copper3_284/17/a
+net copper3_284/mate0.0
+net copper3_284/mate0.1
+net copper3_284/mate0.2
+net copper3_284/mate0.3
+net copper3_284/mate0.4
+net copper3_284/mate0.5
+net copper3_284/mate0.6
+net copper3_284/mate0.7
+net copper3_284/mate0.8
+net copper3_284/mate0.9
+net copper3_284/mate0.10
+net copper3_284/mate0.11
+net copper3_284/mate0.12
+net copper3_284/mate0.13
+net copper3_284/mate0.14
+net copper3_284/mate0.15
+net copper3_284/mate0.16
+net copper3_307
+net copper3_307/0/a
+net copper3_307/1/a
+net copper3_307/2/a
+net copper3_307/3/a
+net copper3_307/4/a
+net copper3_307/5/a
+net copper3_307/6/a
+net copper3_307/7/a
+net copper3_307/8/a
+net copper3_307/9/a
+net copper3_307/10/a
+net copper3_307/11/a
+net copper3_307/12/a
+net copper3_307/mate0.0
+net copper3_307/mate0.1
+net copper3_307/mate0.2
+net copper3_307/mate0.3
+net copper3_307/mate0.4
+net copper3_307/mate0.5
+net copper3_307/mate0.6
+net copper3_307/mate0.7
+net copper3_307/mate0.8
+net copper3_307/mate0.9
+net copper3_307/mate0.10
+net copper3_307/mate0.11
+net copper3_at284
+net copper3_on319
+net copper_306
+net copper_306_0
+net copper_306_1
+net copper_306_2
+net copper_306_3
+net copper_306t/pool
+net iron0_284/0/a
+net iron0_284/1/a
+net iron0_284/2/a
+net iron0_284/3/a
+net iron0_284/4/a
+net iron0_284/5/a
+net iron0_284/6/a
+net iron0_284/7/a
+net iron0_284/8/a
+net iron0_284/9/a
+net iron0_284/10/a
+net iron0_284/mate0.0
+net iron0_284/mate0.1
+net iron0_284/mate0.2
+net iron0_284/mate0.3
+net iron0_284/mate0.4
+net iron0_284/mate0.5
+net iron0_284/mate0.6
+net iron0_284/mate0.7
+net iron0_284/mate0.8
+net iron0_284/mate0.9
+net iron0_300
+net iron0_300/0/a
+net iron0_300/1/a
+net iron0_300/2/a
+net iron0_300/3/a
+net iron0_300/4/a
+net iron0_300/5/a
+net iron0_300/6/a
+net iron0_300/7/a
+net iron0_300/8/a
+net iron0_300/9/a
+net iron0_300/10/a
+net iron0_300/11/a
+net iron0_300/12/a
+net iron0_300/13/a
+net iron0_300/14/a
+net iron0_300/15/a
+net iron0_300/16/a
+net iron0_300/17/a
+net iron0_300/18/a
+net iron0_300/19/a
+net iron0_300/mate0.0
+net iron0_300/mate0.1
+net iron0_300/mate0.2
+net iron0_300/mate0.3
+net iron0_300/mate0.4
+net iron0_300/mate0.5
+net iron0_300/mate0.6
+net iron0_300/mate0.7
+net iron0_300/mate0.8
+net iron0_300/mate0.9
+net iron0_300/mate0.10
+net iron0_300/mate0.11
+net iron0_300/mate0.12
+net iron0_300/mate0.13
+net iron0_300/mate0.14
+net iron0_300/mate0.15
+net iron0_300/mate0.16
+net iron0_300/mate0.17
+net iron0_300/mate0.18
+net iron0_at284
+net iron0_on319
+net iron1_284/0/a
+net iron1_284/1/a
+net iron1_284/2/a
+net iron1_284/3/a
+net iron1_284/4/a
+net iron1_284/5/a
+net iron1_284/6/a
+net iron1_284/7/a
+net iron1_284/8/a
+net iron1_284/9/a
+net iron1_284/10/a
+net iron1_284/mate0.0
+net iron1_284/mate0.1
+net iron1_284/mate0.2
+net iron1_284/mate0.3
+net iron1_284/mate0.4
+net iron1_284/mate0.5
+net iron1_284/mate0.6
+net iron1_284/mate0.7
+net iron1_284/mate0.8
+net iron1_284/mate0.9
+net iron1_300
+net iron1_300/0/a
+net iron1_300/1/a
+net iron1_300/2/a
+net iron1_300/3/a
+net iron1_300/4/a
+net iron1_300/5/a
+net iron1_300/6/a
+net iron1_300/7/a
+net iron1_300/8/a
+net iron1_300/9/a
+net iron1_300/10/a
+net iron1_300/11/a
+net iron1_300/12/a
+net iron1_300/13/a
+net iron1_300/14/a
+net iron1_300/15/a
+net iron1_300/16/a
+net iron1_300/17/a
+net iron1_300/18/a
+net iron1_300/19/a
+net iron1_300/mate0.0
+net iron1_300/mate0.1
+net iron1_300/mate0.2
+net iron1_300/mate0.3
+net iron1_300/mate0.4
+net iron1_300/mate0.5
+net iron1_300/mate0.6
+net iron1_300/mate0.7
+net iron1_300/mate0.8
+net iron1_300/mate0.9
+net iron1_300/mate0.10
+net iron1_300/mate0.11
+net iron1_300/mate0.12
+net iron1_300/mate0.13
+net iron1_300/mate0.14
+net iron1_300/mate0.15
+net iron1_300/mate0.16
+net iron1_300/mate0.17
+net iron1_300/mate0.18
+net iron1_at284
+net iron1_on319
+net iron2_284/0/a
+net iron2_284/1/a
+net iron2_284/2/a
+net iron2_284/3/a
+net iron2_284/4/a
+net iron2_284/5/a
+net iron2_284/6/a
+net iron2_284/7/a
+net iron2_284/8/a
+net iron2_284/9/a
+net iron2_284/10/a
+net iron2_284/mate0.0
+net iron2_284/mate0.1
+net iron2_284/mate0.2
+net iron2_284/mate0.3
+net iron2_284/mate0.4
+net iron2_284/mate0.5
+net iron2_284/mate0.6
+net iron2_284/mate0.7
+net iron2_284/mate0.8
+net iron2_284/mate0.9
+net iron2_300
+net iron2_300/0/a
+net iron2_300/1/a
+net iron2_300/2/a
+net iron2_300/3/a
+net iron2_300/4/a
+net iron2_300/5/a
+net iron2_300/6/a
+net iron2_300/7/a
+net iron2_300/8/a
+net iron2_300/9/a
+net iron2_300/10/a
+net iron2_300/11/a
+net iron2_300/12/a
+net iron2_300/13/a
+net iron2_300/14/a
+net iron2_300/15/a
+net iron2_300/16/a
+net iron2_300/17/a
+net iron2_300/18/a
+net iron2_300/19/a
+net iron2_300/mate0.0
+net iron2_300/mate0.1
+net iron2_300/mate0.2
+net iron2_300/mate0.3
+net iron2_300/mate0.4
+net iron2_300/mate0.5
+net iron2_300/mate0.6
+net iron2_300/mate0.7
+net iron2_300/mate0.8
+net iron2_300/mate0.9
+net iron2_300/mate0.10
+net iron2_300/mate0.11
+net iron2_300/mate0.12
+net iron2_300/mate0.13
+net iron2_300/mate0.14
+net iron2_300/mate0.15
+net iron2_300/mate0.16
+net iron2_300/mate0.17
+net iron2_300/mate0.18
+net iron2_at284
+net iron2_on319
+net iron3_284/0/a
+net iron3_284/1/a
+net iron3_284/2/a
+net iron3_284/3/a
+net iron3_284/4/a
+net iron3_284/5/a
+net iron3_284/6/a
+net iron3_284/7/a
+net iron3_284/8/a
+net iron3_284/9/a
+net iron3_284/10/a
+net iron3_284/mate0.0
+net iron3_284/mate0.1
+net iron3_284/mate0.2
+net iron3_284/mate0.3
+net iron3_284/mate0.4
+net iron3_284/mate0.5
+net iron3_284/mate0.6
+net iron3_284/mate0.7
+net iron3_284/mate0.8
+net iron3_284/mate0.9
+net iron3_300
+net iron3_300/0/a
+net iron3_300/1/a
+net iron3_300/2/a
+net iron3_300/3/a
+net iron3_300/4/a
+net iron3_300/5/a
+net iron3_300/6/a
+net iron3_300/7/a
+net iron3_300/8/a
+net iron3_300/9/a
+net iron3_300/10/a
+net iron3_300/11/a
+net iron3_300/12/a
+net iron3_300/13/a
+net iron3_300/14/a
+net iron3_300/15/a
+net iron3_300/16/a
+net iron3_300/17/a
+net iron3_300/18/a
+net iron3_300/19/a
+net iron3_300/mate0.0
+net iron3_300/mate0.1
+net iron3_300/mate0.2
+net iron3_300/mate0.3
+net iron3_300/mate0.4
+net iron3_300/mate0.5
+net iron3_300/mate0.6
+net iron3_300/mate0.7
+net iron3_300/mate0.8
+net iron3_300/mate0.9
+net iron3_300/mate0.10
+net iron3_300/mate0.11
+net iron3_300/mate0.12
+net iron3_300/mate0.13
+net iron3_300/mate0.14
+net iron3_300/mate0.15
+net iron3_300/mate0.16
+net iron3_300/mate0.17
+net iron3_300/mate0.18
+net iron3_at284
+net iron3_on319
+net iron_299
+net iron_299_0
+net iron_299_1
+net iron_299_2
+net iron_299_3
+net iron_299t/pool
+e circuit0_284/0/b/b transport-belt 112,284 S
+e circuit0_284/1/b/b transport-belt 112,285 S
+e circuit0_284/2/b/b transport-belt 112,286 S
+e circuit0_284/3/b/b transport-belt 112,287 S
+e circuit0_284/4/b/b transport-belt 112,288 S
+e circuit0_284/5/b/b transport-belt 112,289 S
+e circuit0_284/6/b/b transport-belt 112,290 S
+e circuit0_284/7/b/b transport-belt 112,291 S
+e circuit0_284/8/b/b transport-belt 112,292 S
+e circuit0_284/9/b/b transport-belt 112,293 S
+e circuit0_284/10/b/b transport-belt 112,294 S
+e circuit0_298/0/b/b transport-belt 112,298 S
+e circuit0_298/1/b/b transport-belt 112,299 S
+e circuit0_298/2/b/b transport-belt 112,300 S
+e circuit0_298/3/b/b transport-belt 112,301 S
+e circuit0_298/4/b/b transport-belt 112,302 S
+e circuit0_298/5/b/b transport-belt 112,303 S
+e circuit0_298/6/b/b transport-belt 112,304 S
+e circuit0_298/7/b/b transport-belt 112,305 S
+e circuit0_298/8/b/b transport-belt 112,306 S
+e circuit0_298/9/b/b transport-belt 112,307 S
+e circuit0_298/10/b/b transport-belt 112,308 S
+e circuit0_298/11/b/b transport-belt 112,309 S
+e circuit0_298/12/b/b transport-belt 112,310 S
+e circuit0_298/13/b/b transport-belt 112,311 S
+e circuit0_298/14/b/b transport-belt 112,312 S
+e circuit0_298/15/b/b transport-belt 112,313 S
+e circuit0_298/16/b/b transport-belt 112,314 S
+e circuit0_298/17/b/b transport-belt 112,315 S
+e circuit0_298/18/b/b transport-belt 112,316 S
+e circuit0_298/19/b/b transport-belt 112,317 S
+e circuit0_298/20/b/b transport-belt 112,318 S
+e circuit0_298/21/b/b transport-belt 112,319 S
+e circuit1_284/0/b/b transport-belt 113,284 S
+e circuit1_284/1/b/b transport-belt 113,285 S
+e circuit1_284/2/b/b transport-belt 113,286 S
+e circuit1_284/3/b/b transport-belt 113,287 S
+e circuit1_284/4/b/b transport-belt 113,288 S
+e circuit1_284/5/b/b transport-belt 113,289 S
+e circuit1_284/6/b/b transport-belt 113,290 S
+e circuit1_284/7/b/b transport-belt 113,291 S
+e circuit1_284/8/b/b transport-belt 113,292 S
+e circuit1_284/9/b/b transport-belt 113,293 S
+e circuit1_284/10/b/b transport-belt 113,294 S
+e circuit1_298/0/b/b transport-belt 113,298 S
+e circuit1_298/1/b/b transport-belt 113,299 S
+e circuit1_298/2/b/b transport-belt 113,300 S
+e circuit1_298/3/b/b transport-belt 113,301 S
+e circuit1_298/4/b/b transport-belt 113,302 S
+e circuit1_298/5/b/b transport-belt 113,303 S
+e circuit1_298/6/b/b transport-belt 113,304 S
+e circuit1_298/7/b/b transport-belt 113,305 S
+e circuit1_298/8/b/b transport-belt 113,306 S
+e circuit1_298/9/b/b transport-belt 113,307 S
+e circuit1_298/10/b/b transport-belt 113,308 S
+e circuit1_298/11/b/b transport-belt 113,309 S
+e circuit1_298/12/b/b transport-belt 113,310 S
+e circuit1_298/13/b/b transport-belt 113,311 S
+e circuit1_298/14/b/b transport-belt 113,312 S
+e circuit1_298/15/b/b transport-belt 113,313 S
+e circuit1_298/16/b/b transport-belt 113,314 S
+e circuit1_298/17/b/b transport-belt 113,315 S
+e circuit1_298/18/b/b transport-belt 113,316 S
+e circuit1_298/19/b/b transport-belt 113,317 S
+e circuit1_298/20/b/b transport-belt 113,318 S
+e circuit1_298/21/b/b transport-belt 113,319 S
+e circuit_297t/s/1 splitter 112,295 S input_priority=left output_priority=right
+e circuit_297t/s/2 splitter 111,296 S input_priority=left output_priority=right
+e circuit_297t/s/3 transport-belt 113,296 S
+e circuit_297t/s/4 transport-belt 112,297 S
+e circuit_297t/s/5 transport-belt 113,297 S
+e circuit_297t/s/stub transport-belt 111,297 W
+e copper0_284/0/b/b transport-belt 106,284 S
+e copper0_284/1/b/b transport-belt 106,285 S
+e copper0_284/2/b/b transport-belt 106,286 S
+e copper0_284/3/b/b transport-belt 106,287 S
+e copper0_284/4/b/b transport-belt 106,288 S
+e copper0_284/5/b/b transport-belt 106,289 S
+e copper0_284/6/b/b transport-belt 106,290 S
+e copper0_284/7/b/b transport-belt 106,291 S
+e copper0_284/8/b/b transport-belt 106,292 S
+e copper0_284/9/b/b transport-belt 106,293 S
+e copper0_284/10/b/b transport-belt 106,294 S
+e copper0_284/11/b/b transport-belt 106,295 S
+e copper0_284/12/b/b transport-belt 106,296 S
+e copper0_284/13/b/b transport-belt 106,297 S
+e copper0_284/14/b/b transport-belt 106,298 S
+e copper0_284/15/b/b transport-belt 106,299 S
+e copper0_284/16/b/b transport-belt 106,300 S
+e copper0_284/17/b/b transport-belt 106,301 S
+e copper0_307/0/b/b transport-belt 106,307 S
+e copper0_307/1/b/b transport-belt 106,308 S
+e copper0_307/2/b/b transport-belt 106,309 S
+e copper0_307/3/b/b transport-belt 106,310 S
+e copper0_307/4/b/b transport-belt 106,311 S
+e copper0_307/5/b/b transport-belt 106,312 S
+e copper0_307/6/b/b transport-belt 106,313 S
+e copper0_307/7/b/b transport-belt 106,314 S
+e copper0_307/8/b/b transport-belt 106,315 S
+e copper0_307/9/b/b transport-belt 106,316 S
+e copper0_307/10/b/b transport-belt 106,317 S
+e copper0_307/11/b/b transport-belt 106,318 S
+e copper0_307/12/b/b transport-belt 106,319 S
+e copper1_284/0/b/b transport-belt 107,284 S
+e copper1_284/1/b/b transport-belt 107,285 S
+e copper1_284/2/b/b transport-belt 107,286 S
+e copper1_284/3/b/b transport-belt 107,287 S
+e copper1_284/4/b/b transport-belt 107,288 S
+e copper1_284/5/b/b transport-belt 107,289 S
+e copper1_284/6/b/b transport-belt 107,290 S
+e copper1_284/7/b/b transport-belt 107,291 S
+e copper1_284/8/b/b transport-belt 107,292 S
+e copper1_284/9/b/b transport-belt 107,293 S
+e copper1_284/10/b/b transport-belt 107,294 S
+e copper1_284/11/b/b transport-belt 107,295 S
+e copper1_284/12/b/b transport-belt 107,296 S
+e copper1_284/13/b/b transport-belt 107,297 S
+e copper1_284/14/b/b transport-belt 107,298 S
+e copper1_284/15/b/b transport-belt 107,299 S
+e copper1_284/16/b/b transport-belt 107,300 S
+e copper1_284/17/b/b transport-belt 107,301 S
+e copper1_307/0/b/b transport-belt 107,307 S
+e copper1_307/1/b/b transport-belt 107,308 S
+e copper1_307/2/b/b transport-belt 107,309 S
+e copper1_307/3/b/b transport-belt 107,310 S
+e copper1_307/4/b/b transport-belt 107,311 S
+e copper1_307/5/b/b transport-belt 107,312 S
+e copper1_307/6/b/b transport-belt 107,313 S
+e copper1_307/7/b/b transport-belt 107,314 S
+e copper1_307/8/b/b transport-belt 107,315 S
+e copper1_307/9/b/b transport-belt 107,316 S
+e copper1_307/10/b/b transport-belt 107,317 S
+e copper1_307/11/b/b transport-belt 107,318 S
+e copper1_307/12/b/b transport-belt 107,319 S
+e copper2_284/0/b/b transport-belt 108,284 S
+e copper2_284/1/b/b transport-belt 108,285 S
+e copper2_284/2/b/b transport-belt 108,286 S
+e copper2_284/3/b/b transport-belt 108,287 S
+e copper2_284/4/b/b transport-belt 108,288 S
+e copper2_284/5/b/b transport-belt 108,289 S
+e copper2_284/6/b/b transport-belt 108,290 S
+e copper2_284/7/b/b transport-belt 108,291 S
+e copper2_284/8/b/b transport-belt 108,292 S
+e copper2_284/9/b/b transport-belt 108,293 S
+e copper2_284/10/b/b transport-belt 108,294 S
+e copper2_284/11/b/b transport-belt 108,295 S
+e copper2_284/12/b/b transport-belt 108,296 S
+e copper2_284/13/b/b transport-belt 108,297 S
+e copper2_284/14/b/b transport-belt 108,298 S
+e copper2_284/15/b/b transport-belt 108,299 S
+e copper2_284/16/b/b transport-belt 108,300 S
+e copper2_284/17/b/b transport-belt 108,301 S
+e copper2_307/0/b/b transport-belt 108,307 S
+e copper2_307/1/b/b transport-belt 108,308 S
+e copper2_307/2/b/b transport-belt 108,309 S
+e copper2_307/3/b/b transport-belt 108,310 S
+e copper2_307/4/b/b transport-belt 108,311 S
+e copper2_307/5/b/b transport-belt 108,312 S
+e copper2_307/6/b/b transport-belt 108,313 S
+e copper2_307/7/b/b transport-belt 108,314 S
+e copper2_307/8/b/b transport-belt 108,315 S
+e copper2_307/9/b/b transport-belt 108,316 S
+e copper2_307/10/b/b transport-belt 108,317 S
+e copper2_307/11/b/b transport-belt 108,318 S
+e copper2_307/12/b/b transport-belt 108,319 S
+e copper3_284/0/b/b transport-belt 109,284 S
+e copper3_284/1/b/b transport-belt 109,285 S
+e copper3_284/2/b/b transport-belt 109,286 S
+e copper3_284/3/b/b transport-belt 109,287 S
+e copper3_284/4/b/b transport-belt 109,288 S
+e copper3_284/5/b/b transport-belt 109,289 S
+e copper3_284/6/b/b transport-belt 109,290 S
+e copper3_284/7/b/b transport-belt 109,291 S
+e copper3_284/8/b/b transport-belt 109,292 S
+e copper3_284/9/b/b transport-belt 109,293 S
+e copper3_284/10/b/b transport-belt 109,294 S
+e copper3_284/11/b/b transport-belt 109,295 S
+e copper3_284/12/b/b transport-belt 109,296 S
+e copper3_284/13/b/b transport-belt 109,297 S
+e copper3_284/14/b/b transport-belt 109,298 S
+e copper3_284/15/b/b transport-belt 109,299 S
+e copper3_284/16/b/b transport-belt 109,300 S
+e copper3_284/17/b/b transport-belt 109,301 S
+e copper3_307/0/b/b transport-belt 109,307 S
+e copper3_307/1/b/b transport-belt 109,308 S
+e copper3_307/2/b/b transport-belt 109,309 S
+e copper3_307/3/b/b transport-belt 109,310 S
+e copper3_307/4/b/b transport-belt 109,311 S
+e copper3_307/5/b/b transport-belt 109,312 S
+e copper3_307/6/b/b transport-belt 109,313 S
+e copper3_307/7/b/b transport-belt 109,314 S
+e copper3_307/8/b/b transport-belt 109,315 S
+e copper3_307/9/b/b transport-belt 109,316 S
+e copper3_307/10/b/b transport-belt 109,317 S
+e copper3_307/11/b/b transport-belt 109,318 S
+e copper3_307/12/b/b transport-belt 109,319 S
+e copper_306t/s/1 splitter 108,302 S input_priority=left output_priority=right
+e copper_306t/s/2 transport-belt 106,302 S
+e copper_306t/s/3 transport-belt 107,302 S
+e copper_306t/s/4 splitter 107,303 S input_priority=left output_priority=right
+e copper_306t/s/5 transport-belt 106,303 S
+e copper_306t/s/6 transport-belt 109,303 S
+e copper_306t/s/7 splitter 106,304 S input_priority=left output_priority=right
+e copper_306t/s/8 transport-belt 108,304 S
+e copper_306t/s/9 transport-belt 109,304 S
+e copper_306t/s/10 splitter 105,305 S input_priority=left output_priority=right
+e copper_306t/s/11 transport-belt 107,305 S
+e copper_306t/s/12 transport-belt 108,305 S
+e copper_306t/s/13 transport-belt 109,305 S
+e copper_306t/s/14 transport-belt 106,306 S
+e copper_306t/s/15 transport-belt 107,306 S
+e copper_306t/s/16 transport-belt 108,306 S
+e copper_306t/s/17 transport-belt 109,306 S
+e copper_306t/s/stub transport-belt 105,306 W
+e iron0_284/0/b/b transport-belt 100,284 S
+e iron0_284/1/b/b transport-belt 100,285 S
+e iron0_284/2/b/b transport-belt 100,286 S
+e iron0_284/3/b/b transport-belt 100,287 S
+e iron0_284/4/b/b transport-belt 100,288 S
+e iron0_284/5/b/b transport-belt 100,289 S
+e iron0_284/6/b/b transport-belt 100,290 S
+e iron0_284/7/b/b transport-belt 100,291 S
+e iron0_284/8/b/b transport-belt 100,292 S
+e iron0_284/9/b/b transport-belt 100,293 S
+e iron0_284/10/b/b transport-belt 100,294 S
+e iron0_300/0/b/b transport-belt 100,300 S
+e iron0_300/1/b/b transport-belt 100,301 S
+e iron0_300/2/b/b transport-belt 100,302 S
+e iron0_300/3/b/b transport-belt 100,303 S
+e iron0_300/4/b/b transport-belt 100,304 S
+e iron0_300/5/b/b transport-belt 100,305 S
+e iron0_300/6/b/b transport-belt 100,306 S
+e iron0_300/7/b/b transport-belt 100,307 S
+e iron0_300/8/b/b transport-belt 100,308 S
+e iron0_300/9/b/b transport-belt 100,309 S
+e iron0_300/10/b/b transport-belt 100,310 S
+e iron0_300/11/b/b transport-belt 100,311 S
+e iron0_300/12/b/b transport-belt 100,312 S
+e iron0_300/13/b/b transport-belt 100,313 S
+e iron0_300/14/b/b transport-belt 100,314 S
+e iron0_300/15/b/b transport-belt 100,315 S
+e iron0_300/16/b/b transport-belt 100,316 S
+e iron0_300/17/b/b transport-belt 100,317 S
+e iron0_300/18/b/b transport-belt 100,318 S
+e iron0_300/19/b/b transport-belt 100,319 S
+e iron1_284/0/b/b transport-belt 101,284 S
+e iron1_284/1/b/b transport-belt 101,285 S
+e iron1_284/2/b/b transport-belt 101,286 S
+e iron1_284/3/b/b transport-belt 101,287 S
+e iron1_284/4/b/b transport-belt 101,288 S
+e iron1_284/5/b/b transport-belt 101,289 S
+e iron1_284/6/b/b transport-belt 101,290 S
+e iron1_284/7/b/b transport-belt 101,291 S
+e iron1_284/8/b/b transport-belt 101,292 S
+e iron1_284/9/b/b transport-belt 101,293 S
+e iron1_284/10/b/b transport-belt 101,294 S
+e iron1_300/0/b/b transport-belt 101,300 S
+e iron1_300/1/b/b transport-belt 101,301 S
+e iron1_300/2/b/b transport-belt 101,302 S
+e iron1_300/3/b/b transport-belt 101,303 S
+e iron1_300/4/b/b transport-belt 101,304 S
+e iron1_300/5/b/b transport-belt 101,305 S
+e iron1_300/6/b/b transport-belt 101,306 S
+e iron1_300/7/b/b transport-belt 101,307 S
+e iron1_300/8/b/b transport-belt 101,308 S
+e iron1_300/9/b/b transport-belt 101,309 S
+e iron1_300/10/b/b transport-belt 101,310 S
+e iron1_300/11/b/b transport-belt 101,311 S
+e iron1_300/12/b/b transport-belt 101,312 S
+e iron1_300/13/b/b transport-belt 101,313 S
+e iron1_300/14/b/b transport-belt 101,314 S
+e iron1_300/15/b/b transport-belt 101,315 S
+e iron1_300/16/b/b transport-belt 101,316 S
+e iron1_300/17/b/b transport-belt 101,317 S
+e iron1_300/18/b/b transport-belt 101,318 S
+e iron1_300/19/b/b transport-belt 101,319 S
+e iron2_284/0/b/b transport-belt 102,284 S
+e iron2_284/1/b/b transport-belt 102,285 S
+e iron2_284/2/b/b transport-belt 102,286 S
+e iron2_284/3/b/b transport-belt 102,287 S
+e iron2_284/4/b/b transport-belt 102,288 S
+e iron2_284/5/b/b transport-belt 102,289 S
+e iron2_284/6/b/b transport-belt 102,290 S
+e iron2_284/7/b/b transport-belt 102,291 S
+e iron2_284/8/b/b transport-belt 102,292 S
+e iron2_284/9/b/b transport-belt 102,293 S
+e iron2_284/10/b/b transport-belt 102,294 S
+e iron2_300/0/b/b transport-belt 102,300 S
+e iron2_300/1/b/b transport-belt 102,301 S
+e iron2_300/2/b/b transport-belt 102,302 S
+e iron2_300/3/b/b transport-belt 102,303 S
+e iron2_300/4/b/b transport-belt 102,304 S
+e iron2_300/5/b/b transport-belt 102,305 S
+e iron2_300/6/b/b transport-belt 102,306 S
+e iron2_300/7/b/b transport-belt 102,307 S
+e iron2_300/8/b/b transport-belt 102,308 S
+e iron2_300/9/b/b transport-belt 102,309 S
+e iron2_300/10/b/b transport-belt 102,310 S
+e iron2_300/11/b/b transport-belt 102,311 S
+e iron2_300/12/b/b transport-belt 102,312 S
+e iron2_300/13/b/b transport-belt 102,313 S
+e iron2_300/14/b/b transport-belt 102,314 S
+e iron2_300/15/b/b transport-belt 102,315 S
+e iron2_300/16/b/b transport-belt 102,316 S
+e iron2_300/17/b/b transport-belt 102,317 S
+e iron2_300/18/b/b transport-belt 102,318 S
+e iron2_300/19/b/b transport-belt 102,319 S
+e iron3_284/0/b/b transport-belt 103,284 S
+e iron3_284/1/b/b transport-belt 103,285 S
+e iron3_284/2/b/b transport-belt 103,286 S
+e iron3_284/3/b/b transport-belt 103,287 S
+e iron3_284/4/b/b transport-belt 103,288 S
+e iron3_284/5/b/b transport-belt 103,289 S
+e iron3_284/6/b/b transport-belt 103,290 S
+e iron3_284/7/b/b transport-belt 103,291 S
+e iron3_284/8/b/b transport-belt 103,292 S
+e iron3_284/9/b/b transport-belt 103,293 S
+e iron3_284/10/b/b transport-belt 103,294 S
+e iron3_300/0/b/b transport-belt 103,300 S
+e iron3_300/1/b/b transport-belt 103,301 S
+e iron3_300/2/b/b transport-belt 103,302 S
+e iron3_300/3/b/b transport-belt 103,303 S
+e iron3_300/4/b/b transport-belt 103,304 S
+e iron3_300/5/b/b transport-belt 103,305 S
+e iron3_300/6/b/b transport-belt 103,306 S
+e iron3_300/7/b/b transport-belt 103,307 S
+e iron3_300/8/b/b transport-belt 103,308 S
+e iron3_300/9/b/b transport-belt 103,309 S
+e iron3_300/10/b/b transport-belt 103,310 S
+e iron3_300/11/b/b transport-belt 103,311 S
+e iron3_300/12/b/b transport-belt 103,312 S
+e iron3_300/13/b/b transport-belt 103,313 S
+e iron3_300/14/b/b transport-belt 103,314 S
+e iron3_300/15/b/b transport-belt 103,315 S
+e iron3_300/16/b/b transport-belt 103,316 S
+e iron3_300/17/b/b transport-belt 103,317 S
+e iron3_300/18/b/b transport-belt 103,318 S
+e iron3_300/19/b/b transport-belt 103,319 S
+e iron_299t/s/1 splitter 102,295 S input_priority=left output_priority=right
+e iron_299t/s/2 transport-belt 100,295 S
+e iron_299t/s/3 transport-belt 101,295 S
+e iron_299t/s/4 splitter 101,296 S input_priority=left output_priority=right
+e iron_299t/s/5 transport-belt 100,296 S
+e iron_299t/s/6 transport-belt 103,296 S
+e iron_299t/s/7 splitter 100,297 S input_priority=left output_priority=right
+e iron_299t/s/8 transport-belt 102,297 S
+e iron_299t/s/9 transport-belt 103,297 S
+e iron_299t/s/10 splitter 99,298 S input_priority=left output_priority=right
+e iron_299t/s/11 transport-belt 101,298 S
+e iron_299t/s/12 transport-belt 102,298 S
+e iron_299t/s/13 transport-belt 103,298 S
+e iron_299t/s/14 transport-belt 100,299 S
+e iron_299t/s/15 transport-belt 101,299 S
+e iron_299t/s/16 transport-belt 102,299 S
+e iron_299t/s/17 transport-belt 103,299 S
+e iron_299t/s/stub transport-belt 99,299 W
+e ~circuit0_298/u0 underground-belt 110,297 W net=circuit0_298 ug=in
+e ~circuit0_298/u1 underground-belt 105,297 W net=circuit0_298 ug=out
+e ~circuit0_298/u2 underground-belt 104,297 W net=circuit0_298 ug=in
+e ~circuit0_298/u3 underground-belt 99,297 W net=circuit0_298 ug=out
+e ~circuit0_298/u4 underground-belt 98,297 W net=circuit0_298 ug=in
+e ~circuit0_298/u5 underground-belt 93,297 W net=circuit0_298 ug=out
+e ~copper0_307/u0 underground-belt 104,306 W net=copper0_307 ug=in
+e ~copper0_307/u1 underground-belt 99,306 W net=copper0_307 ug=out
+e ~copper0_307/u2 underground-belt 98,306 W net=copper0_307 ug=in
+e ~copper0_307/u3 underground-belt 93,306 W net=copper0_307 ug=out
+e ~iron0_300/u0 underground-belt 98,299 W net=iron0_300 ug=in
+e ~iron0_300/u1 underground-belt 93,299 W net=iron0_300 ug=out

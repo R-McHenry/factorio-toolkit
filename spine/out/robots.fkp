@@ -36,7 +36,7 @@ inst kept/b literal origin 181,222 rot 0
 inst kept/c literal origin 181,224 rot 0
 inst kept/l literal origin 181,223 rot 0
 inst nest module origin 141,234 rot 0 box -2,-2,2,1
-inst nest/l literal origin 143,234 rot 1
+inst nest/l literal origin 143,233 rot 1
 inst nest/p literal origin 141,234 rot 0
 inst p module origin 147,226 rot 0 box -1,-1,1,1
 inst p/m literal origin 147,226 rot 0
@@ -364,7 +364,7 @@ e kept2/l/h inserter 181,233 connect_to_logistic_network=true logistic_condition
 e kept/b/b transport-belt 181,222 S
 e kept/c/m passive-provider-chest 181,224
 e kept/l/h inserter 181,223 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
-e nest/l/h inserter 143,234 E circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e nest/l/h inserter 143,233 E circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
 e nest/p/m roboport 141,234 read_robot_stats=true
 e p/m/m assembling-machine-2 147,226 recipe=pipe
 e port_/p/m roboport 182,218

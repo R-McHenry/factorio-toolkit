@@ -59,56 +59,58 @@ cover stands
 w 0 copper +power/p0 +power/p5
 w 0 copper +power/p0 +power/p6
 w 0 copper +power/p1 +power/p6
-w 0 copper +power/p3 +power/p15
-w 0 copper +power/p3 +power/p24
-w 0 copper +power/p3 +power/p29
-w 0 copper +power/p4 +power/p20
-w 0 copper +power/p4 +power/p29
-w 0 copper +power/p5 +power/p21
-w 0 copper +power/p5 +power/p31
-w 0 copper +power/p7 +power/p20
-w 0 copper +power/p7 +power/p33
-w 0 copper +power/p10 +power/p25
-w 0 copper +power/p10 +power/p30
-w 0 copper +power/p13 +power/p23
-w 0 copper +power/p13 +power/p25
-w 0 copper +power/p14 +power/p27
-w 0 copper +power/p17 +power/p27
-w 0 copper +power/p18 +power/p27
-w 0 copper +power/p18 +power/p31
-w 0 copper +power/p18 +power/p33
-w 0 copper +power/p19 +power/p28
-w 0 copper +power/p21 +power/p22
-w 0 copper +power/p21 +power/p30
-w 0 copper +power/p24 +stands/p7_-43
-w 0 copper +power/p28 +stands/p5_-43
+w 0 copper +power/p3 +power/p21
+w 0 copper +power/p4 +power/p15
+w 0 copper +power/p4 +power/p19
+w 0 copper +power/p4 +power/p25
+w 0 copper +power/p5 +power/p22
+w 0 copper +power/p5 +power/p32
+w 0 copper +power/p7 +power/p21
+w 0 copper +power/p7 +power/p30
+w 0 copper +power/p10 +power/p26
+w 0 copper +power/p10 +power/p31
+w 0 copper +power/p13 +power/p24
+w 0 copper +power/p13 +power/p26
+w 0 copper +power/p14 +power/p28
+w 0 copper +power/p17 +power/p28
+w 0 copper +power/p18 +power/p28
+w 0 copper +power/p18 +power/p32
+w 0 copper +power/p18 +power/p34
+w 0 copper +power/p19 +power/p30
+w 0 copper +power/p20 +power/p29
+w 0 copper +power/p22 +power/p23
+w 0 copper +power/p22 +power/p31
+w 0 copper +power/p25 +stands/p7_-43
+w 0 copper +power/p29 +stands/p5_-43
+w 0 copper +power/p30 +power/p34
 w 0 copper +stands/p5_-43 +stands/p7_-43
 e +power/p0 medium-electric-pole -10,-75 power=0
 e +power/p1 medium-electric-pole -12,-66 power=0
-e +power/p3 medium-electric-pole 18,-53 power=0
-e +power/p4 medium-electric-pole 21,-69 power=0
+e +power/p3 medium-electric-pole 21,-69 power=0
+e +power/p4 medium-electric-pole 18,-53 power=0
 e +power/p5 medium-electric-pole -9,-81 power=0
 e +power/p6 medium-electric-pole -13,-73 power=0
 e +power/p7 medium-electric-pole 17,-73 power=0
-e +power/p10 medium-electric-pole 8,-93 power=0
-e +power/p13 medium-electric-pole 7,-102 power=0
+e +power/p10 medium-electric-pole 7,-93 power=0
+e +power/p13 medium-electric-pole 7,-103 power=0
 e +power/p14 medium-electric-pole 1,-71 power=0
 e +power/p15 medium-electric-pole 26,-53 power=0
 e +power/p17 medium-electric-pole 2,-62 power=0
 e +power/p18 medium-electric-pole 2,-72 power=0
-e +power/p19 medium-electric-pole -5,-45 power=0
-e +power/p20 medium-electric-pole 21,-70 power=0
-e +power/p21 medium-electric-pole -8,-86 power=0
-e +power/p22 medium-electric-pole -17,-86 power=0
-e +power/p23 medium-electric-pole 11,-102 power=0
-e +power/p24 medium-electric-pole 10,-51 power=0
-e +power/p25 medium-electric-pole 5,-101 power=0
-e +power/p27 medium-electric-pole 2,-71 power=0
-e +power/p28 medium-electric-pole 1,-51 power=0
-e +power/p29 medium-electric-pole 18,-62 power=0
-e +power/p30 medium-electric-pole 0,-90 power=0
-e +power/p31 medium-electric-pole -3,-79 power=0
-e +power/p33 medium-electric-pole 9,-75 power=0
+e +power/p19 medium-electric-pole 14,-60 power=0
+e +power/p20 medium-electric-pole -5,-45 power=0
+e +power/p21 medium-electric-pole 21,-70 power=0
+e +power/p22 medium-electric-pole -8,-86 power=0
+e +power/p23 medium-electric-pole -17,-86 power=0
+e +power/p24 medium-electric-pole 11,-102 power=0
+e +power/p25 medium-electric-pole 10,-51 power=0
+e +power/p26 medium-electric-pole 5,-101 power=0
+e +power/p28 medium-electric-pole 2,-71 power=0
+e +power/p29 medium-electric-pole 1,-51 power=0
+e +power/p30 medium-electric-pole 14,-69 power=0
+e +power/p31 medium-electric-pole -1,-91 power=0
+e +power/p32 medium-electric-pole -3,-79 power=0
+e +power/p34 medium-electric-pole 8,-75 power=0
 e +stands/p5_-43 medium-electric-pole 5,-43 power=0
 e +stands/p7_-43 medium-electric-pole 7,-43 power=0
 e by_hand/1 inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
@@ -149,108 +151,118 @@ e t2/m/m steam-turbine 18,-48
 e t3/m/m steam-turbine 22,-48
 e t4/m/m steam-turbine 26,-48
 e t5/m/m steam-turbine 30,-48
-e ~acid/g0 pipe-to-ground 16,-59 W net=acid
-e ~acid/g1 pipe-to-ground 26,-59 E net=acid
-e ~acid/g2 pipe-to-ground 27,-59 W net=acid
-e ~acid/g3 pipe-to-ground 33,-59 E net=acid
-e ~acid/g4 pipe-to-ground -8,-68 W net=acid
-e ~acid/g5 pipe-to-ground 2,-68 E net=acid
-e ~acid/g6 pipe-to-ground 3,-68 W net=acid
-e ~acid/g7 pipe-to-ground 13,-68 E net=acid
-e ~acid/g8 pipe-to-ground 14,-67 net=acid
-e ~acid/g9 pipe-to-ground 14,-60 S net=acid
-e ~acid/g10 pipe-to-ground -14,-68 W net=acid
-e ~acid/g11 pipe-to-ground -10,-68 E net=acid
-e ~acid/g12 pipe-to-ground -16,-76 net=acid
-e ~acid/g13 pipe-to-ground -16,-69 S net=acid
-e ~acid/g14 pipe-to-ground -8,-78 E net=acid
-e ~acid/g15 pipe-to-ground -14,-78 W net=acid
+e ~acid/g0 pipe-to-ground 13,-58 S net=acid
+e ~acid/g1 pipe-to-ground 13,-60 net=acid
+e ~acid/g2 pipe-to-ground 14,-61 W net=acid
+e ~acid/g3 pipe-to-ground 23,-61 E net=acid
+e ~acid/g4 pipe-to-ground 24,-61 W net=acid
+e ~acid/g5 pipe-to-ground 33,-61 E net=acid
+e ~acid/g6 pipe-to-ground -8,-68 W net=acid
+e ~acid/g7 pipe-to-ground 2,-68 E net=acid
+e ~acid/g8 pipe-to-ground 3,-68 W net=acid
+e ~acid/g9 pipe-to-ground 12,-68 E net=acid
+e ~acid/g10 pipe-to-ground 13,-67 net=acid
+e ~acid/g11 pipe-to-ground 13,-62 S net=acid
+e ~acid/g12 pipe-to-ground -14,-68 W net=acid
+e ~acid/g13 pipe-to-ground -10,-68 E net=acid
+e ~acid/g14 pipe-to-ground -16,-76 net=acid
+e ~acid/g15 pipe-to-ground -16,-69 S net=acid
+e ~acid/g16 pipe-to-ground -8,-78 E net=acid
+e ~acid/g17 pipe-to-ground -14,-78 W net=acid
 e ~acid/p0 pipe 15,-58 W net=acid
-e ~acid/p1 pipe 15,-59 W net=acid
-e ~acid/p2 pipe 34,-59 W net=acid
-e ~acid/p3 pipe 34,-60 W net=acid
-e ~acid/p4 pipe -9,-68 W net=acid
-e ~acid/p5 pipe 14,-68 W net=acid
-e ~acid/p6 pipe 14,-59 W net=acid
-e ~acid/p7 pipe -15,-68 W net=acid
-e ~acid/p8 pipe -14,-77 W net=acid
-e ~acid/p9 pipe -15,-77 W net=acid
-e ~acid/p10 pipe -16,-77 W net=acid
-e ~acid/p11 pipe -16,-68 W net=acid
-e ~acid/p12 pipe -8,-77 W net=acid
-e ~acid/p13 pipe -7,-77 W net=acid
-e ~acid/p14 pipe -7,-78 W net=acid
-e ~acid/p15 pipe -15,-78 W net=acid
-e ~calcite/b0 transport-belt 34,-56 W net=calcite
-e ~calcite/b1 transport-belt 33,-56 W net=calcite
-e ~calcite/b2 transport-belt 32,-56 W net=calcite
-e ~calcite/b3 transport-belt 31,-56 W net=calcite
-e ~calcite/b4 transport-belt 30,-56 W net=calcite
-e ~calcite/b5 transport-belt 29,-56 W net=calcite
-e ~calcite/b6 transport-belt 28,-56 W net=calcite
-e ~calcite/b7 transport-belt 27,-56 W net=calcite
-e ~calcite/b8 transport-belt 26,-56 W net=calcite
-e ~calcite/b9 transport-belt 25,-56 W net=calcite
-e ~calcite/b10 transport-belt 24,-56 W net=calcite
-e ~calcite/b11 transport-belt 23,-56 W net=calcite
-e ~calcite/b12 transport-belt 22,-56 W net=calcite
-e ~calcite/b13 transport-belt 21,-56 W net=calcite
-e ~calcite/b14 transport-belt 19,-56 W net=calcite
-e ~calcite/b15 transport-belt 12,-56 W net=calcite
-e ~calcite/b16 transport-belt 11,-56 W net=calcite
-e ~calcite/b17 transport-belt 10,-56 W net=calcite
-e ~calcite/b18 transport-belt 9,-56 W net=calcite
-e ~calcite/b19 transport-belt 8,-56 W net=calcite
-e ~calcite/b20 transport-belt 7,-56 W net=calcite
-e ~calcite/b21 transport-belt 6,-56 net=calcite
-e ~calcite/b22 transport-belt 6,-57 net=calcite
-e ~calcite/b23 transport-belt 6,-58 net=calcite
-e ~calcite/b24 transport-belt 6,-59 net=calcite
-e ~calcite/b25 transport-belt 6,-60 net=calcite
-e ~calcite/b26 transport-belt 6,-61 net=calcite
-e ~calcite/b27 transport-belt 6,-62 net=calcite
-e ~calcite/b28 transport-belt 6,-63 net=calcite
-e ~calcite/b29 transport-belt 6,-64 net=calcite
-e ~calcite/b30 transport-belt 6,-65 net=calcite
-e ~calcite/b31 transport-belt 6,-66 net=calcite
-e ~calcite/b32 transport-belt 6,-67 net=calcite
-e ~calcite/b33 transport-belt 6,-68 net=calcite
-e ~calcite/b34 transport-belt 6,-69 net=calcite
-e ~calcite/b35 transport-belt 6,-70 net=calcite
-e ~calcite/b36 transport-belt 6,-71 net=calcite
-e ~calcite/b37 transport-belt 6,-72 net=calcite
-e ~calcite/b38 transport-belt 6,-73 net=calcite
-e ~calcite/b39 transport-belt 6,-74 net=calcite
-e ~calcite/b40 transport-belt 6,-75 net=calcite
-e ~calcite/b41 transport-belt 6,-76 net=calcite
-e ~calcite/b42 transport-belt 6,-77 net=calcite
-e ~calcite/b43 transport-belt 6,-78 net=calcite
-e ~calcite/b44 transport-belt 6,-79 net=calcite
-e ~calcite/b45 transport-belt 6,-80 net=calcite
-e ~calcite/b46 transport-belt 6,-81 net=calcite
-e ~calcite/b47 transport-belt 6,-82 net=calcite
-e ~calcite/b48 transport-belt 6,-83 net=calcite
-e ~calcite/b49 transport-belt 6,-84 net=calcite
-e ~calcite/b50 transport-belt 6,-85 net=calcite
-e ~calcite/b51 transport-belt 6,-86 net=calcite
-e ~calcite/b52 transport-belt 6,-88 net=calcite
-e ~calcite/b53 transport-belt 7,-88 net=calcite
-e ~calcite/b54 transport-belt 7,-89 net=calcite
-e ~calcite/b55 transport-belt 7,-90 net=calcite
-e ~calcite/b56 transport-belt 7,-91 net=calcite
-e ~calcite/b57 transport-belt 7,-92 net=calcite
-e ~calcite/b58 transport-belt 7,-99 W net=calcite
-e ~calcite/b59 transport-belt 6,-99 W net=calcite
-e ~calcite/b60 transport-belt 19,-55 W net=calcite
-e ~calcite/i0 long-handed-inserter 6,-90 S net=calcite
-e ~calcite/i1 long-handed-inserter 6,-101 S net=calcite
-e ~calcite/i2 fast-inserter 18,-55 E net=calcite
-e ~calcite/s0 splitter 20,-56 W net=calcite
-e ~calcite/s1 splitter 7,-87 net=calcite
-e ~calcite/u0 underground-belt 18,-56 W net=calcite ug=in
-e ~calcite/u1 underground-belt 13,-56 W net=calcite ug=out
-e ~calcite/u2 underground-belt 7,-93 net=calcite ug=in
-e ~calcite/u3 underground-belt 7,-98 net=calcite ug=out
+e ~acid/p1 pipe 14,-58 W net=acid
+e ~acid/p2 pipe 14,-57 W net=acid
+e ~acid/p3 pipe 13,-57 W net=acid
+e ~acid/p4 pipe 13,-61 W net=acid
+e ~acid/p5 pipe 34,-61 W net=acid
+e ~acid/p6 pipe 34,-60 W net=acid
+e ~acid/p7 pipe -9,-68 W net=acid
+e ~acid/p8 pipe 13,-68 W net=acid
+e ~acid/p9 pipe -15,-68 W net=acid
+e ~acid/p10 pipe -14,-77 W net=acid
+e ~acid/p11 pipe -15,-77 W net=acid
+e ~acid/p12 pipe -16,-77 W net=acid
+e ~acid/p13 pipe -16,-68 W net=acid
+e ~acid/p14 pipe -8,-77 W net=acid
+e ~acid/p15 pipe -7,-77 W net=acid
+e ~acid/p16 pipe -7,-78 W net=acid
+e ~acid/p17 pipe -15,-78 W net=acid
+e ~calcite/b0 transport-belt 34,-56 net=calcite
+e ~calcite/b1 transport-belt 34,-57 net=calcite
+e ~calcite/b2 transport-belt 34,-58 net=calcite
+e ~calcite/b3 transport-belt 34,-59 W net=calcite
+e ~calcite/b4 transport-belt 33,-59 W net=calcite
+e ~calcite/b5 transport-belt 32,-59 W net=calcite
+e ~calcite/b6 transport-belt 31,-59 W net=calcite
+e ~calcite/b7 transport-belt 30,-59 W net=calcite
+e ~calcite/b8 transport-belt 29,-59 W net=calcite
+e ~calcite/b9 transport-belt 28,-59 W net=calcite
+e ~calcite/b10 transport-belt 27,-59 W net=calcite
+e ~calcite/b11 transport-belt 26,-59 W net=calcite
+e ~calcite/b12 transport-belt 25,-59 W net=calcite
+e ~calcite/b13 transport-belt 24,-59 W net=calcite
+e ~calcite/b14 transport-belt 23,-59 W net=calcite
+e ~calcite/b15 transport-belt 22,-59 W net=calcite
+e ~calcite/b16 transport-belt 21,-59 W net=calcite
+e ~calcite/b17 transport-belt 20,-59 W net=calcite
+e ~calcite/b18 transport-belt 19,-59 W net=calcite
+e ~calcite/b19 transport-belt 18,-59 W net=calcite
+e ~calcite/b20 transport-belt 16,-59 W net=calcite
+e ~calcite/b21 transport-belt 15,-59 W net=calcite
+e ~calcite/b22 transport-belt 14,-59 W net=calcite
+e ~calcite/b23 transport-belt 13,-59 W net=calcite
+e ~calcite/b24 transport-belt 12,-59 W net=calcite
+e ~calcite/b25 transport-belt 11,-59 W net=calcite
+e ~calcite/b26 transport-belt 10,-59 W net=calcite
+e ~calcite/b27 transport-belt 9,-59 net=calcite
+e ~calcite/b28 transport-belt 9,-60 net=calcite
+e ~calcite/b29 transport-belt 9,-61 net=calcite
+e ~calcite/b30 transport-belt 9,-62 net=calcite
+e ~calcite/b31 transport-belt 9,-63 net=calcite
+e ~calcite/b32 transport-belt 9,-64 net=calcite
+e ~calcite/b33 transport-belt 9,-65 net=calcite
+e ~calcite/b34 transport-belt 9,-66 net=calcite
+e ~calcite/b35 transport-belt 9,-67 net=calcite
+e ~calcite/b36 transport-belt 9,-68 net=calcite
+e ~calcite/b37 transport-belt 9,-69 net=calcite
+e ~calcite/b38 transport-belt 9,-70 net=calcite
+e ~calcite/b39 transport-belt 9,-71 net=calcite
+e ~calcite/b40 transport-belt 9,-72 net=calcite
+e ~calcite/b41 transport-belt 9,-73 net=calcite
+e ~calcite/b42 transport-belt 9,-74 net=calcite
+e ~calcite/b43 transport-belt 9,-75 net=calcite
+e ~calcite/b44 transport-belt 9,-76 net=calcite
+e ~calcite/b45 transport-belt 9,-77 net=calcite
+e ~calcite/b46 transport-belt 9,-78 net=calcite
+e ~calcite/b47 transport-belt 9,-79 net=calcite
+e ~calcite/b48 transport-belt 9,-80 net=calcite
+e ~calcite/b49 transport-belt 9,-81 net=calcite
+e ~calcite/b50 transport-belt 9,-82 net=calcite
+e ~calcite/b51 transport-belt 9,-83 net=calcite
+e ~calcite/b52 transport-belt 9,-84 net=calcite
+e ~calcite/b53 transport-belt 9,-85 net=calcite
+e ~calcite/b54 transport-belt 9,-86 net=calcite
+e ~calcite/b55 transport-belt 9,-87 net=calcite
+e ~calcite/b56 transport-belt 9,-88 net=calcite
+e ~calcite/b57 transport-belt 9,-89 net=calcite
+e ~calcite/b58 transport-belt 9,-90 net=calcite
+e ~calcite/b59 transport-belt 9,-91 net=calcite
+e ~calcite/b60 transport-belt 9,-92 net=calcite
+e ~calcite/b61 transport-belt 9,-93 net=calcite
+e ~calcite/b62 transport-belt 9,-94 net=calcite
+e ~calcite/b63 transport-belt 9,-95 net=calcite
+e ~calcite/b64 transport-belt 9,-96 net=calcite
+e ~calcite/b65 transport-belt 9,-97 net=calcite
+e ~calcite/b66 transport-belt 9,-98 net=calcite
+e ~calcite/b67 transport-belt 9,-99 net=calcite
+e ~calcite/b68 transport-belt 9,-100 net=calcite
+e ~calcite/b69 transport-belt 9,-101 net=calcite
+e ~calcite/b70 transport-belt 9,-102 net=calcite
+e ~calcite/b71 transport-belt 16,-60 W net=calcite
+e ~calcite/i0 long-handed-inserter 7,-91 E net=calcite
+e ~calcite/i1 long-handed-inserter 7,-102 E net=calcite
+e ~calcite/i2 long-handed-inserter 16,-58 net=calcite
+e ~calcite/s0 splitter 17,-60 W net=calcite
 e ~carbide/b0 transport-belt -5,-74 E net=plate|carbide
 e ~carbide/b1 transport-belt -4,-74 E net=plate|carbide
 e ~carbide/i0 long-handed-inserter -2,-74 W net=carbide+plate
@@ -335,19 +347,19 @@ e ~coal/b55 transport-belt -9,-62 E net=coal
 e ~coal/i0 long-handed-inserter -15,-64 S net=coal
 e ~coal/i1 long-handed-inserter -9,-64 S net=coal
 e ~copper/g0 pipe-to-ground 1,-72 W net=copper
-e ~copper/g1 pipe-to-ground 7,-72 E net=copper
-e ~copper/g2 pipe-to-ground 8,-73 S net=copper
-e ~copper/g3 pipe-to-ground 8,-83 net=copper
-e ~copper/g4 pipe-to-ground 8,-84 S net=copper
-e ~copper/g5 pipe-to-ground 8,-94 net=copper
-e ~copper/g6 pipe-to-ground 8,-96 S net=copper
-e ~copper/g7 pipe-to-ground 8,-106 net=copper
-e ~copper/g8 pipe-to-ground 7,-107 E net=copper
+e ~copper/g1 pipe-to-ground 6,-72 E net=copper
+e ~copper/g2 pipe-to-ground 7,-73 S net=copper
+e ~copper/g3 pipe-to-ground 7,-83 net=copper
+e ~copper/g4 pipe-to-ground 7,-84 S net=copper
+e ~copper/g5 pipe-to-ground 7,-94 net=copper
+e ~copper/g6 pipe-to-ground 7,-96 S net=copper
+e ~copper/g7 pipe-to-ground 7,-106 net=copper
+e ~copper/g8 pipe-to-ground 6,-107 E net=copper
 e ~copper/g9 pipe-to-ground 4,-107 W net=copper
 e ~copper/p0 pipe 0,-72 W net=copper
-e ~copper/p1 pipe 8,-72 W net=copper
-e ~copper/p2 pipe 8,-95 W net=copper
-e ~copper/p3 pipe 8,-107 W net=copper
+e ~copper/p1 pipe 7,-72 W net=copper
+e ~copper/p2 pipe 7,-95 W net=copper
+e ~copper/p3 pipe 7,-107 W net=copper
 e ~copper/p4 pipe 3,-107 W net=copper
 e ~iron/g0 pipe-to-ground -5,-83 W net=iron
 e ~iron/g1 pipe-to-ground 4,-83 E net=iron
@@ -355,18 +367,18 @@ e ~iron/g2 pipe-to-ground 5,-84 S net=iron
 e ~iron/g3 pipe-to-ground 5,-89 net=iron
 e ~iron/g4 pipe-to-ground -14,-83 W net=iron
 e ~iron/g5 pipe-to-ground -7,-83 E net=iron
-e ~iron/g6 pipe-to-ground 12,-71 E net=iron
-e ~iron/g7 pipe-to-ground 5,-71 W net=iron
-e ~iron/g8 pipe-to-ground 4,-72 S net=iron
-e ~iron/g9 pipe-to-ground 4,-81 net=iron
+e ~iron/g6 pipe-to-ground 11,-73 S net=iron
+e ~iron/g7 pipe-to-ground 11,-81 net=iron
+e ~iron/g8 pipe-to-ground 10,-82 E net=iron
+e ~iron/g9 pipe-to-ground 6,-82 W net=iron
 e ~iron/p0 pipe -6,-83 W net=iron
 e ~iron/p1 pipe 5,-83 W net=iron
 e ~iron/p2 pipe 5,-90 W net=iron
 e ~iron/p3 pipe -15,-83 W net=iron
 e ~iron/p4 pipe 13,-72 W net=iron
-e ~iron/p5 pipe 13,-71 W net=iron
-e ~iron/p6 pipe 4,-71 W net=iron
-e ~iron/p7 pipe 4,-82 W net=iron
+e ~iron/p5 pipe 12,-72 W net=iron
+e ~iron/p6 pipe 11,-72 W net=iron
+e ~iron/p7 pipe 11,-82 W net=iron
 e ~iron/p8 pipe 5,-82 W net=iron
 e ~lava/g0 pipe-to-ground 4,-101 W net=lava
 e ~lava/g1 pipe-to-ground 14,-101 E net=lava

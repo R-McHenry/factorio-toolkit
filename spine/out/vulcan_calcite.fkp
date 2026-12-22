@@ -1,298 +1,322 @@
 fkp 3 vulcan_calcite
-inst all literal origin 0,0 rot 0
+inst p1 module origin 140,78 rot 0 box -2,-2,1,1
+inst p1/p literal origin 140,78 rot 0
+inst p2 module origin 95,77 rot 0 box -2,-2,1,1
+inst p2/p literal origin 95,77 rot 0
+inst p3 module origin 53,63 rot 0 box -2,-2,1,1
+inst p3/p literal origin 53,63 rot 0
+inst p4 module origin 54,19 rot 0 box -2,-2,1,1
+inst p4/p literal origin 54,19 rot 0
+inst p5 module origin 47,-27 rot 0 box -2,-2,1,1
+inst p5/p literal origin 47,-27 rot 0
+inst r stack origin 153,82 rot 2
+inst r/0 module origin 153,82 rot 2 box 0,-3,2,3
+inst r/0/b literal origin 153,82 rot 2
+inst r/0/n module origin 152,84 rot 0 box -1,-1,1,1
+inst r/0/n/m literal origin 152,84 rot 0
+inst r/0/s module origin 152,80 rot 2 box -1,-1,1,1
+inst r/0/s/m literal origin 152,80 rot 2
+inst r/1 module origin 150,82 rot 2 box 0,-3,2,3
+inst r/1/b literal origin 150,82 rot 2
+inst r/1/n module origin 149,84 rot 0 box -1,-1,1,1
+inst r/1/n/m literal origin 149,84 rot 0
+inst r/1/s module origin 149,80 rot 2 box -1,-1,1,1
+inst r/1/s/m literal origin 149,80 rot 2
+net a
+net r/0/a
+net r/1/a
+net r/mate0.0
 cover power
 cover stands
-w 0 copper +power/b28_-53 +stands/p26_-53
-w 0 copper +power/b28_-53 all/277
+w 0 copper +power/b33_-56 +power/b47_-30
+w 0 copper +power/b33_-56 +stands/p26_-53
+w 0 copper +power/b47_-30 +power/b67_-12
+w 0 copper +power/b53_60 +power/b71_64
+w 0 copper +power/b54_16 +power/b67_-12
+w 0 copper +power/b54_16 +power/b71_35
+w 0 copper +power/b71_35 +power/b71_64
+w 0 copper +power/b71_64 +power/b92_77
+w 0 copper +power/b92_77 +power/b109_67
+w 0 copper +power/b109_67 +power/b137_78
+w 0 copper +power/b137_78 +power/p0
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p0 all/268
-w 0 copper all/268 all/269
-w 0 copper all/269 all/270
-w 0 copper all/270 all/271
-w 0 copper all/271 all/272
-w 0 copper all/271 all/273
-w 0 copper all/273 all/274
-w 0 copper all/274 all/275
-w 0 copper all/275 all/276
-w 0 copper all/276 all/277
-e +power/b28_-53 medium-electric-pole 28,-53
+e +power/b33_-56 big-electric-pole 33,-56
+e +power/b47_-30 big-electric-pole 47,-30
+e +power/b53_60 big-electric-pole 53,60
+e +power/b54_16 big-electric-pole 54,16
+e +power/b67_-12 big-electric-pole 67,-12
+e +power/b71_35 big-electric-pole 71,35
+e +power/b71_64 big-electric-pole 71,64
+e +power/b92_77 big-electric-pole 92,77
+e +power/b109_67 big-electric-pole 109,67
+e +power/b137_78 big-electric-pole 137,78
 e +power/p0 medium-electric-pole 145,80 power=0
 e +power/p1 medium-electric-pole 154,80 power=0
 e +stands/p26_-53 medium-electric-pole 26,-53
-e all/1 electric-mining-drill 149,80 S resource=calcite
-e all/2 electric-mining-drill 149,84 resource=calcite
-e all/3 electric-mining-drill 152,80 S resource=calcite
-e all/4 electric-mining-drill 152,84 resource=calcite
-e all/5 transport-belt 153,82 W
-e all/6 transport-belt 152,82 W
-e all/7 transport-belt 151,82 W
-e all/8 transport-belt 150,82 W
-e all/9 transport-belt 149,82 W
-e all/10 transport-belt 148,82 W
-e all/11 transport-belt 147,82 W
-e all/12 transport-belt 146,82 W
-e all/13 transport-belt 145,82 W
-e all/14 transport-belt 144,82 W
-e all/15 transport-belt 143,82
-e all/16 transport-belt 143,81
-e all/17 transport-belt 143,80
-e all/18 transport-belt 143,79
-e all/19 transport-belt 143,78
-e all/20 transport-belt 143,77
-e all/21 transport-belt 143,76
-e all/22 transport-belt 143,75
-e all/23 transport-belt 143,74
-e all/24 transport-belt 143,73
-e all/25 transport-belt 143,72
-e all/26 transport-belt 143,71
-e all/27 transport-belt 143,70
-e all/28 transport-belt 143,69
-e all/29 transport-belt 143,68 W
-e all/30 transport-belt 142,68 W
-e all/31 transport-belt 141,68 W
-e all/32 transport-belt 140,68 W
-e all/33 transport-belt 139,68 W
-e all/34 transport-belt 138,68 W
-e all/35 transport-belt 137,68 W
-e all/36 transport-belt 136,68 W
-e all/37 transport-belt 135,68 W
-e all/38 transport-belt 134,68 W
-e all/39 transport-belt 133,68 W
-e all/40 transport-belt 132,68 W
-e all/41 transport-belt 131,68 W
-e all/42 transport-belt 130,68 W
-e all/43 transport-belt 129,68 W
-e all/44 transport-belt 128,68 W
-e all/45 transport-belt 127,68 W
-e all/46 transport-belt 126,68 W
-e all/47 transport-belt 125,68 W
-e all/48 transport-belt 124,68 W
-e all/49 transport-belt 123,68 W
-e all/50 transport-belt 122,68 W
-e all/51 transport-belt 121,68 W
-e all/52 transport-belt 120,68 W
-e all/53 transport-belt 119,68 W
-e all/54 transport-belt 118,68 W
-e all/55 transport-belt 117,68 W
-e all/56 transport-belt 116,68 W
-e all/57 transport-belt 115,68 W
-e all/58 transport-belt 114,68 W
-e all/59 transport-belt 113,68 W
-e all/60 transport-belt 112,68 W
-e all/61 transport-belt 111,68 W
-e all/62 transport-belt 110,68 W
-e all/63 transport-belt 109,68 W
-e all/64 transport-belt 108,68 W
-e all/65 transport-belt 107,68 W
-e all/66 transport-belt 106,68 W
-e all/67 transport-belt 105,68 W
-e all/68 transport-belt 104,68 W
-e all/69 transport-belt 103,68 W
-e all/70 transport-belt 102,68 W
-e all/71 transport-belt 101,68 W
-e all/72 transport-belt 100,68 W
-e all/73 transport-belt 99,68 W
-e all/74 transport-belt 98,68 W
-e all/75 transport-belt 97,68 W
-e all/76 transport-belt 96,68 W
-e all/77 transport-belt 95,68 W
-e all/78 transport-belt 94,68 W
-e all/79 transport-belt 93,68 W
-e all/80 transport-belt 92,68 W
-e all/81 transport-belt 91,68 W
-e all/82 transport-belt 90,68 W
-e all/83 transport-belt 89,68 W
-e all/84 transport-belt 88,68 W
-e all/85 transport-belt 87,68 W
-e all/86 transport-belt 86,68 W
-e all/87 transport-belt 85,68 W
-e all/88 transport-belt 84,68 W
-e all/89 transport-belt 83,68 W
-e all/90 transport-belt 82,68 W
-e all/91 transport-belt 81,68 W
-e all/92 transport-belt 80,68 W
-e all/93 transport-belt 79,68 W
-e all/94 transport-belt 78,68 W
-e all/95 transport-belt 77,68 W
-e all/96 transport-belt 76,68 W
-e all/97 transport-belt 75,68 W
-e all/98 transport-belt 74,68 W
-e all/99 transport-belt 73,68 W
-e all/100 transport-belt 72,68
-e all/101 transport-belt 72,67
-e all/102 transport-belt 72,66
-e all/103 transport-belt 72,65
-e all/104 transport-belt 72,64
-e all/105 transport-belt 72,63
-e all/106 transport-belt 72,62
-e all/107 transport-belt 72,61
-e all/108 transport-belt 72,60
-e all/109 transport-belt 72,59
-e all/110 transport-belt 72,58
-e all/111 transport-belt 72,57
-e all/112 transport-belt 72,56
-e all/113 transport-belt 72,55
-e all/114 transport-belt 72,54
-e all/115 transport-belt 72,53
-e all/116 transport-belt 72,52
-e all/117 transport-belt 72,51
-e all/118 transport-belt 72,50
-e all/119 transport-belt 72,49
-e all/120 transport-belt 72,48
-e all/121 transport-belt 72,47
-e all/122 transport-belt 72,46
-e all/123 transport-belt 72,45
-e all/124 transport-belt 72,44
-e all/125 transport-belt 72,43
-e all/126 transport-belt 72,42
-e all/127 transport-belt 72,41
-e all/128 transport-belt 72,40
-e all/129 transport-belt 72,39
-e all/130 transport-belt 72,38
-e all/131 transport-belt 72,37
-e all/132 transport-belt 72,36
-e all/133 transport-belt 72,35
-e all/134 transport-belt 72,34
-e all/135 transport-belt 72,33
-e all/136 transport-belt 72,32
-e all/137 transport-belt 72,31
-e all/138 transport-belt 72,30
-e all/139 transport-belt 72,29
-e all/140 transport-belt 72,28
-e all/141 transport-belt 72,27
-e all/142 transport-belt 72,26
-e all/143 transport-belt 72,25
-e all/144 transport-belt 72,24
-e all/145 transport-belt 72,23
-e all/146 transport-belt 72,22
-e all/147 transport-belt 72,21
-e all/148 transport-belt 72,20
-e all/149 transport-belt 72,19
-e all/150 transport-belt 72,18
-e all/151 transport-belt 72,17
-e all/152 transport-belt 72,16
-e all/153 transport-belt 72,15
-e all/154 transport-belt 72,14
-e all/155 transport-belt 72,13
-e all/156 transport-belt 72,12
-e all/157 transport-belt 72,11
-e all/158 transport-belt 72,10
-e all/159 transport-belt 72,9
-e all/160 transport-belt 72,8
-e all/161 transport-belt 72,7
-e all/162 transport-belt 72,6
-e all/163 transport-belt 72,5
-e all/164 transport-belt 72,4
-e all/165 transport-belt 72,3
-e all/166 transport-belt 72,2
-e all/167 transport-belt 72,1
-e all/168 transport-belt 72,0
-e all/169 transport-belt 72,-1
-e all/170 transport-belt 72,-2
-e all/171 transport-belt 72,-3
-e all/172 transport-belt 72,-4
-e all/173 transport-belt 72,-5
-e all/174 transport-belt 72,-6
-e all/175 transport-belt 72,-7
-e all/176 transport-belt 72,-8
-e all/177 transport-belt 72,-9
-e all/178 transport-belt 72,-10
-e all/179 transport-belt 72,-11
-e all/180 transport-belt 72,-12
-e all/181 transport-belt 72,-13
-e all/182 transport-belt 72,-14
-e all/183 transport-belt 72,-15
-e all/184 transport-belt 72,-16
-e all/185 transport-belt 72,-17
-e all/186 transport-belt 72,-18
-e all/187 transport-belt 72,-19
-e all/188 transport-belt 72,-20
-e all/189 transport-belt 72,-21
-e all/190 transport-belt 72,-22
-e all/191 transport-belt 72,-23
-e all/192 transport-belt 72,-24
-e all/193 transport-belt 72,-25
-e all/194 transport-belt 72,-26
-e all/195 transport-belt 72,-27
-e all/196 transport-belt 72,-28
-e all/197 transport-belt 72,-29
-e all/198 transport-belt 72,-30
-e all/199 transport-belt 72,-31
-e all/200 transport-belt 72,-32
-e all/201 transport-belt 72,-33
-e all/202 transport-belt 72,-34
-e all/203 transport-belt 72,-35
-e all/204 transport-belt 72,-36
-e all/205 transport-belt 72,-37
-e all/206 transport-belt 72,-38
-e all/207 transport-belt 72,-39
-e all/208 transport-belt 72,-40
-e all/209 transport-belt 72,-41
-e all/210 transport-belt 72,-42
-e all/211 transport-belt 72,-43
-e all/212 transport-belt 72,-44
-e all/213 transport-belt 72,-45
-e all/214 transport-belt 72,-46
-e all/215 transport-belt 72,-47
-e all/216 transport-belt 72,-48
-e all/217 transport-belt 72,-49
-e all/218 transport-belt 72,-50
-e all/219 transport-belt 72,-51
-e all/220 transport-belt 72,-52
-e all/221 transport-belt 72,-53
-e all/222 transport-belt 72,-54
-e all/223 transport-belt 72,-55
-e all/224 transport-belt 72,-56 W
-e all/225 transport-belt 71,-56 W
-e all/226 transport-belt 70,-56 W
-e all/227 transport-belt 69,-56 W
-e all/228 transport-belt 68,-56 W
-e all/229 transport-belt 67,-56 W
-e all/230 transport-belt 66,-56 W
-e all/231 transport-belt 65,-56 W
-e all/232 transport-belt 64,-56 W
-e all/233 transport-belt 63,-56 W
-e all/234 transport-belt 62,-56 W
-e all/235 transport-belt 61,-56 W
-e all/236 transport-belt 60,-56 W
-e all/237 transport-belt 59,-56 W
-e all/238 transport-belt 58,-56 W
-e all/239 transport-belt 57,-56 W
-e all/240 transport-belt 56,-56 W
-e all/241 transport-belt 55,-56 W
-e all/242 transport-belt 54,-56 W
-e all/243 transport-belt 53,-56 W
-e all/244 transport-belt 52,-56 W
-e all/245 transport-belt 51,-56 W
-e all/246 transport-belt 50,-56 W
-e all/247 transport-belt 49,-56 W
-e all/248 transport-belt 48,-56 W
-e all/249 transport-belt 47,-56 W
-e all/250 transport-belt 46,-56 W
-e all/251 transport-belt 45,-56 W
-e all/252 transport-belt 44,-56 W
-e all/253 transport-belt 43,-56 W
-e all/254 transport-belt 42,-56 W
-e all/255 transport-belt 41,-56 W
-e all/256 transport-belt 40,-56 W
-e all/257 transport-belt 39,-56 W
-e all/258 transport-belt 38,-56 W
-e all/259 transport-belt 37,-56 W
-e all/260 transport-belt 36,-56 W
-e all/261 transport-belt 35,-56 W
-e all/262 transport-belt 34,-56 W
-e all/263 roboport 140,78
-e all/264 roboport 95,77
-e all/265 roboport 53,63
-e all/266 roboport 54,19
-e all/267 roboport 47,-27
-e all/268 big-electric-pole 137,78
-e all/269 big-electric-pole 109,67
-e all/270 big-electric-pole 92,77
-e all/271 big-electric-pole 71,64
-e all/272 big-electric-pole 53,60
-e all/273 big-electric-pole 71,35
-e all/274 big-electric-pole 54,16
-e all/275 big-electric-pole 67,-12
-e all/276 big-electric-pole 47,-30
-e all/277 big-electric-pole 36,-57
+e p1/p/m roboport 140,78
+e p2/p/m roboport 95,77
+e p3/p/m roboport 53,63
+e p4/p/m roboport 54,19
+e p5/p/m roboport 47,-27
+e r/0/b/1 transport-belt 153,82 W
+e r/0/b/2 transport-belt 152,82 W
+e r/0/b/3 transport-belt 151,82 W
+e r/0/n/m/m electric-mining-drill 152,84 resource=calcite
+e r/0/s/m/m electric-mining-drill 152,80 S resource=calcite
+e r/1/b/1 transport-belt 150,82 W
+e r/1/b/2 transport-belt 149,82 W
+e r/1/b/3 transport-belt 148,82 W
+e r/1/n/m/m electric-mining-drill 149,84 resource=calcite
+e r/1/s/m/m electric-mining-drill 149,80 S resource=calcite
+e ~a/b0 transport-belt 147,82 W net=a
+e ~a/b1 transport-belt 146,82 W net=a
+e ~a/b2 transport-belt 145,82 W net=a
+e ~a/b3 transport-belt 144,82 W net=a
+e ~a/b4 transport-belt 143,82 net=a
+e ~a/b5 transport-belt 143,81 net=a
+e ~a/b6 transport-belt 143,80 net=a
+e ~a/b7 transport-belt 143,79 net=a
+e ~a/b8 transport-belt 143,78 net=a
+e ~a/b9 transport-belt 143,77 net=a
+e ~a/b10 transport-belt 143,76 net=a
+e ~a/b11 transport-belt 143,75 net=a
+e ~a/b12 transport-belt 143,74 net=a
+e ~a/b13 transport-belt 143,73 net=a
+e ~a/b14 transport-belt 143,72 net=a
+e ~a/b15 transport-belt 143,71 net=a
+e ~a/b16 transport-belt 143,70 net=a
+e ~a/b17 transport-belt 143,69 net=a
+e ~a/b18 transport-belt 143,68 W net=a
+e ~a/b19 transport-belt 142,68 W net=a
+e ~a/b20 transport-belt 141,68 W net=a
+e ~a/b21 transport-belt 140,68 W net=a
+e ~a/b22 transport-belt 139,68 W net=a
+e ~a/b23 transport-belt 138,68 W net=a
+e ~a/b24 transport-belt 137,68 W net=a
+e ~a/b25 transport-belt 136,68 W net=a
+e ~a/b26 transport-belt 135,68 W net=a
+e ~a/b27 transport-belt 134,68 W net=a
+e ~a/b28 transport-belt 133,68 W net=a
+e ~a/b29 transport-belt 132,68 W net=a
+e ~a/b30 transport-belt 131,68 W net=a
+e ~a/b31 transport-belt 130,68 W net=a
+e ~a/b32 transport-belt 129,68 W net=a
+e ~a/b33 transport-belt 128,68 W net=a
+e ~a/b34 transport-belt 127,68 W net=a
+e ~a/b35 transport-belt 126,68 W net=a
+e ~a/b36 transport-belt 125,68 W net=a
+e ~a/b37 transport-belt 124,68 W net=a
+e ~a/b38 transport-belt 123,68 W net=a
+e ~a/b39 transport-belt 122,68 W net=a
+e ~a/b40 transport-belt 121,68 W net=a
+e ~a/b41 transport-belt 120,68 W net=a
+e ~a/b42 transport-belt 119,68 W net=a
+e ~a/b43 transport-belt 118,68 W net=a
+e ~a/b44 transport-belt 117,68 W net=a
+e ~a/b45 transport-belt 116,68 W net=a
+e ~a/b46 transport-belt 115,68 W net=a
+e ~a/b47 transport-belt 114,68 W net=a
+e ~a/b48 transport-belt 113,68 W net=a
+e ~a/b49 transport-belt 112,68 W net=a
+e ~a/b50 transport-belt 111,68 W net=a
+e ~a/b51 transport-belt 110,68 W net=a
+e ~a/b52 transport-belt 109,68 W net=a
+e ~a/b53 transport-belt 108,68 W net=a
+e ~a/b54 transport-belt 107,68 W net=a
+e ~a/b55 transport-belt 106,68 W net=a
+e ~a/b56 transport-belt 105,68 W net=a
+e ~a/b57 transport-belt 104,68 W net=a
+e ~a/b58 transport-belt 103,68 W net=a
+e ~a/b59 transport-belt 102,68 W net=a
+e ~a/b60 transport-belt 101,68 W net=a
+e ~a/b61 transport-belt 100,68 W net=a
+e ~a/b62 transport-belt 99,68 W net=a
+e ~a/b63 transport-belt 98,68 W net=a
+e ~a/b64 transport-belt 97,68 W net=a
+e ~a/b65 transport-belt 96,68 W net=a
+e ~a/b66 transport-belt 95,68 W net=a
+e ~a/b67 transport-belt 94,68 W net=a
+e ~a/b68 transport-belt 93,68 W net=a
+e ~a/b69 transport-belt 92,68 W net=a
+e ~a/b70 transport-belt 91,68 W net=a
+e ~a/b71 transport-belt 90,68 W net=a
+e ~a/b72 transport-belt 89,68 W net=a
+e ~a/b73 transport-belt 88,68 W net=a
+e ~a/b74 transport-belt 87,68 W net=a
+e ~a/b75 transport-belt 86,68 W net=a
+e ~a/b76 transport-belt 85,68 W net=a
+e ~a/b77 transport-belt 84,68 W net=a
+e ~a/b78 transport-belt 83,68 W net=a
+e ~a/b79 transport-belt 82,68 W net=a
+e ~a/b80 transport-belt 81,68 W net=a
+e ~a/b81 transport-belt 80,68 W net=a
+e ~a/b82 transport-belt 79,68 W net=a
+e ~a/b83 transport-belt 78,68 W net=a
+e ~a/b84 transport-belt 77,68 W net=a
+e ~a/b85 transport-belt 76,68 W net=a
+e ~a/b86 transport-belt 75,68 W net=a
+e ~a/b87 transport-belt 74,68 W net=a
+e ~a/b88 transport-belt 73,68 W net=a
+e ~a/b89 transport-belt 72,68 net=a
+e ~a/b90 transport-belt 72,67 net=a
+e ~a/b91 transport-belt 72,66 net=a
+e ~a/b92 transport-belt 72,65 net=a
+e ~a/b93 transport-belt 72,64 net=a
+e ~a/b94 transport-belt 72,63 net=a
+e ~a/b95 transport-belt 72,62 net=a
+e ~a/b96 transport-belt 72,61 net=a
+e ~a/b97 transport-belt 72,60 net=a
+e ~a/b98 transport-belt 72,59 net=a
+e ~a/b99 transport-belt 72,58 net=a
+e ~a/b100 transport-belt 72,57 net=a
+e ~a/b101 transport-belt 72,56 net=a
+e ~a/b102 transport-belt 72,55 net=a
+e ~a/b103 transport-belt 72,54 net=a
+e ~a/b104 transport-belt 72,53 net=a
+e ~a/b105 transport-belt 72,52 net=a
+e ~a/b106 transport-belt 72,51 net=a
+e ~a/b107 transport-belt 72,50 net=a
+e ~a/b108 transport-belt 72,49 net=a
+e ~a/b109 transport-belt 72,48 net=a
+e ~a/b110 transport-belt 72,47 net=a
+e ~a/b111 transport-belt 72,46 net=a
+e ~a/b112 transport-belt 72,45 net=a
+e ~a/b113 transport-belt 72,44 net=a
+e ~a/b114 transport-belt 72,43 net=a
+e ~a/b115 transport-belt 72,42 net=a
+e ~a/b116 transport-belt 72,41 net=a
+e ~a/b117 transport-belt 72,40 net=a
+e ~a/b118 transport-belt 72,39 net=a
+e ~a/b119 transport-belt 72,38 net=a
+e ~a/b120 transport-belt 72,37 net=a
+e ~a/b121 transport-belt 72,36 net=a
+e ~a/b122 transport-belt 72,35 net=a
+e ~a/b123 transport-belt 72,34 net=a
+e ~a/b124 transport-belt 72,33 net=a
+e ~a/b125 transport-belt 72,32 net=a
+e ~a/b126 transport-belt 72,31 net=a
+e ~a/b127 transport-belt 72,30 net=a
+e ~a/b128 transport-belt 72,29 net=a
+e ~a/b129 transport-belt 72,28 net=a
+e ~a/b130 transport-belt 72,27 net=a
+e ~a/b131 transport-belt 72,26 net=a
+e ~a/b132 transport-belt 72,25 net=a
+e ~a/b133 transport-belt 72,24 net=a
+e ~a/b134 transport-belt 72,23 net=a
+e ~a/b135 transport-belt 72,22 net=a
+e ~a/b136 transport-belt 72,21 net=a
+e ~a/b137 transport-belt 72,20 net=a
+e ~a/b138 transport-belt 72,19 net=a
+e ~a/b139 transport-belt 72,18 net=a
+e ~a/b140 transport-belt 72,17 net=a
+e ~a/b141 transport-belt 72,16 net=a
+e ~a/b142 transport-belt 72,15 net=a
+e ~a/b143 transport-belt 72,14 net=a
+e ~a/b144 transport-belt 72,13 net=a
+e ~a/b145 transport-belt 72,12 net=a
+e ~a/b146 transport-belt 72,11 net=a
+e ~a/b147 transport-belt 72,10 net=a
+e ~a/b148 transport-belt 72,9 net=a
+e ~a/b149 transport-belt 72,8 net=a
+e ~a/b150 transport-belt 72,7 net=a
+e ~a/b151 transport-belt 72,6 net=a
+e ~a/b152 transport-belt 72,5 net=a
+e ~a/b153 transport-belt 72,4 net=a
+e ~a/b154 transport-belt 72,3 net=a
+e ~a/b155 transport-belt 72,2 net=a
+e ~a/b156 transport-belt 72,1 net=a
+e ~a/b157 transport-belt 72,0 net=a
+e ~a/b158 transport-belt 72,-1 net=a
+e ~a/b159 transport-belt 72,-2 net=a
+e ~a/b160 transport-belt 72,-3 net=a
+e ~a/b161 transport-belt 72,-4 net=a
+e ~a/b162 transport-belt 72,-5 net=a
+e ~a/b163 transport-belt 72,-6 net=a
+e ~a/b164 transport-belt 72,-7 net=a
+e ~a/b165 transport-belt 72,-8 net=a
+e ~a/b166 transport-belt 72,-9 net=a
+e ~a/b167 transport-belt 72,-10 net=a
+e ~a/b168 transport-belt 72,-11 net=a
+e ~a/b169 transport-belt 72,-12 net=a
+e ~a/b170 transport-belt 72,-13 net=a
+e ~a/b171 transport-belt 72,-14 net=a
+e ~a/b172 transport-belt 72,-15 net=a
+e ~a/b173 transport-belt 72,-16 net=a
+e ~a/b174 transport-belt 72,-17 net=a
+e ~a/b175 transport-belt 72,-18 net=a
+e ~a/b176 transport-belt 72,-19 net=a
+e ~a/b177 transport-belt 72,-20 net=a
+e ~a/b178 transport-belt 72,-21 net=a
+e ~a/b179 transport-belt 72,-22 net=a
+e ~a/b180 transport-belt 72,-23 net=a
+e ~a/b181 transport-belt 72,-24 net=a
+e ~a/b182 transport-belt 72,-25 net=a
+e ~a/b183 transport-belt 72,-26 net=a
+e ~a/b184 transport-belt 72,-27 net=a
+e ~a/b185 transport-belt 72,-28 net=a
+e ~a/b186 transport-belt 72,-29 net=a
+e ~a/b187 transport-belt 72,-30 net=a
+e ~a/b188 transport-belt 72,-31 net=a
+e ~a/b189 transport-belt 72,-32 net=a
+e ~a/b190 transport-belt 72,-33 net=a
+e ~a/b191 transport-belt 72,-34 net=a
+e ~a/b192 transport-belt 72,-35 net=a
+e ~a/b193 transport-belt 72,-36 net=a
+e ~a/b194 transport-belt 72,-37 net=a
+e ~a/b195 transport-belt 72,-38 net=a
+e ~a/b196 transport-belt 72,-39 net=a
+e ~a/b197 transport-belt 72,-40 net=a
+e ~a/b198 transport-belt 72,-41 net=a
+e ~a/b199 transport-belt 72,-42 net=a
+e ~a/b200 transport-belt 72,-43 net=a
+e ~a/b201 transport-belt 72,-44 net=a
+e ~a/b202 transport-belt 72,-45 net=a
+e ~a/b203 transport-belt 72,-46 net=a
+e ~a/b204 transport-belt 72,-47 net=a
+e ~a/b205 transport-belt 72,-48 net=a
+e ~a/b206 transport-belt 72,-49 net=a
+e ~a/b207 transport-belt 72,-50 net=a
+e ~a/b208 transport-belt 72,-51 net=a
+e ~a/b209 transport-belt 72,-52 net=a
+e ~a/b210 transport-belt 72,-53 net=a
+e ~a/b211 transport-belt 72,-54 net=a
+e ~a/b212 transport-belt 72,-55 net=a
+e ~a/b213 transport-belt 72,-56 W net=a
+e ~a/b214 transport-belt 71,-56 W net=a
+e ~a/b215 transport-belt 70,-56 W net=a
+e ~a/b216 transport-belt 69,-56 W net=a
+e ~a/b217 transport-belt 68,-56 W net=a
+e ~a/b218 transport-belt 67,-56 W net=a
+e ~a/b219 transport-belt 66,-56 W net=a
+e ~a/b220 transport-belt 65,-56 W net=a
+e ~a/b221 transport-belt 64,-56 W net=a
+e ~a/b222 transport-belt 63,-56 W net=a
+e ~a/b223 transport-belt 62,-56 W net=a
+e ~a/b224 transport-belt 61,-56 W net=a
+e ~a/b225 transport-belt 60,-56 W net=a
+e ~a/b226 transport-belt 59,-56 W net=a
+e ~a/b227 transport-belt 58,-56 W net=a
+e ~a/b228 transport-belt 57,-56 W net=a
+e ~a/b229 transport-belt 56,-56 W net=a
+e ~a/b230 transport-belt 55,-56 W net=a
+e ~a/b231 transport-belt 54,-56 W net=a
+e ~a/b232 transport-belt 53,-56 W net=a
+e ~a/b233 transport-belt 52,-56 W net=a
+e ~a/b234 transport-belt 51,-56 W net=a
+e ~a/b235 transport-belt 50,-56 W net=a
+e ~a/b236 transport-belt 49,-56 W net=a
+e ~a/b237 transport-belt 48,-56 W net=a
+e ~a/b238 transport-belt 47,-56 W net=a
+e ~a/b239 transport-belt 46,-56 W net=a
+e ~a/b240 transport-belt 45,-56 W net=a
+e ~a/b241 transport-belt 44,-56 W net=a
+e ~a/b242 transport-belt 43,-56 W net=a
+e ~a/b243 transport-belt 42,-56 W net=a
+e ~a/b244 transport-belt 41,-56 W net=a
+e ~a/b245 transport-belt 40,-56 W net=a
+e ~a/b246 transport-belt 39,-56 W net=a
+e ~a/b247 transport-belt 38,-56 W net=a
+e ~a/b248 transport-belt 37,-56 W net=a
+e ~a/b249 transport-belt 36,-56 W net=a
+e ~a/b250 transport-belt 35,-56 W net=a
+e ~a/b251 transport-belt 34,-56 W net=a

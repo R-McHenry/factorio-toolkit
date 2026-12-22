@@ -147,7 +147,8 @@ inst col/s/23/l module origin 61,95 rot 0 box -1,-1,0,0
 inst col/s/23/l/m literal origin 61,95 rot 0
 inst col/s/23/r module origin 66,95 rot 0 box -1,-1,0,0
 inst col/s/23/r/m literal origin 66,95 rot 0
-inst dive literal origin 0,0 rot 0
+inst j3 module origin 75,39 rot 0 box 0,0,1,0
+inst j3/s literal origin 75,39 rot 0
 net c
 net col/c
 net col/h/c
@@ -397,6 +398,7 @@ net col/s/mate4.22
 net k
 net o
 net p
+net t
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
@@ -434,6 +436,12 @@ w 0 copper +power/p27 +stands/p54_51
 w 0 copper +power/p28 +power/p34
 w 0 copper +power/p29 +stands/p71_91
 w 0 copper +power/p32 +stands/p71_49
+w 0 copper +stands/p34_40 +stands/p41_40
+w 0 copper +stands/p40_48 +stands/p40_53
+w 0 copper +stands/p40_53 +stands/p47_53
+w 0 copper +stands/p41_40 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p53_28
 w 0 copper +stands/p47_48 +stands/p47_53
 w 0 copper +stands/p47_48 +stands/p50_43
 w 0 copper +stands/p47_53 +stands/p49_58
@@ -441,11 +449,12 @@ w 0 copper +stands/p47_53 +stands/p54_51
 w 0 copper +stands/p48_40 +stands/p50_43
 w 0 copper +stands/p48_40 +stands/p54_40
 w 0 copper +stands/p50_43 +stands/p54_40
-w 0 copper +stands/p53_28 +stands/p62_28
+w 0 copper +stands/p53_28 +stands/p58_21
 w 0 copper +stands/p54_40 +stands/p62_40
-w 0 copper +stands/p62_28 +stands/p68_28
+w 0 copper +stands/p60_117 +stands/p63_117
 w 0 copper +stands/p62_40 +stands/p70_40
-w 0 copper +stands/p68_28 +stands/p96_27
+w 0 copper +stands/p63_117 +stands/p69_117
+w 0 copper +stands/p69_117 +stands/p74_117
 w 0 copper +stands/p70_40 +stands/p70_42
 w 0 copper +stands/p70_40 +stands/p78_40
 w 0 copper +stands/p70_42 +stands/p71_49
@@ -478,8 +487,9 @@ w 0 copper +stands/p74_79 +stands/p74_83
 w 0 copper +stands/p74_83 +stands/p74_87
 w 0 copper +stands/p74_87 +stands/p74_91
 w 0 copper +stands/p74_91 +stands/p74_93
+w 0 copper +stands/p74_117 +stands/p80_117
 w 0 copper +stands/p78_40 +stands/p86_40
-w 0 copper +stands/p78_117 +stands/p81_117
+w 0 copper +stands/p80_117 +stands/p86_117
 w 0 copper +stands/p81_24 +stands/p88_26
 w 0 copper +stands/p81_50 +stands/p81_52
 w 0 copper +stands/p81_50 +stands/p83_49
@@ -490,7 +500,6 @@ w 0 copper +stands/p81_76 +stands/p83_75
 w 0 copper +stands/p81_82 +stands/p83_83
 w 0 copper +stands/p81_88 +stands/p83_87
 w 0 copper +stands/p81_92 +stands/p83_91
-w 0 copper +stands/p81_117 +stands/p86_117
 w 0 copper +stands/p83_49 +stands/p83_51
 w 0 copper +stands/p83_49 +stands/p86_49
 w 0 copper +stands/p83_51 +stands/p86_51
@@ -537,7 +546,7 @@ w 0 copper +stands/p94_40 +stands/p97_47
 w 0 copper +stands/p94_102 +stands/p94_109
 w 0 copper +stands/p94_102 +stands/p97_96
 w 0 copper +stands/p94_109 +stands/p94_116
-w 0 copper +stands/p95_28 +stands/p96_27
+w 0 copper +stands/p94_109 +stands/p99_110
 w 0 copper +stands/p95_28 +stands/p102_30
 w 0 copper +stands/p97_40 +stands/p104_40
 w 0 copper +stands/p97_47 +stands/p97_54
@@ -548,6 +557,7 @@ w 0 copper +stands/p97_75 +stands/p97_82
 w 0 copper +stands/p97_75 +stands/p101_75
 w 0 copper +stands/p97_82 +stands/p97_89
 w 0 copper +stands/p97_89 +stands/p97_96
+w 0 copper +stands/p99_110 +stands/p104_112
 w 0 copper +stands/p101_49 +stands/p101_51
 w 0 copper +stands/p101_49 +stands/p104_49
 w 0 copper +stands/p101_49 +stands/p106_44
@@ -575,6 +585,7 @@ w 0 copper +stands/p101_91 +stands/p101_93
 w 0 copper +stands/p101_91 +stands/p104_91
 w 0 copper +stands/p102_30 +stands/p106_36
 w 0 copper +stands/p102_30 +stands/p109_32
+w 0 copper +stands/p103_38 +stands/p104_40
 w 0 copper +stands/p104_40 +stands/p106_43
 w 0 copper +stands/p104_49 +stands/p104_51
 w 0 copper +stands/p104_49 +stands/p104_53
@@ -589,6 +600,7 @@ w 0 copper +stands/p104_79 +stands/p104_83
 w 0 copper +stands/p104_83 +stands/p104_87
 w 0 copper +stands/p104_87 +stands/p104_91
 w 0 copper +stands/p104_91 +stands/p104_93
+w 0 copper +stands/p104_108 +stands/p104_112
 w 0 copper +stands/p106_36 +stands/p106_43
 w 0 copper +stands/p106_43 +stands/p106_44
 e +power/p0 small-electric-pole 62,71 power=0
@@ -626,6 +638,11 @@ e +power/p31 small-electric-pole 62,93 power=0
 e +power/p32 small-electric-pole 69,50 power=0
 e +power/p33 small-electric-pole 59,49 power=0
 e +power/p34 small-electric-pole 59,93 power=0
+e +stands/p34_40 medium-electric-pole 34,40
+e +stands/p40_48 small-electric-pole 40,48
+e +stands/p40_53 small-electric-pole 40,53
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p46_32 medium-electric-pole 46,32
 e +stands/p47_48 small-electric-pole 47,48
 e +stands/p47_53 small-electric-pole 47,53
 e +stands/p48_40 medium-electric-pole 48,40
@@ -634,9 +651,11 @@ e +stands/p50_43 small-electric-pole 50,43
 e +stands/p53_28 medium-electric-pole 53,28
 e +stands/p54_40 medium-electric-pole 54,40
 e +stands/p54_51 small-electric-pole 54,51
-e +stands/p62_28 big-electric-pole 62,28
+e +stands/p58_21 medium-electric-pole 58,21
+e +stands/p60_117 small-electric-pole 60,117
 e +stands/p62_40 medium-electric-pole 62,40
-e +stands/p68_28 big-electric-pole 68,28
+e +stands/p63_117 small-electric-pole 63,117
+e +stands/p69_117 small-electric-pole 69,117
 e +stands/p70_40 medium-electric-pole 70,40
 e +stands/p70_42 small-electric-pole 70,42
 e +stands/p71_49 small-electric-pole 71,49
@@ -666,8 +685,9 @@ e +stands/p74_83 small-electric-pole 74,83
 e +stands/p74_87 small-electric-pole 74,87
 e +stands/p74_91 small-electric-pole 74,91
 e +stands/p74_93 small-electric-pole 74,93
+e +stands/p74_117 small-electric-pole 74,117
 e +stands/p78_40 medium-electric-pole 78,40
-e +stands/p78_117 small-electric-pole 78,117
+e +stands/p80_117 small-electric-pole 80,117
 e +stands/p81_24 small-electric-pole 81,24
 e +stands/p81_50 small-electric-pole 81,50
 e +stands/p81_52 small-electric-pole 81,52
@@ -678,7 +698,6 @@ e +stands/p81_76 small-electric-pole 81,76
 e +stands/p81_82 small-electric-pole 81,82
 e +stands/p81_88 small-electric-pole 81,88
 e +stands/p81_92 small-electric-pole 81,92
-e +stands/p81_117 small-electric-pole 81,117
 e +stands/p83_49 small-electric-pole 83,49
 e +stands/p83_51 small-electric-pole 83,51
 e +stands/p83_55 small-electric-pole 83,55
@@ -723,7 +742,6 @@ e +stands/p94_102 small-electric-pole 94,102
 e +stands/p94_109 small-electric-pole 94,109
 e +stands/p94_116 small-electric-pole 94,116
 e +stands/p95_28 small-electric-pole 95,28
-e +stands/p96_27 big-electric-pole 96,27
 e +stands/p97_40 small-electric-pole 97,40
 e +stands/p97_47 medium-electric-pole 97,47
 e +stands/p97_54 small-electric-pole 97,54
@@ -733,6 +751,7 @@ e +stands/p97_75 small-electric-pole 97,75
 e +stands/p97_82 small-electric-pole 97,82
 e +stands/p97_89 small-electric-pole 97,89
 e +stands/p97_96 small-electric-pole 97,96
+e +stands/p99_110 small-electric-pole 99,110
 e +stands/p101_49 small-electric-pole 101,49
 e +stands/p101_51 small-electric-pole 101,51
 e +stands/p101_55 small-electric-pole 101,55
@@ -747,6 +766,7 @@ e +stands/p101_87 small-electric-pole 101,87
 e +stands/p101_91 small-electric-pole 101,91
 e +stands/p101_93 small-electric-pole 101,93
 e +stands/p102_30 small-electric-pole 102,30
+e +stands/p103_38 big-electric-pole 103,38
 e +stands/p104_40 medium-electric-pole 104,40
 e +stands/p104_49 small-electric-pole 104,49
 e +stands/p104_51 small-electric-pole 104,51
@@ -762,6 +782,8 @@ e +stands/p104_83 small-electric-pole 104,83
 e +stands/p104_87 small-electric-pole 104,87
 e +stands/p104_91 small-electric-pole 104,91
 e +stands/p104_93 small-electric-pole 104,93
+e +stands/p104_108 small-electric-pole 104,108
+e +stands/p104_112 small-electric-pole 104,112
 e +stands/p106_36 small-electric-pole 106,36
 e +stands/p106_43 small-electric-pole 106,43
 e +stands/p106_44 small-electric-pole 106,44
@@ -1092,11 +1114,40 @@ e col/s/23/b/9 inserter 64,94 E
 e col/s/23/b/10 inserter 67,94 E
 e col/s/23/l/m/m stone-furnace 61,95 recipe=iron-plate fuel=coal
 e col/s/23/r/m/m stone-furnace 66,95 recipe=iron-plate fuel=coal
-e dive/1 fast-underground-belt 63,33 S ug=in
-e dive/2 fast-underground-belt 63,39 S ug=out
-e dive/3 fast-underground-belt 76,32 S ug=in
-e dive/4 fast-underground-belt 76,38 S ug=out
+e j3/s/1 splitter 75,39 S
 e ~c/b0 transport-belt 57,41 E net=c
+e ~o/b0 transport-belt 63,32 S net=o
+e ~o/b1 transport-belt 63,33 W net=o
+e ~o/b2 transport-belt 62,33 W net=o
+e ~o/b3 transport-belt 61,33 W net=o
+e ~o/b4 transport-belt 60,33 W net=o
+e ~o/b5 transport-belt 59,33 W net=o
+e ~o/b6 transport-belt 58,33 W net=o
+e ~o/b7 transport-belt 57,33 W net=o
+e ~o/b8 transport-belt 56,33 W net=o
+e ~o/b9 transport-belt 55,33 W net=o
+e ~o/b10 transport-belt 54,33 W net=o
+e ~o/b11 transport-belt 53,33 W net=o
+e ~o/b12 transport-belt 52,33 W net=o
+e ~o/b13 transport-belt 51,33 W net=o
+e ~o/b14 transport-belt 50,33 S net=o
+e ~o/b15 transport-belt 50,40 E net=o
+e ~o/b16 transport-belt 51,40 E net=o
+e ~o/b17 transport-belt 52,40 E net=o
+e ~o/b18 transport-belt 53,40 net=o
+e ~o/b19 transport-belt 53,39 E net=o
+e ~o/b20 transport-belt 54,39 E net=o
+e ~o/b21 transport-belt 55,39 E net=o
+e ~o/b22 transport-belt 56,39 E net=o
+e ~o/b23 transport-belt 57,39 E net=o
+e ~o/b24 transport-belt 58,39 E net=o
+e ~o/b25 transport-belt 59,39 E net=o
+e ~o/b26 transport-belt 60,39 E net=o
+e ~o/b27 transport-belt 61,39 E net=o
+e ~o/b28 transport-belt 62,39 E net=o
+e ~o/b29 transport-belt 63,39 S net=o
+e ~o/u0 underground-belt 50,34 S net=o ug=in
+e ~o/u1 underground-belt 50,39 S net=o ug=out
 e ~p/b0 transport-belt 63,96 S net=p
 e ~p/b1 transport-belt 63,97 S net=p
 e ~p/b2 transport-belt 63,98 S net=p
@@ -1145,3 +1196,27 @@ e ~p/b44 transport-belt 96,107 E net=p
 e ~p/b45 transport-belt 97,107 E net=p
 e ~p/b46 transport-belt 98,107 E net=p
 e ~p/b47 transport-belt 99,107 E net=p
+e ~t/b0 transport-belt 76,31 E net=t
+e ~t/b1 transport-belt 77,31 E net=t
+e ~t/b2 transport-belt 78,31 E net=t
+e ~t/b3 transport-belt 79,31 E net=t
+e ~t/b4 transport-belt 80,31 E net=t
+e ~t/b5 transport-belt 81,31 E net=t
+e ~t/b6 transport-belt 82,31 E net=t
+e ~t/b7 transport-belt 83,31 E net=t
+e ~t/b8 transport-belt 90,31 S net=t
+e ~t/b9 transport-belt 90,38 W net=t
+e ~t/b10 transport-belt 83,38 W net=t
+e ~t/b11 transport-belt 82,38 W net=t
+e ~t/b12 transport-belt 81,38 W net=t
+e ~t/b13 transport-belt 80,38 W net=t
+e ~t/b14 transport-belt 79,38 W net=t
+e ~t/b15 transport-belt 78,38 W net=t
+e ~t/b16 transport-belt 77,38 W net=t
+e ~t/b17 transport-belt 76,38 S net=t
+e ~t/u0 underground-belt 84,31 E net=t ug=in
+e ~t/u1 underground-belt 89,31 E net=t ug=out
+e ~t/u2 underground-belt 90,32 S net=t ug=in
+e ~t/u3 underground-belt 90,37 S net=t ug=out
+e ~t/u4 underground-belt 89,38 W net=t ug=in
+e ~t/u5 underground-belt 84,38 W net=t ug=out

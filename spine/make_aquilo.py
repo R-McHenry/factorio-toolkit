@@ -357,6 +357,7 @@ if __name__ == "__main__":
     print(len(con), "concrete", len(plat), "ice platform")
     con, plat = floor("aquilo_west", west, SITES["aquilo", "ice"], sea)
     print("  under the west corner:", len(con), "concrete", len(plat), "ice platform")
+    write_layout(split(west, ["hands/pad"], os.path.join(OUT, "aquilo_pad.fkp")), os.path.join(OUT, "aquilo_west.fkp"))       # the pad lies south, the corner's end north: two stands for the spider
     lines(lay, [("brine", (1, 15), [(79, 2), (90, 10), (92, 17)]), ("fluor", (-3, 15), [(-50, 63)])], (-60, -20, 98, 80), hard("aquilo"))
     # what the works make for themselves, and the silo, are pasted when the rest stands
     rest = lay

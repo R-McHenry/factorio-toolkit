@@ -159,3 +159,10 @@
   ingredients down to the first machine that has never finished anything: batteries, whose rib waited for copper, which waited for robots.
 - Before something that rots is fetched, ask what must be known, stand and be powered to use it, and wait for all of that by name.
 - Robots of a port or a spider reach a square; count the farthest cell of what is pasted before choosing where it stands.
+- Nets for everything that flows, the four-hundred-cell lines too. A belt typed by hand is a belt nobody checks: in a week of them stood one tile that ran
+  backwards, and the same lines routed took the same length and a tenth of the text. When a thing cannot be a net, it is a tile in a module, with ports.
+- When the router cannot reach, make the case small: the same ground with a short line tells in a second whether the ground is at fault or the search.
+- A hand that is one cell off looks like a slow factory. The robots' maker stood full beside an empty port for four hours, and copper, purple and yellow
+  waited behind it. When a count stands still, open the last chest before the thing that is counted.
+- A play runs from a copy of the folder; then the design can be taken apart while it runs.
+- What a run found is worth more than its save: a slip found at ten hours costs three quarters of an hour to play again from nothing, and the plan is right.

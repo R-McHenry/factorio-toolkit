@@ -11,38 +11,42 @@ inst metal module origin 95,288 rot 3 box 0,0,0,0
 inst metal/l literal origin 95,288 rot 3
 inst pad module origin 90,290 rot 0 box -4,-4,3,3
 inst pad/m literal origin 90,290 rot 0
-inst purple module origin 95,254 rot 3 box 0,0,0,0
+inst purple module origin 95,254 rot 3 box 0,-1,0,0
+inst purple/b literal origin 94,254 rot 3
 inst purple/l literal origin 95,254 rot 3
 inst r1 module origin 96,254 rot 0 box 0,0,0,0
 inst r1/r literal origin 96,254 rot 0
-inst r2 module origin 97,278 rot 0 box 0,0,0,0
-inst r2/r literal origin 97,278 rot 0
+inst r2 module origin 97,278 rot 2 box 0,0,0,0
+inst r2/r literal origin 97,278 rot 2
 inst r3 module origin 96,289 rot 0 box 0,0,0,0
 inst r3/r literal origin 96,289 rot 0
 inst space module origin 95,287 rot 3 box 0,0,0,0
 inst space/l literal origin 95,287 rot 3
 inst yellow module origin 98,278 rot 1 box 0,0,0,0
 inst yellow/l literal origin 98,278 rot 1
+net loop
+net purple
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p1 +power/p3
-w 0 copper +power/p2 +power/p6
-w 0 copper +power/p3 +stands/p82_276
-w 0 copper +power/p4 +power/p5
-w 0 copper +power/p4 +stands/p84_227
-w 0 copper +power/p5 +stands/p95_228
-w 0 copper +power/p6 +stands/p82_262
-w 0 copper +power/p6 +stands/p83_249
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p3 +stands/p85_248
+w 0 copper +power/p4 +stands/p82_276
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p5 +stands/p84_227
+w 0 copper +power/p6 +stands/p95_228
+w 0 copper +power/p7 +stands/p83_264
 w 0 copper +stands/p76_245 +stands/p79_241
+w 0 copper +stands/p76_262 +stands/p77_268
+w 0 copper +stands/p77_268 +stands/p82_271
 w 0 copper +stands/p79_241 +stands/p80_242
-w 0 copper +stands/p79_262 +stands/p82_262
 w 0 copper +stands/p80_242 +stands/p83_249
 w 0 copper +stands/p80_242 +stands/p87_238
 w 0 copper +stands/p81_227 +stands/p84_227
-w 0 copper +stands/p82_262 +stands/p82_268
-w 0 copper +stands/p82_268 +stands/p82_271
 w 0 copper +stands/p82_271 +stands/p82_276
+w 0 copper +stands/p82_271 +stands/p83_264
 w 0 copper +stands/p83_249 +stands/p85_248
 w 0 copper +stands/p87_238 +stands/p95_237
 w 0 copper +stands/p94_228 +stands/p95_228
@@ -57,20 +61,21 @@ w c3 red metal/l/h space/l/h
 e +power/p0 medium-electric-pole 94,288 power=0
 e +power/p1 medium-electric-pole 95,281 power=0
 e +power/p2 medium-electric-pole 95,257 power=0
-e +power/p3 medium-electric-pole 90,280 power=0
-e +power/p4 medium-electric-pole 86,222 power=0
-e +power/p5 medium-electric-pole 91,220 power=0
-e +power/p6 medium-electric-pole 86,257 power=0
+e +power/p3 medium-electric-pole 90,250 power=0
+e +power/p4 medium-electric-pole 90,280 power=0
+e +power/p5 medium-electric-pole 86,222 power=0
+e +power/p6 medium-electric-pole 91,220 power=0
+e +power/p7 medium-electric-pole 86,256 power=0
 e +stands/p76_245 medium-electric-pole 76,245
+e +stands/p76_262 medium-electric-pole 76,262
+e +stands/p77_268 medium-electric-pole 77,268
 e +stands/p79_241 medium-electric-pole 79,241
-e +stands/p79_262 medium-electric-pole 79,262
 e +stands/p80_242 medium-electric-pole 80,242
 e +stands/p81_227 small-electric-pole 81,227
-e +stands/p82_262 medium-electric-pole 82,262
-e +stands/p82_268 medium-electric-pole 82,268
 e +stands/p82_271 medium-electric-pole 82,271
 e +stands/p82_276 medium-electric-pole 82,276
 e +stands/p83_249 medium-electric-pole 83,249
+e +stands/p83_264 medium-electric-pole 83,264
 e +stands/p84_227 small-electric-pole 84,227
 e +stands/p85_248 medium-electric-pole 85,248
 e +stands/p87_238 medium-electric-pole 87,238
@@ -199,13 +204,12 @@ e loop/l/116 transport-belt 97,239
 e loop/l/117 transport-belt 97,238
 e loop/l/118 transport-belt 97,237
 e loop/l/119 transport-belt 97,236
-e loop/l/120 transport-belt 94,254 S
-e loop/l/121 transport-belt 94,255 S
 e metal/l/h long-handed-inserter 95,288 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"metallurgic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallurgic-science-pack","quality":"normal"}]' use_filters=true
 e pad/m/m cargo-landing-pad 90,290
+e purple/b/b transport-belt 94,254 E
 e purple/l/h inserter 95,254 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"production-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"production-science-pack","quality":"normal"}]' use_filters=true
 e r1/r/b transport-belt 96,254 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e r2/r/b transport-belt 97,278 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e r2/r/b transport-belt 97,278 circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e r3/r/b transport-belt 96,289 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e space/l/h long-handed-inserter 95,287 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"space-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"space-science-pack","quality":"normal"}]' use_filters=true
 e yellow/l/h inserter 98,278 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"utility-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"utility-science-pack","quality":"normal"}]' use_filters=true

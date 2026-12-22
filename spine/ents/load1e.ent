@@ -1,0 +1,2 @@
+# one belt running south: what comes in joins on the E side
+splitter 0,0 S input_priority=left output_priority=right

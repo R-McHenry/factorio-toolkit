@@ -1,0 +1,20 @@
+# What stands on a line's way: Rory's 4-to-4 balancer, and the splitter that lets a far field's line into a belt that stands.
+
+# 4 wide, 15 long, running north; every belt in reaches every belt out in the same share.
+module Rory4<item> box (0, 0) (3, 14) {
+  c = Literal<file="ents/rory4.ent"> @(0, 0)
+  port i0: in $item @(0, 14, s)
+  port i1: in $item @(1, 14, s)
+  port i2: in $item @(2, 14, s)
+  port i3: in $item @(3, 14, s)
+  port o0: out $item @(0, 0, n)
+  port o1: out $item @(1, 0, n)
+  port o2: out $item @(2, 0, n)
+  port o3: out $item @(3, 0, n)
+  net bal balance belt: i0, i1, i2, i3 -> o0, o1, o2, o3
+}
+# A splitter facing south over a belt that stands and the cell beside it, where a far field's line comes in. It takes the standing belt's place,
+# so the plan has that one tile taken out first, and the line's net ends at a port of the design above it.
+module Join box (0, 0) (1, 0) {
+  s = Literal<file="ents/join.ent"> @(0, 0)
+}

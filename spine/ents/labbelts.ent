@@ -1,4 +1,4 @@
-# written by make_labs.py: the loop, and the ends of the science ribs' belts
+# written by make_labs.py: the loop
 transport-belt 96,176 S
 transport-belt 96,177 S
 transport-belt 96,178 S
@@ -126,7 +126,3 @@ transport-belt 74,176 E
 transport-belt 93,176 E
 transport-belt 94,176 E
 transport-belt 95,176 E
-transport-belt 94,195 S
-transport-belt 94,196 S
-transport-belt 94,226 S
-transport-belt 94,227 S

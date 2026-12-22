@@ -1,11 +1,14 @@
 fkp 3 labs
 inst blue module origin 98,208 rot 1 box 0,0,0,0
 inst blue/l literal origin 98,208 rot 1
+inst ends module origin 94,195 rot 0 box 0,0,0,1
+inst ends/b literal origin 94,195 rot 0
 inst green module origin 95,196 rot 3 box 0,0,0,0
 inst green/l literal origin 95,196 rot 3
 inst loop module origin 0,0 rot 0 box 45,175,97,235
 inst loop/l literal origin 0,0 rot 0
-inst mil module origin 95,226 rot 3 box 0,0,0,0
+inst mil module origin 95,226 rot 3 box 0,-1,0,0
+inst mil/b literal origin 94,226 rot 3
 inst mil/l literal origin 95,226 rot 3
 inst r1 module origin 96,195 rot 0 box 0,0,0,0
 inst r1/r literal origin 96,195 rot 0
@@ -78,6 +81,11 @@ inst row/5/s2 module origin 76,183 rot 0 box -1,-1,1,1
 inst row/5/s2/m literal origin 76,183 rot 0
 inst strip module origin 0,0 rot 0 box 94,157,94,235
 inst strip/p literal origin 0,0 rot 0
+net ends/g
+net ends/r
+net g
+net m
+net r
 net row/mate0.0
 net row/mate0.1
 net row/mate0.2
@@ -120,7 +128,7 @@ w 0 copper +stands/p76_158 +stands/p78_154
 w 0 copper +stands/p78_154 +stands/p80_152
 w 0 copper +stands/p80_152 +stands/p85_152
 w 0 copper +stands/p85_148 +stands/p85_152
-w 0 copper +stands/p85_152 +stands/p85_157
+w 0 copper +stands/p85_152 +stands/p85_158
 w 0 copper +stands/p94_151 strip/p/1
 w 0 copper strip/p/1 strip/p/2
 w 0 copper strip/p/2 strip/p/3
@@ -169,9 +177,11 @@ e +stands/p78_154 small-electric-pole 78,154
 e +stands/p80_152 small-electric-pole 80,152
 e +stands/p85_148 small-electric-pole 85,148
 e +stands/p85_152 small-electric-pole 85,152
-e +stands/p85_157 small-electric-pole 85,157
+e +stands/p85_158 small-electric-pole 85,158
 e +stands/p94_151 small-electric-pole 94,151
 e blue/l/h inserter 98,208 E circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"chemical-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"chemical-science-pack","quality":"normal"}]' use_filters=true
+e ends/b/1 transport-belt 94,195 S
+e ends/b/2 transport-belt 94,196 S
 e green/l/h inserter 95,196 W circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"logistic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"logistic-science-pack","quality":"normal"}]' use_filters=true
 e loop/l/1 transport-belt 96,176 S
 e loop/l/2 transport-belt 96,177 S
@@ -300,10 +310,7 @@ e loop/l/124 transport-belt 74,176 E
 e loop/l/125 transport-belt 93,176 E
 e loop/l/126 transport-belt 94,176 E
 e loop/l/127 transport-belt 95,176 E
-e loop/l/128 transport-belt 94,195 S
-e loop/l/129 transport-belt 94,196 S
-e loop/l/130 transport-belt 94,226 S
-e loop/l/131 transport-belt 94,227 S
+e mil/b/b transport-belt 94,226 E
 e mil/l/h inserter 95,226 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"military-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"military-science-pack","quality":"normal"}]' use_filters=true
 e r1/r/b transport-belt 96,195 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e r2/r/b transport-belt 96,208 S circuit_contents_read_mode=2 circuit_read_hand_contents=true

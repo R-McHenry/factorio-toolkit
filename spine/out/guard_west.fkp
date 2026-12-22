@@ -1,5 +1,5 @@
 fkp 3 guard
-inst fence module origin 0,0 rot 0 box -100,-110,520,340
+inst fence module origin 0,0 rot 0 box -100,-190,590,340
 inst fence/p literal origin 0,0 rot 0
 cover power
 cover stands
@@ -50,9 +50,10 @@ w 0 copper +stands/p48_40 +stands/p50_43
 w 0 copper +stands/p48_40 +stands/p54_40
 w 0 copper +stands/p50_43 +stands/p54_40
 w 0 copper +stands/p53_28 +stands/p58_21
-w 0 copper +stands/p53_28 +stands/p62_28
 w 0 copper +stands/p54_40 +stands/p62_40
 w 0 copper +stands/p54_51 +stands/p59_51
+w 0 copper +stands/p57_123 +stands/p61_122
+w 0 copper +stands/p57_130 +stands/p61_131
 w 0 copper +stands/p58_21 +stands/p62_14
 w 0 copper +stands/p59_49 +stands/p59_51
 w 0 copper +stands/p59_51 +stands/p62_51
@@ -67,9 +68,17 @@ w 0 copper +stands/p59_83 +stands/p62_83
 w 0 copper +stands/p59_87 +stands/p62_87
 w 0 copper +stands/p59_91 +stands/p59_93
 w 0 copper +stands/p59_91 +stands/p62_91
+w 0 copper +stands/p60_117 +stands/p61_122
+w 0 copper +stands/p60_117 +stands/p63_117
+w 0 copper +stands/p60_136 +stands/p61_131
+w 0 copper +stands/p60_136 +stands/p63_136
+w 0 copper +stands/p61_122 +stands/p61_125
+w 0 copper +stands/p61_122 +stands/p66_123
+w 0 copper +stands/p61_125 +stands/p61_128
+w 0 copper +stands/p61_128 +stands/p61_131
+w 0 copper +stands/p61_131 +stands/p66_130
 w 0 copper +stands/p62_14 +stands/p64_7
 w 0 copper +stands/p62_14 +stands/p68_18
-w 0 copper +stands/p62_28 +stands/p68_28
 w 0 copper +stands/p62_40 +stands/p70_40
 w 0 copper +stands/p62_49 +stands/p62_51
 w 0 copper +stands/p62_51 +stands/p62_55
@@ -83,9 +92,12 @@ w 0 copper +stands/p62_79 +stands/p62_83
 w 0 copper +stands/p62_83 +stands/p62_87
 w 0 copper +stands/p62_87 +stands/p62_91
 w 0 copper +stands/p62_91 +stands/p62_93
+w 0 copper +stands/p63_117 +stands/p69_117
 w 0 copper +stands/p64_7 +stands/p64_-1
 w 0 copper +stands/p64_-1 +stands/p65_-6
 w 0 copper +stands/p65_-6 +stands/p66_-13
+w 0 copper +stands/p66_123 +stands/p70_122
+w 0 copper +stands/p66_130 +stands/p70_131
 w 0 copper +stands/p68_18 +stands/p74_22
 w 0 copper +stands/p69_50 +stands/p69_52
 w 0 copper +stands/p69_50 +stands/p71_49
@@ -96,9 +108,18 @@ w 0 copper +stands/p69_76 +stands/p71_75
 w 0 copper +stands/p69_82 +stands/p71_83
 w 0 copper +stands/p69_88 +stands/p71_87
 w 0 copper +stands/p69_92 +stands/p71_91
+w 0 copper +stands/p69_117 +stands/p70_122
+w 0 copper +stands/p69_117 +stands/p74_117
+w 0 copper +stands/p69_136 +stands/p70_131
+w 0 copper +stands/p69_136 +stands/p74_136
 w 0 copper +stands/p70_40 +stands/p70_42
 w 0 copper +stands/p70_40 +stands/p78_40
 w 0 copper +stands/p70_42 +stands/p71_49
+w 0 copper +stands/p70_122 +stands/p70_125
+w 0 copper +stands/p70_122 +stands/p74_123
+w 0 copper +stands/p70_125 +stands/p70_128
+w 0 copper +stands/p70_128 +stands/p70_131
+w 0 copper +stands/p70_131 +stands/p74_130
 w 0 copper +stands/p71_49 +stands/p71_51
 w 0 copper +stands/p71_49 +stands/p74_49
 w 0 copper +stands/p71_51 +stands/p74_51
@@ -128,18 +149,19 @@ w 0 copper +stands/p74_79 +stands/p74_83
 w 0 copper +stands/p74_83 +stands/p74_87
 w 0 copper +stands/p74_87 +stands/p74_91
 w 0 copper +stands/p74_91 +stands/p74_93
-w 0 copper +stands/p75_123 +stands/p79_122
-w 0 copper +stands/p75_130 +stands/p79_131
+w 0 copper +stands/p74_117 +stands/p80_117
+w 0 copper +stands/p74_123 +stands/p79_122
+w 0 copper +stands/p74_130 +stands/p79_131
 w 0 copper +stands/p78_40 +stands/p86_40
-w 0 copper +stands/p78_117 +stands/p79_122
-w 0 copper +stands/p78_117 +stands/p81_117
-w 0 copper +stands/p78_136 +stands/p79_131
-w 0 copper +stands/p78_136 +stands/p81_136
 w 0 copper +stands/p79_122 +stands/p79_125
+w 0 copper +stands/p79_122 +stands/p80_117
 w 0 copper +stands/p79_122 +stands/p83_123
 w 0 copper +stands/p79_125 +stands/p79_128
 w 0 copper +stands/p79_128 +stands/p79_131
+w 0 copper +stands/p79_131 +stands/p80_136
 w 0 copper +stands/p79_131 +stands/p83_130
+w 0 copper +stands/p80_117 +stands/p86_117
+w 0 copper +stands/p80_136 +stands/p86_136
 w 0 copper +stands/p81_24 +stands/p88_26
 w 0 copper +stands/p81_50 +stands/p81_52
 w 0 copper +stands/p81_50 +stands/p83_49
@@ -150,8 +172,6 @@ w 0 copper +stands/p81_76 +stands/p83_75
 w 0 copper +stands/p81_82 +stands/p83_83
 w 0 copper +stands/p81_88 +stands/p83_87
 w 0 copper +stands/p81_92 +stands/p83_91
-w 0 copper +stands/p81_117 +stands/p86_117
-w 0 copper +stands/p81_136 +stands/p86_136
 w 0 copper +stands/p83_49 +stands/p83_51
 w 0 copper +stands/p83_49 +stands/p86_49
 w 0 copper +stands/p83_51 +stands/p86_51
@@ -266,6 +286,8 @@ e +stands/p50_43 small-electric-pole 50,43
 e +stands/p53_28 medium-electric-pole 53,28
 e +stands/p54_40 medium-electric-pole 54,40
 e +stands/p54_51 small-electric-pole 54,51
+e +stands/p57_123 small-electric-pole 57,123
+e +stands/p57_130 small-electric-pole 57,130
 e +stands/p58_21 medium-electric-pole 58,21
 e +stands/p59_49 small-electric-pole 59,49
 e +stands/p59_51 small-electric-pole 59,51
@@ -280,8 +302,13 @@ e +stands/p59_83 small-electric-pole 59,83
 e +stands/p59_87 small-electric-pole 59,87
 e +stands/p59_91 small-electric-pole 59,91
 e +stands/p59_93 small-electric-pole 59,93
+e +stands/p60_117 small-electric-pole 60,117
+e +stands/p60_136 small-electric-pole 60,136
+e +stands/p61_122 small-electric-pole 61,122
+e +stands/p61_125 small-electric-pole 61,125
+e +stands/p61_128 small-electric-pole 61,128
+e +stands/p61_131 small-electric-pole 61,131
 e +stands/p62_14 medium-electric-pole 62,14
-e +stands/p62_28 big-electric-pole 62,28
 e +stands/p62_40 medium-electric-pole 62,40
 e +stands/p62_49 small-electric-pole 62,49
 e +stands/p62_51 small-electric-pole 62,51
@@ -296,12 +323,15 @@ e +stands/p62_83 small-electric-pole 62,83
 e +stands/p62_87 small-electric-pole 62,87
 e +stands/p62_91 small-electric-pole 62,91
 e +stands/p62_93 small-electric-pole 62,93
+e +stands/p63_117 small-electric-pole 63,117
+e +stands/p63_136 small-electric-pole 63,136
 e +stands/p64_7 medium-electric-pole 64,7
 e +stands/p64_-1 medium-electric-pole 64,-1
 e +stands/p65_-6 medium-electric-pole 65,-6
+e +stands/p66_123 small-electric-pole 66,123
+e +stands/p66_130 small-electric-pole 66,130
 e +stands/p66_-13 medium-electric-pole 66,-13
 e +stands/p68_18 small-electric-pole 68,18
-e +stands/p68_28 big-electric-pole 68,28
 e +stands/p69_50 small-electric-pole 69,50
 e +stands/p69_52 small-electric-pole 69,52
 e +stands/p69_58 small-electric-pole 69,58
@@ -311,8 +341,14 @@ e +stands/p69_76 small-electric-pole 69,76
 e +stands/p69_82 small-electric-pole 69,82
 e +stands/p69_88 small-electric-pole 69,88
 e +stands/p69_92 small-electric-pole 69,92
+e +stands/p69_117 small-electric-pole 69,117
+e +stands/p69_136 small-electric-pole 69,136
 e +stands/p70_40 medium-electric-pole 70,40
 e +stands/p70_42 small-electric-pole 70,42
+e +stands/p70_122 small-electric-pole 70,122
+e +stands/p70_125 small-electric-pole 70,125
+e +stands/p70_128 small-electric-pole 70,128
+e +stands/p70_131 small-electric-pole 70,131
 e +stands/p71_49 small-electric-pole 71,49
 e +stands/p71_51 small-electric-pole 71,51
 e +stands/p71_55 small-electric-pole 71,55
@@ -340,15 +376,17 @@ e +stands/p74_83 small-electric-pole 74,83
 e +stands/p74_87 small-electric-pole 74,87
 e +stands/p74_91 small-electric-pole 74,91
 e +stands/p74_93 small-electric-pole 74,93
-e +stands/p75_123 small-electric-pole 75,123
-e +stands/p75_130 small-electric-pole 75,130
+e +stands/p74_117 small-electric-pole 74,117
+e +stands/p74_123 small-electric-pole 74,123
+e +stands/p74_130 small-electric-pole 74,130
+e +stands/p74_136 small-electric-pole 74,136
 e +stands/p78_40 medium-electric-pole 78,40
-e +stands/p78_117 small-electric-pole 78,117
-e +stands/p78_136 small-electric-pole 78,136
 e +stands/p79_122 small-electric-pole 79,122
 e +stands/p79_125 small-electric-pole 79,125
 e +stands/p79_128 small-electric-pole 79,128
 e +stands/p79_131 small-electric-pole 79,131
+e +stands/p80_117 small-electric-pole 80,117
+e +stands/p80_136 small-electric-pole 80,136
 e +stands/p81_24 small-electric-pole 81,24
 e +stands/p81_50 small-electric-pole 81,50
 e +stands/p81_52 small-electric-pole 81,52
@@ -359,8 +397,6 @@ e +stands/p81_76 small-electric-pole 81,76
 e +stands/p81_82 small-electric-pole 81,82
 e +stands/p81_88 small-electric-pole 81,88
 e +stands/p81_92 small-electric-pole 81,92
-e +stands/p81_117 small-electric-pole 81,117
-e +stands/p81_136 small-electric-pole 81,136
 e +stands/p83_49 small-electric-pole 83,49
 e +stands/p83_51 small-electric-pole 83,51
 e +stands/p83_55 small-electric-pole 83,55
