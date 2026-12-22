@@ -1,0 +1,5 @@
+# The board of landings: a radar a planet, built when the spider stands there. The plan counts them: it sees only what stands on Nauvis.
+m1 = Literal<file="ents/single.ent", entity=radar> @(226, 288)
+m2 = Literal<file="ents/single.ent", entity=radar> @(230, 288)
+m3 = Literal<file="ents/single.ent", entity=radar> @(234, 288)
+m4 = Literal<file="ents/single.ent", entity=radar> @(238, 288)

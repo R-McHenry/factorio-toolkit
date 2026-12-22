@@ -290,6 +290,7 @@ paste out/plant.fkp @0,0 ghosts
       when built ship
       wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
       game --file platform.lua create name=martin        # a second one like it goes up meanwhile, for Gleba and Aquilo
+      paste out/marks.fkp @0,0 ghosts
       # vulcanus {
       # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
       game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
@@ -306,7 +307,8 @@ paste out/plant.fkp @0,0 ghosts
       foldv: game --file spider.lua board x=230 y=276
       at +5m
       latev: game --file spider.lua list
-      when stands spidertron >= 1          # up, over and down again: the three beats at the plan's end see to it
+      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      paste out/mark1.fkp @0,0 ghosts
       game --file out/cargo_vulcanus.lua hub=swallow trip=0
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
       at +30s
@@ -391,7 +393,8 @@ paste out/plant.fkp @0,0 ghosts
       foldf: game --file spider.lua board x=0 y=-42
       at +5m
       latef: game --file spider.lua list
-      when stands spidertron >= 1          # up, over and down again: the three beats at the plan's end see to it
+      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      paste out/mark2.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=0
       game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
       at +30s
@@ -437,7 +440,8 @@ paste out/plant.fkp @0,0 ghosts
       foldg: game --file spider.lua board x=6 y=-10
       at +5m
       lateg: game --file spider.lua list
-      when stands spidertron >= 1          # up, over and down again: the three beats at the plan's end see to it
+      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      paste out/mark3.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=swallow trip=0
       game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=22 requester-chest=4 inserter=5 assembling-machine-2=1 passive-provider-chest=1
       game --file spider.lua drop platform=swallow x=-100 y=-286 spiders=0 rocket=100
@@ -607,7 +611,8 @@ paste out/plant.fkp @0,0 ghosts
       folda: game --file spider.lua board x=-65 y=-279
       at +5m
       latea: game --file spider.lua list
-      when stands spidertron >= 1          # up, over and down again: the three beats at the plan's end see to it
+      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      paste out/mark4.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
       game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=7 underground-belt=6 fast-inserter=4 inserter=4 storage-chest=4 requester-chest=5
       game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=1 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
@@ -703,16 +708,15 @@ paste out/plant.fkp @0,0 ghosts
   at +2m
   game --file spider.lua trash unrequested=no
   game --file spider.lua requests rocket=300:300
-  at +1m
-  when have rocket <= 15                                # the store is in its trunk
+  at +3m                                                # nineteen carriers
   game --file spider.lua go 240,195 265,212             # beside the oil rib, where they settle first
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 290,320 312,343             # south-east: seven spawners
+  game --file spider.lua go 290,320 312,343             # south-east
   at +5s
   when arrived kit-spider
-  at +2m
+  at +1m
   game --file spider.lua go 260,300
   at +5s
   when arrived kit-spider
@@ -722,8 +726,37 @@ paste out/plant.fkp @0,0 ghosts
   when arrived kit-spider
   at +2m
   when have rocket >= 100
+  at +3m
+  game --file spider.lua go 85,104 0,20 -90,-20 -122,-40# west, whose next settlers come for the old copper mine
+  at +5s
+  when arrived kit-spider
+  at +1m
+  game --file spider.lua go -150,-10 -184,-5
+  at +5s
+  when arrived kit-spider
+  at +2m
+  game --file spider.lua go -150,-10
+  at +5s
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go -130,-20 -218,-132
+  at +5s
+  when arrived kit-spider
   at +90s
-  when have rocket <= 15
+  game --file spider.lua go -300,-60 -331,-14
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go -150,-20
+  at +5s
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go -90,-20 0,20 85,104 190,172
+  at +5s
+  when arrived kit-spider
+  at +2m
+  when have rocket >= 100
+  at +3m
   game --file spider.lua go 185,325 240,455             # south of the silo's ground
   at +5s
   when arrived kit-spider
@@ -741,8 +774,7 @@ paste out/plant.fkp @0,0 ghosts
   when arrived kit-spider
   at +2m
   when have rocket >= 100
-  at +90s
-  when have rocket <= 15
+  at +3m
   game --file spider.lua go 200,60 330,20 440,-80 462,-68# east, round the far copper
   at +5s
   when arrived kit-spider
@@ -772,8 +804,7 @@ paste out/plant.fkp @0,0 ghosts
   when arrived kit-spider
   at +2m
   when have rocket >= 100
-  at +90s
-  when have rocket <= 15
+  at +3m
   game --file spider.lua go 85,104 87,-200 87,-224      # north
   at +5s
   when arrived kit-spider
@@ -793,30 +824,51 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua go 85,104 190,172
   at +5s
   when arrived kit-spider
-  at +2m
-  when have rocket >= 100
-  at +90s
-  when have rocket <= 15
-  game --file spider.lua go 85,104 0,20 -90,-20 -122,-50# west of the lake, then on
-  at +5s
-  when arrived kit-spider
-  at +1m
-  game --file spider.lua go -130,-20 -218,-132
-  at +5s
-  when arrived kit-spider
-  at +90s
-  game --file spider.lua go -300,-60 -331,-14
-  at +5s
-  when arrived kit-spider
-  at +90s
-  game --file spider.lua go -200,-40
-  at +5s
-  when arrived kit-spider
-  at +30s
-  game --file spider.lua go -90,-20 0,20 85,104 190,172
-  at +5s
-  when arrived kit-spider
   cleared: game --file spider.lua list
+  # and once an hour, till it goes to space, a shorter round where they settle anew
+  on patrol repeat 1h when done cleared and made space-platform-starter-pack < 1 do [
+    game --file spider.lua go 240,195 265,212
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 290,320 312,343
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 240,430
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 190,172
+    at +5s
+    when arrived kit-spider
+    at +3m
+    game --file spider.lua go 85,104 0,20 -90,-20 -122,-40
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go -184,-5
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go -218,-132
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go -130,-20 87,-200
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 200,-200
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 330,-40
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 200,60 190,172
+  ]
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
@@ -834,25 +886,26 @@ on cold repeat 1m when alert no-research and research cryogenic-science-pack do 
 on west when built far and have roboport >= 2 and have land-mine >= 100 do paste out/guard_west.fkp @0,0 ghosts      # the sides the nests come from first
 # The spider's rides. No condition sees where a ship is, so the word is said again until it takes: the launch every ten minutes (a word said to a ship
 # that is not overhead does nothing), the drop on the other fives (the ship leaves as soon as the spider is aboard, and then only stops where it is wanted),
-# and the spider unfolded where its pod lies. A spider that stands ends all three.
+# and the spider unfolded where its pod lies. A radar beside the silo for every planet it stands on
+# (marks.fk) ends all three: `stands` counts what stands on Nauvis, where one radar stands from the beginning.
 # vulcanus {
-on upv repeat 10m when done foldv and stands spidertron <= 0 do game --file spider.lua launch x=230 y=276 platform=swallow
-on downv repeat 10m when done latev and stands spidertron <= 0 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
-on landv repeat 1m when done latev and stands spidertron <= 0 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+on upv repeat 10m when done foldv and stands radar < 2 do game --file spider.lua launch x=230 y=276 platform=swallow
+on downv repeat 10m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
+on landv repeat 1m when done latev and stands radar < 2 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 # vulcanus }
 # fulgora {
-on upf repeat 10m when done foldf and stands spidertron <= 0 do game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
-on downf repeat 10m when done latef and stands spidertron <= 0 do game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
-on landf repeat 1m when done latef and stands spidertron <= 0 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
+on upf repeat 10m when done foldf and stands radar < 3 do game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
+on downf repeat 10m when done latef and stands radar < 3 do game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+on landf repeat 1m when done latef and stands radar < 3 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
 # fulgora }
 # gleba {
-on upg repeat 10m when done foldg and stands spidertron <= 0 do game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
-on downg repeat 10m when done lateg and stands spidertron <= 0 do game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10
-on landg repeat 1m when done lateg and stands spidertron <= 0 do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=kit-spider
+on upg repeat 10m when done foldg and stands radar < 4 do game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
+on downg repeat 10m when done lateg and stands radar < 4 do game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10
+on landg repeat 1m when done lateg and stands radar < 4 do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=kit-spider
 # gleba }
 # aquilo {
-on upa repeat 10m when done folda and stands spidertron <= 0 do game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
-on downa repeat 10m when done latea and stands spidertron <= 0 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=117 rocket-fuel=40
-on landa repeat 1m when done latea and stands spidertron <= 0 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
+on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
+on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=117 rocket-fuel=40
+on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
 end 90h

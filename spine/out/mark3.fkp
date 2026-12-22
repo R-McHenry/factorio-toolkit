@@ -1,0 +1,8 @@
+fkp 3 marks
+inst m1 literal origin 226,288 rot 0
+inst m2 literal origin 230,288 rot 0
+inst m3 literal origin 234,288 rot 0
+inst m4 literal origin 238,288 rot 0
+cover power
+cover stands
+e m3/m radar 234,288

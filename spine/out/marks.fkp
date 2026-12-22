@@ -1,0 +1,18 @@
+fkp 3 marks
+inst m1 literal origin 226,288 rot 0
+inst m2 literal origin 230,288 rot 0
+inst m3 literal origin 234,288 rot 0
+inst m4 literal origin 238,288 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p2 +stands/p223_279
+w 0 copper +stands/p223_270 +stands/p223_279
+w 0 copper +stands/p223_270 +stands/p228_271
+e +power/p0 medium-electric-pole 230,286 power=0
+e +power/p1 medium-electric-pole 234,286 power=0
+e +power/p2 medium-electric-pole 224,280 power=0
+e +stands/p223_270 medium-electric-pole 223,270
+e +stands/p223_279 medium-electric-pole 223,279
+e +stands/p228_271 medium-electric-pole 228,271
