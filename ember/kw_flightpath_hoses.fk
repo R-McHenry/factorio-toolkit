@@ -1,1 +1,15 @@
 parts = Literal<file="kw_flightpath_hoses.ent"> @(0,0)
+# Gas rises from the refinery block to the sulfur/plastic tee.
+port gasOut: out petroleum-gas @(195,102,n)
+port refGas: in petroleum-gas @(195,145,s)
+port refLight: in light-oil @(191,148,s)
+port fuel: out light-oil @(284,69,e)
+# The two branches share the water tee at (212,37) in sulfurDrop.
+port east: in water @(213,37,w)
+port west: in water @(211,37,e)
+port presses: out water @(277,104,e)
+port refining: out water @(166,162,n)
+net gas: refGas -> gasOut
+net oil: refLight -> fuel
+net paving: east -> presses
+net cracking: west -> refining

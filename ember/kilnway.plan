@@ -2546,10 +2546,11 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
 [
   when done fireBrick and done steelPort and research advanced-material-processing-2
   stoneLine: paste kw_firebox_tail.fkp @0,0 ghosts strict
+  aggregate: paste kw_aggregate.fkp @0,0 ghosts strict
 ]
 [
   when done packSteel and done moduleShop and done plateFeeds and research advanced-material-processing-2
-  violetSupply: paste kw_violet12_feed.fkp @0,0 ghosts strict
+  violetSupply: paste kw_violet_finish.fkp @0,0 ghosts strict
   wire @232,110 small-electric-pole @236,113 small-electric-pole copper
   wire @255,76 small-electric-pole @255,80 small-electric-pole copper
   when research production-science-pack
@@ -3246,7 +3247,7 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
   wire @171,152 small-electric-pole @174,151 small-electric-pole copper
 ]
 [
-  when done sulfurDrop and done shore and done midHall
+  when done sulfurDrop and done shore
   dockHoses: paste kw_flightpath_hoses.fkp @0,0 ghosts strict
 ]
 # Each steel chest takes one material. End the mixed belt under the silo arm

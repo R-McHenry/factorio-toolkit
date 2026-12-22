@@ -26,7 +26,7 @@ ZONES={
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
     'campus': 'school packSteel batteryLine airframes packRelay facultyFeed facultyPort pairedPacks faculty',
     'brick': 'fireBrick firePress stoneLine',
-    'advanced': 'structures violetSupply violet goldSupply gold oreService chipAcid chips processors propellant extraRed extraBlue alloyCopper alloyRoutes alloy productivityBank',
+    'advanced': 'structures aggregate violetSupply violet goldSupply gold oreService chipAcid chips processors propellant extraRed extraBlue alloyCopper alloyRoutes alloy productivityBank',
     'nuclear': 'eastClaim uranium uraniumAcid',
     'heavy': 'frontGate frontMill frontFuel frontGap frontPit frontTip eastMillOne eastMillTwo basinFuel basinNorth basinSouth highIronReach highIronTrunks cokePit ferrousPort ferrousGrid ferrousNorth ferrousCentre ferrousSouth castHead castWest metalway',
     'flight': 'dockBins dockWire dockOre dockPaving dockRamp dockHoses launchPads rocketFeed portBoards',
@@ -222,7 +222,7 @@ FACTORY = [
 # Waiting for a particular technology never stalls another branch.
 LATER = [
     ('Oil, plastic and sulfur', 'done plantIndustry and stands roboport >= 13 and ghosts transport-belt <= 980',
-     'plantService wellPorts plantOil chemLane gasBridge plastic bluePort'),
+     'plantService wellPorts plantOil dockHoses chemLane gasBridge plastic bluePort'),
     # The larger lines use opening recipes. Send their support and outputs
     # together. Only the second robot finisher consumes a later technology.
     ('Robots and batteries', 'done bluePort and stands roboport >= 14 and ghosts assembling-machine-2 <= 38',
@@ -235,7 +235,7 @@ LATER = [
     ('Chemical science and labs', 'done plantOil and done westResearch and done plantCampus and done redWorks',
      'blueBay labLine'),
     ('Brick and stone works', 'done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700',
-     'plantBrick plantStone masonPost5'),
+     'plantBrick plantStone masonPost5 aggregate'),
     ('Eastern construction relays', 'done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850',
      'northTip plantHeavy frontFuel frontGap frontPit frontTip highIronReach ferrousPort ferrousGrid'),
     ('Eastern copper mills and coal', 'done plantHeavy and built frontFuel and ghosts transport-belt <= 650',
@@ -250,10 +250,12 @@ LATER = [
     ('Processing units', 'done launchSpine and done oreService and research processing-unit', 'plantAdvanced processors'),
     ('Mall feeders', 'done launchSpine and research railway and research advanced-material-processing and ghosts transport-belt <= 600 and ghosts underground-belt <= 120',
      'plateFeeds plantMall midFluidHandling'),
+    ('Concrete for the centrifuge and launch shops', 'done plantMall and done aggregate and done dockHoses and research concrete',
+     'dockOre dockPaving dockRamp'),
     ('Modules', 'done plantAdvanced and research productivity-module', 'productivityBank violetSupply'),
     ('Light structures', 'done plantAdvanced and research low-density-structure', 'structures alloyCopper alloyRoutes alloy'),
     ('Rocket fuel', 'done plantOil and research rocket-fuel', 'propellant'),
-    ('Production science', 'done violetSupply and research production-science-pack and research advanced-material-processing-2 and research railway', 'violet'),
+    ('Production science', 'done violetSupply and done aggregate and research production-science-pack and research advanced-material-processing-2 and research railway', 'violet'),
     ('Utility science', 'done structures and done plantCampus and research utility-science-pack', 'gold'),
     ('Silo and launch supplies', 'done plantMall and done plantAdvanced and research rocket-silo and research concrete',
      'midRocketSilo midStarter midLandingPad midFoundations dockBins plantFlight'),
@@ -486,6 +488,9 @@ def check_releases(compiled):
     assert late['oreService']==late['chipAcid']==late['extraRed']
     assert 'done oreService' in late['plantNuclear'] and 'processing-unit' not in late['plantNuclear']
     assert all('done '+tag in late['blueBay'] for tag in ('plantCampus','redWorks'))
+    assert late['dockHoses']==late['plantOil'] and late['aggregate']==late['plantBrick']
+    assert late['dockOre']==late['dockPaving']==late['dockRamp']
+    assert 'rocket-silo' not in late['dockPaving'] and 'research concrete' in late['dockPaving']
     assert 'research processing-unit' in late['processors'] and 'research utility-science-pack' in late['gold']
     assert len(packs['plantHeavy'].entities)==22
     for job,relay in (('eastMillOne','frontFuel'),('metalway','frontFuel'),
