@@ -25,6 +25,9 @@ yard = ["pad: cargo-landing-pad -84,-278", "silo: rocket-silo -65,-279 recipe=ro
         "silo_parts: requester-chest -72,-273 " + ask(MAKER),
         "silo_hand2: fast-inserter -73,-273 E", "silo_hand3: fast-inserter -73,-272 W", "silo_out: passive-provider-chest -72,-272",
         "roboport -70,-285", *robots(-74, -287, -73, "W")]
+# the farm towers want spoilage, which only Gleba has: they are made here
+yard += ["assembling-machine-2 -90,-286 recipe=agricultural-tower", "requester-chest -87,-286 " + ask({"steel-plate": 20, "electronic-circuit": 6, "spoilage": 40, "landfill": 2}),
+         "inserter -88,-286 E", "inserter -90,-284 N" + under("agricultural-tower", 3), "passive-provider-chest -90,-283"]
 yard += [f"storage-chest -80,{y}" for y in range(-279, -275)]
 yard += [f"solar-panel {x},{y}" for x, y in [(-92, -279), (-92, -276)] + [(x, -272) for x in range(-111, -86, 3)]]
 
@@ -65,9 +68,11 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
 if __name__ == "__main__":
     ent("gleba_yard", yard)
     ent("gleba", works)
-    district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[], later={"gleba_silo": ["all/silo"]})
     force(research="all")
-    mine = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk")))) | cells(read_layout(os.path.join(OUT, "gleba_yard.fkp")))
+    works_at = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk"))))
+    district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[], later={"gleba_silo": ["all/silo"]}, keep=works_at)
+    force(research="all")
+    mine = works_at | cells(read_layout(os.path.join(OUT, "gleba_yard.fkp")))
     ground = hard("gleba")
     body = rect(JELLY[0] - 1, JELLY[1] - 1, JELLY[0] + 1, JELLY[1] + 1)
     shore = rect(-66, -303, -61, -302) | {(-56, -303)} | rect(-66, -301, -63, -301)      # the water's way to the works

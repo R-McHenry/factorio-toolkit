@@ -51,9 +51,9 @@ e w/l/28 inserter 207,233 E connect_to_logistic_network=true logistic_condition=
 e w/l/29 passive-provider-chest 206,233
 e w/l/30 medium-electric-pole 207,232
 e w/l/31 assembling-machine-2 209,235 recipe=firearm-magazine
-e w/l/32 requester-chest 206,234 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e w/l/32 requester-chest 206,234 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
 e w/l/33 inserter 207,234 W
-e w/l/34 inserter 207,236 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}'
+e w/l/34 inserter 207,236 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":600}'
 e w/l/35 passive-provider-chest 206,236
 e w/l/36 medium-electric-pole 207,235
 e w/l/37 assembling-machine-2 209,238 recipe=piercing-rounds-magazine

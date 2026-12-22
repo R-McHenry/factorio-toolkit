@@ -18,7 +18,8 @@ local port = put("roboport", 219, 284) port.insert{name = "logistic-robot", coun
 for i = 0, 3 do put("storage-chest", 212 + i, 290) end
 local i = 0
 local function chest() return s.find_entity("passive-provider-chest", {206.5 + i % 8, 270.5 + math.floor(i / 8)}) or put("passive-provider-chest", 206.5 + i % 8, 270.5 + math.floor(i / 8)) end
-for _, trip in pairs(TRIPS) do
+for name, trip in pairs(TRIPS) do
+  if name == "own" then trip = {["firearm-magazine"] = 2000, ["repair-pack"] = 100} end
   for item, n in pairs(trip) do
     while n > 0 do
       n = n - chest().insert{name = item, count = n}

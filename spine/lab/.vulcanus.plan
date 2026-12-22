@@ -1,5 +1,6 @@
 [
       # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
+      game --file ../out/cargo_vulcanus.lua hub=swallow trip=own as=own
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=1
       game --file spider.lua requests clear
       game --file spider.lua go 222,268 222,287
@@ -11,8 +12,8 @@
       game --file spider.lua board x=230 y=276
       game --file spider.lua launch x=230 y=276 platform=swallow
       at +3m
-      game --file platform.lua go name=swallow to=vulcanus
-      at +20m
+      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>300,ice>100 vulcanus:quiet>7200
+      at +30m
       game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=30 uranium-rounds-magazine=150
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
       at +1m

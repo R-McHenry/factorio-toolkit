@@ -11,6 +11,11 @@ silo_out: passive-provider-chest -72,-272
 roboport -70,-285
 requester-chest -74,-287 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
 inserter -73,-287 W
+assembling-machine-2 -90,-286 recipe=agricultural-tower
+requester-chest -87,-286 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"spoilage","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"landfill","quality":"normal"}],"index":1}]}'
+inserter -88,-286 E
+inserter -90,-284 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"agricultural-tower"},"comparator":"<","constant":3}'
+passive-provider-chest -90,-283
 storage-chest -80,-279
 storage-chest -80,-278
 storage-chest -80,-277
