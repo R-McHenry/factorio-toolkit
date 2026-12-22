@@ -231,7 +231,10 @@ class NetJob:
     # {goal tile: items/s} what each belt end asks, where the design works it out: a host's lane
     # is boarded only where it carries what the ends past it ask (``unitroute.HostView``)
     goal_flow: dict = field(default_factory=dict)
+    goal_key: dict = field(default_factory=dict)   # {(goal tile, heading): the belt end's key}
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
+    # {(goal tile, heading): "L" | "R"}: an ``alone`` end that is one lane of its belt
+    alone_lane: dict = field(default_factory=dict)
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     # 5.0 review: a `balance` net (fkcore.balance): its consumers along one belt, no splitter.
     # A consumer before a splitter sees all of the flow and one after it half, and the search
@@ -597,6 +600,7 @@ def _belt_end(flat, lay, cat, out, fluids, path, name, key):
                     job.goals.append((t, (edge + 2) % 4))
                     mine.append((side, job.goals[-1]))
                     job.goal_flow[tuple(t)] = _end_flow(flat, net, key)
+                    job.goal_key[(tuple(t), (edge + 2) % 4)] = key
                     if (net, key) in (getattr(flat, "shared_ends", None) or ()):
                         job.shared_goals.add((tuple(t), (edge + 2) % 4))
                     # a net whose ends name different lanes (``fk.router.lanes.end_lanes``)
@@ -609,6 +613,7 @@ def _belt_end(flat, lay, cat, out, fluids, path, name, key):
                 mine.append((side, job.starts[-1]))
             else:
                 job.goals.append(((tile[0] - _DX[h], tile[1] - _DY[h]), h))
+                job.goal_key[job.goals[-1]] = key
                 mine.append((side, job.goals[-1]))
             if owner not in job.owners:
                 job.owners.append(owner)
@@ -3601,7 +3606,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
 
         def moved(j):
             return _replace(j, goals=[to.get((tuple(g[0]), g[1]), g) for g in j.goals],
-                            alone={to.get(k, k): v for k, v in (j.alone or {}).items()})
+                            alone={to.get(k, k): v for k, v in (j.alone or {}).items()},
+                            alone_lane={to.get(k, k): v for k, v in j.alone_lane.items()})
         return _replace(moved(sjob), parts=tuple(moved(p) for p in sjob.parts))
 
     def search(sjob, st, extra=(), member=None, sides=True, lift=()):

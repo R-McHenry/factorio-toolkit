@@ -92,6 +92,7 @@ class Problem:
         self.start_lane = {}            # {(net, belt end key): lane}: a lane stop at its start (F1)
         self.shared_ends = set()        # {(net, end key)}: a held net's end another net shares (F1)
         self.end_lane = {}              # {(net, end key): lane}: a net's ends on different lanes (F1)
+        self.pair_ends = {}             # {lane pair: {end key: {net: {its lanes there}}}} (F1, H1)
         self.circuit, self.ladders, self.net_ladders = None, {}, {}
         self.connectors = {}            # {end key: Connector}: the edge ports ended at (M16)
 

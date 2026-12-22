@@ -483,6 +483,11 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
             # lanes arrive at it together
             two = pair or (f"{names['L']}|{names['R']}" if split else None)
             held = two if two is not None and role != "driver" else fn.name
+            if held == two and two is not None:
+                # which of the two ends there: a belt end of one of them alone takes its items
+                # only (``search.pairs._alone_ends``)
+                flat.pair_ends.setdefault(two, {}).setdefault(key, {}).setdefault(
+                    fn.name, set()).add(c.lane)
             hold = (flat._out_hold if role == "driver" else flat._in_hold).setdefault(
                 (key, item), [])
             if held not in hold:

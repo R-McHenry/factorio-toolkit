@@ -5551,6 +5551,16 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - A shared end that the first net turns onto may be entered from its other flank or from behind,
   where that leaves the first net's items on the lane they are on (`_host_entries`). Before, the
   second net was shut out of a low box.
+- A pair's belt end that only one of its nets has was planned for both: the pair job looked for
+  it in a port table that holds nothing for a posed module port. The other net's branch there was
+  cut off after the search, and where the two had met as two side-loads the net left turned onto
+  both lanes. Each end now says which nets it was posed for (`pair_ends`), and takes only those.
+  Of 200 random heads where some belts take both items and some the ore alone, 2 routed complete
+  before and 199 after. `spine/robots.fk` places 396 pieces where it placed 413, among them a
+  splitter with one output, left of a battery branch to the electric engine cells.
+  `spine/yellow.fk` places 335 where it placed 300: the robot frames had ridden with the
+  processing units to the exit that takes processing units alone, and the judge called that
+  complete. The judge reads a belt labelled for both nets as leave for both, up to the port.
 - 400 random heads (two to four belts, both lane orders, yellow and red, three sides): 71 routed
   complete before, 390 after, and none of the 71 lost. In the ten left the belts stand three tiles
   apart (one: six) and the net placed first closes the way for the second.

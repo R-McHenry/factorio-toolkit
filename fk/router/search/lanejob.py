@@ -353,6 +353,9 @@ def _member(cat, job, i, ctx, standing, delta, straight):
     def needs(t, h):
         if alone.get((tuple(t), h)) is None:
             return both
+        ln = job.alone_lane.get((tuple(t), h))
+        if ln is not None:
+            return (me, ls.EMPTY) if ln == "L" else (ls.EMPTY, me)
         return (me, me) if part.starts else (me, ls.EMPTY)
     return _plain(cat, sub, ctx, standing, delta, straight, sub=sub, needs=needs,
                   tap_need=both, tap_net=job.net, direct=False)
@@ -553,6 +556,9 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False, port_lanes
         if side is None:
             return need
         me, part = members[0] if side == "l" else members[1]
+        ln = job.alone_lane.get((tuple(t), h))
+        if ln is not None:
+            return (me, ls.EMPTY) if ln == "L" else (ls.EMPTY, me)
         if part.starts:
             return (me, me)
         return (ls.EMPTY, me) if flip else (me, ls.EMPTY)

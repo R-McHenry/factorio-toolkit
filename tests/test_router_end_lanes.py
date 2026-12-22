@@ -27,6 +27,14 @@ module Line<x, y> box (0, 0) (1, 2) {
   net nq: q -> qo
 }
 '''
+SOLO = '''
+module Solo box (0, 0) (1, 2) {
+  belts = Literal<file="line.ent"> @(0, 0)
+  port p: in iron-ore @(0, 0, n)
+  port po: out iron-ore @(0, 1, s)
+  net np: p -> po
+}
+'''
 
 
 def head(orders, gap, ore, coal, ore_at, coal_at, box):
@@ -49,7 +57,7 @@ def head(orders, gap, ore, coal, ore_at, coal_at, box):
     return "\n".join(src) + "\n"
 
 
-def routed(src):
+def routed(src, layout=False):
     with tempfile.TemporaryDirectory() as d:
         with open(os.path.join(d, "line.ent"), "w", encoding="utf-8") as f:
             f.write("transport-belt 0,0 S\ntransport-belt 0,1 S\n")
@@ -62,7 +70,8 @@ def routed(src):
                                            lanes=True, ground=True, width=True,
                                            tier="transport-belt")))
     r = routercalls.route(dsn, standing_layout(dsn), table, options=options, catalog=cat())
-    return judgecalls.judge(dsn, r.layout, table, routed=r, options=options, catalog=cat())
+    j = judgecalls.judge(dsn, r.layout, table, routed=r, options=options, catalog=cat())
+    return (j, r.layout) if layout else j
 
 
 class EndLanes(unittest.TestCase):
@@ -94,6 +103,26 @@ class EndLanes(unittest.TestCase):
         """Four tiles apart in a low box there is room for the second net only from the far side
         of the first one's belt end."""
         self.complete("oc", 4, 1.5, 3.375, "(-1, -6, n)", "(-6, -4, w)", "box (-6, -6) (11, 2)")
+
+    def test_F1_H1_a_pair_with_an_end_of_one_net_alone(self):
+        """Two belts, the first with ore and coal on it, the second with ore only: the two nets
+        are placed as a pair, and the coal goes to the first belt alone: no belt or splitter
+        that takes it anywhere else is placed."""
+        src = LINE + SOLO + "\n".join([
+            "box (-6, -9) (13, 2)", "port ore: in iron-ore @(3, -9, n)",
+            "port coal: in coal @(-6, -6, w)",
+            "l0 = Line<x=iron-ore, y=coal> @(0, 0)", "l1 = Solo @(6, 0)",
+            "port o0: out iron-ore @(0, 1, sL) rate=1/s", "port c0: out coal @(0, 1, sR) rate=1/s",
+            "port o1: out iron-ore @(6, 1, s) rate=1/s",
+            "net no0: l0.po -> o0", "net nc0: l0.qo -> c0", "net no1: l1.po -> o1",
+            "net ore: ore -> l0.p, l1.p", "net coal: coal -> l0.q"]) + "\n"
+        j, lay = routed(src, layout=True)
+        self.assertTrue(j.verdict.complete, j.lines)
+        coal = [e for k, e in lay.entities.items()
+                if k.startswith("~") and "coal" in (e.attr("net") or "")]
+        self.assertTrue(coal)
+        self.assertEqual([e.key for e in coal if e.name == "splitter"], [])
+        self.assertLess(max(lay.xy(e)[0] for e in coal), 3)
 
 
 if __name__ == "__main__":

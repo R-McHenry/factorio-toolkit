@@ -391,7 +391,7 @@ Rails are left out.
   the same net at each or a different one; each still meets its own asks there. The lane is
   each end's own (G14): an ore net may end on the left lane of one furnace belt and on the
   right lane of the next. Two nets share a belt only from where one lane carries all that the
-  rider's ends past it ask.
+  rider's ends past it ask, and a belt both are on leads only to ends that both have.
 - **H2.** A rider records its host. When the router places a host's route again, a rider whose
   pieces stood on the host's keeps them where the judge, reading the new layout, still finds
   them meeting its asks, and is placed again only where they do not. The judge reads only the
