@@ -16,6 +16,15 @@ module Gate<item, limit, op = "<", hand = inserter> box (0, 0) (0, 0) {
   set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: $op, constant: $limit}
   port gate: wire h.circuit
 }
+# The same, told what to take.
+module Among<item, limit, pick, op = "<", hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = $pick
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: $op, constant: $limit}
+  port gate: wire h.circuit
+}
 module Drain<item, limit> box (0, 0) (0, 0) {
   l = Literal<file="ents/hand.ent", hand=inserter> @(0, 0)
   set h: use_filters = true
@@ -52,7 +61,7 @@ flux_out = Gate<item=bioflux, limit=40, hand=fast-inserter> @(-69, -295)
 food_out = Gate<item=nutrients, limit=80, hand=bulk-inserter> @(-73, -289)
 egg1_in = Onto<item=pentapod-egg, limit=8> @(-78, -293)
 egg2_in = Onto<item=pentapod-egg, limit=8> @(-70, -293)
-pack_in = Gate<item=pentapod-egg, limit=3, op=">", hand=fast-inserter> @(-63, -293)
+pack_in = Among<item=pentapod-egg, limit=3, op=">", hand=fast-inserter, pick=[{index: 1, name: pentapod-egg, quality: normal, comparator: "="}, {index: 2, name: bioflux, quality: normal, comparator: "="}, {index: 3, name: nutrients, quality: normal, comparator: "="}]> @(-63, -293)
 first_in = Gate<item=nutrients, limit=20> @(-58, -287, rot 2)
 egg_in = Onto<item=pentapod-egg, limit=6> @(-80, -292, rot 3)
 carbon_in = Onto<item=carbon, limit=4> @(-57, -290, rot 1)

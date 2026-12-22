@@ -306,7 +306,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua board x=230 y=276
       game --file spider.lua launch x=230 y=276 platform=swallow
       at +3m
-      game --file lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 vulcanus:quiet>36000
+      game --file lua/route.lua name=swallow nauvis:firearm-magazine>1600,ice>100 vulcanus:quiet>36000
       at +1h
       game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
@@ -341,7 +341,7 @@ paste out/plant.fkp @0,0 ghosts
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
       game --file out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:quiet>60,firearm-magazine>700,ice>100
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,firearm-magazine>700,ice>100
       works1: paste out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built works1
@@ -384,7 +384,7 @@ paste out/plant.fkp @0,0 ghosts
       # fulgora {
       # its yard comes aboard over Nauvis; the spider rides up from Vulcanus
       game --file out/cargo_fulgora.lua hub=swallow trip=1
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:quiet>36000
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>36000
       game --file spider.lua go -2,-32
       game --file spider.lua trash unrequested=yes
       at +4h                             # the ship leaves when it is full, the margin is for the silo
@@ -393,7 +393,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua board x=0 y=-42
       game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
       at +3m
-      game --file lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 fulgora:quiet>36000
+      game --file lua/route.lua name=swallow nauvis:firearm-magazine>1600,ice>100 fulgora:quiet>36000
       at +2h
       game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
       game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
@@ -409,7 +409,7 @@ paste out/plant.fkp @0,0 ghosts
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
       game --file out/cargo_fulgora.lua hub=swallow trip=2
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
       scrap1: paste out/scrap.fkp @0,0 ghosts on fulgora
       when built scrap1
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
@@ -432,7 +432,7 @@ paste out/plant.fkp @0,0 ghosts
       # gleba {
       # the same once more; the nests north of the works fall to mines before the works' spores reach them
       game --file out/cargo_gleba.lua hub=swallow trip=1
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 fulgora:quiet>36000
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:quiet>36000
       game --file spider.lua go -5,-3
       game --file spider.lua trash unrequested=yes
       at +4h
@@ -466,8 +466,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
       game --file out/cargo_gleba.lua pad=-84,-278 trip=2
       game --file out/cargo_gleba.lua hub=martin trip=2
-      game --file lua/route.lua name=martin nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
+      game --file lua/route.lua name=martin nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
+      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
       line1g: paste out/gleba_line.fkp @0,0 ghosts on gleba
       at +2m
       # a planet's first techs are the first of each wild thing picked, in this order; the fruit is the first seeds and spoilage
@@ -498,6 +498,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=martin trip=3
       works1g: paste out/gleba.fkp @0,0 ghosts on gleba
       when built works1g
+      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
       # all that wakes it up has a clock running: fruit lasts an hour, an egg a quarter of one, a nutrient five minutes. So first a fresh load of
       # jellynuts, then one round for eggs and yumako, whose trees stand behind the two nests north of the works, then the chambers
       game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212
@@ -660,107 +661,109 @@ paste out/plant.fkp @0,0 ghosts
   at 30m
   game --file spider.lua go 30,110      # parked where nothing is built and no decon sweeps it up
 ]
-[ # the spider clears the nests before the cloud finds them. A port's robots load its launchers, and it shoots by itself what comes within
-  # 36 cells: it only has to go and stand there. What lives in a nest comes after it, so it stays till they are all dead, and waits once
-  # more well outside the base for the last of them: led home, thirty small biters ate a thousand pieces in twenty minutes
-  when have rocket >= 200
-  game --file spider.lua go 85,104
+[ # the spider clears the nests before the cloud finds them: it shoots by itself what comes within 36 cells, so it only has to go and stand
+  # there. Builders lay the first rockets in its launchers; from then on it loads itself out of its trunk, which carriers fill beside the
+  # rockets' own chest. What lives in a nest comes after it, so it stays till they are dead and never leads them home
+  when have rocket >= 100
+  game --file spider.lua go 190,172
   at +5s
   when arrived kit-spider
   game --file spider.lua requests clear
+  game --file lua/launchers.lua rocket 5
   game --file spider.lua trash unrequested=yes
-  at +3m
+  at +2m
   game --file spider.lua trash unrequested=no
-  game --file lua/launchers.lua rocket 50
+  game --file spider.lua requests rocket=300:300
   at +2m
-  game --file spider.lua go 0,20 -90,-20 -122,-50      # the nest that spreads nearest, west of the lake
+  game --file spider.lua go 240,195 265,212             # the nest beside the oil rib, whose twenty came first
   at +5s
   when arrived kit-spider
-  at +2m
-  game --file spider.lua go -90,-20
+  at +90s
+  game --file spider.lua go 185,325                     # south of the silo's ground
   at +5s
   when arrived kit-spider
-  at +1m
-  game --file spider.lua go 0,20 85,104
+  at +30s
+  game --file spider.lua go 240,455
   at +5s
   when arrived kit-spider
-  when have rocket >= 150
-  game --file lua/launchers.lua rocket 50
-  at +2m
-  game --file spider.lua go 113,217 185,325            # south of the silo's ground
+  at +90s
+  game --file spider.lua go 190,360
   at +5s
   when arrived kit-spider
-  at +2m
-  game --file spider.lua go 150,270
-  at +5s
-  when arrived kit-spider
-  at +1m
-  game --file spider.lua go 113,217 85,104
-  at +5s
-  when arrived kit-spider
-  when have rocket >= 150
-  game --file lua/launchers.lua rocket 50
-  at +2m
-  game --file spider.lua go 87,-200 87,-224            # north
+  at +30s
+  game --file spider.lua go 190,172
   at +5s
   when arrived kit-spider
   at +2m
-  game --file spider.lua go 70,-255 91,-268
-  at +5s
-  when arrived kit-spider
+  when have rocket >= 100
   at +2m
-  game --file spider.lua go 150,-240 224,-235
+  game --file spider.lua go 200,60 330,20 440,-80 462,-68# east, round the far copper
   at +5s
   when arrived kit-spider
-  at +2m
-  game --file spider.lua go 150,-150
-  at +5s
-  when arrived kit-spider
-  at +1m
-  game --file spider.lua go 85,104
-  at +5s
-  when arrived kit-spider
-  when have rocket >= 150
-  game --file lua/launchers.lua rocket 50
-  at +2m
-  game --file spider.lua go -130,-20 -218,-132         # west
-  at +5s
-  when arrived kit-spider
-  at +2m
-  game --file spider.lua go -300,-60 -331,-14
-  at +5s
-  when arrived kit-spider
-  at +2m
-  game --file spider.lua go -200,-40
-  at +5s
-  when arrived kit-spider
-  at +1m
-  game --file spider.lua go 85,104
-  at +5s
-  when arrived kit-spider
-  when have rocket >= 150
-  game --file lua/launchers.lua rocket 50
-  at +2m
-  game --file spider.lua go 200,60 330,20 440,-80 462,-68 # east, round the far copper
-  at +5s
-  when arrived kit-spider
-  at +2m
+  at +90s
   game --file spider.lua go 480,-140 497,-163
   at +5s
   when arrived kit-spider
-  at +2m
+  at +90s
   game --file spider.lua go 465,-190 468,-228
   at +5s
   when arrived kit-spider
-  at +2m
+  at +90s
+  game --file spider.lua go 440,-250
+  at +5s
+  when arrived kit-spider
+  at +90s
   game --file spider.lua go 440,-150 330,-40
   at +5s
   when arrived kit-spider
-  at +1m
-  game --file spider.lua go 200,60 85,104
+  at +30s
+  game --file spider.lua go 200,60 190,172
   at +5s
   when arrived kit-spider
-  game --file lua/launchers.lua rocket 50
+  at +2m
+  when have rocket >= 100
+  at +2m
+  game --file spider.lua go 85,104 87,-200 87,-224      # north
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go 70,-255 91,-268
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go 150,-240 224,-235
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go 150,-150
+  at +5s
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go 85,104 190,172
+  at +5s
+  when arrived kit-spider
+  at +2m
+  when have rocket >= 100
+  at +2m
+  game --file spider.lua go 85,104 0,20 -90,-20 -122,-50# west of the lake, then on
+  at +5s
+  when arrived kit-spider
+  at +1m
+  game --file spider.lua go -130,-20 -218,-132
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go -300,-60 -331,-14
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go -200,-40
+  at +5s
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go -90,-20 0,20 85,104 190,172
+  at +5s
+  when arrived kit-spider
   cleared: game --file spider.lua list
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe

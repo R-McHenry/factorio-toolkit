@@ -36,22 +36,23 @@ waste = [(-60, -296, "E"), (-59, -296, "E")] + [(-58, y, "N") for y in (-296, -2
 loop = [(x, T, "E") for x in range(LX, RX)] + [(RX, y, "S") for y in range(T, B)] + [(x, B, "W") for x in range(RX, LX, -1)] + [(LX, y, "N") for y in range(B, T, -1) if y != -289]
 works = [f"{LINE} {x},{y} {d}" for x, y, d in fruit + waste + loop]
 works += [  # the north row: what goes from machine to machine, the loop's side, the fruit's side
-    "fast-inserter -76,-297 E", "bulk-inserter -72,-297 W", "bulk-inserter -68,-297 E", "fast-inserter -64,-297 W",
+    # (a hand whose chamber does not stand yet takes whatever comes and then holds it for ever: each is told what its chamber eats)
+    "fast-inserter -76,-297 E" + pick("yumako-mash"), "bulk-inserter -72,-297 W" + pick("yumako-mash"),
+    "bulk-inserter -68,-297 E" + pick("jelly"), "fast-inserter -64,-297 W" + pick("jelly"),
     "fast-inserter -74,-299 N", "fast-inserter -66,-299 N",
-    "fast-inserter -79,-295 S", "inserter -77,-295 N" + under("carbon-fiber", 400),
-    "inserter -75,-295 S", "fast-inserter -73,-295 N" + pick("yumako-seed", "spoilage"),
-    "inserter -71,-295 S",
-    "inserter -67,-295 S", "fast-inserter -65,-295 N" + pick("jellynut-seed", "spoilage"),
-    "inserter -63,-295 S", "inserter -61,-295 N" + under("rocket-fuel", 200),
+    "fast-inserter -79,-295 S" + pick("carbon", "nutrients"), "inserter -77,-295 N" + under("carbon-fiber", 400),
+    "fast-inserter -73,-295 N" + pick("yumako-seed", "spoilage"),
+    "inserter -71,-295 S" + pick("nutrients"), "fast-inserter -65,-295 N" + pick("jellynut-seed", "spoilage"),
+    "inserter -63,-295 S" + pick("bioflux", "nutrients"), "inserter -61,-295 N" + under("rocket-fuel", 200),
     "fast-inserter -60,-295 S" + pick("spoilage"),
     # the inner row
-    "inserter -77,-289 N", "bulk-inserter -75,-291 E", "fast-inserter -73,-293 N", "bulk-inserter -71,-291 W", "inserter -69,-289 N",
+    "inserter -77,-289 N", "bulk-inserter -75,-291 E", "fast-inserter -73,-293 N" + pick("bioflux", "nutrients"), "bulk-inserter -71,-291 W", "inserter -69,-289 N",
     "fast-inserter -61,-291 W", "passive-provider-chest -60,-291", "inserter -59,-291 W" + pick("spoilage"),
     # off the loop into stock, and robots' things onto it
     "inserter -80,-293 E" + pick("carbon-fiber"), "passive-provider-chest -81,-293",
     "requester-chest -81,-292 " + ask({"pentapod-egg": 10}),
     "inserter -80,-291 E" + pick("yumako-seed", "jellynut-seed"), "passive-provider-chest -81,-291",
-    "inserter -80,-290 E" + pick("spoilage") + under("spoilage", 400), "passive-provider-chest -81,-290",      # to start again on
+    "inserter -80,-290 E" + pick("spoilage") + under("spoilage", 3000), "passive-provider-chest -81,-290",      # to start again on
     "requester-chest -56,-290 " + ask({"carbon": 50}),
     "inserter -68,-287 N" + pick("rocket-fuel"), "passive-provider-chest -68,-286",
     # biochambers and soil, their parts by robot
