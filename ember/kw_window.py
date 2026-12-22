@@ -435,7 +435,9 @@ def window(minutes,planfile='kilnway-open.plan'):
     m=re.search(r'(?m)^end (\d+)m\s*\Z',source)
     if not m or not source.startswith('from steady50_ninety\n'):
         raise ValueError('Expected the continuous Kilnway campaign.')
-    if not 90<minutes<=int(m[1]):raise ValueError('Observation must be inside the campaign.')
+    # Keep the four-hour benchmark in source. A preview may shorten it or
+    # follow the original orders further without adding a staging point.
+    if minutes<=90:raise ValueError('Observation must end after the 90-minute opening.')
     from fk.planner import plan as parser
     s=source[:m.start()]+f'end {minutes}m\n'
     doc=parser.parse(s)
@@ -448,7 +450,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('names',nargs='*')
     ap.add_argument('--start',type=int)
-    ap.add_argument('--end',type=int)
+    ap.add_argument('--end',type=int,help='Absolute game minute. A preview may continue beyond the source end.')
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
     ap.add_argument('--supply',action='store_true',help='Compare construction output and both sets of starter inserters.')
     ap.add_argument('--starter',action='store_true',help='Check early build milestones and the original lab belt for misplaced items.')

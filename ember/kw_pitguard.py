@@ -9,10 +9,10 @@ from kw_westbelts import compile_site
 from kw_rim import terrain,reach
 
 NAME='kw_pitguard'
-ORDER="""# Keep the first 50 mines for the offensive. A single district order
+ORDER="""# Order the threatened iron pit at unlock. A single district order
 # wraps the west, north and south approaches to the 20-drill pit.
 [
-  when built westQuarry and done westDig and research land-mine and free land-mine >= 115 and ghosts land-mine <= 10
+  when built westQuarry and done westDig and research land-mine
   pitGuard: paste kw_pitguard.fkp @0,0 ghosts
 ]
 """
@@ -28,8 +28,11 @@ def check():
     stamp=compile_site(cat,False,NAME)
     chunks,blocked,_=terrain()
     mines={stamp.xy(e) for e in stamp.entities.values() if e.name=='land-mine'}
-    assert len(mines)==len(stamp.entities)==65
+    assert len(mines)==len(stamp.entities)==76
     assert all(reach(q,(-106,47)) and q not in blocked and (q[0]//32,q[1]//32) in chunks for q in mines)
+    assert {y for x,y in mines if x==-161}==set(range(66,95,2))
+    assert {y for x,y in mines if x==-160}==set(range(69,92,2))
+    assert {y for x,y in mines if x==-159}==set(range(70,91,2))
     # Check stagger, corner spacing and continuity along each approach.
     for row in range(3):
         a,b=66+2*row,94-2*row
@@ -55,6 +58,6 @@ def check():
                 x,y=l.xy(e)
                 if -167<=x+int(a)<=-134 and 60<=y+int(b)<=100:
                     assert not any((i+int(a),j+int(b)) in mines for i,j in l.cells(cat,e)),(f,stem,x,y)
-        print(f,'65 mines, 3 staggered rows, 50 reserved, clear of the full campaign.')
+        print(f,'76 mines, 3 staggered rows, first field at unlock, clear of the full campaign.')
 
 if __name__=='__main__':check()

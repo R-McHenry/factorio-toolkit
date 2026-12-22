@@ -560,11 +560,11 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
 ]
 [
   when research advanced-material-processing
-  research logistic-robotics
+  research land-mine
 ]
 [
   when research military
-  research land-mine
+  research logistic-robotics
 ]
 [
   when research military-2
@@ -3945,10 +3945,10 @@ on steamEnds repeat 120s when done steamShop and ghosts pipe-to-ground >= 2 and 
 # Cover an unfinished drill pair from the reserve until the belt takes over.
 on siegeCoal repeat 120s when time >= 118m and built gray and research military-2 and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
 
-# Keep the first 50 mines for the offensive. A single district order
+# Order the threatened iron pit at unlock. A single district order
 # wraps the west, north and south approaches to the 20-drill pit.
 [
-  when built westQuarry and done westDig and research land-mine and free land-mine >= 115 and ghosts land-mine <= 10
+  when built westQuarry and done westDig and research land-mine
   pitGuard: paste kw_pitguard.fkp @0,0 ghosts
 ]
 
@@ -4155,11 +4155,16 @@ on boardReserve repeat 15s when done scienceBoards and finished @44,23 >= 2 and 
   carry iron-plate 72 in @24,32
 ]
 [
-  when finished @47,16 >= 6 and made military-science-pack < 100
+  when made grenade >= 6 and made military-science-pack < 100
   carry iron-plate 90 in @47,16
-  when finished @47,16 >= 20 and made military-science-pack < 100
+  when made grenade >= 20 and made military-science-pack < 100
   carry iron-plate 100 in @47,16
   carry iron-plate 80 in @35,16
+]
+[
+  # Supply the last fourteen grenade crafts before the pit needs its mines.
+  when made grenade >= 36 and made grenade < 50 and made military-science-pack < 100
+  carry iron-plate 75 in @47,16
 ]
 [
   at 105m

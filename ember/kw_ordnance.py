@@ -312,6 +312,7 @@ def check_queue(plan):
                 add(k)
     assert {'bulk-inserter','uranium-mining','land-mine','processing-unit'} <= ready
     print('Opening queue fits seven slots',order)
+    return order
 
 
 def check_plan(plan,cat):

@@ -6,6 +6,31 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Five hours with the same orders
+
+Choose **Western research to 5h00** in the [atlas](Kilnway-atlas.html). Select **West approach** and use the time controls to follow the western attack. Turn on **Surveyed enemies** to see individual units in pink. Select **West research** at 4h16 for the completed production lines. The campaign table has 211 minute readings, including the power failure and subsequent losses.
+
+The [observation runner](kw_window.py) extended `kw_westscience240` to `kw_westscience300`. The archived plans differ only in their end time. Both start from **steady50_ninety**. FK recognized the matching orders through tick 864,000. All 151 observations through 4h00 agree. The longer run reached tick 1,080,000 with unfinished goals. The 4h00 and 5h00 results both describe the factory at `a705b51`, before the revised mine order below.
+
+| Time | Net additions | Ports | Builders | Green packs | Military packs | Losses | Power met |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4h00 | 16,614 | 31 | 293 | 265 | 90 | 0 | 100% |
+| 4h10 | 17,661 | 36 | 323 | 395 | 90 | 0 | 100% |
+| 4h16 | 18,364 | 38 | 343 | 778 | 94 | 0 | 100% |
+| 4h18 | 18,562 | 39 | 358 | 907 | 104 | 1 | 100% |
+| 4h20 | 18,207 | 39 | 369 | 1,013 | 110 | 695 | 100% |
+| 4h26 | 16,635 | 34 | 245 | 1,139 | 110 | 2,989 | 100% |
+| 4h28 | 15,990 | 30 | 163 | 1,139 | 110 | 3,698 | 0% |
+| 5h00 | 13,397 | 27 | 22 | 1,139 | 110 | 6,408 | 0% |
+
+**The extra hour showed the workshop coming online.** By 4h16 all 503 sites stood. All seven green assemblers were working. Their output chest held 236 packs, the red chest held 400, and the lab requester had 41 of each. Factory-wide green output was 618 packs over 4h10–4h20. This includes the starter. The extra production raised the supply of green packs well beyond consumption. Blue production reached just 86 packs for the entire run. Logistic robotics stopped at 48%. The factory never unlocked mines or produced purple, yellow or space packs, uranium ore, fuel cells or rocket parts.
+
+**Breach.** The 4h18 survey saw 171 small biters at the western pit. They crossed the smelter rows at 4h19 and 4h20, then entered the starter. The first reading with zero power was 4h28. By 5h00, the game had counted 359 kills and 6,408 losses, including robots. It still counted 27 standing ports, 12 labs and 108 electric drills. The network had 22 builders and 45 haulers. The final snapshot confirmed 10,172 ghosts. Over the entire run 18,815 of the 23,695 accepted sites were confirmed built at least once. This cumulative count includes destroyed buildings. After the breach 43 steel pickup actions were rejected.
+
+**Changes after the run.** The revised [plan](kilnway-open.plan) puts land mines ahead of logistic robotics. The first tech needs 100 red, green and military sets. The second needs 250 red, green and blue sets. At 4h00 the grenade machine held 50 coal but only four iron plates. Military output stayed at 90 until 4h16. Both plans now use total grenades made for the first two iron replenishments and request 75 plates for the final fourteen grenade crafts. The [western screen](kw_pitguard.fk) is ordered immediately on unlock once the port stands and the pit order is in. The attack waves still require their own mine and robot reserves.
+
+In the [attack test](kw_pitguard_test.py), all 20 drills survived the 171-unit formation behind the new 76-mine screen. The same pit lost every drill without it. See [the field positions and challenge setup](KILNWAY-PERIMETER.md). This is a supplied test of an armed screen. A fresh campaign must still demonstrate on-time installation, offensive clearance and the full perimeter.
+
 ### Four hours with western research
 
 The [operating plan](kilnway-open.plan) at `a705b51` ran from **steady50_ninety** through tick 864,000 as `kw_westscience240`. Its archived orders match the source byte for byte. The new workshop, engine deliveries and independent explosives plants ran together. This comparison measures the whole plan. It does not isolate the cost of a single change.
@@ -71,7 +96,7 @@ python -B kw_acceptance.py kw_westscience240
 python -B kw_atlas12.py
 ```
 
-Use **Campaign** to switch between the two sets of 151 one-minute readings. Use **Build progress** for accepted and confirmed placements. A site counts as confirmed if the matching building appeared in a survey or the whole order finished. A lost building can count here. A net production counter also includes inherited equipment and removals. Use **West research** on the map and select the final 4h00 survey to inspect the individual machines.
+For the extended run, use `python -B kw_census.py kw_westscience300 --minute 258` to capture the attack if the matching checkpoint is available. The atlas includes separately verified views for minutes 256, 258, 259, 260 and 266 and a final view at minute 300. Use **Campaign** to switch between runs. Use **Build progress** for accepted and confirmed placements. A site counts as confirmed if the matching building appeared in a survey or the whole order finished. A lost building can count here. A net production counter also includes inherited equipment and removals. Use **West research** on the map and select the 4h00 and 4h16 surveys to inspect individual machines.
 
 ### Four hours with the full district order
 
@@ -111,7 +136,7 @@ Run `python -B kw_ordnance_test.py` for the [supplied workshop test](kw_ordnance
 | Northern plant and west wing | 28 | 64 | 244 | 36/min |
 | Both plants and both wings | 84 | 208 | 804 | 119.2/min |
 
-The supplied west wing crossed the first 50-mine threshold during minute two. In the field, aim to deploy the first volley before 3h46. The last run still had nine minutes of research remaining at first contact. The next field proof is delivery of the first 50 mines, then a concentrated attack and a patrol showing fewer nests.
+The supplied west wing crossed the first 50-mine threshold during minute two. In the earlier full district campaign the first losses preceded mine research by about nine minutes. The longer western campaign established a second deadline at the iron pit. See the five-hour field results above.
 
 ### Direct machine collection and military science
 

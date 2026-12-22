@@ -105,7 +105,7 @@ FEEDS = """# Bridge the live copper belt with a long arm. The wall press sits no
 """
 
 
-def integrated(plan, early_mines=False):
+def integrated(plan, early_mines=True):
     if 'kw_mineunlock_start.fkp' not in plan:
         for marker,replacement in [('# One land-mine unlock.',ORDERS),
                                    ('# Borrow iron and copper from the two eastward belts',FEEDS)]:

@@ -2,7 +2,15 @@
 
 [Interactive map](Kilnway-atlas.html) · [Campaign](kilnway-open.plan) · [Layout generator](kw_rim.py) · [Patrol](kw_patrol.lua) · [Factorio test](kw_rim_test.py)
 
-The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to see which areas depend on them. The current plan adds coverage for 51,359 dry tiles with these routes. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
+The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to see which areas depend on them. The current plan adds coverage for 51,359 dry tiles with these routes. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. In plan view the threat markers show the spider survey at 1h43m55s in `kw_surge136`. The later field views with enemy data show the actual enemies at that tick. The patrol reports live enemy locations after land-mine research.
+
+## Western approach
+
+Choose **Western research to 5h00**, then **West approach** in the [atlas](Kilnway-atlas.html). With **Surveyed enemies** on, pink points show individual units. At 4h16 the four nests near (−235,58) had a large gathering. At 4h18 the survey counted 171 small biters at x −186 to −158 and y 67 to 85. The first pole lost was at (−160,76). Step through 4h19, 4h20 and 4h26 to follow the breach from the iron mine through the workshops to the starter. The game recorded no placed land mines in that run.
+
+The revised plan orders [the pit screen](kw_pitguard.fk) on mine research as soon as the western port stands and the pit has been ordered. The western edge occupies x −161, −160 and −159 at two-tile pitch, within reach of (−106,47). No separate relay is needed. The northern and southern returns cover the ends. The [geometry check](kw_pitguard.py) tests all 76 positions against both campaigns.
+
+Run `python -B kw_pitguard_test.py` for a one-minute Factorio challenge. The test uses the observed formation shifted 20 tiles west to give the biters a run at the armed mines. The target is the actual 157-site pit without repairs or resupply. With no screen the pit lost all 20 drills. The older 65-mine test left two attackers alive and lost one drill. The current screen killed all 171, kept 20 drills and 14 poles, and lost one of 123 belts. It consumed 21 mines. This tests the formation against an installed screen. The placement deadline in the campaign is the other half of the problem.
 
 ## Geometry and clearance
 

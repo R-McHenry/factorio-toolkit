@@ -128,9 +128,11 @@ TIMELINE='kw_mainworks150'
 REVISED='kw_shift120'
 CAMPAIGN='kw_forward240'
 WEST='kw_westscience240'
-CAMPAIGNS=(WEST,CAMPAIGN)
+EXTENDED='kw_westscience300'
+CAMPAIGNS=(EXTENDED,WEST,CAMPAIGN)
 TRACKED=(*CAMPAIGNS,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
+    EXTENDED:'Western research to 5h00',
     WEST:'Western research workshop',
     CAMPAIGN:'Full district deployment',
     TIMELINE:'Quarry, west bank and bus',
@@ -511,6 +513,7 @@ def read_layers(sites, run, times):
         if run == 'kw_lift105':label += ' · Direct pickups'
         layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
         match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
+        if r.get('enemies'):layer['enemies']=r['enemies']
         if run in TRACKED and match:
             layer['west']=west_summary(seen)
             a,b,c,d=map(int,match.groups())
@@ -532,10 +535,10 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 #asOf{color:#79e2c9;min-width:95px}#buildTime{min-width:148px;flex:1;margin:0 5px;cursor:pointer}
 #runTotals{color:#b4cedf}#buildLog button:disabled{opacity:.46;cursor:default}
 </style>
-<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="campaignOpen">Campaign</button><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
+<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed enemies</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="campaignOpen">Campaign</button><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
 <section id="buildLog" aria-label="Construction timeline"><select id="buildRun" aria-label="Timeline campaign"></select><b id="asOf"></b><button id="backOne" aria-label="Previous field survey">‹</button><input type="range" step="1" id="buildTime" aria-label="Survey time"><button id="nextOne" aria-label="Next field survey">›</button><button id="lastSurvey">Latest survey</button><span id="runTotals" aria-live="polite"></span></section></header>
 <dialog id="campaignPanel"><button id="campaignClose">Close</button><h2>Campaign</h2>
-<p>Each row is one in-game reading. The construction timeline shows the exact factory at the selected survey time, including the 4h00 survey of each completed run.</p>
+<p>Each row is one in-game reading. Use the construction timeline for the surveyed factory at 4h00 or 5h00. The two western runs share the same orders and readings through 4h00.</p>
 <div class="metrics"><select aria-label="Campaign run" id="campaignRun"></select><select aria-label="Campaign measurements" id="campaignMode"><option value="builds">Construction and reach</option><option value="science">Research and science</option><option value="flight">Mines, nuclear and flight</option></select>
 <label><input id="allMinutes" type="checkbox" style="width:auto"> Every minute</label></div>
 <p id="campaignNote"></p><div class="comparison"><table><thead><tr id="campaignHead"></tr></thead><tbody id="campaignRows"></tbody></table></div></dialog>
@@ -554,7 +557,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63]];
+const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63],['West approach',-267,-37,81,119]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -776,7 +779,7 @@ function statusLine(){
    toggle('rimStats').textContent=lines.join('    /    ');return
  }
  if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.issued.toLocaleString()+' accepted · '+layer.seen.toLocaleString()+' confirmed in this run · '+layer.count.toLocaleString()+' orders match this plan · '+layer.bots+' builders · '+layer.outside.toLocaleString()+' jobs out of reach';return}
- if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
+ if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(layer.enemies&&toggle('targets').checked?' · Pink enemy units':'')+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
  const filled=toggle('inland').checked;
  toggle('rimStats').textContent=field.ring.toLocaleString()+' perimeter mines · 4 rows · '+(field.posts-(filled?0:field.inland))+' new ports · '+(filled?field.ground.toLocaleString()+' land tiles in reach':field.blind.toLocaleString()+' land tiles out of reach in orange');
 }
@@ -805,8 +808,11 @@ function ground(){
  c.restore()
 }
 function mark(){
- if(toggle('targets').checked)for(let [i,j,k] of field.nests){
+ if(toggle('targets').checked)for(let [i,j,k] of (layer?.enemies||field.nests)){
  const a=(i+.5)*z+X,b=(j+.5)*z+Y,r=Math.max(2.1,Math.min(9,2.6*z));
+ if(k.endsWith('biter')||k.endsWith('spitter')){
+   c.fillStyle='#ff496e';c.beginPath();c.arc(a,b,Math.max(1.65,z*.52),0,2*Math.PI);c.fill();continue
+ }
  c.strokeStyle='#341621';c.lineWidth=1.1;c.fillStyle=k.endsWith('spawner')?'#ff885c':'#ffe0ab';c.beginPath();c.arc(a,b,r,0,2*Math.PI);c.fill();c.stroke()}
  if(ix!==0||z>2.6)return;
  c.font='600 11px system-ui';c.textAlign='center';

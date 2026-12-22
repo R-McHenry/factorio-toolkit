@@ -276,16 +276,19 @@ print('Geometry, electrical network, coverage, ground and fluid paths pass.')
 from itertools import product
 from fk.facts.research import technologies
 from fk.planner.conditions import Look, parse_cond, holds
-from kw_ordnance import REFILLS, refills
+from kw_ordnance import check_queue
 
 def queue_tests(text):
-    assert text.rstrip().endswith(')\nend 240m')
-    assert refills() in text
+    ast=parser.parse(text)
+    parser.check(ast)
+    parser.check_names(ast)
+    assert ast.end[1]==240*3600
+    opening=check_queue(text)
+    assert opening.index('land-mine')<opening.index('logistic-robotics')
     survey=Path('../.game/ember/plays/kw_foundry155.jsonl')
     with survey.open() as f:
         start=set(json.loads(next(line for line in f if '"row": "interval"' in line))['research'][2])
     tech=technologies()
-    first=next(l for l in text.splitlines() if l.startswith('  research ')).split()[1:]
     def add(names):
         for n in names:
             if n in ready or n in queue:continue
@@ -294,21 +297,20 @@ def queue_tests(text):
             add(t.prerequisites)
             queue.append(n)
             assert len(queue)<=7,queue
+    # Replay the plan's actual opening order with its selected triggers.
     ready=set(start)
-    queue=[]
-    add(first)
-    while queue:
-        n=queue.pop(0)
+    for n in opening:
+        assert not cost(n).by_trigger,n
+        assert set(tech[n].prerequisites)<=ready,(n,ready)
         ready.add(n)
-        if n in dict(REFILLS):
-            add(dict(REFILLS)[n].split())
-    assert n=='bulk-inserter',n
+    assert opening[-1]=='bulk-inserter',opening
     assert {'processing-unit','advanced-material-processing-2','uranium-mining','railway','logistic-robotics'}<=ready
     base=ready.copy()
     # Replay all meaningful combinations of early, delayed, and absent
     # mine triggers and coloured pack stocks. New technology is released
     # only when its actual prerequisite trigger has fired.
     from kw_flightpath import PROGRAM
+    assert PROGRAM in text
     gates=[]
     for condition,items in re.findall(r'  when ([^\n]*)\n  research ([^\n]*)',PROGRAM):
         cond,_=parse_cond(condition.split())
@@ -351,3 +353,4 @@ def queue_tests(text):
         scenarios+=1
     print('Opening chain intact,',scenarios,'post-bulk scenarios, maximum',peak,'of seven queue slots.')
 queue_tests(plan)
+queue_tests(Path('kilnway-open.plan').read_text())

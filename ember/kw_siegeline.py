@@ -33,7 +33,7 @@ on siegeCoal repeat 120s when time >= 118m and built gray and research military-
 
 
 def integrated(text):
-    text=unlock(text,early_mines=False)
+    text=unlock(text,early_mines=True)
     if 'turn @52,48 electric-mining-drill W' in text:
         return text
     assert text.count(OLD)==1
@@ -50,7 +50,7 @@ def check(text):
     parser.check(ast)
     parser.check_names(ast)
     check_queue(text)
-    assert text.index('  research logistic-robotics\n')<text.index('  research land-mine\n')
+    assert text.index('  research land-mine\n')<text.index('  research logistic-robotics\n')
     assert 'on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua' in text
     assert 'request @11,-1 requester-chest military-science-pack=20' in text
     assert 'request @4,-42 requester-chest coal=64 sulfur=36 steel-plate=48' in text
