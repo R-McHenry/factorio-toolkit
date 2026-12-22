@@ -89,7 +89,7 @@ from dock
       game --file ../out/cargo_fulgora.lua hub=swallow trip=0
       at +40m
       game --file spider.lua board x=0 y=-42
-      game --file spider.lua launch x=0 y=-42 platform=swallow
+      game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
       at +3m
       game --file platform.lua go name=swallow to=nauvis
       at +40m
@@ -103,6 +103,8 @@ from dock
       game --file spider.lua empty x=-12 y=-4 radius=12
       at +40s
       yard1f: paste ../out/fulgora_base.fkp @0,0 ghosts on fulgora
+      at +1m
+      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
       when built yard1f
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=2
@@ -137,7 +139,7 @@ from dock
       game --file ../out/cargo_gleba.lua hub=swallow trip=0
       at +40m
       game --file spider.lua board x=6 y=-10
-      game --file spider.lua launch x=6 y=-10 platform=swallow
+      game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
       at +3m
       game --file platform.lua go name=swallow to=gleba
       at +40m
@@ -229,7 +231,7 @@ from dock
       at +8h
       game --file spider.lua trash unrequested=no
       game --file spider.lua board x=-65 y=-279
-      game --file spider.lua launch x=-65 y=-279 platform=albatross
+      game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
       at +10m
       game --file platform.lua go name=albatross to=fulgora
       at +1h

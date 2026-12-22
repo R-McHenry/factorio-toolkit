@@ -25,6 +25,7 @@ local function yard(s, X, Y, mine)          -- mine(name): how many of an item o
   local silo = put("rocket-silo", 0, 0, {recipe = "rocket-part"})
   put("roboport", -11, 8).insert{name = "logistic-robot", count = 50}
   for i = 0, 3 do put("storage-chest", -18 + i, 14) end
+  if s.name == "fulgora" then for _, c in pairs{{12, -14}, {13, 4}, {-6, -14}, {14, 18}, {-8, 16}, {-20, 4}} do put("lightning-collector", c[1], c[2]) end end
   local i = 0
   local function chest() local x, y = -23.5 + i % 8, -5.5 + math.floor(i / 8) return s.find_entity("passive-provider-chest", {X + x, Y + y}) or put("passive-provider-chest", x, y) end
   for name, trip in pairs(TRIPS) do

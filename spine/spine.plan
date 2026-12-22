@@ -371,6 +371,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua empty x=-12 y=-4 radius=12
       at +40s
       yard1f: paste out/fulgora_base.fkp @0,0 ghosts on fulgora
+      at +1m
+      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
       when built yard1f
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
