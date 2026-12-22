@@ -1,0 +1,5 @@
+inserter 0,0 N use_filters=true filters='[{"index":1,"name":"plastic-bar"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}'
+storage-chest 0,1 bar=2
+small-electric-pole 1,0
+inserter 2,0 N use_filters=true filters='[{"index":1,"name":"plastic-bar"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}'
+storage-chest 2,1 bar=2

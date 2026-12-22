@@ -744,6 +744,23 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done plantCampus
   acidReach: paste kw_port.fkp @127,18 ghosts strict
+  # Refill the starter red circuit shops from the three-plant plastic belt.
+  # Both pickups stop at 180 bars. Keep one delivery behind for the next bank.
+  when done plastic and done chemLane
+  resinStock: paste kw_resin_stock.fkp @0,0 ghosts strict
+  wire @96,97 small-electric-pole @96,101 small-electric-pole copper
+  on resinWest repeat 90s when built resinStock and free plastic-bar >= 96 and have advanced-circuit < 180 and flow advanced-circuit < 1/s do (
+    carry plastic-bar 18 in @16,-23 --slot 0
+    carry plastic-bar 18 in @24,-23 --slot 0
+    carry plastic-bar 18 in @28,-23 --slot 0
+    carry plastic-bar 18 in @36,-23 --slot 0
+  )
+  on resinEastBank repeat 90s when built resinStock and done portChips and free plastic-bar >= 96 and have advanced-circuit < 180 and flow advanced-circuit < 1/s do (
+    carry plastic-bar 18 in @39,-23 --slot 0
+    carry plastic-bar 18 in @47,-23 --slot 0
+    carry plastic-bar 18 in @50,-23 --slot 0
+    carry plastic-bar 18 in @58,-23 --slot 0
+  )
 ]
 [
   when done plantNuclear and research uranium-mining

@@ -1,0 +1,8 @@
+fkp 3 kw_resin_stock
+inst stock module origin 95,101 rot 0 box 0,0,2,1
+inst stock/pair literal origin 95,101 rot 0
+e stock/pair/1 inserter 95,101 connect_to_logistic_network=true filters='[{"index":1,"name":"plastic-bar"}]' logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}' use_filters=true
+e stock/pair/2 storage-chest 95,102 bar=2
+e stock/pair/3 small-electric-pole 96,101
+e stock/pair/4 inserter 97,101 connect_to_logistic_network=true filters='[{"index":1,"name":"plastic-bar"}]' logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"plastic-bar","type":"item"}}' use_filters=true
+e stock/pair/5 storage-chest 97,102 bar=2

@@ -24,15 +24,17 @@ def source(name):
 def tunnel(l,runs):
     by_pos={l.xy(e):e for e in l.entities.values()}
     add,remove=[],set()
-    for x,y,d,n in runs:
+    for x,y,d,n,*width in runs:
         dx,dy=STEP[d]
-        for i in range(6*n):
+        span=width[0] if width else 6
+        assert 3<=span<=6
+        for i in range(span*n):
             q=x+dx*i,y+dy*i
             e=by_pos[q]
             assert e.name=='transport-belt' and (l.dir(e) or 0)==d and e.key not in remove
             remove.add(e.key)
-            if i%6 in (0,5):
-                attr={'ug':'in' if i%6==0 else 'out'}
+            if i%span in (0,span-1):
+                attr={'ug':'in' if i%span==0 else 'out'}
                 add.append(l.entity(e.key,'underground-belt',*q,d,attr))
     return l.with_entities(add=add,remove=remove)
 
@@ -40,12 +42,17 @@ def tunnel(l,runs):
 def compact():
     # Keep every turn, pickup, splitter and junction intact.
     l=tunnel(source('sb_chemfeed'),[(93,102,4,2),(110,88,0,4),
-             (116,58,4,2),(140,57,0,1),(141,46,4,9)])
+             # The second iron stack ends at y57. Its ore and coal belts
+             # discharge south at x128 and x138. Keep the entire junction
+             # below ground, including when the ore stack finishes first.
+             (116,58,4,1),(122,58,4,2,5),(135,58,4,1,5),
+             (140,57,0,1),(141,46,4,9)])
     return replace(l,name=LANE)
 
 
 def build():
     write_layout(compact(),LANE+'.fkp')
+    if '--lane-only' in sys.argv:return
     p=Parts()
     # Run over the tank. The plastic plants can consume the refinery gas
     # immediately and installing the tank later needs no pipe replacement.
@@ -172,6 +179,12 @@ def check():
     coal=walk((42,60),(106,99))
     assert all((x,60) in coal for x in range(42,55,3))
     plastic=walk((107,100),(200,46))
+    for x,lo,hi in [(128,127,131),(138,135,139)]:
+        assert belts[x,57][:2]==('transport-belt',8)
+        assert (x,58) not in belts and (x,58) not in plastic
+        assert belts[lo,58]==('underground-belt',4,'in')
+        assert belts[hi,58]==('underground-belt',4,'out')
+        assert {(lo,58),(hi,58)}<=plastic
     assert belts[200,46]==belts[200,47]==('splitter',4,None)
     plastic|=walk((201,47),(209,51))
     assert belts[201,46][1]==4
