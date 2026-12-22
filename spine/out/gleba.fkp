@@ -140,18 +140,12 @@ e +stands/p-94_-278 medium-electric-pole -94,-278
 e carbon_in/l/h inserter -57,-290 E circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbon","quality":"normal"}]' use_filters=true
 e chamber_in/l/h inserter -66,-287 circuit_condition='{"comparator":">","constant":12,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"biochamber","type":"item"}}'
 e count/r/b fast-transport-belt -79,-289 circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e egg1/m/m biochamber -77,-291 recipe=pentapod-egg fuel=nutrients
 e egg1_in/l/h inserter -78,-293 circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
-e egg2/m/m biochamber -69,-291 recipe=pentapod-egg fuel=nutrients
 e egg2_in/l/h inserter -70,-293 circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
 e egg_in/l/h inserter -80,-292 W circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
-e fiber/m/m biochamber -78,-297 recipe=carbon-fiber fuel=nutrients
 e first_in/l/h inserter -58,-287 S circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true
-e flux/m/m biochamber -70,-297 recipe=bioflux fuel=nutrients
 e flux_out/l/h fast-inserter -69,-295 circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"bioflux","type":"item"}}' circuit_enabled=true
-e food/m/m biochamber -73,-291 recipe=nutrients-from-bioflux fuel=nutrients
 e food_out/l/h bulk-inserter -73,-289 circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true
-e fuel/m/m biochamber -62,-297 recipe=rocket-fuel-from-jelly fuel=nutrients
 e hands/1 fast-transport-belt -80,-297
 e hands/2 fast-transport-belt -80,-298
 e hands/3 fast-transport-belt -80,-299
@@ -322,11 +316,8 @@ e hands/167 heat-pipe -52,-310
 e hands/168 heat-pipe -52,-314
 e hot0/m/m heating-tower -54,-314 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e hot1/m/m heating-tower -54,-310 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
-e jelly/m/m biochamber -66,-297 recipe=jellynut-processing fuel=nutrients
 e lake/m/m offshore-pump -36,-312
-e mash/m/m biochamber -74,-297 recipe=yumako-processing fuel=nutrients
 e nuts/l/h long-handed-inserter -56,-310 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","index":2,"name":"spoilage","quality":"normal"}]' use_filters=true
-e pack/m/m biochamber -63,-291 recipe=agricultural-science-pack fuel=nutrients
 e pack_in/l/h fast-inserter -63,-293 circuit_condition='{"comparator":">","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true
 e seeds1/l/h inserter -59,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"yumako-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true
 e seeds2/l/h inserter -58,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"jellynut-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut-seed","quality":"normal"}]' use_filters=true

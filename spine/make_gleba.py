@@ -89,4 +89,6 @@ if __name__ == "__main__":
     ent("gleba_line", line)
     print(f"jellynut: {len(way)} belts, roboport {port}")
     district("gleba_line", src="gleba_line.fk", box=(-70, -305, 0, -238), planet="gleba", before=["gleba_yard"], keep=mine | shore)
-    district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"])
+    # the chambers want eggs: they are pasted when the rest stands and the nests are raided
+    district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"],
+             later={"gleba_cells": [f"{k}/" for k in ("fiber", "mash", "flux", "jelly", "fuel", "egg1", "food", "egg2", "pack")]})

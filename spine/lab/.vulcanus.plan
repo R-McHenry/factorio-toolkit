@@ -5,7 +5,7 @@ from dock
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=1
       game --file spider.lua requests clear
       game --file spider.lua go 222,268 222,287
-      at +45m
+      at +75m
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
       game --file spider.lua trash unrequested=yes
       at +3m
@@ -15,7 +15,7 @@ from dock
       at +3m
       game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>300,ice>100 vulcanus:quiet>7200
       at +30m
-      game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=30 uranium-rounds-magazine=150
+      game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
       at +1m
       game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
@@ -33,9 +33,9 @@ from dock
       when arrived kit-spider
       paste ../out/guns.fkp @-46,-222 ghosts on vulcanus
       at +20s
-      game --file ../lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=4
+      game --file ../lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=5      # a stand costs a dozen turrets and 100 rounds
       game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
-      at +20m
+      at +3m
       game --file spider.lua go -33,-133 -12,-100 -2,-32
       when arrived kit-spider
       game --file spider.lua empty x=-2 y=-20 radius=6

@@ -12,7 +12,7 @@ for _, w in ipairs(ARGS.words) do
       conds[#conds + 1] = {type = "all_requests_satisfied", compare_type = "and"}
     elseif item ~= "quiet" then
       local kind = prototypes.fluid[item] and "fluid" or "item"
-      conds[#conds + 1] = {type = kind == "fluid" and "fluid_count" or "item_count", compare_type = "and",
+      conds[#conds + 1] = {type = kind == "fluid" and "circuit" or "item_count", compare_type = "and",      -- a tank wired to the hub
         condition = {first_signal = {type = kind, name = item}, comparator = op, constant = tonumber(n)}}
     else
       conds[#conds + 1] = {type = "inactivity", compare_type = "and", ticks = 60 * tonumber(n)}
