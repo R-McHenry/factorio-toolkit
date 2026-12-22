@@ -24,6 +24,9 @@ def check(path='kilnway.plan'):
     assert starter.pop((39,61))=='transport-belt'
     stems={'kw_ordnance_pair','kw_ordnance_plant','kw_ordnance_store','kw_ordnance_tools','kw_ordnance_west','kw_ordnance_east','kw_coalspur','kw_twintap','kw_localsteel',
            'kw_stocktap','kw_swarm','kw_coalbox','kw_reserve','kw_reclaim'}
+    if 'kw_ordnance_north.fkp' in plan:
+        stems.remove('kw_ordnance_pair')
+        stems.update(('kw_ordnance_north','kw_ordnance_south'))
     through='kw_steelstart.fkp' in plan
     if through:
         stems.remove('kw_coalbox')

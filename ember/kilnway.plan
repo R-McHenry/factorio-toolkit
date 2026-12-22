@@ -1609,18 +1609,22 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   carry iron-gear-wheel 10 out @5,25 --inventory crafter_input
 ]
 [
-  # Reserve the first two chemical plants for explosives. The next two
-  # serve solid fuel and batteries. Install the empty machines during research.
+  # Both plants can use the water tee as soon as research finishes.
   at 95m
   when done chargeTools
-  kilnPair: paste kw_ordnance_pair.fkp @0,0 ghosts strict
-  when research explosives and built kilnPair
+  kilnNorth: paste kw_ordnance_north.fkp @0,0 ghosts strict
+  kilnSouth: paste kw_ordnance_south.fkp @0,0 ghosts strict
+]
+[
+  when research explosives and built kilnNorth
   recipe @4,-45 chemical-plant explosives
-  recipe @4,-39 chemical-plant explosives
-  # Seed both plants directly for 32 batches before the shared store takes over.
   carry sulfur 16 in @4,-45 --slot 1
-  carry sulfur 16 in @4,-39 --slot 1
   carry coal 16 in @4,-45 --slot 0
+]
+[
+  when research explosives and built kilnSouth
+  recipe @4,-39 chemical-plant explosives
+  carry sulfur 16 in @4,-39 --slot 1
   carry coal 16 in @4,-39 --slot 0
 ]
 [

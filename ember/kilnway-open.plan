@@ -1417,7 +1417,7 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
 # Ship directly while the output arm or storage chest is outstanding.
 on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
 # Take the first outputs directly while their permanent bins are under construction.
-on plantPickup repeat 30s when time < 142m and done kilnPair and ghosts chemical-plant >= 1 and finished @-4,-42 >= 1 do carry chemical-plant 2 out @-4,-42
+on plantPickup repeat 30s when time < 142m and done kilnNorth and done kilnSouth and ghosts chemical-plant >= 1 and finished @-4,-42 >= 1 do carry chemical-plant 2 out @-4,-42
 on minePickup repeat 20s when research land-mine and finished @0,-45 >= 1 and made land-mine < 200 do [
   carry land-mine 16 out @0,-45
   carry land-mine 16 out @0,-39
@@ -1456,18 +1456,22 @@ on minePickup repeat 20s when research land-mine and finished @0,-45 >= 1 and ma
   carry iron-gear-wheel 10 out @5,25 --inventory crafter_input
 ]
 [
-  # Reserve the first two chemical plants for explosives. The next two
-  # serve solid fuel and batteries. Install the empty machines during research.
+  # Both plants can use the water tee as soon as research finishes.
   at 95m
   when done chargeTools
-  kilnPair: paste kw_ordnance_pair.fkp @0,0 ghosts strict
-  when research explosives and built kilnPair
+  kilnNorth: paste kw_ordnance_north.fkp @0,0 ghosts strict
+  kilnSouth: paste kw_ordnance_south.fkp @0,0 ghosts strict
+]
+[
+  when research explosives and built kilnNorth
   recipe @4,-45 chemical-plant explosives
-  recipe @4,-39 chemical-plant explosives
-  # Seed both plants directly for 32 batches before the shared store takes over.
   carry sulfur 16 in @4,-45 --slot 1
-  carry sulfur 16 in @4,-39 --slot 1
   carry coal 16 in @4,-45 --slot 0
+]
+[
+  when research explosives and built kilnSouth
+  recipe @4,-39 chemical-plant explosives
+  carry sulfur 16 in @4,-39 --slot 1
   carry coal 16 in @4,-39 --slot 0
 ]
 [

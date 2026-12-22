@@ -24,15 +24,39 @@ HUB = (4,-42)
 PRESSES = (0,8)
 ROWS = (-45,-39)
 STORE='kw_ordnance_store'
-PLANTS='kw_ordnance_pair'
+PLANTS=('kw_ordnance_north','kw_ordnance_south')
+START = """  # Both plants can use the water tee as soon as research finishes.
+  at 95m
+  when done chargeTools
+  kilnNorth: paste kw_ordnance_north.fkp @0,0 ghosts strict
+  kilnSouth: paste kw_ordnance_south.fkp @0,0 ghosts strict
+]
+[
+  when research explosives and built kilnNorth
+  recipe @4,-45 chemical-plant explosives
+  carry sulfur 16 in @4,-45 --slot 1
+  carry coal 16 in @4,-45 --slot 0
+]
+[
+  when research explosives and built kilnSouth
+  recipe @4,-39 chemical-plant explosives
+  carry sulfur 16 in @4,-39 --slot 1
+  carry coal 16 in @4,-39 --slot 0"""
 HANDLING='kw_ordnance_arms'
-ALL = (BAY, PLANTS, FEED, STORE, GREY, HANDLING, WEST, EAST)
+ALL = (BAY, *PLANTS, FEED, STORE, GREY, HANDLING, WEST, EAST)
 OLD = ('kw_blast','kw_blastfinish','kw_gray','kw_redtap')
 
 
 def cap(d):
     c = dict(comparator='<',constant=LIMIT,first_signal=dict(name=MINE,type='item'))
     return d+" connect_to_logistic_network=true logistic_condition='"+json.dumps(c,separators=(',',':'))+"'"
+
+
+def build_plants():
+    for stem,y,direction in zip(PLANTS,ROWS,('N','S'),strict=True):
+        machine=Parts()
+        machine.put(CP,4,y,direction)
+        machine.save(stem)
 
 
 def build():
@@ -57,11 +81,7 @@ def build():
     p.put('pipe',5,-37)
     for x,y in ((2,-44),(6,-44),(2,-40),(6,-40),(8,-42)):
         p.pole(x,y)
-    # Give the pair a separate completion signal from its water supply.
-    machines=Parts()
-    machines.put(CP,4,-45,'N')
-    machines.put(CP,4,-39,'S')
-    machines.save(PLANTS)
+    build_plants()
     p.put(I,4,-43,'S')
     p.put(I,4,-41,'N')
     for x,d in ((3,'E'),(5,'W')):
@@ -127,14 +147,7 @@ def hardware():
   carry iron-gear-wheel 10 out @5,25 --inventory crafter_input
 ]
 [
-  # Reserve the first two chemical plants for explosives. The next two
-  # serve solid fuel and batteries. Install the empty machines during research.
-  at 95m
-  when done chargeTools
-  kilnPair: paste {PLANTS}.fkp @0,0 ghosts strict
-  when research explosives and built kilnPair
-  recipe @4,-45 chemical-plant explosives
-  recipe @4,-39 chemical-plant explosives
+{START}
 ]
 [
   # Power and pipes build independently of the research clock.
@@ -315,7 +328,7 @@ def check_plan(plan,cat):
         for line in (unlock.ORDERS+unlock.FEEDS).splitlines():
             if 'recipe @' in line or 'paste ' in line or 'request @' in line:
                 assert line in plan,line
-        selected=(BAY,PLANTS,FEED,STORE,WEST,EAST,*unlock.STEMS)
+        selected=(BAY,*PLANTS,FEED,STORE,WEST,EAST,*unlock.STEMS)
     else:
         assert grey() in plan
         selected=ALL
@@ -323,9 +336,10 @@ def check_plan(plan,cat):
         assert plan.count('paste '+stem+'.fkp @0,0 ghosts strict')==1,stem
     for slot,ing in enumerate(cat.recipe(CP)['ingredients']):
         assert f"carry {ing['name']} {4*ing['amount']} in @-4,-42 --slot {slot}" in plan
-    assert 'when research explosives and built kilnPair' in plan
-    assert plan.index('kilnPair:')<plan.index('when research explosives and built kilnPair')
-    assert all('recipe' not in dict(e.attrs) for e in read_layout(PLANTS+'.fkp').entities.values())
+    assert START in plan
+    for stem,y in zip(PLANTS,ROWS,strict=True):
+        l=read_layout(stem+'.fkp')
+        assert [(l.xy(e),e.name,dict(e.attrs).get('recipe')) for e in l.entities.values()]==[((4,y),CP,None)]
     check_queue(plan)
     world, ports, graph, placed, fluid, links = {},set(),{}, {}, {}, {}
     counts = Counter()

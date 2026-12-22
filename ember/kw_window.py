@@ -114,7 +114,7 @@ FRONTS={
     'Reinvestment':'starter study scienceBoards frameSteel frameIron caseShop caseFeed westBlanks poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
     'Quarry':'pitDrills eastpit nearStone pitFace quarryHead stonePress fireBrick',
-    'Explosives':'gray grayHandling grayTransfers grayRapid studyBoost chargeTools kilnPair siegeFeed blast blastStore charges chargeEast',
+    'Explosives':'gray grayHandling grayTransfers grayRapid studyBoost chargeTools kilnPair kilnNorth kilnSouth siegeFeed blast blastStore charges chargeEast',
     'Perimeter':'pitGuard rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
     'Flight':'deckShop flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses midRocketSilo midStarter midLandingPad midFoundations siloStop',
 }

@@ -85,7 +85,7 @@ def data():
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
     priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop','shopPort','busPort'}
-    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks kilnPair wingBridge drillMetal motorQueue motorSteelLine siegeFeed quarrySeven hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks kilnNorth kilnSouth wingBridge drillMetal motorQueue motorSteelLine siegeFeed quarrySeven hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
                      'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
     terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
@@ -196,7 +196,7 @@ def district_progress(names,rows,sites,world):
             title='Machine and chest production'
         elif label in ('frameSteel','frameIron','enginePipe','motorQueue','motorSteelLine','steelLift','westMotors','wingBridge','hatchery','hatchJoin','hatchTip','frameLift','driveMotor','driveCell','driveFrames'):
             title='Engines and robot supply'
-        elif label in ('copperExport','siegeFeed','kilnPair','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','grayWall','brickOvens','wallFeed','pitGuard'):
+        elif label in ('copperExport','siegeFeed','kilnNorth','kilnSouth','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','grayWall','brickOvens','wallFeed','pitGuard'):
             title='Mine supply and pit defence'
         elif zone=='defence' or q[2]=='land-mine':
             title='Defence and perimeter'

@@ -31,7 +31,20 @@ Of 23,203 distinct new sites submitted, 23,201 were accepted. Small worms blocke
 
 **Defence.** The first losses arrived by 3h46. In total the base lost 37 belts, eight drills, six poles, three inserters and one AM1. No kills were recorded. The 3h58m45s patrol found 28 nests and 22 worms inside the patrol area. All 3,887 perimeter positions remained empty. The first two mine assemblers received their recipes, but no explosives or mines were produced.
 
-The northern chemical plant at (4,−45) was standing with water at (3,−47) by 2h39m50s. Research unlocked explosives by 3h13. The single completion condition for both plants kept the northern recipe off until the cutoff because (4,−39) was still a ghost. Start the two machines independently. Use the first volley to clear the approaches to the working mines before 3h46.
+The northern chemical plant at (4,−45) was standing with water at (3,−47) by 2h39m50s. Research unlocked explosives by 3h13. The single completion condition for both plants kept the northern recipe off until the cutoff because (4,−39) was still a ghost. The requester was ready at 3h16m15s and the west wing got its mine recipes and ten steel per assembler at 3h55m45s.
+
+### Independent explosives production after the run
+
+The current plan gives each plant its own construction check, recipe and coal and sulfur delivery. The northern machine no longer waits for the southern machine. This change preserves the site list and the four-hour field evidence above.
+
+Run `python -B kw_ordnance_test.py` for the [supplied workshop test](kw_ordnance_test.py). The fixture supplies 300 each of coal, sulfur and steel at the requester and fills the water pipes. The first case omits the southern plant and the entire east wing. The second has both plants and both wings.
+
+| Mine production | First minute | Two minutes | Seven minutes | Rate over final five minutes |
+|---|---:|---:|---:|---:|
+| Northern plant and west wing | 28 | 64 | 244 | 36/min |
+| Both plants and both wings | 84 | 208 | 804 | 119.2/min |
+
+The supplied west wing crossed the first 50-mine threshold during minute two. In the field, aim to deploy the first volley before 3h46. The last run still had nine minutes of research remaining at first contact. The next field proof is delivery of the first 50 mines, then a concentrated attack and a patrol showing fewer nests.
 
 ### Direct machine collection and military science
 
