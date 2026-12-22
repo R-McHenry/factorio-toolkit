@@ -77,4 +77,5 @@ cover stands
 e egg1/m/m biochamber -77,-291 recipe=pentapod-egg fuel=nutrients
 e flux/m/m biochamber -70,-297 recipe=bioflux fuel=nutrients
 e food/m/m biochamber -73,-291 recipe=nutrients-from-bioflux fuel=nutrients
+e fuel/m/m biochamber -62,-297 recipe=rocket-fuel-from-jelly fuel=nutrients
 e hands/spoil requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'

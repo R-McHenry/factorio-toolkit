@@ -122,9 +122,10 @@ if __name__ == "__main__":
     ent("gleba_line", line)
     print(f"jellynut: {len(way)} belts, roboport {port}")
     district("gleba_line", src="gleba_line.fk", box=(-70, -305, 0, -238), planet="gleba", before=["gleba_yard"], keep=mine | shore)
-    # the chambers want eggs: they are pasted when the rest stands and the nests are raided. The first three feed and breed the others, and
-    # the spoilage goes to nutrients only from then on: ten of it make one, which rots in five minutes if nobody eats it
+    # the chambers want eggs: they are pasted when the rest stands and the nests are raided. The first four feed and breed the others (rocket fuel
+    # eats the jelly nobody else wants, or the nuts would never be chopped for their seeds), and the spoilage goes to nutrients only from then on:
+    # ten of it make one, which rots in five minutes if nobody eats it. Packs and fibre wait for fields that bear
     district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"],
-             later={"gleba_first": ["flux/", "food/", "egg1/", "hands/spoil"], "gleba_cells": [f"{k}/" for k in ("fiber", "fuel", "egg2", "pack")]})
+             later={"gleba_first": ["flux/", "food/", "egg1/", "fuel/", "hands/spoil"], "gleba_cells": [f"{k}/" for k in ("fiber", "egg2", "pack")]})
     soil()
     chop()

@@ -538,11 +538,15 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua trash pentapod-egg yumako jellynut
       first1g: paste out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
       when built first1g
-      cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
+      # the works live. First seeds: chambers for choppers give half as many again, and a load of wild fruit is a field
+      when have biochamber >= 2
+      decon -74,-297,-74,-297 on gleba
+      decon -66,-297,-66,-297 on gleba
+      at +1m
+      chop1g: paste out/gleba_chop.fkp @0,0 ghosts on gleba
       game --file lua/launchers.lua rocket 75
-      at +4m
-      # the works live, but a field starts from a handful of seeds: another round for eggs, and for a grove of 17 behind their nest
-      game --file spider.lua go -100,-300 -100,-338 -130,-380 -142,-404
+      when built chop1g
+      game --file spider.lua go -100,-300 -100,-338 -130,-380 -142,-404      # a nest's eggs, and the grove of 17 trees behind it
       at +5s
       when arrived kit-spider
       at +40s
@@ -560,18 +564,24 @@ paste out/plant.fkp @0,0 ghosts
       when research artificial-soil
       game --file out/gleba_soil.lua
       at +2m
+      game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212            # and jellystems, on the other side
+      at +5s
+      when arrived kit-spider
+      game --file lua/pick.lua gleba 28,-208 jellystem most=20
+      at +90s
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
+      at +5s
+      when arrived kit-spider
+      game --file spider.lua trash jellynut
+      at +2m
       game --file spider.lua go -126,-276 -120,-214          # then the nests west and east of the works, a minute or two for each
       at +2m
       game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 12,-300 12,-326
       at +2m
       game --file spider.lua go 12,-300 -20,-262 -60,-275 -76,-284
+      when made yumako >= 1500                               # the fields bear: packs, fibre, more eggs
+      cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
       when built cells1g
-      when have biochamber >= 2                              # and the choppers become chambers: half as many seeds again
-      decon -74,-297,-74,-297 on gleba
-      decon -66,-297,-66,-297 on gleba
-      at +1m
-      chop1g: paste out/gleba_chop.fkp @0,0 ghosts on gleba
-      when built chop1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=4
       game --file out/cargo_gleba.lua hub=martin trip=4
       silo1g: paste out/gleba_silo.fkp @0,0 ghosts on gleba
