@@ -225,9 +225,6 @@ paste out/plant.fkp @0,0 ghosts
   paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
-  request @182,218 roboport construction-robot=50      # the ports send for robots as the rib makes them: the swarm grows for as long as it is busy
-  request @97,100 roboport construction-robot=50
-  request @73,150 roboport construction-robot=50
   ( [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
       when done cleared and robots construction >= 70
       wide: paste out/copper2_lines.fkp @0,0 ghosts
@@ -539,6 +536,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua trash pentapod-egg yumako jellynut
       first1g: paste out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
       when built first1g
+      more1g: paste out/gleba_more.fkp @0,0 ghosts on gleba
+      when built more1g
       # the works live. First seeds: chambers for choppers give half as many again, and a load of wild fruit is a field
       at +10m                                                # (have and made count Nauvis only: here a tech or a time tells)
       decon -74,-297,-74,-297 on gleba
@@ -850,6 +849,8 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   cleared: game --file spider.lua list
+  # one biter that slips through eats two hundred pieces in half an hour: when anything in the base is hurt, a sweep through all of it
+  on sweep repeat 4m when done cleared and alert damaged >= 2 and made space-platform-starter-pack < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
   # and once an hour, till it goes to space, a shorter round where they settle anew
   on patrol repeat 1h when done cleared and made space-platform-starter-pack < 1 do [
     game --file spider.lua go 240,195 265,212
@@ -904,7 +905,7 @@ paste out/plant.fkp @0,0 ghosts
   ]
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
-on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
+on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on armed repeat 1m when alert no-research and built guard do research military-science-pack rocketry advanced-oil-processing lubricant land-mine electric-engine robotics

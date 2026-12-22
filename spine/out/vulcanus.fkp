@@ -109,8 +109,8 @@ e +power/p29 medium-electric-pole 18,-62 power=0
 e +power/p30 medium-electric-pole 0,-90 power=0
 e +power/p31 medium-electric-pole -3,-79 power=0
 e +power/p33 medium-electric-pole 9,-75 power=0
-e +stands/p5_-43 medium-electric-pole 5,-43
-e +stands/p7_-43 medium-electric-pole 7,-43
+e +stands/p5_-43 medium-electric-pole 5,-43 power=0
+e +stands/p7_-43 medium-electric-pole 7,-43 power=0
 e by_hand/1 inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
 e by_hand/2 passive-provider-chest -17,-75
 e by_hand/3 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'

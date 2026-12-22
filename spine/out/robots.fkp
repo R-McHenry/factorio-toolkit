@@ -35,6 +35,9 @@ inst kept2/l literal origin 181,233 rot 0
 inst kept/b literal origin 181,222 rot 0
 inst kept/c literal origin 181,224 rot 0
 inst kept/l literal origin 181,223 rot 0
+inst nest module origin 141,234 rot 0 box -2,-2,2,1
+inst nest/l literal origin 143,234 rot 1
+inst nest/p literal origin 141,234 rot 0
 inst p module origin 147,226 rot 0 box -1,-1,1,1
 inst p/m literal origin 147,226 rot 0
 inst port_ module origin 182,218 rot 0 box -2,-2,1,1
@@ -163,28 +166,27 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p3
 w 0 copper +power/p0 +power/p4
-w 0 copper +power/p0 +power/p11
+w 0 copper +power/p0 +power/p10
 w 0 copper +power/p0 +power/p17
-w 0 copper +power/p1 +power/p6
-w 0 copper +power/p1 +power/p12
-w 0 copper +power/p2 +power/p8
-w 0 copper +power/p2 +power/p19
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p19
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p16
 w 0 copper +power/p4 +power/p15
-w 0 copper +power/p4 +power/p21
-w 0 copper +power/p5 +power/p14
-w 0 copper +power/p5 +power/p16
-w 0 copper +power/p6 +power/p13
-w 0 copper +power/p7 +power/p12
-w 0 copper +power/p7 +power/p19
-w 0 copper +power/p8 +power/p14
-w 0 copper +power/p9 +power/p19
-w 0 copper +power/p10 +power/p16
-w 0 copper +power/p12 +power/p17
+w 0 copper +power/p5 +power/p13
+w 0 copper +power/p6 +power/p19
+w 0 copper +power/p8 +power/p16
+w 0 copper +power/p8 +power/p19
+w 0 copper +power/p9 +power/p14
+w 0 copper +power/p9 +power/p16
+w 0 copper +power/p11 +power/p17
+w 0 copper +power/p12 +power/p14
+w 0 copper +power/p12 +stands/p139_231
 w 0 copper +power/p18 +stands/p176_203
 w 0 copper +power/p18 +stands/p185_203
 w 0 copper +power/p20 +stands/p139_203
 w 0 copper +power/p20 +stands/p147_202
-w 0 copper +power/p21 +stands/p191_205
 w 0 copper +stands/p139_203 +stands/p139_210
 w 0 copper +stands/p139_210 +stands/p139_217
 w 0 copper +stands/p139_217 +stands/p139_224
@@ -202,28 +204,28 @@ w 0 copper +stands/p191_205 +stands/p194_205
 w 0 copper +stands/p194_205 +stands/p200_205
 w 0 copper +stands/p200_205 +stands/p206_205
 w 0 copper +stands/p206_205 +stands/p209_205
+w nest/count red nest/l/h nest/p/m
 e +power/p0 medium-electric-pole 194,224 power=0
 e +power/p1 medium-electric-pole 173,224 power=0
 e +power/p2 medium-electric-pole 159,224 power=0
 e +power/p3 medium-electric-pole 194,231 power=0
 e +power/p4 medium-electric-pole 194,215 power=0
-e +power/p5 medium-electric-pole 148,230 power=0
-e +power/p6 medium-electric-pole 173,231 power=0
-e +power/p7 medium-electric-pole 173,215 power=0
-e +power/p8 medium-electric-pole 159,231 power=0
-e +power/p9 medium-electric-pole 159,215 power=0
-e +power/p10 medium-electric-pole 149,217 power=0
-e +power/p11 medium-electric-pole 200,225 power=0
-e +power/p12 medium-electric-pole 178,222 power=0
+e +power/p5 medium-electric-pole 173,231 power=0
+e +power/p6 medium-electric-pole 173,215 power=0
+e +power/p7 medium-electric-pole 159,231 power=0
+e +power/p8 medium-electric-pole 159,215 power=0
+e +power/p9 medium-electric-pole 149,217 power=0
+e +power/p10 medium-electric-pole 200,225 power=0
+e +power/p11 medium-electric-pole 178,222 power=0
+e +power/p12 medium-electric-pole 146,231 power=0
 e +power/p13 medium-electric-pole 178,230 power=0
-e +power/p14 medium-electric-pole 152,231 power=0
+e +power/p14 medium-electric-pole 149,224 power=0
 e +power/p15 medium-electric-pole 196,215 power=0
-e +power/p16 medium-electric-pole 149,223 power=0
+e +power/p16 medium-electric-pole 154,217 power=0
 e +power/p17 medium-electric-pole 186,221 power=0
 e +power/p18 medium-electric-pole 180,198 power=0
-e +power/p19 medium-electric-pole 165,218 power=0
+e +power/p19 medium-electric-pole 167,218 power=0
 e +power/p20 medium-electric-pole 142,197 power=0
-e +power/p21 medium-electric-pole 189,212 power=0
 e +stands/p139_203 small-electric-pole 139,203
 e +stands/p139_210 small-electric-pole 139,210
 e +stands/p139_217 small-electric-pole 139,217
@@ -362,6 +364,8 @@ e kept2/l/h inserter 181,233 connect_to_logistic_network=true logistic_condition
 e kept/b/b transport-belt 181,222 S
 e kept/c/m passive-provider-chest 181,224
 e kept/l/h inserter 181,223 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e nest/l/h inserter 143,234 E circuit_condition='{"comparator":"<","constant":150,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e nest/p/m roboport 141,234 read_robot_stats=true
 e p/m/m assembling-machine-2 147,226 recipe=pipe
 e port_/p/m roboport 182,218
 e rob/a/m/m assembling-machine-2 147,233 S recipe=construction-robot
@@ -436,57 +440,57 @@ e row/2/l/20 transport-belt 198,230 E
 e row/2/l/21 transport-belt 199,230 E
 e row/2/n/m/m assembling-machine-2 198,220 recipe=flying-robot-frame
 e row/2/s/m/m assembling-machine-2 198,226 recipe=flying-robot-frame
-e ~ee/b0 transport-belt 187,214 S net=st|ee
-e ~ee/b1 transport-belt 187,216 E net=st|ee
-e ~ee/b2 transport-belt 188,216 E net=st|ee
-e ~ee/b3 transport-belt 189,216 E net=st|ee
-e ~ee/b4 transport-belt 190,216 E net=st|ee
-e ~ee/b5 transport-belt 186,226 S net=st|ee
-e ~ee/b6 transport-belt 186,227 S net=st|ee
-e ~ee/b7 transport-belt 186,228 S net=st|ee
-e ~ee/b8 transport-belt 186,229 S net=st|ee
-e ~ee/b9 transport-belt 186,230 E net=st|ee
-e ~ee/b10 transport-belt 187,230 E net=st|ee
-e ~ee/b11 transport-belt 188,230 E net=st|ee
-e ~ee/b12 transport-belt 189,230 E net=st|ee
-e ~ee/b13 transport-belt 190,230 E net=st|ee
-e ~ee/b14 transport-belt 169,223 net=ee
-e ~ee/b15 transport-belt 169,222 net=ee
-e ~ee/b16 transport-belt 169,221 net=ee
-e ~ee/b17 transport-belt 169,214 net=ee
-e ~ee/b18 transport-belt 169,213 E net=ee
-e ~ee/b19 transport-belt 170,213 E net=ee
-e ~ee/b20 transport-belt 171,213 E net=ee
-e ~ee/b21 transport-belt 172,213 E net=ee
-e ~ee/b22 transport-belt 173,213 E net=ee
-e ~ee/b23 transport-belt 174,213 E net=ee
-e ~ee/b24 transport-belt 175,213 E net=ee
-e ~ee/b25 transport-belt 176,213 E net=ee
-e ~ee/b26 transport-belt 178,213 E net=ee
-e ~ee/b27 transport-belt 179,213 S net=ee
-e ~ee/b28 transport-belt 179,214 S net=ee
-e ~ee/b29 transport-belt 179,215 S net=ee
-e ~ee/b30 transport-belt 179,216 S net=ee
-e ~ee/b31 transport-belt 179,217 S net=ee
-e ~ee/b32 transport-belt 179,218 S net=ee
-e ~ee/b33 transport-belt 179,219 S net=ee
-e ~ee/b34 transport-belt 179,220 S net=ee
-e ~ee/b35 transport-belt 179,221 E net=ee
-e ~ee/b36 transport-belt 180,221 E net=ee
-e ~ee/b37 transport-belt 181,221 S net=ee
-e ~ee/b38 transport-belt 184,214 E net=ee
-e ~ee/b39 transport-belt 185,214 E net=ee
-e ~ee/b40 transport-belt 186,214 E net=ee
-e ~ee/s0 splitter 186,215 S net=st|ee
-e ~ee/s1 splitter 177,214 E net=ee
-e ~ee/u0 underground-belt 186,216 S net=st|ee ug=in
-e ~ee/u1 underground-belt 186,219 S net=st|ee ug=out
-e ~ee/u2 underground-belt 186,220 S net=st|ee ug=in
-e ~ee/u3 underground-belt 186,225 S net=st|ee ug=out
-e ~ee/u4 underground-belt 169,220 net=ee ug=in
-e ~ee/u5 underground-belt 169,215 net=ee ug=out
-e ~ee/u6 underground-belt 178,214 E net=ee ug=in
-e ~ee/u7 underground-belt 183,214 E net=ee ug=out
+e ~ee/b0 transport-belt 169,223 net=ee
+e ~ee/b1 transport-belt 169,222 net=ee
+e ~ee/b2 transport-belt 169,221 net=ee
+e ~ee/b3 transport-belt 169,214 net=ee
+e ~ee/b4 transport-belt 169,213 E net=ee
+e ~ee/b5 transport-belt 170,213 E net=ee
+e ~ee/b6 transport-belt 171,213 E net=ee
+e ~ee/b7 transport-belt 172,213 E net=ee
+e ~ee/b8 transport-belt 173,213 E net=ee
+e ~ee/b9 transport-belt 174,213 E net=ee
+e ~ee/b10 transport-belt 175,213 E net=ee
+e ~ee/b11 transport-belt 176,213 E net=ee
+e ~ee/b12 transport-belt 178,213 E net=ee
+e ~ee/b13 transport-belt 179,213 S net=ee
+e ~ee/b14 transport-belt 179,214 S net=ee
+e ~ee/b15 transport-belt 179,215 S net=ee
+e ~ee/b16 transport-belt 179,216 S net=ee
+e ~ee/b17 transport-belt 179,217 S net=ee
+e ~ee/b18 transport-belt 179,218 S net=ee
+e ~ee/b19 transport-belt 179,219 S net=ee
+e ~ee/b20 transport-belt 179,220 S net=ee
+e ~ee/b21 transport-belt 179,221 E net=ee
+e ~ee/b22 transport-belt 180,221 E net=ee
+e ~ee/b23 transport-belt 181,221 S net=ee
+e ~ee/b24 transport-belt 184,214 E net=ee
+e ~ee/b25 transport-belt 185,214 E net=ee
+e ~ee/b26 transport-belt 186,214 E net=ee
+e ~ee/b27 transport-belt 187,214 S net=st|ee
+e ~ee/b28 transport-belt 187,216 E net=st|ee
+e ~ee/b29 transport-belt 188,216 E net=st|ee
+e ~ee/b30 transport-belt 189,216 E net=st|ee
+e ~ee/b31 transport-belt 190,216 E net=st|ee
+e ~ee/b32 transport-belt 186,226 S net=st|ee
+e ~ee/b33 transport-belt 186,227 S net=st|ee
+e ~ee/b34 transport-belt 186,228 S net=st|ee
+e ~ee/b35 transport-belt 186,229 S net=st|ee
+e ~ee/b36 transport-belt 186,230 E net=st|ee
+e ~ee/b37 transport-belt 187,230 E net=st|ee
+e ~ee/b38 transport-belt 188,230 E net=st|ee
+e ~ee/b39 transport-belt 189,230 E net=st|ee
+e ~ee/b40 transport-belt 190,230 E net=st|ee
+e ~ee/s0 splitter 177,214 E net=ee
+e ~ee/s1 splitter 186,215 S net=st|ee
+e ~ee/u0 underground-belt 169,220 net=ee ug=in
+e ~ee/u1 underground-belt 169,215 net=ee ug=out
+e ~ee/u2 underground-belt 178,214 E net=ee ug=in
+e ~ee/u3 underground-belt 183,214 E net=ee ug=out
+e ~ee/u4 underground-belt 186,216 S net=st|ee ug=in
+e ~ee/u5 underground-belt 186,219 S net=st|ee ug=out
+e ~ee/u6 underground-belt 186,220 S net=st|ee ug=in
+e ~ee/u7 underground-belt 186,225 S net=st|ee ug=out
 e ~ee/z0 transport-belt 187,213 S net=ee
 e ~en/b0 transport-belt 155,223 W net=en
 e ~en/b1 transport-belt 154,223 S net=en
@@ -622,20 +626,20 @@ e ~g/u2 underground-belt 153,230 E net=st|g ug=in
 e ~g/u3 underground-belt 155,230 E net=st|g ug=out
 e ~g/u4 underground-belt 153,216 E net=st|g ug=in
 e ~g/u5 underground-belt 155,216 E net=st|g ug=out
-e ~gc|ba/b0 transport-belt 164,227 S net=gc|ba
-e ~gc|ba/b1 transport-belt 164,228 S net=gc|ba
-e ~gc|ba/b2 transport-belt 164,229 E net=gc|ba
-e ~gc|ba/b3 transport-belt 166,227 net=gc|ba
-e ~gc|ba/b4 transport-belt 166,226 net=gc|ba
-e ~gc|ba/b5 transport-belt 166,225 net=gc|ba
-e ~gc|ba/b6 transport-belt 166,224 net=gc|ba
-e ~gc|ba/b7 transport-belt 166,223 net=gc|ba
-e ~gc|ba/b8 transport-belt 166,222 net=gc|ba
-e ~gc|ba/b9 transport-belt 166,221 net=gc|ba
-e ~gc|ba/b10 transport-belt 166,220 net=gc|ba
-e ~gc|ba/b11 transport-belt 166,219 net=gc|ba
-e ~gc|ba/b12 transport-belt 166,218 net=gc|ba
-e ~gc|ba/b13 transport-belt 166,217 E net=gc|ba
+e ~gc|ba/b0 transport-belt 166,227 net=gc|ba
+e ~gc|ba/b1 transport-belt 166,226 net=gc|ba
+e ~gc|ba/b2 transport-belt 166,225 net=gc|ba
+e ~gc|ba/b3 transport-belt 166,224 net=gc|ba
+e ~gc|ba/b4 transport-belt 166,223 net=gc|ba
+e ~gc|ba/b5 transport-belt 166,222 net=gc|ba
+e ~gc|ba/b6 transport-belt 166,221 net=gc|ba
+e ~gc|ba/b7 transport-belt 166,220 net=gc|ba
+e ~gc|ba/b8 transport-belt 166,219 net=gc|ba
+e ~gc|ba/b9 transport-belt 166,218 net=gc|ba
+e ~gc|ba/b10 transport-belt 166,217 E net=gc|ba
+e ~gc|ba/b11 transport-belt 164,227 S net=gc|ba
+e ~gc|ba/b12 transport-belt 164,228 S net=gc|ba
+e ~gc|ba/b13 transport-belt 164,229 E net=gc|ba
 e ~gc|ba/b14 transport-belt 184,233 net=gc|ba
 e ~gc|ba/b15 transport-belt 184,232 net=gc|ba
 e ~gc|ba/b16 transport-belt 184,230 net=gc|ba
@@ -691,15 +695,15 @@ e ~gc|ba/lu6 underground-belt 145,221 E net=gc ug=in
 e ~gc|ba/lu7 underground-belt 150,221 E net=gc ug=out
 e ~gc|ba/lu8 underground-belt 151,229 S net=gc ug=in
 e ~gc|ba/lu9 underground-belt 151,234 S net=gc ug=out
-e ~gc|ba/rb104 transport-belt 186,235 net=ba
-e ~gc|ba/rb105 transport-belt 186,233 W net=ba
-e ~gc|ba/rb106 transport-belt 185,233 W net=ba
-e ~gc|ba/rs1 splitter 187,234 net=ba
+e ~gc|ba/rb0 transport-belt 186,235 net=ba
+e ~gc|ba/rb1 transport-belt 186,233 W net=ba
+e ~gc|ba/rb2 transport-belt 185,233 W net=ba
+e ~gc|ba/rs0 splitter 187,234 net=ba
 e ~gc|ba/s0 splitter 185,231 net=gc|ba
-e ~gc|ba/u0 underground-belt 165,229 E net=gc|ba ug=in
-e ~gc|ba/u1 underground-belt 169,229 E net=gc|ba ug=out
-e ~gc|ba/u2 underground-belt 167,217 E net=gc|ba ug=in
-e ~gc|ba/u3 underground-belt 169,217 E net=gc|ba ug=out
+e ~gc|ba/u0 underground-belt 167,217 E net=gc|ba ug=in
+e ~gc|ba/u1 underground-belt 169,217 E net=gc|ba ug=out
+e ~gc|ba/u2 underground-belt 165,229 E net=gc|ba ug=in
+e ~gc|ba/u3 underground-belt 169,229 E net=gc|ba ug=out
 e ~gc|ba/u4 underground-belt 185,229 E net=gc|ba ug=in
 e ~gc|ba/u5 underground-belt 190,229 E net=gc|ba ug=out
 e ~gc|ba/u6 underground-belt 185,230 net=gc|ba ug=in
@@ -708,8 +712,8 @@ e ~gc|ba/u8 underground-belt 185,224 net=gc|ba ug=in
 e ~gc|ba/u9 underground-belt 185,219 net=gc|ba ug=out
 e ~gc|ba/u10 underground-belt 186,217 E net=gc|ba ug=in
 e ~gc|ba/u11 underground-belt 190,217 E net=gc|ba ug=out
-e ~gc|ba/z0 transport-belt 164,226 S net=gc|ba
-e ~gc|ba/z1 transport-belt 150,235 E net=gc
+e ~gc|ba/z0 transport-belt 150,235 E net=gc
+e ~gc|ba/z1 transport-belt 164,226 S net=gc|ba
 e ~gc|ba/z2 transport-belt 188,232 S net=ba
 e ~lube/g0 pipe-to-ground 178,215 W net=lube
 e ~lube/g1 pipe-to-ground 188,215 E net=lube
@@ -719,22 +723,22 @@ e ~lube/g4 pipe-to-ground 200,215 W net=lube
 e ~lube/g5 pipe-to-ground 210,215 E net=lube
 e ~lube/g6 pipe-to-ground 177,231 S net=lube
 e ~lube/g7 pipe-to-ground 177,221 net=lube
-e ~lube/p0 pipe 176,214 S net=lube
-e ~lube/p1 pipe 176,215 S net=lube
-e ~lube/p2 pipe 177,215 S net=lube
-e ~lube/p3 pipe 211,215 S net=lube
-e ~lube/p4 pipe 212,215 S net=lube
-e ~lube/p5 pipe 213,215 S net=lube
-e ~lube/p6 pipe 214,215 S net=lube
-e ~lube/p7 pipe 214,214 S net=lube
-e ~lube/p8 pipe 214,213 S net=lube
-e ~lube/p9 pipe 176,232 S net=lube
-e ~lube/p10 pipe 177,232 S net=lube
-e ~lube/p11 pipe 177,220 S net=lube
-e ~lube/p12 pipe 177,219 S net=lube
-e ~lube/p13 pipe 177,218 S net=lube
-e ~lube/p14 pipe 177,217 S net=lube
-e ~lube/p15 pipe 177,216 S net=lube
+e ~lube/p0 pipe 176,214 W net=lube
+e ~lube/p1 pipe 176,215 W net=lube
+e ~lube/p2 pipe 177,215 W net=lube
+e ~lube/p3 pipe 211,215 W net=lube
+e ~lube/p4 pipe 212,215 W net=lube
+e ~lube/p5 pipe 213,215 W net=lube
+e ~lube/p6 pipe 214,215 W net=lube
+e ~lube/p7 pipe 214,214 W net=lube
+e ~lube/p8 pipe 214,213 W net=lube
+e ~lube/p9 pipe 176,232 W net=lube
+e ~lube/p10 pipe 177,232 W net=lube
+e ~lube/p11 pipe 177,220 W net=lube
+e ~lube/p12 pipe 177,219 W net=lube
+e ~lube/p13 pipe 177,218 W net=lube
+e ~lube/p14 pipe 177,217 W net=lube
+e ~lube/p15 pipe 177,216 W net=lube
 e ~pi/b0 transport-belt 152,227 E net=pi
 e ~pi/b1 transport-belt 153,227 E net=pi
 e ~pi/b2 transport-belt 155,227 S net=pi

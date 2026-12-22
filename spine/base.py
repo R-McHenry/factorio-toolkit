@@ -181,9 +181,41 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     return d, lay
 
 
+def joined(lay, rest, mine):
+    """The circuit wires that hold a net together where the pieces `mine`, which come later, sat in the middle of it."""
+    out = []
+    for colour in ("red", "green"):
+        def groups(wires):
+            up = {}
+            def top(k):
+                while up.setdefault(k, k) != k:
+                    k = up[k]
+                return k
+            for w in wires:
+                if w.colour == colour:
+                    up[top(w.a)] = top(w.b)
+            return top, up
+        whole, _ = groups(lay.wires)
+        now, ends = groups(rest.wires)
+        ends = sorted({k for w in lay.wires if w.colour == colour for k in (w.a, w.b)} - set(mine))
+        far = lambda a, b: math.dist(lay.xy(lay.entities[a]), lay.xy(lay.entities[b]))
+        parts = {}
+        for k in ends:
+            parts.setdefault(whole(k), {}).setdefault(now(k), []).append(k)
+        for g in parts.values():
+            g = list(g.values())
+            while len(g) > 1:
+                d, a, b, i = min((far(a, b), a, b, i) for i in range(1, len(g)) for a in g[0] for b in g[i])
+                assert d <= 9, (colour, a, b, d)
+                out.append(WireRec("0", colour, *sorted((a, b))))
+                g[0] += g.pop(i)
+    return out
+
+
 def split(lay, which, path):
     """`lay` without the pieces `which` (a list of how their keys start, or a box) picks: those are written to `path`.
-    A box is what is pasted first, a list what is pasted later; the later of the two carries the poles its wires lead to in the other."""
+    A box is what is pasted first, a list what is pasted later; the later of the two carries what its wires lead to in the other: a pole, or a hand
+    as it is set."""
     if isinstance(which, tuple):
         x0, y0, x1, y1 = which
         mine = {k for k, e in lay.entities.items() if x0 <= lay.xy(e)[0] <= x1 and y0 <= lay.xy(e)[1] <= y1}
@@ -191,14 +223,16 @@ def split(lay, which, path):
         mine = {k for k in lay.entities if k.startswith(tuple(which))}
     piece, rest = (dataclasses.replace(lay.with_entities(remove=[k for k in lay.entities if (k in mine) != has]),
                                        wires=tuple(w for w in lay.wires if (w.a in mine) == has == (w.b in mine))) for has in (True, False))
-    cross = [w for w in lay.wires if w.colour == "copper" and (w.a in mine) != (w.b in mine)]
+    cross = [w for w in lay.wires if (w.a in mine) != (w.b in mine)]
     first = mine if isinstance(which, tuple) else set(lay.entities) - mine
     name = {k: k if k.startswith("+stands") else "+stands/p%d_%d" % tuple(lay.xy(lay.entities[k])) for w in cross for k in (w.a, w.b) if k in first}
     late = rest if isinstance(which, tuple) else piece
-    late = late.with_entities(add=[late.entity(n, lay.entities[k].name, *lay.xy(lay.entities[k])) for k, n in name.items()])
+    late = late.with_entities(add=[dataclasses.replace(lay.entities[k], key=n) for k, n in name.items()])
     late = dataclasses.replace(late, covers=tuple(dict.fromkeys(tuple(late.covers) + ("stands",))),
-                               wires=tuple(late.wires) + tuple(WireRec("0", "copper", *sorted((name.get(w.a, w.a), name.get(w.b, w.b)))) for w in cross))
+                               wires=tuple(late.wires) + tuple(WireRec("0", w.colour, *sorted((name.get(w.a, w.a), name.get(w.b, w.b)))) for w in cross))
     piece, rest = (piece, late) if isinstance(which, tuple) else (late, rest)
+    if not isinstance(which, tuple):
+        rest = dataclasses.replace(rest, wires=tuple(rest.wires) + tuple(joined(lay, rest, mine)))
     write_layout(piece, path)
     lone = islands(read_layout(path))
     print(f"  {os.path.basename(path)}: {len(piece.entities)} entities" + (f", poles joined to nothing: {lone[:4]}" if lone else ""))

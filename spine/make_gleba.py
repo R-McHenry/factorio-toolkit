@@ -122,10 +122,12 @@ if __name__ == "__main__":
     ent("gleba_line", line)
     print(f"jellynut: {len(way)} belts, roboport {port}")
     district("gleba_line", src="gleba_line.fk", box=(-70, -305, 0, -238), planet="gleba", before=["gleba_yard"], keep=mine | shore)
-    # the chambers want eggs: they are pasted when the rest stands and the nests are raided. The first four feed and breed the others (rocket fuel
-    # eats the jelly nobody else wants, or the nuts would never be chopped for their seeds), and the spoilage goes to nutrients only from then on:
-    # ten of it make one, which rots in five minutes if nobody eats it. Packs and fibre wait for fields that bear
+    # the chambers want eggs: they are pasted when the rest stands and the nests are raided. A raid brings ten and each chamber
+    # costs one, so first come the three that need each other: bioflux, nutrients of it, and the breeder beside those; and only from then on the spoilage
+    # goes to nutrients: ten of it make one, which rots in five minutes if nobody eats it. Then rocket fuel, which eats the jelly nobody else wants, or
+    # the nuts would never be chopped for their seeds, and a second breeder. Packs and fibre wait for fields that bear. The hands that fetch eggs for a
+    # chamber come with it: before it stands they would take the eggs and keep them till they hatch
     district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"],
-             later={"gleba_first": ["flux/", "food/", "egg1/", "fuel/", "hands/spoil"], "gleba_cells": [f"{k}/" for k in ("fiber", "egg2", "pack")]})
+             later={"gleba_first": ["flux/", "food/", "egg1/", "hands/spoil"], "gleba_more": ["fuel/", "egg2/", "egg2_in/"], "gleba_cells": ["fiber/", "pack/", "pack_in/"]})
     soil()
     chop()
