@@ -13,7 +13,7 @@ from dock
       game --file spider.lua board x=230 y=276
       game --file spider.lua launch x=230 y=276 platform=swallow
       at +3m
-      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>300,ice>100 vulcanus:quiet>7200
+      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 vulcanus:quiet>7200
       at +30m
       game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
@@ -45,7 +45,7 @@ from dock
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
       game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=2
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:quiet>60,ice>100
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:quiet>60,firearm-magazine>700,ice>100
       works1: paste ../out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built works1
@@ -91,10 +91,8 @@ from dock
       game --file spider.lua board x=0 y=-42
       game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
       at +3m
-      game --file platform.lua go name=swallow to=nauvis
-      at +40m
-      game --file platform.lua go name=swallow to=fulgora
-      at +40m
+      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 fulgora:quiet>7200
+      at +90m
       game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
       game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
       at +1m
@@ -109,7 +107,7 @@ from dock
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=2
       game --file ../out/cargo_fulgora.lua hub=swallow trip=2
-      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:loaded,firearm-magazine>200 fulgora:quiet>60,firearm-magazine>200
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
       scrap1: paste ../out/scrap.fkp @0,0 ghosts on fulgora
       when built scrap1
       game --file ../out/cargo_fulgora.lua pad=-4,-10 trip=3
@@ -156,8 +154,8 @@ from dock
       carry logistic-robot 10 in @-70,-285 --name roboport on gleba
       game --file ../out/cargo_gleba.lua pad=-84,-278 trip=2
       game --file ../out/cargo_gleba.lua hub=martin trip=2
-      game --file ../lua/route.lua name=martin nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:loaded,firearm-magazine>200 gleba:quiet>60,firearm-magazine>200
-      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>300,ice>100 vulcanus:loaded,firearm-magazine>200 fulgora:quiet>60,firearm-magazine>200
+      game --file ../lua/route.lua name=martin nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
       line1g: paste ../out/gleba_line.fkp @0,0 ghosts on gleba
       game --file spider.lua go -70,-318
       when arrived kit-spider
@@ -279,4 +277,4 @@ from dock
       game --file ../out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file ../out/cargo_aquilo.lua hub=albatross trip=keep
 ]
-end +9h27m20s
+end +80h
