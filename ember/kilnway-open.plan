@@ -4818,6 +4818,64 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
   wire @-127,54 small-electric-pole @-124,55 small-electric-pole copper
   request @11,-1 requester-chest military-science-pack=20 chemical-science-pack=100 automation-science-pack=40 logistic-science-pack=40
 ]
+
+# With spare underground pairs replace the four lifts serving the upgraded furnaces.
+# Clear only the two old belts and the arm at each crossing.
+[
+  when built steamIron and made steel-furnace >= 20 and free underground-belt >= 8
+  liftOut0: decon -54,37,-54,37
+  liftOut1: decon -54,39,-54,39
+  liftOut2: decon -54,41,-54,41
+  liftOut3: decon -54,29,-54,29
+  liftOut4: decon -54,31,-54,31
+  liftOut5: decon -54,33,-54,33
+  liftOut6: decon -54,6,-54,6
+  liftOut7: decon -54,8,-54,8
+  liftOut8: decon -54,10,-54,10
+  liftOut9: decon -49,-26,-49,-26
+  liftOut10: decon -47,-26,-47,-26
+  liftOut11: decon -45,-26,-45,-26
+  when built liftOut0 and built liftOut1 and built liftOut2 and built liftOut3 and built liftOut4 and built liftOut5 and built liftOut6 and built liftOut7 and built liftOut8 and built liftOut9 and built liftOut10 and built liftOut11
+  hotIronLine: paste kw_hotline.fkp @0,0 ghosts strict
+]
+
+# Use the starter cross belt and water main for the first six centrifuges.
+# Precast 600 concrete. The gear press draws from the belt, so the swarm
+# brings only stacks of ore, brick, steel and red circuits.
+[
+  when research concrete and done redSpur
+  castShop: paste kw_die.fkp @0,0 ghosts strict
+  wire @-19,-35 small-electric-pole @-20,-38 small-electric-pole copper
+  when built castShop
+  carry iron-ore 50 in @-11,-40 --slot 0
+  carry stone-brick 100 in @-11,-40 --slot 1
+  when finished @-11,-40 >= 20
+  carry iron-ore 10 in @-11,-40 --slot 0
+  carry stone-brick 100 in @-11,-40 --slot 1
+  when finished @-11,-40 >= 40
+  carry stone-brick 100 in @-11,-40 --slot 1
+]
+[
+  when built castShop and research uranium-processing and made centrifuge < 6
+  separatorTools: recipe @-17,-40 assembling-machine-2 centrifuge
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 1 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 2 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 3 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 4 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 5 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+]
 )
 ]
 end 240m

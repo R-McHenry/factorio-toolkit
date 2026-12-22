@@ -23,9 +23,15 @@ DEFAULT=('armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_nor
 
 @lru_cache(None)
 def source(stem):
-    design=elaborate('kw_'+stem+'.fk')
-    layout=standing_layout(design)
-    table=asks(design)
+    if stem=='die':
+        # The temporary blank press and its later recipe occupy the same site.
+        # Judge the routed design including the borrowed iron belt.
+        from kw_die import routed
+        design,table,layout=routed()
+    else:
+        design=elaborate('kw_'+stem+'.fk')
+        layout=standing_layout(design)
+        table=asks(design)
     full=judge(design,layout,table)
     assert design.nets and full.verdict.complete,(stem,full.verdict)
     target={(*layout.xy(e),e.name):k for k,e in layout.entities.items()}

@@ -1,0 +1,16 @@
+# Existing stamps before the crossing upgrade. The full line is judged
+# again with the four routed crossings installed in the same footprint.
+module PlateLine box (-59,-35) (-6,54) {
+  west = Literal<file="kw_steamfeed_iron.ent"> @(0,0)
+  spur = Literal<file="kw_redstock_iron.ent"> @(-33,-26)
+  port westA: in iron-plate @cells (-59,50)
+  port westB: in iron-plate @cells (-57,50)
+  port westC: in iron-plate @cells (-55,50)
+  port westD: in iron-plate @cells (-53,50)
+  port steam: out iron-plate @cells (-42,-26)
+  port pipes: out iron-plate @cells (-34,-26)
+  port circuits: out iron-plate @cells (-6,-31)
+  port gears: out iron-plate @cells (-22,-35)
+  net iron: westA rate=0.625/s, westB rate=0.625/s, westC rate=0.625/s, westD rate=0.625/s -> steam rate=0.15/s, pipes rate=0.15/s, circuits rate=1/s, gears rate=1.2/s
+}
+line = PlateLine @(0,0)

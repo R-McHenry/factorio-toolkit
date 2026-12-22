@@ -1,0 +1,17 @@
+fkp 3 kw_hotline
+inst boards module origin -54,10 rot 3 box 0,0,4,0
+inst mill module origin -54,41 rot 3 box 0,0,4,0
+inst steam module origin -49,-26 rot 0 box 0,0,4,0
+inst works module origin -54,33 rot 3 box 0,0,4,0
+net boards/plates
+net mill/plates
+net steam/plates
+net works/plates
+e ~boards/plates/u0 underground-belt -54,10 net=boards/plates ug=in
+e ~boards/plates/u1 underground-belt -54,6 net=boards/plates ug=out
+e ~mill/plates/u0 underground-belt -54,41 net=mill/plates ug=in
+e ~mill/plates/u1 underground-belt -54,37 net=mill/plates ug=out
+e ~steam/plates/u0 underground-belt -49,-26 E net=steam/plates ug=in
+e ~steam/plates/u1 underground-belt -45,-26 E net=steam/plates ug=out
+e ~works/plates/u0 underground-belt -54,33 net=works/plates ug=in
+e ~works/plates/u1 underground-belt -54,29 net=works/plates ug=out
