@@ -739,7 +739,9 @@ commands on the live game (K17).
   end is a cell and the entity on it (`wire @X,Y NAME @X,Y NAME red`), with its connector
   after a dot where it has several (`decider-combinator.out`). A word that is no area
   (`X0,Y0,X1,Y1`) where the action takes one is refused the same way, and so is a word after
-  the area of a `remove` or a `decon`: they take all that stands there.
+  the area of a `remove` or a `decon`: they take all that stands there. The cell of a layout
+  comes right after its file (`paste FILE @X,Y ghosts`, `remove --dropped FILE @X,Y`); a cell
+  written without its `@` or later in the line, or a word the action does not know, is refused.
 - **K30.** Where an action takes a direction it reads `N`, `E`, `S`, `W` as a layout writes
   them, as well as `0`, `4`, `8`, `12`; any other word there is refused as K29 has it.
 - **K31.** An action that names an entity, item, recipe or technology the game does not have is

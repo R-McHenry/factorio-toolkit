@@ -75,6 +75,8 @@ USAGE = {
 _CELLS = {"paste": (1,), "turn": (0,), "recipe": (0,), "request": (0,), "upgrade": (0,),
           "wire": (0, 2), "cut": (0, 2), "carry": (3,)}
 _FORCE_WORDS = ("force", "--force")
+#: the words a layout's paste takes after its cell
+_PASTE_WORDS = ("ghosts", "strict") + _FORCE_WORDS
 
 #: ``place`` is no action word: what is wrong, and the form to write (X12)
 PLACE_REFUSED = ("place is done in a design; in the game an entity is pasted",
@@ -217,12 +219,13 @@ def misfit(word: str, args) -> tuple | None:
         n = len(own)
         return (f"{word} takes {least} word{'s' if least != 1 else ''} at least, got {n}",
                 usage)
-    if word == "paste" and not entity:
-        return None
+    if dropped or (word == "paste" and not entity):
+        why = _no_place(word, own[2:] if dropped else own[1:], dropped)
+        return (why, usage) if why else None
     for k in _CELLS.get(word, ()):
         if not _CELL.fullmatch(own[k]):
             return (f"{word}: a cell is written @X,Y, got {own[k]!r}", usage)
-    if word in _AREAS and not dropped:
+    if word in _AREAS:
         k = _AREAS[word]
         if word == "compare" and own[k:] and own[k].startswith("@"):
             if not _CELL.fullmatch(own[k]):
@@ -242,6 +245,28 @@ def misfit(word: str, args) -> tuple | None:
         except ValueError as exc:
             return (f"{word}: {exc}", usage)
     return None
+
+
+def _no_place(word: str, rest, dropped: bool) -> str | None:
+    """What is wrong with the words after an action's layout file, or None: its cell comes
+    first, as ``@X,Y``, then the words the action knows. Any other word would be passed over: a
+    cell with no ``@`` would put the layout at 0,0."""
+    rest = list(rest)
+    if rest and _CELL.fullmatch(rest[0]):
+        rest.pop(0)
+    if dropped:
+        if rest[:1] == ["--of"] and len(rest) > 1:
+            rest = rest[2:]
+    else:
+        rest = [w for w in rest if w not in _PASTE_WORDS]
+    if not rest:
+        return None
+    got = rest[0]
+    if _CELL.fullmatch(got):
+        return f"{word}: the cell comes right after the file, got {got!r} later"
+    if got.startswith("@") or "," in got:
+        return f"{word}: a cell is written @X,Y, got {got!r}"
+    return f"{word}: {got!r} after the file has no meaning"
 
 
 def _no_area(text: str) -> str | None:

@@ -52,6 +52,24 @@ class FewWordsTest(unittest.TestCase):
         e = refused(self, "paste iron-chest 3,4")
         self.assertIn("a cell is written @X,Y, got '3,4'", str(e))
 
+    def test_K29_a_layout_goes_to_no_cell_the_line_did_not_say(self):
+        """K29: `paste FILE 3,4` is not pasted at 0,0, nor is a cell written late or a word the
+        paste does not know passed over; `--dropped FILE` reads its cell the same way."""
+        e = refused(self, "save a\npaste a.fkp -40,60 ghosts")
+        self.assertEqual(e.line, 2)
+        self.assertIn("a cell is written @X,Y, got '-40,60'", str(e))
+        self.assertIn("paste FILE [@X,Y]", e.advice)
+        for line, why in (("paste a.fkp @3", "a cell is written @X,Y, got '@3'"),
+                          ("paste a.fkp ghosts @3,4", "the cell comes right after the file"),
+                          ("paste a.fkp @3,4 ghost", "'ghost' after the file has no meaning"),
+                          ("remove --dropped a.fkp 3,4", "a cell is written @X,Y, got '3,4'"),
+                          ("decon --dropped a.fkp --of b @3,4", "right after the file")):
+            self.assertIn(why, str(refused(self, line)), line)
+        for line in ("paste a.fkp", "paste a.fkp ghosts", "paste a.fkp @-3,4 ghosts force strict",
+                     "paste a.fkp @3,4 --force on lab", "remove --dropped a.fkp",
+                     "decon --dropped a.fkp @3,4 --of b on lab", "remove --dropped a.fkp --of b"):
+            P.parse(line)
+
     def test_K29_a_word_that_is_no_area_where_the_action_takes_one(self):
         """K29: `decon @X,Y NAME` is refused when the plan is read, not when the play gets there."""
         e = refused(self, "save a\n[\nat 10s\ndecon @-2,34 fast-inserter\n]\n")

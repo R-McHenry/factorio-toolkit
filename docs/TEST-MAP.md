@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 191 |
-| Tests | 2128 |
+| Tests | 2129 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
 | Promises in SPEC.md | 290 |
@@ -34,7 +34,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 201 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 37 | 37 | 0 | 343 |
+| 15. The planner and its plans | 37 | 37 | 0 | 344 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 42 | 41 | 1 | 291 |
 | 18. Working with a game | 22 | 22 | 0 | 250 |
@@ -270,7 +270,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K3 | 31 | test_planner_conditions.py (8), test_planner_plan.py (8), test_planner_play.py (15) |
 | K4 | 4 | test_planner_plan.py (1), test_planner_play.py (3) |
 | K5 | 7 | test_planner_plan.py (4), test_planner_record.py (2), test_planner_upgrade.py (1) |
-| K29 | 7 | test_runner_pass_plan.py (7) |
+| K29 | 8 | test_runner_pass_plan.py (8) |
 | K30 | 3 | test_runner_pass_plan.py (3) |
 | K31 | 4 | test_runner_pass_plan.py (4) |
 | K6 | 13 | test_game_live.py (1), test_planner_plan.py (1), test_planner_play.py (10), test_planner_record.py (1) |
@@ -626,7 +626,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_wide_balancer.py | 5 | 0 | N2 N3 | N2 N3 |
 | test_router_width_tier.py | 1 | 0 | N2 P2 | N2 P2 |
 | test_runner_pass_help.py | 13 | 0 | B23 B24 B25 X2 | B23 B24 B25 |
-| test_runner_pass_plan.py | 16 | 0 | B6 K17 K29 K30 K31 M35 X2 X12 X13 | K17 K29 K30 K31 |
+| test_runner_pass_plan.py | 17 | 0 | B6 K17 K29 K30 K31 M35 X2 X12 X13 | K17 K29 K30 K31 |
 | test_runner_pass_standing.py | 2 | 0 | Q3 X1 | Q3 X1 |
 | test_runner_pass_table.py | 18 | 0 | K7 K9 K19 K21 K22 K27 K28 X16 | K7 K27 K28 |
 | test_runner_pass_views.py | 11 | 0 | B18 K21 X1 X2 | X1 X2 |

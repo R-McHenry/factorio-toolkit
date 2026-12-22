@@ -5447,4 +5447,9 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   one's start, it was gone, and `fk sim start` brings it back.
 - K29: area words are checked as the plan is read. A name after the area of a `remove` or a
   `decon` was passed over and the whole area taken; it is refused. No plan in the repo has one.
+- K29: `paste FILE 3,4`, with no `@`, passed the check and pasted at 0,0; so did a cell after
+  `ghosts`, and `remove --dropped FILE 3,4` read the layout at 0,0. An unknown word (`ghost`)
+  was passed over. All are refused. The repo's 11,673 layout pastes write the cell first, with
+  only `ghosts` and `strict` after it. The command `fk paste FILE X,Y` still takes the cell
+  either way.
 - The version stays 0.4.0: no compile result changes, and a new one drops saved steps (U1).
