@@ -1,0 +1,139 @@
+fkp 3 gleba_jelly
+inst f module origin -10,-240 rot 0 box -3,-1,1,1
+inst f/l literal origin -10,-240 rot 0
+inst f/s module origin -13,-239 rot 0 box 0,0,0,0
+inst f/s/m literal origin -13,-239 rot 0
+inst p1 module origin -24,-262 rot 0 box -2,-2,1,1
+inst p1/p literal origin -24,-262 rot 0
+net a
+cover power
+cover stands
+w 0 copper +power/b-27_-264 +power/b-47_-287
+w 0 copper +power/b-27_-264 +power/p6
+w 0 copper +power/b-47_-287 +power/b-55_-304
+w 0 copper +power/b-47_-287 +power/p7
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p7 +stands/p-60_-277
+w 0 copper +stands/p-60_-277 +stands/p-64_-284
+w 0 copper +stands/p-64_-284 +stands/p-71_-282
+w 0 copper +stands/p-71_-282 +stands/p-72_-274
+w 0 copper +stands/p-71_-282 +stands/p-75_-287
+w 0 copper +stands/p-71_-282 +stands/p-79_-279
+w 0 copper +stands/p-79_-279 +stands/p-87_-283
+w 0 copper +stands/p-87_-283 +stands/p-89_-276
+e +power/b-27_-264 big-electric-pole -27,-264
+e +power/b-47_-287 big-electric-pole -47,-287
+e +power/b-55_-304 big-electric-pole -55,-304
+e +power/p0 medium-electric-pole -12,-241 power=0
+e +power/p1 medium-electric-pole -17,-241 power=0
+e +power/p2 medium-electric-pole -25,-241 power=0
+e +power/p3 medium-electric-pole -33,-237 power=0
+e +power/p4 medium-electric-pole -37,-245 power=0
+e +power/p5 medium-electric-pole -37,-254 power=0
+e +power/p6 medium-electric-pole -36,-262 power=0
+e +power/p7 medium-electric-pole -55,-284 power=0
+e +stands/p-60_-277 medium-electric-pole -60,-277
+e +stands/p-64_-284 medium-electric-pole -64,-284
+e +stands/p-71_-282 medium-electric-pole -71,-282
+e +stands/p-72_-274 medium-electric-pole -72,-274
+e +stands/p-75_-287 medium-electric-pole -75,-287
+e +stands/p-79_-279 medium-electric-pole -79,-279
+e +stands/p-87_-283 medium-electric-pole -87,-283
+e +stands/p-89_-276 medium-electric-pole -89,-276
+e f/l/b fast-transport-belt -13,-240 W
+e f/l/give inserter -12,-239 W
+e f/l/t agricultural-tower -10,-240
+e f/l/take fast-inserter -12,-240 E
+e f/s/m/m requester-chest -13,-239 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}]}'
+e p1/p/m roboport -24,-262
+e ~a/b0 transport-belt -26,-240 net=a
+e ~a/b1 transport-belt -26,-241 net=a
+e ~a/b2 transport-belt -26,-242 net=a
+e ~a/b3 transport-belt -26,-243 net=a
+e ~a/b4 transport-belt -26,-244 net=a
+e ~a/b5 transport-belt -26,-245 net=a
+e ~a/b6 transport-belt -26,-246 net=a
+e ~a/b7 transport-belt -26,-247 net=a
+e ~a/b8 transport-belt -26,-248 net=a
+e ~a/b9 transport-belt -26,-249 net=a
+e ~a/b10 transport-belt -26,-250 net=a
+e ~a/b11 transport-belt -26,-251 net=a
+e ~a/b12 transport-belt -26,-252 net=a
+e ~a/b13 transport-belt -26,-253 net=a
+e ~a/b14 transport-belt -26,-260 W net=a
+e ~a/b15 transport-belt -27,-260 W net=a
+e ~a/b16 transport-belt -28,-260 W net=a
+e ~a/b17 transport-belt -29,-260 W net=a
+e ~a/b18 transport-belt -30,-260 W net=a
+e ~a/b19 transport-belt -31,-260 W net=a
+e ~a/b20 transport-belt -32,-260 W net=a
+e ~a/b21 transport-belt -33,-260 W net=a
+e ~a/b22 transport-belt -34,-260 W net=a
+e ~a/b23 transport-belt -35,-260 W net=a
+e ~a/b24 transport-belt -36,-260 W net=a
+e ~a/b25 transport-belt -37,-260 W net=a
+e ~a/b26 transport-belt -38,-260 W net=a
+e ~a/b27 transport-belt -39,-260 W net=a
+e ~a/b28 transport-belt -40,-260 W net=a
+e ~a/b29 transport-belt -41,-260 W net=a
+e ~a/b30 transport-belt -42,-260 net=a
+e ~a/b31 transport-belt -42,-261 net=a
+e ~a/b32 transport-belt -42,-262 net=a
+e ~a/b33 transport-belt -42,-263 net=a
+e ~a/b34 transport-belt -42,-264 net=a
+e ~a/b35 transport-belt -42,-265 net=a
+e ~a/b36 transport-belt -42,-266 net=a
+e ~a/b37 transport-belt -42,-267 W net=a
+e ~a/b38 transport-belt -43,-267 W net=a
+e ~a/b39 transport-belt -44,-267 W net=a
+e ~a/b40 transport-belt -45,-267 W net=a
+e ~a/b41 transport-belt -46,-267 net=a
+e ~a/b42 transport-belt -46,-268 net=a
+e ~a/b43 transport-belt -46,-269 net=a
+e ~a/b44 transport-belt -46,-270 net=a
+e ~a/b45 transport-belt -46,-271 net=a
+e ~a/b46 transport-belt -46,-272 net=a
+e ~a/b47 transport-belt -46,-273 net=a
+e ~a/b48 transport-belt -46,-274 net=a
+e ~a/b49 transport-belt -46,-275 net=a
+e ~a/b50 transport-belt -46,-276 net=a
+e ~a/b51 transport-belt -46,-277 net=a
+e ~a/b52 transport-belt -46,-278 net=a
+e ~a/b53 transport-belt -46,-285 net=a
+e ~a/b54 transport-belt -46,-286 net=a
+e ~a/b55 transport-belt -46,-287 net=a
+e ~a/b56 transport-belt -46,-288 net=a
+e ~a/b57 transport-belt -46,-289 W net=a
+e ~a/b58 transport-belt -47,-289 W net=a
+e ~a/b59 transport-belt -48,-289 W net=a
+e ~a/b60 transport-belt -49,-289 W net=a
+e ~a/b61 transport-belt -50,-289 W net=a
+e ~a/b62 transport-belt -51,-289 W net=a
+e ~a/b63 transport-belt -52,-289 W net=a
+e ~a/b64 transport-belt -53,-289 W net=a
+e ~a/b65 transport-belt -54,-289 W net=a
+e ~a/b66 transport-belt -55,-289 net=a
+e ~a/b67 transport-belt -55,-290 net=a
+e ~a/b68 transport-belt -55,-291 net=a
+e ~a/b69 transport-belt -55,-292 net=a
+e ~a/b70 transport-belt -55,-293 net=a
+e ~a/b71 transport-belt -55,-294 net=a
+e ~a/b72 transport-belt -55,-295 net=a
+e ~a/b73 transport-belt -55,-296 net=a
+e ~a/b74 transport-belt -55,-297 net=a
+e ~a/b75 transport-belt -55,-298 net=a
+e ~a/b76 transport-belt -55,-299 net=a
+e ~a/b77 transport-belt -55,-300 W net=a
+e ~a/u0 underground-belt -14,-240 W net=a ug=in
+e ~a/u1 underground-belt -19,-240 W net=a ug=out
+e ~a/u2 underground-belt -20,-240 W net=a ug=in
+e ~a/u3 underground-belt -25,-240 W net=a ug=out
+e ~a/u4 underground-belt -26,-254 net=a ug=in
+e ~a/u5 underground-belt -26,-259 net=a ug=out
+e ~a/u6 underground-belt -46,-279 net=a ug=in
+e ~a/u7 underground-belt -46,-284 net=a ug=out

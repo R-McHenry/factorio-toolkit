@@ -162,9 +162,9 @@ e =stock/p4 medium-electric-pole -8,39
 e =stock/p5 medium-electric-pole 10,22
 e arms/l/d decider-combinator 10,2 decider_conditions='{"conditions":[{"comparator":">","first_signal":{"name":"signal-each","type":"virtual"},"first_signal_networks":{"green":false,"red":true},"second_signal":{"name":"signal-each","type":"virtual"},"second_signal_networks":{"green":true,"red":false}}],"outputs":[{"copy_count_from_input":false,"signal":{"name":"signal-each","type":"virtual"}}]}'
 e arms/l/k constant-combinator 9,2 sections='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"firearm-magazine","quality":"normal","type":"item"},{"comparator":"=","count":140,"index":2,"name":"rocket","quality":"normal","type":"item"},{"comparator":"=","count":14,"index":3,"name":"railgun-ammo","quality":"normal","type":"item"}],"index":1}]}'
-e coal/l/1 crusher 0,-7 recipe=carbonic-asteroid-crushing
 e coal/l/3 inserter 0,-5
 e coal/l/in inserter -1,-5 S circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e coal/l/m crusher 0,-7 recipe=carbonic-asteroid-crushing
 e enough/p/m pump 1,46 W circuit_condition='{"comparator":">","constant":150,"first_signal":{"name":"firearm-magazine","type":"item"}}' circuit_enabled=true
 e fuel2/m/m chemical-plant 8,13 recipe=thruster-fuel
 e fuel/m/m chemical-plant 8,31 recipe=thruster-fuel
@@ -410,10 +410,10 @@ e hull/l/245 gun-turret -14,41 ignore-unprioritised=true priority-list='["medium
 e hull/l/246 inserter -13,41 E
 e hull/l/247 gun-turret 14,41 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 e hull/l/248 inserter 12,41 W
-e hull/l/249 gun-turret -14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/250 inserter -13,51 E
-e hull/l/251 gun-turret 14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/252 inserter 12,51 W
+e hull/l/249 gun-turret -14,48 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/250 inserter -13,48 E
+e hull/l/251 gun-turret 14,48 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/252 inserter 12,48 W
 e hull/l/253 electric-furnace 14,4
 e hull/l/254 electric-furnace 14,12
 e hull/l/255 inserter 12,4 W
@@ -591,12 +591,12 @@ e hull/l/rocketm assembling-machine-3 -7,-3 recipe=rocket items='[{"id":{"name":
 e hull/l/src1 bulk-inserter 4,-1 W circuit_set_filters=true use_filters=true
 e hull/l/src2 bulk-inserter 4,0 W circuit_set_filters=true use_filters=true
 e hull/l/way transport-belt 0,7 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e ice/l/1 crusher 3,-7 recipe=oxide-asteroid-crushing
 e ice/l/3 inserter 3,-5
 e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
-e metal/l/1 crusher -3,-7 recipe=metallic-asteroid-crushing
+e ice/l/m crusher 3,-7 recipe=oxide-asteroid-crushing
 e metal/l/3 inserter -3,-5
 e metal/l/in inserter -4,-5 S circuit_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e metal/l/m crusher -3,-7 recipe=metallic-asteroid-crushing
 e oxid2/m/m chemical-plant -9,13 recipe=thruster-oxidizer
 e oxid/m/m chemical-plant -9,31 recipe=thruster-oxidizer
 e r/m/m nuclear-reactor 0,31 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'

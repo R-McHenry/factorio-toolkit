@@ -9,6 +9,7 @@ module Crush<chunk, recipe, product, short> box (-1, -8) (0, -5) {
   set in: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}]
   set in: circuit_enabled = true
   set in: circuit_condition = {first_signal: {type: item, name: $product}, comparator: "<", constant: $short}
+  port feed: in $chunk @cells box (-1, -8) (0, -6)
   port stock: wire in.circuit
 }
 # A maker on the hub's south side: it takes what its recipe asks while the product is short.

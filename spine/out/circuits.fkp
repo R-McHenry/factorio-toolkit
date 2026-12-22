@@ -247,50 +247,28 @@ e row/0/g1/m/m assembling-machine-1 86,123 recipe=electronic-circuit
 e row/0/g2/m/m assembling-machine-1 90,123 recipe=electronic-circuit
 e row/0/g3/m/m assembling-machine-1 86,130 recipe=electronic-circuit
 e row/0/g4/m/m assembling-machine-1 90,130 recipe=electronic-circuit
-e row/1/a1/m/m assembling-machine-1 76,119 recipe=copper-cable
 e row/1/a2/m/m assembling-machine-1 79,119 recipe=copper-cable
 e row/1/a3/m/m assembling-machine-1 82,119 recipe=copper-cable
-e row/1/a4/m/m assembling-machine-1 76,134 recipe=copper-cable
 e row/1/a5/m/m assembling-machine-1 79,134 recipe=copper-cable
 e row/1/a6/m/m assembling-machine-1 82,134 recipe=copper-cable
-e row/1/b/1 inserter 76,117
 e row/1/b/2 inserter 79,117
 e row/1/b/3 inserter 82,117
-e row/1/b/4 inserter 76,121
-e row/1/b/5 inserter 77,121
 e row/1/b/6 inserter 78,121
 e row/1/b/7 inserter 80,121
 e row/1/b/8 inserter 81,121
 e row/1/b/9 inserter 82,121
-e row/1/b/10 inserter 76,125 S
 e row/1/b/11 inserter 80,125 S
 e row/1/b/12 long-handed-inserter 78,125
 e row/1/b/13 long-handed-inserter 82,125
-e row/1/b/14 long-handed-inserter 76,128
 e row/1/b/15 long-handed-inserter 80,128
 e row/1/b/16 inserter 78,128 S
 e row/1/b/17 inserter 82,128 S
-e row/1/b/18 inserter 76,132 S
-e row/1/b/19 inserter 77,132 S
 e row/1/b/20 inserter 78,132 S
 e row/1/b/21 inserter 80,132 S
 e row/1/b/22 inserter 81,132 S
 e row/1/b/23 inserter 82,132 S
-e row/1/b/24 inserter 76,136 S
 e row/1/b/25 inserter 79,136 S
 e row/1/b/26 inserter 82,136 S
-e row/1/b/27 transport-belt 75,116 W
-e row/1/b/28 transport-belt 75,126 W
-e row/1/b/29 transport-belt 75,127 E
-e row/1/b/30 transport-belt 75,137 W
-e row/1/b/31 transport-belt 76,116 W
-e row/1/b/32 transport-belt 76,126 W
-e row/1/b/33 transport-belt 76,127 E
-e row/1/b/34 transport-belt 76,137 W
-e row/1/b/35 transport-belt 77,116 W
-e row/1/b/36 transport-belt 77,126 W
-e row/1/b/37 transport-belt 77,127 E
-e row/1/b/38 transport-belt 77,137 W
 e row/1/b/39 transport-belt 78,116 W
 e row/1/b/40 transport-belt 78,126 W
 e row/1/b/41 transport-belt 78,127 E
@@ -315,7 +293,5 @@ e row/1/b/59 transport-belt 83,116 W
 e row/1/b/60 transport-belt 83,126 W
 e row/1/b/61 transport-belt 83,127 E
 e row/1/b/62 transport-belt 83,137 W
-e row/1/g1/m/m assembling-machine-1 77,123 recipe=electronic-circuit
 e row/1/g2/m/m assembling-machine-1 81,123 recipe=electronic-circuit
-e row/1/g3/m/m assembling-machine-1 77,130 recipe=electronic-circuit
 e row/1/g4/m/m assembling-machine-1 81,130 recipe=electronic-circuit

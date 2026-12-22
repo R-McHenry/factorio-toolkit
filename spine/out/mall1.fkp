@@ -466,32 +466,36 @@ e shelfn/l/38 transport-belt 84,141 E
 e shelfn/l/39 transport-belt 85,141 E
 e shelfn/l/40 transport-belt 86,141 E
 e storen/m/m passive-provider-chest 88,141
-e ~circuit/b1 transport-belt 91,151 W net=circuit
-e ~circuit/b2 transport-belt 90,151 S net=circuit
-e ~circuit/b3 transport-belt 90,152 W net=circuit
-e ~circuit/b4 transport-belt 89,152 W net=circuit
-e ~circuit/b5 transport-belt 91,152 S net=circuit
-e ~circuit/b6 transport-belt 91,153 W net=circuit
-e ~circuit/b7 transport-belt 90,153 W net=circuit
-e ~circuit/b8 transport-belt 89,153 W net=circuit
-e ~circuit/s0 splitter 92,151 W net=circuit
-e ~copper/b1 transport-belt 92,161 W net=copper
-e ~copper/b2 transport-belt 91,161 W net=copper
-e ~copper/b3 transport-belt 90,161 W net=copper
-e ~copper/b4 transport-belt 89,161 net=copper
-e ~copper/b5 transport-belt 89,160 net=copper
-e ~copper/b6 transport-belt 89,159 net=copper
-e ~copper/b7 transport-belt 89,158 net=copper
-e ~copper/b8 transport-belt 89,157 W net=copper
-e ~copper/b9 transport-belt 88,157 W net=copper
-e ~copper/b10 transport-belt 87,157 W net=copper
-e ~copper/b11 transport-belt 86,157 W net=copper
-e ~copper/b12 transport-belt 85,157 W net=copper
-e ~copper/b13 transport-belt 84,157 net=copper
-e ~copper/b14 transport-belt 84,156 net=copper
-e ~iron/b1 transport-belt 92,150 W net=iron
-e ~iron/b2 transport-belt 91,150 W net=iron
-e ~iron/b3 transport-belt 90,150 W net=iron
-e ~iron/b4 transport-belt 89,150 S net=iron
-e ~iron/b5 transport-belt 89,151 W net=iron
-e ~iron/b6 transport-belt 88,151 net=iron
+e ~circuit/b0 transport-belt 92,151 W net=circuit
+e ~circuit/b1 transport-belt 90,151 W net=circuit
+e ~circuit/b2 transport-belt 89,151 S net=circuit
+e ~circuit/b3 transport-belt 89,152 W net=circuit
+e ~circuit/b4 transport-belt 90,152 S net=circuit
+e ~circuit/b5 transport-belt 90,153 W net=circuit
+e ~circuit/b6 transport-belt 89,153 W net=circuit
+e ~circuit/s0 splitter 91,151 W net=circuit
+e ~copper/b0 transport-belt 92,161 W net=copper
+e ~copper/b1 transport-belt 91,161 W net=copper
+e ~copper/b2 transport-belt 90,161 W net=copper
+e ~copper/b3 transport-belt 89,161 net=copper
+e ~copper/b4 transport-belt 89,160 net=copper
+e ~copper/b5 transport-belt 89,159 net=copper
+e ~copper/b6 transport-belt 89,158 net=copper
+e ~copper/b7 transport-belt 89,157 W net=copper
+e ~copper/b8 transport-belt 88,157 W net=copper
+e ~copper/b9 transport-belt 87,157 W net=copper
+e ~copper/b10 transport-belt 86,157 W net=copper
+e ~copper/b11 transport-belt 85,157 W net=copper
+e ~copper/b12 transport-belt 84,157 net=copper
+e ~copper/b13 transport-belt 84,156 net=copper
+e ~iron/b0 transport-belt 92,150 W net=iron
+e ~iron/b1 transport-belt 91,150 W net=iron
+e ~iron/b2 transport-belt 90,150 net=iron
+e ~iron/b3 transport-belt 90,149 W net=iron
+e ~iron/b4 transport-belt 89,149 S net=iron
+e ~iron/b5 transport-belt 89,155 W net=iron
+e ~iron/b6 transport-belt 88,155 net=iron
+e ~iron/u0 underground-belt 89,150 S net=iron ug=in
+e ~iron/u1 underground-belt 89,154 S net=iron ug=out
+e ~iron/u2 underground-belt 88,154 net=iron ug=in
+e ~iron/u3 underground-belt 88,151 net=iron ug=out

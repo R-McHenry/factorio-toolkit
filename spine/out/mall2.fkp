@@ -543,63 +543,65 @@ e st/b/b transport-belt 86,269 W
 e st/l/h fast-inserter 85,269 E circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e storen/m/m passive-provider-chest 86,261
 e stores/m/m passive-provider-chest 86,279
-e ~br/b1 transport-belt 92,271 W net=br
-e ~br/b2 transport-belt 91,271 S net=br
-e ~br/b3 transport-belt 91,272 W net=br
-e ~br/b4 transport-belt 90,272 W net=br
-e ~br/b5 transport-belt 89,272 W net=br
-e ~br/b6 transport-belt 88,272 W net=br
-e ~br/b7 transport-belt 87,272 W net=br
-e ~cu/b1 transport-belt 92,273 W net=cu
-e ~cu/b2 transport-belt 91,273 W net=cu
-e ~cu/b3 transport-belt 90,273 W net=cu
-e ~cu/b4 transport-belt 89,273 W net=cu
-e ~cu/b5 transport-belt 88,273 W net=cu
-e ~cu/b6 transport-belt 87,273 W net=cu
-e ~fe/b1 transport-belt 93,263 W net=fe
-e ~fe/b2 transport-belt 92,263 S net=fe
-e ~fe/b3 transport-belt 92,268 W net=fe
-e ~fe/u0 underground-belt 92,264 S net=fe ug=in
-e ~fe/u1 underground-belt 92,267 S net=fe ug=out
-e ~fe/u2 underground-belt 91,268 W net=fe ug=in
+e ~br/b0 transport-belt 92,271 W net=br
+e ~br/b1 transport-belt 91,271 S net=br
+e ~br/b2 transport-belt 91,272 W net=br
+e ~br/b3 transport-belt 90,272 W net=br
+e ~br/b4 transport-belt 89,272 W net=br
+e ~br/b5 transport-belt 88,272 W net=br
+e ~br/b6 transport-belt 87,272 W net=br
+e ~cu/b0 transport-belt 92,273 W net=cu
+e ~cu/b1 transport-belt 91,273 W net=cu
+e ~cu/b2 transport-belt 90,273 W net=cu
+e ~cu/b3 transport-belt 89,273 W net=cu
+e ~cu/b4 transport-belt 88,273 W net=cu
+e ~cu/b5 transport-belt 87,273 W net=cu
+e ~fe/b0 transport-belt 92,264 net=fe
+e ~fe/b1 transport-belt 92,263 W net=fe
+e ~fe/b2 transport-belt 91,263 S net=fe
+e ~fe/b3 transport-belt 91,268 W net=fe
+e ~fe/u0 underground-belt 91,264 S net=fe ug=in
+e ~fe/u1 underground-belt 91,267 S net=fe ug=out
+e ~fe/u2 underground-belt 90,268 W net=fe ug=in
 e ~fe/u3 underground-belt 87,268 W net=fe ug=out
-e ~gc/b1 transport-belt 92,262 W net=gc
-e ~gc/b2 transport-belt 91,262 W net=gc
-e ~gc/b3 transport-belt 90,262 W net=gc
-e ~gc/b4 transport-belt 89,262 W net=gc
-e ~gc/b5 transport-belt 88,262 W net=gc
-e ~gc/b6 transport-belt 87,262 S net=gc
-e ~gc/b7 transport-belt 87,263 S net=gc
-e ~gc/b8 transport-belt 87,264 S net=gc
-e ~gc/b9 transport-belt 87,265 S net=gc
-e ~gc/b10 transport-belt 87,266 S net=gc
-e ~gc/b11 transport-belt 87,267 W net=gc
-e ~pu/b1 transport-belt 93,268 S net=pu
-e ~pu/b2 transport-belt 93,269 S net=pu
-e ~pu/b3 transport-belt 93,270 W net=pu
-e ~pu/b4 transport-belt 92,270 W net=pu
-e ~pu/b5 transport-belt 91,270 W net=pu
-e ~pu/b6 transport-belt 90,270 S net=pu
-e ~pu/b7 transport-belt 90,271 W net=pu
-e ~pu/b8 transport-belt 89,271 W net=pu
-e ~pu/b9 transport-belt 88,271 W net=pu
-e ~pu/b10 transport-belt 87,271 W net=pu
-e ~rc/b1 transport-belt 92,266 W net=rc
-e ~rc/b2 transport-belt 91,266 W net=rc
-e ~rc/b3 transport-belt 90,266 W net=rc
-e ~rc/b4 transport-belt 89,266 W net=rc
-e ~rc/b5 transport-belt 88,266 S net=rc
-e ~rc/b6 transport-belt 88,267 S net=rc
-e ~rc/b7 transport-belt 88,268 S net=rc
-e ~rc/b8 transport-belt 88,269 S net=rc
-e ~rc/b9 transport-belt 88,270 W net=rc
-e ~rc/b10 transport-belt 87,270 W net=rc
-e ~st/b1 transport-belt 92,265 W net=st
-e ~st/b2 transport-belt 91,265 net=st
-e ~st/b3 transport-belt 91,264 W net=st
-e ~st/b4 transport-belt 90,264 S net=st
-e ~st/b5 transport-belt 90,269 W net=st
-e ~st/u0 underground-belt 90,265 S net=st ug=in
-e ~st/u1 underground-belt 90,268 S net=st ug=out
-e ~st/u2 underground-belt 89,269 W net=st ug=in
-e ~st/u3 underground-belt 87,269 W net=st ug=out
+e ~gc/b0 transport-belt 92,262 W net=gc
+e ~gc/b1 transport-belt 91,262 W net=gc
+e ~gc/b2 transport-belt 90,262 W net=gc
+e ~gc/b3 transport-belt 89,262 W net=gc
+e ~gc/b4 transport-belt 88,262 W net=gc
+e ~gc/b5 transport-belt 87,262 S net=gc
+e ~gc/b6 transport-belt 87,263 S net=gc
+e ~gc/b7 transport-belt 87,264 S net=gc
+e ~gc/b8 transport-belt 87,265 S net=gc
+e ~gc/b9 transport-belt 87,266 S net=gc
+e ~gc/b10 transport-belt 87,267 W net=gc
+e ~pu/b0 transport-belt 92,267 S net=pu
+e ~pu/b1 transport-belt 92,268 S net=pu
+e ~pu/b2 transport-belt 92,269 S net=pu
+e ~pu/b3 transport-belt 92,270 W net=pu
+e ~pu/b4 transport-belt 91,270 W net=pu
+e ~pu/b5 transport-belt 90,270 S net=pu
+e ~pu/b6 transport-belt 90,271 W net=pu
+e ~pu/b7 transport-belt 89,271 W net=pu
+e ~pu/b8 transport-belt 88,271 W net=pu
+e ~pu/b9 transport-belt 87,271 W net=pu
+e ~rc/b0 transport-belt 92,266 W net=rc
+e ~rc/b1 transport-belt 91,266 W net=rc
+e ~rc/b2 transport-belt 90,266 W net=rc
+e ~rc/b3 transport-belt 89,266 S net=rc
+e ~rc/b4 transport-belt 89,267 S net=rc
+e ~rc/b5 transport-belt 89,268 S net=rc
+e ~rc/b6 transport-belt 89,269 S net=rc
+e ~rc/b7 transport-belt 89,270 W net=rc
+e ~rc/b8 transport-belt 88,270 W net=rc
+e ~rc/b9 transport-belt 87,270 W net=rc
+e ~st/b0 transport-belt 92,265 W net=st
+e ~st/b1 transport-belt 91,265 W net=st
+e ~st/b2 transport-belt 90,265 W net=st
+e ~st/b3 transport-belt 89,265 W net=st
+e ~st/b4 transport-belt 88,265 S net=st
+e ~st/b5 transport-belt 88,266 S net=st
+e ~st/b6 transport-belt 88,267 S net=st
+e ~st/b7 transport-belt 88,268 S net=st
+e ~st/b8 transport-belt 88,269 W net=st
+e ~st/b9 transport-belt 87,269 W net=st

@@ -95,6 +95,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/stoneworks.fkp @0,0 ghosts
       paste out/spine_b0.fkp @0,0 ghosts
       paste out/spine_b1.fkp @0,0 ghosts
+      paste out/spine_m2.fkp @0,0 ghosts     # steel as far as the mall
       when built east                    # steel's poles bring the moved roboport its power, and it builds the rest
       steel: paste out/steel.fkp @0,0 ghosts
       decon -3,24,-3,24                  # the splitters' chest: the mall makes them now, and wants a tenth chest
@@ -469,9 +470,10 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=martin trip=2
       game --file lua/route.lua name=martin home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
-      line1g: paste out/gleba_line.fkp @0,0 ghosts on gleba
+      jports1g: paste out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
       at +2m
-      # a planet's first techs are the first of each wild thing picked, in this order; the fruit is the first seeds and spoilage
+      # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
+      # first nutrients are made of
       game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250
       at +5s
       when arrived kit-spider
@@ -480,7 +482,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go 12,-212
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba 12,-212 jellystem most=27      # more than the first seeds want: it lies till it is spoilage, and ten of that are one nutrient
+      game --file lua/pick.lua gleba 12,-212 jellystem most=27
       at +2m
       game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312
       at +5s
@@ -490,98 +492,79 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go -90,-300
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba -84,-316 yumako-tree      # the yard took the trees round itself, too early to count for the tech; their fruit serves
+      game --file lua/pick.lua gleba -84,-316 yumako-tree
       at +2m
       game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone
       game --file spider.lua go -76,-284
-      when built line1g
-      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
-      game --file out/cargo_gleba.lua hub=martin trip=3
-      works1g: paste out/gleba.fkp @0,0 ghosts on gleba
-      when built works1g
-      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
-      carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
-      when research biochamber               # the first ten nutrients, out of nuts gone bad: an egg that comes sooner has nowhere to go
-      # all that wakes it up has a clock running: fruit lasts an hour, an egg a quarter of one, a nutrient five minutes. So first a fresh load of
-      # jellynuts, then one round for eggs and yumako, whose trees stand behind the two nests north of the works, then the chambers
-      game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba 28,-208 jellystem most=20
-      at +90s
-      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash jellynut
+      at +2m
+      # the nests between the works and the yumako field, before anything is built there
       game --file lua/launchers.lua rocket 75
       at +4m
       game --file spider.lua go -100,-300 -100,-338
       at +5s
       when arrived kit-spider
+      at +1m
+      game --file spider.lua go -130,-380 -142,-404
+      at +5s
+      when arrived kit-spider
+      at +1m
+      game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284
+      # both fields on their own soil: ports and poles, then ground under the belts, then the belts. The towers pick the wild trees on their plots first,
+      # some eight hundred fruit each, and those give the first seeds
+      yports1g: paste out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
+      when built jports1g and built yports1g
+      game --file out/gleba_jelly_fill.lua
+      game --file out/gleba_yumako_fill.lua
+      at +6m
+      jelly1g: paste out/gleba_jelly.fkp @0,0 ghosts on gleba
+      yumako1g: paste out/gleba_yumako.fkp @0,0 ghosts on gleba
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+      game --file out/cargo_gleba.lua hub=martin trip=3
+      game --file out/gleba_fill.lua
+      at +2m
+      works1g: paste out/gleba.fkp @0,0 ghosts on gleba
+      when built works1g and built jelly1g and built yumako1g
+      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
+      carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
+      when research biochamber               # the first ten nutrients
+      at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
+      # eggs last a quarter of an hour: one nest, straight home, and the chambers
+      game --file lua/launchers.lua rocket 75
+      at +4m
+      game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432
+      at +5s
+      when arrived kit-spider
       at +30s
-      game --file lua/pick.lua gleba -100,-350 item-on-ground
+      game --file spider.lua go 24,-450
+      at +5s
+      when arrived kit-spider
+      at +10s
+      game --file lua/pick.lua gleba 24,-467 item-on-ground
       at +20s
-      game --file spider.lua go -78,-360
+      game --file spider.lua go 24,-432 12,-330 12,-300 -20,-262 -60,-275 -76,-284
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba -72,-372 yumako-tree
-      at +40s
-      game --file spider.lua go -94,-378
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba -96,-390 yumako-tree
-      at +40s
-      game --file spider.lua go -100,-338 -100,-300 -90,-290
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash pentapod-egg yumako jellynut
+      game --file spider.lua trash pentapod-egg
       first1g: paste out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
       when built first1g
       more1g: paste out/gleba_more.fkp @0,0 ghosts on gleba
       when built more1g
-      # the works live. First seeds: chambers for choppers give half as many again, and a load of wild fruit is a field
-      at +10m                                                # (have and made count Nauvis only: here a tech or a time tells)
+      at +10m                                                # chambers for choppers give half as many seeds again
       decon -74,-297,-74,-297 on gleba
       decon -66,-297,-66,-297 on gleba
       at +1m
       chop1g: paste out/gleba_chop.fkp @0,0 ghosts on gleba
       game --file lua/launchers.lua rocket 75
-      when built chop1g
-      game --file spider.lua go -100,-300 -100,-338 -130,-380 -142,-404      # a nest's eggs, and the grove of 17 trees behind it
-      at +5s
-      when arrived kit-spider
-      at +40s
-      game --file lua/pick.lua gleba -149,-420 item-on-ground
-      at +20s
-      game --file spider.lua go -167,-430
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba -167,-433 yumako-tree item-on-ground
-      at +150s
-      game --file spider.lua go -130,-380 -100,-338 -100,-300 -90,-290
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash pentapod-egg yumako
-      when research artificial-soil
-      game --file out/gleba_soil.lua
+      at +4m
+      game --file spider.lua go -126,-276 -120,-214          # the nests west and east of the works, a minute or two for each
       at +2m
-      game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212            # and jellystems, on the other side
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba 28,-208 jellystem most=20
-      at +90s
+      game --file spider.lua go -126,-276 -200,-276 -265,-276
+      at +2m
+      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 40,-170 60,-140
+      at +2m
       game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash jellynut
-      at +2m
-      game --file spider.lua go -126,-276 -120,-214          # then the nests west and east of the works, a minute or two for each
-      at +2m
-      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 12,-300 12,-326
-      at +2m
-      game --file spider.lua go 12,-300 -20,-262 -60,-275 -76,-284
-      when research agricultural-science-pack                # a hundred bioflux; two hours on the fields bear: packs, fibre, more eggs
-      at +2h
+      when research agricultural-science-pack                # twenty-five bioflux
+      at +10m
       cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
       when built cells1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=4

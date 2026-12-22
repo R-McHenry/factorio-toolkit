@@ -1,0 +1,10 @@
+# Gleba: the yumako field, on its own soil (sixteen plots, and wild trees on them that the tower picks first), and its line to the works.
+import Farm from "field.fk"
+import Port from "mall.fk"
+f = Farm<item=yumako, sows=yumako-seed> @(-166, -432)
+p1 = Port @(-182, -425)
+p2 = Port @(-169, -390)
+p3 = Port @(-151, -342)
+p4 = Port @(-111, -294)
+port yumako: out yumako @(-81, -300, e) rate=3/s
+net a: f.out -> yumako

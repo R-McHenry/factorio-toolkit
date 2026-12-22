@@ -1,6 +1,6 @@
 # The rows of an ore field.
 # A row of electric drills: drills both sides of one belt running east, a pole's gap after every second drill.
-import Drill from "machines.fk"
+import Drill, Requester from "machines.fk"
 
 module OreCell<item, belt = transport-belt> box (0, -3) (6, 3) {
   b = Literal<file="ents/orecell.ent", belt=$belt> @(0, 0)
@@ -35,4 +35,11 @@ module DrillPair<item, belt = transport-belt> box (0, -3) (2, 3) {
   port i: in $item @(0, 0, w)
   port o: out $item @(2, 0, e)
   net a: i, n.out, s.out -> o
+}
+
+# A farm tower with its hands on one side (west, where the ground bears nothing): the fruit goes off along a belt, robots bring seeds.
+module Farm<item, sows, belt = fast-transport-belt> box (-3, -1) (1, 1) {
+  l = Literal<file="ents/farm.ent", belt=$belt> @(0, 0)
+  s = Requester<item=$sows, count=10> @(-3, 1)
+  port out: out $item @(-3, 0, w)
 }

@@ -1,0 +1,170 @@
+fkp 3 spine_2
+inst steel0_160 stack origin 119,160 rot 1
+inst steel0_160/0 module origin 119,160 rot 1 box 0,0,0,0
+inst steel0_160/0/b literal origin 119,160 rot 1
+inst steel0_165 stack origin 119,165 rot 1
+inst steel0_165/0 module origin 119,165 rot 1 box 0,0,0,0
+inst steel0_165/0/b literal origin 119,165 rot 1
+inst steel0_165/1 module origin 119,166 rot 1 box 0,0,0,0
+inst steel0_165/1/b literal origin 119,166 rot 1
+inst steel0_165/2 module origin 119,167 rot 1 box 0,0,0,0
+inst steel0_165/2/b literal origin 119,167 rot 1
+inst steel0_165/3 module origin 119,168 rot 1 box 0,0,0,0
+inst steel0_165/3/b literal origin 119,168 rot 1
+inst steel0_165/4 module origin 119,169 rot 1 box 0,0,0,0
+inst steel0_165/4/b literal origin 119,169 rot 1
+inst steel0_165/5 module origin 119,170 rot 1 box 0,0,0,0
+inst steel0_165/5/b literal origin 119,170 rot 1
+inst steel0_165/6 module origin 119,171 rot 1 box 0,0,0,0
+inst steel0_165/6/b literal origin 119,171 rot 1
+inst steel0_165/7 module origin 119,172 rot 1 box 0,0,0,0
+inst steel0_165/7/b literal origin 119,172 rot 1
+inst steel0_165/8 module origin 119,173 rot 1 box 0,0,0,0
+inst steel0_165/8/b literal origin 119,173 rot 1
+inst steel0_165/9 module origin 119,174 rot 1 box 0,0,0,0
+inst steel0_165/9/b literal origin 119,174 rot 1
+inst steel0_165/10 module origin 119,175 rot 1 box 0,0,0,0
+inst steel0_165/10/b literal origin 119,175 rot 1
+inst steel0_165/11 module origin 119,176 rot 1 box 0,0,0,0
+inst steel0_165/11/b literal origin 119,176 rot 1
+inst steel0_165/12 module origin 119,177 rot 1 box 0,0,0,0
+inst steel0_165/12/b literal origin 119,177 rot 1
+inst steel0_165/13 module origin 119,178 rot 1 box 0,0,0,0
+inst steel0_165/13/b literal origin 119,178 rot 1
+inst steel0_165/14 module origin 119,179 rot 1 box 0,0,0,0
+inst steel0_165/14/b literal origin 119,179 rot 1
+inst steel0_165/15 module origin 119,180 rot 1 box 0,0,0,0
+inst steel0_165/15/b literal origin 119,180 rot 1
+inst steel0_165/16 module origin 119,181 rot 1 box 0,0,0,0
+inst steel0_165/16/b literal origin 119,181 rot 1
+inst steel0_165/17 module origin 119,182 rot 1 box 0,0,0,0
+inst steel0_165/17/b literal origin 119,182 rot 1
+inst steel0_165/18 module origin 119,183 rot 1 box 0,0,0,0
+inst steel0_165/18/b literal origin 119,183 rot 1
+inst steel0_165/19 module origin 119,184 rot 1 box 0,0,0,0
+inst steel0_165/19/b literal origin 119,184 rot 1
+inst steel0_165/20 module origin 119,185 rot 1 box 0,0,0,0
+inst steel0_165/20/b literal origin 119,185 rot 1
+inst steel0_165/21 module origin 119,186 rot 1 box 0,0,0,0
+inst steel0_165/21/b literal origin 119,186 rot 1
+inst steel0_165/22 module origin 119,187 rot 1 box 0,0,0,0
+inst steel0_165/22/b literal origin 119,187 rot 1
+inst steel_162t module origin 119,161 rot 0 box -1,0,0,1
+inst steel_162t/s literal origin 119,161 rot 0
+inst steel_164t module origin 119,163 rot 0 box 0,0,1,1
+inst steel_164t/s literal origin 119,163 rot 0
+net steel0_160/0/a
+net steel0_165
+net steel0_165/0/a
+net steel0_165/1/a
+net steel0_165/2/a
+net steel0_165/3/a
+net steel0_165/4/a
+net steel0_165/5/a
+net steel0_165/6/a
+net steel0_165/7/a
+net steel0_165/8/a
+net steel0_165/9/a
+net steel0_165/10/a
+net steel0_165/11/a
+net steel0_165/12/a
+net steel0_165/13/a
+net steel0_165/14/a
+net steel0_165/15/a
+net steel0_165/16/a
+net steel0_165/17/a
+net steel0_165/18/a
+net steel0_165/19/a
+net steel0_165/20/a
+net steel0_165/21/a
+net steel0_165/22/a
+net steel0_165/mate0.0
+net steel0_165/mate0.1
+net steel0_165/mate0.2
+net steel0_165/mate0.3
+net steel0_165/mate0.4
+net steel0_165/mate0.5
+net steel0_165/mate0.6
+net steel0_165/mate0.7
+net steel0_165/mate0.8
+net steel0_165/mate0.9
+net steel0_165/mate0.10
+net steel0_165/mate0.11
+net steel0_165/mate0.12
+net steel0_165/mate0.13
+net steel0_165/mate0.14
+net steel0_165/mate0.15
+net steel0_165/mate0.16
+net steel0_165/mate0.17
+net steel0_165/mate0.18
+net steel0_165/mate0.19
+net steel0_165/mate0.20
+net steel0_165/mate0.21
+net steel0_at160
+net steel0_on187
+net steel_162
+net steel_162_0
+net steel_162t/pool
+net steel_164
+net steel_164_0
+net steel_164t/pool
+e steel0_160/0/b/b transport-belt 119,160 S
+e steel0_165/0/b/b transport-belt 119,165 S
+e steel0_165/1/b/b transport-belt 119,166 S
+e steel0_165/2/b/b transport-belt 119,167 S
+e steel0_165/3/b/b transport-belt 119,168 S
+e steel0_165/4/b/b transport-belt 119,169 S
+e steel0_165/5/b/b transport-belt 119,170 S
+e steel0_165/6/b/b transport-belt 119,171 S
+e steel0_165/7/b/b transport-belt 119,172 S
+e steel0_165/8/b/b transport-belt 119,173 S
+e steel0_165/9/b/b transport-belt 119,174 S
+e steel0_165/10/b/b transport-belt 119,175 S
+e steel0_165/11/b/b transport-belt 119,176 S
+e steel0_165/12/b/b transport-belt 119,177 S
+e steel0_165/13/b/b transport-belt 119,178 S
+e steel0_165/14/b/b transport-belt 119,179 S
+e steel0_165/15/b/b transport-belt 119,180 S
+e steel0_165/16/b/b transport-belt 119,181 S
+e steel0_165/17/b/b transport-belt 119,182 S
+e steel0_165/18/b/b transport-belt 119,183 S
+e steel0_165/19/b/b transport-belt 119,184 S
+e steel0_165/20/b/b transport-belt 119,185 S
+e steel0_165/21/b/b transport-belt 119,186 S
+e steel0_165/22/b/b transport-belt 119,187 S
+e steel_162t/s/1 splitter 118,161 S input_priority=left output_priority=right
+e steel_162t/s/2 transport-belt 119,162 S
+e steel_162t/s/stub transport-belt 118,162 W
+e steel_164t/s/1 splitter 119,163 S input_priority=right output_priority=left
+e steel_164t/s/2 transport-belt 119,164 S
+e steel_164t/s/stub transport-belt 120,164 E
+e ~steel0_165/p1.b0 transport-belt 139,164 E net=steel0_165
+e ~steel0_165/p1.b1 transport-belt 140,164 E net=steel0_165
+e ~steel0_165/p1.b2 transport-belt 141,164 E net=steel0_165
+e ~steel0_165/p1.b3 transport-belt 142,164 E net=steel0_165
+e ~steel0_165/p1.b4 transport-belt 143,164 E net=steel0_165
+e ~steel0_165/p1.b5 transport-belt 144,164 E net=steel0_165
+e ~steel0_165/p1.b6 transport-belt 145,164 E net=steel0_165
+e ~steel0_165/p1.b7 transport-belt 146,164 E net=steel0_165
+e ~steel0_165/p1.b8 transport-belt 147,164 E net=steel0_165
+e ~steel0_165/p1.b9 transport-belt 148,164 E net=steel0_165
+e ~steel0_165/p1.b10 transport-belt 149,164 E net=steel0_165
+e ~steel0_165/p1.b11 transport-belt 150,164 E net=steel0_165
+e ~steel0_165/p1.b12 transport-belt 151,164 E net=steel0_165
+e ~steel0_165/p1.b13 transport-belt 152,164 E net=steel0_165
+e ~steel0_165/p1.u0 underground-belt 121,164 E net=steel0_165 ug=in
+e ~steel0_165/p1.u1 underground-belt 126,164 E net=steel0_165 ug=out
+e ~steel0_165/p1.u2 underground-belt 127,164 E net=steel0_165 ug=in
+e ~steel0_165/p1.u3 underground-belt 132,164 E net=steel0_165 ug=out
+e ~steel0_165/p1.u4 underground-belt 133,164 E net=steel0_165 ug=in
+e ~steel0_165/p1.u5 underground-belt 138,164 E net=steel0_165 ug=out
+e ~steel0_165/u0 underground-belt 117,162 W net=steel0_165 ug=in
+e ~steel0_165/u1 underground-belt 115,162 W net=steel0_165 ug=out
+e ~steel0_165/u2 underground-belt 114,162 W net=steel0_165 ug=in
+e ~steel0_165/u3 underground-belt 111,162 W net=steel0_165 ug=out
+e ~steel0_165/u4 underground-belt 110,162 W net=steel0_165 ug=in
+e ~steel0_165/u5 underground-belt 105,162 W net=steel0_165 ug=out
+e ~steel0_165/u6 underground-belt 104,162 W net=steel0_165 ug=in
+e ~steel0_165/u7 underground-belt 99,162 W net=steel0_165 ug=out
+e ~steel0_165/u8 underground-belt 98,162 W net=steel0_165 ug=in
+e ~steel0_165/u9 underground-belt 93,162 W net=steel0_165 ug=out

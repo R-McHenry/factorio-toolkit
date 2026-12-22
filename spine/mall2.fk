@@ -76,13 +76,13 @@ s9 = Make<recipe=passive-provider-chest, limit=10, m=$m, hand=$hand> @(72, 273, 
 
 wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.gate, co.gate, ee.gate, ld.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
 
-port gc_: in electronic-circuit @(93, 262, e) rate=2/s
-port fe_: in iron-plate @(93, 264, e) rate=3/s
-port st_: in steel-plate @(93, 265, e) rate=3/s
-port rc_: in advanced-circuit @(93, 266, e) rate=1/s
-port pu_: in processing-unit @(93, 267, e) rate=0.5/s
-port br_: in stone-brick @(93, 271, e) rate=0.5/s
-port cu_: in copper-plate @(93, 273, e) rate=2/s
+port gc_: in electronic-circuit @(92, 262, e) rate=2/s
+port fe_: in iron-plate @(92, 264, e) rate=3/s
+port st_: in steel-plate @(92, 265, e) rate=3/s
+port rc_: in advanced-circuit @(92, 266, e) rate=1/s
+port pu_: in processing-unit @(92, 267, e) rate=0.5/s
+port br_: in stone-brick @(92, 271, e) rate=0.5/s
+port cu_: in copper-plate @(92, 273, e) rate=2/s
 net gc: gc_ -> gc.feed
 net fe: fe_ -> fe.feed
 net st: st_ -> st.feed

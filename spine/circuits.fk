@@ -35,9 +35,9 @@ module CircuitCell<m, hand, belt> box (0, 0) (8, 21) {
 }
 
 row = Stack<cell=CircuitCell, m=$m, hand=$hand, belt=$belt, n=$n, along=ct_o> @(84, 116)
-port cu_t: in copper-plate @(93, 116, e)
-port cu_b: in copper-plate @(93, 137, e)
-port fe: in iron-plate @(93, 126, e)
+port cu_t: in copper-plate @(92, 116, e)
+port cu_b: in copper-plate @(92, 137, e)
+port fe: in iron-plate @(92, 126, e)
 port gc: out electronic-circuit @(93, 127, e)
 net a: cu_t -> row[0].ct_i
 net b: cu_b -> row[0].cb_i

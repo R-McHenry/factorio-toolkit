@@ -175,6 +175,30 @@ e +power/p32 small-electric-pole 57,130 power=0
 e +power/p34 small-electric-pole 60,117 power=0
 e +power/p36 small-electric-pole 60,136 power=0
 e +stands/p79_122 small-electric-pole 79,122 power=0
+e row/1/a1/m/m assembling-machine-1 76,119 recipe=copper-cable
+e row/1/a4/m/m assembling-machine-1 76,134 recipe=copper-cable
+e row/1/b/1 inserter 76,117
+e row/1/b/4 inserter 76,121
+e row/1/b/5 inserter 77,121
+e row/1/b/10 inserter 76,125 S
+e row/1/b/14 long-handed-inserter 76,128
+e row/1/b/18 inserter 76,132 S
+e row/1/b/19 inserter 77,132 S
+e row/1/b/24 inserter 76,136 S
+e row/1/b/27 transport-belt 75,116 W
+e row/1/b/28 transport-belt 75,126 W
+e row/1/b/29 transport-belt 75,127 E
+e row/1/b/30 transport-belt 75,137 W
+e row/1/b/31 transport-belt 76,116 W
+e row/1/b/32 transport-belt 76,126 W
+e row/1/b/33 transport-belt 76,127 E
+e row/1/b/34 transport-belt 76,137 W
+e row/1/b/35 transport-belt 77,116 W
+e row/1/b/36 transport-belt 77,126 W
+e row/1/b/37 transport-belt 77,127 E
+e row/1/b/38 transport-belt 77,137 W
+e row/1/g1/m/m assembling-machine-1 77,123 recipe=electronic-circuit
+e row/1/g3/m/m assembling-machine-1 77,130 recipe=electronic-circuit
 e row/2/a1/m/m assembling-machine-1 67,119 recipe=copper-cable
 e row/2/a2/m/m assembling-machine-1 70,119 recipe=copper-cable
 e row/2/a3/m/m assembling-machine-1 73,119 recipe=copper-cable

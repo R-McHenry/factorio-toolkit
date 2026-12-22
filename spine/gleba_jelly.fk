@@ -1,0 +1,7 @@
+# Gleba: the jellynut field, on its own soil, and its line to the works.
+import Farm from "field.fk"
+import Port from "mall.fk"
+f = Farm<item=jellynut, sows=jellynut-seed> @(-10, -240)
+p1 = Port @(-24, -262)
+port jellynut: out jellynut @(-55, -300, w) rate=3/s
+net a: f.out -> jellynut

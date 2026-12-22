@@ -1,122 +1,8 @@
 # written by make_lantern.py
-fast-transport-belt -80,-297 N
-fast-transport-belt -80,-298 N
-fast-transport-belt -80,-299 N
-fast-transport-belt -80,-300 E
-fast-transport-belt -79,-300 E
-fast-transport-belt -78,-300 E
-fast-transport-belt -77,-300 E
-fast-transport-belt -76,-300 E
-fast-transport-belt -75,-300 E
-fast-transport-belt -74,-300 E
-fast-transport-belt -73,-300 E
-fast-transport-belt -72,-300 E
-fast-transport-belt -71,-300 E
-fast-transport-belt -70,-300 E
-fast-transport-belt -69,-300 E
-fast-transport-belt -68,-300 E
-fast-transport-belt -67,-300 E
-fast-transport-belt -66,-300 E
-fast-transport-belt -65,-300 E
-fast-transport-belt -64,-300 E
-fast-transport-belt -63,-300 E
-fast-transport-belt -62,-300 E
-fast-transport-belt -61,-300 E
-fast-transport-belt -60,-300 E
-fast-transport-belt -59,-300 E
-fast-transport-belt -58,-300 N
-fast-transport-belt -58,-301 N
-fast-transport-belt -58,-302 N
-fast-transport-belt -58,-303 N
-fast-transport-belt -58,-304 N
-fast-transport-belt -58,-305 N
-fast-transport-belt -58,-306 N
-fast-transport-belt -58,-307 N
-fast-transport-belt -58,-308 N
-fast-transport-belt -58,-309 N
-fast-transport-belt -58,-310 N
-fast-transport-belt -58,-311 N
-fast-transport-belt -60,-296 E
-fast-transport-belt -59,-296 E
-fast-transport-belt -58,-296 N
-fast-transport-belt -58,-297 N
-fast-transport-belt -58,-298 N
-fast-transport-belt -58,-299 E
-fast-transport-belt -57,-299 N
-fast-transport-belt -57,-300 N
-fast-transport-belt -57,-301 N
-fast-transport-belt -57,-302 N
-fast-transport-belt -57,-303 N
-fast-transport-belt -57,-304 N
-fast-transport-belt -57,-305 N
-fast-transport-belt -57,-306 N
-fast-transport-belt -57,-307 N
-fast-transport-belt -57,-308 N
-fast-transport-belt -57,-309 N
-fast-transport-belt -57,-310 N
-fast-transport-belt -57,-311 N
-fast-transport-belt -57,-312 N
-fast-transport-belt -57,-313 N
-fast-transport-belt -57,-314 N
-fast-transport-belt -79,-294 E
-fast-transport-belt -78,-294 E
-fast-transport-belt -77,-294 E
-fast-transport-belt -76,-294 E
-fast-transport-belt -75,-294 E
-fast-transport-belt -74,-294 E
-fast-transport-belt -73,-294 E
-fast-transport-belt -72,-294 E
-fast-transport-belt -71,-294 E
-fast-transport-belt -70,-294 E
-fast-transport-belt -69,-294 E
-fast-transport-belt -68,-294 E
-fast-transport-belt -67,-294 E
-fast-transport-belt -66,-294 E
-fast-transport-belt -65,-294 E
-fast-transport-belt -64,-294 E
-fast-transport-belt -63,-294 E
-fast-transport-belt -62,-294 E
-fast-transport-belt -61,-294 E
-fast-transport-belt -60,-294 E
-fast-transport-belt -59,-294 E
-fast-transport-belt -58,-294 S
-fast-transport-belt -58,-293 S
-fast-transport-belt -58,-292 S
-fast-transport-belt -58,-291 S
-fast-transport-belt -58,-290 S
-fast-transport-belt -58,-289 S
-fast-transport-belt -58,-288 W
-fast-transport-belt -59,-288 W
-fast-transport-belt -60,-288 W
-fast-transport-belt -61,-288 W
-fast-transport-belt -62,-288 W
-fast-transport-belt -63,-288 W
-fast-transport-belt -64,-288 W
-fast-transport-belt -65,-288 W
-fast-transport-belt -66,-288 W
-fast-transport-belt -67,-288 W
-fast-transport-belt -68,-288 W
-fast-transport-belt -69,-288 W
-fast-transport-belt -70,-288 W
-fast-transport-belt -71,-288 W
-fast-transport-belt -72,-288 W
-fast-transport-belt -73,-288 W
-fast-transport-belt -74,-288 W
-fast-transport-belt -75,-288 W
-fast-transport-belt -76,-288 W
-fast-transport-belt -77,-288 W
-fast-transport-belt -78,-288 W
-fast-transport-belt -79,-288 N
-fast-transport-belt -79,-290 N
-fast-transport-belt -79,-291 N
-fast-transport-belt -79,-292 N
-fast-transport-belt -79,-293 N
 fast-inserter -76,-297 E use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
 bulk-inserter -72,-297 W use_filters=true filters='[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"="}]'
 bulk-inserter -68,-297 E use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
 fast-inserter -64,-297 W use_filters=true filters='[{"index":1,"name":"jelly","quality":"normal","comparator":"="}]'
-fast-inserter -74,-299 N
-fast-inserter -66,-299 N
 fast-inserter -79,-295 S use_filters=true filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
 inserter -77,-295 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"carbon-fiber"},"comparator":"<","constant":400}'
 fast-inserter -73,-295 N use_filters=true filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
@@ -136,34 +22,21 @@ fast-inserter -61,-291 W
 passive-provider-chest -60,-291
 inserter -59,-291 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
 inserter -80,-293 E use_filters=true filters='[{"index":1,"name":"carbon-fiber","quality":"normal","comparator":"="}]'
-passive-provider-chest -81,-293
 requester-chest -81,-292 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"pentapod-egg","quality":"normal"}],"index":1}]}'
 inserter -80,-291 E use_filters=true filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]'
-passive-provider-chest -81,-291
 inserter -80,-290 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":3000}'
 passive-provider-chest -81,-290
 requester-chest -56,-290 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"carbon","quality":"normal"}],"index":1}]}'
 inserter -68,-287 N use_filters=true filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]'
-passive-provider-chest -68,-286
 assembling-machine-2 -66,-285 recipe=biochamber
 inserter -64,-285 E
 inserter -64,-286 W
-requester-chest -63,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"landfill","quality":"normal"},{"comparator":"=","count":4,"index":4,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
+requester-chest -63,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"landfill","quality":"normal"}],"index":1}]}'
 passive-provider-chest -63,-286
-assembling-machine-2 -60,-285 recipe=artificial-yumako-soil
-inserter -62,-285 W
-inserter -62,-286 E
 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
 inserter -55,-285 E
 spoil: requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
-agricultural-tower -83,-297
-fast-inserter -81,-297 W
-inserter -83,-295 S
-requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-inserter -77,-301 N use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
-requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-fast-inserter -59,-305 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="}]'
-passive-provider-chest -60,-305
+inserter -58,-314 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":">","constant":4000}'
 fast-inserter -56,-314 W
 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 heat-pipe -54,-312 N

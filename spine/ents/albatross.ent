@@ -247,10 +247,10 @@ gun-turret -14,41 ignore-unprioritised=true priority-list='["medium-metallic-ast
 inserter -13,41 E
 gun-turret 14,41 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 12,41 W
-gun-turret -14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,51 E
-gun-turret 14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,51 W
+gun-turret -14,48 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter -13,48 E
+gun-turret 14,48 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter 12,48 W
 electric-furnace 14,4
 electric-furnace 14,12
 inserter 12,4 W

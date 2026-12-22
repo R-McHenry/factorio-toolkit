@@ -69,7 +69,7 @@ def wants():
         rate = {r.port: r.figure for r in asks(d).rows}
         for name, p in d.ports.items():
             x, y = p.edge.cell().xy(p.edge.node) if name.startswith(".") and p.edge and not p.fluid else (0, 0)
-            if x in (93, 140, 141, 153):
+            if x in (92, 93, 140, 141, 153):
                 out[p.items[0][0], y, "W" if x < 100 else "E"] = rate[name]
     return out
 
@@ -202,6 +202,6 @@ if __name__ == "__main__":
         above = os.path.join(OUT, f"spine_{i - 1}.fkp")
         d, lay = district(f"spine_{i}", box=(93 if i else 74, y0 - 9, 152, y1), src=src, pole=None, keep=fast(y0 - 9, y1) | (cells(read_layout(above)) if os.path.exists(above) else set()), quiet=True,
                           before=BEFORE, effort=Effort(inserters=(), lanes=False, ground=True, tier="transport-belt"), options=dict(cross=Scoped(("*",))))
-        for side in "ab":
-            has = lambda name: (re.match("[a-z]+", name).group(0) in LATER) == (side == "b")
+        for side in "abm" if i == 2 else "ab":
+            has = lambda name: ("m" if i == 2 and name.startswith("steel") else "b" if re.match("[a-z]+", name).group(0) in LATER else "a") == side      # m: the mall's steel
             part(f"spine_{side}{i}", d, lay, [k for k in d.instances if "/" not in k and has(k)], nets=[n for n in d.nets if has(n)])

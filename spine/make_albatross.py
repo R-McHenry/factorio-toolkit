@@ -56,7 +56,7 @@ L += ["rocket-turret -7,-7" + BIG, "long-handed-inserter -7,-9 N", "gun-turret -
       "rocket-turret 7,-7" + BIG, "long-handed-inserter 7,-9 N", "gun-turret 10,-7" + GUN, "long-handed-inserter 9,-9 N"]
 # the sides and the stern
 L += ["rocket-turret -15,-6" + BIG, "inserter -13,-6 E", "rocket-turret 14,-6" + BIG, "inserter 12,-6 W"]        # none astern: they only shoot at what has passed
-for y in (1, 16, 31, 31 + D // 2, 31 + D):
+for y in (1, 16, 31, 31 + D // 2, FOOT - 1):
     L += [f"gun-turret -14,{y}" + GUN, f"inserter -13,{y} E", f"gun-turret 14,{y}" + GUN, f"inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.
 # A medium asteroid takes 27 plain bullets, so a leg burns half a magazine a second: two plates, more than the hub's furnace makes

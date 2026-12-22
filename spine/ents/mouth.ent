@@ -1,0 +1,5 @@
+# the last tile of a fruit's line, running south, the chopper's hand under it, and the hand and chest for what rots on it
+b: $belt 0,0 S
+f: fast-inserter 0,1 N
+h: inserter 1,0 W use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+c: passive-provider-chest 2,0

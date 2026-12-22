@@ -70,13 +70,13 @@ s6 = Make<recipe=rocket-launcher, limit=20, m=$m, hand=$hand> @(63, 309, rot 2)
 
 wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, sn.gate, br.gate, cu.gate, tb.gate, ub.gate, sp.gate, fi.gate, co.gate, hp.gate, sf.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
 
-port gc_: in electronic-circuit @(93, 297, e) rate=2/s
-port fe_: in iron-plate @(93, 299, e) rate=5/s
-port st_: in steel-plate @(93, 300, e) rate=2/s
-port rc_: in advanced-circuit @(93, 294, e) rate=1/s
-port sn_: in stone @(93, 303, e) rate=1/s
-port br_: in stone-brick @(93, 295, e) rate=0.5/s
-port cu_: in copper-plate @(93, 306, e) rate=2/s
+port gc_: in electronic-circuit @(92, 297, e) rate=2/s
+port fe_: in iron-plate @(92, 299, e) rate=5/s
+port st_: in steel-plate @(92, 300, e) rate=2/s
+port rc_: in advanced-circuit @(92, 294, e) rate=1/s
+port sn_: in stone @(92, 303, e) rate=1/s
+port br_: in stone-brick @(92, 295, e) rate=0.5/s
+port cu_: in copper-plate @(92, 306, e) rate=2/s
 net gc: gc_ -> gc.feed
 net fe: fe_ -> fe.feed
 net st: st_ -> st.feed

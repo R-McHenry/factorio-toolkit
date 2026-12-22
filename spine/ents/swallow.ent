@@ -1,10 +1,10 @@
 # written by make_lantern.py
-asteroid-collector -6,-14 N
-long-handed-inserter -6,-12 N
-asteroid-collector -1,-14 N
-long-handed-inserter -1,-12 N
-asteroid-collector 4,-14 N
+long-handed-inserter 1,-12 N
 long-handed-inserter 4,-12 N
+long-handed-inserter 7,-12 N
+transport-belt 7,-10 W
+transport-belt 6,-10 W
+transport-belt 5,-10 W
 transport-belt 4,-10 W
 transport-belt 3,-10 W
 transport-belt 2,-10 W
@@ -31,25 +31,15 @@ inserter -11,-3 E
 cm: inserter -3,-9 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}'
 cc: inserter 0,-9 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}'
 co: inserter 3,-9 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}'
-gun-turret -10,-13
 inserter -10,-12 S
-gun-turret -8,-13
 inserter -8,-12 S
-gun-turret -3,-13
-inserter -3,-12 S
-gun-turret 2,-13
-inserter 2,-12 S
-gun-turret 7,-13
-inserter 7,-12 S
-gun-turret 10,-13
+inserter -6,-12 S
+inserter -4,-12 S
+inserter -2,-12 S
 inserter 10,-12 S
-gun-turret -8,-7
 long-handed-inserter -8,-9 N
-gun-turret -6,-7
 long-handed-inserter -6,-9 N
-gun-turret 6,-6
 long-handed-inserter 6,-9 N
-gun-turret 8,-6
 long-handed-inserter 8,-9 N
 gun1: inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 gun2: inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
@@ -144,17 +134,11 @@ transport-belt -8,21 W
 transport-belt -9,21 W
 transport-belt -10,21 W
 transport-belt -11,21 W
-gun-turret 13,-5
 inserter 11,-5 W
-gun-turret -14,-5
 inserter -13,-5 E
-gun-turret 13,-8
 inserter 11,-8 W
-gun-turret -14,-8
 inserter -13,-8 E
-gun-turret 10,24
 inserter 10,22 N
-gun-turret -10,24
 inserter -10,22 N
 mag: assembling-machine-2 -3,6 recipe=firearm-magazine
 kiln: electric-furnace 3,6

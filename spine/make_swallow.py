@@ -1,4 +1,4 @@
-"""The ship. Everything but the fluid pipes is placed here; the router lays those."""
+"""The ship: its belts, hands, furnaces, bays and power. Turrets, collectors, crushers and plants are in swallow.fk with the nets that join them."""
 from base import *
 from make_lantern import ent, ship
 
@@ -19,16 +19,16 @@ def hand(key, x, y, d, item, limit="", kind="inserter"):
 
 # the bow: collectors, long hands over the magazines' row (-11) on to the chunks' row (-10); what no crusher takes goes
 # overboard at that belt's end, so no kind can stop the others
-for x in (-6, -1, 4):
-    L += [f"asteroid-collector {x},-14 N", f"long-handed-inserter {x},-12 N"]
-L += [f"transport-belt {x},-10 W" for x in range(4, -10, -1)] + [f"transport-belt -10,{y} S" for y in range(-10, -2)] + ["inserter -11,-3 E"]
+for x in (1, 4, 7):                  # upstream of the crushers: what falls on the belt behind them is lost
+    L.append(f"long-handed-inserter {x},-12 N")
+L += [f"transport-belt {x},-10 W" for x in range(7, -10, -1)] + [f"transport-belt -10,{y} S" for y in range(-10, -2)] + ["inserter -11,-3 E"]
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 400), ("cc", 0, "carbonic", "carbon", 100), ("co", 3, "oxide", "ice", 200)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # magazines: one hand to the bow and the sides, one to the stern
-for x in (-10, -8, -3, 2, 7, 10):
-    L += [f"gun-turret {x},-13", f"inserter {x},-12 S"]
+for x in (-10, -8, -6, -4, -2, 10):
+    L.append(f"inserter {x},-12 S")
 for x in (-8, -6, 6, 8):
-    L += [f"gun-turret {x},{-7 if x < 0 else -6}", f"long-handed-inserter {x},-9 N"]
+    L.append(f"long-handed-inserter {x},-9 N")
 hand("gun1", 4, -1, "W", "firearm-magazine")
 hand("gun2", 4, 0, "W", "firearm-magazine")
 for y in (-1, 0):
@@ -36,8 +36,7 @@ for y in (-1, 0):
 L += [f"transport-belt 10,{y} N" for y in range(-1, -11, -1)] + [f"transport-belt {x},-11 W" for x in range(10, -12, -1)]
 L += [f"transport-belt -12,{y} S" for y in range(-11, -3)]
 L += [f"transport-belt 10,{y} S" for y in range(0, 21)] + [f"transport-belt {x},21 W" for x in range(10, -12, -1)]
-for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8, 11, -8, "W"), (-14, -8, -13, -8, "E"), (10, 24, 10, 22, "N"), (-10, 24, -10, 22, "N")):
-    L += [f"gun-turret {x},{y}", f"inserter {hx},{hy} {d}"]
+L += [f"inserter {x},{y} {d}" for x, y, d in ((11, -5, "W"), (-13, -5, "E"), (11, -8, "W"), (-13, -8, "E"), (10, 22, "N"), (-10, 22, "N"))]
 # south of the hub: magazines and plates
 L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
 L += ["made: inserter -3,4 S" + when("firearm-magazine", "<", 1700)]       # enough aboard, and the press fills up and stops

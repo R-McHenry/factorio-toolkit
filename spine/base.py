@@ -26,6 +26,7 @@ WOOD, IRON = "small-electric-pole", "medium-electric-pole"
 REACH = 9
 REACHES = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 32, "substation": 18}
 SITES = {}
+WEST = {"gleba": -200}          # where the rows of a ground-PLANET-wet.txt begin, if not at -130
 
 
 def hard(planet):
@@ -37,11 +38,11 @@ def hard(planet):
         f = os.path.join(HERE, f"ground-{planet}-wet.txt")      # wetland and ice, which the survey does not count as blocked
         if os.path.exists(f):
             rows = [l.split() for l in open(f) if len(l.split()) == 2 and l.split()[0].lstrip("-").isdigit()]
-            wet = {(x, int(y)): c for y, r in rows for x, c in enumerate(r, -130)}
+            wet = {(x, int(y)): c for y, r in rows for x, c in enumerate(r, WEST.get(planet, -130))}
             if planet == "aquilo":                              # there ice bears machines on concrete, and only the sea is hard
                 SITES[planet], SITES[planet, "ice"] = frozenset(c for c in wet if wet[c] == "~"), frozenset(c for c in wet if wet[c] in "i%clf")
             else:
-                SITES[planet] |= {c for c in wet if wet[c] in "wyj~"}
+                SITES[planet] |= {c for c in wet if wet[c] in "wyj~#"}
     return SITES[planet]
 
 
@@ -120,12 +121,12 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=()):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=()):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `hold`: pieces (by the start of their key) left out of the
     file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp.
-    `over`: cells the plan clears before it pastes this. `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
+    `over`: cells the plan clears before it pastes this. `but`: findings (by code) that the make script answers for, saying why. `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research)
     HARD = hard(planet) if planet else globals()["HARD"]
@@ -180,6 +181,7 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     if lone:
         print(f"  ISLAND: poles joined to nothing that stands: {lone[:6]}")
     v = j.verdict
+    say = [f for f in say if f.code not in but]
     print(f"{name}: {'complete' if v.complete and not say else 'SHORT ' + str(v)} {w.entities} entities in {box}")
     for f in say[:20]:
         print("  ", f.code, f.where, f.msg[:260])

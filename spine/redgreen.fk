@@ -30,9 +30,9 @@ ge3 = Assembler<entity=$m, recipe=iron-gear-wheel> @(52, 199)
 ins = Assembler<entity=$m, recipe=inserter> @(58, 199)
 blt = Assembler<entity=$m, recipe=transport-belt> @(58, 195)
 
-port fe: in iron-plate @(93, 203, e) rate=8/s
-port cu: in copper-plate @(93, 188, e) rate=2/s
-port gc: in electronic-circuit @(93, 204, e) rate=2/s
+port fe: in iron-plate @(92, 203, e) rate=8/s
+port cu: in copper-plate @(92, 188, e) rate=2/s
+port gc: in electronic-circuit @(92, 204, e) rate=2/s
 port green, red: out logistic-science-pack | automation-science-pack @(93, 195, e)
 
 net fe: fe -> ge1.feed, ge2.feed, ge3.feed, ins.feed, blt.feed

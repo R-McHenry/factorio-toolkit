@@ -12,7 +12,7 @@ def aim(*sizes):
     return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{n}"' for n in names) + "]'"
 
 
-ent("crush", ["crusher 0,-7 N recipe=$recipe", "in: inserter -1,-5 S", "inserter 0,-5 N"])
+ent("crush", ["m: crusher 0,-7 N recipe=$recipe", "in: inserter -1,-5 S", "inserter 0,-5 N"])
 ent("bench", ["in: inserter -1,4 N", "inserter 0,4 S"])
 ent("catch", ["c: asteroid-collector 2,0 E", "o: inserter 0,0 E"])
 ent("common", ["c: asteroid-collector 2,0 E", "m: inserter 0,-1 E", "k: inserter 0,1 E"])
@@ -115,7 +115,8 @@ def ship(name, box, keep=(), later=None):
     write_layout(lay, os.path.join(OUT, name + ".fkp"))
     print(f"{name}: {len(lay.entities)} entities, {len(laid)} floor, {bill(w.layout)}")
     for f in say:
-        print("  ", f.code, f.where, f.msg[:240])
+        if f.code != "sushi-end":                 # a chunk belt ends overboard
+            print("  ", f.code, f.where, f.msg[:240])
 
 
 if __name__ == "__main__":

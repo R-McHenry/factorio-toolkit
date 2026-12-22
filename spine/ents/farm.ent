@@ -1,0 +1,5 @@
+# a farm tower, the hand that takes the fruit out and the one that puts the seeds in
+t: agricultural-tower 0,0
+take: fast-inserter -2,0 E
+b: $belt -3,0 W
+give: inserter -2,1 W

@@ -83,12 +83,12 @@ wire counts red: read.count -> fe.g1, fe.g2, fe.g3, fe.g4, gc1.gate, gc2.gate, c
 wire late green: read.count -> br.gate, st.gate, so.gate, rc.gate, i9.gate
 
 # the lines off the bus
-port iron: in iron-plate @(93, 150, e) rate=3.3/s
-port circuit: in electronic-circuit @(93, 151, e) rate=1.7/s
-port brick: in stone-brick @(93, 153, e) rate=0.8/s
-port copper: in copper-plate @(93, 161, e) rate=0.8/s
-port steel: in steel-plate @(93, 162, e) rate=0.8/s
-port stone: in stone @(93, 163, e) rate=0.8/s
+port iron: in iron-plate @(92, 150, e) rate=3.3/s
+port circuit: in electronic-circuit @(92, 151, e) rate=1.7/s
+port brick: in stone-brick @(92, 153, e) rate=0.8/s
+port copper: in copper-plate @(92, 161, e) rate=0.8/s
+port steel: in steel-plate @(92, 162, e) rate=0.8/s
+port stone: in stone @(92, 163, e) rate=0.8/s
 net iron: iron -> fe.feed
 net circuit: circuit -> gc1.feed rate=0.85/s, gc2.feed rate=0.85/s
 net brick: brick -> br.feed
