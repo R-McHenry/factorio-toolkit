@@ -5504,3 +5504,30 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - A small area that a command reads first goes through Lua (`read.SMALL`): opening the memory
   takes 0.2 to 0.3 s, most of it the check of two entities of each kind.
 - `lua/read.lua` lists a lane splitter's lanes too; it had left them out.
+
+## Belts no net reaches (J9)
+
+- The judge read belts only through nets, so a Literal of belts with no net was `complete`
+  whatever it did: `ember/kilnway_head.fk` with one belt turned round and one taken out judged as
+  it does whole. Tern's friction 9 and Spine's friction say the same.
+- The verdict has a third word, `unchecked`, and `Verdict.unchecked` counts the belts. `complete`
+  is false where there are any, so a script that asserts it stops on a Literal of belts with no
+  net. With five lines of ports and nets over the same belts `kilnway_head` is complete, nothing is
+  placed for it, and each of the two breaks is short, naming the ends and the belts cut off.
+- Items are followed from the drivers of every net written, not of the joined net alone: a cell's
+  belts are on its own net before anything feeds the cell, so one missing feeder leaves the count
+  at the belts it cuts off.
+- Belts decide it, and hands and pipes do not: a hand between a chest and a machine is a whole
+  design in the players' yards and malls. A hand or a pipe on no net is still not checked, and
+  nothing says so.
+- A lead-in is a warning and is not counted: a line nothing in the design feeds that comes whole
+  onto a net's belt. An output belt that starts a cell or more before the first hand is one
+  (`bay-efbay`'s furnace cell, `chain-purchain`'s rail cell); so is a stub that another layout
+  feeds (`spine/fe4.fk`'s tunnel at 63,33). A belt of it turned round or missing ends it short of
+  the net, and then it is counted.
+- Judged as stored: no corpus entry of the 35 has a belt counted, and two have lead-ins. Of 86
+  designs of Spine's, play and story, 68 have none. The check adds 0.08 s or less to a judge of
+  4 to 13 s, and 0.7 s to one of 12 s (`spine.fk`, the laptop at full load).
+- `spine/make_aquilo.py` gives its undergrounds `type` `input` and `output`, the game's own words.
+  The judge reads `ug=in` and `ug=out` only, so to it such an underground joins nothing; the
+  finding says so.

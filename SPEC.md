@@ -305,9 +305,11 @@ Rails are left out.
   - **Unresolved**, in every other case. It blames neither side.
 - **J4.** A setting never turns a shortfall into design-bound.
 - **J5.** Every compile ends with one verdict line. It says **complete** (every net connected,
-  nothing leaking, every ask met) or **short**, with counts of nets not routed, leaking,
-  design-bound, limited by setting, and unresolved. A script that does not call the judge is
-  judged at the end.
+  nothing leaking, every ask met, every belt of the design's own on a net), **short**, with
+  counts of nets not routed, leaking, design-bound, limited by setting, and unresolved, or
+  **unchecked**, where the nets are complete and belts of the design's own are on none (J9). A
+  short verdict counts those belts too. A script that does not call the judge is judged at the
+  end.
 - **J6.** The toolkit never stops a compile on a finding. Only source that cannot be read or a
   broken invariant stops a compile. A make script may choose to stop on anything.
 - **J7.** The judge is handed the flat design: every entity and every route piece, with each
@@ -321,6 +323,18 @@ Rails are left out.
   pieces and the pieces they meet (what its items or its flow can come to, and what stands next
   to that), never the rest of the layout, and gives what the whole layout gives.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
+- **J9.** The judge reads belts through nets, so a belt no net reaches is not checked, and the
+  judge says so. A belt of the design's own (transport belt, underground or splitter, M27) is on
+  a net when items one of the nets puts on can come to it by the lane physics (F1), from any
+  driver of the net or of a net joined to it; the belt a driver's edge port stands on is on
+  the net too. The others are counted in the verdict (J5) and reported, a finding for each
+  stretch that joins, with the edges it starts and ends at, the belts of a net it feeds, where
+  it runs into a belt that takes nothing from it, and any underground end of it with no
+  partner. A lead-in is not counted and is a warning with the edges it starts at: a line that
+  nothing in the design feeds or takes from, every belt of which comes onto a net's belt. A net written between ports at those edges takes the stretch in, and where the
+  belts already carry that net nothing is placed for it (S2). A unit judged alone takes its own
+  `in` ports as places items come from (A8). Belts in a layout that are no part of the design
+  are not counted, nor are hands and pipes on no net.
 
 ## 7. What stands
 

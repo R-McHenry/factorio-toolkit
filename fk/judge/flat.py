@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from ..design.model import CELL, CONSUMER, DRIVER, EDGE
 from ..geom import cells as _cells
 
-__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of", "meeting_ports",
+__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "givers", "across", "lane_of", "meeting_ports",
            "crossing", "kissing"]
 
 
@@ -232,35 +232,7 @@ def _flatten(design, layout, table, unit: str | None = None, edges=None, nets=No
             for c in m.connections:
                 if c.port in meets:
                     continue                      # a port two parts meet at: a place on a belt
-                port = design.ports.get(c.port)
-                row = table.of(m.path, c.port) if table is not None else None
-                if row is None and table is not None and name != m.path:
-                    row = table.of(name, c.port)
-                cells = ()
-                edge = None
-                if port is not None:
-                    v = design.resolved(c.port) if (port.kind in (EDGE, CELL)) else None
-                    if v is not None:
-                        v = v.in_(node)
-                        if port.kind == EDGE:
-                            edge = v.at(node)
-                        else:
-                            cells = tuple(sorted(v.cells(node)))
-                    elif port.kind == EDGE and edges and edges.get(c.port) is not None:
-                        # G14 J1: an unpinned port, on the edge the router chose for it
-                        edge = edges[c.port].at(node)
-                items = _flat_items(c.items or (row.items if row else ()) or
-                                    (port.items if port else ()))
-                figure = float(row.figure) if row is not None else float(c.rate or 0.0)
-                inter = bool(c.intermittent or (row is not None and row.intermittent))
-                conn = FlatConn(
-                    net=name, port=c.port, role=c.role, items=items, cells=cells, edge=edge,
-                    lane=lane_of(port.lane) if port else None,
-                    way=port.way if port else None, figure=figure, intermittent=inter,
-                    machine=port.machine if port else None,
-                    fluid=bool(m.fluid or (port.fluid if port else False)),
-                    inner=bool(port is not None and port.instance == m.scope),
-                    part=m.path, source=row.source if row is not None else "")
+                conn = _conn(design, node, name, m, c, table, edges)
                 k = shared.get(c.port)
                 if k is not None:
                     # N1, J7: one port that two parts of this joined net name in one role from
@@ -299,6 +271,60 @@ def _flatten(design, layout, table, unit: str | None = None, edges=None, nets=No
             scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s)),
             kissed=kissed))
     return Flat(layout, tuple(nets), unit or "")
+
+
+def _conn(design, node, name, m, c, table=None, edges=None) -> FlatConn:
+    """Connection ``c`` of net ``m``, a part of the joined net ``name``, resolved on ``node``."""
+    port = design.ports.get(c.port)
+    row = table.of(m.path, c.port) if table is not None else None
+    if row is None and table is not None and name != m.path:
+        row = table.of(name, c.port)
+    cells = ()
+    edge = None
+    if port is not None:
+        v = design.resolved(c.port) if (port.kind in (EDGE, CELL)) else None
+        if v is not None:
+            v = v.in_(node)
+            if port.kind == EDGE:
+                edge = v.at(node)
+            else:
+                cells = tuple(sorted(v.cells(node)))
+        elif port.kind == EDGE and edges and edges.get(c.port) is not None:
+            # G14 J1: an unpinned port, on the edge the router chose for it
+            edge = edges[c.port].at(node)
+    items = _flat_items(c.items or (row.items if row else ()) or (port.items if port else ()))
+    figure = float(row.figure) if row is not None else float(c.rate or 0.0)
+    inter = bool(c.intermittent or (row is not None and row.intermittent))
+    return FlatConn(
+        net=name, port=c.port, role=c.role, items=items, cells=cells, edge=edge,
+        lane=lane_of(port.lane) if port else None,
+        way=port.way if port else None, figure=figure, intermittent=inter,
+        machine=port.machine if port else None,
+        fluid=bool(m.fluid or (port.fluid if port else False)),
+        inner=bool(port is not None and port.instance == m.scope),
+        part=m.path, source=row.source if row is not None else "")
+
+
+def givers(design, flat, edges=None) -> list:
+    """Every place items come onto a net of ``flat``, as connections: each driver of each part of
+    a joined net, those at the ports its parts meet at too, and the belt on the inside of a
+    driver's edge with it (a module that is one belt and its ``out`` port). For a unit judged
+    alone (A8), its own ``in`` ports besides: what stands outside it hands items in there."""
+    # TEST: J9 A8 tests/test_judge_offnet.py a unit alone reads its belts on a net as in place
+    node = flat.layout.node if flat.layout.node is not None else design.root
+    out = [_conn(design, node, fn.net, design.nets[p], c, None, edges)
+           for fn in flat.nets if not fn.fluid for p in fn.parts
+           for c in design.nets[p].connections if c.role == DRIVER]
+    out += [dataclasses.replace(c, inner=True) for c in out if c.edge is not None and not c.inner]
+    if flat.unit:
+        for path, port in design.ports.items():
+            if port.instance == flat.unit and port.way == "in" and port.kind == EDGE \
+                    and not port.fluid and design.resolved(path) is not None:
+                out.append(FlatConn(
+                    net=path, port=path, role=DRIVER, items=_flat_items(port.items),
+                    edge=design.resolved(path).in_(node).at(node), lane=lane_of(port.lane),
+                    way=port.way, inner=True))
+    return out
 
 
 def _total(table, members, conns):

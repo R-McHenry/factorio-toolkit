@@ -29,7 +29,7 @@ function, and prints what it returned. Nothing is computed here.
 The write commands act on the live game, or on the planner with ``--sim`` (K17). A command that
 reads or writes a game takes ``--folder DIR`` (the game folder, default the current one).
 ``fk CMD --help`` says each command's words. The exit code is 0 when the command found nothing
-wrong, 1 when it returned findings (a compile: the verdict is short), 2 when it was used wrongly
+wrong, 1 when it returned findings (a compile: the verdict is not complete), 2 when it was used wrongly
 or the source did not read, 3 for a compile that was stopped.
 """
 from __future__ import annotations

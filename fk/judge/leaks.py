@@ -66,8 +66,9 @@ def _machines(lg, flat):
             for k, (c, d, a) in rows.items()}
 
 
-def trace(lg, flat):
-    """({node: labels}, passes): where each net's items can come to, by physics."""
+def trace(lg, flat, also=()):
+    """({node: labels}, passes): where each net's items can come to, by physics. ``also``: more
+    places a net's items start from, ``(node, net)``."""
     items = _items_of(flat)
     canon = lg.canon
     machines = _machines(lg, flat)
@@ -95,7 +96,7 @@ def trace(lg, flat):
                 return False
         return True
 
-    seeds = []
+    seeds = list(also)
     for fn in flat.nets:
         if fn.fluid:
             continue

@@ -74,6 +74,16 @@ Your own pieces
     }
 A Literal stands entities from an .ent file (one per line: `[key:] entity x,y [DIR] [k=v]`).
 Every entity must stay inside the module's box.
+Belts of your own are checked through nets. Say what they carry with a port at each end and a net
+between them, and the judge follows it belt by belt; a net they already carry has nothing placed:
+    feed = Literal<file="ents/feed.ent"> @(90, 34)
+    port ore: in iron-ore @(90, 31, n) rate=7/s
+    port a, b: out iron-ore | coal @(85, 33, s)     # ore on the left lane, coal on the right
+    port coal: in coal @(82, 27, w)
+    net ore: ore -> a
+    net fuel: coal -> b
+Belts no net reaches make the verdict `unchecked`, with a finding that gives the ends of each
+stretch as a port writes them.
 
 Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
 out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.

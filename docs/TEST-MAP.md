@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 192 |
-| Tests | 2140 |
+| Test files | 193 |
+| Tests | 2157 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
-| Promises in SPEC.md | 291 |
-| Promises a test names | 279 |
+| Promises in SPEC.md | 292 |
+| Promises a test names | 280 |
 | Promises no test names | 12 |
 
 ## By part
@@ -24,8 +24,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 2. Geometry | 26 | 26 | 0 | 137 |
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 114 |
-| 5. Asks | 9 | 9 | 0 | 73 |
-| 6. Judging and the verdict | 8 | 8 | 0 | 100 |
+| 5. Asks | 9 | 9 | 0 | 74 |
+| 6. Judging and the verdict | 9 | 9 | 0 | 117 |
 | 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 46 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
@@ -126,7 +126,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | A5 | 13 | test_asks.py (3), test_design_elaborate.py (1), test_game_live_p58_alone.py (1), test_judge_core.py (1), test_judge_pass18_lane_merge.py (3), test_lang_parser.py (1), test_merge_p39_merge.py (1), test_router_p40_bus_parts.py (2) |
 | A6 | 9 | test_asks.py (4), test_judge_core.py (4), test_lanes_graph.py (1) |
 | A7 | 2 | test_judge_core.py (2) |
-| A8 | 1 | test_judge_core.py (1) |
+| A8 | 2 | test_judge_core.py (1), test_judge_offnet.py (1) |
 | A9 | 3 | test_asks.py (3) |
 
 ### 6. Judging and the verdict
@@ -137,10 +137,11 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | J2 | 8 | test_judge_core.py (1), test_judge_pass18_together_names.py (3), test_judge_pass24_driver_waits.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (2) |
 | J3 | 13 | test_design_p29_seeds_add_net.py (1), test_judge_core.py (10), test_router_calls.py (1), test_router_p40_tier_floor.py (1) |
 | J4 | 3 | test_judge_core.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (1) |
-| J5 | 11 | test_compile_context.py (6), test_compile_p26_promises.py (2), test_judge_core.py (3) |
+| J5 | 13 | test_compile_context.py (6), test_compile_p26_promises.py (2), test_judge_core.py (3), test_judge_offnet.py (2) |
 | J6 | 5 | test_compile_context.py (3), test_design_elaborate.py (1), test_judge_core.py (1) |
 | J7 | 28 | test_design_elaborate.py (3), test_design_p29_seeds_add_net.py (1), test_design_stack.py (1), test_judge_core.py (3), test_judge_p32_overdelivery.py (2), test_judge_p46_scope.py (4), test_judge_pass18_shared_end.py (2), test_merge_p39_kiss.py (2), test_merge_p39_merge.py (3), test_planner_p34_rate_plan.py (1), test_router_calls.py (1), test_router_p38_two_partners.py (1), test_router_p44_hierarchy.py (1), test_router_pass18_stone_reason.py (2), test_router_sushi_edge.py (1) |
 | J8 | 1 | test_sushi.py (1) |
+| J9 | 16 | test_judge_offnet.py (16) |
 
 ### 7. What stands
 
@@ -518,6 +519,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_core.py | 38 | 0 | A4 A5 A6 A7 A8 B3 B9 C5 J1 J2 J3 J4 J5 J6 J7 N3 | A4 A5 A6 A7 A8 F1 J1 J2 J3 J4 J5 J6 J7 N3 |
 | test_judge_lanes.py | 15 | 0 | E1 F1 G12 J1 N2 N5 N8 N10 Q9 | E1 F1 J1 N5 N8 N10 Q9 |
 | test_judge_moving_lane.py | 2 | 0 | C5 F1 | C5 F1 |
+| test_judge_offnet.py | 17 | 0 | A8 J5 J9 | J5 J9 |
 | test_judge_p32_overdelivery.py | 6 | 0 | A4 J7 P1 | A4 J7 P1 |
 | test_judge_p46_scope.py | 4 | 0 | J7 | J7 |
 | test_judge_p56_mirror.py | 1 | 0 | A4 G26 | A4 G26 |
