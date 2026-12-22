@@ -24,7 +24,7 @@ FROM = {"foundry": "vulcanus", "big-mining-drill": "vulcanus", "tungsten-carbide
 KEEP = {
     "vulcanus": {**PARTS, "advanced-circuit": 200, "electric-engine-unit": 200, "electric-mining-drill": 10, "steel-plate": 200, "electronic-circuit": 200, "refined-concrete": 100, "lubricant-barrel": 5},
     "fulgora": {"processing-unit": 50, "low-density-structure": 50},
-    "gleba": {**PARTS, "carbon": 50, "landfill": 20},
+    "gleba": {**PARTS, "carbon": 50, "landfill": 20, "iron-plate": 200, "explosives": 100},
     "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
 }
 # what a freighter itself wants aboard over Nauvis (trip=own): a leg eats 400 to 550 magazines, a round 1500, and a rocket lifts a hundred of them or
@@ -48,7 +48,7 @@ TRIPS = {
     "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore", "vulcanus_cast"], {}), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], ROBOTS), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], LAND), (["gleba_line"], ROBOTS), (["gleba", "gleba_cells"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
+    "gleba": ([(["gleba_yard"], {**LAND, "iron-plate": 700, "explosives": 350}), (["gleba_line"], ROBOTS), (["gleba", "gleba_cells"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
     "aquilo": ([(["aquilo_west"], {**LAND, "rocket-fuel": 100}), (["aquilo", "-aquilo_west"], ROBOTS), (["aquilo_lines", "aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 

@@ -108,3 +108,11 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `when arrived kit-spider` right after `game --file spider.lua go ...` is sometimes true at once, sometimes after the walk: at once when another line was
   already watching that spider, because the look it reads is from before the order. One bench run won a fight on the first and lost it on the
   second. Expected: a condition after an action reads a look taken after it. `at +5s` between the two settles it.
+
+- `fk sim play` slows down with the base: at 10,000 pieces the run went at 0.9 of real time while an empty bench goes at 30. Every look (10 s of the
+  game) reads, two or three times over, all that stands in the box round every paste not yet built, 3 to 7 s a read. One mine round whose ghosts are
+  never all built (a nest stood in the way, the spider walked off) keeps the box as wide as the map for good. `lab/run.py` asks the game only for the
+  pieces that are waited for: 0.3 s, the same answers (checked against the whole read over 30 looks). Expected: a look that costs what is pending, and
+  a look interval that a play can name (`play(look=)` has one, the command does not).
+- `game --file X.lua` without a word after it runs with `ARGS` nil, so a script's `ARGS.words[1] or "default"` fails; a word that means nothing cures it.
+- A spidertron cannot ride armed: `board` refuses while its launchers hold anything. (True to its item, only not said in `help`.)

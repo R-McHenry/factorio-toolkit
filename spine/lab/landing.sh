@@ -5,7 +5,7 @@
 export PYTHONPATH=C:/fk; cd /c/fk/spine; N=spine-${4:-survey}; D="C:\\fk\\.game\\$N"; B="--sim --folder $D"
 python lab/block.py $1 ${2:-5h}; P=${1%%,*}
 if [ -z "$AGAIN" ]; then
-python -m fk sim stop --folder $D > /dev/null; rm -f /c/fk/.game/$N/checkpoints/play-*.json      # those of another dock, and the one the stop left
+python -m fk sim stop --folder $D > /dev/null; python -m fk sim stop --folder $D > /dev/null; rm -f /c/fk/.game/$N/checkpoints/play-*.json      # the first stop ends a play, the second the game; those of another dock, and the one the stop left
 python -m fk sim start $([ -f /c/fk/.game/$N/planner/world.json ] || echo --kickoff) --folder $D | tail -1 | cut -c1-100
 python lab/freight.py $P > lab/.dock-$P.lua; cat lab/dock.lua >> lab/.dock-$P.lua
 python -m fk game --file lab/.dock-$P.lua $B
