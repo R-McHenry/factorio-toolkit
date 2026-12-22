@@ -2,9 +2,9 @@ module StarterIron box (7,30) (18,57) {
   parts = Literal<file="kw_armfeed.ent"> @(0,0)
   port mill: in iron-plate @cells (8,57)
   port belts: out iron-plate @cells (8,57)
-  port gears: out iron-plate @cells (11,33)
+  port circuits: out iron-plate @cells (11,33)
   port arms: out iron-plate @(18,31,e)
   port machineFeed: out iron-plate @cells (15,36)
-  net iron: mill -> belts, gears, arms, machineFeed
+  net iron: mill -> belts, circuits, arms, machineFeed
 }
 supply = StarterIron @(0,0)
