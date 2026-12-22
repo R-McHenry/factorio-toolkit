@@ -126,8 +126,10 @@ def scope():
 # New openings share the same views, production table and map labels.
 TIMELINE='kw_mainworks150'
 REVISED='kw_shift120'
-TRACKED=(TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
+CAMPAIGN='kw_forward240'
+TRACKED=(CAMPAIGN,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
+    CAMPAIGN:'Full district deployment',
     TIMELINE:'Quarry, west bank and bus',
     REVISED:'Original AM2 feeder and early arms',
     'kw_presscrew124':'Direct machine collection',
@@ -235,7 +237,24 @@ def supply_rows():
         series=read(run)
         first=series.get(90*3600)
         if first is None:continue
-        data={}; flow={}; construction={}; workshop={}
+        data={}; flow={}; construction={}; workshop={}; campaign={}
+        # Continue to show the actual game totals after the last full map survey.
+        if run==CAMPAIGN:
+            for t,b in sorted(series.items()):
+                if t%3600:continue
+                def made(item):
+                    return b['made'].get(item,0)-first['made'].get(item,0)
+                name,fraction=b['research'][:2]
+                campaign[t//3600]=dict(
+                    builds=[sum(b['stands'].values())-sum(first['stands'].values()),
+                            sum(b['ghosts'].values()),sum(b['alerts'].get('out-of-reach',{}).values()),
+                            b['stands'].get('roboport',0),sum(b['robots']),sum(b['logistic']),
+                            round(100*b['power']['0']['met'],1),
+                            sum(b['alerts'].get('lost',{}).values())-sum(first['alerts'].get('lost',{}).values())],
+                    science=[name.replace('-',' ').capitalize() or 'Idle',round(100*fraction,1)]+
+                            [made(k+'-science-pack') for k in ('automation','logistic','chemical','military','production','utility','space')],
+                    flight=[made(k) for k in ('land-mine','uranium-ore','uranium-fuel-cell','processing-unit',
+                             'low-density-structure','rocket-fuel','rocket-silo','rocket-part','space-platform-starter-pack')])
         for t,b in series.items():
             if t%3600 or t<=90*3600 or t>160*3600:continue
             data[t//3600]=[sum(b['robots'])]+[b['made'].get(k,0)-first['made'].get(k,0)
@@ -260,7 +279,7 @@ def supply_rows():
                  sum(b['stands'].values())-sum(first['stands'].values()),sum(b['ghosts'].values()),
                  flag('out-of-reach'),flag('no-material'),flag('no-fuel'),flag('no-power'),
                  b['stands'].get('roboport',0)]
-        table.append(dict(label=label,run=run,data=data,flow=flow,construction=construction,workshop=workshop))
+        table.append(dict(label=label,run=run,data=data,flow=flow,construction=construction,workshop=workshop,campaign=campaign))
     return table
 
 
@@ -509,8 +528,13 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 #asOf{color:#79e2c9;min-width:95px}#buildTime{min-width:148px;flex:1;margin:0 5px;cursor:pointer}
 #runTotals{color:#b4cedf}#buildLog button:disabled{opacity:.46;cursor:default}
 </style>
-<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
+<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="campaignOpen">Campaign</button><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
 <section id="buildLog" aria-label="Construction timeline"><select id="buildRun" aria-label="Timeline campaign"></select><b id="asOf"></b><button id="backOne" aria-label="Previous field survey">‹</button><input type="range" step="1" id="buildTime" aria-label="Survey time"><button id="nextOne" aria-label="Next field survey">›</button><button id="lastSurvey">Latest survey</button><span id="runTotals" aria-live="polite"></span></section></header>
+<dialog id="campaignPanel"><button id="campaignClose">Close</button><h2>Full district deployment</h2>
+<p>Each row is an in-game reading from the same run. Map surveys stop at 2h39m50s. The game continues to record production, research and construction every minute.</p>
+<div class="metrics"><select aria-label="Campaign measurements" id="campaignMode"><option value="builds">Construction and reach</option><option value="science">Research and science</option><option value="flight">Mines, nuclear and flight</option></select>
+<label><input id="allMinutes" type="checkbox" style="width:auto"> Every minute</label></div>
+<p id="campaignNote"></p><div class="comparison"><table><thead><tr id="campaignHead"></tr></thead><tbody id="campaignRows"></tbody></table></div></dialog>
 <dialog id="progressPanel"><button id="hideProgress">Close</button><h2>Build progress</h2>
 <p>Each site is one building type at one location in the current plan. A survey or a completed order confirms construction at least once. Counts exclude inherited buildings and orbit.</p>
 <div class="metrics"><select aria-label="Recorded run" id="progressRun"></select>
@@ -570,6 +594,30 @@ toggle('mapRun').onclick=()=>{
  toggle('progressPanel').close();waveBox.value='';waveKeys=null;toggle('priority').checked=false;
  survey.value=String(field.surveys.findIndex(s=>s.history&&s.run===rec.run));survey.onchange()
 };
+const fullRun=field.supply.find(s=>s.run==='kw_forward240')?.campaign||{};
+const campaignTimes=Object.keys(fullRun).map(Number).sort((a,b)=>a-b);
+toggle('campaignOpen').hidden=!campaignTimes.length;
+function campaignTable(){
+ const mode=toggle('campaignMode').value||'builds';
+ const [keys,note]={
+  builds:[['Net buildings','Ghosts','Out of reach','Ports','Builders','Haulers','Power met %','Losses'],
+     'Net buildings and combat losses are measured from 1h30. Out of reach counts jobs outside construction range.'],
+  science:[['Current research','Done %','Red','Green','Blue','Military','Purple','Yellow','Space'],
+     'Packs produced since 1h30. Shading marks the first displayed reading with output for each pack.'],
+  flight:[['Mines','Uranium ore','Fuel cells','Processors','Low density structures','Rocket fuel','Silos','Rocket parts','Starter packs'],
+     'Items produced since 1h30. Shading marks the first displayed reading with output for each item.']
+ }[mode];
+ toggle('campaignNote').textContent=note;
+ toggle('campaignHead').innerHTML=['Game time',...keys].map(k=>'<th scope="col">'+k+'</th>').join('');
+ const selected=campaignTimes.filter(t=>toggle('allMinutes').checked||t%10===0||t===campaignTimes.at(-1));
+ toggle('campaignRows').innerHTML=selected.map(t=>'<tr><th scope="row">'+Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')+'m</th>'+fullRun[t][mode].map((v,j)=>{
+  const first=((mode==='science'&&j>=2)||mode==='flight')&&v>0&&t===selected.find(u=>fullRun[u][mode][j]>0);
+  return '<td'+(first?' class="best"':'')+'>'+v.toLocaleString()+'</td>'
+ }).join('')+'</tr>').join('');
+}
+toggle('campaignMode').onchange=toggle('allMinutes').onchange=campaignTable;
+toggle('campaignOpen').onclick=()=>{campaignTable();toggle('campaignPanel').showModal()};
+toggle('campaignClose').onclick=()=>toggle('campaignPanel').close();
 const measures={
  data:[['Builders','Inserters','Drills','AM2s','Belts','Undergrounds','Steel','Red circuits','Ports','Green packs','Military packs'],
        'Each run begins at 1h30. Builders are deployed robots. The other columns count production since then. Shading marks the highest value.'],

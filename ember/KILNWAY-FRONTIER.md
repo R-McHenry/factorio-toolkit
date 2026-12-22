@@ -6,6 +6,33 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Four hours with the full district order
+
+Run `kw_forward240` used [the operating plan](kilnway-open.plan) at `7739d5d`. FK reused its matching prefix to 1h40. The archived orders match the full 1h30 to 4h00 source byte for byte. The run reached tick 864,000. FK returned status 1 because objectives remained unfinished.
+
+Open **Campaign** in the [atlas](Kilnway-atlas.html) for all 151 minute readings. **Build progress** and **View on map** show specific observed sites. The last broad map survey was at 2h39m50s. Production and standing totals continue until 4h00.
+
+| Game time | Net buildings | Ghosts | Outside reach | Ports | Builders | Haulers | Green packs | Blue packs | Military packs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1h30 | 0 | 0 | 0 | 6 | 104 | 50 | 0 | 0 | 0 |
+| 2h00 | 3,708 | 1,270 | 229 | 11 | 165 | 50 | 66 | 44 | 0 |
+| 2h20 | 6,167 | 17,175 | 10,204 | 14 | 206 | 50 | 85 | 58 | 0 |
+| 2h40 | 8,725 | 14,661 | 10,088 | 18 | 241 | 50 | 106 | 62 | 20 |
+| 3h00 | 10,995 | 12,377 | 9,933 | 20 | 241 | 50 | 106 | 74 | 80 |
+| 3h30 | 14,087 | 9,316 | 7,114 | 23 | 261 | 50 | 533 | 128 | 80 |
+| 3h50 | 16,660 | 6,878 | 4,564 | 26 | 404 | 50 | 755 | 228 | 82 |
+| 4h00 | 18,217 | 5,403 | 3,308 | 29 | 448 | 84 | 955 | 278 | 128 |
+
+Net growth and production are measured from 1h30. FK counted 2,770 standing entities at the start and 20,987 at the end. The factory had 168 drills, 148 steel furnaces, 209 AM2s, 13,019 regular belts and 1,098 underground belts installed. Power demand was met at every reading. The swarm added 7,222 net entities during the last hour alone.
+
+Of 23,203 distinct new sites submitted, 23,201 were accepted. Small worms blocked (470,−104) and (461,−108) on the northern iron line. Surveys and completed orders confirmed 8,916 specific addresses. Use the 4h00 totals for the scale of later construction. A site can have been completed after the last survey even if the map still shows its ghost.
+
+**Research and production.** The first two military packs appeared by 2h37. At 2h39m50s ten labs held 18 packs between them. All 18 labs lacked green packs. Four green assemblers had belts and no inserters. Green production stood at 106 through 3h00, then reached 955 by 4h00. Logistic robotics finished by 3h49 and the first new logistic robots appeared by 3h51. Land mines unlocked at 3h55m45s. Research ended 49.4% through worker robot speed 2. Processing units and bulk inserters remained locked. Purple, yellow and space science, uranium ore and fuel cells, rocket parts and launches all remained at zero.
+
+**Defence.** The first losses arrived by 3h46. In total the base lost 37 belts, eight drills, six poles, three inserters and one AM1. No kills were recorded. The 3h58m45s patrol found 28 nests and 22 worms inside the patrol area. All 3,887 perimeter positions remained empty. The first two mine assemblers received their recipes, but no explosives or mines were produced.
+
+The northern chemical plant at (4,−45) was standing with water at (3,−47) by 2h39m50s. Research unlocked explosives by 3h13. The single completion condition for both plants kept the northern recipe off until the cutoff because (4,−39) was still a ghost. Start the two machines independently. Use the first volley to clear the approaches to the working mines before 3h46.
+
 ### Direct machine collection and military science
 
 In the [atlas](Kilnway-atlas.html), select **Compare openings** and **Workshop and mine supplies**. Compare `kw_fastarms132` (**Fast inserters before steel furnaces**) with `kw_presscrew124` (**Direct machine collection**) at 1h35, 1h48 and 2h04. Both started at 1h30 with the red-only fast inserter opening. The second run also changed kiln fuel orders, basic machine pickup, chest and wall shop timing, and when AM2 assembly can draw on the first AM1s.
