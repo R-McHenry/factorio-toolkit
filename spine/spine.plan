@@ -312,6 +312,17 @@ paste out/plant.fkp @0,0 ghosts
       acid1v: paste out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       paste out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
       ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
+      # two more fields of rocks: the first foundry and the first big drill take 70 carbide between them, and the packs' belt fills first
+      game --file spider.lua go -33,-133 -42,-212 -72,-226
+      when arrived kit-spider
+      game --file spider.lua clear radius=20
+      at +2m
+      game --file spider.lua go -42,-212 -33,-133 4,-238
+      when arrived kit-spider
+      game --file spider.lua clear radius=20
+      at +2m
+      game --file spider.lua go -33,-133 -10,-70
+      when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret uranium-rounds-magazine
       when built ore1v and built coal1v and built acid1v and built lime1v
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
@@ -477,7 +488,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
       game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,thruster-fuel>20000 vulcanus:loaded gleba:loaded,quiet>7200 fulgora:loaded aquilo:quiet>7200
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded,quiet>7200 fulgora:loaded aquilo:quiet>7200
       game --file spider.lua trash unrequested=yes
       at +8h
       game --file spider.lua trash unrequested=no
@@ -524,7 +535,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file out/cargo_nauvis.lua hub=albatross trip=aquilo as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,thruster-fuel>20000 vulcanus:loaded gleba:loaded fulgora:loaded,thruster-fuel>20000 aquilo:quiet>60,ice>200,thruster-fuel>20000
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>1500,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>200,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>200,thruster-fuel>15000
       silo1a: paste out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built silo1a
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
@@ -539,8 +550,20 @@ paste out/plant.fkp @0,0 ghosts
       paste out/albatross_full.fkp @0,0 ghosts on platform-4
       game --file out/cargo_aquilo.lua hub=albatross trip=0
       game --file out/cargo_nauvis.lua hub=albatross trip=0 as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>7800,firearm-magazine>3900,railgun-ammo>480,thruster-fuel>20000 fulgora:ice>200,carbon>200,thruster-fuel>20000 aquilo:ice>200,thruster-fuel>20000 solar-system-edge:quiet>60
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>7800,firearm-magazine>3900,railgun-ammo>480,carbon>200 fulgora:ice>200,carbon>200,thruster-fuel>10000 aquilo:ice>200,thruster-fuel>15000 solar-system-edge:quiet>60
       # edge }
+    ]
+    [ # modules into machines that stand, where the thing made is dear: the second mall holds fifty and makes more as they go
+      when built yard and have productivity-module >= 48
+      paste out/mods_silo.fkp @0,0 ghosts
+      paste out/mods_labs.fkp @0,0 ghosts
+      when built lake and have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
+      paste out/mods_blues.fkp @0,0 ghosts
+      paste out/mods_purple.fkp @0,0 ghosts
+      at +30m
+      when have productivity-module >= 48
+      paste out/mods_yellow.fkp @0,0 ghosts
+      paste out/mods_blue.fkp @0,0 ghosts
     ]
   )
 ]

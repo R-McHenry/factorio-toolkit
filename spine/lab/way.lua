@@ -9,7 +9,7 @@ for i = 1, #p - 1 do
   for k = 0, n do
     local x, y = a[1] + (b[1] - a[1]) * k / n, a[2] + (b[2] - a[2]) * k / n
     local t = s.get_tile(x, y)
-    local w = t.valid and t.name:find("water") or not t.valid
+    local w = not t.valid or t.name:find("water") or t.name:find("lava")
     if w and not wet then wet = k elseif not w and wet then runs[#runs + 1] = string.format("%d,%d %d wide", a[1] + (b[1] - a[1]) * wet / n, a[2] + (b[2] - a[2]) * wet / n, k - wet) wet = nil end
   end
   rcon.print(string.format("%d,%d -> %d,%d: ", a[1], a[2], b[1], b[2]) .. (#runs > 0 and table.concat(runs, "; ") or "dry"))
