@@ -5,7 +5,9 @@ from make_lantern import ent
 
 FAR = read_terrain(os.path.join(HERE, "ground-copper.txt"))        # x 150..580, y -180..45
 BAD = HARD | frozenset(FAR.blocking()) | frozenset(FAR.cliffs)
-PORTS = [tuple(map(int, l.split("@(")[1].split(")")[0].split(","))) for l in open(os.path.join(HERE, "copper2.fk")) if "= Port" in l]
+PORTS = ports_of("copper2")
+BOX = (112, -174, 577, 42)
+COVER = beyond(BOX, PORTS + ports_of("iron2") + [(97, 50), (147, 29)])
 
 
 def edit(d, lay):
@@ -26,5 +28,5 @@ GAPS = rect(496, -160, 510, -130)          # where the field's lines go out
 ent("copper2_mines", [f"land-mine {x},{y}" for x, y in ring if (x, y) not in BAD | GAPS and near(x, y)])
 FROM = (517, -149)
 if __name__ == "__main__":
-    d, lay = district("copper2", box=(112, -174, 577, 42), edit=edit, options=dict(work=3_000_000), keep=BAD, over={(129, 37), (117, 37)}, later={"copper2_join": ["j1/", "j2/"]})
+    d, lay = district("copper2", box=BOX, edit=edit, options=dict(work=3_000_000), keep=BAD | COVER, over={(129, 37), (117, 37)}, later={"copper2_join": ["j1/", "j2/"]})
     part("copper2_lines", d, lay, [f"p{i}" for i in range(1, 10)], nets=["a", "b"])

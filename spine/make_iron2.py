@@ -14,5 +14,7 @@ def edit(d, lay):
     return d, stood(lay, poles(line, bad) + [(193, 13), (213, -7), (229, -20)])
 
 
-d, lay = district("iron2", box=(60, -72, 312, 40), edit=edit, keep=rect(108, 31, 150, 42), over={(105, 38), (87, 38)}, later={"iron2_join": ["j1/", "j2/"]})
+BOX = (60, -72, 312, 40)
+PORTS = ports_of("iron2") + [(97, 50), (47, 28), (147, 29)]
+d, lay = district("iron2", box=BOX, edit=edit, keep=rect(108, 31, 150, 42) | beyond(BOX, PORTS), over={(105, 38), (87, 38)}, later={"iron2_join": ["j1/", "j2/"]})
 part("iron2_lines", d, lay, ["bal", "p1", "p2", "p3", "p4"], nets=[n for n in d.nets if n[0] in "az"])       # its roboports show the ground the field stands on

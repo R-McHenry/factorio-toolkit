@@ -120,6 +120,16 @@ def order():
 YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"), lanes=True, ground=True, tier="transport-belt")
 
 
+def beyond(box, ports):
+    """The cells of a box that none of these ports' builders reach: a line may not go there."""
+    return frozenset(c for c in rect(*box) if not any(x - 55 <= c[0] < x + 55 and y - 55 <= c[1] < y + 55 for x, y in ports))
+
+
+def ports_of(fk):
+    """Where a design's ports stand, read off its `pN = Port @(x, y)` lines."""
+    return [tuple(map(int, l.split("@(")[1].split(")")[0].split(","))) for l in open(os.path.join(HERE, fk + ".fk"), encoding="utf8") if "= Port" in l]
+
+
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
              quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=()):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
