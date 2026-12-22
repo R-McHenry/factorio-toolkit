@@ -1,0 +1,45 @@
+# written by make_lantern.py
+$hand -32,-83 W
+recycler -30,-83 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-85 W
+recycler -30,-85 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-87 W
+recycler -30,-87 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-89 W
+recycler -30,-89 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-91 W
+recycler -30,-91 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-93 W
+recycler -30,-93 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-95 W
+recycler -30,-95 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-97 W
+recycler -30,-97 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-99 W
+recycler -30,-99 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-101 W
+recycler -30,-101 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-103 W
+recycler -30,-103 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-105 W
+recycler -30,-105 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-107 W
+recycler -30,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-109 W
+recycler -30,-109 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-111 W
+recycler -30,-111 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-113 W
+recycler -30,-113 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-115 W
+recycler -30,-115 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-117 W
+recycler -30,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-119 W
+recycler -30,-119 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-121 W
+recycler -30,-121 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-123 W
+recycler -30,-123 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+$hand -32,-125 W
+recycler -30,-125 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

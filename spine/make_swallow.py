@@ -40,10 +40,10 @@ L += [f"inserter {x},{y} {d}" for x, y, d in ((11, -5, "W"), (-13, -5, "E"), (11
 # south of the hub: magazines and plates
 L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
 L += ["made: inserter -3,4 S" + when("firearm-magazine", "<", 1700)]       # enough aboard, and the press fills up and stops
-hand("plates", -4, 4, "N", "iron-plate", when("iron-plate", ">", 250))     # the last plates are freight: Gleba's chambers are made of them
+hand("plates", -4, 4, "N", "iron-plate", when("iron-plate", ">", 250))     # the last plates are freight, Gleba's chambers are made of them; the furnaces stop above that, or no ore ever turns to rounds
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
-L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]
+L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 400) for k, x in (("plate", 2), ("plate2", -1))]
 # three bays, one behind the other off the hub's south-west corner (they stand on even cells only, and count only where they touch): with its own ice, ore and rounds aboard the hub alone has 31 slots free
 L += ["cargo-bay -6,4", "cargo-bay -6,8", "cargo-bay -10,8"]
 # power

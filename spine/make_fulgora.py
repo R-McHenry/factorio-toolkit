@@ -1,4 +1,4 @@
-"""Fulgora: the scrap field with the belt it feeds and the bank of recyclers at its end, then the works along the belt."""
+"""Fulgora: the yard; then the scrap field with the belt it feeds and the bank of recyclers at its end, and the works along the belt."""
 from base import *
 from make_lantern import ent
 from make_landfall import ask
@@ -33,8 +33,7 @@ belt = [(X, y, "S") for y in range(top, A - 1)] + [(x, A - 1, "E") for x in rang
     + [(x, top, "W") for x in range(-41, X, -1)] + [(x, top - 1, "W") for x in range(-41, X - 1, -1)] + [(X - 1, top - 1, "S"), (X - 1, top, "E")]
 L += [f"$belt {x},{y} {d}" for x, y, d in belt] + [f"$split -40,{top - 1} W"]
 # the bank: a hand and a recycler every two cells
-for y in range(B - 2, min(ROWS) + 1, -2):
-    L += [f"$hand {OUT_X + 1},{y} W", f"recycler {OUT_X + 3},{y} E{RECYCLER}"]
+ent("bank_scrap", [w for y in range(B - 2, min(ROWS) + 1, -2) for w in (f"$hand {OUT_X + 1},{y} W", f"recycler {OUT_X + 3},{y} E{RECYCLER}")])
 # electromagnetic plants for the works, and recyclers for the bank
 L += ["assembling-machine-2 -70,-96 recipe=iron-stick", "inserter -68,-96 E", "inserter -70,-94 N",
       "inserter -68,-92 E", "inserter -70,-90 N",
@@ -70,11 +69,10 @@ L += ["inserter -33,-76 N" + under("rocket-fuel", 100), "passive-provider-chest 
 ent("fulgora", L)
 
 ent("fulgora_base", ["roboport -5,-28", "substation 5,-28", "substation 5,-20"]
-    + [f"accumulator {x},{y}" for y in range(-32, -19, 2) for x in range(-1, 14, 2) if (x, y) not in ((5, -28), (5, -20))]
+    + [f"accumulator {x},{y}" for y in range(-32, -19, 2) for x in range(-1, 14, 2) if (x, y) not in ((5, -28), (5, -20), (13, -32))]
     + [f"lightning-rod {x},{y}" for x, y in ((-9, -30), (-14, -14), (16, -30), (22, -14), (16, 0), (2, 2), (-12, -2))])
 if __name__ == "__main__":
     district("fulgora_base", box=(-20, -38, 26, 6), planet="fulgora", before=[], later={"fulgora_silo": ["yard/l/silo"]})
-    force(research="all")
-    works = cells(standing_layout(elaborate(os.path.join(HERE, "fulgora.fk"))))
-    district("scrap", box=BOX, planet="fulgora", before=[], keep=works)
-    district("fulgora", box=(-77,) + BOX[1:], planet="fulgora", before=["scrap"], keep={(-59, y) for y in (-86, -85, -79, -78)})      # the scrap's water lies under that column: a pipe going down in it cuts the line (lab/cut.py)
+    # the loop goes first and the works later, along it: one design, two pastes; every pole is in the first
+    district("scrap", src="fulgora.fk", box=(-77,) + BOX[1:], planet="fulgora", before=[], but=("sushi-end",), later={"fulgora": [
+        "hands/", "cap", "super", "hol", "melt", "accu", "lyte", "plate", "crack", "pack", "fuel", "ocean", "heavy", "light", "solution"]})

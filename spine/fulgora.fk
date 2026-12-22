@@ -1,11 +1,34 @@
-# Fulgora: electromagnetic science beside the scrap's belt (scrap.fk). Hands take each plant's circuits, batteries,
-# plates and stone off the belt; what is made of holmium stays off it, on belts and pipes of its own.
-# Oil comes from the ocean, water from ice.
+# Fulgora. The scrap: twelve big drills each feed a recycler; what comes out runs on one loop past everything that takes from it, and at its end a
+# bank of recyclers breaks up what nobody took and sends the pieces round again, ahead of the new scrap. Nothing on the belt can block: the
+# bank takes anything. Its solid fuel and its ice make steam, beside the lightning. Stocks and the site's own makers stand along it.
+# The works: electromagnetic science beside the loop. Hands take each plant's circuits, batteries, plates and stone off it; what is made
+# of holmium stays off it, on belts and pipes of its own. Oil comes from the ocean, water from ice.
 import ChemPlant from "machines.fk"
-import EMPlant, FluidPump, Foundry from "cast.fk"
+import Tank from "power.fk"
+import EMPlant, FluidPump, Foundry, Burner from "cast.fk"
 import Wet from "twin.fk"
 param three = [efficiency-module, efficiency-module, efficiency-module]
+param belt = fast-transport-belt
+param split = fast-splitter
+param hand = bulk-inserter
 
+# the bank: a hand and a recycler every two cells, dropping on the way back
+module Bank<hand> box (-32, -126) (-28, -82) {
+  l = Literal<file="ents/bank_scrap.ent", hand=$hand> @(0, 0)
+  port take: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable, electronic-circuit, plastic-bar, copper-plate, iron-plate, iron-ore, stone-brick @cells box (-31, -126) (-28, -82)
+}
+bank = Bank<hand=$hand> @(0, 0)
+loop = Literal<file="ents/scrap.ent", belt=$belt, split=$split, hand=$hand> @(0, 0)
+ice = ChemPlant<recipe=ice-melting> @(-62, -78, rot 2)
+refined = Wet<recipe=refined-concrete> @(-70, -92, rot 3)
+s1 = Burner<fuel=solid-fuel> @(-65, -100)
+s2 = Burner<fuel=solid-fuel> @(-62, -100)
+s3 = Burner<fuel=solid-fuel> @(-59, -100)
+s4 = Burner<fuel=solid-fuel> @(-56, -100)
+store = Tank<fluid=water> @(-69, -108)          # what the ice gives by night, when the rods carry the load, lasts the day
+net water: ice.out1 -> store.fill, refined.wet, s1.water, s2.water, s3.water, s4.water
+
+# the works
 hands = Literal<file="ents/fulgora.ent"> @(0, 0)
 
 # along the belt's way out: capacitors, the superconductor handed straight to them, holmium
@@ -14,7 +37,7 @@ super = EMPlant<recipe=superconductor, mods=$three> @(-57, -94)
 cap2 = EMPlant<recipe=supercapacitor, mods=$three> @(-53, -95, rot 2)
 hol1 = ChemPlant<recipe=holmium-solution> @(-46, -95, rot 1)
 hol2 = ChemPlant<recipe=holmium-solution> @(-40, -95, rot 1)
-ice = ChemPlant<recipe=ice-melting> @(-36, -95)
+melt = ChemPlant<recipe=ice-melting> @(-36, -95)
 
 # along its way back
 accu = EMPlant<recipe=accumulator, mods=$three> @(-63, -84)
@@ -30,7 +53,7 @@ fuel = Wet<recipe=rocket-fuel> @(-33, -78, rot 1)
 ocean = FluidPump<fluid=heavy-oil> @(-72, -86, rot 3)      # the shore free of cliffs
 
 net heavy: ocean.out -> lyte1.in1, lyte2.in1, crack.in2
-net water: ice.out1 -> hol1.in1, hol2.in1, crack.in1
+net melt: melt.out1 -> hol1.in1, hol2.in1, crack.in1
 net light: crack.out1 -> super.in1, fuel.wet
 net solution: hol1.out1, hol2.out1 -> plate.in1, lyte1.in2, lyte2.in2, pack1.in2, pack2.in2
 net lyte: lyte1.out1 -> cap1.in1, cap2.in1
@@ -38,3 +61,7 @@ net lyte_s: lyte2.out1 -> pack1.in1, pack2.in1
 net plate: plate.take -> super.feed, cap1.feed, cap2.feed
 net caps: cap1.take, cap2.take -> pack1.feed, pack2.feed
 net accu: accu.take -> pack1.feed, pack2.feed
+
+port field: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable @(-44, -130, n)            # what the drills' recyclers drop
+port again: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable, electronic-circuit, plastic-bar, copper-plate, iron-plate, iron-ore, stone-brick @(-27, -82, s)      # and what the bank makes of the rest
+net loop limited "the bank at its end takes whatever comes": field, again -> bank.take, s1.feed, s2.feed, s3.feed, s4.feed, ice.feed, refined.feed, cap1.feed, cap2.feed, super.feed, hol1.feed, hol2.feed, melt.feed, accu.feed, lyte1.feed, lyte2.feed, fuel.feed

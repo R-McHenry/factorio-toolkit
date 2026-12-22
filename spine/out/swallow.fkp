@@ -290,8 +290,8 @@ e bow/l/made inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","
 e bow/l/mag assembling-machine-2 -3,6 recipe=firearm-magazine
 e bow/l/ore inserter 3,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/ore2 inserter 0,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
-e bow/l/plate inserter 2,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
-e bow/l/plate2 inserter -1,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
+e bow/l/plate inserter 2,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true
+e bow/l/plate2 inserter -1,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true
 e bow/l/plates inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/post medium-electric-pole -2,-5
 e c1/m/m asteroid-collector 1,-14

@@ -43,6 +43,7 @@ module Burner<fuel, hand = inserter> box (-1, -11) (1, 1) {
   b = Boiler<fuel=$fuel> @(0, 0)
   e1 = SteamEngine @(0, -4)
   e2 = SteamEngine @(0, -9)
+  port feed: in $fuel @cells box (-1, -1) (1, 0)
   port water: in water @cells box (-1, -1) (1, 0)
   net steam: b.steam -> e1.steam, e2.steam
 }
