@@ -40,12 +40,12 @@ for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8,
     L += [f"gun-turret {x},{y}", f"inserter {hx},{hy} {d}"]
 # south of the hub: magazines and plates
 L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "inserter -3,4 S", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
-hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 400))
+hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 2000))
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]
-# two bays, one behind the other off the hub's south-west corner (they stand on even cells only, and count only where they touch): with its own ice, ore and rounds aboard the hub alone has 31 slots free
-L += ["cargo-bay -6,4", "cargo-bay -6,8"]
+# three bays, one behind the other off the hub's south-west corner (they stand on even cells only, and count only where they touch): with its own ice, ore and rounds aboard the hub alone has 31 slots free
+L += ["cargo-bay -6,4", "cargo-bay -6,8", "cargo-bay -10,8"]
 # power
 for y in (12, 15, 18):
     L += [f"solar-panel {x},{y}" for x in (-9, -6, -3, 2, 5, 8)]

@@ -279,4 +279,4 @@ from dock
       game --file ../out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file ../out/cargo_aquilo.lua hub=albatross trip=keep
 ]
-end +80h
+end +9h27m20s

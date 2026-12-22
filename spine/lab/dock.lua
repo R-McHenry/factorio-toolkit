@@ -29,7 +29,7 @@ local function yard(s, X, Y, mine)          -- mine(name): how many of an item o
   local i = 0
   local function chest() local x, y = -23.5 + i % 8, -5.5 + math.floor(i / 8) return s.find_entity("passive-provider-chest", {X + x, Y + y}) or put("passive-provider-chest", x, y) end
   for name, trip in pairs(TRIPS) do
-    if name:find("%-own$") then trip = name == FIRST .. "-own" and {["firearm-magazine"] = 2000, ["repair-pack"] = 100} or {} end
+    if name:find("%-own$") then trip = name == FIRST .. "-own" and {["firearm-magazine"] = 6000, ["iron-plate"] = 9000, ["repair-pack"] = 100} or {} end
     local any = false
     for item, n in pairs(trip) do if FROM[item] == mine then
       n, any = 2 * n, true                     -- the ship fetches a trip once more while the last of it is being built

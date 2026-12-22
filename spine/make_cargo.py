@@ -9,7 +9,7 @@ from make_landfall import MAKER, ROCKET
 
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
-SLOTS = {"aquilo": 90}           # of a ship's slots (the freighters' 99), what its own ammunition, ore and fuel leave free
+SLOTS = {"aquilo": 90}           # of a ship's slots (the freighters' 119), what its own ammunition, ore and fuel leave free
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
 GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
@@ -27,7 +27,9 @@ KEEP = {
     "gleba": {**PARTS, "carbon": 50, "landfill": 20},
     "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
 }
-OWN = {"firearm-magazine": 500, "repair-pack": 20}      # what the ship itself wants aboard over Nauvis (trip=own)
+# what a freighter itself wants aboard over Nauvis (trip=own): a leg eats 400 to 550 magazines, a round 1500, and a rocket lifts a hundred of them or
+# the plates for 250, made up aboard
+OWN = {"firearm-magazine": 700, "iron-plate": 2000, "repair-pack": 20}
 FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable": 200, "uranium-fuel-cell": 20, "speed-module": 8, "repair-pack": 50}
 # the far ship makes its own rounds: what they are made of (trip=far of Aquilo's), and more of it when it arms for the edge
 WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 800, "iron-plate": 1500, "steel-plate": 300, "copper-cable": 600, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
@@ -98,7 +100,7 @@ if __name__ == "__main__":
     for planet in sys.argv[1:] or [*TRIPS, "nauvis"]:
         rows = []
         trips, made = TRIPS.get(planet, ((), ()))
-        room = SLOTS.get(planet, 71)
+        room = SLOTS.get(planet, 63)
         for i, (files, more) in [(k, ([], v)) for k, v in HOME.items()] if planet == "nauvis" else \
                 list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))] + [(k, ([], v)) for k, v in WAYS.get(planet, {}).items()]:
             c = load(files, more, made if type(i) is int else [])

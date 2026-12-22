@@ -31,22 +31,22 @@ net fu
 net ox
 net wa
 net wb
-w 0 copper bow/l/187 bow/l/193
-w 0 copper bow/l/189 bow/l/190
-w 0 copper bow/l/189 bow/l/198
-w 0 copper bow/l/189 bow/l/post
-w 0 copper bow/l/190 bow/l/192
-w 0 copper bow/l/191 bow/l/201
-w 0 copper bow/l/192 bow/l/193
-w 0 copper bow/l/194 bow/l/197
-w 0 copper bow/l/194 bow/l/203
+w 0 copper bow/l/188 bow/l/194
+w 0 copper bow/l/190 bow/l/191
+w 0 copper bow/l/190 bow/l/199
+w 0 copper bow/l/190 bow/l/post
+w 0 copper bow/l/191 bow/l/193
+w 0 copper bow/l/192 bow/l/202
+w 0 copper bow/l/193 bow/l/194
 w 0 copper bow/l/195 bow/l/198
+w 0 copper bow/l/195 bow/l/204
 w 0 copper bow/l/196 bow/l/199
-w 0 copper bow/l/197 bow/l/post
-w 0 copper bow/l/198 bow/l/199
-w 0 copper bow/l/199 bow/l/202
-w 0 copper bow/l/200 bow/l/202
+w 0 copper bow/l/197 bow/l/200
+w 0 copper bow/l/198 bow/l/post
+w 0 copper bow/l/199 bow/l/200
+w 0 copper bow/l/200 bow/l/203
 w 0 copper bow/l/201 bow/l/203
+w 0 copper bow/l/202 bow/l/204
 w stock red bow/l/cc bow/l/cm
 w stock red bow/l/cc bow/l/co
 w stock red bow/l/cc coal/l/in
@@ -217,42 +217,43 @@ e bow/l/157 inserter -10,22
 e bow/l/159 inserter -3,4 S
 e bow/l/167 cargo-bay -6,4
 e bow/l/168 cargo-bay -6,8
-e bow/l/169 solar-panel -9,12
-e bow/l/170 solar-panel -6,12
-e bow/l/171 solar-panel -3,12
-e bow/l/172 solar-panel 2,12
-e bow/l/173 solar-panel 5,12
-e bow/l/174 solar-panel 8,12
-e bow/l/175 solar-panel -9,15
-e bow/l/176 solar-panel -6,15
-e bow/l/177 solar-panel -3,15
-e bow/l/178 solar-panel 2,15
-e bow/l/179 solar-panel 5,15
-e bow/l/180 solar-panel 8,15
-e bow/l/181 solar-panel -9,18
-e bow/l/182 solar-panel -6,18
-e bow/l/183 solar-panel -3,18
-e bow/l/184 solar-panel 2,18
-e bow/l/185 solar-panel 5,18
-e bow/l/186 solar-panel 8,18
-e bow/l/187 substation 0,15
-e bow/l/189 medium-electric-pole 1,-5
-e bow/l/190 medium-electric-pole 4,1
-e bow/l/191 medium-electric-pole -5,1
-e bow/l/192 medium-electric-pole 1,4
-e bow/l/193 medium-electric-pole 1,8
-e bow/l/194 medium-electric-pole -7,-12
-e bow/l/195 medium-electric-pole 0,-12
-e bow/l/196 medium-electric-pole 6,-12
-e bow/l/197 medium-electric-pole -5,-9
-e bow/l/198 medium-electric-pole 1,-9
-e bow/l/199 medium-electric-pole 5,-9
-e bow/l/200 medium-electric-pole 9,-4
-e bow/l/201 medium-electric-pole -9,-4
-e bow/l/202 medium-electric-pole 11,-7
-e bow/l/203 medium-electric-pole -11,-8
-e bow/l/204 medium-electric-pole 8,22
-e bow/l/205 medium-electric-pole -8,22
+e bow/l/169 cargo-bay -10,8
+e bow/l/170 solar-panel -9,12
+e bow/l/171 solar-panel -6,12
+e bow/l/172 solar-panel -3,12
+e bow/l/173 solar-panel 2,12
+e bow/l/174 solar-panel 5,12
+e bow/l/175 solar-panel 8,12
+e bow/l/176 solar-panel -9,15
+e bow/l/177 solar-panel -6,15
+e bow/l/178 solar-panel -3,15
+e bow/l/179 solar-panel 2,15
+e bow/l/180 solar-panel 5,15
+e bow/l/181 solar-panel 8,15
+e bow/l/182 solar-panel -9,18
+e bow/l/183 solar-panel -6,18
+e bow/l/184 solar-panel -3,18
+e bow/l/185 solar-panel 2,18
+e bow/l/186 solar-panel 5,18
+e bow/l/187 solar-panel 8,18
+e bow/l/188 substation 0,15
+e bow/l/190 medium-electric-pole 1,-5
+e bow/l/191 medium-electric-pole 4,1
+e bow/l/192 medium-electric-pole -5,1
+e bow/l/193 medium-electric-pole 1,4
+e bow/l/194 medium-electric-pole 1,8
+e bow/l/195 medium-electric-pole -7,-12
+e bow/l/196 medium-electric-pole 0,-12
+e bow/l/197 medium-electric-pole 6,-12
+e bow/l/198 medium-electric-pole -5,-9
+e bow/l/199 medium-electric-pole 1,-9
+e bow/l/200 medium-electric-pole 5,-9
+e bow/l/201 medium-electric-pole 9,-4
+e bow/l/202 medium-electric-pole -9,-4
+e bow/l/203 medium-electric-pole 11,-7
+e bow/l/204 medium-electric-pole -11,-8
+e bow/l/205 medium-electric-pole 8,22
+e bow/l/206 medium-electric-pole -8,22
 e bow/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
@@ -265,7 +266,7 @@ e bow/l/ore inserter 3,4 circuit_condition='{"first_signal":{"type":"item","name
 e bow/l/ore2 inserter 0,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/plate inserter 2,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
 e bow/l/plate2 inserter -1,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
-e bow/l/plates inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e bow/l/plates inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":2000}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/post medium-electric-pole -2,-5
 e coal/l/1 crusher 0,-7 recipe=carbonic-asteroid-crushing
 e coal/l/3 inserter 0,-5
@@ -313,10 +314,10 @@ e ~fu/p19 pipe 5,5 W net=fu
 e ~fu/p20 pipe -2,24 W net=fu
 e ~fu/p21 pipe -1,24 W net=fu
 e ~ox/g0 pipe-to-ground -11,25 S net=ox
-e ~ox/g1 pipe-to-ground -11,16 net=ox
-e ~ox/g2 pipe-to-ground -11,15 S net=ox
-e ~ox/g3 pipe-to-ground -11,6 net=ox
-e ~ox/g4 pipe-to-ground -9,4 S net=ox
+e ~ox/g1 pipe-to-ground -11,15 net=ox
+e ~ox/g2 pipe-to-ground -11,14 S net=ox
+e ~ox/g3 pipe-to-ground -11,4 net=ox
+e ~ox/g4 pipe-to-ground -9,2 S net=ox
 e ~ox/g5 pipe-to-ground -9,-5 net=ox
 e ~ox/g6 pipe-to-ground 0,25 E net=ox
 e ~ox/g7 pipe-to-ground -8,25 W net=ox
@@ -330,9 +331,9 @@ e ~ox/p6 pipe -9,25 W net=ox
 e ~ox/p7 pipe -9,26 W net=ox
 e ~ox/p8 pipe -10,26 W net=ox
 e ~ox/p9 pipe -11,26 W net=ox
-e ~ox/p10 pipe -11,5 W net=ox
-e ~ox/p11 pipe -10,5 W net=ox
-e ~ox/p12 pipe -9,5 W net=ox
+e ~ox/p10 pipe -11,3 W net=ox
+e ~ox/p11 pipe -10,3 W net=ox
+e ~ox/p12 pipe -9,3 W net=ox
 e ~ox/p13 pipe -9,-6 W net=ox
 e ~ox/p14 pipe 1,24 W net=ox
 e ~ox/p15 pipe 1,25 W net=ox
