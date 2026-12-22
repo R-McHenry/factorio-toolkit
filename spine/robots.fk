@@ -1,5 +1,6 @@
 # Robot frames (east slot 212-235): engines and electric engines made here, lubricant from the mains at the
 # east end, batteries from the slot below. Frames go back to the spine; a few become construction robots for the network.
+import Keep from "sushi.fk"
 import Assembler, ChemPlant from "machines.fk"
 import Twin, Twin4, WetTwin from "twin.fk"
 import Port from "mall.fk"
@@ -35,7 +36,10 @@ net g: g.take -> eng[0].nb_i, eng[0].sb_i
 net pi: p.take -> eng[0].nc_i, eng[0].sc_i
 net en: eng[0].p_o -> ele[0].na_i, ele[0].sa_i
 net gc: gc -> ele[0].nc_i, ele[0].sc_i, row[0].nc_i, row[0].sc_i, rob.gc
-net ee: ele[0].p_o -> row[0].nb_i, row[0].sb_i
+# engines and frames for robots: the second mall, the planets' silos, logistic robots
+kept = Keep<item=electric-engine-unit, limit=250> @(181, 222)
+kept2 = Keep<item=flying-robot-frame, limit=50> @(181, 232)
+net ee: ele[0].p_o -> row[0].nb_i, row[0].sb_i, kept.feed
 net ba: ba -> row[0].nd_i, row[0].sd_i
 net lube: lube -> ele[-1].nw_i, ele[-1].sw_i
-net frames: row[0].p_o -> frames, rob.frame
+net frames: row[0].p_o -> frames, rob.frame, kept2.feed

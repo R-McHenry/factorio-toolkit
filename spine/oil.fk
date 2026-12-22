@@ -1,6 +1,7 @@
 # Oil and what is made of it, east of the steel column: refineries in a row, their three products each in a
 # tank, a pump behind each tank that opens to the crackers above a level, and the chemical plants in one
 # row (y 152). Plastic and sulfur leave west to their lanes; acid, lubricant and light oil leave east to the mains.
+import Keep from "sushi.fk"
 import Refinery, ChemPlant, Assembler from "machines.fk"
 import Tank from "power.fk"
 
@@ -79,6 +80,7 @@ net plastic: pl1.take, pl2.take, pl3.take -> plastic
 net sulfur: su1.take -> sulfur, ac1.feed, ex1.feed
 net iron: iron -> ac1.feed
 net steel: steel -> mines.steel
-net boom: ex1.take -> mines.boom
+kept = Keep<item=explosives, limit=1000> @(192, 155)      # for robots: the far ship's rockets
+net boom: ex1.take -> mines.boom, kept.feed
 net acid: ac1.out1 -> acid.fill, acid_out
 net lube: lu1.out1 -> lube.fill, lube_out

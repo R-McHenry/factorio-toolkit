@@ -13,6 +13,10 @@ inst heavy module origin 188,125 rot 0 box -1,-1,1,1
 inst heavy/m literal origin 188,125 rot 0
 inst hs module origin 188,130 rot 2 box 0,-1,0,0
 inst hs/p literal origin 188,130 rot 2
+inst kept module origin 192,155 rot 0 box 0,0,0,2
+inst kept/b literal origin 192,155 rot 0
+inst kept/c literal origin 192,157 rot 0
+inst kept/l literal origin 192,156 rot 0
 inst lc1 module origin 180,137 rot 0 box -1,-1,1,1
 inst lc1/m literal origin 180,137 rot 0
 inst lc2 module origin 175,137 rot 0 box -1,-1,1,1
@@ -66,27 +70,28 @@ net sulfur
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0 +power/p9
-w 0 copper +power/p0 +power/p22
-w 0 copper +power/p1 +power/p13
-w 0 copper +power/p2 +power/p6
-w 0 copper +power/p2 +power/p14
-w 0 copper +power/p3 +power/p25
+w 0 copper +power/p0 +power/p14
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p1 +power/p9
+w 0 copper +power/p1 +power/p25
+w 0 copper +power/p2 +power/p13
+w 0 copper +power/p3 +power/p26
 w 0 copper +power/p3 +stands/p152_151
 w 0 copper +power/p4 +power/p10
-w 0 copper +power/p4 +power/p21
 w 0 copper +power/p4 +power/p22
+w 0 copper +power/p4 +power/p25
 w 0 copper +power/p5 +power/p17
-w 0 copper +power/p5 +power/p20
-w 0 copper +power/p7 +power/p21
+w 0 copper +power/p5 +power/p21
+w 0 copper +power/p6 +power/p20
+w 0 copper +power/p7 +power/p22
 w 0 copper +power/p8 +power/p18
 w 0 copper +power/p8 +power/p19
 w 0 copper +power/p10 +power/p17
 w 0 copper +power/p11 +power/p13
-w 0 copper +power/p11 +power/p20
-w 0 copper +power/p11 +power/p25
-w 0 copper +power/p12 +power/p21
+w 0 copper +power/p11 +power/p21
+w 0 copper +power/p11 +power/p26
+w 0 copper +power/p12 +power/p22
+w 0 copper +power/p14 +power/p20
 w 0 copper +power/p15 +power/p19
 w 0 copper +power/p16 +power/p18
 w 0 copper +power/p16 +power/p23
@@ -111,9 +116,9 @@ w 0 copper +stands/p152_139 +stands/p152_145
 w 0 copper +stands/p152_145 +stands/p152_151
 w hw red heavy/m/m hs/p/m
 w lw red light/m/m ls/p/m
-e +power/p0 small-electric-pole 179,151 power=0
-e +power/p1 small-electric-pole 168,154 power=0
-e +power/p2 small-electric-pole 191,152 power=0
+e +power/p0 small-electric-pole 191,155 power=0
+e +power/p1 small-electric-pole 179,151 power=0
+e +power/p2 small-electric-pole 168,154 power=0
 e +power/p3 small-electric-pole 158,152 power=0
 e +power/p4 small-electric-pole 177,140 power=0
 e +power/p5 small-electric-pole 168,140 power=0
@@ -131,12 +136,13 @@ e +power/p16 small-electric-pole 168,116 power=0
 e +power/p17 small-electric-pole 168,134 power=0
 e +power/p18 small-electric-pole 169,114 power=0
 e +power/p19 small-electric-pole 177,114 power=0
-e +power/p20 small-electric-pole 166,147 power=0
-e +power/p21 small-electric-pole 184,138 power=0
-e +power/p22 small-electric-pole 177,144 power=0
+e +power/p20 small-electric-pole 189,148 power=0
+e +power/p21 small-electric-pole 166,147 power=0
+e +power/p22 small-electric-pole 184,138 power=0
 e +power/p23 small-electric-pole 166,123 power=0
 e +power/p24 small-electric-pole 159,121 power=0
-e +power/p25 small-electric-pole 164,148 power=0
+e +power/p25 small-electric-pole 177,144 power=0
+e +power/p26 small-electric-pole 164,148 power=0
 e +stands/p145_116 small-electric-pole 145,116
 e +stands/p145_118 small-electric-pole 145,118
 e +stands/p145_122 small-electric-pole 145,122
@@ -162,6 +168,8 @@ e gas/m/m storage-tank 160,125
 e hc/m/m chemical-plant 188,137 recipe=heavy-oil-cracking
 e heavy/m/m storage-tank 188,125
 e hs/p/m pump 188,130 S circuit_condition='{"comparator":">","constant":5000,"first_signal":{"name":"heavy-oil","type":"fluid"}}' circuit_enabled=true
+e kept/b/b transport-belt 192,155 S
+e kept/l/h inserter 192,156 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"explosives","type":"item"}}'
 e lc1/m/m chemical-plant 180,137 recipe=light-oil-cracking
 e lc2/m/m chemical-plant 175,137 recipe=light-oil-cracking
 e lc3/m/m chemical-plant 170,137 recipe=light-oil-cracking
@@ -196,6 +204,9 @@ e ~acid/p7 pipe 201,146 S net=acid
 e ~acid/p8 pipe 200,146 S net=acid
 e ~acid/p9 pipe 199,146 S net=acid
 e ~boom/b0 transport-belt 190,153 S net=boom
+e ~boom/b1 transport-belt 190,154 E net=boom
+e ~boom/b2 transport-belt 191,154 E net=boom
+e ~boom/b3 transport-belt 192,154 S net=boom
 e ~boom/i0 long-handed-inserter 192,153 W net=boom
 e ~boom/i1 fast-inserter 189,153 W net=boom
 e ~coal/b0 transport-belt 159,157 net=coal host=sulfur

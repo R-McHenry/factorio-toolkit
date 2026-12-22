@@ -1,0 +1,49 @@
+fkp 3 wares
+inst w module origin 0,0 rot 0 box 205,216,212,245
+inst w/l literal origin 0,0 rot 0
+net l
+cover power
+cover stands
+w 0 copper +stands/p194_215 +stands/p194_224
+w 0 copper +stands/p194_215 +stands/p196_215
+w 0 copper +stands/p194_224 +stands/p194_231
+w 0 copper +stands/p194_224 +stands/p200_225
+w 0 copper +stands/p200_225 w/l/12
+w 0 copper w/l/6 w/l/12
+w 0 copper w/l/12 w/l/18
+w 0 copper w/l/18 w/l/24
+e +stands/p194_215 medium-electric-pole 194,215
+e +stands/p194_224 medium-electric-pole 194,224
+e +stands/p194_231 medium-electric-pole 194,231
+e +stands/p196_215 medium-electric-pole 196,215
+e +stands/p200_225 medium-electric-pole 200,225
+e w/l/2 requester-chest 206,219 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"barrel","quality":"normal"}],"index":1}]}'
+e w/l/3 inserter 207,219 W
+e w/l/4 inserter 207,221 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lubricant-barrel"},"comparator":"<","constant":10}'
+e w/l/5 passive-provider-chest 206,221
+e w/l/6 medium-electric-pole 207,220
+e w/l/7 assembling-machine-2 209,223 recipe=barrel
+e w/l/8 requester-chest 206,222 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e w/l/9 inserter 207,222 W
+e w/l/10 inserter 207,224 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"barrel"},"comparator":"<","constant":10}'
+e w/l/11 passive-provider-chest 206,224
+e w/l/12 medium-electric-pole 207,223
+e w/l/13 assembling-machine-2 209,226 recipe=logistic-robot
+e w/l/14 requester-chest 206,225 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"flying-robot-frame","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e w/l/15 inserter 207,225 W
+e w/l/16 inserter 207,227 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-robot"},"comparator":"<","constant":60}'
+e w/l/17 passive-provider-chest 206,227
+e w/l/18 medium-electric-pole 207,226
+e w/l/19 assembling-machine-2 209,229 recipe=accumulator
+e w/l/20 requester-chest 206,228 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":25,"index":2,"name":"battery","quality":"normal"}],"index":1}]}'
+e w/l/21 inserter 207,228 W
+e w/l/22 inserter 207,230 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":100}'
+e w/l/23 passive-provider-chest 206,230
+e w/l/24 medium-electric-pole 207,229
+e w/l/fill assembling-machine-2 209,220 recipe=lubricant-barrel
+e ~l/p0 pipe 209,218 net=l
+e ~l/p1 pipe 209,217 net=l
+e ~l/p2 pipe 209,216 net=l
+e ~l/p3 pipe 210,216 net=l
+e ~l/p4 pipe 211,216 net=l
+e ~l/p5 pipe 212,216 net=l

@@ -1,5 +1,6 @@
 # Concrete for the silo, the landing pad, the reactors: one maker between the brick lane and the water main.
-# Its iron ore, one for ten, comes by robot.
+# Its iron ore, one for ten, comes by robot from a chest beside the first iron column (oretap.fk). South of it the same concrete is refined
+# for the planets, with sticks made at its side.
 import Requester from "machines.fk"
 module Stock box (-1, -1) (3, 1) {
   a = Literal<file="ents/concrete.ent"> @(0, 0)
@@ -12,6 +13,11 @@ c = Stock @(147, 101)
 ore = Requester<item=iron-ore, count=20> @(143, 100)
 port brick: in stone-brick @(141, 104, w) rate=0.4/s
 port water: in water @(157, 100, e) rate=8/s
+module Refined box (147, 101) (157, 107) {
+  l = Literal<file="ents/refined.ent"> @(0, 0)
+  port wet: in @r.fluid1
+}
+fine = Refined @(0, 0)
 net b: brick -> c.feed rate=0.4/s
 net o: ore.take -> c.feed rate=0.08/s
-net w: water -> c.wet
+net w: water -> c.wet, fine.wet

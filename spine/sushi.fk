@@ -49,6 +49,17 @@ module OntoLine<item, limit, hand = inserter, belt = transport-belt> box (0, -1)
   port gate: wire h.circuit
 }
 
+# Off the loop into the network's stock while the network holds fewer than `limit`: a mall's loop carries what the bus
+# does, so a hand and a chest inside it are a store for robots, a planet's freight or a ship's.
+module Off<item, limit, hand = fast-inserter> box (0, 0) (0, 1) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  c = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 1)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: connect_to_logistic_network = true
+  set h: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+}
+
 # An Onto that robots feed, for what a mall takes a few of.
 module OntoAsk<item, limit, count, hand = inserter> box (0, -1) (0, 0) {
   c = Requester<item=$item, count=$count> @(0, -1)

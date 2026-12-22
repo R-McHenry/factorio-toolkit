@@ -1,7 +1,8 @@
 """What every make script of this run shares: the ground, what earlier districts stand on, and the
 compile steps in one call.
 
-    from base import district
+    from base import json
+import district
     district("mall", box=(45, 114, 97, 134))        # mall.fk -> out/mall.fkp
 
 A district routes and puts its poles inside its own box and keeps off the ground's obstacles and
@@ -117,10 +118,11 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=()):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
-    changed (design, layout) between the route and the wires. `gone`: earlier districts (scaffolding) that no
+    changed (design, layout) between the route and the wires. `hold`: pieces (by the start of their key) left out of the
+    file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research)
     HARD = hard(planet) if planet else globals()["HARD"]
@@ -160,6 +162,9 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
         lay = tie(merge(lay, c.layout))
     # a port's own belt on the cell where a standing line comes up would take the underground's place
     lay = lay.with_entities(remove=[k for k, e in lay.entities.items() if e.name.endswith("transport-belt") and tuple(lay.xy(e)) in stands.under])
+    if hold:
+        held(name, [(e.name, *lay.xy(e)) for k, e in lay.entities.items() if k.startswith(tuple(hold))])
+        lay = lay.with_entities(remove=[k for k in lay.entities if k.startswith(tuple(hold))])
     w = write_layout(lay, os.path.join(OUT, name + ".fkp"))
     lone = islands(read_layout(os.path.join(OUT, name + ".fkp")))
     if lone:
@@ -171,6 +176,14 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     if not quiet:
         print("  bill", bill(lay))
     return d, lay
+
+
+def held(name, pieces):
+    """Notes what a district leaves for later, in ents/held.json."""
+    p = os.path.join(HERE, "ents", "held.json")
+    was = json.load(open(p)) if os.path.exists(p) else {}
+    was[name] = pieces
+    json.dump(was, open(p, "w"), indent=1, sort_keys=True)
 
 
 def tie(lay):

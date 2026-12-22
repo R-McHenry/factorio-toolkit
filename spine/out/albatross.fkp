@@ -1,89 +1,111 @@
 fkp 3 albatross
 inst coal module origin 0,0 rot 0 box -1,-8,0,-5
 inst coal/l literal origin 0,0 rot 0
-inst fuel module origin 8,11 rot 0 box -1,-1,1,1
-inst fuel/m literal origin 8,11 rot 0
-inst hull module origin 0,0 rot 0 box -17,-18,16,31
+inst enough module origin 1,34 rot 3 box 0,-1,0,0
+inst enough/p literal origin 1,34 rot 3
+inst fuel module origin 8,19 rot 0 box -1,-1,1,1
+inst fuel/m literal origin 8,19 rot 0
+inst hull module origin 0,0 rot 0 box -17,-18,16,43
 inst hull/l literal origin 0,0 rot 0
 inst ice module origin 3,0 rot 0 box -1,-8,0,-5
 inst ice/l literal origin 3,0 rot 0
 inst metal module origin -3,0 rot 0 box -1,-8,0,-5
 inst metal/l literal origin -3,0 rot 0
-inst oxid module origin -9,11 rot 0 box -1,-1,1,1
-inst oxid/m literal origin -9,11 rot 0
-inst r module origin 0,7 rot 0 box -2,-2,2,2
-inst r/m literal origin 0,7 rot 0
-inst se1 module origin 5,12 rot 0 box -1,-2,1,2
-inst se1/m literal origin 5,12 rot 0
-inst se2 module origin 5,17 rot 0 box -1,-2,1,2
-inst se2/m literal origin 5,17 rot 0
-inst sw1 module origin -5,12 rot 0 box -1,-2,1,2
-inst sw1/m literal origin -5,12 rot 0
-inst sw2 module origin -5,17 rot 0 box -1,-2,1,2
-inst sw2/m literal origin -5,17 rot 0
-inst t1 module origin -4,28 rot 0 box -2,-2,1,2
-inst t1/l literal origin -4,28 rot 0
-inst t2 module origin 4,28 rot 0 box -2,-2,1,2
-inst t2/l literal origin 4,28 rot 0
-inst tfu module origin 5,22 rot 0 box -1,-1,1,1
-inst tfu/m literal origin 5,22 rot 0
-inst tox module origin -6,22 rot 0 box -1,-1,1,1
-inst tox/m literal origin -6,22 rot 0
+inst oxid module origin -9,19 rot 0 box -1,-1,1,1
+inst oxid/m literal origin -9,19 rot 0
+inst r module origin 0,19 rot 0 box -2,-2,2,2
+inst r/m literal origin 0,19 rot 0
+inst se1 module origin 5,24 rot 0 box -1,-2,1,2
+inst se1/m literal origin 5,24 rot 0
+inst se2 module origin 5,29 rot 0 box -1,-2,1,2
+inst se2/m literal origin 5,29 rot 0
+inst slow module origin -2,34 rot 3 box 0,-1,0,0
+inst slow/p literal origin -2,34 rot 3
+inst sw1 module origin -5,24 rot 0 box -1,-2,1,2
+inst sw1/m literal origin -5,24 rot 0
+inst sw2 module origin -5,29 rot 0 box -1,-2,1,2
+inst sw2/m literal origin -5,29 rot 0
+inst t1 module origin -4,40 rot 0 box -2,-2,1,2
+inst t1/l literal origin -4,40 rot 0
+inst t2 module origin 4,40 rot 0 box -2,-2,1,2
+inst t2/l literal origin 4,40 rot 0
+inst tfu module origin 5,34 rot 0 box -1,-1,1,1
+inst tfu/m literal origin 5,34 rot 0
+inst tox module origin -6,34 rot 0 box -1,-1,1,1
+inst tox/m literal origin -6,34 rot 0
 inst w1 module origin -9,6 rot 0 box -1,-1,1,1
 inst w1/m literal origin -9,6 rot 0
 inst w2 module origin 8,6 rot 0 box -1,-1,1,1
 inst w2/m literal origin 8,6 rot 0
 inst want module origin 9,2 rot 0 box 0,-1,1,0
 inst want/l literal origin 9,2 rot 0
-inst xe module origin 3,7 rot 1 box -1,-1,1,0
-inst xe/m literal origin 3,7 rot 1
-inst xw module origin -3,7 rot 3 box -1,-1,1,0
-inst xw/m literal origin -3,7 rot 3
+inst xe module origin 3,19 rot 1 box -1,-1,1,0
+inst xe/m literal origin 3,19 rot 1
+inst xw module origin -3,19 rot 3 box -1,-1,1,0
+inst xw/m literal origin -3,19 rot 3
 net fu
+net fu2
+net fu3
 net ox
 net ste
 net stw
 net water
-w 0 copper hull/l/235 hull/l/243
-w 0 copper hull/l/235 hull/l/248
-w 0 copper hull/l/235 hull/l/post
-w 0 copper hull/l/236 hull/l/237
-w 0 copper hull/l/236 hull/l/241
-w 0 copper hull/l/237 hull/l/242
-w 0 copper hull/l/238 hull/l/243
-w 0 copper hull/l/239 hull/l/244
-w 0 copper hull/l/240 hull/l/245
-w 0 copper hull/l/242 hull/l/247
-w 0 copper hull/l/243 hull/l/244
-w 0 copper hull/l/244 hull/l/245
-w 0 copper hull/l/245 hull/l/246
-w 0 copper hull/l/247 hull/l/249
-w 0 copper hull/l/247 hull/l/post
-w 0 copper hull/l/249 hull/l/251
-w 0 copper hull/l/250 hull/l/251
-w 0 copper hull/l/250 hull/l/252
-w 0 copper hull/l/251 hull/l/263
-w 0 copper hull/l/252 hull/l/254
-w 0 copper hull/l/252 hull/l/256
-w 0 copper hull/l/253 hull/l/255
-w 0 copper hull/l/253 hull/l/257
-w 0 copper hull/l/254 hull/l/258
-w 0 copper hull/l/257 hull/l/259
-w 0 copper hull/l/258 hull/l/260
-w 0 copper hull/l/259 hull/l/261
-w 0 copper hull/l/259 hull/l/266
-w 0 copper hull/l/260 hull/l/262
-w 0 copper hull/l/261 hull/l/267
-w 0 copper hull/l/262 hull/l/268
-w 0 copper hull/l/263 hull/l/264
-w 0 copper hull/l/263 hull/l/266
-w 0 copper hull/l/264 hull/l/265
-w 0 copper hull/l/267 hull/l/269
-w 0 copper hull/l/268 hull/l/270
-w have green =have/p1 =have/p2
-w have green =have/p1 want/l/d.in
-w have green =have/p2 hull/l/mw
-w have green hull/l/me hull/l/read
+w 0 copper hull/l/305 hull/l/313
+w 0 copper hull/l/305 hull/l/318
+w 0 copper hull/l/305 hull/l/post
+w 0 copper hull/l/306 hull/l/307
+w 0 copper hull/l/306 hull/l/311
+w 0 copper hull/l/307 hull/l/312
+w 0 copper hull/l/308 hull/l/313
+w 0 copper hull/l/309 hull/l/314
+w 0 copper hull/l/310 hull/l/315
+w 0 copper hull/l/312 hull/l/317
+w 0 copper hull/l/313 hull/l/314
+w 0 copper hull/l/314 hull/l/315
+w 0 copper hull/l/315 hull/l/316
+w 0 copper hull/l/317 hull/l/319
+w 0 copper hull/l/317 hull/l/post
+w 0 copper hull/l/318 hull/l/320
+w 0 copper hull/l/320 hull/l/321
+w 0 copper hull/l/320 hull/l/322
+w 0 copper hull/l/322 hull/l/324
+w 0 copper hull/l/322 hull/l/326
+w 0 copper hull/l/323 hull/l/325
+w 0 copper hull/l/323 hull/l/327
+w 0 copper hull/l/324 hull/l/328
+w 0 copper hull/l/327 hull/l/350
+w 0 copper hull/l/328 hull/l/351
+w 0 copper hull/l/329 hull/l/341
+w 0 copper hull/l/329 hull/l/350
+w 0 copper hull/l/330 hull/l/342
+w 0 copper hull/l/330 hull/l/351
+w 0 copper hull/l/331 hull/l/333
+w 0 copper hull/l/331 hull/l/340
+w 0 copper hull/l/331 hull/l/341
+w 0 copper hull/l/332 hull/l/334
+w 0 copper hull/l/332 hull/l/342
+w 0 copper hull/l/333 hull/l/343
+w 0 copper hull/l/334 hull/l/344
+w 0 copper hull/l/335 hull/l/343
+w 0 copper hull/l/335 hull/l/346
+w 0 copper hull/l/336 hull/l/344
+w 0 copper hull/l/336 hull/l/347
+w 0 copper hull/l/337 hull/l/338
+w 0 copper hull/l/337 hull/l/340
+w 0 copper hull/l/338 hull/l/339
+w 0 copper hull/l/338 hull/l/342
+w 0 copper hull/l/339 hull/l/345
+w 0 copper hull/l/348 hull/l/350
+w 0 copper hull/l/349 hull/l/351
+w have green =have/p1 hull/l/me1
+w have green =have/p1 hull/l/me2
+w have green =have/p2 hull/l/mw1
+w have green =have/p2 hull/l/mw2
+w have green =have/p3 =have/p4
+w have green =have/p3 want/l/d.in
+w have green =have/p4 =have/p5
+w have green =have/p5 hull/l/mw1
+w have green hull/l/me1 hull/l/read
 w have green hull/l/read want/l/d.in
 w heat red hull/l/cell r/m/m
 w short green hull/l/src1 hull/l/src2
@@ -91,10 +113,14 @@ w short green hull/l/src2 want/l/d.out
 w stock red =stock/p1 hull/l/fu
 w stock red =stock/p1 hull/l/plate
 w stock red =stock/p2 hull/l/ox
-w stock red =stock/p2 hull/l/rail
+w stock red =stock/p2 slow/p/m
+w stock red =stock/p3 =stock/p4
+w stock red =stock/p3 hull/l/fu
+w stock red =stock/p4 enough/p/m
 w stock red coal/l/in hull/l/cc
 w stock red coal/l/in hull/l/post
 w stock red coal/l/in ice/l/in
+w stock red enough/p/m slow/p/m
 w stock red hull/l/cc hull/l/cm
 w stock red hull/l/cc hull/l/co
 w stock red hull/l/mag hull/l/ore
@@ -104,288 +130,375 @@ w stock red hull/l/post metal/l/in
 w stock red hull/l/rail hull/l/rocket
 w stock red hull/l/rocket metal/l/in
 w want/bill red want/l/d.in want/l/k
-e =have/p1 medium-electric-pole 3,4
-e =have/p2 medium-electric-pole -5,4
-e =stock/p1 medium-electric-pole 5,4
-e =stock/p2 medium-electric-pole -6,4
+e =have/p1 medium-electric-pole 12,14
+e =have/p2 medium-electric-pole -13,14
+e =have/p3 medium-electric-pole 8,2
+e =have/p4 medium-electric-pole 1,4
+e =have/p5 medium-electric-pole -5,4
+e =stock/p1 medium-electric-pole 6,11
+e =stock/p2 medium-electric-pole -8,27
+e =stock/p3 medium-electric-pole 9,22
+e =stock/p4 medium-electric-pole 7,28
 e coal/l/1 crusher 0,-7 recipe=carbonic-asteroid-crushing
 e coal/l/3 inserter 0,-5
 e coal/l/in inserter -1,-5 S circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e fuel/m/m chemical-plant 8,11 recipe=thruster-fuel
-e hull/l/1 transport-belt 11,25
-e hull/l/2 transport-belt 11,24
-e hull/l/3 transport-belt 11,23
-e hull/l/4 transport-belt 11,22
-e hull/l/5 transport-belt 11,21
-e hull/l/6 transport-belt 11,20
-e hull/l/7 transport-belt 11,19
-e hull/l/8 transport-belt 11,18
-e hull/l/9 transport-belt 11,17
-e hull/l/10 transport-belt 11,16
-e hull/l/11 transport-belt 11,15
-e hull/l/12 transport-belt 11,14
-e hull/l/13 transport-belt 11,13
-e hull/l/14 transport-belt 11,12
-e hull/l/15 transport-belt 11,11
-e hull/l/16 transport-belt 11,10
-e hull/l/17 transport-belt 11,9
-e hull/l/18 transport-belt 11,8
-e hull/l/19 transport-belt 11,7
-e hull/l/20 transport-belt 11,6
-e hull/l/21 transport-belt 11,5
-e hull/l/22 transport-belt 11,4
-e hull/l/24 transport-belt 11,2
-e hull/l/25 transport-belt 11,1
-e hull/l/26 transport-belt 11,0
-e hull/l/27 transport-belt 11,-1
-e hull/l/28 transport-belt 11,-2
-e hull/l/29 transport-belt 11,-3
-e hull/l/30 transport-belt 11,-4
-e hull/l/31 transport-belt 11,-5
-e hull/l/32 transport-belt 11,-6
-e hull/l/33 transport-belt 11,-7
-e hull/l/34 transport-belt 11,-8
-e hull/l/35 transport-belt 11,-9
-e hull/l/36 transport-belt 11,-10
-e hull/l/37 transport-belt 11,-11 W
-e hull/l/38 transport-belt 10,-11 W
-e hull/l/39 transport-belt 9,-11 W
-e hull/l/40 transport-belt 8,-11 W
-e hull/l/41 transport-belt 7,-11 W
-e hull/l/42 transport-belt 6,-11 W
-e hull/l/43 transport-belt 5,-11 W
-e hull/l/44 transport-belt 4,-11 W
-e hull/l/45 transport-belt 3,-11 W
-e hull/l/46 transport-belt 2,-11 W
-e hull/l/47 transport-belt 1,-11 W
-e hull/l/48 transport-belt 0,-11 W
-e hull/l/49 transport-belt -1,-11 W
-e hull/l/50 transport-belt -2,-11 W
-e hull/l/51 transport-belt -3,-11 W
-e hull/l/52 transport-belt -4,-11 W
-e hull/l/53 transport-belt -5,-11 W
-e hull/l/54 transport-belt -6,-11 W
-e hull/l/55 transport-belt -7,-11 W
-e hull/l/56 transport-belt -8,-11 W
-e hull/l/57 transport-belt -9,-11 W
-e hull/l/58 transport-belt -10,-11 W
-e hull/l/59 transport-belt -11,-11 W
-e hull/l/60 transport-belt -12,-11 S
-e hull/l/61 transport-belt -12,-10 S
-e hull/l/62 transport-belt -12,-9 S
-e hull/l/63 transport-belt -12,-8 S
-e hull/l/64 transport-belt -12,-7 S
-e hull/l/65 transport-belt -12,-6 S
-e hull/l/66 transport-belt -12,-5 S
-e hull/l/67 transport-belt -12,-4 S
-e hull/l/68 transport-belt -12,-3 S
-e hull/l/69 transport-belt -12,-2 S
-e hull/l/70 transport-belt -12,-1 S
-e hull/l/71 transport-belt -12,0 S
-e hull/l/72 transport-belt -12,1 S
-e hull/l/73 transport-belt -12,2 S
-e hull/l/74 transport-belt -12,3 S
-e hull/l/75 transport-belt -12,4 S
-e hull/l/76 transport-belt -12,5 S
-e hull/l/77 transport-belt -12,6 S
-e hull/l/78 transport-belt -12,7 S
-e hull/l/79 transport-belt -12,8 S
-e hull/l/80 transport-belt -12,9 S
-e hull/l/81 transport-belt -12,10 S
-e hull/l/82 transport-belt -12,11 S
-e hull/l/83 transport-belt -12,12 S
-e hull/l/84 transport-belt -12,13 S
-e hull/l/85 transport-belt -12,14 S
-e hull/l/86 transport-belt -12,15 S
-e hull/l/87 transport-belt -12,16 S
-e hull/l/88 transport-belt -12,17 S
-e hull/l/89 transport-belt -12,18 S
-e hull/l/90 transport-belt -12,19 S
-e hull/l/91 transport-belt -12,20 S
-e hull/l/92 transport-belt -12,21 S
-e hull/l/93 transport-belt -12,22 S
-e hull/l/94 transport-belt -12,23 S
-e hull/l/95 transport-belt -12,24 S
-e hull/l/96 transport-belt -12,25 E
-e hull/l/97 transport-belt -11,25 E
-e hull/l/98 transport-belt -10,25 E
-e hull/l/99 transport-belt -9,25 E
-e hull/l/100 transport-belt -8,25 E
-e hull/l/101 transport-belt -7,25 E
-e hull/l/102 transport-belt -6,25 E
-e hull/l/103 transport-belt -5,25 E
-e hull/l/104 transport-belt -4,25 E
-e hull/l/105 transport-belt -3,25 E
-e hull/l/106 transport-belt -2,25 E
-e hull/l/107 transport-belt -1,25 E
-e hull/l/108 transport-belt 0,25 E
-e hull/l/109 transport-belt 1,25 E
-e hull/l/110 transport-belt 2,25 E
-e hull/l/111 transport-belt 3,25 E
-e hull/l/112 transport-belt 4,25 E
-e hull/l/113 transport-belt 5,25 E
-e hull/l/114 transport-belt 6,25 E
-e hull/l/115 transport-belt 7,25 E
-e hull/l/116 transport-belt 8,25 E
-e hull/l/117 transport-belt 9,25 E
-e hull/l/118 transport-belt 10,25 E
-e hull/l/119 transport-belt 5,0
-e hull/l/120 transport-belt 5,-1 E
-e hull/l/121 transport-belt 6,-1 E
-e hull/l/122 transport-belt 7,-1 E
-e hull/l/123 transport-belt 8,-1 E
-e hull/l/124 transport-belt 9,-1 E
-e hull/l/125 transport-belt 10,-1 E
-e hull/l/128 asteroid-collector -7,-14
-e hull/l/129 long-handed-inserter -7,-12
-e hull/l/130 asteroid-collector 1,-14
-e hull/l/131 long-handed-inserter 1,-12
-e hull/l/132 asteroid-collector 9,-14
-e hull/l/133 long-handed-inserter 9,-12
-e hull/l/134 gun-turret -12,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/135 inserter -12,-12 S
-e hull/l/136 gun-turret -4,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/137 inserter -4,-12 S
-e hull/l/138 gun-turret 4,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/139 inserter 4,-12 S
-e hull/l/140 gun-turret 12,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/141 inserter 11,-12 S
-e hull/l/142 transport-belt 9,-10 W
-e hull/l/143 transport-belt 8,-10 W
-e hull/l/144 transport-belt 7,-10 W
-e hull/l/145 transport-belt 6,-10 W
-e hull/l/146 transport-belt 5,-10 W
-e hull/l/147 transport-belt 4,-10 W
-e hull/l/148 transport-belt 3,-10 W
-e hull/l/149 transport-belt 2,-10 W
-e hull/l/150 transport-belt 1,-10 W
-e hull/l/151 transport-belt 0,-10 W
-e hull/l/152 transport-belt -1,-10 W
-e hull/l/153 transport-belt -2,-10 W
-e hull/l/154 transport-belt -3,-10 W
-e hull/l/155 transport-belt -4,-10 W
-e hull/l/156 transport-belt -5,-10 W
-e hull/l/157 transport-belt -6,-10 W
-e hull/l/158 transport-belt -7,-10 W
-e hull/l/159 transport-belt -8,-10 W
-e hull/l/160 transport-belt -9,-10 W
-e hull/l/161 transport-belt -10,-10 W
-e hull/l/162 underground-belt -11,-10 W ug=in
-e hull/l/163 underground-belt -13,-10 W ug=out
-e hull/l/164 fast-inserter -14,-10 E
-e hull/l/168 rocket-turret -7,-7 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-e hull/l/169 long-handed-inserter -7,-9
-e hull/l/170 gun-turret -9,-7 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/171 long-handed-inserter -9,-9
-e hull/l/172 rocket-turret 7,-7 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-e hull/l/173 long-handed-inserter 7,-9
-e hull/l/174 gun-turret 10,-7 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/175 long-handed-inserter 9,-9
-e hull/l/176 rocket-turret -15,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-e hull/l/177 inserter -13,-6 E
-e hull/l/178 rocket-turret 14,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-e hull/l/179 inserter 12,-6 W
-e hull/l/180 gun-turret -14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/181 inserter -13,1 E
-e hull/l/182 gun-turret 14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/183 inserter 12,1 W
-e hull/l/184 gun-turret -14,16 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/185 inserter -13,16 E
-e hull/l/186 gun-turret 14,16 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/187 inserter 12,16 W
-e hull/l/188 gun-turret -14,22 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/189 inserter -13,22 E
-e hull/l/190 gun-turret 14,22 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/191 inserter 12,22 W
-e hull/l/192 electric-furnace 14,4
-e hull/l/193 electric-furnace 14,12
-e hull/l/194 inserter 12,4 W
-e hull/l/195 inserter 12,12 W
-e hull/l/196 inserter 14,6
-e hull/l/197 inserter 14,10 S
-e hull/l/198 assembling-machine-2 14,8 recipe=firearm-magazine
-e hull/l/200 electric-furnace -15,4
-e hull/l/201 electric-furnace -15,12
-e hull/l/202 inserter -13,4 E
-e hull/l/203 inserter -13,12 E
-e hull/l/204 inserter -15,6
-e hull/l/205 inserter -15,10 S
-e hull/l/206 assembling-machine-2 -15,8 recipe=firearm-magazine
-e hull/l/208 gun-turret -8,28 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/209 inserter -9,26
-e hull/l/210 gun-turret 9,28 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-e hull/l/211 inserter 9,26
-e hull/l/212 assembling-machine-2 -7,-3 recipe=rocket
-e hull/l/214 inserter -5,-2 W
-e hull/l/215 assembling-machine-2 -7,2 recipe=railgun-ammo
-e hull/l/217 inserter -5,3 W
-e hull/l/218 assembling-machine-2 6,-3 recipe=firearm-magazine
-e hull/l/220 inserter 4,-2 E
-e hull/l/221 electric-furnace 6,2
-e hull/l/225 inserter 1,4 S
-e hull/l/226 inserter -11,6 W
-e hull/l/227 inserter 10,6 E
-e hull/l/230 solar-panel -2,13
-e hull/l/231 solar-panel -2,16
-e hull/l/232 solar-panel 1,13
-e hull/l/233 solar-panel 1,16
-e hull/l/235 medium-electric-pole 1,-5
-e hull/l/236 medium-electric-pole -11,-12
-e hull/l/237 medium-electric-pole -5,-12
-e hull/l/238 medium-electric-pole 0,-12
-e hull/l/239 medium-electric-pole 5,-12
-e hull/l/240 medium-electric-pole 10,-12
-e hull/l/241 medium-electric-pole -11,-9
-e hull/l/242 medium-electric-pole -5,-9
-e hull/l/243 medium-electric-pole 1,-9
-e hull/l/244 medium-electric-pole 5,-9
-e hull/l/245 medium-electric-pole 8,-9
-e hull/l/246 medium-electric-pole 12,-8
-e hull/l/247 medium-electric-pole -5,-5
-e hull/l/248 medium-electric-pole 4,-5
-e hull/l/249 medium-electric-pole -5,0
-e hull/l/250 medium-electric-pole 4,2
-e hull/l/251 medium-electric-pole -1,4
-e hull/l/252 medium-electric-pole 8,3
-e hull/l/253 medium-electric-pole -11,8
-e hull/l/254 medium-electric-pole 10,8
-e hull/l/255 medium-electric-pole -13,3
-e hull/l/256 medium-electric-pole 12,3
-e hull/l/257 medium-electric-pole -13,10
-e hull/l/258 medium-electric-pole 12,10
-e hull/l/259 medium-electric-pole -13,15
-e hull/l/260 medium-electric-pole 12,15
-e hull/l/261 medium-electric-pole -13,20
-e hull/l/262 medium-electric-pole 12,20
-e hull/l/263 medium-electric-pole -3,11
-e hull/l/264 medium-electric-pole 3,11
-e hull/l/265 medium-electric-pole 3,15
-e hull/l/266 medium-electric-pole -7,15
-e hull/l/267 medium-electric-pole -11,21
-e hull/l/268 medium-electric-pole 10,21
-e hull/l/269 medium-electric-pole -11,26
-e hull/l/270 medium-electric-pole 11,26
-e hull/l/271 railgun-turret -10,-15 ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
-e hull/l/272 inserter -10,-12 S
-e hull/l/273 railgun-turret -2,-15 ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
-e hull/l/274 inserter -2,-12 S
-e hull/l/275 railgun-turret 6,-15 ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
-e hull/l/276 inserter 6,-12 S
+e enough/p/m pump 1,34 W circuit_condition='{"comparator":">","constant":150,"first_signal":{"name":"firearm-magazine","type":"item"}}' circuit_enabled=true
+e fuel/m/m chemical-plant 8,19 recipe=thruster-fuel
+e hull/l/1 transport-belt 11,37
+e hull/l/2 transport-belt 11,36
+e hull/l/3 transport-belt 11,35
+e hull/l/4 transport-belt 11,34
+e hull/l/5 transport-belt 11,33
+e hull/l/6 transport-belt 11,32
+e hull/l/7 transport-belt 11,31
+e hull/l/8 transport-belt 11,30
+e hull/l/9 transport-belt 11,29
+e hull/l/10 transport-belt 11,28
+e hull/l/11 transport-belt 11,27
+e hull/l/12 transport-belt 11,26
+e hull/l/13 transport-belt 11,25
+e hull/l/14 transport-belt 11,24
+e hull/l/15 transport-belt 11,23
+e hull/l/16 transport-belt 11,22
+e hull/l/17 transport-belt 11,21
+e hull/l/18 transport-belt 11,20
+e hull/l/19 transport-belt 11,19
+e hull/l/20 transport-belt 11,18
+e hull/l/21 transport-belt 11,17
+e hull/l/22 transport-belt 11,16
+e hull/l/23 transport-belt 11,15
+e hull/l/24 transport-belt 11,14
+e hull/l/25 transport-belt 11,13
+e hull/l/26 transport-belt 11,12
+e hull/l/27 transport-belt 11,11
+e hull/l/28 transport-belt 11,10
+e hull/l/29 transport-belt 11,9
+e hull/l/30 transport-belt 11,8
+e hull/l/31 transport-belt 11,7
+e hull/l/32 transport-belt 11,6
+e hull/l/33 transport-belt 11,5
+e hull/l/34 transport-belt 11,4
+e hull/l/36 transport-belt 11,2
+e hull/l/37 transport-belt 11,1
+e hull/l/38 transport-belt 11,0
+e hull/l/39 transport-belt 11,-1
+e hull/l/40 transport-belt 11,-2
+e hull/l/41 transport-belt 11,-3
+e hull/l/42 transport-belt 11,-4
+e hull/l/43 transport-belt 11,-5
+e hull/l/44 transport-belt 11,-6
+e hull/l/45 transport-belt 11,-7
+e hull/l/46 transport-belt 11,-8
+e hull/l/47 transport-belt 11,-9
+e hull/l/48 transport-belt 11,-10
+e hull/l/49 transport-belt 11,-11 W
+e hull/l/50 transport-belt 10,-11 W
+e hull/l/51 transport-belt 9,-11 W
+e hull/l/52 transport-belt 8,-11 W
+e hull/l/53 transport-belt 7,-11 W
+e hull/l/54 transport-belt 6,-11 W
+e hull/l/55 transport-belt 5,-11 W
+e hull/l/56 transport-belt 4,-11 W
+e hull/l/57 transport-belt 3,-11 W
+e hull/l/58 transport-belt 2,-11 W
+e hull/l/59 transport-belt 1,-11 W
+e hull/l/60 transport-belt 0,-11 W
+e hull/l/61 transport-belt -1,-11 W
+e hull/l/62 transport-belt -2,-11 W
+e hull/l/63 transport-belt -3,-11 W
+e hull/l/64 transport-belt -4,-11 W
+e hull/l/65 transport-belt -5,-11 W
+e hull/l/66 transport-belt -6,-11 W
+e hull/l/67 transport-belt -7,-11 W
+e hull/l/68 transport-belt -8,-11 W
+e hull/l/69 transport-belt -9,-11 W
+e hull/l/70 transport-belt -10,-11 W
+e hull/l/71 transport-belt -11,-11 W
+e hull/l/72 transport-belt -12,-11 S
+e hull/l/73 transport-belt -12,-10 S
+e hull/l/74 transport-belt -12,-9 S
+e hull/l/75 transport-belt -12,-8 S
+e hull/l/76 transport-belt -12,-7 S
+e hull/l/77 transport-belt -12,-6 S
+e hull/l/78 transport-belt -12,-5 S
+e hull/l/79 transport-belt -12,-4 S
+e hull/l/80 transport-belt -12,-3 S
+e hull/l/81 transport-belt -12,-2 S
+e hull/l/82 transport-belt -12,-1 S
+e hull/l/83 transport-belt -12,0 S
+e hull/l/84 transport-belt -12,1 S
+e hull/l/85 transport-belt -12,2 S
+e hull/l/86 transport-belt -12,3 S
+e hull/l/87 transport-belt -12,4 S
+e hull/l/88 transport-belt -12,5 S
+e hull/l/89 transport-belt -12,6 S
+e hull/l/90 transport-belt -12,7 S
+e hull/l/91 transport-belt -12,8 S
+e hull/l/92 transport-belt -12,9 S
+e hull/l/93 transport-belt -12,10 S
+e hull/l/94 transport-belt -12,11 S
+e hull/l/95 transport-belt -12,12 S
+e hull/l/96 transport-belt -12,13 S
+e hull/l/97 transport-belt -12,14 S
+e hull/l/98 transport-belt -12,15 S
+e hull/l/99 transport-belt -12,16 S
+e hull/l/100 transport-belt -12,17 S
+e hull/l/101 transport-belt -12,18 S
+e hull/l/102 transport-belt -12,19 S
+e hull/l/103 transport-belt -12,20 S
+e hull/l/104 transport-belt -12,21 S
+e hull/l/105 transport-belt -12,22 S
+e hull/l/106 transport-belt -12,23 S
+e hull/l/107 transport-belt -12,24 S
+e hull/l/108 transport-belt -12,25 S
+e hull/l/109 transport-belt -12,26 S
+e hull/l/110 transport-belt -12,27 S
+e hull/l/111 transport-belt -12,28 S
+e hull/l/112 transport-belt -12,29 S
+e hull/l/113 transport-belt -12,30 S
+e hull/l/114 transport-belt -12,31 S
+e hull/l/115 transport-belt -12,32 S
+e hull/l/116 transport-belt -12,33 S
+e hull/l/117 transport-belt -12,34 S
+e hull/l/118 transport-belt -12,35 S
+e hull/l/119 transport-belt -12,36 S
+e hull/l/120 transport-belt -12,37 E
+e hull/l/121 transport-belt -11,37 E
+e hull/l/122 transport-belt -10,37 E
+e hull/l/123 transport-belt -9,37 E
+e hull/l/124 transport-belt -8,37 E
+e hull/l/125 transport-belt -7,37 E
+e hull/l/126 transport-belt -6,37 E
+e hull/l/127 transport-belt -5,37 E
+e hull/l/128 transport-belt -4,37 E
+e hull/l/129 transport-belt -3,37 E
+e hull/l/130 transport-belt -2,37 E
+e hull/l/131 transport-belt -1,37 E
+e hull/l/132 transport-belt 0,37 E
+e hull/l/133 transport-belt 1,37 E
+e hull/l/134 transport-belt 2,37 E
+e hull/l/135 transport-belt 3,37 E
+e hull/l/136 transport-belt 4,37 E
+e hull/l/137 transport-belt 5,37 E
+e hull/l/138 transport-belt 6,37 E
+e hull/l/139 transport-belt 7,37 E
+e hull/l/140 transport-belt 8,37 E
+e hull/l/141 transport-belt 9,37 E
+e hull/l/142 transport-belt 10,37 E
+e hull/l/143 transport-belt 5,0
+e hull/l/144 transport-belt 5,-1 E
+e hull/l/145 transport-belt 6,-1 E
+e hull/l/146 transport-belt 7,-1 E
+e hull/l/147 transport-belt 8,-1 E
+e hull/l/148 transport-belt 9,-1 E
+e hull/l/149 transport-belt 10,-1 E
+e hull/l/152 asteroid-collector -7,-14
+e hull/l/153 long-handed-inserter -7,-12
+e hull/l/154 asteroid-collector 1,-14
+e hull/l/155 long-handed-inserter 1,-12
+e hull/l/156 asteroid-collector 9,-14
+e hull/l/157 long-handed-inserter 9,-12
+e hull/l/158 gun-turret -12,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/159 inserter -12,-12 S
+e hull/l/160 gun-turret -4,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/161 inserter -4,-12 S
+e hull/l/162 gun-turret 4,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/163 inserter 4,-12 S
+e hull/l/164 gun-turret 12,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/165 inserter 11,-12 S
+e hull/l/166 transport-belt 9,-10 W
+e hull/l/167 transport-belt 8,-10 W
+e hull/l/168 transport-belt 7,-10 W
+e hull/l/169 transport-belt 6,-10 W
+e hull/l/170 transport-belt 5,-10 W
+e hull/l/171 transport-belt 4,-10 W
+e hull/l/172 transport-belt 3,-10 W
+e hull/l/173 transport-belt 2,-10 W
+e hull/l/174 transport-belt 1,-10 W
+e hull/l/175 transport-belt 0,-10 W
+e hull/l/176 transport-belt -1,-10 W
+e hull/l/177 transport-belt -2,-10 W
+e hull/l/178 transport-belt -3,-10 W
+e hull/l/179 transport-belt -4,-10 W
+e hull/l/180 transport-belt -5,-10 W
+e hull/l/181 transport-belt -6,-10 W
+e hull/l/182 transport-belt -7,-10 W
+e hull/l/183 transport-belt -8,-10 W
+e hull/l/184 transport-belt -9,-10 W
+e hull/l/185 transport-belt -10,-10 W
+e hull/l/186 underground-belt -11,-10 W ug=in
+e hull/l/187 underground-belt -13,-10 W ug=out
+e hull/l/188 fast-inserter -14,-10 E
+e hull/l/192 rocket-turret -7,-7 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+e hull/l/193 long-handed-inserter -7,-9
+e hull/l/194 gun-turret -9,-7 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/195 long-handed-inserter -9,-9
+e hull/l/196 rocket-turret 7,-7 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+e hull/l/197 long-handed-inserter 7,-9
+e hull/l/198 gun-turret 10,-7 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/199 long-handed-inserter 9,-9
+e hull/l/200 rocket-turret -15,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+e hull/l/201 inserter -13,-6 E
+e hull/l/202 rocket-turret 14,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+e hull/l/203 inserter 12,-6 W
+e hull/l/204 gun-turret -14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/205 inserter -13,1 E
+e hull/l/206 gun-turret 14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/207 inserter 12,1 W
+e hull/l/208 gun-turret -14,16 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/209 inserter -13,16 E
+e hull/l/210 gun-turret 14,16 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/211 inserter 12,16 W
+e hull/l/212 gun-turret -14,31 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/213 inserter -13,31 E
+e hull/l/214 gun-turret 14,31 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/215 inserter 12,31 W
+e hull/l/216 gun-turret -14,39 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/217 inserter -13,39 E
+e hull/l/218 gun-turret 14,39 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/219 inserter 12,39 W
+e hull/l/220 electric-furnace 14,4
+e hull/l/221 electric-furnace 14,12
+e hull/l/222 inserter 12,4 W
+e hull/l/223 inserter 12,12 W
+e hull/l/224 inserter 14,6
+e hull/l/225 inserter 14,10 S
+e hull/l/226 assembling-machine-2 14,8 recipe=firearm-magazine
+e hull/l/228 electric-furnace 14,19
+e hull/l/229 electric-furnace 14,27
+e hull/l/230 inserter 12,19 W
+e hull/l/231 inserter 12,27 W
+e hull/l/232 inserter 14,21
+e hull/l/233 inserter 14,25 S
+e hull/l/234 assembling-machine-2 14,23 recipe=firearm-magazine
+e hull/l/236 electric-furnace -15,4
+e hull/l/237 electric-furnace -15,12
+e hull/l/238 inserter -13,4 E
+e hull/l/239 inserter -13,12 E
+e hull/l/240 inserter -15,6
+e hull/l/241 inserter -15,10 S
+e hull/l/242 assembling-machine-2 -15,8 recipe=firearm-magazine
+e hull/l/244 electric-furnace -15,19
+e hull/l/245 electric-furnace -15,27
+e hull/l/246 inserter -13,19 E
+e hull/l/247 inserter -13,27 E
+e hull/l/248 inserter -15,21
+e hull/l/249 inserter -15,25 S
+e hull/l/250 assembling-machine-2 -15,23 recipe=firearm-magazine
+e hull/l/252 gun-turret -8,40 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/253 inserter -9,38
+e hull/l/254 gun-turret 9,40 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+e hull/l/255 inserter 9,38
+e hull/l/256 assembling-machine-2 -7,-3 recipe=rocket
+e hull/l/258 inserter -5,-2 W
+e hull/l/259 assembling-machine-2 -7,2 recipe=railgun-ammo
+e hull/l/261 inserter -5,3 W
+e hull/l/262 assembling-machine-2 6,-3 recipe=firearm-magazine
+e hull/l/264 inserter 4,-2 E
+e hull/l/265 electric-furnace 6,2
+e hull/l/268 cargo-bay -2,6
+e hull/l/269 cargo-bay 4,6
+e hull/l/270 cargo-bay -2,10
+e hull/l/271 cargo-bay 4,10
+e hull/l/272 cargo-bay -2,14
+e hull/l/273 cargo-bay 4,14
+e hull/l/275 transport-belt 0,7 S
+e hull/l/276 transport-belt 0,8 S
+e hull/l/277 transport-belt 0,9 S
+e hull/l/278 transport-belt 0,10 S
+e hull/l/279 transport-belt 0,11 S
+e hull/l/280 transport-belt 0,12 S
+e hull/l/281 transport-belt 0,13 S
+e hull/l/282 transport-belt 0,14 S
+e hull/l/283 transport-belt 0,15 S
+e hull/l/285 inserter 1,16 S
+e hull/l/286 transport-belt 1,15
+e hull/l/287 transport-belt 1,14
+e hull/l/288 transport-belt 1,13
+e hull/l/289 transport-belt 1,12
+e hull/l/290 transport-belt 1,11
+e hull/l/291 transport-belt 1,10
+e hull/l/292 transport-belt 1,9
+e hull/l/293 transport-belt 1,8
+e hull/l/294 transport-belt 1,7
+e hull/l/295 long-handed-inserter 1,5 S
+e hull/l/296 inserter -11,6 W
+e hull/l/297 inserter 10,6 E
+e hull/l/300 solar-panel -2,25
+e hull/l/301 solar-panel -2,28
+e hull/l/302 solar-panel 1,25
+e hull/l/303 solar-panel 1,28
+e hull/l/305 medium-electric-pole 1,-5
+e hull/l/306 medium-electric-pole -11,-12
+e hull/l/307 medium-electric-pole -5,-12
+e hull/l/308 medium-electric-pole 0,-12
+e hull/l/309 medium-electric-pole 5,-12
+e hull/l/310 medium-electric-pole 10,-12
+e hull/l/311 medium-electric-pole -11,-9
+e hull/l/312 medium-electric-pole -5,-9
+e hull/l/313 medium-electric-pole 1,-9
+e hull/l/314 medium-electric-pole 5,-9
+e hull/l/315 medium-electric-pole 8,-9
+e hull/l/316 medium-electric-pole 12,-8
+e hull/l/317 medium-electric-pole -5,-5
+e hull/l/318 medium-electric-pole 4,-5
+e hull/l/319 medium-electric-pole -5,0
+e hull/l/320 medium-electric-pole 4,2
+e hull/l/321 medium-electric-pole 0,6
+e hull/l/322 medium-electric-pole 8,3
+e hull/l/323 medium-electric-pole -11,8
+e hull/l/324 medium-electric-pole 10,8
+e hull/l/325 medium-electric-pole -13,3
+e hull/l/326 medium-electric-pole 12,3
+e hull/l/327 medium-electric-pole -13,10
+e hull/l/328 medium-electric-pole 12,10
+e hull/l/329 medium-electric-pole -13,17
+e hull/l/330 medium-electric-pole 12,17
+e hull/l/331 medium-electric-pole -13,25
+e hull/l/332 medium-electric-pole 12,25
+e hull/l/333 medium-electric-pole -13,30
+e hull/l/334 medium-electric-pole 12,30
+e hull/l/335 medium-electric-pole -13,38
+e hull/l/336 medium-electric-pole 12,38
+e hull/l/337 medium-electric-pole -3,23
+e hull/l/338 medium-electric-pole 3,23
+e hull/l/339 medium-electric-pole 3,27
+e hull/l/340 medium-electric-pole -7,27
+e hull/l/341 medium-electric-pole -11,22
+e hull/l/342 medium-electric-pole 10,22
+e hull/l/343 medium-electric-pole -11,33
+e hull/l/344 medium-electric-pole 10,33
+e hull/l/345 medium-electric-pole 0,32
+e hull/l/346 medium-electric-pole -7,38
+e hull/l/347 medium-electric-pole 7,38
+e hull/l/348 medium-electric-pole -6,12
+e hull/l/349 medium-electric-pole 6,12
+e hull/l/350 medium-electric-pole -11,12
+e hull/l/351 medium-electric-pole 10,12
+e hull/l/352 railgun-turret -10,-15 ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+e hull/l/353 inserter -10,-12 S
+e hull/l/354 railgun-turret -2,-15 ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+e hull/l/355 inserter -2,-12 S
+e hull/l/356 railgun-turret 6,-15 ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+e hull/l/357 inserter 6,-12 S
 e hull/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
-e hull/l/cell inserter 0,4 circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}' circuit_enabled=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' use_filters=true
+e hull/l/cell inserter 0,16 circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}' circuit_enabled=true
+e hull/l/cells long-handed-inserter 0,5 filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' use_filters=true
 e hull/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":500}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e hull/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":300}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
-e hull/l/fu inserter 10,11 E circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}' circuit_enabled=true
-e hull/l/mag inserter 4,-4 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":300}' circuit_enabled=true
-e hull/l/me inserter 12,8 E circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}' circuit_enabled=true
-e hull/l/mw inserter -13,8 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}' circuit_enabled=true
+e hull/l/fu inserter 10,19 E circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}' circuit_enabled=true
+e hull/l/mag inserter 4,-4 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":600}' circuit_enabled=true
+e hull/l/me1 inserter 12,8 E circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}' circuit_enabled=true
+e hull/l/me2 inserter 12,23 E circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}' circuit_enabled=true
+e hull/l/mw1 inserter -13,8 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}' circuit_enabled=true
+e hull/l/mw2 inserter -13,23 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}' circuit_enabled=true
 e hull/l/ore inserter 4,1 W circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
-e hull/l/ox inserter -11,11 W circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}' circuit_enabled=true
+e hull/l/ox inserter -11,19 W circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}' circuit_enabled=true
 e hull/l/plate inserter 4,3 E circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}' circuit_enabled=true
 e hull/l/post medium-electric-pole -2,-5
 e hull/l/rail inserter -5,1 E circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":60}' circuit_enabled=true
 e hull/l/read transport-belt 11,3 circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":400}' circuit_enabled=true
+e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":1500}' circuit_enabled=true
 e hull/l/src1 bulk-inserter 4,-1 W circuit_set_filters=true use_filters=true
 e hull/l/src2 bulk-inserter 4,0 W circuit_set_filters=true use_filters=true
 e ice/l/1 crusher 3,-7 recipe=oxide-asteroid-crushing
@@ -394,94 +507,104 @@ e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":300,"
 e metal/l/1 crusher -3,-7 recipe=metallic-asteroid-crushing
 e metal/l/3 inserter -3,-5
 e metal/l/in inserter -4,-5 S circuit_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e oxid/m/m chemical-plant -9,11 recipe=thruster-oxidizer
-e r/m/m nuclear-reactor 0,7 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
-e se1/m/m steam-turbine 5,12
-e se2/m/m steam-turbine 5,17
-e sw1/m/m steam-turbine -5,12
-e sw2/m/m steam-turbine -5,17
-e t1/l/t thruster -4,28
-e t2/l/t thruster 4,28
-e tfu/m/m storage-tank 5,22
-e tox/m/m storage-tank -6,22
+e oxid/m/m chemical-plant -9,19 recipe=thruster-oxidizer
+e r/m/m nuclear-reactor 0,19 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e se1/m/m steam-turbine 5,24
+e se2/m/m steam-turbine 5,29
+e slow/p/m pump -2,34 W circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"signal-S","type":"virtual"}}' circuit_enabled=true
+e sw1/m/m steam-turbine -5,24
+e sw2/m/m steam-turbine -5,29
+e t1/l/t thruster -4,40
+e t2/l/t thruster 4,40
+e tfu/m/m storage-tank 5,34
+e tox/m/m storage-tank -6,34
 e w1/m/m chemical-plant -9,6 recipe=ice-melting
 e w2/m/m chemical-plant 8,6 recipe=ice-melting
 e want/l/d decider-combinator 10,2 decider_conditions='{"conditions":[{"comparator":">","first_signal":{"name":"signal-each","type":"virtual"},"first_signal_networks":{"green":false,"red":true},"second_signal":{"name":"signal-each","type":"virtual"},"second_signal_networks":{"green":true,"red":false}}],"outputs":[{"copy_count_from_input":false,"signal":{"name":"signal-each","type":"virtual"}}]}'
 e want/l/k constant-combinator 9,2 sections='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"firearm-magazine","quality":"normal","type":"item"},{"comparator":"=","count":60,"index":2,"name":"rocket","quality":"normal","type":"item"},{"comparator":"=","count":12,"index":3,"name":"railgun-ammo","quality":"normal","type":"item"},{"comparator":"=","count":24,"index":4,"name":"ice","quality":"normal","type":"item"},{"comparator":"=","count":100,"index":5,"name":"iron-ore","quality":"normal","type":"item"},{"comparator":"=","count":16,"index":6,"name":"carbon","quality":"normal","type":"item"}],"index":1}]}'
-e xe/m/m heat-exchanger 3,7 E
-e xw/m/m heat-exchanger -3,7 W
-e ~fu/g0 pipe-to-ground 7,22 S net=fu
-e ~fu/g1 pipe-to-ground 7,14 net=fu
-e ~fu/g2 pipe-to-ground 7,27 S net=fu
-e ~fu/g3 pipe-to-ground 7,24 net=fu
-e ~fu/g4 pipe-to-ground -1,29 W net=fu
-e ~fu/g5 pipe-to-ground 6,29 E net=fu
-e ~fu/p0 pipe 9,13 S net=fu
-e ~fu/p1 pipe 8,13 S net=fu
-e ~fu/p2 pipe 7,13 S net=fu
-e ~fu/p3 pipe 7,23 S net=fu
-e ~fu/p4 pipe 6,28 S net=fu
-e ~fu/p5 pipe 7,28 S net=fu
-e ~fu/p6 pipe -2,28 S net=fu
-e ~fu/p7 pipe -2,29 S net=fu
-e ~fu/p8 pipe 7,29 S net=fu
-e ~ox/g0 pipe-to-ground -8,20 S net=ox
-e ~ox/g1 pipe-to-ground -8,14 net=ox
-e ~ox/g2 pipe-to-ground -8,29 S net=ox
-e ~ox/g3 pipe-to-ground -8,22 net=ox
-e ~ox/g4 pipe-to-ground 0,27 S net=ox
-e ~ox/g5 pipe-to-ground 0,24 net=ox
-e ~ox/p0 pipe -8,13 S net=ox
-e ~ox/p1 pipe -9,13 S net=ox
-e ~ox/p2 pipe -10,13 S net=ox
-e ~ox/p3 pipe -8,21 S net=ox
-e ~ox/p4 pipe -7,28 S net=ox
-e ~ox/p5 pipe -7,29 S net=ox
-e ~ox/p6 pipe -7,30 S net=ox
-e ~ox/p7 pipe -8,30 S net=ox
-e ~ox/p8 pipe 1,28 S net=ox
-e ~ox/p9 pipe 0,28 S net=ox
-e ~ox/p10 pipe 0,23 S net=ox
-e ~ox/p11 pipe -1,23 S net=ox
-e ~ox/p12 pipe -2,23 S net=ox
-e ~ox/p13 pipe -3,23 S net=ox
-e ~ox/p14 pipe -4,23 S net=ox
-e ~ste/p0 pipe 5,9 S net=ste
-e ~ste/p1 pipe 5,8 S net=ste
-e ~ste/p2 pipe 5,7 S net=ste
-e ~stw/p0 pipe -5,9 S net=stw
-e ~stw/p1 pipe -5,8 S net=stw
-e ~stw/p2 pipe -5,7 S net=stw
-e ~water/g0 pipe-to-ground 8,9 net=water
-e ~water/g1 pipe-to-ground 8,18 S net=water
-e ~water/g2 pipe-to-ground 7,19 E net=water
-e ~water/g3 pipe-to-ground 3,19 W net=water
-e ~water/g4 pipe-to-ground 2,18 S net=water
-e ~water/g5 pipe-to-ground 2,11 net=water
-e ~water/p0 pipe -10,9 S net=water
-e ~water/p1 pipe -10,8 S net=water
-e ~water/p2 pipe -8,8 S net=water
-e ~water/p3 pipe -9,8 S net=water
-e ~water/p4 pipe -3,5 S net=water
-e ~water/p5 pipe -4,5 S net=water
-e ~water/p6 pipe -5,5 S net=water
-e ~water/p7 pipe -6,5 S net=water
-e ~water/p8 pipe -7,5 S net=water
-e ~water/p9 pipe -7,6 S net=water
-e ~water/p10 pipe -7,7 S net=water
-e ~water/p11 pipe -7,8 S net=water
-e ~water/p12 pipe 3,9 S net=water
-e ~water/p13 pipe 3,10 S net=water
-e ~water/p14 pipe 2,10 S net=water
-e ~water/p15 pipe 1,10 S net=water
-e ~water/p16 pipe 0,10 S net=water
-e ~water/p17 pipe -1,10 S net=water
-e ~water/p18 pipe -2,10 S net=water
-e ~water/p19 pipe -3,10 S net=water
-e ~water/p20 pipe -3,9 S net=water
-e ~water/p21 pipe 7,8 S net=water
-e ~water/p22 pipe 8,8 S net=water
-e ~water/p23 pipe 8,19 S net=water
-e ~water/p24 pipe 2,19 S net=water
-e ~water/p25 pipe 9,8 S net=water
-e ~water/p26 pipe 9,9 S net=water
+e xe/m/m heat-exchanger 3,19 E
+e xw/m/m heat-exchanger -3,19 W
+e ~fu2/p0 pipe -1,34 S net=fu2
+e ~fu3/g0 pipe-to-ground -2,39 S net=fu3
+e ~fu3/g1 pipe-to-ground -2,36 net=fu3
+e ~fu3/g2 pipe-to-ground -3,35 E net=fu3
+e ~fu3/g3 pipe-to-ground -8,35 W net=fu3
+e ~fu3/g4 pipe-to-ground -8,34 W net=fu3
+e ~fu3/g5 pipe-to-ground -4,34 E net=fu3
+e ~fu3/g6 pipe-to-ground 6,41 E net=fu3
+e ~fu3/g7 pipe-to-ground -1,41 W net=fu3
+e ~fu3/p0 pipe -2,40 S net=fu3
+e ~fu3/p1 pipe -2,35 S net=fu3
+e ~fu3/p2 pipe -9,35 S net=fu3
+e ~fu3/p3 pipe -9,34 S net=fu3
+e ~fu3/p4 pipe 6,40 S net=fu3
+e ~fu3/p5 pipe 7,40 S net=fu3
+e ~fu3/p6 pipe 7,41 S net=fu3
+e ~fu3/p7 pipe -2,41 S net=fu3
+e ~fu/g0 pipe-to-ground 7,34 S net=fu
+e ~fu/g1 pipe-to-ground 7,24 net=fu
+e ~fu/p0 pipe 9,21 S net=fu
+e ~fu/p1 pipe 8,21 S net=fu
+e ~fu/p2 pipe 7,21 S net=fu
+e ~fu/p3 pipe 7,35 S net=fu
+e ~fu/p4 pipe 7,23 S net=fu
+e ~fu/p5 pipe 7,22 S net=fu
+e ~fu/p6 pipe 2,34 S net=fu
+e ~fu/p7 pipe 3,34 S net=fu
+e ~fu/p8 pipe 3,33 S net=fu
+e ~ox/g0 pipe-to-ground -7,31 S net=ox
+e ~ox/g1 pipe-to-ground -7,22 net=ox
+e ~ox/g2 pipe-to-ground -10,40 S net=ox
+e ~ox/g3 pipe-to-ground -10,33 net=ox
+e ~ox/g4 pipe-to-ground 0,42 E net=ox
+e ~ox/g5 pipe-to-ground -7,42 W net=ox
+e ~ox/p0 pipe -8,21 S net=ox
+e ~ox/p1 pipe -9,21 S net=ox
+e ~ox/p2 pipe -10,21 S net=ox
+e ~ox/p3 pipe -7,32 S net=ox
+e ~ox/p4 pipe -7,21 S net=ox
+e ~ox/p5 pipe -7,40 S net=ox
+e ~ox/p6 pipe -7,41 S net=ox
+e ~ox/p7 pipe -8,41 S net=ox
+e ~ox/p8 pipe -9,41 S net=ox
+e ~ox/p9 pipe -10,41 S net=ox
+e ~ox/p10 pipe -10,32 S net=ox
+e ~ox/p11 pipe -9,32 S net=ox
+e ~ox/p12 pipe -8,32 S net=ox
+e ~ox/p13 pipe 1,40 S net=ox
+e ~ox/p14 pipe 1,41 S net=ox
+e ~ox/p15 pipe 1,42 S net=ox
+e ~ox/p16 pipe -8,42 S net=ox
+e ~ste/p0 pipe 5,21 S net=ste
+e ~ste/p1 pipe 5,20 S net=ste
+e ~ste/p2 pipe 5,19 S net=ste
+e ~stw/p0 pipe -5,21 S net=stw
+e ~stw/p1 pipe -5,20 S net=stw
+e ~stw/p2 pipe -5,19 S net=stw
+e ~water/g0 pipe-to-ground -10,16 S net=water
+e ~water/g1 pipe-to-ground -10,9 net=water
+e ~water/g2 pipe-to-ground -4,17 E net=water
+e ~water/g3 pipe-to-ground -9,17 W net=water
+e ~water/g4 pipe-to-ground 8,17 E net=water
+e ~water/g5 pipe-to-ground 4,17 W net=water
+e ~water/g6 pipe-to-ground 9,9 net=water
+e ~water/g7 pipe-to-ground 9,16 S net=water
+e ~water/p0 pipe -8,8 S net=water
+e ~water/p1 pipe -9,8 S net=water
+e ~water/p2 pipe -10,8 S net=water
+e ~water/p3 pipe -10,17 S net=water
+e ~water/p4 pipe -3,17 S net=water
+e ~water/p5 pipe 3,21 S net=water
+e ~water/p6 pipe 3,22 S net=water
+e ~water/p7 pipe 2,22 S net=water
+e ~water/p8 pipe 1,22 S net=water
+e ~water/p9 pipe 0,22 S net=water
+e ~water/p10 pipe -1,22 S net=water
+e ~water/p11 pipe -2,22 S net=water
+e ~water/p12 pipe -3,22 S net=water
+e ~water/p13 pipe -3,21 S net=water
+e ~water/p14 pipe 9,17 S net=water
+e ~water/p15 pipe 3,17 S net=water
+e ~water/p16 pipe 9,8 S net=water
+e ~water/p17 pipe 7,8 S net=water
+e ~water/p18 pipe 8,8 S net=water

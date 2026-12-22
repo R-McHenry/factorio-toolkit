@@ -1,0 +1,3 @@
+# written by make_lantern.py
+inserter 106,37 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":100}'
+passive-provider-chest 107,37

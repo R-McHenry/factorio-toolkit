@@ -1,6 +1,6 @@
 # The third mall (west slot 296-319): what goes out to the other planets, faster belts, logistic chests, turrets.
 # The same loop as mall2.fk; robots bring what the first mall makes.
-import Reader, OntoLine, OntoAsk, Inner, Make from "sushi.fk"
+import Reader, OntoLine, OntoAsk, Inner, Make, Off from "sushi.fk"
 import Out, Port from "mall.fk"
 param m = assembling-machine-2
 param hand = fast-inserter
@@ -39,6 +39,10 @@ i3 = Inner<recipe=copper-cable, limit=24, m=$m, hand=$hand> @(55, 306)
 i4 = Inner<recipe=pipe, limit=15, m=$m, hand=$hand> @(58, 306)
 i5 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(61, 306)
 i6 = Inner<recipe=boiler, limit=4, m=$m, hand=$hand> @(64, 306)
+
+# stores for robots
+k1 = Off<item=iron-plate, limit=500> @(70, 304)
+k2 = Off<item=stone-brick, limit=200> @(72, 304)
 
 # products, north side
 n1 = Make<recipe=fast-transport-belt, limit=400, m=$m, hand=$hand> @(48, 303)

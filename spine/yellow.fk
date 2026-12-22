@@ -1,5 +1,6 @@
 # Low density structure and utility science (east slot 260-283). The structures go on to the pack makers and
 # out of the east end to the silo, with the blue circuits it needs.
+import Keep from "sushi.fk"
 import Twin from "twin.fk"
 param n = 5
 param packs = 3
@@ -22,7 +23,9 @@ port pu_: out processing-unit @(214, 274, e) rate=0.3/s
 net pl: pl -> lds[0].nb_i, lds[0].sb_i
 net st: st -> lds[0].na_i, lds[0].sa_i
 net cu: cu -> lds[0].nc_i, lds[0].sc_i
-net l: lds[0].p_o -> row[0].nc_i, row[0].sc_i, lds_
+# structures for robots: the second mall, the planets' silos
+kept = Keep<item=low-density-structure, limit=250> @(205, 261, rot 2)
+net l: lds[0].p_o -> row[0].nc_i, row[0].sc_i, lds_, kept.feed
 net fr: fr -> row[0].nb_i, row[0].sb_i
 net pu: pu -> row[0].na_i, row[0].sa_i, pu_
 net packs_: row[0].p_o -> packs_

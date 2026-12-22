@@ -1,5 +1,6 @@
 # What acid makes (east slot 236-259): blue circuits for the spine, batteries for the robot frames above. Acid
 # comes from the mains at the east end.
+import Keep from "sushi.fk"
 import ChemPlant from "machines.fk"
 import WetTwin from "twin.fk"
 import Port from "mall.fk"
@@ -23,4 +24,5 @@ net acid: acid -> row[-1].nw_i, row[-1].sw_i, b1.in1, b2.in1, b3.in1
 net pu: row[0].p_o -> pu
 net fe: fe -> b1.feed, b2.feed, b3.feed
 net cu: cu -> b1.feed, b2.feed, b3.feed
-net ba: b1.take, b2.take, b3.take -> ba
+kept = Keep<item=battery, limit=200> @(195, 238)          # for robots: accumulators
+net ba: b1.take, b2.take, b3.take -> ba, kept.feed

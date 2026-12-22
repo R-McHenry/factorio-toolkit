@@ -1,5 +1,5 @@
 from base import *
-d, lay = district("oil", pole=WOOD, box=(153, 100, 202, 164), keep=rect(192, 100, 202, 125))      # the corner no robot reaches yet
+d, lay = district("oil", pole=WOOD, box=(153, 100, 202, 164), hold=["kept/c"], keep=rect(192, 100, 202, 125))      # the corner no robot reaches yet
 # the refineries alone, on the recipe that needs no blue science; oil.fkp over them turns them to the full one
 basic = select(lay, d, ["r1", "r2", "r3", "r4"])
 basic = basic.with_entities(remove=[k for k, e in basic.entities.items() if e.name != "oil-refinery"])

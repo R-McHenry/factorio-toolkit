@@ -4,9 +4,12 @@ from base import *
 from make_lantern import aim, ent, ship
 
 L, RAIL = [], []
-# a rocket kills a medium one outright for two plates and an explosive; in bullets it is seven plates. Guns take what gets near
+# a rocket (two plates and an explosive) kills a medium asteroid that eats ten plates' worth of bullets, and a launch lifts 500
+# explosives: rockets take the big and the medium, far out, and bullets what comes through
 GUN, BIG = aim("medium", "small"), aim("big", "medium")
-TOP, FOOT, W, E = -11, 25, -12, 11         # the ring's rows and columns
+BAYS = 3                                   # rows of two cargo bays, 40 slots each, between the hub and the reactor
+D = 4 * (BAYS - 1)                         # so far everything behind them stands further aft (albatross.fk has it in its numbers)
+TOP, FOOT, W, E = -11, 29 + D, -12, 11     # the ring's rows and columns
 
 
 def when(item, op, n, kind="item"):
@@ -36,8 +39,8 @@ for x in (-10, -2, 6):
     RAIL += [f"railgun-turret {x},-15 N" + aim("huge", "big"), f"inserter {x},-12 S"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
-# the hub has 59 slots and a full one stops everything. In slots: ore 10, carbon 6, ice 6, plate 2, rockets 4, magazines 3,
-# railgun rounds 6 (ten a slot), and from the ground explosives 10, steel 2, cable 1, cells 2, floor 1: 53
+# the hub has 59 slots, a bay 20 more, and a full hub stops everything. In slots: ore 10, carbon 6, ice 6, plate 2, rockets 38 (forty a
+# slot), magazines 6, railgun rounds 6 (ten a slot), and from the ground explosives 60, steel 3, cable 2, cells 2, floor 2: 143 of 179
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # behind it, over the chunks' row
@@ -45,34 +48,39 @@ L += ["rocket-turret -7,-7" + BIG, "long-handed-inserter -7,-9 N", "gun-turret -
       "rocket-turret 7,-7" + BIG, "long-handed-inserter 7,-9 N", "gun-turret 10,-7" + GUN, "long-handed-inserter 9,-9 N"]
 # the sides and the stern
 L += ["rocket-turret -15,-6" + BIG, "inserter -13,-6 E", "rocket-turret 14,-6" + BIG, "inserter 12,-6 W"]
-for y in (1, 16, 22):
+for y in (1, 16, 31, 31 + D):
     L += [f"gun-turret -14,{y}" + GUN, f"inserter -13,{y} E", f"gun-turret 14,{y}" + GUN, f"inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.
 # A medium asteroid takes 27 plain bullets, so a leg burns half a magazine a second: two plates, more than the hub's furnace makes
 for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
-    L += [f"electric-furnace {x},{y}" for y in (4, 12)] + [f"inserter {hx},{y} {a}" for y in (4, 12)]
-    L += [f"inserter {x},6 N", f"inserter {x},10 S", f"assembling-machine-2 {x},8 recipe=firearm-magazine",
-          f"{key}: inserter {hx},8 {b}" + when("firearm-magazine", "<", 120)]
-L += ["gun-turret -8,28" + GUN, "inserter -9,26 N", "gun-turret 9,28" + GUN, "inserter 9,26 N"]
+    for n, c in ((1, 8), (2, 23)):
+        L += [f"electric-furnace {x},{y}" for y in (c - 4, c + 4)] + [f"inserter {hx},{y} {a}" for y in (c - 4, c + 4)]
+        L += [f"inserter {x},{c - 2} N", f"inserter {x},{c + 2} S", f"assembling-machine-2 {x},{c} recipe=firearm-magazine",
+              f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
+L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
-for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 400), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 60), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 300)):
+for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 1500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 60), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 600)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
     L += [f"assembling-machine-2 {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]
 hand("ore", 4, 1, "W", "iron-ore", when("iron-ore", ">", 200))       # the oxidizer's ore first
 L += ["plate: inserter 4,3 E" + when("iron-plate", "<", 200)]
 # the reactor: a cell in while it is cool, the spent one out
-hand("cell", 0, 4, "N", "uranium-fuel-cell", when("signal-T", "<", 600, "virtual"))
-L += ["inserter 1,4 S"]
+# between the rows of bays, from the hub by a long hand and a belt
+L += [f"cargo-bay {x},{6 + 4 * i}" for i in range(BAYS) for x in (-2, 4)]
+hand("cells", 0, 5, "N", "uranium-fuel-cell", kind="long-handed-inserter")
+L += [f"transport-belt 0,{y} S" for y in range(7, 8 + D)] + [f"cell: inserter 0,{8 + D} N" + when("signal-T", "<", 600, "virtual")]
+L += [f"inserter 1,{8 + D} S"] + [f"transport-belt 1,{y} N" for y in range(7 + D, 6, -1)] + ["long-handed-inserter 1,5 S"]
 # the fluids' makers, off the ring; the reactor's water comes first, so thruster fluids are made of spare ice only
 L += [f"inserter {x},6 {d}" for x, d in ((-11, "W"), (10, "E"))]
-L += [f"{k}: inserter {x},11 {d}" + when("ice", ">", 120) for k, x, d in (("ox", -11, "W"), ("fu", 10, "E"))]
-L += [f"solar-panel {x},{y}" for x in (-2, 1) for y in (13, 16)]     # enough to start the reactor
+L += [f"{k}: inserter {x},{11 + D} {d}" + when("ice", ">", 120) for k, x, d in (("ox", -11, "W"), ("fu", 10, "E"))]
+L += [f"solar-panel {x},{y}" for x in (-2, 1) for y in (17 + D, 20 + D)]     # enough to start the reactor
 L += ["post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
 L += [f"medium-electric-pole {x},{y}" for x, y in ((-11, -12), (-5, -12), (0, -12), (5, -12), (10, -12), (-11, -9), (-5, -9), (1, -9), (5, -9), (8, -9),
-      (12, -8), (-5, -5), (4, -5), (-5, 0), (4, 2), (-1, 4), (8, 3), (-11, 8), (10, 8), (-13, 3), (12, 3), (-13, 10), (12, 10), (-13, 15), (12, 15), (-13, 20), (12, 20), (-3, 11), (3, 11),
-      (3, 15), (-7, 15), (-11, 21), (10, 21), (-11, 26), (11, 26))]
+      (12, -8), (-5, -5), (4, -5), (-5, 0), (4, 2), (0, 6), (8, 3), (-11, 8), (10, 8), (-13, 3), (12, 3), (-13, 10), (12, 10), (-13, 17), (12, 17), (-13, 25), (12, 25), (-13, 30), (12, 30))]
+L += [f"medium-electric-pole {x},{y + D}" for x, y in ((-13, 30), (12, 30), (-3, 15), (3, 15), (3, 19), (-7, 19), (-11, 14), (10, 14), (-11, 25), (10, 25), (0, 24), (-7, 30), (7, 30))]
+L += [f"medium-electric-pole {x},{y}" for y in range(12, 8 + D, 6) for x in (-6, 6, -11, 10)]      # past the bays
 ent("albatross", L + RAIL)
 
 if __name__ == "__main__":
-    ship("albatross", box=(-17, -18, 16, 31), keep=rect(12, -18, 16, 31) | rect(-17, -18, -13, 31) | rect(-17, -18, 16, -5) | rect(-17, 31, 16, 31))
+    ship("albatross", box=(-17, -18, 16, 35 + D), keep=rect(12, -18, 16, 35 + D) | rect(-17, -18, -13, 35 + D) | rect(-17, -18, 16, -5) | rect(-17, 35 + D, 16, 35 + D))

@@ -15,6 +15,10 @@ inst f3 module origin 242,263 rot 0 box -1,-1,1,1
 inst f3/m literal origin 242,263 rot 0
 inst f4 module origin 248,263 rot 0 box -1,-1,1,1
 inst f4/m literal origin 248,263 rot 0
+inst kept module origin 240,270 rot 0 box 0,0,0,2
+inst kept/b literal origin 240,270 rot 0
+inst kept/c literal origin 240,272 rot 0
+inst kept/l literal origin 240,271 rot 0
 inst pole module origin 0,0 rot 0 box 221,266,221,266
 inst pole/p literal origin 0,0 rot 0
 inst port_ module origin 219,284 rot 0 box -2,-2,1,1
@@ -29,22 +33,22 @@ net solid
 cover power
 cover stands
 w 0 copper +power/p0 +power/p4
-w 0 copper +power/p0 +power/p5
-w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p3
 w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p6
 w 0 copper +power/p3 +power/p5
-w 0 copper +power/p3 +power/p6
+w 0 copper +power/p4 +power/p5
 w 0 copper +power/p6 +power/p8
 w 0 copper +power/p7 +power/p8
 w 0 copper +power/p8 pole/p/1
 w 0 copper +stands/p205_266 +stands/p213_266
 w 0 copper +stands/p213_266 pole/p/1
-e +power/p0 medium-electric-pole 238,264 power=0
-e +power/p1 medium-electric-pole 234,258 power=0
-e +power/p2 medium-electric-pole 244,258 power=0
-e +power/p3 medium-electric-pole 229,269 power=0
-e +power/p4 medium-electric-pole 244,264 power=0
-e +power/p5 medium-electric-pole 234,264 power=0
+e +power/p0 medium-electric-pole 234,258 power=0
+e +power/p1 medium-electric-pole 244,258 power=0
+e +power/p2 medium-electric-pole 229,269 power=0
+e +power/p3 medium-electric-pole 244,264 power=0
+e +power/p4 medium-electric-pole 234,264 power=0
+e +power/p5 medium-electric-pole 237,269 power=0
 e +power/p6 medium-electric-pole 228,271 power=0
 e +power/p7 medium-electric-pole 223,279 power=0
 e +power/p8 medium-electric-pole 223,270 power=0
@@ -58,6 +62,9 @@ e f1/m/m assembling-machine-2 230,263 recipe=rocket-fuel
 e f2/m/m assembling-machine-2 236,263 recipe=rocket-fuel
 e f3/m/m assembling-machine-2 242,263 recipe=rocket-fuel
 e f4/m/m assembling-machine-2 248,263 recipe=rocket-fuel
+e kept/b/b transport-belt 240,270 S
+e kept/c/m passive-provider-chest 240,272
+e kept/l/h inserter 240,271 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
 e pole/p/1 medium-electric-pole 221,266
 e port_/p/m roboport 219,284
 e silo/m/m rocket-silo 230,276 recipe=rocket-part use_transitional_requests=true
@@ -140,22 +147,21 @@ e ~rf/b3 transport-belt 244,268 W net=rf
 e ~rf/b4 transport-belt 243,268 W net=rf
 e ~rf/b5 transport-belt 242,268 W net=rf
 e ~rf/b6 transport-belt 241,268 W net=rf
-e ~rf/b7 transport-belt 240,268 W net=rf
-e ~rf/b8 transport-belt 239,268 W net=rf
-e ~rf/b9 transport-belt 238,268 W net=rf
-e ~rf/b10 transport-belt 237,268 W net=rf
-e ~rf/b11 transport-belt 236,268 W net=rf
-e ~rf/b12 transport-belt 235,268 W net=rf
-e ~rf/b13 transport-belt 234,268 W net=rf
-e ~rf/b14 transport-belt 233,268 W net=rf
-e ~rf/b15 transport-belt 232,268 W net=rf
-e ~rf/b16 transport-belt 231,268 S net=rf
-e ~rf/b17 transport-belt 231,269 S net=rf
-e ~rf/i0 long-handed-inserter 231,271 net=rf
-e ~rf/i1 long-handed-inserter 231,266 net=rf
-e ~rf/i2 long-handed-inserter 235,266 net=rf
-e ~rf/i3 long-handed-inserter 241,266 net=rf
-e ~rf/i4 long-handed-inserter 247,266 net=rf
+e ~rf/b7 transport-belt 240,268 S net=rf
+e ~rf/b8 transport-belt 240,269 S net=rf
+e ~rf/b9 transport-belt 231,268 E net=rf
+e ~rf/b10 transport-belt 232,268 E net=rf
+e ~rf/b11 transport-belt 233,268 E net=rf
+e ~rf/b12 transport-belt 234,268 E net=rf
+e ~rf/b13 transport-belt 235,268 E net=rf
+e ~rf/b14 transport-belt 236,268 E net=rf
+e ~rf/b15 transport-belt 237,268 E net=rf
+e ~rf/b16 transport-belt 238,268 E net=rf
+e ~rf/b17 transport-belt 239,268 E net=rf
+e ~rf/i0 long-handed-inserter 231,266 net=rf
+e ~rf/i1 long-handed-inserter 237,266 net=rf
+e ~rf/i2 long-handed-inserter 241,266 net=rf
+e ~rf/i3 long-handed-inserter 247,266 net=rf
 e ~solid/b0 transport-belt 231,259 E net=solid
 e ~solid/b1 transport-belt 232,259 E net=solid
 e ~solid/b2 transport-belt 233,259 E net=solid

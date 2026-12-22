@@ -20,4 +20,6 @@ for _, w in ipairs(ARGS.words) do
 end
 p.schedule = {current = tonumber(kv.at or 1), records = records}
 p.paused = false
+local c = p.hub.get_or_create_control_behavior()      -- its speed as signal S beside its stock: a ship's own valves read it
+c.read_speed, c.speed_signal = true, {type = "virtual", name = "signal-S"}
 rcon.print(p.name .. ": " .. #records .. " stops")

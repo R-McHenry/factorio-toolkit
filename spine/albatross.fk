@@ -1,13 +1,13 @@
-# The ship for the far side: big asteroids take rockets, huge ones railguns, and the sun is weak there. The hub's 32 edge
+# The ship for the far side: big and medium asteroids take rockets, huge ones railguns, and the sun is weak there. The hub's 32 edge
 # cells are what is scarce, so one ring belt runs round the whole ship with everything the outer machines ask for: three
 # kinds of ammunition, and ice, ore and carbon for the fluids. Two hands top it up with whatever it is short of (`want`).
 # Rockets and railgun rounds are made aboard: a launch lifts 500 explosives but 25 rockets. Power is one reactor.
 import Crush from "lantern.fk"
 import Thrust from "swallow.fk"
 import ChemPlant from "machines.fk"
-import Reactor, HeatExchanger, SteamTurbine, Tank from "power.fk"
+import Reactor, HeatExchanger, SteamTurbine, Tank, Pump from "power.fk"
 
-module Hull box (-17, -18) (16, 31) {
+module Hull box (-17, -18) (16, 43) {
   l = Literal<file="ents/albatross.ent"> @(0, 0)
   port stock: wire post.circuit
   port cm_: wire cm.circuit
@@ -23,8 +23,10 @@ module Hull box (-17, -18) (16, 31) {
   port src1_: wire src1.circuit
   port src2_: wire src2.circuit
   port ring: wire read.circuit
-  port me_: wire me.circuit
-  port mw_: wire mw.circuit
+  port me1_: wire me1.circuit
+  port me2_: wire me2.circuit
+  port mw1_: wire mw1.circuit
+  port mw2_: wire mw2.circuit
   port cell_: wire cell.circuit
 }
 # What the ring should hold, against what it holds: the hands' filters are the items it is short of.
@@ -44,26 +46,40 @@ ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=
 # fluids: each side melts its own ice
 w1 = ChemPlant<recipe=ice-melting> @(-9, 6)
 w2 = ChemPlant<recipe=ice-melting> @(8, 6)
-oxid = ChemPlant<recipe=thruster-oxidizer> @(-9, 11)
-fuel = ChemPlant<recipe=thruster-fuel> @(8, 11)
-tox = Tank<fluid=thruster-oxidizer> @(-6, 22)
-tfu = Tank<fluid=thruster-fuel> @(5, 22)
-t1 = Thrust @(-4, 28)
-t2 = Thrust @(4, 28)
+oxid = ChemPlant<recipe=thruster-oxidizer> @(-9, 19)
+fuel = ChemPlant<recipe=thruster-fuel> @(8, 19)
+tox = Tank<fluid=thruster-oxidizer> @(-6, 34)
+tfu = Tank<fluid=thruster-fuel> @(5, 34)
+t1 = Thrust @(-4, 40)
+t2 = Thrust @(4, 40)
+# The ship flies as fast as its magazines are made: the engines' fuel passes two pumps, one that runs while the hub has
+# magazines to spare, one that runs below the cruising speed (signal S, which route.lua has the hub send).
+module Valve<reads, cmp, limit, sort = item> box (0, -1) (0, 0) {
+  p = Literal<file="ents/single.ent", entity=pump> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: $sort, name: $reads}, comparator: $cmp, constant: $limit}
+  port back: in thruster-fuel @cells box (0, -1) (0, 0)
+  port front: out thruster-fuel @cells box (0, -1) (0, 0)
+  port stock: wire m.circuit
+}
+enough = Valve<reads=firearm-magazine, cmp=">", limit=150> @(1, 34, rot 3)
+slow = Valve<reads=signal-S, sort=virtual, cmp="<", limit=30> @(-2, 34, rot 3)
 # power: an exchanger touching each side of the reactor, two turbines end to end below each
-r = Reactor @(0, 7)
-xw = HeatExchanger @(-3, 7, rot 3)
-xe = HeatExchanger @(3, 7, rot 1)
-sw1 = SteamTurbine @(-5, 12)
-sw2 = SteamTurbine @(-5, 17)
-se1 = SteamTurbine @(5, 12)
-se2 = SteamTurbine @(5, 17)
+r = Reactor @(0, 19)
+xw = HeatExchanger @(-3, 19, rot 3)
+xe = HeatExchanger @(3, 19, rot 1)
+sw1 = SteamTurbine @(-5, 24)
+sw2 = SteamTurbine @(-5, 29)
+se1 = SteamTurbine @(5, 24)
+se2 = SteamTurbine @(5, 29)
 net water: w1.out1, w1.out2, w2.out1, w2.out2 -> oxid.in1, fuel.in2, xw.water, xe.water
 net stw: xw.steam -> sw1.steam, sw2.steam
 net ste: xe.steam -> se1.steam, se2.steam
 net ox: oxid.out1, oxid.out2 -> tox.fill, t1.ox, t2.ox
-net fu: fuel.out1, fuel.out2 -> tfu.fill, t1.fuel, t2.fuel
-wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, hull.ox_, hull.fu_, metal.stock, coal.stock, ice.stock
-wire have green: hull.ring -> want.have, hull.me_, hull.mw_
+net fu: fuel.out1, fuel.out2 -> tfu.fill, enough.back rate=10/s
+net fu2: enough.front -> slow.back
+net fu3: slow.front -> t1.fuel, t2.fuel
+wire stock red: hull.stock -> hull.cm_, hull.cc_, hull.co_, hull.rocket_, hull.rail_, hull.mag_, hull.ore_, hull.plate_, hull.ox_, hull.fu_, metal.stock, coal.stock, ice.stock, enough.stock, slow.stock
+wire have green: hull.ring -> want.have, hull.me1_, hull.me2_, hull.mw1_, hull.mw2_
 wire short green: want.short -> hull.src1_, hull.src2_
 wire heat red: r.temp -> hull.cell_

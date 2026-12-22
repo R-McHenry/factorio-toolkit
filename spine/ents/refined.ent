@@ -1,0 +1,11 @@
+# written by make_lantern.py
+r: assembling-machine-2 150,104 W recipe=refined-concrete
+inserter 150,102 N
+requester-chest 151,101 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+inserter 151,102 N
+assembling-machine-2 154,104 recipe=iron-stick
+inserter 152,104 E
+requester-chest 157,104 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+inserter 156,104 E
+inserter 150,106 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"refined-concrete"},"comparator":"<","constant":500}'
+store: passive-provider-chest 150,107

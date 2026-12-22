@@ -1,0 +1,42 @@
+{
+ "blues": [
+  [
+   "passive-provider-chest",
+   195,
+   240
+  ]
+ ],
+ "concrete": [
+  [
+   "passive-provider-chest",
+   150,
+   107
+  ]
+ ],
+ "mall2": [
+  [
+   "passive-provider-chest",
+   67,
+   269
+  ],
+  [
+   "passive-provider-chest",
+   69,
+   269
+  ]
+ ],
+ "oil": [
+  [
+   "passive-provider-chest",
+   192,
+   157
+  ]
+ ],
+ "robots": [
+  [
+   "passive-provider-chest",
+   181,
+   234
+  ]
+ ]
+}

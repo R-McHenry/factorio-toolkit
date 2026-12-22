@@ -1,0 +1,2 @@
+# The ribs' stores: the provider chests that wait until the second mall makes them (make_stores.py).
+l = Literal<file="ents/stores.ent"> @(0, 0)

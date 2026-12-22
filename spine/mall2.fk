@@ -1,6 +1,6 @@
 # The second mall (west slot 260-283): what takes red and blue circuits, steel by the hundred and concrete.
 # The same loop as mall.fk; robots bring only what comes a few at a time.
-import Reader, OntoLine, OntoAsk, Inner, Make from "sushi.fk"
+import Reader, OntoLine, OntoAsk, Inner, Make, Off from "sushi.fk"
 import Out, Port from "mall.fk"
 param m = assembling-machine-2
 param hand = fast-inserter
@@ -35,6 +35,12 @@ i3 = Inner<recipe=pipe, limit=20, m=$m, hand=$hand> @(55, 270)
 i4 = Inner<recipe=speed-module, limit=4, m=$m, hand=$hand> @(58, 270)
 i5 = Inner<recipe=space-platform-foundation, limit=10, m=$m, hand=$hand> @(61, 270)
 
+# stores for robots: freight for the planets, the ships' steel
+k1 = Off<item=steel-plate, limit=1500> @(67, 268)
+k2 = Off<item=processing-unit, limit=250> @(69, 268)
+
+i6 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(77, 270)
+
 # products, north side
 n1 = Make<recipe=roboport, limit=5, m=$m, hand=$hand> @(48, 267)
 n2 = Make<recipe=substation, limit=20, m=$m, hand=$hand> @(51, 267)
@@ -58,8 +64,9 @@ s5 = Make<recipe=thruster, limit=4, m=$m, hand=$hand> @(60, 273, rot 2)
 s6 = Make<recipe=asteroid-collector, limit=4, m=$m, hand=$hand> @(63, 273, rot 2)
 s7 = Make<recipe=crusher, limit=4, m=$m, hand=$hand> @(66, 273, rot 2)
 s8 = Make<recipe=cargo-bay, limit=4, m=$m, hand=$hand> @(69, 273, rot 2)
+s9 = Make<recipe=passive-provider-chest, limit=10, m=$m, hand=$hand> @(72, 273, rot 2)      # the kit has ten and the ribs' stores want more
 
-wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.gate, co.gate, ee.gate, ld.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.gate, co.gate, ee.gate, ld.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
 
 port gc_: in electronic-circuit @(93, 262, e) rate=2/s
 port fe_: in iron-plate @(93, 264, e) rate=3/s

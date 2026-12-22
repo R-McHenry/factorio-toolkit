@@ -146,6 +146,7 @@ paste out/plant.fkp @0,0 ghosts
       oil: paste out/oil.fkp @0,0 ghosts
       paste out/oil_basic.fkp @0,0 ghosts
       paste out/concrete.fkp @0,0 ghosts
+      paste out/oretap.fkp @0,0 ghosts   # its iron ore, one for ten, off the first iron column
     ]
     [ when built oil                     # the rest of the starter, its chests' loads to the store by the mall
       decon 18,-13,30,12
@@ -207,10 +208,13 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a6.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
+      when have passive-provider-chest >= 6      # the second mall makes them: the ribs' stores for robots
+      paste out/stores.fkp @0,0 ghosts
       paste out/spine_a7.fkp @0,0 ghosts
       paste out/spine_b7.fkp @0,0 ghosts
       export: paste out/mall3.fkp @0,0 ghosts
       road: paste out/road.fkp @0,0 ghosts
+      paste out/wares.fkp @0,0 ghosts    # its chests come out of the third mall
       when built road and research uranium-mining
       works: paste out/uranium.fkp @0,0 ghosts
       when built works and research nuclear-power

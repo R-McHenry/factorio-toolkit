@@ -1,5 +1,6 @@
 # The silo yard (east end, rows 252-291): solid fuel and rocket fuel from the light oil main, structures and blue
 # circuits from the ribs' east ends, one silo. What a platform asks for comes by robot out of the mall's chests.
+import Keep from "sushi.fk"
 import ChemPlant from "machines.fk"
 import Wet from "twin.fk"
 import Port from "mall.fk"
@@ -26,6 +27,8 @@ port lds: in low-density-structure @(215, 262, w) rate=0.2/s
 port pu: in processing-unit @(215, 274, w) rate=0.2/s
 net light: light -> c1.in1, c2.in1, c3.in1, c4.in1, f1.wet, f2.wet, f3.wet, f4.wet
 net solid: c1.take, c2.take, c3.take, c4.take -> f1.feed, f2.feed, f3.feed, f4.feed
+kept = Keep<item=rocket-fuel, limit=200> @(240, 270)      # for robots: the planets' first rockets
 net rf: f1.take, f2.take, f3.take, f4.take -> silo.feed rate=0.2/s
+net rf: f1.take, f2.take, f3.take, f4.take -> kept.feed rate=0.1/s
 net lds: lds -> silo.feed rate=0.2/s
 net pu: pu -> silo.feed rate=0.2/s

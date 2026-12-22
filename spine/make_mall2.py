@@ -10,4 +10,4 @@ with open(os.path.join(HERE, "ents", "mall2belts.ent"), "w") as f:
     for y in (T - 6, B + 6):
         for x in range(X0 + 1, X1 + 1):
             f.write(f"$product {x},{y} E\n")
-d, lay = district("mall2", box=(45, 260, 93, 283))
+d, lay = district("mall2", box=(45, 260, 93, 283), hold=["k1/c", "k2/c"])
