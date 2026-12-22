@@ -29,8 +29,10 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   carry electric-engine-unit 7 in @-28,4 --slot 3
 )
 # Each battery plant uses fifteen plates of each metal per minute.
-# Refill from network stock while the starter belt is feeding the mall.
-on starterCellIron repeat 120s when time >= 97m and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
+# Before the bus arrives, use only unclaimed plates. Once 16 ports stand,
+# the construction queue can claim the iron reserve for half an hour.
+# Let both plants share 60 plates when the battery buffer runs low.
+on starterCellIron repeat 120s when time >= 97m and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
 on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @-1,-24 --slot 1
-on secondCellIron repeat 120s when done driveCell and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
+on secondCellIron repeat 120s when done driveCell and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
 on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @0,-34 --slot 1

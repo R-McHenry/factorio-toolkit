@@ -6,6 +6,25 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Two-hour opening tests
+
+These are observations of different plans starting from **steady50_ninety**. Production covers minutes 90 to 120. Structure, port and fleet counts are the totals at 120 minutes.
+
+| Plan | Buildings | Builders | Ports | Iron | Copper | Red circuits | Inserters | AM2s | Belts | Green packs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Construction first · `kw_orebridge300` | 6,040 | 151 | 10 | 13,674 | 5,188 | 432 | 486 | 25 | 2,298 | 124 |
+| Robot workshops · `kw_swarmworks240` | 5,862 | 181 | 10 | 12,364 | 4,158 | 325 | 245 | 35 | 2,172 | 32 |
+| Western iron pickups · `kw_ironhands120` | 5,975 | 142 | 12 | 13,147 | 4,512 | 471 | 644 | 17 | 2,070 | 42 |
+| Copper stop · `kw_coppercrew120` | 6,069 | 163 | 10 | 14,001 | 6,640 | 436 | 352 | 35 | 2,648 | 86 |
+
+In the iron pickup test the wall machine stood at 1h33m40s and the other four by 1h34m. The direct transfers finished by 1h45m35s. At two hours all three long iron arms were working. The wall and science machines were still waiting for technology. The factory had 5,222 accepted new sites and 3,308 confirmed, with no placement or wiring findings.
+
+In the copper test the spider reached (−59.48,17.39) with ten builders. It arrived at the western iron pit with 20 belts and one drill left. At two hours the western ore and fuel belt was complete. Three of the first five long arms were still waiting for construction. Copper and green science rose while inserter volume fell.
+
+The extra western stop exposed an error in the eastern order. A generic arrival check fired before the spider had charted the eastern patch. The copper test accepted 4,930 of 5,279 ordered sites and recorded two rejected pastes and thirteen failed wires. The corrected `kw_arrival100` order waits for the spider to reach (282,−53). It fired at 1h36m35s. All 349 sites on that route were accepted. At 1h40m the game had accepted all 2,885 ordered sites and confirmed 1,241 with no paste or wire findings. This ten-minute test verifies the change in timing. The two-hour table retains the original observations.
+
+The paused surveys include orders made on the sample tick after the minute counters. At two hours this added 22 ghosts for the pole feed. At 1h40m it added 63. [The survey tool](kw_census.py) checks every added entity against its name, position and the count on the paused surface.
+
 ### Robot supply and contact cleanup
 
 [The current plan](kilnway-open.plan) has 31,065 surface placements. The first seven construction orders account for 3,888 of the 19,003 district sites. The next orders build oil, a battery and frame factory and red circuit banks. Construction robots can use the frames before logistic robotics. The lab order waits for the new frame and circuit orders.
@@ -17,6 +36,14 @@ All five cable makers for the 24-machine red circuit line lacked copper at 5h. T
 The wall assembler in `kw_orebridge300` was ordered at 1h49m20s and built at 3h14m50s. Land-mine research was already at the front of the queue by 2h23. The empty machines now have a claim on the AM1 surplus at 1h33. In `kw_swarmworks240` the 1h53 survey found gears and circuits in (−8,46) with the iron arm at (−5,46) missing. The opening stamp now includes that arm and both gear-press iron pickups.
 
 The [fight report](kw_fights.py) checks every patrol against later sweeps. It found surviving worms beside fallen nests at (92,−257) in the full release and (−180,−277) in the split. The [contact test](kw_contact_test.py) reproduces these two approaches and the eastern pair. See the [perimeter results](KILNWAY-PERIMETER.md).
+
+### Three-hour workshop survey
+
+At 3h in `kw_swarmworks240`, 404 builders and 30 ports supported 11,869 buildings. The prior split had 242 builders, 27 ports and 12,694 buildings. Robot production after 1h30 rose from 138 to 300, batteries from 177 to 502 and red circuits from 1,176 to 1,488. The new opening had made 100 military packs and completed 51% of land-mine research. The earlier split had made none. Belt production was 7,312 against 8,640.
+
+The copper header, industry and second iron orders were all out by 2h38m15s. The 934-site robot and battery district, frame output and builder press followed the oil order at 2h47m20s. The two board banks, red circuits and 20 extra machines were ordered by 2h53m15s. At the three-hour survey two of four campus battery plants and seven of twelve frame machines stood. All 24 red circuit machines on the upper line were still ghosts.
+
+At 3h both starter battery plants held acid and copper but no iron. Network stock held 322 iron while outstanding orders claimed 1,239. The newer plan releases 30 plates to each plant under those conditions. The western AM2 press had every ingredient except steel while 77 AM2 jobs were open. The new transfer sends 20 steel from a reserve of at least 40 unclaimed plates. Both [delivery conditions](kw_workshop_test.py) have passed the three-hour snapshot checks.
 
 ### Construction first
 

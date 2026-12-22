@@ -68,8 +68,9 @@ def west_stops(plan):
         lines.append(f'  at +{t}s')
     lines.extend(['  game --file spider.lua state','  read -162,46,-73,92',
                   '  game --file spider.lua go 165,-3 282,-53','  when arrived kit-spider',
-                  '  when done east2'])
+                  '  eastSurvey: game --file spider.lua state','  when done east2'])
     assert '\n'.join(lines) in plan
+    assert '  when done eastSurvey\n  plantEastIron: paste kw_district_eastiron.fkp' in plan
     assert 'at 93m05s\n  westDig: paste kw_westmill_pit.fkp @0,0 ghosts strict\n  when done westRoad\n  wire @-127,54' in plan
     assert '  at +4s\n  game --file kw_dock.lua reload\n  at +166s' in plan
     path=[(x,y) for x,y,t in WEST]

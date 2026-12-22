@@ -4427,6 +4427,9 @@ on bankCoal repeat 140s when built bankFuel and have coal >= 300 do carry coal 6
 ]
 on lineAM2 repeat 25s when done linePress and finished @-70,46 >= 1 and have assembling-machine-2 < 8 do carry assembling-machine-2 6 out @-70,46
 on lineAM1 repeat 35s when done linePress and finished @-74,46 >= 3 and have assembling-machine-1 < 4 do carry assembling-machine-1 4 out @-74,46
+# When the big banks are being built, the western upgrade press can
+# take its steel from the port reserve. Twenty steel makes ten AM2s.
+on lineSteel repeat 120s when done linePress and ghosts assembling-machine-2 >= 18 and have assembling-machine-1 >= 5 and free steel-plate >= 40 do carry steel-plate 20 in @-70,46
 # The western steel row has one slow outlet per furnace. Empty the three
 # remote furnaces while those arms are under construction.
 on lineSteel48 repeat 180s when time >= 104m and time < 145m and finished @-48,48 >= 8 and have steel-plate < 48 do carry steel-plate 20 out @-48,48
@@ -4610,10 +4613,12 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   carry electric-engine-unit 7 in @-28,4 --slot 3
 )
 # Each battery plant uses fifteen plates of each metal per minute.
-# Refill from network stock while the starter belt is feeding the mall.
-on starterCellIron repeat 120s when time >= 97m and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
+# Before the bus arrives, use only unclaimed plates. Once 16 ports stand,
+# the construction queue can claim the iron reserve for half an hour.
+# Let both plants share 60 plates when the battery buffer runs low.
+on starterCellIron repeat 120s when time >= 97m and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
 on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @-1,-24 --slot 1
-on secondCellIron repeat 120s when done driveCell and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
+on secondCellIron repeat 120s when done driveCell and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
 on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @0,-34 --slot 1
 # The starter tank takes the first 25,000 light oil. Turn the excess into fuel.
 [

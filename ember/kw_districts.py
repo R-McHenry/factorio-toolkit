@@ -193,7 +193,7 @@ def compile_zones(save=False):
 # Each order contains only machines that can work together at this point.
 # The full bill stays in the plan. There is no catch-all or time override for
 # the campus, heavy works, research, late mall, isotope works or flight.
-SCOUT = ('Spider crew and eastern iron', 'at 95m50s\n  when arrived kit-spider or time >= 96m30s', 'plantEastIron east2')
+SCOUT = ('Spider crew and eastern iron', 'when done eastSurvey', 'plantEastIron east2')
 FACTORY = [
     ('Construction supplies', 'at 96m\n  when done scoutHome and (built westQuarry or made roboport >= 2 or time >= 112m)', 'plantWorks'),
     ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
@@ -389,8 +389,12 @@ def check_priority():
     tokens=SCOUT[1].split('when ')[1].split()
     gate,n=parse_cond(tokens)
     assert n==len(tokens)
-    for m,home,ok in [(96,False,False),(96,True,True),(97,False,True)]:
-        assert holds(gate,Look(tick=m*3600,arrived={'kit-spider':home}))[0]==ok
+    # Reaching the west stop can satisfy 'arrived' even if the iron
+    # patch is still ungenerated. The marker follows the actual east leg.
+    for m,arrived,survey in [(95,True,False),(98,True,False),(120,False,False),(97,True,True)]:
+        look=Look(tick=m*3600,arrived={'kit-spider':arrived},
+                  done=frozenset(['eastSurvey'] if survey else []))
+        assert holds(gate,look)[0]==survey
     for _,spec,_ in FACTORY:
         tokens=spec.split('when ')[1].replace('(', ' ( ').replace(')', ' ) ').split()
         gate,n=parse_cond(tokens)
@@ -428,7 +432,11 @@ def check_releases(compiled):
     unlocks=defaultdict(set)
     for name,data in tech.items():
         for item in data.get('unlocks',[]):unlocks[item].add(name)
-    ready={}
+    # The spider emits this marker before the first district order. It
+    # establishes chart coverage and adds no research unlocks.
+    from kw_outrider import west_stops
+    west_stops(Path('kilnway-open.plan').read_text(encoding='utf8'))
+    ready={'eastSurvey':starting}
     first=0
     for i,(name,spec,labels) in enumerate(WAVES):
         tests=spec.split('when ')[1].replace('(',' ( ').replace(')',' ) ').split()
