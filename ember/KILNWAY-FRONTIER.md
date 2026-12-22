@@ -6,6 +6,67 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Construction first
+
+[The running plan](kilnway-open.plan) releases each construction order from its own stock, research and workload checks. The [district compiler](kw_districts.py) accounts for 31,038 planned placements on Nauvis including the latest 18 additions. The first seven groups use recipes available at 1h30. They cover 3,888 of the 19,008 district placements. The other 15,120 wait, including the separate uranium mine. The lab assembler and its three arms have a separate order with their own ingredient deliveries. Military science opens on the defence branch. The western red and green workshop waits for the western pit, construction workshop, port coverage and room in the construction queue.
+
+All six recordings start from **steady50_ninety**. The full release (`kw_ironshield300`, `560c4ff`) includes the earlier western mine screen. At 2h15 it had 3,123 ghosts. One minute later it had 18,417, including 12,602 outside construction range. The first split trial (`kw_supply300`, `80f22f0`) had 1,633 ghosts at 2h16, with 102 outside reach.
+
+The first split trial waited for nuclear power research before fitting the starter reactor with a larger steam bank. At 2h20 the three turbines had steam and the power network met only 34.5% of demand. The network held enough parts to install six additional turbines, two exchangers and nine heat pipes. The trial ended just after 2h30. The revised split (`kw_gridworks300`, `c6aac33`) orders this equipment at 1h38 and keeps new nuclear manufacturing behind its research. The [power test](kw_turbinepair.py) checks a 35.82 MW arrangement during construction and the 40 MW common header.
+
+The first split run with the larger turbine bank reached 168 installed drills at 3h00, compared with 84 in the full release. It had 30 ports to 21 and 289 construction robots to 239. Both had about 12,850 standing structures. The early biter attack destroyed 77 entities by 3h00. The western pit needed protection before the first mines arrived at 3h10.
+
+### What changed after the turbine run
+
+At 2h39 the four brick furnaces had 100 bricks each. The transfer belt was missing at (56,12), the scheduled pickups had ended at 2h20, and the wall assembler had four bricks. In the 3h30 survey, several red circuit machines lacked green circuits while 1,850 were in network storage. Meanwhile 2,411 pending sites were outside robot range, mostly east of the base.
+
+The [eastern relay run](kilnway-open.plan) (`kw_reach300`, `b7e4f56`) uses demand to collect bricks, offers green circuits to all eight starter red circuit machines, and separates the eastern expansion into a 114-site relay order and three factory groups. Each group waits for the necessary ports to stand. The 5h00 survey showed 20 copper furnaces holding 100 plates each while four cable presses sat empty.
+
+The copper delivery trial (`kw_copperlink300`, `a66c286`) added those furnaces to network supply and sent steel to the port presses. All 151 readings from 1h30 through 4h00 match the eastern relay run. In the fifth hour the copper trial made 28 roboports against 10, 1,260 red circuits against 389 and 238 blue packs against 134. At 5h00 the 19 processor machines were standing. No processing units had been produced. Twelve missing connections cut off the chemical feeds, and the mine depended on roboports tied to the unopened mall.
+
+### The split and the full release at equal game times
+
+Choose **Construction first with three extra relays** in the [atlas](Kilnway-atlas.html). Open **Campaign** and check **Compare with full release**. The amber line gives the full release at the same minute. Select **Growth in 10 minutes** to see what the workshops made and how the queue changed during each interval. Select **Materials** or **Construction output** for production since 1h30.
+
+The split (`kw_orebridge300`, `1823196`) shares all 141 minute readings through 3h50 with `kw_reach300`. The west mine, steel supply, inserter wing, spider and steam expansion run alongside the seven orders. The plan ordered the eastern mine at 1h35m50s, the belt and machine workshop at 1h51m15s, the second mill at 2h02m45s, and the last of the seven orders at 2h21m30s. At 3h00 a full map survey found **3,712 of 3,888 supply sites standing** in the split, versus **2,877** in the full release. At 3h30 the counts were 3,845 and 3,402. The comparisons use the same coordinates and machine types in both runs.
+
+The 3h51m50s orders sent the uranium mine and a port at (127,18) to extend coverage over the fluid lines. At 4h02m50s the processor district and [two additional relays](kw_orebridge.fk) went out together. The map at 4h00m05s is five seconds later than the 4h00 minute row. At 4h20m05s the first two new ports were working. All 934 campus placements were standing, lubricant had reached the pipe at (113,−31), and all 130 mine sites were still ghosts.
+
+**Construction output and installed capacity.** Standing counts start at 2,711 structures. They exclude robots, the spider and item requests. Production counts start at 1h30 and include items that were used or destroyed. Unreachable jobs are part of the ghost total. Earlier historical notes used a broader net entity count that included mobile units and request proxies. The atlas now uses standing structures for every run.
+
+| Order | Time | Standing | Ghosts | Unreachable | Builders | Haulers | Ports | Drills | Iron plates made | AM2s made | Blue packs made |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full | 2h16 | 7,907 | 18,417 | 12,602 | 187 | 50 | 15 | 67 | 22,300 | 17 | 44 |
+| Split | 2h16 | 7,573 | 1,438 | 260 | 178 | 50 | 15 | 59 | 23,204 | 40 | 52 |
+| Full | 3h00 | 12,869 | 13,471 | 8,442 | 239 | 50 | 21 | 84 | 40,418 | 35 | 46 |
+| Split | 3h00 | 12,694 | 1,955 | 285 | 242 | 50 | 27 | 96 | 60,298 | 86 | 74 |
+| Full | 3h30 | 16,122 | 10,214 | 5,180 | 239 | 50 | 26 | 114 | 56,861 | 35 | 46 |
+| Split | 3h30 | 14,450 | 308 | 66 | 364 | 50 | 31 | 193 | 100,805 | 169 | 322 |
+| Full | 4h00 | 18,553 | 7,813 | 3,861 | 271 | 50 | 37 | 192 | 84,341 | 77 | 46 |
+| Split | 4h00 | 16,684 | 531 | 374 | 483 | 122 | 40 | 199 | 158,261 | 228 | 826 |
+| Full | 5h00 | 23,900 | 3,130 | 2,448 | 473 | 103 | 43 | 209 | 178,980 | 214 | 260 |
+| Split | 5h00 | 18,828 | 335 | 272 | 371 | 150 | 58 | 222 | 247,576 | 428 | 956 |
+
+At 3h00 the full release had 175 more structures but less than half as many AM2s produced. During the next half hour the full release made zero AM2s and kept 239 builders. The split made 83 AM2s and grew from 242 to 364 builders. By 4h00 the split made 73,920 more iron plates, had 212 more builders and had 7,282 fewer jobs waiting for construction. The full release was growing in site count even during the stall in reinvestment. These are comparisons of complete plans. The steam, material delivery and defence changes also affect the result.
+
+### Where the fifth hour went
+
+At 4h30m05s the split had 17 processor machines without power and two ghosts. Three pole sites were ghosts on x = 272 at y = 16, 19 and 22. Biters occupied the approach to the west of these poles. All 20 blue science machines were waiting for items. All had sulfur, 17 had engines and only six had red circuits. At 4h40m05s the machine at (270,14) held 40 green circuits and 20 sulfuric acid but had no power. Nearby, 24 red circuit machines had no power. The main grid’s power reading alone misses disconnected branches.
+
+The main grid met all demand through the four-hour reading. It dipped to 67.3% at 4h36 and recovered to 100% by 5h00. The full release reached a minimum of 70.9% at 4h33. At 5h00 the split had all 19 processor machines powered, each holding green circuits and sulfuric acid. None held any red circuits. Only three of 38 red circuit machines held plastic while three plastic plants reported full output. The network had 2,375 green circuits, zero plastic and zero red circuits. Restoring the plastic and cable deliveries serves both processors and blue science. The last blue packs appeared by 4h10. Advanced material processing 2 stopped at 96%, holding up railway and the main mall.
+
+The copper trial produced more blue packs than the three-relay plan, 1,066 versus 956. The relays got acid into the processors. The mine still needed the port at (340,56), the downstream ports and the pump at (274,69). The [plan](kilnway-open.plan) sends the pump ingredients to (364,176) only after the fluid handling shop is built. That shop waits for railway with the main mall. The split made zero pumps, and all 130 mine sites were ghosts at 5h00. Move a single pump craft to the powered starter and give the mine relays their own allocation of roboports. The 16 remaining reactor cells came from existing stock. Neither run mined uranium, made new fuel cells, produced purple, yellow or space science, or built rocket parts.
+
+### Repairs, patrol and remaining orders
+
+The split first produced mines at 3h30 and logistics robots at 3h38. The full release reached those milestones at 4h14 and 4h38. The split produced 4,128 mines, killed 1,484 enemies and recorded 6,352 losses including 1,394 mines and 2,774 belts. The full release recorded 2,675 losses including 811 mines. Both runs peaked at 497 builders. The split reached that peak by 4h16, then fell to 371 by 5h00. The full release ended with 473. The split retained 3,852 of the first 3,888 sites against 3,839 by 5h00, while the full release had 5,072 more structures overall.
+
+At 5h00 the split had **212 idle builders**, 36 spare AM2s and 24 spare drills. Of 335 ghost jobs, 272 were outside construction range. The full release had 11 idle builders, no spare AM2s and 178 outstanding AM2 jobs. Keep the early orders separate. Once the first seven groups are nearly complete, use the available builders for local plastic distribution, red circuit delivery and power repairs, with the pump and eastern ports independent of railway.
+
+The [patrol](kw_patrol.lua) sent its last recorded volley at 4h16m20s. It waits whenever more than ten land-mine ghosts exist anywhere on Nauvis. Every minute reading from 4h20 through 5h00 had at least 17. At 4h59m50s the patrol counted 556 of 3,887 perimeter mines, 19 nests and 26 worms inside the loop. At 5h00 there were still 1,200 mines in storage. Separate the local check for an outstanding strike from perimeter construction. Concentrate one wave at a time on the eastern approaches and the nest cluster around (413,56) before sending more construction crews past it.
+
+The [order audit](kw_acceptance.py) counts each newly requested position and prototype once. At 5h00 the split had submitted 16,302 new sites, accepted 16,301 and confirmed construction of 16,001 at least once. The pole at (−184,−282) never received an accepted placement. The full release submitted 24,388, accepted 24,386 and confirmed 21,615. Its two unaccepted sites were at (461,−108) and (470,−104). Historical confirmations survive damage and removal. The surveyed standing counts in the table show what remained.
+
 ### Five hours with the same orders
 
 Choose **Western research to 5h00** in the [atlas](Kilnway-atlas.html). Select **West approach** and use the time controls to follow the western attack. Turn on **Surveyed enemies** to see individual units in pink. Select **West research** at 4h16 for the completed production lines. The campaign table has 211 minute readings, including the power failure and subsequent losses.

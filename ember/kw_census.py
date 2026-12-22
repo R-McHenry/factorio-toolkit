@@ -6,6 +6,7 @@ before opening its world. Pass a record name and optionally --save play-....
 """
 import argparse
 from collections import Counter
+from fractions import Fraction
 import json
 from pathlib import Path
 import re
@@ -18,8 +19,10 @@ def checkpoint(stem,name=None,minute=None):
     source=archived if archived.exists() else Path('preview_'+stem+'.plan')
     plan=parser.parse(source.read_text(encoding='utf8'))
     folder=archived.parents[1]
-    tick=plan.end[1] if minute is None else minute*3600
-    assert tick<=plan.end[1] and tick in read(stem)
+    tick=plan.end[1] if minute is None else int(minute*3600)
+    readings=read(stem)
+    assert tick<=plan.end[1] and min(readings)<=tick<=max(readings)
+    if tick%3600==0:assert tick in readings
     directory=folder/'checkpoints'
     if name:
         if not re.fullmatch('play-[a-f0-9]{12}',name):raise ValueError(name)
@@ -45,6 +48,9 @@ def checkpoint(stem,name=None,minute=None):
 
 
 def suffix(minute):
+    if minute is not None and minute%1:
+        assert (minute*60)%1==0
+        return f'.at-{int(minute*60)}s.json'
     return '.final.json' if minute is None else f'.at-{minute}.json'
 
 
@@ -76,12 +82,17 @@ def capture(stem,name=None,minute=None):
           end
           rcon.print(helpers.table_to_json(out))""")) or []
         assert isinstance(enemies,list)
+        # Some long plays save five seconds after the minute. Count their
+        # ghosts independently on the paused surface at exactly that tick.
+        ghosts=int(game.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{type='entity-ghost',force='player'})"))
         assert game.tick()==result.tick==tick
     finally:
         server.stop()
     totals=Counter(s.state for s in result.seen.values())
-    last=read(stem)[tick]
-    assert totals['ghost']==sum(last['ghosts'].values()),(totals,last['ghosts'])
+    assert totals['ghost']==ghosts,(totals,ghosts)
+    last=read(stem).get(tick)
+    if last is not None:
+        assert totals['ghost']==sum(last['ghosts'].values()),(totals,last['ghosts'])
     print('Nauvis',totals,'box',result.area)
     tmp=dest.with_suffix('.partial')
     dump(result,str(tmp))
@@ -137,10 +148,10 @@ def events(stem,markers,through=None):
             if m*3600<=end and record(base,suffix(m)).exists():
                 saved[m*3600]=(base,m)
     for path in record(stem,'.jsonl').parent.glob(stem+'.at-*.json'):
-        match=re.fullmatch(re.escape(stem)+r'\.at-(\d+)\.json',path.name)
+        match=re.fullmatch(re.escape(stem)+r'\.at-(\d+)(s?)\.json',path.name)
         if not match:continue
-        m=int(match[1])
-        if through is None or m*3600<=through:saved[m*3600]=(stem,m)
+        m=Fraction(int(match[1]),60) if match[2] else int(match[1])
+        if through is None or m*3600<=through:saved[int(m*3600)]=(stem,m)
     pending=deque(sorted(saved))
     def paused(t):
         frame=final_view(*saved[t])
@@ -170,6 +181,8 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('run')
     ap.add_argument('--save')
-    ap.add_argument('--minute',type=int,help='Exact intermediate checkpoint minute')
+    times=ap.add_mutually_exclusive_group()
+    times.add_argument('--minute',type=int,help='Exact intermediate checkpoint minute')
+    times.add_argument('--second',type=int,help='Exact intermediate checkpoint in game seconds')
     args=ap.parse_args()
-    capture(args.run,args.save,args.minute)
+    capture(args.run,args.save,args.minute if args.second is None else Fraction(args.second,60))

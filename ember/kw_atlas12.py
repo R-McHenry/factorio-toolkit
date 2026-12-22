@@ -3,6 +3,7 @@ import json,re
 from pathlib import Path
 from functools import lru_cache
 from fk.api import Catalog,read_layout
+from kw_window import structures
 
 
 def data():
@@ -73,22 +74,24 @@ def data():
     terrain['shuttle']=stops(campaign)
     terrain['pitRoute']=west_stops(campaign)
     terrain['waves']=[]
-    for caption,_,order in WAVES:
-        tags=set(unopened) if order=='*' else set(order.split())
+    for caption,gate,order in WAVES:
+        tags=set(order.split())
         assert tags and tags<=unopened
         unopened-=tags
         keys={k for k,key in enumerate(names) if key[5] in tags}
         count=sum(k in keys for *_,k in rows)
         assert count
-        terrain['waves'].append(dict(label=caption,keys=sorted(keys),count=count))
+        terrain['waves'].append(dict(label=caption,keys=sorted(keys),count=count,gate=" ".join(gate.split())))
     assert not unopened and len(orders)==sum(group["count"] for group in terrain["waves"])
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
-    priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop','shopPort','busPort'}
-    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks kilnNorth kilnSouth wingBridge drillMetal motorQueue motorSteelLine siegeFeed quarrySeven hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westResearch westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    releases=set().union(*(set(order.split()) for _,_,order in WAVES[:7]))
+    assert sum(group['count'] for group in terrain['waves'][:7])==3888
+    priority={'turbines','southTie','study'}
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks wingBridge drillMetal motorQueue motorSteelLine quarrySeven hiveFuel upperCopper pitCrew grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail linePress drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
-                     'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
-    terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
+                     'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
+    terrain['priority']=[i for i,key in enumerate(names) if key[5] in releases or (key[5] is None and key[0] in priority)]
     # Keep the field layers useful around the inherited mall. Recipes in
     # the 90-minute save may have been reassigned, so use live inventory.
     known=set(sites)
@@ -111,6 +114,15 @@ def data():
             rows.append((x,y,1+max(a for a,b in foot)-x,1+max(b for a,b in foot)-y,names.index(tag)))
             sites.append((u,v,n))
     terrain['surveys']=survey_layers(sites)
+    # Measure the same seven orders in every complete field survey, including
+    # runs that released them alongside the later districts. Partial views
+    # cannot establish which buildings are missing across the whole base.
+    early=[i for i,(*_,k) in enumerate(rows[:terrain['planned']]) if names[k][5] in releases]
+    assert len(early)==len({sites[i] for i in early})==3888
+    terrain['earlyTotal']=len(early)
+    for layer in terrain['surveys']:
+        if layer.get('wholeMap'):
+            layer['earlyStanding']=sum(layer['state'].get(i)==1 for i in early)
     terrain['supply']=supply_rows()
     terrain['progress']=district_progress(names,rows,sites,terrain)
     terrain['origins']={idx:(u,v) for idx,((x,y,*_),(u,v,n)) in enumerate(zip(rows,sites)) if (x,y)!=(u,v)}
@@ -129,9 +141,21 @@ REVISED='kw_shift120'
 CAMPAIGN='kw_forward240'
 WEST='kw_westscience240'
 EXTENDED='kw_westscience300'
-CAMPAIGNS=(EXTENDED,WEST,CAMPAIGN)
+BRIDGE='kw_orebridge300'
+COPPER='kw_copperlink300'
+SUPPLY='kw_reach300'
+GRID='kw_gridworks300'
+LIMITED='kw_supply300'
+SHIELD='kw_ironshield300'
+CAMPAIGNS=(BRIDGE,COPPER,SUPPLY,SHIELD,GRID,LIMITED,EXTENDED,WEST,CAMPAIGN)
 TRACKED=(*CAMPAIGNS,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
+    BRIDGE:'Construction first with three extra relays',
+    COPPER:'Eastern relays and copper deliveries',
+    SUPPLY:'Construction first with eastern relays',
+    SHIELD:'Full release with early mine supply',
+    GRID:'Construction first with turbine bank',
+    LIMITED:'Construction first without turbine bank',
     EXTENDED:'Western research to 5h00',
     WEST:'Western research workshop',
     CAMPAIGN:'Full district deployment',
@@ -253,11 +277,15 @@ def supply_rows():
                     return b['made'].get(item,0)-first['made'].get(item,0)
                 name,fraction=b['research'][:2]
                 campaign[t//3600]=dict(
-                    builds=[sum(b['stands'].values())-sum(first['stands'].values()),
+                    builds=[structures(b)-structures(first),
                             sum(b['ghosts'].values()),sum(b['alerts'].get('out-of-reach',{}).values()),
                             b['stands'].get('roboport',0),sum(b['robots']),sum(b['logistic']),
                             round(100*b['power']['0']['met'],1),
                             sum(b['alerts'].get('lost',{}).values())-sum(first['alerts'].get('lost',{}).values())],
+                    materials=[made(k) for k in ('iron-plate','copper-plate','steel-plate','electronic-circuit',
+                               'advanced-circuit','plastic-bar','engine-unit','battery','flying-robot-frame')],
+                    shops=[made(k) for k in ('assembling-machine-1','assembling-machine-2','electric-mining-drill',
+                           'steel-furnace','roboport','inserter','transport-belt','underground-belt','splitter')],
                     science=[name.replace('-',' ').capitalize() or 'Idle',round(100*fraction,1)]+
                             [made(k+'-science-pack') for k in ('automation','logistic','chemical','military','production','utility','space')],
                     flight=[made(k) for k in ('land-mine','uranium-ore','uranium-fuel-cell','processing-unit',
@@ -283,7 +311,7 @@ def supply_rows():
                                    'roboport','logistic-science-pack','chemical-science-pack')]
             flag=lambda k:sum(b['alerts'].get(k,{}).values())
             construction[m]=[b['robots'][0],b['robots'][1],sum(b['logistic']),
-                 sum(b['stands'].values())-sum(first['stands'].values()),sum(b['ghosts'].values()),
+                 structures(b)-structures(first),sum(b['ghosts'].values()),
                  flag('out-of-reach'),flag('no-material'),flag('no-fuel'),flag('no-power'),
                  b['stands'].get('roboport',0)]
         table.append(dict(label=label,run=run,data=data,flow=flow,construction=construction,workshop=workshop,campaign=campaign))
@@ -322,7 +350,7 @@ def add_timeline(layers, run):
         tick = max(t for t in rows if t <= frame['second']*60)
         at = rows[tick]
         frame['totals'] = dict(second=tick//60,
-            growth=sum(at['stands'].values()) - sum(start['stands'].values()),
+            growth=structures(at)-structures(start),
             crew=sum(at['robots']), ports=at['stands'].get('roboport',0),
             queue=sum(at['ghosts'].values()),
             outside=sum(at['alerts'].get('out-of-reach',{}).values()))
@@ -513,6 +541,7 @@ def read_layers(sites, run, times):
         if run == 'kw_lift105':label += ' · Direct pickups'
         layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
         match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
+        if r.get('endSurvey'):layer['wholeMap']=True
         if r.get('enemies'):layer['enemies']=r['enemies']
         if run in TRACKED and match:
             layer['west']=west_summary(seen)
@@ -533,14 +562,14 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 #buildLog{font-size:13px;font-variant-numeric:tabular-nums;border-top:1px solid #284251;padding-top:8px;gap:8px}
 #buildLog[hidden]{display:none} #buildLog button{padding:4px 10px}
 #asOf{color:#79e2c9;min-width:95px}#buildTime{min-width:148px;flex:1;margin:0 5px;cursor:pointer}
-#runTotals{color:#b4cedf}#buildLog button:disabled{opacity:.46;cursor:default}
+#runTotals{color:#b4cedf}#campaignRows small{display:block;margin-top:3px;font-weight:400;font-size:12px;color:#e7b780}#buildLog button:disabled{opacity:.46;cursor:default}
 </style>
 <header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed enemies</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="campaignOpen">Campaign</button><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
 <section id="buildLog" aria-label="Construction timeline"><select id="buildRun" aria-label="Timeline campaign"></select><b id="asOf"></b><button id="backOne" aria-label="Previous field survey">‹</button><input type="range" step="1" id="buildTime" aria-label="Survey time"><button id="nextOne" aria-label="Next field survey">›</button><button id="lastSurvey">Latest survey</button><span id="runTotals" aria-live="polite"></span></section></header>
 <dialog id="campaignPanel"><button id="campaignClose">Close</button><h2>Campaign</h2>
-<p>Each row is one in-game reading. Use the construction timeline for the surveyed factory at 4h00 or 5h00. The two western runs share the same orders and readings through 4h00.</p>
-<div class="metrics"><select aria-label="Campaign run" id="campaignRun"></select><select aria-label="Campaign measurements" id="campaignMode"><option value="builds">Construction and reach</option><option value="science">Research and science</option><option value="flight">Mines, nuclear and flight</option></select>
-<label><input id="allMinutes" type="checkbox" style="width:auto"> Every minute</label></div>
+<p>Each row is one in-game reading. Use the construction timeline for the surveyed factory at 4h00 or 5h00. Compare the three extra relays with Full release at the same game time. The eastern relay, copper delivery and three extra relay runs share the first 3h50.</p>
+<div class="metrics"><select aria-label="Campaign run" id="campaignRun"></select><select aria-label="Campaign measurements" id="campaignMode"><option value="builds">Construction and reach</option><option value="shops">Construction output</option><option value="materials">Materials</option><option value="growth">Growth in 10 minutes</option><option value="science">Research and science</option><option value="flight">Mines, nuclear and flight</option></select>
+<label><input id="allMinutes" type="checkbox" style="width:auto"> Every minute</label><label><input id="fullReference" type="checkbox" style="width:auto"> Compare with full release</label></div>
 <p id="campaignNote"></p><div class="comparison"><table><thead><tr id="campaignHead"></tr></thead><tbody id="campaignRows"></tbody></table></div></dialog>
 <dialog id="progressPanel"><button id="hideProgress">Close</button><h2>Build progress</h2>
 <p>Each site is one building type at one location in the current plan. A survey or a completed order confirms construction at least once. Counts exclude inherited buildings and orbit.</p>
@@ -619,22 +648,35 @@ function campaignTable(){
  const mode=toggle('campaignMode').value||'builds';
  const [keys,note]={
   builds:[['Net buildings','Ghosts','Out of reach','Ports','Builders','Haulers','Power met %','Losses'],
-     'Net buildings and combat losses are measured from 1h30. Out of reach counts jobs outside construction range.'],
+     'Net buildings excludes robots, the spider and pending item requests. Changes and losses are measured from 1h30. Out of reach counts jobs outside construction range.'],
+  materials:[['Iron plate','Copper plate','Steel','Green circuits','Red circuits','Plastic','Engines','Batteries','Robot frames'],
+     'Intermediate products manufactured since 1h30. The counters include items already used by other machines.'],
+  shops:[['AM1','AM2','Drills','Steel furnaces','Roboports','Inserters','Belts','Undergrounds','Splitters'],
+     'Items produced since 1h30. Inserters and belts count the basic model only.'],
+  growth:[['Net buildings','Change in queue','New builders (net)','AM1','AM2','Drills','Roboports','Inserters','Belts'],
+     'Changes over the previous ten game minutes. A negative queue change means pending work fell. Lost buildings reduce net growth.'],
   science:[['Current research','Done %','Red','Green','Blue','Military','Purple','Yellow','Space'],
      'Packs produced since 1h30. Shading marks the first displayed reading with output for each pack.'],
   flight:[['Mines','Uranium ore','Fuel cells','Processors','Low density structures','Rocket fuel','Silos','Rocket parts','Starter packs'],
      'Items produced since 1h30. Shading marks the first displayed reading with output for each item.']
  }[mode];
- toggle('campaignNote').textContent=note;
+ const baseline=campaigns.find(e=>e.run==='kw_ironshield300');
+ const checkbox=toggle('fullReference');
+ checkbox.disabled=!baseline||baseline.run===campaignRun.value;
+ const ref=checkbox.checked&&!checkbox.disabled?baseline.campaign:null;
+ toggle('campaignNote').textContent=note+(ref?' The second line in amber shows the full release at the same game time.':'');
  toggle('campaignHead').innerHTML=['Game time',...keys].map(k=>'<th scope="col">'+k+'</th>').join('');
- const selected=campaignTimes.filter(t=>toggle('allMinutes').checked||t%10===0||t===campaignTimes.at(-1));
- toggle('campaignRows').innerHTML=selected.map(t=>'<tr><th scope="row">'+Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')+'m</th>'+fullRun[t][mode].map((v,j)=>{
-  const first=((mode==='science'&&j>=2)||mode==='flight')&&v>0&&t===selected.find(u=>fullRun[u][mode][j]>0);
-  return '<td'+(first?' class="best"':'')+'>'+v.toLocaleString()+'</td>'
+ const selected=campaignTimes.filter(t=>(mode!=='growth'||fullRun[t-10])&&(toggle('allMinutes').checked||t%10===0||t===campaignTimes.at(-1)));
+ const growth=r=>[r.builds[0],r.builds[1],r.builds[4],r.shops[0],r.shops[1],r.shops[2],r.shops[4],r.shops[5],r.shops[6]];
+ const values=(t,series=fullRun)=>mode==='growth'?growth(series[t]).map((v,i)=>v-growth(series[t-10])[i]):series[t][mode];
+ toggle('campaignRows').innerHTML=selected.map(t=>'<tr><th scope="row">'+Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')+'m</th>'+values(t).map((v,j)=>{
+  const first=((mode==='science'&&j>=2)||mode==='flight'||mode==='shops')&&v>0&&t===selected.find(u=>fullRun[u][mode][j]>0);
+  const comparison=ref?.[t]&&(mode!=='growth'||ref[t-10])?'<small title="Full release">'+values(t,ref)[j].toLocaleString()+'</small>':'';
+  return '<td'+(first?' class="best"':'')+'>'+v.toLocaleString()+comparison+'</td>'
  }).join('')+'</tr>').join('');
 }
 campaignRun.onchange=()=>{chooseCampaign(campaignRun.value);campaignTable()};
-toggle('campaignMode').onchange=toggle('allMinutes').onchange=campaignTable;
+toggle('campaignMode').onchange=toggle('allMinutes').onchange=toggle('fullReference').onchange=campaignTable;
 toggle('campaignOpen').onclick=()=>{chooseCampaign(runLog.value);campaignTable();toggle('campaignPanel').showModal()};
 toggle('campaignClose').onclick=()=>toggle('campaignPanel').close();
 const measures={
@@ -698,6 +740,7 @@ function updateClock(){
  scrub.setAttribute('aria-valuetext',hms(layer.second));
  const t=layer.totals;
  toggle('runTotals').textContent='Base at '+hms(t.second)+'   ·   '+t.growth.toLocaleString()+' net additions   ·   '+t.crew+' builders   ·   '+t.ports+' ports   ·   '+t.outside.toLocaleString()+' of '+t.queue.toLocaleString()+' ghosts out of reach';
+ if(layer.wholeMap)toggle('runTotals').textContent+='   ·   First seven orders at '+hms(layer.second)+'   '+layer.earlyStanding.toLocaleString()+' / '+field.earlyTotal.toLocaleString()+' standing';
 }
 function visitFrame(i){
  const target=currentFrames[Math.min(currentFrames.length-1,Math.max(0,i))];
@@ -731,6 +774,7 @@ let waveKeys=null;
 field.waves.forEach((group,i)=>{
  const option=document.createElement('option');
  option.textContent=(i+1)+' · '+group.label+' · '+group.count.toLocaleString();
+ option.title=group.gate;
  option.value=String(i);waveBox.append(option)
 });
 waveBox.onchange=()=>{
@@ -764,6 +808,7 @@ function statusLine(){
      }
    }
    const parts=[title,total.toLocaleString()+' placements'];
+   if(waveKeys&&!layer)parts.push(field.waves[Number(waveBox.value)].gate);
    if(layer){
      parts.push(layer.run,built.toLocaleString()+(layer.history?' confirmed':' standing'),open.toLocaleString()+(layer.history?' unconfirmed orders':' ghosts'));
      const common=Array.from(missing).sort((a,b)=>b[1]-a[1]).slice(0,3);
