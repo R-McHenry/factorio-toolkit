@@ -9,7 +9,7 @@ from steady50_ninety
   carry construction-robot 16 out @-14,-23 --inventory roboport_robot
   carry electric-mining-drill 5 in @14,4 --name spidertron --inventory spider_trunk
   at +12s
-  carry transport-belt 140 in @14,4 --name spidertron --inventory spider_trunk
+  carry transport-belt 200 in @14,4 --name spidertron --inventory spider_trunk
   at 90m52s
   carry splitter 1 in @14,4 --name spidertron --inventory spider_trunk
   at 91m05s
@@ -19,12 +19,7 @@ from steady50_ninety
   carry construction-robot 16 in @14,4 --name spidertron --inventory spider_trunk
   at 92m40s
   game --file spider.lua state
-  # Put the first crew on the copper drill pads and the two furnace
-  # feeds while the western iron approach is still being powered.
-  game --file spider.lua go -57,17
-  when arrived kit-spider
-  copperCrew: game --file spider.lua state
-  at +48s
+  # Complete one ore path before using spare parts on the copper pads.
   game --file spider.lua go -143,75
   when arrived kit-spider
   when done westDig
@@ -33,6 +28,10 @@ from steady50_ninety
   game --file spider.lua go -116,59
   when arrived kit-spider
   at +40s
+  game --file spider.lua go -57,17
+  when arrived kit-spider
+  copperCrew: game --file spider.lua state
+  at +48s
   game --file spider.lua state
   read -162,46,-73,92
   game --file spider.lua go 165,-3 282,-53
@@ -1782,7 +1781,7 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   at 91m30s
   # Share the iron lane at the science crossing with the two starter presses.
   pressFeed: paste kw_amspur.fkp @0,0 ghosts strict
-  when built westDig and free inserter >= 1
+  when built westDig and built westNorth and free inserter >= 1
   clearDrillArm: decon 27,30,27,30
   when built clearDrillArm
   drillGate: paste kw_drill.fkp @0,0 ghosts strict
@@ -3273,9 +3272,14 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 [
   at 93m05s
-  westDig: paste kw_westmill_pit.fkp @0,0 ghosts strict
+  westDig: paste kw_pit_south.fkp @0,0 ghosts strict
   when done westRoad
   wire @-127,54 small-electric-pole @-128,61 small-electric-pole copper
+]
+[
+  # The second mining row has its own independent ore net.
+  when done westDig and done copperCrew
+  westNorth: paste kw_pit_north.fkp @0,0 ghosts strict
 ]
 [
   at 94m
@@ -4205,7 +4209,7 @@ on lineIron77 repeat 180s when time >= 108m and time < 145m and finished @-77,63
 # Both copper outlets run from the first order. Add the remaining iron drills after
 # western iron, or after 40 new drills. The original factory has made 34.
 [
-  when built westDig or made electric-mining-drill >= 74 or time >= 116m
+  when (built westDig and built westNorth) or made electric-mining-drill >= 74 or time >= 116m
   oreInfill: paste kw_infill_iron_rest.fkp @0,0 ghosts strict
 ]
 # A plain bin holds spent cells. Put its provider where AM1 and AM2 emerge.

@@ -53,17 +53,17 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 """+circuit()
 
 
-WEST = ((-57,17,48),(-143,75,82),(-116,59,40))
+WEST = ((-143,75,82),(-116,59,40),(-57,17,48))
 
 
 def west_stops(plan):
-    """Finish western copper on the way to the two iron stops."""
+    """Finish the lower ore line before stopping for western copper."""
     lines=[]
     for i,(x,y,t) in enumerate(WEST):
         lines.extend([f'  game --file spider.lua go {x},{y}', '  when arrived kit-spider'])
-        if i==0:
+        if i==2:
             lines.append('  copperCrew: game --file spider.lua state')
-        if i==1:
+        if i==0:
             lines.extend(['  when done westDig','  westCrew: game --file spider.lua state'])
         lines.append(f'  at +{t}s')
     lines.extend(['  game --file spider.lua state','  read -162,46,-73,92',
@@ -71,8 +71,10 @@ def west_stops(plan):
                   '  eastSurvey: game --file spider.lua state','  when done east2'])
     assert '\n'.join(lines) in plan
     assert '  when done eastSurvey\n  plantEastIron: paste kw_district_eastiron.fkp' in plan
-    assert 'at 93m05s\n  westDig: paste kw_westmill_pit.fkp @0,0 ghosts strict\n  when done westRoad\n  wire @-127,54' in plan
+    assert 'at 93m05s\n  westDig: paste kw_pit_south.fkp @0,0 ghosts strict\n  when done westRoad\n  wire @-127,54' in plan
     assert '  at +4s\n  game --file kw_dock.lua reload\n  at +166s' in plan
+    assert 'when done westDig and done copperCrew\n  westNorth: paste kw_pit_north.fkp' in plan
+    assert 'carry transport-belt 200 in @14,4' in plan
     path=[(x,y) for x,y,t in WEST]
     pit=read_layout('kw_westmill_pit.fkp')
     assert len(pit.entities)==157
@@ -82,7 +84,7 @@ def west_stops(plan):
     assert gap<=18, gap
     # These are the missing feed belts and copper drill pads on the two
     # hour survey. Keep a three-tile tolerance for where the spider stops.
-    x0,y0=path[0]
+    x0,y0=path[2]
     copper=[(-72,2),(-71,2),(-69,2),(-68,2),(-49,21),(-43,23),
             (-48,25),(-48,35),(-52,22),(-51,28),(-51,33)]
     assert max(max(abs(x-x0),abs(y-y0)) for x,y in copper)<=18

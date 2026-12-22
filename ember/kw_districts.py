@@ -677,7 +677,7 @@ def verify():
     assert 'when built westBooster and done westDraw\n  releaseWestSteel: decon ' in current
     assert '  when built steel\n  upgrade @-24,59 ' in current
     assert '  when done bank\n  wire @-50,51 ' in current
-    assert '  when built westDig and free inserter >= 1\n  clearDrillArm: decon ' in current
+    assert '  when built westDig and built westNorth and free inserter >= 1\n  clearDrillArm: decon ' in current
     assert block in current, 'Regenerate the district orders with --orders'
     for block in blocks:
         source=source.replace(block,'',1)

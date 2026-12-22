@@ -1438,7 +1438,7 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   at 91m30s
   # Share the iron lane at the science crossing with the two starter presses.
   pressFeed: paste kw_amspur.fkp @0,0 ghosts strict
-  when built westDig and free inserter >= 1
+  when built westDig and built westNorth and free inserter >= 1
   clearDrillArm: decon 27,30,27,30
   when built clearDrillArm
   drillGate: paste kw_drill.fkp @0,0 ghosts strict
@@ -3538,8 +3538,14 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 [
   at 94m
   when done westRoad
-  westDig: paste kw_westmill_pit.fkp @0,0 ghosts strict
+  westDig: paste kw_pit_south.fkp @0,0 ghosts strict
   wire @-127,54 small-electric-pole @-128,61 small-electric-pole copper
+]
+[
+  # The second mining row has its own independent ore net.
+  when done westDig
+  at +2m
+  westNorth: paste kw_pit_north.fkp @0,0 ghosts strict
 ]
 [
   when done westRelay
@@ -4536,7 +4542,7 @@ on lineIron77 repeat 180s when time >= 108m and time < 145m and finished @-77,63
 # Both copper outlets run from the first order. Add the remaining iron drills after
 # western iron, or after 40 new drills. The original factory has made 34.
 [
-  when built westDig or made electric-mining-drill >= 74 or time >= 116m
+  when (built westDig and built westNorth) or made electric-mining-drill >= 74 or time >= 116m
   oreInfill: paste kw_infill_iron_rest.fkp @0,0 ghosts strict
 ]
 # A plain bin holds spent cells. Put its provider where AM1 and AM2 emerge.

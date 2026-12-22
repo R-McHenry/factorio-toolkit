@@ -1,0 +1,16 @@
+module OreRow box (-160,58) (-117,88) {
+  row = Literal<file="kw_pit_north.ent"> @(0,0)
+  port drill0: out iron-ore @cells (-157,74)
+  port drill1: out iron-ore @cells (-157,78)
+  port drill2: out iron-ore @cells (-154,74)
+  port drill3: out iron-ore @cells (-154,78)
+  port drill4: out iron-ore @cells (-151,74)
+  port drill5: out iron-ore @cells (-151,78)
+  port drill6: out iron-ore @cells (-148,74)
+  port drill7: out iron-ore @cells (-148,78)
+  port drill8: out iron-ore @cells (-145,74)
+  port drill9: out iron-ore @cells (-145,78)
+  port mill: out iron-ore @(-117,58,e)
+  net ore: drill0, drill1, drill2, drill3, drill4, drill5, drill6, drill7, drill8, drill9 -> mill
+}
+pit = OreRow @(0,0)
