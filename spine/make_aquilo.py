@@ -127,7 +127,7 @@ def level(lay):
 
 
 # kept free of pipes for the heat to come in by: between the pack makers, by the coolers, between the lithium and the ketone
-LANES = rect(-1, -10, -1, -1) | rect(7, -10, 7, -1) | rect(14, -16, 14, -9) | rect(6, -16, 6, -10) | rect(-8, -9, 14, -9) | rect(0, 2, 0, 12) | rect(-6, 1, -6, 11) \
+LANES = rect(-1, -10, -1, -1) | rect(7, -10, 7, -1) | rect(14, -16, 14, -9) | rect(6, -16, 6, -10) | rect(-8, -9, 14, -9) | rect(0, 1, 0, 12) | {(-1, 1)} | rect(-6, 1, -6, 11) \
     | rect(7, -18, 17, -18) | rect(0, -17, 3, -17) | rect(20, -8, 20, -1) | rect(17, 4, 17, 6) | rect(19, 1, 19, 3) | rect(8, 2, 8, 9) | rect(-3, -13, -3, -10) | rect(17, -8, 17, -1) | rect(17, 4, 19, 4) | rect(-3, -8, -3, -7)
 works += [f"heat-pipe {x},{y} N" for x, y in sorted(LANES)]
 
@@ -254,10 +254,10 @@ rcon.print(n .. " floor ghosts")
     return con, plat
 
 
-def line(name, lay, net, start, wells, box, sea):
-    """out/aquilo_NAME.fkp: a pumpjack on the nearest of `wells` and its pipe overland to `start` (the cell outside the works'
-    port), heat pipes led along it from the works' own, and medium poles beside it. The sea is crossed on ice platform."""
-    base, shut = lay, cells(lay)
+def line(lay, base, net, start, wells, box, sea):
+    """`lay` with a pumpjack on the nearest of `wells`, its pipe overland to `start` (the cell outside the works' port) and
+    medium poles beside it from the nearest one of `base`. The sea is crossed on ice platform, as little as may be."""
+    name, shut = net, cells(lay)
     jacks = {}
     for x, y in wells:
         for rot in (0, 4, 8, 12):
@@ -286,7 +286,8 @@ def line(name, lay, net, start, wells, box, sea):
     lay = lay.with_entities(add=[jacks[c], *pipe])
     # poles from the works' nearest to the jack, two cells off the pipe so the heat has its lane
     route, taken = way[::-1], cells(lay) | {(x + a, y + b) for x, y in way for a in (-1, 0, 1) for b in (-1, 0, 1)}
-    at = min((lay.xy(e) for e in base.entities.values() if is_pole(e)), key=lambda p: math.dist(p, start))
+    first = min((k for k, e in base.entities.items() if is_pole(e)), key=lambda k: math.dist(base.xy(base.entities[k]), start))
+    at = base.xy(base.entities[first])
     posts, i = [], 0
     while i < len(route) - 1:
         best = None
@@ -302,17 +303,25 @@ def line(name, lay, net, start, wells, box, sea):
         posts.append(at)
         taken.add(at)
     lay = lay.with_entities(add=[lay.entity(f"hands/{name}_pole{i}", "medium-electric-pole", x, y, 0) for i, (x, y) in enumerate(posts)])
-    ks = [f"hands/{name}_pole{i}" for i in range(len(posts))]
+    ks = [first] + [f"hands/{name}_pole{i}" for i in range(len(posts))]
     lay = dataclasses.replace(lay, wires=tuple(lay.wires) + tuple(WireRec("0", "copper", *sorted(p)) for p in zip(ks, ks[1:])))
+    return lay
+
+
+def lines(lay, wanted, box, sea):
+    """out/aquilo_lines.fkp: the lines of the wells across the sea, heat pipes led along them from the works' own."""
+    base = lay
+    for net, start, wells in wanted:
+        lay = line(lay, base, net, start, wells, box, sea)
     hot = [tuple(lay.xy(e)) for e in base.entities.values() if e.name == "heat-pipe"]
     lay, laid, lost = warm(lay, box, set(), hot, dear=sea)
-    lay = lay.with_entities(add=[lay.entity(f"hands/{name}_warm{x}_{y}", "heat-pipe", x, y, 0) for x, y in laid])
-    new = lay.with_entities(remove=[k for k in base.entities])
+    lay = lay.with_entities(add=[lay.entity(f"hands/line_warm{x}_{y}", "heat-pipe", x, y, 0) for x, y in laid])
+    tied = {k for w in lay.wires if w.colour == "copper" for k in (w.a, w.b) if {w.a, w.b} - set(base.entities)}    # the works' poles they hang on
+    new = lay.with_entities(remove=[k for k in base.entities if k not in tied])
     new = dataclasses.replace(new, wires=tuple(w for w in new.wires if w.a in new.entities and w.b in new.entities))
-    w = write_layout(new, os.path.join(OUT, f"aquilo_{name}.fkp"))
-    con, plat = floor(f"aquilo_{name}", new, SITES["aquilo", "ice"], sea)
-    print(f"  {name}: {w.entities} entities, {bill(new)}; {len(con)} concrete, {len(plat)} ice platform" + (f"; COLD {lost[:6]} ({len(lost)})" if lost else ""))
-    return lay
+    w = write_layout(new, os.path.join(OUT, "aquilo_lines.fkp"))
+    con, plat = floor("aquilo_lines", new, SITES["aquilo", "ice"], sea)
+    print(f"  lines: {w.entities} entities, {bill(new)}; {len(con)} concrete, {len(plat)} ice platform" + (f"; COLD {lost[:6]} ({len(lost)})" if lost else ""))
 
 
 if __name__ == "__main__":
@@ -321,7 +330,7 @@ if __name__ == "__main__":
     BOX = (-35, -33, 25, 17)
     sea = hard("aquilo")
     SITES["aquilo"] = sea - {(18, 0), (1, -22), (20, -21), (20, -20)}    # cells of sea filled for a corner of a machine
-    d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo"), [(-20, -17), (-20, -21), (-20, -25)], LANES))
+    d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo") | rect(-35, 15, 12, 17), [(-20, -17), (-20, -21), (-20, -25)], LANES))
     # the west corner by itself: what makes the heat and the power, warm before the rest is built
     keep = {k for k, e in lay.entities.items() if e.name == "solar-panel" or is_pole(e) or lay.xy(e)[0] <= -11 and lay.xy(e)[1] <= -9}
     west = lay.with_entities(remove=[k for k in lay.entities if k not in keep])
@@ -338,5 +347,4 @@ if __name__ == "__main__":
     print("  west:", len(pipes - warmed), "heat pipes cut off,", "cold until the rest stands:", chill[:9], write_layout(west, os.path.join(OUT, "aquilo_west.fkp")).entities, "entities", islands(west)[:4])
     con, plat = floor("aquilo", lay, SITES["aquilo", "ice"], sea)
     print(len(con), "concrete", len(plat), "ice platform")
-    line("brine", lay, "brine", (-3, 15), [(79, 2), (90, 10), (92, 17)], (-20, -20, 98, 40), hard("aquilo"))
-    line("fluorine", lay, "fluor", (1, 15), [(-50, 63)], (-60, -20, 40, 80), hard("aquilo"))
+    lines(lay, [("brine", (1, 15), [(79, 2), (90, 10), (92, 17)]), ("fluor", (-3, 15), [(-50, 63)])], (-60, -20, 98, 80), hard("aquilo"))

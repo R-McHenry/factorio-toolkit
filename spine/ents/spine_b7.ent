@@ -1,0 +1,341 @@
+# written by make_spine.py: the spine's rows 284 to 319, steel to brick
+transport-belt 116,284 S
+transport-belt 119,284 S
+transport-belt 122,284 S
+transport-belt 125,284 S
+transport-belt 128,284 S
+transport-belt 131,284 S
+transport-belt 134,284 S
+transport-belt 137,284 S
+transport-belt 116,285 S
+transport-belt 119,285 S
+transport-belt 122,285 S
+transport-belt 125,285 S
+transport-belt 128,285 S
+transport-belt 131,285 S
+transport-belt 134,285 S
+transport-belt 137,285 S
+transport-belt 116,286 S
+transport-belt 119,286 S
+transport-belt 122,286 S
+transport-belt 125,286 S
+transport-belt 128,286 S
+transport-belt 131,286 S
+transport-belt 134,286 S
+transport-belt 137,286 S
+transport-belt 116,287 S
+transport-belt 119,287 S
+transport-belt 122,287 S
+transport-belt 125,287 S
+transport-belt 128,287 S
+transport-belt 131,287 S
+transport-belt 134,287 S
+transport-belt 137,287 S
+transport-belt 116,288 S
+transport-belt 119,288 S
+transport-belt 122,288 S
+transport-belt 125,288 S
+transport-belt 128,288 S
+transport-belt 131,288 S
+transport-belt 134,288 S
+transport-belt 137,288 S
+transport-belt 116,289 S
+transport-belt 119,289 S
+transport-belt 122,289 S
+transport-belt 125,289 S
+transport-belt 128,289 S
+transport-belt 131,289 S
+transport-belt 134,289 S
+transport-belt 137,289 S
+transport-belt 116,290 S
+transport-belt 119,290 S
+transport-belt 122,290 S
+transport-belt 125,290 S
+transport-belt 128,290 S
+transport-belt 131,290 S
+transport-belt 134,290 S
+transport-belt 137,290 S
+transport-belt 116,291 S
+transport-belt 119,291 S
+transport-belt 122,291 S
+transport-belt 125,291 S
+transport-belt 128,291 S
+transport-belt 131,291 S
+transport-belt 134,291 S
+transport-belt 137,291 S
+transport-belt 116,292 S
+transport-belt 119,292 S
+transport-belt 122,292 S
+transport-belt 125,292 S
+transport-belt 128,292 S
+transport-belt 131,292 S
+transport-belt 134,292 S
+transport-belt 137,292 S
+transport-belt 116,293 S
+transport-belt 119,293 S
+transport-belt 122,293 S
+transport-belt 125,293 S
+transport-belt 128,293 S
+transport-belt 131,293 S
+transport-belt 134,293 S
+transport-belt 137,293 S
+transport-belt 116,294 S
+transport-belt 119,294 S
+transport-belt 122,294 S
+transport-belt 125,294 S
+transport-belt 128,294 S
+transport-belt 131,294 S
+transport-belt 134,294 S
+transport-belt 137,294 S
+transport-belt 116,295 S
+transport-belt 119,295 S
+transport-belt 122,295 S
+transport-belt 125,295 S
+transport-belt 128,295 S
+transport-belt 131,295 S
+transport-belt 134,295 S
+transport-belt 137,295 S
+transport-belt 116,296 S
+transport-belt 119,296 S
+transport-belt 122,296 S
+transport-belt 125,296 S
+transport-belt 128,296 S
+transport-belt 131,296 S
+transport-belt 134,296 S
+transport-belt 137,296 S
+transport-belt 116,297 S
+transport-belt 119,297 S
+transport-belt 122,297 S
+transport-belt 125,297 S
+transport-belt 128,297 S
+transport-belt 131,297 S
+transport-belt 134,297 S
+transport-belt 137,297 S
+transport-belt 116,298 S
+transport-belt 119,298 S
+transport-belt 122,298 S
+transport-belt 125,298 S
+transport-belt 128,298 S
+transport-belt 131,298 S
+transport-belt 134,298 S
+transport-belt 137,298 S
+transport-belt 116,299 S
+splitter 118,299 S input_priority=left output_priority=right
+transport-belt 122,299 S
+transport-belt 125,299 S
+transport-belt 128,299 S
+transport-belt 131,299 S
+transport-belt 134,299 S
+transport-belt 137,299 S
+underground-belt 93,300 W ug=out
+underground-belt 98,300 W ug=in
+underground-belt 99,300 W ug=out
+underground-belt 104,300 W ug=in
+underground-belt 105,300 W ug=out
+underground-belt 110,300 W ug=in
+underground-belt 111,300 W ug=out
+underground-belt 114,300 W ug=in
+underground-belt 115,300 W ug=out
+transport-belt 116,300 S
+underground-belt 117,300 W ug=in
+transport-belt 118,300 W
+transport-belt 119,300 S
+transport-belt 122,300 S
+transport-belt 125,300 S
+transport-belt 128,300 S
+splitter 130,300 S input_priority=left output_priority=right
+transport-belt 134,300 S
+transport-belt 137,300 S
+underground-belt 93,301 W ug=out
+underground-belt 98,301 W ug=in
+underground-belt 99,301 W ug=out
+underground-belt 104,301 W ug=in
+underground-belt 105,301 W ug=out
+underground-belt 110,301 W ug=in
+underground-belt 111,301 W ug=out
+underground-belt 114,301 W ug=in
+underground-belt 115,301 W ug=out
+transport-belt 116,301 S
+underground-belt 117,301 W ug=in
+underground-belt 118,301 W ug=out
+transport-belt 119,301 S
+transport-belt 122,301 S
+underground-belt 123,301 W ug=in
+underground-belt 124,301 W ug=out
+transport-belt 125,301 S
+transport-belt 128,301 S
+underground-belt 129,301 W ug=in
+transport-belt 130,301 W
+transport-belt 131,301 S
+transport-belt 134,301 S
+transport-belt 137,301 S
+transport-belt 116,302 S
+transport-belt 119,302 S
+transport-belt 122,302 S
+splitter 124,302 S input_priority=left output_priority=right
+transport-belt 128,302 S
+transport-belt 131,302 S
+transport-belt 134,302 S
+transport-belt 137,302 S
+underground-belt 93,303 W ug=out
+underground-belt 98,303 W ug=in
+underground-belt 99,303 W ug=out
+underground-belt 104,303 W ug=in
+underground-belt 105,303 W ug=out
+underground-belt 110,303 W ug=in
+underground-belt 111,303 W ug=out
+underground-belt 114,303 W ug=in
+underground-belt 115,303 W ug=out
+transport-belt 116,303 S
+underground-belt 117,303 W ug=in
+underground-belt 118,303 W ug=out
+transport-belt 119,303 S
+transport-belt 122,303 S
+underground-belt 123,303 W ug=in
+transport-belt 124,303 W
+transport-belt 125,303 S
+splitter 127,303 S input_priority=left output_priority=right
+transport-belt 131,303 S
+transport-belt 134,303 S
+transport-belt 137,303 S
+underground-belt 93,304 W ug=out
+underground-belt 98,304 W ug=in
+underground-belt 99,304 W ug=out
+underground-belt 104,304 W ug=in
+underground-belt 105,304 W ug=out
+underground-belt 110,304 W ug=in
+underground-belt 111,304 W ug=out
+underground-belt 114,304 W ug=in
+underground-belt 115,304 W ug=out
+transport-belt 116,304 S
+transport-belt 119,304 S
+underground-belt 120,304 W ug=in
+underground-belt 121,304 W ug=out
+transport-belt 122,304 S
+transport-belt 125,304 S
+underground-belt 126,304 W ug=in
+transport-belt 127,304 W
+transport-belt 128,304 S
+transport-belt 131,304 S
+transport-belt 134,304 S
+transport-belt 137,304 S
+transport-belt 116,305 S
+transport-belt 119,305 S
+transport-belt 122,305 S
+transport-belt 125,305 S
+transport-belt 128,305 S
+transport-belt 131,305 S
+transport-belt 134,305 S
+transport-belt 137,305 S
+transport-belt 116,306 S
+transport-belt 119,306 S
+transport-belt 122,306 S
+transport-belt 125,306 S
+transport-belt 128,306 S
+transport-belt 131,306 S
+transport-belt 134,306 S
+transport-belt 137,306 S
+transport-belt 116,307 S
+transport-belt 119,307 S
+transport-belt 122,307 S
+transport-belt 125,307 S
+transport-belt 128,307 S
+transport-belt 131,307 S
+transport-belt 134,307 S
+transport-belt 137,307 S
+transport-belt 116,308 S
+transport-belt 119,308 S
+transport-belt 122,308 S
+transport-belt 125,308 S
+transport-belt 128,308 S
+transport-belt 131,308 S
+transport-belt 134,308 S
+transport-belt 137,308 S
+transport-belt 116,309 S
+transport-belt 119,309 S
+transport-belt 122,309 S
+transport-belt 125,309 S
+transport-belt 128,309 S
+transport-belt 131,309 S
+transport-belt 134,309 S
+transport-belt 137,309 S
+transport-belt 116,310 S
+transport-belt 119,310 S
+transport-belt 122,310 S
+transport-belt 125,310 S
+transport-belt 128,310 S
+transport-belt 131,310 S
+transport-belt 134,310 S
+transport-belt 137,310 S
+transport-belt 116,311 S
+transport-belt 119,311 S
+transport-belt 122,311 S
+transport-belt 125,311 S
+transport-belt 128,311 S
+transport-belt 131,311 S
+transport-belt 134,311 S
+transport-belt 137,311 S
+transport-belt 116,312 S
+transport-belt 119,312 S
+transport-belt 122,312 S
+transport-belt 125,312 S
+transport-belt 128,312 S
+transport-belt 131,312 S
+transport-belt 134,312 S
+transport-belt 137,312 S
+transport-belt 116,313 S
+transport-belt 119,313 S
+transport-belt 122,313 S
+transport-belt 125,313 S
+transport-belt 128,313 S
+transport-belt 131,313 S
+transport-belt 134,313 S
+transport-belt 137,313 S
+transport-belt 116,314 S
+transport-belt 119,314 S
+transport-belt 122,314 S
+transport-belt 125,314 S
+transport-belt 128,314 S
+transport-belt 131,314 S
+transport-belt 134,314 S
+transport-belt 137,314 S
+transport-belt 116,315 S
+transport-belt 119,315 S
+transport-belt 122,315 S
+transport-belt 125,315 S
+transport-belt 128,315 S
+transport-belt 131,315 S
+transport-belt 134,315 S
+transport-belt 137,315 S
+transport-belt 116,316 S
+transport-belt 119,316 S
+transport-belt 122,316 S
+transport-belt 125,316 S
+transport-belt 128,316 S
+transport-belt 131,316 S
+transport-belt 134,316 S
+transport-belt 137,316 S
+transport-belt 116,317 S
+transport-belt 119,317 S
+transport-belt 122,317 S
+transport-belt 125,317 S
+transport-belt 128,317 S
+transport-belt 131,317 S
+transport-belt 134,317 S
+transport-belt 137,317 S
+transport-belt 116,318 S
+transport-belt 119,318 S
+transport-belt 122,318 S
+transport-belt 125,318 S
+transport-belt 128,318 S
+transport-belt 131,318 S
+transport-belt 134,318 S
+transport-belt 137,318 S
+transport-belt 116,319 S
+transport-belt 119,319 S
+transport-belt 122,319 S
+transport-belt 125,319 S
+transport-belt 128,319 S
+transport-belt 131,319 S
+transport-belt 134,319 S
+transport-belt 137,319 S

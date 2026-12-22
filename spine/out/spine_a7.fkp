@@ -81,185 +81,291 @@ e a7/b/77 transport-belt 108,291 S
 e a7/b/78 transport-belt 109,291 S
 e a7/b/79 transport-belt 112,291 S
 e a7/b/80 transport-belt 113,291 S
-e a7/b/81 splitter 100,292 S input_priority=right output_priority=left
-e a7/b/82 transport-belt 102,292 S
-e a7/b/83 transport-belt 103,292 S
-e a7/b/84 transport-belt 106,292 S
-e a7/b/85 transport-belt 107,292 S
-e a7/b/86 transport-belt 108,292 S
-e a7/b/87 transport-belt 109,292 S
-e a7/b/88 transport-belt 112,292 S
-e a7/b/89 transport-belt 113,292 S
-e a7/b/90 transport-belt 100,293 S
-e a7/b/91 splitter 101,293 S input_priority=right output_priority=left
-e a7/b/92 transport-belt 103,293 S
-e a7/b/93 transport-belt 106,293 S
-e a7/b/94 transport-belt 107,293 S
-e a7/b/95 transport-belt 108,293 S
-e a7/b/96 transport-belt 109,293 S
-e a7/b/97 transport-belt 112,293 S
-e a7/b/98 transport-belt 113,293 S
-e a7/b/99 transport-belt 100,294 S
-e a7/b/100 transport-belt 101,294 S
-e a7/b/101 splitter 102,294 S input_priority=right output_priority=left
-e a7/b/102 transport-belt 106,294 S
-e a7/b/103 transport-belt 107,294 S
-e a7/b/104 transport-belt 108,294 S
-e a7/b/105 transport-belt 109,294 S
-e a7/b/106 transport-belt 112,294 S
-e a7/b/107 transport-belt 113,294 S
-e a7/b/108 transport-belt 100,295 S
-e a7/b/109 transport-belt 101,295 S
-e a7/b/110 transport-belt 102,295 S
-e a7/b/111 splitter 103,295 S input_priority=right output_priority=left
-e a7/b/112 transport-belt 106,295 S
-e a7/b/113 transport-belt 107,295 S
-e a7/b/114 transport-belt 108,295 S
-e a7/b/115 transport-belt 109,295 S
-e a7/b/116 transport-belt 112,295 S
-e a7/b/117 transport-belt 113,295 S
-e a7/b/118 transport-belt 100,296 S
-e a7/b/119 transport-belt 101,296 S
-e a7/b/120 transport-belt 102,296 S
+e a7/b/81 transport-belt 100,292 S
+e a7/b/82 transport-belt 101,292 S
+e a7/b/83 transport-belt 102,292 S
+e a7/b/84 transport-belt 103,292 S
+e a7/b/85 transport-belt 106,292 S
+e a7/b/86 transport-belt 107,292 S
+e a7/b/87 transport-belt 108,292 S
+e a7/b/88 transport-belt 109,292 S
+e a7/b/89 transport-belt 112,292 S
+e a7/b/90 transport-belt 113,292 S
+e a7/b/91 transport-belt 100,293 S
+e a7/b/92 transport-belt 101,293 S
+e a7/b/93 transport-belt 102,293 S
+e a7/b/94 transport-belt 103,293 S
+e a7/b/95 transport-belt 106,293 S
+e a7/b/96 transport-belt 107,293 S
+e a7/b/97 transport-belt 108,293 S
+e a7/b/98 transport-belt 109,293 S
+e a7/b/99 transport-belt 112,293 S
+e a7/b/100 transport-belt 113,293 S
+e a7/b/101 transport-belt 100,294 S
+e a7/b/102 transport-belt 101,294 S
+e a7/b/103 transport-belt 102,294 S
+e a7/b/104 transport-belt 103,294 S
+e a7/b/105 transport-belt 106,294 S
+e a7/b/106 transport-belt 107,294 S
+e a7/b/107 transport-belt 108,294 S
+e a7/b/108 transport-belt 109,294 S
+e a7/b/109 transport-belt 112,294 S
+e a7/b/110 transport-belt 113,294 S
+e a7/b/111 transport-belt 100,295 S
+e a7/b/112 transport-belt 101,295 S
+e a7/b/113 splitter 102,295 S input_priority=left output_priority=right
+e a7/b/114 transport-belt 106,295 S
+e a7/b/115 transport-belt 107,295 S
+e a7/b/116 transport-belt 108,295 S
+e a7/b/117 transport-belt 109,295 S
+e a7/b/118 splitter 112,295 S input_priority=left output_priority=right
+e a7/b/119 transport-belt 100,296 S
+e a7/b/120 splitter 101,296 S input_priority=left output_priority=right
 e a7/b/121 transport-belt 103,296 S
-e a7/b/122 transport-belt 104,296 E
-e a7/b/123 underground-belt 105,296 E ug=in
-e a7/b/124 transport-belt 106,296 S
-e a7/b/125 transport-belt 107,296 S
-e a7/b/126 transport-belt 108,296 S
-e a7/b/127 transport-belt 109,296 S
-e a7/b/128 underground-belt 110,296 E ug=out
-e a7/b/129 underground-belt 111,296 E ug=in
-e a7/b/130 transport-belt 112,296 S
-e a7/b/131 transport-belt 113,296 S
-e a7/b/132 underground-belt 114,296 E ug=out
-e a7/b/133 underground-belt 115,296 E ug=in
-e a7/b/134 underground-belt 120,296 E ug=out
-e a7/b/135 underground-belt 121,296 E ug=in
-e a7/b/136 underground-belt 126,296 E ug=out
-e a7/b/137 underground-belt 127,296 E ug=in
-e a7/b/138 underground-belt 132,296 E ug=out
-e a7/b/139 underground-belt 133,296 E ug=in
-e a7/b/140 underground-belt 138,296 E ug=out
-e a7/b/141 transport-belt 139,296 E
-e a7/b/142 transport-belt 140,296 E
-e a7/b/143 transport-belt 100,297 S
-e a7/b/144 transport-belt 101,297 S
-e a7/b/145 transport-belt 102,297 S
-e a7/b/146 transport-belt 103,297 S
-e a7/b/147 transport-belt 106,297 S
-e a7/b/148 transport-belt 107,297 S
-e a7/b/149 transport-belt 108,297 S
-e a7/b/150 transport-belt 109,297 S
-e a7/b/151 transport-belt 112,297 S
-e a7/b/152 transport-belt 113,297 S
-e a7/b/153 transport-belt 100,298 S
-e a7/b/154 transport-belt 101,298 S
-e a7/b/155 transport-belt 102,298 S
-e a7/b/156 transport-belt 103,298 S
-e a7/b/157 transport-belt 106,298 S
-e a7/b/158 transport-belt 107,298 S
-e a7/b/159 transport-belt 108,298 S
-e a7/b/160 transport-belt 109,298 S
-e a7/b/161 transport-belt 112,298 S
-e a7/b/162 transport-belt 113,298 S
-e a7/b/163 transport-belt 100,299 S
-e a7/b/164 transport-belt 101,299 S
-e a7/b/165 transport-belt 102,299 S
-e a7/b/166 transport-belt 103,299 S
-e a7/b/167 transport-belt 106,299 S
-e a7/b/168 transport-belt 107,299 S
-e a7/b/169 transport-belt 108,299 S
-e a7/b/170 transport-belt 109,299 S
-e a7/b/171 transport-belt 112,299 S
-e a7/b/172 transport-belt 113,299 S
-e a7/b/173 transport-belt 100,300 S
-e a7/b/174 transport-belt 101,300 S
-e a7/b/175 transport-belt 102,300 S
-e a7/b/176 transport-belt 103,300 S
-e a7/b/177 transport-belt 106,300 S
-e a7/b/178 transport-belt 107,300 S
-e a7/b/179 transport-belt 108,300 S
-e a7/b/180 transport-belt 109,300 S
-e a7/b/181 transport-belt 112,300 S
-e a7/b/182 transport-belt 113,300 S
-e a7/b/183 transport-belt 100,301 S
-e a7/b/184 transport-belt 101,301 S
-e a7/b/185 transport-belt 102,301 S
-e a7/b/186 transport-belt 103,301 S
-e a7/b/187 transport-belt 106,301 S
-e a7/b/188 transport-belt 107,301 S
-e a7/b/189 transport-belt 108,301 S
-e a7/b/190 transport-belt 109,301 S
-e a7/b/191 splitter 112,301 S input_priority=right output_priority=left
-e a7/b/192 transport-belt 100,302 S
-e a7/b/193 transport-belt 101,302 S
-e a7/b/194 transport-belt 102,302 S
-e a7/b/195 transport-belt 103,302 S
-e a7/b/196 transport-belt 106,302 S
-e a7/b/197 transport-belt 107,302 S
-e a7/b/198 transport-belt 108,302 S
-e a7/b/199 transport-belt 109,302 S
-e a7/b/200 transport-belt 112,302 S
-e a7/b/201 splitter 113,302 S input_priority=right output_priority=left
-e a7/b/202 transport-belt 100,303 S
-e a7/b/203 transport-belt 101,303 S
-e a7/b/204 transport-belt 102,303 S
-e a7/b/205 transport-belt 103,303 S
-e a7/b/206 transport-belt 106,303 S
-e a7/b/207 transport-belt 107,303 S
-e a7/b/208 transport-belt 108,303 S
-e a7/b/209 transport-belt 109,303 S
-e a7/b/210 transport-belt 112,303 S
-e a7/b/211 transport-belt 113,303 S
-e a7/b/212 transport-belt 114,303 E
-e a7/b/213 underground-belt 115,303 E ug=in
-e a7/b/214 underground-belt 120,303 E ug=out
-e a7/b/215 underground-belt 121,303 E ug=in
-e a7/b/216 underground-belt 126,303 E ug=out
-e a7/b/217 underground-belt 127,303 E ug=in
-e a7/b/218 underground-belt 132,303 E ug=out
-e a7/b/219 underground-belt 133,303 E ug=in
-e a7/b/220 underground-belt 138,303 E ug=out
-e a7/b/221 transport-belt 139,303 E
-e a7/b/222 transport-belt 140,303 E
-e a7/b/223 transport-belt 100,304 S
-e a7/b/224 transport-belt 101,304 S
-e a7/b/225 transport-belt 102,304 S
-e a7/b/226 transport-belt 103,304 S
-e a7/b/227 transport-belt 106,304 S
-e a7/b/228 transport-belt 107,304 S
-e a7/b/229 transport-belt 108,304 S
-e a7/b/230 transport-belt 109,304 S
-e a7/b/231 transport-belt 112,304 S
-e a7/b/232 transport-belt 113,304 S
-e a7/b/233 transport-belt 100,305 S
-e a7/b/234 transport-belt 101,305 S
-e a7/b/235 transport-belt 102,305 S
-e a7/b/236 transport-belt 103,305 S
-e a7/b/237 transport-belt 106,305 S
-e a7/b/238 transport-belt 107,305 S
-e a7/b/239 transport-belt 108,305 S
-e a7/b/240 transport-belt 109,305 S
-e a7/b/241 transport-belt 112,305 S
-e a7/b/242 transport-belt 113,305 S
-e a7/b/243 transport-belt 100,306 S
-e a7/b/244 transport-belt 101,306 S
-e a7/b/245 transport-belt 102,306 S
-e a7/b/246 transport-belt 103,306 S
-e a7/b/247 transport-belt 106,306 S
-e a7/b/248 transport-belt 107,306 S
-e a7/b/249 transport-belt 108,306 S
-e a7/b/250 transport-belt 109,306 S
-e a7/b/251 transport-belt 112,306 S
-e a7/b/252 transport-belt 113,306 S
-e a7/b/253 transport-belt 100,307 S
-e a7/b/254 transport-belt 101,307 S
-e a7/b/255 transport-belt 102,307 S
-e a7/b/256 transport-belt 103,307 S
-e a7/b/257 transport-belt 106,307 S
-e a7/b/258 transport-belt 107,307 S
-e a7/b/259 transport-belt 108,307 S
-e a7/b/260 transport-belt 109,307 S
-e a7/b/261 transport-belt 112,307 S
-e a7/b/262 transport-belt 113,307 S
+e a7/b/122 transport-belt 106,296 S
+e a7/b/123 transport-belt 107,296 S
+e a7/b/124 transport-belt 108,296 S
+e a7/b/125 transport-belt 109,296 S
+e a7/b/126 splitter 111,296 S input_priority=left output_priority=right
+e a7/b/127 transport-belt 113,296 S
+e a7/b/128 underground-belt 93,297 W ug=out
+e a7/b/129 underground-belt 98,297 W ug=in
+e a7/b/130 underground-belt 99,297 W ug=out
+e a7/b/131 splitter 100,297 S input_priority=left output_priority=right
+e a7/b/132 transport-belt 102,297 S
+e a7/b/133 transport-belt 103,297 S
+e a7/b/134 underground-belt 104,297 W ug=in
+e a7/b/135 underground-belt 105,297 W ug=out
+e a7/b/136 transport-belt 106,297 S
+e a7/b/137 transport-belt 107,297 S
+e a7/b/138 transport-belt 108,297 S
+e a7/b/139 transport-belt 109,297 S
+e a7/b/140 underground-belt 110,297 W ug=in
+e a7/b/141 transport-belt 111,297 W
+e a7/b/142 transport-belt 112,297 S
+e a7/b/143 transport-belt 113,297 S
+e a7/b/144 splitter 99,298 S input_priority=left output_priority=right
+e a7/b/145 transport-belt 101,298 S
+e a7/b/146 transport-belt 102,298 S
+e a7/b/147 transport-belt 103,298 S
+e a7/b/148 transport-belt 106,298 S
+e a7/b/149 transport-belt 107,298 S
+e a7/b/150 transport-belt 108,298 S
+e a7/b/151 transport-belt 109,298 S
+e a7/b/152 transport-belt 112,298 S
+e a7/b/153 transport-belt 113,298 S
+e a7/b/154 underground-belt 93,299 W ug=out
+e a7/b/155 underground-belt 98,299 W ug=in
+e a7/b/156 transport-belt 99,299 W
+e a7/b/157 transport-belt 100,299 S
+e a7/b/158 transport-belt 101,299 S
+e a7/b/159 transport-belt 102,299 S
+e a7/b/160 transport-belt 103,299 S
+e a7/b/161 transport-belt 106,299 S
+e a7/b/162 transport-belt 107,299 S
+e a7/b/163 transport-belt 108,299 S
+e a7/b/164 transport-belt 109,299 S
+e a7/b/165 transport-belt 112,299 S
+e a7/b/166 transport-belt 113,299 S
+e a7/b/167 transport-belt 100,300 S
+e a7/b/168 transport-belt 101,300 S
+e a7/b/169 transport-belt 102,300 S
+e a7/b/170 transport-belt 103,300 S
+e a7/b/171 transport-belt 106,300 S
+e a7/b/172 transport-belt 107,300 S
+e a7/b/173 transport-belt 108,300 S
+e a7/b/174 transport-belt 109,300 S
+e a7/b/175 transport-belt 112,300 S
+e a7/b/176 transport-belt 113,300 S
+e a7/b/177 transport-belt 100,301 S
+e a7/b/178 transport-belt 101,301 S
+e a7/b/179 transport-belt 102,301 S
+e a7/b/180 transport-belt 103,301 S
+e a7/b/181 transport-belt 106,301 S
+e a7/b/182 transport-belt 107,301 S
+e a7/b/183 transport-belt 108,301 S
+e a7/b/184 transport-belt 109,301 S
+e a7/b/185 transport-belt 112,301 S
+e a7/b/186 transport-belt 113,301 S
+e a7/b/187 transport-belt 100,302 S
+e a7/b/188 transport-belt 101,302 S
+e a7/b/189 transport-belt 102,302 S
+e a7/b/190 transport-belt 103,302 S
+e a7/b/191 transport-belt 106,302 S
+e a7/b/192 transport-belt 107,302 S
+e a7/b/193 splitter 108,302 S input_priority=left output_priority=right
+e a7/b/194 transport-belt 112,302 S
+e a7/b/195 transport-belt 113,302 S
+e a7/b/196 transport-belt 100,303 S
+e a7/b/197 transport-belt 101,303 S
+e a7/b/198 transport-belt 102,303 S
+e a7/b/199 transport-belt 103,303 S
+e a7/b/200 transport-belt 106,303 S
+e a7/b/201 splitter 107,303 S input_priority=left output_priority=right
+e a7/b/202 transport-belt 109,303 S
+e a7/b/203 transport-belt 112,303 S
+e a7/b/204 transport-belt 113,303 S
+e a7/b/205 transport-belt 100,304 S
+e a7/b/206 transport-belt 101,304 S
+e a7/b/207 transport-belt 102,304 S
+e a7/b/208 transport-belt 103,304 S
+e a7/b/209 splitter 106,304 S input_priority=left output_priority=right
+e a7/b/210 transport-belt 108,304 S
+e a7/b/211 transport-belt 109,304 S
+e a7/b/212 transport-belt 112,304 S
+e a7/b/213 transport-belt 113,304 S
+e a7/b/214 transport-belt 100,305 S
+e a7/b/215 transport-belt 101,305 S
+e a7/b/216 transport-belt 102,305 S
+e a7/b/217 transport-belt 103,305 S
+e a7/b/218 splitter 105,305 S input_priority=left output_priority=right
+e a7/b/219 transport-belt 107,305 S
+e a7/b/220 transport-belt 108,305 S
+e a7/b/221 transport-belt 109,305 S
+e a7/b/222 transport-belt 112,305 S
+e a7/b/223 transport-belt 113,305 S
+e a7/b/224 underground-belt 93,306 W ug=out
+e a7/b/225 underground-belt 98,306 W ug=in
+e a7/b/226 underground-belt 99,306 W ug=out
+e a7/b/227 transport-belt 100,306 S
+e a7/b/228 transport-belt 101,306 S
+e a7/b/229 transport-belt 102,306 S
+e a7/b/230 transport-belt 103,306 S
+e a7/b/231 underground-belt 104,306 W ug=in
+e a7/b/232 transport-belt 105,306 W
+e a7/b/233 transport-belt 106,306 S
+e a7/b/234 transport-belt 107,306 S
+e a7/b/235 transport-belt 108,306 S
+e a7/b/236 transport-belt 109,306 S
+e a7/b/237 transport-belt 112,306 S
+e a7/b/238 transport-belt 113,306 S
+e a7/b/239 transport-belt 100,307 S
+e a7/b/240 transport-belt 101,307 S
+e a7/b/241 transport-belt 102,307 S
+e a7/b/242 transport-belt 103,307 S
+e a7/b/243 transport-belt 106,307 S
+e a7/b/244 transport-belt 107,307 S
+e a7/b/245 transport-belt 108,307 S
+e a7/b/246 transport-belt 109,307 S
+e a7/b/247 transport-belt 112,307 S
+e a7/b/248 transport-belt 113,307 S
+e a7/b/249 transport-belt 100,308 S
+e a7/b/250 transport-belt 101,308 S
+e a7/b/251 transport-belt 102,308 S
+e a7/b/252 transport-belt 103,308 S
+e a7/b/253 transport-belt 106,308 S
+e a7/b/254 transport-belt 107,308 S
+e a7/b/255 transport-belt 108,308 S
+e a7/b/256 transport-belt 109,308 S
+e a7/b/257 transport-belt 112,308 S
+e a7/b/258 transport-belt 113,308 S
+e a7/b/259 transport-belt 100,309 S
+e a7/b/260 transport-belt 101,309 S
+e a7/b/261 transport-belt 102,309 S
+e a7/b/262 transport-belt 103,309 S
+e a7/b/263 transport-belt 106,309 S
+e a7/b/264 transport-belt 107,309 S
+e a7/b/265 transport-belt 108,309 S
+e a7/b/266 transport-belt 109,309 S
+e a7/b/267 transport-belt 112,309 S
+e a7/b/268 transport-belt 113,309 S
+e a7/b/269 transport-belt 100,310 S
+e a7/b/270 transport-belt 101,310 S
+e a7/b/271 transport-belt 102,310 S
+e a7/b/272 transport-belt 103,310 S
+e a7/b/273 transport-belt 106,310 S
+e a7/b/274 transport-belt 107,310 S
+e a7/b/275 transport-belt 108,310 S
+e a7/b/276 transport-belt 109,310 S
+e a7/b/277 transport-belt 112,310 S
+e a7/b/278 transport-belt 113,310 S
+e a7/b/279 transport-belt 100,311 S
+e a7/b/280 transport-belt 101,311 S
+e a7/b/281 transport-belt 102,311 S
+e a7/b/282 transport-belt 103,311 S
+e a7/b/283 transport-belt 106,311 S
+e a7/b/284 transport-belt 107,311 S
+e a7/b/285 transport-belt 108,311 S
+e a7/b/286 transport-belt 109,311 S
+e a7/b/287 transport-belt 112,311 S
+e a7/b/288 transport-belt 113,311 S
+e a7/b/289 transport-belt 100,312 S
+e a7/b/290 transport-belt 101,312 S
+e a7/b/291 transport-belt 102,312 S
+e a7/b/292 transport-belt 103,312 S
+e a7/b/293 transport-belt 106,312 S
+e a7/b/294 transport-belt 107,312 S
+e a7/b/295 transport-belt 108,312 S
+e a7/b/296 transport-belt 109,312 S
+e a7/b/297 transport-belt 112,312 S
+e a7/b/298 transport-belt 113,312 S
+e a7/b/299 transport-belt 100,313 S
+e a7/b/300 transport-belt 101,313 S
+e a7/b/301 transport-belt 102,313 S
+e a7/b/302 transport-belt 103,313 S
+e a7/b/303 transport-belt 106,313 S
+e a7/b/304 transport-belt 107,313 S
+e a7/b/305 transport-belt 108,313 S
+e a7/b/306 transport-belt 109,313 S
+e a7/b/307 transport-belt 112,313 S
+e a7/b/308 transport-belt 113,313 S
+e a7/b/309 transport-belt 100,314 S
+e a7/b/310 transport-belt 101,314 S
+e a7/b/311 transport-belt 102,314 S
+e a7/b/312 transport-belt 103,314 S
+e a7/b/313 transport-belt 106,314 S
+e a7/b/314 transport-belt 107,314 S
+e a7/b/315 transport-belt 108,314 S
+e a7/b/316 transport-belt 109,314 S
+e a7/b/317 transport-belt 112,314 S
+e a7/b/318 transport-belt 113,314 S
+e a7/b/319 transport-belt 100,315 S
+e a7/b/320 transport-belt 101,315 S
+e a7/b/321 transport-belt 102,315 S
+e a7/b/322 transport-belt 103,315 S
+e a7/b/323 transport-belt 106,315 S
+e a7/b/324 transport-belt 107,315 S
+e a7/b/325 transport-belt 108,315 S
+e a7/b/326 transport-belt 109,315 S
+e a7/b/327 transport-belt 112,315 S
+e a7/b/328 transport-belt 113,315 S
+e a7/b/329 transport-belt 100,316 S
+e a7/b/330 transport-belt 101,316 S
+e a7/b/331 transport-belt 102,316 S
+e a7/b/332 transport-belt 103,316 S
+e a7/b/333 transport-belt 106,316 S
+e a7/b/334 transport-belt 107,316 S
+e a7/b/335 transport-belt 108,316 S
+e a7/b/336 transport-belt 109,316 S
+e a7/b/337 transport-belt 112,316 S
+e a7/b/338 transport-belt 113,316 S
+e a7/b/339 transport-belt 100,317 S
+e a7/b/340 transport-belt 101,317 S
+e a7/b/341 transport-belt 102,317 S
+e a7/b/342 transport-belt 103,317 S
+e a7/b/343 transport-belt 106,317 S
+e a7/b/344 transport-belt 107,317 S
+e a7/b/345 transport-belt 108,317 S
+e a7/b/346 transport-belt 109,317 S
+e a7/b/347 transport-belt 112,317 S
+e a7/b/348 transport-belt 113,317 S
+e a7/b/349 transport-belt 100,318 S
+e a7/b/350 transport-belt 101,318 S
+e a7/b/351 transport-belt 102,318 S
+e a7/b/352 transport-belt 103,318 S
+e a7/b/353 transport-belt 106,318 S
+e a7/b/354 transport-belt 107,318 S
+e a7/b/355 transport-belt 108,318 S
+e a7/b/356 transport-belt 109,318 S
+e a7/b/357 transport-belt 112,318 S
+e a7/b/358 transport-belt 113,318 S
+e a7/b/359 transport-belt 100,319 S
+e a7/b/360 transport-belt 101,319 S
+e a7/b/361 transport-belt 102,319 S
+e a7/b/362 transport-belt 103,319 S
+e a7/b/363 transport-belt 106,319 S
+e a7/b/364 transport-belt 107,319 S
+e a7/b/365 transport-belt 108,319 S
+e a7/b/366 transport-belt 109,319 S
+e a7/b/367 transport-belt 112,319 S
+e a7/b/368 transport-belt 113,319 S

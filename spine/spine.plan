@@ -145,7 +145,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/oil_basic.fkp @0,0 ghosts
       paste out/concrete.fkp @0,0 ghosts
     ]
-    [ when built corner                  # the rest of the starter, its chests' loads to the store by the mall
+    [ when built oil                     # the rest of the starter, its chests' loads to the store by the mall
       decon 18,-13,30,12
       decon 22,13,29,24
       decon 30,16,30,24

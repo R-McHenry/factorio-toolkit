@@ -18,7 +18,7 @@ SPARE = {131, 134, 137}          # kept free for lanes that start further down, 
 ENDS = {"sulfur": 208}           # lanes that end before the spine does
 FAR = {157, 158, 159, 160, 164}                 # rows that run on to x 152, past the steel column
 WEST, EAST = 93, 140             # where a rib's line starts or ends
-SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211), (212, 235), (236, 259), (260, 283)]   # the first section holds the manifold under the smelters
+SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211), (212, 235), (236, 259), (260, 283), (284, 319)]   # the first section holds the manifold under the smelters
 HEAD = {                         # the smelter columns' outlets and the east strip, each to its lane
     "iron": [[(105, 97), (103, 97), (103, 98)], [(87, 97), (87, 103), (102, 103)], [(75, 97), (75, 105), (101, 105)]],
     "copper": [[(117, 97), (106, 97), (106, 98)], [(129, 97), (129, 99), (107, 99), (107, 100)]],
@@ -37,7 +37,8 @@ TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),         
         ("circuit", 241, "E"), ("red", 243, "E"), ("iron", 254, "E"), ("copper", 256, "E"),     # blue circuits, batteries
         ("plastic", 262, "E"), ("steel", 264, "E"), ("copper", 269, "E"), ("frame", 271, "E"), ("blue", 274, "E"),   # structures, utility science
         ("stone", 237, "W"), ("steel", 239, "W"), ("brick", 245, "W"), ("iron", 249, "W"), ("red", 251, "W"), ("circuit", 258, "W"),  # production science
-        ("steel", 265, "W"), ("circuit", 262, "W"), ("red", 266, "W"), ("iron", 264, "W"), ("blue", 267, "W"), ("copper", 273, "W"), ("brick", 271, "W")]  # second mall
+        ("steel", 265, "W"), ("circuit", 262, "W"), ("red", 266, "W"), ("iron", 264, "W"), ("blue", 267, "W"), ("copper", 273, "W"), ("brick", 271, "W"),  # second mall
+        ("circuit", 297, "W"), ("iron", 299, "W"), ("steel", 300, "W"), ("red", 301, "W"), ("stone", 303, "W"), ("brick", 304, "W"), ("copper", 306, "W")]  # third mall
 LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E"),
          ("frame", 229, "E"), ("blue", 247, "E")]
 PACKS = [208, 278]                    # rows of packs from an east rib to column 99, where a hand puts them on the labs' loop

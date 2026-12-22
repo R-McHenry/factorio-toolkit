@@ -65,62 +65,64 @@ net water
 cover power
 cover stands
 w 0 copper +power/p0 +power/p4
-w 0 copper +power/p0 +power/p12
-w 0 copper +power/p0 +power/p14
-w 0 copper +power/p1 +power/p6
-w 0 copper +power/p1 +power/p15
-w 0 copper +power/p2 +power/p13
-w 0 copper +power/p3 +power/p24
-w 0 copper +power/p3 +power/p26
-w 0 copper +power/p5 +power/p17
-w 0 copper +power/p5 +power/p27
-w 0 copper +power/p6 +power/p12
-w 0 copper +power/p6 +power/p27
-w 0 copper +power/p7 +power/p23
-w 0 copper +power/p7 +power/p26
-w 0 copper +power/p8 +power/p24
-w 0 copper +power/p9 +power/p18
-w 0 copper +power/p9 +power/p26
-w 0 copper +power/p10 +power/p25
+w 0 copper +power/p0 +power/p19
+w 0 copper +power/p0 +power/p20
+w 0 copper +power/p1 +power/p14
+w 0 copper +power/p2 +power/p19
+w 0 copper +power/p3 +power/p25
+w 0 copper +power/p3 +power/p28
+w 0 copper +power/p5 +power/p13
+w 0 copper +power/p5 +power/p22
+w 0 copper +power/p6 +power/p24
+w 0 copper +power/p6 +power/p28
+w 0 copper +power/p7 +power/p25
+w 0 copper +power/p8 +power/p16
+w 0 copper +power/p8 +power/p18
+w 0 copper +power/p9 +power/p16
+w 0 copper +power/p9 +power/p28
+w 0 copper +power/p10 +power/p26
 w 0 copper +power/p10 +power/p27
 w 0 copper +power/p11 +power/p22
-w 0 copper +power/p11 +power/p25
-w 0 copper +power/p12 +power/p18
-w 0 copper +power/p12 +power/p19
-w 0 copper +power/p13 +power/p19
-w 0 copper +power/p15 +power/p21
-w 0 copper +power/p16 +power/p23
-w 0 copper +power/p20 +power/p25
+w 0 copper +power/p12 +power/p23
+w 0 copper +power/p12 +power/p26
+w 0 copper +power/p13 +power/p18
+w 0 copper +power/p13 +power/p27
+w 0 copper +power/p14 +power/p17
+w 0 copper +power/p15 +power/p24
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p21 +power/p26
 w heat0 red hot0/m/m spark0/l/h
 w heat1 red hot1/m/m spark1/l/h
-e +power/p0 medium-electric-pole -11,3 power=0
-e +power/p1 medium-electric-pole 1,3 power=0
-e +power/p2 medium-electric-pole -4,-19 power=0
+e +power/p0 medium-electric-pole -11,4 power=0
+e +power/p1 medium-electric-pole -4,-19 power=0
+e +power/p2 medium-electric-pole 1,7 power=0
 e +power/p3 medium-electric-pole -25,-10 power=0
 e +power/p4 medium-electric-pole -19,0 power=0
-e +power/p5 medium-electric-pole 12,-1 power=0
-e +power/p6 medium-electric-pole 0,-4 power=0
-e +power/p7 medium-electric-pole -23,-19 power=0
-e +power/p8 medium-electric-pole -30,0 power=0
+e +power/p5 medium-electric-pole 7,0 power=0
+e +power/p6 medium-electric-pole -23,-19 power=0
+e +power/p7 medium-electric-pole -30,0 power=0
+e +power/p8 medium-electric-pole -8,-4 power=0
 e +power/p9 medium-electric-pole -16,-9 power=0
 e +power/p10 medium-electric-pole 13,-10 power=0
-e +power/p11 medium-electric-pole 19,-20 power=0
-e +power/p12 medium-electric-pole -8,-4 power=0
-e +power/p13 medium-electric-pole -8,-15 power=0
-e +power/p14 medium-electric-pole -11,8 power=0
-e +power/p15 medium-electric-pole -2,9 power=0
-e +power/p16 medium-electric-pole -12,-26 power=0
-e +power/p17 medium-electric-pole 15,5 power=0
-e +power/p18 medium-electric-pole -11,-6 power=0
-e +power/p19 medium-electric-pole -5,-11 power=0
-e +power/p20 medium-electric-pole 5,-20 power=0
-e +power/p21 medium-electric-pole 3,10 power=0
-e +power/p22 medium-electric-pole 19,-26 power=0
-e +power/p23 medium-electric-pole -20,-27 power=0
-e +power/p24 medium-electric-pole -30,-9 power=0
-e +power/p25 medium-electric-pole 11,-17 power=0
-e +power/p26 medium-electric-pole -21,-16 power=0
-e +power/p27 medium-electric-pole 8,-5 power=0
+e +power/p11 medium-electric-pole 14,1 power=0
+e +power/p12 medium-electric-pole 19,-20 power=0
+e +power/p13 medium-electric-pole 0,-4 power=0
+e +power/p14 medium-electric-pole -8,-15 power=0
+e +power/p15 medium-electric-pole -12,-26 power=0
+e +power/p16 medium-electric-pole -10,-7 power=0
+e +power/p17 medium-electric-pole -5,-11 power=0
+e +power/p18 medium-electric-pole -2,-2 power=0
+e +power/p19 medium-electric-pole -7,4 power=0
+e +power/p20 medium-electric-pole -13,7 power=0
+e +power/p21 medium-electric-pole 5,-20 power=0
+e +power/p22 medium-electric-pole 9,4 power=0
+e +power/p23 medium-electric-pole 19,-26 power=0
+e +power/p24 medium-electric-pole -20,-27 power=0
+e +power/p25 medium-electric-pole -30,-9 power=0
+e +power/p26 medium-electric-pole 11,-17 power=0
+e +power/p27 medium-electric-pole 4,-10 power=0
+e +power/p28 medium-electric-pole -21,-16 power=0
 e cool1/m/m cryogenic-plant 10,-14 E recipe=fluoroketone-cooling items=[]
 e cool2/m/m cryogenic-plant 18,-11 W recipe=fluoroketone-cooling items=[]
 e fuel/m/m chemical-plant -24,-21 recipe=solid-fuel-from-ammonia
@@ -144,8 +146,11 @@ e hands/18 transport-belt -12,-11 E
 e hands/19 transport-belt -11,-11 E
 e hands/20 transport-belt -10,-11 E
 e hands/21 transport-belt -9,-11 S
-e hands/22 underground-belt -9,-10 S type=input
-e hands/26 underground-belt -9,-6 S type=output
+e hands/22 transport-belt -9,-10 S
+e hands/23 transport-belt -9,-9 S
+e hands/24 transport-belt -9,-8 S
+e hands/25 transport-belt -9,-7 S
+e hands/26 transport-belt -9,-6 S
 e hands/27 transport-belt -9,-5 S
 e hands/28 transport-belt -9,-4 S
 e hands/29 transport-belt -9,-3 S
@@ -158,16 +163,13 @@ e hands/35 transport-belt -6,0 E
 e hands/36 underground-belt -5,0 E type=input
 e hands/38 underground-belt -3,0 E type=output
 e hands/39 transport-belt -2,0 E
-e hands/40 transport-belt -1,0 E
-e hands/41 transport-belt 0,0 E
-e hands/42 transport-belt 1,0 E
+e hands/40 underground-belt -1,0 E type=input
+e hands/42 underground-belt 1,0 E type=output
 e hands/43 transport-belt 2,0 E
 e hands/44 transport-belt 3,0 E
 e hands/45 transport-belt 4,0 E
-e hands/46 transport-belt 5,0 E
-e hands/47 transport-belt 6,0 E
-e hands/48 transport-belt 7,0 E
-e hands/49 transport-belt 8,0 E
+e hands/46 underground-belt 5,0 E type=input
+e hands/49 underground-belt 8,0 E type=output
 e hands/50 transport-belt 9,0 E
 e hands/51 transport-belt 10,0 E
 e hands/52 transport-belt 11,0 E
@@ -264,6 +266,8 @@ e hands/142 solar-panel -29,4
 e hands/143 solar-panel -26,4
 e hands/144 solar-panel -23,4
 e hands/145 solar-panel -20,4
+e hands/warm0_0 heat-pipe 0,0
+e hands/warm0_1 heat-pipe 0,1
 e hands/warm0_2 heat-pipe 0,2
 e hands/warm0_3 heat-pipe 0,3
 e hands/warm0_4 heat-pipe 0,4
@@ -275,12 +279,11 @@ e hands/warm0_9 heat-pipe 0,9
 e hands/warm0_10 heat-pipe 0,10
 e hands/warm0_11 heat-pipe 0,11
 e hands/warm0_12 heat-pipe 0,12
-e hands/warm0_13 heat-pipe 0,13
 e hands/warm0_-1 heat-pipe 0,-1
 e hands/warm0_-9 heat-pipe 0,-9
 e hands/warm0_-25 heat-pipe 0,-25
 e hands/warm1_2 heat-pipe 1,2
-e hands/warm1_7 heat-pipe 1,7
+e hands/warm1_6 heat-pipe 1,6
 e hands/warm1_12 heat-pipe 1,12
 e hands/warm1_-8 heat-pipe 1,-8
 e hands/warm1_-9 heat-pipe 1,-9
@@ -288,6 +291,7 @@ e hands/warm1_-24 heat-pipe 1,-24
 e hands/warm1_-25 heat-pipe 1,-25
 e hands/warm2_2 heat-pipe 2,2
 e hands/warm2_12 heat-pipe 2,12
+e hands/warm2_13 heat-pipe 2,13
 e hands/warm2_-9 heat-pipe 2,-9
 e hands/warm2_-24 heat-pipe 2,-24
 e hands/warm3_2 heat-pipe 3,2
@@ -310,6 +314,7 @@ e hands/warm5_-1 heat-pipe 5,-1
 e hands/warm5_-8 heat-pipe 5,-8
 e hands/warm5_-9 heat-pipe 5,-9
 e hands/warm5_-24 heat-pipe 5,-24
+e hands/warm6_0 heat-pipe 6,0
 e hands/warm6_2 heat-pipe 6,2
 e hands/warm6_11 heat-pipe 6,11
 e hands/warm6_12 heat-pipe 6,12
@@ -328,7 +333,6 @@ e hands/warm6_-21 heat-pipe 6,-21
 e hands/warm6_-22 heat-pipe 6,-22
 e hands/warm6_-23 heat-pipe 6,-23
 e hands/warm6_-24 heat-pipe 6,-24
-e hands/warm7_2 heat-pipe 7,2
 e hands/warm7_12 heat-pipe 7,12
 e hands/warm7_-1 heat-pipe 7,-1
 e hands/warm7_-2 heat-pipe 7,-2
@@ -347,6 +351,10 @@ e hands/warm8_2 heat-pipe 8,2
 e hands/warm8_3 heat-pipe 8,3
 e hands/warm8_4 heat-pipe 8,4
 e hands/warm8_5 heat-pipe 8,5
+e hands/warm8_6 heat-pipe 8,6
+e hands/warm8_7 heat-pipe 8,7
+e hands/warm8_8 heat-pipe 8,8
+e hands/warm8_9 heat-pipe 8,9
 e hands/warm8_12 heat-pipe 8,12
 e hands/warm8_-1 heat-pipe 8,-1
 e hands/warm8_-9 heat-pipe 8,-9
@@ -357,6 +365,7 @@ e hands/warm8_-26 heat-pipe 8,-26
 e hands/warm8_-27 heat-pipe 8,-27
 e hands/warm8_-28 heat-pipe 8,-28
 e hands/warm9_1 heat-pipe 9,1
+e hands/warm9_9 heat-pipe 9,9
 e hands/warm9_12 heat-pipe 9,12
 e hands/warm9_-1 heat-pipe 9,-1
 e hands/warm9_-9 heat-pipe 9,-9
@@ -469,7 +478,9 @@ e hands/warm20_-8 heat-pipe 20,-8
 e hands/warm20_-14 heat-pipe 20,-14
 e hands/warm20_-15 heat-pipe 20,-15
 e hands/warm20_-16 heat-pipe 20,-16
+e hands/warm-1_1 heat-pipe -1,1
 e hands/warm-1_5 heat-pipe -1,5
+e hands/warm-1_11 heat-pipe -1,11
 e hands/warm-1_12 heat-pipe -1,12
 e hands/warm-1_-1 heat-pipe -1,-1
 e hands/warm-1_-2 heat-pipe -1,-2
@@ -491,8 +502,8 @@ e hands/warm-2_-9 heat-pipe -2,-9
 e hands/warm-2_-13 heat-pipe -2,-13
 e hands/warm-2_-17 heat-pipe -2,-17
 e hands/warm-2_-25 heat-pipe -2,-25
-e hands/warm-3_1 heat-pipe -3,1
 e hands/warm-3_12 heat-pipe -3,12
+e hands/warm-3_13 heat-pipe -3,13
 e hands/warm-3_-1 heat-pipe -3,-1
 e hands/warm-3_-7 heat-pipe -3,-7
 e hands/warm-3_-8 heat-pipe -3,-8
@@ -504,8 +515,8 @@ e hands/warm-3_-13 heat-pipe -3,-13
 e hands/warm-3_-17 heat-pipe -3,-17
 e hands/warm-3_-25 heat-pipe -3,-25
 e hands/warm-4_0 heat-pipe -4,0
-e hands/warm-4_1 heat-pipe -4,1
-e hands/warm-4_9 heat-pipe -4,9
+e hands/warm-4_8 heat-pipe -4,8
+e hands/warm-4_11 heat-pipe -4,11
 e hands/warm-4_12 heat-pipe -4,12
 e hands/warm-4_-1 heat-pipe -4,-1
 e hands/warm-4_-8 heat-pipe -4,-8
@@ -513,10 +524,10 @@ e hands/warm-4_-9 heat-pipe -4,-9
 e hands/warm-4_-12 heat-pipe -4,-12
 e hands/warm-4_-17 heat-pipe -4,-17
 e hands/warm-4_-25 heat-pipe -4,-25
-e hands/warm-5_1 heat-pipe -5,1
-e hands/warm-5_3 heat-pipe -5,3
+e hands/warm-5_2 heat-pipe -5,2
+e hands/warm-5_5 heat-pipe -5,5
 e hands/warm-5_6 heat-pipe -5,6
-e hands/warm-5_9 heat-pipe -5,9
+e hands/warm-5_8 heat-pipe -5,8
 e hands/warm-5_12 heat-pipe -5,12
 e hands/warm-5_-1 heat-pipe -5,-1
 e hands/warm-5_-9 heat-pipe -5,-9
@@ -561,11 +572,8 @@ e hands/warm-8_-9 heat-pipe -8,-9
 e hands/warm-8_-17 heat-pipe -8,-17
 e hands/warm-8_-25 heat-pipe -8,-25
 e hands/warm-9_11 heat-pipe -9,11
-e hands/warm-9_-8 heat-pipe -9,-8
 e hands/warm-9_-12 heat-pipe -9,-12
 e hands/warm-9_-13 heat-pipe -9,-13
-e hands/warm-9_-14 heat-pipe -9,-14
-e hands/warm-9_-15 heat-pipe -9,-15
 e hands/warm-9_-17 heat-pipe -9,-17
 e hands/warm-9_-25 heat-pipe -9,-25
 e hands/warm-10_11 heat-pipe -10,11
@@ -574,55 +582,63 @@ e hands/warm-10_-3 heat-pipe -10,-3
 e hands/warm-10_-4 heat-pipe -10,-4
 e hands/warm-10_-5 heat-pipe -10,-5
 e hands/warm-10_-6 heat-pipe -10,-6
-e hands/warm-10_-7 heat-pipe -10,-7
-e hands/warm-10_-8 heat-pipe -10,-8
 e hands/warm-10_-12 heat-pipe -10,-12
-e hands/warm-10_-15 heat-pipe -10,-15
-e hands/warm-10_-16 heat-pipe -10,-16
+e hands/warm-10_-13 heat-pipe -10,-13
 e hands/warm-10_-17 heat-pipe -10,-17
 e hands/warm-10_-25 heat-pipe -10,-25
+e hands/warm-11_2 heat-pipe -11,2
 e hands/warm-11_10 heat-pipe -11,10
 e hands/warm-11_11 heat-pipe -11,11
-e hands/warm-11_-2 heat-pipe -11,-2
-e hands/warm-11_-7 heat-pipe -11,-7
-e hands/warm-11_-8 heat-pipe -11,-8
-e hands/warm-11_-12 heat-pipe -11,-12
-e hands/warm-11_-15 heat-pipe -11,-15
+e hands/warm-11_-6 heat-pipe -11,-6
+e hands/warm-11_-13 heat-pipe -11,-13
+e hands/warm-11_-14 heat-pipe -11,-14
 e hands/warm-11_-17 heat-pipe -11,-17
 e hands/warm-11_-25 heat-pipe -11,-25
-e hands/warm-12_5 heat-pipe -12,5
+e hands/warm-12_0 heat-pipe -12,0
+e hands/warm-12_1 heat-pipe -12,1
+e hands/warm-12_2 heat-pipe -12,2
+e hands/warm-12_3 heat-pipe -12,3
+e hands/warm-12_4 heat-pipe -12,4
 e hands/warm-12_8 heat-pipe -12,8
 e hands/warm-12_9 heat-pipe -12,9
 e hands/warm-12_10 heat-pipe -12,10
+e hands/warm-12_-1 heat-pipe -12,-1
 e hands/warm-12_-2 heat-pipe -12,-2
+e hands/warm-12_-3 heat-pipe -12,-3
+e hands/warm-12_-4 heat-pipe -12,-4
+e hands/warm-12_-5 heat-pipe -12,-5
+e hands/warm-12_-6 heat-pipe -12,-6
+e hands/warm-12_-14 heat-pipe -12,-14
 e hands/warm-12_-17 heat-pipe -12,-17
 e hands/warm-12_-25 heat-pipe -12,-25
+e hands/warm-13_0 heat-pipe -13,0
 e hands/warm-13_4 heat-pipe -13,4
 e hands/warm-13_5 heat-pipe -13,5
 e hands/warm-13_6 heat-pipe -13,6
-e hands/warm-13_7 heat-pipe -13,7
 e hands/warm-13_8 heat-pipe -13,8
-e hands/warm-13_-2 heat-pipe -13,-2
+e hands/warm-13_-12 heat-pipe -13,-12
+e hands/warm-13_-13 heat-pipe -13,-13
+e hands/warm-13_-14 heat-pipe -13,-14
+e hands/warm-13_-15 heat-pipe -13,-15
+e hands/warm-13_-16 heat-pipe -13,-16
 e hands/warm-13_-17 heat-pipe -13,-17
 e hands/warm-13_-25 heat-pipe -13,-25
+e hands/warm-14_0 heat-pipe -14,0
+e hands/warm-14_6 heat-pipe -14,6
 e hands/warm-14_8 heat-pipe -14,8
-e hands/warm-14_-2 heat-pipe -14,-2
 e hands/warm-14_-12 heat-pipe -14,-12
-e hands/warm-14_-13 heat-pipe -14,-13
-e hands/warm-14_-14 heat-pipe -14,-14
-e hands/warm-14_-15 heat-pipe -14,-15
-e hands/warm-14_-16 heat-pipe -14,-16
-e hands/warm-14_-17 heat-pipe -14,-17
 e hands/warm-14_-25 heat-pipe -14,-25
+e hands/warm-15_0 heat-pipe -15,0
+e hands/warm-15_4 heat-pipe -15,4
+e hands/warm-15_5 heat-pipe -15,5
+e hands/warm-15_6 heat-pipe -15,6
+e hands/warm-15_7 heat-pipe -15,7
 e hands/warm-15_8 heat-pipe -15,8
-e hands/warm-15_-2 heat-pipe -15,-2
 e hands/warm-15_-12 heat-pipe -15,-12
 e hands/warm-15_-25 heat-pipe -15,-25
 e hands/warm-16_0 heat-pipe -16,0
 e hands/warm-16_1 heat-pipe -16,1
 e hands/warm-16_8 heat-pipe -16,8
-e hands/warm-16_-1 heat-pipe -16,-1
-e hands/warm-16_-2 heat-pipe -16,-2
 e hands/warm-16_-12 heat-pipe -16,-12
 e hands/warm-16_-25 heat-pipe -16,-25
 e hands/warm-17_8 heat-pipe -17,8
@@ -785,19 +801,18 @@ e ~ammonia/p19 pipe 2,11 S net=ammonia
 e ~ammonia/p20 pipe -3,11 S net=ammonia
 e ~brine/g0 pipe-to-ground -1,10 net=brine
 e ~brine/g1 pipe-to-ground -1,13 S net=brine
+e ~brine/g2 pipe-to-ground -6,13 W net=brine
+e ~brine/g3 pipe-to-ground 0,13 E net=brine
 e ~brine/p0 pipe -1,9 S net=brine
 e ~brine/p1 pipe -1,14 S net=brine
-e ~brine/p2 pipe -2,14 S net=brine
-e ~brine/p3 pipe -3,14 S net=brine
+e ~brine/p2 pipe 0,14 S net=brine
+e ~brine/p3 pipe 1,14 S net=brine
 e ~brine/p4 pipe -8,9 S net=brine
 e ~brine/p5 pipe -7,9 S net=brine
 e ~brine/p6 pipe-to-ground -7,10 net=brine
 e ~brine/p8 pipe-to-ground -7,12 S net=brine
 e ~brine/p9 pipe -7,13 S net=brine
-e ~brine/p10 pipe -6,13 S net=brine
-e ~brine/p11 pipe -5,13 S net=brine
-e ~brine/p12 pipe -4,13 S net=brine
-e ~brine/p13 pipe -3,13 S net=brine
+e ~brine/p10 pipe 1,13 S net=brine
 e ~cold/g0 pipe-to-ground 15,-10 S net=cold
 e ~cold/g1 pipe-to-ground 15,-16 net=cold
 e ~cold/g2 pipe-to-ground 9,-8 W net=cold
@@ -854,10 +869,19 @@ e ~crude/p2 pipe -21,-31 S net=crude
 e ~crude/p3 pipe -20,-31 S net=crude
 e ~crude/p4 pipe -19,-31 S net=crude
 e ~crude/p5 pipe -18,-31 S net=crude
-e ~fluor/g0 pipe-to-ground 1,6 net=fluor
-e ~fluor/g1 pipe-to-ground 1,13 S net=fluor
+e ~fluor/g0 pipe-to-ground 1,3 E net=fluor
+e ~fluor/g1 pipe-to-ground -4,3 W net=fluor
+e ~fluor/g2 pipe-to-ground -4,5 net=fluor
+e ~fluor/g3 pipe-to-ground -4,13 S net=fluor
 e ~fluor/p0 pipe 1,5 S net=fluor
-e ~fluor/p1 pipe 1,14 S net=fluor
+e ~fluor/p1 pipe 1,4 S net=fluor
+e ~fluor/p2 pipe 2,4 S net=fluor
+e ~fluor/p3 pipe 2,3 S net=fluor
+e ~fluor/p4 pipe -5,3 S net=fluor
+e ~fluor/p5 pipe -5,4 S net=fluor
+e ~fluor/p6 pipe -4,4 S net=fluor
+e ~fluor/p7 pipe -4,14 S net=fluor
+e ~fluor/p8 pipe -3,14 S net=fluor
 e ~hot/g0 pipe-to-ground 7,10 S net=hot
 e ~hot/g1 pipe-to-ground 7,6 net=hot
 e ~hot/g2 pipe-to-ground 6,-5 net=hot
@@ -865,34 +889,31 @@ e ~hot/g3 pipe-to-ground 6,3 S net=hot
 e ~hot/g4 pipe-to-ground -2,-7 S net=hot
 e ~hot/g5 pipe-to-ground -2,-15 net=hot
 e ~hot/g6 pipe-to-ground -3,-16 E net=hot
-e ~hot/g7 pipe-to-ground -11,-16 W net=hot
-e ~hot/g8 pipe-to-ground -12,-15 net=hot
-e ~hot/g9 pipe-to-ground -12,-7 S net=hot
-e ~hot/g10 pipe-to-ground -12,-6 net=hot
-e ~hot/g11 pipe-to-ground -12,3 S net=hot
-e ~hot/g12 pipe-to-ground -11,4 W net=hot
-e ~hot/g13 pipe-to-ground -5,4 E net=hot
-e ~hot/g14 pipe-to-ground -4,4 W net=hot
-e ~hot/g15 pipe-to-ground 5,4 E net=hot
-e ~hot/g16 pipe-to-ground -6,-12 E net=hot
-e ~hot/g17 pipe-to-ground -12,-12 W net=hot
-e ~hot/g18 pipe-to-ground 14,-6 W net=hot
-e ~hot/g19 pipe-to-ground 18,-6 E net=hot
-e ~hot/g20 pipe-to-ground 19,-5 net=hot
-e ~hot/g21 pipe-to-ground 19,5 S net=hot
-e ~hot/g22 pipe-to-ground 18,7 E net=hot
-e ~hot/g23 pipe-to-ground 10,7 W net=hot
-e ~hot/g24 pipe-to-ground 21,-8 net=hot
-e ~hot/g25 pipe-to-ground 21,2 S net=hot
-e ~hot/g26 pipe-to-ground 8,-17 W net=hot
-e ~hot/g27 pipe-to-ground 17,-17 E net=hot
-e ~hot/g28 pipe-to-ground 19,-17 net=hot
-e ~hot/g29 pipe-to-ground 19,-7 S net=hot
+e ~hot/g7 pipe-to-ground -10,-16 W net=hot
+e ~hot/g8 pipe-to-ground -11,-15 net=hot
+e ~hot/g9 pipe-to-ground -11,-5 S net=hot
+e ~hot/g10 pipe-to-ground -10,1 W net=hot
+e ~hot/g11 pipe-to-ground -4,1 E net=hot
+e ~hot/g12 pipe-to-ground -3,1 W net=hot
+e ~hot/g13 pipe-to-ground 6,1 E net=hot
+e ~hot/g14 pipe-to-ground -6,-12 E net=hot
+e ~hot/g15 pipe-to-ground -11,-12 W net=hot
+e ~hot/g16 pipe-to-ground 14,-6 W net=hot
+e ~hot/g17 pipe-to-ground 18,-6 E net=hot
+e ~hot/g18 pipe-to-ground 19,-5 net=hot
+e ~hot/g19 pipe-to-ground 19,5 S net=hot
+e ~hot/g20 pipe-to-ground 18,7 E net=hot
+e ~hot/g21 pipe-to-ground 10,7 W net=hot
+e ~hot/g22 pipe-to-ground 21,-8 net=hot
+e ~hot/g23 pipe-to-ground 21,2 S net=hot
+e ~hot/g24 pipe-to-ground 8,-17 W net=hot
+e ~hot/g25 pipe-to-ground 17,-17 E net=hot
+e ~hot/g26 pipe-to-ground 19,-17 net=hot
+e ~hot/g27 pipe-to-ground 19,-7 S net=hot
 e ~hot/p0 pipe 9,6 S net=hot
 e ~hot/p1 pipe 9,7 S net=hot
-e ~hot/p2 pipe 9,8 S net=hot
-e ~hot/p3 pipe 9,9 S net=hot
-e ~hot/p4 pipe 9,10 S net=hot
+e ~hot/p2 pipe-to-ground 9,8 net=hot
+e ~hot/p4 pipe-to-ground 9,10 S net=hot
 e ~hot/p5 pipe 9,11 S net=hot
 e ~hot/p6 pipe 8,11 S net=hot
 e ~hot/p7 pipe 7,11 S net=hot
@@ -902,28 +923,35 @@ e ~hot/p10 pipe 6,4 S net=hot
 e ~hot/p11 pipe 7,4 S net=hot
 e ~hot/p12 pipe -2,-6 S net=hot
 e ~hot/p13 pipe -2,-16 S net=hot
-e ~hot/p14 pipe -12,-16 S net=hot
-e ~hot/p15 pipe -12,4 S net=hot
-e ~hot/p16 pipe -5,-12 S net=hot
-e ~hot/p17 pipe -13,-12 S net=hot
-e ~hot/p18 pipe -13,-13 S net=hot
-e ~hot/p19 pipe -13,-14 S net=hot
-e ~hot/p20 pipe -13,-15 S net=hot
-e ~hot/p21 pipe -13,-16 S net=hot
-e ~hot/p22 pipe 19,-6 S net=hot
-e ~hot/p23 pipe 19,6 S net=hot
-e ~hot/p24 pipe 19,7 S net=hot
-e ~hot/p25 pipe 21,-9 S net=hot
-e ~hot/p26 pipe 21,3 S net=hot
-e ~hot/p27 pipe 21,4 S net=hot
-e ~hot/p28 pipe 21,5 S net=hot
-e ~hot/p29 pipe 21,6 S net=hot
-e ~hot/p30 pipe 20,6 S net=hot
-e ~hot/p31 pipe 7,-16 S net=hot
-e ~hot/p32 pipe 7,-17 S net=hot
-e ~hot/p33 pipe 18,-17 S net=hot
-e ~hot/p34 pipe 18,-18 S net=hot
-e ~hot/p35 pipe 19,-18 S net=hot
+e ~hot/p14 pipe -11,-16 S net=hot
+e ~hot/p15 pipe -11,-4 S net=hot
+e ~hot/p16 pipe -11,-3 S net=hot
+e ~hot/p17 pipe -11,-2 S net=hot
+e ~hot/p18 pipe -11,-1 S net=hot
+e ~hot/p19 pipe -11,0 S net=hot
+e ~hot/p20 pipe -11,1 S net=hot
+e ~hot/p21 pipe 7,1 S net=hot
+e ~hot/p22 pipe 7,2 S net=hot
+e ~hot/p23 pipe 7,3 S net=hot
+e ~hot/p24 pipe -5,-12 S net=hot
+e ~hot/p25 pipe -12,-12 S net=hot
+e ~hot/p26 pipe-to-ground -12,-13 S net=hot
+e ~hot/p28 pipe-to-ground -12,-15 net=hot
+e ~hot/p29 pipe -12,-16 S net=hot
+e ~hot/p30 pipe 19,-6 S net=hot
+e ~hot/p31 pipe 19,6 S net=hot
+e ~hot/p32 pipe 19,7 S net=hot
+e ~hot/p33 pipe 21,-9 S net=hot
+e ~hot/p34 pipe 21,3 S net=hot
+e ~hot/p35 pipe 21,4 S net=hot
+e ~hot/p36 pipe 21,5 S net=hot
+e ~hot/p37 pipe 21,6 S net=hot
+e ~hot/p38 pipe 20,6 S net=hot
+e ~hot/p39 pipe 7,-16 S net=hot
+e ~hot/p40 pipe 7,-17 S net=hot
+e ~hot/p41 pipe 18,-17 S net=hot
+e ~hot/p42 pipe 18,-18 S net=hot
+e ~hot/p43 pipe 19,-18 S net=hot
 e ~sol/g0 pipe-to-ground -33,-18 net=sol
 e ~sol/g1 pipe-to-ground -33,-12 S net=sol
 e ~sol/p0 pipe -30,-16 S net=sol

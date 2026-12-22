@@ -6,3 +6,6 @@ Changes to parts of the plan the running play has passed already; they go in tog
 - `land-mine` leaves the list of `on later` (the military rib asks for it).
 - `on green` takes research-speed-1 and -2, concrete, landfill, railway.
 - steel, whole mall: check whether iron chests are made before `spent` wants one.
+- The rest of the starter comes out after `built oil`, not beside the pipes: its chests kept 31 of 37 robots busy from 3h24 on
+  while the pipes to the wells waited 20 min for a robot.
+- The labs stood idle from 3h21 until crude: more red-and-green research behind `railway`.

@@ -39,8 +39,8 @@ net steam0: x0.steam -> t3.steam, t4.steam
 li1 = ChemPlant<recipe=lithium> @(-9, 7, rot 2)
 li2 = ChemPlant<recipe=lithium> @(-2, 7, rot 2)
 ket = Cryo<recipe=fluoroketone> @(4, 7, rot 1)
-port brine: in lithium-brine @(-3, 14, s) rate=5/s
-port fluor: in fluorine @(1, 14, s) rate=8/s
+port brine: in lithium-brine @(1, 14, s) rate=5/s
+port fluor: in fluorine @(-3, 14, s) rate=8/s
 net brine: brine -> li1.in1, li2.in1
 net fluor: fluor -> ket.in1
 net ammonia: part.out1 -> fuel.in1, li1.in2, li2.in2, ket.in3

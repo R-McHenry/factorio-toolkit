@@ -1,0 +1,80 @@
+# The third mall (west slot 296-319): what goes out to the other planets, faster belts, logistic chests, turrets.
+# The same loop as mall2.fk; robots bring what the first mall makes.
+import Reader, OntoLine, OntoAsk, Inner, Make from "sushi.fk"
+import Out, Port from "mall.fk"
+param m = assembling-machine-2
+param hand = fast-inserter
+param belt = transport-belt
+
+module Belts<belt> box (45, 296) (85, 316) {
+  l = Literal<file="ents/mall3belts.ent", belt=$belt, product=transport-belt> @(0, 0)
+}
+loop = Belts<belt=$belt> @(0, 0)
+read = Reader<belt=$belt> @(84, 305)
+outn = Out @(85, 297)
+outs = Out @(85, 315)
+port_ = Port @(77, 306)
+
+# parts off the bus
+gc = OntoLine<item=electronic-circuit, limit=60, hand=$hand> @(85, 303, rot 1)
+fe = OntoLine<item=iron-plate, limit=80, hand=$hand> @(85, 304, rot 1)
+st = OntoLine<item=steel-plate, limit=60, hand=$hand> @(85, 305, rot 1)
+rc = OntoLine<item=advanced-circuit, limit=40, hand=$hand> @(85, 306, rot 1)
+sn = OntoLine<item=stone, limit=60, hand=$hand> @(85, 307, rot 1)
+br = OntoLine<item=stone-brick, limit=20, hand=$hand> @(85, 308, rot 1)
+cu = OntoLine<item=copper-plate, limit=40, hand=$hand> @(85, 309, rot 1)
+# what the other malls make, brought by robots
+tb = OntoAsk<item=transport-belt, limit=12, count=100, hand=$hand> @(82, 310, rot 2)
+ub = OntoAsk<item=underground-belt, limit=4, count=10, hand=$hand> @(80, 310, rot 2)
+sp = OntoAsk<item=splitter, limit=2, count=4, hand=$hand> @(78, 310, rot 2)
+fi = OntoAsk<item=fast-inserter, limit=3, count=10, hand=$hand> @(76, 310, rot 2)
+co = OntoAsk<item=concrete, limit=20, count=40, hand=$hand> @(74, 310, rot 2)
+hp = OntoAsk<item=heat-pipe, limit=6, count=10, hand=$hand> @(72, 310, rot 2)
+sf = OntoAsk<item=stone-furnace, limit=2, count=4, hand=$hand> @(70, 310, rot 2)
+
+# parts made inside the loop
+i1 = Inner<recipe=iron-gear-wheel, limit=80, m=$m, hand=$hand> @(49, 306)
+i2 = Inner<recipe=iron-gear-wheel, limit=80, m=$m, hand=$hand> @(52, 306)
+i3 = Inner<recipe=copper-cable, limit=24, m=$m, hand=$hand> @(55, 306)
+i4 = Inner<recipe=pipe, limit=15, m=$m, hand=$hand> @(58, 306)
+i5 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(61, 306)
+i6 = Inner<recipe=boiler, limit=4, m=$m, hand=$hand> @(64, 306)
+
+# products, north side
+n1 = Make<recipe=fast-transport-belt, limit=400, m=$m, hand=$hand> @(48, 303)
+n2 = Make<recipe=fast-underground-belt, limit=20, m=$m, hand=$hand> @(51, 303)
+n3 = Make<recipe=fast-splitter, limit=10, m=$m, hand=$hand> @(54, 303)
+n4 = Make<recipe=bulk-inserter, limit=30, m=$m, hand=$hand> @(57, 303)
+n5 = Make<recipe=requester-chest, limit=20, m=$m, hand=$hand> @(60, 303)
+n6 = Make<recipe=passive-provider-chest, limit=20, m=$m, hand=$hand> @(63, 303)
+n7 = Make<recipe=storage-chest, limit=10, m=$m, hand=$hand> @(66, 303)
+n8 = Make<recipe=steel-chest, limit=20, m=$m, hand=$hand> @(69, 303)
+n9 = Make<recipe=efficiency-module, limit=50, m=$m, hand=$hand> @(72, 303)
+n10 = Make<recipe=gun-turret, limit=30, m=$m, hand=$hand> @(75, 303)
+n11 = Make<recipe=landfill, limit=100, m=$m, hand=$hand> @(78, 303)
+n12 = Make<recipe=burner-inserter, limit=10, m=$m, hand=$hand> @(81, 303)
+
+# products, south side
+s1 = Make<recipe=heating-tower, limit=4, m=$m, hand=$hand> @(48, 309, rot 2)
+s2 = Make<recipe=lightning-rod, limit=20, m=$m, hand=$hand> @(51, 309, rot 2)
+s3 = Make<recipe=offshore-pump, limit=5, m=$m, hand=$hand> @(54, 309, rot 2)
+s4 = Make<recipe=boiler, limit=5, m=$m, hand=$hand> @(57, 309, rot 2)
+s5 = Make<recipe=steam-engine, limit=10, m=$m, hand=$hand> @(60, 309, rot 2)
+s6 = Make<recipe=rocket-launcher, limit=20, m=$m, hand=$hand> @(63, 309, rot 2)
+
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, sn.gate, br.gate, cu.gate, tb.gate, ub.gate, sp.gate, fi.gate, co.gate, hp.gate, sf.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
+
+port gc_: in electronic-circuit @(93, 297, e) rate=2/s
+port fe_: in iron-plate @(93, 299, e) rate=5/s
+port st_: in steel-plate @(93, 300, e) rate=2/s
+port rc_: in advanced-circuit @(93, 301, e) rate=1/s
+port sn_: in stone @(93, 303, e) rate=1/s
+port br_: in stone-brick @(93, 304, e) rate=0.5/s
+port cu_: in copper-plate @(93, 306, e) rate=2/s
+net gc: gc_ -> gc.feed
+net fe: fe_ -> fe.feed
+net st: st_ -> st.feed
+net rc: rc_ -> rc.feed
+net sn: sn_ -> sn.feed
+net br: br_ -> br.feed
+net cu: cu_ -> cu.feed

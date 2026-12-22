@@ -1,29 +1,29 @@
 fkp 3 pipes
-inst c2 stack origin 22,-24 rot 0
-inst c2/0 module origin 22,-24 rot 0 box 0,0,10,0
-inst c2/0/p literal origin 22,-24 rot 0
-inst c2/1 module origin 33,-24 rot 0 box 0,0,10,0
-inst c2/1/p literal origin 33,-24 rot 0
-inst c2/2 module origin 44,-24 rot 0 box 0,0,10,0
-inst c2/2/p literal origin 44,-24 rot 0
-inst c2/3 module origin 55,-24 rot 0 box 0,0,10,0
-inst c2/3/p literal origin 55,-24 rot 0
-inst c2/4 module origin 66,-24 rot 0 box 0,0,10,0
-inst c2/4/p literal origin 66,-24 rot 0
-inst c2/5 module origin 77,-24 rot 0 box 0,0,10,0
-inst c2/5/p literal origin 77,-24 rot 0
-inst c2/6 module origin 88,-24 rot 0 box 0,0,10,0
-inst c2/6/p literal origin 88,-24 rot 0
-inst c2/7 module origin 99,-24 rot 0 box 0,0,10,0
-inst c2/7/p literal origin 99,-24 rot 0
-inst c2/8 module origin 110,-24 rot 0 box 0,0,10,0
-inst c2/8/p literal origin 110,-24 rot 0
-inst c2/9 module origin 121,-24 rot 0 box 0,0,10,0
-inst c2/9/p literal origin 121,-24 rot 0
-inst c2/10 module origin 132,-24 rot 0 box 0,0,10,0
-inst c2/10/p literal origin 132,-24 rot 0
-inst c2/11 module origin 143,-24 rot 0 box 0,0,10,0
-inst c2/11/p literal origin 143,-24 rot 0
+inst c2 stack origin 22,-23 rot 0
+inst c2/0 module origin 22,-23 rot 0 box 0,0,10,0
+inst c2/0/p literal origin 22,-23 rot 0
+inst c2/1 module origin 33,-23 rot 0 box 0,0,10,0
+inst c2/1/p literal origin 33,-23 rot 0
+inst c2/2 module origin 44,-23 rot 0 box 0,0,10,0
+inst c2/2/p literal origin 44,-23 rot 0
+inst c2/3 module origin 55,-23 rot 0 box 0,0,10,0
+inst c2/3/p literal origin 55,-23 rot 0
+inst c2/4 module origin 66,-23 rot 0 box 0,0,10,0
+inst c2/4/p literal origin 66,-23 rot 0
+inst c2/5 module origin 77,-23 rot 0 box 0,0,10,0
+inst c2/5/p literal origin 77,-23 rot 0
+inst c2/6 module origin 88,-23 rot 0 box 0,0,10,0
+inst c2/6/p literal origin 88,-23 rot 0
+inst c2/7 module origin 99,-23 rot 0 box 0,0,10,0
+inst c2/7/p literal origin 99,-23 rot 0
+inst c2/8 module origin 110,-23 rot 0 box 0,0,10,0
+inst c2/8/p literal origin 110,-23 rot 0
+inst c2/9 module origin 121,-23 rot 0 box 0,0,10,0
+inst c2/9/p literal origin 121,-23 rot 0
+inst c2/10 module origin 132,-23 rot 0 box 0,0,10,0
+inst c2/10/p literal origin 132,-23 rot 0
+inst c2/11 module origin 143,-23 rot 0 box 0,0,10,0
+inst c2/11/p literal origin 143,-23 rot 0
 inst c3 stack origin 155,-21 rot 1
 inst c3/0 module origin 155,-21 rot 1 box 0,0,10,0
 inst c3/0/p literal origin 155,-21 rot 1
@@ -53,37 +53,37 @@ inst j2 module origin 11,-9 rot 0 box -1,-1,1,1
 inst j2/m literal origin 11,-9 rot 0
 inst j3 module origin 16,-9 rot 0 box -1,-1,1,1
 inst j3/m literal origin 16,-9 rot 0
-inst w2 stack origin -7,-26 rot 0
-inst w2/0 module origin -7,-26 rot 0 box 0,0,10,0
-inst w2/0/p literal origin -7,-26 rot 0
-inst w2/1 module origin 4,-26 rot 0 box 0,0,10,0
-inst w2/1/p literal origin 4,-26 rot 0
-inst w2/2 module origin 15,-26 rot 0 box 0,0,10,0
-inst w2/2/p literal origin 15,-26 rot 0
-inst w2/3 module origin 26,-26 rot 0 box 0,0,10,0
-inst w2/3/p literal origin 26,-26 rot 0
-inst w2/4 module origin 37,-26 rot 0 box 0,0,10,0
-inst w2/4/p literal origin 37,-26 rot 0
-inst w2/5 module origin 48,-26 rot 0 box 0,0,10,0
-inst w2/5/p literal origin 48,-26 rot 0
-inst w2/6 module origin 59,-26 rot 0 box 0,0,10,0
-inst w2/6/p literal origin 59,-26 rot 0
-inst w2/7 module origin 70,-26 rot 0 box 0,0,10,0
-inst w2/7/p literal origin 70,-26 rot 0
-inst w2/8 module origin 81,-26 rot 0 box 0,0,10,0
-inst w2/8/p literal origin 81,-26 rot 0
-inst w2/9 module origin 92,-26 rot 0 box 0,0,10,0
-inst w2/9/p literal origin 92,-26 rot 0
-inst w2/10 module origin 103,-26 rot 0 box 0,0,10,0
-inst w2/10/p literal origin 103,-26 rot 0
-inst w2/11 module origin 114,-26 rot 0 box 0,0,10,0
-inst w2/11/p literal origin 114,-26 rot 0
-inst w2/12 module origin 125,-26 rot 0 box 0,0,10,0
-inst w2/12/p literal origin 125,-26 rot 0
-inst w2/13 module origin 136,-26 rot 0 box 0,0,10,0
-inst w2/13/p literal origin 136,-26 rot 0
-inst w2/14 module origin 147,-26 rot 0 box 0,0,10,0
-inst w2/14/p literal origin 147,-26 rot 0
+inst w2 stack origin -7,-25 rot 0
+inst w2/0 module origin -7,-25 rot 0 box 0,0,10,0
+inst w2/0/p literal origin -7,-25 rot 0
+inst w2/1 module origin 4,-25 rot 0 box 0,0,10,0
+inst w2/1/p literal origin 4,-25 rot 0
+inst w2/2 module origin 15,-25 rot 0 box 0,0,10,0
+inst w2/2/p literal origin 15,-25 rot 0
+inst w2/3 module origin 26,-25 rot 0 box 0,0,10,0
+inst w2/3/p literal origin 26,-25 rot 0
+inst w2/4 module origin 37,-25 rot 0 box 0,0,10,0
+inst w2/4/p literal origin 37,-25 rot 0
+inst w2/5 module origin 48,-25 rot 0 box 0,0,10,0
+inst w2/5/p literal origin 48,-25 rot 0
+inst w2/6 module origin 59,-25 rot 0 box 0,0,10,0
+inst w2/6/p literal origin 59,-25 rot 0
+inst w2/7 module origin 70,-25 rot 0 box 0,0,10,0
+inst w2/7/p literal origin 70,-25 rot 0
+inst w2/8 module origin 81,-25 rot 0 box 0,0,10,0
+inst w2/8/p literal origin 81,-25 rot 0
+inst w2/9 module origin 92,-25 rot 0 box 0,0,10,0
+inst w2/9/p literal origin 92,-25 rot 0
+inst w2/10 module origin 103,-25 rot 0 box 0,0,10,0
+inst w2/10/p literal origin 103,-25 rot 0
+inst w2/11 module origin 114,-25 rot 0 box 0,0,10,0
+inst w2/11/p literal origin 114,-25 rot 0
+inst w2/12 module origin 125,-25 rot 0 box 0,0,10,0
+inst w2/12/p literal origin 125,-25 rot 0
+inst w2/13 module origin 136,-25 rot 0 box 0,0,10,0
+inst w2/13/p literal origin 136,-25 rot 0
+inst w2/14 module origin 147,-25 rot 0 box 0,0,10,0
+inst w2/14/p literal origin 147,-25 rot 0
 inst w3 stack origin 158,-21 rot 1
 inst w3/0 module origin 158,-21 rot 1 box 0,0,10,0
 inst w3/0/p literal origin 158,-21 rot 1
@@ -286,30 +286,30 @@ e +stands/p-12_-4 medium-electric-pole -12,-4
 e +stands/p-12_-18 small-electric-pole -12,-18
 e +stands/p-12_-24 small-electric-pole -12,-24
 e +stands/p-13_-11 medium-electric-pole -13,-11
-e c2/0/p/a pipe-to-ground 22,-24 W
-e c2/0/p/b pipe-to-ground 32,-24 E
-e c2/1/p/a pipe-to-ground 33,-24 W
-e c2/1/p/b pipe-to-ground 43,-24 E
-e c2/2/p/a pipe-to-ground 44,-24 W
-e c2/2/p/b pipe-to-ground 54,-24 E
-e c2/3/p/a pipe-to-ground 55,-24 W
-e c2/3/p/b pipe-to-ground 65,-24 E
-e c2/4/p/a pipe-to-ground 66,-24 W
-e c2/4/p/b pipe-to-ground 76,-24 E
-e c2/5/p/a pipe-to-ground 77,-24 W
-e c2/5/p/b pipe-to-ground 87,-24 E
-e c2/6/p/a pipe-to-ground 88,-24 W
-e c2/6/p/b pipe-to-ground 98,-24 E
-e c2/7/p/a pipe-to-ground 99,-24 W
-e c2/7/p/b pipe-to-ground 109,-24 E
-e c2/8/p/a pipe-to-ground 110,-24 W
-e c2/8/p/b pipe-to-ground 120,-24 E
-e c2/9/p/a pipe-to-ground 121,-24 W
-e c2/9/p/b pipe-to-ground 131,-24 E
-e c2/10/p/a pipe-to-ground 132,-24 W
-e c2/10/p/b pipe-to-ground 142,-24 E
-e c2/11/p/a pipe-to-ground 143,-24 W
-e c2/11/p/b pipe-to-ground 153,-24 E
+e c2/0/p/a pipe-to-ground 22,-23 W
+e c2/0/p/b pipe-to-ground 32,-23 E
+e c2/1/p/a pipe-to-ground 33,-23 W
+e c2/1/p/b pipe-to-ground 43,-23 E
+e c2/2/p/a pipe-to-ground 44,-23 W
+e c2/2/p/b pipe-to-ground 54,-23 E
+e c2/3/p/a pipe-to-ground 55,-23 W
+e c2/3/p/b pipe-to-ground 65,-23 E
+e c2/4/p/a pipe-to-ground 66,-23 W
+e c2/4/p/b pipe-to-ground 76,-23 E
+e c2/5/p/a pipe-to-ground 77,-23 W
+e c2/5/p/b pipe-to-ground 87,-23 E
+e c2/6/p/a pipe-to-ground 88,-23 W
+e c2/6/p/b pipe-to-ground 98,-23 E
+e c2/7/p/a pipe-to-ground 99,-23 W
+e c2/7/p/b pipe-to-ground 109,-23 E
+e c2/8/p/a pipe-to-ground 110,-23 W
+e c2/8/p/b pipe-to-ground 120,-23 E
+e c2/9/p/a pipe-to-ground 121,-23 W
+e c2/9/p/b pipe-to-ground 131,-23 E
+e c2/10/p/a pipe-to-ground 132,-23 W
+e c2/10/p/b pipe-to-ground 142,-23 E
+e c2/11/p/a pipe-to-ground 143,-23 W
+e c2/11/p/b pipe-to-ground 153,-23 E
 e c3/0/p/a pipe-to-ground 155,-21
 e c3/0/p/b pipe-to-ground 155,-11 S
 e c3/1/p/a pipe-to-ground 155,-10
@@ -335,36 +335,36 @@ e c3/10/p/b pipe-to-ground 155,99 S
 e j1/m/m pumpjack 6,-9
 e j2/m/m pumpjack 11,-9
 e j3/m/m pumpjack 16,-9
-e w2/0/p/a pipe-to-ground -7,-26 W
-e w2/0/p/b pipe-to-ground 3,-26 E
-e w2/1/p/a pipe-to-ground 4,-26 W
-e w2/1/p/b pipe-to-ground 14,-26 E
-e w2/2/p/a pipe-to-ground 15,-26 W
-e w2/2/p/b pipe-to-ground 25,-26 E
-e w2/3/p/a pipe-to-ground 26,-26 W
-e w2/3/p/b pipe-to-ground 36,-26 E
-e w2/4/p/a pipe-to-ground 37,-26 W
-e w2/4/p/b pipe-to-ground 47,-26 E
-e w2/5/p/a pipe-to-ground 48,-26 W
-e w2/5/p/b pipe-to-ground 58,-26 E
-e w2/6/p/a pipe-to-ground 59,-26 W
-e w2/6/p/b pipe-to-ground 69,-26 E
-e w2/7/p/a pipe-to-ground 70,-26 W
-e w2/7/p/b pipe-to-ground 80,-26 E
-e w2/8/p/a pipe-to-ground 81,-26 W
-e w2/8/p/b pipe-to-ground 91,-26 E
-e w2/9/p/a pipe-to-ground 92,-26 W
-e w2/9/p/b pipe-to-ground 102,-26 E
-e w2/10/p/a pipe-to-ground 103,-26 W
-e w2/10/p/b pipe-to-ground 113,-26 E
-e w2/11/p/a pipe-to-ground 114,-26 W
-e w2/11/p/b pipe-to-ground 124,-26 E
-e w2/12/p/a pipe-to-ground 125,-26 W
-e w2/12/p/b pipe-to-ground 135,-26 E
-e w2/13/p/a pipe-to-ground 136,-26 W
-e w2/13/p/b pipe-to-ground 146,-26 E
-e w2/14/p/a pipe-to-ground 147,-26 W
-e w2/14/p/b pipe-to-ground 157,-26 E
+e w2/0/p/a pipe-to-ground -7,-25 W
+e w2/0/p/b pipe-to-ground 3,-25 E
+e w2/1/p/a pipe-to-ground 4,-25 W
+e w2/1/p/b pipe-to-ground 14,-25 E
+e w2/2/p/a pipe-to-ground 15,-25 W
+e w2/2/p/b pipe-to-ground 25,-25 E
+e w2/3/p/a pipe-to-ground 26,-25 W
+e w2/3/p/b pipe-to-ground 36,-25 E
+e w2/4/p/a pipe-to-ground 37,-25 W
+e w2/4/p/b pipe-to-ground 47,-25 E
+e w2/5/p/a pipe-to-ground 48,-25 W
+e w2/5/p/b pipe-to-ground 58,-25 E
+e w2/6/p/a pipe-to-ground 59,-25 W
+e w2/6/p/b pipe-to-ground 69,-25 E
+e w2/7/p/a pipe-to-ground 70,-25 W
+e w2/7/p/b pipe-to-ground 80,-25 E
+e w2/8/p/a pipe-to-ground 81,-25 W
+e w2/8/p/b pipe-to-ground 91,-25 E
+e w2/9/p/a pipe-to-ground 92,-25 W
+e w2/9/p/b pipe-to-ground 102,-25 E
+e w2/10/p/a pipe-to-ground 103,-25 W
+e w2/10/p/b pipe-to-ground 113,-25 E
+e w2/11/p/a pipe-to-ground 114,-25 W
+e w2/11/p/b pipe-to-ground 124,-25 E
+e w2/12/p/a pipe-to-ground 125,-25 W
+e w2/12/p/b pipe-to-ground 135,-25 E
+e w2/13/p/a pipe-to-ground 136,-25 W
+e w2/13/p/b pipe-to-ground 146,-25 E
+e w2/14/p/a pipe-to-ground 147,-25 W
+e w2/14/p/b pipe-to-ground 157,-25 E
 e w3/0/p/a pipe-to-ground 158,-21
 e w3/0/p/b pipe-to-ground 158,-11 S
 e w3/1/p/a pipe-to-ground 158,-10
@@ -387,14 +387,13 @@ e w3/9/p/a pipe-to-ground 158,78
 e w3/9/p/b pipe-to-ground 158,88 S
 e w3/10/p/a pipe-to-ground 158,89
 e w3/10/p/b pipe-to-ground 158,99 S
-e ~ca/g0 pipe-to-ground 17,-23 net=ca
-e ~ca/g1 pipe-to-ground 17,-13 S net=ca
+e ~ca/g0 pipe-to-ground 17,-22 net=ca
+e ~ca/g1 pipe-to-ground 17,-12 S net=ca
 e ~ca/p0 pipe 12,-11 net=ca
 e ~ca/p1 pipe 11,-11 net=ca
 e ~ca/p1.p0 pipe 155,-22 net=ca
 e ~ca/p1.p1 pipe 155,-23 net=ca
-e ~ca/p1.p2 pipe 155,-24 net=ca
-e ~ca/p1.p3 pipe 154,-24 net=ca
+e ~ca/p1.p2 pipe 154,-23 net=ca
 e ~ca/p2 pipe 10,-11 net=ca
 e ~ca/p3 pipe 9,-11 net=ca
 e ~ca/p4 pipe 8,-11 net=ca
@@ -404,14 +403,12 @@ e ~ca/p7 pipe 16,-11 net=ca
 e ~ca/p8 pipe 15,-11 net=ca
 e ~ca/p9 pipe 14,-11 net=ca
 e ~ca/p10 pipe 13,-11 net=ca
-e ~ca/p11 pipe 21,-24 net=ca
-e ~ca/p12 pipe 20,-24 net=ca
-e ~ca/p13 pipe 19,-24 net=ca
-e ~ca/p14 pipe 18,-24 net=ca
-e ~ca/p15 pipe 17,-24 net=ca
-e ~ca/p16 pipe 17,-12 net=ca
+e ~ca/p11 pipe 21,-23 net=ca
+e ~ca/p12 pipe 20,-23 net=ca
+e ~ca/p13 pipe 19,-23 net=ca
+e ~ca/p14 pipe 18,-23 net=ca
+e ~ca/p15 pipe 17,-23 net=ca
 e ~wb/p0 pipe 158,-22 net=wb
 e ~wb/p1 pipe 158,-23 net=wb
 e ~wb/p2 pipe 158,-24 net=wb
 e ~wb/p3 pipe 158,-25 net=wb
-e ~wb/p4 pipe 158,-26 net=wb
