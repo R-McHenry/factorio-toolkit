@@ -1,5 +1,6 @@
 """A planet's files in the order the plan pastes them: python lab/whole.py FILE ... After each: are its poles one grid, its roboports one network,
-and can each piece be set by a port that already has its power (walking out from the first file's port)?"""
+and can each piece be set by a port that already has its power (walking out from the first file's port)?
+python lab/whole.py nauvis: the same for all that spine.plan pastes there, at once, walking out from the ports by the smelters and the mall."""
 import sys, os, subprocess
 if "--one" not in sys.argv:
     for n in range(1, len(sys.argv)):
@@ -7,6 +8,12 @@ if "--one" not in sys.argv:
         subprocess.run([sys.executable, __file__, "--one", *sys.argv[1:n + 1]])
     sys.exit()
 sys.argv.remove("--one")
+HOME = ()
+if sys.argv[1:] == ["nauvis"]:
+    import re
+    HOME = ((97, 50), (97, 100), (73, 150), (137, 125), (-60, 5))        # the last beside the plant the game begins with, whose poles are in no file
+    text = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "spine.plan"), encoding="utf8").read()
+    sys.argv[1:] = dict.fromkeys(m for l in text.splitlines() for m in re.findall(r"paste out/([\w.]+)\.fkp @0,0 ghosts\s*$", l.split("#")[0]))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 REACH = {"big-electric-pole": (2, 32), "medium-electric-pole": (3.5, 9), "small-electric-pole": (2.5, 7.5), "substation": (9, 18)}
@@ -43,14 +50,14 @@ def feeds(p, port):
     x0, y0, x1, y1 = (px - r, py - r, px + r, py + r) if even else (px + .5 - r, py + .5 - r, px + .5 + r, py + .5 + r)
     return x0 < port[0] + 2 and x1 > port[0] - 2 and y0 < port[1] + 2 and y1 > port[1] - 2
 SOURCE = [p for n, p, _ in things if n in ("solar-panel", "accumulator", "lightning-rod")]
-live, poles = {ports[0]}, set()
+live, poles = set(HOME) or {ports[0]}, set()
 near = lambda p, q: p[0] - 55 <= q[0] < p[0] + 55 and p[1] - 55 <= q[1] < p[1] + 55
-poles = {p for p in at if near(ports[0], p[1])}
+poles = {p for p in at if any(near(q, p[1]) for q in live)}
 grew = True
 while grew:
     grew = False
     grid = set()
-    go = [p for p in poles if feeds(p, ports[0]) or any(max(abs(p[1][0] - q[0]), abs(p[1][1] - q[1])) <= REACH[p[0]][0] for q in SOURCE)]
+    go = [p for p in poles if any(feeds(p, q) for q in HOME or ports[:1]) or any(max(abs(p[1][0] - q[0]), abs(p[1][1] - q[1])) <= REACH[p[0]][0] for q in SOURCE)]
     while go:
         c = go.pop()
         if c not in grid:
@@ -59,12 +66,14 @@ while grew:
         if q not in live and any(feeds(p, q) for p in grid) and any(near(a, q) for a in live):
             live.add(q); poles |= {p for p in at if near(q, p[1])}; grew = True
 print("ports that never get power:", sorted(set(ports) - live))
-one, go = set(), [ports[0]]
+one, go = set(), [HOME[0] if HOME else ports[0]]
 while go:
     c = go.pop()
     if c not in one:
         one.add(c); go += [q for q in ports if max(abs(q[0] - c[0]), abs(q[1] - c[1])) <= 50]
 print("ports outside the first one's network:", sorted(set(ports) - one))
+if HOME:
+    sys.exit()
 print("out of every port's reach:", sorted({(n, p) for n, p, _ in things if not any(near(a, p) for a in live)})[:12])
 box = [(n, p) for n, p, _ in things if n.endswith(("requester-chest", "passive-provider-chest", "storage-chest")) or n in ("cargo-landing-pad", "rocket-silo")]
 print("chests no port's robots serve:", sorted({(n, p) for n, p in box if not any(q[0] - 25 <= p[0] < q[0] + 25 and q[1] - 25 <= p[1] < q[1] + 25 for q in live)}))

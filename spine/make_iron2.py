@@ -8,7 +8,10 @@ def edit(d, lay):
     d, lay = worked_out()(d, lay)
     stands = Stands(order()[:order().index("iron2")])
     line = way(lay, (273, -64)) + way(lay, (159, 31))
-    return d, stood(lay, poles(line, HARD | stands.cells | cells(lay)) + [(193, 13)])      # the last: the second port's power, from where the first port's robots reach
+    bad = HARD | stands.cells | cells(lay)
+    # the last three: power for the second and the third port from the side of the port before, whose robots reach it; the long way round stands only
+    # when both have theirs
+    return d, stood(lay, poles(line, bad) + [(193, 13), (213, -7), (229, -20)])
 
 
 d, lay = district("iron2", box=(60, -72, 312, 40), edit=edit, keep=rect(108, 31, 150, 42), over={(105, 38), (87, 38)}, later={"iron2_join": ["j1/", "j2/"]})

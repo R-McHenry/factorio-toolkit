@@ -728,10 +728,10 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 260,300
+  game --file spider.lua go 260,300 215,325             # and south, below the silo's ground
   at +5s
   when arrived kit-spider
-  at +30s
+  at +90s
   game --file spider.lua go 190,172
   at +5s
   when arrived kit-spider
@@ -762,7 +762,11 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +30s
-  game --file spider.lua go -90,-20 0,20 85,104 190,172
+  game --file spider.lua go -130,-60 -105,-98           # north of the first power plant
+  at +5s
+  when arrived kit-spider
+  at +2m
+  game --file spider.lua go -130,-60 -90,-20 0,20 85,104 190,172
   at +5s
   when arrived kit-spider
   at +2m
@@ -876,7 +880,11 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go -130,-20 87,-200
+    game --file spider.lua go -130,-60 -105,-98
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go -60,-150 87,-200
     at +5s
     when arrived kit-spider
     at +30s

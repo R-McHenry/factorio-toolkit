@@ -15,7 +15,7 @@ def edit(d, lay):
     line = way(lay, FROM)
 
     line = line[:next(i for i, (c, _, _) in enumerate(line) if c[1] >= 15 and c[0] <= 230)]
-    return d, stood(lay, poles(line, BAD | stands.cells | cells(lay), ports=PORTS))
+    return d, stood(lay, poles(line, BAD | stands.cells | cells(lay), ports=PORTS) + [(212, 24)])      # the last joins them to the far iron's, or the first port waits for the way round by the field
 
 
 # mines round the field, two rows of them as in make_guard.py: its own two ports set them again

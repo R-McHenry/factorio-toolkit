@@ -314,6 +314,8 @@ net r4/mate0.3
 net r4/mate0.4
 cover power
 cover stands
+w 0 copper +power/b212_24 +power/b231_34
+w 0 copper +power/b212_24 +stands/p193_13
 w 0 copper +power/b231_34 +power/b247_33
 w 0 copper +power/b247_33 +power/b275_20
 w 0 copper +power/b275_20 +power/b281_34
@@ -323,7 +325,6 @@ w 0 copper +power/b309_-17 +power/b319_0
 w 0 copper +power/b309_-17 +power/b322_-45
 w 0 copper +power/b309_-65 +power/b322_-45
 w 0 copper +power/b309_-65 +power/b322_-93
-w 0 copper +power/b309_-65 +power/p17
 w 0 copper +power/b312_-116 +power/b322_-93
 w 0 copper +power/b312_-116 +power/b326_-143
 w 0 copper +power/b326_-143 +power/b348_-122
@@ -352,7 +353,6 @@ w 0 copper +power/p6 +power/p14
 w 0 copper +power/p7 +power/p14
 w 0 copper +power/p9 +power/p15
 w 0 copper +power/p10 +power/p15
-w 0 copper +power/p17 +stands/p295_-62
 w 0 copper +stands/p102_30 +stands/p106_36
 w 0 copper +stands/p102_30 +stands/p109_32
 w 0 copper +stands/p103_38 +stands/p104_40
@@ -399,12 +399,9 @@ w 0 copper +stands/p174_18 +stands/p193_13
 w 0 copper +stands/p174_-10 +stands/p174_-38
 w 0 copper +stands/p174_-38 +stands/p189_-65
 w 0 copper +stands/p189_-65 +stands/p217_-65
+w 0 copper +stands/p193_13 +stands/p213_-7
+w 0 copper +stands/p213_-7 +stands/p229_-20
 w 0 copper +stands/p217_-65 +stands/p245_-65
-w 0 copper +stands/p235_-33 +stands/p235_-42
-w 0 copper +stands/p235_-33 +stands/p236_-25
-w 0 copper +stands/p235_-42 +stands/p235_-51
-w 0 copper +stands/p235_-51 +stands/p239_-59
-w 0 copper +stands/p239_-59 +stands/p245_-65
 w 0 copper +stands/p245_-65 +stands/p273_-65
 w 0 copper +stands/p270_-52 +stands/p274_-52
 w 0 copper +stands/p273_-65 +stands/p274_-58
@@ -422,6 +419,7 @@ w 0 copper +stands/p295_-52 +stands/p302_-55
 w 0 copper +stands/p295_-62 +stands/p302_-58
 w 0 copper +stands/p302_-55 +stands/p302_-58
 w 0 copper +stands/p302_-55 +stands/p309_-52
+e +power/b212_24 big-electric-pole 212,24
 e +power/b231_34 big-electric-pole 231,34
 e +power/b247_33 big-electric-pole 247,33
 e +power/b275_20 big-electric-pole 275,20
@@ -460,7 +458,6 @@ e +power/p13 medium-electric-pole 554,-134 power=0
 e +power/p14 medium-electric-pole 557,-143 power=0
 e +power/p15 medium-electric-pole 535,-162 power=0
 e +power/p16 medium-electric-pole 532,-134 power=0
-e +power/p17 medium-electric-pole 300,-68 power=0
 e +stands/p102_30 small-electric-pole 102,30
 e +stands/p103_38 big-electric-pole 103,38
 e +stands/p104_40 medium-electric-pole 104,40
@@ -503,12 +500,9 @@ e +stands/p174_-10 big-electric-pole 174,-10
 e +stands/p174_-38 big-electric-pole 174,-38
 e +stands/p189_-65 big-electric-pole 189,-65
 e +stands/p193_13 big-electric-pole 193,13
+e +stands/p213_-7 big-electric-pole 213,-7
 e +stands/p217_-65 big-electric-pole 217,-65
-e +stands/p235_-33 medium-electric-pole 235,-33
-e +stands/p235_-42 medium-electric-pole 235,-42
-e +stands/p235_-51 medium-electric-pole 235,-51
-e +stands/p236_-25 medium-electric-pole 236,-25
-e +stands/p239_-59 medium-electric-pole 239,-59
+e +stands/p229_-20 big-electric-pole 229,-20
 e +stands/p245_-65 big-electric-pole 245,-65
 e +stands/p270_-52 medium-electric-pole 270,-52
 e +stands/p273_-65 big-electric-pole 273,-65
