@@ -131,8 +131,8 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def beyond(box, ports):
-    """The cells of a box that none of these ports' builders reach: a line may not go there."""
-    return frozenset(c for c in rect(*box) if not any(x - 55 <= c[0] < x + 55 and y - 55 <= c[1] < y + 55 for x, y in ports))
+    """The cells of a box that none of these ports' builders reach, or only just: a tree on such a cell may stand outside, and nobody fells it."""
+    return frozenset(c for c in rect(*box) if not any(x - 53 <= c[0] < x + 53 and y - 53 <= c[1] < y + 53 for x, y in ports))
 
 
 def ports_of(fk):
