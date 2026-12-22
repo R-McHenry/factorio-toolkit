@@ -6,9 +6,50 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin in that order.
 
+### Western works in production at 2h30
+
+Select **Coal reserve and military supply** in the [atlas](Kilnway-atlas.html). The continuous `kw_milldrive150` replay of `70bd910` began at 1h30. FK accepted all 22,850 distinct sites submitted. It confirmed 6,592 of those built. The base gained 6,759 buildings overall. The two counts cover different sets of placements and removals. Of 16,244 remaining ghosts, 15,879 lay outside construction range. Six ammo refills targeted turrets before their ghosts existed. All paste and wire orders passed.
+
+The atlas matches historical records to the editable plan by position and prototype. Its 30,142 sites include the replacement iron feed and the three cheaper machines in the wing. Use `kw_acceptance.py --as-issued` to measure an older plan against its own orders.
+
+| Group | Evidence from the replay |
+|---|---|
+| West iron | All 488 placements stood. At 2h29m50s, 20 of 20 drills and 30 of 32 iron furnaces were working. |
+| Construction steel | All 265 placements stood. All 12 west steel furnaces were working at both 2h19m50s and 2h29m50s. |
+| Northern copper | All nine additional furnaces were working at 2h19m50s. |
+| Inserter wing | 93 of 96 placements stood. The gear, cable and ordinary inserter AM2s were missing. The three installed assemblers lacked inputs. |
+| Reach and robots | 12 ports, 188 builders and 50 haulers. The extra port at (88,97) was working. The bus port at (127,88) was a ghost, leaving the shop transfer at (136,90) disabled. |
+| Expansion | Land mines unlocked by 2h13. The factory produced 64 explosives and 64 mines. All 64 mines remained in stock. No kills or losses were recorded. |
+| Science and flight | 110 military packs and 42 chemical packs made. Logistic robotics reached 30.4%. Both 12-machine science rows were ghosts. Uranium processing, space science and the ship still need construction. |
+
+From 1h30 through 2h30 the factory made 6,294 belts, 1,749 inserters, 106 drills, 55 AM2s, 2,391 steel, 1,068 red circuits and six ports. At equal times the opening gained red circuits and military research but lost construction speed.
+
+| At 2h20 | Earlier `kw_beyond140` | `kw_milldrive150` |
+|---|---:|---:|
+| Net buildings added | 6,585 | 5,822 |
+| Builders deployed | 262 | 175 |
+| New ports | 7 | 6 |
+| AM2s made | 142 | 46 |
+| Red circuits made | 469 | 936 |
+| Military packs made | 42 | 110 |
+| Chemical packs made | 44 | 42 |
+
+### Earlier pickup and simpler construction orders
+
+The 22-minute `kw_prioritybridge112` replay of `2b4467c` used the same 1h30 start. The red pickup finished at 1h34m10s, up from 1h43m45s. All 3,326 submitted sites were accepted, 2,619 were confirmed and no actions were rejected. Against `kw_milldrive150` at 1h52, new ports rose from one to two, belts from 2,218 to 2,348 and chemical packs from 38 to 48. Builders fell from 152 to 131, inserters from 495 to 362 and AM2s from 29 to 17. Prioritize feeds that keep these machines working.
+
+The first order covers the pit, steel and inserter workshop. Construction supplies can follow on quarry completion, two new ports or 1h52. The bus port precedes the extra workshop port. A shared anchor at (−156,7) brings western construction and the mine loop into one network. The supplied [perimeter test](KILNWAY-PERIMETER.md) covered all 3,887 mines on four rows and restored the mine lost to a western attack.
+
+The following changes have separate checks and await a combined field replay.
+
+* At 2h19m50s the western port press held 90 steel and 220 red circuits with no gears. The [second iron feed](kw_portbend.py) supplies its gear maker from the starter furnace at (−59,60). FK checks the return and the ore path after the turn.
+* The 51 idle storage chests at 2h30 cost 408 steel. Stop both inputs at six available boxes and supply blanks against outstanding demand. The difference of 45 chests represents 360 steel, enough for the steel portion of eight ports. This measures the opportunity before in-flight crafts and deliveries.
+* Use AM1s for the three missing presses and upgrade from surplus. In `python -B kw_armwing.py --early` the mixed wing used the first eastern port and one shared chest. With iron and copper supplied it stocked 120 ordinary, 60 long-handed and 120 fast inserters in 21 minutes. The iron belt still reached the extension.
+* Bundle the four guards’ ammo with their own placement orders. This removes the six early delivery attempts while keeping total magazines unchanged.
+
 ### Direct inserter supply at 1h58
 
-The current plan is `a6140e2`. Select **Direct inserter supply** in the [atlas](Kilnway-atlas.html). The 28-minute replay from 1h30 is `kw_directarms118`. The map covers **30,049 distinct new Nauvis sites**. Of those, 5,307 were submitted, all were accepted and 3,752 were confirmed built. There were no paste or wire findings.
+The earlier plan was `a6140e2`. Select **Direct inserter supply** in the [atlas](Kilnway-atlas.html). The 28-minute replay from 1h30 is `kw_directarms118`. The map covers **30,049 distinct new Nauvis sites**. Of those, 5,307 were submitted, all were accepted and 3,752 were confirmed built. There were no paste or wire findings.
 
 | From 1h30 to 1h58 | Shared steel and fuel | Three coal bins | Direct inserter supply |
 |---|---:|---:|---:|
@@ -89,7 +130,7 @@ The [acceptance report](kw_acceptance.py) counts each distinct new position and 
 
 ### Testing an earlier inserter wing
 
-Keep the six AM2s for the default run. The two trials with early AM1s remain in Git. Their other changes included steel pickup position, circuit dispatch and release timing, so this comparison measures whole openings.
+That opening used six AM2s. The two trials with early AM1s remain in Git. Their other changes included steel pickup position, circuit dispatch and release timing, so this comparison measures whole openings.
 
 **Early inserter wing** (`09fe4a6`) put the auxiliary iron and circuit feeds into the first few minutes. At 1h45 the network had 122 unused inserters and the factory had made only 11 drills. At 1h50 the result was 725 inserters, 17 drills, two ports and 188 green science packs.
 

@@ -20,6 +20,9 @@ SOURCES = {
     'kw_stocktap':'post',
 }
 NEW={k:'kw_stores_'+v for k,v in SOURCES.items()}
+# Preserve AM2 throughput on the circuit and upgrade benches. Start the
+# other three positions with the machines the western presses can deliver.
+ARM_FIRST = {(95,65): 'iron-gear-wheel', (102,66): 'copper-cable', (95,77): 'inserter'}
 STEP={0:(0,-1),4:(1,0),8:(0,1),12:(-1,0)}
 
 
@@ -60,6 +63,10 @@ def variant(source):
         # The high-volume belt output at (139,79) retains its own bin.
     elif source=='kw_crate_arm':
         share(92,73,77,81)
+        for q,recipe in ARM_FIRST.items():
+            attrs = dict(at[q].attrs)
+            assert attrs['recipe'] == recipe and at[q].name == 'assembling-machine-2'
+            put('assembling-machine-1',*q,a=attrs)
     elif source=='kw_yard':
         # The two specialist machines share the left box. Two fast arms
         # deliver 276 yellow belts/min, over both belt AM2s' 180/min.
@@ -245,7 +252,11 @@ def check(plan=None):
             radius=25 if n==C or 'logistic_condition' in a else 55
             assert any(-radius<=q[0]-x<radius and -radius<=q[1]-y<radius for x,y in ports),('reach',q)
         for pos,(name,d,a,q) in initial.items():
-            if name.startswith('assembling-machine') or 'drill' in name or name==P:
+            if k=='kw_crate_arm' and q in ARM_FIRST:
+                assert new[pos]==('assembling-machine-1',d,a,q)
+                assert a['recipe']==ARM_FIRST[q]
+                assert f'upgrade @{q[0]},{q[1]} assembling-machine-1 assembling-machine-2' in plan
+            elif name.startswith('assembling-machine') or 'drill' in name or name==P:
                 assert new[pos]==initial[pos]
             if 'logistic_condition' in a and pos not in ((185,52),(95,59),(-38,-15),(-14,4)):
                 assert new[pos][2]==a,(pos,name)

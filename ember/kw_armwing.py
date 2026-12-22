@@ -156,7 +156,7 @@ def check():
     return layouts
 
 
-def test(layouts):
+def test(layouts, early=False):
     """Use real logistic stock limits and supply the same points as sb_head."""
     l = layouts[0]
     extra = []
@@ -165,8 +165,12 @@ def test(layouts):
     for addon in layouts[1:]:
         for e in addon.entities.values():
             put(e.name,*addon.xy(e),addon.dir(e),e.attrs)
-    put('roboport',*SHOP_PORT)
-    put('small-electric-pole',91,95)
+    if early:
+        put('roboport',77,58)
+        put('small-electric-pole',80,58)
+    else:
+        put('roboport',*SHOP_PORT)
+        put('small-electric-pole',91,95)
     for y,x in [(60,92),(63,105)]:
         for b in range(x,x+8):
             put('transport-belt',b,y,4)
@@ -205,7 +209,7 @@ def test(layouts):
                 for k,e in a.layout.entities.items():
                     x,y = a.layout.xy(e)
                     for _,item,n in a.seen[k].holds:
-                        if x==92 and y in targets and item==targets[y][0]:
+                        if x==92 and ((early and y==77) or (y in targets and item==targets[y][0])):
                             counts[item]+=n
                         if (x,y)==(99,88):
                             tail.add(item)
@@ -218,6 +222,8 @@ def test(layouts):
                     print((x,y),a.seen[k].doing,a.seen[k].holds)
             raise AssertionError({k:n-counts[k] for k,n in required if counts[k]<n})
         run((3,6,9,12,15,18,21,24,27,30,33),[targets[y] for y in (73,77,81)])
+        if early:
+            return
         # Allow four parts in progress between the two machines and their bins.
         o._send(s+"""local m=s.find_entity('assembling-machine-1',{95.5,85.5})
         m.get_inventory(defines.inventory.crafter_input).insert{name='advanced-circuit',count=24}""")
@@ -226,6 +232,9 @@ def test(layouts):
 
 if __name__=='__main__':
     force(research='none')
+    if '--early' in sys.argv:
+        test([read_layout('kw_stores_arms.fkp')],early=True)
+        sys.exit(0)
     build()
     layouts=check()
     if '--test' in sys.argv:

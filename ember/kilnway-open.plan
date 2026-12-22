@@ -449,12 +449,12 @@ from steady50_ninety
   when built westGuard and built ridgeGuard and built highGuard
   at 97m
   innerGuard: paste kw_eastguard.fkp @-49,-15 ghosts strict
-  carry firearm-magazine 8 in @12,-38
-  carry firearm-magazine 8 in @17,-38
+  carry firearm-magazine 32 in @12,-38
+  carry firearm-magazine 32 in @17,-38
   at 101m
   northGuard: paste kw_eastguard.fkp @-34,-26 ghosts strict
-  carry firearm-magazine 8 in @27,-49
-  carry firearm-magazine 8 in @32,-49
+  carry firearm-magazine 40 in @27,-49
+  carry firearm-magazine 40 in @32,-49
 ]
 [
   when done guardShop
@@ -848,13 +848,8 @@ on fastGreen repeat 120s when built foundryFast and have fast-inserter < 18 and 
   carry iron-plate 60 in @-10,7
   at 110m
   oilGuard: paste kw_eastguard.fkp @-98,-7 ghosts strict
-  carry firearm-magazine 12 in @12,-38
-  carry firearm-magazine 12 in @17,-38
   carry firearm-magazine 12 in @-37,-30
   carry firearm-magazine 12 in @-32,-30
-  at 113m
-  carry firearm-magazine 12 in @12,-38
-  carry firearm-magazine 12 in @17,-38
   at 119m
   request @-19,1 requester-chest battery=16 steel-plate=8 electric-engine-unit=8 electronic-circuit=18
 ]
@@ -1054,9 +1049,6 @@ on relayGears repeat 30s when time >= 93m and made roboport < 4 do [
   carry firearm-magazine 24 in @39,-212
   at 148m01s
   request @3,-1 requester-chest assembling-machine-1=4 steel-plate=6 iron-gear-wheel=14 electronic-circuit=9 wood=40 copper-cable=80
-  at 152m
-  carry firearm-magazine 20 in @27,-49
-  carry firearm-magazine 20 in @32,-49
   at 164m
   decon 34,-49,34,-49
   decon 37,-49,37,-49
@@ -1609,7 +1601,7 @@ on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115
   caseShop: paste kw_cases_core.fkp @0,0 ghosts strict
 ]
 # Supply the blank press while the swarm needs boxes. Keep a full port set in reserve.
-on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-chest >= 1 and have steel-plate >= 69 and have steel-chest < 2 do carry steel-plate 24 in @-4,6
+on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-plate >= 69 and have steel-chest < 2 do carry steel-plate 24 in @-4,6
 [
   when done caseShop
   # Offer long arms before the large construction order.
@@ -1681,6 +1673,13 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
 ]
 # These eight recipes now live together at the western end of the mall.
 # The bulk cell gets a second red circuit delivery when it feeds the stack cell.
+[
+  # Start on three presses of each tier. Replace the first tier from surplus.
+  when built armWing and have assembling-machine-2 >= 6
+  upgrade @102,66 assembling-machine-1 assembling-machine-2
+  upgrade @95,77 assembling-machine-1 assembling-machine-2
+  upgrade @95,65 assembling-machine-1 assembling-machine-2
+]
 [
   when done armWing and research bulk-inserter
   armBulk: paste kw_armwing_bulk.fkp @0,0 ghosts strict
@@ -2268,9 +2267,6 @@ on redRunBank repeat 120s when time >= 115m and time < 185m and done portChips a
   carry firearm-magazine 16 out @-10,7
   at 117m
   carry firearm-magazine 16 out @-10,7
-  at 118m
-  carry firearm-magazine 12 in @27,-49
-  carry firearm-magazine 12 in @32,-49
   at 121m
   carry firearm-magazine 16 out @-10,7
 ]
@@ -3806,6 +3802,15 @@ on redPickup39 repeat 30s when time >= 108m and time < 145m and done portChips a
 on redPickup47 repeat 30s when time >= 108m and time < 145m and done portChips and finished @47,-23 >= 2 and free advanced-circuit < 45 do carry advanced-circuit 3 out @47,-23
 on redPickup50 repeat 30s when time >= 108m and time < 145m and done portChips and finished @50,-23 >= 2 and free advanced-circuit < 45 do carry advanced-circuit 3 out @50,-23
 on redPickup58 repeat 30s when time >= 108m and time < 145m and done portChips and finished @58,-23 >= 2 and free advanced-circuit < 45 do carry advanced-circuit 3 out @58,-23
+
+# Keep the western press running when the AM2 shop absorbs all the west iron.
+# Return unused plates via the existing north bend. Leave the ore lane untouched.
+[
+  when done westPort and done labPush
+  portBend: paste kw_portbend.fkp @0,0 ghosts strict
+  when built portBend and built labPush
+  turn @-59,60 transport-belt S
+]
 
 )
 end 240m

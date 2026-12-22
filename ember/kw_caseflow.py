@@ -81,6 +81,13 @@ def check(file, cat, base, tap):
     assert cells[-72,57][:2] == ('inserter', 0) and cells[-72,58][0] == 'storage-chest'
     assert cells[-5,-1][0] == 'requester-chest'
     assert cells[-5,0][:2] == ('inserter', 0)
+    for q in [(-5,0),(-4,4)]:
+        attrs = cells[q][2]
+        assert attrs['connect_to_logistic_network'] == 'true'
+        cond = json.loads(attrs['logistic_condition'])
+        assert cond['constant'] == 6 and cond['comparator'] == '<'
+        assert cond['first_signal']['name'] == 'storage-chest'
+    assert 'on caseStock' in text and 'and have storage-chest < 6 and have steel-plate >= 69' in text
     assert cells[-4,2][0] == 'assembling-machine-1'
     assert cat.recipe('storage-chest')['ingredients'][2]['name'] == 'steel-chest'
     assert 'recipe @-4,2 assembling-machine-1 storage-chest' in text

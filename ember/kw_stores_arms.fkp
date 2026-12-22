@@ -44,7 +44,7 @@ e arm/line/29 transport-belt 99,88 S
 e arm/line/30 inserter 105,64
 e arm/line/31 transport-belt 105,65 S
 e arm/line/32 transport-belt 105,66 S
-e arm/line/33 assembling-machine-2 95,65 recipe=iron-gear-wheel
+e arm/line/33 assembling-machine-1 95,65 recipe=iron-gear-wheel
 e arm/line/34 long-handed-inserter 97,64 E
 e arm/line/35 inserter 95,67
 e arm/line/36 transport-belt 95,68 E
@@ -65,7 +65,7 @@ e arm/line/50 transport-belt 98,78 S
 e arm/line/51 transport-belt 98,79 S
 e arm/line/52 transport-belt 98,80 S
 e arm/line/53 transport-belt 98,81 S
-e arm/line/54 assembling-machine-2 102,66 recipe=copper-cable
+e arm/line/54 assembling-machine-1 102,66 recipe=copper-cable
 e arm/line/55 inserter 104,66 E
 e arm/line/56 inserter 102,68
 e arm/line/57 inserter 103,68
@@ -87,7 +87,7 @@ e arm/line/72 inserter 93,73 E connect_to_logistic_network=true logistic_conditi
 e arm/line/73 transport-belt 92,73 S
 e arm/line/74 small-electric-pole 93,74
 e arm/line/75 small-electric-pole 97,74
-e arm/line/76 assembling-machine-2 95,77 recipe=inserter
+e arm/line/76 assembling-machine-1 95,77 recipe=inserter
 e arm/line/77 long-handed-inserter 97,76 E
 e arm/line/78 inserter 97,77 E
 e arm/line/79 inserter 93,77 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'

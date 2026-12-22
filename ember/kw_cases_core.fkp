@@ -1,7 +1,7 @@
 fkp 3 kw_cases_core
 inst core literal origin -4,6 rot 0
 e core/1 assembling-machine-1 -4,6 recipe=steel-chest
-e core/2 inserter -4,4 S
-e core/3 inserter -5,0
+e core/2 inserter -4,4 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-chest","type":"item"}}'
+e core/3 inserter -5,0 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-chest","type":"item"}}'
 e core/4 assembling-machine-1 0,6 recipe=long-handed-inserter
 e core/5 inserter 0,8

@@ -1,0 +1,7 @@
+module GearTap box (0,0) (0,2) {
+  parts = Literal<file="kw_portbend.ent"> @(0,0)
+  port inlet: in iron-plate @(0,0,n)
+  port return: out iron-plate @(0,0,e)
+  port press: out iron-plate @(0,2,s)
+}
+backup = GearTap @(-59,61)

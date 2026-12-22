@@ -1,6 +1,6 @@
 assembling-machine-1 0,0 recipe=steel-chest
-inserter 0,-2 S
-inserter -1,-6 N
+inserter 0,-2 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-chest","type":"item"}}'
+inserter -1,-6 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"storage-chest","type":"item"}}'
 long-handed-inserter 12,-7 S
 assembling-machine-1 4,0 recipe=long-handed-inserter
 inserter 4,2 N

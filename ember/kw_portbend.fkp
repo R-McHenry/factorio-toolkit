@@ -1,0 +1,5 @@
+fkp 3 kw_portbend
+inst backup module origin -59,61 rot 0 box 0,0,0,2
+inst backup/parts literal origin -59,61 rot 0
+e backup/parts/1 transport-belt -59,61 E
+e backup/parts/2 long-handed-inserter -59,63
