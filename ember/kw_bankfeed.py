@@ -1,4 +1,4 @@
-"""Route smelted copper and the balanced iron lane to the two northern board banks.
+"""Route smelted copper and the balanced iron lane to the two northern board banks and the eastern cable makers.
 
 Build the long branches before replacing either straight belt with its splitter.
 The upstream factories keep their existing path while a branch fills in.
@@ -37,8 +37,19 @@ def build():
     p.put('splitter',153,9,'E')
     for x in (154,189):
         tunnel(x,9,'S',3)
-    p.row(154,188,8)
+    p.row(154,186,8)
+    # Keep the southbound bank feed, send its surplus to all five cable
+    # presses. Cross above the acid, battery and sulfur lines and pass
+    # under the alloy works at (224,7).
+    p.put('splitter',187,8,'E')
+    p.row(188,188,8)
     p.col(189,8,8)
+    p.row(188,189,7)
+    for x in range(190,232,6):tunnel(x,7,'E')
+    p.row(232,235,7)
+    p.col(236,7,7)
+    for y in (8,14):tunnel(236,y,'S')
+    p.col(236,20,21)
 
     # Take from the belt past the x139 balancer. Clear the green return and
     # the plastic cross-feed, then run parallel to the copper branch.
@@ -54,13 +65,14 @@ def build():
     p.col(153,12,12)
     p.row(153,187,11)
     p.col(188,11,12)
-    p.save('kw_bankfeed','''module BankFeed box (106,8) (189,58) {
+    p.save('kw_bankfeed','''module BankFeed box (106,7) (236,58) {
   belts = Literal<file="kw_bankfeed.ent"> @(0,0)
   port copper: in copper-plate @(106,50,n)
   port iron: in iron-plate @(144,58,s)
   port westCu: out copper-plate @(154,12,s)
   port westFe: out iron-plate @(153,12,s)
   port eastCu: out copper-plate @(189,12,s)
+  port cableCu: out copper-plate @(236,21,s)
   port eastFe: out iron-plate @(188,12,s)
 }
 lines = BankFeed @(0,0)
@@ -97,7 +109,7 @@ def check():
                 cells[q]=e.name,l.dir(e) or 0,dict(e.attrs).get('ug')
 
     reached=set()
-    def walk(q,goal,east):
+    def walk(q,goal,east,cable=False):
         path=set()
         while q!=goal:
             assert q in cells and q not in path,(q,goal)
@@ -106,6 +118,7 @@ def check():
             if n=='splitter':
                 if q==(105,49): q=(106,50)
                 elif q==(143,59): q=(144,58)
+                elif q==(187,8):q=(188,7 if cable else 8)
                 else:q=(q[0]+1,q[1]+int(not east))
                 continue
             dx,dy=STEP[d]
@@ -119,14 +132,15 @@ def check():
             else:q=q[0]+dx,q[1]+dy
         reached.update(path)
         assert occupied[q][2]==8
-        assert occupied[q][0]==('sb_bank2' if east else 'sb_bank')
+        assert occupied[q][0]==('sb_redworks' if cable else 'sb_bank2' if east else 'sb_bank')
     for east in (False,True):
         walk((105,49),(154+35*east,13),east)
         walk((143,59),(153+35*east,13),east)
+    walk((105,49),(236,22),True,True)
     assert all(k in reached or v[0]=='splitter' for k,v in cells.items())
     assert occupied[105,50]==('sb_head','transport-belt',8)
     assert occupied[144,59]==('kw_yard_mill','transport-belt',4)
-    print('Both plate routes reach both bank inputs, both through lanes remain open')
+    print('Both metals reach both board banks. Cable copper reaches red works. Both through lanes remain open.')
     print(Counter(v[0] for v in cells.values()))
 
 
