@@ -1,7 +1,7 @@
 # The mall (rib W1): one sushi loop of parts. Intermediates are made inside it, products outside it, each
 # until the network holds its limit; the products leave on two belts into the chests at the east end.
 # A new product is one more Make on either side; a new part is an Onto at the loop's east end.
-import Reader, Onto, Inner, Make from "sushi.fk"
+import Reader, Onto, OntoAsk, Inner, Make from "sushi.fk"
 import Chest from "machines.fk"
 param m = assembling-machine-1
 param hand = inserter
@@ -38,6 +38,7 @@ late = Late<belt=$belt> @(0, 0)
 br = Onto<item=stone-brick, limit=40, hand=$hand> @(87, 153, rot 1)
 st = Onto<item=steel-plate, limit=60, hand=$hand> @(82, 154, rot 2)
 so = Onto<item=stone, limit=30, hand=$hand> @(80, 154, rot 2)
+rc = OntoAsk<item=advanced-circuit, limit=45, count=50, hand=$hand> @(45, 150, rot 3)      # robots bring it: a few roboports
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=60, m=$m, hand=$hand> @(49, 150)
@@ -48,6 +49,7 @@ i5 = Inner<recipe=pipe, limit=30, m=$m, hand=$hand> @(61, 150)
 i6 = Inner<recipe=copper-cable, limit=30, m=$m, hand=$hand> @(64, 150)
 i7 = Inner<recipe=inserter, limit=15, m=$m, hand=$hand> @(67, 150)
 i8 = Inner<recipe=assembling-machine-1, limit=4, m=$m, hand=$hand> @(78, 150)
+i9 = Inner<recipe=engine-unit, limit=4, m=$m, hand=$hand> @(81, 150)
 
 # products, north side
 n1 = Make<recipe=transport-belt, limit=400, m=$m, hand=$hand> @(48, 147)
@@ -74,6 +76,7 @@ s6 = Make<recipe=chemical-plant, limit=10, m=$m, hand=$hand> @(63, 153, rot 2)
 s7 = Make<recipe=oil-refinery, limit=5, m=$m, hand=$hand> @(66, 153, rot 2)
 s8 = Make<recipe=repair-pack, limit=50, m=$m, hand=$hand> @(69, 153, rot 2)
 s9 = Make<recipe=radar, limit=5, m=$m, hand=$hand> @(72, 153, rot 2)
-s10 = Make<recipe=gun-turret, limit=10, m=$m, hand=$hand> @(75, 153, rot 2)
+s10 = Make<recipe=roboport, limit=2, m=$m, hand=$hand> @(75, 153, rot 2)
+s11 = Make<recipe=pump, limit=5, m=$m, hand=$hand> @(78, 153, rot 2)
 
-wire counts red: read.count -> fe1.gate, fe2.gate, fe3.gate, fe4.gate, gc1.gate, gc2.gate, cu1.gate, br.gate, st.gate, so.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, i7.gate, i8.gate
+wire counts red: read.count -> fe1.gate, fe2.gate, fe3.gate, fe4.gate, gc1.gate, gc2.gate, cu1.gate, br.gate, st.gate, so.gate, rc.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, i7.gate, i8.gate, i9.gate

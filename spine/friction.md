@@ -16,3 +16,13 @@ without a word (copper1a, five belts missing). Expected: a finding that a select
 `net acid: ac1.out1 -> acid.fill, acid_out` came out `partly-connected acid not connected: * -> .acid_out: nothing
 stands at the e edge of 202,146`, with free ground all round. A `rate=25/s` on the port made it route at once.
 Expected: the finding to say that the port asks for nothing (no rate), or the port to be joined anyway.
+
+## A net can share a belt upstream of a module that wants only one of its two items
+robots.fk: circuits go to the electric engines and the frames, electric engines to the frames only, as a lane pair
+`c | d`. The router put both on one belt above the electric-engine makers: `leak ee reaches ele/1/l/18, where gc is
+owed`. The finding was right and clear; pairing the lanes the other way round (`steel | ee`, `circuit | battery`)
+routed at once. Expected: the router to give up the share itself.
+
+## A Literal that breaks its own belt line is "complete"
+make_spine.py writes the spine as one Literal. A line's underground exit was overwritten by a splitter of another
+lane; the layout still read complete, since a Literal without nets promises nothing. Now make_spine.py refuses it.

@@ -1,0 +1,6 @@
+# iron off the haul (x 32) into a gear maker and a belt maker, gears by hand between them, belts to a chest
+inserter 33,20 W
+inserter 33,24 W
+inserter 35,22 N
+out: inserter 37,24 W
+storage-chest 38,24

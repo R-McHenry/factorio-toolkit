@@ -10,13 +10,15 @@ from base import *
 GROUPS = {                       # name: (first column, belts, first row of each belt)
     "iron": (100, 4, [107, 105, 103, 98]), "copper": (106, 4, [98, 100, 102, 104]), "circuit": (112, 2, [128, 128]),
     "plastic": (116, 1, [160]), "sulfur": (137, 1, [159]), "red": (131, 1, [186]),
+    "blue": (134, 1, [247]), "frame": (137, 1, [229]),        # blue circuits; robot frames, where sulfur has ended
     "steel": (119, 1, [155]), "coal": (122, 1, [101]), "stone": (125, 1, [102]), "brick": (128, 1, [103]),
     "fe1": (103, 1, [])}         # the iron belt right under the first column, for the steel column
 STRIP = {94, 95, 96, 97}         # the service strip
-SPARE = {131, 134, 137}          # kept free for lanes that start further down (134 blue circuits), from row 108 on
+SPARE = {131, 134, 137}          # kept free for lanes that start further down, from row 108 on
+ENDS = {"sulfur": 208}           # lanes that end before the spine does
 FAR = {157, 158, 159, 160, 164}                 # rows that run on to x 152, past the steel column
 WEST, EAST = 93, 140             # where a rib's line starts or ends
-SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211)]   # the first section holds the manifold under the smelters
+SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211), (212, 235), (236, 259), (260, 283)]   # the first section holds the manifold under the smelters
 HEAD = {                         # the smelter columns' outlets and the east strip, each to its lane
     "iron": [[(105, 97), (103, 97), (103, 98)], [(87, 97), (87, 103), (102, 103)], [(75, 97), (75, 105), (101, 105)]],
     "copper": [[(117, 97), (106, 97), (106, 98)], [(129, 97), (129, 99), (107, 99), (107, 100)]],
@@ -28,10 +30,17 @@ TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),         
         ("steel", 162, "W"), ("stone", 163, "W"),                                              # mall
         ("copper", 188, "W"), ("iron", 203, "W"), ("circuit", 204, "W"),                       # red and green
         ("copper", 165, "E"), ("circuit", 170, "E"), ("plastic", 172, "E"),                     # red circuits
-        ("iron", 194, "E"), ("steel", 199, "E"), ("red", 201, "E"), ("sulfur", 206, "E")]       # blue science
-LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E")]
-PACKS = [208]                    # rows of packs from an east rib to column 99, where a hand puts them on the labs' loop
-LATER = {"plastic", "sulfur", "red", "packs", "steel", "coal", "stone", "brick", "fe1"}   # pasted with the east side, after the mall
+        ("iron", 194, "E"), ("steel", 199, "E"), ("red", 201, "E"), ("sulfur", 206, "E"),       # blue science
+        ("coal", 214, "W"), ("steel", 215, "W"), ("brick", 223, "W"), ("iron", 217, "W"), ("copper", 218, "W"),      # military
+        ("steel", 218, "E"), ("circuit", 221, "E"), ("iron", 222, "E"),   # robot frames
+        ("circuit", 241, "E"), ("red", 243, "E"), ("iron", 254, "E"), ("copper", 256, "E"),     # blue circuits, batteries
+        ("plastic", 262, "E"), ("steel", 264, "E"), ("copper", 269, "E"), ("frame", 271, "E"), ("blue", 274, "E"),   # structures, utility science
+        ("stone", 237, "W"), ("steel", 239, "W"), ("brick", 245, "W"), ("iron", 249, "W"), ("red", 251, "W"), ("circuit", 258, "W"),  # production science
+        ("steel", 265, "W"), ("circuit", 262, "W"), ("red", 266, "W"), ("iron", 264, "W"), ("blue", 267, "W"), ("copper", 273, "W"), ("brick", 271, "W")]  # second mall
+LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E"),
+         ("frame", 229, "E"), ("blue", 247, "E")]
+PACKS = [208, 278]                    # rows of packs from an east rib to column 99, where a hand puts them on the labs' loop
+LATER = {"plastic", "sulfur", "red", "blue", "frame", "packs", "steel", "coal", "stone", "brick", "fe1"}   # pasted with the east side, after the mall
 
 D = {(0, 1): "S", (0, -1): "N", (1, 0): "E", (-1, 0): "W"}
 E = {}                           # cell -> (kind, dir, extra words, group)
@@ -48,7 +57,9 @@ def put(x, y, kind, d, extra="", free=False):
 def split(x, y, extra):
     """a south-facing splitter over columns x and x+1"""
     for c in (x, x + 1):
-        E.pop((c, y), None)
+        old = E.pop((c, y), None)
+        if old and (old[0] != "belt" or old[3] != {"fe1": "iron"}.get(now, now)):
+            sys.exit(f"spine: a {now} splitter at {c},{y} on {old}")
     E[x, y] = ("splitter", "S", extra, now)
     E[x + 1, y] = ("half", "", "", now)
 
@@ -74,6 +85,8 @@ def cross(x, row, x1):
     while x != x1 + s:
         if held(x + s, row) and x != x1:
             free = [q for q in range(x + 2 * s, x + 6 * s, s) if not held(q, row) and q * s <= x1 * s]
+            if not free:
+                sys.exit(f"spine: no way out from {x},{row}")
             out = max([q for q in free if not held(q + s, row)] or free[:1], key=lambda q: q * s)
             while not held(out - s, row):
                 out -= s
@@ -118,23 +131,51 @@ def load(group, row, side):
 
 
 end = SLOTS[-1][1]
-for now, (x0, n, tops) in GROUPS.items():
-    for x, top in zip(range(x0, x0 + n), tops):
-        for y in range(top, end + 1):
-            put(x, y, "belt", "S")
-for now, lines in HEAD.items():
-    for p in lines:
-        straight(p)
-for t in TAPS:
-    now = t[0]
-    tap(*t)
-for l in LOADS:
-    now = l[0]
-    load(*l)
-now = "packs"
-for row in PACKS:
-    cross(EAST, row, 99)
 
+
+def draw():
+    global now
+    E.clear()
+    for now, (x0, n, tops) in GROUPS.items():
+        for x, top in zip(range(x0, x0 + n), tops):
+            for y in range(top, ENDS.get(now, end) + 1):
+                put(x, y, "belt", "S")
+    for now, lines in HEAD.items():
+        for p in lines:
+            straight(p)
+    for t in TAPS:
+        now = t[0]
+        tap(*t)
+    for l in LOADS:
+        now = l[0]
+        load(*l)
+    now = "packs"
+    for row in PACKS:
+        cross(EAST, row, 99)
+
+
+def find(words):
+    """free rows for new taps: `find("copper W 260 283")` a tap; each is placed before the next is tried"""
+    for w in words:
+        g, side, a, b = w.split()
+        for r in range(int(a), int(b) + 1):
+            if side == "E" and (r - 98) % 7 == 0:
+                continue
+            TAPS.append((g, r, side))
+            try:
+                draw()
+                print(TAPS[-1])
+                break
+            except SystemExit:
+                TAPS.pop()
+        else:
+            print("no row for", w)
+
+
+if sys.argv[1:]:                 # python make_spine.py "copper W 260 283" ...
+    find(sys.argv[1:])
+    sys.exit()
+draw()
 NAME = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 for i, (y0, y1) in enumerate(SLOTS):
     for side, late in (("a", False), ("b", True)):

@@ -47,6 +47,10 @@ inst i8 module origin 78,150 rot 0 box -1,-2,1,2
 inst i8/a module origin 78,150 rot 0 box -1,-1,1,1
 inst i8/a/m literal origin 78,150 rot 0
 inst i8/l literal origin 78,150 rot 0
+inst i9 module origin 81,150 rot 0 box -1,-2,1,2
+inst i9/a module origin 81,150 rot 0 box -1,-1,1,1
+inst i9/a/m literal origin 81,150 rot 0
+inst i9/l literal origin 81,150 rot 0
 inst late module origin 0,0 rot 0 box 80,153,92,163
 inst late/l literal origin 0,0 rot 0
 inst loop module origin 0,0 rot 0 box 45,140,92,161
@@ -113,6 +117,10 @@ inst outs/c/m literal origin 88,159 rot 0
 inst outs/h literal origin 87,159 rot 3
 inst port_ module origin 73,150 rot 0 box -2,-2,1,1
 inst port_/p literal origin 73,150 rot 0
+inst rc module origin 45,150 rot 3 box 0,-1,0,0
+inst rc/c module origin 44,150 rot 3 box 0,0,0,0
+inst rc/c/m literal origin 44,150 rot 3
+inst rc/l literal origin 45,150 rot 3
 inst read module origin 86,149 rot 0 box 0,0,0,0
 inst read/r literal origin 86,149 rot 0
 inst s1 module origin 48,153 rot 2 box -1,-5,1,-1
@@ -155,6 +163,10 @@ inst s10 module origin 75,153 rot 2 box -1,-5,1,-1
 inst s10/a module origin 75,156 rot 2 box -1,-1,1,1
 inst s10/a/m literal origin 75,156 rot 2
 inst s10/l literal origin 75,153 rot 2
+inst s11 module origin 78,153 rot 2 box -1,-5,1,-1
+inst s11/a module origin 78,156 rot 2 box -1,-1,1,1
+inst s11/a/m literal origin 78,156 rot 2
+inst s11/l literal origin 78,153 rot 2
 inst so module origin 80,154 rot 2 box 0,0,0,0
 inst so/l literal origin 80,154 rot 2
 inst st module origin 82,154 rot 2 box 0,0,0,0
@@ -162,38 +174,41 @@ inst st/l literal origin 82,154 rot 2
 cover power
 cover stands
 w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0 +power/p10
+w 0 copper +power/p0 +power/p11
 w 0 copper +power/p0 +power/p14
-w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p3
 w 0 copper +power/p1 +power/p14
-w 0 copper +power/p2 +power/p9
-w 0 copper +power/p3 +power/p18
-w 0 copper +power/p4 +power/p10
-w 0 copper +power/p4 +power/p22
-w 0 copper +power/p4 +power/p25
-w 0 copper +power/p5 +power/p15
-w 0 copper +power/p5 +power/p23
-w 0 copper +power/p5 +power/p28
+w 0 copper +power/p2 +power/p16
+w 0 copper +power/p2 +power/p23
+w 0 copper +power/p3 +power/p10
+w 0 copper +power/p4 +power/p19
+w 0 copper +power/p4 =counts/p1
+w 0 copper +power/p5 +power/p11
+w 0 copper +power/p5 +power/p22
+w 0 copper +power/p5 +power/p26
 w 0 copper +power/p6 +power/p17
-w 0 copper +power/p6 +power/p19
-w 0 copper +power/p7 +power/p25
-w 0 copper +power/p7 +power/p26
-w 0 copper +power/p8 +power/p13
-w 0 copper +power/p8 +power/p28
-w 0 copper +power/p9 +power/p29
-w 0 copper +power/p11 +power/p12
-w 0 copper +power/p11 +power/p27
-w 0 copper +power/p11 =counts/p1
-w 0 copper +power/p12 +power/p28
-w 0 copper +power/p13 +power/p31
-w 0 copper +power/p14 +power/p20
-w 0 copper +power/p15 +power/p30
-w 0 copper +power/p15 +stands/p81_136
-w 0 copper +power/p16 +power/p19
+w 0 copper +power/p6 +power/p20
+w 0 copper +power/p7 +power/p28
+w 0 copper +power/p7 +power/p31
+w 0 copper +power/p8 +power/p12
+w 0 copper +power/p8 +power/p24
+w 0 copper +power/p9 +power/p13
+w 0 copper +power/p9 +power/p16
+w 0 copper +power/p10 +power/p30
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 +power/p32
+w 0 copper +power/p14 +power/p21
+w 0 copper +power/p15 +power/p19
+w 0 copper +power/p15 +power/p24
+w 0 copper +power/p16 +power/p27
 w 0 copper +power/p17 +power/p23
-w 0 copper +power/p18 +power/p21
-w 0 copper +power/p21 +power/p27
-w 0 copper +power/p24 +power/p29
+w 0 copper +power/p17 +power/p29
+w 0 copper +power/p18 +power/p20
+w 0 copper +power/p25 +power/p30
+w 0 copper +power/p26 +power/p31
+w 0 copper +power/p27 +power/p33
+w 0 copper +power/p27 +stands/p81_136
+w 0 copper +power/p29 =counts/p1
 w 0 copper +stands/p75_130 +stands/p79_131
 w 0 copper +stands/p78_136 +stands/p79_131
 w 0 copper +stands/p78_136 +stands/p81_136
@@ -215,45 +230,49 @@ w counts red fe3/l/h read/r/b
 w counts red fe4/l/h gc1/l/h
 w counts red gc1/l/h gc2/l/h
 w counts red i1/l/out i2/l/out
+w counts red i1/l/out rc/l/h
 w counts red i2/l/out i3/l/out
 w counts red i3/l/out i4/l/out
 w counts red i4/l/out i5/l/out
 w counts red i5/l/out i6/l/out
 w counts red i6/l/out i7/l/out
 w counts red i8/l/out so/l/h
+w counts red i9/l/out so/l/h
 w counts red so/l/h st/l/h
 e +power/p0 small-electric-pole 64,148 power=0
 e +power/p1 small-electric-pole 57,146 power=0
-e +power/p2 small-electric-pole 52,148 power=0
-e +power/p3 small-electric-pole 66,154 power=0
-e +power/p4 small-electric-pole 57,154 power=0
-e +power/p5 small-electric-pole 78,146 power=0
+e +power/p2 small-electric-pole 78,146 power=0
+e +power/p3 small-electric-pole 52,148 power=0
+e +power/p4 small-electric-pole 66,154 power=0
+e +power/p5 small-electric-pole 57,154 power=0
 e +power/p6 small-electric-pole 69,146 power=0
 e +power/p7 small-electric-pole 51,154 power=0
-e +power/p8 small-electric-pole 85,148 power=0
-e +power/p9 small-electric-pole 48,146 power=0
-e +power/p10 small-electric-pole 60,152 power=0
-e +power/p11 small-electric-pole 75,154 power=0
+e +power/p8 small-electric-pole 78,154 power=0
+e +power/p9 small-electric-pole 85,148 power=0
+e +power/p10 small-electric-pole 48,146 power=0
+e +power/p11 small-electric-pole 60,152 power=0
 e +power/p12 small-electric-pole 80,152 power=0
 e +power/p13 small-electric-pole 85,152 power=0
 e +power/p14 small-electric-pole 60,146 power=0
-e +power/p15 small-electric-pole 82,142 power=0
-e +power/p16 small-electric-pole 65,142 power=0
+e +power/p15 small-electric-pole 70,158 power=0
+e +power/p16 small-electric-pole 81,146 power=0
 e +power/p17 small-electric-pole 72,146 power=0
-e +power/p18 small-electric-pole 65,158 power=0
-e +power/p19 small-electric-pole 70,142 power=0
-e +power/p20 small-electric-pole 59,142 power=0
-e +power/p21 small-electric-pole 70,158 power=0
+e +power/p18 small-electric-pole 65,142 power=0
+e +power/p19 small-electric-pole 65,158 power=0
+e +power/p20 small-electric-pole 70,142 power=0
+e +power/p21 small-electric-pole 59,142 power=0
 e +power/p22 small-electric-pole 59,158 power=0
 e +power/p23 small-electric-pole 76,142 power=0
-e +power/p24 small-electric-pole 53,142 power=0
-e +power/p25 small-electric-pole 53,158 power=0
-e +power/p26 small-electric-pole 46,156 power=0
-e +power/p27 small-electric-pole 73,158 power=0
-e +power/p28 small-electric-pole 80,148 power=0
-e +power/p29 small-electric-pole 50,142 power=0
-e +power/p30 small-electric-pole 85,142 power=0
-e +power/p31 small-electric-pole 85,157 power=0
+e +power/p24 small-electric-pole 76,158 power=0
+e +power/p25 small-electric-pole 53,142 power=0
+e +power/p26 small-electric-pole 53,158 power=0
+e +power/p27 small-electric-pole 82,142 power=0
+e +power/p28 small-electric-pole 47,152 power=0
+e +power/p29 small-electric-pole 72,152 power=0
+e +power/p30 small-electric-pole 50,142 power=0
+e +power/p31 small-electric-pole 50,158 power=0
+e +power/p32 small-electric-pole 85,157 power=0
+e +power/p33 small-electric-pole 85,142 power=0
 e +stands/p75_130 small-electric-pole 75,130
 e +stands/p78_136 small-electric-pole 78,136
 e +stands/p79_131 small-electric-pole 79,131
@@ -305,6 +324,10 @@ e i8/a/m/m assembling-machine-1 78,150 recipe=assembling-machine-1
 e i8/l/in1 inserter 77,148
 e i8/l/in2 inserter 79,148
 e i8/l/out inserter 78,152 circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"assembling-machine-1","type":"item"}}' circuit_enabled=true
+e i9/a/m/m assembling-machine-1 81,150 recipe=engine-unit
+e i9/l/in1 inserter 80,148
+e i9/l/in2 inserter 82,148
+e i9/l/out inserter 81,152 circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
 e late/l/1 transport-belt 88,153 W
 e late/l/2 transport-belt 89,153 W
 e late/l/3 transport-belt 90,153 W
@@ -603,6 +626,8 @@ e outn/h/h fast-inserter 87,141 W
 e outs/c/m/m passive-provider-chest 88,159
 e outs/h/h fast-inserter 87,159 W
 e port_/p/m roboport 73,150
+e rc/c/m/m requester-chest 44,150 W request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e rc/l/h inserter 45,150 W circuit_condition='{"comparator":"<","constant":45,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
 e read/r/b transport-belt 86,149 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e s1/a/m/m assembling-machine-1 48,156 S recipe=assembling-machine-2
 e s1/l/in1 inserter 49,154
@@ -640,9 +665,13 @@ e s9/a/m/m assembling-machine-1 72,156 S recipe=radar
 e s9/l/in1 inserter 73,154
 e s9/l/in2 inserter 71,154
 e s9/l/out inserter 72,158 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"radar","type":"item"}}'
-e s10/a/m/m assembling-machine-1 75,156 S recipe=gun-turret
+e s10/a/m/m assembling-machine-1 75,156 S recipe=roboport
 e s10/l/in1 inserter 76,154
 e s10/l/in2 inserter 74,154
-e s10/l/out inserter 75,158 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"gun-turret","type":"item"}}'
+e s10/l/out inserter 75,158 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"roboport","type":"item"}}'
+e s11/a/m/m assembling-machine-1 78,156 S recipe=pump
+e s11/l/in1 inserter 79,154
+e s11/l/in2 inserter 77,154
+e s11/l/out inserter 78,158 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"pump","type":"item"}}'
 e so/l/h inserter 80,154 S circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"stone","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
 e st/l/h inserter 82,154 S circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true

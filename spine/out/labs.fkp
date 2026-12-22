@@ -5,10 +5,14 @@ inst green module origin 95,196 rot 3 box 0,0,0,0
 inst green/l literal origin 95,196 rot 3
 inst loop module origin 0,0 rot 0 box 45,175,97,235
 inst loop/l literal origin 0,0 rot 0
+inst mil module origin 95,226 rot 3 box 0,0,0,0
+inst mil/l literal origin 95,226 rot 3
 inst r1 module origin 96,195 rot 0 box 0,0,0,0
 inst r1/r literal origin 96,195 rot 0
 inst r2 module origin 96,208 rot 0 box 0,0,0,0
 inst r2/r literal origin 96,208 rot 0
+inst r3 module origin 96,226 rot 0 box 0,0,0,0
+inst r3/r literal origin 96,226 rot 0
 inst red module origin 95,195 rot 3 box 0,0,0,0
 inst red/l literal origin 95,195 rot 3
 inst row stack origin 91,175 rot 0
@@ -82,22 +86,22 @@ net row/mate0.4
 cover power
 cover stands
 w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0 +power/p8
-w 0 copper +power/p1 +power/p9
-w 0 copper +power/p2 +power/p11
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p2 +power/p9
 w 0 copper +power/p3 +power/p12
 w 0 copper +power/p3 +power/p14
 w 0 copper +power/p4 +power/p5
-w 0 copper +power/p4 +power/p8
+w 0 copper +power/p4 +power/p6
 w 0 copper +power/p4 +power/p10
 w 0 copper +power/p5 +power/p9
-w 0 copper +power/p6 +power/p7
-w 0 copper +power/p6 +power/p11
-w 0 copper +power/p7 +power/p12
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p7 +power/p11
+w 0 copper +power/p8 +power/p12
 w 0 copper +power/p10 strip/p/3
 w 0 copper +power/p10 strip/p/4
 w 0 copper +power/p13 strip/p/7
-w 0 copper +power/p14 +stands/p73_158
+w 0 copper +power/p14 +stands/p76_158
 w 0 copper +stands/p46_156 +stands/p51_154
 w 0 copper +stands/p51_154 +stands/p52_148
 w 0 copper +stands/p51_154 +stands/p53_158
@@ -108,12 +112,12 @@ w 0 copper +stands/p59_158 +stands/p65_158
 w 0 copper +stands/p60_152 +stands/p64_148
 w 0 copper +stands/p65_158 +stands/p66_154
 w 0 copper +stands/p65_158 +stands/p70_158
-w 0 copper +stands/p70_158 +stands/p73_158
-w 0 copper +stands/p71_152 +stands/p75_154
-w 0 copper +stands/p73_158 +stands/p75_154
-w 0 copper +stands/p75_154 +stands/p80_152
-w 0 copper +stands/p80_148 +stands/p80_152
-w 0 copper +stands/p80_148 +stands/p85_148
+w 0 copper +stands/p66_154 +stands/p71_152
+w 0 copper +stands/p70_158 +stands/p76_158
+w 0 copper +stands/p71_152 +stands/p72_152
+w 0 copper +stands/p76_158 +stands/p78_154
+w 0 copper +stands/p78_154 +stands/p80_152
+w 0 copper +stands/p80_152 +stands/p85_152
 w 0 copper +stands/p85_148 +stands/p85_152
 w 0 copper +stands/p85_152 +stands/p85_157
 w 0 copper +stands/p94_149 strip/p/1
@@ -122,18 +126,22 @@ w 0 copper strip/p/2 strip/p/3
 w 0 copper strip/p/4 strip/p/5
 w 0 copper strip/p/5 strip/p/6
 w 0 copper strip/p/6 strip/p/7
+w 0 copper strip/p/7 strip/p/8
+w 0 copper strip/p/8 strip/p/9
+w 0 copper strip/p/9 strip/p/10
 w c1 red green/l/h red/l/h
 w c1 red r1/r/b red/l/h
 w c2 red blue/l/h r2/r/b
+w c3 red mil/l/h r3/r/b
 e +power/p0 small-electric-pole 84,181 power=0
-e +power/p1 small-electric-pole 84,170 power=0
-e +power/p2 small-electric-pole 78,181 power=0
+e +power/p1 small-electric-pole 78,181 power=0
+e +power/p2 small-electric-pole 84,170 power=0
 e +power/p3 small-electric-pole 78,170 power=0
 e +power/p4 small-electric-pole 86,177 power=0
 e +power/p5 small-electric-pole 86,174 power=0
-e +power/p6 small-electric-pole 81,177 power=0
-e +power/p7 small-electric-pole 81,174 power=0
-e +power/p8 small-electric-pole 86,181 power=0
+e +power/p6 small-electric-pole 86,181 power=0
+e +power/p7 small-electric-pole 81,177 power=0
+e +power/p8 small-electric-pole 81,174 power=0
 e +power/p9 small-electric-pole 86,170 power=0
 e +power/p10 small-electric-pole 89,177 power=0
 e +power/p11 small-electric-pole 78,177 power=0
@@ -152,9 +160,9 @@ e +stands/p65_158 small-electric-pole 65,158
 e +stands/p66_154 small-electric-pole 66,154
 e +stands/p70_158 small-electric-pole 70,158
 e +stands/p71_152 small-electric-pole 71,152
-e +stands/p73_158 small-electric-pole 73,158
-e +stands/p75_154 small-electric-pole 75,154
-e +stands/p80_148 small-electric-pole 80,148
+e +stands/p72_152 small-electric-pole 72,152
+e +stands/p76_158 small-electric-pole 76,158
+e +stands/p78_154 small-electric-pole 78,154
 e +stands/p80_152 small-electric-pole 80,152
 e +stands/p85_148 small-electric-pole 85,148
 e +stands/p85_152 small-electric-pole 85,152
@@ -195,57 +203,108 @@ e loop/l/30 transport-belt 96,206 S
 e loop/l/31 transport-belt 96,207 S
 e loop/l/32 transport-belt 96,209 S
 e loop/l/33 transport-belt 96,210 S
-e loop/l/34 transport-belt 96,211 E
-e loop/l/35 transport-belt 97,211
-e loop/l/36 transport-belt 97,210
-e loop/l/37 transport-belt 97,209
-e loop/l/38 transport-belt 97,208
-e loop/l/39 transport-belt 97,207
-e loop/l/40 transport-belt 97,206
-e loop/l/41 transport-belt 97,205
-e loop/l/42 transport-belt 97,204
-e loop/l/43 transport-belt 97,203
-e loop/l/44 transport-belt 97,202
-e loop/l/45 transport-belt 97,201
-e loop/l/46 transport-belt 97,200
-e loop/l/47 transport-belt 97,199
-e loop/l/48 transport-belt 97,198
-e loop/l/49 transport-belt 97,197
-e loop/l/50 transport-belt 97,196
-e loop/l/51 transport-belt 97,195
-e loop/l/52 transport-belt 97,194
-e loop/l/53 transport-belt 97,193
-e loop/l/54 transport-belt 97,192
-e loop/l/55 transport-belt 97,191
-e loop/l/56 transport-belt 97,190
-e loop/l/57 transport-belt 97,189
-e loop/l/58 transport-belt 97,188
-e loop/l/59 transport-belt 97,187
-e loop/l/60 transport-belt 97,186
-e loop/l/61 transport-belt 97,185
-e loop/l/62 transport-belt 97,184
-e loop/l/63 transport-belt 97,183
-e loop/l/64 transport-belt 97,182
-e loop/l/65 transport-belt 97,181
-e loop/l/66 transport-belt 97,180
-e loop/l/67 transport-belt 97,179
-e loop/l/68 transport-belt 97,178
-e loop/l/69 transport-belt 97,177
-e loop/l/70 transport-belt 97,176
-e loop/l/71 transport-belt 97,175 W
-e loop/l/72 transport-belt 96,175 W
-e loop/l/73 transport-belt 95,175 W
-e loop/l/74 transport-belt 94,175 W
-e loop/l/75 transport-belt 93,175 W
-e loop/l/76 transport-belt 74,175 S
-e loop/l/77 transport-belt 74,176 E
-e loop/l/78 transport-belt 93,176 E
-e loop/l/79 transport-belt 94,176 E
-e loop/l/80 transport-belt 95,176 E
-e loop/l/81 transport-belt 94,195 S
-e loop/l/82 transport-belt 94,196 S
+e loop/l/34 transport-belt 96,211 S
+e loop/l/35 transport-belt 96,212 S
+e loop/l/36 transport-belt 96,213 S
+e loop/l/37 transport-belt 96,214 S
+e loop/l/38 transport-belt 96,215 S
+e loop/l/39 transport-belt 96,216 S
+e loop/l/40 transport-belt 96,217 S
+e loop/l/41 transport-belt 96,218 S
+e loop/l/42 transport-belt 96,219 S
+e loop/l/43 transport-belt 96,220 S
+e loop/l/44 transport-belt 96,221 S
+e loop/l/45 transport-belt 96,222 S
+e loop/l/46 transport-belt 96,223 S
+e loop/l/47 transport-belt 96,224 S
+e loop/l/48 transport-belt 96,225 S
+e loop/l/49 transport-belt 96,227 S
+e loop/l/50 transport-belt 96,228 S
+e loop/l/51 transport-belt 96,229 S
+e loop/l/52 transport-belt 96,230 S
+e loop/l/53 transport-belt 96,231 S
+e loop/l/54 transport-belt 96,232 S
+e loop/l/55 transport-belt 96,233 S
+e loop/l/56 transport-belt 96,234 S
+e loop/l/57 transport-belt 96,235 E
+e loop/l/58 transport-belt 97,235
+e loop/l/59 transport-belt 97,234
+e loop/l/60 transport-belt 97,233
+e loop/l/61 transport-belt 97,232
+e loop/l/62 transport-belt 97,231
+e loop/l/63 transport-belt 97,230
+e loop/l/64 transport-belt 97,229
+e loop/l/65 transport-belt 97,228
+e loop/l/66 transport-belt 97,227
+e loop/l/67 transport-belt 97,226
+e loop/l/68 transport-belt 97,225
+e loop/l/69 transport-belt 97,224
+e loop/l/70 transport-belt 97,223
+e loop/l/71 transport-belt 97,222
+e loop/l/72 transport-belt 97,221
+e loop/l/73 transport-belt 97,220
+e loop/l/74 transport-belt 97,219
+e loop/l/75 transport-belt 97,218
+e loop/l/76 transport-belt 97,217
+e loop/l/77 transport-belt 97,216
+e loop/l/78 transport-belt 97,215
+e loop/l/79 transport-belt 97,214
+e loop/l/80 transport-belt 97,213
+e loop/l/81 transport-belt 97,212
+e loop/l/82 transport-belt 97,211
+e loop/l/83 transport-belt 97,210
+e loop/l/84 transport-belt 97,209
+e loop/l/85 transport-belt 97,208
+e loop/l/86 transport-belt 97,207
+e loop/l/87 transport-belt 97,206
+e loop/l/88 transport-belt 97,205
+e loop/l/89 transport-belt 97,204
+e loop/l/90 transport-belt 97,203
+e loop/l/91 transport-belt 97,202
+e loop/l/92 transport-belt 97,201
+e loop/l/93 transport-belt 97,200
+e loop/l/94 transport-belt 97,199
+e loop/l/95 transport-belt 97,198
+e loop/l/96 transport-belt 97,197
+e loop/l/97 transport-belt 97,196
+e loop/l/98 transport-belt 97,195
+e loop/l/99 transport-belt 97,194
+e loop/l/100 transport-belt 97,193
+e loop/l/101 transport-belt 97,192
+e loop/l/102 transport-belt 97,191
+e loop/l/103 transport-belt 97,190
+e loop/l/104 transport-belt 97,189
+e loop/l/105 transport-belt 97,188
+e loop/l/106 transport-belt 97,187
+e loop/l/107 transport-belt 97,186
+e loop/l/108 transport-belt 97,185
+e loop/l/109 transport-belt 97,184
+e loop/l/110 transport-belt 97,183
+e loop/l/111 transport-belt 97,182
+e loop/l/112 transport-belt 97,181
+e loop/l/113 transport-belt 97,180
+e loop/l/114 transport-belt 97,179
+e loop/l/115 transport-belt 97,178
+e loop/l/116 transport-belt 97,177
+e loop/l/117 transport-belt 97,176
+e loop/l/118 transport-belt 97,175 W
+e loop/l/119 transport-belt 96,175 W
+e loop/l/120 transport-belt 95,175 W
+e loop/l/121 transport-belt 94,175 W
+e loop/l/122 transport-belt 93,175 W
+e loop/l/123 transport-belt 74,175 S
+e loop/l/124 transport-belt 74,176 E
+e loop/l/125 transport-belt 93,176 E
+e loop/l/126 transport-belt 94,176 E
+e loop/l/127 transport-belt 95,176 E
+e loop/l/128 transport-belt 94,195 S
+e loop/l/129 transport-belt 94,196 S
+e loop/l/130 transport-belt 94,226 S
+e loop/l/131 transport-belt 94,227 S
+e mil/l/h inserter 95,226 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"military-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"military-science-pack","quality":"normal"}]' use_filters=true
 e r1/r/b transport-belt 96,195 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e r2/r/b transport-belt 96,208 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e r3/r/b transport-belt 96,226 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e red/l/h inserter 95,195 W circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"automation-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"automation-science-pack","quality":"normal"}]' use_filters=true
 e row/0/h/1 inserter 91,174 S
 e row/0/h/2 inserter 91,170 S
@@ -338,3 +397,6 @@ e strip/p/4 medium-electric-pole 94,181
 e strip/p/5 medium-electric-pole 94,189
 e strip/p/6 medium-electric-pole 94,197
 e strip/p/7 medium-electric-pole 94,205
+e strip/p/8 medium-electric-pole 94,213
+e strip/p/9 medium-electric-pole 94,221
+e strip/p/10 medium-electric-pole 94,229

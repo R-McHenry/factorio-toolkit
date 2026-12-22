@@ -1,0 +1,9 @@
+fkp 3 ports
+inst south2 module origin 0,0 rot 0 box 41,148,190,283
+inst south2/p literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p94_229
+e +power/p0 medium-electric-pole 95,237 power=0
+e +stands/p94_229 medium-electric-pole 94,229
+e south2/p/1 roboport 91,242

@@ -1,0 +1,10 @@
+# Belts without robots: a gear maker and a belt maker beside the haul. Scaffolding, until the mall.
+import Assembler from "machines.fk"
+module Beltry box (33, 19) (38, 25) {
+  h = Literal<file="ents/beltry.ent"> @(0, 0)
+  g = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(35, 20)
+  b = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(35, 24)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: transport-belt}, comparator: "<", constant: 400}
+}
+beltry = Beltry @(0, 0)

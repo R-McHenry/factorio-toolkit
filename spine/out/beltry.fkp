@@ -1,0 +1,27 @@
+fkp 3 beltry
+inst beltry module origin 0,0 rot 0 box 33,19,38,25
+inst beltry/b module origin 35,24 rot 0 box -1,-1,1,1
+inst beltry/b/m literal origin 35,24 rot 0
+inst beltry/g module origin 35,20 rot 0 box -1,-1,1,1
+inst beltry/g/m literal origin 35,20 rot 0
+inst beltry/h literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p28_17
+w 0 copper +power/p1 +stands/p46_32
+w 0 copper +stands/p26_9 +stands/p28_17
+w 0 copper +stands/p26_20 +stands/p28_17
+e +power/p0 medium-electric-pole 34,22 power=0
+e +power/p1 medium-electric-pole 40,26 power=0
+e +stands/p26_9 medium-electric-pole 26,9
+e +stands/p26_20 medium-electric-pole 26,20
+e +stands/p28_17 medium-electric-pole 28,17
+e +stands/p46_32 medium-electric-pole 46,32
+e beltry/b/m/m assembling-machine-1 35,24 recipe=transport-belt
+e beltry/g/m/m assembling-machine-1 35,20 recipe=iron-gear-wheel
+e beltry/h/1 inserter 33,20 W
+e beltry/h/2 inserter 33,24 W
+e beltry/h/3 inserter 35,22
+e beltry/h/5 storage-chest 38,24
+e beltry/h/out inserter 37,24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'

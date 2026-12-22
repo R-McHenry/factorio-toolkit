@@ -1,0 +1,589 @@
+fkp 3 mall2
+inst am module origin 76,274 rot 2 box 0,-1,0,0
+inst am/c module origin 76,275 rot 2 box 0,0,0,0
+inst am/c/m literal origin 76,275 rot 2
+inst am/l literal origin 76,274 rot 2
+inst br module origin 85,272 rot 1 box 0,-1,0,0
+inst br/b literal origin 86,272 rot 1
+inst br/l literal origin 85,272 rot 1
+inst co module origin 82,274 rot 2 box 0,-1,0,0
+inst co/c module origin 82,275 rot 2 box 0,0,0,0
+inst co/c/m literal origin 82,275 rot 2
+inst co/l literal origin 82,274 rot 2
+inst cu module origin 85,273 rot 1 box 0,-1,0,0
+inst cu/b literal origin 86,273 rot 1
+inst cu/l literal origin 85,273 rot 1
+inst ee module origin 80,274 rot 2 box 0,-1,0,0
+inst ee/c module origin 80,275 rot 2 box 0,0,0,0
+inst ee/c/m literal origin 80,275 rot 2
+inst ee/l literal origin 80,274 rot 2
+inst fe module origin 85,268 rot 1 box 0,-1,0,0
+inst fe/b literal origin 86,268 rot 1
+inst fe/l literal origin 85,268 rot 1
+inst gc module origin 85,267 rot 1 box 0,-1,0,0
+inst gc/b literal origin 86,267 rot 1
+inst gc/l literal origin 85,267 rot 1
+inst i1 module origin 49,270 rot 0 box -1,-2,1,2
+inst i1/a module origin 49,270 rot 0 box -1,-1,1,1
+inst i1/a/m literal origin 49,270 rot 0
+inst i1/l literal origin 49,270 rot 0
+inst i2 module origin 52,270 rot 0 box -1,-2,1,2
+inst i2/a module origin 52,270 rot 0 box -1,-1,1,1
+inst i2/a/m literal origin 52,270 rot 0
+inst i2/l literal origin 52,270 rot 0
+inst i3 module origin 55,270 rot 0 box -1,-2,1,2
+inst i3/a module origin 55,270 rot 0 box -1,-1,1,1
+inst i3/a/m literal origin 55,270 rot 0
+inst i3/l literal origin 55,270 rot 0
+inst i4 module origin 58,270 rot 0 box -1,-2,1,2
+inst i4/a module origin 58,270 rot 0 box -1,-1,1,1
+inst i4/a/m literal origin 58,270 rot 0
+inst i4/l literal origin 58,270 rot 0
+inst i5 module origin 61,270 rot 0 box -1,-2,1,2
+inst i5/a module origin 61,270 rot 0 box -1,-1,1,1
+inst i5/a/m literal origin 61,270 rot 0
+inst i5/l literal origin 61,270 rot 0
+inst ld module origin 78,274 rot 2 box 0,-1,0,0
+inst ld/c module origin 78,275 rot 2 box 0,0,0,0
+inst ld/c/m literal origin 78,275 rot 2
+inst ld/l literal origin 78,274 rot 2
+inst loop module origin 0,0 rot 0 box 45,260,85,280
+inst loop/l literal origin 0,0 rot 0
+inst n1 module origin 48,267 rot 0 box -1,-5,1,-1
+inst n1/a module origin 48,264 rot 0 box -1,-1,1,1
+inst n1/a/m literal origin 48,264 rot 0
+inst n1/l literal origin 48,267 rot 0
+inst n2 module origin 51,267 rot 0 box -1,-5,1,-1
+inst n2/a module origin 51,264 rot 0 box -1,-1,1,1
+inst n2/a/m literal origin 51,264 rot 0
+inst n2/l literal origin 51,267 rot 0
+inst n3 module origin 54,267 rot 0 box -1,-5,1,-1
+inst n3/a module origin 54,264 rot 0 box -1,-1,1,1
+inst n3/a/m literal origin 54,264 rot 0
+inst n3/l literal origin 54,267 rot 0
+inst n4 module origin 57,267 rot 0 box -1,-5,1,-1
+inst n4/a module origin 57,264 rot 0 box -1,-1,1,1
+inst n4/a/m literal origin 57,264 rot 0
+inst n4/l literal origin 57,267 rot 0
+inst n5 module origin 60,267 rot 0 box -1,-5,1,-1
+inst n5/a module origin 60,264 rot 0 box -1,-1,1,1
+inst n5/a/m literal origin 60,264 rot 0
+inst n5/l literal origin 60,267 rot 0
+inst n6 module origin 63,267 rot 0 box -1,-5,1,-1
+inst n6/a module origin 63,264 rot 0 box -1,-1,1,1
+inst n6/a/m literal origin 63,264 rot 0
+inst n6/l literal origin 63,267 rot 0
+inst n7 module origin 66,267 rot 0 box -1,-5,1,-1
+inst n7/a module origin 66,264 rot 0 box -1,-1,1,1
+inst n7/a/m literal origin 66,264 rot 0
+inst n7/l literal origin 66,267 rot 0
+inst n8 module origin 69,267 rot 0 box -1,-5,1,-1
+inst n8/a module origin 69,264 rot 0 box -1,-1,1,1
+inst n8/a/m literal origin 69,264 rot 0
+inst n8/l literal origin 69,267 rot 0
+inst n9 module origin 72,267 rot 0 box -1,-5,1,-1
+inst n9/a module origin 72,264 rot 0 box -1,-1,1,1
+inst n9/a/m literal origin 72,264 rot 0
+inst n9/l literal origin 72,267 rot 0
+inst n10 module origin 75,267 rot 0 box -1,-5,1,-1
+inst n10/a module origin 75,264 rot 0 box -1,-1,1,1
+inst n10/a/m literal origin 75,264 rot 0
+inst n10/l literal origin 75,267 rot 0
+inst n11 module origin 78,267 rot 0 box -1,-5,1,-1
+inst n11/a module origin 78,264 rot 0 box -1,-1,1,1
+inst n11/a/m literal origin 78,264 rot 0
+inst n11/l literal origin 78,267 rot 0
+inst n12 module origin 81,267 rot 0 box -1,-5,1,-1
+inst n12/a module origin 81,264 rot 0 box -1,-1,1,1
+inst n12/a/m literal origin 81,264 rot 0
+inst n12/l literal origin 81,267 rot 0
+inst outn module origin 85,261 rot 0 box 0,0,1,0
+inst outn/c module origin 86,261 rot 0 box 0,0,0,0
+inst outn/c/m literal origin 86,261 rot 0
+inst outn/h literal origin 85,261 rot 3
+inst outs module origin 85,279 rot 0 box 0,0,1,0
+inst outs/c module origin 86,279 rot 0 box 0,0,0,0
+inst outs/c/m literal origin 86,279 rot 0
+inst outs/h literal origin 85,279 rot 3
+inst port_ module origin 73,270 rot 0 box -2,-2,1,1
+inst port_/p literal origin 73,270 rot 0
+inst pu module origin 85,271 rot 1 box 0,-1,0,0
+inst pu/b literal origin 86,271 rot 1
+inst pu/l literal origin 85,271 rot 1
+inst rc module origin 85,270 rot 1 box 0,-1,0,0
+inst rc/b literal origin 86,270 rot 1
+inst rc/l literal origin 85,270 rot 1
+inst read module origin 84,269 rot 0 box 0,0,0,0
+inst read/r literal origin 84,269 rot 0
+inst s1 module origin 48,273 rot 2 box -1,-5,1,-1
+inst s1/a module origin 48,276 rot 2 box -1,-1,1,1
+inst s1/a/m literal origin 48,276 rot 2
+inst s1/l literal origin 48,273 rot 2
+inst s2 module origin 51,273 rot 2 box -1,-5,1,-1
+inst s2/a module origin 51,276 rot 2 box -1,-1,1,1
+inst s2/a/m literal origin 51,276 rot 2
+inst s2/l literal origin 51,273 rot 2
+inst s3 module origin 54,273 rot 2 box -1,-5,1,-1
+inst s3/a module origin 54,276 rot 2 box -1,-1,1,1
+inst s3/a/m literal origin 54,276 rot 2
+inst s3/l literal origin 54,273 rot 2
+inst s4 module origin 57,273 rot 2 box -1,-5,1,-1
+inst s4/a module origin 57,276 rot 2 box -1,-1,1,1
+inst s4/a/m literal origin 57,276 rot 2
+inst s4/l literal origin 57,273 rot 2
+inst s5 module origin 60,273 rot 2 box -1,-5,1,-1
+inst s5/a module origin 60,276 rot 2 box -1,-1,1,1
+inst s5/a/m literal origin 60,276 rot 2
+inst s5/l literal origin 60,273 rot 2
+inst s6 module origin 63,273 rot 2 box -1,-5,1,-1
+inst s6/a module origin 63,276 rot 2 box -1,-1,1,1
+inst s6/a/m literal origin 63,276 rot 2
+inst s6/l literal origin 63,273 rot 2
+inst s7 module origin 66,273 rot 2 box -1,-5,1,-1
+inst s7/a module origin 66,276 rot 2 box -1,-1,1,1
+inst s7/a/m literal origin 66,276 rot 2
+inst s7/l literal origin 66,273 rot 2
+inst s8 module origin 69,273 rot 2 box -1,-5,1,-1
+inst s8/a module origin 69,276 rot 2 box -1,-1,1,1
+inst s8/a/m literal origin 69,276 rot 2
+inst s8/l literal origin 69,273 rot 2
+inst st module origin 85,269 rot 1 box 0,-1,0,0
+inst st/b literal origin 86,269 rot 1
+inst st/l literal origin 85,269 rot 1
+net br
+net cu
+net fe
+net gc
+net pu
+net rc
+net st
+cover power
+cover stands
+w 0 copper +power/p0 +power/p12
+w 0 copper +power/p0 +power/p13
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p1 +power/p16
+w 0 copper +power/p2 +power/p13
+w 0 copper +power/p2 +power/p19
+w 0 copper +power/p3 +power/p17
+w 0 copper +power/p3 +power/p21
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p4 +power/p12
+w 0 copper +power/p4 =counts/p1
+w 0 copper +power/p5 +power/p9
+w 0 copper +power/p5 +power/p14
+w 0 copper +power/p6 +power/p14
+w 0 copper +power/p6 +power/p17
+w 0 copper +power/p6 +power/p20
+w 0 copper +power/p8 +power/p18
+w 0 copper +power/p11 +power/p19
+w 0 copper +power/p12 +power/p18
+w 0 copper +power/p14 =counts/p1
+w 0 copper +power/p15 +power/p21
+w 0 copper +power/p16 +power/p22
+w 0 copper +power/p18 =counts/p1
+w 0 copper +power/p22 +stands/p44_255
+w 0 copper +stands/p44_255 +stands/p46_255
+w counts red =counts/p1 am/l/h
+w counts red =counts/p1 i5/l/out
+w counts red am/l/h ld/l/h
+w counts red br/l/h cu/l/h
+w counts red br/l/h pu/l/h
+w counts red co/l/h cu/l/h
+w counts red co/l/h ee/l/h
+w counts red ee/l/h ld/l/h
+w counts red fe/l/h gc/l/h
+w counts red fe/l/h st/l/h
+w counts red i1/l/out i2/l/out
+w counts red i2/l/out i3/l/out
+w counts red i3/l/out i4/l/out
+w counts red i4/l/out i5/l/out
+w counts red pu/l/h rc/l/h
+w counts red rc/l/h st/l/h
+w counts red read/r/b st/l/h
+e +power/p0 medium-electric-pole 58,268 power=0
+e +power/p1 medium-electric-pole 51,266 power=0
+e +power/p2 medium-electric-pole 50,272 power=0
+e +power/p3 medium-electric-pole 82,268 power=0
+e +power/p4 medium-electric-pole 65,268 power=0
+e +power/p5 medium-electric-pole 72,266 power=0
+e +power/p6 medium-electric-pole 79,271 power=0
+e +power/p7 medium-electric-pole 63,260 power=0
+e +power/p8 medium-electric-pole 63,280 power=0
+e +power/p9 medium-electric-pole 72,260 power=0
+e +power/p10 medium-electric-pole 54,260 power=0
+e +power/p11 medium-electric-pole 54,280 power=0
+e +power/p12 medium-electric-pole 63,271 power=0
+e +power/p13 medium-electric-pole 57,272 power=0
+e +power/p14 medium-electric-pole 75,269 power=0
+e +power/p15 medium-electric-pole 79,262 power=0
+e +power/p16 medium-electric-pole 46,265 power=0
+e +power/p17 medium-electric-pole 82,270 power=0
+e +power/p18 medium-electric-pole 67,278 power=0
+e +power/p19 medium-electric-pole 50,278 power=0
+e +power/p20 medium-electric-pole 82,276 power=0
+e +power/p21 medium-electric-pole 82,262 power=0
+e +power/p22 medium-electric-pole 45,260 power=0
+e +stands/p44_255 medium-electric-pole 44,255
+e +stands/p46_255 medium-electric-pole 46,255
+e =counts/p1 medium-electric-pole 70,272
+e am/c/m/m requester-chest 76,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"assembling-machine-2","quality":"normal"}],"index":1}]}'
+e am/l/h fast-inserter 76,274 S circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"assembling-machine-2","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"assembling-machine-2","quality":"normal"}]' use_filters=true
+e br/b/b transport-belt 86,272 W
+e br/l/h fast-inserter 85,272 E circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
+e co/c/m/m requester-chest 82,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
+e co/l/h fast-inserter 82,274 S circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"concrete","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"concrete","quality":"normal"}]' use_filters=true
+e cu/b/b transport-belt 86,273 W
+e cu/l/h fast-inserter 85,273 E circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e ee/c/m/m requester-chest 80,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"electric-engine-unit","quality":"normal"}],"index":1}]}'
+e ee/l/h fast-inserter 80,274 S circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"electric-engine-unit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electric-engine-unit","quality":"normal"}]' use_filters=true
+e fe/b/b transport-belt 86,268 W
+e fe/l/h fast-inserter 85,268 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e gc/b/b transport-belt 86,267 W
+e gc/l/h fast-inserter 85,267 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e i1/a/m/m assembling-machine-2 49,270 recipe=iron-gear-wheel
+e i1/l/in1 fast-inserter 48,268
+e i1/l/in2 fast-inserter 50,268
+e i1/l/out fast-inserter 49,272 circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' circuit_enabled=true
+e i2/a/m/m assembling-machine-2 52,270 recipe=copper-cable
+e i2/l/in1 fast-inserter 51,268
+e i2/l/in2 fast-inserter 53,268
+e i2/l/out fast-inserter 52,272 circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-cable","type":"item"}}' circuit_enabled=true
+e i3/a/m/m assembling-machine-2 55,270 recipe=pipe
+e i3/l/in1 fast-inserter 54,268
+e i3/l/in2 fast-inserter 56,268
+e i3/l/out fast-inserter 55,272 circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"pipe","type":"item"}}' circuit_enabled=true
+e i4/a/m/m assembling-machine-2 58,270 recipe=speed-module
+e i4/l/in1 fast-inserter 57,268
+e i4/l/in2 fast-inserter 59,268
+e i4/l/out fast-inserter 58,272 circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"speed-module","type":"item"}}' circuit_enabled=true
+e i5/a/m/m assembling-machine-2 61,270 recipe=space-platform-foundation
+e i5/l/in1 fast-inserter 60,268
+e i5/l/in2 fast-inserter 62,268
+e i5/l/out fast-inserter 61,272 circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"space-platform-foundation","type":"item"}}' circuit_enabled=true
+e ld/c/m/m requester-chest 78,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+e ld/l/h fast-inserter 78,274 S circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"low-density-structure","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' use_filters=true
+e loop/l/1 transport-belt 46,267 E
+e loop/l/2 transport-belt 47,267 E
+e loop/l/3 transport-belt 48,267 E
+e loop/l/4 transport-belt 49,267 E
+e loop/l/5 transport-belt 50,267 E
+e loop/l/6 transport-belt 51,267 E
+e loop/l/7 transport-belt 52,267 E
+e loop/l/8 transport-belt 53,267 E
+e loop/l/9 transport-belt 54,267 E
+e loop/l/10 transport-belt 55,267 E
+e loop/l/11 transport-belt 56,267 E
+e loop/l/12 transport-belt 57,267 E
+e loop/l/13 transport-belt 58,267 E
+e loop/l/14 transport-belt 59,267 E
+e loop/l/15 transport-belt 60,267 E
+e loop/l/16 transport-belt 61,267 E
+e loop/l/17 transport-belt 62,267 E
+e loop/l/18 transport-belt 63,267 E
+e loop/l/19 transport-belt 64,267 E
+e loop/l/20 transport-belt 65,267 E
+e loop/l/21 transport-belt 66,267 E
+e loop/l/22 transport-belt 67,267 E
+e loop/l/23 transport-belt 68,267 E
+e loop/l/24 transport-belt 69,267 E
+e loop/l/25 transport-belt 70,267 E
+e loop/l/26 transport-belt 71,267 E
+e loop/l/27 transport-belt 72,267 E
+e loop/l/28 transport-belt 73,267 E
+e loop/l/29 transport-belt 74,267 E
+e loop/l/30 transport-belt 75,267 E
+e loop/l/31 transport-belt 76,267 E
+e loop/l/32 transport-belt 77,267 E
+e loop/l/33 transport-belt 78,267 E
+e loop/l/34 transport-belt 79,267 E
+e loop/l/35 transport-belt 80,267 E
+e loop/l/36 transport-belt 81,267 E
+e loop/l/37 transport-belt 82,267 E
+e loop/l/38 transport-belt 83,267 E
+e loop/l/39 transport-belt 84,267 S
+e loop/l/40 transport-belt 84,268 S
+e loop/l/41 transport-belt 84,270 S
+e loop/l/42 transport-belt 84,271 S
+e loop/l/43 transport-belt 84,272 S
+e loop/l/44 transport-belt 84,273 W
+e loop/l/45 transport-belt 83,273 W
+e loop/l/46 transport-belt 82,273 W
+e loop/l/47 transport-belt 81,273 W
+e loop/l/48 transport-belt 80,273 W
+e loop/l/49 transport-belt 79,273 W
+e loop/l/50 transport-belt 78,273 W
+e loop/l/51 transport-belt 77,273 W
+e loop/l/52 transport-belt 76,273 W
+e loop/l/53 transport-belt 75,273 W
+e loop/l/54 transport-belt 74,273 W
+e loop/l/55 transport-belt 73,273 W
+e loop/l/56 transport-belt 72,273 W
+e loop/l/57 transport-belt 71,273 W
+e loop/l/58 transport-belt 70,273 W
+e loop/l/59 transport-belt 69,273 W
+e loop/l/60 transport-belt 68,273 W
+e loop/l/61 transport-belt 67,273 W
+e loop/l/62 transport-belt 66,273 W
+e loop/l/63 transport-belt 65,273 W
+e loop/l/64 transport-belt 64,273 W
+e loop/l/65 transport-belt 63,273 W
+e loop/l/66 transport-belt 62,273 W
+e loop/l/67 transport-belt 61,273 W
+e loop/l/68 transport-belt 60,273 W
+e loop/l/69 transport-belt 59,273 W
+e loop/l/70 transport-belt 58,273 W
+e loop/l/71 transport-belt 57,273 W
+e loop/l/72 transport-belt 56,273 W
+e loop/l/73 transport-belt 55,273 W
+e loop/l/74 transport-belt 54,273 W
+e loop/l/75 transport-belt 53,273 W
+e loop/l/76 transport-belt 52,273 W
+e loop/l/77 transport-belt 51,273 W
+e loop/l/78 transport-belt 50,273 W
+e loop/l/79 transport-belt 49,273 W
+e loop/l/80 transport-belt 48,273 W
+e loop/l/81 transport-belt 47,273 W
+e loop/l/82 transport-belt 46,273
+e loop/l/83 transport-belt 46,272
+e loop/l/84 transport-belt 46,271
+e loop/l/85 transport-belt 46,270
+e loop/l/86 transport-belt 46,269
+e loop/l/87 transport-belt 46,268
+e loop/l/88 transport-belt 47,261 E
+e loop/l/89 transport-belt 48,261 E
+e loop/l/90 transport-belt 49,261 E
+e loop/l/91 transport-belt 50,261 E
+e loop/l/92 transport-belt 51,261 E
+e loop/l/93 transport-belt 52,261 E
+e loop/l/94 transport-belt 53,261 E
+e loop/l/95 transport-belt 54,261 E
+e loop/l/96 transport-belt 55,261 E
+e loop/l/97 transport-belt 56,261 E
+e loop/l/98 transport-belt 57,261 E
+e loop/l/99 transport-belt 58,261 E
+e loop/l/100 transport-belt 59,261 E
+e loop/l/101 transport-belt 60,261 E
+e loop/l/102 transport-belt 61,261 E
+e loop/l/103 transport-belt 62,261 E
+e loop/l/104 transport-belt 63,261 E
+e loop/l/105 transport-belt 64,261 E
+e loop/l/106 transport-belt 65,261 E
+e loop/l/107 transport-belt 66,261 E
+e loop/l/108 transport-belt 67,261 E
+e loop/l/109 transport-belt 68,261 E
+e loop/l/110 transport-belt 69,261 E
+e loop/l/111 transport-belt 70,261 E
+e loop/l/112 transport-belt 71,261 E
+e loop/l/113 transport-belt 72,261 E
+e loop/l/114 transport-belt 73,261 E
+e loop/l/115 transport-belt 74,261 E
+e loop/l/116 transport-belt 75,261 E
+e loop/l/117 transport-belt 76,261 E
+e loop/l/118 transport-belt 77,261 E
+e loop/l/119 transport-belt 78,261 E
+e loop/l/120 transport-belt 79,261 E
+e loop/l/121 transport-belt 80,261 E
+e loop/l/122 transport-belt 81,261 E
+e loop/l/123 transport-belt 82,261 E
+e loop/l/124 transport-belt 83,261 E
+e loop/l/125 transport-belt 84,261 E
+e loop/l/126 transport-belt 47,279 E
+e loop/l/127 transport-belt 48,279 E
+e loop/l/128 transport-belt 49,279 E
+e loop/l/129 transport-belt 50,279 E
+e loop/l/130 transport-belt 51,279 E
+e loop/l/131 transport-belt 52,279 E
+e loop/l/132 transport-belt 53,279 E
+e loop/l/133 transport-belt 54,279 E
+e loop/l/134 transport-belt 55,279 E
+e loop/l/135 transport-belt 56,279 E
+e loop/l/136 transport-belt 57,279 E
+e loop/l/137 transport-belt 58,279 E
+e loop/l/138 transport-belt 59,279 E
+e loop/l/139 transport-belt 60,279 E
+e loop/l/140 transport-belt 61,279 E
+e loop/l/141 transport-belt 62,279 E
+e loop/l/142 transport-belt 63,279 E
+e loop/l/143 transport-belt 64,279 E
+e loop/l/144 transport-belt 65,279 E
+e loop/l/145 transport-belt 66,279 E
+e loop/l/146 transport-belt 67,279 E
+e loop/l/147 transport-belt 68,279 E
+e loop/l/148 transport-belt 69,279 E
+e loop/l/149 transport-belt 70,279 E
+e loop/l/150 transport-belt 71,279 E
+e loop/l/151 transport-belt 72,279 E
+e loop/l/152 transport-belt 73,279 E
+e loop/l/153 transport-belt 74,279 E
+e loop/l/154 transport-belt 75,279 E
+e loop/l/155 transport-belt 76,279 E
+e loop/l/156 transport-belt 77,279 E
+e loop/l/157 transport-belt 78,279 E
+e loop/l/158 transport-belt 79,279 E
+e loop/l/159 transport-belt 80,279 E
+e loop/l/160 transport-belt 81,279 E
+e loop/l/161 transport-belt 82,279 E
+e loop/l/162 transport-belt 83,279 E
+e loop/l/163 transport-belt 84,279 E
+e n1/a/m/m assembling-machine-2 48,264 recipe=roboport
+e n1/l/in1 fast-inserter 47,266 S
+e n1/l/in2 fast-inserter 49,266 S
+e n1/l/out fast-inserter 48,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"roboport","type":"item"}}'
+e n2/a/m/m assembling-machine-2 51,264 recipe=substation
+e n2/l/in1 fast-inserter 50,266 S
+e n2/l/in2 fast-inserter 52,266 S
+e n2/l/out fast-inserter 51,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"substation","type":"item"}}'
+e n3/a/m/m assembling-machine-2 54,264 recipe=electric-furnace
+e n3/l/in1 fast-inserter 53,266 S
+e n3/l/in2 fast-inserter 55,266 S
+e n3/l/out fast-inserter 54,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"electric-furnace","type":"item"}}'
+e n4/a/m/m assembling-machine-2 57,264 recipe=speed-module
+e n4/l/in1 fast-inserter 56,266 S
+e n4/l/in2 fast-inserter 58,266 S
+e n4/l/out fast-inserter 57,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"speed-module","type":"item"}}'
+e n5/a/m/m assembling-machine-2 60,264 recipe=productivity-module
+e n5/l/in1 fast-inserter 59,266 S
+e n5/l/in2 fast-inserter 61,266 S
+e n5/l/out fast-inserter 60,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"productivity-module","type":"item"}}'
+e n6/a/m/m assembling-machine-2 63,264 recipe=beacon
+e n6/l/in1 fast-inserter 62,266 S
+e n6/l/in2 fast-inserter 64,266 S
+e n6/l/out fast-inserter 63,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"beacon","type":"item"}}'
+e n7/a/m/m assembling-machine-2 66,264 recipe=assembling-machine-3
+e n7/l/in1 fast-inserter 65,266 S
+e n7/l/in2 fast-inserter 67,266 S
+e n7/l/out fast-inserter 66,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"assembling-machine-3","type":"item"}}'
+e n8/a/m/m assembling-machine-2 69,264 recipe=heat-exchanger
+e n8/l/in1 fast-inserter 68,266 S
+e n8/l/in2 fast-inserter 70,266 S
+e n8/l/out fast-inserter 69,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+e n9/a/m/m assembling-machine-2 72,264 recipe=steam-turbine
+e n9/l/in1 fast-inserter 71,266 S
+e n9/l/in2 fast-inserter 73,266 S
+e n9/l/out fast-inserter 72,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"steam-turbine","type":"item"}}'
+e n10/a/m/m assembling-machine-2 75,264 recipe=heat-pipe
+e n10/l/in1 fast-inserter 74,266 S
+e n10/l/in2 fast-inserter 76,266 S
+e n10/l/out fast-inserter 75,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"heat-pipe","type":"item"}}'
+e n11/a/m/m assembling-machine-2 78,264 recipe=nuclear-reactor
+e n11/l/in1 fast-inserter 77,266 S
+e n11/l/in2 fast-inserter 79,266 S
+e n11/l/out fast-inserter 78,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"nuclear-reactor","type":"item"}}'
+e n12/a/m/m assembling-machine-2 81,264 recipe=centrifuge
+e n12/l/in1 fast-inserter 80,266 S
+e n12/l/in2 fast-inserter 82,266 S
+e n12/l/out fast-inserter 81,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"centrifuge","type":"item"}}'
+e outn/c/m/m passive-provider-chest 86,261
+e outn/h/h fast-inserter 85,261 W
+e outs/c/m/m passive-provider-chest 86,279
+e outs/h/h fast-inserter 85,279 W
+e port_/p/m roboport 73,270
+e pu/b/b transport-belt 86,271 W
+e pu/l/h fast-inserter 85,271 E circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"processing-unit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' use_filters=true
+e rc/b/b transport-belt 86,270 W
+e rc/l/h fast-inserter 85,270 E circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e read/r/b transport-belt 84,269 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e s1/a/m/m assembling-machine-2 48,276 S recipe=rocket-silo
+e s1/l/in1 fast-inserter 49,274
+e s1/l/in2 fast-inserter 47,274
+e s1/l/out fast-inserter 48,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"rocket-silo","type":"item"}}'
+e s2/a/m/m assembling-machine-2 51,276 S recipe=cargo-landing-pad
+e s2/l/in1 fast-inserter 52,274
+e s2/l/in2 fast-inserter 50,274
+e s2/l/out fast-inserter 51,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+e s3/a/m/m assembling-machine-2 54,276 S recipe=space-platform-foundation
+e s3/l/in1 fast-inserter 55,274
+e s3/l/in2 fast-inserter 53,274
+e s3/l/out fast-inserter 54,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e s4/a/m/m assembling-machine-2 57,276 S recipe=space-platform-starter-pack
+e s4/l/in1 fast-inserter 58,274
+e s4/l/in2 fast-inserter 56,274
+e s4/l/out fast-inserter 57,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+e s5/a/m/m assembling-machine-2 60,276 S recipe=thruster
+e s5/l/in1 fast-inserter 61,274
+e s5/l/in2 fast-inserter 59,274
+e s5/l/out fast-inserter 60,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"thruster","type":"item"}}'
+e s6/a/m/m assembling-machine-2 63,276 S recipe=asteroid-collector
+e s6/l/in1 fast-inserter 64,274
+e s6/l/in2 fast-inserter 62,274
+e s6/l/out fast-inserter 63,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+e s7/a/m/m assembling-machine-2 66,276 S recipe=crusher
+e s7/l/in1 fast-inserter 67,274
+e s7/l/in2 fast-inserter 65,274
+e s7/l/out fast-inserter 66,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"crusher","type":"item"}}'
+e s8/a/m/m assembling-machine-2 69,276 S recipe=cargo-bay
+e s8/l/in1 fast-inserter 70,274
+e s8/l/in2 fast-inserter 68,274
+e s8/l/out fast-inserter 69,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
+e st/b/b transport-belt 86,269 W
+e st/l/h fast-inserter 85,269 E circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e ~br/b0 transport-belt 93,271 W net=br
+e ~br/b1 transport-belt 92,271 W net=br
+e ~br/b2 transport-belt 91,271 S net=br
+e ~br/b3 transport-belt 91,272 W net=br
+e ~br/b4 transport-belt 90,272 W net=br
+e ~br/b5 transport-belt 89,272 W net=br
+e ~br/b6 transport-belt 88,272 W net=br
+e ~br/b7 transport-belt 87,272 W net=br
+e ~cu/b0 transport-belt 93,273 W net=cu
+e ~cu/b1 transport-belt 92,273 W net=cu
+e ~cu/b2 transport-belt 91,273 W net=cu
+e ~cu/b3 transport-belt 90,273 W net=cu
+e ~cu/b4 transport-belt 89,273 W net=cu
+e ~cu/b5 transport-belt 88,273 W net=cu
+e ~cu/b6 transport-belt 87,273 W net=cu
+e ~fe/b0 transport-belt 93,264 net=fe
+e ~fe/b1 transport-belt 93,263 W net=fe
+e ~fe/b2 transport-belt 92,263 S net=fe
+e ~fe/b3 transport-belt 92,268 W net=fe
+e ~fe/u0 underground-belt 92,264 S net=fe ug=in
+e ~fe/u1 underground-belt 92,267 S net=fe ug=out
+e ~fe/u2 underground-belt 91,268 W net=fe ug=in
+e ~fe/u3 underground-belt 87,268 W net=fe ug=out
+e ~gc/b0 transport-belt 93,262 W net=gc
+e ~gc/b1 transport-belt 92,262 W net=gc
+e ~gc/b2 transport-belt 91,262 W net=gc
+e ~gc/b3 transport-belt 90,262 W net=gc
+e ~gc/b4 transport-belt 89,262 W net=gc
+e ~gc/b5 transport-belt 88,262 W net=gc
+e ~gc/b6 transport-belt 87,262 S net=gc
+e ~gc/b7 transport-belt 87,263 S net=gc
+e ~gc/b8 transport-belt 87,264 S net=gc
+e ~gc/b9 transport-belt 87,265 S net=gc
+e ~gc/b10 transport-belt 87,266 S net=gc
+e ~gc/b11 transport-belt 87,267 W net=gc
+e ~pu/b0 transport-belt 93,267 S net=pu
+e ~pu/b1 transport-belt 93,268 S net=pu
+e ~pu/b2 transport-belt 93,269 S net=pu
+e ~pu/b3 transport-belt 93,270 W net=pu
+e ~pu/b4 transport-belt 92,270 W net=pu
+e ~pu/b5 transport-belt 91,270 W net=pu
+e ~pu/b6 transport-belt 90,270 S net=pu
+e ~pu/b7 transport-belt 90,271 W net=pu
+e ~pu/b8 transport-belt 89,271 W net=pu
+e ~pu/b9 transport-belt 88,271 W net=pu
+e ~pu/b10 transport-belt 87,271 W net=pu
+e ~rc/b0 transport-belt 93,266 W net=rc
+e ~rc/b1 transport-belt 92,266 W net=rc
+e ~rc/b2 transport-belt 91,266 W net=rc
+e ~rc/b3 transport-belt 90,266 W net=rc
+e ~rc/b4 transport-belt 89,266 W net=rc
+e ~rc/b5 transport-belt 88,266 S net=rc
+e ~rc/b6 transport-belt 88,267 S net=rc
+e ~rc/b7 transport-belt 88,268 S net=rc
+e ~rc/b8 transport-belt 88,269 S net=rc
+e ~rc/b9 transport-belt 88,270 W net=rc
+e ~rc/b10 transport-belt 87,270 W net=rc
+e ~st/b0 transport-belt 93,265 W net=st
+e ~st/b1 transport-belt 92,265 W net=st
+e ~st/b2 transport-belt 91,265 net=st
+e ~st/b3 transport-belt 91,264 W net=st
+e ~st/b4 transport-belt 90,264 S net=st
+e ~st/b5 transport-belt 90,269 W net=st
+e ~st/u0 underground-belt 90,265 S net=st ug=in
+e ~st/u1 underground-belt 90,268 S net=st ug=out
+e ~st/u2 underground-belt 89,269 W net=st ug=in
+e ~st/u3 underground-belt 87,269 W net=st ug=out

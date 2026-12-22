@@ -1,0 +1,23 @@
+# Low density structure and utility science (east slot 260-283). The structures go on to the pack makers and
+# out of the east end to the silo.
+import Twin from "twin.fk"
+param n = 5
+param packs = 3
+param m = assembling-machine-2
+
+lds = Stack<cell=Twin, recipe=low-density-structure, a=steel-plate, b=plastic-bar, c=copper-plate, m=$m, hand=fast-inserter, n=$n, along=na_o> @(157, 264)
+row = Stack<cell=Twin, recipe=utility-science-pack, a=processing-unit, b=flying-robot-frame, c=low-density-structure, m=$m, n=$packs, along=na_o> @(186, 264)
+port pl: in plastic-bar @(141, 262, w) rate=2.5/s
+port st: in steel-plate @(141, 264, w) rate=1/s
+port cu: in copper-plate @(141, 269, w) rate=10/s
+port fr: in flying-robot-frame @(141, 271, w) rate=0.2/s
+port pu: in processing-unit @(141, 274, w) rate=0.4/s
+port packs_: out utility-science-pack @(141, 278, w) rate=0.5/s
+port lds_: out low-density-structure @(214, 262, e) rate=0.5/s
+net pl: pl -> lds[0].nb_i, lds[0].sb_i
+net st: st -> lds[0].na_i, lds[0].sa_i
+net cu: cu -> lds[0].nc_i, lds[0].sc_i
+net l: lds[0].p_o -> row[0].nc_i, row[0].sc_i, lds_
+net fr: fr -> row[0].nb_i, row[0].sb_i
+net pu: pu -> row[0].na_i, row[0].sa_i
+net packs_: row[0].p_o -> packs_

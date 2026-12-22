@@ -1,6 +1,6 @@
 from base import *
-END, READS = 211, [195, 208]                 # the strip's south end; the rows of the counting tiles
-ENDS = [195]                             # rows where a science rib's belt ends beside the strip
+END, READS = 235, [195, 208, 226]                 # the strip's south end; the rows of the counting tiles
+ENDS = [195, 226]                           # rows where a science rib's belt ends beside the strip
 N = 6                                    # lab columns, four labs each
 TOP = 175
 W = 91 - 3 * (N - 1) - 2                 # the loop turns back just past the last column
@@ -17,6 +17,6 @@ with open(os.path.join(HERE, "ents", "labbelts.ent"), "w") as f:
         f.write(f"transport-belt 94,{r} S\ntransport-belt 94,{r + 1} S\n")
 with open(os.path.join(HERE, "ents", "labpoles.ent"), "w") as f:
     f.write("# written by make_labs.py: the pole trunk down the strip\n")
-    for y in (157, 165, 173, 181, 189, 197, 205):
+    for y in range(157, END, 8):
         f.write(f"medium-electric-pole 94,{y}\n")
 d, lay = district("labs", pole=WOOD, box=(45, 157, 98, END), params={"n": N})

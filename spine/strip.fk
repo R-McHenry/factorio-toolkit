@@ -4,3 +4,6 @@ module Poles<n> box (139, 161) (139, 470) {
 }
 s1 = Poles<n=1> @(0, 0)
 s2 = Poles<n=2> @(0, 0)
+s3 = Poles<n=3> @(0, 0)
+s4 = Poles<n=4> @(0, 0)
+s5 = Poles<n=5> @(0, 0)

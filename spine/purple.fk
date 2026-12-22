@@ -1,0 +1,35 @@
+# Production science (west slot 236-259): rails, electric furnaces and productivity modules made at the spine
+# end, the packs in a row beyond them.
+import Assembler from "machines.fk"
+import Twin from "twin.fk"
+param packs = 3
+param m = assembling-machine-2
+
+sk = Assembler<entity=$m, recipe=iron-stick> @(87, 253)
+r1 = Assembler<entity=$m, recipe=rail> @(81, 240)
+r2 = Assembler<entity=$m, recipe=rail> @(81, 248)
+f1 = Assembler<entity=$m, recipe=electric-furnace> @(74, 240)
+f2 = Assembler<entity=$m, recipe=electric-furnace> @(74, 248)
+p1 = Assembler<entity=$m, recipe=productivity-module> @(67, 240)
+p2 = Assembler<entity=$m, recipe=productivity-module> @(67, 248)
+p3 = Assembler<entity=$m, recipe=productivity-module> @(61, 240)
+p4 = Assembler<entity=$m, recipe=productivity-module> @(61, 248)
+row = Stack<cell=Twin, recipe=production-science-pack, a=electric-furnace, b=productivity-module, c=rail, m=$m, hand=fast-inserter, n=$packs, along=na_o> @(48, 254, rot 2)
+port so: in stone @(93, 237, e) rate=2.5/s
+port st: in steel-plate @(93, 239, e) rate=4.2/s
+port br: in stone-brick @(93, 245, e) rate=1.7/s
+port fe: in iron-plate @(93, 249, e) rate=1.3/s
+port rc: in advanced-circuit @(93, 251, e) rate=1.7/s
+port gc: in electronic-circuit @(93, 258, e) rate=0.9/s
+port packs_: out production-science-pack @(93, 254, e) rate=0.5/s
+net so: so -> r1.feed, r2.feed
+net st: st -> r1.feed, r2.feed, f1.feed, f2.feed
+net br: br -> f1.feed, f2.feed
+net fe: fe -> sk.feed
+net sk: sk.take -> r1.feed, r2.feed
+net rc: rc -> f1.feed, f2.feed, p1.feed, p2.feed, p3.feed, p4.feed
+net gc: gc -> p1.feed, p2.feed, p3.feed, p4.feed
+net ra: r1.take, r2.take -> row[0].nc_i, row[0].sc_i
+net fu: f1.take, f2.take -> row[0].na_i, row[0].sa_i
+net pm: p1.take, p2.take, p3.take, p4.take -> row[0].nb_i, row[0].sb_i
+net packs_: row[0].p_o -> packs_

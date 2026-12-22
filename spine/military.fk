@@ -1,0 +1,28 @@
+# Military science (west slot 212-235): one pair of pack makers at the west end, their rounds, grenades and
+# walls made between them and the spine.
+import Assembler from "machines.fk"
+import Twin from "twin.fk"
+param m = assembling-machine-2
+
+mag = Assembler<entity=$m, recipe=firearm-magazine> @(84, 217)
+prc = Assembler<entity=$m, recipe=piercing-rounds-magazine> @(78, 217)
+gr1 = Assembler<entity=$m, recipe=grenade> @(84, 224)
+gr2 = Assembler<entity=$m, recipe=grenade> @(78, 224)
+wal = Assembler<entity=$m, recipe=stone-wall> @(84, 230)
+row = Stack<cell=Twin, recipe=military-science-pack, a=piercing-rounds-magazine, b=grenade, c=stone-wall, m=$m, n=1, along=na_o> @(63, 229, rot 2)
+port coal: in coal @(93, 214, e) rate=2/s
+port st: in steel-plate @(93, 215, e) rate=0.2/s
+port brick: in stone-brick @(93, 223, e) rate=2/s
+port fe: in iron-plate @(93, 217, e) rate=3/s
+port cu: in copper-plate @(93, 218, e) rate=1/s
+port packs: out military-science-pack @(93, 226, e) rate=0.3/s
+net fe: fe -> mag.feed, gr1.feed, gr2.feed
+net coal: coal -> gr1.feed, gr2.feed
+net st: st -> prc.feed
+net cu: cu -> prc.feed
+net brick: brick -> wal.feed
+net mag: mag.take -> prc.feed
+net prc: prc.take -> row[0].na_i, row[0].sa_i
+net gr: gr1.take, gr2.take -> row[0].nb_i, row[0].sb_i
+net wal: wal.take -> row[0].nc_i, row[0].sc_i
+net packs: row[0].p_o -> packs

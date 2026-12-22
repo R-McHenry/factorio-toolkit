@@ -42,6 +42,7 @@ paste out/plant.fkp @0,0 ghosts
   decon 25,-7,29,-6
   decon 24,-5,25,-1
   decon 19,-6,23,-5
+  paste out/beltry.fkp @0,0 ghosts
   paste out/starter.fkp @0,0 ghosts
   ore: paste out/iron1b.fkp @0,0 ghosts
   when built ore
@@ -59,7 +60,7 @@ paste out/plant.fkp @0,0 ghosts
   when built cu1
   gc: paste out/circuits.fkp @0,0 ghosts
   s1: paste out/spine_a1.fkp @0,0 ghosts
-  when built gc and built s1
+  when built gc                         # s1 waits for the mall's roboport
   decon -4,-2,1,0                       # red science's chest goes to the mall
   mall: paste out/mall1.fkp @0,0 ghosts
   when built mall and have stone-furnace >= 64
@@ -106,8 +107,8 @@ paste out/plant.fkp @0,0 ghosts
   half: paste out/plant2.fkp @0,0 ghosts
   when built half
   request @-16,-14 requester-chest uranium-fuel-cell=90
-  decon 104,109,105,114
-  decon 99,109,99,114
+  decon 104,108,105,114
+  decon 99,108,99,114
   decon -5,-2,2,0
   decon -9,8,-4,12
   decon -10,17,-2,26
@@ -133,6 +134,33 @@ paste out/plant.fkp @0,0 ghosts
   paste out/strip2.fkp @0,0 ghosts
   paste out/spine_b3.fkp @0,0 ghosts
   blue: paste out/blue.fkp @0,0 ghosts
+  when built blue
+  # the bank's roboport has nothing left to build: it goes south for the military rib
+  decon 45,26,48,29
+  below: paste out/port3.fkp @0,0 ghosts
+  when built below
+  paste out/spine_a4.fkp @0,0 ghosts
+  guard: paste out/military.fkp @0,0 ghosts
+  when have roboport >= 1               # the mall makes them, a red circuit at a time
+  far: paste out/port4.fkp @0,0 ghosts
+  when built far and research robotics
+  paste out/strip3.fkp @0,0 ghosts
+  paste out/spine_b4.fkp @0,0 ghosts
+  mains: paste out/mains.fkp @0,0 ghosts
+  frames: paste out/robots.fkp @0,0 ghosts
+  when built frames
+  paste out/strip4.fkp @0,0 ghosts
+  paste out/spine_b5.fkp @0,0 ghosts
+  blues: paste out/blues.fkp @0,0 ghosts
+  when built blues
+  paste out/strip5.fkp @0,0 ghosts
+  paste out/spine_a5.fkp @0,0 ghosts
+  paste out/spine_b6.fkp @0,0 ghosts
+  purple: paste out/purple.fkp @0,0 ghosts
+  yellow: paste out/yellow.fkp @0,0 ghosts
+  when built purple and built yellow
+  paste out/spine_a6.fkp @0,0 ghosts
+  heavy: paste out/mall2.fkp @0,0 ghosts
 ]
 [ game --file spider.lua go 38,62       # wood for poles: a stand of trees beside the coal patch
   at 7m
@@ -141,7 +169,9 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua trash wood unrequested=yes
   game --file spider.lua go 38,46
 ]
-on keep repeat 1m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
+on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2
-on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
+on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
+on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
+on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics land-mine processing-unit low-density-structure advanced-material-processing-2 utility-science-pack production-science-pack logistic-robotics worker-robots-speed-1 rocket-fuel rocket-silo
 end 300m

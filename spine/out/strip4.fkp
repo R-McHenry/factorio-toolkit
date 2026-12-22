@@ -1,0 +1,19 @@
+fkp 3 strip
+inst s1/p literal origin 0,0 rot 0
+inst s2/p literal origin 0,0 rot 0
+inst s3/p literal origin 0,0 rot 0
+inst s4 module origin 0,0 rot 0 box 139,161,139,470
+inst s4/p literal origin 0,0 rot 0
+inst s5/p literal origin 0,0 rot 0
+cover stands
+w 0 copper s3/p/3 s4/p/1
+w 0 copper s4/p/1 s4/p/2
+w 0 copper s4/p/2 s4/p/3
+w 0 copper s4/p/3 s4/p/4
+w 0 copper s4/p/4 s5/p/1
+e s3/p/3 small-electric-pole 139,231
+e s4/p/1 small-electric-pole 139,238
+e s4/p/2 small-electric-pole 139,245
+e s4/p/3 small-electric-pole 139,252
+e s4/p/4 small-electric-pole 139,259
+e s5/p/1 small-electric-pole 139,266

@@ -1,6 +1,6 @@
 # Pieces round a sushi loop: one endless belt of many items. Every hand that puts an item on the loop is
 # wired to one tile that counts the whole loop and stops while the loop holds `limit` of its item.
-import Assembler from "machines.fk"
+import Assembler, Requester from "machines.fk"
 
 # The counting tile.
 module Reader<belt = transport-belt> box (0, 0) (0, 0) {
@@ -35,4 +35,38 @@ module Make<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, -
   a = Assembler<entity=$m, recipe=$recipe> @(0, -3)
   set out: connect_to_logistic_network = true
   set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+
+# An Onto with the last tile of its own belt line.
+module OntoLine<item, limit, hand = inserter, belt = transport-belt> box (0, -1) (0, 0) {
+  b = Literal<file="ents/tile.ent", belt=$belt> @(0, -1)
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port feed: in $item @(0, -1, n)
+  port gate: wire h.circuit
+}
+
+# An Onto that robots feed, for what a mall takes a few of.
+module OntoAsk<item, limit, count, hand = inserter> box (0, -1) (0, 0) {
+  c = Requester<item=$item, count=$count> @(0, -1)
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port gate: wire h.circuit
+}
+
+# Off a belt into the network's stock, while the network holds fewer than `limit`: the last tile of a branch,
+# a hand and a chest.
+module Keep<item, limit, hand = inserter> box (0, 0) (0, 2) {
+  b = Literal<file="ents/tile.ent", belt=transport-belt> @(0, 0)
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 1)
+  c = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 2)
+  set h: connect_to_logistic_network = true
+  set h: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port feed: in $item @(0, 0, n)
 }

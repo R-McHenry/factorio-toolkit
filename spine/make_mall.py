@@ -35,5 +35,5 @@ with open(os.path.join(HERE, "ents", "mallbelts2.ent"), "w") as f:
         f.write(f"underground-belt {col},160 N ug=in\nunderground-belt {col},158 N ug=out\n")
         for y in (157, 156, 155):
             f.write(f"$belt {col},{y} N\n")
-d, lay = district("mall", pole=WOOD, box=(45, 140, 93, 163))
-part("mall1", d, lay, [p for p in d.instances if "/" not in p and p not in ("outs", "late", "st", "br", "so") and not re.fullmatch("s[0-9]+", p)])
+d, lay = district("mall", pole=WOOD, box=(44, 140, 93, 163))
+part("mall1", d, lay, [p for p in d.instances if "/" not in p and p not in ("outs", "late", "st", "br", "so", "rc", "i9") and not re.fullmatch("s[0-9]+", p)])

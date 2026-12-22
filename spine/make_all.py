@@ -5,8 +5,9 @@
 """
 import os, subprocess, sys
 
-ORDER = ["plant", "starter", "chain", "iron1", "stone1", "bank", "copper1", "coal1", "fe1", "cu1", "spine", "kiosk", "circuits",
-         "mall", "stoneworks", "steel", "labs", "redgreen", "plant2", "fe2", "fe3", "cu2", "pipes", "oil", "strip", "red", "ports", "blue"]
+ORDER = ["plant", "starter", "chain", "iron1", "stone1", "bank", "beltry", "copper1", "coal1", "fe1", "cu1", "spine", "kiosk", "circuits",
+         "mall", "stoneworks", "steel", "labs", "redgreen", "plant2", "fe2", "fe3", "cu2", "pipes", "oil", "strip", "red", "ports", "blue", "military",
+         "robots", "blues", "mains", "purple", "yellow", "mall2"]
 SCRIPT = dict.fromkeys(("fe1", "fe2", "fe3", "cu1", "cu2"), "columns")      # a script that makes several
 
 if __name__ == "__main__":

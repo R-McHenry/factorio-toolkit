@@ -1,0 +1,26 @@
+# What acid makes (east slot 236-259): blue circuits for the spine, batteries for the robot frames above. Acid
+# comes from the mains at the east end.
+import ChemPlant from "machines.fk"
+import WetTwin from "twin.fk"
+import Port from "mall.fk"
+param n = 4
+param m = assembling-machine-2
+port_ = Port @(171, 250)          # carries the network on to the slot below
+row = Stack<cell=WetTwin, recipe=processing-unit, a=advanced-circuit, c=electronic-circuit, wet=sulfuric-acid, m=$m, n=$n, along=na_o> @(156, 238)
+b1 = ChemPlant<recipe=battery> @(178, 243, rot 2)
+b2 = ChemPlant<recipe=battery> @(184, 243, rot 2)
+b3 = ChemPlant<recipe=battery> @(190, 243, rot 2)
+port fe: in iron-plate @(141, 254, w) rate=0.7/s
+port cu: in copper-plate @(141, 256, w) rate=0.7/s
+port ba: out battery @(186, 236, n) rate=0.5/s
+port gc: in electronic-circuit @(141, 241, w) rate=12/s
+port rc: in advanced-circuit @(141, 243, w) rate=1.2/s
+port acid: in sulfuric-acid @(214, 242, e)
+port pu: out processing-unit @(141, 247, w) rate=0.6/s
+net gc: gc -> row[0].nc_i, row[0].sc_i
+net rc: rc -> row[0].na_i, row[0].sa_i
+net acid: acid -> row[-1].nw_i, row[-1].sw_i, b1.in1, b2.in1, b3.in1
+net pu: row[0].p_o -> pu
+net fe: fe -> b1.feed, b2.feed, b3.feed
+net cu: cu -> b1.feed, b2.feed, b3.feed
+net ba: b1.take, b2.take, b3.take -> ba

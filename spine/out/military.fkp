@@ -1,0 +1,257 @@
+fkp 3 military
+inst gr1 module origin 84,224 rot 0 box -1,-1,1,1
+inst gr1/m literal origin 84,224 rot 0
+inst gr2 module origin 78,224 rot 0 box -1,-1,1,1
+inst gr2/m literal origin 78,224 rot 0
+inst mag module origin 84,217 rot 0 box -1,-1,1,1
+inst mag/m literal origin 84,217 rot 0
+inst prc module origin 78,217 rot 0 box -1,-1,1,1
+inst prc/m literal origin 78,217 rot 0
+inst row stack origin 63,229 rot 2
+inst row/0 module origin 63,229 rot 2 box -1,0,1,14
+inst row/0/l literal origin 63,229 rot 2
+inst row/0/n module origin 63,225 rot 2 box -1,-1,1,1
+inst row/0/n/m literal origin 63,225 rot 2
+inst row/0/s module origin 63,219 rot 2 box -1,-1,1,1
+inst row/0/s/m literal origin 63,219 rot 2
+inst wal module origin 84,230 rot 0 box -1,-1,1,1
+inst wal/m literal origin 84,230 rot 0
+net brick
+net coal
+net cu
+net fe
+net gr
+net mag
+net packs
+net prc
+net row/0/na
+net row/0/nb
+net row/0/nc
+net row/0/p
+net row/0/sa
+net row/0/sb
+net row/0/sc
+net st
+net wal
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p6
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p5 +power/p9
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p11 +stands/p94_213
+w 0 copper +stands/p94_205 +stands/p94_213
+w 0 copper +stands/p94_205 +stands/p98_206
+w 0 copper +stands/p94_213 +stands/p94_221
+w 0 copper +stands/p94_221 +stands/p94_229
+w 0 copper +stands/p94_229 +stands/p95_237
+e +power/p0 small-electric-pole 78,221 power=0
+e +power/p1 small-electric-pole 81,216 power=0
+e +power/p2 small-electric-pole 84,222 power=0
+e +power/p3 small-electric-pole 61,222 power=0
+e +power/p4 small-electric-pole 81,227 power=0
+e +power/p5 small-electric-pole 63,217 power=0
+e +power/p6 small-electric-pole 63,227 power=0
+e +power/p7 small-electric-pole 84,219 power=0
+e +power/p8 small-electric-pole 84,227 power=0
+e +power/p9 small-electric-pole 70,219 power=0
+e +power/p10 small-electric-pole 74,214 power=0
+e +power/p11 small-electric-pole 87,212 power=0
+e +stands/p94_205 medium-electric-pole 94,205
+e +stands/p94_213 medium-electric-pole 94,213
+e +stands/p94_221 medium-electric-pole 94,221
+e +stands/p94_229 medium-electric-pole 94,229
+e +stands/p95_237 medium-electric-pole 95,237
+e +stands/p98_206 small-electric-pole 98,206
+e gr1/m/m assembling-machine-2 84,224 recipe=grenade
+e gr2/m/m assembling-machine-2 78,224 recipe=grenade
+e mag/m/m assembling-machine-2 84,217 recipe=firearm-magazine
+e prc/m/m assembling-machine-2 78,217 recipe=piercing-rounds-magazine
+e row/0/l/1 transport-belt 64,229 W
+e row/0/l/2 transport-belt 63,229 W
+e row/0/l/3 transport-belt 62,229 W
+e row/0/l/4 transport-belt 64,228 W
+e row/0/l/5 transport-belt 63,228 W
+e row/0/l/6 transport-belt 62,228 W
+e row/0/l/7 long-handed-inserter 64,227 S
+e row/0/l/8 inserter 62,227 S
+e row/0/l/9 inserter 63,223 S
+e row/0/l/10 transport-belt 64,222 E
+e row/0/l/11 transport-belt 63,222 E
+e row/0/l/12 transport-belt 62,222 E
+e row/0/l/13 inserter 63,221
+e row/0/l/14 long-handed-inserter 64,217
+e row/0/l/15 inserter 62,217
+e row/0/l/16 transport-belt 64,216 W
+e row/0/l/17 transport-belt 63,216 W
+e row/0/l/18 transport-belt 62,216 W
+e row/0/l/19 transport-belt 64,215 W
+e row/0/l/20 transport-belt 63,215 W
+e row/0/l/21 transport-belt 62,215 W
+e row/0/n/m/m assembling-machine-2 63,225 S recipe=military-science-pack
+e row/0/s/m/m assembling-machine-2 63,219 S recipe=military-science-pack
+e wal/m/m assembling-machine-2 84,230 recipe=stone-wall
+e ~brick/b0 transport-belt 93,223 W net=brick
+e ~brick/b1 transport-belt 92,223 W net=brick
+e ~brick/b2 transport-belt 91,223 W net=brick
+e ~brick/b3 transport-belt 90,223 W net=brick
+e ~brick/b4 transport-belt 89,223 S net=brick
+e ~brick/b5 transport-belt 89,224 S net=brick
+e ~brick/b6 transport-belt 89,225 S net=brick
+e ~brick/b7 transport-belt 89,226 S net=brick
+e ~brick/b8 transport-belt 89,227 S net=brick
+e ~brick/b9 transport-belt 89,228 S net=brick
+e ~brick/b10 transport-belt 89,229 W net=brick
+e ~brick/b11 transport-belt 88,229 W net=brick
+e ~brick/i0 long-handed-inserter 86,229 E net=brick
+e ~coal/b0 transport-belt 93,214 W net=coal
+e ~coal/b1 transport-belt 92,214 W net=coal
+e ~coal/b2 transport-belt 91,214 W net=coal
+e ~coal/b3 transport-belt 90,214 W net=coal
+e ~coal/b4 transport-belt 89,214 W net=coal
+e ~coal/b5 transport-belt 88,214 W net=coal
+e ~coal/b6 transport-belt 87,214 W net=coal
+e ~coal/b7 transport-belt 86,214 W net=coal
+e ~coal/b8 transport-belt 85,214 S net=coal
+e ~coal/b9 transport-belt 85,221 W net=coal
+e ~coal/b10 transport-belt 84,221 W net=coal
+e ~coal/b11 transport-belt 83,221 W net=coal
+e ~coal/b12 transport-belt 82,221 W net=coal
+e ~coal/b13 transport-belt 81,221 W net=coal
+e ~coal/b14 transport-belt 80,221 W net=coal
+e ~coal/b15 transport-belt 79,221 W net=coal
+e ~coal/i0 long-handed-inserter 85,222 net=coal
+e ~coal/i1 fast-inserter 79,222 net=coal
+e ~coal/u0 underground-belt 85,215 S net=coal ug=in
+e ~coal/u1 underground-belt 85,220 S net=coal ug=out
+e ~cu/b0 transport-belt 93,218 W net=cu
+e ~cu/i0 fast-inserter 80,218 E net=cu
+e ~cu/u0 underground-belt 92,218 W net=cu ug=in
+e ~cu/u1 underground-belt 87,218 W net=cu ug=out
+e ~cu/u2 underground-belt 86,218 W net=cu ug=in
+e ~cu/u3 underground-belt 81,218 W net=cu ug=out
+e ~fe/b0 transport-belt 93,217 W net=fe
+e ~fe/b1 transport-belt 92,217 W net=fe
+e ~fe/b2 transport-belt 91,217 W net=fe
+e ~fe/b3 transport-belt 90,217 W net=fe
+e ~fe/b4 transport-belt 89,217 W net=fe
+e ~fe/b5 transport-belt 88,217 S net=fe
+e ~fe/b6 transport-belt 88,218 S net=fe
+e ~fe/b7 transport-belt 88,219 S net=fe
+e ~fe/b8 transport-belt 88,220 S net=fe
+e ~fe/b9 transport-belt 88,221 S net=fe
+e ~fe/b10 transport-belt 88,222 S net=fe
+e ~fe/b11 transport-belt 88,223 W net=fe
+e ~fe/i0 long-handed-inserter 86,217 E net=fe
+e ~fe/i1 long-handed-inserter 86,223 E net=fe
+e ~fe/i2 long-handed-inserter 80,223 E net=fe
+e ~fe/u0 underground-belt 87,223 W net=fe ug=in
+e ~fe/u1 underground-belt 82,223 W net=fe ug=out
+e ~mag/i0 long-handed-inserter 81,217 E net=mag
+e ~packs/b0 transport-belt 71,222 E net=packs
+e ~packs/b1 transport-belt 72,222 E net=packs
+e ~packs/b2 transport-belt 73,222 E net=packs
+e ~packs/b3 transport-belt 74,222 E net=packs
+e ~packs/b4 transport-belt 75,222 S net=packs
+e ~packs/b5 transport-belt 75,223 S net=packs
+e ~packs/b6 transport-belt 75,224 S net=packs
+e ~packs/b7 transport-belt 75,225 S net=packs
+e ~packs/b8 transport-belt 75,226 E net=packs
+e ~packs/b9 transport-belt 76,226 E net=packs
+e ~packs/b10 transport-belt 77,226 E net=packs
+e ~packs/b11 transport-belt 78,226 E net=packs
+e ~packs/b12 transport-belt 79,226 E net=packs
+e ~packs/b13 transport-belt 80,226 E net=packs
+e ~packs/b14 transport-belt 81,226 E net=packs
+e ~packs/b15 transport-belt 82,226 E net=packs
+e ~packs/b16 transport-belt 83,226 E net=packs
+e ~packs/b17 transport-belt 84,226 E net=packs
+e ~packs/b18 transport-belt 85,226 E net=packs
+e ~packs/b19 transport-belt 86,226 E net=packs
+e ~packs/b20 transport-belt 93,226 E net=packs
+e ~packs/u0 underground-belt 65,222 E net=packs ug=in
+e ~packs/u1 underground-belt 70,222 E net=packs ug=out
+e ~packs/u2 underground-belt 87,226 E net=packs ug=in
+e ~packs/u3 underground-belt 92,226 E net=packs ug=out
+e ~prc|gr/b0 transport-belt 77,220 W net=prc|gr
+e ~prc|gr/b1 transport-belt 76,220 W net=prc|gr
+e ~prc|gr/b2 transport-belt 75,220 W net=prc|gr
+e ~prc|gr/b3 transport-belt 74,220 W net=prc|gr
+e ~prc|gr/b4 transport-belt 73,220 W net=prc|gr
+e ~prc|gr/b5 transport-belt 72,220 W net=prc|gr
+e ~prc|gr/b6 transport-belt 71,220 W net=prc|gr
+e ~prc|gr/b7 transport-belt 70,220 W net=prc|gr
+e ~prc|gr/b8 transport-belt 68,220 net=prc|gr
+e ~prc|gr/b9 transport-belt 68,219 net=prc|gr
+e ~prc|gr/b10 transport-belt 68,218 net=prc|gr
+e ~prc|gr/b11 transport-belt 68,217 net=prc|gr
+e ~prc|gr/b12 transport-belt 68,216 net=prc|gr
+e ~prc|gr/b13 transport-belt 68,215 W net=prc|gr
+e ~prc|gr/b14 transport-belt 67,215 W net=prc|gr
+e ~prc|gr/b15 transport-belt 66,215 W net=prc|gr
+e ~prc|gr/b16 transport-belt 65,215 W net=prc|gr
+e ~prc|gr/b17 transport-belt 68,221 W net=prc|gr
+e ~prc|gr/b18 transport-belt 67,221 W net=prc|gr
+e ~prc|gr/b19 transport-belt 66,221 S net=prc|gr
+e ~prc|gr/b20 transport-belt 66,222 S net=prc|gr
+e ~prc|gr/b21 transport-belt 66,223 S net=prc|gr
+e ~prc|gr/b22 transport-belt 66,224 S net=prc|gr
+e ~prc|gr/b23 transport-belt 66,225 S net=prc|gr
+e ~prc|gr/b24 transport-belt 66,226 S net=prc|gr
+e ~prc|gr/b25 transport-belt 66,227 S net=prc|gr
+e ~prc|gr/b26 transport-belt 66,228 S net=prc|gr
+e ~prc|gr/b27 transport-belt 66,229 W net=prc|gr
+e ~prc|gr/b28 transport-belt 65,229 W net=prc|gr
+e ~prc|gr/li0 fast-inserter 77,219 net=prc
+e ~prc|gr/rb0 transport-belt 83,220 W net=gr
+e ~prc|gr/rb1 transport-belt 82,220 W net=gr
+e ~prc|gr/rb2 transport-belt 81,220 W net=gr
+e ~prc|gr/rb3 transport-belt 80,220 W net=gr
+e ~prc|gr/rb4 transport-belt 79,220 W net=gr
+e ~prc|gr/rb5 transport-belt 78,220 W net=gr
+e ~prc|gr/ri0 long-handed-inserter 83,222 S net=gr
+e ~prc|gr/ri1 long-handed-inserter 78,222 S net=gr
+e ~prc|gr/s0 splitter 69,220 W net=prc|gr
+e ~st/b0 transport-belt 93,215 W net=st
+e ~st/b1 transport-belt 92,215 W net=st
+e ~st/b2 transport-belt 91,215 W net=st
+e ~st/b3 transport-belt 90,215 W net=st
+e ~st/b4 transport-belt 89,215 W net=st
+e ~st/b5 transport-belt 88,215 S net=st
+e ~st/b6 transport-belt 88,216 W net=st
+e ~st/i0 long-handed-inserter 80,216 E net=st
+e ~st/u0 underground-belt 87,216 W net=st ug=in
+e ~st/u1 underground-belt 82,216 W net=st ug=out
+e ~wal/b0 transport-belt 79,229 net=wal
+e ~wal/b1 transport-belt 79,228 W net=wal
+e ~wal/b2 transport-belt 78,228 W net=wal
+e ~wal/b3 transport-belt 77,228 W net=wal
+e ~wal/b4 transport-belt 76,228 W net=wal
+e ~wal/b5 transport-belt 75,228 W net=wal
+e ~wal/b6 transport-belt 74,228 W net=wal
+e ~wal/b7 transport-belt 73,228 W net=wal
+e ~wal/b8 transport-belt 72,228 W net=wal
+e ~wal/b9 transport-belt 70,227 W net=wal
+e ~wal/b10 transport-belt 69,227 W net=wal
+e ~wal/b11 transport-belt 68,227 W net=wal
+e ~wal/b12 transport-belt 67,227 net=wal
+e ~wal/b13 transport-belt 67,226 net=wal
+e ~wal/b14 transport-belt 67,225 net=wal
+e ~wal/b15 transport-belt 67,224 net=wal
+e ~wal/b16 transport-belt 67,223 net=wal
+e ~wal/b17 transport-belt 67,216 W net=wal
+e ~wal/b18 transport-belt 66,216 W net=wal
+e ~wal/b19 transport-belt 65,216 W net=wal
+e ~wal/i0 long-handed-inserter 81,229 E net=wal
+e ~wal/s0 splitter 71,227 W net=wal
+e ~wal/u0 underground-belt 70,228 W net=wal ug=in
+e ~wal/u1 underground-belt 65,228 W net=wal ug=out
+e ~wal/u2 underground-belt 67,222 net=wal ug=in
+e ~wal/u3 underground-belt 67,217 net=wal ug=out

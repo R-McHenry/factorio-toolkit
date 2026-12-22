@@ -108,7 +108,7 @@ e +stands/p94_118 medium-electric-pole 94,118
 e +stands/p94_125 medium-electric-pole 94,125
 e +stands/p94_133 medium-electric-pole 94,133
 e +stands/p94_141 medium-electric-pole 94,141
-e +stands/p99_110 medium-electric-pole 99,110
+e +stands/p99_110 small-electric-pole 99,110
 e row/0/a1/m/m assembling-machine-1 85,119 recipe=copper-cable
 e row/0/a2/m/m assembling-machine-1 88,119 recipe=copper-cable
 e row/0/a3/m/m assembling-machine-1 91,119 recipe=copper-cable

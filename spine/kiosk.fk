@@ -1,5 +1,5 @@
 # Plates off the first two lanes into the network, until the mall's belts carry everything. Scaffolding.
-module Shop box (99, 109) (105, 114) {
+module Shop box (99, 108) (105, 114) {
   h = Literal<file="ents/kiosk.ent"> @(0, 0)
   set fe: connect_to_logistic_network = true
   set fe: logistic_condition = {first_signal: {type: item, name: iron-plate}, comparator: "<", constant: 1500}

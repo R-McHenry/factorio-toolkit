@@ -160,6 +160,9 @@ def part(name, d, lay, paths, near=None, nets=None):
         s = s.with_entities(remove=far)
         s = dataclasses.replace(s, wires=tuple(w for w in s.wires if w.a in s.entities and w.b in s.entities))
     w = write_layout(s, os.path.join(OUT, name + ".fkp"))
+    lone = islands(read_layout(os.path.join(OUT, name + ".fkp")))
+    if lone:
+        print(f"  ISLAND in {name}: {lone[:6]}")
     print(f"  {name}: {w.entities} entities, bill {bill(s)}")
 
 

@@ -1,0 +1,201 @@
+fkp 3 spine
+inst b4 module origin 0,0 rot 0 box 74,96,152,470
+inst b4/b literal origin 0,0 rot 0
+e b4/b/1 transport-belt 116,212 S
+e b4/b/2 transport-belt 119,212 S
+e b4/b/3 transport-belt 122,212 S
+e b4/b/4 transport-belt 125,212 S
+e b4/b/5 transport-belt 128,212 S
+e b4/b/6 transport-belt 131,212 S
+e b4/b/7 transport-belt 116,213 S
+e b4/b/8 transport-belt 119,213 S
+e b4/b/9 splitter 121,213 S input_priority=left output_priority=right
+e b4/b/10 transport-belt 125,213 S
+e b4/b/11 transport-belt 128,213 S
+e b4/b/12 transport-belt 131,213 S
+e b4/b/13 underground-belt 93,214 W ug=out
+e b4/b/14 underground-belt 98,214 W ug=in
+e b4/b/15 underground-belt 99,214 W ug=out
+e b4/b/16 underground-belt 104,214 W ug=in
+e b4/b/17 underground-belt 105,214 W ug=out
+e b4/b/18 underground-belt 110,214 W ug=in
+e b4/b/19 underground-belt 111,214 W ug=out
+e b4/b/20 underground-belt 114,214 W ug=in
+e b4/b/21 underground-belt 115,214 W ug=out
+e b4/b/22 transport-belt 116,214 S
+e b4/b/23 splitter 118,214 S input_priority=left output_priority=right
+e b4/b/24 underground-belt 120,214 W ug=in
+e b4/b/25 transport-belt 121,214 W
+e b4/b/26 transport-belt 122,214 S
+e b4/b/27 transport-belt 125,214 S
+e b4/b/28 transport-belt 128,214 S
+e b4/b/29 transport-belt 131,214 S
+e b4/b/30 underground-belt 93,215 W ug=out
+e b4/b/31 underground-belt 98,215 W ug=in
+e b4/b/32 underground-belt 99,215 W ug=out
+e b4/b/33 underground-belt 104,215 W ug=in
+e b4/b/34 underground-belt 105,215 W ug=out
+e b4/b/35 underground-belt 110,215 W ug=in
+e b4/b/36 underground-belt 111,215 W ug=out
+e b4/b/37 underground-belt 114,215 W ug=in
+e b4/b/38 underground-belt 115,215 W ug=out
+e b4/b/39 transport-belt 116,215 S
+e b4/b/40 underground-belt 117,215 W ug=in
+e b4/b/41 transport-belt 118,215 W
+e b4/b/42 transport-belt 119,215 S
+e b4/b/43 transport-belt 122,215 S
+e b4/b/44 transport-belt 125,215 S
+e b4/b/45 transport-belt 128,215 S
+e b4/b/46 transport-belt 131,215 S
+e b4/b/47 transport-belt 116,216 S
+e b4/b/48 transport-belt 119,216 S
+e b4/b/49 transport-belt 122,216 S
+e b4/b/50 transport-belt 125,216 S
+e b4/b/51 transport-belt 128,216 S
+e b4/b/52 transport-belt 131,216 S
+e b4/b/53 transport-belt 116,217 S
+e b4/b/54 splitter 119,217 S input_priority=right output_priority=left
+e b4/b/55 transport-belt 122,217 S
+e b4/b/56 transport-belt 125,217 S
+e b4/b/57 transport-belt 128,217 S
+e b4/b/58 transport-belt 131,217 S
+e b4/b/59 transport-belt 116,218 S
+e b4/b/60 transport-belt 119,218 S
+e b4/b/61 transport-belt 120,218 E
+e b4/b/62 underground-belt 121,218 E ug=in
+e b4/b/63 transport-belt 122,218 S
+e b4/b/64 transport-belt 125,218 S
+e b4/b/65 underground-belt 126,218 E ug=out
+e b4/b/66 underground-belt 127,218 E ug=in
+e b4/b/67 transport-belt 128,218 S
+e b4/b/68 transport-belt 131,218 S
+e b4/b/69 underground-belt 132,218 E ug=out
+e b4/b/70 underground-belt 133,218 E ug=in
+e b4/b/71 underground-belt 138,218 E ug=out
+e b4/b/72 transport-belt 139,218 E
+e b4/b/73 transport-belt 140,218 E
+e b4/b/74 transport-belt 116,219 S
+e b4/b/75 transport-belt 119,219 S
+e b4/b/76 transport-belt 122,219 S
+e b4/b/77 transport-belt 125,219 S
+e b4/b/78 transport-belt 128,219 S
+e b4/b/79 transport-belt 131,219 S
+e b4/b/80 transport-belt 116,220 S
+e b4/b/81 transport-belt 119,220 S
+e b4/b/82 transport-belt 122,220 S
+e b4/b/83 transport-belt 125,220 S
+e b4/b/84 transport-belt 128,220 S
+e b4/b/85 transport-belt 131,220 S
+e b4/b/86 transport-belt 116,221 S
+e b4/b/87 transport-belt 119,221 S
+e b4/b/88 transport-belt 122,221 S
+e b4/b/89 transport-belt 125,221 S
+e b4/b/90 transport-belt 128,221 S
+e b4/b/91 transport-belt 131,221 S
+e b4/b/92 transport-belt 116,222 S
+e b4/b/93 transport-belt 119,222 S
+e b4/b/94 transport-belt 122,222 S
+e b4/b/95 transport-belt 125,222 S
+e b4/b/96 splitter 127,222 S input_priority=left output_priority=right
+e b4/b/97 transport-belt 131,222 S
+e b4/b/98 underground-belt 93,223 W ug=out
+e b4/b/99 underground-belt 98,223 W ug=in
+e b4/b/100 underground-belt 99,223 W ug=out
+e b4/b/101 underground-belt 104,223 W ug=in
+e b4/b/102 underground-belt 105,223 W ug=out
+e b4/b/103 underground-belt 110,223 W ug=in
+e b4/b/104 underground-belt 111,223 W ug=out
+e b4/b/105 underground-belt 114,223 W ug=in
+e b4/b/106 underground-belt 115,223 W ug=out
+e b4/b/107 transport-belt 116,223 S
+e b4/b/108 transport-belt 119,223 S
+e b4/b/109 underground-belt 120,223 W ug=in
+e b4/b/110 underground-belt 121,223 W ug=out
+e b4/b/111 transport-belt 122,223 S
+e b4/b/112 transport-belt 125,223 S
+e b4/b/113 underground-belt 126,223 W ug=in
+e b4/b/114 transport-belt 127,223 W
+e b4/b/115 transport-belt 128,223 S
+e b4/b/116 transport-belt 131,223 S
+e b4/b/117 transport-belt 116,224 S
+e b4/b/118 transport-belt 119,224 S
+e b4/b/119 transport-belt 122,224 S
+e b4/b/120 transport-belt 125,224 S
+e b4/b/121 transport-belt 128,224 S
+e b4/b/122 transport-belt 131,224 S
+e b4/b/123 transport-belt 116,225 S
+e b4/b/124 transport-belt 119,225 S
+e b4/b/125 transport-belt 122,225 S
+e b4/b/126 transport-belt 125,225 S
+e b4/b/127 transport-belt 128,225 S
+e b4/b/128 transport-belt 131,225 S
+e b4/b/129 transport-belt 116,226 S
+e b4/b/130 transport-belt 119,226 S
+e b4/b/131 transport-belt 122,226 S
+e b4/b/132 transport-belt 125,226 S
+e b4/b/133 transport-belt 128,226 S
+e b4/b/134 transport-belt 131,226 S
+e b4/b/135 transport-belt 116,227 S
+e b4/b/136 transport-belt 119,227 S
+e b4/b/137 transport-belt 122,227 S
+e b4/b/138 transport-belt 125,227 S
+e b4/b/139 transport-belt 128,227 S
+e b4/b/140 transport-belt 131,227 S
+e b4/b/141 transport-belt 116,228 S
+e b4/b/142 transport-belt 119,228 S
+e b4/b/143 transport-belt 122,228 S
+e b4/b/144 transport-belt 125,228 S
+e b4/b/145 transport-belt 128,228 S
+e b4/b/146 transport-belt 131,228 S
+e b4/b/147 transport-belt 116,229 S
+e b4/b/148 transport-belt 119,229 S
+e b4/b/149 transport-belt 122,229 S
+e b4/b/150 transport-belt 125,229 S
+e b4/b/151 transport-belt 128,229 S
+e b4/b/152 transport-belt 131,229 S
+e b4/b/153 transport-belt 137,229 S
+e b4/b/154 transport-belt 138,229 W
+e b4/b/155 transport-belt 139,229 W
+e b4/b/156 transport-belt 140,229 W
+e b4/b/157 transport-belt 116,230 S
+e b4/b/158 transport-belt 119,230 S
+e b4/b/159 transport-belt 122,230 S
+e b4/b/160 transport-belt 125,230 S
+e b4/b/161 transport-belt 128,230 S
+e b4/b/162 transport-belt 131,230 S
+e b4/b/163 transport-belt 137,230 S
+e b4/b/164 transport-belt 116,231 S
+e b4/b/165 transport-belt 119,231 S
+e b4/b/166 transport-belt 122,231 S
+e b4/b/167 transport-belt 125,231 S
+e b4/b/168 transport-belt 128,231 S
+e b4/b/169 transport-belt 131,231 S
+e b4/b/170 transport-belt 137,231 S
+e b4/b/171 transport-belt 116,232 S
+e b4/b/172 transport-belt 119,232 S
+e b4/b/173 transport-belt 122,232 S
+e b4/b/174 transport-belt 125,232 S
+e b4/b/175 transport-belt 128,232 S
+e b4/b/176 transport-belt 131,232 S
+e b4/b/177 transport-belt 137,232 S
+e b4/b/178 transport-belt 116,233 S
+e b4/b/179 transport-belt 119,233 S
+e b4/b/180 transport-belt 122,233 S
+e b4/b/181 transport-belt 125,233 S
+e b4/b/182 transport-belt 128,233 S
+e b4/b/183 transport-belt 131,233 S
+e b4/b/184 transport-belt 137,233 S
+e b4/b/185 transport-belt 116,234 S
+e b4/b/186 transport-belt 119,234 S
+e b4/b/187 transport-belt 122,234 S
+e b4/b/188 transport-belt 125,234 S
+e b4/b/189 transport-belt 128,234 S
+e b4/b/190 transport-belt 131,234 S
+e b4/b/191 transport-belt 137,234 S
+e b4/b/192 transport-belt 116,235 S
+e b4/b/193 transport-belt 119,235 S
+e b4/b/194 transport-belt 122,235 S
+e b4/b/195 transport-belt 125,235 S
+e b4/b/196 transport-belt 128,235 S
+e b4/b/197 transport-belt 131,235 S
+e b4/b/198 transport-belt 137,235 S

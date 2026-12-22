@@ -1,0 +1,41 @@
+# Robot frames (east slot 212-235): engines and electric engines made here, lubricant from the mains at the
+# east end, batteries from the slot below. Frames go back to the spine; a few become construction robots for the network.
+import Assembler, ChemPlant from "machines.fk"
+import Twin, Twin4, WetTwin from "twin.fk"
+import Port from "mall.fk"
+param m = assembling-machine-2
+
+port_ = Port @(182, 218)          # carries the network on to the slots below
+g = Assembler<entity=$m, recipe=iron-gear-wheel> @(147, 214)
+p = Assembler<entity=$m, recipe=pipe> @(147, 226)
+eng = Stack<cell=Twin, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, m=$m, n=2, along=na_o> @(157, 216)
+ele = Stack<cell=WetTwin, recipe=electric-engine-unit, a=engine-unit, c=electronic-circuit, wet=lubricant, m=$m, n=2, along=na_o> @(171, 214)
+row = Stack<cell=Twin4, recipe=flying-robot-frame, a=steel-plate, b=electric-engine-unit, c=electronic-circuit, d=battery, m=$m, n=3, along=na_o> @(192, 216)
+
+# construction robots, for the network: the hand out stops at the limit
+module Robots box (-1, -1) (3, 1) {
+  a = Assembler<recipe=construction-robot> @(0, 0)
+  h = Literal<file="ents/minehand.ent"> @(0, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: construction-robot}, comparator: "<", constant: 20}
+  port frame: in flying-robot-frame @cells box (-1, -1) (1, 1)
+  port gc: in electronic-circuit @cells box (-1, -1) (1, 1)
+}
+rob = Robots @(147, 233, rot 2)
+
+port st: in steel-plate @(141, 218, w) rate=0.6/s
+port gc: in electronic-circuit @(141, 221, w) rate=1.5/s
+port fe: in iron-plate @(141, 222, w) rate=2/s
+port ba: in battery @(186, 235, s) rate=0.5/s      # from the slot below
+port frames: out flying-robot-frame @(141, 229, w) rate=0.2/s
+port lube: in lubricant @(214, 213, e)
+net fe: fe -> g.feed, p.feed
+net st: st -> eng[0].na_i, eng[0].sa_i, row[0].na_i, row[0].sa_i
+net g: g.take -> eng[0].nb_i, eng[0].sb_i
+net pi: p.take -> eng[0].nc_i, eng[0].sc_i
+net en: eng[0].p_o -> ele[0].na_i, ele[0].sa_i
+net gc: gc -> ele[0].nc_i, ele[0].sc_i, row[0].nc_i, row[0].sc_i, rob.gc
+net ee: ele[0].p_o -> row[0].nb_i, row[0].sb_i
+net ba: ba -> row[0].nd_i, row[0].sd_i
+net lube: lube -> ele[-1].nw_i, ele[-1].sw_i
+net frames: row[0].p_o -> frames, rob.frame

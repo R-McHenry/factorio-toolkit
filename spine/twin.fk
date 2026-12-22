@@ -25,3 +25,66 @@ module Twin<recipe, a, b, c, out = $recipe, m = assembling-machine-2, hand = ins
   net sc: sc_i -> sc_o, s.feed
   net p: p_i, n.take, s.take -> p_o
 }
+
+# The same pair with four ingredients: `c` | `d` on the inner belts.
+module Twin4<recipe, a, b, c, d, out = $recipe, m = assembling-machine-2, hand = inserter, long = long-handed-inserter, belt = transport-belt> box (-1, 0) (1, 14) {
+  l = Literal<file="ents/twin.ent", hand=$hand, out=$hand, long=$long, belt=$belt, way=W> @(0, 0)
+  n = Assembler<entity=$m, recipe=$recipe> @(0, 4)
+  s = Assembler<entity=$m, recipe=$recipe> @(0, 10)
+  port na_i, nb_i: in $a | $b @(-1, 0, w)
+  port na_o, nb_o: out $a | $b @(1, 0, e)
+  port nc_i, nd_i: in $c | $d @(-1, 1, w)
+  port nc_o, nd_o: out $c | $d @(1, 1, e)
+  port sc_i, sd_i: in $c | $d @(-1, 13, w)
+  port sc_o, sd_o: out $c | $d @(1, 13, e)
+  port sa_i, sb_i: in $a | $b @(-1, 14, w)
+  port sa_o, sb_o: out $a | $b @(1, 14, e)
+  port p_i: in $out @(1, 7, e)
+  port p_o: out $out @(-1, 7, w)
+  net na: na_i -> na_o, n.feed
+  net nb: nb_i -> nb_o, n.feed
+  net nc: nc_i -> nc_o, n.feed
+  net nd: nd_i -> nd_o, n.feed
+  net sa: sa_i -> sa_o, s.feed
+  net sb: sb_i -> sb_o, s.feed
+  net sc: sc_i -> sc_o, s.feed
+  net sd: sd_i -> sd_o, s.feed
+  net p: p_i, n.take, s.take -> p_o
+}
+
+# An assembler whose recipe takes a fluid, at the middle of its north edge.
+module Wet<entity = assembling-machine-2, recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+}
+
+# A pair of makers that take a fluid: a pipe along each outer edge, dived under the feed belts to every
+# maker; `a` on the outer belts, `c` on the inner ones (both lanes, by a fast hand).
+module WetTwin<recipe, a, c, wet, out = $recipe, m = assembling-machine-2, hand = fast-inserter, long = long-handed-inserter, belt = transport-belt> box (-1, 0) (1, 18) {
+  l = Literal<file="ents/wettwin.ent", hand=$hand, long=$long, belt=$belt> @(0, 0)
+  n = Wet<entity=$m, recipe=$recipe> @(0, 6)
+  s = Wet<entity=$m, recipe=$recipe> @(0, 12, rot 2)
+  port nw_i: in $wet @(1, 0, e)
+  port nw_o: out $wet @(-1, 0, w)
+  port na_i: in $a @(-1, 2, w)
+  port na_o: out $a @(1, 2, e)
+  port nc_i: in $c @(-1, 3, w)
+  port nc_o: out $c @(1, 3, e)
+  port sc_i: in $c @(-1, 15, w)
+  port sc_o: out $c @(1, 15, e)
+  port sa_i: in $a @(-1, 16, w)
+  port sa_o: out $a @(1, 16, e)
+  port sw_i: in $wet @(1, 18, e)
+  port sw_o: out $wet @(-1, 18, w)
+  port p_i: in $out @(1, 9, e)
+  port p_o: out $out @(-1, 9, w)
+  net nw: nw_i -> nw_o, n.wet
+  net sw: sw_i -> sw_o, s.wet
+  net na: na_i -> na_o, n.feed
+  net nc: nc_i -> nc_o, n.feed
+  net sa: sa_i -> sa_o, s.feed
+  net sc: sc_i -> sc_o, s.feed
+  net p: p_i, n.take, s.take -> p_o
+}

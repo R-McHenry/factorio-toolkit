@@ -1,5 +1,5 @@
 fkp 3 ports
-inst east1 module origin 0,0 rot 0 box 135,148,190,183
+inst east1 module origin 0,0 rot 0 box 41,148,190,283
 inst east1/p literal origin 0,0 rot 0
 cover power
 cover stands

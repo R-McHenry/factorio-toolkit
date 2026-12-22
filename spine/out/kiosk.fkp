@@ -1,5 +1,5 @@
 fkp 3 kiosk
-inst shop module origin 0,0 rot 0 box 99,109,105,114
+inst shop module origin 0,0 rot 0 box 99,108,105,114
 inst shop/h literal origin 0,0 rot 0
 cover power
 cover stands
@@ -7,16 +7,18 @@ w 0 copper +stands/p94_102 +stands/p94_110
 w 0 copper +stands/p94_110 +stands/p94_118
 w 0 copper +stands/p94_110 shop/h/1
 w 0 copper shop/h/1 shop/h/2
+w 0 copper shop/h/2 shop/h/3
 e +stands/p94_102 medium-electric-pole 94,102
 e +stands/p94_110 medium-electric-pole 94,110
 e +stands/p94_118 medium-electric-pole 94,118
-e shop/h/1 medium-electric-pole 99,110
-e shop/h/2 medium-electric-pole 104,112
-e shop/h/6 storage-chest 105,109
-e shop/h/7 storage-chest 105,110
-e shop/h/8 storage-chest 105,111
-e shop/h/11 storage-chest 104,113
-e shop/h/12 storage-chest 104,114
+e shop/h/1 small-electric-pole 99,110
+e shop/h/2 small-electric-pole 104,112
+e shop/h/3 small-electric-pole 104,108
+e shop/h/7 storage-chest 105,109
+e shop/h/8 storage-chest 105,110
+e shop/h/9 storage-chest 105,111
+e shop/h/12 storage-chest 104,113
+e shop/h/13 storage-chest 104,114
 e shop/h/cu inserter 105,113 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
 e shop/h/cu2 inserter 105,114 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
 e shop/h/fe fast-inserter 104,109 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
