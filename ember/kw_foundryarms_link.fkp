@@ -1,0 +1,22 @@
+fkp 3 kw_foundryarms_link
+inst parts literal origin 0,0 rot 0
+w 0 copper parts/16 parts/17
+w 0 copper parts/17 parts/18
+e parts/1 assembling-machine-1 -8,50 recipe=iron-gear-wheel
+e parts/2 assembling-machine-1 -8,46 recipe=inserter
+e parts/3 inserter -8,44
+e parts/4 inserter -8,48 S
+e parts/5 long-handed-inserter -5,46 E
+e parts/6 long-handed-inserter -5,49 E
+e parts/7 long-handed-inserter -5,50 E
+e parts/8 inserter -10,46 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"inserter","type":"item"}}'
+e parts/9 transport-belt -11,44
+e parts/10 transport-belt -11,45
+e parts/11 transport-belt -11,46
+e parts/12 transport-belt -11,43 W
+e parts/13 transport-belt -12,43
+e parts/14 long-handed-inserter -10,43 W
+e parts/15 long-handed-inserter -9,43
+e parts/16 small-electric-pole -10,45
+e parts/17 small-electric-pole -10,49
+e parts/18 small-electric-pole -6,49

@@ -20,7 +20,7 @@ ORDER="""# Extend the end of the mixed belt by eight tiles. The nine new furnace
 # feed the left lane at the northern bend. The original feed keeps the right.
 [
   at 104m
-  when done westRelay and done copperInfill
+  when done westRelay and done copperInfill and (finished @-8,46 >= 50 or time >= 114m)
   northCopperRow: paste kw_cured.fkp @0,0 ghosts strict
   wire @-71,3 small-electric-pole @-71,-2 small-electric-pole copper
   wire @-63,3 small-electric-pole @-63,-2 small-electric-pole copper

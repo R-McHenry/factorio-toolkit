@@ -35,6 +35,7 @@ ORDERS = """# Direct transfers for the first land-mine research and a separate w
   recipe @39,16 assembling-machine-1 piercing-rounds-magazine
   recipe @47,16 assembling-machine-2 grenade
   carry steel-plate 32 in @39,16
+  carry copper-plate 50 in @39,16
   carry iron-plate 80 in @35,16
   carry iron-plate 60 in @47,16
   carry coal 40 in @47,16

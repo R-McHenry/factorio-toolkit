@@ -5,8 +5,8 @@ import json, re, sys
 from fk.api import Catalog, read_layout, read_reading
 from spine_build import Parts
 
-CORE='kw_foundryarms'
-FAST='kw_foundryarms_fast'
+CORE='kw_foundryarms_link'
+FAST='kw_foundryarms_boost'
 LOADER='kw_foundryarms_loader'
 AM='assembling-machine-1'
 ARM='inserter'
@@ -16,7 +16,7 @@ POLE='small-electric-pole'
 ORDERS="""[
   # Iron from the paired return and boards direct from the swarm buffer.
   at 91m20s
-  foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
+  foundryArms: paste kw_foundryarms_link.fkp @0,0 ghosts strict
 ]
 [
   when done robotBoards and done foundryArms
@@ -26,7 +26,7 @@ ORDERS="""[
   # Ship the first two dozen ordinary inserters before the fast press draws from the belt.
   when research fast-inserter and done foundryArms and finished @-8,46 >= 24
   at 97m
-  foundryFast: paste kw_foundryarms_fast.fkp @0,0 ghosts strict
+  foundryFast: paste kw_foundryarms_boost.fkp @0,0 ghosts strict
   wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper
   when done foundryFast
   carry iron-plate 32 in @-14,46 --slot 0
@@ -48,11 +48,13 @@ def build():
     for y in (46,49,50):
         p.put(LONG,-5,y,'E')
     p.put(ARM,-10,46,cap('E','inserter',120))
-    # Merge both products into the board chest. Its input arm on -8,44
-    # selects circuits, leaving both types of arm for the network.
+    # Direct circuit handoff from y41 to y45. The output long arm crosses
+    # it, taking both products off opposite sides of the belt at (-12,43).
     p.col(-11,44,46,'N')
-    p.row(-11,-10,43)
-    p.put(ARM,-9,43,'W')
+    p.put('transport-belt',-11,43,'W')
+    p.put('transport-belt',-12,43,'N')
+    p.put(LONG,-10,43,'W')
+    p.put(LONG,-9,43,'N')
     for x,y in ((-10,45),(-10,49),(-6,49)):
         p.pole(x,y)
     p.save(CORE)
@@ -60,9 +62,12 @@ def build():
     p.put(AM,-14,46,'recipe=fast-inserter')
     p.put(ARM,-12,46,cap('E','fast-inserter',24))
     p.put(ARM,-14,44,cap('S','fast-inserter',24))
-    p.row(-14,-12,43)
+    p.row(-14,-13,43)
     p.pole(-13,44)
     p.save(FAST)
+
+
+def legacy_loader():
     p=Parts()
     p.put(ARM,-22,3,"""N use_filters=true filters='[{"index":1,"name":"construction-robot"}]'""")
     p.save(LOADER)
@@ -84,9 +89,11 @@ def check():
             for x,y in l.cells(cat,e):
                 d[x+int(a),y+int(b)]=e.name
     loads=set()
+    facing={}
     for s in (CORE,FAST):
         l=read_layout(s+'.fkp')
         for e in l.entities.values():
+            facing[l.xy(e)]=l.dir(e) or 0
             if e.name in (AM,ARM,LONG):
                 loads.add(l.xy(e))
             for q in l.cells(cat,e):
@@ -97,9 +104,13 @@ def check():
                    for r in [2 if n==POLE else 3]if n in (POLE,'medium-electric-pole')),(x,y)
     for y in (46,49,50):
         assert d[-3,y]=='transport-belt' and d[-7,y]==AM
-    assert d[-8,43]==STORE and d[-9,43]==ARM
+    assert d[-8,43]==STORE and d[-9,43]==d[-10,43]==LONG
+    assert facing[-9,43]==0 and d[-9,41]=='assembling-machine-2' and d[-9,45]==AM
+    assert facing[-10,43]==12
+    assert facing[-12,43]==0 and facing[-11,43]==12 and facing[-13,43]==4
+    assert facing[-11,44]==facing[-11,45]==facing[-11,46]==0
     assert all(d[q]=='transport-belt' for q in
-               [(-11,y)for y in range(44,47)]+[(x,43)for x in range(-14,-9)])
+               [(-11,y)for y in range(44,47)]+[(x,43)for x in range(-14,-10)])
     assert d[-22,2]=='assembling-machine-2' and d[-28,-1]=='fast-inserter'
     assert [x['name']for x in cat.recipe('fast-inserter')['ingredients']]==['iron-plate','electronic-circuit',ARM]
     print('Arm and gear feeds, output arms, frame equipment and pole coverage checked.')

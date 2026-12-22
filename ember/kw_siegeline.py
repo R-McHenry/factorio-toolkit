@@ -66,6 +66,9 @@ def check(text):
         assert cells[52,y]==('electric-mining-drill',4)
     for y in range(16,55):
         assert cells[50,y]==('transport-belt',0),(y,cells[50,y])
+    # The drill order can precede the bridge supplying its first pole.
+    bridge='plantWorks' if 'plantWorks: paste' in text else 'bridge'
+    assert f'  when done {bridge}\n  wire @54,44 small-electric-pole @54,47 small-electric-pole copper' in text
     assert cells[51,26]==('inserter',12)
     assert cells[49,16]==('inserter',4)
     assert cells[45,16]==('inserter',4)

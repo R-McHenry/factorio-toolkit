@@ -10,7 +10,7 @@ from kw_masonry import terrain
 # The first two taps can empty the mixed belt. Enter downstream of them.
 HOPPER = """# Coal for the original 15 furnaces, the 8 steel pairs and the thermal feed.
 [
-  at 97m
+  at 92m10s
   rowFuel: paste kw_westhopper.fkp @18,3 ghosts strict
 ]
 on rowCoal repeat 150s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53

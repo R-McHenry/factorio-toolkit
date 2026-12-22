@@ -1,0 +1,8 @@
+fkp 3 kw_foundryarms_boost
+inst parts literal origin 0,0 rot 0
+e parts/1 assembling-machine-1 -14,46 recipe=fast-inserter
+e parts/2 inserter -12,46 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e parts/3 inserter -14,44 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e parts/4 transport-belt -14,43 E
+e parts/5 transport-belt -13,43 E
+e parts/6 small-electric-pole -13,44

@@ -1,7 +1,7 @@
-# Reserve four replacement bins before switching to long inserters.
+# Eight iron chests. Three for reactor and copper, three for coal, two for flight.
 [
   recipe @-4,2 assembling-machine-1 iron-chest
-  carry iron-plate 32 in @-4,2
+  carry iron-plate 64 in @-4,2
   at 92m
   when have iron-chest >= 1 and built motors
   # Prime one burn before replacing the box. Keep the thermostat and loader.

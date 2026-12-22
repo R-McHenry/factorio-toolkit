@@ -233,7 +233,7 @@ from steady50_ninety
   decon -7,38,-7,38
   decon 2,8,2,8
   decon -14,-18,-14,-18
-  foundryArms: paste kw_foundryarms.fkp @0,0 ghosts strict
+  foundryArms: paste kw_foundryarms_link.fkp @0,0 ghosts strict
   # Reserve one of the three spare fast inserters for the circuit maker.
   wireAssist: paste kw_crate_wire.fkp @0,0 ghosts strict
   at 91m55s
@@ -766,7 +766,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 [
   # Stage both arm types at their own circuit and gear supply.
   when research fast-inserter and done foundryArms
-  foundryFast: paste kw_foundryarms_fast.fkp @0,0 ghosts strict
+  foundryFast: paste kw_foundryarms_boost.fkp @0,0 ghosts strict
   wire @-10,45 small-electric-pole @-13,44 small-electric-pole copper
   when done foundryFast
   carry iron-plate 32 in @-14,46 --slot 0
@@ -1210,6 +1210,7 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   recipe @39,16 assembling-machine-1 piercing-rounds-magazine
   recipe @47,16 assembling-machine-2 grenade
   carry steel-plate 32 in @39,16
+  carry copper-plate 50 in @39,16
   carry iron-plate 80 in @35,16
   carry iron-plate 60 in @47,16
   carry coal 40 in @47,16
@@ -2550,7 +2551,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
 ]
 # Coal can reach the mixing splitter before the western mine is powered.
 [
-  at 100m
+  at 94m
   when done westMix
   coalHopper: paste kw_westhopper.fkp @0,0 ghosts strict
 ]
@@ -3237,6 +3238,7 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
   at 102m
   # Six drills serve robot orders. A seventh feeds the northbound coal belt.
   quarrySeven: paste kw_stores_coal.fkp @0,0 ghosts strict
+  when done plantWorks
   wire @54,44 small-electric-pole @54,47 small-electric-pole copper
   wire @54,47 small-electric-pole @54,52 small-electric-pole copper
 ]
@@ -3548,7 +3550,7 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
 # feed the left lane at the northern bend. The original feed keeps the right.
 [
   at 104m
-  when done westRelay and done copperInfill
+  when done westRelay and done copperInfill and (finished @-8,46 >= 50 or time >= 114m)
   northCopperRow: paste kw_cured.fkp @0,0 ghosts strict
   wire @-71,3 small-electric-pole @-71,-2 small-electric-pole copper
   wire @-63,3 small-electric-pole @-63,-2 small-electric-pole copper
@@ -3659,7 +3661,7 @@ on dispatchArms repeat 10s when time < 130m and finished @-8,46 >= 3 and ghosts 
 
 # Coal for the original 15 furnaces, the 8 steel pairs and the thermal feed.
 [
-  at 97m
+  at 92m10s
   rowFuel: paste kw_westhopper.fkp @18,3 ghosts strict
 ]
 on rowCoal repeat 150s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53

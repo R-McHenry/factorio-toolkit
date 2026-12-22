@@ -99,17 +99,17 @@ def report(series,start=None,end=None):
 # different footprint. Read all pieces of one stamp from the same survey.
 FRONTS={
     'Nuclear':'isotopes cellshop uranium reactorTools lakeside lakePaving turbines southTie',
-    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper bankFuel linePress labPush drillCircuits westCoal westTunnels coalReserve westBelts',
+    'Western supply':'westRelay westQuarry westRoad westBooster westAnchor westPort westDig westMix westRow westBins westLink relaySteel westFuel coalHopper rowFuel bankFuel linePress labPush drillCircuits westCoal westTunnels coalReserve westBelts',
     'Power and robots':'prime campusWorkers campusHaulers upperCopper hiveFuel driveRelay driveCell driveMotor driveFrames hatchery hatchJoin hatchTip frameLift poleWire plateBuffer copperPass pipeShop oilKit boardBridge',
-    'Construction':'pitCrew portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan plantWorks mill cuMill shop',
-    'Relay inputs':'steelLift steamIron redOre redOverflow redSpur portChips',
+    'Construction':'pitCrew portWorks westBuffer bank speedway pressOre pressCross beltMill primeMetals primeCore techGears cratePress machineFeed machineStore oreInfill copperInfill armWing armSpan eastPower plantWorks mill cuMill shop',
+    'Relay inputs':'steelLift motorIron blueTail steamIron northCopperRow redOre redOverflow redSpur portChips',
     'Districts':'plantUtilities plantEastIron plantService plantCopper plantIndustry plantOil plantBulk plantMall plantCampus plantBrick plantAdvanced plantNuclear plantHeavy plantFlight plantStone',
     'Approaches':'westGuard bankWall ridgeGuard highGuard innerGuard northGuard guardShop guardBins',
     'Reinvestment':'starter study caseShop caseFeed poleFeed longBin robotBoards wireAssist foundryArms foundryFast builderOutput swarmWing courier',
     'Eastern metals':'reach east1 east2 oreReach lead eastOre steelrow backhaul bins',
     'Quarry':'pitDrills eastpit nearStone quarryHead stonePress fireBrick',
-    'Explosives':'gray grayHandling studyBoost chargeTools blast blastStore charges chargeEast',
-    'Perimeter':'rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
+    'Explosives':'gray grayHandling grayTransfers grayRapid studyBoost chargeTools blast blastStore charges chargeEast',
+    'Perimeter':'pitGuard rimWest1 rimRidge1 rimQuarry1 rimLake1 rimSouth1 rimEast1 rimCliff1 inlandMeadow',
     'Flight':'deckShop flightStores dockBins dockWire dockOre dockPaving dockRamp dockRefining dockHoses midRocketSilo midStarter midLandingPad midFoundations siloStop',
 }
 
@@ -252,6 +252,10 @@ def supplies(stem,rows,end=None):
     """Compare production with the actual hands at the two starter presses."""
     hands={(20,30):'gear',(18,31):'board',(20,34):'pickup',(28,34):'drill',
            (-8,42):'circuit out',(-8,44):'circuit in',(-8,48):'gears',(-10,46):'arm out'}
+    planfile=record(stem,'.plan')
+    direct=planfile.exists() and 'kw_foundryarms_link.fkp' in planfile.read_text(encoding='utf8')
+    if direct:
+        hands.update({(-9,43):'direct boards',(-10,43):'arm return'})
     start=rows[min(rows)]
     endtick=min(max(rows),end*3600) if end is not None else max(rows)
     print(stem,'survey   totals | arms  long  drills  AM2  belts  steel  reds  ports  builders | absent hands')
@@ -279,8 +283,55 @@ def supplies(stem,rows,end=None):
                 if 'inserter' in n and info['state']=='standing':live.add((int(x),int(y)))
             absent=[name for q,name in hands.items() if q not in live]
             seen.add(r['tick'])
-            show(r['tick'],', '.join(absent) or 'all eight installed')
+            show(r['tick'],', '.join(absent) or f'all {len(hands)} installed')
     if endtick not in seen:show(endtick,'production through last interval')
+    furnace_supply(stem,endtick)
+
+
+def furnace_supply(stem,endtick):
+    """Check actual hopper transfers and western production on matching wide surveys."""
+    from collections import Counter
+    from fk.api import read_layout
+    from kw_districts import furnace_readings
+    offsets=furnace_readings()
+    districts={}
+    for key,source in [('drills','kw_westmill_pit'),('iron','kw_westmill_bank'),
+                       ('steel','kw_relayworks_steel'),('new copper','kw_cured')]:
+        layout=read_layout(source+'.fkp')
+        districts[key]={layout.xy(e) for e in layout.entities.values()
+                        if (e.name=='electric-mining-drill' if key=='drills' else e.name.endswith('-furnace'))}
+    bins={'west':((-78,50),(-78,51)), 'row':((-60,53),(-60,54)), 'bank':((-21,64),(-21,63))}
+    monitored=set.union(*districts.values(),*(set(pair) for pair in bins.values()))
+    print('Survey  Coal in bins and pickup status  |  Working / installed / planned machines')
+    with record(stem,'.jsonl').open('rb') as stream:
+        for line in stream:
+            if b'"seen"' not in line:continue
+            r=json.loads(line)
+            if r.get('row')!='view' or r['tick']>endtick:continue
+            box=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r['words'])
+            if not box:continue
+            x0,y0,x1,y1=map(int,box.groups())
+            if not all(x0<=x<=x1 and y0<=y<=y1 for x,y in monitored):continue
+            at={}
+            for key,info in r['result']['seen'].items():
+                x,y,name=key.split('/')[-1].split(',')
+                point=int(x),int(y),name.split('#')[0]
+                q=offsets.get(point,point)[:2]
+                if q in monitored and info['state']=='standing':
+                    at[q]=(point[2],info)
+            line=[]
+            for name,(box,arm) in bins.items():
+                kind,obs=at.get(box,('',{}))
+                n=sum(n for _,item,n in obs.get('holds',[]) if item=='coal')
+                action=at.get(arm,('',{}))[1].get('doing','no arm')
+                if action.startswith('waiting_for_'):action='waiting'
+                line.append(f"{name} {n if kind.endswith('chest') else 'no bin'} {action}")
+            numbers=[]
+            for name,points in districts.items():
+                state=Counter(at[q][1]['doing'] for q in points if q in at and
+                              at[q][0].endswith('drill' if name=='drills' else 'furnace'))
+                numbers.append(f"{name} {state['working']}/{sum(state.values())}/{len(points)}")
+            print(f"{r['tick']/3600:6.2f}",', '.join(line),' | ', ', '.join(numbers))
 
 
 def starter(stem,end=None):
@@ -288,7 +339,7 @@ def starter(stem,end=None):
     from collections import Counter
     checks=0
     incidents=[]
-    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel westBelts portWorks armWing armSpan redOre redOverflow redSpur studyBoost'.split()
+    names='builderOutput foundryArms robotBoards scienceCopper scienceIron sideLanes wirePlate grayHandling gray charges chargeTools swarmFuel auto pitFuel westRelay westQuarry westDig westRow relaySteel westBelts portWorks coalHopper rowFuel bankFuel armWing armSpan eastPower northCopperRow motorIron grayTransfers redOre redOverflow redSpur studyBoost'.split()
     stamps={}
     for line in record(stem,'.jsonl').open('rb'):
         if b'"view"' not in line and b'"action"' not in line:continue
