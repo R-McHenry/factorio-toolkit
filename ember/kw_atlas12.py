@@ -85,7 +85,7 @@ def data():
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
     priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop','shopPort','busPort'}
-    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks kilnNorth kilnSouth wingBridge drillMetal motorQueue motorSteelLine siegeFeed quarrySeven hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks kilnNorth kilnSouth wingBridge drillMetal motorQueue motorSteelLine siegeFeed quarrySeven hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westResearch westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
                      'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
     terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
@@ -127,8 +127,11 @@ def scope():
 TIMELINE='kw_mainworks150'
 REVISED='kw_shift120'
 CAMPAIGN='kw_forward240'
-TRACKED=(CAMPAIGN,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
+WEST='kw_westscience240'
+CAMPAIGNS=(WEST,CAMPAIGN)
+TRACKED=(*CAMPAIGNS,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
+    WEST:'Western research workshop',
     CAMPAIGN:'Full district deployment',
     TIMELINE:'Quarry, west bank and bus',
     REVISED:'Original AM2 feeder and early arms',
@@ -184,6 +187,8 @@ def district_progress(names,rows,sites,world):
         label=names[k][0]
         if label in ('westDig','westMix','westRow','westRoad','westFuel','coalHopper'):
             title='West iron'
+        elif label=='westResearch':
+            title='Western research'
         elif label in ('bank','relaySteel','rowFuel','bankFuel','westDraw','steelExport'):
             title='Steel for construction'
         elif label in ('westPort','portBend','portWorks','portChips','northCopperRow','redSpur','portGears','westGearHands','redOre','redOverflow','blueTail'):
@@ -212,7 +217,7 @@ def district_progress(names,rows,sites,world):
     assert len(totals)==len(target)==sum(map(len,groups.values()))
     order=['West iron','Steel for construction','Roboports and red circuits',
            'Inserter wing and power','Machine and chest production','Engines and robot supply',
-           'Mine supply and pit defence','Bus and main workshop','Other early supplies']
+           'Mine supply and pit defence','Western research','Bus and main workshop','Other early supplies']
     assert all(g in groups for g in order)
     order+=sorted(set(groups)-set(order))
     display={'All Nauvis sites':totals,**{title:groups[title] for title in order}}
@@ -239,7 +244,7 @@ def supply_rows():
         if first is None:continue
         data={}; flow={}; construction={}; workshop={}; campaign={}
         # Continue to show the actual game totals after the last full map survey.
-        if run==CAMPAIGN:
+        if run in CAMPAIGNS:
             for t,b in sorted(series.items()):
                 if t%3600:continue
                 def made(item):
@@ -428,91 +433,90 @@ def read_layers(sites, run, times):
     source=record(run,'.jsonl')
     if not source.exists():return []
     result=[]
-    with source.open(encoding='utf8') as f:
-        for s in f:
-            if 'seen' not in s:continue
-            r=json.loads(s)
-            if r.get('row')!='view':continue
-            seconds=int(r['tick']/60)
-            expedition=r.get('words','').startswith(('read 220,-70,306,-1','read 84,-70,304,42'))
-            on_pit=r.get('words','').startswith('read -162,46,-73,92')
-            if seconds not in times and not (expedition or on_pit):continue
-            # A narrower read shares the timestamp with the district sweep.
-            if seconds==7910 and r.get('words','').startswith('read -80,-80,'):continue
-            seen={}
-            for k,b in r['result']['seen'].items():
-                i,j,n=k.split('/')[-1].split(',')
-                q=int(i),int(j),n.split('#')[0]
-                seen[offsets.get(q,q)]=b
-            state={};detail={}
-            ports=[(x,y,b['doing']) for (x,y,n),b in seen.items() if n=='roboport' and b['state']=='standing']
-            for idx,q in enumerate(sites):
-                b=seen.get(q)
-                if not b or b['state'] not in ('standing','ghost'):continue
-                state[idx]=1 if b['state']=='standing' else 2
-                if state[idx]!=1:continue
-                inv=Counter()
-                for _,item,count in b['holds']:inv[item]+=count
-                info=[b['doing'].replace('_',' ')] if b['doing'] else []
-                info.extend(f'{count} × {item}' for item,count in inv.most_common(5))
-                if info:detail[idx]=' · '.join(info)
-            zone='West gate' if seconds in (6210,6300) else 'Starter'
-            if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
-            if run == 'kw_share121':zone='Military science'
-            if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
-            if run in OPENINGS or run in ('kw_supplyfirst105b','kw_direct110','kw_fullpower140','kw_openworks110','kw_drillarm110','kw_firstmill118','kw_speedway132','kw_throughput131','kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
-                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7795:'First builds',7910:'Districts',8390:'Districts',8990:'Districts',9590:'Districts'}.get(seconds,'Starter mall')
-            if run in ('kw_drive115','kw_reach110'):
-                zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
-                      6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
-            if expedition:zone='Ore shuttle'
-            if on_pit:zone='West iron'
-            label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
-            if run in OPENINGS:label += ' · '+OPENINGS[run]
-            if run == 'kw_supplyfirst105b':label += ' · Fast inserter allocation'
-            if run == 'kw_direct110':label += ' · Direct workshop supply'
-            if run == 'kw_fullpower140':label += ' · Western quarry and robot supply'
-            if run == 'kw_openworks110':label += ' · Parallel foundries'
-            if run == 'kw_drillarm110':label += ' · West mine first'
-            if run == 'kw_firstmill118':label += ' · Lower mill first'
-            if run == 'kw_speedway132':label += ' · Shop supply'
-            if run == 'kw_throughput131':label += ' · West works'
-            if run == 'kw_supplyline110':label += ' · Western supply first'
-            if run == 'kw_fuelmain110':label += ' · Straight coal line'
-            if run == 'kw_crossing112':label += ' · Workshop priority'
-            if run == 'kw_forgefirst118':label += ' · Pole and port supply'
-            if run == 'kw_expansion132':label += ' · Full release'
-            if run == 'kw_headwater118':label += ' · Early shop trial'
-            if run == 'kw_drillfirst105':label += ' · Drill priority'
-            if run == 'kw_foundries124':label += ' · Western workshops'
-            if run == 'kw_span124':label += ' · Arm wing'
-            if run == 'kw_fuel112':label += ' · Coal supply'
-            if run == 'kw_encore118':label += ' · Construction supply'
-            if run == 'kw_harvest118':label += ' · Mass deployment'
-            if run == 'kw_link110':label += ' · Western supply'
-            if run == 'kw_supplyfirst110':label += ' · Red circuits first'
-            if run == 'kw_works110':label += ' · Construction first'
-            if run == 'kw_surge110':label += ' · Steel and supplies'
-            if run == 'kw_port106':label += ' · Port workshop'
-            if run == 'kw_supply110':label += ' · Early copper'
-            if run == 'kw_iron96':label += ' · Early iron'
-            if run == 'kw_drive115':label += ' · Twin inserter lines'
-            if run == 'kw_reach110':label += ' · Mass order'
-            if run == 'kw_cleanhand100':label += ' · Recipe first'
-            if run == 'kw_guarded105':label += ' · Retained AM2 feeder'
-            if run == 'kw_pilot105':label += ' · Drills first'
-            if run == 'kw_quarry105':label += ' · Early order test'
-            if run == 'kw_share121':label += ' · Shared supplies'
-            if run == 'kw_transfer105':label += ' · First transfer test'
-            if run == 'kw_lift105':label += ' · Direct pickups'
-            layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
-            match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
-            if run in TRACKED and match:
-                layer['west']=west_summary(seen)
-                a,b,c,d=map(int,match.groups())
-                if a<=-167 and b<=-38 and c>=142 and d>=100:
-                    layer.update(second=seconds,area=[a,b,c,d])
-            result.append(layer)
+    from kw_census import events
+    for r in events(run,(b'"view"',)):
+        if r.get('row')!='view':continue
+        seconds=int(r['tick']/60)
+        expedition=r.get('words','').startswith(('read 220,-70,306,-1','read 84,-70,304,42'))
+        on_pit=r.get('words','').startswith('read -162,46,-73,92')
+        if seconds not in times and not (expedition or on_pit or r.get('endSurvey')):continue
+        # A narrower read shares the timestamp with the district sweep.
+        if seconds==7910 and r.get('words','').startswith('read -80,-80,'):continue
+        seen={}
+        for k,b in r['result']['seen'].items():
+            i,j,n=k.split('/')[-1].split(',')
+            q=int(i),int(j),n.split('#')[0]
+            seen[offsets.get(q,q)]=b
+        state={};detail={}
+        ports=[(x,y,b['doing']) for (x,y,n),b in seen.items() if n=='roboport' and b['state']=='standing']
+        for idx,q in enumerate(sites):
+            b=seen.get(q)
+            if not b or b['state'] not in ('standing','ghost'):continue
+            state[idx]=1 if b['state']=='standing' else 2
+            if state[idx]!=1:continue
+            inv=Counter()
+            for _,item,count in b['holds']:inv[item]+=count
+            info=[b['doing'].replace('_',' ')] if b['doing'] else []
+            info.extend(f'{count} × {item}' for item,count in inv.most_common(5))
+            if info:detail[idx]=' · '.join(info)
+        zone='West gate' if seconds in (6210,6300) else 'Starter'
+        if run in ('kw_quarry105','kw_pilot105','kw_guarded105') and seconds != 6210:zone='Quarry'
+        if run == 'kw_share121':zone='Military science'
+        if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
+        if run in OPENINGS or run in ('kw_supplyfirst105b','kw_direct110','kw_fullpower140','kw_openworks110','kw_drillarm110','kw_firstmill118','kw_speedway132','kw_throughput131','kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
+            zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7795:'First builds',7910:'Districts',8390:'Districts',8990:'Districts',9590:'Districts'}.get(seconds,'Starter mall')
+        if run in ('kw_drive115','kw_reach110'):
+            zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
+                  6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
+        if r.get('endSurvey'):zone='Districts'
+        if expedition:zone='Ore shuttle'
+        if on_pit:zone='West iron'
+        label=f'{seconds//3600}h{seconds//60%60:02d}m{seconds%60:02d}s · {zone}'
+        if run in OPENINGS:label += ' · '+OPENINGS[run]
+        if run == 'kw_supplyfirst105b':label += ' · Fast inserter allocation'
+        if run == 'kw_direct110':label += ' · Direct workshop supply'
+        if run == 'kw_fullpower140':label += ' · Western quarry and robot supply'
+        if run == 'kw_openworks110':label += ' · Parallel foundries'
+        if run == 'kw_drillarm110':label += ' · West mine first'
+        if run == 'kw_firstmill118':label += ' · Lower mill first'
+        if run == 'kw_speedway132':label += ' · Shop supply'
+        if run == 'kw_throughput131':label += ' · West works'
+        if run == 'kw_supplyline110':label += ' · Western supply first'
+        if run == 'kw_fuelmain110':label += ' · Straight coal line'
+        if run == 'kw_crossing112':label += ' · Workshop priority'
+        if run == 'kw_forgefirst118':label += ' · Pole and port supply'
+        if run == 'kw_expansion132':label += ' · Full release'
+        if run == 'kw_headwater118':label += ' · Early shop trial'
+        if run == 'kw_drillfirst105':label += ' · Drill priority'
+        if run == 'kw_foundries124':label += ' · Western workshops'
+        if run == 'kw_span124':label += ' · Arm wing'
+        if run == 'kw_fuel112':label += ' · Coal supply'
+        if run == 'kw_encore118':label += ' · Construction supply'
+        if run == 'kw_harvest118':label += ' · Mass deployment'
+        if run == 'kw_link110':label += ' · Western supply'
+        if run == 'kw_supplyfirst110':label += ' · Red circuits first'
+        if run == 'kw_works110':label += ' · Construction first'
+        if run == 'kw_surge110':label += ' · Steel and supplies'
+        if run == 'kw_port106':label += ' · Port workshop'
+        if run == 'kw_supply110':label += ' · Early copper'
+        if run == 'kw_iron96':label += ' · Early iron'
+        if run == 'kw_drive115':label += ' · Twin inserter lines'
+        if run == 'kw_reach110':label += ' · Mass order'
+        if run == 'kw_cleanhand100':label += ' · Recipe first'
+        if run == 'kw_guarded105':label += ' · Retained AM2 feeder'
+        if run == 'kw_pilot105':label += ' · Drills first'
+        if run == 'kw_quarry105':label += ' · Early order test'
+        if run == 'kw_share121':label += ' · Shared supplies'
+        if run == 'kw_transfer105':label += ' · First transfer test'
+        if run == 'kw_lift105':label += ' · Direct pickups'
+        layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
+        match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
+        if run in TRACKED and match:
+            layer['west']=west_summary(seen)
+            a,b,c,d=map(int,match.groups())
+            if a<=-167 and b<=-38 and c>=142 and d>=100:
+                layer.update(second=seconds,area=[a,b,c,d])
+        result.append(layer)
     return result
 
 
@@ -530,9 +534,9 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 </style>
 <header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="campaignOpen">Campaign</button><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section>
 <section id="buildLog" aria-label="Construction timeline"><select id="buildRun" aria-label="Timeline campaign"></select><b id="asOf"></b><button id="backOne" aria-label="Previous field survey">‹</button><input type="range" step="1" id="buildTime" aria-label="Survey time"><button id="nextOne" aria-label="Next field survey">›</button><button id="lastSurvey">Latest survey</button><span id="runTotals" aria-live="polite"></span></section></header>
-<dialog id="campaignPanel"><button id="campaignClose">Close</button><h2>Full district deployment</h2>
-<p>Each row is an in-game reading from the same run. Map surveys stop at 2h39m50s. The game continues to record production, research and construction every minute.</p>
-<div class="metrics"><select aria-label="Campaign measurements" id="campaignMode"><option value="builds">Construction and reach</option><option value="science">Research and science</option><option value="flight">Mines, nuclear and flight</option></select>
+<dialog id="campaignPanel"><button id="campaignClose">Close</button><h2>Campaign</h2>
+<p>Each row is one in-game reading. The construction timeline shows the exact factory at the selected survey time, including the 4h00 survey of each completed run.</p>
+<div class="metrics"><select aria-label="Campaign run" id="campaignRun"></select><select aria-label="Campaign measurements" id="campaignMode"><option value="builds">Construction and reach</option><option value="science">Research and science</option><option value="flight">Mines, nuclear and flight</option></select>
 <label><input id="allMinutes" type="checkbox" style="width:auto"> Every minute</label></div>
 <p id="campaignNote"></p><div class="comparison"><table><thead><tr id="campaignHead"></tr></thead><tbody id="campaignRows"></tbody></table></div></dialog>
 <dialog id="progressPanel"><button id="hideProgress">Close</button><h2>Build progress</h2>
@@ -550,7 +554,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50]];
+const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -594,8 +598,19 @@ toggle('mapRun').onclick=()=>{
  toggle('progressPanel').close();waveBox.value='';waveKeys=null;toggle('priority').checked=false;
  survey.value=String(field.surveys.findIndex(s=>s.history&&s.run===rec.run));survey.onchange()
 };
-const fullRun=field.supply.find(s=>s.run==='kw_forward240')?.campaign||{};
-const campaignTimes=Object.keys(fullRun).map(Number).sort((a,b)=>a-b);
+const campaigns=field.supply.filter(s=>Object.keys(s.campaign).length);
+const campaignRun=toggle('campaignRun');
+for(const entry of campaigns){
+ const item=document.createElement('option');item.value=entry.run;item.textContent=entry.label;campaignRun.append(item);
+}
+let fullRun={},campaignTimes=[];
+function chooseCampaign(id){
+ const entry=campaigns.find(s=>id===s.run)||campaigns[0];
+ campaignRun.value=entry?.run||'';
+ fullRun=entry?.campaign||{};
+ campaignTimes=Object.keys(fullRun).map(Number).sort((a,b)=>a-b);
+}
+chooseCampaign();
 toggle('campaignOpen').hidden=!campaignTimes.length;
 function campaignTable(){
  const mode=toggle('campaignMode').value||'builds';
@@ -615,8 +630,9 @@ function campaignTable(){
   return '<td'+(first?' class="best"':'')+'>'+v.toLocaleString()+'</td>'
  }).join('')+'</tr>').join('');
 }
+campaignRun.onchange=()=>{chooseCampaign(campaignRun.value);campaignTable()};
 toggle('campaignMode').onchange=toggle('allMinutes').onchange=campaignTable;
-toggle('campaignOpen').onclick=()=>{campaignTable();toggle('campaignPanel').showModal()};
+toggle('campaignOpen').onclick=()=>{chooseCampaign(runLog.value);campaignTable();toggle('campaignPanel').showModal()};
 toggle('campaignClose').onclick=()=>toggle('campaignPanel').close();
 const measures={
  data:[['Builders','Inserters','Drills','AM2s','Belts','Undergrounds','Steel','Red circuits','Ports','Green packs','Military packs'],

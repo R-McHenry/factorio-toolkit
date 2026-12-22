@@ -48,9 +48,8 @@ def check(stem,site,report=True,end=None):
     issues=Counter()
     failures=Counter()
     first=last=None
-    for line in record(stem,'.jsonl').open('rb'):
-        if not any(k in line for k in (b'"interval"',b'"action"',b'"view"')):continue
-        r=json.loads(line)
+    from kw_census import events
+    for r in events(stem,(b'"action"',b'"view"'),3600*end if end else None):
         t=r.get('tick') or r.get('done')
         if end and t and t>end*3600:continue
         if r.get('row')=='interval':

@@ -6,11 +6,78 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Four hours with western research
+
+The [operating plan](kilnway-open.plan) at `a705b51` ran from **steady50_ninety** through tick 864,000 as `kw_westscience240`. Its archived orders match the source byte for byte. The new workshop, engine deliveries and independent explosives plants ran together. This comparison measures the whole plan. It does not isolate the cost of a single change.
+
+| Through 4h00 | Full districts | Western research |
+|---|---:|---:|
+| Net buildings added since 1h30 | 18,217 | 16,614 |
+| Standing roboports | 29 | 31 |
+| Construction / logistics robots | 448 / 84 | 293 / 50 |
+| Open ghosts / outside reach | 5,403 / 3,308 | 7,315 / 3,962 |
+| AM1s / AM2s made | 268 / 191 | 146 / 71 |
+| Steel furnaces made | 148 | 14 |
+| Engine units made | 1,203 | 289 |
+| Red / green science made | 895 / 955 | 678 / 265 |
+| Blue / military science made | 278 / 128 | 62 / 90 |
+| Explosives / mines made | 0 / 0 | 32 / 0 |
+| Recorded building losses | 55 | 0 |
+
+The western run built more roboports and made explosives. The earlier run delivered more machines, science and research. The new run ended 28.3% through logistic robotics. Neither reached purple, yellow or space science, fuel cells or launches. Both drew full power at all 151 minute samples.
+
+| Game time | Net buildings | Ports | Builders | AM1s made | Green packs made |
+|---|---:|---:|---:|---:|---:|
+| 2h30 | 6,848 | 18 | 198 | 50 | 94 |
+| 2h40 | 8,004 | 18 | 214 | 50 | 107 |
+| 3h00 | 10,464 | 21 | 239 | 50 | 159 |
+| 3h30 | 13,506 | 25 | 239 | 50 | 159 |
+| 3h40 | 14,517 | 25 | 239 | 50 | 159 |
+| 3h50 | 15,586 | 26 | 261 | 80 | 214 |
+| 4h00 | 16,614 | 31 | 293 | 146 | 265 |
+
+**The production gap.** The factory made no AM1s in the 75 whole minutes after 2h30. AM2 output stopped at 35 from 2h38 through 3h45. At 2h39m50s the starter AM1 machine at (24,32) held 39 iron plates and 15 gears but only two circuits. The belt at (23,29) had gears and no circuits. The western AM1 machine was still a ghost. By 3h45 network stock reached 3,347 green circuits. Inventory in storage and delivery to an assembler are separate measurements. Production resumed by 3h46. The last 15 minutes added 96 AM1s, 36 AM2s and all 90 military packs.
+
+**West research.** All 503 positions were accepted at 1h40. The surveys showed 200 standing at 1h49m55s, 281 at 1h57m55s, 418 at 2h19m50s, 441 at 2h39m50s and **494 at 4h00**. Four red machines were running with 88 red packs in the output chest. The missing nine were two red machines, four green machines, the cable machine at (−116,22), the inserter machine at (−108,22) and the belt machine at (−100,22). Three green machines stood empty with no green packs in the output chest.
+
+**Explosives and defence.** The southern plant at (4,−39) received its recipe, sulfur and coal orders at 3h48m30s. It held 32 finished explosives by 4h00 while the northern plant was a ghost. The factory had made 90 of the first 100 military packs. No mines were made and the perimeter remained unbuilt. No kills or losses were reported.
+
+**End survey.** Of 23,697 distinct new sites, 23,695 were accepted and 16,356 individually confirmed. The two refusals were the same small worms on the northern iron line. The paused layout reader saw 19,014 standing entities. The broader game counters measured 19,384 total, up from 2,770. Both counted 7,315 ghosts. Fields with many standing sites could still lack the machines that run them. The advanced district had 2,469 confirmed placements out of 3,237. One yellow assembler was installed with its recipe locked. The other eleven and all twelve purple assemblers remained ghosts. The oil district had 101 of 685 sites confirmed, flight had 411 of 949 and nuclear had six of 459.
+
+### Western workshop test
+
+[WestResearch](kw_westresearch.fk) uses the upper iron belt before the workshop tunnels, along with coal and the mixed copper and coal belt. Its 503 placements include 20 stone furnaces, 19 AM1s, 98 inserters, 319 belts, 45 poles and two storage chests. All internal transport uses ordinary belts and inserters. The only robot deliveries after construction are finished packs to the lab requester at (11,−1). The module has six red and seven green machines with local cable, circuit, gear, belt and inserter production.
+
+The [supplied test](kw_westresearch.py) replaces the upstream mines and the electricity supply. It gives the workshop only iron ore, copper ore and coal on its three input belts. No robot removes packs in this test.
+
+| Minutes from empty | Red in storage | Green in storage |
+|---|---:|---:|
+| 2 | 10 | 0 |
+| 5 | 118 | 53 |
+| 10 | 298 | 210 |
+| 14 | 442 | 333 |
+
+Between minutes five and ten this gives **36 red and 31.4 green per minute**. These are supplied rates. Field performance also requires the upstream belts, the actual machines and deliveries to the labs.
+
+### Verifying the field results
+
+Run from `C:/fk/ember` with `C:/fk` on `PYTHONPATH`. The [census tool](kw_census.py) checks the archived order and checkpoint key, loads the matching final tick in a private paused game and checks the ghost total before writing a companion survey. It leaves the source record unchanged. The full-run archive already includes a companion survey locally. Use the census command once for a newly completed run.
+
+```text
+python -B kw_westresearch.py --lab
+python -B kw_census.py kw_westscience240
+python -B kw_acceptance.py --as-issued kw_westscience240 kw_forward240
+python -B kw_acceptance.py kw_westscience240
+python -B kw_atlas12.py
+```
+
+Use **Campaign** to switch between the two sets of 151 one-minute readings. Use **Build progress** for accepted and confirmed placements. A site counts as confirmed if the matching building appeared in a survey or the whole order finished. A lost building can count here. A net production counter also includes inherited equipment and removals. Use **West research** on the map and select the final 4h00 survey to inspect the individual machines.
+
 ### Four hours with the full district order
 
 Run `kw_forward240` used [the operating plan](kilnway-open.plan) at `7739d5d`. FK reused its matching prefix to 1h40. The archived orders match the full 1h30 to 4h00 source byte for byte. The run reached tick 864,000. FK returned status 1 because objectives remained unfinished.
 
-Open **Campaign** in the [atlas](Kilnway-atlas.html) for all 151 minute readings. **Build progress** and **View on map** show specific observed sites. The last broad map survey was at 2h39m50s. Production and standing totals continue until 4h00.
+Choose **Full district deployment** under **Campaign** in the [atlas](Kilnway-atlas.html) for all 151 minute readings. **Build progress** shows cumulative confirmations. **View on map** shows specific observed sites. The last in-plan broad survey was at 2h39m50s. The separate 4h00 survey shows the completed run at tick 864,000.
 
 | Game time | Net buildings | Ghosts | Outside reach | Ports | Builders | Haulers | Green packs | Blue packs | Military packs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -25,7 +92,7 @@ Open **Campaign** in the [atlas](Kilnway-atlas.html) for all 151 minute readings
 
 Net growth and production are measured from 1h30. FK counted 2,770 standing entities at the start and 20,987 at the end. The factory had 168 drills, 148 steel furnaces, 209 AM2s, 13,019 regular belts and 1,098 underground belts installed. Power demand was met at every reading. The swarm added 7,222 net entities during the last hour alone.
 
-Of 23,203 distinct new sites submitted, 23,201 were accepted. Small worms blocked (470,−104) and (461,−108) on the northern iron line. Surveys and completed orders confirmed 8,916 specific addresses. Use the 4h00 totals for the scale of later construction. A site can have been completed after the last survey even if the map still shows its ghost.
+Of 23,203 distinct new sites submitted, 23,201 were accepted. Small worms blocked (470,−104) and (461,−108) on the northern iron line. The in-plan surveys and completed orders confirmed 8,916 specific addresses. Including the final survey raises that count to **17,796**. The 4h00 map shows 20,446 standing entities and 5,403 ghosts in FK’s layout reader. The production counters above include a wider set of entities. Three purple and five yellow science machines stood in their intended positions. Nine purple and seven yellow machines remained ghosts. Neither recipe was unlocked.
 
 **Research and production.** The first two military packs appeared by 2h37. At 2h39m50s ten labs held 18 packs between them. All 18 labs lacked green packs. Four green assemblers had belts and no inserters. Green production stood at 106 through 3h00, then reached 955 by 4h00. Logistic robotics finished by 3h49 and the first new logistic robots appeared by 3h51. Land mines unlocked at 3h55m45s. Research ended 49.4% through worker robot speed 2. Processing units and bulk inserters remained locked. Purple, yellow and space science, uranium ore and fuel cells, rocket parts and launches all remained at zero.
 
