@@ -550,7 +550,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/albatross_full.fkp @0,0 ghosts on platform-4
       game --file out/cargo_aquilo.lua hub=albatross trip=0
       game --file out/cargo_nauvis.lua hub=albatross trip=0 as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>7800,firearm-magazine>3400,railgun-ammo>290,carbon>200 fulgora:ice>110,carbon>200,thruster-fuel>10000 aquilo:ice>110,thruster-fuel>15000 solar-system-edge:quiet>60
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>11800,firearm-magazine>3400,railgun-ammo>590,carbon>200 fulgora:ice>110,carbon>200,thruster-fuel>10000 aquilo:ice>110,thruster-fuel>15000 solar-system-edge:quiet>60
       # edge }
     ]
     [ # modules into machines that stand, where the thing made is dear: the second mall holds fifty and makes more as they go
@@ -559,6 +559,8 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_labs.fkp @0,0 ghosts
       when built lake and have beacon >= 18 and have speed-module >= 36
       paste out/beacons.fkp @0,0 ghosts
+      when have speed-module >= 3
+      paste out/mods_oil.fkp @0,0 ghosts
       when have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
       paste out/mods_blues.fkp @0,0 ghosts
       paste out/mods_purple.fkp @0,0 ghosts

@@ -1,4 +1,12 @@
 # written by make_lantern.py
+fast-transport-belt 11,49 N
+fast-transport-belt 11,48 N
+fast-transport-belt 11,47 N
+fast-transport-belt 11,46 N
+fast-transport-belt 11,45 N
+fast-transport-belt 11,44 N
+fast-transport-belt 11,43 N
+fast-transport-belt 11,42 N
 fast-transport-belt 11,41 N
 fast-transport-belt 11,40 N
 fast-transport-belt 11,39 N
@@ -126,29 +134,37 @@ fast-transport-belt -12,37 S
 fast-transport-belt -12,38 S
 fast-transport-belt -12,39 S
 fast-transport-belt -12,40 S
-fast-transport-belt -12,41 E
-fast-transport-belt -11,41 E
-fast-transport-belt -10,41 E
-fast-transport-belt -9,41 E
-fast-transport-belt -8,41 E
-fast-transport-belt -7,41 E
-fast-transport-belt -6,41 E
-fast-transport-belt -5,41 E
-fast-transport-belt -4,41 E
-fast-transport-belt -3,41 E
-fast-transport-belt -2,41 E
-fast-transport-belt -1,41 E
-fast-transport-belt 0,41 E
-fast-transport-belt 1,41 E
-fast-transport-belt 2,41 E
-fast-transport-belt 3,41 E
-fast-transport-belt 4,41 E
-fast-transport-belt 5,41 E
-fast-transport-belt 6,41 E
-fast-transport-belt 7,41 E
-fast-transport-belt 8,41 E
-fast-transport-belt 9,41 E
-fast-transport-belt 10,41 E
+fast-transport-belt -12,41 S
+fast-transport-belt -12,42 S
+fast-transport-belt -12,43 S
+fast-transport-belt -12,44 S
+fast-transport-belt -12,45 S
+fast-transport-belt -12,46 S
+fast-transport-belt -12,47 S
+fast-transport-belt -12,48 S
+fast-transport-belt -12,49 E
+fast-transport-belt -11,49 E
+fast-transport-belt -10,49 E
+fast-transport-belt -9,49 E
+fast-transport-belt -8,49 E
+fast-transport-belt -7,49 E
+fast-transport-belt -6,49 E
+fast-transport-belt -5,49 E
+fast-transport-belt -4,49 E
+fast-transport-belt -3,49 E
+fast-transport-belt -2,49 E
+fast-transport-belt -1,49 E
+fast-transport-belt 0,49 E
+fast-transport-belt 1,49 E
+fast-transport-belt 2,49 E
+fast-transport-belt 3,49 E
+fast-transport-belt 4,49 E
+fast-transport-belt 5,49 E
+fast-transport-belt 6,49 E
+fast-transport-belt 7,49 E
+fast-transport-belt 8,49 E
+fast-transport-belt 9,49 E
+fast-transport-belt 10,49 E
 fast-transport-belt 5,-1 E
 fast-transport-belt 6,-1 E
 fast-transport-belt 7,-1 E
@@ -227,10 +243,14 @@ gun-turret -14,31 ignore-unprioritised=true priority-list='["medium-metallic-ast
 inserter -13,31 E
 gun-turret 14,31 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 12,31 W
-gun-turret -14,43 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,43 E
-gun-turret 14,43 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,43 W
+gun-turret -14,41 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter -13,41 E
+gun-turret 14,41 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter 12,41 W
+gun-turret -14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter -13,51 E
+gun-turret 14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter 12,51 W
 electric-furnace 14,4
 electric-furnace 14,12
 inserter 12,4 W
@@ -263,15 +283,15 @@ inserter -15,21 N
 inserter -15,25 S
 assembling-machine-2 -15,23 recipe=firearm-magazine
 mw2: inserter -13,23 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}'
-gun-turret -8,44 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -9,42 N
-gun-turret 9,44 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 9,42 N
+gun-turret -8,52 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter -9,50 N
+gun-turret 9,52 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
+inserter 9,50 N
 rocketm: assembling-machine-3 -7,-3 recipe=rocket
 rocket: inserter -5,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":2000}'
 inserter -5,-2 W
 railm: assembling-machine-3 -7,2 recipe=railgun-ammo
-rail: inserter -5,1 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":300}'
+rail: inserter -5,1 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":600}'
 inserter -5,3 W
 magm: assembling-machine-2 6,-3 recipe=firearm-magazine
 mag: inserter 4,-4 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":2000}'
@@ -287,6 +307,10 @@ cargo-bay -2,14
 cargo-bay 4,14
 cargo-bay -2,18
 cargo-bay 4,18
+cargo-bay -2,22
+cargo-bay 4,22
+cargo-bay -2,26
+cargo-bay 4,26
 cells: long-handed-inserter 0,5 N use_filters=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]'
 transport-belt 0,7 S
 transport-belt 0,8 S
@@ -301,8 +325,24 @@ transport-belt 0,16 S
 transport-belt 0,17 S
 transport-belt 0,18 S
 transport-belt 0,19 S
-cell: inserter 0,20 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}'
-inserter 1,20 S
+transport-belt 0,20 S
+transport-belt 0,21 S
+transport-belt 0,22 S
+transport-belt 0,23 S
+transport-belt 0,24 S
+transport-belt 0,25 S
+transport-belt 0,26 S
+transport-belt 0,27 S
+cell: inserter 0,28 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}'
+inserter 1,28 S
+transport-belt 1,27 N
+transport-belt 1,26 N
+transport-belt 1,25 N
+transport-belt 1,24 N
+transport-belt 1,23 N
+transport-belt 1,22 N
+transport-belt 1,21 N
+transport-belt 1,20 N
 transport-belt 1,19 N
 transport-belt 1,18 N
 transport-belt 1,17 N
@@ -319,14 +359,14 @@ transport-belt 1,7 N
 long-handed-inserter 1,5 S
 inserter -11,6 W
 inserter 10,6 E
-ox: inserter -11,23 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
-fu: inserter 10,23 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
+ox: inserter -11,31 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
+fu: inserter 10,31 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
 ox2: inserter -11,13 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
 fu2: inserter 10,13 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":">","constant":120}'
-solar-panel -2,29
-solar-panel -2,32
-solar-panel 1,29
-solar-panel 1,32
+solar-panel -2,37
+solar-panel -2,40
+solar-panel 1,37
+solar-panel 1,40
 post: medium-electric-pole -2,-5
 medium-electric-pole 1,-5
 medium-electric-pole -11,-12
@@ -358,19 +398,19 @@ medium-electric-pole -13,25
 medium-electric-pole 12,25
 medium-electric-pole -13,30
 medium-electric-pole 12,30
-medium-electric-pole -13,42
-medium-electric-pole 12,42
-medium-electric-pole -3,27
-medium-electric-pole 3,27
-medium-electric-pole 3,31
-medium-electric-pole -7,31
-medium-electric-pole -11,26
-medium-electric-pole 10,26
-medium-electric-pole -11,37
-medium-electric-pole 10,37
-medium-electric-pole 0,36
-medium-electric-pole -7,42
-medium-electric-pole 7,42
+medium-electric-pole -13,50
+medium-electric-pole 12,50
+medium-electric-pole -3,35
+medium-electric-pole 3,35
+medium-electric-pole 3,39
+medium-electric-pole -7,39
+medium-electric-pole -11,34
+medium-electric-pole 10,34
+medium-electric-pole -11,45
+medium-electric-pole 10,45
+medium-electric-pole 0,44
+medium-electric-pole -7,50
+medium-electric-pole 7,50
 medium-electric-pole -6,12
 medium-electric-pole 6,12
 medium-electric-pole -11,12
@@ -379,6 +419,10 @@ medium-electric-pole -6,18
 medium-electric-pole 6,18
 medium-electric-pole -11,18
 medium-electric-pole 10,18
+medium-electric-pole -6,24
+medium-electric-pole 6,24
+medium-electric-pole -11,24
+medium-electric-pole 10,24
 rail-10: railgun-turret -10,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 railhand-10: inserter -10,-12 S
 rail-2: railgun-turret -2,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
