@@ -1,4 +1,10 @@
 module PackHandling box (-6,-5) (6,3) {
   parts = Literal<file="kw_mineunlock_arms.ent"> @(0,0)
+  port coal: in coal @(6,0,e)
+  port grenade: out coal @cells (6,0)
+  port packs: in military-science-pack @cells (0,2)
+  port stock: out military-science-pack @cells (0,3)
+  net fuel: coal -> grenade rate=0.75/s
+  net collect: packs -> stock rate=0.15/s
 }
 work = PackHandling @(43,16)

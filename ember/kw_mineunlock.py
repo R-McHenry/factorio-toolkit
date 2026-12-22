@@ -1,7 +1,7 @@
 """Belt-fed military science. The local shop uses four direct transfers.
 
 Run python -B kw_mineunlock.py from ember with PYTHONPATH=C:/fk.
-Pass --evidence to verify the field observations in the two saved logs.
+Pass --build to refresh the issued FK net records. Pass --evidence to verify the field observations in the two saved logs.
 integrated(plan, early_mines=True) queues land mines ahead of logistic robotics.
 """
 from collections import Counter, defaultdict
@@ -114,15 +114,14 @@ def integrated(plan, early_mines=True):
             plan = plan[:start]+replacement+plan[end:]
         # Preserve other early pickups in the same area of the active plan.
         plan = re.sub(r'(?m)^on grayPickup repeat 25s when [^\n]*< 112 [^\n]*\n','',plan)
-    # A red-only opening moves fast inserters to slot two. Refill slot three
-    # with mines or logistics in either ordering of the opening technologies.
-    third = next(l.split()[3] for l in plan.splitlines() if l.startswith('  research gun-turret '))
-    assert third in ('advanced-material-processing','fast-inserter')
-    current = f'  when research {third}\n  research logistic-robotics\n]\n[\n  when research military\n  research land-mine\n'
-    alternate = current.replace('research logistic-robotics','research reserve').replace(
-        'research land-mine','research logistic-robotics').replace('research reserve','research land-mine')
-    assert plan.count(current) + plan.count(alternate) == 1
-    return plan.replace(current,alternate) if early_mines else plan.replace(alternate,current)
+    # The refills for concrete and uranium have their own queue positions.
+    # Swap only the two technology orders that participate in the comparison.
+    mines,robots = ('  research '+tech+'\n' for tech in ('land-mine','logistic-robotics'))
+    assert plan.count(mines)==plan.count(robots)==1
+    if (plan.index(mines)<plan.index(robots)) == early_mines:
+        return plan
+    return ''.join(robots if line==mines else mines if line==robots else line
+                   for line in plan.splitlines(keepends=True))
 
 
 def rate_check(cat):
@@ -147,6 +146,27 @@ def rate_check(cat):
     assert base=={'copper-plate':50,'steel-plate':25,'stone-brick':500,'iron-plate':450,'coal':500}
     assert count==100
     print('Inputs for 100 packs',dict(base),'parallel machine time',round(max(seconds.values())/60,2),'min')
+
+
+def check_service(plan,cat):
+    # Use game slot order for the robot fallback. Check both the item and
+    # the destination before the first robot dispatch.
+    recipes={(35,16):'firearm-magazine',(39,16):'piercing-rounds-magazine',
+             (43,16):PACK,(47,16):'grenade',(43,12):'stone-wall'}
+    deliveries=set()
+    for item,amount,x,y,slot in re.findall(
+            r'carry ([\w-]+) (\d+) in @(\d+),(\d+) --slot (\d+)',plan):
+        pos=int(x),int(y)
+        if pos not in recipes:continue
+        ingredients=cat.recipe(recipes[pos])['ingredients']
+        assert ingredients[int(slot)]['name']==item,(pos,item,ingredients)
+        deliveries.add((pos,item))
+    for pos in ((39,16),(43,16),(47,16)):
+        for ingredient in cat.recipe(recipes[pos])['ingredients']:
+            assert (pos,ingredient['name']) in deliveries
+    assert 'at 90m50s\n  when done foundryArms\n  grayHandling:' in plan
+    assert 'on grayPickup repeat 25s when made military-science-pack < 116' in plan
+    print('Fallback delivery slots checked for piercing rounds, grenades and packs.')
 
 
 def check(plan):
@@ -263,7 +283,11 @@ def evidence():
 
 
 if __name__=='__main__':
-    rate_check(Catalog.load())
+    cat=Catalog.load()
+    rate_check(cat)
+    check_service(Path('kilnway-open.plan').read_text(encoding='utf8'),cat)
+    if '--build' in sys.argv:
+        for stem in STEMS:compile_site(cat,True,stem)
     for file in ('kilnway-open.plan','kilnway.plan'):
         print(file)
         check(Path(file).read_text())

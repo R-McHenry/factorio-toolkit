@@ -215,7 +215,7 @@ FACTORY = [
      'secondMill plantBulk steelPort minePort'),
     ('Northern copper and smelting', 'when done secondMill and stands roboport >= 13 and research advanced-material-processing and ghosts transport-belt <= 950',
      'plantCopper northClaim extraCu extraCopperMill'),
-    ('Green circuits, engines and oil equipment', 'when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-1 <= 18 and ghosts transport-belt <= 850',
+    ('Green circuits, engines and oil equipment', 'when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-2 <= 10 and ghosts transport-belt <= 850',
      'plantIndustry refineryshop tubePlates motorsLine motorReturn shopPort'),
 ]
 # A short independent wave for each usable product, with its own trigger.
@@ -229,7 +229,7 @@ LATER = [
      'plantCampus goldSupply'),
     ('Circuit banks', 'done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100',
      'bayPower westBoards eastBoards resinEast redWorks launchSpine'),
-    ('Red circuit expansion', 'done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36',
+    ('Red circuit expansion', 'done redWorks and stands roboport >= 18 and ghosts transport-belt <= 1100',
      'extraRed oreService chipAcid'),
     ('Boiler field', 'done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160', 'steamWater boilerFuel steamOne steamTwo'),
     ('Chemical science and labs', 'done plantOil and done westResearch and done plantCampus and done redWorks',
@@ -413,11 +413,11 @@ def check_priority():
         gate,n=parse_cond(tokens)
         assert n==len(tokens)
         gates.append(gate)
-    def ready(group,minute=300,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6,ghosts=0,am2=22,amGhosts=0,tech=()):
+    def ready(group,minute=300,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6,ghosts=0,am2=22,amGhosts=0,am2Ghosts=0,tech=()):
         required=('scoutHome','plantWorks','mill','shop','secondMill','plantCopper')
         look=Look(tick=minute*3600,
                   made={'transport-belt':3574+belts,'roboport':ports,'stone-furnace':47+furnaces,'assembling-machine-2':am2},
-                  ghosts={'transport-belt':ghosts,'assembling-machine-1':amGhosts},
+                  ghosts={'transport-belt':ghosts,'assembling-machine-1':amGhosts,'assembling-machine-2':am2Ghosts},
                   stands={'roboport':standing},built=frozenset(built),researched=frozenset(tech),
                   done=frozenset([required[group]] if previous else []))
         return holds(gates[group],look)[0]
@@ -427,7 +427,14 @@ def check_priority():
     assert ready(2,belts=1650,standing=9) and not ready(2,belts=1649,standing=9)
     assert ready(3,belts=2500,standing=11,ghosts=1050) and not ready(3,belts=2500,standing=11,ghosts=1051)
     assert ready(4,standing=13,tech=['advanced-material-processing']) and not ready(4,standing=13)
-    assert ready(5,standing=13,am2=50,amGhosts=18) and not ready(5,standing=13,am2=50,amGhosts=19)
+    # At 145m the old condition rejected a free AM2 line because 44 AM1s
+    # were missing elsewhere. The next shop wave takes 28 AM2s, the campus
+    # can start with up to 38 pending. Leave room for all 28 at release.
+    assert ready(5,standing=18,am2=76,amGhosts=44,ghosts=74)
+    assert ready(5,standing=13,am2=50,amGhosts=60,am2Ghosts=10,ghosts=850)
+    assert not ready(5,standing=13,am2=50,am2Ghosts=11)
+    assert not ready(5,standing=13,am2=49)
+    assert not ready(5,standing=13,am2=50,ghosts=851)
     assert all(not ready(i) for i in range(2,len(gates)))
     assert all('*' not in tags and 'time ' not in gate for _,gate,tags in WAVES[3:])
     assert all('plantAdvanced' not in tags and 'plantMall' not in tags and 'blueBay' not in tags for _,_,tags in WAVES[:7])
@@ -486,6 +493,12 @@ def check_releases(compiled):
     assert late['bayPower']==late['redWorks'] and 'blueBay' not in late['bayPower']
     assert late['goldSupply']==late['plantCampus']
     assert late['oreService']==late['chipAcid']==late['extraRed']
+    for group,count in [('plantIndustry',28),('extraRed',24)]:
+        tags=next(labels.split() for _,_,labels in WAVES if group in labels.split())
+        machines=Counter(e.name for t in tags for e in
+                         (packs[t] if t in packs else layout(stamps[t][0])).entities.values())
+        assert machines['assembling-machine-2']==count and not machines['assembling-machine-1']
+        assert 'ghosts assembling-machine-1' not in late[group]
     assert 'done oreService' in late['plantNuclear'] and 'processing-unit' not in late['plantNuclear']
     assert all('done '+tag in late['blueBay'] for tag in ('plantCampus','redWorks'))
     assert late['dockHoses']==late['plantOil'] and late['aggregate']==late['plantBrick']
@@ -568,8 +581,12 @@ def check_supply(plan):
     restore = plan.index('restore: paste sproutarms.fkp')
     wave = plan.index('firstShift: paste ')
     assert plan.index('turn @19,34 inserter S') < plan.index('carry inserter 7 out @7,-1') < restore
-    assert restore < plan.index('carry electronic-circuit 12 in @20,32') < wave
-    assert 'when built restore or time >= 90m38s' in plan[restore:wave]
+    # The exchange and its feeder need only long arms. They can reserve
+    # their belts immediately, leaving the ordinary arms for restore.
+    assert plan.index('armExchange: paste') < wave < restore
+    assert not any(e.name=='inserter' for e in layout('kw_firstshift_iron').entities.values())
+    assert restore < plan.index('carry electronic-circuit 12 in @20,32')
+    assert 'when built restore or time >= 90m38s' in plan[restore:plan.index(BEGIN)]
     assert track('pressArms: paste')[0]=='when have assembling-machine-2 >= 12 and have inserter >= 4'
     assert track('upgrade @-10,14 inserter')[1]=='when built pipeShop and have fast-inserter >= 1'
     assert 'recipe @8,2 assembling-machine-1 storage-tank' in plan

@@ -134,6 +134,25 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   decon -14,-18,-14,-18
   armExchange: paste kw_doublehand.fkp @0,0 ghosts strict
 ]
+# Reuse the east six sulfur arms while the starter lab queue uses red and green.
+# The other six stay on chemical science. Restore these exact cells after the
+# two presses have supplied thirty replacement long arms (27 already made).
+[
+  freeTap42: decon 42,-12,42,-12
+  freeTap45: decon 45,-12,45,-12
+  freeTap48: decon 48,-12,48,-12
+  freeTap51: decon 51,-12,51,-12
+  freeTap54: decon 54,-12,54,-12
+  freeTap57: decon 57,-12,57,-12
+  when built freeTap42 and built freeTap45 and built freeTap48 and built freeTap51 and built freeTap54 and built freeTap57
+  when made long-handed-inserter >= 57
+  scienceTaps: paste kw_borrow.fkp @0,0 ghosts strict
+]
+# Follow the two exchange arms with the three plate feeds and the
+# western copper crossing to both cable shops.
+[
+  firstShift: paste kw_firstshift_iron.fkp @0,0 ghosts strict
+]
 # Reserve the western coal hopper and the other eight bins during loading.
 [
   at 90m06s
@@ -152,11 +171,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   at 90m18s
   when built restore or time >= 90m38s
 (
-# Follow the two exchange arms with the three plate feeds and the
-# western copper crossing to both cable shops.
-[
-  firstShift: paste kw_firstshift_iron.fkp @0,0 ghosts strict
-]
 # Western ore, smelting, arms and starter steel have first claim on parts.
 # Release extra steel, machine assembly and frame feeders together once
 # iron is connected or the starter has made 1200 belts and 260 inserters.
@@ -242,7 +256,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Green circuits, engines and oil equipment
 [
-  when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-1 <= 18 and ghosts transport-belt <= 850
+  when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-2 <= 10 and ghosts transport-belt <= 850
   plantIndustry: paste kw_supply_industry.fkp @0,0 ghosts strict
   refineryshop: paste kw_stores_oil.fkp @0,0 ghosts strict
   tubePlates: paste kw_pipe_iron.fkp @179,82 ghosts strict
@@ -288,7 +302,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Red circuit expansion
 [
-  when done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36
+  when done redWorks and stands roboport >= 18 and ghosts transport-belt <= 1100
   extraRed: paste kw_chip12_red.fkp @0,0 ghosts strict
   oreService: paste kw_ore_service.fkp @0,0 ghosts strict
   chipAcid: paste kw_chip12_acid.fkp @0,0 ghosts strict
@@ -792,7 +806,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 [
   at 95m55s
-  read -36,-26,40,66
+  read -50,-26,58,66
   at 96m40s
   game --file spider.lua state
   read 75,-90,446,200
@@ -840,10 +854,12 @@ on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter <
   robotBoards: paste kw_twintap_run.fkp @0,0 ghosts strict
   wire @-4,38 medium-electric-pole @-10,38 small-electric-pole copper
   wire @-10,38 small-electric-pole @-9,42 small-electric-pole copper
-  # Bridge the two iron pickups while the long-arm press spins up.
+  # Supply all three machines together if a long pickup is still missing.
   at 93m10s
-  carry iron-plate 36 in @-8,40
-  carry iron-plate 66 in @-8,50
+  when finished @-8,46 < 12
+  carry iron-plate 16 in @-8,46 --slot 0
+  carry iron-plate 32 in @-8,50
+  carry iron-plate 16 in @-8,40
 ]
 
 # The spider takes the first five drills. Open the stone press and belt mill next.
@@ -1859,7 +1875,10 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   gray: paste kw_mineunlock_start.fkp @0,0 ghosts strict
 ]
 [
-  when done plantWorks and made inserter >= 1923
+  # Reserve the four transfers, two iron taps, coal and output
+  # after the western arm press and before the construction districts.
+  at 90m50s
+  when done foundryArms
   grayHandling: paste kw_mineunlock_arms.fkp @0,0 ghosts strict
   grayTransfers: paste kw_mineunlock_direct.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @41,11 small-electric-pole copper
@@ -1869,11 +1888,11 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   recipe @35,16 assembling-machine-1 firearm-magazine
   recipe @39,16 assembling-machine-1 piercing-rounds-magazine
   recipe @47,16 assembling-machine-1 grenade
-  carry steel-plate 32 in @39,16
-  carry copper-plate 50 in @39,16
+  carry steel-plate 25 in @39,16 --slot 1
+  carry copper-plate 50 in @39,16 --slot 0
   carry iron-plate 80 in @35,16
-  carry iron-plate 60 in @47,16
-  carry coal 40 in @47,16
+  carry iron-plate 60 in @47,16 --slot 1
+  carry coal 50 in @47,16 --slot 0
 ]
 [
   when research stone-wall and built grayWall
@@ -1920,7 +1939,18 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   upgrade @47,16 assembling-machine-1 assembling-machine-2
 ]
 # Ship directly while the output arm or storage chest is outstanding.
-on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
+# The belt and four direct transfers normally do this work. In a stalled
+# minute the construction fleet can bridge an unfinished transfer using
+# the same recipes. Pull finished goods first. Only send unclaimed stock.
+on exportRounds repeat 60s when research military-2 and finished @35,16 >= 2 and made piercing-rounds-magazine < 50 and flow piercing-rounds-magazine < 2/min and have firearm-magazine < 16 do carry firearm-magazine 12 out @35,16
+on loadRounds repeat 60s when research military-2 and built gray and made piercing-rounds-magazine < 50 and flow piercing-rounds-magazine < 2/min and free firearm-magazine >= 1 do carry firearm-magazine 12 in @39,16 --slot 2
+on exportPiercing repeat 75s when research military-science-pack and built gray and made military-science-pack < 100 and flow military-science-pack < 3/min and finished @39,16 >= 1 and have piercing-rounds-magazine < 8 do carry piercing-rounds-magazine 8 out @39,16
+on loadPiercing repeat 75s when research military-science-pack and built gray and made military-science-pack < 100 and flow military-science-pack < 3/min and free piercing-rounds-magazine >= 1 do carry piercing-rounds-magazine 8 in @43,16 --slot 0
+on exportGrenades repeat 75s when research military-science-pack and built gray and made military-science-pack < 100 and flow military-science-pack < 3/min and finished @47,16 >= 1 and have grenade < 4 do carry grenade 4 out @47,16
+on loadGrenades repeat 75s when research military-science-pack and built gray and made military-science-pack < 100 and flow military-science-pack < 3/min and free grenade >= 1 do carry grenade 4 in @43,16 --slot 1
+on exportWalls repeat 75s when research military-science-pack and built gray and made military-science-pack < 100 and flow military-science-pack < 3/min and finished @43,12 >= 1 and have stone-wall < 16 do carry stone-wall 16 out @43,12
+on loadWalls repeat 75s when research military-science-pack and built gray and made military-science-pack < 100 and flow military-science-pack < 3/min and free stone-wall >= 1 do carry stone-wall 16 in @43,16 --slot 2
+on grayPickup repeat 25s when made military-science-pack < 116 and finished @43,16 >= 2 do carry military-science-pack 6 out @43,16
 # Take the first outputs directly while their permanent bins are under construction.
 on plantPickup repeat 30s when time < 142m and done kilnNorth and done kilnSouth and ghosts chemical-plant >= 1 and finished @-4,-42 >= 1 do carry chemical-plant 2 out @-4,-42
 on minePickup repeat 20s when research land-mine and finished @0,-45 >= 1 and made land-mine < 200 do [
@@ -3899,7 +3929,9 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
 ]
 # Second local ore feed for the starter construction presses.
 [
-  when built millClear
+  # The mill and coal return need ten long arms. Let the three iron
+  # pickups take the first reclaimed hands while the rest of the yard builds.
+  when built millClear and (built firstShift or time >= 91m10s)
   beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
   when built beltMill and research fast-inserter
@@ -4512,7 +4544,8 @@ on sparePlates repeat 90s when time >= 112m and done pipeShop and have pipe-to-g
   carry pipe 37 out @-10,12 --inventory crafter_input
 ]
 # Cover an unfinished drill pair from the reserve until the belt takes over.
-on siegeCoal repeat 120s when time >= 118m and built gray and research military-2 and done grayTransfers and made military-science-pack < 100 and have coal >= 300 and flow grenade < 0.04/s do carry coal 60 in @47,16
+# A coal stack buys five grenade crafts. Refill only when the belt lags.
+on siegeCoal repeat 90s when made grenade >= 1 and built gray and research military-2 and done grayTransfers and made grenade < 50 and made military-science-pack < 100 and have coal >= 100 and flow grenade < 3/min do carry coal 50 in @47,16 --slot 0
 
 # Order the threatened iron pit at unlock. A single district order
 # wraps the west, north and south approaches to the 20-drill pit.

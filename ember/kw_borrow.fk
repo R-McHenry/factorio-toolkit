@@ -1,0 +1,13 @@
+# Each long hand crosses the red-circuit belt to pick up sulfur.
+module ScienceTap box (0,0) (0,0) {
+  hand = Literal<file="kw_borrow.ent"> @(0,0)
+  port sulfur: in sulfur @(0,0,n)
+  port bench: out sulfur @(0,0,s)
+  net feed: sulfur -> bench
+}
+tap0 = ScienceTap @(42,-12)
+tap1 = ScienceTap @(45,-12)
+tap2 = ScienceTap @(48,-12)
+tap3 = ScienceTap @(51,-12)
+tap4 = ScienceTap @(54,-12)
+tap5 = ScienceTap @(57,-12)

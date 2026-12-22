@@ -3,6 +3,20 @@ from steady50_ninety
 # The end time is an observation horizon. There are no intermediate stops.
 (
 
+# Reuse the east six sulfur arms while the starter lab queue uses red and green.
+# The other six stay on chemical science. Restore these exact cells after the
+# two presses have supplied thirty replacement long arms (27 already made).
+[
+  freeTap42: decon 42,-12,42,-12
+  freeTap45: decon 45,-12,45,-12
+  freeTap48: decon 48,-12,48,-12
+  freeTap51: decon 51,-12,51,-12
+  freeTap54: decon 54,-12,54,-12
+  freeTap57: decon 57,-12,57,-12
+  when built freeTap42 and built freeTap45 and built freeTap48 and built freeTap51 and built freeTap54 and built freeTap57
+  when made long-handed-inserter >= 57
+  scienceTaps: paste kw_borrow.fkp @0,0 ghosts strict
+]
 # Reserve three of the five drills in stock. The starter takes the first inserters.
 [
   pitDrills: paste kw_pitstart.fkp @0,0 ghosts strict

@@ -15,7 +15,8 @@ import re
 from fk.api import asks, elaborate, force, judge, standing_layout
 from kw_census import events
 
-DEFAULT=('doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
+DEFAULT=('armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
+         'mineunlock_direct','mineunlock_arms','mineunlock_supply',
          'pit_south','pit_north','scholar_steel','researchdrive','motorsupply',
          'blueboost','armfeed','amspur','westtunnel')
 
@@ -92,6 +93,8 @@ def report(run,stems,until=None):
         if missing:
             print('   ',sum(st=='ghost' for st in seen.values()),'ghosts,',
                   n-len(seen),'unmatched, missing by type',dict(count))
+            if len(missing)<=10:
+                print('    '+' '.join(f'{x},{y} {name}' for x,y,name in sorted(missing)))
 
 
 if __name__=='__main__':

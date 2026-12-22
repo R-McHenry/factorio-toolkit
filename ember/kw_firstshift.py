@@ -71,6 +71,18 @@ def partition(build=False):
     occupied={p for e in starter.entities.values() for p in starter.cells(cat,e)}
     for l in (exchange,sites[FIRST],read_layout('kw_portworks.fkp')):
         assert not occupied.intersection(p for e in l.entities.values() for p in l.cells(cat,e))
+    # The six east sulfur taps go back on precisely their starting cells.
+    restored=compile_site(cat,build,'kw_borrow')
+    taps={(x,-12) for x in range(42,58,3)}
+    donors=starter.with_entities(remove=[k for k,e in starter.entities.items() if starter.xy(e) not in taps])
+    assert len(donors.entities)==6 and signatures(donors)==signatures(restored)
+    arms=[starter.xy(e) for e in starter.entities.values()
+          if e.name=='long-handed-inserter' and starter.xy(e)[1]==-12]
+    assert len(arms)==12 and len(set(arms)-taps)==6
+    radius=cat.entity('roboport')['construction_radius']
+    hubs=[starter.xy(e) for e in starter.entities.values() if e.name=='roboport']
+    assert all(any(max(abs(x-u),abs(y-v))<=radius for u,v in hubs) for x,y in taps)
+    print('Six sulfur taps in construction range, exact original sites and settings restored.')
     print('First shift verified. Two long arms and one shared bin first, then',
           sum(len(l.entities) for l in sites.values())-3,'sites. All original settings and wires preserved.')
 
@@ -81,6 +93,10 @@ def orders(expect,plan):
         command=f'{label}: paste {stem}.fkp @0,0 ghosts strict'
         assert plan.count(command)==1
         expect[command]+=1
+    for x in range(42,58,3):
+        assert plan.count(f'freeTap{x}: decon {x},-12,{x},-12')==1
+        assert plan.index(f'built freeTap{x}')<plan.index('scienceTaps: paste kw_borrow.fkp')
+    assert 'when built millClear and (built firstShift or time >= 91m10s)' in plan
     assert plan.index('armExchange: paste') < plan.index('firstShift: paste')
     assert plan.index('decon -14,-18,-14,-18') < plan.index('armExchange: paste')
     for tag,old,new in CUTS:

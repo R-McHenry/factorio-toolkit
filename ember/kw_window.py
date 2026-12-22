@@ -2,6 +2,7 @@
 
   python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132
   python -B kw_window.py --play kw_next --end 127
+  python -B kw_window.py --parallel --final-only --play kw_next98 --end 98
 """
 from pathlib import Path
 import argparse,json,re,sys
@@ -474,13 +475,20 @@ def main():
     ap.add_argument('--workshops',action='store_true',help='Show full outputs and unfilled ingredient deliveries with coordinates.')
     ap.add_argument('--plan',choices=['kilnway.plan','kilnway-open.plan'],default='kilnway-open.plan')
     ap.add_argument('--play',metavar='NEW_RECORD')
+    ap.add_argument('--parallel',action='store_true',help='Play in the separate ember-parallel private field.')
+    ap.add_argument('--final-only',action='store_true',help='Omit intermediate checkpoint saves during this preview. Keep every scheduled look, interval and final save.')
     args=ap.parse_args()
+    if (args.parallel or args.final_only) and not args.play:
+        ap.error('--parallel and --final-only apply to --play only.')
+    base=BASE.with_name('ember-parallel') if args.parallel else BASE
     code=0
     if args.play:
         if not args.end:ap.error('Give the observation minute with --end.')
         import kw_looks as k
         source=window(args.end,args.plan)
         path=record(args.play,'.plan')
+        if args.parallel:
+            path=base/'plays'/path.name
         if record(args.play,'.jsonl').exists() or path.exists():ap.error('Use a fresh record name.')
         # FK resolves every relative layout and Lua reference beside the plan.
         # Use an exclusive sibling while playing and archive the copy afterward.
@@ -496,8 +504,12 @@ def main():
             def start_field(server, **options):
                 options.setdefault('rcon_timeout',60.0)
                 return start(server,**options)
-            with patch.object(Server,'start',start_field):
-                code=k.field.main(['sim','play',str(local),'--folder',str(BASE),'--new-record','--record',args.play])
+            # A short test needs one world snapshot at its observation tick.
+            # Leave all FK readings, actions and the unconditional final save intact.
+            driver=k.field.driver
+            spacing=(args.end+1)*3600 if args.final_only else driver.CHECKPOINT_TICKS
+            with patch.object(Server,'start',start_field), patch.object(driver,'CHECKPOINT_TICKS',spacing):
+                code=k.field.main(['sim','play',str(local),'--folder',str(base),'--new-record','--record',args.play])
         finally:
             if not path.exists():local.rename(path)
         if not record(args.play,'.jsonl').exists():return code or 1
